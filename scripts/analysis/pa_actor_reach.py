@@ -1465,18 +1465,51 @@ class _CallSpy(Reach):
 # ---------------------------------------------------------------------------------------------------------------
 
 LEDGER_LINE = "te_pa_ledger_line"
-CONCEPT_LINK = re.compile(r"\[concept_(\w+)")
+# A concept link in either form, [concept_x] or [Concept('concept_x','Other words')]: its name and its description.
+CONCEPT_LINK = re.compile(r"\[concept_(\w+)|\bConcept\(\s*\\?'concept_(\w+)\\?'")
+# An inline hover, in loc or markup: #tooltippable;tooltip:<key> Word#!, or tooltip:[GetPlayer.GetTooltipTag],<key>.
+INLINE_TOOLTIP = re.compile(r"\btooltip:(?:\[[^\]]*\],)?([\w.\-]+)")
+# A read of a company in a data expression or a GUI body: any identifier with Company or Companies in it, so the
+# loc's SCOPE.sCompany('…'), FancyTooltip_Company and OpenCompanyPanel as well as GetCompany, GetCompanyType and
+# Company.… (COMPANY_DATA, the classifier's, misses the first two; S3's review).
+COMPANY_READ = re.compile(r"\w*Compan(?:y|ies)(?![a-z])\w*")
+_DATA_EXPR = re.compile(r"\[[^\]]*\]")
+_USING = re.compile(r"\busing\s*=\s*(\w+)")
 _VERB_KEY = re.compile(r"te_pa_ledger_verb_(\d+)(?:_\w+)?")
 
 
-def text_set(m: Model, roots: dict, gui_roots, loc: dict | None = None) -> dict:
+def _concepts(txt: str) -> set:
+    """The concept keys a text links (CONCEPT_LINK), each with its description."""
+    return {f"concept_{a or b}{s}" for a, b in CONCEPT_LINK.findall(txt) for s in ("", "_desc")}
+
+
+def ma_gui_bodies(root: str, gui_roots, types: dict | None = None) -> dict:
+    """{label: body, comments cut} of the markup that draws a movement actor: each GUI type gui_roots name and every
+    type they draw ("gui:<type>"), and each of the mod's templates any of those, or a template they use, uses
+    ("template:<name>"). types: the mod's types by name (gui_test_helpers.mod_types), the repository's when None."""
+    import gui_test_helpers as g
+    types = g.mod_types(root) if types is None else types
+    templates = g.mod_templates(root)
+    out = {f"gui:{t}": types[t].body for t in sorted(g.type_closure(set(gui_roots), types))}
+    todo = [n for body in out.values() for n in _USING.findall(body)]
+    while todo:
+        name = todo.pop()
+        if name in templates and f"template:{name}" not in out:
+            out[f"template:{name}"] = templates[name].body
+            todo += _USING.findall(templates[name].body)
+    return out
+
+
+def text_set(m: Model, roots: dict, gui_roots, loc: dict | None = None, types: dict | None = None) -> dict:
     """{loc key: chain} of the text a movement actor's path reaches, each key with the first chain to it: (1) the loc
     fields (LOC_FIELDS) of what the movement reach walks; (2) the ledger lines of the verbs it writes (te_pa_l_verb =
     N, its arguments put in), which are what te_pa_ledger_line renders for its entries, and the fallback; (3) the keys
-    the GUI types that draw a movement actor (gui_roots and every type they draw) name, render through GetCustom or
-    splice; then every key those splice ($key$), name ('key'), render through GetCustom or link as a concept (its
-    name and its description), all the way down. te_pa_ledger_line renders only the reached verbs' lines here: the
-    firms' verbs are never a movement actor's."""
+    the markup that draws a movement actor (ma_gui_bodies: gui_roots, every type they draw and the templates they
+    use) names, renders through GetCustom, asks a scripted GUI's tooltip for, hovers inline or links as a concept;
+    then every key those splice ($key$), name ('key'), render through GetCustom, ask a scripted GUI's tooltip for
+    (with the scripted GUIs that markup sets as a datacontext), hover inline (#tooltippable;tooltip:<key>) or link as
+    a concept in either form (its name and its description), all the way down. te_pa_ledger_line renders only the
+    reached verbs' lines here: the firms' verbs are never a movement actor's. types: as ma_gui_bodies."""
     import gui_test_helpers as g
     root = str(m.root)
     loc = g.load_loc(str(m.root / "localization" / "english")) if loc is None else loc
@@ -1495,51 +1528,146 @@ def text_set(m: Model, roots: dict, gui_roots, loc: dict | None = None) -> dict:
             mm = _VERB_KEY.fullmatch(key)
             if mm and int(mm.group(1)) == verb:
                 start.setdefault(key, tuple(chain) + (f"verb {verb}",))
-    types = g.mod_types(root)
-    for t in sorted(g.type_closure(set(gui_roots), types)):
-        for key in sorted(g.gui_keys(types[t].body, loc, custom=custom)):
-            start.setdefault(key, (f"gui:{t}",))
+    types = g.mod_types(root) if types is None else types
+    bodies = ma_gui_bodies(root, gui_roots, types)
+    scripted = g.scripted_guis(root)
+    contexts = tuple(sorted({n for body in bodies.values() for n in g._SGUI_CONTEXT.findall(body)}))
+    for label, body in sorted(bodies.items()):
+        keys = set(g.gui_keys(body, loc, custom=custom)) | set(INLINE_TOOLTIP.findall(body)) | _concepts(body)
+        if "Tooltip" in body:
+            keys |= g.scripted_keys(body, loc, scripted, contexts, markup=True, types=types)
+        for key in sorted(keys):
+            start.setdefault(key, (label,))
     out, todo = {}, sorted(start.items())
     while todo:
         key, chain = todo.pop(0)
         if key in out or key not in loc:
             continue
         out[key] = chain
-        nxt = set(g.value_keys(loc[key], loc, custom=custom))
-        for c in CONCEPT_LINK.findall(loc[key]):
-            nxt |= {f"concept_{c}", f"concept_{c}_desc"}
+        nxt = set(g.value_keys(loc[key], loc, custom=custom, scripted=scripted, contexts=contexts))
+        nxt |= set(INLINE_TOOLTIP.findall(loc[key])) | _concepts(loc[key])
         todo += [(k, chain + (key,)) for k in sorted(nxt) if k in loc and k not in out]
     return out
 
 
-def gui_company_reads(m: Model, gui_roots) -> list:
-    """A read of a company in a GUI type that draws a movement actor (gui_roots and every type they draw), as a
-    Finding: such a read returns nothing for a movement, with no log line (the S2 review's point 4)."""
-    import gui_test_helpers as g
-    types = g.mod_types(str(m.root))
+def gui_company_reads(m: Model, gui_roots, types: dict | None = None) -> list:
+    """A read of a company (COMPANY_READ) in the markup that draws a movement actor (ma_gui_bodies: gui_roots, every
+    type they draw and the templates they use), as a Finding: such a read returns nothing for a movement, with no log
+    line (the S2 review's point 4). types: as ma_gui_bodies."""
     found = []
-    for t in sorted(g.type_closure(set(gui_roots), types)):
-        for mm in COMPANY_DATA.finditer(types[t].body):
-            found.append(Finding("gui_company", mm.group(0), f"gui:{t}", (f"gui:{t}",),
+    for label, body in sorted(ma_gui_bodies(str(m.root), gui_roots, types).items()):
+        for mm in COMPANY_READ.finditer(body):
+            found.append(Finding("gui_company", mm.group(0), label, (label,),
                                  "a GUI type that draws a movement actor reads a company"))
     return list({f.key: f for f in found}.values())
 
 
 def text_findings(m: Model, roots: dict, gui_roots, loc: dict | None = None, tset: dict | None = None) -> list:
     """A key of the text set (text_set, or tset when given) whose text names a firm or a company (FIRM_WORD in its
-    words) or reads a company (COMPANY_DATA), as a Finding of kind "text" keyed ("text", "text set", key), with the
-    chain that reaches it."""
+    words) or reads a company (COMPANY_READ in its [..] expressions), as a Finding of kind "text" keyed ("text",
+    "text set", key), with the chain that reaches it."""
     import gui_test_helpers as g
     loc = g.load_loc(str(m.root / "localization" / "english")) if loc is None else loc
     tset = text_set(m, roots, gui_roots, loc) if tset is None else tset
     found = []
     for key, chain in sorted(tset.items()):
         txt = loc.get(key, "")
-        why = ("reads a company" if COMPANY_DATA.search(txt) else
+        why = ("reads a company" if COMPANY_READ.search(" ".join(_DATA_EXPR.findall(txt))) else
                "says firm or company" if FIRM_WORD.search(_plain(txt)) else "")
         if why:
             found.append(Finding("text", key, "text set", tuple(chain) + (key,), why))
     return found
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# A ledger line compared across kinds (S3's review)
+# ---------------------------------------------------------------------------------------------------------------
+
+LEDGER_LISTS = ("te_pa_ledger", "te_pa_ledger_view")
+_LIST_WALK = re.compile(r"\b(every|ordered|any|random)_in_list\s*=\s*\{")
+_LIST_NAME = re.compile(r"\bvariable\s*=\s*(\w+)")
+_LIMIT = re.compile(r"\blimit\s*=\s*\{")
+_LINE_CMP = re.compile(r"var:te_pa_l_(actor|target)\s*\??=\s*(?!\s*\{)")
+_KIND_TEST = re.compile(r"\b(?:te_pa_l_akind|te_pa_l_is_ma_value)\b")
+_VERB_TEST = re.compile(r"var:te_pa_l_verb\s*\??=\s*(\$\w+\$|-?\d+)")
+# Scripted triggers that test a line's verb (te_pa_rivals_triggers.txt).
+VERB_TRIGGERS = ("te_pa_rv_line_names_target",)
+# The verbs a movement actor writes that a firm writes too (the posture, te_pa_set_posture); 300 and up are its own.
+SHARED_VERBS = {14, 15, 16}
+_TOP_DEF = re.compile(r"(?m)^(\w+)\s*=\s*\{")
+
+
+def _block(text: str, brace: int) -> str:
+    """The text between the brace at `brace` and its match."""
+    depth, i = 0, brace
+    while i < len(text):
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        if depth == 0:
+            return text[brace + 1:i]
+        i += 1
+    return text[brace + 1:]
+
+
+def _top_level(block: str) -> str:
+    """A block's own lines: its nested blocks' contents blanked."""
+    out, depth = [], 0
+    for c in block:
+        depth -= c == "}"
+        out.append(c if depth == 0 or c in "{}" else " ")
+        depth += c == "{"
+    return "".join(out)
+
+
+def ledger_compare_findings(root, texts: dict | None = None) -> list:
+    """The engine logs "Left side and right side during comparison were of different types" at each comparison of a
+    political movement with a company (read in game on 2026-12-01: 192 lines in a few seconds from one script value a
+    firm's page reads every frame). A country's ledger holds both kinds' lines once a movement actor writes one, so in
+    each walk over te_pa_ledger or te_pa_ledger_view (the `limit` of an every_, ordered_, any_ or random_in_list, or an
+    any_in_list's own conditions) a comparison of a line's actor must come after a test of the line's kind
+    (te_pa_l_akind, te_pa_l_is_ma_value) or of a verb only a firm writes (a literal code under 300 other than the
+    shared 14-16), and a comparison of its target (a state, a company, a country or a character, by verb) after a test
+    of its verb. Each other is a Finding of kind "kind_compare". texts: {path relative to root: text} to read instead
+    of the files (a test plants one)."""
+    import gui_test_helpers as g
+    root = Path(root)
+    if texts is None:
+        texts = {}
+        for folder in ("scripted_effects", "scripted_triggers", "script_values", "customizable_localization"):
+            for p in sorted((root / "common" / folder).glob("*.txt")):
+                texts[str(p.relative_to(root))] = p.read_text(encoding="utf-8-sig", errors="replace")
+    found = []
+    for rel, raw in sorted(texts.items()):
+        if "te_pa_l_" not in raw:
+            continue
+        code = g._strip_comments(raw)
+        tops = [(mm.start(), mm.group(1)) for mm in _TOP_DEF.finditer(code)]
+        for walk in _LIST_WALK.finditer(code):
+            body = _block(code, walk.end() - 1)
+            own = _top_level(body)
+            name = _LIST_NAME.search(own)
+            if not name or name.group(1) not in LEDGER_LISTS:
+                continue
+            limit = _LIMIT.search(own)
+            if limit:
+                conds = _block(body, limit.end() - 1)
+            elif walk.group(1) == "any":
+                conds = body
+            else:
+                continue
+            where = next((n for s, n in reversed(tops) if s <= walk.start()), rel)
+            for cmp_ in _LINE_CMP.finditer(conds):
+                before = conds[:cmp_.start()]
+                if cmp_.group(1) == "actor":
+                    firm_verb = any(v.isdigit() and int(v) < 300 and int(v) not in SHARED_VERBS
+                                    for v in _VERB_TEST.findall(before))
+                    ok = _KIND_TEST.search(before) or firm_verb
+                    why = "a line's actor compared before its kind (te_pa_l_akind) or a firm-only verb is tested"
+                else:
+                    ok = _VERB_TEST.search(before)
+                    why = "a line's target compared before its verb is tested"
+                if not ok and not any(t in before for t in VERB_TRIGGERS):
+                    found.append(Finding("kind_compare", f"te_pa_l_{cmp_.group(1)}", where, (rel, where), why))
+    return list({f.key: f for f in found}.values())
 
 
 def allowed(findings: list, allowlist: dict) -> tuple:
@@ -1574,7 +1702,8 @@ def main(argv=None) -> int:
     import test_pa_actor_reach as t   # the tables are the test's: the roots, the walk table, the allowlist
     m = model(args.mod)
     findings = (reach_findings(m, t.MA_ROOTS) + check_walk_table(m, t.WALKS) + firm_side_findings(m)
-                + text_findings(m, t.MA_ROOTS, t.MA_GUI_ROOTS) + gui_company_reads(m, t.MA_GUI_ROOTS))
+                + text_findings(m, t.MA_ROOTS, t.MA_GUI_ROOTS) + gui_company_reads(m, t.MA_GUI_ROOTS)
+                + ledger_compare_findings(m.root))
     allow = {**t.ALLOW, **t.TEXT_ALLOW}
     left, unused = allowed(findings, allow)
     for f in findings:

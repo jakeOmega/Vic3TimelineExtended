@@ -402,6 +402,71 @@ class TextTest(unittest.TestCase):
         self.assertNotIn("te_pa_ledger_row_gone", {f.what for f in reach.text_findings(self.m, MA_ROOTS, MA_GUI_ROOTS,
                                                                                          loc)})
 
+    def test_every_form_of_a_company_read_or_a_link_is_followed(self):
+        """S3's review: the forms the first check let through are found. In loc, a company read through the loc's own
+        form (SCOPE.sCompany), a concept linked as [Concept('concept_x', ...)] (its description is read), and an
+        inline hover (#tooltippable;tooltip:<key>, plain and with the tooltip tag), each planted in a different key a
+        movement's page draws, the hovered or linked key one that names firms. In the markup, FancyTooltip_Company in a
+        type that draws a movement actor, and a scripted GUI's ExecuteTooltip whose lines name firms."""
+        import dataclasses
+        import gui_test_helpers as g
+        loc = dict(self.loc)
+        planted = {   # key planted -> its text, the key the check must find
+            "te_pa_ma_page_griev_tt": ("Grievance [SCOPE.sCompany('te_pa_mv_firm').GetName]", "te_pa_ma_page_griev_tt"),
+            "te_pa_ma_page_fv": ("[Concept('concept_te_pa_favor','Favor')]: #v 1#!", "concept_te_pa_favor_desc"),
+            "te_pa_ma_page_stand": ("#tooltippable;tooltip:te_pa_how_posture Standing#!: #v 1#!", "te_pa_how_posture"),
+            "te_pa_ma_page_conn": ("#tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_pa_aw_pick Connections#!",
+                                   "te_pa_aw_pick"),
+        }
+        for key, (text, _found) in planted.items():
+            loc[key] = text
+        found = {f.what for f in reach.text_findings(self.m, MA_ROOTS, MA_GUI_ROOTS, loc)}
+        for key, (_text, want) in planted.items():
+            with self.subTest(planted=key):
+                if want != key:   # a hovered or linked key the set did not hold before
+                    self.assertNotIn(want, self.tset)
+                self.assertIn(want, found)
+        types = g.mod_types()
+        types["te_pa_ma_row"] = dataclasses.replace(
+            types["te_pa_ma_row"], body=types["te_pa_ma_row"].body + "\ntooltipwidget = { FancyTooltip_Company = {} }\n")
+        types["te_pa_ma_page_header"] = dataclasses.replace(
+            types["te_pa_ma_page_header"], body=types["te_pa_ma_page_header"].body
+            + "\ntooltip = \"[GetScriptedGui('te_pa_sa_inquiry_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope"
+              " ).End )]\"\n")
+        self.assertIn(("gui_company", "gui:te_pa_ma_row", "FancyTooltip_Company"),
+                      {f.key for f in reach.gui_company_reads(self.m, MA_GUI_ROOTS, types)})
+        tset = reach.text_set(self.m, MA_ROOTS, MA_GUI_ROOTS, self.loc, types)
+        self.assertIn("te_pa_sa_inquiry_does_tt",
+                      {f.what for f in reach.text_findings(self.m, MA_ROOTS, MA_GUI_ROOTS, self.loc, tset)})
+        # the templates the movement's markup uses are read with it
+        self.assertIn("template:te_pa_fontsize_row", reach.ma_gui_bodies(str(self.m.root), MA_GUI_ROOTS))
+
+
+class KindCompareTest(unittest.TestCase):
+    """S3's review: the engine logs "Left side and right side during comparison were of different types (left was
+    'political_movement', right was 'company')" at each comparison of a movement with a company (read in game on
+    2026-12-01, 192 lines in a few seconds from te_pa_page_recent_n, which a firm's page reads every frame, once a
+    movement actor's lines were in the ledger). In a walk over the ledger a line's actor is compared only after its kind
+    (te_pa_l_akind) or a firm-only verb is tested, and its target only after its verb (pa_actor_reach's
+    ledger_compare_findings)."""
+
+    def test_no_ledger_line_is_compared_across_kinds(self):
+        self.assertEqual([str(f) for f in reach.ledger_compare_findings(ROOT)], [])
+
+    def test_the_comparison_seen_in_game_is_found(self):
+        seen = ("te_pa_page_recent_n = {\n\tvalue = 0\n\tvar:te_pa_r_firm = {\n\t\towner = {\n\t\t\tevery_in_list = {\n"
+                "\t\t\t\tvariable = te_pa_ledger_view\n\t\t\t\tlimit = {\n\t\t\t\t\tvar:te_pa_l_known ?= 1\n"
+                "\t\t\t\t\tNOT = { has_variable = te_pa_l_gone }\n\t\t\t\t\tvar:te_pa_l_actor ?= root.var:te_pa_r_firm\n"
+                "\t\t\t\t}\n\t\t\t\tadd = 1\n\t\t\t}\n\t\t}\n\t}\n}\n")
+        found = reach.ledger_compare_findings(ROOT, {"common/script_values/planted.txt": seen})
+        self.assertEqual([(f.what, f.where) for f in found], [("te_pa_l_actor", "te_pa_page_recent_n")])
+        # guarded by the line's kind, or by a verb only a firm writes, it passes; by a shared posture verb it does not
+        for guard, finds in (("var:te_pa_l_akind ?= 2", False), ("NOT = { has_variable = te_pa_l_akind }", False),
+                             ("var:te_pa_l_verb ?= 126", False), ("var:te_pa_l_verb ?= 15", True)):
+            with self.subTest(guard=guard):
+                text = seen.replace("var:te_pa_l_actor ?=", guard + "\n\t\t\t\t\tvar:te_pa_l_actor ?=")
+                self.assertEqual(bool(reach.ledger_compare_findings(ROOT, {"common/x.txt": text})), finds)
+
 
 class ClassifierTest(unittest.TestCase):
     """The classifier's own regression: the inventory's twenty definitions checked by hand
