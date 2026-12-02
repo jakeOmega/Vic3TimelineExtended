@@ -22,10 +22,11 @@
 ###     with that key added; whichever file is read first wins, so with this
 ###     term CMF's full screens keep hiding the HUD if this file wins. Nothing
 ###     sets the key without CMF.
-###   - the Timeline Extended window's Full Screen: the full-screen frame's
-###     visible (gui/te_systems_window.gui; the played country, the window
-###     open, te_systems_window_wide), so the HUD hides exactly while the
-###     frame draws. Every route that closes the window clears
+###   - the Timeline Extended window's Full Screen: the visible of the
+###     full-screen frame's root (te_systems_window_fullscreen in
+###     gui/te_systems_window.gui; the played country, the window open,
+###     te_systems_window_wide), so the HUD hides exactly while the frame
+###     draws. Every route that closes the window clears
 ###     com_open_window, so the HUD comes back by each, though
 ###     te_systems_window_wide is remembered for the session.
 ### Vanilla leaves the treaty draft out of fullscreen_hide, a half-screen
@@ -34,7 +35,7 @@
 ###
 ### test_te_fullscreen_hud.py holds each to vanilla's (the fixture
 ### test_fixtures/vanilla_gui/block_windows.gui) plus these two terms, the
-### window's term to the frame's visible, And and Or to two arguments each.
+### window's term to the frame's root's visible, And and Or to two arguments each.
 ### A vanilla patch that changes the three: change them here.
 
 ### If the widget should NOT be visible in fullscreens, not taking the Treaty Draft panel into account.

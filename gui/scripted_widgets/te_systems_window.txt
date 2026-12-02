@@ -7,6 +7,8 @@
 # with its system tabs (its own five, and the ten it mirrors from vanilla panels):
 # its side panel in te_systems_window, its full screen in a root of its own,
 # te_systems_window_fullscreen, after it so the full screen draws on top.
+# Every root listed here carries a visible of its own: a root without one drew
+# nothing in game (2026-12-02, gui_modding_guide.md gotcha #56).
 gui/te_systems_window.gui = te_systems_window_launcher
 gui/te_systems_window.gui = te_systems_window
 gui/te_systems_window.gui = te_systems_window_fullscreen

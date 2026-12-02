@@ -873,10 +873,10 @@ CLEAR_OPEN = "[GetVariableSystem.Clear('com_open_window')]"
 # and a widget inside a hidden container is not read (gui_modding_guide.md
 # gotcha #56), so the frame was still at its default, shown, when the window
 # first opened. The instant hide did not cure it (owner, same day); the frame
-# now has a root of its own, always up (te_systems_window_fullscreen in
-# gui/te_systems_window.gui), so its visible is read while the window is closed.
-# The instant hide stays: since the frame's own visible now carries the open
-# state, a fade would also run on each closing from Full Screen.
+# now has a root of its own (te_systems_window_fullscreen in
+# gui/te_systems_window.gui) that carries the whole gate, the frame none, so the
+# frame shows and hides with its root. The instant hide stays, though with the
+# frame ungated it may never run.
 FRAME_CHANGES = [
     ("type fullscreen_block_window = widget {", "type te_fullscreen_block_window = widget {"),
     ('onclick = "[InformationPanelBar.OpenPreviousPanel]"', f'onclick = "{CLEAR_OPEN}"'),

@@ -76,9 +76,9 @@ class FrameTest(unittest.TestCase):
 
     def test_the_hide_is_instant(self):
         """Side Panel and closing take the frame away at once. The instant hide was first tried against the
-        flicker on the window's first opening (owner, 2026-12-02) and did not cure it: the frame's own root did
-        (test_te_systems_window.py, WideTest). It stays, since the frame's visible now carries the open state and
-        a fade would run on each closing from Full Screen. The show stays vanilla's, which ducks the world's
+        flicker on the window's first opening (owner, 2026-12-02) and did not cure it: the frame's own root,
+        which carries the whole gate, is the cure (test_te_systems_window.py, WideTest). It stays, though with
+        the frame ungated in that root it may never run. The show stays vanilla's, which ducks the world's
         sound."""
         states = {m.group(1): m.group(0) for m in re.finditer(r"state = \{\s*name = (_show|_hide)[^}]*\}", self.ours)}
         self.assertEqual(set(states), {"_show", "_hide"})
