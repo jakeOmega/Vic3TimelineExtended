@@ -122,3 +122,26 @@ te_pa_ma_cond_value = {
 		value = -1
 	}
 }
+
+# ---------------------------------------------------------------------------
+# What the tab and the window show (the chassis S3; gui/te_pa_widgets.gui, te_pa_ma_*)
+# ---------------------------------------------------------------------------
+
+# Country scope: how many movement actors the country has (its te_pa_ma_rows), the count beside the section's heading.
+# A short list: one movement of a type a country.
+te_pa_ma_tab_n = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ma_rows }
+		every_in_list = {
+			variable = te_pa_ma_rows
+			add = 1
+		}
+	}
+}
+
+# The dues hover's figure (te_pa_ma_inc_dues_tt): a year's dues at a tenth's support, as a share of the country's GDP.
+te_pa_ma_dues_share_tenth = {
+	value = te_pa_ma_dues_share
+	multiply = 0.1
+}
