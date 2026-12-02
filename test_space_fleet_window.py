@@ -288,6 +288,37 @@ class SlotsTest(unittest.TestCase):
                 for kind in ("fleets", "defences"):
                     self.assertIn(f'raw_text = "[{_sv(f"sr_disp_fl_{n}_fire_{kind}")}|1]"', _override(page, f"fp_fire_{kind}"))
 
+    def test_the_page_s_pursue_toggle(self):
+        """2026-11-25 design § 6 (the owner, 2026-12-02): Pursue, an order beside
+        the stance, on the page alone (the card's orders line is full): one
+        button, its slot's scripted GUI, reading On or Off by the slot's order,
+        under the stances in their first column and at their width."""
+        for n, page, card in zip(SLOTS, self.pages, self.cards):
+            with self.subTest(slot=n):
+                button = _override(page, "fp_pursue_button")
+                scope = f"AddScope( 'op', MakeScopeValue( '(CFixedPoint){n}' ) )"
+                for method in ("IsValid", "Execute", "IsValidTooltip", "ExecuteTooltip"):
+                    self.assertIn(f"GetScriptedGui('sr_fleet_pursue_sgui').{method}( GuiScope.SetRoot( "
+                                  f"JournalEntry.GetCountry.MakeScope ).{scope}.End )", button)
+                for block, value in (("fp_pursue_on_visible", 1), ("fp_pursue_off_visible", 0)):
+                    self.assertIn(f"EqualTo_CFixedPoint( {_sv(f'sr_disp_fl_{n}_pursue')}, '(CFixedPoint){value}' )",
+                                  _override(page, block))
+                self.assertNotIn("pursue", card)
+        toggle = _type_body(self.gui, "te_sr_pursue_toggle")
+        self.assertEqual(re.findall(r'text = "je_space_race_widget_fw_pursue_(\w+)"\s*block "pt_(\w+)"', toggle),
+                         [("on", "on"), ("off", "off")])
+        width = int(re.search(r"size = \{ (\d+) 26 \}", toggle).group(1))
+        choice = int(re.search(r"size = \{ (\d+) 26 \}", _type_body(self.gui, "te_sr_stance_choice")).group(1))
+        self.assertEqual(width, choice)
+        page = self.page_type
+        self.assertEqual(page.count("te_sr_pursue_toggle = {"), 1)
+        # After the four stances, in their column beside the Battle caption.
+        self.assertLess(page.index('text = "je_space_race_widget_fl_stance_4"'), page.index("te_sr_pursue_toggle = {"))
+        self.assertLess(page.index("te_sr_pursue_toggle = {"), page.index('text = "je_space_race_widget_fw_destination"'))
+        display = _read(DISPLAY)
+        self.assertRegex(display, r"sr_disp_fl_1_pursue = \{\s*value = 0\s*"
+                                  r"if = \{ limit = \{ sr_fl_1_pursuing = yes \} value = 1 \}\s*\}")
+
     def test_the_page_opens_on_the_picture_of_its_fleet_s_drive(self):
         """The owner, 2026-11-25: "include the fleet banner image (the era
         specific one)". Space Fleets' four pictures, in its order, at the size

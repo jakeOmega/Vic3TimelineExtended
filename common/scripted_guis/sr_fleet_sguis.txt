@@ -937,6 +937,47 @@ sr_fleet_set_stance_sgui = {
 	}
 }
 
+# A fleet's Pursue order (2026-11-25 design § 6; the owner, 2026-12-02): an
+# order beside the stance, off by default, on the Fleets window's page only
+# (the card's orders line is full). On, the fleet keeps fighting an enemy fleet
+# that breaks off, while it is faster; off, a broken enemy gets away. A fleet
+# at Avoid never pursues: the toggle stays open there (the setting is kept
+# for when it engages) and its hover says so. Like the stance, only with a
+# Space Command; in flight too. It takes effect at the next tick.
+sr_fleet_pursue_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_full_enabled = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sr_fl_req_space_command_tt
+			sr_sc_operational = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { sr_fl_op_check = { TEST = pursuing } }
+			custom_tooltip = sr_fl_pursue_off_tt
+		}
+		else = {
+			custom_tooltip = sr_fl_pursue_on_tt
+		}
+		hidden_effect = {
+			sr_fl_by_op = { DO = toggle_pursue }
+		}
+	}
+}
+
 # Space Command's build mix (the owner, 2026-11-25: - and + in the table's Mix
 # column; one button a role until then, stepping 0, 1, 2, 3, 0): scope:op the
 # role (gen_space_fleets.ROLE_CODE), scope:pick 1 a step off its weight, 2 a
