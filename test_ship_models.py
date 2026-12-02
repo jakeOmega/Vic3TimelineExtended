@@ -217,6 +217,21 @@ class ModelFilesTest(unittest.TestCase):
         expected = {name for model in GEN.MODELS.values() if model.damage for name in GEN.vfx_names(model).values()}
         self.assertEqual(named, expected)
 
+    def test_every_model_places_its_damage_fires(self):
+        """The template's damage fires burn at 1900s deck heights, inside a modern superstructure
+        (the destroyer's bridge): every model sets its own points, the same for every ship type on
+        the model, since its VFX entities are shared by stem."""
+        by_stem = {}
+        for name, model in GEN.MODELS.items():
+            self.assertIsNotNone(model.damage, f"{name}: add the model's points to DAMAGE")
+            by_stem.setdefault(model.stem, set()).add(model.damage)
+        for stem, points in by_stem.items():
+            self.assertEqual(len(points), 1, f"the ship types on {stem} disagree on its damage points")
+
+    def test_every_ship_type_has_a_model(self):
+        """Every ship type of the mod has a model of its own (#2228)."""
+        self.assertEqual([row[0] for row in GEN.SHIPS if len(row) < 3], [])
+
     def test_own_textures_exist_with_sides_a_multiple_of_four(self):
         for name, pm in PDXMESHES.items():
             for body in pm["meshsettings"].values():

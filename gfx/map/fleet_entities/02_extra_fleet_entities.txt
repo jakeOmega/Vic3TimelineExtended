@@ -422,13 +422,13 @@ ship_type_nuclear_submarine = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_submarine_damaged_entity"
+		entity = "te_submarine_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_submarine_damage_entity"
+		entity = "te_submarine_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -486,13 +486,13 @@ ship_type_stealth_attack_submarine = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_submarine_damaged_entity"
+		entity = "te_submarine_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_submarine_damage_entity"
+		entity = "te_submarine_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -566,13 +566,13 @@ ship_type_autonomous_swarm_submarine = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_submarine_damaged_entity"
+		entity = "te_submarine_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_submarine_damage_entity"
+		entity = "te_submarine_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -658,13 +658,13 @@ ship_type_nuclear_supercarrier = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_aircraftcarrier_damaged_entity"
+		entity = "te_carrier_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_aircraftcarrier_damage_entity"
+		entity = "te_carrier_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -859,13 +859,13 @@ ship_type_fleet_carrier = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_aircraftcarrier_damaged_entity"
+		entity = "te_carrier_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_aircraftcarrier_damage_entity"
+		entity = "te_carrier_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -1007,13 +1007,13 @@ ship_type_arsenal_ship = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_superdreadnought_damaged_entity"
+		entity = "te_capital_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_superdreadnought_damage_entity"
+		entity = "te_capital_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -1136,13 +1136,13 @@ ship_type_antimatter_battleship = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_superdreadnought_damaged_entity"
+		entity = "te_capital_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_superdreadnought_damage_entity"
+		entity = "te_capital_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -1273,13 +1273,13 @@ ship_type_hypersonic_missile_platform = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_superdreadnought_damaged_entity"
+		entity = "te_capital_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_superdreadnought_damage_entity"
+		entity = "te_capital_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -1413,13 +1413,13 @@ ship_type_stealth_battlecruiser = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_dreadnought_damaged_entity"
+		entity = "te_battlecruiser_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_dreadnought_damage_entity"
+		entity = "te_battlecruiser_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -1521,13 +1521,13 @@ ship_type_networked_air_defense_cruiser = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_lightcruiser_damaged_entity"
+		entity = "te_cruiser_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_lightcruiser_damage_entity"
+		entity = "te_cruiser_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -1626,13 +1626,13 @@ ship_type_swarm_coordination_vessel = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_lightcruiser_damaged_entity"
+		entity = "te_cruiser_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_lightcruiser_damage_entity"
+		entity = "te_cruiser_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -1758,13 +1758,13 @@ ship_type_amphibious_assault_ship = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_troopship_damaged_entity"
+		entity = "te_amphibious_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_troopship_damage_entity"
+		entity = "te_amphibious_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -1919,13 +1919,13 @@ ship_type_marine_assault_ship = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_troopship_damaged_entity"
+		entity = "te_amphibious_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_troopship_damage_entity"
+		entity = "te_amphibious_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -2104,13 +2104,13 @@ ship_type_expeditionary_sea_base = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_troopship_damaged_entity"
+		entity = "te_amphibious_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_troopship_damage_entity"
+		entity = "te_amphibious_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -2209,13 +2209,13 @@ ship_type_expeditionary_fast_transport = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_troopship_damaged_entity"
+		entity = "te_amphibious_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_troopship_damage_entity"
+		entity = "te_amphibious_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -2282,13 +2282,13 @@ ship_type_orbital_support_amphibious_mothership = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_troopship_damaged_entity"
+		entity = "te_amphibious_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_troopship_damage_entity"
+		entity = "te_amphibious_modern_damage_vfx_entity"
 		attach = yes
 	}
 

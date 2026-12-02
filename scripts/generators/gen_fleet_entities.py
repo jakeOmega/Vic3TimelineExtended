@@ -33,7 +33,7 @@ Re-run safe: overwrites the output file in place.
 
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -476,6 +476,49 @@ MODELS["te_carrier_modern_fleet"] = Model(
         ("mount_aft_p", (None, _CV_CIWS_STATIC, _CV_CIWS_STATIC)),
     )),
 )
+
+# Where each model's damage fires burn and its hits explode (Blender axes, as LOCATORS: x
+# port, y aft, z up), shared by every ship type on the model. The template's own points sit at
+# 1900s deck heights, inside a modern superstructure or a gunhouse; these keep each template's
+# stations along the ship where they can, raised onto a broad roof or deck (ray-cast on the
+# model's meshes) and moved clear of gunhouses, barrels and parking spots.
+DAMAGE = {
+    "te_destroyer_modern": _DESTROYER_DAMAGE,
+    # light cruiser: fore deck behind the gun, the bridge roof, the 01 level, the fantail
+    "te_cruiser_modern": Damage(
+        fires=((0.0, -3.7, 0.63), (0.2, -1.5, 1.31), (0.0, 0.5, 0.77), (0.0, 5.1, 0.53)),
+        hit=(0.0, 0.0, 0.77),
+    ),
+    # super-dreadnought: the deck between the forward barbettes and the close-in gun, the two
+    # superstructure roofs, the quarterdeck between the after mount's reach and its gun platform
+    "te_capital_modern": Damage(
+        fires=((0.0, -3.1, 0.68), (0.0, -1.0, 1.87), (0.0, 1.6, 1.60), (0.0, 5.25, 0.67)),
+        hit=(0.0, 0.0, 1.64),
+    ),
+    # dreadnought: the forecastle ahead of the first gun's muzzle, the bridge and after
+    # superstructure roofs, the deck between the hangar and the helicopter's spot
+    "te_battlecruiser_modern": Damage(
+        fires=((0.0, -5.9, 0.63), (0.0, -1.6, 1.87), (0.0, 1.1, 1.41), (0.0, 4.6, 0.63)),
+        hit=(0.2, 0.0, 1.87),
+    ),
+    # submarine (vanilla's has two fires): the sail's roof, above every fitting on it, and the
+    # deck aft of the after fittings
+    "te_submarine_modern": Damage(
+        fires=((0.0, -1.45, 0.63), (0.0, 0.45, 0.13)),
+        hit=(0.0, 0.1, 0.13),
+    ),
+    # carrier: the flight deck at the template's stations, its island fire on our island's roof
+    "te_carrier_modern": Damage(
+        fires=((0.0, -5.0, 1.01), (-1.1, 1.8, 1.83), (0.3, -1.8, 1.01), (0.0, 4.0, 1.01)),
+        hit=(0.0, 0.0, 1.01),
+    ),
+    # troop ship: the flight deck between landing spots, and the island's roof
+    "te_amphibious_modern": Damage(
+        fires=((0.0, -1.85, 0.79), (-0.67, 0.6, 1.37), (0.0, 1.15, 0.79), (0.3, 2.65, 0.79)),
+        hit=(0.1, -0.35, 0.79),
+    ),
+}
+MODELS = {name: replace(model, damage=DAMAGE.get(model.stem, model.damage)) for name, model in MODELS.items()}
 
 TEMPLATE_FAMILIES = {
     "ship_type_destroyer":         "Destroyer-class escorts",
