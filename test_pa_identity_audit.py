@@ -84,6 +84,12 @@ te_pa_org_fx_key = { owner = { any_scope_pop = { has_culture = british } } }
 te_pa_org_victim_line = 50
 te_pa_org_accepted_line = 70
 """,
+    # The modifiers the evasions above add: general, so that each fixture is flagged for its own form only (a name no
+    # static modifier has fails closed since #2258).
+    "common/static_modifiers/fx_modifiers.txt": """
+te_ev_curfew = { icon = gfx/x.dds state_construction_mult = -0.1 }
+te_ev_purge = { icon = gfx/x.dds state_construction_mult = -0.2 }
+""",
     "events/fx_events.txt": """
 namespace = te_pa_org
 te_pa_org.99 = {
@@ -207,6 +213,136 @@ te_pa_org_accepted_line = 80
 }
 
 
+# #2258's two holes: a call into vanilla, and what a modifier does. Each case here passed the audit before #2258 (the
+# walk stopped at a vanilla name, and an added modifier was not read). The vanilla helpers are vanilla's own, from the
+# committed snapshot: add_large_indian_radicals and add_small_european_radicals radicalize every culture of a heritage
+# group (`every_scope_culture`, `has_discrimination_trait_group`, `culture = prev`); on_wargoal_enforced_ezo_republic_effect
+# calls country_ezo_set_up_as_colony, which starts a mass migration of `cu:japanese`; free_from_exile_effect calls
+# character_carlist_or_legitimist_switch_effect, which tests `country_has_primary_culture = cu:spanish`;
+# modifier_grunderkrach_blame_minorities raises radicalism by acceptance status.
+HOLES = {
+    "common/scripted_effects/vx_effects.txt": """
+te_pa_osa_vx_helper = { add_large_indian_radicals = yes }
+te_pa_orgv_vx_helper = { add_small_european_radicals = yes }
+te_pa_osa_vx_deep = { te_pa_vx_mid = yes }
+te_pa_vx_mid = { on_wargoal_enforced_ezo_republic_effect = yes }
+te_pa_org_vx_named = { free_from_exile_effect = yes }
+te_pa_osa_vx_event = { trigger_event = { id = acceptance_events.1 days = 30 } }
+te_pa_orgv_vx_dispatch = { te_pa_vx_do = { DO = te_pa_vx_nowhere } }
+te_pa_vx_do = { $DO$ = yes }
+te_pa_osa_mx_accept = { add_modifier = { name = te_pa_mx_accept months = 12 } }
+te_pa_orgv_mx_blame = { owner = { every_scope_state = { add_modifier = { name = modifier_grunderkrach_blame_minorities years = 2 } } } }
+te_pa_osa_mx_deep = { te_pa_mx_step = yes }
+te_pa_mx_step = { te_pa_mx_add = { WHICH = te_pa_mx_assimilate } }
+te_pa_mx_add = { add_modifier = { name = $WHICH$ } }
+te_pa_osa_mx_pattern = { add_modifier = { name = te_pa_mx_$LEVEL$_mood } }
+te_pa_osa_mx_outside = { add_modifier = { name = $MOD$ months = 6 } }
+te_pa_orgv_mx_effect = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } owner = { add_culture_acceptance_modifier = { culture = prev.culture name = te_pa_mx_general } } } } }
+te_pa_osa_mx_enact = { add_enactment_modifier = { name = te_pa_mx_enact } }
+te_pa_osa_mx_missing = { add_modifier = { name = te_pa_mx_nowhere } }
+te_pa_osa_lx_caste = { activate_law = law_type:law_hindu_caste_enforced }
+te_pa_osa_lx_slavery = { start_enactment = law_type:law_slave_trade }
+te_pa_osa_lx_scope = { activate_law = scope:te_pa_lx_law }
+te_pa_osa_lx_copy = { copy_laws = scope:te_pa_lx_country }
+""",
+    "common/static_modifiers/mx_modifiers.txt": """
+te_pa_mx_accept = { icon = gfx/x.dds country_acceptance_shared_heritage_trait_add = -10 }
+te_pa_mx_assimilate = { icon = gfx/x.dds state_assimilation_mult = 0.5 }
+te_pa_mx_calm_mood = { icon = gfx/x.dds state_construction_mult = 0.1 }
+te_pa_mx_angry_mood = { icon = gfx/x.dds state_radicalism_increases_open_prejudice_mult = 0.2 }
+te_pa_mx_general = { icon = gfx/x.dds country_legitimacy_base_add = -1 }
+te_pa_mx_enact = { icon = gfx/x.dds country_enactment_success_chance_law_multicultural_add = 0.1 }
+te_pa_mx_handed = { icon = gfx/x.dds country_primary_culture_fervor_from_laws_add = 1 }
+""",
+    # a modifier's name handed to a state action from outside the organizations' script
+    "common/on_actions/mx_on_actions.txt": """
+on_monthly_pulse_country = { effect = { te_pa_osa_mx_outside = { MOD = te_pa_mx_handed } } }
+""",
+}
+
+EXPECTED_HOLES = {
+    # 1. vanilla helpers: each flag at the mod's call site
+    ("te_pa_osa_vx_helper", "b_arg"),         # a state action calls a vanilla helper that selects by heritage
+    ("te_pa_orgv_vx_helper", "c_arg"),        # a verb calls one: `culture = prev`, not the iterated pop's
+    ("te_pa_vx_mid", "a_literal"),            # vanilla two calls deep: a mass migration of cu:japanese ...
+    ("te_pa_vx_mid", "b_arg"),
+    ("te_pa_vx_mid", "b_effect"),             # ... and `create_mass_migration` itself
+    ("te_pa_org_vx_named", "a_literal"),      # a general effect reaching vanilla's `cu:spanish`, two calls deep
+    ("te_pa_osa_vx_event", "v_unresolved"),   # a vanilla event: the snapshot holds none, so it fails closed
+    ("te_pa_vx_do", "v_unresolved"),          # a dispatch to a name nothing defines
+    # 2. modifiers
+    ("te_pa_osa_mx_accept", "b_modifier"),    # acceptance by heritage
+    ("te_pa_orgv_mx_blame", "c_modifier"),    # vanilla's modifier: radicalism by acceptance status, from a verb
+    ("te_pa_mx_add", "b_modifier"),           # a helper two calls deep, the name its caller's argument
+    ("te_pa_osa_mx_pattern", "b_modifier"),   # a name built from a parameter: one of the names it can be acts by kind
+    ("te_pa_osa_mx_outside", "b_modifier"),   # the name handed in by an on-action
+    ("te_pa_orgv_mx_effect", "c_modifier"),   # a culture's acceptance modifier, even for the iterated pop's own
+    ("te_pa_osa_mx_enact", "b_modifier"),     # an enactment modifier for a citizenship law
+    ("te_pa_osa_mx_missing", "m_unresolved"),  # a name no static modifier has
+    # the law groups beyond citizenship and church and state
+    ("te_pa_osa_lx_caste", "b_law"),          # caste hegemony, from its laws' modifiers
+    ("te_pa_osa_lx_slavery", "b_law"),        # slavery, by hand
+    ("te_pa_osa_lx_scope", "b_law"),          # a law the audit cannot read
+    ("te_pa_osa_lx_copy", "b_law"),           # copy_laws
+}
+
+HOLES_ALLOWED = {
+    "common/scripted_effects/vok_effects.txt": """
+te_pa_osa_vok_general = { owner = { every_scope_state = { add_modifier = { name = te_pa_vok_curfew months = normal_modifier_time } } } }
+te_pa_osa_vok_vanilla_mod = { random_scope_state = { add_modifier = { name = modifier_call_of_the_frontier years = 1 } } }
+te_pa_osa_vok_helper = { je_strike_cleanup = yes }
+te_pa_osa_vok_trigger = { if = { limit = { ai_state_ambition_claim = yes } add_modifier = { name = te_pa_vok_curfew } } }
+te_pa_orgv_vok_movement = { add_modifier = { name = te_pa_vok_rally } }
+te_pa_osa_vok_param = { te_pa_vok_add = { WHICH = te_pa_vok_curfew } }
+te_pa_vok_add = { add_modifier = { name = $WHICH$ days = 30 } }
+te_pa_osa_vok_pattern = { add_modifier = { name = te_pa_vok_$LEVEL$_ig } }
+te_pa_osa_vok_dispatch = { te_pa_vok_do = { DO = je_strike_cleanup } te_pa_vok_do = { DO = abandon_revolution } }
+te_pa_vok_do = { $DO$ = yes }
+te_pa_osa_vok_law = { activate_law = law_type:law_censorship }
+te_pa_osa_vok_farm = { if = { limit = { var:te_pa_vok_agriculture > 0 } add_modifier = { name = te_pa_vok_curfew } } }
+""",
+    "common/scripted_triggers/vok_triggers.txt": """
+te_pa_org_vok_read = { ai_state_ambition_homeland = yes }
+""",
+    "common/static_modifiers/vok_modifiers.txt": """
+te_pa_vok_curfew = { icon = gfx/x.dds state_construction_mult = -0.1 state_migration_pull_mult = -0.2 }
+te_pa_vok_rally = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.1 political_movement_radicalism_add = 0.05 }
+te_pa_vok_low_ig = { icon = gfx/x.dds interest_group_approval_add = -1 }
+te_pa_vok_high_ig = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+}
+
+# The modifier types that act by kind of people, and some that do not although their names come close (the audit's
+# list, `acts_by_kind`; the full list is `kind_modifier_types`).
+KIND_TYPES = (
+    "country_acceptance_shared_heritage_trait_add", "country_acceptance_state_religion_add",
+    "country_japanese_cultural_acceptance_add", "country_dalit_cultural_acceptance_mult", "state_assimilation_mult",
+    "state_conversion_mult", "country_allow_assimilation_second_rate_citizen_bool", "country_wage_second_rate_citizen_mult",
+    "country_voting_power_violent_hostility_mult", "state_radicalism_increases_open_prejudice_mult",
+    "country_loyalism_increases_full_acceptance_mult", "country_fervor_target_polish_add",
+    "country_primary_culture_fervor_from_laws_add", "state_japanese_standard_of_living_add",
+    "state_pop_support_movement_cultural_minority_add", "state_pop_support_movement_hindu_nationalist_add",
+    "state_pop_support_movement_minority_rights_mult", "country_strata_outcastes_acceptance_max_add",
+    "country_dalit_education_access_mult", "state_non_homeland_mortality_mult", "state_violence_against_minorities_bool",
+    "country_non_state_religion_wages_mult", "power_bloc_leader_can_spread_culture_to_pb_bool",
+    "country_enactment_success_chance_law_multicultural_add", "country_enactment_success_chance_law_slave_trade_add",
+    "state_homeland_creation_threshold_add", "country_cross_heritage_assimilation_add",
+)
+GENERAL_TYPES = (
+    "state_migration_pull_mult", "state_migration_pull_add", "country_migration_restrictiveness_add",
+    "country_mass_migration_attraction_mult", "state_peasants_mass_migration_disallowed_bool",
+    "political_movement_pop_attraction_mult", "political_movement_radicalism_add",
+    "interest_group_ig_devout_pop_attraction_mult", "interest_group_approval_add", "country_legitimacy_base_add",
+    "country_authority_cost_add", "state_radicals_from_political_movements_mult", "country_radicals_from_legitimacy_mult",
+    "building_group_bg_agriculture_throughput_add", "state_lower_strata_standard_of_living_add",
+    "state_construction_mult", "power_bloc_invite_acceptance_add", "country_cultural_pull_mult",
+    "country_education_fervor_add", "country_enactment_success_chance_law_ministry_of_culture_add",
+    "country_enactment_success_chance_law_religious_schools_add", "country_te_budget_expense_culture_add",
+    "state_war_support_monthly_add_religion", "country_institution_ministry_of_religion_max_investment_add",
+    "country_other_country_socialist_economy_hostility_impact_add", "country_culture_merge_speed_mult",
+)
+
+
 def tree(files: dict) -> tempfile.TemporaryDirectory:
     tmp = tempfile.TemporaryDirectory()
     for rel, text in files.items():
@@ -246,6 +382,73 @@ class AllowedFormsTest(unittest.TestCase):
     def test_a_definition_outside_the_organizations_is_not_read(self):
         """te_pa_firm_outside holds a literal but no organization's definition reaches it."""
         self.assertNotIn("te_pa_firm_outside", {d for d, _r in flags_of(ALLOWED)})
+
+
+class VanillaAndModifiersTest(unittest.TestCase):
+    """#2258: the walk follows vanilla's helpers through the snapshot, and reads what a modifier does."""
+
+    def test_each_hole_fails(self):
+        self.assertEqual(flags_of(HOLES), EXPECTED_HOLES)
+
+    def test_a_vanilla_flag_names_the_mods_call_site(self):
+        with tree(HOLES) as root:
+            result = audit_mod.audit(mod_path=root, vanilla_dir=str(VANILLA))
+        deep = [f for f in result.flags if f.definition == "te_pa_vx_mid"]
+        self.assertTrue(deep)
+        for f in deep:
+            self.assertEqual((f.file, f.line), ("common/scripted_effects/vx_effects.txt", 5), f.message)
+            self.assertIn("through vanilla `on_wargoal_enforced_ezo_republic_effect`", f.message)
+            self.assertFalse(f.file.startswith("vanilla:"), "a flag never names a vanilla line to fix")
+        self.assertTrue(any("country_ezo_set_up_as_colony" in f.message for f in deep), "the chain is named")
+        self.assertEqual(result.vanilla_read > 0, True)
+
+    def test_the_vanilla_helpers_are_the_snapshots_own(self):
+        names = {name: node for name, _k, _rel, node in audit_mod.load_vanilla_definitions(str(VANILLA))}
+        words = audit_mod._words(names["add_large_indian_radicals"].value)
+        self.assertLessEqual({"every_scope_culture", "has_discrimination_trait_group"}, words)
+        self.assertIn("cu:japanese", audit_mod._words(names["country_ezo_set_up_as_colony"].value))
+        self.assertIn("on_wargoal_enforced_ezo_republic_effect", names)
+
+    def test_each_allowed_form_passes(self):
+        self.assertEqual(flags_of(HOLES_ALLOWED), set())
+
+    def test_a_vanilla_file_the_mod_replaces_is_not_read(self):
+        files = {"common/scripted_effects/00_victoria_scripted_effects.txt":
+                 "add_large_indian_radicals = { add_radicals = { value = 0.1 } }\n",
+                 "common/scripted_effects/vr_effects.txt": "te_pa_osa_vr = { add_large_indian_radicals = yes }\n"}
+        self.assertEqual(flags_of(files), set())
+
+    def test_a_vanilla_name_the_mod_also_defines_is_read_as_a_copy(self):
+        files = {"common/scripted_effects/vr_effects.txt":
+                 "add_large_indian_radicals = { add_radicals = { value = 0.1 } }\n"
+                 "te_pa_osa_vr = { add_large_indian_radicals = yes }\n"}
+        self.assertEqual(flags_of(files), {("te_pa_osa_vr", "b_arg")})
+
+    def test_the_modifier_types_that_act_by_kind(self):
+        keys = audit_mod.identity_keys(str(ROOT), str(VANILLA))
+        laws, _groups = audit_mod.law_tables(str(ROOT), str(VANILLA), keys)
+        for name in KIND_TYPES:
+            self.assertIsNotNone(audit_mod.acts_by_kind(name, keys, laws), name)
+        for name in GENERAL_TYPES:
+            self.assertIsNone(audit_mod.acts_by_kind(name, keys, laws), name)
+        listed = audit_mod.kind_modifier_types(str(ROOT), str(VANILLA))
+        self.assertLessEqual(set(KIND_TYPES), set(listed))
+        self.assertFalse(set(GENERAL_TYPES) & set(listed))
+        self.assertGreater(len(listed), 2500, "every culture's and religion's acceptance, fervor and standard of living")
+
+    def test_the_law_groups_that_act_by_kind(self):
+        keys = audit_mod.identity_keys(str(ROOT), str(VANILLA))
+        laws, groups = audit_mod.law_tables(str(ROOT), str(VANILLA), keys)
+        # by hand, and vanilla's own from its laws' modifiers (the mod's laws may add more)
+        self.assertLessEqual({"lawgroup_citizenship", "lawgroup_church_and_state", "lawgroup_slavery",
+                              "lawgroup_caste_hegemony", "lawgroup_edo_social_system", "lawgroup_colonization"},
+                             set(groups))
+        for general in ("lawgroup_free_speech", "lawgroup_internal_security", "lawgroup_policing",
+                        "lawgroup_trade_policy", "lawgroup_taxation", "lawgroup_economic_system"):
+            self.assertNotIn(general, groups)
+        self.assertLessEqual({"law_ethnostate", "law_state_religion", "law_slave_trade", "law_hindu_caste_enforced"},
+                             laws)
+        self.assertNotIn("law_censorship", laws)
 
 
 class RepositoryTest(unittest.TestCase):

@@ -285,21 +285,34 @@ AUDITS: tuple[Audit, ...] = (
         "pa_identity_audit",
         "The organizations' identity bar (Private Actors, the organizations design § 13.4): Organizations' verbs may "
         "select by acceptance status; nothing may select by a named culture or religion. In the organizations' "
-        "script and what it reaches (calls followed with their arguments, and the events it fires): a `cu:` or "
+        "script and what it reaches (calls followed with their arguments, into vanilla's scripted effects, triggers "
+        "and script values through `vanilla_parsed/` too, and the events it fires): a `cu:` or "
         "`rel:` literal, a culture or religion key as a value or a key, a `$CULTURE$` or `$RELIGION$` parameter, a "
         "culture or religion stored other than from the pop being iterated, or a call from anywhere in the mod that "
         "hands one of its definitions a culture or religion; in a state action, any culture, religion, homeland or "
-        "acceptance reading or argument, an effect that moves, kills or converts pops, or a change of a citizenship "
-        "or church-and-state law; in a verb or any other of its effects, an identity argument outside an iterator "
+        "acceptance reading or argument, an effect that moves, kills or converts pops, a change of a law of a group "
+        "that acts by kind of people (citizenship, church and state, slavery, and every group one of whose laws' "
+        "modifiers acts by kind), or a modifier added or removed whose lines act by kind of people (acceptance, "
+        "assimilation, conversion, a status, a culture's or a religion's own); in a verb or any other of its "
+        "effects, an identity argument outside an iterator "
         "over pops by acceptance against te_pa_org_victim_line or te_pa_org_accepted_line or not the iterated "
         "pop's own; in a verb, a removal of pops outside such an iterator below te_pa_org_victim_line, a "
-        "conversion, or a selection by a people held in a saved scope; and either line past its bound or not a "
-        "plain number. Target the organization (its holdings, leaders, Funds, legal standing), never the kind of "
+        "conversion, a selection by a people held in a saved scope, or a modifier that acts by kind; and either "
+        "line past its bound or not a plain number. It fails closed on what it cannot read: an event the mod does "
+        "not define (`v_unresolved`, the snapshot holds no events), a call built from a parameter that names "
+        "nothing, and a modifier name no static modifier has (`m_unresolved`). A flag in vanilla's text names the "
+        "mod's call site. Target the organization (its holdings, leaders, Funds, legal standing), never the kind of "
         "people.",
         note="The owner's bar (2026-12-01): an action may target the organization, even tyrannically, but not the "
              "kind of people. A read of identity in a trigger or a value is allowed outside a state action. "
              "`test_pa_identity_audit.py` holds a fixture of each forbidden and each allowed form, and each evasion "
-             "of the first version its review found.",
+             "of the first version its review found. Since #2258 it walks into vanilla through the committed "
+             "snapshot (no game install), reads each static modifier a state action or a verb adds or removes "
+             "against `acts_by_kind` (its words, statuses and families, and the types left out and why, are in the "
+             "module), and walks on from every call of a root made outside the organizations' script with that "
+             "call's arguments. It does not read what another entity an action starts carries (a journal entry's, "
+             "a decree's, a building's, a character trait's or an institution's own modifiers and effects), nor a "
+             "law's `on_activate` outside the hand-listed groups.",
     ),
     Audit(
         "change_variable_init_audit",
