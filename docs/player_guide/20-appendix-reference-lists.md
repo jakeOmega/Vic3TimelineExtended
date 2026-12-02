@@ -287,9 +287,9 @@ modifications](13-military.md#ships-and-ship-modifications).
 
 Each new ship's heavy armor, guns, propulsion and range modifications need a
 technology besides the ship's own, as the base game's heavy modifications do;
-the light and medium ones come with the ship. Each comes in the ship's era or
-the next, before the technology that makes the ship obsolete. See [Ships and
-ship modifications](13-military.md#ships-and-ship-modifications).
+the light and medium ones come with the ship. Each is of the ship's era or the
+next, and of an earlier era than the technology that makes the ship obsolete.
+See [Ships and ship modifications](13-military.md#ships-and-ship-modifications).
 
 | Ship | Heavy armor | Heavy guns | Heavy propulsion | Heavy range |
 |---|---|---|---|---|

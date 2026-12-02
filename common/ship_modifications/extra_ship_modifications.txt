@@ -47,8 +47,9 @@
 # to Arc Welding), propulsion an engine or power plant (Watertube Boiler to Oil
 # Turbine), range supply and provisioning (Canneries to Flash Freezing), guns
 # the ship's own weapons. A gate is of the ship's era or the next, is never one
-# of the ship's own prerequisites, and comes before the technology that makes
-# the ship obsolete. test_ship_modules.py checks all three and pins the table.
+# of the ship's own prerequisites, and is of an earlier era than the technology
+# that makes the ship obsolete. test_ship_modules.py checks all three and pins
+# the table.
 # =============================================================================
 
 

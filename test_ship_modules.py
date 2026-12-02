@@ -454,9 +454,9 @@ class TestHighModuleGates(unittest.TestCase):
                                      "a prerequisite of the ship's own technology")
 
     def test_gate_before_the_ships_obsolescence(self):
-        """A ship's heavy modules come before the technology that makes it
-        obsolete (its successor's): in an earlier era, or in the same era but
-        neither that technology nor after it in the tree."""
+        """A ship's heavy modules come in an earlier era than the technology
+        that makes it obsolete (its successor's), so a fully fitted ship never
+        waits on a technology researched after its replacement arrives."""
         types, mods, _, _, _ = _state()
         checked = 0
         for ship in ANALOGUE:
@@ -467,7 +467,7 @@ class TestHighModuleGates(unittest.TestCase):
                 module = mods[f"ship_mod_{ship}_{slot}_high"]
                 checked += 1
                 with self.subTest(ship=ship, slot=slot, obsolete=obsolete):
-                    self.assertLessEqual(_unlock_era(module), _unlock_era({"unlocking_technologies": obsolete}))
+                    self.assertLess(_unlock_era(module), _unlock_era({"unlocking_technologies": obsolete}))
                     for tech in _tech_list(module):
                         self.assertNotIn(obsolete, _ancestors(tech) | {tech})
         self.assertGreater(checked, 40, "no obsolete ships found: has is_obsolete changed shape?")
