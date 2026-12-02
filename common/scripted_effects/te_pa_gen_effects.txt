@@ -91485,6 +91485,10 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_org_talks_pen_$MV$ } remove_variable = te_pa_mam_org_talks_pen_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_cm_secret } } set_variable = { name = te_pa_mam_org_cm_secret_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_cm_secret } }
 		else_if = { limit = { has_variable = te_pa_mam_org_cm_secret_$MV$ } remove_variable = te_pa_mam_org_cm_secret_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_cm_asked } } set_variable = { name = te_pa_mam_fv_cm_asked_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_cm_asked } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_cm_asked_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_cm_asked_law } } set_variable = { name = te_pa_mam_fv_cm_asked_law_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_cm_asked_law } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_cm_asked_law_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_law_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_down_law } } set_variable = { name = te_pa_mam_org_down_law_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_down_law } }
 		else_if = { limit = { has_variable = te_pa_mam_org_down_law_$MV$ } remove_variable = te_pa_mam_org_down_law_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_back_law } } set_variable = { name = te_pa_mam_org_back_law_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_back_law } }
@@ -91837,6 +91841,10 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_org_talks_pen } remove_variable = te_pa_org_talks_pen }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_cm_secret_$MV$ } } set_variable = { name = te_pa_org_cm_secret value = scope:te_pa_home.var:te_pa_mam_org_cm_secret_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_cm_secret } remove_variable = te_pa_org_cm_secret }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_cm_asked_$MV$ } } set_variable = { name = te_pa_fv_cm_asked value = scope:te_pa_home.var:te_pa_mam_fv_cm_asked_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_cm_asked } remove_variable = te_pa_fv_cm_asked }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_cm_asked_law_$MV$ } } set_variable = { name = te_pa_fv_cm_asked_law value = scope:te_pa_home.var:te_pa_mam_fv_cm_asked_law_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_cm_asked_law } remove_variable = te_pa_fv_cm_asked_law }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_down_law_$MV$ } } set_variable = { name = te_pa_org_down_law value = scope:te_pa_home.var:te_pa_mam_org_down_law_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_down_law } remove_variable = te_pa_org_down_law }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_back_law_$MV$ } } set_variable = { name = te_pa_org_back_law value = scope:te_pa_home.var:te_pa_mam_org_back_law_$MV$ } }
@@ -92031,6 +92039,8 @@ te_pa_gen_ma_mirror_clear = {
 		if = { limit = { has_variable = te_pa_mam_org_talks_d2_$MV$ } remove_variable = te_pa_mam_org_talks_d2_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_org_talks_pen_$MV$ } remove_variable = te_pa_mam_org_talks_pen_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_org_cm_secret_$MV$ } remove_variable = te_pa_mam_org_cm_secret_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_cm_asked_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_cm_asked_law_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_law_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_org_down_law_$MV$ } remove_variable = te_pa_mam_org_down_law_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_org_back_law_$MV$ } remove_variable = te_pa_mam_org_back_law_$MV$ }
 		if = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }
@@ -92385,6 +92395,10 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_org_talks_pen_$MV$ } remove_variable = te_pa_mam_org_talks_pen_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_cm_secret_$MV$ } } set_variable = { name = te_pa_mam_org_cm_secret_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_cm_secret_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_cm_secret_$MV$ } remove_variable = te_pa_mam_org_cm_secret_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_cm_asked_$MV$ } } set_variable = { name = te_pa_mam_fv_cm_asked_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_cm_asked_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_cm_asked_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_cm_asked_law_$MV$ } } set_variable = { name = te_pa_mam_fv_cm_asked_law_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_cm_asked_law_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_cm_asked_law_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_law_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_down_law_$MV$ } } set_variable = { name = te_pa_mam_org_down_law_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_down_law_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_down_law_$MV$ } remove_variable = te_pa_mam_org_down_law_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_back_law_$MV$ } } set_variable = { name = te_pa_mam_org_back_law_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_back_law_$MV$ } }

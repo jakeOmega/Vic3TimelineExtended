@@ -637,6 +637,9 @@ te_pa_org_took_power_mark = {
 		te_pa_drop = { VAR = te_pa_mam_org_pt_ask_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_pt_law_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_talks_round_$MV$ }
+		# A2b's review: the fallen government's mark on the secret money it asked for (its scandal, not the new one's)
+		te_pa_drop = { VAR = te_pa_mam_fv_cm_asked_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_fv_cm_asked_law_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_talks_month_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_ai_supp_$MV$ }
 		# te_pa_org_took_any counts the types whose mark waits, so one type's read leaves another's to its own attach

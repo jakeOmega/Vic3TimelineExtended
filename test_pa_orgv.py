@@ -335,9 +335,11 @@ GOALS_EFFECTS_REL = "common/scripted_effects/te_pa_goals_effects.txt"
 
 # § 21.4's lists, the Union's verbs in A2a in their order; a verb another slice builds is skipped.
 # A2b (§ 21.4, § 21.5): the Demand and Recognition petitions head their aims' lists, Terms ends Resistance's; Sabotage
-# and Assassinate join Labor's Share's, Sabotage heads Resistance's, Assassinate is Defend Its Own's.
+# and Assassinate join Labor's Share's, Sabotage heads Resistance's, Assassinate is Defend Its Own's. Assassinate before
+# Sabotage in Labor's Share's (A2b's review, the coordinator's decision): behind it, it was never reached, since every
+# firm it may aim at is one Sabotage may; its 10% roll at the turn keeps it rare.
 VERB_LISTS = {301: ["demand", "campaign", "rally"], 302: ["recog", "rally"], 303: ["rally", "drive"],
-              306: ["strike", "drive", "boycott", "sabotage", "assassinate"], 304: ["sabotage", "terms"],
+              306: ["strike", "drive", "boycott", "assassinate", "sabotage"], 304: ["sabotage", "terms"],
               308: ["assassinate"]}
 # § 10.7's Union table: the stages each A2a verb is in the kit at, and A2b's two armed verbs.
 KIT = {"drive": {1, 2, 3}, "strike": {2, 3}, "boycott": {2}, "campaign": {1}, "sabotage": {4}, "assassinate": {4}}

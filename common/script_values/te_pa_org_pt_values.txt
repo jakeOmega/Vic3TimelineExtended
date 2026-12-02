@@ -221,14 +221,6 @@ te_pa_org_talks_next = {
 	value = te_history_month_index
 	add = 1
 }
-# An AI government's weight (mine, within § 10.8's order): it accepts the asks whole where no governing group stands
-# against its Demand's law, and otherwise counters once, dropping the Demand. A2b's review: the builder's 1 let an AI
-# government pledge a law one of its own groups opposes, which it would seldom pass in two years, and break the pledge
-# (Grievance +1, Favor -30, and its next terms worth 20 less for ten years); the AI keeps the pledges it gives (A1's
-# lesson), as its answer to a petition's Demand does (te_pa_org_pt_ai_answer: its governing groups' stance above 0), and
-# its Recognition lean reads the same count at 0 (te_pa_org_pt_ai_lean).
-te_pa_org_talks_ai_hostile_most = 0
-te_pa_org_talks_hostile_n = { value = te_pa_org_pt_demand_hostile_n }
 
 # ---------------------------------------------------------------------------
 # Call Off the Strike (§ 10.2): base 15, at the requests' price (A1b's te_pa_ofv_mult)
@@ -275,6 +267,12 @@ te_pa_org_cm_hidden_value = {
 	min = 0
 }
 te_pa_org_v_cm_secret = { value = 0 if = { limit = { has_variable = te_pa_org_cm_secret } value = var:te_pa_org_cm_secret } }
+# The government's mark on its secret money at an exposure (te_pa_org_cm_expose): what it asked for, no more than is at
+# risk now (A2b's review).
+te_pa_org_cm_asked_now = {
+	value = te_pa_fv_v_cm_asked
+	max = te_pa_org_v_cm_secret
+}
 te_pa_org_cm_secret_after_spend = {
 	value = te_pa_org_v_cm_secret
 	add = var:te_pa_cm_hidden

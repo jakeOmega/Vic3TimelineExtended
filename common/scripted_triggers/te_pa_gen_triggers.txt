@@ -10367,3 +10367,16 @@ te_pa_gen_od_open = {
 		AND = { var:$VAR$ ?= 5 owner = { te_pa_gen_law_open_law_pro_labor_ministry_of_labor = yes } }
 	}
 }
+
+# Scope: a political movement, an organization; VAR names a record field holding a Demand's number
+# (ORG_DEMAND_LAWS). That law has a governing interest group above neutral on it and none below (an AI
+# government's test before it pledges the law); false with no number.
+te_pa_gen_od_gov_keeps = {
+	OR = {
+		AND = { var:$VAR$ ?= 1 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_worker_protections value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_worker_protections value < neutral } } } } }
+		AND = { var:$VAR$ ?= 2 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_compulsory_primary_school value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_compulsory_primary_school value < neutral } } } } }
+		AND = { var:$VAR$ ?= 3 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_right_to_associate value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_right_to_associate value < neutral } } } } }
+		AND = { var:$VAR$ ?= 4 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_factory_councils value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_factory_councils value < neutral } } } } }
+		AND = { var:$VAR$ ?= 5 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_pro_labor_ministry_of_labor value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_pro_labor_ministry_of_labor value < neutral } } } } }
+	}
+}

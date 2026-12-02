@@ -219,10 +219,27 @@ class AiAnswerTest(unittest.TestCase):
             self.assertAlmostEqual(self.lean(3, terms_value=tv), lean_model(3, terms_value=tv))
 
     def test_it_never_pledges_a_law_its_government_does_not_want(self):
-        # the AI's answer grants a Demand only where it can be given and the governing groups' stance is above 0
+        # the AI's answer grants a petition that pledges a law only where it can be given and it would keep the pledge
+        # (A2b's review, the coordinator's decision): a Demand's law, and a Terms petition's Demand where the
+        # settlement would pledge it, each by one test, a governing group above neutral on the law and none below
         body = one_line(PT_EFFECTS, "te_pa_org_pt_ai_answer")
         self.assertIn("te_pa_org_pt_grantable = yes", body)
-        self.assertIn("NOT = { AND = { var:te_pa_org_pt_ask ?= 1 te_pa_gen_od_gov_stance <= 0 } }", body)
+        self.assertIn("te_pa_org_pt_ai_keeps = yes", body)
+        keeps = one_line(PT_TRIGGERS, "te_pa_org_pt_ai_keeps")
+        self.assertIn("limit = { var:te_pa_org_pt_ask ?= 1 } te_pa_gen_od_gov_keeps = { VAR = te_pa_org_pt_law }", keeps)
+        self.assertIn("limit = { var:te_pa_org_pt_ask ?= 3 te_pa_org_talks_ask_demand > 0 } "
+                      "te_pa_gen_od_gov_keeps = { VAR = te_pa_org_demand }", keeps)
+        # the settlement's else branch pledges the Demand on the same reading the AI tests
+        self.assertIn("limit = { te_pa_org_talks_ask_demand > 0 } set_local_variable = { name = te_pa_org_tk_1 value = 1 }",
+                      one_line(PT_EFFECTS, "te_pa_org_tk_set"))
+        # the generated test: for each law, a governing group above neutral and none below (the summed stance above 0
+        # with none opposed)
+        gen = text("common/scripted_triggers/te_pa_gen_triggers.txt")
+        for n, law in enumerate(SHIPPED_DEMAND_LAWS, 1):
+            self.assertIn(f"AND = {{ var:$VAR$ ?= {n} owner = {{ any_interest_group = {{ is_in_government = yes "
+                          f"law_stance = {{ law = law_type:{law} value > neutral }} }} NOT = {{ any_interest_group = {{ "
+                          f"is_in_government = yes law_stance = {{ law = law_type:{law} value < neutral }} }} }} }} }}",
+                          gen)
         # withheld, it stands aside with its reason (17)
         self.assertIn("name = te_pa_org_pt_why value = 17", body)
 
@@ -323,12 +340,12 @@ class TalksTest(unittest.TestCase):
                                     ("else_if", ["te_pa_org_talks_counter"]), ("else", ["te_pa_org_talks_break_off"])])
         ai = one_line(PT_EFFECTS, "te_pa_org_talks_ai")
         self.assertLess(ai.index("te_pa_org_talks_foe_governs = yes"), ai.index("te_pa_org_talks_ai_accepts = yes"))
-        # A2b's review: no governing group against the law, so an AI government keeps the pledge it gives (A1's lesson)
-        self.assertEqual(fig("te_pa_org_talks_ai_hostile_most"), 0)
-        # it accepts whole where its Demand is not asked, or no governing group stands against the law
+        # it accepts whole where its Demand is not asked, or it would keep the pledge (A2b's review: the petition's test,
+        # te_pa_gen_od_gov_keeps); otherwise it counters without the Demand
         accepts = one_line(PT_TRIGGERS, "te_pa_org_talks_ai_accepts")
         self.assertIn("NOT = { te_pa_org_talks_keeps = { A = 1 } }", accepts)
-        self.assertIn("te_pa_org_talks_hostile_n <= te_pa_org_talks_ai_hostile_most", accepts)
+        self.assertIn("te_pa_gen_od_gov_keeps = { VAR = te_pa_org_demand }", accepts)
+        self.assertIn("te_pa_org_talks_counter = { A = 1 }", ai)
 
     def test_break_off_costs(self):
         self.assertEqual((fig("te_pa_org_talks_break_griev"), fig("te_pa_org_talks_break_outrage")), (1, 5))
@@ -669,6 +686,76 @@ class ReviewTest(unittest.TestCase):
         state = one_line(PT_EFFECTS, "te_pa_org_talks_state")
         tail = state[state.index("else = { te_pa_org_talks_add = { A = 6 }"):]
         self.assertIn("if = { limit = { te_pa_org_talks_ask_amnesty > 0 } te_pa_org_talks_add = { A = 5 } }", tail)
+
+    def test_stand_down_needs_its_movement_against_the_law(self):
+        # the coordinator's decision: as the firms' (te_pa_fv_opposes), greyed with its reason otherwise
+        self.assertIn("te_pa_ofv_opposes = yes", one_line(PT_TRIGGERS, "te_pa_ofv_can_down"))
+        self.assertIn("te_pa_osa_row_is = { IS = te_pa_ofv_opposes TT = te_pa_ofv_opposes_tt }",
+                      one_line(PT_TRIGGERS, "te_pa_ofv_down_row"))
+        self.assertIn("law_enactment_stance = { law = owner.currently_enacting_law.type value < neutral }",
+                      one_line(PT_TRIGGERS, "te_pa_ofv_opposes"))
+        self.assertIn(" te_pa_ofv_opposes_tt:0 ", text(LOC_MISC))
+        # Back This Law is for the law, so it needs no such stance
+        self.assertNotIn("te_pa_ofv_opposes", one_line(PT_TRIGGERS, "te_pa_ofv_can_back"))
+
+    def test_its_own_campaign_never_goes_in_secret(self):
+        # the Union's kit table gives Campaign at Moderate alone; the branch for a Militant one is gone
+        campaign = one_line(ORGV_TRIGGERS, "te_pa_orgv_can_campaign")
+        self.assertNotIn("te_pa_v_stage", campaign)
+        self.assertIn("owner = { te_pa_ef_public = no }", campaign)
+        self.assertEqual(one_line(ORGV_TRIGGERS, "te_pa_orgv_kit_campaign").strip(" {}"), "te_pa_v_stage = 1")
+
+    def test_money_the_government_asked_for_brings_its_scandal(self):
+        # the firms' mark at each request's spend, and the firms' scandal at an exposure, first; one mechanism
+        for name in ("te_pa_ofv_back_spend", "te_pa_ofv_gov"):
+            self.assertIn("limit = { var:te_pa_spent ?= 1 } te_pa_fv_cm_mark = yes", one_line(PT_EFFECTS, name))
+        expose = one_line(PT_EFFECTS, "te_pa_org_cm_expose").strip()
+        self.assertTrue(expose.startswith("if = { limit = { has_variable = te_pa_fv_cm_asked } set_variable = { name = "
+                                          "te_pa_fv_cm_asked value = te_pa_org_cm_asked_now } te_pa_fv_cm_exposed = yes }"),
+                        expose[:200])
+        self.assertIn("value = te_pa_fv_v_cm_asked max = te_pa_org_v_cm_secret",
+                      one_line(PT_VALUES, "te_pa_org_cm_asked_now"))
+        # the mark goes with the money at its quarter, and waits with the record in the mirror
+        self.assertIn("te_pa_fv_cm_unmark = yes", one_line(PT_EFFECTS, "te_pa_org_cm_secret_quarter"))
+        self.assertLessEqual({"te_pa_fv_cm_asked", "te_pa_fv_cm_asked_law"}, set(cfg.ORG_RECORD_A2B))
+        # the scandal's notice names the organization; a firm's keeps its own
+        exposed = one_line("common/scripted_effects/te_pa_favor_effects.txt", "te_pa_fv_cm_exposed")
+        self.assertIn("limit = { te_pa_is_ma = yes } save_scope_as = te_pa_note_mv", exposed)
+        self.assertIn("post_notification = te_pa_org_cm_scandal", exposed)
+        self.assertIn("else = { save_scope_as = te_pa_note_firm", exposed)
+        notes = text(LOC_NOTES)
+        for key in ("name", "desc", "tooltip"):
+            self.assertIn(f"notification_te_pa_org_cm_scandal_{key}:", notes)
+        self.assertIn("te_pa_org_cm_scandal = {", text("common/messages/te_pa_messages.txt"))
+        # the requests' hover says so before the player buys it
+        hover = re.search(r'^ te_pa_ofv_cm_secret_tt:0 "(.*)"$', text(LOC_MISC), re.M).group(1)
+        self.assertIn("the scandal is ours", hover)
+        self.assertIn("te_pa_fv_k_scandal_limits", hover)
+        self.assertIn("te_pa_fv_k_scandal_public", hover)
+
+    def test_the_mirror_is_read_only_where_one_is_held(self):
+        # a labor movement below the founding floor in a country that never had a Union reads one or two fields a
+        # month, not the mirror's 340
+        attach = one_line("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_attach")
+        self.assertTrue(attach.strip().startswith("te_pa_gen_ma_type_do = { DO = te_pa_ma_mirror_read_held }"))
+        held = one_line("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_mirror_read_held")
+        self.assertIn("OR = { scope:te_pa_home = { has_variable = te_pa_mam_init_$MV$ } has_variable = te_pa_ma_born }",
+                      held)
+        self.assertIn("te_pa_gen_ma_mirror_read = { MV = $MV$ }", held)
+        # every mirror write sets the marker it tests (the record's te_pa_init, present at every write)
+        write = one_line("common/scripted_effects/te_pa_gen_effects.txt", "te_pa_gen_ma_mirror_write")
+        self.assertIn("set_variable = { name = te_pa_mam_init_$MV$ value = scope:te_pa_mam_actor.var:te_pa_init }", write)
+        # the suspend leaves te_pa_ma_born, so leftover fields are still read away
+        suspend = one_line("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_suspend")
+        self.assertNotIn("te_pa_ma_born", suspend)
+
+    def test_assassinate_before_sabotage_in_labors_share(self):
+        act = one_line(ORGV_EFFECTS, "te_pa_orgv_act")
+        share = act[act.index("var:te_pa_goal ?= 306"):act.index("var:te_pa_goal ?= 304")]
+        self.assertLess(share.index("V = assassinate"), share.index("V = sabotage"))
+        # a failed roll spends nothing, so the turn falls to Sabotage
+        self.assertIn("random = { chance = te_pa_orgv_assn_roll te_pa_orgv_assn_attempt = yes }",
+                      one_line(ORGV_EFFECTS, "te_pa_orgv_do_assassinate"))
 
     def test_a_sweep_holds_its_hundred_authority(self):
         # the modifier carries 1 (country_authority_cost_add); the multiplier is the total, 100 a Sweep (§ 10.5), not

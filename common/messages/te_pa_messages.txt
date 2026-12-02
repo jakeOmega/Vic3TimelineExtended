@@ -239,6 +239,16 @@ te_pa_org_pt_declared = {
 	color = neutral
 }
 
+# A2b's review (the coordinator's decision): secret campaign money the government asked one of the player's
+# organizations for has been exposed, and the scandal is the government's (te_pa_fv_cm_exposed, as te_pa_fv_scandal for
+# a firm's); the organization named on the country (te_pa_org_ev_stage).
+te_pa_org_cm_scandal = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
 te_pa_org_pl_broken = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"

@@ -3061,6 +3061,13 @@ def _od_open_test(key: str, law) -> str:
             f"any_law = {{ type = law_type:{key} law_is_available = yes }}")
 
 
+def _od_keeps_test(key: str, law) -> str:
+    """Country scope: a governing interest group stands above neutral on the law and none below it."""
+    return (f"any_interest_group = {{ is_in_government = yes law_stance = {{ law = law_type:{key} value > neutral }} }} "
+            f"NOT = {{ any_interest_group = {{ is_in_government = yes "
+            f"law_stance = {{ law = law_type:{key} value < neutral }} }} }}")
+
+
 def render_org_demand(plan: Plan) -> tuple[str, str, str]:
     """Organizations A2b (§ 10.4, § 21.5): an organization's Demand by its number in ORG_DEMAND_LAWS. Returns the values
     (its movement's Demand's number; the governing groups' stance on a numbered law), the triggers (a numbered law in
@@ -3102,6 +3109,11 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
         ("te_pa_gen_od_enacting", "is being enacted in its country", lambda key, law: f"is_enacting_law = law_type:{key}"),
         ("te_pa_gen_od_open", "is one its country could move to (the firms' test where the law is theirs too)",
          _od_open_test),
+        # A2b's review (the coordinator's decision, 2026-12-02): the one test an AI government makes before it pledges
+        # the law, a Demand's petition, a Terms petition's and the talks' alike: the governing groups' summed stance
+        # above 0 with none opposed, which is some governing group above neutral and none below it.
+        ("te_pa_gen_od_gov_keeps", "has a governing interest group above neutral on it and none below (an AI "
+         "government's test before it pledges the law)", _od_keeps_test),
     ):
         lines = _comment(
             f"Scope: a political movement, an organization; VAR names a record field holding a Demand's number "

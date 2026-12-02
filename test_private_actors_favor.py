@@ -702,9 +702,13 @@ class MarkAndScandalTest(unittest.TestCase):
         for name in ("te_pa_fv_back_spend_now", "te_pa_fv_req_gov"):
             body = flat(block(FX, name))
             self.assertIn("limit = { var:te_pa_spent ?= 1 } te_pa_fv_cm_mark = yes", body)
-        # a firm's own campaign money is never marked
+        # a firm's own campaign money is never marked; an organization's is, where the government asked for it (A2b's
+        # review, the coordinator's decision: Back This Law's and Back the Groups in Government's spends)
+        org = "common/scripted_effects/te_pa_org_pt_effects.txt"
+        for name in ("te_pa_ofv_back_spend", "te_pa_ofv_gov"):
+            self.assertIn("limit = { var:te_pa_spent ?= 1 } te_pa_fv_cm_mark = yes", flat(block(org, name)))
         for path in te_files("common"):
-            if path.name == "te_pa_favor_effects.txt":
+            if path.name in ("te_pa_favor_effects.txt", "te_pa_org_pt_effects.txt"):
                 continue
             self.assertNotIn("te_pa_fv_cm_mark", path.read_text(encoding="utf-8-sig"), path.name)
 
@@ -795,7 +799,8 @@ class MarkAndScandalTest(unittest.TestCase):
             for name, body in blocks(code(path.read_text(encoding="utf-8-sig"))):
                 if "name = te_pa_fv_cm_asked_law" in body:
                     writers.add(name)
-        self.assertEqual(writers, {"te_pa_fv_cm_mark"})
+        # and the movement mirror's read, which copies an organization's mark back as data (A2b's review)
+        self.assertEqual(writers, {"te_pa_fv_cm_mark", "te_pa_gen_ma_mirror_read"})
         self.assertIn("NOT = { var:te_pa_fv_cm_asked_law ?= 2 }", flat(block(FX, "te_pa_fv_cm_mark")))
         # under No Campaign Finance Laws or Unregulated Donations nothing is secret, so nothing is marked; one
         # exposure clears the mark, so it can't land twice

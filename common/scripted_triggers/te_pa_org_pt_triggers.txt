@@ -199,12 +199,32 @@ te_pa_org_talks_counter_paid = {
 	te_pa_v_fv >= te_pa_org_talks_counter_fv
 }
 # An AI government accepts its asks whole (§ 10.8's weights, mine in their figures): its Demand is not among them, or
-# no more of the governing groups stand against that law than te_pa_org_talks_ai_hostile_most; otherwise it counters
-# once, dropping the Demand, where its Favor pays for it, and breaks off where it cannot.
+# it would keep the pledge (te_pa_gen_od_gov_keeps: a governing group above neutral on the law and none below, its
+# answer to a Demand's test); otherwise it counters once, dropping the Demand, where its Favor pays for it, and breaks
+# off where it cannot. A2b's review (the coordinator's decision): the builder's weight let one opposed governing group
+# through, so an AI government pledged a law it would seldom pass and broke the pledge; the AI keeps the pledges it
+# gives (A1's lesson).
 te_pa_org_talks_ai_accepts = {
 	OR = {
 		NOT = { te_pa_org_talks_keeps = { A = 1 } }
-		te_pa_org_talks_hostile_n <= te_pa_org_talks_ai_hostile_most
+		te_pa_gen_od_gov_keeps = { VAR = te_pa_org_demand }
+	}
+}
+# An AI government's answer to a petition pledges a law only where it would keep the pledge (A2b's review, the
+# coordinator's decision): a Demand's, the law it names; a Terms petition's, its Demand where the settlement would
+# pledge it (te_pa_org_tk_set's else branch: te_pa_org_talks_ask_demand above 0). One test for all three
+# (te_pa_gen_od_gov_keeps: a governing group above neutral on the law and none below). Recognition pledges nothing.
+te_pa_org_pt_ai_keeps = {
+	trigger_if = {
+		limit = { var:te_pa_org_pt_ask ?= 1 }
+		te_pa_gen_od_gov_keeps = { VAR = te_pa_org_pt_law }
+	}
+	trigger_else_if = {
+		limit = {
+			var:te_pa_org_pt_ask ?= 3
+			te_pa_org_talks_ask_demand > 0
+		}
+		te_pa_gen_od_gov_keeps = { VAR = te_pa_org_demand }
 	}
 }
 
@@ -259,6 +279,16 @@ te_pa_ofv_affordable_calloff = {
 te_pa_ofv_enacting = {
 	te_pa_fv_enacting_n > 0
 }
+# Its movement is against the law being enacted (A2b's review, the coordinator's decision: Stand Down is offered only
+# against such a law, as the firms' needs te_pa_fv_opposes). The stance its militancy's enacting term reads
+# (te_pa_ml_enacting_value).
+te_pa_ofv_opposes = {
+	owner = { enacting_any_law = yes }
+	law_enactment_stance = {
+		law = owner.currently_enacting_law.type
+		value < neutral
+	}
+}
 # It has stood down on the law its country is enacting now (Stand Down, or Back This Law, which stands down first): it
 # gives no campaign money for this enactment (te_pa_orgv_can_campaign). A mark from an enactment that has ended matches
 # nothing, and goes at the settlement (te_pa_ofv_settled) or its quarter.
@@ -301,6 +331,7 @@ te_pa_ofv_can_down = {
 	te_pa_osa_live = yes
 	te_pa_osa_open_stage = yes
 	te_pa_ofv_enacting = yes
+	te_pa_ofv_opposes = yes
 	te_pa_ofv_stood_down = no
 	te_pa_ofv_affordable = { REQ = down }
 }
@@ -323,6 +354,7 @@ te_pa_ofv_down_row = {
 	te_pa_osa_row_ours = yes
 	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
 	te_pa_osa_row_is = { IS = te_pa_ofv_enacting TT = te_pa_ofv_enacting_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_opposes TT = te_pa_ofv_opposes_tt }
 	te_pa_osa_row_isnt = { IS = te_pa_ofv_stood_down TT = te_pa_ofv_not_stood_tt }
 	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_down TT = te_pa_ofv_afford_down_tt }
 }

@@ -402,12 +402,8 @@ te_pa_org_pt_ai_answer = {
 		limit = {
 			local_var:te_pa_org_ai_lean >= te_pa_ai_grant_line
 			te_pa_org_pt_grantable = yes
-			NOT = {
-				AND = {
-					var:te_pa_org_pt_ask ?= 1
-					te_pa_gen_od_gov_stance <= 0
-				}
-			}
+			# never a pledge it would not keep (A2b's review): where it would not, it stands aside (reason 17)
+			te_pa_org_pt_ai_keeps = yes
 		}
 		te_pa_org_pt_ai_why = { SHAPE = 1 }
 		te_pa_org_pt_grant = yes
@@ -878,6 +874,8 @@ te_pa_org_cm_secret_quarter = {
 		if = {
 			limit = { var:te_pa_org_cm_secret < te_pa_cm_secret_floor }
 			remove_variable = te_pa_org_cm_secret
+			# the government's mark on it goes with the money (as a firm's, te_pa_fv_quarter)
+			te_pa_fv_cm_unmark = yes
 		}
 	}
 }
@@ -897,6 +895,16 @@ te_pa_org_cm_expose_roll = {
 	}
 }
 te_pa_org_cm_expose = {
+	# A2b's review (the coordinator's decision, 2026-12-02): money its government asked for (te_pa_fv_cm_mark at Back
+	# This Law's and Back the Groups in Government's spend) lands on the government as a firm's does, the one scandal
+	# (te_pa_fv_cm_exposed), first, as te_pa_expose_cm calls it. Every pound of an organization's secret money was asked
+	# for (its own Campaign is Moderate's alone, where nothing goes in secret), so the mark is held to the pounds at risk
+	# now (te_pa_org_cm_asked_now), which fade at its quarter as the firms' mark does with their money. No clawback.
+	if = {
+		limit = { has_variable = te_pa_fv_cm_asked }
+		set_variable = { name = te_pa_fv_cm_asked value = te_pa_org_cm_asked_now }
+		te_pa_fv_cm_exposed = yes
+	}
 	save_scope_value_as = { name = te_pa_org_cm_sum value = var:te_pa_org_cm_secret }
 	te_pa_org_cm_reveal = yes
 	save_scope_value_as = { name = te_pa_l_size value = scope:te_pa_org_cm_sum }
@@ -1005,6 +1013,11 @@ te_pa_ofv_back_spend = {
 			set_variable = { name = te_pa_cm_lawside value = 1 }
 			te_pa_campaign_spend = { SIZE = full }
 			remove_variable = te_pa_cm_lawside
+			# its secret part asked for by the government: the firms' mark (te_pa_fv_cm_mark), the scandal's at exposure
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				te_pa_fv_cm_mark = yes
+			}
 		}
 		remove_variable = te_pa_stake_law
 		remove_variable = te_pa_stake_trade
@@ -1115,6 +1128,11 @@ te_pa_ofv_gov = {
 		set_variable = { name = te_pa_cm_gov value = 1 }
 		te_pa_campaign_spend = { SIZE = full }
 		remove_variable = te_pa_cm_gov
+		# its secret part asked for by the government (as Back This Law's)
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			te_pa_fv_cm_mark = yes
+		}
 	}
 	hidden_effect = {
 		te_pa_row_sync = yes

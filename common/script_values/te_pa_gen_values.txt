@@ -24066,6 +24066,8 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_talks_d2 } add = 1 }
 	if = { limit = { has_variable = te_pa_org_talks_pen } add = 1 }
 	if = { limit = { has_variable = te_pa_org_cm_secret } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_cm_asked } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_cm_asked_law } add = 1 }
 	if = { limit = { has_variable = te_pa_org_down_law } add = 1 }
 	if = { limit = { has_variable = te_pa_org_back_law } add = 1 }
 }

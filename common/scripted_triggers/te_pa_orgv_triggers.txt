@@ -109,16 +109,16 @@ te_pa_orgv_can_boycott = {
 	te_pa_orgv_affordable = yes
 	owner = { any_company = { te_pa_orgv_tgt_town = yes } }
 }
-# Campaign: its group to give to (te_pa_ma_ig, its turn's reading), money it may give (open, or past Moderate in secret,
-# where Publicly Funded Elections leave nothing open: slice A2b, te_pa_cm_hidden_value, § 21.7), a full campaign's
-# price, and not stood down on the law being enacted (A2b's Stand Down and Back This Law, § 10.2).
+# Campaign: its group to give to (te_pa_ma_ig, its turn's reading), money it may give openly (not under Publicly Funded
+# Elections), a full campaign's price, and not stood down on the law being enacted (A2b's Stand Down and Back This Law,
+# § 10.2). The Union campaigns at Moderate alone (the design's Union table, § 10.7: Campaign in the Moderate row, not the
+# Militant), so its own Campaign never goes in secret; A2b's review removed a branch for a Militant Union under Publicly
+# Funded Elections that the kit never reached (the coordinator's decision). Its secret money comes only through the
+# government's requests (te_pa_ofv_back, te_pa_ofv_gov).
 te_pa_orgv_can_campaign = {
 	te_pa_orgv_kit_campaign = yes
 	has_variable = te_pa_ma_ig
-	OR = {
-		owner = { te_pa_ef_public = no }
-		te_pa_v_stage >= 2
-	}
+	owner = { te_pa_ef_public = no }
 	te_pa_v_funds >= te_pa_cm_cost_full_value
 	te_pa_ofv_stood_down = no
 }

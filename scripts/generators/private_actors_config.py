@@ -268,8 +268,10 @@ ORG_RECORD_A2B: tuple = (
     *ORG_RECORD_A2B_STAMPS, "te_pa_org_pt_ask", "te_pa_org_pt_law", "te_pa_org_pl_law",
     "te_pa_org_talks_round", "te_pa_org_talks_a1", "te_pa_org_talks_a2", "te_pa_org_talks_a3",
     "te_pa_org_talks_d1", "te_pa_org_talks_d2", "te_pa_org_talks_pen",
-    # its secret campaign money at risk, pounds (§ 21.7; te_pa_org_cm_secret_add, faded at its quarter)
-    "te_pa_org_cm_secret",
+    # its secret campaign money at risk, pounds (§ 21.7; te_pa_org_cm_secret_add, faded at its quarter), and the
+    # government's mark on what it asked for and the law it was asked under (te_pa_fv_cm_mark, the firms' own: A2b's
+    # review, the scandal at an exposure)
+    "te_pa_org_cm_secret", "te_pa_fv_cm_asked", "te_pa_fv_cm_asked_law",
     # Stand Down's and Back This Law's marks: the law being enacted they were asked on (te_pa_fv_enacting_n's number)
     "te_pa_org_down_law", "te_pa_org_back_law",
 )

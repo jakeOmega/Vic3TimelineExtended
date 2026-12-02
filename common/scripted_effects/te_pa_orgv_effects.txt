@@ -145,12 +145,15 @@ te_pa_orgv_act = {
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 306 }
-		# Labor's Share: Strike, Drive, Boycott, then at Armed Sabotage and Assassinate (slice A2b's).
+		# Labor's Share: Strike, Drive, Boycott, then at Armed Assassinate and Sabotage (slice A2b's). Assassinate before
+		# Sabotage (the coordinator's decision on A2b's review, 2026-12-02): every firm it may aim at is one Sabotage may,
+		# so behind Sabotage it was never reached; its own 10% roll and five years' wait keep it rare, and a turn whose
+		# roll fails falls to Sabotage (nothing spent, te_pa_orgv_try).
 		te_pa_orgv_try = { V = strike }
 		te_pa_orgv_try = { V = drive }
 		te_pa_orgv_try = { V = boycott }
-		te_pa_orgv_try = { V = sabotage }
 		te_pa_orgv_try = { V = assassinate }
+		te_pa_orgv_try = { V = sabotage }
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 304 }
