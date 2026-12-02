@@ -15,7 +15,10 @@ here, by scripts/analysis/pa_actor_reach.py, not by a clean log:
 - no firm's path calls a movement actor's own definitions (te_pa_ma_*, te_pa_gen_ma_*) outside the movement's side of a
   kind gate or a political movement's scope (§ 7.7, 1);
 - the classifier still classes the inventory's twenty definitions checked by hand as the hand did, and finds each kind
-  of finding on the firm's code it is known to be in, so a fault that blinds it fails here.
+  of finding on the firm's code it is known to be in, so a fault that blinds it fails here;
+- (the chassis S3, § 7.6) what a player reads of a movement actor, the text the reach and the GUI types that draw one
+  (MA_GUI_ROOTS) reach, says no "firm" or "company" and reads no company, and those types read no company (TextTest,
+  shown to fail on a planted key).
 
 A finding that may stand goes in ALLOW, keyed (kind, definition, what), with the reason; a row no finding uses fails.
 
@@ -106,6 +109,21 @@ ALLOW = {
     ("databound", "te_pa_v_sn_wage", "var:te_pa_sn_wage"):
         "A firm's wage term of Standing (the wage share at its works): guarded, 0 on a movement actor, which has no works.",
 }
+
+# The GUI types that draw a movement actor (the chassis S3, gui/te_pa_widgets.gui): the tab's section (its rows, and
+# their arrow), the window's list, a page (its Recent among it) and a ledger line, which the tab's ledger and the page
+# draw by the entry's kind. The text check reads them and every type they draw. Each slice that adds a type a movement
+# actor's row, page or ledger line draws adds it here.
+MA_GUI_ROOTS = (
+    "te_pa_ma_roster_panel",
+    "te_pa_ma_actor_list",
+    "te_pa_ma_page",
+    "te_pa_ma_ledger_row",
+)
+
+# ("text", "text set", loc key) -> why its wording may stand where a movement actor's is read. Empty: every key the
+# text set holds is the movement's own or says nothing of firms (S3).
+TEXT_ALLOW: dict = {}
 
 # The walk table (§ 7.3): every walk over companies, or over a list of them, in a Private Actors definition, by its
 # definition and iterator, one class a site in the order the sites stand (a generated definition whose count follows
@@ -305,6 +323,84 @@ class ReachTest(unittest.TestCase):
     def test_the_model_builds_in_good_time(self):
         """The design aims under 20 seconds; a slow machine gets twice that."""
         self.assertLess(self.seconds, 40)
+
+    def test_a_write_counts_only_on_the_side_of_the_gate_the_reach_walks(self):
+        """The data-bound rule (reach_findings) passes a read only when the reach itself writes the variable, not when
+        it entered a definition that writes it somewhere (the chassis S3, S2's review): te_pa_row_sync is entered on a
+        movement's path, and the fields only its firm branch writes are not written there."""
+        r = reach.Reach(self.m, "movement")
+        r.run(MA_ROOTS)
+        self.assertIn("te_pa_row_sync", r.reached)
+        self.assertIn("te_pa_r_inc_dues", r.writes)
+        for firms in ("te_pa_r_power", "te_pa_r_goal", "te_pa_r_cn_n"):
+            with self.subTest(field=firms):
+                self.assertNotIn(firms, r.writes)
+
+
+class TextTest(unittest.TestCase):
+    """§ 7.6, the chassis S3: what a player reads of a movement actor says no "firm" or "company" and reads no company.
+    The text set is the loc fields the movement reach walks, the ledger lines of the verbs it writes, and the keys the
+    GUI types that draw a movement actor (MA_GUI_ROOTS and the types they draw) name, followed through splices, named
+    keys, GetCustom and concept links. A key whose wording may stand goes in TEXT_ALLOW with the reason."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gui_test_helpers as g
+        cls.m, _ = build()
+        cls.loc = g.load_loc()
+        cls.tset = reach.text_set(cls.m, MA_ROOTS, MA_GUI_ROOTS, cls.loc)
+
+    def test_a_movement_actors_text_says_no_firm(self):
+        found = reach.text_findings(self.m, MA_ROOTS, MA_GUI_ROOTS, self.loc, self.tset)
+        left = [str(f) for f in found if f.key not in TEXT_ALLOW]
+        self.assertEqual(left, [], "a movement actor's text names a firm or reads a company: give the movement its own "
+                                   "key (a te_pa_ma_* widget, or a line switched by the entry's kind), reword the shared "
+                                   "key, or list it in TEXT_ALLOW with the reason")
+        _left, unused = reach.allowed(found, TEXT_ALLOW)
+        self.assertEqual(unused, [], "a TEXT_ALLOW row no finding uses: drop it")
+
+    def test_no_widget_that_draws_a_movement_actor_reads_a_company(self):
+        """S2's review, point 4: a company read on a movement returns nothing, with no log line."""
+        self.assertEqual([str(f) for f in reach.gui_company_reads(self.m, MA_GUI_ROOTS)], [])
+
+    def test_the_set_holds_the_rows_page_and_ledger_lines(self):
+        for key in ("te_pa_ma_row_dues", "te_pa_ma_page_posture_tt", "te_pa_ma_ledger_row_named",
+                    "te_pa_ma_ledger_row_gone", "te_pa_ma_roster_header", "te_pa_ma_inc_dues_tt",
+                    # the verbs a movement actor's path writes: the AI's posture (shared), weakening, a new voice
+                    "te_pa_ledger_verb_14", "te_pa_ledger_verb_15", "te_pa_ledger_verb_16", "te_pa_ledger_verb_343",
+                    "te_pa_ledger_verb_344", "te_pa_ledger_ma_voice_named",
+                    # shared keys the page draws, and what they splice
+                    "te_pa_aw_recent_none", "te_pa_ledger_row_tt", "te_pa_ledger_row_ago_tt", "te_pa_posture_favored"):
+            with self.subTest(key=key):
+                self.assertIn(key, self.tset)
+        # switched by kind: the firm's ledger row and its verbs are no movement actor's
+        for key in ("te_pa_ledger_row_named", "te_pa_ledger_row_gone", "te_pa_ledger_row_unknown", "te_pa_ledger_verb_1",
+                    "te_pa_ledger_verb_9", "te_pa_aw_pick", "te_pa_row_funds_tt"):
+            with self.subTest(switched=key):
+                self.assertNotIn(key, self.tset)
+        self.assertGreater(len(self.tset), 70)
+
+    def test_a_firm_word_planted_in_the_set_fails(self):
+        """The check is shown to fail: a firm's word or a company read planted in a key of each source (a verb the turn
+        writes, a shared verb, the movement's ledger row, a shared label the page draws, a key one splices) is found;
+        the same planted in the firm's own ledger row, which a movement actor's line no longer draws, is not."""
+        planted = {
+            "te_pa_ledger_verb_343": "is weakening, as a failing firm does",
+            "te_pa_ledger_verb_14": "is now $te_pa_posture_favored$ by the state, as its companies are",
+            "te_pa_ma_ledger_row_named": "#b [ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.GetName]#!",
+            "te_pa_aw_recent_none": "Nothing recorded of the firm lately.",
+            "te_pa_posture_restrained": "Restrained, as a firm",
+        }
+        for key, text in planted.items():
+            with self.subTest(planted=key):
+                loc = dict(self.loc)
+                loc[key] = text
+                found = reach.text_findings(self.m, MA_ROOTS, MA_GUI_ROOTS, loc)
+                self.assertIn(key, {f.what for f in found})
+        loc = dict(self.loc)
+        loc["te_pa_ledger_row_gone"] = "#b A dissolved firm#! (a firm's line alone)"
+        self.assertNotIn("te_pa_ledger_row_gone", {f.what for f in reach.text_findings(self.m, MA_ROOTS, MA_GUI_ROOTS,
+                                                                                         loc)})
 
 
 class ClassifierTest(unittest.TestCase):

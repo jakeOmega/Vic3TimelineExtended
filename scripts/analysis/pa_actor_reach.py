@@ -26,6 +26,11 @@ THIS, and a read the engine supports for a company and not for a political movem
   sibling or the reason it has none (§ 7.3). A site not in the table, or a table row no site has, is a finding.
 * **The firm side** (§ 7.7, 1): no definition calls a movement actor's own (``te_pa_ma_*``, ``te_pa_gen_ma_*``)
   outside the movement side of a kind gate, a political movement's scope, or a movement on-action.
+* **The text** (§ 7.6, the chassis S3): what a player reads of a movement actor (``text_set``: the loc fields the
+  movement reach walks, the ledger lines of the verbs it writes, and what the GUI types that draw a movement actor,
+  ``test_pa_actor_reach.py``'s ``MA_GUI_ROOTS``, name, all the way down through splices, named keys, GetCustom and
+  concept links) says no "firm" or "company" and reads no company (``text``); and no such GUI type reads a company
+  (``gui_company``).
 
     .venv/bin/python scripts/analysis/pa_actor_reach.py            # the reach test's findings, with chains
     .venv/bin/python scripts/analysis/pa_actor_reach.py --classes  # every definition's class, as CSV on stdout
@@ -1026,6 +1031,8 @@ class Reach:
         self.reached: set = set()            # definitions entered
         self.reads: dict = {}                # variable read on the actor -> first chain
         self.writes: set = set()             # variables written in the reach
+        self.loc_keys: dict = {}             # a loc field's key (LOC_FIELDS) in the reach -> first chain
+        self.verbs: dict = {}                # a ledger verb the reach writes (te_pa_l_verb = N) -> first chain
 
     def _flip(self, g):
         return g if self.side == "movement" else {"yes": "no", "no": "yes"}.get(g, g)
@@ -1041,9 +1048,8 @@ class Reach:
             site = walk_root(self.m, name)
             if site is not None:
                 # a walk's body (the chassis's sibling walks, § 7.3): entered with its element as THIS. Only the body
-                # runs on the movement, so the definition that holds it is not counted as reached: what that definition
-                # writes elsewhere (te_pa_teardown removes a firm's te_pa_n_failing) must not pass a read of it on the
-                # movement's path as written (reach_findings' data-bound rule)
+                # runs on the movement, so the definition that holds it is not counted as reached, and only what the
+                # body writes counts as written (reach_findings' data-bound rule reads r.writes alone)
                 self.walk(site[1].block or [], sc, [sc], {}, [name])
             else:
                 self.call(name, sc, {}, [])
@@ -1190,6 +1196,10 @@ class Reach:
             k = self.subst(k, args)
             if k.startswith('"'):
                 continue
+            if k in LOC_FIELDS and isinstance(v, str):
+                key = self.subst(v, args).strip('"')
+                if key and "$" not in key:
+                    self.loc_keys.setdefault(key, chain)
             # the kind gate
             if k in ("if", "trigger_if") and isinstance(v, list):
                 other, exact = _limit_gate(v) if self.side == "movement" else _limit_gate_firm(v)
@@ -1286,6 +1296,10 @@ class Reach:
         if name and not glob:
             if write:
                 self.writes.add(name)
+                if name == "te_pa_l_verb":
+                    verb = next((self.subst(c.val, args) for c in v if c.key == "value" and isinstance(c.val, str)), "")
+                    if NUM.match(verb):
+                        self.verbs.setdefault(int(verb), chain)
                 if timed and scope in ("MA", "company"):
                     self.add("timed", f"{name} ({timed[0]})", chain,
                              "a timed mark on the actor: days/months/years never expire on a movement")
@@ -1390,13 +1404,15 @@ def movement_walks(m: Model) -> dict:
 def reach_findings(m: Model, roots: dict) -> list:
     """The movement reach's findings (direct, databound, walker, timed), each with its chain from the root. A variable
     read on the actor is data-bound when every definition that writes it on an actor is movement-bound (above) and
-    nothing in the reach writes it."""
+    nothing in the reach writes it. "Writes it" is what the reach itself walked (r.writes, which follows the kind gate's
+    movement side), never that a writer was entered at all: te_pa_row_sync is entered through its movement branch, and
+    a field only its firm branch writes is not written on the movement's path (the chassis S3; S2's review)."""
     r = Reach(m, "movement")
     found = r.run(roots)
     writers = writers_index(m)
     for var, chain in sorted(r.reads.items()):
         ws = {w for w in writers.get(var, set()) if not w.startswith(MA_PREFIXES)}
-        if not ws or var in r.writes or ws & r.reached:
+        if not ws or var in r.writes:
             continue
         if all(movement_bound(m, w) for w in ws):
             found.append(Finding("databound", f"var:{var}", chain[-1], tuple(chain),
@@ -1444,6 +1460,88 @@ class _CallSpy(Reach):
         pass
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# The text check (§ 7.6, the chassis S3): what a player reads of a movement actor
+# ---------------------------------------------------------------------------------------------------------------
+
+LEDGER_LINE = "te_pa_ledger_line"
+CONCEPT_LINK = re.compile(r"\[concept_(\w+)")
+_VERB_KEY = re.compile(r"te_pa_ledger_verb_(\d+)(?:_\w+)?")
+
+
+def text_set(m: Model, roots: dict, gui_roots, loc: dict | None = None) -> dict:
+    """{loc key: chain} of the text a movement actor's path reaches, each key with the first chain to it: (1) the loc
+    fields (LOC_FIELDS) of what the movement reach walks; (2) the ledger lines of the verbs it writes (te_pa_l_verb =
+    N, its arguments put in), which are what te_pa_ledger_line renders for its entries, and the fallback; (3) the keys
+    the GUI types that draw a movement actor (gui_roots and every type they draw) name, render through GetCustom or
+    splice; then every key those splice ($key$), name ('key'), render through GetCustom or link as a concept (its
+    name and its description), all the way down. te_pa_ledger_line renders only the reached verbs' lines here: the
+    firms' verbs are never a movement actor's."""
+    import gui_test_helpers as g
+    root = str(m.root)
+    loc = g.load_loc(str(m.root / "localization" / "english")) if loc is None else loc
+    r = Reach(m, "movement")
+    r.run(roots)
+    custom = g.custom_loc(root)
+    custom[LEDGER_LINE] = sorted(k for k in custom.get(LEDGER_LINE, ())
+                                 if k == "te_pa_ledger_verb_unknown"
+                                 or (_VERB_KEY.fullmatch(k) and int(_VERB_KEY.fullmatch(k).group(1)) in r.verbs))
+    start: dict = {}
+    for key, chain in sorted(r.loc_keys.items()):
+        if key in loc:
+            start.setdefault(key, tuple(chain))
+    for verb, chain in sorted(r.verbs.items()):
+        for key in custom[LEDGER_LINE]:
+            mm = _VERB_KEY.fullmatch(key)
+            if mm and int(mm.group(1)) == verb:
+                start.setdefault(key, tuple(chain) + (f"verb {verb}",))
+    types = g.mod_types(root)
+    for t in sorted(g.type_closure(set(gui_roots), types)):
+        for key in sorted(g.gui_keys(types[t].body, loc, custom=custom)):
+            start.setdefault(key, (f"gui:{t}",))
+    out, todo = {}, sorted(start.items())
+    while todo:
+        key, chain = todo.pop(0)
+        if key in out or key not in loc:
+            continue
+        out[key] = chain
+        nxt = set(g.value_keys(loc[key], loc, custom=custom))
+        for c in CONCEPT_LINK.findall(loc[key]):
+            nxt |= {f"concept_{c}", f"concept_{c}_desc"}
+        todo += [(k, chain + (key,)) for k in sorted(nxt) if k in loc and k not in out]
+    return out
+
+
+def gui_company_reads(m: Model, gui_roots) -> list:
+    """A read of a company in a GUI type that draws a movement actor (gui_roots and every type they draw), as a
+    Finding: such a read returns nothing for a movement, with no log line (the S2 review's point 4)."""
+    import gui_test_helpers as g
+    types = g.mod_types(str(m.root))
+    found = []
+    for t in sorted(g.type_closure(set(gui_roots), types)):
+        for mm in COMPANY_DATA.finditer(types[t].body):
+            found.append(Finding("gui_company", mm.group(0), f"gui:{t}", (f"gui:{t}",),
+                                 "a GUI type that draws a movement actor reads a company"))
+    return list({f.key: f for f in found}.values())
+
+
+def text_findings(m: Model, roots: dict, gui_roots, loc: dict | None = None, tset: dict | None = None) -> list:
+    """A key of the text set (text_set, or tset when given) whose text names a firm or a company (FIRM_WORD in its
+    words) or reads a company (COMPANY_DATA), as a Finding of kind "text" keyed ("text", "text set", key), with the
+    chain that reaches it."""
+    import gui_test_helpers as g
+    loc = g.load_loc(str(m.root / "localization" / "english")) if loc is None else loc
+    tset = text_set(m, roots, gui_roots, loc) if tset is None else tset
+    found = []
+    for key, chain in sorted(tset.items()):
+        txt = loc.get(key, "")
+        why = ("reads a company" if COMPANY_DATA.search(txt) else
+               "says firm or company" if FIRM_WORD.search(_plain(txt)) else "")
+        if why:
+            found.append(Finding("text", key, "text set", tuple(chain) + (key,), why))
+    return found
+
+
 def allowed(findings: list, allowlist: dict) -> tuple:
     """(findings left, allowlist rows no finding used)."""
     left = [f for f in findings if f.key not in allowlist]
@@ -1475,10 +1573,12 @@ def main(argv=None) -> int:
         return 0
     import test_pa_actor_reach as t   # the tables are the test's: the roots, the walk table, the allowlist
     m = model(args.mod)
-    findings = reach_findings(m, t.MA_ROOTS) + check_walk_table(m, t.WALKS) + firm_side_findings(m)
-    left, unused = allowed(findings, t.ALLOW)
+    findings = (reach_findings(m, t.MA_ROOTS) + check_walk_table(m, t.WALKS) + firm_side_findings(m)
+                + text_findings(m, t.MA_ROOTS, t.MA_GUI_ROOTS) + gui_company_reads(m, t.MA_GUI_ROOTS))
+    allow = {**t.ALLOW, **t.TEXT_ALLOW}
+    left, unused = allowed(findings, allow)
     for f in findings:
-        print(("allowed  " if f.key in t.ALLOW else "FINDING  ") + str(f))
+        print(("allowed  " if f.key in allow else "FINDING  ") + str(f))
     for k in unused:
         print("UNUSED allowlist row:", k)
     print(f"{len(left)} finding(s), {len(findings) - len(left)} allowed, {len(unused)} unused allowlist row(s)")
