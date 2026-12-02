@@ -28,7 +28,7 @@ there is hand-written. Then run `python3 scripts/generators/gen_fleet_entities.p
 |---|---|---|---|---|
 | Modern destroyer (`destroyer_modern`) | destroyer | Guided Missile Ship, ASW Destroyer, Pulsed Laser Escort | 16,044 (14,142) | 16 m a unit |
 | Modern cruiser (`cruiser_modern`) | light cruiser | Networked Air Defense Cruiser, Swarm Coordination Vessel | 20,996 (18,807) | 13 m |
-| Capital ship (`capital_modern`) | super-dreadnought | Arsenal Ship, Hypersonic Missile Platform, Antimatter Battleship | 19,572 (21,595) | 16 m |
+| Capital ship (`capital_modern`) | super-dreadnought | Arsenal Ship, Hypersonic Missile Platform, Antimatter Battleship | 19,742 (21,595) | 16 m |
 | Stealth battlecruiser (`battlecruiser_modern`) | dreadnought | Stealth Battlecruiser | 22,988 (26,230) | 16 m |
 | Modern submarine (`submarine_modern`) | submarine | Nuclear Submarine, Stealth Attack Submarine, Autonomous Swarm Submarine | 1,829 (1,988) | 18.5 m |
 | Supercarrier (`carrier_modern`) | aircraft carrier | Nuclear Supercarrier, Fleet Carrier | 13,628 (15,588) | 20.7 m |
@@ -317,8 +317,13 @@ the attachments):
   destroyer's 210, so painted lines drawn for the destroyer stair-step: the cruiser widened its strakes, plate butts
   and window panes.
 - **Superfiring clearance.** The battlecruiser's 155 mm gun is 0.32 tall, so the second gun's step rose from 0.80
-  to 0.87 for its barrel to clear the first gunhouse. Check every superfiring pair against the real part, not a
-  stand-in.
+  to 0.87 for its barrel to clear the first gunhouse; the capital ship's upper mass driver collided with the lower
+  one until its barbette rose from 0.36 to 0.55 above the deck. Check every superfiring pair against the real part,
+  not a stand-in.
+- **Aircraft need room.** The carrier's first spots, 0.70 apart, overlapped once real jets stood on them turned 45°
+  (0.66 span, 0.79 long): 0.95 clears them. On the amphibious ship a helicopter's rotor hung over the deck edge from
+  spots 0.36 off the centreline, and the tiltrotor's rotors over the port edge from the spot line, so it got
+  centreline spots of its own. Read the top view of every fit, aircraft included.
 - **A static fitting needs a locator of its own.** The submarine's fittings stand on locators no gun uses, attached
   `disabled` in the guns slot at every level.
 - **Importing vanilla's aircraft fails.** io_pdx_mesh's `object.join` raises "1-2 args execution context is
