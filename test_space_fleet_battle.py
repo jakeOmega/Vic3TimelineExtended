@@ -1010,12 +1010,18 @@ class PursuitTest(unittest.TestCase):
                 self.assertEqual(w.strength("B", 1) < Decimal("0.05"), run_down)
 
     def test_without_a_space_command_an_ai_keeps_its_pursue(self):
-        w = _two(players=["B"], triggers={r"sr_sc_operational": lambda t, n: False})
-        w.fleet("A", 1, "mars", drive=2, war=200)
-        w.fleet("B", 1, "mars", drive=1, posture=2, war=100)
-        w.battle("mars")
-        self.assertNotIn("sr_fl_1_pursue", w.world["A"])
-        self.assertGreater(w.strength("B", 1), 20)
+        # Neither turned on (a clear win, faster) nor off (already on): the order stays as it was.
+        for on in (False, True):
+            with self.subTest(pursue=on):
+                w = _two(players=["B"], triggers={r"sr_sc_operational": lambda t, n: False})
+                w.fleet("A", 1, "mars", drive=2, war=200, pursue=on)
+                w.fleet("B", 1, "mars", drive=1, posture=2, war=100)
+                w.battle("mars")
+                self.assertEqual("sr_fl_1_pursue" in w.world["A"], on)
+                if on:
+                    self.assertLess(w.strength("B", 1), Decimal("0.05"))
+                else:
+                    self.assertGreater(w.strength("B", 1), 20)
 
     def test_the_forecast_s_hover_says_a_broken_fleet_can_be_pursued(self):
         """Rule 7: the forecast's arithmetic stays (it reckons the loser's loss at

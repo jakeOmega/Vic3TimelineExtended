@@ -1629,7 +1629,7 @@ breaks off:
 | Avoid | Only a fleet that catches it | A quarter of what it brought |
 | Hit and Run | Every enemy fleet it can catch | A quarter |
 | Engage | Every enemy fleet it can catch | Half |
-| Fight to the Last | Every enemy fleet it can catch | Never: it fights until the enemy breaks or it is destroyed |
+| Fight to the Last | Every enemy fleet it can catch | Never: it fights until the enemy breaks (with Pursue on, until a slower one is destroyed) or it is destroyed |
 
 - Two fleets that avoid don't fight; any other pair does if one can catch the
   other.
@@ -1654,17 +1654,16 @@ caught again the next week. Two equal fleets that engage both break; at two to
 one the weaker breaks, having cost the stronger about a tenth of its strength.
 Two that fight to the last can fight on into the next week.
 
-A fleet with Pursue on doesn't let a broken enemy fleet go if it is faster: a
-better drive, or rapid response alone on the same drive, at Earth as anywhere.
-It keeps fighting the broken fleet until that fleet is destroyed or the
-pursuer breaks off itself, while it goes on fighting the enemy fleets that
+A fleet with Pursue on doesn't let a broken enemy fleet go if it is faster
+(a higher speed, as above), at Earth as anywhere. It keeps fighting the broken
+fleet until that fleet is destroyed, or the pursuer breaks off or is destroyed, while it goes on fighting the enemy fleets that
 haven't broken. The fleeing fleet fires back at three-quarters of its fire, so
 a pursuit costs the pursuer little: at two to one, it runs the enemy fleet down
 for about another fortieth of its strength. A fleet no faster than the broken
 one can't follow it, and a fleet set to Avoid never pursues, though it keeps
 the order for when it engages. Turn Pursue on where your drives are better and
-you expect to win; leave it off where your fleet would only follow a faster
-fleet into a long fight. A fleet that fights to the last never breaks, so it is
+you expect to win; leave it off where the enemy fleet that breaks could still
+break yours, since a pursuer that breaks gives up the field it would have held. A fleet that fights to the last never breaks, so it is
 never pursued.
 
 Fleet Destination's Battle column and the warnings of an enemy fleet on its way
