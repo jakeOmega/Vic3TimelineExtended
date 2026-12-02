@@ -343,8 +343,6 @@ MA_STAGED_FIELDS: tuple = (
     # organizations (A2a): a verb's step, a strike's points and multiplier while its verb runs, and the rivals' writer's
     # stage (te_pa_rv_set's old and new pressure), which a firm's strikebreaking reaches on the Union's holdings
     "te_pa_orgv_step", "te_pa_orgv_pts", "te_pa_orgv_mult", "te_pa_rv_old", "te_pa_rv_new",
-    # and the violence's Grievance a hook may add within its window's cap (te_pa_orgv_griev_violence, A2a's review)
-    "te_pa_orgv_vgr_take",
 )
 
 # ---------------------------------------------------------------------------

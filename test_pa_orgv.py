@@ -546,10 +546,13 @@ class HookLimitTest(unittest.TestCase):
                       "var:te_pa_org_vgr_month <= te_pa_osa_since_12 }", v)
         self.assertIn("name = te_pa_org_vgr_month value = te_history_month_index "
                       "} set_variable = { name = te_pa_org_vgr_pts value = 0 }", v)
-        self.assertIn("name = te_pa_orgv_vgr_take value = { value = $BY$ max = te_pa_orgv_vgr_room }", v)
-        self.assertIn("te_pa_orgv_griev = { BY = var:te_pa_orgv_vgr_take } "
-                      "change_variable = { name = te_pa_org_vgr_pts add = var:te_pa_orgv_vgr_take }", v)
-        self.assertTrue(v.rstrip(" }").endswith("remove_variable = te_pa_orgv_vgr_take"))
+        # BY held to the room left, added to Grievance and to the window's points alike (the room reads only the
+        # points, which the first add leaves as they were); no staged variable, as a button's hover walks the hook
+        self.assertIn("if = { limit = { te_pa_orgv_vgr_room > 0 }", v)
+        self.assertIn("change_variable = { name = te_pa_griev add = { value = $BY$ max = te_pa_orgv_vgr_room } } "
+                      "change_variable = { name = te_pa_org_vgr_pts add = { value = $BY$ max = te_pa_orgv_vgr_room } }", v)
+        self.assertLess(v.index("name = te_pa_org_vgr_pts value = 0"), v.index("te_pa_orgv_vgr_room > 0"))
+        self.assertNotIn("set_variable = { name = te_pa_orgv_", v)
         self.assertEqual(fig("te_pa_orgv_vgr_cap"), 3)
         for pts, room in ((0, 3), (2, 1), (3, 0), (5, 0)):
             self.assertEqual(ev("te_pa_orgv_vgr_room", {"var:te_pa_org_vgr_pts": pts}), room)
