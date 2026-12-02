@@ -292,9 +292,17 @@ TERMS = {
     "reach": (None, ("te_pa_rp_reach_min", "te_pa_rp_rank_lower", "te_pa_rp_rank_equal", "te_pa_rp_rank_higher",
                      "te_pa_rp_shelter_major", "te_pa_rp_shelter_lesser", "te_pa_rp_no_interest", "te_pa_rp_reach_hard",
                      "te_pa_rp_hard_score")),
+    # the pa7 follow-up (the owner, 2026-12-02: "Maybe "Investment Reduction", with that as a new concept explaining it
+    # is money they would normally invest that instead goes to their Funds?"): what a firm keeps back, which states no
+    # figure of its own
+    "investment_reduction": (None, ()),
+    # the review of #2285 (the owner, 2026-12-02, on the Throughput hover: "I think people understand it better when we
+    # define intermediate concepts, usually"): the share of a building type's levels the cartels hold, by strength,
+    # which the company throughput bonus times makes the cut; it states no figure of its own
+    "cartel_control": (None, ()),
 }
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
-              "reach": "Reach"}
+              "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 TERM_FIGURES = {"strength": {"50", "0"}}

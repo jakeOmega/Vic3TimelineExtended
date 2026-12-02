@@ -45,7 +45,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   ``te_pa_gen_seat_levels_<company type>`` (state scope), the order the seat is picked by; and Market Power's
   readings (company scope): ``te_pa_gen_own_levels`` (the levels its headquarters owns of its building types,
   ``num_building_assets_of_type``), ``te_pa_gen_mkt_levels`` (those types' levels in every country of its home
-  market), and, by its main output, ``te_pa_gen_world_share``, ``te_pa_gen_export_adv``, ``te_pa_gen_imp_share`` and
+  market), ``te_pa_gen_home_levels`` (in its home country alone: its cartel's share of the sector), and, by its main
+  output, ``te_pa_gen_world_share``, ``te_pa_gen_export_adv``, ``te_pa_gen_imp_share`` and
   ``te_pa_gen_reach_local`` (1 for an output that cannot be traded, ``Plan.local_outputs``); and the concession's
   readings (state scope, the Concessions track's C2): ``te_pa_gen_cn_owned_levels`` (the levels the home's investors
   own of the firm type's plain building types in the state, the site's tier and privilege's multiple under a basis
@@ -185,9 +186,8 @@ LOC_OUT = Path("localization/english/te_pa_generated_l_english.yml")
 LOC_CATEGORY = "PA_GENERATED"
 VANILLA_MODIFIER_TYPES = Path("vanilla_parsed/common/modifier_types.json")
 MODIFIER_TYPES_DIR = Path("common/modifier_type_definitions")
-# The trust's and the foundation's modifiers, a firm type each (organize_loc files their names by these prefixes),
-# and the country variables that hold each cartel modifier's multiplier.
-CARTEL_PREFIX = "te_pa_cartel_"
+# The trust's rents and the foundation's modifiers, a firm type each (organize_loc files their names by these
+# prefixes), and the country variables that hold each rents modifier's multiplier.
 CARTEL_RENTS_PREFIX = "te_pa_cartel_rents_"
 FOUNDATION_PREFIX = "te_pa_found_"
 # Politics at home (Task 5a): patronage, one country modifier an interest group type (organize_loc files their names
@@ -207,7 +207,20 @@ LAB_MULT_PREFIX = "te_pa_lm_"
 LAB_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds"
 ERAS_FILE = Path("common/technology/eras/00_eras.txt")
 CARTEL_MULT_PREFIX = "te_pa_cm_"
-CARTEL_CUT_PREFIX = "te_pa_ct_"
+# The cartels' cut, one country modifier a building type a firm type lists (#2288: per building type, so two cartels
+# on one type never cut more than one firm owning both shares would): te_pa_cut_<building type> carries a point of
+# that type's throughput; the country variables te_pa_cs_<building type> (the quarter's sum of strength x levels the
+# cartel firms own) and te_pa_cc_<building type> (the cut in points, its multiplier). organize_loc files the names by
+# the prefix, which the type's key, building_<name>, completes.
+CUT_PREFIX = "te_pa_cut_"
+CUT_SUM_PREFIX = "te_pa_cs_"
+CUT_PTS_PREFIX = "te_pa_cc_"
+CUT_LAST_PREFIX = "te_pa_cl_"  # the sum the standing cut was made from, kept beside it for the QA read (te_pa_cl_<t>)
+# The apply walks the types in buckets of CUT_BUCKET, in cut_types' order: a bucket's flag (te_pa_cb_<n>) is set by a
+# firm that adds to one of its types and kept while one of them holds a cut, so a quarter tests the flags and walks only
+# the buckets with a sum or a cut to drop.
+CUT_BUCKET = 16
+CUT_BUCKET_PREFIX = "te_pa_cb_"
 CARTEL_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
 FOUNDATION_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 # The workforce (Task 6): the company town, two state modifiers a firm type, one a kind (organize_loc files their names
@@ -829,6 +842,10 @@ class Plan:
 
     def building_index(self, building: str) -> int:
         return self.buildings.index(building) + 1
+
+    def cut_types(self) -> list[str]:
+        """Every building type some firm type lists (Sector.buildings, its flagship's too), sorted: one cut each."""
+        return sorted({b for s in self.sectors for b in s.buildings})
 
     def research_base(self, era: int) -> Decimal:
         """The full research grant before the laboratory and the law: research_share of the era's cost."""
@@ -1630,6 +1647,8 @@ POWER_VALUES_PREAMBLE = """\
 # (te_pa_gen_hq_find) and scope:te_pa_home (its country) saved, te_pa_g_out_good (te_pa_gen_assess) current.
 #   te_pa_gen_own_levels   the levels its headquarters owns of its type's building types (0 without one)
 #   te_pa_gen_mkt_levels   those types' levels in every country of its home market (a customs union's members too)
+#   te_pa_gen_home_levels  those types' levels in its home country alone (any scope:te_pa_hq; the pa7 follow-up: its
+#                          cartel's share of the sector, read at the cartel's quarter, te_pa_cartel_quarter)
 #   te_pa_gen_world_share  its market's production of its main output over the world's (te_pa_wp_<good>), 0 to 1
 #   te_pa_gen_export_adv   its main output's relative export advantage at its home country's capital, -1 with none
 #   te_pa_gen_imp_share    its market's imports of its main output over its consumption, 0 to 1
@@ -1658,6 +1677,13 @@ def render_power_values(plan: Plan) -> str:
                 "\t\t\t}", "\t\t}"]
     own += ["\t}", "}"]
     mkt += ["\t}", "}"]
+    # pa7 follow-up: the same types' levels in its home country alone, for its cartel's share of the sector
+    home = ["te_pa_gen_home_levels = {", "\tvalue = 0"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        home += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}", "\t\towner = {",
+                 *(f"\t\t\tadd = \"country_has_building_type_levels(bt:{b})\"" for b in s.buildings), "\t\t}", "\t}"]
+    home.append("}")
 
     world = ["te_pa_gen_world_share = {", "\tvalue = 0"]
     adv = ["te_pa_gen_export_adv = {", "\tvalue = -1"]
@@ -1701,7 +1727,7 @@ def render_power_values(plan: Plan) -> str:
         keyword = "if" if position == 0 else "else_if"
         local.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {plan.good_index(g)} }} value = 1 }}  # {g}")
     local.append("}")
-    return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (own, mkt, world, adv, imports, local))
+    return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (own, mkt, home, world, adv, imports, local))
 
 
 CONCESSION_VALUES_PREAMBLE = """\
@@ -1995,42 +2021,39 @@ def render_enacting_groups(plan: Plan) -> str:
 
 TRUST_PREAMBLE = """\
 # The trust and the foundation (spec §§ 5.5, 6.1; te_pa_trust_effects.txt calls these). A firm type's modifiers
-# (te_pa_gen_modifiers.txt): te_pa_cartel_<type>, its cartel's cut ("<company> Cartel": a cartel is always known,
-# only the proof against it may be missing, so it always names its firm), te_pa_cartel_rents_<type>, its rents'
-# Wealth Concentration; te_pa_found_<type> is its foundation's, on a state.
+# (te_pa_gen_modifiers.txt): te_pa_cartel_rents_<type>, its cartel's rents' Wealth Concentration ("<company> Cartel
+# Rents": a cartel is always known, only the proof against it may be missing, so it always names its firm);
+# te_pa_found_<type> is its foundation's, on a state. The cut is a building type's, not a firm's (#2288):
+# te_pa_cut_<building type>, below.
 #
 # Scope: a company holding a cartel, from the quarter, with its owner as ROOT (an add_modifier's multiplier
-# resolves against ROOT). Replaces the firm's two cartel modifiers: the cut at te_pa_cartel_cut_pts (its cut in
-# points of throughput, te_pa_trust_values.txt), the rents at te_pa_cartel_mult (strength over 100 times the
-# cartel's ratio, pa7: the rents follow the cut), each in a country variable a type holds (te_pa_ct_<type>, te_pa_cm_<type>), since a multiplier is read again after it is
-# applied and two firms' cartels can't share one.
+# resolves against ROOT). Replaces the firm's rents modifier at te_pa_cartel_mult (strength over 100 times the
+# cartel's ratio, pa7: the rents follow the cut), in a country variable a type holds (te_pa_cm_<type>), since a
+# multiplier is read again after it is applied and two firms' cartels can't share one.
 """
 
 
 def render_cartel_effects(plan: Plan) -> str:
     apply = ["te_pa_gen_cartel_apply = {", "\tsave_scope_as = te_pa_gen_cartel_firm"]
     remove = [
-        "# Scope: a company. Takes its cartel modifiers off its owner (the cartel has ended, or the firm is cleared).",
+        "# Scope: a company. Takes its cartel's rents modifier off its owner (the cartel has ended, or the firm is",
+        "# cleared). Its part of the cut goes at the country's next refresh (te_pa_cut_refresh, which the end marks).",
         "te_pa_gen_cartel_remove = {",
     ]
     remove_all = [
-        "# Scope: a country. Takes every firm's cartel modifiers off it: the teardown (the rule switched off), which",
-        "# also reaches a modifier whose firm has gone.",
+        "# Scope: a country. Takes every firm's cartel rents modifier off it: the teardown (the rule switched off), which",
+        "# also reaches a modifier whose firm has gone. The cut's are te_pa_gen_cut_clear's.",
         "te_pa_gen_cartel_remove_all = {",
     ]
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
-        cut, rents = f"{CARTEL_PREFIX}{s.company}", f"{CARTEL_RENTS_PREFIX}{s.company}"
-        cut_var, rents_var = f"{CARTEL_CUT_PREFIX}{s.company}", f"{CARTEL_MULT_PREFIX}{s.company}"
+        rents, rents_var = f"{CARTEL_RENTS_PREFIX}{s.company}", f"{CARTEL_MULT_PREFIX}{s.company}"
         apply += [
             f"\t{keyword} = {{",
             f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
             "\t\towner = {",
-            f"\t\t\tremove_modifier = {cut}",
             f"\t\t\tremove_modifier = {rents}",
-            f"\t\t\tset_variable = {{ name = {cut_var} value = scope:te_pa_gen_cartel_firm.var:te_pa_cartel_cut_pts }}",
             f"\t\t\tset_variable = {{ name = {rents_var} value = scope:te_pa_gen_cartel_firm.var:te_pa_cartel_mult }}",
-            f"\t\t\tadd_modifier = {{ name = {cut} multiplier = var:{cut_var} }}",
             f"\t\t\tadd_modifier = {{ name = {rents} multiplier = var:{rents_var} }}",
             "\t\t}",
             "\t}",
@@ -2038,14 +2061,106 @@ def render_cartel_effects(plan: Plan) -> str:
         remove += [
             f"\t{keyword} = {{",
             f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
-            "\t\towner = {",
-            f"\t\t\tremove_modifier = {cut}",
-            f"\t\t\tremove_modifier = {rents}",
-            "\t\t}",
+            f"\t\towner = {{ remove_modifier = {rents} }}",
             "\t}",
         ]
-        remove_all += [f"\tremove_modifier = {cut}", f"\tremove_modifier = {rents}"]
+        remove_all.append(f"\tremove_modifier = {rents}")
     return "\n".join(_block(part + ["}"]) for part in (apply, remove, remove_all))
+
+
+CUT_PREAMBLE = """\
+# The cartels' cut, a building type (#2288; te_pa_trust_effects.txt's te_pa_cut_refresh calls these, its one refresh
+# site, from the country's monthly pulse at the quarter and in a month a cartel ended, so ROOT is the country). For a
+# building type t a firm type lists, the country's cut on t is
+#   bonus x min(sum over its cartel firms of strength / 100 x min(the levels of t its headquarters owns, the
+#   country's levels of t), the country's levels of t) / the country's levels of t
+# (te_pa_trust_values.txt § The cut): never more than the bonus, and never more on t than one firm owning all those
+# levels would cut at the highest of the strengths. The asset count is worldwide (#2289), so a firm's levels of t
+# abroad count toward t, held to the country's levels of t; they never reach another type.
+#   te_pa_gen_cut_add    company scope, a cartel firm, scope:te_pa_hq its headquarters and scope:te_pa_cut_s its
+#                        strength over 100 (0 while eased): adds its part to te_pa_cs_<t> on its owner for each of
+#                        its types (the variable started at 0 where unset: change_variable makes none)
+#                        and marks the buckets of its types (te_pa_cb_<n>) and te_pa_cut_sums
+#   te_pa_gen_cut_apply  country scope: in each marked bucket (the mark taken off), each type with a sum or a cut:
+#                        the old modifier off, the cut in points (te_pa_cc_<t>) written and the modifier added where it
+#                        is above 0 (the bucket marked again, te_pa_cut_on set; the sum kept as te_pa_cl_<t> for the QA
+#                        read), else both dropped; the sum dropped. One remove and one add a type a refresh, so no copy stacks
+#   te_pa_gen_cut_clear  country scope: every type's modifier and variables off (the teardown)
+"""
+
+
+def render_cut_effects(plan: Plan) -> str:
+    types = plan.cut_types()
+    bucket = {b: (i // CUT_BUCKET) + 1 for i, b in enumerate(types)}
+    add = ["te_pa_gen_cut_add = {"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        add += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}", "\t\towner = {"]
+        for b in s.buildings:
+            var = f"{CUT_SUM_PREFIX}{b}"
+            add += [
+                f"\t\t\tif = {{ limit = {{ NOT = {{ has_variable = {var} }} }} set_variable = {{ name = {var} value = 0 }} }}",
+                f"\t\t\tchange_variable = {{ name = {var} add = {{ value = 0 add = \"country_has_building_type_levels(bt:{b})\""
+                f" max = {{ value = 0 scope:te_pa_hq = {{ add = \"num_building_assets_of_type({b})\" }} }}"
+                " multiply = scope:te_pa_cut_s } }",
+            ]
+        for k in sorted({bucket[b] for b in s.buildings}):
+            add.append(f"\t\t\tset_variable = {{ name = {CUT_BUCKET_PREFIX}{k} value = 1 }}")
+        add += ["\t\t\tset_variable = { name = te_pa_cut_sums value = 1 }", "\t\t}", "\t}"]
+    add.append("}")
+    apply = ["te_pa_gen_cut_apply = {"]
+    clear = ["te_pa_gen_cut_clear = {"]
+    for k in sorted(set(bucket.values())):
+        flag = f"{CUT_BUCKET_PREFIX}{k}"
+        apply += ["\tif = {", f"\t\tlimit = {{ has_variable = {flag} }}", f"\t\tremove_variable = {flag}"]
+        for index, b in enumerate(types, start=1):
+            if bucket[b] != k:
+                continue
+            mod, total, pts = f"{CUT_PREFIX}{b}", f"{CUT_SUM_PREFIX}{b}", f"{CUT_PTS_PREFIX}{b}"
+            last = f"{CUT_LAST_PREFIX}{b}"
+            apply += [
+                "\t\tif = {",
+                f"\t\t\tlimit = {{ OR = {{ has_variable = {total} has_variable = {pts} }} }}",
+                f"\t\t\tremove_modifier = {mod}",
+                f"\t\t\tset_variable = {{ name = te_pa_cut_lv value = {{ value = 0 add = \"country_has_building_type_levels(bt:{b})\" }} }}",
+                "\t\t\tset_variable = { name = te_pa_cut_now value = 0 }",
+                "\t\t\tif = {",
+                f"\t\t\t\tlimit = {{ has_variable = {total} var:te_pa_cut_lv > 0 }}",
+                f"\t\t\t\tset_variable = {{ name = te_pa_cut_now value = {{ value = var:{total} max = var:te_pa_cut_lv"
+                " divide = var:te_pa_cut_lv multiply = scope:te_pa_cut_bonus divide = te_pa_gen_cartel_cut_unit } }",
+                "\t\t\t}",
+                "\t\t\tif = {",
+                "\t\t\t\tlimit = { var:te_pa_cut_now > 0 }",
+                f"\t\t\t\tif = {{ limit = {{ NOT = {{ has_variable = {pts} }} }} te_pa_debug_cut_arm = {{ T = {index} }} }}",
+                f"\t\t\t\tset_variable = {{ name = {pts} value = var:te_pa_cut_now }}",
+                f"\t\t\t\tset_variable = {{ name = {last} value = var:{total} }}",
+                f"\t\t\t\tadd_modifier = {{ name = {mod} multiplier = var:{pts} }}",
+                f"\t\t\t\tset_variable = {{ name = {flag} value = 1 }}",
+                "\t\t\t\tset_variable = { name = te_pa_cut_on value = 1 }",
+                "\t\t\t}",
+                "\t\t\telse = {",
+                f"\t\t\t\tte_pa_drop = {{ VAR = {pts} }}",
+                f"\t\t\t\tte_pa_drop = {{ VAR = {last} }}",
+                "\t\t\t}",
+                f"\t\t\tte_pa_drop = {{ VAR = {total} }}",
+                "\t\t}",
+            ]
+            clear += [f"\tremove_modifier = {mod}", f"\tte_pa_drop = {{ VAR = {pts} }}", f"\tte_pa_drop = {{ VAR = {last} }}",
+                      f"\tte_pa_drop = {{ VAR = {total} }}"]
+        apply.append("\t}")
+        clear.append(f"\tte_pa_drop = {{ VAR = {flag} }}")
+    apply += ["\tte_pa_drop = { VAR = te_pa_cut_now }", "\tte_pa_drop = { VAR = te_pa_cut_lv }", "}"]
+    clear += ["\tte_pa_drop = { VAR = te_pa_cut_on }", "\tte_pa_drop = { VAR = te_pa_cut_sums }",
+              "\tte_pa_drop = { VAR = te_pa_cut_dirty }", "}"]
+    pick = ["# Country scope. The cartel_rents self-check: a state of the country holding a building of the type numbered",
+            "# global_var:te_pa_sc_rents_t, kept in global_var:te_pa_sc_rents_seat (none where no state has one).",
+            "te_pa_gen_cut_seat_pick = {"]
+    for index, b in enumerate(types, start=1):
+        keyword = "if" if index == 1 else "else_if"
+        pick.append(f"\t{keyword} = {{ limit = {{ global_var:te_pa_sc_rents_t ?= {index} }} random_scope_state = {{"
+                    f" limit = {{ has_building = {b} }} set_global_variable = {{ name = te_pa_sc_rents_seat value = this }} }} }}")
+    pick.append("}")
+    return "\n".join(_block(part) for part in (add, apply, clear, pick))
 
 
 FOUND_PREAMBLE = """\
@@ -3265,31 +3380,50 @@ def render_trust_triggers(plan: Plan) -> str:
 
 def render_trust_values(plan: Plan) -> str:
     country = [
-        "# Scope: a company. The cartel_rents self-check's reads (te_pa_debug_effects.txt, probe 2): its owner's sum of",
-        "# its main building type's throughput modifier, and that of a building of the type at its seat (0 with none).",
+        "# Scope: a company. The favor_cartel_eased self-check's read (te_pa_favor_effects.txt): its owner's sum of its",
+        "# main building type's throughput modifier.",
         "te_pa_gen_cartel_tp_country = {",
         "\tvalue = 0",
     ]
-    seat = ["te_pa_gen_cartel_tp_seat = {", "\tvalue = 0"]
-    seat_has = ["# Scope: a company. 1 while its seat holds a building of its main building type (the read above has one).",
-                "te_pa_gen_cartel_seat_has = {", "\tvalue = 0"]
+    main_pts = ["# Scope: a company. The cut in points on its main building type in its country (te_pa_cc_<type>), 0 with",
+                "# none: the favor_cartel_eased self-check's want.",
+                "te_pa_gen_cut_main_pts = {", "\tvalue = 0"]
+    held = ["# Scope: a company, scope:te_pa_hq its headquarters (te_pa_hq_locate). The levels of its type's building types",
+            "# its headquarters owns, each type's held to the country's levels of it (the asset count is worldwide,",
+            "# #2289): its cartel's share of the sector is this over te_pa_gen_home_levels, a share held type by type,",
+            "# so levels abroad of one type never fill another (#2288). 0 without a headquarters.",
+            "te_pa_gen_held_levels = {", "\tvalue = 0", "\tif = {", "\t\tlimit = { exists = scope:te_pa_hq }"]
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
         b = s.expand[0]
         country.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company} }}"
                        f" owner = {{ add = modifier:{b}_throughput_add }} }}")
-        seat_has.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company}"
-                        f" var:te_pa_seat ?= {{ has_building = {b} }} }} value = 1 }}")
-        seat += [
-            f"\t{keyword} = {{",
-            "\t\tlimit = {",
-            f"\t\t\tis_company_type = company_type:{s.company}",
-            "\t\t\thas_variable = te_pa_seat",
-            f"\t\t\tvar:te_pa_seat = {{ has_building = {b} }}",
-            "\t\t}",
-            f"\t\tvar:te_pa_seat = {{ b:{b} = {{ add = modifier:{b}_throughput_add }} }}",
-            "\t}",
-        ]
+        main_pts.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company}"
+                        f" owner = {{ has_variable = {CUT_PTS_PREFIX}{b} }} }} owner = {{ add = var:{CUT_PTS_PREFIX}{b} }} }}")
+        held += [f"\t\t{keyword} = {{", f"\t\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
+                 *(f"\t\t\tadd = {{ value = 0 owner = {{ add = \"country_has_building_type_levels(bt:{b2})\" }}"
+                   f" max = {{ value = 0 scope:te_pa_hq = {{ add = \"num_building_assets_of_type({b2})\" }} }} }}"
+                   for b2 in s.buildings),
+                 "\t\t}"]
+    held += ["\t}", "}"]
+    tp = ["# Country scope. The cartel_rents self-check's read (te_pa_debug_effects.txt): the country's sum of the",
+          "# throughput modifier of the building type numbered global_var:te_pa_sc_rents_t (te_pa_gen_cut_apply's order).",
+          "te_pa_gen_cut_tp = {", "\tvalue = 0"]
+    pts = ["# Country scope. That type's cut in points (te_pa_cc_<type>), 0 with none.", "te_pa_gen_cut_tp_pts = {",
+           "\tvalue = 0"]
+    seat = ["# Any scope. That type's throughput modifier at a building of it in global_var:te_pa_sc_rents_seat (0 with none).",
+            "te_pa_gen_cut_seat_tp = {", "\tvalue = 0"]
+    seat_has = ["# Any scope. 1 while global_var:te_pa_sc_rents_seat holds a building of that type.",
+                "te_pa_gen_cut_seat_has = {", "\tvalue = 0"]
+    for index, b in enumerate(plan.cut_types(), start=1):
+        keyword = "if" if index == 1 else "else_if"
+        has = f"global_var:te_pa_sc_rents_t ?= {index} global_var:te_pa_sc_rents_seat ?= {{ has_building = {b} }}"
+        seat.append(f"\t{keyword} = {{ limit = {{ {has} }} global_var:te_pa_sc_rents_seat = {{ b:{b} = {{"
+                    f" add = modifier:{b}_throughput_add }} }} }}")
+        seat_has.append(f"\t{keyword} = {{ limit = {{ {has} }} value = 1 }}")
+        tp.append(f"\t{keyword} = {{ limit = {{ global_var:te_pa_sc_rents_t ?= {index} }} add = modifier:{b}_throughput_add }}")
+        pts.append(f"\t{keyword} = {{ limit = {{ global_var:te_pa_sc_rents_t ?= {index} has_variable = {CUT_PTS_PREFIX}{b} }}"
+                   f" add = var:{CUT_PTS_PREFIX}{b} }}")
     index = [
         "# Scope: a country. The law table's number of the covered law it is enacting (te_pa_g_law_*_law's numbering,",
         "# signed or not), 0 when none: the stall's ledger line names it (te_pa_l_law, te_pa_ledger_law).",
@@ -3302,20 +3436,22 @@ def render_trust_values(plan: Plan) -> str:
         keyword = "if" if position == 0 else "else_if"
         index.append(f"\t\t{keyword} = {{ limit = {{ is_enacting_law = law_type:{law.key} }} value = {law.index} }}")
     index += ["\t}", "}"]
-    return "\n".join(_block(part) for part in (country + ["}"], seat + ["}"], seat_has + ["}"], index))
+    return "\n".join(_block(part) for part in (country + ["}"], main_pts + ["}"], held, tp + ["}"], pts + ["}"],
+                                                seat + ["}"], seat_has + ["}"],
+                                                index))
 
 
 STATIC_MODIFIERS_PREAMBLE = """\
-# The trust's and the foundation's modifiers, a firm type each (spec §§ 5.5, 6.1, 4.6), at strength 100; applied
-# with the strength over 100 as their multiplier (te_pa_gen_cartel_apply from the quarter, te_pa_gen_found_apply
-# from the state pulse). A cartel cuts the throughput of each of the type's building types in the country (the
-# market price rises from the supply it takes away, § 6.7): te_pa_cartel_<type> carries one point a building type,
-# applied at the cut in points (te_pa_cartel_cut_pts: the company throughput bonus, at most the cap, times the
-# strength over 100; the owner, 2026-12-02: "at maximum, it can cancel out the company bonus completely"); its rents
-# add to Wealth Concentration's economic laws term (te_pa_cartel_rents_<type>, at the strength over 100). A cartel
-# is always known and always named: only the proof a suit needs can be missing. A foundation gives
-# its state education access and lower mortality, with the census's cause tag beside its mortality line at its value
-# (infection and hunger: demographics_params.DEATH_CAUSE_TAG_FAMILIES). The numbers: private_actors_config.NUMBERS.
+# The trust's and the foundation's modifiers (spec §§ 5.5, 6.1, 4.6). The cartels' cut, one a building type a firm
+# type lists (#2288): te_pa_cut_<building type> carries one point of that type's throughput, applied by the country
+# at the cut in points (te_pa_cc_<building type>: the company throughput bonus times the share of the type's levels
+# in the country its cartel firms own, each at its cartel's strength; the owner, 2026-12-02: "the company buildings
+# then net get a bonus and non-company buildings net get a loss, which is an okay abstraction of monopoly power"),
+# so the market price rises from the supply it takes away (§ 6.7). A firm type's: its cartel's rents add to Wealth
+# Concentration's economic laws term (te_pa_cartel_rents_<type>, at the strength over 100 times its ratio), and its
+# foundation gives its state education access and lower mortality, with the census's cause tag beside its mortality
+# line at its value (infection and hunger: demographics_params.DEATH_CAUSE_TAG_FAMILIES). A cartel is always known
+# and always named, its rents under its company's name. The numbers: private_actors_config.NUMBERS.
 """
 
 # The Demographics census's tag for a foundation's mortality line (demographics_params.DEATH_CAUSE_TYPES["inf"]): its
@@ -3389,10 +3525,10 @@ def render_static_modifiers(plan: Plan) -> str:
     cut = _modifier_value(-cfg.NUMBERS["cartel_cut_unit"])
     parts = [HEADER, STATIC_MODIFIERS_PREAMBLE]
     wealth = f"\tcountry_wealth_concentration_economy_add = {_modifier_value(cfg.NUMBERS['cartel_wealth'])}"
+    # The cut, a building type (#2288): every type a firm type lists, its flagship's too.
+    for b in plan.cut_types():
+        parts.append(_block([f"{CUT_PREFIX}{b} = {{", f"\ticon = {CARTEL_ICON}", f"\t{b}_throughput_add = {cut}", "}"]))
     for s in plan.sectors:
-        # The cut reaches every building type of the sector, its flagship's too: the cartel is always known.
-        body = [f"\t{b}_throughput_add = {cut}" for b in s.buildings]
-        parts.append(_block([f"{CARTEL_PREFIX}{s.company} = {{", f"\ticon = {CARTEL_ICON}", *body, "}"]))
         parts.append(_block([f"{CARTEL_RENTS_PREFIX}{s.company} = {{", f"\ticon = {CARTEL_ICON}", wealth, "}"]))
         parts.append(_block([
             f"{FOUNDATION_PREFIX}{s.company} = {{",
@@ -3517,12 +3653,14 @@ def loc_entries(plan: Plan) -> dict[str, str]:
     entries: dict[str, str] = {}
     for s in plan.sectors:
         firm = _splice(plan, s.company)
-        entries[f"{CARTEL_PREFIX}{s.company}"] = _name(plan, f"{firm} $te_pa_holding_cartel$", False)
-        entries[f"{CARTEL_PREFIX}{s.company}_desc"] = '0 "$te_pa_cartel_desc$"'
         entries[f"{CARTEL_RENTS_PREFIX}{s.company}"] = _name(plan, f"{firm} $te_pa_holding_cartel_rents$", False)
         entries[f"{CARTEL_RENTS_PREFIX}{s.company}_desc"] = '0 "$te_pa_cartel_rents_desc$"'
         entries[f"{FOUNDATION_PREFIX}{s.company}"] = _name(plan, f"{firm} $te_pa_holding_found$", False)
         entries[f"{FOUNDATION_PREFIX}{s.company}_desc"] = '0 "$te_pa_found_desc$"'
+    for b in plan.cut_types():
+        assert b.startswith("building_"), b  # organize_loc files the names by te_pa_cut_building_
+        entries[f"{CUT_PREFIX}{b}"] = _name(plan, f"$te_pa_cut_word$ {_splice(plan, b)}", False)
+        entries[f"{CUT_PREFIX}{b}_desc"] = '0 "$te_pa_cut_desc$"'
     for s in plan.sectors:
         entries[f"{LAB_PREFIX}{s.company}"] = _name(plan, f"{_splice(plan, s.company)} $te_pa_holding_lab$", False)
         entries[f"{LAB_PREFIX}{s.company}_desc"] = '0 "$te_pa_lab_desc$"'
@@ -4481,6 +4619,7 @@ def render_effects(plan: Plan) -> str:
         HQ_PREAMBLE + render_hq_find(plan),
         WORLD_PREAMBLE + render_world_prod_cache(plan),
         TRUST_PREAMBLE + render_cartel_effects(plan),
+        CUT_PREAMBLE + render_cut_effects(plan),
         FOUND_PREAMBLE + render_found_effects(plan),
         render_found_pick(plan),
         TOWN_PREAMBLE + render_town_effects(plan),

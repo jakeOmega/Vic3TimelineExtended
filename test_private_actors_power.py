@@ -235,10 +235,12 @@ class HeadquartersTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_seat_hq value = 0 }", seat)
         one = seat.index("set_variable = { name = te_pa_seat_hq value = 1 }")
         self.assertIn("var:te_pa_seat = scope:te_pa_hq_state_now", seat[seat.rfind("limit", 0, one):one])
-        # the last turn's headquarters state is where the lookup looks first
-        power = block(read(CORE_EFFECTS), "te_pa_read_power")
-        self.assertIn("var:te_pa_hq_state = { save_scope_as = te_pa_hq_seat }", power)
-        self.assertNotIn("var:te_pa_seat = { save_scope_as = te_pa_hq_seat }", power)
+        # the last turn's headquarters state is where the lookup looks first (te_pa_hq_locate, which the turn's
+        # te_pa_read_power and, since the pa7 follow-up, the cartel's quarter call)
+        locate = block(read(CORE_EFFECTS), "te_pa_hq_locate")
+        self.assertIn("var:te_pa_hq_state = { save_scope_as = te_pa_hq_seat }", locate)
+        self.assertNotIn("var:te_pa_seat = { save_scope_as = te_pa_hq_seat }", locate)
+        self.assertIn("te_pa_hq_locate = yes", block(read(CORE_EFFECTS), "te_pa_read_power"))
         # the row carries the headquarters' state
         sync = block(read(CORE_EFFECTS), "te_pa_row_sync")
         self.assertIn("te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_hq_state TO = te_pa_r_hq_state }", sync)

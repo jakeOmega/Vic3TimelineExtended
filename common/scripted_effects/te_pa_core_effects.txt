@@ -203,6 +203,12 @@ te_pa_monthly = {
 			set_variable = { name = te_pa_q_in value = te_pa_quarter_months }
 			te_pa_quarter = yes
 		}
+		# #2288: a cartel ended since the quarter, so its part of the cartels' cut goes this month (te_pa_cut_rebuild,
+		# te_pa_trust_effects.txt); never in the quarter's month, whose refresh is the cut's one in that pulse.
+		else_if = {
+			limit = { has_variable = te_pa_cut_dirty }
+			te_pa_cut_rebuild = yes
+		}
 		# The declared move (te_pa_moves_effects.txt): a month off the move under way, then the month's best candidate
 		# declares, so a new move starts its six months next month.
 		te_pa_move_monthly = yes
@@ -462,16 +468,11 @@ te_pa_own_read = {
 	}
 }
 
-# Market Power (second pass §§ 6.2, 6.4; the values are te_pa_core_values.txt's). The firm's own headquarters is
-# looked for first in the state the last turn found it in, while that state stays in the country (te_pa_hq_state as
-# scope:te_pa_hq_seat, a few buildings), then in every building of its home country (te_pa_gen_hq_find, generated:
-# scope:te_pa_hq). Its owned levels of its building types are read there; without one (a new company before its
-# building exists, a headquarters in a state that has left the country, a type the generator does not know) they are
-# the levels ladder, as the share reads them. Then its market's levels of those types, the import share, Hold, Reach's
-# three parts, Reach and Power, each written before what is made of it. A main output that cannot be traded
-# (te_pa_reach_local 1, generated) gives a Reach of 1 and its three parts are not read (0). A tradeable good nobody
-# makes or consumes reads 0 (an advantage of -1), so its Reach is the tariff's (te_pa_gen_values.txt).
-te_pa_read_power = {
+# Company scope, scope:te_pa_home its country saved. Its headquarters, saved as scope:te_pa_hq (unset when none is
+# found): looked for first in the state the last turn found it in (te_pa_hq_state, saved as scope:te_pa_hq_seat) while
+# that state stays in the country, then in every building of the country (te_pa_gen_hq_find). The turn's
+# (te_pa_read_power) and the cartel's quarter's (te_pa_cartel_quarter, the pa7 follow-up: its share of the sector).
+te_pa_hq_locate = {
 	clear_saved_scope = te_pa_hq_seat
 	if = {
 		limit = {
@@ -484,6 +485,19 @@ te_pa_read_power = {
 		var:te_pa_hq_state = { save_scope_as = te_pa_hq_seat }
 	}
 	te_pa_gen_hq_find = yes
+}
+
+# Market Power (second pass §§ 6.2, 6.4; the values are te_pa_core_values.txt's). The firm's own headquarters is
+# looked for first in the state the last turn found it in, while that state stays in the country (te_pa_hq_state as
+# scope:te_pa_hq_seat, a few buildings), then in every building of its home country (te_pa_gen_hq_find, generated:
+# scope:te_pa_hq). Its owned levels of its building types are read there; without one (a new company before its
+# building exists, a headquarters in a state that has left the country, a type the generator does not know) they are
+# the levels ladder, as the share reads them. Then its market's levels of those types, the import share, Hold, Reach's
+# three parts, Reach and Power, each written before what is made of it. A main output that cannot be traded
+# (te_pa_reach_local 1, generated) gives a Reach of 1 and its three parts are not read (0). A tradeable good nobody
+# makes or consumes reads 0 (an advantage of -1), so its Reach is the tariff's (te_pa_gen_values.txt).
+te_pa_read_power = {
+	te_pa_hq_locate = yes
 	# pa7: its owners' group, read where its headquarters is found (the split of its money, te_pa_cm_pick).
 	te_pa_own_read = yes
 	if = {
@@ -751,6 +765,10 @@ te_pa_notices = {
 # Country scope (scope:te_pa_home saved by te_pa_monthly).
 te_pa_quarter = {
 	te_pa_cartels_rebuild = yes
+	# The pa7 follow-up: what the firms keep back this quarter, all together and the cartels' part, summed by
+	# te_pa_retain_quarter as each debit lands; the overview and the Funds concept read them (te_pa_kb_year_value).
+	set_variable = { name = te_pa_kb_q value = 0 }
+	set_variable = { name = te_pa_kb_rent_q value = 0 }
 	# Task 5a: the sides checked and the presses' list rebuilt before the firms (te_pa_politics_effects.txt).
 	te_pa_politics_quarter_start = yes
 	every_company = {
@@ -777,6 +795,8 @@ te_pa_quarter = {
 		te_pa_abroad_firm_quarter = yes
 		te_pa_row_sync = yes
 	}
+	# #2288: the cartels' cut on each building type, once every cartel has added its part (te_pa_trust_effects.txt).
+	te_pa_cut_refresh = yes
 	# The chassis (S2, § 7.3): each movement actor's quarter, after the firms' (te_pa_ma_quarter_one, te_pa_ma_effects.txt:
 	# its dues, Connections, Standing, strength and row), so the firms' walk order is as it was.
 	every_political_movement = {
@@ -926,6 +946,9 @@ te_pa_retain_quarter = {
 		owner = {
 			set_variable = { name = te_pa_ret_amt value = scope:te_pa_ret_firm.var:te_pa_ret_q }
 			add_investment_pool = te_pa_retain_pool_hit
+			# The pa7 follow-up: the country's sums for the quarter (te_pa_quarter sets them to 0 before its walk).
+			change_variable = { name = te_pa_kb_q add = var:te_pa_ret_amt }
+			change_variable = { name = te_pa_kb_rent_q add = scope:te_pa_ret_firm.var:te_pa_rent_q }
 			remove_variable = te_pa_ret_amt
 		}
 		te_pa_debug_retain_read = yes
@@ -1181,6 +1204,9 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cycle TO = te_pa_r_cycle }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds TO = te_pa_r_funds }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds_fill TO = te_pa_r_funds_fill }
+			# The pa7 follow-up: the last quarter's sum kept back and its cartel's part (te_pa_row_kb_year).
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ret_q TO = te_pa_r_ret_q }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rent_q TO = te_pa_r_rent_q }
 			# Second pass § 6.1: Funds income over its last turn-year by source, and spending by use (te_pa_tally_year).
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_ret_shown TO = te_pa_r_inc_ret }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_rent_shown TO = te_pa_r_inc_rent }
@@ -1284,13 +1310,14 @@ te_pa_row_sync = {
 			# Holdings' strengths, 0 until the tasks that build them (Tasks 4 to 9) set their variables. The regulator's
 			# as the state knows it (0 while secret); the cartel's always (pa7: a cartel is always known), with whether
 			# the state can prove it (te_pa_cartel_proven: 0 unproven, so no suit can be brought), its cut now, the
-			# company throughput bonus its quarter sized the cut by and the ratio its rents follow (te_pa_trust_values.txt
-			# § The cut).
+			# company throughput bonus and the share of its sector its quarter sized the cut by and the ratio its rents
+			# follow (te_pa_trust_values.txt § The cut).
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel TO = te_pa_r_cartel }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_open TO = te_pa_r_cartel_open }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_proven TO = te_pa_r_cartel_proven }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_cut TO = te_pa_r_cartel_cut }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_co_bonus TO = te_pa_r_co_bonus }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_sector TO = te_pa_r_cartel_sector }
 			te_pa_drop = { VAR = te_pa_r_cartel_ratio }
 			if = {
 				limit = { scope:te_pa_sync_firm = { has_variable = te_pa_cartel_ratio } }
@@ -2488,6 +2515,9 @@ te_pa_clear_before_removal = {
 # variables do move: probe 8, the firm_revolution self-check, armed here (te_pa_debug_effects.txt).
 te_pa_repair_after_civil_war = {
 	te_pa_debug_revolution_arm = yes
+	# #2288: the winner inherits the cut's variables and none of its modifiers, so the next month's rebuild sums the
+	# standing cartels again and applies the cut (te_pa_cut_rebuild), dropping what no firm still stands behind.
+	set_variable = { name = te_pa_cut_dirty value = 1 }
 	# Issue #2202: where the revolutionaries won, a player's te_pa.5 out on the loser died with it; the mark the winner
 	# inherits would keep the charters it now holds undecided under a law that forbids monopolies from being asked
 	# about again (te_pa_ch_monthly).

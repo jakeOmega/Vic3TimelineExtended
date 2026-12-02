@@ -525,16 +525,14 @@ te_pa_fv_by_gov = { value = te_pa_fv_price_gov multiply = -1 }
 # Company scope: the Electoral Finance law its owner has now, for the solicited mark (te_pa_fv_cm_law_now).
 te_pa_fv_cm_law_firm = { value = 0 owner = { add = te_pa_fv_cm_law_now } }
 
-# The self-check favor_cartel_eased: armed on a multiplier of this or more, so the rise is larger than the tolerance
-# (te_pa_sc_rents_tolerance, the cartel_rents check's); the rise the refresh at 0 should give (company scope: its old
-# cut, te_pa_cartel_cut); the months since arming; how far the country's reading moved from that rise.
+# The self-check favor_cartel_eased: armed on a cut of this or more, so the rise is larger than the tolerance
+# (te_pa_sc_rents_tolerance, the cartel_rents check's); the rise the refresh should give where the eased cartel was the
+# type's only part (company scope: the cut on its main building type in its country, te_pa_gen_cut_main_pts, in
+# throughput); the months since arming; how far the country's reading moved from that rise.
 te_pa_fv_sc_ease_min = 0.01
 te_pa_fv_sc_ease_want = {
-	value = 0
-	if = {
-		limit = { has_variable = te_pa_cartel_cut }
-		value = var:te_pa_cartel_cut
-	}
+	value = te_pa_gen_cut_main_pts
+	multiply = te_pa_gen_cartel_cut_unit
 }
 te_pa_fv_sc_ease_age = {
 	value = 0
