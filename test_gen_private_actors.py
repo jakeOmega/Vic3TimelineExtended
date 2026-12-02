@@ -469,6 +469,26 @@ class MovementActorTest(unittest.TestCase):
         switch = (ROOT / "common/script_values/te_pa_ma_values.txt").read_text(encoding="utf-8-sig")
         self.assertRegex(switch, r"(?m)^te_pa_ma_debug_on = 0$")
 
+    def test_any_hosted_is_the_switch_on_main_and_always_with_a_listed_type(self):
+        """The chassis S4's review: ma_revolution's BROKEN line for a loser that does not resolve is gated on the host
+        being able to hold anything, by a trigger that costs nothing: the switch's compare while MA_HOSTED is empty,
+        always once it names a type."""
+        self.assertEqual(block(self.triggers, "te_pa_gen_ma_any_hosted").split(), ["te_pa_ma_debug_on", ">", "0"])
+        with mock_hosted(("movement_labor",)):
+            text = gen.render_ma_triggers(self.plan)
+        self.assertEqual(block(text, "te_pa_gen_ma_any_hosted").split(), ["always", "=", "yes"])
+        repair = block(read("common/scripted_effects/te_pa_core_effects.txt"), "te_pa_repair_after_civil_war")
+        broken = re.search(r"if = \{\s*limit = \{\s*var:te_cw_rebels_won \?= 1\s*NOT = \{ exists = scope:te_cw_loser \}\s*"
+                           r"te_pa_gen_ma_any_hosted = yes\s*NOT = \{ has_global_variable = te_pa_sc_ma_rev_done \}\s*\}\s*"
+                           r"set_global_variable = \{ name = te_pa_sc_ma_rev_done value = 1 \}\s*"
+                           r'debug_log = "TE_SELF_CHECK BROKEN ma_revolution loser=none [^"]*"\s*'
+                           r"debug_log_scopes = yes\s*\}", repair)
+        self.assertIsNotNone(broken)
+        # the done mark is the attach's verdict's, so no OK can follow the BROKEN line
+        attach = block(read("common/scripted_effects/te_pa_ma_effects.txt"), "te_pa_ma_attach")
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_ma_rev_done }", attach)
+        self.assertNotIn("TE_SELF_CHECK OK ma_revolution", repair)
+
     def test_each_axis_renders_clamped_through_the_voice_from_the_firms_tables(self):
         for axis, lines in gen.temperament_weights(self.plan).items():
             with self.subTest(axis=axis):

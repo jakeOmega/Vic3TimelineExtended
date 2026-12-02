@@ -101,8 +101,10 @@ EXTERNAL_ENTRIES = {"te_pa_clear_before_removal": "company", "te_pa_repair_after
                     "te_pa_cn_nationalize": "state", "te_pa_on": "country"}
 # A movement actor's own definitions a country calls (the chassis S4, § 7.4): the generated loop over the movement types,
 # whose DO runs in the country's scope (the mirror's clear, a revolution's restore) and holds no actor, so no company
-# can be THIS there. The firm-side check (firm_side_findings) passes a call to one of these from a country's scope.
-COUNTRY_MA_ENTRIES = {"te_pa_gen_ma_each_type"}
+# can be THIS there; and the trigger whether the host can hold anything (te_pa_gen_ma_any_hosted, S4's review: the
+# debug switch's compare, or always), which reads no actor, before ma_revolution's BROKEN line in the civil war's
+# repair. The firm-side check (firm_side_findings) passes a call to one of these from a country's scope.
+COUNTRY_MA_ENTRIES = {"te_pa_gen_ma_each_type", "te_pa_gen_ma_any_hosted"}
 # The helpers a definition removes a variable through: a removal there counts as the caller's (the staged rule).
 DROP_HELPERS = {"te_pa_drop"}
 

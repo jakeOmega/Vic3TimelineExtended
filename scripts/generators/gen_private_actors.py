@@ -2524,6 +2524,15 @@ def render_ma_triggers(plan: Plan) -> str:
     else:
         lines += [line[1:] for line in debug]
     lines.append("}")
+    lines += [
+        "",
+        "# Any scope. Whether the host can hold anything: the debug switch is on, or private_actors_config.MA_HOSTED names",
+        "# a type. Free: a constant's compare, or always. te_pa_repair_after_civil_war reads it before ma_revolution's",
+        "# BROKEN line for a loser that does not resolve, so a build that hosts nothing never writes the line.",
+        "te_pa_gen_ma_any_hosted = {",
+        "\talways = yes" if cfg.MA_HOSTED else "\tte_pa_ma_debug_on > 0",
+        "}",
+    ]
     listed = [
         "# Any scope. Whether the type is one of private_actors_config.MA_HOSTED, read where no movement of the type is at",
         "# hand (te_pa_gen_ma_mirror_clear clears a mirror whose type is neither listed nor taken by the debug switch).",

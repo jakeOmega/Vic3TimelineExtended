@@ -115,7 +115,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `court_labor_ministry` (pa5, 2026-12-01) | the first monthly pulse, with the rule on, of a country under Pro-Labor or Pro-Capital Ministry of Labor with the institution at 2 levels or more (inline in `te_pa_debug_monthly`) | `read` is 5 times `level` under Pro-Labor, -5 times under Pro-Capital: a law's `institution_modifier` line reaches the country's `modifier:` sum scaled by the level | anything else, as above | the term reads the law (`has_law`) and the level (`te_pa_labor_ministry_level`) and multiplies by 5 or -5, the first build |
 | `ma_hooks_read` (the actor chassis S4, 2026-12-01) | after 20 movement actors' turns with a voice and support above 1% (`te_pa_debug_ma_turn`, from `te_pa_ma_turn`); only where something is hosted (the debug host's build, or S5's labor) | each read its dues above 0 (`dues` = `turns`), its support above 0 (`support` = `turns`), and some read a temperament axis that is not 0 (`axis` 1 or more); the first turn's dues and support follow | `dues` below `turns`: the country's GDP or the dues' share reads 0 on a movement; `support` below `turns`: `political_movement_support` reads 0; `axis=0`: the voice's traits and ideology do not read through `te_pa_exec_now` | no dues: read the support through the movement's pops (S5); no axes: the group leader's voice alone, or a temperament by the movement's core ideology |
 | `ma_mirror_round_trip` (the actor chassis S4) | armed at the first suspend, with the rule on, of a record holding Funds (its mirror written); read when its movement's type re-forms in that country a month or more later (`te_pa_ma_attach`) | the record came back whole: `fields` = `of` (every lasting field it held, and the arming's own mark), `funds` = `funds_was` above 0, `turns` = `turns_was`, and the stamp the suspend set (`te_pa_ma_sc_month`) moved by exactly the months it waited (`stamp` = `now`) | `fields` below `of`: a field the mirror missed (a field added to the record but not to `MA_MIRROR_FIELDS`, or a mirror read the generator dropped); `funds` or `turns` off: the record changed while it waited, or the mirror held an older copy; `stamp` off: the shift misread the gap | a field lost: add it to `MA_MIRROR_FIELDS` and regenerate (the reach test's `RecordFieldTest` should have caught it); a stamp off: move the stamps by the mirror's month in `te_pa_gen_ma_mirror_read` itself |
-| `ma_revolution` (the actor chassis S4) | the first restore, at the winner's next pulse, of a movement actor's record after revolutionaries won where the loser held a mirror of its type (`te_pa_gen_ma_cw_restore`, from `te_civil_war_on_won`) | the restored record's `te_pa_ma_born` is the nation's (`born` = `want`, the loser's mirrored month), not the war-time record's | `born` not `want`: the loser's mirror did not resolve at `on_civil_war_won`, or the winner's own value of the variable beat the copy | copy the original's mirrors onto the uprising at `on_revolution_start` under a second prefix and restore from that |
+| `ma_revolution` (the actor chassis S4) | the first restore, at the winner's next pulse, of a movement actor's record after revolutionaries won where the loser held a mirror of its type (`te_pa_gen_ma_cw_restore`, from `te_civil_war_on_won`); or, at the first revolutionaries' win whose loser does not resolve there, at once (`te_pa_repair_after_civil_war`, `loser=none`), under the same done mark, so no OK follows; either only where the host can hold anything (`te_pa_gen_ma_any_hosted`: the debug switch on, or `MA_HOSTED` naming a type) | the restored record's `te_pa_ma_born` is the nation's (`born` = `want`, the loser's mirrored month), not the war-time record's | `born` not `want`: the loser's mirror did not resolve at `on_civil_war_won`, or the winner's own value of the variable beat the copy; `loser=none`: the loser does not resolve at `on_civil_war_won`, so no mirror was copied and the winner's own records stand | copy the original's mirrors onto the uprising at `on_revolution_start` under a second prefix and restore from that |
 
 ## An observer run (Task 11a)
 
@@ -2472,7 +2472,8 @@ are fine; the scripted-effect count does not change):
     the host's cost, to report with the years it grew in. From the run folder's `fixture_debug.log`:
     `grep -a "TE_SELF_CHECK" fixture_debug.log | grep " ma_"` gives `ma_hooks_read` OK in the first months (item
     447), `ma_mirror_round_trip` OK at the first type to re-form a month or more after its movement disbanded (item
-    452) and, only where revolutionaries won, `ma_revolution` OK; `grep -a "TE_SELF_CHECK BROKEN"` should hold no
+    452) and, only where revolutionaries won, `ma_revolution` OK (item 452 reads a BROKEN); `grep -a "TE_SELF_CHECK
+    BROKEN"` should hold no
     line it did not hold in the last run. `python3 scripts/analysis/ai_probe_report.py report <run>/fixture_debug.log
     --md <scratch>/soak_report.md`, section 6c: the movement actors a country holds (the world's movements were about
     1,090 in 1836 and 1,329 in 1900 in the last run, the actors those less the cultural and religious and the three
@@ -2553,12 +2554,17 @@ are fine; the scripted-effect count does not change):
     key>_d19000101 --setup pa6s4_read=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_read.txt`, `enter-game`, `advance 31`, `run-setup pa6s4_read`,
     `stop`. Expect `debug=2`, `hosted=0`, `actors=0`, `unhosted=0`, `ma_rows=0`, `mirrors=0`, `waiting=0`: the first
     pulse let every record go without a mirror write and cleared every mirror of a type no longer hosted. The tab's
-    Movements section is gone, and the firms read as before.
+    Movements section is gone, and the firms read as before. A session for reading only: a save made on the debug
+    build leaves the records' other fields on its live movements once the host is off, so it is never one to play
+    on (private_actors.md § The Movement Host).
 452. **Disbanding and re-forming for real, and a revolution.** In the soak's log and report: 6c's "Disbanded,
     waiting" and "Re-formed" above 0 (the on-action `te_pa_movement_disbanded` ran, and a later movement of the type
     took its record back), `ma_mirror_round_trip` OK (item 449's reading, on a real disbanding), and, where an
     uprising won, `ma_revolution` OK (the last run saw 160 civil wars begun and 102 won by 1900, so it should read).
-    No `ma_revolution` line means no revolution won where the loser held a mirror: note it, the check stays open.
+    BROKEN with `born` and `want` means the restored record is not the nation's; BROKEN `loser=none`, logged at the
+    win itself, means the loser did not resolve at `on_civil_war_won`, so no mirror was copied: either goes to the
+    owner with the Self-checks table's fallback. No `ma_revolution` line means no revolution won where the loser held
+    a mirror: note it, the check stays open.
 453. **Many movements on the tab.** Before putting `main` back: `start --as <the tag of item 451> --save
     te_qa_fixture_<the soak's key>_d19000101`, `enter-game`, `view set:com_open_window=te_systems_window then
     set:te_systems_window_tab=private_actors`, and crop the Movements section: its count, five rows and a "Show All"
