@@ -422,12 +422,26 @@ def _grime(nt, color, amount):
     return out.outputs[0]
 
 
+# The gap pack_islands leaves between UV islands, as a share of the atlas side (unwrap_atlas).
+PACK_MARGIN = 0.004
+
+
 def bake(objects, pass_name, image, procedural=None, samples=1, margin=16):
+    """Bake one pass of every object into image, then pad round all their texels at once.
+
+    Blender bakes the selected objects one after another and pads each object's islands over
+    every texel that object does not own, so a margin wider than the gap the packer leaves
+    between islands (PACK_MARGIN: 2 px at 512, 8 at 2048) lets a later object's padding paint
+    over the islands of the objects baked before it: the submarine's orange drones smeared
+    over its fittings, and the aircraft atlas came out mostly padding. So Blender bakes with
+    no margin onto a cleared image whose empty texels keep alpha 0, and the margin is grown
+    here, `margin` px out from every object's texels together."""
+    import numpy as np
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = samples
-    scene.render.bake.margin = margin
+    scene.render.bake.margin = 0
     used = set()
     for o in objects:
         for slot in o.material_slots:
@@ -435,11 +449,41 @@ def bake(objects, pass_name, image, procedural=None, samples=1, margin=16):
                 used.add(slot.material.name[4:])
     for c in used:
         _rewire(category_material(c), pass_name, c, image, procedural)
+    w, h = image.size
+    image.pixels.foreach_set(np.zeros(w * h * 4, dtype=np.float32))
     bpy.ops.object.select_all(action="DESELECT")
     for o in objects:
         o.select_set(True)
     bpy.context.view_layer.objects.active = objects[0]
-    bpy.ops.object.bake(type="AO" if pass_name == "ao" else "EMIT", margin=margin, use_clear=True)
+    bpy.ops.object.bake(type="AO" if pass_name == "ao" else "EMIT", margin=0, use_clear=False)
+    px = np.empty(w * h * 4, dtype=np.float32)
+    image.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)
+    known = px[..., 3] > 0.5
+    share = float(known.mean())
+    print("BUILD baked texels", pass_name, round(share, 3))
+    if not 0.02 < share < 0.98:
+        raise RuntimeError(f"the {pass_name} bake marked {share:.3f} of the atlas as baked: "
+                           "it no longer writes alpha, so the margin can't be grown")
+    rgb = px[..., :3]
+    for _ in range(margin):
+        kp = np.pad(known, 1)
+        rp = np.pad(rgb, ((1, 1), (1, 1), (0, 0)))
+        acc = np.zeros_like(rgb)
+        cnt = np.zeros((h, w), dtype=np.float32)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dy or dx:
+                    k = kp[1 + dy:1 + dy + h, 1 + dx:1 + dx + w]
+                    acc += rp[1 + dy:1 + dy + h, 1 + dx:1 + dx + w] * k[..., None]
+                    cnt += k
+        grow = ~known & (cnt > 0)
+        if not grow.any():
+            break
+        rgb[grow] = acc[grow] / cnt[grow][:, None]
+        known |= grow
+    px[..., 3] = 1.0
+    image.pixels.foreach_set(px.ravel())
 
 
 def new_image(name, size, data):
@@ -458,7 +502,7 @@ def save_png(image, path):
 # UVs
 # --------------------------------------------------------------------------------------
 
-def unwrap_atlas(objects, density=None, margin=0.004, angle=50.0, detail_scale=0.15):
+def unwrap_atlas(objects, density=None, margin=PACK_MARGIN, angle=50.0, detail_scale=0.15):
     """Smart-project every object into one shared UV layout (layer 0), equalise texel
     density, scale each object's islands by density[name] (default 1) and each detail
     face (Builder.detail) by detail_scale about its own centre, then pack."""

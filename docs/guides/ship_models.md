@@ -1,8 +1,9 @@
 # Ship models: building the mod's own 3D ships
 
-How the mod builds 3D models for its ship types instead of borrowing vanilla's (GitHub issue #2228). The first
-model is a modern guided-missile destroyer for `ship_type_guided_missile_ship`, with a 127 mm gun and two close-in
-guns as attachments. Everything below was learned building it.
+How the mod builds 3D models for its ship types instead of borrowing vanilla's (GitHub issue #2228). Every one of the
+mod's 19 ship types has one: seven models, each shared by the ship types of one class and told apart by what stands
+on it, and three sets of attachments. The modern destroyer came first; the other six were built from it in parallel,
+and what each builder learned is below.
 
 ## Quick start
 
@@ -20,6 +21,28 @@ About 80 s on the dev machine, including a first-time download of io_pdx_mesh. I
 The build writes the `.mesh` and `.dds` files under `gfx/models/military/navy_modular/<folder>/`; the `.asset` file
 there is hand-written. Then run `python3 scripts/generators/gen_fleet_entities.py` if the fleet block changed, and
 `test_ship_models.py`.
+
+## The models
+
+| Model (`models/` module) | Vanilla template | Ship types (the `VARIANTS` they preview as) | LOD 0 triangles (template's) | Scale |
+|---|---|---|---|---|
+| Modern destroyer (`destroyer_modern`) | destroyer | Guided Missile Ship, ASW Destroyer, Pulsed Laser Escort | 16,044 (14,142) | 16 m a unit |
+| Modern cruiser (`cruiser_modern`) | light cruiser | Networked Air Defense Cruiser, Swarm Coordination Vessel | 20,996 (18,807) | 13 m |
+| Capital ship (`capital_modern`) | super-dreadnought | Arsenal Ship, Hypersonic Missile Platform, Antimatter Battleship | 19,742 (21,595) | 16 m |
+| Stealth battlecruiser (`battlecruiser_modern`) | dreadnought | Stealth Battlecruiser | 22,988 (26,230) | 16 m |
+| Modern submarine (`submarine_modern`) | submarine | Nuclear Submarine, Stealth Attack Submarine, Autonomous Swarm Submarine | 1,829 (1,988) | 18.5 m |
+| Supercarrier (`carrier_modern`) | aircraft carrier | Nuclear Supercarrier, Fleet Carrier | 13,628 (15,588) | 20.7 m |
+| Amphibious assault ship (`amphibious_modern`) | troop ship | Amphibious Assault Ship, Marine Assault Ship, Expeditionary Sea Base, Expeditionary Fast Transport, Orbital Support Mothership | 18,799 (20,931) | 25 m |
+
+The attachment sets: `weapons_modern` (`te_weapons_modern/`: the 127 mm and 155 mm guns, the close-in gun, the RAM
+launcher, torpedo tubes, the laser turret, the mass driver and the missile box, on one 2048 px atlas),
+`aircraft_modern` (`te_aircraft_modern/`: helicopter, jet and propeller fighters, drone and tiltrotor, 1024 px) and
+`submarine_fittings` (`te_submarine_fittings/`: the sail fairing, dry-deck shelter, drone hangar, UUV pods and
+data-link mast, 512 px). Each model's `MODELS` entries in `gen_fleet_entities.py` say which part stands where at
+each level, and its module's header says what the ship is.
+
+The Fleet Carrier is unlocked in the propeller era but shares the supercarrier's hull, so it carries propeller
+fighters on an angled deck and a modern island; a period hull of its own would be a model to add.
 
 ## How vanilla stores a ship
 
@@ -55,18 +78,21 @@ Three layers, all of which a new model needs:
    adds its own. All parts that share an atlas are smart-projected into one UV layout (the hull's islands scaled to
    0.6, since plain plating needs fewer texels, and detail faces to 0.15), and Cycles bakes four passes: albedo (16
    samples a texel, so thin painted lines don't stair-step), material properties, masks and ambient occlusion, with
-   the ship's weapons standing on their locators so they cast occlusion. The parts are then exported with io_pdx_mesh,
-   LOD 1 copies included.
+   the ship's `MOUNTS` standing on their locators so they cast occlusion. Blender bakes with no edge padding, and
+   `kit.bake` then grows a 16 px margin out from every object's texels at once (see "What broke"). The parts are then
+   exported with io_pdx_mesh, LOD 1 copies included.
 3. **DDS** (`bake_to_dds.py`, the repo's `.venv`, Pillow 11.2+). Diffuse = albedo × AO (floor 0.40); properties,
    normal and color mask in the layout below, each capped below the bake's size (`MAX_SIDE`) since only the diffuse
    carries fine detail. DXT5 (DXT1 for the mask) with full mip chains.
 4. **Install**: meshes and textures are copied into the target's folder.
 5. **`--preview`** (`preview.py`): imports the installed meshes, reads their textures from the `.asset`, puts each
-   weapon on its locator as the fleet block would, and renders side, top, quarter and close views with EEVEE. Read
-   these before any game launch.
+   weapon on its locator as the fleet block would, and renders side, top, quarter and close views with EEVEE: the
+   `MOUNTS` into `preview/<target>/`, and each `VARIANTS` entry, one per ship type on the model, into its own
+   subfolder. `--no-build` renders what is installed without building. Read these before any game launch.
 
 `pdx_mesh_names.py` lists a mesh's sub-meshes with their triangles and size, its locators and its LOD switches,
-with the stdlib alone, for the mod's meshes and vanilla's; `test_ship_models.py` uses it.
+with the stdlib alone, for the mod's meshes and vanilla's; `test_ship_models.py` uses it. `--damage-uv` fits a
+hull's damage-decal mapping and `--tops` ray-casts a model's roofs (both below).
 
 ## Conventions a model must follow
 
@@ -90,16 +116,32 @@ with the stdlib alone, for the mod's meshes and vanilla's; `test_ship_models.py`
 - **Hull UV set 2.** The hull's shader (`DYNAMIC_SHIP_SHADER`) places damage decals in the second UV set. Measure
   the vanilla hull being replaced with `pdx_mesh_names.py --damage-uv <hull.mesh>` and copy what it finds into
   `build_hull` (in the game's v; Blender's is 1 − v). Vanilla's hull sides are a straight side projection with one
-  scale on both axes: the destroyer's u = 0.4977 − 0.1031 × y and v = 0.7274 − 0.1031 × z (which
-  `destroyer_modern.build_hull` follows), the light cruiser's u = 0.4948 − 0.0601 × y and v = 0.6753 − 0.0601 × z,
-  with one island a whole tile over. Neither deck is a straight projection, so the destroyer's deck mapping
-  (v = 0.31 + 0.25 × x) is a guess the battle check tests.
+  scale on both axes, u = a − b × y and v = c − b × z:
+
+  | Template | a | c | b | Note |
+  |---|---|---|---|---|
+  | destroyer | 0.4977 | 0.7274 | 0.1031 | |
+  | light cruiser, aircraft carrier | 0.4948 | 0.6753 | 0.0601 | the cruiser has one island a whole tile over |
+  | dreadnought, super-dreadnought | 0.4991 | 0.7003 | 0.0569 | a fifth of the vertices on other islands |
+  | troop ship | 0.4953 | 0.6826 | 0.0918 | a fifth on other islands |
+  | submarine | 0.5034 | 0.7119 | 0.1562 (u), 0.1502 (v) | |
+
+  The decks are not straight projections except the dreadnought's (v = 0.2588 + 0.0569 × |x|), so a deck mapping
+  is a guess the battle check tests.
 - **Locators turn.** A `LOCATORS` value may carry a fourth number, the yaw in degrees (0 faces the bow, 90 port,
   180 aft). An attachment rests along its locator and its `fire_angle` counts from there: vanilla turns its aft
   guns' locators 180° and fires them at −90, and its wing guns' 45° and 135°. `pdx_mesh_names.py` prints each
   locator's yaw, vanilla's included. That the engine reads the exporter's quaternion as it reads vanilla's matrix is
-  unverified: the destroyer turns none, so the first model that does puts it on its play-test list. If its aft
-  mounts rest facing forward in game, fall back to yaw 0 and `fire_angle = 90` for them.
+  unverified: the cruiser, capital ship, battlecruiser, carrier and amphibious ship all turn locators, and the
+  play-test list checks them. If their aft mounts rest facing forward in game, fall back to yaw 0 and
+  `fire_angle = 90` for them.
+- **Ships fight to starboard.** As on vanilla's ships, a mount on the starboard side or the centreline turns to
+  `fire_angle = 90` from a locator facing the bow (−90 from one turned aft; 45 or −45 from one turned 315 or 225), and
+  a port-side mount stands still (`disabled = yes`). So do every aircraft and fitting: they have no fire state.
+- **`MOUNTS` holds only what every ship type on the model carries.** The ambient-occlusion bake draws the shadow of
+  each part in `MOUNTS` into the one atlas all the types share, so a part only some types mount would leave its
+  shadow on the decks of the others. Each type's full fit goes in `VARIANTS`, which only `--preview` reads; aircraft
+  go there alone, since a ship carries them only with a module fitted.
 - **The ensign.** A two-sided grid on the `standard_flag_basic` shader with `COA_TEXTURE`; UV sets 1 and 2 both run 0
   to 1 across the flag with u = 0 at the hoist, because the wave grows with UV set 2's u.
 - **Levels of detail.** Faces built while `Builder.detail` is True (rails, bollards, lettering, doors, small
@@ -108,7 +150,19 @@ with the stdlib alone, for the mod's meshes and vanilla's; `test_ship_models.py`
   (from `export(..., lodperc=)`, the model's `LOD_PERCENT`) and the `.asset`'s `lod_percentages` must agree;
   `test_ship_models.py` checks it. Vanilla's destroyer switches at 16, 12, 8 and 4 percent of the screen.
 - **Weapons** have their barrel along −y and a `gun` locator at the muzzle, which the entity's `fire` event names.
-  They are drawn larger than life (`weapons_modern.SCALE`), as vanilla's are, so they read at map zoom.
+  They are drawn larger than life (`weapons_modern.SCALE`, 1.3 to 1.35), as vanilla's are, so they read at map zoom.
+  Their bases sit a little below the locator, so a locator goes at deck height. Vanilla has no missile, rocket or
+  beam particle: the RAM launcher, the missile box and the laser borrow gun flashes and smoke.
+- **Aircraft are true size**, 20 m to the unit, origin at mid-length with the wheels at z = 0 and the nose to −y, so
+  a locator marks a parking spot. Vanilla draws its biplanes nearly three times life size against its carrier; at
+  true size the air wing fits a 16-unit supercarrier's deck and a Seahawk fits the destroyer's flight deck. The
+  tiltrotor spans 1.22 across its rotors: space its spots for it.
+- **Damage fires.** The fleet block's damage effects burn at the template's points, at 1900s deck heights: inside a
+  modern superstructure or gunhouse. Each model's `DAMAGE` entry in `gen_fleet_entities.py` moves them; the generator
+  clones the template's two effect entities into `te_ship_vfx/te_ship_vfx.asset` with the model's points, and
+  `test_ship_models.py` fails a model without one. Keep the template's stations along the ship, and put each on a
+  broad roof or deck that `pdx_mesh_names.py --tops <base.mesh> <hull.mesh> -- x,y ...` finds, clear of gunhouses,
+  barrel sweeps and parking spots.
 - **Vanilla's signal flags** (`flagship_signalflags_entity`) hang from vanilla's masts; a model of our own drops them.
 
 ## What a finished model looks like
@@ -129,11 +183,11 @@ and the turrets should be "a bit larger to be more visually distinct". The secon
 
 ## Adding a model
 
-One model, one PR, "Part of #2228", branched from `main` (or from `ship-models-poc` while #2239 is open). Ask the
-owner which model comes next and **which ship types take it**: the issue's grouping table is a proposal, not a
-decision. So far the destroyer serves only `guided_missile_ship`; `asw_destroyer` and `pulsed_laser_escort` still
-borrow vanilla's. `stealth_battlecruiser` clones the dreadnought template, so its foam, decals and effects are a
-dreadnought's: ask before putting it on a cruiser-sized model.
+Every ship type has a model, so a new one is either a new ship type, which takes the model of its class with a
+`MODELS` entry and a `VARIANTS` fit of its own (step 7), or a model replacing one, such as a period hull for the
+Fleet Carrier. Ask the owner which ship types a new model takes, and draw it at the length of the template those
+types clone: their foam, decals and effects are the template's. One model, one PR, "Part of #2228"; several built
+at once each take a branch and merge into one, as `docs/guides/git_workflow.md` describes for waves.
 
 1. **Measure the vanilla template.** Vanilla's meshes are in the vanilla mirror (`vanilla_source_repo_path`,
    `~/src/vic3` on the dev machine) and the game install, under `game/gfx/models/military/navy_modular/<class>/`:
@@ -144,8 +198,8 @@ dreadnought's: ask before putting it on a cruiser-sized model.
    **Budget:** LOD 0 (base, hull, flag and rigging together) within about 15% of the template's. Read the
    template's block in vanilla's `gfx/map/fleet_entities/01_fleet_entities.txt` for the slots, levels, motion values
    and any named `modification` blocks (`apply_model` drops those with the attaches). Its damage effects
-   (`vfx_*_damage_entity` in `gfx/models/military/navy/vfx_entities.asset`) burn at fixed heights, so keep the
-   deck near them.
+   (`vfx_*_damage_entity` in `gfx/models/military/navy/vfx_entities.asset`) burn at fixed points, which step 7
+   moves onto the model.
 2. **Write `scripts/ship_models/models/<name>.py`.** What a module must define is in `blender_build.py`'s
    docstring; copy `destroyer_modern.py`'s layout: hull-line functions, `build_hull` with the damage UV set,
    `build_base` ending in a detail section, `build_flag`, `procedural`. Copy the helpers you need into the new
@@ -170,13 +224,16 @@ dreadnought's: ask before putting it on a cruiser-sized model.
      `modification = { }` at the lower levels), its light cruiser shows every mount at every level. Every level
      shows the main guns.
    - **Ship types that share a model but should look different** get one `MODELS` entry each, naming the same base
-     entity with different attach lists.
+     entity with different attach lists, and a `VARIANTS` fit each for the previews.
+   - **Damage fires**: a `DAMAGE` entry for the model (Conventions, "Damage fires"); the generator writes the
+     effect entities.
 8. **Check**: `test_ship_models.py` and `preflight.py --quick`.
 9. **Deploy for the owner's look.** The model touches only its folders and the fleet file, so copying those is
    enough, and it rolls nothing else back (the game folder is usually on `main`):
    `T=$(python3 -c 'import path_constants as p; print(p.mod_deploy_target)')`, then copy every
    `gfx/models/military/navy_modular/te_*/` folder the fleet file names that `main` lacks (on a stacked branch, the
-   earlier models' too) and `gfx/map/fleet_entities/02_extra_fleet_entities.txt` into the same paths under `$T`. A
+   earlier models' too; `te_ship_vfx/` with them) and `gfx/map/fleet_entities/02_extra_fleet_entities.txt` into the
+   same paths under `$T`. A
    later deploy from `main` removes them. For anything else on the branch, use
    `docs/guides/git_workflow.md` § "Play-testing unmerged work".
 10. **Add a section** to `docs/testing/ship-models-playtest.md` (the unlocking technologies, and anything the model
@@ -232,10 +289,46 @@ Read every view before asking the owner to launch the game; an in-game look cost
 - **Sizes**: LOD 0 is 12,808 triangles of base (about 10,700 of them rails and small fittings), 2,852 of hull and 384
   of ensign; LOD 1's base is 3,410. Vanilla's destroyer is 10,192 + 462 + 2,048 + 1,440 (base, hull, ensign, rigging) at LOD 0,
   down to 736 at LOD 4. The atlas bakes at 2048 px: 8.0 MB in four DDS files (the diffuse at 2048, properties and
-  mask at 1024, normal at 512) and 1.9 MB of meshes, against vanilla's four 2048 px textures of 5.6 MB each. The
-  weapons' atlas is 512 px (1.2 MB).
+  mask at 1024, normal at 512) and 1.9 MB of meshes, against vanilla's four 2048 px textures of 5.6 MB each. Every
+  model since bakes at 2048 too (the submarine would do at 1024). The weapons' atlas grew from 512 px (1.2 MB) to
+  2048 (8.0 MB) when eight parts came to share it; at 1024 it would be 3.8 MB at half the texels, which flat-colored
+  weapons would barely show. The aircraft's is 1024 (3.8 MB), the submarine fittings' 512.
 - **First in-game look** (2026-12-01): drawn, textured and the right way up in the ship designer and on the map, with
   bow foam and the country's flag, and the after close-in gun appears from the medium gun module up. The owner asked for more
   detail and larger turrets, which the second pass added.
 - **Time**: the pipeline, from a working Blender to the first in-game build, took one session; a second model of the
   same kind should take an hour or two of measuring and preview rounds.
+
+From the wave that built the other six models (2026-12-01, seven builders in parallel, one per model and one for
+the attachments):
+
+- **Bake padding painted over other parts.** Blender bakes the selected objects one at a time and pads each one's
+  islands over every texel it doesn't own, so a later object's 16 px margin covered the islands of objects baked
+  before it wherever they lay within 16 px; the packer leaves 0.004 of the atlas between islands (2 px at 512, 8 at
+  2048). The submarine's orange drones smeared over its sail fairing, and the aircraft atlas came out mostly
+  padding. `kit.bake` now bakes with no margin onto a cleared image, whose unbaked texels keep alpha 0, and grows
+  the margin from all the texels together; it stops the build if a bake ever stops writing alpha.
+- **Damage effects inside the ship.** The template's fires sat inside the destroyer's bridge and under its 01 roof,
+  and inside the capital ship's barbettes. Hence the `DAMAGE` table and `te_ship_vfx.asset`.
+- **`--damage-uv` misread the capital hulls.** A fifth of the dreadnought's and super-dreadnought's hull vertices
+  sit on islands of another mapping, which pulled the least-squares line off; two builders refitted by hand. It now
+  refits robustly (median slope, then least squares over the vertices near that line) and says how many it left out.
+- **Texel density falls with length.** At 2048 px a 13-unit cruiser hull gets about 117 texels a unit against the
+  destroyer's 210, so painted lines drawn for the destroyer stair-step: the cruiser widened its strakes, plate butts
+  and window panes.
+- **Superfiring clearance.** The battlecruiser's 155 mm gun is 0.32 tall, so the second gun's step rose from 0.80
+  to 0.87 for its barrel to clear the first gunhouse; the capital ship's upper mass driver collided with the lower
+  one until its barbette rose from 0.36 to 0.55 above the deck. Check every superfiring pair against the real part,
+  not a stand-in.
+- **Aircraft need room.** The carrier's first spots, 0.70 apart, overlapped once real jets stood on them turned 45°
+  (0.66 span, 0.79 long): 0.95 clears them. On the amphibious ship a helicopter's rotor hung over the deck edge from
+  spots 0.36 off the centreline, and the tiltrotor's rotors over the port edge from the spot line, so it got
+  centreline spots of its own. Read the top view of every fit, aircraft included.
+- **A static fitting needs a locator of its own.** The submarine's fittings stand on locators no gun uses, attached
+  `disabled` in the guns slot at every level.
+- **Importing vanilla's aircraft fails.** io_pdx_mesh's `object.join` raises "1-2 args execution context is
+  supported" on Blender 5.3 for a mesh with several materials (vanilla's planes), so a vanilla preview leaves the
+  planes out; importing with `join_materials=False` works round it.
+- **`build_parts` lays parts 1.0 apart for the bake**, so a part wider than that (the tiltrotor, 1.22) shadows its
+  neighbour: put it last, beside a small one.
+- **`preview.py` places parts on locators only**: the attachment lineups used a copy that also takes positions.

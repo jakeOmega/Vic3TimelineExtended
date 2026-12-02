@@ -83,10 +83,36 @@ IO_PDX_PATCHES = [
 # bake). A ship's atlas is its NAME and its meshes are <NAME>_base and <NAME>_hull.
 TARGETS = {
     "weapons_modern": dict(atlas="te_naval_weapons_modern", folder="te_weapons_modern",
-                           meshes=["te_gun_naval_127", "te_ciws"], needs=[]),
+                           meshes=["te_gun_naval_127", "te_ciws", "te_gun_naval_155", "te_laser_turret",
+                                   "te_ram_launcher", "te_torpedo_tubes", "te_mass_driver", "te_missile_box"],
+                           needs=[]),
+    "aircraft_modern": dict(atlas="te_naval_aircraft_modern", folder="te_aircraft_modern",
+                            meshes=["te_helicopter", "te_jet_fighter", "te_prop_fighter", "te_uav", "te_tiltrotor"],
+                            needs=[]),
     "destroyer_modern": dict(atlas="te_destroyer_modern", folder="te_destroyer_modern",
                              meshes=["te_destroyer_modern_base", "te_destroyer_modern_hull"],
                              needs=["weapons_modern"]),
+    "cruiser_modern": dict(atlas="te_cruiser_modern", folder="te_cruiser_modern",
+                           meshes=["te_cruiser_modern_base", "te_cruiser_modern_hull"],
+                           needs=["weapons_modern", "aircraft_modern"]),
+    "capital_modern": dict(atlas="te_capital_modern", folder="te_capital_modern",
+                           meshes=["te_capital_modern_base", "te_capital_modern_hull"],
+                           needs=["weapons_modern", "aircraft_modern"]),
+    "submarine_fittings": dict(atlas="te_submarine_fittings", folder="te_submarine_fittings",
+                               meshes=["te_submarine_lo_sail", "te_submarine_dry_deck", "te_submarine_drone_hangar",
+                                       "te_submarine_uuv_pods", "te_submarine_datalink_mast"], needs=[]),
+    "submarine_modern": dict(atlas="te_submarine_modern", folder="te_submarine_modern",
+                             meshes=["te_submarine_modern_base", "te_submarine_modern_hull"],
+                             needs=["submarine_fittings"]),
+    "battlecruiser_modern": dict(atlas="te_battlecruiser_modern", folder="te_battlecruiser_modern",
+                                 meshes=["te_battlecruiser_modern_base", "te_battlecruiser_modern_hull"],
+                                 needs=["weapons_modern", "aircraft_modern"]),
+    "amphibious_modern": dict(atlas="te_amphibious_modern", folder="te_amphibious_modern",
+                              meshes=["te_amphibious_modern_base", "te_amphibious_modern_hull"],
+                              needs=["weapons_modern", "aircraft_modern"]),
+    "carrier_modern": dict(atlas="te_carrier_modern", folder="te_carrier_modern",
+                           meshes=["te_carrier_modern_base", "te_carrier_modern_hull"],
+                           needs=["weapons_modern", "aircraft_modern"]),
 }
 
 
@@ -195,12 +221,21 @@ def find_part(part: str) -> Path:
 
 
 def preview(target: str, blender: str, work: Path, vendor: Path) -> None:
-    """Render the assembled ship: base, hull on root, each attachment on its locator."""
+    """Render the assembled ship: base, hull on root, each attachment on its locator. The
+    module's MOUNTS go to preview/<target>/; each entry of its optional VARIANTS
+    ({variant: {locator: attachment}}, one per ship type that shares the model but mounts
+    different parts) goes to preview/<target>/<variant>/."""
     sys.path.insert(0, str(HERE / "models"))
     model = importlib.import_module(target)
     if hasattr(model, "BUILDERS"):
         print("--preview renders ships only; build a ship that mounts these parts")
         return
+    runs = [("", model.MOUNTS)] + list(getattr(model, "VARIANTS", {}).items())
+    for variant, mounts in runs:
+        render_ship(target, model, mounts, variant, blender, work, vendor)
+
+
+def render_ship(target, model, mounts: dict, variant: str, blender: str, work: Path, vendor: Path) -> None:
     ship = NAVY / TARGETS[target]["folder"]
     asset = native(ship / f"{model.NAME}.asset", blender)
     parts = [
@@ -209,16 +244,17 @@ def preview(target: str, blender: str, work: Path, vendor: Path) -> None:
         dict(mesh=native(ship / f"{model.NAME}_hull.mesh", blender), asset=asset,
              pdxmesh=f"{model.NAME}_hull_mesh", at="root"),
     ]
-    for loc, part in model.MOUNTS.items():
+    for loc, part in mounts.items():
         mesh = find_part(part)
         (part_asset,) = mesh.parent.glob("*.asset")
         parts.append(dict(mesh=native(mesh, blender), asset=native(part_asset, blender),
                           pdxmesh=f"{part}_mesh", at=loc))
-    out = work / "preview" / target
-    spec_path = work / f"preview_{target}.json"
+    out = work / "preview" / target / variant if variant else work / "preview" / target
+    stem = f"{target}_{variant}" if variant else target
+    spec_path = work / f"preview_{stem}.json"
     spec_path.write_text(json.dumps(dict(out=native(out, blender), parts=parts,
                                          io_pdx_mesh_parent=native(vendor, blender)), indent=1))
-    run_blender(blender, HERE / "preview.py", [native(spec_path, blender)], work / f"preview_{target}.log")
+    run_blender(blender, HERE / "preview.py", [native(spec_path, blender)], work / f"preview_{stem}.log")
     print("previews in", out)
 
 
@@ -227,14 +263,17 @@ def main() -> None:
     ap.add_argument("target", choices=sorted(TARGETS))
     ap.add_argument("--preview", action="store_true", help="render the assembled ship afterwards")
     ap.add_argument("--size", type=int, help="atlas size in pixels (default: the target's own)")
+    ap.add_argument("--no-build", action="store_true",
+                    help="skip the build and render the installed files (with --preview)")
     a = ap.parse_args()
     blender = find_blender()
     work = work_dir()
     vendor = ensure_io_pdx_mesh(work)
-    for need in TARGETS[a.target]["needs"]:
-        if not all((work / f"{m}.mesh").exists() for m in TARGETS[need]["meshes"]):
-            build(need, blender, work, vendor, None)
-    build(a.target, blender, work, vendor, a.size)
+    if not a.no_build:
+        for need in TARGETS[a.target]["needs"]:
+            if not all((work / f"{m}.mesh").exists() for m in TARGETS[need]["meshes"]):
+                build(need, blender, work, vendor, None)
+        build(a.target, blender, work, vendor, a.size)
     if a.preview:
         preview(a.target, blender, work, vendor)
 
