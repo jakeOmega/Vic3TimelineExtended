@@ -173,24 +173,20 @@ te_pa_orgv_pick = {
 		}
 	}
 }
-# Its Funds pay a verb's price (te_pa_orgv_price_value): as secret spending at Underground, else as USE.
-te_pa_orgv_pay = {
-	if = {
-		limit = { te_pa_osa_hidden_stage = yes }
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
-	}
-	else = {
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = $USE$ }
-	}
-}
-
 # Drive (§ 10.3, § 21.8): rivals' pressure on the harshest town that one more press would bite, its step 10 times its
 # reach; the Union the author, in the open at Moderate and Militant, in secret at Underground.
 te_pa_orgv_drive = {
 	te_pa_orgv_pick = { WHO = drive_target }
 	if = {
 		limit = { exists = scope:te_pa_orgv_target }
-		te_pa_orgv_pay = { USE = rival }
+		# its Funds pay a quarter's dues (te_pa_orgv_price_value), as secret spending at Underground
+		if = {
+			limit = { te_pa_osa_hidden_stage = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = rival }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_variable = { name = te_pa_orgv_step value = te_pa_orgv_drive_step_value }
@@ -235,7 +231,14 @@ te_pa_orgv_strike = {
 	te_pa_orgv_pick = { WHO = strike_target }
 	if = {
 		limit = { exists = scope:te_pa_orgv_target }
-		te_pa_orgv_pay = { USE = labor }
+		# its Funds pay a quarter's dues (te_pa_orgv_price_value), as secret spending at Underground
+		if = {
+			limit = { te_pa_osa_hidden_stage = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = labor }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_variable = { name = te_pa_orgv_step value = te_pa_orgv_drive_step_value }
@@ -285,7 +288,14 @@ te_pa_orgv_boycott = {
 	te_pa_orgv_pick = { WHO = town_firm }
 	if = {
 		limit = { exists = scope:te_pa_orgv_target }
-		te_pa_orgv_pay = { USE = other }
+		# its Funds pay a quarter's dues (te_pa_orgv_price_value), as secret spending at Underground
+		if = {
+			limit = { te_pa_osa_hidden_stage = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_variable = { name = te_pa_orgv_step value = te_pa_orgv_boycott_step_value }
@@ -515,18 +525,18 @@ te_pa_org_hit_troops = {
 }
 # Arbitrate, Break the Town, a labor case won by the government: Favor +5.
 te_pa_org_hit_arbitrate = {
-	te_pa_favor_set = { BY = te_pa_fv_by_ohit WHY = earned }
+	te_pa_favor_set = { BY = te_pa_orgv_hit_fv WHY = earned }
 }
 te_pa_org_hit_break = {
-	te_pa_favor_set = { BY = te_pa_fv_by_ohit WHY = earned }
+	te_pa_favor_set = { BY = te_pa_orgv_hit_fv WHY = earned }
 }
 te_pa_org_hit_case_won = {
-	te_pa_favor_set = { BY = te_pa_fv_by_ohit WHY = earned }
+	te_pa_favor_set = { BY = te_pa_orgv_hit_fv WHY = earned }
 }
 # Keep the Peace asked of a firm (te_pa_fv_req_peace): Favor +5, and its hardship -2 while the firm's term runs (its
 # end month copied, the later of two).
 te_pa_org_hit_peace = {
-	te_pa_favor_set = { BY = te_pa_fv_by_ohit WHY = earned }
+	te_pa_favor_set = { BY = te_pa_orgv_hit_fv WHY = earned }
 	if = {
 		limit = {
 			scope:te_pa_hit_firm = { has_variable = te_pa_fv_peace_until }

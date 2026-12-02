@@ -291,7 +291,6 @@ te_pa_fv_by_otroops = { value = te_pa_orgv_troops_fv multiply = -1 }
 # Arbitrate, Break the Town, Keep the Peace asked of a firm, a labor case won by the government (§ 11.1, § 21.15):
 # Favor +5 each.
 te_pa_orgv_hit_fv = 5
-te_pa_fv_by_ohit = { value = te_pa_orgv_hit_fv }
 # Its outrage after a harm (held to A1a's 30, § 21.15).
 te_pa_orgv_outrage_after_sb = {
 	value = te_pa_ml_outrage_value

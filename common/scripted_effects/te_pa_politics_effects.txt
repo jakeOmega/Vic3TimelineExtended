@@ -291,9 +291,13 @@ te_pa_campaign_spend = {
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		# Second pass: its secret part is a secret spend, so the row's campaign money is the open part alone.
+		# (Organizations A2a: a firm's alone, as te_pa_cm_hidden_value is; an organization's secret money is A2b's.)
 		if = {
-			limit = { var:te_pa_cm_hidden > 0 }
-			te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }
+			limit = { te_pa_is_ma = no }
+			if = {
+				limit = { var:te_pa_cm_hidden > 0 }
+				te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }
+			}
 		}
 		set_variable = { name = te_pa_cm_paid value = te_pa_cm_spend_value }
 		set_variable = { name = te_pa_cm_units value = te_pa_cm_units_value }
@@ -328,7 +332,10 @@ te_pa_campaign_spend = {
 		# The third pass's laws track (L1): a campaign's money for or against a movement (te_pa_campaign_effects.txt).
 		else_if = {
 			limit = { exists = scope:te_pa_cm_mv }
-			te_pa_camp_mv_spend = yes
+			if = {
+				limit = { te_pa_is_ma = no }
+				te_pa_camp_mv_spend = yes
+			}
 		}
 		else_if = {
 			limit = { exists = scope:te_pa_cm_ig }
@@ -340,8 +347,11 @@ te_pa_campaign_spend = {
 			# What its secret part bought this group, kept by group (review B5), so an exposure takes back from
 			# each group what it was given.
 			if = {
-				limit = { var:te_pa_cm_hidden > 0 }
-				te_pa_gen_cms_add = yes
+				limit = { te_pa_is_ma = no }
+				if = {
+					limit = { var:te_pa_cm_hidden > 0 }
+					te_pa_gen_cms_add = yes
+				}
 			}
 			if = {
 				limit = { te_pa_is_ma = no }
@@ -350,8 +360,11 @@ te_pa_campaign_spend = {
 			te_pa_cm_lines = { OPEN = 44 }
 		}
 		if = {
-			limit = { var:te_pa_cm_hidden > 0 }
-			set_variable = { name = te_pa_cm_secret value = te_pa_cm_secret_after_spend }
+			limit = { te_pa_is_ma = no }
+			if = {
+				limit = { var:te_pa_cm_hidden > 0 }
+				set_variable = { name = te_pa_cm_secret value = te_pa_cm_secret_after_spend }
+			}
 		}
 		scope:te_pa_home = { te_pa_pol_refresh = yes }
 	}
@@ -369,9 +382,14 @@ te_pa_cm_pick = {
 	clear_saved_scope = te_pa_cm_mv
 	# Task 5b: a firm whose petition the government took up backs the government's side at the next election
 	# (te_pa_cm_gov staged by te_pa_pledge_back_monthly).
+	# Organizations A2a: an organization backs no side by a petition's pledge (the firms' Task 5b), funds no movement for
+	# a law (the laws track's L1) and keeps no secret money (A2b's): those branches are a firm's, behind te_pa_is_ma = no.
 	if = {
-		limit = { var:te_pa_cm_gov ?= 1 }
-		te_pa_cm_pick_gov = yes
+		limit = { te_pa_is_ma = no }
+		if = {
+			limit = { var:te_pa_cm_gov ?= 1 }
+			te_pa_cm_pick_gov = yes
+		}
 	}
 	if = {
 		limit = {
@@ -420,12 +438,15 @@ te_pa_cm_pick = {
 	# to the movement for its law or against the one against it (te_pa_camp_mv_pick, te_pa_campaign_effects.txt), and
 	# to patronage only where it finds none.
 	if = {
-		limit = {
-			var:te_pa_cm_camp ?= 1
-			NOT = { exists = scope:te_pa_cm_party }
-			NOT = { exists = scope:te_pa_cm_ig }
+		limit = { te_pa_is_ma = no }
+		if = {
+			limit = {
+				var:te_pa_cm_camp ?= 1
+				NOT = { exists = scope:te_pa_cm_party }
+				NOT = { exists = scope:te_pa_cm_ig }
+			}
+			te_pa_camp_mv_pick = yes
 		}
-		te_pa_camp_mv_pick = yes
 	}
 	if = {
 		limit = {
