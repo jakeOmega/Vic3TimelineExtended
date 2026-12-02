@@ -343,9 +343,11 @@ def ma_field_lists():
 
 
 def build():
-    started = time.monotonic()
+    # CPU time, not the wall clock: under a full preflight beside another session's the wall clock read 43 seconds
+    # for a build that takes 17 alone (2026-12-01, load average 13), and the bound is on the work, not on the machine.
+    started = time.process_time()
     m = reach.model(str(ROOT), True)     # with the loc, for the loc/GUI class
-    return m, time.monotonic() - started
+    return m, time.process_time() - started
 
 
 class ReachTest(unittest.TestCase):
