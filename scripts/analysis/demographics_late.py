@@ -111,7 +111,7 @@ def figures(ring, inp, out, people0):
     at 65 and with no pension law, Living to 100 and Old age from (the state's blend and the untreated's), the pool."""
     people = ring.people()
     s = M.structure(ring)
-    qf, qm, _ = M.group_rates(dataclasses.replace(inp, medicine=ring.medicine))
+    qf, qm, _ = M.group_rates(dataclasses.replace(inp, medicine=ring.medicine, public_health=ring.public_health))
     old = M.old_age(qf, qm)
     with_pension = M.work_figures(ring, inp, old)
     no_pension = M.work_figures(ring, dataclasses.replace(inp, laws=inp.laws - {P.PENSION_LAW}), old)

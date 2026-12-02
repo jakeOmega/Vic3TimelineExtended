@@ -1623,6 +1623,8 @@
  state_pop_support_movement_land_reform_mult_desc:0 "$political_movement_pop_attraction_mult_desc$"
  state_pop_support_movement_transhumanist_mult:0 "$movement_transhumanist_name$ [concept_pop] Attraction"
  state_pop_support_movement_transhumanist_mult_desc:0 "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_transhumanist_name$."
+ state_public_health_add:0 "Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ state_public_health_add_desc:0 "The share of infection deaths that sewers, clean water and safe milk prevent, at most 50%. It builds up over decades, and a state gets all of it only where its urban share, the people who don't work the land or the mines, is 60% or more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  state_rejuvenation_add:0 "Rejuvenation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  state_rejuvenation_add_desc:0 "Each year the bodies of people in longevity care who are biologically older than 35 close this share of the gap to 35. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  state_reserve_battalions_add:0 "Reserve Battalions"

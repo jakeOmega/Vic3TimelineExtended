@@ -1956,3 +1956,25 @@ result would change. The harness's Impact of Institutions and the technology hoo
    hooks already refresh the pairs at once and again a day later (`te_demog_events.4`, then `te_demog_events.5` with
    `days = 1`, since a delayed state event never runs), so a pair that has not followed a law by the next day
    (item 2 of "Phase 2 step 1: the interfaces") is not the event's timing: bring it to the owner.
+
+## Public health (#2234, 2026-12-02)
+
+Infection gains a factor, 1 − the state's public-health share, from Modern Sewerage (0.03) and Pasteurization (0.40)
+in proportion to the urban share up to 60% (`docs/systems/mod_systems/demographics.md`, "Public health"). Offline:
+`test_demographics_registry.py` holds the script to the model (`TestPublicHealthDriftScript`, the public factor in
+`TestCauseFactorsScript`), and `test_demographics_modifiers.py` the two carriers. No self-check: the type is read
+with `modifier:` like the census's other script-only state types.
+
+1. **The hover** (Full). A state whose owner holds Pasteurization: the Causes of Death infection row's hover lists
+   Public health between Medicine and the standard of living, ×1.00 → a lower target the year Pasteurization lands,
+   the arrow closing about 5% of the gap a year. A rural state's target cuts less than a town state's.
+2. **An old save** (Full). A save from before #2234 loads with the line at ×1.00 and no arrow until the state's next
+   yearly census, which sets it to its target at once; no error.log line about `te_dg_ph`.
+3. **The technologies' tooltips** (any rule). Modern Sewerage and Pasteurization list Public Health (3% and 40%);
+   with the census off the name carries the "census only" tag.
+4. **The 1836–1900 gate run** (Full, observer, normal speed). The world multiple stays inside ×1.40–1.65
+   (`demographics_observer_report.py --saves`); the offline bound puts the change at +0.7% at most. Record when AI
+   Britain researches Pasteurization: the Romans game had it between 1882 and 1927, and the fit assumed history's
+   pace.
+5. **The rule off and on** (Full, then Disabled across a state's yearly pulse, then Full). The reseed keeps the
+   state's public-health share: its hover line reads as before, arrow and all, and doesn't jump to the target.

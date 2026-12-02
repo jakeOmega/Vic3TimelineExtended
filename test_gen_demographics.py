@@ -164,7 +164,8 @@ class TestGenerated(unittest.TestCase):
                     self.assertNotIn("modifier:", body)
                     self.assertNotIn("has_modifier", body)
                     self.assertIsNone(re.search(r"(?<![\w:])turmoil\b", body))
-                    self.assertRegex(body, r"var:te_dg_(acc|trt_\w+|in_\w+)\b")
+                    # te_dg_ph (#2234), public health's held share: only the seed and the step write it
+                    self.assertRegex(body, r"var:te_dg_(acc|trt_\w+|in_\w+|ph)\b")
                     # the walk's te_dg_sol and te_dg_lit change at a walk without a step; the step's copies don't
                     self.assertIsNone(re.search(r"var:te_dg_(sol|lit)\b", body))
 

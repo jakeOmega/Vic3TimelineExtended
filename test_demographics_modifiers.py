@@ -129,6 +129,8 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
                    P.CAPACITY_TYPE: {"law"},
                    # calibration step 3: Malaria Prevention's control
                    P.MALARIA_CONTROL_TYPE: {"technology"},
+                   # #2234: public health on Modern Sewerage and Pasteurization
+                   P.PUBLIC_HEALTH_TYPE: {"technology"},
                    # modern safety (2026-10-16): the era 7-9 technologies, and since 2026-11-24 one law, Clade
                    # Citizenship (people born to bodies built for the work; test_modern_safety_... names it)
                    **{t: {"technology", "law"} for t in P.SAFETY_TYPES.values()},
@@ -744,6 +746,18 @@ class TestModifierNamesRenderWithNoPlayer(unittest.TestCase):
                                         "te_demog_wf_womens_desc"})
         for entry in guarded:
             self.assertEqual(self.loc[entry + "_ingame"], f"[GetPlayer.GetCustom('{entry}')]", entry)
+
+class TestPublicHealthCarriers(unittest.TestCase):
+    """#2234 (spec § 4.2): Modern Sewerage and Pasteurization carry the census's public-health share."""
+
+    def test_sewerage_and_pasteurization_carry_public_health(self):
+        carriers = DM.load_carriers()
+        # Task 6's fit: a sewerage share above about 0.03 takes Britain 1900's infant deaths under their band, so
+        # Pasteurization carries the factor (the spec's tie-break)
+        self.assertAlmostEqual(DM.totals(carriers, {"modern_sewerage"})[P.PUBLIC_HEALTH_TYPE], 0.03)
+        self.assertAlmostEqual(DM.totals(carriers, {"pasteurization"})[P.PUBLIC_HEALTH_TYPE], 0.40)
+        self.assertEqual(DM.totals(carriers, {"medical_degrees"}).get(P.PUBLIC_HEALTH_TYPE, 0.0), 0.0)
+
 
 
 if __name__ == "__main__":

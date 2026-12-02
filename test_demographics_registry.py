@@ -868,6 +868,10 @@ def _stored(inp):
         out[f"te_dg_in_saf_{P.CAUSE_SHORT[cause]}"] = min(max(inp.mods.get(st, 0.0), 0.0), P.SAFETY_MAX)
     for cause in P.MEDICINE_CAUSES:
         out[f"te_dg_trt_{P.CAUSE_SHORT[cause]}"] = med[cause]
+    # #2234: the walk's urban share and the drifted public-health share (inp.public_health, or its target)
+    out["te_dg_urban_share"] = float(inp.urban_share)
+    out["te_dg_ph"] = (inp.public_health if inp.public_health is not None
+                       else demographics_model.public_health_target(inp))
     for cause, types in P.MORTALITY_TYPES.items():
         out[f"te_dg_in_{P.CAUSE_SHORT[cause]}"] = sum(inp.mods.get(t, 0.0) for t in types)
     return out
@@ -7408,6 +7412,28 @@ class TestCauseFactorsScript(unittest.TestCase):
                         got = eng.value(eng._tree(eng.values, f"te_demog_mult_{cause}"))
                         self.assertAlmostEqual(got, want[cause] * scale, places=6)
 
+    def test_the_public_factor_matches_the_model(self):
+        """#2234: public health at the held share, and at the target where the step holds none yet."""
+        for urban in (0.0, 0.3, 0.6, 0.9):
+            for share in (0.0, 0.25, 0.4, 0.9):
+                for held in (None, 0.1):
+                    inp = demographics_model.Inputs(sol=12, literacy=0.5, urban_share=urban, public_health=held,
+                                                    mods={P.PUBLIC_HEALTH_TYPE: share})
+                    eng = self._eng(inp)
+                    want = demographics_model.cause_factors(inp)["infection"]["public"]
+                    with self.subTest(urban=urban, share=share, held=held):
+                        self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_f_infection_public")), want,
+                                               places=9)
+                        self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_mult_infection")),
+                                               demographics_model.cause_multipliers(inp)["infection"], places=6)
+
+    def test_a_step_from_before_2234_reads_no_public_health(self):
+        """A census whose last step predates #2234 holds no te_dg_ph: the factor reads 1 until its next step."""
+        inp = demographics_model.Inputs(sol=12, literacy=0.5, urban_share=0.9, mods={P.PUBLIC_HEALTH_TYPE: 0.4})
+        eng = self._eng(inp)
+        del eng.vars["te_dg_ph"]
+        self.assertEqual(eng.value(eng._tree(eng.values, "te_demog_f_infection_public")), 1.0)
+
     def test_the_factors_read_the_drifted_medicine(self):
         inp = demographics_model.Inputs(sol=12, literacy=0.3, mods=dict(self.CASES[2]),
                                         medicine={"access": 0.45, "infection": 0.2, "maternal": 0.3, "chronic": 0.05})
@@ -7611,6 +7637,79 @@ class TestMedicineDriftScript(unittest.TestCase):
         eng.vars.update(te_dg_acc=target - 0.005, te_dg_trt_inf=0.4, te_dg_trt_mat=0.35, te_dg_trt_chr=0.1)
         eng.call("te_demog_medicine_drift")
         self.assertAlmostEqual(eng.vars["te_dg_acc"], target, places=12)
+
+
+class TestPublicHealthDriftScript(unittest.TestCase):
+    """#2234: te_dg_ph and te_demog_public_health_target (generated) against demographics_model.public_health_drift and
+    public_health_target."""
+
+    INP = demographics_model.Inputs(urban_share=0.45, mods={P.PUBLIC_HEALTH_TYPE: 0.4, P.ACCESS_TYPE: 0.3,
+                                                            P.TREATMENT_TYPE["infection"]: 0.4})
+
+    def _eng(self, inp, **held):
+        eng = _Engine(_mod_fixtures(inp))
+        eng.vars["te_dg_urban_share"] = float(inp.urban_share)
+        eng.vars.update(held)
+        return eng
+
+    def test_the_target_matches_the_model(self):
+        for urban in (0.0, 0.3, 0.6, 0.9):
+            for share in (0.0, 0.25, 0.4, 0.9):
+                inp = demographics_model.Inputs(urban_share=urban, mods={P.PUBLIC_HEALTH_TYPE: share})
+                eng = self._eng(inp)
+                with self.subTest(urban=urban, share=share):
+                    self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_public_health_target")),
+                                           demographics_model.public_health_target(inp), places=9)
+
+    def test_no_urban_share_means_no_public_health(self):
+        eng = self._eng(self.INP)
+        del eng.vars["te_dg_urban_share"]
+        self.assertEqual(eng.value(eng._tree(eng.values, "te_demog_public_health_target")), 0.0)
+
+    def test_the_drift_moves_te_dg_ph_as_the_model_does(self):
+        for prev in (0.0, 0.1, 0.4):
+            eng = self._eng(self.INP, te_dg_ph=prev, te_dg_acc=0.4, te_dg_trt_inf=0.1, te_dg_trt_mat=0.0,
+                            te_dg_trt_chr=0.0)
+            eng.call("te_demog_medicine_drift")
+            with self.subTest(prev=prev):
+                self.assertAlmostEqual(eng.vars["te_dg_ph"],
+                                       demographics_model.public_health_drift(prev, self.INP), places=9)
+                # medicine drifts at its own share, untouched by public health's
+                want = demographics_model.medicine_drift(
+                    {"access": 0.4, "infection": 0.1, "maternal": 0.0, "chronic": 0.0}, self.INP)
+                self.assertAlmostEqual(eng.vars["te_dg_acc"], want["access"], places=9)
+
+    def test_a_state_without_te_dg_ph_starts_at_its_target_and_keeps_its_medicine(self):
+        eng = self._eng(self.INP, te_dg_acc=0.4, te_dg_trt_inf=0.1, te_dg_trt_mat=0.0, te_dg_trt_chr=0.0)
+        eng.call("te_demog_medicine_drift")
+        self.assertAlmostEqual(eng.vars["te_dg_ph"], demographics_model.public_health_target(self.INP), places=9)
+        want = demographics_model.medicine_drift({"access": 0.4, "infection": 0.1, "maternal": 0.0, "chronic": 0.0},
+                                                 self.INP)
+        self.assertAlmostEqual(eng.vars["te_dg_acc"], want["access"], places=9, msg="medicine drifts, not reset")
+
+    def test_a_seed_sets_its_target(self):
+        eng = self._eng(self.INP)
+        eng.call("te_demog_medicine_at_target")
+        self.assertAlmostEqual(eng.vars["te_dg_ph"], demographics_model.public_health_target(self.INP), places=9)
+
+    def test_a_reseed_keeps_a_held_share(self):
+        """The Task 5 review: the rule off across a pulse reseeds every state; the held share stays, as
+        demographics_model.seed keeps inp.public_health."""
+        eng = self._eng(self.INP, te_dg_ph=0.1)
+        eng.call("te_demog_medicine_at_target")
+        self.assertAlmostEqual(eng.vars["te_dg_ph"], 0.1, places=9)
+
+    def test_the_first_step_after_a_seed_drifts_from_the_seeds_share_as_the_model_does(self):
+        """The Task 5 review: the technology lands between the seed and the first step."""
+        before = dataclasses.replace(self.INP, mods={})
+        eng = self._eng(before)
+        eng.call("te_demog_medicine_at_target")      # the seed: te_dg_ph, te_dg_acc and the treatments at target
+        ring = demographics_model.seed(before, 1900, 1e6)
+        after = self._eng(self.INP)
+        after.vars.update(eng.vars)
+        after.call("te_demog_medicine_drift")
+        demographics_model.step(ring, self.INP, 1901)
+        self.assertAlmostEqual(after.vars["te_dg_ph"], ring.public_health, places=9)
 
 
 class TestMeansScript(unittest.TestCase):

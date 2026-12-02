@@ -79,6 +79,11 @@ crowding comes near it, so no number changes.
 Fast mode's class pairs (#1046, 2026-11-12) add one sum to the walk's two absorbed blocks (CLASS_PAIR_DIGESTS), read
 only on fast mode's first Full step; no case holds a class pair, so no number changes.
 
+Public health (#2234, 2026-12-02) multiplies infection by a factor of its own, 1 - te_dg_ph, which the seed sets to its
+target where it holds none (a reseed keeps a held share) and the yearly step drifts toward it
+(MORTALITY_2234_DIGESTS, PUBLIC_HEALTH_VARS). No case holds Modern Sewerage
+or Pasteurization, so te_dg_ph is 0, the factor 1, and no number changes.
+
 The death rates' decimals (#967, 2026-11-12) change the three census cases on purpose, in their last places, and
 nothing else. The sweep took a cohort's survivors as people x (1 - rate / 100000), which kept only the rate's whole
 deaths per 100,000, and the seed kept its growth power as a product cut at every age; both now multiply first
@@ -356,6 +361,14 @@ SPACERS_DIGESTS = {
     ("generated_values", "te_demog_pop_death_mult"): "756a7c9fe186cecfc7dec4040babd9a40c3448d75edaa259f36e8d1ed6d29ca6",
     ("generated_effects", "te_demog_absorbed_walk_pop"): "8b60aca2108b772cfcc6125c8ab770efe0b1dc8b5029ccca95d823e78171c89d",
 }
+# Public health (#2234, the docstring): the seed sets te_dg_ph, the step drifts it, and infection multiplies in its factor
+MORTALITY_2234_DIGESTS = {
+    ("generated_effects", "te_demog_medicine_at_target"):
+        "46464879fbc17a59aec28afdcc6bd010df9459f75d6a66e3db54e7ea57bc3a83",
+    ("generated_effects", "te_demog_medicine_drift"): "ba26956d8162c0b45a16a61dad75f9d8318192db565515d1540bdf91e6fb48bf",
+    ("generated_values", "te_demog_mult_infection"): "1f0b84f55e33e7afc34523a98ff9073d832ad946ebd398b68d32cdc809c0e95b",
+}
+PUBLIC_HEALTH_VARS = {"te_dg_ph"}
 
 
 def _ring300(name):
@@ -521,7 +534,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
             now = self.now["cases"][case]
             recorded = {_ring300(name) for name in rec["vars"]}
             self.assertEqual(set(now["vars"]) - recorded - NEW_VARS - STEP3_VARS - STEP4_NEW_VARS - PHASE3_VARS
-                             - SAFETY_VARS - CAUSE_DEATH_VARS - RING300_VARS,
+                             - SAFETY_VARS - CAUSE_DEATH_VARS - RING300_VARS - PUBLIC_HEALTH_VARS,
                              set(), case)
             self.assertEqual(set(now["modifiers"]) - set(rec["modifiers"]) - NEW_MODIFIERS, set(), case)
 
@@ -566,6 +579,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
                 want = GUARDS_DIGESTS.get((key, name), want)
                 want = CLASS_PAIR_DIGESTS.get((key, name), want)
                 want = SPACERS_DIGESTS.get((key, name), want)
+                want = MORTALITY_2234_DIGESTS.get((key, name), want)
                 self.assertEqual(self.now["blocks"][key][name], want, f"{key}: {name} changed")
 
     def test_the_walk_changes_only_by_its_three_calls(self):

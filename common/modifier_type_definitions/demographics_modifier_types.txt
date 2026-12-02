@@ -133,6 +133,16 @@ state_external_safety_add = {
 	decimals = 0
 	script_only = yes
 }
+# Public health (#2234; demographics_params.PUBLIC_HEALTH_TYPE): the share of infection deaths sewers, clean water and
+# safe milk prevent, at most 50%, scaled by how urban the state is and arriving over decades. The census's public
+# factor on infection is 1 - the held share. On Modern Sewerage and Pasteurization. Read only by the census; a
+# release comments its carriers out (scripts/release/comment_out_census_inputs.py).
+state_public_health_add = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
 
 # Family Policy measures (phase 2 step 3a: docs/superpowers/archive/specs/2026-10-12-demographics-phase2-consequences-design.md
 # §3.5). Carried by the measures' country modifiers (te_demog_measure_modifiers.txt); a state's read includes its

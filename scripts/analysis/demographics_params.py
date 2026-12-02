@@ -603,7 +603,7 @@ CROWDING_INFECTION_PULL_MAX = 5.0
 # factor (te_demog_f_<cause>_<factor>) and each te_demog_mult_<cause> as their product; the state subtab's Causes of
 # Death section reads the same values, so the display and the census can't disagree.
 CAUSE_FACTORS = {
-    "infection": ("medicine", "sol", "poverty", "literacy", "crowding", "malaria"),
+    "infection": ("medicine", "public", "sol", "poverty", "literacy", "crowding", "malaria"),   # public: #2234
     "work": ("laws", "safety"),
     "external": ("laws", "safety", "turmoil"),
     "maternal": ("medicine", "laws"),   # laws: phase 2 step 3b's state_maternal_mortality_mult
@@ -627,6 +627,21 @@ CAUSE_SHORT = {"infection": "inf", "work": "work", "external": "ext", "maternal"
 SAFETY_TYPES = {"work": "state_work_safety_add", "external": "state_external_safety_add"}
 SAFETY_MAX = 0.95
 DEMOG_TYPES = DEMOG_TYPES + tuple(SAFETY_TYPES.values())
+# Public health (#2234; docs/superpowers/specs/2026-12-02-demographics-20th-century-mortality-design.md § 4.2): sewers,
+# clean water and safe milk took a share off infection deaths at every age, infants' above all, and most of the West's
+# gain between 1880 and 1940 came from them (clean water alone: nearly half the fall in big US cities' mortality from
+# 1900 to 1936, three quarters of the infants', Cutler and Miller 2005). The share is the type's sum, at most
+# PUBLIC_HEALTH_MAX, x how urban the state is (its urban share over PUBLIC_HEALTH_URBAN_FULL, at most 1): they were
+# urban works, and what they removed was the towns' extra mortality. Standard of living would hold back the very states
+# the issue is about (in-game SoL runs below history's in the West); an institution would hang it on AI investment.
+# The share drifts to its target at PUBLIC_HEALTH_DRIFT of the gap a year, slower than medicine (London's main drainage
+# took 1859-1875 and filtration came decades later); a seed, a new state and an old save's state start at the target.
+# Carriers: Modern Sewerage and Pasteurization (te_demog_tech_injections.txt, modified.txt).
+PUBLIC_HEALTH_TYPE = "state_public_health_add"
+PUBLIC_HEALTH_URBAN_FULL = 0.6
+PUBLIC_HEALTH_MAX = 0.5
+PUBLIC_HEALTH_DRIFT = 0.05
+DEMOG_TYPES = DEMOG_TYPES + (PUBLIC_HEALTH_TYPE,)
 
 # ---- Calibration step 3: the regional mortality gap (owner, 2026-10-12; #894) ----------------------------------------
 # docs/superpowers/archive/specs/2026-10-12-demographics-calibration-step3-design.md. Owner calls 1-3 approved 2026-10-12.
