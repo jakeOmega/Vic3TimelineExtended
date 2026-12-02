@@ -1572,3 +1572,36 @@ class TestConsequences(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPublicHealth(unittest.TestCase):
+    """#2234 (spec § 4.2): sewers, clean water and safe milk take a share off infection deaths at every age, as far as
+    the state's towns reach, and arrive over decades."""
+
+    def test_public_health_reaches_as_far_as_the_towns(self):
+        def t(urban, s=0.4):
+            return M.public_health_target(M.Inputs(urban_share=urban, mods={P.PUBLIC_HEALTH_TYPE: s}))
+        self.assertAlmostEqual(t(0.3), 0.2)
+        self.assertAlmostEqual(t(0.9), 0.4)
+        self.assertEqual(t(0.0), 0.0)
+        self.assertAlmostEqual(t(0.9, s=0.9), P.PUBLIC_HEALTH_MAX)
+
+    def test_public_health_arrives_slowly(self):
+        inp = M.Inputs(urban_share=0.6, mods={P.PUBLIC_HEALTH_TYPE: 0.4})
+        self.assertAlmostEqual(M.public_health_drift(0.0, inp), 0.02)
+        self.assertEqual(M.public_health_drift(None, inp), 0.4)
+        x = 0.0
+        for _ in range(10):
+            x = M.public_health_drift(x, inp)
+        self.assertLess(x, 0.2, "under half the target after ten years")
+        # a state whose new owner lacks the technologies loses it slowly, never in a jump
+        self.assertAlmostEqual(M.public_health_drift(0.4, M.Inputs(urban_share=0.6)), 0.38)
+        # within the snap of the target it takes the target
+        self.assertEqual(M.public_health_drift(0.4 - P.MEDICINE_SNAP / 2, inp), 0.4)
+
+    def test_the_public_factor_reads_the_held_share(self):
+        inp = M.Inputs(urban_share=0.6, mods={P.PUBLIC_HEALTH_TYPE: 0.4}, public_health=0.1)
+        self.assertAlmostEqual(M.cause_factors(inp)["infection"]["public"], 0.9)
+        at_target = dataclasses.replace(inp, public_health=None)
+        self.assertAlmostEqual(M.cause_factors(at_target)["infection"]["public"], 0.6)
+        self.assertEqual(M.cause_factors(M.Inputs())["infection"]["public"], 1.0)

@@ -46,6 +46,7 @@ class Inputs:
     mods: dict = field(default_factory=dict)   # {modifier type: total} the state reads (demographics_modifiers.totals)
     turmoil: float = 0.0                 # 0..1: the state's turmoil at the step (te_dg_in_turm)
     medicine: dict | None = None         # the drifted access and treatments the step holds; None = at the targets
+    public_health: float | None = None   # #2234: the drifted public-health share te_dg_ph; None = at the target
     practices: dict = field(default_factory=dict)   # {practice: share 0-1}: lm Late Marriage, bs Birth Spacing
     agrarian_share: float = 0.0          # Peasants and Farmers over the state's people (the walk's te_dg_agr_share)
     low_share: float = 0.0               # the lower strata's share of people (te_dg_low_share, from the walk)
@@ -137,6 +138,23 @@ def medicine_drift(prev, inp):
     return out
 
 
+def public_health_target(inp):
+    """Where public health is heading (#2234; te_demog_public_health_target): the type's sum, 0 to P.PUBLIC_HEALTH_MAX,
+    x the urban share over P.PUBLIC_HEALTH_URBAN_FULL, 0 to 1."""
+    reach = clamp(inp.urban_share / P.PUBLIC_HEALTH_URBAN_FULL, 0.0, 1.0)
+    return clamp(inp.mods.get(P.PUBLIC_HEALTH_TYPE, 0.0), 0.0, P.PUBLIC_HEALTH_MAX) * reach
+
+
+def public_health_drift(prev, inp):
+    """One census step of the public-health share (#2234; te_demog_medicine_drift): P.PUBLIC_HEALTH_DRIFT of the way to
+    its target, the target once within P.MEDICINE_SNAP of it; prev None starts at the target. The script's order of
+    operations: (target - prev) x rate + prev."""
+    t = public_health_target(inp)
+    if prev is None:
+        return t
+    x = (t - prev) * P.PUBLIC_HEALTH_DRIFT + prev
+    return t if -P.MEDICINE_SNAP < t - x < P.MEDICINE_SNAP else x
+
 def medicine(inp, cause):
     """1 - access x treatment for one of P.MEDICINE_CAUSES, at the drifted values the step holds (inp.medicine) or,
     with none, at the targets (modifier-types design, Decision 1)."""
@@ -149,6 +167,9 @@ def cause_factors(inp):
     def one(factor, cause):
         if factor == "medicine":
             return medicine(inp, cause)
+        if factor == "public":
+            share = inp.public_health if inp.public_health is not None else public_health_target(inp)
+            return 1 - share
         if factor == "sol":
             return lerp_sol(inp.sol, 1.0, P.SOL_INFECTION_AT_HIGH if cause == "infection" else P.SOL_CHRONIC_AT_HIGH)
         if factor == "poverty":
@@ -1099,6 +1120,7 @@ class Ring:
     faw: float = 0.0                    # the women of the same ages: the war dead's women's share
     total: float = 0.0
     medicine: dict | None = None        # the drifted access and treatments (medicine_drift); None = at the targets
+    public_health: float | None = None   # #2234: the drifted public-health share (public_health_drift)
     # phase 3, the late game (late-game §1.2-§1.4; te_dg_s<j>, te_dg_d<j>, te_dg_lx_ps/_pd, te_dg_elig, te_dg_cover,
     # te_dg_lx_sbar): per five-year birth band the treated share and their mean deficit (None: no variable), the
     # pool's, eligibility, cover and the adults' ever-treated share. lx_elig None: the late game hasn't started here.
@@ -1208,7 +1230,7 @@ def seed(inp, year, engine_pop):
     equilibrium; nrr and life_table leave them out (a documented approximation). Medicine starts at its targets,
     as the script's seed sets it (te_demog_medicine_at_target before te_demog_prepare), whatever inp.medicine holds.
     """
-    inp = replace(inp, medicine=None)
+    inp = replace(inp, medicine=None, public_health=None)
     qf, qm, mmr = group_rates(inp)
     e0 = life_table(qf)["e0"] * 0.5 + life_table(qm)["e0"] * 0.5
     tfr = fertility(inp, e0)["tfr"]
@@ -1546,7 +1568,8 @@ def step(ring, inp, year, engine_pop=None, war_dead=0.0, kills=0.0, migration=0.
         inp = replace(inp, backup_elig=ring.lx_elig or 0.0)
         # medicine spreads (the Causes of Death plan): the drifted values move, then the year's rates use them
         ring.medicine = medicine_drift(ring.medicine, inp)
-        inp = replace(inp, medicine=ring.medicine)
+        ring.public_health = public_health_drift(ring.public_health, inp)
+        inp = replace(inp, medicine=ring.medicine, public_health=ring.public_health)
         qf, qm, mmr = group_rates(inp)
         lt_f, lt_m = life_table(qf), life_table(qm)
         e0 = (lt_f["e0"] + lt_m["e0"]) / 2
