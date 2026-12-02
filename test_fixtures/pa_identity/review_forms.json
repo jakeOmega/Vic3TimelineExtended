@@ -4158,6 +4158,72 @@
     "common/scripted_effects/r4_h08.txt": "\nte_pa_orgv_h08_nom = { save_scope_as = te_pa_h08_n owner = { set_variable = { name = te_pa_h08_cand value = scope:te_pa_h08_n } } }\nte_pa_org_h08_dec = { set_variable = { name = te_pa_h08_hold value = var:te_pa_h08_cand } }\nte_pa_org_h08_close = { var:te_pa_h08_hold ?= { save_scope_as = te_pa_org_ev_mv } scope:te_pa_org_ev_mv ?= { te_pa_orgv_h08_verb = yes } }\nte_pa_orgv_h08_verb = { set_variable = { name = te_pa_org_answered value = 1 } }\n",
     "common/on_actions/r4_h08.txt": "on_monthly_pulse_country = { effect = { te_pa_org_h08_close = yes } }\n"
    }
+  },
+  "OWN_5Q01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "states chosen by a pop whose people have an organization (a trigger comparing a walk with the saved pop)",
+   "files": {
+    "common/scripted_effects/r5_q01.txt": "\nte_pa_orgv_q01 = { owner = { every_scope_state = { limit = { any_scope_pop = { save_temporary_scope_as = te_pa_q01_p te_pa_org_q01_has = yes } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n",
+    "common/scripted_triggers/r5_q01.txt": "\nte_pa_org_q01_has = { owner = { any_political_movement = { te_pa_osa_is_org = yes culture ?= { this = scope:te_pa_q01_p.culture } } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q01_has",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_5Q02": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the same inline",
+   "files": {
+    "common/scripted_effects/r5_q02.txt": "\nte_pa_orgv_q02 = { owner = { every_scope_state = { limit = { any_scope_pop = { save_temporary_scope_as = te_pa_q02_p owner = { any_political_movement = { te_pa_osa_is_org = yes culture ?= { this = scope:te_pa_q02_p.culture } } } } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q02",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_5Q03": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "a trigger testing whether a slot's people have an organization, read in a state iteration with the slot's homeland",
+   "files": {
+    "common/scripted_effects/r5_q03.txt": "\nte_pa_orgv_q03 = { owner = { every_scope_state = { limit = { te_pa_org_q03_organized = yes state_region = { is_homeland = owner.var:te_pa_mai2_who } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n",
+    "common/scripted_triggers/r5_q03.txt": "\nte_pa_org_q03_organized = { owner = { any_political_movement = { te_pa_osa_is_org = yes culture ?= { this = owner.var:te_pa_mai2_who } } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q03_organized",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_q03",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_5Q04": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "a pop's people tested inside a walk's own condition, the walk inside a pop iteration that impoverishes",
+   "files": {
+    "common/scripted_effects/r5_q04.txt": "\nte_pa_orgv_q04 = { owner = { every_scope_pop = { limit = { owner = { any_political_movement = { te_pa_osa_is_org = yes culture ?= { this = prev.prev.culture } } } } add_pop_wealth = { wealth_distribution = -1 } } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q04",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_q04",
+     "c_select"
+    ]
+   ]
   }
  }
 }

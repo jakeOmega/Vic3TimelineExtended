@@ -2172,6 +2172,12 @@ def identity_problems(n: Node, anc, name: str, kind: str, ctx: dict, reads: list
                     out.append(f"a walked organization's (`{what}`) outside its walk's own condition: only "
                                f"{', '.join(WALK_TERMS) or 'WALK_TERMS (none)'} may read it so")
                     continue
+                chooses = _test_chooses(name, ctx) if whose == "walktest" else None
+                if chooses:
+                    # a test of the organizations at the definition's level, read where something is chosen by it
+                    # (#2287's review: states chosen by whether a pop's people have an organization)
+                    out.append(f"a walked organization's (`{what}`) in a test read where it chooses ({chooses})")
+                    continue
             why = _compare_body_problem(n, links) if entered else \
                 "read as a value (only compared, in a block of `this` tests, with the slot key or the iterated pop's)"
             if entered and why is None:
@@ -2222,6 +2228,9 @@ def implicit_problem(n: Node, anc, name: str, kind: str, ctx: dict) -> str | Non
                     f"`{key} = {n.value}` of its own scope: only compared with the slot key, and at an actor's top" \
                     + (f" ({why})" if why else "")
             i, c2 = _nearest_change(anc, links)
+            if whose == "walktest" and _test_chooses(name, ctx):
+                return f"`{key} = {n.value}` of a walked organization in a test read where it chooses " \
+                       f"({_test_chooses(name, ctx)})"
             if name.split("#")[0] in WALK_TERMS or (c2 is not None and _org_walk(c2) and _in_own_condition(anc, i)):
                 return None
             return f"`{key} = {n.value}` of a walked organization outside its walk's own condition"
