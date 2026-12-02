@@ -83,7 +83,12 @@ IO_PDX_PATCHES = [
 # bake). A ship's atlas is its NAME and its meshes are <NAME>_base and <NAME>_hull.
 TARGETS = {
     "weapons_modern": dict(atlas="te_naval_weapons_modern", folder="te_weapons_modern",
-                           meshes=["te_gun_naval_127", "te_ciws"], needs=[]),
+                           meshes=["te_gun_naval_127", "te_ciws", "te_gun_naval_155", "te_laser_turret",
+                                   "te_ram_launcher", "te_torpedo_tubes", "te_mass_driver", "te_missile_box"],
+                           needs=[]),
+    "aircraft_modern": dict(atlas="te_naval_aircraft_modern", folder="te_aircraft_modern",
+                            meshes=["te_helicopter", "te_jet_fighter", "te_prop_fighter", "te_uav", "te_tiltrotor"],
+                            needs=[]),
     "destroyer_modern": dict(atlas="te_destroyer_modern", folder="te_destroyer_modern",
                              meshes=["te_destroyer_modern_base", "te_destroyer_modern_hull"],
                              needs=["weapons_modern"]),
