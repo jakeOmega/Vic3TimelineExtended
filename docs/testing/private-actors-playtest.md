@@ -123,6 +123,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_cw_type` (the soak fixes, 2026-12-02) | the first revolution's start in the game (`te_pa_org_cw_start_read`, from the civil-war layer's `te_civil_war_on_revolution_type`), only where the host can hold anything; each start also logs a `TE_ORG cw_start` line, and each revolutionaries' win a `TE_ORG cw_won` line (`kept`, `built`, `vanilla_var`) | the type that rose was kept on the uprising (`te_cw_type`): `via=1` read as vanilla reads it (the country's revolution begun, its `political_movement.type`), `via=2` only from the copy of `civil_war_type_var`; `vanilla_var=1` says the engine ran `on_revolution_start`'s own effect before the mod's child on-action. **Read OK on 2026-12-02** (session F, `main` at `b6b3c17b8`): `via=1 vanilla_var=1 built=2 … date=February 2, 1900`, the type that rose kept on the uprising at its revolution's start, read as vanilla reads it (the first half of #2257's took-power fix seen in game) | no type kept: neither read worked (`method` 2: no revolution begun in the country at its start; `vanilla_var` 2: vanilla's variable not written yet) | mark the type on the uprising at the organization's join (`te_pa_org_month`'s 366), from its movement's civil war |
 | `org_ai_suppress` (A1b) | the first AI government's pairing (`te_pa_org_ai_pair`: a Restrained organization's movement, not suppressed, where the speech law is not Protected Speech) arms it; read at that country's next quarter (`te_pa_osa_selfcheck_suppress_read`, before the pairing runs again) on an organization the pairing marked (`te_pa_org_ai_supp`) | the movement reads suppressed a quarter later: `set_suppression = yes` from script holds on a movement an AI government holds. **Read OK on 2026-12-02** (session F, `main` at `b6b3c17b8`): `country=Greece … date=September 8, 1900`; the line printed the movement as `_name` (cosmetic: a saved scope's name does not render in a `debug_log`); since A2a's review it prints `type=<n>`, the type's number (`te_pa_gen_mv_n`) staged in a global as `TE_ORG_STAGE` does | the movement is not suppressed: the engine's own AI, or the call, undid it | drop step 2 of the AI quarter (the pairing) and leave suppression to vanilla's AI |
 | `org_strike_seat` (A2a) | the first strike a Union calls whose firm can show it (`te_pa_orgv_selfcheck_strike`, at the strike: the firm's labor factor above 0, its Labor Peace pressure above 0 before the mark and below 100 after it, where the clamp would hide the term), read at once from the mark the strike just set on the firm's seat | the firm's Labor Peace rose by the strike's points (as the strike staged them, not read back through the seat) times its staff band and labor factor (`gap` within 0.01; `rise`, `expected` and the firm named): a firm's value reads its seat's state variable through `var:te_pa_seat` in the same effect | the rise differs from the term: the firm's read of its seat's mark (`te_pa_p_labor_org_strike`) does not see it | the mark on the struck firm's own record (a company variable the strike sets, read by `te_pa_p_labor_org_strike` in place of the seat's), the state modifier kept on the seat |
+| `org_assassin_exec` (A2b) | the first successful assassination in a game (`te_pa_orgv_assn_kill` arms it: the victim marked `te_pa_orgv_victim`, the firm and the month in globals), read at the next month's walk (`te_pa_orgv_selfcheck_assn_read`, from `te_pa_org_monthly`) | the firm has an executive and it is not the marked one: `kill_character` on a company's executive kills him and the engine names another (`TE_SELF_CHECK OK org_assassin_exec firm=…`) | BROKEN: the firm has no executive a month on, or still the marked one (the kill did not take, or no successor was named) | the Union's Assassinate dropped from its verb lists (`te_pa_orgv_act`); the firm gone by the reading clears the check unread |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -3150,3 +3151,80 @@ set:te_systems_window_wide=yes`, the labor row's arrow; the firm's page from its
     variation (A2a's review): mid-strike, give the struck state to another country in the console
     (`effect s:<state region>.region_state:<the country's tag> = { set_state_owner = c:<another tag> }`); at the next month the state has neither strike modifier and
     no `te_pa_st_strike_*` variable, and at the Union's next quarter `strike_at=2` and it may strike again.
+
+### Organizations A2b: the petitions, the law pledge, the talks, Call Off the Strike, Sabotage and Assassinate (items 499 to 508; 2026-12-02)
+
+Slice A2b of the organizations design (private_actors.md § Organizations, "The petitions" to "The Union's armed
+verbs"). As for A1a to A2a, every reading needs **the debug host's build** (§ pa6 S4), on `main` with A2b merged. The
+setups are the builder's (`/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/`, outside the repository, written by `make_setups.py` beside them), each given at
+`start`; each acts on the played country's labor organization and logs `TE_A2B` lines, a 0 printed as a literal and
+codes 1 yes / 2 no. A setup that calls a verb calls its effect directly; its own test (`can_<verb>`) is logged beside it.
+
+**Session 1, as Britain**, on the soak's 1900 save (`te_qa_fixture_d5105e6304fc_d19000101`): `python3 -m game_qa start
+--as GBR --save te_qa_fixture_d5105e6304fc_d19000101 --setup pa7a2b_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_read.txt --setup pa7a2b_open=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_open.txt --setup pa7a2b_demand=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_demand.txt --setup pa7a2b_recog=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_recog.txt --setup pa7a2b_due=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_due.txt --setup pa7a2b_pl_due=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_pl_due.txt --setup pa7a2b_talks=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_talks.txt --setup pa7a2b_strike=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_strike.txt --setup pa7a2b_armed=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_armed.txt --setup pa7a2b_sabotage=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_sabotage.txt --setup pa7a2b_assn=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_assn.txt`, then `advance 1`. The order in one game: 499
+(`pa7a2b_open`, `pa7a2b_demand`), 500 (`pa7a2b_due`, `advance 31`), 501 (`pa7a2b_pl_due`, `advance 31`), 502
+(`pa7a2b_open`, `pa7a2b_recog`), 504 (`pa7a2b_open` then `pa7a2b_strike`), then 503 (`pa7a2b_talks`), 505 to 507
+last (`pa7a2b_armed` takes the Union to Armed). 508 takes a second session or the rule's switch at the end of the first.
+
+499. **The Union petitions for its Demand.** `run-setup pa7a2b_open` (Militant, Favor 60, the gaps cleared), then
+    `run-setup pa7a2b_demand`: `od_law_n` the number of its movement's most desired law in `ORG_DEMAND_LAWS` (1 Worker
+    Protections, 2 Compulsory Primary School, 3 Right to Associate, 4 Factory Councils, 5 Pro-Labor Ministry of Labor; 0
+    for any other, and then `can_demand=2` and nothing is declared), `can_demand=1` before it is nominated, then
+    `move_org=1`, `move_firm=2`, `kind=7`, `months` the firms' countdown, `pt_ask=1`, `pt_law` the same number. The
+    country's Recent shows "petitions the government for a pledge to enact <law>"; a notice "<movement>: A Petition";
+    the yellow alert "An Organization's Petition" with its own picture (the union hall with the parchment), which opens
+    the Private Actors tab. No firm can declare while it runs (`slot_open=2`). The owner looks at the alert and the
+    notice.
+500. **The petition's event.** `run-setup pa7a2b_due`, `advance 31`: `te_pa_org.5` fires with the picture of the
+    picket line, its description naming the law ("…enact <law>… our pledge that the law will be in force within two
+    years"; at Militant the ultimatum's variant), the union's letter as flavor, and four options. Grant's hover says
+    nothing enacts the law, Favor +30 if kept, −30 and Grievance +1 if broken; Refuse's lists Grievance +1, Connections
+    −10, Favor −10, the five years' wait and, at Militant, outrage +5. Take Grant: `run-setup pa7a2b_read` gives
+    `pl_law` the law's number, `pl_until` 24 months on, `move_org=2`, `law_gap_over=2` (the country's five years
+    between law petitions run from this answer, so the firms' law petitions wait too); Recent "has its petition for a
+    pledge to enact <law> granted by the government". The owner reads the event and its four hovers.
+501. **A pledge kept or broken.** With 500's pledge: enact the law (console or the law screen) and `advance 31`:
+    `pl_law` gone, `pl_kept` this month, `fv` 30 higher, `kept_lately=1`, `not_shut=1`; Recent "sees the government keep
+    its pledge: <law> is in force". Or, not enacting it, `run-setup pa7a2b_pl_due` then `advance 31`: `pl_law` gone,
+    `fv` 30 lower (never below 0), `griev` 1 higher; the notice "<movement>: Our Pledge Broken" and Recent "has the
+    government's pledge to enact <law> broken". While the law is being enacted at the deadline the pledge waits.
+502. **Recognition, Stand Aside and Refuse.** `run-setup pa7a2b_open`, `run-setup pa7a2b_recog`: `pt_ask=2`, the
+    alert; answer from the event (`pa7a2b_due`, `advance 31`) with Stand Aside: `pt_again` 60 months on, nothing else;
+    or Refuse: `griev` +1, Favor −10, `pt_again` 60 months on. A second `pa7a2b_recog` within the five years logs
+    `can_recog=2`.
+503. **The talks.** `run-setup pa7a2b_talks` (Underground, banned, Restrained, its Demand written): `a1=4` (the ban
+    lifted), `a2=1` (its Demand, while its law is one the country could move to) or `2`, `a3` the next, `talks_round=1`,
+    and `te_pa_org.10` fires: "What It Wants for a Deal", one paragraph an ask, the union negotiators' exchange as
+    flavor; options Accept, one "Agree to the rest, but …" for each ask stated (two at most dropped in all), Break Off.
+    Drop one: `run-setup pa7a2b_read` gives `d1` that ask, `fv` 10 lower (or `pen=15` if Favor was under 10), and a
+    month on (`advance 31`) either the settlement (Recent "accepts the government's terms", the ban lifted if kept, the
+    posture Tolerated if kept, `talks_round` gone) or `te_pa_org.11` "Our Counteroffer Refused". Break Off: `griev` +1,
+    `outrage` +5, Recent "has the talks broken off by the government", no notice. The owner reads both events.
+504. **Call Off the Strike.** `run-setup pa7a2b_open` then `run-setup pa7a2b_strike`: `strike_until` six months on,
+    `can_calloff=1`, then `strike_until_after` this month, `fv_after` = `fv_before` − `calloff_price` (15 at the
+    requests' price), `can_strike_after=2` (no new strike for six months), `calloff_month` this month; with vanilla's
+    Strike entry running its progress eases twice. A second Call Off within the year: `can_calloff=2`. (The button on
+    the organization's page comes with the page's stage of the slice; until then the effect is reached from the setup
+    and an AI government's quarter.)
+505. **Armed, Sabotage.** `run-setup pa7a2b_armed` (`stage=4`, `arm=50`), `run-setup pa7a2b_sabotage`: the harshest
+    town's firm named; its strongest of cartel, regulator, press, town and laboratory 15 lower (`sabot_cut` 15 at reach
+    1), none below 1; `seat_modifier=1`. The seat state's hover lists "Sabotage" at −10% throughput, ending in a year.
+    Recent "sabotages the works of <firm>, for £N: its strongest holding −15" where the wing is known, nothing until
+    it is exposed where it is not; the notice names the organization only where its wing is known ("Sabotage at
+    <firm>"). The owner looks at the state's hover.
+506. **Assassinate, the kill.** `run-setup pa7a2b_assn`: `can_assassinate=1`, `chance` 50 less 5 a level of the
+    Ministry of Home Affairs and 15 under Secret Police, the firm named; on success `victim_marked=1`, `sc_armed=1`,
+    Recent "kills the head of <firm>" (known wing) and the notice "<firm>: Its Head Killed". A month on (`advance 31`)
+    `debug.log` has `TE_SELF_CHECK OK org_assassin_exec` with the firm (§ Self-checks), and the firm's page shows a new
+    executive. On failure (repeat after `pa7a2b_open`/`pa7a2b_armed` until one fails, or with Secret Police): Recent
+    "fails in an attempt to kill the head of <firm>", the wing exposed (line 380), the notice "An Attempt on the Head
+    of <firm>". `can_assassinate=2` for five years after either.
+507. **An AI government's answers.** An observer run with the debug host to 1910: the probe's Z6 line counts
+    `n_org_petition`, `n_org_pt_granted`, `n_org_talks`, `n_org_calloff`, `n_org_sabotage`, `n_org_assn` by country;
+    petitions granted are few where the governing groups oppose the law, and no AI government pledges a law its
+    governing groups are against (Recent of a few AI countries).
+508. **The rule off with a petition or talks running.** With 499's petition under way, switch Private Actors off and
+    `advance 31`: no alert, no event, `move_org=2` (the petition goes as a firm's does); on again, nothing comes back
+    of the old petition and the Union can petition at its next turn. A pledge or talks running when the rule goes off
+    wait: `run-setup pa7a2b_read` before and after a year off gives `pl_until` moved on by the months off, as the
+    record's other stamps.
