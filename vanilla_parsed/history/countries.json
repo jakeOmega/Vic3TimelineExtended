@@ -348,7 +348,8 @@
     "set_import_tariff_level = { goods = g:small_arms level = high_subventions }",
     "set_import_tariff_level = { goods = g:clippers level = high_subventions }",
     "set_import_tariff_level = { goods = g:manowars level = high_subventions }",
-    "ig:ig_devout ?= { set_interest_group_name = ig_catholic_church }"
+    "ig:ig_devout ?= { set_interest_group_name = ig_catholic_church }",
+    "add_modifier = { name = argentinian_frontier_modifier days = long_modifier_time is_decaying = yes }"
    ],
    "institutions": {
     "institution_colonial_affairs": "2",
@@ -6090,7 +6091,8 @@
     "law_no_schools",
     "law_no_police",
     "law_secret_police",
-    "law_national_militia"
+    "law_national_militia",
+    "law_homesteading"
    ],
    "technologies": [
     "mass_communication",
@@ -6513,7 +6515,8 @@
     "law_mercantilism",
     "law_interventionism",
     "law_homesteading",
-    "law_anti_strike_laws"
+    "law_anti_strike_laws",
+    "law_frontier_colonization"
    ],
    "ruling_interest_groups": [
     "ig_armed_forces"
@@ -8050,7 +8053,9 @@
    "journal_entries": [
     "je_texas_usa",
     "je_acw_countdown",
-    "je_seminole_wars"
+    "je_seminole_wars",
+    "je_liberalism_2",
+    "je_liberalism_3"
    ]
   }
  },

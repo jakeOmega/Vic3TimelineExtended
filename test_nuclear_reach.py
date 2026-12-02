@@ -92,7 +92,7 @@ class TestReachList(unittest.TestCase):
         self.assertTrue(self.build.endswith("nd_reach_state_adjacency_self_check = yes"), self.build)
 
     def test_both_halves_never_ourselves(self):
-        for needle in ("has_strategic_adjacency = scope:nd_reach_cand", "NOT = { THIS = scope:nd_reach_self }",
+        for needle in ("nd_base_adjacent_to_country = { TARGET = scope:nd_reach_cand }", "NOT = { THIS = scope:nd_reach_self }",
                        "every_country_strategic_region = { every_scope_state = {",
                        "NOT = { owner = scope:nd_reach_self }", "nd_reach_add = { LIST = $LIST$ KIND = adjacency }",
                        "nd_reach_add = { LIST = $LIST$ KIND = region }"):
@@ -101,7 +101,7 @@ class TestReachList(unittest.TestCase):
     def test_adjacency_is_per_state(self):
         # the owner's ask (2026-11-30): a neighbor's states next to the base, not the neighbor to its farthest
         # colony; the country test stays as the filter, so the walk is of a few neighbors' states
-        country = self.add_from.index("scope:nd_reach_base = { has_strategic_adjacency = scope:nd_reach_cand }")
+        country = self.add_from.index("scope:nd_reach_base = { nd_base_adjacent_to_country = { TARGET = scope:nd_reach_cand } }")
         state = self.add_from.index("every_scope_state = { limit = { save_temporary_scope_as = nd_reach_cand_state "
                                     "scope:nd_reach_base = { nd_base_adjacent_to_state = { STATE = "
                                     "scope:nd_reach_cand_state } } } save_scope_as = nd_reach_new_state")
@@ -193,20 +193,45 @@ class TestReachTriggers(unittest.TestCase):
         self.assertIn("nd_base_adjacent_to_state = { STATE = scope:nd_reach_state }",
                       squash(block(self.triggers, "nd_state_in_reach_of")))
         country = squash(block(self.triggers, "nd_reaches_country"))
-        self.assertIn("has_strategic_adjacency = $TARGET$ OR = { NOT = { nd_state_adjacency_reads = yes } AND = { "
-                      "save_temporary_scope_as = nd_rc_self $TARGET$ = { any_scope_state = { save_temporary_scope_as ="
-                      " nd_rc_state scope:nd_rc_self = { has_strategic_adjacency = scope:nd_rc_state } } } } }", country)
+        self.assertIn("nd_base_adjacent_to_country = { TARGET = $TARGET$ } OR = { NOT = { nd_state_adjacency_reads = yes }"
+                      " AND = { save_temporary_scope_as = nd_rc_self $TARGET$ = { any_scope_state = {"
+                      " save_temporary_scope_as = nd_rc_state scope:nd_rc_self = { nd_base_adjacent_to_state = {"
+                      " STATE = scope:nd_rc_state } } } } } }", country)
         # the list before the walk: the walk runs only for a country the week's list left out
         self.assertLess(country.index("name = nd_reach target = $TARGET$"), country.index("any_scope_state = {"))
 
     def test_state_adjacency_and_its_fallback(self):
-        # vanilla's ai_state_ambition_overlord_gift reads the state form; unprobed here, so a switch takes reach back
-        # to the owner (the whole country, as before 2026-11-30) if the self-check reads BROKEN
+        # per state, a border or a coast across the sea; unprobed per state, so a switch takes reach back to the
+        # owner (the whole country, as before 2026-11-30) if the self-check reads BROKEN
         body = squash(block(self.triggers, "nd_base_adjacent_to_state"))
-        self.assertIn("AND = { nd_state_adjacency_reads = yes has_strategic_adjacency = $STATE$ }", body)
-        self.assertIn("AND = { NOT = { nd_state_adjacency_reads = yes } $STATE$ = { exists = owner owner = { "
-                      "save_temporary_scope_as = nd_bas_owner } } has_strategic_adjacency = scope:nd_bas_owner }", body)
+        self.assertTrue(body.startswith("$STATE$ = { exists = owner owner = { save_temporary_scope_as = nd_bas_owner"
+                                        " } }"), body[:120])
+        self.assertIn("AND = { nd_state_adjacency_reads = yes OR = { is_adjacent_to_state = $STATE$ AND = {", body)
+        self.assertIn("AND = { NOT = { nd_state_adjacency_reads = yes } nd_base_adjacent_to_country = {"
+                      " TARGET = scope:nd_bas_owner } }", body)
         self.assertEqual(squash(block(self.triggers, "nd_state_adjacency_reads")), "always = yes")
+
+    def test_military_access_never_extends_reach_in_peace(self):
+        # Owner, 2026-12-01: military access made Nuclear Basing worth little. has_strategic_adjacency counts a
+        # country bordering a third that grants it access as adjacent to the third's neighbors, so it is read only
+        # against a country the base is at war or in a play with (the war goal's reach, which the guide promises);
+        # in peace a border or a coast across the sea, is_adjacent_to_*
+        def enemy(target, adjacent):
+            return (f"OR = {{ has_war_with = {target} is_diplomatic_play_enemy_of = {target} }}"
+                    f" has_strategic_adjacency = {adjacent}")
+        state = squash(block(self.triggers, "nd_base_adjacent_to_state"))
+        self.assertIn("is_adjacent_to_state = $STATE$ AND = { " + enemy("scope:nd_bas_owner", "$STATE$") + " }", state)
+        country = squash(block(self.triggers, "nd_base_adjacent_to_country"))
+        self.assertEqual("OR = { is_adjacent_to_country = $TARGET$ AND = { " + enemy("$TARGET$", "$TARGET$") + " } }",
+                         country)
+        for name in ("nd_base_adjacent_to_state", "nd_base_adjacent_to_country"):
+            self.assertEqual(squash(block(self.triggers, name)).count("has_strategic_adjacency"), 1, name)
+        # every reach read goes through the two: none tests strategic adjacency itself
+        effects = strip_comments(read(EFFECTS))
+        for name in ("nd_reach_add_from", "nd_reach_build"):
+            self.assertNotIn("has_strategic_adjacency", block(effects, name), name)
+        for name in ("nd_reaches_country", "nd_state_in_reach_of"):
+            self.assertNotIn("has_strategic_adjacency", block(self.triggers, name), name)
 
     def test_state_adjacency_self_check(self):
         effects = strip_comments(read(EFFECTS))
@@ -219,9 +244,13 @@ class TestReachTriggers(unittest.TestCase):
         for verdict in ("TE_SELF_CHECK OK nd_reach_state_adjacency", "TE_SELF_CHECK BROKEN nd_reach_state_adjacency"):
             self.assertIn(verdict, body)
         self.assertEqual(body.count("TE_SELF_CHECK BROKEN nd_reach_state_adjacency"), 2, "none adjacent, or all")
-        for counted in ("has_strategic_adjacency = scope:nd_rsa_state", "is_land_adjacent_to_state = scope:nd_rsa_state"):
-            self.assertIn(counted, body)
-        for var in ("nd_rsa_adjacent", "nd_rsa_border", "nd_rsa_states"):
+        # the verdict reads is_adjacent_to_state (adjacent=), the peacetime read; strategic= is reported beside it
+        self.assertIn("limit = { is_adjacent_to_state = scope:nd_rsa_state } change_variable = { name = nd_rsa_adjacent"
+                      " add = 1 }", body)
+        self.assertIn("limit = { has_strategic_adjacency = scope:nd_rsa_state } change_variable = { name ="
+                      " nd_rsa_strategic add = 1 }", body)
+        self.assertIn("is_land_adjacent_to_state = scope:nd_rsa_state", body)
+        for var in ("nd_rsa_adjacent", "nd_rsa_strategic", "nd_rsa_border", "nd_rsa_states"):
             self.assertIn(f"remove_variable = {var}", body)
         # a pair that can't pass falsely: a land neighbor at peace, no subject tie, eight states, one on the border
         # and one off it

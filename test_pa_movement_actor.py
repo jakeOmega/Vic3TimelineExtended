@@ -1,0 +1,589 @@
+"""Private Actors chassis S1 and S2: the actor's kind, the Funds rate by kind, a movement actor's readings, its walks,
+its turn and quarter, and its rows.
+
+The chassis design, docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md §§ 7.1 to 7.6 and 8 (S1, S2). What is
+pinned:
+
+- the kind: te_pa_is_ma is `var:te_pa_kind ?= 2` and the only reader of te_pa_kind, so a firm (the field unset) reads
+  as no movement actor and no firm's record changes;
+- the dispatcher: te_pa_funds_year takes te_pa_ma_dues_year on a movement actor and te_pa_funds_year_firm otherwise,
+  and nothing else (the in-game equivalence probe read the firm's path equal to the old text for every firm, 2026-12-01,
+  so S2 deleted the old text's copy);
+- dues: support x the country's GDP x te_pa_ma_dues_share, halved while suppressed, with no cap on the result. The
+  owner's bound (2026-12-01): new money "as long is it is small relative to the pops total income". No script reads the
+  pops' income, so the bound is held here against the wage bills one game's saves measured
+  (scripts/analysis/econ_series_c480d386.json): a tenth's support takes 0.025% of GDP a year, all of it 0.25%, and
+  even at the least wage share measured all of it takes under 5% of the pops' wages;
+- a quarter's dues: a quarter of the year's (through the dispatcher), held to the room under the cap, never below 0;
+- the condition: 1 at a fifth's rise in support since the last turn, -1 under 3% and falling, 0 otherwise and 0 with
+  no last support held; the last support read only through its guarded value;
+- the debug switch is 0 on main, and the sizes are named numbers;
+- S2's walks: beside each of the chassis's company walks (the turn's countdown, the quarter, the rows' rebuild, the
+  teardown) a walk over the country's political movements comes after it, and calls the movement actor's own turn and
+  quarter where the firm's calls its own;
+- the turn writes the record fields a firm's turn writes, from the movement's readings, and calls no firm's reading;
+  the quarter credits dues as income (new money, no pool), and writes Connections and Standing as te_pa_accrue does;
+- the rows: a movement actor's row sits on te_pa_ma_rows, never te_pa_rows; the sync copies a firm's figures under
+  te_pa_is_ma = no and a movement actor's in its own branch, with its dues; the sweep and the teardown take both lists;
+  the year's dues are tallied on a movement actor's record alone.
+
+Run: .venv/bin/python -m pytest test_pa_movement_actor.py -q
+"""
+
+import json
+import re
+import statistics
+import unittest
+from pathlib import Path
+
+from paradox_file_parser import ParadoxFileParser
+
+ROOT = Path(__file__).resolve().parent
+MA_VALUES = "common/script_values/te_pa_ma_values.txt"
+CORE_VALUES = "common/script_values/te_pa_core_values.txt"
+CORE_TRIGGERS = "common/scripted_triggers/te_pa_core_triggers.txt"
+DESIGN = "docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md"
+PLAYTEST = "docs/testing/private-actors-playtest.md"
+SERIES = "scripts/analysis/econ_series_c480d386.json"
+MA_EFFECTS = "common/scripted_effects/te_pa_ma_effects.txt"
+CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
+FAVOR_EFFECTS = "common/scripted_effects/te_pa_favor_effects.txt"
+
+
+def text(rel) -> str:
+    return (ROOT / rel).read_text(encoding="utf-8-sig")
+
+
+def parse(rel) -> dict:
+    p = ParadoxFileParser()
+    return p.parse_object(p.tokenize("{" + text(rel) + "}"))[0]
+
+
+def items(node):
+    for part in node if isinstance(node, list) else [node]:
+        if isinstance(part, dict):
+            for key, (op, value) in part.items():
+                yield key, op, value
+
+
+def block(rel: str, name: str) -> str:
+    """The body of the top-level `name = { ... }` block in the file `rel`, comments stripped."""
+    source = text(rel)
+    m = re.search(rf"^{re.escape(name)} = \{{", source, re.M)
+    assert m, f"no {name} in {rel}"
+    depth, i = 0, m.end() - 1
+    while True:
+        depth += {"{": 1, "}": -1}.get(source[i], 0)
+        if depth == 0:
+            return "\n".join(line.split("#", 1)[0] for line in source[m.end():i].splitlines())
+        i += 1
+
+
+def sub_block(body: str, opener: str, nth: int = 1) -> str:
+    """The inside of the nth `opener {` ... `}` in body (opener like 'every_political_movement =')."""
+    at = -1
+    for _ in range(nth):
+        at = body.index(opener, at + 1)
+    i = body.index("{", at)
+    depth, j = 0, i
+    while True:
+        depth += {"{": 1, "}": -1}.get(body[j], 0)
+        if depth == 0:
+            return body[i + 1:j]
+        j += 1
+
+
+def lines(body: str) -> list:
+    return [ln.strip() for ln in body.splitlines() if ln.strip()]
+
+
+def mask(source: str) -> str:
+    return re.sub(r'"[^"\n]*"|#[^\n]*', lambda m: " " * len(m.group(0)), source)
+
+
+class Eval:
+    """A script value of the forms te_pa_ma_values.txt uses: value / add / multiply / min / max with a number, a named
+    value or a reading from `env`, and if / else_if / else whose limits are comparisons of such, a trigger read from
+    `env`, or an `owner = { add = X }` block read as `owner.X`."""
+
+    def __init__(self, values: dict, env: dict):
+        self.values, self.env = values, env
+
+    def num(self, word) -> float:
+        if isinstance(word, (dict, list)):
+            return self.block(word)
+        if re.fullmatch(r"-?\d+(\.\d+)?", word):
+            return float(word)
+        if word in self.env:
+            return float(self.env[word])
+        assert word in self.values, f"unmodeled reading {word}"
+        return self.value(word)
+
+    def value(self, name: str) -> float:
+        _op, body = self.values[name]
+        return self.num(body)
+
+    def holds(self, limit) -> bool:
+        for key, op, v in items(limit):
+            if v in ("yes", "no"):
+                ok = bool(self.env[key]) == (v == "yes")
+            else:
+                a, b = self.num(key), self.num(v)
+                ok = {">": a > b, ">=": a >= b, "<": a < b, "<=": a <= b, "=": a == b}[op]
+            if not ok:
+                return False
+        return True
+
+    def block(self, body, out: float = 0.0) -> float:
+        taken = False
+        for key, _op, v in items(body):
+            if key == "limit":
+                continue
+            if key == "value":
+                out = self.num(v)
+            elif key == "add":
+                out += self.num(v)
+            elif key == "multiply":
+                out *= self.num(v)
+            elif key == "min":
+                out = max(out, self.num(v))
+            elif key == "max":
+                out = min(out, self.num(v))
+            elif key == "owner":
+                for k2, _o2, v2 in items(v):
+                    assert k2 == "add", k2
+                    out += float(self.env["owner." + v2])
+            elif key == "if":
+                taken = self.holds(get(v, "limit"))
+                if taken:
+                    out = self.block(v, out)
+            elif key == "else_if":
+                if not taken and self.holds(get(v, "limit")):
+                    taken = True
+                    out = self.block(v, out)
+            elif key == "else":
+                if not taken:
+                    out = self.block(v, out)
+            else:
+                raise AssertionError(f"unmodeled key {key}")
+        return out
+
+
+def get(node, key):
+    """The value of a block's first `key = ...`."""
+    return next(v for k, _o, v in items(node) if k == key)
+
+
+def wage_shares() -> list:
+    """The pops' wage bill a year over GDP, at each reading of the one game's saves (France, Britain, China)."""
+    d = json.loads((ROOT / SERIES).read_text())
+    out = []
+    for tag in ("FRA", "GBR", "CHI"):
+        for p in d["series"][tag]["points"]:
+            s = p["slice"]
+            gdp = d["gdp_yearly"].get(tag, {}).get(p["date"].split(".")[0])
+            if gdp and s.get("wage_per_worker"):
+                out.append(s["wage_per_worker"] * s["employed"] * 52 / gdp)
+    return out
+
+
+class KindTest(unittest.TestCase):
+    def test_the_kind_is_read_by_one_trigger_as_2(self):
+        body = parse(CORE_TRIGGERS)["te_pa_is_ma"][1]
+        self.assertEqual(list(items(body)), [("var:te_pa_kind", "?=", "2")])
+
+    def test_nothing_else_reads_the_kind(self):
+        readers = []
+        for folder in ("common", "events", "gui"):
+            for path in sorted((ROOT / folder).rglob("*")):
+                if path.suffix not in (".txt", ".gui") or not path.is_file():
+                    continue
+                source = mask(path.read_text(encoding="utf-8-sig", errors="replace"))
+                for m in re.finditer(r"\bte_pa_kind\b", source):
+                    line = source[source.rfind("\n", 0, m.start()) + 1:source.find("\n", m.end())]
+                    if not re.search(r"set_variable\s*=\s*\{\s*name\s*=\s*te_pa_kind\b", line):
+                        readers.append(f"{path.relative_to(ROOT)}: {line.strip()}")
+        self.assertEqual(readers, ["common/scripted_triggers/te_pa_core_triggers.txt: var:te_pa_kind ?= 2"])
+
+
+class DispatcherTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.core = parse(CORE_VALUES)
+
+    def test_the_rate_dispatches_by_kind_and_does_nothing_else(self):
+        body = self.core["te_pa_funds_year"][1]
+        self.assertEqual(list(items(body)), [
+            ("if", "=", {"limit": ("=", {"te_pa_is_ma": ("=", "yes")}), "value": ("=", "te_pa_ma_dues_year")}),
+            ("else", "=", {"value": ("=", "te_pa_funds_year_firm")}),
+        ])
+
+    def test_nothing_but_the_dispatcher_reads_the_firms_rate(self):
+        """Every reader of a year's accrual reads te_pa_funds_year, so a movement actor's goes through the dispatcher;
+        and the probe's copy of the old text is gone (S2, after the in-game probe read diff=0)."""
+        uses = {"te_pa_funds_year_firm": [], "te_pa_funds_year_old": []}
+        for folder in ("common", "events", "gui"):
+            for path in sorted((ROOT / folder).rglob("*")):
+                if path.suffix not in (".txt", ".gui") or not path.is_file():
+                    continue
+                source = mask(path.read_text(encoding="utf-8-sig", errors="replace"))
+                for name in uses:
+                    for m in re.finditer(r"\b" + name + r"\b", source):
+                        uses[name].append(path.name)
+        self.assertEqual(sorted(uses["te_pa_funds_year_firm"]), ["te_pa_core_values.txt"] * 2,
+                         "its definition and the dispatcher's else")
+        self.assertEqual(uses["te_pa_funds_year_old"], [], "deleted once the TE_EQ probe read diff=0 (item 432)")
+
+
+class DuesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.values = parse(MA_VALUES)
+        cls.values.update({k: v for k, v in parse(CORE_VALUES).items() if k not in cls.values})
+
+    def dues(self, support: float, gdp: float, suppressed: bool = False) -> float:
+        env = {"this.political_movement_support": support, "owner.gdp": gdp, "is_being_suppressed": suppressed}
+        return Eval(self.values, env).value("te_pa_ma_dues_year")
+
+    def test_the_sizes_are_named_numbers(self):
+        self.assertEqual(self.values["te_pa_ma_dues_share"], ("=", "0.0025"))
+        self.assertEqual(self.values["te_pa_ma_dues_suppressed"], ("=", "0.5"))
+        self.assertEqual(self.values["te_pa_ma_grow_share"], ("=", "0.2"))
+        self.assertEqual(self.values["te_pa_ma_weak_support"], ("=", "0.03"))
+        self.assertEqual(self.values["te_pa_ma_debug_on"], ("=", "0"), "the debug host is off on main")
+
+    def test_dues_are_support_times_gdp_times_the_share_halved_while_suppressed(self):
+        gdp = 100_000_000
+        self.assertAlmostEqual(self.dues(0.1, gdp) / gdp, 0.00025)
+        self.assertAlmostEqual(self.dues(1.0, gdp) / gdp, 0.0025)
+        self.assertAlmostEqual(self.dues(0.1, gdp, suppressed=True) / gdp, 0.000125)
+        self.assertEqual(self.dues(0.0, gdp), 0)
+        self.assertEqual(self.dues(0.3, 0), 0, "no country GDP, no dues")
+
+    def test_no_cap_stands_on_the_result(self):
+        """The owner's bound is on the constant: dues grow with support and GDP, and nothing holds them below."""
+        body = self.values["te_pa_ma_dues_year"][1]
+        self.assertNotIn("max", [k for k, _o, _v in items(body)])
+        self.assertEqual([(k, v) for k, _o, v in items(body) if k in ("value", "multiply")][:3],
+                         [("value", "te_pa_ma_support_value"), ("multiply", "te_pa_ma_home_gdp"),
+                          ("multiply", "te_pa_ma_dues_share")])
+        self.assertEqual(self.values["te_pa_ma_support_value"][1], {"value": ("=", "this.political_movement_support")})
+
+    def test_dues_are_small_beside_the_pops_wages(self):
+        """The owner's bound: small relative to the pops' total income. Their wages alone, as one game's saves measured
+        them (55 readings of France, Britain and China, 1867 to 2045), against a year's dues: at the least wage share
+        all the support takes under 5% of the wages and a tenth under 0.5%; at the median, under 1.5% and 0.15%."""
+        shares = wage_shares()
+        self.assertEqual(len(shares), 55)
+        least, median = min(shares), statistics.median(shares)
+        self.assertAlmostEqual(least, 0.062, places=3)
+        self.assertAlmostEqual(median, 0.199, places=3)
+        gdp = 1.0
+        for support, at_least, at_median in ((1.0, 0.05, 0.015), (0.1, 0.005, 0.0015)):
+            with self.subTest(support=support):
+                self.assertLess(self.dues(support, gdp) / (least * gdp), at_least)
+                self.assertLess(self.dues(support, gdp) / (median * gdp), at_median)
+
+    def test_the_shares_are_stated_where_the_owner_will_read_them(self):
+        for rel in (MA_VALUES, DESIGN):
+            source = text(rel)
+            with self.subTest(file=rel):
+                self.assertIn("small relative to the pops total income", source)
+                self.assertRegex(source, r"0\.025%")
+                self.assertRegex(source, r"0\.25%")
+
+    def test_a_quarters_dues_are_held_to_the_room_under_the_cap(self):
+        body = self.values["te_pa_ma_dues_quarter"][1]
+        self.assertEqual(list(items(body)), [("value", "=", "te_pa_funds_quarter"), ("max", "=", "te_pa_funds_room"),
+                                             ("min", "=", "0")])
+
+    def test_the_home_gdp_is_the_owners(self):
+        env = {"owner.gdp": 12345.0}
+        self.assertEqual(Eval(self.values, env).value("te_pa_ma_home_gdp"), 12345.0)
+
+
+class ConditionTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.values = parse(MA_VALUES)
+
+    def cond(self, support: float, last) -> float:
+        env = {"this.political_movement_support": support}
+        values = dict(self.values)
+        # te_pa_ma_v_sup_last reads the field only where it is held (has_variable); model it as the field or 0
+        values["te_pa_ma_v_sup_last"] = ("=", repr(float(last or 0)))
+        return Eval(values, env).value("te_pa_ma_cond_value")
+
+    def test_growing_steady_and_weakening(self):
+        cases = [
+            (0.12, 0.10, 1),     # a fifth's rise
+            (0.119, 0.10, 0),    # short of it
+            (0.50, None, 0),     # no last support held: the first turn, a hand-armed record
+            (0.02, 0.025, -1),   # under 3% and falling
+            (0.02, 0.015, 1),    # under 3% but up by a third: growing
+            (0.025, 0.025, 0),   # under 3%, not falling
+            (0.04, 0.05, 0),     # falling, above 3%
+        ]
+        for support, last, want in cases:
+            with self.subTest(support=support, last=last):
+                self.assertEqual(self.cond(support, last), want)
+
+    def test_the_last_support_is_read_only_through_its_guarded_value(self):
+        body = self.values["te_pa_ma_v_sup_last"][1]
+        self.assertEqual(body, {"value": ("=", "0"), "if": ("=", {
+            "limit": ("=", {"has_variable": ("=", "te_pa_ma_sup_last")}), "value": ("=", "var:te_pa_ma_sup_last")})})
+        reads = []
+        for folder in ("common", "events", "gui"):
+            for path in sorted((ROOT / folder).rglob("*")):
+                if path.suffix in (".txt", ".gui") and path.is_file():
+                    source = mask(path.read_text(encoding="utf-8-sig", errors="replace"))
+                    reads += [path.name for _m in re.finditer(r"var:te_pa_ma_sup_last\b", source)]
+        self.assertEqual(reads, ["te_pa_ma_values.txt"])
+
+
+class WalkTest(unittest.TestCase):
+    """§ 7.3: a sibling walk over the country's political movements after each of the chassis's company walks."""
+
+    def test_the_turns_countdown_walks_the_movements_after_the_firms(self):
+        monthly = block(CORE_EFFECTS, "te_pa_monthly")
+        firms = monthly.index("te_pa_turn = yes")
+        walk = sub_block(monthly, "every_political_movement =")
+        self.assertLess(firms, monthly.index("every_political_movement ="))
+        self.assertLess(monthly.index("every_political_movement ="), monthly.index("te_pa_quarter = yes"))
+        self.assertEqual(lines(walk), [
+            "limit = { has_variable = te_pa_turn_in }",
+            "change_variable = { name = te_pa_turn_in add = -1 }",
+            "if = {",
+            "limit = { var:te_pa_turn_in <= 0 }",
+            "set_variable = { name = te_pa_turn_in value = te_pa_turn_months }",
+            "te_pa_ma_turn = yes",
+            "}",
+        ])
+        self.assertEqual(monthly.count("every_political_movement ="), 1)
+
+    def test_the_quarter_walks_the_movements_after_the_firms_and_before_the_sweep(self):
+        quarter = block(CORE_EFFECTS, "te_pa_quarter")
+        at = quarter.index("every_political_movement =")
+        self.assertLess(quarter.index("te_pa_abroad_firm_quarter = yes"), at)
+        self.assertLess(at, quarter.index("te_pa_rows_sweep = yes"))
+        self.assertEqual(lines(sub_block(quarter, "every_political_movement =")),
+                         ["limit = { has_variable = te_pa_init }", "te_pa_ma_quarter_one = yes"])
+
+    def test_the_rows_are_rebuilt_swept_and_torn_down_on_both_lists(self):
+        check = block(CORE_EFFECTS, "te_pa_rows_check")
+        self.assertIn("NOT = { has_variable_list = te_pa_ma_rows }", check)
+        self.assertIn("any_political_movement = { has_variable = te_pa_init }", check)
+        self.assertIn("te_pa_row_sync = yes", sub_block(check, "every_political_movement ="))
+        sweep = block(CORE_EFFECTS, "te_pa_rows_sweep")
+        self.assertIn("variable = te_pa_ma_rows", sweep)
+        self.assertIn("remove_list_variable = { name = te_pa_ma_rows target = scope:te_pa_row_dead }", sweep)
+        teardown = block(CORE_EFFECTS, "te_pa_teardown")
+        self.assertIn("clear_variable_list = te_pa_ma_rows", teardown)
+        self.assertIn("remove_variable = te_pa_row", sub_block(teardown, "every_political_movement ="))
+        # the records stay, as the firms' do (the rule's off pauses, on resumes)
+        for kept in ("te_pa_init", "te_pa_turn_in", "te_pa_kind", "te_pa_funds"):
+            self.assertNotIn(f"remove_variable = {kept}\n", sub_block(teardown, "every_political_movement =") + "\n")
+
+
+class TurnTest(unittest.TestCase):
+    """§§ 7.2 and 7.5: the movement actor's own turn writes the fields a firm's turn writes, from its own readings."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.turn = block(MA_EFFECTS, "te_pa_ma_turn")
+
+    def test_it_writes_the_record_fields_a_firms_turn_writes(self):
+        written = set(re.findall(r"(?:set|change|clamp)_variable = \{ name = (\w+)", self.turn))
+        self.assertLessEqual({"te_pa_cond", "te_pa_ma_sup_last", "te_pa_exec", "te_pa_bold_t", "te_pa_force",
+                              "te_pa_patern", "te_pa_attach", "te_pa_ma_ig", "te_pa_ig_gov", "te_pa_ig_marginal",
+                              "te_pa_cycle", "te_pa_seat", "te_pa_seat_fallback", "te_pa_turns"}, written)
+        # no stored record field holds the movement's type (§ 7.1), and the record's kind is never rewritten
+        self.assertNotIn("te_pa_g_type", self.turn)
+        self.assertNotIn("te_pa_kind", self.turn)
+
+    def test_its_readings_are_its_own_and_none_a_firms(self):
+        for own in ("te_pa_ma_cond_value", "te_pa_ma_support_value", "te_pa_gen_ma_temper_bold",
+                    "te_pa_gen_ma_temper_force", "te_pa_gen_ma_temper_patern", "te_pa_gen_ma_temper_attach",
+                    "ordered_supporting_character", "ordered_influenced_interest_group"):
+            self.assertIn(own, self.turn)
+        for firms in ("te_pa_gen_assess", "te_pa_read_position", "te_pa_read_power", "te_pa_read_temperament",
+                      "te_pa_read_seat", "te_pa_wage_read", "te_pa_gen_law_pick", "te_pa_score_goals",
+                      "te_pa_choose_goal", "te_pa_act", "te_pa_relief_turn", "te_pa_politics_turn", "te_pa_rv_turn",
+                      "te_pa_expose_rolls", "te_pa_notices", "te_pa_debug_turn", "executive"):
+            self.assertNotRegex(self.turn, rf"\b{firms}\b")
+
+    def test_the_condition_is_read_before_the_last_support_is_written(self):
+        self.assertLess(self.turn.index("name = te_pa_cond value = te_pa_ma_cond_value"),
+                        self.turn.index("name = te_pa_ma_sup_last value = te_pa_ma_support_value"))
+        # a support of 0 removes the field rather than storing 0 (a variable set to 0 holds no value)
+        self.assertIn("te_pa_ma_support_value > 0", self.turn)
+        self.assertIn("te_pa_drop = { VAR = te_pa_ma_sup_last }", self.turn)
+
+    def test_attachment_adds_the_culture_term_as_the_firms(self):
+        firm = block(CORE_EFFECTS, "te_pa_read_temperament")
+        for line in ("limit = { scope:te_pa_exec_now = { culture ?= { is_primary_culture_of = scope:te_pa_home } } }",
+                     "change_variable = { name = te_pa_attach add = te_pa_attach_primary }",
+                     "change_variable = { name = te_pa_attach add = te_pa_attach_foreign }",
+                     "clamp_variable = { name = te_pa_attach max = 1 min = -1 }"):
+            with self.subTest(line=line):
+                self.assertIn(line, firm)
+                self.assertIn(line, self.turn)
+        self.assertLess(self.turn.index("value = te_pa_gen_ma_temper_attach"), self.turn.index("te_pa_attach_primary"))
+
+    def test_the_voice_falls_back_on_its_groups_leader(self):
+        voice = self.turn.index("ordered_supporting_character")
+        self.assertIn("order_by = te_pa_ma_voice_order", self.turn)
+        self.assertEqual(parse(MA_VALUES)["te_pa_ma_voice_order"][1], {"value": ("=", "popularity")})
+        fallback = self.turn.index("leader ?= { save_scope_as = te_pa_exec_now }")
+        self.assertLess(voice, fallback)
+        self.assertLess(self.turn.index("save_scope_as = te_pa_ma_ig_now"), fallback)
+        # each ordered pick is a top one that logs nothing on an empty list
+        self.assertEqual(self.turn.count("check_range_bounds = no"), 2)
+        self.assertEqual(lines(self.turn).count("max = 1"), 2)
+
+    def test_the_shared_steps_in_the_firms_order(self):
+        order = ["te_pa_griev_fade_year = yes", "te_pa_ai_posture = yes", "te_pa_fv_turn = yes",
+                 "te_pa_strength_rollover = yes", "change_variable = { name = te_pa_turns add = 1 }",
+                 "te_pa_tally_year = yes", "te_pa_row_sync = yes"]
+        at = [self.turn.index(step) for step in order]
+        self.assertEqual(at, sorted(at))
+        self.assertTrue(lines(self.turn)[-1] == "te_pa_row_sync = yes")
+        # the AI government's posture reads the group's fields, so they are written first
+        self.assertLess(self.turn.index("name = te_pa_ig_marginal"), self.turn.index("te_pa_ai_posture = yes"))
+
+    def test_favors_tariff_is_the_firms_alone(self):
+        fv = block(FAVOR_EFFECTS, "te_pa_fv_turn")
+        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = no \}((?:.|\n)*?)\n\t\}", fv)
+        self.assertIsNotNone(m, "the tariff slots under te_pa_is_ma = no")
+        self.assertEqual(m.group(1).count("te_pa_fv_tariff_slot"), 3)
+        self.assertEqual(fv.count("te_pa_fv_tariff_slot"), 3)
+
+
+class QuarterTest(unittest.TestCase):
+    """§ 8, S2: dues as income, and Connections and Standing as te_pa_accrue writes them."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.quarter = block(MA_EFFECTS, "te_pa_ma_quarter_one")
+
+    def test_dues_are_the_quarters_income_from_no_pool(self):
+        self.assertIn("set_variable = { name = te_pa_ret_q value = te_pa_ma_dues_quarter }", self.quarter)
+        self.assertIn("te_pa_income = { AMOUNT = te_pa_v_ret_q SRC = dues }", self.quarter)
+        self.assertLess(self.quarter.index("te_pa_income ="), self.quarter.index("te_pa_strength_quarter_start = yes"))
+        self.assertNotIn("investment_pool", self.quarter)
+        self.assertNotIn("te_pa_retain_quarter", self.quarter)
+
+    def test_connections_are_accrued_as_the_firms(self):
+        accrue = lines(block(CORE_EFFECTS, "te_pa_accrue"))
+        start = accrue.index("set_variable = { name = te_pa_conn_new value = te_pa_conn_after_quarter }")
+        end = accrue.index("remove_variable = te_pa_conn_new")
+        conn = accrue[start:end + 1]
+        mine = lines(self.quarter)
+        at = mine.index(conn[0])
+        self.assertEqual(mine[at:at + len(conn)], conn)
+
+    def test_standing_drifts_to_its_anchor_with_no_terms_and_the_age_and_grievance_as_the_firms(self):
+        self.assertIn("set_variable = { name = te_pa_stand_anchor_now value = te_pa_stand_anchor }", self.quarter)
+        self.assertIn("set_variable = { name = te_pa_stand value = te_pa_stand_after_quarter }", self.quarter)
+        self.assertNotIn("te_pa_stand_terms_write", self.quarter)
+        self.assertNotIn("te_pa_favored_rival_quarter", self.quarter)
+        accrue = lines(block(CORE_EFFECTS, "te_pa_accrue"))
+        tail = accrue[accrue.index("change_variable = { name = te_pa_age_q add = 1 }"):]
+        mine = lines(self.quarter)
+        at = mine.index(tail[0])
+        self.assertEqual(mine[at:at + len(tail)], tail)
+
+    def test_the_strength_quarter_then_the_row(self):
+        at = [self.quarter.index(s) for s in ("te_pa_strength_quarter_start = yes", "te_pa_strength_buy_quarter = yes",
+                                             "te_pa_row_sync = yes")]
+        self.assertEqual(at, sorted(at))
+        self.assertTrue(lines(self.quarter)[-1] == "te_pa_row_sync = yes")
+
+
+class RowsTest(unittest.TestCase):
+    """§ 7.6: a movement actor's row sits on its own list, and the sync copies a firm's figures for a firm alone."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.make = block(CORE_EFFECTS, "te_pa_row_make")
+        cls.sync = block(CORE_EFFECTS, "te_pa_row_sync")
+
+    def test_the_list_is_the_kind(self):
+        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = yes \}\s*(.*?)\n\t\t\}\s*else = \{\s*(.*?)\n\t\t\}",
+                      self.make, re.S)
+        self.assertIsNotNone(m)
+        self.assertIn("add_to_variable_list = { name = te_pa_ma_rows target = scope:te_pa_row_new }", m.group(1))
+        self.assertIn("add_to_variable_list = { name = te_pa_rows target = scope:te_pa_row_new }", m.group(2))
+        self.assertEqual(self.make.count("add_to_variable_list"), 2)
+
+    def test_a_firms_figures_are_copied_for_a_firm_alone(self):
+        firm_end = self.sync.index("else = {")
+        firm, movement = self.sync[:firm_end], self.sync[firm_end:]
+        self.assertEqual(firm.count("limit = { te_pa_is_ma = no }"), 2)
+        self.assertNotIn("te_pa_is_ma = yes", self.sync)
+        # Market Power and its parts, the secret holdings' figures, the concessions, the firm holdings' trend and the
+        # rivals' part: the firm's side only (§ 7.6)
+        for firms in ("te_pa_rv_row_prep", "TO = te_pa_r_power", "te_pa_cartel_shown", "TO = te_pa_r_cn_n",
+                      "te_pa_trend_shown", "TO = te_pa_r_rv_cartel", "te_pa_bd_write", "te_pa_watch_write",
+                      "TO = te_pa_r_goal"):
+            with self.subTest(firms=firms):
+                self.assertIn(firms, firm)
+                self.assertNotIn(firms, movement)
+        # the movement actor's row: its dues beside its other income, and its own figures
+        for mine in ("set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }",
+                     "FROM = te_pa_inc_dues_y TO = te_pa_r_inc_dues", "FROM = te_pa_funds TO = te_pa_r_funds",
+                     "FROM = te_pa_cond TO = te_pa_r_cond", "FROM = te_pa_exec TO = te_pa_r_exec",
+                     "FROM = te_pa_fv TO = te_pa_r_fv"):
+            with self.subTest(mine=mine):
+                self.assertIn(mine, movement)
+        # what precedes the gates is shared: the row made, the Funds bar's fill
+        shared = self.sync[:self.sync.index("limit = { te_pa_is_ma = no }")]
+        self.assertIn("te_pa_row_make = yes", shared)
+        self.assertIn("name = te_pa_funds_fill value = te_pa_funds_fill_value", shared)
+
+    def test_each_copy_the_movement_branch_repeats_stands_in_the_firms_branch_too(self):
+        """The movement branch repeats 32 of the firm's copy lines (Funds, Connections, Standing, Favor and their
+        years). The firm tests that hold te_pa_row_sync by a line's presence anywhere in it (test_private_actors_funds.py
+        TallyTest, test_private_actors_favor.py, test_private_actors.py RowsTest and the rest) would pass with the firm's
+        own line gone and the movement's left, so each line the movement branch holds, but its dues, stands in the
+        firm's branch too."""
+        firm_end = self.sync.index("else = {")
+        firm, movement = self.sync[:firm_end], self.sync[firm_end:]
+        own = {"te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_dues_y TO = te_pa_r_inc_dues }"}
+        repeated = [ln for ln in lines(movement) if ln.startswith(("te_pa_copy_", "set_variable")) and ln not in own]
+        self.assertGreater(len(repeated), 20)
+        firm_lines = set(lines(firm))
+        self.assertEqual([ln for ln in repeated if ln not in firm_lines], [],
+                         "a copy the movement actor's row makes that the firm's branch no longer makes")
+
+    def test_the_dues_tally_is_a_movement_actors_alone(self):
+        tally = block(CORE_EFFECTS, "te_pa_tally_year")
+        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = yes \}\s*te_pa_tally_move = \{ K = inc_dues \}\s*\}", tally)
+        self.assertIsNotNone(m)
+        self.assertEqual(tally.count("inc_dues"), 1)
+
+    def test_nothing_but_the_rows_script_names_the_movement_rows_yet(self):
+        """S3 draws the movement actors' section; until then only the rows' script side names their list, so the Firms
+        roster and the overview read te_pa_rows alone."""
+        users = set()
+        for folder in ("common", "events", "gui"):
+            for path in sorted((ROOT / folder).rglob("*")):
+                if path.suffix in (".txt", ".gui") and path.is_file():
+                    if re.search(r"\bte_pa_ma_rows\b", mask(path.read_text(encoding="utf-8-sig", errors="replace"))):
+                        users.add(path.name)
+        self.assertEqual(users, {"te_pa_core_effects.txt"})
+
+
+class PlaytestTest(unittest.TestCase):
+    def test_the_slices_in_game_checks_are_listed(self):
+        source = text(PLAYTEST)
+        for item, words in ((432, "TE_EQ te_pa_funds_year"), (433, "pa6s1_ma"), (434, "pops total income"),
+                            (435, "pa6s2_read"), (436, "attach_raw"), (437, "on_firms=2"), (438, "te_pa_ma_rows")):
+            with self.subTest(item=item):
+                m = re.search(rf"^{item}\. (.*?)(?=^\d+\. |^### |\Z)", source, re.M | re.S)
+                self.assertIsNotNone(m, item)
+                self.assertIn(words, m.group(1))
+
+
+if __name__ == "__main__":
+    unittest.main()

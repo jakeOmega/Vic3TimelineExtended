@@ -310,7 +310,7 @@ class RevalidationTest(unittest.TestCase):
         body = block(read(SCHEDULE), "te_tax_process_month")
         at = body.find("te_tax_customs_revalidate = yes")
         self.assertGreater(at, body.find("set_variable = { name = te_tax_last_month value = var:te_tax_now }"))
-        self.assertLess(at, body.find("te_tax_gen_sunset_wage = yes"))
+        self.assertLess(at, body.find("te_tax_gen_sunset = { KEY = wage INST = 1 }"))
         self.assertEqual(body.count("te_tax_customs_revalidate = yes"), 1)
 
     def test_market_and_subject_hooks_dispatch_a_revalidation(self):
@@ -1070,7 +1070,7 @@ class MarketLostTest(unittest.TestCase):
         self.assertEqual(body.count("te_tax_refresh_support = yes"), 1)
         self.assertGreater(body.find("te_tax_customs_drop_due_bill"), body.find("te_tax_sync_collection = yes"))
         self.assertGreater(body.find("te_tax_customs_drop_due_bill"), body.find("te_tax_obl_check_month = yes"))
-        self.assertLess(body.find("te_tax_customs_revalidate = yes"), body.find("te_tax_gen_sunset_wage = yes"))
+        self.assertLess(body.find("te_tax_customs_revalidate = yes"), body.find("te_tax_gen_sunset = { KEY = wage INST = 1 }"))
 
     def test_the_draft_keeps_every_other_provision(self):
         body = squash(block(self.bill, "te_tax_draft_drop_customs"))

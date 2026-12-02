@@ -1,9 +1,9 @@
 {
  "format_version": 1,
- "game_version": "1.15.2",
+ "game_version": "1.15.3",
  "game_version_source": "launcher-settings.json",
  "parser_fingerprint": "514ae4d688553886",
- "built_at": "2026-12-01T07:59:04+00:00",
+ "built_at": "2026-12-01T17:41:47+00:00",
  "entity_types": {
   "Building Groups": {
    "dir": "game/common/building_groups",
@@ -138,12 +138,12 @@
   "Modifier Types": {
    "dir": "game/common/modifier_type_definitions",
    "file": "common/modifier_types.json",
-   "entities": 2477
+   "entities": 2492
   },
   "Modifiers": {
    "dir": "game/common/static_modifiers",
    "file": "common/modifiers.json",
-   "entities": 6490
+   "entities": 6492
   },
   "Pop Needs": {
    "dir": "game/common/pop_needs",
@@ -158,7 +158,7 @@
   "Script Values": {
    "dir": "game/common/script_values",
    "file": "common/script_values.json",
-   "entities": 825
+   "entities": 828
   },
   "Scripted Buttons": {
    "dir": "game/common/scripted_buttons",
@@ -213,7 +213,7 @@
   "Treaty Articles": {
    "dir": "game/common/treaty_articles",
    "file": "common/treaty_articles.json",
-   "entities": 34
+   "entities": 36
   },
   "Religions": {
    "dir": "game/common/religions",
@@ -335,13 +335,13 @@
   "Scripted Triggers": {
    "dir": "game/common/scripted_triggers",
    "file": "lookup/scripted_triggers.json",
-   "entities": 1022,
+   "entities": 1024,
    "parse_failures": []
   },
   "Scripted Effects": {
    "dir": "game/common/scripted_effects",
    "file": "lookup/scripted_effects.json",
-   "entities": 1382,
+   "entities": 1383,
    "parse_failures": []
   },
   "War Goal Types": {
@@ -354,7 +354,7 @@
  "localization": {
   "dir": "game/localization/english",
   "file": "localization_english.json",
-  "keys": 108217
+  "keys": 108359
  },
  "localization_files": {
   "dir": "game/localization/english",
@@ -384,7 +384,7 @@
   "dir": "game/common/defines",
   "file": "defines.json",
   "namespaces": 52,
-  "leaves": 3597
+  "leaves": 3600
  },
  "parse_failures": [],
  "sources": {
@@ -405,8 +405,8 @@
    "sha256": "1c445abca6c91c2d13019544f975147161879595a40d275084b4ebe2f31c0953"
   },
   "game/common/amendments/00_amendments_enactment_04.txt": {
-   "size": 34400,
-   "sha256": "e696c150b8768ed551736a2430c3de0bfca2040b2b63dccfa5ebeba583e4f5ad"
+   "size": 34429,
+   "sha256": "05d43ca851382fa97fe8c38a4c3c5118ed568a457e17cc4debf9ca6d8ed75c75"
   },
   "game/common/amendments/00_amendments_ep2_04.txt": {
    "size": 3685,
@@ -457,8 +457,8 @@
    "sha256": "22c65863471c94100cbe3cc94cf6d57c772f84c22c1f0ec08c4c5f00fbcb721d"
   },
   "game/common/buildings/06_urban_center.txt": {
-   "size": 3165,
-   "sha256": "4aded92be266f4933245933b20448081ef7b0397f0b5a0ccf17ddfde28f9f86e"
+   "size": 3441,
+   "sha256": "c4ef814a27b48b19fe8d3241b9c5fb6468dade1ee2b133ede60b18c1c29bcce2"
   },
   "game/common/buildings/07_government.txt": {
    "size": 4024,
@@ -477,8 +477,8 @@
    "sha256": "f613f6ce1aa6a0fab2ace0ec1bf3e1d7452a4d4c61ed8fcf87559f934df69525"
   },
   "game/common/buildings/11_private_infrastructure.txt": {
-   "size": 15236,
-   "sha256": "825cbe6a84e6ddf61e3a1ba5ea9e739556afc8f4a9f6e9ac878db40ae63bea60"
+   "size": 15434,
+   "sha256": "849e9bf9a6e3cbf5c5bea34db5929746e5f4956e3d3ac333d5d374fc5c5e6a99"
   },
   "game/common/buildings/12_subsistence.txt": {
    "size": 3145,
@@ -505,8 +505,8 @@
    "sha256": "2b16647c4d04ccef2ad3beb58b313f9b7c44cb767a3d3b019b2f244c65d0ba83"
   },
   "game/common/character_interactions/00_french_interactions.txt": {
-   "size": 5528,
-   "sha256": "9a01ae27547dfef76705000e9ea29ea5eef46c4188eacd813a7fbb6bf68a9243"
+   "size": 5376,
+   "sha256": "095bf034d212309ab05e8b769ef419bcbf0cf039f4f7077ffb8010b779918f92"
   },
   "game/common/character_interactions/00_iberian_interactions.txt": {
    "size": 1919,
@@ -553,80 +553,80 @@
    "sha256": "de4ce506ceca1c0f95ab3f8d0c32db95533c88566a1ad08f8d5b8cbca88c2933"
   },
   "game/common/company_types/00_companies_americas.txt": {
-   "size": 17680,
-   "sha256": "4774c47faf7e5da2a71ad4a41ef55b6e4dadfc53cc3d6c09f483ff84deec880f"
+   "size": 17738,
+   "sha256": "93f66a537de99cea9abc23664c4d7169418fa425b294908a07802b59bc57c91a"
   },
   "game/common/company_types/00_companies_asia.txt": {
-   "size": 20825,
-   "sha256": "499cc009ac2932b5d3b4125c765d408234158d81a9fcf0391431f23db5779be1"
+   "size": 20881,
+   "sha256": "166d94d4236fd2d0872a0d07c8f8557b62904bd03688ed2fbc1d8a6f15ce670e"
   },
   "game/common/company_types/00_companies_austria_hungary.txt": {
    "size": 8894,
    "sha256": "0eb37e5d314bb1d2a017af51ed1d5a7f663bc52ab24590dbaab115d18701d784"
   },
   "game/common/company_types/00_companies_china.txt": {
-   "size": 6569,
-   "sha256": "27cb7d9b422bdab439f9a34c7886c8bb6e2a754a9bbfcfb3dc346c1e8a653ddd"
+   "size": 6598,
+   "sha256": "4d79e33a698fa526918a92edc034c8c13364a6032328e723af46dcab5795d993"
   },
   "game/common/company_types/00_companies_cots.txt": {
-   "size": 17277,
-   "sha256": "613564e46b951d65493e59f604ef3f4323186d96a4e7718b9a4440465eab24d5"
+   "size": 17316,
+   "sha256": "0cb35d2d85b02f8c80cdaad2d7f41ebd23cc2fd61cdfa03f90cda20d007c76cc"
   },
   "game/common/company_types/00_companies_ep2.txt": {
-   "size": 25864,
-   "sha256": "60c4a700cb2959707429d69c119a547b946c7fc4b02a6ef7029e2225bd5a820e"
+   "size": 26071,
+   "sha256": "895ab903808b78e57e5fc1f496c9303cf8b8b19c6b8524fd150a1232b55d7e91"
   },
   "game/common/company_types/00_companies_europe.txt": {
-   "size": 39222,
-   "sha256": "6a20e18bb665f3b6247f7a8f130bcb544a56ddd1d813ef454596c2e53e92b0bc"
+   "size": 39280,
+   "sha256": "f44c84c9be92cec2e946b13f3872a5bbbb9f8d2f9625673b727a3e1dbcdf1860"
   },
   "game/common/company_types/00_companies_france.txt": {
-   "size": 10791,
-   "sha256": "dd14c8acb0db050a9e019fb946527e511cd4b038764af4cee90f57f7513d8c7f"
+   "size": 10870,
+   "sha256": "d4bb95b273f2ec9721f73d30f8a37a23e8b938397a883ba14bf80c508d3cc44e"
   },
   "game/common/company_types/00_companies_germany.txt": {
-   "size": 10332,
-   "sha256": "4c102d2eace3f421989d05314f099860554aa34868a46ca35c83b8831729371e"
+   "size": 10391,
+   "sha256": "2adfd622b440ca43e8bc493cb7923201511c40f76bd547179a6885d98f673b6f"
   },
   "game/common/company_types/00_companies_great_britain.txt": {
    "size": 8116,
    "sha256": "811e14577f6ed871c3c78d27712e3f23f3b06d62b3717a8dca9d161a12f40ae2"
   },
   "game/common/company_types/00_companies_ip2.txt": {
-   "size": 17894,
-   "sha256": "7c2ff68098dc2f0885d091046a715e96c29be692d092ae8aa39e3322bb0570e6"
+   "size": 18714,
+   "sha256": "64c43c60099ff686606d86b7f54ed643e2a8c54f166b691ef741ba98821be6b2"
   },
   "game/common/company_types/00_companies_ip3.txt": {
-   "size": 16068,
-   "sha256": "e688d789baa1f568a288109addfaa72a6a63f964b6653a04aa8a06a5d0a65a4e"
+   "size": 16500,
+   "sha256": "7db2a54184d8875645fb578bdd3ba5591a0fa16f0646b20718a7b997bfbbf02e"
   },
   "game/common/company_types/00_companies_ip4.txt": {
-   "size": 17265,
-   "sha256": "934fe18a13505639eaf14a10fa15728e4e51c7c2632af4ac1e136e101581ce37"
+   "size": 17331,
+   "sha256": "e3402b7362ec8fb46a70bb0a851a393254fcec9540b63fbe75f2849d8c4a75ca"
   },
   "game/common/company_types/00_companies_ip5.txt": {
    "size": 16073,
    "sha256": "e404db663e68c8361ba7471e0ebe8f204ddb133c49d7d8df4ecaebebf0e0819d"
   },
   "game/common/company_types/00_companies_italy.txt": {
-   "size": 7966,
-   "sha256": "94816adf2a2a27b529638a1e6a7463d35cd11f7f6ebd8b526ea09bde5ecc18d7"
+   "size": 7974,
+   "sha256": "d8a2d596d8b671ae8c74b93ac59ca799550cf5631c568d6cf0bbc0c8fb57e7fc"
   },
   "game/common/company_types/00_companies_japan.txt": {
    "size": 5245,
    "sha256": "a41fbadb8648c6674a73cab2c8a28d7350536048c28a2b59e78e0299c22b2f59"
   },
   "game/common/company_types/00_companies_mp1.txt": {
-   "size": 34056,
-   "sha256": "533e84f1abf86213cd78b4f503f5200431715942f41a3029d1793c7d9950c9c2"
+   "size": 34573,
+   "sha256": "eb1d3ec0157ddb10728a98ff6509acb252957ec3c9c4eb26b0a46e16e6ec46cc"
   },
   "game/common/company_types/00_companies_russia.txt": {
-   "size": 10483,
-   "sha256": "d3d6ccb1cf4898c72439b12846391837bd664f22340ab8821c961427dc55b142"
+   "size": 10482,
+   "sha256": "fe193e453a9cf4db029a771cd134bd85f8652247da99ad93fe922628d538de4b"
   },
   "game/common/company_types/00_companies_soi.txt": {
-   "size": 30955,
-   "sha256": "444525738d878a89c816d1dd12cf0431770fe486dc56a7d6b6091906b123d0b3"
+   "size": 31040,
+   "sha256": "e97bc8662bc802e686e403f4bbe84a066d2acf521218e0ff68e9f5eef367c33d"
   },
   "game/common/company_types/00_companies_totally_normal.txt": {
    "size": 1665,
@@ -653,8 +653,8 @@
    "sha256": "ac9ed2205753a32ddf052f72d47b17f0205dbd8dc275bacdc9bada60cae19dac"
   },
   "game/common/cultures/00_cultures.txt": {
-   "size": 471562,
-   "sha256": "bf10488119ab70c5065e541ca68b8046a6277c7cfb4908b9803e8b4ee39465d3"
+   "size": 471583,
+   "sha256": "f4573d6b536995b4ec3808d9388a2e4a026e33f8941fbf0367ec2bb05ca57606"
   },
   "game/common/decisions/000_decisions_help.txt": {
    "size": 4368,
@@ -797,16 +797,16 @@
    "sha256": "0116013dac7fd94fe6c4f2bf6d5e0cb7220cdebb94827ad4ba5bffb500f25721"
   },
   "game/common/defines/00_ai.txt": {
-   "size": 149622,
-   "sha256": "a1c49bb95f9c3cd57375253fce7026ff90f5ca11635f61bfca95799ca029eff8"
+   "size": 149785,
+   "sha256": "046fbfe063172a5bb6c0bc6b5c6aa757e2e7c9e5b7fd845ce0b1c0eea309d3cd"
   },
   "game/common/defines/00_audio.txt": {
    "size": 1592,
    "sha256": "1ece88fcc5b77bcfa8b31e8534b568d63698d33865f08e2ec07f57f306a169b0"
   },
   "game/common/defines/00_defines.txt": {
-   "size": 227514,
-   "sha256": "6a16fdfa0a506685cd9d24b4eb2a3e8302689c0eaa982b7c33165a810e2b04ca"
+   "size": 227880,
+   "sha256": "87fcbb7b3a9c6237d3f1b1c526e7e63f4002ba752107ff2d8d0797dafdd9d552"
   },
   "game/common/defines/00_graphics.txt": {
    "size": 55258,
@@ -1081,8 +1081,8 @@
    "sha256": "72911640f308926268298f0c175d212363a38bad8b249ac37ccedde30feac34d"
   },
   "game/common/government_types/01_monarchies.txt": {
-   "size": 72337,
-   "sha256": "f6bdce2d251bed57a63e213ee975ae8cbe3c305d533cc624b98a0a6fb6d26ea0"
+   "size": 72363,
+   "sha256": "ccb4854aa94656ea0c74473b3e5b2701ce16aff48a972ee65e862d42f012368a"
   },
   "game/common/government_types/01_regencies.txt": {
    "size": 43080,
@@ -1205,8 +1205,8 @@
    "sha256": "a876e914c13c7bddb5967575d7ed18cff3583fa6d0ea4eb1fba809124cc821e8"
   },
   "game/common/history/countries/arg - argentina.txt": {
-   "size": 1704,
-   "sha256": "5187dd088d84e076cf4a0b53ca8d18a6a37fafa74c82f8e432dbbc6e9aaed474"
+   "size": 1818,
+   "sha256": "4a786ccb6b6a830b0c851ab0f719f58412aafd482de45b2c3795bd408e22ada0"
   },
   "game/common/history/countries/arh - arnhem.txt": {
    "size": 164,
@@ -2429,8 +2429,8 @@
    "sha256": "ba6ea72c0ac55794a14c73567f1c6b82ad963defaf8fc90c2c24bcabfc66feff"
   },
   "game/common/history/countries/prg - paraguay.txt": {
-   "size": 1296,
-   "sha256": "cc2339de436fcac8091ada03a88da825d6f771b815758749ce5a55182eb021f2"
+   "size": 1339,
+   "sha256": "3e3da81f2e53152c9dde0467784272db33ed9dcee7c10a7698c0451e366aa393"
   },
   "game/common/history/countries/prk - perak.txt": {
    "size": 235,
@@ -2501,8 +2501,8 @@
    "sha256": "a8452a0a8a0f0faf16164733174a27eef9915724e0117ea1a19c7fdbfd0b2876"
   },
   "game/common/history/countries/sas - south australia.txt": {
-   "size": 806,
-   "sha256": "5f03fc6e5017fff4c341098dd1147d6bb2b35b67ba942c4074b5ba37a0ea169a"
+   "size": 858,
+   "sha256": "b3fb00c264bc8980ad3294bd4e4d27bbb3b4dc4441139da07b76858908c0fc41"
   },
   "game/common/history/countries/sat - satara.txt": {
    "size": 195,
@@ -2801,8 +2801,8 @@
    "sha256": "687625333fc77cb062a3078b0ed4df243d7e37bac402ef6617b8021dcfedcd45"
   },
   "game/common/history/countries/usa - usa.txt": {
-   "size": 2693,
-   "sha256": "9081f32495bab317842d2354700e8a34d11539056a558286306ab05ead6ee51b"
+   "size": 2791,
+   "sha256": "49e811f127c2138494809366ec1f44c295dd4cba5a1ea0de169f06d1ca70ecfc"
   },
   "game/common/history/countries/ute - ute.txt": {
    "size": 166,
@@ -2921,20 +2921,20 @@
    "sha256": "5983793ea90223de060e2ad801d91c4a8143288694248072fef3afe42fc37321"
   },
   "game/common/history/states/00_states.txt": {
-   "size": 477281,
-   "sha256": "282d1cff65f459bbb8a7150f212851130897c247e6524786715c812f6cd360f3"
+   "size": 477329,
+   "sha256": "a00bd2b1b13488b399bb4d99f2b6dcc1c0d5c6f78d3c240448b47a894c82925f"
   },
   "game/common/ideologies/00_ig_ideologies.txt": {
-   "size": 34745,
-   "sha256": "c2ef71fe0b3f880e84be534bcaee21335902a23747105365544a8c210c2f3e00"
+   "size": 34727,
+   "sha256": "37715fde1186d994bb5dbeac825b9af5c71496747e6896b364874fee13e4bd40"
   },
   "game/common/ideologies/00_ig_ideologies_event.txt": {
    "size": 3908,
    "sha256": "54ee6d33e0a256e509170ca7921865c987bbd7dc75c9231e8ab01efa3b0370f2"
   },
   "game/common/ideologies/00_ig_ideologies_flavored.txt": {
-   "size": 49747,
-   "sha256": "8de74f6145b0f37c8004a9c421882225812cdd038dca0e841c22d02ca1fd139f"
+   "size": 49690,
+   "sha256": "ecf21c4598b94ce1e7274db506b5704eabc790437fe32ddc9b330b4153a1691e"
   },
   "game/common/ideologies/00_rlit_ideologies.txt": {
    "size": 4332,
@@ -2949,12 +2949,12 @@
    "sha256": "7b63419f9092581a5a997bd97efc15dad8436b11424f5747e26b667d3bb46cd1"
   },
   "game/common/ideologies/03_ig_ideologies_movement.txt": {
-   "size": 64632,
-   "sha256": "03a6fd4545c8448296616d8505477c9832a9dae827c1ad9dac8fba7aed92b9d7"
+   "size": 64894,
+   "sha256": "ae96005c18d5621f7b28fe396e47b1d6e18f5c6c82e6e89eba98a29161cbfffd"
   },
   "game/common/institutions/00_institutions.txt": {
-   "size": 1635,
-   "sha256": "9d3b8474e2e99a34cd23cc38343253b850d0b2991a0f9418c85577c68c8ece2b"
+   "size": 1688,
+   "sha256": "35ef73b3a10f3cc8eb18af62856cc4b261182e42bd724a6ac5b82dddd01795b1"
   },
   "game/common/interest_group_traits/00_armed_forces_traits.txt": {
    "size": 2605,
@@ -3149,8 +3149,8 @@
    "sha256": "32d263e095a32f9e15adc6ad875dd5c2a52d3d84f947ecf16e0fe8c91a9fe21c"
   },
   "game/common/journal_entries/00_liberalism.txt": {
-   "size": 4877,
-   "sha256": "b9ceb97ec578404c878563c6cc2b60c4c51d77a911a569c63cfe4f573a555fdf"
+   "size": 4903,
+   "sha256": "b5d471e75a13cacf2b13c801464c3b708f2789c1676390242060deb5f1150ede"
   },
   "game/common/journal_entries/00_major_railroads.txt": {
    "size": 4966,
@@ -3193,8 +3193,8 @@
    "sha256": "50f8dbb5f33244c572f6e103b276cdeaf886bdc0c06f734ab66751ab8cdea6e7"
   },
   "game/common/journal_entries/00_peoples_springtime_je.txt": {
-   "size": 20796,
-   "sha256": "384c7bdcf8a229335143101d0cb6dd4e0eccd28cbbad03694b0cf1eaa43c4c84"
+   "size": 21088,
+   "sha256": "66f4f24fd78a3c49fe344473a7c4833354d19ba3c99ddf612103cd02168ff987"
   },
   "game/common/journal_entries/00_plague.txt": {
    "size": 2536,
@@ -3757,16 +3757,16 @@
    "sha256": "aadc8735d00a66365823982c50c4234f83e7e3b25f64fe2e30a19b55a90aa8e7"
   },
   "game/common/law_groups/00_laws.txt": {
-   "size": 4608,
-   "sha256": "196baf4fc9b41ccab127dccd46d8822961252df201ab1a297b35024150eb5794"
+   "size": 4558,
+   "sha256": "ec26fd1909a48b63bb1ebe49f8a7510cbd07c47a737949a4485e615391c1aea0"
   },
   "game/common/laws/00_army_model.txt": {
-   "size": 10828,
-   "sha256": "1182f962f069271061f677da5bb44395f3341b80f4e4161634efbe80814a972c"
+   "size": 11018,
+   "sha256": "59055d522e22a59697b54a5df5c48c8d8a9f22f5f25b47511409fc63c633b517"
   },
   "game/common/laws/00_bureaucracy.txt": {
-   "size": 5709,
-   "sha256": "55874e4995608a4f82deab1a8f0e5b17c97de215d8f6a5207d73f00a7976b981"
+   "size": 5957,
+   "sha256": "027e6a8da88c5fe658b518f9521056f202aba499631e6f00f5eff48ff62e6971"
   },
   "game/common/laws/00_caste_hegemony.txt": {
    "size": 9447,
@@ -3785,8 +3785,8 @@
    "sha256": "0a6f4c9f77a876ed149037b38dcfba7b629579194a16df57d8c91f7bc11f55a2"
   },
   "game/common/laws/00_governance_principles.txt": {
-   "size": 29511,
-   "sha256": "1659bde35d38b03b68e8845cc010ca2f0e3807088990fb524d4e0e6866b3ff3a"
+   "size": 30715,
+   "sha256": "946f42c4f68d0cd1643b60e4f54f924341a2bd32273c3925aaa3a217d1c00bae"
   },
   "game/common/laws/00_internal_security.txt": {
    "size": 7647,
@@ -3805,16 +3805,16 @@
    "sha256": "17bc01e0fc6412536a9adc54c23eb66eab53fe19277d206be20cccca2ca7ec76"
   },
   "game/common/laws/01_education_system.txt": {
-   "size": 7494,
-   "sha256": "dd7ea8a9ecf8a52959a08d9d3a6b4441cc84c353ca3438586d28040274765bc7"
+   "size": 7484,
+   "sha256": "f69aa73259ac2faccdf6b63feeec8d3700f8c4a0ea950a9d10737b97504ade9b"
   },
   "game/common/laws/01_health_system.txt": {
    "size": 2665,
    "sha256": "4d015438098f9eea1350bdeb4ffe308e86857c9245e24226ab2e643566e317ed"
   },
   "game/common/laws/01_land_reform.txt": {
-   "size": 15625,
-   "sha256": "83c5324614a7fbad69a4815c42f69ecf816d964ab4cf95719084f0d0c98cb871"
+   "size": 15622,
+   "sha256": "c04dfd3b573dc3be80d1f640c76af289e56aa46624c494f3dd5410de4a16b46c"
   },
   "game/common/laws/01_policing.txt": {
    "size": 6116,
@@ -3833,8 +3833,8 @@
    "sha256": "5c3659a8cfd083511b47ec0637c0ceb570a823029d9fc082f16ad854598d8818"
   },
   "game/common/laws/02_free_speech.txt": {
-   "size": 3425,
-   "sha256": "791ec3c820fcd47ba7a42416fa20b6ba844063a065dd24e3e9f4df809d2ef958"
+   "size": 3535,
+   "sha256": "0eb397b46f027b44c87df95f53010ab4ec3e8dc3426bc37493099d80986e3dc6"
   },
   "game/common/laws/02_labor_rights.txt": {
    "size": 1310,
@@ -3909,8 +3909,8 @@
    "sha256": "43ac95d13c33a6db5fd602b630a9a07c40c313ac9a69a7c6619c0496fb118ea5"
   },
   "game/common/modifier_type_definitions/00_modifier_types.txt": {
-   "size": 48733,
-   "sha256": "764aeaa461b09ba87bc57cb764300fb34f2a7945439fc2fe8317badedec7f40d"
+   "size": 48895,
+   "sha256": "29e0d28518abd4488a397a0e8a738a5d2bbf9d1d3ab76177cb9d7e4a55119281"
   },
   "game/common/modifier_type_definitions/00_rlit_modifier_types.txt": {
    "size": 345,
@@ -3921,12 +3921,12 @@
    "sha256": "3bbbbfb2d4ab77cbc04f817f470509babe6345a734df264b2e82d01f7be325e6"
   },
   "game/common/modifier_type_definitions/02_modifier_types_rules.txt": {
-   "size": 5548,
-   "sha256": "48d42225f74ffeaa27b831300d4e5c3786472f55bd1a5b1bec1d2cbdd72a36da"
+   "size": 5668,
+   "sha256": "b7afd661fce7652ffc411d69d26b0ed3bdce148b8a2eacd58e78b01eda57c82a"
   },
   "game/common/modifier_type_definitions/03_modifier_types_script_only.txt": {
-   "size": 11329,
-   "sha256": "f41709dc315ee0b53a5834a8b1a4b463d5b3dca74915a9bebd23dbab89398252"
+   "size": 11617,
+   "sha256": "5ce3e21545c66aef448321ca6622497d30c6e166a22f18779e46be0b0b273843"
   },
   "game/common/modifier_type_definitions/04_label_modifier_types.txt": {
    "size": 2923,
@@ -3977,8 +3977,8 @@
    "sha256": "c34724f7935d88705255c115b3d9cdc353cf8eee4b2806d2b10eaa37069467b9"
   },
   "game/common/modifier_type_definitions/99_todo_sort_into_other_files.txt": {
-   "size": 47959,
-   "sha256": "05103c97f7b34df961ca4dd8adb3c2eeccae26e961157fad55b019768cd7d46a"
+   "size": 49233,
+   "sha256": "f564f94e1c9537bc93878b7e1fb9e510454bd4e80071db65097cc4018424c87f"
   },
   "game/common/parties/agrarian_party.txt": {
    "size": 13109,
@@ -4281,8 +4281,8 @@
    "sha256": "8deac494cce48c8b1d00f67f76134d3abd34328ee99d8a285428051acb28bc48"
   },
   "game/common/script_values/00_infamy_values.txt": {
-   "size": 6513,
-   "sha256": "884d19143ea512f5ed2faac1c3a863069c5935a3021c0f8bfed88f30ec056f31"
+   "size": 7464,
+   "sha256": "baee3d69e44cb5961a3c669cd178fb4d33311b42ac38df88c640c8ed32412943"
   },
   "game/common/script_values/01_power_bloc_values.txt": {
    "size": 32656,
@@ -4717,8 +4717,8 @@
    "sha256": "8b0842f1fb6f8b5cbac304bebb620033c07da05cff049265160ab2920ddc791f"
   },
   "game/common/scripted_effects/00_scripted_effects.txt": {
-   "size": 33200,
-   "sha256": "2c4cde3c1e06dc99bf486ccdd7ff418ed7721e26d022f3dd92a06be8f6ff585f"
+   "size": 33606,
+   "sha256": "bb26e58db8a12b9455c9d04c416f8f73d5058395276dd851b3d565ebcd705891"
   },
   "game/common/scripted_effects/00_sepoy_mutiny_scripted_effects.txt": {
    "size": 59093,
@@ -4925,12 +4925,12 @@
    "sha256": "a633f696ab2f9355dbbe202fb994d72c66cf2868cbc55407af36b4a7c5b7fece"
   },
   "game/common/scripted_triggers/00_ai_triggers.txt": {
-   "size": 31360,
-   "sha256": "4fa555d5b591aa4c5d05788221b600fd8458bd3dc8e9e52ae0b806180d8d63cd"
+   "size": 31745,
+   "sha256": "648b40dc0075a31d03c33ab8f3f2b6832891a25b00c14b765953b53995f54195"
   },
   "game/common/scripted_triggers/00_building_triggers.txt": {
-   "size": 1096,
-   "sha256": "b84c2665d59482cab85db29be51fcc2425d478ec17ddc2ead7c926b5a0b178d2"
+   "size": 1350,
+   "sha256": "45ae2bbcc8ff21673630444e24ccaef59d49d7caec932bcd77d051176f465e0b"
   },
   "game/common/scripted_triggers/00_civil_war_triggers.txt": {
    "size": 63,
@@ -5065,12 +5065,12 @@
    "sha256": "def9515eff3646a43596eda05e66bf89ce7a883c707cfd67155e31b043307bf0"
   },
   "game/common/ship_modifications/00_ship_modifications.txt": {
-   "size": 140659,
-   "sha256": "a989e0e71b3cbcb41279d644114a791766bf78847a4eeb0bd3d549c3f2f797d2"
+   "size": 143959,
+   "sha256": "e1430b94ac8d658a0c9f027e999abf788217e8aef5824c4d2df932867d7546cb"
   },
   "game/common/ship_modifications/01_utility_modifications.txt": {
-   "size": 4836,
-   "sha256": "72b740a23640e329054ea37b90d7b34fbc521aa7a88856c0247654a5e94a636e"
+   "size": 5093,
+   "sha256": "6fdd601475b033231ae993a629633050e32f4fc71d5551ffd2c7d4fc3536f6dc"
   },
   "game/common/ship_name_definitions/00_ship_name_definitions_brazil.txt": {
    "size": 1598,
@@ -5129,12 +5129,12 @@
    "sha256": "12b801ba870f53c77bbc30ae137d4dd8ee85994a07f2934479e556b0ac205049"
   },
   "game/common/ship_types/00_ship_types.txt": {
-   "size": 63890,
-   "sha256": "256d2af8defddffd294c160f5034e5a3c5c56776109c63cb41f4d3518dd64ad1"
+   "size": 63938,
+   "sha256": "24866f72923eb02f76c7183a7472219cf26a59846b133dea249bba890a232340"
   },
   "game/common/static_modifiers/00_code_static_modifiers.txt": {
-   "size": 34118,
-   "sha256": "fa81ece044338a705dc1764c6bc08c812b7496f6d5c3728436cc0fd68d0c423a"
+   "size": 33991,
+   "sha256": "0ead01606483ee65ad666180b002d05654ea75ed826fc1dc2f030b72ba92b7b2"
   },
   "game/common/static_modifiers/00_companies.txt": {
    "size": 208,
@@ -5353,8 +5353,8 @@
    "sha256": "7e957938fe266cde69e57548332342ada86dc9481c20109ca5f5b3bfc58b1d04"
   },
   "game/common/static_modifiers/brazil_1_modifiers.txt": {
-   "size": 4353,
-   "sha256": "2ec8bade509ceb5435be94fbb3f82096a19f5274bda453d9d02f3b90eda3052e"
+   "size": 4498,
+   "sha256": "4f468e00024812328b05ec1e604ab0c5cb62a12fa161e5821b1968c2ffeba86c"
   },
   "game/common/static_modifiers/brazil_2_modifiers.txt": {
    "size": 13537,
@@ -5381,8 +5381,8 @@
    "sha256": "857b4014fd51f693973fa5a38dd7f831842211b48aafd0d9c8909fa887d702f3"
   },
   "game/common/static_modifiers/content_304_modifiers.txt": {
-   "size": 24863,
-   "sha256": "28687b0656efae18115835a66c95cf120b43c513f4a27b2cd6bb492c3c549672"
+   "size": 25012,
+   "sha256": "068e586e634b9e6b4d4ca090c3a5468e1134d702aec351e5fbe675745160d443"
   },
   "game/common/static_modifiers/content_3_modifiers.txt": {
    "size": 19949,
@@ -5473,32 +5473,32 @@
    "sha256": "a7b8e958f97290bf508ea1513884af5765d07ff75bddccb78957764e6453703c"
   },
   "game/common/technology/technologies/10_production.txt": {
-   "size": 22821,
-   "sha256": "bf06da72b53ade802dfb9195b57c60e22bba87f87fdc9d55f899d7aeddf67bdd"
+   "size": 22897,
+   "sha256": "8c65428983c1a7ec00d3b7edfaaa469ca6e72048394cad096be91dfc5f5bcfe9"
   },
   "game/common/technology/technologies/20_military.txt": {
    "size": 21573,
    "sha256": "2cfa62bd29ffb9b23bed2bbc35f9bf6c403cfd3fe2493525920dddd8f45eeac8"
   },
   "game/common/technology/technologies/30_society.txt": {
-   "size": 35760,
-   "sha256": "204340e2ff81f31d5bceddb36824566d57fa2be941dc2ba90407d56be75176dc"
+   "size": 35817,
+   "sha256": "4227f1e75be76eb39e1e014854a6dca91d3d51a50ad3f5665de2b834576fd720"
   },
   "game/common/terrain/01_terrain.txt": {
    "size": 24309,
    "sha256": "47d2edcb116db697399d5faed5e6f4ae10b79443e099eede54db16a07e59717d"
   },
   "game/common/treaty_articles/00_alliance.txt": {
-   "size": 13389,
-   "sha256": "88be63a8fbe81d8473936e7091539d45f2a9b102c8758270d26f5d9ae277e571"
+   "size": 13436,
+   "sha256": "6c1bc9d638acbc518300ccfbba17e18a2e04f5db1a61384210caa872a11901e3"
   },
   "game/common/treaty_articles/01_defensive_pact.txt": {
-   "size": 10942,
-   "sha256": "949b3d29d35c254f8f24c740f4a4b1b88bb28bf749afbd071dc94665442d7a86"
+   "size": 10989,
+   "sha256": "707d6f878a1d90762c3a966af85847d2c63c5340b1351b593e01e111b5ea91d0"
   },
   "game/common/treaty_articles/02_guarantee_independence.txt": {
-   "size": 7764,
-   "sha256": "44ab6fbebbaa04df60bd52cf4e0202b5ec6f752d5185cbf491258ccf578c237e"
+   "size": 7811,
+   "sha256": "fbc4b3d5d39a2dabe8532e633934e3286d38addf8b0c7f8f195b14d9130f8218"
   },
   "game/common/treaty_articles/03_support_independence.txt": {
    "size": 11371,
@@ -5623,6 +5623,14 @@
   "game/common/treaty_articles/36_abandon_piracy.txt": {
    "size": 5320,
    "sha256": "f112f83a5f62ff400e47561ed38f96087db6bca77dba7f4268833a09aeb1a299"
+  },
+  "game/common/treaty_articles/37_establish_protectorate.txt": {
+   "size": 5499,
+   "sha256": "aaa58c1f51e810c9b8473c30bf82abb9f9d0b6c22574772946a16582eeca2f91"
+  },
+  "game/common/treaty_articles/38_establish_tributary.txt": {
+   "size": 5872,
+   "sha256": "36da98f2c1456646b3aa4511cc9a491dc48440a6cac4bb9982c2c42ef28328ac"
   },
   "game/common/war_goal_types/00_annex_country.txt": {
    "size": 2694,
@@ -5797,8 +5805,8 @@
    "sha256": "b9d0a5e11e5bf9cf553695dff4631612d885d634f923ddf3941d60d182e7112f"
   },
   "game/localization/english/agitators_1_l_english.yml": {
-   "size": 70510,
-   "sha256": "0b9d019d33aebcadee42d60f2b1b8b18f26da939d098d5a971f4428f408385fb"
+   "size": 70505,
+   "sha256": "6d777ad12d987f001e51579fa6ec5912ea42c51ce45fce45330dae359f5a3414"
   },
   "game/localization/english/agitators_2_l_english.yml": {
    "size": 108391,
@@ -5853,8 +5861,8 @@
    "sha256": "63f5c2ca87ec731a07aa6218fd4507a3ee47bb8796dafa03339b50cef2fc4a75"
   },
   "game/localization/english/brazil_1_l_english.yml": {
-   "size": 51703,
-   "sha256": "0957525605f0e3a552c2d283676976c2f7ba40ca296fd81ba8893c99f8d2ad9c"
+   "size": 51753,
+   "sha256": "a19832b9aead58d4d7a8afd3602ade22dcb2d0822e905f692405ee4d45a006f3"
   },
   "game/localization/english/brazil_2_l_english.yml": {
    "size": 60144,
@@ -5913,8 +5921,8 @@
    "sha256": "e3bafe4712307b497229c17ff205fd8c91469ab000ba6dfd46f5f31be74c9a35"
   },
   "game/localization/english/companies_l_english.yml": {
-   "size": 41159,
-   "sha256": "514434d8fc83a9e82c4c03802fdc7633571b04940353a78a83be62bae0af50af"
+   "size": 42307,
+   "sha256": "76b3452fb46db3a3036b6a216fd76c6e23a8716747a3371b1620e0aab4516ebf"
   },
   "game/localization/english/concepts_l_english.yml": {
    "size": 422944,
@@ -5929,8 +5937,8 @@
    "sha256": "ce735b4a74937f8f09e87f44fb743aec349c0fef48f8ca591b58400765fb2992"
   },
   "game/localization/english/content_105_l_english.yml": {
-   "size": 157774,
-   "sha256": "dca9bebd857b0052e74c65465767ef580fbec5cdab42dfe9544523c15a2eef0f"
+   "size": 157669,
+   "sha256": "c6839d5a2679ebed961cb2a5e8bc3c6ea5409495aa26f7ea5322524202059080"
   },
   "game/localization/english/content_1_l_english.yml": {
    "size": 218850,
@@ -5945,8 +5953,8 @@
    "sha256": "c54d2b9e9d605005fa1be9f49008d32cbdee8d87da1933ba2564e25afe7e9e0c"
   },
   "game/localization/english/content_304_l_english.yml": {
-   "size": 75870,
-   "sha256": "7bb8b89602d97c36042c6e6d5ffc122c0153dabb34527c3b7343737ea12795c5"
+   "size": 75927,
+   "sha256": "2039008a73670881ca47daad5a8d4a39d2b93bb05d8f5aa867b9ea6e8bafd13b"
   },
   "game/localization/english/content_3_l_english.yml": {
    "size": 68007,
@@ -5981,8 +5989,8 @@
    "sha256": "84f60eb951b88882b3cce96d0226b957393a288ea22dbbc85a131440d74de204"
   },
   "game/localization/english/customized_tooltips_l_english.yml": {
-   "size": 117584,
-   "sha256": "08513a9d5ac470ddf18f9d3fc156d9277020249e9d26b766d7cdfb0eebbb36f7"
+   "size": 117682,
+   "sha256": "0e1cede07021a879ba65bf362041554dfc6d64f873c913e9598e9b9dfb3a1684"
   },
   "game/localization/english/debug_l_english.yml": {
    "size": 3434,
@@ -5993,8 +6001,8 @@
    "sha256": "51e4d7e713fd4686837426343d7be58a50c0edb54d4c567dd4108de0697f57df"
   },
   "game/localization/english/diplomacy_l_english.yml": {
-   "size": 287453,
-   "sha256": "15ea6d8c64e005d2c0845c851e7f9d098cdd158df551bbf412e6e7e01a9bc218"
+   "size": 289534,
+   "sha256": "e9f64f22a3bb27360bdf7f9b8d050faec9d1e64137a4be5377b5d6591f2d6c0f"
   },
   "game/localization/english/diplomatic_plays_l_english.yml": {
    "size": 90586,
@@ -6013,8 +6021,8 @@
    "sha256": "f5995de84ab7c3a8593af8d6ada0d30024f78270c48440beec46144bae0dbdc3"
   },
   "game/localization/english/effects_l_english.yml": {
-   "size": 87956,
-   "sha256": "007ba3e2d0be82484f76f352ee2bab7dec08beeef1fe406abb3073456e8cee94"
+   "size": 88135,
+   "sha256": "cb8ab4ae2955bddc1b52cc57464d8651c17811de80cf1a3ed3b919d89974dd63"
   },
   "game/localization/english/encyclopedia_l_english.yml": {
    "size": 954,
@@ -6141,20 +6149,20 @@
    "sha256": "b32f0ef4a46af58e6f9275e4e4c98590388461eb5a616ebef51f28681a7bdf0d"
   },
   "game/localization/english/interest_tier_types_l_english.yml": {
-   "size": 14765,
-   "sha256": "b64753c722fc1b5342676e7d9f40b98b112d8daf9d862b64b183c7b52125b420"
+   "size": 15253,
+   "sha256": "46e1245086ac0f8d9f09f3afb6e348b8448cb5074670a884964194ba8f0f224a"
   },
   "game/localization/english/interface_labels_l_english.yml": {
    "size": 22206,
    "sha256": "31e696c57996f824092e7431511e7eb2002caad25e1e341c70035b38efb21664"
   },
   "game/localization/english/interfaces_l_english.yml": {
-   "size": 1417215,
-   "sha256": "7b98cee38447aae70432fe52a3f2cae7645d2ed55bd6ebe20167d55da32ea05e"
+   "size": 1430152,
+   "sha256": "59c46e371ad2599535b57ca8b315b83f399cce8b3934fb35283a9cebee467e7e"
   },
   "game/localization/english/inventions_l_english.yml": {
-   "size": 87036,
-   "sha256": "a201afab1f4c06c4d7d536c2e0d52c1f0a9a1cccf3a669b31910ccb69de70b90"
+   "size": 87202,
+   "sha256": "a3d653ba52f3f60340f9252cb8f416522e5af220070ddfa4fcccc1f6686ae2c3"
   },
   "game/localization/english/ip2_misc_01_l_english.yml": {
    "size": 99719,
@@ -6185,8 +6193,8 @@
    "sha256": "ba5acf2a826a12cab0b3bcabe39f92fd41edc99a4e9bd5f8cefcf2a937bdbe78"
   },
   "game/localization/english/ip3_misc_01_l_english.yml": {
-   "size": 176266,
-   "sha256": "32a2d61e1ab633be076e654ee6b3adcca5883423342819f3130337a3feefe830"
+   "size": 176332,
+   "sha256": "57c950b02c6678bacedab7a08099c2c0795b11196202e269ea509291155f3ea4"
   },
   "game/localization/english/ip3_montenegro_l_english.yml": {
    "size": 42566,
@@ -6253,8 +6261,8 @@
    "sha256": "e26fdf5c066ada2e6e4518e8fa35a21df4cc7cfd1ec098a1ce55c9e2a3dab585"
   },
   "game/localization/english/ip5_04_l_english.yml": {
-   "size": 106164,
-   "sha256": "5fcd359115c0ee1b30570cb27288bce9f52f9d3c824e08b5e42f93cda129e47a"
+   "size": 106444,
+   "sha256": "da19b85eb9419209c3f53ae7776b04c34360791ca7c3723d0471bb4438a1587a"
   },
   "game/localization/english/ip5_05_l_english.yml": {
    "size": 17476,
@@ -6265,8 +6273,8 @@
    "sha256": "bf34249fe7914d39c7b5eabd0474268dc72e23429ca91ad10f271124c0871cf3"
   },
   "game/localization/english/ip5_07_l_english.yml": {
-   "size": 50129,
-   "sha256": "e4ded2dda2477fdc11287382223624ebb5594c8b5cfe70bb8cf210972f08cb6a"
+   "size": 50127,
+   "sha256": "dfae539de52d9ac22df311a32e33ac42fcd116e8c057c1fe1408b515c0a3c9f8"
   },
   "game/localization/english/journal_entries_l_english.yml": {
    "size": 7828,
@@ -6277,8 +6285,8 @@
    "sha256": "17f61fe75dd0662b48890e034b20b9c60af561579d8a8b6fafc23a9b55771c4c"
   },
   "game/localization/english/laws_l_english.yml": {
-   "size": 75504,
-   "sha256": "8baba8fb86a3c8c556ae55635e485a401ba99b62ebd757be53709e6f73a18680"
+   "size": 75682,
+   "sha256": "d053d48200b440e17eca2cdd43c10a1076e6338bd5dd6231dc209b4018a4dbcd"
   },
   "game/localization/english/legitimacy_levels_l_english.yml": {
    "size": 5907,
@@ -6329,8 +6337,8 @@
    "sha256": "d377378c14ca7d79249f5602f95e8873366c9dd8b01b37c24d2902c43dd1642b"
   },
   "game/localization/english/modifiers_l_english.yml": {
-   "size": 523595,
-   "sha256": "e5bc0fd3d6d98473ff18ee4e0ff3028081d82726f6b6fee65a03a4e9780a9cf7"
+   "size": 526934,
+   "sha256": "6fbe0e50c70e714f7deeb1ad28d145476d4f461949ade98a535ac57ab029b473"
   },
   "game/localization/english/mp1_04_l_english.yml": {
    "size": 26335,
@@ -6358,15 +6366,15 @@
   },
   "game/localization/english/names_l_english.yml": {
    "size": 597229,
-   "sha256": "ff0d2397984dfbe025c117453dc5f94a3199d48d57d0d630071592c59f474e7e"
+   "sha256": "092fbdc645e44b46b150030a77c37cf4b85d36f6405ab6dcec51d5be65377e30"
   },
   "game/localization/english/national_focus_l_english.yml": {
    "size": 2626,
    "sha256": "48b1c5b4295c3d9c105661974d417e91e08b09034be7ca8604a0fe0c3c0d3630"
   },
   "game/localization/english/naval_battles_l_english.yml": {
-   "size": 52418,
-   "sha256": "84fba70f7c9559cfa593a0fbdd93e447159e64cda5a6dbfb828e5d0281eb0c4d"
+   "size": 52424,
+   "sha256": "141f45acd7f15d8acf715245dee19888e3135e9f11ae381afa7776a6524503cf"
   },
   "game/localization/english/negotiations_l_english.yml": {
    "size": 20651,
@@ -6485,8 +6493,8 @@
    "sha256": "76a37e8fa14e4b1983a2503de9f60bbd1993816d7b2acffe3e2696811acd02da"
   },
   "game/localization/english/triggers_l_english.yml": {
-   "size": 602946,
-   "sha256": "b8fc3c9706d64bd4bb048dc1333cbfc986cf69c16395906341ef3f7f3b579cac"
+   "size": 605038,
+   "sha256": "2e86a50e29f6a623dcdc049ddd90eab388bc9d4357d68c5484aaf2c5fbfbfc4c"
   },
   "game/localization/english/tutorial_l_english.yml": {
    "size": 218571,

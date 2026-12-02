@@ -1,0 +1,1489 @@
+"""Private Actors: what ties each definition to a company, and what a movement actor's roots reach.
+
+The chassis design's reach test (docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md § 7.7). A movement
+actor (a political movement holding a Private Actors record) runs the firms' shared definitions with the movement as
+THIS, and a read the engine supports for a company and not for a political movement returns 0 there with no log line
+(the scope probe of 2026-12-01, § 5). So what proves a movement's path is this, not a clean log:
+
+* **The classifier** (the inventory's, rewritten on ``paradox_file_parser`` and the committed engine summaries
+  ``docs/engine/{effects,triggers,event_targets}_summary.txt``, so it runs with no game). Every Private Actors
+  definition is classed by the first of: *direct* (in a company's own scope, or one unknown, it uses an engine
+  token the summaries support for a company and not for a political movement; or it names a company type, a building
+  type or a per-type generated name, or reads the company-type index), *walker* (it walks or picks among companies,
+  or a list of them), *transitive* (it calls a bound definition), *loc/GUI* (its text or a GUI read of it names a
+  firm), *neutral*.
+* **The reach** from the movement roots (``test_pa_actor_reach.py``'s ``MA_ROOTS``, one table each slice extends):
+  each definition is walked in the scope its caller gives it, with its arguments put in for its ``$X$`` names, and
+  enters only the movement's side of a kind gate (``te_pa_is_ma``). It reports, each with the chain from its root:
+  ``direct`` (a company-only token, a type literal, a per-type name or the type index read where the actor, or a
+  company reference that may hold it, is the scope), ``databound`` (a variable read on the actor that only
+  definitions a movement actor cannot run write, those whose own movement reach finds a direct read or a walk, and
+  nothing in the reach writes), ``walker`` (a walk over companies, or a list of them),
+  ``timed`` (a ``set_variable``/``change_variable`` with ``days``, ``months`` or ``years`` on the actor: such a mark
+  never expires on a movement, § 6).
+* **The walk table** (``test_pa_actor_reach.py``'s ``WALKS``): every walk over companies in the system, keyed by its
+  definition, its iterator and its place among that iterator's sites there, with the slice that gives it a movement
+  sibling or the reason it has none (§ 7.3). A site not in the table, or a table row no site has, is a finding.
+* **The firm side** (§ 7.7, 1): no definition calls a movement actor's own (``te_pa_ma_*``, ``te_pa_gen_ma_*``)
+  outside the movement side of a kind gate, a political movement's scope, or a movement on-action.
+
+    .venv/bin/python scripts/analysis/pa_actor_reach.py            # the reach test's findings, with chains
+    .venv/bin/python scripts/analysis/pa_actor_reach.py --classes  # every definition's class, as CSV on stdout
+    .venv/bin/python scripts/analysis/pa_actor_reach.py --classes --mod PATH   # another checkout's (read only)
+
+Writes nothing.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import csv
+import functools
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from paradox_file_parser import ParadoxFileParser  # noqa: E402
+
+ACTOR = "company"
+MOVEMENT = "political_movement"
+MA_PREFIXES = ("te_pa_ma_", "te_pa_gen_ma_")
+GATE = "te_pa_is_ma"
+
+CONTROL = {
+    "if", "else_if", "else", "limit", "AND", "OR", "NOT", "NOR", "NAND", "trigger_if", "trigger_else_if",
+    "trigger_else", "while", "hidden_effect", "random", "random_list", "switch", "calc_true_if", "add", "subtract",
+    "multiply", "divide", "min", "max", "value", "round", "floor", "ceiling", "modulo", "effect_tooltip",
+    "show_as_tooltip", "custom_tooltip", "custom_description", "custom_label", "first_valid", "triggered_desc",
+    "desc", "fixed_range", "integer_range", "trigger", "effect", "immediate", "option", "after", "is_shown",
+    "is_valid", "possible", "text", "potential", "weight", "ai_chance", "modifier", "abs", "save_temporary_value_as",
+    "random_valid", "always", "count", "percent", "order_by", "position", "is_shown_trigger",
+}
+# Keys that look like iterators and are not (the inventory walked these at an unknown scope; they keep theirs).
+NOT_ITERATORS = {"random_list", "random_log_scopes", "any_false", "random_valid"}
+LOC_FIELDS = {"text", "desc", "title", "tooltip", "custom_tooltip", "localization_key", "custom_label",
+              "custom_description", "flavor"}
+CREATES = {"create_container": "container", "create_character": "character",
+           "create_political_movement": "political_movement", "create_building": "building",
+           "create_country": "country", "create_diplomatic_play": "diplomatic_play"}
+VAR_KEYS = {
+    "set_variable", "change_variable", "remove_variable", "has_variable", "clamp_variable", "set_local_variable",
+    "has_local_variable", "add_to_variable_list", "remove_list_variable", "clear_variable_list", "has_variable_list",
+    "is_target_in_variable_list", "add_to_local_variable_list", "set_global_variable", "add_to_global_variable_list",
+    "remove_global_variable", "has_global_variable", "change_global_variable", "is_target_in_global_variable_list",
+    "remove_list_global_variable",
+}
+WRITES = ("set", "change", "add", "clamp")           # a write that gives the variable a value
+TIMED = ("days", "months", "years")
+COMPANY_ITERS = {"every_company", "any_company", "random_company", "ordered_company"}
+TYPE_INDEX_VAR = re.compile(r"^te_pa_(g_type|c(\$N\$|\d+)_type|st_[a-z]+_type|sc_fv_inv_type)$")
+FIRM_WORD = re.compile(r"\b(firm|firms|firm's|company|companies|company's|companies')\b", re.I)
+COMPANY_DATA = re.compile(r"\b(Company|GetCompany|GetCompanyType|CompanyType)\b")
+PER_TYPE_NAME = re.compile(r"^te_pa_[a-z_]+?_company_[a-z0-9_]+$")
+NUM = re.compile(r"^-?\d+(\.\d+)?$")
+ON_ACTION_SCOPES = {
+    "te_pa_monthly_on_action": "country", "te_pa_state_monthly_on_action": "state", "te_pa_yearly_on_action": "none",
+    "te_pa_election_end_on_action": "country", "te_pa_company_disbanded": "none",
+}
+# Called from outside the system, with the scope their caller gives.
+EXTERNAL_ENTRIES = {"te_pa_clear_before_removal": "company", "te_pa_repair_after_civil_war": "country",
+                    "te_pa_cn_nationalize": "state", "te_pa_on": "country"}
+
+# ---------------------------------------------------------------------------------------------------------------
+# The engine: the committed summaries
+# ---------------------------------------------------------------------------------------------------------------
+
+# The iterators whose name does not give their target (every_<x> walks x, with a leading scope_ and a region's
+# _in_<region> dropped): from 1.15.3's effects.log and triggers.log (their Supported Targets, which the summaries
+# leave out). Every other iterator's target matched its name there.
+ITER_TARGETS = {
+    "active_law": "law", "active_party": "party", "cobelligerent_in_diplo_play": "country",
+    "cobelligerent_in_war": "country", "combat_unit": "new_combat_unit",
+    "country_strategic_region": "strategic_region", "decentralized_country": "country",
+    "diplomatically_relevant_country": "country", "direct_subject": "country", "enemy_in_diplo_play": "country",
+    "enemy_in_war": "country", "in_hierarchy": "country", "influenced_interest_group": "interest_group",
+    "lobby_member": "interest_group", "member": "interest_group", "neighbouring_state": "state",
+    "overlord_or_above": "country", "owned_country": "country", "participant": "country",
+    "possible_amendment_type": "amendment_type", "potential_party": "party", "power_bloc_member": "country",
+    "preferred_law": "law", "primary_culture": "culture", "province": "state", "releasable_state": "state",
+    "rival_country": "country", "rivaling_country": "country", "scope_admiral": "character", "scope_ally": "country",
+    "scope_army": "military_formation", "scope_article": "treaty_article",
+    "scope_article_option": "treaty_article_options", "scope_fleet": "military_formation",
+    "scope_general": "character", "scope_held_interest_marker": "interest_marker", "scope_homeland_state": "state",
+    "scope_initiator_ally": "country", "scope_je_involved": "country", "scope_play_involved": "country",
+    "scope_politician": "character", "scope_regional_hqs": "building",
+    "scope_regional_objective": "ai_regional_objective", "scope_target_ally": "country",
+    "scope_violate_sovereignty_interested_parties": "country", "scope_violate_sovereignty_wars": "war",
+    "sea_node_adjacent_state": "state", "strategic_objective": "state", "subject_of_subject": "country",
+    "subject_or_below": "country", "supporting_character": "character", "valid_mass_migration_culture": "culture",
+    "war_participant": "country",
+}
+
+
+def _scopes(text: str) -> set[str]:
+    return {s.strip() for s in text.split(",") if s.strip()}
+
+
+@dataclass
+class Engine:
+    effects: dict      # name -> supported scopes
+    triggers: dict
+    links: dict        # name -> (input scopes, output scopes)
+    known: set         # every scope type the summaries name
+
+    def command(self, name: str):
+        if name in self.effects:
+            return self.effects[name]
+        return self.triggers.get(name)
+
+    def iterator_target(self, name: str) -> str:
+        m = re.match(r"^(every|any|random|ordered)_(.+)$", name)
+        rest = m.group(2)
+        if rest in ITER_TARGETS:
+            return ITER_TARGETS[rest]
+        r = rest[6:] if rest.startswith("scope_") else rest
+        if "_in_" in r and not r.startswith("in_"):
+            r = r.split("_in_")[0]
+        return r if r in self.known else "?"
+
+
+def load_engine(root: Path = ROOT) -> Engine:
+    def commands(path: Path) -> dict:
+        out: dict[str, set] = {}
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("|", 2)
+            if len(parts) >= 2:
+                out.setdefault(parts[1], set()).update(_scopes(parts[0]))
+        return out
+
+    effects = commands(root / "docs/engine/effects_summary.txt")
+    triggers = commands(root / "docs/engine/triggers_summary.txt")
+    links: dict[str, tuple] = {}
+    for line in (root / "docs/engine/event_targets_summary.txt").read_text(encoding="utf-8-sig").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split("|", 3)
+        if len(parts) >= 3:
+            ins, outs = links.get(parts[1], (set(), set()))
+            links[parts[1]] = (ins | _scopes(parts[0]), outs | _scopes(parts[2]))
+    known = set()
+    for table in (effects, triggers):
+        for sc in table.values():
+            known |= sc
+    for ins, outs in links.values():
+        known |= ins | outs
+    return Engine(effects, triggers, links, known - {"none", "value"})
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Definitions, parsed by paradox_file_parser
+# ---------------------------------------------------------------------------------------------------------------
+
+@dataclass(eq=False)
+class Node:
+    key: str | None          # None for a bare item
+    op: str | None
+    val: object              # str, or list[Node]
+
+    @property
+    def block(self):
+        return self.val if isinstance(self.val, list) else None
+
+
+def _nodes(raw) -> list:
+    """The parser's raw block (a dict of key: (op, value), a list of such one-key dicts, or a list of bare items) as
+    ordered nodes."""
+    out = []
+    if isinstance(raw, dict):
+        for k, v in raw.items():
+            op, val = v if isinstance(v, tuple) and len(v) == 2 else ("=", v)
+            out.append(Node(k, op, _nodes(val) if isinstance(val, (dict, list)) else val))
+    elif isinstance(raw, list):
+        for x in raw:
+            if isinstance(x, dict):
+                out += _nodes(x)
+            else:
+                out.append(Node(None, None, _nodes(x) if isinstance(x, (dict, list)) else x))
+    return out
+
+
+_KEY_LINE = re.compile(r'^([^\s#={}"]+)\s*(?:[<>!?=]=?|=)')
+
+
+def top_comments(text: str) -> list:
+    """(key, comment) for each top-level item in order: the comment lines right above it, none across a blank line."""
+    out, depth, pending = [], 0, []
+    for raw in text.splitlines():
+        line = ParadoxFileParser._strip_comment(raw)
+        stripped = raw.strip()
+        if depth == 0:
+            if not stripped:
+                pending = []
+            elif stripped.startswith("#"):
+                pending.append(stripped.lstrip("#").strip())
+            else:
+                m = _KEY_LINE.match(stripped)
+                if m:
+                    out.append((m.group(1), " ".join(pending)))
+                pending = []
+        line = re.sub(r'"[^"]*"', "", line)
+        depth += line.count("{") - line.count("}")
+    return out
+
+
+_PARSER = ParadoxFileParser()
+
+
+def parse_file(path: Path) -> list:
+    """The file's top-level nodes, each with its comment (``node.comment``)."""
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
+    nodes = _nodes(_PARSER.parse_object(_PARSER.tokenize("{" + text + "}"))[0])
+    comments = collections.defaultdict(collections.deque)
+    for key, comment in top_comments(text):
+        comments[key].append(comment)
+    for n in nodes:
+        n.comment = comments[n.key].popleft() if n.key in comments and comments[n.key] else ""
+    return nodes
+
+
+class Def:
+    __slots__ = ("name", "kind", "path", "node", "generated", "pa", "declared", "scopes", "scope_src", "calls",
+                 "cmds", "links", "iters", "type_literals", "type_index_reads", "var_writes", "var_reads",
+                 "loc_keys", "events", "ledger_verbs", "company_refs_stored", "saves", "list_walks", "iter_sites",
+                 "cls", "flags", "direct", "via", "loc_reasons", "rel")
+
+    def __init__(self, name, kind, path, node, generated, pa, root):
+        self.name, self.kind, self.path, self.node, self.generated, self.pa = name, kind, path, node, generated, pa
+        self.rel = str(path.relative_to(root))
+        self.declared: set = set()
+        self.scopes: set = set()
+        self.scope_src = ""
+        self.cls = ""
+        self.flags: set = set()
+        self.direct: set = set()
+        self.via = ""
+        self.loc_reasons: set = set()
+        self.reset()
+
+    def reset(self):
+        self.calls = collections.Counter()           # (callee, scope at the call) -> n
+        self.cmds = collections.Counter()            # (engine token, scope) -> n
+        self.links = collections.Counter()
+        self.iters = collections.Counter()           # (iterator, inner type) -> n
+        self.type_literals: set = set()
+        self.type_index_reads: set = set()
+        self.var_writes = collections.Counter()      # (variable, scope) -> n
+        self.var_reads = collections.Counter()
+        self.loc_keys: set = set()
+        self.events: set = set()
+        self.ledger_verbs: set = set()
+        self.company_refs_stored: set = set()
+        self.saves: set = set()
+        self.list_walks: set = set()
+        self.iter_sites: list = []                   # (iterator, list name or "")
+
+
+def scope_from_comment(text: str) -> set:
+    found = set()
+    pats = [
+        (r"\b(Company scope|company scope|firm's scope|Scope: a company|Scope: the firm|in the firm's scope)", "company"),
+        (r"\b(Country scope|country scope|Scope: a country|Scope: the country|Scope: its country)", "country"),
+        (r"\b(State scope|state scope|Scope: a state|Scope: the state)", "state"),
+        (r"\b(Container scope|container scope|Scope: a container|Scope: a row|Scope: a ledger entry)", "container"),
+        (r"\b(Interest group scope|Scope: an interest group)", "interest_group"),
+        (r"\b(Party scope|Scope: a party)", "party"),
+        (r"\b(Building scope|Scope: a building)", "building"),
+        (r"\b(Character scope|Scope: a character)", "character"),
+        (r"\b(Political movement scope|Scope: a political movement)", "political_movement"),
+        (r"\b(Any scope|Scope: any|No scope)", "none"),
+    ]
+    first = text[:400]
+    for rx, sc in pats:
+        if re.search(rx, first):
+            found.add(sc)
+    return found
+
+
+def _flat(node: Node) -> str:
+    out = []
+
+    def rec(n):
+        if n.key:
+            out.append(n.key)
+        if isinstance(n.val, list):
+            for c in n.val:
+                rec(c)
+        elif n.val is not None:
+            out.append(str(n.val))
+    rec(node)
+    return " ".join(out)
+
+
+def collect_defs(root: Path) -> dict:
+    defs: dict[str, Def] = {}
+    for folder, kind in (("scripted_effects", "effect"), ("scripted_triggers", "trigger"), ("script_values", "value")):
+        for p in sorted((root / "common" / folder).glob("*.txt")):
+            for node in parse_file(p):
+                if node.key is None or node.key.startswith(("INJECT:", "REPLACE:")):
+                    continue
+                name = node.key
+                is_pa = p.name.startswith("te_pa_")
+                if p.name.startswith("te_ai_probe"):
+                    is_pa = "te_pa_" in _flat(node) or "_pa_" in name
+                d = Def(name, kind, p, node, "_gen_" in p.name, is_pa, root)
+                if name in defs:
+                    if defs[name].kind == kind:
+                        continue   # the engine keeps the first; a duplicate adds nothing
+                    defs[name + "#" + kind] = d
+                else:
+                    defs[name] = d
+    for p in sorted((root / "common" / "customizable_localization").glob("te_pa_*.txt")):
+        for node in parse_file(p):
+            if node.key:
+                defs[node.key] = Def(node.key, "custom_loc", p, node, "_gen_" in p.name, True, root)
+    for p in sorted((root / "common" / "scripted_guis").glob("te_pa_*.txt")):
+        for node in parse_file(p):
+            if node.key:
+                defs["sgui:" + node.key] = Def(node.key, "sgui", p, node, False, True, root)
+    for p in sorted((root / "events").glob("te_pa_*.txt")):
+        for node in parse_file(p):
+            if node.key and node.key != "namespace":
+                defs["event:" + node.key] = Def(node.key, "event", p, node, False, True, root)
+    for p in sorted((root / "common" / "on_actions").glob("te_pa_*.txt")):
+        for node in parse_file(p):
+            if node.key:
+                defs["on_action:" + node.key] = Def(node.key, "on_action", p, node, False, True, root)
+    return defs
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The classifier's walk (the inventory's, scopes from comments and callers)
+# ---------------------------------------------------------------------------------------------------------------
+
+class World:
+    def __init__(self, defs: dict, engine: Engine, loc: dict | None):
+        self.defs, self.engine, self.loc = defs, engine, loc or {}
+        self.by_name: dict[str, list] = collections.defaultdict(list)
+        for d in defs.values():
+            if d.kind in ("effect", "trigger", "value"):
+                self.by_name[d.name].append(d)
+        self.saved: dict[str, set] = collections.defaultdict(set)
+        self.var_types: dict[str, set] = collections.defaultdict(set)
+        self.list_types: dict[str, set] = collections.defaultdict(set)
+        self._pattern_cache: dict[str, list] = {}
+        self._creating = None
+        self.call_args: dict[str, list] = collections.defaultdict(list)
+        self.arg_callers: dict[str, set] = collections.defaultdict(set)
+        self._seen_args: set = set()
+
+    # names ---------------------------------------------------------------
+    def _arg_values(self, defname: str, param: str, depth: int = 0) -> set:
+        vals = set()
+        for args in self.call_args.get(defname, []):
+            v = args.get(param)
+            if v is None:
+                continue
+            m = re.fullmatch(r"\$([A-Za-z_]+)\$", v)
+            if m and depth < 3:
+                for caller in self.arg_callers.get(defname, set()):
+                    vals |= self._arg_values(caller, m.group(1), depth + 1)
+            elif "$" not in v:
+                vals.add(v)
+        return vals
+
+    def callees(self, word: str, d=None) -> list:
+        if word in self.by_name:
+            return [word]
+        if "$" in word:
+            if d is not None:
+                options = [word]
+                for prm in re.findall(r"\$([A-Za-z_]+)\$", word):
+                    vals = self._arg_values(d.name, prm)
+                    if not vals:
+                        options = []
+                        break
+                    options = [o.replace("$" + prm + "$", v) for o in options for v in vals]
+                hits = [o for o in options if o in self.by_name]
+                if hits:
+                    return hits
+            return self.pattern(word)
+        return []
+
+    def pattern(self, word: str) -> list:
+        if word not in self._pattern_cache:
+            rx = re.compile("^" + re.sub(r"\\\$[A-Za-z_]+\\\$", "[A-Za-z0-9_]+", re.escape(word)) + "$")
+            prefix = word.split("$", 1)[0]
+            ok = word.count("$") >= 2 and len(prefix) >= 6
+            self._pattern_cache[word] = [n for n in self.by_name if n.startswith(prefix) and rx.match(n)] if ok else []
+        return self._pattern_cache[word]
+
+    @staticmethod
+    def single(outs) -> str:
+        outs = {o for o in outs if o}
+        return next(iter(outs)) if len(outs) == 1 else "?"
+
+    def saved_type(self, name: str) -> str:
+        s = self.saved.get(name, set()) - {"?"}
+        if not s:
+            return "?"
+        return next(iter(s)) if len(s) == 1 else "|".join(sorted(s))
+
+    def var_type(self, name: str) -> str:
+        s = self.var_types.get(name, set()) - {"?", "value", "none"}
+        if not s:
+            return "?"
+        return next(iter(s)) if len(s) == 1 else "|".join(sorted(s))
+
+    def list_type(self, name: str) -> str:
+        s = self.list_types.get(name, set()) - {"?", "value", "none"}
+        if not s:
+            return "?"
+        return next(iter(s)) if len(s) == 1 else "|".join(sorted(s))
+
+    def link_out(self, name: str) -> str:
+        return self.single(self.engine.links[name][1])
+
+    # chain resolution ------------------------------------------------------
+    def resolve(self, chain: str, scope: str, stack: list, d: Def, as_value: bool) -> str:
+        cur = scope
+        segs = chain.split(".")
+        for i, seg in enumerate(segs):
+            low = seg.lower()
+            if seg.startswith("scope:"):
+                cur = self.saved_type(seg[6:])
+            elif seg.startswith(("var:", "local_var:", "global_var:")):
+                vname = seg.split(":", 1)[1]
+                if not seg.startswith("global_var:"):
+                    d.var_reads[(vname, cur)] += 1
+                if TYPE_INDEX_VAR.match(vname):
+                    d.type_index_reads.add(vname)
+                cur = self.var_type(vname)
+            elif low == "root":
+                cur = "?root"
+            elif low == "this":
+                pass
+            elif low == "prev":
+                cur = stack[-2] if len(stack) >= 2 else "?"
+            elif ":" in seg:
+                pre = seg.split(":", 1)[0]
+                if pre in ("company_type", "bt", "building_type", "b"):
+                    d.type_literals.add(seg)
+                cur = self.link_out(pre) if pre in self.engine.links else "?"
+                if pre == "c":
+                    cur = "country"
+            elif seg in self.engine.links:
+                if seg == "type":
+                    cur = {"company": "company_type", "political_movement": "political_movement_type"}.get(cur, "?")
+                    d.links[(seg, scope if i == 0 else cur)] += 1
+                    continue
+                d.links[(seg, cur)] += 1
+                cur = self.link_out(seg)
+            elif self.callees(seg, d):
+                for c in self.callees(seg, d):
+                    d.calls[(c, cur)] += 1
+                cur = "value"
+            elif seg in self.engine.triggers:
+                d.cmds[(seg, cur)] += 1
+                cur = "value"
+            else:
+                if seg.startswith("building_") and (as_value or i == len(segs) - 1):
+                    d.type_literals.add(seg)
+                cur = "?"
+        return cur
+
+    def expr(self, word, scope: str, stack, d: Def):
+        if not isinstance(word, str) or not word or word.startswith('"') or NUM.match(word) or word in ("yes", "no"):
+            return None
+        if word.startswith("$") and word.endswith("$") and word.count("$") == 2:
+            return None
+        if word.startswith("te_pa.") or re.match(r"^[a-z_]+\.\d+$", word):
+            d.events.add(word)
+            return None
+        if "." in word or ":" in word or word in self.engine.links or word.lower() in ("this", "root", "prev"):
+            return self.resolve(word, scope, stack, d, as_value=True)
+        cs = self.callees(word, d)
+        if cs:
+            for c in cs:
+                d.calls[(c, scope)] += 1
+            return "value"
+        if word in self.engine.triggers:
+            d.cmds[(word, scope)] += 1
+            return "value"
+        if word.startswith("building_"):
+            d.type_literals.add(word)
+        if PER_TYPE_NAME.match(word):
+            d.type_literals.add("per-type name")
+            return None
+        if word in self.loc:
+            d.loc_keys.add(word)
+        return None
+
+    def walk(self, nodes, scope: str, stack: list, d: Def):
+        for n in nodes:
+            k, v = n.key, n.val
+            if k is None:
+                if isinstance(v, list):
+                    self.walk(v, scope, stack, d)
+                else:
+                    self.expr(v, scope, stack, d)
+                continue
+            if k.startswith('"'):
+                continue
+            if k in LOC_FIELDS and isinstance(v, str):
+                key = v.strip('"')
+                if key in self.loc:
+                    d.loc_keys.add(key)
+            if k in ("save_scope_as", "save_temporary_scope_as") and isinstance(v, str):
+                sc = self._creating or scope
+                d.saves.add((v, sc))
+                self.saved[v].update(sc.split("|"))
+                continue
+            if k in CREATES and isinstance(v, list):
+                d.cmds[(k, scope)] += 1
+                prev_c, self._creating = self._creating, CREATES[k]
+                self.walk(v, scope, stack, d)
+                self._creating = prev_c
+                continue
+            if k in ("save_scope_value_as", "save_temporary_scope_value_as"):
+                if isinstance(v, list):
+                    for c in v:
+                        if c.key == "name" and isinstance(c.val, str):
+                            self.saved[c.val].add("value")
+                        elif c.key == "value" and isinstance(c.val, str):
+                            self.expr(c.val, scope, stack, d)
+                continue
+            if k in ("trigger_event", "id") and isinstance(v, str):
+                d.events.add(v)
+                continue
+            if k in VAR_KEYS:
+                self._var(k, v, scope, stack, d)
+                continue
+            m = re.match(r"^(every|any|random|ordered)_(.+)$", k)
+            if m and k not in NOT_ITERATORS and self.engine.command(k) is not None:
+                d.cmds[(k, scope)] += 1
+                inner, lname = self.engine.iterator_target(k), ""
+                if m.group(2) in ("in_list", "in_global_list", "in_local_list"):
+                    lname = next((c.val for c in (v if isinstance(v, list) else [])
+                                  if c.key in ("variable", "list") and isinstance(c.val, str)), None)
+                    inner = self.list_type(lname) if lname else "?"
+                    if lname and ACTOR in inner.split("|"):
+                        d.list_walks.add(lname)
+                d.iters[(k, inner)] += 1
+                if k in COMPANY_ITERS or (m.group(2).startswith("in_") and ACTOR in inner.split("|")):
+                    d.iter_sites.append((k, lname or ""))
+                if isinstance(v, list):
+                    self.walk(v, inner, stack + [inner], d)
+                continue
+            if k in CONTROL or NUM.match(k) or k.startswith("$"):
+                if isinstance(v, list):
+                    self.walk(v, scope, stack, d)
+                else:
+                    self.expr(v, scope, stack, d)
+                continue
+            cs = self.callees(k, d)
+            if cs:
+                for c in cs:
+                    d.calls[(c, scope)] += 1
+                    if c in ("te_pa_ledger_add", "te_pa_ledger_add_replacing") and isinstance(v, list):
+                        for a in v:
+                            if a.key == "VERB" and isinstance(a.val, str):
+                                d.ledger_verbs.add(a.val)
+                if isinstance(v, list):
+                    args = {a.key: a.val for a in v if a.key and isinstance(a.val, str)}
+                    for c in cs:
+                        sig = (c, d.name, tuple(sorted(args.items())))
+                        if sig not in self._seen_args:
+                            self._seen_args.add(sig)
+                            self.call_args[c].append(args)
+                            self.arg_callers[c].add(d.name)
+                    for a in v:   # a definition passed by name runs wherever the callee applies it
+                        if isinstance(a.val, str):
+                            self.expr(a.val, "?arg", stack, d)
+                elif isinstance(v, str) and n.op != "=":
+                    self.expr(v, scope, stack, d)
+                continue
+            if (("." in k or ":" in k or k in self.engine.links or k.lower() in ("root", "this", "prev"))
+                    and self.engine.command(k) is None):
+                out = self.resolve(k, scope, stack, d, as_value=not isinstance(v, list))
+                if isinstance(v, list):
+                    self.walk(v, out, stack + [out], d)
+                else:
+                    self.expr(v, scope, stack, d)
+                continue
+            if self.engine.command(k) is not None:
+                d.cmds[(k, scope)] += 1
+                if k == "is_company_type" and isinstance(v, str):
+                    d.type_literals.add(v)
+                if isinstance(v, list):
+                    self.walk(v, scope, stack, d)
+                else:
+                    self.expr(v, scope, stack, d)
+                continue
+            if isinstance(v, list):
+                self.walk(v, scope, stack, d)
+            else:
+                self.expr(v, scope, stack, d)
+
+    def _var(self, k, v, scope, stack, d):
+        d.cmds[(k, scope)] += 1
+        glob = "global" in k
+        target = d.var_writes if k.startswith(WRITES + ("remove", "clear")) else d.var_reads
+        if isinstance(v, str):
+            if not glob:
+                target[(v, scope)] += 1
+            if TYPE_INDEX_VAR.match(v):
+                d.type_index_reads.add(v)
+            return
+        name = next((c.val for c in v if c.key == "name" and isinstance(c.val, str)), None)
+        for c in v:
+            if c.key in ("value", "target") and isinstance(c.val, str):
+                t = self.expr(c.val, scope, stack, d)
+                if name and t and t not in ("value", "?", "none") and not t.startswith("?"):
+                    (self.list_types if "list" in k else self.var_types)[name].update(t.split("|"))
+                    if ACTOR in t.split("|"):
+                        d.company_refs_stored.add(("list:" if "list" in k else "var:") + name)
+            elif c.key in ("add", "subtract", "multiply", "divide", "min", "max", "days", "months", "years"):
+                if isinstance(c.val, str):
+                    self.expr(c.val, scope, stack, d)
+                else:
+                    self.walk(c.val, scope, stack, d)
+            elif isinstance(c.val, list):
+                self.walk(c.val, scope, stack, d)
+        if name and not glob:
+            target[(name, scope)] += 1
+            if TYPE_INDEX_VAR.match(name):
+                d.type_index_reads.add(name)
+
+    def walk_def(self, d: Def):
+        d.reset()
+        if d.kind == "value" and isinstance(d.node.val, str):
+            self.expr(d.node.val, "none", ["none"], d)
+            return
+        body = d.node.val if isinstance(d.node.val, list) else []
+        sites = None
+        for s in sorted(d.scopes or {"?"}):
+            self.walk(body, s, [s], d)
+            if sites is None:
+                sites = list(d.iter_sites)      # a body walked in two scopes has its walks once
+        d.iter_sites = sites or []
+
+
+def _event_scope(d: Def) -> set:
+    for c in d.node.block or []:
+        if c.key == "type" and isinstance(c.val, str):
+            return {{"country_event": "country", "state_event": "state", "character_event": "character"}.get(c.val, "?")}
+    return {"country"}
+
+
+def _key_scope(d: Def, key: str) -> set:
+    for c in d.node.block or []:
+        if c.key == key and isinstance(c.val, str):
+            return {c.val}
+    return {"?"}
+
+
+def on_action_scope(name: str) -> str:
+    if name.startswith("on_political_movement"):
+        return MOVEMENT
+    return ON_ACTION_SCOPES.get(name, "?")
+
+
+def build_world(defs: dict, engine: Engine, loc: dict | None) -> World:
+    w = World(defs, engine, loc)
+    for d in defs.values():
+        if d.kind in ("effect", "trigger", "value"):
+            d.declared = scope_from_comment(d.node.comment)
+            if d.declared:
+                d.scopes, d.scope_src = set(d.declared), "comment"
+        elif d.kind == "event":
+            d.scopes, d.scope_src = _event_scope(d), "event type"
+        elif d.kind == "sgui":
+            d.scopes, d.scope_src = _key_scope(d, "scope"), "sgui scope"
+        elif d.kind == "custom_loc":
+            d.scopes, d.scope_src = _key_scope(d, "type"), "custom loc type"
+        elif d.kind == "on_action":
+            d.scopes, d.scope_src = {on_action_scope(d.name)}, "on_action"
+    for n, s in EXTERNAL_ENTRIES.items():
+        for d in w.by_name.get(n, []):
+            if not d.scopes:
+                d.scopes, d.scope_src = {s}, "outside caller"
+    reach = {id(d): d for d in defs.values() if d.pa}
+    for it in range(5):
+        changed = False
+        for d in list(reach.values()):
+            w.walk_def(d)
+        for d in list(reach.values()):
+            for (callee, sc), _ in d.calls.items():
+                for cd in w.by_name.get(callee, []):
+                    if id(cd) not in reach:
+                        reach[id(cd)] = cd
+                        changed = True
+                    if cd.declared:
+                        continue
+                    if sc and sc not in cd.scopes and not sc.startswith("?") and sc != "value" and "|" not in sc:
+                        if len(cd.scopes) < 4:
+                            cd.scopes.add(sc)
+                            cd.scope_src = cd.scope_src or "callers"
+                            changed = True
+        if not changed and it > 1:
+            break
+    # a scope a caller propagated that the body's own engine tokens refuse is dropped, if another scope fits
+    for d in list(reach.values()):
+        if d.declared or len(d.scopes) < 2 or d.kind not in ("effect", "trigger", "value"):
+            continue
+        fit = {}
+        for sc in d.scopes:
+            probe = Def(d.name, d.kind, d.path, d.node, d.generated, d.pa, Path(d.path).parents[len(Path(d.rel).parts) - 1])
+            probe.scopes = {sc}
+            w.walk_def(probe)
+            bad = 0
+            for (t, s2), _ in probe.cmds.items():
+                info = engine.command(t)
+                if s2 == sc and info and "none" not in info and sc not in info:
+                    bad += 1
+            fit[sc] = bad
+        good = {sc for sc, b in fit.items() if b == 0}
+        if good and good != d.scopes:
+            d.scopes = good
+            d.scope_src += " (pruned by usage)"
+            w.walk_def(d)
+    # usage inference for anything still unscoped
+    for d in defs.values():
+        if d.pa and d.kind in ("effect", "trigger", "value") and (not d.scopes or d.scopes == {"?"}):
+            inter = None
+            for (t, s2), _ in d.cmds.items():
+                info = engine.command(t)
+                if s2 != "?" or not info or "none" in info:
+                    continue
+                inter = set(info) if inter is None else inter & info
+            if inter and len(inter) == 1:
+                d.scopes, d.scope_src = set(inter), "usage (engine tokens)"
+                w.walk_def(d)
+    w.reach = reach
+    return w
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Classes
+# ---------------------------------------------------------------------------------------------------------------
+
+def company_only(engine: Engine, tok: str) -> bool:
+    info = engine.command(tok)
+    return bool(info) and ACTOR in info and MOVEMENT not in info and "none" not in info
+
+
+def link_company_only(engine: Engine, tok: str) -> bool:
+    lk = engine.links.get(tok)
+    return bool(lk) and ACTOR in lk[0] and MOVEMENT not in lk[0]
+
+
+def _plain(txt: str) -> str:
+    """Loc text without its [..] data expressions and $..$ references (what a player reads as words)."""
+    return re.sub(r"\$[^$]*\$", " ", re.sub(r"\[[^\]]*\]", " ", txt))
+
+
+def gui_company_refs(root: Path, names: set) -> set:
+    hits = set()
+    rx = re.compile(r"'(te_pa_[A-Za-z0-9_]+)'")
+    for rel in ("gui/te_pa_widgets.gui", "gui/te_state_panel_widgets.gui", "gui/te_popups.gui"):
+        p = root / rel
+        if not p.exists():
+            continue
+        for line in p.open(encoding="utf-8-sig", errors="replace"):
+            if "Company" not in line:
+                continue
+            for m in rx.finditer(line):
+                pre = line[:m.start()][-60:]
+                if (re.search(r"Company[A-Za-z.()]*MakeScope\.(ScriptValue|Var|GetCustom|ScriptTrigger)?\(?\s*$", pre)
+                        or re.search(r"Company\.MakeScope\.[A-Za-z]+\(\s*$", pre)) and m.group(1) in names:
+                    hits.add(m.group(1))
+    return hits
+
+
+def classify(w: World, root: Path, with_loc: bool = True):
+    engine, defs = w.engine, w.defs
+    for d in w.reach.values():
+        direct = set()
+        for (t, s), _ in d.cmds.items():
+            if (s == ACTOR or s == "?") and company_only(engine, t):
+                direct.add(f"engine:{t}")
+        for (t, s), _ in d.links.items():
+            if (s == ACTOR or s == "?") and link_company_only(engine, t):
+                direct.add(f"link:{t}")
+        if d.type_literals:
+            direct.add("type literal")
+        if d.type_index_reads:
+            direct.add("type index (" + ",".join(sorted(d.type_index_reads)) + ")")
+        d.direct = direct
+        if any(it in COMPANY_ITERS for (it, _) in d.iters) or d.list_walks:
+            d.flags.add("walker")
+        if direct:
+            d.flags.add("direct")
+    bound = {d.name for d in defs.values() if d.flags & {"direct", "walker"} and d.kind in ("effect", "trigger", "value")}
+    via = {n: n for n in bound}
+    graph: dict[str, set] = {}
+    for d in defs.values():
+        if d.kind in ("effect", "trigger", "value"):
+            graph.setdefault(d.name, set()).update(c for (c, _) in d.calls)
+    changed = True
+    while changed:
+        changed = False
+        for name, cs in graph.items():
+            if name in via:
+                continue
+            for c in sorted(cs):
+                if c in via and c != name:
+                    via[name] = c
+                    changed = True
+                    break
+    for d in defs.values():
+        if not d.pa:
+            continue
+        hit = [c for c in sorted({c for (c, _) in d.calls}) if c in via and c != d.name]
+        if hit and not ({"direct", "walker"} & d.flags):
+            d.flags.add("transitive")
+            chain, seen = [hit[0]], {d.name}
+            while chain[-1] in via and via[chain[-1]] != chain[-1] and chain[-1] not in seen and len(chain) < 8:
+                seen.add(chain[-1])
+                chain.append(via[chain[-1]])
+            d.via = " > ".join(chain)
+        elif hit:
+            d.via = "also calls " + hit[0]
+    if with_loc:
+        loc = w.loc
+        gui_refs = gui_company_refs(root, {d.name for d in defs.values() if d.pa})
+        for d in defs.values():
+            if not d.pa:
+                continue
+            reasons = set()
+            keys = set(d.loc_keys)
+            if d.kind == "custom_loc":
+                keys |= {c.val for c in _walk_nodes(d.node) if c.key == "localization_key" and isinstance(c.val, str)}
+            for key in keys:
+                txt = loc.get(key, "")
+                if COMPANY_DATA.search(txt):
+                    reasons.add(f"loc {key}: Company data")
+                elif FIRM_WORD.search(_plain(txt)):
+                    reasons.add(f"loc {key}: says firm/company")
+            for v in d.ledger_verbs:
+                reasons.add(f"ledger verb {v} (actor shown as a Company)")
+            if d.name in gui_refs:
+                reasons.add("GUI reads it in a Company context")
+            d.loc_reasons = reasons
+            if reasons:
+                d.flags.add("loc")
+    for d in defs.values():
+        if not d.pa:
+            continue
+        d.cls = ("direct" if "direct" in d.flags else "walker" if "walker" in d.flags
+                 else "transitive" if "transitive" in d.flags else "loc" if "loc" in d.flags else "neutral")
+
+
+def _walk_nodes(node: Node):
+    yield node
+    if isinstance(node.val, list):
+        for c in node.val:
+            yield from _walk_nodes(c)
+
+
+def load_loc(root: Path) -> dict:
+    loc: dict[str, str] = {}
+    rx = re.compile(r'^\s*([A-Za-z0-9_.\-]+):\d*\s*"(.*)"\s*(#.*)?$')
+    for p in sorted((root / "localization" / "english").rglob("*.yml")):
+        for line in p.open(encoding="utf-8-sig", errors="replace"):
+            m = rx.match(line)
+            if m:
+                loc[m.group(1)] = m.group(2)
+    return loc
+
+
+@dataclass
+class Model:
+    root: Path
+    engine: Engine
+    defs: dict
+    world: World
+
+    @property
+    def pa_defs(self):
+        return [d for d in self.defs.values() if d.pa]
+
+    def get(self, name: str):
+        got = self.world.by_name.get(name)
+        return got[0] if got else None
+
+
+def build(root: Path = ROOT, with_loc: bool = False) -> Model:
+    engine = load_engine(ROOT)
+    defs = collect_defs(root)
+    w = build_world(defs, engine, load_loc(root) if with_loc else None)
+    classify(w, root, with_loc=with_loc)
+    return Model(root, engine, defs, w)
+
+
+@functools.lru_cache(maxsize=2)
+def model(root: str = str(ROOT), with_loc: bool = False) -> Model:
+    """The built model, once a process (the test's cache)."""
+    return build(Path(root), with_loc)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The walk table: every walk over companies, keyed by definition, iterator and its place among that iterator's sites
+# ---------------------------------------------------------------------------------------------------------------
+
+def walk_sites(m: Model) -> dict:
+    """{definition: {iterator: count}} for every Private Actors definition with a walk over companies; a walk over a
+    list of companies is keyed ``every_in_list:<list>``."""
+    out: dict[str, collections.Counter] = {}
+    for d in m.pa_defs:
+        for it, lname in d.iter_sites:
+            out.setdefault(d.name, collections.Counter())[f"{it}:{lname}" if lname else it] += 1
+    return out
+
+
+def check_walk_table(m: Model, table: dict) -> list:
+    """Findings for a walk the table does not class, and a table row no walk has. A row is {iterator: [class, ...]}
+    (one class a site, in order), or {iterator: (class, "*")} for a generated definition whose count follows its
+    lists."""
+    found = []
+    sites = walk_sites(m)
+    for name, iters in sites.items():
+        row = table.get(name, {})
+        for it, n in iters.items():
+            want = row.get(it)
+            if want is None:
+                found.append(Finding("walk_table", it, name, (name,), f"{n} walk(s) not in the walk table"))
+            elif isinstance(want, tuple) and want[1] == "*":
+                continue
+            elif len(want) != n:
+                found.append(Finding("walk_table", it, name, (name,),
+                                     f"{n} walk(s) here, the table classes {len(want)}"))
+    for name, row in table.items():
+        for it in row:
+            if it not in sites.get(name, {}):
+                found.append(Finding("walk_table", it, name, (name,), "the table classes a walk no definition has"))
+    return found
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The reach from a movement actor's roots, and the firm side's calls into movement code
+# ---------------------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Finding:
+    kind: str                 # direct | databound | walker | timed | walk_table | firm_enters_ma
+    what: str                 # the token, variable, iterator or call
+    where: str                # the definition it is in
+    chain: tuple = ()         # the root, ..., where
+    note: str = ""
+
+    @property
+    def key(self):
+        return (self.kind, self.where, self.what)
+
+    def __str__(self):
+        return f"{self.kind}: {self.what} in {self.where} ({' > '.join(self.chain)}){': ' + self.note if self.note else ''}"
+
+
+# A scope in the reach: "MA" is the movement actor itself (THIS at the root); "company" a company reference that may
+# hold it on a movement's path (a saved scope or variable the firm code fills with a firm); "walk" a company inside a
+# walk over companies (the walker finding covers it); "?" unknown; otherwise the engine's type.
+ACTOR_LIKE = ("MA", "company", "?")
+
+
+def _gate(node: Node):
+    """'yes' / 'no' when the node is `te_pa_is_ma = yes|no` (or NOT = { te_pa_is_ma = yes|no }), else None."""
+    if node.key == GATE and node.val in ("yes", "no"):
+        return node.val
+    if node.key == "NOT" and isinstance(node.val, list) and len(node.val) == 1:
+        g = _gate(node.val[0])
+        return {"yes": "no", "no": "yes"}.get(g)
+    return None
+
+
+def _limit_gate(block) -> tuple:
+    """(has the other side's gate, is exactly this side's gate) of an if's limit, for the movement side."""
+    limit = next((c for c in block if c.key == "limit"), None) if isinstance(block, list) else None
+    if limit is None or not isinstance(limit.val, list):
+        return False, False
+    gates = [_gate(c) for c in limit.val]
+    return "no" in gates, gates == ["yes"]
+
+
+class Reach:
+    """Walks definitions from roots in a given scope, entering only one side of the kind gate."""
+
+    def __init__(self, m: Model, side: str = "movement"):
+        self.m, self.w, self.engine, self.side = m, m.world, m.engine, side
+        self.findings: dict = {}
+        self.visited: set = set()
+        self.reached: set = set()            # definitions entered
+        self.reads: dict = {}                # variable read on the actor -> first chain
+        self.writes: set = set()             # variables written in the reach
+
+    def _flip(self, g):
+        return g if self.side == "movement" else {"yes": "no", "no": "yes"}.get(g, g)
+
+    def add(self, kind, what, chain, note=""):
+        f = Finding(kind, what, chain[-1], tuple(chain), note)
+        self.findings.setdefault(f.key, f)
+
+    # -- definitions --------------------------------------------------------
+    def run(self, roots: dict) -> list:
+        for name, scope in roots.items():
+            sc = "MA" if scope == MOVEMENT else scope
+            site = walk_root(self.m, name)
+            if site is not None:
+                # a walk's body (the chassis's sibling walks, § 7.3): entered with its element as THIS. Only the body
+                # runs on the movement, so the definition that holds it is not counted as reached: what that definition
+                # writes elsewhere (te_pa_teardown removes a firm's te_pa_n_failing) must not pass a read of it on the
+                # movement's path as written (reach_findings' data-bound rule)
+                self.walk(site[1].block or [], sc, [sc], {}, [name])
+            else:
+                self.call(name, sc, {}, [])
+        return list(self.findings.values())
+
+    def call(self, name: str, scope: str, args: dict, chain: list):
+        d = self.m.get(name)
+        if d is None:
+            return
+        key = (name, scope, tuple(sorted(args.items())))
+        if key in self.visited:
+            return
+        self.visited.add(key)
+        self.reached.add(name)
+        chain = chain + [name]
+        if d.kind == "value" and isinstance(d.node.val, str):
+            self.expr(d.node.val, scope, [scope], args, chain)
+            return
+        body = d.node.block or []
+        if d.kind == "trigger" and self._and_block_closed(body):
+            return
+        self.walk(body, scope, [scope], args, chain, trig=d.kind == "trigger")
+
+    def _and_block_closed(self, block) -> bool:
+        return any(self._flip(_gate(c)) == "no" for c in block)
+
+    # -- names --------------------------------------------------------------
+    @staticmethod
+    def subst(word: str, args: dict) -> str:
+        if "$" not in word or not args:
+            return word
+        return re.sub(r"\$([A-Za-z_]+)\$", lambda mm: args.get(mm.group(1), mm.group(0)), word)
+
+    def callees(self, word: str, args: dict) -> list:
+        word = self.subst(word, args)
+        if word in self.w.by_name:
+            return [word]
+        if "$" in word:
+            return self.w.pattern(word)
+        return []
+
+    # -- scope moves --------------------------------------------------------
+    def ref_scope(self, t: str) -> str:
+        """The reach's scope for a reference typed t by what the firm code stores in it."""
+        if t == "?":
+            return "?"
+        if ACTOR in t.split("|"):
+            return "company"
+        return t
+
+    def resolve(self, chain_word: str, scope: str, stack: list, args: dict, chain: list, as_value: bool) -> str:
+        cur = scope
+        segs = chain_word.split(".")
+        for i, seg in enumerate(segs):
+            low = seg.lower()
+            if seg.startswith("scope:"):
+                cur = self.ref_scope(self.w.saved_type(seg[6:]))
+            elif seg.startswith(("var:", "local_var:", "global_var:")):
+                vname = seg.split(":", 1)[1]
+                if seg.startswith("var:"):
+                    self.read(vname, cur, chain)
+                cur = self.ref_scope(self.w.var_type(vname))
+            elif low == "root":
+                cur = "?"
+            elif low == "this":
+                pass
+            elif low == "prev":
+                cur = stack[-2] if len(stack) >= 2 else "?"
+            elif ":" in seg:
+                pre = seg.split(":", 1)[0]
+                if pre in ("company_type", "bt", "building_type", "b"):
+                    self.direct(seg, cur, chain, "a type literal")
+                cur = "country" if pre == "c" else self.w.link_out(pre) if pre in self.engine.links else "?"
+            elif seg in self.engine.links:
+                if seg == "type":
+                    cur = "?"
+                    continue
+                if link_company_only(self.engine, seg):
+                    self.direct(f"link:{seg}", cur, chain)
+                cur = self.w.link_out(seg)
+            elif self.callees(seg, args):
+                for c in self.callees(seg, args):
+                    self.call(c, cur, {}, chain)
+                cur = "value"
+            elif seg in self.engine.triggers:
+                if company_only(self.engine, seg):
+                    self.direct(f"engine:{seg}", cur, chain)
+                cur = "value"
+            else:
+                if seg.startswith("building_") and (as_value or i == len(segs) - 1):
+                    self.direct(seg, cur, chain, "a building type")
+                cur = "?"
+        return cur
+
+    # -- findings -----------------------------------------------------------
+    def direct(self, what: str, scope: str, chain: list, note: str = ""):
+        if scope in ACTOR_LIKE or note:
+            if scope == "walk":
+                return
+            self.add("direct", what, chain, note or f"read in the {'actor' if scope == 'MA' else scope} scope")
+
+    def read(self, var: str, scope: str, chain: list):
+        if TYPE_INDEX_VAR.match(var) and scope != "walk":
+            self.add("direct", f"var:{var}", chain, "the company-type index")
+        if scope in ACTOR_LIKE:
+            self.reads.setdefault(var, chain)
+
+    # -- the walk -----------------------------------------------------------
+    def expr(self, word, scope, stack, args, chain):
+        if not isinstance(word, str) or not word or word.startswith('"') or NUM.match(word) or word in ("yes", "no"):
+            return None
+        word = self.subst(word, args)
+        if "$" in word and word.startswith("$") and word.endswith("$") and word.count("$") == 2:
+            return None
+        if "." in word or ":" in word or word in self.engine.links or word.lower() in ("this", "root", "prev"):
+            if re.match(r"^[a-z_]+\.\d+$", word):
+                return None
+            return self.resolve(word, scope, stack, args, chain, as_value=True)
+        cs = self.callees(word, args)
+        if cs:
+            for c in cs:
+                self.call(c, scope, {}, chain)
+            return "value"
+        if word in self.engine.triggers:
+            if company_only(self.engine, word):
+                self.direct(f"engine:{word}", scope, chain)
+            return "value"
+        if word.startswith("building_"):
+            self.direct(word, scope, chain, "a building type")
+        if PER_TYPE_NAME.match(word):
+            self.direct(word, scope, chain, "a per-type generated name")
+        return None
+
+    def walk(self, nodes, scope, stack, args, chain, trig=False):
+        taken = False      # an if of this chain is taken for this side: its else branches are not
+        for n in nodes:
+            k, v = n.key, n.val
+            if k is None:
+                if isinstance(v, list):
+                    self.walk(v, scope, stack, args, chain, trig)
+                else:
+                    self.expr(v, scope, stack, args, chain)
+                continue
+            k = self.subst(k, args)
+            if k.startswith('"'):
+                continue
+            # the kind gate
+            if k in ("if", "trigger_if") and isinstance(v, list):
+                other, exact = _limit_gate(v) if self.side == "movement" else _limit_gate_firm(v)
+                taken = exact
+                if other:
+                    continue
+                self.walk(v, scope, stack, args, chain, trig)
+                continue
+            if k in ("else_if", "else", "trigger_else_if", "trigger_else") and isinstance(v, list):
+                if taken:
+                    continue
+                if k in ("else_if", "trigger_else_if"):
+                    other, exact = _limit_gate(v) if self.side == "movement" else _limit_gate_firm(v)
+                    taken = exact
+                    if other:
+                        continue
+                self.walk(v, scope, stack, args, chain, trig)
+                continue
+            if k in ("limit", "AND") and isinstance(v, list) and self._and_block_closed(v):
+                continue
+            if k in ("save_scope_as", "save_temporary_scope_as", "save_scope_value_as",
+                     "save_temporary_scope_value_as", "trigger_event", "id"):
+                continue
+            if k in VAR_KEYS:
+                self.var(k, v, scope, stack, args, chain)
+                continue
+            mm = re.match(r"^(every|any|random|ordered)_(.+)$", k)
+            if mm and k not in NOT_ITERATORS and self.engine.command(k) is not None:
+                inner = self.engine.iterator_target(k)
+                if mm.group(2) in ("in_list", "in_global_list", "in_local_list"):
+                    lname = next((self.subst(c.val, args) for c in (v if isinstance(v, list) else [])
+                                  if c.key in ("variable", "list") and isinstance(c.val, str)), None)
+                    inner = self.w.list_type(lname) if lname else "?"
+                    if lname and ACTOR in inner.split("|"):
+                        self.add("walker", f"{k}:{lname}", chain, "a walk over a list of companies")
+                        inner = "walk"
+                elif k in COMPANY_ITERS:
+                    self.add("walker", k, chain, "a walk over the country's companies")
+                    inner = "walk"
+                if isinstance(v, list):
+                    self.walk(v, inner, stack + [inner], args, chain)
+                continue
+            if k in CONTROL or NUM.match(k) or k.startswith("$"):
+                if isinstance(v, list):
+                    self.walk(v, scope, stack, args, chain, trig)
+                else:
+                    self.expr(v, scope, stack, args, chain)
+                continue
+            cs = self.callees(k, args)
+            if cs:
+                if isinstance(v, list):
+                    call_args = {a.key: self.subst(a.val, args) for a in v if a.key and isinstance(a.val, str)}
+                    for c in cs:
+                        self.call(c, scope, call_args, chain)
+                else:
+                    for c in cs:
+                        self.call(c, scope, {}, chain)
+                    if isinstance(v, str) and n.op != "=":
+                        self.expr(v, scope, stack, args, chain)
+                continue
+            if (("." in k or ":" in k or k in self.engine.links or k.lower() in ("root", "this", "prev"))
+                    and self.engine.command(k) is None):
+                out = self.resolve(k, scope, stack, args, chain, as_value=not isinstance(v, list))
+                if isinstance(v, list):
+                    self.walk(v, out, stack + [out], args, chain)
+                else:
+                    self.expr(v, scope, stack, args, chain)
+                continue
+            if self.engine.command(k) is not None:
+                if company_only(self.engine, k):
+                    self.direct(f"engine:{k}", scope, chain)
+                if k == "is_company_type":
+                    self.direct(k, scope, chain, "a company type")
+                if isinstance(v, list):
+                    self.walk(v, scope, stack, args, chain)
+                else:
+                    self.expr(v, scope, stack, args, chain)
+                continue
+            if isinstance(v, list):
+                self.walk(v, scope, stack, args, chain)
+            else:
+                self.expr(v, scope, stack, args, chain)
+
+    def var(self, k, v, scope, stack, args, chain):
+        glob = "global" in k or "local" in k
+        write = k.startswith(WRITES)
+        if isinstance(v, str):
+            name = self.subst(v, args)
+            if not glob and not write and not k.startswith(("remove", "clear")):
+                self.read(name, scope, chain)
+            return
+        name = next((self.subst(c.val, args) for c in v if c.key == "name" and isinstance(c.val, str)), None)
+        timed = [c.key for c in v if c.key in TIMED]
+        if name and not glob:
+            if write:
+                self.writes.add(name)
+                if timed and scope in ("MA", "company"):
+                    self.add("timed", f"{name} ({timed[0]})", chain,
+                             "a timed mark on the actor: days/months/years never expire on a movement")
+            elif not k.startswith(("remove", "clear")):
+                self.read(name, scope, chain)
+        for c in v:
+            if c.key == "name":
+                continue
+            if isinstance(c.val, str):
+                self.expr(c.val, scope, stack, args, chain)
+            elif isinstance(c.val, list):
+                self.walk(c.val, scope, stack, args, chain)
+
+
+def _limit_gate_firm(block) -> tuple:
+    """_limit_gate for the firm's side: the movement's gate is the other side."""
+    limit = next((c for c in block if c.key == "limit"), None) if isinstance(block, list) else None
+    if limit is None or not isinstance(limit.val, list):
+        return False, False
+    gates = [_gate(c) for c in limit.val]
+    return "yes" in gates, gates == ["no"]
+
+
+def writers_index(m: Model) -> dict:
+    """{variable: definitions that give it a value on an actor-like scope (a company, a political movement or one
+    unknown)}."""
+    out: dict[str, set] = collections.defaultdict(set)
+    for d in m.defs.values():
+        for (var, sc), _ in d.var_writes.items():
+            if sc in (ACTOR, MOVEMENT, "?"):
+                out[var].add(d.name)
+    return out
+
+
+def movement_bound(m: Model, name: str, _cache: dict = {}) -> bool:
+    """Whether a definition cannot run on a movement actor: its own movement reach (from it, with a movement actor as
+    THIS, entering only the movement's side of each kind gate) finds a direct read or a walk over companies. One that
+    does not run on the actor (a country's or a state's) is bound when the classifier binds it."""
+    key = (id(m), name)
+    if key not in _cache:
+        d = m.get(name)
+        if d is None:
+            _cache[key] = False
+        elif d.scopes and not (d.scopes & {ACTOR, MOVEMENT, "?"}):
+            _cache[key] = d.cls in ("direct", "walker", "transitive")
+        else:
+            found = Reach(m, "movement").run({name: MOVEMENT})
+            _cache[key] = any(f.kind in ("direct", "walker") for f in found)
+    return _cache[key]
+
+
+WALK_ROOT = re.compile(r"^(\S+)@((?:every|any|random|ordered)_\w+)#(\d+)$")
+
+
+def walk_root(m: Model, name: str):
+    """(definition, node) for a root that names a walk's body, ``<definition>@<iterator>#<n>``: the n-th (from 1) block
+    of that iterator in the definition, in the order the text holds them; None for a plain definition's name or a site
+    the definition does not hold. A chassis slice's sibling walk (``te_pa_monthly@every_political_movement#1``) is
+    rooted this way, so its body is walked with a movement actor as THIS."""
+    mm = WALK_ROOT.match(name)
+    if not mm:
+        return None
+    d = m.get(mm.group(1))
+    if d is None:
+        return None
+    want, n = mm.group(2), int(mm.group(3))
+    found = []
+
+    def rec(nodes):
+        for c in nodes or []:
+            if c.key == want and isinstance(c.val, list):
+                found.append(c)
+            if isinstance(c.val, list):
+                rec(c.val)
+    rec(d.node.block)
+    return (d, found[n - 1]) if 0 < n <= len(found) else None
+
+
+def root_defined(m: Model, name: str) -> bool:
+    """A root names a definition, or a walk's body a definition holds (``walk_root``)."""
+    if WALK_ROOT.match(name):
+        return walk_root(m, name) is not None
+    return m.get(name) is not None
+
+
+def movement_walks(m: Model) -> dict:
+    """{definition: {iterator: count}} of the walks over a country's political movements in the Private Actors
+    definitions: the chassis's sibling walks and the firms' own reads of movements (movement money)."""
+    out: dict[str, collections.Counter] = {}
+    for d in m.pa_defs:
+        def rec(nodes):
+            for c in nodes or []:
+                if c.key in ("every_political_movement", "any_political_movement", "random_political_movement",
+                             "ordered_political_movement"):
+                    out.setdefault(d.name, collections.Counter())[c.key] += 1
+                if isinstance(c.val, list):
+                    rec(c.val)
+        rec(d.node.block)
+    return out
+
+
+def reach_findings(m: Model, roots: dict) -> list:
+    """The movement reach's findings (direct, databound, walker, timed), each with its chain from the root. A variable
+    read on the actor is data-bound when every definition that writes it on an actor is movement-bound (above) and
+    nothing in the reach writes it."""
+    r = Reach(m, "movement")
+    found = r.run(roots)
+    writers = writers_index(m)
+    for var, chain in sorted(r.reads.items()):
+        ws = {w for w in writers.get(var, set()) if not w.startswith(MA_PREFIXES)}
+        if not ws or var in r.writes or ws & r.reached:
+            continue
+        if all(movement_bound(m, w) for w in ws):
+            found.append(Finding("databound", f"var:{var}", chain[-1], tuple(chain),
+                                 "only definitions a movement actor cannot run write it: " + ", ".join(sorted(ws)[:4])
+                                 + (" …" if len(ws) > 4 else "")))
+    return found
+
+
+def firm_side_findings(m: Model) -> list:
+    """A call into a movement actor's own definitions from a firm's side: outside the movement side of a kind gate,
+    a political movement's scope (an iterator over movements) or a movement on-action."""
+    found = []
+    for d in m.pa_defs:
+        if d.name.startswith(MA_PREFIXES):
+            continue
+        scopes = sorted(d.scopes) or ["?"]
+        r = _CallSpy(m)
+        for s in scopes:
+            r.spy_root = d.name
+            r.walk(d.node.block or [], MOVEMENT if s == MOVEMENT else s, [s], {}, [d.name])
+        found += r.calls_into_ma
+    return found
+
+
+class _CallSpy(Reach):
+    """The firm's side, one definition at a time: records each call into movement code from a scope other than a
+    political movement's, without following calls."""
+
+    def __init__(self, m: Model):
+        super().__init__(m, "firm")
+        self.calls_into_ma: list = []
+
+    def call(self, name, scope, args, chain):
+        if name.startswith(MA_PREFIXES) and scope not in (MOVEMENT,):
+            self.calls_into_ma.append(Finding("firm_enters_ma", name, chain[-1], tuple(chain) + (name,),
+                                              f"called in the {scope} scope, outside the movement side of a kind gate"))
+
+    def direct(self, *a, **k):
+        pass
+
+    def read(self, *a, **k):
+        pass
+
+    def add(self, *a, **k):
+        pass
+
+
+def allowed(findings: list, allowlist: dict) -> tuple:
+    """(findings left, allowlist rows no finding used)."""
+    left = [f for f in findings if f.key not in allowlist]
+    used = {f.key for f in findings}
+    return left, [k for k in allowlist if k not in used]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------------------------------------------
+
+def _classes_csv(m: Model, out):
+    wr = csv.writer(out)
+    wr.writerow(["name", "kind", "generated", "file", "scope", "scope_source", "class", "flags", "direct_reasons",
+                 "via", "loc_reasons"])
+    for d in sorted(m.pa_defs, key=lambda d: (d.rel, d.name)):
+        wr.writerow([d.name, d.kind, "y" if d.generated else "n", d.rel, "|".join(sorted(d.scopes)) or "?",
+                     d.scope_src or "none", d.cls, " ".join(sorted(d.flags)), "; ".join(sorted(d.direct)), d.via,
+                     "; ".join(sorted(d.loc_reasons))[:300]])
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--classes", action="store_true", help="write every definition's class as CSV to stdout")
+    ap.add_argument("--mod", default=str(ROOT), help="the checkout to read (default: this one)")
+    args = ap.parse_args(argv)
+    if args.classes:
+        _classes_csv(build(Path(args.mod), with_loc=True), sys.stdout)
+        return 0
+    import test_pa_actor_reach as t   # the tables are the test's: the roots, the walk table, the allowlist
+    m = model(args.mod)
+    findings = reach_findings(m, t.MA_ROOTS) + check_walk_table(m, t.WALKS) + firm_side_findings(m)
+    left, unused = allowed(findings, t.ALLOW)
+    for f in findings:
+        print(("allowed  " if f.key in t.ALLOW else "FINDING  ") + str(f))
+    for k in unused:
+        print("UNUSED allowlist row:", k)
+    print(f"{len(left)} finding(s), {len(findings) - len(left)} allowed, {len(unused)} unused allowlist row(s)")
+    return 1 if left or unused else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

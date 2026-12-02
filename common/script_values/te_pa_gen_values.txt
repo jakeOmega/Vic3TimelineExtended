@@ -29,7 +29,8 @@ te_pa_gen_relief_lift = 0.1
 te_pa_gen_concession_draw = 0.2
 te_pa_gen_post_colony_growth = 0.25
 te_pa_gen_concession_pull = 2000
-te_pa_gen_camp_mv_cap = 0.25
+te_pa_gen_camp_mv_cap_for = 0.25
+te_pa_gen_camp_mv_cap_against = 0.1
 
 
 # The lists' version (Plan.version): a stable number for the company types, goods, technologies, laws,
@@ -925,6 +926,136 @@ te_pa_gen_stance_enacting = {
 	}
 }
 
+# Issue #2188. Scope: a company. Its side on a law that could outlaw a cartel or take a charter: its stance, but
+# at most -2 where it holds a cartel the law would outlaw or a charter it would take
+# (te_pa_gen_outlaws_cartel_<law>), whatever the law
+# table gives it; at most 0 while the state does not know of the cartel, since the side is shown (the
+# law's tooltip, the firm's row) and against would give it away. The readers that count a firm for or against
+# a law read it (the generator's _side).
+
+te_pa_gen_side_law_laissez_faire = {
+	value = te_pa_gen_stance_law_laissez_faire
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_laissez_faire = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
+}
+
+te_pa_gen_side_law_cooperative_ownership = {
+	value = te_pa_gen_stance_law_cooperative_ownership
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_cooperative_ownership = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
+}
+
+te_pa_gen_side_law_command_economy = {
+	value = te_pa_gen_stance_law_command_economy
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_command_economy = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
+}
+
+te_pa_gen_side_law_trust_busting = {
+	value = te_pa_gen_stance_law_trust_busting
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_trust_busting = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
+}
+
+te_pa_gen_side_law_regulated_utilities = {
+	value = te_pa_gen_stance_law_regulated_utilities
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_regulated_utilities = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
+}
+
+te_pa_gen_side_law_dirigisme = {
+	value = te_pa_gen_stance_law_dirigisme
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_dirigisme = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
+}
+
+te_pa_gen_side_law_command_cooperative_economy = {
+	value = te_pa_gen_stance_law_command_cooperative_economy
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_command_cooperative_economy = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
+}
+
+# Scope: a company. Its side on the law the home country is enacting (te_pa_gen_stance_enacting, its side where
+# its cartel is at stake); 0 when none, or not covered.
+te_pa_gen_side_enacting = {
+	value = 0
+	if = {
+		limit = { owner = { enacting_any_law = yes } }
+		if = { limit = { owner = { is_enacting_law = law_type:law_traditionalism } } value = te_pa_gen_stance_law_traditionalism }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_interventionism } } value = te_pa_gen_stance_law_interventionism }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_agrarianism } } value = te_pa_gen_stance_law_agrarianism }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_industry_banned } } value = te_pa_gen_stance_law_industry_banned }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_extraction_economy } } value = te_pa_gen_stance_law_extraction_economy }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_laissez_faire } } value = te_pa_gen_side_law_laissez_faire }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_cooperative_ownership } } value = te_pa_gen_side_law_cooperative_ownership }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_command_economy } } value = te_pa_gen_side_law_command_economy }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_no_workers_rights } } value = te_pa_gen_stance_law_no_workers_rights }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_regulatory_bodies } } value = te_pa_gen_stance_law_regulatory_bodies }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_worker_protections } } value = te_pa_gen_stance_law_worker_protections }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_child_labor_allowed } } value = te_pa_gen_stance_law_child_labor_allowed }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_compulsory_primary_school } } value = te_pa_gen_stance_law_compulsory_primary_school }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_guild_system } } value = te_pa_gen_stance_law_guild_system }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_combination_acts } } value = te_pa_gen_stance_law_combination_acts }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_anti_strike_laws } } value = te_pa_gen_stance_law_anti_strike_laws }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_right_to_associate } } value = te_pa_gen_stance_law_right_to_associate }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_corporatized_unions } } value = te_pa_gen_stance_law_corporatized_unions }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_factory_councils } } value = te_pa_gen_stance_law_factory_councils }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_pro_labor_ministry_of_labor } } value = te_pa_gen_stance_law_pro_labor_ministry_of_labor }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_pro_capital_ministry_of_labor } } value = te_pa_gen_stance_law_pro_capital_ministry_of_labor }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_guilds_chartered_monopolies } } value = te_pa_gen_stance_law_guilds_chartered_monopolies }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_freedom_of_contract } } value = te_pa_gen_stance_law_freedom_of_contract }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_trust_busting } } value = te_pa_gen_side_law_trust_busting }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_regulated_utilities } } value = te_pa_gen_side_law_regulated_utilities }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_dirigisme } } value = te_pa_gen_side_law_dirigisme }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_command_cooperative_economy } } value = te_pa_gen_side_law_command_cooperative_economy }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_fossil_expansion_moratorium } } value = te_pa_gen_stance_law_fossil_expansion_moratorium }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_managed_fossil_phaseout } } value = te_pa_gen_stance_law_managed_fossil_phaseout }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_unrestricted_automation } } value = te_pa_gen_stance_law_unrestricted_automation }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_robot_tax } } value = te_pa_gen_stance_law_robot_tax }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_human_labor_quotas } } value = te_pa_gen_stance_law_human_labor_quotas }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_automation_dividend } } value = te_pa_gen_stance_law_automation_dividend }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_no_ip_protection } } value = te_pa_gen_stance_law_no_ip_protection }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_creative_commons } } value = te_pa_gen_stance_law_creative_commons }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_traditional_ip_protection } } value = te_pa_gen_stance_law_traditional_ip_protection }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_strict_ip_protection } } value = te_pa_gen_stance_law_strict_ip_protection }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_open_source_innovation } } value = te_pa_gen_stance_law_open_source_innovation }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_state_intellectual_property } } value = te_pa_gen_stance_law_state_intellectual_property }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_unregulated_banking } } value = te_pa_gen_stance_law_unregulated_banking }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_free_mutual_banking } } value = te_pa_gen_stance_law_free_mutual_banking }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_universal_banking_light_prudence } } value = te_pa_gen_stance_law_universal_banking_light_prudence }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_prudential_narrow_banking } } value = te_pa_gen_stance_law_prudential_narrow_banking }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_directed_credit_development_banks } } value = te_pa_gen_stance_law_directed_credit_development_banks }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_state_owned_banking } } value = te_pa_gen_stance_law_state_owned_banking }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_unregulated_donations } } value = te_pa_gen_stance_law_unregulated_donations }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_donation_limits } } value = te_pa_gen_stance_law_donation_limits }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_publicly_funded_elections } } value = te_pa_gen_stance_law_publicly_funded_elections }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_free_trade } } value = te_pa_gen_stance_law_free_trade }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_protectionism } } value = te_pa_gen_stance_law_protectionism }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_mercantilism } } value = te_pa_gen_stance_law_mercantilism }
+	}
+}
+
 # Scope: a company. The most negative of its stances on the covered laws in force; 0 when none burdens it.
 te_pa_gen_stance_in_force_worst = {
 	value = 0
@@ -978,8 +1109,82 @@ te_pa_gen_stance_in_force_worst = {
 	else_if = { limit = { owner = { has_law = law_type:law_publicly_funded_elections } } max = te_pa_gen_stance_law_publicly_funded_elections }
 }
 
+# pa5 (the owner, 2026-12-01: "the firm should aim for what is plausible"; private_actors_config.
+# LAW_PICK_BY_CHANCE, True). Scope: a company, inside te_pa_gen_law_pick_open and te_pa_gen_labor_pick_open,
+# a law that passed their tests. The chance that an enactment of the law numbered by te_pa_g_law_try, begun
+# now, would advance at a checkpoint, 0 to 1: the quoted call that stores the number, as the campaign reads
+# it (te_pa_gen_camp_chance). A law nobody in government backs, one in force or one that cannot be enacted
+# reads only the country's country_law_enactment_success_add: 0 to 0.05 from the mod's spare-authority bonus
+# (legislative_efficiency; 0.05 in 1836 Britain, read in game on 2026-11-30), more or less with another
+# source. 1 for every law with the switch off.
+te_pa_gen_try_chance = {
+	value = 0
+	if = { limit = { var:te_pa_g_law_try ?= 1 } owner = { add = "enactment_chance_for_law(law_type:law_traditionalism)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 2 } owner = { add = "enactment_chance_for_law(law_type:law_interventionism)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 3 } owner = { add = "enactment_chance_for_law(law_type:law_agrarianism)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 4 } owner = { add = "enactment_chance_for_law(law_type:law_industry_banned)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 5 } owner = { add = "enactment_chance_for_law(law_type:law_extraction_economy)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 6 } owner = { add = "enactment_chance_for_law(law_type:law_laissez_faire)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 7 } owner = { add = "enactment_chance_for_law(law_type:law_cooperative_ownership)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 8 } owner = { add = "enactment_chance_for_law(law_type:law_command_economy)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 9 } owner = { add = "enactment_chance_for_law(law_type:law_no_workers_rights)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 10 } owner = { add = "enactment_chance_for_law(law_type:law_regulatory_bodies)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 11 } owner = { add = "enactment_chance_for_law(law_type:law_worker_protections)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 12 } owner = { add = "enactment_chance_for_law(law_type:law_child_labor_allowed)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 14 } owner = { add = "enactment_chance_for_law(law_type:law_compulsory_primary_school)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 15 } owner = { add = "enactment_chance_for_law(law_type:law_guild_system)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 16 } owner = { add = "enactment_chance_for_law(law_type:law_combination_acts)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 17 } owner = { add = "enactment_chance_for_law(law_type:law_anti_strike_laws)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 18 } owner = { add = "enactment_chance_for_law(law_type:law_right_to_associate)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 19 } owner = { add = "enactment_chance_for_law(law_type:law_corporatized_unions)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 20 } owner = { add = "enactment_chance_for_law(law_type:law_factory_councils)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 22 } owner = { add = "enactment_chance_for_law(law_type:law_pro_labor_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 23 } owner = { add = "enactment_chance_for_law(law_type:law_pro_capital_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 24 } owner = { add = "enactment_chance_for_law(law_type:law_guilds_chartered_monopolies)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 25 } owner = { add = "enactment_chance_for_law(law_type:law_freedom_of_contract)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 26 } owner = { add = "enactment_chance_for_law(law_type:law_trust_busting)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 27 } owner = { add = "enactment_chance_for_law(law_type:law_regulated_utilities)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 28 } owner = { add = "enactment_chance_for_law(law_type:law_dirigisme)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 29 } owner = { add = "enactment_chance_for_law(law_type:law_command_cooperative_economy)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 31 } owner = { add = "enactment_chance_for_law(law_type:law_fossil_expansion_moratorium)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 32 } owner = { add = "enactment_chance_for_law(law_type:law_managed_fossil_phaseout)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 33 } owner = { add = "enactment_chance_for_law(law_type:law_unrestricted_automation)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 34 } owner = { add = "enactment_chance_for_law(law_type:law_robot_tax)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 35 } owner = { add = "enactment_chance_for_law(law_type:law_human_labor_quotas)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 36 } owner = { add = "enactment_chance_for_law(law_type:law_automation_dividend)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 37 } owner = { add = "enactment_chance_for_law(law_type:law_no_ip_protection)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 38 } owner = { add = "enactment_chance_for_law(law_type:law_creative_commons)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 39 } owner = { add = "enactment_chance_for_law(law_type:law_traditional_ip_protection)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 40 } owner = { add = "enactment_chance_for_law(law_type:law_strict_ip_protection)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 41 } owner = { add = "enactment_chance_for_law(law_type:law_open_source_innovation)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 42 } owner = { add = "enactment_chance_for_law(law_type:law_state_intellectual_property)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 43 } owner = { add = "enactment_chance_for_law(law_type:law_unregulated_banking)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 44 } owner = { add = "enactment_chance_for_law(law_type:law_free_mutual_banking)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 45 } owner = { add = "enactment_chance_for_law(law_type:law_universal_banking_light_prudence)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 46 } owner = { add = "enactment_chance_for_law(law_type:law_prudential_narrow_banking)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 47 } owner = { add = "enactment_chance_for_law(law_type:law_directed_credit_development_banks)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 48 } owner = { add = "enactment_chance_for_law(law_type:law_state_owned_banking)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 51 } owner = { add = "enactment_chance_for_law(law_type:law_unregulated_donations)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 52 } owner = { add = "enactment_chance_for_law(law_type:law_donation_limits)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 53 } owner = { add = "enactment_chance_for_law(law_type:law_publicly_funded_elections)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 54 } owner = { add = "enactment_chance_for_law(law_type:law_free_trade)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 55 } owner = { add = "enactment_chance_for_law(law_type:law_protectionism)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 56 } owner = { add = "enactment_chance_for_law(law_type:law_mercantilism)" } }
+}
+
+# Scope: a country. Ask 4's law, Antitrust Enforcement (te_pa_pt_ask_antitrust): its chance to advance if
+# enacted now, read as te_pa_gen_try_chance reads a law's. 1 with the switch off.
+te_pa_gen_antitrust_chance = {
+	value = 0
+	add = "enactment_chance_for_law(law_type:law_trust_busting)"
+}
+
+# Any scope. 1 while the law asks weigh the chance (LAW_PICK_BY_CHANCE), 0 with the switch off: the
+# law_pick_chance self-check stays unarmed then.
+te_pa_gen_law_pick_by_chance = 1
+
 # Scope: a company, inside te_pa_gen_law_pick. The chance, in percent, that the law just found tied at the best
-# stance takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one
+# score takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one
 # counted), so the n-th replaces the pick 1 time in n and every tied law ends up named as often (a reservoir
 # draw). A named script value is the proven form for random's chance (covert_op_roll_chance).
 te_pa_gen_law_tie_chance = {
@@ -991,7 +1196,7 @@ te_pa_gen_law_tie_chance = {
 }
 
 # Scope: a company, inside te_pa_gen_labor_law_pick: the same draw among the labor laws tied at Labor Peace's
-# best stance (te_pa_g_labor_best_ties; issue #2169).
+# best score (te_pa_g_labor_best_ties; issue #2169).
 te_pa_gen_labor_tie_chance = {
 	value = 100
 	if = {
@@ -1324,7 +1529,7 @@ te_pa_gen_seat_levels_company_alibaba = {
 te_pa_gen_seat_levels_company_allatini_mills = {
 	value = 0
 	if = { limit = { has_building = building_wheat_farm } add = b:building_wheat_farm.level }
-	if = { limit = { has_building = building_rye_farm } add = b:building_rye_farm.level }
+	if = { limit = { has_building = building_food_industry } add = b:building_food_industry.level }
 	if = { limit = { has_building = building_allatini_thessaloniki_flour_mill } add = b:building_allatini_thessaloniki_flour_mill.level }
 }
 
@@ -1958,7 +2163,7 @@ te_pa_gen_seat_levels_company_dobrush_paper = {
 te_pa_gen_seat_levels_company_douro_wine_company = {
 	value = 0
 	if = { limit = { has_building = building_vineyard } add = b:building_vineyard.level }
-	if = { limit = { has_building = building_food_industry } add = b:building_food_industry.level }
+	if = { limit = { has_building = building_port } add = b:building_port.level }
 	if = { limit = { has_building = building_douro_wine_lodge } add = b:building_douro_wine_lodge.level }
 }
 
@@ -2524,7 +2729,7 @@ te_pa_gen_seat_levels_company_kreenholmi_manufaktuur = {
 
 te_pa_gen_seat_levels_company_krupp = {
 	value = 0
-	if = { limit = { has_building = building_arms_industry } add = b:building_arms_industry.level }
+	if = { limit = { has_building = building_munition_plant } add = b:building_munition_plant.level }
 	if = { limit = { has_building = building_artillery_foundry } add = b:building_artillery_foundry.level }
 	if = { limit = { has_building = building_steel_mill } add = b:building_steel_mill.level }
 	if = { limit = { has_building = building_krupp_essen_works } add = b:building_krupp_essen_works.level }
@@ -3640,7 +3845,7 @@ te_pa_gen_own_levels = {
 			limit = { is_company_type = company_type:company_allatini_mills }
 			scope:te_pa_hq = {
 				add = "num_building_assets_of_type(building_wheat_farm)"
-				add = "num_building_assets_of_type(building_rye_farm)"
+				add = "num_building_assets_of_type(building_food_industry)"
 				add = "num_building_assets_of_type(building_allatini_thessaloniki_flour_mill)"
 			}
 		}
@@ -4363,7 +4568,7 @@ te_pa_gen_own_levels = {
 			limit = { is_company_type = company_type:company_douro_wine_company }
 			scope:te_pa_hq = {
 				add = "num_building_assets_of_type(building_vineyard)"
-				add = "num_building_assets_of_type(building_food_industry)"
+				add = "num_building_assets_of_type(building_port)"
 				add = "num_building_assets_of_type(building_douro_wine_lodge)"
 			}
 		}
@@ -5011,7 +5216,7 @@ te_pa_gen_own_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_krupp }
 			scope:te_pa_hq = {
-				add = "num_building_assets_of_type(building_arms_industry)"
+				add = "num_building_assets_of_type(building_munition_plant)"
 				add = "num_building_assets_of_type(building_artillery_foundry)"
 				add = "num_building_assets_of_type(building_steel_mill)"
 				add = "num_building_assets_of_type(building_krupp_essen_works)"
@@ -6269,7 +6474,7 @@ te_pa_gen_mkt_levels = {
 			every_country = {
 				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
-				add = "country_has_building_type_levels(bt:building_rye_farm)"
+				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_allatini_thessaloniki_flour_mill)"
 			}
 		}
@@ -7081,7 +7286,7 @@ te_pa_gen_mkt_levels = {
 			every_country = {
 				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_vineyard)"
-				add = "country_has_building_type_levels(bt:building_food_industry)"
+				add = "country_has_building_type_levels(bt:building_port)"
 				add = "country_has_building_type_levels(bt:building_douro_wine_lodge)"
 			}
 		}
@@ -7811,7 +8016,7 @@ te_pa_gen_mkt_levels = {
 			limit = { is_company_type = company_type:company_krupp }
 			every_country = {
 				limit = { exists = market market = scope:te_pa_home.market }
-				add = "country_has_building_type_levels(bt:building_arms_industry)"
+				add = "country_has_building_type_levels(bt:building_munition_plant)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_krupp_essen_works)"
@@ -10256,7 +10461,7 @@ te_pa_gen_cn_owned_levels = {
 			limit = {
 				OR = {
 					is_building_type = building_wheat_farm
-					is_building_type = building_rye_farm
+					is_building_type = building_food_industry
 				}
 			}
 			add = "levels_owned_by_country(scope:te_pa_home)"
@@ -11212,7 +11417,7 @@ te_pa_gen_cn_owned_levels = {
 			limit = {
 				OR = {
 					is_building_type = building_vineyard
-					is_building_type = building_food_industry
+					is_building_type = building_port
 				}
 			}
 			add = "levels_owned_by_country(scope:te_pa_home)"
@@ -12092,7 +12297,7 @@ te_pa_gen_cn_owned_levels = {
 		every_scope_building = {
 			limit = {
 				OR = {
-					is_building_type = building_arms_industry
+					is_building_type = building_munition_plant
 					is_building_type = building_artillery_foundry
 					is_building_type = building_steel_mill
 				}
@@ -14371,7 +14576,7 @@ te_pa_gen_cartel_tp_country = {
 	else_if = { limit = { is_company_type = company_type:company_ajinomoto } owner = { add = modifier:building_food_industry_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_aker_mek } owner = { add = modifier:building_shipyard_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_alibaba } owner = { add = modifier:building_network_infrastructure_throughput_add } }
-	else_if = { limit = { is_company_type = company_type:company_allatini_mills } owner = { add = modifier:building_wheat_farm_throughput_add } }
+	else_if = { limit = { is_company_type = company_type:company_allatini_mills } owner = { add = modifier:building_food_industry_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya } owner = { add = modifier:building_steel_mill_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_amazon } owner = { add = modifier:building_network_infrastructure_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_anglo_persian_oil } owner = { add = modifier:building_oil_rig_throughput_add } }
@@ -14542,7 +14747,7 @@ te_pa_gen_cartel_tp_country = {
 	else_if = { limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen } owner = { add = modifier:building_glassworks_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_kouppas } owner = { add = modifier:building_motor_industry_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_kreenholmi_manufaktuur } owner = { add = modifier:building_textile_mill_throughput_add } }
-	else_if = { limit = { is_company_type = company_type:company_krupp } owner = { add = modifier:building_arms_industry_throughput_add } }
+	else_if = { limit = { is_company_type = company_type:company_krupp } owner = { add = modifier:building_munition_plant_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_la_rosada } owner = { add = modifier:building_arms_industry_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_lanfang_kongsi } owner = { add = modifier:building_gold_mine_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_lee_wilson } owner = { add = modifier:building_cotton_plantation_throughput_add } }
@@ -14740,9 +14945,9 @@ te_pa_gen_cartel_tp_seat = {
 		limit = {
 			is_company_type = company_type:company_allatini_mills
 			has_variable = te_pa_seat
-			var:te_pa_seat = { has_building = building_wheat_farm }
+			var:te_pa_seat = { has_building = building_food_industry }
 		}
-		var:te_pa_seat = { b:building_wheat_farm = { add = modifier:building_wheat_farm_throughput_add } }
+		var:te_pa_seat = { b:building_food_industry = { add = modifier:building_food_industry_throughput_add } }
 	}
 	else_if = {
 		limit = {
@@ -16108,9 +16313,9 @@ te_pa_gen_cartel_tp_seat = {
 		limit = {
 			is_company_type = company_type:company_krupp
 			has_variable = te_pa_seat
-			var:te_pa_seat = { has_building = building_arms_industry }
+			var:te_pa_seat = { has_building = building_munition_plant }
 		}
-		var:te_pa_seat = { b:building_arms_industry = { add = modifier:building_arms_industry_throughput_add } }
+		var:te_pa_seat = { b:building_munition_plant = { add = modifier:building_munition_plant_throughput_add } }
 	}
 	else_if = {
 		limit = {
@@ -17314,7 +17519,7 @@ te_pa_gen_cartel_seat_has = {
 	else_if = { limit = { is_company_type = company_type:company_ajinomoto var:te_pa_seat ?= { has_building = building_food_industry } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_aker_mek var:te_pa_seat ?= { has_building = building_shipyard } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_alibaba var:te_pa_seat ?= { has_building = building_network_infrastructure } } value = 1 }
-	else_if = { limit = { is_company_type = company_type:company_allatini_mills var:te_pa_seat ?= { has_building = building_wheat_farm } } value = 1 }
+	else_if = { limit = { is_company_type = company_type:company_allatini_mills var:te_pa_seat ?= { has_building = building_food_industry } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya var:te_pa_seat ?= { has_building = building_steel_mill } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_amazon var:te_pa_seat ?= { has_building = building_network_infrastructure } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_anglo_persian_oil var:te_pa_seat ?= { has_building = building_oil_rig } } value = 1 }
@@ -17485,7 +17690,7 @@ te_pa_gen_cartel_seat_has = {
 	else_if = { limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen var:te_pa_seat ?= { has_building = building_glassworks } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_kouppas var:te_pa_seat ?= { has_building = building_motor_industry } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_kreenholmi_manufaktuur var:te_pa_seat ?= { has_building = building_textile_mill } } value = 1 }
-	else_if = { limit = { is_company_type = company_type:company_krupp var:te_pa_seat ?= { has_building = building_arms_industry } } value = 1 }
+	else_if = { limit = { is_company_type = company_type:company_krupp var:te_pa_seat ?= { has_building = building_munition_plant } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_la_rosada var:te_pa_seat ?= { has_building = building_arms_industry } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_lanfang_kongsi var:te_pa_seat ?= { has_building = building_gold_mine } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_lee_wilson var:te_pa_seat ?= { has_building = building_cotton_plantation } } value = 1 }
@@ -17744,9 +17949,9 @@ te_pa_gen_town_tp_read = {
 	else_if = {
 		limit = {
 			global_var:te_pa_sc_tr_type ?= 6
-			has_building = building_wheat_farm
+			has_building = building_food_industry
 		}
-		b:building_wheat_farm = { add = modifier:building_wheat_farm_throughput_add }
+		b:building_food_industry = { add = modifier:building_food_industry_throughput_add }
 	}
 	else_if = {
 		limit = {
@@ -18941,9 +19146,9 @@ te_pa_gen_town_tp_read = {
 	else_if = {
 		limit = {
 			global_var:te_pa_sc_tr_type ?= 177
-			has_building = building_arms_industry
+			has_building = building_munition_plant
 		}
-		b:building_arms_industry = { add = modifier:building_arms_industry_throughput_add }
+		b:building_munition_plant = { add = modifier:building_munition_plant_throughput_add }
 	}
 	else_if = {
 		limit = {
@@ -20505,15 +20710,15 @@ te_pa_gen_tip_shown = {
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
-			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire != 0 } } value = 1 }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire != 0 } } value = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
-			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_cooperative_ownership != 0 } } value = 1 }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_side_law_cooperative_ownership != 0 } } value = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_command_economy }
-			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_command_economy != 0 } } value = 1 }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_side_law_command_economy != 0 } } value = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_no_workers_rights }
@@ -20577,19 +20782,19 @@ te_pa_gen_tip_shown = {
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_trust_busting }
-			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_trust_busting != 0 } } value = 1 }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_side_law_trust_busting != 0 } } value = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_regulated_utilities }
-			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_regulated_utilities != 0 } } value = 1 }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_side_law_regulated_utilities != 0 } } value = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_dirigisme }
-			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_dirigisme != 0 } } value = 1 }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_side_law_dirigisme != 0 } } value = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_command_cooperative_economy }
-			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_command_cooperative_economy != 0 } } value = 1 }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_side_law_command_cooperative_economy != 0 } } value = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_fossil_expansion_moratorium }
@@ -20718,15 +20923,15 @@ te_pa_gen_tip_n_for = {
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire > 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire > 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_cooperative_ownership > 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_cooperative_ownership > 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_command_economy }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_economy > 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_command_economy > 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_no_workers_rights }
@@ -20790,19 +20995,19 @@ te_pa_gen_tip_n_for = {
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_trust_busting }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_trust_busting > 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_trust_busting > 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_regulated_utilities }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_regulated_utilities > 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_regulated_utilities > 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_dirigisme }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_dirigisme > 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_dirigisme > 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_command_cooperative_economy }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_cooperative_economy > 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_command_cooperative_economy > 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_fossil_expansion_moratorium }
@@ -20931,15 +21136,15 @@ te_pa_gen_tip_n_against = {
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire < 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire < 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_cooperative_ownership < 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_cooperative_ownership < 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_command_economy }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_economy < 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_command_economy < 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_no_workers_rights }
@@ -21003,19 +21208,19 @@ te_pa_gen_tip_n_against = {
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_trust_busting }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_trust_busting < 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_trust_busting < 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_regulated_utilities }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_regulated_utilities < 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_regulated_utilities < 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_dirigisme }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_dirigisme < 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_dirigisme < 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_command_cooperative_economy }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_cooperative_economy < 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_command_cooperative_economy < 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_fossil_expansion_moratorium }
@@ -21827,8 +22032,9 @@ te_pa_gen_law_index_law_free_trade = 54
 te_pa_gen_law_index_law_protectionism = 55
 te_pa_gen_law_index_law_mercantilism = 56
 
-# Scope: a company. Its stance (-2 to 2) on the law its country's petition is about (the owner's
+# Scope: a company. Its side (-2 to 2) on the law its country's petition is about (the owner's
 # te_pa_pt_law, the law table's number): who stands for and against a petition for a law; 0 with none.
+# Its stance, or its side where the law could outlaw a cartel or take a charter (te_pa_gen_side_<law>, #2188).
 te_pa_gen_stance_petition = {
 	value = 0
 	if = { limit = { owner = { var:te_pa_pt_law ?= 1 } } value = te_pa_gen_stance_law_traditionalism }
@@ -21836,9 +22042,9 @@ te_pa_gen_stance_petition = {
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 3 } } value = te_pa_gen_stance_law_agrarianism }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 4 } } value = te_pa_gen_stance_law_industry_banned }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 5 } } value = te_pa_gen_stance_law_extraction_economy }
-	else_if = { limit = { owner = { var:te_pa_pt_law ?= 6 } } value = te_pa_gen_stance_law_laissez_faire }
-	else_if = { limit = { owner = { var:te_pa_pt_law ?= 7 } } value = te_pa_gen_stance_law_cooperative_ownership }
-	else_if = { limit = { owner = { var:te_pa_pt_law ?= 8 } } value = te_pa_gen_stance_law_command_economy }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 6 } } value = te_pa_gen_side_law_laissez_faire }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 7 } } value = te_pa_gen_side_law_cooperative_ownership }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 8 } } value = te_pa_gen_side_law_command_economy }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 9 } } value = te_pa_gen_stance_law_no_workers_rights }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 10 } } value = te_pa_gen_stance_law_regulatory_bodies }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 11 } } value = te_pa_gen_stance_law_worker_protections }
@@ -21856,10 +22062,10 @@ te_pa_gen_stance_petition = {
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 23 } } value = te_pa_gen_stance_law_pro_capital_ministry_of_labor }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 24 } } value = te_pa_gen_stance_law_guilds_chartered_monopolies }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 25 } } value = te_pa_gen_stance_law_freedom_of_contract }
-	else_if = { limit = { owner = { var:te_pa_pt_law ?= 26 } } value = te_pa_gen_stance_law_trust_busting }
-	else_if = { limit = { owner = { var:te_pa_pt_law ?= 27 } } value = te_pa_gen_stance_law_regulated_utilities }
-	else_if = { limit = { owner = { var:te_pa_pt_law ?= 28 } } value = te_pa_gen_stance_law_dirigisme }
-	else_if = { limit = { owner = { var:te_pa_pt_law ?= 29 } } value = te_pa_gen_stance_law_command_cooperative_economy }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 26 } } value = te_pa_gen_side_law_trust_busting }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 27 } } value = te_pa_gen_side_law_regulated_utilities }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 28 } } value = te_pa_gen_side_law_dirigisme }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 29 } } value = te_pa_gen_side_law_command_cooperative_economy }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 30 } } value = te_pa_gen_stance_law_unrestricted_extraction }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 31 } } value = te_pa_gen_stance_law_fossil_expansion_moratorium }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 32 } } value = te_pa_gen_stance_law_managed_fossil_phaseout }
@@ -22285,6 +22491,24 @@ te_pa_gen_ig_petition_stance = {
 		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < disapprove } } value = -2 }
 		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < neutral } } value = -1 }
 	}
+}
+
+# Issue #2202. Scope: a country. The law table's number of the first law in force that forbids monopolies
+# (MONOPOLY_FORBIDDING's order), 0 when none: a charter's lines name it (te_pa_l_law, te_pa_ledger_law).
+te_pa_gen_forbidding_law_index = {
+	value = 0
+	if = { limit = { has_law = law_type:law_trust_busting } value = 26 }
+	else_if = { limit = { has_law = law_type:law_laissez_faire } value = 6 }
+}
+
+# Issue #2202. Scope: a country. Which laws that forbid monopolies are in force, a bit a law in
+# MONOPOLY_FORBIDDING's order (1, 2, 4, ...), 0 when none. te_pa_ch_keep_all stamps it on the country
+# (te_pa_ch_laws); the charter_grandfathered self-check reads no firm of a country where it has changed
+# since (a law joining or replacing the other strips the monopolies again: te_pa_ch_sc_clean).
+te_pa_gen_forbidding_law_set = {
+	value = 0
+	if = { limit = { has_law = law_type:law_trust_busting } add = 1 }
+	if = { limit = { has_law = law_type:law_laissez_faire } add = 2 }
 }
 
 # Scope: a country. The number of the technology it is researching (every researchable technology by key, from 1),
@@ -23133,7 +23357,9 @@ te_pa_gen_fv_law_group = {
 # 2026-11-30, 1836 Britain: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098; vanilla's own estimate of a
 # law's chance, law_estimated_pass_chance in negotiation_values.txt, is the first less the second). The block form
 # takes target = law_type:<law>; any other key is accepted silently and reads 0, so test_private_actors_campaign.py
-# holds every read here to these two forms. A law in force or one that cannot be enacted reads 0.05 to advance.
+# holds every read here to these two forms. A law in force or one that cannot be enacted read 0.05 to advance there:
+# not an engine floor but the mod's spare-authority bonus (legislative_efficiency, country_law_enactment_success_add
+# 0.05 in full at production twice usage), so such a law reads 0 to 0.05 by the country's spare authority.
 # The movements (te_pa_gen_<want|pt>_against = { TEST }, te_pa_gen_<want|pt>_mv_<for|against> = { TEST SAVE }): a
 # political movement of the country whose stance on the law, against the law in force in its group
 # (law_enactment_stance), is below neutral (against) or above it (for), and which passes the movement trigger TEST.
@@ -23567,4 +23793,109 @@ te_pa_gen_mv_state_support = {
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 43 } value = modifier:state_pop_support_movement_transhumanist_mult }
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 44 } value = modifier:state_pop_support_movement_utilitarian_mult }
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 45 } value = modifier:state_pop_support_movement_yugoslav_national_mult }
+}
+
+# Scope: a political movement, a movement actor, inside its turn (the chassis design § 7.2,
+# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md), with its voice saved as scope:te_pa_exec_now:
+# its most popular supporting character, else the leader of the interest group it influences most. The voice's
+# temperament on each axis, from the tables te_pa_gen_temper_<axis> reads (private_actors_config.TRAIT_TEMPERAMENT
+# and IDEOLOGY_TEMPERAMENT), summed and clamped to -1..1; 0 with no voice, as a firm with no executive reads.
+
+te_pa_gen_ma_temper_bold = {
+	value = 0
+	scope:te_pa_exec_now ?= {
+		if = { limit = { has_trait = ambitious } add = 1 }
+		if = { limit = { has_trait = arrogant } add = 0.5 }
+		if = { limit = { has_trait = brave } add = 0.5 }
+		if = { limit = { has_trait = cautious } add = -1 }
+		if = { limit = { has_trait = compliant } add = -0.5 }
+		if = { limit = { has_trait = imperious } add = 0.5 }
+		if = { limit = { has_trait = innovative } add = 0.5 }
+		if = { limit = { has_trait = meticulous } add = -0.5 }
+		if = { limit = { has_trait = reckless } add = 1 }
+		if = { limit = { has_trait = reserved } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_corporate } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_modernizer_leader } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_optimist_transhumanist } add = 0.5 }
+	}
+	min = -1
+	max = 1
+}
+
+te_pa_gen_ma_temper_force = {
+	value = 0
+	scope:te_pa_exec_now ?= {
+		if = { limit = { has_trait = compliant } add = -0.5 }
+		if = { limit = { has_trait = cruel } add = 0.5 }
+		if = { limit = { has_trait = imperious } add = 0.5 }
+		if = { limit = { has_trait = ruthless } add = 0.5 }
+		if = { limit = { has_trait = tactful } add = -0.5 }
+		if = { limit = { has_trait = wrathful } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_authoritarian } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_bonapartist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_ethno_nationalist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_fascist } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_humanitarian } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_humanitarian_royalist } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_jingoist_leader } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_pacifist } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_shojoi } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_slaver } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_vanguardist } add = 0.5 }
+	}
+	min = -1
+	max = 1
+}
+
+te_pa_gen_ma_temper_patern = {
+	value = 0
+	scope:te_pa_exec_now ?= {
+		if = { limit = { has_trait = cruel } add = -0.5 }
+		if = { limit = { has_trait = honorable } add = 0.5 }
+		if = { limit = { has_trait = pious } add = 0.5 }
+		if = { limit = { has_trait = ruthless } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_abolitionist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_authoritarian } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_corporate } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_corporatist_leader } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_environmentalists } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_fascist } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_feminist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_humanitarian } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_humanitarian_royalist } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_integralist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_land_reformer } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_market_liberal } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_reformer } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_slaver } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_state_socialist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_theocrat } add = 1 }
+	}
+	min = -1
+	max = 1
+}
+
+te_pa_gen_ma_temper_attach = {
+	value = 0
+	scope:te_pa_exec_now ?= {
+		if = { limit = { has_trait = bigoted } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_anarchist } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_anti_colonialist_leader } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_bonapartist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_communist_leader } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_ethno_nationalist } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_fascist } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_integralist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_jingoist_leader } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_mitogaku } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_multicultural } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_multicultural_inclusive } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_protectionist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_radical } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_shojoi } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_sovereignist_leader } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_vanguardist } add = -0.5 }
+	}
+	min = -1
+	max = 1
 }

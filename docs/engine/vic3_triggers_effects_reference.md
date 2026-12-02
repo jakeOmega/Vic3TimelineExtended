@@ -1,9 +1,9 @@
-<!-- Auto-generated from triggers.log + effects.log (engine docs 1.15.2). Do not hand-edit. Run POST /reload after the engine regenerates the source. -->
+<!-- Auto-generated from triggers.log + effects.log (engine docs 1.15.3). Do not hand-edit. Run POST /reload after the engine regenerates the source. -->
 
 # Victoria 3 — Triggers & Effects Compressed Reference
 
-*Auto-generated from 2048 trigger entries and 3667 effect entries.*
-*99 iterator families, 967 standalone triggers, 404 standalone effects.*
+*Auto-generated from 2049 trigger entries and 3667 effect entries.*
+*99 iterator families, 968 standalone triggers, 404 standalone effects.*
 
 ## Reading Guide
 
@@ -228,7 +228,7 @@
 - `has_military_strait_access_through` — Check if the scoped country has military access through every strait owned by the target country → country
 - `has_modifier` — Check if a supported scope has a certain timed modifier Supported scopes: Country, Character, State, Building, InterestGroup, PoliticalMovement, Institution, Front **Value Type**: common/static_mod... (scopes: country, building, character, institution, interest_group, journal_entry, political_movement, power_bloc, state)
 - `has_objective` — Checks if the scoped country has a certain objective type **Value Type**: common/objectives
-- `has_or_is_contesting_state_in_state_region` — Check if country has a state in the state region, or is at war with a country that holds one - i.e.
+- `has_or_is_contesting_state_in_state_region` — Check if country has a state in the state region, or opposes a country that holds one in a war or diplomatic play - i.e.
 - `has_overlapping_interests` — Checks if country in scope has an overlapping interest marker with any of target country's interests → country
 - `has_port_country` — Check if scoped country has at least one port
 - `has_possible_decisions` — Check if a country has any possible Decisions
@@ -363,7 +363,7 @@
 - `number_of_possible_decisions` — The number of possible Descision a Country can take
 - `overlord_can_decrease_subject_autonomy` — Check if an overlord can decrease a subject autonomy
 - `owes_obligation_to` — Checks if country in scope owes a obligation to event target → country
-- `owns_entire_or_is_contesting_state_region` — Check if country owns the entire region, or is at war with a country that holds a state in it - i.e.
+- `owns_entire_or_is_contesting_state_region` — Check if country owns the entire region, or opposes a country that holds a state in it in a war or diplomatic play - i.e.
 - `owns_entire_state_region` — Check if country owns entire region **Value Type**: map_data/state_regions
 - `owns_entire_state_region_uncontested` — Check if country owns the entire region and no war goal in any of its wars is targeting a state in it **Value Type**: map_data/state_regions
 - `owns_treaty_port_in` — Does country own the treaty port in assigned state region **Value Type**: map_data/state_regions
@@ -573,7 +573,7 @@
 
 - `any/every/ordered/random_sea_node_adjacent_state` → state — Iterate through all states that share a sea node with a state
 
-### Triggers (85)
+### Triggers (86)
 
 - `arable_land` — Check arable land in state
 - `available_jobs` — Checks the state's number of available jobs in non-subsistence buildings
@@ -657,6 +657,7 @@
 - `tax_capacity` — Checks the taxation capacity of the scoped state
 - `tax_capacity_usage` — Checks the taxation capacity usage of the scoped state
 - `total_urbanization` — Compares the total urbanization of a given state/ntotal_urbanization > 5
+- `trade_capacity_delta` — Compares the unused trade capacity of a given state
 - `turmoil` — Compares the turmoil in a given state, i.e.
 - `world_market_access` — Checks the world market access of the scoped state Worldmarket_access > 0.8
 - `years_to_incorporate` — Checks how many years it would take for target country to incorporate scope state

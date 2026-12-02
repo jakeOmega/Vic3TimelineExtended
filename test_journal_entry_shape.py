@@ -456,6 +456,12 @@ MIGRATION_FILE = "common/scripted_effects/te_flat_toggle_migration_effects.txt"
 # permanent reward too: decol_grant_permanent_modifier grants it on the country from the ending's event, after the
 # entry has ended, so the declared copy and the reward never meet; the civil-war sync restores it and the Nation tab
 # lists it. has_modifier sees the reward alone, never the declaration.
+# A helper argument that names a declared key, where the helper's body adds the argument only inside show_as_tooltip
+# (the option's preview, rule 8), so the call previews the key and adds nothing: the solar colonies' choice
+# dispatchers, called by every founding and discovery option (gen_solar_sites.choose_call, MOD = the option's
+# modifier). PreviewOnlyHelperTest holds each body to it.
+PREVIEW_ONLY_ARGS = {("sr_site_choose_spec", "MOD"), ("sr_site_choose_disc", "MOD")}
+
 COUNTRY_COPY = {
     "colonial_empire_solidified_modifier": {
         "events/decolonization_events.txt",
@@ -536,10 +542,37 @@ def misuse_sites(nodes: list[Node], declared: set[str], rel: str) -> list[tuple[
                 continue
             if rel in COUNTRY_COPY.get(node.value, ()) and not entry:
                 continue
+            if (parent, node.key) in PREVIEW_ONLY_ARGS:
+                continue
             out.append((rel, node.line, kind, node.value))
 
     walk(nodes, "", False, False, False)
     return out
+
+
+class PreviewOnlyHelperTest(unittest.TestCase):
+    """Each PREVIEW_ONLY_ARGS helper adds its argument, and only inside show_as_tooltip."""
+
+    def test_the_helper_adds_its_argument_only_in_the_preview(self):
+        for helper, arg in sorted(PREVIEW_ONLY_ARGS):
+            with self.subTest(helper=helper):
+                found = []
+                for path in sorted((ROOT / "common" / "scripted_effects").glob("*.txt")):
+                    rel = path.relative_to(ROOT).as_posix()
+                    if f"\n{helper} = {{" not in path.read_text(encoding="utf-8-sig"):
+                        continue
+                    found += [(rel, node) for node in _parse(path) if node.key == helper]
+                self.assertEqual(len(found), 1, f"{helper} is defined once")
+                rel, node = found[0]
+                placeholder = f"${arg}$"
+                self.assertEqual(misuse_sites([node], {placeholder}, rel), [])
+                # and it does add it there: without the preview, the add is flagged
+                text = (ROOT / rel).read_text(encoding="utf-8-sig")
+                body = text[text.index(f"\n{helper} = {{"):]
+                self.assertIn(f"add_modifier = {{ name = {placeholder} }}", body[:body.index("\n}") + 2])
+                self.assertEqual(misuse_sites(parse_text(f"e = {{ add_modifier = {{ name = {placeholder} }} }}",
+                                                         rel)[0], {placeholder}, rel),
+                                 [(rel, 1, "add_modifier", placeholder)])
 
 
 class ScalingModifierFixtureTest(unittest.TestCase):

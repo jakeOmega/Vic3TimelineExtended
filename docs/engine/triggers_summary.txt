@@ -1,4 +1,4 @@
-# Auto-generated from triggers.log (engine docs 1.15.2). Do not hand-edit. Run POST /reload after the engine regenerates the source.
+# Auto-generated from triggers.log (engine docs 1.15.3). Do not hand-edit. Run POST /reload after the engine regenerates the source.
 # Regional iterators (<any|every|random|ordered>_<type>_in_<geographic_region>) carry a fixed description: the engine dump prints unrelated script there, reshuffled on every dump.
 
 none|active_lens|Checks if the specified lens is open
@@ -1388,7 +1388,7 @@ interest_group|has_negotiated|Checks whether the interest group has finished neg
 country|has_objective|Checks if the scoped country has a certain objective type **Value Type**: common/objectives
 pop|has_ongoing_assimilation|Checks if the scoped pop has ongoing cultural assimilation
 pop|has_ongoing_conversion|Checks if the scoped pop has ongoing religious conversion
-country|has_or_is_contesting_state_in_state_region|Check if country has a state in the state region, or is at war with a country that holds one - i.e.
+country|has_or_is_contesting_state_in_state_region|Check if country has a state in the state region, or opposes a country that holds one in a war or diplomatic play - i.e.
 country|has_overlapping_interests|Checks if country in scope has an overlapping interest marker with any of target country's interests
 container|has_parent|True if the script container in scope has a parent
 amendment_type|has_parent_law|Check if the amendment type has a parent law
@@ -1836,7 +1836,7 @@ military_formation|organization|Compares the Organization of the Military Format
 military_formation|organization_target|Compares the target Organization of the Military Formation in scope
 country|overlord_can_decrease_subject_autonomy|Check if an overlord can decrease a subject autonomy
 country|owes_obligation_to|Checks if country in scope owes a obligation to event target
-country|owns_entire_or_is_contesting_state_region|Check if country owns the entire region, or is at war with a country that holds a state in it - i.e.
+country|owns_entire_or_is_contesting_state_region|Check if country owns the entire region, or opposes a country that holds a state in it in a war or diplomatic play - i.e.
 country|owns_entire_state_region|Check if country owns entire region **Value Type**: map_data/state_regions
 country|owns_entire_state_region_uncontested|Check if country owns the entire region and no war goal in any of its wars is targeting a state in it **Value Type**: map_data/state_regions
 country|owns_treaty_port_in|Does country own the treaty port in assigned state region **Value Type**: map_data/state_regions
@@ -2011,6 +2011,7 @@ country|total_population_share|Compares the total population of a given country'
 pop|total_size|Compares the total size of the scoped pop
 state|total_urbanization|Compares the total urbanization of a given state/ntotal_urbanization > 5
 power_bloc|total_used_principle_levels|Compare a power bloc's total number of active principle levels power_bloc
+state|trade_capacity_delta|Compares the unused trade capacity of a given state
 character|trait_value|Compares the character's total trait value
 country|transfer_money_gross_income|Does the country have this amount of gross income (income before expenses) from money transfer treaties
 country|transfer_money_net_income|Does the country have this amount of net income (income after expenses) from money transfer treaties

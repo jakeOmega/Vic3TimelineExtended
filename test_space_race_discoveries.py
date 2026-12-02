@@ -268,10 +268,13 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(value(options[0][1], 'default_option'), 'yes')
             for _, option in options:
                 self.assertIn(value(option, 'name'), loc_keys)
+                # The outcome is recorded by sr_site_choose_disc with its modifier (MOD) and
+                # its tooltip (TT, the boon's under simple and full colonies).
                 chosen = [key for key in option if key.startswith('sr_site_choose_')]
-                self.assertEqual(len(chosen), 1)
-                self.assertEqual(value(option, chosen[0]), 'yes')
-                mod = chosen[0][len('sr_site_choose_'):]
+                self.assertEqual(chosen, ['sr_site_choose_disc'])
+                args = value(option, chosen[0])
+                mod = value(args, 'MOD')
+                self.assertEqual(value(args, 'TT'), f'{mod}_tt')
                 self.assertIn(mod, self.modifiers)
                 self.assertIn(mod, declared)
                 self.assertIn(mod, loc_keys)

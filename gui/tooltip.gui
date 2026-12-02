@@ -230,7 +230,10 @@ types TooltipTypes
 					DefaultTooltipTextBox = {
 						margin_top = 10
 						text = "RIGHT_CLICK_TO_OPEN_CONTEXT_MENU"
-						visible = "[CanOpenRightClickContextMenu]"
+
+						block "context_menu_prompt_visibility" {
+							visible = "[CanOpenRightClickContextMenu]"
+						}
 					}
 
 					DefaultTooltipTextBox = {

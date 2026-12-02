@@ -124,8 +124,13 @@ te_pa_lab_spare_value = {
 	add = te_pa_lab_cost_value
 }
 # Company scope. Its ceiling: 40, +20 Favored / -20 Restrained, +20 under the Ministry of Science, +20 Strict IP
-# Protection / -20 No IP Protection, Creative Commons or Open-Source Innovation, less pressure from rivals, 0 to 100.
+# Protection / -20 No IP Protection, Creative Commons or Open-Source Innovation, 0 to 100 (te_pa_lab_ceiling_bare);
+# less pressure from rivals (issue #2160, te_pa_rv_cut_lab: never below te_pa_rv_floor).
 te_pa_lab_ceiling_value = {
+	value = te_pa_lab_ceiling_bare
+	subtract = te_pa_rv_cut_lab
+}
+te_pa_lab_ceiling_bare = {
 	value = te_pa_ceiling_common
 	if = { limit = { owner = { has_law = law_type:law_ministry_of_science } } add = te_pa_ceiling_lab_mos }
 	if = { limit = { owner = { has_law = law_type:law_strict_ip_protection } } add = te_pa_ceiling_lab_ip }

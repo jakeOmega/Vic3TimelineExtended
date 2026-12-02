@@ -129,7 +129,7 @@ cb_disable_open_market_ops = {
 		if = { limit = { banking_ai_hold_cb_open_market_ops = yes banking_stance_is_tight = no } multiply = 0 }
 	}
 	possible = { banking_tool_omo_active = yes }
-	effect = { banking_effect_cb_disable_open_market_ops = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_open_market_ops MODIFIER = banking_open_market_ops } }
 }
 
 cb_countercyclical_buffer = {
@@ -178,7 +178,7 @@ cb_disable_countercyclical_buffer = {
 		if = { limit = { banking_ai_hold_cb_countercyclical_buffer = yes } multiply = 0 }
 	}
 	possible = { banking_tool_buffer_active = yes }
-	effect = { banking_effect_cb_disable_countercyclical_buffer = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_countercyclical_buffer MODIFIER = banking_countercyclical_capital_buffer } }
 }
 
 cb_expand_deposit_guarantee = {
@@ -277,7 +277,7 @@ cb_disable_directed_credit_infrastructure = {
 		if = { limit = { banking_ai_hold_cb_directed_credit_infrastructure = yes } multiply = 0 }
 	}
 	possible = { banking_tool_directed_active = yes }
-	effect = { banking_effect_cb_disable_directed_credit_infrastructure = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_directed_credit_infrastructure MODIFIER = banking_directed_credit_infrastructure } }
 }
 
 cb_emergency_liquidity_program = {
@@ -373,7 +373,7 @@ cb_disable_moral_suasion = {
 		if = { limit = { banking_cycle_is_boom = yes } add = 15 }
 	}
 	possible = { banking_tool_moral_suasion_active = yes }
-	effect = { banking_effect_cb_disable_moral_suasion = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_moral_suasion MODIFIER = banking_moral_suasion } }
 }
 
 cb_raise_margin_requirements = {
@@ -421,7 +421,7 @@ cb_disable_raise_margin_requirements = {
 		if = { limit = { banking_ai_hold_cb_raise_margin_requirements = yes } multiply = 0 }
 	}
 	possible = { banking_tool_margin_req_active = yes }
-	effect = { banking_effect_cb_disable_raise_margin_requirements = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_raise_margin_requirements MODIFIER = banking_raise_margin_requirements } }
 }
 
 # Capital controls are the trilemma's third corner (monetary_policy_design.md
@@ -594,7 +594,7 @@ cb_disable_export_credit_facility = {
 		if = { limit = { banking_ai_hold_cb_export_credit_facility = yes } multiply = 0 }
 	}
 	possible = { banking_tool_export_credit_active = yes }
-	effect = { banking_effect_cb_disable_export_credit_facility = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_export_credit_facility MODIFIER = banking_export_credit_facility } }
 }
 
 cb_asset_relief_program = {
@@ -641,7 +641,7 @@ cb_disable_asset_relief_program = {
 		if = { limit = { banking_ai_hold_cb_asset_relief_program = yes } multiply = 0 }
 	}
 	possible = { banking_tool_asset_relief_active = yes }
-	effect = { banking_effect_cb_disable_asset_relief_program = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_asset_relief_program MODIFIER = banking_asset_relief_program } }
 }
 
 # ---- 2026-09-23 expansion ---------------------------------------------------
@@ -687,7 +687,7 @@ cb_disable_directed_credit_heavy_industry = {
 		if = { limit = { banking_ai_hold_cb_directed_credit_heavy_industry = yes } multiply = 0 }
 	}
 	possible = { banking_tool_directed_credit_heavy_industry_active = yes }
-	effect = { banking_effect_cb_disable_directed_credit_heavy_industry = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_directed_credit_heavy_industry MODIFIER = banking_directed_credit_heavy_industry } }
 }
 
 cb_directed_credit_agriculture = {
@@ -726,7 +726,7 @@ cb_disable_directed_credit_agriculture = {
 		if = { limit = { banking_ai_hold_cb_directed_credit_agriculture = yes } multiply = 0 }
 	}
 	possible = { banking_tool_directed_credit_agriculture_active = yes }
-	effect = { banking_effect_cb_disable_directed_credit_agriculture = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_directed_credit_agriculture MODIFIER = banking_directed_credit_agriculture } }
 }
 
 cb_directed_credit_armaments = {
@@ -765,7 +765,7 @@ cb_disable_directed_credit_armaments = {
 		if = { limit = { banking_ai_hold_cb_directed_credit_armaments = yes } multiply = 0 }
 	}
 	possible = { banking_tool_directed_credit_armaments_active = yes }
-	effect = { banking_effect_cb_disable_directed_credit_armaments = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_directed_credit_armaments MODIFIER = banking_directed_credit_armaments } }
 }
 
 cb_directed_credit_electrification = {
@@ -804,7 +804,7 @@ cb_disable_directed_credit_electrification = {
 		if = { limit = { banking_ai_hold_cb_directed_credit_electrification = yes } multiply = 0 }
 	}
 	possible = { banking_tool_directed_credit_electrification_active = yes }
-	effect = { banking_effect_cb_disable_directed_credit_electrification = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_directed_credit_electrification MODIFIER = banking_directed_credit_electrification } }
 }
 
 cb_reserve_requirements = {
@@ -869,7 +869,7 @@ cb_disable_reserve_requirements = {
 		if = { limit = { banking_ai_hold_cb_reserve_requirements = yes } multiply = 0 }
 	}
 	possible = { banking_tool_reserve_requirements_active = yes }
-	effect = { banking_effect_cb_disable_reserve_requirements = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_reserve_requirements MODIFIER = banking_reserve_requirements } }
 }
 
 cb_bank_holiday = {
@@ -956,7 +956,7 @@ cb_disable_bail_in_regime = {
 		if = { limit = { banking_ai_hold_cb_bail_in_regime = yes } multiply = 0 }
 	}
 	possible = { banking_tool_bail_in_regime_active = yes }
-	effect = { banking_effect_cb_disable_bail_in_regime = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_bail_in_regime MODIFIER = banking_bail_in_regime } }
 }
 
 
@@ -6403,7 +6403,7 @@ cb_disable_restrict_inflows = {
 	desc = "CB_DISABLE_RESTRICT_INFLOWS_DESC"
 	visible = { is_ai = yes banking_tool_restrict_inflows_active = yes }
 	possible = { banking_tool_restrict_inflows_active = yes }
-	effect = { banking_effect_cb_disable_restrict_inflows = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_restrict_inflows MODIFIER = banking_restrict_inflows } }
 	ai_chance = { value = 0 if = { limit = { banking_ai_core_cb_restrict_inflows = no } add = 60 } }
 }
 
@@ -6454,7 +6454,7 @@ cb_disable_fx_surrender = {
 	desc = "CB_DISABLE_FX_SURRENDER_DESC"
 	visible = { is_ai = yes banking_tool_fx_surrender_active = yes }
 	possible = { banking_tool_fx_surrender_active = yes }
-	effect = { banking_effect_cb_disable_fx_surrender = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_fx_surrender MODIFIER = banking_fx_surrender } }
 	ai_chance = { value = 0 if = { limit = { banking_ai_core_cb_fx_surrender = no } add = 60 } }
 }
 

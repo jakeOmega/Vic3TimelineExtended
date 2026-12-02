@@ -5893,7 +5893,7 @@ REPLACE:ideology_moralist = {
 	lawgroup_church_and_state = {
 		law_state_religion = strongly_approve
 		law_freedom_of_conscience = neutral
-		law_total_separation = strongly_disapprove
+		law_total_separation = disapprove
 		law_state_atheism = strongly_disapprove
 	}
 }
@@ -10445,7 +10445,7 @@ REPLACE:ideology_shinto_moralist = {
 	lawgroup_church_and_state = {
 		law_state_religion = strongly_approve
 		law_freedom_of_conscience = neutral
-		law_total_separation = strongly_disapprove
+		law_total_separation = disapprove
 		law_state_atheism = strongly_disapprove
 	}
 }
@@ -10561,7 +10561,7 @@ REPLACE:ideology_buddhist_moralist = {
 	lawgroup_church_and_state = {
 		law_state_religion = strongly_approve
 		law_freedom_of_conscience = neutral
-		law_total_separation = strongly_disapprove
+		law_total_separation = disapprove
 		law_state_atheism = strongly_disapprove
 	}
 }
@@ -10624,7 +10624,7 @@ REPLACE:ideology_hindu_moralist = {
 	lawgroup_church_and_state = {
 		law_state_religion = strongly_approve
 		law_freedom_of_conscience = neutral
-		law_total_separation = strongly_disapprove
+		law_total_separation = disapprove
 		law_state_atheism = strongly_disapprove
 	}
 	lawgroup_bureaucracy = {
@@ -15899,6 +15899,13 @@ REPLACE:ideology_revolutionary_socialist_movement = {
 	}
 	lawgroup_economic_system = {
 		law_cooperative_ownership = approve
+		law_command_economy = approve
+		law_interventionism = neutral
+		law_agrarianism = disapprove
+		law_traditionalism = strongly_disapprove
+		law_laissez_faire = disapprove
+		law_industry_banned = strongly_disapprove
+		law_extraction_economy = strongly_disapprove
 	}
 	lawgroup_labour_associations = {
 		law_combination_acts = strongly_disapprove
@@ -20101,7 +20108,7 @@ REPLACE:ideology_montenegrin_moralist = {
 	lawgroup_church_and_state = {
 		law_state_religion = strongly_approve
 		law_freedom_of_conscience = neutral
-		law_total_separation = strongly_disapprove
+		law_total_separation = disapprove
 		law_state_atheism = strongly_disapprove
 	}
 	lawgroup_policing = {
@@ -20896,7 +20903,6 @@ REPLACE:ideology_ilustrado = {
 	}
 	lawgroup_internal_security = {
 		law_guaranteed_liberties = approve
-		law_national_guard = neutral
 		law_no_home_affairs = neutral
 		law_national_guard = disapprove
 		law_secret_police = strongly_disapprove

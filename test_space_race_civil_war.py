@@ -279,14 +279,14 @@ class RewardTests(unittest.TestCase):
         self.assertEqual(synced, defined)
 
     def test_colony_modifiers_are_recorded(self):
-        # Each option records its specialization (sr_site_choose_<modifier>), and
+        # Each option records its specialization (sr_site_choose_spec), and
         # the entry declares it while the holder's <modifier>_held is set (1.15
         # scaling modifiers, #1404). A revolution's winner inherits the variables,
         # so nothing has to put the modifier back: no option adds one, and the
         # entry's backstop no longer lists them.
         text = _read("events", "space_race_colony_events.txt")
         self.assertNotRegex(text, r"je:je_space_race_solar_colonization\s*=\s*\{\s*add_modifier")
-        granted = re.findall(r"sr_site_choose_(\w+) = yes", text)
+        granted = re.findall(r"\bsr_site_choose_spec = \{ MOD = (\w+) ", text)
         self.assertEqual(len(granted), 80)  # two for each of the 40 worlds
         declared = _read("common", "journal_entries", "sr_sites_generated.txt")
         for modifier in granted:

@@ -60,6 +60,18 @@ def block(text, name):
     return text[start:i - 1]
 
 
+def call_body(text, call):
+    """The body a call runs: a merge's own effect (`name = yes`), or a shared one with its arguments filled in
+    (`te_cmg_start_gated = { MERGE = german RESULT = cm_german }`), as the engine fills a parameterized effect's
+    $ARG$s. The generator names each call (gen.census_call, settle_call, start_call)."""
+    name, _, rest = call.partition(" = ")
+    body = block(text, name)
+    if body is not None and rest != "yes":
+        for key, value in re.findall(r"(\w+) = (\S+)", rest.strip("{} ")):
+            body = body.replace("$%s$" % key, value)
+    return body
+
+
 def squash(text):
     return re.sub(r"\s+", " ", text).strip()
 
@@ -179,14 +191,14 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
 
     def test_every_merge_has_a_census_and_a_wanted_trigger(self):
         for merge in cfg.MERGES:
-            self.assertIsNotNone(block(self.effects, "te_cmg_census_" + merge.key), merge.key)
+            self.assertIsNotNone(call_body(self.effects, gen.census_call(merge)), merge.key)
             self.assertIsNotNone(block(self.effects, "te_cmg_census_%s_country" % merge.key), merge.key)
             self.assertIsNotNone(block(self.triggers, "te_cmg_%s_census_wanted" % merge.key), merge.key)
 
     def test_each_merge_is_censused_once_under_its_wanted_trigger(self):
         census_all = squash(block(self.effects, "te_cmg_census_all"))
         for merge in cfg.MERGES:
-            call = "te_cmg_census_%s = yes" % merge.key
+            call = gen.census_call(merge)
             self.assertEqual(census_all.count(call), 1, merge.key)
             self.assertIn(
                 "if = { limit = { te_cmg_%s_census_wanted = yes } %s }" % (merge.key, call), census_all, merge.key
@@ -200,7 +212,7 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
             body = squash(block(self.triggers, "te_cmg_%s_census_wanted" % merge.key))
             key = merge.key
             self.assertIn(
-                "if = { limit = { te_cmg_%s_census_wanted = yes } te_cmg_census_%s = yes }" % (key, key), census_all, key
+                "if = { limit = { te_cmg_%s_census_wanted = yes } te_cmg_census = { MERGE = %s } }" % (key, key), census_all, key
             )
             idle = "NOR = { global_var:te_cm_state_%s ?= 1 global_var:te_cm_state_%s ?= 2 } " % (key, key)
             self.assertIn(idle + "any_country = { te_cmg_%s_is_candidate = yes }" % key, body, key)
@@ -225,7 +237,7 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
 
     def test_the_idle_branch_walks_candidates_and_the_other_only_the_starter(self):
         for merge in cfg.MERGES:
-            body = squash(block(self.effects, "te_cmg_census_" + merge.key))
+            body = squash(call_body(self.effects, gen.census_call(merge)))
             key = merge.key
             self.assertIn(
                 "if = { limit = { NOR = { global_var:te_cm_state_%s ?= 1 global_var:te_cm_state_%s ?= 2 } } "
@@ -256,7 +268,7 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
             head = "if = { limit = { NOT = { has_global_variable = te_cm_switched_%s } %s }" % (culture, wanted)
             self.assertIn(head, census_all, culture)
         # Measured before any merge's census reads it.
-        self.assertLess(census_all.rindex("te_cm_census_culture"), census_all.index("te_cmg_census_"))
+        self.assertLess(census_all.rindex("te_cm_census_culture"), census_all.index("te_cmg_census = "))
 
     def test_a_joined_part_is_walked_with_its_merges_result(self):
         # R22: one walk per culture; a culture that joined a merge is walked together with that

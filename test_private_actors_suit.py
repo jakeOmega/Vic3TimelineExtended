@@ -17,7 +17,10 @@ cannot influence it? Maybe we should allow spending authority to influence the r
   a case ends clears its pressure; an AI government presses only what its free authority carries (PressureTest);
 - the three hovers (Bring Suit, the card's line while the case runs, a petition's Grant) print the chance and its
   terms, each under the long-tooltip audit's 500; the three buttons on the cartel's card (HoverTest);
-- no is_ai in the outcome; the approval cost of a state action never applies a modifier under 1 (OutcomeTest).
+- no is_ai in the outcome; the approval cost of a state action never applies a modifier under 1 (OutcomeTest);
+- pa5 (the owner, 2026-12-01): the Ministry of Consumer Protection's 5 a level in a suit against an unlawful cartel,
+  the Ministry of Labor's 5 a level up or down in a labor case by its law, neither scaled by the court's share, and
+  the PR's tables (MinistryTest); a sure case, at 95 before pressure, is not pressed (PressureTest).
 
 Run: .venv/bin/python -m pytest test_private_actors_suit.py -q
 """
@@ -238,6 +241,8 @@ class Engine:
             return s is self.root
         if key == "has_modifier":
             return (id(s), arg) in self.modifiers
+        if key == "has_law":
+            return arg.removeprefix("law_type:") in getattr(s, "laws", ())
         if key.startswith("var:") and op == "?=":
             return key[4:] in s.vars and float(s.vars[key[4:]]) == self.ev(arg, s)
         if op == "=" and arg in ("yes", "no"):
@@ -320,11 +325,56 @@ class Engine:
                 raise NotImplementedError(f"effect key {key}")
 
 
-def country(ji=None, authority=0.0, firms=()):
+def top_blocks(rel_glob: str) -> dict:
+    """{entity: [its blocks' text]} over the mod's files matching a glob: every top-level definition and INJECT of it."""
+    out = {}
+    for path in sorted(ROOT.glob(rel_glob)):
+        body = no_comments(path.read_text(encoding="utf-8-sig"))
+        for m in re.finditer(r"(?m)^(?:INJECT:|REPLACE:)?(\w+) = \{", body):
+            depth, i = 0, m.end() - 1
+            for j in range(i, len(body)):
+                depth += {"{": 1, "}": -1}.get(body[j], 0)
+                if depth == 0:
+                    out.setdefault(m.group(1), []).append(body[i:j + 1])
+                    break
+    return out
+
+
+def carried(rel_glob: str, entity: str, field: str) -> float:
+    """What an entity (a law, an institution) carries of a modifier field, over all its blocks."""
+    blocks = top_blocks(rel_glob).get(entity, [])
+    return sum(float(n) for block in blocks for n in re.findall(rf"\b{field} = (-?[\d.]+)", block))
+
+
+CARTEL_FIELD = "country_cartel_suit_chance_add"
+LABOR_FIELD = "country_labor_case_chance_add"
+CONN_FIELD = "country_firm_connections_in_court_mult"
+# the carriers' sizes, a level of investment (pa5: one source each, the institution and the laws)
+CARTEL_SIZE = carried("common/institutions/*.txt", "institution_ministry_of_consumer_protection", CARTEL_FIELD)
+LABOR_SIZES = {law: carried("common/laws/*.txt", law, LABOR_FIELD)
+               for law in ("law_pro_labor_ministry_of_labor", "law_pro_capital_ministry_of_labor")}
+CONN_LAWS = ("law_neocameralism", "law_contracted_administration", "law_oligarchy", "law_wealth_voting",
+             "law_hereditary_bureaucrats")
+CONN_WEIGHTS = {law: carried("common/laws/*.txt", law, CONN_FIELD) for law in CONN_LAWS}
+# vanilla's variants of two of them carry their parent's line (test_law_variant_parity.py holds every variant to it)
+CONN_VARIANTS = {"law_crownland_diets": "law_hereditary_bureaucrats", "law_organic_regulation": "law_oligarchy"}
+
+
+def country(ji=None, authority=0.0, firms=(), ministry=0, labor_ministry=0, laws=(), conn_mult=None):
+    """A country: its Judicial Independence, free authority, levels of investment in the Ministry of Consumer
+    Protection and the Ministry of Labor (the engine's quoted reads, stood in for), the laws it holds, and the modifier
+    sums those give (the carriers' sizes; conn_mult, where given, in place of the laws' Connections weight)."""
     c = Scope("country", companies=firms)
     if ji is not None:
         c.vars["te_judicial_independence"] = ji
     c.values["te_pa_free_authority"] = authority
+    c.values["te_pa_consumer_ministry_level"] = ministry
+    c.values["te_pa_labor_ministry_level"] = labor_ministry
+    c.laws = set(laws)
+    c.values[f"modifier:{CARTEL_FIELD}"] = ministry * CARTEL_SIZE
+    c.values[f"modifier:{LABOR_FIELD}"] = labor_ministry * sum(LABOR_SIZES.get(law, 0) for law in laws)
+    c.values[f"modifier:{CONN_FIELD}"] = (sum(CONN_WEIGHTS.get(law, 0) for law in laws)
+                                          if conn_mult is None else conn_mult)
     for f in firms:
         f.owner = c
     return c
@@ -338,10 +388,12 @@ def firm(cartel=76.0, conn=26.0, reg=0.0, reg_known=1, month=0, **vars):
     return f
 
 
-def expected(cartel, conn, reg, ji, avg_authority, reg_seen=True):
-    """The owner's terms (centered at the coordinator's 50, accepted by the owner), in Python."""
+def expected(cartel, conn, reg, ji, avg_authority, reg_seen=True, ministry=0, conn_weight=1.0):
+    """The owner's terms (centered at the coordinator's 50, accepted by the owner), in Python, with the Ministry of
+    Consumer Protection's 5 a level (the owner, 2026-12-01) outside the court's share, and the Connections weighed by
+    the laws (pa5: 1 to 2)."""
     sway = (100 - ji) / 100
-    raw = (50 + 0.5 * (cartel - 50) - 0.3 * (conn + (reg if reg_seen else 0)) * sway
+    raw = (50 + 0.5 * (cartel - 50) + 5 * ministry - 0.3 * (conn * conn_weight + (reg if reg_seen else 0)) * sway
            + avg_authority / 100 * 20 * sway)
     return float(min(95, max(5, int(raw + 0.5))))
 
@@ -465,6 +517,348 @@ class ChanceTest(unittest.TestCase):
                     self.assertEqual(Engine().ev("te_pa_case_chance_value", f), chance)
 
 
+def ministry_max(institution: str) -> int:
+    """The most levels of investment an institution can reach: what every law and technology adds to its maximum."""
+    pattern = re.compile(rf"country_institution_{institution}_max_investment_add = (\d+)")
+    by_law = [int(n) for path in (ROOT / "common/laws").glob("*.txt")
+              for n in pattern.findall(no_comments(path.read_text(encoding="utf-8-sig")))]
+    by_tech = [int(n) for path in (ROOT / "common/technology").rglob("*.txt")
+               for n in pattern.findall(no_comments(path.read_text(encoding="utf-8-sig")))]
+    # the laws of one group hold the institution one at a time: the largest of them, and every technology
+    return max(by_law) + sum(by_tech)
+
+
+class MinistryTest(unittest.TestCase):
+    """pa5 (the owner, 2026-12-01): the Ministry of Consumer Protection adds 5 a level to a cartel suit's chance where
+    the law forbids the cartel; the Ministry of Labor moves a labor case's 5 a level, up under Pro-Labor and down
+    under Pro-Capital. Each is part of the case, not influence (the court's share does not scale it), read at the
+    verdict, and held only by the chance's 5-95. The tables are the PR's "Intended balance"."""
+
+    PRO_LABOR, PRO_CAPITAL = "law_pro_labor_ministry_of_labor", "law_pro_capital_ministry_of_labor"
+
+    def test_the_carriers_and_the_reads(self):
+        """pa5 (the owner, 2026-12-01: "so you can see the effect from the institution"): each size sits on its
+        carrier alone, a registered script-only type the term reads from the country's modifier sum."""
+        values = Engine().VALUES
+        self.assertEqual(CARTEL_SIZE, 5.0)
+        self.assertEqual(LABOR_SIZES, {"law_pro_labor_ministry_of_labor": 5.0, "law_pro_capital_ministry_of_labor": -5.0})
+        for gone in ("te_pa_suit_ministry_per_level", "te_pa_case_labor_ministry_pro_labor",
+                     "te_pa_case_labor_ministry_pro_capital"):
+            self.assertNotIn(gone, values, "the carrier is the one source")
+        self.assertEqual(carried("common/laws/*.txt", "law_no_ministry_of_labor", LABOR_FIELD), 0.0)
+        # the Consumer Protection line on the institution's own modifier (once a level), Labor's on the two laws'
+        # institution_modifier
+        inst = top_blocks("common/institutions/*.txt")["institution_ministry_of_consumer_protection"]
+        self.assertTrue(any(re.search(r"modifier = \{[^{}]*" + CARTEL_FIELD, b) for b in inst))
+        laws = top_blocks("common/laws/*.txt")
+        for law in LABOR_SIZES:
+            self.assertTrue(any(re.search(r"institution_modifier = \{[^{}]*" + LABOR_FIELD, b) for b in laws[law]), law)
+        # the terms read the sums, the has_law branches gone
+        for name, field in (("te_pa_case_ministry_term", CARTEL_FIELD), ("te_pa_case_labor_ministry_term", LABOR_FIELD)):
+            body = no_comments(block(ACTIONS_VALUES, name))
+            with self.subTest(term=name):
+                self.assertIn(f"owner = {{ add = modifier:{field} }}", body)
+                self.assertNotIn("has_law", body)
+                self.assertNotIn("_level", body)
+        # the level by the quoted call form the exposure chance's police and Home Affairs terms use: the self-checks'
+        for name, institution in (("te_pa_consumer_ministry_level", "institution_ministry_of_consumer_protection"),
+                                  ("te_pa_labor_ministry_level", "institution_ministry_of_labor")):
+            self.assertEqual(values[name], [("value", "=", f'"institution_investment_level({institution})"')])
+        self.assertIn('"institution_investment_level(institution_police)"',
+                      no_comments(block("common/script_values/te_pa_trust_values.txt", "te_pa_expose_state_value")))
+        # the most each can reach, as the values' comment says
+        self.assertEqual(ministry_max("ministry_of_consumer_protection"), 9, "update te_pa_actions_values.txt's note")
+        self.assertEqual(ministry_max("ministry_of_labor"), 9, "update te_pa_actions_values.txt's note")
+        raw = text(ACTIONS_VALUES).replace("\n# ", " ")    # the note is a comment, rewrapped
+        self.assertIn("so nine at most: 45 points,", raw)
+        self.assertIn("so nine at most: 45 points either way", raw)
+
+    def test_the_suit_table(self):
+        """An unlawful cartel the state knows of: strength 40, 60 and 80; the ministry at 0, 2, 4 and its most (9);
+        Connections 20 and 60; the court half and fully independent; no pressure, and Heavy Pressure held throughout.
+        The ministry at 0 is the old chance."""
+        table = {  # (strength, Connections, Judicial Independence): per ministry level 0, 2, 4, 9: (none, Heavy)
+            (40, 20, 50): ((42, 62), (52, 72), (62, 82), (87, 95)),
+            (40, 60, 50): ((36, 56), (46, 66), (56, 76), (81, 95)),
+            (40, 20, 100): ((45, 45), (55, 55), (65, 65), (90, 90)),
+            (40, 60, 100): ((45, 45), (55, 55), (65, 65), (90, 90)),
+            (60, 20, 50): ((52, 72), (62, 82), (72, 92), (95, 95)),
+            (60, 60, 50): ((46, 66), (56, 76), (66, 86), (91, 95)),
+            (60, 20, 100): ((55, 55), (65, 65), (75, 75), (95, 95)),
+            (60, 60, 100): ((55, 55), (65, 65), (75, 75), (95, 95)),
+            (80, 20, 50): ((62, 82), (72, 92), (82, 95), (95, 95)),
+            (80, 60, 50): ((56, 76), (66, 86), (76, 95), (95, 95)),
+            (80, 20, 100): ((65, 65), (75, 75), (85, 85), (95, 95)),
+            (80, 60, 100): ((65, 65), (75, 75), (85, 85), (95, 95)),
+        }
+        for (cartel, conn, ji), row in table.items():
+            for level, pair in zip((0, 2, 4, 9), row):
+                for avg, want in zip((0, 200), pair):
+                    f = firm(cartel, conn, te_pa_case_press_sum=avg * 12, te_pa_case_press_n=12)
+                    country(ji, firms=[f], ministry=level)
+                    with self.subTest(cartel=cartel, conn=conn, ji=ji, level=level, avg=avg):
+                        self.assertEqual(Engine().ev("te_pa_case_chance_value", f), want)
+                        self.assertEqual(want, expected(cartel, conn, 0, ji, avg, ministry=level))
+                        if level == 0:
+                            self.assertEqual(want, expected(cartel, conn, 0, ji, avg))
+
+    def test_the_ministry_is_part_of_the_case_not_influence(self):
+        """5 a level whatever the court's share: an independent court still weighs the ministry's evidence."""
+        e = Engine()
+        for ji in (0, 50, 100, None):
+            for level in (0, 1, 2, 9):
+                f = firm(60, 40)
+                country(ji, firms=[f], ministry=level)
+                with self.subTest(ji=ji, level=level):
+                    self.assertEqual(e.ev("te_pa_case_ministry_term", f), 5.0 * level)
+        term = no_comments(block(ACTIONS_VALUES, "te_pa_case_ministry_term"))
+        self.assertNotIn("sway", term)
+        self.assertIn("add = te_pa_case_ministry_term", no_comments(block(ACTIONS_VALUES, "te_pa_case_chance_part")))
+
+    def test_nothing_for_a_lawful_cartel_a_labor_case_or_enforce_the_orders(self):
+        e = Engine()
+        for why, make in (("lawful", lambda f: f.values.update(te_pa_cartel_lawful=1)),
+                          ("labor case", lambda f: f.vars.update(te_pa_case_labor=1)),
+                          ("Enforce the Order", lambda f: f.vars.update(te_pa_case_defy=1))):
+            f = firm(60, 20)
+            make(f)
+            country(50, firms=[f], ministry=9)
+            with self.subTest(why=why):
+                self.assertEqual(e.ev("te_pa_case_ministry_term", f), 0.0)
+        # a lawful cartel's hover says why: the idle line, only with a ministry to speak of
+        for level, lawful, want in ((9, 1, 1.0), (0, 1, 0.0), (9, 0, 0.0)):
+            f = firm(60, 20)
+            f.values["te_pa_cartel_lawful"] = lawful
+            country(50, firms=[f], ministry=level)
+            with self.subTest(level=level, lawful=lawful):
+                self.assertEqual(e.ev("te_pa_case_ministry_idle", f), want)
+        # the law's own test, so a charter and the bans read as they do everywhere else
+        self.assertIn("te_pa_cartel_lawful = no", no_comments(block(ACTIONS_VALUES, "te_pa_case_ministry_term")))
+
+    def test_shown_and_rolled_differ_only_by_a_secret_regulator(self):
+        e = Engine()
+        for level in (0, 4, 9):
+            for reg_known in (0, 1):
+                f = firm(60, 30, 40, reg_known=reg_known)
+                country(30, firms=[f], ministry=level)
+                rolled = e.ev("te_pa_case_chance_value", f)
+                shown = e.ev("te_pa_case_chance_shown_value", f)
+                with self.subTest(level=level, reg_known=reg_known):
+                    self.assertEqual(rolled, expected(60, 30, 40, 30, 0, ministry=level))
+                    self.assertEqual(shown, expected(60, 30, 40, 30, 0, reg_seen=bool(reg_known), ministry=level))
+                    if reg_known:
+                        self.assertEqual(shown, rolled)
+
+    def test_the_labor_case_table(self):
+        """A labor case at Connections 20 and 60, the court half and fully independent, the Ministry of Labor at 0,
+        2, 4 and its most (9), under each form; with no ministry, the old chance."""
+        table = {  # (Connections, Judicial Independence): per level 0, 2, 4, 9: (Pro-Labor, Pro-Capital)
+            (20, 50): ((47, 47), (57, 37), (67, 27), (92, 5)),
+            (60, 50): ((41, 41), (51, 31), (61, 21), (86, 5)),
+            (20, 100): ((50, 50), (60, 40), (70, 30), (95, 5)),
+            (60, 100): ((50, 50), (60, 40), (70, 30), (95, 5)),
+        }
+        for (conn, ji), row in table.items():
+            for level, pair in zip((0, 2, 4, 9), row):
+                for law, want in zip((self.PRO_LABOR, self.PRO_CAPITAL), pair):
+                    f = firm(100, conn, te_pa_case_labor=1, te_pa_case_end=12)
+                    country(ji, firms=[f], labor_ministry=level, laws=[law])
+                    with self.subTest(conn=conn, ji=ji, level=level, law=law):
+                        self.assertEqual(Engine().ev("te_pa_case_chance_value", f), want)
+                # no ministry (No Ministry of Labor reads 0 levels and neither law): the old chance
+                f = firm(100, conn, te_pa_case_labor=1)
+                country(ji, firms=[f], labor_ministry=level, laws=["law_no_ministry_of_labor"])
+                with self.subTest(conn=conn, ji=ji, level=level, law="none"):
+                    self.assertEqual(Engine().ev("te_pa_case_chance_value", f), row[0][0])
+
+    def test_the_labor_ministry_by_its_law_and_only_in_a_labor_case(self):
+        e = Engine()
+        for ji in (0, 50, 100):
+            for law, sign in ((self.PRO_LABOR, 1), (self.PRO_CAPITAL, -1), ("law_no_ministry_of_labor", 0)):
+                f = firm(60, 20, te_pa_case_labor=1)
+                country(ji, firms=[f], labor_ministry=4, laws=[law])
+                with self.subTest(ji=ji, law=law):
+                    self.assertEqual(e.ev("te_pa_case_labor_ministry_term", f), 20.0 * sign)
+        for why, mark in (("cartel suit", {}), ("Enforce the Order", {"te_pa_case_defy": 1})):
+            for law in (self.PRO_LABOR, self.PRO_CAPITAL):
+                f = firm(60, 20, **mark)
+                country(50, firms=[f], labor_ministry=9, laws=[law], ministry=0)
+                with self.subTest(why=why, law=law):
+                    self.assertEqual(e.ev("te_pa_case_labor_ministry_term", f), 0.0)
+        # Enforce the Order's case takes neither ministry
+        f = firm(60, 20, te_pa_case_defy=1)
+        country(50, firms=[f], labor_ministry=9, laws=[self.PRO_LABOR], ministry=9)
+        self.assertEqual(e.ev("te_pa_case_chance_value", f), expected(50, 20, 0, 50, 0))
+        term = no_comments(block(ACTIONS_VALUES, "te_pa_case_labor_ministry_term"))
+        self.assertNotIn("sway", term)
+        self.assertIn("var:te_pa_case_labor ?= 1", term)
+        self.assertIn("add = te_pa_case_labor_ministry_term",
+                      no_comments(block(ACTIONS_VALUES, "te_pa_case_chance_part")))
+        # the ledger's line 72 prints the shown chance after the case's mark is set, so the term is in it
+        begin = no_comments(block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_labor_case_begin"))
+        self.assertLess(begin.index("name = te_pa_case_labor value = 1"), begin.index("te_pa_case_chance_shown_value"))
+
+
+class ConnectionsTest(unittest.TestCase):
+    """pa5 (the owner, 2026-12-01: "if we want to reduce it, I think the right approach would be to make certain laws
+    make firm connections count for more"): country_firm_connections_in_court_mult, carried by five laws, weighs the
+    Connections part of the firm's influence in every kind of case, before the court's share, in the figure shown and
+    the roll alike; held to 0 to 1 (never more than double). A captured regulator's part and the pressure are not
+    weighed. The tables are the PR's "Intended balance"."""
+
+    NEOCAM = "law_neocameralism"
+
+    def test_the_laws_carry_it(self):
+        self.assertEqual(CONN_WEIGHTS, {"law_neocameralism": 1.0, "law_contracted_administration": 0.5,
+                                        "law_oligarchy": 0.5, "law_wealth_voting": 0.25,
+                                        "law_hereditary_bureaucrats": 0.25})
+        # a variant carries what its parent does
+        for variant, parent in CONN_VARIANTS.items():
+            self.assertEqual(carried("common/laws/*.txt", variant, CONN_FIELD), CONN_WEIGHTS[parent], variant)
+        # considered and left out (the system doc says why)
+        for law in ("law_corporate_state", "law_unregulated_donations"):
+            self.assertEqual(carried("common/laws/*.txt", law, CONN_FIELD), 0.0)
+        # the vanilla laws through INJECT, never REPLACE; the mod's own inline
+        for path in (ROOT / "common/laws").glob("*.txt"):
+            body = no_comments(path.read_text(encoding="utf-8-sig"))
+            for m in re.finditer(r"(?m)^REPLACE:(\w+) = \{", body):
+                self.assertNotIn(m.group(1), CONN_WEIGHTS, path.name)
+        laws = (ROOT / "common/laws/extra_laws.txt").read_text(encoding="utf-8-sig")
+        for law in ("law_oligarchy", "law_wealth_voting"):
+            self.assertIn(f"INJECT:{law} = {{", laws)
+        self.assertIn("INJECT:law_hereditary_bureaucrats = {",
+                      (ROOT / "common/laws/modified.txt").read_text(encoding="utf-8-sig"))
+
+    def test_the_three_types_are_registered_and_named(self):
+        types = (ROOT / "common/modifier_type_definitions/te_pa_court_modifier_types.txt").read_text(
+            encoding="utf-8-sig")
+        loc, _ = long_tooltip_audit.load_mod_loc(ROOT)
+        for field, percent, color in ((CARTEL_FIELD, False, "good"), (LABOR_FIELD, False, "good"),
+                                      (CONN_FIELD, True, "bad")):
+            body = types[types.index(f"\n{field} = {{"):]
+            body = body[:body.index("\n}")]
+            with self.subTest(field=field):
+                self.assertIn("script_only = yes", body)
+                self.assertIn(f"color = {color}", body)
+                self.assertEqual("percent = yes" in body, percent)
+                self.assertIn(field, loc)
+                self.assertIn(f"{field}_desc", loc)
+        self.assertIn("the Law Forbids", loc[CARTEL_FIELD].value)
+        self.assertIn("forbids", loc[f"{CARTEL_FIELD}_desc"].value)
+        self.assertIn("double", loc[f"{CONN_FIELD}_desc"].value)
+
+    def test_the_weight_is_held_to_0_to_1(self):
+        e = Engine()
+        self.assertEqual(e.VALUES["te_pa_case_conn_weight_max"], "1")
+        for laws, mult, want in (((), None, 1.0), (("law_wealth_voting",), None, 1.25),
+                                 (("law_oligarchy", "law_hereditary_bureaucrats"), None, 1.75),
+                                 ((self.NEOCAM,), None, 2.0), ((self.NEOCAM, "law_oligarchy"), None, 2.0),
+                                 ((), -0.5, 1.0), ((), 3.0, 2.0)):
+            f = firm(60, 40)
+            country(50, firms=[f], laws=laws, conn_mult=mult)
+            with self.subTest(laws=laws, mult=mult):
+                self.assertEqual(e.ev("te_pa_case_conn_weight_value", f), want)
+
+    def test_it_weighs_the_connections_alone_in_every_kind_of_case(self):
+        """The regulator's part and the pressure are not weighed; the shown and rolled figures weigh alike."""
+        e = Engine()
+        for mark in ({}, {"te_pa_case_labor": 1}, {"te_pa_case_defy": 1}):
+            for weight_laws, w in (((), 1.0), ((self.NEOCAM,), 2.0), (("law_contracted_administration",), 1.5)):
+                f = firm(60, 40, 30, reg_known=0, te_pa_case_press_sum=1200, te_pa_case_press_n=12, **mark)
+                country(30, firms=[f], laws=weight_laws)
+                with self.subTest(mark=mark, laws=weight_laws):
+                    self.assertAlmostEqual(e.ev("te_pa_case_influence_term", f), -0.3 * (40 * w + 30) * 0.7)
+                    self.assertAlmostEqual(e.ev("te_pa_case_influence_shown_term", f), -0.3 * 40 * w * 0.7)
+                    rolled, shown = e.ev("te_pa_case_chance_value", f), e.ev("te_pa_case_chance_shown_value", f)
+                    if not mark:
+                        self.assertEqual(rolled, expected(60, 40, 30, 30, 100, conn_weight=w))
+                        self.assertEqual(shown, expected(60, 40, 30, 30, 100, reg_seen=False, conn_weight=w))
+                        self.assertAlmostEqual(e.ev("te_pa_case_press_term", f), 20 * 0.7)
+        for name in ("te_pa_case_influence_term", "te_pa_case_influence_shown_term"):
+            body = no_comments(block(ACTIONS_VALUES, name))
+            with self.subTest(value=name):
+                # the weight sits on the Connections, before the regulator's part is added
+                self.assertLess(body.index("multiply = te_pa_case_conn_weight_value"), body.index("add = {"))
+        self.assertNotIn("conn_weight", no_comments(block(ACTIONS_VALUES, "te_pa_case_press_term")))
+
+    def test_neocameralism_at_nine_levels(self):
+        """The suit table at nine levels of the Ministry of Consumer Protection, without and with Neocameralism
+        (Connections count double): (no pressure, Heavy Pressure held throughout)."""
+        table = {  # (strength, Connections, Judicial Independence): (without, with)
+            (40, 20, 50): ((87, 95), (84, 95)), (40, 60, 50): ((81, 95), (72, 92)),
+            (40, 20, 100): ((90, 90), (90, 90)), (40, 60, 100): ((90, 90), (90, 90)),
+            (60, 20, 50): ((95, 95), (94, 95)), (60, 60, 50): ((91, 95), (82, 95)),
+            (60, 20, 100): ((95, 95), (95, 95)), (60, 60, 100): ((95, 95), (95, 95)),
+            (80, 20, 50): ((95, 95), (95, 95)), (80, 60, 50): ((95, 95), (92, 95)),
+            (80, 20, 100): ((95, 95), (95, 95)), (80, 60, 100): ((95, 95), (95, 95)),
+        }
+        for (cartel, conn, ji), pair in table.items():
+            for laws, want in zip(((), (self.NEOCAM,)), pair):
+                for avg, chance in zip((0, 200), want):
+                    f = firm(cartel, conn, te_pa_case_press_sum=avg * 12, te_pa_case_press_n=12)
+                    country(ji, firms=[f], ministry=9, laws=laws)
+                    with self.subTest(cartel=cartel, conn=conn, ji=ji, laws=laws, avg=avg):
+                        self.assertEqual(Engine().ev("te_pa_case_chance_value", f), chance)
+
+    def test_the_worked_case(self):
+        """Strength 60, the ministry at nine levels, no pressure: Connections 60 and 80, the courts half and not at all
+        independent, without and with Neocameralism (the coordinator's figures to the owner, 2026-12-01)."""
+        for (conn, ji), (without, with_) in {(60, 50): (91, 82), (60, 0): (82, 64),
+                                             (80, 50): (88, 76), (80, 0): (76, 52)}.items():
+            for laws, want in (((), without), ((self.NEOCAM,), with_)):
+                f = firm(60, conn)
+                country(ji, firms=[f], ministry=9, laws=laws)
+                with self.subTest(conn=conn, ji=ji, laws=laws):
+                    self.assertEqual(Engine().ev("te_pa_case_chance_value", f), want)
+
+    def test_the_breakdown_says_so(self):
+        loc, _ = long_tooltip_audit.load_mod_loc(ROOT)
+        terms = loc["te_pa_aw_case_terms"].value
+        self.assertIn("ScriptValue('te_pa_page_case_conn_weight'), '(CFixedPoint)0' ), 'te_pa_aw_case_conn_weight'",
+                      terms)
+        self.assertLess(terms.index("te_pa_page_case_influence"), terms.index("te_pa_aw_case_conn_weight"))
+        self.assertIn("'te_pa_mv_case_conn_weight_line'", loc["te_pa_answer_suit_grant_tt"].value)
+        self.assertIn("'te_pa_det_case_conn_weight'", loc["te_pa_det_case_labor_tt"].value)
+        for key in ("te_pa_aw_case_conn_weight", "te_pa_mv_case_conn_weight_line", "te_pa_det_case_conn_weight"):
+            with self.subTest(key=key):
+                self.assertIn("|%0]#! more under", loc[key].value)
+        e = Engine()
+        f = firm(60, 40)
+        c = country(50, firms=[f], laws=("law_oligarchy",))
+        row = Scope("container", te_pa_r_firm=f)
+        self.assertEqual(e.ev("te_pa_page_case_conn_weight", row), 0.5)
+        self.assertEqual(e.ev("te_pa_court_conn_extra", c), 0.5)
+        self.assertEqual(e.ev("te_pa_page_case_conn_weight", Scope("container")), 0.0)
+
+    def test_the_self_checks(self):
+        """court_cartel_ministry and court_labor_ministry: the sum against the carrier's size times the level read;
+        only from 2 levels (at 1 a line that does not scale reads the same); the literal 5 is the carriers'."""
+        e = Engine()
+        for level in (2, 5, 9):
+            c = country(50, ministry=level, labor_ministry=level, laws=("law_pro_capital_ministry_of_labor",))
+            with self.subTest(level=level):
+                self.assertEqual(e.ev("te_pa_sc_court_cartel_gap", c), 0.0)
+                self.assertEqual(e.ev("te_pa_sc_court_labor_gap", c), 0.0)
+                c.values[f"modifier:{CARTEL_FIELD}"] = CARTEL_SIZE         # not scaled by the level
+                self.assertNotEqual(e.ev("te_pa_sc_court_cartel_gap", c), 0.0)
+                c.values[f"modifier:{LABOR_FIELD}"] = 0                    # not reaching the sum
+                self.assertNotEqual(e.ev("te_pa_sc_court_labor_gap", c), 0.0)
+        for name in ("te_pa_sc_court_cartel_gap", "te_pa_sc_court_labor_gap"):
+            sizes = [float(x) for x in re.findall(r"multiply = (\S+)", no_comments(block(ACTIONS_VALUES, name)))]
+            self.assertTrue(sizes and all(s == CARTEL_SIZE == abs(LABOR_SIZES["law_pro_capital_ministry_of_labor"])
+                                          for s in sizes), name)
+        monthly = no_comments(block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_monthly"))
+        for check, level in (("court_cartel_ministry", "te_pa_consumer_ministry_level >= 2"),
+                             ("court_labor_ministry", "te_pa_labor_ministry_level >= 2")):
+            with self.subTest(check=check):
+                self.assertIn(f"TE_SELF_CHECK OK {check}", monthly)
+                self.assertIn(f"TE_SELF_CHECK BROKEN {check}", monthly)
+                self.assertIn(level, monthly)
+        playtest = text("docs/testing/private-actors-playtest.md")
+        for check in ("court_cartel_ministry", "court_labor_ministry"):
+            self.assertIn(f"`{check}`", playtest[:playtest.index("## An observer run")])
+
+
 class PressureTest(unittest.TestCase):
     def month(self, e, f):
         """One month of a running case: te_pa_case_monthly's tally (the verdict's dispatch is not run here)."""
@@ -564,10 +958,24 @@ class PressureTest(unittest.TestCase):
         f.vars.update(te_pa_case_press=1, te_pa_case_press_floor=1)
         self.assertAlmostEqual(e.ev("te_pa_case_press_more_term", f), (100 + 200 * 5) / 12 / 100 * 20)
         # before the suit: nothing banked, up to Heavy Pressure's full points more
-        fresh = firm(76, 0)
+        fresh = firm(40, 0)
         country(0, firms=[fresh])
         self.assertEqual(e.ev("te_pa_case_press_term", fresh), 0.0)
         self.assertAlmostEqual(e.ev("te_pa_case_press_more_term", fresh), 40.0)
+        # pa5: no more than the room below the ceiling of 95. A cartel at 76 with no Connections stands at 63 before
+        # pressure, so Heavy Pressure's 40 can add 32 (it said 40 before, of which 8 the ceiling took); with the
+        # pressure banked above, what is left of the room
+        strong = firm(76, 0)
+        country(0, firms=[strong])
+        self.assertAlmostEqual(e.ev("te_pa_case_press_more_term", strong), 32.0)
+        banked = firm(76, 0, te_pa_case_end=12, te_pa_case_press_sum=1200, te_pa_case_press_n=6)  # Heavy six months
+        country(0, firms=[banked])
+        self.assertAlmostEqual(e.ev("te_pa_case_press_term", banked), 20.0)
+        self.assertAlmostEqual(e.ev("te_pa_case_press_more_term", banked), 12.0)     # not the 16.7 uncapped
+        # a sure case, at the ceiling before any pressure (the ministry at 9 levels): nothing more
+        sure = firm(76, 0)
+        country(0, firms=[sure], ministry=9)
+        self.assertEqual(e.ev("te_pa_case_press_more_term", sure), 0.0)
 
     def test_the_tally_runs_before_any_verdict(self):
         monthly = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_monthly"))
@@ -745,11 +1153,11 @@ class PressureTest(unittest.TestCase):
         self.assertIn("te_pa_drop = { VAR = te_pa_case_press }", begin)
         self.assertLess(begin.index("te_pa_case_press_n value = 0"), begin.index("te_pa_case_chance_shown_value"))
 
-    def ai_month(self, authority, levels, ji=50, firms_out=None):
+    def ai_month(self, authority, levels, ji=50, firms_out=None, ministry=0, cartel=76.0):
         """An AI government's month over its running suits at these levels, with this much free authority."""
         e = Engine()
-        firms = [firm(te_pa_case_end=10, **({"te_pa_case_press": lv} if lv else {})) for lv in levels]
-        c = country(ji, authority=authority, firms=firms)
+        firms = [firm(cartel, te_pa_case_end=10, **({"te_pa_case_press": lv} if lv else {})) for lv in levels]
+        c = country(ji, authority=authority, firms=firms, ministry=ministry)
         e.overrides.update(is_ai=1, te_pa_on=0)
         e.run(e.EFFECTS["te_pa_press_month"], c)
         if firms_out is not None:
@@ -780,6 +1188,43 @@ class PressureTest(unittest.TestCase):
                 is_valid = body[body.index("is_valid"):body.index("effect")]
                 self.assertNotIn("te_pa_suit_press_worth", is_valid)
         self.assertIn("te_pa_press_buys_nothing_tt", sguis)
+
+    def test_a_sure_case_is_not_pressed(self):
+        """pa5: the Ministry of Consumer Protection can take a strong unlawful cartel's chance to its ceiling of 95
+        before any pressure. Pressing such a case buys nothing, so an AI government presses none, and no Heavy
+        Pressure where Pressure alone reaches the ceiling (te_pa_case_heavy_buys). A cartel at 76 with Connections 26
+        at Judicial Independence 50 stands at 59 before pressure (Pressure kept from the start adds 10, Heavy 20)."""
+        for ministry, authority, levels, want in (
+                (0, 500, [0], [2]),         # 59: room 36, Heavy buys 20
+                (4, 500, [0], [2]),         # 79: room 16, Heavy 16, Pressure 10: Heavy buys 6 more
+                (6, 500, [0], [1]),         # 89: room 6, Pressure fills it: Heavy buys nothing more
+                (6, 500, [2], [1]),         # ... and an AI case at Heavy steps down to Pressure
+                (8, 500, [0], [0]),         # 99 before pressure: a sure case
+                (9, 500, [2], [0]), (9, 500, [1], [0]),
+                (6, 150, [0], [1]), (4, 150, [0], [1])):     # Heavy unaffordable: Pressure where it buys something
+            with self.subTest(ministry=ministry, authority=authority, levels=levels):
+                self.assertEqual(self.ai_month(authority, levels, ministry=ministry), want)
+        # the figures behind it: the room and what each level buys, in points
+        e = Engine()
+        f = firm(76, 26, te_pa_case_end=10)
+        country(50, firms=[f], ministry=6)
+        self.assertAlmostEqual(e.ev("te_pa_case_press_room", f), 95 - (50 + 13 + 30 - 3.9))
+        self.assertAlmostEqual(e.ev("te_pa_case_press_buys_1", f), 95 - 89.1)
+        self.assertAlmostEqual(e.ev("te_pa_case_press_buys_2", f), 95 - 89.1)
+        self.assertFalse(e.one("te_pa_case_heavy_buys", "=", "yes", f))
+        # the player's buttons say the same where the AI would not press, and stay open
+        for name, call in (("te_pa_press_on_sgui", "te_pa_case_press_buys_1 < te_pa_suit_press_worth"),
+                           ("te_pa_press_heavy_sgui", "te_pa_case_heavy_buys = no")):
+            body = no_comments(block(SGUIS, name))
+            with self.subTest(sgui=name):
+                self.assertRegex(body, r"else_if = \{\s*limit = \{\s*scope:te_pa_row \?= \{ var:te_pa_r_firm \?= \{ "
+                                       + re.escape(call) + r" \} \}\s*\}\s*custom_tooltip = te_pa_press_at_ceiling_tt")
+                is_valid = body[body.index("is_valid"):body.index("effect")]
+                self.assertNotIn("buys", is_valid)
+        pick = no_comments(block(ACTIONS_EFFECTS, "te_pa_press_ai_pick"))
+        self.assertIn("te_pa_case_press_buys_2 < te_pa_suit_press_worth", pick)
+        self.assertIn("te_pa_case_heavy_buys = yes", pick)
+        self.assertNotIn("is_ai", no_comments(block(ACTIONS_TRIGGERS, "te_pa_case_heavy_buys")))
 
     def test_a_level_the_ai_chooses_at_the_pulse_counts_for_the_month_it_is_held(self):
         firms = []
@@ -846,8 +1291,12 @@ class ResumeTest(unittest.TestCase):
     state's actions and the answers to petitions keep moves on by the months off (te_pa_actions_resume)."""
 
     ON_FIRM = {"te_pa_case_end", "te_pa_inquiry_until", "te_pa_audit_again", "te_pa_suit_immune_until",
-               "te_pa_cartel_barred_until", "te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again"}
-    ON_COUNTRY = {"te_pa_move_last"}
+               "te_pa_cartel_barred_until", "te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again",
+               # issue #2202: a grandfathered charter's ten years, and the month grandfathering last earned its
+               # government Favor (te_pa_trust_effects.txt)
+               "te_pa_ch_until", "te_pa_ch_fv_month"}
+    # issue #2202: grandfathering's legitimacy cost (te_pa_trust_effects.txt)
+    ON_COUNTRY = {"te_pa_move_last", "te_pa_ch_legit_until"}
 
     @staticmethod
     def month_values():
@@ -872,6 +1321,10 @@ class ResumeTest(unittest.TestCase):
             stamped |= {n for n in re.findall(r"set_variable = \{ name = (\w+) value = te_pa_move_again_until \}",
                                               no_comments(text(rel)))
                         if n in ("te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again")}
+        # issue #2202: a law that forbids monopolies (te_pa_trust_effects.txt's te_pa_ch_ section)
+        stamped |= {n for n, v in re.findall(r"set_variable = \{ name = (te_pa_ch_\w+) value = (\w+)",
+                                             no_comments(text("common/scripted_effects/te_pa_trust_effects.txt")))
+                    if v in months}
         self.assertEqual(stamped - {"te_pa_suit_view"}, self.ON_FIRM | self.ON_COUNTRY)
         body = no_comments(block(ACTIONS_EFFECTS, "te_pa_actions_resume"))
         firms = body[body.index("every_company"):]
@@ -929,7 +1382,7 @@ class HoverTest(unittest.TestCase):
             todo += re.findall(r"\$(\w+)\$", v) + re.findall(r"'(te_pa_\w+)'", v)
         return "\n".join(out)
 
-    TERMS = ("chance", "strength", "influence", "press", "more")
+    TERMS = ("chance", "strength", "ministry", "influence", "press", "more")
 
     def test_bring_suits_hover_prints_the_chance_and_its_terms(self):
         hover = self.closure("te_pa_sa_suit_btn_tt")
@@ -955,7 +1408,7 @@ class HoverTest(unittest.TestCase):
 
     def test_the_grant_hover_for_a_suit(self):
         hover = self.closure("te_pa_answer_suit_grant_tt")
-        for term in ("chance", "strength", "influence", "more"):
+        for term in ("chance", "strength", "ministry", "influence", "more"):
             self.assertIn(f"GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_{term}')", hover)
         self.assertIn("[concept_judicial_independence]", hover)
         self.assertIn("Won:", hover)
@@ -968,20 +1421,54 @@ class HoverTest(unittest.TestCase):
         self.assertIn("var:te_pa_suit_view = scope:te_pa_cleared_firm", block(ACTIONS_EFFECTS, "te_pa_actions_clear"))
 
     def test_the_figures_are_read_live(self):
-        for name in ("te_pa_page_case_" + t for t in self.TERMS + ("sway", "pressable")):
+        for name in ("te_pa_page_case_" + t for t in self.TERMS + ("sway", "pressable", "ministry_idle",
+                                                                    "labor_ministry")):
             body = no_comments(block(WINDOW_VALUES, name))
             with self.subTest(value=name):
                 self.assertIn("var:te_pa_r_firm ?=", body)
                 self.assertNotIn("var:te_pa_r_", body.replace("var:te_pa_r_firm", ""))
-        for name in ("te_pa_mv_case_" + t for t in ("chance", "strength", "influence", "more")):
+        for name in ("te_pa_mv_case_" + t for t in ("chance", "strength", "ministry", "influence", "more")):
             body = no_comments(block(ACTIONS_VALUES, name))
             with self.subTest(value=name):
                 self.assertIn("var:te_pa_suit_view", body)
                 self.assertIn("var:te_pa_move_target ?=", body)
 
+    def test_the_ministries_lines(self):
+        """pa5: the Ministry of Consumer Protection's line shows only where it adds something (a cartel suit the law
+        forbids, the ministry above 0), and where the law allows the cartel Bring Suit's hover says why it adds
+        nothing; a labor case's hover gives the Ministry of Labor's part, up or down by its law. Each splices the
+        institution's name."""
+        terms = self.value("te_pa_aw_case_terms")
+        self.assertIn("ScriptValue('te_pa_page_case_ministry'), '(CFixedPoint)0' ), 'te_pa_aw_case_ministry'", terms)
+        self.assertIn("ScriptValue('te_pa_page_case_ministry_idle'), '(CFixedPoint)0' ), "
+                      "'te_pa_aw_case_ministry_idle', 'te_pa_empty'", terms)
+        self.assertLess(terms.index("te_pa_page_case_strength"), terms.index("te_pa_page_case_ministry"))
+        self.assertLess(terms.index("te_pa_page_case_ministry"), terms.index("te_pa_page_case_influence"))
+        for key in ("te_pa_aw_case_ministry", "te_pa_aw_case_ministry_idle", "te_pa_mv_case_ministry_line",
+                    "te_pa_det_case_ministry"):
+            with self.subTest(key=key):
+                self.assertIn("$institution_ministry_of_consumer_protection$", self.value(key))
+        self.assertIn("allows this cartel", self.value("te_pa_aw_case_ministry_idle"))
+        grant = self.value("te_pa_answer_suit_grant_tt")
+        self.assertIn("ScriptValue('te_pa_mv_case_ministry'), '(CFixedPoint)0' ), 'te_pa_mv_case_ministry_line'", grant)
+        self.assertIn("ScriptValue('te_pa_page_case_ministry'), '(CFixedPoint)0' ), 'te_pa_det_case_ministry'",
+                      self.value("te_pa_det_case_tt"))
+        labor = self.value("te_pa_det_case_labor_tt")
+        self.assertIn("'te_pa_det_case_labor_up'", labor)
+        self.assertIn("'te_pa_det_case_labor_down'", labor)
+        for key in ("te_pa_det_case_labor_up", "te_pa_det_case_labor_down"):
+            with self.subTest(key=key):
+                self.assertIn("ScriptValue('te_pa_page_case_labor_ministry')|+0]", self.value(key))
+                self.assertIn("$institution_ministry_of_labor$", self.value(key))
+        # the buttons' "adds" is an upper bound now the ceiling can take some of it
+        for key in ("te_pa_press_on_does_tt", "te_pa_press_heavy_does_tt"):
+            self.assertIn("this adds up to", self.value(key))
+        self.assertIn("ScriptValue('te_pa_case_max')", self.value("te_pa_press_at_ceiling_tt"))
+
     def test_each_hover_under_the_long_tooltip_audits_500(self):
         for key in ("te_pa_sa_suit_btn_tt", "te_pa_aw_case_odds_tt", "te_pa_answer_suit_grant_tt",
-                    "te_pa_press_none_btn_tt", "te_pa_press_on_btn_tt", "te_pa_press_heavy_btn_tt"):
+                    "te_pa_press_none_btn_tt", "te_pa_press_on_btn_tt", "te_pa_press_heavy_btn_tt",
+                    "te_pa_det_case_tt", "te_pa_det_case_labor_tt"):
             with self.subTest(key=key):
                 self.assertLess(long_tooltip_audit.rendered_length(self.value(key), self.lookup), 500)
         # Bring Suit with its own lines spliced in, the engine's cost lines aside

@@ -4812,6 +4812,176 @@
    ]
   }
  ],
+ "treaty_subject_infamy_value": [
+  "=",
+  {
+   "value": [
+    "=",
+    "0"
+   ],
+   "every_scope_state": [
+    "=",
+    {
+     "add": [
+      "=",
+      {
+       "value": [
+        "=",
+        "state_infamy_base"
+       ],
+       "min": [
+        "=",
+        "define:NDiplomacy|WAR_GOAL_INFAMY_MINIMUM"
+       ]
+      }
+     ]
+    }
+   ],
+   "multiply": [
+    "=",
+    "0.375"
+   ]
+  }
+ ],
+ "treaty_subject_recently_acquired_days": [
+  "=",
+  {
+   "value": [
+    "=",
+    "1825"
+   ],
+   "if": [
+    "=",
+    {
+     "limit": [
+      "=",
+      {
+       "has_variable": [
+        "=",
+        "recently_acquired_treaty_subject"
+       ]
+      }
+     ],
+     "add": [
+      "=",
+      {
+       "value": [
+        "=",
+        "var:recently_acquired_treaty_subject"
+       ],
+       "multiply": [
+        "=",
+        "365"
+       ]
+      }
+     ]
+    }
+   ],
+   "max": [
+    "=",
+    "3650"
+   ]
+  }
+ ],
+ "treaty_overlord_infamy_gain_acceptance": [
+  "=",
+  {
+   "value": [
+    "=",
+    "0"
+   ],
+   "scope:source_country": [
+    "=",
+    {
+     "add": [
+      "=",
+      "treaty_subject_infamy_value"
+     ]
+    }
+   ],
+   "save_temporary_value_as": [
+    "=",
+    "treaty_infamy_gain"
+   ],
+   "multiply": [
+    [
+     "=",
+     {
+      "value": [
+       "=",
+       "infamy"
+      ],
+      "multiply": [
+       "=",
+       "0.08"
+      ],
+      "add": [
+       "=",
+       "0.4"
+      ]
+     }
+    ],
+    [
+     "=",
+     "-1"
+    ]
+   ],
+   "if": [
+    "=",
+    {
+     "limit": [
+      "=",
+      {
+       "infamy": [
+        ">=",
+        {
+         "value": [
+          "=",
+          "infamy_threshold:pariah"
+         ],
+         "subtract": [
+          "=",
+          "scope:treaty_infamy_gain"
+         ]
+        }
+       ]
+      }
+     ],
+     "add": [
+      "=",
+      "1000"
+     ]
+    }
+   ],
+   "else_if": [
+    "=",
+    {
+     "limit": [
+      "=",
+      {
+       "infamy": [
+        ">=",
+        {
+         "value": [
+          "=",
+          "infamy_threshold:notorious"
+         ],
+         "subtract": [
+          "=",
+          "scope:treaty_infamy_gain"
+         ]
+        }
+       ]
+      }
+     ],
+     "multiply": [
+      "=",
+      "2"
+     ]
+    }
+   ]
+  }
+ ],
  "power_bloc_leverage_gain": [
   "=",
   {

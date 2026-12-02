@@ -75,7 +75,7 @@ te_debug_monuments.1 = { # REVIEWED 2026-09-27: console-only test event (`event 
 		capital = {
 			if = {
 				limit = { has_building = building_grand_monument }
-				gm_state_vanity_backlash = yes
+				gm_state_vanity_backlash_for = { AMOUNT = 1 }
 			}
 		}
 		gm_country_refresh = yes

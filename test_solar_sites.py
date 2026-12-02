@@ -62,6 +62,11 @@ GENERATED = {
 }
 
 
+# The modifier an option of the founding or discovery events records: its call of sr_site_choose_spec or
+# sr_site_choose_disc (gen_solar_sites.choose_call) names it first, as MOD.
+CHOSEN = r"\bsr_site_choose_(?:spec|disc) = \{ MOD = (\w+) "
+
+
 class TableTest(unittest.TestCase):
     """The table is the script's own."""
 
@@ -72,8 +77,10 @@ class TableTest(unittest.TestCase):
                 start = events.index(f"space_race_colony_events.{site.event} = {{")
                 nxt = events.find("\nspace_race_colony_events.", start + 10)
                 body = events[start:nxt if nxt > 0 else len(events)]
-                granted = re.findall(r"sr_site_choose_(\w+) = yes", body)
+                granted = re.findall(CHOSEN, body)
                 self.assertEqual(tuple(granted), gss.spec_modifiers(site))
+                for modifier in granted:
+                    self.assertIn(gss.choose_call(modifier), body)
 
     def test_every_specialization_modifier_is_a_site_s(self):
         modifiers = _raw("common", "static_modifiers", "space_race_modifiers.txt")
@@ -101,7 +108,7 @@ class TableTest(unittest.TestCase):
                            _raw("common", "scripted_effects", "space_race_discovery_effects.txt"))
         self.assertEqual(sorted(seeded), sorted(rolls))
         self.assertEqual(len(seeded), len(set(seeded)))
-        outcomes = set(re.findall(r"sr_site_choose_(sr_discovery_\w+) = yes", _raw("events", "space_race_discovery_events.txt")))
+        outcomes = set(re.findall(CHOSEN, _raw("events", "space_race_discovery_events.txt")))
         table = {m for d in seeded for m in gss.discovery_modifiers(d)}
         self.assertEqual(table, outcomes)
 
@@ -195,15 +202,18 @@ class RecordTest(unittest.TestCase):
 
     def test_every_granted_modifier_has_a_dispatcher(self):
         events = _raw("events", "space_race_colony_events.txt") + _raw("events", "space_race_discovery_events.txt")
-        granted = set(re.findall(r"sr_site_choose_(\w+) = yes", events))
+        granted = set(re.findall(CHOSEN, events))
         self.assertEqual(len(granted), 120)
-        dispatched = set(re.findall(r"(?m)^sr_site_choose_(\w+) = \{", self.effects))
-        self.assertEqual(granted, dispatched)
+        # Two dispatchers, a specialization's and a discovery outcome's, not one per modifier.
+        self.assertEqual(re.findall(r"(?m)^(sr_site_choose_\w+) = \{", self.effects),
+                         ["sr_site_choose_spec", "sr_site_choose_disc"])
         self.assertNotIn("sr_grant_colony_modifier", events + _raw("common", "scripted_effects", "space_race_effects.txt"))
         discoveries = {m for s in gss.SITES for d in s.discoveries for m in gss.discovery_modifiers(d)}
         for modifier in granted:
-            body = _block(self.effects, f"sr_site_choose_{modifier}")
+            call = gss.choose_call(modifier)
+            body = gss.effect_body(self.effects, call)
             with self.subTest(modifier=modifier):
+                self.assertIn(call, events)
                 # The option's tooltip shows the modifier the entry then declares (a
                 # preview: has_modifier can't see a declared one, and nothing adds it);
                 # the record, the held mark and the sync are bookkeeping, hidden. A
@@ -410,7 +420,7 @@ class FirstLunarColonyTest(unittest.TestCase):
             self.assertIn(line, body)
         # sr_was_first_moon_base, which .6's text reads, is set before the event.
         self.assertLess(body.index("sr_was_first_moon_base value = yes"), body.index("space_race_events.6"))
-        for repost in ("sr_refresh_milestone_statuses", "sr_complete_milestone_effect", "sr_apply_moon_base_reward"):
+        for repost in ("sr_refresh_milestone_statuses", "sr_complete_milestone_effect", "sr_apply_milestone_reward_base"):
             self.assertNotIn(repost, body)
 
     def test_event_6_pays_the_reward_in_its_one_option(self):
@@ -420,7 +430,7 @@ class FirstLunarColonyTest(unittest.TestCase):
         self.assertEqual(len(options), 1)
         option = _block(event, "option")
         self.assertIn("default_option = yes", option)
-        self.assertIn("sr_apply_moon_base_reward = yes", option)
+        self.assertIn("sr_apply_milestone_reward_base = { MILESTONE = moon_base }", option)
         self.assertIn('lunar_base_dome.dds', event)
         self.assertNotIn("sr_moon_base_scientific", event)
 
@@ -543,7 +553,7 @@ class LunarMoonByChoiceTest(unittest.TestCase):
         entry = _strip(_raw("common", "journal_entries", "je_space_race.txt"))
         pulse = _block(_block(entry, "je_space_race_solar_colonization"), "on_monthly_pulse")
         done = pulse[pulse.index("has_global_variable = sr_all_colonies_complete"):]
-        done = done[:done.index("sr_complete_milestone_effect = yes")]
+        done = done[:done.index("sr_refresh_milestone_statuses = yes")]
         self.assertRegex(done, r"OR = \{\s*NOT = \{ has_variable = sr_colonization_resumed \}\s*"
                                r"NOT = \{ sr_sites_lunar_open = yes \}\s*\}")
         # The record alone: the entry declares Interplanetary Trade Networks from
@@ -1845,7 +1855,7 @@ class ModulesTest(unittest.TestCase):
         for term in ("sr_mq_any = yes", "sr_mod_fab_stock_value < sr_mod_fab_stock_fill_cap",
                      "in_default = no", "net_fixed_income > 0"):
             self.assertIn(term, fabricate)
-        self.assertIn("sr_mod_stop_fabrication = yes", review[review.index("sr_mod_activate_best_fabrication = yes"):])
+        self.assertIn("sr_mod_run_method = { PM = pm_sr_fabrication_none }", review[review.index("sr_mod_activate_best_fabrication = yes"):])
 
     def test_a_lunar_module_takes_no_shipment_slot(self):
         lunar = sorted(s.index for s in gss.LUNAR)

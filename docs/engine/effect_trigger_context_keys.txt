@@ -5,12 +5,13 @@
 # less every LHS keyword vanilla's common/ and events/ use in trigger context.
 # [trigger_only]: the mirror image, for effect context.
 # Regenerate on a vanilla bump: python3 effect_trigger_validity_audit.py bootstrap-context
-# Sizes: 4826 effect-only, 3049 trigger-only.
+# Sizes: 4827 effect-only, 3052 trigger-only.
 # Left out of [effect_only], used by vanilla in the other context: none
 # Left out of [trigger_only], used by vanilla in the other context: age, escalation, literacy_rate, lobby_formation_reason, strata
 [effect_only]
 abandon_revolution
 accepted_cultural_minority_selector_owner_scope_save_scope_as_minority_culture
+acquire_subject_through_treaty
 activate_building
 activate_law
 activate_production_method
@@ -4866,6 +4867,7 @@ ai_is_regional_objective_local_country
 ai_is_regional_objective_protect_target
 ai_is_regional_objective_state
 ai_is_regional_objective_subjugate_target
+ai_is_threatening_neighbor
 ai_opium_dealer_no_alliance_trigger
 ai_russia_any_client_outside_bloc
 ai_russia_article_partner_is_pending_client
@@ -7832,7 +7834,9 @@ total_population_share
 total_size
 total_urbanization
 total_used_principle_levels
+trade_capacity_delta
 trade_center_construction_allowed
+trade_center_downsizing_allowed
 trait_value
 transfer_money_gross_income
 transfer_money_net_income

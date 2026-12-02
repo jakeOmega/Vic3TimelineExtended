@@ -2630,6 +2630,12 @@ types te_pa_widget_types
 				tooltip = "te_pa_watch_cn_tt"
 				text = "te_pa_watch_cn"
 			}
+			### Issue #2160: a holding under a rival's pressure near its ceiling.
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_rv'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_watch_rv_tt"
+				text = "te_pa_watch_rv"
+			}
 		}
 	}
 
@@ -2877,6 +2883,18 @@ types te_pa_widget_types
 					}
 					blockoverride "kv_value" {
 						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_other')|D0]"
+					}
+				}
+				### Issue #2160: what it spent pressing its rivals openly.
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_rival_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_rival"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_rival')|D0]"
 					}
 				}
 			}
@@ -4153,6 +4171,9 @@ types te_pa_widget_types
 				block "card_trend_text" {}
 			}
 		}
+		### Issue #2160: a rival's pressure on the holding, under its ceiling
+		### (the cartel's, the press's, the company town's, the laboratory's).
+		block "card_pressure" {}
 		block "card_effects" {}
 		block "card_money" {}
 		block "card_lines" {}
@@ -4201,6 +4222,13 @@ types te_pa_widget_types
 			visible = "[ScriptContainer.HasVariable('te_pa_r_cartel_dy')]"
 			tooltip = "te_pa_aw_dy_tt"
 			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_cartel' )]"
+		}
+		blockoverride "card_pressure" {
+			te_pa_card_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_cartel'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_rv_card_cartel_tt"
+				text = "[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_cartel_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_cartel_by').GetCompany.IsValid ), 'te_pa_rv_card_cartel_named', 'te_pa_rv_card_cartel_unknown' )]"
+			}
 		}
 		blockoverride "card_effects" {
 			flowcontainer = {
@@ -4274,6 +4302,12 @@ types te_pa_widget_types
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_levy'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_det_levy_tt"
 				text = "te_pa_det_levy"
+			}
+			### Issue #2202: a charter grandfathered under a law that forbids monopolies, and its years left.
+			te_pa_card_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ch_left'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_det_charter_left_tt"
+				text = "te_pa_det_charter_left"
 			}
 		}
 		blockoverride "card_actions" {
@@ -4526,6 +4560,13 @@ types te_pa_widget_types
 			tooltip = "te_pa_aw_dy_tt"
 			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_press' )]"
 		}
+		blockoverride "card_pressure" {
+			te_pa_card_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_press'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_rv_card_press_tt"
+				text = "[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_press_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_press_by').GetCompany.IsValid ), 'te_pa_rv_card_press_named', 'te_pa_rv_card_press_unknown' )]"
+			}
+		}
 		blockoverride "card_effects" {
 			flowcontainer = {
 				direction = horizontal
@@ -4683,6 +4724,13 @@ types te_pa_widget_types
 			visible = "[ScriptContainer.HasVariable('te_pa_r_town_dy')]"
 			tooltip = "te_pa_aw_dy_tt"
 			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_town' )]"
+		}
+		blockoverride "card_pressure" {
+			te_pa_card_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_town'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_rv_card_town_tt"
+				text = "[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_town_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_town_by').GetCompany.IsValid ), 'te_pa_rv_card_town_named', 'te_pa_rv_card_town_unknown' )]"
+			}
 		}
 		blockoverride "card_effects" {
 			flowcontainer = {
@@ -4898,6 +4946,13 @@ types te_pa_widget_types
 			visible = "[ScriptContainer.HasVariable('te_pa_r_lab_dy')]"
 			tooltip = "te_pa_aw_dy_tt"
 			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_lab' )]"
+		}
+		blockoverride "card_pressure" {
+			te_pa_card_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_lab'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_rv_card_lab_tt"
+				text = "[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_lab_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_lab_by').GetCompany.IsValid ), 'te_pa_rv_card_lab_named', 'te_pa_rv_card_lab_unknown' )]"
+			}
 		}
 		blockoverride "card_effects" {
 			flowcontainer = {
@@ -5450,7 +5505,9 @@ types te_pa_widget_types
 	### The third pass's Favor (te_pa_favor_effects.txt, F3 and F5): calling in
 	### a favor, after the state's actions on the firm. What it holds, the
 	### requests in force, then the four requests, Ease the Cartel and Stand
-	### Down, Back This Law and Back the Groups in Government, each its price
+	### Down, Back This Law and Back the Groups in Government, pa4's Keep the
+	### Peace (Invest Here is asked from the state's own card,
+	### te_state_pa_inv) and issue #2160's Leave Them Be, each its price
 	### and the firm's Favor on its hover, and grayed with its reasons. Under
 	### te_own_country_only and the observer test, rooted on the player with
 	### the row as te_pa_row, as the state's actions are.
@@ -5482,6 +5539,23 @@ types te_pa_widget_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_back'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_fv_card_back_tt"
 			text = "te_pa_fv_card_back"
+		}
+		### pa4: Invest Here (asked from the state's own card) and Keep the
+		### Peace in force; then Leave Them Be's term (issue #2160).
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_inv_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fv_card_inv_tt"
+			text = "te_pa_fv_card_inv"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_peace_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fv_card_peace_tt"
+			text = "te_pa_fv_card_peace"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_leave_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fv_card_leave_tt"
+			text = "te_pa_fv_card_leave"
 		}
 		flowcontainer = {
 			using = te_own_country_only
@@ -5540,6 +5614,32 @@ types te_pa_widget_types
 						tooltip = "te_pa_fv_gov_btn_tt"
 						blockoverride "action_text" {
 							text = "te_pa_fv_gov_btn"
+						}
+					}
+				}
+				### pa4's Keep the Peace and issue #2160's Leave Them Be, a third row
+				### of two.
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_peace_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_peace_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_peace_btn"
+						}
+					}
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_leave_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_leave_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_leave_btn"
 						}
 					}
 				}

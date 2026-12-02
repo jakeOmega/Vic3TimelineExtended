@@ -634,6 +634,13 @@ covert_catch_policy_name = {
 		localization_key = iw_catch_policy_name_3
 	}
 	text = {
+		trigger = {
+			has_variable = iw_catch_policy
+			var:iw_catch_policy = 4
+		}
+		localization_key = iw_catch_policy_name_4
+	}
+	text = {
 		localization_key = iw_catch_policy_name_0
 	}
 }

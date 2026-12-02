@@ -1,0 +1,519 @@
+﻿# Private Actors, pressure on a rival's holding (issue #2160; docs/systems/mod_systems/private_actors.md § Rivals;
+# design docs/superpowers/specs/2026-11-30-pa-rival-pressure-design.md). A firm's yearly move against a rival of its
+# own country lowers one of the rival's holdings' ceilings; the holding wears down to it at the usual rate, and the
+# pressure fades at the rival's own turn. Numbers: te_pa_rivals_values.txt; triggers: te_pa_rivals_triggers.txt. The
+# other files call in with one line each (a hook).
+#
+# On the target firm (company variables, unset at 0), <h> one of cartel, press, town, lab:
+#   te_pa_rv_<h>            pressure on that holding, 0 to te_pa_rv_cap; written only by te_pa_rv_set
+#   te_pa_rv_<h>_by         the firm that pressed it last (for the card; dropped when that firm is dissolved)
+#   te_pa_rv_<h>_known      1 when that press was open, 0 when secret (Stir Up Its Town until exposed; the undercut
+#                           of a cartel the state does not know)
+#   te_pa_rv_<h>_in_acc/_y, te_pa_rv_<h>_fade_acc/_y   the year's pressure taken and faded, moved at its turn
+#   te_pa_rv_<h>_cut_shown, _p_shown, _by_shown   the row's copies as the state knows them (te_pa_rv_row_prep)
+# On the attacker: te_pa_rv_again (the month it may attack again: one attack a year whatever the kind).
+# On a press's firm: te_pa_press_disc_month (the month its press was last discredited, te_pa_press_discredit).
+# The Watch line's te_pa_watch_rv (1 while a pressed holding nears its ceiling) and te_pa_watch_rv_h, _gap.
+#
+# Ledger verbs (the rivals' 230-244), each a predicate after the firm's name, in its home's ledger:
+#   230 undercuts the cartel of <target> in <good>             231 undercuts a secret cartel in <good> (KNOWN 0)
+#   232 wages a press war on the paper of <target>             233 hires away the researchers of <target>
+#   234 stirs up the workers of <target>'s company town (KNOWN 0 until exposed)
+#   235 is exposed stirring up the workers of <target>'s company town
+#   236-239 the pressure on its cartel, press, company town, laboratory has faded
+#   240 leaves its rivals be at its government's request (Favor; te_pa_favor_effects.txt)
+#   241 may press its rivals again: its five years are out
+# 230, 232 and 233 rewrite the attacker's newest line of the same verb, known flag and target
+# (te_pa_ledger_add_replacing); the secret 231 and 234 each write a line of their own (a rewrite would link two secret
+# presses to one unknown author). The size is the pounds spent in all, te_pa_l_rv_p the pressure the holding carries
+# now, te_pa_l_rv_kind the kind of rival (1 a competitor, 2 its supplier's cartel, 3 the other side of the law being
+# enacted, 4 the other side of the petition) and te_pa_l_rv_goal the attacker's goal, its reason. te_pa_l_tgone marks a
+# line whose target is dissolved.
+
+# ---------------------------------------------------------------------------
+# The one writer
+# ---------------------------------------------------------------------------
+
+# Company scope, the target. The one writer of pressure (test_private_actors_rivals.py holds every other site to it):
+# H the holding, TO a script value in the firm's scope reading the pressure before the change (te_pa_rv_v_old, staged
+# here) and held by that value to 0 to the cap (te_pa_rv_after_step, te_pa_rv_after_fade), WHY the year's tally the
+# change joins (in, an attack; fade, the turn's fade, a negative sum). At 0 the holding's pressure, its author and its
+# knownness go.
+te_pa_rv_set = {
+	set_variable = { name = te_pa_rv_old value = te_pa_rv_v_$H$ }
+	set_variable = { name = te_pa_rv_new value = $TO$ }
+	if = {
+		limit = { NOT = { has_variable = te_pa_rv_$H$_$WHY$_acc } }
+		set_variable = { name = te_pa_rv_$H$_$WHY$_acc value = 0 }
+	}
+	change_variable = { name = te_pa_rv_$H$_$WHY$_acc add = te_pa_rv_d_new }
+	if = {
+		limit = { te_pa_rv_v_new > 0 }
+		set_variable = { name = te_pa_rv_$H$ value = te_pa_rv_v_new }
+	}
+	else = {
+		te_pa_rv_drop = { H = $H$ }
+	}
+	te_pa_drop = { VAR = te_pa_rv_old }
+	te_pa_drop = { VAR = te_pa_rv_new }
+}
+
+# Company scope. Holding H's pressure, its author and its knownness go: at 0 (the writer), when the holding ends
+# (te_pa_strength_drop, for every holding: a new one never inherits an old one's pressure) and with the firm.
+te_pa_rv_drop = {
+	te_pa_drop = { VAR = te_pa_rv_$H$ }
+	te_pa_drop = { VAR = te_pa_rv_$H$_by }
+	te_pa_drop = { VAR = te_pa_rv_$H$_known }
+}
+
+# ---------------------------------------------------------------------------
+# The target's turn: the fade
+# ---------------------------------------------------------------------------
+
+# Company scope, te_pa_turn (scope:te_pa_home): each holding's pressure falls by te_pa_rv_fade, and one gone to
+# nothing gets a line (236-239), none for a cartel the state does not know (its line would name its firm). Then the
+# year's tallies move, and Leave Them Be's term, run out, ends (te_pa_fv_leave_turn).
+te_pa_rv_turn = {
+	te_pa_rv_fade_one = { H = cartel VERB = 236 }
+	te_pa_rv_fade_one = { H = press VERB = 237 }
+	te_pa_rv_fade_one = { H = town VERB = 238 }
+	te_pa_rv_fade_one = { H = lab VERB = 239 }
+	te_pa_rv_tally = { K = rv_cartel_in }
+	te_pa_rv_tally = { K = rv_press_in }
+	te_pa_rv_tally = { K = rv_town_in }
+	te_pa_rv_tally = { K = rv_lab_in }
+	te_pa_rv_tally = { K = rv_cartel_fade }
+	te_pa_rv_tally = { K = rv_press_fade }
+	te_pa_rv_tally = { K = rv_town_fade }
+	te_pa_rv_tally = { K = rv_lab_fade }
+	te_pa_fv_leave_turn = yes
+}
+
+# A year's tally moves (te_pa_tally_move) only on a firm that has held one, so a firm never pressed carries none.
+te_pa_rv_tally = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_$K$_acc
+				has_variable = te_pa_$K$_y
+			}
+		}
+		te_pa_tally_move = { K = $K$ }
+	}
+}
+
+te_pa_rv_fade_one = {
+	if = {
+		limit = { te_pa_rv_v_$H$ > 0 }
+		te_pa_rv_set = { H = $H$ TO = te_pa_rv_after_fade WHY = fade }
+		if = {
+			limit = {
+				te_pa_rv_v_$H$ <= 0
+				NOT = { te_pa_st_hidden = { H = $H$ } }
+			}
+			te_pa_ledger_firm = { VERB = $VERB$ }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The four verbs (company scope, the attacker's turn: scope:te_pa_firm and scope:te_pa_home saved; te_pa_act calls
+# each after the goal's list, as the foundation, the press and the laboratory are)
+# ---------------------------------------------------------------------------
+
+# Undercut the Cartel: the strongest cartel among its targets (its supplier's, for Cheaper Inputs; a competitor's, for
+# Dominance and A Protected Market). Open against a cartel the state knows (230, the spend the rivals' use); against a
+# secret one the line names neither firm (231, KNOWN 0, no target, its good alone) and the spend is secret, as the
+# cartel is, so neither the line, the row's spending nor the card tells the state a secret cartel exists that it
+# does not already know of.
+te_pa_do_undercut = {
+	te_pa_rv_pick_clear = yes
+	owner = {
+		ordered_company = {
+			limit = { te_pa_rv_undercut_target = yes }
+			order_by = te_pa_v_cartel
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_rv_target
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_rv_target }
+		set_variable = { name = te_pa_rv_kind value = 1 }
+		if = {
+			limit = { var:te_pa_goal ?= 1 }
+			set_variable = { name = te_pa_rv_kind value = 2 }
+		}
+		if = {
+			limit = { scope:te_pa_rv_target = { var:te_pa_cartel_known ?= 1 } }
+			te_pa_rv_attack = { H = cartel VERB = 230 KNOWN = 1 SECRET = no NAMED = yes }
+		}
+		else = {
+			te_pa_rv_attack = { H = cartel VERB = 231 KNOWN = 0 SECRET = yes NAMED = no }
+		}
+		if = {
+			limit = { exists = scope:te_pa_rv_line }
+			scope:te_pa_rv_line = { save_scope_as = te_pa_l_new }
+			scope:te_pa_rv_target = { te_pa_ledger_note_good = yes }
+		}
+	}
+	te_pa_rv_pick_done = yes
+}
+
+# Press War: the strongest press on the other side of the law being enacted (3), or of the petition (4), for a firm
+# willing for either; or (pa5) of a competitor (1), for one seeking A Protected Market or Dominance. A target that is
+# both is named by the law or the petition where the attacker is willing for it.
+te_pa_do_press_war = {
+	te_pa_rv_pick_clear = yes
+	owner = {
+		ordered_company = {
+			limit = { te_pa_rv_war_target = yes }
+			order_by = te_pa_v_press
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_rv_target
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_rv_target }
+		set_variable = { name = te_pa_rv_kind value = 1 }
+		if = {
+			limit = {
+				te_pa_rv_war_willing = yes
+				scope:te_pa_rv_target = { te_pa_rv_other_side_law = yes }
+			}
+			set_variable = { name = te_pa_rv_kind value = 3 }
+		}
+		else_if = {
+			limit = {
+				te_pa_rv_war_willing = yes
+				scope:te_pa_rv_target = { te_pa_rv_other_side_petition = yes }
+			}
+			set_variable = { name = te_pa_rv_kind value = 4 }
+		}
+		te_pa_rv_attack = { H = press VERB = 232 KNOWN = 1 SECRET = no NAMED = yes }
+	}
+	te_pa_rv_pick_done = yes
+}
+
+# Hire Away Its Researchers: the strongest laboratory of a competitor.
+te_pa_do_hire_away = {
+	te_pa_rv_pick_clear = yes
+	owner = {
+		ordered_company = {
+			limit = { te_pa_rv_hire_target = yes }
+			order_by = te_pa_v_lab
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_rv_target
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_rv_target }
+		set_variable = { name = te_pa_rv_kind value = 1 }
+		te_pa_rv_attack = { H = lab VERB = 233 KNOWN = 1 SECRET = no NAMED = yes }
+	}
+	te_pa_rv_pick_done = yes
+}
+
+# Stir Up Its Town: the strongest harsh company town of a competitor, in secret (234, KNOWN 0; the spend secret). Its
+# yearly exposure roll is te_pa_rv_expose_roll's while the pressure it laid stands.
+te_pa_do_stir_town = {
+	te_pa_rv_pick_clear = yes
+	owner = {
+		ordered_company = {
+			limit = { te_pa_rv_stir_target = yes }
+			order_by = te_pa_v_town
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_rv_target
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_rv_target }
+		set_variable = { name = te_pa_rv_kind value = 1 }
+		te_pa_rv_attack = { H = town VERB = 234 KNOWN = 0 SECRET = yes NAMED = yes }
+	}
+	te_pa_rv_pick_done = yes
+}
+
+# Company scope, the attacker: the last pick's scopes go before a new one (te_pa_do_<verb>, each picking the candidate
+# of its own country whose holding of the kind is strongest, the one with most to lose).
+te_pa_rv_pick_clear = {
+	clear_saved_scope = te_pa_rv_target
+	clear_saved_scope = te_pa_rv_line
+}
+te_pa_rv_pick_done = {
+	te_pa_drop = { VAR = te_pa_rv_kind }
+	clear_saved_scope = te_pa_rv_target
+	clear_saved_scope = te_pa_rv_line
+}
+
+# Company scope, the attacker; scope:te_pa_rv_target the target, te_pa_rv_kind the kind of rival. It pays a year's
+# accrual (the use rival, or secret where SECRET is yes); paid, the target's holding H takes te_pa_rv_step, never past the
+# cap (the writer), its author and knownness are set, the attacker waits a year, and the line (VERB, KNOWN; NAMED yes
+# names the target, no names none) is written or its newest one rewritten, left as scope:te_pa_rv_line.
+te_pa_rv_attack = {
+	if = {
+		limit = { always = $SECRET$ }
+		te_pa_spend_funds = { AMOUNT = te_pa_rv_cost_value USE = secret }
+	}
+	else = {
+		te_pa_spend_funds = { AMOUNT = te_pa_rv_cost_value USE = rival }
+	}
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_rv_again value = te_pa_rv_again_value }
+		save_scope_as = te_pa_rv_attacker
+		scope:te_pa_rv_target = {
+			te_pa_rv_set = { H = $H$ TO = te_pa_rv_after_step WHY = in }
+			set_variable = { name = te_pa_rv_$H$_by value = scope:te_pa_rv_attacker }
+			set_variable = { name = te_pa_rv_$H$_known value = $KNOWN$ }
+			te_pa_row_sync = yes
+		}
+		save_scope_as = te_pa_l_actor
+		clear_saved_scope = te_pa_l_target
+		if = {
+			limit = { always = $NAMED$ }
+			scope:te_pa_rv_target = { save_scope_as = te_pa_l_target }
+		}
+		save_scope_value_as = { name = te_pa_l_size value = var:te_pa_spend_amt }
+		# An open press rewrites its newest line of the same verb and target; a secret one always writes its own, as a
+		# rewrite would tell the state that the same unknown firm struck again (and fold two cartels' lines into one).
+		if = {
+			limit = { always = $SECRET$ }
+			scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ } }
+		}
+		else = {
+			scope:te_pa_home = { te_pa_ledger_add_replacing = { VERB = $VERB$ KNOWN = $KNOWN$ } }
+		}
+		if = {
+			limit = { exists = scope:te_pa_l_new }
+			scope:te_pa_l_new = {
+				save_scope_as = te_pa_rv_line
+				set_variable = { name = te_pa_l_rv_kind value = scope:te_pa_rv_attacker.var:te_pa_rv_kind }
+				set_variable = { name = te_pa_l_rv_goal value = 0 }
+				if = {
+					limit = { scope:te_pa_rv_attacker = { has_variable = te_pa_goal } }
+					set_variable = { name = te_pa_l_rv_goal value = scope:te_pa_rv_attacker.var:te_pa_goal }
+				}
+				set_variable = { name = te_pa_l_rv_p value = 0 }
+				if = {
+					limit = { scope:te_pa_rv_target = { has_variable = te_pa_rv_$H$ } }
+					set_variable = { name = te_pa_l_rv_p value = scope:te_pa_rv_target.var:te_pa_rv_$H$ }
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Secrecy: Stir Up Its Town's exposure
+# ---------------------------------------------------------------------------
+
+# Company scope, the firm's yearly exposure rolls (te_pa_expose_rolls, scope:te_pa_expose_firm this firm): while a
+# secret stirring of its still presses a town, the system's chance (te_pa_rv_expose_value: the state, the courts, the
+# presses), once a year.
+te_pa_rv_expose_roll = {
+	if = {
+		limit = { te_pa_rv_stirs_secretly = yes }
+		random = {
+			chance = te_pa_rv_expose_value
+			te_pa_rv_expose_stir = yes
+		}
+	}
+}
+
+# Company scope, the stirrer. Exposed: its stirring lines get their author (te_pa_ledger_reveal, 234), each town it
+# pressed in secret is known to be pressed by it and its firm gains the state's sympathy (te_pa_rv_sympathy_conn), a line
+# says so (235), and it pays an exposure's costs (te_pa_exposure_costs: Standing, its press discredited, its foundation
+# tainted) and te_pa_rv_expose_conn Connections.
+te_pa_rv_expose_stir = {
+	save_scope_as = te_pa_rv_stirrer
+	clear_saved_scope = te_pa_rv_victim
+	te_pa_ledger_reveal = { WHICH = rv }
+	owner = {
+		every_company = {
+			limit = {
+				has_variable = te_pa_init
+				var:te_pa_rv_town_known ?= 0
+				var:te_pa_rv_town_by ?= scope:te_pa_rv_stirrer
+			}
+			set_variable = { name = te_pa_rv_town_known value = 1 }
+			te_pa_conn_set = { TO = te_pa_conn_after_rv_sympathy WHY = ev }
+			te_pa_row_sync = yes
+			save_scope_as = te_pa_rv_victim
+		}
+	}
+	save_scope_as = te_pa_l_actor
+	scope:te_pa_rv_victim ?= { save_scope_as = te_pa_l_target }
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = 235 KNOWN = 1 } }
+	te_pa_exposure_costs = yes
+	te_pa_conn_set = { TO = te_pa_conn_after_rv_exposed WHY = ev }
+	clear_saved_scope = te_pa_rv_victim
+}
+
+# ---------------------------------------------------------------------------
+# What the government sees
+# ---------------------------------------------------------------------------
+
+# Company scope, te_pa_row_sync before the row is written: each holding's cut, pressure and author as the state knows
+# them (a secret cartel's nothing; a secret press's author nothing), and the year's pressure taken.
+te_pa_rv_row_prep = {
+	set_variable = { name = te_pa_rv_cartel_cut_shown value = te_pa_rv_cut_cartel_shown }
+	set_variable = { name = te_pa_rv_cartel_p_shown value = te_pa_rv_p_cartel_shown }
+	set_variable = { name = te_pa_rv_press_cut_shown value = te_pa_rv_cut_press }
+	set_variable = { name = te_pa_rv_press_p_shown value = te_pa_rv_v_press }
+	set_variable = { name = te_pa_rv_town_cut_shown value = te_pa_rv_cut_town }
+	set_variable = { name = te_pa_rv_town_p_shown value = te_pa_rv_v_town }
+	set_variable = { name = te_pa_rv_lab_cut_shown value = te_pa_rv_cut_lab }
+	set_variable = { name = te_pa_rv_lab_p_shown value = te_pa_rv_v_lab }
+	te_pa_rv_by_shown = { H = cartel }
+	te_pa_rv_by_shown = { H = press }
+	te_pa_rv_by_shown = { H = town }
+	te_pa_rv_by_shown = { H = lab }
+	set_variable = { name = te_pa_rv_cartel_in_shown value = 0 }
+	if = {
+		limit = {
+			var:te_pa_cartel_known ?= 1
+			has_variable = te_pa_rv_cartel_in_y
+		}
+		set_variable = { name = te_pa_rv_cartel_in_shown value = var:te_pa_rv_cartel_in_y }
+	}
+}
+
+# Company scope: holding H's author as the state knows it, unset while the holding or the press is secret, and while
+# its firm has no record (gone without the on-action).
+te_pa_rv_by_shown = {
+	te_pa_drop = { VAR = te_pa_rv_$H$_by_shown }
+	if = {
+		limit = {
+			NOT = { te_pa_st_hidden = { H = $H$ } }
+			var:te_pa_rv_$H$_known ?= 1
+			var:te_pa_rv_$H$_by ?= { has_variable = te_pa_init }
+		}
+		set_variable = { name = te_pa_rv_$H$_by_shown value = var:te_pa_rv_$H$_by }
+	}
+}
+
+# Company scope, te_pa_watch_write: the Watch line's item, a holding the state knows of under pressure, still
+# pressable, whose strength stands within te_pa_rv_watch_line below its ceiling (one more attack would put it above
+# and wear it down). The first
+# such holding in the card's order (cartel, press, company town, laboratory): te_pa_watch_rv 1, which (te_pa_watch_rv_h:
+# 1 cartel, 2 press, 3 town, 4 laboratory) and how far below (te_pa_watch_rv_gap).
+te_pa_rv_watch_write = {
+	set_variable = { name = te_pa_watch_rv value = 0 }
+	set_variable = { name = te_pa_watch_rv_h value = 0 }
+	set_variable = { name = te_pa_watch_rv_gap value = 0 }
+	te_pa_rv_watch_try = { H = cartel CODE = 1 }
+	te_pa_rv_watch_try = { H = press CODE = 2 }
+	te_pa_rv_watch_try = { H = town CODE = 3 }
+	te_pa_rv_watch_try = { H = lab CODE = 4 }
+	te_pa_drop = { VAR = te_pa_rv_w_s }
+	te_pa_drop = { VAR = te_pa_rv_w_ceil }
+}
+te_pa_rv_watch_try = {
+	if = {
+		limit = {
+			var:te_pa_watch_rv ?= 0
+			NOT = { te_pa_st_hidden = { H = $H$ } }
+			te_pa_v_$H$ > 0
+			te_pa_rv_cut_$H$ > 0
+			te_pa_rv_pressable = { H = $H$ }
+			has_variable = te_pa_$H$_ceil
+		}
+		set_variable = { name = te_pa_rv_w_s value = te_pa_v_$H$ }
+		set_variable = { name = te_pa_rv_w_ceil value = var:te_pa_$H$_ceil }
+		if = {
+			limit = {
+				te_pa_rv_watch_gap_value >= 0
+				te_pa_rv_watch_gap_value <= te_pa_rv_watch_line
+			}
+			set_variable = { name = te_pa_watch_rv value = 1 }
+			set_variable = { name = te_pa_watch_rv_h value = $CODE$ }
+			set_variable = { name = te_pa_watch_rv_gap value = te_pa_rv_watch_gap_value }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The rule off and on, and the clears
+# ---------------------------------------------------------------------------
+
+# Pressure applies no modifier and is read only by the holdings' quarter (their ceilings) and the firms' turns (the
+# fade, the attacks), none of which runs while the rule is off: pressure neither fades nor grows then, and nothing
+# needs tearing down. Country scope (te_pa_resume: scope:te_pa_home, te_pa_off_gap): the months it keeps stamped move
+# on by the months off, so a firm's year between attacks and a discredited press's wait are what they were at the
+# switch (Leave Them Be's five years are Favor's, te_pa_favor_resume).
+te_pa_rv_resume = {
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_month_shift = { VAR = te_pa_rv_again }
+		te_pa_month_shift = { VAR = te_pa_press_disc_month }
+	}
+}
+
+# Company scope (te_pa_clear_firm, scope:te_pa_home its country). The pressure on its own holdings goes with it; the
+# firms it pressed keep their pressure, fading as before, but no longer name it (their te_pa_rv_<h>_by); the ledger's
+# lines that name it as their target say "a dissolved firm" (te_pa_l_tgone).
+te_pa_rv_clear = {
+	te_pa_rv_drop = { H = cartel }
+	te_pa_rv_drop = { H = press }
+	te_pa_rv_drop = { H = town }
+	te_pa_rv_drop = { H = lab }
+	te_pa_rv_tally_drop = { H = cartel }
+	te_pa_rv_tally_drop = { H = press }
+	te_pa_rv_tally_drop = { H = town }
+	te_pa_rv_tally_drop = { H = lab }
+	te_pa_drop = { VAR = te_pa_rv_again }
+	te_pa_drop = { VAR = te_pa_rv_kind }
+	te_pa_drop = { VAR = te_pa_press_disc_month }
+	te_pa_drop = { VAR = te_pa_watch_rv }
+	te_pa_drop = { VAR = te_pa_watch_rv_h }
+	te_pa_drop = { VAR = te_pa_watch_rv_gap }
+	save_scope_as = te_pa_rv_gone
+	scope:te_pa_home = {
+		every_company = {
+			limit = {
+				has_variable = te_pa_init
+				NOT = { this = scope:te_pa_rv_gone }
+			}
+			te_pa_rv_unname = { H = cartel }
+			te_pa_rv_unname = { H = press }
+			te_pa_rv_unname = { H = town }
+			te_pa_rv_unname = { H = lab }
+		}
+		if = {
+			limit = { has_variable_list = te_pa_ledger }
+			every_in_list = {
+				variable = te_pa_ledger
+				limit = {
+					te_pa_rv_line_names_target = yes
+					has_variable = te_pa_l_target
+					var:te_pa_l_target = scope:te_pa_rv_gone
+				}
+				set_variable = { name = te_pa_l_tgone value = 1 }
+			}
+		}
+	}
+}
+te_pa_rv_unname = {
+	if = {
+		limit = { var:te_pa_rv_$H$_by ?= scope:te_pa_rv_gone }
+		remove_variable = te_pa_rv_$H$_by
+		te_pa_drop = { VAR = te_pa_rv_$H$_by_shown }
+		# Its row too, now: the row is written again only at the firm's next quarter, and until then its card would
+		# name a company that no longer exists.
+		var:te_pa_row ?= { te_pa_drop = { VAR = te_pa_r_rv_$H$_by } }
+	}
+}
+te_pa_rv_tally_drop = {
+	te_pa_drop = { VAR = te_pa_rv_$H$_in_acc }
+	te_pa_drop = { VAR = te_pa_rv_$H$_in_y }
+	te_pa_drop = { VAR = te_pa_rv_$H$_fade_acc }
+	te_pa_drop = { VAR = te_pa_rv_$H$_fade_y }
+	te_pa_drop = { VAR = te_pa_rv_$H$_cut_shown }
+	te_pa_drop = { VAR = te_pa_rv_$H$_p_shown }
+	te_pa_drop = { VAR = te_pa_rv_$H$_by_shown }
+	te_pa_drop = { VAR = te_pa_rv_$H$_in_shown }
+}

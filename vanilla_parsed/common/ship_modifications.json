@@ -152,6 +152,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "steelworking"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -900,6 +906,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "steelworking"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -1646,6 +1658,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "open_hearth_process"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -1856,6 +1874,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "breech_loading_artillery"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -2042,6 +2066,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "rotary_valve_engine"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -2216,6 +2246,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "vacuum_canning"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -2389,6 +2425,12 @@
       "525"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "open_hearth_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -2600,6 +2642,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "dynamite"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -2786,6 +2834,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "rotary_valve_engine"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -2960,6 +3014,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "vacuum_canning"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -3125,6 +3185,12 @@
       "520"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "open_hearth_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -3318,6 +3384,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "breech_loading_artillery"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -3485,6 +3557,12 @@
       "685"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "rotary_valve_engine"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -3670,6 +3748,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "vacuum_canning"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -3833,6 +3917,12 @@
       "555"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "open_hearth_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -4032,6 +4122,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "dynamite"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -4193,6 +4289,12 @@
       "1160"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "rotary_valve_engine"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -4378,6 +4480,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "vacuum_canning"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -4533,6 +4641,12 @@
       "1070"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "electric_arc_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -4732,6 +4846,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "conveyors"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -4893,6 +5013,12 @@
       "2060"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "steam_turbine"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -5078,6 +5204,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "pasteurization"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -5233,6 +5365,12 @@
       "1380"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "electric_arc_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -5432,6 +5570,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "telephone"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -5605,6 +5749,12 @@
       "1470"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "steam_turbine"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -5790,6 +5940,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "pasteurization"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -5945,6 +6101,12 @@
       "1585"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "arc_welding"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -6306,6 +6468,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "oil_turbine"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -6490,6 +6658,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "flash_freezing"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -6649,6 +6823,12 @@
       "70"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "open_hearth_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -7000,6 +7180,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "rotary_valve_engine"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -7208,6 +7394,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "vacuum_canning"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -7369,6 +7561,12 @@
       "420"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "arc_welding"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -7722,6 +7920,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "oil_turbine"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -7918,6 +8122,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "flash_freezing"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -8079,6 +8289,12 @@
       "330"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "pneumatic_tools"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -8272,6 +8488,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "automatic_machine_guns"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -8427,6 +8649,12 @@
       "550"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "steam_turbine"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -8624,6 +8852,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "pasteurization"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -8785,6 +9019,12 @@
       "405"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "electric_arc_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -8974,6 +9214,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "conveyors"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -9129,6 +9375,12 @@
       "720"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "steam_turbine"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -9326,6 +9578,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "pasteurization"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -9487,6 +9745,12 @@
       "330"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "electric_arc_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -9672,6 +9936,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "radio"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -9827,6 +10097,12 @@
       "1000"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "steam_turbine"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -10000,6 +10276,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "pasteurization"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -10165,6 +10447,12 @@
       "435"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "arc_welding"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -10510,6 +10798,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "oil_turbine"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -10681,6 +10975,12 @@
       "850"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "flash_freezing"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -10871,6 +11171,12 @@
       "30"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "steelworking"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -11470,6 +11776,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "canneries"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -11651,6 +11963,12 @@
       "85"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "open_hearth_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -11850,6 +12168,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "breech_loading_artillery"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -12031,6 +12355,12 @@
       "60"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "rotary_valve_engine"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -12436,6 +12766,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "vacuum_canning"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -12621,6 +12957,12 @@
       "260"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "open_hearth_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -13032,6 +13374,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "rotary_valve_engine"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -13222,6 +13570,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "vacuum_canning"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -13399,6 +13753,12 @@
       "260"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "pneumatic_tools"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -13610,6 +13970,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "automatic_machine_guns"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -13783,6 +14149,12 @@
       "510"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "steam_turbine"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -13961,6 +14333,12 @@
       "450"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "pasteurization"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -14143,6 +14521,12 @@
       "405"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "electric_arc_process"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -14342,6 +14726,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "combustion_engine"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -14527,6 +14917,12 @@
       "735"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "compression_ignition"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -14714,6 +15110,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "pasteurization"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -14891,6 +15293,12 @@
       "360"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "arc_welding"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -15276,6 +15684,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "oil_turbine"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -15478,6 +15892,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "flash_freezing"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -15589,6 +16009,12 @@
       "125"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "modern_nursing"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -15860,6 +16286,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "telephone"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -15913,6 +16345,12 @@
       "120"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "camera"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -15968,6 +16406,12 @@
      ]
     }
    ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "electrical_generation"
+    ]
+   ],
    "ai_weight": [
     "=",
     {
@@ -16015,6 +16459,12 @@
       "110"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "dynamite"
+    ]
    ],
    "ai_weight": [
     "=",
@@ -16067,6 +16517,12 @@
       "105"
      ]
     }
+   ],
+   "unlocking_technologies": [
+    "=",
+    [
+     "aniline"
+    ]
    ],
    "ai_weight": [
     "=",
