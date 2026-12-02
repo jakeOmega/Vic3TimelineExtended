@@ -24,9 +24,10 @@ Each run:
 | `docs/audits/.nightly_coverage_baseline.json` | Frozen, committed snapshot of per-file state as of its `as_of` date. The replay base. |
 | `docs/audits/nightly/<run-label>/findings.json` | Generated per run — `{path: finding_count}` delta. Committed; the per-run source of truth for state. |
 | `docs/audits/.nightly_coverage.json` | **Derived, git-ignored cache** of the folded aggregate. Rebuilt on demand; never committed. |
-| `docs/audits/nightly_checklists/*.md` | 8 per-area checklists (events, journal_entries, laws_and_politics, production_methods_and_buildings, technologies, localization, gui, scripted_effects_and_triggers). |
+| `docs/audits/nightly_checklists/*.md` | 8 per-area checklists (events, journal_entries, laws_and_politics, production_methods_and_buildings, technologies, localization, gui, scripted_effects_and_triggers), and `loc_style.md` for the loc-style review. |
+| `scripts/analysis/loc_style_queue.py` | The loc-style review's queue (see **Loc-style review**). The selector runs it as a subprocess, so the selector stays stdlib-only. |
 | `docs/audits/nightly/<run-label>/prompt.md` | Generated per run — the audit prompt. `<run-label>` is `<date>` for the first/scheduled run of the day, `<date>-v2`, `-v3`, ... for manual skill re-runs. |
-| `docs/audits/nightly/<run-label>/targets.json` | Generated per run — machine-readable target list. Includes the `run_label` field. |
+| `docs/audits/nightly/<run-label>/targets.json` | Generated per run — machine-readable target list. Includes the `run_label` field, and `loc_style_items`, the ids of the run's loc-style items. |
 | `docs/audits/nightly/<run-label>/report.md` | Optional summary. Off by default; enable with `--report`. |
 
 ## Execution model
@@ -97,6 +98,9 @@ The selector can scope a run to a subset of the candidate pool. Useful when you 
 | `--include <glob>` | Repeatable. Keep only paths matching at least one glob via `fnmatch` against the repo-relative path. Combines with `--areas` via intersection. |
 | `--exclude <glob>` | Repeatable. Drop paths matching any glob. Applied after `--include`. |
 | `--budget <int>` | Override the per-run line budget (default `LINE_BUDGET`). Tuning knob only — does not on its own make a run "targeted". |
+| `--areas loc_style` | The loc-style review. Alone, it is the whole run: no files are selected. With other areas or globs, both run. |
+| `--no-loc-style` | Leave the loc-style review out of an untargeted run. |
+| `--loc-style-items <int>` | How many queue items the review section holds (default 5). |
 
 Examples:
 
@@ -120,6 +124,18 @@ Targeted runs:
 - Exit 2 with a clear error if filters yield zero candidates (typo'd glob, empty intersection). Don't fall back to the unfiltered pool — that silently defeats the user's intent.
 
 The `/nightly-audit` skill (`.claude/skills/nightly-audit/SKILL.md`) accepts targeted-run requests in natural language and translates them into selector flags — see the translation table there.
+
+## Loc-style review
+
+The third layer of the loc AI-tells screen (`docs/superpowers/specs/2026-12-01-loc-ai-tells-design.md` § Layer 3). Every untargeted run, and any run whose `--areas` names `loc_style`, ends its prompt with a `## Loc-style review` section: the next five items of `scripts/analysis/loc_style_queue.py`, with the steps for each.
+
+- **The queue** holds the corpus report's findings not on `scripts/analysis/loc_corpus_allow.txt`, the style lint's baseline grouped by rule and loc file, and the report-only lint rules' hits grouped the same way. It leaves out what a GitHub issue labeled `loc-style` already covers, read from the `<!-- loc-style:<id> -->` markers and the backticked keys in its body and comments. The categories take turns, each in order of its own score.
+- **No state.** The queue is rebuilt each run from the issues, the allowlist and the `# REVIEWED` comments, so an item a run did not reach comes up again. It stays out of the file budget and the per-file coverage state.
+- **Verdicts waiting in a PR.** A "not real" verdict lives in the run's PR until it merges. The PR body names the item's markers, and the queue skips any item whose marker is in an open PR's body, so a re-run or the next night doesn't judge it again. A REVIEWED comment names the item's rule, `(loc_style: <rule>)`, so it leaves the line's other findings standing.
+- **A loc-style-only run** (`--areas loc_style`) selects no files and skips the per-file state helper; its dated dir rides in the run's PR.
+- **Each item's action:** `review` (no issue yet: file one if real), `comment` (its open issue lacks keys), `reopen` (its issue was closed as completed and the pattern is back), or `record-not-real` (its issue was closed as not planned: allowlist it or mark its lines REVIEWED). A "not real" verdict goes in the run's PR, within the auto-fix cap.
+- **Failure never stops the run.** Without `gh` every item says `review`, and the section says to search before filing; if the queue itself fails, the section says "loc-style queue unavailable" with the reason.
+- **What to read and how to judge:** `docs/audits/nightly_checklists/loc_style.md`.
 
 ## State model
 

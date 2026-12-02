@@ -1,0 +1,24 @@
+{
+ "repo": "krishnasunkam/vale-ai-tells",
+ "commit": "d4a2f64fa5cbe14b5b9ff52b6e65015c0dc14459",
+ "fetched": "2026-12-01",
+ "files": {
+  "AbstractTriad.yml": "221cbacfa695d46d086996e3c5310f33057e34f6",
+  "Adverb.yml": "347082bef5feb7b64fce980377b0916c8cb32e6a",
+  "Cliche.yml": "5717d4bd0bff7e0ba5ca3faf05143419d5c544ed",
+  "CodeToken.yml": "c7afcb6a407aaa50c6e0f9fdf6faf9ac823a0bc5",
+  "CopulaInflation.yml": "907047f7db6bba00cd1fb6716dfe0f365a58f72a",
+  "Dash.yml": "78a6a21e08a132aca264fbf12292f3634d357d72",
+  "EpigramContrast.yml": "43b690453885856bd42f0bb98acf4e19901c76c0",
+  "FilePath.yml": "311599bbdfa09c4f7be318b40b0013bcbf36d80c",
+  "HiddenVerb.yml": "fa7b72735790ccd929df23219550e649e978fecc",
+  "LinkText.yml": "c7f008fbf939949415062a7b27fb8c69e5ec87d0",
+  "NegParallel.yml": "8659b5ca73266303b929a0351b87f43059db1259",
+  "NeverTag.yml": "9ec6c608913470fa3b6f93de59262ba7681aa375",
+  "Passive.yml": "12df6c948b5fbacb93fb52e2feaf4ad96c6ba9f2",
+  "SectionCode.yml": "309c8d2b8c9c4154191e6ba726503f557de0c22e",
+  "StatusBracket.yml": "b967978de9b7bfa2334e8fe5d75770bf5a8808f2",
+  "VirtueHonest.yml": "779f0b5aaad66623eea2895e989bf0074f282fef",
+  "WeakResume.yml": "ea7af35ef14633bb4d100d935bce3caaa248f9ce"
+ }
+}

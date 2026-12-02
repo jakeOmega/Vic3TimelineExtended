@@ -183,5 +183,42 @@ class GuideShotsCheckTests(unittest.TestCase):
         self.assertFalse(self.run_check({}, valid=False).ok)
 
 
+class LocStyleCheckTests(unittest.TestCase):
+    """The report-only Vale rules' "worth a look" hits ride as a note: seen when the check passes, never a failure,
+    and kept out of a failing check's output so the real findings stay in its tail."""
+
+    def run_check(self, verdict_ok, look_stdout, ci=False):
+        import subprocess
+        calls = []
+
+        def fake_sh(c, argv):
+            calls.append(argv)
+            return preflight.Result(verdict_ok, "the verdict")
+
+        done = subprocess.CompletedProcess([], 0, stdout=look_stdout, stderr="")
+        context = preflight.Ctx(env=dict(os.environ), ci=ci, changed=None)
+        with mock.patch.object(preflight, "sh", fake_sh), \
+                mock.patch.object(preflight.subprocess, "run", lambda *a, **k: done):
+            return preflight.check_loc_style(context), calls
+
+    def test_hits_pass_with_a_note(self):
+        result, calls = self.run_check(True, "worth a look (1): ...\n  te_x.yml:3: x.1.d: vale:AiTells.Dash\n")
+        self.assertTrue(result.ok)
+        self.assertIn("vale:AiTells.Dash", result.note)
+        self.assertIn("--no-worth-a-look", calls[0])
+
+    def test_no_hits_no_note(self):
+        self.assertEqual(self.run_check(True, "")[0].note, "")
+
+    def test_a_failure_keeps_its_own_output(self):
+        result, _ = self.run_check(False, "worth a look (1): ...")
+        self.assertFalse(result.ok)
+        self.assertEqual(result.output, "the verdict")
+        self.assertEqual(result.note, "")
+
+    def test_ci_has_no_note(self):
+        self.assertEqual(self.run_check(True, "worth a look (1): ...", ci=True)[0].note, "")
+
+
 if __name__ == "__main__":
     unittest.main()
