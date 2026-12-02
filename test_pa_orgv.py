@@ -219,9 +219,11 @@ class VerbSizeTest(unittest.TestCase):
 def goal_env(**kw) -> dict:
     r = {"desired": True, "activism": 0.4, "recog": False, "banned": False, "gov": False, "floored": "org", "org": 20,
          "org_ceil": 50, "cell": 0, "cell_ceil": 0, "posture": 0, "case": False, "convict": None, "immune": None,
-         "sweep": None, "towns": 0, "labor_law": False, "strike_je": False, "foe": None, "bold": 0.0, "force": 0.0}
+         "sweep": None, "towns": 0, "labor_law": False, "strike_je": False, "foe": None, "bold": 0.0, "force": 0.0,
+         "listed": True}
     r.update(kw)
     env = {"te_history_month_index": 1000, "exists:most_desired_law": r["desired"],
+           "te_pa_gen_od_law_n": 1 if r["desired"] and r["listed"] else 0,
            "te_pa_org_activism_value": r["activism"], "te_pa_org_floored_org": r["floored"] == "org",
            "te_pa_org_floored_cell": r["floored"] == "cell", "te_pa_org_ceiling_value": r["org_ceil"],
            "te_pa_cell_ceiling_value": r["cell_ceil"], "te_pa_org_harsh_towns": r["towns"],
@@ -246,7 +248,8 @@ def goal_env(**kw) -> dict:
 
 def goals_model(r: dict) -> dict:
     """§ 10.6's pressures, 0 to 100."""
-    out = {"demand": clamp(40 + 60 * r["activism"], 0, 100) if r["desired"] else 0.0,
+    # A2b (§ 21.5): the most desired law must be one the organization may petition for (ORG_DEMAND_LAWS)
+    out = {"demand": clamp(40 + 60 * r["activism"], 0, 100) if r["desired"] and r["listed"] else 0.0,
            "recog": 50.0 if not (r["recog"] or r["banned"] or r["gov"]) else 0.0}
     if r["floored"] == "org" and r["org_ceil"] > 0:
         out["growth"] = 60 * clamp(1 - r["org"] / r["org_ceil"], 0, 1)
@@ -306,6 +309,9 @@ class GoalTest(unittest.TestCase):
         self.check(recog=True)
         self.check(bold=1.0, force=1.0, posture=-1)
         self.check(bold=-1.0, force=-1.0)
+        # A2b: a most desired law outside ORG_DEMAND_LAWS gives the Demand no pressure
+        self.check(listed=False)
+        self.check(listed=False, labor_law=True)
 
     def test_the_turn_scores_the_six_goals_and_takes_the_highest(self):
         body = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_choose_goal"))
@@ -328,9 +334,13 @@ GOALS_EFFECTS_REL = "common/scripted_effects/te_pa_goals_effects.txt"
 # ---------------------------------------------------------------------------
 
 # § 21.4's lists, the Union's verbs in A2a in their order; a verb another slice builds is skipped.
-VERB_LISTS = {301: ["campaign", "rally"], 302: ["rally"], 303: ["rally", "drive"], 306: ["strike", "drive", "boycott"]}
-# § 10.7's Union table: the stages each A2a verb is in the kit at.
-KIT = {"drive": {1, 2, 3}, "strike": {2, 3}, "boycott": {2}, "campaign": {1}}
+# A2b (§ 21.4, § 21.5): the Demand and Recognition petitions head their aims' lists, Terms ends Resistance's; Sabotage
+# and Assassinate join Labor's Share's, Sabotage heads Resistance's, Assassinate is Defend Its Own's.
+VERB_LISTS = {301: ["demand", "campaign", "rally"], 302: ["recog", "rally"], 303: ["rally", "drive"],
+              306: ["strike", "drive", "boycott", "sabotage", "assassinate"], 304: ["sabotage", "terms"],
+              308: ["assassinate"]}
+# § 10.7's Union table: the stages each A2a verb is in the kit at, and A2b's two armed verbs.
+KIT = {"drive": {1, 2, 3}, "strike": {2, 3}, "boycott": {2}, "campaign": {1}, "sabotage": {4}, "assassinate": {4}}
 
 
 class VerbChoiceTest(unittest.TestCase):

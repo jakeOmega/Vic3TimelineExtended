@@ -105,6 +105,24 @@ MA_ROOTS = {
     # (te_pa_org_law_passed, from on_law_activated): each a walk over the country's movements.
     "te_pa_orgv_unname@every_political_movement#1": PM,
     "te_pa_org_law_passed@every_political_movement#1": PM,
+    # Organizations A2b: the petition's answers (te_pa_org.5's options and the petition box's buttons call them inside
+    # the saved organization), an AI government's answer, the petition's line and marks (the country-scope frame steps,
+    # te_pa_org_pt_declare, _close and _lapse, call them inside var:te_pa_move_org); the talks' three choices (te_pa_org.10
+    # and .11's options); Call Off the Strike (its row's button and the AI quarter). The nomination, the pledge's month,
+    # the talks' opening and rounds, and the armed verbs are reached from te_pa_ma_turn, te_pa_org_monthly and
+    # te_pa_osa_terms; the suspend's from te_pa_ma_suspend; the teardown's from te_pa_osa_teardown's walk.
+    "te_pa_org_pt_grant": PM,
+    "te_pa_org_pt_stand": PM,
+    "te_pa_org_pt_refuse": PM,
+    "te_pa_org_pt_default": PM,
+    "te_pa_org_pt_ai_answer": PM,
+    "te_pa_org_pt_line": PM,
+    "te_pa_org_pt_drop": PM,
+    "te_pa_org_talks_accept": PM,
+    "te_pa_org_talks_counter": PM,
+    "te_pa_org_talks_break_off": PM,
+    "te_pa_ofv_calloff": PM,
+    "te_pa_osa_teardown@every_political_movement#2": PM,
 }
 
 # (kind, definition, what) -> why it may stand.
@@ -134,7 +152,9 @@ ALLOW = {
     **{("walker", name, it): "The Union's verb picks or tests the firm it presses (organizations A2a, § 10.3, § 21.18): a "
                              "walk over its country's firms by design, read in each firm's own scope."
        for name, it in (("te_pa_orgv_pick", "ordered_company"), ("te_pa_orgv_can_drive", "any_company"),
-                        ("te_pa_orgv_can_strike", "any_company"), ("te_pa_orgv_can_boycott", "any_company"))},
+                        ("te_pa_orgv_can_strike", "any_company"), ("te_pa_orgv_can_boycott", "any_company"),
+                        # Organizations A2b: the Union's armed verbs (§ 10.3) test the harsh town's firm likewise
+                        ("te_pa_orgv_can_sabotage", "any_company"), ("te_pa_orgv_can_assassinate", "any_company"))},
     ("walker", "te_pa_orgv_reveal_cell", "every_company"):
         "Its network exposed (§ 21.7): each firm's town it pressed in secret becomes known to be its (te_pa_rv_town_known "
         "1), behind te_pa_rv_by_org and its own reference; written on the firm, read by the firm's card.",
@@ -197,6 +217,16 @@ REF_KINDS = {
     ("var", "te_pa_rv_$H$_by_mv_shown"): "movement",
     ("var", "te_pa_r_rv_town_by_mv"): "movement",
     ("scope", "te_pa_stake_firm"): "either",
+    # organizations A2b: an organization's petition on the declared move's frame (its own country variables beside
+    # the firms' te_pa_move_firm and te_pa_move_cand, so no firm reader compares it: te_pa_org_pt_effects.txt), the
+    # organization a petition, a line or a suspend saves, and the org_assassin_exec self-check's firm
+    ("var", "te_pa_move_org"): "movement",
+    ("var", "te_pa_move_ocand"): "movement",
+    ("scope", "te_pa_org_nom"): "movement",
+    ("scope", "te_pa_org_pt_mv"): "movement",
+    ("scope", "te_pa_org_line_mv"): "movement",
+    ("scope", "te_pa_org_gone_mv"): "movement",
+    ("scope", "te_pa_sc_assn_firm"): "company",
     # a firm alone
     ("scope", "te_pa_gone_firm"): "company",    # te_pa_clear_firm
     # organizations A2a: the firm a Union's verb strikes, the firm a hook reports, and the rivals' firms whose
@@ -435,6 +465,9 @@ WALKS = {
     "te_pa_orgv_can_drive": {"any_company": ["org"]},
     "te_pa_orgv_can_strike": {"any_company": ["org"]},
     "te_pa_orgv_can_boycott": {"any_company": ["org"]},
+    # Organizations A2b: Sabotage and Assassinate test the firm they strike at, as the verbs above
+    "te_pa_orgv_can_sabotage": {"any_company": ["org"]},
+    "te_pa_orgv_can_assassinate": {"any_company": ["org"]},
     "te_pa_orgv_reveal_cell": {"every_company": ["org"]},
     "te_pa_orgv_suspend": {"every_company": ["org"]},
     # A2a's review: a revolution's winner (te_pa_repair_after_civil_war, country scope) lets go of each of its firms'

@@ -64,7 +64,8 @@ def values() -> dict:
 def triggers() -> dict:
     if "triggers" not in _CACHE:
         merged = {}
-        for rel in (OSA_TRIGGERS, ORG_TRIGGERS):
+        # A2b: the talks' triggers, which the terms' Demand and recognition terms read
+        for rel in (OSA_TRIGGERS, ORG_TRIGGERS, "common/scripted_triggers/te_pa_org_pt_triggers.txt"):
             merged.update(parse(rel))
         _CACHE["triggers"] = merged
     return _CACHE["triggers"]
@@ -485,7 +486,9 @@ class ReseedTest(unittest.TestCase):
 # The clocks frozen in an uprising (te_pa_osa_month)
 # ---------------------------------------------------------------------------
 
-FROZEN_CLOCKS = ("te_pa_org_case_end", "te_pa_org_sweep_until", "te_pa_org_inquiry_until", "te_pa_org_deal_until")
+FROZEN_CLOCKS = ("te_pa_org_case_end", "te_pa_org_sweep_until", "te_pa_org_inquiry_until", "te_pa_org_deal_until",
+                 # A2b: a pledge on its Demand's law (§ 10.4): its two years wait out the freeze too
+                 "te_pa_org_pl_until")
 
 
 def frozen_shifts() -> list:
@@ -508,7 +511,7 @@ def frozen_shifts() -> list:
 
 
 class FrozenClockTest(unittest.TestCase):
-    def test_the_four_clocks_wait(self):
+    def test_the_clocks_wait(self):
         self.assertEqual(sorted(n for n, _a in frozen_shifts()), sorted(FROZEN_CLOCKS))
         self.assertTrue(all(a == 1 for _n, a in frozen_shifts()))
 
@@ -548,7 +551,9 @@ def terms_model(fv, mil, line_3, recognized=False, offer_recognizes=False, vangu
 
 def terms_script(fv, mil, line_3, recognized=False, offer_recognizes=False, vanguard=False, broke=False) -> float:
     env = {"te_history_month_index": 1000, "te_pa_v_fv": fv, "te_pa_v_mil": mil, "te_pa_gen_org_line_3": line_3,
-           "te_pa_osa_terms_recognizes": offer_recognizes, "te_pa_gen_org_flavor": 1 if vanguard else 0}
+           "te_pa_osa_terms_recognizes": offer_recognizes, "te_pa_gen_org_flavor": 1 if vanguard else 0,
+           # A2b: an offer before the talks, with no Demand it would take up (the Demand's term, TermsTest below)
+           "te_pa_org_talks_running": False, "te_pa_org_talks_ask_demand": 0}
     if recognized:
         env["var:te_pa_org_recog"] = 1
     if broke:
@@ -577,9 +582,26 @@ class TermsTest(unittest.TestCase):
     def test_accepted_at_fifty(self):
         self.assertEqual(OsaEval({}).value("te_pa_org_terms_line"), 50)
 
-    def test_the_demand_term_waits_for_a2(self):
-        # A2 sets it to 15 where the offer takes up the Demand; until then it reads 0.
-        self.assertEqual(OsaEval({}).value("te_pa_org_terms_demand_term"), 0)
+    def test_the_demand_and_recognition_terms(self):
+        # A2b (§ 10.8): 15 where the offer takes up the Demand, 10 where it recognizes: while talks run, where the ask
+        # is among those the government kept; before them, where an offer would take it up.
+        def term(name, running=False, keeps=(), ask_demand=0, recognizes=False, recognized=False):
+            env = {"te_pa_org_talks_running": running, "te_pa_org_talks_ask_demand": ask_demand,
+                   "te_pa_osa_terms_recognizes": recognizes, "te_pa_org_terms_demand": 15}
+            for a in (1, 2):
+                env[f"te_pa_org_talks_keeps:A={a}"] = a in keeps
+            if recognized:
+                env["var:te_pa_org_recog"] = 1
+            return OsaEval(env).value(name)
+        self.assertEqual(term("te_pa_org_terms_demand_term"), 0)
+        self.assertEqual(term("te_pa_org_terms_demand_term", ask_demand=15), 15)
+        self.assertEqual(term("te_pa_org_terms_demand_term", running=True, keeps=(1,)), 15)
+        self.assertEqual(term("te_pa_org_terms_demand_term", running=True, keeps=(2,), ask_demand=15), 0)
+        self.assertEqual(term("te_pa_org_terms_recog_term", recognized=True, running=True), 10)
+        self.assertEqual(term("te_pa_org_terms_recog_term", running=True, keeps=(2,)), 10)
+        self.assertEqual(term("te_pa_org_terms_recog_term", running=True, keeps=(1,), recognizes=True), 0)
+        self.assertEqual(term("te_pa_org_terms_recog_term", recognizes=True), 10)
+        self.assertEqual(term("te_pa_org_terms_recog_term"), 0)
 
 
 # ---------------------------------------------------------------------------
@@ -632,6 +654,10 @@ CONDITIONS = {
     "te_pa_osa_can_ban = yes": lambda c: not c["banned"],
     "var:te_pa_ig_marginal ?= 1": lambda c: c["marginal"],
     "scope:te_pa_home = { te_pa_osa_ban_free_now = yes }": lambda c: c["ban_free"],
+    # A2b's Call Off the Strike (§ 10.2): the Union at Militant, its strike or the Strike entry running, not asked in
+    # the last year, its Favor enough (test_pa_org_pt.py holds the trigger's lines); asked while the entry runs
+    "te_pa_ofv_can_calloff = yes": lambda c: c["arch"] == 1 and c["stage"] == 2 and c["calloff_ok"],
+    "scope:te_pa_home = { has_journal_entry = je_strike }": lambda c: c["strike_je"],
 }
 
 # The triggers behind those conditions, line by line, as the circumstances above read them (so a gate dropped from
@@ -679,6 +705,8 @@ def model_action(c) -> str | None:
         return "te_pa_osa_recognize"
     if c["stage"] == 2 and not c["banned"] and not c["pledge"] and c["marginal"] and c["ban_free"]:
         return "te_pa_osa_ban"
+    if c["arch"] == 1 and c["stage"] == 2 and c["calloff_ok"] and c["strike_je"]:
+        return "te_pa_ofv_calloff"
     return None
 
 
@@ -688,7 +716,8 @@ STEP_BY_STAGE = {4: "te_pa_org_ai_armed", 3: "te_pa_org_ai_underground", 2: "te_
 CIRCUMSTANCE = {"hidden": False, "pledge": False, "terms_waited": True, "terms_value": 0, "exposed": False,
                 "em": False, "sweep_running": False, "authority": 200, "police": True, "em_set": False, "armed_n": 1,
                 "case": False, "immune": False, "inquiry": False, "wrongs_most": False, "arch": 1, "banned": False,
-                "recog": False, "ig_gov": False, "marginal": False, "ban_free": False, "stage": 1}
+                "recog": False, "ig_gov": False, "marginal": False, "ban_free": False, "stage": 1,
+                "calloff_ok": False, "strike_je": False}
 
 # Variations, each a key and the values it takes, over which the table is run for each stage.
 VARIED = {
@@ -698,8 +727,10 @@ VARIED = {
     3: {"inquiry": (False, True), "exposed": (False, True), "pledge": (False, True), "case": (False, True),
         "wrongs_most": (False, True), "terms_waited": (False, True)},
     2: {"arch": (1, 2, 3, 4), "ig_gov": (False, True), "marginal": (False, True), "ban_free": (False, True),
-        "pledge": (False, True), "banned": (False, True), "recog": (False, True)},
-    1: {"arch": (1, 2, 4), "ig_gov": (False, True), "recog": (False, True), "banned": (False, True)},
+        "pledge": (False, True), "banned": (False, True), "recog": (False, True), "calloff_ok": (False, True),
+        "strike_je": (False, True)},
+    1: {"arch": (1, 2, 4), "ig_gov": (False, True), "recog": (False, True), "banned": (False, True),
+        "calloff_ok": (False, True), "strike_je": (False, True)},
 }
 
 
