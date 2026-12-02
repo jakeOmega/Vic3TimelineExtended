@@ -23992,4 +23992,159 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_ma_sc_funds } add = 1 }
 	if = { limit = { has_variable = te_pa_ma_sc_turns } add = 1 }
 	if = { limit = { has_variable = te_pa_ma_sc_n } add = 1 }
+	if = { limit = { has_variable = te_pa_stage } add = 1 }
+	if = { limit = { has_variable = te_pa_stage_month } add = 1 }
+	if = { limit = { has_variable = te_pa_stage_up_n } add = 1 }
+	if = { limit = { has_variable = te_pa_stage_down_n } add = 1 }
+	if = { limit = { has_variable = te_pa_org_name } add = 1 }
+	if = { limit = { has_variable = te_pa_org_wing } add = 1 }
+	if = { limit = { has_variable = te_pa_org_outrage } add = 1 }
+	if = { limit = { has_variable = te_pa_org_outrage_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org } add = 1 }
+	if = { limit = { has_variable = te_pa_cell } add = 1 }
+	if = { limit = { has_variable = te_pa_arm } add = 1 }
+	if = { limit = { has_variable = te_pa_org_defeat_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_free_ban_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_banned } add = 1 }
+	if = { limit = { has_variable = te_pa_org_recog } add = 1 }
+	if = { limit = { has_variable = te_pa_org_deal_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_convict_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_repress_pts } add = 1 }
+	if = { limit = { has_variable = te_pa_org_immune_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_cell_known } add = 1 }
+	if = { limit = { has_variable = te_pa_org_arm_known } add = 1 }
+}
+
+# Scope: a political movement. Its organization's archetype (the organizations design § 7.2,
+# private_actors_config.ORG_ARCHETYPE_N): 1 the Union, 2 the Vanguard or paramilitary, 3 the National
+# organization, 4 the Reform league; 0 for a type with no organization (the state church's). Read live from
+# the type, never stored (§ 6.2), so a mod update that remaps a type remaps its organization.
+te_pa_gen_org_arch = {
+	value = 0
+	if = { limit = { is_political_movement_type = movement_labor } value = 1 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_communist is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_fascist is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_socialist is_political_movement_type = movement_tokugawa_loyalist } } value = 2 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_religious_minority is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_yugoslav_national } } value = 3 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_civil_rights is_political_movement_type = movement_corporatist is_political_movement_type = movement_environmental is_political_movement_type = movement_feminist is_political_movement_type = movement_land_reform is_political_movement_type = movement_liberal is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_positivist is_political_movement_type = movement_radical is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 4 }
+}
+
+# Scope: a political movement. The flavor of its Vanguard or paramilitary (§ 7.2, ORG_FLAVOR_N): 1 the
+# Vanguard, 2 the Paramilitary, 3 the Legitimist; 0 for another archetype.
+te_pa_gen_org_flavor = {
+	value = 0
+	if = { limit = { OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_communist is_political_movement_type = movement_nihilist is_political_movement_type = movement_socialist } } value = 1 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_anti_communist is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_fascist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary } } value = 2 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_orleanist is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_tokugawa_loyalist } } value = 3 }
+}
+
+# Scope: a political movement. Militancy's base term by type (§ 8.1, ORG_BASE: the owner's change of
+# 2026-12-01, a lean by ideology within 10 points of its flavor's one figure); 0 for a type with no
+# organization.
+te_pa_gen_org_base = {
+	value = 0
+	if = { limit = { is_political_movement_type = movement_nihilist } value = 34 }
+	else_if = { limit = { is_political_movement_type = movement_anarchist } value = 32 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_communist is_political_movement_type = movement_fascist } } value = 30 }
+	else_if = { limit = { is_political_movement_type = movement_cultural_majority } value = 27 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_carlist is_political_movement_type = movement_pro_slavery } } value = 25 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_tokugawa_loyalist } } value = 23 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_miguelist is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_socialist } } value = 22 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_reactionary } } value = 20 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_legitimist is_political_movement_type = movement_royalist_absolutist } } value = 18 }
+	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } value = 17 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_orleanist } } value = 15 }
+	else_if = { limit = { is_political_movement_type = movement_italian_national } value = 14 }
+	else_if = { limit = { is_political_movement_type = movement_india_pan_national } value = 12 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_german_national is_political_movement_type = movement_labor is_political_movement_type = movement_religious_minority } } value = 10 }
+	else_if = { limit = { is_political_movement_type = movement_land_reform } value = 9 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_radical } } value = 8 }
+	else_if = { limit = { is_political_movement_type = movement_corporatist } value = 7 }
+	else_if = { limit = { is_political_movement_type = movement_feminist } value = 6 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_civil_rights is_political_movement_type = movement_environmental is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer } } value = 5 }
+	else_if = { limit = { is_political_movement_type = movement_liberal } value = 4 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_positivist is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 3 }
+	else_if = { limit = { is_political_movement_type = movement_anti_war } value = 0 }
+}
+
+# Scope: a political movement, an organization. The militancy at which it reaches Militant (§ 8.3, ORG_LINES
+# by archetype and flavor); 0 for a type with no organization.
+te_pa_gen_org_line_2 = {
+	value = 0
+	if = { limit = { te_pa_gen_org_arch = 1 } value = 30 }
+	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 1 } value = 25 }
+	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 2 } value = 25 }
+	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 3 } value = 30 }
+	else_if = { limit = { te_pa_gen_org_arch = 3 } value = 30 }
+	else_if = { limit = { te_pa_gen_org_arch = 4 } value = 35 }
+}
+
+# Scope: a political movement, an organization. The militancy at which it reaches Underground (§ 8.3,
+# ORG_LINES by archetype and flavor); 0 for a type with no organization.
+te_pa_gen_org_line_3 = {
+	value = 0
+	if = { limit = { te_pa_gen_org_arch = 1 } value = 55 }
+	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 1 } value = 45 }
+	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 2 } value = 50 }
+	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 3 } value = 50 }
+	else_if = { limit = { te_pa_gen_org_arch = 3 } value = 55 }
+	else_if = { limit = { te_pa_gen_org_arch = 4 } value = 60 }
+}
+
+# Scope: a political movement, an organization. The militancy at which it reaches Armed (§ 8.3, ORG_LINES by
+# archetype and flavor); 0 for a type with no organization.
+te_pa_gen_org_line_4 = {
+	value = 0
+	if = { limit = { te_pa_gen_org_arch = 1 } value = 80 }
+	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 1 } value = 70 }
+	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 2 } value = 70 }
+	else_if = { limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 3 } value = 75 }
+	else_if = { limit = { te_pa_gen_org_arch = 3 } value = 75 }
+	else_if = { limit = { te_pa_gen_org_arch = 4 } value = 85 }
+}
+
+# Scope: a political movement, an organization. The stage from which its secret network (cell) opens (§ 6.3, §
+# 7.2: private_actors_config.ORG_FLAVOR's columns; 3 for an archetype with no flavor).
+te_pa_gen_org_cell_from = {
+	value = 3
+	if = { limit = { te_pa_gen_org_flavor = 1 } value = 2 }
+}
+
+# Scope: a political movement, an organization. The stage from which its armed wing (arm) opens (§ 6.3, § 7.2:
+# private_actors_config.ORG_FLAVOR's columns; 4 for an archetype with no flavor).
+te_pa_gen_org_arm_from = {
+	value = 4
+	if = { limit = { te_pa_gen_org_flavor = 2 } value = 2 }
+}
+
+# Scope: a political movement, an organization at its quarter, its voice in var:te_pa_exec (§ 8.1, the owner's
+# change of 2026-12-01: "perhaps different ideologies get a minor boost to militancy"). Militancy's voice
+# term: the voice's character ideology from ORG_VOICE_IDEOLOGY, +5 to -5, the largest in size tested first; 0
+# with no voice or one of no listed ideology.
+te_pa_gen_org_voice_ideo = {
+	value = 0
+	var:te_pa_exec ?= {
+		if = { limit = { has_ideology = ideology:ideology_anarchist } add = 5 }
+		else_if = { limit = { has_ideology = ideology:ideology_fascist } add = 5 }
+		else_if = { limit = { has_ideology = ideology:ideology_nihilist } add = 5 }
+		else_if = { limit = { has_ideology = ideology:ideology_vanguardist } add = 5 }
+		else_if = { limit = { has_ideology = ideology:ideology_pacifist } add = -5 }
+		else_if = { limit = { has_ideology = ideology:ideology_anti_colonialist_leader } add = 3 }
+		else_if = { limit = { has_ideology = ideology:ideology_communist_leader } add = 3 }
+		else_if = { limit = { has_ideology = ideology:ideology_despotic_utopian } add = 3 }
+		else_if = { limit = { has_ideology = ideology:ideology_ethno_nationalist } add = 3 }
+		else_if = { limit = { has_ideology = ideology:ideology_integralist } add = 3 }
+		else_if = { limit = { has_ideology = ideology:ideology_jingoist_leader } add = 3 }
+		else_if = { limit = { has_ideology = ideology:ideology_humanitarian } add = -3 }
+		else_if = { limit = { has_ideology = ideology:ideology_moderate } add = -3 }
+		else_if = { limit = { has_ideology = ideology:ideology_reformer } add = -3 }
+		else_if = { limit = { has_ideology = ideology:ideology_authoritarian } add = 2 }
+		else_if = { limit = { has_ideology = ideology:ideology_carlist } add = 2 }
+		else_if = { limit = { has_ideology = ideology:ideology_carlist_2 } add = 2 }
+		else_if = { limit = { has_ideology = ideology:ideology_shojoi } add = 2 }
+		else_if = { limit = { has_ideology = ideology:ideology_slaver } add = 2 }
+		else_if = { limit = { has_ideology = ideology:ideology_humanitarian_royalist } add = -2 }
+		else_if = { limit = { has_ideology = ideology:ideology_liberal_leader } add = -2 }
+		else_if = { limit = { has_ideology = ideology:ideology_market_liberal } add = -2 }
+		else_if = { limit = { has_ideology = ideology:ideology_royalist } add = -2 }
+		else_if = { limit = { has_ideology = ideology:ideology_utilitarian_leader } add = -2 }
+	}
 }

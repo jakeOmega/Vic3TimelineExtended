@@ -689,7 +689,10 @@ PA_GENERATED_PREFIXES = ("te_pa_cartel_company_", "te_pa_cartel_secret_company_"
                          # the third pass's laws track: the movement money, one a movement type (every type's key
                          # starts movement_, which the generator asserts), and a name for a type whose own reads
                          # script
-                         "te_pa_mvmoney_movement_", "te_pa_mvname_movement_")
+                         "te_pa_mvmoney_movement_", "te_pa_mvname_movement_",
+                         # organizations (the organizations design § 12, slice A1a): a name's part by its number, and
+                         # a type's short name for the parts that splice one
+                         "te_pa_oname_", "te_pa_oshort_movement_")
 PA_GENERATED_TYPES_FILE = os.path.join("common", "modifier_type_definitions", "te_pa_gen_modifier_types.txt")
 _pa_generated_types_cache: dict = {}
 

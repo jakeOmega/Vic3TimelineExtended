@@ -10135,9 +10135,9 @@ te_pa_gen_rv_shares = {
 # Scope: a political movement. Its type hosts a movement actor (the chassis design § 7.1,
 # docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,
 # while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The
-# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug, nor is a type a
-# country can hold more than one movement of (one whose definition picks a culture or a religion for each:
-# the mirror is keyed by type alone).
+# state church's type (MA_NEVER_HOSTED) is never hosted, in play or in debug, the cultural majority's not yet
+# (MA_HOST_WAITS: slice B), nor is a type a country can hold more than one movement of (one whose definition
+# picks a culture or a religion for each: the mirror is keyed by type alone; slice C's identity slots).
 te_pa_gen_ma_hosted = {
 	te_pa_ma_debug_on > 0
 	OR = {
@@ -10304,4 +10304,17 @@ te_pa_gen_ma_listed_movement_utilitarian = {
 }
 te_pa_gen_ma_listed_movement_yugoslav_national = {
 	always = no
+}
+
+# Scope: a political movement. Its type runs the organizations' logic (the organizations design § 21.3,
+# private_actors_config.ORG_BUILT, which grows a slice at a time): a hosted movement of another type is a bare
+# movement actor, with no militancy, stage, holding or name.
+te_pa_gen_org_built = {
+	is_political_movement_type = movement_labor
+}
+
+# Scope: a political movement, an organization. Its armed wing marches in the open (§ 7.2, ORG_FLAVOR's
+# arm_open: the Paramilitary's militia), so it is never a secret holding.
+te_pa_gen_org_arm_open = {
+	te_pa_gen_org_flavor = 2
 }
