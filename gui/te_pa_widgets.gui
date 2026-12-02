@@ -297,7 +297,8 @@ types te_pa_widget_types
 	### The overview: Firms and Condition, Market Power (the firm with the most
 	### and its figure, "Highest: N": "Market Power: 100" runs past the 154 at
 	### 16, so the caption says it, style rule 3's first remedy) and the Common Goal
-	### (rule 4). Each box's hover says what it counts. With no firm yet (the
+	### (rule 4), then a line for what the firms keep back from the investment
+	### pool. Each box's hover says what it counts. With no firm yet (the
 	### rule just switched on, before the month's pulse) one line says so.
 	type te_pa_overview_panel = flowcontainer {
 		direction = vertical
@@ -397,6 +398,15 @@ types te_pa_widget_types
 								text = "te_pa_ov_goal_fig"
 							}
 						}
+					}
+					### The pa7 follow-up (the owner, 2026-12-02: "Maybe also in the
+					### firms summary box, in the left column of the full screen
+					### Private Actors page."): what all the firms keep back from the
+					### investment pool a year at last quarter's rate, and its share of
+					### the pool's income; the hover says what it is and how old.
+					te_pa_line = {
+						tooltip = "te_pa_ov_kb_tt"
+						text = "[Country.GetCustom('te_pa_ov_kb_line')]"
 					}
 				}
 			}

@@ -1570,6 +1570,105 @@ te_pa_cartel_bonus_line = {
 	}
 }
 
+# The pa7 follow-up (the owner, 2026-12-02: "The investment pool is a critical aspect of economic growth, so the
+# downside of reducing investment is something players will care about."): what a row's firm, its cartel and the
+# country's firms together take from the investment pool, at last quarter's rate for a year (te_pa_core_values.txt,
+# te_pa_row_kb_year and te_pa_kb_year_value). A share only where the pool's income is above 0.
+# A row's firm, on its Funds hover.
+te_pa_kb_line = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			te_pa_row_kb_year > 0
+			te_pa_row_kb_share > 0
+		}
+		localization_key = te_pa_kb_line_share
+	}
+	text = {
+		trigger = { te_pa_row_kb_year > 0 }
+		localization_key = te_pa_kb_line_plain
+	}
+	text = {
+		localization_key = te_pa_kb_line_none
+	}
+}
+# The cartel's part of it, after the line above.
+te_pa_kb_rent_part = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_pa_row_kb_rent_year > 0 }
+		localization_key = te_pa_kb_rent_some
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+# A row's cartel, at the end of its hover (the chip, the card and the page's summary) and of its Funds Accrue hover.
+te_pa_cartel_pool_line = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_pa_row_kb_rent_year > 0 }
+		localization_key = te_pa_cartel_pool_some
+	}
+	text = {
+		localization_key = te_pa_cartel_pool_none
+	}
+}
+# The country's firms together, the overview's line.
+te_pa_ov_kb_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_pa_kb_year_value > 0
+			te_pa_kb_share_value > 0
+		}
+		localization_key = te_pa_ov_kb_share
+	}
+	text = {
+		trigger = { te_pa_kb_year_value > 0 }
+		localization_key = te_pa_ov_kb_plain
+	}
+	text = {
+		localization_key = te_pa_ov_kb_none
+	}
+}
+# The cartels' part of it, in the line's hover.
+te_pa_ov_kb_rent_part = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_kb_rent_year_value > 0 }
+		localization_key = te_pa_ov_kb_rent_some
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+# The player's own firms together, at the end of the Funds concept (GetPlayer.GetCustom: a concept has no country of
+# its own, so it gives the player's and names the country by its adjective).
+te_pa_kb_concept_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_pa_kb_year_value > 0
+			te_pa_kb_share_value > 0
+		}
+		localization_key = te_pa_kb_concept_share
+	}
+	text = {
+		trigger = { te_pa_kb_year_value > 0 }
+		localization_key = te_pa_kb_concept_plain
+	}
+	text = {
+		localization_key = te_pa_kb_concept_none
+	}
+}
+
 # The trust (Task 4). A row's cartel (always known, pa7): chartered (te_pa_r_charter 1, Task 4b), grandfathered under a
 # law that forbids monopolies with its years left (te_pa_r_ch_left above 0, issue #2202), lawful under the antitrust
 # law in force (te_pa_r_cartel_open 1), illegal and unproven (te_pa_r_cartel_proven 0: no suit can be brought yet), or

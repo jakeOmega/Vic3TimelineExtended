@@ -3266,3 +3266,49 @@ money buys momentum (item 497): read 492 to 496 in another country or after the 
     `momentum_from_pulse` self-check reads OK for the first party's part.
 498. **The fade, and the read's self-check.** Advance a year: each group's total fades, and the shares in its hover
     hold. `debug.log` holds one `TE_SELF_CHECK OK owners_read pops=` line with `pops` above 0 (the Self-checks table).
+
+### pa7 follow-up: what the firms take from the investment pool, and Freedom of Contract (items 499 to 505; 2026-12-02)
+
+The owner's words of 2026-12-02: "The investment pool is a critical aspect of economic growth, so the downside of
+reducing investment is something players will care about", the country's total in the Funds concept ("good idea")
+and "Maybe also in the firms summary box, in the left column of the full screen Private Actors page", the Funds
+hover's "capacity", and "We can probably remove or reduce the debuff for Freedom of Contract. We can leave it for
+Guilds, though." On the soak's 1900 save as Britain, in the full-screen layout (`view
+set:te_systems_window_wide=yes`): `python3 -m game_qa start --as GBR --save te_qa_fixture_d5105e6304fc_d19000101
+--capture --setup pa7kb_read=/home/jakef/src/.vic3te-wave/scratch/pa7/cartel2/pa7kb_read.txt --setup
+pa7cut_read=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/cartel/pa7cut_read.txt`, then `enter-game` paused. The
+save was made before this change: the figures read 0 (and the hovers say nothing was kept back) until the first
+quarter after it. Advance past the next quarter, then `run-setup pa7kb_read`: one `TE_KB firm=` line for each firm
+that kept back anything last quarter or holds a cartel, then the `TE_KB country=` line.
+
+499. **The sums add up.** On the `TE_KB country=` line `kb_q` equals `sum_of_firms_q` and `kb_rent_q` equals
+    `rent_q_sum` (to the penny: both are the same quarter's sums), `kb_year` is 4 × `kb_q`, and `kb_share` is
+    `kb_year` over `income_year`, which is 52 × `gross_weekly`. On each `TE_KB firm=` line `row_year` is 4 ×
+    `ret_q`, `row_rents_year` 4 × `rent_q`, `row_share` `row_year` over `row_income_year`, and `row_income_year`
+    is the country's `income_year`. A firm with `fill` 1.00 (at capacity) reads `ret_q=0.00`.
+500. **The pool's income is the budget's.** Open the budget panel's investment pool: its weekly income before
+    expenses is `gross_weekly` (vanilla's trigger text calls the read "Weekly income to Investment Pool before
+    expenses"). If the panel's figure is a month's, `kb_share` and every share below are 4.3 times too small: report
+    it.
+501. **The Funds hover.** Hover a logged firm's Funds on its page and on its tab row: "Funds: £X, n% of capacity.
+    The capacity is 5 years' worth of the dividends it keeps back, at today's rate, and is where the bar ends."
+    Then "At last quarter's rate it keeps back £Y a year, s% of the yearly income of this country's Investment
+    Pool. That money leaves the pool and is not invested." with Y its `row_year` and s its `row_share` in percent
+    (one decimal), and for a firm with `rent_q` above 0, "Of that, £R a year is its cartel's rents." (R its
+    `row_rents_year`). A firm with `ret_q=0.00`: "It kept back nothing last quarter, so for now it takes nothing
+    from this country's Investment Pool." A figure under 1,000 prints whole (`850`), one over it short (`1.23K`).
+502. **The cartel's hover.** Hover a logged cartel's chip on the tab, its card's name and strength, and the "Cartel"
+    line of its page's summary: each ends "At last quarter's rate its rents take £R a year out of this country's
+    Investment Pool, which is then not invested.", R its `row_rents_year`, or "Its rents took nothing out of this
+    country's Investment Pool last quarter." where `rent_q` is 0. Its card's Funds Accrue hover ends the same way.
+503. **The overview's line.** Under the overview's four boxes, in the tab and in the full-screen layout's left column:
+    "Kept Back from the Investment Pool: £T a year, s% of its income", T the country's `kb_year` and s its
+    `kb_share`. Its hover says what it is, gives the cartels' part (`kb_rents_year`) and says it can be up to three
+    months old. Another country's tab (the panel's country picker) shows that country's figure in the same words.
+504. **The Funds concept.** Hover "Funds" on any label: the concept says what is kept back "leaves the pool and is
+    not invested", and ends on a line of its own, "British firms keep back £T a year at last quarter's rate, s% of
+    the pool's income.", the player's own figures (T `kb_year`, s `kb_share`) whatever country's panel is open.
+505. **Freedom of Contract has no company throughput line.** Britain holds Freedom of Contract in 1900. The law's
+    modifiers (the Laws panel) list no Company Throughput Bonus, and Guilds and Chartered Monopolies' still list
+    −10%. `run-setup pa7cut_read`: the `TE_CUT country=` line's `bonus_read` is 0.1 higher than before this change
+    (0.30 against 0.20 on this save), and every Britain cartel's `ratio` reads 1.000 (its cut can reach the cap).

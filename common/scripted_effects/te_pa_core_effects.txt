@@ -751,6 +751,10 @@ te_pa_notices = {
 # Country scope (scope:te_pa_home saved by te_pa_monthly).
 te_pa_quarter = {
 	te_pa_cartels_rebuild = yes
+	# The pa7 follow-up: what the firms keep back this quarter, all together and the cartels' part, summed by
+	# te_pa_retain_quarter as each debit lands; the overview and the Funds concept read them (te_pa_kb_year_value).
+	set_variable = { name = te_pa_kb_q value = 0 }
+	set_variable = { name = te_pa_kb_rent_q value = 0 }
 	# Task 5a: the sides checked and the presses' list rebuilt before the firms (te_pa_politics_effects.txt).
 	te_pa_politics_quarter_start = yes
 	every_company = {
@@ -926,6 +930,9 @@ te_pa_retain_quarter = {
 		owner = {
 			set_variable = { name = te_pa_ret_amt value = scope:te_pa_ret_firm.var:te_pa_ret_q }
 			add_investment_pool = te_pa_retain_pool_hit
+			# The pa7 follow-up: the country's sums for the quarter (te_pa_quarter sets them to 0 before its walk).
+			change_variable = { name = te_pa_kb_q add = var:te_pa_ret_amt }
+			change_variable = { name = te_pa_kb_rent_q add = scope:te_pa_ret_firm.var:te_pa_rent_q }
 			remove_variable = te_pa_ret_amt
 		}
 		te_pa_debug_retain_read = yes
@@ -1181,6 +1188,9 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cycle TO = te_pa_r_cycle }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds TO = te_pa_r_funds }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds_fill TO = te_pa_r_funds_fill }
+			# The pa7 follow-up: the last quarter's sum kept back and its cartel's part (te_pa_row_kb_year).
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ret_q TO = te_pa_r_ret_q }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rent_q TO = te_pa_r_rent_q }
 			# Second pass § 6.1: Funds income over its last turn-year by source, and spending by use (te_pa_tally_year).
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_ret_shown TO = te_pa_r_inc_ret }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_rent_shown TO = te_pa_r_inc_rent }

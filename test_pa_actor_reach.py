@@ -294,6 +294,10 @@ TEXT_ALLOW: dict = {
        "a firm's concept the Ceiling link of the Union's Drive line (400, 401) reaches: the Ceiling lowered is a firm's"
        for c in ("ceiling", "boldness", "connections", "funds", "goal_dominance", "grievance", "market_power",
                  "petition", "posture", "reason_market_power", "reason_rival_abroad", "standing", "strength")},
+    # The pa7 follow-up: the Funds concept above ends on what the player's firms keep back (te_pa_kb_concept_line).
+    **{("text", "text set", f"te_pa_kb_concept_{k}"):
+       "the Funds concept's line on what the player's firms keep back from the investment pool: a firm's figure"
+       for k in ("share", "plain", "none")},
 }
 
 # The walk table (§ 7.3): every walk over companies, or over a list of them, in a Private Actors definition, by its
