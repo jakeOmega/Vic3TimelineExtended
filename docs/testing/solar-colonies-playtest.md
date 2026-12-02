@@ -351,7 +351,7 @@ interdiction; fill the reserve; an enemy fleet at Earth). Grep `debug.log` for `
     saying a Space Command is needed. Its hover gives the rule (strictly faster, at Earth too, three-quarters of the
     fleeing fleet's fire, never under Avoid). Set to Avoid, the toggle still clicks and its hover says it does nothing
     while the fleet avoids. A new fleet, and the new fleet a transfer makes, start with it off. The destination popup's
-    Battle hover ends with the line that a broken fleet can be pursued and lose more than the hover shows.
+    Battle hover ends "A broken fleet can be run down by a faster enemy."
 24. **A pursuit seen (§ 6.2).** At war, put a fleet of ours on a better drive (or all rapid response on the same
     drive) with Pursue on and twice the enemy's strength at Mars with an enemy fleet, then option i: the enemy breaks
     at half and, rather than leaving for a dock, is destroyed in the same tick ("Battle Over Mars" shows their whole

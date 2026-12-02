@@ -211,7 +211,7 @@ With a Space Command, `sr_bt_ai_choose` sets Pursue on where its side's strength
 
 ### 6.4 The panel and the forecast
 
-The forecast's arithmetic is unchanged: it reckons the loser's loss at its break. Its hover (`je_space_race_widget_fc_<loc>_tt`) gains a line, `sr_fc_pursuit_note`: a fleet that breaks off can be pursued by a faster enemy fleet with Pursue on, and lose more than the hover shows. The battle report (`.101`) is unchanged: a "destroyed in pursuit" line needs a figure kept per power, a note for it, an `if` in the event and a clear in its after block, more than one line; left for a follow-up.
+The forecast's arithmetic is unchanged: it reckons the loser's loss at its break. Its hover (`je_space_race_widget_fc_<loc>_tt`) gains a line, `sr_fc_pursuit_note`: "A broken fleet can be run down by a faster enemy." To keep the hover under the long-tooltip audit's 500 characters (Mercury & Venus's ran to 596 with a longer line), its "by the square law of strength and fire" went: the player guide explains the square law. The battle report (`.101`) is unchanged: a "destroyed in pursuit" line needs a figure kept per power, a note for it, an `if` in the event and a clear in its after block, more than one line; left for a follow-up.
 
 ### 6.5 Self-checks
 
