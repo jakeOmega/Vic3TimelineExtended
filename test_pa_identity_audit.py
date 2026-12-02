@@ -875,7 +875,9 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(result.stale, [], "every entry of OWNER_ALLOWED whole and matching a live flag")
         self.assertGreater(result.roots, 50, "the organizations' and the movement actors' definitions are its roots")
         self.assertGreater(result.definitions_read, result.roots)
-        self.assertLess(took, 60, "CPU seconds for a full scan")
+        # A loose bound, as test_pa_actor_reach.py's: it guards a scan that has blown up (minutes), not its speed.
+        # The scan takes about 10 CPU seconds alone and read 47 s of wall clock beside three other suites (2026-12-02).
+        self.assertLess(took, 240, "CPU seconds for a full scan")
 
 
 class RegistryTest(unittest.TestCase):
