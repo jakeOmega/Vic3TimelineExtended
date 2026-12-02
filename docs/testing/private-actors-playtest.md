@@ -3279,7 +3279,9 @@ set:te_systems_window_wide=yes`): `python3 -m game_qa start --as GBR --save te_q
 pa7cut_read=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/cartel/pa7cut_read.txt`, then `enter-game` paused. The
 save was made before this change: the figures read 0 (and the hovers say nothing was kept back) until the first
 quarter after it. Advance past the next quarter, then `run-setup pa7kb_read`: one `TE_KB firm=` line for each firm
-that kept back anything last quarter or holds a cartel, then the `TE_KB country=` line.
+that kept back anything last quarter or holds a cartel, then the `TE_KB country=` line. The figures are each
+firm's Investment Reduction (what it keeps back of its dividends, which leaves the investment pool) and the country's
+total.
 
 499. **The sums add up.** On the `TE_KB country=` line `kb_q` equals `sum_of_firms_q` and `kb_rent_q` equals
     `rent_q_sum` (to the penny: both are the same quarter's sums), `kb_year` is 4 × `kb_q`, and `kb_share` is
@@ -3292,21 +3294,27 @@ that kept back anything last quarter or holds a cartel, then the `TE_KB country=
     it.
 501. **The Funds hover.** Hover a logged firm's Funds on its page and on its tab row: "Funds: £X, n% of capacity.
     The capacity is 5 years' worth of the dividends it keeps back, at today's rate, and is where the bar ends."
-    Then "At last quarter's rate it keeps back £Y a year, s% of the yearly income of this country's Investment
-    Pool. That money leaves the pool and is not invested." with Y its `row_year` and s its `row_share` in percent
-    (one decimal), and for a firm with `rent_q` above 0, "Of that, £R a year is its cartel's rents." (R its
-    `row_rents_year`). A firm with `ret_q=0.00`: "It kept back nothing last quarter, so for now it takes nothing
-    from this country's Investment Pool." A figure under 1,000 prints whole (`850`), one over it short (`1.23K`).
+    Then "Its Investment Reduction is £Y a year at last quarter's rate, s% of the yearly income of this country's
+    Investment Pool (it keeps that money rather than invest it).", Y its `row_year` and s its `row_share` in
+    percent (one decimal), and for a firm with `rent_q` above 0, "Of that, £R a year is its cartel's rents." (R its
+    `row_rents_year`). A firm with `ret_q=0.00`: "Its Investment Reduction is zero: it kept back nothing last
+    quarter, so for now it takes nothing from this country's Investment Pool." A figure under 1,000 prints whole
+    (`850`), one over it short (`1.23K`). "Investment Reduction" is a link whose hover is the concept (item 504).
 502. **The cartel's hover.** Hover a logged cartel's chip on the tab, its card's name and strength, and the "Cartel"
-    line of its page's summary: each ends "At last quarter's rate its rents take £R a year out of this country's
-    Investment Pool, which is then not invested.", R its `row_rents_year`, or "Its rents took nothing out of this
-    country's Investment Pool last quarter." where `rent_q` is 0. Its card's Funds Accrue hover ends the same way.
+    line of its page's summary: each ends "Its rents are £R a year of the firm's Investment Reduction at last
+    quarter's rate: money that leaves this country's Investment Pool (the firm keeps it rather than invest it).", R
+    its `row_rents_year`, or "Its rents added nothing to the firm's Investment Reduction last quarter." where
+    `rent_q` is 0. Its card's Funds Accrue hover ends the same way.
 503. **The overview's line.** Under the overview's four boxes, in the tab and in the full-screen layout's left column:
-    "Kept Back from the Investment Pool: £T a year, s% of its income", T the country's `kb_year` and s its
-    `kb_share`. Its hover says what it is, gives the cartels' part (`kb_rents_year`) and says it can be up to three
-    months old. Another country's tab (the panel's country picker) shows that country's figure in the same words.
-504. **The Funds concept.** Hover "Funds" on any label: the concept says what is kept back "leaves the pool and is
-    not invested", and ends on a line of its own, "British firms keep back £T a year at last quarter's rate, s% of
+    "Investment Reduction: £T a year, s% of the Investment Pool's income", T the country's `kb_year` and s its
+    `kb_share`, "Investment Reduction" a link. Its hover says what it is ("It leaves the Investment Pool (they keep
+    it rather than invest it).", "A firm's Investment Reduction is zero once its Funds reach capacity"), gives the
+    cartels' part (`kb_rents_year`) and says it can be up to three months old. Another country's panel shows that
+    country's figure in the same words.
+504. **The concepts.** Hover "Funds" on any label: the concept says "What it keeps back leaves the pool: its
+    Investment Reduction." with the new term a link. Hover that link: Investment Reduction is "Money a firm's owners
+    would normally pay into the Investment Pool that the firm keeps as its Funds instead", last quarter's sum as a
+    yearly one, zero at capacity, and it ends on a line of its own, "All British firms together: £T a year, s% of
     the pool's income.", the player's own figures (T `kb_year`, s `kb_share`) whatever country's panel is open.
 505. **Freedom of Contract has no company throughput line.** Britain holds Freedom of Contract in 1900. The law's
     modifiers (the Laws panel) list no Company Throughput Bonus, and Guilds and Chartered Monopolies' still list

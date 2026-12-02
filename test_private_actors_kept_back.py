@@ -226,8 +226,33 @@ class TextTest(unittest.TestCase):
             self.assertIn("[ScriptContainer.GetCustom('te_pa_cartel_pool_line')]", misc[key], key)
         self.assertIn("$te_pa_chip_cartel_tt$", misc["te_pa_sum_cartel_tt"])
         self.assertIn("[Country.GetCustom('te_pa_ov_kb_rent_part')]", misc["te_pa_ov_kb_tt"])
-        # a concept has no country of its own: the player's, named by its adjective
-        self.assertTrue(loc(CONCEPTS)["concept_te_pa_funds_desc"].endswith("[GetPlayer.GetCustom('te_pa_kb_concept_line')]"))
+        # the owner, 2026-12-02: "Maybe "Investment Reduction", with that as a new concept explaining it is money they
+        # would normally invest that instead goes to their Funds?" The Funds concept points at it; it ends on the
+        # player's firms together (a concept has no country of its own: the player's, named by its adjective)
+        concepts = loc(CONCEPTS)
+        self.assertIn("[concept_te_pa_investment_reduction]", concepts["concept_te_pa_funds_desc"])
+        ir = concepts["concept_te_pa_investment_reduction_desc"]
+        self.assertTrue(ir.endswith("[GetPlayer.GetCustom('te_pa_kb_concept_line')]"))
+        for phrase in ("would normally pay into the [concept_investment_pool]", "[concept_te_pa_funds]",
+                       "last quarter", "three months", "at capacity", "is zero"):
+            self.assertIn(phrase, ir)
+        self.assertEqual(loc(MISC)["concept_te_pa_investment_reduction"], "Investment Reduction")
+        self.assertIn("concept_te_pa_investment_reduction = {}", text("common/game_concepts/extra_concepts.txt"))
+
+    def test_the_figure_is_called_investment_reduction(self):
+        """The owner: "Kept Back reads awkwardly to me." Each text that gives the figure names it, linked."""
+        misc = loc(MISC)
+        for key in ("te_pa_kb_line_share", "te_pa_kb_line_plain", "te_pa_kb_line_none", "te_pa_cartel_pool_some",
+                    "te_pa_cartel_pool_none", "te_pa_ov_kb_share", "te_pa_ov_kb_plain", "te_pa_ov_kb_none"):
+            with self.subTest(key=key):
+                self.assertEqual(misc[key].count("[concept_te_pa_investment_reduction]"), 1, misc[key])
+        self.assertIn("[concept_te_pa_investment_reduction]", misc["te_pa_how_currencies"])
+        self.assertIn("#b Investment Reduction#!", misc["te_pa_ov_kb_tt"])
+        self.assertIn("(they keep it rather than invest it)", misc["te_pa_ov_kb_tt"])
+        self.assertIn("A firm's Investment Reduction is zero once", misc["te_pa_ov_kb_tt"])
+        for key, value in misc.items():
+            if key.startswith("te_pa_") or key.startswith("concept_te_pa_"):
+                self.assertNotIn("Kept Back", value, key)
 
     def test_the_custom_lines_name_their_keys(self):
         custom = no_comments(text(CUSTOM))

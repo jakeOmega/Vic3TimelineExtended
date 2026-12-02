@@ -407,6 +407,10 @@ concept_te_pa_strength = {}
 concept_te_pa_ceiling = {}
 concept_te_pa_trouble = {}
 concept_te_pa_funds = {}
+# The pa7 follow-up (the owner, 2026-12-02: "Maybe "Investment Reduction", with that as a new concept explaining it is
+# money they would normally invest that instead goes to their Funds?"): what a firm keeps back, which leaves the
+# investment pool (te_pa_kb_* in te_pa_core_values.txt).
+concept_te_pa_investment_reduction = {}
 concept_te_pa_connections = {}
 concept_te_pa_standing = {}
 concept_te_pa_boldness = {}
