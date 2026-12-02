@@ -228,6 +228,28 @@ class ModelFilesTest(unittest.TestCase):
         for stem, points in by_stem.items():
             self.assertEqual(len(points), 1, f"the ship types on {stem} disagree on its damage points")
 
+    def test_every_preview_fit_is_one_the_game_draws(self):
+        """Each `VARIANTS` fit of a ship module, which `--preview` renders, is what some MODELS entry on that
+        model's base mounts at the high level, so the previews show what the game will."""
+        models_dir = ROOT / "scripts" / "ship_models" / "models"
+        sys.path.insert(0, str(models_dir))
+        try:
+            for path in sorted(models_dir.glob("*.py")):
+                module = importlib.import_module(path.stem)
+                if not hasattr(module, "VARIANTS"):
+                    continue
+                fits = []
+                for model in GEN.MODELS.values():
+                    if model.entity != f"{module.NAME}_base_entity":
+                        continue
+                    fits.append({a.locator: a.levels[2].entity.removesuffix("_entity")
+                                 for a in model.attach if a.locator != "root" and a.levels[2]})
+                for variant, fit in module.VARIANTS.items():
+                    self.assertIn(dict(fit), fits, f"{path.stem} VARIANTS[{variant!r}] matches no MODELS "
+                                  f"entry's high level on {module.NAME}")
+        finally:
+            sys.path.remove(str(models_dir))
+
     def test_every_ship_type_has_a_model(self):
         """Every ship type of the mod has a model of its own (#2228)."""
         self.assertEqual([row[0] for row in GEN.SHIPS if len(row) < 3], [])
