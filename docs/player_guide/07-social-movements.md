@@ -380,7 +380,7 @@ stood aside on or refused waits five years to petition again.
 Its page holds your posture toward it (Favored, Tolerated or Restrained, as for
 a firm: Favored lowers its militancy and raises its holdings' ceilings,
 Restrained does the reverse and makes it easier to expose), the requests you
-can buy with its Favor, and the state's actions. Each button is greyed with its
+can buy with its Favor, and the state's actions. Each button is grayed with its
 reason and priced in its hover.
 
 | Request | Stage | Favor | Does |
