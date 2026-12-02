@@ -1112,7 +1112,9 @@ def field_groups(cat: dict) -> list[tuple[str, list[Field]]]:
         read("defensive_pacts", "num_defensive_pacts"),
         read("rivals", "num_rivals"),
         read("interests", "num_active_interests"),
-        read("colony_growth", "colonial_growth_per_colony", 1),
+        # Four decimals: a colony grows by a few thousandths a day (0.0075 a day, the floor, shared by five
+        # colonies is 0.0015), which one decimal printed as 0.0 (2026-12-01).
+        read("colony_growth", "colonial_growth_per_colony", 4),
     ]
     strategy = [
         index(f"strat_{kind}", [f"has_strategy = {name}" for name in names]) for kind, names in STRATEGIES.items()
