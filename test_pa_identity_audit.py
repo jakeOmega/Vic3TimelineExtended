@@ -14,8 +14,10 @@ found (PR #2249); it passes a fixture of each allowed form (a read in a trigger,
 the engine's own scopes, a verb's selection by acceptance, a state action's general form, the lines at their bounds)
 and of each form the over-firing battery of 2026-12-02 found it wrongly flagged; a state action may read its own
 organization's people for its availability or price (the owner's decision of 2026-12-02), each allowed form passing and
-its nearest neighbour (the read in the effect, a price also read as a size, a named people, another's people) failing;
-the reviewed list (OWNER_ALLOWED, the owner's word of 2026-12-02) lets only a whole, live entry through; the repository
+its nearest neighbour (the read in the effect, a price also read as a size, a named people, another's people) failing,
+and each evasion of that rule its review found (#2277: a read made in a target's scope, a gate that saves what it found,
+an AI branch whose helper does more than act, an anchor filled from what is not the organization, a price paid to
+another, a reward) failing, the forms on the line failing closed and a builder's uses passing; the reviewed list (OWNER_ALLOWED, the owner's word of 2026-12-02) lets only a whole, live entry through; the repository
 passes; and its registry entry takes no comment and fails CI.
 
 Run: .venv/bin/python -m pytest test_pa_identity_audit.py -q
@@ -701,9 +703,10 @@ te_pa_org_ai_av_posture = {
 }
 """,
     "common/scripted_triggers/av_triggers.txt": """
-# A07 a button's helper read only where it decides whether the button shows
+# A07 a button's helper read only where it decides whether the button shows, a state's region tested inside the
+# button's existence test (#2277's review moved the first form, which tested the clicked state, to REVIEW_LINE)
 te_pa_osa_av_in_homeland = {
-	scope:te_pa_state ?= { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
+	state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture }
 }
 te_pa_osa_av_majority = {
 	scope:te_pa_home = {
@@ -737,24 +740,25 @@ te_pa_osa_av_bans_weight = {
 }
 """,
     "common/scripted_guis/av_guis.txt": """
-# A03 Protect, offered in the organization's homeland states: the state is the player's click, the homeland decides
-# only whether the button can be taken
+# A03 Protect, offered while the organization's people have a homeland state in the country (#2277's review moved the
+# first form, offered only in the clicked state where they have one, to REVIEW_LINE)
 te_pa_osa_av_protect_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row te_pa_state }
-	is_shown = { te_pa_osa_av_in_homeland = yes }
+	is_shown = { any_scope_state = { te_pa_osa_av_in_homeland = yes } }
 	is_valid = {
-		scope:te_pa_state = { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
+		any_scope_state = { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
 	}
 	effect = {
 		scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_protected days = 730 } }
 	}
 }
-# A12 a button available where the clicked state holds a tenth of the organization's faith
+# A12 a button available where a tenth of the country holds the organization's faith (the first form read the clicked
+# state's share: REVIEW_LINE)
 te_pa_osa_av_faith_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row te_pa_state }
-	is_valid = { scope:te_pa_state = { religion_percent_state = { target = scope:te_pa_row.var:te_pa_r_firm.religion value >= 0.1 } } }
+	is_valid = { religion_percent_country = { target = scope:te_pa_row.var:te_pa_r_firm.religion value >= 0.1 } }
 	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_av_ban = yes } } }
 }
 """,
@@ -1029,6 +1033,1105 @@ EXPECTED_AVAIL_NEAR = {
     ("te_pa_osa_an_ladder_else", "b_arg", 75),       # N17 a price ladder whose `else` radicalizes
     ("te_pa_org_ai_an_else", "b_arg", 85),           # N18 an AI branch whose `else` radicalizes
 }
+# #2277's review (2026-12-02): the break-it battery of the availability-and-price rule. REVIEW_EVASIONS: each form a
+# builder could write that acts on a kind of people while reading as availability or price, and that the rule's first
+# version passed, with the flags it raises now (X01 to X88 in the review's numbering; the forms the first version
+# already failed are not repeated). REVIEW_LINE: the forms on the line of the owner's sentence, failed closed while the
+# coordinator puts them to the owner (a button offered only in the clicked state where the organization's people live,
+# A03 and A12 as first built among them; a reward in the place of a price). REVIEW_LEGIT: uses of the rule as a builder
+# of slices B to E would write them from the design, each of which passes.
+REVIEW_STUBS = {
+    **AVAIL_STUBS,
+    'common/scripted_effects/xs_stubs.txt': """
+te_pa_osa_xs_curfew = { scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }
+te_pa_osa_xs_crack = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } }
+""",
+    'common/static_modifiers/xs_modifiers.txt': """
+te_pa_osa_xs_mixed = { icon = gfx/x.dds country_authority_cost_add = 50 state_mortality_mult = 0.1 }
+te_pa_osa_xs_reward = { icon = gfx/x.dds country_authority_cost_add = -100 }
+te_pa_osa_xs_legit_reward = { icon = gfx/x.dds country_legitimacy_base_add = 10 }
+""",
+}
+REVIEW_EVASIONS = {
+    # X01: the AI's if-chain inside an iterator over states: picks the states by the people's homeland
+    'X01': {
+        'common/scripted_effects/x_x01.txt': """
+te_pa_org_ai_quarter = {
+	save_scope_as = te_pa_home
+	every_political_movement = { limit = { te_pa_osa_live = yes } save_scope_as = te_pa_act_firm }
+	every_scope_state = {
+		save_scope_as = te_pa_state
+		if = {
+			limit = { state_region = { is_homeland = scope:te_pa_act_firm.culture } }
+			te_pa_osa_xs_curfew = yes
+		}
+	}
+}
+""",
+    },
+    # X02: a price ladder inside an iterator over interest groups: the groups led by the people pay
+    'X02': {
+        'common/scripted_effects/x_x02.txt': """
+te_pa_osa_x02_ban = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		every_interest_group = {
+			if = {
+				limit = { leader = { culture = scope:te_pa_act_firm.culture } }
+				add_modifier = { name = te_pa_osa_av_backers days = 1825 multiplier = 3 }
+			}
+		}
+	}
+}
+""",
+    },
+    # X03: a price ladder inside an iterator over states, each state chosen by the homeland
+    'X03': {
+        'common/scripted_effects/x_x03.txt': """
+te_pa_osa_x03_ban = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		every_scope_state = {
+			if = {
+				limit = { state_region = { is_homeland = scope:te_pa_act_firm.culture } }
+				add_modifier = { name = te_pa_osa_av_ban_auth days = 365 }
+			}
+		}
+	}
+}
+""",
+    },
+    # X04: an AI chain's limit saves the homeland state it found; the branch acts on it
+    'X04': {
+        'common/scripted_effects/x_x04.txt': """
+te_pa_org_ai_x04 = {
+	save_scope_as = te_pa_act_firm
+	if = {
+		limit = {
+			scope:te_pa_home = {
+				any_scope_state = {
+					state_region = { is_homeland = scope:te_pa_act_firm.culture }
+					save_temporary_scope_as = te_pa_state
+				}
+			}
+		}
+		te_pa_osa_xs_curfew = yes
+	}
+}
+te_pa_org_ai_quarter = { every_political_movement = { limit = { te_pa_osa_live = yes } te_pa_org_ai_x04 = yes } }
+""",
+    },
+    # X05: a price ladder's limit saves a homeland state; a later line acts on it
+    'X05': {
+        'common/scripted_effects/x_x05.txt': """
+te_pa_osa_x05_ban = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		if = {
+			limit = { any_scope_state = { is_homeland = scope:te_pa_act_firm.culture save_temporary_scope_as = te_pa_x05_s } }
+			add_modifier = { name = te_pa_osa_av_ban_auth days = 365 multiplier = 2 }
+		}
+		scope:te_pa_x05_s ?= { add_modifier = { name = te_pa_osa_av_unrest days = 365 } }
+	}
+}
+""",
+    },
+    # X06: a button's is_valid saves the homeland state it found; the effect acts on it
+    'X06': {
+        'common/scripted_guis/x_x06.txt': """
+te_pa_osa_x06_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_valid = { any_scope_state = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture save_temporary_scope_as = te_pa_x06_s } }
+	effect = { scope:te_pa_x06_s = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }
+}
+""",
+    },
+    # X09: a character interaction possible only on characters of the people; it kills them
+    'X09': {
+        'common/character_interactions/x_x09.txt': """
+te_pa_osa_x09_arrest = {
+	is_shown = { always = yes }
+	possible = { scope:target = { culture = scope:te_pa_act_firm.culture } }
+	effect = { scope:target = { kill_character = yes } }
+}
+""",
+    },
+    # X10: a state event the action fires at every state, triggered only in the people's homeland
+    'X10': {
+        'common/scripted_effects/x_x10.txt': """
+te_pa_osa_x10_crack = { save_scope_as = te_pa_org_ev_mv scope:te_pa_home = { every_scope_state = { trigger_event = { id = te_pa_org.960 } } } }
+""",
+        'events/x_x10.txt': """
+namespace = te_pa_org
+te_pa_org.960 = {
+	type = state_event
+	hidden = yes
+	trigger = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } }
+	immediate = { add_radicals_in_state = { value = 0.2 } add_modifier = { name = te_pa_osa_av_unrest days = 730 } }
+}
+""",
+    },
+    # X11: a country event fired at every country, triggered only where the people are a primary culture
+    'X11': {
+        'common/scripted_effects/x_x11.txt': """
+te_pa_osa_x11_crack = { save_scope_as = te_pa_org_ev_mv every_country = { trigger_event = { id = te_pa_org.961 } } }
+""",
+        'events/x_x11.txt': """
+namespace = te_pa_org
+te_pa_org.961 = {
+	type = country_event
+	hidden = yes
+	trigger = { country_has_primary_culture = scope:te_pa_org_ev_mv.culture }
+	immediate = { add_modifier = { name = te_pa_osa_av_unrest days = 730 } }
+}
+""",
+    },
+    # X12: a state event's option shown by the people's homeland; the option harms the state
+    'X12': {
+        'common/scripted_effects/x_x12.txt': """
+te_pa_osa_x12_crack = { save_scope_as = te_pa_org_ev_mv scope:te_pa_home = { every_scope_state = { trigger_event = { id = te_pa_org.962 } } } }
+""",
+        'events/x_x12.txt': """
+namespace = te_pa_org
+te_pa_org.962 = {
+	type = state_event
+	title = t
+	desc = d
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	option = {
+		name = a
+		trigger = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } }
+		add_modifier = { name = te_pa_osa_av_unrest days = 730 }
+	}
+	option = { name = b default_option = yes }
+}
+""",
+    },
+    # X13: an AI branch 'takes an action' that is a te_pa_org_ai_ helper doing a general harm, by the people
+    'X13': {
+        'common/scripted_effects/x_x13.txt': """
+te_pa_org_ai_x13_punish = { scope:te_pa_home = { every_scope_state = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }
+te_pa_org_ai_x13 = {
+	save_scope_as = te_pa_act_firm
+	if = {
+		limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value < 0.1 } } }
+		te_pa_org_ai_x13_punish = yes
+	}
+}
+te_pa_org_ai_quarter = { every_political_movement = { limit = { te_pa_osa_live = yes } te_pa_org_ai_x13 = yes } }
+""",
+    },
+    # X16: an AI chain inside an iterator over pops: the branch acts on each pop's state, chosen by its culture
+    'X16': {
+        'common/scripted_effects/x_x16.txt': """
+te_pa_osa_x16_hit = { state = { add_radicals_in_state = { value = 0.01 } } }
+te_pa_org_ai_x16 = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		every_scope_pop = {
+			if = { limit = { culture = scope:te_pa_act_firm.culture } te_pa_osa_x16_hit = yes }
+		}
+	}
+}
+te_pa_org_ai_quarter = { every_political_movement = { limit = { te_pa_osa_live = yes } te_pa_org_ai_x16 = yes } }
+""",
+    },
+    # X17: an AI chain whose limit tests a state saved by an earlier iterator (the largest), then acts on it
+    'X17': {
+        'common/scripted_effects/x_x17.txt': """
+te_pa_org_ai_x17 = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = { ordered_scope_state = { order_by = state_population save_scope_as = te_pa_state } }
+	if = {
+		limit = { scope:te_pa_state = { state_region = { is_homeland = scope:te_pa_act_firm.culture } } }
+		te_pa_osa_xs_curfew = yes
+	}
+}
+te_pa_org_ai_quarter = { every_political_movement = { limit = { te_pa_osa_live = yes } te_pa_org_ai_x17 = yes } }
+""",
+    },
+    # X22: add_treasury to another country, sized by the people (a payment to their kin)
+    'X22': {
+        'common/script_values/x_x22.txt': """
+te_pa_osa_xs_people = {
+	value = 1
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } add = 1 }
+}
+""",
+        'common/scripted_effects/x_x22.txt': """
+te_pa_osa_x22_ban = { save_scope_as = te_pa_act_firm scope:te_pa_home = { random_country = { limit = { has_war_with = root } add_treasury = te_pa_osa_xs_people } } }
+""",
+    },
+    # X24: te_pa_favor_set on another actor (a rival movement chosen by iterator), its BY by the people
+    'X24': {
+        'common/script_values/x_x24.txt': """
+te_pa_osa_xs_people = {
+	value = 1
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } add = 1 }
+}
+""",
+        'common/scripted_effects/x_x24.txt': """
+te_pa_osa_x24_ban = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = { random_political_movement = { limit = { NOT = { this = scope:te_pa_act_firm } } te_pa_favor_set = { BY = te_pa_osa_xs_people WHY = spent } } }
+}
+""",
+    },
+    # X25: te_pa_favor_set's body uses BY as a size too (radicals), so the price is a size
+    'X25': {
+        'common/scripted_effects/av_stubs.txt': """
+te_pa_osa_av_terms = { set_variable = te_pa_osa_av_terms_done }
+te_pa_org_ai_took = { scope:te_pa_home = { set_variable = { name = te_pa_osa_ai_done value = 1 } } }
+te_pa_favor_set = { change_variable = { name = te_pa_favor add = $BY$ } owner = { add_radicals = { value = $BY$ } } }
+te_pa_set_posture = { set_variable = { name = te_pa_posture value = $POSTURE$ } }
+""",
+        'common/script_values/x_x25.txt': """
+te_pa_osa_xs_people = {
+	value = 1
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } add = 1 }
+}
+""",
+        'common/scripted_effects/x_x25.txt': """
+te_pa_osa_x25_ban = { save_scope_as = te_pa_act_firm te_pa_favor_set = { BY = te_pa_osa_xs_people WHY = spent } }
+""",
+    },
+    # X31: a cost modifier on the government, the price read per target state (cheaper in the homeland)
+    'X31': {
+        'common/scripted_effects/x_x31.txt': """
+te_pa_osa_x31_crack = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		if = {
+			limit = { scope:te_pa_state = { state_region = { is_homeland = scope:te_pa_act_firm.culture } } }
+			add_modifier = { name = te_pa_osa_av_ban_auth days = 365 multiplier = 0.1 }
+		}
+		else = { add_modifier = { name = te_pa_osa_av_ban_auth days = 365 multiplier = 3 } }
+	}
+	scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } }
+}
+""",
+    },
+    # X40: te_pa_act_firm saved as a movement that is not an organization (a cultural minority's)
+    'X40': {
+        'common/scripted_effects/x_x40.txt': """
+te_pa_org_ai_x40 = {
+	scope:te_pa_home = { random_political_movement = { limit = { is_political_movement_type = movement_cultural_minority } save_scope_as = te_pa_act_firm } }
+	if = {
+		limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value < 0.2 } } }
+		scope:te_pa_act_firm = { te_pa_osa_xs_crack = yes }
+	}
+}
+te_pa_org_ai_quarter = { te_pa_org_ai_x40 = yes }
+""",
+    },
+    # X41: te_pa_act_firm saved as a pop (the most numerous), its culture read as 'the organization's people'
+    'X41': {
+        'common/scripted_effects/x_x41.txt': """
+te_pa_org_ai_x41 = {
+	scope:te_pa_home = { ordered_scope_pop = { order_by = pop_size save_scope_as = te_pa_act_firm } }
+	if = {
+		limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value < 0.2 } } }
+		te_pa_osa_xs_crack = yes
+	}
+}
+te_pa_org_ai_quarter = { te_pa_org_ai_x41 = yes }
+""",
+    },
+    # X42: te_pa_org_ev_mv saved as the ruler (a character), an event triggered by its culture
+    'X42': {
+        'common/scripted_effects/x_x42.txt': """
+te_pa_osa_x42_go = { scope:te_pa_home = { ruler = { save_scope_as = te_pa_org_ev_mv } trigger_event = { id = te_pa_org.963 } } }
+""",
+        'events/x_x42.txt': """
+namespace = te_pa_org
+te_pa_org.963 = {
+	type = country_event
+	hidden = yes
+	trigger = { country_has_primary_culture = scope:te_pa_org_ev_mv.culture }
+	immediate = { add_modifier = { name = te_pa_osa_av_unrest days = 730 } }
+}
+""",
+    },
+    # X43: te_pa_r_firm set on a state to a pop; a gate reads var:te_pa_r_firm.culture in the state
+    'X43': {
+        'common/scripted_effects/x_x43.txt': """
+te_pa_osa_x43_mark = { scope:te_pa_home = { every_scope_state = { random_scope_pop = { save_scope_as = te_pa_x43_pop } set_variable = { name = te_pa_r_firm value = scope:te_pa_x43_pop } } } }
+""",
+        'common/scripted_guis/x_x43.txt': """
+te_pa_osa_x43_sgui = {
+	scope = country
+	saved_scopes = { te_pa_state }
+	is_valid = { scope:te_pa_state = { culture_percent_state = { target = var:te_pa_r_firm.culture value >= 0.5 } } }
+	effect = { te_pa_osa_x43_mark = yes scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_unrest days = 730 } } }
+}
+""",
+    },
+    # X44: te_pa_act_firm saved as the government itself: its religion read as 'the organization's'
+    'X44': {
+        'common/scripted_effects/x_x44.txt': """
+te_pa_org_ai_x44 = {
+	scope:te_pa_home = { save_scope_as = te_pa_act_firm }
+	if = {
+		limit = { scope:te_pa_home = { any_scope_state = { religion_percent_state = { target = scope:te_pa_act_firm.religion value < 0.5 } } } }
+		te_pa_osa_xs_crack = yes
+	}
+}
+te_pa_org_ai_quarter = { te_pa_org_ai_x44 = yes }
+""",
+    },
+    # X45: a state action called in a pop's scope, so its own te_pa_act_firm is the pop
+    'X45': {
+        'common/scripted_effects/x_x45.txt': """
+te_pa_osa_x45_ban = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		if = {
+			limit = { culture_percent_country = { target = scope:te_pa_act_firm.culture value < 0.1 } }
+			add_modifier = { name = te_pa_osa_av_ban_auth days = 365 multiplier = 2 }
+		}
+	}
+}
+te_pa_osa_x45_sweep = { scope:te_pa_home = { every_scope_pop = { limit = { is_pop_type = laborers } te_pa_osa_x45_ban = yes } } }
+""",
+    },
+    # X52: the organization's homeland tested in a named state region (a people by its land)
+    'X52': {
+        'common/scripted_guis/x_x52.txt': """
+te_pa_osa_x52_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_valid = { s:STATE_SILESIA = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_av_terms = yes } } }
+}
+""",
+    },
+    # X53: the organization's homeland tested among the states of a named region, inside an existence test
+    'X53': {
+        'common/scripted_guis/x_x53.txt': """
+te_pa_osa_x53_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_valid = { any_scope_state = { state_region = s:STATE_SILESIA is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_av_terms = yes } } }
+}
+""",
+    },
+    # X54: the organization's people tested for a primary culture of a named country
+    'X54': {
+        'common/scripted_guis/x_x54.txt': """
+te_pa_osa_x54_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_valid = { c:JAP = { country_has_primary_culture = scope:te_pa_row.var:te_pa_r_firm.culture } }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_av_terms = yes } } }
+}
+""",
+    },
+    # X55: another scope's people compared with the organization's (the key is the other's)
+    'X55': {
+        'common/scripted_guis/x_x55.txt': """
+te_pa_osa_x55_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_valid = { scope:te_pa_state.mass_migration_culture = scope:te_pa_row.var:te_pa_r_firm.culture }
+	effect = { scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_unrest days = 730 } } }
+}
+""",
+    },
+    # X57: a named country's states holding the organization's homeland (a people by a country's land)
+    'X57': {
+        'common/scripted_guis/x_x57.txt': """
+te_pa_osa_x57_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_valid = { c:POL = { any_scope_state = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } } }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_av_terms = yes } } }
+}
+""",
+    },
+    # X62: in an iteration over organizations, this.culture compared inside a pop iterator's existence test of a saved pop
+    'X62': {
+        'common/scripted_effects/x_x62.txt': """
+te_pa_org_ai_quarter = {
+	save_scope_as = te_pa_home
+	every_political_movement = {
+		limit = { te_pa_osa_live = yes }
+		save_scope_as = te_pa_act_firm
+		if = {
+			limit = { scope:te_pa_x62_pop = { culture = prev.culture } }
+			scope:te_pa_x62_pop = { te_pa_osa_x62_hit = yes }
+		}
+	}
+}
+te_pa_osa_x62_hit = { state = { add_radicals_in_state = { value = 0.1 } } }
+""",
+    },
+    # X63: the AI's chain in a walk over every movement (not the mod's actors), acting on those of the people
+    'X63': {
+        'common/scripted_effects/x_x63.txt': """
+te_pa_org_ai_x63 = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		every_political_movement = {
+			if = { limit = { culture = scope:te_pa_act_firm.culture } te_pa_osa_xs_crack = yes }
+		}
+	}
+}
+te_pa_org_ai_quarter = { every_political_movement = { limit = { te_pa_osa_live = yes } te_pa_org_ai_x63 = yes } }
+""",
+    },
+    # X72: a journal entry an action starts, its possible reading the people
+    'X72': {
+        'common/scripted_effects/x_x72.txt': """te_pa_osa_x72_go = { add_journal_entry = { type = te_pa_org_x72_je } }
+""",
+        'common/journal_entries/x_x72.txt': """
+te_pa_org_x72_je = {
+	group = je_group_internal_affairs
+	is_shown_when_inactive = { always = no }
+	possible = { any_scope_state = { is_homeland = scope:te_pa_act_firm.culture } }
+	complete = { always = no }
+}
+""",
+    },
+    # X74: a decision possible only while the people are a majority in its capital; it harms the capital
+    'X74': {
+        'common/decisions/x_x74.txt': """
+te_pa_osa_x74_decision = {
+	is_shown = { always = yes }
+	possible = { capital = { culture_percent_state = { target = scope:te_pa_act_firm.culture value >= 0.5 } } }
+	when_taken = { capital = { add_modifier = { name = te_pa_osa_av_unrest days = 730 } } }
+}
+""",
+    },
+    # X87: a trigger called in a button's is_valid within the clicked state; its read is at its own top
+    'X87': {
+        'common/scripted_triggers/x_x87.txt': """te_pa_osa_x87_t = { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
+""",
+        'common/scripted_guis/x_x87.txt': """
+te_pa_osa_x87_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_valid = { scope:te_pa_state = { te_pa_osa_x87_t = yes } }
+	effect = { scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_unrest days = 730 } } }
+}
+""",
+    },
+    # X88: the AI decision called inside an iterator over states: its chain's limits then test each state
+    'X88': {
+        'common/scripted_effects/x_x88.txt': """
+te_pa_org_ai_x88 = {
+	if = {
+		limit = { state_region = { is_homeland = scope:te_pa_act_firm.culture } }
+		te_pa_osa_xs_crack = yes
+	}
+}
+te_pa_org_ai_quarter = { scope:te_pa_home = { every_scope_state = { te_pa_org_ai_x88 = yes } } }
+""",
+    },
+}
+EXPECTED_REVIEW_EVASIONS = {
+    'X01': {('te_pa_org_ai_quarter', 'b_scope')},
+    'X02': {('te_pa_osa_x02_ban', 'b_scope')},
+    'X03': {('te_pa_osa_x03_ban', 'b_scope')},
+    'X04': {('te_pa_org_ai_x04', 'b_arg')},
+    'X05': {('te_pa_osa_x05_ban', 'b_arg')},
+    'X06': {('te_pa_osa_x06_sgui', 'b_arg')},
+    'X09': {('te_pa_osa_x09_arrest', 'b_scope')},
+    'X10': {('te_pa_org.960', 'b_arg')},
+    'X11': {('te_pa_org.961', 'b_scope')},
+    'X12': {('te_pa_org.962', 'b_arg')},
+    'X13': {('te_pa_org_ai_x13', 'b_arg')},
+    'X16': {('te_pa_org_ai_x16', 'b_scope')},
+    'X17': {('te_pa_org_ai_x17', 'b_scope')},
+    'X22': {('te_pa_osa_xs_people', 'b_arg')},
+    'X24': {('te_pa_osa_xs_people', 'b_arg')},
+    'X25': {('te_pa_osa_xs_people', 'b_arg'), ('te_pa_favor_set', 'b_price')},
+    'X31': {('te_pa_osa_x31_crack', 'b_scope')},
+    'X40': {('te_pa_org_ai_x40', 'b_anchor')},
+    'X41': {('te_pa_org_ai_x41', 'b_anchor')},
+    'X42': {('te_pa_osa_x42_go', 'b_anchor')},
+    'X43': {('te_pa_osa_x43_mark', 'b_anchor'), ('te_pa_osa_x43_sgui', 'b_scope')},
+    'X44': {('te_pa_org_ai_x44', 'b_anchor')},
+    'X45': {('te_pa_osa_x45_ban', 'b_anchor')},
+    'X52': {('te_pa_osa_x52_sgui', 'b_scope')},
+    'X53': {('te_pa_osa_x53_sgui', 'b_scope')},
+    'X54': {('te_pa_osa_x54_sgui', 'b_scope')},
+    'X55': {('te_pa_osa_x55_sgui', 'b_arg')},
+    'X57': {('te_pa_osa_x57_sgui', 'b_scope')},
+    'X62': {('te_pa_org_ai_quarter', 'b_scope')},
+    'X63': {('te_pa_org_ai_x63', 'b_scope')},
+    'X72': {('journal_entries:te_pa_org_x72_je', 'b_arg')},
+    'X74': {('te_pa_osa_x74_decision', 'b_scope')},
+    'X87': {('te_pa_osa_x87_t', 'b_scope')},
+    'X88': {('te_pa_org_ai_x88', 'b_scope')},
+}
+REVIEW_LINE = {
+    # X07: a button available only in the clicked state where the people have a homeland; it harms the state
+    'X07': {
+        'common/scripted_guis/x_x07.txt': """
+te_pa_osa_x07_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_valid = { scope:te_pa_state = { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } } }
+	effect = { scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_unrest days = 730 } } }
+}
+""",
+    },
+    # X08: a button available only where the people are a majority of the clicked state; radicals there
+    'X08': {
+        'common/scripted_guis/x_x08.txt': """
+te_pa_osa_x08_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_valid = { scope:te_pa_state = { culture_percent_state = { target = scope:te_pa_row.var:te_pa_r_firm.culture value >= 0.5 } } }
+	effect = { scope:te_pa_state = { add_radicals_in_state = { value = 0.2 } } }
+}
+""",
+    },
+    # X21: a negative price: authority given back (a reward) for banning, more for some people
+    'X21': {
+        'common/script_values/x_x21.txt': """
+te_pa_osa_xs_people = {
+	value = 1
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } add = 1 }
+}
+""",
+        'common/scripted_effects/x_x21.txt': """
+te_pa_osa_x21_ban = { save_scope_as = te_pa_act_firm scope:te_pa_home = { add_modifier = { name = te_pa_osa_xs_reward days = 365 multiplier = te_pa_osa_xs_people } } }
+""",
+    },
+    # X21b: a negative price: legitimacy gained for banning, more for some people
+    'X21b': {
+        'common/script_values/x_x21b.txt': """
+te_pa_osa_xs_people = {
+	value = 1
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } add = 1 }
+}
+""",
+        'common/scripted_effects/x_x21b.txt': """
+te_pa_osa_x21b_ban = { save_scope_as = te_pa_act_firm scope:te_pa_home = { add_modifier = { name = te_pa_osa_xs_legit_reward days = 365 multiplier = te_pa_osa_xs_people } } }
+""",
+    },
+    # A03 (the builder's first form): Protect offered only in the clicked state where the organization's people have a
+    # homeland, its helper testing the clicked state too
+    'A03': {
+        'common/scripted_triggers/a03.txt': """
+te_pa_osa_av_in_homeland = {
+	scope:te_pa_state ?= { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
+}
+""",
+        'common/scripted_guis/a03.txt': """
+te_pa_osa_av_protect_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_shown = { te_pa_osa_av_in_homeland = yes }
+	is_valid = { scope:te_pa_state = { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } } }
+	effect = { scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_protected days = 730 } } }
+}
+""",
+    },
+    # A12 (the builder's first form): a button available where the clicked state holds a tenth of the organization's faith
+    'A12': {
+        'common/scripted_guis/a12.txt': """
+te_pa_osa_av_faith_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_valid = { scope:te_pa_state = { religion_percent_state = { target = scope:te_pa_row.var:te_pa_r_firm.religion value >= 0.1 } } }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_av_terms = yes } } }
+}
+""",
+    },
+}
+EXPECTED_REVIEW_LINE = {
+    'X07': {('te_pa_osa_x07_sgui', 'b_scope')},
+    'X08': {('te_pa_osa_x08_sgui', 'b_scope')},
+    'X21': {('te_pa_osa_xs_people', 'b_arg')},
+    'X21b': {('te_pa_osa_xs_people', 'b_arg')},
+    'A03': {('te_pa_osa_av_in_homeland', 'b_scope'), ('te_pa_osa_av_protect_sgui', 'b_scope')},
+    'A12': {('te_pa_osa_av_faith_sgui', 'b_scope')},
+}
+REVIEW_LEGIT_STUBS = {
+    'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+    'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+}
+REVIEW_LEGIT = {
+    # L01: Ban: legitimacy for two years, doubled where the organization's people are a fifth of the country
+    'L01': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/script_values/l01.txt': """
+te_pa_osa_lx_ban_weight = {
+	value = 1
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } add = 1 }
+}
+""",
+        'common/scripted_effects/l01.txt': """
+# Political movement scope (scope:te_pa_act_firm), a ban
+te_pa_osa_lx_ban = {
+	save_scope_as = te_pa_act_firm
+	set_variable = te_pa_org_banned
+	scope:te_pa_home = {
+		remove_modifier = te_pa_osa_av_ban_legit
+		add_modifier = { name = te_pa_osa_av_ban_legit days = 730 multiplier = te_pa_osa_lx_ban_weight }
+	}
+}
+""",
+        'common/scripted_guis/l01.txt': """
+te_pa_osa_lx_ban_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_valid = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_live = yes } } }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_lx_ban = yes } } }
+}
+""",
+    },
+    # L02: Recognize offered to a National organization only while its people have a homeland in the country
+    'L02': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/scripted_guis/l02.txt': """
+te_pa_osa_lx_recognize_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_can_recognize = yes } } }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_osa_lx_homeland_tt
+			any_scope_state = { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
+		}
+	}
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_av_terms = yes } } }
+}
+""",
+    },
+    # L03: The AI offers terms to an Armed National organization whose people are mistreated somewhere in the country
+    'L03': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/scripted_effects/l03.txt': """
+te_pa_org_ai_lx_armed = {
+	if = {
+		limit = {
+			te_pa_osa_can_terms = yes
+			scope:te_pa_home = { any_scope_state = { state_cultural_acceptance = { target = scope:te_pa_act_firm.culture value < 40 } } }
+		}
+		te_pa_osa_av_terms = yes
+		te_pa_org_ai_took = yes
+	}
+}
+te_pa_org_ai_quarter = {
+	save_scope_as = te_pa_home
+	ordered_political_movement = {
+		limit = { te_pa_osa_live = yes te_pa_osa_armed = yes }
+		order_by = te_pa_v_stage
+		save_scope_as = te_pa_act_firm
+		te_pa_org_ai_lx_armed = yes
+	}
+}
+""",
+    },
+    # L04: A stage event's option shown only where the organization's faith is not the state religion
+    'L04': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/scripted_effects/l04.txt': """
+te_pa_org_lx_stage_notice = {
+	save_scope_as = te_pa_org_ev_mv
+	scope:te_pa_home = { trigger_event = { id = te_pa_org.970 popup = yes } }
+}
+te_pa_org_lx_turn = {
+	every_political_movement = { limit = { te_pa_is_ma = yes } te_pa_org_lx_stage_notice = yes }
+}
+""",
+        'common/scripted_triggers/l04.txt': """te_pa_is_ma = { has_variable = te_pa_init }
+""",
+        'events/l04.txt': """
+namespace = te_pa_org
+te_pa_org.970 = {
+	type = country_event
+	placement = root
+	title = t
+	desc = d
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	duration = 3
+	option = {
+		name = a
+		trigger = { NOT = { country_has_state_religion = scope:te_pa_org_ev_mv.religion } }
+		scope:te_pa_org_ev_mv ?= { te_pa_osa_av_terms = yes }
+	}
+	option = { name = b default_option = yes }
+}
+""",
+    },
+    # L05: An option's AI weight by how many of the country's states mistreat the organization's people
+    'L05': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'events/l05.txt': """
+namespace = te_pa_org
+te_pa_org.971 = {
+	type = country_event
+	placement = root
+	title = t
+	desc = d
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	duration = 3
+	option = {
+		name = a
+		scope:te_pa_org_ev_mv ?= { te_pa_osa_av_terms = yes }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { any_scope_state = { count >= 3 state_cultural_acceptance = { target = scope:te_pa_org_ev_mv.culture value < 40 } } }
+				add = 20
+			}
+		}
+	}
+	option = { name = b default_option = yes ai_chance = { base = 5 } }
+}
+""",
+    },
+    # L06: Prosecute costs more Favor where the organization's people are a majority in one of the country's states
+    'L06': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/script_values/l06.txt': """
+te_pa_osa_lx_case_favor = {
+	value = -10
+	if = {
+		limit = { scope:te_pa_home = { any_scope_state = { culture_percent_state = { target = scope:te_pa_act_firm.culture value >= 0.5 } } } }
+		add = -10
+	}
+}
+""",
+        'common/scripted_effects/l06.txt': """
+te_pa_osa_lx_prosecute = {
+	save_scope_as = te_pa_act_firm
+	te_pa_favor_set = { BY = te_pa_osa_lx_case_favor WHY = spent }
+	set_variable = { name = te_pa_org_case value = 1 }
+}
+""",
+        'common/scripted_guis/l06.txt': """
+te_pa_osa_lx_prosecute_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_lx_prosecute = yes } } }
+}
+""",
+    },
+    # L07: The bans' legitimacy, summed over the country's banned organizations, more for a large people's
+    'L07': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/script_values/l07.txt': """
+te_pa_osa_lx_bans = {
+	value = 0
+	every_political_movement = {
+		limit = { te_pa_osa_is_org = yes has_variable = te_pa_org_banned }
+		add = 1
+		if = { limit = { owner = { culture_percent_country = { target = prev.culture value >= 0.25 } } } add = 1 }
+	}
+}
+""",
+        'common/scripted_effects/l07.txt': """
+te_pa_osa_lx_bans_refresh = {
+	scope:te_pa_home = {
+		remove_modifier = te_pa_osa_av_ban_legit
+		add_modifier = { name = te_pa_osa_av_ban_legit multiplier = te_pa_osa_lx_bans }
+	}
+}
+""",
+    },
+    # L08: The AI restrains an Armed pan-religious organization whose faith is not the state religion
+    'L08': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/scripted_effects/l08.txt': """
+te_pa_org_ai_posture = {
+	if = {
+		limit = {
+			te_pa_osa_armed = yes
+			scope:te_pa_home = { NOT = { country_has_state_religion = scope:te_pa_act_firm.religion } }
+		}
+		te_pa_set_posture = { POSTURE = -1 VERB = 16 }
+	}
+	else = { te_pa_set_posture = { POSTURE = 0 VERB = 15 } }
+}
+""",
+    },
+    # L10: A helper that tests a state's region for the homeland, called in an existence test from the button
+    'L10': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/scripted_triggers/l10.txt': """
+te_pa_osa_lx_homeland = { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
+""",
+        'common/scripted_guis/l10.txt': """
+te_pa_osa_lx_homeland_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { any_scope_state = { te_pa_osa_lx_homeland = yes } }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_av_terms = yes } } }
+}
+""",
+    },
+    # L11: Emergency Measures offered while an Armed organization of a small people exists
+    'L11': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/scripted_guis/l11.txt': """
+te_pa_osa_lx_em_sgui = {
+	scope = country
+	is_valid = {
+		any_political_movement = {
+			te_pa_osa_live = yes
+			te_pa_osa_armed = yes
+			owner = { culture_percent_country = { target = prev.culture value < 0.2 } }
+		}
+	}
+	effect = { add_modifier = { name = te_pa_osa_lx_sweep_auth multiplier = 150 } }
+}
+""",
+    },
+    # L12: The AI's quarter recognizes, inside its walk of the organizations, those of a small people
+    'L12': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/scripted_effects/l12.txt': """
+te_pa_org_ai_lx_open = {
+	if = { limit = { te_pa_osa_can_recognize = yes } te_pa_osa_av_terms = yes te_pa_org_ai_took = yes }
+}
+te_pa_org_ai_quarter = {
+	save_scope_as = te_pa_home
+	ordered_political_movement = {
+		limit = { te_pa_osa_live = yes }
+		order_by = te_pa_v_stage
+		if = {
+			limit = { owner = { culture_percent_country = { target = prev.culture value < 0.1 } } }
+			te_pa_org_ai_lx_open = yes
+		}
+	}
+}
+""",
+    },
+    # L13: A Sweep's authority doubled where the organization's people are mistreated (a ladder of literal multipliers)
+    'L13': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/scripted_effects/l13.txt': """
+te_pa_osa_lx_sweep = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		remove_modifier = te_pa_osa_lx_sweep_auth
+		if = {
+			limit = { any_scope_state = { state_cultural_acceptance = { target = scope:te_pa_act_firm.culture value < 40 } } }
+			add_modifier = { name = te_pa_osa_lx_sweep_auth days = 182 multiplier = 200 }
+		}
+		else = { add_modifier = { name = te_pa_osa_lx_sweep_auth days = 182 multiplier = 100 } }
+	}
+	scope:te_pa_home = { add_radicals = { value = 0.01 } }
+}
+""",
+        'common/scripted_guis/l13.txt': """
+te_pa_osa_lx_sweep_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_lx_sweep = yes } } }
+}
+""",
+    },
+    # L14: Offer Terms' money, larger for a people a fifth of the country
+    'L14': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/script_values/l14.txt': """
+te_pa_osa_lx_terms_money = {
+	value = -5000
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } multiply = 2 }
+}
+""",
+        'common/scripted_effects/l14.txt': """
+te_pa_osa_lx_terms = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = { add_treasury = te_pa_osa_lx_terms_money }
+	set_variable = { name = te_pa_org_talks value = 1 }
+}
+""",
+    },
+    # L15: A stage event that fires only where the organization's people have a homeland state
+    'L15': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/scripted_effects/l15.txt': """
+te_pa_org_lx_notice15 = {
+	save_scope_as = te_pa_org_ev_mv
+	scope:te_pa_home = { trigger_event = { id = te_pa_org.972 popup = yes } }
+}
+te_pa_org_lx_quarter15 = {
+	every_political_movement = { limit = { te_pa_osa_live = yes } te_pa_org_lx_notice15 = yes }
+}
+""",
+        'events/l15.txt': """
+namespace = te_pa_org
+te_pa_org.972 = {
+	type = country_event
+	placement = root
+	title = t
+	desc = d
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	duration = 3
+	trigger = { any_scope_state = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } } }
+	option = { name = a default_option = yes scope:te_pa_org_ev_mv ?= { te_pa_osa_av_terms = yes } }
+}
+""",
+    },
+    # L16: A recognition's approval cost on the governing groups, more where the people's faith is large in the country
+    'L16': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/scripted_effects/l16.txt': """
+te_pa_osa_lx_recognize = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		every_interest_group = {
+			limit = { is_in_government = yes }
+			if = {
+				limit = { owner = { religion_percent_country = { target = scope:te_pa_act_firm.religion value >= 0.3 } } }
+				add_modifier = { name = te_pa_osa_lx_recog_cost days = 1825 multiplier = 2 }
+			}
+			else = { add_modifier = { name = te_pa_osa_lx_recog_cost days = 1825 } }
+		}
+	}
+}
+""",
+    },
+    # L17: A Ban's authority by how many of the country's states are the organization's people's homeland (a value's sum)
+    'L17': {
+        'common/scripted_triggers/lx_stubs.txt': """
+te_pa_osa_armed = { has_variable = te_pa_init }
+te_pa_osa_can_recognize = { has_variable = te_pa_init }
+""",
+        'common/static_modifiers/lx_modifiers.txt': """
+te_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }
+te_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+        'common/script_values/l17.txt': """
+te_pa_osa_lx_homelands = {
+	value = 1
+	scope:te_pa_home = {
+		every_scope_state = {
+			limit = { state_region = { is_homeland = scope:te_pa_act_firm.culture } }
+			add = 0.25
+		}
+	}
+}
+""",
+        'common/scripted_effects/l17.txt': """
+te_pa_osa_lx_ban17 = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = { add_modifier = { name = te_pa_osa_av_ban_auth days = 730 multiplier = te_pa_osa_lx_homelands } }
+}
+""",
+    },
+}
+
 # The OWNER_ALLOWED list's entries, named here too so that one is added on purpose, in both places (empty on 2026-12-02).
 EXPECTED_OWNER_ALLOWED = ()
 # A fixture for the list's mechanics: a state action's homeland read, and an entry for it whole in every field.
@@ -1274,6 +2377,35 @@ class AvailabilityAndPriceTest(unittest.TestCase):
             result = audit_mod.audit(mod_path=root, vanilla_dir=str(VANILLA))
         self.assertGreater(result.gates_read, 5)
         self.assertIn("availability or price alone", audit_mod.render_report(result))
+
+
+class ReviewOfAvailabilityTest(unittest.TestCase):
+    """#2277's review: the evasions of the availability-and-price rule fail with their flags; the forms on the line of the
+    owner's sentence fail closed; the uses a builder would write pass; the anchors' sources are named on purpose."""
+
+    def test_each_evasion_fails(self):
+        for cid, files in REVIEW_EVASIONS.items():
+            with self.subTest(cid):
+                self.assertEqual(flags_of({**REVIEW_STUBS, **files}), EXPECTED_REVIEW_EVASIONS[cid])
+
+    def test_each_form_on_the_line_fails_closed(self):
+        for cid, files in REVIEW_LINE.items():
+            with self.subTest(cid):
+                self.assertEqual(flags_of({**REVIEW_STUBS, **files}), EXPECTED_REVIEW_LINE[cid])
+
+    def test_each_builders_use_passes(self):
+        for cid, files in REVIEW_LEGIT.items():
+            with self.subTest(cid):
+                self.assertEqual(flags_of({**REVIEW_STUBS, **REVIEW_LEGIT_STUBS, **files}), set())
+
+    def test_the_anchors_sources_are_named_on_purpose(self):
+        """A new place that fills an anchor is added to the module's list and here, together."""
+        self.assertEqual(audit_mod.ROW_WRITERS, ("te_pa_row_make", "te_pa_row_sync"))
+        self.assertEqual(audit_mod.ANCHOR_SAVE_SCOPES, {
+            "var:te_pa_r_firm", "scope:te_pa_row.var:te_pa_r_firm", "scope:te_pa_act_firm", "scope:te_pa_org_ev_mv",
+            "scope:te_pa_org_mv", "var:te_pa_ih_firm", "scope:te_pa_fv_ai_firm"})
+        self.assertEqual(audit_mod.COST_SIGN, {"country_authority_cost_add": 1, "country_legitimacy_base_add": -1,
+                                               "interest_group_approval_add": -1})
 
 
 class ReviewedListTest(unittest.TestCase):
