@@ -34,6 +34,11 @@ NEVER_STRUCK = {"unification", "unification_leadership", "te_un_mandate_restore_
 SUBJECT_ONLY = {"independence", "increase_autonomy"}
 # Goals several plays open with, each struck unless the play is one of its own (un_force_play_opens_with_*).
 SEVERAL = {"annex_country", "humiliation", "return_state"}
+# The war goal types whose definition carries targets_enemy_subject (vanilla's
+# common/war_goal_types/; none of the mod's): their goal targets the subject,
+# not its overlord, so the Force reads them against each of the host's direct
+# subjects too (#2138). test_un_mandate_play_scope.py keeps the same set.
+SUBJECT_GOAL_TYPES = {"liberate_subject", "transfer_subject"}
 
 
 def _strip(text):
@@ -93,6 +98,8 @@ class PlayTypeTests(unittest.TestCase):
         triggers = _read(TRIGGERS)
         cls.strikeable = _block(triggers, "un_force_has_strikeable_goal")
         cls.one = re.findall(r"un_force_goal_strikeable = \{ TYPE = (\w+) PLAY = (\w+) \}", cls.strikeable)
+        cls.one_on_subject = re.findall(r"un_force_goal_strikeable_on_subject = \{ TYPE = (\w+) PLAY = (\w+) \}",
+                                        cls.strikeable)
         cls.held = set(re.findall(r"un_force_goal_held = \{ TYPE = (\w+) \}", cls.strikeable))
         cls.annexation = set(re.findall(r"is_diplomatic_play_type = (\w+)",
                                         _block(triggers, "un_force_play_opens_with_annexation")))
@@ -134,6 +141,36 @@ class PlayTypeTests(unittest.TestCase):
         self.assertEqual(one, set(self.one))
         held = set(re.findall(r"un_force_strike_goal = \{ TYPE = (\w+) \}", effects))
         self.assertEqual(held, self.held)
+        on_subject = set(re.findall(r"un_force_strike_subject_goal_type = \{ TYPE = (\w+) PLAY = (\w+) \}", effects))
+        self.assertEqual(on_subject, set(self.one_on_subject))
+
+    def test_every_struck_goal_that_targets_a_subject_is_read_on_the_hosts_subjects(self):
+        # #2138: a liberate_subject or transfer_subject goal targets one of the host's subjects, so the read
+        # against the play's target alone never found it. Each is read both ways, with the same opening play.
+        struck = {goal: play for goal, play in self.one}
+        expected = {(goal, struck[goal]) for goal in SUBJECT_GOAL_TYPES if goal in struck}
+        self.assertEqual(expected, {("liberate_subject", "dp_liberate_subject"),
+                                    ("transfer_subject", "dp_transfer_subject")})
+        self.assertEqual(set(self.one_on_subject), expected)
+
+    def test_the_subject_read_walks_the_targets_direct_subjects(self):
+        triggers = _read(TRIGGERS)
+        self.assertEqual(_squash(_block(triggers, "un_force_goal_strikeable_on_subject")),
+                         "{ NOT = { is_diplomatic_play_type = $PLAY$ } un_force_goal_held_on_subject = { TYPE = $TYPE$ } }")
+        self.assertEqual(_squash(_block(triggers, "un_force_goal_held_on_subject")),
+                         "{ has_play_goal = $TYPE$ target ?= { any_direct_subject = { "
+                         "save_temporary_scope_as = un_fgs_subject_t scope:actor = { "
+                         "play_participant_has_war_goal_of_type_against = { type = $TYPE$ "
+                         "target = scope:un_fgs_subject_t } } } } }")
+
+    def test_the_subject_goal_types_are_every_one_that_targets_a_subject(self):
+        # vanilla_parsed has no war_goal_types, so the set is kept by hand: the mod defines none with
+        # targets_enemy_subject, and the UN mandate's test keeps the same set.
+        for path in glob.glob(os.path.join(REPO, "common", "war_goal_types", "*.txt")):
+            with self.subTest(path=os.path.basename(path)):
+                self.assertNotIn("targets_enemy_subject", _read(path))
+        import test_un_mandate_play_scope
+        self.assertEqual(SUBJECT_GOAL_TYPES, test_un_mandate_play_scope.SUBJECT_GOAL_TYPES)
 
 
 
@@ -149,6 +186,7 @@ class StrikeLoopTests(unittest.TestCase):
         cls.effects = _squash(effects)
         cls.typed = _squash(_block(effects, "un_force_strike_goal_type"))
         cls.goal = _squash(_block(effects, "un_force_strike_goal"))
+        cls.on_subject = _squash(_block(effects, "un_force_strike_subject_goal_type"))
 
     def test_a_typed_strike_skips_the_play_it_opens_and_loops_like_the_rest(self):
         self.assertIn("if = { limit = { NOT = { is_diplomatic_play_type = $PLAY$ } } "
@@ -156,14 +194,31 @@ class StrikeLoopTests(unittest.TestCase):
         self.assertNotIn("remove_war_goal", self.typed)
 
     def test_the_strike_repeats_while_a_goal_against_the_host_is_left(self):
-        self.assertIn("if = { limit = { un_force_goal_held = { TYPE = $TYPE$ } }", self.goal)
-        self.assertIn("while = { count = 30 if = { limit = { un_force_goal_held = { TYPE = $TYPE$ } } "
+        held = "un_force_goal_held_against = { TYPE = $TYPE$ TARGET = scope:un_force_strike_target }"
+        self.assertIn("if = { limit = { " + held + " }", self.goal)
+        self.assertIn("while = { count = 30 if = { limit = { " + held + " } "
                       "remove_war_goal = { who = scope:actor type = $TYPE$ }", self.goal)
+        self.assertEqual(_squash(_block(_read(TRIGGERS), "un_force_goal_held_against")),
+                         "{ has_play_goal = $TYPE$ scope:actor = { "
+                         "play_participant_has_war_goal_of_type_against = { type = $TYPE$ target = $TARGET$ } } }")
+
+    def test_the_subject_strike_loops_over_the_hosts_subjects_and_puts_the_host_back(self):
+        # #2138: each subject in turn is the strike target, then the host again for the types after it.
+        self.assertEqual(self.on_subject,
+                         "{ if = { limit = { NOT = { is_diplomatic_play_type = $PLAY$ } } "
+                         "save_temporary_scope_as = un_force_strike_play "
+                         "scope:un_force_protected = { every_direct_subject = { "
+                         "save_temporary_scope_as = un_force_strike_target "
+                         "scope:un_force_strike_play = { un_force_strike_goal = { TYPE = $TYPE$ } } } } "
+                         "scope:un_force_protected = { save_temporary_scope_as = un_force_strike_target } } }")
+        self.assertNotIn("remove_war_goal", self.on_subject)
 
     def test_the_protected_country_is_saved_before_any_strike(self):
         # un_strike_goals_self_check reads the play test against it after the loop.
         strikes = self.effects[self.effects.index("un_force_strike_war_goals = {"):]
         self.assertLess(strikes.index("target ?= { save_scope_as = un_force_protected }"),
+                        strikes.index("scope:un_force_protected = { save_temporary_scope_as = un_force_strike_target }"))
+        self.assertLess(strikes.index("scope:un_force_protected = { save_temporary_scope_as = un_force_strike_target }"),
                         strikes.index("un_force_strike_goal_type = {"))
 
     def test_the_collateral_gets_its_surcharge_back_after_a_clean_loop(self):
@@ -175,7 +230,7 @@ class StrikeLoopTests(unittest.TestCase):
         self.assertLess(loop_end, refund)
         self.assertLess(refund, check, "the self-check drops the count the refund reads")
         self.assertIn("scope:actor = { if = { limit = { var:un_strike_chk_calls > 1 "
-                      "un_strike_goals_loop_clean = { TYPE = $TYPE$ TARGET = scope:un_force_protected } } "
+                      "un_strike_goals_loop_clean = { TYPE = $TYPE$ TARGET = scope:un_force_strike_target } } "
                       "change_infamy", self.goal)
         self.assertEqual(self.effects.count("change_infamy"), 1)
 
@@ -198,7 +253,7 @@ class StrikeLoopTests(unittest.TestCase):
             "while = {",
             "remove_war_goal",
             "scope:actor = { change_variable = { name = un_strike_chk_calls add = 1 } }",
-            "un_strike_goals_self_check = { STRIKE = force TYPE = $TYPE$ TARGET = scope:un_force_protected }")]
+            "un_strike_goals_self_check = { STRIKE = force TYPE = $TYPE$ TARGET = scope:un_force_strike_target }")]
         self.assertEqual(order, sorted(order))
 
 
