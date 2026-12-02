@@ -3125,7 +3125,12 @@
    "n_org_terms_no",
    "n_org_hold",
    "n_org_arms",
-   "n_org_breach"
+   "n_org_breach",
+   "n_org_drive",
+   "n_org_drive_s",
+   "n_org_strike",
+   "n_org_strike_s",
+   "n_org_boycott"
   ]
  },
  "pa_goals": [
@@ -3177,7 +3182,12 @@
   "terms_no": 384,
   "hold": 385,
   "arms": 387,
-  "breach": 388
+  "breach": 388,
+  "drive": 400,
+  "drive_s": 401,
+  "strike": 402,
+  "strike_s": 403,
+  "boycott": 404
  },
  "pa_survival_line": 80,
  "pa_kinds": [
@@ -4044,6 +4054,26 @@
   "389": [
    "threshold",
    "loses its recognition"
+  ],
+  "400": [
+   "routine",
+   "organizes the workers at a firm's company town"
+  ],
+  "401": [
+   "routine",
+   "organizes the workers at a firm's company town in secret"
+  ],
+  "402": [
+   "routine",
+   "calls a strike at a firm's works"
+  ],
+  "403": [
+   "routine",
+   "calls a strike at a firm's works through a secret strike committee"
+  ],
+  "404": [
+   "routine",
+   "calls a boycott of a firm"
   ]
  }
 }

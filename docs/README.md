@@ -158,6 +158,7 @@ All files in this directory are `[auto-gen]` (see `auto_generated_files.md`). Mo
 | [`engine/vic3_modifier_type_definitions_reference.md`](engine/vic3_modifier_type_definitions_reference.md) | All 7,783 vanilla modifier type keys — 1,113 standalone (grouped by mask) + 6,670 members of 155 dynamic patterns |
 | [`engine/triggers_summary.txt`](engine/triggers_summary.txt) | Compact pipe-delimited trigger index (scope \| name \| description) |
 | [`engine/effects_summary.txt`](engine/effects_summary.txt) | Compact pipe-delimited effect index (scope \| name \| description) |
+| [`engine/iterator_targets_summary.txt`](engine/iterator_targets_summary.txt) | Each iterator's target scope, the scope its block runs in (name \| targets) |
 | [`engine/modifiers_summary.txt`](engine/modifiers_summary.txt) | Compact pipe-delimited modifier index |
 | [`engine/triggers_parsed.txt`](engine/triggers_parsed.txt) | Fully parsed triggers with syntax examples and comparison operators |
 | [`engine/country_triggers.txt`](engine/country_triggers.txt) | Country-scope triggers only, with descriptions |

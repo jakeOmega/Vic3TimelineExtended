@@ -1781,6 +1781,7 @@ te_pa_fv_req_peace = {
 			set_variable = { name = te_pa_fv_peace_until value = te_pa_fv_peace_until_value }
 		}
 		te_pa_fv_req_line = { VERB = 249 }
+		te_pa_org_hit = { WHAT = peace }
 		custom_tooltip = {
 			text = te_pa_fv_peace_welfare_tt
 			te_pa_fv_peace_welfare = yes

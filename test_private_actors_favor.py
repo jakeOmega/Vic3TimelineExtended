@@ -144,6 +144,8 @@ class WriterTest(unittest.TestCase):
         values = {name: flat(body) for name, body in blocks(code(read(VA)))}
         # organizations A1b: an organization's losses (Revoke, Ban, a broken pledge, the requests' prices)
         values |= {name: flat(body) for name, body in blocks(code(read("common/script_values/te_pa_osa_values.txt")))}
+        # organizations A2a: the Union's loss to a firm's Send Troops (te_pa_org_hit_troops)
+        values |= {name: flat(body) for name, body in blocks(code(read("common/script_values/te_pa_orgv_values.txt")))}
         for by, why in calls:
             with self.subTest(by=by, why=why):
                 if why in ("spent", "lost", "fade"):
@@ -608,9 +610,13 @@ class PriceTest(unittest.TestCase):
         politics = {name: flat(body) for name, body in blocks(code(read(POLITICS_VALUES)))}
         for ours, theirs in (("te_pa_fv_cm_open_now", "te_pa_cm_open_value"),
                              ("te_pa_fv_cm_hidden_now", "te_pa_cm_hidden_value")):
+            # organizations A2a: the campaign path's hidden part is a firm's alone (an organization's secret money is
+            # A2b's), behind `te_pa_is_ma = no`, which a firm always passes: the firm's side is compared
+            theirs_firm = re.sub(r"^value = 0 if = \{ limit = \{ te_pa_is_ma = no \} (.*) \} min = 0",
+                                 r"value = 0 \1 min = 0", politics[theirs])
             with self.subTest(value=ours):
                 self.assertEqual(self.values[ours],
-                                 politics[theirs].replace("var:te_pa_cm_want", "te_pa_cm_cost_full_value"))
+                                 theirs_firm.replace("var:te_pa_cm_want", "te_pa_cm_cost_full_value"))
         for rel, name in ((FX, "te_pa_fv_back_spend_now"), (FX, "te_pa_fv_req_gov")):
             body = flat(block(rel, name))
             self.assertIn("te_pa_campaign_spend = { SIZE = full }", body)

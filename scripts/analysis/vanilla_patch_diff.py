@@ -34,6 +34,12 @@ Subcommands:
       - the mod's `REPLACE:` / `INJECT:` / `TRY_*` / `*_OR_CREATE` and bare
         same-name definitions of each entry vanilla changed, removed or added,
         with file and line (the runbook's § 5 sweep);
+      - each top-level field an `INJECT:` family block on a changed or added
+        entry sets that vanilla changed, marked by what the INJECT does to
+        vanilla's: summed (a modifier block), appended (a list, a repeated
+        entry, a script value's step), merged (an AI strategy's `subsidies`)
+        or replaced (a script-value field such as `ai_value`, and any other),
+        whose vanilla diff is printed at the end, to port;
       - the mod's files at the path of a vanilla file that changed;
       - every entry and event vanilla removed, with the uses of its name left
         in the mod's script, GUI and loc (a removed scripted trigger the mod
@@ -42,7 +48,8 @@ Subcommands:
         reads and `common/defines/` overrides, and the changed ones it sets;
       - the vanilla events the mod redefines;
       - the files the scanner could not read cleanly;
-      - vanilla's diff of each changed block the mod restates.
+      - vanilla's diff of each changed block the mod restates, and of each
+        field an INJECT block replaces.
       A key is looked up in its whole folder, so an entry vanilla moved to
       another file unchanged is not a change. Not listed: a CHANGED entry the
       mod only uses by name, a removed name inside a longer one
@@ -77,7 +84,8 @@ if REPO_ROOT not in sys.path:
 
 import external_mod_overlap as emo  # noqa: E402
 from mod_state import split_loc_line  # noqa: E402
-from paradox_file_parser import INJECT_DIRECTIVES, REPLACE_DIRECTIVES  # noqa: E402
+from paradox_file_parser import (  # noqa: E402
+    INJECT_DIRECTIVES, REPEATED_ENTRY_FIELDS, REPLACE_DIRECTIVES)
 
 # Section header per engine-doc log. effects/triggers use `## name`,
 # event_targets uses `### name`, modifiers/on_actions use a `name:` line.
@@ -335,6 +343,23 @@ def group_of(rel):
     return None
 
 
+def _children(entry, lines):
+    """(raw key, line, value, its raw lines right-stripped) for each depth-1
+    key of a scanned entry, `lines` being the scanned text's lines: a child
+    runs to the line before the next one, the last to the line before the
+    entry's closing brace."""
+    last = entry.end_line or len(lines)
+    kids = entry.children
+    for n, (raw_key, line, value) in enumerate(kids):
+        if n + 1 < len(kids):
+            end = kids[n + 1][1] - 1
+        else:
+            end = last
+            if end > line and emo.strip_comment(lines[end - 1]).strip() == "}":
+                end -= 1                     # the parent's own closing brace
+        yield raw_key, line, value, [raw.rstrip() for raw in lines[line - 1:max(end, line)]]
+
+
 def blocks_in(group, text):
     """(the Blocks of one file of `group`, the scanner's warnings).
     external_mod_overlap.scan_script finds the entries; a block's text is its
@@ -347,17 +372,9 @@ def blocks_in(group, text):
         return [raw.rstrip() for raw in lines[start - 1:end]]
 
     def children(entry):
-        last = entry.end_line or len(lines)
-        kids = entry.children
-        for n, (raw_key, line, value) in enumerate(kids):
-            if n + 1 < len(kids):
-                end = kids[n + 1][1] - 1
-            else:
-                end = last
-                if end > line and emo.strip_comment(lines[end - 1]).strip() == "}":
-                    end -= 1                     # the parent's own closing brace
+        for raw_key, line, value, body in _children(entry, lines):
             directive, key = emo.split_directive(raw_key)
-            yield Block(key, directive, line, span(line, max(end, line)), value)
+            yield Block(key, directive, line, body, value)
 
     out = []
     wrapper = emo.WRAPPER_DIRS.get(group)
@@ -499,6 +516,139 @@ def _block_diff(row):
             if not l.startswith(("---", "+++"))]
 
 
+# ----------------------------------- INJECT blocks that restate a changed field
+#
+# The engine appends an INJECT block's keys to the entry it names, and each
+# kind of field reads a key it already has its own way: a modifier block sums,
+# a list gains the items, and a script-value field (`ai_value`, `weight`) or a
+# plain one (`building_group`) keeps the later copy alone, so vanilla's change
+# to it never reaches the game (1.15.3: the power plant's `ai_value`, #2221).
+# The readings are scripting_best_practices.md § "CONFIRMED: an `INJECT:` block
+# sums with vanilla's" and the sections after it; paradox_file_parser's
+# `_inject_entity` models the same.
+
+SUMMED, APPENDED, MERGED, REPLACED = "summed", "appended", "merged", "replaced"
+_KIND_ORDER = {REPLACED: 0, MERGED: 1, APPENDED: 2, SUMMED: 3}
+# A block with one of these at its top level is a script value, whatever its
+# name says (a law's `ai_enact_weight_modifier`): a modifier block holds
+# modifier names (`country_x_add`) or `workforce_scaled`-style groups.
+_SCRIPT_VALUE_KEYS = frozenset(
+    "value add subtract multiply divide modulo min max round floor ceiling if else_if else".split())
+# Fields an INJECT merges key by key, where a key vanilla's block already holds
+# keeps vanilla's value: read in game for an AI strategy's `subsidies` (#933),
+# and taken to hold for its `goods_stances` (§ "A Goods Stance Can Be Added to
+# an AI Strategy but Not Taken Away").
+_MERGED_FIELDS = {
+    ("ai_strategies", "subsidies"): "key by key: a key vanilla's block holds keeps vanilla's value",
+    ("ai_strategies", "goods_stances"): "key by key, as `subsidies` (unread): a key vanilla's "
+                                        "block holds keeps vanilla's value",
+}
+_NUMBER = re.compile(r"-?(?:\d+\.?\d*|\.\d+)")
+
+
+@dataclass
+class EntryField:
+    """One top-level field of an entry's Block."""
+    key: str
+    directive: Optional[str]    # a directive on the field itself (`REPLACE:ai_value`)
+    line: int                   # in the block's file
+    value: Optional[str]        # a scalar's value; a block's tokens joined by spaces
+    lines: list                 # its raw lines, without trailing blank or comment lines
+
+
+def entry_fields(block):
+    """The top-level fields of a Block, in order ([] for a scalar entry)."""
+    entries, _w = emo.scan_script("\n".join(block.lines), block_cap=None)
+    entry = next((e for e in entries if e.key == block.key and e.value is None), None)
+    out = []
+    for raw_key, line, value, body in (_children(entry, block.lines) if entry else ()):
+        while len(body) > 1 and not emo.strip_comment(body[-1]).strip():
+            body.pop()
+        directive, key = emo.split_directive(raw_key)
+        out.append(EntryField(key, directive, block.line + line - 1, value, body))
+    return out
+
+
+def _field_keys(value):
+    """(whether a field's value is a block, the keys at the block's top level)."""
+    if not value or not value.startswith("{"):
+        return False, frozenset()
+    entries, _w = emo.scan_script("x = " + value, block_cap=None)
+    kids = entries[0].children if entries else []
+    return True, frozenset(emo.split_directive(k)[1] for k, _line, _v in kids)
+
+
+def inject_field_kind(group, field, value, vanilla_values=(), directive=None):
+    """(kind, why) for a top-level `field` an INJECT block on an entry of
+    `group` sets to `value` where vanilla's entry has it too (`vanilla_values`,
+    as `entry_fields` reads them): SUMMED, APPENDED or MERGED, which leave
+    vanilla's change in the game, or REPLACED, which keeps it out. A field no
+    rule names is REPLACED: that is the reading for a bare field (a building's
+    `building_group`, #1402) and the one that sends a person to look."""
+    if directive in REPLACE_DIRECTIVES:
+        return REPLACED, "a REPLACE: field: port vanilla's change"
+    if group == "script_values":
+        # A script value's keys are steps, run in turn: the block's run after vanilla's.
+        if field == "value":
+            return REPLACED, "a `value` step starts the count again: port vanilla's change"
+        return APPENDED, "a step: it runs after vanilla's steps"
+    if field in REPEATED_ENTRY_FIELDS:
+        return APPENDED, "another entry beside vanilla's"
+    if group == "ideologies" and field.startswith("lawgroup_"):
+        return APPENDED, "a second block beside vanilla's: both apply"
+    if (group, field) in _MERGED_FIELDS:
+        return MERGED, _MERGED_FIELDS[(group, field)]
+    is_block, keys = _field_keys(value)
+    if is_block and not keys and value[1:].rstrip("}").strip():
+        if group == "ai_strategies":
+            return APPENDED, ("a list: taken to add to vanilla's, unread on an AI strategy "
+                              "(TE_SELF_CHECK ai_movement_lists)")
+        return APPENDED, "a list: its items add to vanilla's"
+    script_value = any(_field_keys(v)[1] & _SCRIPT_VALUE_KEYS for v in vanilla_values)
+    if (is_block and "modifier" in field and not field.startswith("ai_")
+            and not script_value and not keys & _SCRIPT_VALUE_KEYS):
+        return SUMMED, "a modifier block: its lines add to vanilla's"
+    if group == "static_modifiers" and _NUMBER.fullmatch(value or ""):
+        return SUMMED, "a modifier line: it adds to vanilla's"
+    return REPLACED, "the game reads the mod's copy alone: port vanilla's change"
+
+
+def _fields_of(defs):
+    """{field: ([its values], [its raw lines])} over a key's definitions."""
+    out = {}
+    for _p, block in defs:
+        for f in entry_fields(block):
+            values, lines = out.setdefault(f.key, ([], []))
+            values.append(f.value)
+            lines.extend(f.lines)
+    return out
+
+
+def restated_fields(group, row, injects):
+    """(one row per INJECT block and top-level field it sets that vanilla
+    changed, {field: vanilla's diff of it}) for a delta row (`vanilla_delta`)
+    and the mod's INJECT family blocks on its key, as [(path, Block)]. A
+    field vanilla added or dropped is a change too."""
+    old, new = _fields_of(row["old"]), _fields_of(row["new"])
+    changed = {k for k in set(old) | set(new)
+               if old.get(k, ([], []))[0] != new.get(k, ([], []))[0]}
+    rows, diffs = [], {}
+    for path, block in injects:
+        seen = set()
+        for f in entry_fields(block):
+            if f.key not in changed or f.key in seen:
+                continue
+            seen.add(f.key)
+            kind, why = inject_field_kind(group, f.key, f.value, new.get(f.key, ([], []))[0],
+                                          f.directive)
+            rows.append({"field": f.key, "file": path, "line": f.line, "kind": kind, "why": why})
+            if kind == REPLACED and f.key not in diffs:
+                diffs[f.key] = [l for l in difflib.unified_diff(
+                    old.get(f.key, ([], []))[1], new.get(f.key, ([], []))[1], lineterm="", n=3)
+                    if not l.startswith(("---", "+++"))]
+    return rows, diffs
+
+
 def _loc_code(raw):
     """A loc line without its comment. Inside the quoted value `#` is
     formatting; a comment is a line that starts with `#`, or what follows a
@@ -589,19 +739,22 @@ def sweep_targets(old_files, new_files, mod_files):
     folder's files), `mod_files` {path below the mod root: text}. Returns a
     dict: `counts` is {group: {status: n}}, the rest sorted lists:
     `targets` (the mod's definitions of changed, removed and added entries),
+    `inject_fields` (each top-level field an INJECT family block on a changed
+    or added entry sets that vanilla changed, with its kind: `restated_fields`),
     `merged` (on_action and history blocks), `same_path` (mod files at the
     path of a vanilla file that changed), `removed` (every removed entry and
     event, with the mod's uses of its name), `defines_removed`,
-    `defines_changed`, `events` (redefined ones), `warnings` (the scanner's)
-    and `diffs`.
+    `defines_changed`, `events` (redefined ones), `warnings` (the scanner's),
+    `diffs` and `inject_diffs` (vanilla's diff of each field an INJECT
+    replaces).
     """
     cache, warned = {}, {"old": {}, "new": {}, "mod": {}}
     delta = vanilla_delta(index_tree(old_files, cache, warnings=warned["old"]),
                           index_tree(new_files, cache, warnings=warned["new"]))
     mod = index_tree(mod_files, groups=set(delta), warnings=warned["mod"])
-    report = {"counts": {}, "targets": [], "merged": [], "same_path": [], "removed": [],
-              "defines_removed": [], "defines_changed": [], "events": [], "warnings": [],
-              "diffs": []}
+    report = {"counts": {}, "targets": [], "inject_fields": [], "merged": [], "same_path": [],
+              "removed": [], "defines_removed": [], "defines_changed": [], "events": [],
+              "warnings": [], "diffs": [], "inject_diffs": []}
 
     for group, rows in delta.items():
         report["counts"][group] = dict(collections.Counter(r["status"] for r in rows.values()))
@@ -628,6 +781,12 @@ def sweep_targets(old_files, new_files, mod_files):
                     "renamed_to": row["renamed_to"]})
             if hooks:
                 report["merged"].append({**common, "sites": hooks})
+            injects = [(p, b) for p, b in mine if b.directive in INJECT_DIRECTIVES]
+            if injects and row["status"] != "removed":
+                fields, field_diffs = restated_fields(group, row, injects)
+                report["inject_fields"].extend({**common, **f} for f in fields)
+                report["inject_diffs"].extend({**common, "field": field, "lines": lines}
+                                              for field, lines in sorted(field_diffs.items()))
             if mine and row["status"] == "changed":
                 # Restated: a REPLACE family directive, or a bare copy that competes.
                 restated = any(b.directive in REPLACE_DIRECTIVES
@@ -639,6 +798,8 @@ def sweep_targets(old_files, new_files, mod_files):
         return 0 if d in REPLACE_DIRECTIVES else 2 if d in INJECT_DIRECTIVES else 1
     report["targets"].sort(key=lambda r: (_STATUS_ORDER[r["status"]], rank(r["directive"]),
                                           r["group"], r["key"], r["file"], r["line"]))
+    report["inject_fields"].sort(key=lambda r: (_KIND_ORDER[r["kind"]], r["group"], r["key"],
+                                                r["file"], r["line"]))
 
     # A mod file at a vanilla file's path replaces it whole, so what vanilla
     # did to that file never reaches the game.
@@ -722,7 +883,9 @@ def _sites(sites, limit=3):
 def format_targets(report, diffs="replace"):
     """The report as text lines. `diffs`: `replace` prints vanilla's diff of
     each changed entry the mod restates (a REPLACE family directive or a bare
-    copy), `all` of every changed entry the mod defines, `none` of none."""
+    copy), `all` of every changed entry the mod defines, `none` of none. Both
+    `replace` and `all` then print vanilla's diff of each field an INJECT
+    block replaces."""
     out = []
     folders = {g: c for g, c in report["counts"].items() if g != EVENTS}
     totals = collections.Counter()
@@ -749,6 +912,12 @@ def format_targets(report, diffs="replace"):
             notes.append(r["note"])
         out.append(f"{r['directive'] or 'bare':<17}  {r['group']}/{r['key']}  "
                    f"{r['file']}:{r['line']}  ({'; '.join(notes)})")
+
+    out.append("\n== INJECT blocks that restate a field vanilla changed: "
+               f"{len(report['inject_fields'])}")
+    for r in report["inject_fields"]:
+        out.append(f"{r['kind']:<8}  {r['group']}/{r['key']}  {r['file']}:{r['line']}  "
+                   f"{r['field']}  ({r['why']})")
 
     out.append("\n== on_actions and history blocks the mod also adds to "
                f"(the blocks merge): {len(report['merged'])}")
@@ -819,6 +988,11 @@ def format_targets(report, diffs="replace"):
         out.append(f"\n== vanilla's diff of each changed entry {what}: {len(shown)}")
         for d in shown:
             out.append(f"@@@@@@ {d['group']}/{d['key']}  ({_where(d)})")
+            out.extend(d["lines"])
+        out.append("\n== vanilla's diff of each field an INJECT block replaces, to port: "
+                   f"{len(report['inject_diffs'])}")
+        for d in report["inject_diffs"]:
+            out.append(f"@@@@@@ {d['group']}/{d['key']}  {d['field']}  ({_where(d)})")
             out.extend(d["lines"])
     return out
 
@@ -1083,7 +1257,8 @@ def main(argv=None):
     t.add_argument("--mod-root", default=REPO_ROOT, help="the mod to check (default: this repository)")
     t.add_argument("--diffs", choices=("replace", "all", "none"), default="replace",
                    help="which changed entries to print vanilla's diff of: those the mod restates "
-                        "(default), every one the mod defines, or none")
+                        "(default), every one the mod defines, or none; the first two also print "
+                        "the diff of each field an INJECT block replaces")
     t.set_defaults(func=_cmd_targets)
     args = ap.parse_args(argv)
     return args.func(args)

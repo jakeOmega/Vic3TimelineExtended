@@ -114,7 +114,12 @@ In the ship designer, each new ship has its own armor, guns, propulsion and
 range modifications in three tiers, sized to the ship as the base game sizes its
 own: going from light to heavy modules buys about two-thirds more hull damage,
 two and a half times the armor and a third more hit points, as it does on a
-base-game ship of the same class.
+base-game ship of the same class. As on base-game ships, each heavy
+modification needs a second technology, of the ship's era or the next, mostly
+one that fits the slot: materials for armor, engines or power for propulsion,
+supply for range, weapons for guns. [Heavy ship modification
+list](20-appendix-reference-lists.md#heavy-ship-modification-list) gives each
+one.
 
 Thirteen new utility modifications join the base game's. All but the Sonar
 Suite and Underway Replenishment succeed an earlier utility on the same stat, as
