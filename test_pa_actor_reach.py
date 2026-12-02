@@ -135,6 +135,7 @@ REF_KINDS = {
     ("scope", "te_pa_mam_actor"): "movement",   # te_pa_gen_ma_mirror_write
     ("scope", "te_pa_note_mv"): "movement",     # organizations A1a: a stage notice's movement (te_pa_org_stage_set)
     ("scope", "te_pa_org_ledger_mv"): "movement",  # te_pa_org_stage_set's line code read off the movement
+    ("scope", "te_pa_org_log_mv"): "movement",  # te_pa_org_stage_log's TE_ORG_STAGE line names the movement
     ("scope", "te_pa_org_mv"): "movement",      # te_pa_org_month: its movement, for the civil war's link
     # a firm alone
     ("scope", "te_pa_gone_firm"): "company",    # te_pa_clear_firm
