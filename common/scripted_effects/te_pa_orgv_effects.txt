@@ -746,7 +746,7 @@ te_pa_orgv_suspend = {
 # network that firm pressed (its strikebreaking, te_pa_orgv_sb_press) no longer names it, through the firms' own
 # unnaming (te_pa_rv_unname: the author's kind tested first). Otherwise its record's mirror, which copies the author at
 # every sync of its row, would read a company the engine has deleted ("returned an invalid object") each quarter while
-# the pressure fades. Behind the host's switch: on main a firm's dissolution reads one constant.
+# the pressure fades. Behind the host's switch (te_pa_gen_ma_any_hosted, always since A2b hosts the labor movement).
 te_pa_orgv_unname = {
 	if = {
 		limit = { te_pa_gen_ma_any_hosted = yes }
@@ -890,7 +890,7 @@ te_pa_orgv_teardown = {
 
 # Company scope, the firm (or the state's act on it: scope:te_pa_act_firm's block). Finds its country's Union (its labor
 # movement's organization, te_pa_orgv_union) and does to it what WHAT says; does nothing where none is hosted (the
-# first condition, a constant's compare: no walk on main) or the country has none, or where its Union is frozen in its
+# first condition, te_pa_gen_ma_any_hosted, a constant) or the country has none, or where its Union is frozen in its
 # movement's uprising (A2a's review: no Favor, Grievance, hardship, outrage or pressure lands on it then, as A1b's
 # month does nothing to it). Hidden, so a button's hover that walks the firm's effect shows nothing of it, and it writes
 # nothing on the firm (scope:te_pa_hit_firm is a saved scope).

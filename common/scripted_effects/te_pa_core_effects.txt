@@ -180,7 +180,7 @@ te_pa_monthly = {
 			te_pa_org_monthly = yes
 		}
 		# The chassis (S2, § 7.3): a movement actor's turn counts down the same way, after the firms', and its turn is
-		# its own (te_pa_ma_turn, te_pa_ma_effects.txt). The host above makes the records (S4), none on main.
+		# its own (te_pa_ma_turn, te_pa_ma_effects.txt). The host above makes the records (S4): the Unions on main.
 		every_political_movement = {
 			limit = {
 				has_variable = te_pa_turn_in

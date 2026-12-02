@@ -85,7 +85,7 @@ te_pa_org_shut_quarter = {
 # organization of the country whose movement stands for that law (its base stance above neutral, law_stance, as
 # vanilla's tsarpoints read a law's) has got a law passed it wants, so it is not shut out of power from this month
 # (the owner, 2026-12-02: "fail to get laws passed they want"): its te_pa_org_shut_since to the present. Behind the
-# host's switch (on main a law's passing reads one constant) and the rule.
+# host's switch (te_pa_gen_ma_any_hosted, a constant) and the rule.
 te_pa_org_law_passed = {
 	if = {
 		limit = {

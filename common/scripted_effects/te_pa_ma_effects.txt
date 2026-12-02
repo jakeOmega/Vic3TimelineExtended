@@ -6,9 +6,9 @@
 # quarter's firm steps, the movement's calls these two. They call only shared definitions and the movement's own
 # (te_pa_ma_values.txt, the generated te_pa_gen_ma_*), and write the record fields a firm's turn and quarter write, from
 # the movement's own readings (§ 7.2), so every shared reader reads a movement actor as it reads a firm. The host (S4,
-# § 7.4, at the foot of this file) makes a record on a movement of a hosted type (te_pa_gen_ma_hosted: none on main,
-# where private_actors_config.MA_HOSTED is empty and the debug switch te_pa_ma_debug_on is 0), so on main the sibling
-# walks find none.
+# § 7.4, at the foot of this file) makes a record on a movement of a hosted type (te_pa_gen_ma_hosted: on main the
+# labor movement alone, private_actors_config.MA_HOSTED since the organizations' slice A2b, with every type the
+# generator knows while the debug switch te_pa_ma_debug_on is 1), so on main the sibling walks find the Unions.
 #
 # The record's fields a firm's turn writes from its executive, its condition and its seat, a movement actor's turn
 # writes from these:

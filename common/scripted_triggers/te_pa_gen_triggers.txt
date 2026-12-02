@@ -10139,46 +10139,51 @@ te_pa_gen_rv_shares = {
 # (MA_HOST_WAITS: slice B), nor is a type a country can hold more than one movement of (one whose definition
 # picks a culture or a religion for each: the mirror is keyed by type alone; slice C's identity slots).
 te_pa_gen_ma_hosted = {
-	te_pa_ma_debug_on > 0
 	OR = {
-		is_political_movement_type = movement_anarchist
-		is_political_movement_type = movement_anti_communist
-		is_political_movement_type = movement_anti_slavery
-		is_political_movement_type = movement_anti_war
-		is_political_movement_type = movement_bonapartist
-		is_political_movement_type = movement_carlist
-		is_political_movement_type = movement_civil_rights
-		is_political_movement_type = movement_communist
-		is_political_movement_type = movement_corporatist
-		is_political_movement_type = movement_cossack
-		is_political_movement_type = movement_dominican_national
-		is_political_movement_type = movement_environmental
-		is_political_movement_type = movement_fascist
-		is_political_movement_type = movement_feminist
-		is_political_movement_type = movement_german_national
-		is_political_movement_type = movement_india_pan_national
-		is_political_movement_type = movement_italian_national
 		is_political_movement_type = movement_labor
-		is_political_movement_type = movement_land_reform
-		is_political_movement_type = movement_legitimist
-		is_political_movement_type = movement_liberal
-		is_political_movement_type = movement_meiji_restorationist
-		is_political_movement_type = movement_miguelist
-		is_political_movement_type = movement_minority_rights
-		is_political_movement_type = movement_modernizer
-		is_political_movement_type = movement_nihilist
-		is_political_movement_type = movement_orleanist
-		is_political_movement_type = movement_positivist
-		is_political_movement_type = movement_pro_slavery
-		is_political_movement_type = movement_radical
-		is_political_movement_type = movement_reactionary
-		is_political_movement_type = movement_royalist_absolutist
-		is_political_movement_type = movement_royalist_constitutional
-		is_political_movement_type = movement_socialist
-		is_political_movement_type = movement_tokugawa_loyalist
-		is_political_movement_type = movement_transhumanist
-		is_political_movement_type = movement_utilitarian
-		is_political_movement_type = movement_yugoslav_national
+		AND = {
+			te_pa_ma_debug_on > 0
+			OR = {
+				is_political_movement_type = movement_anarchist
+				is_political_movement_type = movement_anti_communist
+				is_political_movement_type = movement_anti_slavery
+				is_political_movement_type = movement_anti_war
+				is_political_movement_type = movement_bonapartist
+				is_political_movement_type = movement_carlist
+				is_political_movement_type = movement_civil_rights
+				is_political_movement_type = movement_communist
+				is_political_movement_type = movement_corporatist
+				is_political_movement_type = movement_cossack
+				is_political_movement_type = movement_dominican_national
+				is_political_movement_type = movement_environmental
+				is_political_movement_type = movement_fascist
+				is_political_movement_type = movement_feminist
+				is_political_movement_type = movement_german_national
+				is_political_movement_type = movement_india_pan_national
+				is_political_movement_type = movement_italian_national
+				is_political_movement_type = movement_labor
+				is_political_movement_type = movement_land_reform
+				is_political_movement_type = movement_legitimist
+				is_political_movement_type = movement_liberal
+				is_political_movement_type = movement_meiji_restorationist
+				is_political_movement_type = movement_miguelist
+				is_political_movement_type = movement_minority_rights
+				is_political_movement_type = movement_modernizer
+				is_political_movement_type = movement_nihilist
+				is_political_movement_type = movement_orleanist
+				is_political_movement_type = movement_positivist
+				is_political_movement_type = movement_pro_slavery
+				is_political_movement_type = movement_radical
+				is_political_movement_type = movement_reactionary
+				is_political_movement_type = movement_royalist_absolutist
+				is_political_movement_type = movement_royalist_constitutional
+				is_political_movement_type = movement_socialist
+				is_political_movement_type = movement_tokugawa_loyalist
+				is_political_movement_type = movement_transhumanist
+				is_political_movement_type = movement_utilitarian
+				is_political_movement_type = movement_yugoslav_national
+			}
+		}
 	}
 }
 
@@ -10186,7 +10191,7 @@ te_pa_gen_ma_hosted = {
 # a type. Free: a constant's compare, or always. te_pa_repair_after_civil_war reads it before ma_revolution's
 # BROKEN line for a loser that does not resolve, so a build that hosts nothing never writes the line.
 te_pa_gen_ma_any_hosted = {
-	te_pa_ma_debug_on > 0
+	always = yes
 }
 
 # Any scope. Whether the type is one of private_actors_config.MA_HOSTED, read where no movement of the type is at
@@ -10243,7 +10248,7 @@ te_pa_gen_ma_listed_movement_italian_national = {
 	always = no
 }
 te_pa_gen_ma_listed_movement_labor = {
-	always = no
+	always = yes
 }
 te_pa_gen_ma_listed_movement_land_reform = {
 	always = no

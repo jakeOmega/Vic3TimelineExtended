@@ -159,9 +159,10 @@ MOVEMENT_MONEY_EXCLUDED = (
 
 # The movement types that host a movement actor (the chassis design § 7.1,
 # docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): a political movement of one of these types holds a
-# Private Actors record of its own (S4's attach). Empty until Organized Labor (S5) adds movement_labor. The generated
-# trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1 it takes
-# every type the generator knows instead. Never a type of MOVEMENT_MONEY_EXCLUDED (the owner's standing rule: no
+# Private Actors record of its own (S4's attach). movement_labor since the organizations' slice A2b (the owner,
+# 2026-12-02: "Let's do it!"): a labor movement is represented by its Union in every country where it has formed. The
+# generated trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1
+# it takes every type the generator knows as well. Never a type of MOVEMENT_MONEY_EXCLUDED (the owner's standing rule: no
 # mechanic that targets a culture or a religion), in play or in debug; test_gen_private_actors.py fails on one. Never a
 # type whose definition picks a culture or a religion for each movement (culture_selection_trigger,
 # religion_selection_trigger: movement_muslim_nationalist, movement_slave_revolt, and movement_hindu_nationalist with
@@ -169,7 +170,7 @@ MOVEMENT_MONEY_EXCLUDED = (
 # one movement of such a type and the mirror is keyed by type alone: such types need a key by culture or religion,
 # which the organizations design (docs/superpowers/specs/2026-12-01-pa-organizations-design.md) will give. The
 # generator refuses a type here that te_pa_gen_ma_type_do does not know.
-MA_HOSTED: tuple = ()
+MA_HOSTED: tuple = ("movement_labor",)
 
 # A movement actor's record outlasts its host (the chassis S4, design § 7.4). While the movement lives the record is on
 # it; the country keeps a copy of its lasting state, the mirror, in country variables keyed by the type's key
