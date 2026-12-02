@@ -126,9 +126,11 @@ POSTURES = {1: "station", 2: "standoff", 3: "closein", 4: "interdict"}
 STANCES = {1: "avoid", 2: "hit_and_run", 3: "engage", 4: "last"}
 STANCE_DEFAULT = 3
 
-# Every variable of a slot, cleared together (sr_fl_clear_at).
+# Every variable of a slot, cleared together (sr_fl_clear_at). Its Pursue order
+# (sr_fl_<n>_pursue, design § 6) is one: a new fleet, in a cleared slot, starts
+# with it off, as its stance starts at Engage.
 SLOT_VARS = ("loc", "dest", "depart", "arrive", "leg_quarters", "dv", "supply", "marines", "drive",
-             "refit_until", "posture", "target", "destroy", "charged", "icpt", "stance")
+             "refit_until", "posture", "target", "destroy", "charged", "icpt", "stance", "pursue")
 
 # A slot's variable lists, cleared with it, and on each new leg and landing
 # (sr_fl_dispatch, sr_fl_arrive_at): the players already told of the leg, by
@@ -150,12 +152,13 @@ SLOT_ACTIONS = ("clear", "month", "arrive", "note", "new_at_earth", "take_marine
                 "xfer_open", "xfer_step", "transfer", "land_pick", "embark_pick",
                 "ld_open_land", "ld_open_embark", "ld_step", "migrate_ticks",
                 "bt_setup", "bt_target", "bt_battery", "bt_ready", "bt_ai", "bt_snap", "bt_count", "bt_apply", "bt_left", "bt_end",
-                "retreat", "set_stance", "cycle_stance", "ai_threat", "ai_guard", "fc_slot")
+                "retreat", "set_stance", "cycle_stance", "toggle_pursue", "ai_threat", "ai_guard", "fc_slot")
 # A slot's battle figures (sr_fl_<n>_bt_*, 2026-11-25 design § 2;
 # sr_fleet_combat_effects.txt's sr_battle_at), cleared after each battle: in
-# the battle, pace, engaging, tied, the strength it brought, this step's
-# strength, fire, fire per point engaged, paired or not and loss, and broken.
-BT_VARS = ("in", "pace", "eng", "keep", "tied", "brought", "s", "f", "r", "p", "l", "broke")
+# the battle, pace, engaging, the share it keeps, pursuing (§ 6), tied, the
+# strength it brought, this step's strength, fire, fire per point engaged,
+# paired or not and loss, and broken.
+BT_VARS = ("in", "pace", "eng", "keep", "pur", "tied", "brought", "s", "f", "r", "p", "l", "broke")
 # The siege's per-power variables (sr_fleet_combat_effects.txt's sr_combat_at),
 # and per world closing in.
 CB_VARS = ("present", "s1", "s2", "s3", "f1", "f2", "f3", "hs", "lost", "bs")
@@ -491,6 +494,8 @@ def render_slot_triggers(n: int) -> list[str]:
            "# Its stance is Avoid (2026-11-25 design §§ 2.3, 5.1; sr_fleet_stance_sgui).",
            f"{var(n, 'avoiding')} = {{ {var(n, 'stance_value')} = 1 }}",
            *[f"{var(n, f'stance_{c}')} = {{ {var(n, 'stance_value')} = {c} }}" for c in STANCES],
+           "# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).",
+           f"{var(n, 'pursuing')} = {{ has_variable = {var(n, 'pursue')} }}",
            "# The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.",
            f"{var(n, 'pick_is_stance')} = {{",
            "\tOR = {",
@@ -2529,7 +2534,11 @@ def render_display() -> str:
                 "\tvalue = 0",
                 f"\tif = {{ limit = {{ has_variable = {var(n, 'destroy')} }} value = 1 }}",
                 "}",
-                f"sr_disp_fl_{n}_stance = {{ value = {var(n, 'stance_value')} }}"]
+                f"sr_disp_fl_{n}_stance = {{ value = {var(n, 'stance_value')} }}",
+                f"sr_disp_fl_{n}_pursue = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ {var(n, 'pursuing')} = yes }} value = 1 }}",
+                "}"]
         for kind in ("fleets", "defences"):
             out += [f"sr_disp_fl_{n}_fire_{kind} = {{",
                     f"\tvalue = {var(n, f'fire_{kind}')}",
@@ -3073,6 +3082,12 @@ def _fleet_page(n: int) -> list[str]:
                          f'enabled = "{_pick_call("sr_fleet_set_stance_sgui", "IsValid", n, c)}"',
                          f'onclick = "{_pick_call("sr_fleet_set_stance_sgui", "Execute", n, c)}"',
                          f'tooltip = "{_pick_reasoned("sr_fleet_set_stance_sgui", n, c)}"')
+    # Pursue (2026-11-25 design § 6; the owner, 2026-12-02), under the stances
+    # and on the page alone: one button reading On or Off, a click the other
+    # (sr_fleet_pursue_sgui).
+    out += _button("fp_pursue_button", "sr_fleet_pursue_sgui", n)
+    out += _override("fp_pursue_on_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_pursue", 1)}]"')
+    out += _override("fp_pursue_off_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_pursue", 0)}]"')
     for role in ROLES:
         now, full = var(n, f"{role.key}_value"), var(n, f"{role.key}_full_value")
         out += _override(f"fp_role_{role.key}", f'raw_text = "#v [{_sv(now)}|0]#! / [{_sv(full)}|0]"')
