@@ -564,6 +564,24 @@ class RuleThreeAndFiveTest(unittest.TestCase):
         self.assertIn("te_pa_fm_monthly = yes", block(EFFECTS, "te_pa_pr_monthly"))
         self.assertIn("te_pa_fm_clear = yes", block(EFFECTS, "te_pa_protect_teardown"))
 
+    def test_the_alert_says_the_move_is_over_once_its_mark_is_gone(self):
+        # The top bar can keep the alert after its `valid` turns false, and its text is read live: Byzantium's save of
+        # 5 March 1998 held no te_pa_fm_* while "A Move Abroad" showed blank names, NULL_STATE and 0 months
+        # (2026-12-01). So the text's first line is for a mark that is gone, and reads none of it.
+        custom = parse("common/customizable_localization/te_pa_custom_loc.txt")
+        texts = [dict(items(v)) for k, v in items(custom["te_pa_fm_kind_now"][1]) if k == "text"]
+        first = texts[0]
+        self.assertEqual(dict(items(dict(items(first["trigger"]))["NOT"])), {"has_variable": "te_pa_fm_months"})
+        key = first["localization_key"]
+        misc = text("localization/english/te_miscellaneous_l_english.yml")
+        line = re.search(rf"^ {key}:0 \"(.*)\"$", misc, re.M)
+        self.assertIsNotNone(line, key)
+        self.assertNotIn("te_pa_fm_", line.group(1))
+        # the alert and the feed notice both read it
+        notes = text("localization/english/te_notifications_l_english.yml")
+        for desc in ("alert_te_pa_move_abroad_desc", "notification_te_pa_foreign_move_desc"):
+            self.assertRegex(notes, rf"(?m)^ {desc}:0 \"\[GetPlayer\.GetCustom\('te_pa_fm_kind_now'\)\]\"$")
+
     def test_a_play_an_incident_and_an_expulsion_say_who_pressed(self):
         self.assertIn("post_notification = te_pa_play_pressed", block(EFFECTS, "te_pa_rd_note"))
         # once the play is seen (te_pa_rd_acted, then te_pa_rd_kept): a press that opened none says nothing

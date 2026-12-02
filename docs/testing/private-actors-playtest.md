@@ -2573,3 +2573,16 @@ are fine; the scripted-effect count does not change):
     hovers and arrow read as item 440's; its arrow opens the movement's page (item 441's), with its figures after 64
     years: Funds held to its cap, Connections, Standing and Favor where they stood, its tallies, and Recent. The
     owner looks at both pictures. `stop`.
+
+### A Move Abroad's alert once its mark is gone (2026-12-01, item 454)
+
+The owner saw "A Move Abroad" on Byzantium with blank names, NULL_STATE and "answers in 0 months"; the save made then
+(5 March 1998) held none of the `te_pa_fm_*` the alert's `valid` requires, since the month's countdown had cleared
+them. So the top bar can keep an alert after `valid` turns false, and reads its text live. The text's first line is
+now for a mark that is gone (`te_pa_fm_kind_now`, `te_pa_fm_text_over`).
+
+454. **The alert past its mark.** As a country with a move abroad on the top bar, play to the month its countdown
+    ends (`te_pa_fm_months` 1 in the console's variable view) and pause the day it goes: if the alert is still there,
+    its hover reads "This move abroad is over." with no blank name, and the alert is gone a day later. Note how long
+    it stayed (the rest of the paused day, or longer): that is the engine's refresh, which no one has measured. An
+    alert that stays past the next day means something else keeps it, and goes to the owner.

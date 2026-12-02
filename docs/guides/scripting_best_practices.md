@@ -6399,6 +6399,12 @@ module-queue alerts leave out `sr_launch_site_lost` for its walk of every buildi
 The engine reads a mod file in the folder beside vanilla's: the owner saw Private Actors' Move Abroad alert on the top
 bar (2026-11-30, `te_pa_alerts.txt`).
 
+**An alert can outlive its `valid`, and its tooltip is read live meanwhile.** On 2026-12-01 Move Abroad showed on
+Byzantium with blank names, NULL_STATE and "answers in 0 months", and the save made then (5 March 1998) held none of the
+`te_pa_fm_*` its `valid` requires: the month's countdown had cleared them. How long an alert stays (the rest of a paused
+day, or longer) is unmeasured (`private-actors-playtest.md` item 454). So a `_desc` that reads what `valid` tests goes
+through a custom loc whose first text is for that state gone (`te_pa_fm_kind_now`'s `te_pa_fm_text_over`).
+
 A condition that needs a walk is cached by the pulse that already walks, and the alert reads the variable: the Space
 Race's rivals loop keeps the highest top of their bands (`sr_rival_hi_<m>`), and the worlds' month projects each
 colony's autonomy and keeps the first that crosses (`sr_aut_alert_refresh`), refreshed again where the player's

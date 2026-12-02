@@ -752,7 +752,9 @@ class HostToldTest(unittest.TestCase):
             if k == "text":
                 body = {kk: vv for kk, _oo, vv in items(v)}
                 keys.append((body.get("trigger"), body["localization_key"]))
-        named = [key for trig, key in keys if trig and get(trig, "var:te_pa_fm_kind") == "8"]
+        # (the first text, for a mark that is gone, reads no kind)
+        named = [key for trig, key in keys
+                 if trig and any(k == "var:te_pa_fm_kind" and v == "8" for k, _o, v in items(trig))]
         # the third pass (R2): the grantor told as the one asked (the mark's te_pa_fm_prot), then the host and the
         # others where an overlord grants, then the two before it
         self.assertEqual(named, ["te_pa_fm_text_8_grantor", "te_pa_fm_text_8_host_via", "te_pa_fm_text_8_via",
