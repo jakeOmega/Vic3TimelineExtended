@@ -1,0 +1,119 @@
+﻿# Static fittings for the modern submarine (GitHub issue #2228). Built by
+# scripts/ship_models/build_ship_model.py submarine_fittings. Each mesh rests on a locator of
+# te_submarine_modern_base and attaches with disabled = yes, so its entity has no states and
+# its "gun" locator is unused. All share one atlas.
+
+# A faceted low-observable sail fairing (stealth attack submarine, on fit_sail).
+pdxmesh = {
+	name = "te_submarine_lo_sail_mesh"
+	file = "te_submarine_lo_sail.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_submarine_lo_sail_0"
+		index = 0
+		texture_diffuse = "te_submarine_fittings_diffuse.dds"
+		texture_normal = "te_submarine_fittings_normal.dds"
+		texture_specular = "te_submarine_fittings_properties.dds"
+		texture = { file = "te_submarine_fittings_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_submarine_lo_sail_entity"
+	pdxmesh = "te_submarine_lo_sail_mesh"
+}
+
+# A dry-deck shelter (stealth attack submarine, on fit_deck_aft).
+pdxmesh = {
+	name = "te_submarine_dry_deck_mesh"
+	file = "te_submarine_dry_deck.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_submarine_dry_deck_0"
+		index = 0
+		texture_diffuse = "te_submarine_fittings_diffuse.dds"
+		texture_normal = "te_submarine_fittings_normal.dds"
+		texture_specular = "te_submarine_fittings_properties.dds"
+		texture = { file = "te_submarine_fittings_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_submarine_dry_deck_entity"
+	pdxmesh = "te_submarine_dry_deck_mesh"
+}
+
+# A drone hangar module with launch hatches and UUVs (autonomous swarm submarine, on fit_deck_aft).
+pdxmesh = {
+	name = "te_submarine_drone_hangar_mesh"
+	file = "te_submarine_drone_hangar.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_submarine_drone_hangar_0"
+		index = 0
+		texture_diffuse = "te_submarine_fittings_diffuse.dds"
+		texture_normal = "te_submarine_fittings_normal.dds"
+		texture_specular = "te_submarine_fittings_properties.dds"
+		texture = { file = "te_submarine_fittings_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_submarine_drone_hangar_entity"
+	pdxmesh = "te_submarine_drone_hangar_mesh"
+}
+
+# Two UUV pods on the casing (autonomous swarm submarine, on fit_deck_fore).
+pdxmesh = {
+	name = "te_submarine_uuv_pods_mesh"
+	file = "te_submarine_uuv_pods.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_submarine_uuv_pods_0"
+		index = 0
+		texture_diffuse = "te_submarine_fittings_diffuse.dds"
+		texture_normal = "te_submarine_fittings_normal.dds"
+		texture_specular = "te_submarine_fittings_properties.dds"
+		texture = { file = "te_submarine_fittings_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_submarine_uuv_pods_entity"
+	pdxmesh = "te_submarine_uuv_pods_mesh"
+}
+
+# A datalink mast with a radome (autonomous swarm submarine, on fit_sail).
+pdxmesh = {
+	name = "te_submarine_datalink_mast_mesh"
+	file = "te_submarine_datalink_mast.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_submarine_datalink_mast_0"
+		index = 0
+		texture_diffuse = "te_submarine_fittings_diffuse.dds"
+		texture_normal = "te_submarine_fittings_normal.dds"
+		texture_specular = "te_submarine_fittings_properties.dds"
+		texture = { file = "te_submarine_fittings_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_submarine_datalink_mast_entity"
+	pdxmesh = "te_submarine_datalink_mast_mesh"
+}

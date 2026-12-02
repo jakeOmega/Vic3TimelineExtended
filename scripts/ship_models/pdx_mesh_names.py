@@ -3,6 +3,7 @@
 
     python3 scripts/ship_models/pdx_mesh_names.py <file.mesh> ...
     python3 scripts/ship_models/pdx_mesh_names.py --damage-uv <hull.mesh>
+    python3 scripts/ship_models/pdx_mesh_names.py --tops <file.mesh> ... -- <x,y> ...
 
 Stdlib only, so it reads vanilla's meshes too: measure a vanilla template's length and
 triangle budget per LOD before modelling its replacement (docs/guides/ship_models.md).
@@ -29,13 +30,21 @@ z up; v as the game reads it): on the sides (both mirror each other) u against y
 against z; on the deck u against y and v against x and |x|. Run it on the vanilla hull a
 model replaces. A fit with rms near 0 is a straight projection to copy into build_hull
 (vertices offset by whole units sit on another UV tile of the same projection; the light
-cruiser's sides have one such island); a large rms means vanilla's layout isn't a straight
-projection there, so the model's mapping is a guess to check in a battle.
+cruiser's sides have one such island). Where that leaves a large rms, a robust refit looks
+for a line through at least three quarters of the vertices and reports how many it left out
+(islands on another mapping: the dreadnought's bow, a fifth of the super-dreadnought's sides);
+a large rms after that means vanilla's layout isn't a straight projection there, so the
+model's mapping is a guess to check in a battle.
+
+``--tops`` casts a vertical ray at each ``x,y`` (Blender terms) through LOD 0 of the meshes
+given (a model's base and hull) and prints every height it crosses: the roofs and decks to
+put a model's damage fires on (gen_fleet_entities.DAMAGE).
 """
 
 from __future__ import annotations
 
 import math
+import re
 import struct
 import sys
 from pathlib import Path
@@ -128,16 +137,11 @@ def mesh_names(path) -> dict:
     return out
 
 
-def _floats(data: bytes, pos: int, count: int) -> tuple:
-    return struct.unpack_from(f"<{count}f", data, pos)
-
-
-def damage_uv_fit(path) -> dict:
-    """Linear fits of the second UV set: {"side u ~ y": (a, b, rms, n, wrapped), ...}, each
-    value ~ a + b * coordinate (+ a whole number for the `wrapped` vertices), over the
-    side-facing and the up-facing vertices."""
+def _mesh_arrays(path, props) -> list:
+    """Each ``mesh`` record's arrays named in props (``p``, ``n``, ``u1``, ``tri``, ...), with
+    its sub-mesh's name under "shape"."""
     data = Path(path).read_bytes()
-    pos, depth, node, arrays = 4, 0, None, []
+    pos, depth, node, section, shape, arrays = 4, 0, None, None, None, []
     while pos < len(data):
         tag = data[pos:pos + 1]
         if tag == b"[":
@@ -148,8 +152,12 @@ def damage_uv_fit(path) -> dict:
             end = data.index(b"\0", pos)
             node = data[pos:end].decode("latin-1")
             pos = end + 1
+            if depth == 1:
+                section = node
+            elif depth == 2 and section == "object":
+                shape = node
             if node == "mesh":
-                arrays.append({})
+                arrays.append({"shape": shape})
         else:
             name_len = data[pos + 1]
             prop = data[pos + 2:pos + 2 + name_len].decode("latin-1")
@@ -158,13 +166,52 @@ def damage_uv_fit(path) -> dict:
             (count,) = struct.unpack_from("<i", data, pos + 1)
             pos += 5
             if kind in (b"i", b"f"):
-                if node == "mesh" and kind == b"f" and prop in ("p", "n", "u1"):
-                    arrays[-1][prop] = _floats(data, pos, count)
+                if node == "mesh" and prop in props:
+                    arrays[-1][prop] = struct.unpack_from(f"<{count}{'f' if kind == b'f' else 'i'}", data, pos)
                 pos += 4 * count
             else:
                 for _ in range(count):
                     (length,) = struct.unpack_from("<i", data, pos)
                     pos += 4 + length
+    return arrays
+
+
+def surfaces_at(paths, points) -> dict:
+    """{(x, y): [z, ...]}: the heights where a vertical ray at each (x, y) crosses the LOD 0
+    sub-meshes of the meshes (the ensign left out), in the model scripts' terms (x port, y aft
+    with the bow at -y, z up). For putting a model's damage fires on a roof or a deck
+    (gen_fleet_entities.DAMAGE): the top value can be a mast or a funnel, so sample round a
+    point and take a height several samples share."""
+    tris = []
+    for path in paths:
+        for a in _mesh_arrays(path, ("p", "tri")):
+            shape = a["shape"] or ""
+            if "p" not in a or "tri" not in a or "flag" in shape or re.search(r"LOD_[1-9]", shape):
+                continue
+            p = a["p"]
+            v = [(p[i], p[i + 2], p[i + 1]) for i in range(0, len(p), 3)]  # game (x, y up, z) -> (x, y, z up)
+            tri = a["tri"]
+            tris.extend((v[tri[k]], v[tri[k + 1]], v[tri[k + 2]]) for k in range(0, len(tri), 3))
+    out = {}
+    for x, y in points:
+        zs = set()
+        for a, b, c in tris:
+            d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+            if abs(d) < 1e-12:
+                continue
+            l1 = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / d
+            l2 = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / d
+            if min(l1, l2, 1 - l1 - l2) >= -1e-9:
+                zs.add(round(l1 * a[2] + l2 * b[2] + (1 - l1 - l2) * c[2], 3))
+        out[(x, y)] = sorted(zs)
+    return out
+
+
+def damage_uv_fit(path) -> dict:
+    """Linear fits of the second UV set: {"side u ~ y": (a, b, rms, n, wrapped), ...}, each
+    value ~ a + b * coordinate (+ a whole number for the `wrapped` vertices), over the
+    side-facing and the up-facing vertices."""
+    arrays = _mesh_arrays(path, ("p", "n", "u1"))
     samples = {"side u ~ y": [], "side v ~ z": [], "deck u ~ y": [], "deck v ~ x": [], "deck v ~ |x|": []}
     for a in arrays:
         if not all(k in a for k in ("p", "n", "u1")):
@@ -189,19 +236,49 @@ def damage_uv_fit(path) -> dict:
         a = my - b * mx
         return a, b, math.sqrt(sum((p[1] - (a + b * p[0])) ** 2 for p in pts) / len(pts))
 
+    def robust(pts):
+        """A line through most of pts: the median slope of point pairs (on a subsample) and the
+        median intercept, so whole-tile islands and a few stray ones can't skew it; then whole
+        units off each point and a least-squares refit of the points within 0.02 of it."""
+        sub = pts[::max(1, len(pts) // 250)]
+        slopes = sorted((q[1] - p[1]) / (q[0] - p[0]) for i, p in enumerate(sub) for q in sub[i + 1:]
+                        if abs(q[0] - p[0]) > 1e-4)
+        if not slopes:
+            return None
+        b = slopes[len(slopes) // 2]
+        rests = sorted(p[1] - b * p[0] for p in pts)
+        a = rests[len(rests) // 2]
+        kept = pts
+        for _ in range(3):
+            shifted = [(p[0], p[1] - round(p[1] - (a + b * p[0]))) for p in pts]
+            kept = [p for p in shifted if abs(p[1] - (a + b * p[0])) < 0.02]
+            if len(kept) < 2:
+                return None
+            a, b, rms = line(kept)
+        wrapped = sum(1 for p in pts if round(p[1] - (a + b * p[0])))
+        return a, b, rms, wrapped, len(pts) - len(kept)
+
     fits = {}
     for key, pts in samples.items():
         if len(pts) < 2:
             continue
         a, b, rms = line(pts)
-        wrapped = 0
+        wrapped = dropped = 0
         if rms >= 0.01:
             # UVs past 1 tile: fit on the median vertex's tile, take whole units off the rest, refit
             for _ in range(3):
                 shifts = [round(p[1] - (a + b * p[0])) for p in pts]
                 wrapped = sum(1 for k in shifts if k)
                 a, b, rms = line([(p[0], p[1] - k) for p, k in zip(pts, shifts)])
-        fits[key] = (round(a, 4), round(b, 4), round(rms, 4), len(pts), wrapped)
+        if rms >= 0.01:
+            # still skewed: islands a tile over pulled the first fit off, or some islands follow
+            # another mapping (the dreadnought's bow, a fifth of the super-dreadnought's and the
+            # troop ship's sides). A line through three quarters of the vertices or more is the
+            # projection to copy; the rest are decals' business only where they land.
+            fit = robust(pts)
+            if fit and fit[2] < rms and fit[4] <= 0.25 * len(pts):
+                a, b, rms, wrapped, dropped = fit
+        fits[key] = (round(a, 4), round(b, 4), round(rms, 4), len(pts), wrapped, dropped)
     return fits
 
 
@@ -209,11 +286,18 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--damage-uv"]:
         for arg in sys.argv[2:]:
             print(arg)
-            for key, (a, b, rms, n, wrapped) in damage_uv_fit(arg).items():
+            for key, (a, b, rms, n, wrapped, dropped) in damage_uv_fit(arg).items():
                 coord = key.split("~ ")[1]
                 note = f", {wrapped} offset by whole units" if wrapped else ""
+                note += f", {dropped} on another mapping left out" if dropped else ""
                 flag = "" if rms < 0.01 else "   <- not a straight projection"
                 print(f"  {key:13s}: {a:+.4f} {b:+.4f} * {coord:3s} (rms {rms:.4f}, {n} vertices{note}){flag}")
+        sys.exit(0)
+    if sys.argv[1:2] == ["--tops"]:
+        cut = sys.argv.index("--", 2)
+        points = [tuple(float(c) for c in arg.split(",")) for arg in sys.argv[cut + 1:]]
+        for (x, y), zs in surfaces_at(sys.argv[2:cut], points).items():
+            print(f"  x {x:+.2f}, y {y:+.2f}: {', '.join(f'{z:.3f}' for z in zs) or 'nothing'}")
         sys.exit(0)
     for arg in sys.argv[1:]:
         names = mesh_names(arg)

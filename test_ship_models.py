@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent
 NAVY = ROOT / "gfx" / "models" / "military" / "navy_modular"
 GENERATOR = ROOT / "scripts" / "generators" / "gen_fleet_entities.py"
 GENERATED = ROOT / "gfx" / "map" / "fleet_entities" / "02_extra_fleet_entities.txt"
+GENERATED_VFX = NAVY / "te_ship_vfx" / "te_ship_vfx.asset"
 
 sys.path.insert(0, str(ROOT / "scripts" / "ship_models"))
 from pdx_mesh_names import mesh_names  # noqa: E402
@@ -84,6 +85,8 @@ def mod_ship_assets():
             entities[field(body, "name")] = dict(
                 asset=asset, pdxmesh=field(body, "pdxmesh"),
                 nodes=set(re.findall(r'\bnode\s*=\s*"([^"]+)"', body)),
+                # a VFX entity has no mesh: its events fire from locators it defines itself
+                locators=set(re.findall(r'\blocator\s*=\s*\{\s*name\s*=\s*"([^"]+)"', body)),
             )
     return pdxmeshes, entities
 
@@ -199,8 +202,57 @@ class ModelFilesTest(unittest.TestCase):
         for entity, e in ENTITIES.items():
             if not e["nodes"]:
                 continue
-            locators = set(mesh_names(PDXMESHES[e["pdxmesh"]]["file"])["locators"])
-            self.assertLessEqual(e["nodes"], locators, f"{entity}: an event names a node its mesh lacks")
+            if e["pdxmesh"] is None:
+                locators = e["locators"]
+            else:
+                locators = set(mesh_names(PDXMESHES[e["pdxmesh"]]["file"])["locators"])
+            self.assertLessEqual(e["nodes"], locators, f"{entity}: an event names a node it lacks")
+
+    def test_fleet_blocks_name_defined_vfx_entities(self):
+        """A damage VFX entity of the mod's own (a model's `damage` points) is defined in te_ship_vfx.asset."""
+        named = set(re.findall(r'\bentity\s*=\s*"(te_\w+_vfx_entity)"', GENERATED.read_text(encoding="utf-8-sig")))
+        for entity in named:
+            self.assertIn(entity, ENTITIES, f"the fleet file names {entity}, which no mod .asset defines")
+            self.assertTrue(ENTITIES[entity]["locators"], f"{entity} defines no locators")
+        expected = {name for model in GEN.MODELS.values() if model.damage for name in GEN.vfx_names(model).values()}
+        self.assertEqual(named, expected)
+
+    def test_every_model_places_its_damage_fires(self):
+        """The template's damage fires burn at 1900s deck heights, inside a modern superstructure
+        (the destroyer's bridge): every model sets its own points, the same for every ship type on
+        the model, since its VFX entities are shared by stem."""
+        by_stem = {}
+        for name, model in GEN.MODELS.items():
+            self.assertIsNotNone(model.damage, f"{name}: add the model's points to DAMAGE")
+            by_stem.setdefault(model.stem, set()).add(model.damage)
+        for stem, points in by_stem.items():
+            self.assertEqual(len(points), 1, f"the ship types on {stem} disagree on its damage points")
+
+    def test_every_preview_fit_is_one_the_game_draws(self):
+        """Each `VARIANTS` fit of a ship module, which `--preview` renders, is what some MODELS entry on that
+        model's base mounts at the high level, so the previews show what the game will."""
+        models_dir = ROOT / "scripts" / "ship_models" / "models"
+        sys.path.insert(0, str(models_dir))
+        try:
+            for path in sorted(models_dir.glob("*.py")):
+                module = importlib.import_module(path.stem)
+                if not hasattr(module, "VARIANTS"):
+                    continue
+                fits = []
+                for model in GEN.MODELS.values():
+                    if model.entity != f"{module.NAME}_base_entity":
+                        continue
+                    fits.append({a.locator: a.levels[2].entity.removesuffix("_entity")
+                                 for a in model.attach if a.locator != "root" and a.levels[2]})
+                for variant, fit in module.VARIANTS.items():
+                    self.assertIn(dict(fit), fits, f"{path.stem} VARIANTS[{variant!r}] matches no MODELS "
+                                  f"entry's high level on {module.NAME}")
+        finally:
+            sys.path.remove(str(models_dir))
+
+    def test_every_ship_type_has_a_model(self):
+        """Every ship type of the mod has a model of its own (#2228)."""
+        self.assertEqual([row[0] for row in GEN.SHIPS if len(row) < 3], [])
 
     def test_own_textures_exist_with_sides_a_multiple_of_four(self):
         for name, pm in PDXMESHES.items():
@@ -222,6 +274,14 @@ class GeneratedFileTest(unittest.TestCase):
             self.skipTest("no vanilla mirror (vanilla_source_repo_path)")
         expected = GEN.render(GEN.VANILLA.read_text(encoding="utf-8-sig"))
         self.assertEqual(GENERATED.read_text(encoding="utf-8-sig"), expected,
+                         "re-run scripts/generators/gen_fleet_entities.py")
+
+    def test_damage_vfx_file_is_current(self):
+        if not (GEN.VANILLA.is_file() and GEN.VANILLA_VFX.is_file()):
+            self.skipTest("no vanilla mirror (vanilla_source_repo_path)")
+        expected = GEN.render_vfx(GEN.VANILLA.read_text(encoding="utf-8-sig"),
+                                  GEN.VANILLA_VFX.read_text(encoding="utf-8-sig"))
+        self.assertEqual(GENERATED_VFX.read_text(encoding="utf-8-sig"), expected,
                          "re-run scripts/generators/gen_fleet_entities.py")
 
 
