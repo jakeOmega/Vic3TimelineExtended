@@ -346,6 +346,81 @@ class ConstPromoteAccessTest(unittest.TestCase):
         self.assertEqual(hits, [])
 
 
+class ConstMovementPromoteTest(unittest.TestCase):
+    """A movement read out of a variable is const: the engine refused
+    ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetCountry at load ("Invalid promote
+    'Var'(1) ... requires non const promote", then "failed reading property, at gui/te_pa_widgets.gui:7929";
+    2026-12-02) and dropped the property. Its functions are fine there (the S3 session drew them)."""
+
+    def test_a_variables_movement_chained_to_a_promote(self):
+        text = ("a = \"[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetCountry]\"\n"
+                "b = \"[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]\"\n"
+                "c = \"[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]\"\n"
+                "d = \"[PoliticalMovement.GetCountry]\"\n"
+                "e = \"[ScriptContainer.MakeScope.Var('x').GetCharacter.GetPoliticalMovement.GetCountry.GetName]\"\n"
+                "f = \"[GetGlobalVariable('x').GetPoliticalMovement.AccessSelf]\"\n"
+                "g = \"[ScriptContainer.MakeScope.Var('x').GetPoliticalMovement.MakeScope.Var('y').GetValue]\"\n"
+                "h = \"[ScriptContainer.MakeScope.Var('x').GetPoliticalMovement.GetTypeName]\"\n"
+                "i = \"[ScriptContainer.MakeScope.Var('x').GetPoliticalMovement.GetType.GetName]\"\n"
+                "j = \"[ScriptContainer.MakeScope.Var('x').GetPoliticalMovement.IsValid] [Country.GetAdjective]\"\n"
+                "k = \"[ScriptContainer.MakeScope.Var('x').GetCountry.GetAdjective]\"\n")
+        self.assertEqual(lint.const_movement_promote(text), [
+            (1, "Var('te_pa_r_firm').GetPoliticalMovement.GetCountry", "GetCountry"),
+            (5, "Var('x').GetCharacter.GetPoliticalMovement.GetCountry", "GetCountry"),
+            (6, "GetGlobalVariable('x').GetPoliticalMovement.AccessSelf", "AccessSelf"),
+            (9, "Var('x').GetPoliticalMovement.GetType", "GetType"),
+        ])
+
+    def test_the_linter_reports_it_in_a_gui_and_in_added_loc(self):
+        with tempfile.TemporaryDirectory() as repo:
+            files = {
+                "gui/base.gui": BASE_GUI,
+                "localization/english/x_l_english.yml": BOM + 'l_english:\n known_key: "Known"\n',
+            }
+            for rel, text in files.items():
+                os.makedirs(os.path.dirname(os.path.join(repo, rel)), exist_ok=True)
+                with open(os.path.join(repo, rel), "w", encoding="utf-8") as f:
+                    f.write(text)
+            _git(repo, "init", "-q")
+            _git(repo, "add", "-A")
+            _git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "base")
+            with open(os.path.join(repo, "gui", "m.gui"), "w", encoding="utf-8") as f:
+                f.write(BOM + "types m {\n\ttype m_row = proven_row {\n"
+                        "\t\tflowcontainer = { datacontext = \"[ScriptContainer.MakeScope.Var('te_pa_r_firm')"
+                        ".GetPoliticalMovement.GetCountry]\" }\n"
+                        "\t\ttextbox = { raw_text = \"[ScriptContainer.MakeScope.Var('te_pa_r_firm')"
+                        ".GetPoliticalMovement.GetNameNoFormatting]\" }\n"
+                        "\t}\n}\n")
+            with open(os.path.join(repo, "localization/english/x_l_english.yml"), "a", encoding="utf-8") as f:
+                f.write(' k_bad: "[ScriptContainer.MakeScope.Var(\'te_pa_r_firm\').GetPoliticalMovement.GetCountry'
+                        '.GetAdjectiveNoFormatting]"\n'
+                        ' k_ok: "[Country.GetAdjectiveNoFormatting] [ScriptContainer.MakeScope.Var(\'te_pa_r_firm\')'
+                        '.GetPoliticalMovement.GetNameNoFormatting]"\n')
+            linter = lint.Linter(repo, "HEAD")
+            for p in linter.changed_gui():
+                linter.lint_file(p)
+            linter.lint_added_loc()
+            errs = [(p, ln, m) for s, p, ln, m in linter.findings if s == "ERROR" and "requires non const" in m]
+            self.assertEqual([(p, ln) for p, ln, _m in errs], [("gui/m.gui", 3), ("loc", 0)])
+            self.assertTrue(errs[1][2].startswith("k_bad: Var('te_pa_r_firm').GetPoliticalMovement.GetCountry: "))
+
+    def test_none_in_the_repository(self):
+        # The engine drops the property at load (a .gui) or fails the text when drawn (loc); CI doesn't run the lint,
+        # so this is the gate over every .gui and every English loc value in the mod.
+        repo = os.path.dirname(os.path.abspath(__file__))
+        hits = []
+        for p in sorted(glob.glob(os.path.join(repo, "gui", "**", "*.gui"), recursive=True)):
+            hits += [f"{os.path.relpath(p, repo)}:{ln}: {chain}"
+                     for ln, chain, _step in lint.const_movement_promote(lint.strip_comments(lint._read(p)))]
+        for p in sorted(glob.glob(os.path.join(repo, "localization", "english", "**", "*.yml"), recursive=True)):
+            for line in lint._read(p).split("\n"):
+                m = lint.LOC_LINE.match(line)
+                if m:
+                    hits += [f"{os.path.relpath(p, repo)}: {m.group(1)}: {chain}"
+                             for _ln, chain, _step in lint.const_movement_promote(m.group(2))]
+        self.assertEqual(hits, [])
+
+
 class PromoteAsArgumentTest(unittest.TestCase):
     def test_bare_promote_arguments(self):
         text = ("a = \"[InformationPanelBar.OpenJournalEntryPanel(GetPlayerJournalEntry('je_x'))]\"\n"
