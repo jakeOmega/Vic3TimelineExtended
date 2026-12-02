@@ -909,8 +909,8 @@ Competition matters more here than in vanilla. There, a second company in a
 sector adds only its own bonuses. Here it also splits the sector: the levels it
 owns count in the sector's total but not in the first firm's, so each firm owns
 less of it and has less Market Power. Each may then fall short of the 50 a
-cartel needs, or below the 45 at which one ends, and a cartel either does form
-is weaker, cuts less and keeps less back from your investment pool. A competitor
+cartel needs, or below the 45 at which one ends, and a cartel that either does
+form is weaker, cuts less and keeps less back from your investment pool. A competitor
 seeking Dominance or A Protected Market also presses a rival's cartel (Undercut
 the Cartel, above).
 
