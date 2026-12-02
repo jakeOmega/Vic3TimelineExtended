@@ -86,6 +86,13 @@ un_force_war_goal_barred = {
 #                     a play missing from such a list would lose its own goal
 #   none              no play opens with them, so they are always struck
 #                     (un_force_goal_held)
+# liberate_subject and transfer_subject are read twice: against the target, and
+# against each of the target's direct subjects (un_force_goal_strikeable_on_subject).
+# Their goals target the subject, not its overlord (targets_enemy_subject: a
+# war's, measured in game 2026-11-18; a play's, TE_SELF_CHECK nd_play_subject_goal),
+# so the target read alone never found one held against the host's subject
+# (#2138, the UN mandate's #1899). The target read stays until that self-check
+# says how a play reads such a goal.
 # Keep it in step with un_force_strike_war_goals (un_force_effects.txt) and
 # with the play types, vanilla's after a patch included.
 # Scope: diplomatic play; expects scope:actor
@@ -121,6 +128,9 @@ un_force_has_strikeable_goal = {
 		un_force_goal_strikeable = { TYPE = demand_no_strait_closure PLAY = dp_demand_no_strait_closure }
 		un_force_goal_strikeable = { TYPE = te_colonial_reconquest PLAY = dp_te_colonial_war }
 		un_force_goal_strikeable = { TYPE = te_colonial_independence PLAY = dp_te_independence_war }
+		# A goal to free or take one of the target's subjects targets the subject (#2138).
+		un_force_goal_strikeable_on_subject = { TYPE = liberate_subject PLAY = dp_liberate_subject }
+		un_force_goal_strikeable_on_subject = { TYPE = transfer_subject PLAY = dp_transfer_subject }
 		# --- several opening plays (unification and unification_leadership: never) ---
 		AND = {
 			NOT = { un_force_play_opens_with_annexation = yes }
@@ -164,6 +174,46 @@ un_force_goal_held = {
 		scope:actor = {
 			play_participant_has_war_goal_of_type_against = { type = $TYPE$ target = prev }
 		}
+	}
+}
+
+# un_force_goal_strikeable for a goal type whose goal targets one of the play
+# target's subjects (targets_enemy_subject): the play is not of type $PLAY$,
+# and the actor holds a goal of $TYPE$ against one of the target's direct
+# subjects (#2138).
+# Parameters: $TYPE$ = war goal type; $PLAY$ = the diplomatic play type whose
+# opening goal it is
+# Scope: diplomatic play; expects scope:actor
+un_force_goal_strikeable_on_subject = {
+	NOT = { is_diplomatic_play_type = $PLAY$ }
+	un_force_goal_held_on_subject = { TYPE = $TYPE$ }
+}
+
+# un_force_goal_held, read against each of the play target's direct subjects:
+# this play has a goal of $TYPE$, and the actor holds one against one of them.
+# The shape of nd_side_holds_goal_on_subject_of.
+# Parameters: $TYPE$ = war goal type
+# Scope: diplomatic play; expects scope:actor
+un_force_goal_held_on_subject = {
+	has_play_goal = $TYPE$
+	target ?= {
+		any_direct_subject = {
+			scope:actor = {
+				play_participant_has_war_goal_of_type_against = { type = $TYPE$ target = prev }
+			}
+		}
+	}
+}
+
+# The strike loop's test (un_force_strike_goal): this play has a goal of
+# $TYPE$, and the actor holds one against $TARGET$, the host or, for the types
+# whose goal targets a subject, one of the host's direct subjects in turn.
+# Parameters: $TYPE$ = war goal type; $TARGET$ = the country the goal is against
+# Scope: diplomatic play; expects scope:actor
+un_force_goal_held_against = {
+	has_play_goal = $TYPE$
+	scope:actor = {
+		play_participant_has_war_goal_of_type_against = { type = $TYPE$ target = $TARGET$ }
 	}
 }
 

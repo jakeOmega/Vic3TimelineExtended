@@ -908,7 +908,11 @@ the classification and the loc.
    (`un_force_collateral_refund_value`, #1896); without that, an AI re-adding it paid each time. A
    play opens with its type's `war_goal`, so `is_diplomatic_play_type` tells which
    (`un_force_has_strikeable_goal`;
-   `test_un_force_play_types.py` pins the lists to vanilla's and the mod's plays). That goal, a
+   `test_un_force_play_types.py` pins the lists to vanilla's and the mod's plays). A
+   `liberate_subject` or `transfer_subject` goal targets one of the host's subjects, not the
+   host (`targets_enemy_subject`), so those two are also read and struck against each of the
+   host's direct subjects (`un_force_goal_strikeable_on_subject`,
+   `un_force_strike_subject_goal_type`, #2138, as the mandate's #1899). That goal, a
    later goal of the same type, and unification goals (never struck: every formable adds such a
    play) pay the surcharge, doubled, as before the Force; so does a suspended member. Subjects
    and holders of a bound mandate are exempt, as from the surcharge. Only the initiator is
