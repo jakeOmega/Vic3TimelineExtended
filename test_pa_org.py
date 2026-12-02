@@ -498,6 +498,28 @@ class HysteresisTest(unittest.TestCase):
             self.assertIn(f"VERB = {code}", body)
 
 
+class HoldingsTest(unittest.TestCase):
+    """§ 8.5's moves: at a fall to Underground the cells hold the most of their seed, their strength and half of org;
+    the inline moves take the larger of two (a script value's `min =` floors, `max =` caps)."""
+
+    def at_fall(self, org, cell):
+        ev = Eval(parse(ORG_VALUES), {"te_pa_v_org": org, "te_pa_v_cell": cell})
+        return ev.num("te_pa_org_cell_at_fall")
+
+    def test_the_cells_at_a_fall(self):
+        self.assertEqual(self.at_fall(0, 0), 5)
+        self.assertEqual(self.at_fall(40, 0), 20)
+        self.assertEqual(self.at_fall(40, 30), 30)
+        self.assertEqual(self.at_fall(4, 2), 5)
+
+    def test_the_inline_moves_floor(self):
+        body = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_holdings_move"))
+        for move in re.findall(r"value = \{ value = te_pa_v_\w+ ((?:(?:min|max) = \w+ ?)+)\}", body):
+            with self.subTest(move=move):
+                self.assertNotIn("max =", move)
+        self.assertIn("name = te_pa_org value = { value = te_pa_v_org min = te_pa_org_half_cell }", body)
+
+
 # ---------------------------------------------------------------------------
 # Names (§ 12)
 # ---------------------------------------------------------------------------

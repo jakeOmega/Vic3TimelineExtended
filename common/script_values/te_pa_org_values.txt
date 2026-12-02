@@ -482,10 +482,11 @@ te_pa_arm_unpaid_quarter = { value = te_pa_org_h_decay_year divide = te_pa_quart
 te_pa_org_half_org = { value = te_pa_v_org multiply = 0.5 }
 te_pa_org_half_cell = { value = te_pa_v_cell multiply = 0.5 }
 te_pa_org_half_arm = { value = te_pa_v_arm multiply = 0.5 }
+# The most of the three (a script value's `min =` is a floor)
 te_pa_org_cell_at_fall = {
 	value = te_pa_org_seed_cell
-	max = te_pa_v_cell
-	max = te_pa_org_half_org
+	min = te_pa_v_cell
+	min = te_pa_org_half_org
 }
 
 # ---------------------------------------------------------------------------
