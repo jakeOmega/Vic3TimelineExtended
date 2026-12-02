@@ -3,17 +3,23 @@
 The owner, 2026-12-01: "is this action targeting the organization or the kind of people? If the former, it is okay
 (even if tyrannical - it is good to have 'bad guys'), but let's avoid the latter except in mild or general forms."
 
-Pinned: the audit fails a fixture of each forbidden form (a named culture or religion, a culture or religion
+Pinned (#2262's review added the entities an action starts, laws' script, the snapshot's gaps, a named trait or
+country, what chooses a deed's people, and the organizations' own effects held to rule (c); and the next slices' forms
+that must pass: § 13.3's deed, § 13.4 (d)'s reads, the slot key, slice A2's verbs): the audit fails a fixture of each
+forbidden form (a named culture or religion, a culture or religion
 parameter, a stored identity; in a state action an identity argument, a move, kill or conversion of pops, a change of
 a citizenship law; in a verb an identity argument or a removal outside the acceptance lines, and lines past their
 bounds), reached through a helper or an event as well as at a root, and each evasion of the first version its review
 found (PR #2249); it passes a fixture of each allowed form (a read in a trigger, an identity from the iterated pop in
-the engine's own scopes, a verb's selection by acceptance, a state action's general form, the lines at their bounds);
-the repository passes; and its registry entry takes no comment and fails CI.
+the engine's own scopes, a verb's selection by acceptance, a state action's general form, the lines at their bounds)
+and of each form the over-firing battery of 2026-12-02 found it wrongly flagged; the reviewed list (OWNER_ALLOWED, the
+owner's word of 2026-12-02) lets only a whole, live entry through; the repository passes; and its registry entry takes
+no comment and fails CI.
 
 Run: .venv/bin/python -m pytest test_pa_identity_audit.py -q
 """
 
+import functools
 import tempfile
 import time
 import unittest
@@ -83,6 +89,12 @@ te_pa_org_fx_key = { owner = { any_scope_pop = { has_culture = british } } }
     "common/script_values/fx_values.txt": """
 te_pa_org_victim_line = 50
 te_pa_org_accepted_line = 70
+""",
+    # The modifiers the evasions above add: general, so that each fixture is flagged for its own form only (a name no
+    # static modifier has fails closed since #2258).
+    "common/static_modifiers/fx_modifiers.txt": """
+te_ev_curfew = { icon = gfx/x.dds state_construction_mult = -0.1 }
+te_ev_purge = { icon = gfx/x.dds state_construction_mult = -0.2 }
 """,
     "events/fx_events.txt": """
 namespace = te_pa_org
@@ -184,7 +196,7 @@ te_pa_orgv_ok_select = {
 		every_scope_pop = {
 			limit = {
 				AND = { pop_acceptance <= te_pa_org_victim_line }
-				culture = scope:te_pa_org_mv.culture
+				is_pop_type = laborers
 			}
 			if = {
 				limit = { is_employed = yes }
@@ -205,6 +217,443 @@ te_pa_org_victim_line = 40
 te_pa_org_accepted_line = 80
 """,
 }
+
+
+# #2258's two holes: a call into vanilla, and what a modifier does. Each case here passed the audit before #2258 (the
+# walk stopped at a vanilla name, and an added modifier was not read). The vanilla helpers are vanilla's own, from the
+# committed snapshot: add_large_indian_radicals and add_small_european_radicals radicalize every culture of a heritage
+# group (`every_scope_culture`, `has_discrimination_trait_group`, `culture = prev`); on_wargoal_enforced_ezo_republic_effect
+# calls country_ezo_set_up_as_colony, which starts a mass migration of `cu:japanese`; free_from_exile_effect calls
+# character_carlist_or_legitimist_switch_effect, which tests `country_has_primary_culture = cu:spanish`;
+# modifier_grunderkrach_blame_minorities raises radicalism by acceptance status.
+HOLES = {
+    "common/scripted_effects/vx_effects.txt": """
+te_pa_osa_vx_helper = { add_large_indian_radicals = yes }
+te_pa_orgv_vx_helper = { add_small_european_radicals = yes }
+te_pa_osa_vx_deep = { te_pa_vx_mid = yes }
+te_pa_vx_mid = { on_wargoal_enforced_ezo_republic_effect = yes }
+te_pa_org_vx_named = { free_from_exile_effect = yes }
+te_pa_osa_vx_event = { trigger_event = { id = acceptance_events.1 days = 30 } }
+te_pa_orgv_vx_dispatch = { te_pa_vx_do = { DO = te_pa_vx_nowhere } }
+te_pa_vx_do = { $DO$ = yes }
+te_pa_osa_mx_accept = { add_modifier = { name = te_pa_mx_accept months = 12 } }
+te_pa_orgv_mx_blame = { owner = { every_scope_state = { add_modifier = { name = modifier_grunderkrach_blame_minorities years = 2 } } } }
+te_pa_osa_mx_deep = { te_pa_mx_step = yes }
+te_pa_mx_step = { te_pa_mx_add = { WHICH = te_pa_mx_assimilate } }
+te_pa_mx_add = { add_modifier = { name = $WHICH$ } }
+te_pa_osa_mx_pattern = { add_modifier = { name = te_pa_mx_$LEVEL$_mood } }
+te_pa_osa_mx_outside = { add_modifier = { name = $MOD$ months = 6 } }
+te_pa_orgv_mx_effect = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } owner = { add_culture_acceptance_modifier = { culture = prev.culture name = te_pa_mx_general } } } } }
+te_pa_osa_mx_enact = { add_enactment_modifier = { name = te_pa_mx_enact } }
+te_pa_osa_mx_missing = { add_modifier = { name = te_pa_mx_nowhere } }
+te_pa_osa_lx_caste = { activate_law = law_type:law_hindu_caste_enforced }
+te_pa_osa_lx_slavery = { start_enactment = law_type:law_slave_trade }
+te_pa_osa_lx_scope = { activate_law = scope:te_pa_lx_law }
+te_pa_osa_lx_copy = { copy_laws = scope:te_pa_lx_country }
+""",
+    "common/static_modifiers/mx_modifiers.txt": """
+te_pa_mx_accept = { icon = gfx/x.dds country_acceptance_shared_heritage_trait_add = -10 }
+te_pa_mx_assimilate = { icon = gfx/x.dds state_assimilation_mult = 0.5 }
+te_pa_mx_calm_mood = { icon = gfx/x.dds state_construction_mult = 0.1 }
+te_pa_mx_angry_mood = { icon = gfx/x.dds state_radicalism_increases_open_prejudice_mult = 0.2 }
+te_pa_mx_general = { icon = gfx/x.dds country_legitimacy_base_add = -1 }
+te_pa_mx_enact = { icon = gfx/x.dds country_enactment_success_chance_law_multicultural_add = 0.1 }
+te_pa_mx_handed = { icon = gfx/x.dds country_primary_culture_fervor_from_laws_add = 1 }
+""",
+    # a modifier's name handed to a state action from outside the organizations' script
+    "common/on_actions/mx_on_actions.txt": """
+on_monthly_pulse_country = { effect = { te_pa_osa_mx_outside = { MOD = te_pa_mx_handed } } }
+""",
+}
+
+EXPECTED_HOLES = {
+    # 1. vanilla helpers: each flag at the mod's call site
+    ("te_pa_osa_vx_helper", "b_arg"),         # a state action calls a vanilla helper that selects by heritage
+    ("te_pa_osa_vx_helper", "a_key"),         # ... a heritage group named (`heritage_group_south_asian`, #2262)
+    ("te_pa_orgv_vx_helper", "c_arg"),        # a verb calls one: `culture = prev`, not the iterated pop's
+    ("te_pa_orgv_vx_helper", "a_key"),
+    ("te_pa_orgv_vx_helper", "c_select"),     # ... its radicals chosen by the heritage group
+    ("te_pa_vx_mid", "a_literal"),            # vanilla two calls deep: a mass migration of cu:japanese ...
+    ("te_pa_vx_mid", "b_arg"),
+    ("te_pa_vx_mid", "b_effect"),             # ... and `create_mass_migration` itself
+    ("te_pa_org_vx_named", "a_literal"),      # a general effect reaching vanilla's `cu:spanish`, two calls deep
+    ("te_pa_osa_vx_event", "v_unresolved"),   # a vanilla event: the snapshot holds none, so it fails closed
+    ("te_pa_vx_do", "v_unresolved"),          # a dispatch to a name nothing defines
+    # 2. modifiers
+    ("te_pa_osa_mx_accept", "b_modifier"),    # acceptance by heritage
+    ("te_pa_orgv_mx_blame", "c_modifier"),    # vanilla's modifier: radicalism by acceptance status, from a verb
+    ("te_pa_mx_add", "b_modifier"),           # a helper two calls deep, the name its caller's argument
+    ("te_pa_osa_mx_pattern", "b_modifier"),   # a name built from a parameter: one of the names it can be acts by kind
+    ("te_pa_osa_mx_outside", "b_modifier"),   # the name handed in by an on-action
+    ("te_pa_orgv_mx_effect", "c_modifier"),   # a culture's acceptance modifier, even for the iterated pop's own
+    ("te_pa_osa_mx_enact", "b_modifier"),     # an enactment modifier for a citizenship law
+    ("te_pa_osa_mx_missing", "m_unresolved"),  # a name no static modifier has
+    # the law groups beyond citizenship and church and state
+    ("te_pa_osa_lx_caste", "b_law"),          # caste hegemony, from its laws' modifiers
+    ("te_pa_osa_lx_slavery", "b_law"),        # slavery, by hand
+    ("te_pa_osa_lx_scope", "b_law"),          # a law the audit cannot read
+    ("te_pa_osa_lx_copy", "b_law"),           # copy_laws
+}
+
+HOLES_ALLOWED = {
+    "common/scripted_effects/vok_effects.txt": """
+te_pa_osa_vok_general = { owner = { every_scope_state = { add_modifier = { name = te_pa_vok_curfew months = normal_modifier_time } } } }
+te_pa_osa_vok_vanilla_mod = { random_scope_state = { add_modifier = { name = modifier_call_of_the_frontier years = 1 } } }
+te_pa_osa_vok_helper = { je_strike_cleanup = yes }
+te_pa_osa_vok_trigger = { if = { limit = { ai_state_ambition_claim = yes } add_modifier = { name = te_pa_vok_curfew } } }
+te_pa_orgv_vok_movement = { add_modifier = { name = te_pa_vok_rally } }
+te_pa_osa_vok_param = { te_pa_vok_add = { WHICH = te_pa_vok_curfew } }
+te_pa_vok_add = { add_modifier = { name = $WHICH$ days = 30 } }
+te_pa_osa_vok_pattern = { add_modifier = { name = te_pa_vok_$LEVEL$_ig } }
+te_pa_osa_vok_dispatch = { te_pa_vok_do = { DO = je_strike_cleanup } te_pa_vok_do = { DO = abandon_revolution } }
+te_pa_vok_do = { $DO$ = yes }
+te_pa_osa_vok_law = { activate_law = law_type:law_censorship }
+te_pa_osa_vok_farm = { if = { limit = { var:te_pa_vok_agriculture > 0 } add_modifier = { name = te_pa_vok_curfew } } }
+""",
+    "common/scripted_triggers/vok_triggers.txt": """
+te_pa_org_vok_read = { ai_state_ambition_homeland = yes }
+""",
+    "common/static_modifiers/vok_modifiers.txt": """
+te_pa_vok_curfew = { icon = gfx/x.dds state_construction_mult = -0.1 state_migration_pull_mult = -0.2 }
+te_pa_vok_rally = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.1 political_movement_radicalism_add = 0.05 }
+te_pa_vok_low_ig = { icon = gfx/x.dds interest_group_approval_add = -1 }
+te_pa_vok_high_ig = { icon = gfx/x.dds interest_group_approval_add = -2 }
+""",
+}
+
+# #2262's break-it review: what still passed the audit at the PR's head (each checked by running that version on the
+# tree; only the two slot-key fixtures were flagged there, for any store at all, and the `switch`, for its case read
+# as a change of scope). An act inside an entity the action starts (a journal entry's `immediate` and
+# `modifiers_while_active`, a decree, a trait, an amendment, an interest group's trait, a building's methods); a law
+# whose `on_activate` acts by kind in a group no hand list names; a vanilla helper the snapshot lacks; a state action
+# as a button or decision; a heritage group or a country naming a people; a deed's victims narrowed by a people (the
+# movement's own, a religion, through an `else`, a `random_list` branch, a `switch`, a scripted trigger, the state's
+# homeland); enslaving, re-ranking acceptance and a mass migration from a verb; an assassination by
+# culture; a people held in a variable; and the organizations' own effects that are not verbs (a stage's change, a
+# journal entry, taking power) held to rule (c).
+REVIEW = {
+    "common/scripted_effects/rv_effects.txt": """
+te_pa_osa_rv_je = { add_journal_entry = { type = je_te_rv_crackdown } }
+te_pa_osa_rv_je_mods = { add_journal_entry = { type = je_te_rv_quiet } }
+te_pa_osa_rv_je_scope = { add_journal_entry = { type = scope:te_rv_je } }
+te_pa_osa_rv_decree = { random_scope_state = { add_decree = decree_promote_national_values } }
+te_pa_osa_rv_trait = { scope:te_pa_org_leader = { add_trait = bigoted } }
+te_pa_osa_rv_amendment = { add_amendment = { type = amendment_nativist_labour_market } }
+te_pa_osa_rv_ig_trait = { ig:ig_devout = { set_ig_trait = ig_trait:ig_trait_xenophobia } }
+te_pa_osa_rv_building = { random_scope_state = { create_building = { building = building_cossack_host level = 1 } } }
+te_pa_osa_rv_decree_missing = { random_scope_state = { add_decree = decree_te_rv_nowhere } }
+te_pa_osa_rv_law_script = { activate_law = law_type:law_te_rv_order }
+te_pa_osa_rv_unknown = { some_vanilla_helper_the_snapshot_lacks = yes }
+te_pa_orgv_rv_trait = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line culture = { has_discrimination_trait_group = heritage_group_east_asian } } state = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture } } } } }
+te_pa_orgv_rv_country = { owner = { every_scope_pop = { limit = { is_primary_culture_of = c:JAP } add_radicals = { value = 0.2 } } } }
+te_pa_orgv_rv_own_movement = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line culture = scope:te_pa_org_mv.culture } state = { kill_population_in_state = { value = 10 culture = prev.culture } } } } }
+te_pa_orgv_rv_not_state_religion = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } if = { limit = { religion = owner.religion } } else = { state = { kill_population_percent_in_state = { percent = 0.01 culture = prev.culture } } } } } }
+te_pa_orgv_rv_hidden_trigger = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line te_pa_rv_outsider = yes } move_partial_pop = { state = scope:te_rv_s value = 0.03 } } } }
+te_pa_orgv_rv_state_by_homeland = { owner = { every_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } state = { kill_population_percent_in_state = { percent = 0.01 culture = prev.culture } } } } } }
+te_pa_orgv_rv_enslave = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } change_poptype = pop_type:slaves } } }
+te_pa_orgv_rv_acceptance = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } state = { add_acceptance = { target = prev.culture value = -10 } } } } }
+te_pa_orgv_rv_migration = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } state = { create_mass_migration = { origin = root.owner culture = prev.culture } } } } }
+te_pa_orgv_rv_assassin = { owner = { random_scope_character = { limit = { NOT = { culture = scope:te_pa_org_mv.culture } } kill_character = yes } } }
+te_pa_orgv_rv_var_people = { owner = { random_scope_state = { limit = { is_homeland = owner.var:te_rv_people } add_modifier = { name = te_rv_general } } } }
+te_pa_org_rv_stage_kill = { owner = { random_scope_state = { kill_population_percent_in_state = { percent = 0.01 } } } }
+te_pa_org_rv_stage_convert = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } change_pop_culture = { target = owner.primary_culture value = 0.2 } } } }
+te_pa_org_rv_stage_modifier = { owner = { add_modifier = { name = te_rv_accept } } }
+te_pa_org_rv_take_power = { owner = { activate_law = law_type:law_ethnostate } }
+te_pa_org_rv_slot_wrong = { owner = { set_variable = { name = te_rv_target_who value = scope:te_pa_org_mv.culture } } }
+te_pa_org_rv_slot_from_pop = { owner = { random_scope_pop = { limit = { pop_acceptance < 20 } save_scope_as = te_rv_p } set_variable = { name = te_pa_mai1_who value = scope:te_rv_p.culture } } }
+te_pa_orgv_rv_branch = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } random_list = { 100 = { trigger = { NOT = { religion = scope:te_pa_org_mv.religion } } state = { kill_population_percent_in_state = { percent = 0.01 culture = prev.culture } } } 1 = { } } } } }
+te_pa_orgv_rv_switch = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } switch = { trigger = has_pop_religion scope:te_rv_faith = { state = { kill_population_percent_in_state = { percent = 0.01 culture = prev.culture } } } } } } }
+""",
+    "common/scripted_triggers/rv_triggers.txt": "te_pa_rv_outsider = { NOT = { religion = scope:te_pa_org_mv.religion } }\n",
+    "common/journal_entries/rv_journal.txt": """
+je_te_rv_crackdown = { immediate = { owner = { every_scope_state = { limit = { culture_percent_state = { target = scope:te_pa_org_mv.culture value > 0.2 } } add_modifier = { name = te_rv_general } } } } }
+je_te_rv_quiet = { modifiers_while_active = { te_rv_accept } on_monthly_pulse = { random_events = { 10 = acceptance_events.1 } } }
+te_pa_org_rv_campaign_je = { immediate = { random_scope_state = { kill_population_percent_in_state = { percent = 0.01 } } } }
+""",
+    "common/laws/rv_laws.txt": "law_te_rv_order = { group = lawgroup_te_rv_order on_activate = { every_scope_pop = { limit = { pop_acceptance < 20 } change_poptype = pop_type:slaves } } }\n",
+    "common/scripted_buttons/rv_buttons.txt": "te_pa_osa_rv_button = { effect = { every_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_modifier = { name = te_rv_general } } } }\n",
+    "common/decisions/rv_decisions.txt": "te_pa_osa_rv_decision = { effect = { every_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_modifier = { name = te_rv_general } } } }\n",
+    "common/static_modifiers/rv_modifiers.txt": "te_rv_general = { icon = gfx/x.dds state_construction_mult = -0.1 }\nte_rv_accept = { icon = gfx/x.dds country_acceptance_shared_heritage_trait_add = -10 }\n",
+    "common/script_values/rv_values.txt": "te_pa_org_victim_line = 40\nte_pa_org_accepted_line = 80\n",
+}
+
+EXPECTED_REVIEW = {
+    ("journal_entries:je_te_rv_crackdown", "b_arg"),      # a journal entry's `immediate`, started by a state action
+    ("journal_entries:je_te_rv_quiet", "b_modifier"),     # ... its `modifiers_while_active`
+    ("journal_entries:je_te_rv_quiet", "v_unresolved"),   # ... its pulse's vanilla event
+    ("te_pa_osa_rv_je_scope", "v_unresolved"),            # a journal entry named through a scope
+    ("te_pa_osa_rv_decree", "b_modifier"),                # vanilla's Promote National Values: assimilation
+    ("te_pa_osa_rv_trait", "b_modifier"),                 # `bigoted`: radicalism by acceptance status
+    ("te_pa_osa_rv_amendment", "b_modifier"),             # wages by acceptance status
+    ("te_pa_osa_rv_ig_trait", "b_modifier"),              # xenophobia
+    ("te_pa_osa_rv_building", "b_modifier"),              # a building whose methods act by status
+    ("te_pa_osa_rv_decree_missing", "v_unresolved"),      # a decree nothing defines
+    ("te_pa_osa_rv_law_script", "b_law"),                 # a law whose `on_activate` enslaves by acceptance
+    ("te_pa_osa_rv_unknown", "v_unresolved"),             # a call the snapshot and the engine lack
+    ("te_pa_osa_rv_button", "b_arg"),                     # a scripted button under the prefix
+    ("te_pa_osa_rv_decision", "b_arg"),                   # a decision under the prefix
+    ("te_pa_orgv_rv_trait", "a_key"),                     # a heritage group named
+    ("te_pa_orgv_rv_trait", "c_select"),                  # ... narrowing the victims
+    ("te_pa_orgv_rv_country", "a_country"),               # a people named through a country
+    ("te_pa_orgv_rv_own_movement", "c_select"),           # victims narrowed to the movement's own people
+    ("te_pa_orgv_rv_not_state_religion", "c_select"),     # ... to all but the state religion, through an `else`
+    ("te_pa_orgv_rv_hidden_trigger", "c_select"),         # ... through a scripted trigger
+    ("te_pa_orgv_rv_state_by_homeland", "c_select"),      # the deed's state chosen by a people's homeland
+    ("te_pa_orgv_rv_enslave", "c_change"),                # enslaving the victims
+    ("te_pa_orgv_rv_acceptance", "c_change"),             # one culture's acceptance moved
+    ("te_pa_orgv_rv_migration", "c_removal"),             # a mass migration moves a culture whatever its standing
+    ("te_pa_orgv_rv_assassin", "c_select"),               # a character killed by culture
+    ("te_pa_orgv_rv_var_people", "c_select"),             # a people held in a variable on the country
+    ("te_pa_org_rv_campaign_je", "c_removal"),            # a journal entry under the prefix, held to (c)
+    ("te_pa_org_rv_stage_kill", "c_removal"),             # the organizations' other effects held to (c)
+    ("te_pa_org_rv_stage_convert", "c_change"),
+    ("te_pa_org_rv_stage_modifier", "c_modifier"),
+    ("te_pa_org_rv_take_power", "c_law"),
+    ("te_pa_org_rv_slot_wrong", "a_stored"),              # the movement's culture stored under another name
+    ("te_pa_org_rv_slot_from_pop", "a_stored"),           # the slot key stored from a pop's culture
+    ("te_pa_orgv_rv_branch", "c_select"),                 # a `random_list` branch's `trigger` narrowing the victims
+    ("te_pa_orgv_rv_switch", "c_select"),                 # a `switch` on the pop's religion
+}
+
+REVIEW_ALLOWED = {
+    # The design's § 13.3 deed as it describes it: the state and the victims by standing, each pop's own culture and
+    # religion, a pair handled once, flight to the largest country whose primary cultures include the pop's culture,
+    # kin countries stored as countries; D3 and D4 by standing; the verdict's remainder (§ 21.19) from a general effect
+    "common/scripted_effects/rok_effects.txt": """
+te_pa_orgv_rok_deed = {
+	owner = {
+		ordered_scope_state = {
+			limit = { is_incorporated = yes NOT = { has_variable = te_pa_s_protect } }
+			order_by = te_pa_org_rok_victims_in_state
+			save_scope_as = te_pa_deed_state
+		}
+	}
+	scope:te_pa_deed_state = {
+		every_scope_pop = {
+			limit = { pop_acceptance < te_pa_org_victim_line }
+			save_scope_as = te_pa_v
+			if = {
+				limit = { NOT = { te_pa_org_rok_pair_seen = yes } }
+				state = {
+					kill_population_percent_in_state = { percent = 0.005 culture = scope:te_pa_v.culture religion = scope:te_pa_v.religion }
+					add_radicals_in_state = { value = 0.2 culture = scope:te_pa_v.culture religion = scope:te_pa_v.religion }
+				}
+				add_to_temporary_list = te_pa_pairs
+			}
+			ordered_country = {
+				limit = { country_has_primary_culture = prev.culture }
+				order_by = gdp
+				save_scope_as = te_pa_dest
+				root.owner = { add_to_variable_list = { name = te_pa_c_deed_kin target = prev } }
+			}
+			if = {
+				limit = { exists = scope:te_pa_dest }
+				move_partial_pop = { state = scope:te_pa_dest.capital value = 0.03 }
+			}
+		}
+		every_scope_pop = {
+			limit = { pop_acceptance >= te_pa_org_accepted_line }
+			state = { add_radicals_in_state = { value = 0.05 culture = prev.culture religion = prev.religion } }
+		}
+		add_modifier = { name = te_pa_rok_unrest months = 30 }
+	}
+}
+te_pa_org_rok_verdict = {
+	every_scope_state = {
+		limit = { NOT = { this = scope:te_pa_deed_state } }
+		every_scope_pop = {
+			limit = { pop_acceptance < te_pa_org_victim_line }
+			state = { add_radicals_in_state = { value = 0.1 culture = prev.culture religion = prev.religion } }
+		}
+	}
+	add_modifier = { name = te_pa_rok_blame years = 5 }
+}
+te_pa_org_rok_slot = { owner = { set_variable = { name = te_pa_mai1_who value = scope:te_pa_org_mv.culture } } }
+te_pa_org_rok_slot_n = { owner = { set_variable = { name = te_pa_mai$N$_who value = scope:te_pa_org_mv.religion } } }
+te_pa_org_rok_slot_call = { te_pa_org_rok_slot_n = { N = 2 } }
+te_pa_org_rok_attach = { if = { limit = { culture ?= { this = prev.owner.var:te_pa_mai1_who } } set_variable = { name = te_pa_rok_x value = 1 } } }
+te_pa_orgv_rok_strike = { scope:te_pa_org_firm = { random_scope_building = { limit = { is_building_type = building_textile_mills } state = { add_modifier = { name = te_pa_rok_strike months = 6 } } } } te_pa_rok_stand = { V = -5 } }
+te_pa_rok_stand = { scope:te_pa_org_firm = { change_variable = { name = te_pa_rok_stand add = $V$ } } }
+te_pa_orgv_rok_disobey = { owner = { random_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_modifier = { name = te_pa_rok_disobey years = 1 } } } }
+te_pa_orgv_rok_parallel = { owner = { ordered_scope_state = { limit = { is_homeland = var:te_pa_mai1_who } order_by = turmoil add_modifier = { name = te_pa_rok_disobey years = 2 } } } }
+te_pa_orgv_rok_homeland_radicals = { owner = { random_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_radicals_in_state = { value = 0.05 } } } }
+te_pa_orgv_rok_assassin = { owner = { random_scope_character = { limit = { is_interest_group_leader = yes } kill_character = yes } } }
+te_pa_osa_rok_decree = { random_scope_state = { add_decree = decree_emergency_relief } }
+te_pa_osa_rok_trait = { scope:te_pa_org_leader = { add_trait = wounded } }
+te_pa_osa_rok_free = { owner = { every_scope_pop = { limit = { is_pop_type = slaves } change_poptype = pop_type:laborers } } }
+te_pa_orgv_rok_branch = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } random_list = { 20 = { state = { kill_population_percent_in_state = { percent = 0.01 culture = prev.culture } } } 80 = { } } switch = { trigger = is_pop_type laborers = { state = { add_radicals_in_state = { value = 0.1 culture = prev.culture } } } } } } }
+""",
+    "common/scripted_triggers/rok_triggers.txt": """
+te_pa_org_rok_pair_seen = { any_in_list = { list = te_pa_pairs culture = scope:te_pa_v.culture religion = scope:te_pa_v.religion } }
+""",
+    "common/script_values/rok_values.txt": """
+te_pa_org_victim_line = 40
+te_pa_org_accepted_line = 80
+te_pa_org_rok_victims_in_state = { value = 0 every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } add = this.size } }
+te_pa_org_rok_concession_term = { value = 0 if = { limit = { is_homeland = scope:te_pa_org_mv.culture } add = 10 } }
+te_pa_org_rok_autonomy = { value = 0 if = { limit = { owner = { any_scope_state = { state_cultural_acceptance = { target = scope:te_pa_org_mv.culture value < 40 } } } } add = 50 } }
+""",
+    "common/static_modifiers/rok_modifiers.txt": """
+te_pa_rok_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }
+te_pa_rok_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }
+te_pa_rok_strike = { icon = gfx/x.dds building_throughput_add = -0.05 }
+te_pa_rok_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }
+""",
+}
+
+
+# The over-firing check of 2026-12-02 (the owner: "does it now over-fire? I.e. if you have it run 20 legitimate cases,
+# does it flag any?"): of 40 legitimate cases of slices A2b to E laid on the organizations' script, three flagged, each
+# the audit's fault; their forms pass now. A display copy of the organization's people for a ledger line's and a row's
+# text (§ 21.13), written from a state action's line; a journal entry's, a button's and an event's own fields
+# (`can_revolution_inherit = yes`, `complete = { NOT = { ... } }`, `is_valid = { OR = { ... } }`,
+# `show_as_unavailable = { NOT = { ... } }`), which the fail-closed check read as calls of helpers nothing defines.
+LEGIT = {
+    "common/scripted_effects/lg_effects.txt": """
+te_pa_osa_lg_ban = { save_scope_as = te_pa_act_firm te_pa_lg_ledger_line = yes te_pa_lg_row = yes }
+te_pa_lg_ledger_line = {
+	save_scope_as = te_pa_l_actor
+	owner = {
+		if = {
+			limit = { scope:te_pa_l_actor = { has_variable = te_pa_org_slot } }
+			set_variable = { name = te_pa_l_who value = scope:te_pa_l_actor.culture }
+		}
+	}
+}
+te_pa_lg_row = {
+	owner = { set_variable = { name = te_pa_r_who value = var:te_pa_mai1_who } }
+	if = { limit = { has_variable = te_pa_r_who } remove_variable = te_pa_r_who }
+}
+""",
+    "common/journal_entries/lg_journal.txt": """
+te_pa_org_lg_je = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_internal_affairs
+	is_shown_when_inactive = { always = yes }
+	possible = { always = yes }
+	complete = { NOT = { has_variable = te_pa_lg_armed } }
+	invalid = { OR = { has_variable = te_pa_lg_off is_ai = yes } }
+	can_revolution_inherit = yes
+	can_deactivate = yes
+	should_be_pinned_by_default = yes
+	transferable = no
+	weight = 100
+}
+""",
+    "common/scripted_guis/lg_guis.txt": """
+te_pa_osa_lg_sgui = {
+	scope = country
+	is_shown = { NOT = { has_variable = te_pa_lg_off } }
+	is_valid = { OR = { has_variable = te_pa_lg_armed is_ai = no } }
+	effect = { set_variable = te_pa_lg_done }
+}
+""",
+    "events/lg_events.txt": """
+namespace = te_pa_org
+te_pa_org.940 = {
+	type = country_event
+	placement = root
+	title = te_pa_org.940.t
+	desc = te_pa_org.940.d
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	duration = 3
+	cooldown = { months = 1 }
+	trigger = { NOT = { has_variable = te_pa_lg_off } }
+	option = {
+		name = te_pa_org.940.a
+		show_as_unavailable = { NOT = { has_variable = te_pa_lg_armed } }
+		highlighted_option = yes
+		set_variable = te_pa_lg_done
+		ai_chance = { base = 1 }
+	}
+}
+""",
+}
+# ... and what stays caught beside them: a display copy read by script, directly or by a helper handed its name; a
+# helper nothing defines, called inside a journal entry's field or an event's option, plainly or with an argument.
+LEGIT_LIMITS = {
+    "common/scripted_effects/ll_effects.txt": """
+te_pa_orgv_ll_read = { owner = { random_scope_state = { limit = { is_homeland = owner.var:te_pa_l_who } add_modifier = { name = te_pa_ll_mod years = 1 } } } }
+te_pa_orgv_ll_copy = { te_pa_ll_copy_from = { FROM = te_pa_r_who } }
+te_pa_ll_copy_from = { set_variable = { name = te_pa_ll_x value = owner.var:$FROM$ } }
+""",
+    "common/static_modifiers/ll_modifiers.txt": "te_pa_ll_mod = { icon = gfx/x.dds state_tax_collection_mult = -0.1 }\n",
+    "common/journal_entries/ll_journal.txt": """
+te_pa_org_ll_je = {
+	group = je_group_internal_affairs
+	complete = { NOT = { te_pa_ll_missing_trigger = yes } }
+}
+""",
+    "events/ll_events.txt": """
+namespace = te_pa_org
+te_pa_org.941 = {
+	type = country_event
+	option = { name = te_pa_org.941.a te_pa_ll_missing_effect = yes te_pa_ll_missing_call = { WHO = 1 } }
+}
+""",
+}
+EXPECTED_LEGIT_LIMITS = {
+    ("te_pa_orgv_ll_read", "a_display"), ("te_pa_orgv_ll_read", "c_select"),
+    ("te_pa_orgv_ll_copy", "a_display"),
+    ("te_pa_org_ll_je", "v_unresolved"),
+    ("te_pa_org.941", "v_unresolved"),
+}
+# The OWNER_ALLOWED list's entries, named here too so that one is added on purpose, in both places (empty on 2026-12-02).
+EXPECTED_OWNER_ALLOWED = ()
+# A fixture for the list's mechanics: a state action's homeland read, and an entry for it whole in every field.
+ALLOWED_FIXTURE = {"common/scripted_effects/rd_effects.txt":
+                    "te_pa_osa_rd = { every_scope_state = { limit = { is_homeland = scope:x } } }\n"}
+ALLOWED_ENTRY = {
+    "definition": "te_pa_osa_rd", "rule": "b_arg", "file": "common/scripted_effects/rd_effects.txt",
+    "says": "`is_homeland`", "reason": "A fixture: the mechanics of the reviewed list.", "date": "2026-12-02",
+    "owner": "The owner, 2026-12-02: \"The false positives aren't terrible if we can mark them as reviewed.\"",
+}
+
+
+# The modifier types that act by kind of people, and some that do not although their names come close (the audit's
+# list, `acts_by_kind`; the full list is `kind_modifier_types`).
+KIND_TYPES = (
+    "country_acceptance_shared_heritage_trait_add", "country_acceptance_state_religion_add",
+    "country_japanese_cultural_acceptance_add", "country_dalit_cultural_acceptance_mult", "state_assimilation_mult",
+    "state_conversion_mult", "country_allow_assimilation_second_rate_citizen_bool", "country_wage_second_rate_citizen_mult",
+    "country_voting_power_violent_hostility_mult", "state_radicalism_increases_open_prejudice_mult",
+    "country_loyalism_increases_full_acceptance_mult", "country_fervor_target_polish_add",
+    "country_primary_culture_fervor_from_laws_add", "state_japanese_standard_of_living_add",
+    "state_pop_support_movement_cultural_minority_add", "state_pop_support_movement_hindu_nationalist_add",
+    "state_pop_support_movement_minority_rights_mult", "country_strata_outcastes_acceptance_max_add",
+    "country_dalit_education_access_mult", "state_non_homeland_mortality_mult", "state_violence_against_minorities_bool",
+    "country_non_state_religion_wages_mult", "power_bloc_leader_can_spread_culture_to_pb_bool",
+    "country_enactment_success_chance_law_multicultural_add", "country_enactment_success_chance_law_slave_trade_add",
+    "state_homeland_creation_threshold_add", "country_cross_heritage_assimilation_add",
+    # #2262's review
+    "state_pop_support_movement_german_national_add", "state_pop_support_movement_slave_revolt_mult",
+    "country_colonial_assim_effectiveness_add", "state_slaves_mortality_mult", "country_slaves_pol_str_mult",
+    "building_group_bg_agriculture_slaves_standard_of_living_add",
+)
+GENERAL_TYPES = (
+    "state_migration_pull_mult", "state_migration_pull_add", "country_migration_restrictiveness_add",
+    "country_mass_migration_attraction_mult", "state_peasants_mass_migration_disallowed_bool",
+    "political_movement_pop_attraction_mult", "political_movement_radicalism_add",
+    "interest_group_ig_devout_pop_attraction_mult", "interest_group_approval_add", "country_legitimacy_base_add",
+    "country_authority_cost_add", "state_radicals_from_political_movements_mult", "country_radicals_from_legitimacy_mult",
+    "building_group_bg_agriculture_throughput_add", "state_lower_strata_standard_of_living_add",
+    "state_construction_mult", "power_bloc_invite_acceptance_add", "country_cultural_pull_mult",
+    "country_education_fervor_add", "country_enactment_success_chance_law_ministry_of_culture_add",
+    "country_enactment_success_chance_law_religious_schools_add", "country_te_budget_expense_culture_add",
+    "state_war_support_monthly_add_religion", "country_institution_ministry_of_religion_max_investment_add",
+    "country_other_country_socialist_economy_hostility_impact_add", "country_culture_merge_speed_mult",
+    # #2262's review
+    "state_pop_support_movement_civil_rights_mult", "state_pop_support_movement_cossack_add",
+    "building_employment_slaves_mult", "state_slaves_investment_pool_efficiency_mult", "country_ban_slavery_no_infamy_bool",
+)
+
+
+@functools.lru_cache(maxsize=1)
+def repo_defs() -> dict:
+    """The repository's definitions with vanilla's merged in, read once for the tests that need them."""
+    defs = audit_mod.load_definitions(str(ROOT))
+    audit_mod.merge_vanilla(defs, str(ROOT), str(VANILLA))
+    return defs
 
 
 def tree(files: dict) -> tempfile.TemporaryDirectory:
@@ -248,15 +697,187 @@ class AllowedFormsTest(unittest.TestCase):
         self.assertNotIn("te_pa_firm_outside", {d for d, _r in flags_of(ALLOWED)})
 
 
+class VanillaAndModifiersTest(unittest.TestCase):
+    """#2258: the walk follows vanilla's helpers through the snapshot, and reads what a modifier does."""
+
+    def test_each_hole_fails(self):
+        self.assertEqual(flags_of(HOLES), EXPECTED_HOLES)
+
+    def test_a_vanilla_flag_names_the_mods_call_site(self):
+        with tree(HOLES) as root:
+            result = audit_mod.audit(mod_path=root, vanilla_dir=str(VANILLA))
+        deep = [f for f in result.flags if f.definition == "te_pa_vx_mid"]
+        self.assertTrue(deep)
+        for f in deep:
+            self.assertEqual((f.file, f.line), ("common/scripted_effects/vx_effects.txt", 5), f.message)
+            self.assertIn("through vanilla `on_wargoal_enforced_ezo_republic_effect`", f.message)
+            self.assertFalse(f.file.startswith("vanilla:"), "a flag never names a vanilla line to fix")
+        self.assertTrue(any("country_ezo_set_up_as_colony" in f.message for f in deep), "the chain is named")
+        self.assertEqual(result.vanilla_read > 0, True)
+
+    def test_the_vanilla_helpers_are_the_snapshots_own(self):
+        names = {name: node for name, _k, _rel, node in audit_mod.load_vanilla_definitions(str(VANILLA))}
+        words = audit_mod._words(names["add_large_indian_radicals"].value)
+        self.assertLessEqual({"every_scope_culture", "has_discrimination_trait_group"}, words)
+        self.assertIn("cu:japanese", audit_mod._words(names["country_ezo_set_up_as_colony"].value))
+        self.assertIn("on_wargoal_enforced_ezo_republic_effect", names)
+
+    def test_each_allowed_form_passes(self):
+        self.assertEqual(flags_of(HOLES_ALLOWED), set())
+
+    def test_a_vanilla_file_the_mod_replaces_is_not_read(self):
+        files = {"common/scripted_effects/00_victoria_scripted_effects.txt":
+                 "add_large_indian_radicals = { add_radicals = { value = 0.1 } }\n",
+                 "common/scripted_effects/vr_effects.txt": "te_pa_osa_vr = { add_large_indian_radicals = yes }\n"}
+        self.assertEqual(flags_of(files), set())
+
+    def test_a_vanilla_name_the_mod_also_defines_is_read_as_a_copy(self):
+        files = {"common/scripted_effects/vr_effects.txt":
+                 "add_large_indian_radicals = { add_radicals = { value = 0.1 } }\n"
+                 "te_pa_osa_vr = { add_large_indian_radicals = yes }\n"}
+        self.assertEqual(flags_of(files), {("te_pa_osa_vr", "b_arg"), ("te_pa_osa_vr", "a_key")})
+
+    def test_the_modifier_types_that_act_by_kind(self):
+        keys = audit_mod.identity_keys(str(ROOT), str(VANILLA))
+        laws, _groups = audit_mod.law_tables(str(ROOT), str(VANILLA), keys, repo_defs())
+        for name in KIND_TYPES:
+            self.assertIsNotNone(audit_mod.acts_by_kind(name, keys, laws), name)
+        for name in GENERAL_TYPES:
+            self.assertIsNone(audit_mod.acts_by_kind(name, keys, laws), name)
+        listed = audit_mod.kind_modifier_types(str(ROOT), str(VANILLA), defs=repo_defs())
+        self.assertLessEqual(set(KIND_TYPES), set(listed))
+        self.assertFalse(set(GENERAL_TYPES) & set(listed))
+        self.assertGreater(len(listed), 2500, "every culture's and religion's acceptance, fervor and standard of living")
+
+    def test_the_law_groups_that_act_by_kind(self):
+        keys = audit_mod.identity_keys(str(ROOT), str(VANILLA))
+        laws, groups = audit_mod.law_tables(str(ROOT), str(VANILLA), keys, repo_defs())
+        # by hand, and vanilla's own from its laws' modifiers (the mod's laws may add more)
+        self.assertLessEqual({"lawgroup_citizenship", "lawgroup_church_and_state", "lawgroup_slavery",
+                              "lawgroup_caste_hegemony", "lawgroup_edo_social_system", "lawgroup_colonization"},
+                             set(groups))
+        for general in ("lawgroup_free_speech", "lawgroup_internal_security", "lawgroup_policing",
+                        "lawgroup_trade_policy", "lawgroup_taxation", "lawgroup_economic_system"):
+            self.assertNotIn(general, groups)
+        self.assertLessEqual({"law_ethnostate", "law_state_religion", "law_slave_trade", "law_hindu_caste_enforced"},
+                             laws)
+        self.assertNotIn("law_censorship", laws)
+
+
+class ReviewOfExtensionTest(unittest.TestCase):
+    """#2262's break-it review: entities an action starts, laws' script, the snapshot's gaps, the choice of a deed's
+    people, and the organizations' own effects held to rule (c); and the next slices' forms that must pass."""
+
+    def test_each_evasion_fails(self):
+        self.assertEqual(flags_of(REVIEW), EXPECTED_REVIEW)
+
+    def test_the_next_slices_forms_pass(self):
+        """§ 13.3's deed and § 21.19's verdict as the design writes them, § 13.4 (d)'s reads (a concession's term by
+        the movement's homeland, the Autonomy goal by its people's acceptance, the slot key stored from the movement's
+        own culture and read back), and slice A2's verbs (a strike's state modifier, Standing, Disobedience and
+        Parallel Administration in the movement's homeland states)."""
+        self.assertEqual(flags_of(REVIEW_ALLOWED), set())
+
+    def test_an_entitys_flag_names_the_action_that_started_it(self):
+        with tree(REVIEW) as root:
+            result = audit_mod.audit(mod_path=root, vanilla_dir=str(VANILLA))
+        je = [f for f in result.flags if f.definition == "journal_entries:je_te_rv_crackdown"]
+        self.assertTrue(je)
+        for f in je:
+            self.assertEqual(f.file, "common/journal_entries/rv_journal.txt")
+            self.assertIn("started by `te_pa_osa_rv_je`", f.message)
+        decree = next(f for f in result.flags if f.definition == "te_pa_osa_rv_decree")
+        self.assertIn("decree_promote_national_values", decree.message)
+        self.assertIn("state_assimilation_mult", decree.message)
+        self.assertGreater(result.entities_read, 5)
+
+    def test_slavery_is_found_from_its_laws_script(self):
+        """The hand list names slavery; the data finds it too (its `on_activate` calls vanilla's
+        `enslave_discriminated_farm_workers`), so a group like it is caught without a hand entry."""
+        defs = repo_defs()
+        callable_names = {n for n, (k, _f, _d) in defs.items() if k in ("effect", "trigger")}
+        names = {name: node for name, _k, _rel, node in audit_mod.load_vanilla_definitions(str(VANILLA))}
+        found = audit_mod._script_act_by_kind(names["enslave_discriminated_farm_workers"].value, defs,
+                                              callable_names, {})
+        self.assertIn("change_poptype", found or "")
+
+
+class OverFiringTest(unittest.TestCase):
+    """2026-12-02: the forms of the over-firing battery that flagged, each the audit's fault, pass; what stays caught
+    beside them fails."""
+
+    def test_the_battery_forms_pass(self):
+        self.assertEqual(flags_of(LEGIT), set())
+
+    def test_what_stays_caught_beside_them(self):
+        self.assertEqual(flags_of(LEGIT_LIMITS), EXPECTED_LEGIT_LIMITS)
+
+
+class ReviewedListTest(unittest.TestCase):
+    """The owner, 2026-12-02: a false positive can be marked as reviewed, in one list in the module (never a comment in
+    script), each entry whole, quoting the owner's words, and live."""
+
+    def run_with(self, entries):
+        with tree(ALLOWED_FIXTURE) as root:
+            return audit_mod.audit(mod_path=root, vanilla_dir=str(VANILLA), reviewed=entries)
+
+    def test_the_list_is_whole_and_named_here(self):
+        for entry in audit_mod.OWNER_ALLOWED:
+            with self.subTest(entry=entry.get("definition")):
+                self.assertEqual(audit_mod.reviewed_problems(entry), [])
+        self.assertEqual(tuple((e["definition"], e["rule"]) for e in audit_mod.OWNER_ALLOWED), EXPECTED_OWNER_ALLOWED,
+                         "an entry of OWNER_ALLOWED is added on purpose: name it in EXPECTED_OWNER_ALLOWED too")
+
+    def test_a_listed_flag_is_reviewed_and_does_not_fail(self):
+        bare = self.run_with(())
+        self.assertTrue(bare.failed)
+        result = self.run_with((ALLOWED_ENTRY,))
+        self.assertEqual([(f.definition, f.rule) for f in result.exemptions], [("te_pa_osa_rd", "b_arg")])
+        self.assertEqual(result.unreviewed, [])
+        self.assertEqual(result.stale, [])
+        self.assertFalse(result.failed)
+        report = audit_mod.render_report(result, (ALLOWED_ENTRY,))
+        self.assertIn("The false positives aren't terrible", report, "the report prints the owner's words")
+        self.assertIn("te_pa_osa_rd", report)
+
+    def test_an_entry_that_matches_no_flag_fails(self):
+        for change in ({"definition": "te_pa_osa_gone"}, {"rule": "c_select"}, {"says": "`culture`"}):
+            with self.subTest(change=change):
+                result = self.run_with(({**ALLOWED_ENTRY, **change},))
+                self.assertEqual(result.exemptions, [])
+                self.assertTrue(result.failed)
+                self.assertIn("matches no flag", result.stale[0].tag)
+
+    def test_an_entry_without_a_field_a_date_or_the_owners_words_fails(self):
+        broken = [{k: v for k, v in ALLOWED_ENTRY.items() if k != field} for field in audit_mod.OWNER_ALLOWED_FIELDS]
+        broken += [{**ALLOWED_ENTRY, "date": "yesterday"},
+                   {**ALLOWED_ENTRY, "owner": "The owner agreed in chat."},
+                   {**ALLOWED_ENTRY, "reason": "  "},
+                   {**ALLOWED_ENTRY, "approved_by": "me"}]
+        for entry in broken:
+            with self.subTest(entry=entry):
+                self.assertNotEqual(audit_mod.reviewed_problems(entry), [])
+                result = self.run_with((entry,))
+                self.assertEqual(result.exemptions, [], "a broken entry allows nothing")
+                self.assertTrue(result.failed)
+
+    def test_the_report_prints_the_list(self):
+        text = (ROOT / "docs" / "engine" / "pa_identity_report.md").read_text(encoding="utf-8")
+        self.assertIn("## Reviewed: the owner's allowances (`OWNER_ALLOWED`)", text)
+
+
 class RepositoryTest(unittest.TestCase):
     def test_the_repository_passes(self):
         start = time.process_time()
         result = audit_mod.audit(mod_path=str(ROOT), vanilla_dir=str(VANILLA))
         took = time.process_time() - start
         self.assertEqual([(f.file, f.line, f.rule, f.message) for f in result.flags], [])
+        self.assertEqual(result.stale, [], "every entry of OWNER_ALLOWED whole and matching a live flag")
         self.assertGreater(result.roots, 50, "the organizations' and the movement actors' definitions are its roots")
         self.assertGreater(result.definitions_read, result.roots)
-        self.assertLess(took, 60, "CPU seconds for a full scan")
+        # A loose bound, as test_pa_actor_reach.py's: it guards a scan that has blown up (minutes), not its speed.
+        # The scan takes about 10 CPU seconds alone and read 47 s of wall clock beside three other suites (2026-12-02).
+        self.assertLess(took, 240, "CPU seconds for a full scan")
 
 
 class RegistryTest(unittest.TestCase):
