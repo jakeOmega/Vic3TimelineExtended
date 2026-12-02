@@ -261,7 +261,8 @@ words and phrases, ` - ` as a dash and a text ending in an ellipsis or `\n`; its
 `scripts/analysis/loc_style_baseline.txt` (`rule<TAB>key`), and a baseline line whose finding is gone also fails, so
 the file only shrinks. It also runs the vendored Vale packages of AI-writing tells
 (`scripts/analysis/vale_styles/`, loaded by `vale_rules.py`): `scripts/analysis/loc_style_rules.json` puts each rule
-at `gate` (reported as `vale:<package>.<rule>`, on the same baseline and `# REVIEWED` comment), `report` (never
+at `gate` (reported as `vale:<package>.<rule>`, on the same baseline and `# REVIEWED` comment; a comment
+that names rules, `(loc_style: <rule>, …)`, excuses only those), `report` (never
 fails: `--worth-a-look` lists its hits on the keys the branch changed since its merge base with `origin/main`, and
 preflight shows that list as a note under its `loc-style` line, outside CI) or `off`, with the kinds of text it applies to and any local exceptions.
 `scripts/analysis/vale_sync.py` vendors the packages (`fetch`) and measures every rule on vanilla and the mod
