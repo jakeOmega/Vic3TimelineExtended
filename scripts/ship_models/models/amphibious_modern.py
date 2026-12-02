@@ -11,7 +11,8 @@ elevator outlines) are painted in ``procedural``.
 
 Nothing that turns or flies is part of the base. Launchers, close-in guns and lasers stand
 on the ``mount_*`` locators; the static aircraft on ``air_01`` .. ``air_09``, numbered in the
-order the ship types fill them as their levels rise. Five ship types share the model and
+order the ship types fill them as their levels rise, and the tiltrotors, which take the whole
+deck's width, on the centreline at ``air_10`` .. ``air_12``. Five ship types share the model and
 differ only by what they mount: their ``MODELS`` entries in gen_fleet_entities.py, and
 ``VARIANTS`` below for the previews.
 """
@@ -39,9 +40,12 @@ L1_TOP, L2_TOP, BRIDGE_TOP = 1.10, 1.36, 1.58
 # parking places to starboard, forward and aft of the island.
 SPOT_X = 0.26
 SPOTS = [-4.10, -2.60, -1.10, 0.40, 1.90, 3.40]
-PARK_X = -0.36
+PARK_X = -0.28         # a parked helicopter's rotor (radius 0.41) stays inside the deck edge
 PARKING = [-3.35, 2.65, 4.15]
 PARK_YAW = 30.0        # parked aircraft angled, noses toward port and the bow
+# Tiltrotors (1.22 across their rotors) fit only on the centreline, clear of the island and of
+# the spot line's aircraft; a type that carries one leaves the spot beside it empty.
+TILT = [-2.30, 3.40, 4.45]
 
 # Deck-edge elevators (side, y0, y1), outboard of the deck edge out to |x| = ELEV_OUT.
 ELEVATORS = [(1, -0.35, 0.40), (-1, 1.55, 2.25)]
@@ -80,33 +84,38 @@ LOCATORS = {
     "air_07": (PARK_X, PARKING[1], DECK, PARK_YAW),
     "air_08": (SPOT_X, SPOTS[0], DECK),
     "air_09": (PARK_X, PARKING[2], DECK, PARK_YAW),
+    "air_10": (0.0, TILT[0], DECK),
+    "air_11": (0.0, TILT[1], DECK),
+    "air_12": (0.0, TILT[2], DECK),
 }
 
 # Which part stands on which locator while the ship is baked (ambient occlusion only), and
-# in the default preview: a small mount on every weapon locator, no aircraft (their shadows
-# would bake onto the deck of the types that carry none there).
-_STAND_IN_SMALL, _STAND_IN_LARGE = "te_ciws", "te_gun_naval_127"
-MOUNTS = {loc: _STAND_IN_SMALL for loc in LOCATORS if loc.startswith("mount_")}
+# in the default preview: on each weapon locator the part most of the types mount there, no
+# aircraft (their shadows would bake onto the deck of the types that carry none there).
+_RAM, _CIWS, _LASER, _GUN = "te_ram_launcher", "te_ciws", "te_laser_turret", "te_gun_naval_127"
+_HELO, _JET, _TILT, _UAV = "te_helicopter", "te_jet_fighter", "te_tiltrotor", "te_uav"
+MOUNTS = {"mount_bow_s": _RAM, "mount_bow_p": _RAM, "mount_mid_p": _CIWS, "mount_mid_s": _CIWS,
+          "mount_stern_p": _CIWS, "mount_stern_s": _CIWS, "mount_island_f": _CIWS, "mount_island_a": _CIWS}
 
-# Each ship type's mounts at its highest level, for build_ship_model.py --preview. Until the
-# attachment sets land, te_ciws stands in for the missile launcher (te_ram_launcher) and the
-# close-in gun, te_gun_naval_127 for the laser turret (te_laser_turret) and the gun; the
-# aircraft (te_helicopter, te_tiltrotor, te_jet_fighter, te_uav) are left out. The final
-# parts, levels and fire angles are the MODELS entries in gen_fleet_entities.py.
+# Each ship type's mounts and aircraft at its highest level, for build_ship_model.py
+# --preview. The levels and fire angles are the MODELS entries in gen_fleet_entities.py.
 VARIANTS = {
-    "assault": {"mount_bow_s": _STAND_IN_SMALL, "mount_stern_s": _STAND_IN_SMALL,
-                "mount_island_f": _STAND_IN_SMALL, "mount_island_a": _STAND_IN_SMALL,
-                "mount_bow_p": _STAND_IN_SMALL, "mount_stern_p": _STAND_IN_SMALL},
-    "marine": {"mount_bow_s": _STAND_IN_SMALL, "mount_stern_s": _STAND_IN_SMALL,
-               "mount_island_f": _STAND_IN_SMALL, "mount_island_a": _STAND_IN_SMALL,
-               "mount_bow_p": _STAND_IN_SMALL, "mount_stern_p": _STAND_IN_SMALL,
-               "mount_mid_p": _STAND_IN_SMALL, "mount_mid_s": _STAND_IN_SMALL},
-    "seabase": {"mount_island_f": _STAND_IN_SMALL, "mount_stern_s": _STAND_IN_SMALL},
-    "fast": {"mount_bow_s": _STAND_IN_LARGE},
-    "orbital": {"mount_bow_s": _STAND_IN_SMALL, "mount_stern_s": _STAND_IN_SMALL,
-                "mount_bow_p": _STAND_IN_SMALL, "mount_stern_p": _STAND_IN_SMALL,
-                "mount_island_f": _STAND_IN_LARGE, "mount_island_a": _STAND_IN_LARGE,
-                "mount_mid_p": _STAND_IN_LARGE, "mount_mid_s": _STAND_IN_LARGE},
+    "assault": {"mount_bow_s": _RAM, "mount_stern_s": _CIWS, "mount_island_f": _CIWS, "mount_bow_p": _RAM,
+                "mount_island_a": _RAM, "mount_stern_p": _CIWS,
+                "air_01": _HELO, "air_02": _HELO, "air_03": _HELO, "air_04": _HELO, "air_05": _HELO,
+                "air_06": _HELO, "air_07": _HELO},
+    "marine": {"mount_bow_s": _RAM, "mount_stern_s": _RAM, "mount_island_f": _CIWS, "mount_island_a": _CIWS,
+               "mount_bow_p": _CIWS, "mount_stern_p": _RAM, "mount_mid_s": _CIWS, "mount_mid_p": _CIWS,
+               "air_01": _JET, "air_02": _HELO, "air_03": _JET, "air_04": _HELO, "air_05": _HELO,
+               "air_06": _JET, "air_07": _HELO, "air_08": _JET},
+    "seabase": {"mount_island_f": _CIWS, "mount_stern_s": _CIWS,
+                "air_10": _TILT, "air_02": _HELO, "air_11": _TILT, "air_05": _HELO},
+    "fast": {"mount_bow_s": _GUN, "air_03": _HELO},
+    "orbital": {"mount_bow_s": _RAM, "mount_stern_s": _CIWS, "mount_island_f": _LASER,
+                "mount_island_a": _LASER, "mount_mid_s": _LASER, "mount_bow_p": _RAM, "mount_mid_p": _LASER,
+                "mount_stern_p": _CIWS,
+                "air_10": _TILT, "air_02": _JET, "air_11": _TILT, "air_04": _HELO, "air_05": _UAV,
+                "air_06": _JET, "air_07": _UAV, "air_08": _JET, "air_12": _TILT},
 }
 
 
@@ -620,8 +629,9 @@ def build_base(kit, hull):
                     b.cylinder((xc, yc + dy - 0.042, zc), (xc, yc + dy + 0.042, zc), 0.022, 0.022, 8,
                                "white", cap_category="white")
 
-    # flight-deck vehicles: the crash crane forward of the island, two tow tractors
-    x, y = -0.42, -1.55
+    # flight-deck vehicles, in the lane beside the island that no aircraft's spot reaches:
+    # the crash crane, two tow tractors
+    x, y = -0.36, -0.55
     b.box(x - 0.06, x + 0.06, y - 0.12, y + 0.10, DECK, DECK + 0.06, "orange", top_category="orange")
     b.box(x - 0.05, x + 0.05, y + 0.02, y + 0.10, DECK + 0.06, DECK + 0.10, "orange", top_category="orange")
     b.box(x - 0.045, x + 0.045, y + 0.095, y + 0.102, DECK + 0.065, DECK + 0.095, "glass")
@@ -632,7 +642,7 @@ def build_base(kit, hull):
     b.box(x - 0.033, x + 0.033, y - 0.075, y - 0.03, DECK + 0.05, DECK + 0.07, "white", top_category="white")
     b.box(x - 0.03, x + 0.03, y - 0.082, y - 0.076, DECK + 0.05, DECK + 0.066, "glass")
     b.box(x - 0.02, x + 0.02, y - 0.06, y - 0.045, DECK + 0.07, DECK + 0.078, "glass")
-    for (x, y) in ((-0.26, -2.25), (-0.27, 1.45)):
+    for (x, y) in ((-0.26, -0.13), (-0.27, 1.45)):
         b.box(x - 0.035, x + 0.035, y - 0.06, y + 0.06, DECK, DECK + 0.035, "orange", top_category="orange")
         b.box(x - 0.03, x + 0.03, y + 0.01, y + 0.05, DECK + 0.035, DECK + 0.055, "orange", top_category="dark")
 
