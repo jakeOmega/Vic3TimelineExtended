@@ -3232,6 +3232,13 @@ ICONS: dict[str, dict[str, dict]] = {
         "move_due": {"subject": "a rolled parchment petition tied with a red ribbon and sealed with a red wax seal, "
                                 "standing against a small brass hourglass with its sand almost run out", "seed": None,
                      "now": f"{_GI}/alert_icons/company_losing_prosperity.dds"},
+        # Organizations A1b (the organizations design § 16): an organization of ours under arms (red), and one gone
+        # underground in the last three months (yellow), each its own picture, unlike the petitions' parchment.
+        "org_armed": {"subject": "two dark wooden bolt-action rifles crossed, a red cloth armband knotted where they "
+                                 "cross", "seed": 3, "now": f"{_GI}/alert_icons/revolution.dds"},
+        "org_underground": {"subject": "a small black iron oil lantern with its shutter half closed, glowing faintly, "
+                                       "standing on a tied bundle of plain brown paper sheets", "seed": 1,
+                            "now": f"{_GI}/alert_icons/radicalized.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.

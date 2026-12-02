@@ -66,6 +66,7 @@ INJECT:te_pa_orgv_ev_injected = { add_to_variable_list = { name = te_ev_l target
 te_pa_org_ev_effect_arg = { owner = { add_radicals = { value = 0.1 culture = scope:te_pa_org_mv.culture } } }
 te_pa_orgv_ev_convert = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } change_pop_religion = { target = scope:te_pa_org_mv.religion value = 0.1 } } } }
 te_pa_orgv_ev_saved_target = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line culture = scope:te_ev_chosen } state = { kill_population_in_state = { value = 10 culture = prev.culture } } } } }
+te_pa_org_ai_posture = { owner = { every_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_radicals_in_state = { value = 0.1 } } } }
 """,
     "common/script_values/fx_evasion_values.txt": """
 te_pa_org_ev_quoted = { value = "culture_percent_country(cu:japanese)" }
@@ -143,6 +144,9 @@ EXPECTED = {
     ("te_pa_orgv_ev_saved_target", "c_select"), # victims selected by a people held in a saved scope
     ("te_pa_org_ev_quoted", "a_literal"),       # a literal inside a quoted string
     ("te_pa_org_ev_button", "b_arg"),           # a scripted GUI not named te_pa_osa_
+    # A1b's review (PR #2255): an AI government's posture, the counterpart of the page's posture buttons, outside the AI
+    # quarter (te_pa_ma_turn calls it), is a state action too
+    ("te_pa_org_ai_posture", "b_arg"),
 }
 
 # A line computed rather than written (its figure could not be read), and a line defined twice, the second within

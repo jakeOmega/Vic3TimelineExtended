@@ -41,6 +41,8 @@ ORG_EFFECTS = "common/scripted_effects/te_pa_org_effects.txt"
 ORG_TRIGGERS = "common/scripted_triggers/te_pa_org_triggers.txt"
 GEN_TRIGGERS = "common/scripted_triggers/te_pa_gen_triggers.txt"
 DENYLIST = "scripts/generators/data/org_name_denylist.txt"
+EFFECTS_OSA = "common/scripted_effects/te_pa_osa_effects.txt"
+TRIGGERS_OSA = "common/scripted_triggers/te_pa_osa_triggers.txt"
 
 _PLAN = None
 
@@ -155,7 +157,9 @@ class MappingTest(unittest.TestCase):
 
 # The organizations' effects called from outside their own file, and why each writes nothing on a type outside
 # ORG_BUILT: behind the gate at its call site, or guarded inside.
-GATED_CALLS = {"te_pa_org_quarter", "te_pa_org_found", "te_pa_org_row_copy", "te_pa_org_ledger_fields"}
+GATED_CALLS = {"te_pa_org_quarter", "te_pa_org_found", "te_pa_org_row_copy", "te_pa_org_ledger_fields",
+               # A1b's, defined in te_pa_osa_effects.txt: the AI posture and the turn (te_pa_ma_turn), the suspend
+               "te_pa_org_ai_posture", "te_pa_org_turn", "te_pa_org_suspend"}
 SELF_GUARDED = {
     "te_pa_org_buy": "its body is behind te_pa_gen_org_built",
     "te_pa_org_monthly": "its walk's limit holds te_pa_gen_org_built",
@@ -163,7 +167,13 @@ SELF_GUARDED = {
     "te_pa_org_took_power_read": "its record's writes are behind te_pa_gen_org_built",
     "te_pa_org_took_power_note": "writes no record field (a TE_ORG line)",
     "te_pa_org_cw_start_read": "writes no record field (a TE_ORG line and a self-check), behind te_pa_gen_ma_any_hosted",
+    "te_pa_org_ai_quarter": "its gate's first condition is te_pa_gen_ma_any_hosted, and its walks' limits hold "
+                            "te_pa_osa_is_org (te_pa_gen_org_built)",
 }
+# The files that define the organizations' te_pa_org_ names: A1a's, and A1b's state actions (te_pa_osa_*), which define
+# a few under the te_pa_org_ prefix (the review of #2255: they were outside the gate's reach).
+ORG_DEFINING = (ORG_EFFECTS, ORG_TRIGGERS, ORG_VALUES, "common/scripted_effects/te_pa_osa_effects.txt",
+                "common/scripted_triggers/te_pa_osa_triggers.txt", "common/script_values/te_pa_osa_values.txt")
 READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum"}
 
 
@@ -175,11 +185,13 @@ class GateTest(unittest.TestCase):
 
     def test_every_call_from_outside_is_gated_or_guarded(self):
         defined = set()
-        for rel in (ORG_EFFECTS, ORG_TRIGGERS, ORG_VALUES):
+        for rel in ORG_DEFINING:
             defined |= set(re.findall(r"^(te_pa_org_\w+) = ", text(rel), re.M))
         found = {}
         for path in sorted((ROOT / "common").rglob("*.txt")) + sorted((ROOT / "events").rglob("*.txt")):
-            if path.name.startswith("te_pa_org_") or "customizable_localization" in path.parts:
+            # (organizations A1b's own files, te_pa_osa_*: the state's actions and the requests, reached only through
+            # the organizations' quarter and month, the page's buttons on an organization's row and the stage events)
+            if path.name.startswith(("te_pa_org_", "te_pa_osa_")) or "customizable_localization" in path.parts:
                 continue
             lines = path.read_text(encoding="utf-8-sig").splitlines()
             for n, line in enumerate(lines):
@@ -204,6 +216,10 @@ class GateTest(unittest.TestCase):
                 at = core.index(call)
                 head = core[core.rindex("if = {", 0, core.rindex("limit = {", 0, at)):at]
                 self.assertIn("te_pa_gen_ma_any_hosted = yes", head)
+        # A1b's AI quarter, called from te_pa_quarter for every AI country (the review of #2255): its gate's first
+        # condition, before te_pa_osa_any_org's walk of the movements
+        quarter = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_ai_quarter"))
+        self.assertTrue(quarter.strip().startswith("if = { limit = { te_pa_gen_ma_any_hosted = yes is_ai = yes"))
 
     def test_the_self_guarded_guard_inside(self):
         self.assertIn("te_pa_gen_org_built = yes", block(ORG_EFFECTS, "te_pa_org_buy"))
@@ -211,6 +227,14 @@ class GateTest(unittest.TestCase):
         self.assertRegex(monthly, r"every_political_movement = \{\s*limit = \{[^}]*te_pa_gen_org_built = yes")
         self.assertIn("has_variable = te_pa_mam_stage_$MV$", block(ORG_EFFECTS, "te_pa_org_took_power_mark"))
         self.assertIn("te_pa_gen_org_built = yes", block(ORG_EFFECTS, "te_pa_org_took_power_read"))
+        self.assertRegex(block(TRIGGERS_OSA, "te_pa_osa_is_org"), r"te_pa_gen_org_built = yes")
+        # The pairing and the three steps walk live organizations only (the review of #2255: never one frozen in its
+        # movement's uprising), and the live test holds the built gate through te_pa_osa_is_org.
+        quarter = re.sub(r"\s+", " ", block(EFFECTS_OSA, "te_pa_org_ai_quarter"))
+        self.assertEqual(quarter.count("limit = { te_pa_osa_live = yes"), 4)
+        self.assertIn("every_political_movement = { limit = { te_pa_osa_live = yes }", quarter)
+        self.assertNotIn("te_pa_osa_is_org = yes", quarter)
+        self.assertIn("te_pa_osa_is_org = yes", block(TRIGGERS_OSA, "te_pa_osa_live"))
 
     def test_the_founding_floor_lets_any_other_type_attach(self):
         body = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_may_found"))
@@ -222,7 +246,8 @@ class GateTest(unittest.TestCase):
         fields = re.compile(r"name = (te_pa_stage|te_pa_stage_[a-z_]+|te_pa_mil|te_pa_ml_[a-z_]+|te_pa_org|te_pa_cell|"
                             r"te_pa_arm|te_pa_org_[a-z_]+)\b")
         for path in sorted((ROOT / "common").rglob("*.txt")):
-            if path.name.startswith(("te_pa_org_", "te_pa_gen_")):
+            # (organizations A1b's files, te_pa_osa_*, are the organizations' too: the state's actions write its marks)
+            if path.name.startswith(("te_pa_org_", "te_pa_gen_", "te_pa_osa_")):
                 continue
             code = "\n".join(ln.split("#", 1)[0] for ln in path.read_text(encoding="utf-8-sig").splitlines())
             with self.subTest(file=path.name):
@@ -571,6 +596,83 @@ class UprisingTest(unittest.TestCase):
         read = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_took_power_read"))
         self.assertIn("change_variable = { name = te_pa_org_took_any add = -1 }", read)
 
+    def test_an_ai_government_keeps_its_amnesty_pledge(self):
+        # The review of A1b (PR #2255): te_pa_osa_can_prosecute, _sweep and _ban leave the pledge out (the player's
+        # buttons may break it, at the breach's price), so the AI's branches ask it themselves, or an AI that offered
+        # terms prosecuted the organization the next quarter and paid the breach.
+        osa = "common/scripted_effects/te_pa_osa_effects.txt"
+        for name, action in (("te_pa_org_ai_armed", "te_pa_osa_sweep"), ("te_pa_org_ai_armed", "te_pa_osa_prosecute"),
+                             ("te_pa_org_ai_underground", "te_pa_osa_prosecute"), ("te_pa_org_ai_open", "te_pa_osa_ban")):
+            with self.subTest(effect=name, action=action):
+                body = re.sub(r"\s+", " ", block(osa, name))
+                m = re.search(r"limit = \{((?:(?!limit = \{).)*?)\} " + action + " = yes", body)
+                self.assertIsNotNone(m, f"{action} has no branch of its own in {name}")
+                self.assertIn("te_pa_osa_pledge_running = no", m.group(1))
+
+    def test_every_click_syncs_the_organizations_row(self):
+        # Play-test item 471 (2026-12-02): a stage change made outside a turn, a quarter or a click left the page reading
+        # Militant after the record went Underground. Every effect a button of the page or a stage event's option runs
+        # ends in the row's sync (on the organization, or for Emergency Measures on the organization it was set from),
+        # so the page never lags a click.
+        defined = set(re.findall(r"^(te_pa_\w+) = \{", text(EFFECTS_OSA), re.M))
+        called = set()
+        for rel in ("common/scripted_guis/te_pa_osa_sguis.txt", "events/te_pa_org_events.txt"):
+            called |= {n for n in re.findall(r"\b(te_pa_\w+) = (?:yes|\{)", text(rel)) if n in defined}
+        self.assertGreaterEqual(called, {"te_pa_osa_inquiry", "te_pa_osa_recognize", "te_pa_osa_revoke",
+                                         "te_pa_osa_ban", "te_pa_osa_lift", "te_pa_osa_prosecute", "te_pa_osa_sweep",
+                                         "te_pa_osa_terms", "te_pa_osa_em_on", "te_pa_osa_em_off", "te_pa_ofv_hold",
+                                         "te_pa_ofv_open", "te_pa_ofv_arms", "te_pa_osa_posture_cmd"})
+        for name in sorted(called):
+            with self.subTest(effect=name):
+                body = re.sub(r"\s+", " ", block(EFFECTS_OSA, name))
+                self.assertIn("te_pa_row_sync = yes", body)
+                # after the last write it makes: nothing but closing braces follows the sync
+                self.assertRegex(body, r"te_pa_row_sync = yes (?:\} ?)*$")
+
+    def test_the_militancy_terms_are_colored_as_costs(self):
+        # Play-test item 469 (2026-12-02): `|+1` drew the terms that raise militancy green. Militancy is a figure the
+        # government whose tab this is would rather see fall, so each term is signed and colored as a cost (`|=-1`:
+        # a rise red, a fall green), and so is the yearly change of the network and the armed wing on the page.
+        loc = text("localization/english/te_miscellaneous_l_english.yml")
+        hover = re.search(r"^ te_pa_org_mil_tt:0 \"(.*)\"$", loc, re.M).group(1)
+        terms = re.findall(r"te_pa_r_ml_(\w+)'\)\|([^\]]*)\]", hover)
+        self.assertEqual([t for t, _f in terms], list(cfg.ORG_MIL_TERMS))
+        self.assertEqual({f for _t, f in terms}, {"=-1"})
+        for holding in ("cell", "arm"):
+            with self.subTest(holding=holding):
+                line = re.search(rf"^ te_pa_org_page_h_{holding}:0 \"(.*)\"$", loc, re.M).group(1)
+                self.assertIn(f"te_pa_r_{holding}_dy')|=-0]", line)
+
+    def test_the_pairings_suppression_ends_with_the_rule_and_with_its_movement(self):
+        # The review of A1b (PR #2255): vanilla's suppression costs authority each week, so the rule off lets go of the
+        # one the AI pairing placed (the pairing places it again at the first quarter back); a disbanding drops the
+        # pairing's mark before the mirror's last write, or a re-formed movement, not suppressed, carried it and the
+        # org_ai_suppress self-check read BROKEN.
+        osa = "common/scripted_effects/te_pa_osa_effects.txt"
+        teardown = re.sub(r"\s+", " ", block(osa, "te_pa_osa_teardown"))
+        self.assertIn("if = { limit = { has_variable = te_pa_org_ai_supp } set_suppression = no "
+                      "remove_variable = te_pa_org_ai_supp }", teardown)
+        self.assertIn("has_variable = te_pa_org_ai_supp", teardown[:teardown.index("set_suppression")])
+        suspend = re.sub(r"\s+", " ", block(osa, "te_pa_org_suspend"))
+        self.assertIn("if = { limit = { has_variable = te_pa_org_ai_supp } set_suppression = no "
+                      "remove_variable = te_pa_org_ai_supp }", suspend)
+
+    def test_the_took_power_mark_clears_the_fallen_governments_actions(self):
+        # The review of A1b (PR #2255): a record that waited in the winner's mirror kept a case, a Sweep and the ban's
+        # backlash, so the re-formed movement's month decided a case against the party in power and its quarter gave
+        # back the "Organization Banned" modifier. Every A1b mark but the once-in-N stamps and its own Rally goes.
+        mark = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_took_power_mark"))
+        kept = {"te_pa_org_recog_fv_month", "te_pa_org_lift_fv_month", "te_pa_org_terms_month",
+                "te_pa_org_rally_until"}
+        self.assertLessEqual(kept, set(cfg.ORG_RECORD_STATE))
+        for field in [f for f in cfg.ORG_RECORD_STATE if f not in kept] + ["te_pa_org_repress_pts"]:
+            with self.subTest(field=field):
+                mirror = "te_pa_mam_" + field.removeprefix("te_pa_") + "_$MV$"
+                self.assertIn(f"te_pa_drop = {{ VAR = {mirror} }}", mark)
+        for field in kept:
+            with self.subTest(kept=field):
+                self.assertNotIn("te_pa_mam_" + field.removeprefix("te_pa_") + "_$MV$", mark)
+
 
 class HoldingsTest(unittest.TestCase):
     """§ 8.5's moves: at a fall to Underground the cells hold the most of their seed, their strength and half of org;
@@ -716,10 +818,15 @@ class StageSetTest(unittest.TestCase):
                       "{ NOT = { var:te_pa_org_to = var:te_pa_org_from } }", body)
         # the readings' reset, the line and the notice are inside the guard: a refused call writes nothing
         guard = body.index("OR = { te_pa_org_frozen = no")
-        for inside in ("te_pa_drop = { VAR = te_pa_stage_up_n }", "te_pa_ledger_add", "post_notification"):
+        # (A1b: the notice, or a stage event in its place, through te_pa_org_stage_notice, their one call site)
+        for inside in ("te_pa_drop = { VAR = te_pa_stage_up_n }", "te_pa_ledger_add", "te_pa_org_stage_notice = yes"):
             with self.subTest(inside=inside):
                 self.assertGreater(body.index(inside), guard)
         self.assertTrue(body.rstrip().rstrip("}").rstrip().endswith("remove_variable = te_pa_org_why"))
+        # the feed notice itself, a player's, where no stage event takes its place (A1b, te_pa_osa_effects.txt)
+        notice = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_stage_notice"))
+        for kind in ("te_pa_org_stage_up", "te_pa_org_stage_down"):
+            self.assertIn(f"post_notification = {kind}", notice)
         # the uprising's defeat leaves its frozen state before it moves the stage
         lost = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_uprising_lost"))
         self.assertLess(lost.index("remove_variable = te_pa_org_cw"), lost.index("te_pa_org_stage_set = { TO = 3 WHY = 3 }"))

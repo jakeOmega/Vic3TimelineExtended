@@ -143,6 +143,9 @@ class FrameTest(unittest.TestCase):
             "te_pa_move_answer_now": "te_pa_move_clear = yes",
             # Issue #2202: a charter undecided under a law that forbids monopolies; te_pa.5 marked out before it fires
             "te_pa_ch_monthly": "set_variable = { name = te_pa_ch_asked value = 1 }",
+            # Organizations A1b: the stage events read the organization saved before each fires (their trigger asks
+            # that it exists); they answer no move, so there is none to close
+            "te_pa_org_stage_notice": "save_scope_as = te_pa_org_ev_mv",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -609,8 +612,12 @@ class StateActionsTest(unittest.TestCase):
                 if re.search(r"\b(days|weeks|months|years) = |\bis_decaying\b", added):
                     timed.add(re.search(r"\bname = (\S+)", added).group(1))
         # the third pass's Favor's scandal is untimed, its end month a variable (the dynamic-modifier pattern)
+        # organizations A1b: the approval costs of Recognize, Ban, Offer Terms and Sweep on the hostile groups, and the
+        # legitimacy of a Sweep and of terms with an organization that attacked civilians (te_pa_osa_effects.txt)
         self.assertEqual(timed, {"te_pa_charter_resented", "te_pa_sa_backers", "te_pa_troops_unions",
-                                 "te_pa_troops_industrialists", "te_pa_bloodshed_blame"})
+                                 "te_pa_troops_industrialists", "te_pa_bloodshed_blame",
+                                 "te_pa_osa_recog_cost", "te_pa_osa_ban_cost", "te_pa_osa_terms_cost",
+                                 "te_pa_osa_sweep_cost", "te_pa_osa_sweep_legit", "te_pa_osa_terms_legit"})
         guarded = 0
         for name, body in bodies.items():
             for m in re.finditer(r"\bremove_modifier = (\S+)", body):
@@ -654,10 +661,14 @@ class AlertsTest(unittest.TestCase):
 
     def test_two_alerts_yellow_and_red(self):
         alerts = parse(ALERTS)
-        # Task 10's third, a move abroad shown to those it concerns (§ 12.2 rule 3)
-        self.assertEqual(set(alerts), {"te_pa_move_pending", "te_pa_move_due", "te_pa_move_abroad"})
+        # Task 10's third, a move abroad shown to those it concerns (§ 12.2 rule 3); organizations A1b's two (the
+        # organizations design § 16): one Armed (red), one gone underground in the last three months (yellow)
+        self.assertEqual(set(alerts), {"te_pa_move_pending", "te_pa_move_due", "te_pa_move_abroad",
+                                       "te_pa_org_armed", "te_pa_org_underground"})
         self.assertEqual(dict(items(alerts["te_pa_move_pending"][1]))["color"], "yellow")
         self.assertEqual(dict(items(alerts["te_pa_move_due"][1]))["color"], "red")
+        self.assertEqual(dict(items(alerts["te_pa_org_underground"][1]))["color"], "yellow")
+        self.assertEqual(dict(items(alerts["te_pa_org_armed"][1]))["color"], "red")
 
     def test_valid_reads_variables_only_and_walks_no_list(self):
         values = te_pa("common/script_values")
@@ -701,7 +712,8 @@ class AlertsTest(unittest.TestCase):
                 self.assertTrue(tracked or (ROOT / texture).is_file(), f"{texture} is not in the repository")
                 self.assertNotIn(texture, seen, "two alerts share one picture")
                 seen.add(texture)
-        self.assertEqual(len(seen), 3)
+        # the three moves' and organizations A1b's two (an organization under arms, one gone underground)
+        self.assertEqual(len(seen), 5)
 
 
 class LedgerTest(unittest.TestCase):

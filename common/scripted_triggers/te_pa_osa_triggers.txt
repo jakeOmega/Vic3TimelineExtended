@@ -1,0 +1,370 @@
+﻿# Private Actors: the state's actions against an organization, the requests and the AI's handling, their triggers (the
+# organizations design § 10.2, § 10.5, § 15, § 21.6, § 21.17; slice A1b; values in te_pa_osa_values.txt, effects in
+# te_pa_osa_effects.txt). Political movement scope, an organization, unless a line says otherwise. Nothing here reads a
+# culture, a religion, a homeland or an acceptance (the identity bar, § 13.4 (b): pa_identity_audit reads every state
+# action and what it reaches under its strictest rule).
+
+# ---------------------------------------------------------------------------
+# What the record says
+# ---------------------------------------------------------------------------
+
+# An organization of the system's, live: a record, a movement actor, a built type.
+te_pa_osa_is_org = {
+	has_variable = te_pa_init
+	te_pa_is_ma = yes
+	te_pa_gen_org_built = yes
+}
+# Its stage: Moderate or Militant (open), Underground or Armed (clandestine).
+te_pa_osa_open_stage = {
+	te_pa_v_stage <= 2
+}
+te_pa_osa_hidden_stage = {
+	te_pa_v_stage >= 3
+}
+te_pa_osa_armed = {
+	te_pa_v_stage >= 4
+}
+# An inquiry into it is open (one comparison through a guarded reader, so "= no" is safe).
+te_pa_osa_under_inquiry = {
+	te_pa_osa_v_inquiry > te_history_month_index
+}
+# A case against it is under way (te_pa_org_case_end, its end month, set until the verdict).
+te_pa_osa_case_running = {
+	has_variable = te_pa_org_case_end
+}
+# It won a case and is immune five years.
+te_pa_osa_immune = {
+	te_pa_osa_v_immune > te_history_month_index
+}
+# A Sweep against it is under way.
+te_pa_osa_sweep_running = {
+	te_pa_osa_v_sweep > te_history_month_index
+}
+# Hold Back runs.
+te_pa_osa_holding_back = {
+	te_pa_osa_v_hold > te_history_month_index
+}
+# An amnesty's pledge runs (Lay Down Arms, accepted terms).
+te_pa_osa_pledge_running = {
+	te_pa_osa_v_deal > te_history_month_index
+}
+# A holding of it was exposed in the last three years (§ 10.5: its leaders are known).
+te_pa_osa_exposed_recently = {
+	OR = {
+		te_pa_osa_v_cell_known > te_pa_org_known_since
+		te_pa_osa_v_arm_known > te_pa_org_known_since
+	}
+}
+# Its leaders are known (Prosecute): always at Moderate and Militant; at Underground and Armed once a holding was exposed
+# in the last three years.
+te_pa_osa_leaders_known = {
+	OR = {
+		te_pa_osa_open_stage = yes
+		te_pa_osa_exposed_recently = yes
+	}
+}
+# Its archetype may be recognized: the Union, the National organization, the Reform league (§ 10.5).
+te_pa_osa_recognizable = {
+	OR = {
+		te_pa_gen_org_arch = 1
+		te_pa_gen_org_arch = 3
+		te_pa_gen_org_arch = 4
+	}
+}
+# An offer of terms would recognize it: a recognizable archetype, not banned, not yet recognized.
+te_pa_osa_terms_recognizes = {
+	te_pa_osa_recognizable = yes
+	NOT = { has_variable = te_pa_org_banned }
+	NOT = { has_variable = te_pa_org_recog }
+}
+# The last offer of terms was two years ago or more (or none was made).
+te_pa_osa_terms_waited = {
+	te_pa_osa_v_terms <= te_pa_osa_since_24
+}
+# A holding H (cell, arm) the state does not know of and it holds: what an exposure roll is for.
+te_pa_osa_secret_held = {
+	te_pa_st_hidden_$H$ = yes
+	te_pa_v_$H$ > 0
+}
+# Its Favor carries a request's price (REQ hold, open, arms).
+te_pa_ofv_affordable = {
+	te_pa_v_fv >= te_pa_ofv_price_$REQ$
+}
+# The largest of militancy's upward terms is T (the stage events' text).
+te_pa_org_top_is = {
+	has_variable = te_pa_ml_$T$
+	var:te_pa_ml_$T$ >= te_pa_org_top_term
+	var:te_pa_ml_$T$ > 0
+}
+
+# ---------------------------------------------------------------------------
+# Each action's and request's own conditions, in the organization's scope (the AI's choice, the stage events' options
+# and the effects' own guards read these; the buttons read each condition apart, below)
+# ---------------------------------------------------------------------------
+
+# Every one: an organization of the country, its movement's uprising not running (§ 9.2: "its fight is now the
+# uprising's").
+te_pa_osa_live = {
+	te_pa_osa_is_org = yes
+	te_pa_org_frozen = no
+}
+te_pa_osa_can_inquiry = {
+	te_pa_osa_live = yes
+	te_pa_osa_under_inquiry = no
+}
+te_pa_osa_can_recognize = {
+	te_pa_osa_live = yes
+	te_pa_osa_open_stage = yes
+	te_pa_osa_recognizable = yes
+	NOT = { has_variable = te_pa_org_banned }
+	NOT = { has_variable = te_pa_org_recog }
+}
+te_pa_osa_can_revoke = {
+	te_pa_osa_live = yes
+	has_variable = te_pa_org_recog
+}
+te_pa_osa_can_ban = {
+	te_pa_osa_live = yes
+	NOT = { has_variable = te_pa_org_banned }
+}
+te_pa_osa_can_lift = {
+	te_pa_osa_live = yes
+	has_variable = te_pa_org_banned
+}
+te_pa_osa_can_prosecute = {
+	te_pa_osa_live = yes
+	te_pa_osa_leaders_known = yes
+	te_pa_osa_case_running = no
+	te_pa_osa_immune = no
+}
+te_pa_osa_can_sweep = {
+	te_pa_osa_live = yes
+	te_pa_osa_hidden_stage = yes
+	OR = {
+		te_pa_osa_exposed_recently = yes
+		owner ?= { te_pa_osa_em_in_force = yes }
+	}
+	te_pa_osa_sweep_running = no
+	owner ?= { te_pa_free_authority >= te_pa_osa_sweep_authority }
+}
+te_pa_osa_can_terms = {
+	te_pa_osa_live = yes
+	te_pa_osa_hidden_stage = yes
+	te_pa_osa_pledge_running = no
+	te_pa_osa_terms_waited = yes
+}
+te_pa_ofv_can_hold = {
+	te_pa_osa_live = yes
+	te_pa_osa_open_stage = yes
+	te_pa_osa_holding_back = no
+	te_pa_ofv_affordable = { REQ = hold }
+}
+te_pa_ofv_can_open = {
+	te_pa_osa_live = yes
+	te_pa_v_stage = 3
+	NOT = { has_variable = te_pa_org_banned }
+	te_pa_ofv_affordable = { REQ = open }
+}
+te_pa_ofv_can_arms = {
+	te_pa_osa_live = yes
+	te_pa_osa_armed = yes
+	te_pa_ofv_affordable = { REQ = arms }
+}
+
+# ---------------------------------------------------------------------------
+# Country scope: Emergency Measures (§ 10.5, § 21.11) and the organizations' counts
+# ---------------------------------------------------------------------------
+
+# Emergency Measures stand (set, and not yet lifted or lapsed).
+te_pa_osa_em_set = {
+	has_variable = te_pa_c_emergency
+}
+# In force: set before this month. They count from the month after they are set, so setting and lifting them within a
+# month buys nothing (the owner's standing default, § 10.5).
+te_pa_osa_em_in_force = {
+	has_variable = te_pa_c_emergency
+	var:te_pa_c_emergency < te_history_month_index
+}
+# An organization of the country is Armed.
+te_pa_osa_any_armed = {
+	any_political_movement = {
+		te_pa_osa_is_org = yes
+		te_pa_osa_armed = yes
+	}
+}
+# The country holds an organization at all (the AI quarter's and the refresh's guard: nothing runs on main, where none
+# is hosted).
+te_pa_osa_any_org = {
+	any_political_movement = {
+		te_pa_osa_is_org = yes
+	}
+}
+te_pa_osa_can_em_set = {
+	te_pa_osa_em_set = no
+	te_pa_osa_any_armed = yes
+	te_pa_free_authority >= te_pa_osa_em_authority
+}
+# The AI's Sweep (§ 15 step 4): the police law allows it (any police force at all).
+te_pa_osa_police_can_sweep = {
+	NOT = { has_law = law_type:law_no_police }
+}
+# A Ban costs it no legitimacy now (the AI's step 6): Outlawed Dissent, or Emergency Measures in force.
+te_pa_osa_ban_free_now = {
+	OR = {
+		has_law = law_type:law_outlawed_dissent
+		te_pa_osa_em_in_force = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The buttons' tests (te_pa_osa_sguis.txt): country scope, the scripted GUI's root, with scope:te_pa_row the row the
+# button sits on. Each condition is its own custom_tooltip, so a grayed button says which fails (IsValidTooltip).
+# ---------------------------------------------------------------------------
+
+# One condition, IS a trigger of the organization's above, its line TT.
+te_pa_osa_row_is = {
+	custom_tooltip = {
+		text = $TT$
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { $IS$ = yes } }
+	}
+}
+te_pa_osa_row_isnt = {
+	custom_tooltip = {
+		text = $TT$
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { $IS$ = no } }
+	}
+}
+
+# The row names one of this country's organizations, and its movement's uprising is not running.
+te_pa_osa_row_ours = {
+	custom_tooltip = {
+		text = te_pa_osa_ours_tt
+		exists = scope:te_pa_row
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				te_pa_osa_is_org = yes
+				owner = root
+			}
+		}
+	}
+	te_pa_osa_row_isnt = { IS = te_pa_org_frozen TT = te_pa_osa_not_uprising_tt }
+}
+
+te_pa_osa_inquiry_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_under_inquiry TT = te_pa_osa_no_inquiry_tt }
+}
+te_pa_osa_recognize_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_is = { IS = te_pa_osa_recognizable TT = te_pa_osa_recognizable_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_recognized_now TT = te_pa_osa_not_recognized_tt }
+}
+te_pa_osa_revoke_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_recognized_now TT = te_pa_osa_recognized_tt }
+}
+te_pa_osa_ban_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+}
+te_pa_osa_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_banned_now TT = te_pa_osa_banned_tt }
+}
+te_pa_osa_prosecute_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_leaders_known TT = te_pa_osa_leaders_known_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_case_running TT = te_pa_osa_no_case_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_immune TT = te_pa_osa_not_immune_tt }
+}
+te_pa_osa_sweep_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_hidden_stage TT = te_pa_osa_hidden_stage_tt }
+	custom_tooltip = {
+		text = te_pa_osa_sweep_known_tt
+		OR = {
+			te_pa_osa_em_in_force = yes
+			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_osa_exposed_recently = yes } }
+		}
+	}
+	te_pa_osa_row_isnt = { IS = te_pa_osa_sweep_running TT = te_pa_osa_no_sweep_tt }
+	custom_tooltip = {
+		text = te_pa_osa_sweep_authority_tt
+		te_pa_free_authority >= te_pa_osa_sweep_authority
+	}
+}
+te_pa_osa_em_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_osa_em_not_set_tt
+		te_pa_osa_em_set = no
+	}
+	custom_tooltip = {
+		text = te_pa_osa_em_armed_tt
+		te_pa_osa_any_armed = yes
+	}
+	custom_tooltip = {
+		text = te_pa_osa_em_authority_tt
+		te_pa_free_authority >= te_pa_osa_em_authority
+	}
+}
+te_pa_osa_em_lift_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_osa_em_is_set_tt
+		te_pa_osa_em_set = yes
+	}
+}
+te_pa_osa_terms_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_hidden_stage TT = te_pa_osa_hidden_stage_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_pledge_running TT = te_pa_osa_no_pledge_tt }
+	te_pa_osa_row_is = { IS = te_pa_osa_terms_waited TT = te_pa_osa_terms_waited_tt }
+}
+te_pa_ofv_hold_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_holding_back TT = te_pa_ofv_not_holding_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_hold TT = te_pa_ofv_afford_hold_tt }
+}
+te_pa_ofv_open_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_underground TT = te_pa_ofv_underground_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_open TT = te_pa_ofv_afford_open_tt }
+}
+te_pa_ofv_arms_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_armed TT = te_pa_ofv_armed_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_arms TT = te_pa_ofv_afford_arms_tt }
+}
+# The posture's buttons (§ 21.14): an organization of ours, and the posture not the one in force.
+te_pa_osa_posture_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_posture_not_held_$NAME$_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { var:te_pa_posture ?= $POSTURE$ } } }
+	}
+}
+
+# Single-token forms of the record's tests, for te_pa_osa_row_is.
+te_pa_osa_banned_now = {
+	has_variable = te_pa_org_banned
+}
+te_pa_osa_recognized_now = {
+	has_variable = te_pa_org_recog
+}
+te_pa_osa_underground = {
+	te_pa_v_stage = 3
+}
+te_pa_ofv_affordable_hold = {
+	te_pa_ofv_affordable = { REQ = hold }
+}
+te_pa_ofv_affordable_open = {
+	te_pa_ofv_affordable = { REQ = open }
+}
+te_pa_ofv_affordable_arms = {
+	te_pa_ofv_affordable = { REQ = arms }
+}

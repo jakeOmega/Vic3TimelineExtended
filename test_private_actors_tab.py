@@ -415,7 +415,10 @@ class StructureTest(unittest.TestCase):
                                                                   # the chassis S3: the movement actors' rows (a
                                                                   # country list); S4: the Movements section's Show
                                                                   # All (a client-side flag)
-                                                                  "te_pa_ma_rows", "te_pa_ma_all_open"}
+                                                                  "te_pa_ma_rows", "te_pa_ma_all_open",
+                                                                  # organizations A1b: Emergency Measures' stamp (a
+                                                                  # country variable) its button swaps on
+                                                                  "te_pa_c_emergency"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}
@@ -437,7 +440,8 @@ class StructureTest(unittest.TestCase):
         # values its cards and its Boldness read
         # and the third pass's Favor: its card's readers (te_pa_fv_row_*); the third pass's laws track: the petition
         # box's reader, te_pa_campaign_values.txt
-        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign"):
+        # (organizations A1b: the row's chips and the page's actions, te_pa_osa_values.txt)
+        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign", "osa"):
             path = os.path.join(REPO, "common", "script_values", f"te_pa_{name}_values.txt")
             values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(path)))
         # the customizable localizations the row's cells call (te_pa_row_goal_short, te_pa_reason_keyword)

@@ -117,3 +117,95 @@ te_pa_ch_grandfathered = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_legitimacy_base_add = -5
 }
+
+# ---------------------------------------------------------------------------
+# Organizations A1b: the state's actions against an organization, the requests and Rally (the organizations design
+# § 9.1, § 10.5, § 21.9; te_pa_osa_effects.txt). Each is removed by te_pa_osa_teardown.
+# ---------------------------------------------------------------------------
+
+# On an interest group, for five years, decaying (Recognize: the governing groups whose stance on
+# the organization's Demand is below neutral; Ban: the organization's own group; Offer Terms, accepted: the governing
+# groups hostile to its program).
+te_pa_osa_recog_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
+te_pa_osa_ban_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -3
+}
+te_pa_osa_terms_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -3
+}
+
+# On the Intelligentsia, from te_pa_osa_sweep for three years, decaying: a Sweep under Right of Assembly or
+# Protected Speech.
+te_pa_osa_sweep_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
+
+# On a country, from te_pa_osa_sweep under Protected Speech, for three years: the police have raided an organization's
+# people where speech and assembly are protected.
+te_pa_osa_sweep_legit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+# On a country, from te_pa_org_terms_settle for five years, where the organization had attacked civilians: the
+# government has come to terms with it.
+te_pa_osa_terms_legit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+# On a country, from te_pa_osa_refresh only (the month's end), each at a multiplier the refresh counts, untimed, gone
+# the month its count is 0:
+# - te_pa_osa_ban_legit: the legitimacy of the bans in force, each for two years from its making, by the speech law in
+#   force now (Outlawed Dissent 0, Censorship 3, Right of Assembly 8, Protected Speech 15; none while Emergency
+#   Measures are in force).
+# - te_pa_org_violence: 2 for each organization that made an armed attack in the country in the last twelve months, at
+#   most 5 (§ 9.1).
+# - te_pa_osa_sweep_auth: 100 authority for each Sweep running (a capacity held, the court pressure's pattern).
+te_pa_osa_ban_legit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -1
+}
+te_pa_org_violence = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_base_add = -2
+}
+te_pa_osa_sweep_auth = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 1
+}
+
+# On a country while Emergency Measures are held (te_pa_osa_refresh only): the authority they hold, and the
+# legitimacy under Right of Assembly (once) or Protected Speech (twice); on each interest group whose leader is liberal
+# or radical, the approval.
+te_pa_osa_em_auth = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 150
+}
+te_pa_osa_em_legit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+te_pa_osa_em_ig = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
+
+# On a movement, untimed with a stamp (§ 21.9), synced by te_pa_osa_quarter and dropped by te_pa_org_suspend:
+# - te_pa_org_rally: the organization's Rally, for a year, at a multiplier of its reach (te_pa_orgv_rally_apply's
+#   ladder, 0.2 to 1.4).
+# - te_pa_org_backlash: a ban's backlash among the movement's own supporters, for two years.
+te_pa_org_rally = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.10
+}
+te_pa_org_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	political_movement_radicalism_add = 0.05
+}

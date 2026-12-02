@@ -16,8 +16,8 @@ followed, and a name still built from a parameter is followed to every definitio
     saved scope) other than from the pop being iterated; and, wherever in the mod one of them is called, a call that
     hands it a culture or religion (a literal, a key, or a value read through a culture or religion link);
 (b) in a state action (the `te_pa_osa_*` scripted GUIs and effects, a scripted GUI of any prefix above,
-    `te_pa_org_ai_quarter`, the organizations' events, and what they reach): any culture, religion, homeland or
-    acceptance reading or argument at all (every engine trigger, effect and iterator whose name holds one, and every
+    `te_pa_org_ai_quarter`, `te_pa_org_ai_posture`, the organizations' events, and what they reach): any culture,
+    religion, homeland or acceptance reading or argument at all (every engine trigger, effect and iterator whose name holds one, and every
     value read through a culture or religion link: no selecting states by their people's share or homeland either);
     `change_pop_culture`, `change_pop_religion`, `move_pop`, `move_partial_pop`, `kill_population*` or
     `create_mass_migration`; or a change of a citizenship or church-and-state law;
@@ -57,7 +57,9 @@ from audit_common import cli_main, write_text
 ROOT_PREFIXES = ("te_pa_org_", "te_pa_osa_", "te_pa_orgv_", "te_pa_ofv_", "te_pa_ma_", "te_pa_gen_org_",
                  "te_pa_gen_ma_")
 STATE_PREFIXES = ("te_pa_osa_",)
-STATE_NAMES = ("te_pa_org_ai_quarter",)
+# The AI government's two state actions outside te_pa_osa_*: its quarter's action and its posture (te_pa_ma_turn's call,
+# the counterpart of the page's posture buttons, te_pa_osa_posture_*_sgui).
+STATE_NAMES = ("te_pa_org_ai_quarter", "te_pa_org_ai_posture")
 VERB_PREFIXES = ("te_pa_orgv_",)
 EVENT_PREFIX = "te_pa_org."
 DEF_DIRS = {

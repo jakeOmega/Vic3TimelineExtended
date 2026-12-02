@@ -75,6 +75,27 @@ MA_ROOTS = {
     # reads its movement's uprising and is found defeated; the quarter's org logic, the founding and the took-power read
     # are reached from te_pa_ma_quarter_one and te_pa_ma_attach.
     "te_pa_org_monthly@every_political_movement#1": PM,
+    # Organizations A1b: the state's actions and the requests, each a movement-scope effect a scripted GUI, a stage
+    # event's option or the AI quarter calls inside the row's actor or the saved movement (te_pa_osa_effects.txt); the
+    # AI quarter's walks over the country's movements (its pairing, then its three passes, Armed, Underground and open);
+    # and the teardown's walk that takes the movements' modifiers. The turn's, quarter's and month's steps (te_pa_org_turn,
+    # te_pa_osa_quarter, te_pa_osa_month) are reached from te_pa_ma_turn, te_pa_ma_quarter_one and te_pa_org_monthly.
+    "te_pa_osa_inquiry": PM,
+    "te_pa_osa_recognize": PM,
+    "te_pa_osa_revoke": PM,
+    "te_pa_osa_ban": PM,
+    "te_pa_osa_lift": PM,
+    "te_pa_osa_prosecute": PM,
+    "te_pa_osa_sweep": PM,
+    "te_pa_osa_terms": PM,
+    "te_pa_ofv_hold": PM,
+    "te_pa_ofv_open": PM,
+    "te_pa_ofv_arms": PM,
+    "te_pa_org_ai_quarter@every_political_movement#1": PM,
+    "te_pa_org_ai_quarter@ordered_political_movement#1": PM,
+    "te_pa_org_ai_quarter@ordered_political_movement#2": PM,
+    "te_pa_org_ai_quarter@ordered_political_movement#3": PM,
+    "te_pa_osa_teardown@every_political_movement#1": PM,
 }
 
 # (kind, definition, what) -> why it may stand.
@@ -94,23 +115,9 @@ ALLOW = {
         "The turn's shortage mark (te_pa_note_short), set only in a firm's verb lists: read as has_variable. A movement "
         "actor takes no verb until S5, so it is never short and its roll-over runs, buying nothing while it holds no "
         "holding (te_pa_strength_buy reads each holding's strength above 0 first).",
-    # S2. Standing's neutral value in force (te_pa_stand_anchor, te_pa_stand_after_quarter) sums the firm's six terms
-    # through their guarded values (te_pa_v_sn_<term>). A movement actor's Standing drifts to its base (chassis § 7.5:
-    # "Standing at its base (no terms)"): each reads 0, so its anchor is te_pa_stand_neutral, 50. S5 writes labor's terms
-    # through the same fields, and these rows go unused then.
-    ("databound", "te_pa_v_sn_cartel", "var:te_pa_sn_cartel"):
-        "A firm's cartel term of Standing (te_pa_stand_terms_write): guarded, 0 on a movement actor, which holds no cartel.",
-    ("databound", "te_pa_v_sn_climate", "var:te_pa_sn_climate"):
-        "A firm's political-climate term of Standing: guarded, 0 on a movement actor until S5 writes labor's (the design's "
-        "§ 7.5: the climate term turned round, for one).",
-    ("databound", "te_pa_v_sn_employ", "var:te_pa_sn_employ"):
-        "A firm's employment term of Standing (its seat's employment): guarded, 0 on a movement actor.",
-    ("databound", "te_pa_v_sn_price", "var:te_pa_sn_price"):
-        "A firm's price term of Standing (its good's price): guarded, 0 on a movement actor, which makes no good.",
-    ("databound", "te_pa_v_sn_town", "var:te_pa_sn_town"):
-        "A firm's company town term of Standing: guarded, 0 on a movement actor, which holds no town.",
-    ("databound", "te_pa_v_sn_wage", "var:te_pa_sn_wage"):
-        "A firm's wage term of Standing (the wage share at its works): guarded, 0 on a movement actor, which has no works.",
+    # S2's six rows for Standing's firm terms (te_pa_v_sn_<term>) went with Organizations A1b: te_pa_stand_neutral_now
+    # now reads a movement actor's own neutral (te_pa_ma_stand_neutral, § 21.14) on the movement's side of a kind gate,
+    # so the firm's terms are no longer reached from a movement root.
 }
 
 # The kind table (S3's review; the chassis S4, § 7.6): each saved scope and variable that holds an actor, by what it can
@@ -135,8 +142,13 @@ REF_KINDS = {
     ("scope", "te_pa_mam_actor"): "movement",   # te_pa_gen_ma_mirror_write
     ("scope", "te_pa_note_mv"): "movement",     # organizations A1a: a stage notice's movement (te_pa_org_stage_set)
     ("scope", "te_pa_org_ledger_mv"): "movement",  # te_pa_org_stage_set's line code read off the movement
-    ("scope", "te_pa_org_log_mv"): "movement",  # te_pa_org_stage_log's TE_ORG_STAGE line names the movement
     ("scope", "te_pa_org_mv"): "movement",      # te_pa_org_month: its movement, for the civil war's link
+    # organizations A1b: the actor an action is taken on (a firm's for the firms' actions, an organization's for the
+    # state's actions against it and its requests: te_pa_sa_cost reads its kind first), a stage event's movement, and
+    # the org_ai_suppress self-check's movement
+    ("scope", "te_pa_act_firm"): "either",
+    ("scope", "te_pa_org_ev_mv"): "movement",
+    ("scope", "te_pa_sc_supp_mv"): "movement",
     # a firm alone
     ("scope", "te_pa_gone_firm"): "company",    # te_pa_clear_firm
     ("scope", "te_pa_wound_firm"): "company",
@@ -194,6 +206,11 @@ MA_GUI_ROOTS = (
     "te_pa_ma_actor_list",
     "te_pa_ma_page",
     "te_pa_ma_ledger_row",
+    # Organizations A1b: the page's Requests and State's Actions, and the posture's buttons (drawn by te_pa_ma_page;
+    # named so a later move of them keeps them in the check)
+    "te_pa_ma_page_requests",
+    "te_pa_ma_page_actions",
+    "te_pa_org_posture_buttons",
 )
 
 # ("text", "text set", loc key) -> why its wording may stand where a movement actor's is read. Empty: every key the

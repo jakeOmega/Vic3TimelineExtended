@@ -247,6 +247,19 @@ KEEP_IN_LIST = {
                               "letting its firms' monopoly charters stand under a law that forbids monopolies, which "
                               "the system's own monthly refresh adds and removes; the Private Actors ledger names the "
                               "firms, and All Modifiers the modifier",
+    # Private Actors' organizations (slice A1b): the country's costs of the state's actions against them, each set by
+    # the system's own monthly refresh (te_pa_osa_refresh) at a multiplier of its count or removed
+    "te_pa_org_violence": "Private Actors' organizations: Political Violence, the legitimacy a government loses for "
+                          "each of its organizations that attacked in the last year; the organizations' rows and the "
+                          "ledger name them, and All Modifiers the modifier",
+    "te_pa_osa_ban_legit": "Private Actors' organizations: the legitimacy the bans in force cost by the speech law; "
+                           "each banned organization's row and hover say so, and All Modifiers the modifier",
+    "te_pa_osa_sweep_auth": "Private Actors' organizations: the authority the Sweeps in progress cost; each swept "
+                            "organization's page gives the months left, and All Modifiers the modifier",
+    "te_pa_osa_em_auth": "Private Actors' organizations: Emergency Measures' authority while in force; an "
+                         "organization's page shows them in force, and All Modifiers the modifier",
+    "te_pa_osa_em_legit": "Private Actors' organizations: Emergency Measures' legitimacy under the freer speech laws "
+                          "while in force; an organization's page shows them in force, and All Modifiers the modifier",
     "sr_orbital_superiority": "a wartime edge from holding Earth orbit, refreshed monthly with the fleets there: it "
                               "belongs beside the anti-satellite strike's timed te_orbital_network_disrupted in "
                               "All Modifiers",
@@ -338,6 +351,10 @@ NOT_ON_COUNTRY = {
     # Private Actors' concessions abroad and their trading posts' colony growth, state modifiers from the state pulse
     # (Task 9).
     "te_pa_concession_*": "states", "te_pa_post_*": "states",
+    # Private Actors' organizations (slice A1b): a Rally's and a ban's backlash on the organization's movement, and
+    # Emergency Measures' approval on each group hostile to them
+    "te_pa_org_rally": "political movements", "te_pa_org_backlash": "political movements",
+    "te_pa_osa_em_ig": "interest groups",
     "te_reserve_cadre_*": "states",
     "resettlement_*_destination": "states", "resettlement_arrivals": "the destination's buildings",
     "resettlement_transit_deaths": "the destination's buildings", "resettlement_recruits": "states",

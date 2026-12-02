@@ -82,6 +82,8 @@ Set in `common/alert_types/te_pa_alerts.txt` (§ Declared Moves), drawn at the t
 | `te_pa_move_pending` (yellow): a firm's petition before the government | `gfx/interface/icons/private_actors_icons/move_pending.dds` (painted; until 2026-11-30 vanilla's `gfx/interface/icons/alert_icons/can_establish_company.dds`) | `move_pending` | the petition on a small closed brass-bound ledger |
 | `te_pa_move_due` (red): the petition falls due with no posture set by hand | `gfx/interface/icons/private_actors_icons/move_due.dds` (painted; until 2026-11-30 vanilla's `gfx/interface/icons/alert_icons/company_losing_prosperity.dds`) | `move_due` | the petition against an hourglass almost run out |
 | `te_pa_move_abroad`: a move abroad that concerns us | `gfx/interface/icons/private_actors_icons/move_abroad.dds` (painted; until 2026-11-30 vanilla's `gfx/interface/icons/alert_icons/can_establish_company.dds`) | `move_abroad` | the petition before a small steamship with one red funnel |
+| `te_pa_org_armed` (red): an organization of ours keeps an armed wing (organizations A1b) | `gfx/interface/icons/private_actors_icons/org_armed.dds` (painted 2026-12-02; the owner's review pending) | `org_armed` | two crossed rifles, a red armband knotted where they cross |
+| `te_pa_org_underground` (yellow): an organization of ours went underground in the last three months | `gfx/interface/icons/private_actors_icons/org_underground.dds` (painted 2026-12-02; the owner's review pending) | `org_underground` | a shuttered oil lantern on a tied bundle of brown paper |
 
 ## Not placeholders
 

@@ -97,7 +97,9 @@ dues a year, and the host's own lines since the last report by code (attached 34
 soak with the debug host on reads how many records were made, waited and came back. A game with no movement actor
 prints zeros there; the line is keyed under `pa_lines`, so an older log simply has none.
 The organizations' slice A1a (2026-12-01) adds Z4: the country's organizations by stage, by archetype, by militancy's
-band (0-24, 25-49, 50-74, 75-100) and those in their movement's uprising, keyed under `pa_lines` as Z3 is.
+band (0-24, 25-49, 50-74, 75-100) and those in their movement's uprising, keyed under `pa_lines` as Z3 is. Slice A1b
+(2026-12-02) adds Z5: the state's actions against its organizations, the requests it granted, the verdicts and the
+answers to terms since the last report, by ledger code (`n_org_<name>`), keyed the same way.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -635,6 +637,28 @@ PA_LEDGER = {
     366: ("outcome", "joins its movement's uprising"),
     367: ("outcome", "is defeated with its movement's uprising"),
     368: ("outcome", "comes to power with its movement's uprising"),
+    # Organizations A1b (the organizations design § 10.2, § 10.5, § 21.20; te_pa_osa_effects.txt): the state's actions
+    # and the requests it grants (the state's), a verdict, an answer to terms and a broken pledge (outcomes), an
+    # exposure and recognition lapsing (thresholds), and the organization's own Rally (routine).
+    370: ("state", "is put under inquiry by the government"),
+    371: ("state", "is recognized by the government"),
+    372: ("state", "has its recognition revoked by the government"),
+    373: ("state", "is banned by the government"),
+    374: ("state", "has its ban lifted by the government"),
+    375: ("state", "has its leaders prosecuted"),
+    376: ("outcome", "has its leaders convicted"),
+    377: ("outcome", "has its leaders acquitted"),
+    378: ("state", "is swept by the state"),
+    379: ("threshold", "has its network exposed"),
+    380: ("threshold", "has its armed wing exposed"),
+    381: ("state", "is answered with Emergency Measures by the government"),
+    382: ("state", "sees the government lift its Emergency Measures"),
+    383: ("outcome", "accepts the government's terms"),
+    384: ("outcome", "refuses the government's terms"),
+    385: ("state", "agrees to hold back for three years"),
+    387: ("state", "lays down its arms at the government's request"),
+    388: ("outcome", "has the amnesty's pledge broken by the government"),
+    389: ("threshold", "loses its recognition"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -645,13 +669,22 @@ PA_COUNTERS = PA_TIERS + ["unknown", "secret"]
 # movement disbanded (the record waiting). Their lines are written only once the system has run a quarter in the
 # country (te_pa_ma_attach's guard), so a game's first movements are in Z3's actors and not in attached.
 PA_MA_COUNTERS = {"attached": 340, "reformed": 341, "suspended": 342}
-# Organizations A1a (the organizations design § 21.21; the soak of 2026-12-02 could not count them): an organization's
-# stage lines and its uprising's, counted by code beside their tier's count and printed in Z4 (te_aip_n_pa_org_<name>,
-# as n_org_<name>), so a soak reads the ladder's traffic by year.
+# Organizations A1a and A1b (the organizations design § 21.21; the soak of 2026-12-02 could not count them): an
+# organization's lines, counted by code beside their tier's count (te_aip_n_pa_org_<name>, as n_org_<name>). Its stage
+# lines and its uprising's (360 to 368) print in Z4, so a soak reads the ladder's traffic by year; the state's actions
+# against it, its requests granted, a verdict and an answer to terms (370 and up, slice A1b) print in Z5, a line of their
+# own (Z4 with them ran past the probe's 1,500 characters), so a soak reads what an AI government did with its
+# organizations (the AI quarter, § 15).
 PA_ORG_COUNTERS = {
     "militant": 360, "underground": 361, "armed": 362, "disarmed": 363, "surfaced": 364, "lawful": 365,
     "uprising": 366, "defeated": 367, "power": 368,
+    "inquiry": 370, "recognize": 371, "revoke": 372, "ban": 373, "lift": 374, "prosecute": 375, "convicted": 376,
+    "acquitted": 377, "sweep": 378, "emergency": 381, "terms_yes": 383, "terms_no": 384, "hold": 385, "arms": 387,
+    "breach": 388,
 }
+# Z4 prints the stage and uprising lines, Z5 the state's answers (the split above).
+PA_ORG_STAGE_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code < 370]
+PA_ORG_ANSWER_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code >= 370]
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
 PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
 # Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
@@ -1928,9 +1961,12 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
         + [orgs(f"pa_org_a{n}", f"te_pa_gen_org_arch = {n}") for n in range(1, 5)]
         + [orgs(f"pa_org_m{lo}", f"te_pa_v_mil >= {lo} te_pa_v_mil < {hi}") for lo, hi in PA_ORG_MIL_BANDS]
         + [orgs("pa_org_cw", "var:te_pa_org_cw ?= 1")]
-        + [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_COUNTERS]
+        + [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_STAGE_COUNTERS]
     )
-    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized)]
+    # Z5, the state's answers (slice A1b): its actions against its organizations, their requests granted, a verdict and
+    # an answer to terms, since the last report (a line of its own: Z4 with them ran past the probe's 1,500 characters).
+    answered = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_ANSWER_COUNTERS]
+    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized), ("Z5", answered)]
 
 
 def pa_values() -> str:
