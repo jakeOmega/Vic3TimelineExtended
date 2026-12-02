@@ -65,7 +65,10 @@ Electric Arc Process, Aluminum Substitution and Chromium Substitution in Steel
 Mills use 10 coal per level. Electric Arc Process also uses 50 electricity;
 the two substitution methods use 170 electricity. Their lower coal use cuts
 emissions, while electricity from fossil plants adds emissions elsewhere in
-the market.
+the market. Basic Oxygen Steelmaking (era 7) goes the other way: 70 coal and
+30 electricity a level, so it makes steel cheaply and emits seven times what
+Chromium Substitution does. Hydrogen Direct Reduction (era 9) burns no coal
+at all and uses 240 electricity a level.
 
 Warming does not wear off. The anomaly falls only in a year when the world as a
 whole captures more carbon than it emits. Cutting your emissions slows the rise;

@@ -1074,6 +1074,9 @@ pmg_carbon_capture_steelmaking_process = {
 		pm_carbon_capture_1_steelmaking_process_coal30_oil0
 		pm_carbon_capture_2_steelmaking_process_coal30_oil0
 		pm_carbon_capture_3_steelmaking_process_coal30_oil0
+		pm_carbon_capture_1_steelmaking_process_coal70_oil0
+		pm_carbon_capture_2_steelmaking_process_coal70_oil0
+		pm_carbon_capture_3_steelmaking_process_coal70_oil0
 	}
 }
 
