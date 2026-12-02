@@ -704,6 +704,21 @@ nuclear_crisis.4 = {
 				}
 				factor = 0.2
 			}
+			# From a taboo of 30, an enemy able to answer (owner, 2026-12-02):
+			# one warhead on a city disarms nobody, so only a war for our
+			# survival we are losing, and then a tenth as likely
+			# (nd_taboo_ai_last_resort_factor, a literal here).
+			modifier = {
+				trigger = {
+					nd_ai_answer_restrains = { ENEMY = scope:nd_target }
+					NOT = { nd_ai_last_resort_against = { ENEMY = scope:nd_target } }
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = { nd_ai_answer_restrains = { ENEMY = scope:nd_target } }
+				factor = 0.1
+			}
 			modifier = {
 				trigger = { NOT = { nd_ai_nuclear_use_justified = { ENEMY = scope:nd_target } } }
 				factor = 0
@@ -1047,6 +1062,19 @@ nuclear_crisis.7 = {
 			modifier = {
 				trigger = { NOT = { nd_faces_retaliation_from = { ENEMY = scope:nd_target } } }
 				add = 3
+			}
+			# As .4.g: from a taboo of 30, an enemy able to answer only as a
+			# last resort, a tenth as likely (owner, 2026-12-02).
+			modifier = {
+				trigger = {
+					nd_ai_answer_restrains = { ENEMY = scope:nd_target }
+					NOT = { nd_ai_last_resort_against = { ENEMY = scope:nd_target } }
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = { nd_ai_answer_restrains = { ENEMY = scope:nd_target } }
+				factor = 0.1
 			}
 			modifier = {
 				trigger = { NOT = { nd_ai_nuclear_use_justified = { ENEMY = scope:nd_target } } }
