@@ -4,12 +4,14 @@ A movement actor runs the firms' shared definitions with a political movement as
 for a company and not for a political movement returns 0 there with no log line. So a movement actor's path is proved
 here, by scripts/analysis/pa_actor_reach.py, not by a clean log:
 
-- from the movement roots (MA_ROOTS, which each slice extends), entering only the movement's side of a kind gate
-  (te_pa_is_ma), nothing reached is bound to a company: no company-only engine token, company or building type,
+- from the movement roots (MA_ROOTS, which each slice extends: a definition, or a walk's body in one, named
+  <definition>@<iterator>#<n>), entering only the movement's side of a kind gate (te_pa_is_ma), nothing reached is
+  bound to a company: no company-only engine token, company or building type,
   per-type generated name or company-type index; no variable read on the actor that only the firm's side writes; no
   walk over companies; no timed mark on the actor (a days/months/years variable never expires on a movement);
 - every walk over companies in the system is classed in the walk table (WALKS, § 7.3), and the table has no row no walk
-  matches, so a builder who adds a walk classes it;
+  matches, so a builder who adds a walk classes it; each walk classed S2 has its sibling over the country's political
+  movements beside it, and the sibling's body is a movement root;
 - no firm's path calls a movement actor's own definitions (te_pa_ma_*, te_pa_gen_ma_*) outside the movement's side of a
   kind gate or a political movement's scope (§ 7.7, 1);
 - the classifier still classes the inventory's twenty definitions checked by hand as the hand did, and finds each kind
@@ -47,6 +49,16 @@ MA_ROOTS = {
     "te_pa_gen_ma_temper_patern": PM,
     "te_pa_gen_ma_temper_attach": PM,
     "te_pa_gen_ma_hosted": PM,
+    # S2: a movement actor's own turn and quarter (te_pa_ma_effects.txt), and the bodies of the five sibling walks
+    # (§ 7.3), each rooted as <definition>@<iterator>#<n>, so what a walk does to the movement before the call is held
+    # too (the turn's countdown, the rows' rebuild, the teardown's)
+    "te_pa_ma_turn": PM,
+    "te_pa_ma_quarter_one": PM,
+    "te_pa_monthly@every_political_movement#1": PM,
+    "te_pa_quarter@every_political_movement#1": PM,
+    "te_pa_rows_check@any_political_movement#1": PM,
+    "te_pa_rows_check@every_political_movement#1": PM,
+    "te_pa_teardown@every_political_movement#1": PM,
 }
 
 # (kind, definition, what) -> why it may stand.
@@ -55,6 +67,44 @@ ALLOW = {
         "A relief line's raise of the Funds cap, written only by the relief quarter: relief is the firm's own (chassis "
         "§ 7.5), so the field is never set on a movement actor, and te_pa_rl_cap_raise_value reads it guarded "
         "(has_variable), as 0: a movement actor's cap is five years' dues (S1, te_pa_ma_dues_quarter).",
+    # S2. The record's marker and its goal, which a movement actor's record gets from S4's attach (te_pa_ma_attach,
+    # § 7.4: te_pa_init, and te_pa_goal at 0); until then only a hand-armed record holds them. S4's roots write both, so
+    # these two rows go unused then and the test asks for their removal.
+    ("databound", "te_pa_quarter@every_political_movement#1", "var:te_pa_init"):
+        "The movement walks' limit (has_variable = te_pa_init): the record's marker, which S4's attach writes on a "
+        "movement actor and nothing before it does, so on main the walks find none (§ 8, S2).",
+    ("databound", "te_aip_pa_ledger", "var:te_pa_goal"):
+        "A movement actor holds no goal until S4's attach writes te_pa_goal 0 and S5 brings its goals (codes from 301). "
+        "Every read on its path is guarded: the AI probe's (has_variable, te_aip_pa_ledger) and the strength module's "
+        "buying order (var:te_pa_goal ?= N, te_pa_strength_buy_order), whose fixed order a goalless actor takes.",
+    # S2. The strength module's quarter and the roll-over (te_pa_ma_quarter_one, te_pa_ma_turn) read what only a firm's
+    # own modules write. Each read is guarded and reads 0 or nothing on a movement actor, which holds no holding, no
+    # concession and no verb until S5.
+    ("databound", "te_pa_v_cn_upk_sum", "var:te_pa_cn_upk_sum"):
+        "What a firm's concessions need of its Funds (te_pa_cn_strength_step): read through its guarded value, and only "
+        "behind te_pa_v_cn_n > 0 in te_pa_st_reserve_value. A movement actor holds no concession (chassis § 7.5: "
+        "abroad is the firm's own), so the reserve reads none.",
+    ("databound", "te_pa_strength_rollover", "var:te_pa_short_of_funds"):
+        "The turn's shortage mark (te_pa_note_short), set only in a firm's verb lists: read as has_variable. A movement "
+        "actor takes no verb until S5, so it is never short and its roll-over runs, buying nothing while it holds no "
+        "holding (te_pa_strength_buy reads each holding's strength above 0 first).",
+    # S2. Standing's neutral value in force (te_pa_stand_anchor, te_pa_stand_after_quarter) sums the firm's six terms
+    # through their guarded values (te_pa_v_sn_<term>). A movement actor's Standing drifts to its base (chassis § 7.5:
+    # "Standing at its base (no terms)"): each reads 0, so its anchor is te_pa_stand_neutral, 50. S5 writes labor's terms
+    # through the same fields, and these rows go unused then.
+    ("databound", "te_pa_v_sn_cartel", "var:te_pa_sn_cartel"):
+        "A firm's cartel term of Standing (te_pa_stand_terms_write): guarded, 0 on a movement actor, which holds no cartel.",
+    ("databound", "te_pa_v_sn_climate", "var:te_pa_sn_climate"):
+        "A firm's political-climate term of Standing: guarded, 0 on a movement actor until S5 writes labor's (the design's "
+        "§ 7.5: the climate term turned round, for one).",
+    ("databound", "te_pa_v_sn_employ", "var:te_pa_sn_employ"):
+        "A firm's employment term of Standing (its seat's employment): guarded, 0 on a movement actor.",
+    ("databound", "te_pa_v_sn_price", "var:te_pa_sn_price"):
+        "A firm's price term of Standing (its good's price): guarded, 0 on a movement actor, which makes no good.",
+    ("databound", "te_pa_v_sn_town", "var:te_pa_sn_town"):
+        "A firm's company town term of Standing: guarded, 0 on a movement actor, which holds no town.",
+    ("databound", "te_pa_v_sn_wage", "var:te_pa_sn_wage"):
+        "A firm's wage term of Standing (the wage share at its works): guarded, 0 on a movement actor, which has no works.",
 }
 
 # The walk table (§ 7.3): every walk over companies, or over a list of them, in a Private Actors definition, by its
@@ -68,9 +118,10 @@ ALLOW = {
 #   own        in a module that is the firm's own (the trust, technology, the workforce, relief, abroad, rivals, the
 #              generated law tooltip): stays a company walk
 WALKS = {
-    # S2: the chassis walks a movement actor too (§ 7.3: 6 sites in 4 definitions). te_pa_monthly's second walk, the
-    # record walk, gets S4's attach walk beside it rather than a sibling.
-    "te_pa_monthly": {"every_company": ["S2", "S2"]},
+    # S2: the chassis walks a movement actor too (§ 7.3: 6 sites in 4 definitions; S2 wrote five siblings, each a root
+    # in MA_ROOTS, test_each_s2_walk_has_its_movement_sibling). te_pa_monthly's first walk, the record walk, gets S4's
+    # attach walk beside it rather than a sibling; its second, the turn's countdown, has S2's.
+    "te_pa_monthly": {"every_company": ["S4", "S2"]},
     "te_pa_quarter": {"every_company": ["S2"]},
     "te_pa_rows_check": {"any_company": ["S2"], "every_company": ["S2"]},
     "te_pa_teardown": {"every_company": ["S2"]},
@@ -219,11 +270,27 @@ class ReachTest(unittest.TestCase):
     def test_every_root_is_defined(self):
         for name in MA_ROOTS:
             with self.subTest(root=name):
-                self.assertIsNotNone(self.m.get(name), name)
+                self.assertTrue(reach.root_defined(self.m, name), name)
 
     def test_every_company_walk_is_in_the_walk_table(self):
         found = reach.check_walk_table(self.m, WALKS)
         self.assertEqual([str(f) for f in found], [], "class each new walk over companies in WALKS (chassis § 7.3)")
+
+    def test_each_s2_walk_has_its_movement_sibling(self):
+        """§ 7.3: each company walk the table classes S2 has a walk over the country's political movements of the same
+        form in its definition (an every_company an every_political_movement, an any_company an
+        any_political_movement), and each such sibling's body is a movement root, so the reach holds it."""
+        movement = reach.movement_walks(self.m)
+        for name, row in WALKS.items():
+            for it, classes in row.items():
+                if not isinstance(classes, list) or "S2" not in classes:
+                    continue
+                sibling = it.replace("_company", "_political_movement")
+                want = classes.count("S2")
+                with self.subTest(definition=name, iterator=it):
+                    self.assertGreaterEqual(movement.get(name, {}).get(sibling, 0), want)
+                    for n in range(1, want + 1):
+                        self.assertIn(f"{name}@{sibling}#{n}", MA_ROOTS)
 
     def test_no_firm_path_enters_a_movement_actors_definition(self):
         found = reach.firm_side_findings(self.m)
