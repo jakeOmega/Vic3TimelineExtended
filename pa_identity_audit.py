@@ -32,8 +32,9 @@ definition it can name. It fails on:
     their people's share or homeland either); `change_pop_culture`, `change_pop_religion`, `move_pop`,
     `move_partial_pop`, `kill_population*` or `create_mass_migration`; a change of a law of a group that acts by kind
     of people (`copy_laws` included, and a law the audit cannot read); or a modifier that acts by kind of people,
-    added, removed or carried by an entity it starts (below); but where it decides only availability or price, a
-    read of its own organization's people is allowed (below);
+    added, removed or carried by an entity it starts (below). A read of the action's own organization's people
+    that decides only its availability or price fails here too: the owner allowed it (below), and the reviewed list
+    holds that, not a rule;
 (c) in the organizations' own doing: a verb (the `te_pa_orgv_*` effects and what they reach) and every other of
     their effects a state action does not reach (their turn, a stage's change, the deed's verdict, a journal entry of
     theirs; #2262's review): an identity argument to `add_radicals*`, `add_loyalists*`, `kill_population*`,
@@ -59,93 +60,6 @@ definition it can name. It fails on:
 (d) A read of identity in a trigger or a value (the organization's own movement's homeland, its people's acceptance)
 is allowed outside a state action, and a verb may choose a state by its own movement's homeland (Disobedience,
 Parallel Administration): only the forms above fail.
-
-**Availability and price** (decided by the owner, 2026-12-02: "I think this is fair to allow, I think."): a state
-action may read its own organization's people where that decides only whether it can be taken or what the government
-pays, never whom or what its effect acts on or how hard. How the audit tells them apart, by position, not by name:
-
-- The gates (`gate_roots`): a scripted GUI's, button's, decision's or interaction's GATE_FIELDS (`is_shown`,
-  `is_valid`, `possible`, `ai_chance`, ...); a country event's own `trigger` and an option's `trigger`,
-  `show_as_unavailable` and `ai_chance` (a state event's are its effect's: its root is a state); in the AI's own
-  decision (`te_pa_org_ai_*` and STATE_NAMES) the limits of an `if` / `else_if` / `else` chain every branch of which
-  only takes actions (ACTION_PREFIXES, ACTION_NAMES; a `te_pa_org_ai_*` helper counts only if it too only takes
-  actions) and keeps its books; and the prices: the multiplier and term of a modifier every line of which is a cost
-  of the sign the government pays (`cost_modifiers`: COST_TYPES, COST_SIGN) under a multiplier read as 0 or more, the
-  `BY` handed to `te_pa_favor_set` in the organization's own scope while its body uses it for Favor alone (FAVOR_SINKS;
-  else `b_price`) and read as 0 or less, the value of `add_treasury` in the government's own scope read as 0 or less,
-  and the limits of a ladder every branch of which only adds or removes such a modifier (the literal multipliers a
-  timed modifier needs; in the government's own scope too), removing only what it adds again. A chain's limits decide
-  every branch, the `else` too: one branch that does anything else makes them all the effect's. A gate that saves what
-  it found (a temporary scope a trigger saves, a temporary list) is no gate (#2277's review).
-- A price's sign (#2277's second review, `value_sign`): read from the value's text, a literal, a script value followed
-  through its copies or an inline block, through `add`, `subtract`, `multiply`, `divide`, the clamps `min` and `max`,
-  `abs`, an `if` chain's branches, an iteration's sum and a scope block's body; anything else (a variable, an engine
-  figure, a parameter) may be either sign, so only a clamp after it makes it a price. A reward in a price's place
-  (authority given back, money or Favor received, a branch that lifts a standing cost) is not a price: the
-  coordinator's reading of 2026-12-02 of the owner's sentence, theirs to change.
-- The state actions' reach is walked twice: with the gates (`bg`) and without them (`be`). What only the first
-  reaches decides availability or price alone and is held to the availability rule; what the second reaches is held
-  to (b), whatever else also reaches it (a value that is a price in one place and a size in another is a size). A
-  state action's own trigger or value (`te_pa_osa_*`) that another system outside the organizations' reach names
-  anywhere but in a gate stays under (b), with what it reaches.
-- The availability rule: an identity read passes only when its subject (`key = X`, or the block's `target` or
-  `this`) is an organization's own people: a `culture` or `religion` link of the scope that names the organization
-  the action acts on (ORG_ANCHOR: `scope:te_pa_act_firm`, `scope:te_pa_org_ev_mv`, the row's `var:te_pa_r_firm`), or
-  `culture` / `this.culture` / `prev.culture` in an iteration over the country's organizations (one testing
-  `te_pa_osa_is_org` or `te_pa_osa_live`). A named people fails here as everywhere (a), and so does a read whose
-  subject is anything else: another movement's or country's people (a key that is another's link included,
-  `scope:te_pa_state.mass_migration_culture = ...`), a bare saved scope or variable, the current scope's own
-  (`pop_acceptance`, a bare `culture` outside an iteration over organizations), an iteration over cultures.
-- Where the read is made (#2277's review, `b_scope`): in the government's own scope or a movement's, an existence
-  test (`any_*`, and in a script value an iteration, which sums) and the links below one included. The walk goes out
-  from the read to the first scope that names one thing wherever it is read: `scope:te_pa_home` (the government), an
-  anchor (a movement), or `root`, which is the government only where every top that reaches it is a country's (a
-  button of `scope = country`, a decision, a country event, a journal entry, an effect every caller of which is one; an
-  on-action of a state, a pop, a character ... by its name, a custom one by its parents'). `owner`, the row's bare
-  `var:te_pa_r_firm` and a walk over movements its limit holds to the organizations are relative: the walk goes on past
-  them (`owner` inside an iteration over a country's own states, groups or movements is that country again). Never in
-  a state, a pop, a character, an interest group, another country, a saved scope, a variable or a named place (`s:`,
-  `c:`, `sr:`; an existence test naming one too), and never in an existence test narrowed to one target by a condition
-  beside the read other than a count, a share, `is_incorporated` or another read of a people (EXIST_ALLOWED;
-  `is_capital`, `this = scope:...`, a variable, a stored list, a call): a read there relates the people to a thing the
-  effect may act on, so availability there chooses whom it reaches (a button offered only in the clicked state where
-  they live) and a price there is a discount on a target by its people. A read at a definition's own top is judged at
-  each of its calls (a scripted effect's anywhere, a trigger's or a value's in the state actions' reach; the calls the
-  reach resolved through a parameter or a pattern among them), the walk carried on through the call; one of the state
-  actions' own tops no readable call reaches is judged as a top, any other definition fails closed. The action offered
-  only for a target where the organization's people live stays forbidden: the coordinator's reading of 2026-12-02 of
-  the owner's sentence, theirs to change.
-- The anchors and the trusted names (`anchor_flags`, `b_anchor`): `te_pa_act_firm`, `te_pa_org_ev_mv`, `te_pa_org_mv`
-  and `te_pa_fv_ai_firm` are saved only from an actor (ANCHOR_SAVE_SCOPES; a walk over movements its limit holds to the
-  organizations; a walk over companies) or at the top of a definition every caller of which reaches it so (none that no
-  readable call reaches, unless it is one of the organizations' own), anywhere in the mod; `te_pa_row` is never saved
-  by script (the GUI passes it); the row's `te_pa_r_firm`, the firms' `te_pa_ih_firm` and the record's own mark
-  `te_pa_init` are written by their builders alone (PINNED_VARS, INIT_WRITERS); the row's builders (ROW_WRITERS) are
-  never called in a pop's, a state's, a character's, a group's or a country's scope. A name is read unquoted, and one
-  built from a parameter as each call makes it. A walk over movements is held to the organizations by one of the
-  record's tests (ACTOR_TESTS), `has_variable = te_pa_init`, or a variable the run finds written only in an actor's
-  scope or with the record (`actor_marks`: `var:te_pa_org_cw ?= 1`); a mark a sweep puts on every movement is not one.
-  A new source is added to the lists on purpose (the test names them).
-- A journal entry, a scripted button or a scripted progress bar a state action starts is read whole (#2277's second
-  review): its `outcome` blocks, `current_value`, `is_progressing`, its bar's progress and its buttons (followed), all
-  but its cosmetic fields (ENTITY_COSMETIC); `scaling_modifiers_while_active` adds its modifiers as
-  `modifiers_while_active` does.
-- The AI's books (`books_flags`, `b_books`): a variable, list or saved scope that a branch of the AI's own decision
-  writes, where the chain's limits read the people, may not be read by a state action where an effect acts: what the
-  gate decided may not then choose whom an effect reaches.
-
-What it cannot tell, and fails closed on: an `if` in an effect that is not the AI's decision or a price ladder (any
-branch inside an effect is the effect's, whatever it then does); a price handed on through a variable (the store is an
-effect's position); a cost type outside COST_TYPES; a price whose sign it cannot read; a gate field the lists do not
-name; an event's descriptions (`triggered_desc`), which are text but not a gate; the scope of a file outside the
-definitions (an on-action) that fires an event whose gates read the people; a definition reached only through a call
-it cannot read. What it trusts, for review: that `scope:te_pa_home` is the government (it is saved in many places,
-other countries' on-actions among them); that a `te_pa_osa_*` or `te_pa_ofv_*` effect an AI branch takes acts on the
-organization (its own body is held to (b)); that the record's tests and builders mean what their names say; that the
-country's mirror of a record (`te_pa_mam_*`) is written only by the record's own script; an on-action's scope from its
-name; an AI weight (`ai_chance`) the people size, which may favour or rule out an action for some people (availability
-by the owner's decision); and another system's own selection by a helper the organizations' availability also reads
-(another system's effect is not a state action; rule (d) allows the organizations' own reads outside one).
 
 **Vanilla's definitions** (#2258): a call of a vanilla scripted effect, trigger or script value is followed into the
 snapshot with the same rules, carrying the call's arguments; a vanilla definition whose file the mod replaces (same
@@ -183,16 +97,34 @@ reads elsewhere to act by kind (review of any new type: `acts_by_kind`'s words, 
 `modifier_type_definitions`); an ideology given to a character or a group, a diplomatic action, a building's methods
 changed later by the player.
 
+**Availability and price** (decided by the owner, 2026-12-02; held by the reviewed list since the coordinator's
+decision of the same day). The owner, asked "whether a government action may read an organization's own people when
+deciding only its availability or price, and never whom it affects": "I think this is fair to allow, I think." No
+rule tells such a read from one that targets: two break-it reviews of a rule for it (#2277) found 34 of 64 and then 63
+of 67 forbidden forms passing it (a read made in the clicked state, through `owner` or `root` of a foreign scope, in
+an existence test narrowed to one target, behind a call the text does not spell, through a name filled from a pop, in
+a reward in a price's place, in the AI's bookkeeping). The rule and the forms it pinned are kept on the branch
+`pa7-audit-avail-rule`. So the audit flags every such read under (b), and the coordinator, after reading it against
+AVAILABILITY_CHECKLIST, lists the flag in OWNER_ALLOWED with `decision = "availability_or_price"` and the owner's
+sentence quoted; a builder never adds an entry. test_pa_identity_audit.py pins the forms such an entry would be for.
+
+**Entities read whole** (#2277's reviews): a journal entry, a scripted button and a scripted progress bar an action
+starts are read whole (WHOLE_ENTITIES): its conditions, its `outcome` blocks, `current_value`, `is_progressing`, its
+button and bar (followed), and `scaling_modifiers_while_active`'s modifiers, all but its cosmetic fields. Reading only
+`immediate`, `effect` and `on_*` let an action start an entry whose 1.15 outcome or button acted by kind.
+
 No comment suppresses a flag (the design: `where=None`). A flag the owner has allowed is listed in OWNER_ALLOWED with their
-words and the date (the owner, 2026-12-02), and the report prints the list; `--strict` exits 1 on any other flag and
-on an entry that lacks a field or matches no live flag. A token scan of `common/`
+words, the decision it rests on (OWNER_DECISIONS) and the date (the owner, 2026-12-02), and the report prints the list
+with the checklist; `--strict` exits 1 on any other flag and on an entry that lacks a field, rests on no decision of
+the owner's or matches no live flag. A token scan of `common/`
 and `events/` that reads past a stray closing brace as the engine does (an unclosed brace is `mod_structure_audit`'s:
 the engine drops the rest of the file); culture and religion keys from `vanilla_parsed/` and the mod's own
 `common/cultures` and `common/religions`, discrimination traits and their groups likewise; the laws' groups from
 `vanilla_parsed/` and the mod's `common/laws`; the engine's identity triggers, effects and iterators by name (any
 outside the mod's `te_` names holding culture, religion, homeland, acceptance, discrimination or heritage).
-test_pa_identity_audit.py holds a fixture of each forbidden form and each allowed one, and every evasion its
-reviews found (#2277's first review: X01 to X89; its second: Y01 to Y67, and ten builders' uses beside them).
+test_pa_identity_audit.py holds a fixture of each forbidden form and each allowed one, and every evasion its two
+reviews found and the two #2277 reviews' batteries (`test_fixtures/pa_identity/review_forms.json`: X01 to X89, Y01 to
+Y67), none of which the audit lets pass.
 """
 from __future__ import annotations
 
@@ -284,141 +216,6 @@ SLOT_KEY = re.compile(r"^te_pa_mai(?:\d+|\$[A-Za-z0-9_]+\$)_who$")
 # included). No script may read one (`a_display`): only loc and the GUI do, so a copy never selects anyone.
 DISPLAY_KEYS = ("te_pa_l_who", "te_pa_r_who")
 DISPLAY_WORD = re.compile(r"(?<![A-Za-z0-9_])te_pa_[lr]_who(?![A-Za-z0-9_])")
-# Availability and price (the owner, 2026-12-02: "I think this is fair to allow, I think."): a state action may read
-# its own organization's people where that decides only whether it can be taken or what the government pays, never
-# whom or what its effect acts on. The positions that decide availability (GATE_*), the price sites (PRICE_*), and the
-# AI's own decisions (AI_DECISION_*) are found by `gate_roots`; what they reach and nothing else reaches is held to the
-# availability rule (`_own_people_read`) instead of rule (b).
-# A scripted GUI's, a button's, a decision's or an interaction's fields that decide whether it shows or can be taken,
-# and whether the AI takes it
-GATE_FIELDS = {"is_shown", "is_valid", "ai_is_valid", "possible", "potential", "visible", "ai_chance", "ai_will_do",
-               "ai_potential"}
-# An event's own trigger, and an option's
-EVENT_GATES = {"trigger"}
-OPTION_GATES = {"trigger", "show_as_unavailable", "ai_chance"}
-# A price: a modifier every line of which is one of these (the government's authority, legitimacy, a group's approval:
-# what the actions of § 10.5 cost), its multiplier and its term; the Favor a call of te_pa_favor_set moves; the money
-# `add_treasury` moves. A modifier with any other line is an effect, and its multiplier the size of one.
-COST_TYPES = {"country_authority_cost_add", "country_legitimacy_base_add", "interest_group_approval_add"}
-PRICE_MODIFIER_ARGS = {"multiplier", "days", "months", "years"}
-PRICE_ARGS = {"te_pa_favor_set": {"BY"}}
-PRICE_EFFECTS = {"add_treasury"}
-# The AI government's own decision: its effects (`te_pa_org_ai_*`, the AI's half of the state's actions, and the two
-# STATE_NAMES) branch on what to do; a branch whose body only takes actions (ACTION_PREFIXES, ACTION_NAMES) and keeps
-# its books decides availability, and its limit is a gate. An iterator's limit or order there chooses whom: an effect.
-AI_DECISION_PREFIXES = ("te_pa_org_ai_",)
-ACTION_PREFIXES = ("te_pa_osa_", "te_pa_ofv_", "te_pa_org_ai_")
-ACTION_NAMES = ("te_pa_set_posture",)
-BOOKKEEPING = {"set_variable", "remove_variable", "te_pa_drop", "set_suppression", "custom_tooltip", "text"}
-# The organization a state action, its event or its row names: the read of its people goes through one of these
-# (`scope:te_pa_act_firm.culture`, `scope:te_pa_org_ev_mv.religion`, `scope:te_pa_row.var:te_pa_r_firm.culture`), or
-# through `this` / `prev` in an iteration over the country's organizations (a price summed over them).
-ORG_ANCHOR = re.compile(r"^(?:scope:(?:te_pa_act_firm|te_pa_org_ev_mv)|(?:scope:te_pa_row\.)?var:te_pa_r_firm)"
-                        r"\.(?:culture|religion)$")
-ORG_ITER = re.compile(r"^(?:every|any|random|ordered)_political_movement$")
-ORG_TESTS = ("te_pa_osa_is_org", "te_pa_osa_live")
-# Where a read of the organization's people may be made (#2277's review): in the government's own scope or in a political
-# movement's. A read made in a state, a pop, a character, an interest group, another country or a named place relates the
-# people to that thing, and the action's effect may act on it: availability there is the choice of whom the effect
-# reaches (a button offered only in the states of the people's homeland), and a price there is a discount on a target
-# by its people. An existence test (`any_*`) is a statement about the whole country and may hold the read, with the
-# links below it (`any_scope_state = { state_region = { is_homeland = ... } }`), unless it names a place or saves what
-# it found. A read at a definition's own top is made in its callers' scope and is judged at each call site.
-COUNTRY_SCOPES = {"scope:te_pa_home", "root", "ROOT", "owner"}
-MOVEMENT_SCOPES = {"scope:te_pa_act_firm", "scope:te_pa_org_ev_mv", "scope:te_pa_org_mv", "scope:te_pa_row",
-                   "var:te_pa_r_firm", "scope:te_pa_row.var:te_pa_r_firm"}
-# #2277's second review: which of these name one thing wherever they are read (a saved scope: the walk stops there) and
-# which are relative to where they are read (`owner` of a foreign state is a foreign country; `root` is a state in a
-# button of `scope = state`; the row's bare `var:te_pa_r_firm`, and a walk over a country's organizations, belong to the
-# scope around them): a relative step does not stop the walk out from a read, and `root` is the government only where
-# every top that reaches it is a country's.
-HOME_SCOPES = {"scope:te_pa_home"}
-ROOT_SCOPES = {"root", "ROOT"}
-RELATIVE_SCOPES = {"owner", "var:te_pa_r_firm"}
-ANCHORED_MOVEMENTS = MOVEMENT_SCOPES - {"var:te_pa_r_firm"}
-# An existence test may hold a read of the organization's people with these beside it (the read's own links, another
-# read of them, a count or share): any other condition can narrow it to one target the effect then acts on (the capital,
-# the clicked state through `this = scope:...`, a marked state), which makes it the per-target read it stands in for.
-EXIST_ALLOWED = {"count", "percent", "is_incorporated"}
-# An on-action's scope, from its name (a custom on-action takes its parent's, `on_actions = { ... }`): one of these words
-# makes it a state's, a pop's, a character's ... never a country's.
-ONACTION_NOT_COUNTRY = re.compile(r"(?:^|_)(?:state|pop|character|building|province|interest_group|movement|company|"
-                                  r"market|army|navy|battle|front|treaty)(?:_|$)")
-# a named place or country (a people by its land: `s:STATE_SILESIA`, `c:POL`, a strategic region, a province)
-PLACE_LITERAL = re.compile(r"(?<![A-Za-z0-9_])(?:c|s|sr|srs|p|cd):[A-Za-z0-9_]")
-# the engine links whose block is not a scope's (`modifier = { trigger = ... }` in an AI weight, a value's `value`)
-NOT_SCOPE_LINKS = {"modifier", "target", "type", "name", "parent", "group", "level", "color", "value"}
-# a block that saves what it found (a temporary scope in a trigger, a temporary list): never a gate
-SAVE_PREFIXES = ("save_", "add_to_")
-# Where the anchors are filled (#2277's review). The availability rule takes `scope:te_pa_act_firm`,
-# `scope:te_pa_org_ev_mv` and the row's `var:te_pa_r_firm` for the acted-on organization; a save of one of the first two
-# is allowed only from an actor (ANCHOR_SAVE_SCOPES: the row's actor, the firms' own variables; an iteration over the
-# country's actors, its limit holding it to their records, ACTOR_TESTS; an iteration over companies, which have no
-# people), or at the top of a definition every caller of which reaches it so. The row's `te_pa_r_firm` is written by
-# the row's own machinery alone (PINNED_VARS).
-ANCHOR_NAMES = ("te_pa_act_firm", "te_pa_org_ev_mv")
-ANCHOR_SAVE_SCOPES = {"var:te_pa_r_firm", "scope:te_pa_row.var:te_pa_r_firm", "scope:te_pa_act_firm",
-                      "scope:te_pa_org_ev_mv", "scope:te_pa_org_mv", "var:te_pa_ih_firm", "scope:te_pa_fv_ai_firm"}
-COMPANY_ITER = re.compile(r"^(?:every|any|random|ordered)_company$")
-# An iteration over movements walks the mod's actors when its limit holds it to their records: a conjunct that is one of
-# the record's own tests (ACTOR_TESTS) or `has_variable = te_pa_init`. Any other `te_pa_` mark is not enough (#2277's second
-# review): a mark the mod puts on a movement without a record (§ 14's challenger, `te_pa_mv_slot_chal_n`), one a sweep
-# puts on every movement, or a `te_pa_` test that holds for any movement would let a walk over vanilla's movements pass
-# for a walk over the organizations. A walk limited by vanilla's own facts alone (a movement's type, its support) is not.
-ACTOR_TESTS = ("te_pa_osa_is_org", "te_pa_osa_live", "te_pa_is_ma", "te_pa_gen_org_built")
-ACTOR_VARS = ("te_pa_init",)
-# The variables the audit run found written only in an actor's scope (`actor_marks`): a walk limited by one of them
-# (`var:te_pa_org_cw ?= 1`, which te_pa_org_month sets at a movement's turn) walks the organizations too. Set at the start
-# of each run's flags, empty outside one.
-_LIVE_ACTOR_VARS: set[str] = set()
-
-
-def _limit_vars(c: Node) -> str | None:
-    """The variable a condition requires a scope to hold, or None: `has_variable = X`, `exists = var:X`, `var:X ?= v`
-    (a missing variable fails the comparison)."""
-    k = c.key or ""
-    if k == "has_variable" and isinstance(c.value, str):
-        return c.value
-    if k == "exists" and isinstance(c.value, str) and c.value.startswith("var:") and "." not in c.value:
-        return c.value[4:]
-    if k.startswith("var:") and "." not in k and c.op in ("?=", "=", ">", ">=", "<", "<=", "!=") and \
-            isinstance(c.value, str):
-        return k[4:]
-    return None
-
-
-def _actor_limit(tests) -> bool:
-    """Whether a limit holds an iteration over movements to the mod's actors (ACTOR_TESTS, ACTOR_VARS, or a variable the
-    run found written only on them), as one of its own conditions."""
-    for c in _conjuncts(tests):
-        k = c.key or ""
-        if k in ACTOR_TESTS and c.value == "yes":
-            return True
-        var = _limit_vars(c)
-        if var and (var in ACTOR_VARS or var in _LIVE_ACTOR_VARS):
-            return True
-    return False
-
-
-ROW_WRITERS = ("te_pa_row_make", "te_pa_row_sync")
-# The other scope names the walk trusts (#2277's second review): each is filled only from an actor, as the two anchors
-# are (te_pa_org_mv by te_pa_org_month at a movement's turn, te_pa_fv_ai_firm from a walk over companies), or never by
-# script at all (te_pa_row, which the GUI passes); and the firms' te_pa_ih_firm, a holder an anchor is saved from, is
-# written by its list's own builder alone.
-ACTOR_SAVES = ("te_pa_org_mv", "te_pa_fv_ai_firm")
-GUI_ONLY_SAVES = ("te_pa_row",)
-# The record's own mark, `te_pa_init`, which every walk over the organizations trusts, is written only by the record's
-# builders: the record made, a movement attached to its type's record, the record read back from the country's mirror.
-# What they write beside it, in the movement's own scope, is the record's too (`actor_marks`).
-INIT_WRITERS = ("te_pa_make_record", "te_pa_ma_attach", "te_pa_gen_ma_mirror_read")
-PINNED_VARS = {"te_pa_r_firm": ROW_WRITERS, "te_pa_ih_firm": ("te_pa_fv_inv_list_open",), "te_pa_init": INIT_WRITERS}
-# The sign a price's line has when the government pays it (a modifier of the opposite sign rewards the action, and is
-# not a price: #2277's review leaves whether a reward may be read by people to the owner, and fails it meanwhile).
-COST_SIGN = {"country_authority_cost_add": 1, "country_legitimacy_base_add": -1, "interest_group_approval_add": -1}
-# te_pa_favor_set's `BY` is a price only while its body uses it for Favor alone (a set or a change of these variables)
-FAVOR_SINKS = ("te_pa_fv", "te_pa_favor")
-# A journal entry's conditions, which decide when what it runs runs: read with its script where an action starts one
-JE_TRIGGERS = {"is_shown_when_inactive", "possible", "complete", "fail", "invalid", "can_deactivate"}
 # (c) the tests that take a culture or religion: in a verb, one may compare only with its own movement's people or
 # the iterated pop's (a link through culture or religion), never with a bare saved scope or variable, which may hold
 # any people at all
@@ -532,8 +329,7 @@ MODIFIER_NON_LINES = {"icon", "name", "desc", "hidden", "decaying"}
 # The effects that start another entity with script or modifiers of its own: (its directory under common/ and its
 # table in vanilla_parsed/common, the block key that names it, or None for the bare value). What the entity runs
 # (`immediate`, `effect`, every `on_*` block, a journal entry's `modifiers_while_active`) is read as a definition the
-# action reaches, under the action's rules (a journal entry's conditions too, JE_TRIGGERS: they decide when what it
-# runs runs, #2277's review); its modifier blocks (every block whose key holds `modifier`, and a
+# action reaches, under the action's rules; its modifier blocks (every block whose key holds `modifier`, and a
 # building's production methods') are read as an added modifier's lines. An entity named through a scope or a
 # variable, or one neither the mod nor the snapshot defines, fails closed (`v_unresolved`).
 ENTITY_STARTS = {
@@ -557,16 +353,19 @@ ENTITY_VANILLA = {"journal_entries": "journal_entries.json", "decrees": "decrees
                   "production_methods": "pms.json", "institutions": "institutions.json",
                   "scripted_buttons": "scripted_buttons.json", "scripted_progress_bars": "scripted_progress_bars.json"}
 ENTITY_SCRIPT = re.compile(r"^(?:immediate|effect|on_[a-z_]+|modifiers_while_active)$")
-# A journal entry, a scripted button and a scripted progress bar an action starts are read whole (#2277's second review):
-# since vanilla 1.15 a journal entry's ends are its `outcome` blocks (`trigger`, `effect`, `effect_all_involved`), and
-# what decides them is its `current_value`, `goal_add_value`, `is_progressing`, its bar's progress and its buttons
-# (`scripted_button`, `scripted_progress_bar`, each followed). Only these cosmetic fields are left out.
+# A journal entry, a scripted button and a scripted progress bar an action starts are read whole (#2277's reviews): since
+# vanilla 1.15 a journal entry's ends are its `outcome` blocks (`trigger`, `effect`, `effect_all_involved`), what
+# decides them is its conditions (`possible`, `complete`, `fail`, `invalid` ...), `current_value`, `goal_add_value`,
+# `is_progressing`, its bar's progress and its buttons (`scripted_button`, `scripted_progress_bar`, each followed), and
+# `scaling_modifiers_while_active` adds modifiers as `modifiers_while_active` does. Reading only `immediate`, `effect`
+# and `on_*` let an action start an entry whose outcome or button acted by kind, or whose conditions read a people.
+# Only these cosmetic fields are left out.
 WHOLE_ENTITIES = ("journal_entries", "scripted_buttons", "scripted_progress_bars")
 ENTITY_COSMETIC = {"icon", "group", "name", "desc", "short_desc", "second_desc", "status_desc", "progress_desc",
                    "activation_description", "how_tutorial", "why_tutorial", "map_color", "map_color_second",
                    "map_tooltip", "widget", "highlight", "progress_texture", "glow_texture", "glow_line_texture",
                    "background_texture", "left_icon", "right_icon", "marker", "tags"}
-# a journal entry's fields that name another entity it runs
+# a journal entry's fields that name another entity it runs, in its scope
 ENTITY_LINKS = {"scripted_button": "scripted_buttons", "scripted_progress_bar": "scripted_progress_bars"}
 
 _TOKEN_RE = re.compile(r'"[^"\n]*"|[{}]|\?=|[<>!=]=?|[^\s{}<>!=?"]+')
@@ -597,12 +396,36 @@ class Flag:
 # a marker beside the code is the easiest thing to add by habit. An allowed flag is listed here instead, one place the
 # report prints in full. Each entry is a dict of OWNER_ALLOWED_FIELDS: the flag's definition (or entity, `<type>:<name>`),
 # its rule's code, its file, a phrase of its message (`says`, so a new flag of the same rule in the same definition is
-# not let through with it), the reason in a sentence, the date (YYYY-MM-DD) and the owner's words that allowed it,
-# quoted. A listed flag is reported as reviewed and does not fail `--strict`; an entry without each field, without a
-# quoted sentence of the owner's and a date, or that matches no live flag, fails it (`Stale`), so no exemption lingers.
-# test_pa_identity_audit.py names the entries too (EXPECTED_OWNER_ALLOWED), so one is added on purpose, in both places.
+# not let through with it), the reason in a sentence, the owner's decision it rests on (`decision`, a key of
+# OWNER_DECISIONS), the date (YYYY-MM-DD) and the owner's words that allowed it, quoted (they must quote that
+# decision's sentence). A listed flag is reported as reviewed and does not fail `--strict`; an entry without each
+# field, without a quoted sentence of the owner's and a date, resting on no decision of theirs, or that matches no live
+# flag, fails it (`Stale`), so no exemption lingers. test_pa_identity_audit.py names the entries too
+# (EXPECTED_OWNER_ALLOWED), so one is added on purpose, in both places. The coordinator adds an entry, after reading
+# the flagged script against AVAILABILITY_CHECKLIST where it rests on `availability_or_price`; a builder never does.
 OWNER_ALLOWED: tuple[dict, ...] = ()
-OWNER_ALLOWED_FIELDS = ("definition", "rule", "file", "says", "reason", "date", "owner")
+OWNER_ALLOWED_FIELDS = ("definition", "rule", "file", "says", "reason", "decision", "date", "owner")
+# The owner's decisions an entry may rest on, each with the sentence of theirs the entry's `owner` quotes:
+# - a false positive marked as reviewed (the owner, 2026-12-02, the words above);
+# - a state action's read of its own organization's people that decides only its availability or price (the owner,
+#   2026-12-02, asked "whether a government action may read an organization's own people when deciding only its
+#   availability or price, and never whom it affects"). Held by this list, not by a rule, since the coordinator's
+#   decision of the same day: two break-it reviews of a rule for it (#2277) found 34 of 64 and then 63 of 67 forbidden
+#   forms passing; the rule and its pinned forms are kept on the branch `pa7-audit-avail-rule`.
+OWNER_DECISIONS = {
+    "reviewed_false_positive": "The false positives aren't terrible if we can mark them as reviewed",
+    "availability_or_price": "I think this is fair to allow, I think.",
+}
+# What the coordinator checks before an `availability_or_price` entry: what both reviews showed no audit can hold.
+AVAILABILITY_CHECKLIST = (
+    "The read decides availability or price for the action as a whole, never per target: an action offered only where "
+    "the people live is refused (the coordinator's reading of \"never whom it affects\").",
+    "A price is a cost, never a reward (the coordinator's reading of \"what it costs\"): authority given back, "
+    "legitimacy or approval gained, money or Favor received, a standing cost lifted are rewards.",
+    "An AI weight sized by the people is a bounded factor on a base, never 0 and never forcing the choice.",
+    "The read is of the acted-on organization's own movement, reached from the action's own scope.",
+    "It is not one piece of a pattern that works as a campaign against a people.",
+)
 _QUOTED = re.compile(r'["\u201c][^"\u201d]{12,}["\u201d]')
 _DATE = re.compile(r"^20\d\d-[01]\d-[0-3]\d$")
 
@@ -623,6 +446,12 @@ def reviewed_problems(entry: dict) -> list[str]:
         out.append("`date` is not YYYY-MM-DD")
     if isinstance(entry.get("owner"), str) and entry["owner"].strip() and not _QUOTED.search(entry["owner"]):
         out.append("`owner` quotes no sentence of the owner's")
+    decision = entry.get("decision")
+    if isinstance(decision, str) and decision.strip():
+        if decision not in OWNER_DECISIONS:
+            out.append(f"`decision` names none of the owner's decisions ({', '.join(OWNER_DECISIONS)})")
+        elif isinstance(entry.get("owner"), str) and OWNER_DECISIONS[decision] not in entry["owner"]:
+            out.append(f"`owner` does not quote the decision it rests on (`{decision}`)")
     return out
 
 
@@ -663,8 +492,6 @@ class AuditResult(_AuditResult):
     vanilla_read: int = 0
     modifiers_read: int = 0
     entities_read: int = 0
-    # definitions a state action reaches for its availability or price alone, read under that rule
-    gates_read: int = 0
     law_groups: dict = field(default_factory=dict)
     # a flag is reviewed only by an entry of OWNER_ALLOWED (`apply_reviewed`), never by a comment in script
 
@@ -725,16 +552,6 @@ def walk(nodes, ancestors=()):
         yield n, ancestors
         if isinstance(n.value, list):
             yield from walk(n.value, ancestors + (n,))
-
-
-def walk_skip(nodes, skip: set, ancestors=()):
-    """`walk` without the nodes whose ids are in `skip`, or what they hold."""
-    for n in nodes:
-        if id(n) in skip:
-            continue
-        yield n, ancestors
-        if isinstance(n.value, list):
-            yield from walk_skip(n.value, skip, ancestors + (n,))
 
 
 def _words(nodes) -> set[str]:
@@ -1095,30 +912,6 @@ def engine_names(repo: str = REPO) -> set[str]:
     return _ENGINE_CACHE[key]
 
 
-_LINK_CACHE: dict = {}
-
-
-def scope_links(repo: str = REPO) -> set[str]:
-    """The engine's links from one scope to another (`capital`, `state_region`, `ruler`, `leader`, ...: a link whose
-    target is a scope, not a value), from the committed summary of its docs, less NOT_SCOPE_LINKS."""
-    path = os.path.join(repo, ENGINE_SUMMARIES[2])
-    key = _stamp([path])
-    if key not in _LINK_CACHE:
-        names: set[str] = set()
-        try:
-            with open(path, encoding="utf-8") as fh:
-                for line in fh:
-                    parts = line.split("|")
-                    if len(parts) > 3 and parts[0] and not line.startswith("#") and parts[2].strip() and \
-                            not parts[2].startswith("value") and parts[2].strip() != "flag":
-                        names.add(parts[1].strip())
-        except OSError:
-            pass
-        _LINK_CACHE.clear()
-        _LINK_CACHE[key] = (names | {"prev", "PREV", "from"}) - NOT_SCOPE_LINKS
-    return _LINK_CACHE[key]
-
-
 # --- static modifiers ---------------------------------------------------------------------------------------------------
 
 _STATIC_CACHE: dict = {}
@@ -1148,38 +941,6 @@ def load_static_modifiers(mod_path: str, vanilla_dir: str) -> dict[str, list[tup
     for name, lines in _STATIC_CACHE[key].items():
         out.setdefault(name, []).append(("vanilla:common/static_modifiers", lines))
     return out
-
-
-def _signed_cost(line: str, value) -> bool:
-    """Whether a modifier's line is a cost to the government: a COST_TYPES line of COST_SIGN's sign (a plain number)."""
-    if line not in COST_SIGN or not isinstance(value, str):
-        return False
-    try:
-        return float(value) * COST_SIGN[line] > 0
-    except ValueError:
-        return False
-
-
-def cost_modifiers(mod_path: str, vanilla_dir: str) -> set[str]:
-    """The static modifiers that are a price: every line of every copy (the mod's, and vanilla's through the snapshot)
-    one of COST_TYPES, of the sign the government pays (COST_SIGN). A modifier with any other line, or a line of the
-    other sign (a reward: authority given back, legitimacy or approval gained), is not."""
-    copies: dict[str, list[bool]] = {}
-    for node in _top_nodes(mod_path, "common/static_modifiers"):
-        lines = [c for c in node.value if c.key and c.key not in MODIFIER_NON_LINES]
-        copies.setdefault(node.key, []).append(bool(lines) and all(_signed_cost(c.key, c.value) for c in lines))
-    try:
-        with open(os.path.join(vanilla_dir, "common", "modifiers.json"), encoding="utf-8") as fh:
-            raw = json.load(fh)
-    except (OSError, ValueError):
-        raw = {}
-    for name, body in raw.items():
-        val = body[1] if isinstance(body, list) and len(body) == 2 else body
-        if isinstance(val, dict):
-            lines = [(k, v[1] if isinstance(v, list) and len(v) == 2 else v) for k, v in val.items()
-                     if k not in MODIFIER_NON_LINES]
-            copies.setdefault(name, []).append(bool(lines) and all(_signed_cost(k, v) for k, v in lines))
-    return {name for name, oks in copies.items() if oks and all(oks)}
 
 
 _ENTITY_CACHE: dict = {}
@@ -1379,18 +1140,6 @@ class Reach:
     names: set = field(default_factory=set)
     contexts: set = field(default_factory=set)
     unresolved: list = field(default_factory=list)
-    # the calls the mod's text does not spell (#2277's second review): (callee or event id, the calling definition, its
-    # kind, the call's ancestors, the call's node) for a name or an event id built from a parameter, which the reach
-    # resolved through a call's arguments or a pattern; and where each entity was started, the same way
-    dyn: list = field(default_factory=list)
-    entity_sites: dict = field(default_factory=dict)
-    seen_sites: set = field(default_factory=set)
-
-    def add_dyn(self, callee: str, caller: str, kind: str, anc, node) -> None:
-        key = (callee, caller, id(node))
-        if key not in self.seen_sites:
-            self.seen_sites.add(key)
-            self.dyn.append((callee, caller, kind, anc, node))
 
 
 def _event_ids(n: Node) -> list[str]:
@@ -1408,7 +1157,7 @@ def _event_ids(n: Node) -> list[str]:
 
 def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None = None,
           engine: set[str] | None = None, seeds=(), into: Reach | None = None,
-          entities: EntityTable | None = None, gates=None) -> Reach:
+          entities: EntityTable | None = None) -> Reach:
     """Every definition the roots reach. A call is followed with its arguments put in for the callee's `$X$` names
     (so a dispatch through a parameter, `$DO$ = { ... }`, reaches what it names); an event an effect fires is followed;
     a name still built from a parameter no argument resolves is followed to every definition it can name. A call into
@@ -1417,9 +1166,7 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
     followed: each is returned in `unresolved`. `seeds` are further (definition, arguments) to start from (a call
     from outside the reach, with its arguments), walked on into `into` where given. With `entities`, an entity an
     effect starts (ENTITY_STARTS: a journal entry, a decree, a trait, ...) is followed as a definition, and one that
-    cannot be read is returned in `unresolved`. With `gates` (`gate_roots` bound to the run's tables), what decides
-    only availability or price is left out (the effects' reach of the state's actions): each gate's block, and a price
-    handed to the cost machinery (PRICE_ARGS) as an argument."""
+    cannot be read is returned in `unresolved`."""
     callable_names = {n for n, (k, _f, _d) in defs.items() if k in ("effect", "trigger", "value", "event")}
     sorted_callable = sorted(callable_names)
     events = {n.split("#")[0] for n, (k, _f, _d) in defs.items() if k == "event"}
@@ -1456,8 +1203,7 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
         _kind, rel, node = defs[name]
         body = node.value
         nodes = body if isinstance(body, list) else [Node("value", "=", body, node.line)]
-        skip = gates(name, _kind, nodes, argd) if gates is not None and isinstance(body, list) else set()
-        for n, _anc in walk_skip(nodes, skip):
+        for n, _anc in walk(nodes):
             # an event's, a button's, a journal entry's or a started entity's own fields (`hidden = yes`,
             # `can_revolution_inherit = yes`, `complete = { NOT = { ... } }`) are not calls; what their blocks hold is
             field = not _anc and _kind in ("event", "sgui", "je", "entity")
@@ -1467,8 +1213,6 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
                     unresolved(name, rel, n.line, site,
                                f"fires `{ev2}`, an event the mod does not define: the snapshot holds no events, so "
                                "what it does cannot be read")
-                elif ev2 != ev and "$" not in ev2:
-                    out.add_dyn(ev2, name, _kind, _anc, n)
             if entities is not None and (n.key in ENTITY_STARTS or (
                     _kind == "entity" and not _anc and n.key in ENTITY_LINKS and isinstance(n.value, str))):
                 if n.key in ENTITY_STARTS:
@@ -1488,9 +1232,6 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
                     else:
                         if site is None:
                             entities.started_by.setdefault(ekey, set()).add((name, rel, n.line))
-                            if (ekey, name, id(n)) not in out.seen_sites:
-                                out.seen_sites.add((ekey, name, id(n)))
-                                out.entity_sites.setdefault(ekey, []).append((name, _kind, _anc, n))
                         follow(ekey, (), name, rel, n.line, site)
             for w, is_key in ((n.key, True), (n.value if isinstance(n.value, str) else None, False)):
                 if not w:
@@ -1498,15 +1239,10 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
                 w2 = _subst(w, argd)
                 if "$" not in w2:
                     if w2 in callable_names:
-                        if w2 != w:
-                            out.add_dyn(w2, name, _kind, _anc, n)
                         call_args = ()
                         if is_key and isinstance(n.value, list):
-                            # a price argument the gates left out (te_pa_favor_set's BY in the organization's own
-                            # scope) is blanked, so the callee's body does not carry it on
-                            priced = {c.key for c in n.value if id(c) in skip}
-                            call_args = tuple(sorted((c.key, "0" if c.key in priced else _subst(c.value, argd))
-                                                     for c in n.value if c.key and isinstance(c.value, str)))
+                            call_args = tuple(sorted((c.key, _subst(c.value, argd)) for c in n.value
+                                                     if c.key and isinstance(c.value, str)))
                         follow(w2, call_args, name, rel, n.line, site)
                     elif (engine is not None and "$" in w and is_key and w2 not in engine
                           and w2 not in CONTROL_KEYS and not w2.isupper() and not re.search(r"[:.@]", w2)
@@ -1532,7 +1268,6 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
                     rx = _pattern(w2)
                     patterns[w2] = _matching(w2, sorted_callable, rx) if rx else []
                 for c in patterns[w2]:
-                    out.add_dyn(c.split("#")[0], name, _kind, _anc, n)
                     follow(c, (), name, rel, n.line, site)
     return out
 
@@ -1544,7 +1279,6 @@ def _value_text(n: Node) -> list[str]:
 
 
 def _has_identity_link(word: str) -> bool:
-    word = _unquote(word)
     return any(seg.split(":")[-1] in IDENTITY_LINKS_ALL for seg in word.split("."))
 
 
@@ -1754,675 +1488,14 @@ def _law_of(value) -> str | None:
     return None
 
 
-def _cost_modifier(name: str | None, costs) -> bool:
-    """Whether a static modifier is a price: one of `cost_modifiers` (every line a cost of the government's, of the sign
-    it pays)."""
-    return bool(name) and name in costs
-
-
-# --- the sign of a price (#2277's second review) ---------------------------------------------------------------------
-# A price is what the government pays: a cost modifier's multiplier at 0 or more, money and Favor at 0 or less. Its sign
-# is read from the value's text: a literal, a script value (the mod's or vanilla's, followed), or an inline block, with
-# `add`, `subtract`, `multiply`, `divide`, `min` and `max` (sequential clamps), `abs`, the rounding operators and the
-# branches of an `if` chain or an iteration. Anything else (a variable, an engine figure, a parameter) may be either sign,
-# so a value that holds one is a price only when a clamp (`min = 0`, `max = 0`) fixes its sign after it: the audit fails
-# closed on what it cannot read, and a reward in a price's place (authority given back, money or Favor received) stays
-# forbidden (the coordinator's reading of 2026-12-02 of the owner's "what it costs").
-_ALL_SIGNS = frozenset({"-", "0", "+"})
-_NONNEG = frozenset({"0", "+"})
-_NONPOS = frozenset({"-", "0"})
-
-
-def _sign_of_number(word: str) -> frozenset | None:
-    try:
-        f = float(word)
-    except ValueError:
-        return None
-    return frozenset({"+" if f > 0 else "-" if f < 0 else "0"})
-
-
-def _sign_add(a: frozenset, b: frozenset) -> frozenset:
-    out = set()
-    for x in a:
-        for y in b:
-            if x == "0":
-                out.add(y)
-            elif y == "0" or x == y:
-                out.add(x)
-            else:
-                out |= _ALL_SIGNS
-    return frozenset(out)
-
-
-def _sign_mul(a: frozenset, b: frozenset) -> frozenset:
-    out = set()
-    for x in a:
-        for y in b:
-            out.add("0" if "0" in (x, y) else "+" if x == y else "-")
-    return frozenset(out)
-
-
-def _sign_neg(a: frozenset) -> frozenset:
-    return frozenset({"-": "+", "+": "-", "0": "0"}[x] for x in a)
-
-
-def value_sign(value, defs: dict, cache: dict, depth: int = 0) -> frozenset:
-    """The signs a value can take (a subset of {"-", "0", "+"}): a literal, a script value followed through its copies, an
-    inline block; everything the audit cannot read may be either sign."""
-    if isinstance(value, list):
-        return _block_sign(value, defs, cache, depth)
-    if not isinstance(value, str):
-        return _ALL_SIGNS
-    word = value.strip('"')
-    lit = _sign_of_number(word)
-    if lit is not None:
-        return lit
-    if depth > 12 or "$" in word or word not in defs or defs[word][0] != "value":
-        return _ALL_SIGNS
-    if word in cache:
-        return cache[word] if cache[word] is not None else _ALL_SIGNS
-    cache[word] = None  # a cycle reads as either sign
-    out: frozenset = frozenset()
-    for c in [word, *_copies(defs, word)]:
-        body = defs[c][2].value
-        out |= value_sign(body, defs, cache, depth + 1)
-    cache[word] = out or _ALL_SIGNS
-    return cache[word]
-
-
-def _block_sign(nodes, defs: dict, cache: dict, depth: int, start: frozenset = frozenset({"0"})) -> frozenset:
-    s = start
-    chain: list = []
-
-    def close_chain(s: frozenset) -> frozenset:
-        if not chain:
-            return s
-        outs = [_block_sign([c for c in m.value if c.key != "limit"], defs, cache, depth, s) for m in chain
-                if isinstance(m.value, list)]
-        if chain[-1].key != "else":
-            outs.append(s)
-        return frozenset().union(*outs)
-
-    for c in [*nodes, None]:
-        if c is not None and c.key in ("else_if", "else") and chain:
-            chain.append(c)
-            continue
-        s = close_chain(s)
-        chain = []
-        if c is None:
-            break
-        k = c.key or ""
-        if k == "if":
-            chain = [c]
-        elif k == "value":
-            s = value_sign(c.value, defs, cache, depth + 1)
-        elif k == "add":
-            s = _sign_add(s, value_sign(c.value, defs, cache, depth + 1))
-        elif k == "subtract":
-            s = _sign_add(s, _sign_neg(value_sign(c.value, defs, cache, depth + 1)))
-        elif k in ("multiply", "divide"):
-            s = _sign_mul(s, value_sign(c.value, defs, cache, depth + 1))
-        elif k == "min":
-            # a floor: the running value is at least this
-            floor = value_sign(c.value, defs, cache, depth + 1)
-            s = _NONNEG - ({"0"} if floor == {"+"} else set()) if floor <= _NONNEG else s | floor
-        elif k == "max":
-            # a ceiling: the running value is at most this
-            cap = value_sign(c.value, defs, cache, depth + 1)
-            s = _NONPOS - ({"0"} if cap == {"-"} else set()) if cap <= _NONPOS else s | cap
-        elif k == "abs" and c.value == "yes":
-            s = frozenset("+" if x == "-" else x for x in s)
-        elif k in ("round", "floor", "ceiling", "limit", "desc", "format", "save_temporary_value_as") or \
-                k.startswith("save_"):
-            continue
-        elif ITER.match(k) and isinstance(c.value, list):
-            body = [x for x in c.value if x.key not in ("limit", "order_by", "max", "min", "position",
-                                                        "check_range_bounds", "variable", "list")]
-            for _ in range(2):
-                s = s | _block_sign(body, defs, cache, depth, s)
-        elif isinstance(c.value, list) and k not in CONTROL_KEYS:
-            # a scope change (`scope:te_pa_home = { ... }`, `owner = { ... }`): its body goes on with the same value,
-            # if the scope is there
-            s = s | _block_sign([x for x in c.value if x.key != "limit"], defs, cache, depth, s)
-        else:
-            return _ALL_SIGNS
-    return s
-
-
-def _price_sign_ok(value, want: frozenset, defs: dict, cache: dict, argd: dict) -> bool:
-    """Whether a price's value has the sign the government pays (`want`): a missing multiplier is 1."""
-    if value is None:
-        return True
-    if isinstance(value, str):
-        value = _subst(value, argd)
-    return value_sign(value, defs, cache) <= want
-
-
-def _multiplier_ok(n: Node, defs: dict, cache: dict, argd: dict) -> bool:
-    """Whether a cost modifier's effect charges the government: its multiplier at 0 or more."""
-    mult = next((c.value for c in (n.value if isinstance(n.value, list) else []) if c.key == "multiplier"), None)
-    return _price_sign_ok(mult, _NONNEG, defs, cache, argd)
-
-
-def _holds_save(n: Node) -> bool:
-    """Whether a block saves what it finds (a temporary scope a trigger saves, a temporary list): a selection, never a
-    gate or an existence test."""
-    return isinstance(n.value, list) and any((x.key or "").startswith(SAVE_PREFIXES) for x, _a in walk(n.value))
-
-
-def _scope_step(node: Node, links, value_ctx: bool = False) -> str | None:
-    """What a block does to the scope: None (nothing: a control block, a gate field, an effect's, a trigger's or a
-    value's own block), "country" (`scope:te_pa_home`, the government wherever it is read), "root" (the top's own scope,
-    the government only where that top is a country's), "movement" (an organization's saved anchor), "rel" (a step
-    relative to the scope around it, which the walk goes on past: `owner`, the row's bare `var:te_pa_r_firm`, a walk over
-    movements its limit holds to the mod's actors, ACTOR_TESTS), "any" (an existence test; in a script value, an
-    iteration too, which sums over what it walks), or "other" (a saved scope, a variable, a named object, an iteration
-    in an effect, an iteration over movements that are not the mod's actors, a link to a state, a character, a
-    group ...)."""
-    key = node.key
-    if not key or key in CONTROL_KEYS or key.isdigit() or key in ("this", "THIS"):
-        return None
-    if key in HOME_SCOPES:
-        return "country"
-    if key in ROOT_SCOPES:
-        return "root"
-    if key in RELATIVE_SCOPES:
-        return "rel"
-    if key in ANCHORED_MOVEMENTS or ORG_ANCHOR.match(key):
-        return "movement"
-    if ORG_ITER.match(key):
-        tests = _limit_of(node) or (node.value if key.startswith("any_") and isinstance(node.value, list) else [])
-        if _actor_limit(tests):
-            return "rel"
-    if key.startswith("any_") or (value_ctx and ITER.match(key)):
-        return "any"
-    if ITER.match(key) or ":" in key or "." in key or key in links:
-        return "other"
-    return None
-
-
-# the blocks of a value: an iteration under one of these sums what it walks (`multiplier = { value = 0 every_... }`)
-VALUE_KEYS = {"value", "multiplier", "add", "subtract", "multiply", "divide", "min", "max", "BY"}
-
-
-def _chain(anc, links, value_ctx: bool = False, node: Node | None = None) -> tuple[list, str]:
-    """Walk out from a node (`node`, the read or the call) through its ancestors (`anc`, innermost last): the scope
-    changes met, innermost first, as (block, step, the path from it in to the node), up to the first that names one
-    thing wherever it is read (the government's `scope:te_pa_home`, `root`, an organization's anchor); and what stopped
-    the walk: "country", "root", "movement", or "top" (the definition's own scope). A relative step ("rel") is passed
-    and kept. In a script value (`value_ctx`), or under a value's block, an iteration sums and is read as an existence
-    test."""
-    out: list = []
-    value_ctx = value_ctx or any(a.key in VALUE_KEYS for a in anc)
-    path = list(anc) + ([node] if node is not None else [])
-    for i in range(len(anc) - 1, -1, -1):
-        a = anc[i]
-        step = _scope_step(a, links, value_ctx)
-        if step is None:
-            continue
-        if step in ("country", "movement", "root"):
-            return out, step
-        out.append((a, step, path[i + 1:]))
-    return out, "top"
-
-
-def _exist_ok(c: Node, links) -> bool:
-    """Whether a condition beside a read inside an existence test leaves it a statement about the whole country: a
-    count or share (EXIST_ALLOWED), another read of a kind of people (itself held to the rule), a value's arithmetic in a
-    script value's sum, or a link or a logic block that holds only these."""
-    k = c.key or ""
-    if k in EXIST_ALLOWED or k in VALUE_KEYS:
-        return True
-    if k in IDENTITY_ARGS or (IDENTITY_NAME.search(k) and not k.startswith("te_")):
-        return True
-    if isinstance(c.value, list) and (k in ("AND", "OR", "NOT", "NOR", "NAND", "if", "else_if", "else", "limit")
-                                      or (k in links and ":" not in k and "." not in k)):
-        return all(_exist_ok(x, links) for x in c.value)
-    return False
-
-
-def _existence_narrowed(a: Node, path: list, links) -> str | None:
-    """A condition inside an existence test, off the path to the read, that can narrow it to one target (`is_capital`,
-    `this = scope:...`, a variable, a modifier, a stored list, a call), or None (#2277's second review)."""
-    on_path = {id(x) for x in path}
-    inner = {id(x) for x in path[:-1]}
-
-    def visit(nodes) -> str | None:
-        for c in nodes:
-            if id(c) in on_path:
-                if id(c) in inner and isinstance(c.value, list):
-                    found = visit(c.value)
-                    if found:
-                        return found
-                continue
-            if not _exist_ok(c, links):
-                return c.key or (c.value if isinstance(c.value, str) else "?")
-        return None
-
-    if a.key and a.key.endswith(("_in_list", "_in_global_list")):
-        return "a stored list"
-    return visit(a.value) if isinstance(a.value, list) else None
-
-
-# an iteration over a country's own states, groups, movements, characters, buildings or companies: `owner` inside it is
-# that country again
-OWN_CHILD_ITER = re.compile(r"^(?:every|any|random|ordered)_(?:scope_state|interest_group|political_movement|"
-                            r"scope_character|scope_building|company)$")
-
-
-def _chain_problem(chain, links=frozenset()) -> str | None:
-    """What in a chain of scope changes (innermost first) makes a read there a read about something an effect may act
-    on, or None: a saved scope, a variable, a named place or country, an iteration (`every_`, `random_`, `ordered_`),
-    a link no existence test holds, or an existence test that names a place, saves what it found, or holds a condition
-    that can narrow it to one target. A relative step is judged by what is around it."""
-    after_owner = False
-    for i, (a, step, path) in enumerate(chain):
-        if step == "rel":
-            after_owner = a.key == "owner"
-            continue
-        if after_owner and OWN_CHILD_ITER.match(a.key or ""):
-            # `owner` of one of a country's own states, groups, movements ...: that country again
-            after_owner = False
-            continue
-        after_owner = False
-        if step == "any":
-            if any(PLACE_LITERAL.search(w) for w in (_words(a.value) if isinstance(a.value, list) else ())):
-                return f"`{a.key}` over a named place or country"
-            if _holds_save(a):
-                return f"`{a.key}`, which saves what it found"
-            narrowed = _existence_narrowed(a, path, links)
-            if narrowed:
-                return f"`{a.key}` narrowed by `{narrowed}` to what an effect may act on"
-            continue
-        key = a.key or ""
-        if PLACE_LITERAL.search(key):
-            return f"`{key}`, a named place or country"
-        if ":" not in key and "." not in key and not ITER.match(key) and any(s == "any" for _x, s, _p in chain[i + 1:]):
-            continue
-        return f"`{key}`"
-    return None
-
-
-def _sgui_country(name: str, defs: dict) -> bool:
-    """Whether a button's, a decision's or an interaction's own scope is the government: a scripted GUI or button of
-    `scope = country`, or a decision."""
-    _kind, rel, node = defs[name]
-    scope = next((c.value for c in (node.value if isinstance(node.value, list) else []) if c.key == "scope"), None)
-    return scope == "country" or (scope is None and rel.replace("\\", "/").startswith("common/decisions"))
-
-
-def _event_type(nodes) -> str | None:
-    """An event's type, or "conflicting types" where it says more than one."""
-    types = {n.value for n in nodes if n.key == "type"}
-    return next(iter(types)) if len(types) == 1 else ("conflicting types" if types else None)
-
-
-def _event_country(nodes) -> bool:
-    """Whether an event is a country event: every `type` it holds is `country_event` (an event that also says another
-    type is read as that one, whichever the engine keeps)."""
-    types = [n.value for n in nodes if n.key == "type"]
-    return bool(types) and all(t == "country_event" for t in types)
-
-
-def _onaction_problem(canc, ctx: dict) -> str | None:
-    """Where an on-action (a file outside the definitions) runs what it calls: a state's, a pop's, a character's ...
-    by its name, a custom on-action by its parents' (`on_actions = { ... }`); None for a country's or one the audit
-    cannot name."""
-    top = canc[0].key if canc and canc[0].key else None
-    if not top:
-        return None
-    names, todo = set(), [top]
-    while todo:
-        x = todo.pop()
-        if x in names or len(names) > 50:
-            continue
-        names.add(x)
-        todo.extend(ctx.get("onaction_parents", {}).get(x, ()))
-    bad = sorted(x for x in names if ONACTION_NOT_COUNTRY.search(x))
-    return f"the on-action `{top}`" + (f" (run from `{bad[0]}`)" if bad[0] != top else "") + ", not a country's" \
-        if bad else None
-
-
-def _sites(base: str, kind: str, ctx: dict) -> list:
-    """The places a definition is called: the mod's text and the calls the reach resolved (a name built from a
-    parameter). A scripted effect's at every caller, wherever it is (what it does runs there); a trigger's or a value's
-    in the state actions' reach (another system's read is that system's business, rule (d))."""
-    sites = ctx["callers"].get(base, [])
-    if kind in ("trigger", "value"):
-        sites = [s for s in sites if s[0] is not None and s[0] in ctx["b_names"]]
-    return sites
-
-
-def _root_problem(name: str | None, kind: str, ctx: dict, canc=(), depth: int = 0, seen: frozenset = frozenset()) -> \
-        str | None:
-    """Whether `root` in `name` can be other than a country: a button of `scope = state` or `character`, an event of
-    another type, an entity started in a state, a character or a building, an on-action of a state, a pop, ... (each
-    top that reaches it, through every call); None where every top is a country's or cannot be named."""
-    if name is None:
-        return _onaction_problem(canc, ctx)
-    base = name.split("#")[0]
-    defs = ctx["defs"]
-    if kind == "sgui":
-        return None if _sgui_country(name, defs) else f"`root` of `{base}`, whose own scope is not a country"
-    if kind == "event":
-        node = defs[name][2]
-        return None if _event_country(node.value if isinstance(node.value, list) else []) else \
-            f"`root` of `{base}`, not a country event"
-    if kind == "je" or (kind == "entity" and base.split(":")[0] in WHOLE_ENTITIES):
-        return None
-    if kind == "entity":
-        return f"`root` of `{base}`, an entity not a country's"
-    if base in seen or depth > 8:
-        return None
-    for caller, ckind, cnc, _cnode in ctx["callers"].get(base, []):
-        found = _root_problem(caller, ckind, ctx, cnc, depth + 1, seen | {base})
-        if found:
-            return found
-    return None
-
-
-def _top_problem(name: str, kind: str, chain: list, ctx: dict, depth: int = 0, seen: frozenset = frozenset()) -> \
-        str | None:
-    """A chain that reached the top of `name`, judged in the definition's own scope: a button's or a decision's of
-    `scope = country`, a journal entry's (at each place that starts it) and a country event's (at each place that fires
-    it) are the government's; a scripted effect's is its callers', anywhere; a trigger's or a value's its callers' in
-    the state actions' reach; the chain carried on through each call site, the ones the reach resolved through a
-    parameter included (#2277's second review). A definition no call the audit reads reaches is judged as a top if it
-    is one of the state actions' own (`te_pa_osa_`, `te_pa_org.` ...): what the reach starts from; any other fails
-    closed."""
-    base = name.split("#")[0]
-    links = ctx["links"]
-    if kind == "sgui":
-        return _chain_problem(chain, links) if _sgui_country(name, ctx["defs"]) else \
-            f"`{base}`'s own scope, not a country"
-    if kind in ("je", "entity"):
-        sites = ctx["entity_sites"].get(base if kind == "entity" else f"journal_entries:{base}", [])
-        if not sites:
-            return _chain_problem(chain, links)
-    elif kind == "event":
-        etype = ctx["event_type"].get(base)
-        if etype != "country_event":
-            return f"a {etype or 'untyped event'}'s own scope"
-        sites = ctx["event_sites"].get(base, [])
-    else:
-        sites = _sites(base, kind, ctx)
-    if not sites and kind not in ("je", "entity"):
-        if base in ctx["state_roots"]:
-            return _chain_problem(chain, links)
-        return _chain_problem(chain, links) or \
-            f"`{base}`, reached through a call the audit cannot read (a name or an id built from a parameter)"
-    if base in seen:
-        return _chain_problem(chain, links)
-    if depth > 8:
-        return f"a chain of calls from `{base}` too deep to read"
-    for caller, ckind, canc, cnode in sites:
-        more, stop = _chain(canc, links, ckind == "value", cnode)
-        full = chain + more
-        if stop in ("country", "movement"):
-            found = _chain_problem(full, links)
-        elif stop == "root":
-            found = _chain_problem(full, links) or _root_problem(caller, ckind, ctx, canc)
-        elif caller is None:
-            # an on-action: an event it fires is read as before (its scope fails closed); an effect it calls runs in
-            # the on-action's own scope
-            found = _chain_problem(full, links) or (
-                "a file outside the definitions (an on-action), whose scope cannot be read" if kind == "event"
-                else _onaction_problem(canc, ctx))
-        else:
-            found = _top_problem(caller, ckind, full, ctx, depth + 1, seen | {base})
-        if found:
-            return found if caller is None or " from `" in found else f"{found} from `{caller.split('#')[0]}`"
-    return None
-
-
-def read_scope_problem(name: str, kind: str, anc, ctx: dict | None, node: Node | None = None) -> str | None:
-    """Where a read of the organization's people that decides availability or price is made, when that is not the
-    government's own scope or a movement's (None when it is)."""
-    if not ctx or "callers" not in ctx:
-        return None
-    chain, stop = _chain(anc, ctx["links"], kind == "value", node)
-    if stop == "top":
-        return _top_problem(name, kind, chain, ctx)
-    found = _chain_problem(chain, ctx["links"])
-    if not found and stop == "root":
-        found = _root_problem(name, kind, ctx)
-    return found
-
-
-REMOVAL_HELPER = "remove_modifier_if_exists_effect"
-
-
-def _pure_removal(defs: dict | None, name: str) -> bool:
-    """Whether every copy of a removal helper only removes its `$MODIFIER$` (an `if` on `has_modifier`)."""
-    if not defs or name not in defs:
-        return False
-    for c in [name, *_copies(defs, name)]:
-        body = defs[c][2].value if isinstance(defs[c][2].value, list) else []
-        if not body or any(x.key not in ("if", "limit", "has_modifier", "remove_modifier") for x, _a in walk(body)):
-            return False
-    return True
-
-
-def _price_only(n: Node, costs, argd: dict, defs: dict | None = None, cache: dict | None = None) -> bool:
-    """Whether a block's statements only charge a price: a cost modifier added (its multiplier read as 0 or more) or
-    removed, wrapped in a tooltip, a hidden effect or the government's own scope (`scope:te_pa_home`), or a further
-    branch of the same (a ladder of literal multipliers by a price's size, the form a timed modifier needs:
-    te_pa_sa_backers_apply's). A branch may remove only what it also
-    adds (a refresh): one that takes away a standing cost (Emergency Measures' authority) for some people pays them a
-    reward (#2277's second review)."""
-    adds: set = set()
-    removes: set = set()
-    if not _price_body(n, costs, argd, defs, {} if cache is None else cache, adds, removes):
-        return False
-    return removes <= adds
-
-
-def _price_body(n: Node, costs, argd: dict, defs, cache: dict, adds: set, removes: set) -> bool:
-    for c in n.value if isinstance(n.value, list) else []:
-        if c.key == "limit":
-            continue
-        if c.key in MODIFIER_EFFECTS + REMOVE_MODIFIER_EFFECTS or c.key == REMOVAL_HELPER:
-            names = [c.value] if isinstance(c.value, str) else [x.value for x in c.value
-                                                                 if x.key in ("name", "MODIFIER")]
-            names = [_subst(x, argd) for x in names]
-            if not names or not all(_cost_modifier(x, costs) for x in names):
-                return False
-            if c.key in MODIFIER_EFFECTS:
-                if not _multiplier_ok(c, defs or {}, cache, argd):
-                    return False
-                adds.update(names)
-            else:
-                if c.key == REMOVAL_HELPER and not _pure_removal(defs, REMOVAL_HELPER):
-                    return False
-                removes.update(names)
-        elif c.key in ("if", "else_if", "else", "hidden_effect", "custom_tooltip", *HOME_SCOPES) and \
-                isinstance(c.value, list):
-            # a branch, or the government's own scope where the cost lands (`scope:te_pa_home = { add_modifier ... }`)
-            if not _price_body(c, costs, argd, defs, cache, adds, removes):
-                return False
-        elif c.key not in ("text", "custom_tooltip"):
-            return False
-    return True
-
-
-def _action_only(n: Node, defs: dict, seen: frozenset = frozenset()) -> bool:
-    """Whether an AI branch's body only takes actions and keeps its books (BOOKKEEPING, saved scopes), in any scope it
-    moves to: a state action (`te_pa_osa_*`, `te_pa_ofv_*`, ACTION_NAMES), or another of the AI's own decisions
-    (`te_pa_org_ai_*`) whose body does only that in turn (#2277's review: a helper of the AI's name that does anything
-    else is not an action)."""
-    for c in n.value if isinstance(n.value, list) else []:
-        k = c.key or ""
-        if k == "limit" or k in SAVE_SCOPE:
-            continue
-        if k in BOOKKEEPING:
-            if any(_has_identity_link(w) for w in _value_text(c)):
-                return False
-            continue
-        if k in defs and defs[k][0] == "effect" and (k.startswith(ACTION_PREFIXES) or k in ACTION_NAMES):
-            if k.startswith(AI_DECISION_PREFIXES) and k not in seen:
-                if not all(_action_only(defs[x][2], defs, seen | {k}) for x in [k, *_copies(defs, k)]):
-                    return False
-            continue
-        if isinstance(c.value, list) and (k in ("if", "else_if", "else", "hidden_effect") or k.startswith(
-                ("scope:", "var:")) or k in ("root", "owner", "prev", "this")):
-            if not _action_only(c, defs, seen):
-                return False
-            continue
-        return False
-    return True
-
-
-def _favor_sink_ok(defs: dict, callee: str, arg: str) -> bool:
-    """Whether every copy of a price's callee (te_pa_favor_set) uses the price's argument (`$BY$`) for Favor alone: as a
-    value inside a set or a change of a FAVOR_SINKS variable, so that leaving it out of the effects' walk leaves out no
-    size."""
-    word = f"${arg}$"
-    for c in [callee, *_copies(defs, callee)] if callee in defs else []:
-        body = defs[c][2].value if isinstance(defs[c][2].value, list) else []
-        for n, anc in walk(body):
-            if word not in (n.key or "") and not (isinstance(n.value, str) and word in n.value):
-                continue
-            store = next((a for a in reversed(anc) if a.key in STORE_EFFECTS | {"change_variable"}), None)
-            names = [x.value for x in store.value if x.key == "name" and isinstance(x.value, str)] if store else []
-            if not names or not all(x.startswith(FAVOR_SINKS) for x in names) or n.key == "name":
-                return False
-    return True
-
-
-def gate_roots(name: str, kind: str, nodes, argd: dict, costs, defs: dict, links=frozenset(),
-               price_args=None, sign_cache: dict | None = None) -> set[int]:
-    """The ids of the nodes of one definition that decide only availability or price: a button's, a decision's or an
-    interaction's GATE_FIELDS; a country event's trigger and an option's OPTION_GATES; a price (a cost modifier's
-    multiplier and term, `price_args`' arguments in the organization's own scope, PRICE_EFFECTS in the government's,
-    the limits of a ladder every branch of which, `else` included, only charges a price); and in the AI's own decision
-    (AI_DECISION_PREFIXES, STATE_NAMES) the limits of an `if` / `else_if` / `else` chain every branch of which only
-    takes actions. A block that saves what it finds (a temporary scope or list) is never a gate (#2277's review)."""
-    price_args = PRICE_ARGS if price_args is None else price_args
-    cache = {} if sign_cache is None else sign_cache
-    out: set[int] = set()
-    base = name.split("#")[0]
-    if kind == "sgui":
-        out |= {id(n) for n in nodes if n.key in GATE_FIELDS and not _holds_save(n)}
-    if kind == "event" and _event_country(nodes):
-        # a country event's: its root is the government (`_top_problem` reads where it is fired)
-        for n in nodes:
-            if n.key in EVENT_GATES and not _holds_save(n):
-                out.add(id(n))
-            elif n.key == "option" and isinstance(n.value, list):
-                out |= {id(c) for c in n.value if c.key in OPTION_GATES and not _holds_save(c)}
-    ai = base.startswith(AI_DECISION_PREFIXES) or base in STATE_NAMES
-
-    def chains(block) -> None:
-        # an `if` and the `else_if`s and `else` after it are one choice: the limits decide every branch, so they are a
-        # gate only when every branch charges a price alone or, in the AI's decision, takes actions alone (an `if`
-        # that charges a price with an `else` that radicalizes branches the effect on the people), and no limit
-        # saves what it found
-        chain: list = []
-        for c in [*block, None]:
-            if c is not None and c.key in ("else_if", "else") and chain:
-                chain.append(c)
-                continue
-            limits = [x for m in chain for x in m.value if x.key == "limit"] if chain else []
-            if chain and not any(_holds_save(x) for x in limits) and all(
-                    isinstance(m.value, list) and (_price_only(m, costs, argd, defs, cache)
-                                                   or (ai and _action_only(m, defs)))
-                    for m in chain):
-                out.update(id(x) for x in limits)
-            chain = [c] if c is not None and c.key == "if" else []
-
-    chains(nodes)
-    for n, anc in walk_skip(nodes, out):
-        if not isinstance(n.value, list) and n.key not in PRICE_EFFECTS:
-            continue
-        if isinstance(n.value, list):
-            chains(n.value)
-        if n.key in MODIFIER_EFFECTS and isinstance(n.value, list):
-            names = [_subst(c.value, argd) for c in n.value if c.key == "name" and isinstance(c.value, str)]
-            if names and all(_cost_modifier(x, costs) for x in names) and _multiplier_ok(n, defs, cache, argd):
-                out |= {id(c) for c in n.value if c.key in PRICE_MODIFIER_ARGS}
-        elif _subst(n.key or "", argd) in price_args and isinstance(n.value, list):
-            # the Favor the acted-on organization is charged: its own scope (the action's top, or an anchor), never an
-            # iteration or another actor's (#2277's review)
-            holder = next((a for a in reversed(anc) if _scope_step(a, links)), None)
-            if kind not in ("sgui", "event") and (holder is None or holder.key in MOVEMENT_SCOPES):
-                # Favor the government spends (0 or less): Favor it gains is a reward (#2277's second review)
-                out |= {id(c) for c in n.value if c.key in price_args[_subst(n.key, argd)]
-                        and _price_sign_ok(c.value, _NONPOS, defs, cache, argd)}
-        elif n.key in PRICE_EFFECTS:
-            # the government's own money: in its scope (`scope:te_pa_home`, `root`, a button's or an event's own),
-            # never another country's or a scope the audit cannot name (#2277's review)
-            more, stop = _chain(anc, links)
-            top_country = (kind == "sgui" and _sgui_country(name, defs)) or (kind == "event" and _event_country(nodes))
-            if not more and (stop == "country" or (stop == "top" and top_country)) and \
-                    _price_sign_ok(n.value, _NONPOS, defs, cache, argd):
-                # money the government pays (0 or less): money it receives is a reward (#2277's second review)
-                out.add(id(n))
-    return out
-
-
-def outside_uses(defs, vanilla: set[str], others, candidates: set[str], inside: set[str], gates) -> set[str]:
-    """The `candidates` (a state action's own triggers and values that its buttons, events and effects reach for
-    availability or price alone) that a definition outside the organizations' reach (`inside`), or a file outside the
-    definitions (an on-action), names anywhere but in what decides availability or price (`gates`): another system's
-    effect that reads the same value as a size or a selection. The customizable localization, which picks text, is not
-    one."""
-    out: set[str] = set()
-    if not candidates:
-        return out
-    items = [(name, kind, node.value) for name, (kind, _rel, node) in defs.items()
-             if name not in vanilla and name not in inside and isinstance(node.value, list)]
-    items += [(None, None, [top]) for rel, tops in others
-              if not rel.replace("\\", "/").startswith("common/customizable_localization") for top in tops]
-    for name, kind, body in items:
-        skip = gates(name, kind, body, {}) if name else set()
-        for n, _anc in walk_skip(body, skip):
-            for w in (n.key, n.value if isinstance(n.value, str) else None):
-                if w in candidates:
-                    out.add(w)
-    return out
-
-
-def _org_people(value: str, anc) -> bool:
-    """Whether a value is an organization's own people: a culture or religion link of ORG_ANCHOR's scopes (the
-    organization the action acts on), or `culture` / `this.culture` / `prev.culture` (one scope below) in an iteration
-    over the country's organizations (its limit, or an `any_`'s own body, testing te_pa_osa_is_org or
-    te_pa_osa_live): each organization's own people in turn, never a movement that is not one."""
-    if not isinstance(value, str):
-        return False
-    if ORG_ANCHOR.match(value):
-        return True
-    for a in reversed(anc):
-        if a.key and ORG_ITER.match(a.key):
-            # an effect's or a value's iterator tests in its `limit`; a trigger's `any_` in its own body
-            tests = _limit_of(a) or (a.value if a.key.startswith("any_") and isinstance(a.value, list) else [])
-            if any(c.key in ORG_TESTS and c.value == "yes" for c in _conjuncts(tests)):
-                return _own_identity(anc, a, value)
-            return False
-    return False
-
-
-def _own_people_read(n: Node, anc) -> bool:
-    """Whether an identity read tests the acting organization's own people (§ 13.4 (b), availability and price): its
-    subject (`key = X`, or a block's `target`, `this` or bare value) is each `_org_people`. A read with no such
-    subject (`pop_acceptance < 40`, an iterator over cultures, a scope moved into a culture) cannot be told to be the
-    organization's, and fails."""
-    subjects = [n.value] if isinstance(n.value, str) else [c.value for c in n.value
-                                                           if c.key in ("target", "this", None)
-                                                           and isinstance(c.value, str)]
-    return bool(subjects) and all(_org_people(v, anc) for v in subjects)
-
-
 def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str], laws: set[str], *,
-                     state: bool, verb: bool, ctx: dict | None = None, gate: bool = False) -> list[Flag]:
-    """The flags of one definition. `state`: reached from a state action's effect, rule (b), its gates
-    (`ctx["gates"]`, gate_roots) held to the availability rule; `gate`: reached from a state action's availability or
-    price alone, the availability rule throughout; `verb`: the organizations' own doing (a verb, and every other of
-    their effects but a state action's: their turn, a stage's change, the deed's verdict), rule (c). `ctx` holds the
-    definitions (`defs`), the scripted triggers' names (`triggers`) and the scopes saved on a pop (`pop_saved`), for
-    the reading of what chooses an act's people."""
+                     state: bool, verb: bool, ctx: dict | None = None) -> list[Flag]:
+    """The flags of one definition. `state`: reached from a state action, rule (b); `verb`: the organizations' own
+    doing (a verb, and every other of their effects but a state action's: their turn, a stage's change, the deed's
+    verdict), rule (c). `ctx` holds the definitions (`defs`), the scripted triggers' names (`triggers`) and the scopes
+    saved on a pop (`pop_saved`), for the reading of what chooses an act's people."""
     flags: list[Flag] = []
     pop_saved = ctx["pop_saved"] if ctx else set()
-    gate_ids = ctx["gates"](name, kind, node.value, {}) if state and ctx and ctx.get("gates") else set()
     who = "a verb or another of the organizations' effects"
 
     def flag(n: Node, rule: str, msg: str):
@@ -2461,46 +1534,16 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
             if holder in IDENTITY_LINKS or _has_identity_link(holder) or "culture" in holder or "religion" in holder \
                     or LITERAL.search(holder):
                 flag(n, "a_stored", f"a culture or religion saved as a scope inside `{holder}`")
-        # (b) a state action: no reading of or argument by a kind of people at all, but where it decides only
-        # availability or price, a read of its own organization's people (the owner, 2026-12-02)
-        if state or gate:
-            gated = gate or id(n) in gate_ids or any(id(a) in gate_ids for a in anc)
-            reads = n.key in IDENTITY_ARGS or (n.key and IDENTITY_NAME.search(n.key) and not n.key.startswith("te_"))
-            where = ("in what decides a state action's availability or price, which may read only its own "
-                     "organization's people (`scope:te_pa_act_firm.culture`, `scope:te_pa_org_ev_mv.religion`, "
-                     "`scope:te_pa_row.var:te_pa_r_firm.culture`) as a trigger's argument") if gated else \
-                "in a state action"
-            parent_read = bool(anc) and (anc[-1].key in IDENTITY_ARGS or bool(
-                anc[-1].key and IDENTITY_NAME.search(anc[-1].key) and not anc[-1].key.startswith("te_")))
-            own_read = False
-            if reads:
-                if not (gated and _own_people_read(n, anc)):
-                    flag(n, "b_arg", f"a culture, religion, homeland or acceptance reading {where}, `{n.key}`")
-                elif re.search(r"[:.]", n.key) and _has_identity_link(n.key) and not _org_people(n.key, anc):
-                    # `scope:te_pa_state.mass_migration_culture = scope:te_pa_act_firm.culture`: another's people
-                    # tested against its organization's (#2277's review)
-                    flag(n, "b_arg", f"another's people compared with its organization's {where}, `{n.key}`")
-                else:
-                    own_read = True
+        # (b) a state action: no reading of or argument by a kind of people at all
+        if state:
+            if n.key in IDENTITY_ARGS or (n.key and IDENTITY_NAME.search(n.key) and not n.key.startswith("te_")):
+                flag(n, "b_arg", f"a culture, religion, homeland or acceptance reading in a state action, `{n.key}`")
             elif isinstance(n.value, str) and _has_identity_link(n.value) and not (
-                    n.key == "value" and anc and _display_store(anc[-1])) and not (
-                    gated and (parent_read or _org_people(n.value, anc))):
-                # (a display copy is kept for the text, wherever the ledger or the row is written; in a gate, the
-                # read that holds this value decides)
-                flag(n, "b_arg", f"a value read through a culture or religion link {where}, "
+                    n.key == "value" and anc and _display_store(anc[-1])):
+                # (a display copy is kept for the text, wherever the ledger or the row is written)
+                flag(n, "b_arg", f"a value read through a culture or religion link in a state action, "
                                  f"`{n.key} = {n.value}`")
-            elif gated and not parent_read and isinstance(n.value, str) and _org_people(n.value, anc):
-                own_read = True
-            if own_read:
-                # where the read is made: the government's scope or a movement's, never a target's (#2277's review)
-                made = read_scope_problem(name, kind, anc, ctx, n)
-                if made:
-                    flag(n, "b_scope", f"its organization's people read in {made}, `{n.key}`: availability and price "
-                                       "may read them in the government's own scope or the organization's (an "
-                                       "existence test over the country's states included), never in a state, a pop, "
-                                       "a character, a group, another country or a named place the action may act "
-                                       "on, where the read picks whom it reaches")
-            if state and n.key and n.key.startswith(STATE_FORBIDDEN):
+            if n.key and n.key.startswith(STATE_FORBIDDEN):
                 flag(n, "b_effect", f"`{n.key}` in a state action: it acts on a kind of people, not the organization")
         # a law changed: (b) in a state action, (c) by the organizations' own script (nothing in the design changes a
         # law from an organization's effect; one of a group that acts by kind would be the same act)
@@ -2597,8 +1640,7 @@ def _modifier_calls(node: Node) -> list[tuple[Node, str | None]]:
             # a journal entry's: each bare name a static modifier it adds while it runs
             out.extend((n, c.value) for c in n.value if c.key is None and isinstance(c.value, str))
         elif n.key == "scaling_modifiers_while_active" and isinstance(n.value, list):
-            # vanilla 1.15's declared modifiers: `modifier = <name>` at the strength its `value` reads (#2277's second
-            # review)
+            # vanilla 1.15's declared modifiers: `modifier = <name>` at the strength its `value` reads (#2277's review)
             out.extend((n, c.value) for c in n.value if c.key == "modifier" and isinstance(c.value, str))
         elif n.key in MODIFIER_EFFECTS or n.key in KIND_MODIFIER_EFFECTS or n.key in REMOVE_MODIFIER_EFFECTS:
             if isinstance(n.value, str):
@@ -2829,379 +1871,10 @@ def _pop_saved(defs: dict, names) -> set[str]:
     return out
 
 
-def call_sites(defs, vanilla: set[str], others, runs=()) -> tuple[dict, dict, dict]:
-    """({callee: [(caller, its kind, the call's ancestors, the call's node)]}, {event id: [(the firing definition, its
-    kind, the firing's ancestors, its node)]}, {entity: [(the starting definition, ...)]}) for every call of a scripted
-    effect, trigger or value (the mod's or vanilla's) and every event fired, in the mod's definitions (the entities an
-    action starts among them) and in the files outside them (caller None, the file's top block the first ancestor, so
-    an on-action's name says its scope); and every call, event and entity start the reaches (`runs`) resolved through a
-    parameter (#2277's second review)."""
-    names = {n.split("#")[0] for n, (k, _f, _d) in defs.items() if k in ("effect", "trigger", "value")}
-    callers: dict = {}
-    sites: dict = {}
-    starts: dict = {}
-
-    def scan(caller, kind, body, base=()):
-        for n, anc in walk(body, base):
-            for w in (n.key, n.value if isinstance(n.value, str) else None):
-                if w in names:
-                    callers.setdefault(w, []).append((caller, kind, anc, n))
-            for ev in _event_ids(n):
-                sites.setdefault(ev, []).append((caller, kind, anc, n))
-
-    for key, (kind, _rel, node) in defs.items():
-        if key not in vanilla and isinstance(node.value, list):
-            scan(key, kind, node.value)
-    for _rel, tops in others:
-        for top in tops:
-            scan(None, "other", top.value if isinstance(top.value, list) else [], (top,))
-    seen: set = set()
-    for run in runs:
-        for callee, caller, kind, anc, n in run.dyn:
-            if (callee, caller, id(n)) not in seen:
-                seen.add((callee, caller, id(n)))
-                (sites if "." in callee and callee not in names else callers).setdefault(callee, []).append(
-                    (caller, kind, anc, n))
-        for ent, entries in run.entity_sites.items():
-            for caller, kind, anc, n in entries:
-                if (ent, caller, id(n)) not in seen:
-                    seen.add((ent, caller, id(n)))
-                    starts.setdefault(ent.split("#")[0], []).append((caller, kind, anc, n))
-    return callers, sites, starts
-
-
-def onaction_parents(others) -> dict[str, set[str]]:
-    """{custom on-action: the on-actions that run it (`on_actions = { ... }`)}, so a custom one's scope is its
-    parent's."""
-    out: dict[str, set[str]] = {}
-    for rel, tops in others:
-        if not rel.replace("\\", "/").startswith("common/on_actions"):
-            continue
-        for top in tops:
-            for c in top.value if isinstance(top.value, list) else []:
-                if c.key in ("on_actions", "random_on_actions") and isinstance(c.value, list):
-                    for x in c.value:
-                        if isinstance(x.value, str) and not x.value.isdigit():
-                            out.setdefault(x.value, set()).add(top.key)
-    return out
-
-
-def _unquote(word):
-    """A quoted name without its quotes (`save_scope_as = "te_pa_act_firm"`), the engine reading both alike."""
-    return word[1:-1] if isinstance(word, str) and len(word) > 1 and word[0] == word[-1] == '"' else word
-
-
-def _names_of(word, name: str | None, index_by: dict) -> list[str]:
-    """The names a written name can be: itself, unquoted; built from a parameter, each that a call of its definition
-    gives (`call_index`); none where no call resolves it."""
-    word = _unquote(word)
-    if not isinstance(word, str):
-        return []
-    if "$" not in word:
-        return [word]
-    out = []
-    for args, _caller in index_by.get((name or "").split("#")[0], ()):
-        w = _subst(word, dict(args))
-        if "$" not in w:
-            out.append(_unquote(w))
-    return out
-
-
-def _actor_holder(anc, links) -> tuple[str, str | None]:
-    """("ok" | "bad" | "top", why): the innermost scope change above a node, judged as an actor's (an anchor, the row's
-    organization, a firm, a walk over movements its limit holds to the organizations) or not."""
-    for a in reversed(anc):
-        key = a.key or ""
-        if key in ANCHOR_SAVE_SCOPES or COMPANY_ITER.match(key):
-            return "ok", None
-        if ORG_ITER.match(key):
-            tests = _limit_of(a) or (a.value if key.startswith("any_") and isinstance(a.value, list) else [])
-            if _actor_limit(tests):
-                return "ok", None
-            return "bad", f"`{key}`, over movements its limit does not hold to the country's organizations"
-        if _scope_step(a, links) is not None:
-            return "bad", f"`{key}`"
-    return "top", None
-
-
-def _actor_top(name: str | None, kind: str, callers: dict, links, depth: int = 0, seen: frozenset = frozenset()) -> \
-        str | None:
-    """Why the top of `name` is not an actor's scope (None when every call of it is made in one): a button, an event, a
-    journal entry are the government's; a definition no call the audit reads reaches is trusted only if it is one of
-    the organizations' own (`_is_root`)."""
-    if name is None:
-        return "a file outside the definitions (an on-action)"
-    base = name.split("#")[0]
-    if kind in ("sgui", "event", "je", "entity"):
-        return f"the government's own scope (`{base}`)"
-    if base in seen:
-        return None
-    if depth > 8:
-        return f"a chain of calls from `{base}` too deep to read"
-    sites = callers.get(base, ())
-    if not sites:
-        return None if _is_root(base, kind) else \
-            f"the top of `{base}`, which no call the audit reads reaches (a name built from a parameter?)"
-    for caller, ckind, canc2, _n in sites:
-        state, why = _actor_holder(canc2, links)
-        if state == "top":
-            why = _actor_top(caller, ckind, callers, links, depth + 1, seen | {base})
-        elif state == "ok":
-            why = None
-        if why:
-            return why if " from `" in why or caller is None else f"{why} from `{caller.split('#')[0]}`"
-    return None
-
-
-def actor_marks(defs, vanilla: set[str], others, callers: dict, links) -> set[str]:
-    """The variables a walk over movements may be limited by to walk the organizations (#2277's second review): each
-    named in such a limit and written (`set_variable`, `change_variable`) only in an actor's scope, judged with the
-    marks found so far (a least fixed point from ACTOR_VARS, so no mark vouches for itself), or with the record itself
-    (at the top of one of INIT_WRITERS, as the mirror restores the uprising's `te_pa_org_cw`). A mark a sweep puts on
-    every movement, or one written on a movement without a record (§ 14's challenger), is not one."""
-    items = [(name, kind, node.value) for name, (kind, _rel, node) in defs.items()
-             if name not in vanilla and isinstance(node.value, list)]
-    items += [(None, "other", [t]) for _rel, tops in others for t in tops]
-    cands: set[str] = set()
-    writes: dict[str, list] = {}
-    for name, kind, body in items:
-        for n, anc in walk(body):
-            key = n.key or ""
-            if ORG_ITER.match(key):
-                tests = _limit_of(n) or (n.value if key.startswith("any_") and isinstance(n.value, list) else [])
-                cands |= {v for c in _conjuncts(tests) if (v := _limit_vars(c))}
-            if key in ("set_variable", "change_variable"):
-                var = n.value if isinstance(n.value, str) else next(
-                    (c.value for c in n.value if c.key == "name" and isinstance(c.value, str)), None)
-                if var:
-                    writes.setdefault(_unquote(var), []).append((name, kind, anc))
-    cands = {v for v in cands if v not in ACTOR_VARS and "$" not in v and v in writes}
-    live: set[str] = set()
-    try:
-        while True:
-            _LIVE_ACTOR_VARS.clear()
-            _LIVE_ACTOR_VARS.update(live)
-            found = set()
-            for v in sorted(cands - live):
-                ok = True
-                for name, kind, anc in writes[v]:
-                    state, _why = _actor_holder(anc, links)
-                    if state == "top" and (name or "").split("#")[0] in INIT_WRITERS:
-                        continue  # written with the record, in the movement's own scope
-                    if state == "bad" or (state == "top" and _actor_top(name, kind, callers, links)):
-                        ok = False
-                        break
-                if ok:
-                    found.add(v)
-            if not found:
-                return live
-            live |= found
-    finally:
-        _LIVE_ACTOR_VARS.clear()
-
-
-# the iterations and links that reach a pop, a state, a character, a group, a country or a building (an actor's row is
-# made and synced only in an actor's scope)
-NOT_ACTOR_ITER = re.compile(r"^(?:every|any|random|ordered)_(?!company$|political_movement$|in_list$|in_global_list$)")
-
-
-def anchor_flags(defs, vanilla: set[str], others, callers: dict, links, index=()) -> list[Flag]:
-    """(b) the scope names the availability rule trusts, filled only from the acted-on organization (#2277's reviews):
-    a save of `te_pa_act_firm`, `te_pa_org_ev_mv`, `te_pa_org_mv` or `te_pa_fv_ai_firm` anywhere in the mod made in an
-    actor's scope (ANCHOR_SAVE_SCOPES, an iteration over the country's organizations testing ACTOR_TESTS, an iteration
-    over companies) or at the top of a definition every caller of which reaches it so (a definition no call the audit
-    reads reaches fails closed); `te_pa_row`, which the GUI passes, never saved by script; the row's `te_pa_r_firm` and
-    the firms' `te_pa_ih_firm` written only by their own builders (PINNED_VARS); and those builders, the row's
-    (ROW_WRITERS), never called in a pop's, a state's, a character's, a group's or a country's scope. A name is read
-    unquoted, and one built from a parameter as each call of its definition makes it (`call_index`)."""
-    out: list[Flag] = []
-    index_by: dict = {}
-    for callee, args, caller in index:
-        index_by.setdefault(callee, []).append((args, caller))
-    checked = set(ANCHOR_NAMES) | set(ACTOR_SAVES)
-
-    def holder(anc):
-        return _actor_holder(anc, links)
-
-    def top(name, kind, depth, seen, canc=()):
-        return _actor_top(name, kind, callers, links, depth, seen)
-
-    def row_writer_problem(anc, name, kind, depth=0, seen=frozenset()) -> str | None:
-        for a in reversed(anc):
-            key = a.key or ""
-            if key in ANCHOR_SAVE_SCOPES or COMPANY_ITER.match(key) or ORG_ITER.match(key) or key == "var:te_pa_row" \
-                    or key.startswith(("scope:", "var:")):
-                return None
-            if NOT_ACTOR_ITER.match(key) or key in links or key in HOME_SCOPES | ROOT_SCOPES:
-                return f"`{key}`"
-        if name is None or depth > 6 or name.split("#")[0] in seen:
-            return None
-        if kind in ("sgui", "event", "je", "entity"):
-            return f"the government's own scope (`{name.split('#')[0]}`)"
-        for caller, ckind, canc2, _n in callers.get(name.split("#")[0], ()):
-            found = row_writer_problem(canc2, caller, ckind, depth + 1, seen | {name.split("#")[0]})
-            if found:
-                return found
-        return None
-
-    items = [(name, kind, rel, node.value) for name, (kind, rel, node) in defs.items()
-             if name not in vanilla and isinstance(node.value, list)]
-    items += [(None, "other", rel, [t]) for rel, tops in others for t in tops]
-    for name, kind, rel, body in items:
-        who = (name or rel).split("#")[0]
-        for n, anc in walk(body):
-            if n.key in STORE_EFFECTS | {"change_variable"}:
-                written = [n.value] if isinstance(n.value, str) else [c.value for c in n.value if c.key == "name"]
-                for word in written:
-                    for var in _names_of(word, name, index_by):
-                        writers = PINNED_VARS.get(var)
-                        if writers is not None and (name or "").split("#")[0] not in writers:
-                            what = ("the record's own mark, which every walk over the organizations trusts"
-                                    if var == "te_pa_init" else
-                                    "the acted-on organization or the actor an anchor is saved from")
-                            out.append(Flag(rel, n.line, "b_anchor", who,
-                                            f"`{n.key}` of `{var}` outside its own builder ({', '.join(writers)}): the "
-                                            f"availability rule reads it as {what}"))
-            if n.key in ROW_WRITERS and n.value == "yes":
-                why = row_writer_problem(anc, name, kind)
-                if why:
-                    out.append(Flag(rel, n.line, "b_anchor", who,
-                                    f"`{n.key}` called in {why}: the row it makes or syncs takes the scope it is "
-                                    "called in as its actor (`var:te_pa_r_firm`), which the availability rule reads "
-                                    "as the acted-on organization"))
-            if n.key not in SAVE_SCOPE:
-                continue
-            for saved in _names_of(n.value, name, index_by):
-                if saved in GUI_ONLY_SAVES:
-                    out.append(Flag(rel, n.line, "b_anchor", who,
-                                    f"`{n.key} = {saved}`: the GUI passes the row (`scope:{saved}`), which the "
-                                    "availability rule reads as the acted-on organization's; no script saves it"))
-                    continue
-                if saved not in checked:
-                    continue
-                state, why = holder(anc)
-                if state == "top":
-                    why = top(name, kind, 0, frozenset())
-                elif state == "ok":
-                    why = None
-                if why:
-                    out.append(Flag(rel, n.line, "b_anchor", who,
-                                    f"`{n.key} = {saved}` in {why}: the availability rule reads `scope:{saved}` as an "
-                                    "organization or an actor, so it is saved only from an actor (the row's "
-                                    "`var:te_pa_r_firm`, an iteration over movements its limit holds to the "
-                                    "organizations (`te_pa_osa_live`, `te_pa_is_ma`, `has_variable = te_pa_init`), a "
-                                    "firm) or at the top of a definition every caller of which reaches it so"))
-    return out
-
-
-def _reads_people(name: str, defs: dict, cache: dict, depth: int = 0) -> bool:
-    """Whether a scripted trigger or value, or what it calls, reads a kind of people."""
-    if name in cache:
-        return cache[name]
-    cache[name] = False
-    for c in [name, *_copies(defs, name)]:
-        body = defs[c][2].value
-        if _block_reads_people(body if isinstance(body, list) else [Node("value", "=", body, 0)], defs, cache,
-                               depth + 1):
-            cache[name] = True
-            break
-    return cache[name]
-
-
-def _block_reads_people(nodes, defs: dict, cache: dict, depth: int = 0) -> bool:
-    for n, _a in walk(nodes):
-        k = n.key or ""
-        if k in IDENTITY_ARGS or (IDENTITY_NAME.search(k) and not k.startswith("te_")) or (
-                isinstance(n.value, str) and _has_identity_link(n.value)):
-            return True
-        for w in (n.key, n.value if isinstance(n.value, str) else None):
-            if w and w in defs and defs[w][0] in ("trigger", "value") and depth < 8 and \
-                    _reads_people(w, defs, cache, depth):
-                return True
-    return False
-
-
-def _book_names(nodes) -> set[str]:
-    """The variables, lists and saved scopes a branch writes (its books)."""
-    out = set()
-    for n, _a in walk(nodes):
-        if n.key in STORE_EFFECTS | {"change_variable"}:
-            if isinstance(n.value, str):
-                out.add(_unquote(n.value))
-            else:
-                out |= {_unquote(c.value) for c in n.value if c.key == "name" and isinstance(c.value, str)}
-        elif n.key in SAVE_SCOPE and isinstance(n.value, str):
-            out.add(_unquote(n.value))
-    return out
-
-
-def books_flags(defs, vanilla: set[str], b_names: set, state_effect: set, gates) -> list[Flag]:
-    """(b) the AI's books (#2277's second review): a variable, a list or a saved scope that a branch of the AI's own
-    decision writes, where the chain's limits read the organization's people (so the branch was chosen by them), read by
-    a state action anywhere but in what decides availability or price: what the gate decided then decides what an
-    effect acts on (a mark set "as bookkeeping" and a later `if` on it, a state stored and later acted on)."""
-    tainted: dict[str, tuple] = {}
-    cache: dict = {}
-    for name in sorted(b_names):
-        if name in vanilla or name not in defs:
-            continue
-        kind, rel, node = defs[name]
-        base = name.split("#")[0]
-        if kind != "effect" or not (base.startswith(AI_DECISION_PREFIXES) or base in STATE_NAMES) or \
-                not isinstance(node.value, list):
-            continue
-        gate_ids = gates(name, kind, node.value, {})
-        for blk, _anc in [(Node(None, None, node.value, 0), ())] + [(n, a) for n, a in walk(node.value)
-                                                                     if isinstance(n.value, list)]:
-            chain: list = []
-            for c in [*blk.value, None]:
-                if c is not None and c.key in ("else_if", "else") and chain:
-                    chain.append(c)
-                    continue
-                limits = [x for m in chain for x in m.value if x.key == "limit"]
-                if chain and limits and all(id(x) in gate_ids for x in limits) and any(
-                        _block_reads_people(x.value, defs, cache) for x in limits):
-                    for m in chain:
-                        for b in _book_names([x for x in m.value if x.key != "limit"]):
-                            tainted.setdefault(b, (base, rel, m.line))
-                chain = [c] if c is not None and c.key == "if" else []
-    if not tainted:
-        return []
-    out: list[Flag] = []
-    readers = ("has_variable", "variable", "remove_variable")
-    for name in sorted(state_effect):
-        if name in vanilla or name not in defs:
-            continue
-        kind, rel, node = defs[name]
-        if not isinstance(node.value, list):
-            continue
-        skip = gates(name, kind, node.value, {})
-        for n, anc in walk_skip(node.value, skip):
-            if n.key in STORE_EFFECTS | SAVE_SCOPE | {"change_variable", "remove_variable"} or \
-                    any(a.key in STORE_EFFECTS | {"change_variable"} for a in anc[-1:]):
-                continue
-            words = []
-            if n.key in readers and isinstance(n.value, str):
-                words.append(n.value)
-            for w in (n.key, n.value if isinstance(n.value, str) else None):
-                for seg in (w or "").split("."):
-                    if seg.startswith(("var:", "scope:", "local_var:", "global_var:")):
-                        words.append(seg.split(":", 1)[1])
-            for w in words:
-                if w in tainted:
-                    who, wrel, wline = tainted[w]
-                    out.append(Flag(rel, n.line, "b_books", name.split("#")[0],
-                                    f"`{w}`, which the AI's decision `{who}` ({wrel}:{wline}) writes in a branch its "
-                                    "people decide, read here where an effect acts: what availability decided may not "
-                                    "then choose whom an effect reaches"))
-    return out
-
-
 def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None = None,
           reviewed: tuple[dict, ...] | None = None) -> AuditResult:
     """The flags of the organizations' script under `mod_path`, those OWNER_ALLOWED allows (or `reviewed`, for a test)
     marked, and the entries that fail in `stale`."""
-    _LIVE_ACTOR_VARS.clear()  # a run that raised leaves none behind
     if mod_path is None:
         from path_constants import mod_path as _default
         mod_path = _default
@@ -3223,26 +1896,8 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     runs = {}
     others = other_files(mod_path)
     index = call_index(defs, vanilla, others)
-    costs = cost_modifiers(mod_path, vanilla_dir)
-    links = scope_links()
-    # a price argument is left out of the effects' walk only while its callee uses it for that price alone
-    price_args = {callee: args for callee, args in PRICE_ARGS.items()
-                  if all(_favor_sink_ok(defs, callee, a) for a in args)}
-
-    sign_cache: dict = {}
-
-    def gates(name, kind, nodes, argd):
-        return gate_roots(name, kind, nodes, argd, costs, defs, links, price_args, sign_cache)
-
-    # "b": everything a state action reaches, its own scripted triggers and values among the roots; "bg": what its
-    # buttons, events and effects reach, in any position; "be": the same with their availability and price left out.
-    # A definition in "bg" but not "be" decides availability or price alone; a state action's own trigger or value
-    # that no button, event or effect reaches (one another system reads) stays a state action's, under rule (b).
-    effect_roots = [n for n in state_roots if defs[n][0] not in ("trigger", "value")]
-    for label, rs, gate_fn in (("all", roots, None), ("b", state_roots, None), ("bg", effect_roots, None),
-                               ("be", effect_roots, gates), ("c", verb_roots, None)):
-        run = runs[label] = reach(defs, rs, vanilla=vanilla, patterns=patterns, engine=engine, entities=entities,
-                                  gates=gate_fn)
+    for label, rs in (("all", roots), ("b", state_roots), ("c", verb_roots)):
+        run = runs[label] = reach(defs, rs, vanilla=vanilla, patterns=patterns, engine=engine, entities=entities)
         # a root event, scripted GUI, button, decision or journal entry is read even when nothing calls it
         for r in rs:
             if defs[r][0] in ("event", "sgui", "je"):
@@ -3257,45 +1912,24 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
                 break
             done |= seeds
             reach(defs, (), vanilla=vanilla, patterns=patterns, engine=engine, seeds=seeds, into=run,
-                  entities=entities, gates=gate_fn)
+                  entities=entities)
     reached = {n for n in runs["all"].names if n not in vanilla}
     state_reached = {n for n in runs["b"].names if n not in vanilla}
-    # reached by a state action's availability or price alone: the availability rule (the owner, 2026-12-02). A state
-    # action's own trigger or value (`te_pa_osa_*`, a root by its name before this rule) that another system names as
-    # a size or a selection stays under rule (b), with all it reaches (the price's side door); a definition of another
-    # prefix another system reads is that system's, as it was
-    inside = reached | state_reached | {n for n in runs["c"].names if n not in vanilla}
-    gate_only = {n for n in runs["bg"].names - runs["be"].names if n not in vanilla}
-    own_roots = {r.split("#")[0] for r in state_roots if defs[r][0] in ("trigger", "value")}
-    used = outside_uses(defs, vanilla, others, {n.split("#")[0] for n in gate_only} & own_roots, inside, gates)
-    if used:
-        reach(defs, sorted(c for u in used for c in [u, *_copies(defs, u)]), vanilla=vanilla, patterns=patterns,
-              engine=engine, into=runs["be"], entities=entities, gates=gates)
-        gate_only = {n for n in runs["bg"].names - runs["be"].names if n not in vanilla}
-    state_effect = state_reached - gate_only
     verb_reached = {n for n in runs["c"].names if n not in vanilla}
     # (c) binds the organizations' own doing: a verb, and every other of their effects a state action does not reach
     # (their turn, a stage's change, the deed's verdict), #2262's review
     own = verb_reached | (reached - state_reached)
-    callers, event_sites, entity_sites = call_sites(defs, vanilla, others, runs.values())
-    # the movement marks that hold a walk to the organizations, read by every judgment of an actor's scope below
-    _LIVE_ACTOR_VARS.update(actor_marks(defs, vanilla, others, callers, links))
     ctx = {"defs": defs, "triggers": {n for n, (k, _f, _d) in defs.items() if k == "trigger"},
            "law_why": {law: f"{group_of[law]}, {law_groups[group_of[law]]}" for law in laws},
-           "pop_saved": _pop_saved(defs, runs["all"].names | runs["b"].names | runs["c"].names), "gates": gates,
-           "links": links, "callers": callers, "event_sites": event_sites, "b_names": runs["b"].names,
-           "entity_sites": entity_sites, "onaction_parents": onaction_parents(others),
-           "state_roots": {r.split("#")[0] for r in state_roots}, "sign_cache": sign_cache,
-           "event_type": {n.split("#")[0]: _event_type(node.value)
-                          for n, (k, _f, node) in defs.items() if k == "event" and isinstance(node.value, list)}}
-    result = AuditResult(roots=len(roots), law_groups=law_groups, gates_read=len(gate_only))
+           "pop_saved": _pop_saved(defs, runs["all"].names | runs["b"].names | runs["c"].names)}
+    result = AuditResult(roots=len(roots), law_groups=law_groups)
     for name in sorted(reached | state_reached | verb_reached):
         kind, rel, node = defs[name]
         result.definitions_read += 1
         if not isinstance(node.value, list):
             node = Node(node.key, node.op, [Node("value", "=", node.value, node.line)], node.line)
-        found = check_definition(name, kind, rel, node, keys, laws, state=name in state_effect,
-                                 verb=name in own, ctx=ctx, gate=name in gate_only)
+        found = check_definition(name, kind, rel, node, keys, laws, state=name in state_reached,
+                                 verb=name in own, ctx=ctx)
         if kind == "entity":
             # an entity's flag names the action that started it
             starts = sorted(entities.started_by.get(name.split("#")[0], ()))
@@ -3312,15 +1946,14 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     result.vanilla_read = len({name for name, _site in pairs})
     checked: dict = {}
     for (name, site), labels in sorted(pairs.items(), key=lambda p: (p[0][0], str(p[0][1]))):
-        gate = "bg" in labels and "be" not in labels
-        state, verb = "b" in labels and not gate, "c" in labels or labels == {"all"}
-        if (name, state, verb, gate) not in checked:
+        state, verb = "b" in labels, "c" in labels or labels == {"all"}
+        if (name, state, verb) not in checked:
             kind, vrel, node = defs[name]
             if not isinstance(node.value, list):
                 node = Node(node.key, node.op, [Node("value", "=", node.value, node.line)], node.line)
-            checked[(name, state, verb, gate)] = check_definition(name, kind, vrel, node, keys, laws, state=state,
-                                                                  verb=verb, ctx=ctx, gate=gate)
-        for f in checked[(name, state, verb, gate)]:
+            checked[(name, state, verb)] = check_definition(name, kind, vrel, node, keys, laws, state=state,
+                                                            verb=verb, ctx=ctx)
+        for f in checked[(name, state, verb)]:
             result.flags.append(_through(site, name, defs[name][1], f))
     # what cannot be followed into vanilla fails closed
     for run in runs.values():
@@ -3355,17 +1988,6 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
                                          f"`{line_name}` is {figure:g}, {worse} {bound}"))
     # (a) a display copy of a people read by script, anywhere in the mod
     result.flags.extend(display_reads(defs, vanilla, others))
-    # (b) the anchors the availability rule trusts, and the price arguments it leaves out of the effects' walk
-    result.flags.extend(anchor_flags(defs, vanilla, others, callers, links, index))
-    # (b) what the AI's decision writes in a branch its people chose, read where an effect acts
-    result.flags.extend(books_flags(defs, vanilla, runs["b"].names, state_effect, gates))
-    for callee, args in PRICE_ARGS.items():
-        if callee in defs and callee not in price_args:
-            _kind, rel, node = defs[callee]
-            result.flags.append(Flag(rel, node.line, "b_price", callee,
-                                     f"`{callee}` uses its price argument ({', '.join(sorted(args))}) for more than "
-                                     f"Favor (a set or a change of a {' or '.join(FAVOR_SINKS)} variable): the "
-                                     "availability rule reads it as a price, so it may not also be a size"))
     # (a) every call of one of the organizations' own definitions, wherever it is
     result.flags.extend(check_calls(defs, {r for r in roots if defs[r][0] != "event"}, keys, mod_path,
                                     vanilla=vanilla, others=others))
@@ -3378,7 +2000,6 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     unique = {(f.file, f.line, f.rule, f.definition, f.message): f for f in result.flags}
     result.flags = sorted(unique.values(), key=lambda f: (f.file, f.line, f.rule, f.message))
     result.stale = apply_reviewed(result.flags, OWNER_ALLOWED if reviewed is None else reviewed)
-    _LIVE_ACTOR_VARS.clear()
     return result
 
 
@@ -3409,8 +2030,7 @@ def render(result: AuditResult) -> str:
     head = ("pa_identity_audit: Organizations' verbs may select by acceptance status; nothing may select by a named "
             "culture or religion.")
     coverage = (f"{result.definitions_read} definitions read from {result.roots} roots, {result.vanilla_read} of "
-                f"vanilla's, {result.modifiers_read} static modifiers, {result.entities_read} entities started, "
-                f"{result.gates_read} read as a state action's availability or price alone")
+                f"vanilla's, {result.modifiers_read} static modifiers, {result.entities_read} entities started")
     if not result.flags and not result.stale:
         return f"{head} No flag ({coverage})."
     lines = [f"{head} {len(result.unreviewed)} flag(s), {len(result.exemptions)} reviewed ({coverage}); no comment "
@@ -3430,7 +2050,15 @@ def render_report(result: AuditResult, reviewed: tuple[dict, ...] | None = None)
            "Generated by `pa_identity_audit.py` on every reload; do not edit by hand. Organizations' verbs may select "
            "by acceptance status; nothing may select by a named culture or religion (the organizations design "
            "§ 13.4). No comment suppresses a flag: a flag the owner has allowed is listed in the module's `OWNER_ALLOWED`, "
-           "with the owner's words, and printed below.", "", "## Flags", ""]
+           "with the owner's words and the decision it rests on, and printed below.", "",
+           "A state action's read of its own organization's people that decides only its availability or price was "
+           "decided by the owner, 2026-12-02 (\"I think this is fair to allow, I think.\"), and is held by this list "
+           "since the coordinator's decision of the same day, not by a rule: the audit flags every such read, and the "
+           "coordinator lists one after reading it against the checklist below (`AVAILABILITY_CHECKLIST`). Two "
+           "break-it reviews of a rule for it found 34 of 64 and then 63 of 67 forbidden forms passing; it is kept on "
+           "the branch `pa7-audit-avail-rule`.", ""]
+    out += [f"{i}. {c}" for i, c in enumerate(AVAILABILITY_CHECKLIST, 1)]
+    out += ["", "## Flags", ""]
     if not result.unreviewed:
         out += ["_None._", ""]
     for f in result.unreviewed:
@@ -3440,7 +2068,7 @@ def render_report(result: AuditResult, reviewed: tuple[dict, ...] | None = None)
         out += ["_None._", ""]
     for e in entries:
         out.append(f"- `{e.get('file')}` — `{e.get('definition')}` — [{e.get('rule')}] \"{e.get('says')}\": "
-                   f"{e.get('reason')} **{e.get('date')}**, the owner: {e.get('owner')}")
+                   f"{e.get('reason')} (`{e.get('decision')}`) **{e.get('date')}**, the owner: {e.get('owner')}")
     if result.stale:
         out += ["", "### Entries that fail", ""]
         out += [f"- {t.tag}" for t in result.stale]
@@ -3449,8 +2077,6 @@ def render_report(result: AuditResult, reviewed: tuple[dict, ...] | None = None)
             f"- static modifiers read (added by a state action or the organizations' own script): "
             f"{result.modifiers_read}",
             f"- entities started (a journal entry, a decree, a trait, ...): {result.entities_read}",
-            f"- definitions a state action reaches for its availability or price alone (an organization's own people "
-            f"may be read there): {result.gates_read}",
             f"- flags: {len(result.unreviewed)}", f"- reviewed: {len(result.exemptions)}", "",
             "## Law groups that act by kind of people", ""]
     for group, why in sorted(result.law_groups.items()):
@@ -3466,7 +2092,6 @@ def regenerate(mod_state=None) -> dict:
     write_text(os.path.join(mod_path, "docs", "engine", "pa_identity_report.md"), render_report(result))
     out = {"roots": result.roots, "definitions_read": result.definitions_read, "vanilla_read": result.vanilla_read,
            "modifiers_read": result.modifiers_read, "entities_read": result.entities_read,
-           "gates_read": result.gates_read,
            "total_flags": len(result.flags), "unreviewed": len(result.unreviewed),
            "exempted": len(result.exemptions)}
     if result.stale:
