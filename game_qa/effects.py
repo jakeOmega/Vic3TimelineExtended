@@ -1,12 +1,14 @@
-"""Count the scripted effects a run will load, so that a launch past the engine's ceiling is refused before anything
-is launched (#2193 part 1).
+"""Count the scripted effects a run will load, so that a launch past the largest total measured to load is refused
+before anything is launched (#2193 part 1).
 
-The game never finishes loading once vanilla and its loaded mods together define about 8,190 top-level scripted
-effects (measured 2026-11-30: 8,189 loaded, 8,190 hung; docs/guides/scripting_best_practices.md, "The Game Hangs on
-Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects"). The counter and the figures are
-`scripts/analysis/scripted_effect_budget.py`'s, loaded from the checkout this runs in, so that there is one counter
-and the count is made as the measurements were: vanilla as the budget's constant (VANILLA_EFFECTS), and each mod's
-`common/scripted_effects/*.txt` by `effect_names`.
+Vanilla 1.15.2 never finished loading once vanilla and its loaded mods together defined about 8,190 top-level
+scripted effects (measured 2026-11-30: 8,189 loaded, 8,190 hung). Vanilla 1.15.3 loaded every total tried, up to
+70,000, and hung at none (re-measured 2026-12-01, #2237; docs/guides/scripting_best_practices.md, "Vanilla 1.15.3
+Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190"). The refusal stands at the edge of what was
+measured (`MEASURED_LOADS`), where nothing is known, and a run that large is likelier a generator gone wrong than a
+mod meant to be so. The counter and the figures are `scripts/analysis/scripted_effect_budget.py`'s, loaded from the
+checkout this runs in, so that there is one counter and the count is made as the measurements were: vanilla as the
+budget's constant (VANILLA_EFFECTS), and each mod's `common/scripted_effects/*.txt` by `effect_names`.
 
 The mods are taken in the order the run loads them. A file at the same name in a later mod replaces the earlier one's,
 as the engine reads one file per path; a mod whose `.metadata/metadata.json` lists `common/scripted_effects` among
@@ -26,9 +28,11 @@ REPO = Path(__file__).resolve().parent.parent
 BUDGET_SCRIPT = Path("scripts") / "analysis" / "scripted_effect_budget.py"
 EFFECTS_DIR = Path("common") / "scripted_effects"
 CODE = "effect_ceiling"
-NEXT = ("free room in the mod (`python3 scripts/analysis/scripted_effect_budget.py --families` lists the families one "
+NEXT = ("past the largest total measured to load, a generator writing one effect per entity is the likelier cause: "
+        "free room in the mod (`python3 scripts/analysis/scripted_effect_budget.py --families` lists the families one "
         "parameterized effect could replace), name fewer setups at `start`, or leave a variant mod out; then deploy "
-        "and start again")
+        "and start again. A run meant to be that large is measured first (`python3 scripts/analysis/"
+        "effect_ceiling_probe.py`, with the owner's go-ahead)")
 _budget = None
 
 
@@ -67,7 +71,8 @@ def _replaces_effects(root: Path) -> bool:
 def count(sources: Sequence[tuple[str, Path | None]]) -> dict:
     """What a run loads, counted. `sources` are (label, the mod's folder as WSL names it, or None when it could not be
     found from WSL), in load order, the overlay last. The reply: `total`, `loads_at_most` (MEASURED_LOADS), `hangs_at`
-    (MEASURED_HANGS), `over` (how many past what loaded, 0 when none), `spare`, `by_source` (the names each brings
+    (MEASURED_HANGS: None when no total was seen to hang), `measured_on` (the game version both were measured on),
+    `over` (how many past what loaded, 0 when none), `spare`, `by_source` (the names each brings
     that none before it did; vanilla's is the constant), `vanilla` (its version, or that a mod replaced its folder)
     and `not_counted` (sources that could not be read, with why). Raises EffectsError when the counter cannot be
     loaded."""
@@ -110,16 +115,20 @@ def count(sources: Sequence[tuple[str, Path | None]]) -> dict:
         names |= fresh
     total = len(names) + vanilla
     return {"total": total, "loads_at_most": b.MEASURED_LOADS, "hangs_at": b.MEASURED_HANGS,
-            "over": max(0, total - b.MEASURED_LOADS), "spare": max(0, b.MEASURED_LOADS - total),
-            "by_source": by_source, "vanilla": vanilla_note, "not_counted": not_counted}
+            "measured_on": b.MEASURED_ON, "over": max(0, total - b.MEASURED_LOADS),
+            "spare": max(0, b.MEASURED_LOADS - total), "by_source": by_source, "vanilla": vanilla_note, "not_counted": not_counted}
 
 
 def detail(counted: dict) -> str:
-    """The refusal's text for a run past the ceiling."""
-    text = ("the run would load %d scripted effects (vanilla, its mods and the harness's overlay), %d more than the "
-            "%d that loaded when it was measured: the game hangs while loading at %d (scripts/analysis/"
-            "scripted_effect_budget.py). Nothing was launched"
-            % (counted["total"], counted["over"], counted["loads_at_most"], counted["hangs_at"]))
+    """The refusal's text for a run past the largest total measured to load."""
+    measured = "the %d measured to load on vanilla %s" % (counted["loads_at_most"], counted.get("measured_on", "?"))
+    if counted.get("hangs_at") is None:
+        known = "no total was seen to hang there, so past it nothing is known (1.15.2 hung at 8,190)"
+    else:
+        known = "the game hangs while loading at %d" % counted["hangs_at"]
+    text = ("the run would load %d scripted effects (vanilla, its mods and the harness's overlay), %d more than %s: "
+            "%s (scripts/analysis/scripted_effect_budget.py). Nothing was launched"
+            % (counted["total"], counted["over"], measured, known))
     if counted.get("not_counted"):
         text += ("; %d of the run's mods could not be counted, so it is at least that many"
                  % len(counted["not_counted"]))
@@ -132,6 +141,7 @@ def summary(counted: dict) -> dict:
     if counted.get("not_counted"):
         out["not_counted"] = counted["not_counted"]
         out["detail"] = ("%d of the run's mods could not be counted (`not_counted`), so the %d is a floor: they may "
-                         "take it past the ceiling, which the run's load watch would then end"
+                         "take it past the largest total measured to load, and should that load hang, the run's load "
+                         "watch ends it"
                          % (len(counted["not_counted"]), counted["total"]))
     return out

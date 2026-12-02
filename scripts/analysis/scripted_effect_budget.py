@@ -1,26 +1,36 @@
 #!/usr/bin/env python3
-"""Count the mod's scripted effects against the engine's ceiling.
+"""Count the mod's scripted effects against the largest total measured to load.
 
-Measured in the running game on 2026-11-30 (vanilla 1.15.2): the game never
-finishes loading once vanilla and every loaded mod together define about 8,190
-top-level scripted effects. The load stops right after the game-rules line of
-the log ("Duplicated key free_construction ... 00_game_rules.txt"), CPU busy,
-memory flat, and nothing is logged. Only the number of definitions under
-`common/scripted_effects/` counts: with this counter's figures for vanilla, the
-mod and the QA harness, a total of 8,189 loaded (58 empty dummy effects) and
-8,190 hung (59), whichever file the dummies were in; an effects file with every
-body blanked hung like the original; 900 extra scripted triggers loaded.
+Vanilla 1.15.2 had a line (measured in the running game on 2026-11-30): the game
+never finished loading once vanilla and every loaded mod together defined about
+8,190 top-level scripted effects. The load stopped right after the game-rules
+line of the log, CPU busy, memory flat, and nothing was logged. Only the number
+of definitions under `common/scripted_effects/` counted: with this counter's
+figures for vanilla, the mod and the QA harness, a total of 8,189 loaded and
+8,190 hung (LOADED_ON_1_15_2, HUNG_ON_1_15_2).
 
-So every scripted effect the mod defines is taken from a fixed budget, shared
-with vanilla, with the harness's own effects and with any other mod a player
-runs. `--check` fails once the mod holds more than `mod_budget()`.
+Vanilla 1.15.3 has no such line as far as it was measured (2026-12-01, issue
+#2237): five harness sessions loaded totals of 7,200, 8,195, 16,390, 40,000 and
+70,000, the dummies past the old line ran their own bodies, and nothing hung.
+So scripted effects are no longer scarce. The budget is now the edge of what was
+measured (MEASURED_LOADS, less vanilla's, the harness's and a reserve for other
+mods), and `--check` failing there is a guard against a generator that writes
+one effect per entity and runs away, not a known limit of the engine. Two
+things follow from the old line all the same: once vanilla, the mod and the
+harness together pass it, the mod no longer loads on a game older than 1.15.3
+(the report says so), and a vanilla patch could bring a line back (the patch
+runbook's § 6b and `effect_ceiling_probe.py` re-measure it).
+
+Parameterizing a family of effects that differ only in a key is still the better
+script, since one body is easier to maintain than forty, and `--families` lists
+the candidates; it is no longer a requirement.
 
     python3 scripts/analysis/scripted_effect_budget.py             # the count, the budget, the largest files
     python3 scripts/analysis/scripted_effect_budget.py --check     # exit 1 over budget (preflight, CI)
     python3 scripts/analysis/scripted_effect_budget.py --families  # families one parameterized effect could replace
 
-The lesson: docs/guides/scripting_best_practices.md, "The Game Hangs on Load
-Once Vanilla and Its Mods Define About 8,190 Scripted Effects".
+The lesson: docs/guides/scripting_best_practices.md, "Vanilla 1.15.3 Loads
+70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190".
 """
 from __future__ import annotations
 
@@ -37,16 +47,22 @@ EFFECTS_DIR = "common/scripted_effects"
 VANILLA_VERSION = "1.15.3"
 VANILLA_EFFECTS = 1383   # game/common/scripted_effects at VANILLA_VERSION (test_scripted_effect_budget.py re-counts
                          # it wherever the game is installed)
-MEASURED_LOADS = 8189    # the largest total seen to load
-MEASURED_HANGS = 8190    # the smallest seen to hang
+MEASURED_ON = "1.15.3"   # the game version MEASURED_LOADS and MEASURED_HANGS were measured on (2026-12-01, #2237)
+MEASURED_LOADS = 70000   # the largest total seen to load: the largest the re-measure tried
+MEASURED_HANGS = None    # the smallest total seen to hang, None when none did (none up to MEASURED_LOADS on 1.15.3)
+
+# History: vanilla 1.15.2's line (2026-11-30). 1.15.3 loads far past it, so a mod whose total passes it loads only on
+# 1.15.3 or later.
+LOADED_ON_1_15_2 = 8189
+HUNG_ON_1_15_2 = 8190
 
 # What the mod leaves for everyone else.
 HARNESS_SLOTS_AND_FIXED = 32   # game_qa's overlay: its spare setup slots, te_qa_pad and te_qa_loaded (the test holds
                                # this to game_qa.overlay)
 HARNESS_SETUPS = 18            # setups named at `start`, one effect each
 OTHER_MODS = 450               # other mods in a player's playset, and any miscount of the three figures above
-                               # (the owner, 2026-11-30: about 500 left for other mods "seems reasonable for now";
-                               # release 1.4.0 left about 870, and main had 24 the night this was measured)
+                               # (the owner, 2026-11-30, under the 1.15.2 line: about 500 left for other mods "seems
+                               # reasonable for now"; release 1.4.0 left about 870, and main had 24 that night)
 
 _STRING = re.compile(r'"[^"\n]*"')
 _COMMENT = re.compile(r"#[^\n]*")
@@ -56,7 +72,7 @@ _EXTENDS = ("REPLACE:", "INJECT:", "TRY_REPLACE:", "TRY_INJECT:")
 
 
 def mod_budget() -> int:
-    """The most scripted effects the mod may define."""
+    """The most scripted effects the mod may define: the largest total measured to load, less everyone else's."""
     return MEASURED_LOADS - VANILLA_EFFECTS - HARNESS_SLOTS_AND_FIXED - HARNESS_SETUPS - OTHER_MODS
 
 
@@ -135,30 +151,48 @@ def families(text: str, at_least: int = 4) -> list[tuple[str, int, int]]:
     return sorted(found, key=lambda family: -family[1])
 
 
+def with_harness(count: int) -> int:
+    """The total a QA harness run of a mod of `count` effects loads: vanilla's, the mod's, and the harness's own with
+    the setups the budget allows for."""
+    return count + VANILLA_EFFECTS + HARNESS_SLOTS_AND_FIXED + HARNESS_SETUPS
+
+
 def report(by_file: dict[str, list[str]], top: int = 10) -> str:
     count, budget = total(by_file), mod_budget()
+    if MEASURED_HANGS is None:
+        measured = (f"The budget is the edge of what was measured, not a known limit: on vanilla {MEASURED_ON} a "
+                    f"total of {MEASURED_LOADS:,} loaded and none was seen to hang.")
+    else:
+        measured = (f"On vanilla {MEASURED_ON} a total of {MEASURED_LOADS:,} loaded and {MEASURED_HANGS:,} hung while "
+                    f"loading.")
     lines = [
         f"Scripted effects in the mod: {count:,} of a budget of {budget:,} "
         f"({budget - count:,} to spare)." if count <= budget else
         f"Scripted effects in the mod: {count:,}, which is {count - budget:,} over the budget of {budget:,}.",
-        f"The game stops loading at a total of {MEASURED_HANGS:,}: vanilla {VANILLA_VERSION} has "
-        f"{VANILLA_EFFECTS:,}, the QA harness adds {HARNESS_SLOTS_AND_FIXED} and a setup each, and "
-        f"{OTHER_MODS} are left for a player's other mods.",
-        "Largest files:",
+        f"{measured} Vanilla {VANILLA_VERSION} has {VANILLA_EFFECTS:,}, the QA harness adds "
+        f"{HARNESS_SLOTS_AND_FIXED} and a setup each, and {OTHER_MODS} are left for a player's other mods.",
     ]
+    together = with_harness(count)
+    if together > LOADED_ON_1_15_2:
+        lines.append(
+            f"Vanilla, the mod and the QA harness together define {together:,}, past the {HUNG_ON_1_15_2:,} at which "
+            f"vanilla 1.15.2 hung while loading: the mod no longer loads on a game older than 1.15.3.")
+    lines.append("Largest files:")
     for name, names in sorted(by_file.items(), key=lambda item: -len(item[1]))[:top]:
         lines.append(f"  {len(names):6,}  {name}")
     return "\n".join(lines)
 
 
 FIX = (
-    "Past the ceiling the game hangs while loading and logs nothing, so free room before adding effects:\n"
+    "The mod defines more scripted effects than any total measured to load. No limit is known past it, but at this\n"
+    "size the likelier cause is a generator writing one effect per entity than a mod meant to be this large:\n"
+    "  - a generated file writes a parameterized effect, never one effect per entity;\n"
     "  - a family of effects that differ only in a key (one per site, culture, good) becomes one effect that takes\n"
-    "    the key as a parameter; `--families` lists the families whose bodies are already identical;\n"
-    "  - an effect called from one place can be written out there;\n"
-    "  - a generated file writes a parameterized effect, never one effect per entity.\n"
-    "docs/guides/scripting_best_practices.md, \"The Game Hangs on Load Once Vanilla and Its Mods Define About\n"
-    "8,190 Scripted Effects\"."
+    "    the key as a parameter; `--families` lists the families whose bodies are already identical.\n"
+    "If the size is meant, measure it first (scripts/analysis/effect_ceiling_probe.py, a game session the owner\n"
+    "agrees to) and raise MEASURED_LOADS to what loaded.\n"
+    "docs/guides/scripting_best_practices.md, \"Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2\n"
+    "Hung at 8,190\"."
 )
 
 

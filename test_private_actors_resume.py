@@ -64,10 +64,21 @@ NOT_MOVED = {
     # the month of a state's last Invest Here pulse: written beside the count of firms leaning there and dropped with
     # the mark, and read by nothing, so no wait hangs on it
     "te_pa_st_ih_q": "a pulse's own date, read by nothing",
+    # the actor chassis S4 (§ 7.4): the month a movement actor's record was made, a date in the record, never shifted;
+    # the ma_revolution self-check's mark, a record's te_pa_ma_born
+    "te_pa_ma_born": "a date in the record",
+    "te_pa_ma_rev_<P>": "a self-check's mark: a record's date",
+    "te_pa_ma_rev_want": "a self-check's mark: a record's date",
     **{name: "dropped by the teardown" for name in DROPPED_BY_TEARDOWN},
 }
-# A self-check's arming month (te_pa_sc_*): a once-a-game reading, not a wait.
-NOT_MOVED_PREFIX = "te_pa_sc_"
+# A self-check's arming month (te_pa_sc_*): a once-a-game reading, not a wait. The movement host's mirror
+# (te_pa_mam_*, the actor chassis S4): a stamp copied there moves at the attach that gives the record back, by the
+# months since the mirror's own month (te_pa_mam_month_<type>), which is the wait's start and never moves, so the
+# resume must not move either.
+NOT_MOVED_PREFIX = ("te_pa_sc_", "te_pa_mam_")
+# The actor chassis S4: the movement actors' stamps (private_actors_config.MA_MONTH_STAMPS), which te_pa_resume's
+# walk over the movement actors moves through the generated te_pa_gen_ma_stamps_shift.
+MA_STAMPS_SHIFT = "te_pa_gen_ma_stamps_shift"
 
 # Each section's resume and what it moves (a slot's field as te_pa_c<N>_<field>).
 SECTIONS = {
@@ -271,6 +282,13 @@ class Sweep:
         return self.written | self.read
 
 
+def ma_month_stamps() -> set:
+    """The movement actors' month stamps (private_actors_config.MA_MONTH_STAMPS), as the generator writes them into
+    te_pa_gen_ma_stamps_shift: the variables its change_variable lines move."""
+    body = block("common/scripted_effects/te_pa_gen_effects.txt", MA_STAMPS_SHIFT)
+    return set(re.findall(r"change_variable = \{ name = (\w+) add = scope:te_pa_home\.var:te_pa_ma_gap \}", body))
+
+
 def shifted(effects: dict, start: str) -> set:
     """What an effect and the effects it reaches move: te_pa_month_shift's and its state form's VAR, the slot form's
     FIELD as te_pa_c<N>_<field>."""
@@ -282,6 +300,8 @@ def shifted(effects: dict, start: str) -> set:
             continue
         seen.add(name)
         for key, _op, value in walk(effects[name]):
+            if key == MA_STAMPS_SHIFT:
+                out |= ma_month_stamps()
             if key in ("te_pa_month_shift", "te_pa_month_shift_state") and isinstance(value, (dict, list)):
                 out.add(norm(dict((k, v) for k, _o, v in items(value))["VAR"]))
             elif key == "te_pa_month_shift_slot" and isinstance(value, (dict, list)):

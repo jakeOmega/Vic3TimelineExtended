@@ -48,6 +48,8 @@ SERIES = "scripts/analysis/econ_series_c480d386.json"
 MA_EFFECTS = "common/scripted_effects/te_pa_ma_effects.txt"
 CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
 FAVOR_EFFECTS = "common/scripted_effects/te_pa_favor_effects.txt"
+GEN_EFFECTS = "common/scripted_effects/te_pa_gen_effects.txt"
+GEN_VALUES = "common/script_values/te_pa_gen_values.txt"
 
 
 def text(rel) -> str:
@@ -201,8 +203,15 @@ class KindTest(unittest.TestCase):
                 source = mask(path.read_text(encoding="utf-8-sig", errors="replace"))
                 for m in re.finditer(r"\bte_pa_kind\b", source):
                     line = source[source.rfind("\n", 0, m.start()) + 1:source.find("\n", m.end())]
-                    if not re.search(r"set_variable\s*=\s*\{\s*name\s*=\s*te_pa_kind\b", line):
-                        readers.append(f"{path.relative_to(ROOT)}: {line.strip()}")
+                    if re.search(r"set_variable\s*=\s*\{\s*name\s*=\s*te_pa_kind\b", line):
+                        continue
+                    # The chassis S4's mirror (te_pa_gen_ma_*, private_actors_config.MA_MIRROR_FIELDS) copies the kind
+                    # as data, with every other lasting field, and counts it among them: no test of it.
+                    if path.name.startswith("te_pa_gen_") and re.search(
+                            r"te_pa_mam_kind_\$MV\$|remove_variable = te_pa_kind \}|has_variable = te_pa_kind \} add = 1",
+                            line):
+                        continue
+                    readers.append(f"{path.relative_to(ROOT)}: {line.strip()}")
         self.assertEqual(readers, ["common/scripted_triggers/te_pa_core_triggers.txt: var:te_pa_kind ?= 2"])
 
 
@@ -347,11 +356,16 @@ class WalkTest(unittest.TestCase):
     def test_the_turns_countdown_walks_the_movements_after_the_firms(self):
         monthly = block(CORE_EFFECTS, "te_pa_monthly")
         firms = monthly.index("te_pa_turn = yes")
-        walk = sub_block(monthly, "every_political_movement =")
-        self.assertLess(firms, monthly.index("every_political_movement ="))
-        self.assertLess(monthly.index("every_political_movement ="), monthly.index("te_pa_quarter = yes"))
+        # S4: the host's walk is the first over the movements (after the firms' record walk); the countdown the second
+        second = monthly.index("every_political_movement =", monthly.index("every_political_movement =") + 1)
+        walk = sub_block(monthly, "every_political_movement =", 2)
+        self.assertLess(firms, second)
+        self.assertLess(second, monthly.index("te_pa_quarter = yes"))
         self.assertEqual(lines(walk), [
-            "limit = { has_variable = te_pa_turn_in }",
+            "limit = {",
+            "has_variable = te_pa_turn_in",
+            "te_pa_is_ma = yes",
+            "}",
             "change_variable = { name = te_pa_turn_in add = -1 }",
             "if = {",
             "limit = { var:te_pa_turn_in <= 0 }",
@@ -359,7 +373,38 @@ class WalkTest(unittest.TestCase):
             "te_pa_ma_turn = yes",
             "}",
         ])
-        self.assertEqual(monthly.count("every_political_movement ="), 1)
+        self.assertEqual(monthly.count("every_political_movement ="), 2)
+
+    def test_the_host_walks_the_movements_after_the_firms_records_and_before_their_turns(self):
+        """S4 (§ 7.4): the host's walk attaches a hosted movement with no record and suspends, with no mirror write, a
+        record whose type is no longer hosted; then the country's mirrors of types not hosted are cleared."""
+        monthly = block(CORE_EFFECTS, "te_pa_monthly")
+        first = monthly.index("every_political_movement =")
+        self.assertLess(monthly.index("te_pa_make_record = yes"), first)
+        self.assertLess(first, monthly.index("te_pa_turn = yes"))
+        walk = sub_block(monthly, "every_political_movement =")
+        flat = " ".join(lines(walk))
+        self.assertIn("AND = { NOT = { has_variable = te_pa_init } te_pa_gen_ma_hosted = yes }", flat)
+        self.assertIn("AND = { has_variable = te_pa_init te_pa_is_ma = yes te_pa_gen_ma_hosted = no }", flat)
+        self.assertIn("if = { limit = { has_variable = te_pa_init } te_pa_ma_suspend = { MIRROR = no } } "
+                      "else = { te_pa_ma_attach = yes }", flat)
+        clear = monthly.index("te_pa_gen_ma_each_type = { DO = te_pa_gen_ma_mirror_clear }")
+        self.assertLess(first, clear)
+        self.assertLess(clear, monthly.index("te_pa_turn = yes"))
+
+    def test_an_uprising_hosts_no_movement_actor_while_its_war_runs(self):
+        """S4's review: either side's win merges the loser's variables into the winner, so a mirror an uprising wrote
+        would reach a government that won. The host's walk is the whole body of an if that skips a country holding
+        the shared civil-war layer's rebel mark (te_cw_origin), and it is the only walk that makes a record."""
+        monthly = block(CORE_EFFECTS, "te_pa_monthly")
+        gate = monthly.index("limit = { NOT = { has_variable = te_cw_origin } }")
+        guarded = sub_block(monthly[monthly.rindex("if = {", 0, gate):], "if = {")
+        walk = sub_block(guarded, "every_political_movement =")
+        self.assertEqual(lines(guarded), ["limit = { NOT = { has_variable = te_cw_origin } }",
+                                          "every_political_movement = {", *lines(walk), "}"])
+        self.assertIn("te_pa_ma_attach = yes", walk)
+        self.assertEqual(monthly.count("te_pa_ma_attach = yes"), 1)
+        self.assertEqual(monthly.index("every_political_movement ="), monthly.index("every_political_movement =", gate))
 
     def test_the_quarter_walks_the_movements_after_the_firms_and_before_the_sweep(self):
         quarter = block(CORE_EFFECTS, "te_pa_quarter")
@@ -367,12 +412,14 @@ class WalkTest(unittest.TestCase):
         self.assertLess(quarter.index("te_pa_abroad_firm_quarter = yes"), at)
         self.assertLess(at, quarter.index("te_pa_rows_sweep = yes"))
         self.assertEqual(lines(sub_block(quarter, "every_political_movement =")),
-                         ["limit = { has_variable = te_pa_init }", "te_pa_ma_quarter_one = yes"])
+                         ["limit = {", "has_variable = te_pa_init", "te_pa_is_ma = yes", "}",
+                          "te_pa_ma_quarter_one = yes"])
 
     def test_the_rows_are_rebuilt_swept_and_torn_down_on_both_lists(self):
         check = block(CORE_EFFECTS, "te_pa_rows_check")
         self.assertIn("NOT = { has_variable_list = te_pa_ma_rows }", check)
-        self.assertIn("any_political_movement = { has_variable = te_pa_init }", check)
+        self.assertIn("any_political_movement = {\n\t\t\t\thas_variable = te_pa_init\n\t\t\t\tte_pa_is_ma = yes\n\t\t\t}",
+                      check)
         self.assertIn("te_pa_row_sync = yes", sub_block(check, "every_political_movement ="))
         sweep = block(CORE_EFFECTS, "te_pa_rows_sweep")
         self.assertIn("variable = te_pa_ma_rows", sweep)
@@ -520,7 +567,11 @@ class RowsTest(unittest.TestCase):
         firm_end = self.sync.index("else = {")
         firm, movement = self.sync[:firm_end], self.sync[firm_end:]
         self.assertEqual(firm.count("limit = { te_pa_is_ma = no }"), 2)
-        self.assertNotIn("te_pa_is_ma = yes", self.sync)
+        # S4: the one movement gate is the mirror's write at the sync's end, after the movement branch
+        self.assertEqual(self.sync.count("te_pa_is_ma = yes"), 1)
+        mirror = self.sync.index("limit = { te_pa_is_ma = yes }")
+        self.assertLess(self.sync.index("TO = te_pa_r_fv_fade"), mirror)
+        self.assertIn("te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_write }", self.sync[mirror:])
         # Market Power and its parts, the secret holdings' figures, the concessions, the firm holdings' trend and the
         # rivals' part: the firm's side only (§ 7.6)
         for firms in ("te_pa_rv_row_prep", "TO = te_pa_r_power", "te_pa_cartel_shown", "TO = te_pa_r_cn_n",
@@ -565,8 +616,9 @@ class RowsTest(unittest.TestCase):
         self.assertEqual(tally.count("inc_dues"), 1)
 
     def test_nothing_but_the_rows_script_names_the_movement_rows_yet(self):
-        """In script, the rows' side names their list, and S3's count (te_pa_ma_values.txt's te_pa_ma_tab_n); so the
-        Firms roster and the overview read te_pa_rows alone. In the GUI (whose names sit in expressions, which mask
+        """In script, the rows' side names their list, S3's count (te_pa_ma_values.txt's te_pa_ma_tab_n) and S4's
+        suspend, which takes a row off it (te_pa_ma_effects.txt); so the Firms roster and the overview read te_pa_rows
+        alone. In the GUI (whose names sit in expressions, which mask
         blanks), S3's te_pa_ma_* types name it, and no firm type but the window's body, which holds the movement
         actors' pages beside the firms' and picks its "choose" note by it."""
         users = set()
@@ -575,7 +627,7 @@ class RowsTest(unittest.TestCase):
                 if path.suffix in (".txt", ".gui") and path.is_file():
                     if re.search(r"\bte_pa_ma_rows\b", mask(path.read_text(encoding="utf-8-sig", errors="replace"))):
                         users.add(path.name)
-        self.assertEqual(users, {"te_pa_core_effects.txt", "te_pa_ma_values.txt"})
+        self.assertEqual(users, {"te_pa_core_effects.txt", "te_pa_ma_values.txt", "te_pa_ma_effects.txt"})
         # the GUI names it inside its expressions, which mask blanks: read it with the comments alone cut
         gui = re.sub(r"#[^\n]*", "", (ROOT / "gui" / "te_pa_widgets.gui").read_text(encoding="utf-8-sig"))
         named = set()
@@ -630,12 +682,33 @@ class LedgerKindTest(unittest.TestCase):
         self.assertIsNotNone(weak)
         # read against the last turn's condition, before this turn's is written
         self.assertLess(weak.start(), turn.index("set_variable = { name = te_pa_cond value = te_pa_ma_cond_value }"))
-        voice = re.search(r"if = \{\s*limit = \{\s*has_variable = te_pa_exec\s*"
-                          r"NOT = \{ scope:te_pa_exec_now = var:te_pa_exec \}\s*\}\s*save_scope_as = te_pa_l_actor\s*"
+        # S4: a voice found after a turn with none is new only when it is not the one it had (te_pa_ma_exec_was)
+        voice = re.search(r"if = \{\s*limit = \{\s*OR = \{\s*AND = \{\s*has_variable = te_pa_exec\s*"
+                          r"NOT = \{ scope:te_pa_exec_now = var:te_pa_exec \}\s*\}\s*"
+                          r"AND = \{\s*NOT = \{ has_variable = te_pa_exec \}\s*has_variable = te_pa_ma_exec_was\s*"
+                          r"NOT = \{ scope:te_pa_exec_now = var:te_pa_ma_exec_was \}\s*\}\s*\}\s*\}\s*"
+                          r"save_scope_as = te_pa_l_actor\s*"
                           r"scope:te_pa_exec_now = \{ save_scope_as = te_pa_l_target \}\s*"
                           r"scope:te_pa_home = \{ te_pa_ledger_add = \{ VERB = 344 KNOWN = 1 \} \}\s*\}", turn)
         self.assertIsNotNone(voice)
         self.assertLess(voice.start(), turn.index("set_variable = { name = te_pa_exec value = scope:te_pa_exec_now }"))
+
+    def test_a_record_new_or_restored_has_no_voice_until_its_first_turn(self):
+        # S4's review: the voice is not mirrored, and attach drops it before either branch, so the first voice a turn
+        # finds writes no 344, on a restored record as on a new one; the mirror's effects never name it
+        attach = block(MA_EFFECTS, "te_pa_ma_attach")
+        branch = attach.index("limit = { has_variable = te_pa_init }")
+        for field in ("te_pa_exec", "te_pa_ma_exec_was"):
+            with self.subTest(field=field):
+                self.assertLess(attach.index(f"te_pa_drop = {{ VAR = {field} }}"), branch)
+                self.assertGreater(attach.index(f"te_pa_drop = {{ VAR = {field} }}"),
+                                   attach.index("te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_read }"))
+                for name in ("te_pa_gen_ma_mirror_write", "te_pa_gen_ma_mirror_read", "te_pa_gen_ma_mirror_clear",
+                             "te_pa_gen_ma_cw_restore"):
+                    self.assertNotIn(field, block(GEN_EFFECTS, name))
+                self.assertNotIn(field, block(GEN_VALUES, "te_pa_gen_ma_fields_set"))
+        for axis in ("bold_t", "force", "patern", "attach"):
+            self.assertLess(attach.index(f"set_variable = {{ name = te_pa_{axis} value = 0 }}"), branch)
 
     def test_each_chassis_line_has_its_text(self):
         line = block(CUSTOM_LOC, "te_pa_ledger_line")
@@ -656,7 +729,17 @@ class MovementGuiTest(unittest.TestCase):
             with self.subTest(section=name):
                 body = gui_type(name)
                 self.assertIn(f'visible = "[{MA_EMPTY}]"', body)
-                self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ma_rows')]\"", body)
+                if name == "te_pa_ma_actor_list":
+                    self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ma_rows')]\"", body)
+        # S4: the tab's section draws the first five rows, and the rest while Show All is open and there are more
+        roster = gui_type("te_pa_ma_roster_panel")
+        self.assertIn("datamodel = \"[DataModelFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]\"",
+                      roster)
+        self.assertIn("datamodel = \"[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]\"",
+                      roster)
+        self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_ma_all_open'), GreaterThanOrEqualTo_int32( "
+                      "GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)6' ) )]\"", roster)
+        self.assertIn("onclick = \"[GetVariableSystem.Toggle('te_pa_ma_all_open')]\"", roster)
         popup = gui_type("te_pa_actor_popup_body")
         self.assertIn("te_pa_ma_actor_list = {}", popup)
         self.assertLess(popup.index("te_pa_ma_actor_list = {}"), popup.index('text = "te_pa_roster_header"'))
@@ -723,7 +806,12 @@ class PlaytestTest(unittest.TestCase):
                             (435, "pa6s2_read"), (436, "attach_raw"), (437, "on_firms=2"), (438, "te_pa_ma_rows"),
                             # S3: the lines' kind, the section, the window, the ledger, the firms unchanged, the read
                             (439, "akind=2"), (440, "Movements"), (441, "Voice:"), (442, "A disbanded movement"),
-                            (443, "firms are unchanged"), (444, "GetCompany.IsValid")):
+                            (443, "firms are unchanged"), (444, "GetCompany.IsValid"),
+                            # S4: the soak, the firms against the last run, the hooks, attach, suspend and re-attach,
+                            # the planted year off, main afterwards, real disbanding, the capped section
+                            (445, "fixture --until 1900"), (446, "extract_1900.json"), (447, "ma_hooks_read"),
+                            (448, "mirror_match"), (449, "ma_mirror_round_trip"), (450, "attached_moved_12_off"),
+                            (451, "debug=2"), (452, "ma_revolution"), (453, "Show All")):
             with self.subTest(item=item):
                 m = re.search(rf"^{item}\. (.*?)(?=^\d+\. |^### |\Z)", source, re.M | re.S)
                 self.assertIsNotNone(m, item)

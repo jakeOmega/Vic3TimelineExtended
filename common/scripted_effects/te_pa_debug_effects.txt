@@ -82,6 +82,90 @@
 #   court_cartel_ministry, court_labor_ministry (pa5: te_pa_debug_monthly, inline, the first country with the
 #                    institution at 2 levels or more) an institution's line, on its own modifier or a law's
 #                    institution_modifier, reaches the country's modifier: sum at its size a level
+# The movement host (the chassis S4, docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md §§ 7.4, 7.7):
+#   ma_hooks_read    (te_pa_debug_ma_turn, from te_pa_ma_turn: the first te_pa_sc_sample movement actors' turns with a
+#                    voice and support above 0.01) a movement actor's dues, support and voice's temperament read: each
+#                    reads dues a year and support above 0, and some reads a temperament axis other than 0
+#   ma_mirror_round_trip (armed at a suspend with the mirror written, te_pa_ma_suspend; read at the attach that restores
+#                    that record, te_pa_ma_attach, inline) the record comes back with every lasting field, its Funds
+#                    and turns as they were, and its stamp moved by exactly the months it waited
+#   ma_revolution    (marked at a revolution's restore, te_pa_gen_ma_cw_restore, on each type the loser held a mirror
+#                    for; read at the attach that restores the type on the winner, te_pa_ma_attach, inline) the record
+#                    restored is the nation's (the loser's te_pa_ma_born), not the winner's war-time one
+
+# ma_hooks_read (the chassis S4, § 7.7), from te_pa_ma_turn after its voice's temperament is read (scope:te_pa_exec_now
+# the voice, where one was found): the first te_pa_sc_sample movement actors' turns with a voice and support above
+# 0.01. OK: every one read dues a year above 0 and support above 0 (te_pa_ma_dues_year, te_pa_ma_support_value), and at
+# least one read a temperament axis other than 0 from the generated tables (te_pa_gen_ma_temper_<axis>, before
+# attachment's culture term, which every voice gets). A movement with no voice, or next to no support, is left out, so
+# OK cannot be a false pass; a sample, not the first turn alone, so one voice with no trait in the tables does not
+# fail it. BROKEN: dues or support below the sample (the dues' reading of the country's GDP, or political_movement_support,
+# reads 0 on a movement), or no axis (the voice's traits and ideology do not read through scope:te_pa_exec_now).
+# Fallback: a voice from the influenced group's leader alone, or the movement's core ideology through a new table.
+te_pa_debug_ma_turn = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_ma_hooks_done }
+			exists = scope:te_pa_exec_now
+			te_pa_ma_support_value > 0.01
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_ma_hooks_n } }
+			set_global_variable = { name = te_pa_sc_ma_hooks_n value = 0 }
+			set_global_variable = { name = te_pa_sc_ma_hooks_dues value = 0 }
+			set_global_variable = { name = te_pa_sc_ma_hooks_sup value = 0 }
+			set_global_variable = { name = te_pa_sc_ma_hooks_axis value = 0 }
+			set_global_variable = { name = te_pa_sc_ma_hooks_dues1 value = te_pa_ma_dues_year }
+			set_global_variable = { name = te_pa_sc_ma_hooks_sup1 value = te_pa_ma_support_value }
+		}
+		change_global_variable = { name = te_pa_sc_ma_hooks_n add = 1 }
+		if = {
+			limit = { te_pa_ma_dues_year > 0 }
+			change_global_variable = { name = te_pa_sc_ma_hooks_dues add = 1 }
+		}
+		if = {
+			limit = { te_pa_ma_support_value > 0 }
+			change_global_variable = { name = te_pa_sc_ma_hooks_sup add = 1 }
+		}
+		if = {
+			limit = {
+				OR = {
+					te_pa_gen_ma_temper_bold > 0
+					te_pa_gen_ma_temper_bold < 0
+					te_pa_gen_ma_temper_force > 0
+					te_pa_gen_ma_temper_force < 0
+					te_pa_gen_ma_temper_patern > 0
+					te_pa_gen_ma_temper_patern < 0
+					te_pa_gen_ma_temper_attach > 0
+					te_pa_gen_ma_temper_attach < 0
+				}
+			}
+			change_global_variable = { name = te_pa_sc_ma_hooks_axis add = 1 }
+		}
+		if = {
+			limit = { global_var:te_pa_sc_ma_hooks_n >= te_pa_sc_sample }
+			set_global_variable = { name = te_pa_sc_ma_hooks_done value = 1 }
+			if = {
+				limit = {
+					global_var:te_pa_sc_ma_hooks_dues >= global_var:te_pa_sc_ma_hooks_n
+					global_var:te_pa_sc_ma_hooks_sup >= global_var:te_pa_sc_ma_hooks_n
+					global_var:te_pa_sc_ma_hooks_axis >= 1
+				}
+				debug_log = "TE_SELF_CHECK OK ma_hooks_read turns=[GetGlobalVariable('te_pa_sc_ma_hooks_n').GetValue|0] dues=[GetGlobalVariable('te_pa_sc_ma_hooks_dues').GetValue|0] support=[GetGlobalVariable('te_pa_sc_ma_hooks_sup').GetValue|0] axis=[GetGlobalVariable('te_pa_sc_ma_hooks_axis').GetValue|0] first_dues=[GetGlobalVariable('te_pa_sc_ma_hooks_dues1').GetValue|0] first_support=[GetGlobalVariable('te_pa_sc_ma_hooks_sup1').GetValue|3] (a movement actor's dues, support and voice read) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN ma_hooks_read turns=[GetGlobalVariable('te_pa_sc_ma_hooks_n').GetValue|0] dues=[GetGlobalVariable('te_pa_sc_ma_hooks_dues').GetValue|0] support=[GetGlobalVariable('te_pa_sc_ma_hooks_sup').GetValue|0] axis=[GetGlobalVariable('te_pa_sc_ma_hooks_axis').GetValue|0] first_dues=[GetGlobalVariable('te_pa_sc_ma_hooks_dues1').GetValue|0] first_support=[GetGlobalVariable('te_pa_sc_ma_hooks_sup1').GetValue|3] (dues or support below turns: the country's GDP or political_movement_support reads 0 on a movement; axis 0: the voice's traits and ideology do not read; fallback: the group leader's voice alone, or a table by the movement's core ideology) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			debug_log_scopes = yes
+			remove_global_variable = te_pa_sc_ma_hooks_n
+			remove_global_variable = te_pa_sc_ma_hooks_dues
+			remove_global_variable = te_pa_sc_ma_hooks_sup
+			remove_global_variable = te_pa_sc_ma_hooks_axis
+			remove_global_variable = te_pa_sc_ma_hooks_dues1
+			remove_global_variable = te_pa_sc_ma_hooks_sup1
+		}
+	}
+}
 
 # Company scope, inside the turn (scope:te_pa_exec_now its executive, when it has one).
 #

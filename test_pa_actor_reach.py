@@ -57,11 +57,20 @@ MA_ROOTS = {
     # too (the turn's countdown, the rows' rebuild, the teardown's)
     "te_pa_ma_turn": PM,
     "te_pa_ma_quarter_one": PM,
-    "te_pa_monthly@every_political_movement#1": PM,
+    "te_pa_monthly@every_political_movement#2": PM,
     "te_pa_quarter@every_political_movement#1": PM,
     "te_pa_rows_check@any_political_movement#1": PM,
     "te_pa_rows_check@every_political_movement#1": PM,
     "te_pa_teardown@every_political_movement#1": PM,
+    # S4: the host (§ 7.4). Attach and suspend; te_pa_monthly's host walk (its first walk over movements, before the
+    # turn's countdown, S2's, which is now its second); the resume's walk over the movement actors' stamps; a
+    # revolution's restore, whose walk lets the winner's war-time record go; and the disbanding's on-action body. The
+    # mirror's write, read and stamps' shift are reached from these through te_pa_gen_ma_type_do and te_pa_row_sync.
+    "te_pa_ma_attach": PM,
+    "te_pa_ma_suspend": PM,
+    "te_pa_monthly@every_political_movement#1": PM,
+    "te_pa_resume@every_political_movement#1": PM,
+    "te_pa_gen_ma_cw_restore@every_political_movement#1": PM,
 }
 
 # (kind, definition, what) -> why it may stand.
@@ -70,16 +79,6 @@ ALLOW = {
         "A relief line's raise of the Funds cap, written only by the relief quarter: relief is the firm's own (chassis "
         "§ 7.5), so the field is never set on a movement actor, and te_pa_rl_cap_raise_value reads it guarded "
         "(has_variable), as 0: a movement actor's cap is five years' dues (S1, te_pa_ma_dues_quarter).",
-    # S2. The record's marker and its goal, which a movement actor's record gets from S4's attach (te_pa_ma_attach,
-    # § 7.4: te_pa_init, and te_pa_goal at 0); until then only a hand-armed record holds them. S4's roots write both, so
-    # these two rows go unused then and the test asks for their removal.
-    ("databound", "te_pa_quarter@every_political_movement#1", "var:te_pa_init"):
-        "The movement walks' limit (has_variable = te_pa_init): the record's marker, which S4's attach writes on a "
-        "movement actor and nothing before it does, so on main the walks find none (§ 8, S2).",
-    ("databound", "te_aip_pa_ledger", "var:te_pa_goal"):
-        "A movement actor holds no goal until S4's attach writes te_pa_goal 0 and S5 brings its goals (codes from 301). "
-        "Every read on its path is guarded: the AI probe's (has_variable, te_aip_pa_ledger) and the strength module's "
-        "buying order (var:te_pa_goal ?= N, te_pa_strength_buy_order), whose fixed order a goalless actor takes.",
     # S2. The strength module's quarter and the roll-over (te_pa_ma_quarter_one, te_pa_ma_turn) read what only a firm's
     # own modules write. Each read is guarded and reads 0 or nothing on a movement actor, which holds no holding, no
     # concession and no verb until S5.
@@ -108,6 +107,74 @@ ALLOW = {
         "A firm's company town term of Standing: guarded, 0 on a movement actor, which holds no town.",
     ("databound", "te_pa_v_sn_wage", "var:te_pa_sn_wage"):
         "A firm's wage term of Standing (the wage share at its works): guarded, 0 on a movement actor, which has no works.",
+}
+
+# The kind table (S3's review; the chassis S4, § 7.6): each saved scope and variable that holds an actor, by what it can
+# hold. "company": a firm alone; "movement": a movement actor alone; "either". The engine logs "Left side and right side
+# during comparison were of different types" at each comparison (= or ?=) of a political movement with a company, so
+# a comparison of two references of different kinds must come after a test of the kind (te_pa_is_ma, te_pa_l_akind,
+# te_pa_l_is_ma_value, or a ledger verb only a firm writes). actor_store_findings fails on a reference the movement
+# path stores a movement actor in that the table does not call "movement" or "either"; kind_compare_table_findings on
+# a comparison across kinds with no test before it, over what the movement roots reach and every definition that names
+# an "either" or a "movement". S4's "either" set is what its attach, suspend, mirror and repair make reachable; the
+# declared move's references (te_pa_move_firm, te_pa_pt_firm, the petition's and the sides') stay "company" until S5
+# opens the moves to a movement actor, and S5 moves each it opens here.
+REF_KINDS = {
+    # where a movement actor is stored on its path (actor_store_findings holds this list to the reach)
+    ("scope", "te_pa_firm"): "either",          # the turn's own (te_pa_turn, te_pa_ma_turn)
+    ("scope", "te_pa_sync_firm"): "either",     # te_pa_row_sync
+    ("scope", "te_pa_row_firm"): "either",      # te_pa_row_make
+    ("scope", "te_pa_l_actor"): "either",       # a ledger line's author (te_pa_ledger_firm, te_pa_ledger_add)
+    ("var", "te_pa_l_actor"): "either",         # a ledger entry's author
+    ("var", "te_pa_r_firm"): "either",          # a row's actor (te_pa_rows' rows a firm, te_pa_ma_rows' a movement)
+    ("scope", "te_pa_ma_gone"): "movement",     # te_pa_ma_suspend
+    ("scope", "te_pa_mam_actor"): "movement",   # te_pa_gen_ma_mirror_write
+    # a firm alone
+    ("scope", "te_pa_gone_firm"): "company",    # te_pa_clear_firm
+    ("scope", "te_pa_wound_firm"): "company",
+    ("scope", "te_pa_cn_firm"): "company",      # a concession's
+    ("scope", "te_pa_reveal_firm"): "company",
+    ("scope", "te_pa_cleared_firm"): "company",
+    ("scope", "te_pa_hand_firm"): "company",
+    ("scope", "te_pa_mv_firm"): "company",
+    ("scope", "te_pa_k_line_firm"): "company",
+    ("scope", "te_pa_ch_sc_firm"): "company",
+    ("scope", "te_pa_expose_firm"): "company",
+    ("scope", "te_pa_fr_firm"): "company",
+    ("scope", "te_pa_fv_sued_firm"): "company",
+    ("scope", "te_pa_pt_gone"): "company",
+    ("scope", "te_pa_pt_petitioner"): "company",
+    ("var", "te_aip_pa_mv_firm"): "company",     # the AI probe's firm under a move
+    ("var", "te_pa_ab_firm"): "company",         # an Abroad row's firm
+    ("var", "te_pa_k_firm"): "company",          # a holding card's line
+    ("var", "te_pa_pp_firm"): "company",         # a pledge's
+    ("var", "te_pa_suit_view"): "company",
+    # the declared move's, "company" until S5 (§ 7.6: te_pa_move_firm and the petition box are S5's to open)
+    ("var", "te_pa_move_firm"): "company",
+    ("var", "te_pa_move_cand"): "company",
+    ("var", "te_pa_pt_firm"): "company",
+}
+
+# ("kind_compare", definition, the comparison) -> why it may stand. Each is a firm's own definition that names a
+# reference the table calls "either" and that no movement root reaches (KindTableTest holds them to that), read only
+# where the reference holds a firm.
+_FIRM_TURN = ("scope:te_pa_firm is the firm whose turn it is: te_pa_turn saves it first, and its modules read it there "
+              "(the politics turn, a campaign's start, the rivals' and the cartel suits' picks); a movement actor's turn "
+              "saves its own (te_pa_ma_turn) and reaches none of these")
+_FIRM_SYNC = ("read only in te_pa_row_sync's firm branch (te_pa_is_ma = no), where scope:te_pa_sync_firm is the firm; a "
+              "movement actor's row is the else branch, which reads no move or pledge")
+_FIRM_PAGE = ("a firm page's concession card reads it (te_pa_card_cn, under the row of a firm on te_pa_rows); no type "
+              "that draws a movement actor draws the card (MA_GUI_ROOTS, gui_company_reads)")
+KIND_ALLOW = {
+    ("kind_compare", "te_pa_is_move_firm", "var:te_pa_move_firm = scope:te_pa_firm"): _FIRM_TURN,
+    ("kind_compare", "te_pa_rv_candidate", "this = scope:te_pa_firm"): _FIRM_TURN,
+    ("kind_compare", "te_pa_cartel_makes_buyer_input", "this = scope:te_pa_firm"): _FIRM_TURN,
+    ("kind_compare", "te_pa_move_shown_kind_value", "var:te_pa_move_firm = scope:te_pa_sync_firm"): _FIRM_SYNC,
+    ("kind_compare", "te_pa_move_shown_months_value", "var:te_pa_move_firm = scope:te_pa_sync_firm"): _FIRM_SYNC,
+    ("kind_compare", "te_pa_move_shown_ask_value", "var:te_pa_move_firm = scope:te_pa_sync_firm"): _FIRM_SYNC,
+    ("kind_compare", "te_pa_pp_shown_value", "var:te_pa_pp_firm = scope:te_pa_sync_firm"): _FIRM_SYNC,
+    **{("kind_compare", f"te_pa_page_cn_{n}", "var:te_pa_ab_firm ?= root.var:te_pa_r_firm"): _FIRM_PAGE
+       for n in ("unsound", "expelled", "above", "unpaid", "no_basis", "rows")},
 }
 
 # The GUI types that draw a movement actor (the chassis S3, gui/te_pa_widgets.gui): the tab's section (its rows, and
@@ -268,6 +335,13 @@ WALKS = {
 }
 
 
+def ma_field_lists():
+    """The three lists of the movement actor's record fields (private_actors_config, § 7.4)."""
+    sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+    import private_actors_config as cfg
+    return cfg.MA_MIRROR_FIELDS, cfg.MA_DERIVED_FIELDS, cfg.MA_STAGED_FIELDS
+
+
 def build():
     started = time.monotonic()
     m = reach.model(str(ROOT), True)     # with the loc, for the loc/GUI class
@@ -335,6 +409,126 @@ class ReachTest(unittest.TestCase):
         for firms in ("te_pa_r_power", "te_pa_r_goal", "te_pa_r_cn_n"):
             with self.subTest(field=firms):
                 self.assertNotIn(firms, r.writes)
+
+
+class RecordFieldTest(unittest.TestCase):
+    """The chassis S4 (§ 7.4): every record field a movement actor's path writes on it is in one of the three lists
+    (private_actors_config.MA_MIRROR_FIELDS, MA_DERIVED_FIELDS, MA_STAGED_FIELDS), and each staged field is removed by
+    the definition that writes it, so a field S5 adds is classed when it is added and the mirror misses none."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.m, _ = build()
+        cls.lists = ma_field_lists()
+
+    def test_every_field_the_movement_path_writes_is_classed(self):
+        found = reach.record_field_findings(self.m, MA_ROOTS, *self.lists)
+        self.assertEqual([str(f) for f in found], [])
+
+    def test_the_rule_sees_the_record_and_fails_on_an_unlisted_or_unremoved_field(self):
+        r = reach._FieldReach(self.m)
+        r.run(MA_ROOTS)
+        written = {n for n in r.field_writes if n.startswith("te_pa_")}
+        self.assertGreater(len(written), 80)
+        for field in ("te_pa_funds", "te_pa_init", "te_pa_kind", "te_pa_ma_born", "te_pa_exec", "te_pa_ma_exec_was",
+                      "te_pa_inc_dues_acc", "te_pa_cond", "te_pa_row", "te_pa_conn_new", "te_pa_ma_sc_month"):
+            with self.subTest(field=field):
+                self.assertIn(field, written)
+        mirror, derived, staged = self.lists
+        found = reach.record_field_findings(self.m, MA_ROOTS, tuple(f for f in mirror if f != "te_pa_griev"),
+                                            derived, staged)
+        self.assertEqual([(f.kind, f.what) for f in found], [("record_field", "te_pa_griev")])
+        # te_pa_spend_funds leaves its sum for its caller: listed as a temporary, it is found
+        found = reach.record_field_findings(self.m, MA_ROOTS, mirror,
+                                            tuple(f for f in derived if f != "te_pa_spend_amt"),
+                                            staged + ("te_pa_spend_amt",))
+        self.assertEqual({(f.kind, f.what, f.where) for f in found},
+                         {("staged", "te_pa_spend_amt", "te_pa_spend_funds")})
+        found = reach.record_field_findings(self.m, MA_ROOTS, mirror + ("te_pa_cond",), derived, staged)
+        self.assertEqual([(f.kind, f.what) for f in found], [("record_field", "te_pa_cond")])
+
+    def test_the_lists_hold_together(self):
+        sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+        import private_actors_config as cfg
+        mirror, derived, staged = self.lists
+        self.assertFalse(set(mirror) & set(derived) or set(mirror) & set(staged) or set(derived) & set(staged))
+        self.assertLessEqual(set(cfg.MA_MONTH_STAMPS), set(mirror))
+        self.assertIn("te_pa_ma_born", mirror)
+        self.assertNotIn("te_pa_ma_born", cfg.MA_MONTH_STAMPS)
+        for field in ("te_pa_init", "te_pa_kind", "te_pa_turn_in", "te_pa_funds", "te_pa_conn", "te_pa_stand",
+                      "te_pa_griev", "te_pa_posture", "te_pa_fv", "te_pa_goal"):
+            with self.subTest(lasting=field):
+                self.assertIn(field, mirror)
+        # S4's review: the voice is written afresh, not mirrored (a character reference that waited for years named
+        # someone long dead, and the first turn compared the new voice with it)
+        for field in ("te_pa_exec", "te_pa_ma_exec_was"):
+            with self.subTest(written_afresh=field):
+                self.assertIn(field, derived)
+
+
+class KindTableTest(unittest.TestCase):
+    """S3's review, for the chassis S4: the kind table (REF_KINDS) holds every saved scope and variable the movement path
+    stores a movement actor in, and no comparison across kinds runs before a test of the kind; shown to fail on a
+    planted comparison."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.m, _ = build()
+
+    def test_every_place_a_movement_actor_is_stored_is_in_the_table(self):
+        self.assertEqual([str(f) for f in reach.actor_store_findings(self.m, MA_ROOTS, REF_KINDS)], [])
+        r = reach._StoreReach(self.m)
+        r.run(MA_ROOTS)
+        self.assertLessEqual({"te_pa_firm", "te_pa_sync_firm", "te_pa_row_firm", "te_pa_l_actor", "te_pa_ma_gone",
+                              "te_pa_mam_actor"}, set(r.saved_actor))
+        self.assertLessEqual({"te_pa_l_actor", "te_pa_r_firm"}, set(r.var_actor))
+        # a row made inside a create_container block is the row, not the actor; a probe's store held to a firm is not
+        self.assertNotIn("te_pa_row_new", r.saved_actor)
+        self.assertNotIn("te_aip_pa_mv_firm", r.var_actor)
+
+    def test_no_comparison_across_kinds_runs_before_a_test_of_the_kind(self):
+        found = reach.kind_compare_table_findings(self.m, MA_ROOTS, REF_KINDS)
+        left, unused = reach.allowed(found, KIND_ALLOW)
+        self.assertEqual([str(f) for f in left], [])
+        self.assertEqual(unused, [], "a KIND_ALLOW row no finding uses: drop it")
+        r = reach.Reach(self.m, "movement")
+        r.run(MA_ROOTS)
+        for _kind, where, _what in KIND_ALLOW:
+            with self.subTest(allowed=where):
+                self.assertNotIn(where, r.reached, "an allowed comparison the movement roots reach")
+
+    def test_a_planted_comparison_fails(self):
+        planted = ("te_pa_planted = {\n\tif = {\n\t\tlimit = { var:te_pa_move_firm = scope:te_pa_sync_firm }\n"
+                   "\t\tset_variable = { name = te_pa_x value = 1 }\n\t}\n}\n")
+        texts = {"common/scripted_effects/planted.txt": planted}
+        found = reach.kind_compare_table_findings(self.m, MA_ROOTS, REF_KINDS, texts)
+        self.assertEqual([(f.kind, f.where, f.what) for f in found],
+                         [("kind_compare", "te_pa_planted", "var:te_pa_move_firm = scope:te_pa_sync_firm")])
+        # a test of the kind before it, in its limit or an enclosing one, passes it; a test after it does not
+        for guard, finds in (("scope:te_pa_sync_firm = { te_pa_is_ma = no }", False), ("te_pa_is_ma = no", False),
+                             ("var:te_pa_l_akind ?= 2", False)):
+            with self.subTest(guard=guard):
+                text = planted.replace("limit = { var:", f"limit = {{ {guard} var:")
+                self.assertEqual(bool(reach.kind_compare_table_findings(self.m, MA_ROOTS, REF_KINDS,
+                                                                        {"x.txt": text})), finds)
+        after = planted.replace("scope:te_pa_sync_firm }", "scope:te_pa_sync_firm te_pa_is_ma = no }")
+        self.assertTrue(reach.kind_compare_table_findings(self.m, MA_ROOTS, REF_KINDS, {"x.txt": after}))
+        # a ledger author against a movement actor's own reference; a row's actor by its list
+        movement = "te_pa_planted = {\n\tlimit = { var:te_pa_l_actor = scope:te_pa_gone_firm }\n}\n"
+        self.assertTrue(reach.kind_compare_table_findings(self.m, MA_ROOTS, REF_KINDS, {"x.txt": movement}))
+        rows = ("te_pa_planted = {\n\tevery_in_list = {\n\t\tvariable = te_pa_LIST\n\t\tlimit = { var:te_pa_r_firm = "
+                "scope:te_pa_gone_firm }\n\t}\n}\n")
+        self.assertFalse(reach.kind_compare_table_findings(self.m, MA_ROOTS, REF_KINDS,
+                                                           {"x.txt": rows.replace("LIST", "rows")}))
+        self.assertTrue(reach.kind_compare_table_findings(self.m, MA_ROOTS, REF_KINDS,
+                                                          {"x.txt": rows.replace("LIST", "ma_rows")}))
+
+    def test_a_store_the_table_lacks_fails(self):
+        table = {k: v for k, v in REF_KINDS.items() if k != ("scope", "te_pa_ma_gone")}
+        found = reach.actor_store_findings(self.m, MA_ROOTS, table)
+        self.assertEqual([(f.kind, f.what) for f in found], [("kind_table", "scope:te_pa_ma_gone")])
+        found = reach.actor_store_findings(self.m, MA_ROOTS, {**REF_KINDS, ("var", "te_pa_r_firm"): "company"})
+        self.assertEqual([(f.kind, f.what) for f in found], [("kind_table", "var:te_pa_r_firm")])
 
 
 class TextTest(unittest.TestCase):

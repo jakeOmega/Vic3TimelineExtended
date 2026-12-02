@@ -7232,9 +7232,13 @@ blockoverride "link_own" {
 	### The tab's movement section: "Movements" and the count, then a row a
 	### movement actor. Shown only while the country's te_pa_ma_rows holds a
 	### row; placed after Standing Orders and before the firms (te_pa_tab_layout),
-	### and at the foot of column 1 full screen (te_pa_wide_sections). A short
-	### list (one movement of a type a country), so its rows stay in a
-	### flowcontainer, as the firms' compact rows do.
+	### and at the foot of column 1 full screen (te_pa_wide_sections). One
+	### movement of a type a country, but up to 15 of them in a country (the
+	### chassis S4's soak hosts every movement), so the section shows the first
+	### five rows and the rest under Show All (the client-side flag
+	### te_pa_ma_all_open, as the holdings' te_pa_holdings_all_open): five rows
+	### are about 250 pixels, so the firms below stay in reach. The rows stay
+	### in flowcontainers, as the firms' compact rows do.
 	type te_pa_ma_roster_panel = flowcontainer {
 		visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ) )]"
 		direction = vertical
@@ -7256,11 +7260,38 @@ blockoverride "link_own" {
 				ignoreinvisible = yes
 				spacing = 6
 				margin_top = 4
-				datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+				datamodel = "[DataModelFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]"
 
 				item = {
 					te_pa_ma_row = {
 						datacontext = "[Scope.GetScriptContainer]"
+					}
+				}
+			}
+			# the rest, while Show All is open and there are more than five (a skip past the list's end logs every frame)
+			flowcontainer = {
+				visible = "[And( GetVariableSystem.Exists('te_pa_ma_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)6' ) )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+				margin_top = 6
+				datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]"
+
+				item = {
+					te_pa_ma_row = {
+						datacontext = "[Scope.GetScriptContainer]"
+					}
+				}
+			}
+			widget = {
+				visible = "[GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)5' )]"
+				size = { 480 32 }
+
+				te_pa_box_button = {
+					parentanchor = center
+					onclick = "[GetVariableSystem.Toggle('te_pa_ma_all_open')]"
+					blockoverride "box_button_text" {
+						text = "[SelectLocalization( Not( GetVariableSystem.Exists('te_pa_ma_all_open') ), 'te_pa_aw_show_all', 'te_pa_aw_show_fewer' )]"
 					}
 				}
 			}
@@ -7688,7 +7719,7 @@ blockoverride "link_own" {
 			}
 			te_pa_page_kv = {
 				blockoverride "kv_tooltip" {
-					tooltip = "te_pa_aw_stand_ev_tt"
+					tooltip = "te_pa_ma_stand_ev_tt"
 				}
 				blockoverride "kv_label" {
 					text = "te_pa_aw_l_events"
