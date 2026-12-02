@@ -49,9 +49,11 @@ SHIPS = [
     ("ship_type_autonomous_swarm_submarine",             "ship_type_submarine"),
     ("ship_type_nuclear_supercarrier",                   "ship_type_aircraft_carrier"),
     ("ship_type_fleet_carrier",                          "ship_type_aircraft_carrier"),
-    ("ship_type_arsenal_ship",                           "ship_type_super_dreadnought"),
-    ("ship_type_antimatter_battleship",                  "ship_type_super_dreadnought"),
-    ("ship_type_hypersonic_missile_platform",            "ship_type_super_dreadnought"),
+    ("ship_type_arsenal_ship",                           "ship_type_super_dreadnought", "te_capital_modern"),
+    ("ship_type_antimatter_battleship",                  "ship_type_super_dreadnought",
+     "te_capital_modern_antimatter"),
+    ("ship_type_hypersonic_missile_platform",            "ship_type_super_dreadnought",
+     "te_capital_modern_hypersonic"),
     ("ship_type_stealth_battlecruiser",                  "ship_type_dreadnought"),
     ("ship_type_networked_air_defense_cruiser",          "ship_type_light_cruiser"),
     ("ship_type_swarm_coordination_vessel",              "ship_type_light_cruiser"),
@@ -88,6 +90,44 @@ class Model:
 _GUN = Weapon("te_gun_naval_127_entity", fire_angle=90)
 _CIWS = Weapon("te_ciws_entity", fire_angle=90)
 
+# The missile capital ship's mounts. A mount on a locator turned 180 (aft) fires at -90, and the
+# corner sponsons follow vanilla's super-dreadnought casemates: the starboard ones, resting at 315
+# and 225, fire at 45 and -45; the port ones stay put (disabled), turned outboard.
+_GUN_AFT = Weapon("te_gun_naval_127_entity", fire_angle=-90)
+_CIWS_AFT = Weapon("te_ciws_entity", fire_angle=-90)
+_CIWS_FORE_R = Weapon("te_ciws_entity", fire_angle=45)
+_CIWS_PORT = Weapon("te_ciws_entity", disabled=True)
+_RAM_AFT_R = Weapon("te_ram_launcher_entity", fire_angle=-45)
+_RAM_PORT = Weapon("te_ram_launcher_entity", disabled=True)
+_LASER_FORE_R = Weapon("te_laser_turret_entity", fire_angle=45)
+_LASER_AFT_R = Weapon("te_laser_turret_entity", fire_angle=-45)
+_LASER_AFT = Weapon("te_laser_turret_entity", fire_angle=-90)
+_LASER_PORT = Weapon("te_laser_turret_entity", disabled=True)
+_MASS_DRIVER = Weapon("te_mass_driver_entity", fire_angle=90)
+_MASS_DRIVER_AFT = Weapon("te_mass_driver_entity", fire_angle=-90)
+_MISSILE_BOX = Weapon("te_missile_box_entity", fire_angle=90)
+_MISSILE_BOX_AFT = Weapon("te_missile_box_entity", fire_angle=-90)
+_HELICOPTER = Weapon("te_helicopter_entity", disabled=True)
+
+
+def _capital(big_fore_01, big_fore_02, big_aft_01, sec_fore, sec_aft, pd_aft):
+    """The missile capital ship's attach list: three big centreline positions, four corner
+    sponsons (port, starboard), a close-in gun before the bridge, a point-defence mount on the
+    hangar and the helicopter. Each argument is a tuple of three levels."""
+    hull = Attach("root", "ship_mod_slot_armor", ("te_capital_modern_hull_entity",) * 3)
+    attach = [hull]
+    for loc, levels in (("turret_fore_01", big_fore_01), ("turret_fore_02", big_fore_02),
+                        ("turret_aft_01", big_aft_01)):
+        if any(levels):
+            attach.append(Attach(loc, "ship_mod_slot_guns", levels))
+    for loc, (port, starboard) in (("sec_fore", sec_fore), ("sec_aft", sec_aft)):
+        attach.append(Attach(loc + "_l", "ship_mod_slot_guns", port))
+        attach.append(Attach(loc + "_r", "ship_mod_slot_guns", starboard))
+    attach.append(Attach("pd_fore", "ship_mod_slot_guns", (_CIWS, _CIWS, _CIWS)))
+    attach.append(Attach("pd_aft", "ship_mod_slot_guns", pd_aft))
+    attach.append(Attach("heli_deck", "ship_mod_slot_guns", (_HELICOPTER,) * 3))
+    return tuple(attach)
+
 MODELS = {
     # gfx/models/military/navy_modular/te_destroyer_modern/ and te_weapons_modern/
     # Motion below vanilla's destroyer (0.7, 3): a modern destroyer is several times its
@@ -103,6 +143,45 @@ MODELS = {
             Attach("ciws_fore", "ship_mod_slot_guns", (_CIWS, _CIWS, _CIWS)),
             Attach("ciws_aft", "ship_mod_slot_guns", (None, _CIWS, _CIWS)),
         ),
+    ),
+    # gfx/models/military/navy_modular/te_capital_modern/, te_weapons_modern/ and te_aircraft_modern/:
+    # one base for three capital ships, told apart by what stands on it. Motion below vanilla's
+    # super-dreadnought (0.7, 3) and the modern destroyer (0.6, 2): a 270 m hull of some 30,000
+    # tonnes with no rigging rolls and leans least of all. As vanilla's super-dreadnought shows
+    # its main battery and casemates at every level and adds a turret from the medium one, every
+    # level shows the main armament and the forward sponsons, and the after sponsons (and on the
+    # hangar a further mount) come with the medium (high) level.
+    # The arsenal ship: its look is its cells; a 127 mm gun forward, a second aft from the medium
+    # level; the second forward barbette stays empty, a ring of cell hatches.
+    "te_capital_modern": Model(
+        entity="te_capital_modern_base_entity",
+        motion_intensity=0.5,
+        max_wind_lean=1,
+        attach=_capital((_GUN, _GUN, _GUN), (None, None, None), (None, _GUN_AFT, _GUN_AFT),
+                        sec_fore=((_CIWS_PORT,) * 3, (_CIWS_FORE_R,) * 3),
+                        sec_aft=((None, _RAM_PORT, _RAM_PORT), (None, _RAM_AFT_R, _RAM_AFT_R)),
+                        pd_aft=(None, None, _CIWS_AFT)),
+    ),
+    # The hypersonic missile platform: an armoured box launcher on each big position.
+    "te_capital_modern_hypersonic": Model(
+        entity="te_capital_modern_base_entity",
+        motion_intensity=0.5,
+        max_wind_lean=1,
+        attach=_capital((_MISSILE_BOX,) * 3, (_MISSILE_BOX,) * 3, (_MISSILE_BOX_AFT,) * 3,
+                        sec_fore=((_CIWS_PORT,) * 3, (_CIWS_FORE_R,) * 3),
+                        sec_aft=((None, _RAM_PORT, _RAM_PORT), (None, _RAM_AFT_R, _RAM_AFT_R)),
+                        pd_aft=(None, None, _CIWS_AFT)),
+    ),
+    # The antimatter battleship: a twin-rail mass driver on each big position, lasers at the corners
+    # and on the hangar.
+    "te_capital_modern_antimatter": Model(
+        entity="te_capital_modern_base_entity",
+        motion_intensity=0.5,
+        max_wind_lean=1,
+        attach=_capital((_MASS_DRIVER,) * 3, (_MASS_DRIVER,) * 3, (_MASS_DRIVER_AFT,) * 3,
+                        sec_fore=((_LASER_PORT,) * 3, (_LASER_FORE_R,) * 3),
+                        sec_aft=((None, _LASER_PORT, _LASER_PORT), (None, _LASER_AFT_R, _LASER_AFT_R)),
+                        pd_aft=(None, None, _LASER_AFT)),
     ),
 }
 
