@@ -687,11 +687,14 @@ than its base price").
 
 Each firm keeps three currencies. Funds are the firm's own money: each quarter
 it keeps back a tenth a year of its estimated dividends, and your investment
-pool falls by what it keeps, until its Funds reach five years' worth or the
-pool is empty; none accrue under Command Economy or Cooperative Ownership. What
-it then spends, on holdings, campaign money, research, its workers or a
-concession, is its own and takes nothing more from the pool, and a firm
-dissolved returns its Funds to the pool.
+pool falls by what it keeps, until its Funds reach their capacity of five years'
+worth or the pool is empty; none accrue under Command Economy or Cooperative
+Ownership. What it then spends, on holdings, campaign money, research, its
+workers or a concession, is its own and takes nothing more from the pool, and a
+firm dissolved returns its Funds to the pool. Money kept back is money your pool
+does not invest: a firm's Funds hover gives what it kept back last quarter as a
+yearly sum and as a share of the pool's income, and the Kept Back line in the
+tab's overview gives the sum for all your firms.
 Connections, from 0 to 100, are its reach into government: they grow with its
 years and while its executive's interest group is in government, fade a little
 each quarter, and pay for stalling or speeding a law and for a captured
@@ -887,15 +890,17 @@ so their goods grow scarce and more expensive in your market. At strength 100
 the cut matches the throughput bonus your companies give the buildings they own
 (10% to start, more with prestige, principles, laws and traits), so at most it
 cancels that bonus out, and never more than 20%; below 100 it is in proportion.
-Guilds and Chartered Monopolies and Freedom of Contract lower the bonus, so
-under them a cartel cuts little or nothing outside the great powers; Antitrust
-Enforcement and Regulated Utilities raise it, so under them a cartel cuts the
-full 20%. The cartel earns in proportion to its cut: at full strength, where it
-can withhold the full 20%, the firm's Funds accrue twice as fast and the cartel
-adds 5 to your wealth concentration; where your bonus lets it withhold only 9%,
-a little under half that. Its hover gives your bonus and its share of the full
-rents. It forms at strength 5 and the firm buys its strength up to its Market
-Power; it ends when Market Power falls below 45.
+Guilds and Chartered Monopolies lowers the bonus, so under it a cartel cuts
+little or nothing outside the great powers; Antitrust Enforcement and Regulated
+Utilities raise it, so under them a cartel cuts the full 20%. Freedom of
+Contract leaves the bonus as it is. The cartel earns in proportion to its cut:
+at full strength, where it can withhold the full 20%, the firm's Funds accrue
+twice as fast and the cartel adds 5 to your wealth concentration; where your
+bonus lets it withhold only 9%, a little under half that. Its hover gives your
+bonus, its share of the full rents and what its rents took out of your
+investment pool last quarter, as a yearly sum. It forms at strength 5 and the
+firm buys its strength up to its Market Power; it ends when Market Power falls
+below 45.
 
 You always know of a cartel: your country's modifiers show it under its
 company's name (such as Friedrich Krupp Cartel, and its Cartel Rents), and so do
