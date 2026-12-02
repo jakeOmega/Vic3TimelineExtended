@@ -291,7 +291,8 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
                                          "law_clade_citizenship": 0.15}})
         self.assertEqual({c.kind for c in self.carriers
                           if c.type in P.SAFETY_TYPES.values() and c.key == "law_clade_citizenship"}, {"law"})
-        self.assertLessEqual(max(sum(v.values()) for v in carried.values()), P.SAFETY_MAX)
+        # 1e-9: Python 3.11's sum() rounds the eight work lines to 0.9500000000000001; 3.12's compensates
+        self.assertLessEqual(max(sum(v.values()) for v in carried.values()), P.SAFETY_MAX + 1e-9)
 
     def test_early_safety_is_a_fifth_and_the_laws_stay_bigger(self):
         """#2234 stage 3 (spec § 4.5): safer blasting, electric light and air brakes prevent a fifth of work deaths by
