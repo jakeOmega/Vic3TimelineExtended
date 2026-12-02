@@ -97,7 +97,9 @@ dues a year, and the host's own lines since the last report by code (attached 34
 soak with the debug host on reads how many records were made, waited and came back. A game with no movement actor
 prints zeros there; the line is keyed under `pa_lines`, so an older log simply has none.
 The organizations' slice A1a (2026-12-01) adds Z4: the country's organizations by stage, by archetype, by militancy's
-band (0-24, 25-49, 50-74, 75-100) and those in their movement's uprising, keyed under `pa_lines` as Z3 is.
+band (0-24, 25-49, 50-74, 75-100) and those in their movement's uprising, keyed under `pa_lines` as Z3 is. Slice A1b
+(2026-12-02) adds Z5: the state's actions against its organizations, the requests it granted, the verdicts and the
+answers to terms since the last report, by ledger code (`n_org_<name>`), keyed the same way.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -657,7 +659,6 @@ PA_LEDGER = {
     387: ("state", "lays down its arms at the government's request"),
     388: ("outcome", "has the amnesty's pledge broken by the government"),
     389: ("threshold", "loses its recognition"),
-    400: ("routine", "rallies its movement's supporters"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -669,7 +670,7 @@ PA_COUNTERS = PA_TIERS + ["unknown", "secret"]
 # country (te_pa_ma_attach's guard), so a game's first movements are in Z3's actors and not in attached.
 PA_MA_COUNTERS = {"attached": 340, "reformed": 341, "suspended": 342}
 # Organizations A1b (the organizations design § 21.21): the state's actions against an organization, its requests, a
-# verdict and an answer to terms, counted by code beside their tier's count and printed in Z4 (te_aip_n_pa_org_<name>,
+# verdict and an answer to terms, counted by code beside their tier's count and printed in Z5 (te_aip_n_pa_org_<name>,
 # as n_org_<name>), so a soak reads what an AI government did with its organizations (the AI quarter, § 15).
 PA_ORG_COUNTERS = {
     "inquiry": 370, "recognize": 371, "revoke": 372, "ban": 373, "lift": 374, "prosecute": 375, "convicted": 376,
@@ -1952,9 +1953,11 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
         + [orgs(f"pa_org_a{n}", f"te_pa_gen_org_arch = {n}") for n in range(1, 5)]
         + [orgs(f"pa_org_m{lo}", f"te_pa_v_mil >= {lo} te_pa_v_mil < {hi}") for lo, hi in PA_ORG_MIL_BANDS]
         + [orgs("pa_org_cw", "var:te_pa_org_cw ?= 1")]
-        + [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_COUNTERS]
     )
-    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized)]
+    # Z5, the state's answers (slice A1b): its actions against its organizations, their requests granted, a verdict and
+    # an answer to terms, since the last report (a line of its own: Z4 with them ran past the probe's 1,500 characters).
+    answered = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_COUNTERS]
+    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized), ("Z5", answered)]
 
 
 def pa_values() -> str:
