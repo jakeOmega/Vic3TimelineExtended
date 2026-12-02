@@ -252,6 +252,9 @@ class SpendTest(unittest.TestCase):
         ("te_pa_make_record", "0"),
         ("te_pa_income", "te_pa_funds_after_income"),
         ("te_pa_spend_funds", "te_pa_funds_after_spend"),
+        # The actor chassis S4: a movement actor's record's start, and its restore from the mirror.
+        ("te_pa_ma_attach", "0"),
+        ("te_pa_gen_ma_mirror_read", "scope:te_pa_home.var:te_pa_mam_funds_$MV$"),
     }
 
     def test_te_pa_spend_funds_is_the_only_spender(self):

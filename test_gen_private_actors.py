@@ -1583,7 +1583,10 @@ class AuditsTest(unittest.TestCase):
               # Issue #2188: the cartel's lawful and utility tests the generated te_pa_gen_outlaws_cartel_<law> read
               "common/scripted_triggers/te_pa_trust_triggers.txt",
               # pa5: the law picks' floor, keep rule and kept law (te_pa_law_pick_floor, te_pa_law_keep_value)
-              "common/script_values/te_pa_campaign_values.txt")
+              "common/script_values/te_pa_campaign_values.txt",
+              # The actor chassis S4: the kind test and the suspend a revolution's restore calls (te_pa_gen_ma_cw_restore)
+              "common/scripted_triggers/te_pa_core_triggers.txt",
+              "common/scripted_effects/te_pa_ma_effects.txt")
 
     @classmethod
     def setUpClass(cls):
