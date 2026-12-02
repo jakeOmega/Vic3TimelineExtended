@@ -2657,6 +2657,11 @@ te_demog_country_census = {
 	# while the census holds none), and the deaths by cause, summed
 	set_local_variable = { name = te_dg_c_acc_w value = 0 }
 	set_local_variable = { name = te_dg_c_acc_pm value = 0 }
+	# #2234's follow-up (owner, 2026-12-02): the three treatments by people, for the country tab's rows under access
+	set_local_variable = { name = te_dg_c_trt_inf_w value = 0 }
+	set_local_variable = { name = te_dg_c_trt_chr_w value = 0 }
+	set_local_variable = { name = te_dg_c_trt_mat_w value = 0 }
+	set_local_variable = { name = te_dg_c_trt_pm value = 0 }
 	set_local_variable = { name = te_dg_c_infad_w value = 0 }
 	set_local_variable = { name = te_dg_c_cdrm_w value = 0 }
 	set_local_variable = { name = te_dg_c_cdrm_pm value = 0 }
@@ -2739,6 +2744,17 @@ te_demog_country_census = {
 			change_local_variable = { name = te_dg_c_acc_w add = { value = var:te_dg_acc multiply = local_var:te_dg_c_s_pm } }
 			change_local_variable = { name = te_dg_c_acc_pm add = local_var:te_dg_c_s_pm }
 		}
+		if = {
+			limit = {
+				has_variable = te_dg_trt_inf
+				has_variable = te_dg_trt_chr
+				has_variable = te_dg_trt_mat
+			}
+			change_local_variable = { name = te_dg_c_trt_inf_w add = { value = var:te_dg_trt_inf multiply = local_var:te_dg_c_s_pm } }
+			change_local_variable = { name = te_dg_c_trt_chr_w add = { value = var:te_dg_trt_chr multiply = local_var:te_dg_c_s_pm } }
+			change_local_variable = { name = te_dg_c_trt_mat_w add = { value = var:te_dg_trt_mat multiply = local_var:te_dg_c_s_pm } }
+			change_local_variable = { name = te_dg_c_trt_pm add = local_var:te_dg_c_s_pm }
+		}
 		# #1045: the adults' infection factor by people x the infection multiplier, so the country's pair multiplies to
 		# its states' adults' infection; a census from before the Causes of Death plan, with no medicine stored, at 1
 		if = {
@@ -2815,6 +2831,18 @@ te_demog_country_census = {
 		else_if = {
 			limit = { has_variable = te_dg_acc }
 			remove_variable = te_dg_acc
+		}
+		if = {
+			limit = { local_var:te_dg_c_trt_pm > 0 }
+			set_variable = { name = te_dg_trt_inf value = { value = local_var:te_dg_c_trt_inf_w divide = { value = local_var:te_dg_c_trt_pm min = 0.00001 } } }
+			set_variable = { name = te_dg_trt_chr value = { value = local_var:te_dg_c_trt_chr_w divide = { value = local_var:te_dg_c_trt_pm min = 0.00001 } } }
+			set_variable = { name = te_dg_trt_mat value = { value = local_var:te_dg_c_trt_mat_w divide = { value = local_var:te_dg_c_trt_pm min = 0.00001 } } }
+		}
+		else_if = {
+			limit = { has_variable = te_dg_trt_inf }	# the three are set together
+			remove_variable = te_dg_trt_inf
+			remove_variable = te_dg_trt_chr
+			remove_variable = te_dg_trt_mat
 		}
 		# the adults' infection factor (#1045) for the outline below: 1 with no infection at all
 		if = {

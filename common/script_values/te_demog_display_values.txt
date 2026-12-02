@@ -426,6 +426,58 @@ te_demog_access_moving = {
 	}
 }
 
+# #2234's follow-up (owner, 2026-12-02): each treatment's row under access on the state's Causes of Death, read as
+# access's: how far the stored treatment is from its target, and 1 while that is more than 0.01, the row's shown step
+# (|%0), either way.
+te_demog_treatment_gap_infection = {
+	value = te_demog_treatment_target_infection
+	subtract = var:te_dg_trt_inf
+}
+te_demog_treatment_moving_infection = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_demog_treatment_gap_infection > 0.01
+				te_demog_treatment_gap_infection < -0.01
+			}
+		}
+		value = 1
+	}
+}
+te_demog_treatment_gap_chronic = {
+	value = te_demog_treatment_target_chronic
+	subtract = var:te_dg_trt_chr
+}
+te_demog_treatment_moving_chronic = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_demog_treatment_gap_chronic > 0.01
+				te_demog_treatment_gap_chronic < -0.01
+			}
+		}
+		value = 1
+	}
+}
+te_demog_treatment_gap_maternal = {
+	value = te_demog_treatment_target_maternal
+	subtract = var:te_dg_trt_mat
+}
+te_demog_treatment_moving_maternal = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_demog_treatment_gap_maternal > 0.01
+				te_demog_treatment_gap_maternal < -0.01
+			}
+		}
+		value = 1
+	}
+}
+
 # #2234: public health's factor at its target (the hover's arrow), how far the factor is from it, and 1 while that
 # is more than 0.01, as for medicine below.
 te_demog_f_infection_public_target = {

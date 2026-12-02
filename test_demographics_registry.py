@@ -7272,6 +7272,21 @@ class TestCausesDisplay(unittest.TestCase):
         eng.vars["te_dg_trt_inf"] = 0.4 - 0.008 / eng.vars["te_dg_acc"]
         self.assertEqual(eng.value(eng._tree(eng.values, "te_demog_medicine_moving_infection")), 0)
 
+    def test_each_treatments_arrow_shows_while_it_moves(self):
+        """#2234's follow-up (owner, 2026-12-02): each treatment's row reads "now -> target" while the stored treatment
+        is more than the shown step (0.01) from its target, either way, and the figure alone once within it."""
+        targets = {"infection": 0.4, "chronic": 0.2, "maternal": 0.6}
+        inp = demographics_model.Inputs(mods={P.TREATMENT_TYPE[c]: t for c, t in targets.items()})
+        eng = _Engine(_mod_fixtures(inp))
+        eng.vars.update(_stored(inp))
+        for cause, var in (("infection", "te_dg_trt_inf"), ("chronic", "te_dg_trt_chr"), ("maternal", "te_dg_trt_mat")):
+            t = targets[cause]
+            for now, want in ((t - 0.3, 1), (t - 0.012, 1), (t - 0.008, 0), (t, 0), (t + 0.008, 0), (t + 0.012, 1)):
+                eng.vars[var] = now
+                with self.subTest(cause=cause, now=now):
+                    self.assertEqual(eng.value(eng._tree(eng.values, f"te_demog_treatment_moving_{cause}")), want)
+            eng.vars[var] = t
+
     def test_every_key_the_section_names_exists(self):
         # in any English file: organize_loc files a key no .gui names yet (until Task 9) in te_unused_l_english.yml
         loc = "\n".join(_text(p) for p in sorted((ROOT / "localization" / "english").glob("*_l_english.yml")))
@@ -7377,6 +7392,73 @@ class TestCausesSection(unittest.TestCase):
         self.assertIn("$institution_health_system$", concepts["concept_health_care_access_desc"])
         # the access hover's two lines sum to where access is heading, not the row (panel M2)
         self.assertIn("Where it is heading:", self.loc["te_demog_st_acc_tt"])
+
+    TREATMENT_ROWS = (("inf", "infection"), ("chr", "chronic"), ("mat", "maternal"))
+
+    @staticmethod
+    def _rows(text):
+        """Each te_demog_figure_row's block by its tooltip."""
+        rows = {}
+        for part in text.split("te_demog_figure_row = {")[1:]:
+            tip = re.search(r'tooltip = "(\w+)"', part)
+            if tip:
+                rows[tip.group(1)] = part
+        return rows
+
+    def test_each_treatment_has_a_row_under_access(self):
+        """#2234's follow-up (owner, 2026-12-02): where each treatment stands and where it is heading, a row each under
+        Health Care Access, in the legend's order, under the same gate, "now -> target" while it moves."""
+        acc = self.section[self.section.index('tooltip = "te_demog_st_acc_tt"'):]
+        self.assertEqual(re.findall(r'tooltip = "(te_demog_st_trt_\w+_tt)"', acc),
+                         [f"te_demog_st_trt_{c}_tt" for c, _ in self.TREATMENT_ROWS])
+        rows = self._rows(self.section)
+        for c, cause in self.TREATMENT_ROWS:
+            with self.subTest(cause=cause):
+                row = rows[f"te_demog_st_trt_{c}_tt"]
+                self.assertIn("te_demog_state_causes_sgui", row)
+                self.assertIn(f'text = "te_demog_st_trt_{c}"', row)
+                self.assertIn(f'text = "te_demog_st_trt_{c}_value"', row)
+                self.assertEqual(self.loc[f"te_demog_st_trt_{c}_value"],
+                                 f"[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue("
+                                 f"'te_demog_treatment_moving_{cause}'), '(CFixedPoint)1' ), "
+                                 f"'te_demog_st_trt_{c}_moving', 'te_demog_st_trt_{c}_still' )]")
+                self.assertIn(f"State.MakeScope.Var('te_dg_trt_{c}').GetValue|%0", self.loc[f"te_demog_st_trt_{c}_moving"])
+                self.assertIn(f"State.MakeScope.ScriptValue('te_demog_treatment_target_{cause}')|%0",
+                              self.loc[f"te_demog_st_trt_{c}_moving"])
+                self.assertIn(f"State.MakeScope.Var('te_dg_trt_{c}').GetValue|%0", self.loc[f"te_demog_st_trt_{c}_still"])
+                self.assertIn("te_demog_medical_diffusion", self.loc[f"te_demog_st_trt_{c}_tt"])
+
+    def test_the_chronic_hover_names_the_augmentation_laws_without_a_line(self):
+        """It says every human augmentation law but the ones it names raises chronic treatment: those are the group's
+        laws whose modifier carries no state_chronic_treatment_add."""
+        laws = _text(ROOT / "common" / "laws" / "extra_laws.txt")
+        group = re.findall(r"(?ms)^(law_\w+) = \{\n\tgroup = lawgroup_human_augmentation\n(.*?)^\}", laws)
+        self.assertGreaterEqual(len(group), 5)
+        without = {name for name, body in group if "state_chronic_treatment_add" not in body}
+        named = set(re.findall(r"\$(law_\w+)\$", self.loc["te_demog_st_trt_chr_tt"]))
+        self.assertEqual(named, without)
+
+    def test_the_country_tab_shows_each_treatment_under_access(self):
+        """The country's rows: its states' figures weighted by their people (te_demog_country_census), no arrow, as the
+        country's access row, under a gate that waits for all three (a count from before the rows has none)."""
+        country = _gui_type(self.gui, "te_demog_sec_causes")
+        acc = country[country.index('tooltip = "te_demog_cd_acc_tt"'):]
+        self.assertEqual(re.findall(r'tooltip = "(te_demog_cd_trt_\w+_tt)"', acc),
+                         [f"te_demog_cd_trt_{c}_tt" for c, _ in self.TREATMENT_ROWS])
+        rows = self._rows(country)
+        loc = dict(self.loc)
+        for c, _ in self.TREATMENT_ROWS:
+            with self.subTest(c=c):
+                row = rows[f"te_demog_cd_trt_{c}_tt"]
+                self.assertIn("te_demog_trt_ready_sgui", row)
+                self.assertIn(f'text = "te_demog_st_trt_{c}"', row)
+                self.assertIn(f'text = "te_demog_cd_trt_{c}_value"', row)
+                self.assertEqual(loc[f"te_demog_cd_trt_{c}_value"],
+                                 f"#v [Country.MakeScope.Var('te_dg_trt_{c}').GetValue|%0]#!")
+        sgui = _block(_text(ROOT / "common" / "scripted_guis" / "te_demog_sguis.txt"), "te_demog_trt_ready_sgui")
+        self.assertIn("scope = country", sgui)
+        for c, _ in self.TREATMENT_ROWS:
+            self.assertIn(f"has_variable = te_dg_trt_{c}", sgui)
 
     def test_the_country_tab_has_its_own(self):
         """Issue #1029 built the country tab's section where #894's TODO stood, straight after the overview."""
