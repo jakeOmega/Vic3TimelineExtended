@@ -90,6 +90,9 @@ class Posture:
     capital_hit_share: float = 0.9 # a warhead's chance on the enemy's capital (nd_ai_capital_hit_share)
     in_reach: bool = True          # our delivery reaches the enemy (nd_reaches_country, rework spec §7)
     capital_in_reach: bool = True  # and its capital (nd_leadership_in_reach)
+    # From a nuclear taboo of 30, a strike on the enemy is licensed only as a
+    # disarming salvo (nd_ai_strike_must_disarm, owner 2026-12-02).
+    must_disarm: bool = False
     based_near: bool = False       # the enemy's weapons are based next door (nd_based_near, §7.4)
     command_center: float = 0      # staffed Nuclear Command Center levels (sr_mod_units_bunker)
 
@@ -148,6 +151,9 @@ class RiskModel:
             return posture.believed_stockpile
         if value == "nd_ai_capital_hit_share":
             return posture.capital_hit_share   # reads modifiers at the enemy's capital
+        if value == "nd_ai_disarm_hit_share_vs_saved":
+            # The victim's view of the same chance: the attacker (its enemy) on its capital.
+            return posture.enemy.capital_hit_share
         if value == "sr_mod_units_bunker":
             return posture.command_center  # the benchmarks hold no colonies: 0
         if value.startswith("modifier:"):
@@ -194,6 +200,7 @@ class RiskModel:
             # Reach (rework spec §7): the benchmarks are within it.
             "nd_reaches_country": lambda: p.in_reach,
             "nd_leadership_in_reach": lambda: p.capital_in_reach,
+            "nd_ai_strike_must_disarm": lambda: p.must_disarm,
         }
         if key not in answers:
             return None

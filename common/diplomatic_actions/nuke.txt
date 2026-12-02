@@ -180,6 +180,17 @@
 				}
 				multiply = nd_taboo_ai_use_factor
 			}
+			# From a taboo of 30, an enemy able to answer that we can't disarm
+			# is struck first only as a last resort (nd_ai_nuclear_use_justified),
+			# and then a tenth as often (owner, 2026-12-02).
+			if = {
+				limit = {
+					exists = scope:target_country
+					nd_ai_answer_restrains = { ENEMY = scope:target_country }
+					NOT = { nd_ai_could_disarm = { ENEMY = scope:target_country } }
+				}
+				multiply = nd_taboo_ai_last_resort_factor
+			}
 			max = 1
 		}
 
@@ -364,6 +375,15 @@ tactical_nuke_diplo_action = {
 				}
 				multiply = nd_taboo_ai_use_factor
 			}
+			# From a taboo of 30, an enemy able to answer only as a last
+			# resort, and then a tenth as often (owner, 2026-12-02).
+			if = {
+				limit = {
+					exists = scope:target_country
+					nd_ai_answer_restrains = { ENEMY = scope:target_country }
+				}
+				multiply = nd_taboo_ai_last_resort_factor
+			}
 			max = 1
 		}
 
@@ -374,6 +394,13 @@ tactical_nuke_diplo_action = {
 		will_propose = {
 			has_war_with = scope:target_country
 			nd_ai_nuclear_use_justified = { ENEMY = scope:target_country }
+			# A tactical strike disarms nobody: from a taboo of 30, an enemy
+			# able to answer only as a last resort, where the strategic salvo
+			# may also disarm one (owner, 2026-12-02).
+			OR = {
+				NOT = { nd_ai_answer_restrains = { ENEMY = scope:target_country } }
+				nd_ai_last_resort_against = { ENEMY = scope:target_country }
+			}
 		}
 
 		propose_score = {
