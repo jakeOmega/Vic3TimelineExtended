@@ -318,6 +318,11 @@ def pvls(b, side, y0, y1, pitch=0.19, cell=0.083):
             for cy in (yc - cell / 2, yc + cell / 2):
                 h = cell * 0.40
                 b.box(side * cx - h, side * cx + h, cy - h, cy + h, zt, zt + 0.006, "hatch")
+                old, b.detail = b.detail, True  # the hatch's hinge, on its inboard edge
+                xh = side * (cx - h + 0.006)
+                b.box(min(xh, xh - side * 0.008), max(xh, xh - side * 0.008), cy - h * 0.7, cy + h * 0.7,
+                      zt + 0.006, zt + 0.011, "dark")
+                b.detail = old
 
 
 def mooring_pocket(b, side, y, length=0.16):
@@ -330,6 +335,51 @@ def mooring_pocket(b, side, y, length=0.16):
         b.cylinder((x, y + dy, z - 0.005), (x, y + dy, z + 0.022), 0.011, 0.011, 8, "barrel", cap_category="dark")
     xe = side * (deck_half(y) - 0.02)
     deck_plate(b, xe, y, 0.03, 0.05, "dark", thickness=0.002)
+
+
+HAWSE_Y = (-6.75, -6.05, -5.55, -0.40, 2.10, 7.45)   # mooring fairleads, with their rust streaks
+ANCHOR_Y, ANCHOR_Z = -6.55, 0.44
+
+
+def anchor(kit, b, surface, side):
+    """The anchor drawn home in its flush pocket: shank, stock, ring and a crescent crown."""
+    hull_plate(b, surface, side, ANCHOR_Y, ANCHOR_Z, kit.octagon(0.058), "dark", thickness=0.002)
+    parts = [rect(0.012, 0.070), [(-0.024, 0.024), (0.024, 0.024), (0.024, 0.031), (-0.024, 0.031)],
+             kit.octagon(0.008)]
+    outer = [(0.040 * math.cos(math.radians(a)), -0.012 + 0.040 * math.sin(math.radians(a)))
+             for a in range(200, 341, 20)]
+    inner = [(0.029 * math.cos(math.radians(a)), -0.010 + 0.029 * math.sin(math.radians(a)))
+             for a in range(340, 199, -20)]
+    parts.append(outer + inner)
+    offsets = [(0.0, 0.0), (0.0, 0.0), (0.0, 0.040), (0.0, 0.0)]
+    for outline, (du, dv) in zip(parts, offsets):
+        hull_plate(b, surface, side, ANCHOR_Y, ANCHOR_Z, [(u + du, v + dv) for u, v in outline], "barrel",
+                   thickness=0.006)
+
+
+def roof_rail(kit, b, fr, z, inset=0.016, keep=None):
+    """Folding stanchions round a deckhouse roof; `keep` limits them to the points it accepts
+    (where the roof runs into a taller block)."""
+    from mathutils import Vector
+    top = kit.inset_polygon(fr.plan_at(z), inset)
+    pts = kit.resample([Vector((x, y, z)) for x, y in top + top[:1]], 0.02)
+    if keep is None:
+        b.railing(pts, height=0.050, spacing=0.09)
+        return
+    flags = [keep(p) for p in pts]
+    if all(flags):
+        b.railing(pts, height=0.050, spacing=0.09)
+        return
+    start = flags.index(False)  # walk the loop from a dropped point, so no run is split in two
+    pts, flags = pts[start:] + pts[:start], flags[start:] + flags[:start]
+    run = []
+    for p, ok in zip(pts + [None], flags + [False]):
+        if ok:
+            run.append(p)
+            continue
+        if len(run) > 1:
+            b.railing(run, height=0.050, spacing=0.09)
+        run = []
 
 
 def build_base(kit, hull):
@@ -357,7 +407,7 @@ def build_base(kit, hull):
     windows = {5: "glass", 6: "glass", 7: "glass", "default": "wall"}
     dh2.build(b, [(1.25, 1.66, "wall"), (1.66, 1.73, windows), (1.73, 1.86, "wall")])
     for edge, s in ((1, 0.5), (3, 0.5), (5, 0.5), (7, 0.5)):
-        aperture(b, dh2, edge, s, 1.44, 0.26)
+        aperture(b, dh2, edge, s, 1.44, 0.29)
     # mast cap: low, faceted, with flush apertures; the band shows the country's color
     cap = Frustum([(0.20, -0.95), (0.20, -0.12), (0.0, 0.02), (-0.20, -0.12), (-0.20, -0.95), (0.0, -1.12)],
                   1.86, 2.10, [0.09, 0.10, 0.10, 0.09, 0.10, 0.10])
@@ -420,11 +470,17 @@ def build_base(kit, hull):
     wall_plate(b, p, n, 0.065, 0.14, "door")
     p, n = step.wall(4, 0.5, 0.685)
     wall_plate(b, p, n, 0.10, 0.06, "door")
-    # sill under the bridge windows
+    # sill under the bridge windows, and mullions between the panes (geometry: a painted frame
+    # this narrow smears at the atlas's texel size)
     for edge in (5, 6, 7):
         for s in (0.25, 0.75):
             p, n = dh2.wall(edge, s, 1.645)
             wall_plate(b, p, n, 0.05, 0.012, "dark", rim="dark", thickness=0.006)
+        a, c = dh2.plan_at(1.695)[edge], dh2.plan_at(1.695)[(edge + 1) % len(dh2_plan)]
+        panes = max(2, round(math.dist(a, c) / 0.11))
+        for k in range(panes + 1):
+            p, n = dh2.wall(edge, k / panes, 1.695)
+            wall_plate(b, p, n, 0.018, 0.07, "wall", rim="wall", thickness=0.004)
 
     # louvres over the exhaust outlets
     for x0, x1 in ((0.04, 0.24), (-0.24, -0.04)):
@@ -436,23 +492,56 @@ def build_base(kit, hull):
         b.box(x - 0.045, x + 0.045, 0.82, 1.98, 1.24, 1.255, "dark")
         for k in range(6):
             y = 0.90 + k * 0.19
-            b.cylinder((x, y - 0.065, 1.285), (x, y + 0.065, 1.285), 0.03, 0.03, 10, "white")
+            b.cylinder((x, y - 0.065, 1.285), (x, y + 0.065, 1.285), 0.03, 0.03, 12, "white")
     # deckhouse roof hatches
     for x, y in ((0.40, -0.90), (-0.40, -0.90), (0.0, 2.20)):
         b.box(x - 0.06, x + 0.06, y - 0.05, y + 0.05, 1.25, 1.256, "hatch")
 
+    # folding stanchions round the gun step (open where it meets the deckhouse), the lower
+    # tier's roof and the hangar roof (open where it meets the lower tier)
+    roof_rail(kit, b, step, 0.80, keep=lambda p: p[1] < -2.50)
+    roof_rail(kit, b, dh1, 1.25)
+    roof_rail(kit, b, hangar, 1.02, keep=lambda p: p[1] > 2.46)
+    # lower tier: replenishment-at-sea bays, recessed, each with its receiving bar and padeye
+    for side, edge in ((1, 0), (-1, 2)):
+        for s in (0.40, 0.80):
+            sp = s if side > 0 else 1 - s
+            p, n = dh1.wall(edge, sp, 0.86)
+            wall_plate(b, p, n, 0.20, 0.22, "vls", rim="dark", thickness=0.002)
+            base = Vector(p) + n * 0.004
+            b.beam(base + Vector((0, -0.08, 0.07)), base + Vector((0, 0.08, 0.07)), 0.014, "rail")
+            wall_plate(b, base + Vector((0, 0, -0.04)), n, 0.04, 0.05, "door", rim="dark", thickness=0.008)
+    # aft face of the lower tier, over the hangar roof: hangar-control windows and a door
+    for s in (0.34, 0.42, 0.50, 0.58, 0.66):
+        p, n = dh1.wall(1, s, 1.16)
+        wall_plate(b, p, n, 0.07, 0.045, "glass", rim="dark")
+    p, n = dh1.wall(1, 0.17, 1.095)
+    wall_plate(b, p, n, 0.065, 0.13, "door")
+    # hangar aft face beside the doors: flight-control windows
+    for s in (0.06, 0.94):
+        p, n = hangar.wall(1, s, 0.86)
+        wall_plate(b, p, n, 0.06, 0.05, "glass", rim="dark")
+    # upper tier roof: flush hatches and an infrared window
+    for x, y, w, l, c in ((0.36, -1.10, 0.12, 0.10, "hatch"), (-0.36, -1.10, 0.12, 0.10, "hatch"),
+                          (0.0, 0.25, 0.16, 0.08, "hatch"), (0.30, 0.05, 0.08, 0.08, "glass")):
+        b.box(x - w / 2, x + w / 2, y - l / 2, y + l / 2, 1.86, 1.866, c)
+
     for side in (1, -1):
-        # mooring fittings in recesses, flush deck hatches
+        # mooring fittings in recesses, their fairleads in the hull below the deck edge
         for y in (-6.75, -6.05, -5.55, 7.45):
             mooring_pocket(b, side, y)
+        for y in HAWSE_Y:
+            outline = [(0.035 * math.cos(a * math.pi / 6), 0.016 * math.sin(a * math.pi / 6)) for a in range(12)]
+            hull_plate(b, surface, side, y, deck_line(y)[1] - 0.07, outline, "dark", thickness=0.003)
         # anchor in its flush pocket on the bow
-        hull_plate(b, surface, side, -6.55, 0.44, kit.octagon(0.055), "dark", thickness=0.002)
-        hull_plate(b, surface, side, -6.55, 0.44, [(-0.008, -0.04), (0.008, -0.04), (0.008, 0.035), (-0.008, 0.035)],
-                   "barrel", thickness=0.006)
-        hull_plate(b, surface, side, -6.55, 0.405, [(-0.034, -0.007), (0.034, -0.007), (0.034, 0.005),
-                                                     (-0.034, 0.005)], "barrel", thickness=0.006)
+        anchor(kit, b, surface, side)
+        # flush side doors, and vents near the deck edge
+        for y in (-0.80, 1.60):
+            hull_plate(b, surface, side, y, 0.40, rect(0.075, 0.12), "door", thickness=0.003, rim="dark")
+        for y in (-2.30, 0.50, 3.10):
+            hull_plate(b, surface, side, y, 0.53, rect(0.12, 0.028), "dark", thickness=0.002, rim="dark")
         # hull number, low visibility, and draft marks at bow and stern
-        kit.text_on_hull(b, surface, "101", side, -5.45, 0.34, 0.20, "dark")
+        kit.text_on_hull(b, surface, "102", side, -4.95, 0.34, 0.20, "dark")
         for y in (-7.25, 7.62):
             for z in (0.03, 0.09, 0.15, 0.21, 0.27):
                 hull_plate(b, surface, side, y, z, rect(0.026, 0.009), "white", thickness=0.002)
@@ -461,7 +550,7 @@ def build_base(kit, hull):
         for y in (-3.6, -1.2, 1.4):
             hull_plate(b, surface, side, y, 0.48, rect(0.12, 0.05), "panel", thickness=0.002, rim="dark")
         # folding stanchions along the deck edge, bow to the flight deck
-        b.railing(deck_edge(side, -6.90, 4.35), height=0.055, spacing=0.10)
+        b.railing(deck_edge(side, -6.90, 4.35), height=0.055, spacing=0.09)
         # flight-deck safety nets, sloping outboard, and edge lights
         pts = [Vector(p) for p in deck_edge(side, 4.35, 7.88, inset=0.0, step=0.1)]
         out = Vector((side * 0.07, 0, -0.02))
@@ -473,7 +562,7 @@ def build_base(kit, hull):
             deck_plate(b, x, y, 0.025, 0.025, "white", thickness=0.004)
     # round the bow: the two rails meet at the stem
     b.railing(deck_edge(-1, -6.90, Y_DECK_TIP + 0.06, step=0.05) + deck_edge(1, Y_DECK_TIP + 0.06, -6.90, step=0.05),
-              height=0.055, spacing=0.10)
+              height=0.055, spacing=0.09)
 
     # flush deck hatches forward and by the guns
     for x, y, w, l in ((0.0, -6.35, 0.12, 0.10), (0.0, -5.95, 0.10, 0.08), (0.20, -3.95, 0.08, 0.10),
@@ -583,13 +672,28 @@ def procedural(nt_kit):
         return math_node(nt, "SUBTRACT", math_node(nt, "MULTIPLY", sep.outputs["Y"], nrm.outputs["X"]),
                          math_node(nt, "MULTIPLY", sep.outputs["X"], nrm.outputs["Y"]))
 
-    # the radar-absorbent finish: hull and deckhouse a shade darker than the destroyer's gray
-    # (a linear 0.72 is about 0.86 in sRGB)
+    # the radar-absorbent finish: hull and deckhouse darker than the destroyer's gray, so the ship
+    # sits with vanilla's dark capital ships (a linear 0.62 is about 0.80 in sRGB)
+    def mottle(nt, a, b_, c, amount):
+        """Each plate (cell of the seam grid) a shade lighter or darker than its neighbours."""
+        comb = nt.nodes.new("ShaderNodeCombineXYZ")
+        for i, sock in enumerate((a, b_, c)):
+            nt.links.new(sock, comb.inputs[i])
+        wn = nt.nodes.new("ShaderNodeTexWhiteNoise")
+        wn.noise_dimensions = "3D"
+        nt.links.new(comb.outputs[0], wn.inputs["Vector"])
+        return math_node(nt, "MULTIPLY_ADD", wn.outputs["Value"], 2 * amount, 1.0 - amount)
+
+    def cell(nt, coord, period_scale):
+        return math_node(nt, "FLOOR", math_node(nt, "MULTIPLY_ADD", coord, period_scale, 0.5))
+
     def hull_detail(nt, base):
         sep = geo_xyz(nt)
-        out = scale(nt, base, 0.72)
-        out = lines(nt, out, sep.outputs["Z"], 7.0, 0.030, 0.86)       # strakes
-        out = lines(nt, out, sep.outputs["Y"], 2.0, 0.012, 0.86)       # plate butts
+        side = math_node(nt, "SIGN", sep.outputs["X"])
+        out = scale(nt, base, math_node(nt, "MULTIPLY", mottle(nt, cell(nt, sep.outputs["Y"], 2.0),
+                                                                cell(nt, sep.outputs["Z"], 7.0), side, 0.035), 0.62))
+        out = lines(nt, out, sep.outputs["Z"], 7.0, 0.030, 0.83)       # strakes
+        out = lines(nt, out, sep.outputs["Y"], 2.0, 0.012, 0.83)       # plate butts
         grime = nt.nodes.new("ShaderNodeMapRange")                     # sea staining over the waterline
         nt.links.new(sep.outputs["Z"], grime.inputs["Value"])
         grime.inputs["From Min"].default_value = 0.02
@@ -597,24 +701,39 @@ def procedural(nt_kit):
         grime.inputs["To Min"].default_value = 0.74
         grime.inputs["To Max"].default_value = 1.0
         out = scale(nt, out, grime.outputs[0])
+        # rust weeping from the fairleads and the anchor pocket, fading downward
+        streak = None
+        noise = nt.nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 40.0
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        nt.links.new(geo.outputs["Position"], noise.inputs["Vector"])
+        for y0, z0, w in [(y, deck_line(y)[1] - 0.085, 0.016) for y in HAWSE_Y] + [(ANCHOR_Y, ANCHOR_Z - 0.06, 0.022)]:
+            near = math_node(nt, "LESS_THAN", math_node(nt, "ABSOLUTE", math_node(nt, "SUBTRACT", sep.outputs["Y"], y0)), w)
+            fade = nt.nodes.new("ShaderNodeMapRange")
+            nt.links.new(sep.outputs["Z"], fade.inputs["Value"])
+            fade.inputs["From Min"].default_value = z0 - 0.26
+            fade.inputs["From Max"].default_value = z0
+            band = math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", near, fade.outputs[0]),
+                             math_node(nt, "LESS_THAN", sep.outputs["Z"], z0))
+            streak = band if streak is None else math_node(nt, "MAXIMUM", streak, band)
+        streak = math_node(nt, "MULTIPLY", streak, math_node(nt, "MULTIPLY_ADD", noise.outputs["Fac"], 0.6, 0.2))
+        out = paint(nt, out, streak, (88, 62, 48))
         out = paint(nt, out, math_node(nt, "LESS_THAN", sep.outputs["Z"], 0.02), (30, 30, 32))   # boot topping
         return paint(nt, out, math_node(nt, "LESS_THAN", sep.outputs["Z"], -0.07), (92, 38, 34))
 
     def wall_detail(nt, base):
         sep = geo_xyz(nt)
-        out = scale(nt, base, 0.74)
-        out = lines(nt, out, sep.outputs["Z"], 8.0, 0.035, 0.84)       # composite panel joints
-        return lines(nt, out, along_wall(nt, sep), 3.2, 0.014, 0.84)
+        along = along_wall(nt, sep)
+        k = mottle(nt, cell(nt, along, 3.2), cell(nt, sep.outputs["Z"], 8.0), math_node(nt, "SIGN", sep.outputs["X"]),
+                   0.03)
+        out = scale(nt, base, math_node(nt, "MULTIPLY", k, 0.64))
+        out = lines(nt, out, sep.outputs["Z"], 8.0, 0.035, 0.80)       # composite panel joints
+        return lines(nt, out, along, 3.2, 0.014, 0.80)
 
     def roof_detail(nt, base):
         sep = geo_xyz(nt)
         out = lines(nt, base, sep.outputs["X"], 4.0, 0.02, 0.85)
         return lines(nt, out, sep.outputs["Y"], 3.0, 0.015, 0.85)
-
-    def glass_detail(nt, base):
-        sep = geo_xyz(nt)
-        fr = math_node(nt, "FRACT", math_node(nt, "MULTIPLY_ADD", along_wall(nt, sep), 9.0, 0.5))
-        return paint(nt, base, math_node(nt, "LESS_THAN", fr, 0.30), (70, 74, 78))
 
     def door_detail(nt, base):
         sep = geo_xyz(nt)
@@ -631,8 +750,10 @@ def procedural(nt_kit):
         x, y = sep.outputs["X"], sep.outputs["Y"]
         ax = math_node(nt, "ABSOLUTE", x)
         fdeck = math_node(nt, "MULTIPLY", math_node(nt, "GREATER_THAN", y, 4.40), math_node(nt, "LESS_THAN", y, 7.86))
-        # the flight deck's non-skid is darker than the forecastle's
-        out = scale(nt, base, math_node(nt, "MULTIPLY_ADD", fdeck, -0.18, 1.0))
+        # deck plating seams, then the flight deck's non-skid, darker than the forecastle's
+        out = lines(nt, base, y, 2.0, 0.012, 0.88)
+        out = lines(nt, out, x, 3.0, 0.016, 0.90)
+        out = scale(nt, out, math_node(nt, "MULTIPLY_ADD", fdeck, -0.18, 1.0))
         dy = math_node(nt, "SUBTRACT", y, LOCATORS["helo_deck"][1])
         dist = math_node(nt, "SQRT", math_node(nt, "ADD", math_node(nt, "MULTIPLY", x, x), math_node(nt, "MULTIPLY", dy, dy)))
         ring = math_node(nt, "LESS_THAN", math_node(nt, "ABSOLUTE", math_node(nt, "SUBTRACT", dist, 0.50)), 0.014)
@@ -651,5 +772,5 @@ def procedural(nt_kit):
         return scale(nt, out, math_node(nt, "MULTIPLY_ADD", math_node(nt, "MULTIPLY", dots, fdeck), -0.45, 1.0))
 
     return {("hull", "albedo"): hull_detail, ("wall", "albedo"): wall_detail, ("roof", "albedo"): roof_detail,
-            ("deck", "albedo"): deck_detail, ("glass", "albedo"): glass_detail, ("door", "albedo"): door_detail,
+            ("deck", "albedo"): deck_detail, ("door", "albedo"): door_detail,
             ("panel", "albedo"): panel_detail}
