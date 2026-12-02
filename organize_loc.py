@@ -677,7 +677,7 @@ GENERATED_CATEGORIES = {
 # which the generator asserts), the patronage modifiers, one an interest group type (every group's key starts ig_,
 # asserted likewise), and the throughput types it registers for sector buildings nobody else registers, read from
 # its definition file, whose names would otherwise go to BUILDINGS beside the hand-registered ones.
-PA_GENERATED_PREFIXES = ("te_pa_cartel_company_", "te_pa_cartel_secret_company_", "te_pa_found_company_",
+PA_GENERATED_PREFIXES = ("te_pa_cartel_company_", "te_pa_cartel_rents_company_", "te_pa_found_company_",
                          "te_pa_patronage_ig_", "te_pa_lab_company_", "te_pa_relief_company_",
                          "te_pa_relief_lift_company_",
                          # Task 6: the company town's two kinds

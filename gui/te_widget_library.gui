@@ -17,6 +17,11 @@
 ###                popup_title    the header's text
 ###                popup_size     the body's size, 640 × 620 by default
 ###                popup_list     the scrolled content
+###                popup_scroll   the scrollarea that holds popup_list; a
+###                               window that scrolls two panes apart
+###                               (the Private Actors window's list and
+###                               page, the owner's of 2026-12-02) puts
+###                               its own scrollareas here
 ###                popup_footer   under the scrollarea, empty by default
 ###                popup_close    both close buttons' onclick (the click
 ###                               outside and the header's, with Escape):
@@ -110,27 +115,29 @@ types te_widget_library_types
 					}
 				}
 
-				scrollarea = {
-					layoutpolicy_horizontal = expanding
-					layoutpolicy_vertical = expanding
-					scrollbaralign_vertical = right
-					scrollbarpolicy_horizontal = always_off
+				block "popup_scroll" {
+					scrollarea = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						scrollbaralign_vertical = right
+						scrollbarpolicy_horizontal = always_off
 
-					scrollwidget = {
-						flowcontainer = {
-							direction = vertical
-							ignoreinvisible = yes
-							margin = { 10 6 }
-							spacing = 4
-							block "popup_list" {}
+						scrollwidget = {
+							flowcontainer = {
+								direction = vertical
+								ignoreinvisible = yes
+								margin = { 10 6 }
+								spacing = 4
+								block "popup_list" {}
+							}
 						}
-					}
 
-					scrollbar_vertical = {
-						using = vertical_scrollbar
-					}
-					scrollbar_horizontal = {
-						using = horizontal_scrollbar
+						scrollbar_vertical = {
+							using = vertical_scrollbar
+						}
+						scrollbar_horizontal = {
+							using = horizontal_scrollbar
+						}
 					}
 				}
 

@@ -1389,17 +1389,17 @@ te_pa_fv_tariff_clear = {
 # ---------------------------------------------------------------------------
 
 # Company scope, the quarter (te_pa_fv_firm_quarter, before te_pa_trust_quarter re-applies the modifier): the first
-# eased cartel whose modifier still holds its old multiplier (te_pa_cartel_applied, te_pa_cartel_mult at 0.05 or
-# more, so the rise is large enough to read) arms it: the country's cut for its type now, and the rise the refresh at 0
-# should give (its old multiplier times the cut).
+# eased cartel whose modifier still holds its old cut (te_pa_cartel_applied, te_pa_cartel_cut at 0.01 or more, so the
+# rise is large enough to read) arms it: the country's cut for its type now, and the rise the refresh at 0 should give
+# (its old cut).
 te_pa_fv_debug_ease_arm = {
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_pa_sc_fv_ease_done }
 			NOT = { has_global_variable = te_pa_sc_fv_ease_armed }
 			has_variable = te_pa_cartel_applied
-			has_variable = te_pa_cartel_mult
-			var:te_pa_cartel_mult >= te_pa_fv_sc_ease_min
+			has_variable = te_pa_cartel_cut
+			var:te_pa_cartel_cut >= te_pa_fv_sc_ease_min
 		}
 		set_global_variable = { name = te_pa_sc_fv_ease_armed value = 1 }
 		set_global_variable = { name = te_pa_sc_fv_ease_firm value = this }

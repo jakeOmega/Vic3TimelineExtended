@@ -578,7 +578,7 @@ class RowsTest(unittest.TestCase):
         self.assertIn("te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_write }", self.sync[mirror:])
         # Market Power and its parts, the secret holdings' figures, the concessions, the firm holdings' trend and the
         # rivals' part: the firm's side only (§ 7.6)
-        for firms in ("te_pa_rv_row_prep", "TO = te_pa_r_power", "te_pa_cartel_shown", "TO = te_pa_r_cn_n",
+        for firms in ("te_pa_rv_row_prep", "TO = te_pa_r_power", "te_pa_reg_shown", "TO = te_pa_r_cn_n",
                       "te_pa_trend_shown", "TO = te_pa_r_rv_cartel", "te_pa_bd_write", "te_pa_watch_write",
                       "TO = te_pa_r_goal"):
             with self.subTest(firms=firms):

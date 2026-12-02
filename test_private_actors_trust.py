@@ -2,16 +2,19 @@
 
 What is pinned here:
 
-- every firm type with a sector has its three generated modifiers (te_pa_cartel_<type>, te_pa_cartel_secret_<type>,
-  te_pa_found_<type>), the two cartel ones carrying exactly the type's building types' throughput, and every
-  throughput type they name is registered (vanilla's, the mod's, or the generated definitions);
+- every firm type with a sector has its three generated modifiers (te_pa_cartel_<type>, te_pa_cartel_rents_<type>,
+  te_pa_found_<type>), the cut carrying exactly the type's building types' throughput at a point a unit and the rents
+  the Wealth Concentration, and every throughput type they name is registered (vanilla's, the mod's, or the
+  generated definitions);
+- pa7: the cut is the company bonus at most the cap, scaled by strength (a model here); a cartel is always known, and
+  proof is what a suit, a levy, pressing and the Bring Suits order need;
 - the teardown removes the cartel and foundation families (generated remove-all effects it reaches), and every
   generated add_modifier names a modifier those remove;
 - te_pa_spend_funds is the only effect that lowers te_pa_funds, and te_pa_income the only one that raises it
   (plan Review Focus 4; second pass § 6.1);
 - te_pa_act's lists name only verbs that have both a te_pa_can_ trigger and a te_pa_do_ effect;
 - each modifier has one refresh site: the cartel's in the quarter, the foundation's in the state pulse;
-- a secret holding shows on no row: the sync copies the strength the state knows of;
+- the row copies the cartel's strength, its proof, its cut and the bonus behind it;
 - the trust's ledger verbs sit in Task 4a's block, 20-29, and the self-check has its play-test row.
 
 Run: .venv/bin/python -m pytest test_private_actors_trust.py -q
@@ -102,11 +105,11 @@ class GeneratedModifiersTest(unittest.TestCase):
     def test_every_type_with_a_sector_has_its_three(self):
         self.assertGreater(len(self.sectors), 300)
         for s in self.sectors:
-            for prefix in (gen.CARTEL_PREFIX, gen.CARTEL_SECRET_PREFIX, gen.FOUNDATION_PREFIX):
+            for prefix in (gen.CARTEL_PREFIX, gen.CARTEL_RENTS_PREFIX, gen.FOUNDATION_PREFIX):
                 with self.subTest(modifier=prefix + s.company):
                     self.assertIn(prefix + s.company, self.modifiers)
         expected = {p + s.company for s in self.sectors
-                    for p in (gen.CARTEL_PREFIX, gen.CARTEL_SECRET_PREFIX, gen.FOUNDATION_PREFIX)}
+                    for p in (gen.CARTEL_PREFIX, gen.CARTEL_RENTS_PREFIX, gen.FOUNDATION_PREFIX)}
         # Task 5a's patronage modifiers, one an interest group type (test_private_actors_politics.py holds them)
         expected |= {gen.PATRONAGE_PREFIX + ig for ig in plan().igs}
         # Task 7's laboratories, one a firm type (test_private_actors_tech.py holds them)
@@ -123,31 +126,29 @@ class GeneratedModifiersTest(unittest.TestCase):
         self.assertEqual(set(self.modifiers), expected, "a generated modifier for no sector")
 
     def test_cartels_carry_exactly_the_types_building_types(self):
-        # The open cartel reaches every building type of the sector; the secret one only those that are not a
-        # flagship, whose throughput line carries the company's name (Review A's 1: the author would be plain).
-        cut = -gen.cfg.NUMBERS["cartel_cut"]
+        # pa7: one cut a type, every building type of the sector (its flagship's too: a cartel is always known), at
+        # one point of throughput a unit, applied at the cut in points (te_pa_cartel_cut_pts); its rents' Wealth
+        # Concentration in a modifier of its own, at the strength over 100 (a multiplier scales every field).
+        unit = -gen.cfg.NUMBERS["cartel_cut_unit"]
+        self.assertAlmostEqual(gen.cfg.NUMBERS["cartel_cut_unit"], 0.01)
         for s in self.sectors:
-            for name, buildings in ((gen.CARTEL_PREFIX + s.company, s.buildings),
-                                    (gen.CARTEL_SECRET_PREFIX + s.company, s.plain)):
-                want = {f"{b}_throughput_add" for b in buildings}
-                with self.subTest(modifier=name):
-                    fields = self.fields(name)
-                    throughput = {k for k in fields if k.endswith("_throughput_add")}
-                    self.assertEqual(throughput, want)
-                    for k in throughput:
-                        self.assertAlmostEqual(float(fields[k]), cut)
-                    self.assertEqual(set(fields) - throughput, {"country_wealth_concentration_economy_add"})
+            name = gen.CARTEL_PREFIX + s.company
+            with self.subTest(modifier=name):
+                fields = self.fields(name)
+                self.assertEqual(set(fields), {f"{b}_throughput_add" for b in s.buildings})
+                for k in fields:
+                    self.assertAlmostEqual(float(fields[k]), unit)
+                rents = self.fields(gen.CARTEL_RENTS_PREFIX + s.company)
+                self.assertEqual(rents, {"country_wealth_concentration_economy_add":
+                                         str(gen.cfg.NUMBERS["cartel_wealth"])})
 
-    def test_a_secret_cartel_names_no_flagship(self):
-        flagships = 0
-        for s in self.sectors:
-            self.assertEqual(set(s.plain), {b for b in s.buildings if not gen_data().is_flagship(b)})
-            flagships += len(set(s.buildings) - set(s.plain))
-            secret = self.fields(gen.CARTEL_SECRET_PREFIX + s.company)
-            for b in set(s.buildings) - set(s.plain):
-                with self.subTest(company=s.company, flagship=b):
-                    self.assertNotIn(f"{b}_throughput_add", secret)
-        self.assertGreater(flagships, 300, "most company types have a flagship")
+    def test_no_secret_cartel_modifier_is_left(self):
+        # pa7: the anonymous family (te_pa_cartel_secret_<type>, "Restricted Supply (author unknown)") is gone, with its
+        # apply branch and the flagship exclusion; Sector.plain stays for the readers that still want it.
+        self.assertFalse(hasattr(gen, "CARTEL_SECRET_PREFIX"))
+        self.assertFalse([m for m in self.modifiers if m.startswith("te_pa_cartel_secret_")])
+        for path in (gen.EFFECTS_OUT, gen.LOC_OUT, "common/static_modifiers/te_pa_gen_modifiers.txt"):
+            self.assertNotIn("te_pa_cartel_secret", (ROOT / path).read_text(encoding="utf-8-sig"), path)
 
     def test_foundations_carry_education_and_mortality(self):
         for s in self.sectors:
@@ -176,18 +177,18 @@ class GeneratedModifiersTest(unittest.TestCase):
         for s in self.sectors[:40]:
             with self.subTest(company=s.company):
                 self.assertIn(f' {gen.CARTEL_PREFIX}{s.company}:0 "${s.company}$ $te_pa_holding_cartel$"', loc)
-                self.assertIn(f' {gen.CARTEL_SECRET_PREFIX}{s.company}:0 "$te_pa_cartel_secret$"', loc)
+                self.assertIn(f' {gen.CARTEL_RENTS_PREFIX}{s.company}:0 "${s.company}$ $te_pa_holding_cartel_rents$"', loc)
                 self.assertIn(f' {gen.FOUNDATION_PREFIX}{s.company}:0 "${s.company}$ $te_pa_holding_found$"', loc)
 
     def test_organize_loc_files_them_in_the_generated_file(self):
         import organize_loc
-        for key in (gen.CARTEL_PREFIX + "company_basf", gen.CARTEL_SECRET_PREFIX + "company_basf_desc",
+        for key in (gen.CARTEL_PREFIX + "company_basf", gen.CARTEL_RENTS_PREFIX + "company_basf_desc",
                     gen.FOUNDATION_PREFIX + "company_basf"):
             self.assertEqual(organize_loc.categorize_key(key, set()), "PA_GENERATED")
         for name in sorted(parse(gen.MODIFIER_TYPES_OUT))[:5]:
             self.assertEqual(organize_loc.categorize_key(name, set()), "PA_GENERATED")
             self.assertEqual(organize_loc.categorize_key(name + "_desc", set()), "PA_GENERATED")
-        self.assertEqual(organize_loc.categorize_key("te_pa_cartel_secret", set()), "MISCELLANEOUS")
+        self.assertEqual(organize_loc.categorize_key("te_pa_cartel_rents_desc", set()), "MISCELLANEOUS")
         self.assertEqual(organize_loc.categorize_key("building_textile_mills_throughput_add", set()), "BUILDINGS")
 
 
@@ -378,28 +379,36 @@ class SecrecyTest(unittest.TestCase):
     """§ 4.6: secrecy is against the state, and the player is the state."""
 
     def test_the_row_copies_what_the_state_knows(self):
+        # pa7: a cartel is always known, so the row copies its own strength, with whether it is proven, its cut now
+        # and the bonus that sized it; the regulator's stays as the state knows it.
         sync = te_pa("common/scripted_effects")["te_pa_row_sync"][1]
         copies = {dict(items(v))["TO"]: dict(items(v))["FROM"] for k, v in walk(sync) if k == "te_pa_copy_from"}
-        self.assertEqual(copies["te_pa_r_cartel"], "te_pa_cartel_shown")
+        self.assertEqual(copies["te_pa_r_cartel"], "te_pa_cartel")
+        self.assertEqual(copies["te_pa_r_cartel_proven"], "te_pa_cartel_proven")
+        self.assertEqual(copies["te_pa_r_cartel_cut"], "te_pa_cartel_cut")
+        self.assertEqual(copies["te_pa_r_co_bonus"], "te_pa_co_bonus")
+        for h in ("ceil", "price", "upk", "st"):
+            self.assertEqual(copies[f"te_pa_r_cartel_{h}"], f"te_pa_cartel_{h}")
         self.assertEqual(copies["te_pa_r_reg"], "te_pa_reg_shown")
         values = parse("common/script_values/te_pa_trust_values.txt")
-        for name in ("te_pa_cartel_shown_value", "te_pa_reg_shown_value"):
-            self.assertIn("_known ?= 1", (ROOT / "common/script_values/te_pa_trust_values.txt").read_text(
-                encoding="utf-8-sig").split(f"{name} = {{")[1].split("\n}")[0])
-            self.assertIn(name, values)
+        self.assertNotIn("te_pa_cartel_shown_value", values)
+        self.assertIn("_known ?= 1", (ROOT / "common/script_values/te_pa_trust_values.txt").read_text(
+            encoding="utf-8-sig").split("te_pa_reg_shown_value = {")[1].split("\n}")[0])
 
-    def test_a_secret_cartel_forms_with_an_unknown_author(self):
+    def test_a_cartels_lines_always_name_it(self):
         text = (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig")
         cartel = text.split("\nte_pa_ledger_cartel = {")[1].split("\n}")[0]
-        self.assertIn("var:te_pa_cartel_known ?= 1", cartel)
-        self.assertIn("KNOWN = 0", cartel)
-        self.assertIn("VERB = 25 KNOWN = 0", text)  # the regulator
+        self.assertIn("KNOWN = 1", cartel)
+        self.assertNotIn("KNOWN = 0", cartel)
+        self.assertNotIn("WHICH = cartel", text)
+        self.assertIn("VERB = 25 KNOWN = 0", text)  # the regulator stays secret
 
-    def test_the_ai_restrains_only_a_cartel_it_knows_of(self):
+    def test_the_ai_restrains_a_firm_with_any_cartel(self):
+        # pa7: the state sees every cartel, so the posture reads the cartel itself, proven or not.
         posture = (ROOT / CORE_EFFECTS).read_text(encoding="utf-8-sig").split("te_pa_ai_posture = {")[1]
         posture = posture.split("\n}")[0]
-        self.assertIn("te_pa_holds_known_cartel = yes", posture)
-        self.assertNotIn("te_pa_holds_cartel = yes", posture)
+        self.assertIn("te_pa_holds_cartel = yes", posture)
+        self.assertNotIn("te_pa_holds_proven_cartel", posture)
 
 
 class LedgerAndChecksTest(unittest.TestCase):
@@ -415,6 +424,311 @@ class LedgerAndChecksTest(unittest.TestCase):
         debug = (ROOT / "common/scripted_effects/te_pa_debug_effects.txt").read_text(encoding="utf-8-sig")
         self.assertIn("TE_SELF_CHECK OK cartel_rents", debug)
         self.assertIn("TE_SELF_CHECK BROKEN cartel_rents", debug)
+
+
+class CartelCutTest(unittest.TestCase):
+    """pa7, the owner's words of 2026-12-02: "the cartel impact should scale to the overall company throughput bonus -
+    i.e. at maximum, it can cancel out the company bonus completely". The cut at strength 100 is the country's company
+    throughput bonus (after the over-limit penalty), at most the cap (the 20% every cartel cut before), never below 0;
+    below 100 in proportion; none while eased. Run through the script values by the suit tests' small engine and held
+    to a model written here."""
+
+    CAP = 0.2
+    FLOOR = 0.33
+
+    @classmethod
+    def setUpClass(cls):
+        from test_private_actors_suit import Engine, Scope
+        cls.Engine, cls.Scope = Engine, Scope
+
+    def model(self, bonus, n, most, strength, eased):
+        share = max(0.0, (n - most) / most) if most > 0 else 0.0
+        factor = max(0.0, min(1 - share, 1 - self.FLOOR)) if share > 0 else 1.0
+        full = min(max(bonus * factor, 0.0), self.CAP)
+        return full, full * (0.0 if eased else min(max(strength / 100, 0.0), 1.0)), max(bonus * factor, 0.0)
+
+    def test_the_numbers(self):
+        self.assertAlmostEqual(gen.cfg.NUMBERS["cartel_cut"], self.CAP)
+        self.assertAlmostEqual(gen.cfg.NUMBERS["cartel_cut_unit"], 0.01)
+        values = parse("common/script_values/te_pa_trust_values.txt")
+        self.assertEqual(values["te_pa_co_over_limit_min"][1], str(self.FLOOR))
+        defines = json.loads((ROOT / "vanilla_parsed/defines.json").read_text(encoding="utf-8"))
+        self.assertEqual(float(defines["NEconomy"]["COMPANY_OVER_LIMIT_BONUS_PENALTY_MIN"]), self.FLOOR)
+
+    def test_the_cut_is_the_bonus_at_most_the_cap(self):
+        for bonus in (-0.1, 0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.45):
+            for n, most in ((3, 4), (4, 4), (5, 4), (6, 4), (7, 4), (8, 4), (12, 4), (2, 0)):
+                for strength in (0.0, 25.0, 60.0, 100.0):
+                    for eased in (0, 1):
+                        with self.subTest(bonus=bonus, companies=n, limit=most, strength=strength, eased=eased):
+                            e = self.Engine()
+                            country = self.Scope("country")
+                            country.values.update({"modifier:country_company_throughput_bonus_add": bonus,
+                                                   "num_companies": n, "max_num_companies": most})
+                            full, cut, given = self.model(bonus, n, most, strength, eased)
+                            self.assertAlmostEqual(e.ev("te_pa_co_bonus_value", country), given, places=6)
+                            # the quarter writes the one read (te_pa_co_bonus) before it sizes the cut by it
+                            firm = self.Scope("company", owner=country, te_pa_cartel=strength,
+                                              te_pa_co_bonus=e.ev("te_pa_co_bonus_value", country))
+                            firm.values["te_pa_fv_eased"] = eased
+                            self.assertAlmostEqual(e.ev("te_pa_cartel_cut_full_value", firm), full, places=6)
+                            self.assertAlmostEqual(e.ev("te_pa_cartel_cut_value", firm), cut, places=6)
+                            self.assertAlmostEqual(e.ev("te_pa_cartel_cut_pts_value", firm), cut / 0.01, places=4)
+                            # the owner's sentence: never more than the bonus, and never more than before
+                            self.assertLessEqual(full, given + 1e-9)
+                            self.assertLessEqual(full, self.CAP + 1e-9)
+
+    # The eight rows of the PR's 1900 table: the bonus a country's companies give, and at strength 100 the cut, the
+    # ratio, the Funds factor and the Wealth Concentration (the coordinator's call of 2026-12-02 on the owner's rule:
+    # the rents follow the cut, ratio = min(bonus, cap) / cap).
+    ROWS_1900 = (
+        ("Britain, Freedom of Contract", 0.20, 0.20, 1.0, 2.0, 5.0),
+        ("Germany, an Experienced Entrepreneur ruler", 0.239, 0.20, 1.0, 2.0, 5.0),
+        ("Britain under Antitrust Enforcement", 0.40, 0.20, 1.0, 2.0, 5.0),
+        ("Brazil, Guilds", 0.094, 0.094, 0.47, 1.47, 2.35),
+        ("Brazil with Mass Media", 0.144, 0.144, 0.72, 1.72, 3.6),
+        ("Brazil with Mass Media and Companies", 0.244, 0.20, 1.0, 2.0, 5.0),
+        ("Denmark, Freedom of Contract", 0.081, 0.081, 0.405, 1.405, 2.025),
+        ("Belgium, Command or Cooperative Economy", 0.185, 0.185, 0.925, 1.925, 4.625),
+    )
+
+    def rents(self, e, bonus, strength, eased=0):
+        country = self.Scope("country")
+        country.values.update({"modifier:country_company_throughput_bonus_add": bonus,
+                               "num_companies": 1, "max_num_companies": 4})
+        read = e.ev("te_pa_co_bonus_value", country)
+        firm = self.Scope("company", owner=country, te_pa_cartel=strength, te_pa_co_bonus=read)
+        firm.values["te_pa_fv_eased"] = eased
+        ratio = e.ev("te_pa_cartel_ratio_value", firm)
+        firm.vars["te_pa_cartel_ratio"] = ratio
+        return (e.ev("te_pa_cartel_cut_value", firm), ratio, e.ev("te_pa_cartel_funds_factor", firm),
+                e.ev("te_pa_cartel_rents_mult_value", firm) * gen.cfg.NUMBERS["cartel_wealth"])
+
+    def test_the_rents_follow_the_cut_in_the_1900_rows(self):
+        e = self.Engine()
+        for name, bonus, cut, ratio, funds, wc in self.ROWS_1900:
+            with self.subTest(row=name):
+                got = self.rents(e, bonus, 100.0)
+                self.assertAlmostEqual(got[0], cut, places=6)
+                self.assertAlmostEqual(got[1], ratio, places=6)
+                self.assertAlmostEqual(got[2], funds, places=6)
+                self.assertAlmostEqual(got[3], wc, places=6)
+                # in proportion below strength 100, and the plain rate while eased
+                half = self.rents(e, bonus, 50.0)
+                self.assertAlmostEqual(half[2], 1 + (funds - 1) / 2, places=6)
+                self.assertAlmostEqual(half[3], wc / 2, places=6)
+                eased = self.rents(e, bonus, 100.0, eased=1)
+                self.assertAlmostEqual(eased[0], 0.0, places=6)
+                self.assertAlmostEqual(eased[2], 1.0, places=6)
+                self.assertAlmostEqual(eased[3], 0.0, places=6)
+
+    def test_the_ratio_is_the_cut_over_the_cap(self):
+        e = self.Engine()
+        for bonus in (-0.1, 0.0, 0.03, 0.1, 0.2, 0.31):
+            with self.subTest(bonus=bonus):
+                cut, ratio, funds, wc = self.rents(e, bonus, 100.0)
+                self.assertAlmostEqual(ratio, cut / self.CAP, places=6)
+                self.assertGreaterEqual(ratio, 0.0)
+                self.assertLessEqual(ratio, 1.0)
+        # before its first quarter on this build (no ratio written) a cartel earns no rents, as it cuts nothing
+        country = self.Scope("country")
+        firm = self.Scope("company", owner=country, te_pa_cartel=100.0)
+        firm.values["te_pa_fv_eased"] = 0
+        self.assertAlmostEqual(e.ev("te_pa_cartel_funds_factor", firm), 1.0, places=6)
+
+    def test_the_refresh_writes_the_cut_before_it_applies_it(self):
+        text = (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig")
+        quarter = text.split("\nte_pa_cartel_quarter = {")[1].split("\n}")[0]
+        # one read of the bonus, then the ratio, the rents and the cut from it
+        self.assertEqual(quarter.count("te_pa_co_bonus_value"), 1)
+        order = ["name = te_pa_co_bonus value = scope:te_pa_co_bonus_now",
+                 "name = te_pa_cartel_ratio value = te_pa_cartel_ratio_value",
+                 "name = te_pa_cartel_mult value = te_pa_cartel_rents_mult_value",
+                 "name = te_pa_cartel_cut value = te_pa_cartel_cut_value",
+                 "name = te_pa_cartel_cut_pts value = te_pa_cartel_cut_pts_value",
+                 "te_pa_gen_cartel_apply = yes"]
+        at = [quarter.index(x) for x in order]
+        self.assertEqual(at, sorted(at))
+        apply = (ROOT / gen.EFFECTS_OUT).read_text(encoding="utf-8-sig").split("\nte_pa_gen_cartel_apply = {")[1]
+        apply = apply.split("\n}")[0]
+        for s in plan().sectors[:20]:
+            with self.subTest(company=s.company):
+                self.assertIn(f"set_variable = {{ name = {gen.CARTEL_CUT_PREFIX}{s.company} value = "
+                              f"scope:te_pa_gen_cartel_firm.var:te_pa_cartel_cut_pts }}", apply)
+                self.assertIn(f"add_modifier = {{ name = {gen.CARTEL_PREFIX}{s.company} multiplier = "
+                              f"var:{gen.CARTEL_CUT_PREFIX}{s.company} }}", apply)
+                self.assertIn(f"add_modifier = {{ name = {gen.CARTEL_RENTS_PREFIX}{s.company} multiplier = "
+                              f"var:te_pa_cm_{s.company} }}", apply)
+
+    # cartel_co_bonus judges only where the answer is known in advance (review, 2026-12-02): every line that carries
+    # the bonus is in the range it reads, ruled out by its limit, or one that can only push the read over the range.
+    IN_RANGE = {"base_values", "prestige_ranking", "top_prestige_ranking", "law_guilds_chartered_monopolies",
+                "law_freedom_of_contract", "law_trust_busting", "law_regulated_utilities"}
+    RULED_OUT = {"mass_media", "biological_immortality", "experienced_entrepreneur", "expert_entrepreneur",
+                 "law_unregulated_internet", "law_corporate_genetic_licensing", "law_neocameralism",
+                 "amendment_national_champion_exemption", "modifier_russia_armaments_showcase",
+                 "modifier_wealth_of_the_east", "modifier_peninsula_control_company_bonus",
+                 "ste_designer_baby_corporate", "finreg_banking_stability", "antitrust_market_competition_boost"}
+    OVER_ONLY = {"ig_trait_work_ethic", "company_infosys", "pm_infosys_mysore_campus"}
+
+    @staticmethod
+    def carriers() -> dict:
+        """Every top-level entity, vanilla's and the mod's, whose block carries the bonus line: {name: [values]}."""
+        line = "country_company_throughput_bonus_add"
+        out = {}
+
+        def walk_json(top, o):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k == line:
+                        out.setdefault(top, []).append(float(v[1] if isinstance(v, list) else v))
+                    else:
+                        walk_json(top, v)
+            elif isinstance(o, list):
+                for x in o:
+                    walk_json(top, x)
+
+        for f in ("modifiers", "principles", "character_traits", "interest_group_traits", "laws", "technologies",
+                  "company_types", "pms", "amendments"):
+            path = ROOT / f"vanilla_parsed/common/{f}.json"
+            if path.exists():
+                for top, body in json.loads(path.read_text(encoding="utf-8")).items():
+                    walk_json(top, body)
+        for path in (ROOT / "common").rglob("*.txt"):
+            if "modifier_type_definitions" in path.parts or "script_values" in path.parts \
+                    or "scripted_effects" in path.parts:
+                continue
+            top = None
+            for raw in path.read_text(encoding="utf-8-sig").splitlines():
+                m = re.match(r"([A-Za-z_][\w.:-]*)\s*=\s*\{", raw)
+                if m:
+                    top = m.group(1).split(":")[-1]
+                m = re.match(rf"\s+{line}\s*=\s*(-?[\d.]+)", raw.split("#")[0])
+                if m and top:
+                    out.setdefault(top, []).append(float(m.group(1)))
+        return out
+
+    def test_the_self_check_reads_where_the_answer_is_known(self):
+        found = self.carriers()
+        principles = {n for n in found if n.startswith(("principle_internal_trade_", "principle_companies_"))}
+        known = self.IN_RANGE | self.RULED_OUT | self.OVER_ONLY | principles
+        self.assertEqual(set(found) - known, set(), "a new line carries the company bonus: rule it out in "
+                         "te_pa_debug_co_bonus's limit, or list it here if it can only push the read over the range")
+        for name in self.OVER_ONLY | self.RULED_OUT | principles:
+            if name in found:
+                self.assertTrue(all(v > 0 for v in found[name]), name)
+        debug = (ROOT / "common/scripted_effects/te_pa_debug_effects.txt").read_text(encoding="utf-8-sig")
+        check = debug[debug.index("\nte_pa_debug_co_bonus = {"):]
+        check = check[:check.index("\n}\n")]
+        limit = check[:check.index("set_global_variable")]
+        for name in self.RULED_OUT:
+            self.assertIn(name, limit)
+        for group in ("principle_group_internal_trade", "principle_group_companies"):
+            self.assertIn(f"has_principle_group = principle_group:{group}", limit)
+        self.assertIn("global_country_ranking > te_pa_sc_cob_top", limit)
+        self.assertIn("global_var:te_pa_sc_cob_read >= global_var:te_pa_sc_cob_low", check)
+        self.assertIn("global_var:te_pa_sc_cob_read < global_var:te_pa_sc_cob_high", check)
+        for word in ("read=", "low=", "high="):
+            self.assertIn(f"BROKEN cartel_co_bonus {word}" if word == "read=" else word, check)
+        # the figures, held to vanilla's files, its define and the mod's laws
+        values = parse("common/script_values/te_pa_debug_values.txt")
+        self.assertAlmostEqual(found["base_values"][0], float(values["te_pa_sc_cob_base"][1]))
+        self.assertAlmostEqual(found["prestige_ranking"][0], float(values["te_pa_sc_cob_rank_most"][1]))
+        defines = json.loads((ROOT / "vanilla_parsed/defines.json").read_text(encoding="utf-8"))
+        self.assertEqual(int(float(defines["NDiplomacy"]["TOP_PRESTIGE_RANK_BONUS_THRESHOLD"])),
+                         int(values["te_pa_sc_cob_top"][1]))
+        step = float(values["te_pa_sc_cob_law_step"][1])
+        for law, sign in (("law_guilds_chartered_monopolies", -1), ("law_freedom_of_contract", -1),
+                          ("law_trust_busting", 1), ("law_regulated_utilities", 1)):
+            self.assertEqual(found[law], [sign * step], law)
+        # judged from the monthly pulse, every country, until one qualifies; no longer at a cartel's refresh
+        self.assertIn("te_pa_debug_co_bonus = yes", debug[debug.index("\nte_pa_debug_monthly = {"):][:400])
+        self.assertNotIn("te_pa_debug_co_bonus", (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig"))
+
+    def test_the_self_check_has_its_row(self):
+        playtest = (ROOT / "docs/testing/private-actors-playtest.md").read_text(encoding="utf-8")
+        self.assertIn("| `cartel_co_bonus`", playtest)
+        debug = (ROOT / "common/scripted_effects/te_pa_debug_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("TE_SELF_CHECK OK cartel_co_bonus", debug)
+        self.assertIn("TE_SELF_CHECK BROKEN cartel_co_bonus", debug)
+
+
+class ProofTest(unittest.TestCase):
+    """pa7, the owner's words of 2026-12-02: a cartel is always known; what can be hidden is the proof. Proof
+    (te_pa_cartel_proven) is what a suit, a levy, pressing a case and the Bring Suits order need; the rest read the
+    cartel itself."""
+
+    FOLDERS = ("common/scripted_effects", "common/scripted_triggers", "common/script_values",
+               "common/scripted_guis", "common/on_actions", "common/customizable_localization")
+
+    @classmethod
+    def setUpClass(cls):
+        # each top-level definition's leaves, "key value" (a comment never reaches them)
+        cls.flat = {}
+        for folder in cls.FOLDERS:
+            for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+                if "proven" not in path.read_text(encoding="utf-8-sig", errors="replace") and \
+                        "te_pa_holds_cartel" not in path.read_text(encoding="utf-8-sig", errors="replace"):
+                    continue
+                for top, (_op, body) in parse(path.relative_to(ROOT)).items():
+                    cls.flat[top] = " ".join(f"{k} {v}" for k, v in walk(body) if not isinstance(v, (dict, list)))
+
+    def tops_with(self, pattern: str) -> set:
+        rx = re.compile(pattern)
+        return {top for top, flat in self.flat.items() if rx.search(flat)}
+
+    def test_the_old_mark_is_gone(self):
+        for folder in (*self.FOLDERS, "events", "gui", "localization/english"):
+            for path in sorted((ROOT / folder).glob("*")):
+                if path.is_file():
+                    text = path.read_text(encoding="utf-8-sig", errors="replace")
+                    for gone in ("te_pa_cartel_known", "te_pa_holds_known_cartel", "te_pa_cartel_shown",
+                                 "te_pa_cartel_secret"):
+                        self.assertNotIn(gone, text, f"{path.name}: {gone}")
+
+    def test_who_finds_proof(self):
+        self.assertEqual(self.tops_with(r"name te_pa_cartel_proven value 1"),
+                         {"te_pa_do_form_cartel", "te_pa_cartel_quarter", "te_pa_expose_cartel", "te_pa_charter_grant"})
+        self.assertEqual(self.tops_with(r"name te_pa_cartel_proven value 0"), {"te_pa_do_form_cartel"})
+        # the exposure roll is the way in for an unproven one: an inquiry raises its chance (te_pa_inquiry_term) and a
+        # buyer's money pushes it (te_pa_expose_push)
+        trust = te_pa("common/scripted_effects")
+        rolls = " ".join(f"{k} {v}" for k, v in walk(trust["te_pa_expose_rolls"][1]) if isinstance(v, str))
+        self.assertIn("var:te_pa_cartel_proven ?", (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig").split(
+            "\nte_pa_expose_rolls = {")[1].split("\n}")[0])
+        self.assertIn("te_pa_expose_cartel yes", rolls)
+
+    def test_unproven_is_not_proven(self):
+        """A cartel with no mark (a save from before pa7) is unproven, not stranded: every reader of "unproven" takes
+        "not 1", since `var:X ?= 0` is false on an unset X and would keep such a cartel from its quarter's proof, the
+        exposure roll, a buyer's press and a charter's proof alike (the review of #2264)."""
+        for folder in self.FOLDERS:
+            for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+                text = path.read_text(encoding="utf-8-sig", errors="replace")
+                self.assertNotIn("var:te_pa_cartel_proven ?= 0", text, path.name)
+        effects = (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig")
+        for top in ("te_pa_cartel_quarter", "te_pa_expose_rolls", "te_pa_charter_grant"):
+            with self.subTest(top=top):
+                body = effects.split(f"\n{top} = {{")[1].split("\n}")[0]
+                self.assertIn("NOT = { var:te_pa_cartel_proven ?= 1 }", body)
+
+    def test_what_needs_proof(self):
+        self.assertEqual(self.tops_with(r"te_pa_holds_proven_cartel yes|te_pa_holds_proven_cartel no"),
+                         {"te_pa_case_verdict", "te_pa_levy_quarter", "te_pa_sa_suable", "te_pa_case_pressable",
+                          "te_pa_sa_can_levy", "te_pa_sa_can_sue_row", "te_pa_sa_can_levy_row"})
+        triggers = te_pa("common/scripted_triggers")
+        sues = [k for k, _ in walk(triggers["te_pa_ord_sues"][1])]
+        self.assertIn("te_pa_sa_suable", sues)
+
+    def test_what_reads_the_cartel_itself(self):
+        found = self.tops_with(r"te_pa_holds_cartels? yes")
+        proof = self.tops_with(r"te_pa_holds_proven_cartel")
+        for name in ("te_pa_sa_can_charter", "te_pa_sa_can_charter_row", "te_pa_ai_posture", "te_pa_watch_write",
+                     "te_pa_ord_audits", "te_pa_fv_ease_open", "te_pa_fv_cartel_at_stake", "te_pa_fv_can_ease_row",
+                     "te_pa_pt_ask_antitrust", "te_pa_relief_term_cartel_open", "te_pa_charter_grantable"):
+            with self.subTest(reader=name):
+                self.assertIn(name, found)
+                self.assertNotIn(name, proof)
 
 
 if __name__ == "__main__":

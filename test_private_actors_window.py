@@ -1359,15 +1359,19 @@ class WindowWidthTest(unittest.TestCase):
         popup = _type_body(self.gui, "te_pa_actor_popup")
         self.assertIn("size = { 1320 860 }", popup)
         body = _type_body(self.gui, "te_pa_actor_popup_body")
-        self.assertIn("spacing = 14", body)
         self.assertIn("minimumsize = { 212 -1 }", body)
         self.assertIn("minimumsize = { 976 -1 }", body)
         page = _type_body(self.gui, "te_pa_actor_page")
         self.assertIn("spacing = 16", page)
         self.assertEqual(page.count("minimumsize = { 480 -1 }"), 2)
         self.assertEqual(480 + 16 + 480, 976)
-        # the window's margins (2 x 35), the list's (2 x 10) and the scrollbar, as the Colonies window allows them
-        self.assertLessEqual(212 + 14 + 976 + 70 + 20 + 24, 1320)
+        # pa7 (the owner, 2026-12-02): two scroll boxes in the window's 1250 inside its margins (2 x 35), each with
+        # its margins (2 x 10) and vanilla's scrollbar of 8 (core.gui's vertical_scrollbar, min_width 8). The 14
+        # that stood between the list and the page in one scroll box is now the list's margin, its bar and the page's
+        # margin, 28.
+        self.assertIn("size = { 240 -1 }", body)
+        self.assertEqual(10 + 212 + 10 + 8, 240)
+        self.assertLessEqual(240 + (10 + 976 + 10 + 8) + 70, 1320)
 
     def test_the_firms_list(self):
         """212: 4, the icon 28, 4, the name 150, 4, the mark 18, 4. The name wraps rather than ending in "..." (style
@@ -2308,6 +2312,251 @@ class RosterViewTest(unittest.TestCase):
                 self.assertNotRegex(text, r"(?i)\b(we|our|us)\b")
                 self.assertNotIn("—", text)
                 self.assertLess(len(text), 500)
+
+
+LIBRARY = os.path.join(REPO, "gui", "te_widget_library.gui")
+
+
+def _blocks(text, opener):
+    """Every block opened by `opener` (e.g. 'scrollarea = {'), braces included, in order."""
+    out, at = [], 0
+    while (i := text.find(opener, at)) >= 0:
+        out.append(_block_from(text, i + len(opener) - 1))
+        at = i + len(opener)
+    return out
+
+
+class ScrollBoxTest(unittest.TestCase):
+    """pa7, the owner's item 1 of 2026-12-02: "it'd be nice to have the firms list on the left on a different scrollbox
+    than the main section. If I scroll down so see the Favors area of a firm with a lot of holdings, the top firms in
+    the list can scroll off the view." The window's list and its page each scroll by themselves."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(_read(GUI))
+        cls.body = _type_body(cls.gui, "te_pa_actor_popup_body")
+        cls.boxes = _blocks(cls.body, "scrollarea = {")
+
+    def test_the_shell_lets_a_popup_replace_its_scrollarea(self):
+        """te_ui_popup's one scrollarea sits in a block of its own, popup_scroll, holding popup_list as before, so every
+        other popup scrolls as it did and this one puts two scrollareas in its place."""
+        shell = _type_body(_no_comments(_read(LIBRARY)), "te_ui_popup")
+        self.assertEqual(shell.count('block "popup_scroll"'), 1)
+        scroll = _block_from(shell, shell.index("{", shell.index('block "popup_scroll"')))
+        self.assertEqual(scroll.count("scrollarea = {"), 1)
+        self.assertIn('block "popup_list"', scroll)
+        self.assertNotIn('block "popup_footer"', scroll)
+
+    def test_the_window_puts_two_scroll_boxes_in_its_place(self):
+        popup = _type_body(self.gui, "te_pa_actor_popup")
+        self.assertIn('blockoverride "popup_scroll"', popup)
+        self.assertNotIn('blockoverride "popup_list"', popup)
+        self.assertRegex(self.body, r"^\s*layoutpolicy_horizontal = expanding\s*layoutpolicy_vertical = expanding")
+        self.assertEqual(len(self.boxes), 2)
+        for box in self.boxes:
+            with self.subTest(box=box[:60]):
+                self.assertIn("layoutpolicy_vertical = expanding", box)
+                self.assertIn("scrollbarpolicy_horizontal = always_off", box)
+                self.assertIn("scrollbaralign_vertical = right", box)
+                self.assertRegex(box, r"scrollbar_vertical = \{\s*using = vertical_scrollbar\s*\}")
+                self.assertIn("scrollwidget = {", box)
+        lst, page = self.boxes
+        # the list a fixed 240, the page the rest
+        self.assertIn("size = { 240 -1 }", lst)
+        self.assertIn("layoutpolicy_horizontal = fixed", lst)
+        self.assertIn("layoutpolicy_horizontal = expanding", page)
+
+    def test_the_list_scrolls_apart_from_the_page(self):
+        lst, page = self.boxes
+        for needle in ("te_pa_ma_actor_list = {}", 'text = "te_pa_roster_header"', "te_pa_actor_switch_row = {"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, lst)
+                self.assertNotIn(needle, page)
+        # the rows' datamodel feeds both: the list's buttons and, under the focus test, the pages
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", lst)
+        for needle in ("te_pa_actor_page = {}", "te_pa_ma_page = {}", "te_pa_aw_pick", "te_pa_aw_foreign"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, page)
+                self.assertNotIn(needle, lst)
+        self.assertEqual(page.count("te_pa_actor_page = {}"), 2)        # our own and the foreign one
+
+    def test_the_gate_and_the_off_line(self):
+        """The tab's gate and the player as Country stay on the parent of the body, and the rule off shows its one line
+        in the window's room, not in a scroll box of its own."""
+        popup = _type_body(self.gui, "te_pa_actor_popup")
+        scroll = _block_from(popup, popup.index("{", popup.index('blockoverride "popup_scroll"')))
+        gate = "GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )"
+        on = _block_from(scroll, scroll.index("hbox = {") + len("hbox = {") - 1)
+        self.assertIn(f'visible = "[{gate}]"', on)
+        self.assertIn('datacontext = "[GetPlayer]"', on)
+        self.assertIn("te_pa_actor_popup_body = {}", on)
+        off = _block_from(scroll, scroll.index("vbox = {") + len("vbox = {") - 1)
+        self.assertIn(f'visible = "[Not( {gate} )]"', off)
+        self.assertIn('text = "te_pa_aw_off"', off)
+
+
+SUMMARY_LINES = (
+    # (what, its text key, its hover key): the owner's five, in the owner's order (2026-12-02: "1. Favors 2. (known)
+    # Cartel strength ... 3. Market power 4. Boldness 5. Grievance")
+    ("favor", "te_pa_row_fv", "te_pa_row_fv_tt"),
+    ("cartel", "te_pa_sum_cartel", "te_pa_sum_cartel_tt"),
+    ("power", "te_pa_sum_power", "te_pa_det_share_tt"),
+    ("bold", "te_pa_sum_bold", "te_pa_det_bold_tt"),
+    ("griev", "te_pa_det_griev", "te_pa_det_griev_tt"),
+)
+
+
+class SummaryTest(unittest.TestCase):
+    """pa7, the owner's item 2 of 2026-12-02: "It'd be nice to add a few of the most critical pieces of info for forms
+    to the top summary, so they can be viewed without scrolling ... (fulle breakdown, details, actions, etc. stay where
+    they are): 1. Favors 2. (known) Cartel strength - impacts the throughput of their buildings, probably the most
+    important bonus companies provide 3. Market power 4. Boldness 5. Grievance"."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(_read(GUI))
+        cls.loc = _all_loc()
+        cls.summary = _type_body(cls.gui, "te_pa_page_summary")
+
+    def test_it_heads_the_page(self):
+        """In the page's head, after who the firm is, its posture and its goal, before the Watch line, so it reads
+        without scrolling whatever the Watch line holds; the sections stay as they were."""
+        head = _type_body(self.gui, "te_pa_page_header")
+        self.assertEqual(head.count("te_pa_page_summary = {}"), 1)
+        at = head.index("te_pa_page_summary = {}")
+        self.assertLess(head.index("te_pa_aw_goal"), at)
+        self.assertLess(at, head.index("te_pa_watch_head"))
+        page = _type_body(self.gui, "te_pa_actor_page")
+        self.assertLess(page.index("te_pa_page_header = {}"), page.index("te_pa_page_currencies = {}"))
+        # the sections keep their own figures and hovers
+        for key in ("te_pa_row_fv_tt", "te_pa_det_share_tt", "te_pa_det_bold_tt", "te_pa_det_griev_tt"):
+            self.assertGreaterEqual(self.gui.count(f'"{key}"'), 2, key)
+
+    def test_the_five_lines_in_the_owners_order(self):
+        at = [self.summary.index(text) for _, text, _ in SUMMARY_LINES]
+        self.assertEqual(at, sorted(at))
+        for what, text, tip in SUMMARY_LINES:
+            with self.subTest(line=what):
+                self.assertIn(text, self.loc)
+                self.assertIn(tip, self.loc)
+                self.assertIn(tip, self.summary)
+
+    def test_each_hover_is_its_sections(self):
+        """Favor's meter is its section's; the cartel's hover is its card's name hover with a pointer to the card;
+        Market Power's, Boldness's and Grievance's are their sections' own."""
+        self.assertIn("$te_pa_chip_cartel_tt$", self.loc["te_pa_sum_cartel_tt"])
+        self.assertIn("$te_pa_sum_cartel_card$", self.loc["te_pa_sum_cartel_tt"])
+        self.assertIn("Holdings", self.loc["te_pa_sum_cartel_card"])
+        self.assertIn("te_pa_page_meter = {", self.summary)
+        self.assertIn("cur_favor.dds", self.summary)
+        cards = _type_body(self.gui, "te_pa_card_cartel")
+        self.assertIn("te_pa_chip_cartel_tt", cards)
+
+    def test_meters_where_the_sections_have_them(self):
+        """A bar for Favor, the cartel (its ceiling a line) and Boldness (the ladder's three lines); Market Power and
+        Grievance are a figure alone, as their sections give them."""
+        self.assertEqual(self.summary.count("gold_progressbar_horizontal = {"), 2)      # the cartel's and Boldness's
+        self.assertIn("te_pa_r_cartel_ceil", self.summary)
+        for line in ("quiet", "defy", "protector"):
+            self.assertIn(f"te_pa_ld_{line}_line", self.summary)
+        lines = _blocks(self.summary, "te_pa_sum_line = {")
+        self.assertEqual(len(lines), 3)        # Market Power, Boldness before it is read, Grievance
+        self.assertNotIn("progressbar", "".join(lines))
+
+    def test_a_firm_with_no_cartel_says_so(self):
+        self.assertIn("te_pa_sum_cartel_none", self.summary)
+        self.assertIn("te_pa_sum_cartel_none_tt", self.summary)
+        self.assertIn("None", self.loc["te_pa_sum_cartel_none"])
+        bar = self.summary[self.summary.index('blockoverride "sum_bar"'):]
+        self.assertIn("visible = \"[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), "
+                      "'(CFixedPoint)0' )]\"", bar)
+
+    def test_the_proof_word(self):
+        """"Unproven" beside the strength while the cartel is illegal and the state holds no proof (te_pa_r_cartel_proven
+        0, which the row sync writes), never for a lawful cartel (review, 2026-12-02: its proof mark waits for its
+        quarter), never on a row the sync has not reached on this build (the field unset), never without a cartel. One
+        row value, te_pa_row_cartel_unproven, is the test the summary, the card and the status line read."""
+        at = self.summary.index('text = "te_pa_cartel_unproven"')
+        box = _block_from(self.summary, self.summary.rindex("textbox = {", 0, at) + len("textbox = {") - 1)
+        self.assertIn("GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_unproven'), "
+                      "'(CFixedPoint)0' )", box)
+        self.assertNotIn("te_pa_r_cartel_proven", box)
+        values = open(os.path.join(REPO, "common/script_values/te_pa_trust_values.txt"), encoding="utf-8-sig").read()
+        value = values[values.index("\nte_pa_row_cartel_unproven = {"):]
+        value = value[:value.index("\n}\n")]
+        for needed in ("has_variable = te_pa_r_cartel", "var:te_pa_r_cartel > 0", "var:te_pa_r_cartel_proven ?= 0",
+                       "NOT = { var:te_pa_r_cartel_open ?= 1 }", "NOT = { var:te_pa_r_charter ?= 1 }"):
+            self.assertIn(needed, value)
+        gui = open(os.path.join(REPO, "gui/te_pa_widgets.gui"), encoding="utf-8-sig").read()
+        self.assertEqual(gui.count("ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_unproven')"), 2)
+        self.assertNotIn("GetVariableValue('te_pa_r_cartel_proven')", gui)
+        status = open(os.path.join(REPO, "common/customizable_localization/te_pa_custom_loc.txt"), encoding="utf-8-sig").read()
+        status = status[status.index("\nte_pa_cartel_status = {"):]
+        status = status[:status.index("\n}\n")]
+        self.assertLess(status.index("te_pa_cartel_status_open"), status.index("te_pa_row_cartel_unproven > 0"))
+        self.assertIn('tooltip = "te_pa_sum_unproven_tt"', box)
+        self.assertIn("te_pa_cartel_unproven", self.loc)
+        self.assertIn("$te_pa_cartel_unproven$", self.loc["te_pa_sum_unproven_tt"])
+        # the hover names the mechanism: no suit, the standing order, how proof is found
+        tip = self.loc["te_pa_sum_unproven_tt"]
+        for word in ("proof", "court", "Bring Suits", "inquiry"):
+            self.assertIn(word, tip)
+
+    def test_not_read_yet(self):
+        """Market Power and Boldness before the firm's first turn on this build: "Not read yet", as their sections."""
+        self.assertIn("te_pa_page_power_read", self.summary)
+        self.assertIn("te_pa_page_bold_read", self.summary)
+        for key in ("te_pa_sum_power_unread", "te_pa_sum_bold_unread"):
+            self.assertIn("Not read yet", self.loc[key])
+
+    def test_the_cells_fit(self):
+        """te_pa_page_meter's cells: icon 20, 4, text 168, in 192; 8; the bar's 280, the cartel's 196, 8 and the proof
+        word's 76. A line with no bar: its text 456 from 24."""
+        row = _type_body(self.gui, "te_pa_sum_row")
+        self.assertIn("size = { 192 22 }", row)
+        self.assertIn("maximumsize = { 168 22 }", row)
+        self.assertIn("size = { 280 22 }", row)
+        self.assertIn("spacing = 8", row)
+        self.assertEqual(20 + 4 + 168, 192)
+        self.assertEqual(192 + 8 + 280, 480)
+        self.assertIn("size = { 196 22 }", self.summary)
+        self.assertIn("position = { 204 0 }", self.summary)
+        self.assertIn("maximumsize = { 76 22 }", self.summary)
+        self.assertEqual(196 + 8 + 76, 280)
+        line = _type_body(self.gui, "te_pa_sum_line")
+        self.assertIn("size = { 480 22 }", line)
+        self.assertIn("max_width = 456", line)
+        self.assertEqual(24 + 456, 480)
+        from test_private_actors_tab import _Budget
+        budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
+        budget.setUpClass()
+        for key in ("te_pa_row_fv", "te_pa_sum_cartel", "te_pa_sum_cartel_none", "te_pa_sum_bold", "te_pa_sum_power",
+                    "te_pa_det_griev"):
+            with self.subTest(key=key):
+                budget.fits(key, 168, "row", "100")
+        for key in ("te_pa_sum_power_unread", "te_pa_sum_bold_unread"):
+            with self.subTest(key=key):
+                budget.fits(key, 456, "row")
+        budget.fits("te_pa_cartel_unproven", 76, "row")
+
+    def test_the_hovers_read_the_row(self):
+        """Every key the summary shows reads the row, a value on it or a concept, never the shown Country (gotcha #24;
+        WindowTest's test_tooltips_inside_the_page_read_the_row_only walks the summary with the rest of the page)."""
+        keys = set(re.findall(r"'(te_pa_\w+)'", self.summary)) | set(re.findall(r'"(te_pa_\w+)"', self.summary))
+        keys = {k for k in keys if k in self.loc}
+        self.assertGreaterEqual(len(keys), 14)
+        for key in sorted(keys):
+            with self.subTest(key=key):
+                self.assertNotRegex(_loc_closure(self.loc, {key}), r"(?<![\w.])(Country|JournalEntry)\.")
+
+    def test_an_organizations_page_in_kind(self):
+        """An organization's page already heads with its Grievance, militancy and stage; its Favor joins its head, the
+        same meter its currencies end with. The cartel, Market Power and Boldness are a firm's."""
+        head = _type_body(self.gui, "te_pa_ma_page_header")
+        self.assertIn("te_pa_page_meter = {", head)
+        self.assertIn('text = "te_pa_ma_page_fv"', head)
+        self.assertIn('tooltip = "te_pa_ma_row_fv_tt"', head)
+        self.assertLess(head.index("te_pa_ma_page_griev"), head.index("te_pa_ma_page_fv"))
 
 
 if __name__ == "__main__":

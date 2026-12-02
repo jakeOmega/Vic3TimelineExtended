@@ -442,7 +442,7 @@ def hand_built():
     """25 firms of AAA (15) and BBB (10); the readings each test asserts are counted from this by hand."""
     goals = [5] * 10 + [1] * 8 + [8] * 6 + [6]
     fs = [firm(i, "AAA" if i < 15 else "BBB", g) for i, g in enumerate(goals)]
-    # Cartels: six, three at 100 (99.96 counts), four at 80 or more; the one at 20 is secret, the one at 80 unpaid.
+    # Cartels: six, three at 100 (99.96 counts), four at 80 or more; the one at 20 unproven, the one at 80 unpaid.
     for i, s in zip((0, 1, 2, 3, 4, 5), (100.0, 100.0, 50.0, 20.0, 99.96, 80.0)):
         fs[i]["vars"].update({"te_pa_cartel": s, "te_pa_cartel_known": 1.0, "te_pa_cartel_ceil": 60.0,
                               "te_pa_cartel_st": 0.0})
@@ -521,7 +521,10 @@ class ReadingsTests(unittest.TestCase):
         self.assertEqual(self.r["Laboratory: holders"], "0 (0%)")
         self.assertEqual(self.r["Laboratory: strength"], "-")
         self.assertEqual(self.r["Monopoly charters"], "1 (4%)")
-        self.assertEqual(self.r["Secret holdings (cartel or regulator the state doesn't know of)"], "2")
+        # pa7: an unproven cartel (the fixture's te_pa_cartel_known 0, a save from before pa7, read in its place) and a
+        # secret regulator, counted apart
+        self.assertEqual(self.r["Unproven cartels (no suit can be brought yet)"], "1")
+        self.assertEqual(self.r["Secret regulators (captured, the state doesn't know)"], "1")
 
     def test_market_power_and_money(self):
         self.assertEqual(self.r["Market Power: read on"], "4 firms")

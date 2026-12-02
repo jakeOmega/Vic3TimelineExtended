@@ -113,8 +113,8 @@ te_pa_relief_lift_ours = {
 	var:te_pa_st_lift_type <= scope:te_pa_rl_lift_firm.var:te_pa_g_type
 }
 
-# A Rescue may name one term (§ 11.2): that the firm give up a cartel or a captured regulator the state knows of
-# (§ 4.6: it names only what it can see). A chartered cartel is the state's own grant, not a term to name.
+# A Rescue may name one term (§ 11.2): that the firm give up its cartel (always known, pa7) or a captured regulator
+# the state knows of (§ 4.6: it names only what it can see). A chartered cartel is the state's own grant, not a term to name.
 te_pa_relief_terms_open = {
 	OR = {
 		te_pa_relief_term_cartel_open = yes
@@ -123,7 +123,7 @@ te_pa_relief_terms_open = {
 }
 
 te_pa_relief_term_cartel_open = {
-	te_pa_holds_known_cartel = yes
+	te_pa_holds_cartel = yes
 	NOT = { has_variable = te_pa_charter }
 }
 

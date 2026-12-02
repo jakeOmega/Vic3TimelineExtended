@@ -9,6 +9,19 @@ te_pa_is_ma = {
 	var:te_pa_kind ?= 2
 }
 
+# Any scope, scope:te_pa_hq a firm's headquarters (te_pa_own_read). It employs pops of kind TYPE: one of its state's
+# pops works there.
+te_pa_hq_employs = {
+	scope:te_pa_hq ?= {
+		state ?= {
+			any_scope_pop = {
+				is_pop_type = $TYPE$
+				workplace ?= { this = scope:te_pa_hq }
+			}
+		}
+	}
+}
+
 # Company scope. The firm is failing (§ 5.4): prosperity under te_pa_cond_low_prosperity and falling, or the mod's
 # failing-company count at te_pa_cond_failing_months or more (te_company_months_failing, te_company_effects.txt).
 te_pa_is_failing = {

@@ -84,10 +84,12 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   spliced), the hand-written ``te_pa_cn_draw_groups_none`` for a type with none (the Concessions track's C7).
 * The trust and the foundation (plan Task 4; spec §§ 5.5, 6.1): one modifier a firm type each, since a modifier
   names its holding's firm and carries the throughput lines of the firm's own building types.
-  - ``common/static_modifiers/te_pa_gen_modifiers.txt``: ``te_pa_cartel_<type>`` (open or exposed, "<company>
-    Cartel") and ``te_pa_cartel_secret_<type>`` (secret, one shared name that names no firm), each cutting every
-    building type of the type by ``cartel_cut`` at strength 100, and ``te_pa_found_<type>`` (a state modifier,
-    "<company> Foundation"), for every type with a sector.
+  - ``common/static_modifiers/te_pa_gen_modifiers.txt``: ``te_pa_cartel_<type>`` ("<company> Cartel", every cartel:
+    a cartel is always known, only the proof against it can be missing), which cuts every building type of the type
+    by one point of throughput a unit (applied at the cut in points, sized by the company throughput bonus,
+    te_pa_trust_values.txt), ``te_pa_cartel_rents_<type>`` ("<company> Cartel Rents", its Wealth Concentration, at
+    the strength over 100), and ``te_pa_found_<type>`` (a state modifier, "<company> Foundation"), for every type
+    with a sector.
   - ``common/modifier_type_definitions/te_pa_gen_modifier_types.txt``: ``building_<b>_throughput_add`` for each
     sector building that neither vanilla (``vanilla_parsed/common/modifier_types.json``) nor another of the mod's
     definition files registers (an unregistered one is dropped at load; ``modifier_field_audit``).
@@ -184,9 +186,9 @@ LOC_CATEGORY = "PA_GENERATED"
 VANILLA_MODIFIER_TYPES = Path("vanilla_parsed/common/modifier_types.json")
 MODIFIER_TYPES_DIR = Path("common/modifier_type_definitions")
 # The trust's and the foundation's modifiers, a firm type each (organize_loc files their names by these prefixes),
-# and the country variable that holds each cartel modifier's multiplier.
+# and the country variables that hold each cartel modifier's multiplier.
 CARTEL_PREFIX = "te_pa_cartel_"
-CARTEL_SECRET_PREFIX = "te_pa_cartel_secret_"
+CARTEL_RENTS_PREFIX = "te_pa_cartel_rents_"
 FOUNDATION_PREFIX = "te_pa_found_"
 # Politics at home (Task 5a): patronage, one country modifier an interest group type (organize_loc files their names
 # by this prefix, which the type's own key, ig_<name>, completes).
@@ -205,6 +207,7 @@ LAB_MULT_PREFIX = "te_pa_lm_"
 LAB_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds"
 ERAS_FILE = Path("common/technology/eras/00_eras.txt")
 CARTEL_MULT_PREFIX = "te_pa_cm_"
+CARTEL_CUT_PREFIX = "te_pa_ct_"
 CARTEL_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
 FOUNDATION_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 # The workforce (Task 6): the company town, two state modifiers a firm type, one a kind (organize_loc files their names
@@ -555,8 +558,8 @@ class Sector:
     # Its building types in the order expansion tries them (te_pa_gen_expand): those that make the main output,
     # most of it first, then the type's other buildings, flagships last. The first is its main building type.
     expand: tuple[str, ...] = ()
-    # Its building types that are not a company flagship (a flagship's name is the company's: a secret cartel's
-    # modifier reaches only these, te_pa_cartel_secret_<type>).
+    # Its building types that are not a company flagship (a flagship's name is the company's): the concession's
+    # pull, the competitor test and Invest Here read these.
     plain: tuple[str, ...] = ()
     # Its extension_building_types that are not a flagship nor one of its own building types: the buildings an
     # industry charter could add to it. Not its sector (see the module's docstring); read only by the rivals'
@@ -1457,17 +1460,15 @@ def render_side_values(plan: Plan) -> str:
     signed = [law for law in plan.laws if _signed(law)]
     parts = ["# Issue #2188. Scope: a company. Its side on a law that could outlaw a cartel or take a charter: its stance, but\n"
              f"# at most {cfg.CARTEL_SIDE} where it holds a cartel the law would outlaw or a charter it would take\n"
-             "# (te_pa_gen_outlaws_cartel_<law>), whatever the law\n"
-             f"# table gives it; at most {cfg.CARTEL_SIDE_SECRET} while the state does not know of the cartel, since the side is shown (the\n"
-             "# law's tooltip, the firm's row) and against would give it away. The readers that count a firm for or against\n"
-             "# a law read it (the generator's _side).\n"]
+             "# (te_pa_gen_outlaws_cartel_<law>), whatever the law table gives it: a cartel is always known (only the proof a\n"
+             "# suit needs can be missing), so its side gives nothing away. The readers that count a firm for or against a law\n"
+             "# read it (the generator's _side).\n"]
     for law in signed:
         if cfg.cartel_threat_kinds(law.key):
             parts.append(_block([
                 f"te_pa_gen_side_{law.key} = {{", f"\tvalue = te_pa_gen_stance_{law.key}",
                 "\tif = {", f"\t\tlimit = {{ te_pa_gen_outlaws_cartel_{law.key} = yes }}",
-                f"\t\tmax = {cfg.CARTEL_SIDE_SECRET}",
-                f"\t\tif = {{ limit = {{ var:te_pa_cartel_known ?= 1 }} max = {cfg.CARTEL_SIDE} }}",
+                f"\t\tmax = {cfg.CARTEL_SIDE}",
                 "\t}", "}"]))
     enacting = ["# Scope: a company. Its side on the law the home country is enacting (te_pa_gen_stance_enacting, its side where",
                 "# its cartel is at stake); 0 when none, or not covered.",
@@ -1994,14 +1995,15 @@ def render_enacting_groups(plan: Plan) -> str:
 
 TRUST_PREAMBLE = """\
 # The trust and the foundation (spec §§ 5.5, 6.1; te_pa_trust_effects.txt calls these). A firm type's modifiers
-# (te_pa_gen_modifiers.txt): te_pa_cartel_<type> names its firm, for an open or exposed cartel;
-# te_pa_cartel_secret_<type> names none, for a secret one (§ 4.6: its effect is seen, its author is not);
-# te_pa_found_<type> is its foundation's, on a state.
+# (te_pa_gen_modifiers.txt): te_pa_cartel_<type>, its cartel's cut ("<company> Cartel": a cartel is always known,
+# only the proof against it may be missing, so it always names its firm), te_pa_cartel_rents_<type>, its rents'
+# Wealth Concentration; te_pa_found_<type> is its foundation's, on a state.
 #
 # Scope: a company holding a cartel, from the quarter, with its owner as ROOT (an add_modifier's multiplier
-# resolves against ROOT). Replaces the firm's cartel modifier: the known or the secret one by te_pa_cartel_known,
-# at te_pa_cartel_mult (strength over 100), which a country variable a type holds (te_pa_cm_<type>), since a
-# multiplier is read again after it is applied and two firms' cartels can't share one.
+# resolves against ROOT). Replaces the firm's two cartel modifiers: the cut at te_pa_cartel_cut_pts (its cut in
+# points of throughput, te_pa_trust_values.txt), the rents at te_pa_cartel_mult (strength over 100 times the
+# cartel's ratio, pa7: the rents follow the cut), each in a country variable a type holds (te_pa_ct_<type>, te_pa_cm_<type>), since a multiplier is read again after it is
+# applied and two firms' cartels can't share one.
 """
 
 
@@ -2018,22 +2020,18 @@ def render_cartel_effects(plan: Plan) -> str:
     ]
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
-        known, secret, var = (f"{CARTEL_PREFIX}{s.company}", f"{CARTEL_SECRET_PREFIX}{s.company}",
-                              f"{CARTEL_MULT_PREFIX}{s.company}")
+        cut, rents = f"{CARTEL_PREFIX}{s.company}", f"{CARTEL_RENTS_PREFIX}{s.company}"
+        cut_var, rents_var = f"{CARTEL_CUT_PREFIX}{s.company}", f"{CARTEL_MULT_PREFIX}{s.company}"
         apply += [
             f"\t{keyword} = {{",
             f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
             "\t\towner = {",
-            f"\t\t\tremove_modifier = {known}",
-            f"\t\t\tremove_modifier = {secret}",
-            f"\t\t\tset_variable = {{ name = {var} value = scope:te_pa_gen_cartel_firm.var:te_pa_cartel_mult }}",
-            "\t\t}",
-            "\t\tif = {",
-            "\t\t\tlimit = { var:te_pa_cartel_known ?= 1 }",
-            f"\t\t\towner = {{ add_modifier = {{ name = {known} multiplier = var:{var} }} }}",
-            "\t\t}",
-            "\t\telse = {",
-            f"\t\t\towner = {{ add_modifier = {{ name = {secret} multiplier = var:{var} }} }}",
+            f"\t\t\tremove_modifier = {cut}",
+            f"\t\t\tremove_modifier = {rents}",
+            f"\t\t\tset_variable = {{ name = {cut_var} value = scope:te_pa_gen_cartel_firm.var:te_pa_cartel_cut_pts }}",
+            f"\t\t\tset_variable = {{ name = {rents_var} value = scope:te_pa_gen_cartel_firm.var:te_pa_cartel_mult }}",
+            f"\t\t\tadd_modifier = {{ name = {cut} multiplier = var:{cut_var} }}",
+            f"\t\t\tadd_modifier = {{ name = {rents} multiplier = var:{rents_var} }}",
             "\t\t}",
             "\t}",
         ]
@@ -2041,12 +2039,12 @@ def render_cartel_effects(plan: Plan) -> str:
             f"\t{keyword} = {{",
             f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
             "\t\towner = {",
-            f"\t\t\tremove_modifier = {known}",
-            f"\t\t\tremove_modifier = {secret}",
+            f"\t\t\tremove_modifier = {cut}",
+            f"\t\t\tremove_modifier = {rents}",
             "\t\t}",
             "\t}",
         ]
-        remove_all += [f"\tremove_modifier = {known}", f"\tremove_modifier = {secret}"]
+        remove_all += [f"\tremove_modifier = {cut}", f"\tremove_modifier = {rents}"]
     return "\n".join(_block(part + ["}"]) for part in (apply, remove, remove_all))
 
 
@@ -3199,10 +3197,11 @@ STATIC_MODIFIERS_PREAMBLE = """\
 # The trust's and the foundation's modifiers, a firm type each (spec §§ 5.5, 6.1, 4.6), at strength 100; applied
 # with the strength over 100 as their multiplier (te_pa_gen_cartel_apply from the quarter, te_pa_gen_found_apply
 # from the state pulse). A cartel cuts the throughput of each of the type's building types in the country (the
-# market price rises from the supply it takes away, § 6.7) and adds to Wealth Concentration's economic laws term;
-# te_pa_cartel_secret_<type> is a secret cartel's, under a name that names no firm, and reaches only the type's
-# building types that are not a flagship (Sector.plain), whose throughput line would name the company: a type with
-# no other building type has no throughput line in its secret form, only the Wealth Concentration. A foundation gives
+# market price rises from the supply it takes away, § 6.7): te_pa_cartel_<type> carries one point a building type,
+# applied at the cut in points (te_pa_cartel_cut_pts: the company throughput bonus, at most the cap, times the
+# strength over 100; the owner, 2026-12-02: "at maximum, it can cancel out the company bonus completely"); its rents
+# add to Wealth Concentration's economic laws term (te_pa_cartel_rents_<type>, at the strength over 100). A cartel
+# is always known and always named: only the proof a suit needs can be missing. A foundation gives
 # its state education access and lower mortality, with the census's cause tag beside its mortality line at its value
 # (infection and hunger: demographics_params.DEATH_CAUSE_TAG_FAMILIES). The numbers: private_actors_config.NUMBERS.
 """
@@ -3275,16 +3274,14 @@ def _modifier_value(number: float) -> str:
 
 
 def render_static_modifiers(plan: Plan) -> str:
-    cut = _modifier_value(-cfg.NUMBERS["cartel_cut"])
+    cut = _modifier_value(-cfg.NUMBERS["cartel_cut_unit"])
     parts = [HEADER, STATIC_MODIFIERS_PREAMBLE]
     wealth = f"\tcountry_wealth_concentration_economy_add = {_modifier_value(cfg.NUMBERS['cartel_wealth'])}"
     for s in plan.sectors:
-        # The open cartel reaches every building type of the sector; the secret one only those that are not a
-        # flagship, whose throughput line would carry the company's name and so name the cartel's author (§ 4.6).
-        for name, buildings in ((f"{CARTEL_PREFIX}{s.company}", s.buildings),
-                                (f"{CARTEL_SECRET_PREFIX}{s.company}", s.plain)):
-            body = [f"\t{b}_throughput_add = {cut}" for b in buildings]
-            parts.append(_block([f"{name} = {{", f"\ticon = {CARTEL_ICON}", *body, wealth, "}"]))
+        # The cut reaches every building type of the sector, its flagship's too: the cartel is always known.
+        body = [f"\t{b}_throughput_add = {cut}" for b in s.buildings]
+        parts.append(_block([f"{CARTEL_PREFIX}{s.company} = {{", f"\ticon = {CARTEL_ICON}", *body, "}"]))
+        parts.append(_block([f"{CARTEL_RENTS_PREFIX}{s.company} = {{", f"\ticon = {CARTEL_ICON}", wealth, "}"]))
         parts.append(_block([
             f"{FOUNDATION_PREFIX}{s.company} = {{",
             f"\ticon = {FOUNDATION_ICON}",
@@ -3410,8 +3407,8 @@ def loc_entries(plan: Plan) -> dict[str, str]:
         firm = _splice(plan, s.company)
         entries[f"{CARTEL_PREFIX}{s.company}"] = _name(plan, f"{firm} $te_pa_holding_cartel$", False)
         entries[f"{CARTEL_PREFIX}{s.company}_desc"] = '0 "$te_pa_cartel_desc$"'
-        entries[f"{CARTEL_SECRET_PREFIX}{s.company}"] = _name(plan, "$te_pa_cartel_secret$", False)
-        entries[f"{CARTEL_SECRET_PREFIX}{s.company}_desc"] = '0 "$te_pa_cartel_secret_desc$"'
+        entries[f"{CARTEL_RENTS_PREFIX}{s.company}"] = _name(plan, f"{firm} $te_pa_holding_cartel_rents$", False)
+        entries[f"{CARTEL_RENTS_PREFIX}{s.company}_desc"] = '0 "$te_pa_cartel_rents_desc$"'
         entries[f"{FOUNDATION_PREFIX}{s.company}"] = _name(plan, f"{firm} $te_pa_holding_found$", False)
         entries[f"{FOUNDATION_PREFIX}{s.company}_desc"] = '0 "$te_pa_found_desc$"'
     for s in plan.sectors:
@@ -3471,7 +3468,8 @@ POLITICS_PREAMBLE = """\
 # interest group type (vanilla's and the mod's, numbered by key from 1): the country's patronage total for each
 # (te_pa_pat_<group>, pounds as the money counts), its modifier's multiplier (te_pa_pm_<group>), the campaign
 # money this election to the party a group leads (te_pa_cmp_<group>) and the momentum it bought (te_pa_cmm_<group>);
-# on a firm, the patronage its secret money bought each group (te_pa_cms_<group>), taken back on exposure.
+# on a firm, the patronage its secret money bought each group (te_pa_cms_<group>), taken back on exposure, and (pa7)
+# what its open money gave each group (te_pa_pu_<group>), the Politics section's who and why.
 # The per-group work is the hand-written helpers' (te_pa_<x>_one = { IG N }); these only name every group.
 """
 
@@ -3523,11 +3521,12 @@ def render_politics_effects(plan: Plan) -> str:
         _block(remove_all + ["}"]),
         by_type("te_pa_gen_pat_add", "te_pa_cm_ig", "te_pa_pat_add_one", [
             "# Scope: a country, scope:te_pa_cm_ig the interest group a firm's patronage goes to: the money (staged",
-            "# te_pa_cm_units) onto its total."]),
-        by_type("te_pa_gen_cms_add", "te_pa_cm_ig", "te_pa_cms_add_one", [
-            "# Scope: a company, scope:te_pa_cm_ig the group its secret patronage went to: what the spend's secret",
-            "# part bought onto the firm's record for that group (te_pa_cms_<group>), so an exposure takes it back",
-            "# from the group it was given to."]),
+            "# te_pa_cm_stage) onto its total (campaign money abroad's, te_pa_do_cm_abroad)."]),
+        by_type("te_pa_gen_pat_part", "te_pa_cm_part_ig", "te_pa_pat_part_one", [
+            "# Scope: a company, the spender, scope:te_pa_cm_part_ig the interest group one part of its patronage goes",
+            "# to (pa7, the split; te_pa_cm_pat_part): the part onto the group's total, its secret part onto the firm's",
+            "# record for the group (te_pa_cms_<group>), so an exposure takes it back from the group it was given to,",
+            "# and its open part onto the other record (te_pa_pu_<group>)."]),
         per_group("te_pa_gen_cms_take", "te_pa_cms_take_one", [
             "# Scope: a company whose secret campaign money was exposed (scope:te_pa_home its country): what it bought",
             "# each group off that group's patronage total."]),
@@ -3535,9 +3534,14 @@ def render_politics_effects(plan: Plan) -> str:
             "# Scope: a company, the quarter: what its secret money bought each group fades with the patronage."]),
         per_group("te_pa_gen_cms_clear", "te_pa_cms_clear_one", [
             "# Scope: a company: its records of secret patronage go (the money faded below the floor, the clear)."]),
-        by_type("te_pa_gen_cmp_add", "te_pa_cm_bet_ig", "te_pa_cmp_add_one", [
-            "# Scope: a country, scope:te_pa_cm_bet_ig the largest member of the party a firm's campaign money backs",
-            "# (te_pa_cm_pick): the money and the momentum it bought onto the party's record for this election."]),
+        by_type("te_pa_gen_cmp_add", "te_pa_cm_part_ig", "te_pa_cmp_add_one", [
+            "# Scope: a country, scope:te_pa_cm_part_ig the largest member of a party one part of a firm's campaign",
+            "# money backs (te_pa_cm_cmp_part; te_pa_cm_pick): the money and the momentum that part bought onto the",
+            "# party's record for this election."]),
+        per_group("te_pa_gen_pu_quarter", "te_pa_pu_quarter_one", [
+            "# Scope: a company, the quarter: what its open money gave each group fades with the group's total (pa7)."]),
+        per_group("te_pa_gen_pu_clear", "te_pa_pu_clear_one", [
+            "# Scope: a company: its records of what its open money gave each group go (the clear)."]),
         per_group("te_pa_gen_campaign_clear", "te_pa_cmp_clear_one", [
             "# Scope: a country, an election settled (te_pa_election_settle): every party's record of campaign money."]),
         per_group("te_pa_gen_pol_view_rebuild", "te_pa_pol_view_one", [

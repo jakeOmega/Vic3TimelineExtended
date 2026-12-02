@@ -19,21 +19,22 @@ te_pa_cartel_utility = {
 	}
 }
 
-# The antitrust law in force lets the firm hold a cartel in the open: Guilds and Chartered Monopolies, Freedom of
+# The antitrust law in force lets the firm hold a cartel lawfully: Guilds and Chartered Monopolies, Freedom of
 # Contract, Regulated Utilities outside infrastructure and utilities, or Dirigiste Policy for a Favored firm; or it
 # holds a monopoly charter (Task 4b, § 6.5). Under
 # any other (Antitrust Enforcement, Regulated Utilities in its own sectors, Dirigiste Policy for a firm not Favored)
-# a cartel is illegal and forms in secret.
-# Holding H (cartel, reg, press, found, town, lab) is one the state doesn't know (second pass; § 4.6): a cartel or a
-# captured regulator not known (te_pa_<H>_known unset or 0). Only those two can be secret, and only their triggers read
-# the mark: one shared read of te_pa_$H$_known had the game note at every launch that te_pa_press_known,
-# te_pa_found_known, te_pa_town_known and te_pa_lab_known are "used but never set" (log triage, 2026-11-29).
-# Its upkeep and points are then secret spends (te_pa_spend_funds' USE secret; the regulator's Connections tally
-# secret), so the row's tallies give nothing away.
+# a cartel is illegal and forms unproven: the state sees it, and lacks the evidence a suit needs (te_pa_cartel_proven).
+# Holding H (cartel, reg, press, found, town, lab) is one the state doesn't know (second pass; § 4.6): a captured
+# regulator not known (te_pa_reg_known unset or 0). Only it can be secret, and only its trigger reads the mark: one
+# shared read of te_pa_$H$_known had the game note at every launch that te_pa_press_known, te_pa_found_known,
+# te_pa_town_known and te_pa_lab_known are "used but never set" (log triage, 2026-11-29). A cartel is always known
+# (pa7: what it can lack is proof, which no holding's figures or spending reveal). A secret holding's upkeep and
+# points are secret spends (te_pa_spend_funds' USE secret; the regulator's Connections tally secret), so the row's
+# tallies give nothing away.
 te_pa_st_hidden = {
 	te_pa_st_hidden_$H$ = yes
 }
-te_pa_st_hidden_cartel = { NOT = { var:te_pa_cartel_known ?= 1 } }
+te_pa_st_hidden_cartel = { always = no }
 te_pa_st_hidden_reg = { NOT = { var:te_pa_reg_known ?= 1 } }
 te_pa_st_hidden_press = { always = no }
 te_pa_st_hidden_found = { always = no }
@@ -55,6 +56,19 @@ te_pa_cartel_lawful = {
 			owner = { has_law = law_type:law_dirigisme }
 			var:te_pa_posture ?= 1
 		}
+	}
+}
+
+# Company scope. Its cartel is proven by its grant (pa7: a lawful cartel has nothing to hide, so it is proven at its
+# forming and at its quarter): lawful by the law in force or by a charter, not by a Favored posture alone under
+# Dirigiste Policy. The posture buttons are free and instant, so Favoring a firm across its turn or its quarter and
+# Restraining it after would prove any cartel without the roll (review, 2026-12-02). A Favored cartel there still reads
+# lawful everywhere (te_pa_cartel_lawful); it is only not proven by it.
+te_pa_cartel_proven_by_grant = {
+	te_pa_cartel_lawful = yes
+	OR = {
+		has_variable = te_pa_charter
+		NOT = { owner = { has_law = law_type:law_dirigisme } }
 	}
 }
 
@@ -81,10 +95,12 @@ te_pa_reg_fast = {
 	}
 }
 
-# The firm holds a cartel the state knows of: open, or exposed.
-te_pa_holds_known_cartel = {
+# The firm holds a cartel the state can prove: formed lawful, proof found (an exposure roll, an inquiry's, a buyer's
+# money), or made lawful since. What a suit, a levy and the Bring Suits order need; a cartel itself is always known
+# (te_pa_holds_cartel).
+te_pa_holds_proven_cartel = {
 	te_pa_v_cartel > 0
-	var:te_pa_cartel_known ?= 1
+	var:te_pa_cartel_proven ?= 1
 }
 
 # A law being enacted would outlaw the cartel it holds or take its monopoly charter (§ 6.4's stall): one that bans any
@@ -119,7 +135,7 @@ te_pa_can_afford = {
 }
 
 # Form a cartel (§ 6.1 stage 3): it holds none, its goal is Dominance or A Protected Market, and its Market Power is at
-# the line (second pass § 6.2); any law but one that bans cartels outright (an illegal one forms in secret); and no court has broken one of
+# the line (second pass § 6.2); any law but one that bans cartels outright (an illegal one forms unproven); and no court has broken one of
 # its cartels in the last ten years.
 te_pa_can_form_cartel = {
 	te_pa_v_cartel <= 0
@@ -157,15 +173,15 @@ te_pa_can_expand = {
 }
 
 # The cartel's firm (an entry of the country list te_pa_cartels), with scope:te_pa_firm a buyer at its turn: it is
-# another firm, holds a secret cartel, and makes one of the buyer's two inputs.
+# another firm, holds an unproven cartel, and makes one of the buyer's two inputs.
 te_pa_cartel_sells_to_buyer = {
-	var:te_pa_cartel_known ?= 0
+	NOT = { var:te_pa_cartel_proven ?= 1 }
 	te_pa_cartel_makes_buyer_input = yes
 }
 
 # The cartel's firm (an entry of te_pa_cartels), with scope:te_pa_firm a buyer: it is another firm, holds a cartel,
-# and its output is one of the buyer's two inputs. Secret or known: the routine verb reads a secret one
-# (te_pa_cartel_sells_to_buyer), the petition a known one (te_pa_cartel_suable_by_buyer).
+# and its output is one of the buyer's two inputs. Proven or not: the routine verb reads an unproven one
+# (te_pa_cartel_sells_to_buyer), the petition a proven one (te_pa_cartel_suable_by_buyer).
 te_pa_cartel_makes_buyer_input = {
 	NOT = { this = scope:te_pa_firm }
 	te_pa_v_cartel > 0
@@ -183,15 +199,15 @@ te_pa_cartel_makes_buyer_input = {
 	}
 }
 
-# The cartel's firm, with scope:te_pa_firm a buyer at its turn: a cartel the state knows of and could sue (te_pa_sa_suable:
-# known, illegal under the law in force, not immune, no case under way) that makes one of the buyer's inputs.
+# The cartel's firm, with scope:te_pa_firm a buyer at its turn: a cartel the state could sue (te_pa_sa_suable: proven,
+# illegal under the law in force, not immune, no case under way) that makes one of the buyer's inputs.
 te_pa_cartel_suable_by_buyer = {
 	te_pa_cartel_makes_buyer_input = yes
 	te_pa_sa_suable = yes
 }
 
-# Pay to expose a cartel (§ 6.3, a buyer's routine verb): its goal is Cheaper Inputs, a secret cartel in its country
-# makes one of its inputs, and it can pay.
+# Pay to find proof against a cartel (§ 6.3, a buyer's routine verb): its goal is Cheaper Inputs, an unproven cartel in
+# its country makes one of its inputs, and it can pay.
 # te_pa_can_press_cartel in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
 # holds and te_pa_can_press_cartel does not).
 te_pa_can_press_cartel_but_money = {
@@ -245,13 +261,13 @@ te_pa_charter_law = {
 }
 
 # Kind charter (§ 6.5), at its turn: a cartel at strength 80 under a law that allows monopolies, or any cartel of a
-# Favored firm, declares. The cartel must be one the state knows of: a major move is never secret (§ 4.6), so a firm
-# with a secret cartel doesn't announce it by asking. It holds no charter yet, and five years have passed since it was
+# Favored firm, declares (a cartel is always known, pa7, so whether it is proven does not matter: a charter makes it
+# lawful). It holds no charter yet, and five years have passed since it was
 # last refused or left unanswered. Issue #2202: never while a law that forbids monopolies is in force (Antitrust
 # Enforcement, Laissez-Faire: te_pa_gen_forbids_monopoly), under which no charter is granted.
 te_pa_can_declare_charter = {
 	te_pa_move_open = yes
-	te_pa_holds_known_cartel = yes
+	te_pa_holds_cartel = yes
 	NOT = { has_variable = te_pa_charter }
 	owner = { te_pa_gen_forbids_monopoly = no }
 	OR = {
@@ -265,12 +281,12 @@ te_pa_can_declare_charter = {
 }
 
 # Kind charter, at its answer (te_pa_answer_charter_grant): what it asked for six months earlier can still be granted.
-# It still holds a cartel the state knows of, no law bans cartels outright (te_pa_cartel_banned: a charter makes a
+# It still holds a cartel, no law bans cartels outright (te_pa_cartel_banned: a charter makes a
 # cartel lawful under any other), and it holds no charter yet. Issue #2202: and no law that forbids monopolies is in
 # force (te_pa_gen_forbids_monopoly). A charter grandfathered under one (te_pa_ch_keep_all) is the one exception, and
 # is not a new grant.
 te_pa_charter_grantable = {
-	te_pa_holds_known_cartel = yes
+	te_pa_holds_cartel = yes
 	te_pa_cartel_banned = no
 	NOT = { has_variable = te_pa_charter }
 	owner = { te_pa_gen_forbids_monopoly = no }
@@ -352,14 +368,14 @@ te_pa_can_declare_suit = {
 	}
 }
 
-# Country scope. With the rule on, one of its firms holds a cartel the state knows of: "Too Large to Break"
-# (amendment_petition_events.4, § 6.7) is then the largest such cartel's firm's petition (te_pa_save_largest_cartel).
-te_pa_holds_known_cartels = {
+# Country scope. With the rule on, one of its firms holds a cartel (a cartel is always known, pa7): "Too Large to
+# Break" (amendment_petition_events.4, § 6.7) is then the largest cartel's firm's petition (te_pa_save_largest_cartel).
+te_pa_holds_cartels = {
 	te_pa_on = yes
 	has_variable_list = te_pa_cartels
 	any_in_list = {
 		variable = te_pa_cartels
-		te_pa_holds_known_cartel = yes
+		te_pa_holds_cartel = yes
 	}
 }
 
@@ -374,14 +390,6 @@ te_pa_found_state_kept = {
 # ---------------------------------------------------------------------------
 # The ledger (container scope, an entry): which lines a holding's exposure gives their author
 # ---------------------------------------------------------------------------
-
-te_pa_ledger_verb_of_cartel = {
-	OR = {
-		var:te_pa_l_verb ?= 20
-		var:te_pa_l_verb ?= 21
-		var:te_pa_l_verb ?= 22
-	}
-}
 
 te_pa_ledger_verb_of_reg = {
 	var:te_pa_l_verb ?= 25

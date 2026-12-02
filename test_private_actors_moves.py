@@ -628,11 +628,16 @@ class StateActionsTest(unittest.TestCase):
         self.assertGreaterEqual(guarded, 10)
 
     def test_actions_on_a_holding_need_one_the_state_knows_of(self):
+        # pa7: a suit and a levy need a cartel the state can prove; a charter, which makes it lawful, any cartel
+        # (a cartel is always known).
         triggers = te_pa("common/scripted_triggers")
-        for name in ("te_pa_sa_suable", "te_pa_sa_can_levy", "te_pa_sa_can_charter"):
+        for name in ("te_pa_sa_suable", "te_pa_sa_can_levy"):
             keys = [k for k, _ in walk(triggers[name][1])]
-            self.assertIn("te_pa_holds_known_cartel", keys, name)
+            self.assertIn("te_pa_holds_proven_cartel", keys, name)
             self.assertNotIn("te_pa_holds_cartel", keys, name)
+        keys = [k for k, _ in walk(triggers["te_pa_sa_can_charter"][1])]
+        self.assertIn("te_pa_holds_cartel", keys)
+        self.assertNotIn("te_pa_holds_proven_cartel", keys)
 
     def test_the_inquiry_is_a_term_in_the_exposure_hook(self):
         hook = block("common/script_values/te_pa_trust_values.txt", "te_pa_expose_hook_value")
@@ -749,7 +754,7 @@ class ReviewFixesTest(unittest.TestCase):
         self.assertIn("custom_tooltip = te_pa_answer_charter_moot_tt", grant)
         self.assertIn("name = te_pa_move_why value = 16", grant)
         grantable = block("common/scripted_triggers/te_pa_trust_triggers.txt", "te_pa_charter_grantable")
-        for needed in ("te_pa_holds_known_cartel = yes", "te_pa_cartel_banned = no",
+        for needed in ("te_pa_holds_cartel = yes", "te_pa_cartel_banned = no",
                        "NOT = { has_variable = te_pa_charter }"):
             self.assertIn(needed, grantable)
         self.assertIn("name = te_pa_move_why value = 16", block(self.TRUST, "te_pa_answer_suit_grant"))
