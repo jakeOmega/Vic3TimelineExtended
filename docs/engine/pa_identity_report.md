@@ -9,6 +9,23 @@ _None._
 
 ## Coverage
 
-- roots: 157
-- definitions read: 1427
+- roots: 481
+- definitions read: 1781
+- vanilla definitions reached: 2
+- static modifiers read (added by a state action or a verb): 15
 - flags: 0
+
+## Law groups that act by kind of people
+
+- `lawgroup_bodily_autonomy`: law_clade_citizenship: country_acceptance_no_shared_heritage_trait_add
+- `lawgroup_caste_hegemony`: law_affirmative_action: country_kshatriyas_education_access_mult
+- `lawgroup_church_and_state`: by hand
+- `lawgroup_citizenship`: by hand
+- `lawgroup_colonization`: law_no_colonial_affairs: country_acceptance_homeland_add
+- `lawgroup_edo_social_system`: law_intermediate_edo_system: country_strata_samurai_high_qualification_growth_same_class_mult
+- `lawgroup_genetic_rights`: law_state_eugenics_program: country_acceptance_no_shared_heritage_trait_add
+- `lawgroup_human_augmentation`: law_human_purity: country_acceptance_state_religion_add
+- `lawgroup_language_policy`: law_civic_monolingualism: state_assimilation_mult
+- `lawgroup_minority_rights`: law_minority_rights_affirmative_action: state_min_cultural_acceptance_delta_add
+- `lawgroup_slavery`: by hand
+- `lawgroup_state_power`: law_devolution: state_assimilation_mult
