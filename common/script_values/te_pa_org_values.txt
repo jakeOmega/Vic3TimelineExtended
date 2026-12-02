@@ -60,18 +60,55 @@ te_pa_ml_griev_value = {
 
 # lockout: out of government, 25 x activism x (1 - support / 0.2, at least 0) + 5, x 1.5 when its group is
 # marginalized or it influences none; 0 while its group is in government. A fringe with high activism and no share of
-# power climbs; a mass movement out of office barely does.
+# power climbs; a mass movement out of office barely does, until it has been shut out long enough (the owner,
+# 2026-12-02: "large Unions that are excluded from government and fail to get laws passed they want for prolonged
+# periods should probably also count as being shut out of power too, eventually"): the size discount fades with the
+# years since it was last not shut out (te_pa_org_shut_since, te_pa_org_shut_quarter), none of it for the first ten
+# years, then evenly to the whole of it at twenty-five, so the size factor is 1 - (support / 0.2) x (1 - fade), at
+# least 0, and a movement of any size shut out for twenty-five years reads the lockout a fringe reads (first guesses,
+# the coordinator's).
 te_pa_ml_lockout_scale = 25
 te_pa_ml_lockout_support = 0.2
 te_pa_ml_lockout_floor = 5
 te_pa_ml_lockout_marginal = 1.5
+te_pa_ml_lockout_fade_from = 10
+te_pa_ml_lockout_fade_full = 25
+te_pa_org_shut_quarter_months = 3
 te_pa_org_activism_value = { value = this.political_movement_radicalism }
+# The years it has been shut out (0 with no stamp).
+te_pa_org_shut_years = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_org_shut_since }
+		value = te_history_month_index
+		subtract = var:te_pa_org_shut_since
+		divide = 12
+	}
+	min = 0
+}
+# The fade of the size discount, 0 to 1: (years - 10) / 15.
+te_pa_ml_lockout_fade = {
+	value = te_pa_org_shut_years
+	subtract = te_pa_ml_lockout_fade_from
+	divide = { value = te_pa_ml_lockout_fade_full subtract = te_pa_ml_lockout_fade_from }
+	min = 0
+	max = 1
+}
 te_pa_ml_lockout_share = {
 	value = te_pa_ma_support_value
 	divide = te_pa_ml_lockout_support
+	multiply = { value = 1 subtract = te_pa_ml_lockout_fade }
 	multiply = -1
 	add = 1
 	min = 0
+}
+# The row's: its years shut out once the fade has begun (0 before), for the militancy hover's line.
+te_pa_org_shut_shown = {
+	value = 0
+	if = {
+		limit = { te_pa_ml_lockout_fade > 0 }
+		value = te_pa_org_shut_years
+	}
 }
 te_pa_ml_lockout_value = {
 	value = 0
@@ -149,7 +186,8 @@ te_pa_ml_outrage_value = {
 
 # hardship: the Union and the Vanguard flavor +5 in a downturn or a panic (the home Banking Cycle read as a slump,
 # te_pa_cycle -1); the Union +2 a harsh company town at home (a state whose town the firms' workforce marks harsh);
-# at most 10. A2's hooks ease it after a firm's welfare or a state's arbitration (§ 11.1, § 21.15).
+# at most 10; the Union -2 for a year after a firm's welfare or arbitration and -2 while Keep the Peace runs (A2a's
+# hooks, § 11.1, § 21.15).
 te_pa_ml_hardship_cycle = 5
 te_pa_ml_hardship_town = 2
 te_pa_ml_hardship_max = 10
@@ -178,6 +216,10 @@ te_pa_ml_hardship_value = {
 		if = {
 			limit = { te_pa_gen_org_arch = 1 }
 			add = { value = te_pa_org_harsh_towns multiply = te_pa_ml_hardship_town }
+			# A2a's easings (§ 21.15, te_pa_orgv_values.txt): a year after a firm's welfare or arbitration
+			# (te_pa_org_hit_welfare), and while Keep the Peace asked of a firm runs (te_pa_org_hit_peace).
+			if = { limit = { te_pa_orgv_v_mild > te_history_month_index } subtract = te_pa_ml_hardship_ease }
+			if = { limit = { te_pa_orgv_v_peace > te_history_month_index } subtract = te_pa_ml_hardship_ease }
 		}
 	}
 	max = te_pa_ml_hardship_max
@@ -413,8 +455,19 @@ te_pa_org_home_affairs_level = {
 	}
 }
 
-# Its open body's ceiling, 0 outside its open stages (Moderate and Militant, not banned).
+# Organizations A2a (§ 6.3, § 21.8): each ceiling less the rivals' pressure on it (te_pa_rv_cut_org, _cell,
+# te_pa_orgv_values.txt: never below te_pa_rv_floor), as the firms' four are; the ceiling before pressure is the _bare
+# value, which the reach reads (no loop).
 te_pa_org_ceiling_value = {
+	value = te_pa_org_ceiling_bare
+	subtract = te_pa_rv_cut_org
+}
+te_pa_cell_ceiling_value = {
+	value = te_pa_cell_ceiling_bare
+	subtract = te_pa_rv_cut_cell
+}
+# Its open body's ceiling before pressure, 0 outside its open stages (Moderate and Militant, not banned).
+te_pa_org_ceiling_bare = {
 	value = 0
 	if = {
 		limit = { te_pa_org_h_open = { H = org } }
@@ -443,7 +496,7 @@ te_pa_org_ceiling_value = {
 }
 # Its secret network's ceiling, 0 outside its open stages (from te_pa_gen_org_cell_from: Underground, the Vanguard
 # flavor's from Militant).
-te_pa_cell_ceiling_value = {
+te_pa_cell_ceiling_bare = {
 	value = 0
 	if = {
 		limit = { te_pa_org_h_open = { H = cell } }

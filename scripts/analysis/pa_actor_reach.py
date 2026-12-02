@@ -976,6 +976,11 @@ class Finding:
 # hold it on a movement's path (a saved scope or variable the firm code fills with a firm); "walk" a company inside a
 # walk over companies (the walker finding covers it); "?" unknown; otherwise the engine's type.
 ACTOR_LIKE = ("MA", "company", "?")
+# Saved scopes a movement actor's path fills only from a walk over its country's companies, never with an actor: the
+# firm an organization's verb presses (organizations A2a, te_pa_orgv_pick's ordered_company). In the reach they are a
+# company inside that walk ("walk"), which the walker finding on the pick covers, not a reference that may hold the
+# actor.
+WALK_SAVED = {"te_pa_orgv_target"}
 
 
 def _gate(node: Node):
@@ -1082,7 +1087,7 @@ class Reach:
         for i, seg in enumerate(segs):
             low = seg.lower()
             if seg.startswith("scope:"):
-                cur = self.ref_scope(self.w.saved_type(seg[6:]))
+                cur = "walk" if seg[6:] in WALK_SAVED else self.ref_scope(self.w.saved_type(seg[6:]))
             elif seg.startswith(("var:", "local_var:", "global_var:")):
                 vname = seg.split(":", 1)[1]
                 if seg.startswith("var:"):
@@ -1707,7 +1712,10 @@ def ledger_compare_findings(root, texts: dict | None = None) -> list:
 
 KINDS = ("company", "movement", "either")
 _REF = re.compile(r"^(?:(?:scope|var|root|prev|this|owner)[\w:.]*|scope:\w+(?:\.[\w:]+)*)$")
-_KIND_TOKENS = ("te_pa_is_ma", "te_pa_l_akind", "te_pa_l_is_ma_value")
+# te_pa_rv_by_firm and te_pa_rv_by_org (organizations A2a): a holding's author's own kind (its te_pa_kind, read
+# through ?= as a test of that scope), which a reader of te_pa_rv_<h>_by tests before comparing it with a firm or a
+# movement.
+_KIND_TOKENS = ("te_pa_is_ma", "te_pa_l_akind", "te_pa_l_is_ma_value", "te_pa_rv_by_firm", "te_pa_rv_by_org")
 _ROW_LISTS = {"te_pa_rows": "company", "te_pa_ma_rows": "movement"}
 
 

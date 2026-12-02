@@ -88,6 +88,22 @@ te_pa_company_disbanded = {
 	}
 }
 
+# Organizations A2a (the lockout's fade, the owner's addition of 2026-12-02): a law has passed. Root = the law, owner
+# its country (extra_on_actions.txt's hooks read it so). An organization whose movement stands for the law is no
+# longer shut out of power (te_pa_org_law_passed, te_pa_org_effects.txt: behind the host's switch and the rule). The
+# engine unions this with the other files' declarations of the same on_action (extra_on_actions.txt and others).
+on_law_activated = {
+	on_actions = {
+		te_pa_org_law_activated
+	}
+}
+
+te_pa_org_law_activated = {
+	effect = {
+		te_pa_org_law_passed = yes
+	}
+}
+
 # The chassis S4 (docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md § 7.4): a movement actor's movement
 # disbanded. Root = the movement, whose variables and owner still read. Its record lets go of the movement and waits in
 # its country's mirror (te_pa_ma_suspend): written a last time with the rule on, left as it was with the rule off. The
