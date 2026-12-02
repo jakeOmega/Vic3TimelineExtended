@@ -1443,9 +1443,9 @@ te_pa_fv_debug_read = {
 				OR = {
 					NOT = { global_var:te_pa_sc_fv_ease_firm ?= { has_variable = te_pa_fv_ease_until } }
 					AND = {
-						global_var:te_pa_sc_fv_ease_firm = { owner = root }
+						global_var:te_pa_sc_fv_ease_firm ?= { owner = root }
 						te_pa_fv_sc_ease_age >= 1
-						global_var:te_pa_sc_fv_ease_firm = { te_pa_gen_cut_main_pts > 0 }
+						global_var:te_pa_sc_fv_ease_firm ?= { te_pa_gen_cut_main_pts > 0 }
 					}
 				}
 			}

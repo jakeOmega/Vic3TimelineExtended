@@ -613,10 +613,15 @@ te_pa_row_cartel_cut = {
 		value = var:te_pa_r_cartel_cut
 	}
 }
+# The rise in its Funds' rate from its rents, as te_pa_cartel_funds_factor gives it: none while eased (the review of
+# #2285: the card and the chip showed the full rise under Ease the Cartel, which accrues none).
 te_pa_row_cartel_funds = {
 	value = 0
 	if = {
-		limit = { has_variable = te_pa_r_cartel }
+		limit = {
+			has_variable = te_pa_r_cartel
+			te_pa_fv_row_ease_left <= 0
+		}
 		value = var:te_pa_r_cartel
 		multiply = te_pa_cartel_funds_extra
 		divide = 100

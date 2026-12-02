@@ -1515,9 +1515,19 @@ te_pa_debug_rents_read = {
 
 te_pa_debug_rents_disarm = {
 	remove_global_variable = te_pa_sc_rents_armed
-	remove_global_variable = te_pa_sc_rents_t
-	remove_global_variable = te_pa_sc_rents_country
-	remove_global_variable = te_pa_sc_rents_pts
+	# #2288's three, each behind its test: a check armed before #2288 holds none of them (the review of #2285).
+	if = {
+		limit = { has_global_variable = te_pa_sc_rents_t }
+		remove_global_variable = te_pa_sc_rents_t
+	}
+	if = {
+		limit = { has_global_variable = te_pa_sc_rents_country }
+		remove_global_variable = te_pa_sc_rents_country
+	}
+	if = {
+		limit = { has_global_variable = te_pa_sc_rents_pts }
+		remove_global_variable = te_pa_sc_rents_pts
+	}
 	remove_global_variable = te_pa_sc_rents_want
 	remove_global_variable = te_pa_sc_rents_c0
 	remove_global_variable = te_pa_sc_rents_s0
