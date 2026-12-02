@@ -99,6 +99,9 @@ TARGETS = {
     "submarine_modern": dict(atlas="te_submarine_modern", folder="te_submarine_modern",
                              meshes=["te_submarine_modern_base", "te_submarine_modern_hull"],
                              needs=["submarine_fittings"]),
+    "battlecruiser_modern": dict(atlas="te_battlecruiser_modern", folder="te_battlecruiser_modern",
+                                 meshes=["te_battlecruiser_modern_base", "te_battlecruiser_modern_hull"],
+                                 needs=["weapons_modern"]),
 }
 
 

@@ -64,7 +64,7 @@ SHIPS = [
      "te_capital_modern_antimatter"),
     ("ship_type_hypersonic_missile_platform",            "ship_type_super_dreadnought",
      "te_capital_modern_hypersonic"),
-    ("ship_type_stealth_battlecruiser",                  "ship_type_dreadnought"),
+    ("ship_type_stealth_battlecruiser",                  "ship_type_dreadnought", "te_battlecruiser_modern"),
     ("ship_type_networked_air_defense_cruiser",          "ship_type_light_cruiser", "te_cruiser_modern"),
     ("ship_type_swarm_coordination_vessel",              "ship_type_light_cruiser", "te_cruiser_modern_swarm"),
     ("ship_type_amphibious_assault_ship",                "ship_type_troop_ship"),
@@ -180,6 +180,11 @@ def _sub_fitting(locator: str, entity: str) -> Attach:
 
 _SUB_ARMOR = Attach("root", "ship_mod_slot_armor", ("te_submarine_modern_hull_entity",) * 3)
 _SUB_GUNS = Attach("root", "ship_mod_slot_guns", (_SUB_TORPEDO,) * 3)
+
+
+_GUN_155 = Weapon("te_gun_naval_155_entity", fire_angle=90)
+_GUN_155_AFT = Weapon("te_gun_naval_155_entity", fire_angle=-90)   # on a locator turned to face aft
+_LASER = Weapon("te_laser_turret_entity", fire_angle=90)
 
 MODELS = {
     # gfx/models/military/navy_modular/te_destroyer_modern/ and te_weapons_modern/
@@ -302,6 +307,29 @@ MODELS = {
                 _sub_fitting("fit_sail", "te_submarine_datalink_mast_entity"),
                 _sub_fitting("fit_deck_aft", "te_submarine_drone_hangar_entity"),
                 _sub_fitting("fit_deck_fore", "te_submarine_uuv_pods_entity")),
+    ),
+
+
+    # gfx/models/military/navy_modular/te_battlecruiser_modern/; the guns from te_weapons_modern,
+    # the helicopter from te_aircraft_modern. Motion well below vanilla's dreadnought (0.7, 3) and
+    # below the modern destroyer's (0.6, 2): a capital ship of some 250 m with no top hamper.
+    # Levels follow the dreadnought's: the main guns at every level and one aft gun from the
+    # medium level up (vanilla's gun_bigturret_aft_02); where vanilla's high level grows its
+    # turrets from twin to triple, ours trades the close-in guns for lasers. The helicopter
+    # stands on the flight deck at every range level.
+    "te_battlecruiser_modern": Model(
+        entity="te_battlecruiser_modern_base_entity",
+        motion_intensity=0.5,
+        max_wind_lean=1,
+        attach=(
+            Attach("root", "ship_mod_slot_armor", ("te_battlecruiser_modern_hull_entity",) * 3),
+            Attach("gun_fore_01", "ship_mod_slot_guns", (_GUN_155, _GUN_155, _GUN_155)),
+            Attach("gun_fore_02", "ship_mod_slot_guns", (_GUN_155, _GUN_155, _GUN_155)),
+            Attach("gun_aft", "ship_mod_slot_guns", (None, _GUN_155_AFT, _GUN_155_AFT)),
+            Attach("pd_l", "ship_mod_slot_guns", (_CIWS, _CIWS, _LASER)),
+            Attach("pd_r", "ship_mod_slot_guns", (_CIWS, _CIWS, _LASER)),
+            Attach("helo_deck", "ship_mod_slot_range", (_HELICOPTER, _HELICOPTER, _HELICOPTER)),
+        ),
     ),
 }
 
