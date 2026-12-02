@@ -590,8 +590,9 @@ te_pa_org_took_power_read = {
 
 # Ledger entry (container) scope, te_pa_ledger_add, a new entry whose actor (scope:te_pa_l_actor) is an organization:
 # its name's pieces as they are now (§ 21.13), so a line of a movement since disbanded still renders: the part
-# (te_pa_l_oname), the wing's (te_pa_l_owing), its type's number for a short name (te_pa_l_mvn, te_pa_gen_mv_n) and
-# its country (te_pa_l_country, for the adjective).
+# (te_pa_l_oname), the wing's (te_pa_l_owing) and its type's number for a short name (te_pa_l_mvn, te_pa_gen_mv_n).
+# Not its country: a ledger line names an organization without the adjective (te_pa_ma_ledger_row_org), since a
+# country's ledger holds only its own organizations, and custom loc could not read it there anyway.
 te_pa_org_ledger_fields = {
 	set_variable = { name = te_pa_l_oname value = scope:te_pa_l_actor.var:te_pa_org_name }
 	if = {
@@ -600,7 +601,6 @@ te_pa_org_ledger_fields = {
 	}
 	scope:te_pa_l_actor = { save_scope_value_as = { name = te_pa_l_mvn_now value = te_pa_gen_mv_n } }
 	set_variable = { name = te_pa_l_mvn value = scope:te_pa_l_mvn_now }
-	set_variable = { name = te_pa_l_country value = scope:te_pa_l_home }
 }
 
 # Row (container) scope, te_pa_row_sync's movement branch for an organization (scope:te_pa_sync_firm the movement):

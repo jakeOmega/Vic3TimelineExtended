@@ -2789,6 +2789,13 @@ def org_check(plan: Plan) -> None:
             raise ValueError(f"ORG_BUILT names {m}, which has no organization")
         if m not in ma_debug_hosted(plan):
             raise ValueError(f"ORG_BUILT names {m}, which the movement host cannot hold")
+        # The widgets put the country's adjective before the part's key (te_pa_org_row_name, te_pa_org_page_name):
+        # custom loc cannot read it (org_part_text). A part with no adjective ("short", "who") needs the widgets to
+        # choose first, so a slice that builds one changes them with it.
+        for _n, part in org_parts(org_kind(m), False) + org_parts(org_kind(m), True):
+            if part.template not in ("adj", "adj_short"):
+                raise ValueError(f"ORG_BUILT names {m}, whose part {part.text!r} has the template {part.template!r}: "
+                                 "the widgets put the country's adjective before every built part's key")
     for name in ("ORG_CIVILIAN_VIOLENCE", "ORG_REGICIDE"):
         if set(getattr(cfg, name)) - with_org:
             raise ValueError(f"{name} names {sorted(set(getattr(cfg, name)) - with_org)}, which have no organization")
@@ -2956,10 +2963,15 @@ def render_org_name_effects(plan: Plan) -> str:
 
 
 def org_part_text(plan: Plan, part) -> str:
-    """A part's name as its key reads (§ 12.2): the template, the country's adjective and the type's short name through
-    the container's custom loc (te_pa_org_adj_c, te_pa_org_short_c), so a row and a ledger entry render alike."""
-    adj, short = "[ScriptContainer.GetCustom('te_pa_org_adj_c')]", "[ScriptContainer.GetCustom('te_pa_org_short_c')]"
-    return {"adj": f"{adj} {part.text}", "adj_short": f"{adj} {short} {part.text}", "short": f"{short} {part.text}",
+    """A part's name as its key reads (§ 12.2): the part, after the type's short name through the container's custom
+    loc (te_pa_org_short_c) where the template has one. Never the country's adjective: these keys are reached through
+    custom loc (te_pa_org_name_c), whose text sees only the ScriptContainer it is called on, not the widget's Country
+    (gui_modding_guide.md, "Text a Custom Localization Picks Sees Only What It Is Called On"). A widget that shows the
+    whole name puts [Country.GetAdjectiveNoFormatting] before it in its own key (te_pa_org_row_name); a ledger line
+    names it with the article alone (te_pa_ma_ledger_row_org). The "who" template's people (slice C, not built) must be
+    read at the widget's level too: its te_pa_org_who_c splice is never written today (org_check)."""
+    short = "[ScriptContainer.GetCustom('te_pa_org_short_c')]"
+    return {"adj": part.text, "adj_short": f"{short} {part.text}", "short": f"{short} {part.text}",
             "who": f"[ScriptContainer.GetCustom('te_pa_org_who_c')] {part.text}"}[part.template]
 
 
