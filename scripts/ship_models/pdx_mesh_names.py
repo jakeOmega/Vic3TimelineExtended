@@ -29,8 +29,11 @@ z up; v as the game reads it): on the sides (both mirror each other) u against y
 against z; on the deck u against y and v against x and |x|. Run it on the vanilla hull a
 model replaces. A fit with rms near 0 is a straight projection to copy into build_hull
 (vertices offset by whole units sit on another UV tile of the same projection; the light
-cruiser's sides have one such island); a large rms means vanilla's layout isn't a straight
-projection there, so the model's mapping is a guess to check in a battle.
+cruiser's sides have one such island). Where that leaves a large rms, a robust refit looks
+for a line through at least three quarters of the vertices and reports how many it left out
+(islands on another mapping: the dreadnought's bow, a fifth of the super-dreadnought's sides);
+a large rms after that means vanilla's layout isn't a straight projection there, so the
+model's mapping is a guess to check in a battle.
 """
 
 from __future__ import annotations
@@ -189,19 +192,49 @@ def damage_uv_fit(path) -> dict:
         a = my - b * mx
         return a, b, math.sqrt(sum((p[1] - (a + b * p[0])) ** 2 for p in pts) / len(pts))
 
+    def robust(pts):
+        """A line through most of pts: the median slope of point pairs (on a subsample) and the
+        median intercept, so whole-tile islands and a few stray ones can't skew it; then whole
+        units off each point and a least-squares refit of the points within 0.02 of it."""
+        sub = pts[::max(1, len(pts) // 250)]
+        slopes = sorted((q[1] - p[1]) / (q[0] - p[0]) for i, p in enumerate(sub) for q in sub[i + 1:]
+                        if abs(q[0] - p[0]) > 1e-4)
+        if not slopes:
+            return None
+        b = slopes[len(slopes) // 2]
+        rests = sorted(p[1] - b * p[0] for p in pts)
+        a = rests[len(rests) // 2]
+        kept = pts
+        for _ in range(3):
+            shifted = [(p[0], p[1] - round(p[1] - (a + b * p[0]))) for p in pts]
+            kept = [p for p in shifted if abs(p[1] - (a + b * p[0])) < 0.02]
+            if len(kept) < 2:
+                return None
+            a, b, rms = line(kept)
+        wrapped = sum(1 for p in pts if round(p[1] - (a + b * p[0])))
+        return a, b, rms, wrapped, len(pts) - len(kept)
+
     fits = {}
     for key, pts in samples.items():
         if len(pts) < 2:
             continue
         a, b, rms = line(pts)
-        wrapped = 0
+        wrapped = dropped = 0
         if rms >= 0.01:
             # UVs past 1 tile: fit on the median vertex's tile, take whole units off the rest, refit
             for _ in range(3):
                 shifts = [round(p[1] - (a + b * p[0])) for p in pts]
                 wrapped = sum(1 for k in shifts if k)
                 a, b, rms = line([(p[0], p[1] - k) for p, k in zip(pts, shifts)])
-        fits[key] = (round(a, 4), round(b, 4), round(rms, 4), len(pts), wrapped)
+        if rms >= 0.01:
+            # still skewed: islands a tile over pulled the first fit off, or some islands follow
+            # another mapping (the dreadnought's bow, a fifth of the super-dreadnought's and the
+            # troop ship's sides). A line through three quarters of the vertices or more is the
+            # projection to copy; the rest are decals' business only where they land.
+            fit = robust(pts)
+            if fit and fit[2] < rms and fit[4] <= 0.25 * len(pts):
+                a, b, rms, wrapped, dropped = fit
+        fits[key] = (round(a, 4), round(b, 4), round(rms, 4), len(pts), wrapped, dropped)
     return fits
 
 
@@ -209,9 +242,10 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--damage-uv"]:
         for arg in sys.argv[2:]:
             print(arg)
-            for key, (a, b, rms, n, wrapped) in damage_uv_fit(arg).items():
+            for key, (a, b, rms, n, wrapped, dropped) in damage_uv_fit(arg).items():
                 coord = key.split("~ ")[1]
                 note = f", {wrapped} offset by whole units" if wrapped else ""
+                note += f", {dropped} on another mapping left out" if dropped else ""
                 flag = "" if rms < 0.01 else "   <- not a straight projection"
                 print(f"  {key:13s}: {a:+.4f} {b:+.4f} * {coord:3s} (rms {rms:.4f}, {n} vertices{note}){flag}")
         sys.exit(0)
