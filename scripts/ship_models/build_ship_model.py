@@ -87,6 +87,12 @@ TARGETS = {
     "destroyer_modern": dict(atlas="te_destroyer_modern", folder="te_destroyer_modern",
                              meshes=["te_destroyer_modern_base", "te_destroyer_modern_hull"],
                              needs=["weapons_modern"]),
+    "submarine_fittings": dict(atlas="te_submarine_fittings", folder="te_submarine_fittings",
+                               meshes=["te_submarine_lo_sail", "te_submarine_dry_deck", "te_submarine_drone_hangar",
+                                       "te_submarine_uuv_pods", "te_submarine_datalink_mast"], needs=[]),
+    "submarine_modern": dict(atlas="te_submarine_modern", folder="te_submarine_modern",
+                             meshes=["te_submarine_modern_base", "te_submarine_modern_hull"],
+                             needs=["submarine_fittings"]),
 }
 
 
