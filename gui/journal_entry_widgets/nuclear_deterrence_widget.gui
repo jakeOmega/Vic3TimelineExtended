@@ -67,6 +67,9 @@
 ###                           79 Strike: order the salvo (Launch Order)
 ###   nd_crisis_action_sgui   1 go public  2 propose stand-down  3 exercise
 ###                           4 concede    5 let it go  6 offer a trade
+###   And a third, not by op: nd_world_crisis_back_sgui, a World Crises
+###   row's Back / Withdraw, rooted at the player with the row's issuer as
+###   `nd_wc_row_issuer` (crisis backers, 2026-12-01).
 ### The AI does not use these (ai_is_valid = no): it sets its posture in
 ### nd_ai_review_posture and answers crises through the crisis events, which
 ### call the same effects. Every action row sets its handler as its own
@@ -76,7 +79,9 @@
 ###
 ### NO ACTION BUTTON'S `visible` COMES FROM AN op-BRANCHING IsShown
 ### (gui_modding_guide.md gotcha #22). The buttons are always drawn while their
-### section is; is_valid greys them and says why. The yes/no questions this
+### section is; is_valid greys them and says why. The World Crises row's
+### Back / Withdraw is the exception: its handler's is_shown hides it on a
+### row it can never apply to, and fails open without its row scope. The yes/no questions this
 ### file does ask (armed? in a crisis? a last crisis to report? which side of
 ### the crisis are we on?) go to scope-free display handlers — the crisis move
 ### rows a side cannot make are hidden that way (nd_crisis_we_issued_sgui,
@@ -906,7 +911,10 @@ types nuclear_deterrence_widget_types
 					text = "[SelectLocalization( GetScriptedGui('nd_world_crisis_backing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End ), 'nd_wc_btn_withdraw', 'nd_wc_btn_back' )]"
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End )]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End )]"
-					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End ) ) )]"
+					### A tooltip in a datamodel item has none of the context above it
+					### (gui_modding_guide.md gotcha #24), so it roots on the player; the
+					### slot shows only on the local player's own panel.
+					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End ) ) )]"
 				}
 			}
 		}

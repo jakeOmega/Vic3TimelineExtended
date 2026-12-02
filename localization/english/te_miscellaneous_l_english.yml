@@ -6004,6 +6004,7 @@
  nd_tt_back_pressure_recessed:0 "#R Counts half:#! our warheads are in storage"
  nd_tt_back_quarrel:0 "We have a quarrel of our own with them, or stand against them in a war or a diplomatic play"
  nd_tt_back_stake:0 "Our [Concept('concept_nuclear_credibility','credibility')] rides on the demand: #G +5#! if they concede, #R -5#! if it is dropped, #R -3#! if it expires"
+ nd_tt_back_taboo:0 "The [Concept('concept_nuclear_taboo','nuclear taboo')] weakens a little, as it does for a private warning"
  nd_tt_basing_not_our_subject:0 "They are not our direct subject: our weapons already reach from a subject's territory"
  nd_tt_basing_order_out:0 "We leave the treaty that holds [SCOPE.sCountry('nd_accident_guest').GetName]'s #v Nuclear Basing#! article in our country. A treaty is left whole, so every other article in it ends too. We may leave it even while it binds, and no penalties for breaking a treaty apply."
  nd_tt_bp_accept:0 "Our #v [ROOT.GetCountry.MakeScope.Var('nuclear_weapon_stockpile').GetValue|0]#! warheads are taken apart. [SCOPE.sCountry('nd_bp_lead').GetName] holds a treaty that keeps us disarmed, and every great power that pressed us guarantees us against nuclear attack, binding for ten years"

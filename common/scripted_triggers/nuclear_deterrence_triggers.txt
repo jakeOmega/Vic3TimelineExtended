@@ -2282,11 +2282,14 @@ nd_backs_crisis_of = {
 # button greys with the reason. Read by the panel (nd_world_crisis_back_sgui),
 # the AI (nd_ai_would_back) and the proliferation alert (.18, opt_a_back).
 nd_can_back_crisis = {
-	save_temporary_scope_as = nd_bk_backer
-	trigger_if = {
-		limit = { exists = $TARGET$ }
-		$TARGET$ = {
-			var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_bk_issuer }
+	# Bookkeeping, kept off the greyed button's list of conditions.
+	hidden_trigger = {
+		save_temporary_scope_as = nd_bk_backer
+		trigger_if = {
+			limit = { exists = $TARGET$ }
+			$TARGET$ = {
+				var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_bk_issuer }
+			}
 		}
 	}
 	custom_tooltip = {
@@ -2378,15 +2381,13 @@ nd_backer_threat_credible = {
 # (nd_ai_back_crisis_button) and nuclear_weapon_events.18's opt_a_back.
 #   * we could (nd_can_back_crisis);
 #   * a reason: the target is our rival or we are hostile to it, or the
-#     issuer is our ally, defensive-pact or bloc partner while our relations
-#     with the target are below Cordial;
+#     issuer is our ally, defensive-pact or bloc partner;
 #   * not the target's friend: no alliance, pact or bloc with it, relations
-#     below Friendly;
+#     below Cordial, and relations with the issuer above Poor;
 #   * not a bluff: the issuer's own threat is not one (nd_ft_reason 5 or
 #     more: doctrine, Rules of War, No First Use, out of reach);
 #   * and a cautious ruler stays out of an Acute crisis.
 nd_ai_would_back = {
-	nd_can_back_crisis = { TARGET = $TARGET$ }
 	$TARGET$ = {
 		var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_ab_issuer }
 	}
@@ -2396,19 +2397,18 @@ nd_ai_would_back = {
 		has_attitude = { who = $TARGET$ attitude = antagonistic }
 		has_attitude = { who = $TARGET$ attitude = belligerent }
 		has_attitude = { who = $TARGET$ attitude = domineering }
-		AND = {
-			OR = {
-				has_diplomatic_pact = { who = scope:nd_ab_issuer type = alliance }
-				has_diplomatic_pact = { who = scope:nd_ab_issuer type = defensive_pact }
-				is_in_same_power_bloc = scope:nd_ab_issuer
-			}
-			$TARGET$.relations:this < relations_threshold:cordial
-		}
+		has_diplomatic_pact = { who = scope:nd_ab_issuer type = alliance }
+		has_diplomatic_pact = { who = scope:nd_ab_issuer type = defensive_pact }
+		is_in_same_power_bloc = scope:nd_ab_issuer
 	}
 	NOT = { has_diplomatic_pact = { who = $TARGET$ type = alliance } }
 	NOT = { has_diplomatic_pact = { who = $TARGET$ type = defensive_pact } }
 	NOT = { is_in_same_power_bloc = $TARGET$ }
-	$TARGET$.relations:this < relations_threshold:friendly
+	# The complement of nd_ai_would_withdraw_backing after backing's own
+	# relation changes (target -15, issuer +10), so an AI never backs and
+	# then withdraws at its next roll (final review, 2026-12-01).
+	$TARGET$.relations:this < relations_threshold:cordial
+	scope:nd_ab_issuer.relations:this > relations_threshold:poor
 	$TARGET$ = {
 		trigger_if = {
 			limit = { has_variable = nd_ft_reason }
@@ -2421,6 +2421,8 @@ nd_ai_would_back = {
 			$TARGET$ = { nd_crisis_stage_at_least = { STAGE = 3 } }
 		}
 	}
+	# Last: the dispute classifier is the costly part.
+	nd_can_back_crisis = { TARGET = $TARGET$ }
 }
 
 # AI, backer scope: would we withdraw the backing we hold (design 2026-12-01
@@ -2430,8 +2432,9 @@ nd_ai_would_back = {
 # ends every backing anyway.
 nd_ai_would_withdraw_backing = {
 	nd_is_backing = yes
+	exists = var:nd_backing
+	nd_backs_crisis_of = { ISSUER = var:nd_backing }
 	var:nd_backing ?= {
-		nd_is_crisis_owner = yes
 		save_temporary_scope_as = nd_aw_issuer
 		var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_aw_target }
 	}
@@ -2456,6 +2459,8 @@ nd_backing_still_valid = {
 	NOT = { is_diplomatic_play_enemy_of = $ISSUER$ }
 	save_temporary_scope_as = nd_bv_backer
 	NOT = { $TARGET$ = { nd_is_guaranteed_by = { GUARANTOR = scope:nd_bv_backer } } }
+	NOT = { is_direct_subject_of = $TARGET$ }
+	NOT = { $TARGET$ = { is_direct_subject_of = scope:nd_bv_backer } }
 	NOT = { nd_has_nonuse_pledge_with = { TARGET = $TARGET$ } }
 }
 

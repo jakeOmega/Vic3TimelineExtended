@@ -611,13 +611,17 @@ button's tooltip says which of these fails.
 
 A backer is not a party to the crisis: it gets no deadline, no moves and no
 concession of its own, and its backing adds nothing to the danger. Backing ends
-at no cost if you lose your warheads, turn against the issuer, come to protect
-the target or pledge non-use toward it. Each step reaches you, the issuer and
-the target as a notice. An armed guarantor who stands by the target still
-outweighs any number of backers. The AI backs the demands made of its rivals
-and of countries it is hostile to, and its allies' demands on countries it is
-cool toward; it never backs a bluff or a demand on a friend, and a cautious
-ruler withdraws once the crisis turns Acute.
+at no cost if you lose your warheads, turn against the issuer, come to protect,
+rule or answer to the target, or pledge non-use toward it. The issuer and the
+target hear when you back the demand, the issuer when you withdraw, and you when
+your backing lapses or the crisis ends. An armed guarantor who stands by the
+target outweighs any number of backers, or matches them while its warheads are
+in storage. The AI backs the demands made of its rivals and of countries it is
+hostile to, and the demands of its allies, defensive-pact partners and bloc
+partners, while its relations with the target are below Cordial and with the
+issuer above Poor. It never backs a bluff or a demand on its own ally, and a
+cautious ruler stays out of an Acute crisis. It withdraws when a cautious
+ruler's crisis turns Acute, or when those relations cross Cordial or Poor.
 
 ### Crisis stages, danger and pressure
 
@@ -1215,7 +1219,7 @@ a strategic strike, 6 and 4 for a tactical one. An answer to a strike counts hal
 as much and cuts the tradition by a quarter. Other acts move the ledger only.
 These lower it:
 
-- Threats: a public ultimatum, and less so a private warning or taking one public.
+- Threats: a public ultimatum, and less so a private warning, taking one public or backing another country's demand.
 - Adopting Compellence or Warfighting.
 - Repudiating No First Use or breaking a non-use pledge.
 - A breakout: a country that gave up an arsenal holding a warhead again.

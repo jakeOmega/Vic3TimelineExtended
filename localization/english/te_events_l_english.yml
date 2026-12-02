@@ -3896,7 +3896,7 @@
  nuclear_weapon_events.18.d:0 "Reports reaching us say that the [concept_nuclear_program] of [SCOPE.sCountry('proliferating_country').GetName] is close to its first weapon. The great powers, its rivals and its neighbors have heard the same, and each is deciding what to do before the device is finished."
  nuclear_weapon_events.18.f:0 "\"Every report the government has received agrees: [SCOPE.sCountry('proliferating_country').GetName] is close to finishing its first weapon. Months, perhaps less.\"\n\n\"Then we should act now, while it still has nothing to threaten us with. Once it has the bomb, every quarrel with it will be argued under that threat.\"\n\n\"Act how? A threat only tells it that it needs the bomb sooner. Pressure through other governments is slow, and it may finish first. Sabotage, if it is found out, gives it a grievance to build on.\"\n\n\"I am not saying any of it will stop the program. I am saying we should choose what it meets on the day it finishes, so that it does not set the terms alone.\""
  nuclear_weapon_events.18.opt_a:0 "Issue a strategic deterrent ultimatum."
- nuclear_weapon_events.18.opt_a_back:0 "Back [SCOPE.sCountry('proliferating_country').MakeScope.Var('nd_crisis_opponent').GetCountry.GetNameNoFlag]'s demand that they stop."
+ nuclear_weapon_events.18.opt_a_back:0 "Back the demand already made of them."
  nuclear_weapon_events.18.opt_a_sabre:0 "Denounce their program and rattle the saber."
  nuclear_weapon_events.18.opt_b:0 "Crash development of our own program — damn the cost."
  nuclear_weapon_events.18.opt_c:0 "Stay the course; our schedule is sound."

@@ -26,7 +26,7 @@ nd_crisis_transit_weeks_value = 3       # weeks the clock waits for the threat t
 nd_crisis_cooldown_months_value = 24    # no second crisis with the same country
 nd_yp_backer_first = 15                 # pressure the first whole backer of a demand adds (nd_yp_backers_value; design 2026-12-01 §6)
 nd_yp_backer_more = 5                   # and each further one
-nd_yp_backers_cap = 25                  # the most a demand's backers add in all: a protector who honours (-35) still outweighs them
+nd_yp_backers_cap = 25                  # the most a demand's backers add in all: a ready protector who honours (-35) outweighs them, a Recessed one (-25) matches them
 nd_backing_withdraw_credibility = -5    # a backer that withdraws mid-crisis (nd_crisis_unback)
 nd_backing_cred_won = 5                 # a backed demand the target yielded to (outcomes 1, 4)
 nd_backing_cred_lost = -5               # a backed demand the issuer dropped (outcomes 2, 5)
@@ -2642,9 +2642,14 @@ nd_yp_backer_weight_value = {
 # Target scope, parties saved: the summed weight of the issuer's backers (W).
 nd_yp_backers_weight_total = {
 	value = 0
-	every_country = {
-		limit = { nd_backs_crisis_of = { ISSUER = scope:nd_issuer } }
-		add = nd_yp_backer_weight_value
+	# No walk for a country with no crisis: the AI's stake gate
+	# (nd_ai_stakes_block) reads the totals before any crisis opens.
+	if = {
+		limit = { scope:nd_issuer = { nd_is_crisis_owner = yes } }
+		every_country = {
+			limit = { nd_backs_crisis_of = { ISSUER = scope:nd_issuer } }
+			add = nd_yp_backer_weight_value
+		}
 	}
 }
 

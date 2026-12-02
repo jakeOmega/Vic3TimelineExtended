@@ -785,7 +785,7 @@
  notification_nd_authority_bound_by_delivery_desc:0 "#bold Launch on Warning#! and #bold Automatic Retaliation#! launch fielded ICBMs, and we no longer field them, so our launch authority is back under #v Central Authorization#!. The loss of the missiles made this change, not our government, so the wait before we may next choose a launch authority runs on from our own last choice."
  notification_nd_authority_bound_by_delivery_name:0 "Launch Authority Returns to Central"
  notification_nd_authority_bound_by_delivery_tooltip:0 "#header $notification_nd_authority_bound_by_delivery_name$#!\n$notification_nd_authority_bound_by_delivery_desc$"
- notification_nd_backing_ended_desc:0 "The nuclear crisis between [SCOPE.sCountry('nd_issuer').GetName] and [SCOPE.sCountry('nd_target').GetName], whose demand we backed, has ended without either side giving way. Our [Concept('concept_nuclear_credibility','credibility')] is unchanged."
+ notification_nd_backing_ended_desc:0 "The nuclear crisis between [SCOPE.sCountry('nd_issuer').GetName] and [SCOPE.sCountry('nd_target').GetName], whose demand we backed, has ended with the demand neither met nor dropped. Our [Concept('concept_nuclear_credibility','credibility')] is unchanged."
  notification_nd_backing_ended_name:0 "The Crisis We Backed Is Over"
  notification_nd_backing_ended_tooltip:0 "#header $notification_nd_backing_ended_name$#!\n$notification_nd_backing_ended_desc$"
  notification_nd_backing_expired_desc:0 "The nuclear demand [SCOPE.sCountry('nd_issuer').GetName] made of [SCOPE.sCountry('nd_target').GetName], which we backed, has expired without an answer. Our [Concept('concept_nuclear_credibility','credibility')] falls by #R 3#!."

@@ -692,6 +692,7 @@ nd_crisis_back = {
 			custom_tooltip = nd_tt_back_pressure_bluff
 		}
 		custom_tooltip = nd_tt_back_stake
+		custom_tooltip = nd_tt_back_taboo
 	}
 	hidden_effect = {
 		set_variable = nd_backing_click
@@ -727,13 +728,16 @@ nd_crisis_back = {
 # bars backing this crisis again (nd_can_back_crisis). Fenced as
 # nd_crisis_back is.
 nd_crisis_unback = {
+	# Charged only for a live backing: a record whose crisis is gone is
+	# dropped below at no cost (final review, 2026-12-01).
 	if = {
-		limit = { nd_is_backing = yes }
-		var:nd_backing ?= { save_scope_as = nd_bk_issuer_pv }
-		if = {
-			limit = { exists = scope:nd_bk_issuer_pv }
-			change_relations = { country = scope:nd_bk_issuer_pv value = -10 }
+		limit = {
+			nd_is_backing = yes
+			exists = var:nd_backing
+			nd_backs_crisis_of = { ISSUER = var:nd_backing }
 		}
+		var:nd_backing = { save_scope_as = nd_bk_issuer_pv }
+		change_relations = { country = scope:nd_bk_issuer_pv value = -10 }
 		custom_tooltip = {
 			text = nd_tt_credibility_down_5
 			nd_change_credibility = { AMOUNT = nd_backing_withdraw_credibility }
@@ -745,26 +749,28 @@ nd_crisis_unback = {
 			limit = { has_variable = nd_unback_click }
 			remove_variable = nd_unback_click
 			if = {
-				limit = { nd_is_backing = yes }
+				limit = {
+					nd_is_backing = yes
+					exists = scope:nd_bk_issuer_pv
+					nd_backs_crisis_of = { ISSUER = scope:nd_bk_issuer_pv }
+				}
+				save_scope_as = nd_backer
+				scope:nd_bk_issuer_pv = {
+					save_scope_as = nd_issuer
+					var:nd_crisis_opponent ?= { save_scope_as = nd_target }
+				}
 				set_variable = { name = nd_backing_withdrawn_id value = var:nd_backing_id }
 				nd_backing_clear = yes
 				if = {
-					limit = {
-						exists = scope:nd_bk_issuer_pv
-						scope:nd_bk_issuer_pv = { nd_is_crisis_owner = yes }
-					}
-					save_scope_as = nd_backer
-					scope:nd_bk_issuer_pv = {
-						save_scope_as = nd_issuer
-						var:nd_crisis_opponent ?= { save_scope_as = nd_target }
-					}
-					if = {
-						limit = { exists = scope:nd_target }
-						scope:nd_issuer = { nd_crisis_refresh_figures = yes }
-						scope:nd_issuer = { post_notification = nd_backing_withdrawn_issuer }
-					}
+					limit = { exists = scope:nd_target }
+					scope:nd_issuer = { nd_crisis_refresh_figures = yes }
+					scope:nd_issuer = { post_notification = nd_backing_withdrawn_issuer }
 				}
 				debug_log = "TE_NUCLEAR: type=backing_withdrawn; date=[TimeKeeper.GetCurrentDate.GetString]; crisis=[THIS.Var('nd_backing_withdrawn_id').GetValue|0]; backer=[THIS.GetCountry.GetNameNoFormatting]"
+			}
+			else_if = {
+				limit = { nd_is_backing = yes }
+				nd_backing_clear = yes
 			}
 		}
 	}
@@ -1224,6 +1230,12 @@ nd_crisis_weekly_tick = {
 				NOT = { exists = scope:nd_target }
 				nd_crisis_pair_intact = no
 			}
+		}
+		# A record dropped without a close settles no backer: free them now
+		# rather than at the monthly cleanup (final review, 2026-12-01).
+		every_country = {
+			limit = { nd_backs_crisis_of = { ISSUER = scope:nd_issuer } }
+			nd_backing_clear = yes
 		}
 		nd_crisis_clear_own_record = yes
 	}

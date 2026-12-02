@@ -288,5 +288,69 @@ class TestAI(unittest.TestCase):
         self.assertIn("nd_ai_would_back = { TARGET = scope:proliferating_country }", block(opt, "ai_chance"))
 
 
+class TestReviewFixes(unittest.TestCase):
+    """The final review's findings (2026-12-01), each pinned."""
+
+    def setUp(self):
+        self.triggers = strip_comments(read(TRIGGERS))
+        self.effects = strip_comments(read(CRISIS_EFFECTS))
+        self.values = strip_comments(read(VALUES))
+
+    def test_back_gate_is_the_withdraw_tests_complement(self):
+        # Withdraw fires at target relations >= Cordial or issuer <= Poor; backing
+        # moves them -15 and +10. So backing needs the target below Cordial in
+        # every branch and the issuer above Poor, or the AI backs and withdraws
+        # at its next roll.
+        body = block(self.triggers, "nd_ai_would_back")
+        self.assertRegex(body, r"(?m)^\t\$TARGET\$\.relations:this < relations_threshold:cordial$")
+        self.assertRegex(body, r"(?m)^\tscope:nd_ab_issuer\.relations:this > relations_threshold:poor$")
+        # The cheap reasons come before the dispute classifier.
+        self.assertLess(body.index("type = rivalry"), body.index("nd_can_back_crisis"))
+
+    def test_a_dropped_record_clears_its_backers(self):
+        tick = block(self.effects, "nd_crisis_weekly_tick")
+        drop = tick.index("nd_crisis_clear_own_record = yes")
+        clear = tick.rfind("nd_backing_clear = yes", 0, drop)
+        self.assertGreater(clear, tick.index("nd_crisis_pair_intact = no"))
+
+    def test_withdraw_only_from_a_live_backing(self):
+        self.assertIn("nd_backs_crisis_of = { ISSUER = var:nd_backing }", block(self.triggers, "nd_ai_would_withdraw_backing"))
+        unback = block(self.effects, "nd_crisis_unback")
+        preview = unback[:unback.index("hidden_effect")]
+        self.assertIn("nd_backs_crisis_of = { ISSUER = var:nd_backing }", preview)
+
+    def test_lapse_covers_subject_and_overlord(self):
+        body = block(self.triggers, "nd_backing_still_valid")
+        self.assertIn("NOT = { is_direct_subject_of = $TARGET$ }", body)
+        self.assertIn("NOT = { $TARGET$ = { is_direct_subject_of = scope:nd_bv_backer } }", body)
+
+    def test_backers_part_skips_a_country_with_no_crisis(self):
+        self.assertIn("scope:nd_issuer = { nd_is_crisis_owner = yes }", block(self.values, "nd_yp_backers_weight_total"))
+
+    def test_issuer_lookup_is_hidden(self):
+        body = block(self.triggers, "nd_can_back_crisis")
+        self.assertLess(body.index("hidden_trigger"), body.index("save_temporary_scope_as = nd_bk_issuer"))
+
+    def test_taboo_cost_in_the_tooltip(self):
+        back = block(self.effects, "nd_crisis_back")
+        self.assertIn("custom_tooltip = nd_tt_back_taboo", back[:back.index("hidden_effect")])
+        self.assertTrue(loc_has(LOC_MISC, "nd_tt_back_taboo"))
+
+    def test_button_tooltip_roots_on_the_player(self):
+        # A tooltip in a datamodel item has none of the context above it
+        # (gui_modding_guide.md gotcha #24): no Country, so GetPlayer.
+        row = gui_type(strip_comments(read(GUI)), "nd_world_crisis_row")
+        tooltip = re.search(r'tooltip = "(\[Concatenate\( ScriptedGui\.IsValidTooltip.*)"', row).group(1)
+        self.assertNotIn("Country.MakeScope", tooltip)
+        self.assertIn("GuiScope.SetRoot( GetPlayer.MakeScope )", tooltip)
+
+    def test_alert_option_text_reads_no_country_variable(self):
+        # Var('…').GetCountry.GetName printed blank in this mod's testing
+        # (scripting_best_practices.md, "Displaying a Country Name from a Variable").
+        line = next(l for l in read(ROOT / "localization/english/te_events_l_english.yml").splitlines()
+                    if l.strip().startswith("nuclear_weapon_events.18.opt_a_back:"))
+        self.assertNotIn(".GetCountry", line)
+
+
 if __name__ == "__main__":
     unittest.main()

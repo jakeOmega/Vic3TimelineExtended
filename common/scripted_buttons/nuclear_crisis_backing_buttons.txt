@@ -55,7 +55,9 @@ nd_ai_back_crisis_button = {
 
 	# Country scope. The nuclear taboo weighs a threat as the opening actions'
 	# does (nd_taboo_ai_use_factor), except against a country we are at war
-	# with, as retaliation is exempt from the strike actions' factor.
+	# with, as retaliation is exempt from the strike actions' factor. The
+	# exemption reads any crisis target we fight, not the one the effect
+	# picks: close enough for a weight.
 	ai_chance = {
 		value = 10
 		if = {
