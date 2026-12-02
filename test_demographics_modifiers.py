@@ -747,6 +747,19 @@ class TestModifierNamesRenderWithNoPlayer(unittest.TestCase):
         for entry in guarded:
             self.assertEqual(self.loc[entry + "_ingame"], f"[GetPlayer.GetCustom('{entry}')]", entry)
 
+class TestHealthLawAccess(unittest.TestCase):
+    """#2234 stage 3 (spec § 4.3): the health laws' access a level of the Ministry of Health, read from the game files."""
+
+    def test_charitable_private_and_public_lines(self):
+        carriers = DM.load_carriers()
+        for law, line in (("law_charitable_health_system", 0.06), ("law_private_health_insurance", 0.08),
+                          ("law_public_health_insurance", 0.10)):
+            with self.subTest(law=law):
+                t = DM.totals(carriers, laws={law}, institutions={"institution_health_system": 1},
+                              institution_impact=1.0)
+                self.assertAlmostEqual(t[P.ACCESS_TYPE], line)
+
+
 class TestPublicHealthCarriers(unittest.TestCase):
     """#2234 (spec § 4.2): Modern Sewerage and Pasteurization carry the census's public-health share."""
 

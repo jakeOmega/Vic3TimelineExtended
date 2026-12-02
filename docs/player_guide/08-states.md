@@ -926,7 +926,9 @@ example in the children-per-woman tooltip. Life expectancy follows five
 causes of death, which standard of living, medicine, health laws and institutions
 bring down. Medicine saves lives only as far as health care reaches. Markets and
 charity give some care everywhere; a health law adds more with each level of the
-Ministry of Health, in incorporated states only. So a Public Health Insurance
+Ministry of Health, in incorporated states only, up to four in five people under
+Charity Hospitals, nine in ten under Private Health Insurance and everyone
+under Public Health Insurance. So a Public Health Insurance
 law does little before antibiotics, and medicine without a health system
 reaches less than half the people. Sewers and safe milk cut infection in
 towns over decades, from Modern Sewerage a little and from Pasteurization

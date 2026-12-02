@@ -540,6 +540,12 @@ CH_BENCHMARK_MAX = 3.0   # cultural_hegemony_foreign_benchmark_max (cultural_heg
 # country_<cause>_treatment_add, at most its cap. The values of both live on their carriers in
 # the game files (demographics_modifiers.py); calibrated with `demographics_harness.py medicine`.
 BASE_ACCESS = 0.4
+# #2234 stage 3 (owner, 2026-12-02: Public stays the best health law by a good margin): access stops at the owner's
+# health law's cap, so only Public reaches everyone. Markets and charity leave some people out, as private insurance
+# left about a seventh of Americans uninsured. A law not named here (No Health System, Charitable) caps at
+# ACCESS_CAP_OTHER. The script reads the law or a variant of it (te_demog_access_cap).
+ACCESS_CAP_BY_LAW = {"law_public_health_insurance": 1.0, "law_private_health_insurance": 0.9}
+ACCESS_CAP_OTHER = 0.8
 # chronic 0.99 (owner, 2026-10-20; was 0.85, phase 2 step 4's headroom): as infection's, the technologies alone reach
 # it in the last era. modern_pharmaceuticals 0.3 (era 8), telemedicine 0.2 (era 10) and personalized_medicine 0.2 (era 11)
 # make 0.70; genetic_engineering 0.05 (era 11) 0.75; rejuvenation_therapies 0.15 (era 12) about 0.90; molecular_assemblers

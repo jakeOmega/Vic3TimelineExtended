@@ -724,7 +724,9 @@ MEDICINE_SCENARIOS = [
      {"imr": (150, 250), "e0": (35, 43), "e65": (10, 14), "mmr": (400, 1000)}),
     ("Britain 1900", dict(sol=16, literacy=0.75, urban_share=0.6, techs=MED_1900 | {"modern_sewerage"}, laws={CHS},
                           institutions={HEALTH: 4}, public_health_years=1900 - BRITAIN_SEWERAGE_YEAR),
-     {"imr": (120, 170), "e0": (44, 52)}),
+     # infant deaths from 115 (#2234 stage 3: Charitable's +0.06 a level takes them to about 118, under history's
+     # floor; the approved spec's § 6 had 91 after its four stages: the model's infants die less often than history's)
+     {"imr": (115, 170), "e0": (44, 52)}),
     ("West 1950", dict(sol=25, literacy=0.95, urban_share=0.65, techs=MED_1950 | PH_TECHS,
                        laws={PHI, "law_dedicated_police", "law_regulatory_bodies"},
                        institutions={HEALTH: 5, "institution_workplace_safety": 2, "institution_police": 3}),
@@ -742,9 +744,9 @@ MEDICINE_SCENARIOS = [
      {"imr": (0, 6), "e0": (77, 84), "e65": (18, 23), "mmr": (0, 15)}),
     ("India 1975", dict(sol=9, literacy=0.35, urban_share=0.2, techs=MED_1950 | PH_TECHS, laws={CHS},
                         institutions={HEALTH: 1}),
-     # infant deaths from 95 (#2234, the spec's § 6 as approved: about 98 here, 94 after its four stages, under
-     # history's 110-150; as West 1950's)
-     {"imr": (95, 150), "e0": (46, 56)}),
+     # infant deaths from 90 (#2234, the spec's § 6 as approved: 94 after its four stages, under history's 110-150;
+     # as West 1950's; stage 3's access takes them to about 94)
+     {"imr": (90, 150), "e0": (46, 56)}),
     ("Medicine, no health system", dict(sol=10, literacy=0.3, urban_share=0.15, techs=MED_1990 | PH_TECHS),
      {"imr": (70, 130), "e0": (48, 60)}),
 ]
@@ -1589,8 +1591,10 @@ PRACTICE_SCENARIOS = [(label, dict(kw, practices=_SCENARIO_PRACTICES[label]), _S
     ("East Asia 1990", dict(sol=28, literacy=0.97, urban_share=0.7,
                             techs=MED_1990 | MEANS_TECHS | {"contraceptive_pill"}, laws={PHI},
                             institutions={HEALTH: 5}, practices={"lm": 0.1, "bs": 0.05}), (1.4, 2.4)),
+    # from 3.9 (#2234 stage 3): Charity Hospitals' wider access erodes Birth Spacing a little further, 4.01 to 3.99;
+    # history's is about 5, so the model already ran about a child short here
     ("Latin America 1970", dict(sol=12, literacy=0.72, urban_share=0.55, techs=MED_1950 | MEANS_TECHS, laws={CHS},
-                                institutions={HEALTH: 2}), (4.0, 6.8)),
+                                institutions={HEALTH: 2}), (3.9, 6.8)),
 ]
 # The fertility command judges the scenarios with their shares (the late-marriage plan, Task 6).
 FERTILITY_SCENARIOS = PRACTICE_SCENARIOS

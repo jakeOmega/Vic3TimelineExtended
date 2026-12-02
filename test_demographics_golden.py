@@ -83,6 +83,8 @@ Public health (#2234, 2026-12-02) multiplies infection by a factor of its own, 1
 target where it holds none (a reseed keeps a held share) and the yearly step drifts toward it
 (MORTALITY_2234_DIGESTS, PUBLIC_HEALTH_VARS). No case holds Modern Sewerage
 or Pasteurization, so te_dg_ph is 0, the factor 1, and no number changes.
+Stage 3 caps the access target at the owner's health law's cap (te_demog_access_cap, a new block): 80%, 90% under
+Private and 1 under Public. No case's access target passes 80%, so no number changes.
 
 The death rates' decimals (#967, 2026-11-12) change the three census cases on purpose, in their last places, and
 nothing else. The sweep took a cohort's survivors as people x (1 - rate / 100000), which kept only the rate's whole
@@ -367,6 +369,8 @@ MORTALITY_2234_DIGESTS = {
         "46464879fbc17a59aec28afdcc6bd010df9459f75d6a66e3db54e7ea57bc3a83",
     ("generated_effects", "te_demog_medicine_drift"): "ba26956d8162c0b45a16a61dad75f9d8318192db565515d1540bdf91e6fb48bf",
     ("generated_values", "te_demog_mult_infection"): "1f0b84f55e33e7afc34523a98ff9073d832ad946ebd398b68d32cdc809c0e95b",
+    # stage 3: the access target stops at the law's cap
+    ("generated_values", "te_demog_access_target"): "f9921ba4179d6060c5d53cd4e518073221637cdbdb7ce76e0952d43d4cb5a801",
 }
 PUBLIC_HEALTH_VARS = {"te_dg_ph"}
 

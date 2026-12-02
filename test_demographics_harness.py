@@ -209,12 +209,13 @@ class TestHarness(unittest.TestCase):
 
     def test_britain_1836_keeps_its_figures(self):
         """#2234 (spec § 6): Britain 1836 keeps its figures through every stage. Pinned, so a stage that moves them
-        (stage 3's Charitable access is the one to watch) has to say so."""
+        has to say so. Stage 3's Charitable access did (Charity Hospitals at Ministry of Health level 1, +0.03 access):
+        39.8978 and 169.488 before, 39.9 and 169 in the approved spec's table either way."""
         label, kw, _bands = H.MEDICINE_SCENARIOS[0]
         self.assertEqual(label, "Britain 1836")
         got = H.life(H.scenario_inputs(H.DM.load_carriers(), **kw))
-        self.assertAlmostEqual(got["e0"], 39.8978, places=3)
-        self.assertAlmostEqual(got["imr"], 169.488, places=2)
+        self.assertAlmostEqual(got["e0"], 39.9208, places=3)
+        self.assertAlmostEqual(got["imr"], 169.334, places=2)
 
     def test_britain_1900_holds_sewerage_drifted_from_the_year_ai_britain_had_it(self):
         """#2234 Task 6: Britain 1900 holds Modern Sewerage, its public health drifted from 0 since
@@ -238,6 +239,17 @@ class TestHarness(unittest.TestCase):
         for label in ("West 1950", "West 1990", "Rich today", "India 1975", "Medicine, no health system"):
             self.assertLessEqual(H.PH_TECHS, rows[label]["techs"], label)
         self.assertFalse(H.PH_TECHS & rows["Britain 1836"]["techs"])
+
+    def test_only_public_reaches_everyone(self):
+        """#2234 stage 3 (spec § 4.3): access stops at 80% under No Health System and Charitable, 90% under Private;
+        only Public reaches 100%."""
+        def lvl9(law):
+            return M.medicine_targets(H.scenario_inputs(H.DM.load_carriers(), techs=H.MED_1950, laws={law},
+                                                        institutions={H.HEALTH: 9}))["access"]
+        self.assertAlmostEqual(lvl9(H.CHS), 0.80)
+        self.assertAlmostEqual(lvl9("law_private_health_insurance"), 0.90)
+        self.assertAlmostEqual(lvl9(H.PHI), 1.0)
+        self.assertAlmostEqual(M.access_cap(M.Inputs()), 0.80)   # no health law
 
     def test_no_1836_country_starts_with_the_new_techs(self):
         """#2234: no country's history names the technologies the later stages give public health, reach and early
