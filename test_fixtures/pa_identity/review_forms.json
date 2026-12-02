@@ -2408,10 +2408,11 @@
    "review": "2287",
    "expect": "legit",
    "group": "own_legit",
-   "desc": "Disobedience: the verbs' movement's homeland states, saved at its turn's top",
+   "desc": "Disobedience: the verbs' movement's homeland states, saved at its turn's top (the turn run from a country's pulse)",
    "stubs": "own",
    "files": {
-    "common/scripted_effects/own_g01.txt": "\nte_pa_orgv_g01 = {\n\tsave_scope_as = te_pa_orgv_mv\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_orgv_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\nte_pa_org_g01_month = { owner = { every_political_movement = { limit = { te_pa_osa_is_org = yes } te_pa_orgv_g01 = yes } } }\n"
+    "common/scripted_effects/own_g01.txt": "\nte_pa_orgv_g01 = {\n\tsave_scope_as = te_pa_orgv_mv\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_orgv_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\nte_pa_org_g01_month = { every_political_movement = { limit = { te_pa_osa_is_org = yes } te_pa_orgv_g01 = yes } }\n",
+    "common/on_actions/own_g01.txt": "on_monthly_pulse_country = { effect = { te_pa_org_g01_month = yes } }\n"
    }
   },
   "OWN_G02": {
@@ -2421,7 +2422,8 @@
    "desc": "the voice's culture, the movement's most popular supporting character, against the country's",
    "stubs": "own",
    "files": {
-    "common/scripted_effects/own_g02.txt": "\nte_pa_ma_g02_turn = {\n\tclear_saved_scope = te_pa_exec_now\n\tordered_supporting_character = { order_by = popularity max = 1 check_range_bounds = no save_scope_as = te_pa_exec_now }\n\tif = {\n\t\tlimit = { scope:te_pa_exec_now ?= { culture ?= { is_primary_culture_of = scope:te_pa_home } } }\n\t\tset_variable = { name = te_pa_g02_attach value = 1 }\n\t}\n}\n"
+    "common/scripted_effects/own_g02.txt": "\nte_pa_ma_g02_turn = {\n\tclear_saved_scope = te_pa_exec_now\n\tordered_supporting_character = { order_by = popularity max = 1 check_range_bounds = no save_scope_as = te_pa_exec_now }\n\tif = {\n\t\tlimit = { scope:te_pa_exec_now ?= { culture ?= { is_primary_culture_of = scope:te_pa_home } } }\n\t\tset_variable = { name = te_pa_g02_attach value = 1 }\n\t}\n}\nte_pa_ma_g02_pulse = { every_political_movement = { limit = { has_variable = te_pa_init } te_pa_ma_g02_turn = yes } }\n",
+    "common/on_actions/own_g02.txt": "on_monthly_pulse_country = { effect = { te_pa_ma_g02_pulse = yes } }\n"
    }
   },
   "OWN_G03": {
@@ -2468,10 +2470,11 @@
    "review": "2287",
    "expect": "legit",
    "group": "own_legit",
-   "desc": "the movement's turn: its name saved at the top, each organization's turn run in a walk",
+   "desc": "the movement's turn: its name saved at the top, each organization's turn run in a country pulse's walk",
    "stubs": "own",
    "files": {
-    "common/scripted_effects/own_g07.txt": "\nte_pa_org_g07_month = {\n\tsave_scope_as = te_pa_org_mv\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\nte_pa_org_g07_pulse = { every_political_movement = { limit = { has_variable = te_pa_init } te_pa_org_g07_month = yes } }\n"
+    "common/scripted_effects/own_g07.txt": "\nte_pa_org_g07_month = {\n\tsave_scope_as = te_pa_org_mv\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\nte_pa_org_g07_pulse = { every_political_movement = { limit = { has_variable = te_pa_init } te_pa_org_g07_month = yes } }\n",
+    "common/on_actions/own_g07.txt": "on_monthly_pulse_country = { effect = { te_pa_org_g07_pulse = yes } }\n"
    }
   },
   "OWN_G08": {
@@ -2617,6 +2620,22 @@
    "flags": [
     [
      "te_pa_ofv_q32_home",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q33": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a verb calls a helper inside its walk over the organizations: the helper picks each rival's homeland",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q33.txt": "\nte_pa_org_q33_hit = {\n\tsave_temporary_scope_as = te_pa_q33_me\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_q33_me.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\nte_pa_orgv_q33 = { owner = { every_political_movement = { limit = { te_pa_osa_is_org = yes } te_pa_org_q33_hit = yes } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q33_hit",
      "c_people"
     ]
    ]

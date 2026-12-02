@@ -69,10 +69,11 @@ organization's own only where it is:
 - the acting organization's through the names the merged script gives it (ACTING_NAMES: `te_pa_org_mv`, saved at
   te_pa_org_month's top; `te_pa_orgv_mv`, the verbs'), or its voice's (VOICE_NAMES: `te_pa_exec_now`);
 - its own scope where that is the acting organization: at a definition's top where every call of it is made in a walk
-  over movements or companies, in a block of one of those names, in a row's or a stage event's organization
-  (ACTOR_CALL_HOLDERS), in an on-action of a movement or a company, or at the top of a definition that is
-  (`_actor_top`); an organization's root (ORG_DEFINITIONS) nothing calls is one of their tops. A name a definition
-  saves its own scope under at its top reads as that scope;
+  over movements or companies (a dispatcher's: a walk made inside a verb, or inside a definition every call of which
+  is an actor's, runs each walked organization as another), in a block of one of those names, in a row's or a stage
+  event's organization (ACTOR_CALL_HOLDERS), in an on-action of a movement or a company, or at the top of a definition
+  that is (`_actor_top`); a verb (VERB_PREFIX) nothing calls is its organization's, any other definition nothing calls
+  is not an actor's top (fail closed). A name a definition saves its own scope under at its top reads as that scope;
 - the slot key and a display copy, which (a) holds;
 - the iterated pop's own (as in (c)), or a scope saved at its own level at every call of the helper that reads it (the
   deed's pair check), choosing a country, a list's element or its own organization, never a state, pop or character
@@ -113,8 +114,8 @@ holds a type that acts by kind; and every group one of whose laws' script (`on_a
 `on_*`, and the scripted effects they call) acts on people by kind (#2262's review: slavery is found so from
 `enslave_discriminated_farm_workers`).
 
-Not caught, and what guards it (#2287's residue too): a definition called from more than one actor's walk is read as
-each actor's own doing (a call made inside another organization's walk runs as that organization's); the row's
+Not caught, and what guards it (#2287's residue too): a walk over the organizations made in a definition of theirs
+that nothing calls is read as a dispatcher's (each walked organization's own doing), as a country's quarter is; the row's
 builders and a stage event are trusted to fill `te_pa_r_firm` and `te_pa_org_ev_mv` from the organization they name,
 not read; a link of the pop's own (its state, its country's capital) acted on behind an `if` on the pop's people; a
 number from a walk over the organizations stored by an effect and read later by a choosing condition. And a variable,
@@ -1838,15 +1839,23 @@ def _actor_top(name: str | None, kind: str, ctx: dict, depth: int = 0, seen: fro
     found = None
     sites = ctx["callers"].get(base, ())
     if not sites:
-        # an organization's root nothing calls is one of their tops (their pulses' on-actions are read as callers);
-        # a state action's, or any other definition's, is not
-        found = None if base.startswith(ORG_DEFINITIONS) and _is_root(base, kind) else \
+        # a verb nothing calls runs, by its prefix, in its organization's scope; any other definition nothing calls
+        # (a country's quarter, a state action, an organization's helper) is not an actor's top: fail closed
+        found = None if base.startswith(VERB_PREFIX) and _is_root(base, kind) else \
             f"the top of `{base}`, which no call the audit reads reaches from an actor's scope"
     for caller, ckind, canc, _n in sites:
         changes = _scope_changes(canc, ctx["links"])
         if changes:
             key = changes[-1].key or ""
             why = None if key in OWN_HEADS or key in ACTOR_CALL_HOLDERS or ACTOR_CALL_ITER.match(key) else f"`{key}`"
+            if why is None and ACTOR_CALL_ITER.match(key) and caller is not None and ckind not in (
+                    "sgui", "event", "je", "entity") and (
+                    caller.startswith(VERB_PREFIX) or (ctx["callers"].get(caller.split("#")[0]) and _actor_top(
+                        caller, ckind, ctx, depth + 1, seen | {base}) is None)):
+                # a walk over the actors made inside one actor's own doing (a verb, or a definition every call of
+                # which is an actor's) runs the call as another's, a verb reaching each rival's people; a
+                # dispatcher's walk (a country's pulse, or a definition of theirs nothing calls) runs each actor's own
+                why = f"`{key}` inside the organizations' own doing (each walked actor is another organization)"
         elif caller is None:
             why = None if _actor_onaction(canc, ctx) else \
                 f"the on-action `{canc[0].key if canc else '?'}`, not a movement's or a company's"
@@ -1912,6 +1921,7 @@ def call_sites(defs, vanilla: set[str], others, runs=()) -> dict:
 
 
 ORG_DEFINITIONS = ("te_pa_org", "te_pa_ma_")
+VERB_PREFIX = "te_pa_orgv_"
 
 
 def acting_saves(defs, vanilla: set[str], ctx: dict) -> dict:

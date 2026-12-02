@@ -156,6 +156,7 @@ EXPECTED = {
     ("te_pa_osa_ev_pop_store", "b_arg"),        # a culture stored in a pop iterator, used by a state action
     ("te_pa_org_ev_after_brace", "a_literal"),  # a definition after a stray closing brace
     ("te_pa_org_ev_switch", "a_key"),           # a switch's case keyed by a culture
+    ("te_pa_org_ev_switch", "c_people"),        # (#2287: on its own scope's culture, which no actor's call reaches)
     ("te_pa_osa_ev_param", "b_arg"),            # a parameter not named CULTURE ...
     ("on_monthly_pulse_country", "a_call"),     # ... handed a culture by a caller outside the reach
     ("te_pa_osa_ev_expel", "b_arg"),            # a state action selecting pops by acceptance
@@ -488,6 +489,7 @@ te_pa_org_rok_slot = { owner = { set_variable = { name = te_pa_mai1_who value = 
 te_pa_org_rok_slot_n = { owner = { set_variable = { name = te_pa_mai$N$_who value = scope:te_pa_org_mv.religion } } }
 te_pa_org_rok_slot_call = { te_pa_org_rok_slot_n = { N = 2 } }
 te_pa_org_rok_attach = { if = { limit = { culture ?= { this = prev.owner.var:te_pa_mai1_who } } set_variable = { name = te_pa_rok_x value = 1 } } }
+te_pa_org_rok_attach_pulse = { every_political_movement = { limit = { has_variable = te_pa_init } te_pa_org_rok_attach = yes } }
 te_pa_orgv_rok_strike = { scope:te_pa_org_firm = { random_scope_building = { limit = { is_building_type = building_textile_mills } state = { add_modifier = { name = te_pa_rok_strike months = 6 } } } } te_pa_rok_stand = { V = -5 } }
 te_pa_rok_stand = { scope:te_pa_org_firm = { change_variable = { name = te_pa_rok_stand add = $V$ } } }
 te_pa_orgv_rok_disobey = { owner = { random_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_modifier = { name = te_pa_rok_disobey years = 1 } } } }
