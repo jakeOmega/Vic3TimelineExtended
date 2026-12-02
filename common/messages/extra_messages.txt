@@ -119,6 +119,67 @@ nd_crisis_ultimatum_issued = {
 	color = neutral
 }
 
+# A third power backs a crisis's demand (nd_crisis_back, design 2026-12-01):
+# the issuer and the target hear of it; the issuer hears of a withdrawal
+# (nd_crisis_unback).
+nd_backing_joined_issuer = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = good
+}
+
+nd_backing_joined_target = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = bad
+}
+
+nd_backing_withdrawn_issuer = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = bad
+}
+
+# A backing ended (nd_crisis_backers_revalidate, nd_crisis_backers_settle):
+# the backer hears how, and what it did to its credibility.
+nd_backing_lapsed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
+nd_backing_won = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = good
+}
+
+nd_backing_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = bad
+}
+
+nd_backing_expired = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = bad
+}
+
+nd_backing_ended = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
 # A deployment concession switched our missile defense off again
 # (nd_deploy_bar_enforce).
 nd_deploy_bar_enforced = {
