@@ -56,7 +56,7 @@ def bake_all(objects, stem, size, procedural=None, ao_distance=0.5):
     bpy.context.scene.world.light_settings.distance = ao_distance
     for name, data, samples in PASSES:
         img = kit.new_image(f"{stem}_{name}", size, data)
-        kit.bake(objects, name, img, procedural=procedural, samples=samples)
+        kit.bake(objects, name, img, procedural=procedural, samples=samples, margin=kit.bake_margin(size))
         kit.save_png(img, os.path.join(WORK, f"{stem}_{name}.png"))
         print("BUILD baked", name)
 

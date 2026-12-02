@@ -422,6 +422,18 @@ def _grime(nt, color, amount):
     return out.outputs[0]
 
 
+# The gap pack_islands leaves between UV islands, as a share of the atlas side (unwrap_atlas).
+PACK_MARGIN = 0.004
+
+
+def bake_margin(size):
+    """The bake's edge padding in pixels for an atlas `size` pixels wide. Blender pads one
+    object at a time, so padding wider than the gap between islands paints over the islands
+    of the objects baked before it (the submarine's orange drones smeared over its fittings):
+    stay a pixel inside the gap."""
+    return max(1, int(PACK_MARGIN * size) - 1)
+
+
 def bake(objects, pass_name, image, procedural=None, samples=1, margin=16):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
@@ -458,7 +470,7 @@ def save_png(image, path):
 # UVs
 # --------------------------------------------------------------------------------------
 
-def unwrap_atlas(objects, density=None, margin=0.004, angle=50.0, detail_scale=0.15):
+def unwrap_atlas(objects, density=None, margin=PACK_MARGIN, angle=50.0, detail_scale=0.15):
     """Smart-project every object into one shared UV layout (layer 0), equalise texel
     density, scale each object's islands by density[name] (default 1) and each detail
     face (Builder.detail) by detail_scale about its own centre, then pack."""
