@@ -426,7 +426,7 @@ class GeneratedSyncTest(unittest.TestCase):
             "te_tax_gen_sync_goods", "te_tax_gen_init_goods", "te_tax_gen_init_instruments",
         }
         # The scheduler's parts (test_tax_code_scheduler.py).
-        scheduler = {f"te_tax_gen_sunset_{key}" for key in KEYS} | {
+        scheduler = {"te_tax_gen_sunset"} | {
             f"te_tax_gen_{part}_{slot}"
             for part in ("commence", "hold_missed", "apply", "store") for slot in ("a", "b")
         } | {"te_tax_gen_init_schedule", "te_tax_gen_next_month", "te_tax_gen_history_write"}

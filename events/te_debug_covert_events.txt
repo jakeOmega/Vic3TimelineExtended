@@ -207,7 +207,8 @@ te_debug_covert.3 = { # REVIEWED 2026-09-22: console-only test event (`event te_
 	# ---- One monthly Tradecraft pass now.
 	option = {
 		name = te_debug_covert.3.c
-		te_debug_covert_tick_tradecraft = yes
+		# Gain, or idle decay with no operations running.
+		covert_tradecraft_monthly = yes
 	}
 }
 

@@ -696,11 +696,6 @@ nd_cw_pull_back = {
 	}
 }
 
-# ROOT = the original country: "Dismantle them".
-nd_cw_dismantle = {
-	nd_cw_dismantle_as = { TT = nd_tt_cw_dismantle }
-}
-
 # ROOT = the original country. Takes every warhead we still hold apart; TT is
 # the tooltip that says how (a literal key, so organize_loc sees it used;
 # #451). The outbreak's Dismantle, and both of "Deny Them the Bomb"'s.

@@ -138,7 +138,7 @@ class GrandTourTest(unittest.TestCase):
         self.assertEqual(set(paid), set(self.targets))
         for target, flat in paid.items():
             with self.subTest(target=target):
-                self.assertIn("sr_apply_probe_reward = yes", flat)
+                self.assertIn("sr_apply_milestone_reward_base = { MILESTONE = probe }", flat)
                 self.assertRegex(flat, rf"add_modifier = \{{ name = sr_probe_target_{target} days = \w+ is_decaying = yes \}}")
                 self.assertIn(re.search(r"name = (space_race_events\.4\.\w+)", flat).group(1), self.loc)
         self.assertIsNotNone(fallback)

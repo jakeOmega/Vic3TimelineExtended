@@ -163,10 +163,17 @@ te_pa_press_on_sgui = {
 			text = te_pa_press_on_does_tt
 			te_pa_cmd_press = { LEVEL = 1 }
 		}
-		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth).
+		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth). A sure case, whose
+		# chance stands at its ceiling without pressure, buys nothing either (te_pa_case_press_buys_1).
 		if = {
 			limit = { te_pa_press_full_1 < te_pa_suit_press_worth }
 			custom_tooltip = te_pa_press_buys_nothing_tt
+		}
+		else_if = {
+			limit = {
+				scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_case_press_buys_1 < te_pa_suit_press_worth } }
+			}
+			custom_tooltip = te_pa_press_at_ceiling_tt
 		}
 	}
 }
@@ -185,10 +192,18 @@ te_pa_press_heavy_sgui = {
 			text = te_pa_press_heavy_does_tt
 			te_pa_cmd_press = { LEVEL = 2 }
 		}
-		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth).
+		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth). Nor does it buy
+		# anything in a sure case, or more than Pressure where Pressure alone takes the chance to its ceiling: the
+		# test an AI government presses by (te_pa_case_heavy_buys).
 		if = {
 			limit = { te_pa_press_full_2 < te_pa_suit_press_worth }
 			custom_tooltip = te_pa_press_buys_nothing_tt
+		}
+		else_if = {
+			limit = {
+				scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_case_heavy_buys = no } }
+			}
+			custom_tooltip = te_pa_press_at_ceiling_tt
 		}
 	}
 }
@@ -637,5 +652,75 @@ te_pa_fv_gov_sgui = {
 	effect = {
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
 		te_pa_fv_req_gov = yes
+	}
+}
+
+# pa4 (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md): Keep the Peace, on the Favors card beside the
+# four above; and Invest Here, on the state's own card (gui/te_state_panel_widgets.gui), where the list of the firms
+# that could invest there is made at the player's click (te_pa_fv_inv_list_open), each line its own button with the
+# line as its saved scope. None is the AI's: an AI government asks through the same effects (te_pa_fv_ai_peace,
+# te_pa_fv_ai_inv).
+te_pa_fv_peace_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_peace_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_peace = yes
+	}
+}
+
+# The state card's "List the Firms" (scope:te_pa_fv_inv_st the state): the player's own states, the request on.
+te_pa_fv_inv_list_sgui = {
+	scope = country
+	saved_scopes = { te_pa_fv_inv_st }
+	is_shown = { te_pa_fv_inv_list_shown = yes }
+	ai_is_valid = { always = no }
+	effect = {
+		custom_tooltip = te_pa_fv_inv_list_does_tt
+		te_pa_fv_inv_list_open = yes
+	}
+}
+
+# Its "Close" (the same state): the list goes.
+te_pa_fv_inv_unlist_sgui = {
+	scope = country
+	saved_scopes = { te_pa_fv_inv_st }
+	is_shown = { te_pa_fv_inv_list_shown = yes }
+	ai_is_valid = { always = no }
+	effect = {
+		te_pa_fv_inv_list_close = yes
+	}
+}
+
+# A line's Invest Here (scope:te_pa_ih_line the line: its firm and its state).
+te_pa_fv_inv_sgui = {
+	scope = country
+	saved_scopes = { te_pa_ih_line }
+	is_shown = { te_pa_on = yes te_pa_fv_inv_on > 0 }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_inv_line = yes }
+	effect = {
+		scope:te_pa_ih_line = {
+			var:te_pa_ih_firm ?= { save_scope_as = te_pa_act_firm }
+			var:te_pa_ih_state ?= { save_scope_as = te_pa_fv_inv_st }
+		}
+		te_pa_fv_req_inv = yes
+	}
+}
+
+# Issue #2160: Leave Them Be, Favor's request that the firm press no rival for five years (te_pa_fv_req_leave,
+# te_pa_favor_effects.txt).
+te_pa_fv_leave_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_leave_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_leave = yes
 	}
 }

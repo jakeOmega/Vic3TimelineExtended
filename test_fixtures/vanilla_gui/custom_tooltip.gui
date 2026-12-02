@@ -8224,6 +8224,18 @@ types TooltipTypes
 					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_destroyer_accuracy_mult'))]"
 				}
 
+				ship_modifier_battle_against_early_ironclad_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_early_ironclad_hull_damage_mult'))]"
+				}
+
+				ship_modifier_battle_against_monitor_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_monitor_hull_damage_mult'))]"
+				}
+
+				ship_modifier_battle_against_coastal_defense_ship_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_coastal_defense_ship_hull_damage_mult'))]"
+				}
+
 				ship_modifier_battle_against_modern_ironclad_hull_damage = {
 					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_modern_ironclad_hull_damage_mult'))]"
 				}
@@ -8465,6 +8477,18 @@ types TooltipTypes
 					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_destroyer_accuracy_mult'))]"
 				}
 
+				ship_modifier_battle_against_early_ironclad_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_early_ironclad_hull_damage_mult'))]"
+				}
+
+				ship_modifier_battle_against_monitor_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_monitor_hull_damage_mult'))]"
+				}
+
+				ship_modifier_battle_against_coastal_defense_ship_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_coastal_defense_ship_hull_damage_mult'))]"
+				}
+
 				ship_modifier_battle_against_modern_ironclad_hull_damage = {
 					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_modern_ironclad_hull_damage_mult'))]"
 				}
@@ -8615,6 +8639,18 @@ types TooltipTypes
 
 				ship_modifier_battle_against_destroyer_accuracy = {
 					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_destroyer_accuracy_mult'))]"
+				}
+
+				ship_modifier_battle_against_early_ironclad_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_early_ironclad_hull_damage_mult'))]"
+				}
+
+				ship_modifier_battle_against_monitor_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_monitor_hull_damage_mult'))]"
+				}
+
+				ship_modifier_battle_against_coastal_defense_ship_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_coastal_defense_ship_hull_damage_mult'))]"
 				}
 
 				ship_modifier_battle_against_modern_ironclad_hull_damage = {
@@ -9091,6 +9127,18 @@ types TooltipTypes
 					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_destroyer_accuracy_mult'))]"
 				}
 
+				ship_modifier_battle_against_early_ironclad_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_early_ironclad_hull_damage_mult'))]"
+				}
+
+				ship_modifier_battle_against_monitor_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_monitor_hull_damage_mult'))]"
+				}
+
+				ship_modifier_battle_against_coastal_defense_ship_hull_damage = {
+					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_coastal_defense_ship_hull_damage_mult'))]"
+				}
+
 				ship_modifier_battle_against_modern_ironclad_hull_damage = {
 					visible = "[NotZero_CFixedPoint(Modifier.GetValueFor('ship_battle_against_ship_type_modern_ironclad_hull_damage_mult'))]"
 				}
@@ -9492,6 +9540,12 @@ types TooltipTypes
 				visible = "[GreaterThan_int32(GetDataModelSize(Building.GetSuppliedFormations), '(int32)10')]"
 				text = "SUPPLY_ORIGIN_MARKER_MORE"
 			}
+		}
+	}
+
+	type RegularTooltip_SeaNodeMovementMarker = RegularTooltip {
+		blockoverride "context_menu_prompt_visibility" {
+			visible = no
 		}
 	}
 
@@ -11960,6 +12014,12 @@ types TooltipTypes
 				text = "[InterestTierType.GetLeverageGenerationMultDesc]"
 			}
 
+			custom_tooltip_textbox = {
+				visible = "[Not(StringIsEmpty(InterestTierType.GetNeighborInvolvementDesc))]"
+				margin_left = 10
+				text = "[InterestTierType.GetNeighborInvolvementDesc]"
+			}
+
 			tooltip_divider = {}
 
 			custom_tooltip_textbox = {
@@ -12039,7 +12099,13 @@ types TooltipTypes
 				}
 
 				custom_tooltip_textbox = {
-					visible = "[And4(StringIsEmpty(InterestTierType.GetOnActivateEffectDesc(Country.Self, StrategicRegion.Self)), StringIsEmpty(InterestTierType.GetStateModifier.GetDesc), StringIsEmpty(InterestTierType.GetTradeAdvantageDesc), StringIsEmpty(InterestTierType.GetLeverageGenerationMultDesc))]"
+					visible = "[Not(StringIsEmpty(InterestTierType.GetNeighborInvolvementDesc))]"
+					margin_left = 10
+					text = "[InterestTierType.GetNeighborInvolvementDesc]"
+				}
+
+				custom_tooltip_textbox = {
+					visible = "[And(And4(StringIsEmpty(InterestTierType.GetOnActivateEffectDesc(Country.Self, StrategicRegion.Self)), StringIsEmpty(InterestTierType.GetStateModifier.GetDesc), StringIsEmpty(InterestTierType.GetTradeAdvantageDesc), StringIsEmpty(InterestTierType.GetLeverageGenerationMultDesc)), StringIsEmpty(InterestTierType.GetNeighborInvolvementDesc))]"
 					margin_left = 10
 					text = "INTEREST_TIER_NO_EFFECT"
 				}
@@ -14686,6 +14752,7 @@ types TooltipTypes
 template building_size_tooltip_with_ownership
 {
 	tooltip = "BUILDING_SIZE_TT"
+	tooltip_enabled = "[Not(RightClickMenuManager.IsConstructionAmountMenuOpenFor( Building.Self ))]"
 	using = tooltip_se
 	tooltipwidget = {
 		TooltipWidgetType = {

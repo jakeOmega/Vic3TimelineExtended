@@ -43,7 +43,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 import culture_merges_config as cfg  # noqa: E402
 import gen_culture_merges as gen  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
-from test_culture_merge_census import block, slot_cultures, squash, text_of  # noqa: E402
+from test_culture_merge_census import block, call_body, slot_cultures, squash, text_of  # noqa: E402
 from test_culture_merge_entries import child, children, definitions  # noqa: E402
 
 EFFECTS = ROOT / "common/scripted_effects/te_culture_merge_effects.txt"
@@ -415,13 +415,15 @@ class GeneratedTest(unittest.TestCase):
 
     def test_every_start_tells_the_others_last(self):
         for merge in cfg.MERGES:
-            body = squash(block(self.effects_text, "te_cmg_start_%s" % merge.key))
+            body = squash(call_body(self.effects_text, gen.start_call(merge, cfg.MERGES)))
             call = "te_cm_tell_start = { MERGE = %s RESULT = %s } }" % (merge.key, merge.result)
             self.assertTrue(body.endswith(call + " }") or body.endswith(call), merge.key)
             self.assertLess(body.index("te_cmg_%s_join_ready = yes" % merge.key), body.index("te_cm_tell_start"))
         # Nothing else starts a merge's notices.
         everything = "".join(text_of(p) for d in ("common", "events") for p in (ROOT / d).rglob("*.txt"))
-        self.assertEqual(everything.count("te_cm_tell_start = {"), len(cfg.MERGES) + 1)  # the calls and its definition
+        # its definition and one call in each kind of start the merges share (gen.start_effect)
+        kinds = {gen.start_effect(merge, cfg.MERGES) for merge in cfg.MERGES}
+        self.assertEqual(everything.count("te_cm_tell_start = {"), len(kinds) + 1)
 
     def test_only_the_census_sends_the_switch_and_completion_words(self):
         everything = "".join(text_of(p) for d in ("common", "events") for p in (ROOT / d).rglob("*.txt"))

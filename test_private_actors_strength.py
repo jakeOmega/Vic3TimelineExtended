@@ -44,7 +44,8 @@ HOLDINGS = {
     "town": ("te_pa_workforce_values.txt", "te_pa_workforce_effects.txt", "te_pa_town_quarter"),
 }
 # secret: a spend the state doesn't know of (second pass, the row's secrecy), on no row field.
-USES = {"points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other", "secret"}
+# "rival": issue #2160, pressing a rival openly (test_private_actors_rivals.py).
+USES = {"points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other", "secret", "rival"}
 
 
 def read(rel) -> str:
@@ -146,7 +147,7 @@ class CurvesTest(unittest.TestCase):
         expect = {"te_pa_point_curve_div": 25, "te_pa_upkeep_curve_div": 25, "te_pa_buy_income_share": 0.5,
                   "te_pa_buy_reserve_years": 1, "te_pa_buy_points_quarter": 3, "te_pa_over_ceiling_year": 5,
                   "te_pa_cartel_unpaid_year": 5, "te_pa_reg_base_price": 1, "te_pa_ceiling_base": 40,
-                  "te_pa_ceiling_posture": 20, "te_pa_ceiling_rivals": 0, "te_pa_strength_calib_factor_1882": 3}
+                  "te_pa_ceiling_posture": 20, "te_pa_strength_calib_factor_1882": 3}
         for name, number in expect.items():
             with self.subTest(name=name):
                 self.assertEqual(float(self.values[name][1]), number)
@@ -431,12 +432,19 @@ class BuyingTest(unittest.TestCase):
         quarter = block(read(TRUST_EFFECTS), "te_pa_cartel_quarter")
         self.assertEqual(re.findall(r"(\S+) < te_pa_cartel_end_value", quarter), ["te_pa_v_power"])
         self.assertLess(quarter.index("te_pa_cartel_end_value"), quarter.index("te_pa_strength_step = { H = cartel }"))
-        ceiling = list(items(parse("common/script_values/te_pa_trust_values.txt")["te_pa_cartel_ceiling_value"][1]))
+        # Issue #2160: the ceiling is the bare one less its rivals' pressure (test_private_actors_rivals.py).
+        trust = parse("common/script_values/te_pa_trust_values.txt")
+        self.assertEqual(list(items(trust["te_pa_cartel_ceiling_value"][1]))[0], ("value", "te_pa_cartel_ceiling_bare"))
+        ceiling = list(items(trust["te_pa_cartel_ceiling_bare"][1]))
         self.assertEqual(ceiling[:2], [("value", "te_pa_v_power"), ("multiply", "100")])
         power = list(items(parse("common/script_values/te_pa_core_values.txt")["te_pa_v_power"][1]))
         self.assertEqual(power[0], ("value", "te_pa_v_share"))
         # A chartered cartel stays permanent: never below its starting strength.
         self.assertIn("te_pa_v_cartel < te_pa_cartel_start", quarter)
+
+
+# Paid verbs that mark no shortage of Funds: the rivals' four (issue #2160; the review's finding 5, 2026-11-30).
+UNNOTED = {"undercut", "press_war", "hire_away", "stir_town"}
 
 
 class RolloverTest(unittest.TestCase):
@@ -460,6 +468,11 @@ class RolloverTest(unittest.TestCase):
                     twin = block(text, f"te_pa_can_{verb}_but_money")
                     self.assertNotIn("te_pa_v_funds >=", twin)
                     self.assertNotIn("te_pa_can_afford", twin)
+                    if verb in UNNOTED:
+                        # Pressing a rival is done only with money the firm has no better use for: it never saves up
+                        # for one, so its turn's roll-over goes ahead (issue #2160, test_private_actors_rivals.py).
+                        self.assertNotIn(verb, noted)
+                        continue
                     self.assertIn(verb, noted)
                     # Each list that tries the verb notes it first.
                     for lm in re.finditer(rf"limit = \{{ te_pa_can_{verb} = yes \}}", effects):

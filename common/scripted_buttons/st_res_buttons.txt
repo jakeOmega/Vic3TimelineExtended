@@ -54,7 +54,7 @@ st_res_reset_rates_button = {
 # The fourteen per-good increase/decrease buttons that used to live here were
 # replaced by the inventory widget's row controls, which call the thin
 # wrappers in common/scripted_guis/st_res_scripted_gui.txt. Those wrappers
-# delegate to the same st_res_{increase,decrease}_<good>_rate_effect helpers,
+# call the same st_res_{increase,decrease}_rate_base effects with the good,
 # so the rate rules did not move. Nothing was lost for the AI either: every
 # Strategic Reserve scripted button carries `ai_chance = { value = 0 }`, so the
 # AI has never used these controls.

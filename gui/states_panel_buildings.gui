@@ -229,6 +229,7 @@ types state_panel_types {
 				header_building_item = {
 					datacontext = "[StatesPanel.AccessBuilding('building_urban_center')]"
 
+					tooltip_enabled = "[Not(RightClickMenuManager.IsConstructionAmountMenuOpenFor( Building.Self ))]"
 					tooltipwidget = {
 						FancyTooltip_Building = {}
 					}

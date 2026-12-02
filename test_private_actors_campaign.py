@@ -190,6 +190,18 @@ class ChanceReadTest(unittest.TestCase):
         # only the picks some caller reads are generated
         picks = set(re.findall(r"(?m)^(te_pa_gen_\w+_mv_(?:for|against)) = \{", effects))
         self.assertEqual(picks, {"te_pa_gen_camp_mv_for", "te_pa_gen_camp_mv_against", "te_pa_gen_pt_mv_against"})
+        # ordered_political_movement is a country's effect: a company's pick goes through its owner, and the petition
+        # box's, a country's own, runs as it is. In company scope each pick logged "Wrong scope for effect: company,
+        # expected country" and found no movement, so no campaign paid a movement or showed the one against it
+        # (609 lines in an evening's play, 2026-12-01).
+        for side in ("for", "against"):
+            body = block(GEN_EFFECTS, f"te_pa_gen_camp_mv_{side}")
+            self.assertGreater(body.count("ordered_political_movement"), 10)
+            self.assertEqual(body.count("ordered_political_movement"),
+                             body.count("owner = { ordered_political_movement"))
+        petition = block(GEN_EFFECTS, "te_pa_gen_pt_mv_against")
+        self.assertGreater(petition.count("ordered_political_movement"), 10)
+        self.assertNotIn("owner = { ordered_political_movement", petition)
 
 
 class CampaignStateTest(unittest.TestCase):
@@ -265,24 +277,65 @@ class LaborPeaceTest(unittest.TestCase):
 
     def test_a_law_a_movement_opposes_is_left_out(self):
         pick = block(GEN_EFFECTS, "te_pa_gen_labor_pick_open")
-        self.assertEqual(pick.count("law_enactment_stance = { law = law_type:$LAW$ value < neutral }"), 2)
-        self.assertEqual(pick.count("te_pa_mv_lp_blocks = yes"), 2)
+        self.assertEqual(pick.count("law_enactment_stance = { law = law_type:$LAW$ value < neutral }"), 1)
+        self.assertEqual(pick.count("te_pa_mv_lp_blocks = yes"), 1)
         self.assertIn("political_movement_support >= te_pa_lp_mv_support", block(CAMP_TRIGGERS, "te_pa_mv_lp_blocks"))
+        # the movement test is a cheap test's peer: before the chance is read
+        self.assertLess(pick.index("te_pa_mv_lp_blocks = yes"), pick.index("te_pa_gen_try_chance"))
 
     def test_ties_are_drawn_and_the_campaigns_law_kept(self):
         pick = block(GEN_EFFECTS, "te_pa_gen_labor_pick_open")
         self.assertIn("chance = te_pa_gen_labor_tie_chance", pick)
-        self.assertIn("change_variable = { name = te_pa_g_labor_best_ties add = 1 }", pick)
-        self.assertRegex(pick, r"limit = \{ var:te_pa_camp_law \?= \$N\$ \}\s*"
-                               r"set_variable = \{ name = te_pa_g_labor_best_law value = \$N\$ \}")
-        self.assertIn("limit = { NOT = { has_variable = te_pa_g_labor_best_kept } }", pick)
+        tie = pick[pick.index("limit = { var:te_pa_g_law_try_drawn >= var:te_pa_g_law_pick_drawn }"):]
+        self.assertLess(tie.index("change_variable = { name = te_pa_g_labor_best_ties add = 1 }"),
+                        tie.index("chance = te_pa_gen_labor_tie_chance"))
+        self.assertIn("set_variable = { name = te_pa_g_labor_best_law value = $N$ }", tie[tie.index("random = {"):])
         chance = block(GEN_VALUES, "te_pa_gen_labor_tie_chance")
         self.assertIn("divide = var:te_pa_g_labor_best_ties", chance)
-        law = block(GEN_EFFECTS, "te_pa_gen_law_pick_open")
-        self.assertIn("limit = { NOT = { has_variable = te_pa_g_law_best_kept } }", law)
+        # the law a campaign, a petition or a pledge names is kept among tied laws, and against a law a little ahead
+        # (pa5): both picks read the kept law in the walk and name it after it unless the best scores a quarter more
+        for helper in ("te_pa_gen_law_pick_open", "te_pa_gen_labor_pick_open"):
+            self.assertRegex(block(GEN_EFFECTS, helper),
+                             r"limit = \{ var:te_pa_g_law_keep \?= \$N\$ \}\s*"
+                             r"set_variable = \{ name = te_pa_g_law_kept_score value = var:te_pa_g_law_try_score \}")
+        for whole_name, prefix in (("te_pa_gen_law_pick", "te_pa_g_law_best"), ("te_pa_gen_labor_law_pick", "te_pa_g_labor_best")):
+            whole = block(GEN_EFFECTS, whole_name)
+            with self.subTest(pick=whole_name):
+                self.assertIn("set_variable = { name = te_pa_g_law_keep value = te_pa_law_keep_value }", whole)
+                self.assertRegex(whole, r"has_variable = te_pa_g_law_kept_score\s*"
+                                        r"var:te_pa_g_law_pick_top < te_pa_law_pick_keep_line\s*\}\s*"
+                                        rf"set_variable = \{{ name = {prefix} value = var:te_pa_g_law_kept_side \}}\s*"
+                                        rf"set_variable = \{{ name = {prefix}_law value = var:te_pa_g_law_keep \}}")
+                self.assertIn(f"remove_variable = {prefix}_ties", whole)
+                self.assertNotIn("_best_kept", whole)
+        keep = block(CAMP_VALUES, "te_pa_law_keep_value")
+        for var in ("te_pa_camp_law", "te_pa_move_law", "te_pa_pl_law"):
+            self.assertIn(f"value = var:{var}", keep)
         whole = block(GEN_EFFECTS, "te_pa_gen_labor_law_pick")
         self.assertIn("name = te_pa_g_labor_enacting value = te_pa_v_law_enacting", whole)
-        self.assertIn("remove_variable = te_pa_g_labor_best_ties", whole)
+
+    def test_the_labor_pick_weighs_the_chance_too(self):
+        pick = block(GEN_EFFECTS, "te_pa_gen_labor_pick_open")
+        self.assertEqual(pick.count("te_pa_gen_try_chance"), 1)
+        self.assertIn("limit = { var:te_pa_g_law_try_chance > te_pa_law_pick_floor }", pick)
+        self.assertRegex(pick, r"set_variable = \{ name = te_pa_g_law_try_side value = te_pa_gen_stance_\$LAW\$ \}\s*if")
+        self.assertIn("change_variable = { name = te_pa_g_law_try_score multiply = var:te_pa_g_law_try_chance }", pick)
+        # pa5's close laws drawn: the walk compares the scores times te_pa_law_pick_factor, the labor pick's as the
+        # general pick's; the stored score is without it
+        self.assertIn("limit = { var:te_pa_g_law_try_drawn > var:te_pa_g_law_pick_drawn }", pick)
+        self.assertIn("set_variable = { name = te_pa_g_labor_best_score value = var:te_pa_g_law_try_score }", pick)
+        self.assertNotIn("var:te_pa_g_labor_best_score", pick)
+        self.assertIn("limit = { var:te_pa_g_law_try_score > var:te_pa_g_law_pick_top }", pick)
+        self.assertEqual(pick.count("te_pa_law_pick_factor"), 1)
+        # its stance is the named law's: 0 with none, so the ask (te_pa_pt_ask_labor, te_pa_v_labor_best > 0) holds off
+        whole = block(GEN_EFFECTS, "te_pa_gen_labor_law_pick")
+        for name in ("best", "best_law", "best_ties", "best_score", "best_chance"):
+            self.assertIn(f"set_variable = {{ name = te_pa_g_labor_{name} value = 0 }}", whole)
+        self.assertIn("te_pa_v_labor_best > 0", block(WF_TRIGGERS, "te_pa_pt_ask_labor"))
+        # dropped with the rest when the goal is not Labor Peace
+        turn = block(WF_EFFECTS, "te_pa_workforce_turn")
+        for name in ("te_pa_g_labor_best_score", "te_pa_g_labor_best_chance"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {name} }}", turn)
 
 
 class LedgerProbeTest(unittest.TestCase):
@@ -329,7 +382,7 @@ class OwnershipEndedTest(unittest.TestCase):
         law_asks = can[can.index("limit = { te_pa_pt_would_ask_law = yes }"):]
         self.assertIn("te_pa_camp_law_allowed = { VAR = te_pa_want_law }", law_asks)
         self.assertEqual(can.count("te_pa_camp_law_allowed"), 1)  # the tariff asks are not held by it
-        for pick, count in (("te_pa_gen_law_pick_open", 2), ("te_pa_gen_labor_pick_open", 2),
+        for pick, count in (("te_pa_gen_law_pick_open", 1), ("te_pa_gen_labor_pick_open", 1),
                             ("te_pa_gen_law_pick_in_force", 1)):
             body = block(GEN_EFFECTS, pick)
             with self.subTest(pick=pick):
@@ -434,7 +487,8 @@ class MovementMoneyTest(unittest.TestCase):
         registered = set(json.loads((ROOT / "vanilla_parsed/common/modifier_types.json").read_text(encoding="utf-8")))
         for path in sorted((ROOT / "common/modifier_type_definitions").glob("*.txt")):
             registered |= set(re.findall(r"(?m)^(\w+) = \{", path.read_text(encoding="utf-8-sig")))
-        cap = cfg.NUMBERS["camp_mv_cap"]
+        # the modifier's value is the size for it (the size against is reached through the multiplier)
+        cap = cfg.NUMBERS["camp_mv_cap_for"]
         for movement, field in self.fields.items():
             with self.subTest(movement=movement):
                 self.assertEqual(field, f"state_pop_support_{movement}_mult")
@@ -488,6 +542,25 @@ class MovementMoneyTest(unittest.TestCase):
         self.assertIn("var:te_pa_mvt_$MV$ > te_pa_camp_mv_floor_neg", q)
         self.assertIn("change_variable = { name = te_pa_mvx_$MV$ divide = te_pa_camp_mv_full_units }", q)
         self.assertIn("clamp_variable = { name = te_pa_mvx_$MV$ max = 1 min = -1 }", q)
+        # against is weaker than for (the owner, 2026-12-01): after the clamp, a multiplier below 0 is scaled by
+        # against / for, so the full total against moves the pull by the size against
+        clamp = q.index("clamp_variable = { name = te_pa_mvx_$MV$ max = 1 min = -1 }")
+        below = q.index("limit = { var:te_pa_mvx_$MV$ < 0 }")
+        scaled = q.index("change_variable = { name = te_pa_mvx_$MV$ multiply = te_pa_camp_mv_against_scale }")
+        self.assertLess(clamp, below)
+        self.assertLess(below, scaled)
+        scale = re.sub(r"\s+", " ", block(CAMP_VALUES, "te_pa_camp_mv_against_scale")).strip()
+        self.assertEqual(scale, "te_pa_camp_mv_against_scale = { value = te_pa_gen_camp_mv_cap_against "
+                                "divide = te_pa_gen_camp_mv_cap_for")
+        # the owner, 2026-12-01: +25% for (the size both had before) and -10% against
+        self.assertEqual((cfg.NUMBERS["camp_mv_cap_for"], cfg.NUMBERS["camp_mv_cap_against"]), (0.25, 0.10))
+        self.assertNotIn("camp_mv_cap", cfg.NUMBERS)
+        # the readers of the modifier's size read the size for, the modifier's value: the Politics row and the
+        # self-check (the multiplier they read is already scaled)
+        for name in ("te_pa_pv_mv_support", "te_pa_sc_cmm_gap_signed"):
+            with self.subTest(reader=name):
+                self.assertIn("te_pa_gen_camp_mv_cap_for", block(CAMP_VALUES, name))
+                self.assertNotRegex(block(CAMP_VALUES, name), r"te_pa_gen_camp_mv_cap\b(?!_)")
         values = text(CAMP_VALUES)
         for name, number in (("te_pa_camp_mv_full_units", "10"), ("te_pa_camp_mv_keep", "0.8"),
                              ("te_pa_camp_mv_floor", "0.05")):
@@ -599,7 +672,8 @@ class SelfCheckTest(unittest.TestCase):
     def test_both_log_ok_and_broken_and_are_listed_with_a_fallback(self):
         debug = text(DEBUG_EFFECTS)
         table = text(PLAYTEST)
-        for name in ("law_camp_chance", "law_camp_chance_enacting", "law_camp_mv_modifier"):
+        for name in ("law_camp_chance", "law_camp_chance_enacting", "law_camp_mv_modifier", "law_pick_chance",
+                     "law_pick_factor"):
             with self.subTest(name=name):
                 self.assertIn(f"TE_SELF_CHECK OK {name} ", debug)
                 self.assertIn(f"TE_SELF_CHECK BROKEN {name} ", debug)
@@ -618,7 +692,9 @@ class SelfCheckTest(unittest.TestCase):
         check = block(DEBUG_EFFECTS, "te_pa_debug_camp_chance")
         self.assertRegex(check, r"limit = \{ has_variable = te_pa_sc_cc_first \}\s*remove_variable = te_pa_sc_cc_first")
         self.assertIn("global_var:te_pa_sc_cc_n >= 10", check)
-        self.assertIn("var:te_pa_camp_chance > 0.05", check)
+        # "above" is read against the pick's floor (pa5), so the check and the pick move together
+        self.assertEqual(check.count("var:te_pa_camp_chance > te_pa_law_pick_floor"), 2)
+        self.assertNotIn("> 0.05", check)
         self.assertIn("global_var:te_pa_sc_cc_max > global_var:te_pa_sc_cc_min", check)
         # both numbers: none outside 0 to 1
         for line in ("var:te_pa_camp_chance > 1", "var:te_pa_camp_chance < 0", "var:te_pa_camp_stall > 1",
@@ -633,6 +709,81 @@ class SelfCheckTest(unittest.TestCase):
         self.assertIn("te_pa_camp_law_enacting = no", arm)
         self.assertIn("NOT = { has_global_variable = te_pa_sc_cce_done }", arm)
         self.assertIn("global_var:te_pa_sc_cce_n >= 5", arm)
+
+    def test_an_all_floor_sample_is_degenerate_only_with_the_floor_off(self):
+        """pa5: the 2026-12-01 run's ten campaigns all read 0.05 or less (laws nobody in government backed, which read 0 to
+        0.05 by their country's spare authority: legislative_efficiency), which is no sign the chance is unread. With the pick's floor off, such a sample logs nothing and the tallies go, so the
+        check samples the next ten; with the floor on, no campaign begins at the floor, so it means the campaign's
+        reader disagrees with the pick's."""
+        check = block(DEBUG_EFFECTS, "te_pa_debug_camp_chance")
+        verdict = check[check.index("global_var:te_pa_sc_cc_n >= 10"):check.index("law_camp_chance_enacting: any reading")]
+        gate = verdict[verdict.index("if = {"):verdict.index("set_global_variable = { name = te_pa_sc_cc_done value = 1 }")]
+        for line in ("global_var:te_pa_sc_cc_above >= 1", "global_var:te_pa_sc_cc_wild >= 1",
+                     "te_pa_gen_law_pick_by_chance >= 1"):
+            self.assertIn(line, gate)
+        self.assertNotIn("0.05", gate)
+        # every verdict line sits behind the gate; the tallies go whether or not a verdict was logged
+        self.assertEqual(verdict.count("set_global_variable = { name = te_pa_sc_cc_done value = 1 }"), 1)
+        self.assertLess(verdict.index("te_pa_sc_cc_done value = 1"), verdict.index("TE_SELF_CHECK"))
+        self.assertGreater(verdict.index("remove_global_variable = te_pa_sc_cc_n"), verdict.rindex("TE_SELF_CHECK"))
+        self.assertEqual(verdict.count("TE_SELF_CHECK BROKEN law_camp_chance"), 2)
+        self.assertIn("te_pa_gen_camp_chance disagrees with te_pa_gen_try_chance", verdict)
+        # the campaign begins only for a law its pick read above the floor (a want law, the same turn)
+        self.assertIn("te_pa_want_pick = yes", block(CAMP_EFFECTS, "te_pa_camp_turn").split("te_pa_camp_begin")[0])
+
+    def test_the_pick_check_samples_firms_with_a_law_past_the_cheap_tests(self):
+        turn = block(DEBUG_EFFECTS, "te_pa_debug_turn")
+        gate = turn[turn.index("NOT = { has_global_variable = te_pa_sc_lpc_done }"):]
+        for line in ("te_pa_gen_law_pick_by_chance > 0", "has_variable = te_pa_g_law_cands", "var:te_pa_g_law_cands >= 1"):
+            self.assertIn(line, gate[:300])
+        self.assertIn("global_var:te_pa_sc_lpc_n >= te_pa_sc_sample", turn)
+        self.assertIn("var:te_pa_g_law_best_chance > 1", turn)
+        self.assertIn("global_var:te_pa_sc_lpc_max > global_var:te_pa_sc_lpc_min", turn)
+        for var in ("n", "named", "laws", "floor", "wild", "min", "max"):
+            self.assertIn(f"remove_global_variable = te_pa_sc_lpc_{var}", turn)
+        # inline, no effect of its own (the scripted-effect ceiling)
+        self.assertNotRegex(text(DEBUG_EFFECTS), r"(?m)^te_pa_debug_law_pick\w* = \{")
+        # the pick writes what it reads after the turn's act: the counts and the named law's chance stay on the firm
+        pick = block(GEN_EFFECTS, "te_pa_gen_law_pick")
+        for var in ("cands", "floor_n", "best_chance", "best_score"):
+            self.assertIn(f"set_variable = {{ name = te_pa_g_law_{var} value = 0 }}", pick)
+        core = block(CORE_EFFECTS, "te_pa_turn")
+        self.assertLess(core.index("te_pa_gen_law_pick = yes"), core.index("te_pa_debug_turn = yes"))
+
+    def test_the_factor_check_reads_the_factor_twice_a_firm_as_the_walk_does(self):
+        """pa5's close laws drawn: te_pa_law_pick_factor is the mod's first fixed_range in an effect. The check reads it
+        twice in a row at each of te_pa_sc_sample firms' turns, multiplying a value by it as the walk does, and keeps
+        the draw (the factor less 1): OK only with no draw outside the spread either way, some below 0 and some above,
+        and some pair that differs. Unarmed where the factor is 1 by design (the spread at 0, the switch off)."""
+        turn = block(DEBUG_EFFECTS, "te_pa_debug_turn")
+        check = turn[turn.index("NOT = { has_global_variable = te_pa_sc_lpf_done }"):]
+        for line in ("te_pa_law_pick_spread > 0", "te_pa_gen_law_pick_by_chance > 0"):
+            self.assertIn(line, check[:200])
+        for read in ("a", "b"):
+            self.assertRegex(check, rf"set_variable = \{{ name = te_pa_sc_lpf_{read} value = 1 \}}\s*"
+                                    rf"change_variable = \{{ name = te_pa_sc_lpf_{read} multiply = te_pa_law_pick_factor \}}\s*"
+                                    rf"change_variable = \{{ name = te_pa_sc_lpf_{read} subtract = 1 \}}")
+            self.assertIn(f"remove_variable = te_pa_sc_lpf_{read}", check)
+        self.assertEqual(check.count("multiply = te_pa_law_pick_factor"), 2)
+        # the walk reads it the same way: a value multiplied by it
+        self.assertIn("change_variable = { name = te_pa_g_law_try_drawn multiply = te_pa_law_pick_factor }",
+                      block(GEN_EFFECTS, "te_pa_gen_law_pick_open"))
+        self.assertRegex(check, r"NOT = \{ var:te_pa_sc_lpf_a > var:te_pa_sc_lpf_b \}\s*"
+                                r"NOT = \{ var:te_pa_sc_lpf_a < var:te_pa_sc_lpf_b \}\s*\}\s*"
+                                r"change_global_variable = \{ name = te_pa_sc_lpf_same add = 1 \}")
+        self.assertIn("global_var:te_pa_sc_lpf_n >= te_pa_sc_sample", check)
+        verdict = check[check.index("global_var:te_pa_sc_lpf_n >= te_pa_sc_sample"):]
+        gate = verdict[verdict.index("limit = {", verdict.index("set_global_variable = { name = te_pa_sc_lpf_done")):
+                       verdict.index("TE_SELF_CHECK OK law_pick_factor")]
+        for line in ("global_var:te_pa_sc_lpf_min >= te_pa_law_pick_spread_neg",
+                     "global_var:te_pa_sc_lpf_max <= te_pa_law_pick_spread", "global_var:te_pa_sc_lpf_min < 0",
+                     "global_var:te_pa_sc_lpf_max > 0", "global_var:te_pa_sc_lpf_same < global_var:te_pa_sc_lpf_n"):
+            self.assertIn(line, gate)
+        self.assertIn("TE_SELF_CHECK BROKEN law_pick_factor", verdict)
+        for var in ("n", "same", "min", "max"):
+            self.assertIn(f"remove_global_variable = te_pa_sc_lpf_{var}", verdict)
+        # inline, no effect of its own (the scripted-effect ceiling)
+        self.assertNotRegex(text(DEBUG_EFFECTS), r"(?m)^te_pa_debug_law_pick\w* = \{")
 
     def test_the_movement_check_is_armed_between_the_remove_and_the_add_of_a_fresh_total(self):
         quarter = block(GEN_EFFECTS, "te_pa_gen_mvm_quarter")
@@ -653,6 +804,17 @@ class SelfCheckTest(unittest.TestCase):
         arm = block(DEBUG_EFFECTS, "te_pa_debug_camp_mv_arm")
         self.assertTrue(arm.rstrip().endswith("te_pa_drop = { VAR = te_pa_mvn_$MV$ }"))
         self.assertIn("NOT = { has_global_variable = te_pa_sc_cmm_done }", arm)
+        # armed where the modifier moves the reading by te_pa_sc_cmm_min_move or more either way, the multiplier as
+        # applied (money against already scaled), so a modifier that did nothing cannot read OK
+        self.assertIn("var:te_pa_mvx_$MV$ >= te_pa_sc_cmm_min_mult", arm)
+        self.assertIn("var:te_pa_mvx_$MV$ <= te_pa_sc_cmm_min_mult_neg", arm)
+        values = text(CAMP_VALUES)
+        self.assertRegex(values, r"(?m)^te_pa_sc_cmm_min_move = 0\.025$")
+        self.assertRegex(values, r"(?m)^te_pa_sc_cmm_tolerance = 0\.01$")
+        self.assertIn("value = te_pa_sc_cmm_min_move divide = te_pa_gen_camp_mv_cap_for",
+                      re.sub(r"\s+", " ", block(CAMP_VALUES, "te_pa_sc_cmm_min_mult")))
+        # money against can arm it too: its full total moves the reading by the size against, at least the move
+        self.assertGreaterEqual(cfg.NUMBERS["camp_mv_cap_against"], 0.025)
         self.assertIn("te_pa_debug_camp_mv_read = yes", block(DEBUG_EFFECTS, "te_pa_debug_politics_monthly"))
         read = block(DEBUG_EFFECTS, "te_pa_debug_camp_mv_read")
         self.assertIn("te_history_month_index > var:te_pa_sc_cmm_month", read)

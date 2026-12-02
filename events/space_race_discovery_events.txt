@@ -27,12 +27,12 @@ space_race_discovery_events.1 = {
 		name = space_race_discovery_events.1.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_europa_life_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_europa_life_a KEY = europa DISC = europa_life N = 1 TT = sr_discovery_europa_life_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.1.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_europa_life_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_europa_life_b KEY = europa DISC = europa_life N = 2 TT = sr_discovery_europa_life_b_tt }
 	}
 }
 
@@ -61,12 +61,12 @@ space_race_discovery_events.2 = {
 		name = space_race_discovery_events.2.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_europa_vents_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_europa_vents_a KEY = europa DISC = europa_vents N = 1 TT = sr_discovery_europa_vents_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.2.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_europa_vents_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_europa_vents_b KEY = europa DISC = europa_vents N = 2 TT = sr_discovery_europa_vents_b_tt }
 	}
 }
 
@@ -95,12 +95,12 @@ space_race_discovery_events.3 = {
 		name = space_race_discovery_events.3.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_enceladus_life_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_enceladus_life_a KEY = enceladus DISC = enceladus_life N = 1 TT = sr_discovery_enceladus_life_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.3.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_enceladus_life_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_enceladus_life_b KEY = enceladus DISC = enceladus_life N = 2 TT = sr_discovery_enceladus_life_b_tt }
 	}
 }
 
@@ -129,12 +129,12 @@ space_race_discovery_events.4 = {
 		name = space_race_discovery_events.4.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_titan_chemistry_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_titan_chemistry_a KEY = titan DISC = titan_chemistry N = 1 TT = sr_discovery_titan_chemistry_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.4.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_titan_chemistry_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_titan_chemistry_b KEY = titan DISC = titan_chemistry N = 2 TT = sr_discovery_titan_chemistry_b_tt }
 	}
 }
 
@@ -163,12 +163,12 @@ space_race_discovery_events.5 = {
 		name = space_race_discovery_events.5.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_hellas_fossils_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_hellas_fossils_a KEY = hellas_planitia DISC = hellas_fossils N = 1 TT = sr_discovery_hellas_fossils_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.5.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_hellas_fossils_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_hellas_fossils_b KEY = hellas_planitia DISC = hellas_fossils N = 2 TT = sr_discovery_hellas_fossils_b_tt }
 	}
 }
 
@@ -197,12 +197,12 @@ space_race_discovery_events.6 = {
 		name = space_race_discovery_events.6.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_olympus_tubes_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_olympus_tubes_a KEY = olympus_mons DISC = olympus_tubes N = 1 TT = sr_discovery_olympus_tubes_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.6.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_olympus_tubes_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_olympus_tubes_b KEY = olympus_mons DISC = olympus_tubes N = 2 TT = sr_discovery_olympus_tubes_b_tt }
 	}
 }
 
@@ -231,12 +231,12 @@ space_race_discovery_events.7 = {
 		name = space_race_discovery_events.7.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_utopia_glacier_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_utopia_glacier_a KEY = utopia_planitia DISC = utopia_glacier N = 1 TT = sr_discovery_utopia_glacier_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.7.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_utopia_glacier_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_utopia_glacier_b KEY = utopia_planitia DISC = utopia_glacier N = 2 TT = sr_discovery_utopia_glacier_b_tt }
 	}
 }
 
@@ -265,12 +265,12 @@ space_race_discovery_events.8 = {
 		name = space_race_discovery_events.8.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_arcadia_brines_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_arcadia_brines_a KEY = arcadia_planitia DISC = arcadia_brines N = 1 TT = sr_discovery_arcadia_brines_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.8.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_arcadia_brines_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_arcadia_brines_b KEY = arcadia_planitia DISC = arcadia_brines N = 2 TT = sr_discovery_arcadia_brines_b_tt }
 	}
 }
 
@@ -299,12 +299,12 @@ space_race_discovery_events.9 = {
 		name = space_race_discovery_events.9.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_ceres_reservoir_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_ceres_reservoir_a KEY = ceres DISC = ceres_reservoir N = 1 TT = sr_discovery_ceres_reservoir_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.9.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_ceres_reservoir_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_ceres_reservoir_b KEY = ceres DISC = ceres_reservoir N = 2 TT = sr_discovery_ceres_reservoir_b_tt }
 	}
 }
 
@@ -333,12 +333,12 @@ space_race_discovery_events.10 = {
 		name = space_race_discovery_events.10.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_vesta_impactor_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_vesta_impactor_a KEY = vesta DISC = vesta_impactor N = 1 TT = sr_discovery_vesta_impactor_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.10.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_vesta_impactor_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_vesta_impactor_b KEY = vesta DISC = vesta_impactor N = 2 TT = sr_discovery_vesta_impactor_b_tt }
 	}
 }
 
@@ -367,12 +367,12 @@ space_race_discovery_events.11 = {
 		name = space_race_discovery_events.11.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_psyche_metal_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_psyche_metal_a KEY = psyche DISC = psyche_metal N = 1 TT = sr_discovery_psyche_metal_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.11.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_psyche_metal_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_psyche_metal_b KEY = psyche DISC = psyche_metal N = 2 TT = sr_discovery_psyche_metal_b_tt }
 	}
 }
 
@@ -401,12 +401,12 @@ space_race_discovery_events.12 = {
 		name = space_race_discovery_events.12.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_pallas_water_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_pallas_water_a KEY = pallas DISC = pallas_water N = 1 TT = sr_discovery_pallas_water_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.12.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_pallas_water_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_pallas_water_b KEY = pallas DISC = pallas_water N = 2 TT = sr_discovery_pallas_water_b_tt }
 	}
 }
 
@@ -435,12 +435,12 @@ space_race_discovery_events.13 = {
 		name = space_race_discovery_events.13.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_venus_waves_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_venus_waves_a KEY = venus DISC = venus_waves N = 1 TT = sr_discovery_venus_waves_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.13.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_venus_waves_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_venus_waves_b KEY = venus DISC = venus_waves N = 2 TT = sr_discovery_venus_waves_b_tt }
 	}
 }
 
@@ -469,12 +469,12 @@ space_race_discovery_events.14 = {
 		name = space_race_discovery_events.14.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_mercury_archive_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_mercury_archive_a KEY = mercury DISC = mercury_archive N = 1 TT = sr_discovery_mercury_archive_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.14.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_mercury_archive_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_mercury_archive_b KEY = mercury DISC = mercury_archive N = 2 TT = sr_discovery_mercury_archive_b_tt }
 	}
 }
 
@@ -503,12 +503,12 @@ space_race_discovery_events.15 = {
 		name = space_race_discovery_events.15.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_io_roof_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_io_roof_a KEY = io DISC = io_roof N = 1 TT = sr_discovery_io_roof_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.15.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_io_roof_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_io_roof_b KEY = io DISC = io_roof N = 2 TT = sr_discovery_io_roof_b_tt }
 	}
 }
 
@@ -537,12 +537,12 @@ space_race_discovery_events.16 = {
 		name = space_race_discovery_events.16.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_ganymede_layers_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_ganymede_layers_a KEY = ganymede DISC = ganymede_layers N = 1 TT = sr_discovery_ganymede_layers_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.16.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_ganymede_layers_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_ganymede_layers_b KEY = ganymede DISC = ganymede_layers N = 2 TT = sr_discovery_ganymede_layers_b_tt }
 	}
 }
 
@@ -571,12 +571,12 @@ space_race_discovery_events.17 = {
 		name = space_race_discovery_events.17.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_callisto_archive_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_callisto_archive_a KEY = callisto DISC = callisto_archive N = 1 TT = sr_discovery_callisto_archive_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.17.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_callisto_archive_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_callisto_archive_b KEY = callisto DISC = callisto_archive N = 2 TT = sr_discovery_callisto_archive_b_tt }
 	}
 }
 
@@ -605,12 +605,12 @@ space_race_discovery_events.18 = {
 		name = space_race_discovery_events.18.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_titania_ocean_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_titania_ocean_a KEY = titania DISC = titania_ocean N = 1 TT = sr_discovery_titania_ocean_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.18.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_titania_ocean_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_titania_ocean_b KEY = titania DISC = titania_ocean N = 2 TT = sr_discovery_titania_ocean_b_tt }
 	}
 }
 
@@ -639,12 +639,12 @@ space_race_discovery_events.19 = {
 		name = space_race_discovery_events.19.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_triton_jet_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_triton_jet_a KEY = triton DISC = triton_jet N = 1 TT = sr_discovery_triton_jet_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.19.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_triton_jet_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_triton_jet_b KEY = triton DISC = triton_jet N = 2 TT = sr_discovery_triton_jet_b_tt }
 	}
 }
 
@@ -673,12 +673,12 @@ space_race_discovery_events.20 = {
 		name = space_race_discovery_events.20.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_pluto_antifreeze_a = yes
+		sr_site_choose_disc = { MOD = sr_discovery_pluto_antifreeze_a KEY = pluto DISC = pluto_antifreeze N = 1 TT = sr_discovery_pluto_antifreeze_a_tt }
 	}
 	option = {
 		name = space_race_discovery_events.20.b
 		ai_chance = { base = 5 }
-		sr_site_choose_sr_discovery_pluto_antifreeze_b = yes
+		sr_site_choose_disc = { MOD = sr_discovery_pluto_antifreeze_b KEY = pluto DISC = pluto_antifreeze N = 2 TT = sr_discovery_pluto_antifreeze_b_tt }
 	}
 }
 

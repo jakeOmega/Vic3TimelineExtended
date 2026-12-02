@@ -306,6 +306,8 @@ class TalliesTest(unittest.TestCase):
         ("te_pa_core_effects.txt", "te_pa_conn_set"), ("te_pa_core_effects.txt", "te_pa_stand_set"),
         # The record's start, and the quarter's inflow, fading and drift.
         ("te_pa_core_effects.txt", "te_pa_make_record"), ("te_pa_core_effects.txt", "te_pa_accrue"),
+        # The chassis S2: a movement actor's quarter, te_pa_accrue's counterpart (its inflow, fading and drift).
+        ("te_pa_ma_effects.txt", "te_pa_ma_quarter_one"),
     }
 
     def test_only_the_two_effects_change_connections_and_standing(self):
@@ -396,7 +398,9 @@ class LedgerReplaceTest(unittest.TestCase):
         for path in (ROOT / "common").rglob("*.txt"):
             if "te_pa_ledger_add_replacing = {" in path.read_text(encoding="utf-8-sig"):
                 others.append(path.name)
-        self.assertEqual(sorted(others), ["te_pa_ledger_effects.txt", "te_pa_politics_effects.txt"])
+        # Issue #2160: an attack on a rival rewrites its newest line of the same verb and target.
+        self.assertEqual(sorted(others), ["te_pa_ledger_effects.txt", "te_pa_politics_effects.txt",
+                                          "te_pa_rivals_effects.txt"])
 
 
 class SeamTest(unittest.TestCase):

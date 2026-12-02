@@ -12,7 +12,7 @@
 # per effect execution; a call in a later execution then changes nothing. The
 # removal loop never touches the enacted amendment, and the add checks only that one.
 # te_tax_gen_count_goods_drift: the writer's drift count of goods (te_tax_detect_drift).
-# The scheduler's parts follow the syncs: te_tax_gen_sunset_<key>,
+# The scheduler's parts follow the syncs: te_tax_gen_sunset (KEY, INST),
 # te_tax_gen_commence_<slot>, te_tax_gen_hold_missed_<slot>, te_tax_gen_apply_<slot>,
 # te_tax_gen_store_<slot>, te_tax_gen_next_month and te_tax_gen_history_write, called
 # by te_tax_schedule_effects.txt. The migration's parts follow:
@@ -5016,162 +5016,38 @@ te_tax_gen_customs_clear_retries = {
 	if = { limit = { has_variable = te_tax_cblock_exp_wood } remove_variable = te_tax_cblock_exp_wood }
 }
 
-# Wage tax: executes the enacted value's sunset once its month has come
-# (rule 2). It runs only when the value has been operative since an earlier month,
-# so a package's own sunset can never share its commencement call; otherwise it
-# waits for next month. A late sunset catches up. One without a successor is
-# dropped, not deferred, so it cannot hold te_tax_next_month in the past.
-te_tax_gen_sunset_wage = {
+# One instrument's sunset (KEY, and INST, its number for the history line; called as
+# sunset_call writes it, one call per instrument): executes the enacted value's sunset
+# once its month has come (rule 2). It runs only when the value has been operative
+# since an earlier month, so a package's own sunset can never share its commencement
+# call; otherwise it waits for next month. A late sunset catches up. One without a
+# successor is dropped, not deferred, so it cannot hold te_tax_next_month in the past.
+# One effect, not one per instrument: every scripted effect counts against the
+# engine's load ceiling (scripting_best_practices.md, "The Game Hangs on Load Once
+# Vanilla and Its Mods Define About 8,190 Scripted Effects").
+te_tax_gen_sunset = {
 	if = {
 		limit = {
-			var:te_tax_en_wage_exp >= 0
-			var:te_tax_en_wage_exp <= var:te_tax_now
+			var:te_tax_en_$KEY$_exp >= 0
+			var:te_tax_en_$KEY$_exp <= var:te_tax_now
 		}
 		if = {
-			limit = { var:te_tax_en_wage_succ < 0 }
-			set_variable = { name = te_tax_en_wage_exp value = -1 }
-			debug_log = "TE_TAX sunset_dropped wage: no successor recorded; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
+			limit = { var:te_tax_en_$KEY$_succ < 0 }
+			set_variable = { name = te_tax_en_$KEY$_exp value = -1 }
+			debug_log = "TE_TAX sunset_dropped $KEY$: no successor recorded; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 		else_if = {
-			limit = { var:te_tax_en_wage_since < var:te_tax_now }
-			set_variable = { name = te_tax_en_wage value = var:te_tax_en_wage_succ }
-			set_variable = { name = te_tax_en_wage_since value = var:te_tax_now }
-			set_variable = { name = te_tax_en_wage_exp value = -1 }
-			set_variable = { name = te_tax_en_wage_succ value = -1 }
+			limit = { var:te_tax_en_$KEY$_since < var:te_tax_now }
+			set_variable = { name = te_tax_en_$KEY$ value = var:te_tax_en_$KEY$_succ }
+			set_variable = { name = te_tax_en_$KEY$_since value = var:te_tax_now }
+			set_variable = { name = te_tax_en_$KEY$_exp value = -1 }
+			set_variable = { name = te_tax_en_$KEY$_succ value = -1 }
 			change_variable = { name = te_tax_code_version add = 1 }
-			te_tax_gen_history_write = { KIND = 2 SLOT = none INST = 1 }
-			debug_log = "TE_TAX sunset wage; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
+			te_tax_gen_history_write = { KIND = 2 SLOT = none INST = $INST$ }
+			debug_log = "TE_TAX sunset $KEY$; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 		else = {
-			debug_log = "TE_TAX sunset_deferred wage: operative only since this month; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-	}
-}
-
-# Dividend tax: executes the enacted value's sunset once its month has come
-# (rule 2). It runs only when the value has been operative since an earlier month,
-# so a package's own sunset can never share its commencement call; otherwise it
-# waits for next month. A late sunset catches up. One without a successor is
-# dropped, not deferred, so it cannot hold te_tax_next_month in the past.
-te_tax_gen_sunset_div = {
-	if = {
-		limit = {
-			var:te_tax_en_div_exp >= 0
-			var:te_tax_en_div_exp <= var:te_tax_now
-		}
-		if = {
-			limit = { var:te_tax_en_div_succ < 0 }
-			set_variable = { name = te_tax_en_div_exp value = -1 }
-			debug_log = "TE_TAX sunset_dropped div: no successor recorded; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-		else_if = {
-			limit = { var:te_tax_en_div_since < var:te_tax_now }
-			set_variable = { name = te_tax_en_div value = var:te_tax_en_div_succ }
-			set_variable = { name = te_tax_en_div_since value = var:te_tax_now }
-			set_variable = { name = te_tax_en_div_exp value = -1 }
-			set_variable = { name = te_tax_en_div_succ value = -1 }
-			change_variable = { name = te_tax_code_version add = 1 }
-			te_tax_gen_history_write = { KIND = 2 SLOT = none INST = 2 }
-			debug_log = "TE_TAX sunset div; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-		else = {
-			debug_log = "TE_TAX sunset_deferred div: operative only since this month; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-	}
-}
-
-# Rural assessment: executes the enacted value's sunset once its month has come
-# (rule 2). It runs only when the value has been operative since an earlier month,
-# so a package's own sunset can never share its commencement call; otherwise it
-# waits for next month. A late sunset catches up. One without a successor is
-# dropped, not deferred, so it cannot hold te_tax_next_month in the past.
-te_tax_gen_sunset_land = {
-	if = {
-		limit = {
-			var:te_tax_en_land_exp >= 0
-			var:te_tax_en_land_exp <= var:te_tax_now
-		}
-		if = {
-			limit = { var:te_tax_en_land_succ < 0 }
-			set_variable = { name = te_tax_en_land_exp value = -1 }
-			debug_log = "TE_TAX sunset_dropped land: no successor recorded; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-		else_if = {
-			limit = { var:te_tax_en_land_since < var:te_tax_now }
-			set_variable = { name = te_tax_en_land value = var:te_tax_en_land_succ }
-			set_variable = { name = te_tax_en_land_since value = var:te_tax_now }
-			set_variable = { name = te_tax_en_land_exp value = -1 }
-			set_variable = { name = te_tax_en_land_succ value = -1 }
-			change_variable = { name = te_tax_code_version add = 1 }
-			te_tax_gen_history_write = { KIND = 2 SLOT = none INST = 3 }
-			debug_log = "TE_TAX sunset land; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-		else = {
-			debug_log = "TE_TAX sunset_deferred land: operative only since this month; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-	}
-}
-
-# Head tax: executes the enacted value's sunset once its month has come
-# (rule 2). It runs only when the value has been operative since an earlier month,
-# so a package's own sunset can never share its commencement call; otherwise it
-# waits for next month. A late sunset catches up. One without a successor is
-# dropped, not deferred, so it cannot hold te_tax_next_month in the past.
-te_tax_gen_sunset_head = {
-	if = {
-		limit = {
-			var:te_tax_en_head_exp >= 0
-			var:te_tax_en_head_exp <= var:te_tax_now
-		}
-		if = {
-			limit = { var:te_tax_en_head_succ < 0 }
-			set_variable = { name = te_tax_en_head_exp value = -1 }
-			debug_log = "TE_TAX sunset_dropped head: no successor recorded; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-		else_if = {
-			limit = { var:te_tax_en_head_since < var:te_tax_now }
-			set_variable = { name = te_tax_en_head value = var:te_tax_en_head_succ }
-			set_variable = { name = te_tax_en_head_since value = var:te_tax_now }
-			set_variable = { name = te_tax_en_head_exp value = -1 }
-			set_variable = { name = te_tax_en_head_succ value = -1 }
-			change_variable = { name = te_tax_code_version add = 1 }
-			te_tax_gen_history_write = { KIND = 2 SLOT = none INST = 4 }
-			debug_log = "TE_TAX sunset head; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-		else = {
-			debug_log = "TE_TAX sunset_deferred head: operative only since this month; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-	}
-}
-
-# Consumption tax rate: executes the enacted value's sunset once its month has come
-# (rule 2). It runs only when the value has been operative since an earlier month,
-# so a package's own sunset can never share its commencement call; otherwise it
-# waits for next month. A late sunset catches up. One without a successor is
-# dropped, not deferred, so it cannot hold te_tax_next_month in the past.
-te_tax_gen_sunset_cons = {
-	if = {
-		limit = {
-			var:te_tax_en_cons_exp >= 0
-			var:te_tax_en_cons_exp <= var:te_tax_now
-		}
-		if = {
-			limit = { var:te_tax_en_cons_succ < 0 }
-			set_variable = { name = te_tax_en_cons_exp value = -1 }
-			debug_log = "TE_TAX sunset_dropped cons: no successor recorded; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-		else_if = {
-			limit = { var:te_tax_en_cons_since < var:te_tax_now }
-			set_variable = { name = te_tax_en_cons value = var:te_tax_en_cons_succ }
-			set_variable = { name = te_tax_en_cons_since value = var:te_tax_now }
-			set_variable = { name = te_tax_en_cons_exp value = -1 }
-			set_variable = { name = te_tax_en_cons_succ value = -1 }
-			change_variable = { name = te_tax_code_version add = 1 }
-			te_tax_gen_history_write = { KIND = 2 SLOT = none INST = 5 }
-			debug_log = "TE_TAX sunset cons; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-		else = {
-			debug_log = "TE_TAX sunset_deferred cons: operative only since this month; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
+			debug_log = "TE_TAX sunset_deferred $KEY$: operative only since this month; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}
 }

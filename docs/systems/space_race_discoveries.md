@@ -20,7 +20,7 @@ estimate the probability of extraterrestrial life or geological features.
 The event consumes its pending flag immediately and sets a permanent done flag,
 preventing repeats while the player considers the choices. Every option records
 the choice on the world (`sr_site_disc_<d>`, 1 or 2) through its generated
-dispatcher, `sr_site_choose_<outcome>`, and the world's sync marks the holder's
+dispatcher, `sr_site_choose_disc` with the outcome as MOD, and the world's sync marks the holder's
 `<outcome>_held`. Pending discoveries and timers are country variables, so they
 follow the game's normal revolution inheritance; the choice is the world's, so
 a cession or an heir takes it, and a release clears it. No flags are cleared by

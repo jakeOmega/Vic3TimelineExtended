@@ -89,7 +89,11 @@ class FirstAndLaterOutcomes(unittest.TestCase):
                     later, rf"text = sr_milestone_first_claimed_tt\s+has_global_variable = sr_global_first_{m}\s"
                 )
                 self.assertEqual(_block(first, first.index("effect = {")), _block(later, later.index("effect = {")))
-                self.assertIn(f"sr_complete_{m}_effect = yes", first)
+                # The Interstellar Probe has its own completion effect (it also raises
+                # sr_probe_launched); the others call the shared one with their milestone.
+                done = ("sr_complete_interstellar_probe_effect = yes" if m == "interstellar_probe"
+                        else f"sr_complete_milestone_effect_base = {{ MILESTONE = {m} }}")
+                self.assertIn(done, first)
                 self.assertIn(f"add_modifier = {{ name = sr_first_{m} }}", first)
                 self.assertNotIn(f"name = sr_{m} }}", first)
                 self.assertIn(f"add_modifier = {{ name = sr_{m} }}", later)

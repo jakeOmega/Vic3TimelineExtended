@@ -129,7 +129,7 @@ te_pa_found_company_alibaba = {
 te_pa_cartel_company_allatini_mills = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_wheat_farm_throughput_add = -0.2
-	building_rye_farm_throughput_add = -0.2
+	building_food_industry_throughput_add = -0.2
 	building_allatini_thessaloniki_flour_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
@@ -137,7 +137,7 @@ te_pa_cartel_company_allatini_mills = {
 te_pa_cartel_secret_company_allatini_mills = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_wheat_farm_throughput_add = -0.2
-	building_rye_farm_throughput_add = -0.2
+	building_food_industry_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2110,7 +2110,7 @@ te_pa_found_company_dobrush_paper = {
 te_pa_cartel_company_douro_wine_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_vineyard_throughput_add = -0.2
-	building_food_industry_throughput_add = -0.2
+	building_port_throughput_add = -0.2
 	building_douro_wine_lodge_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
@@ -2118,7 +2118,7 @@ te_pa_cartel_company_douro_wine_company = {
 te_pa_cartel_secret_company_douro_wine_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_vineyard_throughput_add = -0.2
-	building_food_industry_throughput_add = -0.2
+	building_port_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3903,7 +3903,7 @@ te_pa_found_company_kreenholmi_manufaktuur = {
 
 te_pa_cartel_company_krupp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
-	building_arms_industry_throughput_add = -0.2
+	building_munition_plant_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
 	building_krupp_essen_works_throughput_add = -0.2
@@ -3912,7 +3912,7 @@ te_pa_cartel_company_krupp = {
 
 te_pa_cartel_secret_company_krupp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
-	building_arms_industry_throughput_add = -0.2
+	building_munition_plant_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
@@ -7255,7 +7255,7 @@ te_pa_lab_company_alibaba = {
 te_pa_lab_company_allatini_mills = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	building_wheat_farm_throughput_add = 0.05
-	building_rye_farm_throughput_add = 0.05
+	building_food_industry_throughput_add = 0.05
 	building_allatini_thessaloniki_flour_mill_throughput_add = 0.05
 }
 
@@ -7889,7 +7889,7 @@ te_pa_lab_company_dobrush_paper = {
 te_pa_lab_company_douro_wine_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	building_vineyard_throughput_add = 0.05
-	building_food_industry_throughput_add = 0.05
+	building_port_throughput_add = 0.05
 	building_douro_wine_lodge_throughput_add = 0.05
 }
 
@@ -8455,7 +8455,7 @@ te_pa_lab_company_kreenholmi_manufaktuur = {
 
 te_pa_lab_company_krupp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
-	building_arms_industry_throughput_add = 0.05
+	building_munition_plant_throughput_add = 0.05
 	building_artillery_foundry_throughput_add = 0.05
 	building_steel_mill_throughput_add = 0.05
 	building_krupp_essen_works_throughput_add = 0.05
@@ -9587,7 +9587,7 @@ te_pa_town_mild_company_allatini_mills = {
 te_pa_town_harsh_company_allatini_mills = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_wheat_farm_throughput_add = 0.1
-	building_rye_farm_throughput_add = 0.1
+	building_food_industry_throughput_add = 0.1
 	building_allatini_thessaloniki_flour_mill_throughput_add = 0.1
 }
 
@@ -10755,7 +10755,7 @@ te_pa_town_mild_company_douro_wine_company = {
 te_pa_town_harsh_company_douro_wine_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_vineyard_throughput_add = 0.1
-	building_food_industry_throughput_add = 0.1
+	building_port_throughput_add = 0.1
 	building_douro_wine_lodge_throughput_add = 0.1
 }
 
@@ -11813,7 +11813,7 @@ te_pa_town_mild_company_krupp = {
 
 te_pa_town_harsh_company_krupp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_arms_industry_throughput_add = 0.1
+	building_munition_plant_throughput_add = 0.1
 	building_artillery_foundry_throughput_add = 0.1
 	building_steel_mill_throughput_add = 0.1
 	building_krupp_essen_works_throughput_add = 0.1
@@ -13841,7 +13841,7 @@ te_pa_relief_company_allatini_mills = {
 te_pa_relief_lift_company_allatini_mills = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_wheat_farm_throughput_add = 0.1
-	building_rye_farm_throughput_add = 0.1
+	building_food_industry_throughput_add = 0.1
 	building_allatini_thessaloniki_flour_mill_throughput_add = 0.1
 }
 
@@ -15009,7 +15009,7 @@ te_pa_relief_company_douro_wine_company = {
 te_pa_relief_lift_company_douro_wine_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_vineyard_throughput_add = 0.1
-	building_food_industry_throughput_add = 0.1
+	building_port_throughput_add = 0.1
 	building_douro_wine_lodge_throughput_add = 0.1
 }
 
@@ -16067,7 +16067,7 @@ te_pa_relief_company_krupp = {
 
 te_pa_relief_lift_company_krupp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_arms_industry_throughput_add = 0.1
+	building_munition_plant_throughput_add = 0.1
 	building_artillery_foundry_throughput_add = 0.1
 	building_steel_mill_throughput_add = 0.1
 	building_krupp_essen_works_throughput_add = 0.1
@@ -18076,6 +18076,7 @@ te_pa_post_company_alibaba = {
 te_pa_concession_company_allatini_mills = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_agriculture_construction_efficiency_add = 0.2
+	building_group_bg_light_industry_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_allatini_mills = {
@@ -18987,7 +18988,7 @@ te_pa_post_company_dobrush_paper = {
 te_pa_concession_company_douro_wine_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_agriculture_construction_efficiency_add = 0.2
-	building_group_bg_light_industry_construction_efficiency_add = 0.2
+	building_group_bg_infrastructure_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_douro_wine_company = {
@@ -21468,9 +21469,11 @@ te_pa_patronage_ig_trade_unions = {
 
 # The campaign for a law (the third pass's laws track, L1): the firms' money behind a political movement or against it,
 # one country modifier a movement type whose pop-support modifier is registered (Plan.fundable_movements). It moves
-# the movement's pull on pops in every state of the country by at most camp_mv_cap, applied with the country's signed
-# total for the movement over its full figure, -1 to 1 (te_pa_gen_mvm_quarter, from the quarter only): money for it
-# and money against it cancel. A total decays once the money stops (te_pa_campaign_effects.txt).
+# the movement's pull on pops in every state of the country by at most camp_mv_cap_for for it and camp_mv_cap_against
+# against it: its value is the first, applied with the country's signed total for the movement over its full figure,
+# up to 1 for it and, scaled by against / for, down to -0.4 at these sizes against it (te_pa_gen_mvm_quarter, from
+# the quarter only): money for it and money against it cancel. A total decays once the money stops
+# (te_pa_campaign_effects.txt).
 
 te_pa_mvmoney_movement_anarchist = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds

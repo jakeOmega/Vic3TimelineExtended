@@ -56,6 +56,14 @@ heir_ed_gain_base = {
 	heir_education_$TRAIT$_ig_reaction = yes
 }
 
+# The journal entry's focus rolls call the base directly for progressive and
+# the IG track (radical, moderate, regressive: each pulls a different
+# ideological IG cluster), passing the focus's variable and trait: a wrapper
+# per focus would count against the engine's scripted-effect ceiling.
+# Conservative stays inline below because it's the only effect that bumps
+# heir_ed_ideology *negative* and the placeholder pattern can't safely produce
+# signed numeric literals.
+
 # Aptitude track: admin / diplo / military. Identical to base plus the
 # heir_education_innovation_cost cooldown that gates re-rolls.
 heir_ed_gain_admin = {
@@ -71,13 +79,6 @@ heir_ed_gain_diplo = {
 heir_ed_gain_military = {
 	heir_ed_gain_base = { VAR = heir_ed_military TRAIT = military }
 	add_modifier = { name = heir_education_innovation_cost days = 30 }
-}
-
-# Ideology track: progressive uses the base directly; conservative stays
-# inline because it's the only effect that bumps heir_ed_ideology *negative*
-# and the placeholder pattern can't safely produce signed numeric literals.
-heir_ed_gain_progressive = {
-	heir_ed_gain_base = { VAR = heir_ed_ideology TRAIT = progressive }
 }
 
 heir_ed_gain_conservative = {
@@ -112,19 +113,6 @@ heir_ed_gain_conservative = {
 		set_bar_progress = { name = heir_education_progress_bar value = root.var:heir_ed_total }
 	}
 	heir_education_conservative_ig_reaction = yes
-}
-
-# IG track: each focus pulls a different ideological IG cluster.
-heir_ed_gain_radical = {
-	heir_ed_gain_base = { VAR = heir_ed_ig_radical TRAIT = radical }
-}
-
-heir_ed_gain_moderate = {
-	heir_ed_gain_base = { VAR = heir_ed_ig_moderate TRAIT = moderate }
-}
-
-heir_ed_gain_regressive = {
-	heir_ed_gain_base = { VAR = heir_ed_ig_regressive TRAIT = regressive }
 }
 
 # ──────────────────────── ADULT HEIR INITIALIZATION ────────────────────────

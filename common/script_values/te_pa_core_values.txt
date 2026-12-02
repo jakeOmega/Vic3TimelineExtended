@@ -20,6 +20,14 @@ te_pa_off_gap_value = {
 	subtract = var:te_pa_off_month
 	min = 0
 }
+# Any scope, the first pulse of either kind with the rule on after a teardown (te_pa_resume_world, issue #2168): the
+# months since the world's first teardown recorded te_pa_off_month_world, the gap every state's stamps move by; never
+# less than 0.
+te_pa_off_gap_world_value = {
+	value = te_history_month_index
+	subtract = global_var:te_pa_off_month_world
+	min = 0
+}
 # The goal already held gets this on a 0-100 score when re-scored (§ 4.2, § 5.2a), so goals don't flap.
 te_pa_goal_held_bonus = 15
 # Chance in the choice (the owner, 2026-11-29: "a bit of randomness to it - small compared to the real causes, but
@@ -513,9 +521,23 @@ te_pa_funds_prosperity_factor = {
 	max = te_pa_funds_pros_max
 }
 
-# A year's accrual at today's rate: none under Command Economy or Cooperative Ownership, which take the private
-# investment it draws on (§ 8.1).
+# Any actor's scope. A year's own income at today's rate, by the actor's kind (the chassis design § 7.2): a firm's
+# retained earnings (te_pa_funds_year_firm), a movement actor's dues (te_pa_ma_dues_year, te_pa_ma_values.txt). Every
+# reader of the Funds rate reads this one: the quarter's accrual, the cap and the room under it, the starting Funds,
+# and every price sized as a year's accrual.
 te_pa_funds_year = {
+	if = {
+		limit = { te_pa_is_ma = yes }
+		value = te_pa_ma_dues_year
+	}
+	else = {
+		value = te_pa_funds_year_firm
+	}
+}
+
+# Company scope. A firm's year's accrual at today's rate: none under Command Economy or Cooperative Ownership, which
+# take the private investment it draws on (§ 8.1).
+te_pa_funds_year_firm = {
 	value = te_pa_funds_level_share
 	multiply = te_pa_pool_income_year
 	multiply = te_pa_funds_prosperity_factor

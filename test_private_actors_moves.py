@@ -141,6 +141,8 @@ class FrameTest(unittest.TestCase):
             # The second pass's W1: a petition answered from its box clears the move before a Rescue opens its term
             # (te_pa.101); EarlyAnswerTest pins the order in each kind's branch
             "te_pa_move_answer_now": "te_pa_move_clear = yes",
+            # Issue #2202: a charter undecided under a law that forbids monopolies; te_pa.5 marked out before it fires
+            "te_pa_ch_monthly": "set_variable = { name = te_pa_ch_asked value = 1 }",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -859,7 +861,8 @@ class ReasonCodeTest(unittest.TestCase):
         # the codes run 0 up, and the next free follows; the third pass's Favor keeps its own block, 200 up
         self.assertEqual([c for c in self.listed if c < 200], list(range(self.next_free)),
                          "the codes run 0 up, and the next free follows")
-        self.assertEqual([c for c in self.listed if c >= 200], [200, 201, 202, 203], "the Favor's block")
+        # pa4's two requests (Invest Here, Keep the Peace) take codes from their reserved ledger range, 245 up
+        self.assertEqual([c for c in self.listed if c >= 200], [200, 201, 202, 203, 245, 246], "the Favor's block")
 
     def test_each_code_has_words_of_its_own(self):
         codes = [c for c, _key in self.branches if c is not None]

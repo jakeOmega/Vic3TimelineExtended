@@ -4100,7 +4100,7 @@ right_click_menu = {
 	}
 
 	blockoverride "menu_maximumsize" {
-		maximumsize = { -1 180 }
+		maximumsize = { -1 240 }
 	}
 
 	blockoverride "list" {
@@ -4292,7 +4292,7 @@ right_click_menu = {
 
 			### ALL PRIVATIZATION ACTIVE
 			building_type_ownership_active_widget = {
-				visible = "[BuildingBrowserBuildingTypeItem.HasAllPrivatization]"
+				visible = "[And(BuildingBrowserBuildingTypeItem.HasAllPrivatization, Not(BuildingBrowserBuildingTypeItem.IsAlwaysPrivatized))]"
 				tooltip = "PRIVATIZATION_ALL_ACTIVE"
 
 				blockoverride "ownership_texture_active" {
@@ -4301,6 +4301,209 @@ right_click_menu = {
 
 				blockoverride "ownership_text_active" {
 					text = "concept_privatize"
+				}
+			}
+
+			### PRIVATIZE BUTTON - ALWAYS PRIVATIZE ACTIVE
+			building_type_ownership_button = {
+				visible = "[BuildingBrowserBuildingTypeItem.IsAlwaysPrivatized]"
+				enabled = "[IsValid( BuildingBrowserBuildingTypeItem.ToggleAlwaysPrivatization )]"
+				onclick = "[Execute( BuildingBrowserBuildingTypeItem.ToggleAlwaysPrivatization )]"
+				onclick = "[RightClickMenuManager.Close]"
+				using = icon_toggle_single_off_sound
+				tooltip = "PRIVATIZATION_ALWAYS_DEACTIVATE"
+
+				blockoverride "ownership_texture_inactive" {
+					texture = "gfx/interface/production_methods/privatize_not.dds"
+				}
+
+				blockoverride "ownership_text_inactive" {
+					text = "concept_privatize"
+				}
+			}
+
+			### ALWAYS PRIVATIZE BUTTON - MONOPOLY ACTIVE
+			building_type_ownership_button = {
+				visible = "[And(BuildingType.HasCountryMonopoly, Not(BuildingBrowserBuildingTypeItem.IsAlwaysPrivatized))]"
+				enabled = "[IsValid( BuildingBrowserBuildingTypeItem.ToggleAlwaysPrivatization )]"
+				onclick = "[Execute(BuildingType.ToggleMonopoly)]"
+				onclick = "[Execute( BuildingBrowserBuildingTypeItem.ToggleAlwaysPrivatization )]"
+				onclick = "[RightClickMenuManager.Close]"
+				using = icon_toggle_single_off_sound
+				tooltip = "PRIVATIZATION_ALWAYS_ACTIVATE"
+
+				blockoverride "ownership_texture_inactive" {
+					texture = "gfx/interface/production_methods/privatize_not.dds"
+				}
+
+				blockoverride "ownership_text_inactive" {
+					text = "PRIVATIZATION_ALWAYS_SHORT"
+				}
+			}
+
+			### ALWAYS PRIVATIZE BUTTON
+			building_type_ownership_button = {
+				visible = "[And(Not(BuildingType.HasCountryMonopoly), Not(BuildingBrowserBuildingTypeItem.IsAlwaysPrivatized))]"
+				enabled = "[IsValid( BuildingBrowserBuildingTypeItem.ToggleAlwaysPrivatization )]"
+				onclick = "[Execute( BuildingBrowserBuildingTypeItem.ToggleAlwaysPrivatization )]"
+				onclick = "[RightClickMenuManager.Close]"
+				using = icon_toggle_single_off_sound
+				tooltip = "PRIVATIZATION_ALWAYS_ACTIVATE"
+
+				blockoverride "ownership_texture_inactive" {
+					texture = "gfx/interface/production_methods/privatize_not.dds"
+				}
+
+				blockoverride "ownership_text_inactive" {
+					text = "PRIVATIZATION_ALWAYS_SHORT"
+				}
+			}
+
+			### ALWAYS PRIVATIZE ACTIVE
+			building_type_ownership_active_widget = {
+				visible = "[BuildingBrowserBuildingTypeItem.IsAlwaysPrivatized]"
+				tooltip = "PRIVATIZATION_ALWAYS_ACTIVE"
+
+				blockoverride "ownership_texture_active" {
+					texture = "gfx/interface/production_methods/privatize.dds"
+				}
+
+				blockoverride "ownership_text_active" {
+					text = "PRIVATIZATION_ALWAYS_SHORT"
+				}
+			}
+		}
+	}
+}
+
+right_click_menu = {
+	name = "bulk_privatization_right_click_menu"
+	parentanchor = bottom
+	widgetanchor = top|left
+
+	blockoverride "header_text" {
+		textbox = {
+			autoresize = yes
+			default_format = "#header"
+			align = nobaseline
+			using = right_click_menu_title_margin_left
+			margin_bottom = 2
+			max_width = 390
+			fontsize_min = 12
+			elide = right
+			text = "BUILDING_BROWSER_BULK_PRIVATIZATION_MENU_TITLE"
+		}
+	}
+
+	blockoverride "list" {
+		flowcontainer = {
+			using = default_list_position
+			direction = vertical
+			spacing = 2
+
+			### NONE BUTTON
+			building_type_ownership_button = {
+				visible = "[Not(BuildingBrowserPanel.IsBulkActionNoneActive('privatization'))]"
+				enabled = "[IsValid( BuildingBrowserPanel.TurnOffBulkAction('privatization') )]"
+				onclick = "[Execute( BuildingBrowserPanel.TurnOffBulkAction('privatization') )]"
+				onclick = "[RightClickMenuManager.Close]"
+				using = icon_toggle_single_off_sound
+				tooltip = "BUILDING_BROWSER_BULK_PRIVATIZATION_NONE"
+
+				blockoverride "ownership_texture_inactive" {
+					texture = "gfx/interface/production_methods/none_inactive.dds"
+				}
+			}
+
+			### NONE ACTIVE
+			building_type_ownership_active_widget = {
+				visible = "[BuildingBrowserPanel.IsBulkActionNoneActive('privatization')]"
+				tooltip = "BUILDING_BROWSER_BULK_PRIVATIZATION_NONE_ACTIVE"
+
+				blockoverride "ownership_texture_active" {
+					texture = "gfx/interface/production_methods/none_active.dds"
+				}
+			}
+
+			### PRIVATIZE BUTTON
+			building_type_ownership_button = {
+				visible = "[Not(Or(BuildingBrowserPanel.IsBulkActionAllActive('privatization'), BuildingBrowserPanel.IsBulkAlwaysPrivatized))]"
+				enabled = "[IsValid( BuildingBrowserPanel.TurnOnBulkAction('privatization') )]"
+				onclick = "[Execute( BuildingBrowserPanel.TurnOnBulkAction('privatization') )]"
+				onclick = "[RightClickMenuManager.Close]"
+				using = icon_toggle_single_off_sound
+				tooltip = "BUILDING_BROWSER_BULK_PRIVATIZATION_CURRENT"
+
+				blockoverride "ownership_texture_inactive" {
+					texture = "gfx/interface/production_methods/privatize_not.dds"
+				}
+
+				blockoverride "ownership_text_inactive" {
+					text = "concept_privatize"
+				}
+			}
+
+			### PRIVATIZE BUTTON - ALWAYS PRIVATIZE ACTIVE
+			building_type_ownership_button = {
+				visible = "[BuildingBrowserPanel.IsBulkAlwaysPrivatized]"
+				enabled = "[IsValid( BuildingBrowserPanel.StopBulkAlwaysPrivatization )]"
+				onclick = "[Execute( BuildingBrowserPanel.StopBulkAlwaysPrivatization )]"
+				onclick = "[RightClickMenuManager.Close]"
+				using = icon_toggle_single_off_sound
+				tooltip = "BUILDING_BROWSER_BULK_PRIVATIZATION_STOP_ALWAYS"
+
+				blockoverride "ownership_texture_inactive" {
+					texture = "gfx/interface/production_methods/privatize_not.dds"
+				}
+
+				blockoverride "ownership_text_inactive" {
+					text = "concept_privatize"
+				}
+			}
+
+			### PRIVATIZE ACTIVE
+			building_type_ownership_active_widget = {
+				visible = "[And(BuildingBrowserPanel.IsBulkActionAllActive('privatization'), Not(BuildingBrowserPanel.IsBulkAlwaysPrivatized))]"
+				tooltip = "BUILDING_BROWSER_BULK_PRIVATIZATION_ALL_ACTIVE"
+
+				blockoverride "ownership_texture_active" {
+					texture = "gfx/interface/production_methods/privatize.dds"
+				}
+
+				blockoverride "ownership_text_active" {
+					text = "concept_privatize"
+				}
+			}
+
+			### ALWAYS PRIVATIZE BUTTON
+			building_type_ownership_button = {
+				visible = "[Not(BuildingBrowserPanel.IsBulkAlwaysPrivatized)]"
+				enabled = "[IsValid( BuildingBrowserPanel.StartBulkAlwaysPrivatization )]"
+				onclick = "[Execute( BuildingBrowserPanel.StartBulkAlwaysPrivatization )]"
+				onclick = "[RightClickMenuManager.Close]"
+				using = icon_toggle_single_off_sound
+				tooltip = "BUILDING_BROWSER_BULK_PRIVATIZATION_START_ALWAYS"
+
+				blockoverride "ownership_texture_inactive" {
+					texture = "gfx/interface/production_methods/privatize_not.dds"
+				}
+
+				blockoverride "ownership_text_inactive" {
+					text = "PRIVATIZATION_ALWAYS_SHORT"
+				}
+			}
+
+			### ALWAYS PRIVATIZE ACTIVE
+			building_type_ownership_active_widget = {
+				visible = "[BuildingBrowserPanel.IsBulkAlwaysPrivatized]"
+				tooltip = "BUILDING_BROWSER_BULK_PRIVATIZATION_ALWAYS_ACTIVE"
+
+				blockoverride "ownership_texture_active" {
+					texture = "gfx/interface/production_methods/privatize.dds"
+				}
+
+				blockoverride "ownership_text_active" {
+					text = "PRIVATIZATION_ALWAYS_SHORT"
 				}
 			}
 		}
@@ -6806,6 +7009,25 @@ right_click_menu = {
 			}
 		}
 
+		right_click_menu_item = {
+			visible = "[And(IsHost, Country.IsVacatedByPlayer)]"
+			datacontext = "[State.AccessOwner]"
+
+			blockoverride "properties" {
+				enabled = "[IsValid( Country.HandToAI )]"
+				onclick = "[Execute( Country.HandToAI )]"
+				tooltip = "COUNTRY_RIGHT_CLICK_MENU_HAND_TO_AI_TOOLTIP"
+			}
+
+			blockoverride "texture" {
+				texture = "gfx/interface/icons/generic_icons/observer_mode_icon.dds"
+			}
+
+			blockoverride "text" {
+				text = "COUNTRY_RIGHT_CLICK_MENU_HAND_TO_AI"
+			}
+		}
+
 		container = {
 			minimumsize = { 460 -1 }
 			datacontext = "[State.GetStateRegion.GetStrategicRegion]"
@@ -7791,6 +8013,23 @@ right_click_menu = {
 
 			blockoverride "text" {
 				text = "COUNTRY_RIGHT_CLICK_MENU_OBSERVE"
+			}
+		}
+
+		right_click_menu_item = {
+			visible = "[And(IsHost, Country.IsVacatedByPlayer)]"
+			blockoverride "properties" {
+				enabled = "[IsValid( Country.HandToAI )]"
+				onclick = "[Execute( Country.HandToAI )]"
+				tooltip = "COUNTRY_RIGHT_CLICK_MENU_HAND_TO_AI_TOOLTIP"
+			}
+
+			blockoverride "texture" {
+				texture = "gfx/interface/icons/generic_icons/observer_mode_icon.dds"
+			}
+
+			blockoverride "text" {
+				text = "COUNTRY_RIGHT_CLICK_MENU_HAND_TO_AI"
 			}
 		}
 	}

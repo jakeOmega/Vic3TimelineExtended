@@ -546,5 +546,44 @@ class TestShipUtilities(unittest.TestCase):
         self.assertEqual(have, {"unmanned_aerial_vehicles": 28})
 
 
+# Each troop ship's hull against vanilla's troopship (1.15.3, owner 2026-12-01):
+# carrying capacity as a multiple of the troopship's, invasion efficiency as a
+# margin over the troopship's. 1.15.3 took the troopship from 1.25 to 2 and from
+# 0 to +0.25; the mod's five followed by x1.6 and +0.25.
+TROOP_CAPACITY_RATIO = {
+    "amphibious_assault_ship": 0.96, "marine_assault_ship": 1.28,
+    "expeditionary_fast_transport": 0.4, "expeditionary_sea_base": 1.6,
+    "orbital_support_amphibious_mothership": 3.2,
+}
+TROOP_INVASION_MARGIN = {
+    "amphibious_assault_ship": 0.20, "marine_assault_ship": 0.25,
+    "expeditionary_fast_transport": 0.10, "expeditionary_sea_base": 0.30,
+    "orbital_support_amphibious_mothership": 0.50,
+}
+
+
+class TroopCapacity(unittest.TestCase):
+    """The mod's troop ships keep their relation to vanilla's troopship, so a
+    vanilla change to its capacity or invasion efficiency fails here until the
+    five are re-derived (extra_ship_types.txt header)."""
+
+    def test_the_five_are_the_troop_analogues(self):
+        troop = {ship for ship, analogue in ANALOGUE.items() if analogue == "troop_ship"}
+        self.assertEqual(set(TROOP_CAPACITY_RATIO), troop)
+        self.assertEqual(set(TROOP_INVASION_MARGIN), troop)
+
+    def test_capacity_and_invasion_follow_the_troopship(self):
+        types, _, _, _, _ = _state()
+        base = _modifier(types["ship_type_troop_ship"])
+        for ship, ratio in TROOP_CAPACITY_RATIO.items():
+            hull = _modifier(types["ship_type_" + ship])
+            with self.subTest(ship=ship):
+                self.assertAlmostEqual(hull.get("ship_carrying_capacity_add", 0.0),
+                                       base.get("ship_carrying_capacity_add", 0.0) * ratio, places=6)
+                self.assertAlmostEqual(hull.get("ship_naval_invasion_efficiency_mult", 0.0),
+                                       base.get("ship_naval_invasion_efficiency_mult", 0.0)
+                                       + TROOP_INVASION_MARGIN[ship], places=6)
+
+
 if __name__ == "__main__":
     unittest.main()

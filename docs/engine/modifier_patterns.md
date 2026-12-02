@@ -1,4 +1,4 @@
-<!-- Auto-generated from modifiers.log (engine docs 1.15.2) + common/_meta/modifier_patterns.yml. Do not hand-edit. Run POST /reload after the engine regenerates the source. -->
+<!-- Auto-generated from modifiers.log (engine docs 1.15.3) + common/_meta/modifier_patterns.yml. Do not hand-edit. Run POST /reload after the engine regenerates the source. -->
 
 # Modifier Patterns
 
@@ -81,8 +81,8 @@ Dynamic-modifier templates parameterized over canonical vocabularies (goods, bui
 ### `building_{building}_throughput_add`
 
 - Placeholder: `building` (vocab: `building`)
-- Members in engine docs: **167**
-- Vocab size: 1203; missing entries: 1036
+- Members in engine docs: **485**
+- Vocab size: 1203; missing entries: 718
 
 ### `building_{building}_throughput_mult`
 
@@ -230,7 +230,7 @@ _State-scoped cap on a specific building's level._
 - Members in engine docs: **3**
 - Vocab size: 88; missing entries: 85
 
-## Discovered (not yet in catalog) — 142 patterns
+## Discovered (not yet in catalog) — 143 patterns
 
 These patterns were auto-detected by matching engine modifiers against loaded vocabulary values. Review and promote desired ones into `common/_meta/modifier_patterns.yml`.
 
@@ -941,6 +941,12 @@ These patterns were auto-detected by matching engine modifiers against loaded vo
 - Placeholder: `institution` (vocab: `institution`)
 - Members: **24**
   - Examples: `institution_colonial_affairs`, `institution_health_system`, `institution_home_affairs`, `institution_migration_controls`, `institution_ministry_of_commerce`, `institution_ministry_of_consumer_protection`
+
+### `country_{poptype}_pol_str_add`
+
+- Placeholder: `poptype` (vocab: `poptype`)
+- Members: **15**
+  - Examples: `academics`, `aristocrats`, `bureaucrats`, `capitalists`, `clergymen`, `clerks`
 
 ### `country_{poptype}_pol_str_mult`
 

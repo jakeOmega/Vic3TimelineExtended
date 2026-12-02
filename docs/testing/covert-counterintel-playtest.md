@@ -147,9 +147,10 @@ operation against us now.
 | **The alert refreshes.** Expose two operations with shore up, a month apart. | One Counterintelligence Alert, renewed, not two. | |
 | **Locked.** Catch two operations of one attacker in a month (or expose one while its first exposure is open). | The second waits under Known Foreign Operations as ordered and goes out once the first settles, with the follow-up chosen for it. | |
 | **Panel Expose.** Watch an operation, then Expose it from Known Foreign Operations. | Operation Exposed, with the alert. | |
-| **Standing order.** Click the Counterintelligence section's button through its four settings. | Ask → Ask if severe → Expose → Watch → Ask; the tooltip names the current one and says what each does. | |
+| **Standing order.** Click the Counterintelligence section's button through its five settings. | Ask → Expose most → Expose → Watch → Watch most → Ask, each name whole in the button; the tooltip names the current one and says what each does. | |
 | **Watch.** Set Watch and catch an operation. | No event: a feed notice, Foreign Operation Watched, names the attacker and operation, and the row appears under Known Foreign Operations. | |
-| **Expose / Ask if severe.** Set each and catch a mild operation, then (under Ask if severe) a severe one (regime change, nuclear sabotage). | The mild one is exposed with no event, then Operation Exposed; the severe one opens A Foreign Operation Uncovered. | |
+| **Expose / Expose most.** Set each and catch a mild operation, then (under Expose most) a severe one (regime change, nuclear sabotage). | The mild one is exposed with no event, then Operation Exposed; the severe one opens A Foreign Operation Uncovered. | |
+| **Watch most** (2026-12-01). Set it and catch a mild operation, then a severe one. | The mild one is watched with no event, as under Watch (Foreign Operation Watched, a row under Known Foreign Operations); the severe one opens A Foreign Operation Uncovered. | The severe one watched too: the roll's `covert_code_tier_severe` test didn't see the operation's `iw_type_code`. |
 | **Mute.** Message Settings lists Counterintelligence. | Muting it hides all four notices. | |
 | **AI defender.** An AI that exposes a watched operation. | Its exposure still opens Foreign Interference Detected (its own choice); nothing changes for AI countries. | |
 
