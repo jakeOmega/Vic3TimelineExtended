@@ -445,7 +445,7 @@ te_pa_orgv_sabot_state_monthly = {
 				}
 			}
 		}
-		remove_modifier = te_pa_org_sabotaged
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged }
 		remove_variable = te_pa_st_sabot_by
 	}
 }

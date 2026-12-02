@@ -89,9 +89,6 @@ te_pa_org_pt_pending = {
 	valid = {
 		te_pa_on = yes
 		has_variable = te_pa_move_org
-		# its text reads the organization's name through the variable: not one the engine has deleted (a revolution's
-		# winner's inherited petition, which its month lets lapse; A2b's review)
-		exists = var:te_pa_move_org
 		OR = {
 			te_pa_v_move_months > te_pa_move_red_months
 			var:te_pa_move_hand ?= 1
@@ -110,9 +107,6 @@ te_pa_org_pt_due = {
 	valid = {
 		te_pa_on = yes
 		has_variable = te_pa_move_org
-		# its text reads the organization's name through the variable: not one the engine has deleted (a revolution's
-		# winner's inherited petition, which its month lets lapse; A2b's review)
-		exists = var:te_pa_move_org
 		te_pa_v_move_months <= te_pa_move_red_months
 		var:te_pa_move_hand ?= 0
 	}

@@ -647,11 +647,11 @@ class ReviewTest(unittest.TestCase):
         mark = one_line(ORGV_EFFECTS, "te_pa_orgv_sabot_mark")
         self.assertIn("set_variable = { name = te_pa_st_sabot_by value = scope:te_pa_home }", mark)
         state = one_line(ORGV_EFFECTS, "te_pa_orgv_sabot_state_monthly")
-        self.assertIn("remove_modifier = te_pa_org_sabotaged", state)
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged }", state)
         self.assertIn("owner = var:te_pa_st_sabot_by", state)
         pulse = one_line("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_state_monthly")
-        self.assertIn("if = { limit = { has_variable = te_pa_st_sabot_by } te_pa_orgv_sabot_state_monthly = yes }",
-                      pulse)
+        self.assertIn("if = { limit = { has_variable = te_pa_st_sabot_by te_pa_on = yes } "
+                      "te_pa_orgv_sabot_state_monthly = yes }", pulse)
 
     def test_the_talks_give_only_what_can_still_be_given(self):
         # its Demand: not a law already being enacted, as the petition's (te_pa_orgv_can_demand)
