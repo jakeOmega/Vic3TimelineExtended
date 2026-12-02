@@ -12,7 +12,8 @@ _None._
 - roots: 481
 - definitions read: 1781
 - vanilla definitions reached: 2
-- static modifiers read (added by a state action or a verb): 15
+- static modifiers read (added by a state action or the organizations' own script): 341
+- entities started (a journal entry, a decree, a trait, ...): 0
 - flags: 0
 
 ## Law groups that act by kind of people
@@ -21,7 +22,7 @@ _None._
 - `lawgroup_caste_hegemony`: law_affirmative_action: country_kshatriyas_education_access_mult
 - `lawgroup_church_and_state`: by hand
 - `lawgroup_citizenship`: by hand
-- `lawgroup_colonization`: law_no_colonial_affairs: country_acceptance_homeland_add
+- `lawgroup_colonization`: law_colonial_exploitation: country_colonial_assim_effectiveness_add
 - `lawgroup_edo_social_system`: law_intermediate_edo_system: country_strata_samurai_high_qualification_growth_same_class_mult
 - `lawgroup_genetic_rights`: law_state_eugenics_program: country_acceptance_no_shared_heritage_trait_add
 - `lawgroup_human_augmentation`: law_human_purity: country_acceptance_state_religion_add
