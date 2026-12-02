@@ -76,7 +76,7 @@ te_pa_org.1 = {
 		}
 	}
 
-	event_image = { texture = "gfx/event_pictures/resistance_underground.dds" }
+	event_image = { video = "europenorthamerica_political_extremism" }
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
@@ -220,7 +220,7 @@ te_pa_org.2 = {
 		}
 	}
 
-	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 

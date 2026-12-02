@@ -2878,7 +2878,12 @@ until a posture is set by hand.
     terms", `arm=0`, a pledge running, its stage line "on the government's terms") or "Our Terms Refused" (ledger
     "refuses the government's terms"; the button greyed for two years); `run-setup pa7a1b_read` gives `terms_value`
     against the answer. The red alert "An Organization Under Arms" shows while it is Armed, beside the yellow one in the
-    three months after a rise to Underground. The owner reads both events' text.
+    three months after a rise to Underground. The owner reads both events' text, and looks at both pictures in game:
+    vanilla's videos since the review of #2255, `europenorthamerica_political_extremism` on "Gone Underground" and
+    `europenorthamerica_springtime_of_nations` on "Under Arms", chosen by vanilla's own uses (radicals and anarchists
+    organizing; armed revolutionaries in the streets); each should read as the 1840s to 1900s, with no one country's
+    uniforms, and with what it shows in the left half, clear of the text panel. One that does not is a picture to
+    replace.
 466. **The AI quarter after a year.** `advance 365`, `run-setup pa7a1b_ai`: a line each AI organization, with its
     posture, `ig_gov`, `suppressed` and `ai_supp` (1 only where the posture is −1, the speech law is not Protected
     Speech and the country had 100 authority free when it was placed; never on an organization frozen in an uprising), and the marks the quarter's actions left. In the soak's probe (`ai_probe_report.py`, Z5): the
