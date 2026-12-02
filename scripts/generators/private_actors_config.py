@@ -1582,9 +1582,11 @@ NAME_LOCS = (
     # (one an interest group) and the law the country's sides are on (a country variable)
     NameLoc("te_pa_ledger_ig", "ig", "te_pa_l_ig"),
     NameLoc("te_pa_pv_ig_name", "ig", "te_pa_pv_ig"),
-    # pa7, the split of a firm's money between the side its law asks for and its executive's own group: a ledger
-    # line's second group (43, 44), and the law at stake of each of a Politics row's three largest patrons (its hover)
+    # pa7, the split of a firm's money in three (the side its law asks for, its owners' group, its executive's own): a
+    # ledger line's second and third groups (43, 44), and the law at stake of each of a Politics row's three largest
+    # patrons (its hover)
     NameLoc("te_pa_ledger_ig2", "ig", "te_pa_l_ig2"),
+    NameLoc("te_pa_ledger_ig3", "ig", "te_pa_l_ig3"),
     NameLoc("te_pa_pv_law_1", "law", "te_pa_pv_s1"),
     NameLoc("te_pa_pv_law_2", "law", "te_pa_pv_s2"),
     NameLoc("te_pa_pv_law_3", "law", "te_pa_pv_s3"),

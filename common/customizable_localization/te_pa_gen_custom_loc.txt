@@ -1384,6 +1384,47 @@ te_pa_ledger_ig2 = {
 	}
 }
 
+# ig from var:te_pa_l_ig3
+te_pa_ledger_ig3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_ig3 ?= 1 }
+		localization_key = ig_armed_forces
+	}
+	text = {
+		trigger = { var:te_pa_l_ig3 ?= 2 }
+		localization_key = ig_devout
+	}
+	text = {
+		trigger = { var:te_pa_l_ig3 ?= 3 }
+		localization_key = ig_industrialists
+	}
+	text = {
+		trigger = { var:te_pa_l_ig3 ?= 4 }
+		localization_key = ig_intelligentsia
+	}
+	text = {
+		trigger = { var:te_pa_l_ig3 ?= 5 }
+		localization_key = ig_landowners
+	}
+	text = {
+		trigger = { var:te_pa_l_ig3 ?= 6 }
+		localization_key = ig_petty_bourgeoisie
+	}
+	text = {
+		trigger = { var:te_pa_l_ig3 ?= 7 }
+		localization_key = ig_rural_folk
+	}
+	text = {
+		trigger = { var:te_pa_l_ig3 ?= 8 }
+		localization_key = ig_trade_unions
+	}
+	text = {
+		localization_key = te_pa_ig_unknown
+	}
+}
+
 # law from var:te_pa_pv_s1
 te_pa_pv_law_1 = {
 	type = container

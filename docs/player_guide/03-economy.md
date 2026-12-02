@@ -1139,24 +1139,28 @@ one it wants. All your firms together give a law at most one setback and one
 push a year. Coal and oil firms oppose the Fossil Expansion Moratorium and the
 Managed Fossil Phaseout this way.
 
-A firm's money is campaign money. It splits it between the side that stands
-best on its law and its executive's own interest group: three quarters to the
-law's side while its goal is A Friendly Law, three quarters to its executive's
-group under any other goal, the rest to the other. When the two are one group,
-when no side stands for its law or it has none at stake, or when it backs the
-government, one takes it all. Hover over a group in the Politics section to see
-which firms give it patronage, how much of it each gave, and why:
+A firm's money is campaign money. It splits it three ways: the side that stands
+best on its law, its owners' interest group and its executive's own group. Half
+goes to the law's side while its goal is A Friendly Law and to its owners' group
+under any other goal, and a quarter to each of the others. Its owners' group is
+the one the owners of its headquarters usually favor: the Landowners where
+aristocrats outnumber capitalists there, otherwise the Industrialists. Two parts
+that fall to one group both go to it; a part with no group (no side stands for
+its law, or it has none at stake) goes to the others; when it backs the
+government, the government's side takes it all. Hover over a group in the
+Politics section to see which firms give it patronage, how much of it each
+gave, and why:
 
 | When | The money buys |
 |---|---|
-| During an election campaign | Momentum for the parties of those groups: the party whose interest groups stand best on the firm's law, and its executive's group's party. You get one notification a campaign when the firms together have bought one party more than a medium election event would |
+| During an election campaign | Momentum for the parties of those groups: the party whose interest groups stand best on the firm's law, and its owners' and its executive's groups' parties. You get one notification a campaign when the firms together have bought one party more than a medium election event would |
 | At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 25% more pull on pops in every state for it, or 10% less against it (no firm funds an insurrectionary movement, and none funds or works against a cultural or religious movement), fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
 | At any other time, or without elections | Patronage: political strength for those interest groups, up to +20%, fading over about three years once the money stops. It shows as Patronage from Firms in your country's modifiers |
 
-If the party it backed on its law (or its executive's, when it has no side) is
-in government after the election, or the group it patronized for its law enters
-government, the firm gains 10 Connections; if not, it loses
-5. Your Electoral Finance law decides how much may be given in the open:
+If the party it gave its largest part is in government after the election, or
+the group it gave its largest part of patronage enters government, the firm
+gains 10 Connections; if not, it loses 5. Your Electoral Finance law decides
+how much may be given in the open:
 
 | Electoral Finance law | Campaign money |
 |---|---|

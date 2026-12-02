@@ -257,3 +257,27 @@ te_pa_sc_wg_share_value = {
 		subtract = { value = global_var:te_pa_sc_wg_pr divide = global_var:te_pa_sc_wg_va }
 	}
 }
+
+# owners_read (pa7, te_pa_debug_own_read): everyone a headquarters employs (its state's pops that work there, by size),
+# and its occupancy, in the firm's scope with scope:te_pa_hq saved.
+te_pa_sc_own_pops_value = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		scope:te_pa_hq = {
+			state = {
+				every_scope_pop = {
+					limit = { workplace ?= { this = scope:te_pa_hq } }
+					add = total_size
+				}
+			}
+		}
+	}
+}
+te_pa_sc_own_occ_value = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		scope:te_pa_hq = { add = occupancy }
+	}
+}

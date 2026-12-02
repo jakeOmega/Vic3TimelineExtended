@@ -302,10 +302,10 @@ te_pa_campaign_spend = {
 		set_variable = { name = te_pa_campaign_open value = te_pa_campaign_open_after }
 		set_variable = { name = te_pa_cm_open_year value = te_pa_cm_open_year_after }
 		te_pa_cm_pick = yes
-		# pa7 (the owner, 2026-12-02): the money is split between the side its law asks for (scope:te_pa_cm_party or
-		# _ig, part A, the pick of before) and its executive's own (scope:te_pa_cm_party2 or _ig2, part B, where that is
-		# another), te_pa_cm_sh of it to A and the rest to B; with no B, all of it to A. A share of what it buys, never
-		# more: the momentum's cap is the spend's, split after.
+		# pa7 (the owner, 2026-12-02): the money is split in up to three parts (te_pa_cm_pick, te_pa_cm_shares): the
+		# first (scope:te_pa_cm_party or _ig) takes te_pa_cm_sh of it, the second (_party2 or _ig2) te_pa_cm_sh2 and
+		# the third (_party3 or _ig3) te_pa_cm_sh3; with one part, all of it. A share of what it buys, never more: the
+		# momentum's cap is the spend's, split after.
 		if = {
 			limit = { exists = scope:te_pa_cm_party }
 			te_pa_debug_momentum_arm = yes
@@ -323,8 +323,16 @@ te_pa_campaign_spend = {
 				}
 				te_pa_cm_cmp_part = { WHO = te_pa_cm_lead2 SH = te_pa_cm_sh_b_value }
 			}
+			if = {
+				limit = { exists = scope:te_pa_cm_party3 }
+				scope:te_pa_cm_party3 = {
+					save_scope_as = te_pa_note_party
+					add_momentum = te_pa_cm_mom_c_value
+				}
+				te_pa_cm_cmp_part = { WHO = te_pa_cm_lead3 SH = te_pa_cm_sh_c_value }
+			}
 			te_pa_bet_place = { FORM = 1 }
-			te_pa_cm_lines = { OPEN = 43 TWO = te_pa_cm_lead2 }
+			te_pa_cm_lines = { OPEN = 43 TWO = te_pa_cm_lead2 THREE = te_pa_cm_lead3 }
 		}
 		# The third pass's laws track (L1): a campaign's money for or against a movement (te_pa_campaign_effects.txt).
 		else_if = {
@@ -341,9 +349,13 @@ te_pa_campaign_spend = {
 				limit = { exists = scope:te_pa_cm_ig2 }
 				te_pa_cm_pat_part = { WHO = te_pa_cm_ig2 SH = te_pa_cm_sh_b_value }
 			}
+			if = {
+				limit = { exists = scope:te_pa_cm_ig3 }
+				te_pa_cm_pat_part = { WHO = te_pa_cm_ig3 SH = te_pa_cm_sh_c_value }
+			}
 			te_pa_cm_split_note = yes
 			te_pa_bet_place = { FORM = 2 }
-			te_pa_cm_lines = { OPEN = 44 TWO = te_pa_cm_ig2 }
+			te_pa_cm_lines = { OPEN = 44 TWO = te_pa_cm_ig2 THREE = te_pa_cm_ig3 }
 		}
 		if = {
 			limit = { var:te_pa_cm_hidden > 0 }
@@ -353,34 +365,43 @@ te_pa_campaign_spend = {
 	}
 }
 
-# Company scope. Who the money goes to (§ 8.3): in a campaign (te_pa_cm_momentum_form), the party whose members stand
-# best on its side, weighed by clout (te_pa_party_side_value), or its executive's interest group's party (§ 5.3) when
-# none stands for it, the wager on the party's largest member; otherwise, or with no party to back, the interest
-# group that stands best on its side, or its executive's. Saves scope:te_pa_cm_party (momentum) or scope:te_pa_cm_ig
-# (patronage), and scope:te_pa_cm_bet_ig, the group the wager is on.
-# pa7, the split (the owner, 2026-12-02: "I think splitting it makes sense, with maybe more going to the law IG when
-# their goal is the law one"): where that pick is the side its law asks for, its executive's own group's party
-# (scope:te_pa_cm_party2, its largest member scope:te_pa_cm_lead2) or its executive's own group (scope:te_pa_cm_ig2)
-# takes a part too, where it is another; te_pa_cm_sh is the first pick's share (te_pa_cm_share_a_value) and
-# te_pa_cm_why why the first pick (1 the side its law asks for, 3 its executive's as none stands for its law, 4 its
-# executive's as it has none at stake, 5 the government's side, 6 the side its law asks for, which is its executive's
-# own as well). The government's side (a pledge or Favor) and a
-# movement take it all, as before.
+# Company scope. Who the money goes to (§ 8.3): in a campaign (te_pa_cm_momentum_form), parties; otherwise, or with
+# no party to back, interest groups (patronage). Saves scope:te_pa_cm_party (momentum) or scope:te_pa_cm_ig
+# (patronage), and scope:te_pa_cm_bet_ig, the group the wager is on (the first part's group, or its party's largest
+# member).
+# pa7, the split in three (the owner, 2026-12-02, about 10:50: "maybe we split it three ways? 50%, 25%, 25% - with the
+# large share being law for law goals and the owners for the rest?"): its money goes to the side its law asks for (the
+# party whose members stand best on it, weighed by clout, te_pa_party_side_value; or the group that stands best,
+# te_pa_ig_side_value), to its owners' group (te_pa_own_ig, read at its turn, te_pa_own_read; its executive's group
+# where none was read) and to its executive's own group, or to those groups' parties in a campaign. te_pa_cm_shares
+# sizes and orders the parts: the first (scope:te_pa_cm_party or _ig) is the lead's group, the second and third
+# (_party2 or _ig2, _party3 or _ig3) the others. The government's side (a pledge or Favor) and a movement take it
+# all, as before (te_pa_cm_why 8 for the government's side).
 te_pa_cm_pick = {
 	clear_saved_scope = te_pa_cm_party
 	clear_saved_scope = te_pa_cm_ig
 	clear_saved_scope = te_pa_cm_bet_ig
 	clear_saved_scope = te_pa_cm_mv
 	clear_saved_scope = te_pa_cm_party2
+	clear_saved_scope = te_pa_cm_party3
 	clear_saved_scope = te_pa_cm_lead2
+	clear_saved_scope = te_pa_cm_lead3
 	clear_saved_scope = te_pa_cm_ig2
+	clear_saved_scope = te_pa_cm_ig3
+	clear_saved_scope = te_pa_cm_rl
 	set_variable = { name = te_pa_cm_why value = 0 }
+	set_variable = { name = te_pa_cm_why2 value = 0 }
+	set_variable = { name = te_pa_cm_why3 value = 0 }
+	set_variable = { name = te_pa_cm_sh value = 1 }
+	set_variable = { name = te_pa_cm_sh2 value = 0 }
+	set_variable = { name = te_pa_cm_sh3 value = 0 }
+	set_variable = { name = te_pa_cm_nl value = 0 }
 	# Task 5b: a firm whose petition the government took up backs the government's side at the next election
 	# (te_pa_cm_gov staged by te_pa_pledge_back_monthly).
 	if = {
 		limit = { var:te_pa_cm_gov ?= 1 }
 		te_pa_cm_pick_gov = yes
-		set_variable = { name = te_pa_cm_why value = 5 }
+		set_variable = { name = te_pa_cm_why value = 8 }
 	}
 	if = {
 		limit = {
@@ -396,23 +417,16 @@ te_pa_cm_pick = {
 					order_by = te_pa_party_side_value
 					position = 0
 					check_range_bounds = no
-					save_scope_as = te_pa_cm_party
+					save_scope_as = te_pa_cm_rl
 				}
 			}
 		}
-		# pa7: the split's other part, its executive's own group's party, where the law's party is another.
-		if = {
-			limit = { exists = scope:te_pa_cm_party }
-			executive ?= { interest_group ?= { party ?= { save_scope_as = te_pa_cm_party2 } } }
-			if = {
-				limit = { scope:te_pa_cm_party2 ?= { this = scope:te_pa_cm_party } }
-				clear_saved_scope = te_pa_cm_party2
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:te_pa_cm_party } }
-			executive ?= { interest_group ?= { party ?= { save_scope_as = te_pa_cm_party } } }
-		}
+		te_pa_cm_roles = yes
+		clear_saved_scope = te_pa_cm_po
+		clear_saved_scope = te_pa_cm_pe
+		scope:te_pa_cm_ro ?= { party ?= { save_scope_as = te_pa_cm_po } }
+		scope:te_pa_cm_re ?= { party ?= { save_scope_as = te_pa_cm_pe } }
+		te_pa_cm_shares = { L = te_pa_cm_rl O = te_pa_cm_po E = te_pa_cm_pe A = te_pa_cm_party B = te_pa_cm_party2 C = te_pa_cm_party3 }
 		scope:te_pa_cm_party ?= {
 			ordered_member = {
 				order_by = ig_clout
@@ -421,23 +435,18 @@ te_pa_cm_pick = {
 				save_scope_as = te_pa_cm_bet_ig
 			}
 		}
-		scope:te_pa_cm_party2 ?= {
-			ordered_member = {
-				order_by = ig_clout
-				position = 0
-				check_range_bounds = no
-				save_scope_as = te_pa_cm_lead2
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:te_pa_cm_lead2 } }
-			clear_saved_scope = te_pa_cm_party2
-		}
+		te_pa_cm_part_lead = { PARTY = te_pa_cm_party2 LEAD = te_pa_cm_lead2 SH = te_pa_cm_sh2 }
+		te_pa_cm_part_lead = { PARTY = te_pa_cm_party3 LEAD = te_pa_cm_lead3 SH = te_pa_cm_sh3 }
 		if = {
 			limit = { NOT = { exists = scope:te_pa_cm_bet_ig } }
 			clear_saved_scope = te_pa_cm_party
 			clear_saved_scope = te_pa_cm_party2
 			clear_saved_scope = te_pa_cm_lead2
+			clear_saved_scope = te_pa_cm_party3
+			clear_saved_scope = te_pa_cm_lead3
+			set_variable = { name = te_pa_cm_sh value = 1 }
+			set_variable = { name = te_pa_cm_sh2 value = 0 }
+			set_variable = { name = te_pa_cm_sh3 value = 0 }
 		}
 	}
 	# The third pass's laws track (L1): a campaign for a law's money (te_pa_cm_camp) outside an election campaign goes
@@ -457,6 +466,7 @@ te_pa_cm_pick = {
 			NOT = { exists = scope:te_pa_cm_ig }
 			NOT = { exists = scope:te_pa_cm_mv }
 		}
+		clear_saved_scope = te_pa_cm_rl
 		scope:te_pa_home = {
 			if = {
 				limit = { any_interest_group = { te_pa_ig_side_value > 0 } }
@@ -465,48 +475,221 @@ te_pa_cm_pick = {
 					order_by = te_pa_ig_side_value
 					position = 0
 					check_range_bounds = no
-					save_scope_as = te_pa_cm_ig
+					save_scope_as = te_pa_cm_rl
 				}
 			}
 		}
-		# pa7: the split's other part, its executive's own group, where the group its law asks for is another.
-		if = {
-			limit = { exists = scope:te_pa_cm_ig }
-			set_variable = { name = te_pa_cm_why value = 1 }
-			executive ?= { interest_group ?= { save_scope_as = te_pa_cm_ig2 } }
-			if = {
-				limit = { scope:te_pa_cm_ig2 ?= { this = scope:te_pa_cm_ig } }
-				clear_saved_scope = te_pa_cm_ig2
-				set_variable = { name = te_pa_cm_why value = 6 }
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:te_pa_cm_ig } }
-			executive ?= { interest_group ?= { save_scope_as = te_pa_cm_ig } }
-			set_variable = { name = te_pa_cm_why value = te_pa_cm_why_exec_value }
-		}
+		te_pa_cm_roles = yes
+		te_pa_cm_shares = { L = te_pa_cm_rl O = te_pa_cm_ro E = te_pa_cm_re A = te_pa_cm_ig B = te_pa_cm_ig2 C = te_pa_cm_ig3 }
 		scope:te_pa_cm_ig ?= { save_scope_as = te_pa_cm_bet_ig }
 	}
-	set_variable = { name = te_pa_cm_sh value = te_pa_cm_share_a_value }
+}
+
+# Company scope, inside te_pa_cm_pick. The split's other two roles as groups: its executive's own
+# (scope:te_pa_cm_re) and its owners' (scope:te_pa_cm_ro: te_pa_own_ig, while it is a group of its home country;
+# else its executive's, the owner's fifth step).
+te_pa_cm_roles = {
+	clear_saved_scope = te_pa_cm_ro
+	clear_saved_scope = te_pa_cm_re
+	executive ?= { interest_group ?= { save_scope_as = te_pa_cm_re } }
+	var:te_pa_own_ig ?= {
+		if = {
+			limit = { owner ?= scope:te_pa_home }
+			save_scope_as = te_pa_cm_ro
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:te_pa_cm_ro } }
+		scope:te_pa_cm_re ?= { save_scope_as = te_pa_cm_ro }
+	}
+}
+
+# Company scope, inside te_pa_cm_pick. The split's shares and parts (the owner's three ways): the roles are scope:$L$
+# (the side its law asks for), $O$ (its owners') and $E$ (its executive's), each a group or a party or missing. The
+# lead (the law's side while its goal is about the law, te_pa_cm_goal_fits_law; its owners' otherwise) takes
+# te_pa_cm_share_lead and each other role te_pa_cm_share_other; a missing role's share goes to the lead, and with the
+# lead missing the whole is split evenly between the roles there are. Two or three roles that are one group (or party)
+# add their shares and their marks (1 the law's side, 2 its owners', 4 its executive's). The parts are then saved as
+# $A$, $B$ and $C$, the lead's first (or, its role merged into another, that one), then the law's side, its owners'
+# and its executive's, each with its share (te_pa_cm_sh, _sh2, _sh3) and its marks (te_pa_cm_why, _why2, _why3).
+# te_pa_cm_nl says why the law's side is missing: 1 a law is at stake that no group takes its side on, 2 none is.
+te_pa_cm_shares = {
+	set_variable = { name = te_pa_cm_nr value = 0 }
+	set_variable = { name = te_pa_cm_sl value = 0 }
+	set_variable = { name = te_pa_cm_so value = 0 }
+	set_variable = { name = te_pa_cm_se value = 0 }
+	set_variable = { name = te_pa_cm_ml value = 1 }
+	set_variable = { name = te_pa_cm_mo value = 2 }
+	set_variable = { name = te_pa_cm_me value = 4 }
+	if = {
+		limit = { exists = scope:$L$ }
+		change_variable = { name = te_pa_cm_nr add = 1 }
+	}
+	else = {
+		set_variable = { name = te_pa_cm_nl value = te_pa_cm_nl_value }
+	}
+	if = {
+		limit = { exists = scope:$O$ }
+		change_variable = { name = te_pa_cm_nr add = 1 }
+	}
+	if = {
+		limit = { exists = scope:$E$ }
+		change_variable = { name = te_pa_cm_nr add = 1 }
+	}
+	if = {
+		limit = {
+			te_pa_cm_goal_fits_law > 0
+			exists = scope:$L$
+		}
+		set_variable = { name = te_pa_cm_sl value = te_pa_cm_lead_share_value }
+		if = {
+			limit = { exists = scope:$O$ }
+			set_variable = { name = te_pa_cm_so value = te_pa_cm_share_other }
+		}
+		if = {
+			limit = { exists = scope:$E$ }
+			set_variable = { name = te_pa_cm_se value = te_pa_cm_share_other }
+		}
+	}
+	else_if = {
+		limit = {
+			te_pa_cm_goal_fits_law <= 0
+			exists = scope:$O$
+		}
+		set_variable = { name = te_pa_cm_so value = te_pa_cm_lead_share_value }
+		if = {
+			limit = { exists = scope:$L$ }
+			set_variable = { name = te_pa_cm_sl value = te_pa_cm_share_other }
+		}
+		if = {
+			limit = { exists = scope:$E$ }
+			set_variable = { name = te_pa_cm_se value = te_pa_cm_share_other }
+		}
+	}
+	else = {
+		if = {
+			limit = { exists = scope:$L$ }
+			set_variable = { name = te_pa_cm_sl value = te_pa_cm_even_share_value }
+		}
+		if = {
+			limit = { exists = scope:$O$ }
+			set_variable = { name = te_pa_cm_so value = te_pa_cm_even_share_value }
+		}
+		if = {
+			limit = { exists = scope:$E$ }
+			set_variable = { name = te_pa_cm_se value = te_pa_cm_even_share_value }
+		}
+	}
+	# One group in two roles or three: one part, its shares added.
+	if = {
+		limit = {
+			exists = scope:$O$
+			scope:$L$ ?= { this = scope:$O$ }
+		}
+		change_variable = { name = te_pa_cm_sl add = var:te_pa_cm_so }
+		change_variable = { name = te_pa_cm_ml add = 2 }
+		clear_saved_scope = $O$
+	}
+	if = {
+		limit = {
+			exists = scope:$E$
+			scope:$L$ ?= { this = scope:$E$ }
+		}
+		change_variable = { name = te_pa_cm_sl add = var:te_pa_cm_se }
+		change_variable = { name = te_pa_cm_ml add = 4 }
+		clear_saved_scope = $E$
+	}
+	if = {
+		limit = {
+			exists = scope:$E$
+			scope:$O$ ?= { this = scope:$E$ }
+		}
+		change_variable = { name = te_pa_cm_so add = var:te_pa_cm_se }
+		change_variable = { name = te_pa_cm_mo add = 4 }
+		clear_saved_scope = $E$
+	}
+	# The parts: the lead's first, then the rest in their order.
+	if = {
+		limit = { te_pa_cm_goal_fits_law <= 0 }
+		te_pa_cm_slot_put = { G = $O$ S = te_pa_cm_so M = te_pa_cm_mo A = $A$ B = $B$ C = $C$ }
+	}
+	te_pa_cm_slot_put = { G = $L$ S = te_pa_cm_sl M = te_pa_cm_ml A = $A$ B = $B$ C = $C$ }
+	te_pa_cm_slot_put = { G = $O$ S = te_pa_cm_so M = te_pa_cm_mo A = $A$ B = $B$ C = $C$ }
+	te_pa_cm_slot_put = { G = $E$ S = te_pa_cm_se M = te_pa_cm_me A = $A$ B = $B$ C = $C$ }
+	remove_variable = te_pa_cm_nr
+	remove_variable = te_pa_cm_sl
+	remove_variable = te_pa_cm_so
+	remove_variable = te_pa_cm_se
+	remove_variable = te_pa_cm_ml
+	remove_variable = te_pa_cm_mo
+	remove_variable = te_pa_cm_me
+}
+
+# Company scope, inside te_pa_cm_shares: role scope:$G$ (its share var:$S$, its marks var:$M$) into the first free part
+# of $A$, $B$ and $C$, unless it is one already.
+te_pa_cm_slot_put = {
+	if = {
+		limit = {
+			exists = scope:$G$
+			NOT = { scope:$A$ ?= { this = scope:$G$ } }
+			NOT = { scope:$B$ ?= { this = scope:$G$ } }
+			NOT = { scope:$C$ ?= { this = scope:$G$ } }
+		}
+		if = {
+			limit = { NOT = { exists = scope:$A$ } }
+			scope:$G$ = { save_scope_as = $A$ }
+			set_variable = { name = te_pa_cm_sh value = var:$S$ }
+			set_variable = { name = te_pa_cm_why value = var:$M$ }
+		}
+		else_if = {
+			limit = { NOT = { exists = scope:$B$ } }
+			scope:$G$ = { save_scope_as = $B$ }
+			set_variable = { name = te_pa_cm_sh2 value = var:$S$ }
+			set_variable = { name = te_pa_cm_why2 value = var:$M$ }
+		}
+		else = {
+			scope:$G$ = { save_scope_as = $C$ }
+			set_variable = { name = te_pa_cm_sh3 value = var:$S$ }
+			set_variable = { name = te_pa_cm_why3 value = var:$M$ }
+		}
+	}
+}
+
+# Company scope, inside te_pa_cm_pick: a campaign part's party (scope:$PARTY$) and its largest member, the group its
+# ledger line names (scope:$LEAD$). A party with no member gives its share (var:$SH$) to the first part.
+te_pa_cm_part_lead = {
+	scope:$PARTY$ ?= {
+		ordered_member = {
+			order_by = ig_clout
+			position = 0
+			check_range_bounds = no
+			save_scope_as = $LEAD$
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:$PARTY$
+			NOT = { exists = scope:$LEAD$ }
+		}
+		change_variable = { name = te_pa_cm_sh add = var:$SH$ }
+		set_variable = { name = $SH$ value = 0 }
+		clear_saved_scope = $PARTY$
+	}
 }
 
 # Company scope, a spend made (scope:te_pa_cm_bet_ig the group). The ledger's lines: the open part (verb OPEN, 43 a
 # campaign or 44 patronage), and the secret part with its author unknown, each with its sum and the group.
-# pa7, the split: the second part's group (scope:$TWO$, te_pa_cm_ig2 or a party's largest member te_pa_cm_lead2) is
-# named on the same line (te_pa_l_ig2, with both parts' shares, te_pa_l_sh and te_pa_l_sh2), so a spend still writes
-# one line and the ledger keeps one a firm and pair of groups (te_pa_cm_line), not two a spend: routine money stays
-# quiet (second pass § 6.7). te_pa_cm_n2 is the second group's number on the firm, 0 with none.
+# pa7, the split: the second and third parts' groups (scope:$TWO$ and scope:$THREE$, te_pa_cm_ig2 and _ig3 or the
+# parties' largest members te_pa_cm_lead2 and _lead3) are named on the same line (te_pa_l_ig2, te_pa_l_ig3, with the
+# parts' shares, te_pa_l_sh, _sh2, _sh3, and their marks, te_pa_l_r1, _r2, _r3, and the law at stake, te_pa_l_law, or
+# te_pa_l_trade 1 for the trade policy), so a spend still writes one line and the ledger keeps one a firm and split,
+# not three a spend: routine money stays quiet (second pass § 6.7). te_pa_cm_n2 and te_pa_cm_n3 are the second and
+# third groups' numbers on the firm, 0 with none.
 te_pa_cm_lines = {
 	clear_saved_scope = te_pa_cm_n
 	scope:te_pa_cm_bet_ig ?= { save_scope_value_as = { name = te_pa_cm_n value = te_pa_gen_ig_n } }
-	clear_saved_scope = te_pa_cm_n2s
-	scope:$TWO$ ?= { save_scope_value_as = { name = te_pa_cm_n2s value = te_pa_gen_ig_n } }
-	set_variable = { name = te_pa_cm_n2 value = 0 }
-	set_variable = { name = te_pa_cm_sh2 value = te_pa_cm_sh_b_value }
-	if = {
-		limit = { exists = scope:te_pa_cm_n2s }
-		set_variable = { name = te_pa_cm_n2 value = scope:te_pa_cm_n2s }
-	}
+	te_pa_cm_line_n = { WHO = $TWO$ N = te_pa_cm_n2 }
+	te_pa_cm_line_n = { WHO = $THREE$ N = te_pa_cm_n3 }
 	if = {
 		limit = { var:te_pa_cm_open > 0 }
 		te_pa_cm_line = { VERB = $OPEN$ KNOWN = 1 SIZE = te_pa_cm_open }
@@ -517,10 +700,17 @@ te_pa_cm_lines = {
 	}
 }
 
-# Second pass § 6.7: the line replaces the firm's newest of the same verb, known flag and group (its target), the
-# sums added (te_pa_ledger_add_replacing). pa7: only where that line names the same second group, or none as this
-# spend (te_pa_cm_l_two_gap 0); a spend whose second group changed writes a line of its own, so no line adds money
-# that went to another group to the one it names (te_pa_cm_line_prev finds the line the writer would rewrite).
+# Company scope, inside te_pa_cm_lines: a part's group's number on the firm (var:$N$), 0 with none.
+te_pa_cm_line_n = {
+	set_variable = { name = $N$ value = 0 }
+	clear_saved_scope = te_pa_cm_nx
+	scope:$WHO$ ?= { save_scope_value_as = { name = te_pa_cm_nx value = te_pa_gen_ig_n } }
+	if = {
+		limit = { exists = scope:te_pa_cm_nx }
+		set_variable = { name = $N$ value = scope:te_pa_cm_nx }
+	}
+}
+
 te_pa_cm_line = {
 	save_scope_as = te_pa_l_actor
 	save_scope_as = te_pa_cm_line_firm
@@ -534,8 +724,12 @@ te_pa_cm_line = {
 				OR = {
 					te_pa_cm_l_two_gap > 0.5
 					te_pa_cm_l_two_gap < -0.5
+					te_pa_cm_l_three_gap > 0.5
+					te_pa_cm_l_three_gap < -0.5
 					te_pa_cm_l_sh_gap > 0.01
 					te_pa_cm_l_sh_gap < -0.01
+					te_pa_cm_l_sh2_gap > 0.01
+					te_pa_cm_l_sh2_gap < -0.01
 				}
 			}
 		}
@@ -554,16 +748,44 @@ te_pa_cm_line = {
 		}
 		scope:te_pa_l_new = { set_variable = { name = te_pa_l_ig value = scope:te_pa_cm_n } }
 	}
-	# pa7: the split's shares and second group (te_pa_ledger_split names them), or none.
+	# pa7: the split's parts (te_pa_ledger_split names them), or none: groups, shares, marks and the law at stake.
 	scope:te_pa_l_new ?= {
 		te_pa_drop = { VAR = te_pa_l_ig2 }
+		te_pa_drop = { VAR = te_pa_l_ig3 }
 		te_pa_drop = { VAR = te_pa_l_sh }
 		te_pa_drop = { VAR = te_pa_l_sh2 }
+		te_pa_drop = { VAR = te_pa_l_sh3 }
+		te_pa_drop = { VAR = te_pa_l_r1 }
+		te_pa_drop = { VAR = te_pa_l_r2 }
+		te_pa_drop = { VAR = te_pa_l_r3 }
+		te_pa_drop = { VAR = te_pa_l_trade }
+		te_pa_drop = { VAR = te_pa_l_law }
 		if = {
 			limit = { scope:te_pa_cm_line_firm = { var:te_pa_cm_n2 > 0 } }
 			set_variable = { name = te_pa_l_ig2 value = scope:te_pa_cm_line_firm.var:te_pa_cm_n2 }
 			set_variable = { name = te_pa_l_sh value = scope:te_pa_cm_line_firm.var:te_pa_cm_sh }
 			set_variable = { name = te_pa_l_sh2 value = scope:te_pa_cm_line_firm.var:te_pa_cm_sh2 }
+			set_variable = { name = te_pa_l_r1 value = scope:te_pa_cm_line_firm.var:te_pa_cm_why }
+			set_variable = { name = te_pa_l_r2 value = scope:te_pa_cm_line_firm.var:te_pa_cm_why2 }
+			if = {
+				limit = { scope:te_pa_cm_line_firm = { var:te_pa_cm_n3 > 0 } }
+				set_variable = { name = te_pa_l_ig3 value = scope:te_pa_cm_line_firm.var:te_pa_cm_n3 }
+				set_variable = { name = te_pa_l_sh3 value = scope:te_pa_cm_line_firm.var:te_pa_cm_sh3 }
+				set_variable = { name = te_pa_l_r3 value = scope:te_pa_cm_line_firm.var:te_pa_cm_why3 }
+			}
+			if = {
+				limit = { scope:te_pa_cm_line_firm = { var:te_pa_stake_trade ?= 1 } }
+				set_variable = { name = te_pa_l_trade value = 1 }
+			}
+			else_if = {
+				limit = {
+					scope:te_pa_cm_line_firm = {
+						has_variable = te_pa_stake_law
+						var:te_pa_stake_law > 0
+					}
+				}
+				set_variable = { name = te_pa_l_law value = scope:te_pa_cm_line_firm.var:te_pa_stake_law }
+			}
 		}
 	}
 }
@@ -766,30 +988,18 @@ te_pa_pu_clear_one = {
 }
 
 # pa7. Company scope, a patronage spend made: the firm's record of its split, for the Politics section's hover
-# (te_pa_pv_slot reads it): the groups' numbers (te_pa_cmx_a the first pick, te_pa_cmx_b the second, unset with
-# none), the first's share and why (te_pa_cmx_sh, te_pa_cmx_why), and its law at stake (te_pa_cmx_law, _sign,
-# _trade, te_pa_stake_pick's).
+# (te_pa_pv_slot reads it): the parts' groups' numbers (te_pa_cmx_a, _b, _c, unset with none), their shares
+# (te_pa_cmx_sh_a, _b, _c) and their marks (te_pa_cmx_why_a, _b, _c: 1 the side its law asks for, 2 its owners',
+# 4 its executive's, added where one group is two or three; 8 the government's side), why it has no part for its law
+# (te_pa_cmx_nl, te_pa_cm_nl's) and its law at stake (te_pa_cmx_law, _sign, _trade, te_pa_stake_pick's).
 te_pa_cm_split_note = {
-	te_pa_drop = { VAR = te_pa_cmx_a }
-	te_pa_drop = { VAR = te_pa_cmx_b }
-	clear_saved_scope = te_pa_cmx_n
-	scope:te_pa_cm_ig ?= { save_scope_value_as = { name = te_pa_cmx_n value = te_pa_gen_ig_n } }
+	te_pa_cm_note_part = { WHO = te_pa_cm_ig N = a SH = te_pa_cm_sh WHY = te_pa_cm_why }
+	te_pa_cm_note_part = { WHO = te_pa_cm_ig2 N = b SH = te_pa_cm_sh2 WHY = te_pa_cm_why2 }
+	te_pa_cm_note_part = { WHO = te_pa_cm_ig3 N = c SH = te_pa_cm_sh3 WHY = te_pa_cm_why3 }
+	set_variable = { name = te_pa_cmx_nl value = 0 }
 	if = {
-		limit = { exists = scope:te_pa_cmx_n }
-		set_variable = { name = te_pa_cmx_a value = scope:te_pa_cmx_n }
-	}
-	clear_saved_scope = te_pa_cmx_n2
-	scope:te_pa_cm_ig2 ?= { save_scope_value_as = { name = te_pa_cmx_n2 value = te_pa_gen_ig_n } }
-	if = {
-		limit = { exists = scope:te_pa_cmx_n2 }
-		set_variable = { name = te_pa_cmx_b value = scope:te_pa_cmx_n2 }
-	}
-	set_variable = { name = te_pa_cmx_sh value = te_pa_cm_sh_a_value }
-	set_variable = { name = te_pa_cmx_sh2 value = te_pa_cm_sh_b_value }
-	set_variable = { name = te_pa_cmx_why value = 0 }
-	if = {
-		limit = { has_variable = te_pa_cm_why }
-		set_variable = { name = te_pa_cmx_why value = var:te_pa_cm_why }
+		limit = { has_variable = te_pa_cm_nl }
+		set_variable = { name = te_pa_cmx_nl value = var:te_pa_cm_nl }
 	}
 	set_variable = { name = te_pa_cmx_law value = 0 }
 	set_variable = { name = te_pa_cmx_sign value = 1 }
@@ -805,6 +1015,28 @@ te_pa_cm_split_note = {
 	if = {
 		limit = { var:te_pa_stake_trade ?= 1 }
 		set_variable = { name = te_pa_cmx_trade value = 1 }
+	}
+}
+
+# Company scope, inside te_pa_cm_split_note: one part's record (scope:$WHO$ its group, var:$SH$ its share, var:$WHY$
+# its marks), or none.
+te_pa_cm_note_part = {
+	te_pa_drop = { VAR = te_pa_cmx_$N$ }
+	set_variable = { name = te_pa_cmx_sh_$N$ value = 0 }
+	set_variable = { name = te_pa_cmx_why_$N$ value = 0 }
+	clear_saved_scope = te_pa_cmx_n
+	scope:$WHO$ ?= { save_scope_value_as = { name = te_pa_cmx_n value = te_pa_gen_ig_n } }
+	if = {
+		limit = { exists = scope:te_pa_cmx_n }
+		set_variable = { name = te_pa_cmx_$N$ value = scope:te_pa_cmx_n }
+		if = {
+			limit = { has_variable = $SH$ }
+			set_variable = { name = te_pa_cmx_sh_$N$ value = var:$SH$ }
+		}
+		if = {
+			limit = { has_variable = $WHY$ }
+			set_variable = { name = te_pa_cmx_why_$N$ value = var:$WHY$ }
+		}
 	}
 }
 
@@ -978,12 +1210,23 @@ te_pa_pv_firms = {
 	}
 }
 
+# Container scope, a Politics row (te_pa_pv_slot, scope:te_pa_pv_pick patron K): where part P of its last patronage
+# spend went to the row's group (number N), that part's marks and share are patron K's reason and share
+# (te_pa_pv_r<K>, te_pa_pv_x<K>).
+te_pa_pv_slot_part = {
+	if = {
+		limit = { scope:te_pa_pv_pick = { var:te_pa_cmx_$P$ ?= $N$ } }
+		set_variable = { name = te_pa_pv_r$K$ value = scope:te_pa_pv_pick.var:te_pa_cmx_why_$P$ }
+		set_variable = { name = te_pa_pv_x$K$ value = scope:te_pa_pv_pick.var:te_pa_cmx_sh_$P$ }
+	}
+}
+
 # Place K (position POS, K - 1) is taken only when K firms have a record for the group, as the sides' places are
 # (te_pa_side_top_one: a position past the list's end takes its last firm again). Its firm (te_pa_pv_f<K>), its share
 # of the group's total (te_pa_pv_u<K>), and why its money goes there by its last patronage spend (te_pa_cm_split_note):
-# te_pa_pv_r<K> its first pick's reason (te_pa_cm_why's codes) where the group was its first pick, 2 where it was the
-# second, its executive's own, 0 where it was neither (earlier money, fading); te_pa_pv_x<K> that part's share of its
-# money; its law at stake (te_pa_pv_s<K> the law's number, te_pa_pv_g<K> the side, te_pa_pv_t<K> 1 for the trade
+# te_pa_pv_r<K> the marks of the part that went to the group (1 the side its law asks for, 2 its owners', 4 its
+# executive's, added; 8 the government's side), 0 where none did (earlier money, fading); te_pa_pv_x<K> that part's
+# share of its money; te_pa_pv_l<K> why it has no part for its law (te_pa_cm_nl's codes); its law at stake (te_pa_pv_s<K> the law's number, te_pa_pv_g<K> the side, te_pa_pv_t<K> 1 for the trade
 # policy), which the hover names (te_pa_pv_why_<K>, te_pa_pv_side_<K>, te_pa_pv_law_<K>).
 te_pa_pv_slot = {
 	clear_saved_scope = te_pa_pv_pick
@@ -1015,15 +1258,13 @@ te_pa_pv_slot = {
 			set_variable = { name = te_pa_pv_s$K$ value = 0 }
 			set_variable = { name = te_pa_pv_g$K$ value = 1 }
 			set_variable = { name = te_pa_pv_t$K$ value = 0 }
+			set_variable = { name = te_pa_pv_l$K$ value = 0 }
+			te_pa_pv_slot_part = { N = $N$ K = $K$ P = a }
+			te_pa_pv_slot_part = { N = $N$ K = $K$ P = b }
+			te_pa_pv_slot_part = { N = $N$ K = $K$ P = c }
 			if = {
-				limit = { scope:te_pa_pv_pick = { var:te_pa_cmx_a ?= $N$ } }
-				set_variable = { name = te_pa_pv_r$K$ value = scope:te_pa_pv_pick.var:te_pa_cmx_why }
-				set_variable = { name = te_pa_pv_x$K$ value = scope:te_pa_pv_pick.var:te_pa_cmx_sh }
-			}
-			else_if = {
-				limit = { scope:te_pa_pv_pick = { var:te_pa_cmx_b ?= $N$ } }
-				set_variable = { name = te_pa_pv_r$K$ value = 2 }
-				set_variable = { name = te_pa_pv_x$K$ value = scope:te_pa_pv_pick.var:te_pa_cmx_sh2 }
+				limit = { scope:te_pa_pv_pick = { has_variable = te_pa_cmx_nl } }
+				set_variable = { name = te_pa_pv_l$K$ value = scope:te_pa_pv_pick.var:te_pa_cmx_nl }
 			}
 			if = {
 				limit = { scope:te_pa_pv_pick = { has_variable = te_pa_cmx_law } }
@@ -1633,16 +1874,26 @@ te_pa_politics_clear = {
 	te_pa_gen_pu_clear = yes
 	te_pa_drop = { VAR = te_pa_cmx_a }
 	te_pa_drop = { VAR = te_pa_cmx_b }
-	te_pa_drop = { VAR = te_pa_cmx_sh }
-	te_pa_drop = { VAR = te_pa_cmx_sh2 }
-	te_pa_drop = { VAR = te_pa_cmx_why }
+	te_pa_drop = { VAR = te_pa_cmx_c }
+	te_pa_drop = { VAR = te_pa_cmx_sh_a }
+	te_pa_drop = { VAR = te_pa_cmx_sh_b }
+	te_pa_drop = { VAR = te_pa_cmx_sh_c }
+	te_pa_drop = { VAR = te_pa_cmx_why_a }
+	te_pa_drop = { VAR = te_pa_cmx_why_b }
+	te_pa_drop = { VAR = te_pa_cmx_why_c }
+	te_pa_drop = { VAR = te_pa_cmx_nl }
 	te_pa_drop = { VAR = te_pa_cmx_law }
 	te_pa_drop = { VAR = te_pa_cmx_sign }
 	te_pa_drop = { VAR = te_pa_cmx_trade }
 	te_pa_drop = { VAR = te_pa_cm_sh }
 	te_pa_drop = { VAR = te_pa_cm_sh2 }
+	te_pa_drop = { VAR = te_pa_cm_sh3 }
 	te_pa_drop = { VAR = te_pa_cm_why }
+	te_pa_drop = { VAR = te_pa_cm_why2 }
+	te_pa_drop = { VAR = te_pa_cm_why3 }
+	te_pa_drop = { VAR = te_pa_cm_nl }
 	te_pa_drop = { VAR = te_pa_cm_n2 }
+	te_pa_drop = { VAR = te_pa_cm_n3 }
 	te_pa_drop = { VAR = te_pa_bet_ig }
 	te_pa_drop = { VAR = te_pa_bet_form }
 	te_pa_drop = { VAR = te_pa_bet_out }

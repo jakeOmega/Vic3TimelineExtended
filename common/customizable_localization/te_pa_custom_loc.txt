@@ -2369,101 +2369,386 @@ te_pa_pol_row_gov_text = {
 	}
 }
 
-# pa7, the split (te_pa_cm_pick): a Politics row's patron K (te_pa_pv_slot), why its money goes to the row's group:
-# te_pa_pv_r<K> 1 the side its law asks for, 2 its executive's own (the split's second part), 3 its executive's as no
-# group takes its side on its law, 4 its executive's as it has no law at stake, 5 the government's side, 6 the side its
-# law asks for, which is its executive's own too, 0 earlier money, fading. The side's words are te_pa_pv_side_<K>'s.
+# pa7, the split in three (te_pa_cm_pick): a Politics row's patron K (te_pa_pv_slot), why its money goes to the row's
+# group, by the marks of the part that went there (te_pa_pv_r<K>: 1 the side its law asks for, 2 its owners' group, 4
+# its executive's own, added where one group is two or three; 8 the government's side; 0 earlier money, fading): its
+# share in words (te_pa_pv_shw_<K>), its roles (te_pa_pv_role_<K>; the side's words are te_pa_pv_side_<K>'s) and, with
+# no part for its law, why (te_pa_pv_nl_<K>, te_pa_pv_l<K>: 1 no group takes its side on its law, 2 none at stake).
+
 te_pa_pv_why_1 = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { var:te_pa_pv_r1 ?= 1 }
-		localization_key = te_pa_pv_why_1_law
-	}
-	text = {
-		trigger = { var:te_pa_pv_r1 ?= 2 }
-		localization_key = te_pa_pv_why_1_exec
-	}
-	text = {
-		trigger = { var:te_pa_pv_r1 ?= 3 }
-		localization_key = te_pa_pv_why_nolaw
-	}
-	text = {
-		trigger = { var:te_pa_pv_r1 ?= 4 }
-		localization_key = te_pa_pv_why_nostake
-	}
-	text = {
-		trigger = { var:te_pa_pv_r1 ?= 5 }
+		trigger = { var:te_pa_pv_r1 ?= 8 }
 		localization_key = te_pa_pv_why_gov
 	}
 	text = {
+		trigger = { var:te_pa_pv_r1 ?= 1 }
+		localization_key = te_pa_pv_why_1_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 2 }
+		localization_key = te_pa_pv_why_1_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 3 }
+		localization_key = te_pa_pv_why_1_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 4 }
+		localization_key = te_pa_pv_why_1_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 5 }
+		localization_key = te_pa_pv_why_1_part
+	}
+	text = {
 		trigger = { var:te_pa_pv_r1 ?= 6 }
-		localization_key = te_pa_pv_why_1_both
+		localization_key = te_pa_pv_why_1_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 7 }
+		localization_key = te_pa_pv_why_1_part
 	}
 	text = {
 		localization_key = te_pa_pv_why_old
 	}
 }
+
 te_pa_pv_why_2 = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { var:te_pa_pv_r2 ?= 1 }
-		localization_key = te_pa_pv_why_2_law
-	}
-	text = {
-		trigger = { var:te_pa_pv_r2 ?= 2 }
-		localization_key = te_pa_pv_why_2_exec
-	}
-	text = {
-		trigger = { var:te_pa_pv_r2 ?= 3 }
-		localization_key = te_pa_pv_why_nolaw
-	}
-	text = {
-		trigger = { var:te_pa_pv_r2 ?= 4 }
-		localization_key = te_pa_pv_why_nostake
-	}
-	text = {
-		trigger = { var:te_pa_pv_r2 ?= 5 }
+		trigger = { var:te_pa_pv_r2 ?= 8 }
 		localization_key = te_pa_pv_why_gov
 	}
 	text = {
+		trigger = { var:te_pa_pv_r2 ?= 1 }
+		localization_key = te_pa_pv_why_2_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 2 }
+		localization_key = te_pa_pv_why_2_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 3 }
+		localization_key = te_pa_pv_why_2_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 4 }
+		localization_key = te_pa_pv_why_2_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 5 }
+		localization_key = te_pa_pv_why_2_part
+	}
+	text = {
 		trigger = { var:te_pa_pv_r2 ?= 6 }
-		localization_key = te_pa_pv_why_2_both
+		localization_key = te_pa_pv_why_2_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 7 }
+		localization_key = te_pa_pv_why_2_part
 	}
 	text = {
 		localization_key = te_pa_pv_why_old
 	}
 }
+
 te_pa_pv_why_3 = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { var:te_pa_pv_r3 ?= 1 }
-		localization_key = te_pa_pv_why_3_law
-	}
-	text = {
-		trigger = { var:te_pa_pv_r3 ?= 2 }
-		localization_key = te_pa_pv_why_3_exec
-	}
-	text = {
-		trigger = { var:te_pa_pv_r3 ?= 3 }
-		localization_key = te_pa_pv_why_nolaw
-	}
-	text = {
-		trigger = { var:te_pa_pv_r3 ?= 4 }
-		localization_key = te_pa_pv_why_nostake
-	}
-	text = {
-		trigger = { var:te_pa_pv_r3 ?= 5 }
+		trigger = { var:te_pa_pv_r3 ?= 8 }
 		localization_key = te_pa_pv_why_gov
 	}
 	text = {
+		trigger = { var:te_pa_pv_r3 ?= 1 }
+		localization_key = te_pa_pv_why_3_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 2 }
+		localization_key = te_pa_pv_why_3_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 3 }
+		localization_key = te_pa_pv_why_3_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 4 }
+		localization_key = te_pa_pv_why_3_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 5 }
+		localization_key = te_pa_pv_why_3_part
+	}
+	text = {
 		trigger = { var:te_pa_pv_r3 ?= 6 }
-		localization_key = te_pa_pv_why_3_both
+		localization_key = te_pa_pv_why_3_part
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 7 }
+		localization_key = te_pa_pv_why_3_part
 	}
 	text = {
 		localization_key = te_pa_pv_why_old
+	}
+}
+
+te_pa_pv_role_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 1 }
+		localization_key = te_pa_pv_role_1_l
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 2 }
+		localization_key = te_pa_pv_role_o
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 3 }
+		localization_key = te_pa_pv_role_1_lo
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 4 }
+		localization_key = te_pa_pv_role_e
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 5 }
+		localization_key = te_pa_pv_role_1_le
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 6 }
+		localization_key = te_pa_pv_role_oe
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 7 }
+		localization_key = te_pa_pv_role_1_loe
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+te_pa_pv_role_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 1 }
+		localization_key = te_pa_pv_role_2_l
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 2 }
+		localization_key = te_pa_pv_role_o
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 3 }
+		localization_key = te_pa_pv_role_2_lo
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 4 }
+		localization_key = te_pa_pv_role_e
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 5 }
+		localization_key = te_pa_pv_role_2_le
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 6 }
+		localization_key = te_pa_pv_role_oe
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 7 }
+		localization_key = te_pa_pv_role_2_loe
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+te_pa_pv_role_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 1 }
+		localization_key = te_pa_pv_role_3_l
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 2 }
+		localization_key = te_pa_pv_role_o
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 3 }
+		localization_key = te_pa_pv_role_3_lo
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 4 }
+		localization_key = te_pa_pv_role_e
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 5 }
+		localization_key = te_pa_pv_role_3_le
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 6 }
+		localization_key = te_pa_pv_role_oe
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 7 }
+		localization_key = te_pa_pv_role_3_loe
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+te_pa_pv_nl_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_l1 ?= 1 }
+		localization_key = te_pa_pv_why_nolaw
+	}
+	text = {
+		trigger = { var:te_pa_pv_l1 ?= 2 }
+		localization_key = te_pa_pv_why_nostake
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+te_pa_pv_nl_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_l2 ?= 1 }
+		localization_key = te_pa_pv_why_nolaw
+	}
+	text = {
+		trigger = { var:te_pa_pv_l2 ?= 2 }
+		localization_key = te_pa_pv_why_nostake
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+te_pa_pv_nl_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_l3 ?= 1 }
+		localization_key = te_pa_pv_why_nolaw
+	}
+	text = {
+		trigger = { var:te_pa_pv_l3 ?= 2 }
+		localization_key = te_pa_pv_why_nostake
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# A share in words where it is all, three quarters, half or a quarter of the money; otherwise its percentage.
+
+te_pa_pv_shw_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_x1 >= 0.99 }
+		localization_key = te_pa_shw_all
+	}
+	text = {
+		trigger = {
+			var:te_pa_pv_x1 >= 0.74
+			var:te_pa_pv_x1 <= 0.76
+		}
+		localization_key = te_pa_shw_3q
+	}
+	text = {
+		trigger = {
+			var:te_pa_pv_x1 >= 0.49
+			var:te_pa_pv_x1 <= 0.51
+		}
+		localization_key = te_pa_shw_half
+	}
+	text = {
+		trigger = {
+			var:te_pa_pv_x1 >= 0.24
+			var:te_pa_pv_x1 <= 0.26
+		}
+		localization_key = te_pa_shw_q
+	}
+	text = {
+		localization_key = te_pa_pv_shw_1_pct
+	}
+}
+
+te_pa_pv_shw_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_x2 >= 0.99 }
+		localization_key = te_pa_shw_all
+	}
+	text = {
+		trigger = {
+			var:te_pa_pv_x2 >= 0.74
+			var:te_pa_pv_x2 <= 0.76
+		}
+		localization_key = te_pa_shw_3q
+	}
+	text = {
+		trigger = {
+			var:te_pa_pv_x2 >= 0.49
+			var:te_pa_pv_x2 <= 0.51
+		}
+		localization_key = te_pa_shw_half
+	}
+	text = {
+		trigger = {
+			var:te_pa_pv_x2 >= 0.24
+			var:te_pa_pv_x2 <= 0.26
+		}
+		localization_key = te_pa_shw_q
+	}
+	text = {
+		localization_key = te_pa_pv_shw_2_pct
+	}
+}
+
+te_pa_pv_shw_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_x3 >= 0.99 }
+		localization_key = te_pa_shw_all
+	}
+	text = {
+		trigger = {
+			var:te_pa_pv_x3 >= 0.74
+			var:te_pa_pv_x3 <= 0.76
+		}
+		localization_key = te_pa_shw_3q
+	}
+	text = {
+		trigger = {
+			var:te_pa_pv_x3 >= 0.49
+			var:te_pa_pv_x3 <= 0.51
+		}
+		localization_key = te_pa_shw_half
+	}
+	text = {
+		trigger = {
+			var:te_pa_pv_x3 >= 0.24
+			var:te_pa_pv_x3 <= 0.26
+		}
+		localization_key = te_pa_shw_q
+	}
+	text = {
+		localization_key = te_pa_pv_shw_3_pct
 	}
 }
 
@@ -2536,11 +2821,26 @@ te_pa_pv_side_3 = {
 	}
 }
 
-# pa7, the split: a ledger line of campaign money (43) or patronage (44) that a firm split between two groups names
-# the second and both parts' shares (te_pa_l_ig2, te_pa_l_sh, te_pa_l_sh2: te_pa_cm_line); a line of one group, none.
+# pa7, the split in three: a ledger line of campaign money (43) or patronage (44) that a firm split between two groups
+# or three names the others (te_pa_l_ig2, te_pa_l_ig3: te_pa_cm_line) and each part's share in words
+# (te_pa_ledger_shw_<K>, te_pa_l_sh, _sh2, _sh3); an open line (te_pa_l_known 1) also says what each part is for
+# (te_pa_ledger_why_<K> by its marks, te_pa_l_r<K>, and the law at stake, te_pa_l_law, or te_pa_l_trade 1 for the trade
+# policy); a line of one group, none.
+
 te_pa_ledger_split = {
 	type = container
 	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_pa_l_ig3
+			var:te_pa_l_verb ?= 43
+		}
+		localization_key = te_pa_ledger_split3_43
+	}
+	text = {
+		trigger = { has_variable = te_pa_l_ig3 }
+		localization_key = te_pa_ledger_split3_44
+	}
 	text = {
 		trigger = {
 			has_variable = te_pa_l_ig2
@@ -2551,6 +2851,399 @@ te_pa_ledger_split = {
 	text = {
 		trigger = { has_variable = te_pa_l_ig2 }
 		localization_key = te_pa_ledger_split_44
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+te_pa_ledger_shw_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_sh >= 0.99 }
+		localization_key = te_pa_shw_all
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_sh >= 0.74
+			var:te_pa_l_sh <= 0.76
+		}
+		localization_key = te_pa_shw_3q
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_sh >= 0.49
+			var:te_pa_l_sh <= 0.51
+		}
+		localization_key = te_pa_shw_half
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_sh >= 0.24
+			var:te_pa_l_sh <= 0.26
+		}
+		localization_key = te_pa_shw_q
+	}
+	text = {
+		localization_key = te_pa_ledger_shw_1_pct
+	}
+}
+
+te_pa_ledger_shw_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_sh2 >= 0.99 }
+		localization_key = te_pa_shw_all
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_sh2 >= 0.74
+			var:te_pa_l_sh2 <= 0.76
+		}
+		localization_key = te_pa_shw_3q
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_sh2 >= 0.49
+			var:te_pa_l_sh2 <= 0.51
+		}
+		localization_key = te_pa_shw_half
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_sh2 >= 0.24
+			var:te_pa_l_sh2 <= 0.26
+		}
+		localization_key = te_pa_shw_q
+	}
+	text = {
+		localization_key = te_pa_ledger_shw_2_pct
+	}
+}
+
+te_pa_ledger_shw_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_sh3 >= 0.99 }
+		localization_key = te_pa_shw_all
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_sh3 >= 0.74
+			var:te_pa_l_sh3 <= 0.76
+		}
+		localization_key = te_pa_shw_3q
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_sh3 >= 0.49
+			var:te_pa_l_sh3 <= 0.51
+		}
+		localization_key = te_pa_shw_half
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_sh3 >= 0.24
+			var:te_pa_l_sh3 <= 0.26
+		}
+		localization_key = te_pa_shw_q
+	}
+	text = {
+		localization_key = te_pa_ledger_shw_3_pct
+	}
+}
+
+te_pa_ledger_why_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 1
+			has_variable = te_pa_l_law
+		}
+		localization_key = te_pa_ledger_r_1_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 1
+			var:te_pa_l_trade ?= 1
+		}
+		localization_key = te_pa_ledger_r_1_trade
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 1
+		}
+		localization_key = te_pa_ledger_r_1
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 3
+			has_variable = te_pa_l_law
+		}
+		localization_key = te_pa_ledger_r_3_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 3
+			var:te_pa_l_trade ?= 1
+		}
+		localization_key = te_pa_ledger_r_3_trade
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 3
+		}
+		localization_key = te_pa_ledger_r_3
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 5
+			has_variable = te_pa_l_law
+		}
+		localization_key = te_pa_ledger_r_5_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 5
+			var:te_pa_l_trade ?= 1
+		}
+		localization_key = te_pa_ledger_r_5_trade
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 5
+		}
+		localization_key = te_pa_ledger_r_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 2
+		}
+		localization_key = te_pa_ledger_r_2
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 4
+		}
+		localization_key = te_pa_ledger_r_4
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r1 ?= 6
+		}
+		localization_key = te_pa_ledger_r_6
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+te_pa_ledger_why_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 1
+			has_variable = te_pa_l_law
+		}
+		localization_key = te_pa_ledger_r_1_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 1
+			var:te_pa_l_trade ?= 1
+		}
+		localization_key = te_pa_ledger_r_1_trade
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 1
+		}
+		localization_key = te_pa_ledger_r_1
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 3
+			has_variable = te_pa_l_law
+		}
+		localization_key = te_pa_ledger_r_3_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 3
+			var:te_pa_l_trade ?= 1
+		}
+		localization_key = te_pa_ledger_r_3_trade
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 3
+		}
+		localization_key = te_pa_ledger_r_3
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 5
+			has_variable = te_pa_l_law
+		}
+		localization_key = te_pa_ledger_r_5_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 5
+			var:te_pa_l_trade ?= 1
+		}
+		localization_key = te_pa_ledger_r_5_trade
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 5
+		}
+		localization_key = te_pa_ledger_r_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 2
+		}
+		localization_key = te_pa_ledger_r_2
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 4
+		}
+		localization_key = te_pa_ledger_r_4
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r2 ?= 6
+		}
+		localization_key = te_pa_ledger_r_6
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+te_pa_ledger_why_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 1
+			has_variable = te_pa_l_law
+		}
+		localization_key = te_pa_ledger_r_1_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 1
+			var:te_pa_l_trade ?= 1
+		}
+		localization_key = te_pa_ledger_r_1_trade
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 1
+		}
+		localization_key = te_pa_ledger_r_1
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 3
+			has_variable = te_pa_l_law
+		}
+		localization_key = te_pa_ledger_r_3_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 3
+			var:te_pa_l_trade ?= 1
+		}
+		localization_key = te_pa_ledger_r_3_trade
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 3
+		}
+		localization_key = te_pa_ledger_r_3
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 5
+			has_variable = te_pa_l_law
+		}
+		localization_key = te_pa_ledger_r_5_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 5
+			var:te_pa_l_trade ?= 1
+		}
+		localization_key = te_pa_ledger_r_5_trade
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 5
+		}
+		localization_key = te_pa_ledger_r_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 2
+		}
+		localization_key = te_pa_ledger_r_2
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 4
+		}
+		localization_key = te_pa_ledger_r_4
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_known ?= 1
+			var:te_pa_l_r3 ?= 6
+		}
+		localization_key = te_pa_ledger_r_6
 	}
 	text = {
 		localization_key = te_pa_empty

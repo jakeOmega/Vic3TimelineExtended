@@ -77,6 +77,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `law_available` (Task 1) | the first monthly pulse with the rule on, in the first country with a covered law it could move to | `untech=0`: `law_is_available` reads a law's unlocking technology | `untech` above 0: it doesn't | the open-law triggers already carry the technology and `can_enact` lines; drop the `any_law` line and mirror the disallowing laws too |
 | `ledger_size` | the first "holds 40% of its sector" line (verb 11) | the entry's size equals the share it was saved from | the size didn't arrive: a saved scope value reads as nothing in `set_variable` | stage the size in a country variable for `te_pa_ledger_add`, as `un_ledger_log_add` stages its amount |
 | `cartel_rents` (probe 2) | armed when a cartel's modifier is first applied (a quarter after it forms, a cut of 1% or more), read at the owner's next monthly pulse | `country` falls by `want` (the cut its strength and the company bonus ask, to 0.002; pa7): the cut modifier's multiplier, `var:te_pa_ct_<type>` (the cut in points), resolved against the owner; and where `seat_has=1`, the seat building's own read falls by it too: a country's `building_<type>_throughput_add` reaches the type's buildings | `country` off: the multiplier didn't resolve (the wrong ROOT) or the type isn't registered, or another cartel of a building type the two share moved the sum in the same quarter (read the numbers); `seat` off with `country` right: the country line doesn't reach the buildings | a restricted production method switched in on the firm's buildings (`activate_production_method`, one per building type, in place of the throughput line; the method's switch back when the cartel ends) |
+| `owners_read` (pa7) | at the first firm's turn whose headquarters is at level 1 or more and half staffed or more | `pops` above 0: a pop's `workplace` compares equal to its headquarters' building, so the owners' kinds are read there (`capitalists` and `aristocrats` give the sizes found) | `pops` 0 at a staffed headquarters: `workplace` does not compare equal, and every firm's owners' group falls to its executive's (the split stays three ways in name, two in fact) | read `pop_employment_building = <its headquarters' building type>` in its state, generated per company type |
 | `cartel_co_bonus` (pa7) | at a cartel's first refresh in a country under neither Guilds and Chartered Monopolies nor Freedom of Contract and not over its limit of companies | `read` is 0.1 or more: `modifier:country_company_throughput_bonus_add` carries vanilla's `base_values` 0.1, so the cut is sized by the bonus the companies give (`cut` is that read, at most 0.2, times the strength over 100) | `read` under 0.1 with no law that lowers it: the read leaves the base out, and every cut comes out too small | add `base_values`' 0.1 to `te_pa_co_bonus_value` by hand |
 | `charter_monopoly` | armed at the first monopoly charter granted (on a petition or from Grant a Charter), read at the owner's next monthly pulse | `held=1 any=1`: `add_company_monopoly = bt:<its main building type>` gave the company the engine's monopoly on that type, and both `company_has_building_type_monopoly` and `company_has_monopoly` read it | both 0: the effect gave nothing (or the reads fail); `held=0 any=1`: a monopoly, but not on that type, or the type read fails | the block form, `add_company_monopoly = { building_type = bt:<type> }`, in `gen_private_actors.py`'s `render_charter`; failing that, the charter rests on its lawful, permanent cartel alone (built) |
 | `charter_grandfathered` (issue #2202) | inline in `te_pa_ch_monthly`'s walk of the grandfathered charters: armed on the first one whose month after the choice has come and whose window is clean (`te_pa_ch_sc_clean`: its main building type known, its country's laws that forbid monopolies those it grandfathered under, `te_pa_ch_laws`, and no other grandfathered firm there on the same main building type), its monopoly held or just granted again; read at each of that firm's monthly walks after, before the month's grant, a miss counted where the monopoly is gone; the verdict after 13 readings (`te_pa_ch_sc_months`). Disarmed, the readings void, where the window is spoilt (a law that forbids monopolies joins or replaces the other there, or another grandfathered firm there comes onto its building type) or the charter stops being grandfathered (its sunset dropped, its ten years out, the firm gone); a firm grandfathered later, or in another country, arms it again | `readings=13 missed=0`: a monopoly granted under such a law, after the engine's one strip at the law, was held at every monthly reading for 13 months with nothing else touching it: the engine does not strip it again in a year, a yearly strip included | `missed` above 0: the engine took it again at that many readings (the monthly grant puts it back, so the charter holds its monopoly for part of each month at best) | the grandfathered charter rests on its lawful, permanent cartel alone: drop the grant from `te_pa_ch_keep_all` and `te_pa_ch_monthly` |
@@ -3089,33 +3090,51 @@ lawful one is proven at its first quarter, an illegal one only once proof is fou
 483. **The self-check.** `debug.log` holds one `TE_SELF_CHECK OK cartel_co_bonus read=` line with `read` 0.1 or more
     (the Self-checks table).
 
-### pa7: patronage is split, and the Politics box says who and why (items 484 to 489; 2026-12-02)
+### pa7: patronage is split three ways, and the Politics box says who and why (items 484 to 490; 2026-12-02)
 
-The owner's words of 2026-12-02 (about 09:45): "I think splitting it makes sense, with maybe more going to the law IG
-when their goal is the law one? I.e. if they are pursuing dominance or whatever, more goes to whomever their executive
-favors." A firm's campaign money now goes three quarters to the side that stands best on its law and a quarter to its
-executive's own group while its goal is A Friendly Law, and the other way round under any other goal
-(`te_pa_cm_split_fit`, 0.75); one group takes all where the two are one, no side stands for its law, or it backs the
-government. On the soak's 1900 save as Britain, in the full-screen layout: `python3 -m game_qa start --as GBR --save
-te_qa_fixture_d5105e6304fc_d19000101 --capture --setup pa7pat_plant=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/politics/pa7pat_plant.txt --setup
-pa7pat_read=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/politics/pa7pat_read.txt`, `enter-game` paused, `run-setup pa7pat_plant` then `run-setup pa7pat_read`, `view
-set:te_systems_window_wide=yes`. The plant gives the country's three firms with the most Market Power Funds, reads
-their stakes again and runs a full campaign spend for each, then a quarter's patronage step and the rows' rebuild, so
-the section can be read paused. It logs `TE_PAT plant form=` once and a `k= firm= spent= goal= law= sign= trade=
-exec_ig= a= b= sh= why=` line a firm. If it logs `form=campaign`, an election campaign is under way and the money buys
-momentum (item 488): read 484 to 487 in another country or after the campaign.
+The owner's words of 2026-12-02 (about 10:50): "Hmm, maybe we split it three ways? 50%, 25%, 25% - with the large
+share being law for law goals and the owners for the rest? Ideally, the owner bit could be from the owners in the
+company headquarters building, since capitalists can sometimes favor an IG other than industrialists." A firm's
+campaign money goes half to its lead and a quarter to each other part: the lead is the side that stands best on its
+law while its goal is A Friendly Law, its owners' group under any other goal; the others are the rest of the law's
+side, its owners' group and its executive's own (`te_pa_cm_share_lead` 0.5, `te_pa_cm_share_other` 0.25). Two roles
+that are one group make one part with both shares; a missing role's share goes to the lead, or, the lead missing, the
+others share it evenly; the government's side takes it all. The owners' group is the owners' kind's usual group,
+read at the firm's turn (the Landowners where its headquarters employs more aristocrats than capitalists, else the
+Industrialists; the owner's first three fallbacks cannot be read in script, `docs/systems/mod_systems/private_actors.md`
+§ The owners' group). The wager is now on the first part, the lead's. On the soak's 1900 save as Britain, in the
+full-screen layout: `python3 -m game_qa start --as GBR --save te_qa_fixture_d5105e6304fc_d19000101 --capture --setup
+pa7pat_plant=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/politics/pa7pat_plant.txt --setup
+pa7pat_read=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/politics/pa7pat_read.txt`, `enter-game` paused, `run-setup
+pa7pat_plant` then `run-setup pa7pat_read`, `view set:te_systems_window_wide=yes`. The plant gives the country's three
+firms with the most Market Power Funds, reads their owners' group (as their turn does) and their stakes again and runs
+a full campaign spend for each, then a quarter's patronage step and the rows' rebuild, so the section can be read
+paused. It logs `TE_PAT plant form=` once and a `k= firm= spent= goal= law= sign= trade= own= exec_ig= a= b= c= sh=
+sh2= sh3= why= why2= why3= nl=` line a firm (groups by number, 1 Armed Forces to 8 Trade Unions; marks 1 the law's
+side, 2 its owners', 4 its executive's, added). If it logs `form=campaign`, an election campaign is under way and the
+money buys momentum (item 489): read 484 to 488 in another country or after the campaign.
 
-484. **The split.** On each `k` line where `a` and `b` differ and `b` is above 0, `sh` is 0.75 with `goal=4` and 0.25
-    otherwise; where `exec_ig` equals `a`, or `b` is 0, `sh` is 1.
-485. **The rows.** On each `TE_PAT read ig=` line, u1 + u2 + u3 + other + rest is about 1 (less a share under 1%, which
-    the hover leaves out). The law's group shows `r=1` with `x` equal to `sh`; the executive's `r=2` with `x` equal to
-    1 − `sh`.
-486. **The hover says who and why.** Hover each group in the Tab's Politics section: "Where its patronage comes from:"
-    lists up to three firms, each with its share of the group's patronage, the part of its own money it gave, and why
-    (the group that stands best on <law>, or its executive's own), the law named. "Other firms" and "Given in secret, or
-    by firms since gone" show only at 1% or more. No line runs past the box at full-screen width.
-487. **One ledger line names both.** Each firm whose money was split has one line, "gives £X in patronage to the <A>
-    (75%) and the <B> (25%)". Running the plant again grows the same line rather than adding a second.
-488. **An election campaign.** In a campaign the money buys momentum for both parties in the same split, and the
+484. **The owners' group.** Each `k` line's `own` is the Industrialists (3) or, for a headquarters with more
+    aristocrats than capitalists, the Landowners (5); 0 only for a firm with no headquarters. Britain's Hudson's Bay
+    Company, whose capitalists favor the Industrialists, reads 3.
+485. **The split.** With three different groups, `sh` is 0.5 and `sh2`, `sh3` 0.25; the first part `a` is the law's
+    side (`why=1`) with `goal=4`, the owners' group (`why=2`) otherwise. Where two are one group, that part's `why`
+    adds their marks (3, 5 or 6) and its share theirs (0.75 or 0.5), and `c` is 0. With `nl` 1 or 2 (no part for its
+    law), the owners' group takes 0.75 and the executive's 0.25, or, with `goal=4`, half each. `sh + sh2 + sh3` is 1.
+486. **The rows.** On each `TE_PAT read ig=` line, u1 + u2 + u3 + other + rest is about 1 (less a share under 1%, which
+    the hover leaves out). Each firm's `r` is the `why` of the part that went to that group and its `x` that part's
+    share.
+487. **The hover says who and why.** Hover each group in the Tab's Politics section: "Where its patronage comes from:"
+    lists up to three firms, each with its share of the group's patronage, the part of its own money in words ("half",
+    "a quarter") and what the part was for ("as the group that most favors <law>, which it wants", "as its owners'
+    group", "as its executive's own group", or two of them joined), the law named. A part with no law's side adds why
+    ("it has no law at stake"). "Other firms" and "Given in secret, or by firms since gone" show only at 1% or more. No
+    line runs past the box at full-screen width.
+488. **One ledger line names every part.** Each firm whose money was split has one line, "gives £X in patronage to the
+    <A> (half, for its owners' group), the <B> (a quarter, for its side on <law>) and the <C> (a quarter, for its
+    executive's group)". A secret line names the groups and shares without what each is for. Running the plant again
+    grows the same line rather than adding a second.
+489. **An election campaign.** In a campaign the money buys momentum for the parties in the same split, and the
     `momentum_from_pulse` self-check reads OK for the first party's part.
-489. **The fade.** Advance a year: each group's total fades, and the shares in its hover hold.
+490. **The fade, and the read's self-check.** Advance a year: each group's total fades, and the shares in its hover
+    hold. `debug.log` holds one `TE_SELF_CHECK OK owners_read pops=` line with `pops` above 0 (the Self-checks table).

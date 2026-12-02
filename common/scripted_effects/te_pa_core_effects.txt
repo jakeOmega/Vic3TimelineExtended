@@ -399,6 +399,68 @@ te_pa_read_position = {
 	set_variable = { name = te_pa_cycle value = { value = 0 owner = { add = te_pa_cycle_value } } }
 }
 
+# Company scope, the turn (te_pa_read_power, after te_pa_gen_hq_find: scope:te_pa_hq its headquarters where found).
+# Its owners' group, a part of the split of its money (pa7, te_pa_cm_pick; the owner, 2026-12-02: "Ideally, the owner
+# bit could be from the owners in the company headquarters building, since capitalists can sometimes favor an IG other
+# than industrialists", and of the fallbacks: "a better fallback, if it is possible, is the owning pop type's political
+# leanings in the state (if possible) or country in question, rather than their usual in an abstract sense").
+# Neither the owners' own leanings nor their kind's in the state or the country can be read in script: a pop leads to
+# no interest group, an interest group's pops (every_scope_pop in its scope) are every pop with any pull toward it,
+# each at its full size (the 1900 soak's save lists 88% of its pops under two groups or more), and no trigger splits a
+# state's or a country's political strength by kind and group at once. So the read is the owners' kind's usual group,
+# the fourth of the owner's five steps: the aristocrats where its headquarters employs more of them than of
+# capitalists (Landowners), else the capitalists where it employs any (Industrialists), else its bureaucrats
+# (Intelligentsia), shopkeepers (Petty Bourgeoisie) or clergy (Devout); each kind's largest pull in vanilla's interest
+# groups, and the kinds that hold an headquarters' shares (the aristocrats and capitalists hold as many as each other
+# where both do, so the more numerous leads). In the 1900 save this names the group the owners favor most for 103 of
+# 111 headquarters; the eight it misses are capitalists who favor the Trade Unions, the Petty Bourgeoisie or the Rural
+# Folk. With no headquarters, or no owners in it, te_pa_own_ig is removed and the split takes its executive's group
+# in its place (the fifth step). The read holds until the next turn, a year at most (te_pa_turn_months).
+# te_pa_debug_own_read checks once a game that the walk finds the pops a staffed headquarters employs.
+te_pa_own_read = {
+	te_pa_drop = { VAR = te_pa_own_ig }
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		set_variable = { name = te_pa_own_cap value = te_pa_own_cap_n }
+		set_variable = { name = te_pa_own_ari value = te_pa_own_ari_n }
+		owner = {
+			if = {
+				limit = {
+					scope:te_pa_firm = {
+						var:te_pa_own_ari > 0
+						var:te_pa_own_ari > var:te_pa_own_cap
+					}
+				}
+				ig:ig_landowners ?= { save_scope_as = te_pa_own_found }
+			}
+			else_if = {
+				limit = { scope:te_pa_firm = { var:te_pa_own_cap > 0 } }
+				ig:ig_industrialists ?= { save_scope_as = te_pa_own_found }
+			}
+			else_if = {
+				limit = { scope:te_pa_hq = { te_pa_hq_employs = { TYPE = bureaucrats } } }
+				ig:ig_intelligentsia ?= { save_scope_as = te_pa_own_found }
+			}
+			else_if = {
+				limit = { scope:te_pa_hq = { te_pa_hq_employs = { TYPE = shopkeepers } } }
+				ig:ig_petty_bourgeoisie ?= { save_scope_as = te_pa_own_found }
+			}
+			else_if = {
+				limit = { scope:te_pa_hq = { te_pa_hq_employs = { TYPE = clergymen } } }
+				ig:ig_devout ?= { save_scope_as = te_pa_own_found }
+			}
+		}
+		te_pa_debug_own_read = yes
+		if = {
+			limit = { exists = scope:te_pa_own_found }
+			set_variable = { name = te_pa_own_ig value = scope:te_pa_own_found }
+			clear_saved_scope = te_pa_own_found
+		}
+		remove_variable = te_pa_own_cap
+		remove_variable = te_pa_own_ari
+	}
+}
+
 # Market Power (second pass §§ 6.2, 6.4; the values are te_pa_core_values.txt's). The firm's own headquarters is
 # looked for first in the state the last turn found it in, while that state stays in the country (te_pa_hq_state as
 # scope:te_pa_hq_seat, a few buildings), then in every building of its home country (te_pa_gen_hq_find, generated:
@@ -421,6 +483,8 @@ te_pa_read_power = {
 		var:te_pa_hq_state = { save_scope_as = te_pa_hq_seat }
 	}
 	te_pa_gen_hq_find = yes
+	# pa7: its owners' group, read where its headquarters is found (the split of its money, te_pa_cm_pick).
+	te_pa_own_read = yes
 	if = {
 		limit = { exists = scope:te_pa_hq }
 		set_variable = { name = te_pa_own_levels value = te_pa_gen_own_levels }

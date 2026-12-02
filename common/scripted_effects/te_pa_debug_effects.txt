@@ -25,6 +25,8 @@
 #   cartel_co_bonus  (pa7, inline at a cartel's refresh, te_pa_cartel_quarter: te_pa_debug_co_bonus) the country's
 #                    modifier:country_company_throughput_bonus_add carries vanilla's base_values 0.1, so the cut a
 #                    cartel's strength asks is sized by the bonus the companies give
+#   owners_read      (pa7, inline in te_pa_own_read, the firm's turn: te_pa_debug_own_read) a pop's workplace compares
+#                    equal to its firm's headquarters, so the owners' kinds (and the split's owners' group) are read
 #   charter_monopoly (armed at the first charter granted, te_pa_charter_grant; read at the owner's next monthly pulse)
 #                    add_company_monopoly = bt:<its main building type> gives the company the engine's monopoly on it
 #   charter_grandfathered (issue #2202, inline in te_pa_ch_monthly, te_pa_trust_effects.txt: armed at the first
@@ -1256,6 +1258,40 @@ te_pa_debug_early_disarm = {
 # companies (whose penalty the value applies, not the read). OK: the read is 0.1 or more (base_values alone give
 # 0.1, and every other line is positive); BROKEN: under 0.1, so the base is not in the read. Fallback: add
 # base_values' 0.1 to te_pa_co_bonus_value by hand (te_pa_trust_values.txt).
+# owners_read (pa7, inline in te_pa_own_read, the firm's turn; scope:te_pa_hq its headquarters): the first
+# headquarters at level 1 or more and half staffed or more is walked for the pops that work there. OK: some pop's
+# workplace compares equal to the building, so the owners' kinds are read (with the capitalists and aristocrats
+# found); BROKEN: none, so every firm's owners' group falls to its executive's.
+te_pa_debug_own_read = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_own_done }
+			scope:te_pa_hq ?= {
+				level >= 1
+				occupancy >= 0.5
+			}
+		}
+		set_global_variable = { name = te_pa_sc_own_done value = 1 }
+		set_global_variable = { name = te_pa_sc_own_pops value = te_pa_sc_own_pops_value }
+		set_global_variable = { name = te_pa_sc_own_occ value = te_pa_sc_own_occ_value }
+		set_global_variable = { name = te_pa_sc_own_cap value = var:te_pa_own_cap }
+		set_global_variable = { name = te_pa_sc_own_ari value = var:te_pa_own_ari }
+		owner = {
+			if = {
+				limit = { global_var:te_pa_sc_own_pops > 0 }
+				debug_log = "TE_SELF_CHECK OK owners_read pops=[GetGlobalVariable('te_pa_sc_own_pops').GetValue|0] capitalists=[GetGlobalVariable('te_pa_sc_own_cap').GetValue|0] aristocrats=[GetGlobalVariable('te_pa_sc_own_ari').GetValue|0] occupancy=[GetGlobalVariable('te_pa_sc_own_occ').GetValue|2] country=[THIS.GetCountry.GetTagName] (a pop's workplace compares equal to its headquarters, so the owners' kinds are read there) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN owners_read pops=[GetGlobalVariable('te_pa_sc_own_pops').GetValue|0] capitalists=[GetGlobalVariable('te_pa_sc_own_cap').GetValue|0] aristocrats=[GetGlobalVariable('te_pa_sc_own_ari').GetValue|0] occupancy=[GetGlobalVariable('te_pa_sc_own_occ').GetValue|2] country=[THIS.GetCountry.GetTagName] (a staffed headquarters reads no pops: workplace does not compare equal to the building, and every firm's owners' group falls to its executive's. Fallback: read pop_employment_building = its headquarters' building type in its state, generated per company type) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_global_variable = te_pa_sc_own_pops
+		remove_global_variable = te_pa_sc_own_occ
+		remove_global_variable = te_pa_sc_own_cap
+		remove_global_variable = te_pa_sc_own_ari
+	}
+}
+
 te_pa_debug_co_bonus = {
 	if = {
 		limit = {
