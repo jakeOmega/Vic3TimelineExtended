@@ -1407,7 +1407,13 @@ class WindowWidthTest(unittest.TestCase):
 
     def test_the_header(self):
         head = _type_body(self.gui, "te_pa_page_header")
-        self.assertIn("maximumsize = { 192 28 }", head)
+        # the posture's cell: its icon 24, 4, its word 164
+        self.assertIn("size = { 192 28 }", head)
+        self.assertIn("size = { 164 28 }", head)
+        self.assertIn("fontsize_min = 15", head)
+        self.assertEqual(24 + 4 + 164, 192)
+        for posture in POSTURES:
+            self.assertIn(f"private_actors_icons/posture_{posture}.dds", head)
         self.assertIn("size = { 284 28 }", head)
         self.assertEqual(head.count("size = { 92 28 }"), 3)
         self.assertEqual(head.count("max_width = 84"), 3)
@@ -1417,7 +1423,8 @@ class WindowWidthTest(unittest.TestCase):
             self.fits(f"te_pa_posture_{posture}_btn", 84)
         for posture in ("Favored", "Tolerated", "Restrained"):
             with self.subTest(posture=posture):
-                self.assertLessEqual(len(f"Posture: {posture}") * self.units["row"] * 1.1, 192)
+                # at its smallest, 15 of the row's 17
+                self.assertLessEqual(len(f"Posture: {posture}") * self.units["row"] * 15 / 17 * 1.1, 164)
         self.assertIn("maximumsize = { 432 44 }", head)
         self.assertEqual(40 + 8 + 432, 480)
         self.fits("te_pa_row_exec_none", 480)
@@ -1445,12 +1452,15 @@ class WindowWidthTest(unittest.TestCase):
 
     def test_the_meters_and_bars(self):
         meter = _type_body(self.gui, "te_pa_page_meter")
-        self.assertIn("maximumsize = { 192 22 }", meter)
+        # the currency's icon 20, 4, its text 168, in a cell of 192
+        self.assertIn("size = { 192 22 }", meter)
+        self.assertIn("maximumsize = { 168 22 }", meter)
+        self.assertEqual(20 + 4 + 168, 192)
         self.assertIn("size = { 280 22 }", meter)
         self.assertEqual(192 + 8 + 280, 480)
-        self.fits("te_pa_aw_funds", 192, number="9,999,999")
-        self.fits("te_pa_row_conn", 192, number="100")
-        self.fits("te_pa_row_stand", 192, number="100")
+        self.fits("te_pa_aw_funds", 168, number="9,999,999")
+        self.fits("te_pa_row_conn", 168, number="100")
+        self.fits("te_pa_row_stand", 168, number="100")
         for name in ("te_pa_page_bar_row", "te_pa_page_signed_row"):
             body = _type_body(self.gui, name)
             with self.subTest(row=name):
@@ -1464,11 +1474,13 @@ class WindowWidthTest(unittest.TestCase):
         self.assertLessEqual(len("100%") * self.units["row"] * 1.1 + 18, 58)
         self.assertLessEqual(len("+40") * self.units["row"] * 1.1, 58)
         goal = _type_body(self.gui, "te_pa_page_goal_row")
+        # the held tick 20, the goal's icon 20, its name 150, its bar 216, its score 58, 4 between
         self.assertIn("size = { 20 22 }", goal)
+        self.assertIn("size = { 20 20 }", goal)
         self.assertIn("maximumsize = { 150 22 }", goal)
-        self.assertIn("size = { 240 22 }", goal)
+        self.assertIn("size = { 216 22 }", goal)
         self.assertIn("maximumsize = { 58 22 }", goal)
-        self.assertEqual(20 + 150 + 240 + 58 + 3 * 4, 480)
+        self.assertEqual(20 + 20 + 150 + 216 + 58 + 4 * 4, 480)
         for g in GOALS:
             self.fits(f"te_pa_goal_link_short_{g}", 150)     # the goal's concept link, under its short name
         self.fits("te_pa_det_score_head", 180)

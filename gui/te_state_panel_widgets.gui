@@ -1443,13 +1443,21 @@ types te_state_panel_widget_types
 					size = { 26 26 }
 					parentanchor = center
 					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) )]"
-					texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/education_aid.dds"
+					texture = "gfx/interface/icons/private_actors_icons/hold_foundation.dds"
+				}
+				### A trading post whose firm is gone (te_pa_k_kind 7) its own;
+				### a concession kept quietly (6) the concession's.
+				icon = {
+					size = { 26 26 }
+					parentanchor = center
+					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)7' ) )]"
+					texture = "gfx/interface/icons/private_actors_icons/hold_post.dds"
 				}
 				icon = {
 					size = { 26 26 }
 					parentanchor = center
-					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ) )]"
-					texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"
+					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)7' ) ) ) )]"
+					texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
 				}
 			}
 			widget = {
@@ -1468,8 +1476,8 @@ types te_state_panel_widget_types
 			widget = {
 				size = { 4 28 }
 			}
-			### The headquarters mark (placeholder art, the overview's firm
-			### icon; the icons track draws its own).
+			### The headquarters mark (hold_hq, the office building with a
+			### clock tower).
 			widget = {
 				size = { 20 28 }
 
@@ -1477,7 +1485,7 @@ types te_state_panel_widget_types
 					size = { 20 20 }
 					parentanchor = center
 					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)8' )]"
-					texture = "gfx/interface/icons/generic_icons/privately_owned_building_icon.dds"
+					texture = "gfx/interface/icons/private_actors_icons/hold_hq.dds"
 					tooltip = "te_pa_k_hq_mark_tt"
 				}
 			}

@@ -134,7 +134,9 @@ types te_pa_widget_types
 	}
 
 	### A section's heading: its name at the left, a count at the right, a rule
-	### under both.
+	### under both. A heading with an icon ("heading_icon": a 24 icon at the
+	### left) moves its name 30 right in its "heading_text" (Market Power's,
+	### Boldness's).
 	type te_pa_heading = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -142,6 +144,7 @@ types te_pa_widget_types
 		widget = {
 			size = { 480 30 }
 
+			block "heading_icon" {}
 			textbox = {
 				parentanchor = left|vcenter
 				autoresize = yes
@@ -326,7 +329,7 @@ types te_pa_widget_types
 						te_pa_ov_cell = {
 							tooltip = "te_pa_ov_firms_tt"
 							blockoverride "icon" {
-								texture = "gfx/interface/main_hud/companies_btn.dds"
+								texture = "gfx/interface/icons/private_actors_icons/ov_firms.dds"
 							}
 							blockoverride "caption" {
 								text = "te_pa_ov_firms_cap"
@@ -383,7 +386,7 @@ types te_pa_widget_types
 						te_pa_ov_cell = {
 							tooltip = "te_pa_ov_top_tt"
 							blockoverride "icon" {
-								texture = "gfx/interface/icons/generic_icons/privately_owned_building_icon.dds"
+								texture = "gfx/interface/icons/private_actors_icons/ov_largest.dds"
 							}
 							blockoverride "caption" {
 								text = "te_pa_ov_top_cap"
@@ -398,7 +401,7 @@ types te_pa_widget_types
 						te_pa_ov_cell = {
 							tooltip = "te_pa_ov_goal_tt"
 							blockoverride "icon" {
-								texture = "gfx/interface/icons/generic_icons/mandate.dds"
+								texture = "gfx/interface/icons/private_actors_icons/ov_goal.dds"
 							}
 							blockoverride "caption" {
 								text = "te_pa_ov_goal_cap"
@@ -749,23 +752,36 @@ types te_pa_widget_types
 
 			te_pa_holding_chip = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' )]"
-				texture = "gfx/interface/icons/generic_icons/goods_shortage.dds"
+				texture = "gfx/interface/icons/private_actors_icons/hold_cartel.dds"
 				tooltip = "te_pa_chip_cartel_tt"
 			}
 			te_pa_holding_chip = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reg'), '(CFixedPoint)0' )]"
-				texture = "gfx/interface/icons/institution_icons/institution_ministry_of_consumer_protection.dds"
+				texture = "gfx/interface/icons/private_actors_icons/hold_regulator.dds"
 				tooltip = "te_pa_chip_reg_tt"
 			}
 			te_pa_holding_chip = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press'), '(CFixedPoint)0' )]"
-				texture = "gfx/interface/icons/institution_icons/institution_ministry_of_propaganda.dds"
+				texture = "gfx/interface/icons/private_actors_icons/hold_press.dds"
 				tooltip = "te_pa_chip_press_tt"
 			}
+			### A company town: one chip, drawing the mild town's icon or the
+			### harsh one's (te_pa_r_town_harsh), its own texture blank.
 			te_pa_holding_chip = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town'), '(CFixedPoint)0' )]"
-				texture = "gfx/interface/icons/institution_icons/institution_ministry_of_urban_planning.dds"
+				texture = "gfx/interface/icons/generic_icons/transparent.dds"
 				tooltip = "te_pa_chip_town_tt"
+
+				icon = {
+					visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' ) )]"
+					size = { 16 16 }
+					texture = "gfx/interface/icons/private_actors_icons/hold_town.dds"
+				}
+				icon = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' )]"
+					size = { 16 16 }
+					texture = "gfx/interface/icons/private_actors_icons/hold_town_harsh.dds"
+				}
 			}
 		}
 		flowcontainer = {
@@ -775,19 +791,19 @@ types te_pa_widget_types
 
 			te_pa_holding_chip = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab'), '(CFixedPoint)0' )]"
-				texture = "gfx/interface/icons/institution_icons/institution_ministry_of_science.dds"
+				texture = "gfx/interface/icons/private_actors_icons/hold_lab.dds"
 				tooltip = "te_pa_chip_lab_tt"
 			}
 			te_pa_holding_chip = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found'), '(CFixedPoint)0' )]"
-				texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/education_aid.dds"
+				texture = "gfx/interface/icons/private_actors_icons/hold_foundation.dds"
 				tooltip = "te_pa_chip_found_tt"
 			}
 			### Task 9: its concessions abroad, one chip for them all (the
 			### Abroad section lists each).
 			te_pa_holding_chip = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)0' )]"
-				texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"
+				texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
 				tooltip = "te_pa_chip_concession_tt"
 			}
 		}
@@ -1146,7 +1162,7 @@ types te_pa_widget_types
 				visible = "[ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )]"
 				size = { 18 18 }
 				parentanchor = center
-				texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
+				texture = "gfx/interface/icons/private_actors_icons/petition.dds"
 				tooltip = "te_pa_row_petition_tt"
 			}
 		}
@@ -1233,10 +1249,14 @@ types te_pa_widget_types
 		ignoreinvisible = yes
 		spacing = 3
 
-		icon = {
-			size = { 20 20 }
-			parentanchor = vcenter
-			block "chip_icon" {}
+		### One icon, its texture the "chip_icon" block's; the company town
+		### puts its mild and harsh icons here in its place, one shown.
+		block "chip_icons" {
+			icon = {
+				size = { 20 20 }
+				parentanchor = vcenter
+				block "chip_icon" {}
+			}
 		}
 		textbox = {
 			parentanchor = vcenter
@@ -1276,7 +1296,7 @@ types te_pa_widget_types
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_chip_cartel_tt"
 				blockoverride "chip_icon" {
-					texture = "gfx/interface/icons/generic_icons/goods_shortage.dds"
+					texture = "gfx/interface/icons/private_actors_icons/hold_cartel.dds"
 				}
 				blockoverride "chip_name" {
 					text = "te_pa_holding_cartel"
@@ -1303,7 +1323,7 @@ types te_pa_widget_types
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_chip_press_tt"
 				blockoverride "chip_icon" {
-					texture = "gfx/interface/icons/institution_icons/institution_ministry_of_propaganda.dds"
+					texture = "gfx/interface/icons/private_actors_icons/hold_press.dds"
 				}
 				blockoverride "chip_name" {
 					text = "te_pa_holding_press"
@@ -1330,7 +1350,7 @@ types te_pa_widget_types
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_chip_concession_tt"
 				blockoverride "chip_icon" {
-					texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"
+					texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
 				}
 				blockoverride "chip_name" {
 					text = "te_pa_aw_holding_cn"
@@ -1353,7 +1373,7 @@ types te_pa_widget_types
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reg'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_chip_reg_tt"
 				blockoverride "chip_icon" {
-					texture = "gfx/interface/icons/institution_icons/institution_ministry_of_consumer_protection.dds"
+					texture = "gfx/interface/icons/private_actors_icons/hold_regulator.dds"
 				}
 				blockoverride "chip_name" {
 					text = "te_pa_holding_reg"
@@ -1379,8 +1399,19 @@ types te_pa_widget_types
 			te_pa_rx_chip = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_chip_town_tt"
-				blockoverride "chip_icon" {
-					texture = "gfx/interface/icons/institution_icons/institution_ministry_of_urban_planning.dds"
+				blockoverride "chip_icons" {
+					icon = {
+						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' ) )]"
+						size = { 20 20 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/private_actors_icons/hold_town.dds"
+					}
+					icon = {
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' )]"
+						size = { 20 20 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/private_actors_icons/hold_town_harsh.dds"
+					}
 				}
 				blockoverride "chip_name" {
 					text = "te_pa_holding_town"
@@ -1414,7 +1445,7 @@ types te_pa_widget_types
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_chip_lab_tt"
 				blockoverride "chip_icon" {
-					texture = "gfx/interface/icons/institution_icons/institution_ministry_of_science.dds"
+					texture = "gfx/interface/icons/private_actors_icons/hold_lab.dds"
 				}
 				blockoverride "chip_name" {
 					text = "te_pa_holding_lab"
@@ -1441,7 +1472,7 @@ types te_pa_widget_types
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_chip_found_tt"
 				blockoverride "chip_icon" {
-					texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/education_aid.dds"
+					texture = "gfx/interface/icons/private_actors_icons/hold_foundation.dds"
 				}
 				blockoverride "chip_name" {
 					text = "te_pa_holding_found"
@@ -1558,7 +1589,7 @@ types te_pa_widget_types
 				visible = "[ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )]"
 				size = { 18 18 }
 				parentanchor = center
-				texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
+				texture = "gfx/interface/icons/private_actors_icons/petition.dds"
 				tooltip = "te_pa_row_petition_tt"
 			}
 		}
@@ -2103,7 +2134,7 @@ types te_pa_widget_types
 					visible = "[ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )]"
 					size = { 18 18 }
 					parentanchor = center
-					texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
+					texture = "gfx/interface/icons/private_actors_icons/petition.dds"
 					tooltip = "te_pa_aw_petition_mark_tt"
 				}
 			}
@@ -2244,13 +2275,22 @@ types te_pa_widget_types
 		ignoreinvisible = yes
 		spacing = 8
 
-		textbox = {
-			autoresize = yes
-			minimumsize = { 192 22 }
-			maximumsize = { 192 22 }
-			align = left|nobaseline
-			using = te_pa_fontsize_row
-			block "meter_text" {}
+		### The currency's icon 20 ("meter_icon": an icon), 4, its text 168,
+		### in the 192 the text had.
+		widget = {
+			size = { 192 22 }
+
+			block "meter_icon" {}
+			textbox = {
+				position = { 24 0 }
+				parentanchor = left|vcenter
+				autoresize = yes
+				minimumsize = { 168 22 }
+				maximumsize = { 168 22 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				block "meter_text" {}
+			}
 		}
 		widget = {
 			size = { 280 22 }
@@ -2469,14 +2509,42 @@ types te_pa_widget_types
 			ignoreinvisible = yes
 			spacing = 4
 
-			textbox = {
-				autoresize = yes
-				minimumsize = { 192 28 }
-				maximumsize = { 192 28 }
-				align = left|nobaseline
-				using = te_pa_fontsize_row
+			### The posture in force: its icon 24 (te_pa_r_posture 1 Favored,
+			### -1 Restrained, else Tolerated, as te_pa_posture_name reads it),
+			### 4, its word 164: 192.
+			widget = {
+				size = { 192 28 }
 				tooltip = "te_pa_row_posture_tt"
-				text = "te_pa_row_posture"
+
+				icon = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/posture_favored.dds"
+				}
+				icon = {
+					visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/posture_tolerated.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/posture_restrained.dds"
+				}
+				### "Posture: Restrained" is about 161 at 17: it shrinks toward 15
+				### before it elides, as the overview's firm name does.
+				textbox = {
+					position = { 28 0 }
+					size = { 164 28 }
+					fontsize_min = 15
+					elide = right
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					text = "te_pa_row_posture"
+				}
 			}
 			widget = {
 				using = te_own_country_only
@@ -2714,6 +2782,13 @@ types te_pa_widget_types
 		}
 		te_pa_page_meter = {
 			tooltip = "te_pa_row_funds_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_funds.dds"
+				}
+			}
 			blockoverride "meter_text" {
 				text = "te_pa_aw_funds"
 			}
@@ -2933,6 +3008,13 @@ types te_pa_widget_types
 
 		te_pa_page_meter = {
 			tooltip = "te_pa_row_conn_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_conn.dds"
+				}
+			}
 			blockoverride "meter_text" {
 				text = "te_pa_row_conn"
 			}
@@ -3012,6 +3094,13 @@ types te_pa_widget_types
 
 		te_pa_page_meter = {
 			tooltip = "te_pa_row_stand_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_stand.dds"
+				}
+			}
 			blockoverride "meter_text" {
 				text = "te_pa_row_stand"
 			}
@@ -3269,7 +3358,15 @@ types te_pa_widget_types
 		spacing = 4
 
 		te_pa_heading = {
+			blockoverride "heading_icon" {
+				icon = {
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/power.dds"
+				}
+			}
 			blockoverride "heading_text" {
+				position = { 30 0 }
 				text = "te_pa_link_power"
 			}
 		}
@@ -3342,7 +3439,7 @@ types te_pa_widget_types
 							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_reach_tariff_top'), '(CFixedPoint)0' )]"
 							size = { 18 18 }
 							parentanchor = left|vcenter
-							texture = "gfx/interface/icons/generic_icons/trend_up.dds"
+							texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"
 							tooltip = "te_pa_aw_reach_top_tt"
 						}
 					}
@@ -3364,7 +3461,7 @@ types te_pa_widget_types
 							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_reach_world_top'), '(CFixedPoint)0' )]"
 							size = { 18 18 }
 							parentanchor = left|vcenter
-							texture = "gfx/interface/icons/generic_icons/trend_up.dds"
+							texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"
 							tooltip = "te_pa_aw_reach_top_tt"
 						}
 					}
@@ -3386,7 +3483,7 @@ types te_pa_widget_types
 							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_reach_adv_top'), '(CFixedPoint)0' )]"
 							size = { 18 18 }
 							parentanchor = left|vcenter
-							texture = "gfx/interface/icons/generic_icons/trend_up.dds"
+							texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"
 							tooltip = "te_pa_aw_reach_top_tt"
 						}
 					}
@@ -3408,7 +3505,15 @@ types te_pa_widget_types
 		spacing = 2
 
 		te_pa_heading = {
+			blockoverride "heading_icon" {
+				icon = {
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/boldness.dds"
+				}
+			}
 			blockoverride "heading_text" {
+				position = { 30 0 }
 				text = "te_pa_link_bold"
 			}
 		}
@@ -3600,9 +3705,10 @@ types te_pa_widget_types
 		}
 	}
 
-	### A goal's row: the held mark 20, 4, its short name 150 (the goal's
-	### concept link, te_pa_goal_link_short_<g>), 4, its score as a
-	### bar 240, 4, the score 58: 480. A score is the pressure (0 to 100) times
+	### A goal's row: the held mark 20, 4, the goal's icon 20 ("goal_icon"),
+	### 4, its short name 150 (the goal's concept link,
+	### te_pa_goal_link_short_<g>), 4, its score as a bar 216, 4, the score
+	### 58: 480. A score is the pressure (0 to 100) times
 	### the weight (te_pa_weight_min to te_pa_weight_max, 0.5 to 1.5),
 	### te_pa_goal_held_bonus (15) more for the held goal, and this turn's
 	### chance (te_pa_goal_chance, 5 either way): the bar's 170. The instance
@@ -3619,6 +3725,11 @@ types te_pa_widget_types
 				block "goal_held" {}
 			}
 		}
+		icon = {
+			size = { 20 20 }
+			parentanchor = vcenter
+			block "goal_icon" {}
+		}
 		textbox = {
 			autoresize = yes
 			minimumsize = { 150 22 }
@@ -3628,10 +3739,10 @@ types te_pa_widget_types
 			block "goal_name" {}
 		}
 		widget = {
-			size = { 240 22 }
+			size = { 216 22 }
 
 			gold_progressbar_horizontal = {
-				size = { 240 8 }
+				size = { 216 8 }
 				parentanchor = vcenter
 				blockoverride "values" {
 					min = 0
@@ -3680,6 +3791,9 @@ types te_pa_widget_types
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)1' )]"
 			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_inputs.dds"
+			}
 			blockoverride "goal_name" {
 				text = "te_pa_goal_link_short_inputs"
 			}
@@ -3694,6 +3808,9 @@ types te_pa_widget_types
 			tooltip = "te_pa_aw_goal_2_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_market.dds"
 			}
 			blockoverride "goal_name" {
 				text = "te_pa_goal_link_short_market"
@@ -3710,6 +3827,9 @@ types te_pa_widget_types
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)3' )]"
 			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_abroad.dds"
+			}
 			blockoverride "goal_name" {
 				text = "te_pa_goal_link_short_abroad"
 			}
@@ -3724,6 +3844,9 @@ types te_pa_widget_types
 			tooltip = "te_pa_aw_goal_4_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_law.dds"
 			}
 			blockoverride "goal_name" {
 				text = "te_pa_goal_link_short_law"
@@ -3740,6 +3863,9 @@ types te_pa_widget_types
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)5' )]"
 			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_dominance.dds"
+			}
 			blockoverride "goal_name" {
 				text = "te_pa_goal_link_short_dominance"
 			}
@@ -3754,6 +3880,9 @@ types te_pa_widget_types
 			tooltip = "te_pa_aw_goal_6_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_labor.dds"
 			}
 			blockoverride "goal_name" {
 				text = "te_pa_goal_link_short_labor"
@@ -3770,6 +3899,9 @@ types te_pa_widget_types
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)7' )]"
 			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_tech.dds"
+			}
 			blockoverride "goal_name" {
 				text = "te_pa_goal_link_short_tech"
 			}
@@ -3784,6 +3916,9 @@ types te_pa_widget_types
 			tooltip = "te_pa_aw_goal_8_tt"
 			blockoverride "goal_held" {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)8' )]"
+			}
+			blockoverride "goal_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/goal_survival.dds"
 			}
 			blockoverride "goal_name" {
 				text = "te_pa_goal_link_short_survival"
@@ -4131,10 +4266,14 @@ types te_pa_widget_types
 		widget = {
 			size = { 464 28 }
 
-			icon = {
-				size = { 24 24 }
-				parentanchor = left|vcenter
-				block "card_icon" {}
+			### One icon, its texture the "card_icon" block's; the company
+			### town's card puts its mild and harsh icons here, one shown.
+			block "card_icons" {
+				icon = {
+					size = { 24 24 }
+					parentanchor = left|vcenter
+					block "card_icon" {}
+				}
 			}
 			textbox = {
 				position = { 30 0 }
@@ -4217,7 +4356,7 @@ types te_pa_widget_types
 	### hover gives its terms, and the three levels of pressure on the court above the actions.
 	type te_pa_card_cartel = te_pa_holding_card {
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/generic_icons/goods_shortage.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_cartel.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_cartel_tt"
@@ -4455,7 +4594,7 @@ types te_pa_widget_types
 	### The captured regulator's card, paid in Connections (§ 6.3): its point and upkeep in them.
 	type te_pa_card_reg = te_pa_holding_card {
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/institution_icons/institution_ministry_of_consumer_protection.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_regulator.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_reg_tt"
@@ -4554,7 +4693,7 @@ types te_pa_widget_types
 	### money's boost, and Close the Press.
 	type te_pa_card_press = te_pa_holding_card {
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/institution_icons/institution_ministry_of_propaganda.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_press.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_press_tt"
@@ -4718,8 +4857,19 @@ types te_pa_widget_types
 	### The company town's card: a harsh town's throughput and Connections, or a mild one's cuts to
 	### radicalism, its migration pull and Connections; its state; Break the Town.
 	type te_pa_card_town = te_pa_holding_card {
-		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/institution_icons/institution_ministry_of_urban_planning.dds"
+		blockoverride "card_icons" {
+			icon = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' ) )]"
+				size = { 24 24 }
+				parentanchor = left|vcenter
+				texture = "gfx/interface/icons/private_actors_icons/hold_town.dds"
+			}
+			icon = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' )]"
+				size = { 24 24 }
+				parentanchor = left|vcenter
+				texture = "gfx/interface/icons/private_actors_icons/hold_town_harsh.dds"
+			}
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_town_tt"
@@ -4941,7 +5091,7 @@ types te_pa_widget_types
 	### The laboratory's card: its research and throughput boosts and its state.
 	type te_pa_card_lab = te_pa_holding_card {
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/institution_icons/institution_ministry_of_science.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_lab.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_lab_tt"
@@ -5079,7 +5229,7 @@ types te_pa_widget_types
 	### The foundation's card: its education access and mortality in its state.
 	type te_pa_card_found = te_pa_holding_card {
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/education_aid.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_foundation.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_found_tt"
@@ -5218,7 +5368,7 @@ types te_pa_widget_types
 	### while the firm defies its government.
 	type te_pa_card_cn = te_pa_holding_card {
 		blockoverride "card_icon" {
-			texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"
+			texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
 		}
 		blockoverride "card_name" {
 			tooltip = "te_pa_chip_concession_tt"
@@ -7649,6 +7799,13 @@ blockoverride "link_own" {
 		}
 		te_pa_page_meter = {
 			tooltip = "te_pa_ma_row_funds_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_funds.dds"
+				}
+			}
 			blockoverride "meter_text" {
 				text = "te_pa_ma_page_funds"
 			}
@@ -7746,6 +7903,13 @@ blockoverride "link_own" {
 
 		te_pa_page_meter = {
 			tooltip = "te_pa_ma_row_conn_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_conn.dds"
+				}
+			}
 			blockoverride "meter_text" {
 				text = "te_pa_ma_page_conn"
 			}
@@ -7825,6 +7989,13 @@ blockoverride "link_own" {
 
 		te_pa_page_meter = {
 			tooltip = "te_pa_ma_row_stand_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_stand.dds"
+				}
+			}
 			blockoverride "meter_text" {
 				text = "te_pa_ma_page_stand"
 			}
