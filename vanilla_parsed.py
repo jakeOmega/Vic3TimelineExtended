@@ -30,6 +30,9 @@ Layout (all JSON, pretty-printed so a vanilla bump diffs line by line):
                                       (mod_state.VANILLA_LOOKUP_DIRS, #1860):
                                       {name: {"file", "body"}}, one line each
         localization_english.json     vanilla English loc {key: value}
+        localization_english_files.json
+                                      each loc key's source file,
+                                      {file under the loc dir: [keys]}
 
 Value encoding: the parser produces str, dict (str keys), list, and 2-tuples
 `(operator, value)`. JSON has no tuple, so a tuple is written as a JSON array
@@ -96,6 +99,9 @@ DEFAULT_DIR = os.path.join(_REPO_ROOT, "vanilla_parsed")
 MANIFEST = "manifest.json"
 LOC_FILE = "localization_english.json"
 LOC_REL_DIR = "game/localization/english"
+# Each loc key's source file, relative to the game root: the corpus style report
+# (scripts/analysis/loc_corpus.py) groups vanilla's non-event text by file.
+LOC_FILES_FILE = "localization_english_files.json"
 COMMON_REL_DIR = "game/common"
 # The start map (#901). Its files are effect scripts that ModState's top-level
 # merge cannot hold, so state_history reads them and the snapshot keeps its
@@ -394,8 +400,15 @@ def build(game_root: str, out_dir: str = DEFAULT_DIR, *,
     entity_dirs = _entity_dirs(game_root)
     ms = ModState(entity_dirs, {})
     loc_dir = os.path.join(game_root, *LOC_REL_DIR.split("/"))
+    loc_files: dict[str, str] = {}
     if os.path.isdir(loc_dir):
         ms.add_localization(loc_dir)
+        # The same files in the same order as add_localization, so a key defined twice
+        # records the file whose value won.
+        for path in mod_state.iter_loc_files(loc_dir):
+            with open(path, "r", encoding="utf-8") as f:
+                for key, _value in mod_state.iter_loc_lines(f.read()):
+                    loc_files[key] = _rel(path, game_root)
 
     files: dict[str, str] = {}
     entity_types = {}
@@ -428,6 +441,12 @@ def build(game_root: str, out_dir: str = DEFAULT_DIR, *,
             ],
         }
     files[LOC_FILE] = _dumps(ms.localization)
+    # Stored inverted, {file under the loc dir: [keys]}, so the path is written once per file.
+    by_file: dict[str, list[str]] = {}
+    loc_prefix = LOC_REL_DIR + "/"
+    for key, rel in loc_files.items():
+        by_file.setdefault(rel[len(loc_prefix):] if rel.startswith(loc_prefix) else rel, []).append(key)
+    files[LOC_FILES_FILE] = _dumps({f: sorted(keys) for f, keys in sorted(by_file.items())})
     # Plain strings, lists and dicts: nothing for the tuple encoding to do.
     history = state_history.parse_dir(_state_history_dir(game_root))
     files[STATE_HISTORY_FILE] = _dumps(history)
@@ -448,6 +467,11 @@ def build(game_root: str, out_dir: str = DEFAULT_DIR, *,
             "dir": LOC_REL_DIR,
             "file": LOC_FILE,
             "keys": len(ms.localization),
+        },
+        "localization_files": {
+            "dir": LOC_REL_DIR,
+            "file": LOC_FILES_FILE,
+            "keys": len(loc_files),
         },
         "state_history": {
             "dir": STATE_HISTORY_REL_DIR,
@@ -622,6 +646,17 @@ def load_defines(snapshot_dir: str = DEFAULT_DIR, *,
     return _section(snapshot_dir, manifest, "defines")
 
 
+def load_localization_files(snapshot_dir: str = DEFAULT_DIR, *,
+                            manifest: Optional[dict] = None) -> Optional[dict]:
+    """The snapshot's {loc key: source file relative to the game root}. None
+    when there is no snapshot or it was built before the map was added. (The
+    file stores it inverted, {file under the loc dir: [keys]}.)"""
+    by_file = _section(snapshot_dir, manifest, "localization_files")
+    if by_file is None:
+        return None
+    return {key: f"{LOC_REL_DIR}/{rel}" for rel, keys in by_file.items() for key in keys}
+
+
 def load_lookup(entity_type: str, snapshot_dir: str = DEFAULT_DIR, *,
                 manifest: Optional[dict] = None) -> Optional[dict]:
     """A VANILLA_LOOKUP_DIRS type's table from the snapshot, {name: {"file":
@@ -753,6 +788,8 @@ def check(snapshot_dir: str = DEFAULT_DIR, game_root: Optional[str] = None, *,
         code.append(f"the country history ({COUNTRY_HISTORY_REL_DIR}) is not in the snapshot")
     if (manifest.get("defines") or {}).get("dir") != DEFINES_REL_DIR:
         code.append(f"the defines ({DEFINES_REL_DIR}) are not in the snapshot")
+    if (manifest.get("localization_files") or {}).get("file") != LOC_FILES_FILE:
+        code.append("the localization source files are not in the snapshot")
     snap_lookup = {
         et: info.get("dir") for et, info in (manifest.get("lookup_types") or {}).items()
     }

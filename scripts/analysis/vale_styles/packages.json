@@ -1,0 +1,9 @@
+{
+ "wikipedia_checked": {"date": "2026-12-01", "revision": null},
+ "packages": [
+  {"name": "AiTells", "repo": "krishnasunkam/vale-ai-tells", "style_dir": "AiTells",
+   "fixtures": ["tests/fixtures.jsonl", "examples"], "license": "MIT"},
+  {"name": "signs-of-ai-writing", "repo": "ammil-industries/vale-signs-of-ai-writing",
+   "style_dir": "styles/signs-of-ai-writing", "fixtures": ["fixtures"], "license": "CC-BY-SA-4.0"}
+ ]
+}

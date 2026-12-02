@@ -321,6 +321,7 @@ The same event in three forms, none ending on a turn:
 Two lints run in `scripts/preflight.py` and CI. Both are ratchets: the mod's older text is recorded in a baseline, and only new text is held to the rule.
 
 - `python3 scripts/analysis/check_loc_style.py --check` fails on a new stock metaphor, verdict word, inflated word or phrase, "not just X but Y", ` - ` as a dash, a text ending in an ellipsis or `\n`, or a technology description with a sentence that opens on "Unlocks". A use that is meant takes `# REVIEWED YYYY-MM-DD (loc_style): why` trailing on the loc line. After rewriting old text, run it with `--update` and commit the smaller baseline.
+- The same lint runs two community-kept lists of AI-writing tells (Vale packages, vendored in `scripts/analysis/vale_styles/`), measured against vanilla's text: `docs/audits/loc_ai_tells_calibration.md` gives each rule's rate on vanilla and on the mod. `scripts/analysis/loc_style_rules.json` decides where each runs. A `gate` rule fails new text like the rules above, under the name `vale:<package>.<rule>`. A `report` rule never fails: `--check` lists its hits on the text your branch changed, under "worth a look", for a second read.
 - `python3 scripts/analysis/flavor_forms.py --check` fails when a form that is over a third of its chain gains a text. After rewriting a chain, `--update`.
 
 Neither can judge whether a sentence is particular, whether a game could make it false, or whether it ends on a kicker. Those are the writer's.
