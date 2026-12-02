@@ -635,6 +635,29 @@ PA_LEDGER = {
     366: ("outcome", "joins its movement's uprising"),
     367: ("outcome", "is defeated with its movement's uprising"),
     368: ("outcome", "comes to power with its movement's uprising"),
+    # Organizations A1b (the organizations design § 10.2, § 10.5, § 21.20; te_pa_osa_effects.txt): the state's actions
+    # and the requests it grants (the state's), a verdict, an answer to terms and a broken pledge (outcomes), an
+    # exposure and recognition lapsing (thresholds), and the organization's own Rally (routine).
+    370: ("state", "is put under inquiry by the government"),
+    371: ("state", "is recognized by the government"),
+    372: ("state", "has its recognition revoked by the government"),
+    373: ("state", "is banned by the government"),
+    374: ("state", "has its ban lifted by the government"),
+    375: ("state", "has its leaders prosecuted"),
+    376: ("outcome", "has its leaders convicted"),
+    377: ("outcome", "has its leaders acquitted"),
+    378: ("state", "is swept by the state"),
+    379: ("threshold", "has its network exposed"),
+    380: ("threshold", "has its armed wing exposed"),
+    381: ("state", "is answered with Emergency Measures by the government"),
+    382: ("state", "sees the government lift its Emergency Measures"),
+    383: ("outcome", "accepts the government's terms"),
+    384: ("outcome", "refuses the government's terms"),
+    385: ("state", "agrees to hold back for three years"),
+    387: ("state", "lays down its arms at the government's request"),
+    388: ("outcome", "has the amnesty's pledge broken by the government"),
+    389: ("threshold", "loses its recognition"),
+    400: ("routine", "rallies its movement's supporters"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -645,6 +668,14 @@ PA_COUNTERS = PA_TIERS + ["unknown", "secret"]
 # movement disbanded (the record waiting). Their lines are written only once the system has run a quarter in the
 # country (te_pa_ma_attach's guard), so a game's first movements are in Z3's actors and not in attached.
 PA_MA_COUNTERS = {"attached": 340, "reformed": 341, "suspended": 342}
+# Organizations A1b (the organizations design § 21.21): the state's actions against an organization, its requests, a
+# verdict and an answer to terms, counted by code beside their tier's count and printed in Z4 (te_aip_n_pa_org_<name>,
+# as n_org_<name>), so a soak reads what an AI government did with its organizations (the AI quarter, § 15).
+PA_ORG_COUNTERS = {
+    "inquiry": 370, "recognize": 371, "revoke": 372, "ban": 373, "lift": 374, "prosecute": 375, "convicted": 376,
+    "acquitted": 377, "sweep": 378, "emergency": 381, "terms_yes": 383, "terms_no": 384, "hold": 385, "arms": 387,
+    "breach": 388,
+}
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
 PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
 # Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
@@ -1921,6 +1952,7 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
         + [orgs(f"pa_org_a{n}", f"te_pa_gen_org_arch = {n}") for n in range(1, 5)]
         + [orgs(f"pa_org_m{lo}", f"te_pa_v_mil >= {lo} te_pa_v_mil < {hi}") for lo, hi in PA_ORG_MIL_BANDS]
         + [orgs("pa_org_cw", "var:te_pa_org_cw ?= 1")]
+        + [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_COUNTERS]
     )
     return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized)]
 
@@ -1969,7 +2001,7 @@ def pa_effects() -> str:
     ]
     for name, fields in pa_lines():
         out.append(f'\tdebug_log = "TE_AIP S {name} {LINE_HEAD} ' + " ".join(f.accessor() for f in fields) + '"\n')
-    for name in PA_COUNTERS + [f"ma_{name}" for name in PA_MA_COUNTERS]:
+    for name in PA_COUNTERS + [f"ma_{name}" for name in PA_MA_COUNTERS] + [f"org_{name}" for name in PA_ORG_COUNTERS]:
         out.append(f"\tset_variable = {{ name = te_aip_n_pa_{name} value = 0 }}\n")
     out.append("}\n\n")
     count = []
@@ -1977,9 +2009,11 @@ def pa_effects() -> str:
         word = "if" if i == 1 else "else_if"
         count.append(f"\t{word} = {{ limit = {{ te_aip_pa_tier_now = {i} }} te_aip_pa_count = {{ N = {name} }} }}\n")
     count.append("\telse = { te_aip_pa_count = { N = unknown } }\n")
-    for i, (name, code) in enumerate(PA_MA_COUNTERS.items()):
+    by_code = [("ma", name, code) for name, code in PA_MA_COUNTERS.items()]
+    by_code += [("org", name, code) for name, code in PA_ORG_COUNTERS.items()]
+    for i, (prefix, name, code) in enumerate(by_code):
         word = "if" if i == 0 else "else_if"
-        count.append(f"\t{word} = {{ limit = {{ te_aip_pa_verb_now = {code} }} te_aip_pa_count = {{ N = ma_{name} }} }}\n")
+        count.append(f"\t{word} = {{ limit = {{ te_aip_pa_verb_now = {code} }} te_aip_pa_count = {{ N = {prefix}_{name} }} }}\n")
     out.append(
         "# A Private Actors ledger line, counted for the country whose ledger it goes in (country scope; scope:te_pa_l_actor\n"
         "# the firm). Called from the ledger's one writer, te_pa_ledger_add (te_pa_ledger_effects.txt), behind the probe's\n"
@@ -2156,6 +2190,7 @@ def render_key(cat: dict) -> str:
         "pa_conditions": dict(PA_CONDITIONS),
         "pa_ma_conditions": dict(PA_MA_CONDITIONS),
         "pa_ma_counters": PA_MA_COUNTERS,
+        "pa_org_counters": PA_ORG_COUNTERS,
         "pa_survival_line": PA_SURVIVAL_LINE,
         "pa_kinds": PA_KINDS,
         "pa_tiers": PA_TIERS,

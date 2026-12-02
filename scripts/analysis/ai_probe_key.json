@@ -3099,7 +3099,22 @@
    "pa_org_m25",
    "pa_org_m50",
    "pa_org_m75",
-   "pa_org_cw"
+   "pa_org_cw",
+   "n_org_inquiry",
+   "n_org_recognize",
+   "n_org_revoke",
+   "n_org_ban",
+   "n_org_lift",
+   "n_org_prosecute",
+   "n_org_convicted",
+   "n_org_acquitted",
+   "n_org_sweep",
+   "n_org_emergency",
+   "n_org_terms_yes",
+   "n_org_terms_no",
+   "n_org_hold",
+   "n_org_arms",
+   "n_org_breach"
   ]
  },
  "pa_goals": [
@@ -3126,6 +3141,23 @@
   "attached": 340,
   "reformed": 341,
   "suspended": 342
+ },
+ "pa_org_counters": {
+  "inquiry": 370,
+  "recognize": 371,
+  "revoke": 372,
+  "ban": 373,
+  "lift": 374,
+  "prosecute": 375,
+  "convicted": 376,
+  "acquitted": 377,
+  "sweep": 378,
+  "emergency": 381,
+  "terms_yes": 383,
+  "terms_no": 384,
+  "hold": 385,
+  "arms": 387,
+  "breach": 388
  },
  "pa_survival_line": 80,
  "pa_kinds": [
@@ -3916,6 +3948,86 @@
   "368": [
    "outcome",
    "comes to power with its movement's uprising"
+  ],
+  "370": [
+   "state",
+   "is put under inquiry by the government"
+  ],
+  "371": [
+   "state",
+   "is recognized by the government"
+  ],
+  "372": [
+   "state",
+   "has its recognition revoked by the government"
+  ],
+  "373": [
+   "state",
+   "is banned by the government"
+  ],
+  "374": [
+   "state",
+   "has its ban lifted by the government"
+  ],
+  "375": [
+   "state",
+   "has its leaders prosecuted"
+  ],
+  "376": [
+   "outcome",
+   "has its leaders convicted"
+  ],
+  "377": [
+   "outcome",
+   "has its leaders acquitted"
+  ],
+  "378": [
+   "state",
+   "is swept by the state"
+  ],
+  "379": [
+   "threshold",
+   "has its network exposed"
+  ],
+  "380": [
+   "threshold",
+   "has its armed wing exposed"
+  ],
+  "381": [
+   "state",
+   "is answered with Emergency Measures by the government"
+  ],
+  "382": [
+   "state",
+   "sees the government lift its Emergency Measures"
+  ],
+  "383": [
+   "outcome",
+   "accepts the government's terms"
+  ],
+  "384": [
+   "outcome",
+   "refuses the government's terms"
+  ],
+  "385": [
+   "state",
+   "agrees to hold back for three years"
+  ],
+  "387": [
+   "state",
+   "lays down its arms at the government's request"
+  ],
+  "388": [
+   "outcome",
+   "has the amnesty's pledge broken by the government"
+  ],
+  "389": [
+   "threshold",
+   "loses its recognition"
+  ],
+  "400": [
+   "routine",
+   "rallies its movement's supporters"
   ]
  }
 }
