@@ -2801,9 +2801,10 @@ types te_pa_widget_types
 	### owner's order, a line each under a rule, each with its section's own
 	### hover. A meter where the section has one: Favor's (the same
 	### te_pa_page_meter as its section), the cartel's strength with its
-	### ceiling as a line and "Unproven" beside it while the state holds no
-	### proof (te_pa_r_cartel_proven 0, written by the row sync; nothing on a
-	### row the sync has not reached on this build), Boldness's total with the
+	### ceiling as a line and "Unproven" beside it while the cartel is illegal
+	### and the state holds no proof (te_pa_row_cartel_unproven: never for a
+	### lawful cartel; nothing on a row the sync has not reached on this
+	### build), Boldness's total with the
 	### ladder's three lines. The figure alone where it has none: Market Power
 	### and Grievance. "Not read yet" in Market Power's and Boldness's place
 	### before the firm's first turn on this build, as their sections say it.
@@ -2879,7 +2880,7 @@ types te_pa_widget_types
 					}
 				}
 				textbox = {
-					visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' ), And( ScriptContainer.HasVariable('te_pa_r_cartel_proven'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_proven'), '(CFixedPoint)0' ) ) )]"
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_unproven'), '(CFixedPoint)0' )]"
 					position = { 204 0 }
 					autoresize = yes
 					minimumsize = { 76 22 }
@@ -4670,7 +4671,7 @@ types te_pa_widget_types
 			text = "te_pa_holding_cartel"
 		}
 		blockoverride "card_status" {
-			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_cartel'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_proven'), '(CFixedPoint)0' ), 'te_pa_cartel_unproven', 'te_pa_empty' ) ) ) )]"
+			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_cartel'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_st'), '(CFixedPoint)1' ), 'te_pa_aw_status_unpaid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_unproven'), '(CFixedPoint)0' ), 'te_pa_cartel_unproven', 'te_pa_empty' ) ) ) )]"
 		}
 		blockoverride "card_strength_text" {
 			tooltip = "te_pa_chip_cartel_tt"

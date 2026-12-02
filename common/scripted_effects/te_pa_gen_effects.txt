@@ -25892,8 +25892,8 @@ te_pa_gen_world_prod_cache = {
 #
 # Scope: a company holding a cartel, from the quarter, with its owner as ROOT (an add_modifier's multiplier
 # resolves against ROOT). Replaces the firm's two cartel modifiers: the cut at te_pa_cartel_cut_pts (its cut in
-# points of throughput, te_pa_trust_values.txt), the rents at te_pa_cartel_mult (strength over 100), each in a
-# country variable a type holds (te_pa_ct_<type>, te_pa_cm_<type>), since a multiplier is read again after it is
+# points of throughput, te_pa_trust_values.txt), the rents at te_pa_cartel_mult (strength over 100 times the
+# cartel's ratio, pa7: the rents follow the cut), each in a country variable a type holds (te_pa_ct_<type>, te_pa_cm_<type>), since a multiplier is read again after it is
 # applied and two firms' cartels can't share one.
 te_pa_gen_cartel_apply = {
 	save_scope_as = te_pa_gen_cartel_firm

@@ -64,7 +64,8 @@ NUMBERS = {
     # te_pa_cartel_<type> modifiers carry cartel_cut_unit (a point of throughput) a building type, applied at the cut
     # in points. Its rents add cartel_wealth to Wealth Concentration's economic laws term at strength 100
     # (te_pa_cartel_rents_<type>; § 6.7: cartel rents feed it; country_wealth_concentration_economy_add, the sum
-    # te_demog_wc_econ_term reads, which the antitrust laws already move by 5).
+    # te_demog_wc_econ_term reads, which the antitrust laws already move by 5), times the cartel's ratio (pa7: the
+    # rents follow the cut, its bonus at most cartel_cut over cartel_cut; te_pa_cartel_rents_mult_value).
     "cartel_cut": 0.2,
     "cartel_cut_unit": 0.01,
     "cartel_wealth": 5,

@@ -890,10 +890,12 @@ cancels that bonus out, and never more than 20%; below 100 it is in proportion.
 Guilds and Chartered Monopolies and Freedom of Contract lower the bonus, so
 under them a cartel cuts little or nothing outside the great powers; Antitrust
 Enforcement and Regulated Utilities raise it, so under them a cartel cuts the
-full 20%. The firm's Funds accrue up
-to twice as fast, and the cartel adds to your wealth concentration. It forms at
-strength 5 and the firm buys its strength up to its Market Power; it ends when
-Market Power falls below 45.
+full 20%. The cartel earns in proportion to its cut: at full strength, where it
+can withhold the full 20%, the firm's Funds accrue twice as fast and the cartel
+adds 5 to your wealth concentration; where your bonus lets it withhold only 9%,
+a little under half that. Its hover gives your bonus and its share of the full
+rents. It forms at strength 5 and the firm buys its strength up to its Market
+Power; it ends when Market Power falls below 45.
 
 You always know of a cartel: your country's modifiers show it under its
 company's name (such as Friedrich Krupp Cartel, and its Cartel Rents), and so do
@@ -916,7 +918,9 @@ Protected Speech, Law Enforcement and Home Affairs funding and independent
 courts raise, Outlawed Dissent and Censorship lower, an Inquiry raises by 30
 points, and firms that buy its good raise by paying for it. When it does, the
 ledger says so, and the firm loses 15 Standing and its foundation 20 strength.
-A legal cartel is proven, and stays proven when a new law makes it illegal.
+A cartel your law allows is proven, and stays proven when a new law makes it
+illegal. Under Dirigiste Policy, Favoring a firm makes its cartel legal but
+proves nothing, so Restraining it afterwards leaves the cartel unproven.
 
 A cartel firm under a law with a regulator to capture (Antitrust Enforcement,
 Regulated Utilities, Dirigiste Policy) captures the regulator for 5

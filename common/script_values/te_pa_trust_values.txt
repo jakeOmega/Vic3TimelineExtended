@@ -118,8 +118,8 @@ te_pa_cartel_upkeep_value = {
 }
 te_pa_cartel_unpaid_quarter = { value = te_pa_cartel_unpaid_year divide = te_pa_quarters_a_year }
 
-# Company scope. The rents modifier's multiplier (te_pa_cartel_rents_<type>), and the scale of the cut: its strength
-# over 100 (the generated rents modifiers hold strength 100).
+# Company scope. The scale of the cut and of the rents: its strength over 100 (the generated modifiers hold strength
+# 100); the rents' multiplier is this times the ratio (te_pa_cartel_rents_mult_value, pa7).
 te_pa_cartel_mult_value = {
 	value = te_pa_v_cartel
 	divide = 100
@@ -129,14 +129,16 @@ te_pa_cartel_mult_value = {
 	max = 1
 }
 
-# Company scope. Rents: the funds' accrual is this many times its usual rate, 1 with no cartel, 2 at strength 100
-# (te_pa_funds_year, te_pa_core_values.txt).
+# Company scope. Rents: the funds' accrual is this many times its usual rate, 1 with no cartel, 2 at strength 100 where
+# its country's company bonus reaches the cap (te_pa_funds_year, te_pa_core_values.txt); in proportion to the bonus
+# below it (pa7, te_pa_v_cartel_ratio, § The cut below).
 te_pa_cartel_funds_factor = {
 	value = te_pa_v_cartel
 	divide = 100
 	multiply = te_pa_cartel_funds_extra
 	# The third pass's Favor: the plain rate while eased (te_pa_favor_values.txt).
 	multiply = te_pa_fv_cartel_keep
+	multiply = te_pa_v_cartel_ratio
 	add = 1
 }
 
@@ -193,12 +195,37 @@ te_pa_co_bonus_value = {
 }
 # The most a cartel at strength 100 cuts from each building of its type: the cut every cartel took before.
 te_pa_cartel_cut_cap = { value = te_pa_gen_cartel_cut }
-# Company scope. Its cartel's cut at strength 100: its country's company bonus, at most the cap.
+# Company scope. Its country's company bonus as its cartel's quarter read it (te_pa_co_bonus, the one read), 0 unset.
+te_pa_v_co_bonus = { value = 0 if = { limit = { has_variable = te_pa_co_bonus } value = var:te_pa_co_bonus } }
+# Company scope, at the quarter (te_pa_co_bonus written). Its cartel's cut at strength 100: that bonus, at most the cap.
 te_pa_cartel_cut_full_value = {
-	value = 0
-	owner = { add = te_pa_co_bonus_value }
+	value = te_pa_v_co_bonus
 	max = te_pa_cartel_cut_cap
 	min = 0
+}
+# Company scope, at the quarter. The cartel's ratio (pa7; the coordinator's call of 2026-12-02 on the owner's rule,
+# theirs to move): its full cut over the cap, min(bonus, cap) / cap, 0 to 1, the share of a full cartel's restriction
+# its country's company bonus allows. Its rents follow the same ratio, so a cartel that can withhold little earns
+# little: the Funds factor's extra (te_pa_cartel_funds_factor) and the Wealth Concentration its rents modifier adds
+# (te_pa_cartel_rents_mult_value) are times it. Written at its quarter beside the cut (te_pa_cartel_quarter), from the
+# same read of the bonus; 0 unset, so a cartel formed since its last quarter earns no rents until that quarter, as it
+# cuts nothing until then.
+te_pa_cartel_ratio_value = {
+	value = te_pa_cartel_cut_full_value
+	divide = {
+		value = te_pa_cartel_cut_cap
+		min = 0.01
+	}
+	min = 0
+	max = 1
+}
+te_pa_v_cartel_ratio = { value = 0 if = { limit = { has_variable = te_pa_cartel_ratio } value = var:te_pa_cartel_ratio } }
+# Company scope, at the quarter (te_pa_cartel_ratio written): the rents modifier's multiplier (te_pa_cartel_mult; its
+# te_pa_cartel_rents_<type> holds Wealth Concentration te_pa_gen_cartel_wc at 1), its strength over 100 (0 while eased)
+# times the ratio.
+te_pa_cartel_rents_mult_value = {
+	value = te_pa_cartel_mult_value
+	multiply = te_pa_v_cartel_ratio
 }
 # Company scope. The cut now, a share of throughput (0.12 is 12%): at strength 100 the full cut, in proportion
 # below it, none while eased (te_pa_cartel_mult_value).
@@ -568,6 +595,31 @@ te_pa_row_cartel_funds = {
 		value = var:te_pa_r_cartel
 		multiply = te_pa_cartel_funds_extra
 		divide = 100
+		multiply = te_pa_row_cartel_ratio
+	}
+}
+# Container scope (a row): 1 while its cartel is illegal and unproven, the one test the page's summary and the card
+# read for "Unproven" (pa7). A lawful cartel (the law in force allows it, or a charter: te_pa_r_cartel_open, written
+# from the grant at each sync) never reads unproven, though its proof mark waits for its quarter.
+te_pa_row_cartel_unproven = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_cartel
+			var:te_pa_r_cartel > 0
+			var:te_pa_r_cartel_proven ?= 0
+			NOT = { var:te_pa_r_cartel_open ?= 1 }
+			NOT = { var:te_pa_r_charter ?= 1 }
+		}
+		value = 1
+	}
+}
+# Container scope (a row): the cartel's ratio (te_pa_cartel_ratio_value), 0 before its first quarter on this build.
+te_pa_row_cartel_ratio = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_cartel_ratio }
+		value = var:te_pa_r_cartel_ratio
 	}
 }
 te_pa_row_reg_cut = {

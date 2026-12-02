@@ -59,6 +59,19 @@ te_pa_cartel_lawful = {
 	}
 }
 
+# Company scope. Its cartel is proven by its grant (pa7: a lawful cartel has nothing to hide, so it is proven at its
+# forming and at its quarter): lawful by the law in force or by a charter, not by a Favored posture alone under
+# Dirigiste Policy. The posture buttons are free and instant, so Favoring a firm across its turn or its quarter and
+# Restraining it after would prove any cartel without the roll (review, 2026-12-02). A Favored cartel there still reads
+# lawful everywhere (te_pa_cartel_lawful); it is only not proven by it.
+te_pa_cartel_proven_by_grant = {
+	te_pa_cartel_lawful = yes
+	OR = {
+		has_variable = te_pa_charter
+		NOT = { owner = { has_law = law_type:law_dirigisme } }
+	}
+}
+
 # Regulated Utilities caps the cartel at te_pa_cartel_ru_cap outside infrastructure and utilities.
 te_pa_cartel_ru_capped = {
 	owner = { has_law = law_type:law_regulated_utilities }

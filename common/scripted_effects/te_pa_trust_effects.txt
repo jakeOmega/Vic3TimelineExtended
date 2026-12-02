@@ -9,7 +9,8 @@
 #     brought; pa7: a cartel itself is always known; every reader takes "not 1" for unproven, so a cartel with no
 #     mark, as in a save from before pa7, is proven at its quarter where lawful and found by the roll otherwise),
 #     te_pa_cartel_mark (the strongest mark the ledger has logged),
-#     te_pa_cartel_mult (the rents modifier's multiplier, strength over 100), te_pa_co_bonus (its country's company
+#     te_pa_cartel_ratio (pa7: its full cut over the cap, which its rents follow), te_pa_cartel_mult (the rents
+#     modifier's multiplier, strength over 100 times the ratio), te_pa_co_bonus (its country's company
 #     throughput bonus as the quarter read it), te_pa_cartel_cut (the cut now, a share) and te_pa_cartel_cut_pts
 #     (the cut modifier's multiplier, in points), te_pa_cartel_applied (its modifiers have been applied once: the
 #     cartel_rents self-check arms on the first)
@@ -356,7 +357,7 @@ te_pa_do_form_cartel = {
 	set_variable = { name = te_pa_cartel value = te_pa_cartel_start }
 	set_variable = { name = te_pa_cartel_mark value = 0 }
 	if = {
-		limit = { te_pa_cartel_lawful = yes }
+		limit = { te_pa_cartel_proven_by_grant = yes }
 		set_variable = { name = te_pa_cartel_proven value = 1 }
 	}
 	else = {
@@ -422,7 +423,8 @@ te_pa_cartels_rebuild = {
 # te_pa_cartel_unpaid_year a year, above the ceiling a wear of te_pa_over_ceiling_year; its points are bought later in
 # the quarter, te_pa_strength_buy_quarter), logs a mark it passes, reads its country's company throughput bonus and
 # re-applies its two modifiers (the dynamic-modifier pattern: one refresh site, removed first): the cut, the bonus at
-# most the cap times the strength over 100 (pa7, te_pa_trust_values.txt § The cut), and the rents.
+# most the cap times the strength over 100 (pa7, te_pa_trust_values.txt § The cut), and the rents, the strength over
+# 100 times the cartel's ratio (the bonus at most the cap, over the cap), which its Funds' faster accrual reads too.
 te_pa_cartel_quarter = {
 	if = {
 		limit = { te_pa_v_cartel > 0 }
@@ -442,7 +444,7 @@ te_pa_cartel_quarter = {
 			if = {
 				limit = {
 					NOT = { var:te_pa_cartel_proven ?= 1 }
-					te_pa_cartel_lawful = yes
+					te_pa_cartel_proven_by_grant = yes
 				}
 				set_variable = { name = te_pa_cartel_proven value = 1 }
 			}
@@ -460,12 +462,12 @@ te_pa_cartel_quarter = {
 			}
 			else = {
 				te_pa_cartel_marks = yes
-				set_variable = { name = te_pa_cartel_mult value = te_pa_cartel_mult_value }
 				owner = { save_scope_value_as = { name = te_pa_co_bonus_now value = te_pa_co_bonus_value } }
 				set_variable = { name = te_pa_co_bonus value = scope:te_pa_co_bonus_now }
+				set_variable = { name = te_pa_cartel_ratio value = te_pa_cartel_ratio_value }
+				set_variable = { name = te_pa_cartel_mult value = te_pa_cartel_rents_mult_value }
 				set_variable = { name = te_pa_cartel_cut value = te_pa_cartel_cut_value }
 				set_variable = { name = te_pa_cartel_cut_pts value = te_pa_cartel_cut_pts_value }
-				te_pa_debug_co_bonus = yes
 				te_pa_debug_rents_arm = yes
 				te_pa_gen_cartel_apply = yes
 				set_variable = { name = te_pa_cartel_applied value = 1 }
@@ -522,6 +524,8 @@ te_pa_cartel_end = {
 	te_pa_drop = { VAR = te_pa_cartel_proven }
 	te_pa_drop = { VAR = te_pa_cartel_mark }
 	te_pa_drop = { VAR = te_pa_cartel_applied }
+	te_pa_drop = { VAR = te_pa_cartel_mult }
+	te_pa_drop = { VAR = te_pa_cartel_ratio }
 	te_pa_drop = { VAR = te_pa_co_bonus }
 	te_pa_drop = { VAR = te_pa_cartel_cut }
 	te_pa_drop = { VAR = te_pa_cartel_cut_pts }
@@ -1625,6 +1629,7 @@ te_pa_trust_clear = {
 	te_pa_drop = { VAR = te_pa_cartel_proven }
 	te_pa_drop = { VAR = te_pa_cartel_mark }
 	te_pa_drop = { VAR = te_pa_cartel_mult }
+	te_pa_drop = { VAR = te_pa_cartel_ratio }
 	te_pa_drop = { VAR = te_pa_cartel_applied }
 	te_pa_drop = { VAR = te_pa_co_bonus }
 	te_pa_drop = { VAR = te_pa_cartel_cut }

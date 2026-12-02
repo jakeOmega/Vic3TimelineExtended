@@ -2472,15 +2472,28 @@ class SummaryTest(unittest.TestCase):
                       "'(CFixedPoint)0' )]\"", bar)
 
     def test_the_proof_word(self):
-        """"Unproven" beside the strength while the state holds no proof (te_pa_r_cartel_proven 0, which the row sync
-        writes), never on a row the sync has not reached on this build (the field unset), never without a cartel."""
+        """"Unproven" beside the strength while the cartel is illegal and the state holds no proof (te_pa_r_cartel_proven
+        0, which the row sync writes), never for a lawful cartel (review, 2026-12-02: its proof mark waits for its
+        quarter), never on a row the sync has not reached on this build (the field unset), never without a cartel. One
+        row value, te_pa_row_cartel_unproven, is the test the summary, the card and the status line read."""
         at = self.summary.index('text = "te_pa_cartel_unproven"')
         box = _block_from(self.summary, self.summary.rindex("textbox = {", 0, at) + len("textbox = {") - 1)
-        self.assertIn("ScriptContainer.HasVariable('te_pa_r_cartel_proven')", box)
-        self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_proven'), "
+        self.assertIn("GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_unproven'), "
                       "'(CFixedPoint)0' )", box)
-        self.assertIn("GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' )",
-                      box)
+        self.assertNotIn("te_pa_r_cartel_proven", box)
+        values = open(os.path.join(REPO, "common/script_values/te_pa_trust_values.txt"), encoding="utf-8-sig").read()
+        value = values[values.index("\nte_pa_row_cartel_unproven = {"):]
+        value = value[:value.index("\n}\n")]
+        for needed in ("has_variable = te_pa_r_cartel", "var:te_pa_r_cartel > 0", "var:te_pa_r_cartel_proven ?= 0",
+                       "NOT = { var:te_pa_r_cartel_open ?= 1 }", "NOT = { var:te_pa_r_charter ?= 1 }"):
+            self.assertIn(needed, value)
+        gui = open(os.path.join(REPO, "gui/te_pa_widgets.gui"), encoding="utf-8-sig").read()
+        self.assertEqual(gui.count("ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_unproven')"), 2)
+        self.assertNotIn("GetVariableValue('te_pa_r_cartel_proven')", gui)
+        status = open(os.path.join(REPO, "common/customizable_localization/te_pa_custom_loc.txt"), encoding="utf-8-sig").read()
+        status = status[status.index("\nte_pa_cartel_status = {"):]
+        status = status[:status.index("\n}\n")]
+        self.assertLess(status.index("te_pa_cartel_status_open"), status.index("te_pa_row_cartel_unproven > 0"))
         self.assertIn('tooltip = "te_pa_sum_unproven_tt"', box)
         self.assertIn("te_pa_cartel_unproven", self.loc)
         self.assertIn("$te_pa_cartel_unproven$", self.loc["te_pa_sum_unproven_tt"])
