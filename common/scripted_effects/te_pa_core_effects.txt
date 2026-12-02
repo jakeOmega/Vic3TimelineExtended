@@ -2440,6 +2440,9 @@ te_pa_repair_after_civil_war = {
 			limit = { te_pa_gen_ma_any_hosted = yes }
 			te_pa_gen_ma_each_type = { DO = te_pa_org_took_power_mark }
 			te_pa_org_took_power_note = yes
+			# A2a's review: no firm of the winner's still names an organization of the nation's as its town's author
+			# (te_pa_orgv_cw_unname, te_pa_orgv_effects.txt).
+			te_pa_orgv_cw_unname = yes
 		}
 	}
 	# ma_revolution's other verdict: where the revolutionaries won and the loser does not resolve, nothing can copy the

@@ -3117,7 +3117,11 @@ set:te_systems_window_wide=yes`, the labor row's arrow; the firm's page from its
     Underground): `stage=3`, `reach` the network's (40 ÷ 50 = 0.8), `can_drive=1`, `town_p_after` 8 higher, `by_org=1`,
     `known=2`; the ledger shows no line until the network is exposed (line 401 is written unknown), and the town's card
     reads "Under pressure, author unknown". Where the session can expose the network (Open an Inquiry, then the turn's
-    roll), the line appears, the card names the Union, and its hover reads as in 475.
+    roll), the line appears, the card names the Union, and its hover reads as in 475. Before the exposure the card's
+    hover opens "Pressure, Author Unknown" and names no firm (A2a's review). Where `pa7a2a_strike` runs after
+    `pa7a2a_under` instead, the struck state's hover lists "Strike" with "A secret strike committee has called out the
+    workers of a company seated in this state" (`te_pa_org_strike_secret`), and after an exposure, at the next month,
+    the description that names the labor movement's organization (`te_pa_org_strike`). The owner looks at both.
 479. **The firms' hooks reach the Union.** `run-setup pa7a2a_hooks` (each from one home firm): after `blood`,
     Grievance 2 and outrage 10 above `hooks_before` (outrage held to 30); after `welfare`, `mild_until` twelve months on
     and `hardship` 2 lower where it was 2 or more; after `troops`, Grievance 1 more, `repress` 5 more, Favor 5 lower. On
@@ -3136,4 +3140,7 @@ set:te_systems_window_wide=yes`, the labor row's arrow; the firm's page from its
     `mark=2` or `modifier=2` once the six months have run (the state pulse removes the modifier and the mark's
     variables in the month the mark ends), `seat_term=0` and the firm's Labor Peace back by the term. With the rule
     switched off mid-strike, the next month the state has no `te_pa_org_strike` (the teardown removes it from every
-    state on the list), and switched back on, the mark's months left resume (`te_pa_orgv_state_resume`).
+    state on the list), and switched back on, the mark's months left resume (`te_pa_orgv_state_resume`). A third
+    variation (A2a's review): mid-strike, give the struck state to another country in the console
+    (`effect s:<state region>.region_state:<the country's tag> = { set_state_owner = c:<another tag> }`); at the next month the state has neither strike modifier and
+    no `te_pa_st_strike_*` variable, and at the Union's next quarter `strike_at=2` and it may strike again.

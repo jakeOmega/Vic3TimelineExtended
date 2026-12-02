@@ -437,6 +437,9 @@ WALKS = {
     "te_pa_orgv_can_boycott": {"any_company": ["org"]},
     "te_pa_orgv_reveal_cell": {"every_company": ["org"]},
     "te_pa_orgv_suspend": {"every_company": ["org"]},
+    # A2a's review: a revolution's winner (te_pa_repair_after_civil_war, country scope) lets go of each of its firms'
+    # town authors that name an organization or no longer exist (te_pa_orgv_cw_unname)
+    "te_pa_orgv_cw_unname": {"every_company": ["org"]},
 }
 
 

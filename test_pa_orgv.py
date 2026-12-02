@@ -193,6 +193,8 @@ class VerbSizeTest(unittest.TestCase):
         # the modifier's own size: building_throughput_add -0.05 at the reach's multiplier
         mods = parse("common/static_modifiers/te_pa_modifiers.txt")
         self.assertEqual(float(mods["te_pa_org_strike"][1]["building_throughput_add"][1]), -0.05)
+        # its secret copy (A2a's review: the description by what the government knows) has the same effect, only
+        self.assertEqual(mods["te_pa_org_strike_secret"], mods["te_pa_org_strike"])
 
     def test_boycott(self):
         for org, cell in itertools.product((0, 20, 50, 100), (0, 40)):
@@ -474,6 +476,86 @@ class HookTest(unittest.TestCase):
         self.assertEqual(ev("te_pa_ml_hardship_value", {**env, "var:te_pa_cycle": 0, "te_pa_org_harsh_towns": 0,
                                                        "var:te_pa_org_mild_until": 1005,
                                                        "var:te_pa_org_peace_until": 1005}), 0)
+
+
+class TurnAndStrikeTest(unittest.TestCase):
+    """A2a's review, decided by the coordinator (2026-12-02): a verb that cannot be paid for leaves the turn to the next,
+    a strike's mark ends when its state changes hands or is deleted, a secret strike and an unknown press are described
+    without their author, and a revolution lets a town's organization author go."""
+
+    @staticmethod
+    def body(name):
+        return re.sub(r"\s+", " ", block(ORGV_EFFECTS, name))
+
+    def test_a_verb_that_cannot_be_paid_for_leaves_the_turn(self):
+        t = self.body("te_pa_orgv_try")
+        self.assertLess(t.index("set_variable = { name = te_pa_spent value = 0 }"), t.index("te_pa_orgv_do_$V$ = yes"))
+        self.assertIn("te_pa_orgv_do_$V$ = yes if = { limit = { var:te_pa_spent ?= 1 } "
+                      "set_local_variable = { name = te_pa_orgv_done value = 1 } }", t)
+        self.assertEqual(t.count("te_pa_orgv_done value = 1"), 1)
+        # each verb pays through the firms' one spender, which sets te_pa_spent 1 or 0
+        for v in ("drive", "strike", "boycott"):
+            self.assertIn("te_pa_spend_funds = {", self.body(f"te_pa_orgv_do_{v}"))
+        self.assertIn("te_pa_campaign_spend = { SIZE = full }", self.body("te_pa_orgv_do_campaign"))
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_orgv_rally_value USE = other }",
+                      re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_orgv_rally")))
+
+    def test_a_strikes_mark_ends_when_its_state_changes_hands(self):
+        self.assertIn("name = te_pa_st_strike_by value = scope:te_pa_home", self.body("te_pa_orgv_do_strike"))
+        ours = re.sub(r"\s+", " ", block(ORGV_TRIGGERS, "te_pa_orgv_strike_ours"))
+        self.assertEqual(ours.strip(), "has_variable = te_pa_st_strike_by exists = var:te_pa_st_strike_by "
+                                       "exists = owner owner = var:te_pa_st_strike_by")
+        mon = self.body("te_pa_orgv_strike_state_monthly")
+        self.assertIn("limit = { var:te_pa_st_strike_until > te_history_month_index te_pa_orgv_strike_ours = yes }", mon)
+        self.assertIn("te_pa_drop = { VAR = te_pa_st_strike_by }", mon)
+        self.assertTrue(mon.rstrip(" }").endswith("te_pa_orgv_strike_states_prune = yes"))
+        prune = self.body("te_pa_orgv_strike_states_prune")
+        self.assertIn("NOT = { exists = this }", prune)
+        self.assertIn("limit = { exists = this } add_to_temporary_list = te_pa_orgv_live_states", prune)
+        self.assertLess(prune.index("clear_global_variable_list = te_pa_orgv_strike_states"),
+                        prune.index("every_in_list = { list = te_pa_orgv_live_states"))
+        self.assertIn("limit = { exists = this } remove_modifier = te_pa_org_strike "
+                      "remove_modifier = te_pa_org_strike_secret", self.body("te_pa_orgv_teardown"))
+        q = self.body("te_pa_orgv_strike_quarter")
+        self.assertIn("NOT = { exists = var:te_pa_org_strike_at }", q)
+        self.assertIn("AND = { exists = var:te_pa_org_strike_at var:te_pa_org_strike_at = "
+                      "{ NOT = { owner ?= scope:te_pa_home } } }", q)
+        self.assertIn("te_pa_orgv_strike_quarter = yes",
+                      re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_quarter")))
+
+    def test_a_secret_strike_is_described_without_its_author(self):
+        strike = self.body("te_pa_orgv_do_strike")
+        self.assertIn("if = { limit = { scope:te_pa_orgv_mv = { te_pa_osa_hidden_stage = yes } } "
+                      "set_variable = { name = te_pa_st_strike_known value = 0 } } else = { "
+                      "set_variable = { name = te_pa_st_strike_known value = 1 } }", strike)
+        mon = self.body("te_pa_orgv_strike_state_monthly")
+        self.assertIn("remove_modifier = te_pa_org_strike remove_modifier = te_pa_org_strike_secret", mon)
+        self.assertIn("if = { limit = { var:te_pa_st_strike_known ?= 0 } add_modifier = { name = te_pa_org_strike_secret "
+                      "multiplier = var:te_pa_st_strike_mult } } else = { add_modifier = { name = te_pa_org_strike "
+                      "multiplier = var:te_pa_st_strike_mult } }", mon)
+        self.assertIn("te_pa_drop = { VAR = te_pa_st_strike_known }", mon)
+        reveal = self.body("te_pa_orgv_reveal_cell")
+        self.assertIn("var:te_pa_org_strike_at = { if = { limit = { var:te_pa_st_strike_known ?= 0 } "
+                      "set_variable = { name = te_pa_st_strike_known value = 1 } } }", reveal)
+        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        secret = re.search(r'^ te_pa_org_strike_secret_desc:0 "(.*)"$', loc, re.M).group(1)
+        self.assertNotRegex(secret.lower(), r"organization|movement|union")
+        # the town card's hover: "a rival firm" only where the row names a firm the label names too
+        tt = re.search(r'^ te_pa_rv_card_town_tt:0 "(.*)"$', loc, re.M).group(1)
+        self.assertTrue(tt.startswith("[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_town_by'), "
+                                      "ScriptContainer.MakeScope.Var('te_pa_r_rv_town_by').GetCompany.IsValid ), "
+                                      "'te_pa_rv_card_town_who_firm', 'te_pa_rv_card_town_who_anon' )]"))
+        self.assertNotIn("rival firm", tt)
+        anon = re.search(r'^ te_pa_rv_card_town_who_anon:0 "(.*)"$', loc, re.M).group(1)
+        self.assertNotRegex(anon.lower(), r"firm|organization|movement")
+
+    def test_a_revolution_lets_a_towns_organization_author_go(self):
+        un = self.body("te_pa_orgv_cw_unname")
+        self.assertIn("OR = { NOT = { exists = var:te_pa_rv_town_by } te_pa_rv_by_org = { H = town } }", un)
+        self.assertLess(un.index("has_variable = te_pa_rv_town_by"), un.index("te_pa_rv_by_org"))
+        repair = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_core_effects.txt",
+                                            "te_pa_repair_after_civil_war"))
+        self.assertIn("te_pa_org_took_power_note = yes te_pa_orgv_cw_unname = yes", repair)
 
 
 # ---------------------------------------------------------------------------

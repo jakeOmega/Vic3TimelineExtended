@@ -140,14 +140,21 @@ te_pa_orgv_act = {
 	# the Union's in this slice: a turn whose goal is Resistance takes no verb. 308 Defend Its Own: Street Fight, the
 	# deed and Assassinate, slice B's.
 }
+# A verb takes the turn only where its spend went through (te_pa_spend_funds sets te_pa_spent 1; a verb that found
+# no target or could not pay leaves it 0, as set here first): one that cannot be paid for falls to the next on the
+# list, and where none can be done the turn does nothing and writes nothing (A2a's review).
 te_pa_orgv_try = {
 	if = {
 		limit = {
 			NOT = { local_var:te_pa_orgv_done ?= 1 }
 			te_pa_orgv_can_$V$ = yes
 		}
-		set_local_variable = { name = te_pa_orgv_done value = 1 }
+		set_variable = { name = te_pa_spent value = 0 }
 		te_pa_orgv_do_$V$ = yes
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			set_local_variable = { name = te_pa_orgv_done value = 1 }
+		}
 	}
 }
 
@@ -256,6 +263,16 @@ te_pa_orgv_do_strike = {
 					set_variable = { name = te_pa_st_strike_until value = te_pa_orgv_strike_end }
 					set_variable = { name = te_pa_st_strike_pts value = scope:te_pa_orgv_mv.var:te_pa_orgv_pts }
 					set_variable = { name = te_pa_st_strike_mult value = scope:te_pa_orgv_mv.var:te_pa_orgv_mult }
+					# the mark's country (its seat is at home): the mark ends if the state changes hands
+					set_variable = { name = te_pa_st_strike_by value = scope:te_pa_home }
+					# whether the government knows who called it (the modifier's description): not at Underground
+					if = {
+						limit = { scope:te_pa_orgv_mv = { te_pa_osa_hidden_stage = yes } }
+						set_variable = { name = te_pa_st_strike_known value = 0 }
+					}
+					else = {
+						set_variable = { name = te_pa_st_strike_known value = 1 }
+					}
 					save_scope_as = te_pa_orgv_strike_state
 					if = {
 						limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_orgv_strike_states target = this } } }
@@ -391,6 +408,20 @@ te_pa_orgv_reveal_cell = {
 			set_variable = { name = te_pa_rv_town_known value = 1 }
 		}
 	}
+	# A strike it called in secret, still running: the state's modifier takes the known description at its next
+	# refresh (te_pa_st_strike_known, A2a's review).
+	if = {
+		limit = {
+			has_variable = te_pa_org_strike_at
+			exists = var:te_pa_org_strike_at
+		}
+		var:te_pa_org_strike_at = {
+			if = {
+				limit = { var:te_pa_st_strike_known ?= 0 }
+				set_variable = { name = te_pa_st_strike_known value = 1 }
+			}
+		}
+	}
 }
 te_pa_orgv_reveal_arm = {
 }
@@ -448,23 +479,106 @@ te_pa_orgv_unname = {
 	}
 }
 
+# Country scope, a revolution's winner (te_pa_repair_after_civil_war, where the revolutionaries won and the host can
+# hold an organization). The winner keeps none of the nation's movements, and a movement the war takes may go without
+# its disbanding's on-action (te_pa_orgv_suspend's unnaming), so each of its firms whose company town names an
+# organization as its author, or an author that no longer exists, lets the author go (the pressure fades as any).
+te_pa_orgv_cw_unname = {
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			has_variable = te_pa_rv_town_by
+			OR = {
+				NOT = { exists = var:te_pa_rv_town_by }
+				te_pa_rv_by_org = { H = town }
+			}
+		}
+		remove_variable = te_pa_rv_town_by
+		te_pa_drop = { VAR = te_pa_rv_town_by_mv_shown }
+		var:te_pa_row ?= { te_pa_drop = { VAR = te_pa_r_rv_town_by_mv } }
+	}
+}
+
 # ---------------------------------------------------------------------------
 # The strike's state modifier (State scope, ROOT the state: the state pulse, te_pa_state_monthly, its one refresh site)
 # ---------------------------------------------------------------------------
 
 # te_pa_org_strike at the seat's multiplier while the mark runs, removed and re-added each month; at the mark's end the
-# modifier and the mark go and the state leaves the index.
+# modifier and the mark go and the state leaves the index. A mark whose state has changed hands since the strike, or
+# whose striking country is gone (te_pa_orgv_strike_ours), ends at once the same way (A2a's review). Then the index
+# drops any state the engine has deleted (te_pa_orgv_strike_states_prune).
 te_pa_orgv_strike_state_monthly = {
 	remove_modifier = te_pa_org_strike
+	remove_modifier = te_pa_org_strike_secret
 	if = {
-		limit = { var:te_pa_st_strike_until > te_history_month_index }
-		add_modifier = { name = te_pa_org_strike multiplier = var:te_pa_st_strike_mult }
+		limit = {
+			var:te_pa_st_strike_until > te_history_month_index
+			te_pa_orgv_strike_ours = yes
+		}
+		# the description by what the government knows (te_pa_st_strike_known: 0 for a secret strike committee)
+		if = {
+			limit = { var:te_pa_st_strike_known ?= 0 }
+			add_modifier = { name = te_pa_org_strike_secret multiplier = var:te_pa_st_strike_mult }
+		}
+		else = {
+			add_modifier = { name = te_pa_org_strike multiplier = var:te_pa_st_strike_mult }
+		}
 	}
 	else = {
 		remove_variable = te_pa_st_strike_until
 		te_pa_drop = { VAR = te_pa_st_strike_pts }
 		te_pa_drop = { VAR = te_pa_st_strike_mult }
+		te_pa_drop = { VAR = te_pa_st_strike_by }
+		te_pa_drop = { VAR = te_pa_st_strike_known }
 		remove_list_global_variable = { name = te_pa_orgv_strike_states target = this }
+	}
+	te_pa_orgv_strike_states_prune = yes
+}
+# Any scope. The index of struck states (te_pa_orgv_strike_states) rebuilt from its live entries where one is a state
+# the engine has deleted (its last province taken or merged into another state): every reader of the index tests
+# exists = this first (the grid's te_grid_record_clear_effect reads its own index so), and none is left to read.
+te_pa_orgv_strike_states_prune = {
+	if = {
+		limit = {
+			any_in_global_list = {
+				variable = te_pa_orgv_strike_states
+				NOT = { exists = this }
+			}
+		}
+		every_in_global_list = {
+			variable = te_pa_orgv_strike_states
+			limit = { exists = this }
+			add_to_temporary_list = te_pa_orgv_live_states
+		}
+		clear_global_variable_list = te_pa_orgv_strike_states
+		every_in_list = {
+			list = te_pa_orgv_live_states
+			add_to_global_variable_list = { name = te_pa_orgv_strike_states target = this }
+		}
+	}
+}
+# Political movement scope, its quarter (te_pa_org_quarter; scope:te_pa_home its country). The state its strike is at
+# (te_pa_org_strike_at, for slice A2b's Call Off the Strike) is let go once the strike's end has passed, or the state is
+# gone or another country's (the state pulse ends the mark there; the strike ends for the Union too, so it may strike
+# again): the record's mirror copies the field at every sync and must never read a state the engine has deleted.
+te_pa_orgv_strike_quarter = {
+	if = {
+		limit = {
+			has_variable = te_pa_org_strike_at
+			OR = {
+				te_pa_orgv_v_strike <= te_history_month_index
+				NOT = { exists = var:te_pa_org_strike_at }
+				AND = {
+					exists = var:te_pa_org_strike_at
+					var:te_pa_org_strike_at = { NOT = { owner ?= scope:te_pa_home } }
+				}
+			}
+		}
+		remove_variable = te_pa_org_strike_at
+		if = {
+			limit = { te_pa_orgv_v_strike > te_history_month_index }
+			set_variable = { name = te_pa_org_strike_until value = te_history_month_index }
+		}
 	}
 }
 # te_pa_resume_world (the rule on again): the mark's end moves on by the months the rule was off.
@@ -476,7 +590,9 @@ te_pa_orgv_state_resume = {
 te_pa_orgv_teardown = {
 	every_in_global_list = {
 		variable = te_pa_orgv_strike_states
+		limit = { exists = this }
 		remove_modifier = te_pa_org_strike
+		remove_modifier = te_pa_org_strike_secret
 	}
 }
 

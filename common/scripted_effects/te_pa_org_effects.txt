@@ -125,6 +125,8 @@ te_pa_org_quarter = {
 		}
 	}
 	te_pa_org_shut_quarter = yes
+	# A2a's review: the state its strike was at let go once the strike is over (te_pa_orgv_effects.txt).
+	te_pa_orgv_strike_quarter = yes
 	te_pa_org_mil_write = yes
 	if = {
 		limit = { te_pa_org_frozen = no }

@@ -10,6 +10,17 @@ te_pa_orgv_union = {
 	has_variable = te_pa_stage
 }
 
+# State scope, a struck seat (te_pa_orgv_strike_state_monthly): its strike mark is its owner's (te_pa_st_strike_by, the
+# country whose Union struck: a strike's seat is at home) and that country still exists. A state that has changed hands
+# since reads no, and the state pulse ends the mark (A2a's review). The comparison is vanilla's form, as
+# te_demog_up_is_primate's (00_ai_triggers.txt: scope:law = var:desired_law_var).
+te_pa_orgv_strike_ours = {
+	has_variable = te_pa_st_strike_by
+	exists = var:te_pa_st_strike_by
+	exists = owner
+	owner = var:te_pa_st_strike_by
+}
+
 # ---------------------------------------------------------------------------
 # The kit (§ 10.7, the Union's table): the stages at which each verb is in it
 # ---------------------------------------------------------------------------
