@@ -2692,9 +2692,18 @@ Slice A1b of the organizations design (private_actors.md § Organizations): the 
 the requests, Rally, political violence, the posture's buttons, the two stage events, the alerts and an AI government's
 quarter. As for A1a, every reading needs **the debug host's build** (§ pa6 S4 says how to make it and put `main` back),
 on `main` with A1b merged. The setups are the builder's (`/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/`, outside the repository, written by `make_setups.py`
-beside them), each given at `start`; each logs `TE_A1B` lines, a 0 printed as a literal and codes 1 yes / 2 no. One
-session serves items 460 to 466: `python3 -m game_qa start --as <a tag whose labor organization reads stage 1 or 2 in
-item 454's save> --save te_qa_fixture_<the soak's key>_d19000101 --setup pa7a1b_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_read.txt --setup pa7a1b_protected=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_protected.txt --setup pa7a1b_outlawed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_outlawed.txt --setup pa7a1b_ban=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ban.txt --setup pa7a1b_armed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_armed.txt --setup pa7a1b_prosecute=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_prosecute.txt --setup pa7a1b_verdict=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_verdict.txt --setup pa7a1b_em_on=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_on.txt --setup pa7a1b_em_off=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_off.txt --setup pa7a1b_country=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_country.txt --setup pa7a1b_arms=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_arms.txt --setup pa7a1b_breach=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_breach.txt --setup pa7a1b_ev1=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev1.txt --setup pa7a1b_ev2=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev2.txt --setup pa7a1b_ai=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ai.txt`, `enter-game`, `advance 31`.
+beside them), each given at `start`; each acts on the played country's labor organization and logs `TE_A1B` lines, a 0
+printed as a literal and codes 1 yes / 2 no.
+
+The cases are the soak's (item 454): its 1900 save, `te_qa_fixture_d5105e6304fc_d19000101`, holds 40 Unions (16
+Moderate, 19 Militant, 5 Underground, none Armed). **Session 1, as Britain**, whose Union is Militant (stage 2) at
+militancy 36.6, with the posture its AI left (Restrained, −1) and repression 5, serves items 460 to 464, the first event
+of 465 and 467: `python3 -m game_qa start --as GBR --save te_qa_fixture_d5105e6304fc_d19000101 --setup pa7a1b_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_read.txt --setup pa7a1b_protected=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_protected.txt --setup pa7a1b_outlawed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_outlawed.txt --setup pa7a1b_ban=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ban.txt --setup pa7a1b_armed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_armed.txt --setup pa7a1b_prosecute=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_prosecute.txt --setup pa7a1b_verdict=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_verdict.txt --setup pa7a1b_em_on=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_on.txt --setup pa7a1b_em_off=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_off.txt --setup pa7a1b_country=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_country.txt --setup pa7a1b_arms=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_arms.txt --setup pa7a1b_breach=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_breach.txt --setup pa7a1b_ev1=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev1.txt --setup pa7a1b_ev2=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev2.txt --setup pa7a1b_ai=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ai.txt`, `enter-game`,
+`advance 31`. **Session 2, as Denmark** (`--as DEN`, the same save and setups), whose Union is Underground (stage 3) with
+a network of 5 to 7.5 and no open body, serves the rest of 465: the second event from a real Underground, the yellow
+alert, and Offer Terms. Chile (`CHL`) and Malaya (`MYS`) are Underground too, should Denmark's Union have moved by the
+session's first month. Britain's posture is not the default, so session 1's exposure includes the Restrained term (+5)
+until a posture is set by hand.
 
 460. **Each action greys and prices by law.** `run-setup pa7a1b_read`: `org` lines, then the stage (1 or 2), the
     marks (all 2), `expose` (the hover's sum for the country's laws), `case_chance`, `terms_value`, the three prices
@@ -2731,21 +2740,27 @@ item 454's save> --save te_qa_fixture_<the soak's key>_d19000101 --setup pa7a1b_
     `pledge=2`, `griev` up 2, `fv` down 30, `outrage` 15 or more, `broke_month` now; ledger "has the amnesty's pledge
     broken by the government". The Prosecute button's hover before it, with the pledge running, opens on the red breach
     line.
-465. **The two events.** From stage 2: `run-setup pa7a1b_ev1`: the popup "Gone Underground" with the organization's
-    movement named, a description that opens on its largest term, the Union's flavor (the committee's instructions, a
-    list), the picture, and four options: Open an Inquiry, Offer Terms (open: it is underground now, holds no
-    pledge and has had no offer), Ban It, Let It Be (the default). Take Ban It: the ledger's "is banned". From
-    stage 3: `run-setup pa7a1b_ev2`: "Under Arms", the Union's flavor (one voice), the options Sweep (greyed with its
-    reason unless a holding is known or Emergency Measures are in force), Emergency Measures, Offer Terms, Let It Be.
-    Crop each with an option's hover. Then advance: the red alert "An Organization Under Arms" on the top bar; a click
-    opens the Private Actors tab; the yellow "An Organization Gone Underground" shows for three months after `ev1` while
-    none is Armed. The owner reads both events' text.
+465. **The two events, the alerts and Offer Terms.** Session 1, Britain's Union at stage 2: `run-setup pa7a1b_ev1`:
+    the popup "Gone Underground" with the organization's movement named, a description that opens on its largest term,
+    the Union's flavor (the committee's instructions, a list), the picture, and four options: Open an Inquiry, Offer
+    Terms (open: it is underground now, holds no pledge and has had no offer), Ban It, Let It Be (the default). Take Ban
+    It: the ledger's "is banned". The yellow alert "An Organization Gone Underground" is on the top bar; a click opens
+    the Private Actors tab. Session 2, Denmark: `advance 31`, then `run-setup pa7a1b_ev2` (Underground to Armed by the
+    readings): "Under Arms", the Union's flavor (one voice), the options Sweep (greyed with its reason unless a holding
+    is known or Emergency Measures are in force), Emergency Measures, Offer Terms, Let It Be. Crop each event with an
+    option's hover. Take Offer Terms: either the feed notice "Our Terms Accepted" (ledger "accepts the government's
+    terms", `arm=0`, a pledge running, its stage line "on the government's terms") or "Our Terms Refused" (ledger
+    "refuses the government's terms"; the button greyed for two years); `run-setup pa7a1b_read` gives `terms_value`
+    against the answer. The red alert "An Organization Under Arms" shows while it is Armed, beside the yellow one in the
+    three months after a rise to Underground. The owner reads both events' text.
 466. **The AI quarter after a year.** `advance 365`, `run-setup pa7a1b_ai`: a line each AI organization, with its
     posture, `ig_gov`, `suppressed` and `ai_supp` (1 only where the posture is −1 and the speech law is not Protected
-    Speech), and the marks the quarter's actions left. In the soak's probe (`ai_probe_report.py`, Z4): the
+    Speech), and the marks the quarter's actions left. In the soak's probe (`ai_probe_report.py`, Z5): the
     `n_org_*` counters above 0 where AI organizations reached Militant or beyond; `grep -a "TE_SELF_CHECK [A-Z]*
     org_ai_suppress"` gives OK, or BROKEN with the Self-checks table's fallback. No AI country under Dirigisme holds a
-    Favored organization (`posture=1` with Dirigisme: none).
+    Favored organization (`posture=1` with Dirigisme: none). The soak's seven Unions in government at militancy 0 (LAN,
+    CUB, FIN, LIB, HAI, SWE, OMA) read `ig_gov=1`: the quarter may have recognized them, and has banned, prosecuted or
+    swept none.
 467. **The row's chips and the posture's buttons.** In item 460's session after `pa7a1b_ban`: the labor row's second
     line reads "Banned" in the dues line's place, with its hover; on the page, the three posture buttons under the
     posture line (the one in force greyed) and "Its movement: …" beside it; a posture set by hand and back within a
