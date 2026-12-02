@@ -4,7 +4,7 @@ import io
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -317,6 +317,50 @@ class TestTinySave(unittest.TestCase):
     def test_empty_pop_is_skipped(self):
         c = S.country_inputs(self.sections)["TST"]
         self.assertEqual(c.rural, 0)
+
+
+def _vars(pairs):
+    """A plain-text variables block: {name: value} written as fixed point (x 100000), as the game writes them."""
+    body = " ".join(
+        "{\n\t\t\t\tflag=%s\n\t\t\t\tdata={\n\t\t\t\t\ttype=value\n\t\t\t\t\tidentity=%d\n\t\t\t\t}\n\t\t\t}"
+        % (k, round(v * 100000)) for k, v in pairs.items())
+    return "\tvariables={\n\t\tdata={ " + body + " }\n\t}\n"
+
+
+# #2234: a census's stored inputs, read per country, weighted by people
+CENSUS_SAVE = ("SAV0100census-test\nmeta_data={\n\tversion=\"1.15.3\"\n}\ncountry_manager={\n\tdatabase={\n"
+               "1={\n\tdefinition=\"GBR\"\n" + _vars({"te_dg_e0": 58.2}) + "}\n\t}\n}\n"
+               "states={\n\tdatabase={\n"
+               "5={\n\tcountry=1\n" + _vars({"te_dg_people": 1_000_000, "te_dg_acc": 0.4}) + "}\n"
+               "6={\n\tcountry=1\n" + _vars({"te_dg_people": 3_000_000, "te_dg_acc": 0.8}) + "}\n"
+               "7={\n\tcountry=1\n" + _vars({"te_dg_acc": 0.1}) + "}\n"
+               "\t}\n}\n")
+
+
+class TestCensusInputs(unittest.TestCase):
+    """#2234: a country's stored census inputs (te_dg_acc, the treatments, the stored SoL and literacy, the urban
+    share, the cause multipliers), each the people-weighted mean over the states it owns."""
+
+    def setUp(self):
+        self.path = Path(tempfile.mkdtemp()) / "census.v3"
+        self.path.write_text(CENSUS_SAVE, encoding="utf-8")
+
+    def test_census_inputs_weight_by_people(self):
+        got = S.census_inputs(self.path, ["GBR"])["GBR"]
+        self.assertAlmostEqual(got["te_dg_acc"], 0.7)
+        self.assertAlmostEqual(got["people"], 4_000_000)
+
+    def test_census_inputs_leave_out_absent_tags(self):
+        self.assertNotIn("FRA", S.census_inputs(self.path, ["GBR", "FRA"]))
+
+    def test_the_census_command_prints_one_line_a_tag(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(S.main(["census", str(self.path), "--tag", "GBR"]), 0)
+        line = out.getvalue()
+        self.assertIn("GBR", line)
+        self.assertIn("people=4.00M", line)
+        self.assertIn("te_dg_acc=0.700", line)
 
 
 class TestWealthTerm(unittest.TestCase):
