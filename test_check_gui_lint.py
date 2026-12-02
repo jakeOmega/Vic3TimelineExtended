@@ -462,10 +462,10 @@ class CustomLocContextTest(unittest.TestCase):
         self.assertEqual(lint.custom_loc_callers([text]),
                          {"a": {"Country"}, "b": {"Country"}, "c": {"State"}, "d": {"?Foo"}})
 
-    def test_none_in_the_repository_but_the_space_race_fleet_targets(self):
-        # The fleet rows' target intel (sr_fl_<n>_target_intel, called on JournalEntry.GetCountry) reads JournalEntry
-        # in its keys, the same defect outside Private Actors: left to its own issue (#2256), and held here so the
-        # list only shrinks.
+    def test_none_in_the_repository(self):
+        # CI doesn't run the lint, so this is the gate over every custom loc entry in the mod. The space race fleet
+        # rows' target intel (sr_fl_<n>_target_intel, called on JournalEntry.GetCountry) read JournalEntry in its 18
+        # keys until #2256 rooted them in the Country.
         repo = os.path.dirname(os.path.abspath(__file__))
         loc = {}
         for p in sorted(glob.glob(os.path.join(repo, "localization", "english", "**", "*.yml"), recursive=True)):
@@ -478,9 +478,7 @@ class CustomLocContextTest(unittest.TestCase):
         entries = lint.custom_loc_entries(
             lint._read(p) for p in glob.glob(os.path.join(repo, "common", "customizable_localization", "*.txt")))
         found = lint.custom_loc_context_findings(entries, lint.custom_loc_callers(gui + list(loc.values())), loc)
-        known = {(f"je_space_race_widget_fl_{n}_intel_{w}", f"sr_fl_{n}_target_intel", "JournalEntry", ("Country",))
-                 for n in range(1, 10) for w in ("known", "unknown")}
-        self.assertEqual(sorted(set(found) - known), [])
+        self.assertEqual(sorted(found), [])
 
 
 class PromoteAsArgumentTest(unittest.TestCase):

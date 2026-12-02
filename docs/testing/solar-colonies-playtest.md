@@ -1815,3 +1815,16 @@ full, queued levels counted, as the Off-World Resort's line does (#1948). Simple
    once the colony's crews can run it. Once the complex is staffed, the room has risen by 50 a level
    (`sr_mod_mine_room`) and the AI builds bases into it. Count the AI's modules by type against an earlier run:
    more Mining Complexes and fewer Research Stations where the room was full, and no change where it was not.
+
+## A fleet target's intelligence reads its own country (#2256, 2026-12-02)
+
+Fix for #2256: the 18 keys a fleet's target intelligence picks (`je_space_race_widget_fl_<n>_intel_known` and
+`_unknown`, through `sr_fl_<n>_target_intel` on `JournalEntry.GetCountry`) read `JournalEntry.GetCountry.MakeScope`,
+but text a custom loc picks sees only the Country it is called on, so each draw would have failed. They now read
+`Country.MakeScope`. No archived `error.log` had named them, as no session had drawn a fleet with a target.
+Full Colonies, at war with a colony holder.
+
+1. **The target's figures show.** Give a fleet a hostile colony as its target
+   and open its page in the Fleets window, and its card on the journal entry: the intelligence line reads
+   Defenses, integrity and marines as numbers (or "Defenses about N–M" before a survey), not blank. Then search
+   `error.log` for `je_space_race_widget_fl_`: no line.

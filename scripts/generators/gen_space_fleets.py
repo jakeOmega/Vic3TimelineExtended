@@ -2803,6 +2803,8 @@ def render_custom_loc() -> str:
             out += ["\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'target')} var:{var(n, 'target')} = {w.index} }}",
                     f"\t\tlocalization_key = sr_site_name_{w.key}", "\t}"]
         out += ["\ttext = {", "\t\tlocalization_key = sr_fl_target_none", "\t}", "}", "",
+                # The keys it picks root their reads in Country, the object GetCustom is called on: text a
+                # custom loc picks sees nothing else (JournalEntry failed at every draw, #2256).
                 f"sr_fl_{n}_target_intel = {{", "\ttype = country", "\trandom_valid = no", "",
                 "\ttext = {", f"\t\ttrigger = {{ NOT = {{ has_variable = {var(n, 'target')} }} }}",
                 "\t\tlocalization_key = sr_fl_target_intel_none", "\t}",
