@@ -101,16 +101,18 @@ class TestOutcomeNoticeStandDown(unittest.TestCase):
 
     def test_stand_down_returns_to_each_recorded_level(self):
         body = block(self.effects, "nd_stand_down_to_pre_crisis")
-        ladder = re.findall(r"nd_pre_crisis_readiness_value < (\d)\s*\}\s*nd_set_readiness_target_(\d) = yes", body)
-        self.assertEqual(ladder, [("1", "0"), ("2", "1")])
-        self.assertRegex(body, r"else = \{\s*nd_set_readiness_target_2 = yes\s*\}")
+        # Recessed has its own setter; the others call the shared one with R and its flag.
+        ladder = re.findall(r"nd_pre_crisis_readiness_value < (\d)\s*\}\s*"
+                            r"nd_set_readiness_target(?:_(\d) = yes| = \{ R = (\d) STANDDOWN = yes \})", body)
+        self.assertEqual([(below, a or b) for below, a, b in ladder], [("1", "0"), ("2", "1")])
+        self.assertRegex(body, r"else = \{\s*nd_set_readiness_target = \{ R = 2 STANDDOWN = no \}\s*\}")
 
     def test_the_outcome_lowers_readiness_before_the_notice_opens(self):
         # The offer's comment rests on this: a concession or an agreed
         # stand-down sets the target at the close, and applying the outcome
         # in the option never touches readiness.
         self.assertNotIn("readiness", block(self.effects, "nd_crisis_apply_outcome_side"))
-        self.assertIn("nd_set_readiness_target_1 = yes", block(self.effects, "nd_standdown_one_side"))
+        self.assertIn("nd_set_readiness_target = { R = 1 STANDDOWN = yes }", block(self.effects, "nd_standdown_one_side"))
 
     def test_loc(self):
         for key in ("nuclear_crisis.6.a_keep", "nuclear_crisis.6.b"):

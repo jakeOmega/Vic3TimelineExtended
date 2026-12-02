@@ -85,14 +85,14 @@ st_res_adjust_grain_sgui = {
 	effect = {
 		if = {
 			limit = { scope:dir = 0 }
-			st_res_decrease_grain_rate_effect = yes
+			st_res_decrease_rate_base = { GOOD = grain }
 		}
 		else_if = {
 			limit = { scope:dir = 2 }
-			st_res_increase_grain_rate_effect = yes
+			st_res_increase_rate_base = { GOOD = grain }
 		}
 		else = {
-			st_res_stop_grain_rate_effect = yes
+			st_res_stop_rate_base = { GOOD = grain }
 		}
 	}
 }
@@ -145,14 +145,14 @@ st_res_adjust_ammunition_sgui = {
 	effect = {
 		if = {
 			limit = { scope:dir = 0 }
-			st_res_decrease_ammunition_rate_effect = yes
+			st_res_decrease_rate_base = { GOOD = ammunition }
 		}
 		else_if = {
 			limit = { scope:dir = 2 }
-			st_res_increase_ammunition_rate_effect = yes
+			st_res_increase_rate_base = { GOOD = ammunition }
 		}
 		else = {
-			st_res_stop_ammunition_rate_effect = yes
+			st_res_stop_rate_base = { GOOD = ammunition }
 		}
 	}
 }
@@ -205,14 +205,14 @@ st_res_adjust_oil_sgui = {
 	effect = {
 		if = {
 			limit = { scope:dir = 0 }
-			st_res_decrease_oil_rate_effect = yes
+			st_res_decrease_rate_base = { GOOD = oil }
 		}
 		else_if = {
 			limit = { scope:dir = 2 }
-			st_res_increase_oil_rate_effect = yes
+			st_res_increase_rate_base = { GOOD = oil }
 		}
 		else = {
-			st_res_stop_oil_rate_effect = yes
+			st_res_stop_rate_base = { GOOD = oil }
 		}
 	}
 }
@@ -265,14 +265,14 @@ st_res_adjust_small_arms_sgui = {
 	effect = {
 		if = {
 			limit = { scope:dir = 0 }
-			st_res_decrease_small_arms_rate_effect = yes
+			st_res_decrease_rate_base = { GOOD = small_arms }
 		}
 		else_if = {
 			limit = { scope:dir = 2 }
-			st_res_increase_small_arms_rate_effect = yes
+			st_res_increase_rate_base = { GOOD = small_arms }
 		}
 		else = {
-			st_res_stop_small_arms_rate_effect = yes
+			st_res_stop_rate_base = { GOOD = small_arms }
 		}
 	}
 }
@@ -325,14 +325,14 @@ st_res_adjust_artillery_sgui = {
 	effect = {
 		if = {
 			limit = { scope:dir = 0 }
-			st_res_decrease_artillery_rate_effect = yes
+			st_res_decrease_rate_base = { GOOD = artillery }
 		}
 		else_if = {
 			limit = { scope:dir = 2 }
-			st_res_increase_artillery_rate_effect = yes
+			st_res_increase_rate_base = { GOOD = artillery }
 		}
 		else = {
-			st_res_stop_artillery_rate_effect = yes
+			st_res_stop_rate_base = { GOOD = artillery }
 		}
 	}
 }
@@ -385,14 +385,14 @@ st_res_adjust_aeroplanes_sgui = {
 	effect = {
 		if = {
 			limit = { scope:dir = 0 }
-			st_res_decrease_aeroplanes_rate_effect = yes
+			st_res_decrease_rate_base = { GOOD = aeroplanes }
 		}
 		else_if = {
 			limit = { scope:dir = 2 }
-			st_res_increase_aeroplanes_rate_effect = yes
+			st_res_increase_rate_base = { GOOD = aeroplanes }
 		}
 		else = {
-			st_res_stop_aeroplanes_rate_effect = yes
+			st_res_stop_rate_base = { GOOD = aeroplanes }
 		}
 	}
 }
@@ -445,14 +445,14 @@ st_res_adjust_tanks_sgui = {
 	effect = {
 		if = {
 			limit = { scope:dir = 0 }
-			st_res_decrease_tanks_rate_effect = yes
+			st_res_decrease_rate_base = { GOOD = tanks }
 		}
 		else_if = {
 			limit = { scope:dir = 2 }
-			st_res_increase_tanks_rate_effect = yes
+			st_res_increase_rate_base = { GOOD = tanks }
 		}
 		else = {
-			st_res_stop_tanks_rate_effect = yes
+			st_res_stop_rate_base = { GOOD = tanks }
 		}
 	}
 }
@@ -505,14 +505,14 @@ st_res_adjust_fertilizer_sgui = {
 	effect = {
 		if = {
 			limit = { scope:dir = 0 }
-			st_res_decrease_fertilizer_rate_effect = yes
+			st_res_decrease_rate_base = { GOOD = fertilizer }
 		}
 		else_if = {
 			limit = { scope:dir = 2 }
-			st_res_increase_fertilizer_rate_effect = yes
+			st_res_increase_rate_base = { GOOD = fertilizer }
 		}
 		else = {
-			st_res_stop_fertilizer_rate_effect = yes
+			st_res_stop_rate_base = { GOOD = fertilizer }
 		}
 	}
 }
@@ -565,14 +565,14 @@ st_res_adjust_copper_sgui = {
 	effect = {
 		if = {
 			limit = { scope:dir = 0 }
-			st_res_decrease_copper_rate_effect = yes
+			st_res_decrease_rate_base = { GOOD = copper }
 		}
 		else_if = {
 			limit = { scope:dir = 2 }
-			st_res_increase_copper_rate_effect = yes
+			st_res_increase_rate_base = { GOOD = copper }
 		}
 		else = {
-			st_res_stop_copper_rate_effect = yes
+			st_res_stop_rate_base = { GOOD = copper }
 		}
 	}
 }

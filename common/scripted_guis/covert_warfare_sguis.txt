@@ -812,8 +812,9 @@ covert_expose_known_sgui = {
 # ---- THE STANDING ORDER -----------------------------------------------------
 # One button cycles what our counterintelligence does with a caught foreign
 # operation (iw_catch_policy, read by covert_ops_roll_detection_all; the
-# values are covert_catch_policy_watches' header): Ask, Ask about severe
-# operations only, Always expose, Always watch, and round again. A player
+# values are covert_catch_policy_watches' header): Ask, Expose most (ask
+# about severe operations only), Always expose, Always watch, Watch most (ask
+# about severe operations only, 2026-12-01), and round again. A player
 # with many rivals is caught spying on often enough that covert_warfare.3 on
 # every catch is a chore (owner, 2026-11-04). Always valid: the order only
 # matters at a catch, and covert_warfare.3 needs the service anyway.
@@ -832,7 +833,7 @@ covert_catch_policy_sgui = {
 		if = {
 			limit = {
 				has_variable = iw_catch_policy
-				var:iw_catch_policy >= 3
+				var:iw_catch_policy >= 4
 			}
 			set_variable = { name = iw_catch_policy value = 0 }
 		}

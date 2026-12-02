@@ -41,7 +41,7 @@ te_cred_monopoly_ladder_generated = {
 	else_if = {
 		limit = { scope:te_cred_mono_company = { is_company_type = company_type:company_allatini_mills } }
 		te_cred_try_monopoly = { BT = building_wheat_farm }
-		te_cred_try_monopoly = { BT = building_rye_farm }
+		te_cred_try_monopoly = { BT = building_food_industry }
 		te_cred_try_monopoly = { BT = building_allatini_thessaloniki_flour_mill }
 	}
 	else_if = {
@@ -586,7 +586,7 @@ te_cred_monopoly_ladder_generated = {
 	else_if = {
 		limit = { scope:te_cred_mono_company = { is_company_type = company_type:company_douro_wine_company } }
 		te_cred_try_monopoly = { BT = building_vineyard }
-		te_cred_try_monopoly = { BT = building_food_industry }
+		te_cred_try_monopoly = { BT = building_port }
 		te_cred_try_monopoly = { BT = building_douro_wine_lodge }
 	}
 	else_if = {
@@ -1074,7 +1074,7 @@ te_cred_monopoly_ladder_generated = {
 	}
 	else_if = {
 		limit = { scope:te_cred_mono_company = { is_company_type = company_type:company_krupp } }
-		te_cred_try_monopoly = { BT = building_arms_industry }
+		te_cred_try_monopoly = { BT = building_munition_plant }
 		te_cred_try_monopoly = { BT = building_artillery_foundry }
 		te_cred_try_monopoly = { BT = building_steel_mill }
 		te_cred_try_monopoly = { BT = building_krupp_essen_works }

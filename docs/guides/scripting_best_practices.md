@@ -4,12 +4,12 @@ Lessons learned from developing the Vic3TimelineExtended mod. Covers modifier va
 
 ## Placeholder-Parameterized Script Helpers (`$GOOD$`, `$TYPE$`, `$RANK$`)
 
-When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders plus thin explicit wrappers or unrolled call sites.
+When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders, called with literal arguments at unrolled call sites. Don't add a thin wrapper effect per identifier: every scripted effect counts against the load ceiling ("The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects").
 
 ### Repo examples
 
 - `covert_op_sync` in `common/scripted_effects/covert_warfare_effects.txt` uses `$TYPE$`, `$ACTION$`, and `$DEFENSE_MOD$`.
-- `st_res_rebuild_good_flow_modifiers_effect` in `common/scripted_effects/st_res_effects.txt` uses `$GOOD$` behind explicit grain/ammunition/oil wrapper effects while keeping the hub scope bridge in the outer orchestrator.
+- `st_res_rebuild_good_flow_modifiers_effect` in `common/scripted_effects/st_res_effects.txt` uses `$GOOD$`, called once per good with `GOOD = <good>` inside the outer orchestrator's single hub scope bridge.
 - `covert_ops_type_below_cap` in `common/scripted_triggers/covert_warfare_triggers.txt` uses `$TYPE$`.
 - `ch_apply_primary_or_fallback_movement_pressure` in `common/scripted_effects/cultural_hegemony_effects.txt` uses `$PRIMARY$`, `$FALLBACK_1$`, `$FALLBACK_2$`, `$MODIFIER$`, `$FALLBACK_MODIFIER$`, `$MONTHS$`, `$DECAYING$` and `$MULT$` (the `add_modifier` multiplier: `1`, or a script value name such as `ch_model_pressure_mult`). `ch_reset_model_bucket` / `ch_add_to_model_bucket` / `ch_finish_model_bucket` in the same file substitute `$MODEL$` into global-variable **names** (`ch_ideology_$MODEL$_share`) — parameter substitution is textual, so it works inside a `name =`.
 - `generic_wonder_construction_base` in `common/scripted_effects/extra_effects.txt` uses `$WONDER$`, `$MAX_LEVEL$` and `$REBUILD$` (a `yes`/`no` read through `always = $REBUILD$`) to drive 7 wonder construction effects, with a 19-branch level-up chain for the unowned wonders and a remove-and-rebuild at level + 1 for the owned ones. See "Numeric placeholder substitution into trigger guards" below and "Building Lifecycle Effect Gotchas".
@@ -33,8 +33,8 @@ Because the substitution is textual, **an argument is read in whatever scope the
 - Use short, descriptive uppercase placeholder names such as `$GOOD$`, `$TYPE$`, or `$MODIFIER$`.
 - Document the scope contract and every parameter immediately above the shared helper.
 - Pass arguments by name at the call site: `my_effect = { GOOD = grain }`, not by position.
-- Keep thin explicit wrappers or unrolled callers when the engine does not provide a safe data-driven loop. They make the supported concrete types grep-able and easy to audit.
-- If the repeated logic includes a scope bridge, do the bridge once in the outer orchestrator and call the typed wrappers after entering the target scope. Do not duplicate the same `owner = {}` or `random_scope_building = {}` hop inside every wrapper unless each wrapper genuinely needs its own scope selection.
+- Unroll the callers when the engine does not provide a safe data-driven loop, each passing its literal arguments. That keeps the supported concrete types grep-able and easy to audit without a wrapper effect per type.
+- If the repeated logic includes a scope bridge, do the bridge once in the outer orchestrator and make the typed calls after entering the target scope. Do not duplicate the same `owner = {}` or `random_scope_building = {}` hop inside every wrapper unless each wrapper genuinely needs its own scope selection.
 
 ### Practical rule
 
@@ -2759,13 +2759,13 @@ Script values (`common/script_values/`) evaluate mathematical expressions with t
 - `save_civil_rights_movement_scope` — Saves the active civil rights movement as `scope:civil_rights_movement`
 
 **`space_race_effects.txt`** — Space race milestone effects:
-- `sr_complete_milestone_effect`, `sr_complete_*_effect` (per-milestone), `sr_refresh_milestone_statuses`, etc.
+- `sr_complete_milestone_effect_base = { MILESTONE = <m> }` (`sr_complete_interstellar_probe_effect` for the probe), `sr_apply_milestone_reward_base = { MILESTONE = <m> }`, `sr_refresh_milestone_statuses`, etc.
 
 **`build_effects.txt`** — Building construction:
 - `extended_timeline_add_specified_building_level` — Creates building with correct ownership (handles subjects)
 
 **`extra_effects.txt`** — Wonder construction, private investment, bloc unity:
-- `space_elevator_construction`, `solar_collector_construction`, `orbital_battlestation_construction`, `mind_upload_nexus_construction`
+- `generic_wonder_construction_base = { WONDER = <name> MAX_LEVEL = <n> REBUILD = yes|no }`, each megaproject's monthly construction tick
 - `expand_building_private_construction`, `expand_random_building`, `queue_more_private_investment`
 
 **`banking_cycle_effects.txt`** — `banking_cycle_random_event_effect`, `banking_cycle_advance_variables` (uses `banking_random_nudge_down/up_value`), `banking_cycle_check_and_execute_crash` (uses `banking_crash_chance_multiplier_value`)
@@ -5747,9 +5747,9 @@ add_involvement = { strategic_region = sr:region_pacific_coast value = 2500 }
 ```
 
 That is vanilla's only use (a journal entry's option). `has_strategic_region_interest_tier`
-reads the tier that results. Not yet known, and to be checked in game before a design leans
-on them: whether Involvement added this way stays, decays or sits under a cap like the
-treaties' 5,000 a region, and whether a negative `value` takes it back.
+reads the tier that results. Involvement added this way is held to the engine's 0 to 10,000 and
+decays like any other (the next section). Not yet known, and to be checked in game before a
+design leans on it: whether a negative `value` takes it back (`involvement_taken_back`).
 
 No trigger or value reads the Involvement score itself (the 1.15 trigger and event-target
 lists have only `has_strategic_region_interest_tier`, `highest_overlapping_interest_tier` and
@@ -5759,6 +5759,34 @@ Actors' `involvement_added` arms where the home has no tier and waits for 2,500,
 vanilla's Texas entry gives from None (2026-11-28). The regions a country holds an interest
 in are `every_scope_held_interest_marker` (country scope) → `region` → `every_scope_state`,
 a bounded walk where "every state in the world" is too dear (the concession's site search).
+
+## `add_involvement` must keep a region's Involvement between 0 and 10,000, which script can't read: hold each add to the room the tier leaves
+
+The engine asserts when an add leaves an interest's Involvement outside 0 to
+`NDiplomacy::INTEREST_MAX_INVOLVEMENT` (10,000), and names no script location:
+`[pdx_assert.cpp:641]: Assertion failed: Value >= 0_fixed && Value <= NDefines::NDiplomacy::INTEREST_MAX_INVOLVEMENT`
+(issue #2171, three times in Private Actors' first games with concessions; what the engine does after
+it, clamp or keep, is not known). No trigger or value reads the score, only the tier
+(`has_strategic_region_interest_tier`), so script bounds an add by the tier instead
+(`interest_tier_types.txt`, by rank: None to 100, Observant to 1,000, Engaged to 2,500, Influential
+to 5,000, Pervasive to 9,000, Hegemonic to 10,000):
+
+- **Up:** add at most 10,000 less the top of the country's current tier (1,000 at Pervasive, nothing
+  at Hegemonic). The score is somewhere in its tier, so the add can't pass 10,000. Several adds to one
+  country in one region inside one effect share that room unguarded, since the tier is read again for
+  each.
+- **Down:** take back at most the bottom of the tier (the score is at least that), and at most what
+  could still remain of what you added. The engine moves every interest toward its target each week:
+  above it, down by `INTEREST_DECAY_SPEED` (20 a week, about 87 a month); below it, up by
+  `INTEREST_GROWTH_RATIO` (2% of the gap, at least `INTEREST_MIN_GROWTH` 10). So a running total of
+  your adds overstates what remains, by everything decayed since; fade the total at 20 a week from the
+  month of the last fade before each add and before the take-back.
+
+A tier falls only after `INTEREST_TIER_REDUCTION_GRACE_PERIOD_DAYS` (30), so for up to a month the tier
+can read above the score: the room it gives is then smaller than the real one (safe), but its bottom
+can sit above the score, a small residual risk the fade usually covers. Private Actors' worked example:
+`te_pa_inv_room`, `te_pa_inv_home_floor` and `te_pa_cn_inv_fade` (`te_pa_abroad_values.txt`,
+`te_pa_abroad_effects.txt`), read in game by the self-checks `fix_inv_add` and `fix_inv_take`.
 
 ## An "at least tier N" trigger must list every higher tier — extending a ladder breaks the short ones
 
@@ -5833,7 +5861,7 @@ Four more engine facts from the same runs:
 
 ## `$D$ = 1` Is Not a Trigger — Branch on a Literal `yes`/`no` Flag
 
-A numeric parameter substituted into a condition gives `2 = 1`, which has nothing on its left to look up and is not a trigger (§ A trigger's left side must name a value). Writing the argument into a variable first and testing that (`set_variable = { name = x value = $D$ }` … `limit = { var:x >= 4 }`) runs correctly but **previews wrongly**: a button or option tooltip evaluates every `limit` against the current state without running the effects above it, so the `var:` still holds the old value and the preview shows the wrong branch. Have the caller pass the branch as a literal flag and test it with `always = $FLAG$`, which reads the same in the preview and in the run. One wrapper per value keeps call sites short: `nd_set_doctrine_4 = { nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes } }` (`nuclear_deterrence_effects.txt`). Comparing a variable *to* a parameter (`var:nd_doctrine = $D$`) is fine.
+A numeric parameter substituted into a condition gives `2 = 1`, which has nothing on its left to look up and is not a trigger (§ A trigger's left side must name a value). Writing the argument into a variable first and testing that (`set_variable = { name = x value = $D$ }` … `limit = { var:x >= 4 }`) runs correctly but **previews wrongly**: a button or option tooltip evaluates every `limit` against the current state without running the effects above it, so the `var:` still holds the old value and the preview shows the wrong branch. Have the caller pass the branch as a literal flag and test it with `always = $FLAG$`, which reads the same in the preview and in the run. The caller passes the flags with the value, `nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes }` (`nuclear_deterrence_effects.txt`, which tabulates each value's flags above the setters). A wrapper per value would keep call sites shorter, but every scripted effect counts against the load ceiling ("The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects"), so the setters' twelve were folded into their callers on 2026-12-01. Comparing a variable *to* a parameter (`var:nd_doctrine = $D$`) is fine.
 
 ## A Per-Mille Chance: Roll Twice Rather Than Pass a Fraction to `random`
 
@@ -6119,6 +6147,7 @@ One auto-running probe in an 1836 observer game (`te_probe_nr_*`, the nuclear cr
 - **In a war, read goals with `war_participant_…`/`war_side_has_war_goal_of_type_against`**: `play_participant_…`/`play_side_…` read `no` once the play is a war, though the play scope's `has_play_goal` still sees them.
 - **`is_target_of_wargoal = <country>`** (state scope) finds nothing in a play, not even a primary demand's state. In a war it is true for a goal's state **and for the target's capital whenever a country-level goal (a humiliation) exists**, so "an incorporated state is under a goal" is also true of a mere humiliation. Pair it with a state-taking goal type (`nd_core_threatened_by` does).
 - **`has_strategic_adjacency`** is true for land and sea-coast neighbors (Japan–Korea, Denmark–Norway, Denmark–Sweden), false for distant coasts (Sweden–Japan) and landlocked pairs. `has_strategic_land_adjacency` excludes the sea pairs. **`is_adjacent_to_country` is also true for the sea-coast pairs.**
+- **`has_strategic_adjacency` counts military access through a third country.** Vanilla's concept text (`concept_strategic_adjacency_desc`) lists six ways two countries are adjacent: a shared border, a border with one Sea Node between, either bordering the other's subject, their subjects bordering, one bordering a third country that grants it military access and borders the other, and one bordering an unpressed war goal. So a military access treaty stretches it to the neighbors of whoever grants access. The nuclear bomber reach read it until 2026-12-01, and a military access treaty did what Nuclear Basing was for; a test of geography is `is_adjacent_to_state` / `is_adjacent_to_country` (true for sea-coast neighbors too, above), and the reach now reads `has_strategic_adjacency` only against an enemy in a war or play (`nd_base_adjacent_to_state`).
 - **`has_strategic_adjacency` also takes a state** (2026-11-30, not part of the probe): vanilla's `ai_state_ambition_overlord_gift` reads `has_strategic_adjacency = scope:target_state`, and `is_adjacent_to_state` and `is_land_adjacent_to_state` are its state-only kin. Whether the state form reads the state itself or its owner is unmeasured; the nuclear bomber reach rests on it, with `TE_SELF_CHECK nd_reach_state_adjacency` and a switch back to the owner (`nd_state_adjacency_reads`). A state's strategic region is the `region` link (`capital.region`, `region = sr:<key>`); in loc, `State.GetStateRegion.GetStrategicRegion.GetNameNoFormatting` names it.
 - **`any_neighbouring_state` works at strategic-region scope**: the states bordering the region, inside it and outside (France's region: 48).
 - **`remove_claim = <country>`** (state-region scope) removes another country's claim, including one from history, at once.
@@ -6444,8 +6473,9 @@ enactment of the law begun now would advance at a checkpoint (the game's Advance
 chance it would stall (Stall). Vanilla's own estimate of a law's chance is the first less the second
 (`law_estimated_pass_chance`, `game/common/script_values/negotiation_values.txt`). Read in game on 2026-11-30, 1836
 Britain, advance and stall: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098, Right to Associate 0.305 and
-0.19, Universal Suffrage 0.18 and 0.15; a law in force, or one the country cannot enact, reads 0.05 to advance (so 0.05
-says nothing about the chance), Protectionism 0.05 and 0, Command Economy 0.05 and 0.13.
+0.19, Universal Suffrage 0.18 and 0.15; a law in force, or one the country cannot enact, read 0.05 to advance there,
+Protectionism 0.05 and 0, Command Economy 0.05 and 0.13. That 0.05 is no engine floor but the mod's spare-authority
+bonus, which Britain had in full (below).
 
 - **The block form compares and takes `target`:** `enactment_chance_for_law = { target = law_type:law_free_trade value
   > 0.2 }`. Any other key for the law (`law =`, `type =`) loads without a word and reads 0, so a gate on it silently
@@ -6464,3 +6494,73 @@ ripe for a firm's petition at an advance chance of 0.25 and a margin over stalli
 self-check on the readings. Political movements' `political_movement_support` and `political_movement_radicalism` are
 fractions 0 to 1 too, and a movement's side on a law is `law_enactment_stance = { law = law_type:<law> value < neutral }`
 (or `> neutral`) in movement scope.
+
+**A law with no backing reads only the country's `country_law_enactment_success_add`: 0 to 0.05 from spare
+authority.** The mod's `REPLACE:legislative_efficiency` (`common/static_modifiers/extra_modifiers.txt`) adds
+`country_law_enactment_success_add = 0.05` to vanilla's speed line, and the engine scales the modifier by spare
+authority (vanilla's comment: in full at production twice usage). So a law nobody in government backs, one in force or
+one the country cannot enact reads that share to advance: 0.05 in 1836 Britain, down to 0 with no authority to spare
+(the owner, 2026-12-01). In a 64-year AI run (save read on 2026-12-01), 8 of the 16 campaigns' laws read 0.05 or below
+to advance (two 0.05, one 0.012, five 0, three of those 0 to stall too), the rest 0.07 to 0.50. Every other source of
+the modifier should move every law's reading in its country the same way (not yet read in game): a law event's modifier
+(+0.05 to +0.25 while it lasts), a power bloc's Ideological Union headquarters (+0.1), an amendment or a ministry's or
+law event's stall modifier (−0.05 to −0.15), vanilla's `modifier_angered_minorities_with_nationalism` (−1). A rule that
+weighs laws by this chance should treat a reading at or below the bonus as no backing rather than a small chance (a campaign for such a law
+never ripens) and tie its line to the modifier's: Private Actors' law picks skip it (`te_pa_law_pick_floor`, which
+`test_gen_private_actors.py` holds equal to `legislative_efficiency`'s success line) and score the rest by side times
+chance (`te_pa_gen_try_chance`).
+
+## The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects
+
+Every top-level definition under `common/scripted_effects/` is drawn from one fixed budget, shared by vanilla and every
+loaded mod. Past it the game never finishes loading: the load stops right after the log's game-rules line (`Duplicated
+key free_construction will not be created from file: common/game_rules/00_game_rules.txt`), the process is "Not
+Responding" with a few cores busy and its memory flat, and nothing is logged. A healthy load reaches the engine's
+`Flag '…' is set but is never used` lines about fifteen seconds after that line.
+
+Measured in the running game on 2026-11-30 (vanilla 1.15.2), counting `name = {` at the top level of every file in the
+folder: vanilla has 1,382, the mod had 6,783, and the QA harness's overlay added 34. A total of **8,189 loaded and
+8,190 hung**, which is 8,192 less whatever two the counter misses. What was ruled out along the way:
+
+- **It is the count, not the content.** With one 68-effect file emptied the build loaded; with every body in that file
+  blanked and the names kept it hung; with the file emptied and 58 empty dummy effects added it loaded, with 59 it
+  hung, and it made no difference whether the dummies went into that file or were appended to another.
+- **It is scripted effects only.** 900 extra scripted triggers, taking triggers past 8,192, loaded; the mod's script
+  values number 28,000.
+- **A parameterized effect counts once**, however many argument sets call it: the mod's 1,536 parameterized effects
+  were already being called with more than 22,000 distinct sets of literal arguments while it loaded.
+
+CI and the offline audits cannot see it: the merge that crossed the line (#2185) was green everywhere, and six hours
+went into its script before a file of dummies showed that any 68 effects would do the same. A player's other mods draw
+on the same budget, so a mod that fills it leaves none for theirs.
+
+**The rule.** A family of effects that differ only in a key (one per site, culture, class or good) is one effect that
+takes the key as a parameter: `sr_site_sync = { KEY = titan }`, not forty `sr_site_sync_<site>`. A generator writes the
+parameterized form. An effect with one caller can be written out at its call. Nor is a *wrapper* worth its place, an
+effect whose whole body is one call of another with fixed arguments (`st_res_increase_grain_rate_effect = {
+st_res_increase_rate_base = { GOOD = grain } }`): its callers make that call themselves, the scripted GUI and the event
+option included (#2204 folded 101 such, and the solar colonies' 120 choice effects into two). Keep one that another
+effect takes by name (`nd_loose_on_each_suspect = { EFFECT = nd_loose_ask_one }`), and one reached through a name built
+from a parameter whose other values are real effects (`gm_state_offer_skins_$AXIS$`).
+
+The first cut (#2199, 2026-11-30) took the Space Race's generated per-site effects from 1,492 to 892 that way, with a
+script that proved each converted body, its parameters filled in, equal to the body it replaced for every site; in
+game the build then loaded and the converted effects ran for all forty sites.
+
+`scripts/analysis/scripted_effect_budget.py` counts the mod against its budget (what loads, less vanilla, the harness
+and a reserve for other mods), `--families` lists the families whose bodies are already identical apart from the key,
+and `--check` is preflight's `effect-count` (`test_scripted_effect_budget.py` holds each figure to its source and
+re-counts vanilla wherever the game is installed). **A load that stops at the game-rules line is this until proved
+otherwise:** count first, then probe with a file of dummy effects, before reading any script. The QA harness counts each run
+before it launches (`game_qa/effects.py`: refused `effect_ceiling` past 8,189) and ends a load that stops there by
+itself (`game_qa/loadwatch.py`: `load_hung` once neither log has grown for 120 s after the game-rules line, #2193).
+
+## A mesh's texture is found by file name anywhere under `gfx/models/`, so a mod texture needs a name vanilla doesn't use
+
+An `.asset`'s `texture_diffuse = "x.dds"` is not a path relative to the asset: vanilla's destroyer asset
+(`navy_modular/destroyer/`) names `flag_wrinkles_diffuse.dds`, which is in `gfx/models/utility/`, and
+`damage_metal.dds`, in `gfx/models/debug/naval/`, and the game draws both. A mod model can therefore name vanilla's
+flag and hull-damage textures bare, and gives each texture of its own a `te_` name no vanilla file has, so the two
+can't be confused. `test_ship_models.py` checks that the mod's ship-model textures exist under those names and that
+each `meshsettings` name equals a sub-mesh of its `.mesh`; the pipeline is `docs/guides/ship_models.md` (#2228,
+2026-12-01).

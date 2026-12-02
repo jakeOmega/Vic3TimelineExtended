@@ -10,7 +10,8 @@
 # On the firm (company variables, unset while unused; te_pa_workforce_clear drops them with the firm):
 #   te_pa_town 0-100, te_pa_town_harsh (1 the harsh kind; unset mild), te_pa_town_state (its state, the seat at
 #     founding), te_pa_town_harsh_q (quarters it has stood harsh: Labor Peace's rise), te_pa_town_welfare_n (welfare
-#     turns while it is harsh, toward turning it mild)
+#     turns while it is harsh, toward turning it mild), te_pa_town_emp (the ceiling's employment term, its quarter's
+#     reading of its share of the seat: te_pa_town_employ_value)
 #   te_pa_arb_until (arbitration holds its Labor Peace at 0 until this month), te_pa_arb_due (1: the year's welfare
 #     arbitration ordered is paid at the next quarter), te_pa_sb_secret_until (its secret strikebreaking is open to
 #     exposure until this month), te_pa_sb_town_owed (1: a secret strikebreaking's town, founded or hardened only at
@@ -18,7 +19,9 @@
 #     te_pa_case_labor (1 while its case, on Task 4b's case clock te_pa_case_end, is over the men it hired)
 #   te_pa_labor_years (turns running with Labor Peace as its goal: § 9.5's Automation Policy tie, the law table's
 #     CONDITIONS["labor_held"])
-#   te_pa_g_labor_best, te_pa_g_labor_best_law (te_pa_gen_labor_law_pick: the labor law it would petition for)
+#   te_pa_g_labor_best, te_pa_g_labor_best_law (te_pa_gen_labor_law_pick: the labor law it would petition for),
+#     te_pa_g_labor_best_score, te_pa_g_labor_best_chance (its stance times its chance to advance, and that chance:
+#     pa5, the pick weighs the chance)
 # On a state, for the state pulse: te_pa_st_town_str, _type (te_pa_g_type), _harsh (1 or 0), _mult, _q (the month a
 # firm last wrote it), te_pa_st_town_tp_on (a harsh town's modifier is on: the state_throughput_reach self-check arms
 # before the first); te_pa_st_sb_until (strikebreaking there until this month). The global list te_pa_wf_states
@@ -61,6 +64,8 @@ te_pa_workforce_turn = {
 		te_pa_drop = { VAR = te_pa_labor_years }
 		te_pa_drop = { VAR = te_pa_g_labor_best }
 		te_pa_drop = { VAR = te_pa_g_labor_best_law }
+		te_pa_drop = { VAR = te_pa_g_labor_best_score }
+		te_pa_drop = { VAR = te_pa_g_labor_best_chance }
 		te_pa_drop = { VAR = te_pa_g_labor_enacting }
 	}
 }
@@ -357,29 +362,36 @@ te_pa_town_from_welfare = {
 # Company scope. Strikebreaking's town, an open one's or a secret one's at its exposure (whichever comes first pays
 # the town a secret one owed: te_pa_sb_town_owed goes): a harsh one founded where it can be (65); one it holds grown,
 # and a mild one turned harsh by this one broken strike (66), except under Factory Councils, where none can stand.
+# Nothing of it while the firm keeps the peace at the government's request (Favor's Keep the Peace,
+# te_pa_fv_peace_free): an exposure in the term of a secret one from before it founds, hardens and grows no town, and
+# leaves a harsh town's count of welfare turns toward mild (te_pa_town_welfare_n) as it was; the town it owed goes
+# with the exposure all the same.
 te_pa_town_from_strikebreak = {
 	te_pa_drop = { VAR = te_pa_sb_town_owed }
 	if = {
-		limit = { te_pa_v_town > 0 }
-		te_pa_drop = { VAR = te_pa_town_welfare_n }
+		limit = { te_pa_fv_peace_free = yes }
 		if = {
+			limit = { te_pa_v_town > 0 }
+			te_pa_drop = { VAR = te_pa_town_welfare_n }
+			if = {
+				limit = {
+					NOT = { var:te_pa_town_harsh ?= 1 }
+					owner = { te_pa_no_harsh_town_law = no }
+				}
+				te_pa_town_make_harsh = yes
+				te_pa_ledger_firm = { VERB = 66 }
+			}
+			set_variable = { name = te_pa_town value = te_pa_town_after_verb }
+			te_pa_town_write_state = yes
+		}
+		else_if = {
 			limit = {
-				NOT = { var:te_pa_town_harsh ?= 1 }
+				te_pa_can_found_town = yes
 				owner = { te_pa_no_harsh_town_law = no }
 			}
 			te_pa_town_make_harsh = yes
-			te_pa_ledger_firm = { VERB = 66 }
+			te_pa_town_found = { VERB = 65 }
 		}
-		set_variable = { name = te_pa_town value = te_pa_town_after_verb }
-		te_pa_town_write_state = yes
-	}
-	else_if = {
-		limit = {
-			te_pa_can_found_town = yes
-			owner = { te_pa_no_harsh_town_law = no }
-		}
-		te_pa_town_make_harsh = yes
-		te_pa_town_found = { VERB = 65 }
 	}
 }
 
@@ -436,6 +448,19 @@ te_pa_town_quarter = {
 			te_pa_town_end = { VERB = 68 }
 		}
 		else = {
+			# The ceiling's employment term (te_pa_town_employ_value), read where the town stands at its seat; a town
+			# left behind by a seat that moved reads none. The seat is saved first and compared as a scope (the
+			# mod's settled `var:X ?= scope:Y`; a var: on the right of ?= is unverified, .claude/rules/script.md).
+			if = {
+				limit = {
+					var:te_pa_seat ?= { save_temporary_scope_as = te_pa_town_seat_t }
+					var:te_pa_town_state ?= scope:te_pa_town_seat_t
+				}
+				set_variable = { name = te_pa_town_emp value = te_pa_town_employ_value }
+			}
+			else = {
+				te_pa_drop = { VAR = te_pa_town_emp }
+			}
 			te_pa_strength_step = { H = town }
 			if = {
 				limit = { var:te_pa_town_harsh ?= 1 }
@@ -496,6 +521,7 @@ te_pa_town_end = {
 # Company scope. The town's record goes.
 te_pa_town_drop = {
 	te_pa_drop = { VAR = te_pa_town }
+	te_pa_drop = { VAR = te_pa_town_emp }
 	te_pa_drop = { VAR = te_pa_town_harsh }
 	te_pa_drop = { VAR = te_pa_town_state }
 	te_pa_drop = { VAR = te_pa_town_harsh_q }
@@ -729,6 +755,9 @@ te_pa_arb_pay = {
 te_pa_wf_ai_quarter = {
 	if = {
 		limit = { is_ai = yes }
+		# Favor's Keep the Peace (te_pa_favor_effects.txt): asked of the largest employer among these firms first,
+		# where it holds the Favor; asking takes the quarter's labor action.
+		te_pa_fv_ai_peace = yes
 		every_company = {
 			limit = { te_pa_wf_ai_target = yes }
 			if = {
@@ -796,6 +825,29 @@ te_pa_workforce_teardown = {
 		}
 	}
 	te_pa_drop = { VAR = te_pa_wf_ai_done }
+}
+
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
+# pauses and on resumes: an arbitration's term (te_pa_arb_until), the bar on strikebreaking a lost labor case leaves
+# (te_pa_sb_barred_until) and the months a secret strikebreaking stays open to exposure (te_pa_sb_secret_until) move
+# on by the gap, so each has the months left it had when the rule went off.
+te_pa_workforce_resume = {
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_month_shift = { VAR = te_pa_arb_until }
+		te_pa_month_shift = { VAR = te_pa_sb_barred_until }
+		te_pa_month_shift = { VAR = te_pa_sb_secret_until }
+	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). Strikebreaking's end at the state
+# (te_pa_st_sb_until, the modifier the teardown took off and the state pulse adds again until then) and a company
+# town's freshness stamp (te_pa_st_town_q: the state pulse decays a town no firm has written for
+# te_pa_town_stale_months as one that has lost its firm, and the months off are no sign of that) move on by the
+# world's gap.
+te_pa_workforce_state_resume = {
+	te_pa_month_shift_state = { VAR = te_pa_st_sb_until }
+	te_pa_month_shift_state = { VAR = te_pa_st_town_q }
 }
 
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its company town goes with it:

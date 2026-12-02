@@ -270,14 +270,17 @@ class TestActs(unittest.TestCase):
                       block(self.crisis, "nd_crisis_act_go_public"))
 
     def test_doctrine_credit_is_the_governments_not_the_laws(self):
+        # The law's binding calls the shared core alone; the government's pledge
+        # (nd_set_doctrine_1) calls it and credits the taboo.
         weekly = block(self.det, "nd_weekly_update")
-        self.assertIn("nd_bind_doctrine_1 = yes", weekly)
-        self.assertNotIn("nd_set_doctrine_1 = yes", weekly)
         shared = "nd_set_doctrine = { D = 1 OFFENSIVE = no LEAVES_NFU = no }"
+        self.assertIn(shared, weekly)
+        self.assertNotIn("nd_set_doctrine_1 = yes", weekly)
         self.assertIn(shared, block(self.det, "nd_set_doctrine_1"))
-        self.assertIn(shared, block(self.det, "nd_bind_doctrine_1"))
         self.assertIn("POINTS = nd_taboo_ledger_nfu", block(self.det, "nd_set_doctrine_1"))
-        self.assertNotIn("nd_taboo_ledger", block(self.det, "nd_bind_doctrine_1"))
+        binding = weekly[weekly.index("nd_doctrine_months_before_law"):weekly.index("nd_doctrine_bound_by_law")]
+        self.assertIn(shared, binding)
+        self.assertNotIn("nd_taboo_ledger", binding)
         self.assertIn("POINTS = nd_taboo_ledger_offensive_doctrine", block(self.det, "nd_set_doctrine"))
         self.assertIn("POINTS = nd_taboo_ledger_repudiation", block(self.det, "nd_break_pledge_effects"))
 

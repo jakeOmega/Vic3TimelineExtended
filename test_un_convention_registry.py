@@ -368,6 +368,15 @@ def _op_branches(text):
         text, r"limit\s*=\s*\{\s*exists\s*=\s*scope:op\s+scope:op\s*=\s*(\d+)\s*\}").items()}
 
 
+def _row_keys(branch):
+    """The topics a row-renderer branch draws: its own un_chamber_propose_<key>_row, or the TOPIC it passes to the
+    shared un_chamber_propose_convention_row (the conventions that add nothing to it call it directly)."""
+    keys = set(re.findall(r"\bun_chamber_propose_(\w+?)_row\b", branch)) - {"convention"}
+    for m in re.finditer(r"\bun_chamber_propose_convention_row\s*=\s*\{", branch):
+        keys |= set(re.findall(r"\bTOPIC\s*=\s*(\w+)", _body_at(branch, m.end() - 1)))
+    return keys
+
+
 class _GapMixin:
     def assertInvariant(self, key, check, holds, msg):
         """assertTrue(holds), unless (key, check) is a KNOWN_GAP, which must
@@ -623,11 +632,11 @@ class ChamberTests(unittest.TestCase):
         for name, branches, pattern in (
             ("is_valid", self.valid, r"\bun_propose_(\w+?)_available\b"),
             ("effect", self.effect, r"\bun_propose_(\w+?)_effect\b"),
-            ("row", self.row, r"\bun_chamber_propose_(\w+?)_row\b"),
+            ("row", self.row, _row_keys),
         ):
             with self.subTest(switch=name):
-                found = {op: set(re.findall(pattern, body)) for op, body in branches.items()
-                         if _convention_op(op)}
+                found = {op: pattern(body) if callable(pattern) else set(re.findall(pattern, body))
+                         for op, body in branches.items() if _convention_op(op)}
                 self.assertEqual(found, {c.op: {c.key} for c in CONVENTIONS})
 
     def test_is_valid_names_what_is_missing(self):
@@ -650,7 +659,11 @@ class ChamberTests(unittest.TestCase):
         others = set(KEYS)
         for c in CONVENTIONS:
             with self.subTest(key=c.key):
-                body = _flat(_block(self.display, f"un_chamber_propose_{c.key}_row"))
+                # Its own renderer, or the shared convention row's call in the row switch, with its arguments.
+                if re.search(rf"^un_chamber_propose_{c.key}_row\s*=", self.display, re.M):
+                    body = _flat(_block(self.display, f"un_chamber_propose_{c.key}_row"))
+                else:
+                    body = _flat(_sub_block(self.row[c.op], "un_chamber_propose_convention_row"))
                 self.assertIn(f"je_un_chamber_propose_topic_{c.key}", body)
                 # The row reads no _possible: the Propose button's greyed state
                 # and tooltip say whether the gates are met (owner, 2026-09-28).

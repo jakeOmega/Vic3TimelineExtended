@@ -347,13 +347,6 @@ te_debug_covert_set_tradecraft = {
 	covert_tradecraft_clamp = yes
 }
 
-# One monthly Tradecraft pass without waiting for the pulse (gain, or idle
-# decay with no operations running).
-# Scope: country
-te_debug_covert_tick_tradecraft = {
-	covert_tradecraft_monthly = yes
-}
-
 # Slice 6's four operations, each planted fully operational (month 14) so
 # their effects land at the next monthly pulse. Each needs a target that meets
 # its requirement_to_maintain, or the pact lapses at the next check:

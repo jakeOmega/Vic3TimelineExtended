@@ -210,17 +210,36 @@ te_pa_pr_answer_mark = {
 	}
 }
 
-# State scope (scope:te_pa_home). The state's own Involvement in the state's region, a large step at once (§ 7.4).
+# State scope (scope:te_pa_home). The state's own Involvement in the state's region, a large step at once (§ 7.4),
+# held to the room its tier there leaves below the engine's 10,000 (issue #2171, te_pa_inv_room: none at Hegemonic,
+# 1,000 at Pervasive), staged on the state behind its guard, as the quarter's add is.
 te_pa_pr_back_involve = {
 	clear_saved_scope = te_pa_pr_region
 	region ?= { save_scope_as = te_pa_pr_region }
 	if = {
 		limit = { exists = scope:te_pa_pr_region }
-		scope:te_pa_home = {
-			add_involvement = {
-				strategic_region = scope:te_pa_pr_region
-				value = te_pa_pr_back_inv
+		save_scope_as = te_pa_pr_bi_state
+		scope:te_pa_pr_region = { save_scope_as = te_pa_inv_region }
+		scope:te_pa_home = { save_scope_as = te_pa_inv_to }
+		set_variable = { name = te_pa_inv_ask value = te_pa_pr_back_inv }
+		set_variable = { name = te_pa_pr_back_add value = { value = te_pa_pr_back_inv max = te_pa_inv_room_at } }
+		if = {
+			limit = {
+				has_variable = te_pa_pr_back_add
+				has_variable = te_pa_inv_ask
 			}
+			te_pa_debug_fix_inv_add = { ADD = te_pa_pr_back_add }
+			if = {
+				limit = { var:te_pa_pr_back_add > 0 }
+				scope:te_pa_home = {
+					add_involvement = {
+						strategic_region = scope:te_pa_pr_region
+						value = scope:te_pa_pr_bi_state.var:te_pa_pr_back_add
+					}
+				}
+			}
+			remove_variable = te_pa_pr_back_add
+			remove_variable = te_pa_inv_ask
 		}
 	}
 }
@@ -413,9 +432,12 @@ te_pa_ld_comply = {
 	te_pa_cn_close = { N = $N$ VERB = 142 }
 }
 
-# State scope, slot N (scope:te_pa_home). The Involvement the concession built (te_pa_c<N>_inv) is taken back from its
-# home, a negative add_involvement (probe 1's open half: involvement_taken_back reads whether the tier falls; the
-# fallback is to take nothing back).
+# State scope, slot N (scope:te_pa_home). The Involvement the concession built is taken back from its home, a negative
+# add_involvement (probe 1's open half: involvement_taken_back reads whether the tier falls; the fallback is to take
+# nothing back). Issue #2171: not the total it added (te_pa_c<N>_inv), most of which the engine has decayed since, but
+# what could still remain of what reached the home (te_pa_c<N>_inv_left, faded first: te_pa_cn_inv_fade), and never
+# more than the bottom of the home's tier there less 30 days' decay (te_pa_inv_home_floor: a tier that has just risen
+# is kept 30 days), so the home's Involvement cannot pass 0; fix_inv_take reads the first that shows something.
 te_pa_pr_take_back = {
 	if = {
 		limit = {
@@ -427,20 +449,28 @@ te_pa_pr_take_back = {
 		if = {
 			limit = { exists = scope:te_pa_pr_region }
 			save_scope_as = te_pa_pr_tb_state
-			set_variable = { name = te_pa_pr_inv_back value = { value = var:te_pa_c$N$_inv multiply = -1 } }
-			te_pa_debug_invb_arm = { N = $N$ }
+			scope:te_pa_pr_region = { save_scope_as = te_pa_inv_region }
+			te_pa_cn_inv_fade = { N = $N$ }
+			set_variable = { name = te_pa_pr_inv_back value = { value = te_pa_pr_inv_left_$N$ max = te_pa_inv_home_floor } }
 			# Behind its guard: a tooltip that walks a Forbid's fallback finds nothing staged.
 			if = {
 				limit = { has_variable = te_pa_pr_inv_back }
-				scope:te_pa_home = {
-					add_involvement = {
-						strategic_region = scope:te_pa_pr_region
-						value = scope:te_pa_pr_tb_state.var:te_pa_pr_inv_back
+				te_pa_debug_fix_inv_take = { N = $N$ }
+				te_pa_debug_invb_arm = yes
+				if = {
+					limit = { var:te_pa_pr_inv_back > 0 }
+					change_variable = { name = te_pa_pr_inv_back multiply = -1 }
+					scope:te_pa_home = {
+						add_involvement = {
+							strategic_region = scope:te_pa_pr_region
+							value = scope:te_pa_pr_tb_state.var:te_pa_pr_inv_back
+						}
 					}
 				}
 				remove_variable = te_pa_pr_inv_back
 			}
 			set_variable = { name = te_pa_c$N$_inv value = 0 }
+			set_variable = { name = te_pa_c$N$_inv_left value = 0 }
 		}
 	}
 }
@@ -1831,6 +1861,34 @@ te_pa_protect_teardown = {
 	te_pa_drop = { VAR = te_pa_pr_marked }
 }
 
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
+# pauses and on resumes: the terms of the three costs whose modifiers the teardown took off (te_pa_pr_pb_until a
+# broken pledge's, te_pa_pr_rv_until a Reverse's, te_pa_pr_play_until a play's reduced infamy), which the next
+# quarter's refresh puts back while they hold, and each firm's wait before another petition for protection
+# (te_pa_pr_again) move on by the gap. Not here: the redress (te_pa_rd_until, te_pa_rd_pressed), which the teardown
+# drops, and the month a firm began to keep a concession quietly (te_pa_pr_quiet_since), a date its exposure's ledger
+# line carries, as an entry's te_pa_l_month is.
+te_pa_protect_resume = {
+	te_pa_month_shift = { VAR = te_pa_pr_pb_until }
+	te_pa_month_shift = { VAR = te_pa_pr_rv_until }
+	te_pa_month_shift = { VAR = te_pa_pr_play_until }
+	every_company = {
+		limit = { has_variable = te_pa_pr_again }
+		te_pa_month_shift = { VAR = te_pa_pr_again }
+	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). A concession slot's Task 10 months, in both
+# slots: a pledge on the frontier (_back) and in a country (_pledge), its firm's campaign money in the host (_cm) and
+# an exposure of it (_cm_x), and the host's inquiry (_inq), so each has the months left it had when the rule went off.
+te_pa_protect_state_resume = {
+	te_pa_month_shift_slot = { FIELD = back }
+	te_pa_month_shift_slot = { FIELD = pledge }
+	te_pa_month_shift_slot = { FIELD = cm }
+	te_pa_month_shift_slot = { FIELD = cm_x }
+	te_pa_month_shift_slot = { FIELD = inq }
+}
+
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its marks; a protector
 # countdown or a redress of its goes; the defiance's cost comes off if none other defies (its concessions end with it:
 # Task 9's te_pa_abroad_clear).
@@ -2001,7 +2059,8 @@ te_pa_debug_play_read = {
 }
 
 # involvement_taken_back (probe 1's other half): armed at the first Involvement taken back of at least
-# te_pa_sc_inv_back_enough where the home holds a tier in the region (state scope, before the negative add; scope:te_pa_home,
+# te_pa_sc_inv_back_enough (te_pa_pr_inv_back, staged: issue #2171's faded tally, so it seldom arms now) where the home
+# holds a tier in the region (state scope, before the negative add; scope:te_pa_home,
 # scope:te_pa_pr_region): its tier then. Read at the home's next monthly pulse: OK when the tier has fallen; BROKEN
 # when it has not (a negative add_involvement takes nothing back, or the home's other Involvement there holds the tier:
 # look at the diplomatic lens). Fallback: take nothing back (spec § 16, probe 1).
@@ -2010,7 +2069,7 @@ te_pa_debug_invb_arm = {
 		limit = {
 			NOT = { has_global_variable = te_pa_sc_invb_done }
 			NOT = { has_global_variable = te_pa_sc_invb_armed }
-			var:te_pa_c$N$_inv >= te_pa_sc_inv_back_enough
+			var:te_pa_pr_inv_back >= te_pa_sc_inv_back_enough
 			scope:te_pa_home = {
 				has_strategic_region_interest_tier = {
 					strategic_region = scope:te_pa_pr_region
@@ -2047,6 +2106,56 @@ te_pa_debug_invb_read = {
 		remove_global_variable = te_pa_sc_invb_state
 		remove_global_variable = te_pa_sc_invb_tier
 		remove_global_variable = te_pa_sc_invb_month
+	}
+}
+
+# fix_inv_add and fix_inv_take (issue #2171), each a reading once a game, so the next game says which of the two ways
+# out of the engine's 0 to 10,000 it meets: fix_inv_add at the first add of Involvement to a country at Pervasive or
+# above in the region (where an add could pass 10,000: the quarter's add, ADD = te_pa_cn_w_add, or Back's step, ADD =
+# te_pa_pr_back_add; scope:te_pa_inv_to, scope:te_pa_inv_region, te_pa_inv_ask staged), its tier, what was asked and
+# what the room let through; fix_inv_take at the first Involvement taken back (slot N, scope:te_pa_home,
+# scope:te_pa_inv_region, te_pa_pr_inv_back staged), the home's tier, what the concession had added in all (built: what
+# the take-back took before), what the fade left (left) and what was taken, held to the bottom of the tier less 30
+# days' decay. Built above the top of the tier was a take-back below 0. fix_inv_take arms only on a reading that shows
+# something, the fade's tally above 0 or the home at Observant or above (the second review of #2171): with adds of 125
+# a quarter against a fade of about 260, most take-backs read left 0 at tier None, and the first of those would spend
+# the once-a-game latch on nothing. Each logs OK with its readings: there is no BROKEN form.
+te_pa_debug_fix_inv_add = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_fix_inv_add_done }
+			te_pa_inv_tier_at >= 4
+		}
+		set_global_variable = { name = te_pa_sc_fix_inv_add_done value = 1 }
+		set_global_variable = { name = te_pa_sc_fia_tier value = te_pa_inv_tier_at }
+		set_global_variable = { name = te_pa_sc_fia_ask value = var:te_pa_inv_ask }
+		set_global_variable = { name = te_pa_sc_fia_add value = var:$ADD$ }
+		debug_log = "TE_SELF_CHECK OK fix_inv_add tier=[GetGlobalVariable('te_pa_sc_fia_tier').GetValue|0] asked=[GetGlobalVariable('te_pa_sc_fia_ask').GetValue|0] added=[GetGlobalVariable('te_pa_sc_fia_add').GetValue|0] (the first add of Involvement at Pervasive, 4, or Hegemonic, 5, where an add could pass the engine's 10,000: held to the room the tier leaves, 1,000 at Pervasive and none at Hegemonic) date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_global_variable = te_pa_sc_fia_tier
+		remove_global_variable = te_pa_sc_fia_ask
+		remove_global_variable = te_pa_sc_fia_add
+	}
+}
+
+te_pa_debug_fix_inv_take = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_fix_inv_take_done }
+			OR = {
+				te_pa_pr_inv_left_$N$ > 0
+				te_pa_inv_home_tier >= 1
+			}
+		}
+		set_global_variable = { name = te_pa_sc_fix_inv_take_done value = 1 }
+		set_global_variable = { name = te_pa_sc_fit_tier value = te_pa_inv_home_tier }
+		set_global_variable = { name = te_pa_sc_fit_built value = var:te_pa_c$N$_inv }
+		set_global_variable = { name = te_pa_sc_fit_left value = te_pa_pr_inv_left_$N$ }
+		set_global_variable = { name = te_pa_sc_fit_taken value = var:te_pa_pr_inv_back }
+		debug_log = "TE_SELF_CHECK OK fix_inv_take tier=[GetGlobalVariable('te_pa_sc_fit_tier').GetValue|0] built=[GetGlobalVariable('te_pa_sc_fit_built').GetValue|0] left=[GetGlobalVariable('te_pa_sc_fit_left').GetValue|0] taken=[GetGlobalVariable('te_pa_sc_fit_taken').GetValue|0] (the first Involvement taken back: built is what the take-back took before issue #2171, left what the fade at 20 a week leaves of it, taken that held to the bottom of the home's tier less 30 days' decay, 100; built above the tier's top, 100 None, 1,000 Observant, 2,500 Engaged, 5,000 Influential, 9,000 Pervasive, was a take-back below 0) date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_global_variable = te_pa_sc_fit_tier
+		remove_global_variable = te_pa_sc_fit_built
+		remove_global_variable = te_pa_sc_fit_left
+		remove_global_variable = te_pa_sc_fit_taken
 	}
 }
 

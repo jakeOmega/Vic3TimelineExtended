@@ -307,7 +307,7 @@ Both modes accept `?prefix=<namespace>` / `?file=events/foo.txt` filters.
 - **Modifiers applied to other actors** — `scope:detected_by_country = { add_modifier = ... }` boosts a rival; the audit counts that as a positive on the player's option.
 - **Choice-routing via `set_variable`** — space race events use this to gate downstream events with different rewards; the *immediate* modifier is just the cost.
 - **Trigger-gated alternatives** — options with `trigger = { has_variable = X }` or `has_law = Y` are visible only in specific scenarios, not actually competing.
-- **Scripted effects** (e.g. `sr_apply_moon_base_reward = yes`) and **`activate_law`** — the structural payoff is invisible to the audit.
+- **Scripted effects** (e.g. `sr_apply_milestone_reward_base = { MILESTONE = moon_base }`) and **`activate_law`** — the structural payoff is invisible to the audit.
 - **Conditional `if` branches** — modifier applications inside disjoint `if`/`else_if` siblings are all counted, even though only one fires per playthrough.
 - **Durations** — the audit counts modifier *fields* not `days = …`. An option with a 2-field modifier at `long_modifier_time` may be much stronger than one with a 5-field modifier at `short_modifier_time`.
 

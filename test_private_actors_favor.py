@@ -172,9 +172,11 @@ class WriterTest(unittest.TestCase):
 class EarnTest(unittest.TestCase):
     """F2: the bases, the petition's double at the keep, the spans, the losses."""
 
-    BASES = {"te_pa_favor_petition_mult": 2, "te_pa_favor_law_point": 5, "te_pa_favor_tariff": 5,
-             "te_pa_favor_basis": 8, "te_pa_favor_charter": 10, "te_pa_favor_rescue": 15, "te_pa_favor_back": 15,
-             "te_pa_favor_suit": 5, "te_pa_favor_again_years": 10, "te_pa_favor_broken": 20,
+    # The earn table as the owner raised it on 2026-12-01 (a law 5 a point, a basis 8, a charter 10, a rescue and Back
+    # abroad 15, a broken pledge 20 until then): one major law a firm asked for pays about one major request.
+    BASES = {"te_pa_favor_petition_mult": 2, "te_pa_favor_law_point": 15, "te_pa_favor_tariff": 5,
+             "te_pa_favor_basis": 12, "te_pa_favor_charter": 15, "te_pa_favor_rescue": 20, "te_pa_favor_back": 20,
+             "te_pa_favor_suit": 5, "te_pa_favor_again_years": 10, "te_pa_favor_broken": 30,
              "te_pa_favor_refused": 10, "te_pa_favor_hostile": 5}
 
     def test_the_numbers(self):
@@ -192,10 +194,13 @@ class EarnTest(unittest.TestCase):
         law = values["te_pa_fv_pts_law"]
         self.assertIn("value = te_pa_gen_stance_petition min = 1 multiply = te_pa_favor_law_point "
                       "multiply = te_pa_favor_petition_mult", law)
-        # unasked, a law pays its stance (1 or 2) times 5: 5 or 10; asked and kept, 10 or 20
+        # unasked, a law pays its stance (1 or 2) times 15: 15 or 30; asked and kept, 30 or 60
         n = numbers()
-        self.assertEqual([s * n["te_pa_favor_law_point"] for s in (1, 2)], [5, 10])
-        self.assertEqual([s * n["te_pa_favor_law_point"] * n["te_pa_favor_petition_mult"] for s in (1, 2)], [10, 20])
+        self.assertEqual([s * n["te_pa_favor_law_point"] for s in (1, 2)], [15, 30])
+        self.assertEqual([s * n["te_pa_favor_law_point"] * n["te_pa_favor_petition_mult"] for s in (1, 2)], [30, 60])
+        # the largest single payment (a strong law asked for and kept) is below Favor's most; a payment onto a high
+        # Favor is held there by the writer
+        self.assertLess(2 * n["te_pa_favor_law_point"] * n["te_pa_favor_petition_mult"], n["te_pa_favor_max"])
 
     def test_the_double_is_recorded_at_the_answer_and_paid_only_at_the_keep(self):
         effects = {name: flat(body) for name, body in blocks(code(read(FX)))}
@@ -238,9 +243,9 @@ class EarnTest(unittest.TestCase):
         self.assertIn("is_target_in_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_fv_ask_host }", basis)
         self.assertIn("add_to_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_fv_ask_host }", basis)
 
-    def test_one_basis_pays_16_never_8_and_then_16(self):
+    def test_one_basis_pays_24_never_12_and_then_24(self):
         # review, finding 2: while the firm's own petition for rights is before its government, the unasked earn waits
-        # (a Grant whose basis already stands keeps at once and pays the double); a host that paid the 8 already pays
+        # (a Grant whose basis already stands keeps at once and pays the double); a host that paid the 12 already pays
         # only the rest at the keep
         basis = flat(block(FX, "te_pa_fv_basis_check"))
         self.assertIn("NOT = { has_variable = te_pa_rp_state } NOT = { te_pa_fv_rights_asked = yes }", basis)
@@ -255,7 +260,7 @@ class EarnTest(unittest.TestCase):
         self.assertTrue(due.endswith("subtract = te_pa_favor_basis }"))
         n = numbers()
         self.assertEqual(n["te_pa_favor_basis"] + (n["te_pa_favor_basis"] * n["te_pa_favor_petition_mult"]
-                                                   - n["te_pa_favor_basis"]), 16)
+                                                   - n["te_pa_favor_basis"]), 24)
 
     def test_a_suits_line_names_one_of_its_own_buyers(self):
         # review, finding 9: a temporary list lives for the whole top-level effect, so two suits in one pulse (a
@@ -370,12 +375,14 @@ class PriceTest(unittest.TestCase):
         for req, base in (("ease", "te_pa_fv_ease_base_value"), ("down", "te_pa_fv_down_base"),
                           ("back", "te_pa_fv_back_base"), ("gov", "te_pa_fv_gov_base")):
             with self.subTest(request=req):
+                # pa5: times the laws' factor after the floor, before the rounding (test_private_actors_favor_price.py)
                 self.assertEqual(self.values[f"te_pa_fv_price_{req}_full"],
                                  f"value = te_pa_fv_{req}_against add = 1 min = te_pa_fv_mult_floor "
-                                 f"multiply = {base} round = yes")
+                                 f"multiply = {base} multiply = te_pa_fv_law_factor round = yes")
                 # review, finding 8: held to Favor's most, Grievance included, and the hover says so when it holds
+                # pa5: and to at least 1, so the laws' discount never rounds a request to nothing
                 self.assertEqual(self.values[f"te_pa_fv_price_{req}"],
-                                 f"value = te_pa_fv_price_{req}_full max = te_pa_favor_max")
+                                 f"value = te_pa_fv_price_{req}_full min = te_pa_fv_price_least max = te_pa_favor_max")
                 self.assertIn("add = te_pa_fv_griev_against", self.values[f"te_pa_fv_{req}_against"])
                 self.assertEqual(self.values[f"te_pa_fv_by_{req}"], f"value = te_pa_fv_price_{req} multiply = -1")
         self.assertEqual(self.n["te_pa_fv_mult_floor"], 0.5)
@@ -446,26 +453,33 @@ class PriceTest(unittest.TestCase):
 
     def test_stand_down_and_back_read_one_opposition_test(self):
         # review, finding 5: against the law, or its cartel threatened by it (te_pa_can_stall's own test)
+        # issue #2188: both read the firm's side, against where the law would outlaw its cartel (te_pa_gen_side_<law>)
         opposes = flat(block(TR, "te_pa_fv_opposes"))
-        self.assertEqual(opposes, "OR = { te_pa_gen_stance_enacting < 0 te_pa_fv_cartel_at_stake = yes }")
+        self.assertEqual(opposes, "te_pa_gen_side_enacting < 0")
+        # the hovers' cartel line names only a cartel the state knows of (the second review of #2188): a secret one would
+        # be given away, and its side, the price's, is held to neutral, so the line's +300% would be wrong too
         self.assertEqual(flat(block(TR, "te_pa_fv_cartel_at_stake")),
-                         "te_pa_v_cartel > 0 te_pa_law_threatens_cartel = yes")
-        self.assertIn("OR = { te_pa_gen_stance_enacting < 0 AND = { te_pa_v_cartel > 0 "
-                      "te_pa_law_threatens_cartel = yes } }", flat(block(POLITICS_TRIGGERS, "te_pa_can_stall")))
+                         "te_pa_holds_known_cartel = yes te_pa_law_threatens_cartel = yes")
+        self.assertIn("var:te_pa_cartel_known ?= 1", flat(block(TRUST_TRIGGERS, "te_pa_holds_known_cartel")))
+        self.assertIn("te_pa_gen_side_enacting < 0", flat(block(POLITICS_TRIGGERS, "te_pa_can_stall")))
+        self.assertIn("te_pa_gen_side_enacting < 0", flat(block(TR, "te_pa_fv_side_free")))
         self.assertIn("te_pa_fv_opposes = yes", flat(block(TR, "te_pa_fv_down_open")))
         self.assertNotIn("te_pa_gen_stance_enacting", flat(block(TR, "te_pa_fv_down_open")))
         self.assertIn("text = te_pa_fv_against_tt scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_fv_opposes = yes } }",
                       flat(block(TR, "te_pa_fv_can_down_row")))
-        # both prices read the one stance: a cartel defender is priced as the most opposed (-2)
-        self.assertEqual(self.n["te_pa_fv_cartel_stance"], -2)
-        self.assertEqual(self.values["te_pa_fv_stance_read"], "value = te_pa_gen_stance_enacting if = { limit = { "
-                                                              "te_pa_fv_cartel_at_stake = yes } max = te_pa_fv_cartel_stance }")
+        # both prices read the one side: a cartel defender is priced as the most opposed (-2, the config's CARTEL_SIDE)
+        self.assertNotIn("te_pa_fv_cartel_stance", self.n)
+        self.assertEqual(self.values["te_pa_fv_stance_read"], "value = te_pa_gen_side_enacting")
         self.assertIn("limit = { te_pa_fv_stance_read <= 0 } value = te_pa_fv_stance_read", self.values["te_pa_fv_back_against"])
         stance_read = lambda stance, cartel: min(stance, -2) if cartel else stance
         down = lambda s: self.price(self.n["te_pa_fv_down_base"], max(-s - 1, 0))
         back = lambda s: self.price(self.n["te_pa_fv_back_base"], (-s + self.n["te_pa_fv_back_neutral"]) if s <= 0 else 0)
-        # a cartel defender at stance +1 on a law that threatens its cartel: Stand Down 20, Back This Law 60
+        # a cartel defender at stance +1 on a law that threatens its cartel: Stand Down 20, Back This Law 60, the
+        # cartel line's "two points" and "+300%" (it shows only where the side is the known cartel's -2)
         self.assertEqual((down(stance_read(1, True)), back(stance_read(1, True))), (20, 60))
+        self.assertEqual(back(stance_read(1, True)), self.price(self.n["te_pa_fv_back_base"], 3))
+        self.assertIn("+300%", self.loc["te_pa_fv_back_t_cartel_tt"])
+        self.assertIn("two points", self.loc["te_pa_fv_down_t_cartel_tt"])
         self.assertEqual((down(stance_read(-1, False)), back(stance_read(1, False))), (10, 15))
         # the hovers say so, and the AI picks among the same firms
         self.assertIn("te_pa_fv_cartel_at_stake = yes } custom_tooltip = te_pa_fv_down_t_cartel_tt",
@@ -495,7 +509,12 @@ class PriceTest(unittest.TestCase):
         self.assertEqual(self.price(60, n["te_pa_fv_ease_lawful"] + n["te_pa_fv_ease_charter"]), 100)
         self.assertEqual(self.price(n["te_pa_fv_back_base"], 3 + 1 + 20 * n["te_pa_fv_griev_step"]), 100)
         cap = flat(block(FX, "te_pa_fv_cap_tt"))
-        self.assertEqual(cap, "if = { limit = { te_pa_fv_price_$REQ$_full > te_pa_favor_max } "
+        # pa5: the laws' line first (test_private_actors_favor_price.py), then the holds
+        self.assertEqual(cap, "if = { limit = { te_pa_fv_law_part < 0 } custom_tooltip = te_pa_fv_t_law_less_tt } "
+                              "else_if = { limit = { te_pa_fv_law_part > 0 } custom_tooltip = te_pa_fv_t_law_more_tt } "
+                              "if = { limit = { te_pa_fv_price_$REQ$_full < te_pa_fv_price_least } "
+                              "custom_tooltip = te_pa_fv_least_tt } "
+                              "if = { limit = { te_pa_fv_price_$REQ$_full > te_pa_favor_max } "
                               "custom_tooltip = te_pa_fv_cap_tt }")
         for req, terms in (("ease", "te_pa_fv_ease_terms_tt"), ("down", "te_pa_fv_req_down"),
                            ("back", "te_pa_fv_back_terms_tt"), ("gov", "te_pa_fv_gov_terms_tt")):

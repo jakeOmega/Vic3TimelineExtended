@@ -176,6 +176,10 @@ REPLACE:battle_unit_experience = {
 	unit_experience_gain_add = 25.0
 }
 
+# The engine scales this by spare authority (vanilla: full at production twice usage). Its success line, so scaled, is
+# what a law nobody in government backs reads to advance where no other success modifier holds (0 to 0.05), so Private
+# Actors' te_pa_law_pick_floor (te_pa_campaign_values.txt) is this number: change both together
+# (test_gen_private_actors.py holds them equal).
 REPLACE:legislative_efficiency = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_institution_size_change_speed_mult = 1

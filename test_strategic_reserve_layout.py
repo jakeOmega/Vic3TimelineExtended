@@ -855,8 +855,9 @@ SR_TAB_UNLOCK = "GetScriptedGui('te_market_strategic_reserve_tab_unlock_sgui')"
 # market its capital is in, whether it leads it or joined it.
 OWN_MARKET = "MarketPanel.GetMarket.IsSame( GetPlayer.GetCapital.GetMarket )"
 BUTTONS_TAG = "### TE: Climate and Reserve tabs (te_global_warming, te_strategic_reserve) ###"
-# One slot of six in the house width budget (test_global_warming_layout.py's MarketTabTest).
-SIX_SLOT = (540 - 6 - 10) / 6
+# One slot of seven in the house width budget (test_global_warming_layout.py's MarketTabTest,
+# SEVEN_SLOT: seven slots leave no room for the budget's margin, owner 2026-12-01).
+SEVEN_SLOT = (540 - 6 - 10) / 7
 
 
 # The "?" in a tab's header hides for an observer (test_te_help_pages.py).
@@ -924,7 +925,7 @@ class MarketTabTest(unittest.TestCase):
         cls.body = _type_body(_read(WIDGET), "te_st_res_tab_body")
 
     def _sr_buttons(self):
-        return {k: v for k, v in _overrides(self.buttons[0]).items() if k.startswith("sixth_button")}
+        return {k: v for k, v in _overrides(self.buttons[0]).items() if k.startswith("seventh_button")}
 
     def test_one_button_block_and_one_content_block(self):
         self.assertEqual(len(self.buttons), 1)
@@ -932,14 +933,14 @@ class MarketTabTest(unittest.TestCase):
         self.assertIn('name = "te_market_strategic_reserve_tab"', self.content[0])
         self.assertIn("visible = \"[InformationPanel.IsTabSelected('te_strategic_reserve')]\"", self.content[0])
 
-    def test_the_reserve_tab_is_slot_six(self):
+    def test_the_reserve_tab_is_slot_seven(self):
         halves = self._sr_buttons()
-        self.assertEqual(set(halves), {"sixth_button", "sixth_button_tooltip", "sixth_button_click",
-                                       "sixth_button_visibility", "sixth_button_visibility_checked",
-                                       "sixth_button_selected"})
-        self.assertEqual(halves["sixth_button"], 'text = "te_market_tab_strategic_reserve"')
-        self.assertEqual(halves["sixth_button_selected"], 'text = "te_market_tab_strategic_reserve"')
-        self.assertIn("te_tab_buttons_six = {", self.market)
+        self.assertEqual(set(halves), {"seventh_button", "seventh_button_tooltip", "seventh_button_click",
+                                       "seventh_button_visibility", "seventh_button_visibility_checked",
+                                       "seventh_button_selected"})
+        self.assertEqual(halves["seventh_button"], 'text = "te_market_tab_strategic_reserve"')
+        self.assertEqual(halves["seventh_button_selected"], 'text = "te_market_tab_strategic_reserve"')
+        self.assertIn("te_tab_buttons_seven = {", self.market)
 
     def test_the_tab_composes_the_journal_roots_types_in_order(self):
         # the entry's modifier strip is the frame's, not a journal root (test_te_entry_modifier_strip.py)
@@ -981,12 +982,12 @@ class MarketTabTest(unittest.TestCase):
 
     def test_the_button_is_greyed_until_the_entry_runs(self):
         halves = self._sr_buttons()
-        self.assertEqual(halves["sixth_button_click"],
+        self.assertEqual(halves["seventh_button_click"],
                          f'enabled = "[{SR_TAB_GATE}]" onclick = "[InformationPanel.SelectTab(\'te_strategic_reserve\')]"')
-        self.assertIn(f"{SR_TAB_UNLOCK}.IsValidTooltip(", halves["sixth_button_tooltip"])
-        self.assertIn("'te_market_tab_strategic_reserve_tt'", halves["sixth_button_tooltip"])
-        self.assertIn("'te_market_tab_strategic_reserve_locked_tt'", halves["sixth_button_tooltip"])
-        for half in ("sixth_button_visibility", "sixth_button_visibility_checked"):
+        self.assertIn(f"{SR_TAB_UNLOCK}.IsValidTooltip(", halves["seventh_button_tooltip"])
+        self.assertIn("'te_market_tab_strategic_reserve_tt'", halves["seventh_button_tooltip"])
+        self.assertIn("'te_market_tab_strategic_reserve_locked_tt'", halves["seventh_button_tooltip"])
+        for half in ("seventh_button_visibility", "seventh_button_visibility_checked"):
             self.assertIn("IsTabSelected('te_strategic_reserve')", halves[half], half)
             self.assertIn(f"{SR_TAB_UNLOCK}.IsShown(", halves[half], half)
         loc = _loc()
@@ -1001,8 +1002,8 @@ class MarketTabTest(unittest.TestCase):
         half does not, so a panel opened on another market with the tab still
         selected marks it and shows the note instead of an empty body."""
         halves = self._sr_buttons()
-        self.assertIn(OWN_MARKET, halves["sixth_button_visibility_checked"])
-        self.assertNotIn(OWN_MARKET, halves["sixth_button_visibility"])
+        self.assertIn(OWN_MARKET, halves["seventh_button_visibility_checked"])
+        self.assertNotIn(OWN_MARKET, halves["seventh_button_visibility"])
         body = self.content[0]
         note = body.index(f'visible = "[Not( {OWN_MARKET} )]"')
         note_body = body[note:body.index(f'visible = "[And( {SR_TAB_GATE}, {OWN_MARKET} )]"')]
@@ -1025,7 +1026,7 @@ class MarketTabTest(unittest.TestCase):
                     f"SelectLocalization( {SR_TAB_UNLOCK}.IsValid( {root} ), 'te_system_tab_met_tt', "
                     f"Concatenate( Localize( 'te_market_tab_strategic_reserve_locked_tt' ), "
                     f"{SR_TAB_UNLOCK}.IsValidTooltip( {root} ) ) ) )]\"")
-        self.assertEqual(self._sr_buttons()["sixth_button_tooltip"], expected)
+        self.assertEqual(self._sr_buttons()["seventh_button_tooltip"], expected)
         met = _loc()["te_system_tab_met_tt"]
         self.assertTrue(met.startswith("#b Not open yet#!"), met)
         self.assertIn("conditions are met", met)
@@ -1035,9 +1036,10 @@ class MarketTabTest(unittest.TestCase):
         self.assertEqual([k for k in _overrides(self.buttons[0]) if k.endswith("_icon")], [])
         self.assertNotIn("@", _loc()["te_market_tab_strategic_reserve"])
 
-    def test_the_label_fits_one_of_six_slots(self):
+    def test_the_label_fits_one_of_seven_slots(self):
+        """At the tab font, without the budget's margin (SEVEN_SLOT's note)."""
         word = _loc()["te_market_tab_strategic_reserve"]
-        self.assertLessEqual(len(word) * UPC["large"] * MARGIN, SIX_SLOT, word)
+        self.assertLessEqual(len(word) * UPC["large"], SEVEN_SLOT, word)
 
     def test_the_gates_read_the_entry(self):
         sguis = _read(TAB_SGUIS)

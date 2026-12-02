@@ -106,3 +106,14 @@ te_pa_fv_scandal_public = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_legitimacy_base_add = -10
 }
+
+# On a country, from te_pa_ch_monthly's one refresh only (te_pa_trust_effects.txt; issue #2202): the government let its
+# firms' monopoly charters stand ten more years under a law that forbids monopolies it had just brought into force
+# (te_pa.5's "Existing charters stand", or an AI government's choice), against the spirit of that law, for five years
+# from its choice (te_pa_ch_legit_until; a later choice starts the five years again). Untimed: the refresh removes it
+# once its month is out, and the teardown removes it with the system (te_pa_actions_teardown). Its 5 is
+# te_pa_ch_legit_pts (test_pa_charter_law.py).
+te_pa_ch_grandfathered = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}

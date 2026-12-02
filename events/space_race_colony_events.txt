@@ -10,8 +10,9 @@
 # after the rest because a world's event follows its place in
 # gen_solar_sites.SITES, which saves store
 #
-# Each option's specialisation is recorded by sr_site_choose_<modifier>
-# (sr_sites_generated.txt), which shows it in the option's tooltip: the world's
+# Each option's specialisation is recorded by sr_site_choose_spec, called with
+# the modifier, the world and the option's number as gen_solar_sites.choose_call
+# writes it (sr_sites_generated.txt), which shows it in the option's tooltip: the world's
 # record and the holder's <modifier>_held, from which the solar colonization
 # entry declares it (common/journal_entries/sr_sites_generated.txt). A
 # revolution's winner inherits the variables, so it keeps the modifier.
@@ -44,7 +45,7 @@ space_race_colony_events.1 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Geological research base in the canyon
-		sr_site_choose_sr_colony_valles_marineris_research = yes
+		sr_site_choose_spec = { MOD = sr_colony_valles_marineris_research KEY = valles_marineris N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -53,7 +54,7 @@ space_race_colony_events.1 = {
 		name = space_race_colony_events.1.b
 		ai_chance = { base = 5 }
 		# Industrial mining of canyon wall minerals
-		sr_site_choose_sr_colony_valles_marineris_mining = yes
+		sr_site_choose_spec = { MOD = sr_colony_valles_marineris_mining KEY = valles_marineris N = 2 }
 		add_loyalists = { value = small_radicals }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 	}
@@ -88,7 +89,7 @@ space_race_colony_events.2 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# High-altitude atmospheric research station
-		sr_site_choose_sr_colony_olympus_mons_atmospheric = yes
+		sr_site_choose_spec = { MOD = sr_colony_olympus_mons_atmospheric KEY = olympus_mons N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -97,7 +98,7 @@ space_race_colony_events.2 = {
 		name = space_race_colony_events.2.b
 		ai_chance = { base = 5 }
 		# Caldera settlement with geothermal potential
-		sr_site_choose_sr_colony_olympus_mons_geothermal = yes
+		sr_site_choose_spec = { MOD = sr_colony_olympus_mons_geothermal KEY = olympus_mons N = 2 }
 		add_loyalists = { value = small_radicals }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 	}
@@ -139,7 +140,7 @@ space_race_colony_events.3 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Pressurized settlement exploiting the denser atmosphere
-		sr_site_choose_sr_colony_hellas_settlement = yes
+		sr_site_choose_spec = { MOD = sr_colony_hellas_settlement KEY = hellas_planitia N = 1 }
 		add_loyalists = { value = medium_radicals }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -149,7 +150,7 @@ space_race_colony_events.3 = {
 		name = space_race_colony_events.3.b
 		ai_chance = { base = 4 }
 		# Astrobiology laboratory searching for ancient microbial life
-		sr_site_choose_sr_colony_hellas_astrobiology = yes
+		sr_site_choose_spec = { MOD = sr_colony_hellas_astrobiology KEY = hellas_planitia N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -185,7 +186,7 @@ space_race_colony_events.4 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Ice extraction and water processing facility
-		sr_site_choose_sr_colony_utopia_ice = yes
+		sr_site_choose_spec = { MOD = sr_colony_utopia_ice KEY = utopia_planitia N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
 	}
@@ -194,7 +195,7 @@ space_race_colony_events.4 = {
 		name = space_race_colony_events.4.b
 		ai_chance = { base = 5 }
 		# Agricultural domes - first Martian farmland
-		sr_site_choose_sr_colony_utopia_agriculture = yes
+		sr_site_choose_spec = { MOD = sr_colony_utopia_agriculture KEY = utopia_planitia N = 2 }
 		add_loyalists = { value = medium_radicals }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 	}
@@ -221,7 +222,7 @@ space_race_colony_events.5 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Residential colony - first permanent civilian settlement
-		sr_site_choose_sr_colony_arcadia_civilian = yes
+		sr_site_choose_spec = { MOD = sr_colony_arcadia_civilian KEY = arcadia_planitia N = 1 }
 		add_loyalists = { value = medium_radicals }
 		add_loyalists = { value = small_radicals }
 	}
@@ -230,7 +231,7 @@ space_race_colony_events.5 = {
 		name = space_race_colony_events.5.b
 		ai_chance = { base = 4 }
 		# Military-grade outpost securing the northern approach
-		sr_site_choose_sr_colony_arcadia_military = yes
+		sr_site_choose_spec = { MOD = sr_colony_arcadia_military KEY = arcadia_planitia N = 2 }
 		add_loyalists = { value = small_radicals pop_type = officers }
 		add_loyalists = { value = small_radicals pop_type = soldiers }
 		add_loyalists = { value = small_radicals }
@@ -258,7 +259,7 @@ space_race_colony_events.6 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Deep-space waystation and refueling depot
-		sr_site_choose_sr_colony_ceres_waystation = yes
+		sr_site_choose_spec = { MOD = sr_colony_ceres_waystation KEY = ceres N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -268,7 +269,7 @@ space_race_colony_events.6 = {
 		name = space_race_colony_events.6.b
 		ai_chance = { base = 5 }
 		# Scientific observatory studying the outer solar system
-		sr_site_choose_sr_colony_ceres_observatory = yes
+		sr_site_choose_spec = { MOD = sr_colony_ceres_observatory KEY = ceres N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -301,7 +302,7 @@ space_race_colony_events.7 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Metal extraction from the exposed mantle
-		sr_site_choose_sr_colony_vesta_mining = yes
+		sr_site_choose_spec = { MOD = sr_colony_vesta_mining KEY = vesta N = 1 }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -311,7 +312,7 @@ space_race_colony_events.7 = {
 		name = space_race_colony_events.7.b
 		ai_chance = { base = 5 }
 		# Planetary science lab studying differentiated body geology
-		sr_site_choose_sr_colony_vesta_science = yes
+		sr_site_choose_spec = { MOD = sr_colony_vesta_science KEY = vesta N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -347,7 +348,7 @@ space_race_colony_events.8 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Full-scale industrial mining of iron and nickel
-		sr_site_choose_sr_colony_psyche_industrial = yes
+		sr_site_choose_spec = { MOD = sr_colony_psyche_industrial KEY = psyche N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals pop_type = machinists }
 		add_loyalists = { value = small_radicals }
@@ -357,7 +358,7 @@ space_race_colony_events.8 = {
 		name = space_race_colony_events.8.b
 		ai_chance = { base = 4 }
 		# Careful extraction to preserve scientific value
-		sr_site_choose_sr_colony_psyche_careful = yes
+		sr_site_choose_spec = { MOD = sr_colony_psyche_careful KEY = psyche N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -390,7 +391,7 @@ space_race_colony_events.9 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Carbon-rich material processing for composite manufacturing
-		sr_site_choose_sr_colony_pallas_composites = yes
+		sr_site_choose_spec = { MOD = sr_colony_pallas_composites KEY = pallas N = 1 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -400,7 +401,7 @@ space_race_colony_events.9 = {
 		name = space_race_colony_events.9.b
 		ai_chance = { base = 5 }
 		# Astronomical observatory platform on the tilted surface
-		sr_site_choose_sr_colony_pallas_observatory = yes
+		sr_site_choose_spec = { MOD = sr_colony_pallas_observatory KEY = pallas N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -436,7 +437,7 @@ space_race_colony_events.10 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Volatile extraction - water and organic compounds
-		sr_site_choose_sr_colony_hygiea_volatiles = yes
+		sr_site_choose_spec = { MOD = sr_colony_hygiea_volatiles KEY = hygiea N = 1 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
 	}
@@ -445,7 +446,7 @@ space_race_colony_events.10 = {
 		name = space_race_colony_events.10.b
 		ai_chance = { base = 5 }
 		# Automated processing hub supplying the inner system
-		sr_site_choose_sr_colony_hygiea_automated = yes
+		sr_site_choose_spec = { MOD = sr_colony_hygiea_automated KEY = hygiea N = 2 }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals pop_type = machinists }
 		add_loyalists = { value = small_radicals }
@@ -483,7 +484,7 @@ space_race_colony_events.11 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Sulfur mining and tidal energy harvesting
-		sr_site_choose_sr_colony_io_mining = yes
+		sr_site_choose_spec = { MOD = sr_colony_io_mining KEY = io N = 1 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -493,7 +494,7 @@ space_race_colony_events.11 = {
 		name = space_race_colony_events.11.b
 		ai_chance = { base = 5 }
 		# Volcanological research station behind radiation shielding
-		sr_site_choose_sr_colony_io_research = yes
+		sr_site_choose_spec = { MOD = sr_colony_io_research KEY = io N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -529,7 +530,7 @@ space_race_colony_events.12 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Subsurface ocean drilling and astrobiology lab
-		sr_site_choose_sr_colony_europa_drilling = yes
+		sr_site_choose_spec = { MOD = sr_colony_europa_drilling KEY = europa N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -538,7 +539,7 @@ space_race_colony_events.12 = {
 		name = space_race_colony_events.12.b
 		ai_chance = { base = 4 }
 		# Surface-only habitat to minimize contamination risk
-		sr_site_choose_sr_colony_europa_surface = yes
+		sr_site_choose_spec = { MOD = sr_colony_europa_surface KEY = europa N = 2 }
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -571,7 +572,7 @@ space_race_colony_events.13 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Major settlement exploiting the magnetosphere for radiation protection
-		sr_site_choose_sr_colony_ganymede_settlement = yes
+		sr_site_choose_spec = { MOD = sr_colony_ganymede_settlement KEY = ganymede N = 1 }
 		add_loyalists = { value = medium_radicals }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -581,7 +582,7 @@ space_race_colony_events.13 = {
 		name = space_race_colony_events.13.b
 		ai_chance = { base = 5 }
 		# Jovian system command center and logistics hub
-		sr_site_choose_sr_colony_ganymede_command = yes
+		sr_site_choose_spec = { MOD = sr_colony_ganymede_command KEY = ganymede N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = officers }
 		add_loyalists = { value = small_radicals pop_type = bureaucrats }
 		add_loyalists = { value = small_radicals }
@@ -618,7 +619,7 @@ space_race_colony_events.14 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Gateway colony - departure point for outer system missions
-		sr_site_choose_sr_colony_callisto_gateway = yes
+		sr_site_choose_spec = { MOD = sr_colony_callisto_gateway KEY = callisto N = 1 }
 		add_loyalists = { value = medium_radicals }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -628,7 +629,7 @@ space_race_colony_events.14 = {
 		name = space_race_colony_events.14.b
 		ai_chance = { base = 5 }
 		# Self-sustaining agricultural settlement on ancient cratered surface
-		sr_site_choose_sr_colony_callisto_agricultural = yes
+		sr_site_choose_spec = { MOD = sr_colony_callisto_agricultural KEY = callisto N = 2 }
 		add_loyalists = { value = medium_radicals }
 		add_loyalists = { value = small_radicals pop_type = farmers }
 	}
@@ -655,7 +656,7 @@ space_race_colony_events.15 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Remote telescope array beyond Jupiter's radiation belts
-		sr_site_choose_sr_colony_himalia_telescope = yes
+		sr_site_choose_spec = { MOD = sr_colony_himalia_telescope KEY = himalia N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -664,7 +665,7 @@ space_race_colony_events.15 = {
 		name = space_race_colony_events.15.b
 		ai_chance = { base = 5 }
 		# Fuel depot for trans-Jovian missions
-		sr_site_choose_sr_colony_himalia_depot = yes
+		sr_site_choose_spec = { MOD = sr_colony_himalia_depot KEY = himalia N = 2 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -698,7 +699,7 @@ space_race_colony_events.16 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# High-energy physics platform studying Jupiter's magnetosphere
-		sr_site_choose_sr_colony_amalthea_physics = yes
+		sr_site_choose_spec = { MOD = sr_colony_amalthea_physics KEY = amalthea N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -707,7 +708,7 @@ space_race_colony_events.16 = {
 		name = space_race_colony_events.16.b
 		ai_chance = { base = 4 }
 		# Ring material collection and analysis
-		sr_site_choose_sr_colony_amalthea_rings = yes
+		sr_site_choose_spec = { MOD = sr_colony_amalthea_rings KEY = amalthea N = 2 }
 		add_loyalists = { value = small_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -744,7 +745,7 @@ space_race_colony_events.17 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Aerostatic research habitat studying Venus's atmosphere
-		sr_site_choose_sr_colony_venus_atmospheric = yes
+		sr_site_choose_spec = { MOD = sr_colony_venus_atmospheric KEY = venus N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -754,7 +755,7 @@ space_race_colony_events.17 = {
 		name = space_race_colony_events.17.b
 		ai_chance = { base = 5 }
 		# Atmospheric gas extraction and chemical processing
-		sr_site_choose_sr_colony_venus_extraction = yes
+		sr_site_choose_spec = { MOD = sr_colony_venus_extraction KEY = venus N = 2 }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -786,7 +787,7 @@ space_race_colony_events.18 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Solar power megastation beaming energy across the system
-		sr_site_choose_sr_colony_mercury_solar = yes
+		sr_site_choose_spec = { MOD = sr_colony_mercury_solar KEY = mercury N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -796,7 +797,7 @@ space_race_colony_events.18 = {
 		name = space_race_colony_events.18.b
 		ai_chance = { base = 5 }
 		# Permanently shadowed crater base with ice mining
-		sr_site_choose_sr_colony_mercury_ice = yes
+		sr_site_choose_spec = { MOD = sr_colony_mercury_ice KEY = mercury N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -829,7 +830,7 @@ space_race_colony_events.19 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Hydrocarbon harvesting from methane lakes
-		sr_site_choose_sr_colony_titan_hydrocarbons = yes
+		sr_site_choose_spec = { MOD = sr_colony_titan_hydrocarbons KEY = titan N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -839,7 +840,7 @@ space_race_colony_events.19 = {
 		name = space_race_colony_events.19.b
 		ai_chance = { base = 5 }
 		# Prebiotic chemistry research near Kraken Mare
-		sr_site_choose_sr_colony_titan_prebiotic = yes
+		sr_site_choose_spec = { MOD = sr_colony_titan_prebiotic KEY = titan N = 2 }
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -881,7 +882,7 @@ space_race_colony_events.20 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Geyser-adjacent astrobiology lab probing the subsurface ocean
-		sr_site_choose_sr_colony_enceladus_astrobiology = yes
+		sr_site_choose_spec = { MOD = sr_colony_enceladus_astrobiology KEY = enceladus N = 1 }
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -890,7 +891,7 @@ space_race_colony_events.20 = {
 		name = space_race_colony_events.20.b
 		ai_chance = { base = 4 }
 		# Clean water extraction and export depot
-		sr_site_choose_sr_colony_enceladus_water = yes
+		sr_site_choose_spec = { MOD = sr_colony_enceladus_water KEY = enceladus N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
 	}
@@ -926,7 +927,7 @@ space_race_colony_events.21 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Ice mining and propellant refinery
-		sr_site_choose_sr_colony_rhea_propellant = yes
+		sr_site_choose_spec = { MOD = sr_colony_rhea_propellant KEY = rhea N = 1 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -936,7 +937,7 @@ space_race_colony_events.21 = {
 		name = space_race_colony_events.21.b
 		ai_chance = { base = 5 }
 		# Saturnian ring observation platform
-		sr_site_choose_sr_colony_rhea_observation = yes
+		sr_site_choose_spec = { MOD = sr_colony_rhea_observation KEY = rhea N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -969,7 +970,7 @@ space_race_colony_events.22 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Deep installation inside Herschel Crater
-		sr_site_choose_sr_colony_mimas_installation = yes
+		sr_site_choose_spec = { MOD = sr_colony_mimas_installation KEY = mimas N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
 	}
@@ -978,7 +979,7 @@ space_race_colony_events.22 = {
 		name = space_race_colony_events.22.b
 		ai_chance = { base = 5 }
 		# Gravity research facility on the low-mass body
-		sr_site_choose_sr_colony_mimas_gravity = yes
+		sr_site_choose_spec = { MOD = sr_colony_mimas_gravity KEY = mimas N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1014,7 +1015,7 @@ space_race_colony_events.23 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Equatorial ridge survey expedition
-		sr_site_choose_sr_colony_iapetus_ridge = yes
+		sr_site_choose_spec = { MOD = sr_colony_iapetus_ridge KEY = iapetus N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1023,7 +1024,7 @@ space_race_colony_events.23 = {
 		name = space_race_colony_events.23.b
 		ai_chance = { base = 5 }
 		# Dark-side material analysis for organic compound study
-		sr_site_choose_sr_colony_iapetus_organics = yes
+		sr_site_choose_spec = { MOD = sr_colony_iapetus_organics KEY = iapetus N = 2 }
 		add_loyalists = { value = small_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -1061,7 +1062,7 @@ space_race_colony_events.24 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Settlement in the great canyon system, mining exposed rock
-		sr_site_choose_sr_colony_titania_mining = yes
+		sr_site_choose_spec = { MOD = sr_colony_titania_mining KEY = titania N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1070,7 +1071,7 @@ space_race_colony_events.24 = {
 		name = space_race_colony_events.24.b
 		ai_chance = { base = 5 }
 		# Geophysical station studying past tectonic activity
-		sr_site_choose_sr_colony_titania_geophysics = yes
+		sr_site_choose_spec = { MOD = sr_colony_titania_geophysics KEY = titania N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1106,7 +1107,7 @@ space_race_colony_events.25 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Deep-space communications relay for outer system
-		sr_site_choose_sr_colony_oberon_relay = yes
+		sr_site_choose_spec = { MOD = sr_colony_oberon_relay KEY = oberon N = 1 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
@@ -1116,7 +1117,7 @@ space_race_colony_events.25 = {
 		name = space_race_colony_events.25.b
 		ai_chance = { base = 5 }
 		# Isolated research station embracing the solitude
-		sr_site_choose_sr_colony_oberon_research = yes
+		sr_site_choose_spec = { MOD = sr_colony_oberon_research KEY = oberon N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1149,7 +1150,7 @@ space_race_colony_events.26 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Verona Rupes base camp - studying the tallest cliff in the solar system
-		sr_site_choose_sr_colony_miranda_rupes = yes
+		sr_site_choose_spec = { MOD = sr_colony_miranda_rupes KEY = miranda N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1158,7 +1159,7 @@ space_race_colony_events.26 = {
 		name = space_race_colony_events.26.b
 		ai_chance = { base = 5 }
 		# Subsurface drilling exploring the chaotic internal structure
-		sr_site_choose_sr_colony_miranda_drilling = yes
+		sr_site_choose_spec = { MOD = sr_colony_miranda_drilling KEY = miranda N = 2 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
@@ -1195,7 +1196,7 @@ space_race_colony_events.27 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Cryovolcanic sampling station
-		sr_site_choose_sr_colony_ariel_cryovolcanic = yes
+		sr_site_choose_spec = { MOD = sr_colony_ariel_cryovolcanic KEY = ariel N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1204,7 +1205,7 @@ space_race_colony_events.27 = {
 		name = space_race_colony_events.27.b
 		ai_chance = { base = 5 }
 		# Ice quarrying operation for trans-Uranian fuel supply
-		sr_site_choose_sr_colony_ariel_quarrying = yes
+		sr_site_choose_spec = { MOD = sr_colony_ariel_quarrying KEY = ariel N = 2 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -1238,7 +1239,7 @@ space_race_colony_events.28 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Nitrogen geyser energy capture and research
-		sr_site_choose_sr_colony_triton_geyser = yes
+		sr_site_choose_spec = { MOD = sr_colony_triton_geyser KEY = triton N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -1248,7 +1249,7 @@ space_race_colony_events.28 = {
 		name = space_race_colony_events.28.b
 		ai_chance = { base = 4 }
 		# Kuiper Belt gateway staging base
-		sr_site_choose_sr_colony_triton_gateway = yes
+		sr_site_choose_spec = { MOD = sr_colony_triton_gateway KEY = triton N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -1285,7 +1286,7 @@ space_race_colony_events.29 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Neptune atmospheric probe relay station
-		sr_site_choose_sr_colony_proteus_probe = yes
+		sr_site_choose_spec = { MOD = sr_colony_proteus_probe KEY = proteus N = 1 }
 		add_loyalists = { value = small_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -1295,7 +1296,7 @@ space_race_colony_events.29 = {
 		name = space_race_colony_events.29.b
 		ai_chance = { base = 5 }
 		# Automated resource extraction outpost
-		sr_site_choose_sr_colony_proteus_extraction = yes
+		sr_site_choose_spec = { MOD = sr_colony_proteus_extraction KEY = proteus N = 2 }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals pop_type = machinists }
 		add_loyalists = { value = small_radicals }
@@ -1327,7 +1328,7 @@ space_race_colony_events.30 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Dual-body research complex spanning Pluto and Charon
-		sr_site_choose_sr_colony_pluto_research = yes
+		sr_site_choose_spec = { MOD = sr_colony_pluto_research KEY = pluto N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -1337,7 +1338,7 @@ space_race_colony_events.30 = {
 		name = space_race_colony_events.30.b
 		ai_chance = { base = 5 }
 		# Nitrogen ice harvesting on Sputnik Planitia
-		sr_site_choose_sr_colony_pluto_harvesting = yes
+		sr_site_choose_spec = { MOD = sr_colony_pluto_harvesting KEY = pluto N = 2 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -1365,7 +1366,7 @@ space_race_colony_events.31 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Extreme-distance logistics test - proving self-sufficiency
-		sr_site_choose_sr_colony_eris_selfsufficiency = yes
+		sr_site_choose_spec = { MOD = sr_colony_eris_selfsufficiency KEY = eris N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -1375,7 +1376,7 @@ space_race_colony_events.31 = {
 		name = space_race_colony_events.31.b
 		ai_chance = { base = 4 }
 		# Oort Cloud approach monitoring station
-		sr_site_choose_sr_colony_eris_monitoring = yes
+		sr_site_choose_spec = { MOD = sr_colony_eris_monitoring KEY = eris N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1408,7 +1409,7 @@ space_race_colony_events.32 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Methane ice chemistry laboratory
-		sr_site_choose_sr_colony_makemake_chemistry = yes
+		sr_site_choose_spec = { MOD = sr_colony_makemake_chemistry KEY = makemake N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1417,7 +1418,7 @@ space_race_colony_events.32 = {
 		name = space_race_colony_events.32.b
 		ai_chance = { base = 5 }
 		# Solar wind research at the heliopause approach
-		sr_site_choose_sr_colony_makemake_solarwind = yes
+		sr_site_choose_spec = { MOD = sr_colony_makemake_solarwind KEY = makemake N = 2 }
 		add_loyalists = { value = small_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -1460,7 +1461,7 @@ space_race_colony_events.33 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Rotational dynamics laboratory on the egg-shaped body
-		sr_site_choose_sr_colony_haumea_dynamics = yes
+		sr_site_choose_spec = { MOD = sr_colony_haumea_dynamics KEY = haumea N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1469,7 +1470,7 @@ space_race_colony_events.33 = {
 		name = space_race_colony_events.33.b
 		ai_chance = { base = 5 }
 		# Ring and moon system study from orbital platform
-		sr_site_choose_sr_colony_haumea_rings = yes
+		sr_site_choose_spec = { MOD = sr_colony_haumea_rings KEY = haumea N = 2 }
 		add_loyalists = { value = small_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -1506,7 +1507,7 @@ space_race_colony_events.34 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Humanity's most distant permanent outpost - a monument to ambition
-		sr_site_choose_sr_colony_sedna_outpost = yes
+		sr_site_choose_spec = { MOD = sr_colony_sedna_outpost KEY = sedna N = 1 }
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = medium_radicals }
 		add_loyalists = { value = small_radicals }
@@ -1516,7 +1517,7 @@ space_race_colony_events.34 = {
 		name = space_race_colony_events.34.b
 		ai_chance = { base = 4 }
 		# Interstellar medium research station at the edge of the heliosphere
-		sr_site_choose_sr_colony_sedna_interstellar = yes
+		sr_site_choose_spec = { MOD = sr_colony_sedna_interstellar KEY = sedna N = 2 }
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1547,7 +1548,7 @@ space_race_colony_events.35 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Propellant depot cracking polar ice into fuel for every launch
-		sr_site_choose_sr_colony_shackleton_depot = yes
+		sr_site_choose_spec = { MOD = sr_colony_shackleton_depot KEY = shackleton N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -1557,7 +1558,7 @@ space_race_colony_events.35 = {
 		name = space_race_colony_events.35.b
 		ai_chance = { base = 5 }
 		# Polar outpost on the crater rim, in near-permanent sunlight
-		sr_site_choose_sr_colony_shackleton_outpost = yes
+		sr_site_choose_spec = { MOD = sr_colony_shackleton_outpost KEY = shackleton N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1590,7 +1591,7 @@ space_race_colony_events.36 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Solar arrays on the peaks of eternal light
-		sr_site_choose_sr_colony_peary_solar = yes
+		sr_site_choose_spec = { MOD = sr_colony_peary_solar KEY = peary N = 1 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -1600,7 +1601,7 @@ space_race_colony_events.36 = {
 		name = space_race_colony_events.36.b
 		ai_chance = { base = 5 }
 		# Polar observatory in the cold, dark crater floor
-		sr_site_choose_sr_colony_peary_observatory = yes
+		sr_site_choose_spec = { MOD = sr_colony_peary_observatory KEY = peary N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1636,7 +1637,7 @@ space_race_colony_events.37 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# The first landing site kept as a heritage site
-		sr_site_choose_sr_colony_tranquility_heritage = yes
+		sr_site_choose_spec = { MOD = sr_colony_tranquility_heritage KEY = tranquility N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = clergymen }
 		add_loyalists = { value = small_radicals pop_type = shopkeepers }
 		add_loyalists = { value = small_radicals }
@@ -1646,7 +1647,7 @@ space_race_colony_events.37 = {
 		name = space_race_colony_events.37.b
 		ai_chance = { base = 5 }
 		# Helium-3 extraction from the mare regolith
-		sr_site_choose_sr_colony_tranquility_helium = yes
+		sr_site_choose_spec = { MOD = sr_colony_tranquility_helium KEY = tranquility N = 2 }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -1680,7 +1681,7 @@ space_race_colony_events.38 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# A city sealed inside the lava tubes
-		sr_site_choose_sr_colony_marius_lavatubes = yes
+		sr_site_choose_spec = { MOD = sr_colony_marius_lavatubes KEY = marius_hills N = 1 }
 		add_loyalists = { value = medium_radicals }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 	}
@@ -1689,7 +1690,7 @@ space_race_colony_events.38 = {
 		name = space_race_colony_events.38.b
 		ai_chance = { base = 4 }
 		# A hardened installation deep under the basalt
-		sr_site_choose_sr_colony_marius_hardened = yes
+		sr_site_choose_spec = { MOD = sr_colony_marius_hardened KEY = marius_hills N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = officers }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -1732,7 +1733,7 @@ space_race_colony_events.39 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Radio telescope shielded from Earth's noise
-		sr_site_choose_sr_colony_daedalus_telescope = yes
+		sr_site_choose_spec = { MOD = sr_colony_daedalus_telescope KEY = daedalus N = 1 }
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
 	}
@@ -1741,7 +1742,7 @@ space_race_colony_events.39 = {
 		name = space_race_colony_events.39.b
 		ai_chance = { base = 5 }
 		# Deep-space relay for the missions beyond
-		sr_site_choose_sr_colony_daedalus_relay = yes
+		sr_site_choose_spec = { MOD = sr_colony_daedalus_relay KEY = daedalus N = 2 }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals }
@@ -1778,7 +1779,7 @@ space_race_colony_events.40 = {
 		default_option = yes
 		ai_chance = { base = 5 }
 		# Mass driver flinging parts and cargo into orbit
-		sr_site_choose_sr_colony_imbrium_massdriver = yes
+		sr_site_choose_spec = { MOD = sr_colony_imbrium_massdriver KEY = imbrium N = 1 }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }
@@ -1788,7 +1789,7 @@ space_race_colony_events.40 = {
 		name = space_race_colony_events.40.b
 		ai_chance = { base = 5 }
 		# Mining KREEP-rich regolith for rare earths
-		sr_site_choose_sr_colony_imbrium_kreep = yes
+		sr_site_choose_spec = { MOD = sr_colony_imbrium_kreep KEY = imbrium N = 2 }
 		add_loyalists = { value = small_radicals pop_type = machinists }
 		add_loyalists = { value = small_radicals pop_type = capitalists }
 		add_loyalists = { value = small_radicals }

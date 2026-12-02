@@ -69,11 +69,11 @@ te_tax_process_month = {
 			# An AI country's yearly drift summary, in January (Task 22).
 			te_tax_ai_log_year = yes
 			# 1. Sunsets of the enacted code first; late ones catch up.
-			te_tax_gen_sunset_wage = yes
-			te_tax_gen_sunset_div = yes
-			te_tax_gen_sunset_land = yes
-			te_tax_gen_sunset_head = yes
-			te_tax_gen_sunset_cons = yes
+			te_tax_gen_sunset = { KEY = wage INST = 1 }
+			te_tax_gen_sunset = { KEY = div INST = 2 }
+			te_tax_gen_sunset = { KEY = land INST = 3 }
+			te_tax_gen_sunset = { KEY = head INST = 4 }
+			te_tax_gen_sunset = { KEY = cons INST = 5 }
 			# 2. Commencements, lower approval sequence first (slot a on a tie).
 			if = {
 				limit = { var:te_tax_pb_seq < var:te_tax_pa_seq }
@@ -156,11 +156,11 @@ te_tax_watchdog_month = {
 			debug_log = "TE_TAX watchdog month not yet processed with a transition due; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
 			# Every executed sunset bumps the version; nothing else here does.
 			set_local_variable = { name = te_tax_wd_version value = var:te_tax_code_version }
-			te_tax_gen_sunset_wage = yes
-			te_tax_gen_sunset_div = yes
-			te_tax_gen_sunset_land = yes
-			te_tax_gen_sunset_head = yes
-			te_tax_gen_sunset_cons = yes
+			te_tax_gen_sunset = { KEY = wage INST = 1 }
+			te_tax_gen_sunset = { KEY = div INST = 2 }
+			te_tax_gen_sunset = { KEY = land INST = 3 }
+			te_tax_gen_sunset = { KEY = head INST = 4 }
+			te_tax_gen_sunset = { KEY = cons INST = 5 }
 			te_tax_gen_hold_missed_a = yes
 			te_tax_gen_hold_missed_b = yes
 			if = {

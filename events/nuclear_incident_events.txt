@@ -299,7 +299,7 @@ nuclear_incident.2 = {
 		name = nuclear_incident.2.b
 		nd_log_context = yes
 		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.2.b; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
-		nd_set_authority_1 = yes
+		nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
 		every_interest_group = {
 			limit = { nd_ig_is_militarist = yes }
 			add_modifier = {
@@ -942,7 +942,7 @@ nuclear_incident.11 = {
 		}
 		if = {
 			limit = { nd_crisis_event_matches = yes }
-			nd_set_readiness_target_3 = yes
+			nd_set_readiness_target = { R = 3 STANDDOWN = no }
 		}
 		else = {
 			custom_tooltip = nd_tt_crisis_stale
@@ -1257,7 +1257,7 @@ nuclear_incident.20 = {
 		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.20.e; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 		trigger = { var:nd_launch_held = 0 }
 		default_option = yes
-		nd_set_authority_1 = yes
+		nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
 		ai_chance = {
 			base = 3
 		}
