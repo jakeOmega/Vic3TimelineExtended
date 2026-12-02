@@ -6,64 +6,99 @@ Organizations' verbs may select by acceptance status; nothing may select by a na
 
 It reads the organizations' script: every definition whose name starts `te_pa_org_`, `te_pa_osa_`, `te_pa_orgv_`,
 `te_pa_ofv_` or `te_pa_ma_`, the generated `te_pa_gen_org_*` and `te_pa_gen_ma_*`, the organizations' events
-(`te_pa_org.<n>`) and scripted GUIs (any of those prefixes), and every scripted effect, trigger, value and event
-they reach, the mod's and vanilla's (vanilla's through the committed snapshot `vanilla_parsed/`, #2258): a call is
-followed with its arguments put in for the callee's `$X$` names, an event an effect fires is followed, and a name still
-built from a parameter is followed to every definition it can name. It fails on:
+(`te_pa_org.<n>`), scripted GUIs, scripted buttons, decisions, character interactions and journal entries (any of
+those prefixes), and every scripted effect, trigger, value and event they reach, the mod's and vanilla's (vanilla's
+through the committed snapshot `vanilla_parsed/`, #2258), and every entity they start (a journal entry, a decree, a
+character's or an interest group's trait, an amendment, a state trait, a building, a production method, an
+institution's level: ENTITY_STARTS, #2262's review): a call is followed with its arguments put in for the callee's
+`$X$` names, an event an effect fires is followed, and a name still built from a parameter is followed to every
+definition it can name. It fails on:
 
-(a) a named identity anywhere in them: a `cu:` or `rel:` literal, in a quoted string too; a culture or religion key
-    as a value or as a block's key (a `switch` case); a `$CULTURE$` or `$RELIGION$` parameter (any parameter whose
-    name holds CULTURE or RELIGION, at a definition or a call); a culture or religion stored (a variable, a list or a
-    saved scope) other than from the pop being iterated; and, wherever in the mod one of them is called, a call that
-    hands it a culture or religion (a literal, a key, or a value read through a culture or religion link);
-(b) in a state action (the `te_pa_osa_*` scripted GUIs and effects, a scripted GUI of any prefix above,
-    `te_pa_org_ai_quarter`, `te_pa_org_ai_posture`, the organizations' events, and what they reach): any culture,
-    religion, homeland or acceptance reading or argument at all (every engine trigger, effect and iterator whose name holds one, and every
-    value read through a culture or religion link: no selecting states by their people's share or homeland either);
-    `change_pop_culture`, `change_pop_religion`, `move_pop`, `move_partial_pop`, `kill_population*` or
-    `create_mass_migration`; a change of a law of a group that acts by kind of people (`copy_laws` included, and a
-    law the audit cannot read); or a modifier that acts by kind of people (below);
-(c) in an organization's verb (the `te_pa_orgv_*` effects and what they reach), and in any other of their effects
-    but a state action's: an identity argument to `add_radicals*`, `add_loyalists*`, `kill_population*`,
+(a) a named identity anywhere in them: a `cu:` or `rel:` literal, in a quoted string too; a culture, religion or
+    discrimination trait key (a heritage, a language, a tradition, a trait group) as a value or as a block's key (a
+    `switch` case); a people named through a country (`is_primary_culture_of = c:JAP`, `c:JAP.religion`); a
+    `$CULTURE$` or `$RELIGION$` parameter (any parameter whose name holds CULTURE or RELIGION, at a definition or a
+    call); a culture or religion stored (a variable, a list or a saved scope) other than from the pop being iterated
+    or, as § 14's slot key `te_pa_mai<n>_who`, from the movement's own link; and, wherever in the mod one of them is
+    called, a call that hands it a culture or religion (a literal, a key, or a value read through a culture or
+    religion link);
+(b) in a state action (the `te_pa_osa_*` scripted GUIs and effects, a scripted GUI, button, decision or interaction
+    of any prefix above, `te_pa_org_ai_quarter`, `te_pa_org_ai_posture`, the organizations' events, and what they
+    reach): any culture, religion, homeland or acceptance reading or argument at all (every engine trigger, effect and
+    iterator whose name holds one, and every value read through a culture or religion link: no selecting states by
+    their people's share or homeland either); `change_pop_culture`, `change_pop_religion`, `move_pop`,
+    `move_partial_pop`, `kill_population*` or `create_mass_migration`; a change of a law of a group that acts by kind
+    of people (`copy_laws` included, and a law the audit cannot read); or a modifier that acts by kind of people,
+    added, removed or carried by an entity it starts (below);
+(c) in the organizations' own doing: a verb (the `te_pa_orgv_*` effects and what they reach) and every other of
+    their effects a state action does not reach (their turn, a stage's change, the deed's verdict, a journal entry of
+    theirs; #2262's review): an identity argument to `add_radicals*`, `add_loyalists*`, `kill_population*`,
     `move_partial_pop` or `create_mass_migration` that is not the iterated pop's own (`culture` / `this.culture` in
     the pop's own scope, `prev.culture` one scope below it, or `scope:<s>.culture` for a scope saved on the pop), or
     outside a pop iterator whose limit tests `pop_acceptance` (or `state_cultural_acceptance` /
     `state_religious_acceptance`) against `te_pa_org_victim_line` or `te_pa_org_accepted_line` as one of its own
-    conditions (never under a NOT, OR or NOR); and in a verb, a test of culture or religion against a bare saved
-    scope or variable (any people at all; its own movement's, `scope:te_pa_org_mv.culture`, and the pop's are fine), `kill_population*`, `move_partial_pop` or
-    `create_mass_migration` anywhere but inside such an iterator below `te_pa_org_victim_line`; a conversion or an
-    identity's removal (`change_pop_culture`, `change_pop_religion`, `convert_population`, `remove_homeland`,
-    `remove_primary_culture`, `set_state_religion`); a modifier that acts by kind of people (a verb's allowed selection
-    is the iterator by acceptance, never a modifier by kind); a `te_pa_org_victim_line` above 40, a
-    `te_pa_org_accepted_line` below 80, or either line not a plain number (each copy of it, where it is defined twice).
+    conditions (never under a NOT, OR or NOR); a test of culture or religion against a bare saved scope or a variable
+    (any people at all; its own movement's, `scope:te_pa_org_mv.culture`, its slot key and the pop's are fine);
+    **what chooses the people an act reaches** (a move, a kill, a change of a pop's type or identity,
+    `kill_character`, and every act that takes a culture or religion): every limit above the act (an iterator's, an
+    `if`'s, the failed `if`s before an `else`, and a scripted trigger they call) may test standing and, inside the pop
+    iterator, the pop's own culture and religion, never a people (the movement's own, the state religion, a homeland,
+    a trait: § 13.3's condition 2, the victims derived from standing); `kill_population*`, `move_partial_pop` or
+    `move_pop` anywhere but inside such an iterator below `te_pa_org_victim_line`, and `create_mass_migration`
+    anywhere (it moves a culture whatever its religion and standing, § 13.3); a change of who people are or their
+    standing (`change_pop_culture`, `change_pop_religion`, `convert_population`, `remove_homeland`,
+    `remove_primary_culture`, `set_state_religion`, `change_poptype`, `add_acceptance`); a law of a group that acts by
+    kind; a modifier that acts by kind of people (a verb's allowed selection is the iterator by acceptance, never a
+    modifier by kind); a `te_pa_org_victim_line` above 40, a `te_pa_org_accepted_line` below 80, or either line not a
+    plain number (each copy of it, where it is defined twice).
 
 (d) A read of identity in a trigger or a value (the organization's own movement's homeland, its people's acceptance)
-is allowed outside a state action: only the forms above fail.
+is allowed outside a state action, and a verb may choose a state by its own movement's homeland (Disobedience,
+Parallel Administration): only the forms above fail.
 
 **Vanilla's definitions** (#2258): a call of a vanilla scripted effect, trigger or script value is followed into the
 snapshot with the same rules, carrying the call's arguments; a vanilla definition whose file the mod replaces (same
 path) is not read, and one the mod also defines is read as a further copy. Vanilla's text cannot be changed, so a flag
 there names the mod's call site (the mod's definition and line whose call left the mod) and the vanilla name it called.
 It **fails closed** on a vanilla name the snapshot cannot resolve: an event the mod does not define (`trigger_event`,
-`execute_event_option`: the snapshot holds no events), and a call built from a parameter that resolves to a name no
-definition and no engine effect, trigger, iterator or link has (the engine's names from the committed summaries of its
-docs, `docs/engine/effects_summary.txt`, `triggers_summary.txt`, `event_targets_summary.txt`).
+`execute_event_option`, a journal entry's pulse: the snapshot holds no events); a call built from a parameter that
+resolves to a name no definition and no engine effect, trigger, iterator or link has (the engine's names from the
+committed summaries of its docs, `docs/engine/effects_summary.txt`, `triggers_summary.txt`,
+`event_targets_summary.txt`); a call written plainly (`x = yes`, or a block with `$X$`-style arguments) that names
+nothing the mod, the snapshot or the engine has, outside the engine's argument keys (CALL_FORM_ARGS): a helper a stale
+snapshot lacks; and an entity an action starts that nothing defines or that is named through a scope.
 
-**Modifiers** (#2258): for every `add_modifier` and `add_enactment_modifier` (every scope's, timed or not) reached from
-a state action or an organization's verb, the static modifier's lines (the mod's `common/static_modifiers/`, vanilla's
-through the snapshot) are read against the modifier types that act by kind of people (`acts_by_kind`); a name built
-from a parameter is followed to every name it can be (the arguments of each call, or every static modifier its literal
-part can name), and a name that names no static modifier fails closed. `add_culture_acceptance_modifier`,
+**Modifiers** (#2258): for every `add_modifier` and `add_enactment_modifier` (every scope's, timed or not) and every
+journal entry's `modifiers_while_active` reached from a state action or the organizations' own doing, the static
+modifier's lines (the mod's `common/static_modifiers/`, vanilla's through the snapshot) are read against the modifier
+types that act by kind of people (`acts_by_kind`), and so are the modifier blocks of every entity they start; a name
+built from a parameter is followed to every name it can be (the arguments of each call, or every static modifier its
+literal part can name), and a name that names no static modifier fails closed. `add_culture_acceptance_modifier`,
 `add_culture_standard_of_living_modifier`, `add_religion_standard_of_living_modifier` and `add_fervor_target_modifier`
 act on a culture or religion by construction and fail there whatever they add. A call from anywhere in the mod that
 hands a state action's or a verb's definition the name of a static modifier that acts by kind fails too.
 
+**Law groups**: citizenship, church and state and slavery by hand; every group one of whose laws' `modifier` blocks
+holds a type that acts by kind; and every group one of whose laws' script (`on_activate`, `on_deactivate`, every
+`on_*`, and the scripted effects they call) acts on people by kind (#2262's review: slavery is found so from
+`enslave_discriminated_farm_workers`).
+
+Not caught, and what guards it: a variable, flag or list set by the organizations' script that a system outside the
+reach (an on-action, another system's pulse) reads to act by kind, or that a state action iterates after a general
+effect filled it by a people's share (the audit follows calls, not data: review, and § 21.19's rule that the deed
+stores countries and states, never a people); a script-only modifier type with a neutral name that the mod's script
+reads elsewhere to act by kind (review of any new type: `acts_by_kind`'s words, and its note in
+`modifier_type_definitions`); an ideology given to a character or a group, a diplomatic action, a building's methods
+changed later by the player.
+
 No comment suppresses a flag (the design: `where=None`). `--strict` exits 1 on any flag. A token scan of `common/`
-and `events/` that reads past a stray closing brace as the engine does; culture and religion keys from
-`vanilla_parsed/` and the mod's own `common/cultures` and `common/religions`; the laws' groups from `vanilla_parsed/`
-and the mod's `common/laws`; the engine's identity triggers, effects and iterators by name (any outside the mod's
-`te_` names holding culture, religion, homeland, acceptance, discrimination or heritage). test_pa_identity_audit.py holds a fixture of each forbidden form and each allowed one, and every evasion its review
-found.
+and `events/` that reads past a stray closing brace as the engine does (an unclosed brace is `mod_structure_audit`'s:
+the engine drops the rest of the file); culture and religion keys from `vanilla_parsed/` and the mod's own
+`common/cultures` and `common/religions`, discrimination traits and their groups likewise; the laws' groups from
+`vanilla_parsed/` and the mod's `common/laws`; the engine's identity triggers, effects and iterators by name (any
+outside the mod's `te_` names holding culture, religion, homeland, acceptance, discrimination or heritage).
+test_pa_identity_audit.py holds a fixture of each forbidden form and each allowed one, and every evasion its two
+reviews found.
 """
 from __future__ import annotations
 
@@ -90,6 +125,12 @@ DEF_DIRS = {
     "common/scripted_triggers": "trigger",
     "common/script_values": "value",
     "common/scripted_guis": "sgui",
+    # a player's button or decision under one of the prefixes is a state action as a scripted GUI is (#2262's review)
+    "common/scripted_buttons": "sgui",
+    "common/decisions": "sgui",
+    "common/character_interactions": "sgui",
+    # a journal entry under one of the prefixes is one of the organizations' definitions
+    "common/journal_entries": "je",
 }
 # The links and argument keys that name a kind of people.
 IDENTITY_LINKS = {"culture", "religion", "cultures", "primary_culture", "primary_cultures", "state_religion",
@@ -102,7 +143,7 @@ IDENTITY_ARGS = {"culture", "religion", "pop_acceptance", "state_cultural_accept
 ACCEPTANCE_TESTS = ("pop_acceptance", "state_cultural_acceptance", "state_religious_acceptance")
 STATE_FORBIDDEN = ("change_pop_culture", "change_pop_religion", "move_pop", "move_partial_pop", "kill_population",
                    "create_mass_migration")
-VERB_REMOVALS = ("kill_population", "move_partial_pop", "create_mass_migration")
+VERB_REMOVALS = ("kill_population", "move_partial_pop", "move_pop", "create_mass_migration")
 VERB_ARG_EFFECTS = ("add_radicals", "add_loyalists")
 # The engine's effects that change a law (effects.log): each names one law, `law_type:<law>`.
 LAW_CHANGES = ("activate_law", "start_enactment", "enact_law", "deactivate_law")
@@ -129,9 +170,20 @@ LITERAL = re.compile(r"(?<![A-Za-z0-9_])(cu|rel):[A-Za-z0-9_]")
 IDENTITY_NAME = re.compile(r"(?<!agri)(?<!aqua)(?<!horti)(?<!silvi)cultur|religio|homeland|acceptance|discriminat|"
                            r"heritage")
 IDENTITY_LINKS_ALL = IDENTITY_LINKS | {"mass_migration_culture"}
-# (c) what an organization's verb may never do: change who people are
+# (c) what an organization's verb may never do: change who people are or their standing (`change_poptype` makes
+# slaves of them; `add_acceptance` moves one culture's acceptance in a state). The design's deed kills and drives
+# abroad (§ 13.3); nothing in it converts, enslaves or re-ranks.
 VERB_IDENTITY_CHANGES = ("change_pop_culture", "change_pop_religion", "convert_population", "remove_homeland",
-                         "remove_primary_culture", "set_state_religion")
+                         "remove_primary_culture", "set_state_religion", "change_poptype", "add_acceptance")
+# (c) the acts whose choice of people is read (#2262's review): an act on the scoped pop itself, and an act that takes
+# a culture or religion. What chooses them (every limit above the act, an iterator's or an `if`'s) may test standing
+# (acceptance, discrimination by status) and, inside the pop iterator, the pop's own identity; never a people.
+POP_SCOPE_ACTS = ("move_partial_pop", "move_pop", "change_poptype", "change_pop_culture", "change_pop_religion",
+                  "kill_character")
+ARG_ACTS = ("kill_population", "add_radicals", "add_loyalists", "create_mass_migration")
+# The slot key of § 14 (`te_pa_mai<n>_who`): a culture or religion stored from the movement's own link, which § 13.4
+# (d) allows an effect to store, and a verb to read (its people's homeland states).
+SLOT_KEY = re.compile(r"^te_pa_mai(?:\d+|\$[A-Za-z0-9_]+\$)_who$")
 # (c) the tests that take a culture or religion: in a verb, one may compare only with its own movement's people or
 # the iterated pop's (a link through culture or religion), never with a bare saved scope or variable, which may hold
 # any people at all
@@ -161,6 +213,16 @@ VANILLA_VALUES = ("common/script_values.json", "common/script_values")
 EVENT_CALLS = {"trigger_event": "id", "execute_event_option": "event"}
 ENGINE_SUMMARIES = ("docs/engine/effects_summary.txt", "docs/engine/triggers_summary.txt",
                     "docs/engine/event_targets_summary.txt")
+# The keys written as a call (`x = yes`, or a block with `$X$`-style arguments) that are an engine effect's or a script
+# value's argument, not a call: every such key in the mod's and vanilla's scripted effects, triggers and values on
+# 1.15.3 (#2262's review). Any other call-form key that names no definition and no engine name fails closed: a vanilla
+# helper the snapshot lacks (the snapshot is stale: `vanilla_parsed.py build`) cannot be read.
+CALL_FORM_ARGS = frozenset({
+    "check_range_bounds", "floor", "ceiling", "round", "abs", "trigger", "is_decaying", "popup", "hidden",
+    "highlighted_option", "default_option", "primary_demand", "is_draft", "noble", "female", "remove_all", "filter",
+    "ig_leader", "is_initiator", "is_agitator", "list_scopes", "show_trigger_per_scope", "update_loyalties",
+    "setting", "alternative_limit", "on_created",
+})
 
 # --- modifiers (#2258) ---
 # The effects that add a static modifier by `name` (every scope's add_modifier: country, state, building, interest
@@ -181,8 +243,9 @@ KIND_TOKENS = frozenset({
     "culture", "cultures", "cultural", "religion", "religions", "religious",
     # a people's standing: acceptance by heritage, language, homeland, primary culture, state religion, by status
     "acceptance", "discrimination", "discriminated",
-    # changing who people are
-    "assimilation", "conversion",
+    # changing who people are (`assim`: the mod's colonial empires' script-only `country_colonial_assim_effectiveness_add`,
+    # which its script reads to convert a colony's peoples)
+    "assimilation", "assim", "conversion",
     # a people's land and heritage (non-homeland mortality, homeland creation and removal)
     "homeland", "homelands", "heritage",
     # the minorities' movements and violence against them; imposing a bloc's citizenship law
@@ -196,9 +259,15 @@ KIND_STATUSES = ("violent_hostility", "open_prejudice", "second_rate_citizen")
 # ... or begins with the Edo hereditary strata's or a culture's fervor (the national awakening of one culture) ...
 KIND_PREFIXES = ("country_strata_", "country_fervor_target_")
 # ... or is one culture's or religion's standard of living (`state_<culture or religion>_standard_of_living_add`),
-# or support for one people's nationalist movement.
+# or support for one people's movement: a nationalist one, a pan-national one (`movement_german_national`: the German
+# cultures' pops), a slave revolt (one an enslaved culture) ...
 KIND_SOL = re.compile(r"^state_(.+)_standard_of_living_add$")
-KIND_NATIONALIST = re.compile(r"pop_support_movement_.+_nationalist_")
+KIND_NATIONALIST = re.compile(r"pop_support_movement_(?:.+_national(?:ist)?|slave_revolt)_")
+# ... or acts on the enslaved as people (their deaths, births, living standard, political voice, confinement): the
+# slavery laws enslave by acceptance (`enslave_discriminated_farm_workers`), so they are a standing as the acceptance
+# statuses are. Their employment and investment are economic and stay general (#2262's review; a judgment).
+KIND_SLAVES = re.compile(r"(?:^|_)slaves_(?:mortality|fertility|standard_of_living|expected_sol|pol_str|voting_power|"
+                         r"internal_migration|mass_migration)")
 # A law's enactment chance or speed acts by kind exactly when the law does (its group, `law_tables`), whatever words
 # its name holds (`law_ministry_of_culture`'s does not; `law_multicultural`'s does).
 KIND_ENACTMENT = re.compile(r"^country_enactment_(?:success_chance|speed)_(law_.+)_(?:add|mult)$")
@@ -216,12 +285,41 @@ GENERAL_TYPES = frozenset({
     "country_subjugation_cultural_strength_add", "country_subjugation_religious_strength_add",
     "country_te_budget_expense_culture_add",  # a budget line
     "state_war_support_monthly_add_religion",  # war support from the Devout's clout, paid by every state
-    # the mod's culture merge: related cultures joining one national identity, no people singled out or ranked (the
-    # owner, 2026-11-07, scoping culture merges: merging into a shared identity is not targeting)
+    # the mod's culture merge speed: every running merge of the country at once, none chosen. Left general on the
+    # owner's ruling of 2026-11-07 as the memory notes paraphrase it (merging into a shared identity is not targeting;
+    # no quote is on file, #2262's review). Marking it would also mark the education law group (Public Schools +10%).
     "country_culture_merge_speed_mult",
 })
 # Not a line of the modifier: its icon and the engine's display keys.
 MODIFIER_NON_LINES = {"icon", "name", "desc", "hidden", "decaying"}
+
+# --- entities an action starts (#2262's review) ---
+# The effects that start another entity with script or modifiers of its own: (its directory under common/ and its
+# table in vanilla_parsed/common, the block key that names it, or None for the bare value). What the entity runs
+# (`immediate`, `effect`, every `on_*` block, a journal entry's `modifiers_while_active`) is read as a definition the
+# action reaches, under the action's rules; its modifier blocks (every block whose key holds `modifier`, and a
+# building's production methods') are read as an added modifier's lines. An entity named through a scope or a
+# variable, or one neither the mod nor the snapshot defines, fails closed (`v_unresolved`).
+ENTITY_STARTS = {
+    "add_journal_entry": ("journal_entries", "type"),
+    "add_contextless_journal_entry": ("journal_entries", None),
+    "add_decree": ("decrees", None),
+    "replace_decree": ("decrees", "to"),
+    "add_trait": ("character_traits", None),
+    "add_amendment": ("amendments", "type"),
+    "set_ig_trait": ("interest_group_traits", None),
+    "add_state_trait": ("state_traits", None),
+    "create_building": ("buildings", "building"),
+    "activate_production_method": ("production_methods", "production_method"),
+    "set_institution_investment_level": ("institutions", "institution"),
+    "change_institution_investment_level": ("institutions", "institution"),
+}
+# the snapshot's table for each entity directory, where it has one
+ENTITY_VANILLA = {"journal_entries": "journal_entries.json", "decrees": "decrees.json",
+                  "character_traits": "character_traits.json", "amendments": "amendments.json",
+                  "interest_group_traits": "interest_group_traits.json", "buildings": "buildings.json",
+                  "production_methods": "pms.json", "institutions": "institutions.json"}
+ENTITY_SCRIPT = re.compile(r"^(?:immediate|effect|on_[a-z_]+|modifiers_while_active)$")
 
 _TOKEN_RE = re.compile(r'"[^"\n]*"|[{}]|\?=|[<>!=]=?|[^\s{}<>!=?"]+')
 _OPS = {"=", "?=", "<", ">", "<=", ">=", "!="}
@@ -262,6 +360,7 @@ class AuditResult(_AuditResult):
     roots: int = 0
     vanilla_read: int = 0
     modifiers_read: int = 0
+    entities_read: int = 0
     law_groups: dict = field(default_factory=dict)
 
     @property
@@ -365,10 +464,10 @@ def _top_keys(mod_path: str, sub: str) -> dict[str, list[Node]]:
     return out
 
 
-def _top_nodes(mod_path: str, sub: str) -> list[Node]:
+def _top_nodes(mod_path: str, sub: str, with_files: bool = False) -> list:
     """Every top-level block of every file under `sub`, its name with any `INJECT:`/`REPLACE:` prefix removed, each
-    copy kept."""
-    out: list[Node] = []
+    copy kept; with `with_files`, each as (its file relative to the mod, the node)."""
+    out: list = []
     root = os.path.join(mod_path, sub)
     if not os.path.isdir(root):
         return out
@@ -376,17 +475,35 @@ def _top_nodes(mod_path: str, sub: str) -> list[Node]:
         dirs.sort()
         for fname in sorted(files):
             if fname.endswith(".txt"):
-                with open(os.path.join(base, fname), encoding="utf-8-sig", errors="replace") as fh:
+                path = os.path.join(base, fname)
+                with open(path, encoding="utf-8-sig", errors="replace") as fh:
                     for n in parse(fh.read()):
                         if n.key and isinstance(n.value, list):
-                            out.append(Node(MERGE_PREFIX.sub("", n.key), n.op, n.value, n.line))
+                            node = Node(MERGE_PREFIX.sub("", n.key), n.op, n.value, n.line)
+                            out.append((os.path.relpath(path, mod_path), node) if with_files else node)
     return out
 
 
 def identity_keys(mod_path: str, vanilla_dir: str) -> set[str]:
+    """The names of a kind of people: every culture and religion, and every discrimination trait and trait group (a
+    heritage, a language, a tradition, `heritage_group_east_asian`: a named people as surely as a culture's key)."""
     keys = _keys_from_json(os.path.join(vanilla_dir, "common", "cultures.json"))
     keys |= _keys_from_json(os.path.join(vanilla_dir, "common", "religions.json"))
     keys |= set(_top_keys(mod_path, "common/cultures")) | set(_top_keys(mod_path, "common/religions"))
+    try:
+        with open(os.path.join(vanilla_dir, "common", "discrimination_traits.json"), encoding="utf-8") as fh:
+            for name, body in json.load(fh).items():
+                keys.add(name)
+                val = body[1] if isinstance(body, list) and len(body) == 2 else body
+                group = val.get("trait_group") if isinstance(val, dict) else None
+                if isinstance(group, list) and len(group) == 2 and isinstance(group[1], str):
+                    keys.add(group[1])
+    except (OSError, ValueError):
+        pass
+    for node in _top_nodes(mod_path, "common/discrimination_traits"):
+        keys.add(node.key)
+        keys |= {c.value for c in node.value if c.key == "trait_group" and isinstance(c.value, str)}
+    keys |= {n.key for n in _top_nodes(mod_path, "common/discrimination_trait_groups")}
     return keys
 
 
@@ -411,7 +528,9 @@ def acts_by_kind(name: str, keys: set[str], laws: set[str] = frozenset()) -> str
     if m and m.group(1) in keys:
         return f"the standard of living of {m.group(1)}"
     if KIND_NATIONALIST.search(name):
-        return "a people's nationalist movement"
+        return "a people's movement"
+    if KIND_SLAVES.search(name):
+        return "the enslaved"
     return None
 
 
@@ -419,31 +538,83 @@ def _modifier_lines(nodes) -> list[str]:
     return [n.key for n in nodes if n.key and n.key not in MODIFIER_NON_LINES]
 
 
-def law_tables(mod_path: str, vanilla_dir: str, keys: set[str]) -> tuple[set[str], dict[str, str]]:
-    """(the laws of every group that acts by kind, {group: why}): the hand list's groups, and every group one of whose
-    laws' `modifier` block holds a modifier type that acts by kind (vanilla's laws and the mod's, an `INJECT:` into a
-    vanilla law included)."""
+# The acts a law's script does by kind of people whatever selects them (a culture's acceptance or standard of living,
+# a conversion, a homeland or primary culture removed, a mass migration of a culture)
+LAW_KIND_ACTS = KIND_MODIFIER_EFFECTS + ("add_acceptance", "change_pop_culture", "change_pop_religion",
+                                         "convert_population", "remove_homeland", "remove_primary_culture",
+                                         "create_mass_migration")
+
+
+def _script_act_by_kind(nodes, defs: dict, callable_names: set, cache: dict, depth: int = 0) -> str | None:
+    """The first act on people by kind in a law's script and what it calls (a mod or vanilla scripted effect, followed
+    with its own calls): an act LAW_KIND_ACTS names, an act on pops (POP_SCOPE_ACTS, ARG_ACTS) with a culture or
+    religion argument or chosen by a limit that tests a kind or standing (slavery's `enslave_discriminated_farm_workers`:
+    `change_poptype` on pops below an acceptance, not of a primary culture). A read of the country's own culture for a
+    name or a flavor (a monarchy's titles) is not an act. None when there is none."""
+    for n, anc in walk(nodes):
+        k = n.key or ""
+        if k in LAW_KIND_ACTS:
+            return f"`{k}`"
+        if k in POP_SCOPE_ACTS or k.startswith(ARG_ACTS):
+            if isinstance(n.value, list) and any(c.key in ("culture", "religion") for c in n.value):
+                return f"`{k}` with a culture or religion"
+            for lim, _i in _limits_above(anc):
+                for n2, _a in walk(lim.value):
+                    if _identity_test(n2.key, standing=True) or (n2.key in callable_names and depth < 6):
+                        return f"`{k}` on pops chosen by `{n2.key}`"
+        if depth < 6:
+            for w in (n.key, n.value if isinstance(n.value, str) else None):
+                if w in callable_names:
+                    if w not in cache:
+                        cache[w] = None
+                        for c in [w, *_copies(defs, w)]:
+                            body = defs[c][2].value
+                            found = _script_act_by_kind(body if isinstance(body, list) else [], defs, callable_names,
+                                                        cache, depth + 1)
+                            if found:
+                                cache[w] = f"{w}: {found}"
+                                break
+                    if cache[w]:
+                        return cache[w]
+    return None
+
+
+def law_tables(mod_path: str, vanilla_dir: str, keys: set[str], defs: dict | None = None,
+               group_out: dict | None = None) -> tuple[set[str], dict[str, str]]:
+    """(the laws of every group that acts by kind, {group: why}): the hand list's groups, every group one of whose
+    laws' `modifier` block holds a modifier type that acts by kind, and every group one of whose laws' script (its
+    `on_activate`, `on_deactivate` and every other `on_*` block, and the scripted effects they call, the mod's and
+    vanilla's: `defs`, loaded when not given) acts on people by kind (`_script_act_by_kind`). Vanilla's laws and the
+    mod's, an `INJECT:` into a vanilla law included."""
     group_of: dict[str, str] = {}
     lines_of: dict[str, list[str]] = {}
+    script_of: dict[str, list[Node]] = {}
     try:
+        import vanilla_parsed
         with open(os.path.join(vanilla_dir, "common", "laws.json"), encoding="utf-8") as fh:
-            for name, (_op, body) in json.load(fh).items():
-                if not isinstance(body, dict):
-                    continue
-                group = body.get("group")
-                if group:
-                    group_of[name] = group[1]
-                mod = body.get("modifier")
-                if mod and isinstance(mod[1], dict):
-                    lines_of.setdefault(name, []).extend(k for k in mod[1] if k not in MODIFIER_NON_LINES)
-    except (OSError, ValueError):
-        pass
+            raw = vanilla_parsed.decode(json.load(fh))
+    except (OSError, ValueError, ImportError):
+        raw = {}
+    for name, body in raw.items():
+        val = body[1] if isinstance(body, tuple) else body
+        if not isinstance(val, dict):
+            continue
+        node = Node(name, "=", _vnodes(val), 0)
+        for c in node.value:
+            if c.key == "group" and isinstance(c.value, str):
+                group_of[name] = c.value
+            if c.key == "modifier" and isinstance(c.value, list):
+                lines_of.setdefault(name, []).extend(_modifier_lines(c.value))
+            if c.key and c.key.startswith("on_") and isinstance(c.value, list):
+                script_of.setdefault(name, []).append(c)
     for node in _top_nodes(mod_path, "common/laws"):
         for c in node.value:
             if c.key == "group" and isinstance(c.value, str):
                 group_of[node.key] = c.value
             if c.key == "modifier" and isinstance(c.value, list):
                 lines_of.setdefault(node.key, []).extend(_modifier_lines(c.value))
+            if c.key and c.key.startswith("on_") and isinstance(c.value, list):
+                script_of.setdefault(node.key, []).append(c)
     groups = {g: "by hand" for g in IDENTITY_LAW_GROUPS}
     for law, lines in sorted(lines_of.items()):
         group = group_of.get(law)
@@ -452,7 +623,24 @@ def law_tables(mod_path: str, vanilla_dir: str, keys: set[str]) -> tuple[set[str
         kinds = [ln for ln in lines if acts_by_kind(ln, keys)]
         if kinds:
             groups[group] = f"{law}: {kinds[0]}"
+    if script_of:
+        if defs is None:
+            defs = load_definitions(mod_path)
+            merge_vanilla(defs, mod_path, vanilla_dir)
+        callable_names = {n for n, (k, _f, _d) in defs.items() if k in ("effect", "trigger")}
+        cache: dict = {}
+        for law, blocks in sorted(script_of.items()):
+            group = group_of.get(law)
+            if not group or group in groups:
+                continue
+            for blk in blocks:
+                found = _script_act_by_kind(blk.value, defs, callable_names, cache)
+                if found:
+                    groups[group] = f"{law} {blk.key}: {found}"
+                    break
     laws = {law for law, g in group_of.items() if g in groups}
+    if group_out is not None:
+        group_out.update(group_of)
     return laws, groups
 
 
@@ -632,6 +820,139 @@ def load_static_modifiers(mod_path: str, vanilla_dir: str) -> dict[str, list[tup
     return out
 
 
+_ENTITY_CACHE: dict = {}
+
+
+def _modifier_block_lines(nodes) -> list[str]:
+    """Every line of a modifier block, nested blocks' included (a building's `workforce_scaled`, `level_scaled`)."""
+    return [n.key for n, _anc in walk(nodes) if n.key and not isinstance(n.value, list)
+            and n.key not in MODIFIER_NON_LINES]
+
+
+class EntityTable:
+    """The entities an action can start (ENTITY_STARTS), read on demand: the mod's own under `common/<dir>/` and
+    vanilla's through the snapshot. `ensure` adds an entity a reach meets to the definitions as `<dir>:<name>` (each
+    further copy `#k`): its script blocks as the definition's body, its modifier blocks' lines in `lines`."""
+
+    def __init__(self, mod_path: str, vanilla_dir: str, defs: dict, vanilla: set):
+        self.mod_path, self.vanilla_dir, self.defs, self.vanilla = mod_path, vanilla_dir, defs, vanilla
+        self.tables: dict[str, dict[str, list[tuple[str, Node]]]] = {}
+        self.lines: dict[str, list[str]] = {}
+        self.read: set[str] = set()
+        self.pm_groups: dict[str, list[str]] | None = None
+        # entity key -> {(the mod's definition that starts it, its file, its line)}
+        self.started_by: dict[str, set] = {}
+
+    def _table(self, etype: str) -> dict[str, list[tuple[str, Node]]]:
+        if etype in self.tables:
+            return self.tables[etype]
+        out: dict[str, list[tuple[str, Node]]] = {}
+        for rel, node in _top_nodes(self.mod_path, f"common/{etype}", with_files=True):
+            out.setdefault(node.key, []).append((rel, node))
+        vfile = ENTITY_VANILLA.get(etype)
+        if vfile:
+            path = os.path.join(self.vanilla_dir, "common", vfile)
+            key = (path, _stamp([path]))
+            if key not in _ENTITY_CACHE:
+                import vanilla_parsed
+                try:
+                    with open(path, encoding="utf-8") as fh:
+                        raw = vanilla_parsed.decode(json.load(fh))
+                except (OSError, ValueError):
+                    raw = {}
+                table = {}
+                for name, body in raw.items():
+                    op, val = body if isinstance(body, tuple) else ("=", body)
+                    table[name] = Node(name, op, _vnodes(val), 0)
+                _ENTITY_CACHE[key] = table
+            for name, node in _ENTITY_CACHE[key].items():
+                out.setdefault(name, []).append((f"vanilla:common/{etype}", node))
+        self.tables[etype] = out
+        return out
+
+    def ensure(self, etype: str, name: str) -> str | None:
+        """The definitions' key of the entity, added on first sight; None when nothing defines it."""
+        key = f"{etype}:{name}"
+        if key in self.defs:
+            return key
+        copies = self._table(etype).get(name)
+        if not copies:
+            return None
+        for k, (rel, node) in enumerate(copies, 1):
+            ck = key if k == 1 else f"{key}#{k}"
+            body = node.value if isinstance(node.value, list) else []
+            script = [c for c in body if c.key and ENTITY_SCRIPT.match(c.key)]
+            lines = [ln for c in body if c.key and "modifier" in c.key and c.key != "modifiers_while_active"
+                     and isinstance(c.value, list) for ln in _modifier_block_lines(c.value)]
+            if etype == "buildings":
+                lines += self._building_pm_lines(body)
+            self.defs[ck] = ("entity", rel, Node(key, "=", script, node.line))
+            self.lines[ck] = lines
+            if rel.startswith("vanilla:"):
+                self.vanilla.add(ck)
+        self.read.add(key)
+        return key
+
+    def _building_pm_lines(self, body) -> list[str]:
+        """Every line of every production method a building's groups hold (any of them can be the one in use)."""
+        out = []
+        pm_groups = self._pm_groups()
+        for c in body:
+            if c.key == "production_method_groups" and isinstance(c.value, list):
+                for g in c.value:
+                    gname = g.value if isinstance(g.value, str) else None
+                    for pm in pm_groups.get(gname, ()):
+                        for _rel, node in self._table("production_methods").get(pm, ()):
+                            for blk in node.value if isinstance(node.value, list) else []:
+                                if blk.key and "modifier" in blk.key and isinstance(blk.value, list):
+                                    out += _modifier_block_lines(blk.value)
+        return out
+
+    def _pm_groups(self) -> dict[str, list[str]]:
+        if self.pm_groups is not None:
+            return self.pm_groups
+        out: dict[str, list[str]] = {}
+        path = os.path.join(self.vanilla_dir, "common", "pm_groups.json")
+        try:
+            import vanilla_parsed
+            with open(path, encoding="utf-8") as fh:
+                raw = vanilla_parsed.decode(json.load(fh))
+        except (OSError, ValueError):
+            raw = {}
+        for name, body in raw.items():
+            node = Node(name, "=", _vnodes(body[1] if isinstance(body, tuple) else body), 0)
+            for c in node.value if isinstance(node.value, list) else []:
+                if c.key == "production_methods" and isinstance(c.value, list):
+                    out.setdefault(name, []).extend(x.value for x in c.value if isinstance(x.value, str))
+        for node in _top_nodes(self.mod_path, "common/production_method_groups"):
+            for c in node.value:
+                if c.key == "production_methods" and isinstance(c.value, list):
+                    out.setdefault(node.key, []).extend(x.value for x in c.value if isinstance(x.value, str))
+        self.pm_groups = out
+        return out
+
+
+def _entity_names(n: Node, argd: dict) -> list[str | None]:
+    """The names of the entities an ENTITY_STARTS effect starts; None for one named through a scope or a variable."""
+    etype, arg = ENTITY_STARTS[n.key]
+    if arg is None:
+        raw = [n.value] if isinstance(n.value, str) else [c.value for c in n.value if c.key in ("type", "name")
+                                                          and isinstance(c.value, str)]
+    else:
+        raw = [c.value for c in n.value if c.key == arg and isinstance(c.value, str)] if isinstance(n.value, list) \
+            else []
+    out: list[str | None] = []
+    for w in raw:
+        w = _subst(w.strip('"'), argd)
+        if "$" in w:
+            continue  # still a parameter: what names it is read where an argument gives it
+        if w.startswith(("scope:", "var:", "global_var:", "local_var:")) or "." in w:
+            out.append(None)
+            continue
+        out.append(re.sub(r"^[a-z_]+:", "", w))
+    return out
+
+
 def _copies(defs, name: str):
     k = 2
     while f"{name}#{k}" in defs:
@@ -695,6 +1016,10 @@ class Reach:
 
 
 def _event_ids(n: Node) -> list[str]:
+    if n.key in ("random_events", "events") and isinstance(n.value, list):
+        # a pulse's events (a journal entry's `on_monthly_pulse`): `<weight> = <id>`, or bare ids
+        return [c.value for c in n.value if isinstance(c.value, str) and "." in c.value
+                and not c.value.replace(".", "").isdigit()]
     arg = EVENT_CALLS.get(n.key or "")
     if arg is None:
         return []
@@ -704,14 +1029,17 @@ def _event_ids(n: Node) -> list[str]:
 
 
 def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None = None,
-          engine: set[str] | None = None, seeds=(), into: Reach | None = None) -> Reach:
+          engine: set[str] | None = None, seeds=(), into: Reach | None = None,
+          entities: EntityTable | None = None) -> Reach:
     """Every definition the roots reach. A call is followed with its arguments put in for the callee's `$X$` names
     (so a dispatch through a parameter, `$DO$ = { ... }`, reaches what it names); an event an effect fires is followed;
     a name still built from a parameter no argument resolves is followed to every definition it can name. A call into
     vanilla (a key in `vanilla`) carries the site where it left the mod down its chain. An event the mod does not
     define, and a call built from a parameter that resolves to no definition and no engine name (`engine`), cannot be
     followed: each is returned in `unresolved`. `seeds` are further (definition, arguments) to start from (a call
-    from outside the reach, with its arguments), walked on into `into` where given."""
+    from outside the reach, with its arguments), walked on into `into` where given. With `entities`, an entity an
+    effect starts (ENTITY_STARTS: a journal entry, a decree, a trait, ...) is followed as a definition, and one that
+    cannot be read is returned in `unresolved`."""
     callable_names = {n for n, (k, _f, _d) in defs.items() if k in ("effect", "trigger", "value", "event")}
     sorted_callable = sorted(callable_names)
     events = {n.split("#")[0] for n, (k, _f, _d) in defs.items() if k == "event"}
@@ -755,6 +1083,19 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
                     unresolved(name, rel, n.line, site,
                                f"fires `{ev2}`, an event the mod does not define: the snapshot holds no events, so "
                                "what it does cannot be read")
+            if entities is not None and n.key in ENTITY_STARTS:
+                etype = ENTITY_STARTS[n.key][0]
+                for ent in _entity_names(n, argd):
+                    ekey = entities.ensure(etype, ent) if ent else None
+                    if ekey is None:
+                        what = f"`{ent}`, which neither the mod nor the snapshot defines" if ent else \
+                            "one named through a scope or a variable"
+                        unresolved(name, rel, n.line, site,
+                                   f"`{n.key}` starts {what} ({etype}), so what it runs and adds cannot be read")
+                    else:
+                        if site is None:
+                            entities.started_by.setdefault(ekey, set()).add((name, rel, n.line))
+                        follow(ekey, (), name, rel, n.line, site)
             for w, is_key in ((n.key, True), (n.value if isinstance(n.value, str) else None, False)):
                 if not w:
                     continue
@@ -773,6 +1114,16 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
                         unresolved(name, rel, n.line, site,
                                    f"calls `{w2}` (`{w}` with its arguments), which no definition of the mod or "
                                    "vanilla and no engine effect, trigger, iterator or link has")
+                    elif (engine is not None and is_key and w2 not in engine and w2 not in CALL_FORM_ARGS
+                          and w2 not in CONTROL_KEYS and not w2.isupper() and not re.search(r"[:.@]", w2)
+                          and not w2.lstrip("-").replace(".", "").isdigit()
+                          and (n.value in ("yes", "no") or (isinstance(n.value, list)
+                                                            and any(c.key and c.key.isupper() for c in n.value)))):
+                        unresolved(name, rel, n.line, site,
+                                   f"calls `{w2}`, which no definition of the mod or vanilla (the snapshot) and no "
+                                   "engine effect, trigger, iterator or link has: a vanilla helper the snapshot "
+                                   "lacks cannot be read (rebuild it: `vanilla_parsed.py build`); an engine "
+                                   "argument written as a call belongs in `CALL_FORM_ARGS`")
                     continue
                 if w2 not in patterns:
                     rx = _pattern(w2)
@@ -833,7 +1184,10 @@ def _own_identity(ancestors, it: Node, value: str) -> bool:
     if not isinstance(value, str) or it not in ancestors:
         return False
     below = ancestors[ancestors.index(it) + 1:]
-    depth = sum(1 for a in below if a.key not in CONTROL_KEYS and not (a.key or "").isdigit())
+    # a block that changes no scope: a control block, a weighted branch, a `switch`'s case
+    parents = (it,) + tuple(below[:-1])
+    depth = sum(1 for p, a in zip(parents, below) if a.key not in CONTROL_KEYS and not (a.key or "").isdigit()
+                and p.key != "switch")
     link = value.split(".")[-1]
     if link not in ("culture", "religion"):
         return False
@@ -850,6 +1204,131 @@ def _own_identity(ancestors, it: Node, value: str) -> bool:
     return False
 
 
+def _identity_test(key: str | None, standing: bool = False) -> bool:
+    """Whether a key tests or reads a kind of people (a culture, a religion, a trait, a homeland, a scope through one
+    of their links). Acceptance and discrimination by status are standing, not a kind (an organization's verb may
+    select by them), unless `standing`."""
+    if not key or key.startswith("te_") or key.isupper() or key in CONTROL_KEYS:
+        return False
+    if not standing and ("acceptance" in key or "discriminated" in key):
+        return False
+    return key in IDENTITY_ARGS or key in CULTURE_ARG_TESTS or bool(IDENTITY_NAME.search(key))
+
+
+def _limits_above(anc) -> list[tuple[Node, int]]:
+    """The limits that choose what a node acts on, each with its holder's index in `anc`: every ancestor iterator's
+    and `if`'s / `else_if`'s own limit, and for an `else` or `else_if` the limits of the `if` and `else_if` before it
+    (it runs where they failed)."""
+    out = []
+    for i, a in enumerate(anc):
+        if not isinstance(a.value, list):
+            continue
+        if a.key and (ITER.match(a.key) or a.key in ("if", "else_if")):
+            out += [(c, i) for c in a.value if c.key == "limit" and isinstance(c.value, list)]
+        if a.key and a.key.isdigit() and i > 0 and anc[i - 1].key == "random_list":
+            # a weighted branch runs only where its own `trigger` holds
+            out += [(c, i) for c in a.value if c.key == "trigger" and isinstance(c.value, list)]
+        if a.key == "switch":
+            # `switch = { trigger = religion ... }`: each case is chosen by what `trigger` names
+            out += [(Node("limit", "=", [Node(c.value, "=", "<each case>", c.line)], c.line), i) for c in a.value
+                    if c.key == "trigger" and isinstance(c.value, str)]
+        if a.key in ("else", "else_if") and i > 0 and isinstance(anc[i - 1].value, list):
+            sibs = anc[i - 1].value
+            idx = next((j for j, x in enumerate(sibs) if x is a), 0)
+            for j in range(idx - 1, -1, -1):
+                if sibs[j].key not in ("if", "else_if"):
+                    break
+                out += [(c, i) for c in sibs[j].value if c.key == "limit" and isinstance(c.value, list)]
+                if sibs[j].key == "if":
+                    break
+    return out
+
+
+def _pop_own_like(v, pop_saved: set) -> bool:
+    """A value that can only be a pop's own identity where a scripted trigger reads it: its `culture` or `religion`
+    link, through `this`, `prev` or a scope saved on a pop."""
+    if not isinstance(v, str):
+        return False
+    link = v.split(".")[-1]
+    if link not in ("culture", "religion"):
+        return False
+    head = v[: -len(link)].rstrip(".")
+    return head in ("", "this", "prev") or (head.startswith("scope:") and "." not in head
+                                            and head.removeprefix("scope:") in pop_saved)
+
+
+def _trigger_people(name: str, ctx: dict, depth: int = 0) -> str | None:
+    """The first test of a people (not the pop's own) in a scripted trigger and what it calls, or None."""
+    cache = ctx.setdefault("trigger_cache", {})
+    if name in cache:
+        return cache[name]
+    cache[name] = None  # a cycle reads as clean; the first visit decides
+    defs, found = ctx["defs"], None
+    for c in [name, *_copies(defs, name)]:
+        body = defs[c][2].value if isinstance(defs[c][2].value, list) else []
+        for n, _anc in walk(body):
+            if n.key in ctx["triggers"] and depth < 8:
+                inner = _trigger_people(n.key, ctx, depth + 1)
+                if inner:
+                    found = f"{n.key}: {inner}"
+                    break
+            if not _identity_test(n.key):
+                continue
+            vals = [n.value] if isinstance(n.value, str) else [x.value for x in n.value if x.key == "this"]
+            if not (vals and len(vals) == (1 if isinstance(n.value, str) else len(n.value))
+                    and all(_pop_own_like(v, ctx["pop_saved"]) for v in vals)):
+                found = f"`{n.key} = {n.value if isinstance(n.value, str) else '{ ... }'}`"
+                break
+        if found:
+            break
+    cache[name] = found
+    return found
+
+
+def _people_chosen(anc, ctx: dict | None) -> list[str]:
+    """The tests of a people among the limits that choose what an act acts on. Inside the pop iterator, a test of the
+    iterated pop's own identity is its own (the deed's pairs, its destination by the pop's culture); any other test
+    of a culture, religion, trait or homeland, in the act's own limits or in a scripted trigger they call, chooses a
+    people. Standing (acceptance, discrimination) is not a people."""
+    out = []
+    pop_i = max((i for i, a in enumerate(anc) if a.key and POP_ITER.match(a.key)), default=None)
+    it = anc[pop_i] if pop_i is not None else None
+    triggers = ctx["triggers"] if ctx else set()
+    for lim, i in _limits_above(anc):
+        base = anc[: i + 1] + (lim,)
+        for n2, anc2 in walk(lim.value):
+            if n2.key in triggers:
+                bad = _trigger_people(n2.key, ctx)
+                if bad:
+                    out.append(f"`{n2.key}`, which tests {bad}")
+                continue
+            if not _identity_test(n2.key):
+                continue
+            full = base + anc2
+            vals = [n2.value] if isinstance(n2.value, str) else [x.value for x in n2.value if x.key == "this"]
+            whole = isinstance(n2.value, str) or (vals and len(vals) == len(n2.value))
+            if it is not None and i >= pop_i and whole and all(_own_identity(full, it, v) for v in vals):
+                continue
+            out.append(f"`{n2.key} = {n2.value if isinstance(n2.value, str) else '{ ... }'}`")
+    return out
+
+
+def _slot_store(n: Node, pop_saved: set) -> bool:
+    """Whether a store is § 14's slot key: `te_pa_mai<n>_who` set from a scope's own `culture` or `religion` link
+    (the movement's), not from a pop's (§ 13.4 (d): an effect may store the slot key)."""
+    if not isinstance(n.value, list):
+        return False
+    names = [c.value for c in n.value if c.key == "name" and isinstance(c.value, str)]
+    if not names or not all(SLOT_KEY.match(x) for x in names):
+        return False
+    for v in _value_text(n):
+        link = v.split(".")[-1]
+        head = v[: -len(link)].rstrip(".")
+        if link not in ("culture", "religion") or not head or head.removeprefix("scope:") in pop_saved:
+            return False
+    return True
+
+
 def _law_of(value) -> str | None:
     """The law an effect names (`law_type:<law>`), or None when it names one only through a scope or a variable."""
     if not isinstance(value, str):
@@ -862,8 +1341,14 @@ def _law_of(value) -> str | None:
 
 
 def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str], laws: set[str], *,
-                     state: bool, verb: bool) -> list[Flag]:
+                     state: bool, verb: bool, ctx: dict | None = None) -> list[Flag]:
+    """The flags of one definition. `state`: reached from a state action, rule (b); `verb`: the organizations' own
+    doing (a verb, and every other of their effects but a state action's: their turn, a stage's change, the deed's
+    verdict), rule (c). `ctx` holds the definitions (`defs`), the scripted triggers' names (`triggers`) and the scopes
+    saved on a pop (`pop_saved`), for the reading of what chooses an act's people."""
     flags: list[Flag] = []
+    pop_saved = ctx["pop_saved"] if ctx else set()
+    who = "a verb or another of the organizations' effects"
 
     def flag(n: Node, rule: str, msg: str):
         flags.append(Flag(rel, n.line, rule, name, msg))
@@ -879,13 +1364,20 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
         if n.key and n.key.isupper() and PARAM_IDENTITY.search(n.key):
             flag(n, "a_param", f"a culture or religion passed as a parameter, `{n.key}`")
         if isinstance(n.value, str) and n.value in keys:
-            flag(n, "a_key", f"a culture or religion key as a value, `{n.key} = {n.value}`")
+            flag(n, "a_key", f"a culture, religion or discrimination trait key as a value, `{n.key} = {n.value}`")
         if n.key in keys and isinstance(n.value, list) and n.key not in SCRIPT_WORDS:
-            flag(n, "a_key", f"a culture or religion key as a block's key (a switch's case), `{n.key}`")
+            flag(n, "a_key", f"a culture, religion or discrimination trait key as a block's key (a switch's case), "
+                             f"`{n.key}`")
+        # (a) a people named through a country: `is_primary_culture_of = c:JAP`, `religion = c:JAP.religion`
+        for w in words:
+            if w.startswith("c:") and (_has_identity_link(w) or (w == n.value and _identity_test(n.key, True))):
+                flag(n, "a_country", f"a people named through a country, `{n.key} = {n.value}`" if w == n.value
+                     else f"a people named through a country, `{w}`")
         in_pop = any(a.key and POP_ITER.match(a.key) for a in anc)
         if n.key in STORE_EFFECTS and not in_pop:
-            if any(_has_identity_link(w) for w in _value_text(n)):
-                flag(n, "a_stored", f"a culture or religion stored with `{n.key}`")
+            if any(_has_identity_link(w) for w in _value_text(n)) and not _slot_store(n, pop_saved):
+                flag(n, "a_stored", f"a culture or religion stored with `{n.key}` (only the slot key "
+                                    "`te_pa_mai<n>_who`, from the movement's own `culture` or `religion`, may be)")
         if n.key in SAVE_SCOPE and not in_pop and anc:
             holder = anc[-1].key or ""
             if holder in IDENTITY_LINKS or _has_identity_link(holder) or "culture" in holder or "religion" in holder \
@@ -900,16 +1392,21 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
                                  f"`{n.key} = {n.value}`")
             if n.key and n.key.startswith(STATE_FORBIDDEN):
                 flag(n, "b_effect", f"`{n.key}` in a state action: it acts on a kind of people, not the organization")
-            if n.key in LAW_CHANGES:
-                law = _law_of(n.value)
-                if law is None:
-                    flag(n, "b_law", f"`{n.key}` in a state action names a law the audit cannot read "
-                                     f"(`{n.value if isinstance(n.value, str) else '{ ... }'}`)")
-                elif law in laws:
-                    flag(n, "b_law", f"a state action changes `{law}`, a law of a group that acts by kind of people")
-            if n.key in LAW_COPIES:
-                flag(n, "b_law", f"`{n.key}` in a state action: it copies another country's laws, its citizenship "
-                                 "and church-and-state laws among them")
+        # a law changed: (b) in a state action, (c) by the organizations' own script (nothing in the design changes a
+        # law from an organization's effect; one of a group that acts by kind would be the same act)
+        if (state or verb) and n.key in LAW_CHANGES:
+            code, by = ("b_law", "a state action") if state else ("c_law", who)
+            law = _law_of(n.value)
+            if law is None:
+                flag(n, code, f"`{n.key}` in {by} names a law the audit cannot read "
+                              f"(`{n.value if isinstance(n.value, str) else '{ ... }'}`)")
+            elif law in laws:
+                why = (ctx or {}).get("law_why", {}).get(law)
+                flag(n, code, f"{by} changes `{law}`, a law of a group that acts by kind of people"
+                              + (f" ({why})" if why else ""))
+        if (state or verb) and n.key in LAW_COPIES:
+            flag(n, "b_law" if state else "c_law", f"`{n.key}` in {'a state action' if state else who}: it copies "
+                 "another country's laws, its citizenship and church-and-state laws among them")
         # (c) an identity argument to an effect on pops: in a verb, and in any other effect the organizations' script
         # reaches (§ 13.4 (d) allows a read of identity in a trigger or a value; an effect stores only the slot key);
         # a state action's is (b)'s
@@ -920,17 +1417,35 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
                     flag(c, "c_arg", f"`{n.key}` with an identity argument outside an iterator over pops by "
                                      "acceptance against te_pa_org_victim_line or te_pa_org_accepted_line, or "
                                      "not the iterated pop's own")
-        # (c) an organization's verb
+        # (c) the organizations' own doing: a verb, and every other of their effects but a state action's
         if verb:
             if n.key and n.key.startswith(VERB_REMOVALS) and _acceptance_iter(anc, below_victim_only=True) is None:
-                flag(n, "c_removal", f"`{n.key}` in a verb outside an iterator over pops below te_pa_org_victim_line")
+                flag(n, "c_removal", f"`{n.key}` in {who} outside an iterator over pops below "
+                                     "te_pa_org_victim_line")
+            elif n.key == "create_mass_migration":
+                flag(n, "c_removal", f"`{n.key}` in {who}: it moves a whole culture whatever its religion and "
+                                     "standing, so its people are not chosen by standing (the organizations design "
+                                     "§ 13.3: the deed's flight is `move_partial_pop` of each pop)")
             if n.key in CULTURE_ARG_TESTS:
                 for v in _value_text(n):
-                    if v.startswith(("scope:", "var:", "global_var:", "local_var:")) and "." not in v:
-                        flag(n, "c_select", f"`{n.key} = {v}` in a verb: it selects by a people held in a saved "
-                                            "scope or a variable, not its own movement's or the iterated pop's")
+                    var = re.search(r"(?:^|\.)(?:global_|local_)?var:([A-Za-z0-9_$]+)", v)
+                    if (var and not SLOT_KEY.match(var.group(1))) or \
+                            (not var and v.startswith("scope:") and "." not in v):
+                        flag(n, "c_select", f"`{n.key} = {v}` in {who}: it selects by a people held in a saved "
+                                            "scope or a variable, not its own movement's (its slot key) or the "
+                                            "iterated pop's")
             if n.key in VERB_IDENTITY_CHANGES:
-                flag(n, "c_change", f"`{n.key}` in a verb: an organization does not change who people are")
+                flag(n, "c_change", f"`{n.key}` in {who}: an organization does not change who people are or "
+                                    "their standing")
+            # what chooses the people an act on pops reaches: standing only (§ 13.3, condition 2)
+            acts = isinstance(n.value, (list, str)) and n.key and (
+                n.key in POP_SCOPE_ACTS or (n.key.startswith(ARG_ACTS) and isinstance(n.value, list)
+                                            and any(c.key in ("culture", "religion") for c in n.value)))
+            if acts:
+                for test in _people_chosen(anc, ctx):
+                    flag(n, "c_select", f"`{n.key}` in {who} chooses whom it acts on by a people, {test} in a "
+                                        "limit above it: an organization's verb may select by acceptance status "
+                                        "only (inside the pop iterator, the pop's own culture and religion)")
     return flags
 
 
@@ -940,7 +1455,10 @@ def _modifier_calls(node: Node) -> list[tuple[Node, str | None]]:
     out = []
     body = node.value if isinstance(node.value, list) else []
     for n, _anc in walk(body):
-        if n.key in MODIFIER_EFFECTS or n.key in KIND_MODIFIER_EFFECTS or n.key in REMOVE_MODIFIER_EFFECTS:
+        if n.key == "modifiers_while_active" and isinstance(n.value, list):
+            # a journal entry's: each bare name a static modifier it adds while it runs
+            out.extend((n, c.value) for c in n.value if c.key is None and isinstance(c.value, str))
+        elif n.key in MODIFIER_EFFECTS or n.key in KIND_MODIFIER_EFFECTS or n.key in REMOVE_MODIFIER_EFFECTS:
             if isinstance(n.value, str):
                 out.append((n, n.value))
             else:
@@ -952,16 +1470,39 @@ def _modifier_calls(node: Node) -> list[tuple[Node, str | None]]:
     return out
 
 
-def check_modifiers(defs, runs: dict, vanilla: set[str], statics: dict, keys: set[str], laws: set[str]) -> \
-        tuple[list[Flag], set[str]]:
-    """(b) and (c): every modifier a state action or a verb adds or removes, read line by line. `runs` maps "b" (the
-    state actions' reach) and "c" (the verbs') to their `Reach`. Returns the flags and the static modifiers read."""
+def check_modifiers(defs, runs: dict, vanilla: set[str], statics: dict, keys: set[str], laws: set[str],
+                    entity_lines: dict | None = None, started_by: dict | None = None) -> tuple[list[Flag], set[str]]:
+    """(b) and (c): every modifier a state action or the organizations' own script (a verb, and every other of their
+    effects but a state action's) adds or removes, read line by line, and the modifier blocks of every entity they
+    start (`entity_lines`: EntityTable.lines; `started_by`: EntityTable.started_by, where a flag is put). `runs` maps "b" (the state actions' reach) and "c" (the rest) to their
+    `Reach`. Returns the flags and the static modifiers read."""
     flags: list[Flag] = []
     read: set[str] = set()
     sorted_statics = sorted(statics)
     calls_cache: dict = {}
+    entity_lines = entity_lines or {}
     for rule, run in runs.items():
-        who = "a state action" if rule == "b" else "a verb"
+        who = "a state action" if rule == "b" else "a verb or another of the organizations' effects"
+        # an entity an action starts: its modifier blocks, at the action's call (or the mod's site of a vanilla
+        # chain)
+        for name, _args, site in sorted(run.contexts, key=lambda c: (c[0], c[1], str(c[2]))):
+            hits = [(ln, why) for ln in dict.fromkeys(entity_lines.get(name, ())) if (why := acts_by_kind(ln, keys,
+                                                                                                       laws))]
+            if hits:
+                ent = name.split("#")[0]
+                shown = ", ".join(f"`{ln}` ({why})" for ln, why in hits[:3]) + \
+                    (f" and {len(hits) - 3} more" if len(hits) > 3 else "")
+                msg = f"`{ent.split(':', 1)[1]}` ({defs[name][1]}), which {who} starts: its modifier lines act by " \
+                      f"kind of people: {shown}"
+                code = f"{rule}_modifier"
+                if site:
+                    via = "" if site.callee == ent else f"through vanilla `{site.callee}`: "
+                    flags.append(Flag(site.file, site.line, code, site.definition, via + msg))
+                    continue
+                starts = [s for s in (started_by or {}).get(ent, ()) if s[0] in run.names] or \
+                    [(ent, defs[name][1], defs[name][2].line)]
+                for starter, srel, sline in starts:
+                    flags.append(Flag(srel, sline, code, starter.split("#")[0], msg))
         # the parameters some context of a definition gives a name without a parameter in it
         bound: dict[str, set[str]] = {}
         for name, args, _site in run.contexts:
@@ -1132,6 +1673,20 @@ def _through(site: Site, name: str, vrel: str, flag: Flag) -> Flag:
                 f"through vanilla `{site.callee}` ({vrel.removeprefix('vanilla:')}{within}): {flag.message}")
 
 
+def _pop_saved(defs: dict, names) -> set[str]:
+    """The scopes saved on a pop (`save_scope_as` in a pop iterator, directly or through its control blocks) in the
+    definitions `names`: a `scope:<s>.culture` of one of them is a pop's own identity."""
+    out: set[str] = set()
+    for name in names:
+        body = defs[name][2].value
+        for n, anc in walk(body if isinstance(body, list) else []):
+            if n.key in SAVE_SCOPE and isinstance(n.value, str):
+                holder = next((a for a in reversed(anc) if a.key not in CONTROL_KEYS), None)
+                if holder is not None and holder.key and POP_ITER.match(holder.key):
+                    out.add(n.value)
+    return out
+
+
 def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None = None) -> AuditResult:
     if mod_path is None:
         from path_constants import mod_path as _default
@@ -1141,9 +1696,11 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     defs = load_definitions(mod_path)
     vanilla = merge_vanilla(defs, mod_path, vanilla_dir)
     keys = identity_keys(mod_path, vanilla_dir)
-    laws, law_groups = law_tables(mod_path, vanilla_dir, keys)
+    group_of: dict = {}
+    laws, law_groups = law_tables(mod_path, vanilla_dir, keys, defs, group_out=group_of)
     statics = load_static_modifiers(mod_path, vanilla_dir)
     engine = engine_names()
+    entities = EntityTable(mod_path, vanilla_dir, defs, vanilla)
     roots = [n for n, (k, _f, _d) in defs.items() if n not in vanilla and _is_root(n, k)]
     state_roots = [n for n, (k, _f, _d) in defs.items() if n not in vanilla and _is_state_root(n, k)]
     verb_roots = [n for n, (k, _f, _d) in defs.items()
@@ -1153,10 +1710,10 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     others = other_files(mod_path)
     index = call_index(defs, vanilla, others)
     for label, rs in (("all", roots), ("b", state_roots), ("c", verb_roots)):
-        run = runs[label] = reach(defs, rs, vanilla=vanilla, patterns=patterns, engine=engine)
-        # a root event or scripted GUI is read even when nothing calls it
+        run = runs[label] = reach(defs, rs, vanilla=vanilla, patterns=patterns, engine=engine, entities=entities)
+        # a root event, scripted GUI, button, decision or journal entry is read even when nothing calls it
         for r in rs:
-            if defs[r][0] in ("event", "sgui"):
+            if defs[r][0] in ("event", "sgui", "je"):
                 run.names.add(r)
                 run.contexts.add((r, (), None))
         # walk on from every call of one of its roots made from outside it, with that call's arguments
@@ -1167,18 +1724,32 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
             if not seeds:
                 break
             done |= seeds
-            reach(defs, (), vanilla=vanilla, patterns=patterns, engine=engine, seeds=seeds, into=run)
+            reach(defs, (), vanilla=vanilla, patterns=patterns, engine=engine, seeds=seeds, into=run,
+                  entities=entities)
     reached = {n for n in runs["all"].names if n not in vanilla}
     state_reached = {n for n in runs["b"].names if n not in vanilla}
     verb_reached = {n for n in runs["c"].names if n not in vanilla}
+    # (c) binds the organizations' own doing: a verb, and every other of their effects a state action does not reach
+    # (their turn, a stage's change, the deed's verdict), #2262's review
+    own = verb_reached | (reached - state_reached)
+    ctx = {"defs": defs, "triggers": {n for n, (k, _f, _d) in defs.items() if k == "trigger"},
+           "law_why": {law: f"{group_of[law]}, {law_groups[group_of[law]]}" for law in laws},
+           "pop_saved": _pop_saved(defs, runs["all"].names | runs["b"].names | runs["c"].names)}
     result = AuditResult(roots=len(roots), law_groups=law_groups)
     for name in sorted(reached | state_reached | verb_reached):
         kind, rel, node = defs[name]
         result.definitions_read += 1
         if not isinstance(node.value, list):
             node = Node(node.key, node.op, [Node("value", "=", node.value, node.line)], node.line)
-        result.flags.extend(check_definition(name, kind, rel, node, keys, laws, state=name in state_reached,
-                                             verb=name in verb_reached))
+        found = check_definition(name, kind, rel, node, keys, laws, state=name in state_reached,
+                                 verb=name in own, ctx=ctx)
+        if kind == "entity":
+            # an entity's flag names the action that started it
+            starts = sorted(entities.started_by.get(name.split("#")[0], ()))
+            said = "; ".join(f"`{d.split('#')[0]}`, {r}:{ln}" for d, r, ln in starts[:3])
+            for f in found:
+                f.message += f" (in `{name.split(':', 1)[1]}`, started by {said or 'the organizations'})"
+        result.flags.extend(found)
     # vanilla's definitions: the same rules, each flag at the mod's call site
     pairs: dict = {}
     for label, run in runs.items():
@@ -1188,23 +1759,28 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     result.vanilla_read = len({name for name, _site in pairs})
     checked: dict = {}
     for (name, site), labels in sorted(pairs.items(), key=lambda p: (p[0][0], str(p[0][1]))):
-        state, verb = "b" in labels, "c" in labels
+        state, verb = "b" in labels, "c" in labels or labels == {"all"}
         if (name, state, verb) not in checked:
             kind, vrel, node = defs[name]
             if not isinstance(node.value, list):
                 node = Node(node.key, node.op, [Node("value", "=", node.value, node.line)], node.line)
             checked[(name, state, verb)] = check_definition(name, kind, vrel, node, keys, laws, state=state,
-                                                            verb=verb)
+                                                            verb=verb, ctx=ctx)
         for f in checked[(name, state, verb)]:
             result.flags.append(_through(site, name, defs[name][1], f))
     # what cannot be followed into vanilla fails closed
     for run in runs.values():
         for (definition, rel, line), msg in run.unresolved:
             result.flags.append(Flag(rel, line, "v_unresolved", definition.split("#")[0], msg))
-    # (b) and (c): what every modifier a state action or a verb adds does
-    mod_flags, read = check_modifiers(defs, {"b": runs["b"], "c": runs["c"]}, vanilla, statics, keys, laws)
+    # (b) and (c): what every modifier a state action or the organizations' own script adds does, and what the
+    # entities they start add
+    general = Reach(names=runs["c"].names | (runs["all"].names - runs["b"].names),
+                    contexts=runs["c"].contexts | {c for c in runs["all"].contexts if c[0] not in runs["b"].names})
+    mod_flags, read = check_modifiers(defs, {"b": runs["b"], "c": general}, vanilla, statics, keys, laws,
+                                      entity_lines=entities.lines, started_by=entities.started_by)
     result.flags.extend(mod_flags)
     result.modifiers_read = len(read)
+    result.entities_read = len(entities.read)
     # (c) the lines' sizes, wherever they are defined
     for line_name, bound, worse in (("te_pa_org_victim_line", VICTIM_LINE_MAX, "above"),
                                     ("te_pa_org_accepted_line", ACCEPTED_LINE_MIN, "below")):
@@ -1226,12 +1802,19 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     # (a) every call of one of the organizations' own definitions, wherever it is
     result.flags.extend(check_calls(defs, {r for r in roots if defs[r][0] != "event"}, keys, mod_path,
                                     vanilla=vanilla, others=others))
+    # a flag in an entity of the mod names the action that started it
+    for f in result.flags:
+        starts = sorted(entities.started_by.get(f.definition, ())) if ":" in f.definition else []
+        if starts and "started by" not in f.message:
+            said = "; ".join(f"`{d.split('#')[0]}`, {r}:{ln}" for d, r, ln in starts[:3])
+            f.message += f" (in `{f.definition.split(':', 1)[1]}`, started by {said})"
     unique = {(f.file, f.line, f.rule, f.definition, f.message): f for f in result.flags}
     result.flags = sorted(unique.values(), key=lambda f: (f.file, f.line, f.rule, f.message))
     return result
 
 
-def kind_modifier_types(mod_path: str, vanilla_dir: str, repo: str = REPO) -> dict[str, str]:
+def kind_modifier_types(mod_path: str, vanilla_dir: str, repo: str = REPO, defs: dict | None = None) -> \
+        dict[str, str]:
     """{modifier type: why} for every modifier type the engine, vanilla or the mod defines that acts by kind of people
     (the engine's from the committed summary of its docs' `modifiers.log`, vanilla's `common/modifier_type_definitions`
     through the snapshot, the mod's own)."""
@@ -1244,7 +1827,7 @@ def kind_modifier_types(mod_path: str, vanilla_dir: str, repo: str = REPO) -> di
     names |= _keys_from_json(os.path.join(vanilla_dir, "common", "modifier_types.json"))
     names |= {n.key for n in _top_nodes(mod_path, "common/modifier_type_definitions")}
     keys = identity_keys(mod_path, vanilla_dir)
-    laws, _groups = law_tables(mod_path, vanilla_dir, keys)
+    laws, _groups = law_tables(mod_path, vanilla_dir, keys, defs)
     out = {}
     for name in sorted(names):
         why = acts_by_kind(name, keys, laws)
@@ -1257,7 +1840,7 @@ def render(result: AuditResult) -> str:
     head = ("pa_identity_audit: Organizations' verbs may select by acceptance status; nothing may select by a named "
             "culture or religion.")
     coverage = (f"{result.definitions_read} definitions read from {result.roots} roots, {result.vanilla_read} of "
-                f"vanilla's, {result.modifiers_read} static modifiers")
+                f"vanilla's, {result.modifiers_read} static modifiers, {result.entities_read} entities started")
     if not result.flags:
         return f"{head} No flag ({coverage})."
     lines = [f"{head} {len(result.flags)} flag(s) ({coverage}); no comment suppresses one (the organizations design "
@@ -1278,7 +1861,9 @@ def render_report(result: AuditResult) -> str:
         out.append(f"- `{f.file}` — `{f.definition}` — [{f.rule}] {f.message}")
     out += ["", "## Coverage", "", f"- roots: {result.roots}", f"- definitions read: {result.definitions_read}",
             f"- vanilla definitions reached: {result.vanilla_read}",
-            f"- static modifiers read (added by a state action or a verb): {result.modifiers_read}",
+            f"- static modifiers read (added by a state action or the organizations' own script): "
+            f"{result.modifiers_read}",
+            f"- entities started (a journal entry, a decree, a trait, ...): {result.entities_read}",
             f"- flags: {len(result.flags)}", "", "## Law groups that act by kind of people", ""]
     for group, why in sorted(result.law_groups.items()):
         out.append(f"- `{group}`: {why}")
@@ -1292,7 +1877,8 @@ def regenerate(mod_state=None) -> dict:
     result = audit(mod_state, mod_path=mod_path)
     write_text(os.path.join(mod_path, "docs", "engine", "pa_identity_report.md"), render_report(result))
     return {"roots": result.roots, "definitions_read": result.definitions_read, "vanilla_read": result.vanilla_read,
-            "modifiers_read": result.modifiers_read, "total_flags": len(result.flags),
+            "modifiers_read": result.modifiers_read, "entities_read": result.entities_read,
+            "total_flags": len(result.flags),
             "unreviewed": len(result.flags), "exempted": 0}
 
 
