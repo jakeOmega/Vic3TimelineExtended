@@ -42,7 +42,7 @@ def read_save(path):
     sections = S.read_sections(path)
     _countries, svars = S.read_variables(path, (), ("te_dg_fjob_share", *BAND_VARS, *H.CENSUS_INPUT_VARS,
                                                     *H.PRACTICE_VARS, *H.MALARIA_VARS,
-                                                    *H.SAFETY_VARS))
+                                                    *H.SAFETY_VARS, *H.PUBLIC_HEALTH_VARS))
     return sections, svars
 
 

@@ -70,6 +70,9 @@ INDIA_1975 = scenario(sol=9, literacy=0.35, urban_share=0.2,
                       laws=frozenset({"law_charitable_health_system"}))
 
 
+# Public Health Insurance: since #2234 stage 3 the one health law whose access reaches 1 (P.ACCESS_CAP_BY_LAW)
+PUBLIC = frozenset({"law_public_health_insurance"})
+
 class TestFertility(unittest.TestCase):
     """§2.3's sketch table: the formula with plausible inputs."""
 
@@ -296,24 +299,42 @@ class TestMedicine(unittest.TestCase):
                                * (1 - P.LITERACY_INFECTION_WEIGHT * 0.35))
         self.assertAlmostEqual(m["chronic"], M.lerp_sol(11, 1.0, P.SOL_CHRONIC_AT_HIGH))
 
+    def test_reach_needs_vaccines_and_readers(self):
+        """#2234 stage 3 (spec § 4.4): infection's medicine reaches past formal care as far as reach, Modern Vaccines'
+        line x literacy: 1 - treatment x (access + (1 - access) x reach). Infection only."""
+        inp = M.Inputs(literacy=0.5, mods={P.REACH_TYPE: 0.25, P.ACCESS_TYPE: 0.0,
+                                           P.TREATMENT_TYPE["infection"]: 0.8})
+        self.assertAlmostEqual(M.reach(inp), 0.125)
+        # access 0.4: 1 - 0.8 x (0.4 + 0.6 x 0.125) = 0.62
+        self.assertAlmostEqual(M.medicine(inp, "infection"), 0.62)
+        self.assertAlmostEqual(M.medicine(inp, "chronic"), 1 - 0.4 * M.medicine_targets(inp)["chronic"])
+        self.assertAlmostEqual(M.reach(M.Inputs(literacy=0.5, mods={P.REACH_TYPE: 5.0})), 0.5, msg="the type at most 1")
+        self.assertEqual(M.reach(M.Inputs(literacy=0.9)), 0.0, "no vaccines, no reach")
+        # the drifted access, where the step holds it
+        held = dataclasses.replace(inp, medicine={"access": 0.5, "infection": 0.8, "maternal": 0.0, "chronic": 0.0})
+        self.assertAlmostEqual(M.medicine(held, "infection"), 1 - 0.8 * (0.5 + 0.5 * 0.125))
+
     def test_treatment_reaches_only_as_far_as_access(self):
         mods = {P.TREATMENT_TYPE["infection"]: 0.8}
         self.assertAlmostEqual(M.medicine(M.Inputs(mods=mods), "infection"), 1 - P.BASE_ACCESS * 0.8)
-        self.assertAlmostEqual(M.medicine(M.Inputs(mods={**mods, P.ACCESS_TYPE: 1.0}), "infection"), 1 - 0.8)
+        self.assertAlmostEqual(M.medicine(M.Inputs(mods={**mods, P.ACCESS_TYPE: 1.0}, laws=PUBLIC), "infection"), 1 - 0.8)
+        # #2234 stage 3: without Public Health Insurance access stops at P.ACCESS_CAP_OTHER
+        self.assertAlmostEqual(M.medicine(M.Inputs(mods={**mods, P.ACCESS_TYPE: 1.0}), "infection"),
+                               1 - P.ACCESS_CAP_OTHER * 0.8)
 
     def test_access_without_treatment_does_nothing(self):
         self.assertEqual(M.medicine(M.Inputs(mods={P.ACCESS_TYPE: 0.6}), "maternal"), 1.0)
 
     def test_caps_hold(self):
         mods = {P.ACCESS_TYPE: 5.0, P.TREATMENT_TYPE["chronic"]: 5.0}
-        self.assertAlmostEqual(M.medicine(M.Inputs(mods=mods), "chronic"), 1 - P.TREATMENT_CAP["chronic"])
+        self.assertAlmostEqual(M.medicine(M.Inputs(mods=mods, laws=PUBLIC), "chronic"), 1 - P.TREATMENT_CAP["chronic"])
 
     def test_adults_infection_takes_medicine_twice(self):
         """#1045: infection at 15-64 x (1 - weight x access x treatment) more; infants, children and the old, and every
         other cause, keep their rates; with no treatment the factor is 1."""
         self.assertEqual(M.infection_adult(M.Inputs(sol=11, literacy=0.35)), 1.0)
         mods = {P.ACCESS_TYPE: 1.0, P.TREATMENT_TYPE["infection"]: 0.9}
-        inp = M.Inputs(sol=40, literacy=0.99, mods=mods)
+        inp = M.Inputs(sol=40, literacy=0.99, mods=mods, laws=PUBLIC)
         adult = M.infection_adult(inp)
         self.assertAlmostEqual(adult, 1 - P.INFECTION_ADULT_MEDICINE * 0.9)
         m = M.cause_multipliers(inp)
@@ -1127,7 +1148,7 @@ class TestPractices(unittest.TestCase):
         inp = M.Inputs(literacy=0.3, mods={P.ACCESS_TYPE: 0.25})
         self.assertAlmostEqual(M.practice_target("bs", inp, 1.0),
                                1 - P.PRACTICE_EROSION_ACCESS["bs"] * 0.25 / P.PRACTICE_ACCESS_SPAN)
-        full = dataclasses.replace(inp, literacy=1.0, mods={P.ACCESS_TYPE: 1.0, P.CONTRACEPTION_TYPE: 0.5})
+        full = dataclasses.replace(inp, literacy=1.0, mods={P.ACCESS_TYPE: 1.0, P.CONTRACEPTION_TYPE: 0.5}, laws=PUBLIC)
         self.assertEqual(M.practice_target("bs", full, 1.0), 0.0, "the erosion is at most 1")
         self.assertEqual(M.practice_target("bs", M.Inputs(agrarian_share=1.0, mods={P.LM_FARMS_TYPE: 0.15}), 0.0), 0.0,
                          "nothing builds Birth Spacing up")
@@ -1137,7 +1158,7 @@ class TestPractices(unittest.TestCase):
         reads that drifted access above the base, not the law's modifier, so it fades as medicine spreads; with no
         drift held (a seed, or a save from before #916) it reads the target, which is the modifier."""
         line = 0.5
-        lagging = M.Inputs(mods={P.ACCESS_TYPE: line}, medicine={"access": P.BASE_ACCESS + 0.1,
+        lagging = M.Inputs(mods={P.ACCESS_TYPE: line}, laws=PUBLIC, medicine={"access": P.BASE_ACCESS + 0.1,
                                                                  "infection": 0.0, "maternal": 0.0, "chronic": 0.0})
         self.assertAlmostEqual(M.practice_target("bs", lagging, 1.0),
                                1 - P.PRACTICE_EROSION_ACCESS["bs"] * 0.1 / P.PRACTICE_ACCESS_SPAN)
@@ -1155,7 +1176,7 @@ class TestPractices(unittest.TestCase):
         self.assertEqual(M.practice_seed("lm", inp, 0.4, []), 0.4, "nothing eroded: the start")
         self.assertEqual(M.practice_seed("lm", inp, 0.4, [(0.0, 0.9)]), 0.4, "siblings with no people don't count")
         # review I2: an old save's or a mid-game switch's state seeds at its start less what its conditions eroded
-        late = M.Inputs(literacy=1.0, mods={P.CONTRACEPTION_TYPE: 1.0, P.ACCESS_TYPE: 1.0})
+        late = M.Inputs(literacy=1.0, mods={P.CONTRACEPTION_TYPE: 1.0, P.ACCESS_TYPE: 1.0}, laws=PUBLIC)
         self.assertEqual(M.practice_seed("bs", late, 1.0, []), 0.0, "a 1950 Japan seeds with its spacing gone")
         self.assertAlmostEqual(M.practice_seed("bs", M.Inputs(mods={P.ACCESS_TYPE: 0.25}), 1.0, []),
                                1 - P.PRACTICE_EROSION_ACCESS["bs"] * 0.5)
@@ -1568,6 +1589,51 @@ class TestConsequences(unittest.TestCase):
             self.assertEqual((M.conscription_applied(0.009), M.conscription_applied(-0.009)), (0.0, 0.0))
             self.assertEqual((M.conscription_applied(0.01), M.youth_applied(0.019), M.youth_applied(0.02)),
                              (0.01, 0.0, 0.02))
+
+
+class TestPublicHealth(unittest.TestCase):
+    """#2234 (spec § 4.2): sewers, clean water and safe milk take a share off infection deaths at every age, as far as
+    the state's towns reach, and arrive over decades."""
+
+    def test_public_health_reaches_as_far_as_the_towns(self):
+        def t(urban, s=0.4):
+            return M.public_health_target(M.Inputs(urban_share=urban, mods={P.PUBLIC_HEALTH_TYPE: s}))
+        self.assertAlmostEqual(t(0.3), 0.2)
+        self.assertAlmostEqual(t(0.9), 0.4)
+        self.assertEqual(t(0.0), 0.0)
+        self.assertAlmostEqual(t(0.9, s=0.9), P.PUBLIC_HEALTH_MAX)
+
+    def test_public_health_arrives_slowly(self):
+        inp = M.Inputs(urban_share=0.6, mods={P.PUBLIC_HEALTH_TYPE: 0.4})
+        self.assertAlmostEqual(M.public_health_drift(0.0, inp), 0.02)
+        self.assertEqual(M.public_health_drift(None, inp), 0.4)
+        x = 0.0
+        for _ in range(10):
+            x = M.public_health_drift(x, inp)
+        self.assertLess(x, 0.2, "under half the target after ten years")
+        # a state whose new owner lacks the technologies loses it slowly, never in a jump
+        self.assertAlmostEqual(M.public_health_drift(0.4, M.Inputs(urban_share=0.6)), 0.38)
+        # within the snap of the target it takes the target
+        self.assertEqual(M.public_health_drift(0.4 - P.MEDICINE_SNAP / 2, inp), 0.4)
+
+    def test_a_seed_holds_its_share_and_a_reseed_keeps_a_held_one(self):
+        """The seed stores public health at its target (te_demog_medicine_at_target), so the first step drifts from
+        it; a reseed keeps a share the state already holds (the Task 5 review: the rule off and on reseeds every
+        state, and a snap to the target would pay the toggle)."""
+        inp = M.Inputs(sol=12, literacy=0.5, urban_share=0.6, mods={P.PUBLIC_HEALTH_TYPE: 0.4})
+        self.assertAlmostEqual(M.seed(inp, 1900, 1e6).public_health, 0.4)
+        self.assertAlmostEqual(M.seed(dataclasses.replace(inp, public_health=0.1), 1900, 1e6).public_health, 0.1)
+        ring = M.seed(dataclasses.replace(inp, mods={}), 1900, 1e6)
+        self.assertEqual(ring.public_health, 0.0)
+        M.step(ring, inp, 1901)
+        self.assertAlmostEqual(ring.public_health, 0.02)
+
+    def test_the_public_factor_reads_the_held_share(self):
+        inp = M.Inputs(urban_share=0.6, mods={P.PUBLIC_HEALTH_TYPE: 0.4}, public_health=0.1)
+        self.assertAlmostEqual(M.cause_factors(inp)["infection"]["public"], 0.9)
+        at_target = dataclasses.replace(inp, public_health=None)
+        self.assertAlmostEqual(M.cause_factors(at_target)["infection"]["public"], 0.6)
+        self.assertEqual(M.cause_factors(M.Inputs())["infection"]["public"], 1.0)
 
 
 if __name__ == "__main__":

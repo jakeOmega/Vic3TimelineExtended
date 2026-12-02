@@ -1498,6 +1498,37 @@ types te_demographics_widgets
 					text = "te_demog_cd_acc_value"
 				}
 			}
+			# #2234's follow-up (owner, 2026-12-02): each treatment under access, weighted by people as access is
+			te_demog_figure_row = {
+				visible = "[GetScriptedGui('te_demog_trt_ready_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				tooltip = "te_demog_cd_trt_inf_tt"
+				blockoverride "row_label" {
+					text = "te_demog_st_trt_inf"
+				}
+				blockoverride "row_value" {
+					text = "te_demog_cd_trt_inf_value"
+				}
+			}
+			te_demog_figure_row = {
+				visible = "[GetScriptedGui('te_demog_trt_ready_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				tooltip = "te_demog_cd_trt_chr_tt"
+				blockoverride "row_label" {
+					text = "te_demog_st_trt_chr"
+				}
+				blockoverride "row_value" {
+					text = "te_demog_cd_trt_chr_value"
+				}
+			}
+			te_demog_figure_row = {
+				visible = "[GetScriptedGui('te_demog_trt_ready_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				tooltip = "te_demog_cd_trt_mat_tt"
+				blockoverride "row_label" {
+					text = "te_demog_st_trt_mat"
+				}
+				blockoverride "row_value" {
+					text = "te_demog_cd_trt_mat_value"
+				}
+			}
 		}
 	}
 
@@ -4994,6 +5025,37 @@ types te_demographics_widgets
 				}
 				blockoverride "row_value" {
 					text = "te_demog_st_acc_value"
+				}
+			}
+			# #2234's follow-up (owner, 2026-12-02): each treatment under access, in the legend's order
+			te_demog_figure_row = {
+				visible = "[GetScriptedGui('te_demog_state_causes_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End )]"
+				tooltip = "te_demog_st_trt_inf_tt"
+				blockoverride "row_label" {
+					text = "te_demog_st_trt_inf"
+				}
+				blockoverride "row_value" {
+					text = "te_demog_st_trt_inf_value"
+				}
+			}
+			te_demog_figure_row = {
+				visible = "[GetScriptedGui('te_demog_state_causes_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End )]"
+				tooltip = "te_demog_st_trt_chr_tt"
+				blockoverride "row_label" {
+					text = "te_demog_st_trt_chr"
+				}
+				blockoverride "row_value" {
+					text = "te_demog_st_trt_chr_value"
+				}
+			}
+			te_demog_figure_row = {
+				visible = "[GetScriptedGui('te_demog_state_causes_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End )]"
+				tooltip = "te_demog_st_trt_mat_tt"
+				blockoverride "row_label" {
+					text = "te_demog_st_trt_mat"
+				}
+				blockoverride "row_value" {
+					text = "te_demog_st_trt_mat_value"
 				}
 			}
 		}

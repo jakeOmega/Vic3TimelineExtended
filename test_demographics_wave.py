@@ -161,8 +161,8 @@ class TestEvents(unittest.TestCase):
         cls.misc = _loc(LOC_MISC)
         cls.mods = _modifiers()
 
-    def test_ten_events(self):
-        self.assertEqual(sorted(self.events, key=int), [str(n) for n in range(1, 11)])
+    def test_eleven_events(self):
+        self.assertEqual(sorted(self.events, key=int), [str(n) for n in range(1, 12)])
 
     def test_each_has_art_and_no_trigger_of_its_own(self):
         for n, body in self.events.items():
@@ -334,8 +334,162 @@ class TestWiring(unittest.TestCase):
     def test_the_console_fires_each_event(self):
         chooser = _raw_blocks([CONSOLE])["te_debug_demog.80"]
         fired = sorted(int(n) for n in re.findall(r"trigger_event = \{ id = te_demog_wave\.(\d+) \}", chooser))
-        self.assertEqual(fired, list(range(1, 11)))
+        self.assertEqual(fired, list(range(1, 12)))
         self.assertIn("trigger_event = { id = te_debug_demog.80 }", _raw_blocks([CONSOLE])["te_debug_demog.1"])
+
+
+def _health_laws():
+    """The laws of lawgroup_health_system: vanilla's (vanilla_parsed) and any the mod defines."""
+    laws = {k for k, v in json.loads(_text(ROOT / "vanilla_parsed" / "common" / "laws.json")).items()
+            if v[1].get("group") == ["=", "lawgroup_health_system"]}
+    for path in (ROOT / "common" / "laws").glob("*.txt"):
+        for name, body in _raw_blocks([path]).items():
+            if ":" not in name and re.search(r"\bgroup\s*=\s*lawgroup_health_system\b", body):
+                laws.add(name)
+    return laws
+
+
+def _ai_weight(opt, affordable):
+    """An option's ai_chance: its base plus each add whose trigger is te_demog_health_report_affordable, or its
+    negation, as `affordable` holds."""
+    chance = dict((k, v) for k, _, v in opt)["ai_chance"]
+    weight = sum(float(v) for k, _, v in chance if k == "base")
+    for k, _, mod in chance:
+        if k != "modifier":
+            continue
+        fields = dict((a, b) for a, _, b in mod)
+        trig = fields["trigger"]
+        if ("te_demog_health_report_affordable", "=", "yes") in trig:
+            holds = affordable
+        elif ("NOT", "=", [("te_demog_health_report_affordable", "=", "yes")]) in trig:
+            holds = not affordable
+        else:
+            raise AssertionError(f"an ai_chance modifier this test can't read: {trig}")
+        if holds:
+            weight += float(fields["add"])
+    return weight
+
+
+class TestHealthReport(unittest.TestCase):
+    """#2234 stage 4: A Report on Social Insurance (te_demog_wave.11) offers a health law by event, once anyone in the
+    world has researched Antibiotics (owner, 2026-12-02), on its own ten-year hold."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.event = _events()["11"]
+        cls.raw = _raw_blocks([EVENTS])["te_demog_wave.11"]
+        cls.options = {_option_letter(opt): opt for k, _, opt in cls.event if k == "option"}
+        cls.effects = _raw_blocks([EFFECTS])
+        cls.triggers = _raw_blocks([TRIGGERS])
+
+    def test_health_report_waits_for_antibiotics_anywhere(self):
+        yearly = self.effects["te_demog_health_report_yearly"]
+        self.assertRegex(yearly, r"any_country = \{\s*has_technology_researched = antibiotics\s*\}")
+        self.assertIn("set_global_variable = { name = te_dg_hr_open value = yes }", yearly)
+        self.assertIn("has_global_variable = te_dg_hr_open", self.triggers["te_demog_health_report_eligible"])
+
+    def test_health_report_asks_only_a_country_without_insurance_that_could_pass_it(self):
+        eligible = self.triggers["te_demog_health_report_eligible"]
+        for line in ("te_demog_wave_runs = yes", "has_law_or_variant = law_type:law_no_health_system",
+                     "has_law_or_variant = law_type:law_charitable_health_system",
+                     "has_technology_researched = pharmaceuticals", "NOT = { has_variable = te_dg_wv_health }"):
+            with self.subTest(line=line):
+                self.assertIn(line, eligible)
+
+    def test_health_report_options_name_their_laws_and_stay_visible(self):
+        for letter, law in (("a", "law_public_health_insurance"), ("b", "law_private_health_insurance")):
+            with self.subTest(option=letter):
+                opt = self.options[letter]
+                keys = [k for k, _, _ in opt]
+                self.assertIn("trigger", keys)
+                self.assertIn(("show_as_unavailable", "=", [("always", "=", "yes")]), opt)
+                self.assertIn(("te_enact_law_checked", "=", [("LAW", "=", f"law_type:{law}")]), opt)
+                self.assertIn(("has_technology_researched", "=", "pharmaceuticals"),
+                              dict((k, v) for k, _, v in opt)["trigger"])
+        self.assertIn(("default_option", "=", "yes"), self.options["c"])
+        self.assertNotIn("te_enact_law_checked", [k for k, _v in _walk(self.options["c"])])
+
+    def test_health_report_cancels_only_a_health_enactment(self):
+        laws = _health_laws()
+        self.assertEqual(len(laws), 4)
+        cancels = [m.start() for m in re.finditer(r"cancel_enactment = yes", self.raw)]
+        self.assertEqual(len(cancels), 2)  # options a and b
+        for at in cancels:
+            limit = self.raw[self.raw.rindex("limit = {", 0, at):at]
+            with self.subTest(at=at):
+                self.assertEqual(set(re.findall(r"is_enacting_law = law_type:(\w+)", limit)), laws)
+
+    def test_health_report_ai_takes_a_law_two_times_in_three_when_affordable(self):
+        for affordable, share in ((True, 2 / 3), (False, 1 / 4)):
+            with self.subTest(affordable=affordable):
+                w = {letter: _ai_weight(opt, affordable) for letter, opt in self.options.items()}
+                self.assertEqual(sorted(w), ["a", "b", "c"])
+                self.assertAlmostEqual((w["a"] + w["b"]) / sum(w.values()), share)
+
+    def test_health_report_affordable_reads_the_treasury(self):
+        affordable = self.triggers["te_demog_health_report_affordable"]
+        for line in ("in_default = yes", "has_modifier = declared_bankruptcy", "scaled_debt < 0.5"):
+            with self.subTest(line=line):
+                self.assertIn(line, affordable)
+
+    def test_health_report_hold_is_ten_years_and_its_own(self):
+        fire = self.effects["te_demog_health_report_fire"]
+        self.assertRegex(fire, r"set_variable = \{\s*name = te_dg_wv_health\s+value = te_demog_ms_now\s+years = 10\s*\}")
+        self.assertIn("trigger_event = { id = te_demog_wave.11 }", fire)
+        self.assertNotIn("te_demog_health_report", self.effects["te_demog_wave_yearly"])
+        yearly = _raw_blocks([ON_ACTIONS])["te_demog_country_yearly_on_action"]
+        self.assertLess(yearly.index("te_demog_wave_yearly = yes"), yearly.index("te_demog_health_report_yearly = yes"))
+
+    def test_health_report_comes_on_its_own_clock_or_sooner_when_behind(self):
+        yearly = self.effects["te_demog_health_report_yearly"]
+        self.assertIn("te_demog_health_report_eligible = yes", yearly)
+        self.assertIn("te_demog_health_report_behind = yes", yearly)
+        self.assertRegex(yearly, r"random = \{\s*chance = 20\s+te_demog_health_report_fire = yes\s*\}")
+
+    def test_a_war_that_cost_a_generation_brings_it_sooner(self):
+        monthly = self.effects["te_demog_wave_war_monthly"]
+        ended = monthly[monthly.index("else_if = {"):]
+        at = ended.index("te_demog_wave_cond_lost = yes")
+        branch = ended[ended.rindex("if = {", 0, at):ended.index("te_demog_wave_war_clear = yes")]
+        self.assertIn("te_demog_health_report_eligible = yes", branch)
+        self.assertIn("set_variable = { name = te_dg_hr_war value = yes days = 30 }", branch)
+        self.assertIn("te_demog_health_report_fire = yes", branch)
+
+    def test_a_war_end_that_brought_the_baby_boom_sends_the_report_a_fortnight_on(self):
+        """The review of #2234 stage 4: a war past the Lost Generation's twentieth that ran two years also meets the
+        Baby Boom's condition, so both would fire the month it ends. The wave's rule is no two popups on one day: the
+        report then comes fourteen days on, inside te_dg_hr_war's month, so its war description still shows."""
+        monthly = self.effects["te_demog_wave_war_monthly"]
+        ended = monthly[monthly.index("else_if = {"):]
+        boom = ended[ended.index("te_demog_wave_cond_boom = yes"):ended.index("te_demog_wave_cond_lost = yes")]
+        self.assertIn("set_local_variable = { name = te_dg_wv_boom_now value = 1 }", boom)
+        report = ended[ended.index("te_demog_wave_cond_lost = yes"):ended.index("te_demog_wave_war_clear = yes")]
+        self.assertRegex(report, r"limit = \{ local_var:te_dg_wv_boom_now \?= 1 \}\s*te_demog_health_report_fire_later = yes")
+        later = self.effects["te_demog_health_report_fire_later"]
+        self.assertIn("trigger_event = { id = te_demog_wave.11 days = 14 }", later)
+        self.assertRegex(later, r"set_variable = \{\s*name = te_dg_wv_health\s+value = te_demog_ms_now\s+years = 10\s*\}")
+        self.assertIn("te_demog_history_note_event = yes", later)
+
+    def test_the_behind_description_prints_infant_deaths_per_thousand(self):
+        """The review of #2234 stage 4: as a whole percentage the two countries' figures could print alike (14 and 9
+        per 1,000 both read 1%) or 0%; per 1,000 they differ whenever the trigger holds."""
+        text = _loc(LOC_EVENTS)["te_demog_wave.11.d_behind"]
+        self.assertNotIn("te_demog_imr_share", text)
+        for who in ("te_dg_hr_self", "te_dg_hr_neighbour"):
+            with self.subTest(country=who):
+                self.assertIn(f"[SCOPE.sCountry('{who}').MakeScope.Var('te_dg_imr').GetValue|0]", text)
+
+    def test_behind_needs_both_figures(self):
+        behind = self.triggers["te_demog_health_report_behind"]
+        self.assertIn("var:te_dg_imr > 0", behind)
+        neighbour = self.triggers["te_demog_health_report_better_neighbour"]
+        self.assertIn("var:te_dg_imr > 0", neighbour)
+        self.assertIn("is_adjacent_to_country = scope:te_dg_hr_self", neighbour)
+        self.assertIn("is_in_same_power_bloc = scope:te_dg_hr_self", neighbour)
+        self.assertIn("te_demog_health_report_imr_bar <= scope:te_dg_hr_self.var:te_dg_imr", neighbour)
+        values = _raw_blocks([VALUES])
+        self.assertIn("multiply = te_demog_wave_k_health_behind", values["te_demog_health_report_imr_bar"])
+        self.assertIn("value = 1.5", values["te_demog_wave_k_health_behind"])
 
 
 class TestFit(unittest.TestCase):

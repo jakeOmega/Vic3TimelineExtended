@@ -4,9 +4,12 @@
 # file in this folder loads, so no vanilla file is replaced.
 #
 # The Timeline Extended window: the launcher under the sidebar, and the window
-# with its system tabs (its own five, and the ten it mirrors from vanilla panels).
+# with its system tabs (its own five, and the ten it mirrors from vanilla panels):
+# its side panel in te_systems_window, its full screen in a root of its own,
+# te_systems_window_fullscreen, after it so the full screen draws on top.
 gui/te_systems_window.gui = te_systems_window_launcher
 gui/te_systems_window.gui = te_systems_window
+gui/te_systems_window.gui = te_systems_window_fullscreen
 #
 # The mod's centred popups (Space Race UI pass design § 3): one root, a popup
 # type instanced in it per picker.

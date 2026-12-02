@@ -519,8 +519,10 @@ knowledge_economy = {
 		# Colonial empire (je_colonial_empire): information era makes empire
 		# harder to suppress; international scrutiny rises.
 		country_colonial_stability_drift_add = -0.75
-		# census only, modern safety (demographics_params.SAFETY_TYPES): most work moves into offices
-		state_work_safety_add = 0.25
+		# census only, modern safety (demographics_params.SAFETY_TYPES): most work moves into offices. 0.05 since
+		# #2234 (was 0.25): the era 3 lines' 0.20 come first, so the technologies still reach 0.90 by era 9 and
+		# Clade Citizenship's 0.05 the cap
+		state_work_safety_add = 0.05
 	}
 
 	ai_weight = {

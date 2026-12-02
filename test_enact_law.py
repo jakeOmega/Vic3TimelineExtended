@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""enact_law on six event options, with a one-day fallback (#1443).
+"""enact_law on eight event options, with a one-day fallback (#1443).
 
 Vanilla 1.15's enact_law passes a law as a successful enactment (on_enact, movement loyalists, interest group
 approval), where activate_law only switches it. Whether it respects can_enact, passes the law at once and copes with
-an enactment already running is unverified (vanilla_1_15_prep.md C20), so each of the six options calls
+an enactment already running is unverified (vanilla_1_15_prep.md C20), so each of the eight options calls
 te_enact_law_checked (common/scripted_effects/te_enact_law_effects.txt), which queues te_enact_law.1 (or .2 when an
 enactment was already running) a day on: its te_enact_law_check activates the law as before if enact_law did not pass it, and logs TE_SELF_CHECK OK|BROKEN enact_law.
 Play-test row: docs/testing/vanilla-1-15-playtest.md, "Panels and systems".
@@ -34,6 +34,11 @@ SITES = {
         ["law_type:law_statutory_courts"],
     ("te_peg_events.txt", "te_peg.3", "te_peg.3.b"):
         ["law_type:law_fiat_currency"],
+    # #2234: A Report on Social Insurance passes a health law by event
+    ("te_demog_wave_events.txt", "te_demog_wave.11", "te_demog_wave.11.a"):
+        ["law_type:law_public_health_insurance"],
+    ("te_demog_wave_events.txt", "te_demog_wave.11", "te_demog_wave.11.b"):
+        ["law_type:law_private_health_insurance"],
 }
 
 
@@ -56,7 +61,7 @@ class CallSiteTests(unittest.TestCase):
                 self.assertEqual(re.findall(r"te_enact_law_checked\s*=\s*\{\s*LAW\s*=\s*(\S+)\s*\}", body), laws)
 
     def test_no_other_site_calls_the_check(self):
-        """The check's fallback is activate_law, which is what these six did before: a new caller is a decision of
+        """The check's fallback is activate_law, which is what the first six did before: a new caller is a decision of
         its own, so it is added here on purpose."""
         import os
         root = os.path.dirname(os.path.abspath(__file__))

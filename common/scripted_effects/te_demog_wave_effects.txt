@@ -151,6 +151,24 @@ te_demog_wave_war_monthly = {
 				te_demog_wave_hold = { EV = boom }
 				trigger_event = { id = te_demog_wave.2 }
 				te_demog_history_note_event = yes
+				set_local_variable = { name = te_dg_wv_boom_now value = 1 }
+			}
+			# A Report on Social Insurance comes sooner after a war that cost a generation (#2234; Beveridge in 1942,
+			# the NHS in 1948, France's Securite sociale in 1945): te_dg_hr_war tells the event why, for a month. When the
+			# Baby Boom fired above, the report comes a fortnight on, so the two don't arrive on one day
+			if = {
+				limit = {
+					te_demog_wave_cond_lost = yes
+					te_demog_health_report_eligible = yes
+				}
+				set_variable = { name = te_dg_hr_war value = yes days = 30 }
+				if = {
+					limit = { local_var:te_dg_wv_boom_now ?= 1 }
+					te_demog_health_report_fire_later = yes
+				}
+				else = {
+					te_demog_health_report_fire = yes
+				}
 			}
 			te_demog_wave_war_clear = yes
 		}
@@ -166,6 +184,67 @@ te_demog_wave_war_clear = {
 	remove_variable = te_dg_wv_war_dead
 	remove_variable = te_dg_wv_war_seen
 	remove_variable = te_dg_wv_war_men
+}
+
+# ---- A Report on Social Insurance (#2234; te_demog_wave.11) --------------------------------------------------------
+# Spec: docs/superpowers/specs/2026-12-02-demographics-20th-century-mortality-design.md § 4.6. Not one of the wave's
+# generational events: once anyone in the world has researched Antibiotics (owner, 2026-12-02), a country with no
+# health insurance hears it on its own clock, a chance in five a year, at once when a neighbour or bloc partner's
+# infants die two-thirds as often or less, or as a war that cost a generation ends (te_demog_wave_war_monthly); and
+# again ten years after it shelved it (te_dg_wv_health), not the wave's twenty-five. Country variables:
+#   te_dg_wv_health   the report's hold, a ten-year timed variable
+#   te_dg_hr_war      set for a month as a war's end brings it, so the event says so (its immediate removes it)
+# Global: te_dg_hr_open, set the first year any country holds Antibiotics.
+# THIS = ROOT = a country at its yearly pulse, after te_demog_wave_yearly (te_demog_country_yearly_on_action): a year
+# one of the wave's events fired (te_dg_wv_fired) waits, so two don't arrive on one day.
+te_demog_health_report_yearly = {
+	if = {
+		limit = {
+			te_demog_wave_runs = yes
+			NOT = { has_global_variable = te_dg_hr_open }
+			any_country = { has_technology_researched = antibiotics }
+		}
+		set_global_variable = { name = te_dg_hr_open value = yes }
+	}
+	if = {
+		limit = {
+			te_demog_health_report_eligible = yes
+			NOT = { local_var:te_dg_wv_fired ?= 1 }
+		}
+		if = {
+			limit = { te_demog_health_report_behind = yes }
+			te_demog_health_report_fire = yes
+		}
+		else = {
+			random = {
+				chance = 20
+				te_demog_health_report_fire = yes
+			}
+		}
+	}
+}
+
+# Country: the report fires, and holds for ten years.
+te_demog_health_report_fire = {
+	set_variable = {
+		name = te_dg_wv_health
+		value = te_demog_ms_now
+		years = 10
+	}
+	trigger_event = { id = te_demog_wave.11 }
+	te_demog_history_note_event = yes
+}
+
+# Country: the same, the event a fortnight on (a war's end that brought the Baby Boom the same day; a delayed country
+# event runs, unlike a delayed state event). te_dg_hr_war, set for thirty days, still holds when it arrives.
+te_demog_health_report_fire_later = {
+	set_variable = {
+		name = te_dg_wv_health
+		value = te_demog_ms_now
+		years = 10
+	}
+	trigger_event = { id = te_demog_wave.11 days = 14 }
+	te_demog_history_note_event = yes
 }
 
 # ---- The events' state picks (THIS = ROOT = the country, in an event's immediate) -----------------------------------

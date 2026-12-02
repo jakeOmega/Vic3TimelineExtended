@@ -239,7 +239,7 @@ PLAIN = {
     registry: """TestAbsorbedScript TestCauseFactorsScript TestCausesDisplay TestConsequencesScript TestCountry TestFlows
         TestInheritanceBalance TestLinesScript TestMeansScript TestMedicalOutreach TestMedicineDriftScript
         TestNaturalFertilityScript TestOldAgeScript TestOnTopClampSide TestOnTopSplitScript TestPensionAge
-        TestPopMultiplierScript TestPracticesScript TestRatesScript TestSlotBirthsScript TestStateGini TestTrend
+        TestPopMultiplierScript TestPracticesScript TestPublicHealthDriftScript TestRatesScript TestSlotBirthsScript TestStateGini TestTrend
         TestWealth TestWealthSizes TestWealthStateModifiers TestWindowEvents TestWorkWalk TestWorkforceLinesScript""",
     work: """TestBills TestCountryFigures TestPensionAi TestPensionSetting TestWorkDeathSplit TestWorkTermSelfChecks
         TestWorkforceRow""",

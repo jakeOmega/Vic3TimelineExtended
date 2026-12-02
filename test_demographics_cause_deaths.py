@@ -311,6 +311,36 @@ class TestCountryCauses(unittest.TestCase):
         self.assertAlmostEqual(v["te_dg_dc_inf"], 100.0, places=3)
         self.assertAlmostEqual(v["te_dg_acc"], 0.6, places=4)
 
+    TREATMENTS = ("te_dg_trt_inf", "te_dg_trt_chr", "te_dg_trt_mat")
+
+    def test_the_treatments_are_weighted_by_people(self):
+        """#2234's follow-up (owner, 2026-12-02): the country tab shows each treatment under access, its states'
+        figures weighted by their people as access is."""
+        a, b = self.states()
+        a.update(te_dg_trt_inf=0.5, te_dg_trt_chr=0.2, te_dg_trt_mat=0.7)
+        b.update(te_dg_trt_inf=0.1, te_dg_trt_chr=0.0, te_dg_trt_mat=0.3)
+        v = self.census([a, b])
+        self.assertAlmostEqual(v["te_dg_trt_inf"], (4 * 0.5 + 1 * 0.1) / 5, places=4)
+        self.assertAlmostEqual(v["te_dg_trt_chr"], (4 * 0.2 + 1 * 0.0) / 5, places=4)
+        self.assertAlmostEqual(v["te_dg_trt_mat"], (4 * 0.7 + 1 * 0.3) / 5, places=4)
+
+    def test_a_state_without_treatments_adds_none_and_a_country_without_any_loses_them(self):
+        a, b = self.states()
+        a.update(te_dg_trt_inf=0.5, te_dg_trt_chr=0.2, te_dg_trt_mat=0.7)
+        for k in self.TREATMENTS + ("te_dg_acc",):   # the drift stores access and the three together
+            b.pop(k, None)
+        v = self.census([a, b])
+        self.assertAlmostEqual(v["te_dg_trt_inf"], 0.5, places=4)
+        self.assertAlmostEqual(v["te_dg_trt_mat"], 0.7, places=4)
+        for k in self.TREATMENTS + ("te_dg_acc",):
+            a.pop(k, None)
+        eng = _CountryEngine(states=[a, b], fixtures={"year": 1900.0},
+                             triggers={"is_ai": True, "te_demog_cohorts_run": True})
+        eng.vars.update({k: 0.4 for k in self.TREATMENTS})   # from an earlier count
+        eng.call("te_demog_country_census")
+        for k in self.TREATMENTS:
+            self.assertNotIn(k, eng.vars, k)
+
     def test_the_outline_takes_the_stored_multipliers(self):
         census = _block(_text(EFFECTS), "te_demog_country_census")
         self.assertIn("set_local_variable = { name = te_dg_m_inf value = var:te_dg_m_inf }", census)
