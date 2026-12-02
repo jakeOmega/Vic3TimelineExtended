@@ -150,6 +150,14 @@ MOVEMENT_MONEY_EXCLUDED = (
     "movement_religious_minority",
 )
 
+# The movement types that host a movement actor (the chassis design § 7.1,
+# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): a political movement of one of these types holds a
+# Private Actors record of its own (S4's attach). Empty until Organized Labor (S5) adds movement_labor. The generated
+# trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1 it takes
+# every type the generator knows instead. Never a type of MOVEMENT_MONEY_EXCLUDED (the owner's standing rule: no
+# mechanic that targets a culture or a religion), in play or in debug; test_gen_private_actors.py fails on one.
+MA_HOSTED: tuple = ()
+
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than
 # replace it (docs/testing/private-actors-playtest.md). The mod's own buildings keep their pull either way.

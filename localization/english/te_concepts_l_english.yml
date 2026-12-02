@@ -2126,6 +2126,8 @@
  nativist_dialogue_modifier_desc:0 "A government-sponsored dialogue on national identity helps ease tensions between communities."
  natural_form_enforced_modifier_desc:0 "The law refuses to recognize bodies changed abroad or in back rooms. Artists and the restless young look for somewhere else to live."
  natural_form_tolerated_modifier_desc:0 "The law says one thing and the streets show another. The back-street clinics thrive, and the state looks weaker for pretending not to see them."
+ nd_ai_back_crisis_button_desc:0 "Publicly back another country's nuclear demand on a country we have a quarrel with."
+ nd_ai_withdraw_backing_button_desc:0 "Withdraw our backing of another country's nuclear demand."
  nd_authority_terms_1_desc:0 "What Central Authorization means for who can launch our nuclear weapons."
  nd_authority_terms_2_desc:0 "What Conditional Delegation means for who can launch our nuclear weapons."
  nd_authority_terms_3_desc:0 "What Launch on Warning means for who can launch our nuclear weapons."

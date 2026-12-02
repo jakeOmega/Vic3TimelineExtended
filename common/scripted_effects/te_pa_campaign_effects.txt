@@ -315,6 +315,18 @@ te_pa_camp_ledger_replacing = {
 				has_tag = te_pa_ledger
 				var:te_pa_l_verb ?= $VERB$
 				var:te_pa_l_known ?= $KNOWN$
+				# a line of the actor's own kind alone (te_pa_l_akind 2 a movement actor's, unset a firm's; the chassis S3):
+				# the engine logs a script error for each comparison of a political movement with a company
+				OR = {
+					AND = {
+						var:te_pa_l_akind ?= 2
+						scope:te_pa_l_actor = { te_pa_is_ma = yes }
+					}
+					AND = {
+						NOT = { has_variable = te_pa_l_akind }
+						scope:te_pa_l_actor = { te_pa_is_ma = no }
+					}
+				}
 				var:te_pa_l_actor ?= scope:te_pa_l_actor
 				NOT = { has_variable = te_pa_l_gone }
 				has_variable = te_pa_l_mv

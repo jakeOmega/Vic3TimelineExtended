@@ -1,0 +1,204 @@
+﻿# Private Actors: a movement actor's own turn and quarter (the chassis design § 7.5, S2;
+# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md; docs/systems/mod_systems/private_actors.md § The Turn).
+# A movement actor is a political movement that holds a Private Actors record (te_pa_is_ma, te_pa_core_triggers.txt).
+# The firms' walks stay as they are; beside each one the chassis walks a movement actor too (a sibling
+# every_political_movement after the company walk, chassis § 7.3), and where the firm's walk calls te_pa_turn or the
+# quarter's firm steps, the movement's calls these two. They call only shared definitions and the movement's own
+# (te_pa_ma_values.txt, the generated te_pa_gen_ma_*), and write the record fields a firm's turn and quarter write, from
+# the movement's own readings (§ 7.2), so every shared reader reads a movement actor as it reads a firm. Nothing makes
+# a movement record yet (S4's attach makes the first), so on main the sibling walks find none.
+#
+# The record's fields a firm's turn writes from its executive, its condition and its seat, a movement actor's turn
+# writes from these:
+#   te_pa_cond          its condition (te_pa_ma_cond_value: 1 growing, -1 weakening, 0 steady), then
+#   te_pa_ma_sup_last   its support at this turn, kept only while above 0 (read through te_pa_ma_v_sup_last)
+#   te_pa_exec          its voice: its most popular supporting character, else the leader of the interest group it
+#                       influences most (saved as scope:te_pa_exec_now while the turn reads its temperament)
+#   te_pa_bold_t, te_pa_force, te_pa_patern, te_pa_attach  the voice's temperament (te_pa_gen_ma_temper_<axis>), with
+#                       attachment's culture term as the firm's: the voice's culture a primary culture of the country
+#   te_pa_ma_ig         the interest group it influences most (removed when it influences none), and
+#   te_pa_ig_gov, te_pa_ig_marginal  1 while that group is in government, marginalized
+#   te_pa_cycle         the home Banking Cycle, as the firm's
+#   te_pa_seat, te_pa_seat_fallback  the capital, as a firm with no works is seated
+
+# ---------------------------------------------------------------------------
+# The turn
+# ---------------------------------------------------------------------------
+
+# Political movement scope, te_pa_monthly's movement walk (scope:te_pa_home its country), once a year as a firm's turn.
+# Grievance's year of fading; the readings above written to the record; an AI government's posture (te_pa_ai_posture,
+# shared: it reads te_pa_ig_gov and te_pa_ig_marginal as a firm's); Favor's turn (its fade and Favored's point; the
+# tariff a firm earns Favor by is the firm's, te_pa_fv_turn); no goal and no verb yet (S5 brings labor's, with goal
+# codes from 301); what its moves leave rolled over to points (te_pa_strength_rollover: it holds no holding yet, so it
+# buys none); the turn counted; the year's tallies moved (te_pa_tally_year, its dues among them); the row. Its own
+# ledger lines (the chassis S3): 343 when its condition turns to weakening and 344 for a new voice. A posture an AI
+# government sets is the shared line (14-16); the ledger entry carries the movement's kind (te_pa_l_akind), so the tab
+# names it with the movement's widgets.
+te_pa_ma_turn = {
+	save_scope_as = te_pa_firm
+	# The year's fade of Grievance, first, as the firm's turn has it.
+	te_pa_griev_fade_year = yes
+	# Health: its condition against its last turn's support, then this turn's support as the last. A variable set to
+	# 0 holds no value, so a support of 0 removes the field and the next turn reads no last support (condition 0).
+	# The chassis S3: a turn on which it turns to weakening is a ledger line (343), as a firm's failing is; the first
+	# turn reads no last support, so it never writes one.
+	if = {
+		limit = {
+			te_pa_ma_cond_value < 0
+			NOT = { var:te_pa_cond ?= -1 }
+		}
+		te_pa_ledger_firm = { VERB = 343 }
+	}
+	set_variable = { name = te_pa_cond value = te_pa_ma_cond_value }
+	if = {
+		limit = { te_pa_ma_support_value > 0 }
+		set_variable = { name = te_pa_ma_sup_last value = te_pa_ma_support_value }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_ma_sup_last }
+	}
+	set_variable = { name = te_pa_cycle value = { value = 0 owner = { add = te_pa_cycle_value } } }
+	# Its group: the interest group it influences most, by clout (an empty list saves nothing and logs nothing:
+	# check_range_bounds = no).
+	clear_saved_scope = te_pa_ma_ig_now
+	ordered_influenced_interest_group = {
+		order_by = ig_clout
+		max = 1
+		check_range_bounds = no
+		save_scope_as = te_pa_ma_ig_now
+	}
+	if = {
+		limit = { exists = scope:te_pa_ma_ig_now }
+		set_variable = { name = te_pa_ma_ig value = scope:te_pa_ma_ig_now }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_ma_ig }
+	}
+	if = {
+		limit = { scope:te_pa_ma_ig_now ?= { is_in_government = yes } }
+		set_variable = { name = te_pa_ig_gov value = 1 }
+	}
+	else = {
+		set_variable = { name = te_pa_ig_gov value = 0 }
+	}
+	if = {
+		limit = { scope:te_pa_ma_ig_now ?= { is_marginal = yes } }
+		set_variable = { name = te_pa_ig_marginal value = 1 }
+	}
+	else = {
+		set_variable = { name = te_pa_ig_marginal value = 0 }
+	}
+	# Its voice, whose temperament is the movement's as an executive's is a firm's: its most popular supporting
+	# character, else the leader of its group; with neither, every axis reads 0, as a firm's with no executive.
+	clear_saved_scope = te_pa_exec_now
+	ordered_supporting_character = {
+		order_by = te_pa_ma_voice_order
+		max = 1
+		check_range_bounds = no
+		save_scope_as = te_pa_exec_now
+	}
+	if = {
+		limit = { NOT = { exists = scope:te_pa_exec_now } }
+		scope:te_pa_ma_ig_now ?= {
+			leader ?= { save_scope_as = te_pa_exec_now }
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_exec_now }
+		set_variable = { name = te_pa_bold_t value = te_pa_gen_ma_temper_bold }
+		set_variable = { name = te_pa_force value = te_pa_gen_ma_temper_force }
+		set_variable = { name = te_pa_patern value = te_pa_gen_ma_temper_patern }
+		set_variable = { name = te_pa_attach value = te_pa_gen_ma_temper_attach }
+		# Attachment's culture term, the firm's (te_pa_read_temperament): the generated value is the traits' and the
+		# ideology's part alone.
+		if = {
+			limit = { scope:te_pa_exec_now = { culture ?= { is_primary_culture_of = scope:te_pa_home } } }
+			change_variable = { name = te_pa_attach add = te_pa_attach_primary }
+		}
+		else = {
+			change_variable = { name = te_pa_attach add = te_pa_attach_foreign }
+		}
+		clamp_variable = { name = te_pa_attach max = 1 min = -1 }
+		# The chassis S3: a new voice is a ledger line (344), the character its target, as a firm's new executive is
+		# (9); the first voice it finds is not.
+		if = {
+			limit = {
+				has_variable = te_pa_exec
+				NOT = { scope:te_pa_exec_now = var:te_pa_exec }
+			}
+			save_scope_as = te_pa_l_actor
+			scope:te_pa_exec_now = { save_scope_as = te_pa_l_target }
+			scope:te_pa_home = { te_pa_ledger_add = { VERB = 344 KNOWN = 1 } }
+		}
+		set_variable = { name = te_pa_exec value = scope:te_pa_exec_now }
+	}
+	else = {
+		set_variable = { name = te_pa_bold_t value = 0 }
+		set_variable = { name = te_pa_force value = 0 }
+		set_variable = { name = te_pa_patern value = 0 }
+		set_variable = { name = te_pa_attach value = 0 }
+	}
+	# The seat: the capital (chassis § 7.2), as a firm with no works is seated; kept where the country has none.
+	clear_saved_scope = te_pa_seat_pick
+	scope:te_pa_home = {
+		capital ?= { save_scope_as = te_pa_seat_pick }
+	}
+	if = {
+		limit = { exists = scope:te_pa_seat_pick }
+		set_variable = { name = te_pa_seat value = scope:te_pa_seat_pick }
+		set_variable = { name = te_pa_seat_fallback value = 1 }
+	}
+	te_pa_ai_posture = yes
+	te_pa_fv_turn = yes
+	te_pa_strength_rollover = yes
+	change_variable = { name = te_pa_turns add = 1 }
+	te_pa_tally_year = yes
+	te_pa_row_sync = yes
+}
+
+# ---------------------------------------------------------------------------
+# The quarter
+# ---------------------------------------------------------------------------
+
+# Political movement scope, te_pa_quarter's movement walk (scope:te_pa_home its country), after the firms'. Its dues,
+# a quarter of a year's held to the room under the cap (te_pa_ma_dues_quarter), are its income: new money, debited from
+# no one (second pass § 6.1: a movement's Funds never touch the investment pool), credited through te_pa_income as
+# dues and staged in te_pa_ret_q as the quarter's own income, so the strength module's half-income budget reads it
+# (te_pa_st_income_quarter). Then Connections' quarter, as te_pa_accrue's (the inflow by age, the group in government
+# and the posture, and the fading, each to the year's tally); Standing's anchor in force and its drift to it (a
+# movement actor has no Standing terms yet, so the anchor is the neutral value: S5 writes labor's); a quarter older,
+# and a Restrained actor's Grievance; the strength module's quarter (its budgets, then buying, which buys nothing while
+# it holds no holding); the row. It writes Connections and Standing as te_pa_accrue does, not through te_pa_conn_set
+# and te_pa_stand_set, which tally a change as an event's (test_private_actors_scales.py, TalliesTest).
+te_pa_ma_quarter_one = {
+	set_variable = { name = te_pa_ret_q value = te_pa_ma_dues_quarter }
+	te_pa_income = { AMOUNT = te_pa_v_ret_q SRC = dues }
+	set_variable = { name = te_pa_conn_new value = te_pa_conn_after_quarter }
+	if = {
+		limit = { NOT = { has_variable = te_pa_conn_in_acc } }
+		set_variable = { name = te_pa_conn_in_acc value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_pa_conn_out_acc } }
+		set_variable = { name = te_pa_conn_out_acc value = 0 }
+	}
+	change_variable = { name = te_pa_conn_in_acc add = te_pa_conn_in_quarter }
+	change_variable = { name = te_pa_conn_out_acc add = te_pa_conn_out_quarter }
+	set_variable = { name = te_pa_conn value = var:te_pa_conn_new }
+	remove_variable = te_pa_conn_new
+	set_variable = { name = te_pa_stand_anchor_now value = te_pa_stand_anchor }
+	set_variable = { name = te_pa_stand value = te_pa_stand_after_quarter }
+	change_variable = { name = te_pa_age_q add = 1 }
+	if = {
+		limit = { var:te_pa_posture ?= -1 }
+		change_variable = { name = te_pa_restrained_q add = 1 }
+		if = {
+			limit = { var:te_pa_restrained_q >= te_pa_griev_restrained_quarters }
+			set_variable = { name = te_pa_restrained_q value = 0 }
+			change_variable = { name = te_pa_griev add = 1 }
+		}
+	}
+	te_pa_strength_quarter_start = yes
+	te_pa_strength_buy_quarter = yes
+	te_pa_row_sync = yes
+}
