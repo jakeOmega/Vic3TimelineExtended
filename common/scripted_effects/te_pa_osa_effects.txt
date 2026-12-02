@@ -1389,13 +1389,17 @@ te_pa_osa_selfcheck_suppress_read = {
 		if = {
 			limit = { exists = scope:te_pa_sc_supp_mv }
 			set_global_variable = { name = te_pa_sc_org_supp_read value = 1 }
+			# The movement by its type's number (te_pa_gen_mv_n), staged in a global as TE_ORG_STAGE's is: a saved
+			# movement's name prints as _name in a debug_log (session F, 2026-12-02).
+			scope:te_pa_sc_supp_mv = { set_global_variable = { name = te_pa_sc_supp_mvn value = te_pa_gen_mv_n } }
 			if = {
 				limit = { scope:te_pa_sc_supp_mv = { is_being_suppressed = yes } }
-				debug_log = "TE_SELF_CHECK OK org_ai_suppress movement=[SCOPE.sPoliticalMovement('te_pa_sc_supp_mv').GetNameNoFormatting] country=[THIS.GetCountry.GetNameNoFormatting] (an AI government's set_suppression from script holds a quarter later) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK OK org_ai_suppress type=[GetGlobalVariable('te_pa_sc_supp_mvn').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (an AI government's set_suppression from script holds a quarter later) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN org_ai_suppress movement=[SCOPE.sPoliticalMovement('te_pa_sc_supp_mv').GetNameNoFormatting] country=[THIS.GetCountry.GetNameNoFormatting] (set_suppression = yes from script did not hold a quarter later; fallback: drop the pairing, te_pa_org_ai_pair) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN org_ai_suppress type=[GetGlobalVariable('te_pa_sc_supp_mvn').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (set_suppression = yes from script did not hold a quarter later; fallback: drop the pairing, te_pa_org_ai_pair) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
+			remove_global_variable = te_pa_sc_supp_mvn
 		}
 	}
 }

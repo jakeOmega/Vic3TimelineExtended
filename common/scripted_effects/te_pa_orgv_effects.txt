@@ -432,6 +432,22 @@ te_pa_orgv_suspend = {
 	}
 }
 
+# Country scope, te_pa_rv_clear (a firm dissolved: scope:te_pa_rv_gone, still live): each organization's open body or
+# network that firm pressed (its strikebreaking, te_pa_orgv_sb_press) no longer names it, through the firms' own
+# unnaming (te_pa_rv_unname: the author's kind tested first). Otherwise its record's mirror, which copies the author at
+# every sync of its row, would read a company the engine has deleted ("returned an invalid object") each quarter while
+# the pressure fades. Behind the host's switch: on main a firm's dissolution reads one constant.
+te_pa_orgv_unname = {
+	if = {
+		limit = { te_pa_gen_ma_any_hosted = yes }
+		every_political_movement = {
+			limit = { te_pa_osa_is_org = yes }
+			te_pa_rv_unname = { H = org }
+			te_pa_rv_unname = { H = cell }
+		}
+	}
+}
+
 # ---------------------------------------------------------------------------
 # The strike's state modifier (State scope, ROOT the state: the state pulse, te_pa_state_monthly, its one refresh site)
 # ---------------------------------------------------------------------------
@@ -567,8 +583,9 @@ te_pa_orgv_outrage = {
 # ---------------------------------------------------------------------------
 
 # org_strike_seat (the design's § 23 self-check): at the first strike that can show it, the struck firm's Labor Peace
-# rose by the strike's term (the seat's points times its staff band and labor factor), read at once from the mark the
-# strike just set through the firm's seat. Degenerate inputs read nothing: a factor of 0 (an arbitration's two years)
+# rose by the strike's term (the points the strike staged, te_pa_orgv_pts, times its staff band and labor factor: not
+# read through the seat, so a seat read that misses the mark is BROKEN), read at once from the mark the strike just set
+# through the firm's seat. Degenerate inputs read nothing: a factor of 0 (an arbitration's two years)
 # or a pressure held at 0 before the mark or at its cap (100) after it, where the clamp hides the term. Fallback: the
 # term's read of the seat in te_pa_p_labor_value (te_pa_p_labor_org_strike)
 # is the suspect; read the mark from the firm's own record instead.

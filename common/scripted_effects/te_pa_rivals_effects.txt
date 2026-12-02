@@ -489,6 +489,9 @@ te_pa_rv_clear = {
 			te_pa_rv_unname = { H = town }
 			te_pa_rv_unname = { H = lab }
 		}
+		# Organizations A2a (§ 21.8): an organization's holdings its strikebreaking pressed no longer name it either
+		# (te_pa_orgv_unname, behind the host's switch: the record's mirror copies its author at every sync).
+		te_pa_orgv_unname = yes
 		if = {
 			limit = { has_variable_list = te_pa_ledger }
 			every_in_list = {

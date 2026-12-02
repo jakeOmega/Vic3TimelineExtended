@@ -325,11 +325,13 @@ te_pa_rv_cut_cell = { value = te_pa_rv_v_cell max = te_pa_rv_reach_cell min = 0 
 # The org_strike_seat self-check (te_pa_orgv_selfcheck_strike): company scope, the struck firm
 # ---------------------------------------------------------------------------
 
-# The strike's term as the firm's Labor Peace takes it: the seat's points times the staff band and the labor factor
-# (te_pa_p_labor_value's multipliers, which follow the strike's add).
+# The strike's term as the firm's Labor Peace should take it: the points the strike staged on the organization
+# (te_pa_orgv_pts, still set when the check runs) times the staff band and the labor factor (te_pa_p_labor_value's
+# multipliers, which follow the strike's add). Read from the strike itself, not through the seat, so a seat read that
+# sees no mark makes the rise 0 against an expectation above 0 (BROKEN), rather than both 0 and the check never judged.
 te_pa_orgv_sc_expected = {
 	value = 0
-	var:te_pa_seat ?= { add = te_pa_orgv_st_strike_term }
+	scope:te_pa_orgv_mv ?= { add = var:te_pa_orgv_pts }
 	multiply = te_pa_p_labor_staff_factor
 	multiply = te_pa_p_labor_factor
 }

@@ -100,6 +100,9 @@ MA_ROOTS = {
     # country's movements is a movement root, so what it does to the Union is held); the Union's turn, verbs, exposure's
     # reveal and suspend are reached from te_pa_ma_turn, te_pa_org_turn and te_pa_org_suspend.
     "te_pa_org_hit@random_political_movement#1": PM,
+    # A2a's review: a firm dissolved unnames itself on the organizations' holdings it pressed (te_pa_orgv_unname, from
+    # te_pa_rv_clear): a walk over the country's movements.
+    "te_pa_orgv_unname@every_political_movement#1": PM,
 }
 
 # (kind, definition, what) -> why it may stand.

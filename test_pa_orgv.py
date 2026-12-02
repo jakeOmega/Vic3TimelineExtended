@@ -577,10 +577,15 @@ class LaborPeaceTest(unittest.TestCase):
                     want = clamp((r["unrest"] + r["law"] + 30 * r["je"] + r["harsh"] + pts) * r["staff"] * r["factor"],
                                  0, 100)
                     self.assertAlmostEqual(ev("te_pa_p_labor_value", labor_env(r, (1004, pts))), want, places=6)
-        # the self-check's expectation is that same term
+        # the self-check's expectation is that same term, read from the points the strike staged on the organization
+        # (not through the seat, the read under test: a seat that shows no mark must make the check BROKEN, not mute)
         r = dict(unrest=10, law=0, je=False, harsh=0, staff=1.25, factor=0.5)
-        env = labor_env(r, (1004, 16))
+        env = {**labor_env(r, (1004, 16)), "exists:scope:te_pa_orgv_mv": True,
+               "in:scope:te_pa_orgv_mv": {"var:te_pa_orgv_pts": 16}}
         self.assertAlmostEqual(ev("te_pa_orgv_sc_expected", env), 16 * 1.25 * 0.5)
+        blind = {**labor_env(r), "exists:scope:te_pa_orgv_mv": True, "in:scope:te_pa_orgv_mv": {"var:te_pa_orgv_pts": 16}}
+        self.assertAlmostEqual(ev("te_pa_orgv_sc_expected", blind), 16 * 1.25 * 0.5)
+        self.assertEqual(ev("te_pa_p_labor_org_strike", blind), 0)
 
     def test_the_formula_is_the_old_one_with_one_added_line(self):
         body = [ln.strip() for ln in block(GOALS_VALUES, "te_pa_p_labor_value").splitlines() if ln.strip()]
