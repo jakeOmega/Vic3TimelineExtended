@@ -121,6 +121,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_war_reads_started` (A1a, the review of #2249) | each answer once a game: OK at a joined organization's first month after its join whose war still reads begun; BROKEN at the first defeat (`te_pa_org_uprising_lost`) of an organization whose movement a civil war below progress 1 still names (`te_pa_org_month`) | OK: a civil war that has begun keeps `civil_war_progress` 1 while it runs, so the join's test (`te_pa_org_in_uprising`, progress 1, since a civil war object exists while a revolution only brews) holds through the war. **Read OK on 2026-12-02** (the soak): Portugal, March 26, 1855 | BROKEN `link` 1 (the movement's own `civil_war`) or 2 (the country's civil war's `political_movement`): either the war's progress fell below 1 while it ran, a defeat mid-war, or a revolution brewed again at once after the defeat, which is right; the war's end in the log says which | stay joined while either link holds at any progress (`te_pa_org_cw_linked`), joining still only at progress 1 |
 | `org_took_power` (A1a; armed only for a type in `ORG_BUILT` since the soak fixes of 2026-12-02) | the first organization restored on a revolution's winner (`te_pa_org_took_power_read`, at its movement's attach after the win), within a year of the win: only a type in `ORG_BUILT` reaches it; only where the host can hold anything | the restored record is Moderate (`stage=1`): the winner's type was read off `var:te_cw_type` (the civil-war layer's copy, kept on the uprising from the revolution's start) at `on_civil_war_won` and the mark reached the mirror | `stage` above 1: the mirror's stage was not the one the mark wrote. **Read BROKEN on 2026-12-02** (the soak), in the old form `type=none` at a peasant revolt (Modena, April 20, 1838): vanilla removes `civil_war_type_var` in `on_civil_war_won`'s own effect before the mod's hook, so no win was marked (Portugal's Union won in 1855 unmarked), and the once-a-game verdict was spent on a type with no organization. Fixed: the type is kept as `te_cw_type` from the start, a win with no type kept is a `TE_ORG cw_won` line and spends nothing, and `org_cw_type` reads the start. The OK is unread | set the stage at the attach from the mark |
 | `org_cw_type` (the soak fixes, 2026-12-02) | the first revolution's start in the game (`te_pa_org_cw_start_read`, from the civil-war layer's `te_civil_war_on_revolution_type`), only where the host can hold anything; each start also logs a `TE_ORG cw_start` line, and each revolutionaries' win a `TE_ORG cw_won` line (`kept`, `built`, `vanilla_var`) | the type that rose was kept on the uprising (`te_cw_type`): `via=1` read as vanilla reads it (the country's revolution begun, its `political_movement.type`), `via=2` only from the copy of `civil_war_type_var`; `vanilla_var=1` says the engine ran `on_revolution_start`'s own effect before the mod's child on-action | no type kept: neither read worked (`method` 2: no revolution begun in the country at its start; `vanilla_var` 2: vanilla's variable not written yet) | mark the type on the uprising at the organization's join (`te_pa_org_month`'s 366), from its movement's civil war |
+| `org_ai_suppress` (A1b) | the first AI government's pairing (`te_pa_org_ai_pair`: a Restrained organization's movement, not suppressed, where the speech law is not Protected Speech) arms it; read at that country's next quarter (`te_pa_osa_selfcheck_suppress_read`, before the pairing runs again) on an organization the pairing marked (`te_pa_org_ai_supp`) | the movement reads suppressed a quarter later: `set_suppression = yes` from script holds on a movement an AI government holds | the movement is not suppressed: the engine's own AI, or the call, undid it | drop step 2 of the AI quarter (the pairing) and leave suppression to vanilla's AI |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -2613,7 +2614,14 @@ are fine; the scripted-effect count does not change):
     pulse let every record go without a mirror write and cleared every mirror of a type no longer hosted. The tab's
     Movements section is gone, and the firms read as before. A session for reading only: a save made on the debug
     build leaves the records' other fields on its live movements once the host is off, so it is never one to play
-    on (private_actors.md § The Movement Host).
+    on (private_actors.md § The Movement Host). **Read on 2026-12-02** (session of 06:43, plain `main` at `479d1016d`
+    with the debug switch 0, as Denmark, on the soak's 1900 save `te_qa_fixture_d5105e6304fc_d19000101`): `rule=1`,
+    `debug=2`, `movements=12`, `hosted=0`, `actors=0`, `unhosted=0`, `bare=0`, `ma_rows=0`, `mirrors=0`, `waiting=0`,
+    `mirror_match=0`: the first pulse let every record go and cleared every mirror. A1a's read on the same game:
+    `organizations=0`, `other_actors=0`, and `record=2` for Denmark's labor movement, which still carries its old
+    fields (`stage=3`, `cell=5.00`, `mil=60.50`, `named=1`), as § The Movement Host says a save made on the debug
+    build does. Not read: the tab on `main` (not opened), so the Movements section's absence and the firms' rows are
+    unseen. Passed but for the tab.
 452. **Disbanding and re-forming for real, and a revolution.** In the soak's log and report: 6c's "Disbanded,
     waiting" and "Re-formed" above 0 (the on-action `te_pa_movement_disbanded` ran, and a later movement of the type
     took its record back), `ma_mirror_round_trip` OK (item 449's reading, on a real disbanding), and, where an
@@ -2631,7 +2639,14 @@ are fine; the scripted-effect count does not change):
     click it again: five. Full screen (`set:te_systems_window_wide=yes`): the same at the foot of column 1. A row's
     hovers and arrow read as item 440's; its arrow opens the movement's page (item 441's), with its figures after 64
     years: Funds held to its cap, Connections, Standing and Favor where they stood, its tallies, and Recent. The
-    owner looks at both pictures. `stop`.
+    owner looks at both pictures. `stop`. **Read on 2026-12-02** (run `20261202T133143Z`, the debug host's build of
+    `main` at `479d1016d`, as Britain, the soak's 1900 save; pictures in the run folder under
+    `/mnt/d/vic3_qa_backups/runs/`): the Movements section shows its count (8), five rows and "Show All", with Firms
+    below in reach (`crop_05_movements_narrow.png`, narrow; `shot_33.png`, full screen, at the foot of column 1).
+    "Show All" in the full-screen layout drew all eight rows and the button read "Show Fewer" (`shot_46.png`). In the
+    full-screen layout a row's arrow opened the page (item 457's `crop_39_page_union.png`). Not read: the click back
+    to five rows; the arrow in the narrow layout (the harness's console covers the left fifth of the screen even when
+    see-through). Passed but for the click back.
 
 ### Organizations A1a: an organization's identity, militancy, stages and holdings (items 454 to 458; 2026-12-01)
 
@@ -2706,7 +2721,22 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     (Moderate white, Militant yellow, Underground gold, Armed red) over "Militancy N". Hover the stage (the line it moves up at, and the one it moves down below) and
     the militancy (the eighteen terms by name, "Together" equal to N). Click the row's arrow: the page's Organization
     section (name, kind "Union", stage and militancy cells) and Holdings (Union locals with a figure; Secret cells and
-    the Workers' militia "Hidden" or none at Moderate). The owner looks at both pictures.
+    the Workers' militia "Hidden" or none at Moderate). The owner looks at both pictures. **Read on 2026-12-02** (run
+    `20261202T133143Z`, item 453's session): the labor row reads "British Union of Tr …", cut with an ellipsis in
+    the narrow layout and in the full-screen one (item 468), over "Labor Movement", and "Militant" in yellow over
+    "Militancy 36" (`crop_05_movements_narrow.png`). The militancy hover lists the eighteen terms by name with
+    "Together 36.5, held to 0 to 100" under "Militancy: 36 of 100" (`crop_14_hover_militancy.png`: Its kind 10.0, Its
+    voice's temperament 10.0, Its voice's ideology 3.0, Shut out of power 9.1, Repression 5.0, Favor -0.5, the rest
+    0.0); the terms that raise militancy were drawn green and the one that lowers it red (item 469). The name's hover:
+    "The Union of Trades" in bold, then "The organization of the Labor Movement: its members, offices and leaders, who
+    decide how far outside the law the movement goes." (`crop_18_hover_name.png`). The page
+    (`crop_39_page_union.png`): "Labor Movement", Posture: Restrained, Voice: William Fothergill, Condition: Steady,
+    Support: 9.0%, Grievance: 0.0; Organization: "Name: British Union of Trades", "Kind: Union", "Stage: Militant",
+    "Militancy: 36"; Holdings: "Union locals: 57 of 50, -5 a year" (item 470), "Secret cells: a secret, its strength
+    unknown", "Workers' militia: a secret, its strength unknown"; Funds £153K, Dues £21.8K, Upkeep £1.03K,
+    Connections 21, Standing 50, Favor 5; Recent: "The Union of Trades grows militant, and strikes and marches in open
+    defiance (militancy 45)". Not read: the stage's hover (cropped as `crop_16_hover_stage.png`, its text not read).
+    Passed but for the stage's hover and the name's ellipsis.
 458. **A forced stage change writes its line and moves the holdings.** In the same session, `run-setup
     pa7a1a_force` (what a ban does at the next quarter: `te_pa_org_stage_set` TO 3 WHY 2): `before` the stage (1 or 2)
     and the three holdings; `after` `stage=3`, `org=0`, `cell` the most of 5, its strength before and half of `org`
@@ -2715,7 +2745,18 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     the organization. `advance 1`, then `run-setup pa7a1a_back` (TO 2 WHY 5): `after` `stage=2`, `org` half the cells
     before or 10, the larger (its seed), `cell` halved, `ledger_verb=364`, `ledger_why=5`; the feed's notice (good), "… comes out
     of hiding". Each writes a `TE_ORG_STAGE` line (`why=2`, then `why=5`) while the game has logged fewer than 200.
-    `stop`.
+    `stop`. **Read on 2026-12-02** (run `20261202T133143Z`, item 453's session): `pa7a1a_force`: before `stage=2
+    org=57.50 cell=0 arm=0`; after `stage=3 org=0 cell=28.75 arm=0`, `stage_month=22801` = `now`, `ledger_verb=361`,
+    `ledger_why=2`, `ledger_named=1`; `TE_ORG_STAGE n=22 type=21 country=GBR arch=1 from=2 to=3 why=2 mil=36.5 up_n=0
+    down_n=0 line_up=55 line_down=20 org=57.5>0.0 cell=0.0>28.7 arm=0.0>0.0`. Recent's first line then read "The
+    Union of Trades goes underground (banned; militancy 36)" (`crop_42_page_after_force.png`). The page's
+    Organization and Holdings cells still showed Militant and the locals at 57 until the next row sync: the setup
+    calls `te_pa_org_stage_set` alone and syncs no row (item 471). After `advance 1` (the quarter's step fell on that
+    day) the row read "Undergro…", cut, in gold (`shot_46.png`, item 468). `pa7a1a_back`: before `stage=3 org=0
+    cell=27.50`; after `stage=2 org=13.75 cell=13.75`, `ledger_verb=364`, `ledger_why=5`, `ledger_named=1`;
+    `TE_ORG_STAGE n=23 type=21 country=GBR arch=1 from=3 to=2 why=5 … org=0.0>13.7 cell=27.5>13.7`. Every figure is
+    the rule's (the cells the larger of 5, 0 and half of 57.5; the locals back at half the cells, above the seed of
+    10). Not read: the feed's notices of both changes (not cropped). Passed but for the notices.
 
 ### pa7 fix: a movement's widgets read its country from the list they are drawn from (item 459; 2026-12-02)
 
@@ -2757,4 +2798,140 @@ it can be item 455's session with these readings added. The setups are A1a's (§
     not contain a 'Country' data context" and "Data error in loc string 'te_pa_org_adj_row'" 891 times in a few
     minutes, at about 60 a second from the moment the tab opened, two seconds before the session's first hover, and
     the window stopped answering (`game_gone`), so the pictures of items 453 and 457 to 459 were not taken. The
-    session was stopped and restored cleanly. Fixed by the soak fixes (above); to read again.
+    session was stopped and restored cleanly. Fixed by the soak fixes (above); to read again. **Read again on
+    2026-12-02** (run `20261202T133143Z`, the debug host's build of `main` at `479d1016d` with the soak fixes, as
+    Britain): the name draws with the adjective on the row and the page ("British Union of Trades"), and with the
+    article in the hover and in Recent's lines ("The Union of Trades", item 457's crops). The game's live `error.log`
+    before the stop (2,751 lines): 0 `Data error in loc string 'te_pa…`, 0 "does not contain a 'Country' data
+    context", 0 `Invalid promote` or `failed reading property` lines other than vanilla's `NAVAL_BATTLE` ones, 0 lines
+    naming `te_pa_ma_effects.txt`, no script error naming a `te_pa` scripted effect or `te_pa_widgets.gui`. Not read:
+    the live log's first lines, so whether it covers the load's start (the `Duplicated key
+    has_indian_primary_culture` grep, #2254) is unknown, and the zeros prove nothing of the load itself. Passed but
+    for the load's start.
+
+### Organizations A1b: the state's actions, the requests, the stage events and the AI's handling (items 460 to 467; 2026-12-02)
+
+Slice A1b of the organizations design (private_actors.md § Organizations): the state's actions against an organization,
+the requests, Rally, political violence, the posture's buttons, the two stage events, the alerts and an AI government's
+quarter. As for A1a, every reading needs **the debug host's build** (§ pa6 S4 says how to make it and put `main` back),
+on `main` with A1b merged. The setups are the builder's (`/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/`, outside the repository, written by `make_setups.py`
+beside them), each given at `start`; each acts on the played country's labor organization and logs `TE_A1B` lines, a 0
+printed as a literal and codes 1 yes / 2 no.
+
+The cases are the soak's (item 454): its 1900 save, `te_qa_fixture_d5105e6304fc_d19000101`, holds 40 Unions (16
+Moderate, 19 Militant, 5 Underground, none Armed). **Session 1, as Britain**, whose Union is Militant (stage 2) at
+militancy 36.6, with the posture its AI left (Restrained, −1) and repression 5, serves items 460 to 464, the first event
+of 465 and 467: `python3 -m game_qa start --as GBR --save te_qa_fixture_d5105e6304fc_d19000101 --setup pa7a1b_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_read.txt --setup pa7a1b_protected=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_protected.txt --setup pa7a1b_outlawed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_outlawed.txt --setup pa7a1b_ban=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ban.txt --setup pa7a1b_armed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_armed.txt --setup pa7a1b_prosecute=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_prosecute.txt --setup pa7a1b_verdict=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_verdict.txt --setup pa7a1b_em_on=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_on.txt --setup pa7a1b_em_off=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_off.txt --setup pa7a1b_country=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_country.txt --setup pa7a1b_arms=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_arms.txt --setup pa7a1b_breach=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_breach.txt --setup pa7a1b_ev1=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev1.txt --setup pa7a1b_ev2=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev2.txt --setup pa7a1b_ai=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ai.txt`, `enter-game`,
+`advance 31`. **Session 2, as Denmark** (`--as DEN`, the same save and setups), whose Union is Underground (stage 3) with
+a network of 5 to 7.5 and no open body, serves the rest of 465: the second event from a real Underground, the yellow
+alert, and Offer Terms. Chile (`CHL`) and Malaya (`MYS`) are Underground too, should Denmark's Union have moved by the
+session's first month. Britain's posture is not the default, so session 1's exposure includes the Restrained term (+10)
+until a posture is set by hand.
+
+460. **Each action greys and prices by law.** `run-setup pa7a1b_read`: `org` lines, then the stage (1 or 2), the
+    marks (all 2), `expose` (the hover's sum for the country's laws), `case_chance`, `terms_value`, the three prices
+    (hold and open 20 or more, arms 30 or more; higher with militancy and Grievance) and the tests: at an open stage
+    `can_inquiry=1`, `can_recognize=1` (the Union, not banned), `can_ban=1`, `can_prosecute=1`, `can_sweep=2`,
+    `can_terms=2`, `can_open=2`, `can_arms=2`, `can_hold` 1 where its Favor covers the price. Then `run-setup
+    pa7a1b_protected` and `run-setup pa7a1b_outlawed`: `speech=4`, then `speech=1`; `expose` 15 lower under Protected
+    Speech than under Outlawed Dissent (−10 against +5), `ban_legit_each` 15 and 0. Open the page
+    (`view set:com_open_window=te_systems_window then set:te_systems_window_tab=private_actors`, the labor row's arrow)
+    under each law and crop the Requests and The State's Actions sections: the greyed buttons' hovers name the failing
+    condition, crossed; Ban It's hover gives the legitimacy for the law in force (15, then none); the exposure line and its
+    hover. The owner looks at both pictures.
+461. **A ban forces Underground; an Armed organization stays Armed.** `run-setup pa7a1b_ban`: `before stage` 1 or 2,
+    after `stage=3`, `banned=1`, `backlash=1`, `org=0` and `cell` up (A1a's move), `fv` half of before, `recog=2`; the
+    country `te_pa_osa_ban_legit` 1 under Censorship or the freer laws (2 under Outlawed Dissent), `te_pa_c_banned_n=1`;
+    the ledger's "is banned by the government" and its stage line, "goes underground (banned; …)". Then reload the
+    session's save (or a fresh session), `run-setup pa7a1b_armed` (`stage=4`) and `run-setup pa7a1b_ban`: `before
+    stage=4`, after `stage=4` and `banned=1`: the floor leaves an Armed organization as it is, with no stage line.
+462. **Prosecution and its verdicts.** On an organization at stage 1 or 2: `run-setup pa7a1b_prosecute` (`case=1`,
+    `case_end` the current month, the chance printed), `advance 31`, `run-setup pa7a1b_verdict`: `case=2` and either
+    `convicted=1` with `org` and `cell` halved and `arm=0`, ledger "has its leaders convicted" and the feed notice "Its
+    Leaders Convicted"; or `immune=1`, ledger "has its leaders acquitted" and "Its Leaders Acquitted". Both raise
+    Grievance by 1. Run it a few times from the same save for both verdicts against `case_chance`. A convicted Armed
+    organization (`pa7a1b_armed` first) reads `arm=0` for five years and its seed, `arm=10`, from the first quarter
+    after, with no ledger line (the wing re-forms quietly); the arithmetic is `test_pa_osa.py`'s, so this is read in a
+    soak's later year, not waited for.
+463. **Emergency Measures set and lifted in one month cost and gain nothing.** On an Armed organization
+    (`pa7a1b_armed`): `run-setup pa7a1b_country` (note `free_authority`, `legitimacy`), `run-setup pa7a1b_em_on`
+    (`em_set=1`, `em_in_force=2`), `run-setup pa7a1b_em_off` (`em_set=2`), `advance 31`, `run-setup pa7a1b_country`:
+    `te_pa_osa_em_auth=2`, `te_pa_osa_em_legit=2`, `te_pa_c_emergency=0`; authority and legitimacy as the month's own
+    drift has them, no Emergency Measures line in either breakdown. Then `pa7a1b_em_on` alone and `advance 62`: from the
+    month after, `em_in_force=1`, `te_pa_osa_em_auth=1`, the authority line in the breakdown (150), and
+    `te_pa_osa_em_legit` under Right of Assembly or Protected Speech.
+464. **Lay Down Arms and its breach.** `run-setup pa7a1b_armed` (Favor 100), `run-setup pa7a1b_arms`: `stage=2` (3 if
+    banned), `arm=0`, `pledge=1`, `deal_until` 60 months on, `fv` down by `price_arms`; the ledger's "lays down its arms
+    at the government's request, for N Favor". Then `run-setup pa7a1b_breach` (Prosecute while the pledge holds):
+    `pledge=2`, `griev` up 2, `fv` down 30, `outrage` 15 or more, `broke_month` now; ledger "has the amnesty's pledge
+    broken by the government". The Prosecute button's hover before it, with the pledge running, opens on the red breach
+    line.
+465. **The two events, the alerts and Offer Terms.** Session 1, Britain's Union at stage 2: `run-setup pa7a1b_ev1`:
+    the popup "Gone Underground" with the organization's movement named, a description that opens on its largest term,
+    the Union's flavor (the committee's instructions, a list), the picture, and four options: Open an Inquiry, Offer
+    Terms (open: it is underground now, holds no pledge and has had no offer), Ban It, Let It Be (the default). Take Ban
+    It: the ledger's "is banned". The yellow alert "An Organization Gone Underground" is on the top bar; a click opens
+    the Private Actors tab. Session 2, Denmark: `advance 31`, then `run-setup pa7a1b_ev2` (Underground to Armed by the
+    readings): "Under Arms", the Union's flavor (one voice), the options Sweep (greyed with its reason unless a holding
+    is known or Emergency Measures are in force), Emergency Measures, Offer Terms, Let It Be. Crop each event with an
+    option's hover. Take Offer Terms: either the feed notice "Our Terms Accepted" (ledger "accepts the government's
+    terms", `arm=0`, a pledge running, its stage line "on the government's terms") or "Our Terms Refused" (ledger
+    "refuses the government's terms"; the button greyed for two years); `run-setup pa7a1b_read` gives `terms_value`
+    against the answer. The red alert "An Organization Under Arms" shows while it is Armed, beside the yellow one in the
+    three months after a rise to Underground. The owner reads both events' text, and looks at both pictures in game:
+    vanilla's videos since the review of #2255, `europenorthamerica_political_extremism` on "Gone Underground" and
+    `europenorthamerica_springtime_of_nations` on "Under Arms", chosen by vanilla's own uses (radicals and anarchists
+    organizing; armed revolutionaries in the streets); each should read as the 1840s to 1900s, with no one country's
+    uniforms, and with what it shows in the left half, clear of the text panel. One that does not is a picture to
+    replace.
+466. **The AI quarter after a year.** `advance 365`, `run-setup pa7a1b_ai`: a line each AI organization, with its
+    posture, `ig_gov`, `suppressed` and `ai_supp` (1 only where the posture is −1, the speech law is not Protected
+    Speech and the country had 100 authority free when it was placed; never on an organization frozen in an uprising), and the marks the quarter's actions left. In the soak's probe (`ai_probe_report.py`, Z5): the
+    `n_org_*` counters above 0 where AI organizations reached Militant or beyond; `grep -a "TE_SELF_CHECK [A-Z]*
+    org_ai_suppress"` gives OK, or BROKEN with the Self-checks table's fallback. Dirigisme favors no organization by
+    itself: each `posture=1` reads `ig_gov=1` (its group governs and it is Moderate or Militant) or its group is the
+    strongest in government, under Dirigisme or not. The soak's seven Unions in government at militancy 0 (LAN,
+    CUB, FIN, LIB, HAI, SWE, OMA) read `ig_gov=1`: the quarter may have recognized them, and has banned, prosecuted or
+    swept none. An organization with `pledge=1` reads `case=2`, and Z5's `n_org_breach` is 0: an AI government keeps
+    the pledges it gives.
+467. **The row's chips and the posture's buttons.** In item 460's session after `pa7a1b_ban`: the labor row's second
+    line reads "Banned" in the dues line's place, with its hover; on the page, the three posture buttons under the
+    posture line (the one in force greyed) and "Its movement: …" beside it; a posture set by hand and back within a
+    month buys nothing (the Favor line, Connections and militancy as before). `stop`.
+
+### Seen in the sessions of 2026-12-02 and not yet fixed (items 468 to 471)
+
+Open items from the readings of items 453 to 458 (run `20261202T133143Z`, the debug host's build of `main` at
+`479d1016d`, as Britain, the soak's 1900 save; pictures in the run folder under `/mnt/d/vic3_qa_backups/runs/`). Each
+says what was seen and where; an item is closed by a reading that shows it gone.
+
+468. **The organization's name and the stage word are cut.** The labor row's first line read "British Union of Tr …"
+    and, after the forced fall, its stage cell "Undergro…", each with an ellipsis, in the narrow layout and in the
+    full-screen one (`crop_05_movements_narrow.png`, `shot_46.png`; items 457 and 458). The style guide's rule:
+    nothing a player reads ends in "...". Measured in the game's own EBGaramond at 17 (A1b's review, 2026-12-02; the
+    engine elided "British Union of Tra…" at 149.9, so it draws a little wider than the measure): the names run 158
+    ("British Labor Assembly") to 291 ("Austro-Hungarian Trades Confederation") against the name cell's 146 (150
+    before A1b's chips took 4), so no width fits one line; "Underground" in bold is 97.6 and "In the Uprising" 110
+    against the stage slot's 88, which can reach 92 at most between the bars (aligned with the firms' at 320) and the
+    arrow. Neither is a small change to the cells, so both stay open for a layout the owner picks: for the name, give
+    an organization's row its name over two lines in place of the movement's lore line (the movement stays on the
+    name's hover and the icon's); for the stage, move the movement row's bars 12 left of the firms' or take the room
+    from the name. A1b's own text in the row, the chips, fits: the condition cell is 134 for "Recognized, Pledge"
+    (129.7).
+469. **The militancy hover's colors read the wrong way round.** Its terms that raise militancy were drawn green and
+    the one that lowers it (Favor, -0.5) red (`crop_14_hover_militancy.png`, item 457). Militancy is a figure the
+    government whose tab this is would rather see fall, so a term that raises it is bad news to the reader: green is
+    good for the player and red bad, whatever the direction (`gui_style_guide.md` § 5). Fixed in A1b (#2255): each
+    term is signed and colored as a cost (`|=-1`), and so is the page's yearly change of the network and the armed
+    wing (`|=-0`); to read again.
+470. **A holding above its ceiling reads oddly.** The page's Holdings read "Union locals: 57 of 50, -5 a year"
+    (`crop_39_page_union.png`, item 457): a strength above its ceiling after the Restrained posture lowered the
+    ceiling, with no word of why it stands above it or that it is falling back.
+471. **The page lags a stage change made outside a turn, a quarter or a click.** After `pa7a1a_force` the page's
+    Organization and Holdings cells read Militant and the locals at 57 until the next row sync, though the record had
+    gone Underground (`crop_42_page_after_force.png`, item 458). Only a setup changes a stage that way today (it calls
+    `te_pa_org_stage_set` alone); a button's click and the quarter sync the row, and A1b's sessions (items 461 and
+    467) should show a Ban's click update the row and the page at once. A1b's review (2026-12-02): every effect a
+    button of the page or a stage event's option runs ends in the row's sync (`test_pa_org.py`,
+    `test_every_click_syncs_the_organizations_row`), so only a setup's direct call lags; the reading of 461 and 467
+    closes it.

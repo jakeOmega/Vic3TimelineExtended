@@ -775,17 +775,26 @@ class MovementGuiTest(unittest.TestCase):
         row = gui_type("te_pa_ma_row")
         self.assertIn("'te_pa_ma_row_dues', 'te_pa_ma_row_dues_small'", row)
         self.assertIn("te_pa_ma_cond_name", row)
-        # icon 28, 4, name 150, 4, condition 130, 4, bars 40, the firm's holdings and mark's slot with its gaps 96,
-        # arrow 24
-        self.assertEqual(28 + 4 + 150 + 4 + 130 + 4 + 40 + 96 + 24, 480)
-        for at in ("position = { 32 0 }", "position = { 186 0 }", "position = { 320 0 }", "position = { 456 0 }"):
+        # icon 28, 4, name 146, 4, condition 134, 4, bars 40, the firm's holdings and mark's slot with its gaps 96,
+        # arrow 24 (organizations A1b's review, 2026-12-02: the condition cell took 4 from the name's for the chips)
+        self.assertEqual(28 + 4 + 146 + 4 + 134 + 4 + 40 + 96 + 24, 480)
+        for at in ("position = { 32 0 }", "position = { 182 0 }", "position = { 320 0 }", "position = { 456 0 }"):
             self.assertIn(at, row)
+        self.assertIn("size = { 146 44 }", row)
+        self.assertIn("size = { 134 44 }", row)
+        self.assertEqual(row.count("max_width = 134"), 3)
         from test_private_actors_tab import _Budget
         budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
         budget.setUpClass()
-        for key, width, font, number in (("te_pa_ma_row_dues", 130, "row", "999.9K"),
-                                          ("te_pa_ma_row_dues_small", 130, "row", "999"),
-                                          ("te_pa_ma_cond_weakening", 130, "row", "99"),
+        # The chips (A1b) in the dues line's place: the longest, "Recognized, Pledge", measures 129.7 in the game's
+        # EBGaramond-Medium at 17, under the cell's 134 (this budget's 8.5 a character and 10% would ask 168, so the
+        # measured figure is pinned by its length: a longer chip needs measuring again)
+        longest = max((budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_")
+                       and not k.endswith("_tt")), key=len)
+        self.assertEqual(longest, "Recognized, Pledge")
+        for key, width, font, number in (("te_pa_ma_row_dues", 134, "row", "999.9K"),
+                                          ("te_pa_ma_row_dues_small", 134, "row", "999"),
+                                          ("te_pa_ma_cond_weakening", 134, "row", "99"),
                                           ("te_pa_ma_roster_header", 130, "heading", "99"),
                                           ("te_pa_ma_l_dues", 136, "row", "99"),
                                           ("te_pa_ma_l_upkeep", 136, "row", "99"),

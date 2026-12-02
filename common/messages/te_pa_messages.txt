@@ -189,3 +189,41 @@ te_pa_org_stage_down = {
 	notification_type = feed
 	color = good
 }
+
+# Organizations A1b (te_pa_osa_effects.txt), a player's country only: a case's verdict (te_pa_osa_case_verdict), an
+# answer to the government's terms (te_pa_org_terms_settle, te_pa_org_terms_break), each naming the movement
+# (scope:te_pa_note_mv); and Emergency Measures lapsing six months after no organization of the country is Armed
+# (te_pa_osa_refresh).
+te_pa_osa_verdict_won = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+
+te_pa_osa_verdict_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_osa_terms_yes = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+
+te_pa_osa_terms_no = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_osa_em_lapsed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+}

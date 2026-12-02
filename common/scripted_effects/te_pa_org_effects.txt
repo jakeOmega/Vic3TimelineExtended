@@ -22,8 +22,8 @@
 # te_pa_org_recog (Recognize), te_pa_org_deal_until (Lay Down Arms, Offer Terms), te_pa_org_convict_month (Prosecute),
 # te_pa_org_repress_pts (Sweep, Prosecute), te_pa_org_immune_until (a lost case), te_pa_org_cell_known and
 # te_pa_org_arm_known (exposure), and te_pa_org_stage_set = { TO WHY } (Ban, Come Into the Open, Lay Down Arms: a stage
-# forced, WHY 2 the ban, 5 a request). The stage events te_pa_org.1 and .2 are A1b's: their one call site is marked in
-# te_pa_org_stage_set.
+# forced, WHY 2 the ban, 5 a request, 6 the government's terms). A1b's own effects, values and triggers are
+# te_pa_osa_*.txt; its stage events te_pa_org.1 and .2 fire from te_pa_org_stage_set (te_pa_org_stage_notice).
 #
 # Ledger lines (te_pa_ledger_effects.txt's table; written after the organization's name):
 #   360 grows militant          361 goes underground        362 takes up arms
@@ -81,6 +81,8 @@ te_pa_org_quarter = {
 		te_pa_org_h_quarter = { H = cell }
 		te_pa_org_h_quarter = { H = arm }
 	}
+	# A1b (§ 21.9): the movement's untimed modifiers kept to their stamps, their one refresh site (te_pa_osa_quarter).
+	te_pa_osa_quarter = yes
 }
 
 # Political movement scope, an organization. Militancy (§ 8.1): each term from its value onto the record, in
@@ -168,17 +170,21 @@ te_pa_org_stage_read = {
 
 # Political movement scope, an organization, scope:te_pa_home its country. Sets its stage to TO (a value: 1 to 4) for
 # the reason WHY (1 its militancy's readings, 2 a ban, 3 a defeat in its movement's uprising, 4 taking power with it, 5
-# a request of the government's: A1b's Come Into the Open and Lay Down Arms). Every change stamps the month and resets
-# both readings (§ 21.17); its holdings move (te_pa_org_holdings_move); the first time it takes up arms its wing is
-# named (§ 12). A change for WHY 1, 2 or 5 writes its ledger line (360 to 365) with its militancy and reason and posts a
-# player's feed notice; a defeat and a rise to power write their own lines (367, 368) where they are called. The first
-# 200 changes in a game are logged for the soak (te_pa_org_stage_log, TE_ORG_STAGE). A TO equal to its stage still
+# a request of the government's: A1b's Come Into the Open and Lay Down Arms; 6 the government's terms accepted). Every
+# change stamps the month and resets both readings (§ 21.17); its holdings move (te_pa_org_holdings_move); the first time
+# it takes up arms its wing is named (§ 12); at Underground or Armed its recognition lapses and Hold Back ends
+# (te_pa_osa_stage_after). A change for WHY 1, 2, 5 or 6 writes its ledger line (360 to 365) with its militancy and
+# reason, and a player hears of it: the stage events at a rise by its readings to Underground or Armed, else a feed
+# notice (te_pa_org_stage_notice); a defeat and a rise to power write their own lines (367, 368) where they are called.
+# The first 200 changes in a game are logged for the soak (te_pa_org_stage_log, TE_ORG_STAGE). A TO equal to its stage still
 # resets the readings and stamps nothing.
 # What a caller may rely on (A1b's Ban, Come Into the Open, Lay Down Arms; the review of PR #2249):
 #   - a ban (WHY 2) is a floor: it raises a stage below TO to TO and leaves a stage at or above TO as it is, with no
 #     line, no notice and its readings kept (a ban on an Armed organization changes nothing);
 #   - while its movement's uprising has frozen it (te_pa_org_frozen) no reason moves it, its uprising's own ends
 #     excepted (3 a defeat, 4 power): the call changes nothing and writes nothing.
+# It stages its from, to and reason and reads them, so a call a button's or an option's hover walks goes behind a
+# click-only marker (A1b's te_pa_osa_stage_click), or the walk reads them unset every frame the hover shows.
 te_pa_org_stage_set = {
 	set_variable = { name = te_pa_org_from value = te_pa_v_stage }
 	set_variable = { name = te_pa_org_to value = $TO$ }
@@ -202,12 +208,15 @@ te_pa_org_stage_set = {
 			set_variable = { name = te_pa_stage_month value = te_history_month_index }
 			te_pa_org_holdings_move = yes
 			te_pa_org_stage_log = yes
+			# A1b (§ 21.17): at Underground or Armed its recognition lapses and Hold Back ends (te_pa_osa_stage_after).
+			te_pa_osa_stage_after = yes
 			if = {
 				limit = {
 					OR = {
 						var:te_pa_org_why = 1
 						var:te_pa_org_why = 2
 						var:te_pa_org_why = 5
+						var:te_pa_org_why = 6
 					}
 				}
 				# the line's code: up 358 + the stage reached (360 to 362), down 366 less it (363 to 365)
@@ -250,20 +259,14 @@ te_pa_org_stage_set = {
 					set_variable = { name = te_pa_l_why value = scope:te_pa_org_ledger_mv.var:te_pa_org_why }
 				}
 				remove_variable = te_pa_org_verb
+				# A player's: the stage events at a rise by its readings to Underground (te_pa_org.1) or to Armed
+				# (te_pa_org.2), each naming the largest term, after the line and in place of the feed notice, which any
+				# other change posts (A1b, § 8.5: te_pa_org_stage_notice, their one call site); an AI government answers
+				# by its quarter (§ 15).
 				if = {
 					limit = { scope:te_pa_home = { is_ai = no } }
-					save_scope_as = te_pa_note_mv
-					if = {
-						limit = { var:te_pa_org_to > var:te_pa_org_from }
-						scope:te_pa_home = { post_notification = te_pa_org_stage_up }
-					}
-					else = {
-						scope:te_pa_home = { post_notification = te_pa_org_stage_down }
-					}
+					te_pa_org_stage_notice = yes
 				}
-				# A1b (§ 8.5): the stage events go here, a player's popup at a rise to Underground (te_pa_org.1) or to Armed
-				# (te_pa_org.2), each naming the largest term, after the line and in place of the notice; an AI government
-				# answers by its quarter (§ 15). This is their one call site.
 			}
 		}
 		te_pa_drop = { VAR = te_pa_stage_up_n }
@@ -481,6 +484,8 @@ te_pa_org_month = {
 		te_pa_org_uprising_lost = yes
 		te_pa_row_sync = yes
 	}
+	# A1b (§ 21.6): a case's verdict and a Sweep's end, when their months are up (te_pa_osa_month).
+	te_pa_osa_month = yes
 }
 
 # Political movement scope, an organization whose movement's uprising has ended with its government standing (§ 9.2):
@@ -511,7 +516,7 @@ te_pa_org_uprising_lost = {
 # own civil_war_type_var is gone by on_civil_war_won's children, the soak of 2026-12-02) takes power (§ 9.2): its
 # organization's waiting record, in the
 # winner's mirror, is set Moderate with its readings reset, its Grievance 0, and its outrage, ban, pledge, immunity and
-# uprising cleared, so whenever its movement forms there again it comes back so; and a mark the next attach reads for
+# uprising cleared, with the fallen government's other actions against it (A1b's case, Sweep, inquiry and the rest), so whenever its movement forms there again it comes back so; and a mark the next attach reads for
 # the line and the self-check (te_pa_org_took_power_read), with te_pa_org_took_any on the country so an attach looks
 # for it only then. A type with no organization (no te_pa_mam_stage_<type>) is left as it is.
 te_pa_org_took_power_mark = {
@@ -540,6 +545,19 @@ te_pa_org_took_power_mark = {
 		te_pa_drop = { VAR = te_pa_mam_org_deal_until_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_immune_until_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_cw_$MV$ }
+		# A1b's marks of the fallen government's actions against it: a case and a Sweep under way (the month would
+		# decide or close them against the party in power), an inquiry, the repression points they added, Hold Back,
+		# the ban's backlash (the quarter would give the movement its modifier back) and free-ban flag, a broken
+		# pledge's mark and the AI pairing's suppression mark. The once-in-N stamps and its own Rally stay.
+		te_pa_drop = { VAR = te_pa_mam_org_case_end_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_sweep_until_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_inquiry_until_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_repress_pts_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_hold_until_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_backlash_until_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_ban_free_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_broke_month_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_ai_supp_$MV$ }
 		# te_pa_org_took_any counts the types whose mark waits, so one type's read leaves another's to its own attach
 		if = {
 			limit = { NOT = { has_variable = te_pa_mam_took_power_$MV$ } }
@@ -651,6 +669,50 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_dy TO = te_pa_r_org_dy }
 	te_pa_org_row_secret = { H = cell }
 	te_pa_org_row_secret = { H = arm }
+	# A1b (§ 16): its flavor (Hold Back's name), the chips (banned, recognized, a pledge running), its movement's
+	# bolstering and suppression (read only beside the posture), the requests' prices, and the state's actions' figures
+	# (its exposure chance, a case's chance, the months left of a case, a Sweep, an inquiry, Hold Back, a pledge and an
+	# immunity, its answer to terms, what a ban would cost in legitimacy); te_pa_osa_values.txt.
+	scope:te_pa_sync_firm = {
+		save_scope_value_as = { name = te_pa_r_oflav_now value = te_pa_gen_org_flavor }
+		save_scope_value_as = { name = te_pa_r_obanned_now value = te_pa_osa_row_banned }
+		save_scope_value_as = { name = te_pa_r_orecog_now value = te_pa_osa_row_recog }
+		save_scope_value_as = { name = te_pa_r_opledge_now value = te_pa_osa_row_pledge }
+		save_scope_value_as = { name = te_pa_r_obolst_now value = te_pa_osa_row_bolst }
+		save_scope_value_as = { name = te_pa_r_osuppr_now value = te_pa_osa_row_suppr }
+		save_scope_value_as = { name = te_pa_r_ofv_hold_now value = te_pa_ofv_price_hold }
+		save_scope_value_as = { name = te_pa_r_ofv_open_now value = te_pa_ofv_price_open }
+		save_scope_value_as = { name = te_pa_r_ofv_arms_now value = te_pa_ofv_price_arms }
+		save_scope_value_as = { name = te_pa_r_oexpose_now value = te_pa_org_expose_value }
+		save_scope_value_as = { name = te_pa_r_ocase_now value = te_pa_osa_case_chance }
+		save_scope_value_as = { name = te_pa_r_ocase_left_now value = te_pa_osa_row_case_left }
+		save_scope_value_as = { name = te_pa_r_osweep_left_now value = te_pa_osa_row_sweep_left }
+		save_scope_value_as = { name = te_pa_r_oinq_left_now value = te_pa_osa_row_inquiry_left }
+		save_scope_value_as = { name = te_pa_r_ohold_left_now value = te_pa_osa_row_hold_left }
+		save_scope_value_as = { name = te_pa_r_odeal_left_now value = te_pa_osa_row_deal_left }
+		save_scope_value_as = { name = te_pa_r_oimmune_left_now value = te_pa_osa_row_immune_left }
+		save_scope_value_as = { name = te_pa_r_oterms_now value = te_pa_org_terms_value }
+		save_scope_value_as = { name = te_pa_r_oban_legit_now value = te_pa_osa_row_ban_legit }
+	}
+	set_variable = { name = te_pa_r_oflav value = scope:te_pa_r_oflav_now }
+	set_variable = { name = te_pa_r_obanned value = scope:te_pa_r_obanned_now }
+	set_variable = { name = te_pa_r_orecog value = scope:te_pa_r_orecog_now }
+	set_variable = { name = te_pa_r_opledge value = scope:te_pa_r_opledge_now }
+	set_variable = { name = te_pa_r_obolst value = scope:te_pa_r_obolst_now }
+	set_variable = { name = te_pa_r_osuppr value = scope:te_pa_r_osuppr_now }
+	set_variable = { name = te_pa_r_ofv_hold value = scope:te_pa_r_ofv_hold_now }
+	set_variable = { name = te_pa_r_ofv_open value = scope:te_pa_r_ofv_open_now }
+	set_variable = { name = te_pa_r_ofv_arms value = scope:te_pa_r_ofv_arms_now }
+	set_variable = { name = te_pa_r_oexpose value = scope:te_pa_r_oexpose_now }
+	set_variable = { name = te_pa_r_ocase value = scope:te_pa_r_ocase_now }
+	set_variable = { name = te_pa_r_ocase_left value = scope:te_pa_r_ocase_left_now }
+	set_variable = { name = te_pa_r_osweep_left value = scope:te_pa_r_osweep_left_now }
+	set_variable = { name = te_pa_r_oinq_left value = scope:te_pa_r_oinq_left_now }
+	set_variable = { name = te_pa_r_ohold_left value = scope:te_pa_r_ohold_left_now }
+	set_variable = { name = te_pa_r_odeal_left value = scope:te_pa_r_odeal_left_now }
+	set_variable = { name = te_pa_r_oimmune_left value = scope:te_pa_r_oimmune_left_now }
+	set_variable = { name = te_pa_r_oterms value = scope:te_pa_r_oterms_now }
+	set_variable = { name = te_pa_r_oban_legit value = scope:te_pa_r_oban_legit_now }
 }
 
 # Row (container) scope, te_pa_org_row_copy: holding H's strength, ceiling, upkeep and trend as the state knows them,

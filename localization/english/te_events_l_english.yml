@@ -6654,6 +6654,26 @@
  te_pa.5.t:0 "Charters Under the New Law"
 
 #
+# TE_PA_ORG
+#
+ te_pa_org.1.a:0 "Open an inquiry. We need to know who runs it now."
+ te_pa_org.1.b:0 "Offer them terms before this goes any further."
+ te_pa_org.1.c:0 "Ban it outright."
+ te_pa_org.1.d:0 "The organization of the [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] has gone underground. Its offices have closed, and the people who kept them now work in small groups that know little of one another. Its leaders no longer show their faces. Until part of its network is uncovered, no court can bring a case against them."
+ te_pa_org.1.e:0 "Leave it be for now."
+ te_pa_org.1.f:0 "The secretary cleared the office in an afternoon. She took the letters out of the drawers in bundles, read the first lines of each, and put most of them in the stove. The register of members went into a sack with the cash box. She left the chairs, the table and the picture on the wall. When the stove had burned down she raked the ashes, locked the door and pushed the key back under it."
+ te_pa_org.1.f_union:0 "Instructions from the union's central committee to its branch secretaries:\n\nBurn the membership rolls. If they are seized, every name on them can be found.\nCollect dues by hand from members you know, and write down only the total.\nDo not meet in the same room twice in a month, so that no landlord can be pressed to say who comes.\nA member who is arrested says they left the union last year. Nobody will hold it against them.\nKeep the strike fund apart from the dues. It belongs to the members, and they will need it."
+ te_pa_org.1.t:0 "Gone Underground"
+ te_pa_org.2.a:0 "Order a sweep of its network."
+ te_pa_org.2.b:0 "Declare emergency measures."
+ te_pa_org.2.c:0 "Offer them terms to put the weapons down."
+ te_pa_org.2.d:0 "The organization of the [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] has taken up arms. It now keeps an armed wing, answerable to its own leaders and not to any law. Its members have bought or taken weapons, and some of them have learned to use them."
+ te_pa_org.2.e:0 "We will not act yet."
+ te_pa_org.2.f:0 "Remarks heard in the capital in the week the news spread.\n\n\"The shop on the corner has put bars on its windows, and the baker opposite says he will do the same.\"\n\n\"I gave them money when they were collecting for the families. I would not give it now.\"\n\n\"My son goes to their meetings. I have told him not to bring anything home.\"\n\n\"My landlord says he will sell the building and go to his sister's in the country before any shooting starts.\""
+ te_pa_org.2.f_union:0 "\"You are my brother, so I will tell you and nobody else. I have joined the squads. We drill on Sundays past the gravel pits, twenty of us, with what guns the committee could buy. I did not join to start anything. If men are sent to break a picket, or soldiers, I want someone on our side who can stand their ground.\""
+ te_pa_org.2.t:0 "Under Arms"
+
+#
 # TE_PB_SUMMIT
 #
  te_pb_summit.1.a:0 "Reaffirm what binds us together."

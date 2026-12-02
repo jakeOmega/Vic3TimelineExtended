@@ -1,0 +1,1396 @@
+﻿# Private Actors: what a government can do to an organization and ask of it, what an organization does at its turn, and
+# an AI government's handling (the organizations design, docs/superpowers/specs/2026-12-01-pa-organizations-design.md
+# § 9.1, § 10.1 to § 10.5, § 15, § 21.6, § 21.7, § 21.9, § 21.11, § 21.12, § 21.14, § 21.17; slice A1b;
+# docs/systems/mod_systems/private_actors.md § Organizations). Values in te_pa_osa_values.txt, triggers in
+# te_pa_osa_triggers.txt, the buttons in te_pa_osa_sguis.txt, the stage events in events/te_pa_org_events.txt.
+#
+# Names: te_pa_osa_ a state action (pa_identity_audit reads each, and everything it reaches, under its strictest rule:
+# no culture, religion, homeland or acceptance read at all, § 13.4 (b)); te_pa_ofv_ a request for Favor; te_pa_orgv_ a
+# verb of the organization's own (Rally); te_pa_org_ the organization's own steps.
+#
+# Each action and request is political movement scope (THIS the organization), with scope:te_pa_home its country, the
+# government acting (ROOT: a button's, an event option's or the AI's quarter), and saves the organization as
+# scope:te_pa_act_firm, which its cost reads (te_pa_ma_sa_cost, the firms' te_pa_sa_cost's own). Called from the buttons
+# (te_pa_osa_<x>_sgui), the stage events' options (te_pa_org.1, .2) and te_pa_org_ai_quarter alike: no effect differs
+# by is_ai.
+#
+# The record's fields this slice writes (private_actors_config: ORG_RECORD_READ, ORG_RECORD_STATE, MA_MONTH_STAMPS;
+# MA_STAGED_FIELDS for te_pa_org_won and te_pa_org_cut, removed by the effect that writes them):
+#   te_pa_org_banned (the ban's month), te_pa_org_ban_free (1: banned within a year of a defeated uprising, § 9.2)
+#   te_pa_org_recog (recognition's month), te_pa_org_recog_fv_month, te_pa_org_lift_fv_month (the once-in-ten rules)
+#   te_pa_org_inquiry_until, te_pa_org_case_end, te_pa_org_immune_until, te_pa_org_convict_month (the case, § 21.6)
+#   te_pa_org_sweep_until, te_pa_org_repress_pts (the Sweep, and repress' fading part, § 21.2)
+#   te_pa_org_cell_known, te_pa_org_arm_known (an exposure's month, § 21.7)
+#   te_pa_org_hold_until, te_pa_org_deal_until (Hold Back, an amnesty's pledge), te_pa_org_terms_month,
+#   te_pa_org_broke_month (the government's broken pledge), te_pa_org_outrage, te_pa_org_outrage_month (its outrage)
+#   te_pa_org_rally_until, te_pa_org_backlash_until (untimed modifiers on the movement, § 21.9)
+#   te_pa_org_ai_supp (1 while an AI government's pairing has suppressed its movement, § 15 step 2)
+# and on the country: te_pa_c_emergency (the month Emergency Measures were set), te_pa_c_em_none_since (the month none
+# was Armed while they stand), and the refresh's te_pa_c_armed_n, te_pa_c_banned_n, te_pa_c_violence, te_pa_c_ban_legit,
+# te_pa_c_sweep_auth (te_pa_osa_refresh).
+#
+# Ledger lines (te_pa_ledger_line; § 21.20's 370 to 399 for the actions and requests; a Rally, yearly for nearly every
+# open organization, writes none, so the ledger keeps room for what does not happen to every actor):
+#   370 an inquiry is opened          371 recognized                   372 its recognition revoked
+#   373 banned                        374 its ban lifted               375 prosecuted (the chance)
+#   376 convicted                     377 acquitted                    378 swept (the first cut)
+#   379 its network exposed           380 its armed wing exposed       381 Emergency Measures declared
+#   382 Emergency Measures lifted     383 accepts terms                384 refuses terms
+#   385 holds back (the price)        387 lays down its arms (the price) 388 the government breaks its pledge
+#   389 its recognition lapses
+# Come Into the Open writes its stage line (364, at the government's request) and no line of its own.
+
+# ---------------------------------------------------------------------------
+# The cost (§ 10.5): the firms' te_pa_sa_cost for an organization, the chassis's executive dispatcher converted
+# ---------------------------------------------------------------------------
+
+# Political movement scope, the organization acted on (scope:te_pa_act_firm), ROOT the government. SIZE full or half.
+# The firms' cost by Standing, with its group as the backers (the interest group it influences most, te_pa_ma_ig): above
+# te_pa_sa_cost_line, that group's approval (te_pa_sa_backers_apply's literal rungs, five years) and radicals in its seat
+# (the capital); at or below, loyalists there.
+te_pa_ma_sa_cost = {
+	custom_tooltip = te_pa_osa_cost_tt
+	if = {
+		limit = { te_pa_sa_backers_$SIZE$ < 0.5 }
+		custom_tooltip = te_pa_osa_no_approval_tt
+	}
+	if = {
+		limit = { te_pa_v_stand > te_pa_sa_cost_line }
+		var:te_pa_ma_ig ?= { te_pa_sa_backers_apply = { SIZE = $SIZE$ } }
+		var:te_pa_seat ?= {
+			if = {
+				limit = { owner ?= root }
+				add_radicals_in_state = { value = te_pa_sa_radicals_$SIZE$ }
+			}
+		}
+	}
+	else = {
+		var:te_pa_seat ?= {
+			if = {
+				limit = { owner ?= root }
+				add_loyalists_in_state = { value = te_pa_sa_loyalists_$SIZE$ }
+			}
+		}
+	}
+}
+
+# Political movement scope: the governing groups whose stance on its Demand (its movement's most desired law) is below
+# neutral, as the temporary list te_pa_osa_hostile, which the caller charges (Recognize's two points, accepted terms'
+# three: each its own static modifier, named in the caller, so the teardown's test reads every name applied). With no
+# Demand, none. A group's earlier copy is replaced, so two actions in its span cost the one term again.
+te_pa_osa_hostile_govt = {
+	clear_saved_scope = te_pa_osa_law
+	most_desired_law ?= { save_scope_as = te_pa_osa_law }
+	if = {
+		limit = { exists = scope:te_pa_osa_law }
+		scope:te_pa_home = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = {
+						law = scope:te_pa_osa_law
+						value < neutral
+					}
+				}
+				add_to_temporary_list = te_pa_osa_hostile
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# A broken pledge (§ 10.2, § 21.17): Prosecute, Sweep or Ban while an amnesty's pledge runs
+# ---------------------------------------------------------------------------
+
+# Political movement scope. Where its pledge runs: Grievance +2, Favor -30, outrage +15 (its month stamped), the
+# government's breach marked (te_pa_org_broke_month: its terms value is 20 lower for ten years), the pledge ended, a
+# ledger line. The hover says so first, in its own line.
+te_pa_osa_breach_if = {
+	if = {
+		limit = { te_pa_osa_pledge_running = yes }
+		custom_tooltip = {
+			text = te_pa_osa_breach_tt
+			if = {
+				limit = { NOT = { has_variable = te_pa_griev } }
+				set_variable = { name = te_pa_griev value = 0 }
+			}
+			change_variable = { name = te_pa_griev add = te_pa_osa_breach_griev }
+			te_pa_favor_set = { BY = te_pa_fv_by_obreach WHY = lost }
+			set_variable = { name = te_pa_org_outrage value = te_pa_osa_outrage_after_breach }
+			set_variable = { name = te_pa_org_outrage_month value = te_history_month_index }
+			set_variable = { name = te_pa_org_broke_month value = te_history_month_index }
+			remove_variable = te_pa_org_deal_until
+			te_pa_ledger_firm = { VERB = 388 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The state's actions (§ 10.5)
+# ---------------------------------------------------------------------------
+
+# Inquiry: a year of +30 on its exposure chance (read at its turn's roll and a Sweep's), for half the cost.
+te_pa_osa_inquiry = {
+	save_scope_as = te_pa_act_firm
+	custom_tooltip = {
+		text = te_pa_osa_inquiry_does_tt
+		set_variable = { name = te_pa_org_inquiry_until value = te_pa_osa_inquiry_end }
+	}
+	te_pa_ma_sa_cost = { SIZE = half }
+	hidden_effect = {
+		te_pa_ledger_firm = { VERB = 370 }
+		te_pa_row_sync = yes
+	}
+}
+
+# Recognize: recog (militancy -15, its open body's ceiling +10, Standing's neutral +15), Connections +10, Favor +15 once
+# in ten years. The governing groups whose stance on its Demand is below neutral: -2 approval for five years.
+te_pa_osa_recognize = {
+	save_scope_as = te_pa_act_firm
+	custom_tooltip = {
+		text = te_pa_osa_recognize_does_tt
+		te_pa_osa_recog_core = yes
+	}
+	custom_tooltip = {
+		text = te_pa_osa_recognize_cost_tt
+		te_pa_osa_hostile_govt = yes
+		every_in_list = {
+			list = te_pa_osa_hostile
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_recog_cost }
+			add_modifier = { name = te_pa_osa_recog_cost days = normal_modifier_time }
+		}
+	}
+	hidden_effect = {
+		te_pa_ledger_firm = { VERB = 371 }
+		te_pa_row_sync = yes
+	}
+}
+# Recognition itself, also accepted terms' (te_pa_org_terms_settle): the mark, Connections, and Favor once in ten years.
+te_pa_osa_recog_core = {
+	set_variable = { name = te_pa_org_recog value = te_history_month_index }
+	te_pa_conn_set = { TO = te_pa_osa_conn_after_recog WHY = ev }
+	if = {
+		limit = { te_pa_osa_v_recog_fv <= te_pa_osa_since_120 }
+		te_pa_favor_set = { BY = te_pa_osa_recog_fv WHY = earned }
+		set_variable = { name = te_pa_org_recog_fv_month value = te_history_month_index }
+	}
+}
+
+# Revoke: Grievance +2, Favor -30.
+te_pa_osa_revoke = {
+	save_scope_as = te_pa_act_firm
+	custom_tooltip = {
+		text = te_pa_osa_revoke_does_tt
+		remove_variable = te_pa_org_recog
+		if = {
+			limit = { NOT = { has_variable = te_pa_griev } }
+			set_variable = { name = te_pa_griev value = 0 }
+		}
+		change_variable = { name = te_pa_griev add = te_pa_osa_revoke_griev }
+		te_pa_favor_set = { BY = te_pa_fv_by_orevoke WHY = lost }
+	}
+	hidden_effect = {
+		te_pa_ledger_firm = { VERB = 372 }
+		te_pa_row_sync = yes
+	}
+}
+
+# Recognition lapses (§ 21.17): at Underground or a ban, a line and no Revoke cost.
+te_pa_osa_recog_lapse = {
+	if = {
+		limit = { has_variable = te_pa_org_recog }
+		remove_variable = te_pa_org_recog
+		te_pa_ledger_firm = { VERB = 389 }
+	}
+}
+
+# Ban: the mark (repress +20, dues halved, its open body closed: te_pa_org_open_org), Underground at least at once
+# (te_pa_org_stage_set's floor, WHY 2: an Armed organization stays Armed), its open body's strength half to its network
+# (the stage change's holdings move), Favor halved, recognition lapsed, and its movement's activism +0.05 for two years
+# (te_pa_org_backlash, untimed with a stamp, § 21.9). Within a year of a defeated uprising it costs no legitimacy
+# (te_pa_org_ban_free). The costs: legitimacy for two years by the speech law (te_pa_osa_refresh, the one site), and its
+# group -3 approval for five years. A running pledge is broken first.
+te_pa_osa_ban = {
+	save_scope_as = te_pa_act_firm
+	te_pa_osa_breach_if = yes
+	custom_tooltip = {
+		text = te_pa_osa_ban_does_tt
+		te_pa_osa_recog_lapse = yes
+		set_variable = { name = te_pa_org_banned value = te_history_month_index }
+		if = {
+			limit = { te_pa_osa_v_free_ban > te_history_month_index }
+			set_variable = { name = te_pa_org_ban_free value = 1 }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_org_ban_free }
+		}
+		te_pa_favor_set = { BY = te_pa_fv_by_oban WHY = lost }
+		set_variable = { name = te_pa_org_backlash_until value = te_pa_osa_backlash_end }
+		remove_modifier = te_pa_org_backlash
+		add_modifier = { name = te_pa_org_backlash }
+		te_pa_ledger_firm = { VERB = 373 }
+		te_pa_osa_stage_click = { TO = 3 WHY = 2 }
+	}
+	if = {
+		limit = { has_variable = te_pa_org_ban_free }
+		custom_tooltip = te_pa_osa_ban_free_tt
+	}
+	else = {
+		custom_tooltip = te_pa_osa_ban_legit_tt
+	}
+	custom_tooltip = {
+		text = te_pa_osa_ban_cost_tt
+		var:te_pa_ma_ig ?= {
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_ban_cost }
+			add_modifier = { name = te_pa_osa_ban_cost days = normal_modifier_time }
+		}
+	}
+	hidden_effect = {
+		scope:te_pa_home = { te_pa_osa_refresh = yes }
+		te_pa_row_sync = yes
+	}
+}
+
+# Lift the Ban: the mark gone (the floor with it: the stage falls by the readings, § 8.4), Favor +10 once in ten years.
+# The legitimacy its ban cost ends at the next refresh.
+te_pa_osa_lift = {
+	save_scope_as = te_pa_act_firm
+	custom_tooltip = {
+		text = te_pa_osa_lift_does_tt
+		remove_variable = te_pa_org_banned
+		te_pa_drop = { VAR = te_pa_org_ban_free }
+		if = {
+			limit = { te_pa_osa_v_lift_fv <= te_pa_osa_since_120 }
+			te_pa_favor_set = { BY = te_pa_osa_lift_fv WHY = earned }
+			set_variable = { name = te_pa_org_lift_fv_month value = te_history_month_index }
+		}
+	}
+	hidden_effect = {
+		te_pa_ledger_firm = { VERB = 374 }
+		scope:te_pa_home = { te_pa_osa_refresh = yes }
+		te_pa_row_sync = yes
+	}
+}
+
+# Prosecute (§ 21.6): a twelve-month case on the firms' clock (te_pa_case_end_value), a month stamp on the record (no
+# days = on a movement), its verdict at the month's walk (te_pa_osa_case_month). repress +5 at its start. Full cost. A
+# running pledge is broken first.
+te_pa_osa_prosecute = {
+	save_scope_as = te_pa_act_firm
+	te_pa_osa_breach_if = yes
+	custom_tooltip = {
+		text = te_pa_osa_prosecute_does_tt
+		set_variable = { name = te_pa_org_case_end value = te_pa_case_end_value }
+		set_variable = { name = te_pa_org_repress_pts value = te_pa_osa_repress_after_step }
+	}
+	te_pa_ma_sa_cost = { SIZE = full }
+	hidden_effect = {
+		save_scope_value_as = { name = te_pa_l_size value = te_pa_osa_case_chance }
+		te_pa_ledger_firm = { VERB = 375 }
+		te_pa_row_sync = yes
+	}
+}
+
+# Political movement scope, the month's walk (te_pa_org_month): a case whose twelve months are up is decided at the
+# chance then (te_pa_osa_case_chance). Won: org and cell halved, the armed wing to 0 (held there five years by the
+# conviction, te_pa_org_open_arm), the conviction's month (the convict term, -15 militancy fading over three years),
+# Grievance +1. Lost: immune five years, Standing +10, Grievance +1. A player hears the verdict in a feed notice.
+te_pa_osa_case_verdict = {
+	remove_variable = te_pa_org_case_end
+	set_variable = { name = te_pa_org_won value = 0 }
+	random = {
+		chance = te_pa_osa_case_chance
+		set_variable = { name = te_pa_org_won value = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_pa_griev } }
+		set_variable = { name = te_pa_griev value = 0 }
+	}
+	change_variable = { name = te_pa_griev add = te_pa_osa_case_griev }
+	save_scope_as = te_pa_note_mv
+	if = {
+		limit = { var:te_pa_org_won = 1 }
+		if = {
+			limit = { te_pa_v_org > 0 }
+			set_variable = { name = te_pa_org value = te_pa_org_half_org }
+		}
+		if = {
+			limit = { te_pa_v_cell > 0 }
+			set_variable = { name = te_pa_cell value = te_pa_org_half_cell }
+		}
+		te_pa_org_h_zero = { H = arm }
+		set_variable = { name = te_pa_org_convict_month value = te_history_month_index }
+		te_pa_ledger_firm = { VERB = 376 }
+		scope:te_pa_home = {
+			if = {
+				limit = { is_ai = no }
+				post_notification = te_pa_osa_verdict_won
+			}
+		}
+	}
+	else = {
+		set_variable = { name = te_pa_org_immune_until value = te_pa_osa_immune_end }
+		te_pa_stand_set = { TO = te_pa_osa_stand_after_acquit }
+		te_pa_ledger_firm = { VERB = 377 }
+		scope:te_pa_home = {
+			if = {
+				limit = { is_ai = no }
+				post_notification = te_pa_osa_verdict_lost
+			}
+		}
+	}
+	remove_variable = te_pa_org_won
+}
+
+# Sweep: six months. At its start each secret holding rolls exposure at its chance +40, the network and the wing lose
+# 30 (45 under Emergency Measures), radicals 0.01 in the country, repress +5; at its end 10 more (15). Authority 100
+# held while it runs (te_pa_osa_sweep_auth, te_pa_osa_refresh); under Right of Assembly the Intelligentsia -2 approval
+# for three years, under Protected Speech that and legitimacy -5 for three years. A running pledge is broken first.
+te_pa_osa_sweep = {
+	save_scope_as = te_pa_act_firm
+	te_pa_osa_breach_if = yes
+	custom_tooltip = {
+		text = te_pa_osa_sweep_does_tt
+		set_variable = { name = te_pa_org_sweep_until value = te_pa_osa_sweep_end }
+		te_pa_osa_expose_roll = { H = cell VERB = 379 CHANCE = te_pa_org_expose_sweep_value }
+		te_pa_osa_expose_roll = { H = arm VERB = 380 CHANCE = te_pa_org_expose_sweep_value }
+		save_scope_value_as = { name = te_pa_l_size value = te_pa_osa_sweep_cut_start_value }
+		# the cut behind a click-only marker (tooltip_walk_variable_audit): it stages te_pa_org_cut and reads it, and the
+		# hover's walk writes nothing (te_pa_osa_sweep_does_tt says what it does)
+		set_variable = te_pa_osa_click
+		if = {
+			limit = { has_variable = te_pa_osa_click }
+			remove_variable = te_pa_osa_click
+			te_pa_osa_cut = { CUT = te_pa_osa_sweep_cut_start_value }
+		}
+		set_variable = { name = te_pa_org_repress_pts value = te_pa_osa_repress_after_step }
+		te_pa_ledger_firm = { VERB = 378 }
+		scope:te_pa_home = { add_radicals = { value = te_pa_osa_sweep_radicals } }
+	}
+	custom_tooltip = te_pa_osa_sweep_authority_cost_tt
+	scope:te_pa_home = {
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_right_of_assembly
+					has_law = law_type:law_protected_speech
+				}
+			}
+			custom_tooltip = {
+				text = te_pa_osa_sweep_ig_cost_tt
+				ig:ig_intelligentsia ?= {
+					remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_sweep_cost }
+					add_modifier = { name = te_pa_osa_sweep_cost days = te_pa_osa_three_years }
+				}
+			}
+		}
+		if = {
+			limit = { has_law = law_type:law_protected_speech }
+			custom_tooltip = {
+				text = te_pa_osa_sweep_legit_tt
+				remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_sweep_legit }
+				add_modifier = { name = te_pa_osa_sweep_legit days = te_pa_osa_three_years }
+			}
+		}
+	}
+	hidden_effect = {
+		scope:te_pa_home = { te_pa_osa_refresh = yes }
+		te_pa_row_sync = yes
+	}
+}
+# A Sweep's end at the month's walk: 10 more off the network and the wing (15 under Emergency Measures); its authority
+# is released at the refresh.
+te_pa_osa_sweep_close = {
+	remove_variable = te_pa_org_sweep_until
+	te_pa_osa_cut = { CUT = te_pa_osa_sweep_cut_end_value }
+}
+# The network and the wing lose CUT (a value in the organization's scope, staged here as te_pa_org_cut for the
+# after-cut values), each never below 0; a holding at 0 is closed.
+te_pa_osa_cut = {
+	set_variable = { name = te_pa_org_cut value = $CUT$ }
+	if = {
+		limit = { te_pa_v_cell > 0 }
+		set_variable = { name = te_pa_cell value = te_pa_osa_cell_after_cut }
+		if = {
+			limit = { te_pa_v_cell <= 0 }
+			te_pa_org_h_zero = { H = cell }
+		}
+	}
+	if = {
+		limit = { te_pa_v_arm > 0 }
+		set_variable = { name = te_pa_arm value = te_pa_osa_arm_after_cut }
+		if = {
+			limit = { te_pa_v_arm <= 0 }
+			te_pa_org_h_zero = { H = arm }
+		}
+	}
+	remove_variable = te_pa_org_cut
+}
+
+# The exposure roll (§ 21.7): a holding H it holds in secret is exposed at CHANCE (a value in its scope): known for three
+# years (te_pa_org_<H>_known, which opens Prosecute and Sweep against it and shows the holding on its page), a ledger
+# line (VERB, 379 the network, 380 the wing). Slice A2 and B's secret acts are named to it here when they come
+# (authorship, § 21.7): it has none in A1b.
+te_pa_osa_expose_roll = {
+	if = {
+		limit = { te_pa_osa_secret_held = { H = $H$ } }
+		random = {
+			chance = $CHANCE$
+			set_variable = { name = te_pa_org_$H$_known value = te_history_month_index }
+			te_pa_ledger_firm = { VERB = $VERB$ }
+		}
+	}
+}
+
+# Offer Terms (§ 10.5, § 15): once in two years, while no pledge runs, at Underground or Armed. In A1b the answer is
+# settled at once by its terms value (te_pa_org_terms_answer): 50 or more, accepted (te_pa_org_terms_settle), else
+# refused (te_pa_org_terms_break).
+# Where slice A2 attaches the talks (§ 10.8): it replaces the one call of te_pa_org_terms_answer below with the talks'
+# opening; the talks' last round calls te_pa_org_terms_settle (accepted, with the asks the government kept) or
+# te_pa_org_terms_break (broken off, where A2 adds its Grievance +1, outrage +5 and two years' wait). Its Demand's law
+# pledge goes into te_pa_org_terms_settle where marked, and te_pa_org_terms_demand_term becomes 15 for an offer that
+# takes the Demand up.
+te_pa_osa_terms = {
+	save_scope_as = te_pa_act_firm
+	custom_tooltip = {
+		text = te_pa_osa_terms_does_tt
+		set_variable = { name = te_pa_org_terms_month value = te_history_month_index }
+		te_pa_org_terms_answer = yes
+	}
+	hidden_effect = {
+		te_pa_row_sync = yes
+	}
+}
+te_pa_org_terms_answer = {
+	if = {
+		limit = { te_pa_org_terms_value >= te_pa_org_terms_line }
+		te_pa_org_terms_settle = yes
+	}
+	else = {
+		te_pa_org_terms_break = yes
+	}
+}
+# Accepted (§ 10.5): as Lay Down Arms with no Favor spent (its wing to 0, Underground if banned else Militant, five
+# years' pledge), and Recognition where the offer gives it (a Union, National or Reform organization not banned). The
+# costs: the governing groups hostile to its program -3 approval for five years; legitimacy -5 for five years where it
+# has attacked civilians (slice B's te_pa_org_deed_month).
+te_pa_org_terms_settle = {
+	save_scope_as = te_pa_note_mv
+	te_pa_ledger_firm = { VERB = 383 }
+	if = {
+		limit = { te_pa_osa_terms_recognizes = yes }
+		te_pa_osa_recog_core = yes
+	}
+	# A2: its Demand's law pledge (a kind 3 grant's, § Politics at Home) goes here.
+	te_pa_org_arms_core = { WHY = 6 }
+	te_pa_osa_hostile_govt = yes
+	every_in_list = {
+		list = te_pa_osa_hostile
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_terms_cost }
+		add_modifier = { name = te_pa_osa_terms_cost days = normal_modifier_time }
+	}
+	if = {
+		limit = { has_variable = te_pa_org_deed_month }
+		scope:te_pa_home = {
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_terms_legit }
+			add_modifier = { name = te_pa_osa_terms_legit days = normal_modifier_time }
+		}
+	}
+	scope:te_pa_home = {
+		if = {
+			limit = { is_ai = no }
+			post_notification = te_pa_osa_terms_yes
+		}
+	}
+}
+# Refused: the two years' wait (te_pa_org_terms_month), a line.
+te_pa_org_terms_break = {
+	save_scope_as = te_pa_note_mv
+	te_pa_ledger_firm = { VERB = 384 }
+	scope:te_pa_home = {
+		if = {
+			limit = { is_ai = no }
+			post_notification = te_pa_osa_terms_no
+		}
+	}
+}
+
+# Lay Down Arms' and accepted terms' core (§ 10.2): the armed wing to 0, Underground if banned else Militant (WHY 5 a
+# request, 6 the government's terms: the stage line says which), the amnesty's pledge for five years
+# (te_pa_org_deal_until: the deal term holds militancy down, and Prosecute, Sweep or Ban while it runs break it).
+te_pa_org_arms_core = {
+	te_pa_org_h_zero = { H = arm }
+	set_variable = { name = te_pa_org_deal_until value = te_pa_osa_deal_end }
+	if = {
+		limit = { has_variable = te_pa_org_banned }
+		te_pa_osa_stage_click = { TO = 3 WHY = $WHY$ }
+	}
+	else = {
+		te_pa_osa_stage_click = { TO = 2 WHY = $WHY$ }
+	}
+}
+
+# Political movement scope: te_pa_org_stage_set = { TO WHY } from an action, a request or accepted terms, behind a
+# click-only marker (tooltip_walk_variable_audit): the stage change stages its from, to and reason and reads them, and a
+# button's or an option's hover walks its effect writing nothing, so the walk would read them unset every frame. The
+# caller's custom_tooltip says what the change does; the click, the event's choice and the AI's quarter run it.
+te_pa_osa_stage_click = {
+	set_variable = te_pa_osa_click
+	if = {
+		limit = { has_variable = te_pa_osa_click }
+		remove_variable = te_pa_osa_click
+		te_pa_org_stage_set = { TO = $TO$ WHY = $WHY$ }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Emergency Measures (§ 10.5, § 21.11): a standing order on the country
+# ---------------------------------------------------------------------------
+
+# Country scope, the government (ROOT), scope:te_pa_act_firm the organization whose page or event it was set from (its
+# ledger line's author). Set while any organization of the country is Armed. In force from the month after
+# (te_pa_osa_em_in_force), so setting and lifting it buys nothing; its costs are the refresh's.
+te_pa_osa_em_on = {
+	custom_tooltip = {
+		text = te_pa_osa_em_does_tt
+		set_variable = { name = te_pa_c_emergency value = te_history_month_index }
+		te_pa_drop = { VAR = te_pa_c_em_none_since }
+	}
+	custom_tooltip = te_pa_osa_em_cost_tt
+	hidden_effect = {
+		scope:te_pa_act_firm ?= {
+			te_pa_ledger_firm = { VERB = 381 }
+			te_pa_row_sync = yes
+		}
+	}
+}
+# Lifted by hand: its benefits end at once; its costs end at the next refresh, so a month set is a month paid.
+te_pa_osa_em_off = {
+	custom_tooltip = {
+		text = te_pa_osa_em_off_does_tt
+		remove_variable = te_pa_c_emergency
+		te_pa_drop = { VAR = te_pa_c_em_none_since }
+	}
+	hidden_effect = {
+		scope:te_pa_act_firm ?= {
+			te_pa_ledger_firm = { VERB = 382 }
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The requests (§ 10.2): paid in its Favor, each its own effect
+# ---------------------------------------------------------------------------
+
+# Hold Back (named by archetype: Industrial Truce, Keep Off the Streets, Suspend the Campaign): three years with no
+# Strike, Boycott, Disobedience or Street Fight (slice A2's and B's verbs read te_pa_osa_holding_back). A rise to
+# Underground ends it, with no breach on either side (te_pa_osa_stage_after).
+te_pa_ofv_hold = {
+	save_scope_as = te_pa_act_firm
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_ofv_price_hold }
+	# its Favor spent (te_pa_ofv_price_hold), a line of the hover
+	custom_tooltip = {
+		text = te_pa_ofv_pay_hold_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_ohold WHY = spent }
+	}
+	custom_tooltip = {
+		text = te_pa_ofv_hold_does_tt
+		set_variable = { name = te_pa_org_hold_until value = te_pa_osa_hold_end }
+	}
+	hidden_effect = {
+		te_pa_ledger_firm = { VERB = 385 }
+		te_pa_row_sync = yes
+	}
+}
+
+# Come Into the Open: Militant at once (its network half to its open body: the stage change's holdings move), WHY 5. Its
+# stage line says so.
+te_pa_ofv_open = {
+	save_scope_as = te_pa_act_firm
+	# its Favor spent (te_pa_ofv_price_open), a line of the hover
+	custom_tooltip = {
+		text = te_pa_ofv_pay_open_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_oopen WHY = spent }
+	}
+	custom_tooltip = {
+		text = te_pa_ofv_open_does_tt
+		te_pa_osa_stage_click = { TO = 2 WHY = 5 }
+	}
+	hidden_effect = {
+		te_pa_row_sync = yes
+	}
+}
+
+# Lay Down Arms: the core (WHY 5), for its price.
+te_pa_ofv_arms = {
+	save_scope_as = te_pa_act_firm
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_ofv_price_arms }
+	# its Favor spent (te_pa_ofv_price_arms), a line of the hover
+	custom_tooltip = {
+		text = te_pa_ofv_pay_arms_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_oarms WHY = spent }
+	}
+	custom_tooltip = {
+		text = te_pa_ofv_arms_does_tt
+		te_pa_ledger_firm = { VERB = 387 }
+		te_pa_org_arms_core = { WHY = 5 }
+	}
+	hidden_effect = {
+		te_pa_row_sync = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The posture's buttons (§ 21.14): the firms' te_pa_set_posture on the organization, set by hand
+# ---------------------------------------------------------------------------
+
+# Country scope (the button's root), scope:te_pa_row the row. The firms' te_pa_cmd_set_posture compares the country's
+# declared move's firm with the row's (a company), which would log for a movement, so the organization has its own.
+te_pa_osa_posture_cmd = {
+	save_scope_as = te_pa_home
+	scope:te_pa_row ?= {
+		var:te_pa_r_firm ?= {
+			te_pa_set_posture = { POSTURE = $POSTURE$ VERB = $VERB$ }
+			set_variable = { name = te_pa_posture_hand value = 1 }
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The organization's turn (§ 21.7, § 21.2, § 10.3)
+# ---------------------------------------------------------------------------
+
+# Political movement scope, te_pa_ma_turn for a built type (scope:te_pa_home its country), after the AI's posture:
+# each secret holding rolls its exposure (§ 21.7); repress' fading part fades 5; and its one verb, Rally, by the
+# simplest form of § 21.4 (A2 brings the goal and the verb's choice): taken when open, Moderate or Militant, while none
+# runs and its Funds carry half a year's dues. Not while its movement's uprising runs.
+te_pa_org_turn = {
+	if = {
+		limit = { te_pa_org_frozen = no }
+		te_pa_osa_expose_roll = { H = cell VERB = 379 CHANCE = te_pa_org_expose_value }
+		te_pa_osa_expose_roll = { H = arm VERB = 380 CHANCE = te_pa_org_expose_value }
+		if = {
+			limit = { has_variable = te_pa_org_repress_pts }
+			set_variable = { name = te_pa_org_repress_pts value = te_pa_osa_repress_after_fade }
+			if = {
+				limit = { var:te_pa_org_repress_pts <= 0 }
+				remove_variable = te_pa_org_repress_pts
+			}
+		}
+		if = {
+			limit = {
+				te_pa_osa_open_stage = yes
+				te_pa_osa_v_rally <= te_history_month_index
+			}
+			te_pa_orgv_rally = yes
+		}
+	}
+}
+
+# Rally (§ 10.3): its movement's attraction +0.10 x its open body's reach (te_pa_org_reach_org, 0.2 to 1.5) for a year,
+# one copy, untimed with its end stamp (§ 21.9: the quarter removes it, te_pa_osa_quarter), for half a year's dues. Its
+# multiplier is a literal rung (a movement's modifier resolves its multiplier against ROOT, the country).
+te_pa_orgv_rally = {
+	te_pa_spend_funds = { AMOUNT = te_pa_orgv_rally_value USE = other }
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_org_rally_until value = te_pa_osa_rally_end }
+		te_pa_orgv_rally_apply = yes
+	}
+}
+te_pa_orgv_rally_apply = {
+	remove_modifier = te_pa_org_rally
+	if = {
+		limit = { te_pa_org_reach_org >= 1.3 }
+		add_modifier = { name = te_pa_org_rally multiplier = 1.4 }
+	}
+	else_if = {
+		limit = { te_pa_org_reach_org >= 1.1 }
+		add_modifier = { name = te_pa_org_rally multiplier = 1.2 }
+	}
+	else_if = {
+		limit = { te_pa_org_reach_org >= 0.9 }
+		add_modifier = { name = te_pa_org_rally multiplier = 1 }
+	}
+	else_if = {
+		limit = { te_pa_org_reach_org >= 0.7 }
+		add_modifier = { name = te_pa_org_rally multiplier = 0.8 }
+	}
+	else_if = {
+		limit = { te_pa_org_reach_org >= 0.5 }
+		add_modifier = { name = te_pa_org_rally multiplier = 0.6 }
+	}
+	else_if = {
+		limit = { te_pa_org_reach_org >= 0.3 }
+		add_modifier = { name = te_pa_org_rally multiplier = 0.4 }
+	}
+	else = {
+		add_modifier = { name = te_pa_org_rally multiplier = 0.2 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The organization's quarter, month and stage change: what this slice adds to A1a's
+# ---------------------------------------------------------------------------
+
+# Political movement scope, te_pa_org_quarter's end: the movement's untimed modifiers kept to their stamps (§ 21.9, the
+# one refresh site of each): Rally's and the ban's backlash removed when their months are up, and given back to a
+# movement that lacks one whose stamp still runs (a record restored onto a re-formed movement, the rule back on). Then
+# an armed wing re-forms, quietly (no ledger line: a wing forming is 362's, at the stage change): where its wing is open
+# at its stage (Armed; a Paramilitary flavor's militia from Militant) and the conviction's five years' hold is over
+# (te_pa_org_open_arm), a wing at 0 (a won case, a Sweep's cuts, upkeep unpaid) takes its seed again, as the stage
+# change gives it (te_pa_org_holdings_move: 10 at Armed, the militia's 5 below), never while its uprising runs, nor while
+# an amnesty's pledge runs (Lay Down Arms leaves a Paramilitary at Militant, where its militia is open: it stays down
+# for the pledge's five years). The strength module buys on from there (it buys only above 0, and the floor never keeps
+# arm).
+te_pa_osa_quarter = {
+	if = {
+		limit = { te_pa_osa_v_rally > te_history_month_index }
+		if = {
+			limit = { NOT = { has_modifier = te_pa_org_rally } }
+			te_pa_orgv_rally_apply = yes
+		}
+	}
+	else = {
+		remove_modifier = te_pa_org_rally
+		te_pa_drop = { VAR = te_pa_org_rally_until }
+	}
+	if = {
+		limit = { te_pa_osa_v_backlash > te_history_month_index }
+		if = {
+			limit = { NOT = { has_modifier = te_pa_org_backlash } }
+			add_modifier = { name = te_pa_org_backlash }
+		}
+	}
+	else = {
+		remove_modifier = te_pa_org_backlash
+		te_pa_drop = { VAR = te_pa_org_backlash_until }
+	}
+	if = {
+		limit = {
+			te_pa_org_frozen = no
+			te_pa_v_arm <= 0
+			te_pa_org_open_arm = yes
+			te_pa_osa_pledge_running = no
+		}
+		if = {
+			limit = { te_pa_v_stage >= 4 }
+			set_variable = { name = te_pa_arm value = te_pa_org_seed_arm }
+		}
+		else = {
+			set_variable = { name = te_pa_arm value = te_pa_org_seed_militia }
+		}
+		if = {
+			limit = { NOT = { has_variable = te_pa_org_wing } }
+			te_pa_gen_org_wing_draw = yes
+		}
+	}
+}
+
+# Political movement scope, te_pa_org_month (scope:te_pa_home its country): a case whose months are up is decided, a
+# Sweep whose months are up ends. Nothing lands on an organization frozen in its movement's uprising: while it is, each
+# running clock the state's actions set (a case's, a Sweep's, an inquiry's and an amnesty's pledge's: one due this month
+# or later) moves on a month at each month's walk, so it waits out the uprising and runs on by the months it had left
+# when the uprising ends, by a defeat (te_pa_org_uprising_lost) or any other way. A rise to power drops all four
+# (te_pa_org_took_power_mark: the fallen government's). The months the rule is off are the resume's
+# (te_pa_gen_ma_stamps_shift), as for every stamp.
+te_pa_osa_month = {
+	if = {
+		limit = { te_pa_org_frozen = yes }
+		if = {
+			limit = {
+				has_variable = te_pa_org_case_end
+				var:te_pa_org_case_end >= te_history_month_index
+			}
+			change_variable = { name = te_pa_org_case_end add = 1 }
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_org_sweep_until
+				var:te_pa_org_sweep_until >= te_history_month_index
+			}
+			change_variable = { name = te_pa_org_sweep_until add = 1 }
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_org_inquiry_until
+				var:te_pa_org_inquiry_until >= te_history_month_index
+			}
+			change_variable = { name = te_pa_org_inquiry_until add = 1 }
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_org_deal_until
+				var:te_pa_org_deal_until >= te_history_month_index
+			}
+			change_variable = { name = te_pa_org_deal_until add = 1 }
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_variable = te_pa_org_case_end
+				var:te_pa_org_case_end <= te_history_month_index
+			}
+			te_pa_osa_case_verdict = yes
+			te_pa_row_sync = yes
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_org_sweep_until
+				var:te_pa_org_sweep_until <= te_history_month_index
+			}
+			te_pa_osa_sweep_close = yes
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+# Political movement scope, inside te_pa_org_stage_set after a change (te_pa_org_to its new stage): at Underground or
+# Armed its recognition lapses (§ 21.17, a line, no Revoke cost) and Hold Back ends with no breach on either side.
+te_pa_osa_stage_after = {
+	if = {
+		limit = { var:te_pa_org_to >= 3 }
+		te_pa_osa_recog_lapse = yes
+		te_pa_drop = { VAR = te_pa_org_hold_until }
+	}
+}
+
+# Political movement scope, te_pa_org_stage_set's one call site for the stage events (§ 8.5), a player's country: a
+# rise by its readings (WHY 1) to Underground opens te_pa_org.1, to Armed te_pa_org.2, in place of the feed notice; any
+# other change posts the notice (A1a's). The event reads the movement as scope:te_pa_org_ev_mv. Any rise to Underground
+# stamps the country's te_pa_c_under_month, which holds the amber alert for three months (te_pa_osa_refresh drops it).
+te_pa_org_stage_notice = {
+	save_scope_as = te_pa_note_mv
+	if = {
+		limit = {
+			var:te_pa_org_to = 3
+			var:te_pa_org_from < 3
+		}
+		scope:te_pa_home = { set_variable = { name = te_pa_c_under_month value = te_history_month_index } }
+	}
+	if = {
+		limit = {
+			var:te_pa_org_why = 1
+			var:te_pa_org_to = 3
+			var:te_pa_org_from < 3
+		}
+		save_scope_as = te_pa_org_ev_mv
+		scope:te_pa_home = { trigger_event = { id = te_pa_org.1 popup = yes } } # REVIEWED 2026-12-02 (trigger_event_cycle): te_pa_org_stage_set writes te_pa_org_why first, and the events fire only for WHY 1 (the readings); an option's stage change is WHY 2, 5 or 6
+	}
+	else_if = {
+		limit = {
+			var:te_pa_org_why = 1
+			var:te_pa_org_to = 4
+		}
+		save_scope_as = te_pa_org_ev_mv
+		scope:te_pa_home = { trigger_event = { id = te_pa_org.2 popup = yes } } # REVIEWED 2026-12-02 (trigger_event_cycle): te_pa_org_stage_set writes te_pa_org_why first, and the events fire only for WHY 1 (the readings); an option's stage change is WHY 2, 5 or 6
+	}
+	else_if = {
+		limit = { var:te_pa_org_to > var:te_pa_org_from }
+		scope:te_pa_home = { post_notification = te_pa_org_stage_up }
+	}
+	else = {
+		scope:te_pa_home = { post_notification = te_pa_org_stage_down }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The country's month's end (§ 9.1, § 10.5, § 21.11): the one refresh site of the country's costs
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_monthly after the month's steps: the refresh, only where an organization can be hosted or one of
+# its costs still stands (nothing on main, where none is hosted).
+te_pa_osa_month_end = {
+	if = {
+		limit = {
+			OR = {
+				te_pa_gen_ma_any_hosted = yes
+				has_variable = te_pa_c_emergency
+				has_variable = te_pa_c_violence
+				has_variable = te_pa_c_ban_legit
+				has_variable = te_pa_c_sweep_auth
+				has_variable = te_pa_c_under_month
+				has_modifier = te_pa_osa_em_auth
+			}
+		}
+		te_pa_osa_refresh = yes
+	}
+}
+
+# Country scope, ROOT this country (a button's, an event's, the pulse's: each modifier's multiplier resolves against
+# ROOT). The organizations' Armed and banned counts (the alerts'); Emergency Measures' lapse, six months after none is
+# Armed; and each country cost from its sum: political violence (-2 legitimacy an organization that attacked in the last
+# year, at most -10), the bans' legitimacy by the speech law, the Sweeps' authority, and Emergency Measures' costs while
+# in force (authority 150; legitimacy -5 under Right of Assembly, -10 under Protected Speech; -2 approval for each group
+# whose leader is liberal or radical). Every modifier is removed and given again here alone, with the rule on.
+te_pa_osa_refresh = {
+	if = {
+		limit = { this = root }
+		if = {
+			limit = { te_pa_osa_armed_count > 0 }
+			set_variable = { name = te_pa_c_armed_n value = te_pa_osa_armed_count }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_c_armed_n }
+		}
+		if = {
+			limit = { te_pa_osa_banned_count > 0 }
+			set_variable = { name = te_pa_c_banned_n value = te_pa_osa_banned_count }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_c_banned_n }
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_c_under_month
+				te_history_month_index >= te_pa_osa_under_alert_end
+			}
+			remove_variable = te_pa_c_under_month
+		}
+		if = {
+			limit = { te_pa_osa_em_set = yes }
+			if = {
+				limit = { has_variable = te_pa_c_armed_n }
+				te_pa_drop = { VAR = te_pa_c_em_none_since }
+			}
+			else_if = {
+				limit = { NOT = { has_variable = te_pa_c_em_none_since } }
+				set_variable = { name = te_pa_c_em_none_since value = te_history_month_index }
+			}
+			else_if = {
+				limit = { te_pa_osa_em_none_months >= te_pa_osa_em_lapse_months }
+				remove_variable = te_pa_c_emergency
+				remove_variable = te_pa_c_em_none_since
+				if = {
+					limit = { is_ai = no }
+					post_notification = te_pa_osa_em_lapsed
+				}
+			}
+		}
+		remove_modifier = te_pa_org_violence
+		if = {
+			limit = {
+				te_pa_on = yes
+				te_pa_osa_violence_count > 0
+			}
+			set_variable = { name = te_pa_c_violence value = te_pa_osa_violence_count }
+			add_modifier = { name = te_pa_org_violence multiplier = var:te_pa_c_violence }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_c_violence }
+		}
+		remove_modifier = te_pa_osa_ban_legit
+		if = {
+			limit = {
+				te_pa_on = yes
+				te_pa_osa_ban_legit_total > 0
+			}
+			set_variable = { name = te_pa_c_ban_legit value = te_pa_osa_ban_legit_total }
+			add_modifier = { name = te_pa_osa_ban_legit multiplier = var:te_pa_c_ban_legit }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_c_ban_legit }
+		}
+		remove_modifier = te_pa_osa_sweep_auth
+		if = {
+			limit = {
+				te_pa_on = yes
+				te_pa_osa_sweeps_running > 0
+			}
+			set_variable = { name = te_pa_c_sweep_auth value = te_pa_osa_sweeps_running }
+			add_modifier = { name = te_pa_osa_sweep_auth multiplier = var:te_pa_c_sweep_auth }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_c_sweep_auth }
+		}
+		te_pa_osa_em_costs_clear = yes
+		if = {
+			limit = {
+				te_pa_on = yes
+				te_pa_osa_em_in_force = yes
+			}
+			add_modifier = { name = te_pa_osa_em_auth }
+			if = {
+				limit = { has_law = law_type:law_right_of_assembly }
+				add_modifier = { name = te_pa_osa_em_legit }
+			}
+			else_if = {
+				limit = { has_law = law_type:law_protected_speech }
+				add_modifier = { name = te_pa_osa_em_legit multiplier = 2 }
+			}
+			every_interest_group = {
+				limit = {
+					leader ?= {
+						OR = {
+							has_ideology = ideology:ideology_liberal_leader
+							has_ideology = ideology:ideology_radical
+						}
+					}
+				}
+				add_modifier = { name = te_pa_osa_em_ig }
+			}
+		}
+	}
+}
+# Country scope: Emergency Measures' modifiers off the country and its groups (untimed: a bare removal logs nothing).
+te_pa_osa_em_costs_clear = {
+	remove_modifier = te_pa_osa_em_auth
+	remove_modifier = te_pa_osa_em_legit
+	every_interest_group = {
+		limit = { has_modifier = te_pa_osa_em_ig }
+		remove_modifier = te_pa_osa_em_ig
+	}
+}
+
+# ---------------------------------------------------------------------------
+# An AI government (§ 15)
+# ---------------------------------------------------------------------------
+
+# Political movement scope, te_pa_ma_turn for a built type, an AI government's posture in place of the firms' rules (so
+# Dirigisme favors no organization): Favored where its group is in government and it is Moderate or Militant, or where
+# its group leads the government (the strongest in it: a government that favors its own militia, and pays the patron's
+# blame, § 13.3); Restrained at Underground and Armed unless its group is in government; Tolerated otherwise.
+te_pa_org_ai_posture = {
+	if = {
+		limit = { scope:te_pa_home = { is_ai = yes } }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						var:te_pa_ig_gov ?= 1
+						te_pa_osa_open_stage = yes
+					}
+					var:te_pa_ma_ig ?= { is_strongest_ig_in_government = yes }
+				}
+			}
+			te_pa_set_posture = { POSTURE = 1 VERB = 14 }
+		}
+		else_if = {
+			limit = {
+				te_pa_osa_hidden_stage = yes
+				NOT = { var:te_pa_ig_gov ?= 1 }
+			}
+			te_pa_set_posture = { POSTURE = -1 VERB = 16 }
+		}
+		else = {
+			te_pa_set_posture = { POSTURE = 0 VERB = 15 }
+		}
+	}
+}
+
+# Country scope, te_pa_quarter after the firms' actions (ROOT and scope:te_pa_home the government), an AI government
+# with an organization. Step 2 for each live organization: vanilla's suppression paired with the posture (suppressed
+# while Restrained, where the speech law is not Protected Speech and authority is spare; let go when it no longer is,
+# or free authority is below 0, if this pairing suppressed it).
+# Then one action a quarter across its organizations, the most militant first: steps 4 to 7 (step 3, an attack on
+# civilians, is slice B's).
+#   4 Armed: Offer Terms where they would be accepted; else a Sweep where the police law allows and authority is spare;
+#     else Emergency Measures where two or more are Armed; else Prosecute where its leaders are known.
+#   5 Underground: an Inquiry; then Prosecute once known; Offer Terms where its Grievance and lockout terms make most of
+#     its militancy.
+#   6 Militant: Recognize a Union or National organization where its group is in government; Ban one whose group is
+#     marginalized where the ban costs no legitimacy.
+#   7 Moderate: Recognize where its group is in government.
+# Only where the host can hold an organization (te_pa_gen_ma_any_hosted, a constant's compare): main walks no movement.
+# Each action pays its price as a player's would. An AI government keeps an amnesty's pledge it holds: no Prosecute, Sweep
+# or Ban of an organization while its pledge runs (a player may break one, at the breach's price; the AI's own terms
+# would be undone the next quarter). te_pa_osa_ai_done (a country variable, removed at the end) makes it one.
+te_pa_org_ai_quarter = {
+	if = {
+		limit = {
+			te_pa_gen_ma_any_hosted = yes
+			is_ai = yes
+			te_pa_osa_any_org = yes
+		}
+		save_scope_as = te_pa_home
+		te_pa_osa_selfcheck_suppress_read = yes
+		every_political_movement = {
+			limit = { te_pa_osa_live = yes }
+			te_pa_org_ai_pair = yes
+		}
+		ordered_political_movement = {
+			limit = {
+				te_pa_osa_live = yes
+				te_pa_osa_armed = yes
+			}
+			order_by = te_pa_osa_ai_order
+			max = 99
+			check_range_bounds = no
+			if = {
+				limit = { NOT = { scope:te_pa_home = { has_variable = te_pa_osa_ai_done } } }
+				te_pa_org_ai_armed = yes
+			}
+		}
+		ordered_political_movement = {
+			limit = {
+				te_pa_osa_live = yes
+				te_pa_v_stage = 3
+			}
+			order_by = te_pa_osa_ai_order
+			max = 99
+			check_range_bounds = no
+			if = {
+				limit = { NOT = { scope:te_pa_home = { has_variable = te_pa_osa_ai_done } } }
+				te_pa_org_ai_underground = yes
+			}
+		}
+		ordered_political_movement = {
+			limit = {
+				te_pa_osa_live = yes
+				te_pa_osa_open_stage = yes
+			}
+			order_by = te_pa_osa_ai_order
+			max = 99
+			check_range_bounds = no
+			if = {
+				limit = { NOT = { scope:te_pa_home = { has_variable = te_pa_osa_ai_done } } }
+				te_pa_org_ai_open = yes
+			}
+		}
+		te_pa_drop = { VAR = te_pa_osa_ai_done }
+	}
+}
+# Political movement scope: one action taken this quarter (the AI probe counts it by its ledger line, gen_ai_probe.py's
+# PA_ORG_COUNTERS).
+te_pa_org_ai_took = {
+	scope:te_pa_home = { set_variable = { name = te_pa_osa_ai_done value = 1 } }
+}
+# Step 2 (political movement scope, a live organization: never one frozen in its movement's uprising): vanilla's
+# suppression paired with the posture, only where the country has authority to spare (te_pa_osa_ai_supp_authority
+# free, as the firms' actions test theirs: vanilla's own cost of a suppression is not a figure script can read), and
+# let go once its free authority falls below 0, or the posture or the speech law no longer allows it. Self-check
+# org_ai_suppress reads whether the engine took it.
+te_pa_org_ai_pair = {
+	if = {
+		limit = {
+			var:te_pa_posture ?= -1
+			scope:te_pa_home = {
+				NOT = { has_law = law_type:law_protected_speech }
+				te_pa_free_authority >= te_pa_osa_ai_supp_authority
+			}
+			is_being_suppressed = no
+		}
+		set_suppression = yes
+		set_variable = { name = te_pa_org_ai_supp value = 1 }
+		te_pa_osa_selfcheck_suppress = yes
+	}
+	else_if = {
+		limit = {
+			has_variable = te_pa_org_ai_supp
+			OR = {
+				NOT = { var:te_pa_posture ?= -1 }
+				scope:te_pa_home = { has_law = law_type:law_protected_speech }
+				scope:te_pa_home = { te_pa_free_authority < 0 }
+			}
+		}
+		set_suppression = no
+		remove_variable = te_pa_org_ai_supp
+	}
+}
+# Step 4, an Armed organization.
+te_pa_org_ai_armed = {
+	if = {
+		limit = {
+			te_pa_osa_can_terms = yes
+			te_pa_org_terms_value >= te_pa_org_terms_line
+		}
+		te_pa_osa_terms = yes
+		te_pa_org_ai_took = yes
+	}
+	else_if = {
+		limit = {
+			te_pa_osa_can_sweep = yes
+			te_pa_osa_pledge_running = no
+			scope:te_pa_home = { te_pa_osa_police_can_sweep = yes }
+		}
+		te_pa_osa_sweep = yes
+		te_pa_org_ai_took = yes
+	}
+	else_if = {
+		limit = {
+			scope:te_pa_home = {
+				te_pa_osa_can_em_set = yes
+				te_pa_osa_armed_count >= 2
+			}
+		}
+		save_scope_as = te_pa_act_firm
+		scope:te_pa_home = { te_pa_osa_em_on = yes }
+		te_pa_org_ai_took = yes
+	}
+	else_if = {
+		limit = {
+			te_pa_osa_can_prosecute = yes
+			te_pa_osa_pledge_running = no
+		}
+		te_pa_osa_prosecute = yes
+		te_pa_org_ai_took = yes
+	}
+}
+# Step 5, an Underground organization.
+te_pa_org_ai_underground = {
+	if = {
+		limit = {
+			te_pa_osa_can_inquiry = yes
+			te_pa_osa_exposed_recently = no
+		}
+		te_pa_osa_inquiry = yes
+		te_pa_org_ai_took = yes
+	}
+	else_if = {
+		limit = {
+			te_pa_osa_can_prosecute = yes
+			te_pa_osa_pledge_running = no
+		}
+		te_pa_osa_prosecute = yes
+		te_pa_org_ai_took = yes
+	}
+	else_if = {
+		limit = {
+			te_pa_osa_can_terms = yes
+			te_pa_osa_ai_wrongs >= te_pa_osa_ai_half_mil
+		}
+		te_pa_osa_terms = yes
+		te_pa_org_ai_took = yes
+	}
+}
+# Steps 6 and 7, an open organization.
+te_pa_org_ai_open = {
+	if = {
+		limit = {
+			te_pa_osa_can_recognize = yes
+			var:te_pa_ig_gov ?= 1
+			OR = {
+				te_pa_v_stage = 1
+				te_pa_gen_org_arch = 1
+				te_pa_gen_org_arch = 3
+			}
+		}
+		te_pa_osa_recognize = yes
+		te_pa_org_ai_took = yes
+	}
+	else_if = {
+		limit = {
+			te_pa_v_stage = 2
+			te_pa_osa_can_ban = yes
+			te_pa_osa_pledge_running = no
+			var:te_pa_ig_marginal ?= 1
+			scope:te_pa_home = { te_pa_osa_ban_free_now = yes }
+		}
+		te_pa_osa_ban = yes
+		te_pa_org_ai_took = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The rule off and back on (§ 21.12)
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_teardown: the country's costs and Emergency Measures' modifiers, the approval costs the actions
+# left on its groups, each organization's movement modifiers (Rally's, the backlash), vanilla's suppression an AI
+# government's pairing placed (it costs authority each week; the pairing places it again at the first quarter back),
+# and the refresh's counts. The records keep their stamps, and Emergency Measures' month stays (te_pa_osa_resume moves it); the next quarter after the
+# rule is back gives each movement modifier back while its stamp runs (te_pa_osa_quarter), and the next refresh the
+# country's costs.
+te_pa_osa_teardown = {
+	remove_modifier = te_pa_org_violence
+	remove_modifier = te_pa_osa_ban_legit
+	remove_modifier = te_pa_osa_sweep_auth
+	te_pa_osa_em_costs_clear = yes
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_sweep_legit }
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_terms_legit }
+	every_interest_group = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_recog_cost }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_ban_cost }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_terms_cost }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_sweep_cost }
+	}
+	every_political_movement = {
+		limit = {
+			OR = {
+				has_modifier = te_pa_org_rally
+				has_modifier = te_pa_org_backlash
+				has_variable = te_pa_org_ai_supp
+			}
+		}
+		remove_modifier = te_pa_org_rally
+		remove_modifier = te_pa_org_backlash
+		if = {
+			limit = { has_variable = te_pa_org_ai_supp }
+			set_suppression = no
+			remove_variable = te_pa_org_ai_supp
+		}
+	}
+	te_pa_drop = { VAR = te_pa_c_armed_n }
+	te_pa_drop = { VAR = te_pa_c_banned_n }
+	te_pa_drop = { VAR = te_pa_c_violence }
+	te_pa_drop = { VAR = te_pa_c_ban_legit }
+	te_pa_drop = { VAR = te_pa_c_sweep_auth }
+}
+# Country scope, te_pa_resume (scope:te_pa_home this country): Emergency Measures' month, its lapse clock and the
+# underground alert's month moved on by the months off, as the records' stamps are (te_pa_gen_ma_stamps_shift).
+te_pa_osa_resume = {
+	te_pa_month_shift = { VAR = te_pa_c_emergency }
+	te_pa_month_shift = { VAR = te_pa_c_em_none_since }
+	te_pa_month_shift = { VAR = te_pa_c_under_month }
+}
+
+# Political movement scope, te_pa_ma_suspend before the mirror's last write (§ 21.12): a running case or Sweep closes with
+# no verdict, and the movement's modifiers go with it (their stamps wait in the mirror; a re-formed movement gets them
+# back at its quarter while they run). The AI pairing lets go of its suppression and drops its mark: the pairing walks
+# only live records, so nothing else would end a suppression it placed on a movement no longer hosted (the debug
+# switch off), and the mark restored onto a re-formed movement that is not suppressed, the org_ai_suppress self-check
+# would read it as BROKEN.
+te_pa_org_suspend = {
+	te_pa_drop = { VAR = te_pa_org_case_end }
+	te_pa_drop = { VAR = te_pa_org_sweep_until }
+	if = {
+		limit = { has_variable = te_pa_org_ai_supp }
+		set_suppression = no
+		remove_variable = te_pa_org_ai_supp
+	}
+	remove_modifier = te_pa_org_rally
+	remove_modifier = te_pa_org_backlash
+}
+
+# ---------------------------------------------------------------------------
+# Self-checks (TE_SELF_CHECK, docs/testing/private-actors-playtest.md § Self-checks)
+# ---------------------------------------------------------------------------
+
+# org_ai_suppress (§ 15 step 2: unread whether set_suppression from script takes on a movement an AI government holds):
+# armed at the first pairing, read at the next quarter's: OK when the movement reads suppressed, BROKEN otherwise, with
+# its support. Fallback: drop the pairing (step 2) and leave suppression to vanilla's AI.
+te_pa_osa_selfcheck_suppress = {
+	if = {
+		limit = { NOT = { has_global_variable = te_pa_sc_org_supp_month } }
+		set_global_variable = { name = te_pa_sc_org_supp_month value = te_history_month_index }
+	}
+}
+# Country scope, te_pa_org_ai_quarter's start (before the pairing, which would set it again): the verdict, a quarter
+# after the arm, on an organization this pairing suppressed.
+te_pa_osa_selfcheck_suppress_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_org_supp_month
+			NOT = { has_global_variable = te_pa_sc_org_supp_read }
+			global_var:te_pa_sc_org_supp_month < te_history_month_index
+		}
+		random_political_movement = {
+			limit = { has_variable = te_pa_org_ai_supp }
+			save_scope_as = te_pa_sc_supp_mv
+		}
+		if = {
+			limit = { exists = scope:te_pa_sc_supp_mv }
+			set_global_variable = { name = te_pa_sc_org_supp_read value = 1 }
+			if = {
+				limit = { scope:te_pa_sc_supp_mv = { is_being_suppressed = yes } }
+				debug_log = "TE_SELF_CHECK OK org_ai_suppress movement=[SCOPE.sPoliticalMovement('te_pa_sc_supp_mv').GetNameNoFormatting] country=[THIS.GetCountry.GetNameNoFormatting] (an AI government's set_suppression from script holds a quarter later) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN org_ai_suppress movement=[SCOPE.sPoliticalMovement('te_pa_sc_supp_mv').GetNameNoFormatting] country=[THIS.GetCountry.GetNameNoFormatting] (set_suppression = yes from script did not hold a quarter later; fallback: drop the pairing, te_pa_org_ai_pair) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
