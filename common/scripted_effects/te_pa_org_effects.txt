@@ -183,6 +183,8 @@ te_pa_org_stage_read = {
 #     line, no notice and its readings kept (a ban on an Armed organization changes nothing);
 #   - while its movement's uprising has frozen it (te_pa_org_frozen) no reason moves it, its uprising's own ends
 #     excepted (3 a defeat, 4 power): the call changes nothing and writes nothing.
+# It stages its from, to and reason and reads them, so a call a button's or an option's hover walks goes behind a
+# click-only marker (A1b's te_pa_osa_stage_click), or the walk reads them unset every frame the hover shows.
 te_pa_org_stage_set = {
 	set_variable = { name = te_pa_org_from value = te_pa_v_stage }
 	set_variable = { name = te_pa_org_to value = $TO$ }

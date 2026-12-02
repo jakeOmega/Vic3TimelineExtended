@@ -307,6 +307,8 @@ MA_STAGED_FIELDS: tuple = (
     # organizations (A1b): a verdict's outcome while te_pa_osa_case_verdict runs, a Sweep's cut while te_pa_osa_cut runs,
     # and the firms' Standing step te_pa_stand_set's new value, which an acquittal's Standing reaches on a movement
     "te_pa_org_won", "te_pa_org_cut", "te_pa_stand_new",
+    # and the click-only marker of a stage change or a Sweep's cut from a button (te_pa_osa_stage_click, te_pa_osa_sweep)
+    "te_pa_osa_click",
 )
 
 # ---------------------------------------------------------------------------

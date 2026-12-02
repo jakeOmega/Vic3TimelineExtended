@@ -2702,7 +2702,7 @@ of 465 and 467: `python3 -m game_qa start --as GBR --save te_qa_fixture_d5105e63
 `advance 31`. **Session 2, as Denmark** (`--as DEN`, the same save and setups), whose Union is Underground (stage 3) with
 a network of 5 to 7.5 and no open body, serves the rest of 465: the second event from a real Underground, the yellow
 alert, and Offer Terms. Chile (`CHL`) and Malaya (`MYS`) are Underground too, should Denmark's Union have moved by the
-session's first month. Britain's posture is not the default, so session 1's exposure includes the Restrained term (+5)
+session's first month. Britain's posture is not the default, so session 1's exposure includes the Restrained term (+10)
 until a posture is set by hand.
 
 460. **Each action greys and prices by law.** `run-setup pa7a1b_read`: `org` lines, then the stage (1 or 2), the

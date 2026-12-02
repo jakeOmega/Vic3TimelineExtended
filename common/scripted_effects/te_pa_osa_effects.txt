@@ -229,7 +229,7 @@ te_pa_osa_ban = {
 		remove_modifier = te_pa_org_backlash
 		add_modifier = { name = te_pa_org_backlash }
 		te_pa_ledger_firm = { VERB = 373 }
-		te_pa_org_stage_set = { TO = 3 WHY = 2 }
+		te_pa_osa_stage_click = { TO = 3 WHY = 2 }
 	}
 	if = {
 		limit = { has_variable = te_pa_org_ban_free }
@@ -355,7 +355,14 @@ te_pa_osa_sweep = {
 		te_pa_osa_expose_roll = { H = cell VERB = 379 CHANCE = te_pa_org_expose_sweep_value }
 		te_pa_osa_expose_roll = { H = arm VERB = 380 CHANCE = te_pa_org_expose_sweep_value }
 		save_scope_value_as = { name = te_pa_l_size value = te_pa_osa_sweep_cut_start_value }
-		te_pa_osa_cut = { CUT = te_pa_osa_sweep_cut_start_value }
+		# the cut behind a click-only marker (tooltip_walk_variable_audit): it stages te_pa_org_cut and reads it, and the
+		# hover's walk writes nothing (te_pa_osa_sweep_does_tt says what it does)
+		set_variable = te_pa_osa_click
+		if = {
+			limit = { has_variable = te_pa_osa_click }
+			remove_variable = te_pa_osa_click
+			te_pa_osa_cut = { CUT = te_pa_osa_sweep_cut_start_value }
+		}
 		set_variable = { name = te_pa_org_repress_pts value = te_pa_osa_repress_after_step }
 		te_pa_ledger_firm = { VERB = 378 }
 		scope:te_pa_home = { add_radicals = { value = te_pa_osa_sweep_radicals } }
@@ -516,10 +523,23 @@ te_pa_org_arms_core = {
 	set_variable = { name = te_pa_org_deal_until value = te_pa_osa_deal_end }
 	if = {
 		limit = { has_variable = te_pa_org_banned }
-		te_pa_org_stage_set = { TO = 3 WHY = $WHY$ }
+		te_pa_osa_stage_click = { TO = 3 WHY = $WHY$ }
 	}
 	else = {
-		te_pa_org_stage_set = { TO = 2 WHY = $WHY$ }
+		te_pa_osa_stage_click = { TO = 2 WHY = $WHY$ }
+	}
+}
+
+# Political movement scope: te_pa_org_stage_set = { TO WHY } from an action, a request or accepted terms, behind a
+# click-only marker (tooltip_walk_variable_audit): the stage change stages its from, to and reason and reads them, and a
+# button's or an option's hover walks its effect writing nothing, so the walk would read them unset every frame. The
+# caller's custom_tooltip says what the change does; the click, the event's choice and the AI's quarter run it.
+te_pa_osa_stage_click = {
+	set_variable = te_pa_osa_click
+	if = {
+		limit = { has_variable = te_pa_osa_click }
+		remove_variable = te_pa_osa_click
+		te_pa_org_stage_set = { TO = $TO$ WHY = $WHY$ }
 	}
 }
 
@@ -595,7 +615,7 @@ te_pa_ofv_open = {
 	}
 	custom_tooltip = {
 		text = te_pa_ofv_open_does_tt
-		te_pa_org_stage_set = { TO = 2 WHY = 5 }
+		te_pa_osa_stage_click = { TO = 2 WHY = 5 }
 	}
 	hidden_effect = {
 		te_pa_row_sync = yes
@@ -794,7 +814,7 @@ te_pa_org_stage_notice = {
 			var:te_pa_org_from < 3
 		}
 		save_scope_as = te_pa_org_ev_mv
-		scope:te_pa_home = { trigger_event = { id = te_pa_org.1 popup = yes } }
+		scope:te_pa_home = { trigger_event = { id = te_pa_org.1 popup = yes } } # REVIEWED 2026-12-02 (trigger_event_cycle): te_pa_org_stage_set writes te_pa_org_why first, and the events fire only for WHY 1 (the readings); an option's stage change is WHY 2, 5 or 6
 	}
 	else_if = {
 		limit = {
@@ -802,7 +822,7 @@ te_pa_org_stage_notice = {
 			var:te_pa_org_to = 4
 		}
 		save_scope_as = te_pa_org_ev_mv
-		scope:te_pa_home = { trigger_event = { id = te_pa_org.2 popup = yes } }
+		scope:te_pa_home = { trigger_event = { id = te_pa_org.2 popup = yes } } # REVIEWED 2026-12-02 (trigger_event_cycle): te_pa_org_stage_set writes te_pa_org_why first, and the events fire only for WHY 1 (the readings); an option's stage change is WHY 2, 5 or 6
 	}
 	else_if = {
 		limit = { var:te_pa_org_to > var:te_pa_org_from }
