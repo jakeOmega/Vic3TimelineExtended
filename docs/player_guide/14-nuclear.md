@@ -597,7 +597,7 @@ Nearly Built"). You need warheads and a quarrel of your own with the target,
 one of the disputes in the table above, or a place against it in a war or a diplomatic
 play. You must not protect the target, rule it or answer to it, fight the
 issuer, or have a non-use pledge with the target. You can back one demand at a
-time, and a demand you have withdrawn from can't be backed again. The greyed
+time, and a demand you have withdrawn from can't be backed again. The grayed
 button's tooltip says which of these fails.
 
 | | Effect |
