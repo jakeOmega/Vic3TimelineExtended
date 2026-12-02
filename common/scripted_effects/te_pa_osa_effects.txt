@@ -790,23 +790,61 @@ te_pa_osa_quarter = {
 }
 
 # Political movement scope, te_pa_org_month (scope:te_pa_home its country): a case whose months are up is decided, a
-# Sweep whose months are up ends.
+# Sweep whose months are up ends. Nothing lands on an organization frozen in its movement's uprising: while it is, each
+# running clock the state's actions set (a case's, a Sweep's, an inquiry's and an amnesty's pledge's: one due this month
+# or later) moves on a month at each month's walk, so it waits out the uprising and runs on by the months it had left
+# when the uprising ends, by a defeat (te_pa_org_uprising_lost) or any other way. A rise to power drops all four
+# (te_pa_org_took_power_mark: the fallen government's). The months the rule is off are the resume's
+# (te_pa_gen_ma_stamps_shift), as for every stamp.
 te_pa_osa_month = {
 	if = {
-		limit = {
-			has_variable = te_pa_org_case_end
-			var:te_pa_org_case_end <= te_history_month_index
+		limit = { te_pa_org_frozen = yes }
+		if = {
+			limit = {
+				has_variable = te_pa_org_case_end
+				var:te_pa_org_case_end >= te_history_month_index
+			}
+			change_variable = { name = te_pa_org_case_end add = 1 }
 		}
-		te_pa_osa_case_verdict = yes
-		te_pa_row_sync = yes
+		if = {
+			limit = {
+				has_variable = te_pa_org_sweep_until
+				var:te_pa_org_sweep_until >= te_history_month_index
+			}
+			change_variable = { name = te_pa_org_sweep_until add = 1 }
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_org_inquiry_until
+				var:te_pa_org_inquiry_until >= te_history_month_index
+			}
+			change_variable = { name = te_pa_org_inquiry_until add = 1 }
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_org_deal_until
+				var:te_pa_org_deal_until >= te_history_month_index
+			}
+			change_variable = { name = te_pa_org_deal_until add = 1 }
+		}
 	}
-	if = {
-		limit = {
-			has_variable = te_pa_org_sweep_until
-			var:te_pa_org_sweep_until <= te_history_month_index
+	else = {
+		if = {
+			limit = {
+				has_variable = te_pa_org_case_end
+				var:te_pa_org_case_end <= te_history_month_index
+			}
+			te_pa_osa_case_verdict = yes
+			te_pa_row_sync = yes
 		}
-		te_pa_osa_sweep_close = yes
-		te_pa_row_sync = yes
+		if = {
+			limit = {
+				has_variable = te_pa_org_sweep_until
+				var:te_pa_org_sweep_until <= te_history_month_index
+			}
+			te_pa_osa_sweep_close = yes
+			te_pa_row_sync = yes
+		}
 	}
 }
 

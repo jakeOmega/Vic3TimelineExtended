@@ -402,7 +402,9 @@ te_pa_osa_arm_after_cut = {
 	subtract = var:te_pa_org_cut
 	min = 0
 }
-# Country scope: the Sweeps running (te_pa_osa_sweep_auth's multiplier: 100 authority each).
+# Country scope: the Sweeps running (te_pa_osa_sweep_auth's multiplier: 100 authority each). Not one against an
+# organization frozen in its movement's uprising: the Sweep waits (te_pa_osa_month moves its stamp on) and its authority
+# is not held while it does.
 te_pa_osa_sweeps_running = {
 	value = 0
 	every_political_movement = {
@@ -411,6 +413,7 @@ te_pa_osa_sweeps_running = {
 			te_pa_is_ma = yes
 			te_pa_gen_org_built = yes
 			te_pa_osa_v_sweep > te_history_month_index
+			te_pa_org_frozen = no
 		}
 		add = 1
 	}
