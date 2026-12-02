@@ -228,9 +228,13 @@ class GateTest(unittest.TestCase):
         self.assertIn("has_variable = te_pa_mam_stage_$MV$", block(ORG_EFFECTS, "te_pa_org_took_power_mark"))
         self.assertIn("te_pa_gen_org_built = yes", block(ORG_EFFECTS, "te_pa_org_took_power_read"))
         self.assertRegex(block(TRIGGERS_OSA, "te_pa_osa_is_org"), r"te_pa_gen_org_built = yes")
+        # The pairing and the three steps walk live organizations only (the review of #2255: never one frozen in its
+        # movement's uprising), and the live test holds the built gate through te_pa_osa_is_org.
         quarter = re.sub(r"\s+", " ", block(EFFECTS_OSA, "te_pa_org_ai_quarter"))
-        self.assertEqual(quarter.count("limit = { te_pa_osa_live = yes"), 3)
-        self.assertIn("every_political_movement = { limit = { te_pa_osa_is_org = yes }", quarter)
+        self.assertEqual(quarter.count("limit = { te_pa_osa_live = yes"), 4)
+        self.assertIn("every_political_movement = { limit = { te_pa_osa_live = yes }", quarter)
+        self.assertNotIn("te_pa_osa_is_org = yes", quarter)
+        self.assertIn("te_pa_osa_is_org = yes", block(TRIGGERS_OSA, "te_pa_osa_live"))
 
     def test_the_founding_floor_lets_any_other_type_attach(self):
         body = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_may_found"))

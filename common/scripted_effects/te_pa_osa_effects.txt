@@ -1018,8 +1018,9 @@ te_pa_org_ai_posture = {
 }
 
 # Country scope, te_pa_quarter after the firms' actions (ROOT and scope:te_pa_home the government), an AI government
-# with an organization. Step 2 for each organization: vanilla's suppression paired with the posture (suppressed while
-# Restrained, where the speech law is not Protected Speech; let go when it no longer is, if this pairing suppressed it).
+# with an organization. Step 2 for each live organization: vanilla's suppression paired with the posture (suppressed
+# while Restrained, where the speech law is not Protected Speech and authority is spare; let go when it no longer is,
+# or free authority is below 0, if this pairing suppressed it).
 # Then one action a quarter across its organizations, the most militant first: steps 4 to 7 (step 3, an attack on
 # civilians, is slice B's).
 #   4 Armed: Offer Terms where they would be accepted; else a Sweep where the police law allows and authority is spare;
@@ -1043,7 +1044,7 @@ te_pa_org_ai_quarter = {
 		save_scope_as = te_pa_home
 		te_pa_osa_selfcheck_suppress_read = yes
 		every_political_movement = {
-			limit = { te_pa_osa_is_org = yes }
+			limit = { te_pa_osa_live = yes }
 			te_pa_org_ai_pair = yes
 		}
 		ordered_political_movement = {
@@ -1093,13 +1094,19 @@ te_pa_org_ai_quarter = {
 te_pa_org_ai_took = {
 	scope:te_pa_home = { set_variable = { name = te_pa_osa_ai_done value = 1 } }
 }
-# Step 2 (political movement scope): vanilla's suppression paired with the posture. Self-check org_ai_suppress reads
-# whether the engine took it.
+# Step 2 (political movement scope, a live organization: never one frozen in its movement's uprising): vanilla's
+# suppression paired with the posture, only where the country has authority to spare (te_pa_osa_ai_supp_authority
+# free, as the firms' actions test theirs: vanilla's own cost of a suppression is not a figure script can read), and
+# let go once its free authority falls below 0, or the posture or the speech law no longer allows it. Self-check
+# org_ai_suppress reads whether the engine took it.
 te_pa_org_ai_pair = {
 	if = {
 		limit = {
 			var:te_pa_posture ?= -1
-			scope:te_pa_home = { NOT = { has_law = law_type:law_protected_speech } }
+			scope:te_pa_home = {
+				NOT = { has_law = law_type:law_protected_speech }
+				te_pa_free_authority >= te_pa_osa_ai_supp_authority
+			}
 			is_being_suppressed = no
 		}
 		set_suppression = yes
@@ -1112,6 +1119,7 @@ te_pa_org_ai_pair = {
 			OR = {
 				NOT = { var:te_pa_posture ?= -1 }
 				scope:te_pa_home = { has_law = law_type:law_protected_speech }
+				scope:te_pa_home = { te_pa_free_authority < 0 }
 			}
 		}
 		set_suppression = no

@@ -615,6 +615,10 @@ te_pa_orgv_rally_value = {
 # The AI government (§ 15)
 # ---------------------------------------------------------------------------
 
+# Step 2: the free authority an AI government keeps before it pairs a suppression with a Restrained organization's
+# posture (a Sweep's worth: vanilla's own cost of a suppression is the engine's, not a figure script reads); it lets
+# go below 0.
+te_pa_osa_ai_supp_authority = 100
 # Step 5: its Grievance and lockout terms make most of its militancy (at least half of it).
 te_pa_osa_ai_wrongs = {
 	value = 0

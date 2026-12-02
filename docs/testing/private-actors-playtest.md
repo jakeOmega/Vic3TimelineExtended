@@ -2877,8 +2877,8 @@ until a posture is set by hand.
     against the answer. The red alert "An Organization Under Arms" shows while it is Armed, beside the yellow one in the
     three months after a rise to Underground. The owner reads both events' text.
 466. **The AI quarter after a year.** `advance 365`, `run-setup pa7a1b_ai`: a line each AI organization, with its
-    posture, `ig_gov`, `suppressed` and `ai_supp` (1 only where the posture is −1 and the speech law is not Protected
-    Speech), and the marks the quarter's actions left. In the soak's probe (`ai_probe_report.py`, Z5): the
+    posture, `ig_gov`, `suppressed` and `ai_supp` (1 only where the posture is −1, the speech law is not Protected
+    Speech and the country had 100 authority free when it was placed; never on an organization frozen in an uprising), and the marks the quarter's actions left. In the soak's probe (`ai_probe_report.py`, Z5): the
     `n_org_*` counters above 0 where AI organizations reached Militant or beyond; `grep -a "TE_SELF_CHECK [A-Z]*
     org_ai_suppress"` gives OK, or BROKEN with the Self-checks table's fallback. Dirigisme favors no organization by
     itself: each `posture=1` reads `ig_gov=1` (its group governs and it is Moderate or Militant) or its group is the
