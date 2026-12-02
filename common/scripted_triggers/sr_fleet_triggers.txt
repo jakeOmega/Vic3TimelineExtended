@@ -299,25 +299,49 @@ sr_bt_fleet_tied = {
 
 # Country scope, a power at war with the unit's owner. Its unit N (a slot, or
 # bs: its Orbital Battlestation) is still in the battle and fights the unit
-# whose figures are in local_var:sr_bt_my_eng, _tied and _pace (§ 2.3): both
-# engage; or one engages and is at least as fast, or the other is tied.
+# whose figures are in local_var:sr_bt_my_eng, _tied, _pace, _pur and _broke
+# (sr_bt_me). Neither broken (§ 2.3): both engage; or one engages and is at
+# least as fast, or the other is tied. One broken (pursuit, § 6): the other
+# pursues (Pursue on and engaging, sr_bt_set_stance), hasn't broken itself and
+# is strictly faster; being tied no longer counts, at Earth too. Two broken
+# fleets never fight.
 sr_bt_paired = {
 	has_variable = sr_fl_$N$_bt_in
 	OR = {
 		AND = {
-			local_var:sr_bt_my_eng = 1
+			local_var:sr_bt_my_broke = 0
+			NOT = { has_variable = sr_fl_$N$_bt_broke }
 			OR = {
-				var:sr_fl_$N$_bt_eng = 1
-				var:sr_fl_$N$_bt_tied = 1
-				local_var:sr_bt_my_pace >= var:sr_fl_$N$_bt_pace
+				AND = {
+					local_var:sr_bt_my_eng = 1
+					OR = {
+						var:sr_fl_$N$_bt_eng = 1
+						var:sr_fl_$N$_bt_tied = 1
+						local_var:sr_bt_my_pace >= var:sr_fl_$N$_bt_pace
+					}
+				}
+				AND = {
+					var:sr_fl_$N$_bt_eng = 1
+					OR = {
+						local_var:sr_bt_my_tied = 1
+						var:sr_fl_$N$_bt_pace >= local_var:sr_bt_my_pace
+					}
+				}
 			}
 		}
+		# Mine broke; N pursues it.
 		AND = {
-			var:sr_fl_$N$_bt_eng = 1
-			OR = {
-				local_var:sr_bt_my_tied = 1
-				var:sr_fl_$N$_bt_pace >= local_var:sr_bt_my_pace
-			}
+			local_var:sr_bt_my_broke = 1
+			NOT = { has_variable = sr_fl_$N$_bt_broke }
+			var:sr_fl_$N$_bt_pur = 1
+			var:sr_fl_$N$_bt_pace > local_var:sr_bt_my_pace
+		}
+		# N broke; mine pursues it.
+		AND = {
+			local_var:sr_bt_my_broke = 0
+			has_variable = sr_fl_$N$_bt_broke
+			local_var:sr_bt_my_pur = 1
+			local_var:sr_bt_my_pace > var:sr_fl_$N$_bt_pace
 		}
 	}
 }

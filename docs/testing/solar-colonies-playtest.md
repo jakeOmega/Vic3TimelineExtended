@@ -228,6 +228,7 @@ interdiction; fill the reserve; an enemy fleet at Earth). Grep `debug.log` for `
 | `TE_SELF_CHECK OK/BROKEN fleet_leg location=… drive=… leg=… flown=…` | OK once a game, on the first fleet that lands on an 8th, 15th or 22nd having flown its whole leg (never an old save's converted fleet or the console's landing); BROKEN once, if any fleet lands four ticks (a month) or more late. A dead mid-month clock leaves fleets at most three ticks late, so only `fleet_clock` shows the mid-month ticks run | `flown` equals `leg`, in ticks of the fleets' clock (four a month): the quarters `docs/engine/launch_windows_report.md` gives that leg and drive | the clock missed an arrival | read `fleet_clock`; land fleets from the country pulse as well |
 | `TE_SELF_CHECK OK/BROKEN fleet_clock last_quarter=…` | once a game each way, on a 1st when last month's clock was queued on a power (`sr_fl_clock_power`, the same country, not a revolution's winner) that lived through the month (2026-11-25 design § 1.6) | `last_quarter` is 3: the 22nd's hidden tick event (`space_race_events.120`-`.122`, queued with `days = 7/14/21` on one fleet power) fired; it is noted before the rules are read, so a rule switched off and on again doesn't count | the 22nd never ran on a power still alive | queue the three ticks on every fleet power (`sr_fl_clock_queue`); the guard in `sr_fl_tick_step` keeps each tick once |
 | `TE_SELF_CHECK OK/BROKEN fleet_battle location=… steps=… ended=…` (OK) / `… fire=… strength=…` (BROKEN) | once a game each way (2026-11-25 design § 2.10) | a battle settled within its tick: a unit broke or was destroyed inside the ceiling of 60 steps (`sr_bt_max_steps`; an even fight takes about 14) | the ceiling was reached with units still paired whose fire is at least half their strength: the steps didn't settle a real fight | raise `sr_bt_k` (0.05) or `sr_bt_max_steps`; `test_space_fleet_battle.py` runs the loop in fixed point |
+| `TE_SELF_CHECK OK fleet_pursuit location=… steps=… run_down=…` | once a game, OK only (2026-11-25 design § 6.5) | a broken fleet stayed in the battle as a faster pursuer's target and was destroyed inside the ceiling of 60 steps: the engine kept a broken fleet in the loop and paired it by pace | no BROKEN of its own: never seeing OK after a pursuit (a faster fleet with Pursue on beside a broken enemy that got away) is the failure; a pursuit the ceiling cuts short with real fire is `fleet_battle`'s BROKEN, the pursued fleet counted at three-quarters of its fire | remove `sr_bt_paired`'s two pursuit branches and keep `sr_fl_bt_apply_at`'s `remove_variable = sr_fl_<n>_bt_in` on a break (pursuit off, the battle as before); `test_space_fleet_battle.py`'s `PursuitTest` runs the loop in fixed point |
 | `TE_SELF_CHECK OK/BROKEN xfer_step_scope … slot=… role=… [amount=…]` | once a game, the first − or + clicked in a fleet's Transfer popup | the step code, the third chained `AddScope` (`scope:step`, after `op` and `pick`), reached `sr_fleet_xfer_step_sgui`; `slot` is the fleet's slot, `role` the row's code (1 warships … 6 marines), `amount` the figure after the click | no step code matched: the third scope didn't arrive, and the amount didn't move. **No line at all** after a click means `op` or `pick` didn't arrive (no case of `sr_fl_by_op` or `sr_fl_xfer_step_at` matched) or the button never ran | for BROKEN, pass two scopes: `pick` = role × 100 + step code, decoded in `sr_fl_xfer_step_at`; for no line, check the button's `enabled` and the Into buttons, which use `op` and `pick` too |
 
 **What checks itself, and what needs a hand.**
@@ -249,6 +250,7 @@ interdiction; fill the reserve; an enemy fleet at Earth). Grep `debug.log` for `
     were fought by the July 1 monthly step with the same figures, and the July 7 hidden tick advanced
     `sr_fl_tick_now` to month × 4 + 1. Not seen: the pace escape and an AI with a Space Command choosing Avoid, a
     player's Engage / Avoid button, a broken fleet's retreat to a dock, the batteries' weekly fire.
+  - `fleet_pursuit` logs on the first fleet run down in pursuit: item 24.
   - `TE_SR_FLEET` and `TE_SR_LOC` are console option a's.
   - `TE_SR_COMBAT` lines log every occupation, liberation, seizure and destruction as it happens.
 - **Set up by hand and read by eye:** steps 1 to 22 below. Console option b gives a fleet, h and i force an assault
@@ -343,6 +345,19 @@ interdiction; fill the reserve; an enemy fleet at Earth). Grep `debug.log` for `
     old government occupied stays occupied by the winner.
 22. **Panel.** Every new section opens and closes and no label ends in "...". The fleet row's orders line fits on
     one line; a full nine-slot Fleets section and the Locations list stay readable.
+23. **Pursue's toggle (2026-11-25 design § 6.1).** On a fleet's page in the Fleets window, "Pursue: Off" sits under
+    the four stances, in their first column and as wide as a stance button, its word not cut; the card shows none.
+    With a Space Command a click reads "Pursue: On" and another "Pursue: Off"; without one it is greyed, its hover
+    saying a Space Command is needed. Its hover gives the rule (strictly faster, at Earth too, three-quarters of the
+    fleeing fleet's fire, never under Avoid). Set to Avoid, the toggle still clicks and its hover says it does nothing
+    while the fleet avoids. A new fleet, and the new fleet a transfer makes, start with it off. The destination popup's
+    Battle hover ends "A broken fleet can be run down by a faster enemy."
+24. **A pursuit seen (§ 6.2).** At war, put a fleet of ours on a better drive (or all rapid response on the same
+    drive) with Pursue on and twice the enemy's strength at Mars with an enemy fleet, then option i: the enemy breaks
+    at half and, rather than leaving for a dock, is destroyed in the same tick ("Battle Over Mars" shows their whole
+    force lost and war support's ±0.25 rout), and `debug.log` has `TE_SELF_CHECK OK fleet_pursuit`. The same with
+    Pursue off, or on the same drive: the enemy breaks and leaves as in item 12. An AI with a Space Command on a clear
+    win (R 3 or more in the forecast) turns Pursue on for its fleets there.
 
 ## Interdiction, the AI's offence and the outer-space convention (slice 6, part 6c)
 
