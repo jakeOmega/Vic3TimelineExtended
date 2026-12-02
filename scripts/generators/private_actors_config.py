@@ -506,13 +506,14 @@ class OrgNamePart:
 # the deny list (scripts/generators/data/org_name_denylist.txt) holds out real organizations' names, and a part that
 # renders one is changed, never excluded for a country or a culture (§ 12.4).
 ORG_NAME_PARTS: tuple = (
-    # 1-8 the Union
-    OrgNamePart("Labor Federation", "union", None, "adj"),
+    # 1-8 the Union. Parts 1 and 4 were changed in place before any save stored a number (nothing is hosted on main):
+    # the design's "Labor Federation" rendered "American Labor Federation", the American Federation of Labor's words
+    # in another order, and its "Confederation of Labor", then A1a's "Labor Confederation", the Italian General
+    # Confederation of Labour's less a word (the deny-list test reads words in any order since the review of #2249)
+    OrgNamePart("Labor Assembly", "union", None, "adj"),
     OrgNamePart("Workers' Alliance", "union", None, "adj"),
     OrgNamePart("Trades Council", "union", None, "adj"),
-    # the design's "Confederation of Labor" came within a word of the Italian General Confederation of Labour
-    # (the deny-list test, test_pa_org.py), so A1a changed the part before any save stored it
-    OrgNamePart("Labor Confederation", "union", None, "adj"),
+    OrgNamePart("Trades Confederation", "union", None, "adj"),
     OrgNamePart("Union of Trades", "union", None, "adj"),
     OrgNamePart("Workers' Defense Corps", "union", None, "adj", wing=True),
     OrgNamePart("Workers' Guards", "union", None, "adj", wing=True, from_year=1900),

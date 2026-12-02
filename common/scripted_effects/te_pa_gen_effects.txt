@@ -93414,10 +93414,10 @@ te_pa_gen_org_name_draw = {
 	if = {
 		limit = { te_pa_gen_org_arch = 1 }
 		random_list = {
-			1 = { set_variable = { name = te_pa_org_name value = 1 } }  # Labor Federation
+			1 = { set_variable = { name = te_pa_org_name value = 1 } }  # Labor Assembly
 			1 = { set_variable = { name = te_pa_org_name value = 2 } }  # Workers' Alliance
 			1 = { set_variable = { name = te_pa_org_name value = 3 } }  # Trades Council
-			1 = { set_variable = { name = te_pa_org_name value = 4 } }  # Labor Confederation
+			1 = { set_variable = { name = te_pa_org_name value = 4 } }  # Trades Confederation
 			1 = { set_variable = { name = te_pa_org_name value = 5 } }  # Union of Trades
 		}
 	}

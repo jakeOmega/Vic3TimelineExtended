@@ -22,6 +22,7 @@ Pinned:
 Run: .venv/bin/python -m pytest test_pa_org.py -q
 """
 
+import collections
 import json
 import re
 import sys
@@ -572,10 +573,11 @@ class HoldingsTest(unittest.TestCase):
 # Names (§ 12)
 # ---------------------------------------------------------------------------
 
-# The parts as numbered on 2026-12-01: append only (§ 21.13), so a stored part names the same words for good. (The
-# design's "Confederation of Labor", part 4, failed the deny list and was changed before any save stored it.)
+# The parts as numbered on 2026-12-01: append only (§ 21.13), so a stored part names the same words for good. (Parts 1
+# and 4, "Labor Federation" and the design's "Confederation of Labor", failed the deny list read in any order and were
+# changed in place before any save stored a number: the review of PR #2249.)
 FROZEN_PARTS = [
-    "Labor Federation", "Workers' Alliance", "Trades Council", "Labor Confederation", "Union of Trades",
+    "Labor Assembly", "Workers' Alliance", "Trades Council", "Trades Confederation", "Union of Trades",
     "Workers' Defense Corps", "Workers' Guards", "Workers' Self-Defense",
     "League", "Party", "Revolutionary Committee", "Workers' Vanguard", "People's Brigades", "Fighting Detachments",
     "Combat Organization",
@@ -595,14 +597,44 @@ def norm(name: str) -> list[str]:
     return words[1:] if words[:1] == ["the"] else words
 
 
+STOP_WORDS = {"of", "the", "and", "for", "a", "in"}
+
+
+def bag(words: list[str]) -> collections.Counter:
+    """A name's content words, in any order (the review of PR #2249: "American Labor Federation" is the American
+    Federation of Labor's words in another order)."""
+    return collections.Counter(w for w in words if w not in STOP_WORDS)
+
+
 def near(a: list[str], b: list[str]) -> bool:
-    """Equal, or one word inserted into one to make the other."""
-    if a == b:
+    """The same content words in any order, or one word more or fewer."""
+    ca, cb = bag(a), bag(b)
+    if ca == cb:
         return True
-    if abs(len(a) - len(b)) != 1:
-        return False
-    short, long_ = (a, b) if len(a) < len(b) else (b, a)
-    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
+    small, big = (ca, cb) if sum(ca.values()) < sum(cb.values()) else (cb, ca)
+    return sum(big.values()) - sum(small.values()) == 1 and not (small - big)
+
+
+# Generic words: an organization's nouns and the names of the movement families the generator splices. A deny entry of
+# two of them (the Communist League) names no country, people or cause of its own, so it is matched only exactly, or
+# "<Adjective> Communist League" would fail for every adjective. Kept narrow on purpose: "Labour Party", "Workers'
+# Party", "Patriotic Front", "Revolutionary Alliance" and "White League" are not generic pairs, since an adjective in
+# front of them is a real organization (the Australian Labor Party, the Rwandan Patriotic Front).
+GENERIC_WORDS = {"league", "party", "union", "federation", "council", "committee", "society", "association", "assembly",
+                 "alliance", "confederation", "circles", "order", "corps", "organization", "communist", "socialist",
+                 "anarchist", "nihilist", "fascist"}
+
+
+def generic_words() -> set[str]:
+    return set(GENERIC_WORDS)
+
+
+def denied(name: list[str], entry: list[str], generic: set[str]) -> bool:
+    """Whether a rendered name lands on a deny entry: near() it, but an entry of two generic words only exactly."""
+    content = bag(entry)
+    if sum(content.values()) == 2 and set(content) <= generic:
+        return bag(name) == content
+    return near(name, entry)
 
 
 def adjectives() -> set[str]:
@@ -624,6 +656,7 @@ class NamesTest(unittest.TestCase):
         adjs = adjectives()
         self.assertGreater(len(adjs), 700)
         shorts = {m: cfg.ORG_SHORT_NAMES.get(m) or plan().loc(f"{m}_short") for m in cfg.ORG_BUILT}
+        generic = generic_words()
         hits = []
         for kind in gen.org_built_kinds():
             types = [m for m in cfg.ORG_BUILT if gen.org_kind(m) == kind]
@@ -635,13 +668,22 @@ class NamesTest(unittest.TestCase):
                                  "short": [f"{shorts[m]} {part.text}" for m in types]}.get(part.template, [])
                         for name in names:
                             words = norm(name)
-                            hits += [(name, " ".join(d)) for d in deny if near(words, d)]
+                            hits += [(name, " ".join(d)) for d in deny if denied(words, d, generic)]
         self.assertEqual(sorted(set(hits)), [], "a part lands on a real organization: change the part")
 
     def test_the_rule_catches_its_cases(self):
+        generic = generic_words()
         self.assertTrue(near(norm("Italian Confederation of Labor"), norm("Italian General Confederation of Labour")))
         self.assertTrue(near(norm("The Estonian Defence League"), norm("Estonian Defense League")))
+        self.assertTrue(near(norm("American Labor Federation"), norm("American Federation of Labor")),
+                        "the same words in another order")
         self.assertFalse(near(norm("British Labor Federation"), norm("American Federation of Labor")))
+        self.assertFalse(near(norm("British Trades Council"), norm("London Trades Council")), "a word changed")
+        self.assertTrue(denied(norm("The Communist League"), norm("Communist League"), generic))
+        self.assertFalse(denied(norm("Polish Communist League"), norm("Communist League"), generic),
+                         "two generic words: matched only exactly")
+        self.assertTrue(denied(norm("Italian Communist Party"), norm("Italian Communist Party"), generic))
+        self.assertTrue(denied(norm("Muslim Rights League"), norm("Muslim League"), generic), "Muslim is no part's word")
 
     def test_every_hosted_type_whose_kind_splices_a_short_name_has_one(self):
         for m, row in cfg.ORG_ARCHETYPE.items():

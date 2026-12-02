@@ -2621,7 +2621,7 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     its movement's name and no stage, and its page no Organization or Holdings section.
 457. **The row and the page.** In the same session: `view set:com_open_window=te_systems_window then
     set:te_systems_window_tab=private_actors`, and crop the Movements section: the labor row shows the organization's
-    name (an adjective and a Union part: "British Labor Federation", "British Trades Council" and their kin) over "Labor Movement" in the lore color, and the stage word
+    name (an adjective and a Union part: "British Labor Assembly", "British Trades Council" and their kin) over "Labor Movement" in the lore color, and the stage word
     (Moderate white, Militant yellow, Underground gold, Armed red) over "Militancy N". Hover the stage (the line it moves up at, and the one it moves down below) and
     the militancy (the eighteen terms by name, "Together" equal to N). Click the row's arrow: the page's Organization
     section (name, kind "Union", stage and militancy cells) and Holdings (Union locals with a figure; Secret cells and
