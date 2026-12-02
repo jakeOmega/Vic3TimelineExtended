@@ -805,6 +805,86 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_368
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 370 }
+		localization_key = te_pa_ledger_verb_370
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 371 }
+		localization_key = te_pa_ledger_verb_371
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 372 }
+		localization_key = te_pa_ledger_verb_372
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 373 }
+		localization_key = te_pa_ledger_verb_373
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 374 }
+		localization_key = te_pa_ledger_verb_374
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 375 }
+		localization_key = te_pa_ledger_verb_375
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 376 }
+		localization_key = te_pa_ledger_verb_376
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 377 }
+		localization_key = te_pa_ledger_verb_377
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 378 }
+		localization_key = te_pa_ledger_verb_378
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 379 }
+		localization_key = te_pa_ledger_verb_379
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 380 }
+		localization_key = te_pa_ledger_verb_380
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 381 }
+		localization_key = te_pa_ledger_verb_381
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 382 }
+		localization_key = te_pa_ledger_verb_382
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 383 }
+		localization_key = te_pa_ledger_verb_383
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 384 }
+		localization_key = te_pa_ledger_verb_384
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 385 }
+		localization_key = te_pa_ledger_verb_385
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 387 }
+		localization_key = te_pa_ledger_verb_387
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 388 }
+		localization_key = te_pa_ledger_verb_388
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 389 }
+		localization_key = te_pa_ledger_verb_389
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 400 }
+		localization_key = te_pa_ledger_verb_400
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -3530,6 +3610,25 @@ te_pa_ma_cond_name = {
 te_pa_ma_posture_does = {
 	type = container
 	random_valid = no
+	# Organizations A1b (§ 10.1): an organization's row (it carries a stage) reads what each posture does to one.
+	text = {
+		trigger = {
+			has_variable = te_pa_r_stage
+			var:te_pa_r_posture ?= 1
+		}
+		localization_key = te_pa_org_posture_favored_does_tt
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_stage
+			var:te_pa_r_posture ?= -1
+		}
+		localization_key = te_pa_org_posture_restrained_does_tt
+	}
+	text = {
+		trigger = { has_variable = te_pa_r_stage }
+		localization_key = te_pa_org_posture_tolerated_does_tt
+	}
 	text = {
 		trigger = { var:te_pa_r_posture ?= 1 }
 		localization_key = te_pa_ma_posture_favored_does_tt
@@ -3577,6 +3676,10 @@ te_pa_org_why_c = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 5 }
 		localization_key = te_pa_org_why_5
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 6 }
+		localization_key = te_pa_org_why_6
 	}
 	text = {
 		localization_key = te_pa_org_why_1
@@ -3664,5 +3767,96 @@ te_pa_org_h_arm_c = {
 	}
 	text = {
 		localization_key = te_pa_org_h_arm
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Organizations A1b (the organizations design § 10.1, § 10.2, § 16; te_pa_osa_effects.txt)
+# ---------------------------------------------------------------------------
+
+# How an AI government sets a movement actor's posture, under the posture's hover (te_pa_ma_page_posture_tt): an
+# organization's rules are its own (te_pa_org_ai_posture: Dirigisme favors none).
+te_pa_ma_posture_ai_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_pa_r_stage }
+		localization_key = te_pa_org_posture_ai_tt
+	}
+	text = {
+		localization_key = te_pa_ma_posture_ai_tt
+	}
+}
+
+# Hold Back's name by archetype (§ 10.2): the Union's Industrial Truce; the Vanguard's and the Paramilitary's Keep Off
+# the Streets; the National organization's, the Reform league's and the Legitimist circle's Suspend the Campaign.
+te_pa_ofv_hold_name_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 1 }
+		localization_key = te_pa_ofv_hold_name_union
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_oarch ?= 2
+			NOT = { var:te_pa_r_oflav ?= 3 }
+		}
+		localization_key = te_pa_ofv_hold_name_streets
+	}
+	text = {
+		localization_key = te_pa_ofv_hold_name_campaign
+	}
+}
+
+# The row's chips (§ 16), in the stage cell's second line after its militancy: banned, recognized, a pledge running.
+te_pa_org_chips_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_r_obanned ?= 1
+			var:te_pa_r_opledge ?= 1
+		}
+		localization_key = te_pa_org_chips_banned_pledge
+	}
+	text = {
+		trigger = { var:te_pa_r_obanned ?= 1 }
+		localization_key = te_pa_org_chips_banned
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_orecog ?= 1
+			var:te_pa_r_opledge ?= 1
+		}
+		localization_key = te_pa_org_chips_recog_pledge
+	}
+	text = {
+		trigger = { var:te_pa_r_orecog ?= 1 }
+		localization_key = te_pa_org_chips_recog
+	}
+	text = {
+		trigger = { var:te_pa_r_opledge ?= 1 }
+		localization_key = te_pa_org_chips_pledge
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The movement's own bolstering or suppression (vanilla's), beside the posture, read only (§ 10.1).
+te_pa_org_vanilla_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_obolst ?= 1 }
+		localization_key = te_pa_org_vanilla_bolstered
+	}
+	text = {
+		trigger = { var:te_pa_r_osuppr ?= 1 }
+		localization_key = te_pa_org_vanilla_suppressed
+	}
+	text = {
+		localization_key = te_pa_org_vanilla_neither
 	}
 }

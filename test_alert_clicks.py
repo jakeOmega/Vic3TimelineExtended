@@ -48,7 +48,7 @@ NAME_TEST = re.compile(r"EqualTo_string\( Alert\.GetName, Localize\( 'alert_(\w+
 # the Colonial Empire's and the seabed's, each a tab of the Timeline Extended window, the Space Race's on a view.
 CLICKS = {
     "te_alert_click_pa_firm": {"te_pa_move_pending", "te_pa_move_due"},
-    "te_alert_click_pa_tab": {"te_pa_move_abroad"},
+    "te_alert_click_pa_tab": {"te_pa_move_abroad", "te_pa_org_armed", "te_pa_org_underground"},
     "te_alert_click_sr_modules": {"sr_module_queue_empty", "sr_module_stock_full"},
     "te_alert_click_sr_autonomy": {"sr_colony_demand_ahead", "sr_colony_break_ahead"},
     "te_alert_click_sr_fleets": {"sr_earth_fleet_inbound"},
