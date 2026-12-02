@@ -1872,11 +1872,14 @@ types te_pa_widget_types
 	### National Info a way to open it). Every control on the page sits under
 	### te_own_country_only and the observer test even so.
 	###
-	### WIDTHS. 212 + 14 + 480 + 16 + 480 = 1202 of content, plus the window's
-	### margins (2 x 35), the list's (2 x 10) and a scrollbar: 1320 (the plan's
-	### 1300 holds 472 columns; these are 480, so the tab's 480 types and the
-	### petition box fit them). Rows 17, headings 20; test_private_actors_window
-	### holds each fixed cell to its longest text.
+	### WIDTHS. The window's 1320 less its margins (2 x 35) leaves 1250 for two
+	### scroll boxes side by side, each with vanilla's scrollbar of 8 (the
+	### owner, 2026-12-02: the list scrolls apart from the page): the list's
+	### 240 (212 between margins of 10) and the page's 1010 (480 + 16 + 480 =
+	### 976 between margins of 10, 6 to spare). The plan's 1300 held 472
+	### columns; these are 480, so the tab's 480 types and the petition box
+	### fit them. Rows 17, headings 20; test_private_actors_window holds each
+	### fixed cell to its longest text.
 	### ----------------------------------------------------------------------
 	type te_pa_actor_popup = te_ui_popup {
 		blockoverride "popup_visible" {
@@ -1888,18 +1891,31 @@ types te_pa_widget_types
 		blockoverride "popup_size" {
 			size = { 1320 860 }
 		}
-		blockoverride "popup_list" {
-			flowcontainer = {
+		### Two scroll boxes in place of the shell's one (the owner, 2026-12-02:
+		### "it'd be nice to have the firms list on the left on a different
+		### scrollbox than the main section"): the body's list and page each
+		### scroll by themselves (te_pa_actor_popup_body), so scrolling a long
+		### page never carries the list off view. The shell's popup_scroll
+		### block holds the scrollarea a popup otherwise scrolls in.
+		blockoverride "popup_scroll" {
+			hbox = {
 				visible = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				datacontext = "[GetPlayer]"
-				direction = vertical
-				ignoreinvisible = yes
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
 
 				te_pa_actor_popup_body = {}
 			}
-			te_pa_note = {
+			vbox = {
 				visible = "[Not( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
-				text = "te_pa_aw_off"
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 10 6 }
+
+				te_pa_note = {
+					text = "te_pa_aw_off"
+				}
+				expand = {}
 			}
 		}
 	}
@@ -1908,156 +1924,210 @@ types te_pa_widget_types
 	### each on a button, a click showing its page; beside them the shown
 	### firm's page, or one line while none is chosen. A firm the window was
 	### opened on that has since gone shows no page; its neighbours are a click
-	### away at the left.
-	type te_pa_actor_popup_body = flowcontainer {
-		direction = horizontal
-		ignoreinvisible = yes
-		spacing = 14
+	### away at the left. The list and the page are two scrollareas, each
+	### scrolled by itself (the owner, 2026-12-02: scrolling down a firm with
+	### many holdings carried the top of the list off view): an hbox that
+	### fills the window under its header, the list's box a fixed 240, the
+	### page's the rest, as vanilla's building browser keeps its filters'
+	### scrollarea beside its list (size = { 434 -1 }, expanding down).
+	type te_pa_actor_popup_body = hbox {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
 
-		flowcontainer = {
-			direction = vertical
-			ignoreinvisible = yes
-			spacing = 2
-			minimumsize = { 212 -1 }
+		### The list's own scroll box: 240, its 212 between margins of 10 and
+		### vanilla's scrollbar of 8 (vertical_scrollbar's min_width).
+		scrollarea = {
+			size = { 240 -1 }
+			layoutpolicy_horizontal = fixed
+			layoutpolicy_vertical = expanding
+			scrollbaralign_vertical = right
+			scrollbarpolicy_horizontal = always_off
 
-			### The chassis S3: the movement actors above the firms, under their
-			### own heading, only while the country has one.
-			te_pa_ma_actor_list = {}
-			widget = {
-				size = { 212 30 }
-
-				textbox = {
-					parentanchor = left|vcenter
-					autoresize = yes
-					max_width = 130
-					align = left|nobaseline
-					using = te_pa_fontsize_heading
-					default_format = "#title"
-					text = "te_pa_roster_header"
-				}
-				textbox = {
-					parentanchor = right|vcenter
-					autoresize = yes
-					max_width = 74
-					align = right|nobaseline
-					using = te_pa_fontsize_row
-					tooltip = "te_pa_ov_firms_tt"
-					text = "te_pa_roster_count"
-				}
-				divider_clean = {
-					parentanchor = bottom|left
-					blockoverride "size" {
-						size = { 212 2 }
-					}
-				}
-			}
-			textbox = {
-				visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_pa_rows') )]"
-				autoresize = yes
-				multiline = yes
-				maximumsize = { 212 -1 }
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				default_format = "#lore"
-				text = "te_pa_roster_none"
-			}
-			flowcontainer = {
-				datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
-				direction = vertical
-				ignoreinvisible = yes
-				spacing = 2
-
-				item = {
-					te_pa_actor_switch_row = {
-						datacontext = "[Scope.GetScriptContainer]"
-					}
-				}
-			}
-		}
-		flowcontainer = {
-			direction = vertical
-			ignoreinvisible = yes
-			minimumsize = { 976 -1 }
-
-			te_pa_note = {
-				visible = "[Not( GetVariableSystem.Exists('te_pa_actor_focus') )]"
-				text = "[SelectLocalization( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ), 'te_pa_aw_pick', 'te_pa_ma_aw_pick' )]"
-			}
-			### The QoL pass's cross-links: another country's firm, read-only
-			### (te_pa_firm_view_button). Its row is the one item of our own
-			### te_pa_view_rows, and its page sits under its own country's
-			### datacontext (its capital's, te_pa_view_cap, gotcha #15's stored
-			### capital), so every control on it (te_own_country_only) hides and
-			### its concessions read its country's lists. Our own pages hide
-			### meanwhile.
-			flowcontainer = {
-				visible = "[And( GetVariableSystem.Exists('te_pa_actor_foreign'), GetPlayer.MakeScope.Var('te_pa_view_cap').IsSet )]"
-				direction = vertical
-				ignoreinvisible = yes
-
+			scrollwidget = {
 				flowcontainer = {
-					datacontext = "[GetPlayer.MakeScope.Var('te_pa_view_cap').GetState.GetCountry]"
 					direction = vertical
 					ignoreinvisible = yes
-					spacing = 6
+					margin = { 10 6 }
 
-					te_pa_note = {
-						tooltip = "te_pa_aw_foreign_tt"
-						text = "te_pa_aw_foreign"
-					}
 					flowcontainer = {
-						datamodel = "[GetPlayer.MakeScope.GetList('te_pa_view_rows')]"
 						direction = vertical
 						ignoreinvisible = yes
+						spacing = 2
+						minimumsize = { 212 -1 }
 
-						item = {
-							flowcontainer = {
-								datacontext = "[Scope.GetScriptContainer]"
-								direction = vertical
-								ignoreinvisible = yes
+						### The chassis S3: the movement actors above the firms, under their
+						### own heading, only while the country has one.
+						te_pa_ma_actor_list = {}
+						widget = {
+							size = { 212 30 }
 
-								te_pa_actor_page = {}
+							textbox = {
+								parentanchor = left|vcenter
+								autoresize = yes
+								max_width = 130
+								align = left|nobaseline
+								using = te_pa_fontsize_heading
+								default_format = "#title"
+								text = "te_pa_roster_header"
+							}
+							textbox = {
+								parentanchor = right|vcenter
+								autoresize = yes
+								max_width = 74
+								align = right|nobaseline
+								using = te_pa_fontsize_row
+								tooltip = "te_pa_ov_firms_tt"
+								text = "te_pa_roster_count"
+							}
+							divider_clean = {
+								parentanchor = bottom|left
+								blockoverride "size" {
+									size = { 212 2 }
+								}
+							}
+						}
+						textbox = {
+							visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_pa_rows') )]"
+							autoresize = yes
+							multiline = yes
+							maximumsize = { 212 -1 }
+							align = left|nobaseline
+							using = te_pa_fontsize_row
+							default_format = "#lore"
+							text = "te_pa_roster_none"
+						}
+						flowcontainer = {
+							datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+							direction = vertical
+							ignoreinvisible = yes
+							spacing = 2
+
+							item = {
+								te_pa_actor_switch_row = {
+									datacontext = "[Scope.GetScriptContainer]"
+								}
 							}
 						}
 					}
 				}
 			}
-			flowcontainer = {
-				visible = "[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]"
-				datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
-				direction = vertical
-				ignoreinvisible = yes
 
-				item = {
+			scrollbar_vertical = {
+				using = vertical_scrollbar
+			}
+			scrollbar_horizontal = {
+				using = horizontal_scrollbar
+			}
+		}
+		### The page's: the rest of the window's 1250 inside its margins,
+		### 1010, which holds the page's 976 between margins of 10 and its
+		### scrollbar.
+		scrollarea = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			scrollbaralign_vertical = right
+			scrollbarpolicy_horizontal = always_off
+
+			scrollwidget = {
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					margin = { 10 6 }
+
 					flowcontainer = {
-						datacontext = "[Scope.GetScriptContainer]"
-						visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
 						direction = vertical
 						ignoreinvisible = yes
+						minimumsize = { 976 -1 }
 
-						te_pa_actor_page = {}
+						te_pa_note = {
+							visible = "[Not( GetVariableSystem.Exists('te_pa_actor_focus') )]"
+							text = "[SelectLocalization( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ), 'te_pa_aw_pick', 'te_pa_ma_aw_pick' )]"
+						}
+						### The QoL pass's cross-links: another country's firm, read-only
+						### (te_pa_firm_view_button). Its row is the one item of our own
+						### te_pa_view_rows, and its page sits under its own country's
+						### datacontext (its capital's, te_pa_view_cap, gotcha #15's stored
+						### capital), so every control on it (te_own_country_only) hides and
+						### its concessions read its country's lists. Our own pages hide
+						### meanwhile.
+						flowcontainer = {
+							visible = "[And( GetVariableSystem.Exists('te_pa_actor_foreign'), GetPlayer.MakeScope.Var('te_pa_view_cap').IsSet )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							flowcontainer = {
+								datacontext = "[GetPlayer.MakeScope.Var('te_pa_view_cap').GetState.GetCountry]"
+								direction = vertical
+								ignoreinvisible = yes
+								spacing = 6
+
+								te_pa_note = {
+									tooltip = "te_pa_aw_foreign_tt"
+									text = "te_pa_aw_foreign"
+								}
+								flowcontainer = {
+									datamodel = "[GetPlayer.MakeScope.GetList('te_pa_view_rows')]"
+									direction = vertical
+									ignoreinvisible = yes
+
+									item = {
+										flowcontainer = {
+											datacontext = "[Scope.GetScriptContainer]"
+											direction = vertical
+											ignoreinvisible = yes
+
+											te_pa_actor_page = {}
+										}
+									}
+								}
+							}
+						}
+						flowcontainer = {
+							visible = "[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]"
+							datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							item = {
+								flowcontainer = {
+									datacontext = "[Scope.GetScriptContainer]"
+									visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
+									direction = vertical
+									ignoreinvisible = yes
+
+									te_pa_actor_page = {}
+								}
+							}
+						}
+						### The chassis S3: a movement actor's page, from its own list
+						### (te_pa_ma_rows), built only while the focus names its
+						### movement, as a firm's page is.
+						flowcontainer = {
+							visible = "[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]"
+							datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							item = {
+								flowcontainer = {
+									datacontext = "[Scope.GetScriptContainer]"
+									visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+									direction = vertical
+									ignoreinvisible = yes
+
+									te_pa_ma_page = {}
+								}
+							}
+						}
 					}
 				}
 			}
-			### The chassis S3: a movement actor's page, from its own list
-			### (te_pa_ma_rows), built only while the focus names its
-			### movement, as a firm's page is.
-			flowcontainer = {
-				visible = "[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]"
-				datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
-				direction = vertical
-				ignoreinvisible = yes
 
-				item = {
-					flowcontainer = {
-						datacontext = "[Scope.GetScriptContainer]"
-						visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
-						direction = vertical
-						ignoreinvisible = yes
-
-						te_pa_ma_page = {}
-					}
-				}
+			scrollbar_vertical = {
+				using = vertical_scrollbar
+			}
+			scrollbar_horizontal = {
+				using = horizontal_scrollbar
 			}
 		}
 	}
@@ -2677,6 +2747,9 @@ types te_pa_widget_types
 				te_pa_law_goto = {}
 			}
 		}
+		### The summary (the owner, 2026-12-02): Favor, the cartel, Market
+		### Power, Boldness and Grievance, read without scrolling.
+		te_pa_page_summary = {}
 		### The Watch line (the QoL pass's foreshadowing): what its next turn
 		### or quarter may change, an item a line, shown only while something
 		### is near a line (te_pa_page_watch_n). Every item is the row's copy
@@ -2719,6 +2792,249 @@ types te_pa_widget_types
 				tooltip = "te_pa_watch_rv_tt"
 				text = "te_pa_watch_rv"
 			}
+		}
+	}
+
+	### The summary at the head of a firm's page (the owner, 2026-12-02: "add
+	### a few of the most critical pieces of info ... to the top summary, so
+	### they can be viewed without scrolling"): the owner's five, in the
+	### owner's order, a line each under a rule, each with its section's own
+	### hover. A meter where the section has one: Favor's (the same
+	### te_pa_page_meter as its section), the cartel's strength with its
+	### ceiling as a line and "Unproven" beside it while the state holds no
+	### proof (te_pa_r_cartel_proven 0, written by the row sync; nothing on a
+	### row the sync has not reached on this build), Boldness's total with the
+	### ladder's three lines. The figure alone where it has none: Market Power
+	### and Grievance. "Not read yet" in Market Power's and Boldness's place
+	### before the firm's first turn on this build, as their sections say it.
+	### The full breakdowns, details and actions stay in the sections below.
+	type te_pa_page_summary = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		margin_top = 2
+
+		divider_clean = {
+			blockoverride "size" {
+				size = { 480 2 }
+			}
+		}
+		te_pa_page_meter = {
+			tooltip = "te_pa_row_fv_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_favor.dds"
+				}
+			}
+			blockoverride "meter_text" {
+				text = "te_pa_row_fv"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
+				max = 100
+			}
+		}
+		### The cartel: its strength over 196 with the ceiling's line, 8, and
+		### its proof word 76, in a meter's bar of 280; "Cartel: None" and no
+		### bar while it holds none.
+		te_pa_sum_row = {
+			blockoverride "sum_tooltip" {
+				tooltip = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' ), 'te_pa_sum_cartel_tt', 'te_pa_sum_cartel_none_tt' )]"
+			}
+			blockoverride "sum_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/hold_cartel.dds"
+				}
+			}
+			blockoverride "sum_text" {
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' ), 'te_pa_sum_cartel', 'te_pa_sum_cartel_none' )]"
+			}
+			blockoverride "sum_bar" {
+				widget = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' )]"
+					size = { 196 22 }
+					tooltip = "te_pa_sum_cartel_tt"
+
+					gold_progressbar_horizontal = {
+						size = { 196 8 }
+						parentanchor = vcenter
+						blockoverride "values" {
+							min = 0
+							value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_cartel') )]"
+							max = 100
+						}
+					}
+					te_pa_page_mark = {
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil'), '(CFixedPoint)0' )]"
+						size = { 196 22 }
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil') )]"
+						max = 100
+						blockoverride "mark_tooltip" {
+							tooltip = "te_pa_aw_ceil_cartel_tt"
+						}
+					}
+				}
+				textbox = {
+					visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' ), And( ScriptContainer.HasVariable('te_pa_r_cartel_proven'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_proven'), '(CFixedPoint)0' ) ) )]"
+					position = { 204 0 }
+					autoresize = yes
+					minimumsize = { 76 22 }
+					maximumsize = { 76 22 }
+					align = right|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#R"
+					tooltip = "te_pa_sum_unproven_tt"
+					text = "te_pa_cartel_unproven"
+				}
+			}
+		}
+		te_pa_sum_line = {
+			tooltip = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' ), 'te_pa_det_share_tt', 'te_pa_aw_not_read_tt' )]"
+			blockoverride "sum_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/power.dds"
+				}
+			}
+			blockoverride "sum_text" {
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' ), 'te_pa_sum_power', 'te_pa_sum_power_unread' )]"
+			}
+		}
+		### Boldness: its total over the ladder's three lines, as its section's
+		### Total row draws it (te_pa_page_boldness).
+		te_pa_sum_row = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_bold_read'), '(CFixedPoint)0' )]"
+			blockoverride "sum_tooltip" {
+				tooltip = "te_pa_det_bold_tt"
+			}
+			blockoverride "sum_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/boldness.dds"
+				}
+			}
+			blockoverride "sum_text" {
+				text = "te_pa_sum_bold"
+			}
+			blockoverride "sum_bar" {
+				widget = {
+					size = { 280 22 }
+					tooltip = "te_pa_det_bold_tt"
+
+					gold_progressbar_horizontal = {
+						size = { 280 8 }
+						parentanchor = vcenter
+						blockoverride "values" {
+							min = 0
+							value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_ladder_bold') )]"
+							max = 100
+						}
+					}
+					te_pa_page_mark = {
+						size = { 280 22 }
+						value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line') )]"
+						max = 100
+						blockoverride "mark_tooltip" {
+							tooltip = "te_pa_aw_line_quiet_tt"
+						}
+					}
+					te_pa_page_mark = {
+						size = { 280 22 }
+						value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line') )]"
+						max = 100
+						blockoverride "mark_tooltip" {
+							tooltip = "te_pa_aw_line_defy_tt"
+						}
+					}
+					te_pa_page_mark = {
+						size = { 280 22 }
+						value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line') )]"
+						max = 100
+						blockoverride "mark_tooltip" {
+							tooltip = "te_pa_aw_line_protector_tt"
+						}
+					}
+				}
+			}
+		}
+		te_pa_sum_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_bold_read'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_aw_not_read_tt"
+			blockoverride "sum_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/boldness.dds"
+				}
+			}
+			blockoverride "sum_text" {
+				text = "te_pa_sum_bold_unread"
+			}
+		}
+		### Grievance has no icon of its own (#2259 painted none): its line
+		### keeps the icon's 24 so its text lines up with the rest.
+		te_pa_sum_line = {
+			tooltip = "te_pa_det_griev_tt"
+			blockoverride "sum_text" {
+				text = "te_pa_det_griev"
+			}
+		}
+	}
+
+	### A summary line with a bar: te_pa_page_meter's cells (icon 20, 4, text
+	### 168, in 192; 8; the bar's 280), the bar's slot left to the instance
+	### ("sum_bar"), so the cartel's strength can share it with its proof
+	### word. The hover sits on the text's cell; a bar's widget carries its
+	### own, and a line on it (a ceiling, a ladder's step) its own.
+	type te_pa_sum_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+
+		widget = {
+			size = { 192 22 }
+			block "sum_tooltip" {}
+
+			block "sum_icon" {}
+			textbox = {
+				position = { 24 0 }
+				parentanchor = left|vcenter
+				autoresize = yes
+				minimumsize = { 168 22 }
+				maximumsize = { 168 22 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				block "sum_text" {}
+			}
+		}
+		widget = {
+			size = { 280 22 }
+
+			block "sum_bar" {}
+		}
+	}
+
+	### A summary line with no bar (Market Power, Grievance, and Boldness
+	### before it is read): its icon 20, 4, the text 456, the row's width,
+	### the hover on the line.
+	type te_pa_sum_line = widget {
+		size = { 480 22 }
+
+		block "sum_icon" {}
+		textbox = {
+			position = { 24 0 }
+			parentanchor = left|vcenter
+			autoresize = yes
+			max_width = 456
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "sum_text" {}
 		}
 	}
 
@@ -7724,6 +8040,28 @@ blockoverride "link_own" {
 		te_pa_line = {
 			tooltip = "te_pa_ma_page_griev_tt"
 			text = "te_pa_ma_page_griev"
+		}
+		### The firm's summary in kind (the owner, 2026-12-02): of its five,
+		### Grievance is the line above and the militancy and stage head the
+		### section below; the cartel, Market Power and Boldness are a firm's.
+		### Favor, which its requests are paid in, sits at the foot of its
+		### currencies: the same meter here, read without scrolling.
+		te_pa_page_meter = {
+			tooltip = "te_pa_ma_row_fv_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_favor.dds"
+				}
+			}
+			blockoverride "meter_text" {
+				text = "te_pa_ma_page_fv"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
+				max = 100
+			}
 		}
 	}
 
