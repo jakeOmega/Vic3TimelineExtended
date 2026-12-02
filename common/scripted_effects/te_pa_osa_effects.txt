@@ -444,20 +444,16 @@ te_pa_osa_expose_roll = {
 	}
 }
 
-# Offer Terms (§ 10.5, § 15): once in two years, while no pledge runs, at Underground or Armed. In A1b the answer is
-# settled at once by its terms value (te_pa_org_terms_answer): 50 or more, accepted (te_pa_org_terms_settle), else
-# refused (te_pa_org_terms_break).
-# Where slice A2 attaches the talks (§ 10.8): it replaces the one call of te_pa_org_terms_answer below with the talks'
-# opening; the talks' last round calls te_pa_org_terms_settle (accepted, with the asks the government kept) or
-# te_pa_org_terms_break (broken off, where A2 adds its Grievance +1, outrage +5 and two years' wait). Its Demand's law
-# pledge goes into te_pa_org_terms_settle where marked, and te_pa_org_terms_demand_term becomes 15 for an offer that
-# takes the Demand up.
+# Offer Terms (§ 10.5, § 15): once in two years, while no pledge runs, at Underground or Armed. Slice A2b opens the talks
+# (§ 10.8, te_pa_org_talks_open, te_pa_org_pt_effects.txt): it states its asks, the government answers each round, and
+# the talks end in te_pa_org_terms_settle (accepted, with the asks the government kept) or te_pa_org_terms_break. With
+# nothing to ask it answers at once by its terms value (te_pa_org_terms_answer): 50 or more, accepted, else refused.
 te_pa_osa_terms = {
 	save_scope_as = te_pa_act_firm
 	custom_tooltip = {
 		text = te_pa_osa_terms_does_tt
 		set_variable = { name = te_pa_org_terms_month value = te_history_month_index }
-		te_pa_org_terms_answer = yes
+		te_pa_org_talks_open = yes
 	}
 	hidden_effect = {
 		te_pa_row_sync = yes
@@ -469,21 +465,41 @@ te_pa_org_terms_answer = {
 		te_pa_org_terms_settle = yes
 	}
 	else = {
-		te_pa_org_terms_break = yes
+		te_pa_org_terms_break = { VERB = 384 NOTE = yes }
 	}
 }
 # Accepted (§ 10.5): as Lay Down Arms with no Favor spent (its wing to 0, Underground if banned else Militant, five
-# years' pledge), and Recognition where the offer gives it (a Union, National or Reform organization not banned). The
-# costs: the governing groups hostile to its program -3 approval for five years; legitimacy -5 for five years where it
-# has attacked civilians (slice B's te_pa_org_deed_month).
+# years' pledge), with what the deal gives (te_pa_org_tk_set, slice A2b: the asks the talks kept, or with no talks its
+# Demand's law pledged where one is open and Recognition where the offer gives it: a Union, National or Reform
+# organization not banned); a ban lifted first, so the stage falls to Militant. The costs: the governing groups hostile
+# to its program -3 approval for five years; legitimacy -5 for five years where it has attacked civilians (slice B's
+# te_pa_org_deed_month). The talks close.
 te_pa_org_terms_settle = {
 	save_scope_as = te_pa_note_mv
 	te_pa_ledger_firm = { VERB = 383 }
+	te_pa_org_tk_set = yes
 	if = {
-		limit = { te_pa_osa_terms_recognizes = yes }
+		limit = { local_var:te_pa_org_tk_2 ?= 1 }
 		te_pa_osa_recog_core = yes
 	}
-	# A2: its Demand's law pledge (a kind 3 grant's, § Politics at Home) goes here.
+	if = {
+		limit = { local_var:te_pa_org_tk_1 ?= 1 }
+		te_pa_org_pl_take = { LAW = te_pa_org_demand }
+	}
+	if = {
+		limit = { local_var:te_pa_org_tk_4 ?= 1 }
+		remove_variable = te_pa_org_banned
+		te_pa_drop = { VAR = te_pa_org_ban_free }
+		scope:te_pa_home = { te_pa_osa_refresh = yes }
+	}
+	if = {
+		limit = { local_var:te_pa_org_tk_5 ?= 1 }
+		te_pa_drop = { VAR = te_pa_org_convict_month }
+	}
+	if = {
+		limit = { local_var:te_pa_org_tk_6 ?= 1 }
+		te_pa_set_posture = { POSTURE = 0 VERB = 15 }
+	}
 	te_pa_org_arms_core = { WHY = 6 }
 	te_pa_osa_hostile_govt = yes
 	every_in_list = {
@@ -498,6 +514,7 @@ te_pa_org_terms_settle = {
 			add_modifier = { name = te_pa_osa_terms_legit days = normal_modifier_time }
 		}
 	}
+	te_pa_org_talks_close = yes
 	scope:te_pa_home = {
 		if = {
 			limit = { is_ai = no }
@@ -505,13 +522,20 @@ te_pa_org_terms_settle = {
 		}
 	}
 }
-# Refused: the two years' wait (te_pa_org_terms_month), a line.
+# No deal: its line (VERB 384 it refuses the offer at once, 395 it walks away from the talks, 396 the government breaks
+# them off: te_pa_org_talks_break_off pays that one's costs), the talks closed, and a player's notice of its refusal
+# where it refused (NOTE yes; NOTE no where the government broke them off); the two years' wait runs from the offer
+# (te_pa_org_terms_month), or from the break.
 te_pa_org_terms_break = {
 	save_scope_as = te_pa_note_mv
-	te_pa_ledger_firm = { VERB = 384 }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	te_pa_org_talks_close = yes
 	scope:te_pa_home = {
 		if = {
-			limit = { is_ai = no }
+			limit = {
+				is_ai = no
+				always = $NOTE$
+			}
 			post_notification = te_pa_osa_terms_no
 		}
 	}
@@ -824,8 +848,20 @@ te_pa_osa_month = {
 			}
 			change_variable = { name = te_pa_org_deal_until add = 1 }
 		}
+		# Slice A2b: a law pledge's deadline waits out the uprising too; talks under way close (nothing lands on it).
+		if = {
+			limit = {
+				has_variable = te_pa_org_pl_until
+				var:te_pa_org_pl_until >= te_history_month_index
+			}
+			change_variable = { name = te_pa_org_pl_until add = 1 }
+		}
+		te_pa_org_talks_close = yes
 	}
 	else = {
+		# Slice A2b: its law pledge kept or broken, and its answer to a counter in the talks (te_pa_org_pt_effects.txt).
+		te_pa_org_pl_month = yes
+		te_pa_org_talks_tick = yes
 		if = {
 			limit = {
 				has_variable = te_pa_org_case_end
@@ -1283,6 +1319,15 @@ te_pa_org_ai_open = {
 		te_pa_osa_ban = yes
 		te_pa_org_ai_took = yes
 	}
+	# Slice A2b (§ 15 step 6): Call Off the Strike while the Strike entry runs and its Favor allows.
+	else_if = {
+		limit = {
+			te_pa_ofv_can_calloff = yes
+			scope:te_pa_home = { has_journal_entry = je_strike }
+		}
+		te_pa_ofv_calloff = yes
+		te_pa_org_ai_took = yes
+	}
 }
 
 # ---------------------------------------------------------------------------
@@ -1298,6 +1343,15 @@ te_pa_org_ai_open = {
 te_pa_osa_teardown = {
 	# Organizations A2a: the Union's strikes' state modifiers (te_pa_orgv_effects.txt).
 	te_pa_orgv_teardown = yes
+	# Organizations A2b: the firms' teardown cleared the declared move (te_pa_actions_teardown); a petition an
+	# organization had under way goes with it, its marks with it. Its pledge and talks keep their stamps, as every record.
+	if = {
+		limit = { te_pa_gen_ma_any_hosted = yes }
+		every_political_movement = {
+			limit = { has_variable = te_pa_org_pt_ask }
+			te_pa_org_pt_drop = yes
+		}
+	}
 	remove_modifier = te_pa_org_violence
 	remove_modifier = te_pa_osa_ban_legit
 	remove_modifier = te_pa_osa_sweep_auth
@@ -1347,6 +1401,8 @@ te_pa_osa_resume = {
 # switch off), and the mark restored onto a re-formed movement that is not suppressed, the org_ai_suppress self-check
 # would read it as BROKEN.
 te_pa_org_suspend = {
+	# Organizations A2b: its petition under way lapses, its candidacy goes, its talks close (te_pa_org_pt_suspend).
+	te_pa_org_pt_suspend = yes
 	te_pa_drop = { VAR = te_pa_org_case_end }
 	te_pa_drop = { VAR = te_pa_org_sweep_until }
 	if = {

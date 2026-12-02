@@ -3419,6 +3419,16 @@ ICONS: dict[str, dict[str, dict]] = {
         "org_underground": {"subject": "a small black iron oil lantern with its shutter half closed, glowing faintly, "
                                        "standing on a tied bundle of plain brown paper sheets", "seed": 1,
                             "now": f"{_GI}/alert_icons/radicalized.dds"},
+        # Organizations A2b: an organization's petition (yellow) and the same falling due (red), derived with no render
+        # of their own: the open body's hall (ohold_org) with the firms' petition before it, and with the firms' due
+        # hourglass, so an organization's petition reads apart from a firm's at a glance and as the same kind of thing.
+        # The builder's interim pictures (2026-12-02), to look at in the next icon review.
+        "org_pt_pending": {"from": "pa/ohold_org", "base": {"scale": 0.8, "at": (0.6, 0.4)},
+                           "marks": [{"part": "pa/petition", "at": (0.34, 0.68), "scale": 0.62}],
+                           "now": f"{_GI}/alert_icons/can_establish_company.dds"},
+        "org_pt_due": {"from": "pa/ohold_org", "base": {"scale": 0.72, "at": (0.64, 0.36)},
+                       "marks": [{"part": "pa/move_due", "at": (0.36, 0.64), "scale": 0.66}],
+                       "now": f"{_GI}/alert_icons/company_losing_prosperity.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.

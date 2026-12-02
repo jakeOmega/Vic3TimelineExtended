@@ -43,6 +43,13 @@ te_pa_orgv_kit_boycott = {
 te_pa_orgv_kit_campaign = {
 	te_pa_v_stage = 1
 }
+# Sabotage and Assassinate (slice A2b, § 10.3): Armed.
+te_pa_orgv_kit_sabotage = {
+	te_pa_v_stage = 4
+}
+te_pa_orgv_kit_assassinate = {
+	te_pa_v_stage = 4
+}
 
 # ---------------------------------------------------------------------------
 # Its targets (§ 21.18: "the harshest town" is, among the firms whose town is harsh, the one whose town is strongest)
@@ -91,6 +98,8 @@ te_pa_orgv_can_strike = {
 	te_pa_orgv_kit_strike = yes
 	te_pa_osa_holding_back = no
 	te_pa_orgv_v_strike <= te_history_month_index
+	# Slice A2b: no new strike for six months after the government asked it to call one off (Call Off the Strike).
+	te_pa_ofv_v_calloff <= te_pa_ofv_calloff_bar_since
 	te_pa_orgv_affordable = yes
 	owner = { any_company = { te_pa_orgv_tgt_strike = yes } }
 }
@@ -114,4 +123,39 @@ te_pa_orgv_can_rally = {
 	te_pa_osa_open_stage = yes
 	te_pa_osa_v_rally <= te_history_month_index
 	te_pa_v_funds >= te_pa_orgv_rally_value
+}
+
+# ---------------------------------------------------------------------------
+# Slice A2b: the Union's two armed verbs (§ 10.3): Sabotage of a firm's works, Assassinate of an employer
+# ---------------------------------------------------------------------------
+
+# Sabotage: Armed, a harsh company town's firm to strike at, a quarter's dues in its Funds.
+te_pa_orgv_can_sabotage = {
+	te_pa_orgv_kit_sabotage = yes
+	te_pa_orgv_affordable = yes
+	owner = { any_company = { te_pa_orgv_tgt_town = yes } }
+}
+# Assassinate (§ 10.3: "Armed; once in five years, a 10% chance at a turn where open"): Armed, five years since its last
+# attempt, a harsh company town's firm whose executive the engine does not hold immortal, a quarter's dues in its
+# Funds. The 10% roll is the verb's own (te_pa_orgv_do_assassinate), a fresh random, not te_pa_goal_chance_roll.
+te_pa_orgv_can_assassinate = {
+	te_pa_orgv_kit_assassinate = yes
+	te_pa_orgv_v_assn <= te_pa_orgv_assn_since
+	te_pa_orgv_affordable = yes
+	owner = { any_company = { te_pa_orgv_tgt_assn = yes } }
+}
+# Company scope: a firm the Union's Assassinate may aim at, a harsh company town's with an executive who is not immortal.
+te_pa_orgv_tgt_assn = {
+	te_pa_orgv_tgt_town = yes
+	executive ?= { is_immortal = no }
+}
+# Country scope: Secret Police or one of its variants in force (Assassinate's chance, § 10.3: -15).
+te_pa_orgv_secret_police = {
+	OR = {
+		has_law = law_type:law_secret_police
+		has_law = law_type:law_shinsengumi
+		has_law = law_type:law_third_section
+		has_law = law_type:law_okhrana
+		has_law = law_type:law_extraordinary_commission
+	}
 }

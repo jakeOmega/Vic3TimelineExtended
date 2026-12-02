@@ -125,10 +125,12 @@ te_pa_org_cw_linked = {
 # share term's read), or its movement has no most desired law (what it wants is in force: the demand term's). A law its
 # movement stands for that passes resets the stamp too, at its passing (te_pa_org_law_passed, from on_law_activated):
 # the owner's words are "fail to get laws passed they want", so a law merely in enactment, which may yet fail, does not.
-# Slice A2b's kept petition pledge resets it too (the hook: an OR line here).
+# Slice A2b: a pledge on its Demand kept, the law in force, within the last three months resets it too (a law passed;
+# te_pa_org_pl_kept_lately, te_pa_org_pt_triggers.txt).
 te_pa_org_not_shut = {
 	OR = {
 		var:te_pa_ig_gov ?= 1
 		NOT = { exists = most_desired_law }
+		te_pa_org_pl_kept_lately = yes
 	}
 }

@@ -1,0 +1,243 @@
+﻿# Private Actors organizations, slice A2b: an organization's petitions (kind 7 of the declared move, with its three
+# asks), its law pledge, the talks Offer Terms opens, and Call Off the Strike (the organizations design § 10.2, § 10.4,
+# § 10.8, § 21.5, § 21.17). Every figure is a first guess, named here so a play-test can move it; test_pa_org_pt.py holds
+# each to a model. Political movement scope, an organization, unless a line says otherwise. Nothing here reads a
+# culture, a religion, a homeland or an acceptance (the identity bar, § 13.4 (b)).
+
+# ---------------------------------------------------------------------------
+# Readers (-1000 while unset)
+# ---------------------------------------------------------------------------
+
+te_pa_org_pt_v_again = { value = -1000 if = { limit = { has_variable = te_pa_org_pt_again } value = var:te_pa_org_pt_again } }
+te_pa_org_pl_v_until = { value = -1000 if = { limit = { has_variable = te_pa_org_pl_until } value = var:te_pa_org_pl_until } }
+te_pa_org_pl_v_kept = { value = -1000 if = { limit = { has_variable = te_pa_org_pl_kept_month } value = var:te_pa_org_pl_kept_month } }
+te_pa_ofv_v_calloff = { value = -1000 if = { limit = { has_variable = te_pa_org_calloff_month } value = var:te_pa_org_calloff_month } }
+te_pa_org_talks_v_month = { value = -1000 if = { limit = { has_variable = te_pa_org_talks_month } value = var:te_pa_org_talks_month } }
+
+# ---------------------------------------------------------------------------
+# The petitions (§ 10.4, § 21.5)
+# ---------------------------------------------------------------------------
+
+# The kind's code on the declared move's frame (te_pa_move_kind, the ledger's te_pa_l_kind), the next after the firms'
+# six (te_pa_moves_values.txt; § 10.4: "the next free te_pa_move_code_<token>, 7 today"). Kept here, beside the kind's
+# own pieces, because the firms' kind tests (test_private_actors_moves.py) read the firms' kinds from that file:
+# test_pa_org_pt.py holds this one to its pieces.
+te_pa_move_code_org = 7
+
+# Five years before it petitions again after a petition refused or left unanswered (the firms' te_pa_law_again).
+te_pa_org_pt_wait_months = 60
+te_pa_org_pt_again_end = {
+	value = te_history_month_index
+	add = te_pa_org_pt_wait_months
+}
+# Its nomination's rank against the month's firm candidate (§ 21.5: "ranked by the same goal score"): the score of the
+# aim that declares it, the Demand's (301), Recognition's (302) or Resistance's (304), as te_pa_score_one wrote it.
+te_pa_org_pt_score_value = {
+	value = 0
+	if = { limit = { var:te_pa_goal ?= 301 } value = var:te_pa_s_o_demand }
+	else_if = { limit = { var:te_pa_goal ?= 302 } value = var:te_pa_s_o_recog }
+	else_if = { limit = { var:te_pa_goal ?= 304 } value = var:te_pa_s_o_resist }
+}
+# A refusal's own costs beyond the frame's Grievance +1, Connections -10 and Favor -10 (§ 10.4): the Demand refused at
+# Militant is an ultimatum ignored (outrage +5); Terms refused, outrage +10.
+te_pa_org_pt_outrage_ultimatum = 5
+te_pa_org_pt_outrage_terms = 10
+te_pa_org_pt_outrage_after_ultimatum = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_org_pt_outrage_ultimatum
+	max = te_pa_org_outrage_max
+}
+te_pa_org_pt_outrage_after_terms = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_org_pt_outrage_terms
+	max = te_pa_org_outrage_max
+}
+
+# An AI government's answer (§ 21.5), on the frame's one axis (te_pa_ai_lean_posture plus the kind's lean; Grant at 0.5,
+# Refuse at -0.5): ask 1, the governing groups' stance on the law, a quarter step a point (te_pa_gen_od_gov_stance), as
+# kind 3's te_pa_ai_lean_law; ask 2, +1 where its group is in government or it is Militant and the governing groups do
+# not stand against its Demand, else -1; ask 3, its terms' worth against the line, a step for each 25 points. Each held
+# to 1.5 as kind 3's.
+te_pa_org_pt_ai_stance_step = 0.25
+te_pa_org_pt_ai_terms_step = 25
+te_pa_org_pt_ai_hold = 1.5
+te_pa_org_pt_ai_lean = {
+	value = 0
+	if = {
+		limit = { var:te_pa_org_pt_ask ?= 1 }
+		value = te_pa_gen_od_gov_stance
+		multiply = te_pa_org_pt_ai_stance_step
+	}
+	else_if = {
+		limit = { var:te_pa_org_pt_ask ?= 2 }
+		value = -1
+		if = {
+			limit = {
+				OR = {
+					var:te_pa_ig_gov ?= 1
+					AND = {
+						te_pa_v_stage = 2
+						te_pa_org_pt_demand_hostile_n <= 0
+					}
+				}
+			}
+			value = 1
+		}
+	}
+	else_if = {
+		limit = { var:te_pa_org_pt_ask ?= 3 }
+		value = te_pa_org_terms_value
+		subtract = te_pa_org_terms_line
+		divide = te_pa_org_pt_ai_terms_step
+	}
+	min = { value = te_pa_org_pt_ai_hold multiply = -1 }
+	max = te_pa_org_pt_ai_hold
+}
+# The reason an AI government's answer gives where its posture did not decide it (te_pa_ledger_why's codes): 5 the
+# governing groups' stance on what it asks (kind 3's), 300 its group's place in government (Recognition), 301 what its
+# terms are worth to it (Terms).
+te_pa_org_pt_ai_why_code = {
+	value = 5
+	if = { limit = { var:te_pa_org_pt_ask ?= 2 } value = 300 }
+	else_if = { limit = { var:te_pa_org_pt_ask ?= 3 } value = 301 }
+}
+# The governing groups whose stance on its movement's most desired law is below neutral (Recognition's AI lean, the
+# talks' AI weight): A1b's te_pa_osa_hostile_govt counted, live.
+te_pa_org_pt_demand_hostile_n = {
+	value = 0
+	most_desired_law ?= { save_temporary_scope_as = te_pa_od_law_now }
+	owner = {
+		every_interest_group = {
+			limit = {
+				exists = scope:te_pa_od_law_now
+				is_in_government = yes
+				law_stance = {
+					law = scope:te_pa_od_law_now
+					value < neutral
+				}
+			}
+			add = 1
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The law pledge (§ 10.4, § 10.7)
+# ---------------------------------------------------------------------------
+
+# Two years to keep it, as kind 3's (te_pa_pl_until's 24 months).
+te_pa_org_pl_months = 24
+te_pa_org_pl_end = {
+	value = te_history_month_index
+	add = te_pa_org_pl_months
+}
+# Kept (the law in force): the petition's double (§ 10.4: "kept when the law is in force (Favor x2)"), the firms' law
+# base of 15 a point twice, at one point (mine: an organization's Demand is the law it wants most, but its stance is not
+# read as a firm's is). Broken (the deadline passed with the law not in force or being enacted): § 10.7's "a broken
+# pledge 30", and Grievance +1, a refusal's (the firms' te_pa_pledge_break).
+te_pa_org_pl_kept_fv = 30
+te_pa_org_pl_broke_fv = 30
+te_pa_org_pl_broke_griev = 1
+te_pa_fv_by_opl_broke = { value = te_pa_org_pl_broke_fv multiply = -1 }
+# A kept pledge reads as not shut out for this many months after (te_pa_org_not_shut, read at each quarter: one quarter's
+# reading resets the lockout's stamp, te_pa_org_shut_since).
+te_pa_org_pl_kept_recent = 3
+te_pa_org_pl_kept_since = {
+	value = te_history_month_index
+	subtract = te_pa_org_pl_kept_recent
+}
+
+# ---------------------------------------------------------------------------
+# The talks (§ 10.8)
+# ---------------------------------------------------------------------------
+
+# Its asks (§ 10.8 step 1), each sized by the term of its militancy (§ 8.1) the ask would take away, 0 where it does not
+# apply (and is not stated): the ban lifted (code 4), the ban's repress term (20); its Demand (1), the pledge's worth in
+# its terms (te_pa_org_terms_demand, 15), while its Demand's law is one its country could move to; recognition (2), the
+# recog term (15), where the offer can give it (te_pa_osa_terms_recognizes); an amnesty for its convicted (5), the
+# convict term's size now (15 fading to 0 over three years after its leaders were convicted: the amnesty clears the
+# conviction's stamp, which is also its wing's hold); the Restrained posture dropped (6), repress' Restrained term (5).
+# Stated largest first, at most three (te_pa_org_talks_state); the order is fixed but for the amnesty's, which fades.
+te_pa_org_talks_ask_lift = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_banned } value = te_pa_ml_repress_banned }
+}
+te_pa_org_talks_ask_demand = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_org_demand
+			te_pa_gen_od_open = { VAR = te_pa_org_demand }
+		}
+		value = te_pa_org_terms_demand
+	}
+}
+te_pa_org_talks_ask_recog = {
+	value = 0
+	if = {
+		limit = { te_pa_osa_terms_recognizes = yes }
+		value = te_pa_ml_recog_pts
+	}
+}
+te_pa_org_talks_ask_amnesty = {
+	value = te_pa_ml_convict_value
+	multiply = -1
+	min = 0
+}
+te_pa_org_talks_ask_posture = {
+	value = 0
+	if = { limit = { var:te_pa_posture ?= -1 } value = te_pa_ml_repress_restrained }
+}
+# A counter (§ 10.8): Favor 10 for the ask dropped, or with too little Favor its acceptance -15 (te_pa_org_talks_pen,
+# the counters' unpaid part). Its answer to a counter, a month after it: te_pa_org_terms_value (whose Demand and
+# recognition terms read the asks kept) less 10 an ask dropped and less te_pa_org_talks_pen, accepted at the terms'
+# line (50) or more.
+te_pa_org_talks_counter_fv = 10
+te_pa_fv_by_otalks = { value = te_pa_org_talks_counter_fv multiply = -1 }
+te_pa_org_talks_drop_cost = 10
+te_pa_org_talks_pen_step = 15
+te_pa_org_talks_answer_value = {
+	value = te_pa_org_terms_value
+	if = { limit = { has_variable = te_pa_org_talks_d1 } subtract = te_pa_org_talks_drop_cost }
+	if = { limit = { has_variable = te_pa_org_talks_d2 } subtract = te_pa_org_talks_drop_cost }
+	if = { limit = { has_variable = te_pa_org_talks_pen } subtract = var:te_pa_org_talks_pen }
+}
+# The government breaks off (§ 10.8): Grievance +1, outrage +5; no talks for two years (Offer Terms' own wait, te_pa_org_terms_month).
+te_pa_org_talks_break_griev = 1
+te_pa_org_talks_break_outrage = 5
+te_pa_org_talks_outrage_after_break = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_org_talks_break_outrage
+	max = te_pa_org_outrage_max
+}
+# A round a month (§ 10.8).
+te_pa_org_talks_next = {
+	value = te_history_month_index
+	add = 1
+}
+# An AI government's weight (mine, within § 10.8's order): it accepts the asks whole where no more than one governing
+# group stands against its Demand's law (the approval the settlement costs, -3 a hostile group for five years, a cost a
+# government bears where one group pays it), and otherwise counters once, dropping the Demand.
+te_pa_org_talks_ai_hostile_most = 1
+te_pa_org_talks_hostile_n = { value = te_pa_org_pt_demand_hostile_n }
+
+# ---------------------------------------------------------------------------
+# Call Off the Strike (§ 10.2): base 15, at the requests' price (A1b's te_pa_ofv_mult)
+# ---------------------------------------------------------------------------
+
+te_pa_ofv_calloff_base = 15
+te_pa_ofv_price_calloff = {
+	value = te_pa_ofv_mult
+	multiply = te_pa_ofv_calloff_base
+	round = yes
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_ocalloff = { value = te_pa_ofv_price_calloff multiply = -1 }
+# After it calls off its strike it calls no new one for six months (mine: a strike bought off stays off for its own six
+# months' length).
+te_pa_ofv_calloff_bar_months = 6
+te_pa_ofv_calloff_bar_since = {
+	value = te_history_month_index
+	subtract = te_pa_ofv_calloff_bar_months
+}

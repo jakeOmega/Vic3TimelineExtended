@@ -227,3 +227,57 @@ te_pa_osa_em_lapsed = {
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
 	notification_type = feed
 }
+
+# Organizations A2b, a player's country only: an organization's petition declared (te_pa_org_pt_declare: the movement
+# scope:te_pa_note_mv, its ask and law staged on the country, te_pa_org_ev_stage), the government's pledge on its Demand
+# broken (te_pa_org_pl_month), and the Union's armed acts against a firm (te_pa_orgv_arm_notice: the firm
+# scope:te_pa_note_firm), each with a copy that names no author while its armed wing is unexposed.
+te_pa_org_pt_declared = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_pa_org_pl_broken = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_sabotage_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_sabotage_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_failed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+

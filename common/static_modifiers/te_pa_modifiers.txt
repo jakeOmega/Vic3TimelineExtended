@@ -224,3 +224,12 @@ te_pa_org_strike_secret = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
 	building_throughput_add = -0.05
 }
+
+# Organizations A2b (§ 10.3): a Union's Sabotage of a firm's works, on the firm's seat for a year (days = 365, a timed
+# modifier: the one copy at a seat, removed before it is added, so it needs no refresh site), at a multiplier of the
+# armed wing's reach (0.2 to 1.5: -0.02 to -0.15 throughput). Its description names no author: the ledger says who, when
+# the government knows. The rule switched off removes it (te_pa_orgv_teardown), and it is not given back.
+te_pa_org_sabotaged = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.10
+}

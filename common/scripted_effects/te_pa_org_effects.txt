@@ -512,6 +512,8 @@ te_pa_org_monthly = {
 	else = {
 		te_pa_drop = { VAR = te_pa_sc_org_cw_month }
 	}
+	# Slice A2b: the org_assassin_exec self-check's verdict, a month after its first kill (te_pa_orgv_effects.txt).
+	te_pa_orgv_selfcheck_assn_read = yes
 	every_political_movement = {
 		limit = {
 			has_variable = te_pa_init
@@ -627,6 +629,15 @@ te_pa_org_took_power_mark = {
 		te_pa_drop = { VAR = te_pa_mam_org_backlash_until_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_ban_free_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_broke_month_$MV$ }
+		# Slice A2b: the fallen government's pledge on its Demand and its own wait after that government's answer to a
+		# petition; a petition's and the talks' marks (a suspend dropped them; dropped here as well).
+		te_pa_drop = { VAR = te_pa_mam_org_pl_law_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_pl_until_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_pt_again_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_pt_ask_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_pt_law_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_talks_round_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_talks_month_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_ai_supp_$MV$ }
 		# te_pa_org_took_any counts the types whose mark waits, so one type's read leaves another's to its own attach
 		if = {

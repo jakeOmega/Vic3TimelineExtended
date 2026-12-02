@@ -1,0 +1,822 @@
+﻿# Private Actors organizations, slice A2b: an organization's petitions (the declared move's kind 7, "org", with its
+# three asks), its law pledge, the talks Offer Terms opens, and Call Off the Strike (the organizations design § 10.2,
+# § 10.4, § 10.8, § 21.5, § 21.17). Values: te_pa_org_pt_values.txt; triggers: te_pa_org_pt_triggers.txt. Political
+# movement scope, an organization, unless a line says otherwise. Nothing here reads, stores or hands on a culture, a
+# religion, a homeland or an acceptance (the identity bar, § 13.4 (b)): an organization asks for a law, for recognition
+# or for terms, and the government answers by its posture toward it and its groups' stance on the law.
+#
+# THE PETITION ON THE FIRMS' FRAME (te_pa_moves_effects.txt; the chassis § 7.3's "S5" row). An organization shares the
+# country's one slot for a declared move with the firms (§ 21.5: the player answers one thing at a time), its kind code
+# te_pa_move_code_org, its countdown te_pa_move_months, its gap te_pa_move_last and te_pa_move_hand. It is named by a
+# country variable of its own, te_pa_move_org (a movement), never by te_pa_move_firm (a company): the firms' readers of
+# te_pa_move_firm, some eighty, compare it with companies, and a movement there would log at each. The month's
+# candidate likewise: te_pa_move_ocand (and te_pa_move_ocand_ask) beside the firms' te_pa_move_cand, sharing
+# te_pa_move_cand_score, so the higher goal score of the month goes first. Organizations nominate at their turns, after
+# the firms' (te_pa_monthly), and one that beats the firms' best drops the firm's candidacy.
+#
+# On the organization (ORG_RECORD_A2B, private_actors_config.py):
+#   te_pa_org_demand      its Demand's number in ORG_DEMAND_LAWS (te_pa_gen_od_law_n), written at each turn
+#   te_pa_org_pt_ask      its petition's ask while one is under way or awaits its answer (1 the Demand, 2
+#                         recognition, 3 terms); te_pa_org_pt_law the Demand's number it names
+#   te_pa_org_pt_again    the month it may petition again after a refusal or a stand-aside (five years)
+#   te_pa_org_pl_law      the law of the government's pledge on its Demand; te_pa_org_pl_until the pledge's deadline;
+#                         te_pa_org_pl_kept_month the month the last was kept
+#   te_pa_org_talks_round the talks' round (1 to 3) while they run; te_pa_org_talks_a1 to _a3 its asks (codes: 1 its
+#                         Demand, 2 recognition, 4 the ban lifted, 5 an amnesty, 6 the Restrained posture dropped);
+#                         _d1, _d2 the asks the government's counters dropped; _pen the counters' unpaid part;
+#                         _month the month of its answer to a counter, while it is awaited
+#   te_pa_org_calloff_month  the month the government last asked it to call off its strike
+#
+# Ledger verbs (§ 21.20: 370-399 the state's actions, the talks and the requests; 400-449 the verbs), each a
+# predicate after the organization's name; te_pa_l_oask the ask (te_pa_org_ask_c), te_pa_l_olaw its law's number
+# (te_pa_od_law_c), te_pa_l_why an AI government's reason (te_pa_ledger_why):
+#   386 calls off its strike at the government's request (the size the Favor spent)
+#   390 sees the government keep its pledge on <law>         391 has the government's pledge on <law> broken
+#   392 opens talks with the government                       393 is offered terms without <ask>
+#   394 rejects the government's counter                      395 walks away from the talks
+#   396 has the talks broken off by the government            397 has its petition for <ask> granted
+#   398 sees the government stand aside on its petition      399 has its petition for <ask> refused
+#   405 petitions the government for <ask>                   406 its petition for <ask> lapses
+
+# ---------------------------------------------------------------------------
+# The petition: declared at its turn (te_pa_orgv_act's lists; scope:te_pa_orgv_mv this, scope:te_pa_home its country)
+# ---------------------------------------------------------------------------
+
+te_pa_orgv_do_demand = {
+	te_pa_org_pt_nominate = { ASK = 1 }
+}
+te_pa_orgv_do_recog = {
+	te_pa_org_pt_nominate = { ASK = 2 }
+}
+te_pa_orgv_do_terms = {
+	te_pa_org_pt_nominate = { ASK = 3 }
+}
+
+# It stands as the month's candidate if its goal's score beats the best so far (§ 21.5), dropping a firm's candidacy;
+# the turn counts it done (te_pa_spent 1) only then, so a candidacy that loses lets the turn take the next verb.
+te_pa_org_pt_nominate = {
+	save_scope_as = te_pa_org_nom
+	save_scope_value_as = { name = te_pa_org_nom_score value = te_pa_org_pt_score_value }
+	owner = {
+		if = {
+			limit = { te_pa_v_move_cand_score < scope:te_pa_org_nom_score }
+			te_pa_move_cand_clear = yes
+			set_variable = { name = te_pa_move_ocand value = scope:te_pa_org_nom }
+			set_variable = { name = te_pa_move_ocand_ask value = $ASK$ }
+			set_variable = { name = te_pa_move_cand_score value = scope:te_pa_org_nom_score }
+		}
+	}
+	if = {
+		limit = { owner = { var:te_pa_move_ocand ?= scope:te_pa_org_nom } }
+		set_variable = { name = te_pa_spent value = 1 }
+	}
+}
+
+# Country scope, te_pa_move_settle where no firm stands (scope:te_pa_home the country): the organization declares if
+# the slot is still open and it is still this country's, live and not frozen in its movement's uprising.
+te_pa_org_pt_settle = {
+	if = {
+		limit = {
+			te_pa_move_slot_open = yes
+			exists = var:te_pa_move_ocand
+			var:te_pa_move_ocand = {
+				has_variable = te_pa_init
+				te_pa_osa_is_org = yes
+				owner ?= scope:te_pa_home
+				te_pa_org_frozen = no
+			}
+		}
+		te_pa_org_pt_declare = yes
+	}
+	te_pa_move_cand_clear = yes
+}
+
+# Country scope. The petition declared: the move's variables (te_pa_move_org, not te_pa_move_firm), the ask and its law
+# onto the organization, its line (405, never secret: a petition is made in the open, § 4.6), a notice to a player, and
+# its row. The two alerts read te_pa_move_org (te_pa_org_pt_pending, te_pa_org_pt_due).
+te_pa_org_pt_declare = {
+	set_variable = { name = te_pa_move_org value = var:te_pa_move_ocand }
+	set_variable = { name = te_pa_move_kind value = te_pa_move_code_org }
+	set_variable = { name = te_pa_move_months value = te_pa_move_countdown }
+	te_pa_drop = { VAR = te_pa_move_target }
+	save_scope_value_as = { name = te_pa_org_pt_ask_now value = var:te_pa_move_ocand_ask }
+	clear_saved_scope = te_pa_org_pt_mv
+	var:te_pa_move_org = { save_scope_as = te_pa_org_pt_mv }
+	scope:te_pa_org_pt_mv = {
+		set_variable = { name = te_pa_org_pt_ask value = scope:te_pa_org_pt_ask_now }
+		te_pa_drop = { VAR = te_pa_org_pt_law }
+		if = {
+			limit = {
+				var:te_pa_org_pt_ask ?= 1
+				has_variable = te_pa_org_demand
+			}
+			set_variable = { name = te_pa_org_pt_law value = var:te_pa_org_demand }
+		}
+	}
+	if = {
+		limit = { scope:te_pa_org_pt_mv = { var:te_pa_posture_hand ?= 1 } }
+		set_variable = { name = te_pa_move_hand value = 1 }
+	}
+	else = {
+		set_variable = { name = te_pa_move_hand value = 0 }
+	}
+	scope:te_pa_org_pt_mv = {
+		te_pa_org_pt_line = { VERB = 405 }
+		te_pa_row_sync = yes
+	}
+	if = {
+		limit = { is_ai = no }
+		te_pa_org_ev_stage = { MV = te_pa_org_pt_mv }
+		scope:te_pa_org_pt_mv = { save_scope_as = te_pa_note_mv }
+		post_notification = te_pa_org_pt_declared
+	}
+}
+
+# Country scope, te_pa_move_monthly while an organization's petition runs (scope:te_pa_home the country): a month off
+# the countdown and its row; at 0 its end. One whose organization is gone, is no longer this country's, or is frozen in
+# its movement's uprising lapses (nothing lands on a frozen organization).
+te_pa_org_pt_monthly = {
+	if = {
+		limit = {
+			NOT = {
+				exists = var:te_pa_move_org
+				var:te_pa_move_org = {
+					has_variable = te_pa_init
+					te_pa_osa_is_org = yes
+					owner ?= scope:te_pa_home
+					te_pa_org_frozen = no
+				}
+			}
+		}
+		te_pa_org_pt_lapse = yes
+	}
+	else = {
+		change_variable = { name = te_pa_move_months add = -1 }
+		var:te_pa_move_org = { te_pa_row_sync = yes }
+		if = {
+			limit = { var:te_pa_move_months <= 0 }
+			te_pa_org_pt_close = yes
+		}
+	}
+}
+
+# Country scope. The petition under way lapses unanswered: its line (406) where its organization still stands, the
+# move's variables go and the gap starts. No wait of its own: nobody refused it.
+te_pa_org_pt_lapse = {
+	clear_saved_scope = te_pa_org_pt_mv
+	if = {
+		limit = {
+			exists = var:te_pa_move_org
+			var:te_pa_move_org = { has_variable = te_pa_init }
+		}
+		var:te_pa_move_org = { save_scope_as = te_pa_org_pt_mv }
+	}
+	te_pa_move_clear = yes
+	scope:te_pa_org_pt_mv ?= {
+		te_pa_org_pt_line = { VERB = 406 }
+		te_pa_org_pt_drop = yes
+		te_pa_row_sync = yes
+	}
+}
+
+# Country scope. The countdown's end: the organization saved (scope:te_pa_org_ev_mv, which the event and the answers
+# read) and the move cleared FIRST, as the firms' te_pa_move_close; then a player's event (te_pa_org.5) or an AI
+# government's answer by weight.
+te_pa_org_pt_close = {
+	clear_saved_scope = te_pa_org_ev_mv
+	var:te_pa_move_org ?= { save_scope_as = te_pa_org_ev_mv }
+	te_pa_move_clear = yes
+	if = {
+		limit = { exists = scope:te_pa_org_ev_mv }
+		scope:te_pa_org_ev_mv = { te_pa_row_sync = yes }
+		if = {
+			limit = { is_ai = no }
+			te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }
+			trigger_event = { id = te_pa_org.5 popup = yes }
+		}
+		else = {
+			scope:te_pa_org_ev_mv = { te_pa_org_pt_ai_answer = yes }
+		}
+	}
+}
+
+# Country scope, the player's (te_pa_osa_pt_<SHAPE>_sgui, the petition box): the petition under way answered now as its
+# event's option of that shape, the move cleared first. Without one under way (answered already) it does nothing, so a
+# second click cannot answer twice. The hover's walk writes nothing, so it shows what the answer would do now.
+te_pa_org_pt_answer_now = {
+	if = {
+		limit = { te_pa_org_pt_answerable = yes }
+		save_scope_as = te_pa_home
+		clear_saved_scope = te_pa_org_ev_mv
+		var:te_pa_move_org = { save_scope_as = te_pa_org_ev_mv }
+		te_pa_move_clear = yes
+		scope:te_pa_org_ev_mv = { te_pa_org_pt_$SHAPE$ = yes }
+	}
+}
+
+# Country scope, before a player's event or notice: the Demand's law the text names (te_pa_od_law_cn reads
+# te_pa_od_stage) and the ask (te_pa_org_ask_cn reads te_pa_org_ask_stage), from the organization saved as MV. Left on
+# the country for the event while it is open; the next writes over them.
+te_pa_org_ev_stage = {
+	te_pa_drop = { VAR = te_pa_od_stage }
+	te_pa_drop = { VAR = te_pa_org_ask_stage }
+	if = {
+		limit = { scope:$MV$ ?= { has_variable = te_pa_org_pt_law } }
+		set_variable = { name = te_pa_od_stage value = scope:$MV$.var:te_pa_org_pt_law }
+	}
+	else_if = {
+		limit = { scope:$MV$ ?= { has_variable = te_pa_org_demand } }
+		set_variable = { name = te_pa_od_stage value = scope:$MV$.var:te_pa_org_demand }
+	}
+	if = {
+		limit = { scope:$MV$ ?= { has_variable = te_pa_org_pt_ask } }
+		set_variable = { name = te_pa_org_ask_stage value = scope:$MV$.var:te_pa_org_pt_ask }
+	}
+}
+
+# Its line: te_pa_ledger_firm's (the organization the author, scope:te_pa_home's ledger) with the ask and its law.
+te_pa_org_pt_line = {
+	save_scope_as = te_pa_org_line_mv
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	scope:te_pa_l_new ?= {
+		if = {
+			limit = { scope:te_pa_org_line_mv = { has_variable = te_pa_org_pt_ask } }
+			set_variable = { name = te_pa_l_oask value = scope:te_pa_org_line_mv.var:te_pa_org_pt_ask }
+		}
+		if = {
+			limit = { scope:te_pa_org_line_mv = { has_variable = te_pa_org_pt_law } }
+			set_variable = { name = te_pa_l_olaw value = scope:te_pa_org_line_mv.var:te_pa_org_pt_law }
+		}
+		set_variable = { name = te_pa_l_kind value = te_pa_move_code_org }
+	}
+}
+
+# Its petition's marks go (answered, lapsed, or its record suspended).
+te_pa_org_pt_drop = {
+	te_pa_drop = { VAR = te_pa_org_pt_ask }
+	te_pa_drop = { VAR = te_pa_org_pt_law }
+}
+
+# Its record suspended (te_pa_org_suspend: its movement disbands, or its type is no longer hosted), before the mirror's
+# last write: its petition under way lapses with its line, its candidacy goes, its talks close with no line, so neither
+# the slot nor a candidacy waits on a movement that is gone.
+te_pa_org_pt_suspend = {
+	save_scope_as = te_pa_org_gone_mv
+	owner ?= {
+		save_scope_as = te_pa_home
+		if = {
+			limit = { var:te_pa_move_org ?= scope:te_pa_org_gone_mv }
+			te_pa_org_pt_lapse = yes
+		}
+		if = {
+			limit = { var:te_pa_move_ocand ?= scope:te_pa_org_gone_mv }
+			te_pa_move_cand_clear = yes
+		}
+	}
+	te_pa_org_pt_drop = yes
+	te_pa_org_talks_close = yes
+}
+
+# ---------------------------------------------------------------------------
+# The answers (§ 10.4): the frame's three shapes, each with what its ask gives (scope:te_pa_home the country)
+# ---------------------------------------------------------------------------
+
+# Granted. The Demand: the law pledge (a promise recorded: nothing enacts the law), kept when the law is in force within
+# two years (te_pa_org_pl_month). Recognition: Recognize (§ 10.5), its own line, costs and Favor. Terms: accepted terms
+# (§ 10.5), with its Demand pledged and its recognition where the offer can give them.
+te_pa_org_pt_grant = {
+	if = {
+		limit = { var:te_pa_org_pt_ask ?= 1 }
+		custom_tooltip = {
+			text = te_pa_org_pt_grant_demand_tt
+			te_pa_org_pl_take = { LAW = te_pa_org_pt_law }
+		}
+	}
+	else_if = {
+		limit = { var:te_pa_org_pt_ask ?= 2 }
+		te_pa_osa_recognize = yes
+	}
+	else_if = {
+		limit = { var:te_pa_org_pt_ask ?= 3 }
+		custom_tooltip = {
+			text = te_pa_org_pt_grant_terms_tt
+			te_pa_org_terms_settle = yes
+		}
+	}
+	hidden_effect = { te_pa_org_pt_answered = { VERB = 397 } }
+}
+
+# Stood aside: nothing changes, and it petitions again in five years at the earliest.
+te_pa_org_pt_stand = {
+	custom_tooltip = {
+		text = te_pa_org_pt_stand_tt
+		set_variable = { name = te_pa_org_pt_again value = te_pa_org_pt_again_end }
+	}
+	hidden_effect = { te_pa_org_pt_answered = { VERB = 398 } }
+}
+
+# Refused: the frame's Grievance +1, Connections -10 and Favor -10; the Demand refused at Militant is an ultimatum
+# ignored (outrage +5), Terms refused outrage +10; five years before it petitions again.
+te_pa_org_pt_refuse = {
+	custom_tooltip = {
+		text = te_pa_org_pt_griev_tt
+		if = {
+			limit = { NOT = { has_variable = te_pa_griev } }
+			set_variable = { name = te_pa_griev value = 0 }
+		}
+		change_variable = { name = te_pa_griev add = 1 }
+	}
+	custom_tooltip = {
+		text = te_pa_org_pt_conn_tt
+		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
+	}
+	custom_tooltip = {
+		text = te_pa_org_pt_fv_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_refused WHY = lost }
+	}
+	if = {
+		limit = {
+			var:te_pa_org_pt_ask ?= 1
+			te_pa_v_stage = 2
+		}
+		custom_tooltip = {
+			text = te_pa_org_pt_ultimatum_tt
+			te_pa_orgv_outrage = { TO = te_pa_org_pt_outrage_after_ultimatum }
+		}
+	}
+	else_if = {
+		limit = { var:te_pa_org_pt_ask ?= 3 }
+		custom_tooltip = {
+			text = te_pa_org_pt_terms_refused_tt
+			te_pa_orgv_outrage = { TO = te_pa_org_pt_outrage_after_terms }
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_org_pt_again_tt
+		set_variable = { name = te_pa_org_pt_again value = te_pa_org_pt_again_end }
+	}
+	hidden_effect = { te_pa_org_pt_answered = { VERB = 399 } }
+}
+
+# The posture's default (§ 4.7): Favored grants, Tolerated stands aside, Restrained refuses. The event's default option.
+te_pa_org_pt_default = {
+	set_local_variable = { name = te_pa_org_pt_why value = 1 }
+	if = {
+		limit = { var:te_pa_posture ?= 1 }
+		te_pa_org_pt_grant = yes
+	}
+	else_if = {
+		limit = { var:te_pa_posture ?= -1 }
+		te_pa_org_pt_refuse = yes
+	}
+	else = {
+		te_pa_org_pt_stand = yes
+	}
+}
+
+# An AI government's answer (§ 21.5), on the frame's one axis: the posture's place plus the ask's lean
+# (te_pa_org_pt_ai_lean). A Demand is granted only where the governing groups favor its law (stance above 0): an AI
+# government pledges a law it would enact, so it keeps its pledges. The reason on the line (te_pa_ledger_why): the
+# posture where the answer is its default, else the ask's term (5 the groups' stance on the law, 300 its group's place
+# in government, 301 what its terms are worth to it), 17 a Demand withheld.
+te_pa_org_pt_ai_answer = {
+	set_local_variable = { name = te_pa_org_ai_lean value = te_pa_ai_lean_posture }
+	change_local_variable = { name = te_pa_org_ai_lean add = te_pa_org_pt_ai_lean }
+	if = {
+		limit = {
+			local_var:te_pa_org_ai_lean >= te_pa_ai_grant_line
+			te_pa_org_pt_grantable = yes
+			NOT = {
+				AND = {
+					var:te_pa_org_pt_ask ?= 1
+					te_pa_gen_od_gov_stance <= 0
+				}
+			}
+		}
+		te_pa_org_pt_ai_why = { SHAPE = 1 }
+		te_pa_org_pt_grant = yes
+	}
+	else_if = {
+		limit = { local_var:te_pa_org_ai_lean >= te_pa_ai_grant_line }
+		set_local_variable = { name = te_pa_org_pt_why value = 17 }
+		te_pa_org_pt_stand = yes
+	}
+	else_if = {
+		limit = { local_var:te_pa_org_ai_lean <= te_pa_ai_refuse_line }
+		te_pa_org_pt_ai_why = { SHAPE = -1 }
+		te_pa_org_pt_refuse = yes
+	}
+	else = {
+		te_pa_org_pt_ai_why = { SHAPE = 0 }
+		te_pa_org_pt_stand = yes
+	}
+}
+te_pa_org_pt_ai_why = {
+	if = {
+		limit = { var:te_pa_posture ?= $SHAPE$ }
+		set_local_variable = { name = te_pa_org_pt_why value = 1 }
+	}
+	else = {
+		set_local_variable = { name = te_pa_org_pt_why value = te_pa_org_pt_ai_why_code }
+	}
+}
+
+# Every answer's bookkeeping: its line with the reason, the country's five years between petitions for a law started
+# where it named one (§ 21.5: the wait binds firms and organizations alike), the petition's marks dropped, its row.
+te_pa_org_pt_answered = {
+	te_pa_org_pt_line = { VERB = $VERB$ }
+	scope:te_pa_l_new ?= {
+		set_variable = { name = te_pa_l_why value = 0 }
+		if = {
+			limit = { has_local_variable = te_pa_org_pt_why }
+			set_variable = { name = te_pa_l_why value = local_var:te_pa_org_pt_why }
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_ask ?= 1 }
+		scope:te_pa_home = { set_variable = { name = te_pa_pt_law_last value = te_history_month_index } }
+	}
+	te_pa_org_pt_drop = yes
+	te_pa_row_sync = yes
+}
+
+# ---------------------------------------------------------------------------
+# The law pledge (§ 10.4, § 10.7): on its Demand's law, two years to keep it
+# ---------------------------------------------------------------------------
+
+# LAW the record field holding the Demand's number (te_pa_org_pt_law, a petition's; te_pa_org_demand, accepted terms').
+te_pa_org_pl_take = {
+	if = {
+		limit = { has_variable = $LAW$ }
+		set_variable = { name = te_pa_org_pl_law value = var:$LAW$ }
+		set_variable = { name = te_pa_org_pl_until value = te_pa_org_pl_end }
+	}
+}
+
+# te_pa_osa_month, not frozen (scope:te_pa_home its country): kept when the law is in force (Favor +30, the petition's
+# tally; its line; the month, which te_pa_org_not_shut reads); broken when the deadline has passed and the law is
+# neither in force nor being enacted (Grievance +1, Favor -30, the broken pledge's stamp A1b's terms read, its line and
+# a notice). While the law is being enacted at the deadline, the pledge waits for the outcome.
+te_pa_org_pl_month = {
+	if = {
+		limit = { has_variable = te_pa_org_pl_law }
+		if = {
+			limit = { te_pa_gen_od_in_force = { VAR = te_pa_org_pl_law } }
+			te_pa_favor_set = { BY = te_pa_org_pl_kept_fv WHY = petition }
+			set_variable = { name = te_pa_org_pl_kept_month value = te_history_month_index }
+			te_pa_org_pl_line = { VERB = 390 }
+			te_pa_org_pl_drop = yes
+			te_pa_row_sync = yes
+		}
+		else_if = {
+			limit = {
+				te_pa_org_pl_v_until <= te_history_month_index
+				NOT = { te_pa_gen_od_enacting = { VAR = te_pa_org_pl_law } }
+			}
+			if = {
+				limit = { NOT = { has_variable = te_pa_griev } }
+				set_variable = { name = te_pa_griev value = 0 }
+			}
+			change_variable = { name = te_pa_griev add = te_pa_org_pl_broke_griev }
+			te_pa_favor_set = { BY = te_pa_fv_by_opl_broke WHY = lost }
+			set_variable = { name = te_pa_org_broke_month value = te_history_month_index }
+			te_pa_org_pl_line = { VERB = 391 }
+			save_scope_as = te_pa_note_mv
+			scope:te_pa_home = {
+				if = {
+					limit = { is_ai = no }
+					te_pa_org_ev_stage = { MV = te_pa_note_mv }
+					set_variable = { name = te_pa_od_stage value = scope:te_pa_note_mv.var:te_pa_org_pl_law }
+					post_notification = te_pa_org_pl_broken
+				}
+			}
+			te_pa_org_pl_drop = yes
+			te_pa_row_sync = yes
+		}
+	}
+}
+te_pa_org_pl_line = {
+	save_scope_as = te_pa_org_line_mv
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	scope:te_pa_l_new ?= {
+		set_variable = { name = te_pa_l_olaw value = scope:te_pa_org_line_mv.var:te_pa_org_pl_law }
+	}
+}
+te_pa_org_pl_drop = {
+	te_pa_drop = { VAR = te_pa_org_pl_law }
+	te_pa_drop = { VAR = te_pa_org_pl_until }
+}
+
+# ---------------------------------------------------------------------------
+# The talks (§ 10.8): Offer Terms opens them; a round a month, at most two counters
+# ---------------------------------------------------------------------------
+
+# te_pa_osa_terms' click (te_pa_osa_click's marker: a hover's walk opens nothing). It states its asks; with none to
+# state, it answers the offer at once as A1b's did (te_pa_org_terms_answer). Otherwise the government's first round.
+te_pa_org_talks_open = {
+	set_variable = te_pa_osa_click
+	if = {
+		limit = { has_variable = te_pa_osa_click }
+		remove_variable = te_pa_osa_click
+		te_pa_org_talks_state = yes
+		if = {
+			limit = { NOT = { has_variable = te_pa_org_talks_a1 } }
+			te_pa_org_terms_answer = yes
+		}
+		else = {
+			set_variable = { name = te_pa_org_talks_round value = 1 }
+			te_pa_ledger_firm = { VERB = 392 }
+			te_pa_org_talks_gov = yes
+		}
+	}
+}
+
+# Its asks, largest first (te_pa_org_talks_ask_<x>), at most three.
+te_pa_org_talks_state = {
+	te_pa_org_talks_close = yes
+	if = {
+		limit = { te_pa_org_talks_ask_lift > 0 }
+		te_pa_org_talks_add = { A = 4 }
+	}
+	if = {
+		limit = { te_pa_org_talks_ask_demand > 0 }
+		te_pa_org_talks_add = { A = 1 }
+	}
+	if = {
+		limit = { te_pa_org_talks_ask_recog > 0 }
+		te_pa_org_talks_add = { A = 2 }
+	}
+	if = {
+		limit = { te_pa_org_talks_ask_amnesty >= te_pa_org_talks_ask_posture }
+		if = {
+			limit = { te_pa_org_talks_ask_amnesty > 0 }
+			te_pa_org_talks_add = { A = 5 }
+		}
+		if = {
+			limit = { te_pa_org_talks_ask_posture > 0 }
+			te_pa_org_talks_add = { A = 6 }
+		}
+	}
+	else = {
+		te_pa_org_talks_add = { A = 6 }
+		te_pa_org_talks_add = { A = 5 }
+	}
+}
+te_pa_org_talks_add = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_org_talks_a1 } }
+		set_variable = { name = te_pa_org_talks_a1 value = $A$ }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_pa_org_talks_a2 } }
+		set_variable = { name = te_pa_org_talks_a2 value = $A$ }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_pa_org_talks_a3 } }
+		set_variable = { name = te_pa_org_talks_a3 value = $A$ }
+	}
+}
+
+# The government's round: a player's event (te_pa_org.10 the first round, te_pa_org.11 after it rejected a counter), an
+# AI government's choice by weights.
+te_pa_org_talks_gov = {
+	save_scope_as = te_pa_org_ev_mv
+	if = {
+		limit = { owner = { is_ai = no } }
+		owner = {
+			te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }
+			if = {
+				limit = { scope:te_pa_org_ev_mv = { var:te_pa_org_talks_round ?= 1 } }
+				trigger_event = { id = te_pa_org.10 popup = yes } # REVIEWED 2026-12-02 (trigger_event_cycle): the settlement's stage change (te_pa_org_arms_core) is WHY 6, and the stage events fire only for WHY 1; Offer Terms then waits two years (te_pa_org_terms_month)
+			}
+			else = {
+				trigger_event = { id = te_pa_org.11 popup = yes } # REVIEWED 2026-12-02 (trigger_event_cycle): the settlement's stage change (te_pa_org_arms_core) is WHY 6, and the stage events fire only for WHY 1; Offer Terms then waits two years (te_pa_org_terms_month)
+			}
+		}
+	}
+	else = {
+		te_pa_org_talks_ai = yes
+	}
+}
+
+# An AI government (§ 10.8, its weights mine within the design's order): it breaks off where an opposite flavor's group
+# governs; accepts the asks whole where its Demand is not among them or no more than one governing group stands against
+# that law; otherwise counters once, dropping the Demand, where its Favor pays; else breaks off. After its counter is
+# rejected it breaks off.
+te_pa_org_talks_ai = {
+	if = {
+		limit = { te_pa_org_talks_foe_governs = yes }
+		te_pa_org_talks_break_off = yes
+	}
+	else_if = {
+		limit = {
+			var:te_pa_org_talks_round ?= 1
+			te_pa_org_talks_ai_accepts = yes
+		}
+		te_pa_org_talks_accept = yes
+	}
+	else_if = {
+		limit = {
+			var:te_pa_org_talks_round ?= 1
+			te_pa_org_talks_counter_paid = yes
+			te_pa_org_talks_droppable = { A = 1 }
+			te_pa_org_talks_counterable = yes
+		}
+		te_pa_org_talks_counter = { A = 1 }
+	}
+	else = {
+		te_pa_org_talks_break_off = yes
+	}
+}
+
+# The government accepts what it asks, every stated ask (a counter's drops undone): accepted terms with them.
+te_pa_org_talks_accept = {
+	custom_tooltip = {
+		text = te_pa_org_talks_accept_tt
+		te_pa_drop = { VAR = te_pa_org_talks_d1 }
+		te_pa_drop = { VAR = te_pa_org_talks_d2 }
+		te_pa_org_terms_settle = yes
+	}
+}
+
+# The government counters, dropping ask A: Favor 10, or with too little its acceptance -15 (§ 10.8); its answer a
+# month on (te_pa_org_talks_month, te_pa_org_talks_tick).
+te_pa_org_talks_counter = {
+	if = {
+		limit = { te_pa_org_talks_counter_paid = yes }
+		custom_tooltip = {
+			text = te_pa_org_talks_pay_tt
+			te_pa_favor_set = { BY = te_pa_fv_by_otalks WHY = spent }
+		}
+	}
+	else = {
+		custom_tooltip = {
+			text = te_pa_org_talks_pen_tt
+			if = {
+				limit = { NOT = { has_variable = te_pa_org_talks_pen } }
+				set_variable = { name = te_pa_org_talks_pen value = 0 }
+			}
+			change_variable = { name = te_pa_org_talks_pen add = te_pa_org_talks_pen_step }
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_org_talks_counter_tt
+		if = {
+			limit = { NOT = { has_variable = te_pa_org_talks_d1 } }
+			set_variable = { name = te_pa_org_talks_d1 value = $A$ }
+		}
+		else = {
+			set_variable = { name = te_pa_org_talks_d2 value = $A$ }
+		}
+		change_variable = { name = te_pa_org_talks_round add = 1 }
+		set_variable = { name = te_pa_org_talks_month value = te_pa_org_talks_next }
+	}
+	hidden_effect = {
+		save_scope_as = te_pa_org_line_mv
+		te_pa_ledger_firm = { VERB = 393 }
+		scope:te_pa_l_new ?= {
+			set_variable = { name = te_pa_l_oask value = $A$ }
+			if = {
+				limit = { scope:te_pa_org_line_mv = { has_variable = te_pa_org_demand } }
+				set_variable = { name = te_pa_l_olaw value = scope:te_pa_org_line_mv.var:te_pa_org_demand }
+			}
+		}
+		te_pa_row_sync = yes
+	}
+}
+
+# The government breaks off (§ 10.8): Grievance +1, outrage +5, and two years before terms are offered again.
+te_pa_org_talks_break_off = {
+	custom_tooltip = {
+		text = te_pa_org_talks_break_tt
+		if = {
+			limit = { NOT = { has_variable = te_pa_griev } }
+			set_variable = { name = te_pa_griev value = 0 }
+		}
+		change_variable = { name = te_pa_griev add = te_pa_org_talks_break_griev }
+		te_pa_orgv_outrage = { TO = te_pa_org_talks_outrage_after_break }
+		set_variable = { name = te_pa_org_terms_month value = te_history_month_index }
+	}
+	hidden_effect = {
+		te_pa_org_terms_break = { VERB = 396 NOTE = no }
+	}
+}
+
+# te_pa_osa_month, not frozen: its answer to a counter, a month on. At its terms' line or above it accepts (accepted
+# terms with the asks kept); below, after a first counter the government answers again (te_pa_org.11), after a second
+# it walks away.
+te_pa_org_talks_tick = {
+	if = {
+		limit = {
+			te_pa_org_talks_running = yes
+			has_variable = te_pa_org_talks_month
+			var:te_pa_org_talks_month <= te_history_month_index
+		}
+		remove_variable = te_pa_org_talks_month
+		if = {
+			limit = { te_pa_org_talks_answer_value >= te_pa_org_terms_line }
+			te_pa_org_terms_settle = yes
+		}
+		else_if = {
+			limit = { var:te_pa_org_talks_round >= 3 }
+			te_pa_org_terms_break = { VERB = 395 NOTE = yes }
+		}
+		else = {
+			te_pa_ledger_firm = { VERB = 394 }
+			te_pa_org_talks_gov = yes
+		}
+		te_pa_row_sync = yes
+	}
+}
+
+# The talks' marks go (settled, broken off, frozen, suspended, or a new opening).
+te_pa_org_talks_close = {
+	te_pa_drop = { VAR = te_pa_org_talks_round }
+	te_pa_drop = { VAR = te_pa_org_talks_a1 }
+	te_pa_drop = { VAR = te_pa_org_talks_a2 }
+	te_pa_drop = { VAR = te_pa_org_talks_a3 }
+	te_pa_drop = { VAR = te_pa_org_talks_d1 }
+	te_pa_drop = { VAR = te_pa_org_talks_d2 }
+	te_pa_drop = { VAR = te_pa_org_talks_pen }
+	te_pa_drop = { VAR = te_pa_org_talks_month }
+}
+
+# Accepted terms' gains (te_pa_org_terms_settle): local te_pa_org_tk_<code> 1 for each ask the deal gives. While talks
+# run, the asks they kept; otherwise (Offer Terms with nothing to ask, a petition for Terms granted) its Demand where one
+# is open and recognition where the offer can give it, as A1b's offer.
+te_pa_org_tk_set = {
+	if = {
+		limit = { te_pa_org_talks_running = yes }
+		if = {
+			limit = { te_pa_org_talks_keeps = { A = 1 } }
+			set_local_variable = { name = te_pa_org_tk_1 value = 1 }
+		}
+		if = {
+			limit = { te_pa_org_talks_keeps = { A = 2 } }
+			set_local_variable = { name = te_pa_org_tk_2 value = 1 }
+		}
+		if = {
+			limit = { te_pa_org_talks_keeps = { A = 4 } }
+			set_local_variable = { name = te_pa_org_tk_4 value = 1 }
+		}
+		if = {
+			limit = { te_pa_org_talks_keeps = { A = 5 } }
+			set_local_variable = { name = te_pa_org_tk_5 value = 1 }
+		}
+		if = {
+			limit = { te_pa_org_talks_keeps = { A = 6 } }
+			set_local_variable = { name = te_pa_org_tk_6 value = 1 }
+		}
+	}
+	else = {
+		if = {
+			limit = { te_pa_org_talks_ask_demand > 0 }
+			set_local_variable = { name = te_pa_org_tk_1 value = 1 }
+		}
+		if = {
+			limit = { te_pa_osa_terms_recognizes = yes }
+			set_local_variable = { name = te_pa_org_tk_2 value = 1 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Call Off the Strike (§ 10.2): a request for its Favor, the Union at Militant
+# ---------------------------------------------------------------------------
+
+# Its strike ends (its mark at the seat lapses at the state's next pulse, te_pa_orgv_strike_state_monthly), vanilla's
+# Strike entry is eased twice (te_pa_strike_ease: six months), and it calls no new strike for six months
+# (te_pa_orgv_can_strike reads te_pa_org_calloff_month). Once in twelve months.
+te_pa_ofv_calloff = {
+	save_scope_as = te_pa_act_firm
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_ofv_price_calloff }
+	custom_tooltip = {
+		text = te_pa_ofv_pay_calloff_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_ocalloff WHY = spent }
+	}
+	custom_tooltip = {
+		text = te_pa_ofv_calloff_does_tt
+		set_variable = { name = te_pa_org_calloff_month value = te_history_month_index }
+		if = {
+			limit = { te_pa_orgv_v_strike > te_history_month_index }
+			set_variable = { name = te_pa_org_strike_until value = te_history_month_index }
+			if = {
+				limit = { exists = var:te_pa_org_strike_at }
+				var:te_pa_org_strike_at = {
+					if = {
+						limit = { has_variable = te_pa_st_strike_until }
+						set_variable = { name = te_pa_st_strike_until value = te_history_month_index }
+					}
+				}
+			}
+		}
+		scope:te_pa_home = {
+			te_pa_strike_ease = yes
+			te_pa_strike_ease = yes
+		}
+	}
+	hidden_effect = {
+		te_pa_ledger_firm = { VERB = 386 }
+		te_pa_row_sync = yes
+	}
+}
