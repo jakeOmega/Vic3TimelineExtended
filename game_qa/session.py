@@ -132,7 +132,7 @@ FIXTURES_KEPT = 2
 WINDOW_WAIT_S = 300.0                   # from launch to a window that responds
 WINDOW_POLL_S = 1.0
 LOAD_WATCH_ENV = "VIC3_QA_LOAD_WATCH"            # "off": no load watch (#2193's live check of `stop --force`)
-EFFECT_CEILING_ENV = "VIC3_QA_EFFECT_CEILING"    # "off": count, report, never refuse (#2193's live check)
+EFFECT_CEILING_ENV = "VIC3_QA_EFFECT_CEILING"    # "off": count, report, never refuse (#2193, #2237: a measure)
 CONSOLE_READY_S = 180.0                 # the first round trip: a save took about 2 minutes to a usable console
 LOAD_WAIT_S = 600.0                     # from the first answering window to a console that takes commands, retrying
                                         # while a late save's load keeps the window from responding (a guess, generous)
@@ -1695,10 +1695,11 @@ class Session:
 
     def _check_effects(self, playset: str) -> None:
         """Count the scripted effects the run will load (vanilla, the playset's mods, each `--add-mod` and the
-        overlay as written: game_qa.effects) and refuse `effect_ceiling` past what was measured to load, before
-        anything is launched. A count that cannot be made is noted and does not refuse: the load watch still ends a
-        load that hangs. EFFECT_CEILING_ENV=off counts and reports without refusing (the live check of the load
-        watch, which needs a run past the ceiling): the refusal only saves the time a hung load costs."""
+        overlay as written: game_qa.effects) and refuse `effect_ceiling` past the largest total measured to load,
+        before anything is launched. A count that cannot be made is noted and does not refuse: the load watch still
+        ends a load that hangs. EFFECT_CEILING_ENV=off counts and reports without refusing, for a run meant to go
+        past the measured edge (a re-measure, scripts/analysis/effect_ceiling_probe.py, or a live check of the load
+        watch, which needs a load that hangs): the refusal only saves the time a hung load would cost."""
         try:
             counted = effects.count(self._effect_sources(playset))
         except Exception as e:
@@ -1707,9 +1708,13 @@ class Session:
             return
         self._effects = effects.summary(counted)
         off = os.environ.get(EFFECT_CEILING_ENV) == "off"
-        if off:
-            self._effects["ceiling_off"] = "%s=off: past the ceiling by %d, launched all the same" % (
-                EFFECT_CEILING_ENV, counted["over"])
+        if off and counted["over"]:
+            self._effects["ceiling_off"] = ("%s=off: %d past the %d measured to load on vanilla %s, launched all the "
+                                            "same" % (EFFECT_CEILING_ENV, counted["over"], counted["loads_at_most"],
+                                                      counted.get("measured_on", "?")))
+        elif off:
+            self._effects["ceiling_off"] = "%s=off: within the %d measured to load, so there was nothing to refuse" % (
+                EFFECT_CEILING_ENV, counted["loads_at_most"])
         self._record("effects", outcome="over" if counted["over"] else "ok", ceiling_off=off, **counted)
         if counted["over"] and not off:
             raise SessionError(effects.CODE, effects.detail(counted), effects=counted, next=effects.NEXT)
