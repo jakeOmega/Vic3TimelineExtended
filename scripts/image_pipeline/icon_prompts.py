@@ -3419,6 +3419,16 @@ ICONS: dict[str, dict[str, dict]] = {
         "org_underground": {"subject": "a small black iron oil lantern with its shutter half closed, glowing faintly, "
                                        "standing on a tied bundle of plain brown paper sheets", "seed": 1,
                             "now": f"{_GI}/alert_icons/radicalized.dds"},
+        # Organizations A2b: an organization's petition (yellow) and the same falling due (red), derived with no render
+        # of their own: the open body's hall (ohold_org) with the firms' petition before it, and with the firms' due
+        # hourglass, so an organization's petition reads apart from a firm's at a glance and as the same kind of thing.
+        # The builder's interim pictures (2026-12-02), to look at in the next icon review.
+        "org_pt_pending": {"from": "pa/ohold_org", "base": {"scale": 0.8, "at": (0.6, 0.4)},
+                           "marks": [{"part": "pa/petition", "at": (0.34, 0.68), "scale": 0.62}],
+                           "now": f"{_GI}/alert_icons/can_establish_company.dds"},
+        "org_pt_due": {"from": "pa/ohold_org", "base": {"scale": 0.72, "at": (0.64, 0.36)},
+                       "marks": [{"part": "pa/move_due", "at": (0.36, 0.64), "scale": 0.66}],
+                       "now": f"{_GI}/alert_icons/company_losing_prosperity.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.
@@ -4955,8 +4965,24 @@ def _accepted(cat: str, key: str) -> bool:
     return not _is_derived(ICONS[cat][key]) and isinstance(seed, int) and not isinstance(seed, bool)
 
 
+def _part_ok(path) -> bool:
+    """A mark's part: an entry of a part category, or a picked (accepted) icon of a cutout category."""
+    src = _ref(path)
+    if not src or src[0] not in CATEGORIES:
+        return False
+    spec = CATEGORIES[src[0]]
+    if spec.get("part"):
+        return True
+    return spec.get("mode") == "cutout" and src[1] in ICONS.get(src[0], {}) and _accepted(*src)
+
+
 def _marks_ok(marks) -> bool:
-    """Each mark is one vanilla .dds, one registry part or one drawn shape, placed on the icon."""
+    """Each mark is one vanilla .dds, one registry part or one drawn shape, placed on the icon.
+
+    A part is an entry of a part category, or a picked icon of a cutout category: an isolated object on a clear
+    ground lays on another icon as a part does, and the renderer loads either the same way (generate_icons'
+    load_mark). Organizations A2b's two petition alerts are the union hall with the firms' parchment and hourglass.
+    """
     if not isinstance(marks, list):
         return False
     for m in marks:
@@ -4965,7 +4991,7 @@ def _marks_ok(marks) -> bool:
             return False
         if "icon" in m and not _is_gfx_path(m["icon"], (".dds",)):
             return False
-        if "part" in m and not (_ref(m["part"]) and CATEGORIES[_ref(m["part"])[0]].get("part")):
+        if "part" in m and not _part_ok(m["part"]):
             return False
         if "draw" in m and (m["draw"] not in DRAWN_MARKS or m.get("colour", "red") not in MARK_COLOURS
                             or m.get("dir", "down") not in ("up", "down", "left", "right")

@@ -105,6 +105,56 @@ te_demog_wave_cond_boom = {
 	te_demog_wave_war_dead_share >= te_demog_wave_k_boom_dead
 }
 
+# ---- A Report on Social Insurance (#2234; te_demog_wave.11, on its own hold) ---------------------------------------
+# Country: the report can come: Full, once anyone in the world has researched Antibiotics (te_dg_hr_open, owner
+# 2026-12-02), a country with no health insurance that knows Pharmaceuticals (the unlocking technology of both
+# insurance laws), and not within ten years of the last report (te_dg_wv_health).
+te_demog_health_report_eligible = {
+	te_demog_wave_runs = yes
+	has_global_variable = te_dg_hr_open
+	OR = {
+		has_law_or_variant = law_type:law_no_health_system
+		has_law_or_variant = law_type:law_charitable_health_system
+	}
+	has_technology_researched = pharmaceuticals
+	NOT = { has_variable = te_dg_wv_health }
+}
+
+# Country: a neighbour or a member of its power bloc loses infants two-thirds as often or less (te_dg_imr, both
+# counted by the census).
+te_demog_health_report_behind = {
+	has_variable = te_dg_imr
+	var:te_dg_imr > 0
+	save_temporary_scope_as = te_dg_hr_self
+	any_country = {
+		te_demog_health_report_better_neighbour = yes
+	}
+}
+
+# Country, against scope:te_dg_hr_self (saved by te_demog_health_report_behind, or by the event's immediate to name it):
+# borders it or shares its power bloc, and its infants die two-thirds as often or less.
+te_demog_health_report_better_neighbour = {
+	NOT = { THIS = scope:te_dg_hr_self }
+	OR = {
+		is_adjacent_to_country = scope:te_dg_hr_self
+		AND = {
+			is_in_power_bloc = yes
+			is_in_same_power_bloc = scope:te_dg_hr_self
+		}
+	}
+	has_variable = te_dg_imr
+	var:te_dg_imr > 0
+	te_demog_health_report_imr_bar <= scope:te_dg_hr_self.var:te_dg_imr
+}
+
+# Country: the treasury can take a health bill: not in default, no bankruptcy declared, debt under half its ceiling
+# (the AI's weight toward a law).
+te_demog_health_report_affordable = {
+	NOT = { in_default = yes }
+	NOT = { has_modifier = declared_bankruptcy }
+	scaled_debt < 0.5
+}
+
 # ---- Option gates (THIS = a country) ------------------------------------------------------------------------------
 # A pension position can be chosen now: Old Age Pension, no five-year term running (te_demog_pension_can_change).
 te_demog_wave_pension_free = {

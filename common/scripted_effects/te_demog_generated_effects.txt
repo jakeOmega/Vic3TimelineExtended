@@ -10349,6 +10349,8 @@ te_demog_cause_inputs_store = {
 	# calibration step 3: the state's malaria trait (te_demog_malaria_level) and its control, 0 to 1
 	set_variable = { name = te_dg_in_mal value = te_demog_malaria_level }
 	set_variable = { name = te_dg_in_malc value = { value = modifier:state_malaria_control_add min = 0 max = 1 } }
+	# #2234 stage 3: how far infection's medicine reaches past formal care (te_demog_medicine_reach)
+	set_variable = { name = te_dg_in_reach value = te_demog_medicine_reach }
 	# modern safety (2026-10-16): the share of each cause's deaths the era 7-9 technologies prevent
 	set_variable = { name = te_dg_in_saf_work value = { value = modifier:state_work_safety_add min = 0 max = 0.95 } }
 	set_variable = { name = te_dg_in_saf_ext value = { value = modifier:state_external_safety_add min = 0 max = 0.95 } }
@@ -10361,6 +10363,12 @@ te_demog_medicine_at_target = {
 	set_variable = { name = te_dg_trt_inf value = te_demog_treatment_target_infection }
 	set_variable = { name = te_dg_trt_mat value = te_demog_treatment_target_maternal }
 	set_variable = { name = te_dg_trt_chr value = te_demog_treatment_target_chronic }
+	# #2234: public health at its target where the state holds none; a reseed keeps a held share, since the rule off
+	# across a pulse reseeds every state and a snap to the target would pay the toggle (demographics_model.seed)
+	if = {
+		limit = { NOT = { has_variable = te_dg_ph } }
+		set_variable = { name = te_dg_ph value = te_demog_public_health_target }
+	}
 }
 
 # THIS = a state at the start of its step (te_demog_step_begin): health-care access and each cause's treatment
@@ -10381,6 +10389,18 @@ te_demog_medicine_drift = {
 	}
 	else = {
 		te_demog_medicine_at_target = yes
+	}
+	# #2234: public health moves at its own, slower share (demographics_model.public_health_drift). A state without
+	# te_dg_ph (a step from before #2234) starts at its target and keeps its drifted medicine. The target reads the
+	# walk's te_dg_urban_share: the yearly walk sets it before the state's step (te_demog_step_begin runs in the step,
+	# after the walk), so this year's.
+	if = {
+		limit = { has_variable = te_dg_ph }
+		set_local_variable = { name = te_dg_diff value = te_demog_k_public_health_drift }
+		te_demog_medicine_drift_one = { VAR = te_dg_ph TARGET = te_demog_public_health_target }
+	}
+	else = {
+		set_variable = { name = te_dg_ph value = te_demog_public_health_target }
 	}
 }
 

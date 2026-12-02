@@ -163,9 +163,10 @@ MOVEMENT_MONEY_EXCLUDED = (
 
 # The movement types that host a movement actor (the chassis design § 7.1,
 # docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): a political movement of one of these types holds a
-# Private Actors record of its own (S4's attach). Empty until Organized Labor (S5) adds movement_labor. The generated
-# trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1 it takes
-# every type the generator knows instead. Never a type of MOVEMENT_MONEY_EXCLUDED (the owner's standing rule: no
+# Private Actors record of its own (S4's attach). movement_labor since the organizations' slice A2b (the owner,
+# 2026-12-02: "Let's do it!"): a labor movement is represented by its Union in every country where it has formed. The
+# generated trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1
+# it takes every type the generator knows as well. Never a type of MOVEMENT_MONEY_EXCLUDED (the owner's standing rule: no
 # mechanic that targets a culture or a religion), in play or in debug; test_gen_private_actors.py fails on one. Never a
 # type whose definition picks a culture or a religion for each movement (culture_selection_trigger,
 # religion_selection_trigger: movement_muslim_nationalist, movement_slave_revolt, and movement_hindu_nationalist with
@@ -173,7 +174,7 @@ MOVEMENT_MONEY_EXCLUDED = (
 # one movement of such a type and the mirror is keyed by type alone: such types need a key by culture or religion,
 # which the organizations design (docs/superpowers/specs/2026-12-01-pa-organizations-design.md) will give. The
 # generator refuses a type here that te_pa_gen_ma_type_do does not know.
-MA_HOSTED: tuple = ()
+MA_HOSTED: tuple = ("movement_labor",)
 
 # A movement actor's record outlasts its host (the chassis S4, design § 7.4). While the movement lives the record is on
 # it; the country keeps a copy of its lasting state, the mirror, in country variables keyed by the type's key
@@ -253,6 +254,31 @@ ORG_RECORD_A2: tuple = (
     *(f"te_pa_rv_{h}_{why}_{end}" for h in ("org", "cell") for why in ("in", "fade") for end in ("acc", "y")),
     "te_pa_campaign_total", "te_pa_campaign_open",
 )
+# Organizations A2b (the organizations design § 10.2, § 10.4, § 10.8, § 10.3's armed verbs): the petition's, the law
+# pledge's, the talks' and the requests' marks on the record (te_pa_org_pt_effects.txt, te_pa_orgv_effects.txt). Month
+# stamps: its own wait after a petition refused or stood aside, a pledge's deadline and the month the last was kept,
+# the month of its answer to a counter while the talks await it, the last Call Off the Strike (once in twelve months)
+# and its last attempt on a life (once in five years). Not stamps: the petition's ask and its law's number, the pledge's
+# law's number, and the talks' round, asks, the counters' drops and their unpaid part. A suspend drops the petition's
+# and the talks' (te_pa_org_pt_suspend) before the mirror's last write; the rest wait with the record, and a revolution
+# that brings it to power drops the fallen government's pledge and wait (te_pa_org_took_power_mark).
+ORG_RECORD_A2B_STAMPS: tuple = (
+    "te_pa_org_pt_again", "te_pa_org_pl_until", "te_pa_org_pl_kept_month", "te_pa_org_talks_month",
+    "te_pa_org_calloff_month", "te_pa_org_assn_month",
+    # Back the Groups in Government's year (te_pa_ofv_gov)
+    "te_pa_org_gov_month",
+)
+ORG_RECORD_A2B: tuple = (
+    *ORG_RECORD_A2B_STAMPS, "te_pa_org_pt_ask", "te_pa_org_pt_law", "te_pa_org_pl_law",
+    "te_pa_org_talks_round", "te_pa_org_talks_a1", "te_pa_org_talks_a2", "te_pa_org_talks_a3",
+    "te_pa_org_talks_d1", "te_pa_org_talks_d2", "te_pa_org_talks_pen",
+    # its secret campaign money at risk, pounds (§ 21.7; te_pa_org_cm_secret_add, faded at its quarter), and the
+    # government's mark on what it asked for and the law it was asked under (te_pa_fv_cm_mark, the firms' own: A2b's
+    # review, the scandal at an exposure)
+    "te_pa_org_cm_secret", "te_pa_fv_cm_asked", "te_pa_fv_cm_asked_law",
+    # Stand Down's and Back This Law's marks: the law being enacted they were asked on (te_pa_fv_enacting_n's number)
+    "te_pa_org_down_law", "te_pa_org_back_law",
+)
 # The fields of ORG_RECORD_STATE that are not month stamps: the free ban's flag and the AI pairing's mark.
 ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # Militancy's terms (§ 8.1), in the order the hover lists them: each a value te_pa_ml_<term>_value
@@ -288,6 +314,8 @@ MA_MIRROR_FIELDS: tuple = (
     *ORG_RECORD_STATE, *ORG_RECORD_READ_B,
     # organizations (A2a): the Union's turn's and the firms' hooks' marks
     *ORG_RECORD_A2,
+    # organizations (A2b): the petition's, the pledge's, the talks' and the requests' marks
+    *ORG_RECORD_A2B,
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
@@ -308,6 +336,9 @@ MA_MONTH_STAMPS: tuple = (
     *(f for f in ORG_RECORD_STATE if f not in ORG_RECORD_STATE_FLAGS), *ORG_RECORD_READ_B,
     # organizations (A2a): hardship's easings, its strike's end, and the month it has been shut out since
     *ORG_RECORD_A2_STAMPS,
+    # organizations (A2b): its petition's wait, a pledge's deadline and keeping, the talks' answer, Call Off the
+    # Strike's and Assassinate's once-in-N
+    *ORG_RECORD_A2B_STAMPS,
 )
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
@@ -342,6 +373,8 @@ MA_DERIVED_FIELDS: tuple = (
     # why 16) and its ledger line's second and third groups' numbers (te_pa_cm_line_n, 0 with none)
     "te_pa_cm_sh", "te_pa_cm_sh2", "te_pa_cm_sh3", "te_pa_cm_why", "te_pa_cm_why2", "te_pa_cm_why3", "te_pa_cm_nl",
     "te_pa_cm_n2", "te_pa_cm_n3",
+    # organizations (A2b): its Demand's number in ORG_DEMAND_LAWS, written at each turn (te_pa_orgv_turn)
+    "te_pa_org_demand",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).
@@ -361,6 +394,12 @@ MA_STAGED_FIELDS: tuple = (
     # pa7: a campaign spend's part while it is booked (te_pa_cm_pat_part, te_pa_cm_cmp_part, te_pa_pat_part_one,
     # te_pa_pom_add_one)
     "te_pa_cm_part", "te_pa_cm_part_mom", "te_pa_cm_part_paid", "te_pa_cm_part_units",
+    # organizations (A2b): the shared requests' spends at the government's request (te_pa_ofv_back_spend, te_pa_ofv_gov):
+    # the law at stake and its sign, where the money goes (the law's side or the government's), and their click-only
+    # marker
+    "te_pa_stake_law", "te_pa_stake_trade", "te_pa_stake_sign", "te_pa_cm_lawside", "te_pa_cm_gov", "te_pa_ofv_click",
+    # and its secret part's reclassing in its Funds' tallies (te_pa_spend_reclass), now an organization's too (§ 21.7)
+    "te_pa_reclass_amt",
 )
 
 # ---------------------------------------------------------------------------
@@ -641,6 +680,20 @@ ORG_NAME_PARTS: tuple = (
 # A movement type with no short name in vanilla (§ 21.13): the generator writes te_pa_org_short_<type> from its own key
 # where vanilla has one ($movement_<type>_short$), and from these where it has none.
 ORG_SHORT_NAMES = {"movement_carlist": "Carlist", "movement_miguelist": "Miguelist"}
+
+# Organizations A2b (§ 10.4, § 21.5): the laws an organization's Demand may name, its own list and not the firms'
+# LAW_TABLE, so no firm gains a stance row on a law it does not care about. A Demand is its movement's most desired law
+# (vanilla's most_desired_law) where that law is listed here, numbered from 1 in this order (te_pa_gen_od_law_n): the
+# record keeps the number of a petition's law and of a pledge's (te_pa_org_pt_law, te_pa_org_pl_law), so the list is
+# APPEND-ONLY (test_pa_org_pt.py holds it to the names a save may hold). A movement whose most desired law is not
+# listed declares no Demand; its aim passes to the next verb. The Union's (slice A2b): every law its type's ideology
+# approves or strongly approves in the four labor groups the firms' labor pick reads (LABOR_LAW_GROUPS; § 21.5: "the
+# groups the Union's ideology ranks", the mod's ideology_labor_movement in common/ideologies/modified.txt). Each later
+# slice appends its types' laws.
+ORG_DEMAND_LAWS: tuple = (
+    "law_worker_protections", "law_compulsory_primary_school", "law_right_to_associate", "law_factory_councils",
+    "law_pro_labor_ministry_of_labor",
+)
 
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than

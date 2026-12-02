@@ -1,11 +1,12 @@
 ﻿# ============================================================================
 # enact_law WITH A ONE-DAY FALLBACK (#1443)
 # ============================================================================
-# Six event options that stand for a political decision pass their law with
+# Eight event options that stand for a political decision pass their law with
 # vanilla 1.15's enact_law ("a successful enactment, with on_enact, movement
 # loyalists and interest group approval") where activate_law only switched
 # it: cultural_hegemony.16.a, extra_law_events.36.b, decolonization_events.75.a
-# and .c, te_judiciary_events.5.a and te_peg.3.b.
+# and .c, te_judiciary_events.5.a and te_peg.3.b; and, written for it (#2234),
+# te_demog_wave.11.a and .b, A Report on Social Insurance's health laws.
 #
 # UNVERIFIED (vanilla_1_15_prep.md C20): whether enact_law respects the law's
 # can_enact, whether it passes the law at once or starts an enactment, and
@@ -16,8 +17,8 @@
 #   TE_SELF_CHECK OK|BROKEN enact_law
 # with whether an enactment was running at the call and is running a day on.
 # Play-test list: docs/testing/vanilla-1-15-playtest.md, "Panels and systems".
-# If BROKEN, the fallback is activate_law at the six call sites (the parent of
-# #1443's commit), and this file, te_enact_law_events.txt and
+# If BROKEN, the fallback is activate_law at the eight call sites (the parent of
+# #1443's commit for the first six), and this file, te_enact_law_events.txt and
 # te_enact_law_values.txt go.
 # ============================================================================
 

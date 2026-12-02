@@ -328,7 +328,7 @@ def test_no_urban_share_means_no_public_health(self):
 - Modify: `common/laws/modified_health_system.txt`: Charitable 0.03 → 0.06, Private 0.06 → 0.08.
 - Modify: `demographics_params.py`: `ACCESS_CAP_BY_LAW = {"law_public_health_insurance": 1.0, "law_private_health_insurance": 0.9}` and `ACCESS_CAP_OTHER = 0.8`.
 - Modify: `demographics_model.py`: `access_cap(inp) -> float`, which `medicine_targets` uses in place of the cap of 1.
-- Modify: `gen_demographics.py`: a script value `te_demog_access_cap` (by the owner's law, through `owner ?= { has_law_or_variant = law_type:<law> }`), which `te_demog_access_target` uses as its `max`. Before relying on it, check with `python3 scripts/lessons.py max` that `max =` takes a script value; if not, clamp with an `if`.
+- Modify: `gen_demographics.py`: a script value `te_demog_access_cap` (by the owner's law, through `owner = { has_law_or_variant = law_type:<law> }`), which `te_demog_access_target` uses as its `max`. Before relying on it, check with `python3 scripts/lessons.py max` that `max =` takes a script value; if not, clamp with an `if`.
 - Test: `test_demographics_harness.py`, `test_demographics_registry.py`, `test_demographics_modifiers.py`
 
 **Interfaces:**

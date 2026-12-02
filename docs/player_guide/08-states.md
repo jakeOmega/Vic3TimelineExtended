@@ -926,18 +926,31 @@ example in the children-per-woman tooltip. Life expectancy follows five
 causes of death, which standard of living, medicine, health laws and institutions
 bring down. Medicine saves lives only as far as health care reaches. Markets and
 charity give some care everywhere; a health law adds more with each level of the
-Ministry of Health, in incorporated states only. So a Public Health Insurance
+Ministry of Health, in incorporated states only, up to four in five people under
+Charity Hospitals, nine in ten under Private Health Insurance and everyone
+under Public Health Insurance. So a Public Health Insurance
 law does little before antibiotics, and medicine without a health system
-reaches less than half the people. The medical technologies and the health,
+reaches less than half the people. Once any country has researched
+Antibiotics, a country under No Health System or Charity Hospitals is sent A
+Report on Social Insurance, which can pass Public or Private Health Insurance
+at once; it comes sooner when a neighbor's infants die far less often or after
+a war that cost a generation, and a shelved report returns no sooner than ten
+years on. From Modern Vaccines, vaccination campaigns
+and pharmacies carry medicine against infection to some of the rest, more where
+more people read. Sewers and safe milk cut infection in
+towns over decades, from Modern Sewerage a little and from Pasteurization
+most: in full where three in five people are urban, less in a rural state.
+The medical technologies and the health,
 policing, criminal justice, pension and labor laws show what they do to each
 cause in their tooltips. Deaths from accidents and violence fall with each
 level of the Ministry of Public Safety in incorporated states: 3% a level under a
 Dedicated or Militarized Police Force, 2% under Local Police or Private Policing,
 nothing under No Police. Restorative Justice lowers them 4% and
 Rehabilitation-Focused Criminal Justice 8%; Penal Labor Camps raise deaths at
-work. Later technologies make work and everyday life safer whatever the
-laws: Prefabricated Construction, Industrial Robotics, Containerization and
-Knowledge Economy together prevent nine in ten deaths at work. Modern Urban
+work. Technologies make work and everyday life safer whatever the laws:
+Dynamite, Electrical Generation and Steel Railway Cars prevent a fifth of deaths
+at work, and Prefabricated Construction, Industrial Robotics, Containerization
+and Knowledge Economy take that to nine in ten. Modern Urban
 Planning, Computer-Aided Design and Cellular Networks prevent two in five deaths
 from accidents and violence, half once Autonomous Vehicles is researched. One
 law goes further: under Clade Citizenship, people born to bodies built for the
@@ -988,7 +1001,10 @@ workplaces under work, and devastation's dead, people of every age, beside the
 war dead. Each of those effects' tooltips names the cause it counts under.
 Hover a cause for its rate against a poor country's without modern medicine,
 what makes it up, where medicine is heading and, under Full, how many of its
-deaths the game added on top. Below the pie is health care access. Under Full
+deaths the game added on top. Below the pie are health care access and, for
+infection, chronic illness and childbirth, the share of their deaths treatment
+prevents among the people medicine reaches; a state's subtab shows where each
+is heading while it moves. Under Full
 the Deaths row's tooltip gives the census's own death rate against the game's.
 The Landowners' Famine Reserves
 is the exception: under Full the census sets the farm workers' saved lives

@@ -277,6 +277,8 @@ te_pa_fv_law_settled = {
 		te_pa_drop = { VAR = te_pa_fv_down_law }
 		te_pa_drop = { VAR = te_pa_fv_back_law }
 	}
+	# Organizations A2b: an organization's marks on the enactment go too (te_pa_org_pt_effects.txt).
+	te_pa_ofv_settled = yes
 }
 
 # ---------------------------------------------------------------------------
@@ -1142,7 +1144,6 @@ te_pa_fv_cm_exposed = {
 		save_scope_as = te_pa_l_actor
 		save_scope_value_as = { name = te_pa_l_size value = te_pa_fv_v_cm_asked }
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = 217 KNOWN = 1 } }
-		save_scope_as = te_pa_note_firm
 		scope:te_pa_home = {
 			set_variable = { name = te_pa_fv_scandal_until value = te_pa_fv_scandal_until_value }
 			set_variable = { name = te_pa_fv_scandal_kind value = 1 }
@@ -1151,10 +1152,27 @@ te_pa_fv_cm_exposed = {
 			limit = { var:te_pa_fv_cm_asked_law ?= 2 }
 			scope:te_pa_home = { set_variable = { name = te_pa_fv_scandal_kind value = 2 } }
 		}
-		scope:te_pa_home = {
-			if = {
-				limit = { is_ai = no }
-				post_notification = te_pa_fv_scandal
+		# Organizations A2b's review (the coordinator's decision, 2026-12-02): an organization's money the government
+		# asked for (Back This Law, Back the Groups in Government) takes this same scandal (te_pa_org_cm_expose); its
+		# notice names it by its own name, a movement not being a company.
+		if = {
+			limit = { te_pa_is_ma = yes }
+			save_scope_as = te_pa_note_mv
+			scope:te_pa_home = {
+				if = {
+					limit = { is_ai = no }
+					te_pa_org_ev_stage = { MV = te_pa_note_mv }
+					post_notification = te_pa_org_cm_scandal
+				}
+			}
+		}
+		else = {
+			save_scope_as = te_pa_note_firm
+			scope:te_pa_home = {
+				if = {
+					limit = { is_ai = no }
+					post_notification = te_pa_fv_scandal
+				}
 			}
 		}
 		te_pa_fv_cm_unmark = yes

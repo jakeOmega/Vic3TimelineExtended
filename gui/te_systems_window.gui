@@ -15,7 +15,7 @@
 ### WHAT LIVES WHERE (spec docs/superpowers/specs/2026-11-02-te-window-wide-mode-design.md
 ### § 9.3). This file keeps the two frames (te_systems_window_panel, the side
 ### panel, and te_systems_window_panel_wide, the full screen), the width
-### toggle, Tax Code's footer, the launcher and the root. The strips, the
+### toggle, Tax Code's footer, the launcher and the two roots. The strips, the
 ### selection templates and each tab's mount
 ### are generated into gui/te_systems_window_generated.gui from the TABS
 ### registry in scripts/generators/gen_te_systems_window.py: never edit that
@@ -30,9 +30,13 @@
 ### te_systems_window_launcher  a small button under the sidebar's Map List,
 ###                             built as vanilla builds Map List
 ###                             (information_panel_bar.gui)
-### te_systems_window           the window: vanilla's default_block_window
-###                             where vanilla's side panels sit, or its
-###                             fullscreen_block_window copy at the origin
+### te_systems_window           the window: up while it is open, holding
+###                             vanilla's default_block_window where vanilla's
+###                             side panels sit
+### te_systems_window_fullscreen  the full screen: vanilla's
+###                             fullscreen_block_window copy at the origin, in
+###                             a root that is always up so the frame's own
+###                             visible is read while the window is closed
 ###
 ### STATE. All three are client-side GetVariableSystem values (never saved):
 ###   com_open_window = te_systems_window   the window is open. The key is the
@@ -62,7 +66,8 @@
 ### GATES, outermost first, so nothing inside a closed one is evaluated:
 ###   the played country (GetMetaPlayer.GetPlayedOrObservedCountry.IsValid, and
 ###   not observer mode, where GetPlayer is empty); then, for the window, its open
-###   state on the root and each tab's content only while that tab is shown
+###   state on the root (the full screen's, with the width, on its frame) and
+###   each tab's content only while that tab is shown
 ###   (§8 test 3, whether a hidden scripted widget stops updating, is untested);
 ###   then per system the scope-free gate on a parent and the
 ###   GetPlayerJournalEntry datacontext on a child (gotchas #22 and #29 in
@@ -485,7 +490,8 @@ widget = {
 ### shipping precedent), and default_block_window brings the sidebar margin.
 ### The root is up only while the window is open, and its own _show closes
 ### whatever vanilla side panel or ledger is open: the root's visibility is
-### what flips when the window opens.
+### what flips when the window opens, in either width. The full-screen frame
+### is not in it: it has a root of its own, below.
 ### ==========================================================================
 widget = {
 	name = "te_systems_window"
@@ -525,21 +531,41 @@ widget = {
 			}
 		}
 	}
+}
 
-	### The full screen, while it is set: at the root's origin, full size, as
-	### vanilla's full-screen panels sit in ingame_hud.gui. The frame draws its
-	### own top filler, which the top bar draws over, and starts its content
-	### below it (margin_top = 100), so no inset. The HUD's layer is above this
-	### one, so the top bar and the sidebar draw over the frame
-	### (docs/testing/te-window-wide-playtest.md, item 1). What vanilla hides
-	### under its own full screens (the outliner, the "Paused" frame, the lens
-	### toolbar, the construction box) hides under this one too: the three
-	### templates in gui/00_te_fullscreen_hide.gui read this visible and the
-	### root's (test_te_fullscreen_hud.py), so change them with either.
-	### Its _hide is instant: the closed root keeps this visible unread, so the
-	### frame is still shown when the window first opens, and vanilla's fade
-	### drew it full screen as it went (gotcha #56, 2026-12-02).
+### ==========================================================================
+### THE FULL SCREEN (registered: te_systems_window_fullscreen), while
+### te_systems_window_wide is set and the window is open. A root of its own,
+### always up, so the frame's visible, which carries the whole gate, is read
+### every frame while the window is closed. Inside the window's root it went
+### unread while the root was hidden, so the frame was still at its default,
+### shown, when the window first opened, and in Side Panel mode the full screen
+### flickered over the screen before it was read. An instant _hide did not
+### cure that (owner, 2026-12-02; gotcha #56). Registered after the window's
+### root, so it draws over the side panel if both are ever up at once.
+###
+### At the root's origin, full size, as vanilla's full-screen panels sit in
+### ingame_hud.gui. The frame draws its own top filler, which the top bar draws
+### over, and starts its content below it (margin_top = 100), so no inset. The
+### HUD's layer is above this one, so the top bar and the sidebar draw over the
+### frame (docs/testing/te-window-wide-playtest.md, item 1). The root itself
+### has no background, as the window's full-size root has none beside its
+### side panel, so it should take no clicks; the frame is the
+### clickthrough_blocker (play-test: "Clicks with the window closed").
+### Closing vanilla's panels on opening stays the window root's _show, which
+### runs in either width.
+###
+### What vanilla hides under its own full screens (the outliner, the "Paused"
+### frame, the lens toolbar, the construction box) hides under this one too:
+### the three templates in gui/00_te_fullscreen_hide.gui carry this visible
+### (test_te_fullscreen_hud.py), so change them with it.
+### ==========================================================================
+widget = {
+	name = "te_systems_window_fullscreen"
+	size = { 100% 100% }
+	layer = layer_ingame_menu
+
 	te_systems_window_panel_wide = {
-		visible = "[GetVariableSystem.Exists('te_systems_window_wide')]"
+		visible = "[And( And( And( GetMetaPlayer.GetPlayedOrObservedCountry.IsValid, Not( GetMetaPlayer.IsObserver ) ), GetVariableSystem.HasValue('com_open_window', 'te_systems_window') ), GetVariableSystem.Exists('te_systems_window_wide') )]"
 	}
 }

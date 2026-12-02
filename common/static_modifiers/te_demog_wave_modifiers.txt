@@ -338,3 +338,11 @@ te_demog_wave_immortal_heirs = {
 	state_desired_fertility_mult = 0.1
 	interest_group_ig_trade_unions_approval_add = 2
 }
+
+# ---- A Report on Social Insurance (te_demog_wave.11, #2234) ---------------------------------------------------------
+# Shelving it, on each interest group that backs either insurance law: a law change they wanted and didn't get, at
+# vanilla's smallest law-change approval (IG_APPROVAL_FROM_LAW_CHANGE 5), decaying over five years.
+te_demog_wave_health_shelved = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -5
+}

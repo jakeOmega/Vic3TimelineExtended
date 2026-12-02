@@ -3134,6 +3134,21 @@ def render_org_custom_loc(plan: Plan) -> str:
                           f"\t\tlocalization_key = {ORG_NAME_PREFIX}{n}", "\t}"]
         lines += ["\ttext = {", "\t\tlocalization_key = te_pa_org_name_none", "\t}", "}"]
         out.append(_block(lines))
+    # Organizations A2b (the owner, 2026-12-02: the notices name the organization by its own name): the name's part on
+    # the country, for a notice's or an event's text, which reads it with the article and no adjective ("the Union of
+    # Trades"): staged from the organization (te_pa_org_name_stage, te_pa_org_ev_stage), or read through the country's
+    # petition (var:te_pa_move_org, the petition's alerts, which show at any time).
+    for name, cond, what in (("te_pa_org_name_cn", "var:te_pa_org_name_stage ?= {n}",
+                              "staged on the country for a notice or an event (te_pa_org_name_stage)"),
+                             ("te_pa_org_pt_name_cn", "var:te_pa_move_org ?= {{ var:te_pa_org_name ?= {n} }}",
+                              "the organization whose petition the country holds (te_pa_move_org)")):
+        lines = [f"# An organization's name, {what}.", f"{name} = {{", "\ttype = country", "\trandom_valid = no"]
+        for kind in org_built_kinds():
+            for n, _part in org_parts(kind, False):
+                lines += ["\ttext = {", f"\t\ttrigger = {{ {cond.format(n=n)} }}",
+                          f"\t\tlocalization_key = {ORG_NAME_PREFIX}{n}", "\t}"]
+        lines += ["\ttext = {", "\t\tlocalization_key = te_pa_org_name_none", "\t}", "}"]
+        out.append(_block(lines))
     lines = ["# A type's short name for the names that splice one, by the movement's number on a row (var:te_pa_r_mvn) or",
              "# a ledger entry (var:te_pa_l_mvn), for the built types whose parts splice it (org_needs_short).",
              "te_pa_org_short_c = {", "\ttype = container", "\trandom_valid = no"]
@@ -3144,6 +3159,103 @@ def render_org_custom_loc(plan: Plan) -> str:
     lines += ["\ttext = {", "\t\tlocalization_key = te_pa_empty", "\t}", "}"]
     out.append(_block(lines))
     return "\n".join(out)
+
+
+def org_demand_laws(plan: Plan) -> list:
+    """(number, law key, the firms' law table entry or None) of ORG_DEMAND_LAWS, numbered from 1 (§ 21.5). The
+    test that every listed law exists is test_pa_org_pt.py's."""
+    table = {law.key: law for law in plan.laws}
+    return [(n, key, table.get(key)) for n, key in enumerate(cfg.ORG_DEMAND_LAWS, 1)]
+
+
+def _od_open_test(key: str, law) -> str:
+    """Country scope: it could move to the law (the firms' te_pa_gen_law_open_<law> where the law is theirs too)."""
+    if law is not None:
+        return f"te_pa_gen_law_open_{key} = yes"
+    return (f"NOT = {{ has_law = law_type:{key} }} "
+            f"any_law = {{ type = law_type:{key} law_is_available = yes }}")
+
+
+def _od_keeps_test(key: str, law) -> str:
+    """Country scope: a governing interest group stands above neutral on the law and none below it."""
+    return (f"any_interest_group = {{ is_in_government = yes law_stance = {{ law = law_type:{key} value > neutral }} }} "
+            f"NOT = {{ any_interest_group = {{ is_in_government = yes "
+            f"law_stance = {{ law = law_type:{key} value < neutral }} }} }}")
+
+
+def render_org_demand(plan: Plan) -> tuple[str, str, str]:
+    """Organizations A2b (§ 10.4, § 21.5): an organization's Demand by its number in ORG_DEMAND_LAWS. Returns the values
+    (its movement's Demand's number; the governing groups' stance on a numbered law), the triggers (a numbered law in
+    force, being enacted, open) and the custom loc (a numbered law's name on a ledger entry, a row or the country)."""
+    laws = org_demand_laws(plan)
+    values = _comment(
+        "Scope: a political movement, an organization. Its Demand's number in ORG_DEMAND_LAWS (the organizations "
+        "design § 21.5): its movement's most desired law (vanilla's most_desired_law, a law type) where that law is "
+        "listed; 0 where it has none or the law is not listed (no Demand is declared then).")
+    values += ["te_pa_gen_od_law_n = {", "\tvalue = 0", "\tmost_desired_law ?= {"]
+    for i, (n, key, _law) in enumerate(laws):
+        values.append(f"\t\t{'if' if i == 0 else 'else_if'} = {{ limit = {{ this = law_type:{key} }} add = {n} }}")
+    values += ["\t}", "}"]
+    stance = _comment(
+        "Scope: a political movement, an organization with a petition's law (te_pa_org_pt_law, its Demand's number). "
+        "The governing groups' stance on that law, summed: each group in government +2 strongly approve to -2 strongly "
+        "disapprove (law_stance, as kind 3's AI answer reads a petition's law, te_pa_gen_ig_petition_stance); 0 with "
+        "no number.")
+    stance += ["te_pa_gen_od_gov_stance = {", "\tvalue = 0"]
+    for n, key, _law in laws:
+        stance += [
+            "\tif = {",
+            f"\t\tlimit = {{ var:te_pa_org_pt_law ?= {n} }}",
+            "\t\towner = {",
+            "\t\t\tevery_interest_group = {",
+            "\t\t\t\tlimit = { is_in_government = yes }",
+            f"\t\t\t\tif = {{ limit = {{ law_stance = {{ law = law_type:{key} value > approve }} }} add = 2 }}",
+            f"\t\t\t\telse_if = {{ limit = {{ law_stance = {{ law = law_type:{key} value > neutral }} }} add = 1 }}",
+            f"\t\t\t\telse_if = {{ limit = {{ law_stance = {{ law = law_type:{key} value < disapprove }} }} add = -2 }}",
+            f"\t\t\t\telse_if = {{ limit = {{ law_stance = {{ law = law_type:{key} value < neutral }} }} add = -1 }}",
+            "\t\t\t}",
+            "\t\t}",
+            "\t}",
+        ]
+    stance += ["}"]
+    triggers = []
+    for name, what, test in (
+        ("te_pa_gen_od_in_force", "is in force in its country", lambda key, law: f"has_law = law_type:{key}"),
+        ("te_pa_gen_od_enacting", "is being enacted in its country", lambda key, law: f"is_enacting_law = law_type:{key}"),
+        ("te_pa_gen_od_open", "is one its country could move to (the firms' test where the law is theirs too)",
+         _od_open_test),
+        # A2b's review (the coordinator's decision, 2026-12-02): the one test an AI government makes before it pledges
+        # the law, a Demand's petition, a Terms petition's and the talks' alike: the governing groups' summed stance
+        # above 0 with none opposed, which is some governing group above neutral and none below it.
+        ("te_pa_gen_od_gov_keeps", "has a governing interest group above neutral on it and none below (an AI "
+         "government's test before it pledges the law)", _od_keeps_test),
+    ):
+        lines = _comment(
+            f"Scope: a political movement, an organization; VAR names a record field holding a Demand's number "
+            f"(ORG_DEMAND_LAWS). That law {what}; false with no number.")
+        lines += [f"{name} = {{", "\tOR = {"]
+        for n, key, law in laws:
+            lines.append(f"\t\tAND = {{ var:$VAR$ ?= {n} owner = {{ {test(key, law)} }} }}")
+        lines += ["\t}", "}"]
+        triggers.append(_block(lines))
+    custom = []
+    for name, kind, tests, what in (
+        ("te_pa_od_law_c", "container", ("var:te_pa_l_olaw",), "a ledger entry's (te_pa_l_olaw)"),
+        ("te_pa_od_law_rpt", "container", ("var:te_pa_r_opt_law",), "an organization's row, its petition's (te_pa_r_opt_law)"),
+        ("te_pa_od_law_rpl", "container", ("var:te_pa_r_opl_law",),
+         "an organization's row, the government's pledge's (te_pa_r_opl_law)"),
+        ("te_pa_od_law_cn", "country", ("var:te_pa_od_stage",),
+         "the country's, staged for an event's or a notice's text (te_pa_od_stage)"),
+    ):
+        lines = [f"# A Demand's law by its number in ORG_DEMAND_LAWS on {what} (the organizations design § 21.5).",
+                 f"{name} = {{", f"\ttype = {kind}", "\trandom_valid = no"]
+        for n, key, _law in laws:
+            cond = " ".join(f"{t} ?= {n}" for t in tests)
+            cond = f"OR = {{ {cond} }}" if len(tests) > 1 else cond
+            lines += ["\ttext = {", f"\t\ttrigger = {{ {cond} }}", f"\t\tlocalization_key = {key}", "\t}"]
+        lines += ["\ttext = {", "\t\tlocalization_key = te_pa_od_law_none", "\t}", "}"]
+        custom.append(_block(lines))
+    return ("\n".join([_block(values), _block(stance)]), "\n".join(triggers), "\n".join(custom))
 
 
 def render_campaign_values(plan: Plan) -> str:
@@ -4611,6 +4723,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_rival_triggers(plan))
     parts.append(render_ma_triggers(plan))
     parts.append(render_org_triggers(plan))
+    parts.append(render_org_demand(plan)[1])
     return "\n".join(parts)
 
 
@@ -4794,6 +4907,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_ma_values(plan))
     parts.append(render_ma_host_values(plan))
     parts.append(render_org_values(plan))
+    parts.append(render_org_demand(plan)[0])
     return "\n".join(parts)
 
 
@@ -4844,6 +4958,7 @@ def render_custom_loc(plan: Plan) -> str:
     parts.append(render_draw_groups_custom(plan))
     parts.append(render_monopoly_law_name(plan))
     parts.append(render_org_custom_loc(plan))
+    parts.append(render_org_demand(plan)[2])
     return "\n".join(parts)
 
 

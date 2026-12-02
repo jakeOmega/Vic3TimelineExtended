@@ -896,6 +896,95 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 404 }
 		localization_key = te_pa_ledger_verb_404
 	}
+	# Organizations A2b: Call Off the Strike, the law pledge, the talks, the petition and the Union's armed verbs.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 386 }
+		localization_key = te_pa_ledger_verb_386
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 390 }
+		localization_key = te_pa_ledger_verb_390
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 391 }
+		localization_key = te_pa_ledger_verb_391
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 392 }
+		localization_key = te_pa_ledger_verb_392
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 393 }
+		localization_key = te_pa_ledger_verb_393
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 394 }
+		localization_key = te_pa_ledger_verb_394
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 395 }
+		localization_key = te_pa_ledger_verb_395
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 396 }
+		localization_key = te_pa_ledger_verb_396
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 397 }
+		localization_key = te_pa_ledger_verb_397
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 398 }
+		localization_key = te_pa_ledger_verb_398
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 399 }
+		localization_key = te_pa_ledger_verb_399
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 405 }
+		localization_key = te_pa_ledger_verb_405
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 406 }
+		localization_key = te_pa_ledger_verb_406
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 407 }
+		localization_key = te_pa_ledger_verb_407
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 408 }
+		localization_key = te_pa_ledger_verb_408
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 409 }
+		localization_key = te_pa_ledger_verb_409
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 410 }
+		localization_key = te_pa_ledger_verb_410
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 411 }
+		localization_key = te_pa_ledger_verb_411
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 412 }
+		localization_key = te_pa_ledger_verb_412
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 413 }
+		localization_key = te_pa_ledger_verb_413
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 414 }
+		localization_key = te_pa_ledger_verb_414
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 415 }
+		localization_key = te_pa_ledger_verb_415
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

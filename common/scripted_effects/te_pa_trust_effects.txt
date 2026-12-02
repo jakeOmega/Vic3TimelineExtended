@@ -1029,6 +1029,15 @@ te_pa_state_monthly = {
 		}
 		te_pa_orgv_strike_state_monthly = yes
 	}
+	# Organizations A2b: a Union's Sabotage at a firm's seat ends where the state changes owner (A2b's review,
+	# te_pa_orgv_effects.txt).
+	if = {
+		limit = {
+			has_variable = te_pa_st_sabot_by
+			te_pa_on = yes
+		}
+		te_pa_orgv_sabot_state_monthly = yes
+	}
 }
 
 # State scope, te_pa_state_monthly first (ROOT the state). The state families keep a firm type's number for their

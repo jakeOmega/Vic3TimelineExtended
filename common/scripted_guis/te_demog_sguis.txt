@@ -568,6 +568,20 @@ te_demog_acc_ready_sgui = {
 	effect = { }
 }
 
+# #2234's follow-up (owner, 2026-12-02): the country tab's treatment rows, once a count has weighted all three
+# (te_demog_country_census; a count from before the rows has none)
+te_demog_trt_ready_sgui = {
+	scope = country
+	is_shown = {
+		has_variable = te_dg_trt_inf
+		has_variable = te_dg_trt_chr
+		has_variable = te_dg_trt_mat
+	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
 # Under Full, the census's own death rate across the country's states (te_dg_cdr_model): the deaths row's line on it.
 te_demog_ontop_ready_sgui = {
 	scope = country

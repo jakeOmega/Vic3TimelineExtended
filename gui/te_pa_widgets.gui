@@ -7570,9 +7570,17 @@ blockoverride "link_own" {
 	### Icon 28, 4, name 146, 4, condition 134, 4, bars 40, 96 (the slot a
 	### firm's holdings and petition mark take with their gaps, which a
 	### movement actor fills when it has holdings), arrow 24: 480. The
-	### condition cell is 134 for an organization's chips (A1b): "Recognized,
-	### Pledge", the longest, measures 129.7 in the game's EBGaramond-Medium at
-	### 17 (2026-12-02); every movement's name still wraps in two lines at 146.
+	### condition cell is 134; every movement's name wraps in two lines at 146.
+	### An organization's row (A2b, play-test item 468; the owner, 2026-12-02:
+	### "We can reformat if you think it'll look better"): its own name over up
+	### to two lines in the name's cell, without the country's adjective (the
+	### list is the country's; the full name and its movement are on the
+	### hover, the movement on the icon's); its stage over its militancy in
+	### the condition's cell, where "In the Uprising" (103.2 in the game's
+	### EBGaramond-Medium at 17) and "Underground" in bold (97.6) fit the 134
+	### that the slot's 88 did not; and in the slot its chips, wrapped a word
+	### a line ("Recognized," is 82.0), or else its movement's condition, whose
+	### hover gives the dues. The bars stay at 320, in the firms' column.
 	type te_pa_ma_row = widget {
 		size = { 480 44 }
 
@@ -7613,39 +7621,28 @@ blockoverride "link_own" {
 				default_format = "#title"
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
 			}
-			### Organizations A1a (§ 16): an organization's name over its
-			### movement's, one line each. The name's key puts the Country's
-			### adjective (the row's list is the country's) before the part
-			### custom loc picks, which cannot read it (gui_modding_guide.md,
-			### "Text a Custom Localization Picks Sees Only What It Is Called On").
-			flowcontainer = {
+			### Organizations A1a (§ 16), laid out in A2b: an organization's own
+			### name, two lines at most ("Workers' Defense Corps", the longest,
+			### wraps after "Workers' Defense", 116.7). The hover's first line
+			### puts the Country's adjective before the part custom loc picks,
+			### which cannot read it (gui_modding_guide.md, "Text a Custom
+			### Localization Picks Sees Only What It Is Called On").
+			textbox = {
 				visible = "[ScriptContainer.HasVariable('te_pa_r_oname')]"
-				direction = vertical
-				ignoreinvisible = yes
 				parentanchor = left|vcenter
-
-				textbox = {
-					autoresize = yes
-					elide = right
-					maximumsize = { 146 22 }
-					align = left|nobaseline
-					using = te_pa_fontsize_row
-					default_format = "#title"
-					tooltip = "te_pa_org_row_name_tt"
-					text = "te_pa_org_row_name"
-				}
-				textbox = {
-					autoresize = yes
-					elide = right
-					maximumsize = { 146 22 }
-					align = left|nobaseline
-					using = te_pa_fontsize_row
-					default_format = "#lore"
-					raw_text = "[PoliticalMovement.GetNameNoFormatting]"
-				}
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 146 44 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#title"
+				tooltip = "te_pa_org_row_name_tt"
+				text = "te_pa_org_row_name"
 			}
 		}
 		widget = {
+			visible = "[Not( ScriptContainer.HasVariable('te_pa_r_stage') )]"
 			position = { 182 0 }
 			size = { 134 44 }
 			tooltip = "te_pa_ma_row_cond_tt"
@@ -7671,19 +7668,36 @@ blockoverride "link_own" {
 					default_format = "#lore"
 					text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_inc_dues'), '(CFixedPoint)999' ), 'te_pa_ma_row_dues', 'te_pa_ma_row_dues_small' )]"
 				}
-				### Organizations A1b (§ 16): an organization's chips (Banned,
-				### Recognized, Pledge) in the dues line's place while it
-				### carries one; its page gives the dues.
-				textbox = {
-					visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' )]"
-					autoresize = yes
-					max_width = 134
-					elide = right
-					align = left|nobaseline
-					using = te_pa_fontsize_row
-					tooltip = "te_pa_org_chips_tt"
-					text = "[ScriptContainer.GetCustom('te_pa_org_chips_c')]"
-				}
+			}
+		}
+		### Organizations A1a (§ 16), in the condition's cell since A2b: its
+		### stage (Banking's ladder, so a worse stage never looks calmer; In
+		### the Uprising, red, in its place while its movement's uprising runs)
+		### over its militancy, the terms on hover.
+		flowcontainer = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+			position = { 182 0 }
+			direction = vertical
+			ignoreinvisible = yes
+			parentanchor = vcenter
+
+			textbox = {
+				autoresize = yes
+				max_width = 134
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_org_stage_tt"
+				text = "[ScriptContainer.GetCustom('te_pa_org_stage_c')]"
+			}
+			textbox = {
+				autoresize = yes
+				max_width = 134
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_org_mil_tt"
+				text = "te_pa_org_row_mil"
 			}
 		}
 		widget = {
@@ -7733,34 +7747,36 @@ blockoverride "link_own" {
 				}
 			}
 		}
-		### Organizations A1a (§ 16): in the slot a firm's holdings take, an
-		### organization's stage (Banking's ladder, so a worse stage never
-		### looks calmer; In the Uprising, red, in its place while its
-		### movement's uprising runs) over its militancy, the terms on hover.
-		flowcontainer = {
+		### Organizations A1b (§ 16), in the slot a firm's holdings take since
+		### A2b: an organization's chips (Banned, Recognized, Pledge), a word a
+		### line, while it carries one; else its movement's condition, whose
+		### hover gives the dues (its page gives them too).
+		widget = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
 			position = { 364 0 }
-			direction = vertical
-			ignoreinvisible = yes
-			parentanchor = vcenter
+			size = { 88 44 }
 
 			textbox = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' )]"
+				parentanchor = left|vcenter
 				autoresize = yes
-				max_width = 88
+				multiline = yes
 				elide = right
+				maximumsize = { 88 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				tooltip = "te_pa_org_stage_tt"
-				text = "[ScriptContainer.GetCustom('te_pa_org_stage_c')]"
+				tooltip = "te_pa_org_chips_tt"
+				text = "[ScriptContainer.GetCustom('te_pa_org_chips_c')]"
 			}
 			textbox = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' ) )]"
+				parentanchor = left|vcenter
 				autoresize = yes
 				max_width = 88
-				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				tooltip = "te_pa_org_mil_tt"
-				text = "te_pa_org_row_mil"
+				tooltip = "te_pa_ma_row_cond_tt"
+				text = "[ScriptContainer.GetCustom('te_pa_ma_cond_name')]"
 			}
 		}
 		### The arrow to its page in the window, under the own-country guard
@@ -7956,6 +7972,7 @@ blockoverride "link_own" {
 			te_pa_ma_page_header = {}
 			te_pa_ma_page_org = {}
 			te_pa_ma_page_holdings = {}
+			te_pa_ma_page_petition = {}
 			te_pa_ma_page_requests = {}
 			te_pa_ma_page_actions = {}
 			te_pa_ma_page_currencies = {}
@@ -8092,8 +8109,10 @@ blockoverride "link_own" {
 				text = "te_pa_org_page_heading"
 			}
 		}
+		### A2b's review: its own hover, without the Country's adjective, which a hover
+		### inside the page cannot read (the row's, te_pa_org_row_name_tt, has it).
 		te_pa_line = {
-			tooltip = "te_pa_org_row_name_tt"
+			tooltip = "te_pa_org_page_name_tt"
 			text = "te_pa_org_page_name"
 		}
 		te_pa_line = {
@@ -8295,11 +8314,91 @@ blockoverride "link_own" {
 		}
 	}
 
+	### Organizations A2b (§ 10.4, § 10.8, § 16): what it has asked of the
+	### government and what the government has promised it. Its petition
+	### while one is under way (its ask, and for the player the three answers
+	### the petition's event gives, on the firms' box's buttons), the
+	### government's pledge on its Demand's law with the months left, and its
+	### talks while they run. Shown only while one of these is.
+	type te_pa_ma_page_petition = flowcontainer {
+		visible = "[Or( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_opt_ask'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_opl_law'), '(CFixedPoint)0' ) ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_otalks'), '(CFixedPoint)0' ) )]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_org_pt_page_heading"
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_opt_ask'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_org_pt_page_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_opt_ask'), '(CFixedPoint)1' ), 'te_pa_org_pt_page_1', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_opt_ask'), '(CFixedPoint)2' ), 'te_pa_org_pt_page_2', 'te_pa_org_pt_page_3' ) )]"
+		}
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_opt_ask'), '(CFixedPoint)0' )]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			widget = {
+				using = te_own_country_only
+				size = { 480 30 }
+
+				flowcontainer = {
+					visible = "[Not( GetMetaPlayer.IsObserver )]"
+					direction = horizontal
+					spacing = 6
+					parentanchor = left|vcenter
+
+					te_pa_box_button = {
+						datacontext = "[GetScriptedGui('te_pa_osa_pt_grant_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						tooltip = "te_pa_org_pt_grant_btn_tt"
+						blockoverride "box_button_text" {
+							text = "te_pa_move_grant_btn"
+						}
+					}
+					te_pa_box_button = {
+						datacontext = "[GetScriptedGui('te_pa_osa_pt_stand_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						tooltip = "te_pa_org_pt_stand_btn_tt"
+						blockoverride "box_button_text" {
+							text = "te_pa_move_stand_btn"
+						}
+					}
+					te_pa_box_button = {
+						datacontext = "[GetScriptedGui('te_pa_osa_pt_refuse_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						tooltip = "te_pa_org_pt_refuse_btn_tt"
+						blockoverride "box_button_text" {
+							text = "te_pa_move_refuse_btn"
+						}
+					}
+				}
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_opl_law'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_org_pl_page_tt"
+			text = "te_pa_org_pl_page"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_otalks'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_org_talks_page_tt"
+			text = "te_pa_org_talks_page"
+		}
+	}
+
 	### Organizations A1b (§ 10.2, § 16): what the government can ask of an
 	### organization for its Favor, a button each, priced on its hover and
 	### greyed with its reason: Hold Back (named by its archetype), Come Into
-	### the Open, Lay Down Arms. Its Favor at the right, and what a running
-	### request has left.
+	### the Open, Lay Down Arms; A2b's Call Off the Strike, Stand Down, Back
+	### This Law and Back the Groups in Government. Its Favor at the right,
+	### and what a running request has left.
 	type te_pa_ma_page_requests = flowcontainer {
 		visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
 		direction = vertical
@@ -8373,6 +8472,54 @@ blockoverride "link_own" {
 						tooltip = "te_pa_ofv_arms_btn_tt"
 						blockoverride "action_text" {
 							text = "te_pa_ofv_arms_btn"
+						}
+					}
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_ofv_calloff_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_ofv_calloff_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_ofv_calloff_btn"
+						}
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_ofv_down_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_ofv_down_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_ofv_down_btn"
+						}
+					}
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_ofv_back_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_ofv_back_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_ofv_back_btn"
+						}
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_ofv_gov_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_ofv_gov_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_ofv_gov_btn"
 						}
 					}
 				}

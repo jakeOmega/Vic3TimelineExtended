@@ -21,6 +21,8 @@ INJECT:reinforced_concrete = {
 INJECT:electrical_generation = {
 	modifier = {
 		state_climate_heat_relief_add = 0.1 # Local Climate: electric fans
+		# census only, early work safety (#2234): electric light in place of open flames in mines and mills
+		state_work_safety_add = 0.07
 	}
 }
 

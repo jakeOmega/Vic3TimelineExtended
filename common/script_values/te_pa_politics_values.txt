@@ -305,8 +305,8 @@ te_pa_cm_open_value = {
 }
 te_pa_cm_hidden_value = {
 	value = 0
-	# Organizations A2a: an organization's campaign money goes in the open alone (its secret money, with its exposure,
-	# § 21.7, is slice A2b's).
+	# Organizations A2a: a firm's rule (an organization's secret part, slice A2b's, is te_pa_org_cm_hidden_value, which
+	# te_pa_campaign_spend reads for an organization in place of this).
 	if = {
 		limit = { te_pa_is_ma = no }
 		if = {

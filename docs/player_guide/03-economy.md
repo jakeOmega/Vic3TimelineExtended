@@ -1373,7 +1373,10 @@ hard.
 
 Where your Strike journal entry runs, each strike a firm breaks brings the
 general strike 3 months closer, and each year of welfare puts it 3 months off.
-Firms never start a strike of their own.
+Firms never start a strike of their own. Your country's Union does, once it is
+Militant, and a firm's strikebreaking, bloodshed and welfare each sway the Union
+(see [Organizations and
+militancy](07-social-movements.md#organizations-and-militancy)).
 
 ### Relief for a failing firm
 

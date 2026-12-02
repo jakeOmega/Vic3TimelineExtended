@@ -543,6 +543,9 @@ SHOTS = {
     "private_actors_window": dict(
         out=IMG + "private_actors_window.png", used_by=[G + "03-economy.md"], status="placeholder",
         placeholder="the Private Actors window on one firm's page, its holdings' cards in view"),
+    "private_actors_union_page": dict(
+        out=IMG + "private_actors_union_page.png", used_by=[G + "07-social-movements.md"], status="placeholder",
+        placeholder="a Union's page in the Private Actors window, its stage, holdings and requests in view"),
     "tax_code_light_rates": dict(
         out=IMG + "tax_code_light_rates.png", used_by=[G + "05-tax-code.md"], status="placeholder",
         placeholder="the Tax Code tab under the Light Tax Code, Tax Rates open"),

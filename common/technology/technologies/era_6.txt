@@ -430,6 +430,8 @@ modern_vaccines = {
 	modifier = {
 		# the census's medicine (demographics modifier types, stage 1)
 		state_infection_treatment_add = 0.25
+		# #2234: vaccines made campaigns possible, which reach people past the health system as far as they read
+		state_medicine_reach_add = 0.25
 		state_demog_absorbed_mortality_mult = -0.05
 		state_demog_absorbed_birth_rate_mult = 0.05
 		country_modern_vaccines_pb_principles_bool = yes
