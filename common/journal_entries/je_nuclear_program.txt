@@ -79,6 +79,11 @@ je_nuclear_program = {
 	# common/scripted_buttons/nuclear_program_buttons.txt.
 	scripted_button = increase_funding_nuclear_program
 	scripted_button = decrease_funding_nuclear_program
+	# The AI's only path to backing another country's nuclear demand (design
+	# 2026-12-01 §9); a player backs from World Crises. Header of
+	# common/scripted_buttons/nuclear_crisis_backing_buttons.txt.
+	scripted_button = nd_ai_back_crisis_button
+	scripted_button = nd_ai_withdraw_backing_button
 
 	# The order of every section is set in nuclear_layout_widget.gui; the header
 	# above says where each root lands.

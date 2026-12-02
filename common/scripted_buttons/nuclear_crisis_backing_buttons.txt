@@ -1,0 +1,96 @@
+﻿# Nuclear crisis backers — the AI's journal-entry buttons
+#
+# THESE TWO BUTTONS ARE THE AI'S ONLY PATH TO BACKING A NUCLEAR CRISIS.
+# Design: docs/superpowers/specs/2026-12-01-nuclear-crisis-backers-design.md
+# §9. A player backs from the World Crises row (nd_world_crisis_back_sgui),
+# whose scripted GUI the AI never uses (ai_is_valid = no); the AI weighs these
+# two buttons on je_nuclear_program instead, and both call the same effects,
+# nd_crisis_back and nd_crisis_unback. `is_ai = yes` hides them from a human.
+# Keep both `scripted_button = …` lines on the entry (scripting_best_practices.md
+# § "Journal-Entry Buttons Are the AI's Only Path").
+#
+# A journal entry takes its buttons when it activates, and an armed AI's
+# Nuclear Weapons entry never closes, so in a save from before these buttons
+# such an AI may never back a crisis (owner, 2026-12-01: accepted; a new game
+# has them). docs/testing/nuclear-playtest.md checks it.
+#
+# Both join the entry's one weighted roll with the funding buttons
+# (scripting_best_practices.md § "N Buttons for One Decision"). They are
+# possible only while a crisis the AI would back, or one it would leave, is
+# running, so they take funding's clicks only then.
+
+# Back the demand made of the crisis target we would back most
+# (nd_ai_back_order_value).
+nd_ai_back_crisis_button = {
+	name = "nd_ai_back_crisis_button"
+	desc = "nd_ai_back_crisis_button_desc"
+
+	visible = {
+		is_ai = yes
+	}
+
+	possible = {
+		any_country = {
+			nd_is_crisis_target = yes
+			save_temporary_scope_as = nd_ab_candidate
+			ROOT = { nd_ai_would_back = { TARGET = scope:nd_ab_candidate } }
+		}
+	}
+
+	effect = {
+		ordered_country = {
+			limit = {
+				nd_is_crisis_target = yes
+				save_temporary_scope_as = nd_ab_candidate
+				ROOT = { nd_ai_would_back = { TARGET = scope:nd_ab_candidate } }
+			}
+			order_by = nd_ai_back_order_value
+			save_scope_as = nd_ab_pick
+		}
+		if = {
+			limit = { exists = scope:nd_ab_pick }
+			nd_crisis_back = { TARGET = scope:nd_ab_pick }
+		}
+	}
+
+	# Country scope. The nuclear taboo weighs a threat as the opening actions'
+	# does (nd_taboo_ai_use_factor), except against a country we are at war
+	# with, as retaliation is exempt from the strike actions' factor.
+	ai_chance = {
+		value = 10
+		if = {
+			limit = {
+				NOT = {
+					any_country = {
+						nd_is_crisis_target = yes
+						has_war_with = ROOT
+					}
+				}
+			}
+			multiply = nd_taboo_ai_use_factor
+		}
+	}
+}
+
+# Withdraw the backing we hold, when nd_ai_would_withdraw_backing says so.
+nd_ai_withdraw_backing_button = {
+	name = "nd_ai_withdraw_backing_button"
+	desc = "nd_ai_withdraw_backing_button_desc"
+
+	visible = {
+		is_ai = yes
+	}
+
+	possible = {
+		nd_ai_would_withdraw_backing = yes
+	}
+
+	effect = {
+		nd_crisis_unback = yes
+	}
+
+	# Country scope.
+	ai_chance = {
+		value = 20
+	}
+}

@@ -2669,6 +2669,29 @@ nd_yp_backers_value = {
 	round = yes
 }
 
+# AI, a candidate crisis target's scope, ROOT the AI weighing it
+# (nd_ai_back_crisis_button's ordered_country): which demand to back first.
+# A rival above all, then a country we are hostile to or on cold terms with,
+# then the crisis further along.
+nd_ai_back_order_value = {
+	value = 0
+	if = {
+		limit = {
+			save_temporary_scope_as = nd_abo_candidate
+			ROOT = { any_rival_country = { THIS = scope:nd_abo_candidate } }
+		}
+		add = 50
+	}
+	if = {
+		limit = { ROOT.relations:this < relations_threshold:cold }
+		add = 20
+	}
+	if = {
+		limit = { nd_crisis_stage_at_least = { STAGE = 2 } }
+		add = 10
+	}
+}
+
 # Issuer scope: what the issuer's record of following through is worth.
 # Also printed by the action preview (nd_crisis_preview).
 nd_credibility_pressure_term = {

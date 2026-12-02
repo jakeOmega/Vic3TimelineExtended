@@ -230,5 +230,63 @@ class TestPanel(unittest.TestCase):
             self.assertIn("World Crises", line, key)
 
 
+JE = ROOT / "common/journal_entries/je_nuclear_program.txt"
+BUTTONS = ROOT / "common/scripted_buttons/nuclear_crisis_backing_buttons.txt"
+WEAPON_EVENTS = ROOT / "events/nuclear_weapon_events.txt"
+
+
+def event_option(text, event, name):
+    """The `option = { … }` of `event` whose name is `name`."""
+    body = block(text, event)
+    for m in re.finditer(r"(?m)^\toption = \{", body):
+        opt = block(body[m.start():], "option")
+        if re.search(r"name = " + re.escape(name) + r"\s", opt):
+            return opt
+    raise AssertionError(f"{event}: no option {name}")
+
+
+class TestAI(unittest.TestCase):
+    """The AI backs and withdraws through hidden journal buttons, which call the
+    panel's effects; the proliferation alert offers to back a crisis over the bomb."""
+
+    def setUp(self):
+        self.triggers = strip_comments(read(TRIGGERS))
+
+    def test_je_lists_ai_buttons(self):
+        je = strip_comments(read(JE))
+        self.assertIn("scripted_button = nd_ai_back_crisis_button", je)
+        self.assertIn("scripted_button = nd_ai_withdraw_backing_button", je)
+
+    def test_ai_buttons_hidden_and_shared(self):
+        buttons = strip_comments(read(BUTTONS))
+        back = block(buttons, "nd_ai_back_crisis_button")
+        withdraw = block(buttons, "nd_ai_withdraw_backing_button")
+        for body in (back, withdraw):
+            self.assertIn("is_ai = yes", block(body, "visible"))
+        self.assertIn("nd_crisis_back = {", block(back, "effect"))
+        self.assertIn("ordered_country", block(back, "effect"))
+        self.assertIn("nd_ai_would_back", block(back, "possible"))
+        self.assertIn("nd_crisis_unback = yes", block(withdraw, "effect"))
+        self.assertIn("nd_ai_would_withdraw_backing = yes", block(withdraw, "possible"))
+        self.assertIn("nd_taboo_ai_use_factor", block(back, "ai_chance"))
+
+    def test_ai_gate(self):
+        body = block(self.triggers, "nd_ai_would_back")
+        self.assertIn("nd_can_back_crisis = { TARGET = $TARGET$ }", body)
+        self.assertRegex(body, r"var:nd_ft_reason >= 5")
+        self.assertRegex(body, r"NOT = \{[^{}]*has_diplomatic_pact = \{ who = \$TARGET\$ type = alliance \}")
+        self.assertIn("ruler_is_cautious", body)
+        self.assertIn("ruler_is_cautious", block(self.triggers, "nd_ai_would_withdraw_backing"))
+
+    def test_alert_option(self):
+        opt = event_option(strip_comments(read(WEAPON_EVENTS)), "nuclear_weapon_events.18",
+                           "nuclear_weapon_events.18.opt_a_back")
+        trig = block(opt, "trigger")
+        self.assertRegex(trig, r"var:nd_crisis_dispute \??= 4")
+        self.assertIn("nd_can_back_crisis = { TARGET = scope:proliferating_country }", trig)
+        self.assertIn("nd_crisis_back = { TARGET = scope:proliferating_country }", opt)
+        self.assertIn("nd_ai_would_back = { TARGET = scope:proliferating_country }", block(opt, "ai_chance"))
+
+
 if __name__ == "__main__":
     unittest.main()

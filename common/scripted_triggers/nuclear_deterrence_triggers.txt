@@ -2373,6 +2373,79 @@ nd_backer_threat_credible = {
 	}
 }
 
+# AI, backer scope: would we back the demand made of $TARGET$ (design
+# 2026-12-01 §9)? Read by the AI's journal button
+# (nd_ai_back_crisis_button) and nuclear_weapon_events.18's opt_a_back.
+#   * we could (nd_can_back_crisis);
+#   * a reason: the target is our rival or we are hostile to it, or the
+#     issuer is our ally, defensive-pact or bloc partner while our relations
+#     with the target are below Cordial;
+#   * not the target's friend: no alliance, pact or bloc with it, relations
+#     below Friendly;
+#   * not a bluff: the issuer's own threat is not one (nd_ft_reason 5 or
+#     more: doctrine, Rules of War, No First Use, out of reach);
+#   * and a cautious ruler stays out of an Acute crisis.
+nd_ai_would_back = {
+	nd_can_back_crisis = { TARGET = $TARGET$ }
+	$TARGET$ = {
+		var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_ab_issuer }
+	}
+	exists = scope:nd_ab_issuer
+	OR = {
+		has_diplomatic_pact = { who = $TARGET$ type = rivalry }
+		has_attitude = { who = $TARGET$ attitude = antagonistic }
+		has_attitude = { who = $TARGET$ attitude = belligerent }
+		has_attitude = { who = $TARGET$ attitude = domineering }
+		AND = {
+			OR = {
+				has_diplomatic_pact = { who = scope:nd_ab_issuer type = alliance }
+				has_diplomatic_pact = { who = scope:nd_ab_issuer type = defensive_pact }
+				is_in_same_power_bloc = scope:nd_ab_issuer
+			}
+			$TARGET$.relations:this < relations_threshold:cordial
+		}
+	}
+	NOT = { has_diplomatic_pact = { who = $TARGET$ type = alliance } }
+	NOT = { has_diplomatic_pact = { who = $TARGET$ type = defensive_pact } }
+	NOT = { is_in_same_power_bloc = $TARGET$ }
+	$TARGET$.relations:this < relations_threshold:friendly
+	$TARGET$ = {
+		trigger_if = {
+			limit = { has_variable = nd_ft_reason }
+			NOT = { var:nd_ft_reason >= 5 }
+		}
+	}
+	NOT = {
+		AND = {
+			ruler_is_cautious = yes
+			$TARGET$ = { nd_crisis_stage_at_least = { STAGE = 3 } }
+		}
+	}
+}
+
+# AI, backer scope: would we withdraw the backing we hold (design 2026-12-01
+# §9)? A cautious ruler once the crisis is Acute, or relations that have
+# turned: Cordial or better with the target, Poor or worse with the issuer.
+# The counterweight to nd_ai_would_back, so backing is no ratchet; a close
+# ends every backing anyway.
+nd_ai_would_withdraw_backing = {
+	nd_is_backing = yes
+	var:nd_backing ?= {
+		nd_is_crisis_owner = yes
+		save_temporary_scope_as = nd_aw_issuer
+		var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_aw_target }
+	}
+	exists = scope:nd_aw_target
+	OR = {
+		AND = {
+			ruler_is_cautious = yes
+			scope:nd_aw_issuer = { nd_crisis_stage_at_least = { STAGE = 3 } }
+		}
+		scope:nd_aw_target.relations:this >= relations_threshold:cordial
+		scope:nd_aw_issuer.relations:this <= relations_threshold:poor
+	}
+}
+
 # Backer scope: may a backing of $ISSUER$'s demand on $TARGET$ stand? The
 # issuer's weekly tick lapses one that fails, at no cost
 # (nd_crisis_backers_revalidate; design 2026-12-01 §7). The quarrel is a gate
