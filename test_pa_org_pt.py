@@ -581,5 +581,20 @@ class NoticeNameTest(unittest.TestCase):
         self.assertLess(notice.index("te_pa_org_ev_stage = { MV = te_pa_note_mv }"), notice.index("post_notification"))
 
 
+
+class PlaytestTest(unittest.TestCase):
+    def test_the_slices_in_game_checks_are_listed(self):
+        source = text("docs/testing/private-actors-playtest.md")
+        self.assertIn("(items 506 to 520; 2026-12-02)", source)
+        for item, words in ((506, "pa7a2b_open"), (507, "pa7a2b_due"), (510, "pa7a2b_talks"), (512, "pa7a2b_armed"),
+                            (513, "pa7a2b_assn"), (516, "Secret campaign money"), (517, "Stand Down"),
+                            (518, "Back the Groups"), (519, "capacity"), (520, "item 468")):
+            with self.subTest(item=item):
+                entry = re.search(rf"(?ms)^{item}\. (.*?)(?=^\d+\. |^#|\Z)", source)
+                self.assertIsNotNone(entry)
+                self.assertIn(words, entry.group(1))
+        self.assertIn("org_assassin_exec", source)
+
+
 if __name__ == "__main__":
     unittest.main()
