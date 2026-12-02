@@ -383,7 +383,7 @@ MODELS = {
     # the expeditionary sea base: a few tiltrotors and helicopters, close-in guns only
     "te_amphibious_modern_seabase": _lhd(
         ("mount_island_f", "te_ciws"), ("mount_stern_s", "te_ciws", 1),
-        ("air_01", "te_tiltrotor"), ("air_02", "te_helicopter"), ("air_03", "te_tiltrotor", 1),
+        ("air_10", "te_tiltrotor"), ("air_02", "te_helicopter"), ("air_11", "te_tiltrotor", 1),
         ("air_05", "te_helicopter", 2),
     ),
     # the fast transport: one gun, and a drone that a helicopter replaces from the medium level
@@ -397,9 +397,9 @@ MODELS = {
         ("mount_island_a", "te_laser_turret", 1), ("mount_mid_s", "te_laser_turret", 1),
         ("mount_bow_p", "te_ram_launcher", 1), ("mount_mid_p", "te_laser_turret", 2),
         ("mount_stern_p", "te_ciws", 2),
-        ("air_01", "te_tiltrotor"), ("air_02", "te_jet_fighter"), ("air_03", "te_tiltrotor"),
+        ("air_10", "te_tiltrotor"), ("air_02", "te_jet_fighter"), ("air_11", "te_tiltrotor"),
         ("air_04", "te_helicopter"), ("air_05", "te_uav"), ("air_06", "te_jet_fighter", 1),
-        ("air_07", "te_uav", 1), ("air_08", "te_jet_fighter", 2), ("air_09", "te_tiltrotor", 2),
+        ("air_07", "te_uav", 1), ("air_08", "te_jet_fighter", 2), ("air_12", "te_tiltrotor", 2),
     ),
 }
 
@@ -515,7 +515,7 @@ DAMAGE = {
     ),
     # troop ship: the flight deck between landing spots, and the island's roof
     "te_amphibious_modern": Damage(
-        fires=((0.0, -1.85, 0.79), (-0.67, 0.6, 1.37), (0.0, 1.15, 0.79), (0.3, 2.65, 0.79)),
+        fires=((-0.45, -1.85, 0.79), (-0.67, 0.6, 1.37), (0.0, 1.15, 0.79), (0.3, 2.65, 0.79)),
         hit=(0.1, -0.35, 0.79),
     ),
 }

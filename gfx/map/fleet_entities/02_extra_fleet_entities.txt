@@ -2152,7 +2152,7 @@ ship_type_expeditionary_sea_base = {
 	}
 
 	attach = {
-		locator = air_01
+		locator = air_10
 		slot_type = ship_mod_slot_guns
 		modification = { entity = "te_tiltrotor_entity" disabled = yes }
 		modification = { entity = "te_tiltrotor_entity" disabled = yes }
@@ -2168,7 +2168,7 @@ ship_type_expeditionary_sea_base = {
 	}
 
 	attach = {
-		locator = air_03
+		locator = air_11
 		slot_type = ship_mod_slot_guns
 		modification = { }
 		modification = { entity = "te_tiltrotor_entity" disabled = yes }
@@ -2378,7 +2378,7 @@ ship_type_orbital_support_amphibious_mothership = {
 	}
 
 	attach = {
-		locator = air_01
+		locator = air_10
 		slot_type = ship_mod_slot_guns
 		modification = { entity = "te_tiltrotor_entity" disabled = yes }
 		modification = { entity = "te_tiltrotor_entity" disabled = yes }
@@ -2394,7 +2394,7 @@ ship_type_orbital_support_amphibious_mothership = {
 	}
 
 	attach = {
-		locator = air_03
+		locator = air_11
 		slot_type = ship_mod_slot_guns
 		modification = { entity = "te_tiltrotor_entity" disabled = yes }
 		modification = { entity = "te_tiltrotor_entity" disabled = yes }
@@ -2442,7 +2442,7 @@ ship_type_orbital_support_amphibious_mothership = {
 	}
 
 	attach = {
-		locator = air_09
+		locator = air_12
 		slot_type = ship_mod_slot_guns
 		modification = { }
 		modification = { }

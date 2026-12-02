@@ -423,7 +423,7 @@ entity = {
 	cull_radius = 10.0
 
 	locator = { name = "loc_root" position = { 0.0 0.0 0.0} }
-	locator = { name = "loc_damage_01" position = { 0.0 0.79 -1.85 } scale = 1.0 rotation = { 0 0 0 } }
+	locator = { name = "loc_damage_01" position = { -0.45 0.79 -1.85 } scale = 1.0 rotation = { 0 0 0 } }
 	locator = { name = "loc_damage_02" position = { -0.67 1.37 0.6 } scale = 1.0 rotation = { 0 0 0 } }
 	locator = { name = "loc_damage_03" position = { 0.0 0.79 1.15 } scale = 1.0 rotation = { 0 0 0 } }
 	locator = { name = "loc_damage_04" position = { 0.3 0.79 2.65 } scale = 1.0 rotation = { 0 0 0 } }
