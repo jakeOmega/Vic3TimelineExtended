@@ -1968,8 +1968,9 @@ with `modifier:` like the census's other script-only state types.
 1. **The hover** (Full). A state whose owner holds Pasteurization: the Causes of Death infection row's hover lists
    Public health between Medicine and the standard of living, ×1.00 → a lower target the year Pasteurization lands,
    the arrow closing about 5% of the gap a year. A rural state's target cuts less than a town state's.
-2. **An old save** (Full). A save from before #2234 loads with the line at ×1.00 and no arrow until the state's next
-   yearly census, which sets it to its target at once; no error.log line about `te_dg_ph`.
+2. **An old save** (Full). A save from before #2234 loads with the line at ×1.00 (no stored share); a state whose owner
+   holds Pasteurization shows the arrow to its target (×1.00 → about ×0.7) until its next yearly census, which sets
+   the line to the target at once; no error.log line about `te_dg_ph`.
 3. **The technologies' tooltips** (any rule). Modern Sewerage and Pasteurization list Public Health (3% and 40%);
    with the census off the name carries the "census only" tag.
 4. **The 1836–1900 gate run** (Full, observer, normal speed). The world multiple stays inside ×1.40–1.65
@@ -2003,3 +2004,30 @@ variant read is the registry's alone (`test_a_variant_of_public_reaches_everyone
    about 30M); life expectancy in the West about 66 in 1950 and 70 or more by 1980
    (`demographics_observer_report.py --saves`, its 1950 and 1980 columns). The 1836–1900 world multiple stays inside
    ×1.40–1.65; the offline bounds put stages 2 and 3 together at +1% at most.
+
+## A Report on Social Insurance (#2234 stage 4, 2026-12-02)
+
+`te_demog_wave.11`, under Full: once any country has researched Antibiotics, a country under No Health System or
+Charity Hospitals that knows Pharmaceuticals hears it a chance in five a year, at once when a neighbor or bloc partner's
+infants die two-thirds as often or less, or as a war whose dead passed a twentieth of its men of fighting age ends; ten
+years after it fired it can come again (`docs/systems/mod_systems/demographics.md`, "A Report on Social Insurance").
+Offline: `test_demographics_wave.py`'s `TestHealthReport`, `test_enact_law.py`'s call sites. No new self-check: its
+options pass their laws through `te_enact_law_checked`, whose `TE_SELF_CHECK OK|BROKEN enact_law` already covers
+`enact_law` (`docs/testing/vanilla-1-15-playtest.md`, "Panels and systems").
+
+1. **The greyed options** (console: `event te_debug_demog.1`, option w, then "A Report on Social Insurance"). On a
+   country without Pharmaceuticals both insurance options show, greyed, with the technology crossed; on one with it both
+   are offered, and the one the country already holds is greyed. Taking either passes the law that day (the Laws panel),
+   with each interest group's approval for a law change; one being enacted in the health group is cancelled first.
+2. **Shelving.** The default option puts Social Insurance Shelved (-5 approval, fading) on each interest group whose
+   stance on either insurance law is above neutral, and on no other; its tooltip says a new report can come no sooner
+   than ten years on.
+3. **The descriptions.** Fired by the console, the behind variant shows where a neighbor qualifies, else the plain one. After a war that killed a twentieth of the men of
+   fighting age ends (a long war in an observer run), the war's variant shows. Where a
+   neighbor's infants die two-thirds as often or less, the behind variant names it, with both figures per thousand
+   (ours the larger). A war that also brings the Baby Boom sends the report fourteen days after it, still with the
+   war's variant.
+4. **The observer run to 1980** (Full, observer): `te_dg_hr_open` set within a year of the first country's Antibiotics;
+   most of the 20 largest AI economies on Public or Private Health Insurance by about 1960 (the owner's 2/3, to be
+   tuned here); no country hears the report twice within ten years. A count of the countries under each health law in
+   1950, 1960 and 1980 (`demographics_observer_report.py --saves`, or the saves' laws) is what to bring back.

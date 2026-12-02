@@ -41,6 +41,9 @@ te_demog_wave_k_war_men = { value = 0.95 }
 # The Baby Boom: a war of two years or more that killed a hundredth of the men of fighting age (mass mobilisation) ends.
 te_demog_wave_k_boom_years = { value = 2 }
 te_demog_wave_k_boom_dead = { value = 0.01 }
+# A Report on Social Insurance (#2234): a neighbour or bloc partner whose infants die two-thirds as often or less, the
+# gap Britain's 1904 report on its recruits read against its neighbours' before the 1911 National Insurance Act.
+te_demog_wave_k_health_behind = { value = 1.5 }
 
 # ---- Country figures (THIS = a country) ---------------------------------------------------------------------------
 # The working-age share, 15-64 (0 with no census).
@@ -323,4 +326,11 @@ te_demog_wave_median = {
 		limit = { has_variable = te_dg_median }
 		value = var:te_dg_median
 	}
+}
+
+# A Report on Social Insurance (#2234), THIS = a neighbour or bloc partner: its infant deaths raised by half, against
+# the country's own (te_demog_health_report_better_neighbour).
+te_demog_health_report_imr_bar = {
+	value = var:te_dg_imr
+	multiply = te_demog_wave_k_health_behind
 }

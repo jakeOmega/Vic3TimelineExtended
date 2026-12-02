@@ -1036,6 +1036,10 @@ te_debug_demog.80 = { # REVIEWED 2026-10-12: console-only chooser, fired by te_d
 		trigger_event = { id = te_demog_wave.10 }
 	}
 	option = {
+		name = te_debug_demog.80.k
+		trigger_event = { id = te_demog_wave.11 }
+	}
+	option = {
 		name = te_debug_demog.80.z
 		default_option = yes
 	}

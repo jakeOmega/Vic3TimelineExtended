@@ -455,7 +455,7 @@ The uploaded-minds spec (`docs/superpowers/archive/specs/2026-10-16-demographics
 
 ### Phase 3: the event wave (2026-10-12)
 
-The parent spec's §9 candidates, all ten, built from the spec with no plan document (owner, 2026-10-12: the owner judges
+The parent spec's §9 candidates, all ten (the eleventh, A Report on Social Insurance, came with #2234), built from the spec with no plan document (owner, 2026-10-12: the owner judges
 the text and balance in the play-test). Each fires when the census crosses its threshold, at most once a generation per
 country, under Full only (`te_demog_wave_runs`: Full and a census taken from steps, so an 1836 game's first chance is a
 year or more after the start). Each threshold is a constant in `te_demog_wave_values.txt` pinned to `demographics_wave.py`.
@@ -472,12 +472,33 @@ year or more after the start). Each threshold is a constant in `te_demog_wave_va
 | The Empty Villages (`.8`) | a state with a quarter of its people Peasants or Farmers, a median age of 40 or more, that lost half a percent of its people over the year | a harm menu on that state: idle fields, closed services, the old alone; farm subsidies, keeping the school and clinic open or moving the old into town each spare one |
 | The Overspill (`.9`) | a Primate or Dominant pattern whose largest city (most urban people) is at Migration Crowding's ceiling (`migration_crowding_mult_applied` 4.5) | new towns (the city's pull -15%; Settlement Authorities switch to Planned Towns where the country runs any and knows Modern Urban Planning), a green belt, or sprawl |
 | The Last Generation? (`.10`) | Biological Immortality, at once (`on_acquired_technology`), once a game | birth licences (desired family size -30%), children a right, or payments for the next generation (+10%); twenty years each |
+| A Report on Social Insurance (`.11`, #2234) | once any country has researched Antibiotics, a country under No Health System or Charity Hospitals that knows Pharmaceuticals: a chance in five a year, at once when a neighbour or bloc partner's infants die two-thirds as often or less, or as a war period whose dead passed a twentieth of the men of fighting age ends; on its own ten-year hold | Public Health Insurance or Private Health Insurance passed at once (`te_enact_law_checked`), or shelve it (the interest groups that back either law -5 approval, decaying over five years) |
 
 - **The dispatcher** (`te_demog_wave_yearly`, after the country's yearly census): the eight yearly events in a fixed
   order, at most one a year, so two thresholds crossed together don't arrive as two popups; the next is still due the year
   after. The hold is `te_dg_wv_<event>`, a 25-year timed variable set as the event fires. The events carry no trigger of
   their own: a trigger is evaluated on `trigger_event` and would block the console's test firing, so each event's
   `immediate` picks what it names (the village state, the city) with a fallback.
+- **A Report on Social Insurance** (#2234, spec `2026-12-02-demographics-20th-century-mortality-design.md` § 4.6;
+  `te_demog_health_report_yearly`, called after the dispatcher): not a generational event. The gate is the world's, not
+  the country's (owner, 2026-12-02: "once anyone in the world has researched antibiotics"), the global `te_dg_hr_open`,
+  set the first year any country holds Antibiotics; before it a health law comes only through politics. Then an eligible
+  country hears it on its own clock, a chance in five a year (about five years on average), at once when
+  `te_demog_health_report_behind` holds (a country it borders or shares a power bloc with has a positive `te_dg_imr`
+  no more than two-thirds of its own: Britain's 1904 report on its recruits, then the 1911 National Insurance Act), or as
+  a war period ends whose dead passed the Lost Generation's twentieth (Beveridge 1942, then the NHS in 1948; France's
+  Securite sociale in 1945). Its hold is `te_dg_wv_health`, ten years, and it binds every route, the war's included. A
+  year one of the wave's yearly events fired, the report waits (`te_dg_wv_fired`), so two don't arrive on one day; a
+  war's end that brings the Baby Boom too sends it fourteen days later (`te_demog_health_report_fire_later`). Its
+  options pass a law the `te_peg.3` way: the law's own gate (Pharmaceuticals) as the option's trigger, greyed with it
+  shown when missing; an enactment in the health system's group cancelled first; `enact_law` through
+  `te_enact_law_checked`, which moves each interest group's approval as a law change does, so the options add none of
+  their own. The AI weighs the two laws and shelving 1:1:1 while `te_demog_health_report_affordable` holds (not in
+  default, no bankruptcy, debt under half its ceiling), 1:1:6 when it doesn't: a law two times in three (owner,
+  2026-12-02: "I am happy with the 2/3rd suggestion", to be tuned in play-testing), which should put most of the 20
+  largest AI economies on one by about 1960. Its description says why it came: the war (`te_dg_hr_war`, set for a month
+  by the war tracker), else the neighbour it is behind, with both infant deaths per thousand (the largest economy among
+  them), else the plain one.
 - **The war tracker** (`te_demog_wave_war_monthly`, monthly, Full): a war period runs from the first month at war to the
   first month at peace. Its dead are the rise in the dead of all its wars month by month, from its own snapshot (the
   census's yearly total is reset at the yearly country pulse and the on-actions' order isn't guaranteed); its yardstick is the census's
