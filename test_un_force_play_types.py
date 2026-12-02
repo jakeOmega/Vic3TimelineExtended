@@ -158,8 +158,19 @@ class PlayTypeTests(unittest.TestCase):
         self.assertEqual(_squash(_block(triggers, "un_force_goal_strikeable_on_subject")),
                          "{ NOT = { is_diplomatic_play_type = $PLAY$ } un_force_goal_held_on_subject = { TYPE = $TYPE$ } }")
         self.assertEqual(_squash(_block(triggers, "un_force_goal_held_on_subject")),
-                         "{ has_play_goal = $TYPE$ target ?= { any_direct_subject = { scope:actor = { "
-                         "play_participant_has_war_goal_of_type_against = { type = $TYPE$ target = prev } } } } }")
+                         "{ has_play_goal = $TYPE$ target ?= { any_direct_subject = { "
+                         "save_temporary_scope_as = un_fgs_subject_t scope:actor = { "
+                         "play_participant_has_war_goal_of_type_against = { type = $TYPE$ "
+                         "target = scope:un_fgs_subject_t } } } } }")
+
+    def test_the_subject_goal_types_are_every_one_that_targets_a_subject(self):
+        # vanilla_parsed has no war_goal_types, so the set is kept by hand: the mod defines none with
+        # targets_enemy_subject, and the UN mandate's test keeps the same set.
+        for path in glob.glob(os.path.join(REPO, "common", "war_goal_types", "*.txt")):
+            with self.subTest(path=os.path.basename(path)):
+                self.assertNotIn("targets_enemy_subject", _read(path))
+        import test_un_mandate_play_scope
+        self.assertEqual(SUBJECT_GOAL_TYPES, test_un_mandate_play_scope.SUBJECT_GOAL_TYPES)
 
 
 

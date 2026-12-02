@@ -912,7 +912,7 @@ the classification and the loc.
    `liberate_subject` or `transfer_subject` goal targets one of the host's subjects, not the
    host (`targets_enemy_subject`), so those two are also read and struck against each of the
    host's direct subjects (`un_force_goal_strikeable_on_subject`,
-   `un_force_strike_subject_goal_type`, #2138, as the mandate's #1899). That goal, a
+   `un_force_strike_subject_goal_type`, #2138, as the mandate's #1899). The opening goal, a
    later goal of the same type, and unification goals (never struck: every formable adds such a
    play) pay the surcharge, doubled, as before the Force; so does a suspended member. Subjects
    and holders of a bound mandate are exempt, as from the surcharge. Only the initiator is

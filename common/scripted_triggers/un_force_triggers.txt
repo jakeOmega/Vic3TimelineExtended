@@ -191,15 +191,17 @@ un_force_goal_strikeable_on_subject = {
 
 # un_force_goal_held, read against each of the play target's direct subjects:
 # this play has a goal of $TYPE$, and the actor holds one against one of them.
-# The shape of nd_side_holds_goal_on_subject_of.
+# The shape of nd_side_holds_goal_on_subject_of, the subject named rather than
+# read as prev.
 # Parameters: $TYPE$ = war goal type
 # Scope: diplomatic play; expects scope:actor
 un_force_goal_held_on_subject = {
 	has_play_goal = $TYPE$
 	target ?= {
 		any_direct_subject = {
+			save_temporary_scope_as = un_fgs_subject_t
 			scope:actor = {
-				play_participant_has_war_goal_of_type_against = { type = $TYPE$ target = prev }
+				play_participant_has_war_goal_of_type_against = { type = $TYPE$ target = scope:un_fgs_subject_t }
 			}
 		}
 	}

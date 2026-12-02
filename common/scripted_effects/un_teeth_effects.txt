@@ -122,8 +122,9 @@ un_teeth_lift_embargoes = {
 # From Strong, a goal against a country under a UN peacekeeping deployment (an
 # active peacekeeping or stabilisation mission) costs twice that. While the
 # Standing UN Force stands (phase 7), at Supranational a represented member's
-# goal against such a country is struck instead (un_force_war_goal_barred),
-# except a goal of the type its play opened with, which is still charged here.
+# goal against such a country, or one to free or take one of its subjects, is
+# struck instead (un_force_war_goal_barred, #2138), except a goal of the type
+# its play opened with, which is still charged here.
 # A subject fighting its way out, and a play against a decentralized people,
 # are left alone; so is the play a bound mandate is exercised in, whose other
 # demands the mandate's own rules already police. Only that play
