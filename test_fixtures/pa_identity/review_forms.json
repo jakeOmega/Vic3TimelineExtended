@@ -3984,6 +3984,180 @@
      "c_select"
     ]
    ]
+  },
+  "OWN_4H01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the holder written from `prev` in a walk choosing movements by a people",
+   "files": {
+    "common/scripted_effects/r4_h01.txt": "\nte_pa_org_h01_pick = { random_political_movement = { limit = { te_pa_osa_is_org = yes culture = { is_primary_culture_of = root } } root = { set_variable = { name = te_pa_h01_hold value = prev } } } }\nte_pa_org_h01_close = { var:te_pa_h01_hold ?= { save_scope_as = te_pa_org_ev_mv } scope:te_pa_org_ev_mv ?= { te_pa_orgv_h01_verb = yes } }\nte_pa_orgv_h01_verb = { owner = { random_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n",
+    "common/on_actions/r4_h01.txt": "on_monthly_pulse_country = { effect = { te_pa_org_h01_close = yes } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_h01_close",
+     "c_fill"
+    ],
+    [
+     "te_pa_org_h01_pick",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_h01_verb",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_4H02": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the holder written from a name saved in such a walk",
+   "files": {
+    "common/scripted_effects/r4_h02.txt": "\nte_pa_org_h02_pick = { random_political_movement = { limit = { te_pa_osa_is_org = yes culture = { is_primary_culture_of = root } } save_scope_as = te_pa_h02_n } set_variable = { name = te_pa_h02_hold value = scope:te_pa_h02_n } }\nte_pa_org_h02_close = { var:te_pa_h02_hold ?= { save_scope_as = te_pa_org_ev_mv } scope:te_pa_org_ev_mv ?= { te_pa_orgv_h02_verb = yes } }\nte_pa_orgv_h02_verb = { owner = { random_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n",
+    "common/on_actions/r4_h02.txt": "on_monthly_pulse_country = { effect = { te_pa_org_h02_close = yes } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_h02_close",
+     "c_fill"
+    ],
+    [
+     "te_pa_org_h02_pick",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_h02_verb",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_4H03": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the holder written by the acting organization and by a second writer from a chosen one",
+   "files": {
+    "common/scripted_effects/r4_h03.txt": "\nte_pa_orgv_h03_nom = { save_scope_as = te_pa_h03_n owner = { set_variable = { name = te_pa_h03_hold value = scope:te_pa_h03_n } } }\nte_pa_org_h03_other = { random_political_movement = { limit = { culture = { is_primary_culture_of = root } } save_scope_as = te_pa_h03_m } set_variable = { name = te_pa_h03_hold value = scope:te_pa_h03_m } }\nte_pa_org_h03_close = { var:te_pa_h03_hold ?= { save_scope_as = te_pa_org_ev_mv } scope:te_pa_org_ev_mv ?= { te_pa_orgv_h03_verb = yes } }\nte_pa_orgv_h03_verb = { owner = { random_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n",
+    "common/on_actions/r4_h03.txt": "on_monthly_pulse_country = { effect = { te_pa_org_h03_close = yes } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_h03_close",
+     "c_fill"
+    ],
+    [
+     "te_pa_org_h03_other",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_h03_verb",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_4H04": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the holder's name built from a parameter, written from a chosen movement",
+   "files": {
+    "common/scripted_effects/r4_h04.txt": "\nte_pa_org_h04_put = { set_variable = { name = te_pa_$K$_hold value = scope:te_pa_h04_m } }\nte_pa_org_h04_pick = { random_political_movement = { limit = { culture = { is_primary_culture_of = root } } save_scope_as = te_pa_h04_m } te_pa_org_h04_put = { K = h04 } }\nte_pa_org_h04_close = { var:te_pa_h04_hold ?= { save_scope_as = te_pa_org_ev_mv } scope:te_pa_org_ev_mv ?= { te_pa_orgv_h04_verb = yes } }\nte_pa_orgv_h04_verb = { owner = { random_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n",
+    "common/on_actions/r4_h04.txt": "on_monthly_pulse_country = { effect = { te_pa_org_h04_close = yes } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_h04_close",
+     "c_fill"
+    ],
+    [
+     "te_pa_org_h04_pick",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_h04_verb",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_4H05": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the holder written from a name the acting organization's walk saves for another organization",
+   "files": {
+    "common/scripted_effects/r4_h05.txt": "\nte_pa_orgv_h05_nom = { owner = { random_political_movement = { limit = { culture = { is_primary_culture_of = root } } save_scope_as = te_pa_h05_n } set_variable = { name = te_pa_h05_hold value = scope:te_pa_h05_n } } }\nte_pa_org_h05_close = { var:te_pa_h05_hold ?= { save_scope_as = te_pa_org_ev_mv } scope:te_pa_org_ev_mv ?= { te_pa_orgv_h05_verb = yes } }\nte_pa_orgv_h05_verb = { owner = { random_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n",
+    "common/on_actions/r4_h05.txt": "on_monthly_pulse_country = { effect = { te_pa_org_h05_close = yes } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_h05_close",
+     "c_fill"
+    ],
+    [
+     "te_pa_orgv_h05_nom",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_h05_verb",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_4H06": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the holder written from a second holder written from a chosen one",
+   "files": {
+    "common/scripted_effects/r4_h06.txt": "\nte_pa_org_h06_pick = { random_political_movement = { limit = { culture = { is_primary_culture_of = root } } save_scope_as = te_pa_h06_m } set_variable = { name = te_pa_h06_cand value = scope:te_pa_h06_m } }\nte_pa_org_h06_dec = { set_variable = { name = te_pa_h06_hold value = var:te_pa_h06_cand } }\nte_pa_org_h06_close = { var:te_pa_h06_hold ?= { save_scope_as = te_pa_org_ev_mv } scope:te_pa_org_ev_mv ?= { te_pa_orgv_h06_verb = yes } }\nte_pa_orgv_h06_verb = { owner = { random_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n",
+    "common/on_actions/r4_h06.txt": "on_monthly_pulse_country = { effect = { te_pa_org_h06_close = yes } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_h06_close",
+     "c_fill"
+    ],
+    [
+     "te_pa_org_h06_pick",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_h06_verb",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_4H07": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the trusted name saved under the holder and a further link (a movement walked from it)",
+   "files": {
+    "common/scripted_effects/r4_h07.txt": "\nte_pa_orgv_h07_nom = { save_scope_as = te_pa_h07_n owner = { set_variable = { name = te_pa_h07_hold2 value = scope:te_pa_h07_n } } }\nte_pa_org_h07_x = { var:te_pa_h07_hold2 ?= { owner = { random_political_movement = { limit = { culture = { is_primary_culture_of = root } } save_scope_as = te_pa_org_ev_mv } } } }\nte_pa_org_h07_close = { var:te_pa_h07_hold ?= { save_scope_as = te_pa_org_ev_mv } scope:te_pa_org_ev_mv ?= { te_pa_orgv_h07_verb = yes } }\nte_pa_orgv_h07_verb = { owner = { random_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n",
+    "common/on_actions/r4_h07.txt": "on_monthly_pulse_country = { effect = { te_pa_org_h07_close = yes } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_h07_close",
+     "c_fill"
+    ],
+    [
+     "te_pa_org_h07_x",
+     "c_fill"
+    ],
+    [
+     "te_pa_org_h07_x",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_h07_verb",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_4H08": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "the petition as A2b writes it: the acting organization nominates itself, the country declares, the close reads it",
+   "files": {
+    "common/scripted_effects/r4_h08.txt": "\nte_pa_orgv_h08_nom = { save_scope_as = te_pa_h08_n owner = { set_variable = { name = te_pa_h08_cand value = scope:te_pa_h08_n } } }\nte_pa_org_h08_dec = { set_variable = { name = te_pa_h08_hold value = var:te_pa_h08_cand } }\nte_pa_org_h08_close = { var:te_pa_h08_hold ?= { save_scope_as = te_pa_org_ev_mv } scope:te_pa_org_ev_mv ?= { te_pa_orgv_h08_verb = yes } }\nte_pa_orgv_h08_verb = { set_variable = { name = te_pa_org_answered value = 1 } }\n",
+    "common/on_actions/r4_h08.txt": "on_monthly_pulse_country = { effect = { te_pa_org_h08_close = yes } }\n"
+   }
   }
  }
 }

@@ -1060,7 +1060,8 @@ class OwnMovementTest(unittest.TestCase):
         # on-action is a movement's only by the engine's root, never by its name
         self.assertEqual(audit_mod.TRUSTED_SITES, {
             "te_pa_org_mv": ("te_pa_org_month",),
-            "te_pa_orgv_mv": ("te_pa_orgv_turn", "te_pa_orgv_suspend", "te_pa_orgv_reveal_cell"),
+            "te_pa_orgv_mv": ("te_pa_orgv_turn", "te_pa_orgv_suspend", "te_pa_orgv_reveal_cell",
+                              "te_pa_orgv_reveal_arm"),
             "te_pa_exec_now": ("te_pa_ma_turn", "te_pa_read_temperament"),
             "te_pa_ma_ig_now": ("te_pa_ma_turn",),
         })
@@ -1130,6 +1131,9 @@ class RepositoryTest(unittest.TestCase):
             "te_pa_org_ev_mv",                                      # a stage event's organization, its option's verb
             "te_pa_org_ledger_mv", "te_pa_note_mv", "te_pa_ma_gone",  # its ledger, notices, a disbanded movement
             "te_pa_firm", "te_pa_act_firm", "te_pa_l_actor",        # the firm, actor and ledger-line names
+            # A2b (#2284): the petition's nominee (te_pa_move_ocand's source, whose holder fills te_pa_org_ev_mv:
+            # every write checked, #2287's review), a revealed cell's, a ledger line's and a suspended organization's
+            "te_pa_org_nom", "te_pa_org_cm_mv", "te_pa_org_line_mv", "te_pa_org_gone_mv",
         }, result.acting_saves)
         self.assertGreater(result.roots, 50, "the organizations' and the movement actors' definitions are its roots")
         self.assertGreater(result.definitions_read, result.roots)

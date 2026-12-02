@@ -1612,7 +1612,7 @@ VOICE_HEADS = {f"scope:{n}" for n in VOICE_NAMES}
 # one is fired; its people are not read as the acting organization's, and its fill is held by TRUSTED_FILLS alone.)
 TRUSTED_SITES = {
     "te_pa_org_mv": ("te_pa_org_month",),
-    "te_pa_orgv_mv": ("te_pa_orgv_turn", "te_pa_orgv_suspend", "te_pa_orgv_reveal_cell"),
+    "te_pa_orgv_mv": ("te_pa_orgv_turn", "te_pa_orgv_suspend", "te_pa_orgv_reveal_cell", "te_pa_orgv_reveal_arm"),
     "te_pa_exec_now": ("te_pa_ma_turn", "te_pa_read_temperament"),
     "te_pa_ma_ig_now": ("te_pa_ma_turn",),
 }
@@ -2347,6 +2347,69 @@ def own_fill_flags(defs, vanilla: set[str], others, ctx: dict, index=()) -> list
     items = [(name, kind, rel, node.value) for name, (kind, rel, node) in defs.items()
              if name not in vanilla and isinstance(node.value, list)]
     items += [(None, "other", rel, [t]) for rel, tops in others for t in tops]
+
+    def names_of(word: str, name: str | None) -> list[str]:
+        word = word.strip('"')
+        return [word] if "$" not in word else [
+            w.strip('"') for args in index_by.get((name or "").split("#")[0], ())
+            if "$" not in (w := _subst(word, dict(args)))]
+
+    def acting_name(saved: str, seen: frozenset) -> str | None:
+        """Why `scope:<saved>` may not be the acting organization (None when every save of it is one: at its
+        definition's own scope, every call of that definition in an actor's scope)."""
+        if saved in TRUSTED_FILLS:
+            return None  # its own saves are checked as the trusted names'
+        found = False
+        for nm, kd, _rl, body in items:
+            for x, xa in walk(body):
+                if x.key in SAVE_SCOPE and isinstance(x.value, str) and saved in names_of(x.value, nm):
+                    found = True
+                    ch = _scope_changes(xa, ctx["links"])
+                    if ch and not (len(ch) == 1 and ch[0].key.startswith("var:")
+                                   and not holder(ch[0].key[4:], seen)):
+                        return f"`scope:{saved}`, saved under `{ch[0].key}` in `{(nm or '?').split('#')[0]}`"
+                    if ch:
+                        continue
+                    why = (None if _actor_onaction(xa, ctx) else "an on-action not a movement's") if nm is None \
+                        else _actor_top(nm, kd, ctx)
+                    if why:
+                        return f"`scope:{saved}`, saved in {why}"
+        return None if found else f"`scope:{saved}`, saved nowhere the audit reads"
+
+    def holder(var: str, seen: frozenset = frozenset()) -> str | None:
+        """Why the variable `var` may hold another organization than an acting one (None when every write of it,
+        anywhere in the mod, is `set_variable` from an acting name or another such holder: the petition's
+        `te_pa_move_org`, from `te_pa_move_ocand`, from the nominating organization's `te_pa_org_nom`; #2287's review).
+        A cycle or a write of another kind fails closed."""
+        if var in seen:
+            return f"`var:{var}`, written from itself"
+        seen = seen | {var}
+        found = False
+        for nm, _kd, _rl, body in items:
+            for x, _xa in walk(body):
+                if x.key not in STORE_EFFECTS | {"change_variable", "clamp_variable"}:
+                    continue
+                if isinstance(x.value, str):
+                    if var in names_of(x.value, nm):
+                        return f"`{x.key} = {x.value}` in `{(nm or '?').split('#')[0]}`"
+                    continue
+                if not any(c.key == "name" and isinstance(c.value, str) and var in names_of(c.value, nm)
+                           for c in x.value):
+                    continue
+                found = True
+                vals = [c.value for c in x.value if c.key == "value"]
+                v = vals[0] if len(vals) == 1 and isinstance(vals[0], str) and x.key == "set_variable" else None
+                if v and v.startswith("scope:") and "." not in v:
+                    why = acting_name(v[6:], seen)
+                elif v and v.startswith("var:") and "." not in v:
+                    why = holder(v[4:], seen)
+                else:
+                    why = f"`{x.key}` of `{var}` in `{(nm or '?').split('#')[0]}` from " \
+                          f"`{vals[0] if vals and isinstance(vals[0], str) else '{ ... }'}`"
+                if why:
+                    return why
+        return None if found else f"`var:{var}`, written nowhere the audit reads"
+
     for name, kind, rel, body in items:
         for n, anc in walk(body):
             if n.key in STORE_EFFECTS and isinstance(n.value, list) and \
@@ -2365,11 +2428,18 @@ def own_fill_flags(defs, vanilla: set[str], others, ctx: dict, index=()) -> list
                 if s not in TRUSTED_FILLS:
                     continue
                 allowed = set(TRUSTED_FILLS[s]) | OWN_HEADS
-                bad = next((a.key for a in _scope_changes(anc, ctx["links"]) if a.key not in allowed), None)
+                changes = _scope_changes(anc, ctx["links"])
+                bad = next((a.key for a in changes if a.key not in allowed), None)
+                held = changes[0].key[4:] if len(changes) == 1 and changes[0].key.startswith("var:") and \
+                    "." not in changes[0].key else None
                 if s in TRUSTED_SITES and (name or "").split("#")[0] not in TRUSTED_SITES[s]:
                     # #2287's review: a trusted name is saved only at its pinned sites, whatever the callers
                     why = f"`{(name or rel).split('#')[0]}`, not one of its pinned sites " \
                           f"({', '.join(TRUSTED_SITES.get(s, ())) or 'none'}; TRUSTED_SITES)"
+                elif held is not None:
+                    # a variable that holds the acting organization (#2287's review: A2b's petition)
+                    why = holder(held)
+                    why = f"`var:{held}`, which may hold another: {why}" if why else None
                 elif bad:
                     why = f"`{bad}`"
                 elif name is None:
