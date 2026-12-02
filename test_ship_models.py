@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent
 NAVY = ROOT / "gfx" / "models" / "military" / "navy_modular"
 GENERATOR = ROOT / "scripts" / "generators" / "gen_fleet_entities.py"
 GENERATED = ROOT / "gfx" / "map" / "fleet_entities" / "02_extra_fleet_entities.txt"
+GENERATED_VFX = NAVY / "te_ship_vfx" / "te_ship_vfx.asset"
 
 sys.path.insert(0, str(ROOT / "scripts" / "ship_models"))
 from pdx_mesh_names import mesh_names  # noqa: E402
@@ -84,6 +85,8 @@ def mod_ship_assets():
             entities[field(body, "name")] = dict(
                 asset=asset, pdxmesh=field(body, "pdxmesh"),
                 nodes=set(re.findall(r'\bnode\s*=\s*"([^"]+)"', body)),
+                # a VFX entity has no mesh: its events fire from locators it defines itself
+                locators=set(re.findall(r'\blocator\s*=\s*\{\s*name\s*=\s*"([^"]+)"', body)),
             )
     return pdxmeshes, entities
 
@@ -199,8 +202,20 @@ class ModelFilesTest(unittest.TestCase):
         for entity, e in ENTITIES.items():
             if not e["nodes"]:
                 continue
-            locators = set(mesh_names(PDXMESHES[e["pdxmesh"]]["file"])["locators"])
-            self.assertLessEqual(e["nodes"], locators, f"{entity}: an event names a node its mesh lacks")
+            if e["pdxmesh"] is None:
+                locators = e["locators"]
+            else:
+                locators = set(mesh_names(PDXMESHES[e["pdxmesh"]]["file"])["locators"])
+            self.assertLessEqual(e["nodes"], locators, f"{entity}: an event names a node it lacks")
+
+    def test_fleet_blocks_name_defined_vfx_entities(self):
+        """A damage VFX entity of the mod's own (a model's `damage` points) is defined in te_ship_vfx.asset."""
+        named = set(re.findall(r'\bentity\s*=\s*"(te_\w+_vfx_entity)"', GENERATED.read_text(encoding="utf-8-sig")))
+        for entity in named:
+            self.assertIn(entity, ENTITIES, f"the fleet file names {entity}, which no mod .asset defines")
+            self.assertTrue(ENTITIES[entity]["locators"], f"{entity} defines no locators")
+        expected = {name for model in GEN.MODELS.values() if model.damage for name in GEN.vfx_names(model).values()}
+        self.assertEqual(named, expected)
 
     def test_own_textures_exist_with_sides_a_multiple_of_four(self):
         for name, pm in PDXMESHES.items():
@@ -222,6 +237,14 @@ class GeneratedFileTest(unittest.TestCase):
             self.skipTest("no vanilla mirror (vanilla_source_repo_path)")
         expected = GEN.render(GEN.VANILLA.read_text(encoding="utf-8-sig"))
         self.assertEqual(GENERATED.read_text(encoding="utf-8-sig"), expected,
+                         "re-run scripts/generators/gen_fleet_entities.py")
+
+    def test_damage_vfx_file_is_current(self):
+        if not (GEN.VANILLA.is_file() and GEN.VANILLA_VFX.is_file()):
+            self.skipTest("no vanilla mirror (vanilla_source_repo_path)")
+        expected = GEN.render_vfx(GEN.VANILLA.read_text(encoding="utf-8-sig"),
+                                  GEN.VANILLA_VFX.read_text(encoding="utf-8-sig"))
+        self.assertEqual(GENERATED_VFX.read_text(encoding="utf-8-sig"), expected,
                          "re-run scripts/generators/gen_fleet_entities.py")
 
 

@@ -191,13 +191,13 @@ ship_type_guided_missile_ship = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_destroyer_damaged_entity"
+		entity = "te_destroyer_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_destroyer_damage_entity"
+		entity = "te_destroyer_modern_damage_vfx_entity"
 		attach = yes
 	}
 

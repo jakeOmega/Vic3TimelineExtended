@@ -19,6 +19,14 @@ template still supplies the VFX entities, the foam locator and the damage decal
 positions, which suit a model of about the template's size. The models
 themselves are built by scripts/ship_models/build_ship_model.py.
 
+A model with a `damage` entry moves its damage effects: the template's fires burn
+at vanilla's deck heights, which on a taller superstructure fall inside it. The
+generator clones the template's two damage VFX entities (the fires and smoke of a
+damaged hull, and the explosion of a hit) from vanilla's
+gfx/models/military/navy/vfx_entities.asset with the model's own points, writes
+them to gfx/models/military/navy_modular/te_ship_vfx/te_ship_vfx.asset, and names
+them in the model's blocks.
+
 Run from repo root: `python3 scripts/generators/gen_fleet_entities.py`.
 Re-run safe: overwrites the output file in place.
 """
@@ -35,7 +43,9 @@ from path_constants import mod_path, vanilla_source_repo_path  # noqa: E402
 VANILLA = (
     Path(vanilla_source_repo_path) / "game" / "gfx" / "map" / "fleet_entities" / "01_fleet_entities.txt"
 )
+VANILLA_VFX = Path(vanilla_source_repo_path) / "game" / "gfx" / "models" / "military" / "navy" / "vfx_entities.asset"
 OUT = Path(mod_path) / "gfx" / "map" / "fleet_entities" / "02_extra_fleet_entities.txt"
+OUT_VFX = Path(mod_path) / "gfx" / "models" / "military" / "navy_modular" / "te_ship_vfx" / "te_ship_vfx.asset"
 
 # (mod_ship_type, vanilla_template_block[, model]) — per #120 mapping + plan judgments.
 # The optional third element names an entry of MODELS (#2228). Keep this a literal list:
@@ -78,15 +88,36 @@ class Attach:
 
 
 @dataclass(frozen=True)
+class Damage:
+    """Where a model's damage effects burn, in the model scripts' axes (x port, y aft with the
+    bow at -y, z up from the waterline): on open deck or a roof, not inside the structure."""
+    fires: tuple                    # one (x, y, z) per loc_damage_NN of the template's hull-damaged entity
+    hit: tuple                      # (x, y, z): where a hit explodes (every point of its damage entity)
+
+
+@dataclass(frozen=True)
 class Model:
     entity: str                     # the base entity (.asset under gfx/models/military/navy_modular/)
     attach: tuple
     motion_intensity: float | None = None
     max_wind_lean: float | None = None
+    damage: Damage | None = None    # the model's own damage effect points; None keeps the template's
+
+    @property
+    def stem(self) -> str:
+        """The name the model's own entities share: te_destroyer_modern_base_entity -> te_destroyer_modern."""
+        return self.entity.removesuffix("_base_entity")
 
 
 _GUN = Weapon("te_gun_naval_127_entity", fire_angle=90)
 _CIWS = Weapon("te_ciws_entity", fire_angle=90)
+
+# Vanilla's destroyer fires burn at y -3.1, -2.0, -0.9 and 1.5; on our model the third is
+# inside the bridge and the fourth under the 01 level's roof. The same stations, on top.
+_DESTROYER_DAMAGE = Damage(
+    fires=((0.0, -3.1, 0.49), (0.0, -2.0, 0.71), (0.0, -0.9, 1.19), (0.0, 1.5, 0.71)),
+    hit=(0.0, 0.3, 0.71),
+)
 
 MODELS = {
     # gfx/models/military/navy_modular/te_destroyer_modern/ and te_weapons_modern/
@@ -97,6 +128,7 @@ MODELS = {
         entity="te_destroyer_modern_base_entity",
         motion_intensity=0.6,
         max_wind_lean=2,
+        damage=_DESTROYER_DAMAGE,
         attach=(
             Attach("root", "ship_mod_slot_armor", ("te_destroyer_modern_hull_entity",) * 3),
             Attach("gun_fore", "ship_mod_slot_guns", (_GUN, _GUN, _GUN)),
@@ -217,6 +249,15 @@ def _render_attach(a: Attach) -> str:
     return "\n".join(lines)
 
 
+HULL_DAMAGED_VFX = re.compile(r'"(vfx_ship_hull_\w+_damaged_entity)"')
+HIT_VFX = re.compile(r'"(vfx_ship_(?!hull_)\w+_damage_entity)"')
+
+
+def vfx_names(model: Model) -> dict:
+    """The model's own damage VFX entities, keyed by kind."""
+    return {"hull": f"{model.stem}_hull_damaged_vfx_entity", "hit": f"{model.stem}_damage_vfx_entity"}
+
+
 def apply_model(block: str, model: Model) -> str:
     """Swap a cloned vanilla block onto one of the mod's own models. The template's attach
     blocks go, and so do its named top-level modification blocks (the light cruiser's
@@ -226,6 +267,11 @@ def apply_model(block: str, model: Model) -> str:
         block = block[:start] + block[end:]
     block = re.sub(r'^(\s*entity\s*=\s*)"[^"]*"', rf'\g<1>"{model.entity}"', block, count=1, flags=re.MULTILINE)
     block = re.sub(r"^\s*flagship_signalflags_entity\s*=.*\n", "", block, flags=re.MULTILINE)
+    if model.damage:
+        names = vfx_names(model)
+        for kind, pattern in (("hull", HULL_DAMAGED_VFX), ("hit", HIT_VFX)):
+            block, n = pattern.subn(f'"{names[kind]}"', block, count=1)
+            assert n == 1, f"{model.entity}: the template names no {kind} damage VFX entity"
     for key in ("motion_intensity", "max_wind_lean"):
         value = getattr(model, key)
         if value is not None:
@@ -276,12 +322,72 @@ def render(vanilla_text: str) -> str:
     return "\n".join(parts) + "\n"
 
 
+LOC_DAMAGE = re.compile(r'name\s*=\s*"loc_damage_(\d+)"\s*position\s*=\s*\{[^}]*\}')
+
+
+def top_entity(text: str, name: str) -> str:
+    """The `entity = { ... }` block of `text` whose name is `name`."""
+    m = re.search(rf'^entity\s*=\s*\{{\s*\n\s*name\s*=\s*"{re.escape(name)}"', text, flags=re.MULTILINE)
+    if not m:
+        sys.exit(f"could not find vanilla VFX entity: {name}")
+    return extract_block(text[m.start():], "entity")
+
+
+def _game(co) -> str:
+    """A point in the model scripts' axes as a VFX locator position (the game's x, y up, z along)."""
+    def num(v):
+        s = f"{round(v, 3) + 0.0:.3f}".rstrip("0")
+        return s + "0" if s.endswith(".") else s
+
+    x, y, z = co
+    return "{ " + " ".join(num(v) for v in (x, z, y)) + " }"
+
+
+def render_vfx(vanilla_text: str, vfx_text: str) -> str:
+    """The text (without its BOM) of te_ship_vfx.asset: each model's damage VFX entities,
+    cloned from its template's with the model's own points."""
+    parts = [
+        "# Damage effects of the mod's own ship models (GitHub issue #2228).\n"
+        "# AUTO-GENERATED by scripts/generators/gen_fleet_entities.py from vanilla's\n"
+        "# gfx/models/military/navy/vfx_entities.asset and the MODELS table's `damage` points:\n"
+        "# do not edit manually. Each entity copies its template's, with the fires and the hit\n"
+        "# moved onto the model's open deck and roofs; vanilla's points would burn inside the\n"
+        "# model's taller structure.\n"
+    ]
+    done = set()
+    for row in SHIPS:
+        if len(row) < 3 or not MODELS[row[2]].damage or MODELS[row[2]].stem in done:
+            continue
+        model = MODELS[row[2]]
+        done.add(model.stem)
+        template = extract_block(vanilla_text, row[1])
+        names = vfx_names(model)
+        for kind, pattern in (("hull", HULL_DAMAGED_VFX), ("hit", HIT_VFX)):
+            vanilla_name = pattern.search(template).group(1)
+            block = top_entity(vfx_text, vanilla_name).replace(f'"{vanilla_name}"', f'"{names[kind]}"', 1)
+            if kind == "hull" and len(LOC_DAMAGE.findall(block)) != len(model.damage.fires):
+                sys.exit(f"{model.stem}: {vanilla_name} has {len(LOC_DAMAGE.findall(block))} fire points, "
+                         f"the model gives {len(model.damage.fires)}")
+
+            def move(m, kind=kind, model=model):
+                co = model.damage.fires[int(m.group(1)) - 1] if kind == "hull" else model.damage.hit
+                return f'name = "loc_damage_{m.group(1)}" position = {_game(co)}'
+
+            parts.append(f"\n# {model.stem}: {kind} damage, from {vanilla_name}\n{LOC_DAMAGE.sub(move, block)}\n")
+    return "".join(parts)
+
+
 def main() -> None:
-    text = render(VANILLA.read_text(encoding="utf-8-sig"))
+    vanilla_text = VANILLA.read_text(encoding="utf-8-sig")
+    text = render(vanilla_text)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(text, encoding="utf-8-sig")  # emit Paradox BOM
     line_count = OUT.read_text(encoding="utf-8-sig").count("\n")
     print(f"wrote {OUT} ({line_count} lines, {len(SHIPS)} ship blocks)")
+    vfx = render_vfx(vanilla_text, VANILLA_VFX.read_text(encoding="utf-8-sig"))
+    OUT_VFX.parent.mkdir(parents=True, exist_ok=True)
+    OUT_VFX.write_text(vfx, encoding="utf-8-sig")
+    print(f"wrote {OUT_VFX} ({vfx.count(chr(10))} lines)")
 
 
 if __name__ == "__main__":

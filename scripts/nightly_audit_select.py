@@ -200,6 +200,8 @@ EXCLUDED_REGISTRY_GLOBS = [
     # The state panel's later banner pictures (gen_state_pictures.py).
     "common/terrain/te_state_pictures_generated.txt",
     "gfx/map/fleet_entities/02_extra_fleet_entities.txt",
+    # The mod ship models' damage effects, from the same generator.
+    "gfx/models/military/navy_modular/te_ship_vfx/te_ship_vfx.asset",
     "map_data/state_regions/*.txt",
 ]
 
