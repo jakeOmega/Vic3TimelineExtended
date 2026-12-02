@@ -85,6 +85,12 @@ target where it holds none (a reseed keeps a held share) and the yearly step dri
 or Pasteurization, so te_dg_ph is 0, the factor 1, and no number changes.
 Stage 3 caps the access target at the owner's health law's cap (te_demog_access_cap, a new block): 80%, 90% under
 Private and 1 under Public. No case's access target passes 80%, so no number changes.
+Stage 3's reach (te_dg_in_reach, REACH_VARS) lets infection's medicine reach past access as far as Modern Vaccines'
+line x literacy carries it: 1 - treatment x (access + (1 - access) x reach). Only the rich cases hold Modern Vaccines,
+under Public Health Insurance at level 5 (access 0.9, reach 0.245): infection's deaths fall by a tenth (rich_full's
+302.2 to 270.9), infant deaths per 1,000 from 19.03 to 17.23 and life expectancy from 69.54 to 69.90, with the bands,
+cohorts and births those carry (rich_full 333 values, model_rich 11; births +1.48 of 2,646). rich_full and model_rich
+were re-recorded on this tree (TE_RECORD_GOLDEN_CASES); the farm cases and the lines' two are as they were.
 
 The death rates' decimals (#967, 2026-11-12) change the three census cases on purpose, in their last places, and
 nothing else. The sweep took a cohort's survivors as people x (1 - rate / 100000), which kept only the rate's whole
@@ -371,8 +377,16 @@ MORTALITY_2234_DIGESTS = {
     ("generated_values", "te_demog_mult_infection"): "1f0b84f55e33e7afc34523a98ff9073d832ad946ebd398b68d32cdc809c0e95b",
     # stage 3: the access target stops at the law's cap
     ("generated_values", "te_demog_access_target"): "f9921ba4179d6060c5d53cd4e518073221637cdbdb7ce76e0952d43d4cb5a801",
+    # and infection's medicine reaches past it: the store keeps the reach, the factor and its target read it
+    ("generated_effects", "te_demog_cause_inputs_store"):
+        "fdac75d619ed294a140c4cb352af377edd844f2af69ab6482f3ca2157a9b477e",
+    ("generated_values", "te_demog_f_infection_medicine"):
+        "8da60e2e0d346687a548275b39e5e44c41c31d1519a09db19fa1e5806fb38f66",
+    ("generated_values", "te_demog_f_infection_medicine_target"):
+        "35b7ea6c83125aaea520a0e18a1f5f7f04abaa689518343fe9595db29c97aceb",
 }
 PUBLIC_HEALTH_VARS = {"te_dg_ph"}
+REACH_VARS = {"te_dg_in_reach"}
 
 
 def _ring300(name):
@@ -538,7 +552,8 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
             now = self.now["cases"][case]
             recorded = {_ring300(name) for name in rec["vars"]}
             self.assertEqual(set(now["vars"]) - recorded - NEW_VARS - STEP3_VARS - STEP4_NEW_VARS - PHASE3_VARS
-                             - SAFETY_VARS - CAUSE_DEATH_VARS - RING300_VARS - PUBLIC_HEALTH_VARS,
+                             - SAFETY_VARS - CAUSE_DEATH_VARS - RING300_VARS - PUBLIC_HEALTH_VARS
+                             - REACH_VARS,
                              set(), case)
             self.assertEqual(set(now["modifiers"]) - set(rec["modifiers"]) - NEW_MODIFIERS, set(), case)
 

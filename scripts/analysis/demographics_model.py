@@ -161,10 +161,19 @@ def public_health_drift(prev, inp):
     x = (t - prev) * P.PUBLIC_HEALTH_DRIFT + prev
     return t if -P.MEDICINE_SNAP < t - x < P.MEDICINE_SNAP else x
 
+def reach(inp):
+    """How far infection's medicine reaches past formal care (#2234 stage 3): P.REACH_TYPE (0 to 1) x literacy
+    (te_demog_medicine_reach, which the step stores as te_dg_in_reach)."""
+    return clamp(inp.mods.get(P.REACH_TYPE, 0.0), 0.0, 1.0) * clamp(inp.literacy, 0.0, 1.0)
+
+
 def medicine(inp, cause):
     """1 - access x treatment for one of P.MEDICINE_CAUSES, at the drifted values the step holds (inp.medicine) or,
-    with none, at the targets (modifier-types design, Decision 1)."""
+    with none, at the targets (modifier-types design, Decision 1). Infection's reaches past access too (#2234 stage 3):
+    1 - treatment x (access + (1 - access) x reach(inp))."""
     m = inp.medicine if inp.medicine is not None else medicine_targets(inp)
+    if cause == "infection":
+        return 1 - m[cause] * (m["access"] + (1 - m["access"]) * reach(inp))
     return 1 - m["access"] * m[cause]
 
 

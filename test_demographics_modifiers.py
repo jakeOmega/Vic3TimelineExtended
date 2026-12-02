@@ -131,6 +131,8 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
                    P.MALARIA_CONTROL_TYPE: {"technology"},
                    # #2234: public health on Modern Sewerage and Pasteurization
                    P.PUBLIC_HEALTH_TYPE: {"technology"},
+                   # #2234 stage 3: reach on Modern Vaccines
+                   P.REACH_TYPE: {"technology"},
                    # modern safety (2026-10-16): the era 7-9 technologies, and since 2026-11-24 one law, Clade
                    # Citizenship (people born to bodies built for the work; test_modern_safety_... names it)
                    **{t: {"technology", "law"} for t in P.SAFETY_TYPES.values()},
@@ -758,6 +760,15 @@ class TestHealthLawAccess(unittest.TestCase):
                 t = DM.totals(carriers, laws={law}, institutions={"institution_health_system": 1},
                               institution_impact=1.0)
                 self.assertAlmostEqual(t[P.ACCESS_TYPE], line)
+
+
+class TestReachCarriers(unittest.TestCase):
+    """#2234 stage 3 (spec § 4.4): Modern Vaccines carries reach, which literacy scales."""
+
+    def test_modern_vaccines_carries_reach(self):
+        carriers = DM.load_carriers()
+        self.assertAlmostEqual(DM.totals(carriers, {"modern_vaccines"})[P.REACH_TYPE], 0.25)
+        self.assertEqual(DM.totals(carriers, {"antibiotics"}).get(P.REACH_TYPE, 0.0), 0.0)
 
 
 class TestPublicHealthCarriers(unittest.TestCase):

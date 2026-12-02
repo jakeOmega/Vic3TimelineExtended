@@ -299,6 +299,21 @@ class TestMedicine(unittest.TestCase):
                                * (1 - P.LITERACY_INFECTION_WEIGHT * 0.35))
         self.assertAlmostEqual(m["chronic"], M.lerp_sol(11, 1.0, P.SOL_CHRONIC_AT_HIGH))
 
+    def test_reach_needs_vaccines_and_readers(self):
+        """#2234 stage 3 (spec § 4.4): infection's medicine reaches past formal care as far as reach, Modern Vaccines'
+        line x literacy: 1 - treatment x (access + (1 - access) x reach). Infection only."""
+        inp = M.Inputs(literacy=0.5, mods={P.REACH_TYPE: 0.25, P.ACCESS_TYPE: 0.0,
+                                           P.TREATMENT_TYPE["infection"]: 0.8})
+        self.assertAlmostEqual(M.reach(inp), 0.125)
+        # access 0.4: 1 - 0.8 x (0.4 + 0.6 x 0.125) = 0.62
+        self.assertAlmostEqual(M.medicine(inp, "infection"), 0.62)
+        self.assertAlmostEqual(M.medicine(inp, "chronic"), 1 - 0.4 * M.medicine_targets(inp)["chronic"])
+        self.assertAlmostEqual(M.reach(M.Inputs(literacy=0.5, mods={P.REACH_TYPE: 5.0})), 0.5, msg="the type at most 1")
+        self.assertEqual(M.reach(M.Inputs(literacy=0.9)), 0.0, "no vaccines, no reach")
+        # the drifted access, where the step holds it
+        held = dataclasses.replace(inp, medicine={"access": 0.5, "infection": 0.8, "maternal": 0.0, "chronic": 0.0})
+        self.assertAlmostEqual(M.medicine(held, "infection"), 1 - 0.8 * (0.5 + 0.5 * 0.125))
+
     def test_treatment_reaches_only_as_far_as_access(self):
         mods = {P.TREATMENT_TYPE["infection"]: 0.8}
         self.assertAlmostEqual(M.medicine(M.Inputs(mods=mods), "infection"), 1 - P.BASE_ACCESS * 0.8)

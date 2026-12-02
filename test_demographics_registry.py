@@ -874,6 +874,8 @@ def _stored(inp):
     out["te_dg_urban_share"] = float(inp.urban_share)
     out["te_dg_ph"] = (inp.public_health if inp.public_health is not None
                        else demographics_model.public_health_target(inp))
+    # #2234 stage 3: the reach the step stores, Modern Vaccines' line x the walk's literacy
+    out["te_dg_in_reach"] = demographics_model.reach(inp)
     for cause, types in P.MORTALITY_TYPES.items():
         out[f"te_dg_in_{P.CAUSE_SHORT[cause]}"] = sum(inp.mods.get(t, 0.0) for t in types)
     return out
@@ -7465,6 +7467,35 @@ class TestCauseFactorsScript(unittest.TestCase):
         got = eng.value(eng._tree(eng.values, "te_demog_f_infection_medicine_target"))
         self.assertAlmostEqual(got, target, places=9)
 
+    def test_reach_matches_the_model(self):
+        """#2234 stage 3 (spec § 4.4): infection's medicine and its target with reach, over literacy and the type."""
+        for lit in (0.0, 0.35, 0.8, 1.0):
+            for reach in (0.0, 0.25, 0.6, 1.5):
+                for held in (None, {"access": 0.5, "infection": 0.3, "maternal": 0.1, "chronic": 0.05}):
+                    inp = demographics_model.Inputs(sol=12, literacy=lit, medicine=held,
+                                                    mods={P.REACH_TYPE: reach, P.ACCESS_TYPE: 0.1,
+                                                          P.TREATMENT_TYPE["infection"]: 0.6})
+                    eng = self._eng(inp)
+                    with self.subTest(lit=lit, reach=reach, held=held is not None):
+                        self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_f_infection_medicine")),
+                                               demographics_model.medicine(inp, "infection"), places=9)
+                        self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_infection_adult")),
+                                               demographics_model.infection_adult(inp), places=9)
+                        eng.fixtures.update(_mod_fixtures(inp))
+                        target = demographics_model.medicine(dataclasses.replace(inp, medicine=None), "infection")
+                        self.assertAlmostEqual(
+                            eng.value(eng._tree(eng.values, "te_demog_f_infection_medicine_target")), target, places=9)
+
+    def test_a_state_from_before_reads_no_reach(self):
+        """A census whose last step predates stage 3 holds no te_dg_in_reach: medicine reads 1 - access x treatment
+        until the state's next step."""
+        inp = demographics_model.Inputs(sol=12, literacy=0.8, mods={P.REACH_TYPE: 0.25, P.TREATMENT_TYPE["infection"]: 0.6})
+        eng = self._eng(inp)
+        del eng.vars["te_dg_in_reach"]
+        med = demographics_model.medicine_targets(inp)
+        self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_f_infection_medicine")),
+                               1 - med["access"] * med["infection"], places=9)
+
     def test_the_inputs_store_takes_the_steps_reads(self):
         inp = demographics_model.Inputs(sol=12, literacy=0.3, turmoil=1.4, mods=dict(self.CASES[5]))
         eng = _Engine(_mod_fixtures(inp))
@@ -7472,7 +7503,7 @@ class TestCauseFactorsScript(unittest.TestCase):
         eng.call("te_demog_cause_inputs_store")
         want = _stored(inp)
         for name in ("te_dg_in_ext", "te_dg_in_work", "te_dg_in_chr", "te_dg_in_turm", "te_dg_in_crowd", "te_dg_in_sol",
-                     "te_dg_in_lit"):
+                     "te_dg_in_lit", "te_dg_in_reach"):
             self.assertAlmostEqual(eng.vars[name], want[name], places=9, msg=name)
         self.assertEqual(eng.vars["te_dg_in_turm"], 1.0, "turmoil is a 0-1 share")
 

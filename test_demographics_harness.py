@@ -1286,6 +1286,18 @@ class TestFidelity(unittest.TestCase):
         self.assertEqual(H.census_inputs(inp, got).public_health, 0.35)
         self.assertIn("te_dg_ph", H.FIDELITY_VARS)
 
+    def test_reach_comes_from_the_step_where_it_stored_it(self):
+        """#2234 stage 3: a step stores reach as the type x its literacy; census_inputs reads the type back, so the
+        model's reach is the stored figure. A census whose step stored none keeps the owner's type."""
+        inp = M.Inputs(sol=12.0, literacy=0.5, mods={P.REACH_TYPE: 0.25})
+        got = dict(self.STORED)
+        self.assertAlmostEqual(M.reach(H.census_inputs(inp, got)), 0.125)
+        got.update(te_dg_in_reach=0.18, te_dg_in_lit=0.6)
+        self.assertAlmostEqual(M.reach(dataclasses.replace(H.census_inputs(inp, got), literacy=0.6)), 0.18)
+        got.update(te_dg_in_reach=0.0, te_dg_in_lit=0.0)
+        self.assertEqual(H.census_inputs(inp, got).mods[P.REACH_TYPE], 0.0)
+        self.assertIn("te_dg_in_reach", H.FIDELITY_VARS)
+
     def test_fidelity_runs_on_the_stored_public_health(self):
         """#2234: fidelity's model reads the step's te_dg_ph, and a census from before #2234 (none stored) had no
         public-health factor, whatever the state's technologies now give."""
@@ -1418,9 +1430,20 @@ class TestLag(unittest.TestCase):
         cls.rows = H.lag_rows()
 
     def test_every_scenario_starts_a_whole_gap_behind_and_closes(self):
+        """A whole gap behind at first, less reach's share where reach changes (#2234 stage 3): reach is the step's
+        input, Modern Vaccines' line x literacy, and reaches at once what treatment the state already has; the
+        treatment itself drifts. The 1940s' share is under a hundredth of its gap."""
+        carriers = DM.load_carriers()
+        kws = {label: (b, a) for label, b, a in H.LAG_SCENARIOS}
         for label, rate, before, target, behind in self.rows:
             with self.subTest(label):
-                self.assertAlmostEqual(behind[0], target - before, places=6)
+                b, a = kws[label]
+                at_once = (target - before) - behind[0]
+                if M.reach(H.scenario_inputs(carriers, **b)) == M.reach(H.scenario_inputs(carriers, **a)):
+                    self.assertAlmostEqual(at_once, 0.0, places=6)
+                else:
+                    self.assertGreater(at_once, 0.0)
+                    self.assertLess(at_once, 0.02 * (target - before))
                 years = sorted(behind)
                 self.assertTrue(all(behind[a] >= behind[b] - 1e-9 for a, b in zip(years, years[1:])), "never widens")
                 self.assertGreaterEqual(behind[0], 0.0)

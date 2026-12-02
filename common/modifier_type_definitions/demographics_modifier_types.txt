@@ -144,6 +144,16 @@ state_public_health_add = {
 	script_only = yes
 }
 
+# #2234 stage 3: how far infection's medicine reaches past formal care, times literacy: the census's medicine for
+# infection is 1 - treatment x (access + (1 - access) x this x literacy). On Modern Vaccines. Read only by the census; a
+# release comments its carriers out (scripts/release/comment_out_census_inputs.py).
+state_medicine_reach_add = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+
 # Family Policy measures (phase 2 step 3a: docs/superpowers/archive/specs/2026-10-12-demographics-phase2-consequences-design.md
 # §3.5). Carried by the measures' country modifiers (te_demog_measure_modifiers.txt); a state's read includes its
 # country's modifiers; Pro-Natalist Policy carries a desired line of its own. The census reads them since step 3b

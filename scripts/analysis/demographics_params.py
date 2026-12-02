@@ -648,6 +648,13 @@ PUBLIC_HEALTH_URBAN_FULL = 0.6
 PUBLIC_HEALTH_MAX = 0.5
 PUBLIC_HEALTH_DRIFT = 0.05
 DEMOG_TYPES = DEMOG_TYPES + (PUBLIC_HEALTH_TYPE,)
+# Medicine past formal care (#2234 stage 3, spec § 4.4): infection's medicine is 1 - treatment x (access + (1 - access)
+# x reach), reach the type (0 to 1) x literacy: vaccination campaigns, nurses and pharmacies reach some of the people
+# the health system doesn't, as far as people read. Infection only (chronic treatment needs doctors); not wealth
+# (standard of living acts on infection twice already) and not laws (the health law is access). On Modern Vaccines;
+# the step stores it (te_dg_in_reach, te_demog_medicine_reach).
+REACH_TYPE = "state_medicine_reach_add"
+DEMOG_TYPES = DEMOG_TYPES + (REACH_TYPE,)
 
 # ---- Calibration step 3: the regional mortality gap (owner, 2026-10-12; #894) ----------------------------------------
 # docs/superpowers/archive/specs/2026-10-12-demographics-calibration-step3-design.md. Owner calls 1-3 approved 2026-10-12.
