@@ -4965,8 +4965,24 @@ def _accepted(cat: str, key: str) -> bool:
     return not _is_derived(ICONS[cat][key]) and isinstance(seed, int) and not isinstance(seed, bool)
 
 
+def _part_ok(path) -> bool:
+    """A mark's part: an entry of a part category, or a picked (accepted) icon of a cutout category."""
+    src = _ref(path)
+    if not src or src[0] not in CATEGORIES:
+        return False
+    spec = CATEGORIES[src[0]]
+    if spec.get("part"):
+        return True
+    return spec.get("mode") == "cutout" and src[1] in ICONS.get(src[0], {}) and _accepted(*src)
+
+
 def _marks_ok(marks) -> bool:
-    """Each mark is one vanilla .dds, one registry part or one drawn shape, placed on the icon."""
+    """Each mark is one vanilla .dds, one registry part or one drawn shape, placed on the icon.
+
+    A part is an entry of a part category, or a picked icon of a cutout category: an isolated object on a clear
+    ground lays on another icon as a part does, and the renderer loads either the same way (generate_icons'
+    load_mark). Organizations A2b's two petition alerts are the union hall with the firms' parchment and hourglass.
+    """
     if not isinstance(marks, list):
         return False
     for m in marks:
@@ -4975,7 +4991,7 @@ def _marks_ok(marks) -> bool:
             return False
         if "icon" in m and not _is_gfx_path(m["icon"], (".dds",)):
             return False
-        if "part" in m and not (_ref(m["part"]) and CATEGORIES[_ref(m["part"])[0]].get("part")):
+        if "part" in m and not _part_ok(m["part"]):
             return False
         if "draw" in m and (m["draw"] not in DRAWN_MARKS or m.get("colour", "red") not in MARK_COLOURS
                             or m.get("dir", "down") not in ("up", "down", "left", "right")
