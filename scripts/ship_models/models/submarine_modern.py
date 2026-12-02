@@ -277,6 +277,16 @@ def build_base(kit, hull):
     revolve(b, [(0.128, 2.74), (0.140, 2.81), (0.131, 2.97), (0.118, 3.07), (0.111, 3.07), (0.114, 2.97),
                 (0.120, 2.81)], 16, "wall")
 
+    # wide-aperture sonar arrays: three flat panels a side, astride the waterline
+    theta = math.acos((0.0 - ZC) / R)
+    for side in (1, -1):
+        n = Vector((side * math.sin(theta), 0.0, math.cos(theta)))
+        up = Vector((-side * math.cos(theta), 0.0, math.sin(theta)))
+        for yc in (-1.65, -0.70, 0.25):
+            centre = Vector((side * R * math.sin(theta), yc, ZC + R * math.cos(theta))) - n * 0.004
+            b.plate(centre, (0, side, 0), up, [(-0.31, -0.042), (0.31, -0.042), (0.31, 0.042), (-0.31, 0.042)],
+                    0.010, "vls")
+
     # bridge cockpit at the sail's forward top
     b.box(-0.024, 0.024, -1.618, -1.552, SAIL_TOP - 0.004, SAIL_TOP + 0.003, "dark")
 

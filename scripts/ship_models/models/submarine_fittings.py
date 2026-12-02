@@ -110,18 +110,19 @@ def build_lo_sail(kit):
     narrow_bake_margin(kit, 2)          # the pack gap at 512 px is 2
     b = kit.Builder()
 
-    def plan(nose, half, tail, shoulder_fwd, shoulder_aft, taper):
-        return [(0.0, nose), (taper, shoulder_fwd - 0.08), (half, shoulder_fwd), (half, shoulder_aft),
-                (taper * 0.8, shoulder_aft + 0.11), (0.0, tail),
-                (-taper * 0.8, shoulder_aft + 0.11), (-half, shoulder_aft), (-half, shoulder_fwd),
-                (-taper, shoulder_fwd - 0.08)]
+    def plan(port):
+        """A CCW plan from its port half, nose to tail (x, y)."""
+        return port + [(-x, y) for x, y in reversed(port[1:-1])]
 
+    # each ring stays clear of the base's sail at its height (its fillet, its band at 0.545 to
+    # 0.58 and its top at 0.62): the forward facet is placed by the sail's NACA thickness
     rings = [
-        (0.07, plan(-0.50, 0.120, 0.40, -0.12, 0.24, 0.100)),
-        (0.20, plan(-0.44, 0.105, 0.37, -0.10, 0.22, 0.086)),
-        (0.575, plan(-0.335, 0.071, 0.31, -0.10, 0.18, 0.050)),
-        (0.605, plan(-0.326, 0.069, 0.305, -0.10, 0.18, 0.048)),
-        (0.66, plan(-0.32, 0.066, 0.30, -0.10, 0.18, 0.046)),
+        (0.07, plan([(0, -0.52), (0.100, -0.30), (0.125, -0.12), (0.125, 0.24), (0.080, 0.35), (0, 0.41)])),
+        (0.20, plan([(0, -0.46), (0.088, -0.28), (0.110, -0.10), (0.110, 0.22), (0.070, 0.33), (0, 0.38)])),
+        (0.575, plan([(0, -0.36), (0.058, -0.22), (0.075, -0.08), (0.075, 0.18), (0.045, 0.27), (0, 0.31)])),
+        (0.605, plan([(0, -0.352), (0.056, -0.218), (0.073, -0.08), (0.073, 0.178), (0.044, 0.266),
+                      (0, 0.305)])),
+        (0.66, plan([(0, -0.34), (0.053, -0.215), (0.070, -0.08), (0.070, 0.175), (0.042, 0.26), (0, 0.30)])),
     ]
     loft(b, rings, ["vls", "vls", "mark", "vls"], top_category="deck")
     # a flush hatch and the bridge's cover on the roof
