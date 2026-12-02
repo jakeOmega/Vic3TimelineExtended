@@ -92,23 +92,25 @@ LOCATORS = {
     "ciws_l": (0.38, -0.70, 0.76),
     "ciws_r": (-0.38, 0.99, 0.76),
     "ram_aft": (0.0, 2.62, 0.86, 180),
-    "uav_deck_l": (0.32, 3.24, 0.50),
-    "uav_deck_r": (-0.32, 3.24, 0.50),
-    "heli_deck": (0.0, 3.98, 0.50),
+    "uav_deck_l": (0.32, 3.24, 0.508),
+    "uav_deck_r": (-0.32, 3.24, 0.508),
+    "heli_deck": (0.0, 3.98, 0.512),
     "gun_aft": (0.0, 5.80, 0.50, 180),
 }
-# Which part stands on which locator while the ship is baked (ambient occlusion only), and in
-# --preview. te_ciws stands in for the RAM launcher until the attachments set has it; the
-# aircraft are left out until then.
+# Which part stands on which locator while the ship is baked (ambient occlusion only): the
+# mounts both ship types share. gun_aft is left out, since it carries a gun on one type and a
+# drone on the other, and a gun's baked shadow would lie under the drone. te_ciws stands in for
+# the RAM launcher until the attachments set has it.
 MOUNTS = {
-    "gun_fore": "te_gun_naval_127", "gun_aft": "te_gun_naval_127",
+    "gun_fore": "te_gun_naval_127",
     "ram_fore": "te_ciws", "ram_aft": "te_ciws", "ciws_l": "te_ciws", "ciws_r": "te_ciws",
 }
+# Each ship type's mounts, for --preview (gen_fleet_entities.MODELS says what the game mounts).
+# The aircraft (te_uav on gun_aft, uav_deck_l and uav_deck_r; te_helicopter on heli_deck) join
+# the swarm vessel's list when the attachments set has them.
 VARIANTS = {
-    "swarm": {
-        "gun_fore": "te_gun_naval_127",
-        "ram_fore": "te_ciws", "ram_aft": "te_ciws", "ciws_l": "te_ciws", "ciws_r": "te_ciws",
-    },
+    "air_defense": {**MOUNTS, "gun_aft": "te_gun_naval_127"},
+    "swarm": dict(MOUNTS),
 }
 
 
@@ -183,19 +185,27 @@ def vls(b, x_half, y0, y1, cols, rows):
                   z_top, z_top + 0.006, "hatch")
 
 
-def stack(b, xc, y0, y1, half_w, z0, h):
-    """A tall raked stack with a band in the country's color and three exhaust pipes in a row."""
+def stack(kit, b, xc, y0, y1, half_w, z0, h):
+    """A tall raked stack: a band in the country's color, a sooted top and three exhaust pipes
+    in a row, louvres low on both sides."""
     plan = [(xc + half_w, y0), (xc + half_w, y1), (xc - half_w, y1), (xc - half_w, y0)]
-    slope, rake_ = 0.07, 0.10
-    band = z0 + h - 0.15
-    b.stacked_prism(plan, [(z0, band, "wall"), (band, band + 0.06, "mark"), (band + 0.06, z0 + h, "wall")],
-                    slope=slope, rake=rake_, top_category="dark")
+    slope, rake_ = 0.05, 0.10
+    band = z0 + h - 0.24
+    b.stacked_prism(plan, [(z0, band, "wall"), (band, band + 0.06, "mark"), (band + 0.06, z0 + h - 0.08, "wall"),
+                           (z0 + h - 0.08, z0 + h, "dark")], slope=slope, rake=rake_, top_category="dark")
     ztop = z0 + h
     yc = (y0 + y1) / 2 + rake_ * h
     half_l = (y1 - y0) / 2 - slope * h - 0.03
     for k in (-1, 0, 1):
         y = yc + k * half_l * 0.64
-        b.cylinder((xc, y, ztop - 0.02), (xc, y + 0.012, ztop + 0.07), 0.046, 0.044, 10, "dark")
+        b.cylinder((xc, y, ztop - 0.02), (xc, y + 0.014, ztop + 0.10), 0.042, 0.040, 10, "dark")
+    old, b.detail = b.detail, True
+    for side in (1, -1):
+        for z in (z0 + 0.13, z0 + 0.25):
+            x = xc + side * (half_w - slope * (z - z0))
+            y = (y0 + y1) / 2 + rake_ * (z - z0)
+            wall_plate(kit, b, (side, 0, slope), (x, y, z), (y1 - y0) * 0.55, 0.07, "dark", rim="wall")
+    b.detail = old
 
 
 def director(b, x, y, z, facing, r=0.062):
@@ -310,11 +320,7 @@ def build_base(kit, hull):
     b = kit.Builder()
     surface = kit.Surface(hull)
 
-    # forecastle: breakwater and jackstaff
-    yb = -4.98
-    z_bw = deck_at(yb)
-    b.prism([(0.0, yb - 0.09), (0.26, yb + 0.06), (0.26, yb + 0.09), (0.0, yb - 0.06), (-0.26, yb + 0.09),
-             (-0.26, yb + 0.06)], z_bw - 0.03, z_bw + 0.045, "wall", top_category="wall")
+    # forecastle: jackstaff
     z = deck_at(-6.33)
     b.cylinder((0, -6.33, z - 0.01), (0, -6.30, z + 0.20), 0.008, 0.005, 6, "mast")
 
@@ -380,8 +386,11 @@ def build_base(kit, hull):
     director(b, -0.24, -1.30, 1.30, -1)
 
     # stacks, offset from the centreline as on the ships of the class
-    stack(b, -0.06, -1.00, -0.40, 0.19, 0.76, 0.64)
-    stack(b, 0.06, 0.72, 1.26, 0.19, 0.76, 0.58)
+    stack(kit, b, -0.06, -1.00, -0.40, 0.17, 0.76, 0.76)
+    stack(kit, b, 0.06, 0.72, 1.26, 0.17, 0.76, 0.70)
+    # ventilator housings on the waist's roof
+    for x0, x1, y0, y1 in ((-0.22, -0.08, -0.16, 0.08), (0.08, 0.22, 0.20, 0.44)):
+        b.box(x0, x1, y0, y1, 0.755, 0.84, "wall", top_category="roof", inset=0.008)
 
     # boats on cradles beside the waist
     for side in (1, -1):
@@ -466,6 +475,11 @@ def build_base(kit, hull):
         for y in (-2.35, -1.55, -0.62, 0.90, 1.70):
             wall_plate(kit, b, (side, 0, 0.094), (side * 0.485, y, 0.60), 0.055, 0.14, "door")
         wall_plate(kit, b, (side, 0, 0.06), (side * 0.333, 0.56, 0.60), 0.055, 0.14, "door")
+        for y in (-1.95, -0.95, 1.30, 2.05):  # ventilation louvres
+            wall_plate(kit, b, (side, 0, 0.094), (side * 0.481, y, 0.66), 0.11, 0.05, "dark", rim="wall")
+        # the ventilator housing on this side of the waist: louvres on its outboard face
+        wall_plate(kit, b, (side, 0, 0.094), (side * 0.216, -0.04 if side < 0 else 0.32, 0.80), 0.16, 0.04, "dark",
+                   rim="wall")
         for y in (2.42, 2.78):
             wall_plate(kit, b, (side, 0, 0.07), (side * 0.507, y, 0.62), 0.055, 0.14, "door")
         wall_plate(kit, b, (side, 0, 0.10), (side * 0.405, -1.42 if side < 0 else -1.90, 0.88), 0.055, 0.14,
@@ -648,8 +662,8 @@ def procedural(nt_kit):
                          math_node(nt, "MULTIPLY", sep.outputs["X"], nrm.outputs["Y"]))
 
     def hull_detail(nt, base):
-        out = lines(nt, base, axis("Z"), 7.5, 0.035, 0.84)       # strakes
-        out = lines(nt, out, axis("Y"), 1.3, 0.010, 0.86)        # plate butts
+        out = lines(nt, base, axis("Z"), 6.0, 0.07, 0.86)        # strakes, about 2 m apart
+        out = lines(nt, out, axis("Y"), 1.3, 0.02, 0.86)         # plate butts
         sep = sep_position(nt)
         grime = nt.nodes.new("ShaderNodeMapRange")              # sea staining above the waterline
         nt.links.new(sep.outputs["Z"], grime.inputs["Value"])
@@ -670,7 +684,7 @@ def procedural(nt_kit):
         m = nt.nodes.new("ShaderNodeMath")
         m.operation = "MULTIPLY_ADD"
         nt.links.new(along_wall(nt, sep), m.inputs[0])
-        m.inputs[1].default_value = 13.0
+        m.inputs[1].default_value = 10.0  # about 1.3 m panes
         m.inputs[2].default_value = 0.5
         lt = math_node(nt, "LESS_THAN", math_node(nt, "FRACT", m.outputs[0]), 0.24)
         mix = nt.nodes.new("ShaderNodeMix")
@@ -679,6 +693,11 @@ def procedural(nt_kit):
         nt.links.new(base, mix.inputs["A"])
         nt.links.new(frame.outputs[0], mix.inputs["B"])
         return mix.outputs["Result"]
+
+    def panel_detail(nt, base):
+        """The radar face's array of elements: a fine grid."""
+        out = lines(nt, base, axis("Z"), 22.0, 0.10, 0.86)
+        return lines(nt, out, along_wall, 22.0, 0.10, 0.86)
 
     def door_detail(nt, base):
         return lines(nt, base, axis("Z"), 60.0, 0.25, 0.86)
@@ -702,4 +721,4 @@ def procedural(nt_kit):
         return scale(nt, out, k.outputs[0])
 
     return {("hull", "albedo"): hull_detail, ("deck", "albedo"): deck_detail, ("wall", "albedo"): wall_detail,
-            ("glass", "albedo"): glass_detail, ("door", "albedo"): door_detail}
+            ("glass", "albedo"): glass_detail, ("door", "albedo"): door_detail, ("panel", "albedo"): panel_detail}
