@@ -18,8 +18,11 @@ definition it can name. It fails on:
     discrimination trait key (a heritage, a language, a tradition, a trait group) as a value or as a block's key (a
     `switch` case); a people named through a country (`is_primary_culture_of = c:JAP`, `c:JAP.religion`); a
     `$CULTURE$` or `$RELIGION$` parameter (any parameter whose name holds CULTURE or RELIGION, at a definition or a
-    call); a culture or religion stored (a variable, a list or a saved scope) other than from the pop being iterated
-    or, as § 14's slot key `te_pa_mai<n>_who`, from the movement's own link; and, wherever in the mod one of them is
+    call); a culture or religion stored (a variable, a list or a saved scope) other than from the pop being iterated,
+    as § 14's slot key `te_pa_mai<n>_who` from the movement's own link, or as a display copy for a ledger line's or a
+    row's text (`te_pa_l_who`, `te_pa_r_who`, § 21.13, wherever the ledger or the row is written: a state action's
+    line too); a display copy read by any script but the customizable localization (`a_display`); and, wherever in
+    the mod one of them is
     called, a call that hands it a culture or religion (a literal, a key, or a value read through a culture or
     religion link);
 (b) in a state action (the `te_pa_osa_*` scripted GUIs and effects, a scripted GUI, button, decision or interaction
@@ -65,8 +68,9 @@ It **fails closed** on a vanilla name the snapshot cannot resolve: an event the 
 resolves to a name no definition and no engine effect, trigger, iterator or link has (the engine's names from the
 committed summaries of its docs, `docs/engine/effects_summary.txt`, `triggers_summary.txt`,
 `event_targets_summary.txt`); a call written plainly (`x = yes`, or a block with `$X$`-style arguments) that names
-nothing the mod, the snapshot or the engine has, outside the engine's argument keys (CALL_FORM_ARGS): a helper a stale
-snapshot lacks; and an entity an action starts that nothing defines or that is named through a scope.
+nothing the mod, the snapshot or the engine has, outside the engine's argument keys (CALL_FORM_ARGS) and an event's,
+a button's or a journal entry's own fields: a helper a stale snapshot lacks; and an entity an action starts that
+nothing defines or that is named through a scope.
 
 **Modifiers** (#2258): for every `add_modifier` and `add_enactment_modifier` (every scope's, timed or not) and every
 journal entry's `modifiers_while_active` reached from a state action or the organizations' own doing, the static
@@ -184,6 +188,12 @@ ARG_ACTS = ("kill_population", "add_radicals", "add_loyalists", "create_mass_mig
 # The slot key of § 14 (`te_pa_mai<n>_who`): a culture or religion stored from the movement's own link, which § 13.4
 # (d) allows an effect to store, and a verb to read (its people's homeland states).
 SLOT_KEY = re.compile(r"^te_pa_mai(?:\d+|\$[A-Za-z0-9_]+\$)_who$")
+# The display copies of an organization's people (§ 21.13: a ledger entry copies `[Who]` when written, so a line of a
+# disbanded movement still renders; § 21.10: the row shows it): a culture or religion stored for the text alone,
+# from the movement's own link or the slot key, wherever the ledger or the row is written (a state action's line
+# included). No script may read one (`a_display`): only loc and the GUI do, so a copy never selects anyone.
+DISPLAY_KEYS = ("te_pa_l_who", "te_pa_r_who")
+DISPLAY_WORD = re.compile(r"(?<![A-Za-z0-9_])te_pa_[lr]_who(?![A-Za-z0-9_])")
 # (c) the tests that take a culture or religion: in a verb, one may compare only with its own movement's people or
 # the iterated pop's (a link through culture or religion), never with a bare saved scope or variable, which may hold
 # any people at all
@@ -341,6 +351,7 @@ class Flag:
     definition: str
     message: str
     exemption: dict | None = None
+
 
 
 @dataclass(frozen=True)
@@ -1077,6 +1088,9 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
         body = node.value
         nodes = body if isinstance(body, list) else [Node("value", "=", body, node.line)]
         for n, _anc in walk(nodes):
+            # an event's, a button's or a journal entry's own fields (`hidden = yes`, `can_revolution_inherit = yes`,
+            # `complete = { NOT = { ... } }`) are not calls; what their blocks hold is
+            field = not _anc and _kind in ("event", "sgui", "je")
             for ev in _event_ids(n):
                 ev2 = _subst(ev, argd)
                 if "$" not in ev2 and ev2 not in events:
@@ -1114,11 +1128,13 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
                         unresolved(name, rel, n.line, site,
                                    f"calls `{w2}` (`{w}` with its arguments), which no definition of the mod or "
                                    "vanilla and no engine effect, trigger, iterator or link has")
-                    elif (engine is not None and is_key and w2 not in engine and w2 not in CALL_FORM_ARGS
-                          and w2 not in CONTROL_KEYS and not w2.isupper() and not re.search(r"[:.@]", w2)
-                          and not w2.lstrip("-").replace(".", "").isdigit()
-                          and (n.value in ("yes", "no") or (isinstance(n.value, list)
-                                                            and any(c.key and c.key.isupper() for c in n.value)))):
+                    elif (engine is not None and is_key and not field and w2 not in engine
+                          and w2 not in CALL_FORM_ARGS and w2 not in CONTROL_KEYS and not w2.isupper()
+                          and not re.search(r"[:.@]", w2) and not w2.lstrip("-").replace(".", "").isdigit()
+                          # a call's `$X$` argument, never a trigger's AND, OR or NOT (`show_as_unavailable = {
+                          # NOT = { ... } }` is an engine field, not a call)
+                          and (n.value in ("yes", "no") or (isinstance(n.value, list) and any(
+                              c.key and c.key.isupper() and c.key not in CONTROL_KEYS for c in n.value)))):
                         unresolved(name, rel, n.line, site,
                                    f"calls `{w2}`, which no definition of the mod or vanilla (the snapshot) and no "
                                    "engine effect, trigger, iterator or link has: a vanilla helper the snapshot "
@@ -1329,6 +1345,15 @@ def _slot_store(n: Node, pop_saved: set) -> bool:
     return True
 
 
+def _display_store(n: Node | None) -> bool:
+    """Whether a store is a display copy (DISPLAY_KEYS): a culture or religion kept for a ledger line's or a row's
+    text, which no script reads (`display_reads`)."""
+    if n is None or n.key not in STORE_EFFECTS or not isinstance(n.value, list):
+        return False
+    names = [c.value for c in n.value if c.key == "name" and isinstance(c.value, str)]
+    return bool(names) and all(x in DISPLAY_KEYS for x in names)
+
+
 def _law_of(value) -> str | None:
     """The law an effect names (`law_type:<law>`), or None when it names one only through a scope or a variable."""
     if not isinstance(value, str):
@@ -1375,9 +1400,12 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
                      else f"a people named through a country, `{w}`")
         in_pop = any(a.key and POP_ITER.match(a.key) for a in anc)
         if n.key in STORE_EFFECTS and not in_pop:
-            if any(_has_identity_link(w) for w in _value_text(n)) and not _slot_store(n, pop_saved):
+            if any(_has_identity_link(w) for w in _value_text(n)) and not _slot_store(n, pop_saved) \
+                    and not _display_store(n):
                 flag(n, "a_stored", f"a culture or religion stored with `{n.key}` (only the slot key "
-                                    "`te_pa_mai<n>_who`, from the movement's own `culture` or `religion`, may be)")
+                                    "`te_pa_mai<n>_who`, from the movement's own `culture` or `religion`, and a "
+                                    "display copy for a ledger line's or a row's text, `te_pa_l_who` or "
+                                    "`te_pa_r_who`, which no script reads, may be)")
         if n.key in SAVE_SCOPE and not in_pop and anc:
             holder = anc[-1].key or ""
             if holder in IDENTITY_LINKS or _has_identity_link(holder) or "culture" in holder or "religion" in holder \
@@ -1387,7 +1415,9 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
         if state:
             if n.key in IDENTITY_ARGS or (n.key and IDENTITY_NAME.search(n.key) and not n.key.startswith("te_")):
                 flag(n, "b_arg", f"a culture, religion, homeland or acceptance reading in a state action, `{n.key}`")
-            elif isinstance(n.value, str) and _has_identity_link(n.value):
+            elif isinstance(n.value, str) and _has_identity_link(n.value) and not (
+                    n.key == "value" and anc and _display_store(anc[-1])):
+                # (a display copy is kept for the text, wherever the ledger or the row is written)
                 flag(n, "b_arg", f"a value read through a culture or religion link in a state action, "
                                  f"`{n.key} = {n.value}`")
             if n.key and n.key.startswith(STATE_FORBIDDEN):
@@ -1447,6 +1477,34 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
                                         "limit above it: an organization's verb may select by acceptance status "
                                         "only (inside the pop iterator, the pop's own culture and religion)")
     return flags
+
+
+def display_reads(defs, vanilla: set[str], others) -> list[Flag]:
+    """(a) A display copy (DISPLAY_KEYS) read by script anywhere in the mod: `var:te_pa_l_who`, or the name handed
+    to a helper that reads `var:$X$` with it. Storing, testing that it is set and removing it are not reads; the
+    customizable localization, which writes the text, may read it."""
+    out: list[Flag] = []
+    items = [(name.split("#")[0], rel, node.value) for name, (kind, rel, node) in defs.items()
+             if name not in vanilla and kind != "entity" and isinstance(node.value, list)]
+    items += [(top.key or rel, rel, [top]) for rel, nodes in others
+              if not rel.replace("\\", "/").startswith("common/customizable_localization") for top in nodes]
+    for name, rel, body in items:
+        for n, anc in walk(body):
+            for w in (n.key, n.value if isinstance(n.value, str) else None):
+                if not w or not DISPLAY_WORD.search(w):
+                    continue
+                if (n.key == "name" and anc and anc[-1].key in STORE_EFFECTS) or \
+                        n.key in ("remove_variable", "has_variable"):
+                    continue
+                if w == n.value and n.key and n.key.isupper() and anc and anc[-1].key in defs:
+                    callee = defs[anc[-1].key][2].value
+                    if not any(f"var:${n.key}$" in x for x in _words(callee if isinstance(callee, list) else [])):
+                        continue
+                out.append(Flag(rel, n.line, "a_display", name,
+                                f"`{n.key} = {n.value if isinstance(n.value, str) else '{ ... }'}` reads a display "
+                                "copy of a people (`te_pa_l_who`, `te_pa_r_who`): it is kept for the text alone, "
+                                "and only loc and the GUI may read it"))
+    return out
 
 
 def _modifier_calls(node: Node) -> list[tuple[Node, str | None]]:
@@ -1799,6 +1857,8 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
             elif (worse == "above" and figure > bound) or (worse == "below" and figure < bound):
                 result.flags.append(Flag(rel, node.line, "c_line", name,
                                          f"`{line_name}` is {figure:g}, {worse} {bound}"))
+    # (a) a display copy of a people read by script, anywhere in the mod
+    result.flags.extend(display_reads(defs, vanilla, others))
     # (a) every call of one of the organizations' own definitions, wherever it is
     result.flags.extend(check_calls(defs, {r for r in roots if defs[r][0] != "event"}, keys, mod_path,
                                     vanilla=vanilla, others=others))

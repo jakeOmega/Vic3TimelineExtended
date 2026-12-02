@@ -11,8 +11,9 @@ parameter, a stored identity; in a state action an identity argument, a move, ki
 a citizenship law; in a verb an identity argument or a removal outside the acceptance lines, and lines past their
 bounds), reached through a helper or an event as well as at a root, and each evasion of the first version its review
 found (PR #2249); it passes a fixture of each allowed form (a read in a trigger, an identity from the iterated pop in
-the engine's own scopes, a verb's selection by acceptance, a state action's general form, the lines at their bounds);
-the repository passes; and its registry entry takes no comment and fails CI.
+the engine's own scopes, a verb's selection by acceptance, a state action's general form, the lines at their bounds)
+and of each form the over-firing battery of 2026-12-02 found it wrongly flagged; the repository passes; and its
+registry entry takes no comment and fails CI.
 
 Run: .venv/bin/python -m pytest test_pa_identity_audit.py -q
 """
@@ -500,6 +501,103 @@ te_pa_rok_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }
 }
 
 
+# The over-firing check of 2026-12-02 (the owner: "does it now over-fire? I.e. if you have it run 20 legitimate cases,
+# does it flag any?"): of 40 legitimate cases of slices A2b to E laid on the organizations' script, three flagged, each
+# the audit's fault; their forms pass now. A display copy of the organization's people for a ledger line's and a row's
+# text (§ 21.13), written from a state action's line; a journal entry's, a button's and an event's own fields
+# (`can_revolution_inherit = yes`, `complete = { NOT = { ... } }`, `is_valid = { OR = { ... } }`,
+# `show_as_unavailable = { NOT = { ... } }`), which the fail-closed check read as calls of helpers nothing defines.
+LEGIT = {
+    "common/scripted_effects/lg_effects.txt": """
+te_pa_osa_lg_ban = { save_scope_as = te_pa_act_firm te_pa_lg_ledger_line = yes te_pa_lg_row = yes }
+te_pa_lg_ledger_line = {
+	save_scope_as = te_pa_l_actor
+	owner = {
+		if = {
+			limit = { scope:te_pa_l_actor = { has_variable = te_pa_org_slot } }
+			set_variable = { name = te_pa_l_who value = scope:te_pa_l_actor.culture }
+		}
+	}
+}
+te_pa_lg_row = {
+	owner = { set_variable = { name = te_pa_r_who value = var:te_pa_mai1_who } }
+	if = { limit = { has_variable = te_pa_r_who } remove_variable = te_pa_r_who }
+}
+""",
+    "common/journal_entries/lg_journal.txt": """
+te_pa_org_lg_je = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_internal_affairs
+	is_shown_when_inactive = { always = yes }
+	possible = { always = yes }
+	complete = { NOT = { has_variable = te_pa_lg_armed } }
+	invalid = { OR = { has_variable = te_pa_lg_off is_ai = yes } }
+	can_revolution_inherit = yes
+	can_deactivate = yes
+	should_be_pinned_by_default = yes
+	transferable = no
+	weight = 100
+}
+""",
+    "common/scripted_guis/lg_guis.txt": """
+te_pa_osa_lg_sgui = {
+	scope = country
+	is_shown = { NOT = { has_variable = te_pa_lg_off } }
+	is_valid = { OR = { has_variable = te_pa_lg_armed is_ai = no } }
+	effect = { set_variable = te_pa_lg_done }
+}
+""",
+    "events/lg_events.txt": """
+namespace = te_pa_org
+te_pa_org.940 = {
+	type = country_event
+	placement = root
+	title = te_pa_org.940.t
+	desc = te_pa_org.940.d
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	duration = 3
+	cooldown = { months = 1 }
+	trigger = { NOT = { has_variable = te_pa_lg_off } }
+	option = {
+		name = te_pa_org.940.a
+		show_as_unavailable = { NOT = { has_variable = te_pa_lg_armed } }
+		highlighted_option = yes
+		set_variable = te_pa_lg_done
+		ai_chance = { base = 1 }
+	}
+}
+""",
+}
+# ... and what stays caught beside them: a display copy read by script, directly or by a helper handed its name; a
+# helper nothing defines, called inside a journal entry's field or an event's option, plainly or with an argument.
+LEGIT_LIMITS = {
+    "common/scripted_effects/ll_effects.txt": """
+te_pa_orgv_ll_read = { owner = { random_scope_state = { limit = { is_homeland = owner.var:te_pa_l_who } add_modifier = { name = te_pa_ll_mod years = 1 } } } }
+te_pa_orgv_ll_copy = { te_pa_ll_copy_from = { FROM = te_pa_r_who } }
+te_pa_ll_copy_from = { set_variable = { name = te_pa_ll_x value = owner.var:$FROM$ } }
+""",
+    "common/static_modifiers/ll_modifiers.txt": "te_pa_ll_mod = { icon = gfx/x.dds state_tax_collection_mult = -0.1 }\n",
+    "common/journal_entries/ll_journal.txt": """
+te_pa_org_ll_je = {
+	group = je_group_internal_affairs
+	complete = { NOT = { te_pa_ll_missing_trigger = yes } }
+}
+""",
+    "events/ll_events.txt": """
+namespace = te_pa_org
+te_pa_org.941 = {
+	type = country_event
+	option = { name = te_pa_org.941.a te_pa_ll_missing_effect = yes te_pa_ll_missing_call = { WHO = 1 } }
+}
+""",
+}
+EXPECTED_LEGIT_LIMITS = {
+    ("te_pa_orgv_ll_read", "a_display"), ("te_pa_orgv_ll_read", "c_select"),
+    ("te_pa_orgv_ll_copy", "a_display"),
+    ("te_pa_org_ll_je", "v_unresolved"),
+    ("te_pa_org.941", "v_unresolved"),
+}
+
 # The modifier types that act by kind of people, and some that do not although their names come close (the audit's
 # list, `acts_by_kind`; the full list is `kind_modifier_types`).
 KIND_TYPES = (
@@ -690,6 +788,17 @@ class ReviewOfExtensionTest(unittest.TestCase):
         found = audit_mod._script_act_by_kind(names["enslave_discriminated_farm_workers"].value, defs,
                                               callable_names, {})
         self.assertIn("change_poptype", found or "")
+
+
+class OverFiringTest(unittest.TestCase):
+    """2026-12-02: the forms of the over-firing battery that flagged, each the audit's fault, pass; what stays caught
+    beside them fails."""
+
+    def test_the_battery_forms_pass(self):
+        self.assertEqual(flags_of(LEGIT), set())
+
+    def test_what_stays_caught_beside_them(self):
+        self.assertEqual(flags_of(LEGIT_LIMITS), EXPECTED_LEGIT_LIMITS)
 
 
 class RepositoryTest(unittest.TestCase):
