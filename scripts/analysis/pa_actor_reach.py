@@ -1037,7 +1037,16 @@ class Reach:
     # -- definitions --------------------------------------------------------
     def run(self, roots: dict) -> list:
         for name, scope in roots.items():
-            self.call(name, "MA" if scope == MOVEMENT else scope, {}, [])
+            sc = "MA" if scope == MOVEMENT else scope
+            site = walk_root(self.m, name)
+            if site is not None:
+                # a walk's body (the chassis's sibling walks, § 7.3): entered with its element as THIS. Only the body
+                # runs on the movement, so the definition that holds it is not counted as reached: what that definition
+                # writes elsewhere (te_pa_teardown removes a firm's te_pa_n_failing) must not pass a read of it on the
+                # movement's path as written (reach_findings' data-bound rule)
+                self.walk(site[1].block or [], sc, [sc], {}, [name])
+            else:
+                self.call(name, sc, {}, [])
         return list(self.findings.values())
 
     def call(self, name: str, scope: str, args: dict, chain: list):
@@ -1326,6 +1335,56 @@ def movement_bound(m: Model, name: str, _cache: dict = {}) -> bool:
             found = Reach(m, "movement").run({name: MOVEMENT})
             _cache[key] = any(f.kind in ("direct", "walker") for f in found)
     return _cache[key]
+
+
+WALK_ROOT = re.compile(r"^(\S+)@((?:every|any|random|ordered)_\w+)#(\d+)$")
+
+
+def walk_root(m: Model, name: str):
+    """(definition, node) for a root that names a walk's body, ``<definition>@<iterator>#<n>``: the n-th (from 1) block
+    of that iterator in the definition, in the order the text holds them; None for a plain definition's name or a site
+    the definition does not hold. A chassis slice's sibling walk (``te_pa_monthly@every_political_movement#1``) is
+    rooted this way, so its body is walked with a movement actor as THIS."""
+    mm = WALK_ROOT.match(name)
+    if not mm:
+        return None
+    d = m.get(mm.group(1))
+    if d is None:
+        return None
+    want, n = mm.group(2), int(mm.group(3))
+    found = []
+
+    def rec(nodes):
+        for c in nodes or []:
+            if c.key == want and isinstance(c.val, list):
+                found.append(c)
+            if isinstance(c.val, list):
+                rec(c.val)
+    rec(d.node.block)
+    return (d, found[n - 1]) if 0 < n <= len(found) else None
+
+
+def root_defined(m: Model, name: str) -> bool:
+    """A root names a definition, or a walk's body a definition holds (``walk_root``)."""
+    if WALK_ROOT.match(name):
+        return walk_root(m, name) is not None
+    return m.get(name) is not None
+
+
+def movement_walks(m: Model) -> dict:
+    """{definition: {iterator: count}} of the walks over a country's political movements in the Private Actors
+    definitions: the chassis's sibling walks and the firms' own reads of movements (movement money)."""
+    out: dict[str, collections.Counter] = {}
+    for d in m.pa_defs:
+        def rec(nodes):
+            for c in nodes or []:
+                if c.key in ("every_political_movement", "any_political_movement", "random_political_movement",
+                             "ordered_political_movement"):
+                    out.setdefault(d.name, collections.Counter())[c.key] += 1
+                if isinstance(c.val, list):
+                    rec(c.val)
+        rec(d.node.block)
+    return out
 
 
 def reach_findings(m: Model, roots: dict) -> list:

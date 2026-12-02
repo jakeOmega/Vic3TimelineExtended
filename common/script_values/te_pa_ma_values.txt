@@ -71,6 +71,15 @@ te_pa_ma_dues_quarter = {
 }
 
 # ---------------------------------------------------------------------------
+# The voice (te_pa_ma_turn, S2)
+# ---------------------------------------------------------------------------
+
+# Character scope, a supporting character of a movement actor: its popularity (-100 to 100, the engine's popularity
+# link, as vanilla's company_values.txt reads an executive's), the order the turn picks its voice by: its most popular
+# supporting character (ordered_supporting_character), whose temperament is the movement's (te_pa_gen_ma_temper_<axis>).
+te_pa_ma_voice_order = { value = popularity }
+
+# ---------------------------------------------------------------------------
 # Health: the condition (te_pa_cond's scale, written by S2's turn)
 # ---------------------------------------------------------------------------
 
