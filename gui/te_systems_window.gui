@@ -34,9 +34,8 @@
 ###                             vanilla's default_block_window where vanilla's
 ###                             side panels sit
 ### te_systems_window_fullscreen  the full screen: vanilla's
-###                             fullscreen_block_window copy at the origin, in
-###                             a root that is always up so the frame's own
-###                             visible is read while the window is closed
+###                             fullscreen_block_window copy at the origin, up
+###                             while the window is open full screen
 ###
 ### STATE. All three are client-side GetVariableSystem values (never saved):
 ###   com_open_window = te_systems_window   the window is open. The key is the
@@ -66,7 +65,7 @@
 ### GATES, outermost first, so nothing inside a closed one is evaluated:
 ###   the played country (GetMetaPlayer.GetPlayedOrObservedCountry.IsValid, and
 ###   not observer mode, where GetPlayer is empty); then, for the window, its open
-###   state on the root (the full screen's, with the width, on its frame) and
+###   state on the root (the full screen's, with the width, on its own root) and
 ###   each tab's content only while that tab is shown
 ###   (§8 test 3, whether a hidden scripted widget stops updating, is untested);
 ###   then per system the scope-free gate on a parent and the
@@ -536,13 +535,16 @@ widget = {
 ### ==========================================================================
 ### THE FULL SCREEN (registered: te_systems_window_fullscreen), while
 ### te_systems_window_wide is set and the window is open. A root of its own,
-### always up, so the frame's visible, which carries the whole gate, is read
-### every frame while the window is closed. Inside the window's root it went
-### unread while the root was hidden, so the frame was still at its default,
-### shown, when the window first opened, and in Side Panel mode the full screen
-### flickered over the screen before it was read. An instant _hide did not
-### cure that (owner, 2026-12-02; gotcha #56). Registered after the window's
-### root, so it draws over the side panel if both are ever up at once.
+### the whole gate on the root's visible and none on the frame, so the frame
+### shows exactly while its root does. Inside the window's root, gated on the
+### width alone, the frame was still at its default, shown, when the window
+### first opened, and in Side Panel mode the full screen flickered over the
+### screen before its visible was read; an instant _hide did not cure that.
+### With the gate on the frame and this root left without a visible, nothing
+### drew at all, though the HUD templates reading the same gate hid the HUD
+### (owner, 2026-12-02, #2292): a registered root needs a visible of its own
+### (gotcha #56). Registered after the window's root, so it draws over the
+### side panel if both are ever up at once.
 ###
 ### At the root's origin, full size, as vanilla's full-screen panels sit in
 ### ingame_hud.gui. The frame draws its own top filler, which the top bar draws
@@ -550,22 +552,20 @@ widget = {
 ### HUD's layer is above this one, so the top bar and the sidebar draw over the
 ### frame (docs/testing/te-window-wide-playtest.md, item 1). The root itself
 ### has no background, as the window's full-size root has none beside its
-### side panel, so it should take no clicks; the frame is the
-### clickthrough_blocker (play-test: "Clicks with the window closed").
+### side panel; the frame is the clickthrough_blocker.
 ### Closing vanilla's panels on opening stays the window root's _show, which
 ### runs in either width.
 ###
 ### What vanilla hides under its own full screens (the outliner, the "Paused"
 ### frame, the lens toolbar, the construction box) hides under this one too:
-### the three templates in gui/00_te_fullscreen_hide.gui carry this visible
-### (test_te_fullscreen_hud.py), so change them with it.
+### the three templates in gui/00_te_fullscreen_hide.gui carry this root's
+### visible (test_te_fullscreen_hud.py), so change them with it.
 ### ==========================================================================
 widget = {
 	name = "te_systems_window_fullscreen"
 	size = { 100% 100% }
 	layer = layer_ingame_menu
+	visible = "[And( And( And( GetMetaPlayer.GetPlayedOrObservedCountry.IsValid, Not( GetMetaPlayer.IsObserver ) ), GetVariableSystem.HasValue('com_open_window', 'te_systems_window') ), GetVariableSystem.Exists('te_systems_window_wide') )]"
 
-	te_systems_window_panel_wide = {
-		visible = "[And( And( And( GetMetaPlayer.GetPlayedOrObservedCountry.IsValid, Not( GetMetaPlayer.IsObserver ) ), GetVariableSystem.HasValue('com_open_window', 'te_systems_window') ), GetVariableSystem.Exists('te_systems_window_wide') )]"
-	}
+	te_systems_window_panel_wide = {}
 }

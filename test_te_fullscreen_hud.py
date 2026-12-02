@@ -17,11 +17,11 @@ docs/guides/gui_modding_guide.md).
 
 These tests hold each template to vanilla's (the committed fixture, which
 test_te_fullscreen_frame.py holds to the installed game) plus two terms: the
-Timeline Extended window's Full Screen, written as the full-screen frame's
-visibility (the frame has a root of its own, always up, so its visible carries
-the whole gate: the played country, the window open, the width), so the HUD
-hides exactly while the frame draws and comes back by every route that closes
-it; and the Community
+Timeline Extended window's Full Screen, written as the visibility of the
+full-screen frame's own root (which carries the whole gate: the played
+country, the window open, the width; the frame inside it carries none), so the
+HUD hides exactly while the frame draws and comes back by every route that
+closes it; and the Community
 Mod Framework's own full-screen key, inert without it. They parse each
 expression (balanced, And and Or with two arguments, Not with one) and
 evaluate it in each state the window can be in.
@@ -177,16 +177,16 @@ def _visible(block):
 
 
 def te_full_screen_term():
-    """The full-screen frame's visible: when the frame draws. Its root is
-    always up (no visible of its own), so the frame's carries the whole gate."""
+    """The full screen's root's visible: when the frame draws. The root carries
+    the whole gate and the frame inside it none (gotcha #56), so the frame
+    draws exactly while its root shows."""
     gui = _strip_comments(_read(WINDOW))
     root = re.search(r'^widget = \{\n\tname = "te_systems_window_fullscreen"$', gui, re.M)
     assert root, "no te_systems_window_fullscreen root"
     root = _block_at(gui, root.start())
-    assert not re.search(r"^\tvisible = ", root, re.M), "the full screen's root must stay always up"
-    frame = re.search(r"^\tte_systems_window_panel_wide = \{$", root, re.M)
-    assert frame, "no te_systems_window_panel_wide instance in its root"
-    return parse(_visible(_block_at(root, frame.start())))
+    assert re.search(r"^\tte_systems_window_panel_wide = \{\}$", root, re.M), \
+        "the frame in its root, with no visible of its own"
+    return parse(_visible(root.split("\n\n")[0]))
 
 
 class FileTest(unittest.TestCase):
