@@ -29583,10 +29583,6 @@
   "en": "#lore Each year's deaths, in the pie's colors from the foot: infection and hunger, chronic illness, accidents and violence, work, childbirth, people killed by events, war and devastation. Older counts may also show the deaths the game added on top of the census, between childbirth and the killed.#!",
   "ru": "#lore Смерти каждого года цветами диаграммы снизу вверх: инфекции и голод, хронические болезни, несчастные случаи и насилие, труд, роды, убитые событиями, война и опустошение. В прежних подсчётах могут быть и смерти, добавленные игрой сверх переписи, между родами и убитыми.#!"
  },
- "te_demog_hist_causes_old_ontop": {
-  "en": "\\n Added on top of the census: #v [ScriptContainer.GetVariableValue('te_dg_h_s6')|%0]#!",
-  "ru": "\\n Добавлено сверх переписи: #v [ScriptContainer.GetVariableValue('te_dg_h_s6')|%0]#!"
- },
  "te_demog_hist_causes_title": {
   "en": "Deaths by Cause",
   "ru": "Смерти по причинам"
