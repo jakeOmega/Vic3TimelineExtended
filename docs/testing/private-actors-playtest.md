@@ -3463,16 +3463,18 @@ and start as items 499 to 505, with one more setup:
 522. **The hovers.** On a logged cartel's card, the Throughput hover reads "The cartels' cut to the throughput of the
     firm's building types, so their goods cost more. On each building type it is this country's company throughput
     bonus, now B%, times the type's Cartel Control. This firm's Cartel Control of its types, averaged by their levels,
-    is K%, so its part of the cut is P%." (B the line's `bonus`, P its `part`, K = P / B, which is its `share` times
-    its strength / 100 as its quarter read them). Hover "Cartel Control": the concept says what it is (each cartel
-    firm's levels of the type at its strength, over the type's levels in the country, 0 to 100%, levels abroad
-    counted up to the country's) and that the cut is the bonus times it. The cartel's hover (chip, card, the page's
-    summary) ends "At full strength its Cartel Control would be S%, the share of its building types' levels the
-    company owns, so its part of the cut would be C%. Its rents grow with its part: R% of those of a cartel withholding
-    20%, at most 400%." (S its `share`, C = B x S, R = `ratio` in percent); a cartel held at 4 reads "... and are at
-    their most, 400% of those of a cartel withholding 20%." The Funds Accrue hover opens "The cartel's rents make the
-    firm's Funds accrue X% faster" (X its `rents` in percent, 0% while eased) and gives the rise at 20% (100%) and the
-    most (400%).
+    is K% (S% at full strength), so its part of the cut is P%." (B the line's `bonus`, P its `part`, S its `share`,
+    K = P / B, which is its `share` times its strength / 100 as its quarter read them). Hover "Cartel Control": the
+    concept says what it is (each cartel firm's levels of the type at its strength, over the type's levels in the
+    country, 0 to 100%, levels abroad counted up to the country's) and that the cut is the bonus times it. The
+    cartel's hover (chip, card name and strength, the page's summary) is "Cartel", "Strength: N of 100." and its
+    status (an illegal unproven one: "It is illegal under the antitrust law in force, but unproven: the state sees the
+    cartel but cannot sue until it finds proof, which an Inquiry, a free press, stronger policing and its buyers' money
+    make likelier."), then "Its part of the cut to its building types' throughput across the country is P%, so their
+    goods cost more, and it keeps back X% more of its dividends as Funds." and the rents line (item 502), with no
+    full-strength sentence; it never runs past about 490 characters. The Funds Accrue hover opens "The cartel's rents
+    make the firm's Funds accrue X% faster" (X its `rents` in percent, 0% while eased) and gives the rise at 20%
+    (100%) and the most (400%).
 523. **The self-check.** `debug.log` holds one `TE_SELF_CHECK OK cartel_sector` line after five cartels' quarters
     (the Self-checks table).
 524. **Competition splits the sector.** No setup: compare any two firms of one country that share building types

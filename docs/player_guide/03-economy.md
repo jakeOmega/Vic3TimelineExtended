@@ -902,12 +902,13 @@ is. A cartel earns in proportion to its part of the cut, averaged over its
 building types: at full strength, one that withholds a fifth of their output
 makes the firm's Funds accrue twice as fast and adds 5 to your wealth
 concentration, and one that withholds more earns more, up to five times as fast
-and 20 (the economic laws' part of wealth concentration never passes 15). Its
-hover gives your bonus, its Cartel Control at full strength (the share of its
-types' levels the company owns), its part of the cut, its rents against a
-cartel withholding a fifth, and what its rents add to the firm's Investment
-Reduction. It forms at strength
-5 and the firm buys its strength up to its Market Power; it ends when Market
+and 20 (the economic laws' part of wealth concentration never passes 15). The
+cartel's hover gives its strength, whether the state can prove it, its part of
+the cut, how much faster the firm's Funds accrue and what its rents add to the
+firm's Investment Reduction. On its card, the Throughput hover gives your bonus
+and the firm's Cartel Control now and at full strength, and the Funds Accrue
+hover how its rents compare with a cartel withholding a fifth. It forms at
+strength 5 and the firm buys its strength up to its Market Power; it ends when Market
 Power falls below 45.
 
 Competition matters more here than in vanilla. There, a second company in a

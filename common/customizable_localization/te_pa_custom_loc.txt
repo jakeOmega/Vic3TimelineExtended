@@ -1637,29 +1637,6 @@ te_pa_posture_does = {
 	}
 }
 
-# pa7 and its follow-up: what a row's cartel withholds at full strength (its country's company bonus times the share of
-# the sector its company owns) and earns for it, as its quarter read them (te_pa_r_co_bonus, te_pa_r_cartel_sector,
-# te_pa_r_cartel_ratio: that cut over the rents' reference, at most te_pa_cartel_rents_ratio_max, the held branch);
-# nothing before its first quarter on this build (no ratio copied).
-te_pa_cartel_bonus_line = {
-	type = container
-	random_valid = no
-	text = {
-		trigger = {
-			has_variable = te_pa_r_cartel_ratio
-			var:te_pa_r_cartel_ratio >= te_pa_cartel_rents_ratio_max
-		}
-		localization_key = te_pa_cartel_bonus_held
-	}
-	text = {
-		trigger = { has_variable = te_pa_r_cartel_ratio }
-		localization_key = te_pa_cartel_bonus_some
-	}
-	text = {
-		localization_key = te_pa_empty
-	}
-}
-
 # The pa7 follow-up (the owner, 2026-12-02: "The investment pool is a critical aspect of economic growth, so the
 # downside of reducing investment is something players will care about."): what a row's firm, its cartel and the
 # country's firms together take from the investment pool, at last quarter's rate for a year (te_pa_core_values.txt,

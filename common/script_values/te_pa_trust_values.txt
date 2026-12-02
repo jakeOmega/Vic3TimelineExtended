@@ -682,18 +682,6 @@ te_pa_row_cartel_control = {
 	min = 0
 	max = 1
 }
-te_pa_row_cartel_full_cut = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = te_pa_r_co_bonus
-			has_variable = te_pa_r_cartel_sector
-		}
-		value = var:te_pa_r_co_bonus
-		multiply = var:te_pa_r_cartel_sector
-		min = 0
-	}
-}
 te_pa_row_cartel_ratio = {
 	value = 0
 	if = {

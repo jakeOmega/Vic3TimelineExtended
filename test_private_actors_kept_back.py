@@ -301,7 +301,7 @@ class TextTest(unittest.TestCase):
                     "te_pa_kb_rent_some", "te_pa_cartel_pool_some", "te_pa_cartel_pool_none", "te_pa_ov_kb_share",
                     "te_pa_ov_kb_plain", "te_pa_ov_kb_none", "te_pa_ov_kb_tt", "te_pa_ov_kb_rent_some",
                     "te_pa_aw_cartel_funds_tt", "te_pa_aw_cartel_cut_tt", "te_pa_cut_desc", "te_pa_cartel_rents_desc",
-                    "te_pa_cartel_bonus_some", "te_pa_cartel_bonus_held", "te_pa_chip_cartel_tt"):
+                    "te_pa_cartel_status_unproven", "te_pa_chip_cartel_tt"):
             with self.subTest(key=key):
                 self.assertIsNone(personal.search(re.sub(r"\[[^\]]*\]", "", misc[key])), misc[key])
                 self.assertNotIn("GetPlayer", misc[key])

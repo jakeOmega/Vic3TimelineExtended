@@ -847,14 +847,19 @@ class CartelCutTest(unittest.TestCase):
         self.assertIn("concept_te_pa_cartel_control_desc:0 ", concepts)
         self.assertIn("concept_te_pa_cartel_control = {}", (ROOT / "common/game_concepts/extra_concepts.txt")
                       .read_text(encoding="utf-8-sig"))
-        for key in ("te_pa_aw_cartel_cut_tt", "te_pa_cartel_bonus_some", "te_pa_cartel_bonus_held", "te_pa_cut_desc",
-                    "te_pa_how_holdings"):
+        for key in ("te_pa_aw_cartel_cut_tt", "te_pa_cut_desc", "te_pa_how_holdings"):
             line = re.search(rf'(?m)^ {key}:0 "(.*)"$', misc).group(1)
             with self.subTest(text=key):
                 self.assertIn("[concept_te_pa_cartel_control]", line)
                 self.assertNotIn("each in proportion to its strength", line)
         cut_tt = re.search(r'(?m)^ te_pa_aw_cartel_cut_tt:0 "(.*)"$', misc).group(1)
         self.assertIn("te_pa_row_cartel_control", cut_tt)
+        # the full-strength figure moved from the chip to the Throughput hover (the coordinator, 2026-12-02: the chip
+        # under 500 rendered characters); the chip keeps the strength, the status, the part, the rise and the rents
+        self.assertIn("te_pa_row_cartel_sector", cut_tt)
+        chip = re.search(r'(?m)^ te_pa_chip_cartel_tt:0 "(.*)"$', misc).group(1)
+        self.assertNotIn("te_pa_cartel_bonus_line", chip)
+        self.assertNotIn("te_pa_cartel_bonus_", misc)
 
     def test_where_the_rents_pass_the_combined_firm(self):
         """Accepted, the coordinator's call on #2285 (2026-12-02): the rents follow each firm's one share, its levels of
