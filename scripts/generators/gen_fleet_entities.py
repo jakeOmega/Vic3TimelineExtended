@@ -119,8 +119,10 @@ def main() -> None:
         "### unchanged so the new ship_types render using vanilla 3D\n"
         "### assets they reference.\n"
         "###\n"
-        "### Authoring original 3D ship art is out of scope (Paradox's\n"
-        "### .mesh format is proprietary with no public exporter).\n"
+        "### These clones stand in until the mod has 3D models of its\n"
+        "### own (GitHub issue #2228). The .mesh files use Paradox's\n"
+        "### binary asset format, which the community io_pdx_mesh\n"
+        "### add-on for Blender and Maya imports and exports.\n"
         "###################################################################\n"
     ]
 
