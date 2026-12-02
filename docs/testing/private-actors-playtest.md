@@ -2361,7 +2361,7 @@ pa6s3_read`; then the pictures (`view set:com_open_window=te_systems_window then
 441. **The window on a movement actor.** Click the row's arrow: the window opens with "Movements" above "Firms" in the
     list, the movement's row greyed; the page shows its icon and name, "Posture:" (Tolerated for Britain's, as a
     player's government sets none), "Voice:" and a character's name (or "None"), "Condition:" and "Support:" (the
-    share `sup_last` gives), "Grievance: 0", then Currencies: Funds with Dues, Other, Points Bought and Upkeep;
+    share `sup_last` gives), Grievance at 0, then Currencies: Funds with Dues, Other, Points Bought and Upkeep;
     Connections' four tallies; Standing's Drifting To and From Events; Favor's Earned and Faded. Hover Posture: what
     each posture does to a movement and how an AI government sets it; hover Voice: the four temperament figures.
     Click the page's icon: the window closes and the movement's panel opens. Click a firm in the list: its page is
