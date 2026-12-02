@@ -169,6 +169,9 @@ te_pa_ledger_add_replacing = {
 			variable = te_pa_ledger
 			limit = {
 				has_tag = te_pa_ledger
+				# a line whose actor has gone is never compared (the engine logs a reference to a deleted object compared:
+				# an organization's campaign lines, 43 and 44 since organizations A2a, outlive its disbanded movement)
+				NOT = { has_variable = te_pa_l_gone }
 				var:te_pa_l_verb ?= $VERB$
 				var:te_pa_l_known ?= $KNOWN$
 				# a line of the actor's own kind alone (te_pa_l_akind 2 a movement actor's, unset a firm's; the chassis S3):
@@ -184,7 +187,6 @@ te_pa_ledger_add_replacing = {
 					}
 				}
 				var:te_pa_l_actor ?= scope:te_pa_l_actor
-				NOT = { has_variable = te_pa_l_gone }
 				OR = {
 					AND = {
 						exists = scope:te_pa_l_target

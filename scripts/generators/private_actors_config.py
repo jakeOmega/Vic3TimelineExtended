@@ -222,6 +222,26 @@ ORG_RECORD_STATE: tuple = (
 # Emergency Measures' case against a deed), written by slice B's verbs: mirrored and moved from the slice that first
 # reads them, as ORG_RECORD_READ (the month of its last attack, and of its last deed against civilians).
 ORG_RECORD_READ_B: tuple = ("te_pa_org_attack_month", "te_pa_org_deed_month")
+# Organizations A2a (the organizations design § 10.3, § 11.1, § 21.8, § 21.15): the Union's turn's and the firms' hooks'
+# marks on the record. Month stamps: hardship's easings after a firm's welfare or arbitration and while Keep the Peace
+# runs, its strike's end, and the month it has been shut out of power since (the owner's addition of 2026-12-02: the
+# lockout's size discount fades with the years; a stamp, so neither the months its record waited for its movement to
+# re-form nor a rule-off count as years shut out); and (A2a's review) the month each kind of the firms' hooks last paid
+# it Favor (arbitration, Break the Town, a labor case won, Keep the Peace: once in twelve months a kind) and the month
+# its window of the violence's Grievance opened (bloodshed and Send Troops: at most three points in it). Not stamps: the
+# state its strike is at, the points of that window taken, the rivals' pressure on its open body and its network with
+# each one's author, knownness and year's tallies (te_pa_rv_set's, as on a firm), and its campaign money in all and in
+# the open (te_pa_campaign_spend's, the firms' shared path).
+ORG_RECORD_A2_STAMPS: tuple = (
+    "te_pa_org_mild_until", "te_pa_org_peace_until", "te_pa_org_strike_until", "te_pa_org_shut_since",
+    *(f"te_pa_org_{k}_fv_month" for k in ("arb", "break", "case", "peace")), "te_pa_org_vgr_month",
+)
+ORG_RECORD_A2: tuple = (
+    *ORG_RECORD_A2_STAMPS, "te_pa_org_strike_at", "te_pa_org_vgr_pts",
+    *(f"te_pa_rv_{h}{part}" for h in ("org", "cell") for part in ("", "_by", "_known")),
+    *(f"te_pa_rv_{h}_{why}_{end}" for h in ("org", "cell") for why in ("in", "fade") for end in ("acc", "y")),
+    "te_pa_campaign_total", "te_pa_campaign_open",
+)
 # The fields of ORG_RECORD_STATE that are not month stamps: the free ban's flag and the AI pairing's mark.
 ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # Militancy's terms (§ 8.1), in the order the hover lists them: each a value te_pa_ml_<term>_value
@@ -255,6 +275,8 @@ MA_MIRROR_FIELDS: tuple = (
     *ORG_RECORD_LASTING, *ORG_RECORD_READ,
     # organizations (A1b): the state's actions' and the requests' marks, and the two stamps of slice B's it reads
     *ORG_RECORD_STATE, *ORG_RECORD_READ_B,
+    # organizations (A2a): the Union's turn's and the firms' hooks' marks
+    *ORG_RECORD_A2,
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
@@ -273,6 +295,8 @@ MA_MONTH_STAMPS: tuple = (
     # harm's month (a broken pledge's outrage) among them, and every one of ORG_RECORD_STATE but its two flags
     "te_pa_org_banned", "te_pa_org_recog", "te_pa_org_immune_until", "te_pa_org_outrage_month",
     *(f for f in ORG_RECORD_STATE if f not in ORG_RECORD_STATE_FLAGS), *ORG_RECORD_READ_B,
+    # organizations (A2a): hardship's easings, its strike's end, and the month it has been shut out since
+    *ORG_RECORD_A2_STAMPS,
 )
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
@@ -296,6 +320,13 @@ MA_DERIVED_FIELDS: tuple = (
     # at each quarter)
     "te_pa_mil", *(f"te_pa_ml_{t}" for t in ORG_MIL_TERMS),
     *(f"te_pa_{h}_{part}" for h in ("org", "cell", "arm") for part in ("ceil", "upk", "st", "price", "q0", "dy")),
+    # organizations (A2a): its goals' pressure, weight, score and chance this turn (te_pa_score_one's, for its six goals,
+    # § 10.6), and a campaign's staging, the firms' shared spender's (its sum wanted, open and secret parts, paid, units
+    # and momentum; and its open money since its last turn, dropped at each turn, Donation Limits' year)
+    *(f"te_pa_{k}_o_{g}" for k in ("p", "w", "s", "n")
+      for g in ("demand", "recog", "growth", "resist", "share", "defend")),
+    "te_pa_cm_want", "te_pa_cm_open", "te_pa_cm_hidden", "te_pa_cm_paid", "te_pa_cm_units", "te_pa_cm_mom",
+    "te_pa_cm_open_year",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).
@@ -309,6 +340,9 @@ MA_STAGED_FIELDS: tuple = (
     "te_pa_org_won", "te_pa_org_cut", "te_pa_stand_new",
     # and the click-only marker of a stage change or a Sweep's cut from a button (te_pa_osa_stage_click, te_pa_osa_sweep)
     "te_pa_osa_click",
+    # organizations (A2a): a verb's step, a strike's points and multiplier while its verb runs, and the rivals' writer's
+    # stage (te_pa_rv_set's old and new pressure), which a firm's strikebreaking reaches on the Union's holdings
+    "te_pa_orgv_step", "te_pa_orgv_pts", "te_pa_orgv_mult", "te_pa_rv_old", "te_pa_rv_new",
 )
 
 # ---------------------------------------------------------------------------

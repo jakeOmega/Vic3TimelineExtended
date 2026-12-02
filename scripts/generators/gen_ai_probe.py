@@ -99,7 +99,9 @@ prints zeros there; the line is keyed under `pa_lines`, so an older log simply h
 The organizations' slice A1a (2026-12-01) adds Z4: the country's organizations by stage, by archetype, by militancy's
 band (0-24, 25-49, 50-74, 75-100) and those in their movement's uprising, keyed under `pa_lines` as Z3 is. Slice A1b
 (2026-12-02) adds Z5: the state's actions against its organizations, the requests it granted, the verdicts and the
-answers to terms since the last report, by ledger code (`n_org_<name>`), keyed the same way.
+answers to terms since the last report, by ledger code (`n_org_<name>`), keyed the same way; slice A2a (2026-12-02)
+adds the Union's verbs to it (Drive, Strike and Boycott, open and secret: `n_org_drive`, `_drive_s`, `_strike`,
+`_strike_s`, `_boycott`).
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -659,6 +661,13 @@ PA_LEDGER = {
     387: ("state", "lays down its arms at the government's request"),
     388: ("outcome", "has the amnesty's pledge broken by the government"),
     389: ("threshold", "loses its recognition"),
+    # Organizations A2a (the organizations design § 10.3, § 21.20; te_pa_orgv_effects.txt): the Union's verbs, routine
+    # as the firms' presses on a rival are (230 to 234).
+    400: ("routine", "organizes the workers at a firm's company town"),
+    401: ("routine", "organizes the workers at a firm's company town in secret"),
+    402: ("routine", "calls a strike at a firm's works"),
+    403: ("routine", "calls a strike at a firm's works through a secret strike committee"),
+    404: ("routine", "calls a boycott of a firm"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -681,8 +690,11 @@ PA_ORG_COUNTERS = {
     "inquiry": 370, "recognize": 371, "revoke": 372, "ban": 373, "lift": 374, "prosecute": 375, "convicted": 376,
     "acquitted": 377, "sweep": 378, "emergency": 381, "terms_yes": 383, "terms_no": 384, "hold": 385, "arms": 387,
     "breach": 388,
+    # A2a: the Union's verbs (te_pa_orgv_effects.txt), in Z5 beside the state's answers (Z5 runs to about 1,330
+    # characters with them, under the probe's 1,500)
+    "drive": 400, "drive_s": 401, "strike": 402, "strike_s": 403, "boycott": 404,
 }
-# Z4 prints the stage and uprising lines, Z5 the state's answers (the split above).
+# Z4 prints the stage and uprising lines, Z5 the state's answers and (A2a) the Union's verbs (the split above).
 PA_ORG_STAGE_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code < 370]
 PA_ORG_ANSWER_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code >= 370]
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
