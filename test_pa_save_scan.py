@@ -231,6 +231,17 @@ class PlainTextTests(unittest.TestCase):
                          ("1", "6 / 6 / 6 / 6 / 6"))
         rows = pss.movement_rows(self.data, "BEL")
         self.assertEqual(rows[0][:7], ["labor", 83886080, "3", "0.1200", "weakening", "Tolerated", "yes"])
+        # Organizations A1a: a movement actor with no stage is no organization; one with a stage reads its stage and
+        # militancy
+        self.assertEqual((r["Organizations (a stage)"], r["Stage (Moderate / Militant / Underground / Armed)"]),
+                         ("0", "0 / 0 / 0 / 0"))
+        self.assertEqual(rows[0][-2:], ["-", "-"])
+        data = dict(self.data, movements={k: dict(m, vars=dict(m["vars"])) for k, m in self.data["movements"].items()})
+        data["movements"]["83886080"]["vars"].update({"te_pa_stage": 3, "te_pa_mil": 56.25, "te_pa_org_cw": 1})
+        r2 = dict(pss.movement_readings(data))
+        self.assertEqual((r2["Organizations (a stage)"], r2["Stage (Moderate / Militant / Underground / Armed)"],
+                          r2["In their movement's uprising"]), ("1", "0 / 0 / 1 / 0", "1"))
+        self.assertEqual(pss.movement_rows(data, "BEL")[0][-2:], ["Underground", "56.2"])
         header, csv_rows = pss.movement_csv_rows([("p", self.data)])
         self.assertEqual(header[:4], ["save", "id", "tag", "type"])
         self.assertEqual(csv_rows[0][:4], ["p", 83886080, "BEL", "movement_labor"])

@@ -104,6 +104,11 @@ ONE_SIDED: dict[str, tuple[str, list[str], bool]] = {
     "Strategic Reserve: Blocked cell": ("bold", [
         "je_strategic_reserve_ov_held_word_empty", "je_strategic_reserve_ov_held_word_full",
         "je_strategic_reserve_ov_held_word_none"], False),
+    # Private Actors organizations (A1a): an organization's stage, Armed to Moderate (te_pa_org_stage_c); its
+    # movement's uprising, red, takes its place while the war runs.
+    "Private Actors: an organization's stage": ("bold", [
+        "te_pa_org_stage_cw", "te_pa_org_stage_4", "te_pa_org_stage_3", "te_pa_org_stage_2", "te_pa_org_stage_1"],
+        False),
 }
 
 # name: (weight or None, middle, down side outward, up side outward). A None weight leaves the ladder's
