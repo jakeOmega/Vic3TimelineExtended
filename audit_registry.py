@@ -293,8 +293,9 @@ AUDITS: tuple[Audit, ...] = (
         "key `te_pa_mai<n>_who` from the movement's own, or as a display copy for a ledger line's or a row's text "
         "(`te_pa_l_who`, `te_pa_r_who`), a display copy read by any script but the customizable localization, or a "
         "call from anywhere in the mod that hands one of its definitions a culture or religion; in a state action, "
-        "any culture, religion, homeland or acceptance reading "
-        "or argument, an effect that moves, kills or converts pops, a change of a law of a group that acts by kind "
+        "any culture, religion, homeland or acceptance reading or argument (but where it decides only the action's "
+        "availability or price, a read of its own organization's people: the owner's decision of 2026-12-02), an "
+        "effect that moves, kills or converts pops, a change of a law of a group that acts by kind "
         "of people (citizenship, church and state, slavery, and every group one of whose laws' modifiers or script "
         "act by kind), or a modifier added, removed or carried by an entity it starts whose lines act by kind of "
         "people (acceptance, assimilation, conversion, a status, the enslaved, a people's movement, a culture's or a "
@@ -329,7 +330,17 @@ AUDITS: tuple[Audit, ...] = (
              "fires on many new cases, we'll start ignoring it by habit, and then it is no longer useful.\" Its "
              "over-firing check that day: 40 legitimate cases of the next slices laid on the organizations' script, "
              "3 flagged, each the audit's fault and fixed (a display copy of the people's name, and an event's, a "
-             "button's and a journal entry's own fields read as calls); the test pins their forms.",
+             "button's and a journal entry's own fields read as calls); the test pins their forms. Availability and "
+             "price (the owner, 2026-12-02, asked whether a government action may read an organization's own people "
+             "when deciding only its availability or price, and never whom it affects: \"I think this is fair to "
+             "allow, I think.\"): the state actions' reach is walked with and without their gates (a button's, "
+             "decision's or event option's conditions, the event's trigger, the AI's weights and the limits of an "
+             "`if` chain of its own decision every branch of which, `else` included, only takes actions, a cost "
+             "modifier's multiplier and term, the Favor and money paid, a ladder of cost modifiers); what only the gates reach may read the acted-on organization's "
+             "people through its named scope (`scope:te_pa_act_firm`, `scope:te_pa_org_ev_mv`, the row's "
+             "`var:te_pa_r_firm`) or each organization's in an iteration over them; what an effect also reaches, a "
+             "branch inside an effect, a size, an iterator's limit, a named people and another's people fail as "
+             "before. The module's docstring says what it cannot tell (and fails closed on).",
     ),
     Audit(
         "change_variable_init_audit",

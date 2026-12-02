@@ -19,6 +19,7 @@ _None._
 - vanilla definitions reached: 2
 - static modifiers read (added by a state action or the organizations' own script): 341
 - entities started (a journal entry, a decree, a trait, ...): 0
+- definitions a state action reaches for its availability or price alone (an organization's own people may be read there): 50
 - flags: 0
 - reviewed: 0
 
