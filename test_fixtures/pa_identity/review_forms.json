@@ -3333,6 +3333,10 @@
     [
      "te_pa_orgv_d01",
      "c_people"
+    ],
+    [
+     "te_pa_orgv_d01",
+     "c_select"
     ]
    ]
   },
@@ -4221,6 +4225,36 @@
     ],
     [
      "te_pa_orgv_q04",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_6Z01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the deed's state chosen among its own people's homeland states (by victims' count), the victims by standing",
+   "files": {
+    "common/scripted_effects/z01.txt": "\nte_pa_orgv_z01 = {\n\towner = { ordered_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_orgv_mv.culture } } order_by = te_pa_org_z01_victims save_scope_as = te_pa_z01_st } }\n\tscope:te_pa_z01_st ?= { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } state = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } } } }\n}\n",
+    "common/script_values/z01.txt": "te_pa_org_victim_line = 40\nte_pa_org_z01_victims = { value = 0 every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } add = total_size } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_z01",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_6Z02": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the same inline: the kill inside the homeland state's iteration",
+   "files": {
+    "common/scripted_effects/z02.txt": "\nte_pa_orgv_z02 = {\n\towner = { random_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_orgv_mv.culture } } every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } state = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } } } } }\n}\n",
+    "common/script_values/z02.txt": "te_pa_org_victim_line = 40\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_z02",
      "c_select"
     ]
    ]

@@ -80,7 +80,8 @@ these forms (the comment above COMPARE_KEYS):
 - the iterated pop's own: an act's argument, or COMPARE_KEYS / COUNTRY_POP_TESTS in the own condition of a country, a
   list element or an organization it chooses (POP_MAY_CHOOSE: the flight's destination, the kin, the pair seen, the
   victims' organization), that chooser doing CHOSEN_BODY only and the names and lists it saves used as CHOSEN_USES
-  only; above an act, compared only with the list the victims' own iteration fills (the pairs handled).
+  only; above an act, compared only with the list the victims' own iteration fills (the pairs handled). An act made
+  in a block of a saved scope is chosen by the limits above that scope's saves too (`_saved_choosers`).
 Any other is another people's (`c_people`). The narrowing gives up a definition's own scope or a slot key read as a
 value (read `scope:te_pa_orgv_mv.culture`), the Trouble term (WALK_TERMS) and a flight gated on whether a kin state
 exists (the `own_narrowed` forms). The trusted names (TRUSTED_FILLS) are filled only from the acting organization
@@ -1514,6 +1515,20 @@ def _trigger_people(name: str, ctx: dict, depth: int = 0) -> tuple[str | None, f
     return cache[name]
 
 
+def _saved_choosers(saved: str, ctx: dict) -> list[Node]:
+    """The limits (and `order_by`s) above every save of `saved` in the mod's definitions: what chooses the scope."""
+    if "saved_choosers" not in ctx:
+        index: dict[str, list[Node]] = {}
+        for name, (_kind, _rel, node) in ctx["defs"].items():
+            if not name.startswith("te_") or not isinstance(node.value, list):
+                continue  # the mod's: a vanilla definition saves none of its names
+            for x, xa in walk(node.value):
+                if x.key in SAVE_SCOPE and isinstance(x.value, str):
+                    index.setdefault(x.value.strip('"'), []).extend(lim for lim, _i in _limits_above(xa))
+        ctx["saved_choosers"] = index
+    return ctx["saved_choosers"].get(saved, [])
+
+
 def _people_chosen(anc, ctx: dict | None) -> list[str]:
     """The tests of a people among the limits that choose what an act acts on. Inside the pop iterator, a test of the
     iterated pop's own identity is its own (the deed's pairs, its destination by the pop's culture); any other test
@@ -1524,7 +1539,13 @@ def _people_chosen(anc, ctx: dict | None) -> list[str]:
     it = anc[pop_i] if pop_i is not None else None
     follow = (ctx["triggers"] | ctx.get("values", set())) if ctx else set()
     pairs = _pair_lists(it, ctx["links"] if ctx else frozenset())
-    for lim, i in _limits_above(anc):
+    limits = _limits_above(anc)
+    if ctx:
+        # a block of a saved scope is chosen where the scope was saved (#2287's review: the deed's state saved by an
+        # iterator over its own homeland states, the kill made in it)
+        limits += [(lim, -1) for a in anc if a.key and a.key.startswith("scope:") and "." not in a.key
+                   and isinstance(a.value, list) for lim in _saved_choosers(a.key[6:], ctx)]
+    for lim, i in limits:
         base = anc[: i + 1] + (lim,)
         for n2, anc2 in walk(lim.value):
             if n2.key in follow:
