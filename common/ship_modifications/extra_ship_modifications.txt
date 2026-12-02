@@ -38,6 +38,17 @@
 # Each mod ship followed its analogue: its medium total is the same multiple of
 # the analogue's as before, split between hull and each slot's light / medium /
 # high module as the analogue splits it, each block keeping its own mix of goods.
+#
+# Technology gates (#2222): as the base game's have since 1.15.3, each ship's
+# four high modules need a further technology besides the ship's own, most of
+# them from another branch, so the military branch gives the hull and the full
+# fit-out waits on the rest of the tree. Each slot follows the line the base
+# game gates it on: armor a materials technology (the base game: Steelworking
+# to Arc Welding), propulsion an engine or power plant (Watertube Boiler to Oil
+# Turbine), range supply and provisioning (Canneries to Flash Freezing), guns
+# the ship's own weapons. A gate is of the ship's era or the next, is never one
+# of the ship's own prerequisites, and comes before the technology that makes
+# the ship obsolete. test_ship_modules.py checks all three and pins the table.
 # =============================================================================
 
 
@@ -83,6 +94,7 @@ ship_mod_asw_destroyer_armor_high = {
 	construction_goods = {
 		goods_input_steel_add = 515
 	}
+	unlocking_technologies = { modern_materials }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -136,6 +148,7 @@ ship_mod_asw_destroyer_guns_high = {
 		goods_input_ammunition_add = 580
 		goods_input_radios_add = 270
 	}
+	unlocking_technologies = { naval_convoy_defense }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -173,6 +186,7 @@ ship_mod_asw_destroyer_propulsion_high = {
 		goods_input_engines_add = 805
 		goods_input_oil_add = 385
 	}
+	unlocking_technologies = { modern_automotive_technology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -214,6 +228,7 @@ ship_mod_asw_destroyer_range_high = {
 		ship_power_projection_add = 56
 	}
 	construction_goods = { goods_input_groceries_add = 840 }
+	unlocking_technologies = { personal_appliances }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -254,6 +269,7 @@ ship_mod_nuclear_submarine_armor_high = {
 		ship_visibility_add = -1
 	}
 	construction_goods = { goods_input_steel_add = 680 }
+	unlocking_technologies = { advanced_materials_armor }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -300,6 +316,7 @@ ship_mod_nuclear_submarine_guns_high = {
 		goods_input_ammunition_add = 660
 		goods_input_electronic_components_add = 315
 	}
+	unlocking_technologies = { anti_sub_warfare }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -337,6 +354,7 @@ ship_mod_nuclear_submarine_propulsion_high = {
 		goods_input_engines_add = 820
 		goods_input_oil_add = 400
 	}
+	unlocking_technologies = { stealth_technology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -369,6 +387,7 @@ ship_mod_nuclear_submarine_range_high = {
 		ship_power_projection_add = 30
 	}
 	construction_goods = { goods_input_groceries_add = 1010 }
+	unlocking_technologies = { satellite_communications }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -408,6 +427,7 @@ ship_mod_guided_missile_ship_armor_high = {
 		ship_hit_points_max_add = 2225
 	}
 	construction_goods = { goods_input_steel_add = 650 }
+	unlocking_technologies = { advanced_materials_armor }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -458,6 +478,7 @@ ship_mod_guided_missile_ship_guns_high = {
 		goods_input_ammunition_add = 725
 		goods_input_electronic_components_add = 345
 	}
+	unlocking_technologies = { precision_guided_munitions }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -492,6 +513,7 @@ ship_mod_guided_missile_ship_propulsion_high = {
 		goods_input_engines_add = 1010
 		goods_input_oil_add = 485
 	}
+	unlocking_technologies = { jet_engine_technology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -533,6 +555,7 @@ ship_mod_guided_missile_ship_range_high = {
 		ship_power_projection_add = 70
 	}
 	construction_goods = { goods_input_groceries_add = 1050 }
+	unlocking_technologies = { satellite_communications }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -581,6 +604,7 @@ ship_mod_nuclear_supercarrier_armor_high = {
 		goods_input_steel_add = 485
 		goods_input_electronic_components_add = 220
 	}
+	unlocking_technologies = { advanced_materials_armor }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -633,6 +657,7 @@ ship_mod_nuclear_supercarrier_guns_high = {
 		goods_input_electronic_components_add = 515
 		goods_input_ammunition_add = 430
 	}
+	unlocking_technologies = { jet_engine_technology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -670,6 +695,7 @@ ship_mod_nuclear_supercarrier_propulsion_high = {
 		goods_input_engines_add = 1310
 		goods_input_oil_add = 665
 	}
+	unlocking_technologies = { advanced_submarine_technology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -703,6 +729,7 @@ ship_mod_nuclear_supercarrier_range_high = {
 		ship_power_projection_add = 92
 	}
 	construction_goods = { goods_input_groceries_add = 1640 }
+	unlocking_technologies = { satellite_communications }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -751,6 +778,7 @@ ship_mod_arsenal_ship_armor_high = {
 		goods_input_steel_add = 2580
 		goods_input_electronic_components_add = 620
 	}
+	unlocking_technologies = { early_nanotechnology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -801,6 +829,7 @@ ship_mod_arsenal_ship_guns_high = {
 		goods_input_ammunition_add = 3990
 		goods_input_electronic_components_add = 1770
 	}
+	unlocking_technologies = { missile_defense_systems }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -835,6 +864,7 @@ ship_mod_arsenal_ship_propulsion_high = {
 		goods_input_engines_add = 3360
 		goods_input_oil_add = 1680
 	}
+	unlocking_technologies = { clean_energy_technologies }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -876,6 +906,7 @@ ship_mod_arsenal_ship_range_high = {
 		ship_power_projection_add = 306
 	}
 	construction_goods = { goods_input_groceries_add = 6140 }
+	unlocking_technologies = { supply_chain_management }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -915,6 +946,7 @@ ship_mod_expeditionary_sea_base_armor_high = {
 		ship_hit_points_max_add = 2750
 	}
 	construction_goods = { goods_input_steel_add = 965 }
+	unlocking_technologies = { early_nanotechnology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -964,6 +996,7 @@ ship_mod_expeditionary_sea_base_guns_high = {
 		goods_input_ammunition_add = 985
 		goods_input_electronic_components_add = 380
 	}
+	unlocking_technologies = { missile_defense_systems }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -998,6 +1031,7 @@ ship_mod_expeditionary_sea_base_propulsion_high = {
 		goods_input_engines_add = 1290
 		goods_input_oil_add = 620
 	}
+	unlocking_technologies = { clean_energy_technologies }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1036,6 +1070,7 @@ ship_mod_expeditionary_sea_base_range_high = {
 		ship_supply_efficiency_add = 0.25
 	}
 	construction_goods = { goods_input_groceries_add = 2730 }
+	unlocking_technologies = { supply_chain_management }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1085,6 +1120,7 @@ ship_mod_hypersonic_missile_platform_armor_high = {
 		goods_input_steel_add = 3620
 		goods_input_electronic_components_add = 1160
 	}
+	unlocking_technologies = { advanced_structural_engineering }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1135,6 +1171,7 @@ ship_mod_hypersonic_missile_platform_guns_high = {
 		goods_input_ammunition_add = 5940
 		goods_input_electronic_components_add = 2830
 	}
+	unlocking_technologies = { jadc2 }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1172,6 +1209,7 @@ ship_mod_hypersonic_missile_platform_propulsion_high = {
 		goods_input_engines_add = 5140
 		goods_input_oil_add = 2570
 	}
+	unlocking_technologies = { electric_vehicles }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1213,6 +1251,7 @@ ship_mod_hypersonic_missile_platform_range_high = {
 		ship_power_projection_add = 306
 	}
 	construction_goods = { goods_input_groceries_add = 9410 }
+	unlocking_technologies = { additive_manufacturing }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1261,6 +1300,7 @@ ship_mod_pulsed_laser_escort_armor_high = {
 		goods_input_steel_add = 740
 		goods_input_electronic_components_add = 445
 	}
+	unlocking_technologies = { modern_material_science }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1310,6 +1350,7 @@ ship_mod_pulsed_laser_escort_guns_high = {
 		goods_input_ammunition_add = 610
 		goods_input_electronic_components_add = 1120
 	}
+	unlocking_technologies = { compact_fusion_reactors }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1344,6 +1385,7 @@ ship_mod_pulsed_laser_escort_propulsion_high = {
 		goods_input_engines_add = 1700
 		goods_input_oil_add = 840
 	}
+	unlocking_technologies = { fusion_power }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1385,6 +1427,7 @@ ship_mod_pulsed_laser_escort_range_high = {
 		ship_power_projection_add = 154
 	}
 	construction_goods = { goods_input_groceries_add = 2280 }
+	unlocking_technologies = { smart_grids }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1433,6 +1476,7 @@ ship_mod_swarm_coordination_vessel_armor_high = {
 		goods_input_steel_add = 785
 		goods_input_electronic_components_add = 530
 	}
+	unlocking_technologies = { modern_material_science }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1482,6 +1526,7 @@ ship_mod_swarm_coordination_vessel_guns_high = {
 		goods_input_ammunition_add = 815
 		goods_input_electronic_components_add = 1180
 	}
+	unlocking_technologies = { ai_agents }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1516,6 +1561,7 @@ ship_mod_swarm_coordination_vessel_propulsion_high = {
 		goods_input_engines_add = 1920
 		goods_input_oil_add = 950
 	}
+	unlocking_technologies = { smart_grids }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1557,6 +1603,7 @@ ship_mod_swarm_coordination_vessel_range_high = {
 		ship_power_projection_add = 119
 	}
 	construction_goods = { goods_input_groceries_add = 2570 }
+	unlocking_technologies = { autonomous_vehicles }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1604,6 +1651,7 @@ ship_mod_stealth_attack_submarine_armor_high = {
 	construction_goods = {
 		goods_input_steel_add = 905
 	}
+	unlocking_technologies = { early_nanotechnology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_stealth_attack_submarine_guns_light = {
@@ -1649,6 +1697,7 @@ ship_mod_stealth_attack_submarine_guns_high = {
 		goods_input_ammunition_add = 870
 		goods_input_electronic_components_add = 420
 	}
+	unlocking_technologies = { unmanned_aerial_vehicles }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_stealth_attack_submarine_propulsion_light = {
@@ -1689,6 +1738,7 @@ ship_mod_stealth_attack_submarine_propulsion_high = {
 		goods_input_engines_add = 1080
 		goods_input_oil_add = 530
 	}
+	unlocking_technologies = { clean_energy_technologies }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_stealth_attack_submarine_range_light = {
@@ -1728,6 +1778,7 @@ ship_mod_stealth_attack_submarine_range_high = {
 	construction_goods = {
 		goods_input_groceries_add = 1340
 	}
+	unlocking_technologies = { supply_chain_management }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1775,6 +1826,7 @@ ship_mod_autonomous_swarm_submarine_armor_high = {
 	construction_goods = {
 		goods_input_steel_add = 1240
 	}
+	unlocking_technologies = { modern_material_science }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_autonomous_swarm_submarine_guns_light = {
@@ -1820,6 +1872,7 @@ ship_mod_autonomous_swarm_submarine_guns_high = {
 		goods_input_ammunition_add = 1200
 		goods_input_electronic_components_add = 575
 	}
+	unlocking_technologies = { ai_agents }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_autonomous_swarm_submarine_propulsion_light = {
@@ -1860,6 +1913,7 @@ ship_mod_autonomous_swarm_submarine_propulsion_high = {
 		goods_input_engines_add = 1500
 		goods_input_oil_add = 730
 	}
+	unlocking_technologies = { advanced_fission }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_autonomous_swarm_submarine_range_light = {
@@ -1899,6 +1953,7 @@ ship_mod_autonomous_swarm_submarine_range_high = {
 	construction_goods = {
 		goods_input_groceries_add = 1840
 	}
+	unlocking_technologies = { autonomous_vehicles }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -1945,6 +2000,7 @@ ship_mod_fleet_carrier_armor_high = {
 	construction_goods = {
 		goods_input_steel_add = 585
 	}
+	unlocking_technologies = { modern_materials }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_fleet_carrier_guns_light = {
@@ -1992,6 +2048,7 @@ ship_mod_fleet_carrier_guns_high = {
 		goods_input_aeroplanes_add = 1150
 		goods_input_ammunition_add = 575
 	}
+	unlocking_technologies = { radar }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_fleet_carrier_propulsion_light = {
@@ -2031,6 +2088,7 @@ ship_mod_fleet_carrier_propulsion_high = {
 		goods_input_engines_add = 930
 		goods_input_oil_add = 435
 	}
+	unlocking_technologies = { modern_automotive_technology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_fleet_carrier_range_light = {
@@ -2071,6 +2129,7 @@ ship_mod_fleet_carrier_range_high = {
 	construction_goods = {
 		goods_input_groceries_add = 1150
 	}
+	unlocking_technologies = { personal_appliances }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_power_projection_doctrine }
 }
 
@@ -2120,6 +2179,7 @@ ship_mod_stealth_battlecruiser_armor_high = {
 		goods_input_steel_add = 2690
 		goods_input_electronic_components_add = 650
 	}
+	unlocking_technologies = { early_nanotechnology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_stealth_battlecruiser_guns_light = {
@@ -2169,6 +2229,7 @@ ship_mod_stealth_battlecruiser_guns_high = {
 		goods_input_ammunition_add = 4180
 		goods_input_electronic_components_add = 1850
 	}
+	unlocking_technologies = { missile_defense_systems }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_stealth_battlecruiser_propulsion_light = {
@@ -2208,6 +2269,7 @@ ship_mod_stealth_battlecruiser_propulsion_high = {
 		goods_input_engines_add = 3510
 		goods_input_oil_add = 1750
 	}
+	unlocking_technologies = { clean_energy_technologies }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_stealth_battlecruiser_range_light = {
@@ -2254,6 +2316,7 @@ ship_mod_stealth_battlecruiser_range_high = {
 	construction_goods = {
 		goods_input_groceries_add = 6420
 	}
+	unlocking_technologies = { supply_chain_management }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -2304,6 +2367,7 @@ ship_mod_antimatter_battleship_armor_high = {
 		goods_input_steel_add = 5820
 		goods_input_electronic_components_add = 1860
 	}
+	unlocking_technologies = { programmable_matter }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_antimatter_battleship_guns_light = {
@@ -2353,6 +2417,7 @@ ship_mod_antimatter_battleship_guns_high = {
 		goods_input_ammunition_add = 9530
 		goods_input_electronic_components_add = 4550
 	}
+	unlocking_technologies = { fusion_batteries }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_antimatter_battleship_propulsion_light = {
@@ -2393,6 +2458,7 @@ ship_mod_antimatter_battleship_propulsion_high = {
 		goods_input_engines_add = 8270
 		goods_input_oil_add = 4140
 	}
+	unlocking_technologies = { aneutronic_fusion }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_antimatter_battleship_range_light = {
@@ -2439,6 +2505,7 @@ ship_mod_antimatter_battleship_range_high = {
 	construction_goods = {
 		goods_input_groceries_add = 15130
 	}
+	unlocking_technologies = { molecular_assemblers }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -2485,6 +2552,7 @@ ship_mod_networked_air_defense_cruiser_armor_high = {
 	construction_goods = {
 		goods_input_steel_add = 1130
 	}
+	unlocking_technologies = { early_nanotechnology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_networked_air_defense_cruiser_guns_light = {
@@ -2532,6 +2600,7 @@ ship_mod_networked_air_defense_cruiser_guns_high = {
 		goods_input_artillery_add = 1140
 		goods_input_ammunition_add = 275
 	}
+	unlocking_technologies = { missile_defense_systems }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_networked_air_defense_cruiser_propulsion_light = {
@@ -2571,6 +2640,7 @@ ship_mod_networked_air_defense_cruiser_propulsion_high = {
 		goods_input_engines_add = 1390
 		goods_input_oil_add = 560
 	}
+	unlocking_technologies = { clean_energy_technologies }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_networked_air_defense_cruiser_range_light = {
@@ -2617,6 +2687,7 @@ ship_mod_networked_air_defense_cruiser_range_high = {
 	construction_goods = {
 		goods_input_groceries_add = 1780
 	}
+	unlocking_technologies = { supply_chain_management }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_power_projection_doctrine }
 }
 
@@ -2663,6 +2734,7 @@ ship_mod_orbital_support_amphibious_mothership_armor_high = {
 	construction_goods = {
 		goods_input_steel_add = 1720
 	}
+	unlocking_technologies = { advanced_nanofabrication }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_orbital_support_amphibious_mothership_guns_light = {
@@ -2711,6 +2783,7 @@ ship_mod_orbital_support_amphibious_mothership_guns_high = {
 		goods_input_ammunition_add = 1740
 		goods_input_electronic_components_add = 680
 	}
+	unlocking_technologies = { artificial_intelligence }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_orbital_support_amphibious_mothership_propulsion_light = {
@@ -2750,6 +2823,7 @@ ship_mod_orbital_support_amphibious_mothership_propulsion_high = {
 		goods_input_engines_add = 2300
 		goods_input_oil_add = 1100
 	}
+	unlocking_technologies = { compact_fusion_reactors }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 ship_mod_orbital_support_amphibious_mothership_range_light = {
@@ -2793,6 +2867,7 @@ ship_mod_orbital_support_amphibious_mothership_range_high = {
 	construction_goods = {
 		goods_input_groceries_add = 4850
 	}
+	unlocking_technologies = { orbital_manufacturing }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier }
 }
 
@@ -2839,6 +2914,7 @@ ship_mod_amphibious_assault_ship_armor_high = {
 	construction_goods = {
 		goods_input_steel_add = 580
 	}
+	unlocking_technologies = { modern_materials }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine }
 }
 ship_mod_amphibious_assault_ship_guns_light = {
@@ -2884,6 +2960,7 @@ ship_mod_amphibious_assault_ship_guns_high = {
 	construction_goods = {
 		goods_input_artillery_add = 680
 	}
+	unlocking_technologies = { naval_fire_control_systems }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine }
 }
 ship_mod_amphibious_assault_ship_propulsion_light = {
@@ -2923,6 +3000,7 @@ ship_mod_amphibious_assault_ship_propulsion_high = {
 		goods_input_engines_add = 805
 		goods_input_oil_add = 325
 	}
+	unlocking_technologies = { modern_automotive_technology }
 	ai_weight = { value = 100 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine }
 }
 ship_mod_amphibious_assault_ship_range_light = {
@@ -2966,6 +3044,7 @@ ship_mod_amphibious_assault_ship_range_high = {
 	construction_goods = {
 		goods_input_groceries_add = 1630
 	}
+	unlocking_technologies = { personal_appliances }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine multiply = ship_mod_power_projection_doctrine }
 }
 
@@ -3012,6 +3091,7 @@ ship_mod_marine_assault_ship_armor_high = {
 	construction_goods = {
 		goods_input_steel_add = 740
 	}
+	unlocking_technologies = { advanced_materials_armor }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine }
 }
 ship_mod_marine_assault_ship_guns_light = {
@@ -3057,6 +3137,7 @@ ship_mod_marine_assault_ship_guns_high = {
 	construction_goods = {
 		goods_input_artillery_add = 870
 	}
+	unlocking_technologies = { infrared_night_vision }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine }
 }
 ship_mod_marine_assault_ship_propulsion_light = {
@@ -3096,6 +3177,7 @@ ship_mod_marine_assault_ship_propulsion_high = {
 		goods_input_engines_add = 1030
 		goods_input_oil_add = 410
 	}
+	unlocking_technologies = { supersonic_aircraft }
 	ai_weight = { value = 100 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine }
 }
 ship_mod_marine_assault_ship_range_light = {
@@ -3139,6 +3221,7 @@ ship_mod_marine_assault_ship_range_high = {
 	construction_goods = {
 		goods_input_groceries_add = 2090
 	}
+	unlocking_technologies = { predictive_logistics }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine multiply = ship_mod_power_projection_doctrine }
 }
 
@@ -3185,6 +3268,7 @@ ship_mod_expeditionary_fast_transport_armor_high = {
 	construction_goods = {
 		goods_input_steel_add = 515
 	}
+	unlocking_technologies = { early_nanotechnology }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine }
 }
 ship_mod_expeditionary_fast_transport_guns_light = {
@@ -3230,6 +3314,7 @@ ship_mod_expeditionary_fast_transport_guns_high = {
 	construction_goods = {
 		goods_input_artillery_add = 605
 	}
+	unlocking_technologies = { missile_defense_systems }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine }
 }
 ship_mod_expeditionary_fast_transport_propulsion_light = {
@@ -3269,6 +3354,7 @@ ship_mod_expeditionary_fast_transport_propulsion_high = {
 		goods_input_engines_add = 715
 		goods_input_oil_add = 285
 	}
+	unlocking_technologies = { clean_energy_technologies }
 	ai_weight = { value = 100 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine }
 }
 ship_mod_expeditionary_fast_transport_range_light = {
@@ -3312,5 +3398,6 @@ ship_mod_expeditionary_fast_transport_range_high = {
 	construction_goods = {
 		goods_input_groceries_add = 1450
 	}
+	unlocking_technologies = { supply_chain_management }
 	ai_weight = { value = 3 multiply = ship_mod_market_multiplier multiply = ship_mod_merchant_navy_doctrine multiply = ship_mod_power_projection_doctrine }
 }

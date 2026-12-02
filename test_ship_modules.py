@@ -184,6 +184,32 @@ def _unlock_era(entity):
     return min(int(_body(_body(_EXTRA["techs"][t])["era"]).split("_")[1]) for t in techs)
 
 
+def _tech_list(entity):
+    techs = _body(entity.get("unlocking_technologies"))
+    if not techs:
+        return []
+    return [techs] if isinstance(techs, str) else [_body(t) for t in techs]
+
+
+def _ancestors(tech):
+    """Every technology `tech` needs first (its prerequisites, transitively)."""
+    techs, seen, stack = _EXTRA["techs"], set(), [tech]
+    while stack:
+        for parent in _tech_list(techs[stack.pop()]):
+            if parent not in seen:
+                seen.add(parent)
+                stack.append(parent)
+    return seen
+
+
+def _obsolete_at(ship_entity):
+    """The technology that makes a ship obsolete, or None."""
+    value = _body(ship_entity.get("is_obsolete"))
+    if isinstance(value, dict):
+        value = _body(value.get("has_technology_researched"))
+    return value if isinstance(value, str) else None
+
+
 def _utility_slots(ship):
     mods = _body(ship["modifications"])
     out = {}
@@ -356,6 +382,111 @@ class TestShipModules(unittest.TestCase):
                                         for m in _slot(entity, slot)))
                 self.assertGreaterEqual(worst, 1)
 
+
+
+# The technology each mod ship's high modules need, as (armor, guns, propulsion,
+# range) (#2222; header of extra_ship_modifications.txt). As the base game's have
+# since 1.15.3, most come from another branch than the ship's own: armor a
+# materials technology, propulsion an engine or power plant, range supply and
+# provisioning, guns the ship's weapons. Pinned so a change is deliberate: when
+# you move a gate, change its row here and say why in the pull request.
+HIGH_MODULE_GATES = {
+    "asw_destroyer": ("modern_materials", "naval_convoy_defense", "modern_automotive_technology", "personal_appliances"),
+    "fleet_carrier": ("modern_materials", "radar", "modern_automotive_technology", "personal_appliances"),
+    "amphibious_assault_ship": ("modern_materials", "naval_fire_control_systems", "modern_automotive_technology", "personal_appliances"),
+    "nuclear_submarine": ("advanced_materials_armor", "anti_sub_warfare", "stealth_technology", "satellite_communications"),
+    "guided_missile_ship": ("advanced_materials_armor", "precision_guided_munitions", "jet_engine_technology", "satellite_communications"),
+    "nuclear_supercarrier": ("advanced_materials_armor", "jet_engine_technology", "advanced_submarine_technology", "satellite_communications"),
+    "marine_assault_ship": ("advanced_materials_armor", "infrared_night_vision", "supersonic_aircraft", "predictive_logistics"),
+    "arsenal_ship": ("early_nanotechnology", "missile_defense_systems", "clean_energy_technologies", "supply_chain_management"),
+    "stealth_battlecruiser": ("early_nanotechnology", "missile_defense_systems", "clean_energy_technologies", "supply_chain_management"),
+    "networked_air_defense_cruiser": ("early_nanotechnology", "missile_defense_systems", "clean_energy_technologies", "supply_chain_management"),
+    "expeditionary_fast_transport": ("early_nanotechnology", "missile_defense_systems", "clean_energy_technologies", "supply_chain_management"),
+    "expeditionary_sea_base": ("early_nanotechnology", "missile_defense_systems", "clean_energy_technologies", "supply_chain_management"),
+    "stealth_attack_submarine": ("early_nanotechnology", "unmanned_aerial_vehicles", "clean_energy_technologies", "supply_chain_management"),
+    "hypersonic_missile_platform": ("advanced_structural_engineering", "jadc2", "electric_vehicles", "additive_manufacturing"),
+    "pulsed_laser_escort": ("modern_material_science", "compact_fusion_reactors", "fusion_power", "smart_grids"),
+    "swarm_coordination_vessel": ("modern_material_science", "ai_agents", "smart_grids", "autonomous_vehicles"),
+    "autonomous_swarm_submarine": ("modern_material_science", "ai_agents", "advanced_fission", "autonomous_vehicles"),
+    "orbital_support_amphibious_mothership": ("advanced_nanofabrication", "artificial_intelligence", "compact_fusion_reactors", "orbital_manufacturing"),
+    "antimatter_battleship": ("programmable_matter", "fusion_batteries", "aneutronic_fusion", "molecular_assemblers"),
+}
+
+
+class TestHighModuleGates(unittest.TestCase):
+    """Each mod ship's best fit-out needs a technology besides the ship's own,
+    and arrives before the ship's successor."""
+
+    def test_every_high_module_has_its_pinned_gate(self):
+        _, mods, _, mod_mods, _ = _state()
+        self.assertEqual(set(HIGH_MODULE_GATES), set(ANALOGUE))
+        pinned = {f"ship_mod_{ship}_{slot}_high": tech
+                  for ship, row in HIGH_MODULE_GATES.items() for slot, tech in zip(CORE_SLOTS, row)}
+        self.assertEqual({m for m in mod_mods if m.startswith("ship_mod_") and m.endswith("_high")}, set(pinned))
+        for name, tech in sorted(pinned.items()):
+            with self.subTest(module=name):
+                self.assertEqual(_tech_list(mods[name]), [tech])
+
+    def test_gates_name_real_technologies(self):
+        """The engine ignores an unknown key in unlocking_technologies without a
+        word, and the module comes with the ship again."""
+        _, mods, _, _, _ = _state()
+        for ship, row in HIGH_MODULE_GATES.items():
+            for slot, tech in zip(CORE_SLOTS, row):
+                with self.subTest(ship=ship, slot=slot):
+                    self.assertIn(tech, _EXTRA["techs"])
+                    for listed in _tech_list(mods[f"ship_mod_{ship}_{slot}_high"]):
+                        self.assertIn(listed, _EXTRA["techs"])
+
+    def test_gate_never_before_the_ships_technology(self):
+        """Of the ship's era or the next (the base game's are too), and never
+        one of the ship's own prerequisites, which would make it no gate."""
+        types, mods, _, _, _ = _state()
+        for ship in ANALOGUE:
+            hull = types["ship_type_" + ship]
+            hull_era = _unlock_era(hull)
+            needed = set().union(*(_ancestors(t) | {t} for t in _tech_list(hull)))
+            for slot in CORE_SLOTS:
+                module = mods[f"ship_mod_{ship}_{slot}_high"]
+                with self.subTest(ship=ship, slot=slot):
+                    self.assertIn(_unlock_era(module) - hull_era, (0, 1))
+                    self.assertFalse(set(_tech_list(module)) & needed,
+                                     "a prerequisite of the ship's own technology")
+
+    def test_gate_before_the_ships_obsolescence(self):
+        """A ship's heavy modules come before the technology that makes it
+        obsolete (its successor's): in an earlier era, or in the same era but
+        neither that technology nor after it in the tree."""
+        types, mods, _, _, _ = _state()
+        checked = 0
+        for ship in ANALOGUE:
+            obsolete = _obsolete_at(types["ship_type_" + ship])
+            if obsolete is None:
+                continue
+            for slot in CORE_SLOTS:
+                module = mods[f"ship_mod_{ship}_{slot}_high"]
+                checked += 1
+                with self.subTest(ship=ship, slot=slot, obsolete=obsolete):
+                    self.assertLessEqual(_unlock_era(module), _unlock_era({"unlocking_technologies": obsolete}))
+                    for tech in _tech_list(module):
+                        self.assertNotIn(obsolete, _ancestors(tech) | {tech})
+        self.assertGreater(checked, 40, "no obsolete ships found: has is_obsolete changed shape?")
+
+    def test_player_guide_lists_the_gates(self):
+        """The guide's Heavy ship modification list names each ship's four
+        technologies by their in-game names."""
+        _, _, _, _, loc = _state()
+        path = os.path.join(REPO, "docs", "player_guide", "20-appendix-reference-lists.md")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        section = text.split("## Heavy ship modification list", 1)[1].split("\n## ", 1)[0]
+        rows = {}
+        for line in section.splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if line.startswith("| ") and len(cells) == 5 and cells[0] != "Ship":
+                rows[cells[0]] = tuple(cells[1:])
+        want = {loc["ship_type_" + ship]: tuple(loc[t] for t in row) for ship, row in HIGH_MODULE_GATES.items()}
+        self.assertEqual(rows, want)
 
 
 class TestShipUtilities(unittest.TestCase):

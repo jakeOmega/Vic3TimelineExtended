@@ -283,6 +283,36 @@ modifications](13-military.md#ships-and-ship-modifications).
 | Antimatter Battleship | Capital Ships | Battle line | Antimatter Production | 13 | |
 | Orbital Support Mothership | Cruisers | Transport | Orbital Weapon Platforms | 12 | |
 
+## Heavy ship modification list
+
+Each new ship's heavy armor, guns, propulsion and range modifications need a
+technology besides the ship's own, as the base game's heavy modifications do;
+the light and medium ones come with the ship. Each comes in the ship's era or
+the next, before the technology that makes the ship obsolete. See [Ships and
+ship modifications](13-military.md#ships-and-ship-modifications).
+
+| Ship | Heavy armor | Heavy guns | Heavy propulsion | Heavy range |
+|---|---|---|---|---|
+| Fleet Carrier | Modern Materials | Radar | Advanced Automotive Production Techniques | Personal Appliances |
+| Amphibious Assault Ship | Modern Materials | Naval Fire Control Systems | Advanced Automotive Production Techniques | Personal Appliances |
+| ASW Destroyer | Modern Materials | Naval Convoy Defense | Advanced Automotive Production Techniques | Personal Appliances |
+| Nuclear Submarine | Advanced Materials Armor | Anti-Submarine Warfare | Stealth Technology | Satellite Communications |
+| Guided Missile Ship | Advanced Materials Armor | Precision Guided Munitions | Jet Engine Technology | Satellite Communications |
+| Nuclear Supercarrier | Advanced Materials Armor | Jet Engine Technology | Advanced Submarine Technology | Satellite Communications |
+| Marine Assault Ship | Advanced Materials Armor | Infrared Night Vision | Supersonic Aircraft | Predictive Logistics |
+| Arsenal Ship | Early Nanotechnology | Missile Defense Systems | Clean Energy Technologies | Supply Chain Management |
+| Stealth Battlecruiser | Early Nanotechnology | Missile Defense Systems | Clean Energy Technologies | Supply Chain Management |
+| Networked Air Defense Cruiser | Early Nanotechnology | Missile Defense Systems | Clean Energy Technologies | Supply Chain Management |
+| Expeditionary Fast Transport | Early Nanotechnology | Missile Defense Systems | Clean Energy Technologies | Supply Chain Management |
+| Stealth Attack Submarine | Early Nanotechnology | Unmanned Aerial Vehicles | Clean Energy Technologies | Supply Chain Management |
+| Expeditionary Sea Base | Early Nanotechnology | Missile Defense Systems | Clean Energy Technologies | Supply Chain Management |
+| Hypersonic Missile Platform | Advanced Structural Engineering | Joint All-Domain Command and Control (JADC2) | Electric Vehicles | Additive Manufacturing |
+| Pulsed Laser Escort | Modern Material Science | Compact Fusion Reactors | Fusion Power | Smart Grids |
+| Swarm Coordination Vessel | Modern Material Science | AI Agents | Smart Grids | Autonomous Vehicles |
+| Autonomous Swarm Submarine | Modern Material Science | AI Agents | Advanced Fission | Autonomous Vehicles |
+| Antimatter Battleship | Programmable Matter | Microfusion Cells | Aneutronic Fusion | Molecular Assemblers |
+| Orbital Support Mothership | Advanced Nanofabrication | Artificial General Intelligence | Compact Fusion Reactors | Orbital Manufacturing |
+
 ## Ship utility modification list
 
 The utility modifications the mod adds to the ship designer, each with the
