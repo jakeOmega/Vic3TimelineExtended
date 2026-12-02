@@ -101,8 +101,10 @@ MA_ROOTS = {
     # reveal and suspend are reached from te_pa_ma_turn, te_pa_org_turn and te_pa_org_suspend.
     "te_pa_org_hit@random_political_movement#1": PM,
     # A2a's review: a firm dissolved unnames itself on the organizations' holdings it pressed (te_pa_orgv_unname, from
-    # te_pa_rv_clear): a walk over the country's movements.
+    # te_pa_rv_clear), and a law passed resets the lockout's stamp of each organization that wanted it
+    # (te_pa_org_law_passed, from on_law_activated): each a walk over the country's movements.
     "te_pa_orgv_unname@every_political_movement#1": PM,
+    "te_pa_org_law_passed@every_political_movement#1": PM,
 }
 
 # (kind, definition, what) -> why it may stand.
@@ -148,6 +150,10 @@ ALLOW = {
         "The firms' hook's first condition (A2a, § 11.1): te_pa_gen_ma_any_hosted is the host's switch, a comparison of "
         "a constant (te_pa_ma_debug_on > 0) that reads nothing of its scope, so a firm's call tests it as a country's "
         "would; false on main, where the hook does nothing.",
+    ("firm_enters_ma", "te_pa_org_law_passed", "te_pa_gen_ma_any_hosted"):
+        "A law passed (on_law_activated, ROOT the law: the reach reads its scope as unknown) resets the lockout's stamp of "
+        "the organizations that wanted it (A2a's review); its first condition is the host's switch, a comparison of a "
+        "constant that reads nothing of its scope, so the law's call tests it as a country's would; false on main.",
 }
 
 # The kind table (S3's review; the chassis S4, § 7.6): each saved scope and variable that holds an actor, by what it can

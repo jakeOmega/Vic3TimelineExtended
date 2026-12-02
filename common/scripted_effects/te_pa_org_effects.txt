@@ -81,6 +81,30 @@ te_pa_org_shut_quarter = {
 	}
 }
 
+# Law scope, on_law_activated (te_pa_on_actions.txt: ROOT the law that has just passed, owner its country). Each
+# organization of the country whose movement stands for that law (its base stance above neutral, law_stance, as
+# vanilla's tsarpoints read a law's) has got a law passed it wants, so it is not shut out of power from this month
+# (the owner, 2026-12-02: "fail to get laws passed they want"): its te_pa_org_shut_since to the present. Behind the
+# host's switch (on main a law's passing reads one constant) and the rule.
+te_pa_org_law_passed = {
+	if = {
+		limit = {
+			te_pa_gen_ma_any_hosted = yes
+			te_pa_on = yes
+		}
+		owner ?= {
+			every_political_movement = {
+				limit = {
+					te_pa_osa_is_org = yes
+					has_variable = te_pa_org_shut_since
+					law_stance = { law = root.type value > neutral }
+				}
+				set_variable = { name = te_pa_org_shut_since value = te_history_month_index }
+			}
+		}
+	}
+}
+
 # Political movement scope, te_pa_ma_quarter_one for a built type, after its dues and before the strength module's
 # quarter. Founds a record that has no stage; fades its outrage a step; writes militancy and its terms; reads the stage
 # unless its movement's uprising has frozen it (§ 9.2); then each holding it holds takes the strength module's step

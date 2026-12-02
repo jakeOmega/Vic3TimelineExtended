@@ -172,6 +172,9 @@ SELF_GUARDED = {
     # A2a's hook into the firms' Workforce chain (te_pa_orgv_effects.txt)
     "te_pa_org_hit": "its gate's first condition is te_pa_gen_ma_any_hosted, and its walk's limit holds te_pa_orgv_union "
                      "(te_pa_osa_is_org: te_pa_gen_org_built)",
+    # A2a's review: a law passed resets the lockout's stamp (on_law_activated, te_pa_on_actions.txt)
+    "te_pa_org_law_passed": "its gate's first condition is te_pa_gen_ma_any_hosted, and its walk's limit holds "
+                            "te_pa_osa_is_org (te_pa_gen_org_built)",
 }
 # The files that define the organizations' te_pa_org_ names: A1a's, and A1b's state actions (te_pa_osa_*), which define
 # a few under the te_pa_org_ prefix (the review of #2255: they were outside the gate's reach).
@@ -487,10 +490,10 @@ class MilitancyTest(unittest.TestCase):
         self.assertEqual(values["te_pa_ml_lockout_fade_full"], ("=", "25"))
 
     def test_the_shut_out_stamp_is_reset_whenever_it_is_not_shut_out(self):
-        """At each quarter, before militancy is written: set to the present while its group governs, its movement wants
-        no law (its demand in force), or a law it stands for is being enacted; moved on by the quarter while frozen in
-        an uprising; set at founding and on a record that has none. Lasting, a month stamp (moved at an attach and a
-        resume: a movement that did not exist for decades comes back with the years it had, not those decades)."""
+        """At each quarter, before militancy is written: set to the present while its group governs or its movement
+        wants no law (its demand in force), and at once when a law it stands for passes; moved on by the quarter while
+        frozen in an uprising; set at founding and on a record that has none. Lasting, a month stamp (moved at an attach
+        and a resume: a movement that did not exist for decades comes back with the years it had, not those decades)."""
         quarter = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_quarter"))
         self.assertLess(quarter.index("te_pa_org_shut_quarter = yes"), quarter.index("te_pa_org_mil_write = yes"))
         shut = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_shut_quarter"))
@@ -499,9 +502,21 @@ class MilitancyTest(unittest.TestCase):
         self.assertIn("OR = { NOT = { has_variable = te_pa_org_shut_since } te_pa_org_not_shut = yes } } "
                       "set_variable = { name = te_pa_org_shut_since value = te_history_month_index }", shut)
         not_shut = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_not_shut"))
-        for reads in ("var:te_pa_ig_gov ?= 1", "NOT = { exists = most_desired_law }",
-                      "law_enactment_stance = { law = owner.currently_enacting_law.type value > neutral }"):
+        for reads in ("var:te_pa_ig_gov ?= 1", "NOT = { exists = most_desired_law }"):
             self.assertIn(reads, not_shut)
+        # The owner's "fail to get laws passed they want": a law in enactment, which may yet fail, resets nothing (the
+        # review of A2a); a law its movement stands for resets the stamp when it passes (on_law_activated, ROOT the
+        # law), behind the host's switch and the rule.
+        self.assertNotIn("law_enactment_stance", not_shut)
+        self.assertNotIn("enacting_any_law", not_shut)
+        passed = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_law_passed"))
+        self.assertTrue(passed.strip().startswith("if = { limit = { te_pa_gen_ma_any_hosted = yes te_pa_on = yes }"))
+        self.assertIn("every_political_movement = { limit = { te_pa_osa_is_org = yes has_variable = te_pa_org_shut_since "
+                      "law_stance = { law = root.type value > neutral } } set_variable = { name = te_pa_org_shut_since "
+                      "value = te_history_month_index } }", passed)
+        on_actions = re.sub(r"\s+", " ", text("common/on_actions/te_pa_on_actions.txt"))
+        self.assertIn("on_law_activated = { on_actions = { te_pa_org_law_activated } }", on_actions)
+        self.assertIn("te_pa_org_law_activated = { effect = { te_pa_org_law_passed = yes } }", on_actions)
         self.assertIn("name = te_pa_org_shut_since value = te_history_month_index", block(ORG_EFFECTS, "te_pa_org_found"))
         self.assertIn("te_pa_org_shut_since", cfg.MA_MIRROR_FIELDS)
         self.assertIn("te_pa_org_shut_since", cfg.MA_MONTH_STAMPS)

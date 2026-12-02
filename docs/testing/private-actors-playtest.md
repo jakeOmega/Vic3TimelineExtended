@@ -3126,7 +3126,11 @@ set:te_systems_window_wide=yes`, the labor row's arrow; the firm's page from its
     `fade=0.5`, `shut_shown=17.5` and `lockout_after` above `lockout_before` by 25 × `activism` × (`support` ÷ 0.2,
     at most 1) × 0.5, scaled by 1.5 if its group is marginalized; `in_gov=2` (in government the stamp resets at the
     quarter and the term is 0). The row's militancy hover reads "Shut out of power: N, for 17 years"; before the fade
-    begins (under ten years) it reads as before, with no years. The owner looks at the hover.
+    begins (under ten years) it reads as before, with no years. The owner looks at the hover. Then (the review's
+    change: a law passed, not one in enactment, resets the stamp) pass a law the labor movement approves of in the
+    console (`effect activate_law = law_type:law_right_to_associate` where it holds a worse one) right after
+    `pa7a2a_shut`, and `run-setup pa7a2a_read`: `shut_years=0` (the stamp set to the present by `te_pa_org_law_passed`,
+    from `on_law_activated`), where without the law it would read 17.5; a law in enactment alone leaves it there.
 481. **A strike's modifier ends with its mark.** A second session (the same start, `run-setup pa7a2a_open`, `run-setup
     pa7a2a_harsh`, `run-setup pa7a2a_strike`), then `advance 200`: `run-setup pa7a2a_strike_after` reads
     `mark=2` or `modifier=2` once the six months have run (the state pulse removes the modifier and the mark's
