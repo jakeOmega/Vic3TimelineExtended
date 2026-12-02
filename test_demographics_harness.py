@@ -1242,6 +1242,29 @@ class TestFidelity(unittest.TestCase):
         self.assertEqual((own.mods[work], own.mods[ext]), (0.5, 0.1))
         self.assertTrue(set(H.SAFETY_VARS) <= set(H.FIDELITY_VARS))
 
+    def test_public_health_comes_from_the_step_where_it_stored_it(self):
+        """#2234: a step's stored te_dg_ph replaces the target; a census whose step stored none keeps the input's."""
+        inp = M.Inputs(sol=40.0, literacy=1.0, public_health=0.2)
+        got = dict(self.STORED)
+        self.assertEqual(H.census_inputs(inp, got).public_health, 0.2)
+        got["te_dg_ph"] = 0.35
+        self.assertEqual(H.census_inputs(inp, got).public_health, 0.35)
+        self.assertIn("te_dg_ph", H.FIDELITY_VARS)
+
+    def test_fidelity_runs_on_the_stored_public_health(self):
+        """#2234: fidelity's model reads the step's te_dg_ph, and a census from before #2234 (none stored) had no
+        public-health factor, whatever the state's technologies now give."""
+        inp = M.Inputs(sol=self.GAME_SOL, literacy=self.GAME_LIT, turmoil=0.5, public_health=0.3,
+                       medicine={"access": 0.45, "infection": 0.2, "maternal": 0.3, "chronic": 0.0})
+        path = self.save(False, M.cause_multipliers(inp)["infection"], extra=self.STORED + (("te_dg_ph", 0.3),))
+        (_t, _s, _p, pairs, _sol, _lit), = H.fidelity_rows(path, DM.load_carriers())
+        self.assertAlmostEqual(pairs["infection"][0] / pairs["infection"][1], 1.0, places=4)
+        before = dataclasses.replace(inp, public_health=0.0)
+        path = self.save(False, M.cause_multipliers(before)["infection"], extra=self.STORED)
+        with unittest.mock.patch.object(M, "public_health_target", return_value=0.5):
+            (_t, _s, _p, pairs, _sol, _lit), = H.fidelity_rows(path, DM.load_carriers())
+        self.assertAlmostEqual(pairs["infection"][0] / pairs["infection"][1], 1.0, places=4)
+
     STEP_SOL, STEP_LIT = 12.0, 0.6   # the step's stored SoL and literacy, where a later walk moved the walk's
 
     def step_infection(self, sol, literacy):

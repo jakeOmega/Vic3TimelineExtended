@@ -38,6 +38,14 @@ INJECT:antibiotics = {
 	}
 }
 
+# Public health (#2234): sewers and clean water took a share off infection deaths in towns, over decades
+# (demographics_params.PUBLIC_HEALTH_TYPE). Pasteurization's line, safe milk, sits in its INJECT in modified.txt.
+INJECT:modern_sewerage = {
+	modifier = {
+		state_public_health_add = 0.25
+	}
+}
+
 # Families among migrants (modifier-types design, stage 3, 2026-10-19): cheaper travel lets migrants bring their families,
 # the family kind's weight in the census's migrant profile on top of FAMILY_BASE. Combustion Engine's line sits in its
 # block below; Commercial Aviation and Jet Engine Technology carry theirs in era_6.txt and era_7.txt.

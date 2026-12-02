@@ -426,6 +426,29 @@ te_demog_access_moving = {
 	}
 }
 
+# #2234: public health's factor at its target (the hover's arrow), how far the factor is from it, and 1 while that
+# is more than 0.01, as for medicine below.
+te_demog_f_infection_public_target = {
+	value = 1
+	subtract = te_demog_public_health_target
+}
+te_demog_public_gap = {
+	value = te_demog_f_infection_public_target
+	subtract = te_demog_f_infection_public
+}
+te_demog_public_moving = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_demog_public_gap > 0.01
+				te_demog_public_gap < -0.01
+			}
+		}
+		value = 1
+	}
+}
+
 # infection's medicine: how far it is from its target, and 1 while that is more than 0.01, the factor's shown step (the
 # hover's "×a → ×b" reads at |2).
 te_demog_medicine_gap_infection = {

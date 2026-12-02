@@ -1961,7 +1961,8 @@ def cmd_history(args):
         if year is None:
             print(f"{path}: no game_date in its meta_data; give the year with --year", file=sys.stderr)
             return 1
-        _countries, walked = S.read_variables(path, (), CENSUS_INPUT_VARS + PRACTICE_VARS + MALARIA_VARS + SAFETY_VARS)
+        _countries, walked = S.read_variables(path, (), CENSUS_INPUT_VARS + PRACTICE_VARS + MALARIA_VARS + SAFETY_VARS
+                                             + PUBLIC_HEALTH_VARS)
         stored = {sid: rec["vars"] for sid, rec in walked.items()}
         saved = saved_shares(stored)
         rows, world, bare = history_rows(sections, year, anchors, carriers, stored, shares=shares_by_year.get(year),
@@ -2600,6 +2601,9 @@ MALARIA_VARS = ("te_dg_in_mal", "te_dg_in_malc")
 # Modern safety's stored shares (2026-10-16), read on their own as well: a census from before holds the rest without them,
 # and had no safety factor.
 SAFETY_VARS = tuple(f"te_dg_in_saf_{P.CAUSE_SHORT[c]}" for c in P.SAFETY_TYPES)
+# Public health's drifted share (#2234), read on its own too: a census from before holds the rest without it, and had no
+# public-health factor.
+PUBLIC_HEALTH_VARS = ("te_dg_ph",)
 # The practices' shares a census state holds (te_demog_practice_effects.txt; Stop B, M2): history and practices-fit start
 # from them where a save has them, under a replay's (--shares) and over the seed.
 PRACTICE_VARS = tuple(f"te_dg_pr_{p}" for p in P.PRACTICES)
@@ -2616,7 +2620,7 @@ def saved_shares(walked):
 # whose check is all or nothing, so a census from before it keeps its other inputs.
 OPTIONAL_INPUT_VARS = ("te_dg_in_mat",)
 FIDELITY_VARS = (("te_dg_sol", "te_dg_lit") + STEP_SOL_VARS + tuple(var for _c, var, _s in FIDELITY_CAUSES)
-                 + CENSUS_INPUT_VARS + MALARIA_VARS + SAFETY_VARS + OPTIONAL_INPUT_VARS)
+                 + CENSUS_INPUT_VARS + MALARIA_VARS + SAFETY_VARS + PUBLIC_HEALTH_VARS + OPTIONAL_INPUT_VARS)
 
 
 def census_inputs(inp, got):
@@ -2646,8 +2650,10 @@ def census_inputs(inp, got):
         stored = f"te_dg_in_saf_{P.CAUSE_SHORT[cause]}"
         if stored in got:
             mods[t] = got[stored]
+    # public health's drifted share (#2234); a census from before stored none, so the state keeps the input's
+    public = got.get("te_dg_ph", inp.public_health)
     return dataclasses.replace(inp, medicine=medicine, turmoil=got["te_dg_in_turm"], crowding=got["te_dg_in_crowd"],
-                               mods=mods, malaria=malaria)
+                               mods=mods, malaria=malaria, public_health=public)
 
 
 def fidelity_rows(path, carriers=None, tags=(), counts=None):
@@ -2679,6 +2685,8 @@ def fidelity_rows(path, carriers=None, tags=(), counts=None):
                 inp = dataclasses.replace(inp, malaria=0)   # a census from before calibration step 3: no malaria factor
             if not all(v in got for v in SAFETY_VARS):      # a census from before modern safety: no safety factor
                 inp = dataclasses.replace(inp, mods={**inp.mods, **{t: 0.0 for t in P.SAFETY_TYPES.values()}})
+            if "te_dg_ph" not in got:                       # a census from before #2234: no public-health factor
+                inp = dataclasses.replace(inp, public_health=0.0)
             own = census_inputs(inp, got)
             if counts is not None:
                 counts["stored" if own is not inp else "save"] += 1

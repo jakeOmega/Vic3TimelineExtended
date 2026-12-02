@@ -641,6 +641,7 @@ PUBLIC_HEALTH_TYPE = "state_public_health_add"
 PUBLIC_HEALTH_URBAN_FULL = 0.6
 PUBLIC_HEALTH_MAX = 0.5
 PUBLIC_HEALTH_DRIFT = 0.05
+DEMOG_TYPES = DEMOG_TYPES + (PUBLIC_HEALTH_TYPE,)
 
 # ---- Calibration step 3: the regional mortality gap (owner, 2026-10-12; #894) ----------------------------------------
 # docs/superpowers/archive/specs/2026-10-12-demographics-calibration-step3-design.md. Owner calls 1-3 approved 2026-10-12.

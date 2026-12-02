@@ -10361,6 +10361,8 @@ te_demog_medicine_at_target = {
 	set_variable = { name = te_dg_trt_inf value = te_demog_treatment_target_infection }
 	set_variable = { name = te_dg_trt_mat value = te_demog_treatment_target_maternal }
 	set_variable = { name = te_dg_trt_chr value = te_demog_treatment_target_chronic }
+	# #2234: public health at its target too
+	set_variable = { name = te_dg_ph value = te_demog_public_health_target }
 }
 
 # THIS = a state at the start of its step (te_demog_step_begin): health-care access and each cause's treatment
@@ -10381,6 +10383,18 @@ te_demog_medicine_drift = {
 	}
 	else = {
 		te_demog_medicine_at_target = yes
+	}
+	# #2234: public health moves at its own, slower share (demographics_model.public_health_drift). A state without
+	# te_dg_ph (a step from before #2234) starts at its target and keeps its drifted medicine. The target reads the
+	# walk's te_dg_urban_share: the yearly walk sets it before the state's step (te_demog_step_begin runs in the step,
+	# after the walk), so this year's.
+	if = {
+		limit = { has_variable = te_dg_ph }
+		set_local_variable = { name = te_dg_diff value = te_demog_k_public_health_drift }
+		te_demog_medicine_drift_one = { VAR = te_dg_ph TARGET = te_demog_public_health_target }
+	}
+	else = {
+		set_variable = { name = te_dg_ph value = te_demog_public_health_target }
 	}
 }
 

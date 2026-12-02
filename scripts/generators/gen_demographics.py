@@ -1097,6 +1097,8 @@ def medicine_effects(o):
     o("te_demog_medicine_at_target = {")
     for var, target in pairs:
         o(f"set_variable = {{ name = {var} value = {target} }}")
+    o("# #2234: public health at its target too")
+    o("set_variable = { name = te_dg_ph value = te_demog_public_health_target }")
     o("}")
     o("")
     o("# THIS = a state at the start of its step (te_demog_step_begin): health-care access and each cause's treatment")
@@ -1113,6 +1115,18 @@ def medicine_effects(o):
     o("}")
     o("else = {")
     o("te_demog_medicine_at_target = yes")
+    o("}")
+    o("# #2234: public health moves at its own, slower share (demographics_model.public_health_drift). A state without")
+    o("# te_dg_ph (a step from before #2234) starts at its target and keeps its drifted medicine. The target reads the")
+    o("# walk's te_dg_urban_share: the yearly walk sets it before the state's step (te_demog_step_begin runs in the step,")
+    o("# after the walk), so this year's.")
+    o("if = {")
+    o("limit = { has_variable = te_dg_ph }")
+    o("set_local_variable = { name = te_dg_diff value = te_demog_k_public_health_drift }")
+    o("te_demog_medicine_drift_one = { VAR = te_dg_ph TARGET = te_demog_public_health_target }")
+    o("}")
+    o("else = {")
+    o("set_variable = { name = te_dg_ph value = te_demog_public_health_target }")
     o("}")
     o("}")
     o("")
@@ -1677,6 +1691,14 @@ def _factor_body(o, cause, factor):
     if factor == "medicine":
         o("value = 1")
         o(f"subtract = {{ value = var:te_dg_acc multiply = var:te_dg_trt_{s} }}")
+    elif factor == "public":
+        # #2234: 1 - the held public-health share; a step from before it held none, so the factor reads 1 until the
+        # state's next step
+        o("value = 1")
+        o("if = {")
+        o("limit = { has_variable = te_dg_ph }")
+        o("subtract = var:te_dg_ph")
+        o("}")
     elif factor == "sol":
         at_high = P.SOL_INFECTION_AT_HIGH if cause == "infection" else P.SOL_CHRONIC_AT_HIGH
         o(f"value = var:te_dg_in_sol subtract = {P.WEALTH_TFR_LOW_SOL} divide = {span} min = 0 max = 1")
@@ -1740,6 +1762,21 @@ def medicine_target_values(o):
         o("min = 0")
         o(f"max = {lit(P.TREATMENT_CAP[cause])}")
         o("}")
+    o("# State scope (#2234): where public health is heading, read live: the type's sum, at most the cap, x the walk's")
+    o("# urban share over the share at which it reaches everyone, 0 to 1; with no urban share yet, 0")
+    o("# (demographics_model.public_health_target).")
+    o("te_demog_public_health_target = {")
+    o(f"value = modifier:{P.PUBLIC_HEALTH_TYPE}")
+    o("min = 0")
+    o(f"max = {lit(P.PUBLIC_HEALTH_MAX)}")
+    o("multiply = {")
+    o("value = 0")
+    o("if = {")
+    o("limit = { has_variable = te_dg_urban_share }")
+    o(f"add = {{ value = var:te_dg_urban_share divide = {lit(P.PUBLIC_HEALTH_URBAN_FULL)} min = 0 max = 1 }}")
+    o("}")
+    o("}")
+    o("}")
     o("te_demog_medical_diffusion = {")
     o(f"value = modifier:{P.DIFFUSION_TYPE}")
     o(f"add = {lit(P.DIFFUSION_BASE)}")
@@ -1883,6 +1920,7 @@ def constants(o):
         "natural_fertility_floor": P.NATURAL_FERTILITY_FLOOR,
         "wealth_line_floor": P.WEALTH_LINE_FLOOR,
         "medicine_snap": P.MEDICINE_SNAP, "medicine_snap_neg": -P.MEDICINE_SNAP,
+        "public_health_drift": P.PUBLIC_HEALTH_DRIFT,   # #2234
         "base_access": P.BASE_ACCESS,
         "maternal_base": P.MATERNAL_PER_100K_BIRTHS,
         "practice_rate": P.PRACTICE_RATE,
