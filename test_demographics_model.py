@@ -1570,10 +1570,6 @@ class TestConsequences(unittest.TestCase):
                              (0.01, 0.0, 0.02))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestPublicHealth(unittest.TestCase):
     """#2234 (spec § 4.2): sewers, clean water and safe milk take a share off infection deaths at every age, as far as
     the state's towns reach, and arrive over decades."""
@@ -1617,3 +1613,7 @@ class TestPublicHealth(unittest.TestCase):
         at_target = dataclasses.replace(inp, public_health=None)
         self.assertAlmostEqual(M.cause_factors(at_target)["infection"]["public"], 0.6)
         self.assertEqual(M.cause_factors(M.Inputs())["infection"]["public"], 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
