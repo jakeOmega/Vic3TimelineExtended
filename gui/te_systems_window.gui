@@ -536,6 +536,9 @@ widget = {
 	### toolbar, the construction box) hides under this one too: the three
 	### templates in gui/00_te_fullscreen_hide.gui read this visible and the
 	### root's (test_te_fullscreen_hud.py), so change them with either.
+	### Its _hide is instant: the closed root keeps this visible unread, so the
+	### frame is still shown when the window first opens, and vanilla's fade
+	### drew it full screen as it went (gotcha #56, 2026-12-02).
 	te_systems_window_panel_wide = {
 		visible = "[GetVariableSystem.Exists('te_systems_window_wide')]"
 	}

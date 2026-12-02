@@ -92,12 +92,17 @@ un_standing_force_chamber_preview = {
 # that re-adds it would pay again each time. Before #1892 there was one call
 # per type: an initiator holding two goals of a type against the host kept the
 # second, and one holding a goal against the host's ally first kept every goal
-# against the host.
+# against the host. A goal to free or take one of the host's subjects targets
+# the subject, so liberate_subject and transfer_subject are also struck against
+# each of the host's direct subjects (un_force_strike_subject_goal_type, #2138).
+# scope:un_force_strike_target is the country the loop reads goals against:
+# the host, or each subject in turn.
 # Scope: diplomatic play; expects scope:actor, the initiator (on_wargoal_added)
 un_force_strike_war_goals = {
 	target ?= { save_scope_as = un_force_protected }
 	if = {
 		limit = { exists = scope:un_force_protected }
+		scope:un_force_protected = { save_temporary_scope_as = un_force_strike_target }
 		# One opening play: struck unless this play is of that type.
 		un_force_strike_goal_type = { TYPE = conquer_state PLAY = dp_conquer_state }
 		un_force_strike_goal_type = { TYPE = take_treaty_port PLAY = dp_take_treaty_port }
@@ -130,6 +135,9 @@ un_force_strike_war_goals = {
 		un_force_strike_goal_type = { TYPE = te_colonial_reconquest PLAY = dp_te_colonial_war }
 		# A war of independence's own goal, outside the rebels' play.
 		un_force_strike_goal_type = { TYPE = te_colonial_independence PLAY = dp_te_independence_war }
+		# A goal to free or take one of the host's subjects targets the subject (#2138).
+		un_force_strike_subject_goal_type = { TYPE = liberate_subject PLAY = dp_liberate_subject }
+		un_force_strike_subject_goal_type = { TYPE = transfer_subject PLAY = dp_transfer_subject }
 		# Several opening plays. unification and unification_leadership are
 		# never struck (un_force_has_strikeable_goal).
 		if = {
@@ -170,22 +178,47 @@ un_force_strike_goal_type = {
 	}
 }
 
+# Strike the initiator's goals of $TYPE$ against each of the host's direct
+# subjects unless the play is of type $PLAY$: un_force_strike_goal with each
+# subject in turn as scope:un_force_strike_target, then the host put back for
+# the types after it. For the goal types with targets_enemy_subject, which
+# target the subject, not its overlord, so the read against the host never
+# finds them (#2138; un_force_goal_strikeable_on_subject is the trigger's
+# read). The shape of un_mandate_strike_subject_goal_type.
+# Parameters: $TYPE$ = war goal type; $PLAY$ = the diplomatic play type whose
+# opening goal it is
+# Scope: diplomatic play; expects scope:actor and scope:un_force_protected
+un_force_strike_subject_goal_type = {
+	if = {
+		limit = { NOT = { is_diplomatic_play_type = $PLAY$ } }
+		save_temporary_scope_as = un_force_strike_play
+		scope:un_force_protected = {
+			every_direct_subject = {
+				save_temporary_scope_as = un_force_strike_target
+				scope:un_force_strike_play = { un_force_strike_goal = { TYPE = $TYPE$ } }
+			}
+		}
+		scope:un_force_protected = { save_temporary_scope_as = un_force_strike_target }
+	}
+}
+
 # Strike the initiator's goals of $TYPE$, which no play opens with (or, for the
-# callers above, not this one), until none against the host is left. Each call
-# takes the initiator's first goal of $TYPE$, whatever it targets, so it repeats
-# while un_force_goal_held still finds one, at most 30 times. That its play
+# callers above, not this one), until none against scope:un_force_strike_target
+# (the host, or one of its subjects) is left. Each call takes the initiator's
+# first goal of $TYPE$, whatever it targets, so it repeats while
+# un_force_goal_held_against still finds one, at most 30 times. That its play
 # test sees each removal at once is unmeasured (un_mandate_strike_goal_type
 # says why, and un_strike_goals_self_check reports it).
 # Parameters: $TYPE$ = war goal type
-# Scope: diplomatic play; expects scope:actor
+# Scope: diplomatic play; expects scope:actor and scope:un_force_strike_target
 un_force_strike_goal = {
 	if = {
-		limit = { un_force_goal_held = { TYPE = $TYPE$ } }
+		limit = { un_force_goal_held_against = { TYPE = $TYPE$ TARGET = scope:un_force_strike_target } }
 		scope:actor = { set_variable = { name = un_strike_chk_calls value = 0 } }
 		while = {
 			count = 30
 			if = {
-				limit = { un_force_goal_held = { TYPE = $TYPE$ } }
+				limit = { un_force_goal_held_against = { TYPE = $TYPE$ TARGET = scope:un_force_strike_target } }
 				remove_war_goal = { who = scope:actor type = $TYPE$ }
 				scope:actor = { change_variable = { name = un_strike_chk_calls add = 1 } }
 			}
@@ -198,7 +231,7 @@ un_force_strike_goal = {
 			if = {
 				limit = {
 					var:un_strike_chk_calls > 1
-					un_strike_goals_loop_clean = { TYPE = $TYPE$ TARGET = scope:un_force_protected }
+					un_strike_goals_loop_clean = { TYPE = $TYPE$ TARGET = scope:un_force_strike_target }
 				}
 				change_infamy = {
 					value = un_force_collateral_refund_value
@@ -206,7 +239,7 @@ un_force_strike_goal = {
 				}
 			}
 		}
-		un_strike_goals_self_check = { STRIKE = force TYPE = $TYPE$ TARGET = scope:un_force_protected }
+		un_strike_goals_self_check = { STRIKE = force TYPE = $TYPE$ TARGET = scope:un_force_strike_target }
 	}
 }
 

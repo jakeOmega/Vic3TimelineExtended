@@ -3057,6 +3057,11 @@ te_aip_n_org_terms_no = { value = 0 if = { limit = { has_variable = te_aip_n_pa_
 te_aip_n_org_hold = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_hold } value = var:te_aip_n_pa_org_hold } }
 te_aip_n_org_arms = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_arms } value = var:te_aip_n_pa_org_arms } }
 te_aip_n_org_breach = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_breach } value = var:te_aip_n_pa_org_breach } }
+te_aip_n_org_drive = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_drive } value = var:te_aip_n_pa_org_drive } }
+te_aip_n_org_drive_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_drive_s } value = var:te_aip_n_pa_org_drive_s } }
+te_aip_n_org_strike = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_strike } value = var:te_aip_n_pa_org_strike } }
+te_aip_n_org_strike_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_strike_s } value = var:te_aip_n_pa_org_strike_s } }
+te_aip_n_org_boycott = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_boycott } value = var:te_aip_n_pa_org_boycott } }
 # The ledger line being counted (te_aip_pa_ledger), and its tier (PA_TIERS, 1-based; 0 for a code PA_LEDGER
 # lacks). The chain is PA_LEDGER's runs of codes with one tier.
 te_aip_pa_verb_now = { value = 0 if = { limit = { has_variable = te_aip_pa_verb } value = var:te_aip_pa_verb } }
@@ -3159,6 +3164,7 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now = 387 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now = 388 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 389 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 400 te_aip_pa_verb_now <= 404 } value = 1 }
 }
 # What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
 # can't see a saved scope).

@@ -135,6 +135,10 @@ sr_disp_fl_1_destroy = {
 	if = { limit = { has_variable = sr_fl_1_destroy } value = 1 }
 }
 sr_disp_fl_1_stance = { value = sr_fl_1_stance_value }
+sr_disp_fl_1_pursue = {
+	value = 0
+	if = { limit = { sr_fl_1_pursuing = yes } value = 1 }
+}
 sr_disp_fl_1_fire_fleets = {
 	value = sr_fl_1_fire_fleets
 	multiply = sr_fleet_quality
@@ -265,6 +269,10 @@ sr_disp_fl_2_destroy = {
 	if = { limit = { has_variable = sr_fl_2_destroy } value = 1 }
 }
 sr_disp_fl_2_stance = { value = sr_fl_2_stance_value }
+sr_disp_fl_2_pursue = {
+	value = 0
+	if = { limit = { sr_fl_2_pursuing = yes } value = 1 }
+}
 sr_disp_fl_2_fire_fleets = {
 	value = sr_fl_2_fire_fleets
 	multiply = sr_fleet_quality
@@ -395,6 +403,10 @@ sr_disp_fl_3_destroy = {
 	if = { limit = { has_variable = sr_fl_3_destroy } value = 1 }
 }
 sr_disp_fl_3_stance = { value = sr_fl_3_stance_value }
+sr_disp_fl_3_pursue = {
+	value = 0
+	if = { limit = { sr_fl_3_pursuing = yes } value = 1 }
+}
 sr_disp_fl_3_fire_fleets = {
 	value = sr_fl_3_fire_fleets
 	multiply = sr_fleet_quality
@@ -525,6 +537,10 @@ sr_disp_fl_4_destroy = {
 	if = { limit = { has_variable = sr_fl_4_destroy } value = 1 }
 }
 sr_disp_fl_4_stance = { value = sr_fl_4_stance_value }
+sr_disp_fl_4_pursue = {
+	value = 0
+	if = { limit = { sr_fl_4_pursuing = yes } value = 1 }
+}
 sr_disp_fl_4_fire_fleets = {
 	value = sr_fl_4_fire_fleets
 	multiply = sr_fleet_quality
@@ -655,6 +671,10 @@ sr_disp_fl_5_destroy = {
 	if = { limit = { has_variable = sr_fl_5_destroy } value = 1 }
 }
 sr_disp_fl_5_stance = { value = sr_fl_5_stance_value }
+sr_disp_fl_5_pursue = {
+	value = 0
+	if = { limit = { sr_fl_5_pursuing = yes } value = 1 }
+}
 sr_disp_fl_5_fire_fleets = {
 	value = sr_fl_5_fire_fleets
 	multiply = sr_fleet_quality
@@ -785,6 +805,10 @@ sr_disp_fl_6_destroy = {
 	if = { limit = { has_variable = sr_fl_6_destroy } value = 1 }
 }
 sr_disp_fl_6_stance = { value = sr_fl_6_stance_value }
+sr_disp_fl_6_pursue = {
+	value = 0
+	if = { limit = { sr_fl_6_pursuing = yes } value = 1 }
+}
 sr_disp_fl_6_fire_fleets = {
 	value = sr_fl_6_fire_fleets
 	multiply = sr_fleet_quality
@@ -915,6 +939,10 @@ sr_disp_fl_7_destroy = {
 	if = { limit = { has_variable = sr_fl_7_destroy } value = 1 }
 }
 sr_disp_fl_7_stance = { value = sr_fl_7_stance_value }
+sr_disp_fl_7_pursue = {
+	value = 0
+	if = { limit = { sr_fl_7_pursuing = yes } value = 1 }
+}
 sr_disp_fl_7_fire_fleets = {
 	value = sr_fl_7_fire_fleets
 	multiply = sr_fleet_quality
@@ -1045,6 +1073,10 @@ sr_disp_fl_8_destroy = {
 	if = { limit = { has_variable = sr_fl_8_destroy } value = 1 }
 }
 sr_disp_fl_8_stance = { value = sr_fl_8_stance_value }
+sr_disp_fl_8_pursue = {
+	value = 0
+	if = { limit = { sr_fl_8_pursuing = yes } value = 1 }
+}
 sr_disp_fl_8_fire_fleets = {
 	value = sr_fl_8_fire_fleets
 	multiply = sr_fleet_quality
@@ -1175,6 +1207,10 @@ sr_disp_fl_9_destroy = {
 	if = { limit = { has_variable = sr_fl_9_destroy } value = 1 }
 }
 sr_disp_fl_9_stance = { value = sr_fl_9_stance_value }
+sr_disp_fl_9_pursue = {
+	value = 0
+	if = { limit = { sr_fl_9_pursuing = yes } value = 1 }
+}
 sr_disp_fl_9_fire_fleets = {
 	value = sr_fl_9_fire_fleets
 	multiply = sr_fleet_quality
