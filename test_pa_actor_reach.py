@@ -122,11 +122,20 @@ MA_ROOTS = {
     "te_pa_org_talks_counter": PM,
     "te_pa_org_talks_break_off": PM,
     "te_pa_ofv_calloff": PM,
+    # A2b's shared requests (their buttons, te_pa_osa_sguis.txt) and its organizations' marks at a law's settlement
+    "te_pa_ofv_down": PM,
+    "te_pa_ofv_back": PM,
+    "te_pa_ofv_gov": PM,
+    "te_pa_ofv_settled@every_political_movement#1": PM,
     "te_pa_osa_teardown@every_political_movement#2": PM,
 }
 
 # (kind, definition, what) -> why it may stand.
 ALLOW = {
+    ("databound", "te_pa_ofv_back_spend", "var:te_pa_ofv_click"):
+        "A2b's click-only marker (tooltip_walk_variable_audit): te_pa_ofv_back_spend and te_pa_ofv_gov each write it and "
+        "remove it in the same body, on the organization; they read as bound alone only through te_pa_campaign_spend's "
+        "walks of its country's firms (te_pa_pol_refresh), which the organizations' own Campaign reaches the same way",
     ("databound", "te_pa_rl_cap_raise_value", "var:te_pa_rl_cap_raise"):
         "A relief line's raise of the Funds cap, written only by the relief quarter: relief is the firm's own (chassis "
         "§ 7.5), so the field is never set on a movement actor, and te_pa_rl_cap_raise_value reads it guarded "
@@ -236,6 +245,10 @@ REF_KINDS = {
     ("scope", "te_pa_org_line_mv"): "movement",
     ("scope", "te_pa_org_gone_mv"): "movement",
     ("scope", "te_pa_sc_assn_firm"): "company",
+    # an organization's secret campaign money (A2b, § 21.7): the Politics box's sum walks the organizations
+    # (te_pa_pol_refresh), and its exposure reveals its own lines (te_pa_org_cm_reveal)
+    ("scope", "te_pa_pv_org"): "movement",
+    ("scope", "te_pa_org_cm_mv"): "movement",
     # a firm alone
     ("scope", "te_pa_gone_firm"): "company",    # te_pa_clear_firm
     # organizations A2a: the firm a Union's verb strikes, the firm a hook reports, and the rivals' firms whose

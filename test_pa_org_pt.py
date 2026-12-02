@@ -13,7 +13,10 @@ hears of it here. Pinned:
 - an AI government's answer (the lean) for each ask, and that it never pledges a law its governing groups do not want;
 - the talks' asks, sizes and order, a counter's price and the answer after it, and the AI's choice;
 - Call Off the Strike's price and limits; Sabotage's cut and Assassinate's chance; how often each can come;
-- the ledger codes' lines and the self-check's two answers.
+- the ledger codes' lines and the self-check's two answers;
+- its secret campaign money (past Moderate, on its own record, rolled at its turn; the firms' rule untouched);
+- the shared requests' prices, gates and spends, and that the firms' pick takes them only as new branches;
+- the notices' and events' name: the organization's own, never "the organization of the <movement>".
 
 Run: .venv/bin/python -m pytest test_pa_org_pt.py -q
 """
@@ -413,7 +416,7 @@ class ArmedVerbTest(unittest.TestCase):
 # The ledger and the text
 # ---------------------------------------------------------------------------
 
-CODES = (386, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 405, 406, 407, 408, 409, 410, 411)
+CODES = (386, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415)
 
 
 class LedgerTest(unittest.TestCase):
@@ -438,6 +441,144 @@ class LedgerTest(unittest.TestCase):
         for key in sorted(set(re.findall(r"\b(te_pa_org\.(?:5|10|11)\.\w+)", ev))):
             with self.subTest(key=key):
                 self.assertRegex(loc, rf"(?m)^ {re.escape(key)}:0 \"")
+
+
+
+# ---------------------------------------------------------------------------
+# Its secret campaign money (§ 21.7)
+# ---------------------------------------------------------------------------
+
+POLITICS_EFFECTS = "common/scripted_effects/te_pa_politics_effects.txt"
+POLITICS_VALUES = "common/script_values/te_pa_politics_values.txt"
+
+
+class SecretMoneyTest(unittest.TestCase):
+    def test_the_firms_rule_is_untouched_and_an_organization_reads_its_own(self):
+        firms = one_line(POLITICS_VALUES, "te_pa_cm_hidden_value")
+        self.assertIn("limit = { te_pa_is_ma = no }", firms)
+        self.assertNotIn("else", firms.split("te_pa_v_bold >= te_pa_cm_secret_bold")[0])
+        spend = one_line(POLITICS_EFFECTS, "te_pa_campaign_spend")
+        a = spend.index("set_variable = { name = te_pa_cm_hidden value = te_pa_cm_hidden_value }")
+        b = spend.index("if = { limit = { te_pa_is_ma = yes } set_variable = { name = te_pa_cm_hidden value = "
+                        "te_pa_org_cm_hidden_value } }")
+        self.assertLess(a, b)
+        self.assertLess(b, spend.index("te_pa_spend_funds"))
+
+    def test_only_past_moderate(self):
+        body = one_line(PT_VALUES, "te_pa_org_cm_hidden_value").strip()
+        self.assertTrue(body.startswith("value = 0 if = { limit = { te_pa_v_stage >= 2 }"), body)
+        self.assertTrue(body.endswith("min = 0"), body)
+
+    def test_at_risk_faded_and_rolled(self):
+        self.assertIn("te_pa_org_cm_secret_quarter = yes", one_line(OSA_EFFECTS, "te_pa_osa_quarter"))
+        turn = one_line(OSA_EFFECTS, "te_pa_org_turn")
+        frozen = turn.index("limit = { te_pa_org_frozen = no }")
+        self.assertGreater(turn.index("te_pa_org_cm_expose_roll = yes"), frozen)
+        self.assertIn("multiply = te_pa_pat_keep", one_line(PT_VALUES, "te_pa_org_cm_secret_after_quarter"))
+        self.assertIn("chance = te_pa_org_expose_value", one_line(PT_EFFECTS, "te_pa_org_cm_expose_roll"))
+        expose = one_line(PT_EFFECTS, "te_pa_org_cm_expose")
+        self.assertIn("te_pa_ledger_firm = { VERB = 45 }", expose)
+        self.assertIn("remove_variable = te_pa_org_cm_secret", expose)
+        reveal = one_line(PT_EFFECTS, "te_pa_org_cm_reveal")
+        self.assertIn("var:te_pa_l_akind ?= 2", reveal)
+
+    def test_its_secret_part_is_not_in_the_organizations_open_total(self):
+        self.assertIn("te_pa_cm_part_open_units_value", one_line(POLITICS_EFFECTS, "te_pa_pom_add_one"))
+        refresh = one_line(POLITICS_EFFECTS, "te_pa_pol_refresh")
+        self.assertIn("var:te_pa_org_cm_secret", refresh)
+
+
+# ---------------------------------------------------------------------------
+# The shared requests (§ 10.2)
+# ---------------------------------------------------------------------------
+
+
+class SharedRequestTest(unittest.TestCase):
+    BASES = {"down": 10, "back": 15, "gov": 15}
+
+    def test_the_prices(self):
+        for req, base in self.BASES.items():
+            for mil in range(0, 101, 20):
+                for griev in (0, 3, 10):
+                    env = {"te_pa_v_mil": mil, "te_pa_v_griev": griev}
+                    self.assertEqual(val(f"te_pa_ofv_price_{req}", env), osa.price_model(base, mil, griev),
+                                     (req, mil, griev))
+
+    def test_the_gates(self):
+        for req in self.BASES:
+            gate = one_line(PT_TRIGGERS, f"te_pa_ofv_can_{req}")
+            with self.subTest(req=req):
+                self.assertIn("te_pa_osa_live = yes", gate)
+                self.assertIn("te_pa_osa_open_stage = yes", gate)
+                self.assertIn(f"te_pa_ofv_affordable = {{ REQ = {req} }}", gate)
+        self.assertIn("te_pa_ofv_stood_down = no", one_line(PT_TRIGGERS, "te_pa_ofv_can_down"))
+        self.assertIn("te_pa_ofv_backs_law = no", one_line(PT_TRIGGERS, "te_pa_ofv_can_back"))
+        gov = one_line(PT_TRIGGERS, "te_pa_ofv_can_gov")
+        self.assertIn("te_pa_ofv_gov_waited = yes", gov)
+        self.assertIn("te_pa_ofv_money_goes = yes", gov)
+        self.assertIn("te_pa_ofv_v_gov <= te_pa_osa_since_12", one_line(PT_TRIGGERS, "te_pa_ofv_gov_waited"))
+
+    def test_its_campaign_waits_while_it_stands_down(self):
+        self.assertIn("te_pa_ofv_stood_down = no", one_line(ORGV_TRIGGERS, "te_pa_orgv_can_campaign"))
+        self.assertIn("set_variable = { name = te_pa_org_down_law value = te_pa_fv_enacting_n }",
+                      one_line(PT_EFFECTS, "te_pa_ofv_down"))
+        back = one_line(PT_EFFECTS, "te_pa_ofv_back")
+        self.assertIn("set_variable = { name = te_pa_org_down_law value = te_pa_fv_enacting_n }", back)
+        self.assertIn("set_variable = { name = te_pa_org_back_law value = te_pa_fv_enacting_n }", back)
+        # the marks go at the settlement and at its quarter
+        self.assertIn("te_pa_ofv_settled = yes", one_line("common/scripted_effects/te_pa_favor_effects.txt",
+                                                         "te_pa_fv_law_settled"))
+        self.assertIn("te_pa_ofv_quarter = yes", one_line(OSA_EFFECTS, "te_pa_osa_quarter"))
+
+    def test_the_spends_and_the_firms_pick(self):
+        spend = one_line(PT_EFFECTS, "te_pa_ofv_back_spend")
+        self.assertIn("te_pa_campaign_spend = { SIZE = full }", spend)
+        self.assertIn("set_variable = { name = te_pa_cm_lawside value = 1 }", spend)
+        for var in ("te_pa_stake_law", "te_pa_stake_trade", "te_pa_stake_sign", "te_pa_cm_lawside"):
+            self.assertIn(f"remove_variable = {var}", spend)
+        gov = one_line(PT_EFFECTS, "te_pa_ofv_gov")
+        self.assertIn("set_variable = { name = te_pa_cm_gov value = 1 } te_pa_campaign_spend = { SIZE = full } "
+                      "remove_variable = te_pa_cm_gov", gov)
+        # the firms' pick: the firm's block first, as it was; the organization's two branches after it
+        pick = one_line(POLITICS_EFFECTS, "te_pa_cm_pick")
+        firm = "if = { limit = { te_pa_is_ma = no } if = { limit = { var:te_pa_cm_gov ?= 1 } te_pa_cm_pick_gov = yes "\
+               "set_variable = { name = te_pa_cm_why value = 8 } } }"
+        self.assertIn(firm + " else_if = { limit = { var:te_pa_cm_gov ?= 1 }", pick)
+        self.assertIn("else_if = { limit = { var:te_pa_cm_lawside ?= 1 } te_pa_ofv_pick_law = yes", pick)
+
+    def test_never_an_ai_governments(self):
+        for req in self.BASES:
+            sgui = one_line("common/scripted_guis/te_pa_osa_sguis.txt", f"te_pa_ofv_{req}_sgui")
+            self.assertIn("ai_is_valid = { always = no }", sgui)
+            self.assertNotIn(f"te_pa_ofv_{req} = yes", one_line(OSA_EFFECTS, "te_pa_org_ai_open"))
+
+
+# ---------------------------------------------------------------------------
+# Its name in a notice (the owner, 2026-12-02)
+# ---------------------------------------------------------------------------
+
+
+class NoticeNameTest(unittest.TestCase):
+    KEYS = (("notification_te_pa_org_pt_declared_desc", LOC_NOTES), ("notification_te_pa_org_pl_broken_desc", LOC_NOTES),
+            ("notification_te_pa_org_sabotage_known_desc", LOC_NOTES),
+            ("notification_te_pa_org_assn_known_desc", LOC_NOTES),
+            ("notification_te_pa_org_assn_failed_desc", LOC_NOTES), ("alert_te_pa_org_pt_due_desc", LOC_NOTES),
+            ("alert_te_pa_org_pt_pending_desc", LOC_NOTES), ("te_pa_org.5.d_demand", LOC_EVENTS),
+            ("te_pa_org.5.d_demand_mil", LOC_EVENTS), ("te_pa_org.5.d_recog", LOC_EVENTS),
+            ("te_pa_org.5.d_terms", LOC_EVENTS), ("te_pa_org.10.d", LOC_EVENTS), ("te_pa_org.11.d", LOC_EVENTS))
+
+    def test_the_organization_by_its_own_name(self):
+        for key, rel in self.KEYS:
+            line = re.search(rf"(?m)^ {re.escape(key)}:0 \"(.*)\"$", text(rel)).group(1)
+            with self.subTest(key=key):
+                self.assertNotIn("organization of the", line)
+                self.assertRegex(line, r"GetCustom\('te_pa_org_(?:pt_)?name_cn'\)")
+
+    def test_the_name_is_staged_before_each_notice(self):
+        self.assertIn("set_variable = { name = te_pa_org_name_stage value = scope:$MV$.var:te_pa_org_name }",
+                      one_line(PT_EFFECTS, "te_pa_org_ev_stage"))
+        notice = one_line(ORGV_EFFECTS, "te_pa_orgv_arm_notice")
+        self.assertLess(notice.index("te_pa_org_ev_stage = { MV = te_pa_note_mv }"), notice.index("post_notification"))
 
 
 if __name__ == "__main__":

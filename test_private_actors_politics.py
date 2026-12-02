@@ -301,11 +301,12 @@ class MoneyTest(unittest.TestCase):
         # laws track: a firm's campaign for a law (te_pa_campaign_effects.txt) spends through the same site; the
         # third pass's Favor (F8): its two money requests spend through the one path, so the Electoral Finance law
         # splits them as it splits a firm's own (test_private_actors_favor.py)
-        # organizations A2a: an organization's Campaign spends its Funds through the same path (te_pa_orgv_do_campaign)
+        # organizations A2a: an organization's Campaign spends its Funds through the same path (te_pa_orgv_do_campaign);
+        # A2b: and its Back This Law and Back the Groups in Government (te_pa_org_pt_effects.txt)
         self.assertEqual(callers("te_pa_campaign_spend"),
                          {"te_pa_do_campaign", "te_pa_do_back_side", "te_pa_pledge_back_monthly",
                           "te_pa_do_law_campaign", "te_pa_fv_back_spend_now", "te_pa_fv_req_gov",
-                          "te_pa_orgv_do_campaign"})
+                          "te_pa_orgv_do_campaign", "te_pa_ofv_back_spend", "te_pa_ofv_gov"})
         # nothing else in the area touches the funds or the pool
         for rel in (POLITICS_EFFECTS,):
             body = text(rel)
