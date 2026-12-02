@@ -175,8 +175,8 @@ te_pa_org_stage_read = {
 # it takes up arms its wing is named (§ 12); at Underground or Armed its recognition lapses and Hold Back ends
 # (te_pa_osa_stage_after). A change for WHY 1, 2, 5 or 6 writes its ledger line (360 to 365) with its militancy and
 # reason, and a player hears of it: the stage events at a rise by its readings to Underground or Armed, else a feed
-# notice (te_pa_org_stage_notice); a defeat and a rise to power write their own lines (367, 368) where they are called. The first
-# twenty changes in a game are logged for the soak (te_pa_org_stage_log, TE_ORG_STAGE). A TO equal to its stage still
+# notice (te_pa_org_stage_notice); a defeat and a rise to power write their own lines (367, 368) where they are called.
+# The first 200 changes in a game are logged for the soak (te_pa_org_stage_log, TE_ORG_STAGE). A TO equal to its stage still
 # resets the readings and stamps nothing.
 # What a caller may rely on (A1b's Ban, Come Into the Open, Lay Down Arms; the review of PR #2249):
 #   - a ban (WHY 2) is a floor: it raises a stage below TO to TO and leaves a stage at or above TO as it is, with no
@@ -512,8 +512,9 @@ te_pa_org_uprising_lost = {
 
 # Country scope, a revolution's winner (te_pa_repair_after_civil_war, after te_pa_gen_ma_cw_restore has copied the
 # nation's mirrors over its own), through te_pa_gen_ma_each_type (MV each hosted type's key). The type that won
-# (var:civil_war_type_var, a type scope vanilla writes on the uprising at its start,
-# on_revolution_start_set_civil_war_variables_effect) takes power (§ 9.2): its organization's waiting record, in the
+# (var:te_cw_type, the civil-war layer's copy kept on the uprising from its start, te_civil_war_record_type: vanilla's
+# own civil_war_type_var is gone by on_civil_war_won's children, the soak of 2026-12-02) takes power (§ 9.2): its
+# organization's waiting record, in the
 # winner's mirror, is set Moderate with its readings reset, its Grievance 0, and its outrage, ban, pledge, immunity and
 # uprising cleared, so whenever its movement forms there again it comes back so; and a mark the next attach reads for
 # the line and the self-check (te_pa_org_took_power_read), with te_pa_org_took_any on the country so an attach looks
@@ -521,7 +522,7 @@ te_pa_org_uprising_lost = {
 te_pa_org_took_power_mark = {
 	if = {
 		limit = {
-			var:civil_war_type_var ?= movement_type:$MV$
+			var:te_cw_type ?= movement_type:$MV$
 			has_variable = te_pa_mam_stage_$MV$
 		}
 		set_variable = { name = te_pa_mam_stage_$MV$ value = 1 }
@@ -595,8 +596,9 @@ te_pa_org_took_power_read = {
 
 # Ledger entry (container) scope, te_pa_ledger_add, a new entry whose actor (scope:te_pa_l_actor) is an organization:
 # its name's pieces as they are now (§ 21.13), so a line of a movement since disbanded still renders: the part
-# (te_pa_l_oname), the wing's (te_pa_l_owing), its type's number for a short name (te_pa_l_mvn, te_pa_gen_mv_n) and
-# its country (te_pa_l_country, for the adjective).
+# (te_pa_l_oname), the wing's (te_pa_l_owing) and its type's number for a short name (te_pa_l_mvn, te_pa_gen_mv_n).
+# Not its country: a ledger line names an organization without the adjective (te_pa_ma_ledger_row_org), since a
+# country's ledger holds only its own organizations, and custom loc could not read it there anyway.
 te_pa_org_ledger_fields = {
 	set_variable = { name = te_pa_l_oname value = scope:te_pa_l_actor.var:te_pa_org_name }
 	if = {
@@ -605,7 +607,6 @@ te_pa_org_ledger_fields = {
 	}
 	scope:te_pa_l_actor = { save_scope_value_as = { name = te_pa_l_mvn_now value = te_pa_gen_mv_n } }
 	set_variable = { name = te_pa_l_mvn value = scope:te_pa_l_mvn_now }
-	set_variable = { name = te_pa_l_country value = scope:te_pa_l_home }
 }
 
 # Row (container) scope, te_pa_row_sync's movement branch for an organization (scope:te_pa_sync_firm the movement):
@@ -729,7 +730,8 @@ te_pa_org_row_secret = {
 # staged), called twice: before the stage moves (the readings, the lines and the holdings as they were) and after its
 # holdings have moved. A plain reading for the soak, not a self-check (no engine fact rests on it: the hysteresis'
 # arithmetic is pinned by test_pa_org.py's model): the first te_pa_org_stage_log_max changes in a game each write one
-# TE_ORG_STAGE line with the movement, its country, its archetype (te_pa_gen_org_arch), the stage from and to, the
+# TE_ORG_STAGE line with the movement's type (its number, te_pa_gen_mv_n), its country's tag, its archetype
+# (te_pa_gen_org_arch), the stage from and to, the
 # reason (WHY), this quarter's militancy, the two readings' counts (up_n, down_n), the lines (the next stage's, and its
 # own less the margin) and each holding before and after (> between). The staged globals live only between the calls.
 te_pa_org_stage_log = {
@@ -738,8 +740,13 @@ te_pa_org_stage_log = {
 		set_global_variable = { name = te_pa_org_log_org_a value = te_pa_v_org }
 		set_global_variable = { name = te_pa_org_log_cell_a value = te_pa_v_cell }
 		set_global_variable = { name = te_pa_org_log_arm_a value = te_pa_v_arm }
-		save_scope_as = te_pa_org_log_mv
-		debug_log = "TE_ORG_STAGE n=[GetGlobalVariable('te_pa_org_log_n').GetValue|0] movement=[SCOPE.sPoliticalMovement('te_pa_org_log_mv').GetName] country=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] arch=[GetGlobalVariable('te_pa_org_log_arch').GetValue|0] from=[GetGlobalVariable('te_pa_org_log_from').GetValue|0] to=[GetGlobalVariable('te_pa_org_log_to').GetValue|0] why=[GetGlobalVariable('te_pa_org_log_why').GetValue|0] mil=[GetGlobalVariable('te_pa_org_log_mil').GetValue|1] up_n=[GetGlobalVariable('te_pa_org_log_un').GetValue|0] down_n=[GetGlobalVariable('te_pa_org_log_dn').GetValue|0] line_up=[GetGlobalVariable('te_pa_org_log_lu').GetValue|0] line_down=[GetGlobalVariable('te_pa_org_log_ld').GetValue|0] org=[GetGlobalVariable('te_pa_org_log_org_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_org_a').GetValue|1] cell=[GetGlobalVariable('te_pa_org_log_cell_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_cell_a').GetValue|1] arm=[GetGlobalVariable('te_pa_org_log_arm_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_arm_a').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+		set_global_variable = { name = te_pa_org_log_mvn value = te_pa_gen_mv_n }
+		# printed in the country's scope: THIS.GetCountry renders in a debug_log there, as the probe's tags do, where the
+		# soak's SCOPE.sCountry('te_pa_home') and SCOPE.sPoliticalMovement printed blank and tooltip markup
+		scope:te_pa_home ?= {
+			debug_log = "TE_ORG_STAGE n=[GetGlobalVariable('te_pa_org_log_n').GetValue|0] type=[GetGlobalVariable('te_pa_org_log_mvn').GetValue|0] country=[THIS.GetCountry.GetTagName] arch=[GetGlobalVariable('te_pa_org_log_arch').GetValue|0] from=[GetGlobalVariable('te_pa_org_log_from').GetValue|0] to=[GetGlobalVariable('te_pa_org_log_to').GetValue|0] why=[GetGlobalVariable('te_pa_org_log_why').GetValue|0] mil=[GetGlobalVariable('te_pa_org_log_mil').GetValue|1] up_n=[GetGlobalVariable('te_pa_org_log_un').GetValue|0] down_n=[GetGlobalVariable('te_pa_org_log_dn').GetValue|0] line_up=[GetGlobalVariable('te_pa_org_log_lu').GetValue|0] line_down=[GetGlobalVariable('te_pa_org_log_ld').GetValue|0] org=[GetGlobalVariable('te_pa_org_log_org_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_org_a').GetValue|1] cell=[GetGlobalVariable('te_pa_org_log_cell_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_cell_a').GetValue|1] arm=[GetGlobalVariable('te_pa_org_log_arm_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_arm_a').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_pa_org_log_mvn
 		remove_global_variable = te_pa_org_log_on
 		remove_global_variable = te_pa_org_log_arch
 		remove_global_variable = te_pa_org_log_from
@@ -851,9 +858,10 @@ te_pa_org_selfcheck_war = {
 }
 
 # Political movement scope, te_pa_org_took_power_read, the record of the type that won a revolution restored on the
-# winner. org_took_power, once a game: OK when the restored record is Moderate (the winner's var:civil_war_type_var read
-# a type at on_civil_war_won, and the mark reached the record). The other verdict, a winner whose
-# var:civil_war_type_var reads nothing, is logged at the win (te_pa_org_selfcheck_took_none).
+# winner. org_took_power, once a game: OK when the restored record is Moderate (the winner's var:te_cw_type read a type
+# at on_civil_war_won, and the mark reached the record). Armed only for a win of a type in ORG_BUILT, since only such a
+# type's record is read here; a win whose type was not kept is a TE_ORG cw_won line (te_pa_org_took_power_note), and
+# whether the start kept it is org_cw_type's (te_pa_org_cw_start_read).
 te_pa_org_selfcheck_took = {
 	if = {
 		limit = { NOT = { has_global_variable = te_pa_sc_org_took_done } }
@@ -861,7 +869,7 @@ te_pa_org_selfcheck_took = {
 		set_global_variable = { name = te_pa_sc_org_took_stage value = te_pa_v_stage }
 		if = {
 			limit = { te_pa_v_stage = 1 }
-			debug_log = "TE_SELF_CHECK OK org_took_power stage=[GetGlobalVariable('te_pa_sc_org_took_stage').GetValue|0] (the winning type was read off var:civil_war_type_var and its organization came back Moderate) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK OK org_took_power stage=[GetGlobalVariable('te_pa_sc_org_took_stage').GetValue|0] (the winning type was read off var:te_cw_type and its organization came back Moderate) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN org_took_power stage=[GetGlobalVariable('te_pa_sc_org_took_stage').GetValue|0] (the record restored is not Moderate: the mirror's stage was not the one the mark wrote; fallback: set the stage at the attach from the mark) date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -871,17 +879,100 @@ te_pa_org_selfcheck_took = {
 	}
 }
 
-# Country scope, a revolution's winner (te_pa_repair_after_civil_war) where the host can hold an organization: the
-# winner's var:civil_war_type_var reads no type, so no organization can be marked as taking power. Once a game, under
-# org_took_power's done mark, so no OK follows.
-te_pa_org_selfcheck_took_none = {
+# Country scope, a revolution's winner where the revolutionaries won and the host can hold anything
+# (te_pa_repair_after_civil_war, after the marks). A reading, not a verdict, so org_took_power's once-a-game verdict is
+# never spent on a win whose type hosts no organization (the soak of 2026-12-02 spent it on a peasant revolt in 1838,
+# and the Union's own win in 1855 went unread): a TE_ORG cw_won line, each win, with kept (1 the winner holds
+# var:te_cw_type, 2 not), built (1 the type is in ORG_BUILT, 2 not, 0 unknown) and vanilla_var (1 the winner still
+# holds civil_war_type_var, 2 not). kept=2 after a cw_start line with kept=1 for the same rebel means the type was lost
+# between the start and the win; after kept=2 there, that it was never read.
+te_pa_org_took_power_note = {
+	set_global_variable = { name = te_pa_sc_cw_kept value = 2 }
+	set_global_variable = { name = te_pa_sc_cw_built value = 0 }
+	set_global_variable = { name = te_pa_sc_cw_var value = 2 }
+	if = {
+		limit = { has_variable = te_cw_type }
+		set_global_variable = { name = te_pa_sc_cw_kept value = 1 }
+		set_global_variable = { name = te_pa_sc_cw_built value = 2 }
+		if = {
+			limit = { te_pa_gen_org_built_cw_type = yes }
+			set_global_variable = { name = te_pa_sc_cw_built value = 1 }
+		}
+	}
+	if = {
+		limit = { has_variable = civil_war_type_var }
+		set_global_variable = { name = te_pa_sc_cw_var value = 1 }
+	}
+	debug_log = "TE_ORG cw_won winner=[THIS.GetCountry.GetTagName] kept=[GetGlobalVariable('te_pa_sc_cw_kept').GetValue|0] built=[GetGlobalVariable('te_pa_sc_cw_built').GetValue|0] vanilla_var=[GetGlobalVariable('te_pa_sc_cw_var').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	remove_global_variable = te_pa_sc_cw_kept
+	remove_global_variable = te_pa_sc_cw_built
+	remove_global_variable = te_pa_sc_cw_var
+}
+
+# Country scope, a revolution's start (the civil-war layer's te_civil_war_on_revolution_type, after
+# te_civil_war_record_type: ROOT the original country, scope:target the uprising), where the host can hold anything:
+# whether the type that rose was kept on the uprising (var:te_cw_type). A TE_ORG cw_start line each revolution: rebel,
+# kept (1 yes, 2 no), method (1 the country has a revolution begun whose movement vanilla's read takes, 2 not),
+# vanilla_var (1 vanilla's civil_war_type_var was already on the uprising, so the engine ran on_revolution_start's own
+# effect before this child, 2 not) and built (1 its type is in ORG_BUILT, 2 not, 0 none kept). The org_cw_type
+# self-check, at the first: OK when kept (via=1 vanilla's read, 2 the copy alone), BROKEN when not.
+te_pa_org_cw_start_read = {
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_pa_sc_org_took_done }
-			NOT = { has_variable = civil_war_type_var }
+			te_pa_gen_ma_any_hosted = yes
+			exists = scope:target
 		}
-		set_global_variable = { name = te_pa_sc_org_took_done value = 1 }
-		debug_log = "TE_SELF_CHECK BROKEN org_took_power type=none (a revolution's winner carries no var:civil_war_type_var at on_civil_war_won; fallback: read the type at on_revolution_start from the civil war's political_movement and keep it on the uprising under the mod's own name) date=[TimeKeeper.GetCurrentDate.GetString]"
-		debug_log_scopes = yes
+		set_global_variable = { name = te_pa_sc_cw_kept value = 2 }
+		set_global_variable = { name = te_pa_sc_cw_method value = 2 }
+		set_global_variable = { name = te_pa_sc_cw_var value = 2 }
+		set_global_variable = { name = te_pa_sc_cw_built value = 0 }
+		if = {
+			limit = {
+				any_civil_war = {
+					is_civil_war_type = revolution
+					civil_war_progress >= 1
+					political_movement ?= { always = yes }
+				}
+			}
+			set_global_variable = { name = te_pa_sc_cw_method value = 1 }
+		}
+		scope:target = {
+			if = {
+				limit = { has_variable = civil_war_type_var }
+				set_global_variable = { name = te_pa_sc_cw_var value = 1 }
+			}
+			if = {
+				limit = { has_variable = te_cw_type }
+				set_global_variable = { name = te_pa_sc_cw_kept value = 1 }
+				set_global_variable = { name = te_pa_sc_cw_built value = 2 }
+				if = {
+					limit = { te_pa_gen_org_built_cw_type = yes }
+					set_global_variable = { name = te_pa_sc_cw_built value = 1 }
+				}
+			}
+			debug_log = "TE_ORG cw_start rebel=[THIS.GetCountry.GetTagName] kept=[GetGlobalVariable('te_pa_sc_cw_kept').GetValue|0] method=[GetGlobalVariable('te_pa_sc_cw_method').GetValue|0] vanilla_var=[GetGlobalVariable('te_pa_sc_cw_var').GetValue|0] built=[GetGlobalVariable('te_pa_sc_cw_built').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_org_cwt_done } }
+			set_global_variable = { name = te_pa_sc_org_cwt_done value = 1 }
+			if = {
+				limit = { global_var:te_pa_sc_cw_kept = 1 }
+				set_global_variable = { name = te_pa_sc_cw_via value = 2 }
+				if = {
+					limit = { global_var:te_pa_sc_cw_method = 1 }
+					set_global_variable = { name = te_pa_sc_cw_via value = 1 }
+				}
+				debug_log = "TE_SELF_CHECK OK org_cw_type via=[GetGlobalVariable('te_pa_sc_cw_via').GetValue|0] vanilla_var=[GetGlobalVariable('te_pa_sc_cw_var').GetValue|0] built=[GetGlobalVariable('te_pa_sc_cw_built').GetValue|0] (the type that rose was kept on the uprising at the revolution's start, te_cw_type: via=1 read as vanilla reads it, via=2 only the copy of civil_war_type_var) date=[TimeKeeper.GetCurrentDate.GetString]"
+				remove_global_variable = te_pa_sc_cw_via
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN org_cw_type method=[GetGlobalVariable('te_pa_sc_cw_method').GetValue|0] vanilla_var=[GetGlobalVariable('te_pa_sc_cw_var').GetValue|0] (no type was kept on the uprising at the revolution's start: neither a revolution begun in the country nor civil_war_type_var could be read; fallback: mark the type on the uprising at the organization's join, te_pa_org_month's 366, from its movement's civil war) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			debug_log_scopes = yes
+		}
+		remove_global_variable = te_pa_sc_cw_kept
+		remove_global_variable = te_pa_sc_cw_method
+		remove_global_variable = te_pa_sc_cw_var
+		remove_global_variable = te_pa_sc_cw_built
 	}
 }

@@ -238,6 +238,36 @@ class ConcurrentEndingsTest(unittest.TestCase):
         self.script.effect('te_civil_war_clear', self.original)
         self.assertNotIn('te_cw_role', self.original.variables)
 
+    def test_clear_drops_the_type_that_rose_for_either_winner(self):
+        # te_cw_type, kept on the uprising from its start (te_civil_war_record_type), goes at the war's end: from the
+        # rebels that won, and from the dead rebels the government beat, whose merge would otherwise hand it over.
+        s = self.script
+        self.first.variables['te_cw_type'] = 'movement_labor'
+        self.second.variables['te_cw_type'] = 'movement_liberal'
+        s.merge(self.first, self.original)
+        s.effect('te_civil_war_repoint_uprisings', self.first)
+        s.effect('te_civil_war_clear', self.first)
+        self.assertNotIn('te_cw_type', self.first.variables)
+        self.assertEqual(self.second.variables['te_cw_type'], 'movement_liberal', "a war still running keeps its own")
+        s.merge(self.first, self.second, reported_origin=self.first, rebel=self.second)
+        self.assertIs(s.scopes['te_cw_loser'], self.second)
+        s.effect('te_civil_war_clear', self.first)
+        self.assertNotIn('te_cw_type', self.first.variables)
+        self.assertNotIn('te_cw_type', self.second.variables)
+
+    def test_only_a_revolutions_start_keeps_its_type(self):
+        # A secession shares te_civil_war_on_start; vanilla's read of the type (a revolution begun in ROOT) would there
+        # pick up a revolution running beside it, so the type is kept by an on-action of the revolution's alone.
+        hooks = (ROOT / 'common/on_actions/te_civil_war_on_actions.txt').read_text(encoding='utf-8-sig')
+        start = hooks[hooks.index('on_revolution_start = {'):hooks.index('on_secession_start = {')]
+        secession = hooks[hooks.index('on_secession_start = {'):hooks.index('decol_iw_secession_on_action = {')]
+        self.assertIn('te_civil_war_on_revolution_type', start)
+        self.assertNotIn('te_civil_war_on_revolution_type', secession)
+        record = ' '.join(str(self.script.effects['te_civil_war_record_type']).split())
+        for read in ("'is_civil_war_type': ('=', 'revolution')", "'civil_war_progress': ('>=', '1')",
+                     "'value': ('=', 'prev.political_movement.type')", "'value': ('=', 'var:civil_war_type_var')"):
+            self.assertIn(read, record)
+
     def test_single_war_rebel_without_pointer_falls_back_to_pair(self):
         self.first.variables.pop('te_cw_origin')
         self.script.merge(self.first, self.original)

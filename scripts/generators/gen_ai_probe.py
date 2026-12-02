@@ -669,14 +669,22 @@ PA_COUNTERS = PA_TIERS + ["unknown", "secret"]
 # movement disbanded (the record waiting). Their lines are written only once the system has run a quarter in the
 # country (te_pa_ma_attach's guard), so a game's first movements are in Z3's actors and not in attached.
 PA_MA_COUNTERS = {"attached": 340, "reformed": 341, "suspended": 342}
-# Organizations A1b (the organizations design § 21.21): the state's actions against an organization, its requests, a
-# verdict and an answer to terms, counted by code beside their tier's count and printed in Z5 (te_aip_n_pa_org_<name>,
-# as n_org_<name>), so a soak reads what an AI government did with its organizations (the AI quarter, § 15).
+# Organizations A1a and A1b (the organizations design § 21.21; the soak of 2026-12-02 could not count them): an
+# organization's lines, counted by code beside their tier's count (te_aip_n_pa_org_<name>, as n_org_<name>). Its stage
+# lines and its uprising's (360 to 368) print in Z4, so a soak reads the ladder's traffic by year; the state's actions
+# against it, its requests granted, a verdict and an answer to terms (370 and up, slice A1b) print in Z5, a line of their
+# own (Z4 with them ran past the probe's 1,500 characters), so a soak reads what an AI government did with its
+# organizations (the AI quarter, § 15).
 PA_ORG_COUNTERS = {
+    "militant": 360, "underground": 361, "armed": 362, "disarmed": 363, "surfaced": 364, "lawful": 365,
+    "uprising": 366, "defeated": 367, "power": 368,
     "inquiry": 370, "recognize": 371, "revoke": 372, "ban": 373, "lift": 374, "prosecute": 375, "convicted": 376,
     "acquitted": 377, "sweep": 378, "emergency": 381, "terms_yes": 383, "terms_no": 384, "hold": 385, "arms": 387,
     "breach": 388,
 }
+# Z4 prints the stage and uprising lines, Z5 the state's answers (the split above).
+PA_ORG_STAGE_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code < 370]
+PA_ORG_ANSWER_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code >= 370]
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
 PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
 # Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
@@ -1953,10 +1961,11 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
         + [orgs(f"pa_org_a{n}", f"te_pa_gen_org_arch = {n}") for n in range(1, 5)]
         + [orgs(f"pa_org_m{lo}", f"te_pa_v_mil >= {lo} te_pa_v_mil < {hi}") for lo, hi in PA_ORG_MIL_BANDS]
         + [orgs("pa_org_cw", "var:te_pa_org_cw ?= 1")]
+        + [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_STAGE_COUNTERS]
     )
     # Z5, the state's answers (slice A1b): its actions against its organizations, their requests granted, a verdict and
     # an answer to terms, since the last report (a line of its own: Z4 with them ran past the probe's 1,500 characters).
-    answered = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_COUNTERS]
+    answered = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_ANSWER_COUNTERS]
     return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized), ("Z5", answered)]
 
 

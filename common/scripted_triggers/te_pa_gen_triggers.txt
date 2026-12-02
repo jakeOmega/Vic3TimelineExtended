@@ -10313,6 +10313,13 @@ te_pa_gen_org_built = {
 	is_political_movement_type = movement_labor
 }
 
+# Scope: a country, a revolution's uprising. The movement type that rose (var:te_cw_type, the civil-war
+# layer's te_civil_war_record_type) runs the organizations' logic (ORG_BUILT), so its win can make an
+# organization take power: the org_took_power self-check is armed only for such a win.
+te_pa_gen_org_built_cw_type = {
+	var:te_cw_type ?= movement_type:movement_labor
+}
+
 # Scope: a political movement, an organization. Its armed wing marches in the open (§ 7.2, ORG_FLAVOR's
 # arm_open: the Paramilitary's militia), so it is never a secret holding.
 te_pa_gen_org_arm_open = {

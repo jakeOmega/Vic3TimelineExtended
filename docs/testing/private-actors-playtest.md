@@ -113,13 +113,14 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `favor_invest_could` (pa4's Invest Here) | read where a state card's list is built, at the player's click (inline in `te_pa_fv_inv_list_open`): of the country's firms that hold one of their building types or its resource in the state (`te_pa_gen_fv_inv_holds`), how many `can_construct_building` reads true for (`te_pa_gen_fv_inv_could`); fewer than three holders with none true says nothing, and the next list counts again | `could` 1 or more: the trigger reads true from script, in the state-scope form vanilla uses (`common/script_values/india_values.txt`, `events/india_events/british_dictates.txt`); it does not rule out a true everywhere (item 366's landlocked state) | `could=0` with three or more holders: it reads false from script, and Invest Here lists no firm anywhere (or every holder there is at its resource's cap: read the state's buildings) | offer every firm that holds one of its building types or its resource in the state (`has_building`, `has_potential_resource`: `te_pa_gen_fv_inv_holds` in `te_pa_fv_inv_could`'s place) |
 | `court_cartel_ministry` (pa5, 2026-12-01) | the first monthly pulse, with the rule on, of a country whose Ministry of Consumer Protection stands at 2 levels or more (inline in `te_pa_debug_monthly`) | `read` is 5 times `level`: the institution's `country_cartel_suit_chance_add`, on its own `modifier`, reaches the country's `modifier:` sum scaled by its level, which the suit's chance reads | `read` 0 (the line does not reach `modifier:`) or 5 whatever the level (not scaled); a level changed the day before may read BROKEN once, so read the logged level against the save | the term reads the level by the quoted `institution_investment_level` and multiplies by 5 (`te_pa_consumer_ministry_level`, the first build of 2026-12-01) |
 | `court_labor_ministry` (pa5, 2026-12-01) | the first monthly pulse, with the rule on, of a country under Pro-Labor or Pro-Capital Ministry of Labor with the institution at 2 levels or more (inline in `te_pa_debug_monthly`) | `read` is 5 times `level` under Pro-Labor, -5 times under Pro-Capital: a law's `institution_modifier` line reaches the country's `modifier:` sum scaled by the level | anything else, as above | the term reads the law (`has_law`) and the level (`te_pa_labor_ministry_level`) and multiplies by 5 or -5, the first build |
-| `ma_hooks_read` (the actor chassis S4, 2026-12-01) | after 20 movement actors' turns with a voice and support above 1% (`te_pa_debug_ma_turn`, from `te_pa_ma_turn`); only where something is hosted (the debug host's build, or S5's labor) | each read its dues above 0 (`dues` = `turns`), its support above 0 (`support` = `turns`), and some read a temperament axis that is not 0 (`axis` 1 or more); the first turn's dues and support follow | `dues` below `turns`: the country's GDP or the dues' share reads 0 on a movement; `support` below `turns`: `political_movement_support` reads 0; `axis=0`: the voice's traits and ideology do not read through `te_pa_exec_now` | no dues: read the support through the movement's pops (S5); no axes: the group leader's voice alone, or a temperament by the movement's core ideology |
-| `ma_mirror_round_trip` (the actor chassis S4) | armed at the first suspend, with the rule on, of a record holding Funds (its mirror written); read when its movement's type re-forms in that country a month or more later (`te_pa_ma_attach`) | the record came back whole: `fields` = `of` (every lasting field it held, and the arming's own mark), `funds` = `funds_was` above 0, `turns` = `turns_was`, and the stamp the suspend set (`te_pa_ma_sc_month`) moved by exactly the months it waited (`stamp` = `now`) | `fields` below `of`: a field the mirror missed (a field added to the record but not to `MA_MIRROR_FIELDS`, or a mirror read the generator dropped); `funds` or `turns` off: the record changed while it waited, or the mirror held an older copy; `stamp` off: the shift misread the gap | a field lost: add it to `MA_MIRROR_FIELDS` and regenerate (the reach test's `RecordFieldTest` should have caught it); a stamp off: move the stamps by the mirror's month in `te_pa_gen_ma_mirror_read` itself |
-| `ma_revolution` (the actor chassis S4) | the first restore, at the winner's next pulse, of a movement actor's record after revolutionaries won where the loser held a mirror of its type (`te_pa_gen_ma_cw_restore`, from `te_civil_war_on_won`); or, at the first revolutionaries' win whose loser does not resolve there, at once (`te_pa_repair_after_civil_war`, `loser=none`), under the same done mark, so no OK follows; either only where the host can hold anything (`te_pa_gen_ma_any_hosted`: the debug switch on, or `MA_HOSTED` naming a type) | the restored record's `te_pa_ma_born` is the nation's (`born` = `want`, the loser's mirrored month), not the war-time record's | `born` not `want`: the loser's mirror did not resolve at `on_civil_war_won`, or the winner's own value of the variable beat the copy; `loser=none`: the loser does not resolve at `on_civil_war_won`, so no mirror was copied and the winner's own records stand | copy the original's mirrors onto the uprising at `on_revolution_start` under a second prefix and restore from that |
+| `ma_hooks_read` (the actor chassis S4, 2026-12-01) | after 20 movement actors' turns with a voice and support above 1% (`te_pa_debug_ma_turn`, from `te_pa_ma_turn`); only where something is hosted (the debug host's build, or S5's labor) | each read its dues above 0 (`dues` = `turns`), its support above 0 (`support` = `turns`), and some read a temperament axis that is not 0 (`axis` 1 or more); the first turn's dues and support follow. **Read OK on 2026-12-02** (the soak, run `20261202T072404Z`): `turns=20 dues=20 support=20 axis=11 first_dues=132 first_support=0.065`, January 10, 1836 | `dues` below `turns`: the country's GDP or the dues' share reads 0 on a movement; `support` below `turns`: `political_movement_support` reads 0; `axis=0`: the voice's traits and ideology do not read through `te_pa_exec_now` | no dues: read the support through the movement's pops (S5); no axes: the group leader's voice alone, or a temperament by the movement's core ideology |
+| `ma_mirror_round_trip` (the actor chassis S4) | armed at the first suspend, with the rule on, of a record holding Funds (its mirror written); read when its movement's type re-forms in that country a month or more later (`te_pa_ma_attach`) | the record came back whole: `fields` = `of` (every lasting field it held, and the arming's own mark), `funds` = `funds_was` above 0, `turns` = `turns_was`, and the stamp the suspend set (`te_pa_ma_sc_month`) moved by exactly the months it waited (`stamp` = `now`). It does not fire when the country's pulse falls in the month of the suspend (the gap is 0: Britain's in session `20261202T121959Z`); a later suspend arms it. **Read OK on 2026-12-02** (the soak): `fields=79 of=79 funds=54.47 funds_was=54.47 turns=2 turns_was=2 months=1 stamp=22048 now=22048`, Makran, May 6, 1837 | `fields` below `of`: a field the mirror missed (a field added to the record but not to `MA_MIRROR_FIELDS`, or a mirror read the generator dropped); `funds` or `turns` off: the record changed while it waited, or the mirror held an older copy; `stamp` off: the shift misread the gap | a field lost: add it to `MA_MIRROR_FIELDS` and regenerate (the reach test's `RecordFieldTest` should have caught it); a stamp off: move the stamps by the mirror's month in `te_pa_gen_ma_mirror_read` itself |
+| `ma_revolution` (the actor chassis S4) | the first restore, at the winner's next pulse, of a movement actor's record after revolutionaries won where the loser held a mirror of its type (`te_pa_gen_ma_cw_restore`, from `te_civil_war_on_won`); or, at the first revolutionaries' win whose loser does not resolve there, at once (`te_pa_repair_after_civil_war`, `loser=none`), under the same done mark, so no OK follows; either only where the host can hold anything (`te_pa_gen_ma_any_hosted`: the debug switch on, or `MA_HOSTED` naming a type) | the restored record's `te_pa_ma_born` is the nation's (`born` = `want`, the loser's mirrored month), not the war-time record's. **Read OK on 2026-12-02** (the soak): `born=22032 want=22032`, May 12, 1838, after Modena's peasant revolt won | `born` not `want`: the loser's mirror did not resolve at `on_civil_war_won`, or the winner's own value of the variable beat the copy; `loser=none`: the loser does not resolve at `on_civil_war_won`, so no mirror was copied and the winner's own records stand | copy the original's mirrors onto the uprising at `on_revolution_start` under a second prefix and restore from that |
 
-| `org_joins_uprising` (A1a) | the first organization to join its movement's civil war (`te_pa_org_month`, at the monthly walk) | it joined within a month of its country first reading the war (`joined` at most `war_read` + 1); `link` says which link read it: 1 the movement's own `civil_war` (a revolution), 2 the country's civil war's `political_movement` (a secession) | `war_read=0`: its country took no stamp, so the war was read only through the movement; `joined` later: the link reads late in the war | the country-side walk alone (`any_civil_war` with `political_movement`), or the movement's `civil_war` alone, whichever read |
-| `org_war_reads_started` (A1a, the review of #2249) | each answer once a game: OK at a joined organization's first month after its join whose war still reads begun; BROKEN at the first defeat (`te_pa_org_uprising_lost`) of an organization whose movement a civil war below progress 1 still names (`te_pa_org_month`) | OK: a civil war that has begun keeps `civil_war_progress` 1 while it runs, so the join's test (`te_pa_org_in_uprising`, progress 1, since a civil war object exists while a revolution only brews) holds through the war | BROKEN `link` 1 (the movement's own `civil_war`) or 2 (the country's civil war's `political_movement`): either the war's progress fell below 1 while it ran, a defeat mid-war, or a revolution brewed again at once after the defeat, which is right; the war's end in the log says which | stay joined while either link holds at any progress (`te_pa_org_cw_linked`), joining still only at progress 1 |
-| `org_took_power` (A1a) | the first organization restored on a revolution's winner (`te_pa_org_took_power_read`, at its movement's attach after the win), within a year of the win; or, at once, a revolutionaries' win whose winner reads no `civil_war_type_var` (`type=none`, under the same done mark, so no OK follows); only where the host can hold anything | the restored record is Moderate (`stage=1`): the winner's type was read off `var:civil_war_type_var` at `on_civil_war_won` and the mark reached the mirror | `stage` above 1: the mirror's stage was not the one the mark wrote; `type=none`: the winner carries no `civil_war_type_var` at the win | set the stage at the attach from the mark; for `type=none`, read the type at `on_revolution_start` from the civil war's `political_movement` and keep it on the uprising under the mod's own name |
+| `org_joins_uprising` (A1a) | the first organization to join its movement's civil war (`te_pa_org_month`, at the monthly walk) | it joined within a month of its country first reading the war (`joined` at most `war_read` + 1); `link` says which link read it: 1 the movement's own `civil_war` (a revolution), 2 the country's civil war's `political_movement` (a secession). **Read OK on 2026-12-02** (the soak): `joined=22261 war_read=22261 link=1`, Portugal, February 24, 1855 | `war_read=0`: its country took no stamp, so the war was read only through the movement; `joined` later: the link reads late in the war | the country-side walk alone (`any_civil_war` with `political_movement`), or the movement's `civil_war` alone, whichever read |
+| `org_war_reads_started` (A1a, the review of #2249) | each answer once a game: OK at a joined organization's first month after its join whose war still reads begun; BROKEN at the first defeat (`te_pa_org_uprising_lost`) of an organization whose movement a civil war below progress 1 still names (`te_pa_org_month`) | OK: a civil war that has begun keeps `civil_war_progress` 1 while it runs, so the join's test (`te_pa_org_in_uprising`, progress 1, since a civil war object exists while a revolution only brews) holds through the war. **Read OK on 2026-12-02** (the soak): Portugal, March 26, 1855 | BROKEN `link` 1 (the movement's own `civil_war`) or 2 (the country's civil war's `political_movement`): either the war's progress fell below 1 while it ran, a defeat mid-war, or a revolution brewed again at once after the defeat, which is right; the war's end in the log says which | stay joined while either link holds at any progress (`te_pa_org_cw_linked`), joining still only at progress 1 |
+| `org_took_power` (A1a; armed only for a type in `ORG_BUILT` since the soak fixes of 2026-12-02) | the first organization restored on a revolution's winner (`te_pa_org_took_power_read`, at its movement's attach after the win), within a year of the win: only a type in `ORG_BUILT` reaches it; only where the host can hold anything | the restored record is Moderate (`stage=1`): the winner's type was read off `var:te_cw_type` (the civil-war layer's copy, kept on the uprising from the revolution's start) at `on_civil_war_won` and the mark reached the mirror | `stage` above 1: the mirror's stage was not the one the mark wrote. **Read BROKEN on 2026-12-02** (the soak), in the old form `type=none` at a peasant revolt (Modena, April 20, 1838): vanilla removes `civil_war_type_var` in `on_civil_war_won`'s own effect before the mod's hook, so no win was marked (Portugal's Union won in 1855 unmarked), and the once-a-game verdict was spent on a type with no organization. Fixed: the type is kept as `te_cw_type` from the start, a win with no type kept is a `TE_ORG cw_won` line and spends nothing, and `org_cw_type` reads the start. The OK is unread | set the stage at the attach from the mark |
+| `org_cw_type` (the soak fixes, 2026-12-02) | the first revolution's start in the game (`te_pa_org_cw_start_read`, from the civil-war layer's `te_civil_war_on_revolution_type`), only where the host can hold anything; each start also logs a `TE_ORG cw_start` line, and each revolutionaries' win a `TE_ORG cw_won` line (`kept`, `built`, `vanilla_var`) | the type that rose was kept on the uprising (`te_cw_type`): `via=1` read as vanilla reads it (the country's revolution begun, its `political_movement.type`), `via=2` only from the copy of `civil_war_type_var`; `vanilla_var=1` says the engine ran `on_revolution_start`'s own effect before the mod's child on-action | no type kept: neither read worked (`method` 2: no revolution begun in the country at its start; `vanilla_var` 2: vanilla's variable not written yet) | mark the type on the uprising at the organization's join (`te_pa_org_month`'s 366), from its movement's civil war |
 | `org_ai_suppress` (A1b) | the first AI government's pairing (`te_pa_org_ai_pair`: a Restrained organization's movement, not suppressed, where the speech law is not Protected Speech) arms it; read at that country's next quarter (`te_pa_osa_selfcheck_suppress_read`, before the pairing runs again) on an organization the pairing marked (`te_pa_org_ai_supp`) | the movement reads suppressed a quarter later: `set_suppression = yes` from script holds on a movement an AI government holds | the movement is not suppressed: the engine's own AI, or the call, undid it | drop step 2 of the AI quarter (the pairing) and leave suppression to vanilla's AI |
 ## An observer run (Task 11a)
 
@@ -2481,10 +2482,14 @@ are fine; the scripted-effect count does not change):
     (no test suite or audit beside it): `python3 -m game_qa fixture --until 1900 --dry-run` gives a key of its own
     (not `4c788705a12e`, the 1900 run of 2026-12-01) and `rules.last_applied` must list `te_private_actors_enabled`
     (the run plays under the owner's last lobby rules); then, with the owner's grant of the hours, `python3 -m game_qa
-    fixture --until 1900 --permission "<the owner's grant>" --max-hours 6` in the background. The last run to 1900
-    took 4 h 4 min, 0.62 s a game day; this one walks about 1,000 movement actors more (up to 15 in a country) each
-    month, so read the reply's `timing`: up to about 0.70 s a day is within a build's usual spread, and above 0.75 is
-    the host's cost, to report with the years it grew in. From the run folder's `fixture_debug.log`:
+    fixture --until 1900 --permission "<the owner's grant>" --max-hours 6` in the background. Read the reply's
+    `timing` against the band four recent runs to 1900 give for a whole run, 0.62 to about 0.78 s a game day: 0.620
+    (2026-12-01, 4 h 4 min, the fast one: the soak's profile per tick matched two host-less runs within about 5% and
+    was slower than this one in every tick by the same share, ticks with no script pulse included), 0.712 (the soak
+    of 2026-12-02, 4 h 39 min, every type hosted), and 0.65 to 0.74 (2026-11-29, 1.15.2, to 1882) and 0.69 to 0.78
+    (2026-11-16, 1.15.1) by eight-year period. Above the band, or a gap that grows with the movement actors (the
+    soak's world held 714 to 821 from 1837 and its extra time a day did not follow them), is the host's cost, to
+    report with the years it grew in. From the run folder's `fixture_debug.log`:
     `grep -a "TE_SELF_CHECK" fixture_debug.log | grep " ma_"` gives `ma_hooks_read` OK in the first months (item
     447), `ma_mirror_round_trip` OK at the first type to re-form a month or more after its movement disbanded (item
     452) and, only where revolutionaries won, `ma_revolution` OK (item 452 reads a BROKEN); `grep -a "TE_SELF_CHECK
@@ -2499,13 +2504,29 @@ are fine; the scripted-effect count does not change):
     "<save games>/te_qa_fixture_<key>_d19000101.v3" --json <scratch>/extract_soak_1900.json`, then `python3
     scripts/analysis/pa_save_scan.py soak=<scratch>/extract_soak_1900.json --movements --movements-csv
     <scratch>/ma_1900.csv`: movement actors about the save's movements less the cultural, religious and keyed ones, Funds
-    and dues above 0 for every actor that has turned, Connections and Standing inside 0 to 100, "Records waiting"
+    above 0 for every actor that has turned, and dues above 0 but where the Funds stand at their cap (dues are credited
+    only up to the room under it, `te_pa_ma_effects.txt`'s quarter: 553 of 822 actors read dues 0 in the soak's 1900
+    save, 544 of them at a fill of 1.0), Connections and Standing inside 0 to 100, "Records waiting"
     the types disbanded and not re-formed, their months waited spread from 1 to decades (a record waits whole), and,
     under the table, "Types held twice in a country, hostable (expect none): 0" (a hostable type held twice would
     give its second movement the first's record: a finding, with the lines' ids) and the keyed or excluded ones, for
     the record (22 in the 2026-12-01 run's 1900 save, every one `religious_minority` or `cultural_minority`; the
     extract's `movement_types_held_twice` holds both). Item
     434's dues against GDP and wages comes from the same save and report.
+    **Read on 2026-12-02** (the soak, run `20261202T072404Z`, `main` at `eb18d1786` with the debug host on; the
+    analysis in `/home/jakef/src/.vic3te-wave/scratch/pa7/soak/analysis/report.md`): 0.712 s a day, 4 h 39 min,
+    inside the band above; the soak against the 2026-12-01 run 1.08 to 1.20 by decade, and its profile per tick
+    equal to or lighter than the host-less runs'. 6c by decade: actors 700 to 804; not yet turned 11.7% in 1836-39
+    (48% in 1836, 4% in 1837), under 1% after; growing / steady / weakening 5 to 14% / 86 to 94% / 0.1 to 1.0%; dues
+    £449K a year in the 1830s to £1,769K in the 1890s; 1837 to 1899, 872 organized, 166 re-formed, 431 disbanded. The
+    1900 save: 1,277 movements, 831 of hostable types, 822 actors (the nine missing in uprisings still at war); Funds
+    above 0 for all 822, dues 0 for 553 (the Funds cap: the expectation above is corrected); Connections 6.2 to 75;
+    Standing exactly 50 on all 822 (movement actors have no Standing terms yet); 269 records waiting, months waited
+    5 / 61 / 147 / 318 / 756 by quartile; hostable types held twice 0; keyed or excluded types held twice 22, every
+    one a cultural or religious minority. Self-checks: `ma_hooks_read`, `ma_mirror_round_trip` and `ma_revolution` OK;
+    new BROKEN lines `org_took_power` (item 454: fixed in the soak fixes' pull request), and two outside Private
+    Actors (`ai_conscript_refresh`, Germany 1886; `law_sweep_unbuilt_country`, the Saskatchewan Uprising 1894). Most
+    actors in one country: 10, Denmark. Passed.
 446. **The firms against the 1900 run before it.** `python3 scripts/analysis/pa_save_scan.py
     pa5=/home/jakef/src/.vic3te-wave/scratch/pa5/extract_1900.json soak=<scratch>/extract_soak_1900.json` sets the
     soak's firms beside the 2026-12-01 run's (`firms_1900.csv` is the same extract's firms, a row each), and `python3
@@ -2519,9 +2540,20 @@ are fine; the scripted-effect count does not change):
     the declared moves against the budget (6b: movement actors declare nothing yet): a difference beyond what two
     runs of one build show (a tenth or so) is a finding to take to the owner with both tables. In 6a, "Executives,
     firms founded or ended" and "Threshold" now count the movement actors' 340 to 344 lines too: subtract 6c's.
+    **Read on 2026-12-02** (the soak against the 2026-12-01 run, 1900 saves): firms 114 in 68 countries against 131 in
+    77; goals (A Friendly Law / Dominance / Labor Peace / Cheaper Inputs) 51 / 27 / 12 / 14 against 64 / 32 / 21 / 6,
+    the shares within about 5 points by decade; cartels, presses, foundations, company towns and labs 12 / 59 / 47 /
+    27 / 3 against 18 / 65 / 44 / 27 / 2; Funds median £1,193 against £1,139, income median £1,423 against £1,829,
+    Connections 29.3 against 28, Standing 57.5 against 56; firm-years 3,448 against 3,893, declared moves 114 against
+    141 (the same rate a firm-year within a tenth), the state's actions 213 against 230. Two differences beyond a
+    tenth: fewer firms and Market Power's median halved (0.097 against 0.207), from worlds that diverged (the
+    2026-12-01 run's subject countries fell from 95 to 48 in 1880-85; the soak's stayed about 97), not from the host;
+    and the 20-line ledgers 78% movement lines (2,729 of 3,494, 1,399 of them 344, "has a new voice"), crowding the
+    firms' patronage and campaign lines out: the soak fixes stop writing 344.
 447. **The hooks read on a movement (`ma_hooks_read`).** In the soak's log, `TE_SELF_CHECK OK ma_hooks_read
     turns=20 dues=20 support=20 axis=` 1 or more, with `first_dues` above 0 and `first_support` between 0.01 and 1.
-    BROKEN names which read failed; the Self-checks table gives the fallback.
+    BROKEN names which read failed; the Self-checks table gives the fallback. **Read on 2026-12-02** (the soak): `OK
+    ma_hooks_read turns=20 dues=20 support=20 axis=11 first_dues=132 first_support=0.065`, January 10, 1836. Passed.
 448. **The first pulse attaches every hosted movement.** On the debug host's build: `python3 -m game_qa start --as GBR
     --switch-rule te_private_actors_rule=te_private_actors_enabled --setup pa6s4_read=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_read.txt --setup
     pa6s4_suspend=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_suspend.txt --setup pa6s4_back=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_back.txt --setup
@@ -2530,10 +2562,13 @@ are fine; the scripted-effect count does not change):
     first, two to four minutes), `enter-game`, `advance 31`, `run-setup pa6s4_read`. Expect `rule=1`, `debug=1`,
     `hosted` = `actors` = `ma_rows` = `mirrors` = `mirror_match` (Britain's movements less the cultural, keyed and
     religious; `movements` counts those too), `unhosted=0`, `bare=0`, `waiting=0`; for each of the three actors
-    printed, `funds` above 0 (a year's dues to start), `born` the month of that pulse (22034 for February 1836, 1836 x 12 + 2), `conn` 20.00,
+    printed, `funds` above 0 (a year's dues to start), `born` the month of that pulse (`te_history_month_index`, the
+    year × 12 + the month counted from 0: 22032 for January 1836, 22033 for February), `conn` 20.00,
     `stand` 50.00, `fields` above 0, `row=1`, and `turns=1` with `turn_in=12` for an actor whose first turn fell at
     that pulse, else `turns=0` and `turn_in` 1 to 11. No 340 line yet (`te_pa_q_in` is set at that pulse, after the
-    attach). Any `bare` or `unhosted` above 0, or `mirror_match` below `actors`, fails it.
+    attach). Any `bare` or `unhosted` above 0, or `mirror_match` below `actors`, fails it. **Read on 2026-12-02**
+    (session `20261202T121959Z`, a fresh 1836 game as Britain): three hostable movements attached at the January
+    pulse (`born=22032`), none bare or unhosted. Passed.
 449. **Suspended by hand, the record waits and comes back whole.** Same session: `advance 92` (a quarter passes), then
     `run-setup pa6s4_suspend`; `wait=1` or `found=2` asks for `advance 31` and the setup again. It lets go the
     best-supported actor whose turn and quarter are more than a month away (as its movement's disbanding does, the
@@ -2543,13 +2578,18 @@ are fine; the scripted-effect count does not change):
     `rows_naming_it=0`, `lines_342=1`. Then `advance 31` and `run-setup pa6s4_back`: the next pulse attached it again.
     Expect `found=1`, `gap=1`, `init=1`, `kind_2=1`, `funds_same=1`, `born_same=1`, `turns_same=1`, `age_q_same=1`,
     `turn_in_one_less=1` (the countdown ran after the attach), `fields_same=1`, `rows_naming_it=1`, `lines_341=1`,
-    `lines_342=1`, `lines_340=0`, `mirror_month_now=1`, and `voice=2` with `voice_was=2` (the voice is not
-    mirrored, and attach drops the one the movement kept through the hand suspend: the record has none until its
-    first turn, and that turn's voice writes no 344); and in the run's `debug.log` `TE_SELF_CHECK OK
-    ma_mirror_round_trip` with `fields` = `of`, `funds` = `funds_was`, `turns` = `turns_was`, `months=1` and `stamp`
-    = `now`. With `gap=0` (Britain's pulse fell in the month of the suspend) the self-check is left for the next
-    suspend (item 450 arms it). On the tab, the movement leaves the Movements section at the suspend and is back,
-    with its figures, after the pulse, its page reading "Voice: None" until its next turn.
+    `lines_342=1`, `lines_340=0`, `mirror_month_now=1`, and `voice=2` (the voice is not mirrored, and attach drops
+    the one the movement kept through the hand suspend: the record has none until its first turn; `voice_was` reads
+    2 always since the soak fixes, which dropped the last voice with the 344 line); and in the run's `debug.log`
+    `TE_SELF_CHECK OK ma_mirror_round_trip` with `fields` = `of`, `funds` = `funds_was`, `turns` = `turns_was`,
+    `months=1` and `stamp` = `now`, unless the country's pulse fell in the month of the suspend (`gap=0`): the
+    round-trip self-check does not fire then, and is left for a later suspend. On the tab, the movement leaves the
+    Movements section at the suspend and is back, with its figures, after the pulse, its page reading "Voice: None"
+    until its next turn. **Read on 2026-12-02** (session `20261202T121959Z`): the suspend left the row and the record
+    waited in the mirror; the restore kept Funds, turns, age and the field count, with no voice. The round-trip
+    self-check did not fire: Britain's pulse fell in the month of each suspend (`gap=0`); the soak read it OK (item
+    452). The setups' prints read three unset variables with no guard (`te_pa_fv`, `te_pa_inc_dues_y`,
+    `te_pa_ma_sup_last`): the harness's noise, not the mod's. Passed.
 450. **A year of the rule off, planted: the stamps move by 12 and a waiting record's once.** The harness switches a
     rule only in a fresh save of its own, so this plants the year: `run-setup pa6s4_offyear` lets one more actor wait
     (its stamp `te_pa_ma_sc_month` set to this month first, so the mirror holds it), plants the same stamp on every
@@ -2563,7 +2603,10 @@ are fine; the scripted-effect count does not change):
     months from the plant to the pulse, 1 or 0: never 12 more). `wait_stamp=2` means the round-trip self-check was
     still armed and read the stamp (its `TE_SELF_CHECK` line, `stamp` = `now`, says the same). Then `run-setup
     pa6s4_clean` logs `cleared` (the actors it marked), and `stop`. `grep -a "TE_S4\|TE_SELF_CHECK [A-Z]* ma_"` the
-    run's `debug.log` for the record.
+    run's `debug.log` for the record. The round-trip self-check stays silent if the pulse falls in the month of the
+    suspend, as item 449 says. **Read on 2026-12-02** (session `20261202T121959Z`): the planted year moved the two
+    attached stamps by 12 and the waiting record's by its own wait alone; the round-trip self-check did not fire
+    (Britain's pulse fell in the month of the suspend). Passed.
 451. **Back on `main`, the host leaves nothing behind.** After putting `main` back: `python3 -m game_qa start --as
     <the tag with the most movement actors in item 445's "Most in one country"> --save te_qa_fixture_<the soak's
     key>_d19000101 --setup pa6s4_read=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_read.txt`, `enter-game`, `advance 31`, `run-setup pa6s4_read`,
@@ -2579,7 +2622,9 @@ are fine; the scripted-effect count does not change):
     BROKEN with `born` and `want` means the restored record is not the nation's; BROKEN `loser=none`, logged at the
     win itself, means the loser did not resolve at `on_civil_war_won`, so no mirror was copied: either goes to the
     owner with the Self-checks table's fallback. No `ma_revolution` line means no revolution won where the loser held
-    a mirror: note it, the check stays open.
+    a mirror: note it, the check stays open. **Read on 2026-12-02** (the soak): 431 disbanded and 166 re-formed from
+    1837 to 1899; `ma_mirror_round_trip` OK (`fields=79 of=79`, `months=1`, `stamp=22048 now=22048`, Makran, May 6,
+    1837); `ma_revolution` OK (`born=22032 want=22032`, May 12, 1838, after Modena's peasant revolt won). Passed.
 453. **Many movements on the tab.** Before putting `main` back: `start --as <the tag of item 451> --save
     te_qa_fixture_<the soak's key>_d19000101`, `enter-game`, `view set:com_open_window=te_systems_window then
     set:te_systems_window_tab=private_actors`, and crop the Movements section: its count, five rows and a "Show All"
@@ -2605,7 +2650,8 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     `grep -a "TE_SELF_CHECK [A-Z]* org_"` gives `org_joins_uprising` OK where a labor uprising began (a revolution
     that only brewed is not one), `org_war_reads_started` OK a month into it and, where one won, `org_took_power`
     OK; a BROKEN goes to the owner with the Self-checks table's fallback. `grep -a "TE_ORG_STAGE"` gives the game's
-    first 20 stage changes, a line each, a reading and not a check: `from`/`to` and `why` (1 the readings, 2 a ban,
+    first 200 stage changes (20 before the soak fixes), a line each, with the movement's type as its number
+    (`type`, `te_pa_gen_mv_n`) and its country's tag, a reading and not a check: `from`/`to` and `why` (1 the readings, 2 a ban,
     3 a defeat, 4 power, 5 a request); for `why=1` up, `mil` at or above `line_up` with `up_n` 2, and down, `mil`
     below `line_down` with `down_n` 2; `org`, `cell` and `arm` as `before>after`, so a fall shows `org=N>0` and
     `cell` the most of 5, its strength and N/2, a return `org` at least 10. A line that reads otherwise goes to the
@@ -2615,7 +2661,23 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     "Organizations (a stage)" about the countries whose labor movement reached 3%, "Stage (Moderate / Militant /
     Underground / Armed)" spread over the first three with few Armed (the Union's Armed line is 80), and "Militancy"
     quartiles to set beside § 8.1's worked readings (the Union under the Combination Acts 55.6). The design's figures
-    are first guesses: the spread is the reading the owner tunes from, not a pass or a fail.
+    are first guesses: the spread is the reading the owner tunes from, not a pass or a fail. Since the soak fixes,
+    `grep -a "TE_ORG cw_"` gives a line at each revolution's start (`kept`, `method`, `vanilla_var`, `built`) and at
+    each revolutionaries' win (`kept`, `built`), and `org_cw_type` the first start's verdict (Self-checks table);
+    the probe's Z4 prints `n_org_<name>` for each of the lines 360 to 368. **Read on 2026-12-02** (the soak,
+    `eb18d1786`): `org_joins_uprising` OK (`joined=22261 war_read=22261 link=1`, Portugal, February 24, 1855) and
+    `org_war_reads_started` OK (Portugal, March 26, 1855); `org_took_power` BROKEN `type=none` at a peasant revolt
+    (April 20, 1838): vanilla removes `civil_war_type_var` before the mod's hook, the verdict was spent on a type with
+    no organization, and the Union's own win (Portugal, October 8, 1855) was never marked (fixed by the soak fixes;
+    the OK is unread). The 20 `TE_ORG_STAGE` lines (the old cap, all by October 7, 1852): 16 rises Moderate to
+    Militant at militancy 30.2 to 44.6 with `up_n` 2 against a line of 30, 4 falls Militant to Moderate at 13.3, 0, 0
+    and 0 with `down_n` 2 to 4 against a down line of 20, all `why=1`, holdings unchanged and none under the floor of
+    5: every line obeys the rules, though none named its country (fixed). The probe could not count 360 to 368
+    (fixed); the 1900 ledgers kept 46 stage lines from 1884 to 1899: 20 grows militant, 8 goes underground, 4 comes
+    out of hiding, 12 returns to lawful politics, 1 joins an uprising (Bali 1893), 1 defeated (South Africa 1891). The
+    1900 save: 40 organizations, 16 Moderate, 19 Militant, 5 Underground, 0 Armed; militancy quartiles 0 / 19.6 / 29 /
+    41.4 / 62.6; every labor movement at the floor holds one (40 of 40); Underground first in 1855, five by 1899, the
+    smallest Unions (3.0 to 6.3% support). Passed but for `org_took_power`, open.
 455. **The Union forms at the floor, is named, and its terms are the model's.** With the debug host's build deployed:
     `python3 -m game_qa start --as <a tag whose labor organization reads stage 1 or 2 in item 454's save, from
     pa_save_scan.py's --movements --tag table> --save te_qa_fixture_<the soak's key>_d19000101 --setup
@@ -2630,11 +2692,15 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     /home/jakef/src/.vic3te-wave/scratch/pa7/a1a/setups/check_terms.py <the session's debug.log>`: a line a term, each
     term as it reads now beside the model's figure from the inputs printed, and the stored terms' sum beside `mil_raw`
     and `mil`; `RESULT: OK`. A term that DIFFERS: its input is read differently in game from the model's reading
-    (the term's name and both figures go to the owner).
+    (the term's name and both figures go to the owner). **Read on 2026-12-02** (session `20261202T123116Z`, the soak's
+    1900 save as Britain): `labor_at_floor_no_org=0`, `organizations=40`, Britain's Union named, stage 2, militancy
+    36.57; `check_terms.py` `RESULT: OK`, every term equal to the model. Passed.
 456. **A non-organization type is a bare actor.** In item 455's `read`: `other_actors` above 0 (the debug host holds
     every hostable type) and `other_actors_with_org_fields=0`: no stage, militancy, name, holding or term on any
     movement actor outside `ORG_BUILT`. On the tab (item 457's picture), a socialist or liberal movement's row shows
-    its movement's name and no stage, and its page no Organization or Holdings section.
+    its movement's name and no stage, and its page no Organization or Holdings section. **Read on 2026-12-02**
+    (session `20261202T123116Z`): `other_actors=782`, `other_actors_with_org_fields=0`. The tab's picture was not
+    taken (item 459). Passed but for the picture.
 457. **The row and the page.** In the same session: `view set:com_open_window=te_systems_window then
     set:te_systems_window_tab=private_actors`, and crop the Movements section: the labor row shows the organization's
     name (an adjective and a Union part: "British Labor Assembly", "British Trades Council" and their kin) over "Labor Movement" in the lore color, and the stage word
@@ -2649,15 +2715,18 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     the notice (bad), "… goes underground"; crop it, the row's "Underground" in gold, and the page's Recent line naming
     the organization. `advance 1`, then `run-setup pa7a1a_back` (TO 2 WHY 5): `after` `stage=2`, `org` half the cells
     before or 10, the larger (its seed), `cell` halved, `ledger_verb=364`, `ledger_why=5`; the feed's notice (good), "… comes out
-    of hiding". Each writes a `TE_ORG_STAGE` line (`why=2`, then `why=5`) while the game has logged fewer than 20.
+    of hiding". Each writes a `TE_ORG_STAGE` line (`why=2`, then `why=5`) while the game has logged fewer than 200.
     `stop`.
 
 ### pa7 fix: a movement's widgets read its country from the list they are drawn from (item 459; 2026-12-02)
 
 A movement read out of a variable is const, and the engine refused `PoliticalMovement.GetCountry` on it at every load
 from S3 to 2026-12-02 (item 444's correction; GUI guide, "A Movement Read Out of a Variable Is Const"). The movement
-page's Recent and an organization's adjective on its row now read the `Country` they are drawn under, which is the
-movement's: both are drawn only from that country's `te_pa_ma_rows`. The session needs **the debug host's build** (§ pa6
+page's Recent reads the `Country` it is drawn under, which is the movement's: it is drawn only from that country's
+`te_pa_ma_rows`. #2253 read the organization's adjective the same way inside custom loc, which cannot see the widget's
+`Country` (the session below); since the soak fixes the row's and the page's own keys put the adjective before the
+part custom loc picks (`te_pa_org_row_name`, `te_pa_org_page_name`), and the hover and a ledger line name the
+organization with the article alone (GUI guide, "Text a Custom Localization Picks Sees Only What It Is Called On"). The session needs **the debug host's build** (§ pa6
 S4 above says how to make it and put `main` back) on `main` with #2253 merged, and the soak's 1900 save (item 454);
 it can be item 455's session with these readings added. The setups are A1a's (§ Organizations A1a above).
 
@@ -2669,22 +2738,27 @@ it can be item 455's session with these readings added. The setups are A1a's (§
     soak's save has the rule on), `enter-game`, `advance 31`, `run-setup pa7a1a_read` (`named=1`), then `view
     set:com_open_window=te_systems_window then set:te_systems_window_tab=private_actors`. Crop the Movements section:
     the labor row's first line is the organization's name with the played country's adjective ("British Labor
-    Assembly" and its kin, as Britain) over "Labor Movement" in the lore color; hover the name: the same name in bold,
-    then "The organization of the Labor Movement: …". Click the row's arrow: the page's Organization section reads
-    "Name: <the same name>", and Recent, beside the page, lists the organization's known lines or reads "Nothing
-    recorded of it lately." Then `run-setup pa7a1a_force` (`ledger_verb=361`): Recent's first line is "<the same name>
-    goes underground (…)"; crop it. `stop`. In the run folder's `error.log`: `grep -a -c "Duplicated key
+    Assembly" and its kin, as Britain) over "Labor Movement" in the lore color; hover the name: "The Labor Assembly"
+    (the article, no adjective: a hover on a list's item cannot read the country) in bold, then "The organization of
+    the Labor Movement: …". Click the row's arrow: the page's Organization section reads "Name: <the row's name>", and
+    Recent, beside the page, lists the organization's known lines or reads "Nothing recorded of it lately." Then
+    `run-setup pa7a1a_force` (`ledger_verb=361`): Recent's first line is "The <part> goes underground (…)", with no
+    adjective; crop it. `stop`. In the run folder's `error.log`: `grep -a -c "Duplicated key
     has_indian_primary_culture"` is 1 or more (the copy covers the load; 0 means it began after the `.gui` files
-    loaded, as S3's did, so the next grep proves nothing: start again), and `grep -a -n "Invalid promote\|failed
-    reading property\|te_pa_widgets.gui"` prints nothing. `grep -a -n "te_pa_org\|GetAdjectiveNoFormatting\|GetPoliticalMovement"
-    error.log debug.log | grep -av "TE_A1A\|TE_ORG_STAGE\|is set but is never used\|is used but is never set"` prints
-    nothing. A name with no adjective on the row and the page: a key that custom loc picks does not read the widget's
-    `Country` (fallback: carry the country's capital on the row in `te_pa_org_row_copy`, and read
-    `Var('<it>').GetState.GetCountry.GetAdjectiveNoFormatting`, gotcha #11's form). The adjective on the row but not on
-    Recent's line: the ledger entry's `Var('te_pa_l_country').GetCountry` renders blank, as gotcha #11 once saw (fallback:
-    `te_pa_org_adj_ledger` reads `[Country.GetAdjectiveNoFormatting]` as the row does, since `te_pa_org_ledger_fields`
-    sets `te_pa_l_country` to the ledger's own country, `scope:te_pa_l_home`, the `Country` its lines are drawn under).
-    Any `Invalid promote` or `failed reading property` line goes to the coordinator with its file and line.
+    loaded, as S3's did, so the next grep proves nothing: start again), `grep -a -n "Invalid promote\|failed reading
+    property\|te_pa_widgets.gui"` prints nothing, and `grep -a "Data error in loc string 'te_pa" error.log | wc -l` is
+    0. `grep -a -n "te_pa_org\|GetAdjectiveNoFormatting\|GetPoliticalMovement"
+    error.log debug.log | grep -av "TE_A1A\|TE_ORG_STAGE\|TE_ORG cw_\|is set but is never used\|is used but is never set"`
+    prints nothing. The row's name without its adjective: the row's own key does not see the `Country` its list is
+    drawn from (fallback: carry the country's capital on the row in `te_pa_org_row_copy` and read
+    `Var('<it>').GetState.GetCountry.GetAdjectiveNoFormatting`, gotcha #11's form). Any `Invalid promote` or
+    `failed reading property` line goes to the coordinator with its file and line. **Read on 2026-12-02, failed**
+    (session `20261202T123116Z`, `main` at `5800a088a`): the name did not draw. #2253's `te_pa_org_adj_row`
+    (`[Country.GetAdjectiveNoFormatting]`), reached through `ScriptContainer.GetCustom`, logged "New data types does
+    not contain a 'Country' data context" and "Data error in loc string 'te_pa_org_adj_row'" 891 times in a few
+    minutes, at about 60 a second from the moment the tab opened, two seconds before the session's first hover, and
+    the window stopped answering (`game_gone`), so the pictures of items 453 and 457 to 459 were not taken. The
+    session was stopped and restored cleanly. Fixed by the soak fixes (above); to read again.
 
 ### Organizations A1b: the state's actions, the requests, the stage events and the AI's handling (items 460 to 467; 2026-12-02)
 
