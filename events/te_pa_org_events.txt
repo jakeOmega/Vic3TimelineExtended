@@ -1,0 +1,304 @@
+﻿namespace = te_pa_org
+
+# Private Actors: an organization's stage events (the organizations design § 8.5, slice A1b; docs/systems/mod_systems/
+# private_actors.md § Organizations). A player's country only: te_pa_org_stage_notice (te_pa_osa_effects.txt), the one
+# call site inside te_pa_org_stage_set, fires each at a rise by its militancy's readings (WHY 1), in place of the feed
+# notice; an AI government answers by its quarter (te_pa_org_ai_quarter). scope:te_pa_org_ev_mv is the organization's
+# movement, which the text names (§ 21.13's fallback: an event has no proven route to the row's container).
+#
+# te_pa_org.1  It goes underground. The state's actions at their prices: Open an Inquiry, Offer Terms, Ban It, and Let
+#              It Be, the default (a player who lets the event lapse declines to act, § 8.5).
+# te_pa_org.2  It takes up arms: a Sweep, Emergency Measures, Offer Terms, and Let It Be, the default.
+#
+# The description opens on the largest of the terms that pushed its militancy up (te_pa_org_top_is); the flavor is by
+# archetype, the Union's written (A1 hosts the Union alone), and a general one for the others until their slices write
+# theirs. Each option is the button's effect, behind the same test as the button, both when shown and when taken (a
+# popup waits until answered, and the panel may have acted first): an option that cannot be taken shows greyed with its
+# reason.
+
+te_pa_org.1 = {
+	type = country_event
+	placement = root
+
+	title = te_pa_org.1.t
+	desc = {
+		# Why its militancy rose: the largest of the terms that pushed it up (te_pa_org_top_is), a sentence spliced in
+		# front of the description; none for the movement type's own base.
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = griev } } }
+				desc = te_pa_org_cause_griev
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = repress } } }
+				desc = te_pa_org_cause_repress
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = lockout } } }
+				desc = te_pa_org_cause_lockout
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = outrage } } }
+				desc = te_pa_org_cause_outrage
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = hardship } } }
+				desc = te_pa_org_cause_hardship
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = activism } } }
+				desc = te_pa_org_cause_activism
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = enacting } } }
+				desc = te_pa_org_cause_enacting
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = temper } } }
+				desc = te_pa_org_cause_leaders
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = voice_ideo } } }
+				desc = te_pa_org_cause_leaders
+			}
+		}
+		desc = te_pa_org.1.d
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_gen_org_arch = 1 } }
+				desc = te_pa_org.1.f_union
+			}
+			triggered_desc = {
+				desc = te_pa_org.1.f
+			}
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/resistance_underground.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_org_ev_mv
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+	}
+
+	option = { # Open an Inquiry
+		name = te_pa_org.1.a
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_inquiry_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_inquiry = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_inquiry = yes }
+				te_pa_osa_inquiry = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Offer Terms
+		name = te_pa_org.1.b
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_terms_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_terms = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_terms = yes }
+				te_pa_osa_terms = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Ban It
+		name = te_pa_org.1.c
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_ban_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_ban = yes }
+			}
+		}
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_ban = yes }
+				te_pa_osa_ban = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Let It Be
+		name = te_pa_org.1.e
+		default_option = yes
+		custom_tooltip = te_pa_org_ev_let_be_tt
+		ai_chance = { base = 1 }
+	}
+}
+
+te_pa_org.2 = {
+	type = country_event
+	placement = root
+
+	title = te_pa_org.2.t
+	desc = {
+		# Why its militancy rose: the largest of the terms that pushed it up (te_pa_org_top_is), a sentence spliced in
+		# front of the description; none for the movement type's own base.
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = griev } } }
+				desc = te_pa_org_cause_griev
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = repress } } }
+				desc = te_pa_org_cause_repress
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = lockout } } }
+				desc = te_pa_org_cause_lockout
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = outrage } } }
+				desc = te_pa_org_cause_outrage
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = hardship } } }
+				desc = te_pa_org_cause_hardship
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = activism } } }
+				desc = te_pa_org_cause_activism
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = enacting } } }
+				desc = te_pa_org_cause_enacting
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = temper } } }
+				desc = te_pa_org_cause_leaders
+			}
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_top_is = { T = voice_ideo } } }
+				desc = te_pa_org_cause_leaders
+			}
+		}
+		desc = te_pa_org.2.d
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_gen_org_arch = 1 } }
+				desc = te_pa_org.2.f_union
+			}
+			triggered_desc = {
+				desc = te_pa_org.2.f
+			}
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_org_ev_mv
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+	}
+
+	option = { # Sweep
+		name = te_pa_org.2.a
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_sweep_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_sweep = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_sweep = yes }
+				te_pa_osa_sweep = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Emergency Measures
+		name = te_pa_org.2.b
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_em_tt
+				te_pa_osa_can_em_set = yes
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= { save_scope_as = te_pa_act_firm }
+		if = {
+			limit = { te_pa_osa_can_em_set = yes }
+			te_pa_osa_em_on = yes
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Offer Terms
+		name = te_pa_org.2.c
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_terms_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_terms = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_terms = yes }
+				te_pa_osa_terms = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Let It Be
+		name = te_pa_org.2.e
+		default_option = yes
+		custom_tooltip = te_pa_org_ev_let_be_tt
+		ai_chance = { base = 1 }
+	}
+}
