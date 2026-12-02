@@ -373,9 +373,9 @@ class VerbChoiceTest(unittest.TestCase):
 
     def test_the_harshest_town_is_the_strongest_harsh_one(self):
         pick = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_pick"))
-        self.assertIn("ordered_company = { limit = { te_pa_orgv_$WHO$ = yes } order_by = te_pa_v_town position = 0", pick)
-        self.assertIn("te_pa_holds_harsh_town = yes", block(ORGV_TRIGGERS, "te_pa_orgv_town_firm"))
-        self.assertIn("te_pa_rv_pressable = { H = town }", block(ORGV_TRIGGERS, "te_pa_orgv_drive_target"))
+        self.assertIn("ordered_company = { limit = { te_pa_orgv_tgt_$WHO$ = yes } order_by = te_pa_v_town position = 0", pick)
+        self.assertIn("te_pa_holds_harsh_town = yes", block(ORGV_TRIGGERS, "te_pa_orgv_tgt_town"))
+        self.assertIn("te_pa_rv_pressable = { H = town }", block(ORGV_TRIGGERS, "te_pa_orgv_tgt_drive"))
 
 
 # ---------------------------------------------------------------------------
@@ -621,6 +621,13 @@ class OwnTest(unittest.TestCase):
             with self.subTest(code=n):
                 self.assertIn(f"var:te_pa_l_verb ?= {n} }}\n\t\tlocalization_key = te_pa_ledger_verb_{n}", cl)
                 self.assertRegex(loc, rf"(?m)^ te_pa_ledger_verb_{n}:0 \"")
+        # a strike's line states its length in words (a ledger line may not read the player for a figure: the loc root
+        # audit's public-panel rule), so the words follow te_pa_orgv_strike_months
+        words = {6: "six"}[int(fig("te_pa_orgv_strike_months"))]
+        for n in (402, 403):
+            with self.subTest(strike_line=n):
+                line = re.search(rf"(?m)^ te_pa_ledger_verb_{n}:0 \"(.*)\"$", loc).group(1)
+                self.assertTrue(line.endswith(f"for {words} months"), line[-40:])
 
 
 if __name__ == "__main__":

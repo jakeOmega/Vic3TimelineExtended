@@ -3106,7 +3106,7 @@ set:te_systems_window_wide=yes`, the labor row's arrow; the firm's page from its
 476. **Strike raises the seat's Labor Peace for six months and slows its state.** `run-setup pa7a2a_strike`:
     `labor_after` − `labor_before` = `seat_term` × `staff` × `factor` (20 × reach at the seat), `strike_until` six
     months on, `strike_at=1`; in `debug.log` `TE_SELF_CHECK OK org_strike_seat` with the same figures (§ Self-checks);
-    the ledger's "calls a strike at the works of <firm> for £N, raising its Labor Peace pressure by 20 for 6 months".
+    the ledger's "calls a strike at the works of <firm> for £N, raising its Labor Peace pressure by 20, for six months".
     Then `advance 31` and `run-setup pa7a2a_strike_after`: the state named, `modifier=1`, `st_pts` and `st_mult` (the
     reach) as set, the firm's `seat_term` unchanged; the state's hover lists "Strike" at −5% throughput × the reach (the
     owner looks). The firm's Workforce card shows the higher Labor Peace at its next quarter.

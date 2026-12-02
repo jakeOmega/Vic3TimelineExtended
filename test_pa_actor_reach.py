@@ -428,8 +428,6 @@ WALKS = {
     "te_pa_orgv_can_boycott": {"any_company": ["org"]},
     "te_pa_orgv_reveal_cell": {"every_company": ["org"]},
     "te_pa_orgv_suspend": {"every_company": ["org"]},
-    # the rule switched off: the strike modifier off every state the strikes marked (a global list of states)
-    "te_pa_orgv_teardown": {"every_in_global_list:te_pa_orgv_strike_states": ["org"]},
 }
 
 

@@ -38,18 +38,18 @@ te_pa_orgv_kit_campaign = {
 # ---------------------------------------------------------------------------
 
 # Company scope, a firm of the organization's country: it holds a harsh company town.
-te_pa_orgv_town_firm = {
+te_pa_orgv_tgt_town = {
 	has_variable = te_pa_init
 	te_pa_holds_harsh_town = yes
 }
 # Company scope: Drive's target, a harsh town one more press would bite (the firms' own test, te_pa_rv_pressable).
-te_pa_orgv_drive_target = {
-	te_pa_orgv_town_firm = yes
+te_pa_orgv_tgt_drive = {
+	te_pa_orgv_tgt_town = yes
 	te_pa_rv_pressable = { H = town }
 }
 # Company scope: Strike's target, a harsh town's firm seated in the organization's country (scope:te_pa_home).
-te_pa_orgv_strike_target = {
-	te_pa_orgv_town_firm = yes
+te_pa_orgv_tgt_strike = {
+	te_pa_orgv_tgt_town = yes
 	var:te_pa_seat ?= { owner ?= scope:te_pa_home }
 }
 # Law scope: a labor law, in one of the four groups the firms' labor pick reads (LABOR_LAW_GROUPS, Task 6).
@@ -73,7 +73,7 @@ te_pa_orgv_affordable = {
 te_pa_orgv_can_drive = {
 	te_pa_orgv_kit_drive = yes
 	te_pa_orgv_affordable = yes
-	owner = { any_company = { te_pa_orgv_drive_target = yes } }
+	owner = { any_company = { te_pa_orgv_tgt_drive = yes } }
 }
 # Strike: none of its own running, not holding back (Hold Back, A1b: no Strike or Boycott for three years).
 te_pa_orgv_can_strike = {
@@ -81,13 +81,13 @@ te_pa_orgv_can_strike = {
 	te_pa_osa_holding_back = no
 	te_pa_orgv_v_strike <= te_history_month_index
 	te_pa_orgv_affordable = yes
-	owner = { any_company = { te_pa_orgv_strike_target = yes } }
+	owner = { any_company = { te_pa_orgv_tgt_strike = yes } }
 }
 te_pa_orgv_can_boycott = {
 	te_pa_orgv_kit_boycott = yes
 	te_pa_osa_holding_back = no
 	te_pa_orgv_affordable = yes
-	owner = { any_company = { te_pa_orgv_town_firm = yes } }
+	owner = { any_company = { te_pa_orgv_tgt_town = yes } }
 }
 # Campaign: its group to give to (te_pa_ma_ig, its turn's reading), money given in the open (none under Publicly
 # Funded Elections, where a firm's goes only in secret: an organization's secret campaign money is slice A2b's, with

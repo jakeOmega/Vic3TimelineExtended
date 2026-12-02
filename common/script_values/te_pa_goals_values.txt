@@ -396,7 +396,7 @@ te_pa_p_labor_law = {
 	}
 }
 
-# A Union's strike at the seat (te_pa_st_strike_until, te_pa_st_strike_pts: te_pa_orgv_strike), 0 with none.
+# A Union's strike at the seat (te_pa_st_strike_until, te_pa_st_strike_pts: te_pa_orgv_do_strike), 0 with none.
 te_pa_p_labor_org_strike = {
 	value = 0
 	var:te_pa_seat ?= { add = te_pa_orgv_st_strike_term }

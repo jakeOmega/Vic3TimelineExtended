@@ -147,7 +147,7 @@ te_pa_orgv_try = {
 			te_pa_orgv_can_$V$ = yes
 		}
 		set_local_variable = { name = te_pa_orgv_done value = 1 }
-		te_pa_orgv_$V$ = yes
+		te_pa_orgv_do_$V$ = yes
 	}
 }
 
@@ -165,7 +165,7 @@ te_pa_orgv_pick = {
 	te_pa_orgv_pick_clear = yes
 	owner = {
 		ordered_company = {
-			limit = { te_pa_orgv_$WHO$ = yes }
+			limit = { te_pa_orgv_tgt_$WHO$ = yes }
 			order_by = te_pa_v_town
 			position = 0
 			check_range_bounds = no
@@ -175,8 +175,8 @@ te_pa_orgv_pick = {
 }
 # Drive (§ 10.3, § 21.8): rivals' pressure on the harshest town that one more press would bite, its step 10 times its
 # reach; the Union the author, in the open at Moderate and Militant, in secret at Underground.
-te_pa_orgv_drive = {
-	te_pa_orgv_pick = { WHO = drive_target }
+te_pa_orgv_do_drive = {
+	te_pa_orgv_pick = { WHO = drive }
 	if = {
 		limit = { exists = scope:te_pa_orgv_target }
 		# its Funds pay a quarter's dues (te_pa_orgv_price_value), as secret spending at Underground
@@ -227,8 +227,8 @@ te_pa_orgv_press_town = {
 # seat's mark, which te_pa_p_labor_value reads), te_pa_org_strike on the state (the state pulse applies it at its
 # reach), the town pressed with Drive's step, vanilla's Strike entry hardened where it runs (te_pa_strike_harden: three
 # months); a quarter's dues. In the open at Militant; at Underground its author secret. One at a time.
-te_pa_orgv_strike = {
-	te_pa_orgv_pick = { WHO = strike_target }
+te_pa_orgv_do_strike = {
+	te_pa_orgv_pick = { WHO = strike }
 	if = {
 		limit = { exists = scope:te_pa_orgv_target }
 		# its Funds pay a quarter's dues (te_pa_orgv_price_value), as secret spending at Underground
@@ -284,8 +284,8 @@ te_pa_orgv_strike = {
 
 # Boycott (§ 10.3): the harshest town's firm loses Standing and Connections 5 times its open body's reach, through the
 # firms' own setters (Connections as an event's, WHY = ev; Standing's setter tallies every change so); a quarter's dues.
-te_pa_orgv_boycott = {
-	te_pa_orgv_pick = { WHO = town_firm }
+te_pa_orgv_do_boycott = {
+	te_pa_orgv_pick = { WHO = town }
 	if = {
 		limit = { exists = scope:te_pa_orgv_target }
 		# its Funds pay a quarter's dues (te_pa_orgv_price_value), as secret spending at Underground
@@ -316,8 +316,12 @@ te_pa_orgv_boycott = {
 # party, in place of a firm's executive's; it spends in the open alone (te_pa_cm_hidden_value: an organization's
 # secret money, with its exposure, is slice A2b's) and places no wager (te_pa_bet_place is a firm's). Its lines are the
 # shared 43 and 44.
-te_pa_orgv_campaign = {
+te_pa_orgv_do_campaign = {
 	te_pa_campaign_spend = { SIZE = full }
+}
+# Rally (A1b's verb, te_pa_orgv_rally), as the turn's list takes it.
+te_pa_orgv_do_rally = {
+	te_pa_orgv_rally = yes
 }
 
 # A verb's line (OPEN in the open, SECRET at Underground with its author unknown), the target firm named and the Funds
