@@ -120,26 +120,34 @@ te_pa_monthly = {
 		# mirror for its type, or a new record (te_pa_ma_attach); one with a record whose type is no longer hosted (the
 		# debug switch off, a type taken out of MA_HOSTED) lets it go with no mirror write (te_pa_ma_suspend), and a
 		# mirror whose type is not hosted is cleared (te_pa_gen_ma_mirror_clear), so a switch leaves nothing behind.
-		every_political_movement = {
-			limit = {
-				OR = {
-					AND = {
-						NOT = { has_variable = te_pa_init }
-						te_pa_gen_ma_hosted = yes
-					}
-					AND = {
-						has_variable = te_pa_init
-						te_pa_is_ma = yes
-						te_pa_gen_ma_hosted = no
+		# An uprising hosts none while its civil war runs (te_cw_origin, te_civil_war_effects.txt, set on the rebel at the
+		# outbreak and removed at the end): whichever side wins annexes the other and takes every variable only the
+		# loser held, so a mirror the uprising wrote would reach a government that won, filling the fields its own
+		# waiting mirror of the type lacks or giving it a record it never had. A revolution's winner takes the nation's
+		# records at its first pulse after the war (te_pa_gen_ma_cw_restore), a seceded country starts its own.
+		if = {
+			limit = { NOT = { has_variable = te_cw_origin } }
+			every_political_movement = {
+				limit = {
+					OR = {
+						AND = {
+							NOT = { has_variable = te_pa_init }
+							te_pa_gen_ma_hosted = yes
+						}
+						AND = {
+							has_variable = te_pa_init
+							te_pa_is_ma = yes
+							te_pa_gen_ma_hosted = no
+						}
 					}
 				}
-			}
-			if = {
-				limit = { has_variable = te_pa_init }
-				te_pa_ma_suspend = { MIRROR = no }
-			}
-			else = {
-				te_pa_ma_attach = yes
+				if = {
+					limit = { has_variable = te_pa_init }
+					te_pa_ma_suspend = { MIRROR = no }
+				}
+				else = {
+					te_pa_ma_attach = yes
+				}
 			}
 		}
 		te_pa_gen_ma_each_type = { DO = te_pa_gen_ma_mirror_clear }
@@ -2377,7 +2385,9 @@ te_pa_repair_after_civil_war = {
 	# would beat the nation's. Each type the loser held a mirror for is copied over the winner's, and the winner's
 	# movement of the type gives up its war-time record, so the next pulse restores the nation's onto it
 	# (te_pa_gen_ma_cw_restore). Where the government won, or a secession ended, nothing: the original keeps its
-	# movements and their records, and a seceded country's movements start afresh at its first pulse.
+	# movements and their records, and a seceded country's movements start afresh at its first pulse. An uprising hosts
+	# no movement actor while its war runs (te_pa_monthly, te_cw_origin), so it holds no mirror and no war-time record
+	# for either merge to carry; the restore's copy and suspend stand for a war begun before that rule.
 	if = {
 		limit = {
 			var:te_cw_rebels_won ?= 1

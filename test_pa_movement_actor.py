@@ -390,6 +390,20 @@ class WalkTest(unittest.TestCase):
         self.assertLess(first, clear)
         self.assertLess(clear, monthly.index("te_pa_turn = yes"))
 
+    def test_an_uprising_hosts_no_movement_actor_while_its_war_runs(self):
+        """S4's review: either side's win merges the loser's variables into the winner, so a mirror an uprising wrote
+        would reach a government that won. The host's walk is the whole body of an if that skips a country holding
+        the shared civil-war layer's rebel mark (te_cw_origin), and it is the only walk that makes a record."""
+        monthly = block(CORE_EFFECTS, "te_pa_monthly")
+        gate = monthly.index("limit = { NOT = { has_variable = te_cw_origin } }")
+        guarded = sub_block(monthly[monthly.rindex("if = {", 0, gate):], "if = {")
+        walk = sub_block(guarded, "every_political_movement =")
+        self.assertEqual(lines(guarded), ["limit = { NOT = { has_variable = te_cw_origin } }",
+                                          "every_political_movement = {", *lines(walk), "}"])
+        self.assertIn("te_pa_ma_attach = yes", walk)
+        self.assertEqual(monthly.count("te_pa_ma_attach = yes"), 1)
+        self.assertEqual(monthly.index("every_political_movement ="), monthly.index("every_political_movement =", gate))
+
     def test_the_quarter_walks_the_movements_after_the_firms_and_before_the_sweep(self):
         quarter = block(CORE_EFFECTS, "te_pa_quarter")
         at = quarter.index("every_political_movement =")
