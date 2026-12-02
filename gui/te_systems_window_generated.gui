@@ -151,7 +151,9 @@ types te_systems_window_generated_types
 {
 	### The full-screen frame: vanilla's fullscreen_block_window (copied from
 	### test_fixtures/vanilla_gui/block_windows.gui), its type name, Back and Close
-	### changed. It fills the screen from its origin, as vanilla's full-screen
+	### changed, and its _hide instant, not a 0.2 s fade: the frame flashed full
+	### screen on the window's first opening (FRAME_CHANGES in the generator).
+	### It fills the screen from its origin, as vanilla's full-screen
 	### panels do (ingame_hud.gui), its own top filler under the top bar.
 	type te_fullscreen_block_window = widget {
 		size = { 100% 100% }
@@ -171,8 +173,7 @@ types te_systems_window_generated_types
 		state = {
 			name = _hide
 			alpha = 0
-			duration = 0.2
-			using = Animation_Curve_Default
+			duration = 0
 		}
 
 		background = {
