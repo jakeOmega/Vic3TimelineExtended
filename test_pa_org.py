@@ -178,7 +178,9 @@ class GateTest(unittest.TestCase):
             defined |= set(re.findall(r"^(te_pa_org_\w+) = ", text(rel), re.M))
         found = {}
         for path in sorted((ROOT / "common").rglob("*.txt")) + sorted((ROOT / "events").rglob("*.txt")):
-            if path.name.startswith("te_pa_org_") or "customizable_localization" in path.parts:
+            # (organizations A1b's own files, te_pa_osa_*: the state's actions and the requests, reached only through
+            # the organizations' quarter and month, the page's buttons on an organization's row and the stage events)
+            if path.name.startswith(("te_pa_org_", "te_pa_osa_")) or "customizable_localization" in path.parts:
                 continue
             lines = path.read_text(encoding="utf-8-sig").splitlines()
             for n, line in enumerate(lines):
@@ -221,7 +223,8 @@ class GateTest(unittest.TestCase):
         fields = re.compile(r"name = (te_pa_stage|te_pa_stage_[a-z_]+|te_pa_mil|te_pa_ml_[a-z_]+|te_pa_org|te_pa_cell|"
                             r"te_pa_arm|te_pa_org_[a-z_]+)\b")
         for path in sorted((ROOT / "common").rglob("*.txt")):
-            if path.name.startswith(("te_pa_org_", "te_pa_gen_")):
+            # (organizations A1b's files, te_pa_osa_*, are the organizations' too: the state's actions write its marks)
+            if path.name.startswith(("te_pa_org_", "te_pa_gen_", "te_pa_osa_")):
                 continue
             code = "\n".join(ln.split("#", 1)[0] for ln in path.read_text(encoding="utf-8-sig").splitlines())
             with self.subTest(file=path.name):
@@ -691,10 +694,15 @@ class StageSetTest(unittest.TestCase):
                       "{ NOT = { var:te_pa_org_to = var:te_pa_org_from } }", body)
         # the readings' reset, the line and the notice are inside the guard: a refused call writes nothing
         guard = body.index("OR = { te_pa_org_frozen = no")
-        for inside in ("te_pa_drop = { VAR = te_pa_stage_up_n }", "te_pa_ledger_add", "post_notification"):
+        # (A1b: the notice, or a stage event in its place, through te_pa_org_stage_notice, their one call site)
+        for inside in ("te_pa_drop = { VAR = te_pa_stage_up_n }", "te_pa_ledger_add", "te_pa_org_stage_notice = yes"):
             with self.subTest(inside=inside):
                 self.assertGreater(body.index(inside), guard)
         self.assertTrue(body.rstrip().rstrip("}").rstrip().endswith("remove_variable = te_pa_org_why"))
+        # the feed notice itself, a player's, where no stage event takes its place (A1b, te_pa_osa_effects.txt)
+        notice = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_stage_notice"))
+        for kind in ("te_pa_org_stage_up", "te_pa_org_stage_down"):
+            self.assertIn(f"post_notification = {kind}", notice)
         # the uprising's defeat leaves its frozen state before it moves the stage
         lost = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_uprising_lost"))
         self.assertLess(lost.index("remove_variable = te_pa_org_cw"), lost.index("te_pa_org_stage_set = { TO = 3 WHY = 3 }"))

@@ -142,6 +142,8 @@ class WriterTest(unittest.TestCase):
         self.assertGreaterEqual(len(calls), 10)
         self.assertEqual({why for _by, why in calls}, set(WHYS))
         values = {name: flat(body) for name, body in blocks(code(read(VA)))}
+        # organizations A1b: an organization's losses (Revoke, Ban, a broken pledge, the requests' prices)
+        values |= {name: flat(body) for name, body in blocks(code(read("common/script_values/te_pa_osa_values.txt")))}
         for by, why in calls:
             with self.subTest(by=by, why=why):
                 if why in ("spent", "lost", "fade"):
