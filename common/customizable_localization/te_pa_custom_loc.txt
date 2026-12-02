@@ -3547,27 +3547,11 @@ te_pa_ma_posture_does = {
 # Organizations (the organizations design § 12, § 16; slice A1a: te_pa_org_effects.txt)
 # ---------------------------------------------------------------------------
 
-# Its country's adjective, for a name's part (the generated te_pa_oname_<n> keys splice it): on a ledger entry the
-# country it was written in (te_pa_l_country, kept, so a line of a movement since gone still renders); on a row the
-# Country it is drawn under (te_pa_org_adj_row), which is its movement's: a row's name is drawn only from
-# Country.MakeScope.GetList('te_pa_ma_rows'), on the tab and in the window, and a row sits on its own movement's
-# country's list. Not read from the movement: the engine refuses PoliticalMovement.GetCountry on a movement read out of
-# a variable, which is const (gui_modding_guide.md, "A Movement Read Out of a Variable Is Const").
-te_pa_org_adj_c = {
-	type = container
-	random_valid = no
-	text = {
-		trigger = { has_variable = te_pa_l_country }
-		localization_key = te_pa_org_adj_ledger
-	}
-	text = {
-		trigger = { has_variable = te_pa_r_firm }
-		localization_key = te_pa_org_adj_row
-	}
-	text = {
-		localization_key = te_pa_empty
-	}
-}
+# An organization's name (te_pa_org_name_c, generated) is its part alone, with no country's adjective: text that custom
+# loc picks sees only the ScriptContainer it is called on, not the widget's Country (gui_modding_guide.md, "Text a
+# Custom Localization Picks Sees Only What It Is Called On"). A widget's own key puts the adjective first
+# (te_pa_org_row_name, te_pa_org_page_name, te_pa_org_row_name_tt); a ledger line names it with the article alone
+# (te_pa_ma_ledger_row_org), since a country's ledger holds only its own organizations.
 
 # The reason on a stage's ledger line (te_pa_l_why: 1 its militancy, 2 a ban, 5 a request of the government's).
 te_pa_org_why_c = {

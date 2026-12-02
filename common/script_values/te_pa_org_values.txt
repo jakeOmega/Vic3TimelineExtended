@@ -25,8 +25,9 @@ te_pa_org_up_readings = 2
 te_pa_org_down_readings = 2
 te_pa_org_down_margin = 10
 te_pa_org_hold_months = 12
-# The soak's reading of stage changes (te_pa_org_stage_log): the first this many in a game each log a TE_ORG_STAGE line.
-te_pa_org_stage_log_max = 20
+# The soak's reading of stage changes (te_pa_org_stage_log): the first this many in a game each log a TE_ORG_STAGE line
+# (200: a 64-year soak logged 20 by 1852 at 20; its 1900 ledgers held 46 more stage lines from 1884 to 1899 alone).
+te_pa_org_stage_log_max = 200
 
 # ---------------------------------------------------------------------------
 # Militancy's terms (§ 8.1): each a value, written to the record as te_pa_ml_<term> at the quarter and copied to the

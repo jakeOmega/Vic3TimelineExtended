@@ -421,6 +421,68 @@ class ConstMovementPromoteTest(unittest.TestCase):
         self.assertEqual(hits, [])
 
 
+class CustomLocContextTest(unittest.TestCase):
+    """Text a custom loc picks sees only the object its GetCustom is called on: #2253's te_pa_org_adj_row
+    ("[Country.GetAdjectiveNoFormatting]", picked through ScriptContainer.GetCustom twice) logged "New data types does
+    not contain a 'Country' data context" and "Data error in loc string 'te_pa_org_adj_row'" 891 times in a few minutes
+    (2026-12-02)."""
+
+    ENTRIES = ("name_c = {\n\ttype = container\n\ttext = { localization_key = oname_1 }\n}\n"
+               "adj_c = {\n\ttype = container\n\ttext = { localization_key = adj_row }\n"
+               "\ttext = { localization_key = adj_ledger }\n}\n"
+               "bank_c = {\n\ttype = country\n\ttext = { localization_key = bank_note }\n}\n"
+               "unused_c = {\n\ttype = container\n\ttext = { localization_key = unused_key }\n}\n")
+    LOC = {
+        "oname_1": "[ScriptContainer.GetCustom('adj_c')] Labor Assembly",
+        "adj_row": "[Country.GetAdjectiveNoFormatting]",
+        "adj_ledger": "[ScriptContainer.MakeScope.Var('c').GetCountry.GetAdjectiveNoFormatting] $spliced$",
+        "spliced": "[SelectLocalization( Country.MakeScope.Var('x').IsSet, 'picked', 'te_empty' )]",
+        "picked": "[State.GetName]",
+        "bank_note": "#v [Country.MakeScope.ScriptValue('v')|0]#! [GetPlayer.GetName] [ROOT.GetCountry.GetName] "
+                     "[Concept('concept_x', 'y')] [TimeKeeper.GetCurrentDate.GetString] [GetGlobalVariable('g').GetValue]",
+        "unused_key": "[Country.GetName]",
+        "row": "#b [Country.GetAdjectiveNoFormatting] [ScriptContainer.GetCustom('name_c')]#!",
+        "bank_row": "[Country.GetCustom('bank_c')]",
+    }
+
+    def test_a_context_the_entry_is_not_called_on(self):
+        entries = lint.custom_loc_entries([self.ENTRIES])
+        callers = lint.custom_loc_callers(['text = "[ScriptContainer.GetCustom(\'name_c\')]"', *self.LOC.values()])
+        self.assertEqual(callers, {"name_c": {"ScriptContainer"}, "adj_c": {"ScriptContainer"}, "bank_c": {"Country"}})
+        found = lint.custom_loc_context_findings(entries, callers, self.LOC)
+        self.assertEqual([(k, e, r) for k, e, r, _t in found], [
+            ("adj_row", "adj_c", "Country"),
+            ("picked", "adj_c", "State"),
+            ("spliced", "adj_c", "Country"),
+        ])
+
+    def test_the_caller_types(self):
+        text = ("[JournalEntry.GetCountry.GetCustom('a')] [SCOPE.sCountry('x').GetCustom('b')] [State.GetCustom('c')]"
+                " [Foo.GetCustom('d')]")
+        self.assertEqual(lint.custom_loc_callers([text]),
+                         {"a": {"Country"}, "b": {"Country"}, "c": {"State"}, "d": {"?Foo"}})
+
+    def test_none_in_the_repository_but_the_space_race_fleet_targets(self):
+        # The fleet rows' target intel (sr_fl_<n>_target_intel, called on JournalEntry.GetCountry) reads JournalEntry
+        # in its keys, the same defect outside Private Actors: left to its own issue (#2256), and held here so the
+        # list only shrinks.
+        repo = os.path.dirname(os.path.abspath(__file__))
+        loc = {}
+        for p in sorted(glob.glob(os.path.join(repo, "localization", "english", "**", "*.yml"), recursive=True)):
+            for line in lint._read(p).split("\n"):
+                m = lint.LOC_LINE.match(line)
+                if m:
+                    loc[m.group(1)] = m.group(2)
+        gui = [lint.strip_comments(lint._read(p)) for p in glob.glob(os.path.join(repo, "gui", "**", "*.gui"),
+                                                                       recursive=True)]
+        entries = lint.custom_loc_entries(
+            lint._read(p) for p in glob.glob(os.path.join(repo, "common", "customizable_localization", "*.txt")))
+        found = lint.custom_loc_context_findings(entries, lint.custom_loc_callers(gui + list(loc.values())), loc)
+        known = {(f"je_space_race_widget_fl_{n}_intel_{w}", f"sr_fl_{n}_target_intel", "JournalEntry", ("Country",))
+                 for n in range(1, 10) for w in ("known", "unknown")}
+        self.assertEqual(sorted(set(found) - known), [])
+
+
 class PromoteAsArgumentTest(unittest.TestCase):
     def test_bare_promote_arguments(self):
         text = ("a = \"[InformationPanelBar.OpenJournalEntryPanel(GetPlayerJournalEntry('je_x'))]\"\n"

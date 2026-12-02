@@ -7143,7 +7143,10 @@ blockoverride "link_own" {
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
 			}
 			### Organizations A1a (§ 16): an organization's name over its
-			### movement's, one line each.
+			### movement's, one line each. The name's key puts the Country's
+			### adjective (the row's list is the country's) before the part
+			### custom loc picks, which cannot read it (gui_modding_guide.md,
+			### "Text a Custom Localization Picks Sees Only What It Is Called On").
 			flowcontainer = {
 				visible = "[ScriptContainer.HasVariable('te_pa_r_oname')]"
 				direction = vertical
@@ -7158,7 +7161,7 @@ blockoverride "link_own" {
 					using = te_pa_fontsize_row
 					default_format = "#title"
 					tooltip = "te_pa_org_row_name_tt"
-					text = "[ScriptContainer.GetCustom('te_pa_org_name_c')]"
+					text = "te_pa_org_row_name"
 				}
 				textbox = {
 					autoresize = yes

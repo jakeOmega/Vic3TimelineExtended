@@ -30,6 +30,12 @@ ERROR (exit 1):
     an added loc value: it is const, and the engine refused
     ...GetPoliticalMovement.GetCountry there at load ("requires non const
     promote"); test_check_gui_lint.py checks every .gui and English loc file
+  - an added loc value a customizable_localization entry picks (directly, or
+    through a $key$ splice or a quoted key) that roots an expression in a data
+    context the entry's GetCustom calls are not made on (Country. in an entry
+    called on ScriptContainer): the game logs "New data types does not contain
+    a 'Country' data context" at every draw (a WARN for one already on --base;
+    test_check_gui_lint.py checks every English loc value)
 WARN:
   - "unproven": a widget type, property, blockoverride name, data function,
     .Method or texture path that no .gui on --base uses and no .gui here
@@ -125,6 +131,97 @@ def const_movement_message(chain, step):
             f"the widget's own data (the Country a row's list was drawn from), or carry it on the container as its "
             f"own variable (a country as its capital, Var('x').GetState.GetCountry; GUI guide, \"A Movement Read Out "
             f"of a Variable Is Const\")")
+
+
+# Text a customizable_localization entry picks is drawn in the entry's own data context, the object its GetCustom was
+# called on, not in the widget's. #2253 made te_pa_org_adj_row "[Country.GetAdjectiveNoFormatting]", picked through
+# ScriptContainer.GetCustom('te_pa_org_name_c') and a generated name key's ScriptContainer.GetCustom('te_pa_org_adj_c'),
+# and the game logged, at every draw of the row (891 times in a few minutes, until the window stopped answering;
+# error.log of run 20261202T123116Z):
+#   [pdx_data_callstack.cpp:325]: New data types does not contain a 'Country' data context
+#   [pdx_data_callstack.cpp:16]: No context supplied (Use SetDataContext), wanted context of type 'Country' for
+#                                'Country.GetAdjectiveNoFormatting'
+#   [pdx_data_localize_helper.cpp:286]: FetchData failed for 'Country.GetAdjectiveNoFormatting'
+#   [pdx_data_localize.cpp:151]: Data error in loc string 'te_pa_org_adj_row'
+# Vanilla reads only the called-on object there: JournalEntry.GetCustom('get_sepoy_mutiny_progress_bengal') picks keys
+# that read JournalEntry.GetCurrentBarValue (00_ip2_custom_loc.txt, ip2_misc_03_l_english.yml), and the Banking
+# dashboard's Country.GetCustom entries pick keys that read Country. So a key an entry picks (directly, through a $key$
+# splice or a quoted key, all the way down) may root an expression only in the type every call of the entry is made on,
+# in a scope (SCOPE, ROOT, THIS) or in a global (GetPlayer, GetGlobalVariable, Concept, TimeKeeper). An entry nothing
+# calls is not judged.
+GET_CUSTOM_CALL = re.compile(r"(\w+)(?:\((?:[^()]|\([^()]*\))*\))?\.GetCustom\(\s*'([\w.\-]+)'")
+CUSTOM_CALLER_TYPE = {
+    "Country": "Country", "GetCountry": "Country", "GetPlayer": "Country", "GetOwner": "Country",
+    "sCountry": "Country", "State": "State", "GetState": "State", "sState": "State",
+    "ScriptContainer": "ScriptContainer", "InterestGroup": "InterestGroup", "GetInterestGroup": "InterestGroup",
+    "JournalEntry": "JournalEntry", "Building": "Building", "Character": "Character", "sCharacter": "Character",
+    "PoliticalMovement": "PoliticalMovement", "Company": "Company", "Culture": "Culture", "sCulture": "Culture",
+}
+LOC_ROOT = re.compile(r"(?:^|[(,])\s*([A-Z][a-z]\w*)\s*\.")
+GLOBAL_ROOTS = ("TimeKeeper",)
+
+
+def custom_loc_entries(texts):
+    """{entry: [loc keys it may pick]} from customizable_localization files' text."""
+    out = {}
+    for text in texts:
+        parts = re.split(r"(?m)^([\w.\-]+)\s*=\s*\{", strip_comments(text))
+        for name, body in zip(parts[1::2], parts[2::2]):
+            out.setdefault(name, []).extend(re.findall(r'\blocalization_key\s*=\s*"?([\w.\-]+)"?', body))
+    return out
+
+
+def custom_loc_callers(texts):
+    """{entry: {the type each GetCustom call is made on, or '?<token>' when unknown}} over .gui and loc text."""
+    out = {}
+    for text in texts:
+        for m in GET_CUSTOM_CALL.finditer(text):
+            out.setdefault(m.group(2), set()).add(CUSTOM_CALLER_TYPE.get(m.group(1), "?" + m.group(1)))
+    return out
+
+
+def loc_roots(value):
+    """The data contexts loc text roots an expression in (Country., ScriptContainer., ...): not scopes, globals or
+    functions."""
+    roots = []
+    for e in bracket_exprs(value):
+        roots += [r for r in LOC_ROOT.findall(re.sub(r"'[^']*'", "''", e))
+                  if not r.startswith(("Get", "Access")) and r not in GLOBAL_ROOTS]
+    return roots
+
+
+def custom_loc_context_findings(entries, callers, loc):
+    """(key, entry, root, caller types) for each key an entry picks that roots an expression in a data context the
+    entry is not called on."""
+    found = []
+    for entry, keys in sorted(entries.items()):
+        types = callers.get(entry)
+        if not types or any(t.startswith("?") for t in types):
+            continue
+        seen, stack = set(), list(keys)
+        while stack:
+            key = stack.pop()
+            if key in seen or key not in loc:
+                continue
+            seen.add(key)
+            value = loc[key]
+            stack += re.findall(r"\$([\w.\-]+)(?:\|[^$]*)?\$", value)
+            for e in bracket_exprs(value):
+                stack += loc_args(e)
+        for key in sorted(seen):
+            for root in dict.fromkeys(loc_roots(loc[key])):
+                if types != {root}:
+                    found.append((key, entry, root, tuple(sorted(types))))
+    return found
+
+
+def custom_loc_context_message(key, entry, root, types):
+    return (f"{key}: reads {root}. as custom loc text ({entry}, called on {'/'.join(types)}): a key a custom loc picks "
+            f"sees only the object its GetCustom is called on, so the game logs \"New data types does not contain a "
+            f"'{root}' data context\" and \"Data error in loc string\" at every draw (te_pa_org_adj_row, 891 times in a "
+            f"few minutes, 2026-12-02). Read it in the widget's own key around the GetCustom call, or root it in "
+            f"{'/'.join(types)}, a scope or a global (GUI guide, \"Text a Custom Localization Picks Sees Only What It "
+            f"Is Called On\")")
 
 
 def promote_as_argument(text):
@@ -282,6 +379,7 @@ class Linter:
         self.repo = repo
         self.base = base
         self.findings = []
+        self.added_loc_keys = set()
         self._load()
 
     def git(self, *args):
@@ -518,6 +616,15 @@ class Linter:
             self._variable_readers = readers
         return self._variable_readers
 
+    def lint_custom_loc(self):
+        """Keys a custom loc entry picks that read a data context the entry is not called on: an ERROR for a key
+        this checkout adds or changes (run lint_added_loc first), a WARN for one already on the base."""
+        entries = custom_loc_entries(_read(self._path(p)) for p in self._glob("common/customizable_localization/*.txt"))
+        callers = custom_loc_callers([self.cur_gui_text, *self.mod_loc.values()])
+        for key, entry, root, types in custom_loc_context_findings(entries, callers, self.mod_loc):
+            sev = "ERROR" if key in self.added_loc_keys else "WARN"
+            self.report(sev, "loc", 0, custom_loc_context_message(key, entry, root, types))
+
     def lint_added_loc(self):
         # te_unused holds keys nothing renders; organize_loc moving a key there
         # is not an added value.
@@ -530,6 +637,7 @@ class Linter:
             if not m:
                 continue
             key, value = m.groups()
+            self.added_loc_keys.add(key)
             if value.startswith("\\n") or value.endswith("\\n"):
                 self.report("WARN", "loc", 0, f"{key}: value starts or ends with \\n (style rule 8)")
             if value.count("[") != value.count("]"):
@@ -573,6 +681,7 @@ def main(argv=None):
     for f in files:
         linter.lint_file(f)
     linter.lint_added_loc()
+    linter.lint_custom_loc()
     for sev, path, line, msg in linter.findings:
         print(f"{sev} {path}:{line}: {msg}")
     errors = sum(1 for f in linter.findings if f[0] == "ERROR")

@@ -3099,7 +3099,16 @@
    "pa_org_m25",
    "pa_org_m50",
    "pa_org_m75",
-   "pa_org_cw"
+   "pa_org_cw",
+   "n_org_militant",
+   "n_org_underground",
+   "n_org_armed",
+   "n_org_disarmed",
+   "n_org_surfaced",
+   "n_org_lawful",
+   "n_org_uprising",
+   "n_org_defeated",
+   "n_org_power"
   ]
  },
  "pa_goals": [
@@ -3126,6 +3135,17 @@
   "attached": 340,
   "reformed": 341,
   "suspended": 342
+ },
+ "pa_org_counters": {
+  "militant": 360,
+  "underground": 361,
+  "armed": 362,
+  "disarmed": 363,
+  "surfaced": 364,
+  "lawful": 365,
+  "uprising": 366,
+  "defeated": 367,
+  "power": 368
  },
  "pa_survival_line": 80,
  "pa_kinds": [

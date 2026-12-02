@@ -17,6 +17,7 @@
 on_revolution_start = {
 	on_actions = {
 		te_civil_war_on_start
+		te_civil_war_on_revolution_type
 	}
 }
 
@@ -53,6 +54,22 @@ te_civil_war_on_start = {
 			# the engine's copy of the origin's laws can overwrite in the build
 			# (extra_effects.txt).
 			banking_law_cascade_on_uprising = yes
+		}
+	}
+}
+
+# A revolution's start alone: a secession shares te_civil_war_on_start, and
+# vanilla's read of the type (a revolution begun in ROOT) would there pick up a
+# revolution running beside it. The movement type that rose, kept on the
+# uprising under the layer's own name (te_civil_war_record_type, te_cw_type),
+# then Private Actors' reading of it where its movement host runs
+# (te_pa_org_cw_start_read: a TE_ORG line and the org_cw_type self-check).
+te_civil_war_on_revolution_type = {
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			te_civil_war_record_type = yes
+			te_pa_org_cw_start_read = yes
 		}
 	}
 }

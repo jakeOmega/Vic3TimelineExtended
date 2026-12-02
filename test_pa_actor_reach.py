@@ -440,7 +440,7 @@ class RecordFieldTest(unittest.TestCase):
         r.run(MA_ROOTS)
         written = {n for n in r.field_writes if n.startswith("te_pa_")}
         self.assertGreater(len(written), 80)
-        for field in ("te_pa_funds", "te_pa_init", "te_pa_kind", "te_pa_ma_born", "te_pa_exec", "te_pa_ma_exec_was",
+        for field in ("te_pa_funds", "te_pa_init", "te_pa_kind", "te_pa_ma_born", "te_pa_exec",
                       "te_pa_inc_dues_acc", "te_pa_cond", "te_pa_row", "te_pa_conn_new", "te_pa_ma_sc_month"):
             with self.subTest(field=field):
                 self.assertIn(field, written)
@@ -471,9 +471,9 @@ class RecordFieldTest(unittest.TestCase):
                 self.assertIn(field, mirror)
         # S4's review: the voice is written afresh, not mirrored (a character reference that waited for years named
         # someone long dead, and the first turn compared the new voice with it)
-        for field in ("te_pa_exec", "te_pa_ma_exec_was"):
-            with self.subTest(written_afresh=field):
-                self.assertIn(field, derived)
+        self.assertIn("te_pa_exec", derived)
+        # the soak of 2026-12-02: a new voice writes no ledger line (344), so no last voice is kept
+        self.assertNotIn("te_pa_ma_exec_was", mirror + derived + staged)
 
 
 class KindTableTest(unittest.TestCase):
@@ -570,9 +570,9 @@ class TextTest(unittest.TestCase):
     def test_the_set_holds_the_rows_page_and_ledger_lines(self):
         for key in ("te_pa_ma_row_dues", "te_pa_ma_page_posture_tt", "te_pa_ma_ledger_row_named",
                     "te_pa_ma_ledger_row_gone", "te_pa_ma_roster_header", "te_pa_ma_inc_dues_tt",
-                    # the verbs a movement actor's path writes: the AI's posture (shared), weakening, a new voice
+                    # the verbs a movement actor's path writes: the AI's posture (shared), weakening (a new voice,
+                    # 344, is no longer written: the soak of 2026-12-02)
                     "te_pa_ledger_verb_14", "te_pa_ledger_verb_15", "te_pa_ledger_verb_16", "te_pa_ledger_verb_343",
-                    "te_pa_ledger_verb_344", "te_pa_ledger_ma_voice_named",
                     # shared keys the page draws, and what they splice
                     "te_pa_aw_recent_none", "te_pa_ledger_row_tt", "te_pa_ledger_row_ago_tt", "te_pa_posture_favored"):
             with self.subTest(key=key):

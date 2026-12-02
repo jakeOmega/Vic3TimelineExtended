@@ -2214,9 +2214,10 @@ te_pa_clear_firm = {
 			every_in_list = {
 				variable = te_pa_ledger
 				limit = {
+					NOT = { has_variable = te_pa_l_gone }
 					has_variable = te_pa_l_actor
 					NOT = { has_variable = te_pa_l_akind }
-					var:te_pa_l_actor = scope:te_pa_gone_firm
+					var:te_pa_l_actor ?= scope:te_pa_gone_firm
 				}
 				set_variable = { name = te_pa_l_gone value = 1 }
 			}
@@ -2415,12 +2416,12 @@ te_pa_repair_after_civil_war = {
 		save_scope_as = te_pa_home
 		te_pa_gen_ma_each_type = { DO = te_pa_gen_ma_cw_restore }
 		# Organizations A1a (§ 9.2, § 21.16): the type that won takes power, its waiting record set Moderate in the
-		# mirror just copied (te_pa_org_took_power_mark); a winner that names no type logs org_took_power's BROKEN.
+		# mirror just copied (te_pa_org_took_power_mark); then the win's TE_ORG cw_won line (te_pa_org_took_power_note).
 		# Both only where the host can hold an organization (te_pa_gen_ma_any_hosted), so main walks no type here.
 		if = {
 			limit = { te_pa_gen_ma_any_hosted = yes }
 			te_pa_gen_ma_each_type = { DO = te_pa_org_took_power_mark }
-			te_pa_org_selfcheck_took_none = yes
+			te_pa_org_took_power_note = yes
 		}
 	}
 	# ma_revolution's other verdict: where the revolutionaries won and the loser does not resolve, nothing can copy the
