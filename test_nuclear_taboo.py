@@ -16,8 +16,8 @@ import unittest
 from pathlib import Path
 
 from gui_test_helpers import history_charts
-from test_nuclear_deterrence import (block, loc_keys, loc_value, read, scaling_declarations, sgui_ops,
-                                     strip_comments)
+from test_nuclear_deterrence import (block, loc_keys, loc_value, option_body, read, scaling_declarations,
+                                     sgui_ops, squash, strip_comments)
 
 ROOT = Path(__file__).resolve().parent
 TABOO_VALUES = ROOT / "common/script_values/nuclear_taboo_values.txt"
@@ -787,6 +787,91 @@ class TestAI(unittest.TestCase):
         keys = loc_keys()
         for key in ("nd_taboo_ai_accept_burden", "nd_taboo_ai_accept_taboo"):
             self.assertIn(key, keys, key)
+
+
+CRISIS_EVENTS = ROOT / "events/nuclear_crisis_events.txt"
+
+
+class TestAnswerableEnemy(unittest.TestCase):
+    """From a taboo of 30 the AI strikes an enemy able to answer first only to
+    disarm it or in a war for its survival it is losing, and that a tenth as
+    often (owner, 2026-12-02). Retaliation is exempt."""
+
+    def setUp(self):
+        self.values = strip_comments(read(TABOO_VALUES))
+        self.dtrig = strip_comments(read(DETERRENCE_TRIGGERS))
+        self.nuke = strip_comments(read(NUKE_ACTIONS))
+
+    def test_the_line_and_the_factor(self):
+        self.assertEqual(constant(self.values, "nd_taboo_ai_answerable_line"), 30)
+        self.assertEqual(constant(self.values, "nd_taboo_ai_last_resort_factor"), 0.1)
+
+    def test_the_restraint_and_its_ways_out(self):
+        self.assertEqual(squash(block(self.dtrig, "nd_ai_answer_restrains")),
+                         "nd_taboo_value >= nd_taboo_ai_answerable_line"
+                         " NOT = { nd_was_struck_by = { ENEMY = $ENEMY$ } }"
+                         " nd_faces_retaliation_from = { ENEMY = $ENEMY$ }")
+        self.assertEqual(squash(block(self.dtrig, "nd_ai_last_resort_against")),
+                         "nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }"
+                         " nd_is_losing_war_to = { ENEMY = $ENEMY$ }")
+        self.assertEqual(squash(block(self.dtrig, "nd_ai_could_disarm")),
+                         "has_variable_list = nd_ai_disarmable"
+                         " is_target_in_variable_list = { name = nd_ai_disarmable target = $ENEMY$ }")
+        gate = squash(block(self.dtrig, "nd_ai_nuclear_use_justified"))
+        restraint = ("OR = { NOT = { nd_ai_answer_restrains = { ENEMY = $ENEMY$ } }"
+                     " nd_ai_could_disarm = { ENEMY = $ENEMY$ }"
+                     " nd_ai_last_resort_against = { ENEMY = $ENEMY$ } }")
+        self.assertIn(restraint, gate)
+        # A first-use condition: inside the branch retaliation bypasses.
+        self.assertLess(gate.index("nd_was_struck_by"), gate.index(restraint))
+        self.assertLess(gate.index("NOT = { has_variable = nd_first_use_cooldown }"), gate.index(restraint))
+
+    def test_a_strike_that_cannot_disarm_takes_only_the_last_resort(self):
+        tactical = squash(block(block(self.nuke, "tactical_nuke_diplo_action"), "will_propose"))
+        self.assertIn("OR = { NOT = { nd_ai_answer_restrains = { ENEMY = scope:target_country } }"
+                      " nd_ai_last_resort_against = { ENEMY = scope:target_country } }", tactical)
+        self.assertNotIn("nd_ai_could_disarm", tactical)
+        events = strip_comments(read(CRISIS_EVENTS))
+        for option in ("nuclear_crisis.4.g", "nuclear_crisis.7.a"):
+            chance = squash(block(option_body(events, option), "ai_chance"))
+            self.assertIn("modifier = { trigger = { nd_ai_answer_restrains = { ENEMY = scope:nd_target }"
+                          " NOT = { nd_ai_last_resort_against = { ENEMY = scope:nd_target } } } factor = 0 }",
+                          chance, option)
+            # An ai_chance factor takes only a number: the constant as a literal.
+            self.assertIn("modifier = { trigger = { nd_ai_answer_restrains = { ENEMY = scope:nd_target } }"
+                          f" factor = {constant(self.values, 'nd_taboo_ai_last_resort_factor'):g} }}",
+                          chance, option)
+
+    def test_a_last_resort_is_a_tenth_as_likely(self):
+        strategic = squash(block(block(block(self.nuke, "nuke_diplo_action"), "ai"), "evaluation_chance"))
+        self.assertIn("if = { limit = { exists = scope:target_country"
+                      " nd_ai_answer_restrains = { ENEMY = scope:target_country }"
+                      " NOT = { nd_ai_could_disarm = { ENEMY = scope:target_country } } }"
+                      " multiply = nd_taboo_ai_last_resort_factor }", strategic)
+        tactical = squash(block(block(block(self.nuke, "tactical_nuke_diplo_action"), "ai"), "evaluation_chance"))
+        self.assertIn("if = { limit = { exists = scope:target_country"
+                      " nd_ai_answer_restrains = { ENEMY = scope:target_country } }"
+                      " multiply = nd_taboo_ai_last_resort_factor }", tactical)
+
+    def test_a_disarming_strike_is_a_forces_salvo(self):
+        self.assertEqual(squash(block(self.dtrig, "nd_ai_strike_must_disarm")),
+                         "nd_ai_answer_restrains = { ENEMY = $ENEMY$ } nd_ai_could_disarm = { ENEMY = $ENEMY$ }")
+        values = strip_comments(read(DETERRENCE_VALUES))
+        mission = squash(block(values, "nd_ai_salvo_mission_value"))
+        self.assertEqual(mission.count("nd_ai_strike_must_disarm = { ENEMY = scope:nd_sv_enemy }"), 2)
+        self.assertIn("NOT = { nd_ai_strike_must_disarm = { ENEMY = scope:nd_sv_enemy } }",
+                      mission[mission.rindex("if = {"):])
+        size = squash(block(values, "nd_ai_salvo_size_value"))
+        self.assertIn("nd_ai_strike_must_disarm = { ENEMY = scope:nd_sv_enemy } } max = nd_ai_disarm_need", size)
+
+    def test_existence_is_not_threatened_by_a_war_we_are_winning(self):
+        body = squash(block(self.dtrig, "nd_enemy_threatens_existence"))
+        self.assertTrue(body.startswith("save_temporary_scope_as = nd_ete_self $ENEMY$ = {"), body[:80])
+        self.assertTrue(body.endswith("NOT = { nd_is_losing_war_to = { ENEMY = scope:nd_ete_self } } }"), body[-90:])
+        # The Rules of War exception keeps its own test, the goal alone, as its
+        # law text says.
+        self.assertIn("nd_fighting_for_existence = yes", block(self.dtrig, "nd_war_law_exception"))
+        self.assertNotIn("nd_is_losing_war_to", block(self.dtrig, "nd_fighting_for_existence"))
 
 
 PROGRAM_SGUIS = ROOT / "common/scripted_guis/nuclear_program_sguis.txt"

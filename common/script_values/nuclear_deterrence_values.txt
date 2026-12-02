@@ -2190,14 +2190,24 @@ nd_ai_salvo_mission_value = {
 	if = {
 		limit = {
 			nd_ai_salvo_spare_value >= 1
-			nd_doctrine_at_least_flexible = yes
-			scope:nd_sv_enemy = { nd_believed_armed = yes }
+			OR = {
+				AND = {
+					nd_doctrine_at_least_flexible = yes
+					scope:nd_sv_enemy = { nd_believed_armed = yes }
+				}
+				# A strike licensed only as a disarming salvo is one, under
+				# any doctrine (owner, 2026-12-02).
+				nd_ai_strike_must_disarm = { ENEMY = scope:nd_sv_enemy }
+			}
 		}
 		value = 2
 	}
 	if = {
 		limit = {
 			nd_ai_salvo_spare_value >= 1
+			# Not when the strike must disarm: a cut command answers once
+			# restored.
+			NOT = { nd_ai_strike_must_disarm = { ENEMY = scope:nd_sv_enemy } }
 			# A country without warheads sets no authority, and so reads
 			# as Central: it has no command to cut off.
 			scope:nd_sv_enemy = {
@@ -2240,6 +2250,13 @@ nd_ai_leadership_need = {
 nd_ai_salvo_size_value = {
 	value = nd_ai_salvo_spare_value
 	if = {
+		limit = {
+			nd_ai_salvo_mission_value = 2
+			nd_ai_strike_must_disarm = { ENEMY = scope:nd_sv_enemy }
+		}
+		max = nd_ai_disarm_need
+	}
+	else_if = {
 		limit = { nd_ai_salvo_mission_value = 2 }
 		max = nd_ai_forces_need
 	}
@@ -2249,6 +2266,87 @@ nd_ai_salvo_size_value = {
 	}
 	min = 1
 }
+
+# A salvo meant to disarm: the Forces need at the chance a warhead gets
+# through (the disarming estimate's, below), so the warheads expected to land
+# still cover the arsenal the world believes the enemy holds. Within the spare,
+# it lands as much as nd_ai_disarm_survivors_vs_saved counted. Attacker scope.
+nd_ai_disarm_need = {
+	value = nd_ai_forces_need
+	divide = nd_ai_capital_hit_share
+	ceiling = yes
+}
+
+# ----------------------------------------------------------------------------
+# A DISARMING STRIKE (owner, 2026-12-02)
+# ----------------------------------------------------------------------------
+# Could the AI's Forces salvo leave an armed enemy nothing to answer with? From
+# a nuclear taboo of 30 (nd_taboo_ai_answerable_line), the AI strikes an enemy
+# able to answer first only to disarm it, or when losing a war for its
+# survival (nd_ai_nuclear_use_justified). Victim scope, the attacker saved as
+# scope:nd_sv_enemy; nd_ai_refresh_disarmable stores the verdict weekly, since
+# a script value read from a trigger's temporary scope is unverified
+# (TE_SELF_CHECK nd_trigger_temp_scope). As far as the attacker can tell: the
+# world's view of the victim (nd_seen_survivors_vs_saved's terms: the shown
+# estimate, its survivability target, its authority's full credit), with the
+# salvo in place of the attacker's whole believed arsenal. Decapitation
+# doesn't count: it delays an answer by weeks (nd_pending_retaliation), it
+# doesn't remove one. scripts/analysis/nuclear_incident_rates.py evaluates
+# these, and test_nuclear_survivors.TestDisarmingStrike holds them.
+
+# The chance one of the attacker's warheads gets through, read at the victim's
+# capital: its best-defended state, so the estimate errs toward survivors, as
+# the Leadership need's does (nd_ai_capital_hit_share).
+nd_ai_disarm_hit_share_vs_saved = {
+	value = 0
+	scope:nd_sv_enemy = {
+		add = nuclear_strike_attack_rating
+	}
+	if = {
+		limit = { exists = capital }
+		capital = {
+			subtract = modifier:state_nuclear_weapon_defense_chance_add
+		}
+	}
+	max = 1
+	min = 0.05
+}
+
+# What the attacker's spare warheads (a third held back, nd_ai_salvo_spare_value)
+# could destroy on landing, K each (nd_k_ratio), at that chance.
+nd_ai_disarm_reach_vs_saved = {
+	value = 0
+	scope:nd_sv_enemy = {
+		add = nd_ai_salvo_spare_value
+		multiply = nd_k_ratio
+	}
+	multiply = nd_ai_disarm_hit_share_vs_saved
+}
+
+# The victim's warheads expected to be left to answer with.
+nd_ai_disarm_survivors_vs_saved = {
+	value = nd_ai_disarm_reach_vs_saved
+	max = nd_seen_exposed_warheads_vs_saved
+	multiply = {
+		value = 1
+		subtract = nd_seen_launch_credit
+	}
+	multiply = -1
+	add = nd_seen_stockpile
+	min = 0
+}
+
+# At most 0.4 of a warhead expected to be left: the counterforce roll
+# (nd_counterforce_destroyed_raw, rounded up with the chance of its fraction)
+# then takes the last one at least three times in five, at the cautious end of
+# what the attacker can see; a force short of its survivability target, as
+# most are, loses it more often. The world's survivability is never below the
+# dispersed bombers' 22.5 % at Heightened, 36 % with radar, so in practice this
+# is a fledgling arsenal: one warhead with no ICBMs, submarines or missile
+# defense, under Central Authorization or Automatic Retaliation (no launch
+# credit); two only for a power without radar next to which the attacker
+# bases weapons (nd_warning_time_penalty).
+nd_ai_disarm_survivors_max = 0.4
 
 # A salvo's record (owner, 2026-10-28): a single strike's figure times the
 # square root of the warheads landed (var:nd_salvo_sqrt, te_set_sqrt), so four
