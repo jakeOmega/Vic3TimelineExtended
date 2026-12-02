@@ -24048,6 +24048,28 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_rv_cell_fade_y } add = 1 }
 	if = { limit = { has_variable = te_pa_campaign_total } add = 1 }
 	if = { limit = { has_variable = te_pa_campaign_open } add = 1 }
+	if = { limit = { has_variable = te_pa_org_pt_again } add = 1 }
+	if = { limit = { has_variable = te_pa_org_pl_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_pl_kept_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_talks_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_calloff_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_assn_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_gov_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_pt_ask } add = 1 }
+	if = { limit = { has_variable = te_pa_org_pt_law } add = 1 }
+	if = { limit = { has_variable = te_pa_org_pl_law } add = 1 }
+	if = { limit = { has_variable = te_pa_org_talks_round } add = 1 }
+	if = { limit = { has_variable = te_pa_org_talks_a1 } add = 1 }
+	if = { limit = { has_variable = te_pa_org_talks_a2 } add = 1 }
+	if = { limit = { has_variable = te_pa_org_talks_a3 } add = 1 }
+	if = { limit = { has_variable = te_pa_org_talks_d1 } add = 1 }
+	if = { limit = { has_variable = te_pa_org_talks_d2 } add = 1 }
+	if = { limit = { has_variable = te_pa_org_talks_pen } add = 1 }
+	if = { limit = { has_variable = te_pa_org_cm_secret } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_cm_asked } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_cm_asked_law } add = 1 }
+	if = { limit = { has_variable = te_pa_org_down_law } add = 1 }
+	if = { limit = { has_variable = te_pa_org_back_law } add = 1 }
 }
 
 # Scope: a political movement. Its organization's archetype (the organizations design § 7.2,
@@ -24181,5 +24203,87 @@ te_pa_gen_org_voice_ideo = {
 		else_if = { limit = { has_ideology = ideology:ideology_market_liberal } add = -2 }
 		else_if = { limit = { has_ideology = ideology:ideology_royalist } add = -2 }
 		else_if = { limit = { has_ideology = ideology:ideology_utilitarian_leader } add = -2 }
+	}
+}
+
+# Scope: a political movement, an organization. Its Demand's number in ORG_DEMAND_LAWS (the organizations
+# design § 21.5): its movement's most desired law (vanilla's most_desired_law, a law type) where that law is
+# listed; 0 where it has none or the law is not listed (no Demand is declared then).
+te_pa_gen_od_law_n = {
+	value = 0
+	most_desired_law ?= {
+		if = { limit = { this = law_type:law_worker_protections } add = 1 }
+		else_if = { limit = { this = law_type:law_compulsory_primary_school } add = 2 }
+		else_if = { limit = { this = law_type:law_right_to_associate } add = 3 }
+		else_if = { limit = { this = law_type:law_factory_councils } add = 4 }
+		else_if = { limit = { this = law_type:law_pro_labor_ministry_of_labor } add = 5 }
+	}
+}
+
+# Scope: a political movement, an organization with a petition's law (te_pa_org_pt_law, its Demand's number).
+# The governing groups' stance on that law, summed: each group in government +2 strongly approve to -2
+# strongly disapprove (law_stance, as kind 3's AI answer reads a petition's law,
+# te_pa_gen_ig_petition_stance); 0 with no number.
+te_pa_gen_od_gov_stance = {
+	value = 0
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 1 }
+		owner = {
+			every_interest_group = {
+				limit = { is_in_government = yes }
+				if = { limit = { law_stance = { law = law_type:law_worker_protections value > approve } } add = 2 }
+				else_if = { limit = { law_stance = { law = law_type:law_worker_protections value > neutral } } add = 1 }
+				else_if = { limit = { law_stance = { law = law_type:law_worker_protections value < disapprove } } add = -2 }
+				else_if = { limit = { law_stance = { law = law_type:law_worker_protections value < neutral } } add = -1 }
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 2 }
+		owner = {
+			every_interest_group = {
+				limit = { is_in_government = yes }
+				if = { limit = { law_stance = { law = law_type:law_compulsory_primary_school value > approve } } add = 2 }
+				else_if = { limit = { law_stance = { law = law_type:law_compulsory_primary_school value > neutral } } add = 1 }
+				else_if = { limit = { law_stance = { law = law_type:law_compulsory_primary_school value < disapprove } } add = -2 }
+				else_if = { limit = { law_stance = { law = law_type:law_compulsory_primary_school value < neutral } } add = -1 }
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 3 }
+		owner = {
+			every_interest_group = {
+				limit = { is_in_government = yes }
+				if = { limit = { law_stance = { law = law_type:law_right_to_associate value > approve } } add = 2 }
+				else_if = { limit = { law_stance = { law = law_type:law_right_to_associate value > neutral } } add = 1 }
+				else_if = { limit = { law_stance = { law = law_type:law_right_to_associate value < disapprove } } add = -2 }
+				else_if = { limit = { law_stance = { law = law_type:law_right_to_associate value < neutral } } add = -1 }
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 4 }
+		owner = {
+			every_interest_group = {
+				limit = { is_in_government = yes }
+				if = { limit = { law_stance = { law = law_type:law_factory_councils value > approve } } add = 2 }
+				else_if = { limit = { law_stance = { law = law_type:law_factory_councils value > neutral } } add = 1 }
+				else_if = { limit = { law_stance = { law = law_type:law_factory_councils value < disapprove } } add = -2 }
+				else_if = { limit = { law_stance = { law = law_type:law_factory_councils value < neutral } } add = -1 }
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 5 }
+		owner = {
+			every_interest_group = {
+				limit = { is_in_government = yes }
+				if = { limit = { law_stance = { law = law_type:law_pro_labor_ministry_of_labor value > approve } } add = 2 }
+				else_if = { limit = { law_stance = { law = law_type:law_pro_labor_ministry_of_labor value > neutral } } add = 1 }
+				else_if = { limit = { law_stance = { law = law_type:law_pro_labor_ministry_of_labor value < disapprove } } add = -2 }
+				else_if = { limit = { law_stance = { law = law_type:law_pro_labor_ministry_of_labor value < neutral } } add = -1 }
+			}
+		}
 	}
 }

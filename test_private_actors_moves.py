@@ -146,6 +146,10 @@ class FrameTest(unittest.TestCase):
             # Organizations A1b: the stage events read the organization saved before each fires (their trigger asks
             # that it exists); they answer no move, so there is none to close
             "te_pa_org_stage_notice": "save_scope_as = te_pa_org_ev_mv",
+            # Organizations A2b: an organization's petition clears the move before its event, as the firms' close; the
+            # talks' rounds read the organization saved before each fires (te_pa_org.10, .11), and answer no move
+            "te_pa_org_pt_close": "te_pa_move_clear = yes",
+            "te_pa_org_talks_gov": "save_scope_as = te_pa_org_ev_mv",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -617,7 +621,9 @@ class StateActionsTest(unittest.TestCase):
         self.assertEqual(timed, {"te_pa_charter_resented", "te_pa_sa_backers", "te_pa_troops_unions",
                                  "te_pa_troops_industrialists", "te_pa_bloodshed_blame",
                                  "te_pa_osa_recog_cost", "te_pa_osa_ban_cost", "te_pa_osa_terms_cost",
-                                 "te_pa_osa_sweep_cost", "te_pa_osa_sweep_legit", "te_pa_osa_terms_legit"})
+                                 "te_pa_osa_sweep_cost", "te_pa_osa_sweep_legit", "te_pa_osa_terms_legit",
+                                 # organizations A2b: a Union's Sabotage at its target firm's seat (te_pa_orgv_effects.txt)
+                                 "te_pa_org_sabotaged"})
         guarded = 0
         for name, body in bodies.items():
             for m in re.finditer(r"\bremove_modifier = (\S+)", body):
@@ -668,8 +674,11 @@ class AlertsTest(unittest.TestCase):
         alerts = parse(ALERTS)
         # Task 10's third, a move abroad shown to those it concerns (§ 12.2 rule 3); organizations A1b's two (the
         # organizations design § 16): one Armed (red), one gone underground in the last three months (yellow)
+        # organizations A2b's two, an organization's petition, yellow and red as the firms' (the alert's text names a
+        # firm, so the organization's petition has its own pair)
         self.assertEqual(set(alerts), {"te_pa_move_pending", "te_pa_move_due", "te_pa_move_abroad",
-                                       "te_pa_org_armed", "te_pa_org_underground"})
+                                       "te_pa_org_armed", "te_pa_org_underground", "te_pa_org_pt_pending",
+                                       "te_pa_org_pt_due"})
         self.assertEqual(dict(items(alerts["te_pa_move_pending"][1]))["color"], "yellow")
         self.assertEqual(dict(items(alerts["te_pa_move_due"][1]))["color"], "red")
         self.assertEqual(dict(items(alerts["te_pa_org_underground"][1]))["color"], "yellow")
@@ -717,8 +726,9 @@ class AlertsTest(unittest.TestCase):
                 self.assertTrue(tracked or (ROOT / texture).is_file(), f"{texture} is not in the repository")
                 self.assertNotIn(texture, seen, "two alerts share one picture")
                 seen.add(texture)
-        # the three moves' and organizations A1b's two (an organization under arms, one gone underground)
-        self.assertEqual(len(seen), 5)
+        # the three moves' and organizations A1b's two (an organization under arms, one gone underground), and A2b's
+        # two (an organization's petition, pending and due)
+        self.assertEqual(len(seen), 7)
 
 
 class LedgerTest(unittest.TestCase):

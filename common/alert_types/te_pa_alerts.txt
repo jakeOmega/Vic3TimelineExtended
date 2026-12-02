@@ -76,6 +76,46 @@ te_pa_move_due = {
 	color = red
 }
 
+# Organizations A2b: an organization's petition (the declared move's kind 7), its own pair of the two above, since its
+# move is te_pa_move_org (a movement) and their text names a firm. The same split: yellow while it runs, red in its last
+# months where the answer its posture would give is not one the player chose (te_pa_move_hand, the organization's own
+# posture hand). A click opens the Private Actors tab of the Timeline Extended window, whose Movements section lists
+# each organization. Their pictures are the builder's interim composites (the union hall with the petition, and with
+# the firms' hourglass), built from the painted ohold_org, petition and move_due, until the icon pass paints their own.
+te_pa_org_pt_pending = {
+	script_context = player_country
+	texture = "gfx/interface/icons/private_actors_icons/org_pt_pending.dds"
+
+	valid = {
+		te_pa_on = yes
+		has_variable = te_pa_move_org
+		OR = {
+			te_pa_v_move_months > te_pa_move_red_months
+			var:te_pa_move_hand ?= 1
+		}
+	}
+
+	open_panel = companies
+	type = alert
+	color = yellow
+}
+
+te_pa_org_pt_due = {
+	script_context = player_country
+	texture = "gfx/interface/icons/private_actors_icons/org_pt_due.dds"
+
+	valid = {
+		te_pa_on = yes
+		has_variable = te_pa_move_org
+		te_pa_v_move_months <= te_pa_move_red_months
+		var:te_pa_move_hand ?= 0
+	}
+
+	open_panel = companies
+	type = alert
+	color = red
+}
+
 # Task 10 (§ 12.2 rule 3): a declared move abroad visible to those it concerns, for its countdown: a foreign firm's
 # petition for protection of a concession in this country or in a region where it has an interest and is the ally or
 # rival of one of the parties, or a firm's turn to a protector, which this country may be (the candidate), host or

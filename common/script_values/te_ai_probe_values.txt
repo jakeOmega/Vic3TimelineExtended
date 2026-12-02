@@ -3062,6 +3062,15 @@ te_aip_n_org_drive_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_o
 te_aip_n_org_strike = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_strike } value = var:te_aip_n_pa_org_strike } }
 te_aip_n_org_strike_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_strike_s } value = var:te_aip_n_pa_org_strike_s } }
 te_aip_n_org_boycott = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_boycott } value = var:te_aip_n_pa_org_boycott } }
+te_aip_n_org_petition = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_petition } value = var:te_aip_n_pa_org_petition } }
+te_aip_n_org_pt_granted = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_pt_granted } value = var:te_aip_n_pa_org_pt_granted } }
+te_aip_n_org_talks = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_talks } value = var:te_aip_n_pa_org_talks } }
+te_aip_n_org_calloff = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_calloff } value = var:te_aip_n_pa_org_calloff } }
+te_aip_n_org_sabotage = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_sabotage } value = var:te_aip_n_pa_org_sabotage } }
+te_aip_n_org_assn = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_assn } value = var:te_aip_n_pa_org_assn } }
+te_aip_n_org_sabotage_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_sabotage_s } value = var:te_aip_n_pa_org_sabotage_s } }
+te_aip_n_org_assn_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_assn_s } value = var:te_aip_n_pa_org_assn_s } }
+te_aip_n_org_assn_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_assn_failed } value = var:te_aip_n_pa_org_assn_failed } }
 # The ledger line being counted (te_aip_pa_ledger), and its tier (PA_TIERS, 1-based; 0 for a code PA_LEDGER
 # lacks). The chain is PA_LEDGER's runs of codes with one tier.
 te_aip_pa_verb_now = { value = 0 if = { limit = { has_variable = te_aip_pa_verb } value = var:te_aip_pa_verb } }
@@ -3161,11 +3170,19 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 379 te_aip_pa_verb_now <= 380 } value = 3 }
 	else_if = { limit = { te_aip_pa_verb_now >= 381 te_aip_pa_verb_now <= 382 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 383 te_aip_pa_verb_now <= 384 } value = 7 }
-	else_if = { limit = { te_aip_pa_verb_now = 385 } value = 6 }
-	else_if = { limit = { te_aip_pa_verb_now = 387 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 385 te_aip_pa_verb_now <= 387 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now = 388 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 389 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 390 te_aip_pa_verb_now <= 391 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 392 te_aip_pa_verb_now <= 393 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 394 te_aip_pa_verb_now <= 395 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 396 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 397 te_aip_pa_verb_now <= 399 } value = 5 }
 	else_if = { limit = { te_aip_pa_verb_now >= 400 te_aip_pa_verb_now <= 404 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 405 } value = 4 }
+	else_if = { limit = { te_aip_pa_verb_now = 406 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 407 te_aip_pa_verb_now <= 411 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 412 te_aip_pa_verb_now <= 415 } value = 6 }
 }
 # What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
 # can't see a saved scope).

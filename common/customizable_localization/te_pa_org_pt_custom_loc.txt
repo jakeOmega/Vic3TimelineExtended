@@ -1,0 +1,100 @@
+﻿# Private Actors organizations, slice A2b: what an organization's petition or the talks ask for (te_pa_org_pt_effects.txt),
+# by its code: 1 its Demand, a pledge on its law (te_pa_od_law_c / _cn names it), 2 recognition, 3 terms (a petition's),
+# 4 the ban lifted, 5 an amnesty for its convicted, 6 the Restrained posture dropped (the talks'). One reads a ledger
+# entry's te_pa_l_oask, the other the country's te_pa_org_ask_stage (te_pa_org_ev_stage, for a notice or an event).
+
+te_pa_org_ask_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_oask ?= 1 }
+		localization_key = te_pa_org_ask_demand
+	}
+	text = {
+		trigger = { var:te_pa_l_oask ?= 2 }
+		localization_key = te_pa_org_ask_recog
+	}
+	text = {
+		trigger = { var:te_pa_l_oask ?= 3 }
+		localization_key = te_pa_org_ask_terms
+	}
+	text = {
+		trigger = { var:te_pa_l_oask ?= 4 }
+		localization_key = te_pa_org_ask_lift
+	}
+	text = {
+		trigger = { var:te_pa_l_oask ?= 5 }
+		localization_key = te_pa_org_ask_amnesty
+	}
+	text = {
+		trigger = { var:te_pa_l_oask ?= 6 }
+		localization_key = te_pa_org_ask_posture
+	}
+	text = {
+		localization_key = te_pa_org_ask_none
+	}
+}
+
+te_pa_org_ask_cn = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_org_ask_stage ?= 1 }
+		localization_key = te_pa_org_ask_demand_cn
+	}
+	text = {
+		trigger = { var:te_pa_org_ask_stage ?= 2 }
+		localization_key = te_pa_org_ask_recog_cn
+	}
+	text = {
+		trigger = { var:te_pa_org_ask_stage ?= 3 }
+		localization_key = te_pa_org_ask_terms_cn
+	}
+	text = {
+		trigger = { var:te_pa_org_ask_stage ?= 4 }
+		localization_key = te_pa_org_ask_lift_cn
+	}
+	text = {
+		trigger = { var:te_pa_org_ask_stage ?= 5 }
+		localization_key = te_pa_org_ask_amnesty_cn
+	}
+	text = {
+		trigger = { var:te_pa_org_ask_stage ?= 6 }
+		localization_key = te_pa_org_ask_posture_cn
+	}
+	text = {
+		localization_key = te_pa_org_ask_none
+	}
+}
+
+# Why the government answered an organization's petition as it did (te_pa_l_why; te_pa_org_pt_answered writes it):
+# nothing for a player's own answer; 1 its posture's default, 5 the governing groups' stance on the law, 17 a Demand
+# withheld (a law the government would not enact now), 300 its group's place in government (Recognition), 301 what
+# accepting would cost (Terms). Its own, not the firms' te_pa_ledger_why, whose other reasons name firms.
+te_pa_org_why_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_why ?= 1 }
+		localization_key = te_pa_why_1
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 5 }
+		localization_key = te_pa_why_5
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 17 }
+		localization_key = te_pa_why_17
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 300 }
+		localization_key = te_pa_why_300
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 301 }
+		localization_key = te_pa_why_301
+	}
+	text = {
+		localization_key = te_pa_why_none
+	}
+}

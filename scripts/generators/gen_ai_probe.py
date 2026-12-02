@@ -101,7 +101,10 @@ band (0-24, 25-49, 50-74, 75-100) and those in their movement's uprising, keyed 
 (2026-12-02) adds Z5: the state's actions against its organizations, the requests it granted, the verdicts and the
 answers to terms since the last report, by ledger code (`n_org_<name>`), keyed the same way; slice A2a (2026-12-02)
 adds the Union's verbs to it (Drive, Strike and Boycott, open and secret: `n_org_drive`, `_drive_s`, `_strike`,
-`_strike_s`, `_boycott`).
+`_strike_s`, `_boycott`). Slice A2b (2026-12-02) adds Z6: an organization's petitions (`n_org_petition`) and those
+granted (`_pt_granted`), the talks opened (`_talks`), Call Off the Strike (`_calloff`), Sabotage and Assassinate
+(`_sabotage`, `_assn`, and with the author unknown `_sabotage_s`, `_assn_s`; a failed attempt `_assn_failed`), keyed
+the same way.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -667,6 +670,33 @@ PA_LEDGER = {
     402: ("routine", "calls a strike at a firm's works"),
     403: ("routine", "calls a strike at a firm's works through a secret strike committee"),
     404: ("routine", "calls a boycott of a firm"),
+    # Organizations A2b (§ 10.2, § 10.4, § 10.8, § 10.3's armed verbs; te_pa_org_pt_effects.txt, te_pa_orgv_effects.txt):
+    # Call Off the Strike (a request granted, the state's), the law pledge kept or broken and the talks' ends
+    # (outcomes), the talks' rounds (the state's, its own answers outcomes), the petition declared and answered (as the
+    # firms' declared moves and answers, 30 to 33), and the Union's armed verbs (routine, as its other verbs).
+    386: ("state", "calls off its strike at the government's request"),
+    390: ("outcome", "sees the government keep its pledge"),
+    391: ("outcome", "has the government's pledge broken"),
+    392: ("state", "opens talks with the government over its terms"),
+    393: ("state", "is offered terms without one of its asks"),
+    394: ("outcome", "rejects the government's counteroffer"),
+    395: ("outcome", "walks away from the talks"),
+    396: ("state", "has the talks broken off by the government"),
+    397: ("answer", "has its petition granted by the government"),
+    398: ("answer", "sees the government stand aside on its petition"),
+    399: ("answer", "has its petition refused by the government"),
+    405: ("declared", "petitions the government"),
+    406: ("outcome", "sees its petition lapse unanswered"),
+    407: ("routine", "sabotages a firm's works"),
+    408: ("routine", "sabotages a firm's works through an armed cell"),
+    409: ("routine", "kills the head of a firm"),
+    410: ("routine", "kills the head of a firm through an armed cell"),
+    411: ("routine", "fails in an attempt to kill the head of a firm"),
+    # the shared requests granted (§ 10.2; a player's alone, § 15), the state's as Call Off's
+    412: ("state", "stands down on a law at the government's request"),
+    413: ("state", "backs a law at the government's request"),
+    414: ("state", "gives patronage at the government's request"),
+    415: ("state", "gives to a campaign at the government's request"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -692,10 +722,20 @@ PA_ORG_COUNTERS = {
     # A2a: the Union's verbs (te_pa_orgv_effects.txt), in Z5 beside the state's answers (Z5 runs to about 1,330
     # characters with them, under the probe's 1,500)
     "drive": 400, "drive_s": 401, "strike": 402, "strike_s": 403, "boycott": 404,
+    # A2b: its petitions and the talks, Call Off the Strike, and the Union's armed verbs (§ 21.21: "talks and their
+    # outcomes, armed attacks"), in Z6, a line of their own (Z5 with them ran past the probe's 1,500 characters)
+    "petition": 405, "pt_granted": 397, "talks": 392, "calloff": 386, "sabotage": 407, "assn": 409,
+    # A2b's review: and their lines with the author unknown (an armed wing is secret until exposed, so these are the
+    # common ones), and a failed attempt on a life
+    "sabotage_s": 408, "assn_s": 410, "assn_failed": 411,
 }
-# Z4 prints the stage and uprising lines, Z5 the state's answers and (A2a) the Union's verbs (the split above).
+PA_ORG_A2B_COUNTERS = ["petition", "pt_granted", "talks", "calloff", "sabotage", "assn", "sabotage_s", "assn_s",
+                       "assn_failed"]
+# Z4 prints the stage and uprising lines, Z5 the state's answers and (A2a) the Union's verbs, Z6 (A2b) the petitions,
+# the talks, Call Off the Strike and the armed verbs (the split above).
 PA_ORG_STAGE_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code < 370]
-PA_ORG_ANSWER_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code >= 370]
+PA_ORG_ANSWER_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items()
+                          if code >= 370 and name not in PA_ORG_A2B_COUNTERS]
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
 PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
 # Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
@@ -1977,7 +2017,10 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
     # Z5, the state's answers (slice A1b): its actions against its organizations, their requests granted, a verdict and
     # an answer to terms, since the last report (a line of its own: Z4 with them ran past the probe's 1,500 characters).
     answered = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_ANSWER_COUNTERS]
-    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized), ("Z5", answered)]
+    # Z6 (slice A2b): an organization's petitions and those granted, the talks opened, Call Off the Strike, Sabotage and
+    # Assassinate, since the last report.
+    petitioned = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_A2B_COUNTERS]
+    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized), ("Z5", answered), ("Z6", petitioned)]
 
 
 def pa_values() -> str:

@@ -12,6 +12,9 @@
 #   te_pa_move_hand    1 while the firm's posture is one the player set by hand, 0 otherwise (the red alert's read)
 # The month's candidates (country variables, cleared when the month's turns are done): te_pa_move_cand (the firm),
 # te_pa_move_cand_kind, te_pa_move_cand_score (its goal score), te_pa_move_cand_target.
+# Organizations A2b: an organization's petition (kind te_pa_move_code_org) is named by te_pa_move_org (a political
+# movement) in place of te_pa_move_firm, and its candidacy by te_pa_move_ocand and te_pa_move_ocand_ask, sharing the
+# slot, the countdown, the gap, te_pa_move_hand and te_pa_move_cand_score; its pieces are te_pa_org_pt_effects.txt's.
 # On the firm: te_pa_move_why (why it was answered, for the ledger; te_pa_moves_values.txt lists the codes),
 # te_pa_move_nom_score (a nomination's score, staged for the owner's read), te_pa_posture_hand (1 once the player has
 # set its posture with the tab's buttons; te_pa_cmd_set_posture).
@@ -117,6 +120,12 @@ te_pa_move_settle = {
 		}
 		te_pa_move_cand_clear = yes
 	}
+	# Organizations A2b: an organization's candidacy, where no firm's stands (an organization nominates after the
+	# firms, and one that beats a firm's score drops the firm's: te_pa_org_pt_nominate). te_pa_org_pt_effects.txt.
+	else_if = {
+		limit = { has_variable = te_pa_move_ocand }
+		te_pa_org_pt_settle = yes
+	}
 }
 
 te_pa_move_cand_clear = {
@@ -124,6 +133,9 @@ te_pa_move_cand_clear = {
 	te_pa_drop = { VAR = te_pa_move_cand_kind }
 	te_pa_drop = { VAR = te_pa_move_cand_score }
 	te_pa_drop = { VAR = te_pa_move_cand_target }
+	# Organizations A2b: an organization's candidacy (te_pa_org_pt_nominate).
+	te_pa_drop = { VAR = te_pa_move_ocand }
+	te_pa_drop = { VAR = te_pa_move_ocand_ask }
 }
 
 # Country scope. The candidate's move is declared: the move's variables, the ledger line (verb 30: never secret), a
@@ -185,6 +197,12 @@ te_pa_move_monthly = {
 				te_pa_move_end = yes
 			}
 		}
+	}
+	# Organizations A2b: an organization's petition (te_pa_move_org, never te_pa_move_firm), its own countdown and end
+	# (te_pa_org_pt_monthly, te_pa_org_pt_effects.txt).
+	else_if = {
+		limit = { has_variable = te_pa_move_org }
+		te_pa_org_pt_monthly = yes
 	}
 }
 
@@ -391,6 +409,8 @@ te_pa_move_lapse = {
 te_pa_move_clear = {
 	set_variable = { name = te_pa_move_last value = te_history_month_index }
 	te_pa_drop = { VAR = te_pa_move_firm }
+	# Organizations A2b: an organization's petition names it here instead (te_pa_org_pt_effects.txt).
+	te_pa_drop = { VAR = te_pa_move_org }
 	te_pa_drop = { VAR = te_pa_move_kind }
 	te_pa_drop = { VAR = te_pa_move_months }
 	te_pa_drop = { VAR = te_pa_move_target }

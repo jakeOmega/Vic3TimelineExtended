@@ -30,6 +30,18 @@ except ImportError:  # CI installs numpy but not Pillow
 
 
 class RegistryTests(unittest.TestCase):
+    def test_a_picked_cutout_serves_as_a_part(self):
+        """A mark's part is an entry of a part category or a picked icon of a cutout category (the two petition
+        alerts of the organizations are built so); a backed icon, an unpicked one or an unknown one is not."""
+        self.assertTrue(ip._part_ok("pa/petition"))                      # cutout, picked
+        self.assertTrue(ip._marks_ok(ip.ICONS["pa"]["org_pt_pending"]["marks"]))
+        self.assertTrue(ip._marks_ok(ip.ICONS["pa"]["org_pt_due"]["marks"]))
+        self.assertFalse(ip._part_ok("pa/org_pt_pending"))               # derived: no pick of its own
+        self.assertFalse(ip._part_ok("pa/no_such_icon"))
+        self.assertFalse(ip._part_ok("no_such_category/x"))
+        backed = next(c for c, s in ip.CATEGORIES.items() if s.get("mode") == "backed" and ip.ICONS.get(c))
+        self.assertFalse(ip._part_ok(f"{backed}/{next(iter(ip.ICONS[backed]))}"))
+
     def test_registry_matches_the_mod(self):
         try:
             report = ip.check()
