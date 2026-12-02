@@ -1354,6 +1354,8 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds TO = te_pa_r_funds }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds_fill TO = te_pa_r_funds_fill }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_dues_y TO = te_pa_r_inc_dues }
+			# The chassis S3: its support at its last turn (0 while none is held), which its page shows beside its dues.
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ma_sup_last TO = te_pa_r_ma_sup }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_other_y TO = te_pa_r_inc_other }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_points_y TO = te_pa_r_out_points }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_upkeep_y TO = te_pa_r_out_upkeep }

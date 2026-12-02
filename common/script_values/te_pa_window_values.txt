@@ -847,3 +847,27 @@ te_pa_page_watch_n = {
 	# Issue #2160: a holding under a rival's pressure near its ceiling.
 	if = { limit = { var:te_pa_r_watch_rv ?= 1 } add = 1 }
 }
+
+# ---------------------------------------------------------------------------
+# A movement actor's page (the chassis S3, design § 7.6; gui/te_pa_widgets.gui, te_pa_ma_*), reading the row of a
+# movement actor (an entry of te_pa_ma_rows); the page's Connections and Standing take the firm's te_pa_page_conn_read
+# and te_pa_page_stand_read, which read only fields both kinds' rows hold. The section's count and the dues hover's
+# figure are the movement's own values (te_pa_ma_values.txt).
+# ---------------------------------------------------------------------------
+
+# Container scope, a movement actor's row: 1 once any of its Funds' sources or uses over its last turn-year is above 0
+# (its dues, other income, points and upkeep: what its row holds), so "Not read yet" shows before its first turn.
+te_pa_page_ma_funds_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_inc_dues var:te_pa_r_inc_dues > 0 }
+				AND = { has_variable = te_pa_r_inc_other var:te_pa_r_inc_other > 0 }
+				AND = { has_variable = te_pa_r_out_points var:te_pa_r_out_points > 0 }
+				AND = { has_variable = te_pa_r_out_upkeep var:te_pa_r_out_upkeep > 0 }
+			}
+		}
+		value = 1
+	}
+}

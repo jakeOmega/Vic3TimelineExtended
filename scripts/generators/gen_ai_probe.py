@@ -609,6 +609,14 @@ PA_LEDGER = {
     255: ("state", "loses its monopoly charter: a law forbids monopolies"),
     256: ("state", "keeps its monopoly charter ten more years under a law that forbids monopolies"),
     257: ("outcome", "loses its monopoly charter: its ten years under a law that forbids monopolies are out"),
+    # The actor chassis S3, a movement actor's own lines (te_pa_ma_effects.txt; 340-359 the chassis's): its record
+    # attached, re-formed and suspended (S4's), and a new voice, the record's own events; its condition weakening, a
+    # threshold crossed. Its goals' (301-339, S5) and the hosted types' (360 and up) are added when they land.
+    340: ("chassis", "is organized, and collects dues from its supporters"),
+    341: ("chassis", "re-forms, and takes up its organization where it left it"),
+    342: ("chassis", "disbands, and its organization waits for it to re-form"),
+    343: ("threshold", "is weakening"),
+    344: ("chassis", "has a new voice"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

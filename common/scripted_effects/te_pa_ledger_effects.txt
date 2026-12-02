@@ -9,6 +9,8 @@
 #   te_pa_l_known   1, or 0 for a secret move not yet exposed (§ 4.6: "author unknown")
 #   te_pa_l_month   te_history_month_index when it was written
 #   te_pa_l_gone    1 once the firm is dissolved (te_pa_clear_firm), so the tab names no company that has gone
+#   te_pa_l_akind   2 when the actor is a movement actor (a political movement, the chassis § 7.6), unset for a firm;
+#                   the tab reads it through te_pa_l_is_ma_value and draws the line with the movement's widgets
 # The country list te_pa_ledger_view holds the same entries newest first, for the tab (te_pa_ledger_view_rebuild).
 # A change of goal (verbs 1-8, the verb being the new goal) also carries its reason, under the row's own names
 # (te_pa_r_reason, te_pa_r_reason_val, te_pa_r_reason_good, te_pa_r_reason_law), so one set of reason lines
@@ -33,6 +35,12 @@
 #   17   it no longer presses for anything
 #   18   its petition lapses: the firm it named is dissolved (te_pa_move_lapse; the entry carries the kind)
 #   19   its petition lapses: a mod update has numbered anew what it asks for (te_pa_move_lapse)
+# A movement actor's own lines (the chassis design § 7.6) take 300 and up: 301-339 its goals (S5), 340-359 the
+# chassis's, 360 and up the hosted types' (S5). The chassis's, written after the movement's name:
+#   340  is organized (S4's attach)          341  re-forms (S4's attach, from its country's mirror)
+#   342  disbands, and its organization waits (S4's suspend)
+#   343  is weakening (te_pa_ma_turn: its condition turns to -1)
+#   344  has a new voice (te_pa_ma_turn; target: the character)
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),
@@ -73,6 +81,12 @@ te_pa_ledger_add = {
 				if = {
 					limit = { exists = scope:te_pa_l_actor }
 					set_variable = { name = te_pa_l_actor value = scope:te_pa_l_actor }
+				}
+				# The chassis S3 (§ 7.6): a movement actor's line carries its kind beside its actor, so the tab draws
+				# it with the movement's widgets (te_pa_l_is_ma_value). A firm's line gets no field.
+				if = {
+					limit = { scope:te_pa_l_actor ?= { te_pa_is_ma = yes } }
+					set_variable = { name = te_pa_l_akind value = 2 }
 				}
 				if = {
 					limit = { exists = scope:te_pa_l_target }
