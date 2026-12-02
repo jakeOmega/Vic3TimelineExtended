@@ -103,7 +103,8 @@ answers to terms since the last report, by ledger code (`n_org_<name>`), keyed t
 adds the Union's verbs to it (Drive, Strike and Boycott, open and secret: `n_org_drive`, `_drive_s`, `_strike`,
 `_strike_s`, `_boycott`). Slice A2b (2026-12-02) adds Z6: an organization's petitions (`n_org_petition`) and those
 granted (`_pt_granted`), the talks opened (`_talks`), Call Off the Strike (`_calloff`), Sabotage and Assassinate
-(`_sabotage`, `_assn`), keyed the same way.
+(`_sabotage`, `_assn`, and with the author unknown `_sabotage_s`, `_assn_s`; a failed attempt `_assn_failed`), keyed
+the same way.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -724,8 +725,12 @@ PA_ORG_COUNTERS = {
     # A2b: its petitions and the talks, Call Off the Strike, and the Union's armed verbs (§ 21.21: "talks and their
     # outcomes, armed attacks"), in Z6, a line of their own (Z5 with them ran past the probe's 1,500 characters)
     "petition": 405, "pt_granted": 397, "talks": 392, "calloff": 386, "sabotage": 407, "assn": 409,
+    # A2b's review: and their lines with the author unknown (an armed wing is secret until exposed, so these are the
+    # common ones), and a failed attempt on a life
+    "sabotage_s": 408, "assn_s": 410, "assn_failed": 411,
 }
-PA_ORG_A2B_COUNTERS = ["petition", "pt_granted", "talks", "calloff", "sabotage", "assn"]
+PA_ORG_A2B_COUNTERS = ["petition", "pt_granted", "talks", "calloff", "sabotage", "assn", "sabotage_s", "assn_s",
+                       "assn_failed"]
 # Z4 prints the stage and uprising lines, Z5 the state's answers and (A2a) the Union's verbs, Z6 (A2b) the petitions,
 # the talks, Call Off the Strike and the armed verbs (the split above).
 PA_ORG_STAGE_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code < 370]

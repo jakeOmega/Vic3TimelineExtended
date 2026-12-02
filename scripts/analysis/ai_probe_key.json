@@ -3138,7 +3138,10 @@
    "n_org_talks",
    "n_org_calloff",
    "n_org_sabotage",
-   "n_org_assn"
+   "n_org_assn",
+   "n_org_sabotage_s",
+   "n_org_assn_s",
+   "n_org_assn_failed"
   ]
  },
  "pa_goals": [
@@ -3201,7 +3204,10 @@
   "talks": 392,
   "calloff": 386,
   "sabotage": 407,
-  "assn": 409
+  "assn": 409,
+  "sabotage_s": 408,
+  "assn_s": 410,
+  "assn_failed": 411
  },
  "pa_survival_line": 80,
  "pa_kinds": [
