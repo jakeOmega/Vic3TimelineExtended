@@ -44,8 +44,11 @@ Y02_F, Y02_A, W02, Z02 = -0.95, 1.98, 0.48, 1.22   # the 02-level house the stac
 Z_TOWER = 1.86        # tower roof
 Y_HANGAR, Y_HANGAR_A, HANGAR_W, Z_HANGAR = 5.55, 6.55, 0.78, 1.02
 
-# Big turret positions: (y, barbette radius, barbette height above the deck at the centreline)
-TURRETS = {"turret_fore_01": (-5.55, 0.50, 0.07), "turret_fore_02": (-4.05, 0.52, 0.36),
+# Big turret positions: (y, barbette radius, barbette height above the deck at the centreline).
+# The second forward position superfires: at rest the mass driver's rails reach 1.81 ahead of
+# their locator, 0.13 above it at their lowest, over the after end of the lower mass driver, which
+# stands 0.51 above its own locator; the barbette's height leaves them some 0.05 clear.
+TURRETS = {"turret_fore_01": (-5.55, 0.50, 0.07), "turret_fore_02": (-4.05, 0.52, 0.55),
            "turret_aft_01": (3.20, 0.50, 0.14)}
 
 
@@ -187,33 +190,43 @@ LOCATORS = {
     "heli_deck": (0.0, 7.35, round(deck_at(7.35), 3)),
 }
 
-# Which weapon stands on which locator while the ship is baked (for ambient occlusion only), and
-# the default preview: the arsenal ship's fit. Stand-ins until the shared attachments land:
-# te_gun_naval_127 for a turned gun or launcher, te_ciws for a small mount (RAM, laser).
+# Which weapon stands on which locator while the ship is baked (its shadow goes into the atlas,
+# which all three ship types share): only what all three mount, the close-in gun before the
+# bridge. MOUNTS is also the default preview.
 MOUNTS = {
-    "turret_fore_01": "te_gun_naval_127",
-    "turret_aft_01": "te_gun_naval_127",
-    "sec_fore_l": "te_ciws", "sec_fore_r": "te_ciws",
-    "sec_aft_l": "te_ciws", "sec_aft_r": "te_ciws",      # te_ram_launcher
-    "pd_fore": "te_ciws", "pd_aft": "te_ciws",
+    "pd_fore": "te_ciws",
 }
-# The other two ship types on this base (build_ship_model.py --preview renders each).
+# The three ship types on this base, as gen_fleet_entities.MODELS fits them at the high level
+# (build_ship_model.py --preview renders each). The port sponsons' parts stay put, turned
+# outboard; the helicopter stands on the flight deck of all three, but is left out of MOUNTS so
+# that the shadow of a parked aircraft is not painted on the deck.
+_SHARED = {"pd_fore": "te_ciws", "heli_deck": "te_helicopter"}
 VARIANTS = {
-    "hypersonic": {
-        "turret_fore_01": "te_gun_naval_127",               # te_missile_box
-        "turret_fore_02": "te_gun_naval_127",               # te_missile_box
-        "turret_aft_01": "te_gun_naval_127",                # te_missile_box
+    "arsenal": {
+        "turret_fore_01": "te_gun_naval_127",
+        "turret_aft_01": "te_gun_naval_127",
         "sec_fore_l": "te_ciws", "sec_fore_r": "te_ciws",
-        "sec_aft_l": "te_ciws", "sec_aft_r": "te_ciws",     # te_ram_launcher
-        "pd_fore": "te_ciws", "pd_aft": "te_ciws",
+        "sec_aft_l": "te_ram_launcher", "sec_aft_r": "te_ram_launcher",
+        "pd_aft": "te_ciws",
+        **_SHARED,
+    },
+    "hypersonic": {
+        "turret_fore_01": "te_missile_box",
+        "turret_fore_02": "te_missile_box",
+        "turret_aft_01": "te_missile_box",
+        "sec_fore_l": "te_ciws", "sec_fore_r": "te_ciws",
+        "sec_aft_l": "te_ram_launcher", "sec_aft_r": "te_ram_launcher",
+        "pd_aft": "te_ciws",
+        **_SHARED,
     },
     "antimatter": {
-        "turret_fore_01": "te_gun_naval_127",               # te_mass_driver
-        "turret_fore_02": "te_gun_naval_127",               # te_mass_driver
-        "turret_aft_01": "te_gun_naval_127",                # te_mass_driver
-        "sec_fore_l": "te_ciws", "sec_fore_r": "te_ciws",   # te_laser_turret
-        "sec_aft_l": "te_ciws", "sec_aft_r": "te_ciws",     # te_laser_turret
-        "pd_fore": "te_ciws", "pd_aft": "te_ciws",          # pd_aft: te_laser_turret
+        "turret_fore_01": "te_mass_driver",
+        "turret_fore_02": "te_mass_driver",
+        "turret_aft_01": "te_mass_driver",
+        "sec_fore_l": "te_laser_turret", "sec_fore_r": "te_laser_turret",
+        "sec_aft_l": "te_laser_turret", "sec_aft_r": "te_laser_turret",
+        "pd_aft": "te_laser_turret",
+        **_SHARED,
     },
 }
 
@@ -254,12 +267,20 @@ def vls(b, x0, x1, y0, y1, cols, rows):
                  "hatch")
 
 
-def barbette(b, y, radius, height):
+def barbette(kit, b, y, radius, height):
     """A turret's barbette: a drum from the deck to `height` above the deck's centreline, its top
     a ring of cell hatches round a turntable, so that an empty position reads as more missile
-    cells and a full one carries its turret."""
+    cells and a full one carries its turret. A superfiring one, taller than the 01 level, stands
+    on a wider step whose ledge is level with the 01-level roof, a door in its after face."""
     z0 = deck_min(-radius, radius, y - radius, y + radius) - 0.02
     z1 = deck_at(y) + height
+    if z1 > Z01 + 0.15:
+        r_step = radius + 0.07
+        z0 = deck_min(-r_step, r_step, y - r_step, y + r_step) - 0.02
+        b.cylinder((0, y, z0), (0, y, Z01), r_step, r_step, 40, "wall", caps=(False, False))
+        b.cylinder((0, y, Z01), (0, y, Z01 + 0.012), r_step, radius, 40, "roof", caps=(False, False))
+        wall_plate(kit, b, (0, 1, 0), (0.0, y + r_step, deck_at(y + r_step) + 0.09), 0.06, 0.14, "door")
+        z0 = Z01
     b.cylinder((0, y, z0), (0, y, z1 - 0.012), radius, radius, 40, "wall", caps=(False, False))
     b.cylinder((0, y, z1 - 0.012), (0, y, z1), radius + 0.012, radius + 0.012, 40, "wall", cap_category="vls",
                caps=(False, True))
@@ -451,7 +472,7 @@ def build_base(kit, hull):
 
     # barbettes of the three big positions
     for name, (y, radius, h) in TURRETS.items():
-        barbette(b, y, radius, h)
+        barbette(kit, b, y, radius, h)
 
     # 01-level deckhouse, bridge tower and its four radar faces
     zd = deck_min(-HOUSE_W, HOUSE_W, HOUSE_F, HOUSE_A) - 0.02
