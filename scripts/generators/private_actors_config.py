@@ -254,14 +254,13 @@ MA_MONTH_STAMPS: tuple = (
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the
 # strength module's stage, budgets and each holding's price and trend. A holding's ceiling, upkeep, state and starting
 # strength (te_pa_<h>_ceil, _upk, _st, _q0) join when a movement actor holds one (S5): its path does not write them yet.
-# The voice (te_pa_exec) and the last voice it had while it has none (te_pa_ma_exec_was, which line 344 compares a voice
-# regained with) are here, not mirrored (the chassis S4's review): a character reference that waited in the mirror for
-# years came back naming someone long dead, and the first turn compared the new voice with it. So te_pa_ma_attach drops
-# both, a record new or restored has no voice and temperaments of 0 until its first turn, and the first voice it finds
-# then writes no 344, as a new record's first voice does not.
+# The voice (te_pa_exec) is here, not mirrored (the chassis S4's review): a character reference that waited in the mirror
+# for years came back naming someone long dead. So te_pa_ma_attach drops it, and a record new or restored has no voice
+# and temperaments of 0 until its first turn. A new voice writes no ledger line (344 is kept reserved: the soak of
+# 2026-12-02 found its lines crowding the firms' out of the ledger's 20), so no last voice is kept to compare with.
 MA_DERIVED_FIELDS: tuple = (
     "te_pa_cond", "te_pa_ma_sup_last", "te_pa_cycle", "te_pa_ma_ig", "te_pa_ig_gov", "te_pa_ig_marginal",
-    "te_pa_exec", "te_pa_ma_exec_was",
+    "te_pa_exec",
     "te_pa_bold_t", "te_pa_force", "te_pa_patern", "te_pa_attach", "te_pa_seat", "te_pa_seat_fallback",
     "te_pa_funds_fill", "te_pa_row", "te_pa_stand_anchor_now", "te_pa_ret_q", "te_pa_spent", "te_pa_spend_amt",
     "te_pa_st_budget", "te_pa_st_conn_budget", "te_pa_st_bought_q", "te_pa_st_reserve", "te_pa_st_conn_reserve",

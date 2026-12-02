@@ -16,10 +16,9 @@
 #   te_pa_ma_sup_last   its support at this turn, kept only while above 0 (read through te_pa_ma_v_sup_last)
 #   te_pa_exec          its voice: its most popular supporting character, else the leader of the interest group it
 #                       influences most (saved as scope:te_pa_exec_now while the turn reads its temperament); removed
-#                       on a turn that finds none, kept as te_pa_ma_exec_was until one is found
-#   te_pa_ma_exec_was   the voice it had before a turn found none: a voice found again is new (344) only when it is
-#                       someone else. Neither is mirrored: te_pa_ma_attach drops both, so a record's first voice,
-#                       new or restored, writes no 344
+#                       on a turn that finds none. Not mirrored: te_pa_ma_attach drops it. A new voice writes no
+#                       ledger line (the soak of 2026-12-02: 344's lines were 1,399 of the 2,729 movement lines the
+#                       1900 ledgers kept, crowding the firms' out); the row and the page show the voice
 #   te_pa_bold_t, te_pa_force, te_pa_patern, te_pa_attach  the voice's temperament (te_pa_gen_ma_temper_<axis>), with
 #                       attachment's culture term as the firm's: the voice's culture a primary culture of the country
 #   te_pa_ma_ig         the interest group it influences most (removed when it influences none), and
@@ -37,7 +36,7 @@
 # tariff a firm earns Favor by is the firm's, te_pa_fv_turn); no goal and no verb yet (S5 brings labor's, with goal
 # codes from 301); what its moves leave rolled over to points (te_pa_strength_rollover: it holds no holding yet, so it
 # buys none); the turn counted; the year's tallies moved (te_pa_tally_year, its dues among them); the row. Its own
-# ledger lines (the chassis S3): 343 when its condition turns to weakening and 344 for a new voice. A posture an AI
+# ledger line (the chassis S3): 343 when its condition turns to weakening; a new voice writes none. A posture an AI
 # government sets is the shared line (14-16); the ledger entry carries the movement's kind (te_pa_l_akind), so the tab
 # names it with the movement's widgets.
 te_pa_ma_turn = {
@@ -125,29 +124,7 @@ te_pa_ma_turn = {
 			change_variable = { name = te_pa_attach add = te_pa_attach_foreign }
 		}
 		clamp_variable = { name = te_pa_attach max = 1 min = -1 }
-		# The chassis S3: a new voice is a ledger line (344), the character its target, as a firm's new executive is
-		# (9); the first voice it finds is not. S4: after a turn with no voice, the voice found is new only when it is
-		# not the one it had before (te_pa_ma_exec_was), so a voice lost and regained writes no line.
-		if = {
-			limit = {
-				OR = {
-					AND = {
-						has_variable = te_pa_exec
-						NOT = { scope:te_pa_exec_now = var:te_pa_exec }
-					}
-					AND = {
-						NOT = { has_variable = te_pa_exec }
-						has_variable = te_pa_ma_exec_was
-						NOT = { scope:te_pa_exec_now = var:te_pa_ma_exec_was }
-					}
-				}
-			}
-			save_scope_as = te_pa_l_actor
-			scope:te_pa_exec_now = { save_scope_as = te_pa_l_target }
-			scope:te_pa_home = { te_pa_ledger_add = { VERB = 344 KNOWN = 1 } }
-		}
 		set_variable = { name = te_pa_exec value = scope:te_pa_exec_now }
-		te_pa_drop = { VAR = te_pa_ma_exec_was }
 	}
 	else = {
 		set_variable = { name = te_pa_bold_t value = 0 }
@@ -155,12 +132,8 @@ te_pa_ma_turn = {
 		set_variable = { name = te_pa_patern value = 0 }
 		set_variable = { name = te_pa_attach value = 0 }
 		# S4: no voice this turn. The last one is dropped, so its row names none (te_pa_copy_scope removes the row's
-		# copy), and kept as the voice it had until one is found.
-		if = {
-			limit = { has_variable = te_pa_exec }
-			set_variable = { name = te_pa_ma_exec_was value = var:te_pa_exec }
-			remove_variable = te_pa_exec
-		}
+		# copy).
+		te_pa_drop = { VAR = te_pa_exec }
 	}
 	# S4's ma_hooks_read self-check (te_pa_debug_effects.txt): a sample of turns with a voice and support.
 	te_pa_debug_ma_turn = yes
@@ -254,8 +227,7 @@ te_pa_ma_quarter_one = {
 # the rule's first month doesn't fill the ledger. Its kind is set before either line (te_pa_ledger_add writes the
 # entry's kind from it), and the readings a turn writes are at 0, with no last support and no voice, until its first
 # turn: the voice is not mirrored (the chassis S4's review: a character reference that waited for years came back naming
-# someone long dead), and one the movement still carries from an earlier record of its own goes too, so the first voice
-# a turn finds writes no 344, as a new record's does not. Then its row. The two self-checks a restore reads are
+# someone long dead), and one the movement still carries from an earlier record of its own goes too. Then its row. The two self-checks a restore reads are
 # inline: ma_mirror_round_trip (te_pa_ma_suspend arms it) and ma_revolution (te_pa_gen_ma_cw_restore marks the type).
 te_pa_ma_attach = {
 	te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_read }
@@ -281,7 +253,6 @@ te_pa_ma_attach = {
 		set_variable = { name = te_pa_attach value = 0 }
 		te_pa_drop = { VAR = te_pa_ma_sup_last }
 		te_pa_drop = { VAR = te_pa_exec }
-		te_pa_drop = { VAR = te_pa_ma_exec_was }
 		if = {
 			limit = { has_variable = te_pa_init }
 			te_pa_gen_ma_stamps_shift = yes

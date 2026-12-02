@@ -679,30 +679,24 @@ class LedgerKindTest(unittest.TestCase):
         self.assertIn("if = { limit = { var:te_pa_l_akind ?= 2 } value = 1 }", value)
         self.assertIn("value = 0", value)
 
-    def test_the_turn_writes_weakening_and_a_new_voice(self):
+    def test_the_turn_writes_weakening_and_no_line_for_a_new_voice(self):
         turn = block(MA_EFFECTS, "te_pa_ma_turn")
         weak = re.search(r"if = \{\s*limit = \{\s*te_pa_ma_cond_value < 0\s*NOT = \{ var:te_pa_cond \?= -1 \}\s*\}\s*"
                          r"te_pa_ledger_firm = \{ VERB = 343 \}\s*\}", turn)
         self.assertIsNotNone(weak)
         # read against the last turn's condition, before this turn's is written
         self.assertLess(weak.start(), turn.index("set_variable = { name = te_pa_cond value = te_pa_ma_cond_value }"))
-        # S4: a voice found after a turn with none is new only when it is not the one it had (te_pa_ma_exec_was)
-        voice = re.search(r"if = \{\s*limit = \{\s*OR = \{\s*AND = \{\s*has_variable = te_pa_exec\s*"
-                          r"NOT = \{ scope:te_pa_exec_now = var:te_pa_exec \}\s*\}\s*"
-                          r"AND = \{\s*NOT = \{ has_variable = te_pa_exec \}\s*has_variable = te_pa_ma_exec_was\s*"
-                          r"NOT = \{ scope:te_pa_exec_now = var:te_pa_ma_exec_was \}\s*\}\s*\}\s*\}\s*"
-                          r"save_scope_as = te_pa_l_actor\s*"
-                          r"scope:te_pa_exec_now = \{ save_scope_as = te_pa_l_target \}\s*"
-                          r"scope:te_pa_home = \{ te_pa_ledger_add = \{ VERB = 344 KNOWN = 1 \} \}\s*\}", turn)
-        self.assertIsNotNone(voice)
-        self.assertLess(voice.start(), turn.index("set_variable = { name = te_pa_exec value = scope:te_pa_exec_now }"))
+        # The soak of 2026-12-02: a new voice writes no ledger line (344's lines were 1,399 of the 2,729 movement lines
+        # the 1900 ledgers kept); the code stays reserved, with its text, and the row and the page show the voice
+        self.assertNotIn("VERB = 344", turn)
+        self.assertNotIn("te_pa_ma_exec_was", text(MA_EFFECTS))
 
     def test_a_record_new_or_restored_has_no_voice_until_its_first_turn(self):
-        # S4's review: the voice is not mirrored, and attach drops it before either branch, so the first voice a turn
-        # finds writes no 344, on a restored record as on a new one; the mirror's effects never name it
+        # S4's review: the voice is not mirrored, and attach drops it before either branch, on a restored record as on
+        # a new one; the mirror's effects never name it
         attach = block(MA_EFFECTS, "te_pa_ma_attach")
         branch = attach.index("limit = { has_variable = te_pa_init }")
-        for field in ("te_pa_exec", "te_pa_ma_exec_was"):
+        for field in ("te_pa_exec",):
             with self.subTest(field=field):
                 self.assertLess(attach.index(f"te_pa_drop = {{ VAR = {field} }}"), branch)
                 self.assertGreater(attach.index(f"te_pa_drop = {{ VAR = {field} }}"),

@@ -40,7 +40,8 @@
 #   340  is organized (S4's attach)          341  re-forms (S4's attach, from its country's mirror)
 #   342  disbands, and its organization waits (S4's suspend)
 #   343  is weakening (te_pa_ma_turn: its condition turns to -1)
-#   344  has a new voice (te_pa_ma_turn; target: the character)
+#   344  has a new voice: reserved, no longer written (its lines crowded the firms' out of the ledger, the soak of
+#        2026-12-02); its text stays for lines an older save holds
 # The organizations' (the organizations design § 21.20: 360 to 499; A1a's, te_pa_org_effects.txt), written after the
 # organization's name (te_pa_l_oname), each stage line with its militancy (size) and reason (te_pa_l_why):
 #   360  grows militant           361  goes underground          362  takes up arms
