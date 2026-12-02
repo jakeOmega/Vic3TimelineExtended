@@ -24,8 +24,6 @@ from __future__ import annotations
 
 import math
 
-from weapons_modern import install_shared_margin
-
 NAME = "te_naval_aircraft_modern"
 # 1024: about 19 px a metre, so a roundel and a rotor blade's chord span several texels.
 ATLAS_SIZE = 1024
@@ -62,9 +60,6 @@ _NOSE = {"te_helicopter": (0.0, 0.05, 1.35), "te_jet_fighter": (0.0, 0.0, 1.95),
          "te_tiltrotor": (0.0, 0.0, 1.85)}
 # mesh/pdxmesh stem: the nose, where the build puts the "gun" locator, in model units
 PARTS = {name: (0.0, (co[1] - sum(EXTENT[name]) / 2) * M, co[2] * M) for name, co in _NOSE.items()}
-
-
-install_shared_margin()  # one bake margin round all the parts (see weapons_modern)
 
 
 # --- helpers ------------------------------------------------------------------------------

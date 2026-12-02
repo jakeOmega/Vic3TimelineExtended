@@ -96,18 +96,9 @@ def ring_band(b, x, z, y0, y1, r, segments, category):
 
 # --- the fittings -------------------------------------------------------------------------
 
-def narrow_bake_margin(kit, px):
-    """Work around a shared-tooling bleed (as submarine_modern.narrow_bake_margin): kit.bake's
-    16 px margin, applied per object, paints over the islands of parts baked earlier."""
-    defaults = list(kit.bake.__defaults__)
-    defaults[-1] = px
-    kit.bake.__defaults__ = tuple(defaults)
-
-
 def build_lo_sail(kit):
     """A faceted fairing round the base's sail (fit_sail sits at the sail's mid-chord, z = 0
     at the water): chined walls sloping in, a flat roof, a country-colored band."""
-    narrow_bake_margin(kit, 2)          # the pack gap at 512 px is 2
     b = kit.Builder()
 
     def plan(port):

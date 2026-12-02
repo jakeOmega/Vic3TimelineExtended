@@ -227,21 +227,8 @@ def mast(b, y, z0, z1, r, category="dark", segments=6, x=0.0):
     b.cylinder((x, y, z0), (x, y, z1), r, r * 0.9, segments, category)
 
 
-def narrow_bake_margin(kit, px):
-    """Work around a shared-tooling bleed: blender_kit.bake bakes all the objects that share
-    an atlas with a 16 px margin, and Blender applies the margin per object, so each object's
-    margin paints over the islands of the objects baked before it (the fittings' orange UUVs
-    bled onto the faceted sail). unwrap_atlas packs islands 0.004 of the atlas apart, so a
-    margin no wider than that gap stays out of its neighbours. Changes kit.bake's default
-    for this Blender run only (one target per run)."""
-    defaults = list(kit.bake.__defaults__)
-    defaults[-1] = px
-    kit.bake.__defaults__ = tuple(defaults)
-
-
 def build_base(kit, hull):
     from mathutils import Vector
-    narrow_bake_margin(kit, 6)          # the pack gap at 2048 px is 8
     b = kit.Builder()
 
     # sail: a fillet flares its foot into the hull; a country-colored band rings its top
