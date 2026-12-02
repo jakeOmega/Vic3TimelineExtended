@@ -1087,7 +1087,7 @@ pm_no_carbon_capture_automation_building_steel_mill = {
 pm_carbon_capture_na_automation_building_steel_mill = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_none.dds"
 	is_hidden_when_unavailable = yes
-	unlocking_production_methods = { pm_automation_disabled pm_bespoke_alloys }
+	unlocking_production_methods = { pm_automation_disabled pm_continuous_casting pm_computerized_process_control pm_bespoke_alloys }
 }
 
 pm_carbon_capture_1_automation_building_steel_mill_coal5_oil0 = {
@@ -9834,14 +9834,14 @@ pm_carbon_capture_3_steam_automation_building_sulfur_mine_coal4_oil0 = {
 pm_no_carbon_capture_steelmaking_process = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_none.dds"
 	is_hidden_when_unavailable = yes
-	unlocking_production_methods = { pm_blister_steel_process pm_bessemer_process pm_open_hearth_process pm_electric_arc_process pm_aluminum_substitution pm_chromium_substitution }
+	unlocking_production_methods = { pm_blister_steel_process pm_bessemer_process pm_open_hearth_process pm_electric_arc_process pm_aluminum_substitution pm_chromium_substitution pm_basic_oxygen_steelmaking }
 	disallowing_laws = { law_managed_fossil_phaseout }
 }
 
 pm_carbon_capture_na_steelmaking_process = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_none.dds"
 	is_hidden_when_unavailable = yes
-	unlocking_production_methods = { pm_microgravity_alloying pm_fusion_torch_reclamation }
+	unlocking_production_methods = { pm_hydrogen_direct_reduction pm_microgravity_alloying pm_fusion_torch_reclamation }
 }
 
 pm_carbon_capture_1_steelmaking_process_coal10_oil0 = {
@@ -9962,6 +9962,67 @@ pm_carbon_capture_3_steelmaking_process_coal30_oil0 = {
 			goods_input_steel_add = 7
 			goods_input_fertilizer_add = 8
 			goods_input_electricity_add = 15
+		}
+	}
+}
+
+pm_carbon_capture_1_steelmaking_process_coal70_oil0 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_basic_oxygen_steelmaking }
+	disallowing_laws = { law_managed_fossil_phaseout }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -3.50
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 11
+			goods_input_steel_add = 12
+			goods_input_fertilizer_add = 14
+			goods_input_electricity_add = 19
+		}
+	}
+}
+
+pm_carbon_capture_2_steelmaking_process_coal70_oil0 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_basic_oxygen_steelmaking }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -7.00
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 15
+			goods_input_steel_add = 16
+			goods_input_fertilizer_add = 19
+			goods_input_electricity_add = 32
+		}
+	}
+}
+
+pm_carbon_capture_3_steelmaking_process_coal70_oil0 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_basic_oxygen_steelmaking }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -10.50
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 15
+			goods_input_steel_add = 16
+			goods_input_fertilizer_add = 19
+			goods_input_electricity_add = 35
 		}
 	}
 }

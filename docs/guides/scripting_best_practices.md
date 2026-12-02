@@ -4,7 +4,7 @@ Lessons learned from developing the Vic3TimelineExtended mod. Covers modifier va
 
 ## Placeholder-Parameterized Script Helpers (`$GOOD$`, `$TYPE$`, `$RANK$`)
 
-When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders, called with literal arguments at unrolled call sites. Don't add a thin wrapper effect per identifier: every scripted effect counts against the load ceiling ("The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects").
+When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders, called with literal arguments at unrolled call sites. Don't add a thin wrapper effect per identifier: it is a second name for one call (on vanilla 1.15.2 every scripted effect also counted against a load limit, which 1.15.3 does not have up to 70,000: "Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190").
 
 ### Repo examples
 
@@ -5861,7 +5861,7 @@ Four more engine facts from the same runs:
 
 ## `$D$ = 1` Is Not a Trigger — Branch on a Literal `yes`/`no` Flag
 
-A numeric parameter substituted into a condition gives `2 = 1`, which has nothing on its left to look up and is not a trigger (§ A trigger's left side must name a value). Writing the argument into a variable first and testing that (`set_variable = { name = x value = $D$ }` … `limit = { var:x >= 4 }`) runs correctly but **previews wrongly**: a button or option tooltip evaluates every `limit` against the current state without running the effects above it, so the `var:` still holds the old value and the preview shows the wrong branch. Have the caller pass the branch as a literal flag and test it with `always = $FLAG$`, which reads the same in the preview and in the run. The caller passes the flags with the value, `nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes }` (`nuclear_deterrence_effects.txt`, which tabulates each value's flags above the setters). A wrapper per value would keep call sites shorter, but every scripted effect counts against the load ceiling ("The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects"), so the setters' twelve were folded into their callers on 2026-12-01. Comparing a variable *to* a parameter (`var:nd_doctrine = $D$`) is fine.
+A numeric parameter substituted into a condition gives `2 = 1`, which has nothing on its left to look up and is not a trigger (§ A trigger's left side must name a value). Writing the argument into a variable first and testing that (`set_variable = { name = x value = $D$ }` … `limit = { var:x >= 4 }`) runs correctly but **previews wrongly**: a button or option tooltip evaluates every `limit` against the current state without running the effects above it, so the `var:` still holds the old value and the preview shows the wrong branch. Have the caller pass the branch as a literal flag and test it with `always = $FLAG$`, which reads the same in the preview and in the run. The caller passes the flags with the value, `nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes }` (`nuclear_deterrence_effects.txt`, which tabulates each value's flags above the setters). A wrapper per value would keep call sites shorter; the setters' twelve were folded into their callers on 2026-12-01, when every scripted effect still counted against vanilla 1.15.2's load limit ("Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190"). Comparing a variable *to* a parameter (`var:nd_doctrine = $D$`) is fine.
 
 ## A Per-Mille Chance: Roll Twice Rather Than Pass a Fraction to `random`
 
@@ -6510,50 +6510,84 @@ never ripens) and tie its line to the modifier's: Private Actors' law picks skip
 `test_gen_private_actors.py` holds equal to `legislative_efficiency`'s success line) and score the rest by side times
 chance (`te_pa_gen_try_chance`).
 
-## The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects
+## Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190
 
-Every top-level definition under `common/scripted_effects/` is drawn from one fixed budget, shared by vanilla and every
-loaded mod. Past it the game never finishes loading: the load stops right after the log's game-rules line (`Duplicated
-key free_construction will not be created from file: common/game_rules/00_game_rules.txt`), the process is "Not
-Responding" with a few cores busy and its memory flat, and nothing is logged. A healthy load reaches the engine's
-`Flag '…' is set but is never used` lines about fifteen seconds after that line.
+On vanilla 1.15.2 every top-level definition under `common/scripted_effects/` was drawn from one fixed budget, shared
+by vanilla and every loaded mod, and past about 8,190 the game never finished loading. On 1.15.3 no such line was
+found up to 70,000, ten times what vanilla and the mod define. So scripted effects are no longer scarce. The old line
+still matters in two ways: past it the mod does not load on 1.15.2, and a patch could bring a line back. (Until
+2026-12-01 this section was "The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects",
+the name that comments in script and generators written under the line still cite.)
 
-Measured in the running game on 2026-11-30 (vanilla 1.15.2), counting `name = {` at the top level of every file in the
-folder: vanilla has 1,382, the mod had 6,783, and the QA harness's overlay added 34. A total of **8,189 loaded and
-8,190 hung**, which is 8,192 less whatever two the counter misses. What was ruled out along the way:
+**1.15.2: the line (2026-11-30).** The load stopped right after the log's game-rules line (`Duplicated key
+free_construction will not be created from file: common/game_rules/00_game_rules.txt`), the process was "Not
+Responding" with a few cores busy and its memory flat, and nothing was logged. A healthy load reaches the engine's
+`Flag '…' is set but is never used` lines about fifteen seconds after that line. Measured in the running game,
+counting `name = {` at the top level of every file in the folder: vanilla had 1,382, the mod 6,783, and the QA
+harness's overlay added 34. A total of **8,189 loaded and 8,190 hung**, which is 8,192 less whatever two the counter
+misses. What was ruled out along the way:
 
-- **It is the count, not the content.** With one 68-effect file emptied the build loaded; with every body in that file
-  blanked and the names kept it hung; with the file emptied and 58 empty dummy effects added it loaded, with 59 it
-  hung, and it made no difference whether the dummies went into that file or were appended to another.
-- **It is scripted effects only.** 900 extra scripted triggers, taking triggers past 8,192, loaded; the mod's script
+- **It was the count, not the content.** With one 68-effect file emptied the build loaded; with every body in that
+  file blanked and the names kept it hung; with the file emptied and 58 empty dummy effects added it loaded, with 59
+  it hung, and it made no difference whether the dummies went into that file or were appended to another.
+- **It was scripted effects only.** 900 extra scripted triggers, taking triggers past 8,192, loaded; the mod's script
   values number 28,000.
 - **A parameterized effect counts once**, however many argument sets call it: the mod's 1,536 parameterized effects
   were already being called with more than 22,000 distinct sets of literal arguments while it loaded.
 
-CI and the offline audits cannot see it: the merge that crossed the line (#2185) was green everywhere, and six hours
-went into its script before a file of dummies showed that any 68 effects would do the same. A player's other mods draw
-on the same budget, so a mod that fills it leaves none for theirs.
+CI and the offline audits could not see it: the merge that crossed the line (#2185) was green everywhere, and six
+hours went into its script before a file of dummies showed that any 68 effects would do the same.
 
-**The rule.** A family of effects that differ only in a key (one per site, culture, class or good) is one effect that
-takes the key as a parameter: `sr_site_sync = { KEY = titan }`, not forty `sr_site_sync_<site>`. A generator writes the
-parameterized form. An effect with one caller can be written out at its call. Nor is a *wrapper* worth its place, an
-effect whose whole body is one call of another with fixed arguments (`st_res_increase_grain_rate_effect = {
-st_res_increase_rate_base = { GOOD = grain } }`): its callers make that call themselves, the scripted GUI and the event
-option included (#2204 folded 101 such, and the solar colonies' 120 choice effects into two). Keep one that another
-effect takes by name (`nd_loose_on_each_suspect = { EFFECT = nd_loose_ask_one }`), and one reached through a name built
-from a parameter whose other values are real effects (`gm_state_offer_skins_$AXIS$`).
+**1.15.3: no line up to 70,000 (2026-12-01, #2237).** Five harness sessions, each a fresh 1836 game as Great Britain
+with the deployed mod (`main` at `00608bd86`: vanilla 1,383 and the mod 5,731), the harness's overlay (32), three
+setups, and a throwaway mod of dummy effects that brought the total to the figure. Each dummy had a body of its own
+(`te_hang_probe_NNNNN = { set_global_variable = { name = te_hang_probe_ran value = N+1 } }`), and a setup called a
+spread of them by name and logged what ran:
 
-The first cut (#2199, 2026-11-30) took the Space Race's generated per-site effects from 1,492 to 892 that way, with a
-script that proved each converted body, its parameters filled in, equal to the body it replaced for every site; in
-game the build then loaded and the converted effects ran for all forty sites.
+| Total | Dummies | Start (launch to a made save) | Dummies called, each ran its own body | The mod's own effects | Marker through `read` |
+|---:|---:|---|---|---|---|
+| 7,200 | 51 | 5 min 44 s | 0, 12, 25, 38, 50 | ok | 42 |
+| 8,195 | 1,046 | 5 min 09 s | 0, 261, 523, 784, 1038, 1044, 1045 | ok | 42 |
+| 16,390 | 9,241 | 4 min 41 s | 0, 1038, 1044, 2310, 4620, 6930, 9232, 9238, 9240 | ok | 42 |
+| 40,000 | 32,851 | 4 min 40 s | 0, 1038, 1044, 8212, 9232, 9238, 16425, 24638, 32850 | ok | 42 |
+| 70,000 | 62,851 | 4 min 22 s | 0, 1038, 1044, 9232, 9238, 15712, 31425, 47138, 58384, 58390, 62850 | ok | 42 |
 
-`scripts/analysis/scripted_effect_budget.py` counts the mod against its budget (what loads, less vanilla, the harness
-and a reserve for other mods), `--families` lists the families whose bodies are already identical apart from the key,
-and `--check` is preflight's `effect-count` (`test_scripted_effect_budget.py` holds each figure to its source and
-re-counts vanilla wherever the game is installed). **A load that stops at the game-rules line is this until proved
-otherwise:** count first, then probe with a file of dummy effects, before reading any script. The QA harness counts each run
-before it launches (`game_qa/effects.py`: refused `effect_ceiling` past 8,189) and ends a load that stops there by
-itself (`game_qa/loadwatch.py`: `load_hung` once neither log has grown for 120 s after the game-rules line, #2193).
+The dummies called sit on either side of the old line (1038 to 1045 bring the total across 8,190), of 2^14 (9232 to
+9240) and of 2^16 (58384 to 58390), and include the last: every one ran its own body, so effects past the old line
+are compiled and dispatch rightly. Eleven of the mod's own Private Actors effects, run on a firm and read back, gave
+the expected figures at every size; the throwaway mod's script value read 42 through the harness's `read`; and starts
+were no slower with more effects (the first is the slowest, as the first launch of an evening is). Nothing hung, so
+the harness's hung-load paths (`load_hung`, `stop --force` ending a hung load) are still unseen live.
+
+**Writing script.** A family of effects that differ only in a key (one per site, culture, class or good) is still
+best written as one effect that takes the key as a parameter, `sr_site_sync = { KEY = titan }` rather than forty
+`sr_site_sync_<site>`, and a generator still writes the parameterized form: one body is easier to read, change and
+test than forty copies. That is the reason now, not the load. The same holds for a *wrapper*, an effect whose whole
+body is one call of another with fixed arguments (`st_res_increase_grain_rate_effect = { st_res_increase_rate_base =
+{ GOOD = grain } }`): its callers can make that call themselves. Keep one that another effect takes by name
+(`nd_loose_on_each_suspect = { EFFECT = nd_loose_ask_one }`), and one reached through a name built from a parameter
+whose other values are real effects (`gm_state_offer_skins_$AXIS$`). The folds made under the 1.15.2 line stand: the
+Space Race's generated per-site effects from 1,492 to 892 (#2199, with a script that proved each converted body equal
+to the one it replaced for every site), and 101 wrappers and the solar colonies' 120 choice effects into two (#2204).
+The comments in script and generators that give the line as the reason for a shape record why it was made then.
+
+**Game versions.** The line was a property of 1.15.2's engine, not of the script. Once vanilla, the mod and the
+harness together pass 8,190, the mod no longer loads on a game older than 1.15.3; `.metadata/metadata.json` names
+1.15.3, and `scripts/analysis/scripted_effect_budget.py` says so in its report from that point on. A later patch could
+bring a line back, so after each one, once the total is past 8,190, `docs/guides/vanilla_patch_runbook.md` § 6b asks
+for one probe session at the current total plus a margin before anything else is trusted.
+
+**The tools.** `scripts/analysis/scripted_effect_budget.py` counts the mod against a budget that is now the edge of
+what was measured (70,000, less vanilla, the harness and a reserve for other mods); `--check` is preflight's
+`effect-count`, a guard against a generator that writes one effect per entity and runs away rather than a known
+limit, and `--families` lists the families whose bodies are identical apart from the key
+(`test_scripted_effect_budget.py` holds each figure to its source and re-counts vanilla wherever the game is
+installed). `scripts/analysis/effect_ceiling_probe.py` writes the throwaway mod for a total and prints one harness
+session a total, the method of the table above. The QA harness counts each run before it launches
+(`game_qa/effects.py`: refused `effect_ceiling` past 70,000) and ends a load that stops after the game-rules line by
+itself (`game_qa/loadwatch.py`: `load_hung` once neither log has grown for 120 s, #2193). A load that stops there on
+1.15.3 with fewer than 70,000 effects has another cause: the log-triage lessons, "A load that stops right after the
+game-rules line".
 
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 

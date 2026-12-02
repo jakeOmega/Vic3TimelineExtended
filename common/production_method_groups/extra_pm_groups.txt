@@ -154,12 +154,16 @@ INJECT:pmg_steelmaking_process = {
 	production_methods = {
 		pm_aluminum_substitution
 		pm_chromium_substitution
+		pm_basic_oxygen_steelmaking
+		pm_hydrogen_direct_reduction
 		pm_microgravity_alloying
 		pm_fusion_torch_reclamation
 	}
 }
 INJECT:pmg_automation_building_steel_mill = {
 	production_methods = {
+		pm_continuous_casting
+		pm_computerized_process_control
 		pm_bespoke_alloys
 	}
 }

@@ -10135,7 +10135,9 @@ te_pa_gen_rv_shares = {
 # Scope: a political movement. Its type hosts a movement actor (the chassis design § 7.1,
 # docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,
 # while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The
-# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug.
+# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug, nor is a type a
+# country can hold more than one movement of (one whose definition picks a culture or a religion for each:
+# the mirror is keyed by type alone).
 te_pa_gen_ma_hosted = {
 	te_pa_ma_debug_on > 0
 	OR = {
@@ -10154,7 +10156,6 @@ te_pa_gen_ma_hosted = {
 		is_political_movement_type = movement_fascist
 		is_political_movement_type = movement_feminist
 		is_political_movement_type = movement_german_national
-		is_political_movement_type = movement_hindu_nationalist
 		is_political_movement_type = movement_india_pan_national
 		is_political_movement_type = movement_italian_national
 		is_political_movement_type = movement_labor
@@ -10165,7 +10166,6 @@ te_pa_gen_ma_hosted = {
 		is_political_movement_type = movement_miguelist
 		is_political_movement_type = movement_minority_rights
 		is_political_movement_type = movement_modernizer
-		is_political_movement_type = movement_muslim_nationalist
 		is_political_movement_type = movement_nihilist
 		is_political_movement_type = movement_orleanist
 		is_political_movement_type = movement_positivist
@@ -10174,11 +10174,134 @@ te_pa_gen_ma_hosted = {
 		is_political_movement_type = movement_reactionary
 		is_political_movement_type = movement_royalist_absolutist
 		is_political_movement_type = movement_royalist_constitutional
-		is_political_movement_type = movement_slave_revolt
 		is_political_movement_type = movement_socialist
 		is_political_movement_type = movement_tokugawa_loyalist
 		is_political_movement_type = movement_transhumanist
 		is_political_movement_type = movement_utilitarian
 		is_political_movement_type = movement_yugoslav_national
 	}
+}
+
+# Any scope. Whether the host can hold anything: the debug switch is on, or private_actors_config.MA_HOSTED names
+# a type. Free: a constant's compare, or always. te_pa_repair_after_civil_war reads it before ma_revolution's
+# BROKEN line for a loser that does not resolve, so a build that hosts nothing never writes the line.
+te_pa_gen_ma_any_hosted = {
+	te_pa_ma_debug_on > 0
+}
+
+# Any scope. Whether the type is one of private_actors_config.MA_HOSTED, read where no movement of the type is at
+# hand (te_pa_gen_ma_mirror_clear clears a mirror whose type is neither listed nor taken by the debug switch).
+te_pa_gen_ma_listed_movement_anarchist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_anti_communist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_anti_slavery = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_anti_war = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_bonapartist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_carlist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_civil_rights = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_communist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_corporatist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_cossack = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_dominican_national = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_environmental = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_fascist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_feminist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_german_national = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_india_pan_national = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_italian_national = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_labor = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_land_reform = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_legitimist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_liberal = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_meiji_restorationist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_miguelist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_minority_rights = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_modernizer = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_nihilist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_orleanist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_positivist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_pro_slavery = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_radical = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_reactionary = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_royalist_absolutist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_royalist_constitutional = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_socialist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_tokugawa_loyalist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_transhumanist = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_utilitarian = {
+	always = no
+}
+te_pa_gen_ma_listed_movement_yugoslav_national = {
+	always = no
 }

@@ -188,3 +188,27 @@ Per level at base prices, the base method alone:
 A Distilleries or Luxury Production figure is what the method adds to the building: the liquor or luxury furniture it makes, less the groceries or furniture and wood it takes from the base method and what it buys. The era-13 jump stays where it was for clothing and furniture (Programmable Matter also makes luxury goods); the grocery one is now about 1.6 times Precision Fermentation, where Programmable Food Synthesis had earned less than Precision Fermentation would.
 
 - **Not verified in game:** `docs/testing/consumer-industry-methods-playtest.md`.
+
+### Steel through the late eras (Workshop request, 2026-12-01)
+
+A Workshop player found the steel mill's automation with nothing between vanilla's Rotary Valve Engine (era 3) and Bespoke Alloys (era 13): ten eras, the widest gap of any industry's ladder (the paper mill's, era 6 to 13, is next; every other industry's is five eras or less). Its process group had nothing between Aluminum and Chromium Substitution (era 6) and Microgravity Alloying (era 12) either. The owner agreed to four methods on existing technologies, at the consumer industries' step of about a third more profit a worker each tier:
+
+- **Basic Oxygen Steelmaking** (`pm_basic_oxygen_steelmaking`, Prefabricated Construction, era 7). The LD converter (1952), most of the world's steel by 1980. The cheap, coal-heavy route: 220 Structural Metals, 70 coal and 30 electricity for 330 steel, where the era-6 methods burn 10 coal and buy 170 electricity. Its fuel emission is 14 a level against Chromium Substitution's 2, and `gen_carbon_capture_pms.py` gives it its own capture tiers (`..._coal70_oil0`). Era 7 has no metallurgy technology; Prefabricated Construction (steel-frame building, after Modern Skyscrapers) was the nearest fit.
+- **Hydrogen Direct Reduction** (`pm_hydrogen_direct_reduction`, Clean Energy Technologies, era 9). Present-day "green steel": 180 Structural Metals and 240 electricity for 420 steel, no coal, so no fuel emission and the not-applicable capture method, beside Microgravity Alloying. It gives steel a way to cut emissions other than carbon capture.
+- **Continuous Casting** (`pm_continuous_casting`, Modern Tools, era 6), in the automation group. Rotary Valve's cut of 2,000 laborers, which every process method has, plus 10 Structural Metals a level saved (slabs cast straight from the furnace lose less than ingots cropped and reheated), for 5 tools and 10 electricity and no coal.
+- **Computerized Process Control** (`pm_computerized_process_control`, Microprocessor, era 8). The same saving, and 2,000 laborers and 500 machinists cut, for 5 tools, 15 electricity and 5 electronic components. Microgravity Alloying and Fusion Torch Reclamation hire no machinists, so it lists every other process method and not those two.
+
+Per level at base prices, the process method alone (`python3 test_steel_methods.py --table`):
+
+| Method (era) | Input | Output | Profit | Staff | Profit per head |
+|---|---|---|---|---|---|
+| Chromium Substitution (6) | 11,400 | 15,000 | 3,600 | 4,500 | 0.80 |
+| Basic Oxygen Steelmaking (7) | 11,800 | 16,500 | 4,700 | 4,500 | 1.04 |
+| Hydrogen Direct Reduction (9) | 14,400 | 21,000 | 6,600 | 4,500 | 1.47 |
+| Microgravity Alloying (12) | 21,400 | 30,000 | 8,600 | 3,000 | 2.87 |
+
+- **Staff.** Both process tiers keep Chromium Substitution's staff (2,000 laborers, 1,500 machinists, 1,000 engineers), so the automation methods' fixed cuts leave what they leave there, and Bespoke Alloys lists both. On Chromium Substitution and the new tiers, Computerized Process Control leaves 2,000 a level; Bespoke Alloys leaves 1,500 a level and its flat crew of 1,000, fewer from three levels up. No AI-managed tier was added before Bespoke Alloys: it already runs the mill on a flat crew one era later.
+- **Not robotic.** Neither automation method carries `building_robotic_or_ai_managed_bool`, so Human Labor Quotas doesn't withdraw them.
+- **Emissions, against the owner's warming calibration (about 1.1 °C at 2015).** The two observer runs that reached 2015 had 2,334 and 3,255 steel mill levels. A level on Basic Oxygen emits 12 more than one on Chromium Substitution, so a world that ran every mill on it would add about 28,000 to 39,000 a year at those counts; against run 1's in-game world reading of 246,000 a year at 2015 that is about a tenth, if the two figures share a unit, which was not checked. Fewer mills stand earlier, and Hydrogen Direct Reduction pays more from era 9 and burns no coal, so the window is eras 7 and 8. The play-test list asks for the warming reading at 2015.
+- `test_steel_methods.py` holds the technologies, the ladders, the gates, every combination's staff, the metal saved against what each process buys, the emissions and the capture methods. Icons are borrowed for now (Bessemer Process, Electric Arc Process, the chemical plants' Continuous Processing and Advanced Process Control).
+- **Not verified in game:** `docs/testing/steel-methods-playtest.md`.

@@ -3,6 +3,7 @@
 
     python3 scripts/analysis/pa_save_scan.py <save.v3> [<save.v3> ...] [--tag TAG] [--csv OUT] [--json OUT]
     python3 scripts/analysis/pa_save_scan.py first=pa_extract.json run1=<autosave.v3> --tag BYZ
+    python3 scripts/analysis/pa_save_scan.py <save.v3> --movements [--movements-csv OUT] [--tag TAG]
 
 Each input is a binary `.v3` save, a plain-text one (debug mode writes these), the raw `gamestate` out of a
 binary one (as `unzip` leaves it), or an extract this tool wrote with --json. `LABEL=PATH` names its column; the default is the file's stem. The table holds the readings of
@@ -20,6 +21,17 @@ every input, a row each: the input's label, company id, owner tag, company type,
 them holds (a reference as kind#id, unset empty). --json OUT writes the one input's extract (its companies, the
 script containers whose tag starts te_pa_, and the countries and states that hold a te_pa_ variable), which a later
 run takes in place of the save; the 2026-11-28 balance read's pa_extract.json has the same shape.
+
+--movements (the actor chassis S4, 2026-12-01) adds a second table: the movement actors (political movements that
+hold a record, te_pa_init), by type, their Funds, dues, currencies, support, condition and posture, and the country
+mirrors of records whose movement is gone (te_pa_mam_month_<type> with no movement actor of that type in the country)
+and how long they have waited, then a line for each country holding two or more movements of one type (the actor
+chassis S4's review: the mirror is keyed by type, so such a type must never be hosted), the types the host can hold
+(the checkout's te_pa_gen_ma_listed_<type>; expect none) apart from the keyed and excluded ones (a culture or a
+religion picked for each movement, or a cultural or religious type); --json writes the same as the extract's
+movement_types_held_twice. With --tag, that country's movement actors a row each. --movements-csv OUT writes
+every movement actor of every input, a row each (the input's label, movement id, owner tag, movement type, then every
+te_pa_ variable any of them holds). An extract written before 2026-12-01 holds no movements and reads none.
 
 Two limits. The ledger keeps a country's last 20 lines, so "petitions for protection" counts the ones still in a
 ledger plus those under way, a floor on how many were made. And the names of goods (the --tag table's output good)
@@ -52,6 +64,11 @@ BINARY LAYOUT (on top of save_country_probe.py's, whose decoder this uses; read 
              0x3341 an interest group (read from the script, which stores one in te_pa_bet_ig; no record was
              looked up). A reference to id 0 is saved with no value, as a script value of 0 is: read as kind#0.
              Script values keep their five decimals (save_country_probe.py rounds to three).
+  movements  0x555f = { 0x05ab = { u32:<id> = { 0x2840 = u32:<owner country id>
+                                                0x00db = { 0x00e1 = "<movement type>" } 0x0555 = { <variables> } ... } } }
+             Read on a 1.15.3 autosave of 2026-12-01 (the actor chassis S4): the record's identity block holds its
+             type as a reference's does (0x00db, 0x00e1); characters (0x06e3), pops (0x3160), ideology (0x2a0e) and
+             the rest are not read.
   globals    the gamestate's first 0x0555 block, at depth 0 in its head after the counters (2.5 KB in, on the 1882
              save: 607 globals, the same first names in the same order as the plain-text save's top-level
              variables). Looked for in the first 64 KB only, and read only when the braces counted from the start
@@ -63,6 +80,8 @@ quotes; a line may open with the braces that close the entry before it (`} {`). 
   variables={ data={ { flag=<name> tick=0 data={ type=value identity=<value x 1e5> } } { ... } } list={ ... } }
   companies={ database={ <id>={ country=<owner id> company_type=<type> variables={ data={ ... } list={ { name="<list>"
       item={ type=company identity=44 } duration={ 1 0=0 } } } } ... } } }
+  political_movement_manager={ database={ <id>={ ... country=<owner id> identity={ type=<movement type> } ...
+      variables={ ... } } } }   (read on the 1900 fixture of 2026-12-01, the actor chassis S4)
   script_container_manager={ database={ <id>={ variables={ ... } parent={ type=ctry identity=<id> } tags={ "<tag>" } } } }
   country_manager={ database={ <id>={ definition="<TAG>" ... variables={ ... } } } }
   states={ database={ <id>={ country=<owner id> ... variables={ ... } region="<STATE_X>" ... } } }
@@ -96,12 +115,14 @@ REPO = HERE.parents[1]
 GEN_CUSTOM_LOC = REPO / "common" / "customizable_localization" / "te_pa_gen_custom_loc.txt"
 GEN_VALUES = REPO / "common" / "script_values" / "te_pa_gen_values.txt"
 CORE_VALUES = REPO / "common" / "script_values" / "te_pa_core_values.txt"
+GEN_TRIGGERS = REPO / "common" / "scripted_triggers" / "te_pa_gen_triggers.txt"
 # The trade advantage part's ends when the checkout's values cannot be read (te_pa_reach_adv_lo, _hi: the coordinator's
 # provisional scale of 2026-11-29, which the raw reading's spread below is for sizing).
 ADV_ENDS_DEFAULT = (-0.10, 0.30)
 
 KEY_COMPANY_DB, KEY_COMPANY_TYPE = 0x5C81, 0x5C80
 KEY_CONTAINER_DB, KEY_CONTAINER_TAG, KEY_PARENT = 0x6553, 0x01CF, 0x0087
+KEY_MOVEMENT_DB = 0x555F  # political_movement_manager; a record's type sits in its identity block (KEY_VAL, KEY_KIND)
 KIND_COMPANY, KIND_INTEREST_GROUP = 0x5C7B, 0x3341
 REF_KINDS = {**LIST_KINDS, KIND_COMPANY: "company", KIND_INTEREST_GROUP: "interest_group"}
 
@@ -112,6 +133,7 @@ def db_header(key):
 
 
 COMPANY_DB_HDR, CONTAINER_DB_HDR = db_header(KEY_COMPANY_DB), db_header(KEY_CONTAINER_DB)
+MOVEMENT_DB_HDR = db_header(KEY_MOVEMENT_DB)
 
 GOALS = {0: "none", 1: "Cheaper Inputs", 2: "A Protected Market", 3: "Security Abroad", 4: "A Friendly Law",
          5: "Dominance", 6: "Labor Peace", 7: "A Technical Lead", 8: "Survival"}
@@ -219,6 +241,19 @@ def read_containers(blob, tags, warnings, prefix="te_pa_"):
     return out
 
 
+def read_movements(blob, tags, warnings, prefix="te_pa_"):
+    """{str(id): record} for every political movement: its type, owner (id and tag) and its `prefix` variables."""
+    out = {}
+    for mid, items in database_records(blob, MOVEMENT_DB_HDR, "political-movement", warnings):
+        owner, ident = get(items, KEY_OWNER), get(items, KEY_VAL)
+        mtype = get(ident, KEY_KIND) if isinstance(ident, list) else None
+        oid = owner[1] if owner and owner[0] == "int" else None
+        out[str(mid)] = {"id": mid, "type": mtype[1] if mtype and mtype[0] == "str" else None, "owner": oid,
+                         "tag": tags.get(oid),
+                         "vars": {k: v for k, v in read_vars(items).items() if k.startswith(prefix)}}
+    return out
+
+
 def read_countries(blob, heads, prefix="te_pa_"):
     """{tag: record} for every country block holding a `prefix` variable or list (a second block of a tag is
     keyed TAG#<id>)."""
@@ -298,6 +333,7 @@ def extract(blob):
         "globals": read_globals(blob),
         "companies": read_companies(blob, tags, warnings),
         "containers": read_containers(blob, tags, warnings),
+        "movements": read_movements(blob, tags, warnings),
         "countries": read_countries(blob, heads),
         "states": read_states(blob, tags, warnings),
         "warnings": warnings,
@@ -306,12 +342,13 @@ def extract(blob):
 
 
 # ---------------------------------------------------------------- plain-text saves
-TEXT_SECTIONS = {b"variables", b"country_manager", b"states", b"companies", b"script_container_manager"}
+TEXT_SECTIONS = {b"variables", b"country_manager", b"states", b"companies", b"script_container_manager",
+                 b"political_movement_manager"}
 TEXT_RECORD = re.compile(rb"(\d+)=\{$")
 TEXT_TOKEN = re.compile(r'"[^"]*"|[{}=]|[^\s{}="]+')
 TEXT_QUOTED = re.compile(rb'"[^"]*"')
 TEXT_KINDS = {"ctry": "country", "com": "character", "ig": "interest_group"}  # state, company, container as saved
-TEXT_KEPT_BLOCKS = (b"variables", b"parent")  # a record's depth-3 blocks the reader keeps
+TEXT_KEPT_BLOCKS = (b"variables", b"parent", b"identity")  # a record's depth-3 blocks the reader keeps
 U63, U64 = 1 << 63, 1 << 64
 
 
@@ -450,8 +487,9 @@ def text_int(fields, key):
 
 def extract_text(path, prefix="te_pa_"):
     """Every Private Actors record of a plain-text save, in the shape extract() gives a binary one."""
-    out = {"date": "?", "globals": {}, "companies": {}, "containers": {}, "countries": {}, "states": {}}
-    seen, tags, pending = set(), {}, {"containers": [], "states": [], "companies": []}
+    out = {"date": "?", "globals": {}, "companies": {}, "containers": {}, "movements": {}, "countries": {},
+           "states": {}}
+    seen, tags, pending = set(), {}, {"containers": [], "states": [], "companies": [], "movements": []}
 
     def parsed(text, name):
         return text_child(parse_text(text), name) if text else None
@@ -481,6 +519,12 @@ def extract_text(path, prefix="te_pa_"):
                 vs, ls = read_text_vars(parsed(text, "variables"))
                 pending["companies"].append({"id": rid, "type": fields.get("company_type", "").strip('"') or None,
                                              "owner": text_int(fields, "country"), "vars": vs, "lists": ls})
+            elif section == "political_movement_manager":
+                identity = parsed(blocks.get("identity", ""), "identity")
+                vs, _ = read_text_vars(parsed(text, "variables")) if prefix in text else ({}, {})
+                pending["movements"].append({"id": rid, "type": text_child(identity, "type"),
+                                             "owner": text_int(fields, "country"),
+                                             "vars": {k: v for k, v in vs.items() if k.startswith(prefix)}})
             elif section == "script_container_manager":
                 tag = (re.findall(r'"([^"]*)"', fields.get("tags", "")) or [None])[0]
                 if tag and tag.startswith(prefix):
@@ -505,11 +549,14 @@ def extract_text(path, prefix="te_pa_"):
         out["containers"][str(c["id"])] = {"id": c["id"], "tag": c["tag"], "parent": c["parent"],
                                            "parent_kind": c["parent_kind"], "parent_tag": tags.get(c["parent"]),
                                            "vars": c["vars"], "lists": c["lists"]}
+    for m in pending["movements"]:
+        out["movements"][str(m["id"])] = {"id": m["id"], "type": m["type"], "owner": m["owner"],
+                                          "tag": tags.get(m["owner"]), "vars": m["vars"]}
     for s in pending["states"]:
         out["states"][str(s["id"])] = {"id": s["id"], "region": s["region"], "owner": s["owner"],
                                        "tag": tags.get(s["owner"]), "vars": s["vars"], "lists": s["lists"]}
     names = {"companies": "company", "script_container_manager": "script-container", "states": "state",
-             "country_manager": "country"}
+             "country_manager": "country", "political_movement_manager": "political-movement"}
     out["warnings"] = [f"no {what} database in the save; {what} not read" for key, what in names.items()
                        if key not in seen]
     out["n_country_blocks"] = len(tags)
@@ -806,6 +853,157 @@ def firm_rows(data, tag, goods):
     return rows
 
 
+# ---------------------------------------------------------------- movement actors (the actor chassis S4)
+MA_CONDITIONS = {1: "growing", 0: "steady", -1: "weakening"}
+POSTURES = {1: "Favored", 0: "Tolerated", -1: "Restrained"}
+MIRROR_MONTH = "te_pa_mam_month_"
+
+
+def movement_actors(data):
+    """[(movement record, numeric variables)] for every political movement with a record (te_pa_init), by id. An
+    extract from before the actor chassis S4 holds no movements."""
+    return [(m, numeric(m["vars"])) for m in sorted(data.get("movements", {}).values(), key=lambda m: m["id"])
+            if "te_pa_init" in m["vars"]]
+
+
+def month_index(date):
+    """te_history_month_index of a save's date `Y.M.D` (year x 12 + month), or None."""
+    parts = str(date).split(".")
+    return int(parts[0]) * 12 + int(parts[1]) if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit() \
+        else None
+
+
+def waiting_mirrors(data):
+    """[(tag, movement type, months waited or None)] for each country mirror (te_pa_mam_month_<type>) with no movement
+    actor of that type in that country: a record whose movement is gone, waiting whole for one to form again."""
+    live = {(m["tag"], m["type"]) for m, _ in movement_actors(data)}
+    now = month_index(data.get("date"))
+    out = []
+    for c in data.get("countries", {}).values():
+        for name, value in c["vars"].items():
+            if name.startswith(MIRROR_MONTH) and isinstance(value, (int, float)):
+                mtype = name[len(MIRROR_MONTH):]
+                if (c["tag"], mtype) not in live:
+                    out.append((c["tag"], mtype, now - int(value) if now is not None else None))
+    return sorted(out, key=lambda w: (w[0] or "", w[1]))
+
+
+def hostable_types(repo=REPO):
+    """The movement types the host can hold, from the checkout's generated triggers: one te_pa_gen_ma_listed_<type>
+    for each type te_pa_gen_ma_type_do knows (none keyed by a culture or a religion, none cultural or religious). An
+    empty set without the file, so every type held twice counts with the keyed and excluded ones."""
+    path = repo / GEN_TRIGGERS.relative_to(REPO)
+    if not path.exists():
+        return frozenset()
+    return frozenset(re.findall(r"^te_pa_gen_ma_listed_(\w+) = \{", path.read_text(encoding="utf-8-sig"), re.M))
+
+
+def types_held_twice(data, hostable):
+    """{"hostable": [...], "keyed_or_excluded": [...]}, each {"tag", "owner", "type", "ids"}: every country holding two
+    or more movements of one type, a type in `hostable` apart from the rest. The mirror is keyed by type, so a hostable
+    type held twice would give the second movement the first's record (the actor chassis S4's review): expect none.
+    A country is its id, not its tag: two countries can share a tag (the 2026-12-01 run's 1900 save holds two ACE and
+    two SIL), and their movements are not one country's."""
+    groups = collections.defaultdict(list)
+    for m in data.get("movements", {}).values():
+        groups[(m.get("owner"), m.get("type") or "?")].append(m)
+    out = {"hostable": [], "keyed_or_excluded": []}
+    for (owner, mtype), ms in sorted(groups.items(), key=lambda g: (g[1][0].get("tag") or "?", str(g[0][0]), g[0][1])):
+        if len(ms) > 1:
+            out["hostable" if mtype in hostable else "keyed_or_excluded"].append(
+                {"tag": ms[0].get("tag") or "?", "owner": owner, "type": mtype, "ids": sorted(m["id"] for m in ms)})
+    return out
+
+
+def held_twice_lines(data, hostable):
+    """The --movements lines under the table: each country holding two or more movements of one type."""
+    twice = types_held_twice(data, hostable)
+    lines = []
+    for side, label in (("hostable", "hostable (expect none)"), ("keyed_or_excluded", "keyed or excluded")):
+        lines.append(f"Types held twice in a country, {label}: {len(twice[side])}")
+        lines += [f"  {t['tag']} ({t['owner']}) {t['type'].removeprefix('movement_')} x{len(t['ids'])} "
+                  f"({', '.join(str(i) for i in t['ids'])})" for t in twice[side]]
+    return lines
+
+
+def movement_readings(data, hostable=None):
+    """[(reading, text)] of the movement actors of one input."""
+    actors = movement_actors(data)
+    n = len(actors)
+    every = data.get("movements", {})
+
+    def vals(name, default=None):
+        return [v.get(name, default) for _, v in actors if v.get(name, default) is not None]
+
+    by_type = collections.Counter(m["type"] for m, _ in actors)
+    conds = collections.Counter(int(v.get("te_pa_cond", 0)) for _, v in actors if v.get("te_pa_turns", 0) > 0)
+    postures = collections.Counter(int(v.get("te_pa_posture", 0)) for _, v in actors)
+    waiting = waiting_mirrors(data)
+    twice = types_held_twice(data, hostable_types() if hostable is None else hostable)
+    rows = [
+        ("Date", data.get("date", "?")),
+        ("Political movements (with a record)", f"{len(every)} ({n})"),
+        ("Movement actors' countries", str(len({m["tag"] for m, _ in actors}))),
+        ("Most in one country", " ".join(f"{k} ({t})" for t, k in
+                                         collections.Counter(m["tag"] for m, _ in actors).most_common(3)) or "0"),
+        ("By type", ", ".join(f"{(t or '?').removeprefix('movement_')} {k}" for t, k in by_type.most_common()) or "-"),
+        ("Not yet turned", pct(sum(1 for _, v in actors if v.get("te_pa_turns", 0) == 0), n)),
+        ("Condition at the last turn (growing / steady / weakening)",
+         " / ".join(str(conds.get(k, 0)) for k in (1, 0, -1))),
+        ("Posture (Favored / Tolerated / Restrained)", " / ".join(str(postures.get(k, 0)) for k in (1, 0, -1))),
+        ("With a voice (te_pa_exec)", pct(sum(1 for m, _ in actors if "te_pa_exec" in m["vars"]), n)),
+        ("Support at the last turn", quartiles(vals("te_pa_ma_sup_last"))),
+        ("Funds", quartiles(vals("te_pa_funds", 0))),
+        ("Dues, the year to the last turn (te_pa_inc_dues_y)", quartiles(vals("te_pa_inc_dues_y", 0))),
+        ("Connections", quartiles(vals("te_pa_conn", 0))),
+        ("Standing", quartiles(vals("te_pa_stand", 50))),
+        ("Favor", quartiles(vals("te_pa_fv", 0))),
+        ("Turns taken", quartiles(vals("te_pa_turns", 0))),
+        ("Records waiting (a mirror, no movement of its type)", str(len(waiting))),
+        ("Months waited", quartiles([w for _, _, w in waiting if w is not None])),
+        ("Types held twice in a country (hostable / keyed or excluded)",
+         " / ".join(str(len(v)) for v in twice.values())),
+    ]
+    return rows
+
+
+def movements_table(columns):
+    """The movement actors' readings of several inputs side by side."""
+    per = [dict(movement_readings(data)) for _, data in columns]
+    labels = [k for k, _ in movement_readings(columns[0][1])]
+    return table(["Movement actors"] + [label for label, _ in columns], [[k] + [p.get(k, "-") for p in per]
+                                                                          for k in labels])
+
+
+MA_HEADER = ["movement", "id", "turns", "support", "cond", "posture", "voice", "funds", "dues_y", "conn", "stand", "fv",
+             "born"]
+
+
+def movement_rows(data, tag):
+    """The --movements --tag table's rows: one a movement actor of `tag`, by type."""
+    rows = []
+    for m, v in sorted((a for a in movement_actors(data) if a[0]["tag"] == tag), key=lambda a: a[0]["type"] or ""):
+        rows.append([
+            (m["type"] or "?").removeprefix("movement_"), m["id"], f"{v.get('te_pa_turns', 0):.0f}",
+            f"{v['te_pa_ma_sup_last']:.4f}" if "te_pa_ma_sup_last" in v else "-",
+            MA_CONDITIONS.get(int(v.get("te_pa_cond", 0)), "?") if v.get("te_pa_turns", 0) > 0 else "-",
+            POSTURES.get(int(v.get("te_pa_posture", 0)), "?"), "yes" if "te_pa_exec" in m["vars"] else "no",
+            fmt(v.get("te_pa_funds", 0)), fmt(v.get("te_pa_inc_dues_y", 0)), f"{v.get('te_pa_conn', 0):.1f}",
+            f"{v.get('te_pa_stand', 50):.1f}", f"{v.get('te_pa_fv', 0):.0f}",
+            f"{v['te_pa_ma_born']:.0f}" if "te_pa_ma_born" in v else "-",
+        ])
+    return rows
+
+
+def movement_csv_rows(columns):
+    """(header, rows) of --movements-csv: every movement actor of every input, every te_pa_ variable any holds."""
+    names = sorted({k for _, data in columns for m, _ in movement_actors(data) for k in m["vars"]})
+    header = ["save", "id", "tag", "type"] + names
+    rows = [[label, m["id"], m["tag"], m["type"]] + [m["vars"].get(k, "") for k in names]
+            for label, data in columns for m, _ in movement_actors(data)]
+    return header, rows
+
+
 def csv_rows(columns):
     """(header, rows) of --csv: every firm of every input, every te_pa_ variable any of them holds."""
     names = sorted({k for _, data in columns for c, _ in firms(data) for k in c["vars"]})
@@ -832,6 +1030,10 @@ def main(argv=None):
     parser.add_argument("--tag", action="append", default=[], help="add a table of this country's firms (repeatable)")
     parser.add_argument("--csv", type=Path, metavar="OUT", help="write every firm of every input, a row each")
     parser.add_argument("--json", type=Path, metavar="OUT", help="write the one input's extract")
+    parser.add_argument("--movements", action="store_true",
+                        help="add the movement actors' table (and, with --tag, that country's movement actors)")
+    parser.add_argument("--movements-csv", type=Path, metavar="OUT",
+                        help="write every movement actor of every input, a row each")
     args = parser.parse_args(argv)
     if args.json and len(args.inputs) != 1:
         parser.error("--json writes one input's extract: give one input")
@@ -853,6 +1055,23 @@ def main(argv=None):
             print(f"\n{tag} in {label} ({data.get('date', '?')}); strength/ceiling, * a holding the state doesn't know of")
             rows = firm_rows(data, tag, goods)
             print(table(FIRM_HEADER, rows) if rows else "no firms")
+    if args.movements:
+        print()
+        print(movements_table(columns))
+        for tag in args.tag:
+            for label, data in columns:
+                print(f"\n{tag}'s movement actors in {label} ({data.get('date', '?')})")
+                rows = movement_rows(data, tag)
+                print(table(MA_HEADER, rows) if rows else "no movement actors")
+        for label, data in columns:
+            print(f"\n{label} ({data.get('date', '?')})")
+            print("\n".join(held_twice_lines(data, hostable_types())))
+    if args.movements_csv:
+        header, rows = movement_csv_rows(columns)
+        with open(args.movements_csv, "w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(header)
+            writer.writerows(rows)
     if args.csv:
         header, rows = csv_rows(columns)
         with open(args.csv, "w", newline="", encoding="utf-8") as handle:
@@ -860,7 +1079,8 @@ def main(argv=None):
             writer.writerow(header)
             writer.writerows(rows)
     if args.json:
-        args.json.write_text(json.dumps(columns[0][1], indent=1), encoding="utf-8")
+        extract = dict(columns[0][1], movement_types_held_twice=types_held_twice(columns[0][1], hostable_types()))
+        args.json.write_text(json.dumps(extract, indent=1), encoding="utf-8")
     return 0
 
 

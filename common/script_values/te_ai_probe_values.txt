@@ -2890,6 +2890,51 @@ te_aip_n_pa_posture = { value = 0 if = { limit = { has_variable = te_aip_n_pa_po
 te_aip_n_pa_chassis = { value = 0 if = { limit = { has_variable = te_aip_n_pa_chassis } value = var:te_aip_n_pa_chassis } }
 te_aip_n_pa_unknown = { value = 0 if = { limit = { has_variable = te_aip_n_pa_unknown } value = var:te_aip_n_pa_unknown } }
 te_aip_n_pa_secret = { value = 0 if = { limit = { has_variable = te_aip_n_pa_secret } value = var:te_aip_n_pa_secret } }
+te_aip_pa_ma_actors = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes }
+		add = 1
+	}
+}
+te_aip_pa_ma_unturned = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes var:te_pa_turns ?= 0 }
+		add = 1
+	}
+}
+te_aip_pa_ma_c_growing = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes var:te_pa_cond ?= 1 }
+		add = 1
+	}
+}
+te_aip_pa_ma_c_steady = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes var:te_pa_cond ?= 0 }
+		add = 1
+	}
+}
+te_aip_pa_ma_c_weakening = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes var:te_pa_cond ?= -1 }
+		add = 1
+	}
+}
+te_aip_pa_ma_dues = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes }
+		add = te_pa_ma_dues_year
+	}
+}
+te_aip_n_ma_attached = { value = 0 if = { limit = { has_variable = te_aip_n_pa_ma_attached } value = var:te_aip_n_pa_ma_attached } }
+te_aip_n_ma_reformed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_ma_reformed } value = var:te_aip_n_pa_ma_reformed } }
+te_aip_n_ma_suspended = { value = 0 if = { limit = { has_variable = te_aip_n_pa_ma_suspended } value = var:te_aip_n_pa_ma_suspended } }
 # The ledger line being counted (te_aip_pa_ledger), and its tier (PA_TIERS, 1-based; 0 for a code PA_LEDGER
 # lacks). The chain is PA_LEDGER's runs of codes with one tier.
 te_aip_pa_verb_now = { value = 0 if = { limit = { has_variable = te_aip_pa_verb } value = var:te_aip_pa_verb } }
