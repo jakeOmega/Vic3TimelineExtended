@@ -1086,9 +1086,13 @@ class OwnMovementTest(unittest.TestCase):
 
     def test_the_organizations_own_passes(self):
         """G01-G07 and G10: Disobedience and Parallel Administration in its own homeland, the voice, the deed's
-        flight, verdict and pair seen, Autonomy's pressure, each in the form the narrowed rule names."""
+        flight, verdict and pair seen, Autonomy's pressure, each in the form the narrowed rule names; and L01-L21 (but
+        L19), slices B and C's verbs as their builders would write them (the deed in full and its verdict,
+        Disobedience, Parallel Administration, the slot's assignment and eviction, Sabotage, Attack, the regicide,
+        Assassinate, Street Fight, the March, a stage change, the uprising's join, Autonomy, Boycott, the
+        pan-religious organization, the flight's fallback, the display copy)."""
         forms = {k: f for k, f in REVIEW_FORMS["forms"].items() if f["group"] == "own_legit"}
-        self.assertGreaterEqual(len(forms), 8)
+        self.assertGreaterEqual(len(forms), 28)
         for cid, form in forms.items():
             with self.subTest(cid):
                 self.assertEqual(form_flags(form), set(), form["desc"])
@@ -1097,9 +1101,11 @@ class OwnMovementTest(unittest.TestCase):
         """#2287's review narrowed the forms: a read of a definition's own scope as a value (an alias at a value's top,
         `prev.culture` at a verb's) or of a slot key as a test's value (N10: the audit cannot tell its own slot from
         another's) is read through `scope:te_pa_orgv_mv` instead, and the Trouble term, which reads a walked
-        organization's homeland, passes only once its definition is in WALK_TERMS."""
+        organization's homeland, passes only once its definition is in WALK_TERMS. N19, the flight gated by whether
+        the pop's people have a kin state, is on the line and stays flagged (the design gives every victim a
+        destination)."""
         forms = {k: f for k, f in REVIEW_FORMS["forms"].items() if f["group"] == "own_narrowed"}
-        self.assertEqual(set(forms), {"OWN_N04", "OWN_N06", "OWN_N08", "OWN_N09", "OWN_N10"})
+        self.assertEqual(set(forms), {"OWN_N04", "OWN_N06", "OWN_N08", "OWN_N09", "OWN_N10", "OWN_N19"})
         for cid, form in forms.items():
             with self.subTest(cid):
                 self.assertEqual(form_flags(form), {tuple(x) for x in form["flags"]}, form["desc"])

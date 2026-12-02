@@ -1458,11 +1458,13 @@ def _list_of(a: Node) -> str | None:
         if isinstance(a.value, list) else None
 
 
-def _pair_lists(it: Node | None) -> set[str]:
-    """The lists the pop iteration `it` puts its own pops into (the deed's pairs handled, § 13.3)."""
+def _pair_lists(it: Node | None, links=frozenset()) -> set[str]:
+    """The lists the pop iteration `it` puts its own pops into (the deed's pairs handled, § 13.3): at its own scope,
+    not inside a further iteration or link (#2287's review: a nested iteration filled it with the accepted pops)."""
     out: set[str] = set()
-    for x, _xa in walk(it.value if it is not None and isinstance(it.value, list) else []):
-        if x.key in ("add_to_temporary_list", "add_to_list") and isinstance(x.value, str):
+    for x, xa in walk(it.value if it is not None and isinstance(it.value, list) else []):
+        if x.key in ("add_to_temporary_list", "add_to_list") and isinstance(x.value, str) and \
+                not any(_changes_scope(a, links) for a in xa):
             out.add(x.value)
     return out
 
@@ -1516,7 +1518,7 @@ def _people_chosen(anc, ctx: dict | None) -> list[str]:
     pop_i = max((i for i, a in enumerate(anc) if a.key and POP_ITER.match(a.key)), default=None)
     it = anc[pop_i] if pop_i is not None else None
     follow = (ctx["triggers"] | ctx.get("values", set())) if ctx else set()
-    pairs = _pair_lists(it)
+    pairs = _pair_lists(it, ctx["links"] if ctx else frozenset())
     for lim, i in _limits_above(anc):
         base = anc[: i + 1] + (lim,)
         for n2, anc2 in walk(lim.value):
@@ -2128,7 +2130,10 @@ def identity_problems(n: Node, anc, name: str, kind: str, ctx: dict, reads: list
         whose, what = _whose(head, anc, name, ctx)
         entered = block and word == n.key
         if whose == "own":
-            in_pop = any(a.key and POP_ITER.match(a.key) for a in anc) or _pop_called(name, ctx)
+            # (an `any_` pop test chooses no pops: it asks whether its people are there, as `culture_percent_state`
+            # does; a deed's victims narrowed by it are `_people_chosen`'s)
+            in_pop = any(a.key and POP_ITER.match(a.key) and not a.key.startswith("any_") for a in anc) or \
+                _pop_called(name, ctx)
             if in_pop:
                 out.append(f"the acting organization's ({what}) inside a pop iteration (or a definition one calls), "
                            "choosing pops by a people")
@@ -2221,6 +2226,8 @@ def implicit_problem(n: Node, anc, name: str, kind: str, ctx: dict) -> str | Non
                 return None
             return f"`{key} = {n.value}` of a walked organization outside its walk's own condition"
         if whose == "pop":
+            if split and what.startswith("any_") and _whose(split[0], anc, name, ctx)[0] == "own":
+                return None  # whether its own people are there (an `any_` test chooses no pops)
             return f"`{key} = {n.value}`: the iterated pop chosen by its people at its own level"
         return f"`{key} = {n.value}` tests the people of {what or 'a scope'}"
     values = [x.value for x, _xa in walk([n]) if isinstance(x.value, str)]

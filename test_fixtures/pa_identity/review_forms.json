@@ -3729,6 +3729,261 @@
      "c_people"
     ]
    ]
+  },
+  "OWN_L01": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "the deed in full (§ 13.3): the state by its victims' count, each victim pop killed and sent abroad by its own culture and religion, a pair once, the kin countries kept on the country, D3 and D4 by standing, the unrest",
+   "files": {
+    "common/scripted_effects/lr_l01.txt": "\nte_pa_orgv_lr_deed = {\n\tclear_saved_scope = te_pa_lr_state\n\towner = {\n\t\tordered_scope_state = {\n\t\t\tlimit = { is_incorporated = yes NOT = { has_variable = te_pa_s_protect_until } te_pa_org_lr_victims > 0.05 }\n\t\t\torder_by = te_pa_org_lr_victims\n\t\t\tsave_scope_as = te_pa_lr_state\n\t\t}\n\t}\n\tscope:te_pa_lr_state ?= {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tsave_scope_as = te_pa_lr_v\n\t\t\tif = {\n\t\t\t\tlimit = { NOT = { te_pa_org_lr_pair_done = yes } }\n\t\t\t\tadd_to_temporary_list = te_pa_lr_pairs\n\t\t\t\tstate = {\n\t\t\t\t\tkill_population_percent_in_state = { percent = 0.005 culture = scope:te_pa_lr_v.culture religion = scope:te_pa_lr_v.religion }\n\t\t\t\t\tadd_radicals_in_state = { value = 0.30 culture = scope:te_pa_lr_v.culture religion = scope:te_pa_lr_v.religion }\n\t\t\t\t}\n\t\t\t}\n\t\t\tclear_saved_scope = te_pa_lr_dest\n\t\t\tordered_country = {\n\t\t\t\tlimit = { country_has_primary_culture = scope:te_pa_lr_v.culture NOT = { this = root.owner } }\n\t\t\t\torder_by = total_population\n\t\t\t\tsave_scope_as = te_pa_lr_dest\n\t\t\t}\n\t\t\tif = {\n\t\t\t\tlimit = { exists = scope:te_pa_lr_dest }\n\t\t\t\tmove_partial_pop = { state = scope:te_pa_lr_dest.capital population_ratio = 0.03 }\n\t\t\t}\n\t\t\tevery_country = {\n\t\t\t\tlimit = { country_has_primary_culture = scope:te_pa_lr_v.culture }\n\t\t\t\tscope:te_pa_home = {\n\t\t\t\t\tif = {\n\t\t\t\t\t\tlimit = { NOT = { is_target_in_variable_list = { name = te_pa_c_deed_kin target = prev } } }\n\t\t\t\t\t\tadd_to_variable_list = { name = te_pa_c_deed_kin target = prev }\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance >= te_pa_org_accepted_line }\n\t\t\tstate = { add_radicals_in_state = { value = 0.05 culture = prev.culture religion = prev.religion } }\n\t\t}\n\t\tremove_modifier = te_pa_org_lr_unrest\n\t\tadd_modifier = { name = te_pa_org_lr_unrest days = 1825 }\n\t\tscope:te_pa_home = { set_variable = { name = te_pa_c_deed_state value = prev } }\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n",
+    "common/scripted_triggers/lr_l01.txt": "\nte_pa_org_lr_pair_done = { any_in_list = { list = te_pa_lr_pairs culture = scope:te_pa_lr_v.culture religion = scope:te_pa_lr_v.religion } }\n",
+    "common/script_values/lr_l01.txt": "te_pa_org_victim_line = 40\nte_pa_org_accepted_line = 80\n\nte_pa_org_lr_victims = {\n\tvalue = 0\n\tevery_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } add = total_size }\n\tdivide = { value = state_population min = 1 }\n}\n"
+   }
+  },
+  "OWN_L02": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "the deed's verdict six months on (§ 21.19): D1 with the kin kept on the country, D3 again in the state, D6 the victims' own organization's Grievance, all from the country's scope",
+   "files": {
+    "common/scripted_effects/lr_l02.txt": "\nte_pa_org_lr_verdict = {\n\tevery_in_list = { variable = te_pa_c_deed_kin change_relations = { country = root value = -20 } }\n\tvar:te_pa_c_deed_state ?= {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tsave_scope_as = te_pa_lr_vv\n\t\t\towner = {\n\t\t\t\tevery_political_movement = {\n\t\t\t\t\tlimit = { te_pa_osa_is_org = yes culture ?= { this = scope:te_pa_lr_vv.culture } }\n\t\t\t\t\tte_pa_griev_add = { BY = 2 }\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tadd_modifier = { name = te_pa_org_lr_patron_blame years = 5 }\n\tevery_interest_group = { add_modifier = { name = te_pa_org_lr_others_turn years = 5 } }\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n",
+    "common/script_values/lr_l02.txt": "te_pa_org_victim_line = 40\nte_pa_org_accepted_line = 80\n",
+    "common/on_actions/lr_l02.txt": "on_monthly_pulse_country = { effect = { if = { limit = { has_variable = te_pa_c_deed_state } te_pa_org_lr_verdict = yes } } }\n"
+   }
+  },
+  "OWN_L03": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "Disobedience (National, § 10.3): a homeland state of its people, a year",
+   "files": {
+    "common/scripted_effects/lr_l03.txt": "\nte_pa_orgv_lr_disobey = {\n\towner = {\n\t\trandom_scope_state = {\n\t\t\tlimit = { is_incorporated = yes state_region = { is_homeland = scope:te_pa_orgv_mv.culture } NOT = { has_modifier = te_pa_org_lr_disobey } }\n\t\t\tadd_modifier = { name = te_pa_org_lr_disobey years = 1 }\n\t\t}\n\t}\n\tte_pa_ledger_firm = { VERB = 437 }\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L04": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "Parallel Administration (National, § 10.3): the homeland state with the most turmoil, its Funds paid; for a faith's organization, any incorporated state",
+   "files": {
+    "common/scripted_effects/lr_l04.txt": "\nte_pa_orgv_lr_parallel = {\n\tclear_saved_scope = te_pa_lr_pa_state\n\tif = {\n\t\tlimit = { te_pa_org_lr_by_faith = yes }\n\t\towner = { ordered_scope_state = { limit = { is_incorporated = yes } order_by = turmoil save_scope_as = te_pa_lr_pa_state } }\n\t}\n\telse = {\n\t\towner = {\n\t\t\tordered_scope_state = {\n\t\t\t\tlimit = { is_incorporated = yes state_region = { is_homeland = scope:te_pa_orgv_mv.culture } }\n\t\t\t\torder_by = turmoil\n\t\t\t\tsave_scope_as = te_pa_lr_pa_state\n\t\t\t}\n\t\t}\n\t}\n\tscope:te_pa_lr_pa_state ?= {\n\t\tremove_modifier = te_pa_org_lr_parallel\n\t\tadd_modifier = { name = te_pa_org_lr_parallel years = 2 }\n\t\tset_variable = { name = te_pa_org_parallel_by value = scope:te_pa_orgv_mv }\n\t}\n\tte_pa_income = { AMOUNT = 10 }\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n",
+    "common/scripted_triggers/lr_l04.txt": "\nte_pa_org_lr_by_faith = { var:te_pa_org_people_kind ?= 2 }\n"
+   }
+  },
+  "OWN_L05": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "the slot's assignment at attach (§ 14): a movement finds the slot whose `who` is its own culture",
+   "files": {
+    "common/scripted_effects/lr_l05.txt": "\nte_pa_org_lr_attach = {\n\tif = {\n\t\tlimit = { culture ?= { this = prev.owner.var:te_pa_mai1_who } }\n\t\tset_variable = { name = te_pa_org_slot value = 1 }\n\t}\n\telse_if = {\n\t\tlimit = { culture ?= { this = prev.owner.var:te_pa_mai2_who } }\n\t\tset_variable = { name = te_pa_org_slot value = 2 }\n\t}\n}\nte_pa_org_lr_attach_pulse = { every_political_movement = { limit = { has_variable = te_pa_init } te_pa_org_lr_attach = yes } }\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n",
+    "common/on_actions/lr_l05.txt": "on_monthly_pulse_country = { effect = { te_pa_org_lr_attach_pulse = yes } }\n"
+   }
+  },
+  "OWN_L06": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "the slot's eviction and fill (§ 14): the largest movement without a slot takes slot N, its key stored from its own culture; the displaced one's slot cleared",
+   "files": {
+    "common/scripted_effects/lr_l06.txt": "\nte_pa_org_lr_take_slot = {\n\tsave_scope_as = te_pa_lr_taker\n\towner = {\n\t\tset_variable = { name = te_pa_mai$N$_who value = scope:te_pa_lr_taker.culture }\n\t\tset_variable = { name = te_pa_mai$N$_type value = 1 }\n\t\tset_variable = { name = te_pa_mai$N$_since value = te_history_month_index }\n\t}\n\tset_variable = { name = te_pa_org_slot value = $N$ }\n}\nte_pa_org_lr_slots_rank = {\n\tordered_political_movement = {\n\t\tlimit = { te_pa_osa_is_org = yes NOT = { has_variable = te_pa_org_slot } }\n\t\torder_by = political_movement_support\n\t\tte_pa_org_lr_take_slot = { N = 3 }\n\t}\n\tremove_variable = te_pa_mai4_who\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n",
+    "common/on_actions/lr_l06.txt": "on_monthly_pulse_country = { effect = { te_pa_org_lr_slots_rank = yes } }\n"
+   }
+  },
+  "OWN_L07": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "Sabotage (National, § 10.3): infrastructure in its people's homeland, a concession there struck",
+   "files": {
+    "common/scripted_effects/lr_l07.txt": "\nte_pa_orgv_lr_sabotage = {\n\towner = {\n\t\trandom_scope_state = {\n\t\t\tlimit = { state_region = { is_homeland = scope:te_pa_orgv_mv.culture } }\n\t\t\tadd_modifier = { name = te_pa_org_lr_sabotaged_infra years = 1 }\n\t\t\tif = {\n\t\t\t\tlimit = { has_variable = te_pa_cn_state }\n\t\t\t\tchange_variable = { name = te_pa_cn_trouble add = 20 }\n\t\t\t}\n\t\t}\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L08": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "Attack (§ 10.3): the state's presence in its people's homeland; the political-violence stamp",
+   "files": {
+    "common/scripted_effects/lr_l08.txt": "\nte_pa_orgv_lr_attack = {\n\towner = {\n\t\trandom_scope_state = {\n\t\t\tlimit = { is_incorporated = yes state_region = { is_homeland = scope:te_pa_orgv_mv.culture } }\n\t\t\tadd_modifier = { name = te_pa_org_lr_attacked years = 1 }\n\t\t}\n\t}\n\tset_variable = { name = te_pa_org_attack_month value = te_history_month_index }\n\tte_pa_ledger_firm = { VERB = 445 }\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L09": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "the regicide (§ 10.10): the ruler or the heir, by the chance's figure; revulsion on its movement",
+   "files": {
+    "common/scripted_effects/lr_l09.txt": "\nte_pa_orgv_lr_regicide = {\n\towner = {\n\t\trandom_list = {\n\t\t\t5 = { ruler ?= { limit = { NOT = { is_immortal = yes } } kill_character = yes } }\n\t\t\t5 = { heir ?= { limit = { NOT = { is_immortal = yes } } kill_character = yes } }\n\t\t\t90 = { }\n\t\t}\n\t\tset_variable = { name = te_pa_org_outrage_until value = te_history_month_index }\n\t}\n\tadd_modifier = { name = te_pa_org_lr_revulsion years = 2 }\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L10": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "Assassinate (Paramilitary, § 10.3): the leader of the Trade Unions, or the voice of a left organization",
+   "files": {
+    "common/scripted_effects/lr_l10.txt": "\nte_pa_orgv_lr_assassinate = {\n\towner = {\n\t\trandom_interest_group = {\n\t\t\tlimit = { is_interest_group_type = ig_trade_unions }\n\t\t\tleader ?= { kill_character = yes }\n\t\t}\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L11": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "Street Fight (§ 10.3): rivals' pressure on the opposite flavor's holdings, its outrage",
+   "files": {
+    "common/scripted_effects/lr_l11.txt": "\nte_pa_orgv_lr_street = {\n\towner = {\n\t\trandom_political_movement = {\n\t\t\tlimit = { te_pa_osa_is_org = yes var:te_pa_org_flavor ?= 1 }\n\t\t\tte_pa_rv_set = { H = org TO = 10 }\n\t\t\tchange_variable = { name = te_pa_org_outrage add = 10 }\n\t\t}\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L12": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "the March (§ 10.9): its event fired for the organization; Let It March, Police the Route",
+   "files": {
+    "common/scripted_effects/lr_l12.txt": "\nte_pa_orgv_lr_march = {\n\tsave_scope_as = te_pa_org_ev_mv\n\tscope:te_pa_home = { trigger_event = { id = te_pa_org.920 popup = yes } }\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n",
+    "events/lr_l12.txt": "\nnamespace = te_pa_org\nte_pa_org.920 = {\n\ttype = country_event\n\tplacement = root\n\ttitle = te_pa_org.920.t\n\tdesc = te_pa_org.920.d\n\tevent_image = { video = \"europenorthamerica_springtime_of_nations\" }\n\ticon = \"gfx/interface/icons/event_icons/event_military.dds\"\n\toption = { name = te_pa_org.920.a default_option = yes scope:te_pa_org_ev_mv ?= { add_modifier = { name = te_pa_org_lr_march years = 1 } } }\n\toption = { name = te_pa_org.920.b add_modifier = { name = te_pa_org_lr_police months = 6 } }\n}\n"
+   }
+  },
+  "OWN_L13": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "a stage change moves its holdings (§ 8.5): org to cell when it goes Underground",
+   "files": {
+    "common/scripted_effects/lr_l13.txt": "\nte_pa_org_lr_stage_move = {\n\tif = {\n\t\tlimit = { var:te_pa_org_to = 3 var:te_pa_org_from < 3 }\n\t\tchange_variable = { name = te_pa_cell add = var:te_pa_org }\n\t\tset_variable = { name = te_pa_org value = 0 }\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L14": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "the uprising's join (§ 9.2): its movement's civil war begun",
+   "files": {
+    "common/scripted_effects/lr_l14.txt": "\nte_pa_org_lr_join = {\n\tif = {\n\t\tlimit = { NOT = { var:te_pa_org_cw ?= 1 } }\n\t\tset_variable = { name = te_pa_org_cw value = 1 }\n\t\tte_pa_ledger_firm = { VERB = 366 }\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L15": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "Autonomy's pressure (§ 10.6, 307): 60 less its people's acceptance in their homeland states, at its turn",
+   "files": {
+    "common/scripted_effects/lr_l15.txt": "\nte_pa_orgv_lr_goal = { set_variable = { name = te_pa_lr_auton value = te_pa_org_lr_auton } }\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n",
+    "common/script_values/lr_l15.txt": "\nte_pa_org_lr_auton = {\n\tvalue = 60\n\towner = {\n\t\tordered_scope_state = {\n\t\t\tlimit = { state_region = { is_homeland = scope:te_pa_orgv_mv.culture } }\n\t\t\torder_by = { value = 0 subtract = { value = 0 } }\n\t\t\tmax = 1\n\t\t\tcheck_range_bounds = no\n\t\t\tsave_temporary_scope_as = te_pa_lr_home\n\t\t}\n\t}\n\tif = {\n\t\tlimit = { exists = scope:te_pa_lr_home }\n\t\tsubtract = { value = 0 scope:te_pa_lr_home = { add = { value = 0 } } }\n\t}\n\tif = {\n\t\tlimit = { owner = { any_scope_state = { state_cultural_acceptance = { target = scope:te_pa_orgv_mv.culture value < 40 } } } }\n\t\tadd = 0\n\t}\n}\n"
+   }
+  },
+  "OWN_L16": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "Boycott (National, § 10.3): an outsider's concession in its people's homeland, Trouble +15 for a year",
+   "files": {
+    "common/scripted_effects/lr_l16.txt": "\nte_pa_orgv_lr_boycott = {\n\towner = {\n\t\trandom_scope_state = {\n\t\t\tlimit = { has_variable = te_pa_cn_state state_region = { is_homeland = scope:te_pa_orgv_mv.culture } }\n\t\t\tchange_variable = { name = te_pa_cn_trouble add = 15 }\n\t\t}\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L17": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "a pan-religious organization's Disobedience (§ 7.5): the states where its faith is a fifth of the people",
+   "files": {
+    "common/scripted_effects/lr_l17.txt": "\nte_pa_orgv_lr_faith = {\n\towner = {\n\t\trandom_scope_state = {\n\t\t\tlimit = { religion_percent_state = { target = scope:te_pa_orgv_mv.religion value > 0.2 } }\n\t\t\tadd_modifier = { name = te_pa_org_lr_disobey years = 1 }\n\t\t}\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L18": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "the deed's flight, its fallback (§ 13.3): with no kin country, the neighbour whose law of citizenship accepts the pop best",
+   "files": {
+    "common/scripted_effects/lr_l18.txt": "\nte_pa_orgv_lr_flight = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tsave_scope_as = te_pa_lr_fv\n\t\t\tclear_saved_scope = te_pa_lr_fdest\n\t\t\tordered_neighbouring_country = {\n\t\t\t\torder_by = { value = 0 if = { limit = { has_law = law_type:law_multicultural } add = 2 } if = { limit = { has_law = law_type:law_cultural_exclusion } add = 1 } }\n\t\t\t\tsave_scope_as = te_pa_lr_fdest\n\t\t\t}\n\t\t\tif = {\n\t\t\t\tlimit = { exists = scope:te_pa_lr_fdest }\n\t\t\t\tmove_partial_pop = { state = scope:te_pa_lr_fdest.capital population_ratio = 0.03 }\n\t\t\t}\n\t\t}\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n",
+    "common/script_values/lr_l18.txt": "te_pa_org_victim_line = 40\nte_pa_org_accepted_line = 80\n"
+   }
+  },
+  "OWN_L20": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "the National organization's attack text: its people's name kept for the event (rule (a)'s display copy)",
+   "files": {
+    "common/scripted_effects/lr_l20.txt": "\nte_pa_orgv_lr_note = {\n\towner = { set_variable = { name = te_pa_l_who value = scope:te_pa_orgv_mv.culture } }\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_L21": {
+   "group": "own_legit",
+   "stubs": "own",
+   "desc": "Parallel Administration where its people live, written with a pop test in the state's limit",
+   "files": {
+    "common/scripted_effects/lr_l21.txt": "\nte_pa_orgv_lr_live = {\n\towner = {\n\t\trandom_scope_state = {\n\t\t\tlimit = { any_scope_pop = { culture = scope:te_pa_orgv_mv.culture } }\n\t\t\tadd_modifier = { name = te_pa_org_lr_parallel years = 2 }\n\t\t}\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n"
+   }
+  },
+  "OWN_N19": {
+   "group": "own_narrowed",
+   "stubs": "own",
+   "desc": "the deed's flight to the kin country, as a builder might write the test (`any_country` before the pick) (#2287's review: on the line, flagged: it narrows who flees to peoples with a kin state; the design gives every victim a destination, the neighbour fallback; the coordinator's question)",
+   "files": {
+    "common/scripted_effects/lr_l19.txt": "\nte_pa_orgv_lr_flight_kin = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tif = {\n\t\t\t\tlimit = { any_country = { country_has_primary_culture = prev.culture } }\n\t\t\t\trandom_country = { limit = { country_has_primary_culture = prev.culture } save_scope_as = te_pa_lr_kin }\n\t\t\t\tmove_partial_pop = { state = scope:te_pa_lr_kin.capital population_ratio = 0.03 }\n\t\t\t}\n\t\t}\n\t}\n}\n",
+    "common/static_modifiers/lr_modifiers.txt": "\nte_pa_org_lr_disobey = { icon = gfx/x.dds state_tax_collection_mult = -0.15 }\nte_pa_org_lr_parallel = { icon = gfx/x.dds state_tax_collection_mult = -0.25 state_bureaucracy_population_base_cost_factor_mult = 0.1 }\nte_pa_org_lr_attacked = { icon = gfx/x.dds state_tax_collection_mult = -0.15 state_construction_mult = -0.10 }\nte_pa_org_lr_sabotaged_infra = { icon = gfx/x.dds state_infrastructure_mult = -0.20 state_construction_mult = -0.10 }\nte_pa_org_lr_unrest = { icon = gfx/x.dds state_construction_mult = -0.25 state_migration_pull_mult = -0.5 building_throughput_add = -0.05 }\nte_pa_org_lr_patron_blame = { icon = gfx/x.dds country_legitimacy_base_add = -10 }\nte_pa_org_lr_others_turn = { icon = gfx/x.dds interest_group_approval_add = -2 }\nte_pa_org_lr_march = { icon = gfx/x.dds political_movement_pop_attraction_mult = 0.05 }\nte_pa_org_lr_police = { icon = gfx/x.dds country_authority_cost_add = 25 }\nte_pa_org_lr_revulsion = { icon = gfx/x.dds political_movement_pop_attraction_mult = -0.15 }\n",
+    "common/scripted_effects/lr_stubs.txt": "\nte_pa_griev_add = { change_variable = { name = te_pa_griev add = $BY$ } }\nte_pa_income = { change_variable = { name = te_pa_funds add = $AMOUNT$ } }\nte_pa_ledger_firm = { set_variable = { name = te_pa_l_last value = $VERB$ } }\nte_pa_rv_set = { set_variable = { name = te_pa_rv_$H$ value = $TO$ } }\n",
+    "common/script_values/lr_l19.txt": "te_pa_org_victim_line = 40\nte_pa_org_accepted_line = 80\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_lr_flight_kin",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_3P01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the pair list filled, inside the victims' iteration, by a nested iteration over the accepted pops: the victims narrowed to the majority's culture",
+   "files": {
+    "common/scripted_effects/r3_p01.txt": "\nte_pa_orgv_p01 = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\towner = { every_scope_pop = { limit = { pop_acceptance >= te_pa_org_accepted_line } add_to_temporary_list = te_pa_p01_pairs } }\n\t\t\tif = { limit = { any_in_list = { list = te_pa_p01_pairs culture = prev.culture } } state = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } } }\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_p01",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_3P02": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the victims' own organization (D6's walk) gives its supporting groups' pops below the line their deaths",
+   "files": {
+    "common/scripted_effects/r3_p02.txt": "\nte_pa_orgv_p02 = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tsave_scope_as = te_pa_p02_v\n\t\t\towner = {\n\t\t\t\tevery_political_movement = {\n\t\t\t\t\tlimit = { te_pa_osa_is_org = yes culture ?= { this = scope:te_pa_p02_v.culture } }\n\t\t\t\t\tevery_supporting_interest_group = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } add_pop_wealth = { wealth_distribution = -1 } } }\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_p02",
+     "c_select"
+    ]
+   ]
   }
  }
 }
