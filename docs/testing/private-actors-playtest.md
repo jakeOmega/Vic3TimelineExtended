@@ -2475,13 +2475,14 @@ are fine; the scripted-effect count does not change):
     452) and, only where revolutionaries won, `ma_revolution` OK; `grep -a "TE_SELF_CHECK BROKEN"` should hold no
     line it did not hold in the last run. `python3 scripts/analysis/ai_probe_report.py report <run>/fixture_debug.log
     --md <scratch>/soak_report.md`, section 6c: the movement actors a country holds (the world's movements were about
-    1,090 in 1836 and 1,329 in 1900 in the last run, the actors those less the cultural and religious; about 35 form
+    1,090 in 1836 and 1,329 in 1900 in the last run, the actors those less the cultural and religious and the three
+    types a country can hold two of, `Plan.ma_keyed`: 7 slave revolts in 1900 and no other; about 35 form
     and 17 disband a year), not yet turned falling to a few percent
     after the first year, the conditions' shares, their dues a year, and the host's lines (organized, re-formed,
     disbanded) above 0 by the 1850s. From the 1900 save: `python3 scripts/analysis/pa_save_scan.py
     "<save games>/te_qa_fixture_<key>_d19000101.v3" --json <scratch>/extract_soak_1900.json`, then `python3
     scripts/analysis/pa_save_scan.py soak=<scratch>/extract_soak_1900.json --movements --movements-csv
-    <scratch>/ma_1900.csv`: movement actors about the save's movements less the cultural and religious ones, Funds
+    <scratch>/ma_1900.csv`: movement actors about the save's movements less the cultural, religious and keyed ones, Funds
     and dues above 0 for every actor that has turned, Connections and Standing inside 0 to 100, and "Records waiting"
     the types disbanded and not re-formed, their months waited spread from 1 to decades (a record waits whole). Item
     434's dues against GDP and wages comes from the same save and report.
@@ -2507,7 +2508,7 @@ are fine; the scripted-effect count does not change):
     pa6s4_offyear=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_offyear.txt --setup pa6s4_offyear_read=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_offyear_read.txt --setup
     pa6s4_clean=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_clean.txt --permission "<the owner's go-ahead>"` (a fresh save of this build is made
     first, two to four minutes), `enter-game`, `advance 31`, `run-setup pa6s4_read`. Expect `rule=1`, `debug=1`,
-    `hosted` = `actors` = `ma_rows` = `mirrors` = `mirror_match` (Britain's movements less the cultural and
+    `hosted` = `actors` = `ma_rows` = `mirrors` = `mirror_match` (Britain's movements less the cultural, keyed and
     religious; `movements` counts those too), `unhosted=0`, `bare=0`, `waiting=0`; for each of the three actors
     printed, `funds` above 0 (a year's dues to start), `born` the month of that pulse (22034 for February 1836, 1836 x 12 + 2), `conn` 20.00,
     `stand` 50.00, `fields` above 0, `row=1`, and `turns=1` with `turn_in=12` for an actor whose first turn fell at

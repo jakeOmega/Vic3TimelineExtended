@@ -71,7 +71,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   the values ``te_pa_gen_ma_temper_<axis>`` (a political movement's scope, its voice saved as
   ``scope:te_pa_exec_now``: the firms' temperament tables read off the voice) and the trigger
   ``te_pa_gen_ma_hosted`` (a political movement's scope: its type hosts a movement actor, ``MA_HOSTED``, or any type
-  but the cultural and religious ones while the debug switch ``te_pa_ma_debug_on`` is 1), each at the end of its file.
+  but the cultural and religious ones and those a country can hold more than one of while the debug switch
+  ``te_pa_ma_debug_on`` is 1), each at the end of its file.
 * Rivals (pa5, ``render_rival_triggers``): the trigger ``te_pa_gen_rv_shares`` (company scope, the candidate, with
   ``scope:te_pa_firm`` the attacker: their types share a building type one of them works), through
   ``te_pa_gen_rv_works_<building>`` and ``te_pa_gen_rv_near_<building>`` (company scope: its type works it, or works
@@ -766,6 +767,12 @@ class Plan:
     # only a ledger line's movement and a reading refreshed at each turn and quarter, so a renumbering costs a ledger
     # line its movement's name and lapses nothing.
     movements: tuple = ()
+    # The movement types a country can hold more than one of at once (the chassis S4's review): those whose definition
+    # picks a culture or a religion for each movement (culture_selection_trigger, religion_selection_trigger), so one
+    # country may hold a Sunni and a Shiite movement_muslim_nationalist, or a slave revolt for each enslaved culture.
+    # The movement actor's mirror is keyed by the type alone (te_pa_mam_<field>_<type key>), so such a type is never
+    # hosted (ma_debug_hosted, render_ma_triggers) until a key by culture or religion exists.
+    ma_keyed: frozenset = frozenset()
 
     def version(self) -> int:
         """te_pa_gen_version: a stable number for every list this file numbers (the company types, goods, sector and
@@ -1005,7 +1012,9 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                 untradeable=frozenset(g for g in data.goods if _unwrap(_body(data.goods, g).get("tradeable")) == "no"),
                 producers=goods_producers(data), chains={b: tuple(data.group_chain(b)) for b in buildings},
                 jobs={b: round(read_building(data, b).jobs) for b in buildings},
-                movements=tuple(sorted(data.political_movements or {})))
+                movements=tuple(sorted(data.political_movements or {})),
+                ma_keyed=frozenset(m for m in data.political_movements or {}
+                                   if MA_KEYED_FIELDS & set(_body(data.political_movements, m))))
 
 
 def goods_producers(data: Data) -> dict:
@@ -2454,10 +2463,18 @@ _CAMPAIGN_SOURCES = (
 _CAMPAIGN_MOVEMENT_PICKS = {("camp", "for"), ("camp", "against"), ("pt", "against")}
 
 
+# A movement type's fields that pick a culture or a religion for each of its movements, so a country can hold more than
+# one movement of the type (Plan.ma_keyed).
+MA_KEYED_FIELDS = frozenset({"culture_selection_trigger", "religion_selection_trigger"})
+
+
 def ma_debug_hosted(plan: Plan) -> list[str]:
-    """The movement types the debug host takes (the chassis design § 7.1): every type the generator knows but the
-    cultural and religious ones (private_actors_config.MOVEMENT_MONEY_EXCLUDED), which are never hosted."""
-    return [m for m in plan.movements if m not in cfg.MOVEMENT_MONEY_EXCLUDED]
+    """The movement types the debug host takes (the chassis design § 7.1), and the only ones a movement actor can be
+    hosted on (te_pa_gen_ma_type_do knows no other): every type the generator knows but the cultural and religious
+    ones (private_actors_config.MOVEMENT_MONEY_EXCLUDED), which are never hosted, and those a country can hold more than
+    one movement of (Plan.ma_keyed: a culture or a religion picked for each), which the mirror keyed by type cannot
+    hold (movement_hindu_nationalist, whose trigger names one religion, goes out with them for simplicity)."""
+    return [m for m in plan.movements if m not in cfg.MOVEMENT_MONEY_EXCLUDED and m not in plan.ma_keyed]
 
 
 def render_ma_values(plan: Plan) -> str:
@@ -2485,13 +2502,20 @@ def render_ma_triggers(plan: Plan) -> str:
             raise ValueError(f"MA_HOSTED names {m}, a cultural or religious movement (MOVEMENT_MONEY_EXCLUDED)")
         if m not in plan.movements:
             raise ValueError(f"MA_HOSTED names {m}, which is no movement type the generator knows")
+        if m in plan.ma_keyed:
+            raise ValueError(f"MA_HOSTED names {m}, a type a country can hold more than one movement of (a culture or "
+                             "a religion picked for each), which the mirror keyed by type cannot hold")
+        if m not in ma_debug_hosted(plan):
+            raise ValueError(f"MA_HOSTED names {m}, which te_pa_gen_ma_type_do does not know")
     debug = ["\t\tte_pa_ma_debug_on > 0", "\t\tOR = {",
              *(f"\t\t\tis_political_movement_type = {m}" for m in ma_debug_hosted(plan)), "\t\t}"]
     lines = [
         "# Scope: a political movement. Its type hosts a movement actor (the chassis design § 7.1,",
         "# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,",
         "# while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The",
-        "# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug.",
+        "# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug, nor is a type a",
+        "# country can hold more than one movement of (one whose definition picks a culture or a religion for each:",
+        "# the mirror is keyed by type alone).",
         "te_pa_gen_ma_hosted = {",
     ]
     if cfg.MA_HOSTED:
@@ -2596,13 +2620,16 @@ def render_ma_host_effects(plan: Plan) -> str:
     lines = _comment(
         "Country scope, te_pa_monthly's step after its movement walk (through te_pa_gen_ma_each_type). A mirror whose "
         "type is not hosted (neither in private_actors_config.MA_HOSTED nor taken by the debug switch "
-        "te_pa_ma_debug_on) is cleared, so switching the debug host off, or taking a type out of the list, leaves "
-        "nothing behind, even where no movement of the type is left to suspend.")
+        "te_pa_ma_debug_on) is cleared, with the ma_revolution self-check's mark for the type, so switching the debug "
+        "host off, or taking a type out of the list, leaves no mirror behind, even where no movement of the type is "
+        "left to suspend.")
     lines += ["te_pa_gen_ma_mirror_clear = {", "\tif = {", "\t\tlimit = {", f"\t\t\thas_variable = {month}",
               "\t\t\tte_pa_gen_ma_listed_$MV$ = no", "\t\t\tNOT = { te_pa_ma_debug_on > 0 }", "\t\t}"]
     for f in cfg.MA_MIRROR_FIELDS:
         v = ma_mirror_var(f, "$MV$")
         lines.append(f"\t\tif = {{ limit = {{ has_variable = {v} }} remove_variable = {v} }}")
+    # the ma_revolution self-check's mark for the type (te_pa_gen_ma_cw_restore), which goes with its mirror
+    lines.append("\t\tif = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }")
     lines += [f"\t\tremove_variable = {month}", "\t}", "}"]
     out.append(_block(lines))
 

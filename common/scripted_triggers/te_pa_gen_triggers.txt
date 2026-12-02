@@ -10135,7 +10135,9 @@ te_pa_gen_rv_shares = {
 # Scope: a political movement. Its type hosts a movement actor (the chassis design § 7.1,
 # docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,
 # while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The
-# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug.
+# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug, nor is a type a
+# country can hold more than one movement of (one whose definition picks a culture or a religion for each:
+# the mirror is keyed by type alone).
 te_pa_gen_ma_hosted = {
 	te_pa_ma_debug_on > 0
 	OR = {
@@ -10154,7 +10156,6 @@ te_pa_gen_ma_hosted = {
 		is_political_movement_type = movement_fascist
 		is_political_movement_type = movement_feminist
 		is_political_movement_type = movement_german_national
-		is_political_movement_type = movement_hindu_nationalist
 		is_political_movement_type = movement_india_pan_national
 		is_political_movement_type = movement_italian_national
 		is_political_movement_type = movement_labor
@@ -10165,7 +10166,6 @@ te_pa_gen_ma_hosted = {
 		is_political_movement_type = movement_miguelist
 		is_political_movement_type = movement_minority_rights
 		is_political_movement_type = movement_modernizer
-		is_political_movement_type = movement_muslim_nationalist
 		is_political_movement_type = movement_nihilist
 		is_political_movement_type = movement_orleanist
 		is_political_movement_type = movement_positivist
@@ -10174,7 +10174,6 @@ te_pa_gen_ma_hosted = {
 		is_political_movement_type = movement_reactionary
 		is_political_movement_type = movement_royalist_absolutist
 		is_political_movement_type = movement_royalist_constitutional
-		is_political_movement_type = movement_slave_revolt
 		is_political_movement_type = movement_socialist
 		is_political_movement_type = movement_tokugawa_loyalist
 		is_political_movement_type = movement_transhumanist
@@ -10230,9 +10229,6 @@ te_pa_gen_ma_listed_movement_feminist = {
 te_pa_gen_ma_listed_movement_german_national = {
 	always = no
 }
-te_pa_gen_ma_listed_movement_hindu_nationalist = {
-	always = no
-}
 te_pa_gen_ma_listed_movement_india_pan_national = {
 	always = no
 }
@@ -10263,9 +10259,6 @@ te_pa_gen_ma_listed_movement_minority_rights = {
 te_pa_gen_ma_listed_movement_modernizer = {
 	always = no
 }
-te_pa_gen_ma_listed_movement_muslim_nationalist = {
-	always = no
-}
 te_pa_gen_ma_listed_movement_nihilist = {
 	always = no
 }
@@ -10288,9 +10281,6 @@ te_pa_gen_ma_listed_movement_royalist_absolutist = {
 	always = no
 }
 te_pa_gen_ma_listed_movement_royalist_constitutional = {
-	always = no
-}
-te_pa_gen_ma_listed_movement_slave_revolt = {
 	always = no
 }
 te_pa_gen_ma_listed_movement_socialist = {

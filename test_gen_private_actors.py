@@ -418,7 +418,33 @@ class MovementActorTest(unittest.TestCase):
         for movement in cfg.MOVEMENT_MONEY_EXCLUDED:
             self.assertIn(movement, self.plan.movements, "an excluded type the generator does not know")
             self.assertNotIn(movement, named)
-        self.assertEqual(sorted(set(named)), sorted(set(self.plan.movements) - set(cfg.MOVEMENT_MONEY_EXCLUDED)))
+        self.assertEqual(sorted(set(named)), sorted(set(self.plan.movements) - set(cfg.MOVEMENT_MONEY_EXCLUDED)
+                                                    - set(self.plan.ma_keyed)))
+
+    def test_no_type_a_country_can_hold_twice_is_hosted(self):
+        """The chassis S4's review: a type whose definition picks a culture or a religion for each movement can have
+        more than one movement in a country, and the mirror is keyed by type alone, so a second movement of the type
+        would be given the first's live record. Read off the parsed types, never a hand list."""
+        keyed = {m for m in self.plan.movements
+                 if {"culture_selection_trigger", "religion_selection_trigger"}
+                 & set(gen._body(state().get_data("Political Movements") or {}, m))}
+        self.assertEqual(set(self.plan.ma_keyed), keyed)
+        for movement in ("movement_muslim_nationalist", "movement_slave_revolt", "movement_hindu_nationalist"):
+            self.assertIn(movement, self.plan.ma_keyed)
+        hosted = block(self.triggers, "te_pa_gen_ma_hosted")
+        effects = read(gen.EFFECTS_OUT)
+        type_do = block(effects, "te_pa_gen_ma_type_do")
+        each = block(effects, "te_pa_gen_ma_each_type")
+        for movement in self.plan.ma_keyed:
+            with self.subTest(movement=movement):
+                self.assertNotRegex(hosted, rf"\b{movement}\b")
+                self.assertNotRegex(type_do, rf"\b{movement}\b")
+                self.assertNotRegex(each, rf"\b{movement}\b")
+                self.assertNotRegex(self.triggers, rf"te_pa_gen_ma_listed_{movement}\b")
+                with mock_hosted((movement,)), self.assertRaises(ValueError):
+                    gen.render_ma_triggers(self.plan)
+        # every type the debug host takes is one te_pa_gen_ma_type_do knows, and the generator refuses any other
+        self.assertEqual(re.findall(r"is_political_movement_type = (\w+)", type_do), gen.ma_debug_hosted(self.plan))
 
     def test_the_generator_refuses_a_cultural_or_religious_hosted_type(self):
         for movement in cfg.MOVEMENT_MONEY_EXCLUDED:

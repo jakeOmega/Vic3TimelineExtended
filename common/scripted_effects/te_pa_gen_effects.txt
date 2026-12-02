@@ -92737,8 +92737,9 @@ te_pa_gen_ma_mirror_read = {
 
 # Country scope, te_pa_monthly's step after its movement walk (through te_pa_gen_ma_each_type). A mirror whose
 # type is not hosted (neither in private_actors_config.MA_HOSTED nor taken by the debug switch
-# te_pa_ma_debug_on) is cleared, so switching the debug host off, or taking a type out of the list, leaves
-# nothing behind, even where no movement of the type is left to suspend.
+# te_pa_ma_debug_on) is cleared, with the ma_revolution self-check's mark for the type, so switching the debug
+# host off, or taking a type out of the list, leaves no mirror behind, even where no movement of the type is
+# left to suspend.
 te_pa_gen_ma_mirror_clear = {
 	if = {
 		limit = {
@@ -92835,6 +92836,7 @@ te_pa_gen_ma_mirror_clear = {
 		if = { limit = { has_variable = te_pa_mam_ma_sc_funds_$MV$ } remove_variable = te_pa_mam_ma_sc_funds_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_ma_sc_turns_$MV$ } remove_variable = te_pa_mam_ma_sc_turns_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_ma_sc_n_$MV$ } remove_variable = te_pa_mam_ma_sc_n_$MV$ }
+		if = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }
 		remove_variable = te_pa_mam_month_$MV$
 	}
 }
@@ -93066,7 +93068,6 @@ te_pa_gen_ma_type_do = {
 	else_if = { limit = { is_political_movement_type = movement_fascist } $DO$ = { MV = movement_fascist } }
 	else_if = { limit = { is_political_movement_type = movement_feminist } $DO$ = { MV = movement_feminist } }
 	else_if = { limit = { is_political_movement_type = movement_german_national } $DO$ = { MV = movement_german_national } }
-	else_if = { limit = { is_political_movement_type = movement_hindu_nationalist } $DO$ = { MV = movement_hindu_nationalist } }
 	else_if = { limit = { is_political_movement_type = movement_india_pan_national } $DO$ = { MV = movement_india_pan_national } }
 	else_if = { limit = { is_political_movement_type = movement_italian_national } $DO$ = { MV = movement_italian_national } }
 	else_if = { limit = { is_political_movement_type = movement_labor } $DO$ = { MV = movement_labor } }
@@ -93077,7 +93078,6 @@ te_pa_gen_ma_type_do = {
 	else_if = { limit = { is_political_movement_type = movement_miguelist } $DO$ = { MV = movement_miguelist } }
 	else_if = { limit = { is_political_movement_type = movement_minority_rights } $DO$ = { MV = movement_minority_rights } }
 	else_if = { limit = { is_political_movement_type = movement_modernizer } $DO$ = { MV = movement_modernizer } }
-	else_if = { limit = { is_political_movement_type = movement_muslim_nationalist } $DO$ = { MV = movement_muslim_nationalist } }
 	else_if = { limit = { is_political_movement_type = movement_nihilist } $DO$ = { MV = movement_nihilist } }
 	else_if = { limit = { is_political_movement_type = movement_orleanist } $DO$ = { MV = movement_orleanist } }
 	else_if = { limit = { is_political_movement_type = movement_positivist } $DO$ = { MV = movement_positivist } }
@@ -93086,7 +93086,6 @@ te_pa_gen_ma_type_do = {
 	else_if = { limit = { is_political_movement_type = movement_reactionary } $DO$ = { MV = movement_reactionary } }
 	else_if = { limit = { is_political_movement_type = movement_royalist_absolutist } $DO$ = { MV = movement_royalist_absolutist } }
 	else_if = { limit = { is_political_movement_type = movement_royalist_constitutional } $DO$ = { MV = movement_royalist_constitutional } }
-	else_if = { limit = { is_political_movement_type = movement_slave_revolt } $DO$ = { MV = movement_slave_revolt } }
 	else_if = { limit = { is_political_movement_type = movement_socialist } $DO$ = { MV = movement_socialist } }
 	else_if = { limit = { is_political_movement_type = movement_tokugawa_loyalist } $DO$ = { MV = movement_tokugawa_loyalist } }
 	else_if = { limit = { is_political_movement_type = movement_transhumanist } $DO$ = { MV = movement_transhumanist } }
@@ -93112,7 +93111,6 @@ te_pa_gen_ma_each_type = {
 	$DO$ = { MV = movement_fascist }
 	$DO$ = { MV = movement_feminist }
 	$DO$ = { MV = movement_german_national }
-	$DO$ = { MV = movement_hindu_nationalist }
 	$DO$ = { MV = movement_india_pan_national }
 	$DO$ = { MV = movement_italian_national }
 	$DO$ = { MV = movement_labor }
@@ -93123,7 +93121,6 @@ te_pa_gen_ma_each_type = {
 	$DO$ = { MV = movement_miguelist }
 	$DO$ = { MV = movement_minority_rights }
 	$DO$ = { MV = movement_modernizer }
-	$DO$ = { MV = movement_muslim_nationalist }
 	$DO$ = { MV = movement_nihilist }
 	$DO$ = { MV = movement_orleanist }
 	$DO$ = { MV = movement_positivist }
@@ -93132,7 +93129,6 @@ te_pa_gen_ma_each_type = {
 	$DO$ = { MV = movement_reactionary }
 	$DO$ = { MV = movement_royalist_absolutist }
 	$DO$ = { MV = movement_royalist_constitutional }
-	$DO$ = { MV = movement_slave_revolt }
 	$DO$ = { MV = movement_socialist }
 	$DO$ = { MV = movement_tokugawa_loyalist }
 	$DO$ = { MV = movement_transhumanist }
