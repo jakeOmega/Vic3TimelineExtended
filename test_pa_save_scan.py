@@ -235,6 +235,43 @@ class PlainTextTests(unittest.TestCase):
         self.assertEqual(header[:4], ["save", "id", "tag", "type"])
         self.assertEqual(csv_rows[0][:4], ["p", 83886080, "BEL", "movement_labor"])
 
+    def test_a_type_held_twice_in_a_country_is_named_hostable_apart_from_keyed(self):
+        """The actor chassis S4's review: the mirror is keyed by type, so a type a country holds two movements of must
+        never be hosted. The fixture holds one of each type in a country; a second labor movement in Belgium (a
+        hostable type) and two religious minorities in France (excluded) are added to it."""
+        hostable = pss.hostable_types()
+        self.assertIn("movement_labor", hostable)
+        for mtype in ("movement_religious_minority", "movement_cultural_minority", "movement_slave_revolt",
+                      "movement_muslim_nationalist", "movement_hindu_nationalist"):
+            self.assertNotIn(mtype, hostable)
+        none = {"hostable": [], "keyed_or_excluded": []}
+        self.assertEqual(pss.types_held_twice(self.data, hostable), none)
+        self.assertEqual(dict(pss.movement_readings(self.data, hostable))[
+            "Types held twice in a country (hostable / keyed or excluded)"], "0 / 0")
+        data = dict(self.data, movements=dict(self.data["movements"]))
+        for mid, owner, tag, mtype in ((5, 26, "BEL", "movement_labor"), (6, 27, "FRA", "movement_religious_minority"),
+                                       (7, 27, "FRA", "movement_religious_minority")):
+            data["movements"][str(mid)] = {"id": mid, "type": mtype, "owner": owner, "tag": tag, "vars": {}}
+        # and a liberal movement of a second country tagged FRA (the fixture's France holds one): a country is its
+        # id, not its tag
+        data["movements"]["8"] = {"id": 8, "type": "movement_liberal", "owner": 99, "tag": "FRA", "vars": {}}
+        twice = pss.types_held_twice(data, hostable)
+        self.assertEqual(twice, {"hostable": [{"tag": "BEL", "owner": 26, "type": "movement_labor",
+                                               "ids": [5, 83886080]}],
+                                 "keyed_or_excluded": [{"tag": "FRA", "owner": 27, "type": "movement_religious_minority",
+                                                        "ids": [6, 7]}]})
+        self.assertEqual(dict(pss.movement_readings(data, hostable))[
+            "Types held twice in a country (hostable / keyed or excluded)"], "1 / 1")
+        self.assertEqual(pss.held_twice_lines(data, hostable), [
+            "Types held twice in a country, hostable (expect none): 1", "  BEL (26) labor x2 (5, 83886080)",
+            "Types held twice in a country, keyed or excluded: 1", "  FRA (27) religious_minority x2 (6, 7)"])
+        # the command prints the lines under the table, and --json writes the field
+        out, extract = io.StringIO(), Path(_DIR.name) / "twice.json"
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(pss.main([str(write_plain()), "--movements", "--json", str(extract)]), 0)
+        self.assertIn("Types held twice in a country, hostable (expect none): 0", out.getvalue())
+        self.assertEqual(json.loads(extract.read_text(encoding="utf-8"))["movement_types_held_twice"], none)
+
     def test_an_extract_from_before_the_movements_reads_none(self):
         old = {k: v for k, v in self.data.items() if k != "movements"}
         self.assertEqual((pss.movement_actors(old), pss.waiting_mirrors(old)), ([], [("BEL", "movement_labor", 0),

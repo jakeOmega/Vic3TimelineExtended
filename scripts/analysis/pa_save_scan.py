@@ -25,7 +25,11 @@ run takes in place of the save; the 2026-11-28 balance read's pa_extract.json ha
 --movements (the actor chassis S4, 2026-12-01) adds a second table: the movement actors (political movements that
 hold a record, te_pa_init), by type, their Funds, dues, currencies, support, condition and posture, and the country
 mirrors of records whose movement is gone (te_pa_mam_month_<type> with no movement actor of that type in the country)
-and how long they have waited; with --tag, that country's movement actors a row each. --movements-csv OUT writes
+and how long they have waited, then a line for each country holding two or more movements of one type (the actor
+chassis S4's review: the mirror is keyed by type, so such a type must never be hosted), the types the host can hold
+(the checkout's te_pa_gen_ma_listed_<type>; expect none) apart from the keyed and excluded ones (a culture or a
+religion picked for each movement, or a cultural or religious type); --json writes the same as the extract's
+movement_types_held_twice. With --tag, that country's movement actors a row each. --movements-csv OUT writes
 every movement actor of every input, a row each (the input's label, movement id, owner tag, movement type, then every
 te_pa_ variable any of them holds). An extract written before 2026-12-01 holds no movements and reads none.
 
@@ -111,6 +115,7 @@ REPO = HERE.parents[1]
 GEN_CUSTOM_LOC = REPO / "common" / "customizable_localization" / "te_pa_gen_custom_loc.txt"
 GEN_VALUES = REPO / "common" / "script_values" / "te_pa_gen_values.txt"
 CORE_VALUES = REPO / "common" / "script_values" / "te_pa_core_values.txt"
+GEN_TRIGGERS = REPO / "common" / "scripted_triggers" / "te_pa_gen_triggers.txt"
 # The trade advantage part's ends when the checkout's values cannot be read (te_pa_reach_adv_lo, _hi: the coordinator's
 # provisional scale of 2026-11-29, which the raw reading's spread below is for sizing).
 ADV_ENDS_DEFAULT = (-0.10, 0.30)
@@ -883,7 +888,45 @@ def waiting_mirrors(data):
     return sorted(out, key=lambda w: (w[0] or "", w[1]))
 
 
-def movement_readings(data):
+def hostable_types(repo=REPO):
+    """The movement types the host can hold, from the checkout's generated triggers: one te_pa_gen_ma_listed_<type>
+    for each type te_pa_gen_ma_type_do knows (none keyed by a culture or a religion, none cultural or religious). An
+    empty set without the file, so every type held twice counts with the keyed and excluded ones."""
+    path = repo / GEN_TRIGGERS.relative_to(REPO)
+    if not path.exists():
+        return frozenset()
+    return frozenset(re.findall(r"^te_pa_gen_ma_listed_(\w+) = \{", path.read_text(encoding="utf-8-sig"), re.M))
+
+
+def types_held_twice(data, hostable):
+    """{"hostable": [...], "keyed_or_excluded": [...]}, each {"tag", "owner", "type", "ids"}: every country holding two
+    or more movements of one type, a type in `hostable` apart from the rest. The mirror is keyed by type, so a hostable
+    type held twice would give the second movement the first's record (the actor chassis S4's review): expect none.
+    A country is its id, not its tag: two countries can share a tag (the 2026-12-01 run's 1900 save holds two ACE and
+    two SIL), and their movements are not one country's."""
+    groups = collections.defaultdict(list)
+    for m in data.get("movements", {}).values():
+        groups[(m.get("owner"), m.get("type") or "?")].append(m)
+    out = {"hostable": [], "keyed_or_excluded": []}
+    for (owner, mtype), ms in sorted(groups.items(), key=lambda g: (g[1][0].get("tag") or "?", str(g[0][0]), g[0][1])):
+        if len(ms) > 1:
+            out["hostable" if mtype in hostable else "keyed_or_excluded"].append(
+                {"tag": ms[0].get("tag") or "?", "owner": owner, "type": mtype, "ids": sorted(m["id"] for m in ms)})
+    return out
+
+
+def held_twice_lines(data, hostable):
+    """The --movements lines under the table: each country holding two or more movements of one type."""
+    twice = types_held_twice(data, hostable)
+    lines = []
+    for side, label in (("hostable", "hostable (expect none)"), ("keyed_or_excluded", "keyed or excluded")):
+        lines.append(f"Types held twice in a country, {label}: {len(twice[side])}")
+        lines += [f"  {t['tag']} ({t['owner']}) {t['type'].removeprefix('movement_')} x{len(t['ids'])} "
+                  f"({', '.join(str(i) for i in t['ids'])})" for t in twice[side]]
+    return lines
+
+
+def movement_readings(data, hostable=None):
     """[(reading, text)] of the movement actors of one input."""
     actors = movement_actors(data)
     n = len(actors)
@@ -896,6 +939,7 @@ def movement_readings(data):
     conds = collections.Counter(int(v.get("te_pa_cond", 0)) for _, v in actors if v.get("te_pa_turns", 0) > 0)
     postures = collections.Counter(int(v.get("te_pa_posture", 0)) for _, v in actors)
     waiting = waiting_mirrors(data)
+    twice = types_held_twice(data, hostable_types() if hostable is None else hostable)
     rows = [
         ("Date", data.get("date", "?")),
         ("Political movements (with a record)", f"{len(every)} ({n})"),
@@ -917,6 +961,8 @@ def movement_readings(data):
         ("Turns taken", quartiles(vals("te_pa_turns", 0))),
         ("Records waiting (a mirror, no movement of its type)", str(len(waiting))),
         ("Months waited", quartiles([w for _, _, w in waiting if w is not None])),
+        ("Types held twice in a country (hostable / keyed or excluded)",
+         " / ".join(str(len(v)) for v in twice.values())),
     ]
     return rows
 
@@ -1017,6 +1063,9 @@ def main(argv=None):
                 print(f"\n{tag}'s movement actors in {label} ({data.get('date', '?')})")
                 rows = movement_rows(data, tag)
                 print(table(MA_HEADER, rows) if rows else "no movement actors")
+        for label, data in columns:
+            print(f"\n{label} ({data.get('date', '?')})")
+            print("\n".join(held_twice_lines(data, hostable_types())))
     if args.movements_csv:
         header, rows = movement_csv_rows(columns)
         with open(args.movements_csv, "w", newline="", encoding="utf-8") as handle:
@@ -1030,7 +1079,8 @@ def main(argv=None):
             writer.writerow(header)
             writer.writerows(rows)
     if args.json:
-        args.json.write_text(json.dumps(columns[0][1], indent=1), encoding="utf-8")
+        extract = dict(columns[0][1], movement_types_held_twice=types_held_twice(columns[0][1], hostable_types()))
+        args.json.write_text(json.dumps(extract, indent=1), encoding="utf-8")
     return 0
 
 

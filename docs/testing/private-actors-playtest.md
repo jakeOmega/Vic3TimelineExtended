@@ -2483,8 +2483,12 @@ are fine; the scripted-effect count does not change):
     "<save games>/te_qa_fixture_<key>_d19000101.v3" --json <scratch>/extract_soak_1900.json`, then `python3
     scripts/analysis/pa_save_scan.py soak=<scratch>/extract_soak_1900.json --movements --movements-csv
     <scratch>/ma_1900.csv`: movement actors about the save's movements less the cultural, religious and keyed ones, Funds
-    and dues above 0 for every actor that has turned, Connections and Standing inside 0 to 100, and "Records waiting"
-    the types disbanded and not re-formed, their months waited spread from 1 to decades (a record waits whole). Item
+    and dues above 0 for every actor that has turned, Connections and Standing inside 0 to 100, "Records waiting"
+    the types disbanded and not re-formed, their months waited spread from 1 to decades (a record waits whole), and,
+    under the table, "Types held twice in a country, hostable (expect none): 0" (a hostable type held twice would
+    give its second movement the first's record: a finding, with the lines' ids) and the keyed or excluded ones, for
+    the record (22 in the 2026-12-01 run's 1900 save, every one `religious_minority` or `cultural_minority`; the
+    extract's `movement_types_held_twice` holds both). Item
     434's dues against GDP and wages comes from the same save and report.
 446. **The firms against the 1900 run before it.** `python3 scripts/analysis/pa_save_scan.py
     pa5=/home/jakef/src/.vic3te-wave/scratch/pa5/extract_1900.json soak=<scratch>/extract_soak_1900.json` sets the
