@@ -602,7 +602,7 @@ types te_state_panel_widget_types
 
 						te_state_stat_row = {
 							blockoverride "row_icon_texture" {
-								texture = "gfx/interface/icons/state_status_icons/pollution.dds"
+								texture = "gfx/interface/icons/building_icons/building_national_park.dds"
 							}
 							blockoverride "row_label" {
 								text = "[concept_tourism_parks]"
