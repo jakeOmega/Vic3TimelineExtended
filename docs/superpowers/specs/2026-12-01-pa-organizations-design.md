@@ -151,7 +151,7 @@ Each holding is a strength on the record (§ Strength: points bought with Funds,
 
 | Key | What it is | Open at | Ceiling terms (first guesses, mine) |
 |---|---|---|---|
-| `org` | its open body: the Union's locals, a league's branches, a national council's committees | Moderate and Militant; closed while banned or Underground (its strength passes half to `cell`, § 8.5) | 40, ±20 posture; the speech law: Protected Speech +20, Right of Assembly +10, Censorship −10, Outlawed Dissent −20; its archetype's law (the Union's: Right to Associate +20, Corporatized Unions +10, Anti-Strike Laws −10, Combination Acts and the Guild System −20); − rivals' pressure (§ Rivals, a fifth key) |
+| `org` | its open body: the Union's locals, a league's branches, a national council's committees | Moderate and Militant; closed while banned or Underground (its strength passes half to `cell`, § 8.5) | 40, ±20 posture; the speech law: Protected Speech +20, Right of Assembly +10, Censorship −10, Outlawed Dissent −20; its archetype's law (the Union's: Factory Councils and Right to Associate +20, Corporatized Unions +10, Anti-Strike Laws −10, Combination Acts and the Guild System −20); − rivals' pressure (§ Rivals, a fifth key) |
 | `cell` | its secret network | Underground and Armed (and Militant for the Vanguard's left flavor) | 30; + militancy ÷ 5; − 5 a level of the police law above Local Police; − Home Affairs' level × 2 |
 | `arm` | its armed wing | Armed; Militant and up for the Paramilitary flavor, whose militia marches in the open (§ 7.2) | 20; + militancy ÷ 4; − 5 a level of the police law above Local Police; 0 for five years after a conviction (§ 10.5) |
 | `press` | its press | slice D, with the Politics walks' presses (chassis § 7.3) | the firms' press ceiling as it stands |
@@ -729,14 +729,14 @@ The ladder's AI tuning is read from slice A's soak (§ 18): the share of organiz
 
 ## 17. Tick cost
 
-The chassis's soak: about 1,330 movements alive in 1900, 6.9 a country on average and 15 at most (chassis § 6). The founding floor (3%, § 6.1) leaves the organizations a fraction of those (the 1900 soak counts it before slice A merges).
+The movement probe: 1,329 movements alive in 1900 in 194 countries, 6.85 a country on average and 15 at most (`docs/testing/movements-probe.md`). The founding floor (3%, § 6.1) leaves the organizations a fraction of those (the 1900 soak counts it before slice A merges).
 
 - **At the quarter**: about 17 terms read and summed, two counters, one comparison: below a firm's quarter (the firms' Boldness reads nine terms and the strength steps more). The terms that read the movement's activism and support are read once into scopes.
 - **At the turn**: one goal, one verb; the attack on civilians iterates one state's pops only when it fires.
 - **Monthly**: the uprising check (`civil_war ?= { }`) on each organization in the chassis's existing walk; the tolerance clock only while a window is open.
 - **At the country's quarter**: one AI action, reading its organizations' rows.
 
-The S4 soak's speed (0.62 s a game day) is the baseline; slice A's soak runs the same fixture and reports the change, and a slowdown above 3% is a finding to fix before merge.
+The chassis's last soak's speed (0.62 s a game day over 1838 to 1900, chassis § 8) is the baseline, or S4's soak once it has run; slice A's soak runs the same fixture and reports the change, and a slowdown above 3% is a finding to fix before merge.
 
 ## 18. Build order and slices (coordinator, decision 10)
 
