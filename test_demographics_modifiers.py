@@ -302,6 +302,18 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
                          institution_impact=1.0)
         self.assertLessEqual(sum(laws[t] for t in P.MORTALITY_TYPES["work"]), -0.5 + 1e-9)
 
+    def test_the_work_hover_names_every_safety_source(self):
+        """The review of #2234 stage 3: the Work hover's Safety lore lists where the factor comes from, so every
+        technology and law that carries a work-safety line is named there by its loc key (from era 3 a player sees
+        the factor below 1 from Dynamite, Electrical Generation and Steel Railway Cars)."""
+        loc = (ROOT / "localization" / "english" / "te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        hover = re.search(r'(?m)^ te_demog_st_dc_work_tt:0 "(.*)"', loc).group(1)
+        lore = hover[hover.rindex("#lore"):]
+        for c in self.carriers:
+            if c.type == P.SAFETY_TYPES["work"]:
+                with self.subTest(source=c.key):
+                    self.assertIn(f"${c.key}$", lore)
+
     def test_policing_and_criminal_justice_lower_deaths_from_violence(self):
         """Accidents and violence (2026-10-16): every police law but No Police lowers the cause a level of the Ministry of
         Public Safety (its institution_modifier, so a law with the Ministry at 0 gives nothing: owner, the review of
