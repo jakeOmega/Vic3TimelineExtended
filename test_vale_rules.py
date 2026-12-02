@@ -34,9 +34,15 @@ class FixtureTests(unittest.TestCase):
     def setUpClass(cls):
         cls.rules, cls.unsupported = vr.load_all(STYLES)
 
-    def test_every_vendored_rule_loads(self):
-        self.assertEqual(self.unsupported, [], self.unsupported)
-        self.assertEqual(len(self.rules), 38)
+    def test_every_vendored_rule_loads_or_is_off(self):
+        # Every rule file SOURCE.json lists loads, or (upstream syntax Python can't compile) is switched off in
+        # the table: the monthly sync takes such a rule in as `off` rather than failing CI.
+        vendored = sum(len(json.loads((p / "SOURCE.json").read_text(encoding="utf-8"))["files"])
+                       for p in STYLES.iterdir() if (p / "SOURCE.json").exists())
+        self.assertEqual(len(self.rules) + len(self.unsupported), vendored)
+        table = vr.load_table()["rules"]
+        for item in self.unsupported:
+            self.assertEqual(table.get(item.name, {}).get("state"), "off", f"{item.name}: {item.reason}")
 
     def test_aitells_fixtures(self):
         mismatches = []

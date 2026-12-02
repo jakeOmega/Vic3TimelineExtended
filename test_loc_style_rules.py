@@ -14,10 +14,22 @@ class TableTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.table = vr.load_table()
-        cls.rules, _ = vr.load_all()
+        cls.rules, cls.unsupported = vr.load_all()
 
     def test_table_covers_every_rule(self):
-        self.assertEqual(sorted(self.table["rules"]), sorted(self.rules))
+        self.assertEqual(sorted(self.table["rules"]), sorted([*self.rules, *(u.name for u in self.unsupported)]))
+
+    def test_exceptions_written_for_the_vendored_rule(self):
+        """A rule's local exceptions were written against one version of it. When the monthly sync takes in a
+        new version, its upstream_blob stays the old one, and this fails until someone rechecks the exceptions
+        and moves the blob (docs/guides/loc_ai_tells_monthly.md)."""
+        import json
+        for name, entry in self.table["rules"].items():
+            if entry.get("exceptions"):
+                package, rule = name.split(".", 1)
+                source = json.loads((vr.STYLES_DIR / package / "SOURCE.json").read_text(encoding="utf-8"))
+                self.assertEqual(entry.get("upstream_blob"), source["files"].get(f"{rule}.yml"),
+                                 f"{name}: recheck its exceptions against the new rule, then set upstream_blob")
 
     def test_states_are_known(self):
         for name, entry in self.table["rules"].items():
