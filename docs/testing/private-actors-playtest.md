@@ -2641,17 +2641,17 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     of hiding". Each writes a `TE_ORG_STAGE` line (`why=2`, then `why=5`) while the game has logged fewer than 20.
     `stop`.
 
-### Organizations A1b: the state's actions, the requests, the stage events and the AI's handling (items 459 to 466; 2026-12-02)
+### Organizations A1b: the state's actions, the requests, the stage events and the AI's handling (items 460 to 467; 2026-12-02)
 
 Slice A1b of the organizations design (private_actors.md § Organizations): the state's actions against an organization,
 the requests, Rally, political violence, the posture's buttons, the two stage events, the alerts and an AI government's
 quarter. As for A1a, every reading needs **the debug host's build** (§ pa6 S4 says how to make it and put `main` back),
 on `main` with A1b merged. The setups are the builder's (`/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/`, outside the repository, written by `make_setups.py`
 beside them), each given at `start`; each logs `TE_A1B` lines, a 0 printed as a literal and codes 1 yes / 2 no. One
-session serves items 459 to 465: `python3 -m game_qa start --as <a tag whose labor organization reads stage 1 or 2 in
+session serves items 460 to 466: `python3 -m game_qa start --as <a tag whose labor organization reads stage 1 or 2 in
 item 454's save> --save te_qa_fixture_<the soak's key>_d19000101 --setup pa7a1b_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_read.txt --setup pa7a1b_protected=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_protected.txt --setup pa7a1b_outlawed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_outlawed.txt --setup pa7a1b_ban=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ban.txt --setup pa7a1b_armed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_armed.txt --setup pa7a1b_prosecute=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_prosecute.txt --setup pa7a1b_verdict=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_verdict.txt --setup pa7a1b_em_on=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_on.txt --setup pa7a1b_em_off=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_off.txt --setup pa7a1b_country=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_country.txt --setup pa7a1b_arms=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_arms.txt --setup pa7a1b_breach=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_breach.txt --setup pa7a1b_ev1=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev1.txt --setup pa7a1b_ev2=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev2.txt --setup pa7a1b_ai=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ai.txt`, `enter-game`, `advance 31`.
 
-459. **Each action greys and prices by law.** `run-setup pa7a1b_read`: `org` lines, then the stage (1 or 2), the
+460. **Each action greys and prices by law.** `run-setup pa7a1b_read`: `org` lines, then the stage (1 or 2), the
     marks (all 2), `expose` (the hover's sum for the country's laws), `case_chance`, `terms_value`, the three prices
     (hold and open 20 or more, arms 30 or more; higher with militancy and Grievance) and the tests: at an open stage
     `can_inquiry=1`, `can_recognize=1` (the Union, not banned), `can_ban=1`, `can_prosecute=1`, `can_sweep=2`,
@@ -2662,31 +2662,31 @@ item 454's save> --save te_qa_fixture_<the soak's key>_d19000101 --setup pa7a1b_
     under each law and crop the Requests and The State's Actions sections: the greyed buttons' hovers name the failing
     condition, crossed; Ban It's hover gives the legitimacy for the law in force (15, then none); the exposure line and its
     hover. The owner looks at both pictures.
-460. **A ban forces Underground; an Armed organization stays Armed.** `run-setup pa7a1b_ban`: `before stage` 1 or 2,
+461. **A ban forces Underground; an Armed organization stays Armed.** `run-setup pa7a1b_ban`: `before stage` 1 or 2,
     after `stage=3`, `banned=1`, `backlash=1`, `org=0` and `cell` up (A1a's move), `fv` half of before, `recog=2`; the
     country `te_pa_osa_ban_legit` 1 under Censorship or the freer laws (2 under Outlawed Dissent), `te_pa_c_banned_n=1`;
     the ledger's "is banned by the government" and its stage line, "goes underground (banned; …)". Then reload the
     session's save (or a fresh session), `run-setup pa7a1b_armed` (`stage=4`) and `run-setup pa7a1b_ban`: `before
     stage=4`, after `stage=4` and `banned=1`: the floor leaves an Armed organization as it is, with no stage line.
-461. **Prosecution and its verdicts.** On an organization at stage 1 or 2: `run-setup pa7a1b_prosecute` (`case=1`,
+462. **Prosecution and its verdicts.** On an organization at stage 1 or 2: `run-setup pa7a1b_prosecute` (`case=1`,
     `case_end` the current month, the chance printed), `advance 31`, `run-setup pa7a1b_verdict`: `case=2` and either
     `convicted=1` with `org` and `cell` halved and `arm=0`, ledger "has its leaders convicted" and the feed notice "Its
     Leaders Convicted"; or `immune=1`, ledger "has its leaders acquitted" and "Its Leaders Acquitted". Both raise
     Grievance by 1. Run it a few times from the same save for both verdicts against `case_chance`.
-462. **Emergency Measures set and lifted in one month cost and gain nothing.** On an Armed organization
+463. **Emergency Measures set and lifted in one month cost and gain nothing.** On an Armed organization
     (`pa7a1b_armed`): `run-setup pa7a1b_country` (note `free_authority`, `legitimacy`), `run-setup pa7a1b_em_on`
     (`em_set=1`, `em_in_force=2`), `run-setup pa7a1b_em_off` (`em_set=2`), `advance 31`, `run-setup pa7a1b_country`:
     `te_pa_osa_em_auth=2`, `te_pa_osa_em_legit=2`, `te_pa_c_emergency=0`; authority and legitimacy as the month's own
     drift has them, no Emergency Measures line in either breakdown. Then `pa7a1b_em_on` alone and `advance 62`: from the
     month after, `em_in_force=1`, `te_pa_osa_em_auth=1`, the authority line in the breakdown (150), and
     `te_pa_osa_em_legit` under Right of Assembly or Protected Speech.
-463. **Lay Down Arms and its breach.** `run-setup pa7a1b_armed` (Favor 100), `run-setup pa7a1b_arms`: `stage=2` (3 if
+464. **Lay Down Arms and its breach.** `run-setup pa7a1b_armed` (Favor 100), `run-setup pa7a1b_arms`: `stage=2` (3 if
     banned), `arm=0`, `pledge=1`, `deal_until` 60 months on, `fv` down by `price_arms`; the ledger's "lays down its arms
     at the government's request, for N Favor". Then `run-setup pa7a1b_breach` (Prosecute while the pledge holds):
     `pledge=2`, `griev` up 2, `fv` down 30, `outrage` 15 or more, `broke_month` now; ledger "has the amnesty's pledge
     broken by the government". The Prosecute button's hover before it, with the pledge running, opens on the red breach
     line.
-464. **The two events.** From stage 2: `run-setup pa7a1b_ev1`: the popup "Gone Underground" with the organization's
+465. **The two events.** From stage 2: `run-setup pa7a1b_ev1`: the popup "Gone Underground" with the organization's
     movement named, a description that opens on its largest term, the Union's flavor (the committee's instructions, a
     list), the picture, and four options: Open an Inquiry, Offer Terms (open: it is underground now, holds no
     pledge and has had no offer), Ban It, Let It Be (the default). Take Ban It: the ledger's "is banned". From
@@ -2695,13 +2695,13 @@ item 454's save> --save te_qa_fixture_<the soak's key>_d19000101 --setup pa7a1b_
     Crop each with an option's hover. Then advance: the red alert "An Organization Under Arms" on the top bar; a click
     opens the Private Actors tab; the yellow "An Organization Gone Underground" shows for three months after `ev1` while
     none is Armed. The owner reads both events' text.
-465. **The AI quarter after a year.** `advance 365`, `run-setup pa7a1b_ai`: a line each AI organization, with its
+466. **The AI quarter after a year.** `advance 365`, `run-setup pa7a1b_ai`: a line each AI organization, with its
     posture, `ig_gov`, `suppressed` and `ai_supp` (1 only where the posture is −1 and the speech law is not Protected
     Speech), and the marks the quarter's actions left. In the soak's probe (`ai_probe_report.py`, Z4): the
     `n_org_*` counters above 0 where AI organizations reached Militant or beyond; `grep -a "TE_SELF_CHECK [A-Z]*
     org_ai_suppress"` gives OK, or BROKEN with the Self-checks table's fallback. No AI country under Dirigisme holds a
     Favored organization (`posture=1` with Dirigisme: none).
-466. **The row's chips and the posture's buttons.** In item 459's session after `pa7a1b_ban`: the labor row's second
+467. **The row's chips and the posture's buttons.** In item 460's session after `pa7a1b_ban`: the labor row's second
     line reads "Banned" in the dues line's place, with its hover; on the page, the three posture buttons under the
     posture line (the one in force greyed) and "Its movement: …" beside it; a posture set by hand and back within a
     month buys nothing (the Favor line, Connections and militancy as before). `stop`.
