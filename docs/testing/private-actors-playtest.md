@@ -2821,12 +2821,19 @@ printed as a literal and codes 1 yes / 2 no.
 The cases are the soak's (item 454): its 1900 save, `te_qa_fixture_d5105e6304fc_d19000101`, holds 40 Unions (16
 Moderate, 19 Militant, 5 Underground, none Armed). **Session 1, as Britain**, whose Union is Militant (stage 2) at
 militancy 36.6, with the posture its AI left (Restrained, −1) and repression 5, serves items 460 to 464, the first event
-of 465 and 467: `python3 -m game_qa start --as GBR --save te_qa_fixture_d5105e6304fc_d19000101 --setup pa7a1b_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_read.txt --setup pa7a1b_protected=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_protected.txt --setup pa7a1b_outlawed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_outlawed.txt --setup pa7a1b_ban=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ban.txt --setup pa7a1b_armed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_armed.txt --setup pa7a1b_prosecute=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_prosecute.txt --setup pa7a1b_verdict=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_verdict.txt --setup pa7a1b_em_on=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_on.txt --setup pa7a1b_em_off=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_off.txt --setup pa7a1b_country=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_country.txt --setup pa7a1b_arms=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_arms.txt --setup pa7a1b_breach=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_breach.txt --setup pa7a1b_ev1=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev1.txt --setup pa7a1b_ev2=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev2.txt --setup pa7a1b_ai=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ai.txt`, `enter-game`,
+of 465 and 467: `python3 -m game_qa start --as GBR --save te_qa_fixture_d5105e6304fc_d19000101 --setup pa7a1b_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_read.txt --setup pa7a1b_protected=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_protected.txt --setup pa7a1b_outlawed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_outlawed.txt --setup pa7a1b_ban=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ban.txt --setup pa7a1b_armed=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_armed.txt --setup pa7a1b_prosecute=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_prosecute.txt --setup pa7a1b_verdict=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_verdict.txt --setup pa7a1b_em_on=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_on.txt --setup pa7a1b_em_off=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_em_off.txt --setup pa7a1b_country=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_country.txt --setup pa7a1b_arms=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_arms.txt --setup pa7a1b_breach=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_breach.txt --setup pa7a1b_breach_sweep=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_breach_sweep.txt --setup pa7a1b_free_auth=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_free_auth.txt --setup pa7a1b_favor=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_favor.txt --setup pa7a1b_ev1=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev1.txt --setup pa7a1b_ev2=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ev2.txt --setup pa7a1b_ai=/home/jakef/src/.vic3te-wave/scratch/pa7/a1b/setups/pa7a1b_ai.txt`, `enter-game`,
 `advance 31`. **Session 2, as Denmark** (`--as DEN`, the same save and setups), whose Union is Underground (stage 3) with
 a network of 5 to 7.5 and no open body, serves the rest of 465: the second event from a real Underground, the yellow
 alert, and Offer Terms. Chile (`CHL`) and Malaya (`MYS`) are Underground too, should Denmark's Union have moved by the
 session's first month. Britain's posture is not the default, so session 1's exposure includes the Restrained term (+10)
 until a posture is set by hand.
+
+The order session 1 can take in one game (corrected from the sessions of 2026-12-02): 460; 462 (an acquittal leaves the
+organization immune from Prosecute for five years); 461, with 467 read after its first ban; `run-setup
+pa7a1b_free_auth` and `advance 1` (Britain had 58 authority free, and 463 needs 150 and 464's Sweep 100); 463; 464,
+whose breach is then the Sweep. 465's first event needs the Union at stage 2, which items 461 to 464 leave behind: it
+takes a fresh session as Britain (on 2026-12-02 session E ran both events there, `pa7a1b_ev2` raising the Union from
+the Underground `pa7a1b_ev1` left to Armed).
 
 460. **Each action greys and prices by law.** `run-setup pa7a1b_read`: `org` lines, then the stage (1 or 2), the
     marks (all 2), `expose` (the hover's sum for the country's laws), `case_chance`, `terms_value`, the three prices
@@ -2838,13 +2845,33 @@ until a posture is set by hand.
     (`view set:com_open_window=te_systems_window then set:te_systems_window_tab=private_actors`, the labor row's arrow)
     under each law and crop the Requests and The State's Actions sections: the greyed buttons' hovers name the failing
     condition, crossed; Ban It's hover gives the legitimacy for the law in force (15, then none); the exposure line and its
-    hover. The owner looks at both pictures.
+    hover. The owner looks at both pictures. **Read on 2026-12-02, held** (session D, run `20261202T151614Z` under
+    `/mnt/d/vic3_qa_backups/runs/`, the debug host's build of `main` at `c0e7975fa`, as Britain, the soak's 1900 save):
+    Britain's Union at stage 2, militancy 36.5, Favor 5.2, Grievance 0, under its own speech law (`speech=3`):
+    `expose=17`, `case_chance=47`, `terms_value=61`, `price_hold=35`, `price_open=35`, `price_arms=52`,
+    `ban_legit_each=8`; `can_inquiry=1`, `can_recognize=1`, `can_ban=1`, `can_prosecute=1`, `can_sweep=2`,
+    `can_terms=2`, `can_open=2`, `can_arms=2`, `can_hold=2` (Favor 5.2 against 35), `can_em=2`. After
+    `pa7a1b_protected`: `speech=4`, `expose=12`, `ban_legit_each=15`. After `pa7a1b_outlawed`: `speech=1`,
+    `expose=27`, `ban_legit_each=0`: 15 lower under Protected Speech than under Outlawed Dissent. Not read: the
+    buttons' hovers under each law (not cropped).
 461. **A ban forces Underground; an Armed organization stays Armed.** `run-setup pa7a1b_ban`: `before stage` 1 or 2,
     after `stage=3`, `banned=1`, `backlash=1`, `org=0` and `cell` up (A1a's move), `fv` half of before, `recog=2`; the
     country `te_pa_osa_ban_legit` 1 under Censorship or the freer laws (2 under Outlawed Dissent), `te_pa_c_banned_n=1`;
     the ledger's "is banned by the government" and its stage line, "goes underground (banned; …)". Then reload the
     session's save (or a fresh session), `run-setup pa7a1b_armed` (`stage=4`) and `run-setup pa7a1b_ban`: `before
     stage=4`, after `stage=4` and `banned=1`: the floor leaves an Armed organization as it is, with no stage line.
+    Where the session goes on without the reload (as on 2026-12-02), the organization is banned already, and the
+    setup's direct second ban halves Favor again (100 to 50), which play cannot do: Ban It is closed on a banned
+    organization (`can_ban=2`). Read that halving as the setup's, not the rule's, and `run-setup pa7a1b_favor` after it
+    (Favor set to 100, nothing else). **Read on 2026-12-02, held** (session D): `pa7a1b_ban` at stage 2 under Outlawed
+    Dissent: after `stage=3`, `banned=1`, `backlash=1`, `org=0`, `cell=28.1` (half of 56.2), `fv` 5.2 to 2.6,
+    `te_pa_c_banned_n=1`, `te_pa_osa_ban_legit=2` (none under Outlawed Dissent), `te_pa_c_under_month=22802`; the log's
+    `TE_ORG_STAGE type=21 country=GBR arch=1 from=2 to=3 why=2 mil=47.4 … org=56.2>0.0 cell=0.0>28.1`; Recent on the
+    page "goes underground (banned; militancy 47)" and "is banned by the government" (`crop_13_page_banned.png`, item
+    467). Then `can_ban=2`, `can_lift=1`, `can_recognize=2`, `can_terms=1`. After `pa7a1b_armed` (stage 4, `arm` 0 to
+    10, Favor 100) and `pa7a1b_ban` again, with no reload: `stage=4` before and after, no stage line (Favor 100 to 50,
+    the setup's doing). In session E (run `20261202T152557Z`), "Ban it outright." taken in the event under Right of
+    Assembly: `banned=1`, `backlash=1`, `fv` 5.2 to 2.6, `te_pa_c_ban_legit=8`.
 462. **Prosecution and its verdicts.** On an organization at stage 1 or 2: `run-setup pa7a1b_prosecute` (`case=1`,
     `case_end` the current month, the chance printed), `advance 31`, `run-setup pa7a1b_verdict`: `case=2` and either
     `convicted=1` with `org` and `cell` halved and `arm=0`, ledger "has its leaders convicted" and the feed notice "Its
@@ -2852,20 +2879,50 @@ until a posture is set by hand.
     Grievance by 1. Run it a few times from the same save for both verdicts against `case_chance`. A convicted Armed
     organization (`pa7a1b_armed` first) reads `arm=0` for five years and its seed, `arm=10`, from the first quarter
     after, with no ledger line (the wing re-forms quietly); the arithmetic is `test_pa_osa.py`'s, so this is read in a
-    soak's later year, not waited for.
+    soak's later year, not waited for. An acquittal leaves the organization immune from Prosecute for five years, so
+    item 464's Prosecute breach cannot follow it in the same game. **Read on 2026-12-02, held for an acquittal**
+    (session D): `pa7a1b_prosecute`: `case=1`, `case_end=22801`, chance 47. After `advance 31`, `pa7a1b_verdict`:
+    `case=2`, `immune=1`, `convicted=2`, Grievance 0 to 1.0, `org` 57.5 to 56.2 (a quarter's wear). Then
+    `can_prosecute=2`, prices 41, 41 and 61 (Grievance in the price), `terms_value=50`. The ledger read "The Union of
+    Trades has its leaders prosecuted (the government's chance 47%)" and "The Union of Trades has its leaders
+    acquitted, and cannot be prosecuted for five years" (`crop_13_page_banned.png`); the page read "Acquitted: no case
+    against it for 59 months". Not read: a conviction (not seen), the feed notice.
 463. **Emergency Measures set and lifted in one month cost and gain nothing.** On an Armed organization
-    (`pa7a1b_armed`): `run-setup pa7a1b_country` (note `free_authority`, `legitimacy`), `run-setup pa7a1b_em_on`
+    (`pa7a1b_armed`), in a country with 150 authority free (`can_em=1` in `pa7a1b_read`). Britain had 58 on 2026-12-02,
+    so first `run-setup pa7a1b_free_auth` and `advance 1`: it adds the mod's `te_authority_boost` ("Cabinet Authority
+    Asserted", `country_authority_add = 100` and nothing else) untimed at multiplier 3, so 300 authority for the rest of
+    the session, counted from the next day, and changes nothing else this item reads (legitimacy, the Emergency
+    Measures modifiers and stamps). It logs `boost_before` (2 unless an event already gave one) and
+    `free_authority_before`; from the next day every `free_authority` reading is 300 above the country's own (subtract
+    300 to compare), and the authority breakdown carries the setup's +300 line beside any Emergency Measures line.
+    Then: `run-setup pa7a1b_country` (note `free_authority`, about 300 above `free_authority_before`, `can_em=1`, and
+    `legitimacy`), `run-setup pa7a1b_em_on`
     (`em_set=1`, `em_in_force=2`), `run-setup pa7a1b_em_off` (`em_set=2`), `advance 31`, `run-setup pa7a1b_country`:
     `te_pa_osa_em_auth=2`, `te_pa_osa_em_legit=2`, `te_pa_c_emergency=0`; authority and legitimacy as the month's own
     drift has them, no Emergency Measures line in either breakdown. Then `pa7a1b_em_on` alone and `advance 62`: from the
     month after, `em_in_force=1`, `te_pa_osa_em_auth=1`, the authority line in the breakdown (150), and
-    `te_pa_osa_em_legit` under Right of Assembly or Protected Speech.
+    `te_pa_osa_em_legit` under Right of Assembly or Protected Speech. **Not exercised on 2026-12-02** (session D):
+    `pa7a1b_em_on` read `can_em=2`: Britain had 58 authority free against the 150 it needs (`te_pa_c_armed_n=1`), so
+    nothing was set (`em_set=2` throughout, `te_pa_c_emergency=0`). `pa7a1b_free_auth` is the setup it lacked; to
+    read.
 464. **Lay Down Arms and its breach.** `run-setup pa7a1b_armed` (Favor 100), `run-setup pa7a1b_arms`: `stage=2` (3 if
     banned), `arm=0`, `pledge=1`, `deal_until` 60 months on, `fv` down by `price_arms`; the ledger's "lays down its arms
-    at the government's request, for N Favor". Then `run-setup pa7a1b_breach` (Prosecute while the pledge holds):
+    at the government's request, for N Favor". Then the breach, by one of two acts. Prosecute only in a game with no
+    verdict before it: after item 462's acquittal the organization is immune for five years and Prosecute is closed
+    (2026-12-02). There, `run-setup pa7a1b_breach` (Prosecute while the pledge holds). In session 1, after 462, the
+    Sweep breaks the pledge instead: `run-setup pa7a1b_breach_sweep`. A Sweep needs the organization Underground or
+    Armed (Lay Down Arms leaves a banned one Underground, as session 1's is after 461), a holding exposed in the last
+    three years or Emergency Measures in force, and 100 authority free (463's `pa7a1b_free_auth`). Where neither an
+    exposure nor the measures open it, the setup first stamps the network exposed this month (`planted=1`: the stamp an
+    exposure roll writes, with no ledger line); with 463's measures still in force it reads `planted=2`. Either act:
     `pledge=2`, `griev` up 2, `fv` down 30, `outrage` 15 or more, `broke_month` now; ledger "has the amnesty's pledge
-    broken by the government". The Prosecute button's hover before it, with the pledge running, opens on the red breach
-    line.
+    broken by the government". The Sweep adds its own: `sweep=1`, its cut to the network (30, 45 under Emergency
+    Measures) and its ledger line. The act's button's hover before it (Prosecute's, or Sweep's once it is open), with
+    the pledge running, opens on the red breach line. **Read on 2026-12-02 in part: the request read and held, the
+    breach not exercised** (session D): `pa7a1b_armed` (Favor 100), `pa7a1b_arms`: `price_arms=61`, `fv` 100 to 39,
+    `stage` 4 to 3 (banned, so Underground), `arm=0`, `pledge=1`, `deal_until=22863` (60 months on); `TE_ORG_STAGE …
+    from=4 to=3 why=5`. `pa7a1b_breach` changed nothing (`pledge=1` after): its Prosecute was closed because the
+    organization was immune from item 462's acquittal. Not read: the breach, the request's ledger line and the hover.
 465. **The two events, the alerts and Offer Terms.** Session 1, Britain's Union at stage 2: `run-setup pa7a1b_ev1`:
     the popup "Gone Underground" with the organization's movement named, a description that opens on its largest term,
     the Union's flavor (the committee's instructions, a list), the picture, and four options: Open an Inquiry, Offer
@@ -2883,7 +2940,22 @@ until a posture is set by hand.
     `europenorthamerica_springtime_of_nations` on "Under Arms", chosen by vanilla's own uses (radicals and anarchists
     organizing; armed revolutionaries in the streets); each should read as the 1840s to 1900s, with no one country's
     uniforms, and with what it shows in the left half, clear of the text panel. One that does not is a picture to
-    replace.
+    replace. **Read on 2026-12-02 in part: the two events read and held; Offer Terms and the alerts' clicks not**
+    (session E, run `20261202T152557Z`, a fresh session as Britain, its Union at stage 2): `pa7a1b_ev1` raised it to
+    Underground by the readings (`TE_ORG_STAGE … from=2 to=3 why=1 … org=57.5>0.0 cell=0.0>28.7`) and `te_pa_org.1`
+    was pending with four options. The popup (`crop_04_event_underground.png`): "Gone Underground", "Event in Home
+    Counties"; the description opens "Its leaders are bold, and they do not rule out force.", then "The organization of
+    the Labor Movement has gone underground. …"; the Union's flavor (the central committee's instructions, a list);
+    options "Open an inquiry. We need to know who runs it now.", "Offer them terms before this goes any further.", "Ban
+    it outright.", "Leave it be for now." (the default, ticked). The picture: a crowd around an equestrian statue in a
+    nineteenth-century square, a speaker on the plinth, in the left half (item 472). "Ban it outright." was taken (item
+    461's reading). Then `pa7a1b_ev2` in the same session (`TE_ORG_STAGE … from=3 to=4 why=1 … arm=0.0>10.0`) and
+    `te_pa_org.2` pending with four options (`crop_06_event_arms.png`): "Under Arms"; the same opening sentence (item
+    473), then "The organization of the Labor Movement has taken up arms. …"; the Union's flavor (the brother's words);
+    options "Order a sweep of its network." (greyed), "Declare emergency measures." (greyed), "Offer them terms to put
+    the weapons down." (live), "We will not act yet." (the default, ticked). The picture: men with muskets and a sabre
+    on a barricade, 1848 in dress, in the left half, no country's uniforms. "We will not act yet." was taken. Not read:
+    Offer Terms and its answer, the alerts and their clicks, the greyed options' hovers, and session 2 (Denmark).
 466. **The AI quarter after a year.** `advance 365`, `run-setup pa7a1b_ai`: a line each AI organization, with its
     posture, `ig_gov`, `suppressed` and `ai_supp` (1 only where the posture is −1, the speech law is not Protected
     Speech and the country had 100 authority free when it was placed; never on an organization frozen in an uprising), and the marks the quarter's actions left. In the soak's probe (`ai_probe_report.py`, Z5): the
@@ -2893,17 +2965,32 @@ until a posture is set by hand.
     strongest in government, under Dirigisme or not. The soak's seven Unions in government at militancy 0 (LAN,
     CUB, FIN, LIB, HAI, SWE, OMA) read `ig_gov=1`: the quarter may have recognized them, and has banned, prosecuted or
     swept none. An organization with `pledge=1` reads `case=2`, and Z5's `n_org_breach` is 0: an AI government keeps
-    the pledges it gives.
+    the pledges it gives. **Not exercised on 2026-12-02**: neither session ran a year (session D two game months,
+    session E its first days); to read in a session or soak that runs one. Sessions D and E logged the AI posture's
+    script error fixed since (`is_strongest_ig_in_government` asked of a group outside government: nine lines in D,
+    one in E, all from `te_pa_org_ai_posture`): the next reading's `error.log` has none.
 467. **The row's chips and the posture's buttons.** In item 460's session after `pa7a1b_ban`: the labor row's second
     line reads "Banned" in the dues line's place, with its hover; on the page, the three posture buttons under the
     posture line (the one in force greyed) and "Its movement: …" beside it; a posture set by hand and back within a
-    month buys nothing (the Favor line, Connections and militancy as before). `stop`.
+    month buys nothing (the Favor line, Connections and militancy as before). `stop`. **Read on 2026-12-02 in part**
+    (session D): after the ban the labor row's second line read "Banned" in the dues line's place and its stage
+    "Undergro…" (cut, item 468) over "Militancy 47" (`shot_05.png`, `crop_07_tab_icons.png`). The page
+    (`crop_13_page_banned.png`, `shot_11.png`): "Posture: Restrained" with the three buttons Favor, Tolerate, Restrain;
+    "Its movement: neither bolstered nor suppressed"; Organization: "Name: British Union of Trades", "Kind: Union",
+    "Stage: Underground" with its icon, "Militancy: 47"; Holdings with their icons: "Union locals: none", the cells and
+    the militia "a secret, its strength unknown"; Requests ("Favor: 2"): Industrial Truce, Come Into the Open, Lay Down
+    Arms; The State's Actions: "Chance of exposure: 27% a year", "Acquitted: no case against it for 59 months", and the
+    buttons Open an Inquiry (live), Prosecute (greyed), Recognize (greyed), Lift the Ban (live), Sweep (greyed), Offer
+    Terms (live); Recent: the four lines in order (goes underground (banned; militancy 47); is banned by the
+    government; has its leaders acquitted; has its leaders prosecuted). The page had updated at once after the ban (item
+    471). Not read: the chips' hovers, and a posture set by hand and back.
 
-### Seen in the sessions of 2026-12-02 and not yet fixed (items 468 to 471)
+### Seen in the sessions of 2026-12-02 and not yet fixed (items 468 to 473)
 
 Open items from the readings of items 453 to 458 (run `20261202T133143Z`, the debug host's build of `main` at
-`479d1016d`, as Britain, the soak's 1900 save; pictures in the run folder under `/mnt/d/vic3_qa_backups/runs/`). Each
-says what was seen and where; an item is closed by a reading that shows it gone.
+`479d1016d`, as Britain, the soak's 1900 save; pictures in the run folder under `/mnt/d/vic3_qa_backups/runs/`), and
+472 and 473 from those of items 460 to 467 (sessions D and E, runs `20261202T151614Z` and `20261202T152557Z`, `main`
+at `c0e7975fa`). Each says what was seen and where; an item is closed by a reading that shows it gone.
 
 468. **The organization's name and the stage word are cut.** The labor row's first line read "British Union of Tr …"
     and, after the forced fall, its stage cell "Undergro…", each with an ellipsis, in the narrow layout and in the
@@ -2934,4 +3021,17 @@ says what was seen and where; an item is closed by a reading that shows it gone.
     467) should show a Ban's click update the row and the page at once. A1b's review (2026-12-02): every effect a
     button of the page or a stage event's option runs ends in the row's sync (`test_pa_org.py`,
     `test_every_click_syncs_the_organizations_row`), so only a setup's direct call lags; the reading of 461 and 467
-    closes it.
+    closes it. **Read on 2026-12-02, closed** (session D, items 461 and 467): after `pa7a1b_ban`, which runs Ban It's
+    own effect (`te_pa_osa_ban`, ending in the row's sync), the row read "Banned" and the page Underground at once
+    (`shot_05.png`, `crop_13_page_banned.png`). The setup called the button's effect; the button itself was not
+    clicked.
+472. **The "Gone Underground" picture shows a public rally more than a body going into hiding.** Vanilla's
+    `europenorthamerica_political_extremism` on `te_pa_org.1` (`crop_04_event_underground.png`, item 465, session E):
+    a crowd around an equestrian statue in a nineteenth-century square, a speaker on the plinth, in the left half.
+    The owner looks; a picture to replace if they agree. ("Under Arms", vanilla's
+    `europenorthamerica_springtime_of_nations`, was seen as men with muskets and a sabre on a barricade, 1848 in
+    dress, in the left half, no country's uniforms, `crop_06_event_arms.png`; the owner looks at it too.)
+473. **Both stage events opened on the same cause sentence in one session.** "Gone Underground" and "Under Arms"
+    each opened "Its leaders are bold, and they do not rule out force." (`crop_04_event_underground.png`,
+    `crop_06_event_arms.png`, item 465, session E): each description opens on the organization's largest term, and the
+    same term led both times, as designed. Noted for the owner's read of the two events' text.
