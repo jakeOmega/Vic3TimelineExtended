@@ -242,6 +242,14 @@ A third power backs the issuer's demand in a running crisis (design `docs/superp
 139. **The AI backs, in a new game.** In an observer run from a new game, `TE_NUCLEAR: type=crisis_backed` lines name AI backers within a few crises, mostly rivals of the target, and `type=backing_end` lines follow each close. No AI backs a crisis whose issuer bluffs.
 140. **The AI in a running save.** In a save from before this change, with a crisis an armed AI would back running for a few months, do any `type=crisis_backed` lines name an AI whose Nuclear Weapons entry was already active? None is the expected engine behavior (the entry took its buttons at activation); the owner accepted it. Note which.
 
+## An enemy that can answer (2026-12-02)
+
+From a taboo of 30 the AI strikes an enemy able to answer first only to disarm it or in a war for its survival it is losing, and that a tenth as often; `nd_enemy_threatens_existence` no longer holds in a war the enemy is losing to us (`nuclear_crisis_design.md` §0.22). No new engine fact: the weekly list reuses `nd_log_strike_eligibility`'s loop and `nd_guarantor_store_survivors`'s save-and-clear of `scope:nd_sv_enemy`.
+
+141. **Observer run.** In a long observer run, `nuclear_observer_report.py`'s first uses on an armed victim at a taboo of 30 or more should be few, each either a Forces salvo (`type=salvo`, mission 2) on a power of one or two warheads or a strike by a country losing a war for its survival. `action=strike_eligible` lines against armed enemies above 30 should be rare. Note every first use on an armed victim above 30 with the taboo, the victim's arsenal and the war's state.
+142. **A disarming salvo.** Console the taboo to 40 and an armed AI at war with a one-warhead power under Central Authorization, with no ICBMs, submarines or missile defense: within a week its `nd_ai_disarmable` list (save file, or a debug event's `[GetVariableList…]`) names the enemy. If it strikes, the salvo is Forces with 2 or 3 warheads, not Leadership and not a single city strike. Give the enemy a second warhead or radar and missile defense: it drops off the list the next week.
+143. **Existential Deterrence while winning.** As a player under Existential Deterrence, at war with an enemy that holds an annexation goal against you: both strike actions are allowed while the war is even, and greyed on "Our nuclear doctrine permits using them against this enemy now" once the enemy is losing to you (a quarter of its land occupied, say). The doctrine choice's tooltip reads "...means to annex or subjugate us and is not losing the war...".
+
 ## Self-checks
 
 | Line | What it tests | If BROKEN |
