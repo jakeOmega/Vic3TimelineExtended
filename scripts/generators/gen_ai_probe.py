@@ -691,6 +691,11 @@ PA_LEDGER = {
     409: ("routine", "kills the head of a firm"),
     410: ("routine", "kills the head of a firm through an armed cell"),
     411: ("routine", "fails in an attempt to kill the head of a firm"),
+    # the shared requests granted (§ 10.2; a player's alone, § 15), the state's as Call Off's
+    412: ("state", "stands down on a law at the government's request"),
+    413: ("state", "backs a law at the government's request"),
+    414: ("state", "gives patronage at the government's request"),
+    415: ("state", "gives to a campaign at the government's request"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

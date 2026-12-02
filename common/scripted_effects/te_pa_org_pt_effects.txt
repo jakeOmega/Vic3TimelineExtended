@@ -220,6 +220,13 @@ te_pa_org_pt_answer_now = {
 te_pa_org_ev_stage = {
 	te_pa_drop = { VAR = te_pa_od_stage }
 	te_pa_drop = { VAR = te_pa_org_ask_stage }
+	# its name, which the text gives with the article (te_pa_org_name_cn; the owner, 2026-12-02: a notice names the
+	# organization by its own name)
+	te_pa_drop = { VAR = te_pa_org_name_stage }
+	if = {
+		limit = { scope:$MV$ ?= { has_variable = te_pa_org_name } }
+		set_variable = { name = te_pa_org_name_stage value = scope:$MV$.var:te_pa_org_name }
+	}
 	if = {
 		limit = { scope:$MV$ ?= { has_variable = te_pa_org_pt_law } }
 		set_variable = { name = te_pa_od_stage value = scope:$MV$.var:te_pa_org_pt_law }
@@ -820,3 +827,325 @@ te_pa_ofv_calloff = {
 		te_pa_row_sync = yes
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Its secret campaign money (§ 21.7): its own record's, as the firms' te_pa_cm_secret
+# ---------------------------------------------------------------------------
+
+# Political movement scope, te_pa_campaign_spend after a spend whose secret part is above 0 (te_pa_cm_hidden): the
+# pounds at risk (te_pa_org_cm_secret) rise by it. Its line (43 or 44, te_pa_cm_lines) is written with its author
+# unknown; what it bought stays in its group's total, under "Given in secret" in the Politics box.
+te_pa_org_cm_secret_add = {
+	set_variable = { name = te_pa_org_cm_secret value = te_pa_org_cm_secret_after_spend }
+}
+
+# Its quarter (te_pa_osa_quarter): the pounds at risk keep te_pa_pat_keep of themselves, as the patronage they bought
+# does, and are gone below te_pa_cm_secret_floor (the firms' rule, te_pa_politics_firm_quarter).
+te_pa_org_cm_secret_quarter = {
+	if = {
+		limit = { has_variable = te_pa_org_cm_secret }
+		set_variable = { name = te_pa_org_cm_secret value = te_pa_org_cm_secret_after_quarter }
+		if = {
+			limit = { var:te_pa_org_cm_secret < te_pa_cm_secret_floor }
+			remove_variable = te_pa_org_cm_secret
+		}
+	}
+}
+
+# Its turn (te_pa_org_turn), not frozen: with money at risk, it rolls its exposure chance (te_pa_org_expose_value,
+# § 21.7: "its secret campaign money, which rolls this chance"). Exposed: its campaign lines get their author
+# (te_pa_org_cm_reveal), a line says so (the firms' 45, shared as 43 and 44 are: the sum at risk), and the pounds at
+# risk go. What the money bought stays
+# with the group (no record named it, so the Politics box's lines still add up).
+te_pa_org_cm_expose_roll = {
+	if = {
+		limit = { has_variable = te_pa_org_cm_secret }
+		random = {
+			chance = te_pa_org_expose_value
+			te_pa_org_cm_expose = yes
+		}
+	}
+}
+te_pa_org_cm_expose = {
+	save_scope_value_as = { name = te_pa_org_cm_sum value = var:te_pa_org_cm_secret }
+	te_pa_org_cm_reveal = yes
+	save_scope_value_as = { name = te_pa_l_size value = scope:te_pa_org_cm_sum }
+	te_pa_ledger_firm = { VERB = 45 }
+	remove_variable = te_pa_org_cm_secret
+	scope:te_pa_home ?= { te_pa_pol_refresh = yes }
+}
+# Its secret campaign lines (43, 44 with te_pa_l_known 0) get their author.
+te_pa_org_cm_reveal = {
+	save_scope_as = te_pa_org_cm_mv
+	scope:te_pa_home ?= {
+		if = {
+			limit = { has_variable_list = te_pa_ledger }
+			every_in_list = {
+				variable = te_pa_ledger
+				limit = {
+					NOT = { has_variable = te_pa_l_gone }
+					var:te_pa_l_known ?= 0
+					# an organization's line alone (te_pa_l_akind 2): a firm's compared with a movement logs
+					var:te_pa_l_akind ?= 2
+					var:te_pa_l_actor ?= scope:te_pa_org_cm_mv
+					OR = {
+						var:te_pa_l_verb ?= 43
+						var:te_pa_l_verb ?= 44
+					}
+				}
+				set_variable = { name = te_pa_l_known value = 1 }
+			}
+			te_pa_ledger_view_rebuild = yes
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The shared requests (§ 10.2): Stand Down, Back This Law, Back the Groups in Government, paid in its Favor (A1b's
+# te_pa_ofv_mult). A player's alone: § 15 gives an AI government none of them. Lines 412 to 415.
+# ---------------------------------------------------------------------------
+
+# Stand Down: on the law now being enacted, it gives no campaign money for the rest of this enactment
+# (te_pa_orgv_can_campaign reads te_pa_ofv_stood_down). It has no press to hold back (slice D's).
+te_pa_ofv_down = {
+	save_scope_as = te_pa_act_firm
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_ofv_price_down }
+	custom_tooltip = {
+		text = te_pa_ofv_pay_down_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_odown WHY = spent }
+	}
+	custom_tooltip = {
+		text = te_pa_ofv_down_does_tt
+		set_variable = { name = te_pa_org_down_law value = te_pa_fv_enacting_n }
+	}
+	hidden_effect = {
+		te_pa_ofv_law_line = { VERB = 412 }
+		te_pa_row_sync = yes
+	}
+}
+
+# Back This Law: Stand Down, and a full spend of its campaign money for the law (te_pa_campaign_spend, open and secret
+# as the Electoral Finance law and its stage split it), to the party or the group that stands best for the law
+# (te_pa_ofv_pick_law). Where no group stands for it, or its money cannot go (te_pa_ofv_money_goes), it stands down
+# and gives nothing, and the hover says so. Nothing goes to the treasury; no speed (the firms' Back This Law's
+# progress is a firm's, the design's table gives an organization none).
+te_pa_ofv_back = {
+	save_scope_as = te_pa_act_firm
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_ofv_price_back }
+	custom_tooltip = {
+		text = te_pa_ofv_pay_back_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_oback WHY = spent }
+	}
+	custom_tooltip = {
+		text = te_pa_ofv_back_down_tt
+		set_variable = { name = te_pa_org_down_law value = te_pa_fv_enacting_n }
+		set_variable = { name = te_pa_org_back_law value = te_pa_fv_enacting_n }
+	}
+	if = {
+		limit = { te_pa_ofv_money_goes = yes }
+		custom_tooltip = {
+			text = te_pa_ofv_back_money_tt
+			te_pa_ofv_back_spend = yes
+		}
+		te_pa_ofv_cm_secret_tt = yes
+	}
+	else = {
+		custom_tooltip = te_pa_ofv_back_no_money_tt
+	}
+	hidden_effect = {
+		te_pa_ofv_law_line = { VERB = 413 }
+		te_pa_row_sync = yes
+	}
+}
+# Its money for the law (a click-only marker, tooltip_walk_variable_audit: the spend's staging is read later in its
+# walk, so the hover walks none of it). The stake is the law being enacted, for it; the pick reads the stake from
+# scope:te_pa_stake_firm (te_pa_ig_side_value), so a group or party that stands for the law is looked for first, and
+# with none the money stays in its Funds.
+te_pa_ofv_back_spend = {
+	set_variable = te_pa_ofv_click
+	if = {
+		limit = { has_variable = te_pa_ofv_click }
+		remove_variable = te_pa_ofv_click
+		save_scope_as = te_pa_stake_firm
+		set_variable = { name = te_pa_stake_law value = te_pa_enacting_law_firm }
+		set_variable = { name = te_pa_stake_trade value = 0 }
+		set_variable = { name = te_pa_stake_sign value = 1 }
+		if = {
+			limit = { owner = { any_interest_group = { te_pa_ig_side_value > 0 } } }
+			set_variable = { name = te_pa_cm_lawside value = 1 }
+			te_pa_campaign_spend = { SIZE = full }
+			remove_variable = te_pa_cm_lawside
+		}
+		remove_variable = te_pa_stake_law
+		remove_variable = te_pa_stake_trade
+		remove_variable = te_pa_stake_sign
+	}
+}
+# te_pa_cm_pick's branch for Back This Law (te_pa_cm_lawside): in an election campaign the active party whose members
+# stand best on the law, weighed by clout (te_pa_party_side_value, as a firm's lead); otherwise the interest group that
+# stands best on it (te_pa_ig_side_value). Saves scope:te_pa_cm_party or scope:te_pa_cm_ig, and scope:te_pa_cm_bet_ig.
+te_pa_ofv_pick_law = {
+	if = {
+		limit = { owner = { te_pa_cm_momentum_form = yes } }
+		scope:te_pa_home = {
+			if = {
+				limit = { any_active_party = { te_pa_party_side_value > 0 } }
+				ordered_active_party = {
+					limit = { te_pa_party_side_value > 0 }
+					order_by = te_pa_party_side_value
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_cm_party
+				}
+			}
+		}
+		scope:te_pa_cm_party ?= {
+			ordered_member = {
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_cm_bet_ig
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_cm_bet_ig } }
+			clear_saved_scope = te_pa_cm_party
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:te_pa_cm_party } }
+		scope:te_pa_home = {
+			if = {
+				limit = { any_interest_group = { te_pa_ig_side_value > 0 } }
+				ordered_interest_group = {
+					limit = { te_pa_ig_side_value > 0 }
+					order_by = te_pa_ig_side_value
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_cm_ig
+				}
+			}
+		}
+		scope:te_pa_cm_ig ?= { save_scope_as = te_pa_cm_bet_ig }
+	}
+}
+
+# Back the Groups in Government: a full spend of its campaign money for the government's side (te_pa_cm_pick_gov, as
+# the firms' request: momentum for the governing party with the most clout in an election campaign, otherwise
+# patronage for the governing group with the most clout). Once a year. Nothing goes to the treasury.
+te_pa_ofv_gov = {
+	save_scope_as = te_pa_act_firm
+	save_scope_as = te_pa_stake_firm
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_ofv_price_gov }
+	# Who it will back, saved for the hover (te_pa_cm_pick_gov saves scopes only, so the hover names them as the
+	# click's spend will find them).
+	clear_saved_scope = te_pa_cm_party
+	clear_saved_scope = te_pa_cm_ig
+	clear_saved_scope = te_pa_cm_bet_ig
+	te_pa_cm_pick_gov = yes
+	custom_tooltip = {
+		text = te_pa_ofv_pay_gov_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_ogov WHY = spent }
+	}
+	if = {
+		limit = { exists = scope:te_pa_cm_party }
+		custom_tooltip = te_pa_ofv_gov_does_party_tt
+	}
+	else = {
+		custom_tooltip = te_pa_ofv_gov_does_ig_tt
+	}
+	custom_tooltip = te_pa_ofv_no_treasury_tt
+	te_pa_ofv_cm_secret_tt = yes
+	hidden_effect = {
+		if = {
+			limit = { exists = scope:te_pa_cm_bet_ig }
+			scope:te_pa_cm_bet_ig = { save_scope_value_as = { name = te_pa_ofv_ig_n value = te_pa_gen_ig_n } }
+		}
+		if = {
+			limit = { exists = scope:te_pa_cm_party }
+			te_pa_ledger_firm = { VERB = 415 }
+		}
+		else = {
+			te_pa_ledger_firm = { VERB = 414 }
+		}
+		scope:te_pa_l_new ?= {
+			set_variable = { name = te_pa_l_why value = 0 }
+			if = {
+				limit = { exists = scope:te_pa_ofv_ig_n }
+				set_variable = { name = te_pa_l_ig value = scope:te_pa_ofv_ig_n }
+			}
+		}
+	}
+	# A click-only marker (tooltip_walk_variable_audit), as Back This Law's spend: the hover walks none of it.
+	set_variable = te_pa_ofv_click
+	if = {
+		limit = { has_variable = te_pa_ofv_click }
+		remove_variable = te_pa_ofv_click
+		set_variable = { name = te_pa_org_gov_month value = te_history_month_index }
+		set_variable = { name = te_pa_cm_gov value = 1 }
+		te_pa_campaign_spend = { SIZE = full }
+		remove_variable = te_pa_cm_gov
+	}
+	hidden_effect = {
+		te_pa_row_sync = yes
+	}
+}
+
+# A request's line on the law being enacted (412, 413), the law named and its price the size (scope:te_pa_l_size, saved
+# by the caller).
+te_pa_ofv_law_line = {
+	save_scope_value_as = { name = te_pa_ofv_ln value = te_pa_fv_enacting_n }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	scope:te_pa_l_new ?= {
+		set_variable = { name = te_pa_l_why value = 0 }
+		set_variable = { name = te_pa_l_law value = scope:te_pa_ofv_ln }
+	}
+}
+
+# The hover's line on secret money: past Moderate, where the Electoral Finance law leaves less open than it gives, the
+# rest goes in secret and its exposure is rolled each year (§ 21.7).
+te_pa_ofv_cm_secret_tt = {
+	if = {
+		limit = {
+			te_pa_v_stage >= 2
+			owner = {
+				OR = {
+					te_pa_ef_public = yes
+					te_pa_ef_limits = yes
+				}
+			}
+		}
+		custom_tooltip = te_pa_ofv_cm_secret_tt
+	}
+}
+
+# Country scope, te_pa_fv_law_settled (the sides settled): its organizations' marks on the enactment go, so a mark
+# cannot carry into a later enactment of the same law (the firms' rule, the exploit review).
+te_pa_ofv_settled = {
+	if = {
+		limit = { te_pa_gen_ma_any_hosted = yes }
+		every_political_movement = {
+			limit = {
+				OR = {
+					has_variable = te_pa_org_down_law
+					has_variable = te_pa_org_back_law
+				}
+			}
+			te_pa_drop = { VAR = te_pa_org_down_law }
+			te_pa_drop = { VAR = te_pa_org_back_law }
+		}
+	}
+}
+# Its quarter (te_pa_osa_quarter): a mark on an enactment that has ended goes (a law outside the sides' table settles
+# with no te_pa_fv_law_settled).
+te_pa_ofv_quarter = {
+	if = {
+		limit = {
+			has_variable = te_pa_org_down_law
+			te_pa_ofv_stood_down = no
+		}
+		remove_variable = te_pa_org_down_law
+		te_pa_drop = { VAR = te_pa_org_back_law }
+	}
+}
+

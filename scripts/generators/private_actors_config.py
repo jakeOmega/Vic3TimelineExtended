@@ -260,11 +260,17 @@ ORG_RECORD_A2: tuple = (
 ORG_RECORD_A2B_STAMPS: tuple = (
     "te_pa_org_pt_again", "te_pa_org_pl_until", "te_pa_org_pl_kept_month", "te_pa_org_talks_month",
     "te_pa_org_calloff_month", "te_pa_org_assn_month",
+    # Back the Groups in Government's year (te_pa_ofv_gov)
+    "te_pa_org_gov_month",
 )
 ORG_RECORD_A2B: tuple = (
     *ORG_RECORD_A2B_STAMPS, "te_pa_org_pt_ask", "te_pa_org_pt_law", "te_pa_org_pl_law",
     "te_pa_org_talks_round", "te_pa_org_talks_a1", "te_pa_org_talks_a2", "te_pa_org_talks_a3",
     "te_pa_org_talks_d1", "te_pa_org_talks_d2", "te_pa_org_talks_pen",
+    # its secret campaign money at risk, pounds (§ 21.7; te_pa_org_cm_secret_add, faded at its quarter)
+    "te_pa_org_cm_secret",
+    # Stand Down's and Back This Law's marks: the law being enacted they were asked on (te_pa_fv_enacting_n's number)
+    "te_pa_org_down_law", "te_pa_org_back_law",
 )
 # The fields of ORG_RECORD_STATE that are not month stamps: the free ban's flag and the AI pairing's mark.
 ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
@@ -381,6 +387,12 @@ MA_STAGED_FIELDS: tuple = (
     # pa7: a campaign spend's part while it is booked (te_pa_cm_pat_part, te_pa_cm_cmp_part, te_pa_pat_part_one,
     # te_pa_pom_add_one)
     "te_pa_cm_part", "te_pa_cm_part_mom", "te_pa_cm_part_paid", "te_pa_cm_part_units",
+    # organizations (A2b): the shared requests' spends at the government's request (te_pa_ofv_back_spend, te_pa_ofv_gov):
+    # the law at stake and its sign, where the money goes (the law's side or the government's), and their click-only
+    # marker
+    "te_pa_stake_law", "te_pa_stake_trade", "te_pa_stake_sign", "te_pa_cm_lawside", "te_pa_cm_gov", "te_pa_ofv_click",
+    # and its secret part's reclassing in its Funds' tallies (te_pa_spend_reclass), now an organization's too (§ 21.7)
+    "te_pa_reclass_amt",
 )
 
 # ---------------------------------------------------------------------------

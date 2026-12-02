@@ -106,7 +106,7 @@ te_pa_org_pt_ask_is = {
 # petition is cleared (te_pa_move_clear), so this is false at once and no petition is answered twice.
 te_pa_org_pt_answerable = {
 	custom_tooltip = {
-		text = te_pa_move_answerable_tt
+		text = te_pa_org_pt_answerable_tt
 		has_variable = te_pa_move_org
 		exists = var:te_pa_move_org
 		var:te_pa_move_org = {
@@ -249,3 +249,104 @@ te_pa_ofv_militant = {
 te_pa_ofv_affordable_calloff = {
 	te_pa_ofv_affordable = { REQ = calloff }
 }
+
+# ---------------------------------------------------------------------------
+# The shared requests (§ 10.2): Stand Down, Back This Law, Back the Groups in Government. Moderate and Militant (the
+# shared requests close Underground, § 8.2's table); a player's alone (§ 15 gives an AI government none of them).
+# ---------------------------------------------------------------------------
+
+# Its country is enacting a law (te_pa_fv_enacting_n, the law's table number; 0 for none or a law outside the table).
+te_pa_ofv_enacting = {
+	te_pa_fv_enacting_n > 0
+}
+# It has stood down on the law its country is enacting now (Stand Down, or Back This Law, which stands down first): it
+# gives no campaign money for this enactment (te_pa_orgv_can_campaign). A mark from an enactment that has ended matches
+# nothing, and goes at the settlement (te_pa_ofv_settled) or its quarter.
+te_pa_ofv_stood_down = {
+	has_variable = te_pa_org_down_law
+	te_pa_ofv_enacting = yes
+	te_pa_ofv_v_down_law >= te_pa_fv_enacting_n
+	te_pa_ofv_v_down_law <= te_pa_fv_enacting_n
+}
+# It backs the law its country is enacting now at the government's request (Back This Law).
+te_pa_ofv_backs_law = {
+	has_variable = te_pa_org_back_law
+	te_pa_ofv_enacting = yes
+	te_pa_ofv_v_back_law >= te_pa_fv_enacting_n
+	te_pa_ofv_v_back_law <= te_pa_fv_enacting_n
+}
+# Its campaign money can go now: a full campaign's price in its Funds (te_pa_cm_cost_full_value), and some of it open
+# (no Publicly Funded Elections, and under Donation Limits room left in the year's cap) or, past Moderate, in secret
+# (te_pa_cm_hidden_value's rule, § 21.7).
+te_pa_ofv_money_goes = {
+	te_pa_v_funds >= te_pa_cm_cost_full_value
+	owner = { te_pa_private_ownership_ended = no }
+	OR = {
+		te_pa_v_stage >= 2
+		owner = {
+			te_pa_ef_public = no
+			te_pa_ef_limits = no
+		}
+		AND = {
+			owner = { te_pa_ef_limits = yes }
+			te_pa_cm_cap_room > 0
+		}
+	}
+}
+# Once a year (te_pa_org_gov_month), as the firms' Back the Groups in Government.
+te_pa_ofv_gov_waited = {
+	te_pa_ofv_v_gov <= te_pa_osa_since_12
+}
+te_pa_ofv_can_down = {
+	te_pa_osa_live = yes
+	te_pa_osa_open_stage = yes
+	te_pa_ofv_enacting = yes
+	te_pa_ofv_stood_down = no
+	te_pa_ofv_affordable = { REQ = down }
+}
+te_pa_ofv_can_back = {
+	te_pa_osa_live = yes
+	te_pa_osa_open_stage = yes
+	te_pa_ofv_enacting = yes
+	te_pa_ofv_backs_law = no
+	te_pa_ofv_affordable = { REQ = back }
+}
+te_pa_ofv_can_gov = {
+	te_pa_osa_live = yes
+	te_pa_osa_open_stage = yes
+	te_pa_ofv_gov_waited = yes
+	te_pa_ofv_money_goes = yes
+	te_pa_ofv_affordable = { REQ = gov }
+}
+# The buttons, by condition (country scope, scope:te_pa_row the row; te_pa_osa_row_is's form).
+te_pa_ofv_down_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_enacting TT = te_pa_ofv_enacting_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_ofv_stood_down TT = te_pa_ofv_not_stood_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_down TT = te_pa_ofv_afford_down_tt }
+}
+te_pa_ofv_back_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_enacting TT = te_pa_ofv_enacting_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_ofv_backs_law TT = te_pa_ofv_not_backing_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_back TT = te_pa_ofv_afford_back_tt }
+}
+te_pa_ofv_gov_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_gov_waited TT = te_pa_ofv_gov_waited_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_money_goes TT = te_pa_ofv_money_goes_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_gov TT = te_pa_ofv_afford_gov_tt }
+}
+te_pa_ofv_affordable_down = {
+	te_pa_ofv_affordable = { REQ = down }
+}
+te_pa_ofv_affordable_back = {
+	te_pa_ofv_affordable = { REQ = back }
+}
+te_pa_ofv_affordable_gov = {
+	te_pa_ofv_affordable = { REQ = gov }
+}
+

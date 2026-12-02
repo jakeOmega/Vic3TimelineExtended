@@ -109,14 +109,18 @@ te_pa_orgv_can_boycott = {
 	te_pa_orgv_affordable = yes
 	owner = { any_company = { te_pa_orgv_tgt_town = yes } }
 }
-# Campaign: its group to give to (te_pa_ma_ig, its turn's reading), money given in the open (none under Publicly
-# Funded Elections, where a firm's goes only in secret: an organization's secret campaign money is slice A2b's, with
-# its exposure, § 21.7), and a full campaign's price.
+# Campaign: its group to give to (te_pa_ma_ig, its turn's reading), money it may give (open, or past Moderate in secret,
+# where Publicly Funded Elections leave nothing open: slice A2b, te_pa_cm_hidden_value, § 21.7), a full campaign's
+# price, and not stood down on the law being enacted (A2b's Stand Down and Back This Law, § 10.2).
 te_pa_orgv_can_campaign = {
 	te_pa_orgv_kit_campaign = yes
 	has_variable = te_pa_ma_ig
-	owner = { te_pa_ef_public = no }
+	OR = {
+		owner = { te_pa_ef_public = no }
+		te_pa_v_stage >= 2
+	}
 	te_pa_v_funds >= te_pa_cm_cost_full_value
+	te_pa_ofv_stood_down = no
 }
 # Rally (A1b's verb): its open stages, none running, its price.
 te_pa_orgv_can_rally = {

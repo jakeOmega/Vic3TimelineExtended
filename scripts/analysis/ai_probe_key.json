@@ -4156,6 +4156,22 @@
   "411": [
    "routine",
    "fails in an attempt to kill the head of a firm"
+  ],
+  "412": [
+   "state",
+   "stands down on a law at the government's request"
+  ],
+  "413": [
+   "state",
+   "backs a law at the government's request"
+  ],
+  "414": [
+   "state",
+   "gives patronage at the government's request"
+  ],
+  "415": [
+   "state",
+   "gives to a campaign at the government's request"
   ]
  }
 }

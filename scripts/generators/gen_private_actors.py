@@ -3019,6 +3019,21 @@ def render_org_custom_loc(plan: Plan) -> str:
                           f"\t\tlocalization_key = {ORG_NAME_PREFIX}{n}", "\t}"]
         lines += ["\ttext = {", "\t\tlocalization_key = te_pa_org_name_none", "\t}", "}"]
         out.append(_block(lines))
+    # Organizations A2b (the owner, 2026-12-02: the notices name the organization by its own name): the name's part on
+    # the country, for a notice's or an event's text, which reads it with the article and no adjective ("the Union of
+    # Trades"): staged from the organization (te_pa_org_name_stage, te_pa_org_ev_stage), or read through the country's
+    # petition (var:te_pa_move_org, the petition's alerts, which show at any time).
+    for name, cond, what in (("te_pa_org_name_cn", "var:te_pa_org_name_stage ?= {n}",
+                              "staged on the country for a notice or an event (te_pa_org_name_stage)"),
+                             ("te_pa_org_pt_name_cn", "var:te_pa_move_org ?= {{ var:te_pa_org_name ?= {n} }}",
+                              "the organization whose petition the country holds (te_pa_move_org)")):
+        lines = [f"# An organization's name, {what}.", f"{name} = {{", "\ttype = country", "\trandom_valid = no"]
+        for kind in org_built_kinds():
+            for n, _part in org_parts(kind, False):
+                lines += ["\ttext = {", f"\t\ttrigger = {{ {cond.format(n=n)} }}",
+                          f"\t\tlocalization_key = {ORG_NAME_PREFIX}{n}", "\t}"]
+        lines += ["\ttext = {", "\t\tlocalization_key = te_pa_org_name_none", "\t}", "}"]
+        out.append(_block(lines))
     lines = ["# A type's short name for the names that splice one, by the movement's number on a row (var:te_pa_r_mvn) or",
              "# a ledger entry (var:te_pa_l_mvn), for the built types whose parts splice it (org_needs_short).",
              "te_pa_org_short_c = {", "\ttype = container", "\trandom_valid = no"]
@@ -3099,6 +3114,9 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
     custom = []
     for name, kind, tests, what in (
         ("te_pa_od_law_c", "container", ("var:te_pa_l_olaw",), "a ledger entry's (te_pa_l_olaw)"),
+        ("te_pa_od_law_rpt", "container", ("var:te_pa_r_opt_law",), "an organization's row, its petition's (te_pa_r_opt_law)"),
+        ("te_pa_od_law_rpl", "container", ("var:te_pa_r_opl_law",),
+         "an organization's row, the government's pledge's (te_pa_r_opl_law)"),
         ("te_pa_od_law_cn", "country", ("var:te_pa_od_stage",),
          "the country's, staged for an event's or a notice's text (te_pa_od_stage)"),
     ):

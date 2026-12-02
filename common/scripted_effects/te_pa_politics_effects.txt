@@ -288,17 +288,19 @@ te_pa_campaign_spend = {
 	set_variable = { name = te_pa_cm_want value = te_pa_cm_cost_$SIZE$_value }
 	set_variable = { name = te_pa_cm_open value = te_pa_cm_open_value }
 	set_variable = { name = te_pa_cm_hidden value = te_pa_cm_hidden_value }
+	# Organizations A2b: an organization's secret part, by its stage (te_pa_org_cm_hidden_value, § 21.7).
+	if = {
+		limit = { te_pa_is_ma = yes }
+		set_variable = { name = te_pa_cm_hidden value = te_pa_org_cm_hidden_value }
+	}
 	te_pa_spend_funds = { AMOUNT = te_pa_cm_spend_value USE = camp }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
-		# Second pass: its secret part is a secret spend, so the row's campaign money is the open part alone.
-		# (Organizations A2a: a firm's alone, as te_pa_cm_hidden_value is; an organization's secret money is A2b's.)
+		# Second pass: its secret part is a secret spend, so the row's campaign money is the open part alone (an
+		# organization's too since A2b, te_pa_cm_hidden_value).
 		if = {
-			limit = { te_pa_is_ma = no }
-			if = {
-				limit = { var:te_pa_cm_hidden > 0 }
-				te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }
-			}
+			limit = { var:te_pa_cm_hidden > 0 }
+			te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }
 		}
 		set_variable = { name = te_pa_cm_paid value = te_pa_cm_spend_value }
 		set_variable = { name = te_pa_cm_units value = te_pa_cm_units_value }
@@ -382,6 +384,13 @@ te_pa_campaign_spend = {
 				set_variable = { name = te_pa_cm_secret value = te_pa_cm_secret_after_spend }
 			}
 		}
+		# Organizations A2b: an organization's secret part at risk on its own record (te_pa_org_cm_secret, pounds),
+		# faded at its quarter and rolled at its turn (te_pa_org_pt_effects.txt); what it bought stays in its group's
+		# total, under "Given in secret" (not in te_pa_pom_<group>, which counts its open money alone).
+		else_if = {
+			limit = { var:te_pa_cm_hidden > 0 }
+			te_pa_org_cm_secret_add = yes
+		}
 		scope:te_pa_home = { te_pa_pol_refresh = yes }
 	}
 }
@@ -421,7 +430,8 @@ te_pa_cm_pick = {
 	# Task 5b: a firm whose petition the government took up backs the government's side at the next election
 	# (te_pa_cm_gov staged by te_pa_pledge_back_monthly).
 	# Organizations A2a: an organization backs no side by a petition's pledge (the firms' Task 5b), funds no movement for
-	# a law (the laws track's L1) and keeps no secret money (A2b's): those branches are a firm's, behind te_pa_is_ma = no.
+	# a law (the laws track's L1): those branches are a firm's, behind te_pa_is_ma = no. (Its secret money, A2b's, is
+	# its own record's: te_pa_org_cm_secret.)
 	if = {
 		limit = { te_pa_is_ma = no }
 		if = {
@@ -429,6 +439,19 @@ te_pa_cm_pick = {
 			te_pa_cm_pick_gov = yes
 			set_variable = { name = te_pa_cm_why value = 8 }
 		}
+	}
+	# Organizations A2b: an organization's money at its government's request (§ 10.2) goes whole where the request
+	# names: the government's side (te_pa_cm_gov, Back the Groups in Government), or the side of the law being enacted
+	# (te_pa_cm_lawside, Back This Law: te_pa_ofv_pick_law). Not its own group's, which its own Campaign takes.
+	else_if = {
+		limit = { var:te_pa_cm_gov ?= 1 }
+		te_pa_cm_pick_gov = yes
+		set_variable = { name = te_pa_cm_why value = 8 }
+	}
+	else_if = {
+		limit = { var:te_pa_cm_lawside ?= 1 }
+		te_pa_ofv_pick_law = yes
+		set_variable = { name = te_pa_cm_why value = 1 }
 	}
 	if = {
 		limit = {
@@ -1007,8 +1030,7 @@ te_pa_pat_part_one = {
 		remove_variable = te_pa_cm_stage
 	}
 	remove_variable = te_pa_cm_part_units
-	# Organizations A2a: an organization's money is open (te_pa_cm_hidden_value, A2b's secret money aside) and goes
-	# whole to its own group; what it bought is counted on its country by group (te_pa_pom_<group>), not on its record,
+	# Organizations A2a: an organization's money goes whole to its own group (its secret part since A2b, uncounted here); what it bought is counted on its country by group (te_pa_pom_<group>), not on its record,
 	# so the Politics section's shares add up with it (te_pa_pv_firms) and its record holds no firm's field.
 	if = {
 		limit = { te_pa_is_ma = no }
@@ -1394,6 +1416,15 @@ te_pa_pol_refresh = {
 		limit = { te_pa_v_cm_secret > 0 }
 		save_scope_as = te_pa_pv_firm
 		scope:te_pa_pv_home = { change_variable = { name = te_pa_pol_secret add = scope:te_pa_pv_firm.var:te_pa_cm_secret } }
+	}
+	# Organizations A2b: an organization's secret money at risk counts with the firms' (te_pa_org_cm_secret).
+	if = {
+		limit = { te_pa_gen_ma_any_hosted = yes }
+		every_political_movement = {
+			limit = { has_variable = te_pa_org_cm_secret }
+			save_scope_as = te_pa_pv_org
+			scope:te_pa_pv_home = { change_variable = { name = te_pa_pol_secret add = scope:te_pa_pv_org.var:te_pa_org_cm_secret } }
+		}
 	}
 	set_variable = { name = te_pa_pol_campaign value = 0 }
 	if = {

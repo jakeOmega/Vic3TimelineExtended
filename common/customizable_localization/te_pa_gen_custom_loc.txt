@@ -7091,6 +7091,64 @@ te_pa_org_wing_c = {
 	}
 }
 
+# An organization's name, staged on the country for a notice or an event (te_pa_org_name_stage).
+te_pa_org_name_cn = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 1 }
+		localization_key = te_pa_oname_1
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 2 }
+		localization_key = te_pa_oname_2
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 3 }
+		localization_key = te_pa_oname_3
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 4 }
+		localization_key = te_pa_oname_4
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 5 }
+		localization_key = te_pa_oname_5
+	}
+	text = {
+		localization_key = te_pa_org_name_none
+	}
+}
+
+# An organization's name, the organization whose petition the country holds (te_pa_move_org).
+te_pa_org_pt_name_cn = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 1 } }
+		localization_key = te_pa_oname_1
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 2 } }
+		localization_key = te_pa_oname_2
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 3 } }
+		localization_key = te_pa_oname_3
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 4 } }
+		localization_key = te_pa_oname_4
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 5 } }
+		localization_key = te_pa_oname_5
+	}
+	text = {
+		localization_key = te_pa_org_name_none
+	}
+}
+
 # A type's short name for the names that splice one, by the movement's number on a row (var:te_pa_r_mvn) or
 # a ledger entry (var:te_pa_l_mvn), for the built types whose parts splice it (org_needs_short).
 te_pa_org_short_c = {
@@ -7123,6 +7181,64 @@ te_pa_od_law_c = {
 	}
 	text = {
 		trigger = { var:te_pa_l_olaw ?= 5 }
+		localization_key = law_pro_labor_ministry_of_labor
+	}
+	text = {
+		localization_key = te_pa_od_law_none
+	}
+}
+
+# A Demand's law by its number in ORG_DEMAND_LAWS on an organization's row, its petition's (te_pa_r_opt_law) (the organizations design § 21.5).
+te_pa_od_law_rpt = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 1 }
+		localization_key = law_worker_protections
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 2 }
+		localization_key = law_compulsory_primary_school
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 3 }
+		localization_key = law_right_to_associate
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 4 }
+		localization_key = law_factory_councils
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 5 }
+		localization_key = law_pro_labor_ministry_of_labor
+	}
+	text = {
+		localization_key = te_pa_od_law_none
+	}
+}
+
+# A Demand's law by its number in ORG_DEMAND_LAWS on an organization's row, the government's pledge's (te_pa_r_opl_law) (the organizations design § 21.5).
+te_pa_od_law_rpl = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 1 }
+		localization_key = law_worker_protections
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 2 }
+		localization_key = law_compulsory_primary_school
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 3 }
+		localization_key = law_right_to_associate
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 4 }
+		localization_key = law_factory_councils
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 5 }
 		localization_key = law_pro_labor_ministry_of_labor
 	}
 	text = {

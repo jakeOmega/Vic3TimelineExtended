@@ -277,6 +277,8 @@ te_pa_fv_law_settled = {
 		te_pa_drop = { VAR = te_pa_fv_down_law }
 		te_pa_drop = { VAR = te_pa_fv_back_law }
 	}
+	# Organizations A2b: an organization's marks on the enactment go too (te_pa_org_pt_effects.txt).
+	te_pa_ofv_settled = yes
 }
 
 # ---------------------------------------------------------------------------

@@ -698,6 +698,8 @@ te_pa_org_turn = {
 		limit = { te_pa_org_frozen = no }
 		te_pa_osa_expose_roll = { H = cell VERB = 379 CHANCE = te_pa_org_expose_value }
 		te_pa_osa_expose_roll = { H = arm VERB = 380 CHANCE = te_pa_org_expose_value }
+		# Slice A2b: its secret campaign money rolls the same chance (§ 21.7).
+		te_pa_org_cm_expose_roll = yes
 		if = {
 			limit = { has_variable = te_pa_org_repress_pts }
 			set_variable = { name = te_pa_org_repress_pts value = te_pa_osa_repress_after_fade }
@@ -767,6 +769,10 @@ te_pa_orgv_rally_apply = {
 # for the pledge's five years). The strength module buys on from there (it buys only above 0, and the floor never keeps
 # arm).
 te_pa_osa_quarter = {
+	# Slice A2b: its secret campaign money's fade (te_pa_org_cm_secret), and the shared requests' marks on an
+	# enactment that has ended.
+	te_pa_org_cm_secret_quarter = yes
+	te_pa_ofv_quarter = yes
 	if = {
 		limit = { te_pa_osa_v_rally > te_history_month_index }
 		if = {

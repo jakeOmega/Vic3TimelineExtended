@@ -548,6 +548,8 @@ te_pa_orgv_arm_notice = {
 	scope:te_pa_home = {
 		if = {
 			limit = { is_ai = no }
+			# its name for a notice that names it (te_pa_org_name_cn)
+			te_pa_org_ev_stage = { MV = te_pa_note_mv }
 			if = {
 				limit = { scope:te_pa_note_mv = { te_pa_st_hidden_arm = yes } }
 				post_notification = $UNKNOWN$
@@ -561,9 +563,10 @@ te_pa_orgv_arm_notice = {
 
 # Campaign (§ 10.3): the firms' campaign money, through their one spender (te_pa_campaign_spend, a full campaign's),
 # converted for an organization: te_pa_cm_pick gives it to its group (te_pa_ma_ig), or in an election to its group's
-# party, in place of a firm's executive's; it spends in the open alone (te_pa_cm_hidden_value: an organization's
-# secret money, with its exposure, is slice A2b's) and places no wager (te_pa_bet_place is a firm's). Its lines are the
-# shared 43 and 44.
+# party, in place of a firm's executive's; it splits its money into open and secret parts by the Electoral Finance law
+# and its Boldness, as a firm does (te_pa_cm_hidden_value; its secret part is its own record's since slice A2b,
+# te_pa_org_cm_secret, rolled at its turn) and places no wager (te_pa_bet_place is a firm's). Its lines are the
+# shared 43 and 44, the secret one written with its author unknown.
 te_pa_orgv_do_campaign = {
 	te_pa_campaign_spend = { SIZE = full }
 }
@@ -595,6 +598,29 @@ te_pa_orgv_row_copy = {
 		save_scope_value_as = { name = te_pa_r_oshut_now value = te_pa_org_shut_shown }
 	}
 	set_variable = { name = te_pa_r_oshut_y value = scope:te_pa_r_oshut_now }
+	# A2b (te_pa_org_pt_values.txt): its petition's ask and law while one is under way (te_pa_r_opt_ask, _law; 0 with
+	# none), the government's pledge's law and the months left on it (te_pa_r_opl_law, _left), its talks' round
+	# (te_pa_r_otalks), and the A2b requests' prices.
+	scope:te_pa_sync_firm = {
+		save_scope_value_as = { name = te_pa_r_opt_ask_now value = te_pa_org_pt_row_ask }
+		save_scope_value_as = { name = te_pa_r_opt_law_now value = te_pa_org_pt_row_law }
+		save_scope_value_as = { name = te_pa_r_opl_law_now value = te_pa_org_pl_row_law }
+		save_scope_value_as = { name = te_pa_r_opl_left_now value = te_pa_org_pl_row_left }
+		save_scope_value_as = { name = te_pa_r_otalks_now value = te_pa_org_talks_row }
+		save_scope_value_as = { name = te_pa_r_ofv_down_now value = te_pa_ofv_price_down }
+		save_scope_value_as = { name = te_pa_r_ofv_back_now value = te_pa_ofv_price_back }
+		save_scope_value_as = { name = te_pa_r_ofv_gov_now value = te_pa_ofv_price_gov }
+		save_scope_value_as = { name = te_pa_r_ofv_calloff_now value = te_pa_ofv_price_calloff }
+	}
+	set_variable = { name = te_pa_r_opt_ask value = scope:te_pa_r_opt_ask_now }
+	set_variable = { name = te_pa_r_opt_law value = scope:te_pa_r_opt_law_now }
+	set_variable = { name = te_pa_r_opl_law value = scope:te_pa_r_opl_law_now }
+	set_variable = { name = te_pa_r_opl_left value = scope:te_pa_r_opl_left_now }
+	set_variable = { name = te_pa_r_otalks value = scope:te_pa_r_otalks_now }
+	set_variable = { name = te_pa_r_ofv_down value = scope:te_pa_r_ofv_down_now }
+	set_variable = { name = te_pa_r_ofv_back value = scope:te_pa_r_ofv_back_now }
+	set_variable = { name = te_pa_r_ofv_gov value = scope:te_pa_r_ofv_gov_now }
+	set_variable = { name = te_pa_r_ofv_calloff value = scope:te_pa_r_ofv_calloff_now }
 }
 
 # ---------------------------------------------------------------------------

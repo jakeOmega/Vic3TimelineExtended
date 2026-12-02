@@ -258,3 +258,38 @@ te_pa_ofv_calloff_sgui = {
 	}
 }
 
+te_pa_ofv_down_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ofv_down_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_down = yes } }
+	}
+}
+
+te_pa_ofv_back_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ofv_back_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_back = yes } }
+	}
+}
+
+te_pa_ofv_gov_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ofv_gov_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_gov = yes } }
+	}
+}
