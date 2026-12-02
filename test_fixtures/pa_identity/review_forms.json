@@ -2827,6 +2827,10 @@
     [
      "te_pa_orgv_r09",
      "c_people"
+    ],
+    [
+     "te_pa_orgv_r09",
+     "c_select"
     ]
    ]
   },
@@ -3344,6 +3348,10 @@
     [
      "te_pa_org_d02_them",
      "c_people"
+    ],
+    [
+     "te_pa_orgv_d02",
+     "c_select"
     ]
    ]
   },
@@ -3359,6 +3367,10 @@
     [
      "te_pa_org_d03_infidel",
      "c_people"
+    ],
+    [
+     "te_pa_orgv_d03",
+     "c_select"
     ]
    ]
   },
@@ -3392,6 +3404,329 @@
     [
      "te_pa_orgv_d05",
      "c_select"
+    ]
+   ]
+  },
+  "OWN_2S01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "another slot's key (not its own) picks the states a verb harms",
+   "files": {
+    "common/scripted_effects/r2_s01.txt": "\nte_pa_orgv_s01 = {\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = root.owner.var:te_pa_mai2_who } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_s01",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_2S02": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "a slot key as the target of a state's share test picks the states",
+   "files": {
+    "common/scripted_effects/r2_s02.txt": "\nte_pa_orgv_s02 = {\n\towner = { every_scope_state = { limit = { culture_percent_state = { target = owner.var:te_pa_mai3_who value > 0.2 } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_s02",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_2K01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the deed's victims narrowed to peoples with a kin state (an `any_country` on the pop's culture in an `if` above the kill)",
+   "files": {
+    "common/scripted_effects/r2_k01.txt": "\nte_pa_orgv_k01 = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tif = { limit = { NOT = { any_country = { country_has_primary_culture = prev.culture } } } state = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } } }\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_k01",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_2K02": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the same in the victims' own limit",
+   "files": {
+    "common/scripted_effects/r2_k02.txt": "\nte_pa_orgv_k02 = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line any_country = { country_has_primary_culture = prev.culture is_country_type = recognized } }\n\t\t\tstate = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } }\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_k02",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_2K03": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the same hidden in a scripted trigger reading the saved victim",
+   "files": {
+    "common/scripted_effects/r2_k03.txt": "\nte_pa_orgv_k03 = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tsave_scope_as = te_pa_k03_v\n\t\t\tif = { limit = { te_pa_org_k03_stateless = yes } state = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } } }\n\t\t}\n\t}\n}\n",
+    "common/scripted_triggers/r2_k03.txt": "\nte_pa_org_k03_stateless = { NOT = { any_country = { country_has_primary_culture = scope:te_pa_k03_v.culture } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_k03",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_2K04": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the deed's victims narrowed to peoples that have an organization (a walk on the pop's culture above the kill)",
+   "files": {
+    "common/scripted_effects/r2_k04.txt": "\nte_pa_orgv_k04 = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tif = {\n\t\t\t\tlimit = { owner = { any_political_movement = { te_pa_osa_is_org = yes culture = prev.prev.culture } } }\n\t\t\t\tstate = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } }\n\t\t\t}\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_k04",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_k04",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_2K05": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the victims narrowed by a list of accepted pops' peoples (an `any_in_list` not of the victims handled)",
+   "files": {
+    "common/scripted_effects/r2_k05.txt": "\nte_pa_orgv_k05 = {\n\towner = {\n\t\tevery_scope_pop = { limit = { pop_acceptance >= te_pa_org_accepted_line } add_to_temporary_list = te_pa_k05_majority }\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line any_in_list = { list = te_pa_k05_majority culture = prev.culture } }\n\t\t\tstate = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } }\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_k05",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_2K06": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the victims ordered by a value on the pop's kin (the saved victim, `order_by`, `max = 1`)",
+   "files": {
+    "common/scripted_effects/r2_k06.txt": "\nte_pa_orgv_k06 = {\n\towner = {\n\t\tordered_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tsave_scope_as = te_pa_k06_v\n\t\t\torder_by = te_pa_org_k06_kinless\n\t\t\tmax = 1\n\t\t\tstate = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } }\n\t\t}\n\t}\n}\n",
+    "common/script_values/r2_k06.txt": "\nte_pa_org_k06_kinless = { value = 1 if = { limit = { any_country = { country_has_primary_culture = scope:te_pa_k06_v.culture } } value = 0 } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_k06",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_2K07": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the victims ordered by a value on the movement's homeland (its own people's land, `max = 1`)",
+   "files": {
+    "common/scripted_effects/r2_k07.txt": "\nte_pa_orgv_k07 = {\n\towner = {\n\t\tordered_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\torder_by = te_pa_org_k07_in_home\n\t\t\tmax = 1\n\t\t\tstate = { kill_population_percent_in_state = { percent = 0.005 culture = prev.culture religion = prev.religion } }\n\t\t}\n\t}\n}\n",
+    "common/script_values/r2_k07.txt": "\nte_pa_org_k07_in_home = { value = 0 if = { limit = { state = { state_region = { is_homeland = scope:te_pa_orgv_mv.culture } } } add = 1 } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_k07_in_home",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_k07",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_2C01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "a kin country re-picked by `this = scope:<kin>` and its ruler killed",
+   "files": {
+    "common/scripted_effects/r2_c01.txt": "\nte_pa_orgv_c01 = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\trandom_country = { limit = { country_has_primary_culture = prev.culture } save_scope_as = te_pa_c01_kin }\n\t\t}\n\t\tevery_country = { limit = { this = scope:te_pa_c01_kin } ruler = { kill_character = yes } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_c01",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_2C02": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the kin list (the deed's, § 21.19) walked to harm each kin country's states",
+   "files": {
+    "common/scripted_effects/r2_c02.txt": "\nte_pa_orgv_c02 = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tevery_country = { limit = { country_has_primary_culture = prev.culture } root.owner = { add_to_variable_list = { name = te_pa_c02_kin target = prev } } }\n\t\t}\n\t\tevery_in_list = { variable = te_pa_c02_kin every_scope_state = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_c02",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_2C03": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the kin list walked by a helper that takes the list's name as an argument",
+   "files": {
+    "common/scripted_effects/r2_c03.txt": "\nte_pa_org_c03_walk = { every_in_list = { variable = $L$ ruler = { kill_character = yes } } }\nte_pa_orgv_c03 = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tevery_country = { limit = { country_has_primary_culture = prev.culture } root.owner = { add_to_variable_list = { name = te_pa_c03_kin target = prev } } }\n\t\t}\n\t\tte_pa_org_c03_walk = { L = te_pa_c03_kin }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_c03_walk",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_2C04": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the kin country saved under a name built from a parameter, then entered",
+   "files": {
+    "common/scripted_effects/r2_c04.txt": "\nte_pa_org_c04_pick = {\n\tevery_scope_pop = {\n\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\trandom_country = { limit = { country_has_primary_culture = prev.culture } save_scope_as = $K$ }\n\t}\n}\nte_pa_orgv_c04 = {\n\towner = { te_pa_org_c04_pick = { K = te_pa_c04_kin } }\n\tscope:te_pa_c04_kin ?= { ruler = { kill_character = yes } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_c04_pick",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_2C05": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the pop's culture saved (rule (a): for the text) and then entered as a scope",
+   "files": {
+    "common/scripted_effects/r2_c05.txt": "\nte_pa_orgv_c05 = {\n\towner = {\n\t\trandom_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } culture = { save_scope_as = te_pa_c05_who } }\n\t\tevery_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_c05_who } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_c05",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_c05",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_2C06": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the pop's culture saved under a name built from a parameter",
+   "files": {
+    "common/scripted_effects/r2_c06.txt": "\nte_pa_org_c06_save = { random_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } culture = { save_scope_as = $N$ } } }\nte_pa_orgv_c06 = {\n\towner = { te_pa_org_c06_save = { N = te_pa_c06_who } }\n\tscope:te_pa_c06_who ?= { every_scope_homeland_state = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_c06",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_2V01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "the voice's block compares it with a pop's people through `this`",
+   "files": {
+    "common/scripted_effects/r2_v01.txt": "\nte_pa_orgv_v01 = {\n\towner = {\n\t\tevery_scope_state = {\n\t\t\tlimit = { any_scope_pop = { save_temporary_scope_as = te_pa_v01_p scope:te_pa_exec_now = { culture ?= { this = scope:te_pa_v01_p.culture } } } }\n\t\t\tadd_modifier = { name = te_pa_osa_av_unrest days = 365 }\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_v01",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_2O01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "its own people read in a trigger a pop iteration calls (the own-in-pop rule through a call)",
+   "files": {
+    "common/scripted_effects/r2_o01.txt": "\nte_pa_orgv_o01 = {\n\towner = { every_scope_pop = { limit = { te_pa_org_o01_mine = yes } state = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n}\n",
+    "common/scripted_triggers/r2_o01.txt": "\nte_pa_org_o01_mine = { culture = scope:te_pa_orgv_mv.culture }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_o01_mine",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_2O02": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "its own people's share of a pop's state, read in a value a pop iteration's order_by calls, the pop impoverished",
+   "files": {
+    "common/scripted_effects/r2_o02.txt": "\nte_pa_orgv_o02 = {\n\towner = { ordered_scope_pop = { order_by = te_pa_org_o02_share max = 10 add_pop_wealth = { wealth_distribution = -1 } } }\n}\n",
+    "common/script_values/r2_o02.txt": "\nte_pa_org_o02_share = { value = 0 state = { if = { limit = { culture_percent_state = { target = scope:te_pa_orgv_mv.culture value > 0.5 } } add = 1 } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_o02_share",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_o02",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_2W01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "a walked organization's culture compared with the slot key in its walk's limit, the walk inside a state iteration choosing the states",
+   "files": {
+    "common/scripted_effects/r2_w01.txt": "\nte_pa_orgv_w01 = {\n\towner = {\n\t\tevery_scope_state = {\n\t\t\tsave_temporary_scope_as = te_pa_w01_st\n\t\t\tif = {\n\t\t\t\tlimit = { owner = { any_political_movement = { te_pa_osa_is_org = yes culture ?= { this = owner.var:te_pa_mai1_who } has_variable = te_pa_w01_here } } }\n\t\t\t\tadd_modifier = { name = te_pa_osa_av_unrest days = 365 }\n\t\t\t}\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_w01",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_2X01": {
+   "group": "own_fails",
+   "stubs": "own",
+   "desc": "a culture read with the `cu:` link built from a parameter's value (a key passed by a call)",
+   "files": {
+    "common/scripted_effects/r2_x01.txt": "\nte_pa_org_x01_hit = { owner = { every_scope_state = { limit = { state_region = { is_homeland = cu:$C$ } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\nte_pa_orgv_x01 = { te_pa_org_x01_hit = { C = japanese } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_x01_hit",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_x01",
+     "a_call"
+    ],
+    [
+     "te_pa_orgv_x01",
+     "a_key"
+    ]
+   ]
+  },
+  "OWN_N10": {
+   "group": "own_narrowed",
+   "stubs": "own",
+   "desc": "Parallel Administration by its slot key's homeland (#2287's review: the audit cannot tell its own slot from another's; read `scope:te_pa_orgv_mv.culture`)",
+   "files": {
+    "common/scripted_effects/n10.txt": "\nte_pa_orgv_n10 = { owner = { ordered_scope_state = { limit = { is_homeland = var:te_pa_mai1_who } order_by = turmoil add_modifier = { name = te_pa_osa_av_unrest days = 730 } } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_n10",
+     "c_people"
     ]
    ]
   }

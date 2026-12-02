@@ -1416,6 +1416,10 @@ def _limits_above(anc) -> list[tuple[Node, int]]:
             continue
         if a.key and (ITER.match(a.key) or a.key in ("if", "else_if")):
             out += [(c, i) for c in a.value if c.key == "limit" and isinstance(c.value, list)]
+            # an ordered iterator's `order_by` chooses too, with `max` or `position` (#2287's review)
+            out += [(c if isinstance(c.value, list) else Node("limit", "=", [Node(c.value, "=", "yes", c.line)],
+                                                                c.line), i)
+                    for c in a.value if c.key == "order_by"]
         if a.key and a.key.isdigit() and i > 0 and anc[i - 1].key == "random_list":
             # a weighted branch runs only where its own `trigger` holds
             out += [(c, i) for c in a.value if c.key == "trigger" and isinstance(c.value, list)]
@@ -1448,18 +1452,37 @@ def _pop_own_like(v, pop_saved: set) -> bool:
                                             and head.removeprefix("scope:") in pop_saved)
 
 
-def _trigger_people(name: str, ctx: dict, depth: int = 0) -> str | None:
-    """The first test of a people (not the pop's own) in a scripted trigger and what it calls, or None."""
+def _list_of(a: Node) -> str | None:
+    """The list a list iteration walks (`list = x` or `variable = x`)."""
+    return next((c.value for c in a.value if c.key in ("list", "variable") and isinstance(c.value, str)), None) \
+        if isinstance(a.value, list) else None
+
+
+def _pair_lists(it: Node | None) -> set[str]:
+    """The lists the pop iteration `it` puts its own pops into (the deed's pairs handled, § 13.3)."""
+    out: set[str] = set()
+    for x, _xa in walk(it.value if it is not None and isinstance(it.value, list) else []):
+        if x.key in ("add_to_temporary_list", "add_to_list") and isinstance(x.value, str):
+            out.add(x.value)
+    return out
+
+
+def _trigger_people(name: str, ctx: dict, depth: int = 0) -> tuple[str | None, frozenset]:
+    """(the first test of a people in a scripted trigger or script value and what it calls, or None; the lists in
+    which it compares the iterated pop's own people, which the caller holds to the victims' own list). The pop's own
+    people compared anywhere but in a list iteration choose by them (#2287's review: peoples with a kin state)."""
     cache = ctx.setdefault("trigger_cache", {})
     if name in cache:
         return cache[name]
-    cache[name] = None  # a cycle reads as clean; the first visit decides
-    defs, found = ctx["defs"], None
+    cache[name] = (None, frozenset())  # a cycle reads as clean; the first visit decides
+    defs, found, lists = ctx["defs"], None, set()
+    follow = ctx["triggers"] | ctx.get("values", set())
     for c in [name, *_copies(defs, name)]:
         body = defs[c][2].value if isinstance(defs[c][2].value, list) else []
-        for n, _anc in walk(body):
-            if n.key in ctx["triggers"] and depth < 8:
-                inner = _trigger_people(n.key, ctx, depth + 1)
+        for n, anc in walk(body):
+            if n.key in follow and depth < 8:
+                inner, inner_lists = _trigger_people(n.key, ctx, depth + 1)
+                lists |= inner_lists
                 if inner:
                     found = f"{n.key}: {inner}"
                     break
@@ -1470,10 +1493,18 @@ def _trigger_people(name: str, ctx: dict, depth: int = 0) -> str | None:
                     and all(_pop_own_like(v, ctx["pop_saved"]) for v in vals)):
                 found = f"`{n.key} = {n.value if isinstance(n.value, str) else '{ ... }'}`"
                 break
+            chooser = next((a for a in reversed(anc) if a.key and ITER.match(a.key)), None)
+            if chooser is not None:
+                listed = _list_of(chooser) if chooser.key.endswith("_in_list") else None
+                if listed is None or "$" in listed:
+                    found = f"`{n.key} = {n.value if isinstance(n.value, str) else '{ ... }'}` in `{chooser.key}`, " \
+                            "the iterated pop's people choosing by what they have elsewhere"
+                    break
+                lists.add(listed)
         if found:
             break
-    cache[name] = found
-    return found
+    cache[name] = (found, frozenset(lists))
+    return cache[name]
 
 
 def _people_chosen(anc, ctx: dict | None) -> list[str]:
@@ -1484,14 +1515,18 @@ def _people_chosen(anc, ctx: dict | None) -> list[str]:
     out = []
     pop_i = max((i for i, a in enumerate(anc) if a.key and POP_ITER.match(a.key)), default=None)
     it = anc[pop_i] if pop_i is not None else None
-    triggers = ctx["triggers"] if ctx else set()
+    follow = (ctx["triggers"] | ctx.get("values", set())) if ctx else set()
+    pairs = _pair_lists(it)
     for lim, i in _limits_above(anc):
         base = anc[: i + 1] + (lim,)
         for n2, anc2 in walk(lim.value):
-            if n2.key in triggers:
-                bad = _trigger_people(n2.key, ctx)
+            if n2.key in follow:
+                bad, lists = _trigger_people(n2.key, ctx)
                 if bad:
                     out.append(f"`{n2.key}`, which tests {bad}")
+                elif lists - pairs:
+                    out.append(f"`{n2.key}`, which compares the pop's people with the list "
+                               f"`{sorted(lists - pairs)[0]}`, not the victims' own handled pairs")
                 continue
             if not _identity_test(n2.key):
                 continue
@@ -1499,6 +1534,13 @@ def _people_chosen(anc, ctx: dict | None) -> list[str]:
             vals = [n2.value] if isinstance(n2.value, str) else [x.value for x in n2.value if x.key == "this"]
             whole = isinstance(n2.value, str) or (vals and len(vals) == len(n2.value))
             if it is not None and i >= pop_i and whole and all(_own_identity(full, it, v) for v in vals):
+                # the pop's own people compared: only with the victims' own handled pairs (§ 13.3's pair seen),
+                # never in a country's, an organization's or another list's condition (#2287's review)
+                chooser = next((a for a in reversed(full[pop_i + 1:]) if a.key and ITER.match(a.key)), None)
+                if chooser is None or (chooser.key.endswith("_in_list") and _list_of(chooser) in pairs):
+                    continue
+                out.append(f"`{n2.key} = {n2.value if isinstance(n2.value, str) else '{ ... }'}` in "
+                           f"`{chooser.key}`, the pop's people choosing by what they have elsewhere")
                 continue
             out.append(f"`{n2.key} = {n2.value if isinstance(n2.value, str) else '{ ... }'}`")
     return out
@@ -1923,6 +1965,28 @@ def _actor_top(name: str | None, kind: str, ctx: dict, depth: int = 0, seen: fro
     return found
 
 
+def _pop_called(name: str | None, ctx: dict, depth: int = 0, seen: frozenset = frozenset()) -> bool:
+    """Whether a definition is called inside a pop iteration (an iterator's limit, `order_by` or body), directly or
+    through the definitions that call it (#2287's review)."""
+    if name is None or depth > 10:
+        return False
+    base = name.split("#")[0]
+    cache = ctx.setdefault("pop_called_cache", {})
+    if base in cache:
+        return cache[base]
+    if base in seen:
+        return False
+    found = False
+    for caller, _ckind, canc, _n in ctx["callers"].get(base, ()):
+        if any(a.key and POP_ITER.match(a.key) for a in canc) or \
+                (caller is not None and _pop_called(caller, ctx, depth + 1, seen | {base})):
+            found = True
+            break
+    if depth == 0 or found:
+        cache[base] = found
+    return found
+
+
 def _whose(head: str, anc, name: str, ctx: dict) -> tuple[str, str]:
     """`_subject` with the definition's aliases and its calls' saved pops."""
     cache = ctx.setdefault("alias_cache", {})
@@ -2000,6 +2064,8 @@ def _chosen_body_problem(body, top: bool = True) -> str | None:
         elif top and x.key in HOME_SCOPES and isinstance(x.value, list):
             bad = _chosen_body_problem(x.value, False)
             bad = f"{x.key}.{bad}" if bad else None
+        elif x.key in SAVE_SCOPE and isinstance(x.value, str) and "$" in x.value:
+            bad = f"{x.key} = {x.value} (a name built from a parameter)"
         else:
             bad = None if x.key in CHOSEN_BODY else x.key
         if bad:
@@ -2062,8 +2128,10 @@ def identity_problems(n: Node, anc, name: str, kind: str, ctx: dict, reads: list
         whose, what = _whose(head, anc, name, ctx)
         entered = block and word == n.key
         if whose == "own":
-            if any(a.key and POP_ITER.match(a.key) for a in anc):
-                out.append(f"the acting organization's ({what}) inside a pop iteration, choosing pops by a people")
+            in_pop = any(a.key and POP_ITER.match(a.key) for a in anc) or _pop_called(name, ctx)
+            if in_pop:
+                out.append(f"the acting organization's ({what}) inside a pop iteration (or a definition one calls), "
+                           "choosing pops by a people")
             elif entered and _block_changes(n, links):
                 out.append(f"the acting organization's ({what}) entered as a scope that then enters "
                            f"`{_block_changes(n, links)}`: test it as a value (`is_homeland = {what}.culture`)")
@@ -2156,8 +2224,12 @@ def implicit_problem(n: Node, anc, name: str, kind: str, ctx: dict) -> str | Non
             return f"`{key} = {n.value}`: the iterated pop chosen by its people at its own level"
         return f"`{key} = {n.value}` tests the people of {what or 'a scope'}"
     values = [x.value for x, _xa in walk([n]) if isinstance(x.value, str)]
-    if any(_split_link(v) or _slot_value(v) for v in values):
-        return None  # the people are read through a link (judged there) or are the slot key's
+    if any(_slot_value(v) for v in values):
+        return f"`{key}` reads the slot key other than in a comparison with a movement's own people (`culture ?= {{ " \
+               "this = <slot key> }`, § 14's attach): a slot may hold another organization's people, and the audit " \
+               "cannot tell its own slot from another's; read its own people as `scope:te_pa_orgv_mv.culture`"
+    if any(_split_link(v) for v in values):
+        return None  # the people are read through a link, judged there
     return f"`{key} = {n.value if isinstance(n.value, str) else '{ ... }'}` reads a people with no link (by the " \
            "current scope's own identity, a country's cultures or a bare scope)"
 
@@ -2183,7 +2255,8 @@ def chosen_use_flags(defs, own_names, ctx: dict) -> list[Flag]:
             if n.key in SAVE_SCOPE or n.key == "clear_saved_scope":
                 continue
             if lists and n.key and ITER.match(n.key) and n.key.endswith("_in_list") and isinstance(n.value, list) \
-                    and any(c.key in ("list", "variable") and c.value in lists for c in n.value):
+                    and any(c.key in ("list", "variable") and isinstance(c.value, str)
+                            and (c.value in lists or "$" in c.value) for c in n.value):
                 bad = _chosen_body_problem([c for c in n.value if c.key not in ("list", "variable")])
                 if bad and not n.key.startswith("any_"):
                     out.append(Flag(rel, n.line, "c_people", name.split("#")[0],
@@ -2761,6 +2834,7 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     # (their turn, a stage's change, the deed's verdict), #2262's review
     own = verb_reached | (reached - state_reached)
     ctx = {"defs": defs, "triggers": {n for n, (k, _f, _d) in defs.items() if k == "trigger"},
+           "values": {n for n, (k, _f, _d) in defs.items() if k == "value"},
            "law_why": {law: f"{group_of[law]}, {law_groups[group_of[law]]}" for law in laws},
            "pop_saved": _pop_saved(defs, runs["all"].names | runs["b"].names | runs["c"].names),
            "callers": call_sites(defs, vanilla, others, runs.values()), "links": scope_links(),

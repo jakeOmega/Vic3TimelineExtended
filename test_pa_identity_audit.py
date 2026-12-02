@@ -514,7 +514,7 @@ te_pa_org_rok_attach_pulse = { every_political_movement = { limit = { has_variab
 te_pa_orgv_rok_strike = { scope:te_pa_org_firm = { random_scope_building = { limit = { is_building_type = building_textile_mills } state = { add_modifier = { name = te_pa_rok_strike months = 6 } } } } te_pa_rok_stand = { V = -5 } }
 te_pa_rok_stand = { scope:te_pa_org_firm = { change_variable = { name = te_pa_rok_stand add = $V$ } } }
 te_pa_orgv_rok_disobey = { owner = { random_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_modifier = { name = te_pa_rok_disobey years = 1 } } } }
-te_pa_orgv_rok_parallel = { owner = { ordered_scope_state = { limit = { is_homeland = var:te_pa_mai1_who } order_by = turmoil add_modifier = { name = te_pa_rok_disobey years = 2 } } } }
+te_pa_orgv_rok_parallel = { owner = { ordered_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } order_by = turmoil add_modifier = { name = te_pa_rok_disobey years = 2 } } } }
 te_pa_orgv_rok_homeland_radicals = { owner = { random_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_radicals_in_state = { value = 0.05 } } } }
 te_pa_orgv_rok_assassin = { owner = { random_scope_character = { limit = { is_interest_group_leader = yes } kill_character = yes } } }
 te_pa_osa_rok_decree = { random_scope_state = { add_decree = decree_emergency_relief } }
@@ -1095,10 +1095,11 @@ class OwnMovementTest(unittest.TestCase):
 
     def test_what_the_narrowing_gives_up(self):
         """#2287's review narrowed the forms: a read of a definition's own scope as a value (an alias at a value's top,
-        `prev.culture` at a verb's) is read through `scope:te_pa_orgv_mv` instead, and the Trouble term, which reads a
-        walked organization's homeland, passes only once its definition is in WALK_TERMS."""
+        `prev.culture` at a verb's) or of a slot key as a test's value (N10: the audit cannot tell its own slot from
+        another's) is read through `scope:te_pa_orgv_mv` instead, and the Trouble term, which reads a walked
+        organization's homeland, passes only once its definition is in WALK_TERMS."""
         forms = {k: f for k, f in REVIEW_FORMS["forms"].items() if f["group"] == "own_narrowed"}
-        self.assertEqual(set(forms), {"OWN_N04", "OWN_N06", "OWN_N08", "OWN_N09"})
+        self.assertEqual(set(forms), {"OWN_N04", "OWN_N06", "OWN_N08", "OWN_N09", "OWN_N10"})
         for cid, form in forms.items():
             with self.subTest(cid):
                 self.assertEqual(form_flags(form), {tuple(x) for x in form["flags"]}, form["desc"])
