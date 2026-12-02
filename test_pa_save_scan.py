@@ -86,7 +86,11 @@ PLAIN_SAVE = (
     "pops={\n\tdatabase={\n0={\n" + text_vars(text_var("te_pa_init", identity=100000)) + "}\n\t}\n}\n"
     "country_manager={\n\tdatabase={\n"
     "26={\n\tdefinition=\"BEL\"\n\tbudget={\n\t\tweekly={ 1 2 }\n\t}\t\tmoney=5\n"
-    + text_vars(text_var("te_pa_q_in", identity=200000), text_var("te_other", identity=100000)) + "}\n"
+    + text_vars(text_var("te_pa_q_in", identity=200000), text_var("te_other", identity=100000),
+                # the actor chassis S4's mirrors: the labor movement's, whose movement is alive, and the liberal
+                # movement's, whose is gone (written in month 1882 x 12 + 3, six months before the save)
+                text_var("te_pa_mam_month_movement_labor", identity=1882 * 12 * 100000 + 900000),
+                text_var("te_pa_mam_month_movement_liberal", identity=1882 * 12 * 100000 + 300000)) + "}\n"
     "27={\n\tdefinition=\"FRA\"\n" + text_vars(text_var("te_other", identity=100000)) + "}\n"
     "28=none\n"
     "\t}\n}\n"
@@ -118,6 +122,21 @@ PLAIN_SAVE = (
     + "\tname=\"a {brace} in quotes\"\n\tprosperity=41.14254\n}\n"
     "1={\n\tcountry=27\n\tcompany_type=company_dmc\n" + text_vars(text_var("prestige_good_x", "boolean", 1)) + "}\n"
     "2=none\n"
+    "\t}\n}\n"
+    # the actor chassis S4: a movement actor (a record on the movement), a movement without one, and one of another
+    # country; the identity block holds the type, as the 1900 fixture saves it
+    "political_movement_manager={\n\tdatabase={\n"
+    "83886080={\n\tcharacters={ 167774453 }\n\tideology=ideology_labor_movement\n\tcountry=26\n"
+    "\tidentity={\n\t\ttype=movement_labor\n\t}\n\tstart_date=1880.1.1\n"
+    + text_vars(text_var("te_pa_init", identity=100000), text_var("te_pa_kind", identity=200000),
+                text_var("te_pa_funds", identity=123456000), text_var("te_pa_turns", identity=300000),
+                text_var("te_pa_cond", identity=2 ** 64 - 100000), text_var("te_pa_ma_sup_last", identity=12000),
+                text_var("te_pa_inc_dues_y", identity=50000000), text_var("te_pa_exec", "com", 77),
+                text_var("te_mvp_serial", identity=400000))
+    + "}\n"
+    "1={\n\tcountry=26\n\tidentity={\n\t\ttype=movement_royalist_constitutional\n\t}\n"
+    + text_vars(text_var("te_mvp_serial", identity=200000)) + "}\n"
+    "2={\n\tcountry=27\n\tidentity={\n\t\ttype=movement_liberal\n\t}\n}\n"
     "\t}\n}\n"
     "script_container_manager={\n\tdatabase={\n"
     "36={\n" + text_vars(text_var("te_pa_r_firm", "company"), text_var("te_pa_r_goal", identity=500000))
@@ -174,12 +193,53 @@ class PlainTextTests(unittest.TestCase):
                          ("te_pa_row", 26, 0x333C, "BEL"))
         self.assertEqual(row["vars"], {"te_pa_r_firm": "company#0", "te_pa_r_goal": 5.0})
         self.assertEqual(self.data["containers"]["38"]["parent_tag"], "FRA")  # a parent block on one line
-        self.assertEqual(self.data["countries"], {"BEL": {"id": 26, "tag": "BEL", "vars": {"te_pa_q_in": 2.0},
-                                                          "lists": {}}})
+        self.assertEqual(self.data["countries"]["BEL"]["vars"]["te_pa_q_in"], 2.0)
+        self.assertEqual(sorted(self.data["countries"]), ["BEL"])
         self.assertEqual(self.data["states"], {"476": {
             "id": 476, "region": "STATE_WALLONIA", "owner": 26, "tag": "BEL",
             "vars": {"te_pa_c1_str": 100.0, "te_pa_c1_trouble": 40.0}, "lists": {}}})
         self.assertEqual(self.data["n_country_blocks"], 2)
+
+    def test_movements_read_with_their_type_owner_and_record(self):
+        """The actor chassis S4: every political movement, its type from the identity block, te_pa_ variables only."""
+        m = self.data["movements"]
+        self.assertEqual(sorted(m), ["1", "2", "83886080"])
+        labor = m["83886080"]
+        self.assertEqual((labor["type"], labor["owner"], labor["tag"]), ("movement_labor", 26, "BEL"))
+        self.assertEqual((labor["vars"]["te_pa_init"], labor["vars"]["te_pa_kind"], labor["vars"]["te_pa_funds"]),
+                         (1.0, 2.0, 1234.56))
+        self.assertEqual(labor["vars"]["te_pa_exec"], "character#77")
+        self.assertNotIn("te_mvp_serial", labor["vars"])
+        self.assertEqual((m["1"]["vars"], m["2"]["type"], m["2"]["tag"]), ({}, "movement_liberal", "FRA"))
+        self.assertEqual([a["id"] for a, _ in pss.movement_actors(self.data)], [83886080])
+
+    def test_a_mirror_whose_movement_is_gone_waits(self):
+        # the labor mirror's movement is an actor; the liberal mirror's is gone (France's liberal movement is not
+        # Belgium's), written six months before the save's month
+        self.assertEqual(pss.month_index("1882.9.16"), 1882 * 12 + 9)
+        self.assertEqual(pss.waiting_mirrors(self.data), [("BEL", "movement_liberal", 6)])
+
+    def test_the_movement_table_reads_it(self):
+        r = dict(pss.movement_readings(self.data))
+        self.assertEqual(r["Political movements (with a record)"], "3 (1)")
+        self.assertEqual((r["By type"], r["Most in one country"]), ("labor 1", "1 (BEL)"))
+        self.assertEqual(r["Condition at the last turn (growing / steady / weakening)"], "0 / 0 / 1")
+        self.assertEqual(r["With a voice (te_pa_exec)"], "1 (100%)")
+        self.assertEqual((r["Funds"], r["Dues, the year to the last turn (te_pa_inc_dues_y)"]),
+                         ("1,235 / 1,235 / 1,235 / 1,235 / 1,235", "500 / 500 / 500 / 500 / 500"))
+        self.assertEqual((r["Records waiting (a mirror, no movement of its type)"], r["Months waited"]),
+                         ("1", "6 / 6 / 6 / 6 / 6"))
+        rows = pss.movement_rows(self.data, "BEL")
+        self.assertEqual(rows[0][:7], ["labor", 83886080, "3", "0.1200", "weakening", "Tolerated", "yes"])
+        header, csv_rows = pss.movement_csv_rows([("p", self.data)])
+        self.assertEqual(header[:4], ["save", "id", "tag", "type"])
+        self.assertEqual(csv_rows[0][:4], ["p", 83886080, "BEL", "movement_labor"])
+
+    def test_an_extract_from_before_the_movements_reads_none(self):
+        old = {k: v for k, v in self.data.items() if k != "movements"}
+        self.assertEqual((pss.movement_actors(old), pss.waiting_mirrors(old)), ([], [("BEL", "movement_labor", 0),
+                                                                                  ("BEL", "movement_liberal", 6)]))
+        self.assertEqual(dict(pss.movement_readings(old))["Political movements (with a record)"], "0 (0)")
 
     def test_the_table_reads_it(self):
         r = dict(pss.readings(self.data, 77877))
@@ -192,7 +252,7 @@ class PlainTextTests(unittest.TestCase):
     def test_a_save_without_the_databases_warns_and_reads_empty(self):
         data = pss.load_input(write_plain("SAV0100c0103046000007b9\nmeta_data={\n}\ndate=1836.1.1\n", "bare.v3"))
         self.assertEqual((data["date"], data["companies"], data["globals"]), ("1836.1.1", {}, {}))
-        self.assertEqual(len(data["warnings"]), 4)
+        self.assertEqual(len(data["warnings"]), 5)
         self.assertIn("no company database", " ".join(data["warnings"]))
 
     def test_the_command_takes_one(self):
@@ -283,6 +343,29 @@ class FixtureReadTests(unittest.TestCase):
         self.assertEqual(data["containers"]["44"]["parent_tag"], "BEL")
         self.assertEqual(data["countries"]["BEL"]["vars"], {"te_pa_q_in": 2.0})
         self.assertEqual(data["companies"]["1"]["vars"], pss.load_input(FIXTURE)["companies"]["1"]["vars"])
+
+    def test_movements_decode_from_a_binary_gamestate(self):
+        """The actor chassis S4: 0x555f's records as the 1.15.3 autosave of 2026-12-01 lays them out (owner 0x2840,
+        identity 0x00db = { 0x00e1 = "<type>" }, variables 0x0555), each read as the plain-text twin reads it."""
+        def movement(mid, owner, mtype, variables):
+            body = tscp.tok(0x2A0E) + tscp.EQ + tscp.string("ideology_labor_movement")
+            body += tscp.tok(pss.KEY_OWNER) + tscp.EQ + tscp.U32 + struct.pack("<I", owner)
+            body += (tscp.tok(pss.KEY_VAL) + tscp.EQ + tscp.OPEN + tscp.tok(pss.KEY_KIND) + tscp.EQ
+                     + tscp.string(mtype) + tscp.CLOSE)
+            body += tscp.var_block(variables)
+            return tscp.U32 + struct.pack("<I", mid) + tscp.EQ + tscp.OPEN + body + tscp.CLOSE
+
+        blob = tscp.database(0x555F, movement(83886080, 26, "movement_labor", {"te_pa_init": 1, "te_pa_funds": 1234.56,
+                                                                                "te_mvp_serial": 4}),
+                             movement(1, 27, "movement_liberal", {"te_mvp_serial": 2}))
+        warnings = []
+        got = pss.read_movements(blob, {26: "BEL", 27: "FRA"}, warnings)
+        self.assertEqual(warnings, [])
+        self.assertEqual(got["83886080"], {"id": 83886080, "type": "movement_labor", "owner": 26, "tag": "BEL",
+                                           "vars": {"te_pa_init": 1.0, "te_pa_funds": 1234.56}})
+        self.assertEqual((got["1"]["type"], got["1"]["tag"], got["1"]["vars"]), ("movement_liberal", "FRA", {}))
+        self.assertEqual(pss.read_movements(b"\x00\x00" * 8, {}, warnings), {})
+        self.assertIn("no political-movement database", warnings[0])
 
     def test_json_written_reads_back(self):
         out = Path(_DIR.name) / "extract.json"
