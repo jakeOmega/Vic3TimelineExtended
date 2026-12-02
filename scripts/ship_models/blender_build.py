@@ -17,7 +17,9 @@ A module is one of two kinds, told apart by whether it has BUILDERS:
   {locator: attachment mesh name}; ``LOD_PERCENT`` (one switch per LOD above 0; [] for none);
   optional ``procedural(kit)`` (painted details per category and pass), ``ATLAS_SIZE``
   (2048), ``HULL_UV_DENSITY`` (0.6), ``AO_DISTANCE`` (0.6). It writes ``<NAME>_hull.mesh`` and
-  ``<NAME>_base.mesh`` (base, flag and their LOD 1 copies, plus the locators).
+  ``<NAME>_base.mesh`` (base, flag and their LOD 1 copies, plus the locators). An optional
+  ``VARIANTS`` {variant: {locator: attachment}} is read only by ``build_ship_model.py
+  --preview``, which renders each ship type that shares the model with its own mounts.
 """
 
 import importlib
