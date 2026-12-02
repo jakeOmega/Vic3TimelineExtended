@@ -63,28 +63,33 @@ definition it can name. It fails on:
 is allowed outside a state action, and a verb may choose a state by its own movement's homeland (Disobedience,
 Parallel Administration): only the forms above fail.
 
-**"Its own movement", checked** (#2287). In (c) and (d) a culture or religion read (a value through a `culture` or
-`religion` link, a block entered through one, a test's or a call's argument, in any limit, `if`, value or list) is the
-organization's own only where it is:
-- the acting organization's through the names the merged script gives it (ACTING_NAMES: `te_pa_org_mv`, saved at
-  te_pa_org_month's top; `te_pa_orgv_mv`, the verbs'), or its voice's (VOICE_NAMES: `te_pa_exec_now`);
-- its own scope where that is the acting organization: at a definition's top where every call of it is made in a walk
-  over movements or companies (a dispatcher's: a walk made inside a verb, or inside a definition every call of which
-  is an actor's, runs each walked organization as another), in a block of one of those names, in a row's or a stage
-  event's organization (ACTOR_CALL_HOLDERS), in an on-action of a movement or a company, or at the top of a definition
-  that is (`_actor_top`); a verb (VERB_PREFIX) nothing calls is its organization's, any other definition nothing calls
-  is not an actor's top (fail closed). A name a definition saves its own scope under at its top reads as that scope;
-- the slot key and a display copy, which (a) holds;
-- the iterated pop's own (as in (c)), or a scope saved at its own level at every call of the helper that reads it (the
-  deed's pair check), choosing a country, a list's element or its own organization, never a state, pop or character
-  (POP_MAY_CHOOSE);
-- a walked organization's own in a walk over the country's organizations (ORG_RECORD_TESTS in its limit), unless a
-  condition that chooses outside it reads it: in the same definition, or a trigger, value or an effect's condition
-  read in an iteration over states, pops, characters or countries (`_test_chooses`).
-Any other is another people's (`c_people`). The trusted names (TRUSTED_FILLS) are filled only from the acting
-organization (`c_fill`): saved at a definition's own scope or under the name's own links, every call of that definition
-in an actor's scope; `te_pa_r_firm` is written only by ROW_WRITERS. The result's `acting_saves` lists every name the
-organizations' definitions save at an actor's scope; the test pins it, so a new name is trusted or left out on purpose.
+**"Its own movement", checked** (#2287; narrowed by its review to a list of forms). In (c) and (d) a culture or
+religion read (a value through a `culture` or `religion` link, a block entered through one, a test that reads a people
+with no link, an iteration over peoples, in any limit, `if`, value, list or argument) is the organization's own only in
+these forms (the comment above COMPARE_KEYS):
+- the acting organization's two names (ACTING_NAMES: `te_pa_org_mv`, `te_pa_orgv_mv`): as a test's value anywhere but
+  inside a pop iteration that chooses (an `any_` pop test only asks whether its people are there) or a definition one
+  calls; or a block of tests that changes no scope;
+- its voice's (VOICE_NAMES: `te_pa_exec_now`): a block of VOICE_TESTS only;
+- a definition's own scope where every call of it is an actor's (`_actor_top`; a verb nothing calls is its
+  organization's, any other definition nothing calls fails closed), and a walked organization's in its walk's own
+  condition: only compared, with `this`, `culture` or `religion`, with the slot key (§ 14's attach) or the iterated
+  pop's own (D6); a walk's test at a definition's own level fails where a choice reads it (`_test_chooses`); a walked
+  organization's people read otherwise only in WALK_TERMS (empty: the Trouble term waits on it);
+- the slot key, only in such a comparison and in its store; a display copy, stored for text only;
+- the iterated pop's own: an act's argument, or COMPARE_KEYS / COUNTRY_POP_TESTS in the own condition of a country, a
+  list element or an organization it chooses (POP_MAY_CHOOSE: the flight's destination, the kin, the pair seen, the
+  victims' organization), that chooser doing CHOSEN_BODY only and the names and lists it saves used as CHOSEN_USES
+  only; above an act, compared only with the list the victims' own iteration fills (the pairs handled).
+Any other is another people's (`c_people`). The narrowing gives up a definition's own scope or a slot key read as a
+value (read `scope:te_pa_orgv_mv.culture`), the Trouble term (WALK_TERMS) and a flight gated on whether a kin state
+exists (the `own_narrowed` forms). The trusted names (TRUSTED_FILLS) are filled only from the acting organization
+(`c_fill`): saved at a definition's own scope or under the name's own links, every call of that definition in an
+actor's scope (an on-action is one only by the engine's root, ACTOR_ONACTIONS), the four of TRUSTED_SITES only at their
+pinned definitions; or from a variable every write of which, anywhere in the mod, is a `set_variable` from a name only
+the acting organization saves or from another such variable (A2b's petition, `te_pa_move_org`). `te_pa_r_firm` is
+written only by ROW_WRITERS. The result's `acting_saves` lists every name the organizations' definitions save at an
+actor's scope; the test pins it, so a new name is trusted or left out on purpose.
 
 **Vanilla's definitions** (#2258): a call of a vanilla scripted effect, trigger or script value is followed into the
 snapshot with the same rules, carrying the call's arguments; a vanilla definition whose file the mod replaces (same
@@ -3067,12 +3072,16 @@ def render_report(result: AuditResult, reviewed: tuple[dict, ...] | None = None)
            "break-it reviews of a rule for it found 34 of 64 and then 63 of 67 forbidden forms passing; it is kept on "
            "the branch `pa7-audit-avail-rule`.", ""]
     out += [f"{i}. {c}" for i, c in enumerate(AVAILABILITY_CHECKLIST, 1)]
-    out += ["", "A verb's \"own movement\" is checked, not assumed (#2287): in the organizations' own doing a culture or "
-            "religion read is the acting organization's only through the names below, through its own scope where every "
-            "call of the definition is an actor's, through the slot key or a display copy, as the iterated pop's own "
-            "(choosing no state, pop or character, and never the deed's victims), or as a walked organization's own "
-            "that no choosing condition reads; any other is another people's (`c_people`), and a trusted name filled "
-            "from anything but the acting organization fails (`c_fill`).", "",
+    out += ["", "A verb's \"own movement\" is checked, not assumed (#2287, narrowed by its review to a list of forms): in "
+            "the organizations' own doing a culture or religion read is the acting organization's only as a test's "
+            "value or a block of tests through the two names below (never inside a pop iteration that chooses), as "
+            "its voice's in a block of `is_primary_culture_of`, as its own scope's or a walked organization's only "
+            "compared with the slot key or the iterated pop's own, or as the iterated pop's own choosing a country, a "
+            "list's element or its own organization; any other is another people's (`c_people`), and a trusted name "
+            "filled from anything but the acting organization, or from a variable some write of which is not, fails "
+            "(`c_fill`). Pinned sites (`TRUSTED_SITES`): "
+            + "; ".join(f"`{k}` at {', '.join(f'`{d}`' for d in v)}" for k, v in TRUSTED_SITES.items())
+            + f". `WALK_TERMS`: {', '.join(f'`{w}`' for w in WALK_TERMS) or 'none'}.", "",
             "## The acting organization's names", "",
             f"- trusted: {', '.join(f'`scope:{n}`' for n in ACTING_NAMES)} (the acting organization), "
             f"{', '.join(f'`scope:{n}`' for n in VOICE_NAMES)} (its voice); a verb is also run in "
