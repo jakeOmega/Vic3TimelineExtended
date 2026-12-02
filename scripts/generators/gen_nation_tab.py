@@ -355,6 +355,8 @@ NOT_ON_COUNTRY = {
     # Emergency Measures' approval on each group hostile to them
     "te_pa_org_rally": "political movements", "te_pa_org_backlash": "political movements",
     "te_pa_osa_em_ig": "interest groups",
+    # Private Actors' organizations (slice A2a): a Union's strike on the struck firm's seat, from the state pulse
+    "te_pa_org_strike": "states",
     "te_reserve_cadre_*": "states",
     "resettlement_*_destination": "states", "resettlement_arrivals": "the destination's buildings",
     "resettlement_transit_deaths": "the destination's buildings", "resettlement_recruits": "states",

@@ -444,7 +444,7 @@ class HookTest(unittest.TestCase):
                      "te_pa_favor_set = { BY = te_pa_fv_by_otroops WHY = lost }"):
             self.assertIn(need, troops)
         for what in ("arbitrate", "break", "case_won", "peace"):
-            self.assertIn("te_pa_favor_set = { BY = te_pa_fv_by_ohit WHY = earned }", body(f"te_pa_org_hit_{what}"))
+            self.assertIn("te_pa_favor_set = { BY = te_pa_orgv_hit_fv WHY = earned }", body(f"te_pa_org_hit_{what}"))
         self.assertIn("name = te_pa_org_peace_until value = scope:te_pa_hit_firm.var:te_pa_fv_peace_until",
                       body("te_pa_org_hit_peace"))
 
@@ -459,7 +459,6 @@ class HookTest(unittest.TestCase):
         self.assertEqual(ev("te_pa_orgv_repress_after_troops", {}), 5)
         self.assertEqual(ev("te_pa_orgv_repress_after_troops", {"var:te_pa_org_repress_pts": 7}), 12)
         self.assertEqual(ev("te_pa_fv_by_otroops", {}), -5)
-        self.assertEqual(ev("te_pa_fv_by_ohit", {}), 5)
         self.assertEqual(ev("te_pa_orgv_mild_end", {"te_history_month_index": 1000}), 1012)
 
     def test_hardship_eases_while_its_marks_run(self):

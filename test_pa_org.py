@@ -469,7 +469,8 @@ class MilitancyTest(unittest.TestCase):
         values = parse(ORG_VALUES)
 
         def lockout(**kw):
-            return Eval(values, env_of(reading(activism=0.3, support=0.15, **kw))).num("te_pa_ml_lockout_value")
+            return Eval(values, env_of(reading(**{"activism": 0.3, "support": 0.15, **kw}))).num(
+                "te_pa_ml_lockout_value")
 
         # 25 x 0.3 x (1 - 0.75 x (1 - fade)) + 5: 6.875 with no fade, 9.6875 at half, 12.5 at the whole
         for years, want in ((0, 6.875), (5, 6.875), (10, 6.875), (17.5, 9.6875), (25, 12.5), (40, 12.5)):

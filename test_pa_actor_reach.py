@@ -122,6 +122,29 @@ ALLOW = {
     # S2's six rows for Standing's firm terms (te_pa_v_sn_<term>) went with Organizations A1b: te_pa_stand_neutral_now
     # now reads a movement actor's own neutral (te_pa_ma_stand_neutral, § 21.14) on the movement's side of a kind gate,
     # so the firm's terms are no longer reached from a movement root.
+    # Organizations A2a: the Union presses its country's firms (§ 10.3, § 21.18), so its verbs walk them by design. Each
+    # walk is the owner's companies (owner = { ... }), its scope a firm, and what it writes there is the firms' own
+    # writers' (te_pa_rv_set, te_pa_stand_set, te_pa_conn_set) or the author's knownness the Union set; none of them
+    # stores the walked firm on the movement but as the verb's saved target (WALK_SAVED).
+    **{("walker", name, it): "The Union's verb picks or tests the firm it presses (organizations A2a, § 10.3, § 21.18): a "
+                             "walk over its country's firms by design, read in each firm's own scope."
+       for name, it in (("te_pa_orgv_pick", "ordered_company"), ("te_pa_orgv_can_drive", "any_company"),
+                        ("te_pa_orgv_can_strike", "any_company"), ("te_pa_orgv_can_boycott", "any_company"))},
+    ("walker", "te_pa_orgv_reveal_cell", "every_company"):
+        "Its network exposed (§ 21.7): each firm's town it pressed in secret becomes known to be its (te_pa_rv_town_known "
+        "1), behind te_pa_rv_by_org and its own reference; written on the firm, read by the firm's card.",
+    ("walker", "te_pa_orgv_suspend", "every_company"):
+        "Its movement disbanded: its authorship of a firm's town pressure goes from each firm it pressed (behind "
+        "te_pa_rv_by_org and its own reference), so no card or comparison reads a movement that is gone.",
+    ("walker", "te_pa_pol_refresh", "every_company"):
+        "The politics view's refresh after any campaign spend (te_pa_campaign_spend's last line, in the country's scope): "
+        "it sums the country's firms' secret campaign money into the country's figure. An organization's Campaign "
+        "(A2a) moves momentum as a firm's does, so the country's view is refreshed the same way; it reads the firms, "
+        "writes the country, and stores nothing on the movement.",
+    ("firm_enters_ma", "te_pa_org_hit", "te_pa_gen_ma_any_hosted"):
+        "The firms' hook's first condition (A2a, § 11.1): te_pa_gen_ma_any_hosted is the host's switch, a comparison of "
+        "a constant (te_pa_ma_debug_on > 0) that reads nothing of its scope, so a firm's call tests it as a country's "
+        "would; false on main, where the hook does nothing.",
 }
 
 # The kind table (S3's review; the chassis S4, § 7.6): each saved scope and variable that holds an actor, by what it can
@@ -240,7 +263,20 @@ MA_GUI_ROOTS = (
 
 # ("text", "text set", loc key) -> why its wording may stand where a movement actor's is read. Empty: every key the
 # text set holds is the movement's own or says nothing of firms (S3).
-TEXT_ALLOW: dict = {}
+TEXT_ALLOW: dict = {
+    # Organizations A2a: the Union's Drive presses a firm's company town (§ 10.3): its line names the firm, as the
+    # firms' own press on a rival (234) does, and the town by its in-game name; the Ceiling it lowers is the firms'
+    # concept, linked as 234 links it, with the concepts that one links.
+    ("text", "text set", "te_pa_ledger_verb_400"): "the Union's Drive names the firm whose company town it presses",
+    ("text", "text set", "te_pa_ledger_verb_401"): "the Union's secret Drive names the firm whose company town it presses",
+    ("text", "text set", "te_pa_ledger_rv_named"): "the firm a Union's verb presses, named as the rivals' lines name it",
+    ("text", "text set", "te_pa_ledger_rv_name"): "the firm a Union's verb presses, named as the rivals' lines name it",
+    ("text", "text set", "te_pa_ledger_rv_gone"): "the firm a Union's verb pressed, since dissolved",
+    **{("text", "text set", f"concept_te_pa_{c}_desc"):
+       "a firm's concept the Ceiling link of the Union's Drive line (400, 401) reaches: the Ceiling lowered is a firm's"
+       for c in ("ceiling", "boldness", "connections", "funds", "goal_dominance", "grievance", "market_power",
+                 "petition", "posture", "reason_market_power", "reason_rival_abroad", "standing", "strength")},
+}
 
 # The walk table (§ 7.3): every walk over companies, or over a list of them, in a Private Actors definition, by its
 # definition and iterator, one class a site in the order the sites stand (a generated definition whose count follows
@@ -252,6 +288,7 @@ TEXT_ALLOW: dict = {}
 #   aiprobe    the AI probe's count of firms: S4 adds counterparts for movement actors, not siblings
 #   own        in a module that is the firm's own (the trust, technology, the workforce, relief, abroad, rivals, the
 #              generated law tooltip): stays a company walk
+#   org        an organization's own verb walks the firms it presses (organizations A2a): no movement sibling
 WALKS = {
     # S2: the chassis walks a movement actor too (§ 7.3: 6 sites in 4 definitions; S2 wrote five siblings, each a root
     # in MA_ROOTS, test_each_s2_walk_has_its_movement_sibling). te_pa_monthly's first walk, the record walk, gets S4's
@@ -391,6 +428,8 @@ WALKS = {
     "te_pa_orgv_can_boycott": {"any_company": ["org"]},
     "te_pa_orgv_reveal_cell": {"every_company": ["org"]},
     "te_pa_orgv_suspend": {"every_company": ["org"]},
+    # the rule switched off: the strike modifier off every state the strikes marked (a global list of states)
+    "te_pa_orgv_teardown": {"every_in_global_list:te_pa_orgv_strike_states": ["org"]},
 }
 
 
