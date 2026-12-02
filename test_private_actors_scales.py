@@ -306,6 +306,8 @@ class TalliesTest(unittest.TestCase):
         ("te_pa_core_effects.txt", "te_pa_conn_set"), ("te_pa_core_effects.txt", "te_pa_stand_set"),
         # The record's start, and the quarter's inflow, fading and drift.
         ("te_pa_core_effects.txt", "te_pa_make_record"), ("te_pa_core_effects.txt", "te_pa_accrue"),
+        # The chassis S2: a movement actor's quarter, te_pa_accrue's counterpart (its inflow, fading and drift).
+        ("te_pa_ma_effects.txt", "te_pa_ma_quarter_one"),
     }
 
     def test_only_the_two_effects_change_connections_and_standing(self):

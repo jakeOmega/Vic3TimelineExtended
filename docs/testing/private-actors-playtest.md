@@ -2232,3 +2232,153 @@ console for the laws (`activate_law`) and a firm's Favor (`te_pa_fv`).
     government's Favor ledger lines (Back This Law, Ease the Cartel, Back the Groups in Government, Invest Here,
     Keep the Peace) show the discounted price as their size, and it asks Invest Here from a firm at 45 Favor or more
     as before.
+
+### pa6 S1: the actor's kind, the Funds rate by kind, a movement's readings (items 432 to 434; 2026-12-01)
+
+The chassis's first slice (`docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md` § 8, S1): `te_pa_funds_year`
+dispatches on the record's kind (`te_pa_is_ma`), a firm's rate moved word for word to `te_pa_funds_year_firm`, and
+`te_pa_ma_values.txt` holds a movement actor's readings. Nothing makes a movement actor yet and nothing a player sees
+changes. No self-check (S4 adds `ma_hooks_read`). A clean log proves nothing for a movement's path (the chassis § 7.7):
+the readings below do. The three setups are the builder's (`/home/jakef/src/.vic3te-wave/scratch/pa6/s1/setups/`,
+outside the repository): `pa6s1_eq.txt`, `pa6s1_ma.txt`, `pa6s1_clean.txt`, each given at `start`.
+
+432. **The firms' rate is unchanged (the equivalence probe, § 7.7 item 3).** On the 1900 save of the 64-year AI-only
+    run (`te_qa_fixture_4c788705a12e_d19000101`, the rule on), with this build deployed, run `pa6s1_eq` once loaded
+    and again after a monthly pulse (`enter-game`, `advance 31`). Each run logs `TE_EQ te_pa_funds_year firms=N diff=0
+    max=0` with N about 131, and `TE_EQ te_pa_funds_year nonzero=K is_ma=0 sample_new=X sample_old=X` with K above 0
+    and the two samples equal. Any `diff` above 0, `is_ma` above 0, or `nonzero=0` (a comparison of zeros) fails it.
+    Then delete `te_pa_funds_year_old` (`te_pa_core_values.txt`) in the next slice's pull request. **Read in game on
+    2026-12-01** (QA session `20261201T225301Z`, the 1900 fixture `te_qa_fixture_4c788705a12e_d19000101`, vanilla
+    1.15.3, the mod at `56765369a`): as loaded `firms=131 diff=0 max=0`, `nonzero=126 is_ma=0`, and after a monthly
+    pulse `firms=132 diff=0 max=0`, `nonzero=127 is_ma=0`, the samples 1118422.79 and 1117586.61 (each run's two
+    equal). Passed; S2 deleted `te_pa_funds_year_old`.
+433. **A hand-armed movement reads above 0.** Same session: `pa6s1_ma` arms Britain's best-supported movement that is
+    neither insurrectionary nor cultural or religious and logs one `TE_S1` line a reading. Expect `found=1`, `is_ma=1`,
+    `hosted=2` (no type is hosted on `main`), a `support` above 0, `home_gdp` Britain's GDP, `dues_year` = support x
+    GDP x 0.0025 (half that with `suppressed=1`), `funds_year` the same figure and `fy_is_dues=1`, `dues_quarter` a
+    quarter of it, `cond=0` (no last support) and `cond_grown=1` (a last support of half today's), and, with
+    `voice=1` or `3`, at least one `temper_*` line not 0 (with `voice=2` all four 0; `temper_attach` is the
+    traits' and ideology's part alone: the culture term, +0.5 where the voice's culture is a primary culture of the
+    country and -0.5 otherwise, is added by the movement actor's turn, `te_pa_ma_turn`, as the firm's turn adds it,
+    and item 435 reads it). Then `pa6s1_clean` logs `cleared=1`. **Read in game on 2026-12-01** (the same session):
+    `found=1`, `voice=1`, `is_ma=1`, `hosted=2`, `suppressed=2`, `support` 0.1546 (0.1556 a month on), `home_gdp`
+    151,935,621 (154,747,884), `dues_year` 58,738.31 (60,216.27), which is support x GDP x 0.0025, `funds_year` the
+    same with `fy_is_dues=1`, `dues_quarter` 14,684.57 (15,054.06), `cond=0`, `cond_grown=1`, Boldness -0.50,
+    Force 0, Paternalism 1.00, attachment's part 0, and `cleared=1`. Passed. One engine assertion was logged when a
+    setup ran on the country-select screen before `enter-game`: enter the game before the first setup.
+434. **For S4's soak: dues against the pops' income.** The owner's bound (2026-12-01): dues are new money "as long is
+    it is small relative to the pops total income". No script reads the pops' income; GDP is the nearest reading
+    (`te_pa_ma_values.txt`, `te_pa_ma_dues_share`). In the soak's AI probe, print each movement actor's dues a year
+    beside its country's GDP and the share, dues over GDP: 0.025% at a tenth's support, 0.25% at all of it, half while
+    suppressed. Beside the soak's save, read the pops' wage bill (`scripts/analysis/econ_save_series.py`, the
+    pops' budget's wages) for the same countries and give dues over wages: about 0.125% at a tenth's support at the
+    median wage share one game measured (a fifth of GDP), at most about 4% at all of it where wages are a sixteenth
+    of GDP. Larger than that, take it to the owner before S5 sets labor's share.
+
+### pa6 S2: movement actors are walked beside firms and take their own turn and quarter (items 435 to 438; 2026-12-01)
+
+The chassis's second slice (the design's § 8, S2; private_actors.md § The Turn, "A movement actor's turn and quarter"):
+beside each of the chassis's company walks a walk over the country's political movements, a movement actor's own turn
+(`te_pa_ma_turn`) and quarter (`te_pa_ma_quarter_one`, its dues as income), and its row on `te_pa_ma_rows`. Nothing
+makes a movement actor on `main` yet (S4's attach), so a game shows nothing new and no self-check is added; a clean log
+proves nothing for a movement's path (the chassis § 7.7): the readings below do. The setups are the builder's
+(`/home/jakef/src/.vic3te-wave/scratch/pa6/s2/setups/`, outside the repository): `pa6s2_arm.txt`, `pa6s2_read.txt`,
+`pa6s2_clean.txt`, each given at `start`; each logs `TE_S2` lines, and a reading of 0 is printed as a literal (a
+variable set to 0 holds no value).
+
+The session, on this build deployed: `start --as GBR --switch-rule te_private_actors_rule=te_private_actors_enabled`
+with the three setups (a fresh 1836 save; the rule switched on 2 January), `enter-game` (before the first setup),
+`run-setup pa6s2_arm`, `advance 122`, `run-setup pa6s2_read`, `run-setup pa6s2_clean`, `stop`; then `grep -a TE_S2`
+the run's `debug.log`. Four monthly pulses pass: the actors' turn at the first, their quarter at the third.
+
+435. **Armed by hand, each takes one turn and one quarter.** `pa6s2_arm` logs `rule=1`, `actor=1 found=1` (Britain's
+    best-supported movement that is neither insurrectionary nor cultural or religious) with its `support`,
+    `home_gdp` and `dues_quarter` (support x GDP x 0.0025 / 4, half while suppressed), and `actor=2 found=1`
+    (France's, an AI government's). With `actor=1 found=2` Britain has no such movement: start again `--as USA`.
+    `pa6s2_read` then logs, for each actor: `turns=1`, `turn_in` 8 or 9 (12 at the turn, less the pulses since),
+    `age_q=1`; `funds` above 0, `dues_acc` the same figure (the quarter's dues, nothing spent: it holds no holding),
+    and `funds_per_dues_q` 0.9 to 1.1 (Funds against one quarter's dues read now; GDP and support move a little in two
+    months); `dues_y=0` (the first turn tallied no year). Any `turns` but 1, `age_q` but 1, or `funds=0` fails it.
+436. **The turn wrote the record from the movement's readings.** For each actor: `cond=0` (the first turn has no
+    last support), `sup_last` above 0 and near `support`; `cycle` the country's economic cycle (any figure, 0 at a
+    neutral cycle); `ig=1` with `ig_gov` and `ig_marginal` 0 or 1 (`ig=2` when it influences no group, then both 0);
+    `voice` 1 (a supporting character) or 3 (its group's leader), and with `voice=2` every temperament line 0 and no
+    `attach_raw` line; `bold`, `force` and `patern` each -1 to 1; `attach` equal to `attach_raw` + 0.5 with
+    `primary=1` or `attach_raw` - 0.5 with `primary=2`, held to -1..1 (the culture term, as the firm's turn adds it);
+    `seat=1` (the capital) and `fallback=1`; `posture=0` for Britain's (a player's government sets none), and for
+    France's `posture=1` with `ig_gov=1`, else `-1` with `ig_marginal=1`, else 0 (the AI government's posture, line
+    14 to 16 in France's ledger, in the firm's words until S3). After the quarter `conn` is 19.00 with `ig_gov=0`,
+    20.25 with `ig_gov=1` and posture 0, 20.88 with `ig_gov=1` and posture 1 (20 less the quarter's 5% fading, plus
+    a quarter of 5 a year in government, times 1.5 while Favored), and `stand` 50.00 (no Standing terms: its anchor is
+    the neutral 50). An `attach` that equals `attach_raw` with a voice fails it (the culture term not added).
+437. **Its row is on its own list.** For each country `ma_rows=1`; for each actor `row=1`, `on_ma=1`, `on_firms=2`,
+    `row_firm=1` (the row names the movement), `row_funds` equal to `funds` (the row synced at the quarter, nothing
+    since), `row_dues=0` (the year's dues reach the row at the second turn), and no `row_power` line (a firm's figure
+    on a movement actor's row). The Private Actors tab's Firms roster and overview show the same firms as before the
+    arm: no movement there (S3 draws their section). Then `pa6s2_clean` logs `cleared=2`.
+438. **The rule off and on, by hand.** With a movement actor armed (`pa6s2_arm`, a month passed), switch the rule off
+    (the change-country screen, or a session's `--switch-rule` on a save of it): at each country's next monthly pulse
+    its `te_pa_ma_rows` goes with every row destroyed, and each movement actor keeps its record (`te_pa_init`,
+    `te_pa_funds`, `te_pa_turn_in`): read `has_variable_list = te_pa_ma_rows` no and the record's fields yes. Switch
+    it on again: the first pulse after rebuilds the list (`te_pa_rows_check`, `ma_rows=1` in `pa6s2_read`), and the
+    actor's months to its turn resume where they stood.
+
+### pa6 S3: a movement actor's row, page, ledger lines and text (items 439 to 444; 2026-12-01)
+
+The chassis's third slice (the design's § 8, S3; private_actors.md § The Tab, "Movements", § The Window, "Movement
+actors", § The Ledger, "A movement actor's lines"): the movement actors' own section on the tab and heading in the
+window, their row and page, the ledger line's and Recent's movement variants, the entry's kind (`te_pa_l_akind`) and
+the turn's lines 343 and 344. Nothing makes a movement actor on `main` (S4's attach), so a game there shows nothing new;
+a clean log proves nothing for a movement's widgets, and the pictures below do. The setups are the builders'
+(`/home/jakef/src/.vic3te-wave/scratch/pa6/s2/setups/` and `/home/jakef/src/.vic3te-wave/scratch/pa6/s3/setups/`,
+outside the repository): S2's `pa6s2_arm.txt` and S3's `pa6s3_turn.txt` (a second turn, so the year's dues reach the
+row), `pa6s3_lines.txt` (one line of each form a movement actor's ledger can hold, written through the ledger's one
+writer) and `pa6s3_read.txt`, each given at `start`; each logs `TE_S2` or `TE_S3` lines.
+
+The session, once on the build before this one (the "before": `main` deployed, without this slice) and once on this
+build deployed, the same steps on the same fresh save: `start --as GBR --switch-rule
+te_private_actors_rule=te_private_actors_enabled` with the four setups, `enter-game` (before the first setup),
+`run-setup pa6s2_arm`, `advance 122`, `run-setup pa6s3_turn`, `advance 31`, `run-setup pa6s3_lines`, `run-setup
+pa6s3_read`; then the pictures (`view set:com_open_window=te_systems_window then set:te_systems_window_tab=private_actors`,
+`crop`, `hover`, `click` inside the standing HUD grant), `stop`, and `grep -a TE_S` the run's `debug.log`. With
+`actor=1 found=2` in `pa6s2_arm`'s lines Britain has no fitting movement: start both runs again `--as USA`.
+
+439. **Each movement actor's line carries its kind.** `pa6s3_lines` logs, for each actor, `verb=343`, `344`, `15`,
+    `14 known=0` and `16 gone=1`, each `akind=2` on this build (`akind=1` on the before), and `verb=344 target=1`
+    while the actor has a voice. `pa6s3_read` logs, for each country, `ma_lines` equal to `ma_akind` (every line a
+    movement actor wrote, by hand or at its turns, carries the field) and `firm_akind=0` with `firm_lines` above 0
+    (no firm's line has it, on either build). Then, for each actor, `row_sup` equal to `sup_last` (above 0),
+    `row_dues` above 0 (the second turn moved the year's dues to the row) and `row_cond` 1, 2 or 3; on the before
+    `row_sup=0`. Any `akind=1` on this build, or a `firm_akind` above 0, fails it.
+440. **The tab's Movements section.** On this build, the tab in its narrow layout: after Standing Orders, a heading
+    "Movements" with the count 1, then one row, Britain's movement: its icon, its own vanilla name (the movement's
+    name as the Politics panel gives it, no "firm" anywhere), its condition (Growing, Steady or Weakening, as
+    `row_cond`) over "Dues: £…" (the figure `row_dues` gives), four short bars, and the arrow; then "Firms" and the
+    roster. Full screen (`set:te_systems_window_wide=yes`): the section at the foot of column 1. Hover the icon:
+    vanilla's movement tooltip. Hover the condition cell: the rule (growing at a fifth's rise, weakening under 3% and
+    falling) and the dues. Hover each bar: Funds (its money and the cap), Connections, Standing, Favor, each about
+    "the movement". Click the icon: the movement's own panel opens. On the before there is no Movements heading.
+441. **The window on a movement actor.** Click the row's arrow: the window opens with "Movements" above "Firms" in the
+    list, the movement's row greyed; the page shows its icon and name, "Posture:" (Tolerated for Britain's, as a
+    player's government sets none), "Voice:" and a character's name (or "None"), "Condition:" and "Support:" (the
+    share `sup_last` gives), Grievance at 0, then Currencies: Funds with Dues, Other, Points Bought and Upkeep;
+    Connections' four tallies; Standing's Drifting To and From Events; Favor's Earned and Faded. Hover Posture: what
+    each posture does to a movement and how an AI government sets it; hover Voice: the four temperament figures.
+    Click the page's icon: the window closes and the movement's panel opens. Click a firm in the list: its page is
+    the firm's, as on the before.
+442. **The ledger lines and Recent.** Open the tab's ledger (`set:te_pa_ledger_open=yes`): among the firms' lines,
+    newest first, "A disbanded movement is now Restrained by the state", "Author unknown: a movement is now Favored by
+    the state", "<movement> is now Tolerated by the state", "<movement> has a new voice, <character>" and "<movement>
+    is weakening", each name the movement's vanilla name, for Britain's actor; hover one: "Recorded this month." The
+    firms' lines read as on the before. In the window, the movement's page's Recent lists its three known lines that
+    are not gone (Tolerated, the new voice, weakening) and no firm's; a firm's page's Recent lists none of them.
+443. **The firms are unchanged.** On both builds, the same save at the same date: crop the tab's Firms roster (full
+    screen, column 2) and one firm's page (its arrow, the firm first in the roster): the two builds' pictures are the
+    same (the narrow tab moves the roster down by the Movements section on this build, and nothing else).
+444. **The before's one company read on a movement, and the logs.** On the before, the tab's ledger draws a movement
+    actor's lines with the firm's row, whose text reads `Var('te_pa_l_actor').GetCompany.IsValid` on the movement:
+    note what it shows ("A dissolved firm …" when the read is false, a blank name when true) and any `gui.log` or
+    `error.log` line naming `te_pa_widgets.gui`, `GetCompany`, "Failed to", "Invalid promote", "Could not find" or
+    "is not valid" from that moment. On this build no such line is drawn by the firm's row (item 442), and a line
+    of either log naming `te_pa_widgets.gui`, `GetPoliticalMovement`, `te_pa_ma_` or `te_pa_l_is_ma_value` is a data
+    error in a movement's widget: report it with the picture it went with.

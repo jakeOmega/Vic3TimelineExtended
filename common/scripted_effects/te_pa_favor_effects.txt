@@ -77,8 +77,8 @@ te_pa_fv_tally_year = {
 # The firm's turn and quarter
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn (te_pa_turn, after te_pa_politics_turn; scope:te_pa_home): the year's fade, Favored's point,
-# and a tariff that moved its way.
+# An actor's scope, the turn (a firm's te_pa_turn, after te_pa_politics_turn; a movement actor's te_pa_ma_turn;
+# scope:te_pa_home): the year's fade, Favored's point, and, for a firm, a tariff that moved its way.
 te_pa_fv_turn = {
 	if = {
 		limit = { te_pa_v_fv > 0 }
@@ -91,9 +91,14 @@ te_pa_fv_turn = {
 		}
 		te_pa_favor_set = { BY = te_pa_favor_posture WHY = earned }
 	}
-	te_pa_fv_tariff_slot = { S = out DIR = up }
-	te_pa_fv_tariff_slot = { S = in1 DIR = down }
-	te_pa_fv_tariff_slot = { S = in2 DIR = down }
+	# A tariff moved its way earns a firm Favor; tariffs are the firm's (the chassis § 7.5), so a movement actor's turn
+	# (te_pa_ma_turn) takes the fade and Favored's point alone.
+	if = {
+		limit = { te_pa_is_ma = no }
+		te_pa_fv_tariff_slot = { S = out DIR = up }
+		te_pa_fv_tariff_slot = { S = in1 DIR = down }
+		te_pa_fv_tariff_slot = { S = in2 DIR = down }
+	}
 }
 
 # Company scope, the quarter's walk (te_pa_quarter, before te_pa_trust_quarter, so an eased cartel's refresh reads the

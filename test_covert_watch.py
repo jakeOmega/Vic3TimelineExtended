@@ -710,8 +710,9 @@ class FollowUp(unittest.TestCase):
 
 
 class StandingOrder(unittest.TestCase):
-    """Ask / Ask if severe / Expose / Watch for a player's catches (owner,
-    2026-11-04)."""
+    """Ask / Expose most / Expose / Watch / Watch most for a player's catches
+    (owner, 2026-11-04; Watch most 2026-12-01). The two "most" orders ask about
+    a severe operation and settle the rest."""
 
     def test_the_roll_reads_the_order_before_asking(self):
         body = scripted_effect("covert_ops_roll_detection_all")
@@ -727,15 +728,19 @@ class StandingOrder(unittest.TestCase):
         self.assertIn("var:iw_catch_policy = 1", branch)
         self.assertIn("NOT = { covert_code_tier_severe = { VAR = iw_type_code } }", branch)
         watched = body[watch:expose]
+        watch_branch = str(_innermost_enclosing(body, "covert_watch_start = yes", "else_if = {"))
+        self.assertIn("var:iw_catch_policy ?= 4", watch_branch)
+        self.assertIn("NOT = { covert_code_tier_severe = { VAR = iw_type_code } }", watch_branch)
+        self.assertNotIn("var:iw_catch_policy = 4", branch)
         self.assertIn("save_scope_as = iw_caught_op", watched)
         self.assertIn("covert_watch_start = yes", watched)
         self.assertIn("post_notification = covert_catch_watched_notice", watched)
         self.assertIn("name = iw_caught_type_code", watched)
         self.assertIn("var:iw_catch_policy = 3", scripted_trigger("covert_catch_policy_watches"))
 
-    def test_the_button_cycles_four_orders(self):
+    def test_the_button_cycles_five_orders(self):
         sgui = strip_comments(_top_level_block(_text(SGUIS), "covert_catch_policy_sgui = {"))
-        self.assertIn("var:iw_catch_policy >= 3", sgui)
+        self.assertIn("var:iw_catch_policy >= 4", sgui)
         self.assertIn("set_variable = { name = iw_catch_policy value = 0 }", sgui)
         self.assertIn("change_variable = { name = iw_catch_policy add = 1 }", sgui)
         self.assertIn("set_variable = { name = iw_catch_policy value = 1 }", sgui)
@@ -744,9 +749,10 @@ class StandingOrder(unittest.TestCase):
         self.assertIn("GetScriptedGui('covert_catch_policy_sgui')", widget)
         names = _top_level_block(_text(CUSTOM_LOC), "covert_catch_policy_name = {")
         loc = _loc()
-        for n in range(4):
+        for n in range(5):
             self.assertIn("iw_catch_policy_name_%d" % n, names)
             self.assertIn("iw_catch_policy_name_%d" % n, loc)
+            self.assertIn("$iw_catch_policy_name_%d$" % n, loc["je_iw_catch_policy_tt"])
 
 
 if __name__ == "__main__":

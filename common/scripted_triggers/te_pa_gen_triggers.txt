@@ -10131,3 +10131,54 @@ te_pa_gen_rv_shares = {
 		AND = { var:te_pa_g_type ?= 326 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_works_artillery_foundry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_zastava
 	}
 }
+
+# Scope: a political movement. Its type hosts a movement actor (the chassis design § 7.1,
+# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,
+# while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The
+# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug.
+te_pa_gen_ma_hosted = {
+	te_pa_ma_debug_on > 0
+	OR = {
+		is_political_movement_type = movement_anarchist
+		is_political_movement_type = movement_anti_communist
+		is_political_movement_type = movement_anti_slavery
+		is_political_movement_type = movement_anti_war
+		is_political_movement_type = movement_bonapartist
+		is_political_movement_type = movement_carlist
+		is_political_movement_type = movement_civil_rights
+		is_political_movement_type = movement_communist
+		is_political_movement_type = movement_corporatist
+		is_political_movement_type = movement_cossack
+		is_political_movement_type = movement_dominican_national
+		is_political_movement_type = movement_environmental
+		is_political_movement_type = movement_fascist
+		is_political_movement_type = movement_feminist
+		is_political_movement_type = movement_german_national
+		is_political_movement_type = movement_hindu_nationalist
+		is_political_movement_type = movement_india_pan_national
+		is_political_movement_type = movement_italian_national
+		is_political_movement_type = movement_labor
+		is_political_movement_type = movement_land_reform
+		is_political_movement_type = movement_legitimist
+		is_political_movement_type = movement_liberal
+		is_political_movement_type = movement_meiji_restorationist
+		is_political_movement_type = movement_miguelist
+		is_political_movement_type = movement_minority_rights
+		is_political_movement_type = movement_modernizer
+		is_political_movement_type = movement_muslim_nationalist
+		is_political_movement_type = movement_nihilist
+		is_political_movement_type = movement_orleanist
+		is_political_movement_type = movement_positivist
+		is_political_movement_type = movement_pro_slavery
+		is_political_movement_type = movement_radical
+		is_political_movement_type = movement_reactionary
+		is_political_movement_type = movement_royalist_absolutist
+		is_political_movement_type = movement_royalist_constitutional
+		is_political_movement_type = movement_slave_revolt
+		is_political_movement_type = movement_socialist
+		is_political_movement_type = movement_tokugawa_loyalist
+		is_political_movement_type = movement_transhumanist
+		is_political_movement_type = movement_utilitarian
+		is_political_movement_type = movement_yugoslav_national
+	}
+}
