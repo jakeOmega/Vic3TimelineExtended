@@ -94,8 +94,8 @@ te_pa_conn_decay_quarter = 0.05
 
 te_pa_stand_neutral = 50
 te_pa_stand_drift_quarter = 0.1
-# Second pass § 6.7 (first guesses): the neutral value falls by a fifth of its cartel's strength as the state knows it
-# (the public pays the cartel's prices; a secret cartel moves nothing), by 10 for a harsh company town, and rises by
+# Second pass § 6.7 (first guesses): the neutral value falls by a fifth of its cartel's strength (the public pays the
+# cartel's prices; pa7: a cartel is always known, proven or not), by 10 for a harsh company town, and rises by
 # 5 for a mild one (te_pa_stand_neutral_now).
 te_pa_stand_cartel_part = 0.2
 te_pa_stand_town_harsh = -10
@@ -747,9 +747,10 @@ te_pa_v_sn_wage = { value = 0 if = { limit = { has_variable = te_pa_sn_wage } va
 te_pa_v_sn_price = { value = 0 if = { limit = { has_variable = te_pa_sn_price } value = var:te_pa_sn_price } }
 
 # The terms (company scope, the quarter), each in points, signed, and held to its size.
-# The cartel: less a fifth of its strength as the state knows it (te_pa_cartel_shown_value: 0 while secret).
+# The cartel: less a fifth of its strength (pa7: a cartel is always known, proven or not, so the public pays its
+# prices and resents it either way).
 te_pa_sn_cartel_value = {
-	value = te_pa_cartel_shown_value
+	value = te_pa_v_cartel
 	multiply = te_pa_stand_cartel_part
 	multiply = -1
 }

@@ -23,7 +23,7 @@ te_pa_rv_competitor = {
 	te_pa_gen_rv_shares = yes
 }
 
-# 2. Its supplier's cartel: a cartel, known to the state or not, that makes one of the attacker's two inputs (the
+# 2. Its supplier's cartel: a cartel, proven or not, that makes one of the attacker's two inputs (the
 # buyers' reading of who sells to whom, te_pa_cartel_makes_buyer_input, which takes scope:te_pa_firm as the buyer).
 te_pa_rv_supplier_cartel = {
 	te_pa_rv_candidate = yes

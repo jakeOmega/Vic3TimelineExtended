@@ -86,9 +86,9 @@ te_pa_fv_tariff_free = {
 # The requests (F3), the firm's side: what each needs beyond its price
 # ---------------------------------------------------------------------------
 
-# Ease the Cartel: a cartel the state knows of, not eased already.
+# Ease the Cartel: a cartel (always known, pa7), not eased already.
 te_pa_fv_ease_open = {
-	te_pa_holds_known_cartel = yes
+	te_pa_holds_cartel = yes
 	te_pa_fv_eased = no
 }
 
@@ -106,10 +106,10 @@ te_pa_fv_opposes = {
 	te_pa_gen_side_enacting < 0
 }
 # Its cartel or its charter at stake, for the hovers' cartel line (te_pa_fv_req_down, te_pa_fv_back_terms_tt): a cartel
-# the state knows of (the second review of #2188: one it does not know of would be named by the line, and its side, the
-# price's, is held to neutral), which the law being enacted would outlaw or whose charter it would take.
+# (always known since pa7, so the line may name it and its side is against: the second review of #2188 held an
+# unknown one's to neutral), which the law being enacted would outlaw or whose charter it would take.
 te_pa_fv_cartel_at_stake = {
-	te_pa_holds_known_cartel = yes
+	te_pa_holds_cartel = yes
 	te_pa_law_threatens_cartel = yes
 }
 
@@ -195,8 +195,8 @@ te_pa_fv_can_ease_row = {
 	trigger_if = {
 		limit = { te_pa_private_ownership_ended = no }
 		custom_tooltip = {
-			text = te_pa_sa_known_cartel_tt
-			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_holds_known_cartel = yes } }
+			text = te_pa_sa_has_cartel_tt
+			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_holds_cartel = yes } }
 		}
 		custom_tooltip = {
 			text = te_pa_fv_eased_already_tt

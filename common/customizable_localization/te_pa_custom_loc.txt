@@ -650,10 +650,6 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_230
 	}
 	text = {
-		trigger = { var:te_pa_l_verb ?= 231 }
-		localization_key = te_pa_ledger_verb_231
-	}
-	text = {
 		trigger = { var:te_pa_l_verb ?= 232 }
 		localization_key = te_pa_ledger_verb_232
 	}
@@ -1532,10 +1528,10 @@ te_pa_posture_does = {
 	}
 }
 
-# The trust (Task 4). A row's cartel, as the state knows it (te_pa_r_cartel above 0 only once it is open or exposed):
-# chartered (te_pa_r_charter 1, Task 4b), grandfathered under a law that forbids monopolies with its years left
-# (te_pa_r_ch_left above 0, issue #2202), lawful under the antitrust law in force (te_pa_r_cartel_open 1), or known
-# and illegal.
+# The trust (Task 4). A row's cartel (always known, pa7): chartered (te_pa_r_charter 1, Task 4b), grandfathered under a
+# law that forbids monopolies with its years left (te_pa_r_ch_left above 0, issue #2202), lawful under the antitrust
+# law in force (te_pa_r_cartel_open 1), illegal and unproven (te_pa_r_cartel_proven 0: no suit can be brought yet), or
+# illegal and proven.
 te_pa_cartel_status = {
 	type = container
 	random_valid = no
@@ -1554,6 +1550,10 @@ te_pa_cartel_status = {
 	text = {
 		trigger = { var:te_pa_r_cartel_open ?= 1 }
 		localization_key = te_pa_cartel_status_open
+	}
+	text = {
+		trigger = { var:te_pa_r_cartel_proven ?= 0 }
+		localization_key = te_pa_cartel_status_unproven
 	}
 	text = {
 		localization_key = te_pa_cartel_status_illegal

@@ -118,7 +118,8 @@ te_pa_cartel_upkeep_value = {
 }
 te_pa_cartel_unpaid_quarter = { value = te_pa_cartel_unpaid_year divide = te_pa_quarters_a_year }
 
-# Company scope. The cartel modifier's multiplier: its strength over 100 (the generated modifiers hold strength 100).
+# Company scope. The rents modifier's multiplier (te_pa_cartel_rents_<type>), and the scale of the cut: its strength
+# over 100 (the generated rents modifiers hold strength 100).
 te_pa_cartel_mult_value = {
 	value = te_pa_v_cartel
 	divide = 100
@@ -139,15 +140,81 @@ te_pa_cartel_funds_factor = {
 	add = 1
 }
 
-# Company scope. Its cartel's strength as the state knows it, for the tab (te_pa_row_sync): 0 while it is secret
-# and unexposed, so its row shows no chip and its detail no line (§ 4.6: secrecy is against the state).
-te_pa_cartel_shown_value = {
+# ---------------------------------------------------------------------------
+# The cut (pa7; the owner, 2026-12-02: "the cartel impact should scale to the overall company throughput bonus -
+# i.e. at maximum, it can cancel out the company bonus completely")
+# ---------------------------------------------------------------------------
+# A company's throughput bonus is the country's country_company_throughput_bonus_add (vanilla's base 0.1, its
+# prestige ranking's 0 to 0.1 or the top ten's 0.1 to 0.2, and the laws, technologies, principles, traits and events
+# that carry the line), less the engine's penalty while the country has more companies than its limit
+# (COMPANY_OVER_LIMIT_BONUS_PENALTY_MIN). The engine gives it to a building in proportion to the levels the company's
+# headquarters owns there (vanilla's COMPANY_THROUGHPUT_BONUS_MULT: "A multiplier of ... from ... out of ... levels
+# owned by the" headquarters), so it reaches the company's own levels; the cut is a country modifier on the building
+# type, so it reaches every building of the type. At strength 100 the cut is the bonus, at most te_pa_cartel_cut_cap
+# (te_pa_gen_cartel_cut, 0.2: what every cartel cut at strength 100 before), so it cancels the bonus on the
+# company's own buildings wherever the bonus is no more than the cap, and never takes more from the rest of the
+# country than it did; below 100 in proportion to its strength (te_pa_cartel_mult_value). The coordinator's choice
+# (the PR): the cap, or the cut sized by the company's share of its type's levels.
+
+# Country scope. Vanilla's COMPANY_OVER_LIMIT_BONUS_PENALTY_MIN (held to the defines by test_private_actors_trust.py).
+# Its comment ("the penalty is scaled proportionally to the limit ... and the minimum value is this") reads two ways:
+# the least penalty once over the limit, or the least of the bonus left. The factor below takes the first, the one that
+# leaves the smaller bonus, so the cut sized by it never exceeds the bonus under either.
+te_pa_co_over_limit_min = 0.33
+te_pa_co_over_limit_keep = { value = 1 subtract = te_pa_co_over_limit_min }
+# Country scope. How far over its limit of companies it is, as a share of the limit (0 at or under it).
+te_pa_co_over_share = {
 	value = 0
-	if = { limit = { var:te_pa_cartel_known ?= 1 } value = te_pa_v_cartel }
+	if = {
+		limit = { max_num_companies > 0 }
+		value = num_companies
+		subtract = max_num_companies
+		divide = max_num_companies
+		min = 0
+	}
+}
+# Country scope. What the penalty leaves of a company bonus: 1 at or under the limit; over it, less the share over it
+# ("exceeding the limit by 100% reduces bonuses by 100%", the define's comment) or the define's least penalty, whichever
+# takes more, never below 0.
+te_pa_co_over_factor = {
+	value = 1
+	if = {
+		limit = { te_pa_co_over_share > 0 }
+		subtract = te_pa_co_over_share
+		max = te_pa_co_over_limit_keep
+		min = 0
+	}
+}
+# Country scope. The company throughput bonus as its companies give it, never below 0.
+te_pa_co_bonus_value = {
+	value = modifier:country_company_throughput_bonus_add
+	multiply = te_pa_co_over_factor
+	min = 0
+}
+# The most a cartel at strength 100 cuts from each building of its type: the cut every cartel took before.
+te_pa_cartel_cut_cap = { value = te_pa_gen_cartel_cut }
+# Company scope. Its cartel's cut at strength 100: its country's company bonus, at most the cap.
+te_pa_cartel_cut_full_value = {
+	value = 0
+	owner = { add = te_pa_co_bonus_value }
+	max = te_pa_cartel_cut_cap
+	min = 0
+}
+# Company scope. The cut now, a share of throughput (0.12 is 12%): at strength 100 the full cut, in proportion
+# below it, none while eased (te_pa_cartel_mult_value).
+te_pa_cartel_cut_value = {
+	value = te_pa_cartel_cut_full_value
+	multiply = te_pa_cartel_mult_value
+}
+# Company scope. The cut modifier's multiplier (te_pa_cartel_<type> carries te_pa_gen_cartel_cut_unit, a point of
+# throughput, a building type): the cut now in points.
+te_pa_cartel_cut_pts_value = {
+	value = te_pa_cartel_cut_value
+	divide = te_pa_gen_cartel_cut_unit
 }
 
-# Company scope. 1 while it holds a cartel the antitrust law in force allows (the chip's hover: open, or known and
-# illegal).
+# Company scope. 1 while it holds a cartel the antitrust law in force allows (the chip's hover: lawful, or illegal,
+# proven or not).
 te_pa_cartel_open_value = {
 	value = 0
 	if = {
@@ -319,7 +386,7 @@ te_pa_stand_after_exposure = {
 }
 
 # ---------------------------------------------------------------------------
-# Buyers (§ 6.3): a firm whose input a secret cartel restricts pays to expose it
+# Buyers (§ 6.3): a firm whose input an unproven cartel restricts pays to find proof against it
 # ---------------------------------------------------------------------------
 
 # The payment: a quarter of a year's accrual, at least te_pa_buyer_cost_floor pounds. Each raises that cartel's
@@ -490,10 +557,8 @@ te_pa_found_low_literacy_order = {
 te_pa_row_cartel_cut = {
 	value = 0
 	if = {
-		limit = { has_variable = te_pa_r_cartel }
-		value = var:te_pa_r_cartel
-		multiply = te_pa_gen_cartel_cut
-		divide = 100
+		limit = { has_variable = te_pa_r_cartel_cut }
+		value = var:te_pa_r_cartel_cut
 	}
 }
 te_pa_row_cartel_funds = {

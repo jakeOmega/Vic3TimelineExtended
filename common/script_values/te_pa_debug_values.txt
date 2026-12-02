@@ -23,16 +23,18 @@ te_pa_sc_size_gap = {
 # cartel_rents (probe 2): the smallest cut worth reading (a cartel at strength 5 cuts 1%), how far a reading may sit
 # from the cut, and the reads (te_pa_debug_rents_arm / _read).
 te_pa_sc_rents_min = -0.01
+# cartel_co_bonus (pa7): vanilla's base_values line of country_company_throughput_bonus_add, a little under so a read of
+# exactly 0.1 in fixed point passes.
+te_pa_sc_cob_base = 0.099
 te_pa_sc_rents_tolerance = 0.002
 
-# Company scope. The cut the firm's cartel asks of each of its building types: minus te_pa_gen_cartel_cut times its
-# multiplier.
+# Company scope. The cut the firm's cartel asks of each of its building types: minus the cut its quarter applied
+# (te_pa_cartel_cut, the company bonus at most the cap, times the strength over 100: te_pa_trust_values.txt).
 te_pa_sc_rents_want_value = {
 	value = 0
 	if = {
-		limit = { has_variable = te_pa_cartel_mult }
-		value = var:te_pa_cartel_mult
-		multiply = te_pa_gen_cartel_cut
+		limit = { has_variable = te_pa_cartel_cut }
+		value = var:te_pa_cartel_cut
 		multiply = -1
 	}
 }

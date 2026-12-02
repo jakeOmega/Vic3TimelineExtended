@@ -1343,6 +1343,746 @@ te_pa_pv_ig_name = {
 	}
 }
 
+# ig from var:te_pa_l_ig2
+te_pa_ledger_ig2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_ig2 ?= 1 }
+		localization_key = ig_armed_forces
+	}
+	text = {
+		trigger = { var:te_pa_l_ig2 ?= 2 }
+		localization_key = ig_devout
+	}
+	text = {
+		trigger = { var:te_pa_l_ig2 ?= 3 }
+		localization_key = ig_industrialists
+	}
+	text = {
+		trigger = { var:te_pa_l_ig2 ?= 4 }
+		localization_key = ig_intelligentsia
+	}
+	text = {
+		trigger = { var:te_pa_l_ig2 ?= 5 }
+		localization_key = ig_landowners
+	}
+	text = {
+		trigger = { var:te_pa_l_ig2 ?= 6 }
+		localization_key = ig_petty_bourgeoisie
+	}
+	text = {
+		trigger = { var:te_pa_l_ig2 ?= 7 }
+		localization_key = ig_rural_folk
+	}
+	text = {
+		trigger = { var:te_pa_l_ig2 ?= 8 }
+		localization_key = ig_trade_unions
+	}
+	text = {
+		localization_key = te_pa_ig_unknown
+	}
+}
+
+# law from var:te_pa_pv_s1
+te_pa_pv_law_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 1 }
+		localization_key = law_traditionalism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 2 }
+		localization_key = law_interventionism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 3 }
+		localization_key = law_agrarianism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 4 }
+		localization_key = law_industry_banned
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 5 }
+		localization_key = law_extraction_economy
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 6 }
+		localization_key = law_laissez_faire
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 7 }
+		localization_key = law_cooperative_ownership
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 8 }
+		localization_key = law_command_economy
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 9 }
+		localization_key = law_no_workers_rights
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 10 }
+		localization_key = law_regulatory_bodies
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 11 }
+		localization_key = law_worker_protections
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 12 }
+		localization_key = law_child_labor_allowed
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 13 }
+		localization_key = law_restricted_child_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 14 }
+		localization_key = law_compulsory_primary_school
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 15 }
+		localization_key = law_guild_system
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 16 }
+		localization_key = law_combination_acts
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 17 }
+		localization_key = law_anti_strike_laws
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 18 }
+		localization_key = law_right_to_associate
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 19 }
+		localization_key = law_corporatized_unions
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 20 }
+		localization_key = law_factory_councils
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 21 }
+		localization_key = law_no_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 22 }
+		localization_key = law_pro_labor_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 23 }
+		localization_key = law_pro_capital_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 24 }
+		localization_key = law_guilds_chartered_monopolies
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 25 }
+		localization_key = law_freedom_of_contract
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 26 }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 27 }
+		localization_key = law_regulated_utilities
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 28 }
+		localization_key = law_dirigisme
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 29 }
+		localization_key = law_command_cooperative_economy
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 30 }
+		localization_key = law_unrestricted_extraction
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 31 }
+		localization_key = law_fossil_expansion_moratorium
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 32 }
+		localization_key = law_managed_fossil_phaseout
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 33 }
+		localization_key = law_unrestricted_automation
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 34 }
+		localization_key = law_robot_tax
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 35 }
+		localization_key = law_human_labor_quotas
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 36 }
+		localization_key = law_automation_dividend
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 37 }
+		localization_key = law_no_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 38 }
+		localization_key = law_creative_commons
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 39 }
+		localization_key = law_traditional_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 40 }
+		localization_key = law_strict_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 41 }
+		localization_key = law_open_source_innovation
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 42 }
+		localization_key = law_state_intellectual_property
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 43 }
+		localization_key = law_unregulated_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 44 }
+		localization_key = law_free_mutual_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 45 }
+		localization_key = law_universal_banking_light_prudence
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 46 }
+		localization_key = law_prudential_narrow_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 47 }
+		localization_key = law_directed_credit_development_banks
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 48 }
+		localization_key = law_state_owned_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 49 }
+		localization_key = law_central_bank_independence
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 50 }
+		localization_key = law_no_campaign_finance_laws
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 51 }
+		localization_key = law_unregulated_donations
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 52 }
+		localization_key = law_donation_limits
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 53 }
+		localization_key = law_publicly_funded_elections
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 56 }
+		localization_key = law_mercantilism
+	}
+	text = {
+		localization_key = te_pa_law_unknown
+	}
+}
+
+# law from var:te_pa_pv_s2
+te_pa_pv_law_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 1 }
+		localization_key = law_traditionalism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 2 }
+		localization_key = law_interventionism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 3 }
+		localization_key = law_agrarianism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 4 }
+		localization_key = law_industry_banned
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 5 }
+		localization_key = law_extraction_economy
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 6 }
+		localization_key = law_laissez_faire
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 7 }
+		localization_key = law_cooperative_ownership
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 8 }
+		localization_key = law_command_economy
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 9 }
+		localization_key = law_no_workers_rights
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 10 }
+		localization_key = law_regulatory_bodies
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 11 }
+		localization_key = law_worker_protections
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 12 }
+		localization_key = law_child_labor_allowed
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 13 }
+		localization_key = law_restricted_child_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 14 }
+		localization_key = law_compulsory_primary_school
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 15 }
+		localization_key = law_guild_system
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 16 }
+		localization_key = law_combination_acts
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 17 }
+		localization_key = law_anti_strike_laws
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 18 }
+		localization_key = law_right_to_associate
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 19 }
+		localization_key = law_corporatized_unions
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 20 }
+		localization_key = law_factory_councils
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 21 }
+		localization_key = law_no_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 22 }
+		localization_key = law_pro_labor_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 23 }
+		localization_key = law_pro_capital_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 24 }
+		localization_key = law_guilds_chartered_monopolies
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 25 }
+		localization_key = law_freedom_of_contract
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 26 }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 27 }
+		localization_key = law_regulated_utilities
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 28 }
+		localization_key = law_dirigisme
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 29 }
+		localization_key = law_command_cooperative_economy
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 30 }
+		localization_key = law_unrestricted_extraction
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 31 }
+		localization_key = law_fossil_expansion_moratorium
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 32 }
+		localization_key = law_managed_fossil_phaseout
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 33 }
+		localization_key = law_unrestricted_automation
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 34 }
+		localization_key = law_robot_tax
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 35 }
+		localization_key = law_human_labor_quotas
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 36 }
+		localization_key = law_automation_dividend
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 37 }
+		localization_key = law_no_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 38 }
+		localization_key = law_creative_commons
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 39 }
+		localization_key = law_traditional_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 40 }
+		localization_key = law_strict_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 41 }
+		localization_key = law_open_source_innovation
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 42 }
+		localization_key = law_state_intellectual_property
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 43 }
+		localization_key = law_unregulated_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 44 }
+		localization_key = law_free_mutual_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 45 }
+		localization_key = law_universal_banking_light_prudence
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 46 }
+		localization_key = law_prudential_narrow_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 47 }
+		localization_key = law_directed_credit_development_banks
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 48 }
+		localization_key = law_state_owned_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 49 }
+		localization_key = law_central_bank_independence
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 50 }
+		localization_key = law_no_campaign_finance_laws
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 51 }
+		localization_key = law_unregulated_donations
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 52 }
+		localization_key = law_donation_limits
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 53 }
+		localization_key = law_publicly_funded_elections
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 56 }
+		localization_key = law_mercantilism
+	}
+	text = {
+		localization_key = te_pa_law_unknown
+	}
+}
+
+# law from var:te_pa_pv_s3
+te_pa_pv_law_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 1 }
+		localization_key = law_traditionalism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 2 }
+		localization_key = law_interventionism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 3 }
+		localization_key = law_agrarianism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 4 }
+		localization_key = law_industry_banned
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 5 }
+		localization_key = law_extraction_economy
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 6 }
+		localization_key = law_laissez_faire
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 7 }
+		localization_key = law_cooperative_ownership
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 8 }
+		localization_key = law_command_economy
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 9 }
+		localization_key = law_no_workers_rights
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 10 }
+		localization_key = law_regulatory_bodies
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 11 }
+		localization_key = law_worker_protections
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 12 }
+		localization_key = law_child_labor_allowed
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 13 }
+		localization_key = law_restricted_child_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 14 }
+		localization_key = law_compulsory_primary_school
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 15 }
+		localization_key = law_guild_system
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 16 }
+		localization_key = law_combination_acts
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 17 }
+		localization_key = law_anti_strike_laws
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 18 }
+		localization_key = law_right_to_associate
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 19 }
+		localization_key = law_corporatized_unions
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 20 }
+		localization_key = law_factory_councils
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 21 }
+		localization_key = law_no_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 22 }
+		localization_key = law_pro_labor_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 23 }
+		localization_key = law_pro_capital_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 24 }
+		localization_key = law_guilds_chartered_monopolies
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 25 }
+		localization_key = law_freedom_of_contract
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 26 }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 27 }
+		localization_key = law_regulated_utilities
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 28 }
+		localization_key = law_dirigisme
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 29 }
+		localization_key = law_command_cooperative_economy
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 30 }
+		localization_key = law_unrestricted_extraction
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 31 }
+		localization_key = law_fossil_expansion_moratorium
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 32 }
+		localization_key = law_managed_fossil_phaseout
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 33 }
+		localization_key = law_unrestricted_automation
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 34 }
+		localization_key = law_robot_tax
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 35 }
+		localization_key = law_human_labor_quotas
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 36 }
+		localization_key = law_automation_dividend
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 37 }
+		localization_key = law_no_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 38 }
+		localization_key = law_creative_commons
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 39 }
+		localization_key = law_traditional_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 40 }
+		localization_key = law_strict_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 41 }
+		localization_key = law_open_source_innovation
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 42 }
+		localization_key = law_state_intellectual_property
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 43 }
+		localization_key = law_unregulated_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 44 }
+		localization_key = law_free_mutual_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 45 }
+		localization_key = law_universal_banking_light_prudence
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 46 }
+		localization_key = law_prudential_narrow_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 47 }
+		localization_key = law_directed_credit_development_banks
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 48 }
+		localization_key = law_state_owned_banking
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 49 }
+		localization_key = law_central_bank_independence
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 50 }
+		localization_key = law_no_campaign_finance_laws
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 51 }
+		localization_key = law_unregulated_donations
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 52 }
+		localization_key = law_donation_limits
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 53 }
+		localization_key = law_publicly_funded_elections
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 56 }
+		localization_key = law_mercantilism
+	}
+	text = {
+		localization_key = te_pa_law_unknown
+	}
+}
+
 # law from var:te_pa_side_law
 te_pa_pol_side_law = {
 	type = country

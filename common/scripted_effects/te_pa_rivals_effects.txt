@@ -7,8 +7,7 @@
 # On the target firm (company variables, unset at 0), <h> one of cartel, press, town, lab:
 #   te_pa_rv_<h>            pressure on that holding, 0 to te_pa_rv_cap; written only by te_pa_rv_set
 #   te_pa_rv_<h>_by         the firm that pressed it last (for the card; dropped when that firm is dissolved)
-#   te_pa_rv_<h>_known      1 when that press was open, 0 when secret (Stir Up Its Town until exposed; the undercut
-#                           of a cartel the state does not know)
+#   te_pa_rv_<h>_known      1 when that press was open, 0 when secret (Stir Up Its Town until exposed)
 #   te_pa_rv_<h>_in_acc/_y, te_pa_rv_<h>_fade_acc/_y   the year's pressure taken and faded, moved at its turn
 #   te_pa_rv_<h>_cut_shown, _p_shown, _by_shown   the row's copies as the state knows them (te_pa_rv_row_prep)
 # On the attacker: te_pa_rv_again (the month it may attack again: one attack a year whatever the kind).
@@ -16,7 +15,8 @@
 # The Watch line's te_pa_watch_rv (1 while a pressed holding nears its ceiling) and te_pa_watch_rv_h, _gap.
 #
 # Ledger verbs (the rivals' 230-244), each a predicate after the firm's name, in its home's ledger:
-#   230 undercuts the cartel of <target> in <good>             231 undercuts a secret cartel in <good> (KNOWN 0)
+#   230 undercuts the cartel of <target> in <good>             231 retired (pa7: a cartel is always known, so every
+#                                                                  undercut is 230)
 #   232 wages a press war on the paper of <target>             233 hires away the researchers of <target>
 #   234 stirs up the workers of <target>'s company town (KNOWN 0 until exposed)
 #   235 is exposed stirring up the workers of <target>'s company town
@@ -24,7 +24,7 @@
 #   240 leaves its rivals be at its government's request (Favor; te_pa_favor_effects.txt)
 #   241 may press its rivals again: its five years are out
 # 230, 232 and 233 rewrite the attacker's newest line of the same verb, known flag and target
-# (te_pa_ledger_add_replacing); the secret 231 and 234 each write a line of their own (a rewrite would link two secret
+# (te_pa_ledger_add_replacing); the secret 234 writes a line of its own each time (a rewrite would link two secret
 # presses to one unknown author). The size is the pounds spent in all, te_pa_l_rv_p the pressure the holding carries
 # now, te_pa_l_rv_kind the kind of rival (1 a competitor, 2 its supplier's cartel, 3 the other side of the law being
 # enacted, 4 the other side of the petition) and te_pa_l_rv_goal the attacker's goal, its reason. te_pa_l_tgone marks a
@@ -71,7 +71,7 @@ te_pa_rv_drop = {
 # ---------------------------------------------------------------------------
 
 # Company scope, te_pa_turn (scope:te_pa_home): each holding's pressure falls by te_pa_rv_fade, and one gone to
-# nothing gets a line (236-239), none for a cartel the state does not know (its line would name its firm). Then the
+# nothing gets a line (236-239), none for a holding the state does not know (its line would name its firm). Then the
 # year's tallies move, and Leave Them Be's term, run out, ends (te_pa_fv_leave_turn).
 te_pa_rv_turn = {
 	te_pa_rv_fade_one = { H = cartel VERB = 236 }
@@ -122,10 +122,8 @@ te_pa_rv_fade_one = {
 # ---------------------------------------------------------------------------
 
 # Undercut the Cartel: the strongest cartel among its targets (its supplier's, for Cheaper Inputs; a competitor's, for
-# Dominance and A Protected Market). Open against a cartel the state knows (230, the spend the rivals' use); against a
-# secret one the line names neither firm (231, KNOWN 0, no target, its good alone) and the spend is secret, as the
-# cartel is, so neither the line, the row's spending nor the card tells the state a secret cartel exists that it
-# does not already know of.
+# Dominance and A Protected Market). Always open (230, the spend the rivals' use): a cartel is always known (pa7), so
+# pressing one tells the state nothing it does not already see.
 te_pa_do_undercut = {
 	te_pa_rv_pick_clear = yes
 	owner = {
@@ -144,13 +142,7 @@ te_pa_do_undercut = {
 			limit = { var:te_pa_goal ?= 1 }
 			set_variable = { name = te_pa_rv_kind value = 2 }
 		}
-		if = {
-			limit = { scope:te_pa_rv_target = { var:te_pa_cartel_known ?= 1 } }
-			te_pa_rv_attack = { H = cartel VERB = 230 KNOWN = 1 SECRET = no NAMED = yes }
-		}
-		else = {
-			te_pa_rv_attack = { H = cartel VERB = 231 KNOWN = 0 SECRET = yes NAMED = no }
-		}
+		te_pa_rv_attack = { H = cartel VERB = 230 KNOWN = 1 SECRET = no NAMED = yes }
 		if = {
 			limit = { exists = scope:te_pa_rv_line }
 			scope:te_pa_rv_line = { save_scope_as = te_pa_l_new }
@@ -358,10 +350,10 @@ te_pa_rv_expose_stir = {
 # ---------------------------------------------------------------------------
 
 # Company scope, te_pa_row_sync before the row is written: each holding's cut, pressure and author as the state knows
-# them (a secret cartel's nothing; a secret press's author nothing), and the year's pressure taken.
+# them (a secret press's author nothing; a cartel is always known, pa7), and the year's pressure taken.
 te_pa_rv_row_prep = {
-	set_variable = { name = te_pa_rv_cartel_cut_shown value = te_pa_rv_cut_cartel_shown }
-	set_variable = { name = te_pa_rv_cartel_p_shown value = te_pa_rv_p_cartel_shown }
+	set_variable = { name = te_pa_rv_cartel_cut_shown value = te_pa_rv_cut_cartel }
+	set_variable = { name = te_pa_rv_cartel_p_shown value = te_pa_rv_v_cartel }
 	set_variable = { name = te_pa_rv_press_cut_shown value = te_pa_rv_cut_press }
 	set_variable = { name = te_pa_rv_press_p_shown value = te_pa_rv_v_press }
 	set_variable = { name = te_pa_rv_town_cut_shown value = te_pa_rv_cut_town }
@@ -374,10 +366,7 @@ te_pa_rv_row_prep = {
 	te_pa_rv_by_shown = { H = lab }
 	set_variable = { name = te_pa_rv_cartel_in_shown value = 0 }
 	if = {
-		limit = {
-			var:te_pa_cartel_known ?= 1
-			has_variable = te_pa_rv_cartel_in_y
-		}
+		limit = { has_variable = te_pa_rv_cartel_in_y }
 		set_variable = { name = te_pa_rv_cartel_in_shown value = var:te_pa_rv_cartel_in_y }
 	}
 }

@@ -285,7 +285,7 @@ WALKS = {
     "te_pa_fv_req2_resume": {"every_company": ["firm"]},
     "te_pa_fv_sued": {"every_company": ["firm"], "ordered_in_list:te_pa_fv_buyers": ["firm"]},
     "te_pa_gen_ver_state": {"random_company": ["firm", "firm", "firm"]},
-    "te_pa_holds_known_cartels": {"any_in_list:te_pa_cartels": ["firm"]},
+    "te_pa_holds_cartels": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_k_found_claimed": {"any_company": ["firm"]},
     "te_pa_k_post_line": {"random_company": ["firm"]},
     "te_pa_mvm_quarter_one": {"every_company": ["firm"]},

@@ -55,12 +55,18 @@ NUMBERS = {
     # The campaign spending at which a firm's stance on the Electoral Finance laws is full (te_pa_campaign_total,
     # pounds, written by Task 5). First guess, for Task 5 to set against what firms actually spend.
     "campaign_full": 50000,
-    # The trust (Task 4, § 6.1 stage 4): a cartel at strength 100 cuts the throughput of each of its type's
-    # building types in the country by this much (in proportion below that; the generated te_pa_cartel_<type>
-    # modifiers carry it at full strength, applied with the strength over 100), and adds this much to Wealth
-    # Concentration's economic laws term (§ 6.7: cartel rents feed it; country_wealth_concentration_economy_add,
-    # the sum te_demog_wc_econ_term reads, which the antitrust laws already move by 5).
+    # The trust (Task 4, § 6.1 stage 4). A cartel at strength 100 cuts the throughput of each of its type's building
+    # types in the country by its country's company throughput bonus (the owner, 2026-12-02: "the cartel impact
+    # should scale to the overall company throughput bonus - i.e. at maximum, it can cancel out the company bonus
+    # completely"), at most cartel_cut, the cut every cartel took at strength 100 before (te_pa_cartel_cut_cap: the
+    # bonus reaches only the company's own levels and the cut every building of the type, so the cap keeps the rest of
+    # the country from losing more than it did), in proportion below 100 (te_pa_trust_values.txt). The generated
+    # te_pa_cartel_<type> modifiers carry cartel_cut_unit (a point of throughput) a building type, applied at the cut
+    # in points. Its rents add cartel_wealth to Wealth Concentration's economic laws term at strength 100
+    # (te_pa_cartel_rents_<type>; § 6.7: cartel rents feed it; country_wealth_concentration_economy_add, the sum
+    # te_demog_wc_econ_term reads, which the antitrust laws already move by 5).
     "cartel_cut": 0.2,
+    "cartel_cut_unit": 0.01,
     "cartel_wealth": 5,
     # The foundation (§ 5.5) at strength 100, in its state: education access and lower mortality (first
     # guesses: a decree that promotes schooling gives 0.25 to 0.3, a company's prosperity bonus 0.05).
@@ -1195,11 +1201,9 @@ def cartel_threat_kinds(law: str) -> tuple:
     then the monopoly kind for a law of MONOPOLY_FORBIDDING; empty for any other law."""
     kinds = (CARTEL_OUTLAWING[law],) if law in CARTEL_OUTLAWING else ()
     return kinds + (("monopoly",) if law in MONOPOLY_FORBIDDING else ())
-# A firm's side on a law that would outlaw its cartel or take its charter: the most against, where the state knows of
-# the cartel (a chartered one always is). With a cartel the state does not know of, the firm stays out of it (at most
-# neutral): the side shows on the law's tooltip and in the firm's row, and against would give the cartel away.
+# A firm's side on a law that would outlaw its cartel or take its charter: the most against. A cartel is always known
+# (only the proof a suit needs can be missing, 2026-12-02), so its side gives nothing away.
 CARTEL_SIDE = -2
-CARTEL_SIDE_SECRET = 0
 
 # ---------------------------------------------------------------------------
 # The trade policies a firm may ask for (the owner, 2026-11-29, on A Friendly Law becoming the most common goal: "I
@@ -1578,6 +1582,12 @@ NAME_LOCS = (
     # (one an interest group) and the law the country's sides are on (a country variable)
     NameLoc("te_pa_ledger_ig", "ig", "te_pa_l_ig"),
     NameLoc("te_pa_pv_ig_name", "ig", "te_pa_pv_ig"),
+    # pa7, the split of a firm's money between the side its law asks for and its executive's own group: a ledger
+    # line's second group (43, 44), and the law at stake of each of a Politics row's three largest patrons (its hover)
+    NameLoc("te_pa_ledger_ig2", "ig", "te_pa_l_ig2"),
+    NameLoc("te_pa_pv_law_1", "law", "te_pa_pv_s1"),
+    NameLoc("te_pa_pv_law_2", "law", "te_pa_pv_s2"),
+    NameLoc("te_pa_pv_law_3", "law", "te_pa_pv_s3"),
     NameLoc("te_pa_pol_side_law", "law", "te_pa_side_law", "country"),
     # the petition for a law or a tariff (Task 5b): the law or the good a declared move asks for, on the firm's
     # row and on the country (the Politics section), and a pledge the government made it (the firm's detail)

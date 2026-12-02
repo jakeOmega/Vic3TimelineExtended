@@ -5,9 +5,12 @@
 # remove effects are generated (te_pa_gen_modifiers.txt, te_pa_gen_effects.txt; gen_private_actors.py).
 #
 # A holding's record (company variables, unset while the firm has none; readers te_pa_v_<h> read unset as 0):
-#   te_pa_cartel 0-100, te_pa_cartel_known 1 (open, or exposed) / 0 (secret), te_pa_cartel_mark (the strongest
-#     mark the ledger has logged), te_pa_cartel_mult (the modifier's multiplier, strength over 100),
-#     te_pa_cartel_applied (its modifier has been applied once: the cartel_rents self-check arms on the first)
+#   te_pa_cartel 0-100, te_pa_cartel_proven 1 (formed lawful, or proof found) / 0 (unproven: no suit can be
+#     brought; pa7: a cartel itself is always known), te_pa_cartel_mark (the strongest mark the ledger has logged),
+#     te_pa_cartel_mult (the rents modifier's multiplier, strength over 100), te_pa_co_bonus (its country's company
+#     throughput bonus as the quarter read it), te_pa_cartel_cut (the cut now, a share) and te_pa_cartel_cut_pts
+#     (the cut modifier's multiplier, in points), te_pa_cartel_applied (its modifiers have been applied once: the
+#     cartel_rents self-check arms on the first)
 #   te_pa_reg 0-100, te_pa_reg_known 1 / 0
 #   te_pa_found 0-100, te_pa_found_state (a state); on the state, for the state pulse: te_pa_st_found_str,
 #     te_pa_st_found_type (te_pa_g_type, for its modifier), te_pa_st_found_mult, te_pa_st_found_q (the month a firm
@@ -18,13 +21,14 @@
 # no lists).
 #
 # Ledger verbs (Task 4a's 20-29; 4b's are 30-39), each a predicate after the firm's name (te_pa_custom_loc.txt):
-#   20 forms a cartel in <good> (KNOWN 1 open, 0 secret)     21 its cartel reaches strength <size>
-#   22 no longer holds a cartel                               23 is exposed as the author of a cartel
+#   20 forms a cartel in <good>                                21 its cartel reaches strength <size>
+#   22 no longer holds a cartel                               23 proof is found against its cartel
 #   24 is exposed as having captured the regulator            25 captures the regulator (KNOWN 0)
 #   26 stalls <law> with a setback                            27 endows a foundation in <state>
-#   28 no longer keeps a foundation                           29 pays to expose a cartel in <good>
-# 20-22 carry the cartel's knownness, so a secret cartel's lines read "author unknown" until it is exposed or the
-# law allows it, when its lines get their author (te_pa_ledger_reveal).
+#   28 no longer keeps a foundation                           29 pays to find proof against the cartel in <good>
+# 20-22 always name the firm: a cartel is always known (pa7, the owner's proposal of 2026-12-02: "'Secret' Cartels
+# can be reframed as ones with insufficient evidence to bring a suit at all"); what an illegal one lacks until an
+# exposure roll, an inquiry or a buyer's money finds it is the proof a suit needs (te_pa_cartel_proven).
 
 # ---------------------------------------------------------------------------
 # The verbs (plan § Rules: one a turn, from the goal's ordered list)
@@ -140,10 +144,10 @@ te_pa_act = {
 	}
 }
 
-# Cheaper Inputs (§ 6.3): a buyer of a known cartel's good petitions the state to sue it (a declared move, Task 4b);
+# Cheaper Inputs (§ 6.3): a buyer of a proven cartel's good petitions the state to sue it (a declared move, Task 4b);
 # failing that, it petitions for a lower tariff on its input or, a buyer of a lawful cartel's good, for Antitrust
 # Enforcement (§ 8.4, § 6.3's other form, Task 5b); failing that, for investment rights where its best site abroad has
-# no legal basis (second pass § 6.5, the Concessions track's C5); a buyer of a secret cartel's good pays to expose it;
+# no legal basis (second pass § 6.5, the Concessions track's C5); a buyer of an unproven cartel's good pays to find proof;
 # where a tariff taxes its imported inputs, campaign money for the side that would lift it (Task 5a, § 8.3). A concession
 # where the good is made is te_pa_act's opportunistic check (Task 9, § 7.1).
 te_pa_act_inputs = {
@@ -296,7 +300,7 @@ te_pa_income = {
 # when it was kept back). USE is what it is spent on, one of points, upkeep, found, camp, tech, labor, abroad, other,
 # or secret: the sum is added to the year's tally te_pa_out_<USE>_acc (moved to te_pa_out_<USE>_y at the firm's turn,
 # te_pa_tally_year). secret is a spend the state doesn't know of (§ 4.6: an act the ledger logs with KNOWN 0, or a
-# holding the state doesn't know): the points and upkeep of a secret cartel or of a concession kept quietly, bribes,
+# holding the state doesn't know): the points and upkeep of a captured regulator's or of a concession kept quietly, bribes,
 # campaign money abroad, a secret strikebreaking, a theft, and the secret part of campaign money
 # (te_pa_spend_reclass). te_pa_out_secret_y is the firm's own and reaches no row field. A firm that can't afford it spends nothing. Sets te_pa_spent 1 or 0 for the caller, and leaves
 # the sum in te_pa_spend_amt (the levy pays it to the treasury). Construction the firm starts is ordinary private
@@ -343,17 +347,18 @@ te_pa_spend_reclass = {
 # The cartel (§§ 6.1, 6.2)
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn. Forms the cartel: open where the law allows it, secret otherwise. Its modifier comes with
-# the next quarter, the one refresh site.
+# Company scope, the turn. Forms the cartel: proven where the law allows it (nothing to hide), unproven otherwise (the
+# state sees the cartel and its cut, and lacks the evidence a suit needs). Its modifiers come with the next quarter,
+# the one refresh site.
 te_pa_do_form_cartel = {
 	set_variable = { name = te_pa_cartel value = te_pa_cartel_start }
 	set_variable = { name = te_pa_cartel_mark value = 0 }
 	if = {
 		limit = { te_pa_cartel_lawful = yes }
-		set_variable = { name = te_pa_cartel_known value = 1 }
+		set_variable = { name = te_pa_cartel_proven value = 1 }
 	}
 	else = {
-		set_variable = { name = te_pa_cartel_known value = 0 }
+		set_variable = { name = te_pa_cartel_proven value = 0 }
 	}
 	save_scope_as = te_pa_cartel_new
 	scope:te_pa_home = {
@@ -368,17 +373,11 @@ te_pa_do_form_cartel = {
 	te_pa_ledger_cartel = { VERB = 20 }
 }
 
-# Company scope. A ledger line about the firm's cartel (VERB), its author known only while the cartel is, with the
+# Company scope. A ledger line about the firm's cartel (VERB), naming the firm (a cartel is always known), with the
 # cartel's good on it. The caller may save scope:te_pa_l_size.
 te_pa_ledger_cartel = {
 	save_scope_as = te_pa_l_actor
-	if = {
-		limit = { var:te_pa_cartel_known ?= 1 }
-		scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
-	}
-	else = {
-		scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 0 } }
-	}
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
 	te_pa_ledger_note_good = yes
 }
 
@@ -414,13 +413,14 @@ te_pa_cartels_rebuild = {
 	}
 }
 
-# Company scope, the quarter. The cartel re-reads the law (legislated away when a law bans cartels; a secret one the
-# law now allows comes into the open) and its Market Power (second pass § 6.2; it ends below te_pa_cartel_end_value,
+# Company scope, the quarter. The cartel re-reads the law (legislated away when a law bans cartels; an unproven one the
+# law now allows has nothing left to prove) and its Market Power (second pass § 6.2; it ends below te_pa_cartel_end_value,
 # unless it holds a monopoly charter, which makes it permanent: § 6.5, it never falls below its starting strength),
 # takes the strength step (second pass § 6.3: its ceiling, Market Power x 100, its upkeep in Funds, unpaid a loss of
 # te_pa_cartel_unpaid_year a year, above the ceiling a wear of te_pa_over_ceiling_year; its points are bought later in
-# the quarter, te_pa_strength_buy_quarter), logs a mark it passes, and re-applies its modifier (the dynamic-modifier
-# pattern: one refresh site, removed first).
+# the quarter, te_pa_strength_buy_quarter), logs a mark it passes, reads its country's company throughput bonus and
+# re-applies its two modifiers (the dynamic-modifier pattern: one refresh site, removed first): the cut, the bonus at
+# most the cap times the strength over 100 (pa7, te_pa_trust_values.txt § The cut), and the rents.
 te_pa_cartel_quarter = {
 	if = {
 		limit = { te_pa_v_cartel > 0 }
@@ -439,11 +439,10 @@ te_pa_cartel_quarter = {
 		else = {
 			if = {
 				limit = {
-					var:te_pa_cartel_known ?= 0
+					var:te_pa_cartel_proven ?= 0
 					te_pa_cartel_lawful = yes
 				}
-				set_variable = { name = te_pa_cartel_known value = 1 }
-				te_pa_ledger_reveal = { WHICH = cartel }
+				set_variable = { name = te_pa_cartel_proven value = 1 }
 			}
 			te_pa_strength_step = { H = cartel }
 			if = {
@@ -460,6 +459,11 @@ te_pa_cartel_quarter = {
 			else = {
 				te_pa_cartel_marks = yes
 				set_variable = { name = te_pa_cartel_mult value = te_pa_cartel_mult_value }
+				owner = { save_scope_value_as = { name = te_pa_co_bonus_now value = te_pa_co_bonus_value } }
+				set_variable = { name = te_pa_co_bonus value = scope:te_pa_co_bonus_now }
+				set_variable = { name = te_pa_cartel_cut value = te_pa_cartel_cut_value }
+				set_variable = { name = te_pa_cartel_cut_pts value = te_pa_cartel_cut_pts_value }
+				te_pa_debug_co_bonus = yes
 				te_pa_debug_rents_arm = yes
 				te_pa_gen_cartel_apply = yes
 				set_variable = { name = te_pa_cartel_applied value = 1 }
@@ -500,7 +504,7 @@ te_pa_cartel_mark_log = {
 }
 
 # Company scope. The cartel ends (its share fell, or a law banned it; Task 4b's suit too): its modifier goes, the
-# ledger says so (verb 22, its author as known as the cartel was), and the record goes. A captured regulator it
+# ledger says so (verb 22), and the record goes. A captured regulator it
 # leaves decays unpaid.
 te_pa_cartel_end = {
 	te_pa_gen_cartel_remove = yes
@@ -513,9 +517,12 @@ te_pa_cartel_end = {
 		}
 	}
 	te_pa_drop = { VAR = te_pa_cartel }
-	te_pa_drop = { VAR = te_pa_cartel_known }
+	te_pa_drop = { VAR = te_pa_cartel_proven }
 	te_pa_drop = { VAR = te_pa_cartel_mark }
 	te_pa_drop = { VAR = te_pa_cartel_applied }
+	te_pa_drop = { VAR = te_pa_co_bonus }
+	te_pa_drop = { VAR = te_pa_cartel_cut }
+	te_pa_drop = { VAR = te_pa_cartel_cut_pts }
 	te_pa_strength_drop = { H = cartel }
 }
 
@@ -615,9 +622,9 @@ te_pa_do_expand = {
 # Buyers (§ 6.3)
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn (scope:te_pa_firm the buyer). Pays to expose a secret cartel that makes one of its inputs:
-# its funds raise that cartel's yearly chance of exposure (te_pa_expose_push). The line is the buyer's own
-# (KNOWN 1), naming the good; the cartel's firm stays unknown. Task 4b adds the petition to bring suit.
+# Company scope, the turn (scope:te_pa_firm the buyer). Pays to find proof against an unproven cartel that makes one
+# of its inputs: its funds raise that cartel's yearly chance of being proven (te_pa_expose_push). The line is the
+# buyer's own (KNOWN 1), naming the good. Task 4b adds the petition to bring suit once it is proven.
 te_pa_do_press_cartel = {
 	clear_saved_scope = te_pa_buyer_target
 	scope:te_pa_home = {
@@ -658,8 +665,9 @@ te_pa_expose_push_quarter = {
 # Exposure (§ 4.6)
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn, after the verb. A yearly roll for each secret holding: the cartel's chance cut by the
-# captured regulator's strength, the regulator's its own (te_pa_trust_values.txt), and secret campaign money's
+# Company scope, the turn, after the verb. A yearly roll for each secret holding and for the proof against an unproven
+# cartel: the cartel's chance cut by the captured regulator's strength, the regulator's its own
+# (te_pa_trust_values.txt), and secret campaign money's
 # (Task 5a, te_pa_expose_cm). The firm is saved as scope:te_pa_expose_firm, which the rival presses' term reads
 # (te_pa_press_rival_term, te_pa_expose_hook_value).
 te_pa_expose_rolls = {
@@ -667,7 +675,7 @@ te_pa_expose_rolls = {
 	if = {
 		limit = {
 			te_pa_v_cartel > 0
-			var:te_pa_cartel_known ?= 0
+			var:te_pa_cartel_proven ?= 0
 		}
 		random = {
 			chance = te_pa_expose_cartel_value
@@ -705,11 +713,10 @@ te_pa_expose_rolls = {
 	te_pa_rv_expose_roll = yes
 }
 
-# Company scope. The cartel is exposed: known, its lines get their author, a line says so (verb 23), and the firm
-# pays for it. Its modifier takes the firm's name at the next quarter, the modifier's one refresh site.
+# Company scope. Proof is found against the cartel: proven, so a suit can be brought where the law forbids it, a line
+# says so (verb 23), and the firm pays for the scandal (te_pa_exposure_costs).
 te_pa_expose_cartel = {
-	set_variable = { name = te_pa_cartel_known value = 1 }
-	te_pa_ledger_reveal = { WHICH = cartel }
+	set_variable = { name = te_pa_cartel_proven value = 1 }
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 23 KNOWN = 1 } }
 	te_pa_ledger_note_good = yes
@@ -749,7 +756,7 @@ te_pa_taint_found = {
 	}
 }
 
-# Company scope (scope:te_pa_home its country). A secret holding's lines (WHICH: cartel or reg) get their author: each
+# Company scope (scope:te_pa_home its country). A secret holding's lines (WHICH: reg; a cartel's always name it) get their author: each
 # of the firm's entries with te_pa_l_known 0 and the holding's verbs (te_pa_ledger_verb_of_<WHICH>).
 te_pa_ledger_reveal = {
 	save_scope_as = te_pa_reveal_firm
@@ -1178,16 +1185,15 @@ te_pa_answer_suit_refuse = {
 # Company scope (scope:te_pa_home its country). A monopoly charter (§ 6.5), on the firm's petition or unasked (the
 # state's Grant a Charter, te_pa_sa_charter): the engine's own monopoly on its main building type (the generated
 # te_pa_gen_charter_grant: add_company_monopoly), the cartel open and permanent (te_pa_charter: lawful under any law
-# that allows a cartel at all, and never ended by its share), and the firm's Connections up. Its earlier secret lines
-# get their author. The charter_monopoly self-check reads the monopoly back.
+# that allows a cartel at all, and never ended by its share, so proven: nothing is left to prove), and the firm's
+# Connections up. The charter_monopoly self-check reads the monopoly back.
 te_pa_charter_grant = {
 	custom_tooltip = {
 		text = te_pa_charter_grant_tt
 		set_variable = { name = te_pa_charter value = 1 }
 		if = {
-			limit = { var:te_pa_cartel_known ?= 0 }
-			set_variable = { name = te_pa_cartel_known value = 1 }
-			te_pa_ledger_reveal = { WHICH = cartel }
+			limit = { var:te_pa_cartel_proven ?= 0 }
+			set_variable = { name = te_pa_cartel_proven value = 1 }
 		}
 		te_pa_conn_set = { TO = te_pa_conn_after_charter WHY = ev }
 		te_pa_gen_charter_grant = yes
@@ -1208,16 +1214,16 @@ te_pa_charter_cost = {
 	}
 }
 
-# Country scope. Saves the firm with the strongest cartel the state knows of as scope:<NAME>, with the rule on, and
+# Country scope. Saves the firm with the strongest cartel (always known, pa7) as scope:<NAME>, with the rule on, and
 # leaves it unset otherwise: "Too Large to Break" names it (amendment_petition_events.4, § 6.7: raised by the largest
 # cartel's firm).
 te_pa_save_largest_cartel = {
 	clear_saved_scope = $NAME$
 	if = {
-		limit = { te_pa_holds_known_cartels = yes }
+		limit = { te_pa_holds_cartels = yes }
 		ordered_in_list = {
 			variable = te_pa_cartels
-			limit = { te_pa_holds_known_cartel = yes }
+			limit = { te_pa_holds_cartel = yes }
 			order_by = te_pa_v_cartel
 			position = 0
 			check_range_bounds = no
@@ -1519,8 +1525,8 @@ te_pa_ch_keep_all = {
 # forbids monopolies, at once (VERB 255, te_pa_ch_end_all) or when its ten years are out (257, te_pa_ch_monthly). The
 # engine's monopoly is removed by script too (te_pa_gen_charter_remove, where it is still held: the engine's own strip
 # may not have come yet), and the record goes, so its cartel is from now on an unchartered one under the laws in force:
-# lawful or not by the antitrust law (te_pa_cartel_lawful: a known cartel the law forbids stays open and known, and
-# can be sued), and ended by its Market Power at the quarter like any other (te_pa_cartel_quarter). Its line names
+# lawful or not by the antitrust law (te_pa_cartel_lawful: a proven cartel the law forbids stays proven, and can be
+# sued), and ended by its Market Power at the quarter like any other (te_pa_cartel_quarter). Its line names
 # the law.
 te_pa_charter_end = {
 	te_pa_gen_charter_remove = yes
@@ -1614,11 +1620,13 @@ te_pa_trust_clear = {
 		}
 	}
 	te_pa_drop = { VAR = te_pa_cartel }
-	te_pa_drop = { VAR = te_pa_cartel_known }
+	te_pa_drop = { VAR = te_pa_cartel_proven }
 	te_pa_drop = { VAR = te_pa_cartel_mark }
 	te_pa_drop = { VAR = te_pa_cartel_mult }
 	te_pa_drop = { VAR = te_pa_cartel_applied }
-	te_pa_drop = { VAR = te_pa_cartel_shown }
+	te_pa_drop = { VAR = te_pa_co_bonus }
+	te_pa_drop = { VAR = te_pa_cartel_cut }
+	te_pa_drop = { VAR = te_pa_cartel_cut_pts }
 	te_pa_drop = { VAR = te_pa_cartel_open }
 	te_pa_drop = { VAR = te_pa_reg }
 	te_pa_drop = { VAR = te_pa_reg_known }

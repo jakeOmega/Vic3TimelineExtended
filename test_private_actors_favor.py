@@ -402,7 +402,7 @@ class PriceTest(unittest.TestCase):
                       "te_pa_fv_ease_unlawful }", against)
         self.assertIn("limit = { has_variable = te_pa_charter } add = te_pa_fv_ease_charter", against)
         self.assertEqual(self.values["te_pa_fv_ease_base_value"],
-                         "value = te_pa_cartel_shown_value divide = te_pa_fv_ease_strength_div add = te_pa_fv_ease_base")
+                         "value = te_pa_v_cartel divide = te_pa_fv_ease_strength_div add = te_pa_fv_ease_base")
         # the antitrust laws under which the cartel is lawful (te_pa_cartel_lawful; a charter makes any cartel lawful)
         lawful = flat(block(TRUST_TRIGGERS, "te_pa_cartel_lawful"))
         for law in ("law_guilds_chartered_monopolies", "law_freedom_of_contract", "law_regulated_utilities"):
@@ -461,11 +461,11 @@ class PriceTest(unittest.TestCase):
         # issue #2188: both read the firm's side, against where the law would outlaw its cartel (te_pa_gen_side_<law>)
         opposes = flat(block(TR, "te_pa_fv_opposes"))
         self.assertEqual(opposes, "te_pa_gen_side_enacting < 0")
-        # the hovers' cartel line names only a cartel the state knows of (the second review of #2188): a secret one would
-        # be given away, and its side, the price's, is held to neutral, so the line's +300% would be wrong too
+        # pa7: a cartel is always known, so the hovers' cartel line names any cartel the law would outlaw, and its side
+        # is against whether it is proven or not (the second review of #2188 held an unknown one's to neutral)
         self.assertEqual(flat(block(TR, "te_pa_fv_cartel_at_stake")),
-                         "te_pa_holds_known_cartel = yes te_pa_law_threatens_cartel = yes")
-        self.assertIn("var:te_pa_cartel_known ?= 1", flat(block(TRUST_TRIGGERS, "te_pa_holds_known_cartel")))
+                         "te_pa_holds_cartel = yes te_pa_law_threatens_cartel = yes")
+        self.assertIn("var:te_pa_cartel_proven ?= 1", flat(block(TRUST_TRIGGERS, "te_pa_holds_proven_cartel")))
         self.assertIn("te_pa_gen_side_enacting < 0", flat(block(POLITICS_TRIGGERS, "te_pa_can_stall")))
         self.assertIn("te_pa_gen_side_enacting < 0", flat(block(TR, "te_pa_fv_side_free")))
         self.assertIn("te_pa_fv_opposes = yes", flat(block(TR, "te_pa_fv_down_open")))

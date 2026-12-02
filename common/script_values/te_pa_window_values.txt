@@ -4,7 +4,8 @@
 # ============================================================================
 # Container scope, a firm's row (an entry of the country list te_pa_rows), each read from the page as
 # ScriptContainer.MakeScope.ScriptValue('<name>'). Every read is the row's own copy of its firm, which is the state's
-# view of it: a secret holding's strength is 0 on the row (te_pa_cartel_shown_value), so it ranks 0 and draws no card.
+# view of it: a secret holding's strength is 0 on the row (a captured regulator's, te_pa_reg_shown_value; pa7: a cartel
+# is always known, so its own strength is copied), so it ranks 0 and draws no card.
 # Four values read the country's lists the page shows already, each line of them public: its concessions abroad
 # (te_pa_ab_out, a concession kept quietly left out) and its ledger lines (te_pa_ledger_view, a line still secret left
 # out). The cartel suit's (te_pa_page_case_*) read the row's firm itself, since a chance the player acts on is read
