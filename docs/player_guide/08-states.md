@@ -1001,7 +1001,10 @@ workplaces under work, and devastation's dead, people of every age, beside the
 war dead. Each of those effects' tooltips names the cause it counts under.
 Hover a cause for its rate against a poor country's without modern medicine,
 what makes it up, where medicine is heading and, under Full, how many of its
-deaths the game added on top. Below the pie is health care access. Under Full
+deaths the game added on top. Below the pie are health care access and, for
+infection, chronic illness and childbirth, the share of their deaths treatment
+prevents among the people medicine reaches; a state's subtab shows where each
+is heading while it moves. Under Full
 the Deaths row's tooltip gives the census's own death rate against the game's.
 The Landowners' Famine Reserves
 is the exception: under Full the census sets the farm workers' saved lives

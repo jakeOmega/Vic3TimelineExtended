@@ -2031,3 +2031,19 @@ options pass their laws through `te_enact_law_checked`, whose `TE_SELF_CHECK OK|
    most of the 20 largest AI economies on Public or Private Health Insurance by about 1960 (the owner's 2/3, to be
    tuned here); no country hears the report twice within ten years. A count of the countries under each health law in
    1950, 1960 and 1980 (`demographics_observer_report.py --saves`, or the saves' laws) is what to bring back.
+
+## The treatment rows (#2234's follow-up, 2026-12-02)
+
+The Causes of Death section shows the three treatments under Health Care Access: on a state's subtab each stored
+treatment, "now → target" while it moves, and on the country's tab its states' figures weighted by their people.
+Offline: `test_demographics_registry.py`'s `TestCausesSection` (the rows, their gates and the chronic hover's laws) and
+the moving values' test, `test_demographics_cause_deaths.py`'s weighted treatments. No self-check: the rows read
+figures the census already stores.
+
+1. **The state's rows.** Under Health Care Access: Infection Treatment, Chronic Illness Treatment and Childbirth
+   Treatment, in the legend's order, labels unclipped in the 250-wide column. A state still catching up (a newly
+   researched medical technology, or Medical Outreach) shows "now → target"; a state caught up shows the figure alone.
+2. **The country's rows.** The same three under the country's access, no arrow, once a count has run since the update
+   (an older save shows them from its next count). Each figure lies between its states' and leans to the populous ones.
+3. **The hovers.** Each state hover names its cause, the pace (the same share of the gap as access's hover), and what
+   raises it: medical technology, and for chronic illness the augmentation laws but No Augmentation and Human Purity.
