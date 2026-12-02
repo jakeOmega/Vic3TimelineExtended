@@ -1,0 +1,122 @@
+﻿# Modern nuclear supercarrier (GitHub issue #2228), for ship_type_nuclear_supercarrier and
+# ship_type_fleet_carrier. Built by scripts/ship_models/build_ship_model.py carrier_modern: the
+# .mesh and .dds files beside this one are its output. The base carries the flight deck,
+# island, sponsons and catwalks, the ensign and the locators (root, six mount_* sponsons,
+# plane_01-10 parking spots, helo_01-02); the hull is the armor slot's attachment. Base and
+# hull share one texture atlas. The flag and the hull damage textures are vanilla's; the
+# sound events are vanilla's aircraft carrier's.
+
+pdxmesh = {
+	name = "te_carrier_modern_base_mesh"
+	file = "te_carrier_modern_base.mesh"
+
+	# LOD 1 (the base without rails and small fittings) below 16% of the screen, as
+	# carrier_modern.py's LOD_PERCENT and the mesh's own lodperc say.
+	lod_percentages = {
+		lod = { index = 1 percent = 16.0 }
+	}
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|ship_base_0"
+		index = 0
+		texture_diffuse = "te_carrier_modern_diffuse.dds"
+		texture_normal = "te_carrier_modern_normal.dds"
+		texture_specular = "te_carrier_modern_properties.dds"
+		texture = { file = "te_carrier_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" "EMISSIVE_NIGHT" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|ship_flag_0"
+		index = 0
+		texture_diffuse = "flag_wrinkles_diffuse.dds"
+		texture_normal = "flag_wrinkles_normal.dds"
+		texture_specular = "flag_wrinkles_properties.dds"
+		shader = "standard_flag_basic"
+		shader_file = "gfx/FX/pdxmesh.shader"
+		additional_shader_defines = { "COA_TEXTURE" }
+	}
+
+	meshsettings = {
+		name = "LOD_Group|LOD_1|ship_base_1"
+		index = 0
+		texture_diffuse = "te_carrier_modern_diffuse.dds"
+		texture_normal = "te_carrier_modern_normal.dds"
+		texture_specular = "te_carrier_modern_properties.dds"
+		texture = { file = "te_carrier_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" "EMISSIVE_NIGHT" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "LOD_Group|LOD_1|ship_flag_1"
+		index = 0
+		texture_diffuse = "flag_wrinkles_diffuse.dds"
+		texture_normal = "flag_wrinkles_normal.dds"
+		texture_specular = "flag_wrinkles_properties.dds"
+		shader = "standard_flag_basic"
+		shader_file = "gfx/FX/pdxmesh.shader"
+		additional_shader_defines = { "COA_TEXTURE" }
+	}
+}
+
+entity = {
+	name = "te_carrier_modern_base_entity"
+	pdxmesh = "te_carrier_modern_base_mesh"
+
+	default_state = "move"
+
+	state = { name = "idle"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/cruisers/aircraft_carrier/anm_ship_aircraftcarrier_idle" } }
+	}
+
+	state = { name = "move"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/cruisers/aircraft_carrier/anm_ship_aircraftcarrier_moving" } }
+		event = { time = 0 trigger_once = yes keep_sound = no sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/cruisers/aircraft_carrier/anm_ship_aircraftcarrier_moving_start" } }
+	}
+
+	state = { name = "move_local"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/cruisers/aircraft_carrier/anm_ship_aircraftcarrier_moving_local" } }
+		event = { time = 0 trigger_once = yes keep_sound = no sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/cruisers/aircraft_carrier/anm_ship_aircraftcarrier_moving_start" } }
+	}
+
+	state = { name = "move_ship_viewer"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/cruisers/aircraft_carrier/anm_ship_aircraftcarrier_moving_ship_viewer" } }
+	}
+
+	state = { name = "combat"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/cruisers/aircraft_carrier/anm_ship_aircraftcarrier_combat" } }
+	}
+
+	state = { name = "destroyed"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/cruisers/aircraft_carrier/anm_ship_aircraftcarrier_destroyed" } }
+	}
+}
+
+pdxmesh = {
+	name = "te_carrier_modern_hull_mesh"
+	file = "te_carrier_modern_hull.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|ship_hull_0"
+		index = 0
+		texture_diffuse = "te_carrier_modern_diffuse.dds"
+		texture_normal = "te_carrier_modern_normal.dds"
+		texture_specular = "te_carrier_modern_properties.dds"
+		texture = { file = "te_carrier_modern_colormask.dds" index = 6 }
+		texture = { file = "damage_metal.dds" index = 3 }						# Decal Texture
+		texture = { file = "hull_damage_int_metal_diffuse.dds" index = 5 }	# Interior Texture
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+		additional_shader_defines = { "UNIT_COLOR" "EMISSIVE_NIGHT" "DYNAMIC_SHIP_SHADER" "SHIP_INTERIOR" }
+	}
+}
+
+# One hull serves all three armor levels.
+entity = {
+	name = "te_carrier_modern_hull_entity"
+	pdxmesh = "te_carrier_modern_hull_mesh"
+}
