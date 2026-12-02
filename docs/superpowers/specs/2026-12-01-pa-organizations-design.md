@@ -261,3 +261,307 @@ Counts: Union 1, Vanguard or paramilitary 17 (Vanguard 4, Paramilitary 5 with th
 | Vanguard or paramilitary | power, its program whole | press and agitation; street fights and mass action; cells and expropriation; armed struggle | fastest |
 | National organization | rights, autonomy, a state of its own, unification | petitions and elections; non-cooperation and boycotts; a parallel administration; insurgency | at the usual pace |
 | Reform league | a law | petitions, press and campaigns; civil disobedience and direct action; rarely underground; armed only under long lockout | slowest |
+
+## 8. The militancy ladder (coordinator, decision 3)
+
+### 8.1 The figure
+
+**Militancy**, `te_pa_mil`, 0 to 100, is signed terms in points, summed and held to 0 to 100, read at each quarter, on the pattern of the firms' Boldness (§ Pulled Abroad, `te_pa_ladder_bold_value`: nine terms written to the record and copied to the row so they add up on screen). Each term is a value `te_pa_ml_<term>_value` in a new `te_pa_org_values.txt`, written to `te_pa_ml_<term>` and copied to the row as `te_pa_r_ml_<term>`. Every size is a first guess (mine), to be read against slice A's soak.
+
+| Term | Points | Reads | The brief's driver |
+|---|---|---|---|
+| `base` | Union 10, Reform league 5, National 15, Vanguard 30, Paramilitary 25, Legitimist 20 | the archetype and flavor (generated) | |
+| `temper` | the voice's Boldness × 10 + its Taste for force × 15 (−25 to +25) | `te_pa_bold_t`, `te_pa_force` (chassis § 7.2) | the voice's temperament |
+| `griev` | 6 a point of Grievance | `te_pa_griev` (refusals, broken pledges, the state's hostile acts: § 10.5) | Grievance |
+| `lockout` | out of government: 25 × activism × (1 − support ÷ 0.2, at least 0) + 5; × 1.5 when its group is marginalized or it influences none; 0 while its group is in government | `te_pa_ig_gov`, `te_pa_ig_marginal`, `political_movement_radicalism`, `te_pa_ma_support_value` | lockout: a fringe with high activism and no share of power climbs; a mass movement out of office barely does |
+| `activism` | 20 × (activism − 0.25), at least 0 (up to 15) | `political_movement_radicalism` | reform backlash: vanilla's own activism already carries a law it hates being enacted or just enacted (`MOVEMENT_RADICALISM_FROM_ENACTED_LAW_STANCE`, `MOVEMENT_IMMEDIATE_RADICALISM_FROM_ENACTMENT`), so the backlash is read here and not counted twice (§ 22, item 5) |
+| `enacting` | +8 while a law its movement opposes is being enacted | `law_enactment_stance` on the law in enactment below neutral | reform backlash, the fight itself |
+| `repress` | banned +20; Restrained +5; its movement suppressed (`is_being_suppressed`) +8; +5 for each Sweep or Prosecute against it in the last three years, fading; at most 35 | the record, its movement | repression |
+| `outrage` | the last harm done to it or to those it speaks for (`te_pa_org_outrage`: blood at a strike 10, a member killed in a street fight 10, an attack on the people it speaks for 15), fading in a straight line over five years | `te_pa_org_outrage`, `_month` | repression; the victims' side of § 13.3 |
+| `hardship` | Union and Vanguard: +5 in a downturn or panic; the Union +2 a harsh company town at home, at most 10 | `te_pa_cycle`; the firms' `te_pa_town_harsh` | |
+| `share` | −20 while its group is in government | `te_pa_ig_gov` | a share of government |
+| `demand` | −15 while its movement has no most desired law (what it wants is in force) | `most_desired_law ?= { }` (chassis § 6, identity read in game) | demands met |
+| `recog` | −15 while recognized | `te_pa_org_recog` | recognition |
+| `deal` | −25 while an amnesty's pledge runs | `te_pa_org_deal_until` | deals |
+| `favor` | − Favor ÷ 10 (0 to −10) | `te_pa_fv` | deals: a government it has done business with |
+| `posture` | Favored −10 | `te_pa_posture` | |
+| `defeat` | −15, fading over ten years after its movement lost a civil war | vanilla's `days_since_movement_defeated` (engine docs) | exhaustion after a defeat |
+| `convict` | −15, fading over three years after its leaders were convicted | the case's verdict (§ 10.5) | |
+
+Worked readings (first guesses): a Union under Combination Acts, its group (the Trade Unions) marginalized, activism 0.5, support 0.05, a bold voice (0.5), two Grievance, one harsh town: 10 + 5 + 12 + 30.1 + 5 + 0 + 2 = **64**, Underground once it holds there two quarters. The same Union under Right to Associate with the Trade Unions in government and recognized: 10 + 5 + 12 + 0 + 5 − 20 − 15 + 2 = **0**, Moderate. A small anarchist movement (support 0.02, activism 0.7, marginalized, a forceful voice 0.8, one Grievance): 30 + 12 + 6 + 37.9 + 9 = **95**, Armed within a year.
+
+### 8.2 Four stages
+
+| Stage | Number | What the organization is |
+|---|---|---|
+| **Moderate** | 1 | lawful and open: it petitions, campaigns, organizes, bargains |
+| **Militant** | 2 | open and defiant: strikes, boycotts, mass marches, civil disobedience, street fights; still a public body with known leaders |
+| **Underground** | 3 | clandestine: cells, an illegal press, secret strikes, expropriation; its leaders hidden; reached by militancy or forced by a ban |
+| **Armed** | 4 | an armed wing beside its cells: sabotage, attacks on the state's presence, assassinations, and for some flavors violence against civilians |
+
+Four, not the brief's three (open, clandestine, armed), because the open, unlawful middle is where most bargaining happens: the general strike, non-cooperation, the suffrage campaign's window-smashing, the paramilitary's marches. Without it an organization would go from petitioning to hiding with nothing a government could buy off in between (mine; owner question 1).
+
+### 8.3 The lines, by archetype
+
+| Archetype (flavor) | To Militant | To Underground | To Armed |
+|---|---:|---:|---:|
+| Union | 30 | 55 | 80 |
+| Vanguard (Vanguard) | 25 | 45 | 70 |
+| Vanguard (Paramilitary) | 25 | 50 | 70 |
+| Vanguard (Legitimist) | 30 | 50 | 75 |
+| National | 30 | 55 | 75 |
+| Reform league | 35 | 60 | 85 |
+
+The Militant, Underground and Armed lines sit near the firms' Defiance Ladder's (30, 55, 75: § Pulled Abroad), so one Boldness-like figure reads alike on both kinds of actor. A Reform league's high last line is the ideas list's "high threshold for lethal violence": it takes up arms only under long lockout and repression.
+
+### 8.4 Hysteresis
+
+- **Up one stage** when militancy is at or above the next line at **two quarterly readings running** (`te_pa_stage_up_n` counts them; a reading below resets it).
+- **Down one stage** when militancy is below its own stage's line **less 10** at two readings running, and the stage has been held at least **four quarters** (`te_pa_stage_month`).
+- **One stage at a time**, both ways, except a ban (below).
+- So an organization that reads 56 then 54 then 56 stays where it is, a stage lasts a year at least on the way down, and a change of stage is news rather than noise (the owner's standing default: a limit should not reward switching back and forth).
+
+**A ban** sets a floor: a banned organization is Underground at least, at once, from Moderate or Militant (line 361 with the reason "banned"). Lifting the ban removes the floor and the stage falls by the rule above. **The uprising** (§ 9.2) freezes the stage.
+
+### 8.5 What a change of stage does
+
+| Change | Holdings | Money and moves | For the player |
+|---|---|---|---|
+| Moderate → Militant | none | its Demand becomes an ultimatum (a refusal costs `outrage` 5 as well) | a feed notice; ledger 360 |
+| Militant → Underground | `org` closes; half its strength passes to `cell` where that is higher | dues × 0.5 while Underground (beside the chassis's × 0.5 while suppressed); no petition but Terms; the shared requests close | a popup event, `te_pa_org.1`, "<Org> Goes Underground", naming the largest term; its options are the state's actions at their prices (Open an Inquiry, Offer Terms, Ban It if not banned, Let It Be), the default Let It Be; ledger 361 |
+| Underground → Armed | `arm` opens at 10 bought from its Funds (at most what it holds); the wing is named (§ 12) | | a popup event, `te_pa_org.2`, "<Org> Takes Up Arms" (Sweep, Emergency Measures, Offer Terms, Let It Be); the red alert (§ 16); ledger 362 |
+| Armed → Underground | `arm` halves at once; its ceiling is 0 outside Armed, so it wears down (§ Strength) | | a feed notice; ledger 363 |
+| Underground → Militant | `cell` halves; `org` reopens at half the cells' strength | | a feed notice; ledger 364 |
+| Militant → Moderate | none | | a feed notice; ledger 364 |
+
+An AI government answers by § 15. A player who lets an event lapse gets Let It Be, which is what "declines to act" means everywhere in this design.
+
+## 9. The top of the ladder, and vanilla's uprising (coordinator, decision 4)
+
+### 9.1 Armed trouble of its own
+
+An Armed organization does targeted damage and forces a response, whatever its movement's activism. The owner, 2026-12-01: "Agreed - and depending on the situation, it may not even raise activism." So no Armed verb touches its movement's activism or support, and militancy feeds neither (no `additional_radicalism_factors` reads it). Its verbs (§ 10.3): Sabotage of a firm's works, of infrastructure, or (National) of an outsider's concession; an Attack on the state's presence in a state; an Assassination; and, for the flavors that carry it, violence against civilians (§ 13.3). Each is a ledger line (author unknown until exposed for a secret wing), a notice to a player, and a cost on the state that lasts until it acts:
+
+- **Political violence** (`te_pa_org_violence`, a country modifier from one refresh site, the month's end, `te_pa_osa_refresh`): legitimacy −2 for each organization that made an armed attack in the country in the last twelve months, at most −10, gone the month none has. It is the response the attacks force: an armed organization is a standing cost until it is broken, bought off or brought in.
+- The attacks' own modifiers sit on the states and firms they strike (§ 10.3).
+
+### 9.2 How the two meet
+
+**Who reads what.** The chassis's monthly movement walk reads, for each organization, its movement's civil war: the link `civil_war ?= { }` on the movement (engine docs), and where that reads nothing, the country's civil wars, `owner = { any_civil_war = { political_movement ?= { this = <the movement> } } }`, which vanilla's own `on_secession_start_set_civil_war_variables_effect` uses for a secession as for a revolution. While it holds:
+
+- `te_pa_org_cw` is 1 and the row reads "In the uprising"; ledger 367 once, "joins the uprising".
+- No verb, petition, request or state action (each button greyed with "its fight is now the uprising's"); upkeep paused; militancy read but the stage frozen.
+- The organization adds nothing to the war. In particular no `add_civil_war_progress`: that is the road into the uprising the owner ruled out. Vanilla's war is the crisis; the organization is in it.
+
+While its movement is insurrectionary but no war has begun (activism 0.75 to 1.0, `is_insurrectionary`), the organization acts as its stage allows, and its page says "Its movement is organizing an uprising". The ladder and the uprising run side by side.
+
+**At the end** (`te_pa_repair_after_civil_war`, inside `te_civil_war_on_won`, ROOT the winner, `var:te_cw_rebels_won` and `scope:te_cw_loser` set by the shared layer, chassis § 7.4), with the chassis's rule that "the winner continues the nation" (owner ruling, 2026-09-26):
+
+| Outcome | What the chassis does | What this design adds |
+|---|---|---|
+| The government wins (a revolution or a secession put down) | nothing: the original keeps its movements and their records (465 of 478 in the 64-year run) | `te_pa_org_cw` cleared; the organization is **Underground** (its stage set there whatever it was), `arm` 0, `cell` halved, Grievance +2; the `defeat` term from vanilla's own defeat date; for a year a Ban costs no legitimacy (a defeated rebellion); ledger 368, "defeated in the uprising" |
+| A revolution the uprising wins | the loser's mirror copied over the winner's; the winner's war-time records of those types dropped; the next attach restores the nation's organizations | the organization of the type that won (`var:civil_war_type_var` on the winner, which vanilla writes on the uprising at its start, `on_revolution_start_set_civil_war_variables_effect`) is marked as it is restored: stage **Moderate**, Grievance 0, outrage, ban, deal and immunity cleared, ledger 368, "takes power". The others come back as they were, and their stages move from the next quarter's readings under the new regime, by the rule of § 8.4 |
+| A secession the uprising wins | nothing on the original (it keeps its own movements); the seceded country's organizations start afresh at its first pulse, at the floor | the original's National organization of the people that left usually loses its movement (the culture is gone); its record waits as any (chassis § 7.4), and its identity slot can be taken (§ 14) |
+
+**Self-checks.** `org_joins_uprising`: at the first organization whose movement's civil war begins, OK when `te_pa_org_cw` was set within one monthly walk of the war's start (the month the country's `any_civil_war` first reads it), BROKEN otherwise, with both months; fallback: the country-side walk alone. `org_took_power`: at the first revolution won by an uprising whose type hosts an organization, OK when `var:civil_war_type_var` read a type on the winner at `on_civil_war_won` and the restored record of that type is Moderate; fallback: read the type at `on_revolution_start` from the civil war's `political_movement` and keep it on the uprising under the mod's own name.
+
+## 10. The bargaining, by stage (coordinator, decision 5)
+
+### 10.1 The posture
+
+The chassis's posture is shared and works on a movement actor as it stands (chassis § 10). For an organization, each reads (the hover of the page's posture, `te_pa_ma_posture_does`, gains these lines):
+
+| Posture | Does | Default answer to its petitions |
+|---|---|---|
+| **Favored** | Connections ×1.5; its holdings' ceilings +20; Favor +1 a year below 20; militancy −10 (`posture`); the patron's blame for its violence (§ 13.3) | Grant |
+| **Tolerated** | nothing | Stand aside |
+| **Restrained** | Connections ×0.5; ceilings −20; Grievance +1 every five years; militancy +5; its exposure chance +10 (watched) | Refuse |
+
+**With vanilla's bolster and suppress.** They act on the movement's pull; the posture acts on the organization. They are not merged and neither sets the other for a player: the page shows the movement's bolstered or suppressed state beside the posture, read only, with a link to the movement's panel. Suppression already halves dues (chassis § 7.2) and adds 8 to `repress`. An AI government pairs them (§ 15). The firms' Favored rival rule (a rival's Standing −2 a quarter) reads, for an organization, the organizations of the opposite flavor (§ 11.2).
+
+### 10.2 What the government can ask, for Favor
+
+Prices on the firms' model (§ Favor, "The requests"): base × (1 + against), never below half the base, times the laws' factor (`country_firm_favor_price_mult`), rounded, 1 to 100. For an organization, **against** is militancy ÷ 50 plus a tenth a point of Grievance, so a militant organization's word costs more. One parameterized effect serves the new ones (`te_pa_ofv_do = { REQ }`); the shared three need the Politics conversion of slice A.
+
+| Request | Stages | Archetypes | Base | It does |
+|---|---|---|---:|---|
+| Stand Down (shared) | Moderate, Militant | all | 10 | no money or press against the law being enacted |
+| Back This Law (shared) | Moderate, Militant | all | 15 | Stand Down and its campaign money for the law |
+| Back the Groups in Government (shared) | Moderate, Militant | all | 15 | its campaign money for the government's side, once a year |
+| **Hold Back**, named by archetype: "Industrial Truce" (Union), "Keep Off the Streets" (Vanguard, Paramilitary), "Suspend the Campaign" (National, Reform league, Legitimist) | Moderate, Militant | all | 20 | three years with no direct action: no Strike, Boycott, Disobedience or Street Fight |
+| **Call Off the Strike** | Militant, a strike of its running or the Strike entry active | Union | 15 | its strikes end; the Strike entry eased 6 months (`te_pa_strike_ease` twice) |
+| **Come Into the Open** | Underground, not banned | all | 20 | Militant at once; `cell` half to `org` |
+| **Lay Down Arms** | Armed | all | 30 | `arm` 0; Underground (Militant if not banned); the amnesty's pledge, five years (`te_pa_org_deal_until`): no Prosecute, Sweep or Ban of it, or the pledge is broken (Grievance +2, Favor −30, `outrage` +15) |
+
+No request names a target, a state or a people. No request asks an organization to strike someone.
+
+### 10.3 What it does: the verb catalog
+
+Every kit (§ 10.7) draws on these, each one scripted effect with its archetype's and flavor's numbers read from generated values. One verb a turn, chosen as a firm's is: the goal's list (§ 10.6) in the kit's order and weight, then the rolled chance (`te_pa_goal_chance_roll`, shared).
+
+| Verb | Stages | Who | Does (first guesses) | Line |
+|---|---|---|---|---|
+| Organize | all but the uprising | all | the strength module buys `org`, `cell` or `arm` points in its stage's order (no effect of its own) | |
+| Rally | Moderate, Militant | all | `political_movement_pop_attraction_mult` +0.10 on its own movement for a year (one copy), for half a year's dues | 370s block a slice |
+| Campaign | Moderate, Militant | all (slice A converts the shared path's `te_pa_cm_pick` to read its group) | the firms' campaign money, `te_pa_campaign_spend`, for its Demand's law or its group | 43, 44 (shared) |
+| Demand, Recognition, Terms | § 10.4 | | petitions | the frame's 30 to 33 |
+| Drive | Moderate, Militant (open); Underground (secret) | Union | rivals' pressure on the company town of the firm whose town is harshest (`te_pa_rv_set = { H = town … WHY = in }`, the author the Union) | Union block |
+| Strike | Militant (open); Underground (secret author) | Union | at that firm's seat for six months: the firm's Labor Peace +20 (a state mark `te_pa_st_strike_until` that `te_pa_p_labor` reads), `te_pa_org_strike` on the state (`building_throughput_add` −0.05), the town pressed, the Strike entry hardened 3 months where active (`te_pa_strike_harden`); a quarter's dues | Union block |
+| Boycott | Militant | Union (the harshest town's firm), Reform league (the firm with most money against its Demand), National (an outsider's concession in its people's homeland) | a firm: Standing −5 and Connections −5 (`te_pa_stand_set`, `te_pa_conn_set`, `WHY = ev`); a concession: Trouble +15 for a year | each archetype's block |
+| Disobedience | Militant, Underground | National (a homeland state of its people), Reform league (the capital) | `te_pa_org_disobey` on the state for a year: `state_tax_collection_mult` −0.15 | |
+| Street Fight | Militant, Underground, Armed | Vanguard and Paramilitary | rivals' pressure on the opposite flavor's `org` or `cell` (the Union counts as the left's), the target's `outrage` +10; never a state, never pops | Vanguard block |
+| Expropriate | Underground, Armed | Vanguard flavor | from the treasury, twice a year's dues (`add_treasury` negative), into its Funds (`te_pa_income`, a new source `expr`), secret until exposed | |
+| Sabotage | Armed | Union (a firm's works), Vanguard (a firm's works, infrastructure), National (infrastructure, an outsider's concession), Reform league (a firm's works) | a firm: its strongest holding −15 and `te_pa_org_sabotaged` at its seat for a year (`building_throughput_add` −0.10); infrastructure: `te_pa_org_sabotaged_infra` on a state for a year (`state_infrastructure_mult` −0.20, `state_construction_mult` −0.10); a concession: strength −20, Trouble +20 | each block |
+| Attack | Armed | all but the Union | `te_pa_org_attacked` on a state for a year: `state_tax_collection_mult` −0.15, `state_construction_mult` −0.10; the Political Violence term (§ 9.1) | |
+| Assassinate | Armed; once in five years, a 10% chance at a turn where open | Union (the executive of the harshest town's firm), Vanguard and Legitimist (the leader of the governing interest group most hostile to it), National (the same), Paramilitary (the leader of the Trade Unions, or the voice of the Union or a left organization) | `kill_character` on the target where the attempt succeeds: 50%, less 5 a level of Home Affairs and 15 under Secret Police or its variants; a failure is a line too, and exposes its wing at once | each block |
+| Violence against civilians | Armed | the flavors that carry it (§ 7.2) | § 13.3 | Vanguard block |
+
+The State and the scripted-GUI side never call a verb: the player has no button that makes an organization act.
+
+### 10.4 What it petitions for
+
+One new kind on the declared move's frame, `org` (the next free `te_pa_move_code_<token>`, 7 today), declared by an organization as a firm declares (`te_pa_move_nominate`), answered in the frame's event or early from the petition box, with three asks:
+
+| Ask | Stages | Archetypes | What it asks | Granted | Refused (beside the frame's Grievance +1 and Connections −10) |
+|---|---|---|---|---|---|
+| 1, the Demand | Moderate, Militant | all | its movement's most desired law (`most_desired_law`) | the law pledge, as kind 3's grant (§ Politics at Home), kept when the law is in force (Favor ×2, § Favor) | at Militant, `outrage` +5 (an ultimatum ignored) |
+| 2, Recognition | Moderate, Militant, not recognized | Union, National, Reform league | to be recognized | Recognize (§ 10.5) | |
+| 3, Terms | Underground, Armed | all | an amnesty and its Demand | as Offer Terms accepted (§ 10.5) | `outrage` +10 |
+
+A Demand names a law only where the law is in the generated law table (`te_pa_g_law_*`). The table holds the 53 laws firms ask for; slice A appends the laws the hosted types most desire, read from their ideologies' strongest stances (`game/common/ideologies/`), as an append the compatible-version rule already handles (`COMPATIBLE_VERSIONS`, § The Turn, "Numbers after a mod update"). A Demand whose law is not in the table is not declared. An AI government answers by the frame's lean (§ Declared Moves) with the governing groups' stance on the law, as kind 3 does.
+
+### 10.5 What the state can do to it
+
+Buttons on the organization's page (`te_pa_osa_<x>_sgui`, the firms' pattern: one scripted GUI an action, taking the row, its `is_valid` one `custom_tooltip` a condition). **The costs differ by law**, which is the liberal policing dilemma of the ideas list: under Protected Speech and Right of Assembly a clandestine organization is harder to expose and dearer to act against, and under Outlawed Dissent and a secret police it is easy to expose, cheap to ban, and bred by the bans.
+
+| Action | Stages | Needs | Does | Costs |
+|---|---|---|---|---|
+| **Inquiry** | any | none open | a year of +30 on its exposure chance | `te_pa_sa_cost` half (its group as the backers, the chassis's executive dispatcher converted) |
+| **Recognize** / Revoke | Moderate, Militant | Union, National, Reform league; not banned | `recog`: −15 militancy, Connections +10, Favor +15 (once in ten years), `org` ceiling +10 | the governing groups whose stance on its Demand is below 0: −2 approval for five years. Revoke: Grievance +2, Favor −30 |
+| **Ban** / Lift the Ban | any | | `te_pa_org_banned`: `org` closed (half to `cell`), dues × 0.5, no petition, Favor halved, Underground at least, `repress` +20; its own movement's activism +0.05 for two years (`political_movement_radicalism_add` on the movement: the backlash among its own supporters, mild and incidental). Lift: Favor +10 | legitimacy for two years by the speech law (one refresh site, a multiplier of the bans in force): Outlawed Dissent 0, Censorship −3, Right of Assembly −8, Protected Speech −15; its group −3 approval for five years |
+| **Prosecute** | when its leaders are known: always at Moderate and Militant; at Underground and Armed once a holding of it has been exposed in the last three years | no case running, not immune | a twelve-month case on the firms' clock (§ The State's Actions), kind `org`: chance 50; + evidence (Armed +15, an exposure in the last year +10, a known attack on civilians +20); − its Connections × 0.3 and − its support × 40 (sympathy), both times the court's share that can be swayed (Judicial Independence); + 15 under Executive Tribunals (`lawgroup_judiciary`). **Won**: `org`, `cell` and `arm` halved, `arm` held at 0 for five years, `convict` −15, Grievance +1. **Lost**: immune five years, Standing +10, Grievance +1 | `te_pa_sa_cost` full |
+| **Sweep** | Underground, Armed | an exposure of it in three years, or Emergency Measures in force | six months: at its start each secret holding rolls exposure at its chance +40; `cell` and `arm` −30 at the start and −10 at the end; radicals 0.01 in the country (general) | authority: `country_authority_cost_add` +100 for six months (the court pressure's pattern: a capacity held, not spent); under Right of Assembly the Intelligentsia −2 approval for three years, under Protected Speech that and legitimacy −5 |
+| **Emergency Measures** (a standing order on the country) | while any organization of the country is Armed | | every organization's exposure +20, a Sweep's cuts ×1.5, a Ban costs no legitimacy; counts from the month after it is set, so setting it and lifting it buys nothing (the owner's standing default) | authority +150 while held; legitimacy −5 a year under Right of Assembly, −10 under Protected Speech; the groups whose leader is liberal or radical −2 approval while held |
+| **Offer Terms** | Underground, Armed | no pledge running; once in two years | it weighs the offer (§ 15). Accepted: as Lay Down Arms with no Favor spent, its Demand taken up (a law pledge) or Recognition. Refused: the wait | accepted: the governing groups hostile to its program −3 approval for five years; legitimacy −5 where it has attacked civilians |
+| **Protect** a state | after an attack on civilians (slice B) | | two years with no further attack there; counts as acting (§ 13.3) | authority +50 for two years |
+
+The firms' Workforce actions (Send Troops, Arbitrate, Break the Town) stay where they are, on the firm's page, and now move the Union too (§ 11).
+
+**Its exposure chance** (`te_pa_org_expose_value`, the organization's own, never the firms' `te_pa_expose_chance_value`, which rises with a free press because a free press exposes a firm): 10; + the police law (Local 0, Dedicated +5, Militarized +10); + Home Affairs' level × 3; + the internal security law (Secret Police and its variants +15, National Guard +5, Guaranteed Liberties −10); + the speech law (Outlawed Dissent +5, Censorship +3, Right of Assembly −5, Protected Speech −10); + the mod's privacy law (Intrusive Surveillance +10, Strong Privacy Rights −10); + Inquiry +30; + Emergency Measures +20; + Restrained +10; + 10 where the anti-terrorism decree stands in its seat's state; − its support × 30 (a broad base hides its people); held to 0 to 60. Its hover says why the speech laws cut the other way here.
+
+### 10.6 Goals
+
+Codes from 301 (chassis § 7.5). Each archetype weighs a subset; the generator holds the table.
+
+| Code | Goal | Pressure (first guesses) | Archetypes |
+|---|---|---|---|
+| 301 | The Demand | 40 + activism × 60 while its movement has a most desired law | all |
+| 302 | Recognition | 50 while unrecognized and its group out of government; 70 while banned | Union, National, Reform league |
+| 303 | Growth | 60 × (1 − `org` or `cell` strength over its ceiling) | all |
+| 304 | Resistance | banned 40, Restrained 15, a case or Sweep in three years 20 | all |
+| 305 | Power | militancy ÷ 1.5 at Underground and Armed | Vanguard flavors |
+| 306 | Labor's Share | 10 a harsh company town at home, 20 while a labor law it wants is open (the firms' labor pick), 30 while the Strike entry runs | Union |
+| 307 | Autonomy | 60 less its people's acceptance in their homeland states (`state_cultural_acceptance` for its movement's culture, a reading), at least 0 | National |
+| 308 | Defend Its Own | half the opposite flavor's strongest `org` or `arm` | Paramilitary, Union, Vanguard |
+
+### 10.7 The kits
+
+Each archetype's kit at each stage: what it is and does (first table), and what the government can do (second). The verbs are § 10.3's; the requests § 10.2's; the actions § 10.5's. "Favor, earned" lists what earns its Favor beyond the shared (a law it backs enacted, the petition's double: § Favor).
+
+#### The Union
+
+| Stage | Name (§ 12) | What it is | Its verbs | Holdings |
+|---|---|---|---|---|
+| Moderate | "[Adj] Labor Federation" and its kin | a lawful federation that bargains, petitions and organizes | Drive, Demand (a labor law), Recognition, Campaign, Rally | `org` (its locals) |
+| Militant | the same | a union that strikes | Strike, Boycott, Drive, Demand as an ultimatum, Rally | `org` |
+| Underground | the same | outlawed locals, secret strike committees | Drive and Strike in secret, Terms | `cell` |
+| Armed | the wing: "[Adj] Workers' Defense Corps" | workers' militias: the mine wars | Sabotage (a firm's works), Assassinate (an employer), Street Fight against a paramilitary, Terms | `cell`, `arm` |
+
+| Stage | The state can do | The state can ask | Favor, earned |
+|---|---|---|---|
+| Moderate | Recognize, Inquiry, Ban, Prosecute; at a firm, Arbitrate, Send Troops, Break the Town | Stand Down, Back This Law, Back the Government, Industrial Truce | Recognition 15; the ban lifted 10; Arbitrate 5; Break the Town 5; a labor case won against a firm 5; Keep the Peace asked of a firm 5 |
+| Militant | the same | the same, Call Off the Strike | the same |
+| Underground | Inquiry, Prosecute once known, Sweep, Lift the Ban, Offer Terms | Come Into the Open | an amnesty 10 |
+| Armed | Sweep, Emergency Measures, Prosecute, Offer Terms | Lay Down Arms | the same |
+
+Favor, lost: Send Troops 5, a Sweep 10, a Prosecute 5, a Ban halves it, Revoke 30, a refusal 10, a broken pledge 30.
+
+#### The Vanguard or paramilitary
+
+| Stage | Name | What it is | Its verbs (Vanguard / Paramilitary / Legitimist) | Holdings |
+|---|---|---|---|---|
+| Moderate | "[Adj] [MV] League", "[Adj] Patriotic League", "[MV] Circles" | a party of the cause, in the open | Rally, Campaign, Demand | `org` |
+| Militant | the same | mass agitation and the street | Rally, Street Fight; the Paramilitary marches its militia in the open; the Vanguard builds cells | `org`; `cell` (Vanguard); `arm` (Paramilitary) |
+| Underground | the same | conspiracy | Expropriate (Vanguard), Street Fight, Terms | `cell`; `arm` (Paramilitary) |
+| Armed | the wing: "[Adj] People's Brigades", "[Adj] Volunteer Legions", "[MV] Volunteers" | armed struggle | Sabotage (Vanguard: firms and infrastructure), Attack, Assassinate, Street Fight; violence against civilians where its flavor carries it (§ 13.3) | `cell`, `arm` |
+
+| Stage | The state can do | The state can ask | Favor, earned |
+|---|---|---|---|
+| Moderate | Inquiry, Ban, Prosecute | Stand Down, Back This Law, Back the Government, Keep Off the Streets | its Demand enacted (the petition's double); the ban lifted 10; its group into government 5 |
+| Militant | the same | the same | the same |
+| Underground | Inquiry, Prosecute once known, Sweep, Lift the Ban, Offer Terms | Come Into the Open | an amnesty 10 |
+| Armed | Sweep, Emergency Measures, Prosecute, Offer Terms, Protect | Lay Down Arms | the same |
+
+#### The National organization
+
+| Stage | Name | What it is | Its verbs | Holdings |
+|---|---|---|---|---|
+| Moderate | "[Cul] National Council" and its kin | a people's representative: petitions, elections, schools and papers (the owner's "something like the Indian National Congress") | Demand, Recognition, Campaign, Rally | `org` |
+| Militant | the same | non-cooperation | Boycott (outsiders' concessions), Disobedience (tax refusal in its people's homeland), Rally | `org` |
+| Underground | the same | secret societies, a parallel administration | Disobedience, Terms | `cell` |
+| Armed | the wing: "[Cul] Volunteer Army" (to 1900), "[Cul] Liberation Army" (from 1900) | insurgency (the owner's "freedom fighters/guerillas/terrorists/insurgents") | Attack (the state's presence in its people's homeland), Sabotage (infrastructure, outsiders' concessions), Assassinate | `cell`, `arm` |
+
+| Stage | The state can do | The state can ask | Favor, earned |
+|---|---|---|---|
+| Moderate | Recognize, Inquiry, Ban, Prosecute | Stand Down, Back This Law, Back the Government, Suspend the Campaign | Recognition 15; its Demand enacted; the ban lifted 10 |
+| Militant | the same | the same | the same |
+| Underground | Inquiry, Prosecute once known, Sweep, Lift the Ban, Offer Terms | Come Into the Open | an amnesty 10 |
+| Armed | Sweep, Emergency Measures, Prosecute, Offer Terms | Lay Down Arms | the same |
+
+Its armed stage strikes the state, its officials and its works, and outsiders' property: never civilians (§ 13.3, "Who carries it").
+
+#### The Reform league
+
+| Stage | Name | What it is | Its verbs | Holdings |
+|---|---|---|---|---|
+| Moderate | "[Adj] [MV] League" and its kin | a society for a law: lectures, petitions, the press (slice D) | Demand, Campaign, Rally | `org`; `press` (slice D) |
+| Militant | the same | direct action: marches, civil disobedience, the windows of the suffrage campaign | Boycott (a firm against its Demand), Disobedience (the capital), Rally | `org`, `press` |
+| Underground | the same | rare: an outlawed society, its press abroad | Terms | `cell` |
+| Armed | the wing: "[Adj] [MV] Defense Corps" | rarer still: the physical-force wing after long lockout | Sabotage (a firm's works), Attack, Terms | `cell`, `arm` |
+
+| Stage | The state can do | The state can ask | Favor, earned |
+|---|---|---|---|
+| Moderate | Recognize, Inquiry, Ban, Prosecute | Stand Down, Back This Law, Back the Government, Suspend the Campaign | its Demand enacted; Recognition 15 |
+| Militant | the same | the same | the same |
+| Underground | Inquiry, Prosecute once known, Sweep, Lift the Ban, Offer Terms | Come Into the Open | an amnesty 10 |
+| Armed | Sweep, Emergency Measures, Prosecute, Offer Terms | Lay Down Arms | the same |
+
+**The Civil Rights entry.** While `je_civil_rights` runs, the civil-rights Reform league's Demand leaves out the laws the entry's buttons and outcomes settle, and its Rally does nothing (the entry's Movement Support bar is that movement's pull already).
+
+## 11. The contest with firms (coordinator, decision 6)
+
+### 11.1 The Union against the Workforce chain
+
+The Union is the firms' Workforce chain's counterweight (§ The Workforce), the owner's first reason for movement actors ("a counterweight to firms"). Each wire uses a mechanism that exists; each new line in a firm's effect is one call to one shared effect, `te_pa_org_hit = { WHAT }`, which finds the country's Union (its labor movement's record, if any) and does nothing where there is none.
+
+| The firm's side (§ The Workforce, § Favor) | What it does to the Union | Mechanism |
+|---|---|---|
+| Welfare (a firm's, or arbitration's) | `hardship` −2 for a year at that seat's town (the town turning mild); Favor +5 to the government where the state arbitrated | the record; `te_pa_favor_set` |
+| Strikebreaking, open or secret | pressure on the Union's `org` (the firm the author, unknown while secret), and `outrage` +5 | `te_pa_rv_set = { H = org … }`, the fifth holding the rivals' cut reads (§ 6.3) |
+| Bloodshed | Grievance +2, `outrage` +10 | `te_pa_griev`, the record |
+| A harsh company town | `hardship` +2 a harsh town, at most 10; the Union's Drive aims at the harshest | the term reads `te_pa_town_harsh` |
+| Send Troops (the state's) | Grievance +1, `repress` +5 (fading), Favor −5 | |
+| Arbitrate (the state's) | Favor +5 | |
+| Break the Town (the state's) | Favor +5 | |
+| Keep the Peace (a request to a firm) | Favor +5; `hardship` −2 while it runs | |
+| A labor case won by the government | Favor +5 | |
+| The Strike entry | the Union's Strike hardens it 3 months; Call Off the Strike eases it 6; at Militant the Union's Labor's Share goal reads it (+30) | `te_pa_strike_harden`, `te_pa_strike_ease` |
+
+And the Union's side on the firms: the Drive presses the harshest town's ceiling (the rivals' mechanism, the town's ceiling term already reads `te_pa_rv_cut_town`); the Strike raises that firm's Labor Peace pressure (`te_pa_p_labor` reads the seat's strike mark: a firm under a strike seeks Labor Peace and pays welfare or breaks the strike, which is the contest); the Boycott lowers its Standing and Connections; Sabotage and Assassination at Armed. The author of a press on a firm's holding (`te_pa_rv_town_by`) may now hold the Union, with its kind beside it (chassis § 7.6), and a firm's card names it with the movement's widgets.
+
+### 11.2 The other archetypes
+
+- **The National organization and outsiders' concessions** (§ Abroad): `te_pa_cn_trouble_value` gains one term, +10 while an organization of the host whose people's homeland includes the concession's state is Militant or above (a state test, `state_region = { is_homeland = <its movement's culture> }`, never a pop selection); its Boycott adds Trouble +15 for a year, and its Sabotage takes 20 of the concession's strength. A firm's hired force at a troubled concession (§ Abroad, the firm's answers) is the counter that exists.
+- **A left Vanguard and firms' holdings**: Sabotage of a firm's works (its strongest holding −15, throughput at its seat), Expropriation from the treasury. The firms' answer is the state's (Sweep, Prosecute); their own is their campaign money against the movement (`te_pa_mvmoney_<type>`), which already lowers the movement's pull and so its dues.
+- **A right Paramilitary and the unions**: Street Fight presses the Union's `org` (or a left organization's) through `te_pa_rv_set`, its `outrage` rising; the Union and the Vanguard fight back the same way. The Favored rival rule reads the opposite flavor: a Favored Paramilitary's opposite organizations lose Standing 2 a quarter, and the other way round.
+- **Firms and paramilitaries**: no new channel. A firm's campaign money already reaches the paramilitary's movement (`te_pa_mvmoney_*`); its strikebreaking already hurts the Union. A "hire the league" verb is in the larger size (§ 19).
