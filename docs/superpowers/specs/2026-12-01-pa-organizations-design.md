@@ -676,7 +676,7 @@ The looking-away column is meant to hurt more on every line a government cares a
 
 - **(a) A named identity anywhere in them**: a `cu:` or `rel:` literal, a culture or religion key as a value, a `$CULTURE$` or `$RELIGION$` parameter, a stored culture or religion that was not read from the organization's own movement (`culture`, `religion` links) or from the pop being iterated.
 - **(b) In a state action** (roots: the `te_pa_osa_*` scripted GUIs and effects, `te_pa_org_ai_quarter`, the government's options in the organizations' events): any culture, religion or acceptance argument at all, and any of `change_pop_culture`, `change_pop_religion`, `move_pop`, `move_partial_pop`, `kill_population*`, `create_mass_migration`, `add_radicals*` or `add_loyalists*` with an identity argument, or an effect that changes a law of citizenship, acceptance or discrimination.
-- **(c) In an organization's verb** (roots: the `te_pa_ov_*` effects): `kill_population*`, `move_partial_pop`, `create_mass_migration`, or an identity argument to `add_radicals*`, anywhere but inside an iterator whose `limit` tests `pop_acceptance` against `te_pa_org_victim_line` (or `state_cultural_acceptance` / `state_religious_acceptance` against it), with the identity argument the iterated pop's own; and a `te_pa_org_victim_line` above 40. **Organizations' verbs may select by acceptance status; nothing may select by a named culture or religion**, and the audit's description says so in those words.
+- **(c) In an organization's verb** (roots: the `te_pa_ov_*` effects): an identity argument to `add_radicals*` anywhere but inside an iterator whose `limit` tests `pop_acceptance` against one of two named lines, `te_pa_org_victim_line` or `te_pa_org_accepted_line` (or `state_cultural_acceptance` / `state_religious_acceptance` against them), with the argument the iterated pop's own; `kill_population*`, `move_partial_pop` or `create_mass_migration` anywhere but inside such an iterator below `te_pa_org_victim_line`; a `te_pa_org_victim_line` above 40, or a `te_pa_org_accepted_line` below 80. **Organizations' verbs may select by acceptance status; nothing may select by a named culture or religion**, and the audit's description says so in those words.
 - **(d) A read of identity** from the organization's own movement (its homeland states for the concession term, its people's acceptance for the Autonomy goal, its slot key, its name) is allowed in triggers and values, and in an effect only to store the slot key (§ 14).
 
 Its test holds a fixture of each forbidden form and each allowed one. It lands in slice A, before any verb that could need it, and the cultural majority's organization waits for it (§ 7.3).
@@ -737,3 +737,180 @@ The chassis's soak: about 1,330 movements alive in 1900, 6.9 a country on averag
 - **At the country's quarter**: one AI action, reading its organizations' rows.
 
 The S4 soak's speed (0.62 s a game day) is the baseline; slice A's soak runs the same fixture and reports the change, and a slowdown above 3% is a finding to fix before merge.
+
+## 18. Build order and slices (coordinator, decision 10)
+
+The owner's order (2026-12-01, "That seems reasonable, I think it is a good plan"): the frame and every archetype designed now; the Union and the Vanguard or paramilitary built first; the National organization once its key by culture is solved; the Reform league after. Each slice is one pull request (A in two), mergeable alone, on the chassis's S4. Every in-game check goes on the play-test list (`docs/testing/private-actors-playtest.md`, after item 444) and gates no merge (the owner's rule of 2026-10-12); every engine fact the build rests on unread ships with a once-a-game self-check, `TE_SELF_CHECK OK|BROKEN <name>` with the numbers (the pattern of `te_debug_demog_pr_selfcheck_start` / `te_debug_demog.5`), named with its fallback in the list's Self-checks table.
+
+### A1. The frame, with the Union under the debug switch
+
+**Builds.** The generator's tables: `ORG_ARCHETYPE` for all 45 types with the exceptions' reasons, `ORG_FLAVOR`, `ORG_CIVILIAN_VIOLENCE`, the lines of § 8.3, the name parts and the deny list. The record fields of § 6.2, each in its mirror list. The founding floor on S4's attach. Militancy and its terms, the stages and their hysteresis, the stage change and its holdings' moves, the events `te_pa_org.1` and `.2` and their notices. The uprising: the join, the freeze and the end (§ 9.2). The political-violence modifier. The state's actions of § 10.5 but Protect, with the organization's exposure value, and the `te_pa_sa_cost` conversion (the executive's read, chassis § 7.3). The requests Hold Back, Come Into the Open and Lay Down Arms. Organize and Rally. The AI quarter. The page's Organization and State's Actions sections, the row's chips, the two stage alerts, ledger lines 360 to 368. **`pa_identity_audit`**. `MA_HOSTED` stays empty: the Union is hosted only while `te_pa_ma_debug_on` is 1, the chassis's pattern, so nothing reaches a player until A2.
+
+**What the player sees.** Nothing on `main` (the debug switch is 0).
+
+**In-game checks** (a debug build, Britain on the 1900 fixture): the Union forms at the floor and is named; militancy's terms add up in the hover; a stage change fires its event and moves its holdings; each state action greys and prices as § 10.5 says under two speech laws; a ban forces Underground; the AI quarter acts.
+
+**Self-checks.** `org_stage_moves` (the first stage change: OK when the two readings and the line agree with the change, the numbers logged); `org_joins_uprising` and `org_took_power` (§ 9.2).
+
+**Tests.** The mapping: all 45 types mapped, every exception with a reason, no type mapped by the default rule that the table lists as an exception. Militancy: a Python model of the terms with § 8.1's three worked readings as cases. Hysteresis: a model run over sequences (56, 54, 56 stays; a fall needs four quarters). The names' deny-list test. The audit's fixtures. The reach test's field classes. Ledger codes unique.
+
+**Effects:** 15 (the founding, the name draw, the quarter, the stage set, the month's checks, the uprising's end, the state-action refresh, the state-action body, the case's end for the new kind, the request body, the AI quarter, the self-checks, Rally, two spare).
+
+### A2. The Union's kit and the contest with firms
+
+**Builds.** `MA_HOSTED = ("movement_labor",)`. The turn's goal and verb choice for an organization. Drive, Strike, Boycott, Sabotage and Assassinate. The petition kind `org` with its three asks (the declared move's frame opened to a movement actor: `te_pa_actions_clear` in S4's suspend, the sides and the petition box converted; chassis § 7.3, the "S5" row of its seams table). The shared requests and Call Off the Strike (Favor's sides converted). Campaign (`te_pa_cm_pick` converted). The firms' hooks, `te_pa_org_hit`, and the rivals' author kind. Labor's Share. The Union's holdings' names and its law ceilings. The player guide's section (§ 20).
+
+**What the player sees.** A Union in every country whose labor movement has 3% support: its row and page, its ladder, its strikes at a harsh firm's seat, its petitions for labor laws, the requests a government can buy, the state's actions against it, and the Workforce chain now answered.
+
+**In-game checks**: a strike marks a firm's seat and the firm's Labor Peace rises; strikebreaking presses the Union's locals; Call Off the Strike eases the Strike entry; a petition for a labor law opens, is answered and is kept; an assassination of an employer kills the character and replaces the executive.
+
+**Self-checks.** `org_strike_seat` (at the first strike: OK when the firm's `te_pa_p_labor` rose by the strike's term).
+
+**Tests.** The reach test passes with the converted modules; the workforce tests gain the hooks' cases; the requests' prices.
+
+**Effects:** 16 (the turn, five verbs, the hooks, about four for the petition kind's answers, three conversions, two spare).
+
+### B. The Vanguard or paramilitary
+
+**Builds.** Hosts its 17 types. Street Fight (and the Union's, against a paramilitary), Expropriate, Attack, Sabotage of infrastructure, Assassinate of leaders. The Paramilitary's open militia. The Favored rival rule by flavor. **Violence against civilians**, with D1 to D6, its window, Protect, the events `te_pa_org.3` and `.4`, its alert, and the AI's step 3. The cultural majority's organization, after the audit (A1) has merged.
+
+**What the player sees.** Socialist, communist and anarchist organizations that build cells and take up arms under lockout; fascist and reactionary leagues that march and fight the unions; dynastic circles that plot; and, rarely, an attack on the country's most discriminated people, with its costs laid out.
+
+**In-game checks**: a street fight presses the target's holding; an expropriation takes from the treasury and is exposed; the attack's event names the state and the costs; the costs fall on the tolerating government and not on the acting one.
+
+**Self-checks.** `org_flight_abroad` (the receiving state's pop of the victims' culture grew by the moved share; fallback § 13.3); `org_victims_by_standing` (a week after the first deed: OK when the state's pops at acceptance 40 or more are within 0.1% of their size before it and the victims' fell by about the deed's share, both logged).
+
+**Tests.** The audit passes on the verb; a fixture verb that names a culture fails it; the downsides' sizes against the five-year table.
+
+**Effects:** 8 (four verbs, the deed, its downsides, its window's verdict, one spare).
+
+### C. The National organization and its key
+
+**Builds.** The identity slots (§ 14): the generated mirror write, read, clear and restore by slot, and the slot's assignment. Hosts its 11 types. Disobedience; Boycott and Sabotage of an outsider's concession; the concession's Trouble term; Autonomy; Recognition for it; `[Who]` names; D6 made live. The generator's guard and its test reworded (the slot types hosted through slots, never by type key).
+
+**First task**: count, on the 1900 and 1936 fixtures, the movements of the four slot types a country (the S4 debug host can print it), and set N.
+
+**What the player sees.** A national council for each organized minority, from petitions to boycotts of outsiders' concessions, to tax refusal, to an insurgency in its homeland; and a government's choice of whether to recognize it.
+
+**In-game checks**: two minorities' organizations in one country, each named by its people; `[Who]` renders.
+
+**Self-checks.** `org_slot_key`, `org_two_slots` (§ 14).
+
+**Effects:** 7 (the four slot effects, the assignment, Disobedience, one spare).
+
+### D. The Reform league
+
+**Builds.** Hosts its 15 types. The press holding (the Politics walks' presses converted: the rest of the chassis's "S5" row). Boycott of a firm that funds against its Demand; Disobedience in the capital; the Civil Rights entry's exclusion.
+
+**What the player sees.** Abolitionist, liberal, feminist and other leagues that petition, campaign and print, and rarely march or break windows.
+
+**Effects:** 3 (the presses' conversion, two at most; one spare).
+
+### Later
+
+The transnational layer (safe havens abroad, diasporas funding home organizations, extradition, foreign sponsors); a church archetype for the state religion; a "hire the league" verb for firms; organizations of a movement type the mod adds later (each a row in the mapping and nothing else).
+
+## 19. The effect budget, in two sizes
+
+At `6eb13c3ca` the mod holds **5,736** of a budget of **6,306** (570 to spare; `scripts/analysis/scripted_effect_budget.py`). The chassis's S4 takes at most 12; its reserve for the rest of the mod is 300 (chassis § 9; the owner's to set). That leaves about **258** for organizations; the chassis gave its "S5" 157 and the next types and the ladder 100 of the reserve, which this design takes together.
+
+**The present size** keeps every verb, request and action one parameterized definition reading generated data, and puts every new branch in an existing definition where it can.
+
+| Slice | Effects | Running total | Room left (of 258) |
+|---|---:|---:|---:|
+| A1 | 15 | 15 | 243 |
+| A2 | 16 | 31 | 227 |
+| B | 8 | 39 | 219 |
+| C | 7 | 46 | 212 |
+| D | 3 | 49 | 209 |
+
+**If the limit is gone.** Issue #2237: a 1.15.3 game loaded with 8,195 and with 16,390 effects (1.15.2 hung at 8,190), and whether the effects compiled and dispatch is unread, so the budget stays as measured until it is re-measured. If it is gone, the design grows in the places it was squeezed, and the tick, not the count, becomes the bound:
+
+| Slice | Added | What |
+|---|---:|---|
+| A | +40 | a talks chain for Offer Terms and Recognition (an event a step, the organization's counter-offers); the Union's locals as a holding on states, as a firm's works; an effect a verb an archetype where the parameterized one reads awkwardly |
+| B | +30 | firms hiring a paramilitary against a strike; the militia's marches as events; an assassin's trial |
+| C | +30 | a parallel administration that collects its own taxes in its homeland; events by type (the slave revolt's, the pan-nationals') |
+| D | +15 | press campaigns and lecture tours; civil disobedience as events |
+| Later | +55 | the transnational layer about 40; a church archetype about 15 |
+
+## 20. The player guide
+
+Slice A1 changes nothing a player sees. When A2 lands it adds a section to `docs/player_guide/07-social-movements.md`, "Organizations and militancy": what an organization is, the four stages and what moves them, what a government can ask and do at each, the Union's strike and its contest with firms, and the costs of looking away from an organization's violence (one paragraph). `03-economy.md` § Private actors, "The workforce", gains one sentence pointing to it. Each later slice adds its archetype as a row of the section's table and a sentence where its peers sit, matching the depth already there (CLAUDE.md, "Current means accurate, not exhaustive"). Per-verb numbers stay in tooltips.
+
+## 21. Risks
+
+| Risk | What would show it | Answer |
+|---|---|---|
+| The ladder runs away: most organizations Armed by 1900 | the soak's stage shares | the terms' sizes and the lines are data; the soak runs before A2 merges |
+| The ladder never moves | the same | the same |
+| The attack on civilians reads as the mod endorsing it | the owner's read of the text and the costs | conditions 1, 2, 4, 5; the downsides first and visible; plain text; the audit; the owner reads every line of it before B merges |
+| An assassination kills a character the player cares about | play | never the ruler, the heir or a character the player's own events made; at most once in five years; a failure exposes the wing |
+| A sweep or ban looks free under Outlawed Dissent | play | it is meant to be cheap in a police state; its price is the militancy it breeds (`repress`) |
+| The founding floor admits too many organizations, and the tick rises | the soak's count and speed | the floor is a value; 3% to 5% halves the count (the chassis's support spread) |
+| Identity slots overflow in a diverse empire | slice C's count | N is generated; the eviction rule; the limit as fallback |
+| A movement's civil war is missed (a secession read only from the country) | `org_joins_uprising` | the self-check's fallback |
+| `move_partial_pop` refuses a state abroad | `org_flight_abroad` | the fallback of § 13.3 |
+| The organization's name does not render | the A1 debug check | a container custom loc reads what the tab already reads; the fallback name is its movement's |
+| Two legitimacy costs stack past sense (political violence, the patron's blame, a ban) | play | the political-violence term is capped at −10; the patron's blame is one copy; the ban's by law |
+| The effect count is overrun by other work before C or D | preflight's `effect-count` | 209 left after D in the present size |
+
+## 22. Where the brief's decisions, or the code, said otherwise
+
+1. **The chassis refuses the cultural and religious types, and its guard does not cover them all** (decision 9). Chassis § 7.1 and § 3 say the cultural and religious types are never hosted, in play or in debug, and `test_gen_private_actors.py` holds it. But the guard is `MOVEMENT_MONEY_EXCLUDED` (`scripts/generators/private_actors_config.py`), which names four types: the cultural majority's and minority's and the religious majority's and minority's. The debug branch of `te_pa_gen_ma_hosted` (`common/scripted_triggers/te_pa_gen_triggers.txt`) therefore lists `movement_hindu_nationalist` (religious), `movement_muslim_nationalist` (selected by religion: Sunni and Shia can form two in one country) and `movement_slave_revolt` (selected by culture: one an enslaved culture). Keyed by type, S4's mirror would merge two such movements of one country. Today only a debug build hosts them; S4 should exclude by the selection triggers (or by `ORG_ARCHETYPE`'s slot column), and slice C replaces the guard with the slots.
+2. **An organization's name is not its movement's vanilla name.** The chassis's working answer to its question 5 named a movement actor by its movement. The owner's "name templates" (2026-12-01) supersede it for the organization (§ 12); the movement keeps its name, shown under the organization's.
+3. **"No selection of pops by a named culture or religion" meets an engine that offers no other selection.** Killing, radicalizing and moving take a culture, a religion, a pop type, a stratum or a group, never an acceptance (§ 4.3). So an organization's verb, selecting by standing, must iterate pops by `pop_acceptance` and pass each one's own culture and religion; the audit is written to allow exactly that and nothing else (§ 13.4 (c)).
+4. **No migration or mortality modifier can be aimed.** `state_mortality_mult` and `state_migration_pull_mult` reach every pop of a state; so the deed's deaths and flight are direct effects on the victims, and the modifiers only appear in the general downsides (D2).
+5. **Reform backlash is already in vanilla's activism.** The brief's drivers include reform backlash; vanilla raises a movement's activism while a law it opposes is enacted and once it is (§ 8.1's `activism` term). The ladder reads activism, so it adds only the fight itself (`enacting`), not a second backlash.
+6. **Vanilla's suppression has no legal capacity under Protected Speech.** The liberal dilemma's "suppress" is vanilla's and simply stops; this design's Ban works under every speech law, its price rising with liberty, so a liberal state can still act and pays for it.
+7. **The civil war's link runs both ways for a secession too.** The chassis reads a movement's `civil_war` for a revolution; vanilla's own secession effects read the civil war's `political_movement` (`on_secession_start_set_civil_war_variables_effect`). This design reads both (§ 9.2).
+8. **A movement's `days =` variables do not expire, and vanilla uses one.** Vanilla sets `spawned_civil_war_var` on a movement for five years at an uprising's start; on a movement it will never expire (chassis § 6). It does not touch this design (which reads the war, not the variable), but it is a vanilla bug candidate for `docs/vanilla/vanilla_known_bugs.md` once read in game.
+9. **One body of "Vanguard or paramilitary" is three in practice.** The brief's archetype holds a left vanguard, a right paramilitary and the dynastic plotters; they share a kit's shape and differ in whom they strike and whether their militia is open, so they are one archetype with three flavors (§ 7.2).
+10. **A rendered name may still collide with a real one.** Decision 7's "no real organization's proper name" cannot be guaranteed by templates alone (vanilla's own lobby parts and movement names collide); the deny-list test enforces it against a curated list (§ 12.4).
+11. **In-game checks cannot gate this design.** No subagent launches the game; every check is a play-test item or a self-check.
+
+## 23. Left to the builders
+
+- Every text: the event-text skill and `docs/guides/loc_style_guide.md`; the attack's text gets the owner's read.
+- The pages' and rows' layout under `docs/guides/gui_style_guide.md`; the stage chip's colors on Banking's ladder.
+- The pair dedupe of the deed (§ 13.3), and how the D3 radicals reach the victims' kin in other states.
+- File names (`te_pa_org_effects.txt`, `te_pa_org_values.txt`, `te_pa_org_sgui.txt`, `events/te_pa_org_events.txt`), and the ledger codes inside 360 to 399.
+- Whether `te_pa_osa_do` and `te_pa_ov_*` are one body or several, inside each slice's count.
+- The deny list's names (about a hundred), and which part lists' entries pass it.
+- The AI weights' exact numbers within § 15's order.
+- How the row copies the terms (`te_pa_r_ml_<term>`), following the Boldness copy.
+
+## 24. Calls (mine)
+
+1. Four stages (Moderate, Militant, Underground, Armed), with lines by archetype.
+2. Hysteresis: two readings to move, ten points below to fall, a year at a stage before falling, one step at a time; a ban sets a floor.
+3. Five archetypes, the Vanguard or paramilitary with three flavors; the dynastic types are the Legitimist flavor; the constitutional royalists and the corporatists are Reform leagues; the Cossacks are National.
+4. The state church has no organization.
+5. The cultural majority's organization is a Supremacist Paramilitary, hosted in B after the audit.
+6. The founding floor at 3% support.
+7. Four holding keys for every archetype, named by archetype.
+8. The organization's own exposure chance, rising with policing and falling with liberty: the opposite of the firms'.
+9. The Ban works under every speech law at a price that rises with liberty.
+10. Militancy reads vanilla's activism and adds only the fight over a law in enactment.
+11. No general militancy-to-activism feed; only a ban's mild backlash on its movement.
+12. The organization joins its movement's uprising by stopping, never by adding progress; after a defeat it is Underground; after a victory the winning type's is Moderate.
+13. The victims' line at acceptance below 40; the deed's sizes (0.5% killed, 3% fled); its rarity (Armed, once in two years, 20% a turn).
+14. The carriers of violence against civilians: fascist, pro-slavery, cultural majority.
+15. "Tolerated" = Favored at the deed, or no action within six months; an unanswered event is looking away.
+16. Identity slots, four a country, a waiting record evictable by a larger live movement.
+17. The name's part drawn once at founding, the wing's at first arms; the movement keeps its name.
+18. The deny-list test changes parts and never excludes by country or culture.
+19. A1 hosts the Union only in debug; A2 turns it on.
+20. Assassinations never reach the ruler or heir.
+
+## 25. Questions for the owner (most important first; each has a working answer the build follows unless told otherwise)
+
+1. **The attack on civilians' sizes and carriers.** Are the downsides of § 13.3 heavy enough, and is the carrier list right (fascist, pro-slavery, cultural majority; not reactionary, anti-communist, Legitimist, Vanguard or National)? *Working answer: as designed; the five-year table is the measure.*
+2. **Four stages.** Moderate, Militant, Underground, Armed, rather than three. *Working answer: four.*
+3. **The cultural majority's organization.** A Supremacist Paramilitary that can carry the attack on civilians, built in slice B. *Working answer: yes.*
+4. **Assassinations.** May an organization kill a firm's executive, an interest group's leader or a rival organization's voice (never the ruler or heir), about once in five years at Armed? *Working answer: yes.*
+5. **Identity slots.** Four a country, and a larger live movement may close a waiting organization's record when all four are full. *Working answer: four, evicting waiting records only; slice C's count may change N.*
+6. **The ban's backlash on activism.** A ban adds 0.05 to its own movement's activism for two years; the ladder otherwise never touches activism. Is even this too much, given "it may not even raise activism"? *Working answer: keep it; it is the ban's, not the ladder's.*
+7. **The state church.** No organization for the state religion's movement until a church archetype. *Working answer: none.*
+8. **The founding floor.** An organization forms at 3% support. *Working answer: 3%.*
+9. **Expropriation from the treasury.** A Vanguard underground may rob the state of twice a year's dues. *Working answer: yes.*
