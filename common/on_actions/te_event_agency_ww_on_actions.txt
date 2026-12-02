@@ -58,3 +58,36 @@ ww_on_wargoal_enforced = {
 		}
 	}
 }
+
+# ============================================================================
+# WORLD WAR - the self-check ww_brink_play's witness
+# ============================================================================
+# The Brink of War's launch (world_war_events.5) creates a Contain Threat play
+# against the rival, and nobody has seen one open (docs/testing/
+# world-war-legibility-playtest.md, Self-checks). The launch stores its target
+# on the aggressor and arms this hook once a game; here the play is seen as it
+# opens, so a target that backs down before world_war_events.900 reads the
+# verdict three days later still counts as opened.
+# Root = the play; scope:initiator and scope:target are the hook's own
+# (vanilla's comment on on_diplomatic_play_started, 00_code_on_actions.txt).
+on_diplomatic_play_started = {
+	on_actions = {
+		ww_brink_on_play_started
+	}
+}
+
+ww_brink_on_play_started = {
+	trigger = { has_global_variable = ww_brink_chk_armed }
+	effect = {
+		if = {
+			limit = {
+				is_diplomatic_play_type = dp_contain_threat
+				exists = scope:initiator
+				exists = scope:target
+				scope:initiator = { has_variable = ww_brink_chk_target }
+				scope:target = { this = scope:initiator.var:ww_brink_chk_target }
+			}
+			scope:initiator = { set_variable = { name = ww_brink_chk_opened value = 1 } }
+		}
+	}
+}

@@ -3,10 +3,29 @@
 # WORLD WAR SCRIPT VALUES
 # ============================================================================
 
-# Ideological tension - higher when more great powers have fundamentally opposed ideologies
+# Ideological tension - higher when more great powers have fundamentally opposed
+# ideologies. The sum of the five terms below, held between 0 and 100. The
+# entry's tension line shows the total and its hover each term
+# (je_world_war_tension_tt reads the term values themselves, so the breakdown
+# can't drift from the figure). Read with ROOT = THIS = the country.
 ww_ideological_tension = {
+	value = ww_tension_sum
+	min = 0
+	max = 100
+}
+
+# The five terms, before the clamp (the breakdown's last line).
+ww_tension_sum = {
+	value = ww_tension_rival_term
+	add = ww_tension_opposed_term
+	add = ww_tension_camp_term
+	add = ww_tension_nuclear_term
+	add = ww_tension_war_term
+}
+
+# Base tension from having any opposing GP rival
+ww_tension_rival_term = {
 	value = 0
-	# Base tension from having any opposing GP rival
 	if = {
 		limit = {
 			any_rival_country = {
@@ -16,16 +35,30 @@ ww_ideological_tension = {
 		}
 		add = 20
 	}
-	# Additional tension per opposing GP beyond the first
+}
+
+# The opposed great powers, counted (the breakdown names the count)
+ww_tension_opposed_count = {
+	value = 0
 	every_country = {
 		limit = {
 			country_rank >= rank_value:great_power
 			NOT = { this = root }
 			ROOT = { country_has_opposed_ideology = { TARGET = prev } }
 		}
-		add = 10
+		add = 1
 	}
-	# Fascist or communist countries add extra volatility
+}
+
+# Additional tension per opposing GP
+ww_tension_opposed_term = {
+	value = ww_tension_opposed_count
+	multiply = 10
+}
+
+# Fascist or communist countries add extra volatility
+ww_tension_camp_term = {
+	value = 0
 	if = {
 		limit = { country_is_fascist = yes }
 		add = 15
@@ -34,16 +67,22 @@ ww_ideological_tension = {
 		limit = { country_is_communist = yes }
 		add = 10
 	}
-	# Nuclear powers reduce tension (MAD deterrent)
+}
+
+# Nuclear powers reduce tension (MAD deterrent)
+ww_tension_nuclear_term = {
+	value = 0
 	if = {
 		limit = { has_modifier = nuclear_power }
 		add = -30
 	}
-	# Existing wars raise tension
+}
+
+# Existing wars raise tension
+ww_tension_war_term = {
+	value = 0
 	if = {
 		limit = { is_at_war = yes }
 		add = 20
 	}
-	min = 0
-	max = 100
 }
