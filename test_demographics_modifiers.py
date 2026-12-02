@@ -752,8 +752,10 @@ class TestPublicHealthCarriers(unittest.TestCase):
 
     def test_sewerage_and_pasteurization_carry_public_health(self):
         carriers = DM.load_carriers()
-        self.assertAlmostEqual(DM.totals(carriers, {"modern_sewerage"})[P.PUBLIC_HEALTH_TYPE], 0.25)
-        self.assertAlmostEqual(DM.totals(carriers, {"pasteurization"})[P.PUBLIC_HEALTH_TYPE], 0.15)
+        # Task 6's fit: a sewerage share above about 0.03 takes Britain 1900's infant deaths under their band, so
+        # Pasteurization carries the factor (the spec's tie-break)
+        self.assertAlmostEqual(DM.totals(carriers, {"modern_sewerage"})[P.PUBLIC_HEALTH_TYPE], 0.03)
+        self.assertAlmostEqual(DM.totals(carriers, {"pasteurization"})[P.PUBLIC_HEALTH_TYPE], 0.40)
         self.assertEqual(DM.totals(carriers, {"medical_degrees"}).get(P.PUBLIC_HEALTH_TYPE, 0.0), 0.0)
 
 

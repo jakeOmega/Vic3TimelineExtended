@@ -928,7 +928,10 @@ bring down. Medicine saves lives only as far as health care reaches. Markets and
 charity give some care everywhere; a health law adds more with each level of the
 Ministry of Health, in incorporated states only. So a Public Health Insurance
 law does little before antibiotics, and medicine without a health system
-reaches less than half the people. The medical technologies and the health,
+reaches less than half the people. Sewers and safe milk cut infection in
+towns over decades, from Modern Sewerage a little and from Pasteurization
+most: in full where three in five people are urban, less in a rural state.
+The medical technologies and the health,
 policing, criminal justice, pension and labor laws show what they do to each
 cause in their tooltips. Deaths from accidents and violence fall with each
 level of the Ministry of Public Safety in incorporated states: 3% a level under a

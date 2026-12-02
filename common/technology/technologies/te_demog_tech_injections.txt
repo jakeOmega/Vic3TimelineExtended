@@ -39,10 +39,11 @@ INJECT:antibiotics = {
 }
 
 # Public health (#2234): sewers and clean water took a share off infection deaths in towns, over decades
-# (demographics_params.PUBLIC_HEALTH_TYPE). Pasteurization's line, safe milk, sits in its INJECT in modified.txt.
+# (demographics_params.PUBLIC_HEALTH_TYPE). Pasteurization's line, safe milk, sits in its INJECT in modified.txt and
+# carries most of it: a larger sewerage share takes Britain 1900's infant deaths under history's (the fit, demographics.md).
 INJECT:modern_sewerage = {
 	modifier = {
-		state_public_health_add = 0.25
+		state_public_health_add = 0.03
 	}
 }
 
