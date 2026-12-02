@@ -697,7 +697,7 @@ years and while its executive's interest group is in government, fade a little
 each quarter, and pay for stalling or speeding a law and for a captured
 regulator.
 Standing, from 0 to 100, is how the public regards it: it drifts toward a
-resting level of 50, lower by a fifth of the strength of a cartel you know of,
+resting level of 50, lower by a fifth of the strength of its cartel,
 10 lower with a harsh company town and 5 higher with a mild one, and moved by
 four things more: your politics (up to 10 either way, by the clout of the
 interest groups friendly to business against those hostile to it), how large an
@@ -746,8 +746,11 @@ Standing, Favor, Market Power, Boldness, Grievance, posture, a petition, a holdi
 strength and ceiling, a concession's Trouble, legal basis and privilege) for
 what it means and the figures behind it.
 
-The Private Actors window lists your firms at the left; click one to show its
-page. The page has the firm's posture and the buttons that set it, its
+The Private Actors window lists your firms at the left, in a list that scrolls
+apart from the firm's page; click one to show its page. The head of each page
+sums up what matters most at a glance: its Favor, its cartel's strength (with
+"Unproven" while you hold no proof to sue it), its Market Power, its Boldness
+and its Grievance, each with the same hover as its full section below. The page has the firm's posture and the buttons that set it, its
 executive, its headquarters and its seat, its goal, the petition box while its
 petition runs, its three currencies and its Favor with what moved each over its last year
 (for Funds, its income by source and its spending by use; for Standing, also
@@ -807,15 +810,15 @@ ledger.
 
 | Posture | What it does |
 |---|---|
-| Favored | Its Connections grow half again as fast, it supports Dirigiste Policy, under which it may hold a cartel in the open, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Standing a quarter while it is Favored. A petition you leave unanswered is granted |
+| Favored | Its Connections grow half again as fast, it supports Dirigiste Policy, under which its cartel is legal, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Standing a quarter while it is Favored. A petition you leave unanswered is granted |
 | Tolerated (the default) | Its Connections grow at the usual pace, and it opposes Dirigiste Policy. You stand aside from a petition you leave unanswered |
 | Restrained | Its Connections grow at half the pace, its Grievance rises by one every five years, and it opposes Dirigiste Policy. A petition you leave unanswered is refused. Under Censorship it may keep no press, and closing its press costs you nothing |
 
 An AI government sets its posture toward each of its firms at the firm's turn:
 Favored while the firm's executive's interest group is in government or the
 country has Dirigiste Policy, Restrained while that group is marginalized or
-while the firm holds a cartel the government knows of under Antitrust
-Enforcement, Tolerated otherwise.
+while the firm holds a cartel under Antitrust Enforcement, Tolerated
+otherwise.
 
 ### Holdings and their strength
 
@@ -845,8 +848,8 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Company Town | Up to 20 higher by the firm's share of its seat's building levels, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
 | Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
 
-A secret cartel or captured regulator shows on no row or page until it is
-exposed, and its firm pays for it in secret.
+A captured regulator is secret: it shows on no row or page until it is exposed,
+and its firm pays for it in secret. A cartel always shows.
 
 Firms also press their rivals in your country: a competitor (of two firms, one
 works a building type that the other works too or could take up under an
@@ -863,7 +866,7 @@ press would put a holding above its ceiling.
 
 | Move | Who makes it | What it presses |
 |---|---|---|
-| Undercut the Cartel | A firm seeking Cheaper Inputs against the cartel selling to it; one seeking Dominance or A Protected Market against a competitor's cartel | Its cartel. Against a cartel you don't know of, in secret |
+| Undercut the Cartel | A firm seeking Cheaper Inputs against the cartel selling to it; one seeking Dominance or A Protected Market against a competitor's cartel | Its cartel |
 | Press War | A firm seeking A Friendly Law, or one with a strong stance on the law or petition, against the other side; one seeking Dominance or A Protected Market, against a competitor. Both hold a press | Its press. Not while the attacker's press was discredited in the last year |
 | Hire Away Its Researchers | A firm seeking A Technical Lead with a laboratory of its own, against a competitor | Its laboratory |
 | Stir Up Its Town | A bold firm seeking Dominance or A Protected Market, against a competitor's harsh company town | Its company town, in secret. Exposed, the attacker pays what any exposure costs (15 Standing, less with a press of its own; 30 strength off that press and 20 off its foundation) and 10 Connections, and its target gains 10 Connections |
@@ -877,39 +880,49 @@ that it can afford and that applies, and then endows a foundation if it can:
 |---|---|
 | Dominance | Below Market Power 50, it queues a level of its main building type in its seat, as private construction your investment pool pays for. At Market Power 50 it forms a cartel, then defends it: it stalls a law that would outlaw it and pays off the regulator |
 | A Protected Market | At Market Power 50 it forms a cartel and defends it the same way |
-| Cheaper Inputs | It pays to expose a secret cartel that makes one of its inputs |
+| Cheaper Inputs | It pays to find proof against an unproven cartel that makes one of its inputs |
 
 A cartel cuts the throughput of the firm's building types across your country,
-by 20% at strength 100 and in proportion below that, so their goods grow scarce
-and more expensive in your market. The firm's Funds accrue up to twice as fast,
-and the cartel adds to your wealth concentration. It forms at strength 5 and the firm
-buys its strength up to its Market Power; it ends when Market Power falls below
-45. The antitrust law decides whether it is open:
+so their goods grow scarce and more expensive in your market. At strength 100
+the cut matches the throughput bonus your companies give the buildings they own
+(10% to start, more with prestige, principles, laws and traits), so at most it
+cancels that bonus out, and never more than 20%; below 100 it is in proportion.
+Guilds and Chartered Monopolies and Freedom of Contract lower the bonus, so
+under them a cartel cuts little or nothing outside the great powers; Antitrust
+Enforcement and Regulated Utilities raise it, so under them a cartel cuts the
+full 20%. The firm's Funds accrue up
+to twice as fast, and the cartel adds to your wealth concentration. It forms at
+strength 5 and the firm buys its strength up to its Market Power; it ends when
+Market Power falls below 45.
+
+You always know of a cartel: your country's modifiers show it under its
+company's name (such as Friedrich Krupp Cartel, and its Cartel Rents), and so do
+the firm's row, its page and the ledger. What a cartel your law forbids can lack
+is proof. The antitrust law decides:
 
 | Antitrust law | A cartel |
 |---|---|
-| Guilds and Chartered Monopolies | Legal and open |
-| Freedom of Contract | Legal and open |
-| Antitrust Enforcement | Illegal, so formed in secret |
-| Regulated Utilities | Secret for an infrastructure or power firm; open for the rest, but held to strength 40, which a captured regulator lifts toward 80 |
-| Dirigiste Policy | Open for a Favored firm, secret for the rest |
+| Guilds and Chartered Monopolies | Legal |
+| Freedom of Contract | Legal |
+| Antitrust Enforcement | Illegal, and formed unproven |
+| Regulated Utilities | Illegal and unproven for an infrastructure or power firm; legal for the rest, but held to strength 40, which a captured regulator lifts toward 80 |
+| Dirigiste Policy | Legal for a Favored firm, illegal and unproven for the rest |
 | Command/Cooperative Economy | None; Command Economy and Cooperative Ownership end them too |
 
-The country's modifiers show an open cartel under its company's name, such as
-Friedrich Krupp Cartel. A secret one shows as Restricted Supply (author
-unknown): you see its effect but not who is behind it, the firm's row shows no
-chip for it, and its ledger lines read "author unknown". Each year a secret cartel may be exposed, at a chance of about
-10% that Protected Speech, Law Enforcement and Home Affairs funding and
-independent courts raise, Outlawed Dissent and Censorship lower, and firms that
-buy its good raise by paying for it. An exposed cartel takes its firm's name,
-its earlier lines name the firm, and the firm loses 15 Standing and its
-foundation 20 strength. An open cartel that a new law makes illegal stays known.
+An unproven cartel reads "Unproven" on its card and at the head of its firm's
+page. Until proof is found you can't sue it or levy its rents, and Bring Suits
+passes it by. Each year proof may turn up, at a chance of about 10% that
+Protected Speech, Law Enforcement and Home Affairs funding and independent
+courts raise, Outlawed Dissent and Censorship lower, an Inquiry raises by 30
+points, and firms that buy its good raise by paying for it. When it does, the
+ledger says so, and the firm loses 15 Standing and its foundation 20 strength.
+A legal cartel is proven, and stays proven when a new law makes it illegal.
 
 A cartel firm under a law with a regulator to capture (Antitrust Enforcement,
 Regulated Utilities, Dirigiste Policy) captures the regulator for 5
 Connections, then buys and keeps its strength with Connections. The captured
-regulator cuts the cartel's chance of exposure by its strength in percent; it
-is secret too, and is exposed the same way. While you enact a law that would
+regulator cuts the chance of finding proof against the cartel by its strength in
+percent; it is secret, and is exposed much the same way. While you enact a law that would
 outlaw its cartel, the firm spends 20 Connections a year to give the enactment
 a setback, never the setback that would make it fail.
 
@@ -946,8 +959,8 @@ unanswered waits five years before asking for the same thing again.
 
 | Petition | Who asks | Granted |
 |---|---|---|
-| A monopoly charter | A firm with a cartel you know of, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels or forbids monopolies, nothing is granted or paid |
-| A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
+| A monopoly charter | A firm with a cartel, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels or forbids monopolies, nothing is granted or paid |
+| A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a proven cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
 | Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. An AI government takes it up only where it can sign Investment Rights with the host itself, or with the overlord that grants a puppet's rights, which it then does: never with a player's country |
@@ -959,11 +972,11 @@ lacks, and each says on hover what it does and costs.
 
 | Action | Needs | Does |
 |---|---|---|
-| Inquiry | Nothing open already | For a year, the chance its secret holdings are exposed rises 30 points |
-| Bring Suit | A cartel you know of that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more for a strong cartel and less for a weak one, 5 more for each level of your Ministry of Consumer Protection, less for the firm's Connections and a captured regulator, and more while you press the court. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
+| Inquiry | Nothing open already | For a year, the chance its secret holdings are exposed, and proof against its cartel found, rises 30 points |
+| Bring Suit | A proven cartel that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more for a strong cartel and less for a weak one, 5 more for each level of your Ministry of Consumer Protection, less for the firm's Connections and a captured regulator, and more while you press the court. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
 | Audit the Regulator | A law with a regulator; once a year | Usually finds and breaks a captured regulator; a miss still weakens it, unseen |
-| Levy on Rents | An open, legal cartel | Each quarter the treasury takes half of what the cartel adds to the firm's Funds, from those Funds, until you lift it; Grievance +1 |
-| Grant a Charter | Guilds and Chartered Monopolies, no law that forbids monopolies, and a cartel you know of, while the firm has no charter petition of its own running | The charter above, unasked |
+| Levy on Rents | A legal cartel | Each quarter the treasury takes half of what the cartel adds to the firm's Funds, from those Funds, until you lift it; Grievance +1 |
+| Grant a Charter | Guilds and Chartered Monopolies, no law that forbids monopolies, and a cartel, while the firm has no charter petition of its own running | The charter above, unasked |
 | Close the Press | A press, and Censorship or a suit you won against the firm in the last ten years | Closes the firm's press; it may found no other for five years. Free for a Restrained firm under Censorship |
 | End the Relief Line | A relief line running | Ends it now, and the firm fails at half strength (see [Relief for a failing firm](#relief-for-a-failing-firm)); costs half |
 
@@ -993,8 +1006,8 @@ it came by standing order, and the verdicts and exposures come as usual.
 
 | Order | Settings | What it does |
 |---|---|---|
-| Bring Suits | Off, At 60%, At 75% | Sues every firm that isn't Favored and holds a cartel you know of that your law forbids, once your chance in court reaches the setting. It skips a firm National Champion Exemption covers, one already in court and one still immune after winning. The suit starts at No Pressure; press the court yourself |
-| Oversight | Off, On | Keeps an inquiry open on every Restrained firm, and audits the regulator over each with a cartel you know of whenever an audit can be made. Inquiry on those firms is closed meanwhile, since the order keeps one open |
+| Bring Suits | Off, At 60%, At 75% | Sues every firm that isn't Favored and holds a proven cartel that your law forbids, once your chance in court reaches the setting. It skips a firm National Champion Exemption covers, one already in court and one still immune after winning. The suit starts at No Pressure; press the court yourself |
+| Oversight | Off, On | Keeps an inquiry open on every Restrained firm, and audits the regulator over each with a cartel whenever an audit can be made. Inquiry on those firms is closed meanwhile, since the order keeps one open |
 
 Bring Suits at 75% sues only the cases you will very likely win; at 60% it
 also sues the closer ones, and loses more of them. Oversight suits a country
@@ -1126,17 +1139,23 @@ one it wants. All your firms together give a law at most one setback and one
 push a year. Coal and oil firms oppose the Fossil Expansion Moratorium and the
 Managed Fossil Phaseout this way.
 
-A firm's money is campaign money, given to the side that stands best on its
-law, or to its executive's interest group when no side does:
+A firm's money is campaign money. It splits it between the side that stands
+best on its law and its executive's own interest group: three quarters to the
+law's side while its goal is A Friendly Law, three quarters to its executive's
+group under any other goal, the rest to the other. When the two are one group,
+when no side stands for its law or it has none at stake, or when it backs the
+government, one takes it all. Hover over a group in the Politics section to see
+which firms give it patronage, how much of it each gave, and why:
 
 | When | The money buys |
 |---|---|
-| During an election campaign | Momentum for the party whose interest groups stand best on the firm's law. You get one notification a campaign when the firms together have bought one party more than a medium election event would |
+| During an election campaign | Momentum for the parties of those groups: the party whose interest groups stand best on the firm's law, and its executive's group's party. You get one notification a campaign when the firms together have bought one party more than a medium election event would |
 | At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 25% more pull on pops in every state for it, or 10% less against it (no firm funds an insurrectionary movement, and none funds or works against a cultural or religious movement), fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
-| At any other time, or without elections | Patronage: political strength for the interest group that stands best on its law, up to +20%, fading over about three years once the money stops. It shows as Patronage from Firms in your country's modifiers |
+| At any other time, or without elections | Patronage: political strength for those interest groups, up to +20%, fading over about three years once the money stops. It shows as Patronage from Firms in your country's modifiers |
 
-If the party it backed is in government after the election, or the group it
-patronized enters government, the firm gains 10 Connections; if not, it loses
+If the party it backed on its law (or its executive's, when it has no side) is
+in government after the election, or the group it patronized for its law enters
+government, the firm gains 10 Connections; if not, it loses
 5. Your Electoral Finance law decides how much may be given in the open:
 
 | Electoral Finance law | Campaign money |
@@ -1147,16 +1166,16 @@ patronized enters government, the firm gains 10 Connections; if not, it loses
 | Publicly Funded Elections | Only in secret, by a bold executive, and at half effect |
 
 Secret money shows in the Politics section as a sum with the author unknown,
-and in no firm's figures until it is exposed. It may be exposed each year, as a
-secret cartel may, and more likely during an Inquiry; exposed, the firm loses
+and in no firm's figures until it is exposed. It may be exposed each year, as proof
+against a cartel may be found, and more likely during an Inquiry; exposed, the firm loses
 10 Standing (15, and 10 Connections, under Publicly Funded Elections), and the
 patronage it bought is taken back.
 
 A firm with a secret to hide or a law at stake, and a year's Funds to spare,
 may found a press, at strength 5. At
 100, the chance that its own secrets are exposed falls 30 points, that of the
-firms on the other side of its law and of a cartel that sells it its inputs
-rises 30, its campaign money goes a quarter further, and an exposure costs it
+firms on the other side of its law, and of finding proof against a cartel that
+sells it its inputs, rises 30, its campaign money goes a quarter further, and an exposure costs it
 half the Standing; two presses on opposite sides cancel out. When one of its
 secrets is exposed anyway, the press loses 30 strength. Your speech law decides
 what you can do about it: Outlawed Dissent closes every press, Censorship lets
@@ -1282,7 +1301,7 @@ Your Labor Associations law decides what strikebreaking is:
 | Labor Associations law | Strikebreaking |
 |---|---|
 | Guild System, Combination Acts, Anti-Strike Laws | Legal and open, at half cost |
-| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be, and its harsh town comes only then. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year, a case you win at 50%, less for its Connections, 5 more for each level of a Pro-Labor Ministry of Labor and 5 less for each level of a Pro-Capital one; if you win, it may break no strike for ten years |
+| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, and its harsh town comes only then. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year, a case you win at 50%, less for its Connections, 5 more for each level of a Pro-Labor Ministry of Labor and 5 less for each level of a Pro-Capital one; if you win, it may break no strike for ten years |
 | Corporatized Unions | Not done, and Labor Peace weighs half |
 | Factory Councils | Not done, and no harsh town can stand |
 
@@ -1363,7 +1382,7 @@ keep three quarters of their strength, its Grievance rises by 1, it may not ask
 again for five years, and your firms grow less bold by half as much as at a
 Let it fail. It costs you as the other state actions do, at half.
 
-When you rescue a firm with a cartel or a captured regulator you know of, you
+When you rescue a firm with a cartel, or a captured regulator you know of, you
 may name one term first: dissolve the cartel, or release the regulator. A firm
 with Boldness 55 or more turns it down, and the rescue falls through as if you
 had stood aside. The event shows its Boldness. Rescue and Let it fail move
