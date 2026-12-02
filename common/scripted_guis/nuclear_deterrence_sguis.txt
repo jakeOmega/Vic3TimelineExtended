@@ -879,8 +879,73 @@ nd_world_crisis_item_detail_sgui = {
 				custom_tooltip_no_bullet = nd_wc_detail_parties
 			}
 			nd_world_crisis_detail_lines = yes
+			# Its backers (design 2026-12-01 §8), public as the backing is.
+			# Each is a country other than the root, so each prints once, after
+			# the root's lines (gui_modding_guide.md gotchas #18, #27).
+			if = {
+				limit = { any_country = { nd_backs_crisis_of = { ISSUER = ROOT } } }
+				custom_tooltip_no_bullet = nd_wc_detail_backers_intro
+			}
+			every_country = {
+				limit = { nd_backs_crisis_of = { ISSUER = ROOT } }
+				custom_tooltip = nd_wc_detail_backer
+			}
 		}
 	}
+}
+
+# A row's Back / Withdraw (design 2026-12-01 §8), rooted at the panel's
+# country with the row's issuer as scope:nd_wc_row_issuer. The button sits in
+# a te_own_country_only slot, so ROOT is the local player. Shown to a country
+# that is neither party, while it holds warheads or backs this crisis. Both
+# ways call the effects the AI's journal buttons and the proliferation alert
+# call (nd_crisis_back, nd_crisis_unback).
+nd_world_crisis_back_sgui = {
+	scope = country
+	saved_scopes = { nd_wc_row_issuer }
+	is_shown = {
+		exists = scope:nd_wc_row_issuer
+		scope:nd_wc_row_issuer = { nd_is_crisis_owner = yes }
+		NOT = { this = scope:nd_wc_row_issuer }
+		NOT = { scope:nd_wc_row_issuer = { var:nd_crisis_opponent ?= ROOT } }
+		OR = {
+			nd_is_armed = yes
+			nd_backs_crisis_of = { ISSUER = scope:nd_wc_row_issuer }
+		}
+	}
+	is_valid = {
+		trigger_if = {
+			limit = { nd_backs_crisis_of = { ISSUER = scope:nd_wc_row_issuer } }
+			always = yes
+		}
+		trigger_else = {
+			nd_can_back_crisis = { TARGET = scope:nd_wc_row_issuer.var:nd_crisis_opponent }
+		}
+	}
+	ai_is_valid = { always = no }
+	effect = {
+		if = {
+			limit = { nd_backs_crisis_of = { ISSUER = scope:nd_wc_row_issuer } }
+			nd_crisis_unback = yes
+		}
+		else = {
+			nd_crisis_back = { TARGET = scope:nd_wc_row_issuer.var:nd_crisis_opponent }
+		}
+	}
+}
+
+# The row's label (Back or Withdraw) and its lighter tint: we back this
+# row's crisis. Same root and scope as nd_world_crisis_back_sgui.
+nd_world_crisis_backing_sgui = {
+	scope = country
+	saved_scopes = { nd_wc_row_issuer }
+	is_shown = {
+		exists = scope:nd_wc_row_issuer
+		nd_backs_crisis_of = { ISSUER = scope:nd_wc_row_issuer }
+	}
+	is_valid = { always = no }
+	ai_is_valid = { always = no }
+	effect = { }
 }
 
 # ---- At Home: the list's empty states ------------------------------------------

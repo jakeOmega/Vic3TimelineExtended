@@ -159,5 +159,76 @@ class TestLifecycle(unittest.TestCase):
         self.assertIn("nd_backing_clear = yes", body)
 
 
+GUI = ROOT / "gui/journal_entry_widgets/nuclear_deterrence_widget.gui"
+SGUIS = ROOT / "common/scripted_guis/nuclear_deterrence_sguis.txt"
+LOC_MISC = ROOT / "localization/english/te_miscellaneous_l_english.yml"
+
+
+def gui_type(text, name):
+    """The body of `type <name> = <kind> {`."""
+    m = re.search(r"type " + re.escape(name) + r" = \w+ \{", text)
+    if not m:
+        raise AssertionError(f"type {name} not found")
+    depth, i = 1, m.end()
+    while depth:
+        depth += text[i] == "{"
+        depth -= text[i] == "}"
+        i += 1
+    return text[m.end():i - 1]
+
+
+class TestPanel(unittest.TestCase):
+    """Back and Withdraw on each World Crises row, for the local player only."""
+
+    def setUp(self):
+        self.gui = strip_comments(read(GUI))
+        self.sguis = strip_comments(read(SGUIS))
+        self.row = gui_type(self.gui, "nd_world_crisis_row")
+
+    def test_row_button_private(self):
+        slot = self.row.index("using = te_own_country_only")
+        rest = self.row[slot:]
+        # The template is the guard: the slot shows only on the local player's panel.
+        templates = read(ROOT / "gui/te_system_tab_widgets.gui")
+        self.assertRegex(templates, r"template te_own_country_only \{\s*visible = \"\[Country\.IsLocalPlayer\]\"\s*\}")
+        self.assertNotIn("visible", rest[:rest.index("button = {")])
+        self.assertIn("nd_world_crisis_back_sgui", rest)
+        self.assertIn("AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope )", rest)
+        self.assertRegex(rest, r"Concatenate\( ScriptedGui\.IsValidTooltip\(.*\), Concatenate\( Localize\( 'te_tt_break' \), "
+                               r"ScriptedGui\.ExecuteTooltip\(")
+
+    def test_back_sgui_calls_shared_effects(self):
+        body = block(self.sguis, "nd_world_crisis_back_sgui")
+        self.assertIn("nd_crisis_back = {", body)
+        self.assertIn("nd_crisis_unback = yes", body)
+        self.assertIn("ai_is_valid = { always = no }", body)
+        self.assertIn("nd_can_back_crisis = { TARGET = scope:nd_wc_row_issuer.var:nd_crisis_opponent }", body)
+        self.assertIn("nd_backs_crisis_of = { ISSUER = scope:nd_wc_row_issuer }", block(self.sguis, "nd_world_crisis_backing_sgui"))
+
+    def test_breakdown_line(self):
+        pressure = block(self.sguis, "nd_crisis_pressure_breakdown_sgui")
+        self.assertIn("nd_crisis_breakdown_line = { C = nd_yp_protector KEY = nd_yp_protector_line }\n"
+                      "\t\tnd_crisis_breakdown_line = { C = nd_yp_backers KEY = nd_yp_backers_line }", pressure)
+        self.assertTrue(loc_has(LOC_MISC, "nd_yp_backers_line"))
+
+    def test_hover_lists_backers(self):
+        body = block(self.sguis, "nd_world_crisis_item_detail_sgui")
+        self.assertIn("nd_backs_crisis_of = { ISSUER = ROOT }", body)
+        self.assertIn("nd_wc_detail_backer", body)
+        self.assertTrue(loc_has(LOC_MISC, "nd_wc_detail_backer"))
+
+    def test_row_width(self):
+        # 6 + 40 + 4 + 20 + 4 + 40 + 4 + 122 + 4 + 142 + 4 + 84 + 6 = 480.
+        widths = [int(w) for w in re.findall(r"size = \{ (\d+) 28 \}", self.row)]
+        self.assertEqual(widths, [40, 20, 40, 122, 142, 84])
+        head = gui_type(self.gui, "nd_world_crisis_head")
+        self.assertEqual([int(w) for w in re.findall(r"size = \{ (\d+) 24 \}", head)], [108, 122, 142, 84])
+
+    def test_opening_notices_point_at_backing(self):
+        for key in ("notification_nd_crisis_ultimatum_issued_desc", "notification_nd_crisis_warning_reported_desc"):
+            line = next(l for l in read(LOC_NOTIFICATIONS).splitlines() if l.strip().startswith(key + ":"))
+            self.assertIn("World Crises", line, key)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -818,7 +818,9 @@ types nuclear_deterrence_widget_types
 	### flags give each name on hover and open the country on a click. The row's
 	### hover, rooted at the issuer, names both and gives the dispute, the clock,
 	### talks, a guarantor and a private warning. A crisis of ours is tinted.
-	### 6 + 40 + 4 + 20 + 4 + 40 + 8 + 160 + 6 + 180 = 468.
+	### A crisis we back is tinted lighter, and the last cell is our Back or
+	### Withdraw (design 2026-12-01 §8), the player's own.
+	### 6 + 40 + 4 + 20 + 4 + 40 + 4 + 122 + 4 + 142 + 4 + 84 + 6 = 480.
 	type nd_world_crisis_row = widget {
 		size = { 480 30 }
 		tooltip = "[GetScriptedGui('nd_world_crisis_item_detail_sgui').ExecuteTooltip( GuiScope.SetRoot( State.GetOwner.MakeScope ).End )]"
@@ -828,6 +830,13 @@ types nuclear_deterrence_widget_types
 			texture = "gfx/interface/backgrounds/white.dds"
 			color = { 0.9 0.75 0.35 0.2 }
 			visible = "[Or( ObjectsEqual( State.GetOwner, Country.Self ), ObjectsEqual( State.GetOwner.MakeScope.Var('nd_wc_target_cap').GetState.GetOwner, Country.Self ) )]"
+		}
+		### A crisis we back (design 2026-12-01 §8): the same tint, lighter.
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/backgrounds/white.dds"
+			color = { 0.9 0.75 0.35 0.1 }
+			visible = "[And( Country.IsLocalPlayer, GetScriptedGui('nd_world_crisis_backing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End ) )]"
 		}
 		flowcontainer = {
 			direction = horizontal
@@ -863,7 +872,7 @@ types nuclear_deterrence_widget_types
 				}
 			}
 			textbox = {
-				size = { 168 28 }
+				size = { 122 28 }
 				align = left|nobaseline
 				using = te_nuclear_fontsize_row
 				parentanchor = vcenter
@@ -872,13 +881,33 @@ types nuclear_deterrence_widget_types
 				text = "nd_wc_item_stage"
 			}
 			textbox = {
-				size = { 180 28 }
+				size = { 142 28 }
 				align = right|nobaseline
 				using = te_nuclear_fontsize_row
 				parentanchor = vcenter
 				elide = right
 				alwaystransparent = yes
 				text = "nd_wc_item_danger"
+			}
+			### Back or Withdraw (design 2026-12-01 §8): the player's own
+			### (te_own_country_only), a fixed slot whether the button shows
+			### or not. Greyed with the failing line when we cannot back.
+			widget = {
+				using = te_own_country_only
+				size = { 84 28 }
+				parentanchor = vcenter
+
+				button = {
+					using = default_button_action
+					size = { 80 26 }
+					parentanchor = center
+					datacontext = "[GetScriptedGui('nd_world_crisis_back_sgui')]"
+					visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End )]"
+					text = "[SelectLocalization( GetScriptedGui('nd_world_crisis_backing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End ), 'nd_wc_btn_withdraw', 'nd_wc_btn_back' )]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End )]"
+					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End ) ) )]"
+				}
 			}
 		}
 	}
@@ -900,7 +929,7 @@ types nuclear_deterrence_widget_types
 			text = "nd_wc_head_parties"
 		}
 		textbox = {
-			size = { 168 24 }
+			size = { 122 24 }
 			align = left|nobaseline
 			using = te_nuclear_fontsize_row
 			parentanchor = vcenter
@@ -909,13 +938,17 @@ types nuclear_deterrence_widget_types
 			text = "nd_wc_head_stage"
 		}
 		textbox = {
-			size = { 180 24 }
+			size = { 142 24 }
 			align = right|nobaseline
 			using = te_nuclear_fontsize_row
 			parentanchor = vcenter
 			elide = right
 			default_format = "#lore"
 			text = "nd_wc_head_danger"
+		}
+		### Over the Back / Withdraw cell.
+		widget = {
+			size = { 84 24 }
 		}
 	}
 
