@@ -122,6 +122,7 @@ POST_LOAD_AUDITS = [
     ("trigger_range_audit",           "trigger_range_audit"),
     ("change_variable_init_audit",    "change_variable_init_audit"),
     ("script_value_reference_audit",  "script_value_reference_audit"),
+    ("pa_identity_audit",             "pa_identity_audit"),
 ]
 
 

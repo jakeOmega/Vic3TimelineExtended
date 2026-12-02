@@ -282,6 +282,21 @@ AUDITS: tuple[Audit, ...] = (
              "`vanilla_parsed/`.",
     ),
     Audit(
+        "pa_identity_audit",
+        "The organizations' identity bar (Private Actors, the organizations design § 13.4): Organizations' verbs may "
+        "select by acceptance status; nothing may select by a named culture or religion. In the organizations' "
+        "script and what it reaches: a `cu:` or `rel:` literal, a culture or religion key as a value, a "
+        "`$CULTURE$` or `$RELIGION$` parameter, or a culture or religion stored other than from the pop being "
+        "iterated; in a state action, any culture, religion or acceptance argument, an effect that moves, kills or "
+        "converts pops, or a change of a citizenship or church-and-state law; in a verb, an identity argument or a "
+        "removal of pops outside an iterator over pops by acceptance against te_pa_org_victim_line or "
+        "te_pa_org_accepted_line. Target the organization (its holdings, leaders, Funds, legal standing), never the "
+        "kind of people.",
+        note="The owner's bar (2026-12-01): an action may target the organization, even tyrannically, but not the "
+             "kind of people. A read of identity in a trigger or a value is allowed. "
+             "`test_pa_identity_audit.py` holds a fixture of each forbidden and each allowed form.",
+    ),
+    Audit(
         "change_variable_init_audit",
         "A `change_variable` (or the global or local form) on a variable nothing sets first: no `set_variable` "
         "of that exact name in the mod or in vanilla's `common/`, or each one behind a `has_variable` check, an "

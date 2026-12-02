@@ -494,10 +494,10 @@ class LedgerTest(unittest.TestCase):
                 # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229; the
                 # rivals' pressure 230-244 (issue #2160, te_pa_rivals_effects.txt); pa4's Favor requests (Invest Here,
                 # Keep the Peace) 245-254; a law that forbids monopolies 255-257 (issue #2202, te_pa_trust_effects.txt);
-                # a movement actor's own lines 301-399 (the chassis design § 7.6: its goals from 301, the chassis's
-                # 340-359, the hosted types' from 360; te_pa_ma_effects.txt)
-                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 399,
-                                f"codes run 1-257 and 301-399, not {verb}")
+                # a movement actor's own lines 301-499 (the chassis design § 7.6: its goals from 301, the chassis's
+                # 340-359; the organizations' 360-499, the organizations design § 21.20: te_pa_org_effects.txt)
+                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 499,
+                                f"codes run 1-257 and 301-499, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)
