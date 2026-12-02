@@ -866,15 +866,17 @@ def _sr_live(m: str, part: str) -> list[str]:
 # --- the full-screen frame ----------------------------------------------------
 
 CLEAR_OPEN = "[GetVariableSystem.Clear('com_open_window')]"
-# The _hide state is made instant (vanilla's fades the frame out over 0.2 s).
-# The window's root is hidden while the window is closed, and a widget inside a
-# hidden container is not evaluated (gui_modding_guide.md gotcha #56), so the
-# frame's own `visible` is first read when the window first opens, with the
-# frame still at its default, shown. In Side Panel mode it then turned hidden,
-# and the fade drew the whole full-screen frame over the screen as it faded:
-# the flicker the owner saw on the window's first opening (2026-12-02). With
-# the instant hide it goes in the same update. Side Panel no longer fades the
-# frame out; closing the window never did (the root hides it at once).
+# The _hide state is made instant (vanilla's fades the frame out over 0.2 s),
+# so Side Panel and closing the window both take the frame away at once. It was
+# first a fix for the flicker on the window's first opening (2026-12-02): the
+# frame sat in the window's root, which is hidden while the window is closed,
+# and a widget inside a hidden container is not read (gui_modding_guide.md
+# gotcha #56), so the frame was still at its default, shown, when the window
+# first opened. The instant hide did not cure it (owner, same day); the frame
+# now has a root of its own, always up (te_systems_window_fullscreen in
+# gui/te_systems_window.gui), so its visible is read while the window is closed.
+# The instant hide stays: since the frame's own visible now carries the open
+# state, a fade would also run on each closing from Full Screen.
 FRAME_CHANGES = [
     ("type fullscreen_block_window = widget {", "type te_fullscreen_block_window = widget {"),
     ('onclick = "[InformationPanelBar.OpenPreviousPanel]"', f'onclick = "{CLEAR_OPEN}"'),
@@ -936,8 +938,8 @@ def fullscreen_frame() -> list[str]:
     body = [(ln[1:] if ln.startswith("\t") else ln) if ln.strip() else "" for ln in frame.split("\n")]
     return ["### The full-screen frame: vanilla's fullscreen_block_window (copied from",
             "### test_fixtures/vanilla_gui/block_windows.gui), its type name, Back and Close",
-            "### changed, and its _hide instant, not a 0.2 s fade: the frame flashed full",
-            "### screen on the window's first opening (FRAME_CHANGES in the generator).",
+            "### changed, and its _hide instant, not a 0.2 s fade, so Side Panel and Close",
+            "### take it away at once (FRAME_CHANGES in the generator).",
             "### It fills the screen from its origin, as vanilla's full-screen",
             "### panels do (ingame_hud.gui), its own top filler under the top bar."] + body
 
