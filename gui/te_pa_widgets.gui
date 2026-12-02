@@ -68,6 +68,14 @@
 ### view's list is gated at the list, and the expanded one is a fixedgridbox
 ### of fixed rows, so its rows out of view are skipped.
 ###
+### MOVEMENT ACTORS (the chassis S3): a political movement with a record has
+### its row on the country's te_pa_ma_rows and its own types (te_pa_ma_*,
+### before the Help page): a section of the tab after Standing Orders, a
+### heading of its own above the firms in the window's list, a page, and a
+### ledger line the tab's ledger draws by the entry's kind. Each shows only
+### while te_pa_ma_rows holds a row. No firm type draws a movement, and no
+### movement type reads a company.
+###
 ### WHERE LATER TASKS ADD:
 ###   - a holding: its chip (te_pa_holding_chips, one te_pa_holding_chip
 ###     shown while its te_pa_r_ strength is above 0), its card in the
@@ -1897,6 +1905,9 @@ types te_pa_widget_types
 			spacing = 2
 			minimumsize = { 212 -1 }
 
+			### The chassis S3: the movement actors above the firms, under their
+			### own heading, only while the country has one.
+			te_pa_ma_actor_list = {}
 			widget = {
 				size = { 212 30 }
 
@@ -1955,7 +1966,7 @@ types te_pa_widget_types
 
 			te_pa_note = {
 				visible = "[Not( GetVariableSystem.Exists('te_pa_actor_focus') )]"
-				text = "te_pa_aw_pick"
+				text = "[SelectLocalization( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ), 'te_pa_aw_pick', 'te_pa_ma_aw_pick' )]"
 			}
 			### The QoL pass's cross-links: another country's firm, read-only
 			### (te_pa_firm_view_button). Its row is the one item of our own
@@ -2010,6 +2021,26 @@ types te_pa_widget_types
 						ignoreinvisible = yes
 
 						te_pa_actor_page = {}
+					}
+				}
+			}
+			### The chassis S3: a movement actor's page, from its own list
+			### (te_pa_ma_rows), built only while the focus names its
+			### movement, as a firm's page is.
+			flowcontainer = {
+				visible = "[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]"
+				datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				item = {
+					flowcontainer = {
+						datacontext = "[Scope.GetScriptContainer]"
+						visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+						direction = vertical
+						ignoreinvisible = yes
+
+						te_pa_ma_page = {}
 					}
 				}
 			}
@@ -5940,7 +5971,9 @@ types te_pa_widget_types
 	### line shows only when its author is known (a secret move names no
 	### author, § 4.6), its firm is still there, and the author is the shown
 	### firm, read on two nested tests so a line with no author reads no
-	### company; the list has no spacing, so a hidden line takes none, and a
+	### company, and none whose author is a movement actor (te_pa_l_is_ma_value,
+	### the chassis S3: te_pa_ma_page_recent shows those); the list has no
+	### spacing, so a hidden line takes none, and a
 	### shown one has its own margin. "None" while te_pa_page_recent_n counts
 	### none. The list is the firm's country's, reached from the company.
 	type te_pa_page_recent = flowcontainer {
@@ -5970,7 +6003,7 @@ types te_pa_widget_types
 				item = {
 					flowcontainer = {
 						datacontext = "[Scope.GetScriptContainer]"
-						visible = "[And( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), Not( ScriptContainer.HasVariable('te_pa_l_gone') ) ), ScriptContainer.HasVariable('te_pa_l_actor') )]"
+						visible = "[And( And( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), Not( ScriptContainer.HasVariable('te_pa_l_gone') ) ), ScriptContainer.HasVariable('te_pa_l_actor') ), EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ) )]"
 						direction = vertical
 						ignoreinvisible = yes
 
@@ -6984,13 +7017,795 @@ blockoverride "link_own" {
 				margin_bottom = 4
 				datamodel = "[Country.MakeScope.GetList('te_pa_ledger_view')]"
 
+				### The chassis S3: a line is drawn by its actor's kind
+				### (te_pa_l_is_ma_value), each kind's row under a parent
+				### that tests it, so a firm's row reads no movement and a
+				### movement's no company.
 				item = {
-					te_pa_ledger_row = {
+					flowcontainer = {
+						datacontext = "[Scope.GetScriptContainer]"
+						direction = vertical
+						ignoreinvisible = yes
+
+						flowcontainer = {
+							visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_ledger_row = {}
+						}
+						flowcontainer = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_ma_ledger_row = {}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### ======================================================================
+	### MOVEMENT ACTORS (the chassis S3; docs/superpowers/specs/
+	### 2026-12-01-pa-actor-chassis-design.md § 7.6). A movement actor is a
+	### political movement that holds a Private Actors record; its row is a
+	### te_pa_row container like a firm's, filled by the same te_pa_row_sync,
+	### and sits on its own country list, te_pa_ma_rows, so the list is its
+	### kind. These are its own types, beside the firms' and drawn only from
+	### that list, so no firm widget's text changes and no widget here reads a
+	### company: the movement is ScriptContainer.MakeScope.Var('te_pa_r_firm')
+	### .GetPoliticalMovement, named by GetNameNoFormatting (read in game, the
+	### movement probe), drawn by GetTexture, hovered by vanilla's
+	### FancyTooltip_PoliticalMovement and opened by InformationPanelBar.
+	### OpenPoliticalMovementPanel (vanilla's character and politics panels).
+	### The owner, 2026-12-01: a section of their own on the tab and a heading
+	### of their own in the window ("Agreed"), each called by its movement's
+	### own vanilla name ("sounds good!"). Every section here shows only while
+	### te_pa_ma_rows holds a row, which nothing makes on main (S4's attach
+	### makes the first), so a game on main draws nothing new.
+	###
+	### WHAT IT SHOWS. A movement actor has Funds (its supporters' dues,
+	### te_pa_r_inc_dues), Connections, Standing, Favor, Grievance, a posture,
+	### a condition (growing, steady, weakening) and a voice; no goal, holding
+	### or petition until a hosted type brings them (S5), whose sections join
+	### the page then. A ledger line whose entry carries the movement's kind
+	### (te_pa_l_akind, through te_pa_l_is_ma_value) is drawn by
+	### te_pa_ma_ledger_row, here and in the tab's ledger.
+	###
+	### TEXT. Every key these types and their lines reach is in the reach
+	### test's text set (test_pa_actor_reach.py, MA_GUI_ROOTS): none says
+	### "firm" or "company" or reads a company, and none links a concept that
+	### describes the firms (the currencies' and the posture's).
+	### ======================================================================
+
+	### The arrow at the end of a movement actor's row: opens the Private
+	### Actors window on it, as te_pa_firm_open_button does on a firm. The
+	### instance gives the PoliticalMovement as its datacontext; the focus key
+	### is its name, distinct among a country's movements (one of a type).
+	type te_pa_ma_open_button = button_icon_goto {
+		size = { 24 24 }
+		parentanchor = vcenter
+		tooltip = "te_pa_ma_open_tt"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', PoliticalMovement.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
+	}
+
+	### One movement actor on the tab: an item of te_pa_ma_rows, its row
+	### container the datacontext. One line, on the firm's row's grid: the
+	### movement's icon (vanilla's tooltip, a click to its panel), its name
+	### (two lines at most), its condition over its dues (the year's to its
+	### last turn; the reading behind both on the cell's hover), the four
+	### currencies as short bars, and the arrow to its page in the window.
+	### Icon 28, 4, name 150, 4, condition 130, 4, bars 40, 96 (the slot a
+	### firm's holdings and petition mark take with their gaps, which a
+	### movement actor fills when it has holdings), arrow 24: 480.
+	type te_pa_ma_row = widget {
+		size = { 480 44 }
+
+		background = {
+			using = entry_bg_simple
+		}
+
+		widget = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+			position = { 0 0 }
+			size = { 28 44 }
+
+			button = {
+				size = { 28 28 }
+				parentanchor = left|vcenter
+				texture = "[PoliticalMovement.GetTexture]"
+				onclick = "[InformationPanelBar.OpenPoliticalMovementPanel( PoliticalMovement.AccessSelf )]"
+
+				tooltipwidget = {
+					FancyTooltip_PoliticalMovement = {}
+				}
+			}
+		}
+		widget = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+			position = { 32 0 }
+			size = { 150 44 }
+
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 150 44 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#title"
+				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
+			}
+		}
+		widget = {
+			position = { 186 0 }
+			size = { 130 44 }
+			tooltip = "te_pa_ma_row_cond_tt"
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				parentanchor = left|vcenter
+
+				textbox = {
+					autoresize = yes
+					max_width = 130
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					text = "[ScriptContainer.GetCustom('te_pa_ma_cond_name')]"
+				}
+				textbox = {
+					autoresize = yes
+					max_width = 130
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#lore"
+					text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_inc_dues'), '(CFixedPoint)999' ), 'te_pa_ma_row_dues', 'te_pa_ma_row_dues_small' )]"
+				}
+			}
+		}
+		widget = {
+			position = { 320 0 }
+			size = { 40 44 }
+
+			flowcontainer = {
+				direction = vertical
+				spacing = 1
+				parentanchor = vcenter
+
+				te_pa_row_bar = {
+					blockoverride "row_bar_tooltip" {
+						tooltip = "te_pa_ma_row_funds_tt"
+					}
+					blockoverride "row_bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_funds_fill') )]"
+						max = 1
+					}
+				}
+				te_pa_row_bar = {
+					blockoverride "row_bar_tooltip" {
+						tooltip = "te_pa_ma_row_conn_tt"
+					}
+					blockoverride "row_bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
+						max = 100
+					}
+				}
+				te_pa_row_bar = {
+					blockoverride "row_bar_tooltip" {
+						tooltip = "te_pa_ma_row_stand_tt"
+					}
+					blockoverride "row_bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
+						max = 100
+					}
+				}
+				te_pa_row_bar = {
+					blockoverride "row_bar_tooltip" {
+						tooltip = "te_pa_ma_row_fv_tt"
+					}
+					blockoverride "row_bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
+						max = 100
+					}
+				}
+			}
+		}
+		### The arrow to its page in the window, under the own-country guard
+		### as the firm's is (the window is the player's).
+		widget = {
+			position = { 456 0 }
+			size = { 24 44 }
+			using = te_own_country_only
+
+			te_pa_ma_open_button = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+			}
+		}
+	}
+
+	### The tab's movement section: "Movements" and the count, then a row a
+	### movement actor. Shown only while the country's te_pa_ma_rows holds a
+	### row; placed after Standing Orders and before the firms (te_pa_tab_layout),
+	### and at the foot of column 1 full screen (te_pa_wide_sections). A short
+	### list (one movement of a type a country), so its rows stay in a
+	### flowcontainer, as the firms' compact rows do.
+	type te_pa_ma_roster_panel = flowcontainer {
+		visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ) )]"
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_pa_panel = {
+			te_pa_heading = {
+				blockoverride "heading_text" {
+					text = "te_pa_ma_roster_header"
+				}
+				blockoverride "heading_right" {
+					tooltip = "te_pa_ma_count_tt"
+					text = "te_pa_ma_roster_count"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+				margin_top = 4
+				datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+
+				item = {
+					te_pa_ma_row = {
 						datacontext = "[Scope.GetScriptContainer]"
 					}
 				}
 			}
 		}
+	}
+
+	### A movement actor in the window's list, as te_pa_actor_switch_row is a
+	### firm: its icon and its name on a button, greyed for the one shown; its
+	### hover gives the name whole. 212: 4 + 28 + 4 + 172 + 4 (no petition
+	### mark: a movement actor makes no petition yet). The name wraps and the
+	### row grows to it, as the firm's does.
+	type te_pa_ma_switch_row = button {
+		using = clean_button
+		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting ) )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+		tooltip = "te_pa_ma_switch_tt"
+
+		container = {
+			resizeparent = yes
+			minimumsize = { 212 44 }
+			maximumsize = { 212 -1 }
+
+			icon = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+				position = { 4 0 }
+				size = { 28 28 }
+				parentanchor = left|vcenter
+				texture = "[PoliticalMovement.GetTexture]"
+			}
+			textbox = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+				position = { 36 0 }
+				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 172 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
+			}
+		}
+	}
+
+	### The window's list of movement actors, above the firms under its own
+	### heading (the owner, 2026-12-01), only while the country has one.
+	type te_pa_ma_actor_list = flowcontainer {
+		visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ) )]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		margin_bottom = 10
+
+		widget = {
+			size = { 212 30 }
+
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 130
+				align = left|nobaseline
+				using = te_pa_fontsize_heading
+				default_format = "#title"
+				text = "te_pa_ma_roster_header"
+			}
+			textbox = {
+				parentanchor = right|vcenter
+				autoresize = yes
+				max_width = 74
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ma_count_tt"
+				text = "te_pa_ma_roster_count"
+			}
+			divider_clean = {
+				parentanchor = bottom|left
+				blockoverride "size" {
+					size = { 212 2 }
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			item = {
+				te_pa_ma_switch_row = {
+					datacontext = "[Scope.GetScriptContainer]"
+				}
+			}
+		}
+	}
+
+	### A movement actor's page (its row container the datacontext), as
+	### te_pa_actor_page is a firm's: two columns of 480, 16 between. The
+	### left: who it is, its posture, voice, condition, support and
+	### Grievance, then its currencies. The right: its recent ledger lines.
+	### A hosted type's sections (its goals, holdings and petitions, S5) join
+	### here. Every figure is the row's copy (te_pa_row_sync's movement
+	### branch); every hover reads the row, the movement or a ledger line.
+	type te_pa_ma_page = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 16
+
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 10
+			minimumsize = { 480 -1 }
+
+			te_pa_ma_page_header = {}
+			te_pa_ma_page_currencies = {}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 10
+			minimumsize = { 480 -1 }
+
+			te_pa_ma_page_recent = {}
+		}
+	}
+
+	### The head of a movement actor's page: its icon (a click closing the
+	### window and opening the movement's panel, as the firm's icon opens its
+	### company's) and its name; its posture (read only: what a player's
+	### posture toward a movement does is the hosted type's to decide, S5);
+	### its voice, with the voice's temperament on hover; its condition and
+	### its support at its last turn; its Grievance.
+	type te_pa_ma_page_header = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		widget = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+			size = { 480 44 }
+
+			button = {
+				size = { 40 40 }
+				parentanchor = left|vcenter
+				texture = "[PoliticalMovement.GetTexture]"
+				onclick = "[GetVariableSystem.Clear('te_popup')]"
+				onclick = "[InformationPanelBar.OpenPoliticalMovementPanel( PoliticalMovement.AccessSelf )]"
+
+				tooltipwidget = {
+					FancyTooltip_PoliticalMovement = {}
+				}
+			}
+			textbox = {
+				position = { 48 0 }
+				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 432 44 }
+				align = left|nobaseline
+				using = te_pa_fontsize_heading
+				default_format = "#title"
+				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
+			}
+		}
+		divider_clean = {
+			blockoverride "size" {
+				size = { 480 2 }
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ma_page_posture_tt"
+			text = "te_pa_ma_page_posture"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ma_page_voice_tt"
+			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_ma_page_voice', 'te_pa_ma_page_voice_none' )]"
+		}
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_pa_cell = {
+				tooltip = "te_pa_ma_row_cond_tt"
+				text = "te_pa_ma_page_cond"
+			}
+			te_pa_cell = {
+				tooltip = "te_pa_ma_page_support_tt"
+				text = "te_pa_ma_page_support"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ma_page_griev_tt"
+			text = "te_pa_ma_page_griev"
+		}
+	}
+
+	### A movement actor's currencies, as the firm's page gives them: each its
+	### figure over its bar, then what moved it over its last turn-year
+	### (te_pa_tally_year), or "Not read yet" while every one is 0. Funds:
+	### its dues and other income, and what it spent on points and upkeep,
+	### two columns of 236. Connections: gained, faded, spent and won or lost
+	### by events. Standing: where it drifts to (its base: a movement actor
+	### has no terms of Standing yet) and what events moved it. Favor: what
+	### it earned and what faded.
+	type te_pa_ma_page_currencies = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_aw_currencies"
+			}
+		}
+		te_pa_page_meter = {
+			tooltip = "te_pa_ma_row_funds_tt"
+			blockoverride "meter_text" {
+				text = "te_pa_ma_page_funds"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_funds_fill') )]"
+				max = 1
+			}
+		}
+		te_pa_note = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_ma_funds_read'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_ma_not_read_tt"
+			text = "te_pa_aw_not_read"
+		}
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_ma_funds_read'), '(CFixedPoint)0' )]"
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 1
+
+				textbox = {
+					autoresize = yes
+					maximumsize = { 236 -1 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#title"
+					tooltip = "te_pa_ma_income_tt"
+					text = "te_pa_aw_income"
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_ma_inc_dues_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_ma_l_dues"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_inc_dues')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_ma_inc_other_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_other"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_inc_other')|D0]"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 1
+
+				textbox = {
+					autoresize = yes
+					maximumsize = { 236 -1 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#title"
+					tooltip = "te_pa_ma_spending_tt"
+					text = "te_pa_aw_spending"
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_out_points_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_points"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_points')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_ma_out_upkeep_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_ma_l_upkeep"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_out_upkeep')|D0]"
+					}
+				}
+			}
+		}
+
+		te_pa_page_meter = {
+			tooltip = "te_pa_ma_row_conn_tt"
+			blockoverride "meter_text" {
+				text = "te_pa_ma_page_conn"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
+				max = 100
+			}
+		}
+		te_pa_note = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_conn_read'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_ma_not_read_tt"
+			text = "te_pa_aw_not_read"
+		}
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_conn_read'), '(CFixedPoint)0' )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 1
+
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_ma_conn_in_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_gained"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_conn_in')|1]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_conn_out_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_faded"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_conn_out')|1]"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_ma_conn_spent_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_spent"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_conn_spent')|1]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_ma_conn_ev_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_events"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_conn_ev')|+=1]"
+					}
+				}
+			}
+		}
+
+		te_pa_page_meter = {
+			tooltip = "te_pa_ma_row_stand_tt"
+			blockoverride "meter_text" {
+				text = "te_pa_ma_page_stand"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
+				max = 100
+			}
+		}
+		te_pa_note = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_stand_read'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_ma_not_read_tt"
+			text = "te_pa_aw_not_read"
+		}
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_stand_read'), '(CFixedPoint)0' )]"
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_pa_page_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_ma_stand_anchor_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_aw_l_drift"
+				}
+				blockoverride "kv_value" {
+					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_stand_anchor')|0]"
+				}
+			}
+			te_pa_page_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_aw_stand_ev_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_aw_l_events"
+				}
+				blockoverride "kv_value" {
+					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_stand_ev')|+=1]"
+				}
+			}
+		}
+
+		te_pa_page_meter = {
+			tooltip = "te_pa_ma_row_fv_tt"
+			blockoverride "meter_text" {
+				text = "te_pa_ma_page_fv"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
+				max = 100
+			}
+		}
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_pa_page_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_ma_fv_earned_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_aw_l_fv_earned"
+				}
+				blockoverride "kv_value" {
+					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_earned')|0]"
+				}
+			}
+			te_pa_page_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_aw_fv_fade_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_aw_l_fv_fade"
+				}
+				blockoverride "kv_value" {
+					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]"
+				}
+			}
+		}
+	}
+
+	### A movement actor's recent ledger lines, as te_pa_page_recent gives a
+	### firm's: its country's te_pa_ledger_view, each line shown when its
+	### author is known, its actor not gone, its entry a movement actor's
+	### (te_pa_l_is_ma_value) and its movement's name the window's focus, on
+	### nested tests so a firm's line reads no movement and a movement's line
+	### no company.
+	type te_pa_ma_page_recent = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_aw_recent"
+			}
+		}
+		te_pa_note = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_recent_n'), '(CFixedPoint)0' ) )]"
+			text = "te_pa_aw_recent_none"
+		}
+		flowcontainer = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetCountry]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				datamodel = "[Country.MakeScope.GetList('te_pa_ledger_view')]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				item = {
+					flowcontainer = {
+						datacontext = "[Scope.GetScriptContainer]"
+						visible = "[And( And( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), Not( ScriptContainer.HasVariable('te_pa_l_gone') ) ), ScriptContainer.HasVariable('te_pa_l_actor') ), GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ) )]"
+						direction = vertical
+						ignoreinvisible = yes
+
+						flowcontainer = {
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.GetNameNoFormatting )]"
+							direction = vertical
+							ignoreinvisible = yes
+							margin_bottom = 4
+
+							te_pa_ma_ledger_row = {}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### A movement actor's ledger line (its entry the datacontext), as
+	### te_pa_ledger_row is a firm's: the movement's name, then its line
+	### (te_pa_ledger_line); "a disbanded movement" once its record has left
+	### it (te_pa_l_gone, S4's suspend), or when the movement no longer
+	### resolves (PoliticalMovement.IsValid, as vanilla's character panel
+	### tests Character.GetPoliticalMovement); "author unknown" for a secret
+	### line. The hover says how long ago.
+	type te_pa_ma_ledger_row = textbox {
+		autoresize = yes
+		multiline = yes
+		minimumsize = { 480 -1 }
+		maximumsize = { 480 -1 }
+		align = left|nobaseline
+		using = te_pa_fontsize_row
+		tooltip = "te_pa_ledger_row_tt"
+		text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), 'te_pa_ma_ledger_row_unknown', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_gone'), 'te_pa_ma_ledger_row_gone', SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_ma_ledger_row_named', 'te_pa_ma_ledger_row_gone' ) ) )]"
 	}
 
 	### ----------------------------------------------------------------------
@@ -7144,6 +7959,8 @@ blockoverride "link_own" {
 				te_pa_overview_panel = {}
 				te_pa_petition_panel = {}
 				te_pa_orders_panel = {}
+				### The chassis S3: the movement actors' section, shown only while one exists.
+				te_pa_ma_roster_panel = {}
 				te_pa_roster_panel = {}
 				te_pa_politics_panel = {}
 				te_pa_abroad_panel = {}
@@ -7167,6 +7984,9 @@ blockoverride "link_own" {
 			te_pa_overview_panel = {}
 			te_pa_petition_panel = {}
 			te_pa_orders_panel = {}
+			### The chassis S3: the movement actors' section at the foot of
+			### column 1, shown only while one exists.
+			te_pa_ma_roster_panel = {}
 		}
 
 		blockoverride "column_2" {

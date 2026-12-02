@@ -2322,3 +2322,63 @@ the run's `debug.log`. Four monthly pulses pass: the actors' turn at the first, 
     `te_pa_funds`, `te_pa_turn_in`): read `has_variable_list = te_pa_ma_rows` no and the record's fields yes. Switch
     it on again: the first pulse after rebuilds the list (`te_pa_rows_check`, `ma_rows=1` in `pa6s2_read`), and the
     actor's months to its turn resume where they stood.
+
+### pa6 S3: a movement actor's row, page, ledger lines and text (items 439 to 444; 2026-12-01)
+
+The chassis's third slice (the design's § 8, S3; private_actors.md § The Tab, "Movements", § The Window, "Movement
+actors", § The Ledger, "A movement actor's lines"): the movement actors' own section on the tab and heading in the
+window, their row and page, the ledger line's and Recent's movement variants, the entry's kind (`te_pa_l_akind`) and
+the turn's lines 343 and 344. Nothing makes a movement actor on `main` (S4's attach), so a game there shows nothing new;
+a clean log proves nothing for a movement's widgets, and the pictures below do. The setups are the builders'
+(`/home/jakef/src/.vic3te-wave/scratch/pa6/s2/setups/` and `/home/jakef/src/.vic3te-wave/scratch/pa6/s3/setups/`,
+outside the repository): S2's `pa6s2_arm.txt` and S3's `pa6s3_turn.txt` (a second turn, so the year's dues reach the
+row), `pa6s3_lines.txt` (one line of each form a movement actor's ledger can hold, written through the ledger's one
+writer) and `pa6s3_read.txt`, each given at `start`; each logs `TE_S2` or `TE_S3` lines.
+
+The session, once on the build before this one (the "before": `main` deployed, without this slice) and once on this
+build deployed, the same steps on the same fresh save: `start --as GBR --switch-rule
+te_private_actors_rule=te_private_actors_enabled` with the four setups, `enter-game` (before the first setup),
+`run-setup pa6s2_arm`, `advance 122`, `run-setup pa6s3_turn`, `advance 31`, `run-setup pa6s3_lines`, `run-setup
+pa6s3_read`; then the pictures (`view set:com_open_window=te_systems_window then set:te_systems_window_tab=private_actors`,
+`crop`, `hover`, `click` inside the standing HUD grant), `stop`, and `grep -a TE_S` the run's `debug.log`. With
+`actor=1 found=2` in `pa6s2_arm`'s lines Britain has no fitting movement: start both runs again `--as USA`.
+
+439. **Each movement actor's line carries its kind.** `pa6s3_lines` logs, for each actor, `verb=343`, `344`, `15`,
+    `14 known=0` and `16 gone=1`, each `akind=2` on this build (`akind=1` on the before), and `verb=344 target=1`
+    while the actor has a voice. `pa6s3_read` logs, for each country, `ma_lines` equal to `ma_akind` (every line a
+    movement actor wrote, by hand or at its turns, carries the field) and `firm_akind=0` with `firm_lines` above 0
+    (no firm's line has it, on either build). Then, for each actor, `row_sup` equal to `sup_last` (above 0),
+    `row_dues` above 0 (the second turn moved the year's dues to the row) and `row_cond` 1, 2 or 3; on the before
+    `row_sup=0`. Any `akind=1` on this build, or a `firm_akind` above 0, fails it.
+440. **The tab's Movements section.** On this build, the tab in its narrow layout: after Standing Orders, a heading
+    "Movements" with the count 1, then one row, Britain's movement: its icon, its own vanilla name (the movement's
+    name as the Politics panel gives it, no "firm" anywhere), its condition (Growing, Steady or Weakening, as
+    `row_cond`) over "Dues: £…" (the figure `row_dues` gives), four short bars, and the arrow; then "Firms" and the
+    roster. Full screen (`set:te_systems_window_wide=yes`): the section at the foot of column 1. Hover the icon:
+    vanilla's movement tooltip. Hover the condition cell: the rule (growing at a fifth's rise, weakening under 3% and
+    falling) and the dues. Hover each bar: Funds (its money and the cap), Connections, Standing, Favor, each about
+    "the movement". Click the icon: the movement's own panel opens. On the before there is no Movements heading.
+441. **The window on a movement actor.** Click the row's arrow: the window opens with "Movements" above "Firms" in the
+    list, the movement's row greyed; the page shows its icon and name, "Posture:" (Tolerated for Britain's, as a
+    player's government sets none), "Voice:" and a character's name (or "None"), "Condition:" and "Support:" (the
+    share `sup_last` gives), Grievance at 0, then Currencies: Funds with Dues, Other, Points Bought and Upkeep;
+    Connections' four tallies; Standing's Drifting To and From Events; Favor's Earned and Faded. Hover Posture: what
+    each posture does to a movement and how an AI government sets it; hover Voice: the four temperament figures.
+    Click the page's icon: the window closes and the movement's panel opens. Click a firm in the list: its page is
+    the firm's, as on the before.
+442. **The ledger lines and Recent.** Open the tab's ledger (`set:te_pa_ledger_open=yes`): among the firms' lines,
+    newest first, "A disbanded movement is now Restrained by the state", "Author unknown: a movement is now Favored by
+    the state", "<movement> is now Tolerated by the state", "<movement> has a new voice, <character>" and "<movement>
+    is weakening", each name the movement's vanilla name, for Britain's actor; hover one: "Recorded this month." The
+    firms' lines read as on the before. In the window, the movement's page's Recent lists its three known lines that
+    are not gone (Tolerated, the new voice, weakening) and no firm's; a firm's page's Recent lists none of them.
+443. **The firms are unchanged.** On both builds, the same save at the same date: crop the tab's Firms roster (full
+    screen, column 2) and one firm's page (its arrow, the firm first in the roster): the two builds' pictures are the
+    same (the narrow tab moves the roster down by the Movements section on this build, and nothing else).
+444. **The before's one company read on a movement, and the logs.** On the before, the tab's ledger draws a movement
+    actor's lines with the firm's row, whose text reads `Var('te_pa_l_actor').GetCompany.IsValid` on the movement:
+    note what it shows ("A dissolved firm …" when the read is false, a blank name when true) and any `gui.log` or
+    `error.log` line naming `te_pa_widgets.gui`, `GetCompany`, "Failed to", "Invalid promote", "Could not find" or
+    "is not valid" from that moment. On this build no such line is drawn by the firm's row (item 442), and a line
+    of either log naming `te_pa_widgets.gui`, `GetPoliticalMovement`, `te_pa_ma_` or `te_pa_l_is_ma_value` is a data
+    error in a movement's widget: report it with the picture it went with.
