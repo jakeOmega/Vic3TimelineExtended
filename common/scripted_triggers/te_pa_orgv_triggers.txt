@@ -133,25 +133,36 @@ te_pa_orgv_can_rally = {
 # Slice A2b: the Union's two armed verbs (§ 10.3): Sabotage of a firm's works, Assassinate of an employer
 # ---------------------------------------------------------------------------
 
-# Sabotage: Armed, a harsh company town's firm to strike at, a quarter's dues in its Funds.
+# Sabotage: Armed, a harsh company town's firm to strike at, a quarter's dues in its Funds; not while an amnesty's
+# pledge runs (§ 21.17: "while the pledge runs the organization takes no Armed verb"; A2b's review: its deal term holds
+# militancy down 25, which Grievance can outrun, so the stage alone did not keep the pledge).
 te_pa_orgv_can_sabotage = {
 	te_pa_orgv_kit_sabotage = yes
+	te_pa_osa_pledge_running = no
 	te_pa_orgv_affordable = yes
 	owner = { any_company = { te_pa_orgv_tgt_town = yes } }
 }
-# Assassinate (§ 10.3: "Armed; once in five years, a 10% chance at a turn where open"): Armed, five years since its last
-# attempt, a harsh company town's firm whose executive the engine does not hold immortal, a quarter's dues in its
-# Funds. The 10% roll is the verb's own (te_pa_orgv_do_assassinate), a fresh random, not te_pa_goal_chance_roll.
+# Assassinate (§ 10.3: "Armed; once in five years, a 10% chance at a turn where open"): Armed, no amnesty's pledge
+# running (as Sabotage), five years since its last attempt, a harsh company town's firm whose executive may be its
+# target, a quarter's dues in its Funds. The 10% roll is the verb's own (te_pa_orgv_do_assassinate), a fresh random, not
+# te_pa_goal_chance_roll.
 te_pa_orgv_can_assassinate = {
 	te_pa_orgv_kit_assassinate = yes
+	te_pa_osa_pledge_running = no
 	te_pa_orgv_v_assn <= te_pa_orgv_assn_since
 	te_pa_orgv_affordable = yes
 	owner = { any_company = { te_pa_orgv_tgt_assn = yes } }
 }
-# Company scope: a firm the Union's Assassinate may aim at, a harsh company town's with an executive who is not immortal.
+# Company scope: a firm the Union's Assassinate may aim at, a harsh company town's with an executive who is not immortal
+# and is neither a head of state nor his country's heir (A2b's review: a character may hold the executive's role with
+# another, and § 10.10 gives the ruler or the heir as a target to its carriers alone, never the Union).
 te_pa_orgv_tgt_assn = {
 	te_pa_orgv_tgt_town = yes
-	executive ?= { is_immortal = no }
+	executive ?= {
+		is_immortal = no
+		is_ruler_of_any_country = no
+		is_heir_of_own_country = no
+	}
 }
 # Country scope: Secret Police or one of its variants in force (Assassinate's chance, § 10.3: -15).
 te_pa_orgv_secret_police = {

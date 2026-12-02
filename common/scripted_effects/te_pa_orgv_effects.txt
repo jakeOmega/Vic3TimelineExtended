@@ -396,9 +396,12 @@ te_pa_orgv_do_sabotage = {
 # State scope, the struck firm's seat: te_pa_org_sabotaged for a year at the wing's reach (local te_pa_orgv_sm, 0.2 to
 # 1.5), as a rung of literals (a quarter's steps, each from the midpoint below it): a timed modifier's multiplier is read
 # again after the effect, so it reads no saved scope or local (scripting_best_practices.md, "A Timed Modifier's
-# `multiplier` Must Not Read a Saved Scope"). The one copy at a seat: the old removed first, behind its test.
+# `multiplier` Must Not Read a Saved Scope"). The one copy at a seat: the old removed first, behind its test. The state
+# keeps the country whose Union struck it (te_pa_st_sabot_by), so the state pulse ends the mark where the state changes
+# owner (te_pa_orgv_sabot_state_monthly; A2a's rule for a mark on a state, A2b's review).
 te_pa_orgv_sabot_mark = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged }
+	set_variable = { name = te_pa_st_sabot_by value = scope:te_pa_home }
 	if = {
 		limit = { local_var:te_pa_orgv_sm >= 1.375 }
 		add_modifier = { name = te_pa_org_sabotaged days = 365 multiplier = 1.5 }
@@ -421,6 +424,29 @@ te_pa_orgv_sabot_mark = {
 	}
 	else = {
 		add_modifier = { name = te_pa_org_sabotaged days = 365 multiplier = 0.25 }
+	}
+}
+
+# State scope, te_pa_state_monthly where a Sabotage marked the state (te_pa_st_sabot_by): the mark ends where the state
+# is no longer the struck country's (gone, or another's: as the strike's mark, te_pa_orgv_strike_ours), and its owner
+# field goes once the timed modifier has run out by itself.
+te_pa_orgv_sabot_state_monthly = {
+	if = {
+		limit = { NOT = { has_modifier = te_pa_org_sabotaged } }
+		remove_variable = te_pa_st_sabot_by
+	}
+	else_if = {
+		limit = {
+			trigger_if = {
+				limit = { exists = var:te_pa_st_sabot_by }
+				NAND = {
+					exists = owner
+					owner = var:te_pa_st_sabot_by
+				}
+			}
+		}
+		remove_modifier = te_pa_org_sabotaged
+		remove_variable = te_pa_st_sabot_by
 	}
 }
 

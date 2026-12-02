@@ -521,6 +521,9 @@ te_pa_org_terms_settle = {
 			post_notification = te_pa_osa_terms_yes
 		}
 	}
+	# A2b's review: an event option's path ends in its row's sync (the talks' events settle here), so the page shows
+	# the talks closed and the deal at once (A1's lesson)
+	hidden_effect = { te_pa_row_sync = yes }
 }
 # No deal: its line (VERB 384 it refuses the offer at once, 395 it walks away from the talks, 396 the government breaks
 # them off: te_pa_org_talks_break_off pays that one's costs), the talks closed, and a player's notice of its refusal
@@ -539,6 +542,8 @@ te_pa_org_terms_break = {
 			post_notification = te_pa_osa_terms_no
 		}
 	}
+	# A2b's review: the talks' Break Off ends here from an event option: its row synced, as the settlement's
+	hidden_effect = { te_pa_row_sync = yes }
 }
 
 # Lay Down Arms' and accepted terms' core (§ 10.2): the armed wing to 0, Underground if banned else Militant (WHY 5 a
@@ -940,13 +945,18 @@ te_pa_org_stage_notice = {
 # The country's month's end (§ 9.1, § 10.5, § 21.11): the one refresh site of the country's costs
 # ---------------------------------------------------------------------------
 
-# Country scope, te_pa_monthly after the month's steps: the refresh, only where an organization can be hosted or one of
-# its costs still stands (te_pa_gen_ma_any_hosted: every country on main since A2b hosts the labor movement).
+# Country scope, te_pa_monthly after the month's steps: the refresh, only where the country holds an organization
+# (te_pa_osa_any_org, one walk of its movements that stops at the first) or one of their costs or counts still stands.
+# A2b's review: since A2b hosts the labor movement on main, te_pa_gen_ma_any_hosted is always true, and this guard was
+# it, so the refresh (five walks of the movements, one of the groups and five modifiers removed) ran every month in
+# every country, most of which hold no Union.
 te_pa_osa_month_end = {
 	if = {
 		limit = {
 			OR = {
-				te_pa_gen_ma_any_hosted = yes
+				te_pa_osa_any_org = yes
+				has_variable = te_pa_c_armed_n
+				has_variable = te_pa_c_banned_n
 				has_variable = te_pa_c_emergency
 				has_variable = te_pa_c_violence
 				has_variable = te_pa_c_ban_legit
@@ -1039,7 +1049,9 @@ te_pa_osa_refresh = {
 				te_pa_on = yes
 				te_pa_osa_sweeps_running > 0
 			}
-			set_variable = { name = te_pa_c_sweep_auth value = te_pa_osa_sweeps_running }
+			# A2b's review: the authority held, 100 a Sweep (te_pa_osa_sweep_auth_total); the modifier carries 1, so the
+			# count alone held 1 a Sweep, a hundredth of what the button's hover and § 10.5 say
+			set_variable = { name = te_pa_c_sweep_auth value = te_pa_osa_sweep_auth_total }
 			add_modifier = { name = te_pa_osa_sweep_auth multiplier = var:te_pa_c_sweep_auth }
 		}
 		else = {
@@ -1349,8 +1361,15 @@ te_pa_org_ai_open = {
 te_pa_osa_teardown = {
 	# Organizations A2a: the Union's strikes' state modifiers (te_pa_orgv_effects.txt).
 	te_pa_orgv_teardown = yes
-	# Organizations A2b: the firms' teardown cleared the declared move (te_pa_actions_teardown); a petition an
-	# organization had under way goes with it, its marks with it. Its pledge and talks keep their stamps, as every record.
+	# Organizations A2b: a petition an organization had under way goes, as a firm's does (te_pa_actions_teardown), its
+	# marks with it. The firms' teardown clears the country's slot only where a firm holds it (te_pa_move_firm), so the
+	# organization's (te_pa_move_org) is cleared here: left, it ran on at the rule's return with its ask gone, and its
+	# answer (an AI government's by its lean) paid a refusal's or a stand-aside's costs for nothing (A2b's review). Its
+	# pledge and talks keep their stamps, as every record.
+	if = {
+		limit = { has_variable = te_pa_move_org }
+		te_pa_move_clear = yes
+	}
 	if = {
 		limit = { te_pa_gen_ma_any_hosted = yes }
 		every_political_movement = {

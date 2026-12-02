@@ -165,12 +165,15 @@ te_pa_org_talks_ask_lift = {
 	value = 0
 	if = { limit = { has_variable = te_pa_org_banned } value = te_pa_ml_repress_banned }
 }
+# Not while the law is being enacted (A2b's review: as the petition's Demand, te_pa_orgv_can_demand; otherwise a deal
+# pledged a law already on its way, and its keeping paid the government Favor 30 for an enactment it had begun anyway).
 te_pa_org_talks_ask_demand = {
 	value = 0
 	if = {
 		limit = {
 			has_variable = te_pa_org_demand
 			te_pa_gen_od_open = { VAR = te_pa_org_demand }
+			NOT = { te_pa_gen_od_enacting = { VAR = te_pa_org_demand } }
 		}
 		value = te_pa_org_terms_demand
 	}
@@ -218,10 +221,13 @@ te_pa_org_talks_next = {
 	value = te_history_month_index
 	add = 1
 }
-# An AI government's weight (mine, within § 10.8's order): it accepts the asks whole where no more than one governing
-# group stands against its Demand's law (the approval the settlement costs, -3 a hostile group for five years, a cost a
-# government bears where one group pays it), and otherwise counters once, dropping the Demand.
-te_pa_org_talks_ai_hostile_most = 1
+# An AI government's weight (mine, within § 10.8's order): it accepts the asks whole where no governing group stands
+# against its Demand's law, and otherwise counters once, dropping the Demand. A2b's review: the builder's 1 let an AI
+# government pledge a law one of its own groups opposes, which it would seldom pass in two years, and break the pledge
+# (Grievance +1, Favor -30, and its next terms worth 20 less for ten years); the AI keeps the pledges it gives (A1's
+# lesson), as its answer to a petition's Demand does (te_pa_org_pt_ai_answer: its governing groups' stance above 0), and
+# its Recognition lean reads the same count at 0 (te_pa_org_pt_ai_lean).
+te_pa_org_talks_ai_hostile_most = 0
 te_pa_org_talks_hostile_n = { value = te_pa_org_pt_demand_hostile_n }
 
 # ---------------------------------------------------------------------------

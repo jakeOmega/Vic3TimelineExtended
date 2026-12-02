@@ -1037,8 +1037,10 @@ te_pa_pat_part_one = {
 		remove_variable = te_pa_cm_stage
 	}
 	remove_variable = te_pa_cm_part_units
-	# Organizations A2a: an organization's money goes whole to its own group (its secret part since A2b, uncounted here); what it bought is counted on its country by group (te_pa_pom_<group>), not on its record,
-	# so the Politics section's shares add up with it (te_pa_pv_firms) and its record holds no firm's field.
+	# Organizations A2a: an organization's money goes whole to one group (its own, or since A2b the one a request of the
+	# government's names); what its open part bought is counted on its country by group (te_pa_pom_<group>; its secret
+	# part, A2b's, is not), not on its record, so the Politics section's shares add up with it (te_pa_pv_firms) and its
+	# record holds no firm's field.
 	if = {
 		limit = { te_pa_is_ma = no }
 		if = {
@@ -1054,8 +1056,8 @@ te_pa_pat_part_one = {
 
 # pa7. Company scope, an organization (a political movement), a part staged: its open money's units onto its
 # country's total of what the organizations gave the group (te_pa_pom_<group>), which fades with the group's total and
-# on the same day (te_pa_pat_quarter_one). The Politics section's hover gives it as one line, "its own group"
-# (te_pa_pv_org): an organization's money goes nowhere else.
+# on the same day (te_pa_pat_quarter_one). The Politics section's hover gives it as one line (te_pa_pv_org): an
+# organization's money goes to its own group, or since A2b where a request of the government's sends it.
 te_pa_pom_add_one = {
 	if = {
 		limit = { te_pa_cm_part_open_units_value > 0 }

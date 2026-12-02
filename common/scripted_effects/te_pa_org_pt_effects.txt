@@ -134,29 +134,30 @@ te_pa_org_pt_declare = {
 
 # Country scope, te_pa_move_monthly while an organization's petition runs (scope:te_pa_home the country): a month off
 # the countdown and its row; at 0 its end. One whose organization is gone, is no longer this country's, or is frozen in
-# its movement's uprising lapses (nothing lands on a frozen organization).
+# its movement's uprising lapses (nothing lands on a frozen organization). Written as the held case first, its guard
+# and its read in one AND (A2b's review: a multi-child NOT reads every child, so its exists guarded nothing and a
+# movement the engine had deleted, a revolution's winner's inherited petition, logged at the read; scripting best
+# practices, "Write NOR or NAND, Never a Multi-Child NOT").
 te_pa_org_pt_monthly = {
 	if = {
 		limit = {
-			NOT = {
-				exists = var:te_pa_move_org
-				var:te_pa_move_org = {
-					has_variable = te_pa_init
-					te_pa_osa_is_org = yes
-					owner ?= scope:te_pa_home
-					te_pa_org_frozen = no
-				}
+			exists = var:te_pa_move_org
+			var:te_pa_move_org = {
+				has_variable = te_pa_init
+				te_pa_osa_is_org = yes
+				owner ?= scope:te_pa_home
+				te_pa_org_frozen = no
 			}
 		}
-		te_pa_org_pt_lapse = yes
-	}
-	else = {
 		change_variable = { name = te_pa_move_months add = -1 }
 		var:te_pa_move_org = { te_pa_row_sync = yes }
 		if = {
 			limit = { var:te_pa_move_months <= 0 }
 			te_pa_org_pt_close = yes
 		}
+	}
+	else = {
+		te_pa_org_pt_lapse = yes
 	}
 }
 
@@ -271,12 +272,20 @@ te_pa_org_pt_suspend = {
 	save_scope_as = te_pa_org_gone_mv
 	owner ?= {
 		save_scope_as = te_pa_home
+		# exists first: a petition or a candidacy inherited from a nation's movement the engine has deleted is a
+		# reference that logs when compared (A1's lesson); te_pa_org_pt_monthly lets such a petition lapse
 		if = {
-			limit = { var:te_pa_move_org ?= scope:te_pa_org_gone_mv }
+			limit = {
+				exists = var:te_pa_move_org
+				var:te_pa_move_org ?= scope:te_pa_org_gone_mv
+			}
 			te_pa_org_pt_lapse = yes
 		}
 		if = {
-			limit = { var:te_pa_move_ocand ?= scope:te_pa_org_gone_mv }
+			limit = {
+				exists = var:te_pa_move_ocand
+				var:te_pa_move_ocand ?= scope:te_pa_org_gone_mv
+			}
 			te_pa_move_cand_clear = yes
 		}
 	}
@@ -566,7 +575,11 @@ te_pa_org_talks_state = {
 	}
 	else = {
 		te_pa_org_talks_add = { A = 6 }
-		te_pa_org_talks_add = { A = 5 }
+		# A2b's review: only where it has convicted leaders to free (the posture's ask may be the larger with none)
+		if = {
+			limit = { te_pa_org_talks_ask_amnesty > 0 }
+			te_pa_org_talks_add = { A = 5 }
+		}
 	}
 }
 te_pa_org_talks_add = {
@@ -749,21 +762,38 @@ te_pa_org_talks_close = {
 }
 
 # Accepted terms' gains (te_pa_org_terms_settle): local te_pa_org_tk_<code> 1 for each ask the deal gives. While talks
-# run, the asks they kept; otherwise (Offer Terms with nothing to ask, a petition for Terms granted) its Demand where one
-# is open and recognition where the offer can give it, as A1b's offer.
+# run, the asks they kept that can still be given (A2b's review: an ask stated a month or two before may no longer
+# apply: its Demand's law since put in force or into enactment, which a pledge would turn into Favor for nothing; a
+# ban since imposed, under which recognition is not given unless the deal lifts it too; a ban since lifted); otherwise
+# (Offer Terms with nothing to ask, a petition for Terms granted) its Demand where one is open and recognition where the
+# offer can give it, as A1b's offer.
 te_pa_org_tk_set = {
 	if = {
 		limit = { te_pa_org_talks_running = yes }
 		if = {
-			limit = { te_pa_org_talks_keeps = { A = 1 } }
+			limit = {
+				te_pa_org_talks_keeps = { A = 1 }
+				te_pa_org_talks_ask_demand > 0
+			}
 			set_local_variable = { name = te_pa_org_tk_1 value = 1 }
 		}
 		if = {
-			limit = { te_pa_org_talks_keeps = { A = 2 } }
+			limit = {
+				te_pa_org_talks_keeps = { A = 2 }
+				te_pa_osa_recognizable = yes
+				NOT = { has_variable = te_pa_org_recog }
+				OR = {
+					NOT = { has_variable = te_pa_org_banned }
+					te_pa_org_talks_keeps = { A = 4 }
+				}
+			}
 			set_local_variable = { name = te_pa_org_tk_2 value = 1 }
 		}
 		if = {
-			limit = { te_pa_org_talks_keeps = { A = 4 } }
+			limit = {
+				te_pa_org_talks_keeps = { A = 4 }
+				has_variable = te_pa_org_banned
+			}
 			set_local_variable = { name = te_pa_org_tk_4 value = 1 }
 		}
 		if = {

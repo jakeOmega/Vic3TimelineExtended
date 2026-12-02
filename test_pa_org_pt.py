@@ -323,8 +323,9 @@ class TalksTest(unittest.TestCase):
                                     ("else_if", ["te_pa_org_talks_counter"]), ("else", ["te_pa_org_talks_break_off"])])
         ai = one_line(PT_EFFECTS, "te_pa_org_talks_ai")
         self.assertLess(ai.index("te_pa_org_talks_foe_governs = yes"), ai.index("te_pa_org_talks_ai_accepts = yes"))
-        self.assertEqual(fig("te_pa_org_talks_ai_hostile_most"), 1)
-        # it accepts whole where its Demand is not asked, or few governing groups stand against the law
+        # A2b's review: no governing group against the law, so an AI government keeps the pledge it gives (A1's lesson)
+        self.assertEqual(fig("te_pa_org_talks_ai_hostile_most"), 0)
+        # it accepts whole where its Demand is not asked, or no governing group stands against the law
         accepts = one_line(PT_TRIGGERS, "te_pa_org_talks_ai_accepts")
         self.assertIn("NOT = { te_pa_org_talks_keeps = { A = 1 } }", accepts)
         self.assertIn("te_pa_org_talks_hostile_n <= te_pa_org_talks_ai_hostile_most", accepts)
@@ -399,9 +400,15 @@ class ArmedVerbTest(unittest.TestCase):
     def test_at_armed_alone(self):
         for verb in ("sabotage", "assassinate"):
             self.assertEqual(one_line(ORGV_TRIGGERS, f"te_pa_orgv_kit_{verb}").strip(" {}"), "te_pa_v_stage = 4")
+            # A2b's review: and never while an amnesty's pledge runs (§ 21.17: no Armed verb under the pledge)
+            self.assertIn("te_pa_osa_pledge_running = no", one_line(ORGV_TRIGGERS, f"te_pa_orgv_can_{verb}"))
 
     def test_the_executive_is_mortal_and_let_go_first(self):
-        self.assertIn("is_immortal = no", one_line(ORGV_TRIGGERS, "te_pa_orgv_tgt_assn"))
+        target = one_line(ORGV_TRIGGERS, "te_pa_orgv_tgt_assn")
+        self.assertIn("is_immortal = no", target)
+        # A2b's review: never a head of state or an heir (§ 10.10 gives them to its carriers alone, not the Union)
+        self.assertIn("is_ruler_of_any_country = no", target)
+        self.assertIn("is_heir_of_own_country = no", target)
         kill = block(ORGV_EFFECTS, "te_pa_orgv_assn_kill")
         self.assertLess(kill.index("te_pa_exec"), kill.index("kill_character"))
 
@@ -594,6 +601,85 @@ class PlaytestTest(unittest.TestCase):
                 self.assertIsNotNone(entry)
                 self.assertIn(words, entry.group(1))
         self.assertIn("org_assassin_exec", source)
+
+
+# ---------------------------------------------------------------------------
+# The break-it review's fixes (A2b's review, 2026-12-02)
+# ---------------------------------------------------------------------------
+
+
+class ReviewTest(unittest.TestCase):
+    def test_the_rule_off_clears_an_organizations_petition(self):
+        # te_pa_actions_teardown clears the slot only where a firm holds it (te_pa_move_firm); an organization's petition
+        # (te_pa_move_org) ran on at the rule's return with its ask gone, and an AI government's answer paid a
+        # refusal's or a stand-aside's costs for nothing
+        actions = one_line("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_actions_teardown")
+        self.assertIn("if = { limit = { has_variable = te_pa_move_firm } te_pa_move_clear = yes }", actions)
+        teardown = one_line(OSA_EFFECTS, "te_pa_osa_teardown")
+        self.assertIn("if = { limit = { has_variable = te_pa_move_org } te_pa_move_clear = yes }", teardown)
+        self.assertIn("te_pa_drop = { VAR = te_pa_move_org }", one_line(MOVES_EFFECTS, "te_pa_move_clear"))
+
+    def test_the_month_end_refresh_runs_only_where_there_is_an_organization_or_a_cost(self):
+        # te_pa_gen_ma_any_hosted is always true on main since A2b: as the guard, it ran the refresh in every country
+        guard = one_line(OSA_EFFECTS, "te_pa_osa_month_end")
+        self.assertNotIn("te_pa_gen_ma_any_hosted", guard)
+        self.assertTrue(guard.strip().startswith("if = { limit = { OR = { te_pa_osa_any_org = yes "), guard)
+        refresh = block(OSA_EFFECTS, "te_pa_osa_refresh")
+        # every country variable or modifier the refresh clears where nothing holds it keeps the guard open
+        for var in sorted(set(re.findall(r"te_pa_drop = \{ VAR = (te_pa_c_\w+) \}", refresh))
+                          | set(re.findall(r"remove_variable = (te_pa_c_\w+)", refresh))):
+            if var == "te_pa_c_em_none_since":  # only while Emergency Measures stand (te_pa_c_emergency)
+                continue
+            with self.subTest(var=var):
+                self.assertIn(f"has_variable = {var}", guard)
+
+    def test_a_petitions_month_reads_its_organization_behind_its_guard(self):
+        # no multi-child NOT (scripting best practices: it reads every child, so its exists guarded nothing)
+        month = one_line(PT_EFFECTS, "te_pa_org_pt_monthly")
+        self.assertNotIn("NOT = { exists", month)
+        self.assertTrue(month.strip().startswith("if = { limit = { exists = var:te_pa_move_org var:te_pa_move_org = {"),
+                        month)
+        suspend = one_line(PT_EFFECTS, "te_pa_org_pt_suspend")
+        for var in ("te_pa_move_org", "te_pa_move_ocand"):
+            self.assertIn(f"exists = var:{var} var:{var} ?= scope:te_pa_org_gone_mv", suspend)
+
+    def test_a_sabotage_ends_with_its_states_owner(self):
+        mark = one_line(ORGV_EFFECTS, "te_pa_orgv_sabot_mark")
+        self.assertIn("set_variable = { name = te_pa_st_sabot_by value = scope:te_pa_home }", mark)
+        state = one_line(ORGV_EFFECTS, "te_pa_orgv_sabot_state_monthly")
+        self.assertIn("remove_modifier = te_pa_org_sabotaged", state)
+        self.assertIn("owner = var:te_pa_st_sabot_by", state)
+        pulse = one_line("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_state_monthly")
+        self.assertIn("if = { limit = { has_variable = te_pa_st_sabot_by } te_pa_orgv_sabot_state_monthly = yes }",
+                      pulse)
+
+    def test_the_talks_give_only_what_can_still_be_given(self):
+        # its Demand: not a law already being enacted, as the petition's (te_pa_orgv_can_demand)
+        self.assertIn("NOT = { te_pa_gen_od_enacting = { VAR = te_pa_org_demand } }",
+                      one_line(PT_VALUES, "te_pa_org_talks_ask_demand"))
+        self.assertIn("NOT = { te_pa_gen_od_enacting = { VAR = te_pa_org_demand } }",
+                      one_line(PT_TRIGGERS, "te_pa_orgv_can_demand"))
+        tk = one_line(PT_EFFECTS, "te_pa_org_tk_set")
+        self.assertIn("te_pa_org_talks_keeps = { A = 1 } te_pa_org_talks_ask_demand > 0", tk)
+        # recognition not given to a banned organization unless the deal lifts the ban
+        self.assertIn("OR = { NOT = { has_variable = te_pa_org_banned } te_pa_org_talks_keeps = { A = 4 } }", tk)
+        self.assertIn("te_pa_org_talks_keeps = { A = 4 } has_variable = te_pa_org_banned", tk)
+
+    def test_the_amnesty_is_asked_only_for_convicted_leaders(self):
+        state = one_line(PT_EFFECTS, "te_pa_org_talks_state")
+        tail = state[state.index("else = { te_pa_org_talks_add = { A = 6 }"):]
+        self.assertIn("if = { limit = { te_pa_org_talks_ask_amnesty > 0 } te_pa_org_talks_add = { A = 5 } }", tail)
+
+    def test_a_sweep_holds_its_hundred_authority(self):
+        # the modifier carries 1 (country_authority_cost_add); the multiplier is the total, 100 a Sweep (§ 10.5), not
+        # the count of Sweeps
+        self.assertIn("country_authority_cost_add = 1", block("common/static_modifiers/te_pa_modifiers.txt",
+                                                               "te_pa_osa_sweep_auth"))
+        refresh = one_line(OSA_EFFECTS, "te_pa_osa_refresh")
+        self.assertIn("set_variable = { name = te_pa_c_sweep_auth value = te_pa_osa_sweep_auth_total }", refresh)
+        total = one_line("common/script_values/te_pa_osa_values.txt", "te_pa_osa_sweep_auth_total")
+        self.assertIn("multiply = te_pa_osa_sweep_authority", total)
+        self.assertEqual(fig("te_pa_osa_sweep_authority"), 100)
 
 
 if __name__ == "__main__":
