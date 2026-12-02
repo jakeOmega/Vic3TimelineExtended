@@ -6605,6 +6605,21 @@ compares a line's actor before its kind or a firm-only verb, or its target befor
 wrapper's `THIS` (§ "`change_appeasement`'s `appeasement_special_events_*` Factor Names the Event, Not the Sign")
 was the same error.
 
+## `is_strongest_ig_in_government` Logs on a Group Outside Government: Test `is_in_government` First (Read in Game, 2026-12-02)
+
+`is_strongest_ig_in_government = yes` on an interest group that is not in government is not a quiet false: each
+evaluation logs `Error: is_strongest_ig_in_government trigger [ Scoped IG cannot be the strongest IG in government,
+because it is not in the government! ]`. Private Actors' AI posture for an organization (`te_pa_org_ai_posture` in
+`te_pa_osa_effects.txt`) asked it of the group the movement influences most, once an organization's turn, and logged
+nine lines in two game months of one session (2026-12-02), one for every organization whose group was out of
+government; a long run logs thousands. Put `is_in_government = yes` before it in the same scope (a limit stops at its
+first false line), as vanilla does wherever it asks (`any_interest_group = { is_in_government = yes
+is_strongest_ig_in_government = yes ... }` in `00_victoria_on_revolution_effects.txt` and `independence.txt`;
+`ig:ig_landowners ?= { is_in_government = yes ... }` in `06_economic_regeneration.txt`; a `trigger_if` on it in
+`02_vargas.txt`). The mod's other uses, the Cultural Hegemony triggers `ch_government_led_by_*`, already carry the guard.
+`test_pa_osa.py` (`test_the_strongest_is_asked_only_of_a_group_in_government`) fails on a use in `common/` or `events/`
+without it.
+
 ## A mesh's texture is found by file name anywhere under `gfx/models/`, so a mod texture needs a name vanilla doesn't use
 
 An `.asset`'s `texture_diffuse = "x.dds"` is not a path relative to the asset: vanilla's destroyer asset
