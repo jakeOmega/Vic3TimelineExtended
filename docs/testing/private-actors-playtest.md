@@ -3036,7 +3036,7 @@ at `c0e7975fa`). Each says what was seen and where; an item is closed by a readi
     an organization's row its name over two lines in place of the movement's lore line (the movement stays on the
     name's hover and the icon's); for the stage, move the movement row's bars 12 left of the firms' or take the room
     from the name. A1b's own text in the row, the chips, fits: the condition cell is 134 for "Recognized, Pledge"
-    (129.7).
+    (129.7). Laid out in A2b (#2284): to read again under item 520.
 469. **The militancy hover's colors read the wrong way round.** Its terms that raise militancy were drawn green and
     the one that lowers it (Favor, -0.5) red (`crop_14_hover_militancy.png`, item 457). Militancy is a figure the
     government whose tab this is would rather see fall, so a term that raises it is bad news to the reader: green is
@@ -3267,7 +3267,7 @@ money buys momentum (item 497): read 492 to 496 in another country or after the 
 498. **The fade, and the read's self-check.** Advance a year: each group's total fades, and the shares in its hover
     hold. `debug.log` holds one `TE_SELF_CHECK OK owners_read pops=` line with `pops` above 0 (the Self-checks table).
 
-### Organizations A2b: the petitions, the law pledge, the talks, Call Off the Strike, Sabotage and Assassinate (items 506 to 508; 2026-12-02)
+### Organizations A2b: the petitions, the law pledge, the talks, Call Off the Strike, Sabotage and Assassinate (items 506 to 520; 2026-12-02)
 
 Slice A2b of the organizations design (private_actors.md § Organizations, "The petitions" to "The Union's armed
 verbs", and the shared requests and secret campaign money after them). With A2b merged the labor movement is hosted on
@@ -3370,3 +3370,10 @@ last (`pa7a2b_armed` takes the Union to Armed). 515 takes a second session or th
     round N". The section is gone when none of the three is. The Funds hover reads "Funds: £N, X% of capacity. The
     capacity is 5 years' worth of its dues, at today's rate, and is where the bar ends." The owner looks at the section
     and the hover.
+520. **The organization's row, laid out again (item 468).** Its own name ("Union of Trades", no country's adjective)
+    sits over up to two lines in the name's cell, with no ellipsis: "Workers' Defense Corps" and "Trades Confederation"
+    wrap. Its stage over "Militancy N" now sits in the second cell, where "Underground" and "In the Uprising" are
+    whole; in the slot right of the bars sit its chips a word a line ("Recognized," over "Pledge"), or with none its
+    movement's condition ("Weakening"), whose hover gives the dues. The name's hover begins with the full name, the
+    country's adjective in front. The four bars line up with the firms' rows. Read in the narrow layout and the
+    full-screen one; the owner says whether the layout reads better than A1a's.
