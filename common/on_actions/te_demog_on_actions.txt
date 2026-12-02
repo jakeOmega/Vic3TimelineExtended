@@ -96,6 +96,9 @@ te_demog_country_yearly_on_action = {
 		# phase 3's event wave: at most one of its yearly events, after the census whose figures it reads (Full only;
 		# te_demog_wave_effects.txt)
 		te_demog_wave_yearly = yes
+		# A Report on Social Insurance, on its own clock and hold, after the wave so a year one of its events fired
+		# waits (#2234; te_demog_wave_effects.txt)
+		te_demog_health_report_yearly = yes
 	}
 }
 

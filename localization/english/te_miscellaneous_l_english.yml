@@ -9650,6 +9650,8 @@
  te_demog_wave_dividend_schools_desc:0 "The demographic dividend spent on schools: more children reach a classroom, at the cost of a larger Ministry of Education."
  te_demog_wave_family_care:0 "Daughters at Home"
  te_demog_wave_family_care_desc:0 "With no pension, the old live with their children, and many daughters stay home to care for them instead of working."
+ te_demog_wave_health_shelved:0 "Social Insurance Shelved"
+ te_demog_wave_health_shelved_desc:0 "We filed the commission's report on social insurance without acting on it."
  te_demog_wave_immortal_heirs:0 "Support for the Next Generation"
  te_demog_wave_immortal_heirs_desc:0 "Families are paid to raise children, so that a society that no longer dies still has a next generation."
  te_demog_wave_immortal_licences:0 "Birth Licenses"

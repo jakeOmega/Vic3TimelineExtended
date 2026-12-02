@@ -930,7 +930,12 @@ Ministry of Health, in incorporated states only, up to four in five people under
 Charity Hospitals, nine in ten under Private Health Insurance and everyone
 under Public Health Insurance. So a Public Health Insurance
 law does little before antibiotics, and medicine without a health system
-reaches less than half the people. From Modern Vaccines, vaccination campaigns
+reaches less than half the people. Once any country has researched
+Antibiotics, a country under No Health System or Charity Hospitals is sent A
+Report on Social Insurance, which can pass Public or Private Health Insurance
+at once; it comes sooner when a neighbor's infants die far less often or after
+a war that cost a generation, and a shelved report returns no sooner than ten
+years on. From Modern Vaccines, vaccination campaigns
 and pharmacies carry medicine against infection to some of the rest, more where
 more people read. Sewers and safe milk cut infection in
 towns over decades, from Modern Sewerage a little and from Pasteurization
