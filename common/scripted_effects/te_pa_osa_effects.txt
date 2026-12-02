@@ -1063,7 +1063,11 @@ te_pa_org_ai_posture = {
 						var:te_pa_ig_gov ?= 1
 						te_pa_osa_open_stage = yes
 					}
-					var:te_pa_ma_ig ?= { is_strongest_ig_in_government = yes }
+					# is_in_government first: is_strongest_ig_in_government logs a script error on a group outside it.
+					var:te_pa_ma_ig ?= {
+						is_in_government = yes
+						is_strongest_ig_in_government = yes
+					}
 				}
 			}
 			te_pa_set_posture = { POSTURE = 1 VERB = 14 }

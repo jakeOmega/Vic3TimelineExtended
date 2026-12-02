@@ -22,7 +22,10 @@ or a branch hears of it here. Pinned:
   they had left;
 - te_pa_org_terms_value (§ 15's formula) at readings covering each term, accepted at 50;
 - the AI government's order (§ 15) as a table: its pairing with vanilla's suppression, and for each stage which
-  action it takes in each circumstance, the pledge and the authority gates included.
+  action it takes in each circumstance, the pledge and the authority gates included;
+- the AI's posture for an organization (§ 15) by stage and group, with is_in_government tested before
+  is_strongest_ig_in_government (which logs a script error on a group outside government), here and in every use in
+  common/ and events/.
 
 Run: .venv/bin/python -m pytest test_pa_osa.py -q
 """
@@ -30,6 +33,7 @@ Run: .venv/bin/python -m pytest test_pa_osa.py -q
 import itertools
 import json
 import math
+import re
 import unittest
 from pathlib import Path
 
@@ -756,6 +760,142 @@ class AiTableTest(unittest.TestCase):
         self.assertIn("has_variable = te_pa_org_ai_supp", let_go)
         self.assertIn("te_pa_free_authority < 0", let_go)
         self.assertEqual(OsaEval({}).value("te_pa_osa_ai_supp_authority"), 100)
+
+
+# The AI posture's leaf conditions (te_pa_org_ai_posture), from a circumstance: the stage, whether the movement has a
+# group it influences (te_pa_ma_ig set), whether that group is in government (te_pa_ig_gov is set from the same live
+# read each turn) and whether it is the strongest there.
+POSTURE_LEAVES = {
+    "var:te_pa_ig_gov ?= 1": lambda c: c["has_ig"] and c["in_gov"],
+    "te_pa_osa_open_stage = yes": lambda c: c["stage"] <= 2,
+    "te_pa_osa_hidden_stage = yes": lambda c: c["stage"] >= 3,
+}
+
+
+def posture_holds(key, op, v, c, log) -> bool:
+    """One line of the posture's limits, as the engine evaluates it: a limit stops at its first false line, and
+    is_strongest_ig_in_government on a group outside government logs a script error (read in game, 2026-12-02)."""
+    if key in ("OR", "AND"):
+        lines = list(items(v))
+        test = any if key == "OR" else all
+        return test(posture_holds(*x, c, log) for x in lines)
+    if key == "NOT":
+        lines = list(items(v))
+        assert len(lines) == 1, lines
+        return not posture_holds(*lines[0], c, log)
+    if key == "var:te_pa_ma_ig" and op == "?=":
+        if not c["has_ig"]:
+            return False
+        for k, _o, x in items(v):
+            if k == "is_in_government":
+                ok = c["in_gov"] == (x == "yes")
+            elif k == "is_strongest_ig_in_government":
+                if not c["in_gov"]:
+                    log.append(c)
+                    ok = False
+                else:
+                    ok = c["strongest"] == (x == "yes")
+            else:
+                raise AssertionError(f"a line the posture model does not read: {k}")
+            if not ok:
+                return False
+        return True
+    line = ser(key, op, v)
+    assert line in POSTURE_LEAVES, f"a posture condition the model does not read: {line}"
+    return POSTURE_LEAVES[line](c)
+
+
+def model_posture(c) -> int:
+    """§ 15: Favored where its group is in government and it is Moderate or Militant, or where its group is the
+    strongest in government; Restrained at Underground and Armed unless its group is in government; else Tolerated."""
+    governs = c["has_ig"] and c["in_gov"]
+    if (governs and c["stage"] <= 2) or (governs and c["strongest"]):
+        return 1
+    if c["stage"] >= 3 and not governs:
+        return -1
+    return 0
+
+
+def script_posture(c, log) -> int:
+    outer = effects()["te_pa_org_ai_posture"][1]
+    (_k, _o, ai), = [x for x in items(outer) if x[0] == "if"]
+    assert ser("limit", "=", next(x for k, _oo, x in items(ai) if k == "limit")) == \
+        "limit = { scope:te_pa_home = { is_ai = yes } }"
+    for key, _op, v in items(ai):
+        if key == "limit":
+            continue
+        limit = next((x for k, _oo, x in items(v) if k == "limit"), None)
+        if key == "else" or all(posture_holds(*x, c, log) for x in items(limit)):
+            (posture,) = [x["POSTURE"][1] for k, _oo, x in items(v) if k == "te_pa_set_posture"]
+            return int(posture)
+    raise AssertionError("no posture set")
+
+
+def strongest_unguarded(source: str) -> list:
+    """The lines of a file where is_strongest_ig_in_government is asked of a group not first tested with
+    is_in_government = yes: neither an earlier line of the same block nor the limit of the if / trigger_if around it."""
+    code = "\n".join(line.split("#", 1)[0] for line in source.splitlines())
+    guard = re.compile(r"\bis_in_government\s*=\s*yes\b")
+    out = []
+    for m in re.finditer(r"\bis_strongest_ig_in_government\b", code):
+        depth, i = 0, m.start()
+        while i > 0:
+            i -= 1
+            depth += {"}": 1, "{": -1}.get(code[i], 0)
+            if depth < 0:
+                break
+        segment = code[i + 1:m.start()]
+        flat, nested, d = [], [], 0
+        for ch in segment:
+            if ch == "{":
+                d += 1
+            (flat if d == 0 else nested).append(ch)
+            if ch == "}":
+                d -= 1
+        opener = code[:i].rstrip()
+        guarded = bool(guard.search("".join(flat))) or (
+            re.search(r"\b(trigger_if|if|else_if)\s*=$", opener) is not None
+            and re.search(r"\blimit\s*=\s*\{[^{}]*\bis_in_government\s*=\s*yes\b", segment) is not None)
+        if not guarded:
+            out.append(code.count("\n", 0, m.start()) + 1)
+    return out
+
+
+class AiPostureTest(unittest.TestCase):
+    def test_the_posture_by_stage_and_group(self):
+        for stage, has_ig, in_gov, strongest in itertools.product((1, 2, 3, 4), (False, True), (False, True),
+                                                                  (False, True)):
+            if strongest and not in_gov:
+                continue  # the strongest in government is in it
+            c = {"stage": stage, "has_ig": has_ig, "in_gov": in_gov, "strongest": strongest}
+            self.assertEqual(script_posture(c, []), model_posture(c), c)
+
+    def test_the_strongest_is_asked_only_of_a_group_in_government(self):
+        # The engine logs "Scoped IG cannot be the strongest IG in government, because it is not in the government!"
+        # at each is_strongest_ig_in_government on a group outside it (2026-12-02: nine lines in two game months, one
+        # an organization's turn): the posture tests is_in_government first, in the same scope.
+        for stage, has_ig, in_gov in itertools.product((1, 2, 3, 4), (False, True), (False, True)):
+            log = []
+            script_posture({"stage": stage, "has_ig": has_ig, "in_gov": in_gov, "strongest": False}, log)
+            self.assertEqual(log, [], "is_strongest_ig_in_government asked of a group outside government")
+        found = {}
+        for path in sorted((*ROOT.glob("common/**/*.txt"), *ROOT.glob("events/**/*.txt"))):
+            source = path.read_text(encoding="utf-8-sig", errors="replace")
+            if "is_strongest_ig_in_government" in source:
+                found[path.relative_to(ROOT).as_posix()] = strongest_unguarded(source)
+        self.assertIn(OSA_EFFECTS, found)
+        self.assertEqual({k: v for k, v in found.items() if v}, {},
+                         "test is_in_government = yes before is_strongest_ig_in_government, in the same scope")
+
+    def test_the_guard_finder(self):
+        self.assertEqual(strongest_unguarded("a = {\n\tig:x ?= { is_strongest_ig_in_government = yes }\n}"), [2])
+        self.assertEqual(strongest_unguarded("a = { is_in_government = yes is_strongest_ig_in_government = yes }"), [])
+        self.assertEqual(strongest_unguarded(
+            "a = { b = { is_in_government = yes } is_strongest_ig_in_government = yes }"), [1])
+        self.assertEqual(strongest_unguarded(
+            "trigger_if = { limit = { is_in_government = yes } is_strongest_ig_in_government = yes }"), [])
+        self.assertEqual(strongest_unguarded(
+            "a = { # is_in_government = yes\n is_strongest_ig_in_government = yes }"), [2])
 
 
 if __name__ == "__main__":
