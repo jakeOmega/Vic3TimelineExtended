@@ -60,8 +60,8 @@ NUMBERS = {
     # company owns, with no cap (the owner, 2026-12-02, on that rule: "I think this is good - it actually has a good
     # side effect in my view: the company buildings then net get a bonus and non-company buildings net get a loss,
     # which is an okay abstraction of monopoly power"), in proportion below 100 (te_pa_trust_values.txt). The
-    # generated te_pa_cartel_<type> modifiers carry cartel_cut_unit (a point of throughput) a building type, applied
-    # at the cut in points. Its rents add cartel_wealth to Wealth Concentration's economic laws term at strength 100
+    # generated te_pa_cut_<building type> modifiers (#2288: one a building type, summed over the country's cartels)
+    # carry cartel_cut_unit, a point of that type's throughput, applied at the cut in points. Its rents add cartel_wealth to Wealth Concentration's economic laws term at strength 100
     # (te_pa_cartel_rents_<type>; § 6.7: cartel rents feed it; country_wealth_concentration_economy_add, the sum
     # te_demog_wc_econ_term reads, which the antitrust laws already move by 5), times the cartel's ratio: the rents
     # follow the cut, its full cut over cartel_rents_ref (the cut every cartel took at strength 100 before pa7, which
