@@ -554,20 +554,41 @@ te_pa_org_terms_recog = 10
 te_pa_org_terms_vanguard = 10
 te_pa_org_terms_broke = 20
 te_pa_org_terms_line = 50
-# The offer's Demand: 15 where the offer takes up its Demand (a law pledge). Slice A2 builds the Demand's law pledge
-# and sets this; until then no offer takes it up, so it reads 0.
-te_pa_org_terms_demand_term = 0
-# 10 where the offer recognizes it (te_pa_osa_terms_recognizes: a Union, National or Reform organization not banned),
-# or it is already recognized.
+# The offer's Demand (slice A2b): 15 where the offer takes up its Demand (a law pledge, te_pa_org_pl_take). While talks
+# run (§ 10.8), where its Demand is among the asks the government has not dropped; before them (an AI government's
+# look ahead, the button's hover), where it has a Demand an offer would take up (te_pa_org_talks_ask_demand).
+te_pa_org_terms_demand_term = {
+	value = 0
+	if = {
+		limit = { te_pa_org_talks_running = yes }
+		if = {
+			limit = { te_pa_org_talks_keeps = { A = 1 } }
+			value = te_pa_org_terms_demand
+		}
+	}
+	else_if = {
+		limit = { te_pa_org_talks_ask_demand > 0 }
+		value = te_pa_org_terms_demand
+	}
+}
+# 10 where it is already recognized, or the offer recognizes it: while talks run, where recognition is among the asks
+# kept; before them, where an offer can recognize it (te_pa_osa_terms_recognizes: a Union, National or Reform
+# organization not banned).
 te_pa_org_terms_recog_term = {
 	value = 0
 	if = {
-		limit = {
-			OR = {
-				has_variable = te_pa_org_recog
-				te_pa_osa_terms_recognizes = yes
-			}
+		limit = { has_variable = te_pa_org_recog }
+		value = te_pa_org_terms_recog
+	}
+	else_if = {
+		limit = { te_pa_org_talks_running = yes }
+		if = {
+			limit = { te_pa_org_talks_keeps = { A = 2 } }
+			value = te_pa_org_terms_recog
 		}
+	}
+	else_if = {
+		limit = { te_pa_osa_terms_recognizes = yes }
 		value = te_pa_org_terms_recog
 	}
 }

@@ -273,6 +273,114 @@ Once you have Decline of Organized Religion and any embrace modifier, the
 Secularization Campaign decision appears. It removes all seven embrace modifiers
 at once, radicalizes Devout pops, and leaves the moderate modifiers in place.
 
+## Organizations and militancy
+
+With the Private Actors game rule on, a labor movement that reaches 3% support
+forms an **organization**: its country's Union, with a name such as the British
+Labor Assembly or the French Trades Council. It has a row in the Movements
+section of the Private Actors tab and a page in the Private Actors window, as a
+firm does (see [Private actors](03-economy.md#private-actors)). Other movements
+have no organization. The Private Actors rule pauses organizations when it is
+switched off, and they carry on from where they were when it is switched back
+on.
+
+<!-- screenshot: a Union's page in the Private Actors window, its stage, holdings and requests in view -->
+
+### Militancy and the four stages
+
+An organization stands at one of four stages: Moderate, Militant, Underground
+and Armed. Its **militancy**, 0 to 100, is read each quarter, and the hover on
+its row lists every part. Grievance, being shut out of power, a law it opposes
+being enacted, repression, outrage at bloodshed and hardship raise it. Its group
+in government, recognition, a deal with you, Favor and a Favored posture lower
+it. The terms are listed in [Organization
+details](18-appendix-social-movements.md#organization-details).
+
+| Stage | The Union reaches it at | What it does there |
+|---|---|---|
+| Moderate | | Petitions, campaigns, organizes and rallies in the open |
+| Militant | 30 | Strikes and boycotts too, and its Demand becomes an ultimatum; it no longer campaigns |
+| Underground | 55 | Closes its locals and works through secret cells; petitions only for terms |
+| Armed | 80 | Opens an armed wing; sabotages firms and may kill an employer |
+
+It rises a stage after two quarterly readings in a row at or above the next
+line, and falls back one after two readings below its own line less 10, once it
+has held its stage for a year. A ban keeps it at least Underground. When it goes
+underground or takes up arms, an event lets you answer at once, and a red alert
+stays on the top bar while one is armed. When its movement's revolution begins,
+the organization joins it and stands still until the war ends.
+
+Its holdings are its Union locals, its secret cells and its workers' militia,
+bought each quarter from its members' dues. Your speech and labor association
+laws cap the locals, and your police laws the hidden ones. You see a hidden
+holding's strength only for three years after it is exposed.
+
+### What a Union does
+
+Once a year the Union chooses an aim (its Demand, recognition, growth,
+resistance or labor's share; its page shows which) and takes one act toward it,
+paid from its Funds. Most acts press the firm whose harsh company town at home
+is the strongest.
+
+| Act | Stage | Does |
+|---|---|---|
+| Rally | Moderate, Militant | Extra attraction for its movement |
+| Campaign | Moderate | Campaign money for its interest group or that group's party |
+| Drive | Moderate to Underground | Pressure on the firm's company town |
+| Strike | Militant, or in secret when Underground | Less throughput at the firm's seat, and your Strike journal entry moves closer to a general strike |
+| Boycott | Militant | The firm loses Standing and Connections |
+| Assassinate | Armed | Rarely, and at most once in five years: an attempt on the firm's head |
+| Sabotage | Armed | The firm's strongest holding loses strength, and its seat's state produces less for a year |
+
+A secret act shows in your ledger with its author unknown until the cells or
+the wing that did it are exposed. A firm's strikebreaking, bloodshed and Send
+Troops anger the Union; welfare, arbitration and a labor case you win calm it.
+For a year after an armed Union sabotages or kills, you lose 2 Legitimacy.
+
+### Petitions from an organization
+
+The Union petitions you on the same terms as a firm, and one petition, a firm's
+or an organization's, runs at a time. It asks for one of three things:
+
+- Its Demand: your pledge that the labor law its movement most wants will be in
+  force within two years. Nothing enacts the law for you; a kept pledge earns
+  its Favor, a broken one costs Favor and Grievance.
+- Recognition, while it is Moderate or Militant.
+- Terms, while it is Underground or Armed: it disarms under a five-year amnesty,
+  with its Demand pledged and recognition given where they can be.
+
+A notification and an alert announce the petition, its page shows it with
+Grant, Stand Aside and Refuse, and its event comes six months later. Refusing
+costs Grievance, Connections and Favor, and a Union you stood aside on or
+refused waits five years to ask again.
+
+### Answering an organization
+
+Its page holds your posture toward it (Favored, Tolerated or Restrained, as for
+a firm), the requests you can buy with its Favor, and the state's actions. Each
+button is grayed with its reason and priced in its hover; the figures are in
+[Organization details](18-appendix-social-movements.md#organization-details).
+
+- Requests ask it to hold back: Industrial Truce, Call Off the Strike, Stand
+  Down on a law its movement opposes, Come Into the Open, Lay Down Arms. Back
+  This Law and Back the Groups in Government spend its campaign money on your
+  side instead. Past Moderate, what your Electoral Finance law will not let it
+  give openly goes in secret, and if that money is ever exposed the scandal is
+  yours.
+- Actions work against it: an inquiry, recognition or a ban, prosecution,
+  Sweeps, Emergency Measures while one is armed, and an offer of terms.
+
+An offer of terms opens talks. The Union states up to three asks; each round
+you accept them all, drop one, or break off, and it disarms under a five-year
+amnesty if it accepts. A prosecution, Sweep or ban while that amnesty runs
+breaks it.
+
+An AI government recognizes a Union whose group governs, bans a Militant one
+whose group is marginalized where the ban costs nothing, asks it to call off its
+strike while the Strike entry runs, and meets an armed Union with terms it would
+accept, failing that a Sweep or a prosecution. It pledges a law only where its
+governing groups favor it and none opposes it.
+
 ## What the Social Movements rule turns off
 
 With Social Movements Disabled, none of the five journal entries opens, so their

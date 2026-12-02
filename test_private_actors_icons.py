@@ -89,7 +89,14 @@ class PrivateActorsIconsTest(unittest.TestCase):
                 self.assertTrue(_tracked(path), f"{path} is not in the repository")
                 key = path[len(PA):-len(".dds")]
                 self.assertIn(key, ip.ICONS["pa"], f"{key} is not in icon_prompts.py's pa category")
-                self.assertIsInstance(ip.ICONS["pa"][key]["seed"], int, f"{key} has no pick")
+                entry = ip.ICONS["pa"][key]
+                # organizations A2b: an icon derived from others with no render of its own ("from", "marks") is
+                # picked when each icon it is built from is
+                sources = [entry["from"]] + [m["part"] for m in entry.get("marks", []) if "part" in m] \
+                    if "from" in entry else [f"pa/{key}"]
+                for source in sources:
+                    cat, src = source.split("/", 1)
+                    self.assertIsInstance(ip.ICONS[cat][src]["seed"], int, f"{key} has no pick ({source})")
 
     def test_the_overview(self):
         panel = _type_body(self.gui, "te_pa_overview_panel")

@@ -47,14 +47,16 @@ te_pa_orgv_reach_now = {
 # The goals' pressures (§ 10.6), 0 to 100, codes 301 to 308 (te_pa_orgv_choose_goal)
 # ---------------------------------------------------------------------------
 
-# 301 The Demand (§ 10.6): 40 + activism (its movement's radicalism, 0 to 1) x 60 while its movement has a most desired
-# law. Its petition is slice A2b's; until then the goal's first open verb is Campaign.
+# 301 The Demand (§ 10.6): 40 + activism (its movement's radicalism, 0 to 1) x 60 while its movement's most desired
+# law is one of ORG_DEMAND_LAWS (§ 21.5). Its first open verb is its petition (slice A2b's), then Campaign, then Rally.
 te_pa_p_o_demand_base = 40
 te_pa_p_o_demand_activism = 60
 te_pa_p_o_demand_value = {
 	value = 0
 	if = {
-		limit = { exists = most_desired_law }
+		# Slice A2b (§ 21.5): its movement's most desired law is one of its archetype's list (ORG_DEMAND_LAWS); a Demand
+		# whose law is not listed scores 0, and the goal passes to the next.
+		limit = { te_pa_gen_od_law_n > 0 }
 		value = te_pa_p_o_demand_base
 		add = { value = te_pa_org_activism_value multiply = te_pa_p_o_demand_activism }
 	}
@@ -355,3 +357,56 @@ te_pa_orgv_sc_gap = {
 	value = te_pa_orgv_sc_rise
 	subtract = te_pa_orgv_sc_expected
 }
+
+# ---------------------------------------------------------------------------
+# Slice A2b: the Union's two armed verbs (§ 10.3, § 21.1: the armed wing's reach scales both)
+# ---------------------------------------------------------------------------
+
+# Its armed wing's reach (strength / 50, 0.2 to 1.5), as its open body's and its network's.
+te_pa_org_reach_arm = {
+	value = te_pa_v_arm
+	divide = te_pa_orgv_rally_reach_div
+	min = te_pa_orgv_rally_reach_min
+	max = te_pa_orgv_rally_reach_max
+}
+# Readers (-1000 while unset): its last attempt on a life.
+te_pa_orgv_v_assn = { value = -1000 if = { limit = { has_variable = te_pa_org_assn_month } value = var:te_pa_org_assn_month } }
+
+# Sabotage (§ 10.3): the firm's strongest holding (its works: cartel, regulatory capture, press, company town,
+# laboratory; not its foundation, a charity whose state it writes) -15 times the wing's reach, never below 1 (the
+# holding is damaged, not taken: one at 0 could not be bought again, § 21.1), and te_pa_org_sabotaged at its seat for a
+# year (building_throughput_add -0.10 at the wing's reach: a timed modifier, its 365 days a literal, one copy, removed
+# before it is added again, te_pa_orgv_sabot_mark); a quarter's dues, secret.
+te_pa_orgv_sabot_cut = 15
+te_pa_orgv_sabot_floor = 1
+te_pa_orgv_sabot_cut_value = {
+	value = te_pa_orgv_sabot_cut
+	multiply = te_pa_org_reach_arm
+}
+# Assassinate (§ 10.3): once in five years, its own roll 10% at a turn where it is open; the attempt's chance 50, less
+# 5 a level of the Ministry of Home Affairs and 15 under Secret Police or a variant, times the wing's reach, 0 to 95.
+te_pa_orgv_assn_years_months = 60
+te_pa_orgv_assn_since = {
+	value = te_history_month_index
+	subtract = te_pa_orgv_assn_years_months
+}
+te_pa_orgv_assn_roll = 10
+te_pa_orgv_assn_base = 50
+te_pa_orgv_assn_home_affairs = 5
+te_pa_orgv_assn_police = 15
+te_pa_orgv_assn_max = 95
+te_pa_orgv_assn_chance = {
+	value = te_pa_orgv_assn_base
+	owner ?= {
+		subtract = { value = te_pa_org_home_affairs_level multiply = te_pa_orgv_assn_home_affairs }
+		if = {
+			limit = { te_pa_orgv_secret_police = yes }
+			subtract = te_pa_orgv_assn_police
+		}
+	}
+	min = 0
+	multiply = te_pa_org_reach_arm
+	max = te_pa_orgv_assn_max
+	round = yes
+}
+

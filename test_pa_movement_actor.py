@@ -699,8 +699,10 @@ class LedgerKindTest(unittest.TestCase):
         for field in ("te_pa_exec",):
             with self.subTest(field=field):
                 self.assertLess(attach.index(f"te_pa_drop = {{ VAR = {field} }}"), branch)
+                # the read through its wrapper (A2b's review: only where a mirror of the type is held or the
+                # movement carries a record's fields, te_pa_ma_mirror_read_held)
                 self.assertGreater(attach.index(f"te_pa_drop = {{ VAR = {field} }}"),
-                                   attach.index("te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_read }"))
+                                   attach.index("te_pa_gen_ma_type_do = { DO = te_pa_ma_mirror_read_held }"))
                 for name in ("te_pa_gen_ma_mirror_write", "te_pa_gen_ma_mirror_read", "te_pa_gen_ma_mirror_clear",
                              "te_pa_gen_ma_cw_restore"):
                     self.assertNotIn(field, block(GEN_EFFECTS, name))
@@ -782,19 +784,34 @@ class MovementGuiTest(unittest.TestCase):
             self.assertIn(at, row)
         self.assertIn("size = { 146 44 }", row)
         self.assertIn("size = { 134 44 }", row)
-        self.assertEqual(row.count("max_width = 134"), 3)
+        # the condition and dues of a movement's row, and an organization's stage and militancy (A2b's layout)
+        self.assertEqual(row.count("max_width = 134"), 4)
         from test_private_actors_tab import _Budget
         budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
         budget.setUpClass()
-        # The chips (A1b) in the dues line's place: the longest, "Recognized, Pledge", measures 129.7 in the game's
-        # EBGaramond-Medium at 17, under the cell's 134 (this budget's 8.5 a character and 10% would ask 168, so the
-        # measured figure is pinned by its length: a longer chip needs measuring again)
+        # An organization's row (A2b, play-test item 468), measured in the game's EBGaramond at 17 (2026-12-02), each
+        # pinned by its text, so a longer one needs measuring again (this budget's 8.5 a character and 10% asks more):
+        # its chips in the 88 slot a word a line, "Recognized," the widest at 82.0;
         longest = max((budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_")
                        and not k.endswith("_tt")), key=len)
         self.assertEqual(longest, "Recognized, Pledge")
+        chips = {budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_") and not k.endswith("_tt")}
+        self.assertEqual(max((w for c in chips for w in c.split()), key=len), "Recognized,")
+        # its stage in the 134 condition's cell, "In the Uprising" the widest at 103.2 (110.0 in bold);
+        stages = [budget.shown(k) for k in ("te_pa_org_stage_1", "te_pa_org_stage_2", "te_pa_org_stage_3",
+                                            "te_pa_org_stage_4", "te_pa_org_stage_cw")]
+        self.assertEqual(max(stages, key=len), "In the Uprising")
+        # and its own name in two lines of 146: the longest, "Workers' Defense Corps", wraps after "Workers' Defense"
+        # (116.7), and the widest on one line, "Trades Confederation", is 146.4, so it may take two
+        names = [budget.shown(f"te_pa_oname_{n}") for n in range(1, 9)]
+        self.assertEqual(max(names, key=len), "Workers' Defense Corps")
+        self.assertIn("text = \"te_pa_org_row_name\"", row)
+        self.assertIn("maximumsize = { 146 44 }", row)
+        self.assertIn("maximumsize = { 88 44 }", row)
         for key, width, font, number in (("te_pa_ma_row_dues", 134, "row", "999.9K"),
                                           ("te_pa_ma_row_dues_small", 134, "row", "999"),
-                                          ("te_pa_ma_cond_weakening", 134, "row", "99"),
+                                          ("te_pa_ma_cond_weakening", 88, "row", "99"),
+                                          ("te_pa_org_row_mil", 134, "row", "100"),
                                           ("te_pa_ma_roster_header", 130, "heading", "99"),
                                           ("te_pa_ma_l_dues", 136, "row", "99"),
                                           ("te_pa_ma_l_upkeep", 136, "row", "99"),

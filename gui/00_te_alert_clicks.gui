@@ -116,9 +116,10 @@ types te_alert_clicks {
 	### § The Window). As the state view's links open a tab: the tab, then the
 	### window. With a popup open the click never gets here (above). Also an
 	### organization Armed or gone Underground (Organizations A1b), whose
-	### Movements section lists each organization and its stage.
+	### Movements section lists each organization and its stage, and an
+	### organization's petition (Organizations A2b).
 	type te_alert_click_pa_tab = te_alert_click {
-		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_abroad_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_armed_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_underground_name' ) ) ) ) )]"
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_abroad_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_armed_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_underground_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_pt_pending_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_pt_due_name' ) ) ) ) ) ) )]"
 		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'private_actors' )]"
 		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
 	}

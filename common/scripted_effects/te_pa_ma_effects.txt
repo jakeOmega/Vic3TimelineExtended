@@ -6,9 +6,9 @@
 # quarter's firm steps, the movement's calls these two. They call only shared definitions and the movement's own
 # (te_pa_ma_values.txt, the generated te_pa_gen_ma_*), and write the record fields a firm's turn and quarter write, from
 # the movement's own readings (§ 7.2), so every shared reader reads a movement actor as it reads a firm. The host (S4,
-# § 7.4, at the foot of this file) makes a record on a movement of a hosted type (te_pa_gen_ma_hosted: none on main,
-# where private_actors_config.MA_HOSTED is empty and the debug switch te_pa_ma_debug_on is 0), so on main the sibling
-# walks find none.
+# § 7.4, at the foot of this file) makes a record on a movement of a hosted type (te_pa_gen_ma_hosted: on main the
+# labor movement alone, private_actors_config.MA_HOSTED since the organizations' slice A2b, with every type the
+# generator knows while the debug switch te_pa_ma_debug_on is 1), so on main the sibling walks find the Unions.
 #
 # The record's fields a firm's turn writes from its executive, its condition and its seat, a movement actor's turn
 # writes from these:
@@ -226,6 +226,25 @@ te_pa_ma_quarter_one = {
 # te_pa_row_sync), so a record whose movement disbands, or whose nation loses its movements to an uprising's win, waits
 # whole on the country (the owner, 2026-12-01: no decay, no expiry) until a movement of its type forms there again.
 
+# Political movement scope, te_pa_ma_attach through te_pa_gen_ma_type_do (MV its type's key): the mirror's read
+# (te_pa_gen_ma_mirror_read, about 170 fields, two reads each), only where there is something to read or to clear: the
+# country holds a mirror of the type (te_pa_mam_init_<type>, which every mirror write sets, the record's marker being
+# present at every write) or the movement still carries a record's fields from a suspend that wrote none
+# (te_pa_ma_born, the month every record was made, which the suspend leaves and only the read drops). A labor movement below the founding floor in a country that never
+# had a Union, every month in most of the world after A2b's flip, now reads one or two fields, not some 340 (A2b's
+# review, the coordinator's item 8).
+te_pa_ma_mirror_read_held = {
+	if = {
+		limit = {
+			OR = {
+				scope:te_pa_home = { has_variable = te_pa_mam_init_$MV$ }
+				has_variable = te_pa_ma_born
+			}
+		}
+		te_pa_gen_ma_mirror_read = { MV = $MV$ }
+	}
+}
+
 # Political movement scope, te_pa_monthly's movement walk (scope:te_pa_home its country): a movement of a hosted type
 # (te_pa_gen_ma_hosted) with no record. Its country's mirror for its type gives the record back where one is held
 # (te_pa_gen_ma_mirror_read), its month stamps moved on by the months it waited (te_pa_gen_ma_stamps_shift), as the
@@ -240,7 +259,7 @@ te_pa_ma_quarter_one = {
 # someone long dead), and one the movement still carries from an earlier record of its own goes too. Then its row. The two self-checks a restore reads are
 # inline: ma_mirror_round_trip (te_pa_ma_suspend arms it) and ma_revolution (te_pa_gen_ma_cw_restore marks the type).
 te_pa_ma_attach = {
-	te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_read }
+	te_pa_gen_ma_type_do = { DO = te_pa_ma_mirror_read_held }
 	# Organizations A1a, the founding floor (the organizations design § 6.1): a movement of a built type
 	# (te_pa_gen_org_built) with no record to restore gets a new one only once its support reaches
 	# te_pa_org_found_support (te_pa_org_may_found); below it nothing is written on it (the mirror's read above left it
