@@ -70,6 +70,9 @@ INDIA_1975 = scenario(sol=9, literacy=0.35, urban_share=0.2,
                       laws=frozenset({"law_charitable_health_system"}))
 
 
+# Public Health Insurance: since #2234 stage 3 the one health law whose access reaches 1 (P.ACCESS_CAP_BY_LAW)
+PUBLIC = frozenset({"law_public_health_insurance"})
+
 class TestFertility(unittest.TestCase):
     """§2.3's sketch table: the formula with plausible inputs."""
 
@@ -296,24 +299,42 @@ class TestMedicine(unittest.TestCase):
                                * (1 - P.LITERACY_INFECTION_WEIGHT * 0.35))
         self.assertAlmostEqual(m["chronic"], M.lerp_sol(11, 1.0, P.SOL_CHRONIC_AT_HIGH))
 
+    def test_reach_needs_vaccines_and_readers(self):
+        """#2234 stage 3 (spec § 4.4): infection's medicine reaches past formal care as far as reach, Modern Vaccines'
+        line x literacy: 1 - treatment x (access + (1 - access) x reach). Infection only."""
+        inp = M.Inputs(literacy=0.5, mods={P.REACH_TYPE: 0.25, P.ACCESS_TYPE: 0.0,
+                                           P.TREATMENT_TYPE["infection"]: 0.8})
+        self.assertAlmostEqual(M.reach(inp), 0.125)
+        # access 0.4: 1 - 0.8 x (0.4 + 0.6 x 0.125) = 0.62
+        self.assertAlmostEqual(M.medicine(inp, "infection"), 0.62)
+        self.assertAlmostEqual(M.medicine(inp, "chronic"), 1 - 0.4 * M.medicine_targets(inp)["chronic"])
+        self.assertAlmostEqual(M.reach(M.Inputs(literacy=0.5, mods={P.REACH_TYPE: 5.0})), 0.5, msg="the type at most 1")
+        self.assertEqual(M.reach(M.Inputs(literacy=0.9)), 0.0, "no vaccines, no reach")
+        # the drifted access, where the step holds it
+        held = dataclasses.replace(inp, medicine={"access": 0.5, "infection": 0.8, "maternal": 0.0, "chronic": 0.0})
+        self.assertAlmostEqual(M.medicine(held, "infection"), 1 - 0.8 * (0.5 + 0.5 * 0.125))
+
     def test_treatment_reaches_only_as_far_as_access(self):
         mods = {P.TREATMENT_TYPE["infection"]: 0.8}
         self.assertAlmostEqual(M.medicine(M.Inputs(mods=mods), "infection"), 1 - P.BASE_ACCESS * 0.8)
-        self.assertAlmostEqual(M.medicine(M.Inputs(mods={**mods, P.ACCESS_TYPE: 1.0}), "infection"), 1 - 0.8)
+        self.assertAlmostEqual(M.medicine(M.Inputs(mods={**mods, P.ACCESS_TYPE: 1.0}, laws=PUBLIC), "infection"), 1 - 0.8)
+        # #2234 stage 3: without Public Health Insurance access stops at P.ACCESS_CAP_OTHER
+        self.assertAlmostEqual(M.medicine(M.Inputs(mods={**mods, P.ACCESS_TYPE: 1.0}), "infection"),
+                               1 - P.ACCESS_CAP_OTHER * 0.8)
 
     def test_access_without_treatment_does_nothing(self):
         self.assertEqual(M.medicine(M.Inputs(mods={P.ACCESS_TYPE: 0.6}), "maternal"), 1.0)
 
     def test_caps_hold(self):
         mods = {P.ACCESS_TYPE: 5.0, P.TREATMENT_TYPE["chronic"]: 5.0}
-        self.assertAlmostEqual(M.medicine(M.Inputs(mods=mods), "chronic"), 1 - P.TREATMENT_CAP["chronic"])
+        self.assertAlmostEqual(M.medicine(M.Inputs(mods=mods, laws=PUBLIC), "chronic"), 1 - P.TREATMENT_CAP["chronic"])
 
     def test_adults_infection_takes_medicine_twice(self):
         """#1045: infection at 15-64 x (1 - weight x access x treatment) more; infants, children and the old, and every
         other cause, keep their rates; with no treatment the factor is 1."""
         self.assertEqual(M.infection_adult(M.Inputs(sol=11, literacy=0.35)), 1.0)
         mods = {P.ACCESS_TYPE: 1.0, P.TREATMENT_TYPE["infection"]: 0.9}
-        inp = M.Inputs(sol=40, literacy=0.99, mods=mods)
+        inp = M.Inputs(sol=40, literacy=0.99, mods=mods, laws=PUBLIC)
         adult = M.infection_adult(inp)
         self.assertAlmostEqual(adult, 1 - P.INFECTION_ADULT_MEDICINE * 0.9)
         m = M.cause_multipliers(inp)
@@ -1127,7 +1148,7 @@ class TestPractices(unittest.TestCase):
         inp = M.Inputs(literacy=0.3, mods={P.ACCESS_TYPE: 0.25})
         self.assertAlmostEqual(M.practice_target("bs", inp, 1.0),
                                1 - P.PRACTICE_EROSION_ACCESS["bs"] * 0.25 / P.PRACTICE_ACCESS_SPAN)
-        full = dataclasses.replace(inp, literacy=1.0, mods={P.ACCESS_TYPE: 1.0, P.CONTRACEPTION_TYPE: 0.5})
+        full = dataclasses.replace(inp, literacy=1.0, mods={P.ACCESS_TYPE: 1.0, P.CONTRACEPTION_TYPE: 0.5}, laws=PUBLIC)
         self.assertEqual(M.practice_target("bs", full, 1.0), 0.0, "the erosion is at most 1")
         self.assertEqual(M.practice_target("bs", M.Inputs(agrarian_share=1.0, mods={P.LM_FARMS_TYPE: 0.15}), 0.0), 0.0,
                          "nothing builds Birth Spacing up")
@@ -1137,7 +1158,7 @@ class TestPractices(unittest.TestCase):
         reads that drifted access above the base, not the law's modifier, so it fades as medicine spreads; with no
         drift held (a seed, or a save from before #916) it reads the target, which is the modifier."""
         line = 0.5
-        lagging = M.Inputs(mods={P.ACCESS_TYPE: line}, medicine={"access": P.BASE_ACCESS + 0.1,
+        lagging = M.Inputs(mods={P.ACCESS_TYPE: line}, laws=PUBLIC, medicine={"access": P.BASE_ACCESS + 0.1,
                                                                  "infection": 0.0, "maternal": 0.0, "chronic": 0.0})
         self.assertAlmostEqual(M.practice_target("bs", lagging, 1.0),
                                1 - P.PRACTICE_EROSION_ACCESS["bs"] * 0.1 / P.PRACTICE_ACCESS_SPAN)
@@ -1155,7 +1176,7 @@ class TestPractices(unittest.TestCase):
         self.assertEqual(M.practice_seed("lm", inp, 0.4, []), 0.4, "nothing eroded: the start")
         self.assertEqual(M.practice_seed("lm", inp, 0.4, [(0.0, 0.9)]), 0.4, "siblings with no people don't count")
         # review I2: an old save's or a mid-game switch's state seeds at its start less what its conditions eroded
-        late = M.Inputs(literacy=1.0, mods={P.CONTRACEPTION_TYPE: 1.0, P.ACCESS_TYPE: 1.0})
+        late = M.Inputs(literacy=1.0, mods={P.CONTRACEPTION_TYPE: 1.0, P.ACCESS_TYPE: 1.0}, laws=PUBLIC)
         self.assertEqual(M.practice_seed("bs", late, 1.0, []), 0.0, "a 1950 Japan seeds with its spacing gone")
         self.assertAlmostEqual(M.practice_seed("bs", M.Inputs(mods={P.ACCESS_TYPE: 0.25}), 1.0, []),
                                1 - P.PRACTICE_EROSION_ACCESS["bs"] * 0.5)

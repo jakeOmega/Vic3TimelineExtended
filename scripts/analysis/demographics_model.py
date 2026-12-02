@@ -109,10 +109,16 @@ def plain_multiplier(inp, cause):
     return max(P.MORTALITY_MULT_FLOOR, 1 + sum(inp.mods.get(t, 0.0) for t in P.MORTALITY_TYPES.get(cause, ())) + backup)
 
 
+def access_cap(inp):
+    """The most access the owner's health law allows (te_demog_access_cap, #2234 stage 3): P.ACCESS_CAP_BY_LAW's figure
+    for the first of its laws the owner holds, else P.ACCESS_CAP_OTHER."""
+    return next((cap for law, cap in P.ACCESS_CAP_BY_LAW.items() if law in inp.laws), P.ACCESS_CAP_OTHER)
+
+
 def medicine_targets(inp):
     """Where medicine is heading: {"access", and each of P.MEDICINE_CAUSES' treatment}, clamped as the census
-    clamps them (te_demog_access_target, te_demog_treatment_target_<cause>)."""
-    out = {"access": clamp(P.BASE_ACCESS + inp.mods.get(P.ACCESS_TYPE, 0.0), 0.0, 1.0)}
+    clamps them (te_demog_access_target, te_demog_treatment_target_<cause>); access at most access_cap(inp)."""
+    out = {"access": clamp(P.BASE_ACCESS + inp.mods.get(P.ACCESS_TYPE, 0.0), 0.0, access_cap(inp))}
     for cause in P.MEDICINE_CAUSES:
         out[cause] = clamp(inp.mods.get(P.TREATMENT_TYPE[cause], 0.0), 0.0, P.TREATMENT_CAP[cause])
     return out
@@ -155,10 +161,19 @@ def public_health_drift(prev, inp):
     x = (t - prev) * P.PUBLIC_HEALTH_DRIFT + prev
     return t if -P.MEDICINE_SNAP < t - x < P.MEDICINE_SNAP else x
 
+def reach(inp):
+    """How far infection's medicine reaches past formal care (#2234 stage 3): P.REACH_TYPE (0 to 1) x literacy
+    (te_demog_medicine_reach, which the step stores as te_dg_in_reach)."""
+    return clamp(inp.mods.get(P.REACH_TYPE, 0.0), 0.0, 1.0) * clamp(inp.literacy, 0.0, 1.0)
+
+
 def medicine(inp, cause):
     """1 - access x treatment for one of P.MEDICINE_CAUSES, at the drifted values the step holds (inp.medicine) or,
-    with none, at the targets (modifier-types design, Decision 1)."""
+    with none, at the targets (modifier-types design, Decision 1). Infection's reaches past access too (#2234 stage 3):
+    1 - treatment x (access + (1 - access) x reach(inp))."""
     m = inp.medicine if inp.medicine is not None else medicine_targets(inp)
+    if cause == "infection":
+        return 1 - m[cause] * (m["access"] + (1 - m["access"]) * reach(inp))
     return 1 - m["access"] * m[cause]
 
 

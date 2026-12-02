@@ -3,10 +3,12 @@
 # docs/testing/drugs-wealth-probe-results-2026-10-02.md). Pharmaceutical
 # Industries are untouched, so medicine moves to them.
 # state_health_care_access_add: the census's health-care access, per institution
-# level (demographics modifier types, stage 1; read only by the census).
+# level (demographics modifier types, stage 1; read only by the census). #2234: Charitable 0.06 and
+# Private 0.08 (were 0.03 and 0.06); the census caps access at 80% under Charitable and no health law
+# and at 90% under Private, so only Public reaches everyone (demographics_params.ACCESS_CAP_BY_LAW).
 INJECT:law_charitable_health_system = {
 	institution_modifier = {
-		state_health_care_access_add = 0.03
+		state_health_care_access_add = 0.06
 		state_pollution_reduction_health_mult = 0.1
 		building_opium_plantation_throughput_add = -0.02
 	}
@@ -14,7 +16,7 @@ INJECT:law_charitable_health_system = {
 
 INJECT:law_private_health_insurance = {
 	institution_modifier = {
-		state_health_care_access_add = 0.06
+		state_health_care_access_add = 0.08
 		state_pollution_reduction_health_mult = 0.1
 		building_opium_plantation_throughput_add = -0.03
 	}

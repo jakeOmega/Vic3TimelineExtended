@@ -38,6 +38,14 @@ INJECT:antibiotics = {
 	}
 }
 
+# Early work safety (#2234, spec § 4.5): air brakes and automatic couplers. Census only (state_work_safety_add,
+# demographics_params.SAFETY_TYPES); Dynamite's and Electrical Generation's lines sit in their own INJECTs.
+INJECT:steel_railway_cars = {
+	modifier = {
+		state_work_safety_add = 0.06
+	}
+}
+
 # Public health (#2234): sewers and clean water took a share off infection deaths in towns, over decades
 # (demographics_params.PUBLIC_HEALTH_TYPE). Pasteurization's line, safe milk, sits in its INJECT in modified.txt and
 # carries most of it: a larger sewerage share takes Britain 1900's infant deaths under history's (the fit, demographics.md).

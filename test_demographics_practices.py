@@ -132,8 +132,10 @@ class TestReplay(unittest.TestCase):
     def test_a_state_seeded_late_with_no_sibling_starts_eroded(self):
         """Review I2: a state that first appears in a late save, with no sibling holding a share, seeds at its start
         less what its conditions have eroded, not at the 1836 custom."""
+        # Public Health Insurance: the one law whose access reaches 1 (#2234 stage 3)
         late = _state("1", "STATE_KANTO", "region_northeast_asia", literacy=1.0,
-                      mods={P.CONTRACEPTION_TYPE: 1.0, P.ACCESS_TYPE: 1.0})
+                      mods={P.CONTRACEPTION_TYPE: 1.0, P.ACCESS_TYPE: 1.0},
+                      laws=frozenset({"law_public_health_insurance"}))
         got = DP.replay([(1950, [late])])
         self.assertEqual(got[1950]["1"]["bs"], 0.0)
 

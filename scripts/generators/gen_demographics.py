@@ -1084,6 +1084,8 @@ def medicine_effects(o):
     o("# calibration step 3: the state's malaria trait (te_demog_malaria_level) and its control, 0 to 1")
     o("set_variable = { name = te_dg_in_mal value = te_demog_malaria_level }")
     o(f"set_variable = {{ name = te_dg_in_malc value = {{ value = modifier:{P.MALARIA_CONTROL_TYPE} min = 0 max = 1 }} }}")
+    o("# #2234 stage 3: how far infection's medicine reaches past formal care (te_demog_medicine_reach)")
+    o("set_variable = { name = te_dg_in_reach value = te_demog_medicine_reach }")
     o("# modern safety (2026-10-16): the share of each cause's deaths the era 7-9 technologies prevent")
     for cause, t in P.SAFETY_TYPES.items():
         o(f"set_variable = {{ name = te_dg_in_saf_{P.CAUSE_SHORT[cause]} value = {{ value = modifier:{t} min = 0 "
@@ -1692,7 +1694,19 @@ def _factor_body(o, cause, factor):
     demographics_model.cause_factors' arithmetic."""
     s = P.CAUSE_SHORT[cause]
     span = P.WEALTH_TFR_HIGH_SOL - P.WEALTH_TFR_LOW_SOL
-    if factor == "medicine":
+    if factor == "medicine" and cause == "infection":
+        # #2234 stage 3: 1 - treatment x (access + (1 - access) x reach); a step from before stored no reach, so the
+        # factor reads 1 - access x treatment until the state's next step
+        o("value = 1")
+        o("if = {")
+        o("limit = { has_variable = te_dg_in_reach }")
+        o(f"subtract = {{ value = 1 subtract = var:te_dg_acc multiply = var:te_dg_in_reach add = var:te_dg_acc "
+          f"multiply = var:te_dg_trt_{s} }}")
+        o("}")
+        o("else = {")
+        o(f"subtract = {{ value = var:te_dg_acc multiply = var:te_dg_trt_{s} }}")
+        o("}")
+    elif factor == "medicine":
         o("value = 1")
         o(f"subtract = {{ value = var:te_dg_acc multiply = var:te_dg_trt_{s} }}")
     elif factor == "public":
@@ -1754,11 +1768,21 @@ def medicine_target_values(o):
     o("# State scope: where medicine is heading, read live from the census's types (the Causes of Death plan):")
     o("# health-care access (the base plus the health law's lines), each cause's treatment, and the share of the gap")
     o("# a census step closes (demographics_model.medicine_targets, diffusion).")
+    o("# #2234 stage 3: the most access the owner's health law allows, its law or a variant of it; only Public reaches")
+    o("# everyone (demographics_model.access_cap)")
+    o("te_demog_access_cap = {")
+    o(f"value = {lit(P.ACCESS_CAP_OTHER)}")
+    for i, (law, cap) in enumerate(P.ACCESS_CAP_BY_LAW.items()):
+        o("if = {" if i == 0 else "else_if = {")
+        o(f"limit = {{ owner = {{ has_law_or_variant = law_type:{law} }} }}")
+        o(f"value = {lit(cap)}")
+        o("}")
+    o("}")
     o("te_demog_access_target = {")
     o(f"value = modifier:{P.ACCESS_TYPE}")
     o(f"add = {lit(P.BASE_ACCESS)}")
     o("min = 0")
-    o("max = 1")
+    o("max = te_demog_access_cap")
     o("}")
     for cause in P.MEDICINE_CAUSES:
         o(f"te_demog_treatment_target_{cause} = {{")
@@ -1797,11 +1821,23 @@ def medicine_target_values(o):
     o("min = 0")
     o(f"max = {lit(P.DIFFUSION_MAX)}")
     o("}")
+    o("# State scope (#2234 stage 3): how far infection's medicine reaches past formal care, the type (0 to 1) x the")
+    o("# walk's literacy (demographics_model.reach); the step stores it as te_dg_in_reach")
+    o("te_demog_medicine_reach = {")
+    o(f"value = modifier:{P.REACH_TYPE}")
+    o("min = 0")
+    o("max = 1")
+    o("multiply = { value = var:te_dg_lit min = 0 max = 1 }")
+    o("}")
     for cause in P.MEDICINE_CAUSES:
         o(f"# State scope: {cause}'s medicine at its targets (the section's arrow).")
         o(f"te_demog_f_{cause}_medicine_target = {{")
         o("value = 1")
-        o(f"subtract = {{ value = te_demog_access_target multiply = te_demog_treatment_target_{cause} }}")
+        if cause == "infection":
+            o("subtract = { value = 1 subtract = te_demog_access_target multiply = te_demog_medicine_reach "
+              "add = te_demog_access_target multiply = te_demog_treatment_target_infection }")
+        else:
+            o(f"subtract = {{ value = te_demog_access_target multiply = te_demog_treatment_target_{cause} }}")
         o("}")
     o("")
 
