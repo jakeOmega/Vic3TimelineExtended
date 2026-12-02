@@ -6,12 +6,12 @@ THIS, and a read the engine supports for a company and not for a political movem
 (the scope probe of 2026-12-01, § 5). So what proves a movement's path is this, not a clean log:
 
 * **The classifier** (the inventory's, rewritten on ``paradox_file_parser`` and the committed engine summaries
-  ``docs/engine/{effects,triggers,event_targets}_summary.txt``, so it runs with no game). Every Private Actors
-  definition is classed by the first of: *direct* (in a company's own scope, or one unknown, it uses an engine
-  token the summaries support for a company and not for a political movement; or it names a company type, a building
-  type or a per-type generated name, or reads the company-type index), *walker* (it walks or picks among companies,
-  or a list of them), *transitive* (it calls a bound definition), *loc/GUI* (its text or a GUI read of it names a
-  firm), *neutral*.
+  ``docs/engine/{effects,triggers,event_targets,iterator_targets}_summary.txt``, so it runs with no game). Every
+  Private Actors definition is classed by the first of: *direct* (in a company's own scope, or one unknown, it uses
+  an engine token the summaries support for a company and not for a political movement; or it names a company type, a
+  building type or a per-type generated name, or reads the company-type index), *walker* (it walks or picks among
+  companies, or a list of them), *transitive* (it calls a bound definition), *loc/GUI* (its text or a GUI read of it
+  names a firm), *neutral*.
 * **The reach** from the movement roots (``test_pa_actor_reach.py``'s ``MA_ROOTS``, one table each slice extends):
   each definition is walked in the scope its caller gives it, with its arguments put in for its ``$X$`` names, and
   enters only the movement's side of a kind gate (``te_pa_is_ma``). It reports, each with the chain from its root:
@@ -112,33 +112,6 @@ DROP_HELPERS = {"te_pa_drop"}
 # The engine: the committed summaries
 # ---------------------------------------------------------------------------------------------------------------
 
-# The iterators whose name does not give their target (every_<x> walks x, with a leading scope_ and a region's
-# _in_<region> dropped): from 1.15.3's effects.log and triggers.log (their Supported Targets, which the summaries
-# leave out). Every other iterator's target matched its name there.
-ITER_TARGETS = {
-    "active_law": "law", "active_party": "party", "cobelligerent_in_diplo_play": "country",
-    "cobelligerent_in_war": "country", "combat_unit": "new_combat_unit",
-    "country_strategic_region": "strategic_region", "decentralized_country": "country",
-    "diplomatically_relevant_country": "country", "direct_subject": "country", "enemy_in_diplo_play": "country",
-    "enemy_in_war": "country", "in_hierarchy": "country", "influenced_interest_group": "interest_group",
-    "lobby_member": "interest_group", "member": "interest_group", "neighbouring_state": "state",
-    "overlord_or_above": "country", "owned_country": "country", "participant": "country",
-    "possible_amendment_type": "amendment_type", "potential_party": "party", "power_bloc_member": "country",
-    "preferred_law": "law", "primary_culture": "culture", "province": "state", "releasable_state": "state",
-    "rival_country": "country", "rivaling_country": "country", "scope_admiral": "character", "scope_ally": "country",
-    "scope_army": "military_formation", "scope_article": "treaty_article",
-    "scope_article_option": "treaty_article_options", "scope_fleet": "military_formation",
-    "scope_general": "character", "scope_held_interest_marker": "interest_marker", "scope_homeland_state": "state",
-    "scope_initiator_ally": "country", "scope_je_involved": "country", "scope_play_involved": "country",
-    "scope_politician": "character", "scope_regional_hqs": "building",
-    "scope_regional_objective": "ai_regional_objective", "scope_target_ally": "country",
-    "scope_violate_sovereignty_interested_parties": "country", "scope_violate_sovereignty_wars": "war",
-    "sea_node_adjacent_state": "state", "strategic_objective": "state", "subject_of_subject": "country",
-    "subject_or_below": "country", "supporting_character": "character", "valid_mass_migration_culture": "culture",
-    "war_participant": "country",
-}
-
-
 def _scopes(text: str) -> set[str]:
     return {s.strip() for s in text.split(",") if s.strip()}
 
@@ -148,7 +121,7 @@ class Engine:
     effects: dict      # name -> supported scopes
     triggers: dict
     links: dict        # name -> (input scopes, output scopes)
-    known: set         # every scope type the summaries name
+    targets: dict      # iterator -> the scope its block runs in (iterator_targets_summary.txt)
 
     def command(self, name: str):
         if name in self.effects:
@@ -156,14 +129,7 @@ class Engine:
         return self.triggers.get(name)
 
     def iterator_target(self, name: str) -> str:
-        m = re.match(r"^(every|any|random|ordered)_(.+)$", name)
-        rest = m.group(2)
-        if rest in ITER_TARGETS:
-            return ITER_TARGETS[rest]
-        r = rest[6:] if rest.startswith("scope_") else rest
-        if "_in_" in r and not r.startswith("in_"):
-            r = r.split("_in_")[0]
-        return r if r in self.known else "?"
+        return self.targets.get(name, "?")
 
 
 def load_engine(root: Path = ROOT) -> Engine:
@@ -187,13 +153,13 @@ def load_engine(root: Path = ROOT) -> Engine:
         if len(parts) >= 3:
             ins, outs = links.get(parts[1], (set(), set()))
             links[parts[1]] = (ins | _scopes(parts[0]), outs | _scopes(parts[2]))
-    known = set()
-    for table in (effects, triggers):
-        for sc in table.values():
-            known |= sc
-    for ins, outs in links.values():
-        known |= ins | outs
-    return Engine(effects, triggers, links, known - {"none", "value"})
+    targets = {}
+    for line in (root / "docs/engine/iterator_targets_summary.txt").read_text(encoding="utf-8-sig").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        name, _, outs = line.partition("|")
+        targets[name] = "|".join(sorted(_scopes(outs))) or "?"
+    return Engine(effects, triggers, links, targets)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1010,6 +976,11 @@ class Finding:
 # hold it on a movement's path (a saved scope or variable the firm code fills with a firm); "walk" a company inside a
 # walk over companies (the walker finding covers it); "?" unknown; otherwise the engine's type.
 ACTOR_LIKE = ("MA", "company", "?")
+# Saved scopes a movement actor's path fills only from a walk over its country's companies, never with an actor: the
+# firm an organization's verb presses (organizations A2a, te_pa_orgv_pick's ordered_company). In the reach they are a
+# company inside that walk ("walk"), which the walker finding on the pick covers, not a reference that may hold the
+# actor.
+WALK_SAVED = {"te_pa_orgv_target"}
 
 
 def _gate(node: Node):
@@ -1116,7 +1087,7 @@ class Reach:
         for i, seg in enumerate(segs):
             low = seg.lower()
             if seg.startswith("scope:"):
-                cur = self.ref_scope(self.w.saved_type(seg[6:]))
+                cur = "walk" if seg[6:] in WALK_SAVED else self.ref_scope(self.w.saved_type(seg[6:]))
             elif seg.startswith(("var:", "local_var:", "global_var:")):
                 vname = seg.split(":", 1)[1]
                 if seg.startswith("var:"):
@@ -1741,7 +1712,10 @@ def ledger_compare_findings(root, texts: dict | None = None) -> list:
 
 KINDS = ("company", "movement", "either")
 _REF = re.compile(r"^(?:(?:scope|var|root|prev|this|owner)[\w:.]*|scope:\w+(?:\.[\w:]+)*)$")
-_KIND_TOKENS = ("te_pa_is_ma", "te_pa_l_akind", "te_pa_l_is_ma_value")
+# te_pa_rv_by_firm and te_pa_rv_by_org (organizations A2a): a holding's author's own kind (its te_pa_kind, read
+# through ?= as a test of that scope), which a reader of te_pa_rv_<h>_by tests before comparing it with a firm or a
+# movement.
+_KIND_TOKENS = ("te_pa_is_ma", "te_pa_l_akind", "te_pa_l_is_ma_value", "te_pa_rv_by_firm", "te_pa_rv_by_org")
 _ROW_LISTS = {"te_pa_rows": "company", "te_pa_ma_rows": "movement"}
 
 

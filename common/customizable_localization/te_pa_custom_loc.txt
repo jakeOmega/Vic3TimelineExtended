@@ -877,6 +877,26 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_389
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 400 }
+		localization_key = te_pa_ledger_verb_400
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 401 }
+		localization_key = te_pa_ledger_verb_401
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 402 }
+		localization_key = te_pa_ledger_verb_402
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 403 }
+		localization_key = te_pa_ledger_verb_403
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 404 }
+		localization_key = te_pa_ledger_verb_404
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -4622,6 +4642,36 @@ te_pa_org_stage_c = {
 }
 
 # Its archetype's word on its page (te_pa_r_oarch, read live from its type at the sync: te_pa_gen_org_arch).
+# Row scope, an organization's (organizations A2a, te_pa_orgv_row_copy): its goal this year by code (§ 10.6); the page
+# shows the line only while it has one.
+te_pa_org_goal_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 301 }
+		localization_key = te_pa_org_goal_301
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 302 }
+		localization_key = te_pa_org_goal_302
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 303 }
+		localization_key = te_pa_org_goal_303
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 304 }
+		localization_key = te_pa_org_goal_304
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 306 }
+		localization_key = te_pa_org_goal_306
+	}
+	text = {
+		localization_key = te_pa_org_goal_308
+	}
+}
+
 te_pa_org_arch_c = {
 	type = container
 	random_valid = no

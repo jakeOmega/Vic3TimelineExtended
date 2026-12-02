@@ -5217,7 +5217,7 @@ types te_pa_widget_types
 		blockoverride "card_pressure" {
 			te_pa_card_line = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_town'), '(CFixedPoint)0' )]"
-				tooltip = "te_pa_rv_card_town_tt"
+				tooltip = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_rv_town_by_mv'), 'te_pa_rv_card_town_org_tt', 'te_pa_rv_card_town_tt' )]"
 				text = "[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_town_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_town_by').GetCompany.IsValid ), 'te_pa_rv_card_town_named', 'te_pa_rv_card_town_unknown' )]"
 			}
 		}
@@ -8089,6 +8089,12 @@ blockoverride "link_own" {
 		te_pa_line = {
 			tooltip = "te_pa_org_arch_tt"
 			text = "te_pa_org_page_arch"
+		}
+		### A2a: its aim this year (te_pa_orgv_choose_goal), while it has one.
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_org_goal_tt"
+			text = "te_pa_org_page_goal"
 		}
 		flowcontainer = {
 			direction = horizontal

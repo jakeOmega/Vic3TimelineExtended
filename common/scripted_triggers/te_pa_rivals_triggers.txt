@@ -308,6 +308,7 @@ te_pa_rv_stirs_secretly = {
 			has_variable = te_pa_init
 			te_pa_rv_v_town > 0
 			var:te_pa_rv_town_known ?= 0
+			te_pa_rv_by_firm = { H = town }
 			var:te_pa_rv_town_by ?= scope:te_pa_rv_stirrer_t
 		}
 	}
@@ -328,4 +329,16 @@ te_pa_rv_line_names_target = {
 		var:te_pa_l_verb ?= 234
 		var:te_pa_l_verb ?= 235
 	}
+}
+
+# Company scope, the target: whether holding H's author (te_pa_rv_<h>_by) is a firm, or an organization (organizations
+# design § 11.2: the Union's Drive and Strike press a firm's company town). The author's kind is its own record's
+# (te_pa_is_ma, its te_pa_kind), read through ?= as a test of that scope, never a comparison. The engine logs a script
+# error at each comparison of a political movement with a company, so every reader that compares the author with a firm
+# tests it first (test_pa_actor_reach.py's kind table; pa_actor_reach's kind tokens).
+te_pa_rv_by_firm = {
+	NOT = { var:te_pa_rv_$H$_by ?= { te_pa_is_ma = yes } }
+}
+te_pa_rv_by_org = {
+	var:te_pa_rv_$H$_by ?= { te_pa_is_ma = yes }
 }

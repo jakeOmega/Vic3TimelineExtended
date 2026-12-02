@@ -953,6 +953,14 @@ te_pa_state_monthly = {
 	}
 	# Task 6: the company town's modifier and strikebreaking's (te_pa_workforce_effects.txt).
 	te_pa_wf_state_monthly = yes
+	# Organizations A2a: a Union's strike at a firm's seat, te_pa_org_strike's one refresh site (te_pa_orgv_effects.txt).
+	if = {
+		limit = {
+			has_variable = te_pa_st_strike_until
+			te_pa_on = yes
+		}
+		te_pa_orgv_strike_state_monthly = yes
+	}
 }
 
 # State scope, te_pa_state_monthly first (ROOT the state). The state families keep a firm type's number for their

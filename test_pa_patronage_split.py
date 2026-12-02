@@ -251,7 +251,7 @@ class SplitScriptTest(unittest.TestCase):
         # the owner's fifth step: no owners' group read, its executive's
         self.assertLess(roles.index("var:te_pa_own_ig ?="), roles.index("scope:te_pa_cm_re ?= { save_scope_as = te_pa_cm_ro }"))
         pick = block(POLITICS_EFFECTS, "te_pa_cm_pick")
-        self.assertEqual(pick.count("te_pa_cm_roles = yes"), 2)
+        self.assertEqual(pick.count("te_pa_cm_roles = yes"), 4)
         self.assertIn("te_pa_cm_shares = { L = te_pa_cm_rl O = te_pa_cm_po E = te_pa_cm_pe A = te_pa_cm_party "
                       "B = te_pa_cm_party2 C = te_pa_cm_party3 }", pick)
         self.assertIn("te_pa_cm_shares = { L = te_pa_cm_rl O = te_pa_cm_ro E = te_pa_cm_re A = te_pa_cm_ig "
@@ -261,13 +261,83 @@ class SplitScriptTest(unittest.TestCase):
         # the law's side is looked for afresh each time
         self.assertEqual(pick.count("clear_saved_scope = te_pa_cm_rl"), 2)
         # the government's side is all of it, and marked 8
-        self.assertIn("te_pa_cm_pick_gov = yes\n\t\tset_variable = { name = te_pa_cm_why value = 8 }", pick)
+        self.assertIn("te_pa_cm_pick_gov = yes\n\t\t\tset_variable = { name = te_pa_cm_why value = 8 }", pick)
         gov = block(POLITICS_EFFECTS, "te_pa_cm_pick_gov")
         for name in ("_ig2", "party2", "te_pa_cm_shares"):
             self.assertNotIn(name, gov)
         # the defaults before any pick: all of it to the first part
         for needed in ("name = te_pa_cm_sh value = 1 }", "name = te_pa_cm_sh2 value = 0 }", "name = te_pa_cm_sh3 value = 0 }"):
             self.assertIn(needed, pick[:pick.index("te_pa_cm_pick_gov = yes")])
+
+    def test_an_organization_gives_it_all_to_its_own_group(self):
+        # The coordinator, 2026-12-02 (A2a's merge): an organization's money takes the whole-sum path, all of it to its
+        # own group or that group's party, share 1, no second or third part, why 16; the split is the firms' rule, and
+        # every company-only read in it (the executive, the owners' group, the goal, the pledge) is a firm's alone.
+        roles = block(POLITICS_EFFECTS, "te_pa_cm_roles")
+        org, firm = roles.split("else = {", 1)
+        org = org[org.index("if = {"):]
+        self.assertIn("limit = { te_pa_is_ma = yes }", org)
+        self.assertIn("var:te_pa_ma_ig ?= { save_scope_as = te_pa_cm_re }", org)
+        for company_only in ("executive", "te_pa_own_ig", "te_pa_cm_ro"):
+            self.assertNotIn(company_only, org)
+            self.assertIn(company_only, firm)
+        pick = block(POLITICS_EFFECTS, "te_pa_cm_pick")
+        self.assertIn("scope:te_pa_cm_re ?= { party ?= { save_scope_as = te_pa_cm_party } }\n\t\t\tset_variable = "
+                      "{ name = te_pa_cm_why value = 16 }", pick)
+        self.assertIn("scope:te_pa_cm_re ?= { save_scope_as = te_pa_cm_ig }\n\t\t\tset_variable = "
+                      "{ name = te_pa_cm_why value = 16 }", pick)
+        for branch in pick.split("limit = { te_pa_is_ma = yes }")[1:]:
+            branch = branch[:branch.index("else = {")]
+            for firm_only in ("te_pa_cm_shares", "te_pa_party_side_value", "te_pa_ig_side_value", "te_pa_cm_rl"):
+                self.assertNotIn(firm_only, branch)
+        # the pledge and the movement money stay a firm's; the defaults (share 1, why 0) are written for every spender
+        head = pick[:pick.index("te_pa_cm_pick_gov = yes")]
+        self.assertIn("limit = { te_pa_is_ma = no }", head)
+        self.assertLess(head.index("name = te_pa_cm_why value = 0 }"), head.index("limit = { te_pa_is_ma = no }"))
+        spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
+        note = spend[:spend.index("te_pa_cm_split_note = yes")]
+        self.assertIn("limit = { te_pa_is_ma = no }", note[note.rindex("if = {"):])
+        # its open money is counted on its country by group, not on its record; no secret record of a firm's
+        part = block(POLITICS_EFFECTS, "te_pa_pat_part_one")
+        firm_side, org_side = part.split("else = {", 1)
+        self.assertIn("te_pa_pu_add_one = { IG = $IG$ }", firm_side)
+        self.assertIn("te_pa_cms_add_one = { IG = $IG$ }", firm_side)
+        self.assertIn("te_pa_pom_add_one = { IG = $IG$ }", org_side)
+        pom = block(POLITICS_EFFECTS, "te_pa_pom_add_one")
+        self.assertIn("change_variable = { name = te_pa_pom_$IG$ add = scope:te_pa_stake_firm.var:te_pa_cm_part_units }",
+                      pom)
+        self.assertIn("remove_variable = te_pa_cm_part_units", pom)
+        fade = block(POLITICS_EFFECTS, "te_pa_pat_quarter_one")
+        self.assertIn("change_variable = { name = te_pa_pom_$IG$ multiply = te_pa_pat_keep }", fade)
+        self.assertEqual(fade.count("te_pa_drop = { VAR = te_pa_pom_$IG$ }"), 2)
+        # the fields its path writes are classed (test_pa_actor_reach.py's record rule)
+        for name in ("te_pa_cm_sh", "te_pa_cm_sh2", "te_pa_cm_sh3", "te_pa_cm_why", "te_pa_cm_why2", "te_pa_cm_why3",
+                     "te_pa_cm_nl", "te_pa_cm_n2", "te_pa_cm_n3"):
+            self.assertIn(name, cfg.MA_DERIVED_FIELDS)
+        for name in ("te_pa_cm_part", "te_pa_cm_part_mom", "te_pa_cm_part_paid", "te_pa_cm_part_units"):
+            self.assertIn(name, cfg.MA_STAGED_FIELDS)
+
+    def test_the_politics_rows_shares_add_up_with_organizations(self):
+        # a group's patronage is its firms' records, the organizations' part and what no record names
+        firms = block(POLITICS_EFFECTS, "te_pa_pv_firms")
+        self.assertIn("set_variable = { name = te_pa_pv_org_raw value = scope:te_pa_pv_home.var:te_pa_pom_$IG$ }", firms)
+        self.assertIn("change_variable = { name = te_pa_pv_org_raw divide = scope:te_pa_pv_home.var:te_pa_pat_$IG$ }",
+                      firms)
+        self.assertLess(firms.index("te_pa_pv_org value = te_pa_pv_org_value"),
+                        firms.index("te_pa_pv_rest value = te_pa_pv_rest_value"))
+        self.assertLess(firms.index("te_pa_pv_rest value = te_pa_pv_rest_value"),
+                        firms.index("remove_variable = te_pa_pv_org_raw"))
+        values = text(POLITICS_VALUES)
+        rest = values[values.index("\nte_pa_pv_rest_raw = {"):]
+        rest = rest[:rest.index("\n}")]
+        self.assertIn("subtract = var:te_pa_pv_named", rest)
+        self.assertIn("subtract = var:te_pa_pv_org_raw", rest)
+        self.assertIn("set_variable = { name = te_pa_pv_org value = 0 }", block(POLITICS_EFFECTS, "te_pa_pol_view_one"))
+        keys = loc()
+        tip = keys["te_pa_pol_row_tt"]
+        self.assertLess(tip.index("'te_pa_pol_row_org'"), tip.index("'te_pa_pol_row_rest'"))
+        self.assertIn("own group", keys["te_pa_pol_row_org"])
+        self.assertIn("te_pa_pv_org", keys["te_pa_pol_row_org"])
 
     def test_a_partys_share_without_a_member_goes_to_the_first_part(self):
         lead = block(POLITICS_EFFECTS, "te_pa_cm_part_lead")

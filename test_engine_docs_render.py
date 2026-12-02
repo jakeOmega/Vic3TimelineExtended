@@ -20,6 +20,7 @@ from engine_docs_render import (
     render_modifier_patterns,
     render_modifiers_reference,
     render_summary_event_targets,
+    render_summary_iterator_targets,
     render_summary_modifiers,
     render_summary_on_actions,
     render_summary_triggers_effects,
@@ -239,6 +240,26 @@ class SummaryRenderTests(unittest.TestCase):
         out = render_summary_event_targets(entries)
         self.assertIn("state|controller|country|scope to controller", out)
 
+    def test_iterator_targets_summary(self):
+        """`name|targets` for each iterator the dump gives Supported Targets
+        (#2240): not a command that takes a target and walks nothing
+        (`has_law`), nor an iterator-shaped name with none (`every_in_list`)."""
+        triggers = [
+            {"name": "any_active_law", "scopes": ["country"], "targets": ["law"]},
+            {"name": "has_law", "scopes": ["country"], "targets": ["law_type"]},
+            {"name": "any_false", "scopes": ["none"], "targets": []},
+        ]
+        effects = [
+            {"name": "every_scope_regional_hqs", "scopes": ["country"], "targets": ["building"]},
+            {"name": "every_active_law", "scopes": ["country"], "targets": ["law"]},
+            {"name": "every_in_list", "scopes": ["none"], "targets": []},
+            {"name": "random_list", "scopes": ["none"], "targets": []},
+        ]
+        self.assertEqual(
+            render_summary_iterator_targets(triggers, effects),
+            "any_active_law|law\nevery_active_law|law\nevery_scope_regional_hqs|building\n",
+        )
+
     def test_on_actions_summary(self):
         entries = [
             {"name": "on_yearly_pulse_country", "scopes": ["country"], "from_code": True},
@@ -322,6 +343,7 @@ class RenderAllIntegrationTests(unittest.TestCase):
             "vic3_modifier_type_definitions_reference.md",
             "triggers_summary.txt",
             "effects_summary.txt",
+            "iterator_targets_summary.txt",
             "modifiers_summary.txt",
             "event_targets_summary.txt",
             "on_actions_summary.txt",
@@ -511,9 +533,9 @@ class StandaloneCliTests(unittest.TestCase):
     version from every header, the pattern grouping from the modifier reference
     and `modifier_patterns.md` (#1592)."""
 
-    ELEVEN = {
+    TWELVE = {
         "vic3_triggers_effects_reference.md", "vic3_modifier_type_definitions_reference.md",
-        "triggers_summary.txt", "effects_summary.txt", "modifiers_summary.txt",
+        "triggers_summary.txt", "effects_summary.txt", "iterator_targets_summary.txt", "modifiers_summary.txt",
         "event_targets_summary.txt", "on_actions_summary.txt",
         "custom_localization_summary.txt", "country_triggers.txt",
         "triggers_parsed.txt", "modifier_patterns.md",
@@ -590,13 +612,15 @@ class StandaloneCliTests(unittest.TestCase):
         self.assertEqual((status, err), (0, ""))
         cli_files = _read_dir(cli_dir)
 
-        self.assertEqual(set(server_files), self.ELEVEN | self.ALSO_WRITTEN)
+        self.assertEqual(set(server_files), self.TWELVE | self.ALSO_WRITTEN)
         self.assertEqual(set(cli_files), set(server_files))
         for name in sorted(server_files):
             with self.subTest(file=name):
                 self.assertEqual(cli_files[name], server_files[name])
         self.assertIn(f"vanilla_snapshot ({self.snapshot})", out)
-        self.assertIn("wrote 11 files", out)
+        self.assertIn("wrote 12 files", out)
+        # The log's `**Supported Targets**: state`, through the server's parser.
+        self.assertIn(b"\nany_scope_state|state\n", cli_files["iterator_targets_summary.txt"])
 
     def test_cli_names_the_version_and_groups_the_patterns(self):
         cli_dir = self._out("cli")
@@ -656,7 +680,7 @@ class StandaloneCliTests(unittest.TestCase):
         self.assertIn(f"mod_loaded ({self.mod_loaded})", out)
         self.assertIn("WARNING", err)
         self.assertIn("vanilla_snapshot_docs_path", err)
-        self.assertEqual(set(_read_dir(cli_dir)), self.ELEVEN | self.ALSO_WRITTEN)
+        self.assertEqual(set(_read_dir(cli_dir)), self.TWELVE | self.ALSO_WRITTEN)
 
     def test_cli_reports_a_version_mismatch(self):
         self._out("cli")

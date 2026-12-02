@@ -139,6 +139,7 @@ te_pa_welfare_paid = {
 	te_pa_stand_set = { TO = te_pa_stand_after_welfare }
 	te_pa_town_from_welfare = yes
 	scope:te_pa_home = { te_pa_strike_ease = yes }
+	te_pa_org_hit = { WHAT = welfare }
 }
 
 # ---------------------------------------------------------------------------
@@ -170,10 +171,12 @@ te_pa_do_strikebreak = {
 			# Second pass: a secret strikebreaking's cost is a secret spend, as its line is (§ 4.6).
 			te_pa_spend_reclass = { AMOUNT = var:te_pa_spend_amt FROM = labor TO = secret }
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 61 KNOWN = 0 } }
+			te_pa_org_hit = { WHAT = sb_secret }
 		}
 		else = {
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 61 KNOWN = 1 } }
 			te_pa_town_from_strikebreak = yes
+			te_pa_org_hit = { WHAT = sb_open }
 		}
 		scope:te_pa_home = { te_pa_strike_harden = yes }
 		random = {
@@ -247,6 +250,7 @@ te_pa_bloodshed = {
 			post_notification = te_pa_bloodshed
 		}
 	}
+	te_pa_org_hit = { WHAT = blood }
 }
 
 # Company scope (scope:te_pa_home its country). Its secret strikebreaking is exposed (§ 9.2): its lines get their
@@ -307,6 +311,7 @@ te_pa_labor_case_verdict = {
 		limit = { var:te_pa_case_last ?= 1 }
 		set_variable = { name = te_pa_sb_barred_until value = te_pa_case_bar_value }
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = 73 KNOWN = 1 } }
+		te_pa_org_hit = { WHAT = case_won }
 		if = {
 			limit = { te_pa_holds_harsh_town = yes }
 			te_pa_town_end = { VERB = 71 }
@@ -648,6 +653,7 @@ te_pa_sa_troops = {
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = 69 KNOWN = 1 } }
 		te_pa_fv_hostile = yes
 		te_pa_row_sync = yes
+		te_pa_org_hit = { WHAT = troops }
 	}
 	te_pa_strike_harden = yes
 }
@@ -683,6 +689,7 @@ te_pa_sa_arbitrate = {
 		set_variable = { name = te_pa_arb_due value = 1 }
 		te_pa_ledger_firm = { VERB = 70 }
 		te_pa_row_sync = yes
+		te_pa_org_hit = { WHAT = arbitrate }
 	}
 }
 
@@ -717,6 +724,7 @@ te_pa_sa_break_town = {
 				change_variable = { name = te_pa_griev add = 1 }
 			}
 			te_pa_fv_hostile = yes
+			te_pa_org_hit = { WHAT = break }
 		}
 		te_pa_row_sync = yes
 	}

@@ -305,16 +305,21 @@ te_pa_cm_open_value = {
 }
 te_pa_cm_hidden_value = {
 	value = 0
+	# Organizations A2a: an organization's campaign money goes in the open alone (its secret money, with its exposure,
+	# § 21.7, is slice A2b's).
 	if = {
-		limit = { te_pa_v_bold >= te_pa_cm_secret_bold }
+		limit = { te_pa_is_ma = no }
 		if = {
-			limit = { owner = { te_pa_ef_limits = yes } }
-			value = var:te_pa_cm_want
-			subtract = te_pa_cm_cap_room
-		}
-		else_if = {
-			limit = { owner = { te_pa_ef_public = yes } }
-			value = var:te_pa_cm_want
+			limit = { te_pa_v_bold >= te_pa_cm_secret_bold }
+			if = {
+				limit = { owner = { te_pa_ef_limits = yes } }
+				value = var:te_pa_cm_want
+				subtract = te_pa_cm_cap_room
+			}
+			else_if = {
+				limit = { owner = { te_pa_ef_public = yes } }
+				value = var:te_pa_cm_want
+			}
 		}
 	}
 	min = 0
@@ -671,9 +676,22 @@ te_pa_pv_other_value = {
 	value = 0
 	if = { limit = { te_pa_pv_other_raw >= te_pa_pv_rest_min } value = te_pa_pv_other_raw }
 }
+# pa7: the organizations' share of the group's patronage (te_pa_pv_org_raw, staged by te_pa_pv_firms from the
+# country's te_pa_pom_<group>), and what no record names: 1 less the firms' and the organizations'.
+te_pa_pv_org_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_pv_org_raw
+			var:te_pa_pv_org_raw >= te_pa_pv_rest_min
+		}
+		value = var:te_pa_pv_org_raw
+	}
+}
 te_pa_pv_rest_raw = {
 	value = 1
 	if = { limit = { has_variable = te_pa_pv_named } subtract = var:te_pa_pv_named }
+	if = { limit = { has_variable = te_pa_pv_org_raw } subtract = var:te_pa_pv_org_raw }
 	min = 0
 }
 te_pa_pv_rest_value = {

@@ -4283,6 +4283,7 @@ To give a mod ship its slot mods:
 2. Size it from the ship's vanilla class analogue: take the ship's total with medium modules for each stat (hull and crew damage, armor and hit points, supply capacity, power projection), split it between hull and module in the analogue's proportion, and give light and high the analogue's tier ratios. Header of `extra_ship_modifications.txt`; `test_ship_modules.py` checks every mod ship against its analogue.
 3. Scale construction goods with the modern ship's cost and use the era's goods; don't inherit vanilla's 19th-century goods or names.
 4. Update the ship's `modifications = { ... }` block to point at the new IDs.
+5. Gate its four high modules behind a second technology of the ship's era or the next, one that fits the slot (materials for armor, engines or power for propulsion, supply for range, weapons for guns), as the base game does since 1.15.3, and before the technology that makes the ship obsolete. Add its row to `HIGH_MODULE_GATES` in `test_ship_modules.py` and to the player guide's Heavy ship modification list.
 
 **Repo example:** `common/ship_modifications/extra_ship_modifications.txt`, one set for each of the 19 mod ships (design: `docs/superpowers/specs/2026-11-03-ship-module-scaling-design.md`).
 

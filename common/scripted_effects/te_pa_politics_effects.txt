@@ -26,7 +26,8 @@
 #     part is in te_pa_pol_secret, author unknown), te_pa_side_top_<for|against>_<1-3> (the three largest firms each
 #     side, by what they gave openly) and te_pa_side_amt_<side>_<n> (theirs), te_pa_side_n_for / _against
 #   te_pa_stall_law and _month, te_pa_speed_law and _month: the last firm setback and progress, a law a year
-#   te_pa_pat_<group> (patronage, units), te_pa_pm_<group> (its modifier's multiplier), te_pa_cmp_<group> (campaign
+#   te_pa_pat_<group> (patronage, units), te_pa_pom_<group> (pa7: of it, what organizations gave, units, faded with
+#     it), te_pa_pm_<group> (its modifier's multiplier), te_pa_cmp_<group> (campaign
 #     money to the party the group leads this election, pounds), te_pa_cmm_<group> (the momentum it bought),
 #     te_pa_cmn_<group> (the campaign's notice posted) | te_pa_elect_end (the month a campaign ended, until settled)
 #   te_pa_pol_secret (secret money at risk, all firms, pounds) | te_pa_pol_campaign (1 in a campaign, for the tab)
@@ -291,9 +292,13 @@ te_pa_campaign_spend = {
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		# Second pass: its secret part is a secret spend, so the row's campaign money is the open part alone.
+		# (Organizations A2a: a firm's alone, as te_pa_cm_hidden_value is; an organization's secret money is A2b's.)
 		if = {
-			limit = { var:te_pa_cm_hidden > 0 }
-			te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }
+			limit = { te_pa_is_ma = no }
+			if = {
+				limit = { var:te_pa_cm_hidden > 0 }
+				te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }
+			}
 		}
 		set_variable = { name = te_pa_cm_paid value = te_pa_cm_spend_value }
 		set_variable = { name = te_pa_cm_units value = te_pa_cm_units_value }
@@ -331,13 +336,21 @@ te_pa_campaign_spend = {
 				}
 				te_pa_cm_cmp_part = { WHO = te_pa_cm_lead3 SH = te_pa_cm_sh_c_value }
 			}
-			te_pa_bet_place = { FORM = 1 }
+			# Organizations A2a: an organization places no wager (the firms' Connections game, settled at a firm's
+			# quarter, te_pa_bet_quarter).
+			if = {
+				limit = { te_pa_is_ma = no }
+				te_pa_bet_place = { FORM = 1 }
+			}
 			te_pa_cm_lines = { OPEN = 43 TWO = te_pa_cm_lead2 THREE = te_pa_cm_lead3 }
 		}
 		# The third pass's laws track (L1): a campaign's money for or against a movement (te_pa_campaign_effects.txt).
 		else_if = {
 			limit = { exists = scope:te_pa_cm_mv }
-			te_pa_camp_mv_spend = yes
+			if = {
+				limit = { te_pa_is_ma = no }
+				te_pa_camp_mv_spend = yes
+			}
 		}
 		else_if = {
 			limit = { exists = scope:te_pa_cm_ig }
@@ -353,13 +366,21 @@ te_pa_campaign_spend = {
 				limit = { exists = scope:te_pa_cm_ig3 }
 				te_pa_cm_pat_part = { WHO = te_pa_cm_ig3 SH = te_pa_cm_sh_c_value }
 			}
-			te_pa_cm_split_note = yes
-			te_pa_bet_place = { FORM = 2 }
+			# Organizations A2a: an organization places no wager, and keeps no split's record (the Politics section counts
+			# its open money on its country, te_pa_pom_<group>, te_pa_pat_part_one).
+			if = {
+				limit = { te_pa_is_ma = no }
+				te_pa_cm_split_note = yes
+				te_pa_bet_place = { FORM = 2 }
+			}
 			te_pa_cm_lines = { OPEN = 44 TWO = te_pa_cm_ig2 THREE = te_pa_cm_ig3 }
 		}
 		if = {
-			limit = { var:te_pa_cm_hidden > 0 }
-			set_variable = { name = te_pa_cm_secret value = te_pa_cm_secret_after_spend }
+			limit = { te_pa_is_ma = no }
+			if = {
+				limit = { var:te_pa_cm_hidden > 0 }
+				set_variable = { name = te_pa_cm_secret value = te_pa_cm_secret_after_spend }
+			}
 		}
 		scope:te_pa_home = { te_pa_pol_refresh = yes }
 	}
@@ -389,6 +410,7 @@ te_pa_cm_pick = {
 	clear_saved_scope = te_pa_cm_ig2
 	clear_saved_scope = te_pa_cm_ig3
 	clear_saved_scope = te_pa_cm_rl
+	# Written for every spender, a firm or an organization, so no reader finds an earlier spend's values.
 	set_variable = { name = te_pa_cm_why value = 0 }
 	set_variable = { name = te_pa_cm_why2 value = 0 }
 	set_variable = { name = te_pa_cm_why3 value = 0 }
@@ -398,10 +420,15 @@ te_pa_cm_pick = {
 	set_variable = { name = te_pa_cm_nl value = 0 }
 	# Task 5b: a firm whose petition the government took up backs the government's side at the next election
 	# (te_pa_cm_gov staged by te_pa_pledge_back_monthly).
+	# Organizations A2a: an organization backs no side by a petition's pledge (the firms' Task 5b), funds no movement for
+	# a law (the laws track's L1) and keeps no secret money (A2b's): those branches are a firm's, behind te_pa_is_ma = no.
 	if = {
-		limit = { var:te_pa_cm_gov ?= 1 }
-		te_pa_cm_pick_gov = yes
-		set_variable = { name = te_pa_cm_why value = 8 }
+		limit = { te_pa_is_ma = no }
+		if = {
+			limit = { var:te_pa_cm_gov ?= 1 }
+			te_pa_cm_pick_gov = yes
+			set_variable = { name = te_pa_cm_why value = 8 }
+		}
 	}
 	if = {
 		limit = {
@@ -409,24 +436,34 @@ te_pa_cm_pick = {
 			NOT = { exists = scope:te_pa_cm_party }
 			NOT = { exists = scope:te_pa_cm_ig }
 		}
-		scope:te_pa_home = {
-			if = {
-				limit = { any_active_party = { te_pa_party_side_value > 0 } }
-				ordered_active_party = {
-					limit = { te_pa_party_side_value > 0 }
-					order_by = te_pa_party_side_value
-					position = 0
-					check_range_bounds = no
-					save_scope_as = te_pa_cm_rl
+		# An organization (A2a, § 10.3; pa7's whole-sum path): all of it to its own group's party (te_pa_cm_roles' one
+		# role), share 1, no second or third part, why 16 (its own group). The split in three is the firms' rule.
+		if = {
+			limit = { te_pa_is_ma = yes }
+			te_pa_cm_roles = yes
+			scope:te_pa_cm_re ?= { party ?= { save_scope_as = te_pa_cm_party } }
+			set_variable = { name = te_pa_cm_why value = 16 }
+		}
+		else = {
+			scope:te_pa_home = {
+				if = {
+					limit = { any_active_party = { te_pa_party_side_value > 0 } }
+					ordered_active_party = {
+						limit = { te_pa_party_side_value > 0 }
+						order_by = te_pa_party_side_value
+						position = 0
+						check_range_bounds = no
+						save_scope_as = te_pa_cm_rl
+					}
 				}
 			}
+			te_pa_cm_roles = yes
+			clear_saved_scope = te_pa_cm_po
+			clear_saved_scope = te_pa_cm_pe
+			scope:te_pa_cm_ro ?= { party ?= { save_scope_as = te_pa_cm_po } }
+			scope:te_pa_cm_re ?= { party ?= { save_scope_as = te_pa_cm_pe } }
+			te_pa_cm_shares = { L = te_pa_cm_rl O = te_pa_cm_po E = te_pa_cm_pe A = te_pa_cm_party B = te_pa_cm_party2 C = te_pa_cm_party3 }
 		}
-		te_pa_cm_roles = yes
-		clear_saved_scope = te_pa_cm_po
-		clear_saved_scope = te_pa_cm_pe
-		scope:te_pa_cm_ro ?= { party ?= { save_scope_as = te_pa_cm_po } }
-		scope:te_pa_cm_re ?= { party ?= { save_scope_as = te_pa_cm_pe } }
-		te_pa_cm_shares = { L = te_pa_cm_rl O = te_pa_cm_po E = te_pa_cm_pe A = te_pa_cm_party B = te_pa_cm_party2 C = te_pa_cm_party3 }
 		scope:te_pa_cm_party ?= {
 			ordered_member = {
 				order_by = ig_clout
@@ -453,12 +490,15 @@ te_pa_cm_pick = {
 	# to the movement for its law or against the one against it (te_pa_camp_mv_pick, te_pa_campaign_effects.txt), and
 	# to patronage only where it finds none.
 	if = {
-		limit = {
-			var:te_pa_cm_camp ?= 1
-			NOT = { exists = scope:te_pa_cm_party }
-			NOT = { exists = scope:te_pa_cm_ig }
+		limit = { te_pa_is_ma = no }
+		if = {
+			limit = {
+				var:te_pa_cm_camp ?= 1
+				NOT = { exists = scope:te_pa_cm_party }
+				NOT = { exists = scope:te_pa_cm_ig }
+			}
+			te_pa_camp_mv_pick = yes
 		}
-		te_pa_camp_mv_pick = yes
 	}
 	if = {
 		limit = {
@@ -466,21 +506,30 @@ te_pa_cm_pick = {
 			NOT = { exists = scope:te_pa_cm_ig }
 			NOT = { exists = scope:te_pa_cm_mv }
 		}
-		clear_saved_scope = te_pa_cm_rl
-		scope:te_pa_home = {
-			if = {
-				limit = { any_interest_group = { te_pa_ig_side_value > 0 } }
-				ordered_interest_group = {
-					limit = { te_pa_ig_side_value > 0 }
-					order_by = te_pa_ig_side_value
-					position = 0
-					check_range_bounds = no
-					save_scope_as = te_pa_cm_rl
+		# An organization: all of it to its own group, as above.
+		if = {
+			limit = { te_pa_is_ma = yes }
+			te_pa_cm_roles = yes
+			scope:te_pa_cm_re ?= { save_scope_as = te_pa_cm_ig }
+			set_variable = { name = te_pa_cm_why value = 16 }
+		}
+		else = {
+			clear_saved_scope = te_pa_cm_rl
+			scope:te_pa_home = {
+				if = {
+					limit = { any_interest_group = { te_pa_ig_side_value > 0 } }
+					ordered_interest_group = {
+						limit = { te_pa_ig_side_value > 0 }
+						order_by = te_pa_ig_side_value
+						position = 0
+						check_range_bounds = no
+						save_scope_as = te_pa_cm_rl
+					}
 				}
 			}
+			te_pa_cm_roles = yes
+			te_pa_cm_shares = { L = te_pa_cm_rl O = te_pa_cm_ro E = te_pa_cm_re A = te_pa_cm_ig B = te_pa_cm_ig2 C = te_pa_cm_ig3 }
 		}
-		te_pa_cm_roles = yes
-		te_pa_cm_shares = { L = te_pa_cm_rl O = te_pa_cm_ro E = te_pa_cm_re A = te_pa_cm_ig B = te_pa_cm_ig2 C = te_pa_cm_ig3 }
 		scope:te_pa_cm_ig ?= { save_scope_as = te_pa_cm_bet_ig }
 	}
 }
@@ -491,16 +540,24 @@ te_pa_cm_pick = {
 te_pa_cm_roles = {
 	clear_saved_scope = te_pa_cm_ro
 	clear_saved_scope = te_pa_cm_re
-	executive ?= { interest_group ?= { save_scope_as = te_pa_cm_re } }
-	var:te_pa_own_ig ?= {
-		if = {
-			limit = { owner ?= scope:te_pa_home }
-			save_scope_as = te_pa_cm_ro
-		}
-	}
+	# Organizations A2a: an organization has one role, its own group (te_pa_ma_ig, its turn's reading, in place of an
+	# executive's); no owners and no executive, which are a firm's.
 	if = {
-		limit = { NOT = { exists = scope:te_pa_cm_ro } }
-		scope:te_pa_cm_re ?= { save_scope_as = te_pa_cm_ro }
+		limit = { te_pa_is_ma = yes }
+		var:te_pa_ma_ig ?= { save_scope_as = te_pa_cm_re }
+	}
+	else = {
+		executive ?= { interest_group ?= { save_scope_as = te_pa_cm_re } }
+		var:te_pa_own_ig ?= {
+			if = {
+				limit = { owner ?= scope:te_pa_home }
+				save_scope_as = te_pa_cm_ro
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_cm_ro } }
+			scope:te_pa_cm_re ?= { save_scope_as = te_pa_cm_ro }
+		}
 	}
 }
 
@@ -950,11 +1007,39 @@ te_pa_pat_part_one = {
 		remove_variable = te_pa_cm_stage
 	}
 	remove_variable = te_pa_cm_part_units
+	# Organizations A2a: an organization's money is open (te_pa_cm_hidden_value, A2b's secret money aside) and goes
+	# whole to its own group; what it bought is counted on its country by group (te_pa_pom_<group>), not on its record,
+	# so the Politics section's shares add up with it (te_pa_pv_firms) and its record holds no firm's field.
 	if = {
-		limit = { var:te_pa_cm_hidden > 0 }
-		te_pa_cms_add_one = { IG = $IG$ }
+		limit = { te_pa_is_ma = no }
+		if = {
+			limit = { var:te_pa_cm_hidden > 0 }
+			te_pa_cms_add_one = { IG = $IG$ }
+		}
+		te_pa_pu_add_one = { IG = $IG$ }
 	}
-	te_pa_pu_add_one = { IG = $IG$ }
+	else = {
+		te_pa_pom_add_one = { IG = $IG$ }
+	}
+}
+
+# pa7. Company scope, an organization (a political movement), a part staged: its open money's units onto its
+# country's total of what the organizations gave the group (te_pa_pom_<group>), which fades with the group's total and
+# on the same day (te_pa_pat_quarter_one). The Politics section's hover gives it as one line, "its own group"
+# (te_pa_pv_org): an organization's money goes nowhere else.
+te_pa_pom_add_one = {
+	if = {
+		limit = { te_pa_cm_part_open_units_value > 0 }
+		set_variable = { name = te_pa_cm_part_units value = te_pa_cm_part_open_units_value }
+		scope:te_pa_home = {
+			if = {
+				limit = { NOT = { has_variable = te_pa_pom_$IG$ } }
+				set_variable = { name = te_pa_pom_$IG$ value = 0 }
+			}
+			change_variable = { name = te_pa_pom_$IG$ add = scope:te_pa_stake_firm.var:te_pa_cm_part_units }
+		}
+		remove_variable = te_pa_cm_part_units
+	}
 }
 
 # pa7. Company scope: the patronage its open money gave each group (te_pa_pu_<group>, units), which fades as the
@@ -1074,10 +1159,16 @@ te_pa_pat_quarter_one = {
 	if = {
 		limit = { has_variable = te_pa_pat_$IG$ }
 		change_variable = { name = te_pa_pat_$IG$ multiply = te_pa_pat_keep }
+		# pa7: what the organizations gave the group fades with it (te_pa_pom_add_one).
+		if = {
+			limit = { has_variable = te_pa_pom_$IG$ }
+			change_variable = { name = te_pa_pom_$IG$ multiply = te_pa_pat_keep }
+		}
 		if = {
 			limit = { var:te_pa_pat_$IG$ < te_pa_pat_floor }
 			remove_variable = te_pa_pat_$IG$
 			te_pa_drop = { VAR = te_pa_pm_$IG$ }
+			te_pa_drop = { VAR = te_pa_pom_$IG$ }
 		}
 		else = {
 			set_variable = { name = te_pa_pm_$IG$ value = var:te_pa_pat_$IG$ }
@@ -1087,6 +1178,7 @@ te_pa_pat_quarter_one = {
 	}
 	else = {
 		te_pa_drop = { VAR = te_pa_pm_$IG$ }
+		te_pa_drop = { VAR = te_pa_pom_$IG$ }
 	}
 }
 
@@ -1148,6 +1240,7 @@ te_pa_pol_view_one = {
 				# pa7: its patrons (te_pa_pv_firms), none until found, so the hover reads a figure on every row.
 				set_variable = { name = te_pa_pv_n value = 0 }
 				set_variable = { name = te_pa_pv_other value = 0 }
+				set_variable = { name = te_pa_pv_org value = 0 }
 				set_variable = { name = te_pa_pv_rest value = 0 }
 				if = {
 					limit = { scope:te_pa_pv_home = { has_variable = te_pa_pm_$IG$ } }
@@ -1205,7 +1298,18 @@ te_pa_pv_firms = {
 			change_variable = { name = te_pa_pv_named divide = scope:te_pa_pv_home.var:te_pa_pat_$IG$ }
 			clamp_variable = { name = te_pa_pv_named min = 0 max = 1 }
 			set_variable = { name = te_pa_pv_other value = te_pa_pv_other_value }
+			# pa7: the organizations' part (te_pa_pom_<group>; none on a build whose host holds no type), then what no
+			# record names, so the parts add up to the whole.
+			set_variable = { name = te_pa_pv_org_raw value = 0 }
+			if = {
+				limit = { scope:te_pa_pv_home = { has_variable = te_pa_pom_$IG$ } }
+				set_variable = { name = te_pa_pv_org_raw value = scope:te_pa_pv_home.var:te_pa_pom_$IG$ }
+				change_variable = { name = te_pa_pv_org_raw divide = scope:te_pa_pv_home.var:te_pa_pat_$IG$ }
+				clamp_variable = { name = te_pa_pv_org_raw min = 0 max = 1 }
+			}
+			set_variable = { name = te_pa_pv_org value = te_pa_pv_org_value }
 			set_variable = { name = te_pa_pv_rest value = te_pa_pv_rest_value }
+			remove_variable = te_pa_pv_org_raw
 		}
 	}
 }
