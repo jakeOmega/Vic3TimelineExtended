@@ -770,6 +770,74 @@ nd_crisis_unback = {
 	}
 }
 
+# Parties saved (the issuer's weekly tick, after its own revalidation). A
+# backer that no longer meets nd_backing_still_valid loses its backing at no
+# cost and hears so; the figures that follow no longer count it.
+nd_crisis_backers_revalidate = {
+	every_country = {
+		limit = {
+			nd_backs_crisis_of = { ISSUER = scope:nd_issuer }
+			NOT = { nd_backing_still_valid = { ISSUER = scope:nd_issuer TARGET = scope:nd_target } }
+		}
+		save_scope_as = nd_backer
+		post_notification = nd_backing_lapsed
+		debug_log = "TE_NUCLEAR: type=backing_lapsed; date=[TimeKeeper.GetCurrentDate.GetString]; crisis=[THIS.Var('nd_backing_id').GetValue|0]; backer=[THIS.GetCountry.GetNameNoFormatting]"
+		nd_backing_clear = yes
+	}
+}
+
+# Parties saved, the issuer's nd_crisis_outcome_now set and its record still
+# in place (nd_crisis_close, before the records are cleared). Every backer is
+# cleared; for any outcome but 9 (invalid) it is paid in credibility as design
+# 2026-12-01 §7 sets, at once (a backer has no outcome notice, so the feed
+# message gives the figure): +5 when the target yielded (1, 4), -5 when the
+# issuer backed down (2, 5), -3 when the demand expired (8), nothing for the
+# rest (3 stand-down, 6 war ended, 7 nuclear use, 10 no clear winner, 11
+# trade).
+nd_crisis_backers_settle = {
+	every_country = {
+		limit = { nd_backs_crisis_of = { ISSUER = scope:nd_issuer } }
+		save_scope_as = nd_backer
+		if = {
+			limit = { scope:nd_issuer = { NOT = { var:nd_crisis_outcome_now = 9 } } }
+			if = {
+				limit = {
+					scope:nd_issuer = {
+						OR = {
+							var:nd_crisis_outcome_now = 1
+							var:nd_crisis_outcome_now = 4
+						}
+					}
+				}
+				nd_change_credibility = { AMOUNT = nd_backing_cred_won }
+				post_notification = nd_backing_won
+			}
+			else_if = {
+				limit = {
+					scope:nd_issuer = {
+						OR = {
+							var:nd_crisis_outcome_now = 2
+							var:nd_crisis_outcome_now = 5
+						}
+					}
+				}
+				nd_change_credibility = { AMOUNT = nd_backing_cred_lost }
+				post_notification = nd_backing_lost
+			}
+			else_if = {
+				limit = { scope:nd_issuer = { var:nd_crisis_outcome_now = 8 } }
+				nd_change_credibility = { AMOUNT = nd_backing_cred_expired }
+				post_notification = nd_backing_expired
+			}
+			else = {
+				post_notification = nd_backing_ended
+			}
+		}
+		debug_log = "TE_NUCLEAR: type=backing_end; date=[TimeKeeper.GetCurrentDate.GetString]; crisis=[THIS.Var('nd_backing_id').GetValue|0]; backer=[THIS.GetCountry.GetNameNoFormatting]; outcome=[SCOPE.sCountry('nd_issuer').MakeScope.Var('nd_crisis_outcome_now').GetValue|0]"
+		nd_backing_clear = yes
+	}
+}
+
 # Backer scope: drop the record.
 nd_backing_clear = {
 	if = {
@@ -1204,6 +1272,8 @@ nd_crisis_weekly_tick = {
 	# Still open after revalidation?
 	if = {
 		limit = { nd_is_crisis_owner = yes }
+		# Backers who no longer qualify lapse before the figures count them.
+		nd_crisis_backers_revalidate = yes
 		nd_crisis_refresh_figures = yes
 		nd_log_crisis_sample = yes
 		nd_log_crisis_acute_once = yes
@@ -1559,6 +1629,10 @@ nd_crisis_close = {
 			scope:nd_issuer = {
 				set_variable = { name = nd_crisis_outcome_now value = $OUTCOME$ }
 			}
+			# Backers are paid and cleared while the issuer's record still names
+			# the crisis they backed (nd_backs_crisis_of reads its id); every
+			# outcome, 9 included, so none is left backing a closed crisis.
+			nd_crisis_backers_settle = yes
 			nd_log_crisis_end = yes
 			# Both sides stepping back strengthens the nuclear taboo.
 			if = {

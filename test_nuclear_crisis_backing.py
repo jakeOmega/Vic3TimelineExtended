@@ -110,5 +110,54 @@ class TestBackAndUnback(unittest.TestCase):
             self.assertTrue(loc_has(LOC_NOTIFICATIONS, f"notification_{key}_desc"), key)
 
 
+class TestLifecycle(unittest.TestCase):
+    """A backer lapses at the issuer's tick, is settled at the close, and a
+    record whose crisis is gone is dropped by the monthly cleanup."""
+
+    def setUp(self):
+        self.effects = strip_comments(read(CRISIS_EFFECTS))
+        self.triggers = strip_comments(read(TRIGGERS))
+
+    def test_tick_revalidates_before_figures(self):
+        tick = block(self.effects, "nd_crisis_weekly_tick")
+        branch = tick.index("limit = { nd_is_crisis_owner = yes }")
+        revalidate = tick.index("nd_crisis_backers_revalidate = yes")
+        self.assertLess(branch, revalidate)
+        self.assertLess(revalidate, tick.index("nd_crisis_refresh_figures = yes", branch))
+
+    def test_close_settles_before_clearing(self):
+        close = block(self.effects, "nd_crisis_close")
+        settle = close.index("nd_crisis_backers_settle = yes")
+        self.assertLess(close.index("name = nd_crisis_outcome_now"), settle)
+        self.assertLess(settle, close.index("nd_crisis_clear_vars = yes"))
+        # It runs for an invalid close (9) too, so no backer is left behind:
+        # before the first branch that leaves 9 out.
+        self.assertLess(settle, close.index("NOT = { var:nd_crisis_outcome_now = 9 }"))
+
+    def test_settle_table(self):
+        body = block(self.effects, "nd_crisis_backers_settle")
+        for needle in ("nd_backing_cred_won", "nd_backing_cred_lost", "nd_backing_cred_expired",
+                       "nd_backing_won", "nd_backing_lost", "nd_backing_expired", "nd_backing_ended",
+                       "nd_backing_clear = yes", "nd_backs_crisis_of = { ISSUER = scope:nd_issuer }"):
+            self.assertIn(needle, body)
+        for key in ("nd_backing_won", "nd_backing_lost", "nd_backing_expired", "nd_backing_ended", "nd_backing_lapsed"):
+            self.assertRegex(read(MESSAGES), re.compile(r"^" + key + r" = \{", re.M))
+            self.assertTrue(loc_has(LOC_NOTIFICATIONS, f"notification_{key}_desc"), key)
+
+    def test_lapse_clauses(self):
+        body = block(self.triggers, "nd_backing_still_valid")
+        for needle in ("nd_is_armed = yes", "has_war_with = $ISSUER$", "is_diplomatic_play_enemy_of = $ISSUER$",
+                       "nd_is_guaranteed_by", "nd_has_nonuse_pledge_with"):
+            self.assertIn(needle, body)
+        revalidate = block(self.effects, "nd_crisis_backers_revalidate")
+        self.assertIn("nd_backing_still_valid = { ISSUER = scope:nd_issuer TARGET = scope:nd_target }", revalidate)
+        self.assertIn("nd_backing_lapsed", revalidate)
+
+    def test_monthly_cleanup_drops_stale(self):
+        body = block(strip_comments(read(DETERRENCE_EFFECTS)), "nd_country_monthly_cleanup")
+        self.assertIn("nd_is_backing = yes", body)
+        self.assertIn("nd_backing_clear = yes", body)
+
+
 if __name__ == "__main__":
     unittest.main()

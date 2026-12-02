@@ -2373,6 +2373,19 @@ nd_backer_threat_credible = {
 	}
 }
 
+# Backer scope: may a backing of $ISSUER$'s demand on $TARGET$ stand? The
+# issuer's weekly tick lapses one that fails, at no cost
+# (nd_crisis_backers_revalidate; design 2026-12-01 §7). The quarrel is a gate
+# on entry only: a public commitment does not dissolve with the reason for it.
+nd_backing_still_valid = {
+	nd_is_armed = yes
+	NOT = { has_war_with = $ISSUER$ }
+	NOT = { is_diplomatic_play_enemy_of = $ISSUER$ }
+	save_temporary_scope_as = nd_bv_backer
+	NOT = { $TARGET$ = { nd_is_guaranteed_by = { GUARANTOR = scope:nd_bv_backer } } }
+	NOT = { nd_has_nonuse_pledge_with = { TARGET = $TARGET$ } }
+}
+
 # Could $GUARANTOR$ offer this country a nuclear guarantee against
 # $PROLIFERATOR$'s nearly finished bomb (nuclear_weapon_events.18 option g,
 # #804)? Read when the offer is made and again when it is answered (.25).
