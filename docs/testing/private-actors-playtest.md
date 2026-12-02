@@ -3125,7 +3125,13 @@ set:te_systems_window_wide=yes`, the labor row's arrow; the firm's page from its
 479. **The firms' hooks reach the Union.** `run-setup pa7a2a_hooks` (each from one home firm): after `blood`,
     Grievance 2 and outrage 10 above `hooks_before` (outrage held to 30); after `welfare`, `mild_until` twelve months on
     and `hardship` 2 lower where it was 2 or more; after `troops`, Grievance 1 more, `repress` 5 more, Favor 5 lower. On
-    `main`'s own build (the debug host off) a hook does nothing: its first test is the host's switch.
+    `main`'s own build (the debug host off) a hook does nothing: its first test is the host's switch. The review's
+    limits (A2a, the owner's rule of 2026-12-02 for Grievance): `run-setup pa7a2a_hooks` three times in the same month
+    adds Grievance 3 in all, not 2 + 1 + 2 + 1 + ... (bloodshed and Send Troops together at most 3 in twelve months;
+    outrage, repression and Favor still move each time), and a pledge broken in that month (Offer Terms on the
+    organization's page, then break them) still adds its 2; Arbitrate the same firm twice in a year (each time it is troubled) and the Union's
+    Favor-from-the-government rises 5 once, with no line for the second. With the Union frozen (its movement's uprising
+    begun), a hook changes nothing on it.
 480. **A mass Union shut out long enough reads a fringe's lockout.** `run-setup pa7a2a_shut`: `shut_years=17.5`,
     `fade=0.5`, `shut_shown=17.5` and `lockout_after` above `lockout_before` by 25 × `activism` × (`support` ÷ 0.2,
     at most 1) × 0.5, scaled by 1.5 if its group is marginalized; `in_gov=2` (in government the stamp resets at the

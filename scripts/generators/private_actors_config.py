@@ -226,14 +226,18 @@ ORG_RECORD_READ_B: tuple = ("te_pa_org_attack_month", "te_pa_org_deed_month")
 # marks on the record. Month stamps: hardship's easings after a firm's welfare or arbitration and while Keep the Peace
 # runs, its strike's end, and the month it has been shut out of power since (the owner's addition of 2026-12-02: the
 # lockout's size discount fades with the years; a stamp, so neither the months its record waited for its movement to
-# re-form nor a rule-off count as years shut out). Not stamps: the state its strike is at, the rivals' pressure on its
-# open body and its network with each one's author, knownness and year's tallies (te_pa_rv_set's, as on a firm), and its
-# campaign money in all and in the open (te_pa_campaign_spend's, the firms' shared path).
+# re-form nor a rule-off count as years shut out); and (A2a's review) the month each kind of the firms' hooks last paid
+# it Favor (arbitration, Break the Town, a labor case won, Keep the Peace: once in twelve months a kind) and the month
+# its window of the violence's Grievance opened (bloodshed and Send Troops: at most three points in it). Not stamps: the
+# state its strike is at, the points of that window taken, the rivals' pressure on its open body and its network with
+# each one's author, knownness and year's tallies (te_pa_rv_set's, as on a firm), and its campaign money in all and in
+# the open (te_pa_campaign_spend's, the firms' shared path).
 ORG_RECORD_A2_STAMPS: tuple = (
     "te_pa_org_mild_until", "te_pa_org_peace_until", "te_pa_org_strike_until", "te_pa_org_shut_since",
+    *(f"te_pa_org_{k}_fv_month" for k in ("arb", "break", "case", "peace")), "te_pa_org_vgr_month",
 )
 ORG_RECORD_A2: tuple = (
-    *ORG_RECORD_A2_STAMPS, "te_pa_org_strike_at",
+    *ORG_RECORD_A2_STAMPS, "te_pa_org_strike_at", "te_pa_org_vgr_pts",
     *(f"te_pa_rv_{h}{part}" for h in ("org", "cell") for part in ("", "_by", "_known")),
     *(f"te_pa_rv_{h}_{why}_{end}" for h in ("org", "cell") for why in ("in", "fade") for end in ("acc", "y")),
     "te_pa_campaign_total", "te_pa_campaign_open",
@@ -339,6 +343,8 @@ MA_STAGED_FIELDS: tuple = (
     # organizations (A2a): a verb's step, a strike's points and multiplier while its verb runs, and the rivals' writer's
     # stage (te_pa_rv_set's old and new pressure), which a firm's strikebreaking reaches on the Union's holdings
     "te_pa_orgv_step", "te_pa_orgv_pts", "te_pa_orgv_mult", "te_pa_rv_old", "te_pa_rv_new",
+    # and the violence's Grievance a hook may add within its window's cap (te_pa_orgv_griev_violence, A2a's review)
+    "te_pa_orgv_vgr_take",
 )
 
 # ---------------------------------------------------------------------------

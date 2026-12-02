@@ -27,7 +27,7 @@ import re
 import unittest
 from pathlib import Path
 
-from test_pa_org import Eval, block, items, parse, text
+from test_pa_org import Eval, block, cfg, items, parse, text
 
 ROOT = Path(__file__).resolve().parent
 
@@ -140,7 +140,7 @@ class VerbSizeTest(unittest.TestCase):
                            ("te_pa_orgv_blood_griev", 2), ("te_pa_orgv_blood_outrage", 10),
                            ("te_pa_orgv_troops_griev", 1), ("te_pa_orgv_troops_repress", 5),
                            ("te_pa_orgv_troops_fv", 5), ("te_pa_orgv_hit_fv", 5), ("te_pa_orgv_mild_months", 12),
-                           ("te_pa_ml_hardship_ease", 2)):
+                           ("te_pa_ml_hardship_ease", 2), ("te_pa_orgv_vgr_cap", 3)):
             with self.subTest(figure=name):
                 self.assertEqual(fig(name), want)
         # every figure sits under a comment naming the design's section (the brief: "the design's section beside it")
@@ -439,14 +439,16 @@ class HookTest(unittest.TestCase):
         self.assertIn("te_pa_rv_set = { H = $H$ TO = te_pa_orgv_rv_after_sb WHY = in }", press)
         self.assertIn("name = te_pa_rv_$H$_by value = scope:te_pa_hit_firm", press)
         blood = body("te_pa_org_hit_blood")
-        self.assertIn("BY = te_pa_orgv_blood_griev", blood)
+        self.assertIn("te_pa_orgv_griev_violence = { BY = te_pa_orgv_blood_griev }", blood)
         self.assertIn("TO = te_pa_orgv_outrage_after_blood", blood)
         troops = body("te_pa_org_hit_troops")
-        for need in ("BY = te_pa_orgv_troops_griev", "name = te_pa_org_repress_pts value = te_pa_orgv_repress_after_troops",
+        for need in ("te_pa_orgv_griev_violence = { BY = te_pa_orgv_troops_griev }",
+                     "name = te_pa_org_repress_pts value = te_pa_orgv_repress_after_troops",
                      "te_pa_favor_set = { BY = te_pa_fv_by_otroops WHY = lost }"):
             self.assertIn(need, troops)
-        for what in ("arbitrate", "break", "case_won", "peace"):
-            self.assertIn("te_pa_favor_set = { BY = te_pa_orgv_hit_fv WHY = earned }", body(f"te_pa_org_hit_{what}"))
+        for what, k in (("arbitrate", "arb"), ("break", "break"), ("case_won", "case"), ("peace", "peace")):
+            self.assertIn(f"te_pa_orgv_hit_favor = {{ K = {k} }}", body(f"te_pa_org_hit_{what}"))
+            self.assertNotIn("te_pa_favor_set", body(f"te_pa_org_hit_{what}"))
         self.assertIn("name = te_pa_org_peace_until value = scope:te_pa_hit_firm.var:te_pa_fv_peace_until",
                       body("te_pa_org_hit_peace"))
 
@@ -476,6 +478,141 @@ class HookTest(unittest.TestCase):
         self.assertEqual(ev("te_pa_ml_hardship_value", {**env, "var:te_pa_cycle": 0, "te_pa_org_harsh_towns": 0,
                                                        "var:te_pa_org_mild_until": 1005,
                                                        "var:te_pa_org_peace_until": 1005}), 0)
+
+
+class HookLimitTest(unittest.TestCase):
+    """A2a's review, decided by the coordinator and the owner (2026-12-02): the hooks' Favor once in twelve months a
+    kind, the Grievance of the chain's violence at most te_pa_orgv_vgr_cap in a window of twelve months, and nothing
+    on a frozen Union."""
+
+    @staticmethod
+    def body(name):
+        return re.sub(r"\s+", " ", block(ORGV_EFFECTS, name))
+
+    @staticmethod
+    def since_12(month):
+        return ev("te_pa_osa_since_12", {"te_history_month_index": month})
+
+    def test_favor_from_a_kind_of_hook_comes_once_in_twelve_months(self):
+        fav = self.body("te_pa_orgv_hit_favor")
+        self.assertIn("OR = { NOT = { has_variable = te_pa_org_$K$_fv_month } "
+                      "var:te_pa_org_$K$_fv_month <= te_pa_osa_since_12 }", fav)
+        self.assertLess(fav.index("te_pa_favor_set = { BY = te_pa_orgv_hit_fv WHY = earned }"),
+                        fav.index("name = te_pa_org_$K$_fv_month value = te_history_month_index"))
+        self.assertNotIn("custom_tooltip", fav)
+        self.assertNotIn("te_pa_ledger", fav)
+
+        def run(hooks):
+            """hooks: (month, kind); the Favor earned, by the script's rule (te_pa_orgv_hit_favor)."""
+            stamps, earned = {}, 0
+            for month, kind in hooks:
+                if kind not in stamps or stamps[kind] <= self.since_12(month):
+                    earned += fig("te_pa_orgv_hit_fv")
+                    stamps[kind] = month
+            return earned
+
+        # ten arbitrations in a year earn 5, the coordinator's case
+        self.assertEqual(run([(1000 + i, "arb") for i in range(10)]), 5)
+        # a year after the first, the next earns again; eleven months after it does not
+        self.assertEqual(run([(1000, "arb"), (1011, "arb"), (1012, "arb")]), 10)
+        # each kind keeps its own year
+        self.assertEqual(run([(1000, "arb"), (1001, "break"), (1002, "case"), (1003, "peace"), (1004, "arb")]), 20)
+        # the four stamps are lasting month stamps on the record (mirrored, moved at a resume)
+        for k in ("arb", "break", "case", "peace"):
+            self.assertIn(f"te_pa_org_{k}_fv_month", cfg.MA_MONTH_STAMPS)
+            self.assertIn(f"te_pa_org_{k}_fv_month", cfg.MA_MIRROR_FIELDS)
+
+    def violence(self, events, years_fade=()):
+        """events: (month, BY) in order; fades: the months a turn fades Grievance. Returns Grievance, by the script's
+        rule (te_pa_orgv_griev_violence, te_pa_orgv_vgr_room, te_pa_griev_fade_year)."""
+        griev, win, pts = 0.0, None, 0.0
+        timeline = sorted([(m, 0, by) for m, by in events] + [(m, 1, None) for m in years_fade])
+        for month, what, by in timeline:
+            if what == 1:
+                griev *= 1 - fig("te_pa_griev_fade")
+                continue
+            if win is None or win <= self.since_12(month):
+                win, pts = month, 0.0
+            room = ev("te_pa_orgv_vgr_room", {"var:te_pa_org_vgr_pts": pts})
+            take = min(by, room)
+            if take > 0:
+                griev += take
+                pts += take
+        return griev
+
+    def test_the_violences_grievance_is_held_to_its_cap_in_a_year(self):
+        v = self.body("te_pa_orgv_griev_violence")
+        self.assertIn("OR = { NOT = { has_variable = te_pa_org_vgr_month } "
+                      "var:te_pa_org_vgr_month <= te_pa_osa_since_12 }", v)
+        self.assertIn("name = te_pa_org_vgr_month value = te_history_month_index "
+                      "} set_variable = { name = te_pa_org_vgr_pts value = 0 }", v)
+        self.assertIn("name = te_pa_orgv_vgr_take value = { value = $BY$ max = te_pa_orgv_vgr_room }", v)
+        self.assertIn("te_pa_orgv_griev = { BY = var:te_pa_orgv_vgr_take } "
+                      "change_variable = { name = te_pa_org_vgr_pts add = var:te_pa_orgv_vgr_take }", v)
+        self.assertTrue(v.rstrip(" }").endswith("remove_variable = te_pa_orgv_vgr_take"))
+        self.assertEqual(fig("te_pa_orgv_vgr_cap"), 3)
+        for pts, room in ((0, 3), (2, 1), (3, 0), (5, 0)):
+            self.assertEqual(ev("te_pa_orgv_vgr_room", {"var:te_pa_org_vgr_pts": pts}), room)
+        self.assertEqual(ev("te_pa_orgv_vgr_room", {}), 3)
+        blood, troops = fig("te_pa_orgv_blood_griev"), fig("te_pa_orgv_troops_griev")
+        self.assertEqual((blood, troops), (2, 1))
+        # one year of five bloodsheds and three Send Troops adds 3 (it would have added 13)
+        year = [(1000 + i, blood) for i in range(5)] + [(1005 + i, troops) for i in range(3)]
+        self.assertEqual(self.violence(year), 3)
+        # only bloodshed and Send Troops go through it; the deliberate acts add in full by their own change_variable
+        self.assertEqual(sorted(n for n in parse(ORGV_EFFECTS) if "te_pa_orgv_griev_violence = {" in
+                                re.sub(r"\s+", " ", block(ORGV_EFFECTS, n))),
+                         ["te_pa_org_hit_blood", "te_pa_org_hit_troops"])
+        breach = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_breach_if"))
+        self.assertIn("change_variable = { name = te_pa_griev add = te_pa_osa_breach_griev }", breach)
+        self.assertNotIn("te_pa_orgv_griev_violence", breach)
+        # a broken pledge in a capped year still adds its 2
+        capped = self.violence(year)
+        self.assertEqual(capped + ev("te_pa_osa_breach_griev", {}), 5)
+        # the term from Grievance has no ceiling: six a point at any level
+        for g in (3, 5, 13.6, 40):
+            self.assertAlmostEqual(ev("te_pa_ml_griev_value", {"var:te_pa_griev": g}), 6 * g)
+
+    def test_five_years_of_violence_climb_but_one_year_cannot_arm_a_union(self):
+        """The owner, 2026-12-02: repeated bloodshed year after year keeps climbing; a single terrible year cannot
+        carry a Union from Moderate to Armed by itself. A Union of its base alone (labor 10; its lines 30, 55, 80)."""
+        base = cfg.ORG_BASE["movement_labor"]
+        lines = cfg.ORG_LINES[("union", None)]
+        blood, troops = fig("te_pa_orgv_blood_griev"), fig("te_pa_orgv_troops_griev")
+
+        def stage(mil):
+            return 1 + sum(mil >= line for line in lines)
+
+        events, fades = [], []
+        for y in range(5):
+            m = 1000 + 12 * y
+            events += [(m + i, blood) for i in range(5)] + [(m + 5 + i, troops) for i in range(3)]
+            fades.append(m + 11)
+        one = self.violence(events[:8], fades[:1])
+        self.assertAlmostEqual(one, 3 * 0.95)
+        self.assertEqual(stage(base + ev("te_pa_ml_griev_value", {"var:te_pa_griev": 3})), 1)   # 28: Moderate
+        five = self.violence(events, fades)
+        # 3 a year, each turn keeping 95%: 3 x (0.95 + 0.95^2 + ... + 0.95^5)
+        self.assertAlmostEqual(five, sum(3 * 0.95 ** k for k in range(1, 6)))
+        self.assertAlmostEqual(five, 12.894, places=3)
+        mil = base + ev("te_pa_ml_griev_value", {"var:te_pa_griev": five})
+        self.assertAlmostEqual(mil, 87.37, places=2)
+        self.assertEqual(stage(mil), 4)   # Armed, by its fifth year
+        # the year by year: 27.1 Moderate, 43.3 Militant, 58.8 Underground, 73.4 Underground, 87.4 Armed
+        by_year = [base + 6 * self.violence(events[:8 * (y + 1)], fades[:y + 1]) for y in range(5)]
+        self.assertEqual([stage(m) for m in by_year], [1, 2, 3, 3, 4])
+        # the window opens at its first entry, so two windows meeting can hold twice the cap in two months: 6 points,
+        # 46 militancy, Militant; still not Armed from Moderate in a year
+        join = self.violence([(1000, troops), (1010, blood), (1011, blood), (1012, blood), (1013, blood)])
+        self.assertEqual(join, 6)
+        self.assertEqual(stage(base + 6 * join), 2)
+        self.assertEqual({"te_pa_org_vgr_month", "te_pa_org_vgr_pts"} <= set(cfg.MA_MIRROR_FIELDS), True)
+        self.assertIn("te_pa_org_vgr_month", cfg.MA_MONTH_STAMPS)
+        self.assertNotIn("te_pa_org_vgr_pts", cfg.MA_MONTH_STAMPS)
+
+    def test_a_frozen_union_takes_nothing_from_the_hooks(self):
+        hit = self.body("te_pa_org_hit")
+        self.assertIn("limit = { te_pa_orgv_union = yes te_pa_org_frozen = no } te_pa_org_hit_$WHAT$ = yes", hit)
 
 
 class TurnAndStrikeTest(unittest.TestCase):

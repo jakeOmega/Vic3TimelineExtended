@@ -289,13 +289,13 @@ The owner, 2026-12-01, on the National organization's types: "I might also inclu
 | `base` | by movement type, 0 to 34 (the table below) | the type (generated, `ORG_BASE`) | |
 | `temper` | the voice's Boldness × 10 + its Taste for force × 15 (−25 to +25) | `te_pa_bold_t`, `te_pa_force` (chassis § 7.2) | the voice's temperament |
 | `voice_ideo` | the voice's own ideology, +5 to −5 (the list below) | `has_ideology` on the voice (generated, `ORG_VOICE_IDEOLOGY`) | the voice's temperament |
-| `griev` | 6 a point of Grievance | `te_pa_griev` (refusals, broken pledges, the state's hostile acts: § 10.5) | Grievance |
+| `griev` | 6 a point of Grievance, at any level. **Changed by the owner, 2026-12-02** ("hmm, I might suggest something like a cap in how much it can rise in a year or something - repeated bloodshed year after year does seem like something that could lead to issues. As is, once you're at 30 you have next to no incentive to avoid grievance, no?"): no ceiling on the term; instead the Grievance the Workforce chain's violence adds (bloodshed and Send Troops, § 11.1) is at most 3 points in a window of twelve months, and the deliberate acts (§ 10.5: a refused petition, a broken pledge, Revoke, a prosecution, a ban's) count in full outside it | `te_pa_griev` (refusals, broken pledges, the state's hostile acts: § 10.5) | Grievance |
 | `lockout` | out of government: 25 × activism × (1 − support ÷ 0.2, at least 0) + 5; × 1.5 when its group is marginalized or it influences none; 0 while its group is in government | `te_pa_ig_gov`, `te_pa_ig_marginal`, `political_movement_radicalism`, `te_pa_ma_support_value` | lockout: a fringe with high activism and no share of power climbs; a mass movement out of office barely does |
 | `activism` | 20 × (activism − 0.25), at least 0 (up to 15) | `political_movement_radicalism` | reform backlash: vanilla's own activism already carries a law it hates being enacted or just enacted (`MOVEMENT_RADICALISM_FROM_ENACTED_LAW_STANCE`, `MOVEMENT_IMMEDIATE_RADICALISM_FROM_ENACTMENT`), so the backlash is read here and not counted twice (§ 23, item 5) |
 | `enacting` | +8 while a law its movement opposes is being enacted | `law_enactment_stance` on the law in enactment below neutral | reform backlash, the fight itself |
 | `repress` | banned +20; Restrained +5; its movement suppressed (`is_being_suppressed`) +8; +5 for each Sweep or Prosecute against it in the last three years, fading; at most 35 | the record, its movement | repression |
 | `outrage` | the last harm done to it or to those it speaks for (`te_pa_org_outrage`: blood at a strike 10, a member killed in a street fight 10, an attack on the people it speaks for 15), fading in a straight line over five years | `te_pa_org_outrage`, `_month` | repression; the victims' side of § 13.3 |
-| `hardship` | Union and Vanguard: +5 in a downturn or panic; the Union +2 a harsh company town at home, at most 10 | `te_pa_cycle`; the firms' `te_pa_town_harsh` | |
+| `hardship` | Union and Vanguard: +5 in a downturn or panic; the Union +2 a harsh company town at home and its easings (§ 21.15), the sum held to 0 to 10 (A2a's review: the easings are added before the hold, so an easing takes its 2 off what the sources give) | `te_pa_cycle`; the firms' `te_pa_town_harsh` | |
 | `share` | −20 while its group is in government | `te_pa_ig_gov` | a share of government |
 | `demand` | −15 while its movement has no most desired law (what it wants is in force) | `most_desired_law ?= { }` (chassis § 6, identity read in game) | demands met |
 | `recog` | −15 while recognized | `te_pa_org_recog` | recognition |
@@ -605,19 +605,19 @@ The owner, 2026-12-01, on "never the ruler or heir": "I might include that but r
 
 ### 11.1 The Union against the Workforce chain
 
-The Union is the firms' Workforce chain's counterweight (§ The Workforce), the owner's first reason for movement actors ("a counterweight to firms"). Each wire uses a mechanism that exists; each new line in a firm's effect is one call to one shared effect, `te_pa_org_hit = { WHAT }`, which finds the country's Union (its labor movement's record, if any) and does nothing where there is none.
+The Union is the firms' Workforce chain's counterweight (§ The Workforce), the owner's first reason for movement actors ("a counterweight to firms"). Each wire uses a mechanism that exists; each new line in a firm's effect is one call to one shared effect, `te_pa_org_hit = { WHAT }`, which finds the country's Union (its labor movement's record, if any) and does nothing where there is none. Nor does it touch a Union frozen in its movement's uprising (§ 9.2), as the state's month does nothing to one (A2a's review). Each kind of hook that pays the government Favor pays it at most once in twelve months, with nothing new on the hover or in the ledger: a repeat inside the year earns none (A2a's review: ten arbitrations in a year had earned 50 toward an Industrial Truce).
 
 | The firm's side (§ The Workforce, § Favor) | What it does to the Union | Mechanism |
 |---|---|---|
 | Welfare (a firm's, or arbitration's) | `hardship` −2 for a year (the town turning mild) | the record |
 | Strikebreaking, open or secret | pressure on the Union's `org` (the firm the author, unknown while secret), and `outrage` +5 | `te_pa_rv_set = { H = org … }`, the fifth holding the rivals' cut reads (§ 6.3) |
-| Bloodshed | Grievance +2, `outrage` +10 | `te_pa_griev`, the record |
+| Bloodshed | Grievance +2, `outrage` +10 | `te_pa_griev`, the record; its Grievance and Send Troops' together at most 3 in twelve months (§ 8.1, the owner's change) |
 | A harsh company town | `hardship` +2 a harsh town, at most 10; the Union's Drive aims at the harshest | the term reads `te_pa_town_harsh` |
-| Send Troops (the state's) | Grievance +1, `repress` +5 (fading), Favor −5 | |
-| Arbitrate (the state's) | Favor +5 | |
-| Break the Town (the state's) | Favor +5 | |
-| Keep the Peace (a request to a firm) | Favor +5; `hardship` −2 while it runs | |
-| A labor case won by the government | Favor +5 | |
+| Send Troops (the state's) | Grievance +1, `repress` +5 (fading), Favor −5 | past the Grievance cap it still does the rest |
+| Arbitrate (the state's) | Favor +5, once in twelve months (A2a's review) | a month stamp on the record |
+| Break the Town (the state's) | Favor +5, once in twelve months | a month stamp |
+| Keep the Peace (a request to a firm) | Favor +5, once in twelve months; `hardship` −2 while it runs | a month stamp |
+| A labor case won by the government | Favor +5, once in twelve months | a month stamp |
 | The Strike entry | the Union's Strike hardens it 3 months; Call Off the Strike eases it 6; at Militant the Union's Labor's Share goal reads it (+30) | `te_pa_strike_harden`, `te_pa_strike_ease` |
 
 And the Union's side on the firms: the Drive presses the harshest town's ceiling (the rivals' mechanism, the town's ceiling term already reads `te_pa_rv_cut_town`); the Strike raises that firm's Labor Peace pressure (`te_pa_p_labor` reads the seat's strike mark: a firm under a strike seeks Labor Peace and pays welfare or breaks the strike, which is the contest); the Boycott lowers its Standing and Connections; Sabotage and Assassination at Armed. The author of a press on a firm's holding (`te_pa_rv_town_by`) may now hold the Union, with its kind beside it (chassis § 7.6), and a firm's card names it with the movement's widgets.
@@ -1029,7 +1029,7 @@ A1 adds the posture's three buttons to the organization's page (the firms' `te_p
 
 - **Dues** take one factor, 0.5, while any of banned, Underground or Armed, or suppressed holds: never stacked.
 - **Outrage** adds: each harm adds its points to `te_pa_org_outrage`, held to 30, which fades 1.5 a quarter (30 to 0 in five years).
-- **Hardship** (Union and Vanguard): +5 in a downturn or panic; the Union +2 a harsh company town at home (at most 10), −2 for a year after a firm's welfare or a state's arbitration, −2 while Keep the Peace runs. Arbitration's Favor +5 to the government is counted once (the Arbitrate row of § 11.1).
+- **Hardship** (Union and Vanguard): +5 in a downturn or panic; the Union +2 a harsh company town at home, −2 for a year after a firm's welfare or a state's arbitration, −2 while Keep the Peace runs; the sum held to 0 to 10 (A2a's review). Arbitration's Favor +5 to the government is counted once (the Arbitrate row of § 11.1).
 
 ### 21.16 The uprising's end in script
 

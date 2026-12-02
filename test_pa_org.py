@@ -232,8 +232,8 @@ class GateTest(unittest.TestCase):
         # A2a's hook (the brief: it does nothing where there is no Union): its first condition, before its walk
         hit = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_orgv_effects.txt", "te_pa_org_hit"))
         self.assertTrue(hit.strip().startswith("if = { limit = { te_pa_gen_ma_any_hosted = yes } hidden_effect = {"))
-        self.assertIn("random_political_movement = { limit = { te_pa_orgv_union = yes } te_pa_org_hit_$WHAT$ = yes }",
-                      hit)
+        self.assertIn("random_political_movement = { limit = { te_pa_orgv_union = yes te_pa_org_frozen = no } "
+                      "te_pa_org_hit_$WHAT$ = yes }", hit)
 
     def test_the_self_guarded_guard_inside(self):
         self.assertIn("te_pa_gen_org_built = yes", block(ORG_EFFECTS, "te_pa_org_buy"))
@@ -367,11 +367,17 @@ def model(r: dict) -> float:
         out -= 20
     out += max(0.0, 20 * (r["activism"] - 0.25))
     out += min(35, (20 if r["banned"] else 0) + (5 if r["posture"] == -1 else 0) + (8 if r["suppressed"] else 0))
+    # hardship: its sources and A2a's easings (a firm's welfare or arbitration in the last year, Keep the Peace asked of
+    # a firm, 2 each, the Union's alone) added first, the sum then held to 0 to 10 (A2a's review, the coordinator's
+    # reading of the design: an easing takes 2 off what the sources give, not off a figure already held to 10)
     hardship = 0
     if r["arch"] == 1 or (r["arch"] == 2 and r["flavor"] == 1):
         hardship += 5 if r["slump"] else 0
-        hardship += 2 * r["towns"] if r["arch"] == 1 else 0
-    out += min(10, hardship)
+        if r["arch"] == 1:
+            hardship += 2 * r["towns"]
+            hardship -= 2 if r["mild"] else 0
+            hardship -= 2 if r["peace"] else 0
+    out += max(0, min(10, hardship))
     out -= 15 if not r["demand"] else 0
     out -= 15 if r["recog"] else 0
     out -= 10 if r["posture"] == 1 else 0
@@ -381,7 +387,8 @@ def model(r: dict) -> float:
 def reading(**kw) -> dict:
     r = {"base": 10, "arch": 1, "flavor": 0, "bold": 0.0, "force": 0.0, "voice": 0, "griev": 0, "gov": False,
          "marginal": False, "has_ig": True, "activism": 0.0, "support": 0.0, "banned": False, "posture": 0,
-         "suppressed": False, "slump": False, "towns": 0, "demand": True, "recog": False, "shut_years": None}
+         "suppressed": False, "slump": False, "towns": 0, "demand": True, "recog": False, "shut_years": None,
+         "mild": False, "peace": False}
     r.update(kw)
     if r["shut_years"] is None:
         r["shut_years"] = 0.0
@@ -401,7 +408,8 @@ def env_of(r: dict) -> dict:
            "te_history_month_index": 1000}
     # A2a's hardship easings (te_pa_orgv_values.txt), none running; the shut-out stamp where the reading has one (a
     # reading with none reads 0 years, as a record's before its first quarter writes it)
-    env.update({"te_pa_orgv_v_mild": -1000, "te_pa_orgv_v_peace": -1000, "te_pa_ml_hardship_ease": 2})
+    env.update({"te_pa_orgv_v_mild": 1005 if r["mild"] else -1000, "te_pa_orgv_v_peace": 1005 if r["peace"] else -1000,
+                "te_pa_ml_hardship_ease": 2})
     if not r.get("_no_stamp"):
         env["var:te_pa_org_shut_since"] = 1000 - r["shut_years"] * 12
     if r["has_ig"]:
@@ -461,6 +469,19 @@ class MilitancyTest(unittest.TestCase):
                         marginal=marginal, activism=0.6, support=0.08, banned=banned, posture=posture,
                         suppressed=banned, slump=slump, towns=3, demand=demand)
             with self.subTest(r=r):
+                self.assertAlmostEqual(script_sum(r)[0], model(r), places=6)
+
+    def test_hardship_adds_its_easings_before_it_is_held_to_ten(self):
+        """A2a's review: the hardship term adds its sources and its easings, then is held to 0 to 10, so an easing on
+        a Union whose sources give more than 10 takes its 2 off what they give (13 with one easing reads 10, not 8)."""
+        cases = ((dict(slump=True, towns=4), 10), (dict(slump=True, towns=4, mild=True), 10),
+                 (dict(slump=True, towns=4, mild=True, peace=True), 9), (dict(towns=1, mild=True), 0),
+                 (dict(slump=True, mild=True, peace=True), 1), (dict(arch=2, flavor=1, slump=True, mild=True), 5))
+        for kw, want in cases:
+            r = reading(**kw)
+            with self.subTest(**kw):
+                values = parse(ORG_VALUES)
+                self.assertEqual(Eval(values, env_of(r)).num("te_pa_ml_hardship_value"), want)
                 self.assertAlmostEqual(script_sum(r)[0], model(r), places=6)
 
     def test_a_mass_union_shut_out_long_enough_reads_a_fringes_lockout(self):

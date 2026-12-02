@@ -24032,7 +24032,13 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_peace_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_strike_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_shut_since } add = 1 }
+	if = { limit = { has_variable = te_pa_org_arb_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_break_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_case_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_peace_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_vgr_month } add = 1 }
 	if = { limit = { has_variable = te_pa_org_strike_at } add = 1 }
+	if = { limit = { has_variable = te_pa_org_vgr_pts } add = 1 }
 	if = { limit = { has_variable = te_pa_rv_org } add = 1 }
 	if = { limit = { has_variable = te_pa_rv_org_by } add = 1 }
 	if = { limit = { has_variable = te_pa_rv_org_known } add = 1 }

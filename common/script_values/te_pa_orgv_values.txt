@@ -289,8 +289,18 @@ te_pa_orgv_troops_repress = 5
 te_pa_orgv_troops_fv = 5
 te_pa_fv_by_otroops = { value = te_pa_orgv_troops_fv multiply = -1 }
 # Arbitrate, Break the Town, Keep the Peace asked of a firm, a labor case won by the government (§ 11.1, § 21.15):
-# Favor +5 each.
+# Favor +5 each, each kind once in twelve months (te_pa_orgv_hit_favor, A2a's review).
 te_pa_orgv_hit_fv = 5
+# The Grievance bloodshed and Send Troops may add in a window of twelve months, together (§ 8.1, § 21.15;
+# te_pa_orgv_griev_violence; the owner's rule of 2026-12-02, the coordinator's first guess): three points, eighteen of
+# militancy.
+te_pa_orgv_vgr_cap = 3
+# What is left of it in the window running (te_pa_org_vgr_pts, the points taken; 0 in a window just opened).
+te_pa_orgv_vgr_room = {
+	value = te_pa_orgv_vgr_cap
+	if = { limit = { has_variable = te_pa_org_vgr_pts } subtract = var:te_pa_org_vgr_pts }
+	min = 0
+}
 # Its outrage after a harm (held to A1a's 30, § 21.15).
 te_pa_orgv_outrage_after_sb = {
 	value = te_pa_ml_outrage_value
