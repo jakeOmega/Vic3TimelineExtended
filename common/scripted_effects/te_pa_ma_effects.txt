@@ -30,15 +30,25 @@
 # shared: it reads te_pa_ig_gov and te_pa_ig_marginal as a firm's); Favor's turn (its fade and Favored's point; the
 # tariff a firm earns Favor by is the firm's, te_pa_fv_turn); no goal and no verb yet (S5 brings labor's, with goal
 # codes from 301); what its moves leave rolled over to points (te_pa_strength_rollover: it holds no holding yet, so it
-# buys none); the turn counted; the year's tallies moved (te_pa_tally_year, its dues among them); the row. It writes
-# no ledger line of its own (S3 adds 343, weakening, and 344, a new voice); a posture an AI government sets is the
-# shared line, in the firm's words until S3.
+# buys none); the turn counted; the year's tallies moved (te_pa_tally_year, its dues among them); the row. Its own
+# ledger lines (the chassis S3): 343 when its condition turns to weakening and 344 for a new voice. A posture an AI
+# government sets is the shared line (14-16); the ledger entry carries the movement's kind (te_pa_l_akind), so the tab
+# names it with the movement's widgets.
 te_pa_ma_turn = {
 	save_scope_as = te_pa_firm
 	# The year's fade of Grievance, first, as the firm's turn has it.
 	te_pa_griev_fade_year = yes
 	# Health: its condition against its last turn's support, then this turn's support as the last. A variable set to
 	# 0 holds no value, so a support of 0 removes the field and the next turn reads no last support (condition 0).
+	# The chassis S3: a turn on which it turns to weakening is a ledger line (343), as a firm's failing is; the first
+	# turn reads no last support, so it never writes one.
+	if = {
+		limit = {
+			te_pa_ma_cond_value < 0
+			NOT = { var:te_pa_cond ?= -1 }
+		}
+		te_pa_ledger_firm = { VERB = 343 }
+	}
 	set_variable = { name = te_pa_cond value = te_pa_ma_cond_value }
 	if = {
 		limit = { te_pa_ma_support_value > 0 }
@@ -109,6 +119,17 @@ te_pa_ma_turn = {
 			change_variable = { name = te_pa_attach add = te_pa_attach_foreign }
 		}
 		clamp_variable = { name = te_pa_attach max = 1 min = -1 }
+		# The chassis S3: a new voice is a ledger line (344), the character its target, as a firm's new executive is
+		# (9); the first voice it finds is not.
+		if = {
+			limit = {
+				has_variable = te_pa_exec
+				NOT = { scope:te_pa_exec_now = var:te_pa_exec }
+			}
+			save_scope_as = te_pa_l_actor
+			scope:te_pa_exec_now = { save_scope_as = te_pa_l_target }
+			scope:te_pa_home = { te_pa_ledger_add = { VERB = 344 KNOWN = 1 } }
+		}
 		set_variable = { name = te_pa_exec value = scope:te_pa_exec_now }
 	}
 	else = {
