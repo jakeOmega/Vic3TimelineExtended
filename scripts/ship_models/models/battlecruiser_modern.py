@@ -33,18 +33,23 @@ LOCATORS = {
     "root": (0.0, 0.0, 0.0),
     "loc_figurehead": (0.0, -7.43, 0.67),
     "gun_fore_01": (0.0, -4.65, 0.615),
-    "gun_fore_02": (0.0, -3.42, 0.80),
+    "gun_fore_02": (0.0, -3.42, 0.87),   # on the step: its barrel (0.128 up) clears gun 1's roof (0.317)
     "gun_aft": (0.0, 2.88, 1.02, 180.0),
-    "pd_l": (0.42, 3.98, 1.02),
-    "pd_r": (-0.42, 3.98, 1.02),
+    "pd_l": (0.40, 3.98, 1.02),
+    "pd_r": (-0.40, 3.98, 1.02),
     "helo_deck": (0.0, 6.15, 0.62),
 }
-# Which weapon stands on which locator while the ship is baked (for ambient occlusion only).
-# Stand-ins until the attachment set lands: te_gun_naval_127 for te_gun_naval_155, te_ciws
-# for the point-defence mounts (te_ciws at the light and medium levels, te_laser_turret at
-# high). The helicopter is left out until aircraft_modern exists.
-MOUNTS = {"gun_fore_01": "te_gun_naval_127", "gun_fore_02": "te_gun_naval_127", "gun_aft": "te_gun_naval_127",
+# Which weapon stands on which locator while the ship is baked (for ambient occlusion only):
+# the medium level's, close-in guns on the point-defence mounts (the light and medium levels
+# carry them; a laser's larger shadow would sit under a small gun). Aircraft never bake in:
+# the range slot may be empty.
+MOUNTS = {"gun_fore_01": "te_gun_naval_155", "gun_fore_02": "te_gun_naval_155", "gun_aft": "te_gun_naval_155",
           "pd_l": "te_ciws", "pd_r": "te_ciws"}
+# The stealth battlecruiser at the high level, for build_ship_model.py --preview: lasers in
+# place of the close-in guns, and the helicopter on the flight deck.
+VARIANTS = {"stealth_battlecruiser_high": {
+    "gun_fore_01": "te_gun_naval_155", "gun_fore_02": "te_gun_naval_155", "gun_aft": "te_gun_naval_155",
+    "pd_l": "te_laser_turret", "pd_r": "te_laser_turret", "helo_deck": "te_helicopter"}}
 
 
 # --- hull lines ---------------------------------------------------------------------------
@@ -389,7 +394,7 @@ def build_base(kit, hull):
 
     # raised step forward: the second gun fires over the first
     step = Frustum([(0.50, -3.72), (0.50, -2.45), (-0.50, -2.45), (-0.50, -3.72), (-0.30, -4.06), (0.30, -4.06)],
-                   0.57, 0.80, [0.06, 0.0, 0.06, 0.10, 0.10, 0.10]).build(b, top_category="deck")
+                   0.57, 0.87, [0.06, 0.0, 0.06, 0.12, 0.12, 0.12]).build(b, top_category="deck")
 
     # peripheral missile cells along both deck edges, forward and beside the hangar
     for side in (1, -1):
@@ -468,7 +473,7 @@ def build_base(kit, hull):
     # front faces: access doors at the foot of the deckhouse and of the step
     p, n = dh1.wall(4, 0.5, 0.69)
     wall_plate(b, p, n, 0.065, 0.14, "door")
-    p, n = step.wall(4, 0.5, 0.685)
+    p, n = step.wall(4, 0.5, 0.70)
     wall_plate(b, p, n, 0.10, 0.06, "door")
     # sill under the bridge windows, and mullions between the panes (geometry: a painted frame
     # this narrow smears at the atlas's texel size)
@@ -499,7 +504,7 @@ def build_base(kit, hull):
 
     # folding stanchions round the gun step (open where it meets the deckhouse), the lower
     # tier's roof and the hangar roof (open where it meets the lower tier)
-    roof_rail(kit, b, step, 0.80, keep=lambda p: p[1] < -2.50)
+    roof_rail(kit, b, step, 0.87, keep=lambda p: p[1] < -2.50)
     roof_rail(kit, b, dh1, 1.25)
     roof_rail(kit, b, hangar, 1.02, keep=lambda p: p[1] > 2.46)
     # lower tier: replenishment-at-sea bays, recessed, each with its receiving bar and padeye
