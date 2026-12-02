@@ -791,21 +791,43 @@ te_pa_page_reach_world = { value = 0 if = { limit = { has_variable = te_pa_r_rea
 te_pa_page_reach_adv = { value = 0 if = { limit = { has_variable = te_pa_r_reach_adv } value = var:te_pa_r_reach_adv } }
 
 # How many of the ledger's lines (te_pa_ledger_view, its last 20) are this firm's and known: the Recent section says
-# "None" while this is 0. A line still secret names no author, so it is not counted.
+# "None" while this is 0. A line still secret names no author, so it is not counted. The chassis S3: a movement
+# actor's page reads it too (te_pa_ma_page_recent), and each line's actor is compared with the row's only where the
+# line is of the row's kind (te_pa_l_akind 2 a movement actor's, unset a firm's): the engine logs "Left side and right
+# side during comparison were of different types" at every comparison of a political movement with a company (read
+# in game on 2026-12-01, every frame a firm's page was open beside a movement actor's lines).
 te_pa_page_recent_n = {
 	value = 0
 	if = {
 		limit = { var:te_pa_r_firm ?= { owner = { has_variable_list = te_pa_ledger_view } } }
 		var:te_pa_r_firm = {
-			owner = {
-				every_in_list = {
-					variable = te_pa_ledger_view
-					limit = {
-						var:te_pa_l_known ?= 1
-						NOT = { has_variable = te_pa_l_gone }
-						var:te_pa_l_actor ?= root.var:te_pa_r_firm
+			if = {
+				limit = { te_pa_is_ma = yes }
+				owner = {
+					every_in_list = {
+						variable = te_pa_ledger_view
+						limit = {
+							var:te_pa_l_known ?= 1
+							NOT = { has_variable = te_pa_l_gone }
+							var:te_pa_l_akind ?= 2
+							var:te_pa_l_actor ?= root.var:te_pa_r_firm
+						}
+						add = 1
 					}
-					add = 1
+				}
+			}
+			else = {
+				owner = {
+					every_in_list = {
+						variable = te_pa_ledger_view
+						limit = {
+							var:te_pa_l_known ?= 1
+							NOT = { has_variable = te_pa_l_gone }
+							NOT = { has_variable = te_pa_l_akind }
+							var:te_pa_l_actor ?= root.var:te_pa_r_firm
+						}
+						add = 1
+					}
 				}
 			}
 		}
