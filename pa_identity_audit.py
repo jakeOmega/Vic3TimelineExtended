@@ -237,6 +237,10 @@ VERB_IDENTITY_CHANGES = ("change_pop_culture", "change_pop_religion", "convert_p
 # (acceptance, discrimination by status) and, inside the pop iterator, the pop's own identity; never a people.
 POP_SCOPE_ACTS = ("move_partial_pop", "move_pop", "change_poptype", "change_pop_culture", "change_pop_religion",
                   "kill_character")
+# ... and in the organizations' own doing, the engine's other acts on a pop (effects.log's pop-scope effects: its
+# wealth, literacy and qualifications), whose choice of pops is read as a kill's is (#2287's review: a verb
+# impoverished the pops of a people)
+VERB_POP_ACTS = POP_SCOPE_ACTS + ("add_pop_wealth", "set_pop_wealth", "set_pop_literacy", "set_pop_qualifications")
 ARG_ACTS = ("kill_population", "add_radicals", "add_loyalists", "create_mass_migration")
 # The slot key of § 14 (`te_pa_mai<n>_who`): a culture or religion stored from the movement's own link, which § 13.4
 # (d) allows an effect to store, and a verb to read (its people's homeland states).
@@ -1557,6 +1561,49 @@ def _law_of(value) -> str | None:
 ACTING_NAMES = ("te_pa_org_mv", "te_pa_orgv_mv")
 VOICE_NAMES = ("te_pa_exec_now",)
 OWN_HEADS = {f"scope:{n}" for n in ACTING_NAMES + VOICE_NAMES}
+VOICE_HEADS = {f"scope:{n}" for n in VOICE_NAMES}
+# #2287's review: the definitions that alone may save each name whose people are read as the acting organization's or
+# its voice's, at their own top. A save of one anywhere else is `c_fill`, whatever its callers: a new site is pinned
+# here and in the test, on purpose. (A stage event's organization, `te_pa_org_ev_mv`, is saved wherever an event about
+# one is fired; its people are not read as the acting organization's, and its fill is held by TRUSTED_FILLS alone.)
+TRUSTED_SITES = {
+    "te_pa_org_mv": ("te_pa_org_month",),
+    "te_pa_orgv_mv": ("te_pa_orgv_turn", "te_pa_orgv_suspend", "te_pa_orgv_reveal_cell"),
+    "te_pa_exec_now": ("te_pa_ma_turn", "te_pa_read_temperament"),
+    "te_pa_ma_ig_now": ("te_pa_ma_turn",),
+}
+# #2287's review: the forms in which a culture or religion may be read in the organizations' own doing, by whose it
+# is (`_subject`). Everything else is `c_people`:
+# - the acting organization's (`scope:te_pa_org_mv`, `scope:te_pa_orgv_mv`): as a test's value anywhere but inside a
+#   pop iteration (a state chosen by its homeland, Disobedience; its people's acceptance, Autonomy), or a block of
+#   tests that changes no scope;
+# - its voice's (`scope:te_pa_exec_now`): a block of VOICE_TESTS only (whether the voice is of a primary culture);
+# - a definition's own scope (`_actor_top`) and a walked organization's (in its walk's own limit): compared, in a block
+#   of `this` tests or a `culture =` / `religion =` test, with the slot key (§ 14's attach) or the iterated pop's own
+#   (the deed's verdict, D6); a walked organization's otherwise only in WALK_TERMS;
+# - the iterated pop's own: an act's argument, or COMPARE_KEYS / COUNTRY_POP_TESTS in the own condition of a country, a
+#   list element or an organization it chooses (the deed's flight and kin, its pair seen, its victims' organization),
+#   that chooser doing CHOSEN_BODY only and the countries it saves used as CHOSEN_USES only;
+# - a test that reads a people with no link (`pop_has_primary_culture`, `has_state_religion`,
+#   `is_homeland_of_country_cultures`), and an iteration over peoples (`every_scope_culture`, `every_primary_culture`,
+#   `every_scope_homeland_state`), only inside an allowed block's tests.
+COMPARE_KEYS = ("culture", "religion", "this")
+COUNTRY_POP_TESTS = ("country_has_primary_culture", "country_has_state_religion")
+VOICE_TESTS = ("is_primary_culture_of",)
+LOGIC_KEYS = ("NOT", "AND", "OR", "NOR", "NAND")
+CHOSEN_BODY = ("limit", "order_by", "position", "max", "min", "check_range_bounds", "list", "variable", "save_scope_as",
+               "save_temporary_scope_as", "change_relations", "add_to_temporary_list", "add_to_list",
+               "add_to_variable_list")
+# where a country the iterated pop's people chose may be named: the flight's destination, the relations, a test that it
+# is there (the key and, where it sits in a block, that block's key)
+CHOSEN_USES = {("state", "move_partial_pop"), ("state", "move_pop"), ("country", "change_relations"),
+               ("exists", None)}
+# the home country, whose list a chosen country may join (the deed's kin kept for the verdict, § 21.19)
+HOME_SCOPES = ("root", "root.owner", "owner", "scope:te_pa_home")
+# The definitions in which a walked organization's own people may be read beyond the comparison above (the concession's
+# Trouble term, § 13.4: whether an organization's homeland holds the state). None yet: the coordinator adds one after
+# reading what reads its number; the test pins the list.
+WALK_TERMS: tuple[str, ...] = ()
 # each trusted name, and the links (besides the names' own blocks) a save of it may sit under, from the actor's scope
 TRUSTED_FILLS = {
     "te_pa_org_mv": (),
@@ -1595,9 +1642,12 @@ def _org_walk(a: Node) -> bool:
         if (c.key in ORG_RECORD_TESTS and c.value == "yes") or (c.key == "has_variable" and c.value == "te_pa_init"):
             return True
     return False
-# an on-action whose root is a movement or a company, by its name (a custom on-action by its parents',
-# `on_actions = { ... }`): `on_political_movement_disbanded` runs te_pa_movement_disbanded in the movement's scope
-ACTOR_ONACTION = re.compile(r"(?:^|_)(?:political_movement|company)(?:_|$)")
+# the engine's on-actions whose root is a movement (`game/common/on_actions/00_code_on_actions.txt`: "Root = political
+# movement"); a custom on-action is a movement's when every on-action that runs it (`on_actions = { ... }`) is. The
+# company on-actions' root is the country (`on_company_established`, `on_company_disbanded`: "Root = Country"), and a
+# name is not a root: #2287's review found a country's pulse named `..._company_...` read as an actor's.
+ACTOR_ONACTIONS = ("on_political_movement_formed", "on_political_movement_disbanded",
+                   "on_political_movement_supported_law_cancelled")
 
 
 def onaction_parents(others) -> dict[str, set[str]]:
@@ -1615,18 +1665,22 @@ def onaction_parents(others) -> dict[str, set[str]]:
     return out
 
 
+def _onaction_is_actor(name: str | None, ctx: dict, seen: frozenset = frozenset()) -> bool:
+    """Whether an on-action's root is a movement: one of ACTOR_ONACTIONS, or a custom one every runner of which is."""
+    if not name or name in seen or len(seen) > 50:
+        return False
+    if name in ACTOR_ONACTIONS:
+        return True
+    parents = ctx.get("onaction_parents", {}).get(name)
+    return bool(parents) and all(_onaction_is_actor(p, ctx, seen | {name}) for p in parents)
+
+
 def _actor_onaction(canc, ctx: dict) -> bool:
-    """Whether a file outside the definitions runs a call in an actor's scope: an on-action of a movement or a company
-    (itself or one that runs it)."""
-    top = canc[0].key if canc and canc[0].key else None
-    names, todo = set(), [top] if top else []
-    while todo:
-        x = todo.pop()
-        if x in names or len(names) > 50:
-            continue
-        names.add(x)
-        todo.extend(ctx.get("onaction_parents", {}).get(x, ()))
-    return any(ACTOR_ONACTION.search(x) for x in names)
+    """Whether a file outside the definitions runs a call in an actor's scope: an on-action whose root is a movement
+    (ACTOR_ONACTIONS, or a custom one every runner of which is)."""
+    if not canc or not canc[0].key:
+        return False
+    return _onaction_is_actor(canc[0].key, ctx)
 _LINKS_CACHE: dict = {}
 
 
@@ -1712,10 +1766,11 @@ def _aliases(body, links) -> set[str]:
 
 
 def _subject(head: str, anc, links, aliases=frozenset(), at_calls=None) -> tuple[str, str]:
-    """Whose people a read through a culture or religion link is: ("own" | "pop" | "top" | "other", what), `top` the
-    definition's own scope."""
+    """Whose people a read through a culture or religion link is: ("own" | "voice" | "pop" | "top" | "walk" |
+    "walktest" | "other", what): `own` the acting organization's names (ACTING_NAMES), `voice` its voice's
+    (VOICE_NAMES), `top` the definition's own scope, `walk` a walked organization's (#2287's review)."""
     if head in OWN_HEADS:
-        return "own", head
+        return ("voice" if head in VOICE_HEADS else "own"), head
     if head.startswith("scope:") and head.removeprefix("scope:") in aliases:
         return "top", ""
     changes = _scope_changes(anc, links)
@@ -1745,7 +1800,7 @@ def _subject(head: str, anc, links, aliases=frozenset(), at_calls=None) -> tuple
     if target is None:
         return "top", ""
     if target.key in OWN_HEADS:
-        return "own", target.key
+        return ("voice" if target.key in VOICE_HEADS else "own"), target.key
     if POP_ITER.match(target.key or ""):
         return "pop", target.key
     if _org_walk(target):
@@ -1759,7 +1814,7 @@ def _subject(head: str, anc, links, aliases=frozenset(), at_calls=None) -> tuple
             # a test of the organizations at the definition's own level: whoever reads the definition must not
             # choose by it (`_test_chooses`)
             return "walktest", target.key
-        return "own", target.key
+        return "walk", target.key
     return "other", f"`{target.key}`"
 
 
@@ -1868,28 +1923,289 @@ def _actor_top(name: str | None, kind: str, ctx: dict, depth: int = 0, seen: fro
     return found
 
 
-def people_problem(word: str, anc, name: str, kind: str, ctx: dict) -> str | None:
-    """Why a read through a culture or religion link in the organizations' own doing is not its own movement's (nor its
-    voice's, nor the iterated pop's), or None."""
-    split = _split_link(word)
-    if split is None:
-        return None
-    head, _link = split
+def _whose(head: str, anc, name: str, ctx: dict) -> tuple[str, str]:
+    """`_subject` with the definition's aliases and its calls' saved pops."""
     cache = ctx.setdefault("alias_cache", {})
     if name not in cache:
         body = ctx["defs"][name][2].value if name in ctx["defs"] else []
         cache[name] = _aliases(body if isinstance(body, list) else [], ctx["links"])
-    whose, what = _subject(head, anc, ctx["links"], cache[name],
-                           lambda saved: _pop_at_calls(name, saved, ctx))
-    if whose in ("own", "pop"):
+    return _subject(head, anc, ctx["links"], cache[name], lambda saved: _pop_at_calls(name, saved, ctx))
+
+
+def _nearest_change(anc, links) -> tuple[int | None, Node | None]:
+    """(index, node) of the nearest ancestor that changes the scope (a `switch`'s case is not one)."""
+    for i in range(len(anc) - 1, -1, -1):
+        if _changes_scope(anc[i], links) and not (i and anc[i - 1].key == "switch"):
+            return i, anc[i]
+    return None, None
+
+
+def _in_own_condition(anc, i: int) -> bool:
+    """Whether what lies below `anc[i]` sits in that iterator's own condition: its `limit`, or an `any_` iterator's
+    body (a trigger), with no `if` between."""
+    below = anc[i + 1:]
+    if any(a.key in ("if", "else_if", "else", "trigger_if", "trigger_else_if", "trigger_else") for a in below):
+        return False
+    if (anc[i].key or "").startswith("any_"):
+        return True
+    return bool(below) and below[0].key == "limit"
+
+
+def _identity_block(a: Node) -> bool:
+    """A block entered through a culture or religion link (`culture = { ... }`, `scope:x.religion ?= { ... }`)."""
+    return bool(a.key) and isinstance(a.value, list) and _split_link(a.key) is not None
+
+
+def _block_changes(block: Node, links) -> str | None:
+    """The first key inside a block that changes the scope, or None."""
+    for x, xa in walk(block.value if isinstance(block.value, list) else []):
+        if _changes_scope(x, links) and not (xa and xa[-1].key == "switch"):
+            return x.key
+    return None
+
+
+def _slot_value(v) -> bool:
+    """A value that is the slot key (§ 14's `te_pa_mai<n>_who`, through any scope)."""
+    if not isinstance(v, str):
+        return False
+    m = re.search(r"(?:^|\.)var:([A-Za-z0-9_$]+)$", v)
+    return bool(m and SLOT_KEY.match(m.group(1)))
+
+
+def _compare_body_problem(block: Node, links, allow=COMPARE_KEYS[2:]) -> str | None:
+    """Why a culture or religion block is not a block of comparisons (`this = <value>`, under NOT/AND/OR only)."""
+    changes = _block_changes(block, links)
+    if changes:
+        return f"it enters `{changes}` inside, carrying the people elsewhere"
+    for x, _xa in walk(block.value if isinstance(block.value, list) else []):
+        if x.key and x.key not in allow and x.key not in LOGIC_KEYS:
+            return f"it tests `{x.key}` inside"
+    return None
+
+
+def _value_ok(v, anc, name, ctx) -> bool:
+    """A comparison's other side that is allowed: the slot key, or a read through a link (judged where it is read)."""
+    return _slot_value(v) or (isinstance(v, str) and _split_link(v) is not None)
+
+
+def _chosen_body_problem(body, top: bool = True) -> str | None:
+    """The first thing a country or a list element the iterated pop's people chose does beyond CHOSEN_BODY: conditions
+    (`limit`, `if`) may choose among them, and a block of the home country's (HOME_SCOPES) may take one into its list
+    and change relations with it (the deed's kin, § 13.3 D1)."""
+    for x in body:
+        if x.key in ("limit", "trigger"):
+            continue
+        if x.key in ("if", "else_if", "else") and isinstance(x.value, list):
+            bad = _chosen_body_problem(x.value, top)
+        elif top and x.key in HOME_SCOPES and isinstance(x.value, list):
+            bad = _chosen_body_problem(x.value, False)
+            bad = f"{x.key}.{bad}" if bad else None
+        else:
+            bad = None if x.key in CHOSEN_BODY else x.key
+        if bad:
+            return bad
+    return None
+
+
+def _note_chosen(body, ctx: dict) -> None:
+    """Record the names and lists a chooser by the iterated pop's people saves its choice in (`chosen_use_flags`)."""
+    for x, _xa in walk(body):
+        if x.key in SAVE_SCOPE and isinstance(x.value, str):
+            ctx.setdefault("chosen_names", set()).add(x.value.strip('"'))
+        if x.key and x.key.startswith("add_to_") and x.key.endswith("list"):
+            if isinstance(x.value, str):
+                ctx.setdefault("chosen_lists", set()).add(x.value)
+            else:
+                ctx.setdefault("chosen_lists", set()).update(
+                    y.value for y in x.value if y.key == "name" and isinstance(y.value, str))
+
+
+def _pop_form(n: Node, anc, ctx: dict) -> str | None:
+    """Why a read of the iterated pop's own culture or religion is not one of its forms (None when it is): an act's
+    argument, or a comparison in the own condition of a country, a list element or an organization it chooses."""
+    links = ctx["links"]
+    if n.key in ("culture", "religion") and anc and (anc[-1].key or "").startswith(ARG_ACTS + VERB_REMOVALS):
         return None
-    if whose == "walktest":
-        why = _test_chooses(name, ctx)
-        return None if why is None else f"`{what}`, a test of the organizations' own people chosen by ({why})"
-    if whose == "top":
-        why = _actor_top(name, kind, ctx)
-        return None if why is None else f"its own scope, not the acting organization's ({why})"
-    return what
+    i, c = _nearest_change(anc, links)
+    if c is not None and _identity_block(c):
+        # `culture ?= { this = <the pop's> }` of an organization walked in the pop's iteration (the deed's verdict, D6)
+        j, w = _nearest_change(anc[:i], links)
+        if n.key == "this" and w is not None and _org_walk(w) and _in_own_condition(anc[:i + 1], j):
+            return None
+        return "the iterated pop's people compared inside another culture's or religion's scope"
+    if c is not None and (POP_MAY_CHOOSE.match(c.key or "") or _org_walk(c)) and _in_own_condition(anc, i):
+        if n.key not in COMPARE_KEYS + COUNTRY_POP_TESTS:
+            return f"the iterated pop's people read by `{n.key}`, not compared (`culture`, `religion`, `this`, " \
+                   f"{', '.join(f'`{k}`' for k in COUNTRY_POP_TESTS)})"
+        if not (c.key or "").startswith("any_") and not _org_walk(c):
+            body = c.value if isinstance(c.value, list) else []
+            bad = _chosen_body_problem(body)
+            if bad:
+                return f"`{c.key}`, chosen by the iterated pop's people, does `{bad}` (it may be saved, join a list " \
+                       "or have its relations changed: the deed's flight and its kin)"
+            _note_chosen(body, ctx)
+        return None
+    return "the iterated pop's people read at its own level or below a choice (only an act's argument, or a " \
+           "comparison in the own condition of a country, a list element or an organization it chooses, may read it)"
+
+
+def identity_problems(n: Node, anc, name: str, kind: str, ctx: dict, reads: list[str]) -> list[str]:
+    """(c), (d) in the organizations' own doing (#2287 and its review): why each culture or religion read at `n` is
+    not one of the forms the identity bar allows (the comment above COMPARE_KEYS). `reads` are its words read through
+    a culture or religion link (a value, a block's key)."""
+    links = ctx["links"]
+    out: list[str] = []
+    block = isinstance(n.value, list)
+    base = name.split("#")[0]
+    for word in reads:
+        head, _link = _split_link(word)
+        whose, what = _whose(head, anc, name, ctx)
+        entered = block and word == n.key
+        if whose == "own":
+            if any(a.key and POP_ITER.match(a.key) for a in anc):
+                out.append(f"the acting organization's ({what}) inside a pop iteration, choosing pops by a people")
+            elif entered and _block_changes(n, links):
+                out.append(f"the acting organization's ({what}) entered as a scope that then enters "
+                           f"`{_block_changes(n, links)}`: test it as a value (`is_homeland = {what}.culture`)")
+        elif whose == "voice":
+            why = _compare_body_problem(n, links, allow=VOICE_TESTS) if entered else \
+                "read as a value: the voice's people choose nothing"
+            if why:
+                out.append(f"its voice's ({what}): {why} (only `{what} = {{ culture ?= {{ is_primary_culture_of = "
+                           "... } }`)")
+        elif whose == "pop":
+            if entered:
+                body = n.value if isinstance(n.value, list) else []
+                why = None if body and all(x.key in SAVE_SCOPE for x in body) else \
+                    "entered as a scope (only to be saved for the text: `culture = { save_scope_as = <name> }`)"
+                if why is None:
+                    ctx.setdefault("pop_people_names", set()).update(
+                        x.value.strip('"') for x in body if isinstance(x.value, str))
+            else:
+                why = _pop_form(n, anc, ctx)
+            if why:
+                out.append(f"the iterated pop's ({what}): {why}")
+        elif whose in ("top", "walk", "walktest"):
+            if whose != "top" and base in WALK_TERMS:
+                continue
+            if whose == "top":
+                why = _actor_top(name, kind, ctx)
+                if why:
+                    out.append(f"its own scope, not the acting organization's ({why})")
+                    continue
+            else:
+                i, c = _nearest_change(anc, links)
+                if c is None or not _org_walk(c) or not _in_own_condition(anc, i):
+                    out.append(f"a walked organization's (`{what}`) outside its walk's own condition: only "
+                               f"{', '.join(WALK_TERMS) or 'WALK_TERMS (none)'} may read it so")
+                    continue
+            why = _compare_body_problem(n, links) if entered else \
+                "read as a value (only compared, in a block of `this` tests, with the slot key or the iterated pop's)"
+            if entered and why is None:
+                bad = [x.value for x, _xa in walk(n.value) if x.key == "this" and not _value_ok(x.value, anc, name,
+                                                                                                    ctx)]
+                why = f"compared with `{bad[0]}`, not the slot key or a people read through a link" if bad else None
+            if why:
+                who = "its own scope" if whose == "top" else f"a walked organization's (`{what}`)"
+                out.append(f"{who}: {why}; the acting organization's people are read as `scope:te_pa_orgv_mv.culture`"
+                           " (the verbs') or `scope:te_pa_org_mv.culture` (the month's)")
+        else:
+            out.append(what)
+    return out
+
+
+def implicit_problem(n: Node, anc, name: str, kind: str, ctx: dict) -> str | None:
+    """(c), (d) a test or an iteration that reads a people with no culture or religion link (#2287's review): an
+    iteration over cultures, religions or homelands; a comparison (`culture = <value>`) of the current scope's people
+    judged by whose that scope is; any other test of a people allowed only inside an allowed block of a people (its
+    tests are that block's). None when allowed."""
+    key = n.key
+    if not _identity_test(key) or key in ctx["defs"]:
+        return None  # (a call of a scripted trigger, effect or value is read in its definition)
+    links = ctx["links"]
+    if ITER.match(key):
+        return f"`{key}`: an iteration over a kind of people"
+    if _split_link(key) is not None and isinstance(n.value, list):
+        return None  # a block entered through a link: identity_problems
+    _i, c = _nearest_change(anc, links)
+    if c is not None and _identity_block(c):
+        return None  # a test inside a block of a people: judged at the block
+    if key in ("culture", "religion") and isinstance(n.value, str):
+        if anc and (anc[-1].key or "").startswith(ARG_ACTS + VERB_REMOVALS + KIND_MODIFIER_EFFECTS):
+            return None  # an act's argument, not a test (c_arg, and the modifier rules)
+        # the current scope's people compared with the value's: the value is judged where it is read
+        if not _value_ok(n.value, anc, name, ctx):
+            return f"`{key} = {n.value}`: compared with a people held in a bare scope"
+        split = _split_link(n.value)
+        if split and _whose(split[0], anc, name, ctx)[0] == "pop" and _pop_form(n, anc, ctx) is None:
+            return None  # a country, list element or organization the iterated pop's people choose (its form)
+        whose, what = _whose("", anc, name, ctx)
+        if whose == "own":
+            return None
+        if whose in ("top", "walk", "walktest"):
+            if whose == "top":
+                why = _actor_top(name, kind, ctx)
+                return None if why is None and _slot_value(n.value) else \
+                    f"`{key} = {n.value}` of its own scope: only compared with the slot key, and at an actor's top" \
+                    + (f" ({why})" if why else "")
+            i, c2 = _nearest_change(anc, links)
+            if name.split("#")[0] in WALK_TERMS or (c2 is not None and _org_walk(c2) and _in_own_condition(anc, i)):
+                return None
+            return f"`{key} = {n.value}` of a walked organization outside its walk's own condition"
+        if whose == "pop":
+            return f"`{key} = {n.value}`: the iterated pop chosen by its people at its own level"
+        return f"`{key} = {n.value}` tests the people of {what or 'a scope'}"
+    values = [x.value for x, _xa in walk([n]) if isinstance(x.value, str)]
+    if any(_split_link(v) or _slot_value(v) for v in values):
+        return None  # the people are read through a link (judged there) or are the slot key's
+    return f"`{key} = {n.value if isinstance(n.value, str) else '{ ... }'}` reads a people with no link (by the " \
+           "current scope's own identity, a country's cultures or a bare scope)"
+
+
+def chosen_use_flags(defs, own_names, ctx: dict) -> list[Flag]:
+    """(c) a country a pop's people chose (the deed's flight and kin, saved in its chooser: `chosen_names`) named in the
+    organizations' own doing other than as CHOSEN_USES (#2287's review): entered as a scope, or picked again by
+    `this = scope:<it>`, it would be acted on as the victims' kin."""
+    out: list[Flag] = []
+    names = ctx.get("chosen_names") or set()
+    lists = ctx.get("chosen_lists") or set()
+    texts = ctx.get("pop_people_names") or set()
+
+    def rx(xs):
+        return re.compile(r"(?:^|[^A-Za-z0-9_])scope:(" + "|".join(re.escape(x) for x in sorted(xs)) +
+                          r")(?![A-Za-z0-9_])") if xs else None
+
+    word, text = rx(names), rx(texts)
+    for name in sorted(own_names):
+        _kind, rel, node = defs[name]
+        for n, anc in walk(node.value if isinstance(node.value, list) else []):
+            shown = f"`{n.key} = {n.value if isinstance(n.value, str) else '{ ... }'}`"
+            if n.key in SAVE_SCOPE or n.key == "clear_saved_scope":
+                continue
+            if lists and n.key and ITER.match(n.key) and n.key.endswith("_in_list") and isinstance(n.value, list) \
+                    and any(c.key in ("list", "variable") and c.value in lists for c in n.value):
+                bad = _chosen_body_problem([c for c in n.value if c.key not in ("list", "variable")])
+                if bad and not n.key.startswith("any_"):
+                    out.append(Flag(rel, n.line, "c_people", name.split("#")[0],
+                                    f"{shown}: a list of the countries the iterated pop's people chose, walked to do "
+                                    f"`{bad}`: the victims' kin only have their relations changed"))
+            for w, as_key in ((n.key, True), (n.value if isinstance(n.value, str) else None, False)):
+                if not w:
+                    continue
+                if text and text.search(w) and n.key != "exists":
+                    out.append(Flag(rel, n.line, "c_people", name.split("#")[0],
+                                    f"{shown}: the iterated pop's culture or religion, saved for the text, read by "
+                                    "script (only the customizable localization may read it)"))
+                if not word or not word.search(w):
+                    continue
+                holder = anc[-1].key if anc else None
+                if not as_key and ((n.key, holder) in CHOSEN_USES or (n.key, None) in CHOSEN_USES):
+                    continue
+                out.append(Flag(rel, n.line, "c_people", name.split("#")[0],
+                                f"{shown}: a country the iterated pop's people chose, used other than as the flight's "
+                                "destination (`move_partial_pop`'s `state`), the relations' country or `exists`: the "
+                                "victims' kin are never acted on"))
+    return out
 
 
 def call_sites(defs, vanilla: set[str], others, runs=()) -> dict:
@@ -1970,7 +2286,11 @@ def own_fill_flags(defs, vanilla: set[str], others, ctx: dict, index=()) -> list
                     continue
                 allowed = set(TRUSTED_FILLS[s]) | OWN_HEADS
                 bad = next((a.key for a in _scope_changes(anc, ctx["links"]) if a.key not in allowed), None)
-                if bad:
+                if s in TRUSTED_SITES and (name or "").split("#")[0] not in TRUSTED_SITES[s]:
+                    # #2287's review: a trusted name is saved only at its pinned sites, whatever the callers
+                    why = f"`{(name or rel).split('#')[0]}`, not one of its pinned sites " \
+                          f"({', '.join(TRUSTED_SITES.get(s, ())) or 'none'}; TRUSTED_SITES)"
+                elif bad:
                     why = f"`{bad}`"
                 elif name is None:
                     why = None if _actor_onaction(anc, ctx) else \
@@ -2087,15 +2407,16 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
                     # a block entered through a culture or religion link (`scope:x.culture = { ... }`,
                     # `culture ?= { ... }`); a test written `culture = <value>` is judged by its value
                     reads.append(n.key)
-                for word in reads:
-                    whose = people_problem(word, anc, name, kind, ctx)
-                    if whose:
-                        shown = n.value if isinstance(n.value, str) else "{ ... }"
-                        flag(n, "c_people", f"`{n.key} = {shown}` in {who}: a culture or religion of {whose}, not its "
-                                            "own movement's (`scope:te_pa_org_mv`, `scope:te_pa_orgv_mv`, its own "
-                                            "scope), its voice's (`scope:te_pa_exec_now`), the slot key's or the "
-                                            "iterated pop's: another people's")
-                        break
+                shown = n.value if isinstance(n.value, str) else "{ ... }"
+                for whose in identity_problems(n, anc, name, kind, ctx, reads)[:1]:
+                    flag(n, "c_people", f"`{n.key} = {shown}` in {who}: a culture or religion of {whose}; not one of "
+                                        "the forms its own movement's, its voice's, the slot key's or the iterated "
+                                        "pop's people may be read in (pa_identity_audit's COMPARE_KEYS comment)")
+                why = implicit_problem(n, anc, name, kind, ctx)
+                if why:
+                    flag(n, "c_people", f"{why}, in {who}: the organizations' own doing reads only its own movement's "
+                                        "people (`scope:te_pa_orgv_mv.culture`), its voice's, the slot key's or the "
+                                        "iterated pop's, in the forms the audit names")
             if n.key in CULTURE_ARG_TESTS:
                 for v in _value_text(n):
                     var = re.search(r"(?:^|\.)(?:global_|local_)?var:([A-Za-z0-9_$]+)", v)
@@ -2111,7 +2432,7 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
             # (#2287: a removal is such an act whatever its arguments, so a kill or a move inside the acceptance
             # iterator is chosen by standing alone, never narrowed by a people, its own movement's included)
             acts = isinstance(n.value, (list, str)) and n.key and (
-                n.key in POP_SCOPE_ACTS or n.key.startswith(VERB_REMOVALS)
+                n.key in VERB_POP_ACTS or n.key.startswith(VERB_REMOVALS)
                 or (n.key.startswith(ARG_ACTS) and isinstance(n.value, list)
                     and any(c.key in ("culture", "religion") for c in n.value)))
             if acts:
@@ -2512,6 +2833,9 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     result.flags.extend(display_reads(defs, vanilla, others))
     # (c) the acting organization's names, filled only from it (#2287)
     result.flags.extend(own_fill_flags(defs, vanilla, others, ctx, index))
+    # (c) a country the iterated pop's people chose, used only as the flight's destination or the relations' (#2287's
+    # review)
+    result.flags.extend(chosen_use_flags(defs, {n for n in own if n not in vanilla}, ctx))
     result.acting_saves = acting_saves(defs, vanilla, ctx)
     # (a) every call of one of the organizations' own definitions, wherever it is
     result.flags.extend(check_calls(defs, {r for r in roots if defs[r][0] != "event"}, keys, mod_path,
