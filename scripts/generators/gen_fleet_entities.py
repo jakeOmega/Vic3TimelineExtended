@@ -354,7 +354,8 @@ MODELS = {
             Attach("gun_fore_01", "ship_mod_slot_guns", (_GUN_155, _GUN_155, _GUN_155)),
             Attach("gun_fore_02", "ship_mod_slot_guns", (_GUN_155, _GUN_155, _GUN_155)),
             Attach("gun_aft", "ship_mod_slot_guns", (None, _GUN_155_AFT, _GUN_155_AFT)),
-            Attach("pd_l", "ship_mod_slot_guns", (_CIWS, _CIWS, _LASER)),
+            # pd_l is the port mount: static, as vanilla's port wing guns are (ships fight to starboard)
+            Attach("pd_l", "ship_mod_slot_guns", (_CIWS_PORT, _CIWS_PORT, _LASER_PORT)),
             Attach("pd_r", "ship_mod_slot_guns", (_CIWS, _CIWS, _LASER)),
             Attach("helo_deck", "ship_mod_slot_range", (_HELICOPTER, _HELICOPTER, _HELICOPTER)),
         ),

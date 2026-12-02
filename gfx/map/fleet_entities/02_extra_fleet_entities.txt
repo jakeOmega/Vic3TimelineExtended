@@ -1471,9 +1471,9 @@ ship_type_stealth_battlecruiser = {
 	attach = {
 		locator = pd_l
 		slot_type = ship_mod_slot_guns
-		modification = { entity = "te_ciws_entity" fire_angle = 90 }
-		modification = { entity = "te_ciws_entity" fire_angle = 90 }
-		modification = { entity = "te_laser_turret_entity" fire_angle = 90 }
+		modification = { entity = "te_ciws_entity" disabled = yes }
+		modification = { entity = "te_ciws_entity" disabled = yes }
+		modification = { entity = "te_laser_turret_entity" disabled = yes }
 	}
 
 	attach = {
