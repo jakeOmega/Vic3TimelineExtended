@@ -6319,3 +6319,61 @@ te_pa_org_short_c = {
 		localization_key = te_pa_empty
 	}
 }
+
+# A Demand's law by its number in ORG_DEMAND_LAWS on a ledger entry's (te_pa_l_olaw) (the organizations design § 21.5).
+te_pa_od_law_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 1 }
+		localization_key = law_worker_protections
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 2 }
+		localization_key = law_compulsory_primary_school
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 3 }
+		localization_key = law_right_to_associate
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 4 }
+		localization_key = law_factory_councils
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 5 }
+		localization_key = law_pro_labor_ministry_of_labor
+	}
+	text = {
+		localization_key = te_pa_od_law_none
+	}
+}
+
+# A Demand's law by its number in ORG_DEMAND_LAWS on the country's, staged for an event's or a notice's text (te_pa_od_stage) (the organizations design § 21.5).
+te_pa_od_law_cn = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_od_stage ?= 1 }
+		localization_key = law_worker_protections
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 2 }
+		localization_key = law_compulsory_primary_school
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 3 }
+		localization_key = law_right_to_associate
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 4 }
+		localization_key = law_factory_councils
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 5 }
+		localization_key = law_pro_labor_ministry_of_labor
+	}
+	text = {
+		localization_key = te_pa_od_law_none
+	}
+}

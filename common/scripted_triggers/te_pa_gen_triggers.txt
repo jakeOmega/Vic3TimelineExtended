@@ -10325,3 +10325,40 @@ te_pa_gen_org_built_cw_type = {
 te_pa_gen_org_arm_open = {
 	te_pa_gen_org_flavor = 2
 }
+
+# Scope: a political movement, an organization; VAR names a record field holding a Demand's number
+# (ORG_DEMAND_LAWS). That law is in force in its country; false with no number.
+te_pa_gen_od_in_force = {
+	OR = {
+		AND = { var:$VAR$ ?= 1 owner = { has_law = law_type:law_worker_protections } }
+		AND = { var:$VAR$ ?= 2 owner = { has_law = law_type:law_compulsory_primary_school } }
+		AND = { var:$VAR$ ?= 3 owner = { has_law = law_type:law_right_to_associate } }
+		AND = { var:$VAR$ ?= 4 owner = { has_law = law_type:law_factory_councils } }
+		AND = { var:$VAR$ ?= 5 owner = { has_law = law_type:law_pro_labor_ministry_of_labor } }
+	}
+}
+
+# Scope: a political movement, an organization; VAR names a record field holding a Demand's number
+# (ORG_DEMAND_LAWS). That law is being enacted in its country; false with no number.
+te_pa_gen_od_enacting = {
+	OR = {
+		AND = { var:$VAR$ ?= 1 owner = { is_enacting_law = law_type:law_worker_protections } }
+		AND = { var:$VAR$ ?= 2 owner = { is_enacting_law = law_type:law_compulsory_primary_school } }
+		AND = { var:$VAR$ ?= 3 owner = { is_enacting_law = law_type:law_right_to_associate } }
+		AND = { var:$VAR$ ?= 4 owner = { is_enacting_law = law_type:law_factory_councils } }
+		AND = { var:$VAR$ ?= 5 owner = { is_enacting_law = law_type:law_pro_labor_ministry_of_labor } }
+	}
+}
+
+# Scope: a political movement, an organization; VAR names a record field holding a Demand's number
+# (ORG_DEMAND_LAWS). That law is one its country could move to (the firms' test where the law is theirs too);
+# false with no number.
+te_pa_gen_od_open = {
+	OR = {
+		AND = { var:$VAR$ ?= 1 owner = { te_pa_gen_law_open_law_worker_protections = yes } }
+		AND = { var:$VAR$ ?= 2 owner = { te_pa_gen_law_open_law_compulsory_primary_school = yes } }
+		AND = { var:$VAR$ ?= 3 owner = { te_pa_gen_law_open_law_right_to_associate = yes } }
+		AND = { var:$VAR$ ?= 4 owner = { te_pa_gen_law_open_law_factory_councils = yes } }
+		AND = { var:$VAR$ ?= 5 owner = { te_pa_gen_law_open_law_pro_labor_ministry_of_labor = yes } }
+	}
+}
