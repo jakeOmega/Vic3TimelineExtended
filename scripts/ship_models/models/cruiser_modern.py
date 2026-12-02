@@ -99,18 +99,17 @@ LOCATORS = {
 }
 # Which part stands on which locator while the ship is baked (ambient occlusion only): the
 # mounts both ship types share. gun_aft is left out, since it carries a gun on one type and a
-# drone on the other, and a gun's baked shadow would lie under the drone. te_ciws stands in for
-# the RAM launcher until the attachments set has it.
+# drone on the other, and a gun's baked shadow would lie under the drone; so are the aircraft,
+# whose shadows would lie on the air-defense cruiser's empty flight deck.
 MOUNTS = {
     "gun_fore": "te_gun_naval_127",
-    "ram_fore": "te_ciws", "ram_aft": "te_ciws", "ciws_l": "te_ciws", "ciws_r": "te_ciws",
+    "ram_fore": "te_ram_launcher", "ram_aft": "te_ram_launcher", "ciws_l": "te_ciws", "ciws_r": "te_ciws",
 }
 # Each ship type's mounts, for --preview (gen_fleet_entities.MODELS says what the game mounts).
-# The aircraft (te_uav on gun_aft, uav_deck_l and uav_deck_r; te_helicopter on heli_deck) join
-# the swarm vessel's list when the attachments set has them.
 VARIANTS = {
     "air_defense": {**MOUNTS, "gun_aft": "te_gun_naval_127"},
-    "swarm": dict(MOUNTS),
+    "swarm": {**MOUNTS, "gun_aft": "te_uav", "uav_deck_l": "te_uav", "uav_deck_r": "te_uav",
+              "heli_deck": "te_helicopter"},
 }
 
 
