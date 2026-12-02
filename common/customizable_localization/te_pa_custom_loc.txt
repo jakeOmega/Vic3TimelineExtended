@@ -3647,8 +3647,11 @@ te_pa_ma_posture_does = {
 # ---------------------------------------------------------------------------
 
 # Its country's adjective, for a name's part (the generated te_pa_oname_<n> keys splice it): on a ledger entry the
-# country it was written in (te_pa_l_country, kept, so a line of a movement since gone still renders); on a row its
-# movement's country.
+# country it was written in (te_pa_l_country, kept, so a line of a movement since gone still renders); on a row the
+# Country it is drawn under (te_pa_org_adj_row), which is its movement's: a row's name is drawn only from
+# Country.MakeScope.GetList('te_pa_ma_rows'), on the tab and in the window, and a row sits on its own movement's
+# country's list. Not read from the movement: the engine refuses PoliticalMovement.GetCountry on a movement read out of
+# a variable, which is const (gui_modding_guide.md, "A Movement Read Out of a Variable Is Const").
 te_pa_org_adj_c = {
 	type = container
 	random_valid = no

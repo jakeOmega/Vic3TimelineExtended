@@ -25,6 +25,11 @@ ERROR (exit 1):
   - an hbox or vbox directly inside a flowcontainer, which crashed the game
     (stack overflow) when the law panel built one; test_check_gui_lint.py
     also checks every .gui in the repository for it, so CI gates it
+  - a movement read out of a variable (Var('x') or GetGlobalVariable('x'))
+    chained to one of its promotes or an Access* step, in a .gui expression or
+    an added loc value: it is const, and the engine refused
+    ...GetPoliticalMovement.GetCountry there at load ("requires non const
+    promote"); test_check_gui_lint.py checks every .gui and English loc file
 WARN:
   - "unproven": a widget type, property, blockoverride name, data function,
     .Method or texture path that no .gui on --base uses and no .gui here
@@ -86,6 +91,40 @@ CONST_PROMOTE_ACCESS = re.compile(r"\b(" + "|".join(n for n in PROMOTE_ONLY_CALL
 def const_promote_access(text):
     """Const Get* promote-only calls chained to an Access* step, as (line, name, step)."""
     return [(text.count("\n", 0, m.start(1)) + 1, m.group(1), m.group(2)) for m in CONST_PROMOTE_ACCESS.finditer(text)]
+
+
+# A movement read out of a script variable is const, and the engine refuses a
+# non-const promote on it: "Invalid promote 'Var'(1) for 'ScriptContainer.
+# MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetCountry', requires non
+# const promote", then "failed reading property", at load (error.log, every
+# launch from #2243 to 2026-12-02), and the property was dropped; in loc the
+# same chain is only read when drawn. Vanilla never goes past a movement held in
+# a variable but for its name (ip5_05_l_english.yml: ...Var('russian_government
+# _popular_opposition_var').GetPoliticalMovement.GetName), and calls
+# PoliticalMovement.GetCountry only on a panel's own movement. So every
+# promote the data-types dump gives PoliticalMovement, but MakeScope (a Scope
+# of any object), and any Access* step, counts as refused from a variable until
+# a launch shows one loading; the movement's functions (GetNameNoFormatting,
+# GetTexture, IsValid) are seen working there (the S3 session, 2026-12-01).
+MOVEMENT_PROMOTES = ("GetCountry", "GetCivilWar", "GetCoreIdeology", "GetSupportingPops", "GetType",
+                     "GetUprisingDefinition")
+CONST_MOVEMENT_PROMOTE = re.compile(r"\b(Var|GetGlobalVariable)\(\s*'[^']*'\s*\)(?:\.\w+)*?\.GetPoliticalMovement\.("
+                                    + "|".join(MOVEMENT_PROMOTES) + r"|Access\w*)\b")
+
+
+def const_movement_promote(text):
+    """Chains that read a movement out of a variable and go on to one of its promotes, as (line, chain, step)."""
+    return [(text.count("\n", 0, m.start()) + 1, m.group(0), m.group(2)) for m in CONST_MOVEMENT_PROMOTE.finditer(text)]
+
+
+def const_movement_message(chain, step):
+    return (f"{chain}: a movement read out of a variable is const, and .GetPoliticalMovement.{step} needs a non-const "
+            f"one: the engine refused ...Var('te_pa_r_firm').GetPoliticalMovement.GetCountry at load (\"Invalid "
+            f"promote 'Var'(1) ... requires non const promote\", then \"failed reading property\") and dropped the "
+            f"property, and no promote of a movement has been seen working from a variable. Read what you need from "
+            f"the widget's own data (the Country a row's list was drawn from), or carry it on the container as its "
+            f"own variable (a country as its capital, Var('x').GetState.GetCountry; GUI guide, \"A Movement Read Out "
+            f"of a Variable Is Const\")")
 
 
 def promote_as_argument(text):
@@ -355,6 +394,8 @@ class Linter:
             self.report("ERROR", path, ln, f"{name}(...) is a const promote, so {name}(...).{step} fails at load "
                         f"(\"requires non const promote\") and the engine drops the callback: set it as the widget's "
                         f"datacontext and pass the type's .AccessSelf (gotcha #29)")
+        for _, chain, step in const_movement_promote(expr):
+            self.report("ERROR", path, ln, const_movement_message(chain, step))
         for k in re.findall(r"Concept\(\s*'(\w+)'", expr):
             if k not in self.concepts:
                 self.report("ERROR", path, ln, f"concept {k} is not defined")
@@ -493,6 +534,8 @@ class Linter:
                 self.report("WARN", "loc", 0, f"{key}: value starts or ends with \\n (style rule 8)")
             if value.count("[") != value.count("]"):
                 self.report("ERROR", "loc", 0, f"{key}: unbalanced [ ]")
+            for _, chain, step in const_movement_promote(value):
+                self.report("ERROR", "loc", 0, f"{key}: {const_movement_message(chain, step)}")
             for c in re.findall(r"\[(concept_\w+)\]", value):
                 if c not in self.concepts:
                     self.report("ERROR", "loc", 0, f"{key}: concept {c} is not defined")
