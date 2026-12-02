@@ -6555,6 +6555,22 @@ otherwise:** count first, then probe with a file of dummy effects, before readin
 before it launches (`game_qa/effects.py`: refused `effect_ceiling` past 8,189) and ends a load that stops there by
 itself (`game_qa/loadwatch.py`: `load_hung` once neither log has grown for 120 s after the game-rules line, #2193).
 
+## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
+
+`=` and `?=` between two scopes of different types (a political movement and a company, a country and a lobby) are not
+a quiet false: each evaluation logs `Script system error! Error: Left side and right side during comparison were of
+different types (left was 'political_movement', right was 'company')`, and a script value a panel reads every frame
+logs it every frame. The Private Actors chassis met it once movement actors wrote ledger lines beside the firms':
+`te_pa_page_recent_n`, the firm's page's count of its own lines, compared each line's `te_pa_l_actor` with the row's
+firm and logged 192 lines in a few seconds with a firm's page open. A list that holds more than one type, or a variable
+that can, tests the kind before the comparison, in the same limit (a limit stops at its first false line): the ledger's
+walks put `var:te_pa_l_akind ?= 2` (a movement actor's line) or `NOT = { has_variable = te_pa_l_akind }` (a firm's), or
+a verb only one kind writes, before `var:te_pa_l_actor ?= ...`. `?=` does not help: it guards an unset left side, not
+a type. `pa_actor_reach.py`'s `ledger_compare_findings` (in `test_pa_actor_reach.py`) fails on a ledger walk that
+compares a line's actor before its kind or a firm-only verb, or its target before its verb. The lobby-appeasement
+wrapper's `THIS` (§ "`change_appeasement`'s `appeasement_special_events_*` Factor Names the Event, Not the Sign")
+was the same error.
+
 ## A mesh's texture is found by file name anywhere under `gfx/models/`, so a mod texture needs a name vanilla doesn't use
 
 An `.asset`'s `texture_diffuse = "x.dds"` is not a path relative to the asset: vanilla's destroyer asset

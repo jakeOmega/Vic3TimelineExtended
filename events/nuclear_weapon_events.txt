@@ -1613,6 +1613,40 @@ nuclear_weapon_events.18 = {
 		}
 	}
 
+	# Option A, where another country already threatens them over their bomb
+	# (the issuer's dispute is 4): back its demand, rather than denounce on our
+	# own (design 2026-12-01, crisis backers). A crisis over something else is
+	# backed from World Crises: backing it here would freeze nothing. The
+	# effect is the World Crises button's and the AI journal button's.
+	option = {
+		name = nuclear_weapon_events.18.opt_a_back
+		trigger = {
+			exists = scope:proliferating_country
+			scope:proliferating_country = {
+				nd_is_crisis_target = yes
+				var:nd_crisis_opponent ?= { var:nd_crisis_dispute ?= 4 }
+			}
+			nd_can_back_crisis = { TARGET = scope:proliferating_country }
+		}
+		highlighted_option = yes
+		nd_crisis_back = { TARGET = scope:proliferating_country }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { any_rival_country = { THIS = scope:proliferating_country } }
+				add = 12
+			}
+			modifier = {
+				trigger = { ruler_is_aggressive = yes }
+				add = 6
+			}
+			modifier = {
+				trigger = { NOT = { nd_ai_would_back = { TARGET = scope:proliferating_country } } }
+				factor = 0
+			}
+		}
+	}
+
 	# Option B — Has nuclear program: "Crash development priority."
 	option = {
 		name = nuclear_weapon_events.18.opt_b
