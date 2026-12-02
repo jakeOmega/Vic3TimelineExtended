@@ -3131,6 +3131,14 @@
    "n_org_strike",
    "n_org_strike_s",
    "n_org_boycott"
+  ],
+  "Z6": [
+   "n_org_petition",
+   "n_org_pt_granted",
+   "n_org_talks",
+   "n_org_calloff",
+   "n_org_sabotage",
+   "n_org_assn"
   ]
  },
  "pa_goals": [
@@ -3187,7 +3195,13 @@
   "drive_s": 401,
   "strike": 402,
   "strike_s": 403,
-  "boycott": 404
+  "boycott": 404,
+  "petition": 405,
+  "pt_granted": 397,
+  "talks": 392,
+  "calloff": 386,
+  "sabotage": 407,
+  "assn": 409
  },
  "pa_survival_line": 80,
  "pa_kinds": [
@@ -4043,6 +4057,10 @@
    "state",
    "agrees to hold back for three years"
   ],
+  "386": [
+   "state",
+   "calls off its strike at the government's request"
+  ],
   "387": [
    "state",
    "lays down its arms at the government's request"
@@ -4054,6 +4072,46 @@
   "389": [
    "threshold",
    "loses its recognition"
+  ],
+  "390": [
+   "outcome",
+   "sees the government keep its pledge"
+  ],
+  "391": [
+   "outcome",
+   "has the government's pledge broken"
+  ],
+  "392": [
+   "state",
+   "opens talks with the government over its terms"
+  ],
+  "393": [
+   "state",
+   "is offered terms without one of its asks"
+  ],
+  "394": [
+   "outcome",
+   "rejects the government's counteroffer"
+  ],
+  "395": [
+   "outcome",
+   "walks away from the talks"
+  ],
+  "396": [
+   "state",
+   "has the talks broken off by the government"
+  ],
+  "397": [
+   "answer",
+   "has its petition granted by the government"
+  ],
+  "398": [
+   "answer",
+   "sees the government stand aside on its petition"
+  ],
+  "399": [
+   "answer",
+   "has its petition refused by the government"
   ],
   "400": [
    "routine",
@@ -4074,6 +4132,34 @@
   "404": [
    "routine",
    "calls a boycott of a firm"
+  ],
+  "405": [
+   "declared",
+   "petitions the government"
+  ],
+  "406": [
+   "outcome",
+   "sees its petition lapse unanswered"
+  ],
+  "407": [
+   "routine",
+   "sabotages a firm's works"
+  ],
+  "408": [
+   "routine",
+   "sabotages a firm's works through an armed cell"
+  ],
+  "409": [
+   "routine",
+   "kills the head of a firm"
+  ],
+  "410": [
+   "routine",
+   "kills the head of a firm through an armed cell"
+  ],
+  "411": [
+   "routine",
+   "fails in an attempt to kill the head of a firm"
   ]
  }
 }
