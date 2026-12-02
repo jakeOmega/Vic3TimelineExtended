@@ -290,15 +290,11 @@ on.
 
 An organization stands at one of four stages: Moderate, Militant, Underground
 and Armed. Its **militancy**, 0 to 100, is read each quarter, and the hover on
-its row lists every part. Grievance raises it, and so do being shut out of
-power (its interest group out of government: a small, active movement feels it
-most, a large one only after ten years without office or a law it wants),
-activism, a law it opposes being enacted, repression (a ban, a Restrained
-posture, suppression, prosecutions and Sweeps), outrage at bloodshed and
-strikebreaking, and hardship in a slump or under a harsh company town. Its
-group in government lowers it, and so do its movement wanting no further law,
-recognition, a deal with you, Favor, a Favored posture, and a recent defeat or
-conviction.
+its row lists every part. Grievance, being shut out of power, a law it opposes
+being enacted, repression, outrage at bloodshed and hardship raise it. Its group
+in government, recognition, a deal with you, Favor and a Favored posture lower
+it. The terms are listed in [Organization
+details](18-appendix-social-movements.md#organization-details).
 
 | Stage | The Union reaches it at | What it does there |
 |---|---|---|
@@ -309,122 +305,81 @@ conviction.
 
 It rises a stage after two quarterly readings in a row at or above the next
 line, and falls back one after two readings below its own line less 10, once it
-has held its stage for a year. A ban sends it underground at once and keeps it
-at least Underground. When it goes underground or takes up arms, an event lets you answer at
-once, and a red alert stays on the top bar while one is armed. When its
-movement's revolution begins, the organization joins it and stands still until
-the war ends: defeated, it is driven underground; victorious, it comes back
-Moderate, its Grievance cleared.
+has held its stage for a year. A ban keeps it at least Underground. When it goes
+underground or takes up arms, an event lets you answer at once, and a red alert
+stays on the top bar while one is armed. When its movement's revolution begins,
+the organization joins it and stands still until the war ends.
 
-Its three holdings are bought each quarter from its Funds, which its members'
-dues fill: its Union locals (open while it is Moderate or Militant and not
-banned), its secret cells and its workers' militia. Your speech and labor
-association laws set how large its locals can grow, and your police laws how
-large the hidden ones can. You see a hidden holding's strength only for three
-years after it is exposed. Each year, each hidden holding risks
-exposure at the chance its page shows.
+Its holdings are its Union locals, its secret cells and its workers' militia,
+bought each quarter from its members' dues. Your speech and labor association
+laws cap the locals, and your police laws the hidden ones. You see a hidden
+holding's strength only for three years after it is exposed.
 
 ### What a Union does
 
 Once a year the Union chooses an aim (its Demand, recognition, growth,
-resistance or labor's share; its page shows which) and takes one act toward it.
-Every act but a petition is paid from its Funds, and one it cannot pay is not
-taken. Most
-press the firm whose harsh company town at home is the strongest.
+resistance or labor's share; its page shows which) and takes one act toward it,
+paid from its Funds. Most acts press the firm whose harsh company town at home
+is the strongest.
 
 | Act | Stage | Does |
 |---|---|---|
-| Rally | Moderate, Militant | A year of extra attraction for its movement |
-| Campaign | Moderate | Campaign money for its interest group, or that group's party during an election |
-| Drive | Moderate to Underground | Organizes the firm's company town: pressure on the town |
-| Strike | Militant, or in secret when Underground | Six months at the firm's seat: up to 7.5% less throughput in that state, the firm's Labor Peace rises, and your Strike journal entry moves closer to a general strike |
+| Rally | Moderate, Militant | Extra attraction for its movement |
+| Campaign | Moderate | Campaign money for its interest group or that group's party |
+| Drive | Moderate to Underground | Pressure on the firm's company town |
+| Strike | Militant, or in secret when Underground | Less throughput at the firm's seat, and your Strike journal entry moves closer to a general strike |
 | Boycott | Militant | The firm loses Standing and Connections |
-| Sabotage | Armed | The firm's strongest holding loses strength, and the buildings of its seat's state produce less for a year |
-| Assassinate | Armed | At most once in five years, and rarely: tries to kill the firm's head. Your Home Affairs and a secret police law lower the chance; a failure exposes the wing |
+| Assassinate | Armed | Rarely, and at most once in five years: an attempt on the firm's head |
+| Sabotage | Armed | The firm's strongest holding loses strength, and its seat's state produces less for a year |
 
 A secret act shows in your ledger with its author unknown until the cells or
-the wing that did it are exposed.
-
-A firm's dealings with its workers reach the Union: strikebreaking, bloodshed
-and Send Troops anger it, and welfare, arbitration and a labor case you win ease
-its hardship or earn its Favor.
-
-An armed Union's harm lands on firms: their holdings, the output of their seat's
-state and their heads. For twelve months after it sabotages or kills, you also
-lose 2 Legitimacy.
+the wing that did it are exposed. A firm's strikebreaking, bloodshed and Send
+Troops anger the Union; welfare, arbitration and a labor case you win calm it.
+For a year after an armed Union sabotages or kills, you lose 2 Legitimacy.
 
 ### Petitions from an organization
 
 The Union petitions you on the same terms as a firm, and one petition, a firm's
 or an organization's, runs at a time. It asks for one of three things:
 
-- Its **Demand**: your pledge that the labor law its movement most wants
-  (Worker Protections, Compulsory Primary School, Right to Associate, Factory
-  Councils or a Pro-Labor Ministry of Labor) will be in force within two years.
+- Its Demand: your pledge that the labor law its movement most wants will be in
+  force within two years. Nothing enacts the law for you; a kept pledge earns
+  its Favor, a broken one costs Favor and Grievance.
 - Recognition, while it is Moderate or Militant.
-- Terms, while it is Underground or Armed: granted, it gives up its armed wing
-  and returns to Militant (Underground while banned) under a five-year amnesty
-  pledge, with its Demand pledged and recognition given where they can be.
+- Terms, while it is Underground or Armed: it disarms under a five-year amnesty,
+  with its Demand pledged and recognition given where they can be.
 
 A notification and an alert announce the petition, its page shows it with
-Grant, Stand Aside and Refuse, and its event comes six months later. Granting
-the Demand enacts nothing. Kept (the law in force by the deadline), the pledge
-gives the Union 30 Favor and restarts its count of years shut out of power;
-broken, it costs 30 Favor and a point of Grievance. Refusing costs a point of
-Grievance, 10 Connections and 10 Favor, and raises its outrage for a refused
-ultimatum (a Demand at Militant) or refused terms. Answering a Demand starts the
-five years before any petition for a law, a firm's included, and a Union you
-stood aside on or refused waits five years to petition again.
+Grant, Stand Aside and Refuse, and its event comes six months later. Refusing
+costs Grievance, Connections and Favor, and a Union you stood aside on or
+refused waits five years to ask again.
 
 ### Answering an organization
 
 Its page holds your posture toward it (Favored, Tolerated or Restrained, as for
-a firm: Favored lowers its militancy and raises its holdings' ceilings,
-Restrained does the reverse and makes it easier to expose), the requests you
-can buy with its Favor, and the state's actions. Each button is grayed with its
-reason and priced in its hover.
+a firm), the requests you can buy with its Favor, and the state's actions. Each
+button is grayed with its reason and priced in its hover; the figures are in
+[Organization details](18-appendix-social-movements.md#organization-details).
 
-| Request | Stage | Favor | Does |
-|---|---|---|---|
-| Industrial Truce | Moderate, Militant | 20 | Three years with no strike or boycott |
-| Call Off the Strike | Militant, while its strike or your Strike journal entry runs | 15 | Ends its strike, moves the Strike entry six months away from a general strike, and no new strike for six months; once a year |
-| Stand Down | Moderate, Militant | 10 | No campaign money of its own while the law now being enacted is |
-| Back This Law | Moderate, Militant | 15 | Stand Down, and a full campaign's spend from its Funds for the law being enacted, to the group or party that stands best for it |
-| Back the Groups in Government | Moderate, Militant | 15 | A full campaign's spend for the governing group or party with the most clout; once a year |
-| Come Into the Open | Underground, not banned | 20 | Militant at once |
-| Lay Down Arms | Armed | 30 | Its militia disbands, it returns to Militant (Underground if banned), and you pledge an amnesty for five years |
+- Requests ask it to hold back: Industrial Truce, Call Off the Strike, Stand
+  Down on a law its movement opposes, Come Into the Open, Lay Down Arms. Back
+  This Law and Back the Groups in Government spend its campaign money on your
+  side instead. Past Moderate, what your Electoral Finance law will not let it
+  give openly goes in secret, and if that money is ever exposed the scandal is
+  yours.
+- Actions work against it: an inquiry, recognition or a ban, prosecution,
+  Sweeps, Emergency Measures while one is armed, and an offer of terms.
 
-A request's price rises with the organization's militancy and Grievance. Its
-Favor comes from what you do for it: recognition, a kept pledge, an arbitration. Past
-Moderate, what your Electoral Finance law will not let it give openly for Back
-This Law or Back the Groups in Government goes in secret; each year such money
-may be exposed, which names the Union in your ledger but takes nothing back.
-
-| Action | Needs | Does |
-|---|---|---|
-| Open an Inquiry | | A year of +30 on its exposure chance |
-| Recognize | Moderate or Militant, not banned | Militancy −15, 10 Connections and 15 Favor (once in ten years); governing groups against its Demand lose 2 approval for five years. Revoke costs 2 Grievance and 30 Favor |
-| Ban It | | Underground at once, half its Favor gone, its group loses 3 approval for five years, and you lose Legitimacy for two years by your speech law (none under Outlawed Dissent). Lift the Ban earns 10 Favor, once in ten years |
-| Prosecute | Its leaders known: always while open, once a hidden holding is exposed | A twelve-month case. Won, its locals and cells are halved and its militia is broken for five years; lost, it is immune for five years |
-| Sweep | A hidden holding exposed in the last three years, or Emergency Measures | Six months that cut its cells and militia and expose them more easily; holds 100 Authority |
-| Emergency Measures | An organization Armed | A standing order: exposure +20, Sweeps cut harder, a ban costs no Legitimacy; holds 150 Authority, costs Legitimacy under Right of Assembly or Protected Speech, and liberal and radical-led groups lose approval |
-| Offer Terms | Underground or Armed; once in two years | Opens the talks |
-
-In the talks the Union states up to three asks, largest first: the ban lifted,
-its Demand's pledge, recognition, an amnesty for its convicted leaders, and the
-Restrained posture dropped. Each round you accept them all, drop one (each drop
-makes it likelier to refuse, and costs 10 Favor, or counts further against
-acceptance if its Favor is short), or break off (a point of Grievance and 5
-outrage). A month after you drop one it answers:
-accepted, it lays down its arms with the asks you kept and a five-year amnesty
-pledge; refused, you answer again, and after two refused counteroffers it
-walks away. A Prosecute, Sweep or Ban while an amnesty pledge runs breaks it.
+An offer of terms opens talks. The Union states up to three asks; each round
+you accept them all, drop one, or break off, and it disarms under a five-year
+amnesty if it accepts. A prosecution, Sweep or ban while that amnesty runs
+breaks it.
 
 An AI government recognizes a Union whose group governs, bans a Militant one
 whose group is marginalized where the ban costs nothing, asks it to call off its
 strike while the Strike entry runs, and meets an armed Union with terms it would
-accept, failing that a Sweep or a prosecution. It pledges a Demand only where its
-governing groups favor the law, and asks for nothing but Call Off the Strike.
+accept, failing that a Sweep or a prosecution. It pledges a law only where its
+governing groups favor it and none opposes it.
 
 ## What the Social Movements rule turns off
 
