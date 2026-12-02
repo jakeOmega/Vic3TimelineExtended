@@ -11,7 +11,8 @@ shows and the vanilla texture it replaced.
 `hold_cartel` is `gfx/interface/icons/private_actors_icons/hold_cartel.dds`. The Shows column paraphrases its subject,
 which the registry holds in full. Thirty-three were painted on 2026-11-29 (the owner's sheets of that day, from
 `~/flux_runs/for_owner/pa_icons_1128/`) and wired on 2026-12-02 (the three alerts since #2197); the Condition box,
-Favor and an organization's holdings and first two stages were painted on 2026-12-02.
+Favor and an organization's holdings and first two stages were painted on 2026-12-02, and the two organization
+alerts came with #2255.
 
 **Where each is set.** Every icon is a literal `texture = "…"` line: the tab's and the window's in
 `gui/te_pa_widgets.gui`, the state card's in `gui/te_state_panel_widgets.gui` (`te_state_pa_line`), the alerts' in
@@ -95,11 +96,12 @@ body in the open, in hiding and under arms, whatever it is called.
 | The secret network (`cell`) | `ohold_cell` | worn stone steps down to an arched cellar doorway lit by a candle | 22 px |
 | The armed wing (`arm`) | `ohold_arm` | a rifle rack of three rifles with the red armband of the Under Arms alert (`org_armed`, #2255) | 22 px |
 
-**The stages** are drawn as a colored word (`te_pa_org_page_stage`, the row's `te_pa_ma_cond_name`). Their icons are a
-set of four, lawful politics, direct action, hiding and arms: `stage_moderate` (a ballot box, a folded ballot in its
-slot) and `stage_militant` (a raised clenched fist) are painted, and Underground and Armed are the two organization
-alerts' pictures of #2255 (`org_underground`'s shuttered lantern, `org_armed`'s crossed rifles with a red armband), so a
-stage and its alert say one thing. They are placed once #2255 lands, beside the stage's word on the page and the row.
+**The stages**: the page's Stage cell draws the stage's icon before its colored word (icon 22, 6, the cell 208:
+the 236 of a cell; `te_pa_r_stage` 1 to 4). A set of four, lawful politics, direct action, hiding and arms:
+`stage_moderate` (a ballot box, a folded ballot in its slot), `stage_militant` (a raised clenched fist), and for
+Underground and Armed the two organization alerts' own pictures, `org_underground` (a shuttered lantern) and
+`org_armed` (crossed rifles with a red armband), so a stage and its alert say one thing. The row's stage slot (88, the
+word over its militancy) has no room for one.
 
 ## Not placeholders
 
@@ -119,4 +121,4 @@ stage and its alert say one thing. They are placed once #2255 lands, beside the 
 
 - The roster's row has no room for a goal's icon (its 150 goal cell) or the currencies' (three short bars, 40 by 12):
   the row's word and bars stand alone, and the page shows each icon.
-- The four stages wait on #2255 (above).
+- An organization's row: its stage slot is 88 wide, about the width of "Underground" alone.

@@ -163,6 +163,18 @@ class PrivateActorsIconsTest(unittest.TestCase):
         self.assertIn("maximumsize = { 452 -1 }", line)
         self.assertEqual(22 + 6 + 452, 480)
 
+    def test_an_organizations_stage(self):
+        """Its stage cell: Moderate and Militant their own icons, Underground and Armed the two alerts' pictures."""
+        org = _type_body(self.gui, "te_pa_ma_page_org")
+        for n, icon in ((1, "stage_moderate"), (2, "stage_militant"), (3, "org_underground"), (4, "org_armed")):
+            with self.subTest(stage=n):
+                self.assertRegex(org, rf"GetVariableValue\('te_pa_r_stage'\), '\(CFixedPoint\){n}' \)\]\"\s*"
+                                      rf'size = \{{ 22 22 \}}\s*texture = "{re.escape(PA)}{icon}\.dds"')
+        self.assertIn("maximumsize = { 208 -1 }", org)
+        self.assertEqual(22 + 6 + 208, 236)
+        for alert in ("org_underground", "org_armed"):
+            self.assertIn(f'texture = "{PA}{alert}.dds"', self.alerts)
+
     def test_the_state_card(self):
         for kind, icon in ((2, "hold_foundation"), (7, "hold_post"), (8, "hold_hq")):
             with self.subTest(kind=kind):

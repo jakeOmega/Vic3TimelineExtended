@@ -7756,9 +7756,41 @@ blockoverride "link_own" {
 			ignoreinvisible = yes
 			spacing = 8
 
-			te_pa_cell = {
+			### The stage's icon 22, 6, its cell 208: the 236 of a cell. Moderate
+			### and Militant their own; Underground and Armed the two alerts'
+			### pictures (te_pa_org_underground, te_pa_org_armed), so a stage
+			### and its alert say one thing. The row's 88 slot has no room.
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 6
 				tooltip = "te_pa_org_stage_tt"
-				text = "te_pa_org_page_stage"
+
+				icon = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)1' )]"
+					size = { 22 22 }
+					texture = "gfx/interface/icons/private_actors_icons/stage_moderate.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)2' )]"
+					size = { 22 22 }
+					texture = "gfx/interface/icons/private_actors_icons/stage_militant.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)3' )]"
+					size = { 22 22 }
+					texture = "gfx/interface/icons/private_actors_icons/org_underground.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)4' )]"
+					size = { 22 22 }
+					texture = "gfx/interface/icons/private_actors_icons/org_armed.dds"
+				}
+				te_pa_cell = {
+					minimumsize = { 208 -1 }
+					maximumsize = { 208 -1 }
+					text = "te_pa_org_page_stage"
+				}
 			}
 			te_pa_cell = {
 				tooltip = "te_pa_org_mil_tt"

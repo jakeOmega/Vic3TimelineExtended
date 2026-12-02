@@ -3397,7 +3397,7 @@ ICONS: dict[str, dict[str, dict]] = {
                       "now": f"{_GI}/generic_icons/battalions.dds"},
         # An organization's four stages (§ Organizations, "Stages"): lawful politics, direct action, hiding, arms. The
         # last two are the alerts' pictures (org_underground's lantern, org_armed's rifles, #2255), so a stage and its
-        # alert say one thing; these are the first two.
+        # alert say one thing; these are the first two. All four sit before the stage's word in its page's Stage cell.
         "stage_moderate": {"subject": "a sturdy dark wooden ballot box with a brass slot in its lid, a folded tan paper "
                                       "ballot half pushed into the slot", "seed": 3,
                            "now": f"{_GI}/ig_icons/politically_unaligned.dds"},
