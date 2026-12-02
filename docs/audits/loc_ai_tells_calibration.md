@@ -13,41 +13,41 @@ what the table decided, with its reason. Design:
 
 | Rule | State | Proposed | Vanilla | Mod | Kinds | Why |
 |---|---|---|---|---|---|---|
-| `AiTells.AbstractTriad` | report | gate | 0.1 | 0.2 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `AiTells.AbstractTriad` | gate | gate | 0.1 | 0.2 | all prose | Gate. Three abstract nouns in a row ('stability, continuity, and adherence'). Vanilla: two texts, one a concrete list of processes, a REVIEWED comment's case. |
 | `AiTells.Adverb` | off | off | 33.2 | 12.8 | all prose | Vanilla's own register uses these adverbs often (see the vanilla rate): too noisy to report. |
-| `AiTells.Cliche` | report | gate | 0.0 | 0.3 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `AiTells.Cliche` | gate | gate | 0.0 | 0.3 | all prose | Gate. Stock phrases ('game-changer', 'cutting-edge'). Vanilla: one text. 'At the end of the day' meant literally takes a REVIEWED comment. |
 | `AiTells.CodeToken` | off | gate | 0.0 | 2.2 | all prose | Aimed at documents (code identifiers, formulas); the mod's tooltips show formulas on purpose. |
-| `AiTells.CopulaInflation` | report | gate | 0.8 | 0.1 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `AiTells.CopulaInflation` | gate | gate | 0.8 | 0.1 | all prose | Gate. 'Serves as', 'stands as' for 'is'. Vanilla uses 'serves as a mediator' in about twenty descriptions; the mod already avoids it, and the guide asks for the plain verb. |
 | `AiTells.Dash` | report | off | 9.7 | 8.7 | all prose | The guide makes a dash rare. Attributions, cut-off speech and ranges are excused, so what is left is a dash in running prose. |
-| `AiTells.EpigramContrast` | report | gate | 0.6 | 1.5 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `AiTells.EpigramContrast` | gate | gate | 0.6 | 1.5 | all prose | Gate. 'X is A, not B' epigrams, about twice vanilla's rate in the mod. Vanilla's uses are defiant options ('ours, not theirs!'): a deliberate one takes a REVIEWED comment. |
 | `AiTells.FilePath` | off | gate | 0.0 | 0.0 | all prose | Aimed at documents (file paths); game text has none. |
-| `AiTells.HiddenVerb` | report | gate | 0.3 | 0.6 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `AiTells.HiddenVerb` | report | gate | 0.3 | 0.6 | all prose | Report. Most hits are a causative 'make' ('Make the exemption permanent', 'make the operation public'), not a hidden verb. |
 | `AiTells.LinkText` | off | gate | 0.0 | 0.3 | all prose | Aimed at web pages ('read more', 'this page'); in game text 'page' is a newspaper's or the panel's. |
-| `AiTells.NegParallel` | report | gate | 1.6 | 0.1 | all prose | Wider than the native neg-parallel rule ('not only … but', 'it's not X, it's Y'). |
-| `AiTells.NeverTag` | report | gate | 0.1 | 1.0 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `AiTells.NegParallel` | gate | gate | 1.6 | 0.1 | all prose | Gate. 'Not only X, but Y' escalation, which the native lint already fails as 'not just X but Y'. Vanilla uses it in event descriptions; the mod almost never. |
+| `AiTells.NeverTag` | report | gate | 0.1 | 1.0 | all prose | Report. In the mod most hits are precise mechanics in tooltips and concepts (', never below X', 'open, never exposed'). |
 | `AiTells.Passive` | off | off | 129.6 | 137.4 | all prose | Passive voice is ordinary in vanilla's register (see the vanilla rate). |
 | `AiTells.SectionCode` | off | gate | 0.0 | 0.0 | all prose | Aimed at documents (section numbers). |
 | `AiTells.StatusBracket` | off | gate | 0.0 | 0.0 | all prose | Aimed at status reports ([ON TRACK]); a bracket in loc is a data call. |
-| `AiTells.VirtueHonest` | report | gate | 0.0 | 0.1 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `AiTells.VirtueHonest` | gate | gate | 0.0 | 0.1 | all prose | Gate. Claimed honesty ('the honest answer is'). Vanilla: none. |
 | `AiTells.WeakResume` | off | gate | 1.8 | 1.0 | all prose | Aimed at resumes. |
-| `signs-of-ai-writing.AspectOveruse` | report | gate | 0.1 | 0.0 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
-| `signs-of-ai-writing.ChatGPTArtifacts` | report | gate | 0.0 | 0.0 | all prose | Generation artifacts leaking into text; quiet on both corpora, a gate candidate. |
-| `signs-of-ai-writing.ChatbotCommunication` | report | gate | 0.0 | 0.0 | all prose | A chatbot's own words leaking into text. Vale's word boundaries miss a token that ends in punctuation ('Of course!' before a space). A gate candidate. |
+| `signs-of-ai-writing.AspectOveruse` | gate | gate | 0.1 | 0.0 | all prose | Gate. 'Different aspects of', 'important aspects'. Vanilla: two texts; the mod: none. |
+| `signs-of-ai-writing.ChatGPTArtifacts` | gate | gate | 0.0 | 0.0 | all prose | Gate. Chatbot citation artifacts. Vanilla and the mod: none; any is a pasting accident. |
+| `signs-of-ai-writing.ChatbotCommunication` | gate | gate | 0.0 | 0.0 | all prose | Gate. A chatbot's own words ('I hope this helps', 'Certainly!'). Vanilla and the mod: none. Its word boundaries miss a token ending in punctuation. |
 | `signs-of-ai-writing.CitationArtifacts` | off | gate | 0.0 | 0.0 | all prose | Aimed at encyclopedia drafts (reference markers). |
-| `signs-of-ai-writing.ColonOveruse` | report | gate | 0.0 | 0.0 | entity_desc, event_desc, event_flavor, event_option, je_text, law_desc, modifier_desc, notification, setting_desc, tech_desc | Colon-led lists ('…: such as'); not on tooltips and concepts, where 'Label: value' is the guide's form. |
-| `signs-of-ai-writing.Enumeration` | report | gate | 0.6 | 0.3 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
-| `signs-of-ai-writing.Hedging` | report | gate | 0.0 | 0.0 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
-| `signs-of-ai-writing.Intensifiers` | report | gate | 3.6 | 0.7 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
-| `signs-of-ai-writing.KnowledgeCutoff` | report | gate | 0.0 | 0.0 | all prose | A model's knowledge-cutoff talk; quiet on both corpora, a gate candidate. |
-| `signs-of-ai-writing.Lists` | report | gate | 0.0 | 0.6 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
-| `signs-of-ai-writing.Narrative` | report | gate | 0.0 | 0.0 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
-| `signs-of-ai-writing.NegativeParallelisms` | report | gate | 0.4 | 0.2 | all prose | Wider than the native neg-parallel rule. |
+| `signs-of-ai-writing.ColonOveruse` | gate | gate | 0.0 | 0.0 | entity_desc, event_desc, event_flavor, event_option, je_text, law_desc, modifier_desc, notification, setting_desc, tech_desc | Gate. Vanilla and the mod: none in the kinds it reads (tooltips and concepts are left out, where labels use colons). |
+| `signs-of-ai-writing.Enumeration` | report | gate | 0.6 | 0.3 | all prose | Report. 'One of the most' is mostly an accurate superlative here ('one of the most metal-rich bodies known'). |
+| `signs-of-ai-writing.Hedging` | gate | gate | 0.0 | 0.0 | all prose | Gate. Three or more hedges in one paragraph. Vanilla and the mod: none. |
+| `signs-of-ai-writing.Intensifiers` | report | gate | 3.6 | 0.7 | all prose | Report. Vanilla uses 'particularly' and 'significantly' in plain narration (86 texts); a gate would fail ordinary prose. |
+| `signs-of-ai-writing.KnowledgeCutoff` | gate | gate | 0.0 | 0.0 | all prose | Gate. 'As of my last update' and the like. Vanilla and the mod: none. |
+| `signs-of-ai-writing.Lists` | gate | gate | 0.0 | 0.6 | all prose | Gate. 'First … second … third' in one paragraph. Vanilla: none. The mod: twelve, nearly all the November rewrite's enumerations ('the first wagon … the second and the third'). |
+| `signs-of-ai-writing.Narrative` | gate | gate | 0.0 | 0.0 | all prose | Gate. Prescriptive narrative language. Vanilla and the mod: none. |
+| `signs-of-ai-writing.NegativeParallelisms` | gate | gate | 0.4 | 0.2 | all prose | Gate. 'Not only', 'not merely', 'isn't just'. Vanilla: nine texts. A real quotation takes a REVIEWED comment. |
 | `signs-of-ai-writing.Passive` | off | off | 7.6 | 5.6 | all prose | Encyclopedic passives ('was founded', 'is considered'): vanilla uses them at least as often as the mod (see the rates), so they are not a tell here. |
-| `signs-of-ai-writing.Placeholders` | report | gate | 0.0 | 0.0 | all prose | Unfilled placeholders (Lorem ipsum, <PLACEHOLDER>, {{TEMPLATE}}). It cannot see a bracketed one: the lint reads prose, where a [bracket] is a data call. A gate candidate. |
-| `signs-of-ai-writing.ScareQuotes` | report | gate | 0.0 | 0.0 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `signs-of-ai-writing.Placeholders` | gate | gate | 0.0 | 0.0 | all prose | Gate. Unfilled placeholders (Lorem ipsum, <PLACEHOLDER>, {{TEMPLATE}}). Vanilla and the mod: none. It cannot see a bracketed one: the lint reads prose, where a [bracket] is a data call. |
+| `signs-of-ai-writing.ScareQuotes` | gate | gate | 0.0 | 0.0 | all prose | Gate. 'So-called' with quotes. Vanilla: one option; the mod: none. |
 | `signs-of-ai-writing.Signposting` | off | gate | 0.1 | 0.2 | all prose | Aimed at web pages; the mod's tooltips name the panel's page on purpose. |
-| `signs-of-ai-writing.StandInEndings` | report | gate | 0.0 | 0.9 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `signs-of-ai-writing.StandInEndings` | gate | gate | 0.0 | 0.9 | all prose | Gate. A sentence ending on a stand-in ('each one.', 'of each.'). Vanilla: none. The mod: seventeen, most from the November rewrite. |
 | `signs-of-ai-writing.Symbolism` | report | off | 5.9 | 0.2 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
-| `signs-of-ai-writing.Transitions` | report | gate | 5.0 | 0.3 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `signs-of-ai-writing.Transitions` | report | gate | 5.0 | 0.3 | all prose | Report. Vanilla opens a sentence on 'However,' in over a hundred texts. |
 | `signs-of-ai-writing.UTMParameters` | off | gate | 0.0 | 0.0 | all prose | Aimed at web links (tracking parameters). |
-| `signs-of-ai-writing.Vocabulary` | report | gate | 2.3 | 0.5 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
+| `signs-of-ai-writing.Vocabulary` | gate | gate | 2.3 | 0.5 | all prose | Gate. AI-typical words (tapestry, showcases, intricate, myriad, cornerstone). Vanilla uses a few in narration; a word that is meant takes a REVIEWED comment. |
