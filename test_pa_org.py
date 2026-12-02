@@ -193,6 +193,16 @@ class GateTest(unittest.TestCase):
                 with self.subTest(call=name, at=f"{where}:{n + 1}"):
                     self.assertRegex(context, r"te_pa_gen_org_built|has_variable = te_pa_org_name")
 
+    def test_main_walks_no_movement_and_no_type_for_them(self):
+        """Requirement 1 (nothing new runs on main): the monthly walk and the winner's type walk sit behind
+        te_pa_gen_ma_any_hosted, a constant's compare that is false where nothing is hosted (the review of #2249)."""
+        core = text("common/scripted_effects/te_pa_core_effects.txt")
+        for call in ("te_pa_org_monthly = yes", "te_pa_gen_ma_each_type = { DO = te_pa_org_took_power_mark }"):
+            with self.subTest(call=call):
+                at = core.index(call)
+                head = core[core.rindex("if = {", 0, core.rindex("limit = {", 0, at)):at]
+                self.assertIn("te_pa_gen_ma_any_hosted = yes", head)
+
     def test_the_self_guarded_guard_inside(self):
         self.assertIn("te_pa_gen_org_built = yes", block(ORG_EFFECTS, "te_pa_org_buy"))
         monthly = block(ORG_EFFECTS, "te_pa_org_monthly")
