@@ -488,7 +488,8 @@ year or more after the start). Each threshold is a constant in `te_demog_wave_va
   no more than two-thirds of its own: Britain's 1904 report on its recruits, then the 1911 National Insurance Act), or as
   a war period ends whose dead passed the Lost Generation's twentieth (Beveridge 1942, then the NHS in 1948; France's
   Securite sociale in 1945). Its hold is `te_dg_wv_health`, ten years, and it binds every route, the war's included. A
-  year one of the wave's yearly events fired, the report waits (`te_dg_wv_fired`), so two don't arrive on one day. Its
+  year one of the wave's yearly events fired, the report waits (`te_dg_wv_fired`), so two don't arrive on one day; a
+  war's end that brings the Baby Boom too sends it fourteen days later (`te_demog_health_report_fire_later`). Its
   options pass a law the `te_peg.3` way: the law's own gate (Pharmaceuticals) as the option's trigger, greyed with it
   shown when missing; an enactment in the health system's group cancelled first; `enact_law` through
   `te_enact_law_checked`, which moves each interest group's approval as a law change does, so the options add none of
@@ -496,7 +497,7 @@ year or more after the start). Each threshold is a constant in `te_demog_wave_va
   default, no bankruptcy, debt under half its ceiling), 1:1:6 when it doesn't: a law two times in three (owner,
   2026-12-02: "I am happy with the 2/3rd suggestion", to be tuned in play-testing), which should put most of the 20
   largest AI economies on one by about 1960. Its description says why it came: the war (`te_dg_hr_war`, set for a month
-  by the war tracker), else the neighbour it is behind, with both infant mortality figures (the largest economy among
+  by the war tracker), else the neighbour it is behind, with both infant deaths per thousand (the largest economy among
   them), else the plain one.
 - **The war tracker** (`te_demog_wave_war_monthly`, monthly, Full): a war period runs from the first month at war to the
   first month at peace. Its dead are the rise in the dead of all its wars month by month, from its own snapshot (the

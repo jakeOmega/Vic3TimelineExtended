@@ -151,16 +151,24 @@ te_demog_wave_war_monthly = {
 				te_demog_wave_hold = { EV = boom }
 				trigger_event = { id = te_demog_wave.2 }
 				te_demog_history_note_event = yes
+				set_local_variable = { name = te_dg_wv_boom_now value = 1 }
 			}
 			# A Report on Social Insurance comes sooner after a war that cost a generation (#2234; Beveridge in 1942,
-			# the NHS in 1948, France's Securite sociale in 1945): te_dg_hr_war tells the event why
+			# the NHS in 1948, France's Securite sociale in 1945): te_dg_hr_war tells the event why, for a month. When the
+			# Baby Boom fired above, the report comes a fortnight on, so the two don't arrive on one day
 			if = {
 				limit = {
 					te_demog_wave_cond_lost = yes
 					te_demog_health_report_eligible = yes
 				}
 				set_variable = { name = te_dg_hr_war value = yes days = 30 }
-				te_demog_health_report_fire = yes
+				if = {
+					limit = { local_var:te_dg_wv_boom_now ?= 1 }
+					te_demog_health_report_fire_later = yes
+				}
+				else = {
+					te_demog_health_report_fire = yes
+				}
 			}
 			te_demog_wave_war_clear = yes
 		}
@@ -224,6 +232,18 @@ te_demog_health_report_fire = {
 		years = 10
 	}
 	trigger_event = { id = te_demog_wave.11 }
+	te_demog_history_note_event = yes
+}
+
+# Country: the same, the event a fortnight on (a war's end that brought the Baby Boom the same day; a delayed country
+# event runs, unlike a delayed state event). te_dg_hr_war, set for thirty days, still holds when it arrives.
+te_demog_health_report_fire_later = {
+	set_variable = {
+		name = te_dg_wv_health
+		value = te_demog_ms_now
+		years = 10
+	}
+	trigger_event = { id = te_demog_wave.11 days = 14 }
 	te_demog_history_note_event = yes
 }
 

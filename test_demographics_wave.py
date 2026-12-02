@@ -449,11 +449,35 @@ class TestHealthReport(unittest.TestCase):
     def test_a_war_that_cost_a_generation_brings_it_sooner(self):
         monthly = self.effects["te_demog_wave_war_monthly"]
         ended = monthly[monthly.index("else_if = {"):]
-        fire = ended.index("te_demog_health_report_fire = yes")
-        self.assertLess(fire, ended.index("te_demog_wave_war_clear = yes"))
-        limit = ended[ended.rindex("limit = {", 0, fire):fire]
-        self.assertIn("te_demog_wave_cond_lost = yes", limit)
-        self.assertIn("te_demog_health_report_eligible = yes", limit)
+        at = ended.index("te_demog_wave_cond_lost = yes")
+        branch = ended[ended.rindex("if = {", 0, at):ended.index("te_demog_wave_war_clear = yes")]
+        self.assertIn("te_demog_health_report_eligible = yes", branch)
+        self.assertIn("set_variable = { name = te_dg_hr_war value = yes days = 30 }", branch)
+        self.assertIn("te_demog_health_report_fire = yes", branch)
+
+    def test_a_war_end_that_brought_the_baby_boom_sends_the_report_a_fortnight_on(self):
+        """The review of #2234 stage 4: a war past the Lost Generation's twentieth that ran two years also meets the
+        Baby Boom's condition, so both would fire the month it ends. The wave's rule is no two popups on one day: the
+        report then comes fourteen days on, inside te_dg_hr_war's month, so its war description still shows."""
+        monthly = self.effects["te_demog_wave_war_monthly"]
+        ended = monthly[monthly.index("else_if = {"):]
+        boom = ended[ended.index("te_demog_wave_cond_boom = yes"):ended.index("te_demog_wave_cond_lost = yes")]
+        self.assertIn("set_local_variable = { name = te_dg_wv_boom_now value = 1 }", boom)
+        report = ended[ended.index("te_demog_wave_cond_lost = yes"):ended.index("te_demog_wave_war_clear = yes")]
+        self.assertRegex(report, r"limit = \{ local_var:te_dg_wv_boom_now \?= 1 \}\s*te_demog_health_report_fire_later = yes")
+        later = self.effects["te_demog_health_report_fire_later"]
+        self.assertIn("trigger_event = { id = te_demog_wave.11 days = 14 }", later)
+        self.assertRegex(later, r"set_variable = \{\s*name = te_dg_wv_health\s+value = te_demog_ms_now\s+years = 10\s*\}")
+        self.assertIn("te_demog_history_note_event = yes", later)
+
+    def test_the_behind_description_prints_infant_deaths_per_thousand(self):
+        """The review of #2234 stage 4: as a whole percentage the two countries' figures could print alike (14 and 9
+        per 1,000 both read 1%) or 0%; per 1,000 they differ whenever the trigger holds."""
+        text = _loc(LOC_EVENTS)["te_demog_wave.11.d_behind"]
+        self.assertNotIn("te_demog_imr_share", text)
+        for who in ("te_dg_hr_self", "te_dg_hr_neighbour"):
+            with self.subTest(country=who):
+                self.assertIn(f"[SCOPE.sCountry('{who}').MakeScope.Var('te_dg_imr').GetValue|0]", text)
 
     def test_behind_needs_both_figures(self):
         behind = self.triggers["te_demog_health_report_behind"]

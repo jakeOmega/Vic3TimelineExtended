@@ -1968,8 +1968,9 @@ with `modifier:` like the census's other script-only state types.
 1. **The hover** (Full). A state whose owner holds Pasteurization: the Causes of Death infection row's hover lists
    Public health between Medicine and the standard of living, ×1.00 → a lower target the year Pasteurization lands,
    the arrow closing about 5% of the gap a year. A rural state's target cuts less than a town state's.
-2. **An old save** (Full). A save from before #2234 loads with the line at ×1.00 and no arrow until the state's next
-   yearly census, which sets it to its target at once; no error.log line about `te_dg_ph`.
+2. **An old save** (Full). A save from before #2234 loads with the line at ×1.00 (no stored share); a state whose owner
+   holds Pasteurization shows the arrow to its target (×1.00 → about ×0.7) until its next yearly census, which sets
+   the line to the target at once; no error.log line about `te_dg_ph`.
 3. **The technologies' tooltips** (any rule). Modern Sewerage and Pasteurization list Public Health (3% and 40%);
    with the census off the name carries the "census only" tag.
 4. **The 1836–1900 gate run** (Full, observer, normal speed). The world multiple stays inside ×1.40–1.65
@@ -2021,10 +2022,11 @@ options pass their laws through `te_enact_law_checked`, whose `TE_SELF_CHECK OK|
 2. **Shelving.** The default option puts Social Insurance Shelved (-5 approval, fading) on each interest group whose
    stance on either insurance law is above neutral, and on no other; its tooltip says a new report can come no sooner
    than ten years on.
-3. **The descriptions.** Fired by the console the plain one shows. After a war that killed a twentieth of the men of
+3. **The descriptions.** Fired by the console, the behind variant shows where a neighbor qualifies, else the plain one. After a war that killed a twentieth of the men of
    fighting age ends (a long war in an observer run), the war's variant shows. Where a
-   neighbor's infants die two-thirds as often or less, the behind variant names it, with both percentages reading
-   sensibly (not 0% and not a raw fraction).
+   neighbor's infants die two-thirds as often or less, the behind variant names it, with both figures per thousand
+   (ours the larger). A war that also brings the Baby Boom sends the report fourteen days after it, still with the
+   war's variant.
 4. **The observer run to 1980** (Full, observer): `te_dg_hr_open` set within a year of the first country's Antibiotics;
    most of the 20 largest AI economies on Public or Private Health Insurance by about 1960 (the owner's 2/3, to be
    tuned here); no country hears the report twice within ten years. A count of the countries under each health law in
