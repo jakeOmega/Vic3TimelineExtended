@@ -349,9 +349,17 @@ AUDITS: tuple[Audit, ...] = (
              "is a price only in the organization's own scope and while `te_pa_favor_set` uses `BY` for Favor alone "
              "(`b_price`), money only in the government's; a reward (a cost line of the other sign, a negative "
              "multiplier) is no price; a state event's trigger is no gate; a journal entry an action starts is read "
-             "with its conditions; and the anchors are filled only from an actor (`b_anchor`). The forms on the line "
-             "of the owner's sentence (a button offered only in the clicked state where the organization's people "
-             "live; a reward) fail closed until the owner decides them. The module's docstring says what it cannot "
+             "with its conditions; and the anchors are filled only from an actor (`b_anchor`). Its second review "
+             "(#2277) read `owner` and `root` where they are (`owner` relative, `root` the government only where "
+             "every top that reaches it is a country's), failed an existence test narrowed to one target, followed "
+             "the calls built from a parameter (and failed closed on a definition no readable call reaches), checked "
+             "the other trusted names' fills, the row's builders and the record's own mark (`te_pa_init`), held a "
+             "walk over movements to the record's tests or a mark written only on actors, read a started journal "
+             "entry whole (its outcomes, button and progress bar), read a price's sign from its value (a reward "
+             "fails), and failed what the AI's gated branch writes when an effect then reads it (`b_books`). The "
+             "forms on the line of the owner's sentence (an action offered only for a target where the "
+             "organization's people live; a reward in a price's place) stay forbidden: the coordinator's reading "
+             "of 2026-12-02 of the owner's sentence, theirs to change. The module's docstring says what it cannot "
              "tell (and fails closed on).",
     ),
     Audit(
