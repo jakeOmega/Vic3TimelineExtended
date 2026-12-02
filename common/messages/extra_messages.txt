@@ -119,6 +119,30 @@ nd_crisis_ultimatum_issued = {
 	color = neutral
 }
 
+# A third power backs a crisis's demand (nd_crisis_back, design 2026-12-01):
+# the issuer and the target hear of it; the issuer hears of a withdrawal
+# (nd_crisis_unback).
+nd_backing_joined_issuer = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = good
+}
+
+nd_backing_joined_target = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = bad
+}
+
+nd_backing_withdrawn_issuer = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = bad
+}
+
 # A deployment concession switched our missile defense off again
 # (nd_deploy_bar_enforce).
 nd_deploy_bar_enforced = {

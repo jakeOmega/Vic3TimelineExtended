@@ -649,6 +649,140 @@ nd_crisis_notify_guarantors = {
 }
 
 # ----------------------------------------------------------------------------
+# BACKERS — a third power behind the issuer's demand (design 2026-12-01)
+# ----------------------------------------------------------------------------
+# docs/superpowers/specs/2026-12-01-nuclear-crisis-backers-design.md. The
+# record is the backer's (nd_backing, nd_backing_id; the triggers'
+# section "CRISIS BACKERS"); its weight is a part of the target's yield
+# pressure, nd_yp_backers. Every way in calls these two effects: the World
+# Crises row (nd_world_crisis_back_sgui), the AI's journal buttons
+# (nuclear_crisis_backing_buttons.txt) and the proliferation alert
+# (nuclear_weapon_events.18, opt_a_back).
+
+# Backer scope. TARGET = the crisis's target; every caller has checked
+# nd_can_back_crisis.
+#
+# TOOLTIP PASSES. A button's tooltip walks this every frame without running
+# it, so the record sits behind the click-only marker, as nd_crisis_open's
+# does (scripting_best_practices.md § "An Option's Tooltip Walks Its
+# Effects"). What the world sees (the relations) and what is at stake stay
+# outside, so the tooltip shows them. The issuer is read through the
+# target's `?=`: a crisis that closed while the panel is open reads nothing.
+nd_crisis_back = {
+	if = {
+		limit = { exists = $TARGET$ }
+		$TARGET$ = {
+			var:nd_crisis_opponent ?= { save_scope_as = nd_bk_issuer_pv }
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:nd_bk_issuer_pv
+			NOT = { nd_is_backing = yes }
+		}
+		change_relations = { country = $TARGET$ value = -15 }
+		change_relations = { country = scope:nd_bk_issuer_pv value = 10 }
+		custom_tooltip = nd_tt_back_pressure
+		if = {
+			limit = { nd_readiness_recessed = yes }
+			custom_tooltip = nd_tt_back_pressure_recessed
+		}
+		if = {
+			limit = { NOT = { nd_backer_threat_credible = { TARGET = $TARGET$ } } }
+			custom_tooltip = nd_tt_back_pressure_bluff
+		}
+		custom_tooltip = nd_tt_back_stake
+	}
+	hidden_effect = {
+		set_variable = nd_backing_click
+		if = {
+			limit = { has_variable = nd_backing_click }
+			remove_variable = nd_backing_click
+			if = {
+				limit = {
+					exists = scope:nd_bk_issuer_pv
+					NOT = { nd_is_backing = yes }
+					scope:nd_bk_issuer_pv = { nd_is_crisis_owner = yes }
+				}
+				save_scope_as = nd_backer
+				scope:nd_bk_issuer_pv = { save_scope_as = nd_issuer }
+				$TARGET$ = { save_scope_as = nd_target }
+				set_variable = { name = nd_backing value = scope:nd_issuer }
+				set_variable = { name = nd_backing_id value = scope:nd_issuer.var:nd_crisis_id }
+				# Backing a threat is a threat: the private warning's weight,
+				# by our rank.
+				nd_taboo_ledger_add_weighted = { POINTS = nd_taboo_ledger_warning }
+				# The pressure moves now, not at the issuer's next tick.
+				scope:nd_issuer = { nd_crisis_refresh_figures = yes }
+				scope:nd_issuer = { post_notification = nd_backing_joined_issuer }
+				scope:nd_target = { post_notification = nd_backing_joined_target }
+				debug_log = "TE_NUCLEAR: type=crisis_backed; date=[TimeKeeper.GetCurrentDate.GetString]; crisis=[THIS.Var('nd_backing_id').GetValue|0]; backer=[THIS.GetCountry.GetNameNoFormatting]; issuer=[SCOPE.sCountry('nd_issuer').GetNameNoFormatting]; target=[SCOPE.sCountry('nd_target').GetNameNoFormatting]"
+			}
+		}
+	}
+}
+
+# Backer scope: withdraw our backing mid-crisis. Credibility −5 and relations
+# with the issuer −10; nothing back from the target. nd_backing_withdrawn_id
+# bars backing this crisis again (nd_can_back_crisis). Fenced as
+# nd_crisis_back is.
+nd_crisis_unback = {
+	if = {
+		limit = { nd_is_backing = yes }
+		var:nd_backing ?= { save_scope_as = nd_bk_issuer_pv }
+		if = {
+			limit = { exists = scope:nd_bk_issuer_pv }
+			change_relations = { country = scope:nd_bk_issuer_pv value = -10 }
+		}
+		custom_tooltip = {
+			text = nd_tt_credibility_down_5
+			nd_change_credibility = { AMOUNT = nd_backing_withdraw_credibility }
+		}
+	}
+	hidden_effect = {
+		set_variable = nd_unback_click
+		if = {
+			limit = { has_variable = nd_unback_click }
+			remove_variable = nd_unback_click
+			if = {
+				limit = { nd_is_backing = yes }
+				set_variable = { name = nd_backing_withdrawn_id value = var:nd_backing_id }
+				nd_backing_clear = yes
+				if = {
+					limit = {
+						exists = scope:nd_bk_issuer_pv
+						scope:nd_bk_issuer_pv = { nd_is_crisis_owner = yes }
+					}
+					save_scope_as = nd_backer
+					scope:nd_bk_issuer_pv = {
+						save_scope_as = nd_issuer
+						var:nd_crisis_opponent ?= { save_scope_as = nd_target }
+					}
+					if = {
+						limit = { exists = scope:nd_target }
+						scope:nd_issuer = { nd_crisis_refresh_figures = yes }
+						scope:nd_issuer = { post_notification = nd_backing_withdrawn_issuer }
+					}
+				}
+				debug_log = "TE_NUCLEAR: type=backing_withdrawn; date=[TimeKeeper.GetCurrentDate.GetString]; crisis=[THIS.Var('nd_backing_withdrawn_id').GetValue|0]; backer=[THIS.GetCountry.GetNameNoFormatting]"
+			}
+		}
+	}
+}
+
+# Backer scope: drop the record.
+nd_backing_clear = {
+	if = {
+		limit = { has_variable = nd_backing }
+		remove_variable = nd_backing
+	}
+	if = {
+		limit = { has_variable = nd_backing_id }
+		remove_variable = nd_backing_id
+	}
+}
+
+# ----------------------------------------------------------------------------
 # FIGURES — the one writer of the crisis's numbers (2026-09-25 spec §1.2)
 # ----------------------------------------------------------------------------
 # Issuer scope, parties saved. Classifies follow-through, then stores every
@@ -780,6 +914,7 @@ nd_crisis_refresh_figures = {
 		nd_crisis_store_yp = { C = nd_yp_answer V = nd_yp_answer_value }
 		nd_crisis_store_yp = { C = nd_yp_issuer_exposure V = nd_yp_issuer_exposure_value }
 		nd_crisis_store_yp = { C = nd_yp_protector V = nd_yp_protector_value }
+		nd_crisis_store_yp = { C = nd_yp_backers V = nd_yp_backers_value }
 		nd_crisis_store_yp = { C = nd_yp_credibility V = nd_yp_credibility_value }
 		nd_crisis_store_yp = { C = nd_yp_alert V = nd_yp_alert_value }
 		nd_crisis_store_yp = { C = nd_yp_recessed V = nd_yp_recessed_value }
@@ -909,6 +1044,10 @@ nd_crisis_clear_figures = {
 	if = {
 		limit = { has_variable = nd_yp_protector }
 		remove_variable = nd_yp_protector
+	}
+	if = {
+		limit = { has_variable = nd_yp_backers }
+		remove_variable = nd_yp_backers
 	}
 	if = {
 		limit = { has_variable = nd_yp_credibility }

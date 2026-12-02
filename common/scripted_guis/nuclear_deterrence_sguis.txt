@@ -746,6 +746,7 @@ nd_crisis_pressure_breakdown_sgui = {
 		nd_crisis_survivors_line = { C = nd_cs_exposure_survivors ABOVE = -1 ISSUER = nd_cs_exposure_line_issuer TARGET = nd_cs_exposure_line_target }
 		nd_crisis_survivors_line = { C = nd_cs_exposure_accuracy ABOVE = 1 ISSUER = nd_cs_exposure_accuracy_line_issuer TARGET = nd_cs_exposure_accuracy_line_target }
 		nd_crisis_breakdown_line = { C = nd_yp_protector KEY = nd_yp_protector_line }
+		nd_crisis_breakdown_line = { C = nd_yp_backers KEY = nd_yp_backers_line }
 		nd_crisis_breakdown_line = { C = nd_yp_credibility KEY = nd_yp_credibility_line }
 		nd_crisis_breakdown_line = { C = nd_yp_alert KEY = nd_yp_alert_line }
 		nd_crisis_breakdown_line = { C = nd_yp_recessed KEY = nd_yp_recessed_line }
