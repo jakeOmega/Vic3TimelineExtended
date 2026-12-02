@@ -1,8 +1,10 @@
-"""game_qa/effects.py: the scripted effects a run loads, counted as the ceiling was measured (#2193 part 1)."""
+"""game_qa/effects.py: the scripted effects a run loads, counted as the measurements counted them (#2193 part 1, and
+#2237's re-measure on 1.15.3)."""
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from game_qa import effects, overlay
 
@@ -76,6 +78,36 @@ class CountTest(unittest.TestCase):
         self.assertEqual((over["over"], over["spare"]), (1, 0))
         self.assertIn("1 more than the %d" % self.budget.MEASURED_LOADS, effects.detail(over))
         self.assertIn("Nothing was launched", effects.detail(over))
+
+    def test_no_hang_measured_reads_as_none_and_the_texts_say_so(self):
+        """MEASURED_HANGS is None on 1.15.3 (no total hung up to 70,000): the reply carries None, and neither the
+        refusal's text nor the summary prints it."""
+        mod = self.mod("ours")
+        effects_file(mod, "a.txt", ["x1"])
+        with mock.patch.object(self.budget, "MEASURED_HANGS", None):
+            counted = effects.count([("ours", mod)])
+        self.assertIsNone(counted["hangs_at"])
+        self.assertEqual(counted["measured_on"], self.budget.MEASURED_ON)
+        over = dict(counted, total=counted["loads_at_most"] + 5, over=5, spare=0)
+        text = effects.detail(over)
+        self.assertNotIn("None", text)
+        self.assertIn("no total was seen to hang", text)
+        self.assertIn("on vanilla %s" % self.budget.MEASURED_ON, text)
+        self.assertNotIn("None", json.dumps(effects.summary(over)))
+        json.dumps(counted)                     # the session's record and the CLI write it as JSON
+
+    def test_a_measured_hang_is_named_in_the_refusal(self):
+        mod = self.mod("ours")
+        effects_file(mod, "a.txt", ["x1"])
+        with mock.patch.object(self.budget, "MEASURED_HANGS", self.budget.MEASURED_LOADS + 1):
+            counted = effects.count([("ours", mod)])
+        over = dict(counted, total=counted["loads_at_most"] + 5, over=5, spare=0)
+        self.assertIn("hangs while loading at %d" % (self.budget.MEASURED_LOADS + 1), effects.detail(over))
+        self.assertNotIn("no total was seen to hang", effects.detail(over))
+
+    def test_the_hint_says_what_is_likelier_and_how_to_measure(self):
+        self.assertIn("--families", effects.NEXT)
+        self.assertIn("effect_ceiling_probe.py", effects.NEXT)
 
     def test_a_folder_that_cannot_be_found_or_read_is_listed_and_the_count_is_a_floor(self):
         mod = self.mod("ours")

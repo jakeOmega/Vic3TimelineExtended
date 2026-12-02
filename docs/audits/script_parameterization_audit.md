@@ -32,9 +32,9 @@ The repo already uses parameterized helpers in several systems:
 - Use short, descriptive uppercase placeholder names.
 - Document parameters and scope immediately above the shared helper.
 - Pass arguments by name at each call site.
-- Unroll the callers, each passing its literal arguments (`helper = { GOOD = grain }`), when the concrete types are fixed and finite. Don't add a one-line wrapper effect per type: every scripted effect counts against the engine's load ceiling (`docs/guides/scripting_best_practices.md`, "The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects").
+- Unroll the callers, each passing its literal arguments (`helper = { GOOD = grain }`), when the concrete types are fixed and finite. Don't add a one-line wrapper effect per type: it is a second name for one call. (On vanilla 1.15.2 every scripted effect also counted against a load limit of about 8,190; 1.15.3 loads 70,000: `docs/guides/scripting_best_practices.md`, "Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190".)
 - If a repeated block includes a scope bridge, keep the bridge in the outer orchestrator when one shared hop is enough.
-- **Style A (per-instance call sites) vs Style B (inline orchestrator)** — choose based on caller surface. Style A: external code (buttons, scripted GUIs, events, JEs) calls the helper once per instance with literal arguments, e.g. `st_res_increase_rate_base = { GOOD = grain }` in `st_res_scripted_gui.txt`. These were per-instance wrapper effects (`st_res_increase_grain_rate_effect`) until 2026-12-01, when the wrappers were folded into their callers to stay under the scripted-effect ceiling. Style B: skip wrappers and inline the iteration in the orchestrator when only the orchestrator itself is the external entry point, e.g. `sr_recalculate_cost`, `sr_cleanup_inactive_space_race_milestones`, `sr_temporary_safety_review_effect`. Mixing both in the same file is fine — pick per helper based on the calling code.
+- **Style A (per-instance call sites) vs Style B (inline orchestrator)** — choose based on caller surface. Style A: external code (buttons, scripted GUIs, events, JEs) calls the helper once per instance with literal arguments, e.g. `st_res_increase_rate_base = { GOOD = grain }` in `st_res_scripted_gui.txt`. These were per-instance wrapper effects (`st_res_increase_grain_rate_effect`) until 2026-12-01, when the wrappers were folded into their callers to stay under vanilla 1.15.2's scripted-effect line. Style B: skip wrappers and inline the iteration in the orchestrator when only the orchestrator itself is the external entry point, e.g. `sr_recalculate_cost`, `sr_cleanup_inactive_space_race_milestones`, `sr_temporary_safety_review_effect`. Mixing both in the same file is fine — pick per helper based on the calling code.
 
 ## Strategic Reserve Implementation
 
@@ -44,7 +44,7 @@ The repo already uses parameterized helpers in several systems:
 
 1. Country scope computes shared locals for each reserve good.
 2. The effect performs a single `random_scope_building` hop into `building_strategic_reserve_hub`.
-3. Inside building scope, the orchestrator calls `st_res_rebuild_good_flow_modifiers_effect = { GOOD = <good> }` once per good (nine since the reserve grew past the original three: grain, ammunition, oil, small arms, artillery, aeroplanes, tanks, fertilizer, copper). Until 2026-12-01 each call went through a per-good wrapper (`st_res_rebuild_grain_flow_modifiers_effect`); the wrappers were folded into the calls to stay under the scripted-effect ceiling.
+3. Inside building scope, the orchestrator calls `st_res_rebuild_good_flow_modifiers_effect = { GOOD = <good> }` once per good (nine since the reserve grew past the original three: grain, ammunition, oil, small arms, artillery, aeroplanes, tanks, fertilizer, copper). Until 2026-12-01 each call went through a per-good wrapper (`st_res_rebuild_grain_flow_modifiers_effect`); the wrappers were folded into the calls to stay under vanilla 1.15.2's scripted-effect line.
 
 ### Why this shape is the right one here
 

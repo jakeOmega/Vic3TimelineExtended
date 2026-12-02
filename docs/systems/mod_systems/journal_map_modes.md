@@ -480,8 +480,8 @@ which is what the Map Room showed before it had options.
   it; under Country or Bloc a short list is the usual case. `test_journal_map_scales.py` (`RangeRunTest`) runs the
   generated effects over made-up states against a plain sort, taking the last state for a position past the end as
   the engine does.
-- **Families (2026-11-30).** The game stops loading once vanilla and the mods define about 8,190 scripted effects,
-  so maps whose measured states differ in one token alone share one parameterized effect per job (the generator's
+- **Families (2026-11-30).** Vanilla 1.15.2 stopped loading once vanilla and the mods defined about 8,190 scripted
+  effects (1.15.3 loads 70,000), so maps whose measured states differ in one token alone share one parameterized effect per job (the generator's
   `FAMILIES`): `te_jmap_range_<family>`, `te_jmap_family_measure_<family>` and `te_jmap_rank_<family>` (`_mid` on a map with
   a meaningful midpoint), called with `MAP`, `FIGURE` (the one token of the map's `where`: `state_population` in
   `state_population > 0`, `te_dg_gini` in `has_variable = te_dg_gini`) and, for `_mid`, `MID`. A family's range
