@@ -605,6 +605,40 @@ class UprisingTest(unittest.TestCase):
                 self.assertIsNotNone(m, f"{action} has no branch of its own in {name}")
                 self.assertIn("te_pa_osa_pledge_running = no", m.group(1))
 
+    def test_every_click_syncs_the_organizations_row(self):
+        # Play-test item 471 (2026-12-02): a stage change made outside a turn, a quarter or a click left the page reading
+        # Militant after the record went Underground. Every effect a button of the page or a stage event's option runs
+        # ends in the row's sync (on the organization, or for Emergency Measures on the organization it was set from),
+        # so the page never lags a click.
+        defined = set(re.findall(r"^(te_pa_\w+) = \{", text(EFFECTS_OSA), re.M))
+        called = set()
+        for rel in ("common/scripted_guis/te_pa_osa_sguis.txt", "events/te_pa_org_events.txt"):
+            called |= {n for n in re.findall(r"\b(te_pa_\w+) = (?:yes|\{)", text(rel)) if n in defined}
+        self.assertGreaterEqual(called, {"te_pa_osa_inquiry", "te_pa_osa_recognize", "te_pa_osa_revoke",
+                                         "te_pa_osa_ban", "te_pa_osa_lift", "te_pa_osa_prosecute", "te_pa_osa_sweep",
+                                         "te_pa_osa_terms", "te_pa_osa_em_on", "te_pa_osa_em_off", "te_pa_ofv_hold",
+                                         "te_pa_ofv_open", "te_pa_ofv_arms", "te_pa_osa_posture_cmd"})
+        for name in sorted(called):
+            with self.subTest(effect=name):
+                body = re.sub(r"\s+", " ", block(EFFECTS_OSA, name))
+                self.assertIn("te_pa_row_sync = yes", body)
+                # after the last write it makes: nothing but closing braces follows the sync
+                self.assertRegex(body, r"te_pa_row_sync = yes (?:\} ?)*$")
+
+    def test_the_militancy_terms_are_colored_as_costs(self):
+        # Play-test item 469 (2026-12-02): `|+1` drew the terms that raise militancy green. Militancy is a figure the
+        # government whose tab this is would rather see fall, so each term is signed and colored as a cost (`|=-1`:
+        # a rise red, a fall green), and so is the yearly change of the network and the armed wing on the page.
+        loc = text("localization/english/te_miscellaneous_l_english.yml")
+        hover = re.search(r"^ te_pa_org_mil_tt:0 \"(.*)\"$", loc, re.M).group(1)
+        terms = re.findall(r"te_pa_r_ml_(\w+)'\)\|([^\]]*)\]", hover)
+        self.assertEqual([t for t, _f in terms], list(cfg.ORG_MIL_TERMS))
+        self.assertEqual({f for _t, f in terms}, {"=-1"})
+        for holding in ("cell", "arm"):
+            with self.subTest(holding=holding):
+                line = re.search(rf"^ te_pa_org_page_h_{holding}:0 \"(.*)\"$", loc, re.M).group(1)
+                self.assertIn(f"te_pa_r_{holding}_dy')|=-0]", line)
+
     def test_the_pairings_suppression_ends_with_the_rule_and_with_its_movement(self):
         # The review of A1b (PR #2255): vanilla's suppression costs authority each week, so the rule off lets go of the
         # one the AI pairing placed (the pairing places it again at the first quarter back); a disbanding drops the

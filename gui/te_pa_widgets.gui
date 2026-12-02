@@ -7099,9 +7099,12 @@ blockoverride "link_own" {
 	### (two lines at most), its condition over its dues (the year's to its
 	### last turn; the reading behind both on the cell's hover), the four
 	### currencies as short bars, and the arrow to its page in the window.
-	### Icon 28, 4, name 150, 4, condition 130, 4, bars 40, 96 (the slot a
+	### Icon 28, 4, name 146, 4, condition 134, 4, bars 40, 96 (the slot a
 	### firm's holdings and petition mark take with their gaps, which a
-	### movement actor fills when it has holdings), arrow 24: 480.
+	### movement actor fills when it has holdings), arrow 24: 480. The
+	### condition cell is 134 for an organization's chips (A1b): "Recognized,
+	### Pledge", the longest, measures 129.7 in the game's EBGaramond-Medium at
+	### 17 (2026-12-02); every movement's name still wraps in two lines at 146.
 	type te_pa_ma_row = widget {
 		size = { 480 44 }
 
@@ -7128,7 +7131,7 @@ blockoverride "link_own" {
 		widget = {
 			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
 			position = { 32 0 }
-			size = { 150 44 }
+			size = { 146 44 }
 
 			textbox = {
 				visible = "[Not( ScriptContainer.HasVariable('te_pa_r_oname') )]"
@@ -7136,7 +7139,7 @@ blockoverride "link_own" {
 				autoresize = yes
 				multiline = yes
 				elide = right
-				maximumsize = { 150 44 }
+				maximumsize = { 146 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"
@@ -7156,7 +7159,7 @@ blockoverride "link_own" {
 				textbox = {
 					autoresize = yes
 					elide = right
-					maximumsize = { 150 22 }
+					maximumsize = { 146 22 }
 					align = left|nobaseline
 					using = te_pa_fontsize_row
 					default_format = "#title"
@@ -7166,7 +7169,7 @@ blockoverride "link_own" {
 				textbox = {
 					autoresize = yes
 					elide = right
-					maximumsize = { 150 22 }
+					maximumsize = { 146 22 }
 					align = left|nobaseline
 					using = te_pa_fontsize_row
 					default_format = "#lore"
@@ -7175,8 +7178,8 @@ blockoverride "link_own" {
 			}
 		}
 		widget = {
-			position = { 186 0 }
-			size = { 130 44 }
+			position = { 182 0 }
+			size = { 134 44 }
 			tooltip = "te_pa_ma_row_cond_tt"
 
 			flowcontainer = {
@@ -7186,7 +7189,7 @@ blockoverride "link_own" {
 
 				textbox = {
 					autoresize = yes
-					max_width = 130
+					max_width = 134
 					align = left|nobaseline
 					using = te_pa_fontsize_row
 					text = "[ScriptContainer.GetCustom('te_pa_ma_cond_name')]"
@@ -7194,7 +7197,7 @@ blockoverride "link_own" {
 				textbox = {
 					visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' ) )]"
 					autoresize = yes
-					max_width = 130
+					max_width = 134
 					align = left|nobaseline
 					using = te_pa_fontsize_row
 					default_format = "#lore"
@@ -7206,7 +7209,7 @@ blockoverride "link_own" {
 				textbox = {
 					visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' )]"
 					autoresize = yes
-					max_width = 130
+					max_width = 134
 					elide = right
 					align = left|nobaseline
 					using = te_pa_fontsize_row

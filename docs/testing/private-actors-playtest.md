@@ -2900,11 +2900,22 @@ says what was seen and where; an item is closed by a reading that shows it gone.
 468. **The organization's name and the stage word are cut.** The labor row's first line read "British Union of Tr …"
     and, after the forced fall, its stage cell "Undergro…", each with an ellipsis, in the narrow layout and in the
     full-screen one (`crop_05_movements_narrow.png`, `shot_46.png`; items 457 and 458). The style guide's rule:
-    nothing a player reads ends in "...".
+    nothing a player reads ends in "...". Measured in the game's own EBGaramond at 17 (A1b's review, 2026-12-02; the
+    engine elided "British Union of Tra…" at 149.9, so it draws a little wider than the measure): the names run 158
+    ("British Labor Assembly") to 291 ("Austro-Hungarian Trades Confederation") against the name cell's 146 (150
+    before A1b's chips took 4), so no width fits one line; "Underground" in bold is 97.6 and "In the Uprising" 110
+    against the stage slot's 88, which can reach 92 at most between the bars (aligned with the firms' at 320) and the
+    arrow. Neither is a small change to the cells, so both stay open for a layout the owner picks: for the name, give
+    an organization's row its name over two lines in place of the movement's lore line (the movement stays on the
+    name's hover and the icon's); for the stage, move the movement row's bars 12 left of the firms' or take the room
+    from the name. A1b's own text in the row, the chips, fits: the condition cell is 134 for "Recognized, Pledge"
+    (129.7).
 469. **The militancy hover's colors read the wrong way round.** Its terms that raise militancy were drawn green and
     the one that lowers it (Favor, -0.5) red (`crop_14_hover_militancy.png`, item 457). Militancy is a figure the
     government whose tab this is would rather see fall, so a term that raises it is bad news to the reader: green is
-    good for the player and red bad, whatever the direction (`gui_style_guide.md` § 5).
+    good for the player and red bad, whatever the direction (`gui_style_guide.md` § 5). Fixed in A1b (#2255): each
+    term is signed and colored as a cost (`|=-1`), and so is the page's yearly change of the network and the armed
+    wing (`|=-0`); to read again.
 470. **A holding above its ceiling reads oddly.** The page's Holdings read "Union locals: 57 of 50, -5 a year"
     (`crop_39_page_union.png`, item 457): a strength above its ceiling after the Restrained posture lowered the
     ceiling, with no word of why it stands above it or that it is falling back.
@@ -2912,4 +2923,7 @@ says what was seen and where; an item is closed by a reading that shows it gone.
     Organization and Holdings cells read Militant and the locals at 57 until the next row sync, though the record had
     gone Underground (`crop_42_page_after_force.png`, item 458). Only a setup changes a stage that way today (it calls
     `te_pa_org_stage_set` alone); a button's click and the quarter sync the row, and A1b's sessions (items 461 and
-    467) should show a Ban's click update the row and the page at once.
+    467) should show a Ban's click update the row and the page at once. A1b's review (2026-12-02): every effect a
+    button of the page or a stage event's option runs ends in the row's sync (`test_pa_org.py`,
+    `test_every_click_syncs_the_organizations_row`), so only a setup's direct call lags; the reading of 461 and 467
+    closes it.
