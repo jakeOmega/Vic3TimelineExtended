@@ -312,8 +312,14 @@ AUDITS: tuple[Audit, ...] = (
         "(`m_unresolved`). A flag in vanilla's text names the mod's call site. Target the organization (its "
         "holdings, leaders, Funds, legal standing), never the kind of people. No comment in script suppresses a "
         "flag: one the owner has allowed is listed in the module's `OWNER_ALLOWED` (its definition, rule, file and a "
-        "phrase of it, the reason, the date and the owner's words quoted), the report prints the list, and an entry "
-        "that lacks a field or matches no live flag fails.",
+        "phrase of it, the reason, the owner's decision it rests on, the date and the owner's words quoted), the "
+        "report prints the list, and an entry that lacks a field, rests on no decision of the owner's or matches no "
+        "live flag fails. A journal entry, scripted button or progress bar an action starts is read whole (its "
+        "conditions, outcomes, `current_value`, `is_progressing`, its button and bar, "
+        "`scaling_modifiers_while_active`). A state action's read of its own organization's people that decides only "
+        "its availability or price flags like any other: the owner allowed it (2026-12-02), and the coordinator "
+        "lists such a flag, after reading it against the module's checklist, resting on `availability_or_price`; a "
+        "builder never adds an entry.",
         note="The owner's bar (2026-12-01): an action may target the organization, even tyrannically, but not the "
              "kind of people. A read of identity in a trigger or a value is allowed outside a state action. "
              "`test_pa_identity_audit.py` holds a fixture of each forbidden and each allowed form, and each evasion "
@@ -329,7 +335,13 @@ AUDITS: tuple[Audit, ...] = (
              "fires on many new cases, we'll start ignoring it by habit, and then it is no longer useful.\" Its "
              "over-firing check that day: 40 legitimate cases of the next slices laid on the organizations' script, "
              "3 flagged, each the audit's fault and fixed (a display copy of the people's name, and an event's, a "
-             "button's and a journal entry's own fields read as calls); the test pins their forms.",
+             "button's and a journal entry's own fields read as calls); the test pins their forms. Availability and "
+             "price: decided by the owner, 2026-12-02 (asked whether a government action may read an organization's "
+             "own people when deciding only its availability or price, and never whom it affects: \"I think this is "
+             "fair to allow, I think.\"); held by the reviewed list since the coordinator's decision of the same "
+             "day, not by a rule: two break-it reviews of a rule for it (#2277) found 34 of 64 and then 63 of 67 "
+             "forbidden forms passing. The rule is kept on the branch `pa7-audit-avail-rule`; the reviews' forms are "
+             "test data (`test_fixtures/pa_identity/review_forms.json`), none of which the audit lets pass.",
     ),
     Audit(
         "change_variable_init_audit",
