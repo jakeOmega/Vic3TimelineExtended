@@ -95,7 +95,9 @@ reads elsewhere to act by kind (review of any new type: `acts_by_kind`'s words, 
 `modifier_type_definitions`); an ideology given to a character or a group, a diplomatic action, a building's methods
 changed later by the player.
 
-No comment suppresses a flag (the design: `where=None`). `--strict` exits 1 on any flag. A token scan of `common/`
+No comment suppresses a flag (the design: `where=None`). A flag the owner has allowed is listed in OWNER_ALLOWED with their
+words and the date (the owner, 2026-12-02), and the report prints the list; `--strict` exits 1 on any other flag and
+on an entry that lacks a field or matches no live flag. A token scan of `common/`
 and `events/` that reads past a stray closing brace as the engine does (an unclosed brace is `mod_structure_audit`'s:
 the engine drops the rest of the file); culture and religion keys from `vanilla_parsed/` and the mod's own
 `common/cultures` and `common/religions`, discrimination traits and their groups likewise; the laws' groups from
@@ -353,6 +355,59 @@ class Flag:
     exemption: dict | None = None
 
 
+# The flags the owner has allowed (the owner, 2026-12-02: "The false positives aren't terrible if we can mark them as
+# reviewed, so rare over-firing is not a problem, but if it is tuned to what we have but over fires on many new cases,
+# we'll start ignoring it by habit, and then it is no longer useful."). No comment in a script file suppresses a flag:
+# a marker beside the code is the easiest thing to add by habit. An allowed flag is listed here instead, one place the
+# report prints in full. Each entry is a dict of OWNER_ALLOWED_FIELDS: the flag's definition (or entity, `<type>:<name>`),
+# its rule's code, its file, a phrase of its message (`says`, so a new flag of the same rule in the same definition is
+# not let through with it), the reason in a sentence, the date (YYYY-MM-DD) and the owner's words that allowed it,
+# quoted. A listed flag is reported as reviewed and does not fail `--strict`; an entry without each field, without a
+# quoted sentence of the owner's and a date, or that matches no live flag, fails it (`Stale`), so no exemption lingers.
+# test_pa_identity_audit.py names the entries too (EXPECTED_OWNER_ALLOWED), so one is added on purpose, in both places.
+OWNER_ALLOWED: tuple[dict, ...] = ()
+OWNER_ALLOWED_FIELDS = ("definition", "rule", "file", "says", "reason", "date", "owner")
+_QUOTED = re.compile(r'["\u201c][^"\u201d]{12,}["\u201d]')
+_DATE = re.compile(r"^20\d\d-[01]\d-[0-3]\d$")
+
+
+@dataclass
+class Stale:
+    """A OWNER_ALLOWED entry that fails: it matches no live flag, or lacks a field, a date or the owner's words."""
+    file: str
+    line: int
+    tag: str
+
+
+def reviewed_problems(entry: dict) -> list[str]:
+    """What is wrong with one OWNER_ALLOWED entry; empty when it is whole."""
+    out = [f"no `{k}`" for k in OWNER_ALLOWED_FIELDS if not isinstance(entry.get(k), str) or not entry[k].strip()]
+    out += [f"an unknown field `{k}`" for k in entry if k not in OWNER_ALLOWED_FIELDS]
+    if isinstance(entry.get("date"), str) and entry["date"].strip() and not _DATE.match(entry["date"]):
+        out.append("`date` is not YYYY-MM-DD")
+    if isinstance(entry.get("owner"), str) and entry["owner"].strip() and not _QUOTED.search(entry["owner"]):
+        out.append("`owner` quotes no sentence of the owner's")
+    return out
+
+
+def apply_reviewed(flags: list[Flag], entries) -> list[Stale]:
+    """Mark each flag a whole entry allows (its definition, rule and file, its message holding `says`) as reviewed;
+    return the entries that fail."""
+    stale = []
+    for entry in entries:
+        who = f"{entry.get('definition', '?')} [{entry.get('rule', '?')}]"
+        problems = reviewed_problems(entry)
+        if problems:
+            stale.append(Stale(str(entry.get("file", "?")), 0, f"{who}: " + "; ".join(problems)))
+            continue
+        hits = [f for f in flags if (f.definition, f.rule, f.file) == (entry["definition"], entry["rule"],
+                                                                         entry["file"]) and entry["says"] in f.message]
+        if not hits:
+            stale.append(Stale(entry["file"], 0, f"{who}: matches no flag (remove the entry)"))
+        for f in hits:
+            f.exemption = {"date": entry["date"], "rationale": entry["reason"], "owner": entry["owner"]}
+    return stale
+
 
 @dataclass(frozen=True)
 class Site:
@@ -373,15 +428,7 @@ class AuditResult(_AuditResult):
     modifiers_read: int = 0
     entities_read: int = 0
     law_groups: dict = field(default_factory=dict)
-
-    @property
-    def unreviewed(self) -> list[Flag]:
-        """Every flag: the audit takes no suppression comment."""
-        return list(self.flags)
-
-    @property
-    def exemptions(self) -> list[Flag]:
-        return []
+    # a flag is reviewed only by an entry of OWNER_ALLOWED (`apply_reviewed`), never by a comment in script
 
 
 def _tokens(text: str) -> list[tuple[str, int]]:
@@ -1745,7 +1792,10 @@ def _pop_saved(defs: dict, names) -> set[str]:
     return out
 
 
-def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None = None) -> AuditResult:
+def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None = None,
+          reviewed: tuple[dict, ...] | None = None) -> AuditResult:
+    """The flags of the organizations' script under `mod_path`, those OWNER_ALLOWED allows (or `reviewed`, for a test)
+    marked, and the entries that fail in `stale`."""
     if mod_path is None:
         from path_constants import mod_path as _default
         mod_path = _default
@@ -1870,6 +1920,7 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
             f.message += f" (in `{f.definition.split(':', 1)[1]}`, started by {said})"
     unique = {(f.file, f.line, f.rule, f.definition, f.message): f for f in result.flags}
     result.flags = sorted(unique.values(), key=lambda f: (f.file, f.line, f.rule, f.message))
+    result.stale = apply_reviewed(result.flags, OWNER_ALLOWED if reviewed is None else reviewed)
     return result
 
 
@@ -1901,30 +1952,46 @@ def render(result: AuditResult) -> str:
             "culture or religion.")
     coverage = (f"{result.definitions_read} definitions read from {result.roots} roots, {result.vanilla_read} of "
                 f"vanilla's, {result.modifiers_read} static modifiers, {result.entities_read} entities started")
-    if not result.flags:
+    if not result.flags and not result.stale:
         return f"{head} No flag ({coverage})."
-    lines = [f"{head} {len(result.flags)} flag(s) ({coverage}); no comment suppresses one (the organizations design "
-             "§ 13.4):"]
-    for f in result.flags:
+    lines = [f"{head} {len(result.unreviewed)} flag(s), {len(result.exemptions)} reviewed ({coverage}); no comment "
+             "suppresses one: an allowed flag is listed in the module's OWNER_ALLOWED with the owner's words:"]
+    for f in result.unreviewed:
         lines.append(f"  {f.file}:{f.line}: [{f.rule}] {f.definition}: {f.message}")
+    for f in result.exemptions:
+        lines.append(f"  reviewed {f.exemption['date']}: {f.file}:{f.line}: [{f.rule}] {f.definition}: {f.message}")
+    for t in result.stale:
+        lines.append(f"  OWNER_ALLOWED entry fails: {t.tag}")
     return "\n".join(lines)
 
 
-def render_report(result: AuditResult) -> str:
+def render_report(result: AuditResult, reviewed: tuple[dict, ...] | None = None) -> str:
+    entries = OWNER_ALLOWED if reviewed is None else reviewed
     out = ["# The organizations' identity bar (pa_identity_audit)", "",
            "Generated by `pa_identity_audit.py` on every reload; do not edit by hand. Organizations' verbs may select "
            "by acceptance status; nothing may select by a named culture or religion (the organizations design "
-           "§ 13.4). No comment suppresses a flag.", "", "## Flags", ""]
-    if not result.flags:
+           "§ 13.4). No comment suppresses a flag: a flag the owner has allowed is listed in the module's `OWNER_ALLOWED`, "
+           "with the owner's words, and printed below.", "", "## Flags", ""]
+    if not result.unreviewed:
         out += ["_None._", ""]
-    for f in result.flags:
+    for f in result.unreviewed:
         out.append(f"- `{f.file}` — `{f.definition}` — [{f.rule}] {f.message}")
+    out += ["", "## Reviewed: the owner's allowances (`OWNER_ALLOWED`)", ""]
+    if not entries:
+        out += ["_None._", ""]
+    for e in entries:
+        out.append(f"- `{e.get('file')}` — `{e.get('definition')}` — [{e.get('rule')}] \"{e.get('says')}\": "
+                   f"{e.get('reason')} **{e.get('date')}**, the owner: {e.get('owner')}")
+    if result.stale:
+        out += ["", "### Entries that fail", ""]
+        out += [f"- {t.tag}" for t in result.stale]
     out += ["", "## Coverage", "", f"- roots: {result.roots}", f"- definitions read: {result.definitions_read}",
             f"- vanilla definitions reached: {result.vanilla_read}",
             f"- static modifiers read (added by a state action or the organizations' own script): "
             f"{result.modifiers_read}",
             f"- entities started (a journal entry, a decree, a trait, ...): {result.entities_read}",
-            f"- flags: {len(result.flags)}", "", "## Law groups that act by kind of people", ""]
+            f"- flags: {len(result.unreviewed)}", f"- reviewed: {len(result.exemptions)}", "",
+            "## Law groups that act by kind of people", ""]
     for group, why in sorted(result.law_groups.items()):
         out.append(f"- `{group}`: {why}")
     out.append("")
@@ -1936,10 +2003,13 @@ def regenerate(mod_state=None) -> dict:
     from path_constants import mod_path
     result = audit(mod_state, mod_path=mod_path)
     write_text(os.path.join(mod_path, "docs", "engine", "pa_identity_report.md"), render_report(result))
-    return {"roots": result.roots, "definitions_read": result.definitions_read, "vanilla_read": result.vanilla_read,
-            "modifiers_read": result.modifiers_read, "entities_read": result.entities_read,
-            "total_flags": len(result.flags),
-            "unreviewed": len(result.flags), "exempted": 0}
+    out = {"roots": result.roots, "definitions_read": result.definitions_read, "vanilla_read": result.vanilla_read,
+           "modifiers_read": result.modifiers_read, "entities_read": result.entities_read,
+           "total_flags": len(result.flags), "unreviewed": len(result.unreviewed),
+           "exempted": len(result.exemptions)}
+    if result.stale:
+        out["stale_tags"] = len(result.stale)
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1947,7 +2017,8 @@ def main(argv: list[str] | None = None) -> int:
     from path_constants import mod_path
     return cli_main(lambda args: audit(mod_path=mod_path), lambda result, args: render(result),
                     argv=argv, description=__doc__.splitlines()[0],
-                    strict_help="CI mode: exit 1 on any flag (none can be suppressed).")
+                    strict_help="CI mode: exit 1 on any flag OWNER_ALLOWED does not list, or on an entry of it "
+                                "that fails (no comment suppresses one).")
 
 
 if __name__ == "__main__":

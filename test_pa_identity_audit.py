@@ -12,8 +12,9 @@ a citizenship law; in a verb an identity argument or a removal outside the accep
 bounds), reached through a helper or an event as well as at a root, and each evasion of the first version its review
 found (PR #2249); it passes a fixture of each allowed form (a read in a trigger, an identity from the iterated pop in
 the engine's own scopes, a verb's selection by acceptance, a state action's general form, the lines at their bounds)
-and of each form the over-firing battery of 2026-12-02 found it wrongly flagged; the repository passes; and its
-registry entry takes no comment and fails CI.
+and of each form the over-firing battery of 2026-12-02 found it wrongly flagged; the reviewed list (OWNER_ALLOWED, the
+owner's word of 2026-12-02) lets only a whole, live entry through; the repository passes; and its registry entry takes
+no comment and fails CI.
 
 Run: .venv/bin/python -m pytest test_pa_identity_audit.py -q
 """
@@ -597,6 +598,17 @@ EXPECTED_LEGIT_LIMITS = {
     ("te_pa_org_ll_je", "v_unresolved"),
     ("te_pa_org.941", "v_unresolved"),
 }
+# The OWNER_ALLOWED list's entries, named here too so that one is added on purpose, in both places (empty on 2026-12-02).
+EXPECTED_OWNER_ALLOWED = ()
+# A fixture for the list's mechanics: a state action's homeland read, and an entry for it whole in every field.
+ALLOWED_FIXTURE = {"common/scripted_effects/rd_effects.txt":
+                    "te_pa_osa_rd = { every_scope_state = { limit = { is_homeland = scope:x } } }\n"}
+ALLOWED_ENTRY = {
+    "definition": "te_pa_osa_rd", "rule": "b_arg", "file": "common/scripted_effects/rd_effects.txt",
+    "says": "`is_homeland`", "reason": "A fixture: the mechanics of the reviewed list.", "date": "2026-12-02",
+    "owner": "The owner, 2026-12-02: \"The false positives aren't terrible if we can mark them as reviewed.\"",
+}
+
 
 # The modifier types that act by kind of people, and some that do not although their names come close (the audit's
 # list, `acts_by_kind`; the full list is `kind_modifier_types`).
@@ -801,12 +813,66 @@ class OverFiringTest(unittest.TestCase):
         self.assertEqual(flags_of(LEGIT_LIMITS), EXPECTED_LEGIT_LIMITS)
 
 
+class ReviewedListTest(unittest.TestCase):
+    """The owner, 2026-12-02: a false positive can be marked as reviewed, in one list in the module (never a comment in
+    script), each entry whole, quoting the owner's words, and live."""
+
+    def run_with(self, entries):
+        with tree(ALLOWED_FIXTURE) as root:
+            return audit_mod.audit(mod_path=root, vanilla_dir=str(VANILLA), reviewed=entries)
+
+    def test_the_list_is_whole_and_named_here(self):
+        for entry in audit_mod.OWNER_ALLOWED:
+            with self.subTest(entry=entry.get("definition")):
+                self.assertEqual(audit_mod.reviewed_problems(entry), [])
+        self.assertEqual(tuple((e["definition"], e["rule"]) for e in audit_mod.OWNER_ALLOWED), EXPECTED_OWNER_ALLOWED,
+                         "an entry of OWNER_ALLOWED is added on purpose: name it in EXPECTED_OWNER_ALLOWED too")
+
+    def test_a_listed_flag_is_reviewed_and_does_not_fail(self):
+        bare = self.run_with(())
+        self.assertTrue(bare.failed)
+        result = self.run_with((ALLOWED_ENTRY,))
+        self.assertEqual([(f.definition, f.rule) for f in result.exemptions], [("te_pa_osa_rd", "b_arg")])
+        self.assertEqual(result.unreviewed, [])
+        self.assertEqual(result.stale, [])
+        self.assertFalse(result.failed)
+        report = audit_mod.render_report(result, (ALLOWED_ENTRY,))
+        self.assertIn("The false positives aren't terrible", report, "the report prints the owner's words")
+        self.assertIn("te_pa_osa_rd", report)
+
+    def test_an_entry_that_matches_no_flag_fails(self):
+        for change in ({"definition": "te_pa_osa_gone"}, {"rule": "c_select"}, {"says": "`culture`"}):
+            with self.subTest(change=change):
+                result = self.run_with(({**ALLOWED_ENTRY, **change},))
+                self.assertEqual(result.exemptions, [])
+                self.assertTrue(result.failed)
+                self.assertIn("matches no flag", result.stale[0].tag)
+
+    def test_an_entry_without_a_field_a_date_or_the_owners_words_fails(self):
+        broken = [{k: v for k, v in ALLOWED_ENTRY.items() if k != field} for field in audit_mod.OWNER_ALLOWED_FIELDS]
+        broken += [{**ALLOWED_ENTRY, "date": "yesterday"},
+                   {**ALLOWED_ENTRY, "owner": "The owner agreed in chat."},
+                   {**ALLOWED_ENTRY, "reason": "  "},
+                   {**ALLOWED_ENTRY, "approved_by": "me"}]
+        for entry in broken:
+            with self.subTest(entry=entry):
+                self.assertNotEqual(audit_mod.reviewed_problems(entry), [])
+                result = self.run_with((entry,))
+                self.assertEqual(result.exemptions, [], "a broken entry allows nothing")
+                self.assertTrue(result.failed)
+
+    def test_the_report_prints_the_list(self):
+        text = (ROOT / "docs" / "engine" / "pa_identity_report.md").read_text(encoding="utf-8")
+        self.assertIn("## Reviewed: the owner's allowances (`OWNER_ALLOWED`)", text)
+
+
 class RepositoryTest(unittest.TestCase):
     def test_the_repository_passes(self):
         start = time.process_time()
         result = audit_mod.audit(mod_path=str(ROOT), vanilla_dir=str(VANILLA))
         took = time.process_time() - start
         self.assertEqual([(f.file, f.line, f.rule, f.message) for f in result.flags], [])
+        self.assertEqual(result.stale, [], "every entry of OWNER_ALLOWED whole and matching a live flag")
         self.assertGreater(result.roots, 50, "the organizations' and the movement actors' definitions are its roots")
         self.assertGreater(result.definitions_read, result.roots)
         self.assertLess(took, 60, "CPU seconds for a full scan")
