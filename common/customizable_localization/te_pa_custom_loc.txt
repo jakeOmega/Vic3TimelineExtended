@@ -2860,6 +2860,28 @@ te_pa_ledger_split = {
 te_pa_ledger_shw_1 = {
 	type = container
 	random_valid = no
+	# A secret line (te_pa_l_known not 1: the money's hand is unknown) names its largest part's group alone (te_pa_l_ig,
+	# before this text), with "and others" where there are more parts: no shares and no reasons, which would say whose
+	# money it is (review, 2026-12-02).
+	text = {
+		trigger = {
+			NOT = { var:te_pa_l_known ?= 1 }
+			has_variable = te_pa_l_ig2
+			var:te_pa_l_verb ?= 43
+		}
+		localization_key = te_pa_ledger_split_others_43
+	}
+	text = {
+		trigger = {
+			NOT = { var:te_pa_l_known ?= 1 }
+			has_variable = te_pa_l_ig2
+		}
+		localization_key = te_pa_ledger_split_others_44
+	}
+	text = {
+		trigger = { NOT = { var:te_pa_l_known ?= 1 } }
+		localization_key = te_pa_empty
+	}
 	text = {
 		trigger = { var:te_pa_l_sh >= 0.99 }
 		localization_key = te_pa_shw_all

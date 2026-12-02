@@ -409,6 +409,22 @@ class SpendTest(unittest.TestCase):
                          len(gen.build_plan(gen.load_state()).igs))
         self.assertIn("te_pa_gen_patronage_quarter = yes", block(POLITICS_EFFECTS, "te_pa_politics_quarter"))
 
+    def test_a_firm_that_has_gone_is_not_named(self):
+        # review, 2026-12-02: every path that clears a firm reads the Politics section's patrons again after its
+        # records are dropped, behind the rule's gate, so no row names it once it has gone
+        clear = block(CORE_EFFECTS, "te_pa_clear_firm")
+        self.assertLess(clear.index("te_pa_politics_clear = yes"), clear.index("te_pa_pol_refresh = yes"))
+        gate = clear[:clear.index("te_pa_pol_refresh = yes")]
+        gate = gate[gate.rindex("if = {"):]
+        self.assertIn("limit = { te_pa_on = yes }", gate)
+        self.assertIn("te_pa_ov_refresh = yes", gate)
+        self.assertNotIn("}", gate.replace("limit = { te_pa_on = yes }", ""))
+        self.assertIn("te_pa_gen_pu_clear = yes", block(POLITICS_EFFECTS, "te_pa_politics_clear"))
+        on_actions = text("common/on_actions/te_pa_on_actions.txt")
+        disband = on_actions[on_actions.index("\nte_pa_company_disbanded = {"):]
+        self.assertIn("te_pa_clear_firm = yes", disband[:disband.index("\n}")])
+        self.assertIn("te_pa_clear_firm = yes", block(CORE_EFFECTS, "te_pa_clear_before_removal"))
+
     def test_the_records_fade_with_the_totals_and_go_with_the_firm(self):
         # faded at the country's quarter beside the totals, before the Politics rows are rebuilt
         quarter = block(POLITICS_EFFECTS, "te_pa_politics_quarter")
@@ -501,10 +517,28 @@ class LedgerTest(unittest.TestCase):
                 self.assertIn("GetCustom('te_pa_ledger_ig2')", two)
                 self.assertIn("GetCustom('te_pa_ledger_ig3')", three)
         split_loc = custom("te_pa_ledger_split")
-        order = [split_loc.index(k + "\n") for k in ("te_pa_ledger_split3_43", "te_pa_ledger_split3_44",
-                                                     "te_pa_ledger_split_43", "te_pa_ledger_split_44", "te_pa_empty")]
+        order = [split_loc.index(k + "\n") for k in ("te_pa_ledger_split_others_43", "te_pa_ledger_split_others_44",
+                                                     "te_pa_ledger_split3_43", "te_pa_ledger_split3_44",
+                                                     "te_pa_ledger_split_43", "te_pa_ledger_split_44")]
         self.assertEqual(order, sorted(order))
-        # what each part is for shows on an open line alone: a secret line names its groups and shares
+        self.assertTrue(split_loc.rstrip().endswith("localization_key = te_pa_empty\n\t}"))
+        # what each part is for and its share show on an open line alone (review, 2026-12-02): a secret line names
+        # its largest part's group (the verb's te_pa_ledger_ig) and "and others" where there are more, nothing else
+        entries = [e for e in split_loc.split("text = {")[1:]]
+        secret = [e for e in entries if "NOT = { var:te_pa_l_known ?= 1 }" in e]
+        self.assertEqual(len(secret), 3)
+        self.assertEqual(entries[:3], secret)
+        for e in secret:
+            key = re.search(r"localization_key = (\w+)", e).group(1)
+            self.assertIn(key, ("te_pa_ledger_split_others_43", "te_pa_ledger_split_others_44", "te_pa_empty"))
+        for verb in (43, 44):
+            others = keys[f"te_pa_ledger_split_others_{verb}"]
+            self.assertIn("others", others)
+            self.assertNotIn("[", others)
+        # the money's hand unknown, the Politics row's breakdown gives its share of the group's patronage alone
+        self.assertEqual(keys["te_pa_pol_row_rest"].count("["), 1)
+        self.assertIn("te_pa_pv_rest", keys["te_pa_pol_row_rest"])
+        # what each part is for shows on an open line alone
         for k in (1, 2, 3):
             why = custom(f"te_pa_ledger_why_{k}")
             entries = why.count("localization_key = ")

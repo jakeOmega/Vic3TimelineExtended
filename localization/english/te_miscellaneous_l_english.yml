@@ -11760,6 +11760,8 @@
  te_pa_ledger_split3_44:0 " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]), the [ScriptContainer.GetCustom('te_pa_ledger_ig2')] ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')]) and the [ScriptContainer.GetCustom('te_pa_ledger_ig3')] ([ScriptContainer.GetCustom('te_pa_ledger_shw_3')][ScriptContainer.GetCustom('te_pa_ledger_why_3')])"
  te_pa_ledger_split_43:0 " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]) and of the party of the [ScriptContainer.GetCustom('te_pa_ledger_ig2')] ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')])"
  te_pa_ledger_split_44:0 " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]) and the [ScriptContainer.GetCustom('te_pa_ledger_ig2')] ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')])"
+ te_pa_ledger_split_others_43:0 ", and to others"
+ te_pa_ledger_split_others_44:0 " and others"
  te_pa_ledger_verb_1:0 "now seeks $te_pa_goal_1$: [ScriptContainer.GetCustom('te_pa_reason_text')]"
  te_pa_ledger_verb_10:0 "is failing"
  te_pa_ledger_verb_100:0 "stops paying for its press, to cut its costs"

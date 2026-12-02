@@ -2304,6 +2304,11 @@ te_pa_clear_firm = {
 		if = {
 			limit = { te_pa_on = yes }
 			te_pa_ov_refresh = yes
+			# The Politics section's patrons read again without it (its records went with te_pa_politics_clear), so no
+			# row names a firm that has gone (review, 2026-12-02): every path that clears a firm comes here (the
+			# engine's on_company_disbanded, te_pa_company_disbanded, and the mod's own removals,
+			# te_pa_clear_before_removal).
+			te_pa_pol_refresh = yes
 		}
 	}
 }
