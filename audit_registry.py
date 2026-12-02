@@ -294,7 +294,8 @@ AUDITS: tuple[Audit, ...] = (
         "(`te_pa_l_who`, `te_pa_r_who`), a display copy read by any script but the customizable localization, or a "
         "call from anywhere in the mod that hands one of its definitions a culture or religion; in a state action, "
         "any culture, religion, homeland or acceptance reading or argument (but where it decides only the action's "
-        "availability or price, a read of its own organization's people: the owner's decision of 2026-12-02), an "
+        "availability or price, a read of its own organization's people made in the government's or the "
+        "organization's own scope: the owner's decision of 2026-12-02), an "
         "effect that moves, kills or converts pops, a change of a law of a group that acts by kind "
         "of people (citizenship, church and state, slavery, and every group one of whose laws' modifiers or script "
         "act by kind), or a modifier added, removed or carried by an entity it starts whose lines act by kind of "
@@ -340,7 +341,18 @@ AUDITS: tuple[Audit, ...] = (
              "people through its named scope (`scope:te_pa_act_firm`, `scope:te_pa_org_ev_mv`, the row's "
              "`var:te_pa_r_firm`) or each organization's in an iteration over them; what an effect also reaches, a "
              "branch inside an effect, a size, an iterator's limit, a named people and another's people fail as "
-             "before. The module's docstring says what it cannot tell (and fails closed on).",
+             "before. Its break-it review (#2277) added where the read is made: in the government's own scope or the "
+             "organization's (an existence test over the country's states included), never in a state, a pop, a "
+             "character, a group, another country or a named place the action may act on (`b_scope`, judged at each "
+             "call in the state actions' reach for a helper's read at its own top); a gate that saves what it found is "
+             "no gate; an AI branch's `te_pa_org_ai_*` helper is an action only if it too only takes actions; Favor "
+             "is a price only in the organization's own scope and while `te_pa_favor_set` uses `BY` for Favor alone "
+             "(`b_price`), money only in the government's; a reward (a cost line of the other sign, a negative "
+             "multiplier) is no price; a state event's trigger is no gate; a journal entry an action starts is read "
+             "with its conditions; and the anchors are filled only from an actor (`b_anchor`). The forms on the line "
+             "of the owner's sentence (a button offered only in the clicked state where the organization's people "
+             "live; a reward) fail closed until the owner decides them. The module's docstring says what it cannot "
+             "tell (and fails closed on).",
     ),
     Audit(
         "change_variable_init_audit",
