@@ -1040,8 +1040,10 @@ class Reach:
             sc = "MA" if scope == MOVEMENT else scope
             site = walk_root(self.m, name)
             if site is not None:
-                # a walk's body (the chassis's sibling walks, § 7.3): entered with its element as THIS
-                self.reached.add(site[0].name)
+                # a walk's body (the chassis's sibling walks, § 7.3): entered with its element as THIS. Only the body
+                # runs on the movement, so the definition that holds it is not counted as reached: what that definition
+                # writes elsewhere (te_pa_teardown removes a firm's te_pa_n_failing) must not pass a read of it on the
+                # movement's path as written (reach_findings' data-bound rule)
                 self.walk(site[1].block or [], sc, [sc], {}, [name])
             else:
                 self.call(name, sc, {}, [])

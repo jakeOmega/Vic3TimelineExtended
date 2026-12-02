@@ -541,6 +541,21 @@ class RowsTest(unittest.TestCase):
         self.assertIn("te_pa_row_make = yes", shared)
         self.assertIn("name = te_pa_funds_fill value = te_pa_funds_fill_value", shared)
 
+    def test_each_copy_the_movement_branch_repeats_stands_in_the_firms_branch_too(self):
+        """The movement branch repeats 32 of the firm's copy lines (Funds, Connections, Standing, Favor and their
+        years). The firm tests that hold te_pa_row_sync by a line's presence anywhere in it (test_private_actors_funds.py
+        TallyTest, test_private_actors_favor.py, test_private_actors.py RowsTest and the rest) would pass with the firm's
+        own line gone and the movement's left, so each line the movement branch holds, but its dues, stands in the
+        firm's branch too."""
+        firm_end = self.sync.index("else = {")
+        firm, movement = self.sync[:firm_end], self.sync[firm_end:]
+        own = {"te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_dues_y TO = te_pa_r_inc_dues }"}
+        repeated = [ln for ln in lines(movement) if ln.startswith(("te_pa_copy_", "set_variable")) and ln not in own]
+        self.assertGreater(len(repeated), 20)
+        firm_lines = set(lines(firm))
+        self.assertEqual([ln for ln in repeated if ln not in firm_lines], [],
+                         "a copy the movement actor's row makes that the firm's branch no longer makes")
+
     def test_the_dues_tally_is_a_movement_actors_alone(self):
         tally = block(CORE_EFFECTS, "te_pa_tally_year")
         m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = yes \}\s*te_pa_tally_move = \{ K = inc_dues \}\s*\}", tally)
