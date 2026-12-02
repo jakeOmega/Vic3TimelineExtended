@@ -35,36 +35,44 @@
 # The price (§ 6.6; principle 3)
 # ---------------------------------------------------------------------------
 
-# Country scope (ROOT), scope:te_pa_act_firm the firm. SIZE full or half. Above te_pa_sa_cost_line, its executive's
-# interest group loses approval for five years and its seat's pops radicalize, both in proportion to its Standing;
-# below it the action wins loyalists at the seat. A newer cost replaces an older one on the same group, so a run of
-# actions costs no more than the largest. The approval is whole points (te_pa_sa_backers_apply); where it rounds to
+# Country scope (ROOT), scope:te_pa_act_firm the firm (or an organization: its branch). SIZE full or half. Above
+# te_pa_sa_cost_line, its executive's interest group loses approval for five years and its seat's pops radicalize, both
+# in proportion to its Standing; below it the action wins loyalists at the seat. A newer cost replaces an older one on
+# the same group, so a run of actions costs no more than the largest. The approval is whole points (te_pa_sa_backers_apply); where it rounds to
 # none, at or under the line or a little above it, no modifier is applied and our own line says the move costs no
 # approval (the engine would print a half point as "-0").
 te_pa_sa_cost = {
-	custom_tooltip = te_pa_sa_cost_tt
+	# Organizations A1b (the organizations design § 10.5): against an organization (a movement actor), its own cost
+	# by its Standing, with its group as the backers (te_pa_ma_sa_cost, te_pa_osa_effects.txt).
 	if = {
-		limit = { te_pa_sa_backers_$SIZE$ < 0.5 }
-		custom_tooltip = te_pa_sa_no_approval_tt
+		limit = { scope:te_pa_act_firm ?= { te_pa_is_ma = yes } }
+		scope:te_pa_act_firm = { te_pa_ma_sa_cost = { SIZE = $SIZE$ } }
 	}
-	scope:te_pa_act_firm ?= {
+	else = {
+		custom_tooltip = te_pa_sa_cost_tt
 		if = {
-			limit = { te_pa_v_stand > te_pa_sa_cost_line }
-			executive ?= {
-				interest_group ?= { te_pa_sa_backers_apply = { SIZE = $SIZE$ } }
-			}
-			var:te_pa_seat ?= {
-				if = {
-					limit = { owner ?= root }
-					add_radicals_in_state = { value = te_pa_sa_radicals_$SIZE$ }
+			limit = { te_pa_sa_backers_$SIZE$ < 0.5 }
+			custom_tooltip = te_pa_sa_no_approval_tt
+		}
+		scope:te_pa_act_firm ?= {
+			if = {
+				limit = { te_pa_v_stand > te_pa_sa_cost_line }
+				executive ?= {
+					interest_group ?= { te_pa_sa_backers_apply = { SIZE = $SIZE$ } }
+				}
+				var:te_pa_seat ?= {
+					if = {
+						limit = { owner ?= root }
+						add_radicals_in_state = { value = te_pa_sa_radicals_$SIZE$ }
+					}
 				}
 			}
-		}
-		else = {
-			var:te_pa_seat ?= {
-				if = {
-					limit = { owner ?= root }
-					add_loyalists_in_state = { value = te_pa_sa_loyalists_$SIZE$ }
+			else = {
+				var:te_pa_seat ?= {
+					if = {
+						limit = { owner ?= root }
+						add_loyalists_in_state = { value = te_pa_sa_loyalists_$SIZE$ }
+					}
 				}
 			}
 		}

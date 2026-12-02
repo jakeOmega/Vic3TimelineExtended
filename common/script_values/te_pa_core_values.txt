@@ -722,12 +722,20 @@ te_pa_stand_after_favored_rival = {
 # te_pa_stand_terms_write, before the anchor), 0 to 100. Each term reads only what the state knows.
 te_pa_stand_neutral_now = {
 	value = te_pa_stand_neutral
-	add = te_pa_v_sn_cartel
-	add = te_pa_v_sn_town
-	add = te_pa_v_sn_climate
-	add = te_pa_v_sn_employ
-	add = te_pa_v_sn_wage
-	add = te_pa_v_sn_price
+	# Organizations A1b (the organizations design § 21.14): a movement actor's own neutral value, an organization's by
+	# its support, recognition, group, ban, conviction and stage (te_pa_ma_stand_neutral, te_pa_osa_values.txt).
+	if = {
+		limit = { te_pa_is_ma = yes }
+		value = te_pa_ma_stand_neutral
+	}
+	else = {
+		add = te_pa_v_sn_cartel
+		add = te_pa_v_sn_town
+		add = te_pa_v_sn_climate
+		add = te_pa_v_sn_employ
+		add = te_pa_v_sn_wage
+		add = te_pa_v_sn_price
+	}
 	min = 0
 	max = 100
 }

@@ -174,7 +174,17 @@ te_pa_ma_turn = {
 		set_variable = { name = te_pa_seat value = scope:te_pa_seat_pick }
 		set_variable = { name = te_pa_seat_fallback value = 1 }
 	}
-	te_pa_ai_posture = yes
+	# Organizations A1b (§ 15, § 21.7): an organization's AI posture is its own (te_pa_org_ai_posture: Dirigisme favors
+	# none), then its turn's exposure rolls, repress' fade and its verb (te_pa_org_turn); any other movement actor's is the
+	# firms' rules, as before.
+	if = {
+		limit = { te_pa_gen_org_built = yes }
+		te_pa_org_ai_posture = yes
+		te_pa_org_turn = yes
+	}
+	else = {
+		te_pa_ai_posture = yes
+	}
 	te_pa_fv_turn = yes
 	te_pa_strength_rollover = yes
 	change_variable = { name = te_pa_turns add = 1 }
@@ -458,6 +468,12 @@ te_pa_ma_attach = {
 # te_pa_actions_clear here when it opens them to one.
 te_pa_ma_suspend = {
 	save_scope_as = te_pa_ma_gone
+	# Organizations A1b (§ 21.12): a running case or Sweep closes with no verdict, and the movement's modifiers go with
+	# it, before the mirror's last write (te_pa_org_suspend).
+	if = {
+		limit = { te_pa_gen_org_built = yes }
+		te_pa_org_suspend = yes
+	}
 	if = {
 		limit = {
 			always = $MIRROR$

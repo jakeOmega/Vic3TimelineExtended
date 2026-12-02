@@ -106,3 +106,38 @@ te_pa_move_abroad = {
 	type = alert
 	color = yellow
 }
+
+# Organizations A1b (the organizations design § 16): an organization of ours at the two stages that call for the
+# government's answer. Each reads one country variable te_pa_osa_refresh writes at the month's end (te_pa_osa_effects.txt):
+# red while any is Armed (te_pa_c_armed_n, dropped at 0); amber for three months after any rose to Underground
+# (te_pa_c_under_month, stamped at the change by te_pa_org_stage_notice, dropped three months on, moved by the resume).
+# Both lead to the Private Actors tab, whose Movements section lists each organization and its stage (the header's
+# Clicks: te_alert_click_pa_tab). Icons: the move alerts' placeholders until painted.
+te_pa_org_armed = {
+	script_context = player_country
+	texture = "gfx/interface/icons/private_actors_icons/move_due.dds"
+
+	valid = {
+		te_pa_on = yes
+		has_variable = te_pa_c_armed_n
+	}
+
+	open_panel = companies
+	type = alert
+	color = red
+}
+
+te_pa_org_underground = {
+	script_context = player_country
+	texture = "gfx/interface/icons/private_actors_icons/move_pending.dds"
+
+	valid = {
+		te_pa_on = yes
+		has_variable = te_pa_c_under_month
+		NOT = { has_variable = te_pa_c_armed_n }
+	}
+
+	open_panel = companies
+	type = alert
+	color = yellow
+}

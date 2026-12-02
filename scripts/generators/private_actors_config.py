@@ -203,6 +203,22 @@ ORG_RECORD_READ: tuple = (
     "te_pa_org_banned", "te_pa_org_recog", "te_pa_org_deal_until", "te_pa_org_convict_month",
     "te_pa_org_repress_pts", "te_pa_org_immune_until", "te_pa_org_cell_known", "te_pa_org_arm_known",
 )
+# Organizations A1b (the organizations design § 10.2, § 10.3, § 10.5, § 21.2): the state's actions' and the requests'
+# own marks on the record. Month stamps all but the free ban's flag: an inquiry's end, a case's end (§ 21.6: a month
+# stamp, never a `days =` variable, which a movement keeps for ever), a Sweep's end, Hold Back's end, the last time
+# Recognize and Lift the Ban paid Favor and the last offer of terms (the once-in-N rules), the government's last
+# broken pledge to it, a Rally's end and the ban's backlash's end (§ 21.9: untimed modifiers on the movement, removed at
+# the quarter when the stamp passes); and whether its ban came in the year after a defeated uprising, so it costs no
+# legitimacy (§ 9.2); and whether an AI government's pairing (§ 15 step 2) suppressed its movement, so that pairing lets
+# go only a suppression of its own (te_pa_org_ai_supp). A movement that disbands drops its case and Sweep (§ 21.12:
+# they close with no verdict, te_pa_org_suspend) before the mirror's last write; the rest wait with the record.
+ORG_RECORD_STATE: tuple = (
+    "te_pa_org_inquiry_until", "te_pa_org_case_end", "te_pa_org_sweep_until", "te_pa_org_hold_until",
+    "te_pa_org_recog_fv_month", "te_pa_org_lift_fv_month", "te_pa_org_terms_month", "te_pa_org_broke_month",
+    "te_pa_org_rally_until", "te_pa_org_backlash_until", "te_pa_org_ban_free", "te_pa_org_ai_supp",
+)
+# The fields of ORG_RECORD_STATE that are not month stamps: the free ban's flag and the AI pairing's mark.
+ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # Militancy's terms (§ 8.1), in the order the hover lists them: each a value te_pa_ml_<term>_value
 # (common/script_values/te_pa_org_values.txt), written to the record as te_pa_ml_<term> at each quarter and copied to the
 # row as te_pa_r_ml_<term>, so the hover adds up to te_pa_mil before its 0-100 clamp.
@@ -232,6 +248,8 @@ MA_MIRROR_FIELDS: tuple = (
     "te_pa_ma_sc_month", "te_pa_ma_sc_funds", "te_pa_ma_sc_turns", "te_pa_ma_sc_n",
     # organizations (A1a): ORG_RECORD_LASTING below, and the stamps A1a's terms read that A1b's actions write
     *ORG_RECORD_LASTING, *ORG_RECORD_READ,
+    # organizations (A1b): the state's actions' and the requests' marks
+    *ORG_RECORD_STATE,
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
@@ -242,12 +260,14 @@ MA_MONTH_STAMPS: tuple = (
     "te_pa_ma_sc_month",
     # organizations (A1a): the stage's month (a stage is held a year before it falls), the defeat's and the year after
     # it; and the stamps A1a's terms and ceilings compare with the month that A1b's actions write (an amnesty's
-    # pledge's end, a conviction's month, the months a network and a wing were exposed). The ban's and recognition's
-    # months, a lost case's immunity's end and the last harm's month are mirrored but join this list with the slice
-    # that writes them (A1b; A2 and B for the harm), since A1a reads them only as set or not
+    # pledge's end, a conviction's month, the months a network and a wing were exposed)
     # (test_private_actors_resume.py holds the list to names some te_pa_ file stamps).
     "te_pa_stage_month", "te_pa_org_defeat_month", "te_pa_org_free_ban_until",
     "te_pa_org_deal_until", "te_pa_org_convict_month", "te_pa_org_cell_known", "te_pa_org_arm_known",
+    # organizations (A1b): the stamps its slice writes, the ban's, recognition's, a lost case's immunity and the last
+    # harm's month (a broken pledge's outrage) among them, and every one of ORG_RECORD_STATE but its two flags
+    "te_pa_org_banned", "te_pa_org_recog", "te_pa_org_immune_until", "te_pa_org_outrage_month",
+    *(f for f in ORG_RECORD_STATE if f not in ORG_RECORD_STATE_FLAGS),
 )
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
@@ -280,6 +300,8 @@ MA_STAGED_FIELDS: tuple = (
     # organizations (A1a): the stage a change moves from and to, its reason and its ledger line's code, while
     # te_pa_org_stage_set runs
     "te_pa_org_from", "te_pa_org_to", "te_pa_org_why", "te_pa_org_verb",
+    # organizations (A1b): a verdict's outcome while te_pa_osa_case_verdict runs, a Sweep's cut while te_pa_osa_cut runs
+    "te_pa_org_won", "te_pa_org_cut",
 )
 
 # ---------------------------------------------------------------------------

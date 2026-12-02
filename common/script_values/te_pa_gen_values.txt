@@ -24014,6 +24014,18 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_immune_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_cell_known } add = 1 }
 	if = { limit = { has_variable = te_pa_org_arm_known } add = 1 }
+	if = { limit = { has_variable = te_pa_org_inquiry_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_case_end } add = 1 }
+	if = { limit = { has_variable = te_pa_org_sweep_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_hold_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_recog_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_lift_fv_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_terms_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_broke_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_rally_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_backlash_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_ban_free } add = 1 }
+	if = { limit = { has_variable = te_pa_org_ai_supp } add = 1 }
 }
 
 # Scope: a political movement. Its organization's archetype (the organizations design § 7.2,
