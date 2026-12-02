@@ -241,7 +241,7 @@ _GUI_SYSTEMS = {
     "space": "space_race_icons",
     # The Demographics tab and state subtab (docs/systems/demographics_gui_icons.md).
     "demog": "demographics_icons",
-    # Private Actors (docs/systems/mod_systems/private_actors.md § Declared Moves): the two top-bar alerts.
+    # Private Actors (docs/systems/mod_systems/private_actors.md): the tab, the window, the state card and the alerts.
     "pa": "private_actors_icons",
 }
 _GUI_FILES = {
@@ -3222,16 +3222,188 @@ ICONS: dict[str, dict[str, dict]] = {
         "carbon_capture_storage": {"now": f"{_GI}/production_method_icons/cat_shield_green_p2.dds", "subject": "a factory chimney with a big capture hood on top and a thick pipe running down under the ground line to a round storage tank", "seed": 1, "color": (216, 247, 164), "color_bottom": (147, 209, 99)},
         "carbon_capture_advanced": {"now": f"{_GI}/production_method_icons/cat_shield_gold_p3.dds", "subject": "a tall capture tower with a row of big round fans on its side and a thick pipe running down under the ground line", "seed": 1, "color": (216, 247, 164), "color_bottom": (147, 209, 99)},
     },
-    # Private Actors' two top-bar alerts (common/alert_types/te_pa_alerts.txt, wired by hand: alerts are not a
-    # `gui` file; private_actors.md § Declared Moves), still on vanilla's company alert icons. Unpainted: a firm's
-    # petition before the government, and the same petition falling due with no answer chosen.
+    # Private Actors (docs/systems/mod_systems/private_actors.md): the tab, the second pass's window and state card
+    # (docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6) and the top-bar alerts. Unpainted,
+    # and registered ahead of their wiring: the window track places each by hand (alerts are not a `gui` file:
+    # common/alert_types/te_pa_alerts.txt). `now` is the vanilla texture the slot shows today; for a slot that is new,
+    # the vanilla icon nearest its meaning. Small: the holdings are 20 px chips in a row and about 40 px on a card, the
+    # goals 32 px, the overview boxes 44 px, so one bold object each, and nothing that gets lettered (a sign, a page, a
+    # book cover, a compass face, a "money bag"; coins are plain). Within a set no two share a shape: one gear, one
+    # hammer, one ring of iron, one building of each outline.
     "pa": {
+        # Holdings. Not the first idea's three linked iron rings, which at 20 px are a chain, the Restrained posture's
+        # manacles: the trust's octopus of the 1880s-1900s cartoons, gripping the goods it holds back.
+        "hold_cartel": {"subject": "a plump menacing dark crimson octopus with short thick tentacles curled tightly "
+                                   "around a small closed wooden crate of goods", "seed": 2,
+                        "now": f"{_GI}/generic_icons/goods_shortage.dds"},
+        "hold_regulator": {"subject": "a heavy brass hand stamp with a turned dark wooden handle standing upright on a "
+                                      "small heap of plain gold coins each stamped with a small star", "seed": 3,
+                           "now": f"{_GI}/institution_icons/institution_ministry_of_consumer_protection.dds"},
+        # Painted green: a black press vanishes on the panel's dark ground. The bed bare: paper gets printed on.
+        "hold_press": {"subject": "a small cast-iron hand printing press painted dark green with gold trim, a long "
+                                  "curved brass pulling lever at its side and its flat bed bare", "seed": 0,
+                       "now": f"{_GI}/institution_icons/institution_ministry_of_propaganda.dds"},
+        # One cottage, not the first idea's row with a chapel: a row composes wide and shrinks to a strip at 20 px,
+        # and a spire is a sliver. Warm and green against the harsh town's grey and soot.
+        "hold_town": {"subject": "a neat little red-brick worker's cottage with a steep grey slate roof, a bright "
+                                 "green front door and window boxes of red flowers, standing on a small round patch "
+                                 "of green lawn", "seed": 0,
+                      "now": f"{_GI}/institution_icons/institution_ministry_of_urban_planning.dds"},
+        # s1 signed the ground under its base, painted out of the raw (untouched copy in ~/flux_runs/originals/).
+        "hold_town_harsh": {"subject": "a grim grey stone barracks block with rows of small identical dark windows, a "
+                                       "tall dark red brick factory chimney behind it trailing a short plume of dark "
+                                       "smoke, a low spiked iron fence along its front", "seed": 1,
+                            "now": f"{_GI}/institution_icons/institution_ministry_of_urban_planning.dds"},
+        # Coloured liquids: clear glass cuts out to its outline. Unlabelled: a flask gets a label.
+        "hold_lab": {"subject": "a plain unlabelled round glass flask of bright green liquid and a glass retort of "
+                                "deep blue liquid side by side on a small brass laboratory stand", "seed": 0,
+                     "now": f"{_GI}/institution_icons/institution_ministry_of_science.dds"},
+        # Not named a library, which gets written on its frieze; no laurel wreath, which is the Favored posture's.
+        # The dome tells it from the headquarters' clock tower at 20 px.
+        "hold_foundation": {"subject": "a small classical building of warm honey-coloured stone with a green copper "
+                                       "dome, four thick columns across its front, wide steps and a plain blank "
+                                       "pediment", "seed": 3,
+                            "now": f"{_GI}/diplomatic_treaties_articles_icons/education_aid.dds"},
+        # A globe, not the first idea's rolled map, which would read as the petitions' scroll.
+        "hold_concession": {"subject": "a small round Earth globe showing deep blue oceans and green and tan "
+                                       "continents, a small dark red pennant flag on a short staff planted in its top",
+                            "seed": 2,
+                            "now": f"{_GI}/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"},
+        # The furs say trade; the first idea's canoe composed wide and shrank the cabin. Not called a trading post,
+        # which would get a sign. Its concession's chip until now. Fox furs hung on a rail: "a bundle of brown furs"
+        # drew a log pile (raws hold_post_r1) and "a heap of brown animal pelts" leaves or a pine cone (hold_post_v2).
+        "hold_post": {"subject": "a small log cabin with a sloping bark roof, a wooden barrel by its door and four "
+                                 "shaggy reddish-brown fox furs with long bushy tails hanging from a short wooden rail "
+                                 "beside it", "seed": 0,
+                      "now": f"{_GI}/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"},
+        # Wide with a short tower, not a tall front: a tall thin building is a sliver in a square icon.
+        "hold_hq": {"subject": "a stately grey stone office building three storeys high with a short square clock "
+                               "tower rising from the middle of its roof, a round plain gold clock face on the tower",
+                    "seed": 2, "now": f"{_GI}/generic_icons/home_hq.dds"},
+        # Postures: gold and green, brass, rusted iron, warm to cold. The scale is chunky: a thin beam with things hung
+        # from its ends was a hairline with specks at 44 px (Demographics, round 1).
+        "posture_favored": {"subject": "a bright gold five-pointed star inside a round wreath of thick green laurel "
+                                       "leaves", "seed": 2, "now": f"{_GI}/generic_icons/ig_bolster.dds"},
+        "posture_tolerated": {"subject": "a sturdy brass balance scale with a short thick beam and two deep round "
+                                         "brass pans hanging level on short chains from a thick central pillar on a "
+                                         "heavy round base", "seed": 1,
+                              "now": f"{_GI}/generic_icons/undecided_icon.dds"},
+        "posture_restrained": {"subject": "a pair of closed heavy rust-brown iron manacles joined by a short thick "
+                                          "chain", "seed": 3, "now": f"{_GI}/generic_icons/ig_suppress.dds"},
+        # Goals (32 px). Ore needs a colour of its own or it is grey gravel (production buildings, 2026-11-27).
+        "goal_inputs": {"subject": "a sturdy open wooden crate heaped full with a few large chunky lumps of rust-red "
+                                   "iron ore", "seed": 3, "now": f"{_GI}/generic_icons/generic_goods.dds"},
+        # Not called a customs gate, which gets a sign and numbered posts.
+        "goal_market": {"subject": "a red and white striped wooden barrier pole lowered across the gap between two "
+                                   "short thick grey stone gateposts", "seed": 1,
+                        "now": f"{_GI}/generic_icons/market_isolated.dds"},
+        # The steamship is the alerts' move abroad's too: one ship says abroad across the set.
+        # s0 signed its chest. s3's padlock key was painted out of the raw: padlock and key read as an R at 32 px.
+        "goal_abroad": {"subject": "a sturdy dark green iron strongbox with brass corners and a heavy padlock, a small "
+                                   "steamship with a dark blue hull and one red funnel behind it", "seed": 3,
+                        "now": f"{_GI}/generic_icons/declared_interest.dds"},
+        # A gavel, not the first idea's law book: a book cover gets a title. "Nothing else on the block": the first
+        # subject's pick laid a gold ring on it (raws goal_law_r1). s2's cast shadow, opaque after the cut-out, was
+        # whitened out of the raw (untouched copy ~/flux_runs/originals/pa__goal_law_v2__s2.png).
+        "goal_law": {"subject": "a dark wooden judge's gavel with a brass band resting diagonally on a round wooden "
+                                "sound block, nothing else on the block", "seed": 2,
+                     "now": f"{_GI}/generic_icons/legitimacy.dds"},
+        "goal_dominance": {"subject": "a gold crown with red jewels resting on top of a large thick grey iron "
+                                      "cogwheel", "seed": 0, "now": f"{_GI}/generic_icons/prestige.dds"},
+        # The cap alone with its sprig: the first idea's cap, hammer and branch are specks at 32 px, and a hammer
+        # would repeat the gavel.
+        "goal_labor": {"subject": "a brown tweed worker's flat cap with a green olive sprig tucked into its band",
+                       "seed": 1, "now": f"{_GI}/generic_icons/employed.dds"},
+        # No gear (Dominance stands on one), no glow (it cuts out to a grey blob), tinted glass (clear glass loses
+        # its body).
+        "goal_tech": {"subject": "a big electric light bulb of warm yellow-tinted glass with a bright orange filament "
+                                 "and a brass screw base", "seed": 0, "now": f"{_GI}/generic_icons/innovation.dds"},
+        # Yellow bands, not white, which the cut-out loses; plain, as a life ring carries its ship's name.
+        "goal_survival": {"subject": "a chunky bright red life buoy ring with four plain yellow bands and a thick tan "
+                                     "rope looped around its edge", "seed": 0,
+                          "now": f"{_GI}/generic_icons/company_prosperity.dds"},
+        # Currencies. A pouch, not a "money bag", which comes with a $.
+        "cur_funds": {"subject": "a fat brown leather drawstring pouch tied at the neck with a cord, a few plain gold "
+                                 "coins each stamped with a small star spilling out in front of it", "seed": 0,
+                      "now": f"{_GI}/generic_icons/money.dds"},
+        # Seen from the side: "clasped hands" drew a bun (batch 7).
+        "cur_conn": {"subject": "two hands clasped in a firm handshake seen from the side, one in a charcoal grey "
+                                "frock-coat sleeve and one in a dark blue frock-coat sleeve", "seed": 1,
+                     "now": f"{_GI}/generic_icons/negotiate.dds"},
+        "cur_stand": {"subject": "a round polished gold medal embossed with a small star, hanging from a short deep "
+                                 "blue ribbon", "seed": 0, "now": f"{_GI}/generic_icons/approval_icon.dds"},
+        # Readings. A gauntlet alone read as a mug at 36 px (the UN, 2026-09-29): the coin shows what it grips.
+        "power": {"subject": "a steel knight's gauntlet clenched tight in a fist around a big plain gold coin, the "
+                             "coin's rim showing between the fingers", "seed": 1,
+                  "now": f"{_GI}/generic_icons/leverage.dds"},
+        "boldness": {"subject": "a roaring golden-maned lion's head seen in profile", "seed": 1,
+                     "now": f"{_GI}/character_trait_icons/brave.dds"},
+        # Overview boxes (44 px). Firms and Largest Firm sit side by side: three alike, then one towering over two.
+        "ov_firms": {"subject": "three small office buildings standing close together side by side, one of red brick, "
+                                "one of tan stone and one of grey stone, each with rows of windows", "seed": 2,
+                     "now": "gfx/interface/main_hud/companies_btn.dds"},
+        "ov_largest": {"subject": "one tall red-brick office tower with a gold-capped roof rising high above two small "
+                                  "low grey buildings at its foot", "seed": 2,
+                       "now": f"{_GI}/generic_icons/privately_owned_building_icon.dds"},
+        # A target, not the first idea's compass, whose face gets N, E, S and W; tan straw, apart from the life
+        # buoy's red rings.
+        "ov_goal": {"subject": "a round archery target of tan coiled straw with a small red bullseye, one arrow with "
+                               "red fletching stuck in its centre", "seed": 1,
+                    "now": f"{_GI}/generic_icons/mandate.dds"},
+        # Alerts and marks: a firm's petition before the government, the same petition falling due with no answer
+        # chosen, a petition for protection abroad, and the petition alone as the mark beside a firm's name.
         "move_pending": {"subject": "a rolled parchment petition tied with a red ribbon and sealed with a red wax seal, "
-                                    "lying on a small closed brass-bound ledger", "seed": None,
+                                    "lying on a small closed brass-bound ledger", "seed": 3,
                          "now": f"{_GI}/alert_icons/can_establish_company.dds"},
-        "move_due": {"subject": "a rolled parchment petition tied with a red ribbon and sealed with a red wax seal, "
-                                "standing against a small brass hourglass with its sand almost run out", "seed": None,
+        # The two kept apart: "standing against" merged the petition into the upper bulb (raws move_due_r1). Tan, aged
+        # parchment: the cut-out drops pale cream. No seed drew the sand almost all run out; s1 has it about half.
+        "move_due": {"subject": "a chunky brass hourglass with dark wooden ends and amber sand almost all run into its "
+                                "lower bulb, a rolled tan aged-parchment petition tied with a red ribbon and a plain "
+                                "red wax seal lying across its foot, the two separate", "seed": 1,
                      "now": f"{_GI}/alert_icons/company_losing_prosperity.dds"},
+        "move_abroad": {"subject": "a rolled parchment petition tied with a red ribbon and sealed with a red wax seal, "
+                                   "lying in front of a small steamship with a dark blue hull and one red funnel",
+                        "seed": 0, "now": f"{_GI}/alert_icons/can_establish_company.dds"},
+        # The petition alone: the mark beside a firm's name while its petition runs (about 20 px).
+        "petition": {"subject": "a rolled parchment petition tied with a red ribbon and sealed with a red wax seal",
+                     "seed": 3, "now": f"{_GI}/alert_icons/can_establish_company.dds"},
+        # The 2026-12-02 round. The overview's Condition box, on vanilla's three trend arrows until now: its word and
+        # figure carry the direction. A face divided into weather, not numbered: a dial gets lettered.
+        "ov_condition": {"subject": "a round brass barometer with one thick black needle, its face divided into a bright "
+                                    "yellow half with a small sun and a dark slate-blue half with a small grey storm "
+                                    "cloud, on a short dark wooden mount", "seed": 1,
+                         "now": f"{_GI}/generic_icons/trend_up.dds"},
+        # Favor, the fourth currency, beside the pouch, the handshake and the medal (the page's four meters): a favor
+        # done, as a gift. A brass key with a ribbon (raws cur_favor_r1) was a thin line under its bow at 20 px. Not a
+        # letter or a note, which get written on.
+        "cur_favor": {"subject": "a small square gift box wrapped in plain dark green paper, tied with a wide red "
+                                 "ribbon in a big bow on top", "seed": 0,
+                      "now": f"{_GI}/generic_icons/obligation.dds"},
+        # An organization's three holdings (private_actors.md § Organizations: `org`, `cell`, `arm`), one line each in
+        # its page's Holdings section. The names follow the archetype (the Union's are Union locals, Secret cells and
+        # Workers' militia), so each subject fits any: the body in the open, in hiding and under arms. Red brick by
+        # day, a cellar by candlelight, rifles with the alert's red armband (org_armed, #2255). A trapdoor propped
+        # open on candlelight (raws ohold_cell_r1) cut out to a murky frame; s3 of the cellar signed its steps.
+        "ohold_org": {"subject": "a small red-brick meeting hall with a wide arched wooden double door standing open, "
+                                 "warm yellow light inside, a plain red pennant on a short pole on its roof",
+                      "seed": 0, "now": f"{_GI}/ig_icons/trade_unions.dds"},
+        "ohold_cell": {"subject": "a short flight of worn dark stone steps leading down to a low arched cellar doorway, "
+                                  "warm yellow candlelight glowing inside it", "seed": 2,
+                       "now": f"{_GI}/alert_icons/radicalized.dds"},
+        # A rack, the wing's armory: a stack of arms (raws ohold_arm_v2) broke on three seeds, and the fourth repeated
+        # the Under Arms alert's crossed rifles, which the Armed stage shows on the same page.
+        "ohold_arm": {"subject": "a small wooden rifle rack holding three dark bolt-action rifles standing upright side "
+                                 "by side, a red cloth armband hanging from its top rail", "seed": 0,
+                      "now": f"{_GI}/generic_icons/battalions.dds"},
+        # An organization's four stages (§ Organizations, "Stages"): lawful politics, direct action, hiding, arms. The
+        # last two are the alerts' pictures (org_underground's lantern, org_armed's rifles, #2255), so a stage and its
+        # alert say one thing; these are the first two. All four sit before the stage's word in its page's Stage cell.
+        "stage_moderate": {"subject": "a sturdy dark wooden ballot box with a brass slot in its lid, a folded tan paper "
+                                      "ballot half pushed into the slot", "seed": 3,
+                           "now": f"{_GI}/ig_icons/politically_unaligned.dds"},
+        "stage_militant": {"subject": "a strong raised clenched fist seen from the front, in a rolled-up dark blue work "
+                                      "shirt sleeve", "seed": 0,
+                           "now": f"{_GI}/generic_icons/population_radical.dds"},
         # Organizations A1b (the organizations design § 16): an organization of ours under arms (red), and one gone
         # underground in the last three months (yellow), each its own picture, unlike the petitions' parchment.
         "org_armed": {"subject": "two dark wooden bolt-action rifles crossed, a red cloth armband knotted where they "

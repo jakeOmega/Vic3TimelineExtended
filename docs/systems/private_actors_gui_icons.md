@@ -1,119 +1,124 @@
 # Private Actors GUI: Icons
 
-The Private Actors tab, the Private Actors window and the state card (the second pass, plan
-`docs/superpowers/plans/2026-11-28-private-actors-second-pass.md`, Tasks W1 to W3) draw every icon of their own on a
-vanilla texture for now, as `gui_style_guide.md` rule 10 allows, so the layout can be judged in game before the art
-exists. This is rule 10's list: where each is set, what it stands for, the size it is drawn at, and the icon that
-replaces it.
+The Private Actors tab, the Private Actors window, the state card and the top-bar alerts draw icons of their own, all in
+`gfx/interface/icons/private_actors_icons/`. They started on vanilla textures, as `gui_style_guide.md` rule 10 allows
+(the second pass, plan `docs/superpowers/plans/2026-11-28-private-actors-second-pass.md`, Tasks W1 to W3); this doc was
+rule 10's list of those placeholders, and now records the finished set: where each icon is drawn, at what size, what it
+shows and the vanilla texture it replaced.
 
-**Where each is set.** Every placeholder is a literal `texture = "…"` line: the tab's and the window's in
-`gui/te_pa_widgets.gui`, the state card's in `gui/te_state_panel_widgets.gui` (`te_state_pa_card`, `te_state_pa_line`),
-the alerts' in `common/alert_types/te_pa_alerts.txt`. No script reads the paths. One vanilla texture can stand for two
-things (`privately_owned_building_icon.dds` is both the overview's Market Power box and the headquarters mark;
-`foreign_investment_agreement_treaties.dds` both the concession and the trading post), so swapping in the new art means
-changing each line below, not each texture.
+**The art.** Each icon is an entry of the icon pipeline's `pa` category (`scripts/image_pipeline/icon_prompts.py`, folder
+`private_actors_icons`, 150 px, cut out and graded toward vanilla's alert icons). An entry's key names its file: key
+`hold_cartel` is `gfx/interface/icons/private_actors_icons/hold_cartel.dds`. The Shows column paraphrases its subject,
+which the registry holds in full. Thirty-three were painted on 2026-11-29 (the owner's sheets of that day, from
+`~/flux_runs/for_owner/pa_icons_1128/`) and wired on 2026-12-02 (the three alerts since #2197); the Condition box,
+Favor and an organization's holdings and first two stages were painted on 2026-12-02, and the two organization
+alerts came with #2255.
 
-**The new art.** Each icon is an entry of the icon pipeline's `pa` category (`scripts/image_pipeline/icon_prompts.py`,
-folder `private_actors_icons`), registered with its subject on the `pa-icons` branch (2026-11-29) and rendered there,
-for the owner's review of the annotated sheets (spec § 6.6, track 4). An entry's key names its file: key `hold_cartel`
-is `gfx/interface/icons/private_actors_icons/hold_cartel.dds`. The Key column gives the entry; the Shows column
-paraphrases its subject, which the registry holds in full. Wiring the files in is a later task, which changes the
-texture lines and adds a test holding each line to its file (as `UnIconsTest` does).
+**Where each is set.** Every icon is a literal `texture = "…"` line: the tab's and the window's in
+`gui/te_pa_widgets.gui`, the state card's in `gui/te_state_panel_widgets.gui` (`te_state_pa_line`), the alerts' in
+`common/alert_types/te_pa_alerts.txt`. No script reads the paths. `test_private_actors_icons.py` holds each slot to its
+file, every path to a tracked file with a pick in the registry, and no replaced vanilla texture left.
 
 **The rule for the set** is the UN's and Banking's: one bold object an icon, readable at the size drawn. The chips are
 16 px and the marks 18 to 20, where only a simple silhouette reads; the overview boxes are 44 px inside a 52 px box.
 
 ## The tab's overview
 
-The four boxes of `te_pa_overview_panel`, each a `te_pa_ov_cell` (its `icon` block, 44 px; the Condition box overrides its `icons` block with three), two to a row.
+The four boxes of `te_pa_overview_panel`, each a `te_pa_ov_cell` (its `icon` block, 44 px), two to a row.
 
-| Box | Placeholder now | Key | Shows |
+| Box | Key | Shows | Replaced |
 |---|---|---|---|
-| Firms | `gfx/interface/main_hud/companies_btn.dds` | `ov_firms` | three small office buildings side by side, brick, tan and grey stone |
-| Condition | `gfx/interface/icons/generic_icons/trend_up.dds`, `trend_down.dds`, `trend_nochange.dds` | none yet: `ov_condition` (below) | up while more firms prosper than fail, down while more fail, level otherwise |
-| Market Power (the overview's box) | `gfx/interface/icons/generic_icons/privately_owned_building_icon.dds` | `ov_largest` | one tall brick office tower over two low grey buildings |
-| Common Goal | `gfx/interface/icons/generic_icons/mandate.dds` | `ov_goal` | an archery target of tan straw, one arrow in its red center |
+| Firms | `ov_firms` | three small office buildings side by side, brick, tan and grey stone | `gfx/interface/main_hud/companies_btn.dds` |
+| Condition | `ov_condition` | a brass barometer, its face half sun and half storm | vanilla's `trend_up.dds`, `trend_down.dds` and `trend_nochange.dds` by the two counts; the box's word and figure (Prospering, Failing) carry the direction |
+| Market Power | `ov_largest` | one tall brick office tower over two low grey buildings | `gfx/interface/icons/generic_icons/privately_owned_building_icon.dds` |
+| Common Goal | `ov_goal` | an archery target of tan straw, one arrow in its red center | `gfx/interface/icons/generic_icons/mandate.dds` |
 
-The Condition box shows how many firms prosper and how many fail, and its arrow follows the two counts
-(`te_pa_tab_prospering` against `te_pa_tab_failing`). It could get an icon of its own like the other three, its word
-and figure carrying the direction.
+## A firm's holdings: chips, cards and the state card
 
-## The holdings: chips, cards and the state card
+One icon a holding, drawn in three places: its chip on the roster's row (`te_pa_holding_chips`, 16 px, in two rows), its
+chip on the expanded row (`te_pa_rx_chips`, 20 px) and its card's head on the firm's page (`te_pa_card_<h>`, 24 px). The
+state card draws one where no firm is named (`te_state_pa_line`'s header, 26 px). A harsh company town
+(`te_pa_r_town_harsh`) draws its own icon in all three of the window's places: one chip still, whose two child icons
+take turns (the chip's own texture is `transparent.dds`), and a wrapper block (`chip_icons`, `card_icons`) holding the
+two on the expanded chip and the card, as the overview box's `icons` block once held the Condition box's arrows.
 
-One icon a holding, drawn in three places: its chip on the roster's row (`te_pa_holding_chips`, one
-`te_pa_holding_chip` a holding, 16 px, in two rows), its card's head on the firm's page in the window (`te_pa_card_<h>`,
-the `card_icon` block of `te_pa_holding_card`, 24 px), and on the state card where no firm is named (`te_state_pa_line`'s
-header, 26 px). Each place has its own texture line, so all three change together.
+| Holding | Key | Shows | Replaced |
+|---|---|---|---|
+| Cartel | `hold_cartel` | a dark crimson octopus with its tentacles round a closed crate of goods | `generic_icons/goods_shortage.dds` |
+| Captured regulator | `hold_regulator` | a brass hand stamp standing on a heap of gold coins | `institution_icons/institution_ministry_of_consumer_protection.dds` |
+| Press | `hold_press` | a small cast-iron hand press painted dark green, its bed bare | `institution_icons/institution_ministry_of_propaganda.dds` |
+| Company town (mild) | `hold_town` | a red-brick worker's cottage with a green door and window boxes, on a patch of lawn | `institution_icons/institution_ministry_of_urban_planning.dds` |
+| Company town (harsh) | `hold_town_harsh` | a grey stone barracks block before a smoking chimney, behind a spiked fence | the mild town's placeholder (both kinds drew one) |
+| Laboratory | `hold_lab` | a round flask of green liquid and a retort of blue on a brass stand | `institution_icons/institution_ministry_of_science.dds` |
+| Foundation | `hold_foundation` | a small honey-stone classical building with a green copper dome; also the state card's line of a foundation no firm keeps (`te_pa_k_kind` 2) | `diplomatic_treaties_articles_icons/education_aid.dds` |
+| Concession | `hold_concession` | a small globe with a dark red pennant planted in its top; one chip for all a firm's concessions, and the state card's line of a concession kept quietly (kind 6) | `diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds` |
+| Trading post | `hold_post` | a small log cabin with a barrel, four fox furs hung on a rail beside it; the state card's line of a trading post whose firm is gone (kind 7) | the concession's placeholder, on one line for kinds 6 and 7 |
+| Headquarters | `hold_hq` | a grey stone office building with a short clock tower; the state card's mark on a firm's line where it is run from (kind 8), 20 px | `generic_icons/privately_owned_building_icon.dds` |
 
-| Holding | Placeholder now | Where | Key | Shows |
-|---|---|---|---|---|
-| Cartel | `gfx/interface/icons/generic_icons/goods_shortage.dds` | chip, `te_pa_card_cartel` | `hold_cartel` | a dark crimson octopus with its tentacles round a closed crate of goods |
-| Captured regulator | `gfx/interface/icons/institution_icons/institution_ministry_of_consumer_protection.dds` | chip, `te_pa_card_reg` | `hold_regulator` | a brass hand stamp standing on a heap of gold coins |
-| Press | `gfx/interface/icons/institution_icons/institution_ministry_of_propaganda.dds` | chip, `te_pa_card_press` | `hold_press` | a small cast-iron hand press painted dark green, its bed bare |
-| Company town (mild) | `gfx/interface/icons/institution_icons/institution_ministry_of_urban_planning.dds` | chip, `te_pa_card_town` (both kinds draw it) | `hold_town` | a red-brick worker's cottage with a green door and window boxes, on a patch of lawn |
-| Laboratory | `gfx/interface/icons/institution_icons/institution_ministry_of_science.dds` | chip, `te_pa_card_lab` | `hold_lab` | a round flask of green liquid and a retort of blue on a brass stand |
-| Foundation | `gfx/interface/icons/diplomatic_treaties_articles_icons/education_aid.dds` | chip, `te_pa_card_found`, the state card's line of a foundation no firm keeps (`te_pa_k_kind` 2) | `hold_foundation` | a small honey-stone classical building with a green copper dome |
-| Concession | `gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds` | chip (one for all a firm's concessions), `te_pa_card_cn`, the state card's line of a concession kept quietly (`te_pa_k_kind` 6, no firm) | `hold_concession` | a small globe with a dark red pennant planted in its top |
-| Trading post | the concession's texture, on the same state card line | the state card's line of a trading post whose firm is gone (`te_pa_k_kind` 7, no firm): the one icon line serves kinds 6 and 7 today | `hold_post` | a small log cabin with a barrel and a bundle of furs at its door |
-| Headquarters | `gfx/interface/icons/generic_icons/privately_owned_building_icon.dds` (the Market Power box's) | the state card's headquarters mark, 20 px, on a firm's line where it is run from (`te_pa_k_kind` 8, a line only once the rules track reads the headquarters) | `hold_hq` | a grey stone office building with a short clock tower |
+## A firm's page
 
-The `pa-icons` registry gives `hold_hq` the placeholder `home_hq.dds`, which no line here draws: its slot is the one
-above, on the Market Power box's texture. Wiring `hold_post` in means splitting the state card's no-firm icon into one
-line for a concession and one for a trading post.
+| Slot | Key | Size | Replaced |
+|---|---|---|---|
+| The posture in force, before its word in the page's head (`te_pa_page_header`: icon 24, 4, "Posture: X" 164, which shrinks toward 15 before it elides) | `posture_favored` (a gold star in a laurel wreath), `posture_tolerated` (a brass balance scale, level), `posture_restrained` (closed rust-brown manacles) | 24 px | nothing: the word alone |
+| Each goal, after the held tick in the goal list (`te_pa_page_goal_row`: tick 20, icon 20, name 150, bar 216, score 58) | `goal_inputs` (a crate of rust-red ore), `goal_market` (a striped barrier between gateposts), `goal_abroad` (a strongbox before a steamship), `goal_law` (a gavel on its block), `goal_dominance` (a crown on a cogwheel), `goal_labor` (a worker's cap with an olive sprig), `goal_tech` (a light bulb), `goal_survival` (a life buoy) | 20 px | nothing: the name alone |
+| Each currency, before its meter's text on the firm's page and a movement's (`te_pa_page_meter`: icon 20, 4, text 168, in the old 192) | `cur_funds` (a leather pouch and coins), `cur_conn` (a handshake), `cur_stand` (a gold medal on a blue ribbon), `cur_favor` (a gift box in green paper with a red bow) | 20 px | nothing |
+| Market Power's and Boldness's headings (`te_pa_heading`'s `heading_icon` block, the name moved 30 right) | `power` (a gauntlet gripping a gold coin), `boldness` (a roaring lion's head) | 24 px | nothing |
 
 ## Marks
 
-| Mark | Placeholder now | Where | Size | Key |
-|---|---|---|---|---|
-| A petition under way | `gfx/interface/icons/alert_icons/can_establish_company.dds` | the roster's row (`te_pa_firm_row`) and the window's list (`te_pa_actor_switch_row`), beside the firm whose petition runs | 18 px | `petition` (a rolled parchment petition with a red ribbon and a red wax seal) |
-| The goal held | `gfx/interface/icons/generic_icons/green_checkmark.dds` | `te_pa_goal_held_icon`, the page's goal list | 20 px | kept: vanilla's tick says "this one", as everywhere in vanilla |
-| Reach's largest part | `gfx/interface/icons/generic_icons/trend_up.dds` | `te_pa_page_power`, the `bar_flag` block of each of Reach's three part rows | 18 px | kept vanilla, but not this mark: below |
-
-Reach's largest part is the part that sets Reach, not a part that is rising, which is what a trend arrow says
-elsewhere (rule 5). The tick the goal list uses for the goal held says "the one that counts" and needs no new art: a
-one-path change at the wiring task (`green_checkmark.dds` in the three `bar_flag` blocks).
+| Mark | Where | Size | Key or texture |
+|---|---|---|---|
+| A petition under way | the roster's row (`te_pa_firm_row`), the expanded row and the window's list (`te_pa_actor_switch_row`), beside the firm whose petition runs | 18 px | `petition` (a rolled parchment petition with a red ribbon and a red wax seal), in place of `alert_icons/can_establish_company.dds` |
+| The goal held | `te_pa_goal_held_icon`, the page's goal list | 20 px | vanilla's `generic_icons/green_checkmark.dds`: the tick says "this one", as everywhere in vanilla |
+| Reach's largest part | `te_pa_page_power`, the `bar_flag` block of each of Reach's three part rows | 18 px | vanilla's `generic_icons/green_checkmark.dds`, the goal list's "the one that counts", in place of `trend_up.dds`, which says rising (rule 5) |
 
 ## Top-bar alerts
 
-Set in `common/alert_types/te_pa_alerts.txt` (§ Declared Moves), drawn at the top bar's alert size.
+Set in `common/alert_types/te_pa_alerts.txt`, 150 by 150 like vanilla's alert icons: the petitions' three since #2197 (§ Declared Moves), the organizations' two since #2255.
 
-| Alert | Picture | Key | Shows |
+| Alert | Key | Shows | Replaced |
 |---|---|---|---|
-| `te_pa_move_pending` (yellow): a firm's petition before the government | `gfx/interface/icons/private_actors_icons/move_pending.dds` (painted; until 2026-11-30 vanilla's `gfx/interface/icons/alert_icons/can_establish_company.dds`) | `move_pending` | the petition on a small closed brass-bound ledger |
-| `te_pa_move_due` (red): the petition falls due with no posture set by hand | `gfx/interface/icons/private_actors_icons/move_due.dds` (painted; until 2026-11-30 vanilla's `gfx/interface/icons/alert_icons/company_losing_prosperity.dds`) | `move_due` | the petition against an hourglass almost run out |
-| `te_pa_move_abroad`: a move abroad that concerns us | `gfx/interface/icons/private_actors_icons/move_abroad.dds` (painted; until 2026-11-30 vanilla's `gfx/interface/icons/alert_icons/can_establish_company.dds`) | `move_abroad` | the petition before a small steamship with one red funnel |
-| `te_pa_org_armed` (red): an organization of ours keeps an armed wing (organizations A1b) | `gfx/interface/icons/private_actors_icons/org_armed.dds` (painted 2026-12-02; the owner's review pending) | `org_armed` | two crossed rifles, a red armband knotted where they cross |
-| `te_pa_org_underground` (yellow): an organization of ours went underground in the last three months | `gfx/interface/icons/private_actors_icons/org_underground.dds` (painted 2026-12-02; the owner's review pending) | `org_underground` | a shuttered oil lantern on a tied bundle of brown paper |
+| `te_pa_move_pending` (yellow): a firm's petition before the government | `move_pending` | the petition on a small closed brass-bound ledger | `alert_icons/can_establish_company.dds` |
+| `te_pa_move_due` (red): the petition falls due with no posture set by hand | `move_due` | the petition across the foot of an hourglass | `alert_icons/company_losing_prosperity.dds` |
+| `te_pa_move_abroad`: a move abroad that concerns us | `move_abroad` | the petition before a small steamship with one red funnel | `alert_icons/can_establish_company.dds` |
+| `te_pa_org_armed` (red): an organization of ours keeps an armed wing (organizations A1b, #2255) | `org_armed` | two crossed rifles, a red armband knotted where they cross | `alert_icons/revolution.dds` |
+| `te_pa_org_underground` (yellow): an organization of ours went underground in the last three months | `org_underground` | a black oil lantern, its shutter half closed, on a bundle of plain papers | `alert_icons/radicalized.dds` |
+
+## An organization's page
+
+An organization (`private_actors.md` § Organizations) is a movement actor with a stage and three holdings. Its holdings'
+names follow its archetype (the Union's are Union locals, Secret cells and Workers' militia), so each icon shows the
+body in the open, in hiding and under arms, whatever it is called.
+
+| Slot | Key | Shows | Size |
+|---|---|---|---|
+| The open body (`org`), its line in the Holdings section (`te_pa_org_holding_line`: icon 22, 6, the line 452) | `ohold_org` | a red-brick meeting hall, its arched doors open on a warm light, a red pennant on its roof | 22 px |
+| The secret network (`cell`) | `ohold_cell` | worn stone steps down to an arched cellar doorway lit by a candle | 22 px |
+| The armed wing (`arm`) | `ohold_arm` | a rifle rack of three rifles with the red armband of the Under Arms alert (`org_armed`, #2255) | 22 px |
+
+**The stages**: the page's Stage cell draws the stage's icon before its colored word (icon 22, 6, the cell 208:
+the 236 of a cell; `te_pa_r_stage` 1 to 4). A set of four, lawful politics, direct action, hiding and arms:
+`stage_moderate` (a ballot box, a folded ballot in its slot), `stage_militant` (a raised clenched fist), and for
+Underground and Armed the two organization alerts' own pictures, `org_underground` (a shuttered lantern) and
+`org_armed` (crossed rifles with a red armband), so a stage and its alert say one thing. The row's stage slot (88, the
+word over its militancy) has no room for one.
 
 ## Not placeholders
 
 - **A firm's company icon** (`[Company.GetCompanyType.GetIcon]`) on the roster's row, the petition box, the window's list
   and the page's head, and on the state card's line of a firm, with vanilla's company tooltip, and **a foreign firm's
   home flag** (`tiny_flag`) on the state card. They are the engine's, kept as they are.
+- **A movement's own icon** (`[PoliticalMovement.GetTexture]`) on a movement actor's row, the window's list and its
+  page's head: vanilla's, as the company icon is.
 - **A building's own icon** (`[BuildingOwnership.GetOwnedBuilding.GetIcon]`) in the page's Property list, as vanilla's
   company panel draws it.
 - **Bar parts and lines**: `gfx/interface/backgrounds/white.dds` and `gfx/interface/icons/generic_icons/transparent.dds`
   in `te_pa_page_signed_row` (Boldness's terms) and `te_pa_page_mark` (a ceiling or a step of the ladder on a bar), tinted
-  by `color`. They draw shapes, not pictures, and are kept.
+  by `color`, and the town chip's blank texture. They draw shapes, not pictures, and are kept.
 - **The Help page's "?"**, the window's frame and close button and the arrows (`button_icon_goto`) are vanilla's widgets.
 
-## Not yet registered
+## Not placed
 
-Keys the GUI needs that the `pa` registry does not hold yet.
-
-| Key | Slot | Subject |
-|---|---|---|
-| `ov_condition` | the overview's Condition box, 44 px, in place of its three trend arrows | a round brass barometer with a white face and a black needle |
-
-## Registered, not yet placed
-
-Keys the `pa-icons` branch registered that no texture line draws yet, with where each would go. Placing them is a GUI
-change for the wiring task; the registry's `now` field names a vanilla icon for each, which no line here draws.
-
-| Key | Where it would go |
-|---|---|
-| `hold_town_harsh` | the company town's chip, card head and state card line while the town is harsh (`te_pa_r_town_harsh` 1 on the row, `te_pa_k_kind` 4 on the line), in place of the mild town's; today both kinds draw one texture |
-| `posture_favored`, `posture_tolerated`, `posture_restrained` | before the posture's word in the page's head (`te_pa_page_header`, the 192 cell beside the three buttons), the one in force |
-| `goal_inputs`, `goal_market`, `goal_abroad`, `goal_law`, `goal_dominance`, `goal_labor`, `goal_tech`, `goal_survival` | before each goal's name in the page's goal list (`te_pa_page_goal_row`, which draws a goal as a text bar beside the held tick), and before the goal on the roster's row (its 150 goal cell, where it would cost width) |
-| `cur_funds`, `cur_conn`, `cur_stand` | before each currency's figure on the page (`te_pa_page_meter`, the 192 text cell); the roster's three short bars (40 by 12) have no room |
-| `power`, `boldness` | in the page's Market Power and Boldness headings (`te_pa_page_power`, `te_pa_page_boldness`, each a `te_pa_heading`) |
+- The roster's row has no room for a goal's icon (its 150 goal cell) or the currencies' (three short bars, 40 by 12):
+  the row's word and bars stand alone, and the page shows each icon.
+- An organization's row: its stage slot is 88 wide, about the width of "Underground" alone.
