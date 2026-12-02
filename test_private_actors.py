@@ -372,11 +372,21 @@ class RowsTest(unittest.TestCase):
         core = parse(CORE)
         sync = core["te_pa_row_sync"][1]
         cls.written = set()
-        for key, value in walk(sync):
-            if key in ("te_pa_copy_from", "te_pa_copy_scope"):
-                cls.written.add(dict(items(value))["TO"])
-            elif key == "set_variable":
-                cls.written.add(dict(items(value))["name"])
+        # Organizations A1a: the sync's movement branch calls te_pa_org_row_copy for an organization, which copies its
+        # secret holdings through te_pa_org_row_secret (H = cell, arm); their writes are the sync's.
+        org_text = (ROOT / "common/scripted_effects/te_pa_org_effects.txt").read_text(encoding="utf-8-sig")
+        bodies = [sync]
+        for h in ("cell", "arm"):
+            p = ParadoxFileParser()
+            bodies.append(p.parse_object(p.tokenize("{" + org_text.replace("$H$", h) + "}"))[0]["te_pa_org_row_secret"][1])
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + org_text + "}"))[0]["te_pa_org_row_copy"][1])
+        for body in bodies:
+            for key, value in walk(body):
+                if key in ("te_pa_copy_from", "te_pa_copy_scope"):
+                    cls.written.add(dict(items(value))["TO"])
+                elif key == "set_variable":
+                    cls.written.add(dict(items(value))["name"])
 
     def test_every_row_variable_read_is_written_by_the_sync(self):
         roots = ["common", "events", "gui", "localization/english"]
@@ -484,10 +494,10 @@ class LedgerTest(unittest.TestCase):
                 # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229; the
                 # rivals' pressure 230-244 (issue #2160, te_pa_rivals_effects.txt); pa4's Favor requests (Invest Here,
                 # Keep the Peace) 245-254; a law that forbids monopolies 255-257 (issue #2202, te_pa_trust_effects.txt);
-                # a movement actor's own lines 301-399 (the chassis design § 7.6: its goals from 301, the chassis's
-                # 340-359, the hosted types' from 360; te_pa_ma_effects.txt)
-                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 399,
-                                f"codes run 1-257 and 301-399, not {verb}")
+                # a movement actor's own lines 301-499 (the chassis design § 7.6: its goals from 301, the chassis's
+                # 340-359; the organizations' 360-499, the organizations design § 21.20: te_pa_org_effects.txt)
+                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 499,
+                                f"codes run 1-257 and 301-499, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)

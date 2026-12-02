@@ -192,6 +192,8 @@ te_pa_st_reserve_value = {
 	if = { limit = { te_pa_v_town > 0 } add = te_pa_v_town_upk }
 	if = { limit = { te_pa_v_lab > 0 } add = te_pa_v_lab_upk }
 	if = { limit = { te_pa_v_cn_n > 0 } add = te_pa_v_cn_upk_sum }
+	# Organizations A1a: a movement actor's are an organization's three (te_pa_org_upk_sum).
+	if = { limit = { te_pa_is_ma = yes } add = te_pa_org_upk_sum }
 	multiply = te_pa_quarters_a_year
 	multiply = te_pa_buy_reserve_years
 }

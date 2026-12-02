@@ -117,6 +117,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `ma_mirror_round_trip` (the actor chassis S4) | armed at the first suspend, with the rule on, of a record holding Funds (its mirror written); read when its movement's type re-forms in that country a month or more later (`te_pa_ma_attach`) | the record came back whole: `fields` = `of` (every lasting field it held, and the arming's own mark), `funds` = `funds_was` above 0, `turns` = `turns_was`, and the stamp the suspend set (`te_pa_ma_sc_month`) moved by exactly the months it waited (`stamp` = `now`) | `fields` below `of`: a field the mirror missed (a field added to the record but not to `MA_MIRROR_FIELDS`, or a mirror read the generator dropped); `funds` or `turns` off: the record changed while it waited, or the mirror held an older copy; `stamp` off: the shift misread the gap | a field lost: add it to `MA_MIRROR_FIELDS` and regenerate (the reach test's `RecordFieldTest` should have caught it); a stamp off: move the stamps by the mirror's month in `te_pa_gen_ma_mirror_read` itself |
 | `ma_revolution` (the actor chassis S4) | the first restore, at the winner's next pulse, of a movement actor's record after revolutionaries won where the loser held a mirror of its type (`te_pa_gen_ma_cw_restore`, from `te_civil_war_on_won`); or, at the first revolutionaries' win whose loser does not resolve there, at once (`te_pa_repair_after_civil_war`, `loser=none`), under the same done mark, so no OK follows; either only where the host can hold anything (`te_pa_gen_ma_any_hosted`: the debug switch on, or `MA_HOSTED` naming a type) | the restored record's `te_pa_ma_born` is the nation's (`born` = `want`, the loser's mirrored month), not the war-time record's | `born` not `want`: the loser's mirror did not resolve at `on_civil_war_won`, or the winner's own value of the variable beat the copy; `loser=none`: the loser does not resolve at `on_civil_war_won`, so no mirror was copied and the winner's own records stand | copy the original's mirrors onto the uprising at `on_revolution_start` under a second prefix and restore from that |
 
+| `org_joins_uprising` (A1a) | the first organization to join its movement's civil war (`te_pa_org_month`, at the monthly walk) | it joined within a month of its country first reading the war (`joined` at most `war_read` + 1); `link` says which link read it: 1 the movement's own `civil_war` (a revolution), 2 the country's civil war's `political_movement` (a secession) | `war_read=0`: its country took no stamp, so the war was read only through the movement; `joined` later: the link reads late in the war | the country-side walk alone (`any_civil_war` with `political_movement`), or the movement's `civil_war` alone, whichever read |
+| `org_war_reads_started` (A1a, the review of #2249) | each answer once a game: OK at a joined organization's first month after its join whose war still reads begun; BROKEN at the first defeat (`te_pa_org_uprising_lost`) of an organization whose movement a civil war below progress 1 still names (`te_pa_org_month`) | OK: a civil war that has begun keeps `civil_war_progress` 1 while it runs, so the join's test (`te_pa_org_in_uprising`, progress 1, since a civil war object exists while a revolution only brews) holds through the war | BROKEN `link` 1 (the movement's own `civil_war`) or 2 (the country's civil war's `political_movement`): either the war's progress fell below 1 while it ran, a defeat mid-war, or a revolution brewed again at once after the defeat, which is right; the war's end in the log says which | stay joined while either link holds at any progress (`te_pa_org_cw_linked`), joining still only at progress 1 |
+| `org_took_power` (A1a) | the first organization restored on a revolution's winner (`te_pa_org_took_power_read`, at its movement's attach after the win), within a year of the win; or, at once, a revolutionaries' win whose winner reads no `civil_war_type_var` (`type=none`, under the same done mark, so no OK follows); only where the host can hold anything | the restored record is Moderate (`stage=1`): the winner's type was read off `var:civil_war_type_var` at `on_civil_war_won` and the mark reached the mirror | `stage` above 1: the mirror's stage was not the one the mark wrote; `type=none`: the winner carries no `civil_war_type_var` at the win | set the stage at the attach from the mark; for `type=none`, read the type at `on_revolution_start` from the civil war's `political_movement` and keep it on the uprising under the mod's own name |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -2573,3 +2576,66 @@ are fine; the scripted-effect count does not change):
     hovers and arrow read as item 440's; its arrow opens the movement's page (item 441's), with its figures after 64
     years: Funds held to its cap, Connections, Standing and Favor where they stood, its tallies, and Recent. The
     owner looks at both pictures. `stop`.
+
+### Organizations A1a: an organization's identity, militancy, stages and holdings (items 454 to 458; 2026-12-01)
+
+Slice A1a of the organizations design (private_actors.md § Organizations): the labor movement's organization, the
+Union, on the movement actor's record, with its name, militancy, stage and holdings; the uprising's join, defeat and
+win. On `main` nothing is hosted, so every reading below needs **the debug host's build** (§ pa6 S4 above says how to
+make it and put `main` back), on `main` with A1a merged; under it the labor movement is an organization and every other
+hosted type stays a bare movement actor. The setups are the builder's
+(`/home/jakef/src/.vic3te-wave/scratch/pa7/a1a/setups/`, outside the repository, written by `make_setups.py` beside
+them): `pa7a1a_read.txt`, `pa7a1a_force.txt` and `pa7a1a_back.txt`, each given at `start`; each logs `TE_A1A` lines,
+with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside them reads `pa7a1a_read`'s lines.
+
+454. **The soak's organizations, 1836 to 1900.** Item 445's soak, run again with A1a merged (the same commands, a new
+    key; the scripted-effect count rises by 24, to 5,770). From the run's `fixture_debug.log`:
+    `grep -a "TE_SELF_CHECK [A-Z]* org_"` gives `org_joins_uprising` OK where a labor uprising began (a revolution
+    that only brewed is not one), `org_war_reads_started` OK a month into it and, where one won, `org_took_power`
+    OK; a BROKEN goes to the owner with the Self-checks table's fallback. `grep -a "TE_ORG_STAGE"` gives the game's
+    first 20 stage changes, a line each, a reading and not a check: `from`/`to` and `why` (1 the readings, 2 a ban,
+    3 a defeat, 4 power, 5 a request); for `why=1` up, `mil` at or above `line_up` with `up_n` 2, and down, `mil`
+    below `line_down` with `down_n` 2; `org`, `cell` and `arm` as `before>after`, so a fall shows `org=N>0` and
+    `cell` the most of 5, its strength and N/2, a return `org` at least 10. A line that reads otherwise goes to the
+    owner with the line. No `org_joins_uprising` line means no labor movement rose:
+    note it, the check stays open. The probe's Z4 line (`ai_probe_report.py`): organizations by stage, the ledger's
+    360 to 368 above 0 by the 1850s, militancy by band. From the 1900 save, `pa_save_scan.py ... --movements`:
+    "Organizations (a stage)" about the countries whose labor movement reached 3%, "Stage (Moderate / Militant /
+    Underground / Armed)" spread over the first three with few Armed (the Union's Armed line is 80), and "Militancy"
+    quartiles to set beside § 8.1's worked readings (the Union under the Combination Acts 55.6). The design's figures
+    are first guesses: the spread is the reading the owner tunes from, not a pass or a fail.
+455. **The Union forms at the floor, is named, and its terms are the model's.** With the debug host's build deployed:
+    `python3 -m game_qa start --as <a tag whose labor organization reads stage 1 or 2 in item 454's save, from
+    pa_save_scan.py's --movements --tag table> --save te_qa_fixture_<the soak's key>_d19000101 --setup
+    pa7a1a_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a1a/setups/pa7a1a_read.txt --setup
+    pa7a1a_force=/home/jakef/src/.vic3te-wave/scratch/pa7/a1a/setups/pa7a1a_force.txt --setup
+    pa7a1a_back=/home/jakef/src/.vic3te-wave/scratch/pa7/a1a/setups/pa7a1a_back.txt`, `enter-game`, `advance 31`,
+    `run-setup pa7a1a_read`. Expect `rule=1`, `debug=1`; `labor_at_floor_no_org=0` (every labor movement at 3% or more
+    holds an organization; one in a country whose uprising is running waits for the war's end);
+    `labor_record_no_name=0` (the floor wraps the attach: no labor record without an organization);
+    `organizations` at least `labor_at_floor` (a founded organization stays when its support falls back);
+    `named=1`, `name_part` 1 to 5 (the Union's names; 6 to 8 are its wing's, `wing_part`, drawn at its first arms) and `stage` 1 to 4. Then `python3
+    /home/jakef/src/.vic3te-wave/scratch/pa7/a1a/setups/check_terms.py <the session's debug.log>`: a line a term, each
+    term as it reads now beside the model's figure from the inputs printed, and the stored terms' sum beside `mil_raw`
+    and `mil`; `RESULT: OK`. A term that DIFFERS: its input is read differently in game from the model's reading
+    (the term's name and both figures go to the owner).
+456. **A non-organization type is a bare actor.** In item 455's `read`: `other_actors` above 0 (the debug host holds
+    every hostable type) and `other_actors_with_org_fields=0`: no stage, militancy, name, holding or term on any
+    movement actor outside `ORG_BUILT`. On the tab (item 457's picture), a socialist or liberal movement's row shows
+    its movement's name and no stage, and its page no Organization or Holdings section.
+457. **The row and the page.** In the same session: `view set:com_open_window=te_systems_window then
+    set:te_systems_window_tab=private_actors`, and crop the Movements section: the labor row shows the organization's
+    name (an adjective and a Union part: "British Labor Assembly", "British Trades Council" and their kin) over "Labor Movement" in the lore color, and the stage word
+    (Moderate white, Militant yellow, Underground gold, Armed red) over "Militancy N". Hover the stage (the line it moves up at, and the one it moves down below) and
+    the militancy (the eighteen terms by name, "Together" equal to N). Click the row's arrow: the page's Organization
+    section (name, kind "Union", stage and militancy cells) and Holdings (Union locals with a figure; Secret cells and
+    the Workers' militia "Hidden" or none at Moderate). The owner looks at both pictures.
+458. **A forced stage change writes its line and moves the holdings.** In the same session, `run-setup
+    pa7a1a_force` (what a ban does at the next quarter: `te_pa_org_stage_set` TO 3 WHY 2): `before` the stage (1 or 2)
+    and the three holdings; `after` `stage=3`, `org=0`, `cell` the most of 5, its strength before and half of `org`
+    before, `arm` as before; `stage_month` = `now`; `ledger_verb=361`, `ledger_why=2`, `ledger_named=1`. The feed shows
+    the notice (bad), "… goes underground"; crop it, the row's "Underground" in gold, and the page's Recent line naming
+    the organization. `advance 1`, then `run-setup pa7a1a_back` (TO 2 WHY 5): `after` `stage=2`, `org` half the cells
+    before or 10, the larger (its seed), `cell` halved, `ledger_verb=364`, `ledger_why=5`; the feed's notice (good), "… comes out
+    of hiding". Each writes a `TE_ORG_STAGE` line (`why=2`, then `why=5`) while the game has logged fewer than 20.
+    `stop`.

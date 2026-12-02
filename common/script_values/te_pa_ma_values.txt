@@ -50,13 +50,16 @@ te_pa_ma_home_gdp = {
 }
 
 # Political movement scope. A movement actor's dues a year, its own income at today's rate: its support x its
-# country's GDP x te_pa_ma_dues_share, x te_pa_ma_dues_suppressed while the state suppresses it. New money, debited
-# from no one: a movement's Funds never touch the investment pool (second pass § 6.1).
+# country's GDP x te_pa_ma_dues_share, x te_pa_ma_dues_suppressed while the state suppresses it or, for an organization,
+# while it is banned, Underground or Armed (the organizations design § 21.15: one factor, never stacked;
+# te_pa_org_dues_halved). New money, debited from no one: a movement's Funds never touch the investment pool (second
+# pass § 6.1).
 te_pa_ma_dues_year = {
 	value = te_pa_ma_support_value
 	multiply = te_pa_ma_home_gdp
 	multiply = te_pa_ma_dues_share
 	if = { limit = { is_being_suppressed = yes } multiply = te_pa_ma_dues_suppressed }
+	else_if = { limit = { te_pa_org_dues_halved = yes } multiply = te_pa_ma_dues_suppressed }
 	min = 0
 }
 

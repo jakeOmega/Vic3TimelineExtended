@@ -172,3 +172,20 @@ te_pa_fv_scandal = {
 	notification_type = feed
 	color = bad
 }
+
+# Organizations A1a (the organizations design § 8.5, § 16; te_pa_org_stage_set): one of the player's country's
+# organizations has moved a stage by its readings, a ban or a request, scope:te_pa_note_mv its movement. A rise to
+# Underground or to Armed takes slice A1b's popup event instead (te_pa_org.1, .2) once it lands; until then this notice.
+te_pa_org_stage_up = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_stage_down = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}

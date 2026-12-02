@@ -2935,6 +2935,104 @@ te_aip_pa_ma_dues = {
 te_aip_n_ma_attached = { value = 0 if = { limit = { has_variable = te_aip_n_pa_ma_attached } value = var:te_aip_n_pa_ma_attached } }
 te_aip_n_ma_reformed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_ma_reformed } value = var:te_aip_n_pa_ma_reformed } }
 te_aip_n_ma_suspended = { value = 0 if = { limit = { has_variable = te_aip_n_pa_ma_suspended } value = var:te_aip_n_pa_ma_suspended } }
+te_aip_pa_org_n = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage }
+		add = 1
+	}
+}
+te_aip_pa_org_s1 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage var:te_pa_stage ?= 1 }
+		add = 1
+	}
+}
+te_aip_pa_org_s2 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage var:te_pa_stage ?= 2 }
+		add = 1
+	}
+}
+te_aip_pa_org_s3 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage var:te_pa_stage ?= 3 }
+		add = 1
+	}
+}
+te_aip_pa_org_s4 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage var:te_pa_stage ?= 4 }
+		add = 1
+	}
+}
+te_aip_pa_org_a1 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_gen_org_arch = 1 }
+		add = 1
+	}
+}
+te_aip_pa_org_a2 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_gen_org_arch = 2 }
+		add = 1
+	}
+}
+te_aip_pa_org_a3 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_gen_org_arch = 3 }
+		add = 1
+	}
+}
+te_aip_pa_org_a4 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_gen_org_arch = 4 }
+		add = 1
+	}
+}
+te_aip_pa_org_m0 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_v_mil >= 0 te_pa_v_mil < 25 }
+		add = 1
+	}
+}
+te_aip_pa_org_m25 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_v_mil >= 25 te_pa_v_mil < 50 }
+		add = 1
+	}
+}
+te_aip_pa_org_m50 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_v_mil >= 50 te_pa_v_mil < 75 }
+		add = 1
+	}
+}
+te_aip_pa_org_m75 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_v_mil >= 75 te_pa_v_mil < 101 }
+		add = 1
+	}
+}
+te_aip_pa_org_cw = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage var:te_pa_org_cw ?= 1 }
+		add = 1
+	}
+}
 # The ledger line being counted (te_aip_pa_ledger), and its tier (PA_TIERS, 1-based; 0 for a code PA_LEDGER
 # lacks). The chain is PA_LEDGER's runs of codes with one tier.
 te_aip_pa_verb_now = { value = 0 if = { limit = { has_variable = te_aip_pa_verb } value = var:te_aip_pa_verb } }
@@ -3025,6 +3123,8 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 340 te_aip_pa_verb_now <= 342 } value = 10 }
 	else_if = { limit = { te_aip_pa_verb_now = 343 } value = 3 }
 	else_if = { limit = { te_aip_pa_verb_now = 344 } value = 10 }
+	else_if = { limit = { te_aip_pa_verb_now >= 360 te_aip_pa_verb_now <= 365 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 366 te_aip_pa_verb_now <= 368 } value = 7 }
 }
 # What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
 # can't see a saved scope).

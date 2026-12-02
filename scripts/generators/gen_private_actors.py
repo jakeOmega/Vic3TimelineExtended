@@ -773,6 +773,10 @@ class Plan:
     # The movement actor's mirror is keyed by the type alone (te_pa_mam_<field>_<type key>), so such a type is never
     # hosted (ma_debug_hosted, render_ma_triggers) until a key by culture or religion exists.
     ma_keyed: frozenset = frozenset()
+    # Organizations (the organizations design § 7.1): each movement type's category, its own ideology, and whether its
+    # religion_selection_trigger selects the state religion (is_state_religion at its top, not under a NOT), by key,
+    # which the mapping's rule reads (org_archetype_by_rule)
+    movement_rows: dict = None
 
     def version(self) -> int:
         """te_pa_gen_version: a stable number for every list this file numbers (the company types, goods, sector and
@@ -1014,7 +1018,16 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                 jobs={b: round(read_building(data, b).jobs) for b in buildings},
                 movements=tuple(sorted(data.political_movements or {})),
                 ma_keyed=frozenset(m for m in data.political_movements or {}
-                                   if MA_KEYED_FIELDS & set(_body(data.political_movements, m))))
+                                   if MA_KEYED_FIELDS & set(_body(data.political_movements, m))),
+                movement_rows={m: movement_row(data.political_movements, m) for m in data.political_movements or {}})
+
+
+def movement_row(movements: dict, key: str) -> tuple:
+    """A movement type's (category, ideology, selects the state religion) for the organizations' rule."""
+    body = _body(movements, key)
+    selection = _unwrap(body.get("religion_selection_trigger"))
+    state = isinstance(selection, dict) and "is_state_religion" in selection
+    return _unwrap(body.get("category")), _unwrap(body.get("ideology")), state
 
 
 def goods_producers(data: Data) -> dict:
@@ -2470,11 +2483,14 @@ MA_KEYED_FIELDS = frozenset({"culture_selection_trigger", "religion_selection_tr
 
 def ma_debug_hosted(plan: Plan) -> list[str]:
     """The movement types the debug host takes (the chassis design § 7.1), and the only ones a movement actor can be
-    hosted on (te_pa_gen_ma_type_do knows no other): every type the generator knows but the cultural and religious
-    ones (private_actors_config.MOVEMENT_MONEY_EXCLUDED), which are never hosted, and those a country can hold more than
-    one movement of (Plan.ma_keyed: a culture or a religion picked for each), which the mirror keyed by type cannot
-    hold (movement_hindu_nationalist, whose trigger names one religion, goes out with them for simplicity)."""
-    return [m for m in plan.movements if m not in cfg.MOVEMENT_MONEY_EXCLUDED and m not in plan.ma_keyed]
+    hosted on (te_pa_gen_ma_type_do knows no other): every type the generator knows but those never hosted
+    (private_actors_config.MA_NEVER_HOSTED, the state church's: the organizations design § 21.3, in place of the firms'
+    movement-money list), those not hosted yet (MA_HOST_WAITS: the cultural majority's, slice B's), and those a country
+    can hold more than one movement of (Plan.ma_keyed: a culture or a religion picked for each), which the mirror keyed
+    by type cannot hold (movement_hindu_nationalist, whose trigger names one religion, goes out with them for
+    simplicity; slice C hosts them through identity slots)."""
+    return [m for m in plan.movements
+            if m not in cfg.MA_NEVER_HOSTED and m not in cfg.MA_HOST_WAITS and m not in plan.ma_keyed]
 
 
 def render_ma_values(plan: Plan) -> str:
@@ -2498,8 +2514,10 @@ def render_ma_values(plan: Plan) -> str:
 def render_ma_triggers(plan: Plan) -> str:
     """Whether a movement's type hosts a movement actor (the chassis design § 7.1)."""
     for m in cfg.MA_HOSTED:
-        if m in cfg.MOVEMENT_MONEY_EXCLUDED:
-            raise ValueError(f"MA_HOSTED names {m}, a cultural or religious movement (MOVEMENT_MONEY_EXCLUDED)")
+        if m in cfg.MA_NEVER_HOSTED:
+            raise ValueError(f"MA_HOSTED names {m}, a type never hosted (MA_NEVER_HOSTED)")
+        if m in cfg.MA_HOST_WAITS:
+            raise ValueError(f"MA_HOSTED names {m}, which is not hosted yet: {cfg.MA_HOST_WAITS[m]}")
         if m not in plan.movements:
             raise ValueError(f"MA_HOSTED names {m}, which is no movement type the generator knows")
         if m in plan.ma_keyed:
@@ -2513,9 +2531,9 @@ def render_ma_triggers(plan: Plan) -> str:
         "# Scope: a political movement. Its type hosts a movement actor (the chassis design § 7.1,",
         "# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,",
         "# while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The",
-        "# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug, nor is a type a",
-        "# country can hold more than one movement of (one whose definition picks a culture or a religion for each:",
-        "# the mirror is keyed by type alone).",
+        "# state church's type (MA_NEVER_HOSTED) is never hosted, in play or in debug, the cultural majority's not yet",
+        "# (MA_HOST_WAITS: slice B), nor is a type a country can hold more than one movement of (one whose definition",
+        "# picks a culture or a religion for each: the mirror is keyed by type alone; slice C's identity slots).",
         "te_pa_gen_ma_hosted = {",
     ]
     if cfg.MA_HOSTED:
@@ -2706,6 +2724,293 @@ def render_ma_host_values(plan: Plan) -> str:
     lines += ["te_pa_gen_ma_fields_set = {", "\tvalue = 0",
               *(f"\tif = {{ limit = {{ has_variable = {f} }} add = 1 }}" for f in cfg.MA_MIRROR_FIELDS), "}"]
     return _block(lines)
+
+
+# ---------------------------------------------------------------------------
+# Organizations (docs/superpowers/specs/2026-12-01-pa-organizations-design.md, slice A1a)
+# ---------------------------------------------------------------------------
+
+ORG_TEMPLATES = ("adj", "adj_short", "short", "who")
+# The organizations' generated names (te_pa_generated_l_english.yml; organize_loc files them by these prefixes): a name's
+# part, one key a part (te_pa_oname_<n>, its number in private_actors_config.ORG_NAME_PARTS), and a type's short name
+# for the templates that splice one (te_pa_oshort_<type>).
+ORG_NAME_PREFIX = "te_pa_oname_"
+ORG_SHORT_PREFIX = "te_pa_oshort_"
+
+
+def org_archetype_by_rule(plan: Plan, movement: str):
+    """The mapping's rule (§ 7.1): (archetype, flavor) from the type's category and its own ideology, or None for the
+    state church. A type the rule does not map as the design does is an exception (ORG_ARCHETYPE_EXCEPTIONS)."""
+    category, ideology, state_religion = plan.movement_rows[movement]
+    if category in ("movement_category_cultural", "movement_category_pan_national"):
+        return ("national", None)
+    if category == "movement_category_religious":
+        return None if state_religion else ("national", None)
+    if category == "movement_category_cultural_majority":
+        return ("vanguard", "paramilitary")
+    if category == "movement_category_ideological":
+        if ideology == "ideology_labor_movement":
+            return ("union", None)
+        if ideology in cfg.ORG_RULE_REVOLUTIONARY:
+            return ("vanguard", "vanguard")
+        if ideology in cfg.ORG_RULE_RIGHT:
+            return ("vanguard", "paramilitary")
+        return ("reform", None)
+    raise ValueError(f"{movement}: the organizations' rule maps no category {category}")
+
+
+def org_check(plan: Plan) -> None:
+    """The organizations' tables against the movement types the generator knows (§ 18 A1's tests, enforced here too,
+    so a mod update that adds a type stops the generator until the type is mapped)."""
+    known, mapped = set(plan.movements), set(cfg.ORG_ARCHETYPE)
+    if known - mapped:
+        raise ValueError(f"ORG_ARCHETYPE maps no archetype for {sorted(known - mapped)} (§ 7.1: every type mapped)")
+    # A type the table names that the tree lacks (a test's tree without the mod's own movement types) is left out of
+    # what is written; test_pa_org.py holds the table to the real tree's types both ways.
+    for m, row in cfg.ORG_ARCHETYPE.items():
+        if m not in known:
+            continue
+        if row is not None and (row[0] not in cfg.ORG_ARCHETYPE_N or (row[1] is not None and row[1] not in cfg.ORG_FLAVOR_N)):
+            raise ValueError(f"ORG_ARCHETYPE maps {m} to {row}, no archetype and flavor of § 7.2")
+        by_rule = org_archetype_by_rule(plan, m)
+        if (row != by_rule) != (m in cfg.ORG_ARCHETYPE_EXCEPTIONS):
+            raise ValueError(f"{m}: ORG_ARCHETYPE {row}, the rule {by_rule}; an exception must differ from the rule and "
+                             "carry its reason in ORG_ARCHETYPE_EXCEPTIONS, and only an exception may")
+        if m in cfg.ORG_ARCHETYPE_NOTED and row != by_rule:
+            raise ValueError(f"{m} is noted as kept on the rule, but ORG_ARCHETYPE maps it otherwise")
+    with_org = {m for m, row in cfg.ORG_ARCHETYPE.items() if row is not None}
+    if set(cfg.ORG_BASE) != with_org:
+        raise ValueError(f"ORG_BASE and the mapped types differ: {sorted(set(cfg.ORG_BASE) ^ with_org)}")
+    kinds = {row for row in cfg.ORG_ARCHETYPE.values() if row is not None}
+    if kinds - set(cfg.ORG_LINES):
+        raise ValueError(f"ORG_LINES has no lines for {sorted(kinds - set(cfg.ORG_LINES), key=str)}")
+    for m in cfg.ORG_BUILT:
+        if m not in with_org:
+            raise ValueError(f"ORG_BUILT names {m}, which has no organization")
+        if m not in ma_debug_hosted(plan):
+            raise ValueError(f"ORG_BUILT names {m}, which the movement host cannot hold")
+    for name in ("ORG_CIVILIAN_VIOLENCE", "ORG_REGICIDE"):
+        if set(getattr(cfg, name)) - with_org:
+            raise ValueError(f"{name} names {sorted(set(getattr(cfg, name)) - with_org)}, which have no organization")
+    # ORG_VOICE_IDEOLOGY against the tree's ideologies: test_pa_org.py (a test's tree lacks the mod's own).
+    for n, part in enumerate(cfg.ORG_NAME_PARTS, 1):
+        if part.archetype not in cfg.ORG_ARCHETYPE_N or part.template not in ORG_TEMPLATES \
+                or (part.flavor is not None and part.flavor not in cfg.ORG_FLAVOR_N):
+            raise ValueError(f"ORG_NAME_PARTS {n} ({part.text}): no archetype, flavor or template the design has")
+
+
+def org_kind(movement: str) -> tuple:
+    """A mapped type's (archetype, flavor)."""
+    return cfg.ORG_ARCHETYPE[movement]
+
+
+def org_built_kinds() -> list:
+    """The (archetype, flavor) of every built type, in a stable order: the kinds whose names the generator writes."""
+    seen = []
+    for m in cfg.ORG_BUILT:
+        if org_kind(m) not in seen:
+            seen.append(org_kind(m))
+    return seen
+
+
+def org_parts(kind: tuple, wing: bool) -> list:
+    """(number, part) of the name parts that serve a kind, the organization's or its armed wing's."""
+    return [(n, p) for n, p in enumerate(cfg.ORG_NAME_PARTS, 1)
+            if (p.archetype, p.flavor) == kind and p.wing == wing]
+
+
+def _org_types_test(types) -> str:
+    types = sorted(types)
+    if len(types) == 1:
+        return f"is_political_movement_type = {types[0]}"
+    return "OR = { " + " ".join(f"is_political_movement_type = {m}" for m in types) + " }"
+
+
+def _org_kind_test(kind: tuple) -> str:
+    arch, flavor = kind
+    test = f"te_pa_gen_org_arch = {cfg.ORG_ARCHETYPE_N[arch]}"
+    return test + (f" te_pa_gen_org_flavor = {cfg.ORG_FLAVOR_N[flavor]}" if flavor else "")
+
+
+def render_org_values(plan: Plan) -> str:
+    """The organizations' generated values (§ 7, § 8.1, § 8.3): archetype, flavor, base militancy, the lines, the
+    flavors' holdings' stages, and the voice's ideology."""
+    org_check(plan)
+    mapped = {m: row for m, row in cfg.ORG_ARCHETYPE.items() if row is not None and m in plan.movements}
+    out = []
+    lines = _comment(
+        "Scope: a political movement. Its organization's archetype (the organizations design § 7.2, "
+        "private_actors_config.ORG_ARCHETYPE_N): 1 the Union, 2 the Vanguard or paramilitary, 3 the National "
+        "organization, 4 the Reform league; 0 for a type with no organization (the state church's). Read live from "
+        "the type, never stored (§ 6.2), so a mod update that remaps a type remaps its organization.")
+    lines += ["te_pa_gen_org_arch = {", "\tvalue = 0"]
+    for n, (arch, number) in enumerate(cfg.ORG_ARCHETYPE_N.items()):
+        types = [m for m, row in mapped.items() if row[0] == arch]
+        lines.append(f"\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ {_org_types_test(types)} }} value = {number} }}")
+    out.append(_block(lines + ["}"]))
+    lines = _comment(
+        "Scope: a political movement. The flavor of its Vanguard or paramilitary (§ 7.2, ORG_FLAVOR_N): 1 the "
+        "Vanguard, 2 the Paramilitary, 3 the Legitimist; 0 for another archetype.")
+    lines += ["te_pa_gen_org_flavor = {", "\tvalue = 0"]
+    for n, (flavor, number) in enumerate(cfg.ORG_FLAVOR_N.items()):
+        types = [m for m, row in mapped.items() if row[1] == flavor]
+        lines.append(f"\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ {_org_types_test(types)} }} value = {number} }}")
+    out.append(_block(lines + ["}"]))
+    lines = _comment(
+        "Scope: a political movement. Militancy's base term by type (§ 8.1, ORG_BASE: the owner's change of "
+        "2026-12-01, a lean by ideology within 10 points of its flavor's one figure); 0 for a type with no "
+        "organization.")
+    lines += ["te_pa_gen_org_base = {", "\tvalue = 0"]
+    by_base: dict = {}
+    for m in sorted(mapped):
+        by_base.setdefault(cfg.ORG_BASE[m], []).append(m)
+    for n, (base, types) in enumerate(sorted(by_base.items(), reverse=True)):
+        lines.append(f"\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ {_org_types_test(types)} }} value = {base} }}")
+    out.append(_block(lines + ["}"]))
+    for stage, name in ((2, "Militant"), (3, "Underground"), (4, "Armed")):
+        lines = _comment(
+            f"Scope: a political movement, an organization. The militancy at which it reaches {name} (§ 8.3, "
+            "ORG_LINES by archetype and flavor); 0 for a type with no organization.")
+        lines += [f"te_pa_gen_org_line_{stage} = {{", "\tvalue = 0"]
+        for n, (kind, figures) in enumerate(cfg.ORG_LINES.items()):
+            lines.append(f"\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ {_org_kind_test(kind)} }} "
+                         f"value = {figures[stage - 2]} }}")
+        out.append(_block(lines + ["}"]))
+    for field, what in (("cell_from", "its secret network (cell) opens"), ("arm_from", "its armed wing (arm) opens")):
+        default = getattr(cfg.ORG_FLAVOR_DEFAULT, field)
+        lines = _comment(
+            f"Scope: a political movement, an organization. The stage from which {what} (§ 6.3, § 7.2: "
+            f"private_actors_config.ORG_FLAVOR's columns; {default} for an archetype with no flavor).")
+        lines += [f"te_pa_gen_org_{field} = {{", f"\tvalue = {default}"]
+        for flavor, cols in cfg.ORG_FLAVOR.items():
+            if getattr(cols, field) != default:
+                lines.append(f"\tif = {{ limit = {{ te_pa_gen_org_flavor = {cfg.ORG_FLAVOR_N[flavor]} }} "
+                             f"value = {getattr(cols, field)} }}")
+        out.append(_block(lines + ["}"]))
+    lines = _comment(
+        "Scope: a political movement, an organization at its quarter, its voice in var:te_pa_exec (§ 8.1, the owner's "
+        "change of 2026-12-01: \"perhaps different ideologies get a minor boost to militancy\"). Militancy's voice "
+        "term: the voice's character ideology from ORG_VOICE_IDEOLOGY, +5 to -5, the largest in size tested first; 0 "
+        "with no voice or one of no listed ideology.")
+    lines += ["te_pa_gen_org_voice_ideo = {", "\tvalue = 0", "\tvar:te_pa_exec ?= {"]
+    ranked = sorted(((i, p) for i, p in cfg.ORG_VOICE_IDEOLOGY.items() if not plan.ideologies or i in plan.ideologies),
+                    key=lambda kv: (-abs(kv[1]), -kv[1], kv[0]))
+    for n, (ideology, points) in enumerate(ranked):
+        lines.append(f"\t\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ has_ideology = ideology:{ideology} }} "
+                     f"add = {points} }}")
+    out.append(_block(lines + ["\t}", "}"]))
+    return "\n".join(out)
+
+
+def render_org_triggers(plan: Plan) -> str:
+    """Which types run the organizations' logic (§ 21.3) and whose armed wing marches in the open (§ 7.2)."""
+    org_check(plan)
+    lines = _comment(
+        "Scope: a political movement. Its type runs the organizations' logic (the organizations design § 21.3, "
+        "private_actors_config.ORG_BUILT, which grows a slice at a time): a hosted movement of another type is a bare "
+        "movement actor, with no militancy, stage, holding or name.")
+    lines += ["te_pa_gen_org_built = {", f"\t{_org_types_test(cfg.ORG_BUILT)}", "}"]
+    out = [_block(lines)]
+    lines = _comment(
+        "Scope: a political movement, an organization. Its armed wing marches in the open (§ 7.2, ORG_FLAVOR's "
+        "arm_open: the Paramilitary's militia), so it is never a secret holding.")
+    opened = [cfg.ORG_FLAVOR_N[f] for f, cols in cfg.ORG_FLAVOR.items() if cols.arm_open]
+    lines += ["te_pa_gen_org_arm_open = {"]
+    lines += ([f"\tte_pa_gen_org_flavor = {opened[0]}"] if len(opened) == 1
+              else ["\tOR = {", *(f"\t\tte_pa_gen_org_flavor = {n}" for n in opened), "\t}"])
+    out.append(_block(lines + ["}"]))
+    return "\n".join(out)
+
+
+def _org_year_trigger(part) -> str:
+    tests = []
+    if part.from_year:
+        tests.append(f"game_date >= {part.from_year}.1.1")
+    if part.to_year:
+        tests.append(f"game_date < {part.to_year}.1.1")
+    return f"trigger = {{ {' '.join(tests)} }} " if tests else ""
+
+
+def render_org_name_effects(plan: Plan) -> str:
+    """The name's draws (§ 12.2, § 21.13): the part at founding and the armed wing's at first arms, each an index into
+    ORG_NAME_PARTS, for the kinds of the built types."""
+    org_check(plan)
+    out = []
+    for field, wing, what in (("te_pa_org_name", False, "at its founding (te_pa_org_found)"),
+                              ("te_pa_org_wing", True, "the first time it reaches Armed (te_pa_org_stage_set)")):
+        name = "te_pa_gen_org_wing_draw" if wing else "te_pa_gen_org_name_draw"
+        lines = _comment(
+            f"Scope: a political movement, an organization, {what}. Its {'armed wing' if wing else 'name'}'s part, "
+            f"drawn once and kept ({field}: its number in private_actors_config.ORG_NAME_PARTS), among its kind's "
+            "parts open in the year (each as likely as another). Written for the kinds of ORG_BUILT's types alone.")
+        lines += [f"{name} = {{"]
+        for n, kind in enumerate(org_built_kinds()):
+            lines += [f"\t{'if' if n == 0 else 'else_if'} = {{", f"\t\tlimit = {{ {_org_kind_test(kind)} }}",
+                      "\t\trandom_list = {"]
+            for number, part in org_parts(kind, wing):
+                lines.append(f"\t\t\t1 = {{ {_org_year_trigger(part)}set_variable = {{ name = {field} value = {number} }} }}"
+                             f"  # {part.text}")
+            lines += ["\t\t}", "\t}"]
+        out.append(_block(lines + ["}"]))
+    return "\n".join(out)
+
+
+def org_part_text(plan: Plan, part) -> str:
+    """A part's name as its key reads (§ 12.2): the template, the country's adjective and the type's short name through
+    the container's custom loc (te_pa_org_adj_c, te_pa_org_short_c), so a row and a ledger entry render alike."""
+    adj, short = "[ScriptContainer.GetCustom('te_pa_org_adj_c')]", "[ScriptContainer.GetCustom('te_pa_org_short_c')]"
+    return {"adj": f"{adj} {part.text}", "adj_short": f"{adj} {short} {part.text}", "short": f"{short} {part.text}",
+            "who": f"[ScriptContainer.GetCustom('te_pa_org_who_c')] {part.text}"}[part.template]
+
+
+def org_needs_short() -> list:
+    """The built types whose kind has a part that splices the type's short name."""
+    return [m for m in cfg.ORG_BUILT
+            if any(p.template in ("adj_short", "short") for _n, p in org_parts(org_kind(m), False) + org_parts(org_kind(m), True))]
+
+
+def org_loc_entries(plan: Plan) -> dict:
+    """The organizations' generated loc: each built kind's parts, and the built types' short names where a part
+    splices one (§ 21.13: $movement_<type>_short$ where vanilla has one, ORG_SHORT_NAMES where it has none)."""
+    entries = {}
+    for kind in org_built_kinds():
+        for wing in (False, True):
+            for n, part in org_parts(kind, wing):
+                entries[f"{ORG_NAME_PREFIX}{n}"] = f'0 "{org_part_text(plan, part)}"'
+    for m in org_needs_short():
+        own = plan.loc(f"{m}_short") if plan.loc else None
+        entries[f"{ORG_SHORT_PREFIX}{m}"] = (f'0 "${m}_short$"' if own and "[" not in own
+                                             else f'0 "{cfg.ORG_SHORT_NAMES[m]}"')
+    return entries
+
+
+def render_org_custom_loc(plan: Plan) -> str:
+    """The containers' custom loc that picks a name's part (te_pa_org_name_c, te_pa_org_wing_c) by the number a row
+    (te_pa_r_oname, te_pa_r_owing) or a ledger entry (te_pa_l_oname, te_pa_l_owing) carries, and a type's short name
+    (te_pa_org_short_c) by its movement number (te_pa_r_mvn, te_pa_l_mvn)."""
+    org_check(plan)
+    out = []
+    for name, wing, row, entry in (("te_pa_org_name_c", False, "te_pa_r_oname", "te_pa_l_oname"),
+                                   ("te_pa_org_wing_c", True, "te_pa_r_owing", "te_pa_l_owing")):
+        lines = [f"# An organization's {'armed wing' if wing else 'name'} from its part's number on a row (var:{row}) or a "
+                 f"ledger entry (var:{entry}): one key a part of the built kinds (gen_private_actors.org_loc_entries).",
+                 f"{name} = {{", "\ttype = container", "\trandom_valid = no"]
+        for kind in org_built_kinds():
+            for n, _part in org_parts(kind, wing):
+                lines += ["\ttext = {", f"\t\ttrigger = {{ OR = {{ var:{row} ?= {n} var:{entry} ?= {n} }} }}",
+                          f"\t\tlocalization_key = {ORG_NAME_PREFIX}{n}", "\t}"]
+        lines += ["\ttext = {", "\t\tlocalization_key = te_pa_org_name_none", "\t}", "}"]
+        out.append(_block(lines))
+    lines = ["# A type's short name for the names that splice one, by the movement's number on a row (var:te_pa_r_mvn) or",
+             "# a ledger entry (var:te_pa_l_mvn), for the built types whose parts splice it (org_needs_short).",
+             "te_pa_org_short_c = {", "\ttype = container", "\trandom_valid = no"]
+    for m in org_needs_short():
+        n = plan.movement_index(m)
+        lines += ["\ttext = {", f"\t\ttrigger = {{ OR = {{ var:te_pa_r_mvn ?= {n} var:te_pa_l_mvn ?= {n} }} }}",
+                  f"\t\tlocalization_key = {ORG_SHORT_PREFIX}{m}", "\t}"]
+    lines += ["\ttext = {", "\t\tlocalization_key = te_pa_empty", "\t}", "}"]
+    out.append(_block(lines))
+    return "\n".join(out)
 
 
 def render_campaign_values(plan: Plan) -> str:
@@ -3128,6 +3433,8 @@ def loc_entries(plan: Plan) -> dict[str, str]:
         entries[name] = _name(plan, f"{group} [concept_political_strength]", True)
         entries[f"{name}_desc"] = f'0 "The political strength of the {group}"'
     entries.update(movement_name_entries(plan))
+    # Organizations (A1a): the built kinds' name parts and the short names they splice.
+    entries.update(org_loc_entries(plan))
     # The Concessions track's C7: the draw's groups by name (te_pa_cn_draw_groups).
     for key, names in draw_groups_names(plan).items():
         entries[key] = f'0 "{names}"'
@@ -4058,6 +4365,7 @@ def render_effects(plan: Plan) -> str:
         render_wage_walk(plan),
         render_favor(plan)[1],
         render_ma_host_effects(plan),
+        render_org_name_effects(plan),
     ])
 
 
@@ -4139,6 +4447,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_favor_invest_triggers(plan))
     parts.append(render_rival_triggers(plan))
     parts.append(render_ma_triggers(plan))
+    parts.append(render_org_triggers(plan))
     return "\n".join(parts)
 
 
@@ -4321,6 +4630,7 @@ def render_values(plan: Plan) -> str:
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_values(plan))
     parts.append(render_ma_values(plan))
     parts.append(render_ma_host_values(plan))
+    parts.append(render_org_values(plan))
     return "\n".join(parts)
 
 
@@ -4370,6 +4680,7 @@ def render_custom_loc(plan: Plan) -> str:
         parts.append(_block(lines))
     parts.append(render_draw_groups_custom(plan))
     parts.append(render_monopoly_law_name(plan))
+    parts.append(render_org_custom_loc(plan))
     return "\n".join(parts)
 
 

@@ -182,6 +182,34 @@ MA_TALLIES: tuple = (
     "conn_in", "conn_out", "conn_spent", "conn_ev", "conn_secret", "stand_ev",
     "fv_earned", "fv_petition", "fv_spent", "fv_lost", "fv_fade",
 )
+# Organizations (A1a, the organizations design's § 6.2 and § 21.2): the record's lasting fields. The stage, the month it
+# last changed and the readings running past a line (the hysteresis); the name's part and the armed wing's; the last
+# harm done to it and its month; the holdings' strengths (§ 6.3); the month it was defeated in its movement's uprising
+# and the year after in which a Ban costs no legitimacy (§ 9.2; A1b's Ban reads it); and whether it is in its
+# movement's uprising (te_pa_org_cw: the design's § 6.2 classes it derived, but a record whose movement disbands during
+# the war must come back to the war's end, the defeat at the first month's walk after its return or power through
+# te_pa_org_took_power_mark, so it is mirrored).
+ORG_RECORD_LASTING: tuple = (
+    "te_pa_stage", "te_pa_stage_month", "te_pa_stage_up_n", "te_pa_stage_down_n",
+    "te_pa_org_name", "te_pa_org_wing", "te_pa_org_outrage", "te_pa_org_outrage_month",
+    "te_pa_org", "te_pa_cell", "te_pa_arm",
+    "te_pa_org_defeat_month", "te_pa_org_free_ban_until", "te_pa_org_cw",
+)
+# Read by A1a's militancy terms and ceilings, written by A1b's actions (§ 10.5): mirrored, and the stamps among them
+# moved, from the slice that first reads them, so a wait holds across a disbanding and a rule-off (the ban's month,
+# recognition's, an amnesty's pledge's end, a conviction's month, the fading part of repress, a lost case's immunity,
+# and the months its secret network and armed wing were last exposed, known for three years: § 21.7).
+ORG_RECORD_READ: tuple = (
+    "te_pa_org_banned", "te_pa_org_recog", "te_pa_org_deal_until", "te_pa_org_convict_month",
+    "te_pa_org_repress_pts", "te_pa_org_immune_until", "te_pa_org_cell_known", "te_pa_org_arm_known",
+)
+# Militancy's terms (§ 8.1), in the order the hover lists them: each a value te_pa_ml_<term>_value
+# (common/script_values/te_pa_org_values.txt), written to the record as te_pa_ml_<term> at each quarter and copied to the
+# row as te_pa_r_ml_<term>, so the hover adds up to te_pa_mil before its 0-100 clamp.
+ORG_MIL_TERMS: tuple = (
+    "base", "temper", "voice_ideo", "griev", "lockout", "activism", "enacting", "repress", "outrage", "hardship",
+    "share", "demand", "recog", "deal", "favor", "posture", "defeat", "convict",
+)
 # The lasting set: the record fields a turn or quarter does not derive afresh. An unset field is removed from the
 # mirror, never copied, and a field the mirror lacks is removed from the record it restores, so the record comes back
 # as it was.
@@ -202,13 +230,25 @@ MA_MIRROR_FIELDS: tuple = (
     # shift is read in game before a module brings a real stamp; the record's Funds and turns as they were; and how
     # many of these fields it held
     "te_pa_ma_sc_month", "te_pa_ma_sc_funds", "te_pa_ma_sc_turns", "te_pa_ma_sc_n",
+    # organizations (A1a): ORG_RECORD_LASTING below, and the stamps A1a's terms read that A1b's actions write
+    *ORG_RECORD_LASTING, *ORG_RECORD_READ,
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
 # deadline holds as if no time passed (the owner's rule for game rules: off pauses, on resumes). te_pa_ma_born is not
 # one: it is never shifted. No shared module a movement actor reaches keeps a stamp on it yet; the round trip's own
 # stamp is the one entry until S5 brings a module's.
-MA_MONTH_STAMPS: tuple = ("te_pa_ma_sc_month",)
+MA_MONTH_STAMPS: tuple = (
+    "te_pa_ma_sc_month",
+    # organizations (A1a): the stage's month (a stage is held a year before it falls), the defeat's and the year after
+    # it; and the stamps A1a's terms and ceilings compare with the month that A1b's actions write (an amnesty's
+    # pledge's end, a conviction's month, the months a network and a wing were exposed). The ban's and recognition's
+    # months, a lost case's immunity's end and the last harm's month are mirrored but join this list with the slice
+    # that writes them (A1b; A2 and B for the harm), since A1a reads them only as set or not
+    # (test_private_actors_resume.py holds the list to names some te_pa_ file stamps).
+    "te_pa_stage_month", "te_pa_org_defeat_month", "te_pa_org_free_ban_until",
+    "te_pa_org_deal_until", "te_pa_org_convict_month", "te_pa_org_cell_known", "te_pa_org_arm_known",
+)
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the
@@ -227,12 +267,299 @@ MA_DERIVED_FIELDS: tuple = (
     "te_pa_st_budget", "te_pa_st_conn_budget", "te_pa_st_bought_q", "te_pa_st_reserve", "te_pa_st_conn_reserve",
     "te_pa_st_s", "te_pa_st_ceil", "te_pa_st_amt", "te_pa_st_pay",
     *(f"te_pa_{h}_{part}" for h in ("cartel", "reg", "press", "found", "town", "lab") for part in ("price", "dy")),
+    # organizations (A1a): militancy and each of its terms (te_pa_ml_<term>, ORG_MIL_TERMS), written at each quarter;
+    # its holdings' ceiling, upkeep, state, price, starting strength and trend (the strength module's step and trend,
+    # at each quarter)
+    "te_pa_mil", *(f"te_pa_ml_{t}" for t in ORG_MIL_TERMS),
+    *(f"te_pa_{h}_{part}" for h in ("org", "cell", "arm") for part in ("ceil", "upk", "st", "price", "q0", "dy")),
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).
 MA_STAGED_FIELDS: tuple = (
     "te_pa_conn_new", "te_pa_fv_new", "te_pa_inc_amt", "te_pa_st_q0",
+    # organizations (A1a): the stage a change moves from and to, its reason and its ledger line's code, while
+    # te_pa_org_stage_set runs
+    "te_pa_org_from", "te_pa_org_to", "te_pa_org_why", "te_pa_org_verb",
 )
+
+# ---------------------------------------------------------------------------
+# Organizations that represent movements (docs/superpowers/specs/2026-12-01-pa-organizations-design.md, slice A1a)
+# ---------------------------------------------------------------------------
+# A hosted movement of a type the organizations' logic runs for (ORG_BUILT) is represented by an organization: its
+# movement actor's record, with an archetype, a militancy and a stage of four, and holdings (§ 6). The tables below are
+# the design's § 7 and § 8 as data; the generator writes them as script (te_pa_gen_org_*), and test_gen_private_actors.py
+# holds them to the movement types it knows (every type mapped, every exception with its reason, no type mapped by
+# accident: § 18 A1's tests).
+
+# The archetypes (§ 7.2) and their numbers in script (te_pa_gen_org_arch; 0 for a type with no organization).
+ORG_ARCHETYPE_N = {"union": 1, "vanguard": 2, "national": 3, "reform": 4}
+# The flavors of the Vanguard or paramilitary (§ 7.2) and their numbers in script (te_pa_gen_org_flavor; 0 for the other
+# archetypes). The pan-religious type of slice E adds the National organization's flavor "faith" here (§ 7.5).
+ORG_FLAVOR_N = {"vanguard": 1, "paramilitary": 2, "legitimist": 3}
+
+
+@dataclass(frozen=True)
+class OrgFlavor:
+    """A flavor's data columns (§ 7.2): the stage its cells open at (te_pa_gen_org_cell_from), the stage its armed wing
+    opens at (te_pa_gen_org_arm_from), whether that wing marches in the open (not secret: te_pa_gen_org_arm_open), and
+    whom it strikes beyond the state (slice B's verbs read it; recorded here for them)."""
+    cell_from: int
+    arm_from: int
+    arm_open: bool
+    strikes: str
+
+
+# The archetypes with no flavor take ORG_FLAVOR_DEFAULT: cells from Underground, an armed wing from Armed, secret.
+ORG_FLAVOR_DEFAULT = OrgFlavor(cell_from=3, arm_from=4, arm_open=False, strikes="the state")
+ORG_FLAVOR = {
+    "vanguard": OrgFlavor(cell_from=2, arm_from=4, arm_open=False, strikes="firms' holdings, infrastructure"),
+    "paramilitary": OrgFlavor(cell_from=3, arm_from=2, arm_open=True,
+                              strikes="the Union and the left's organizations, their leaders"),
+    "legitimist": OrgFlavor(cell_from=3, arm_from=4, arm_open=False, strikes="the state's presence"),
+}
+
+# The mapping's rule (§ 7.1), as data the generator reads. Step 4's ideology sets: the type's own ideology key
+# (game/common/political_movements/*.txt), never its character ideologies (§ 7.1's last paragraph).
+ORG_RULE_REVOLUTIONARY = ("ideology_socialist_movement", "ideology_communist_movement", "ideology_anarchist_movement",
+                          "ideology_nihilist_movement")
+ORG_RULE_RIGHT = ("ideology_fascist_movement", "ideology_anti_communist_movement", "ideology_reactionary_movement",
+                  "ideology_pro_slavery_movement")
+
+# Every movement type the generator knows, with its archetype and flavor (None for an archetype with none), or None for
+# a type with no organization. test_gen_private_actors.py holds it to gen_private_actors.org_archetype_by_rule: a type
+# whose mapping differs from the rule's must be in ORG_ARCHETYPE_EXCEPTIONS with its reason, and one there must differ.
+ORG_ARCHETYPE: dict = {
+    "movement_labor": ("union", None),
+    # Vanguard or paramilitary, flavor Vanguard (left)
+    "movement_socialist": ("vanguard", "vanguard"),
+    "movement_communist": ("vanguard", "vanguard"),
+    "movement_anarchist": ("vanguard", "vanguard"),
+    "movement_nihilist": ("vanguard", "vanguard"),
+    # flavor Paramilitary (right); the cultural majority's the Supremacist (§ 7.3, the owner's § 26 answer 3)
+    "movement_fascist": ("vanguard", "paramilitary"),
+    "movement_anti_communist": ("vanguard", "paramilitary"),
+    "movement_reactionary": ("vanguard", "paramilitary"),
+    "movement_pro_slavery": ("vanguard", "paramilitary"),
+    "movement_cultural_majority": ("vanguard", "paramilitary"),
+    # flavor Legitimist (dynastic: the exceptions below)
+    "movement_royalist_absolutist": ("vanguard", "legitimist"),
+    "movement_legitimist": ("vanguard", "legitimist"),
+    "movement_orleanist": ("vanguard", "legitimist"),
+    "movement_bonapartist": ("vanguard", "legitimist"),
+    "movement_carlist": ("vanguard", "legitimist"),
+    "movement_miguelist": ("vanguard", "legitimist"),
+    "movement_tokugawa_loyalist": ("vanguard", "legitimist"),
+    "movement_meiji_restorationist": ("vanguard", "legitimist"),
+    # National organization
+    "movement_cultural_minority": ("national", None),
+    "movement_slave_revolt": ("national", None),
+    "movement_religious_minority": ("national", None),
+    "movement_muslim_nationalist": ("national", None),
+    "movement_hindu_nationalist": ("national", None),
+    "movement_india_pan_national": ("national", None),
+    "movement_german_national": ("national", None),
+    "movement_italian_national": ("national", None),
+    "movement_yugoslav_national": ("national", None),
+    "movement_dominican_national": ("national", None),
+    "movement_cossack": ("national", None),
+    # Reform league
+    "movement_anti_slavery": ("reform", None),
+    "movement_royalist_constitutional": ("reform", None),
+    "movement_liberal": ("reform", None),
+    "movement_radical": ("reform", None),
+    "movement_positivist": ("reform", None),
+    "movement_utilitarian": ("reform", None),
+    "movement_land_reform": ("reform", None),
+    "movement_feminist": ("reform", None),
+    "movement_modernizer": ("reform", None),
+    "movement_corporatist": ("reform", None),
+    "movement_minority_rights": ("reform", None),
+    "movement_environmental": ("reform", None),
+    "movement_civil_rights": ("reform", None),
+    "movement_anti_war": ("reform", None),
+    "movement_transhumanist": ("reform", None),
+    # none: the state church, whose body is the Devout interest group (§ 7.3)
+    "movement_religious_majority": None,
+}
+_DYNASTIC = ("Each is a cause to restore a house or a form of rule, not a reform the law can grant in parts; its history "
+             "runs from royalist circles to conspiracies to armed bands in the countryside (the Carlist wars, the "
+             "Bonapartist plots, the shishi of the restoration). Its organization strikes the state, not civilians, and "
+             "not firms (§ 7.3).")
+ORG_ARCHETYPE_EXCEPTIONS = {
+    "movement_royalist_absolutist": _DYNASTIC,
+    "movement_legitimist": _DYNASTIC,
+    "movement_orleanist": _DYNASTIC,
+    "movement_bonapartist": _DYNASTIC,
+    "movement_carlist": _DYNASTIC,
+    "movement_miguelist": _DYNASTIC,
+    "movement_tokugawa_loyalist": _DYNASTIC,
+    "movement_meiji_restorationist": _DYNASTIC,
+    "movement_cossack": ("A host's autonomy and its estate's privileges, with a secession of its own in vanilla where no "
+                         "primary culture is East Slavic or Cossack: a people's cause, so a National organization, one a "
+                         "country (§ 7.3)."),
+}
+# Kept on the default rule on purpose (§ 7.3, "noted"): the test treats them as the rule's.
+ORG_ARCHETYPE_NOTED = {
+    "movement_royalist_constitutional": "A constitutional monarchy is a law, pursued as one: a Reform league.",
+    "movement_corporatist": ("A corporate state is a constitutional program, and the paramilitary road is the fascist "
+                             "type's: a Reform league."),
+}
+
+# The base militancy by type (§ 8.1, the owner's change of 2026-12-01: "perhaps different ideologies get a minor boost
+# to militancy, so vanguardist or fascists are more likely to be militant, all else equal, versus socialists?"), within
+# 10 points of the flavor's one figure before (ORG_BASE_WAS), each archetype's order the design's, held by a test. The
+# pan-religious type of slice E takes 17.
+ORG_BASE_WAS = {("union", None): 10, ("vanguard", "vanguard"): 30, ("vanguard", "paramilitary"): 25,
+                ("vanguard", "legitimist"): 20, ("national", None): 15, ("reform", None): 5}
+ORG_BASE = {
+    "movement_labor": 10,
+    "movement_nihilist": 34, "movement_anarchist": 32, "movement_communist": 30, "movement_socialist": 22,
+    "movement_fascist": 30, "movement_cultural_majority": 27, "movement_pro_slavery": 25, "movement_reactionary": 20,
+    "movement_anti_communist": 20,
+    "movement_carlist": 25, "movement_meiji_restorationist": 23, "movement_tokugawa_loyalist": 23,
+    "movement_miguelist": 22, "movement_bonapartist": 20, "movement_royalist_absolutist": 18,
+    "movement_legitimist": 18, "movement_orleanist": 15,
+    "movement_slave_revolt": 22, "movement_yugoslav_national": 17, "movement_cultural_minority": 15,
+    "movement_dominican_national": 15, "movement_cossack": 15, "movement_hindu_nationalist": 15,
+    "movement_muslim_nationalist": 15, "movement_italian_national": 14, "movement_india_pan_national": 12,
+    "movement_german_national": 10, "movement_religious_minority": 10,
+    "movement_land_reform": 9, "movement_anti_slavery": 8, "movement_radical": 8, "movement_corporatist": 7,
+    "movement_feminist": 6, "movement_modernizer": 5, "movement_minority_rights": 5, "movement_civil_rights": 5,
+    "movement_environmental": 5, "movement_liberal": 4, "movement_royalist_constitutional": 3, "movement_positivist": 3,
+    "movement_transhumanist": 3, "movement_utilitarian": 3, "movement_anti_war": 0,
+}
+
+# The voice's ideology (§ 8.1, the owner's change): a small signed term of its own, the character ideology of the voice
+# (game/common/ideologies/01_character_ideologies.txt and the mod's); every ideology not listed reads 0. A voice holds one
+# ideology; the generated value tests the largest in size first, so one with two would read the larger.
+ORG_VOICE_IDEOLOGY = {
+    "ideology_vanguardist": 5, "ideology_anarchist": 5, "ideology_nihilist": 5, "ideology_fascist": 5,
+    "ideology_communist_leader": 3, "ideology_ethno_nationalist": 3, "ideology_jingoist_leader": 3,
+    "ideology_integralist": 3, "ideology_despotic_utopian": 3, "ideology_anti_colonialist_leader": 3,
+    "ideology_authoritarian": 2, "ideology_slaver": 2, "ideology_shojoi": 2, "ideology_carlist": 2,
+    "ideology_carlist_2": 2,
+    "ideology_liberal_leader": -2, "ideology_market_liberal": -2, "ideology_utilitarian_leader": -2,
+    "ideology_royalist": -2, "ideology_humanitarian_royalist": -2,
+    "ideology_moderate": -3, "ideology_reformer": -3, "ideology_humanitarian": -3,
+    "ideology_pacifist": -5,
+}
+
+# The lines by archetype and flavor (§ 8.3): militancy at which it reaches Militant, Underground and Armed.
+ORG_LINES = {
+    ("union", None): (30, 55, 80),
+    ("vanguard", "vanguard"): (25, 45, 70),
+    ("vanguard", "paramilitary"): (25, 50, 70),
+    ("vanguard", "legitimist"): (30, 50, 75),
+    ("national", None): (30, 55, 75),
+    ("reform", None): (35, 60, 85),
+}
+
+# The types whose organization carries violence against civilians at Armed (§ 13.3; the owner's of 2026-12-01: the
+# Paramilitary flavor's types whose program is a hierarchy of peoples). Slice B builds the verb; the column is here.
+ORG_CIVILIAN_VIOLENCE = ("movement_fascist", "movement_pro_slavery", "movement_cultural_majority")
+# The types whose organization may, rarely, strike the ruler or the heir (§ 10.10, the owner's of 2026-12-01: "I might
+# include that but rarely, and suppressed strongly by police and intelligence laws"): the anarchists and nihilists, the
+# Legitimist flavor, every National organization. Slices B and C build it; the column is here.
+ORG_REGICIDE = (
+    "movement_anarchist", "movement_nihilist",
+    "movement_royalist_absolutist", "movement_legitimist", "movement_orleanist", "movement_bonapartist",
+    "movement_carlist", "movement_miguelist", "movement_tokugawa_loyalist", "movement_meiji_restorationist",
+    "movement_cultural_minority", "movement_slave_revolt", "movement_religious_minority",
+    "movement_muslim_nationalist", "movement_hindu_nationalist", "movement_india_pan_national",
+    "movement_german_national", "movement_italian_national", "movement_yugoslav_national",
+    "movement_dominican_national", "movement_cossack",
+)
+
+# The types the organizations' logic runs for (§ 21.3: te_pa_gen_org_built), a slice at a time: A the Union; B the
+# Vanguard or paramilitary's 17; C the National organization's 11; D the Reform league's 15; E the pan-religious type. A
+# type hosted outside it (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy,
+# stage, holding or name.
+ORG_BUILT: tuple = ("movement_labor",)
+# The hosting guard (§ 21.3), in place of the firms' movement-money list (MOVEMENT_MONEY_EXCLUDED, which stays the firms'
+# list, so firms never fund the supremacist movement): a type never hosted, in play or in debug. The state church's
+# movement has no organization (§ 7.3).
+MA_NEVER_HOSTED: tuple = ("movement_religious_majority",)
+# Types not hosted yet, each with the slice that hosts it: the cultural majority's organization is the identity bar's
+# hardest case, and waits for slice B, after the identity audit has merged (§ 7.3). The types a country can hold more
+# than one movement of (a culture or a religion picked for each: Plan.ma_keyed) are not hosted by type at all; slice C
+# hosts them through the identity slots (§ 14).
+MA_HOST_WAITS = {"movement_cultural_majority": "slice B (§ 7.3): hosted by type once the identity audit has merged"}
+
+
+@dataclass(frozen=True)
+class OrgNamePart:
+    """A name's part (§ 12.3, § 21.13), one of an append-only list: its number is its place from 1 (te_pa_org_name,
+    te_pa_org_wing hold it), so a reordered or remapped type renames nothing. ``template``: "adj" ([Adj] <part>),
+    "adj_short" ([Adj] <short> <part>), "short" (<short> <part>) or "who" ([Who] <part>, slice C). ``wing``: an armed
+    wing's part (te_pa_org_wing) rather than the organization's. ``from_year``, ``to_year``: the years it can be drawn
+    in (0: no bound)."""
+    text: str
+    archetype: str
+    flavor: str | None
+    template: str
+    wing: bool = False
+    from_year: int = 0
+    to_year: int = 0
+
+
+# Append only (a test holds the first entries' texts to their places). The parts that misread are left out (§ 12.3);
+# the deny list (scripts/generators/data/org_name_denylist.txt) holds out real organizations' names, and a part that
+# renders one is changed, never excluded for a country or a culture (§ 12.4).
+ORG_NAME_PARTS: tuple = (
+    # 1-8 the Union. Parts 1 and 4 were changed in place before any save stored a number (nothing is hosted on main):
+    # the design's "Labor Federation" rendered "American Labor Federation", the American Federation of Labor's words
+    # in another order, and its "Confederation of Labor", then A1a's "Labor Confederation", the Italian General
+    # Confederation of Labour's less a word (the deny-list test reads words in any order since the review of #2249)
+    OrgNamePart("Labor Assembly", "union", None, "adj"),
+    OrgNamePart("Workers' Alliance", "union", None, "adj"),
+    OrgNamePart("Trades Council", "union", None, "adj"),
+    OrgNamePart("Trades Confederation", "union", None, "adj"),
+    OrgNamePart("Union of Trades", "union", None, "adj"),
+    OrgNamePart("Workers' Defense Corps", "union", None, "adj", wing=True),
+    OrgNamePart("Workers' Guards", "union", None, "adj", wing=True, from_year=1900),
+    OrgNamePart("Workers' Self-Defense", "union", None, "adj", wing=True),
+    # 9-15 the Vanguard (slice B)
+    OrgNamePart("League", "vanguard", "vanguard", "adj_short"),
+    OrgNamePart("Party", "vanguard", "vanguard", "adj_short"),
+    OrgNamePart("Revolutionary Committee", "vanguard", "vanguard", "adj"),
+    OrgNamePart("Workers' Vanguard", "vanguard", "vanguard", "adj"),
+    OrgNamePart("People's Brigades", "vanguard", "vanguard", "adj", wing=True),
+    OrgNamePart("Fighting Detachments", "vanguard", "vanguard", "adj", wing=True),
+    OrgNamePart("Combat Organization", "vanguard", "vanguard", "adj_short", wing=True),
+    # 16-22 the Paramilitary (slice B)
+    OrgNamePart("Patriotic League", "vanguard", "paramilitary", "adj"),
+    OrgNamePart("Veterans' Association", "vanguard", "paramilitary", "adj"),
+    OrgNamePart("Defense League", "vanguard", "paramilitary", "adj_short"),
+    OrgNamePart("Order", "vanguard", "paramilitary", "adj_short"),
+    OrgNamePart("Volunteer Corps", "vanguard", "paramilitary", "adj", wing=True),
+    OrgNamePart("Volunteer Legions", "vanguard", "paramilitary", "adj", wing=True),
+    OrgNamePart("Patriotic Militia", "vanguard", "paramilitary", "adj", wing=True),
+    # 23-28 the Legitimist (slice B)
+    OrgNamePart("Circles", "vanguard", "legitimist", "adj_short"),
+    OrgNamePart("Committee", "vanguard", "legitimist", "adj_short"),
+    OrgNamePart("Society", "vanguard", "legitimist", "adj_short"),
+    OrgNamePart("League", "vanguard", "legitimist", "adj_short"),
+    OrgNamePart("Volunteers", "vanguard", "legitimist", "short", wing=True),
+    OrgNamePart("Partisans", "vanguard", "legitimist", "short", wing=True),
+    # 29-36 the National organization (slice C)
+    OrgNamePart("National Union", "national", None, "who"),
+    OrgNamePart("People's Council", "national", None, "who"),
+    OrgNamePart("Association", "national", None, "who"),
+    OrgNamePart("Rights League", "national", None, "who"),
+    OrgNamePart("National Assembly", "national", None, "who", from_year=1900),
+    OrgNamePart("Volunteer Army", "national", None, "who", wing=True, to_year=1900),
+    OrgNamePart("Liberation Army", "national", None, "who", wing=True, from_year=1900),
+    OrgNamePart("Freedom Fighters", "national", None, "who", wing=True, from_year=1945),
+    # 37-41 the Reform league (slice D)
+    OrgNamePart("League", "reform", None, "adj_short"),
+    OrgNamePart("Society", "reform", None, "adj_short"),
+    OrgNamePart("Association", "reform", None, "adj_short"),
+    OrgNamePart("Union", "reform", None, "adj_short"),
+    OrgNamePart("Defense Corps", "reform", None, "adj_short", wing=True),
+)
+# A movement type with no short name in vanilla (§ 21.13): the generator writes te_pa_org_short_<type> from its own key
+# where vanilla has one ($movement_<type>_short$), and from these where it has none.
+ORG_SHORT_NAMES = {"movement_carlist": "Carlist", "movement_miguelist": "Miguelist"}
 
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than

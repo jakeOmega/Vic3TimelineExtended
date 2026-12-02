@@ -1,0 +1,122 @@
+﻿# Private Actors: organizations' triggers (the organizations design, docs/superpowers/specs/2026-12-01-pa-organizations-
+# design.md, slice A1a; values in te_pa_org_values.txt, effects in te_pa_org_effects.txt). Scope: a political movement,
+# an organization, unless a line says otherwise.
+
+# The founding floor (§ 6.1): a hosted movement of a type the organizations' logic runs for (te_pa_gen_org_built) gets
+# its record only once its support reaches te_pa_org_found_support; any other hosted type is the bare movement actor
+# the chassis made, as before. Read by te_pa_ma_attach before it makes a new record; a restore from the mirror reads
+# none (an organization that existed comes back whatever its size).
+te_pa_org_may_found = {
+	OR = {
+		te_pa_gen_org_built = no
+		te_pa_ma_support_value >= te_pa_org_found_support
+	}
+}
+
+# Whether its holding H (org, cell, arm) is open at its stage (§ 6.3): outside these its ceiling is 0, so the strength
+# module wears it down (te_pa_<h>_ceiling_value).
+te_pa_org_h_open = {
+	te_pa_org_open_$H$ = yes
+}
+# org, its open body: Moderate and Militant, and not banned (te_pa_org_banned: A1b's Ban).
+te_pa_org_open_org = {
+	te_pa_v_stage <= 2
+	NOT = { has_variable = te_pa_org_banned }
+}
+# cell, its secret network: from te_pa_gen_org_cell_from (Underground; the Vanguard flavor's from Militant).
+te_pa_org_open_cell = {
+	te_pa_v_stage >= te_pa_gen_org_cell_from
+}
+# arm, its armed wing: from te_pa_gen_org_arm_from (Armed; the Paramilitary's open militia from Militant), and not for
+# five years after its leaders were convicted (te_pa_org_convict_month: A1b's Prosecute).
+te_pa_org_open_arm = {
+	te_pa_v_stage >= te_pa_gen_org_arm_from
+	NOT = {
+		AND = {
+			has_variable = te_pa_org_convict_month
+			var:te_pa_org_convict_month > te_pa_org_convict_hold_since
+		}
+	}
+}
+
+# The holding the floor keeps alive (te_pa_org_h_quarter, the review of PR #2249): org while its open body is open; else
+# cell, which is open at every stage where org is closed (te_pa_gen_org_cell_from is Underground or Militant); never arm.
+te_pa_org_h_floored = {
+	te_pa_org_floored_$H$ = yes
+}
+te_pa_org_floored_org = {
+	te_pa_org_open_org = yes
+}
+te_pa_org_floored_cell = {
+	te_pa_org_open_org = no
+	te_pa_org_open_cell = yes
+}
+te_pa_org_floored_arm = { always = no }
+
+# The strength module's secrecy (te_pa_st_hidden, te_pa_trust_triggers.txt): a holding the state does not know pays as
+# secret spending (§ 6.3). org is open; cell is secret until exposed, and known for three years after (te_pa_org_cell_known,
+# A1b's exposure, § 21.7); arm likewise, but the Paramilitary's militia, which marches in the open (§ 7.2).
+te_pa_st_hidden_org = { always = no }
+te_pa_st_hidden_cell = {
+	NOT = {
+		AND = {
+			has_variable = te_pa_org_cell_known
+			var:te_pa_org_cell_known > te_pa_org_known_since
+		}
+	}
+}
+te_pa_st_hidden_arm = {
+	te_pa_gen_org_arm_open = no
+	NOT = {
+		AND = {
+			has_variable = te_pa_org_arm_known
+			var:te_pa_org_arm_known > te_pa_org_known_since
+		}
+	}
+}
+
+# Its dues are halved (§ 21.15: one factor, never stacked with the chassis's suppression, te_pa_ma_dues_year): while
+# banned (A1b's Ban), Underground or Armed.
+te_pa_org_dues_halved = {
+	OR = {
+		has_variable = te_pa_org_banned
+		te_pa_v_stage >= 3
+	}
+}
+
+# Its stage holds still: while its movement's uprising runs (§ 9.2: te_pa_org_cw, the month's walk) militancy is read
+# and the stage frozen.
+te_pa_org_frozen = {
+	var:te_pa_org_cw ?= 1
+}
+
+# Its movement's civil war, by either link (§ 9.2, § 23 item 7): the movement's own (civil_war) for a revolution, or the
+# country's civil war whose movement it is (political_movement), which vanilla's own secession effect reads. Only a war
+# that has begun (civil_war_progress 1, vanilla's own test for a revolution under way, on_revolution_start's
+# random_civil_war): a civil war object exists while the revolution only brews (progress 0 to 1, vanilla's
+# can_abdicate_alert reads one at 0.5 to 1), and while it brews the organization acts as its stage allows (§ 9.2); one
+# that fizzles was never an uprising, so it leaves no defeat. scope:te_pa_org_mv is the movement, saved by the caller.
+te_pa_org_in_uprising = {
+	OR = {
+		civil_war ?= { civil_war_progress >= 1 }
+		owner ?= {
+			any_civil_war = {
+				civil_war_progress >= 1
+				political_movement ?= { this = scope:te_pa_org_mv }
+			}
+		}
+	}
+}
+
+# Either link at any progress: read by the org_war_reads_started self-check where a joined organization's war no longer
+# reads begun (te_pa_org_month).
+te_pa_org_cw_linked = {
+	OR = {
+		exists = civil_war
+		owner ?= {
+			any_civil_war = {
+				political_movement ?= { this = scope:te_pa_org_mv }
+			}
+		}
+	}
+}
