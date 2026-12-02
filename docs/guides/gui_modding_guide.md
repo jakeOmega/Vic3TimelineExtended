@@ -1531,6 +1531,28 @@ tooltip = "[Market.GetModifier.GetFullEntryDescFor('market_land_trade_capacity_a
 visible = "[Not(Amendment.GetType.GetModifier.IsEmpty)]"
 ```
 
+## A Movement Read Out of a Variable Is Const: Its Name Reads From There, Its Country Does Not (2026-12-02)
+
+`ScriptContainer.MakeScope.Var('x').GetPoliticalMovement` is a const `PoliticalMovement`, and `PoliticalMovement.GetCountry` wants a non-const one. The engine refuses the chain when it loads the `.gui` file and drops the property. These were the first two lines of `error.log` at every launch from the Private Actors chassis S3 (#2243) to 2026-12-02:
+
+```
+[pdx_data_factory.cpp:1662]: Invalid promote 'Var'(1) for 'ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetCountry', requires non const promote
+[pdx_gui_factory.cpp:275]: failed reading property, at gui/te_pa_widgets.gui:7929
+```
+
+The property was a `datacontext`, so the widget kept its parent's `Country` without a word. That happened to be the right country, since the page is drawn from that country's own list of movement rows, so the page drew correctly (the play-test list's item 442) and nothing looked wrong. The same chain sat in a loc key, an organization's adjective (`te_pa_org_adj_row`), where it is read only when the text is drawn.
+
+From a movement held in a variable:
+
+- **Its functions work**: `GetNameNoFormatting`, `GetTexture` and `IsValid` were read in game (the S3 session, 2026-12-01), and so was the movement as a widget's `datacontext` (`datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"`). Vanilla goes no further than its name: `…Var('russian_government_popular_opposition_var').GetPoliticalMovement.GetName` (`ip5_05_l_english.yml`).
+- **`.GetCountry` is refused.** Vanilla calls `PoliticalMovement.GetCountry` only on a panel's own movement (`political_movement_panel.gui:37`, `SUPPRESSION_EFFECTS`), never on one taken from a variable.
+- **The movement's other promotes** (`GetCivilWar`, `GetCoreIdeology`, `GetSupportingPops`, `GetType`, `GetUprisingDefinition`) and any `Access…` step have never been tried from a variable. Treat them as refused.
+- **The movement as one widget's `datacontext` and `[PoliticalMovement.GetCountry]` on a child is unproven.** `PoliticalMovement.AccessSelf` under such a datacontext logs nothing at load (`te_pa_ma_row`'s icon), which suggests a datacontext hands its children a non-const object, as `GetPlayerJournalEntry`'s does (gotcha #29). Nobody has seen the child's country drawn.
+
+So reach the country another way. Read it from the widget's own data when the widget is drawn from that country's list: a row of `Country.MakeScope.GetList('te_pa_ma_rows')` is a movement of that `Country`, so the movement page's Recent and the organization's adjective read `Country` (the 2026-12-02 fix; a key that custom loc picks reads the widget's data, as gotcha #53 says of `SelectLocalization`). Otherwise, carry the country on the container in script, as its capital, and read `Var('x').GetState.GetCountry` (gotchas #11 and #15: the direct `Var('x').GetCountry` is unproven here).
+
+`check_gui_lint.py` errors on a movement read out of a variable (`Var('x')`, `GetGlobalVariable('x')`) and chained to one of its promotes or an `Access…` step, in a `.gui` expression or an added loc value. `test_check_gui_lint.py` holds every `.gui` and English loc value to the same rule. After the first launch with a new chain, read the *first* lines of `error.log`: the GUI files load before the database, so a copy of the log that begins at the database's checks (`Flag '…' is set but is never used`) holds none of these lines. The S3 sessions' copies began there, and so item 444 read them as clean.
+
 ---
 
 ## Mod Compatibility

@@ -2437,6 +2437,17 @@ pa6s3_read`; then the pictures (`view set:com_open_window=te_systems_window then
     session's `error.log` or `debug.log` holds a line naming `te_pa_widgets.gui`, `GetCompany`,
     `GetPoliticalMovement`, `te_pa_ma_` or `te_pa_l_is_ma_value` (`gui.log` was not copied into the run folders). The
     before's ledger was closed in its crop, so what its firm row drew for a movement's line was not seen.
+    **That "no line" was wrong about one (2026-12-02).** The short dated run of 2026-12-02 (run `20261202T071724Z`,
+    `main` at A1a) begins its `fixture_error.log` with `Invalid promote 'Var'(1) for
+    'ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetCountry', requires non const promote` and
+    `failed reading property, at gui/te_pa_widgets.gui:7929`: Recent's `datacontext` in `te_pa_ma_page_recent`, there
+    since S3. Every S4 session's `error.log` (`20261202T030222Z` on) begins with the same two lines (at line 7763 then).
+    The engine logs them as it loads the `.gui` files, before the database. Both S3 sessions' copies of `error.log` and
+    `debug.log` (`20261202T010347Z`, `20261202T013307Z`) begin about a minute later, at the database's checks (`Flag
+    'BAL' is set but is never used`), so the logs this item read held none of the load's lines. Both sessions started
+    with `--switch-rule` and the S4 sessions did not; whether that made the copies late is not known. With the property
+    dropped, Recent kept the window's `Country`, which is the movement's, so item 442's Recent drew right. Item 459 makes
+    that the design and checks the logs from the launch on.
 
 ### pa6 S4: a movement actor's record is made, mirrored, re-attached and carried through a civil war (items 445 to 453; 2026-12-01)
 
@@ -2639,3 +2650,37 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     before or 10, the larger (its seed), `cell` halved, `ledger_verb=364`, `ledger_why=5`; the feed's notice (good), "… comes out
     of hiding". Each writes a `TE_ORG_STAGE` line (`why=2`, then `why=5`) while the game has logged fewer than 20.
     `stop`.
+
+### pa7 fix: a movement's widgets read its country from the list they are drawn from (item 459; 2026-12-02)
+
+A movement read out of a variable is const, and the engine refused `PoliticalMovement.GetCountry` on it at every load
+from S3 to 2026-12-02 (item 444's correction; GUI guide, "A Movement Read Out of a Variable Is Const"). The movement
+page's Recent and an organization's adjective on its row now read the `Country` they are drawn under, which is the
+movement's: both are drawn only from that country's `te_pa_ma_rows`. The session needs **the debug host's build** (§ pa6
+S4 above says how to make it and put `main` back) on `main` with this fix merged, and the soak's 1900 save (item 454);
+it can be item 455's session with these readings added. The setups are A1a's (§ Organizations A1a above).
+
+459. **No movement chain is refused at load, and the organization's name and Recent draw.** `python3 -m game_qa start
+    --as <item 455's tag: GBR if Britain's labor organization reads stage 1 or 2 in the soak's save> --save
+    te_qa_fixture_<the soak's key>_d19000101 --setup
+    pa7a1a_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a1a/setups/pa7a1a_read.txt --setup
+    pa7a1a_force=/home/jakef/src/.vic3te-wave/scratch/pa7/a1a/setups/pa7a1a_force.txt` (no `--switch-rule`: the
+    soak's save has the rule on), `enter-game`, `advance 31`, `run-setup pa7a1a_read` (`named=1`), then `view
+    set:com_open_window=te_systems_window then set:te_systems_window_tab=private_actors`. Crop the Movements section:
+    the labor row's first line is the organization's name with the played country's adjective ("British Labor
+    Assembly" and its kin, as Britain) over "Labor Movement" in the lore color; hover the name: the same name in bold,
+    then "The organization of the Labor Movement: …". Click the row's arrow: the page's Organization section reads
+    "Name: <the same name>", and Recent, beside the page, lists the organization's known lines or reads "Nothing
+    recorded of it lately." Then `run-setup pa7a1a_force` (`ledger_verb=361`): Recent's first line is "<the same name>
+    goes underground (…)"; crop it. `stop`. In the run folder's `error.log`: `grep -a -c "Duplicated key
+    has_indian_primary_culture"` is 1 or more (the copy covers the load; 0 means it began after the `.gui` files
+    loaded, as S3's did, so the next grep proves nothing: start again), and `grep -a -n "Invalid promote\|failed
+    reading property\|te_pa_widgets.gui"` prints nothing. `grep -a -n "te_pa_org\|GetAdjectiveNoFormatting\|GetPoliticalMovement"
+    error.log debug.log | grep -av "TE_A1A\|TE_ORG_STAGE\|is set but is never used\|is used but is never set"` prints
+    nothing. A name with no adjective on the row and the page: a key that custom loc picks does not read the widget's
+    `Country` (fallback: carry the country's capital on the row in `te_pa_org_row_copy`, and read
+    `Var('<it>').GetState.GetCountry.GetAdjectiveNoFormatting`, gotcha #11's form). The adjective on the row but not on
+    Recent's line: the ledger entry's `Var('te_pa_l_country').GetCountry` renders blank, as gotcha #11 once saw (fallback:
+    `te_pa_org_adj_ledger` reads `[Country.GetAdjectiveNoFormatting]` as the row does, since `te_pa_org_ledger_fields`
+    sets `te_pa_l_country` to the ledger's own country, `scope:te_pa_l_home`, the `Country` its lines are drawn under).
+    Any `Invalid promote` or `failed reading property` line goes to the coordinator with its file and line.
