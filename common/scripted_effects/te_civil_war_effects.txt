@@ -18,6 +18,10 @@
 #   te_cw_role     1 on the original country, 2 on the rebel. Used only by the
 #                  readability probe and legacy repairs; concurrent wars can
 #                  clear or inherit it, so outcome flags decide which side won
+#   te_cw_type     on a revolution's uprising from its start: the movement type
+#                  that rose (te_civil_war_record_type), for a repair that asks
+#                  which type won; vanilla's own civil_war_type_var is removed in
+#                  on_civil_war_won's effect before the repairs run
 #   global te_cw_ending_origin / te_cw_ending_rebel / te_cw_ending_kind
 #                  (1 revolution, 2 secession): the pair on_revolution_end /
 #                  on_secession_end reported, consumed by on_civil_war_won,
@@ -41,6 +45,46 @@ te_civil_war_record_start = {
 	}
 	set_variable = { name = te_cw_role value = 1 }
 	debug_log = "TE_CIVIL_WAR: [THIS.GetCountry.GetNameNoFormatting] faces an uprising"
+}
+
+# ROOT = the original country, scope:target = the uprising country, at a
+# revolution's start (te_civil_war_on_revolution_type; a secession's start
+# keeps no type). The movement type that rose, kept on the uprising as
+# te_cw_type until the war ends (te_civil_war_clear). Vanilla writes the same
+# type there as civil_war_type_var (on_revolution_start_set_civil_war_variables_effect,
+# 00_victoria_on_revolution_effects.txt) but removes it in on_civil_war_won's
+# own effect ("Garbage collection", 00_code_on_actions.txt), which runs before
+# that on-action's children, so te_civil_war_on_won's repairs never see it
+# (the Private Actors soak of 2026-12-02: org_took_power read type=none at
+# every win). Read as vanilla reads it, from the country's revolution begun
+# (progress 1), its political_movement's type; else copied from vanilla's
+# variable, which its parent on-action's effect wrote first if the engine
+# runs a parent's effect before its children.
+te_civil_war_record_type = {
+	scope:target ?= {
+		if = {
+			limit = { has_variable = te_cw_type }
+			remove_variable = te_cw_type
+		}
+	}
+	random_civil_war = {
+		limit = {
+			is_civil_war_type = revolution
+			civil_war_progress >= 1
+		}
+		scope:target ?= {
+			set_variable = { name = te_cw_type value = prev.political_movement.type }
+		}
+	}
+	scope:target ?= {
+		if = {
+			limit = {
+				NOT = { has_variable = te_cw_type }
+				has_variable = civil_war_type_var
+			}
+			set_variable = { name = te_cw_type value = var:civil_war_type_var }
+		}
+	}
 }
 
 # ROOT = the original country, scope:target = the uprising country. KIND = 1
@@ -225,6 +269,19 @@ te_civil_war_clear = {
 	if = {
 		limit = { has_variable = te_cw_role }
 		remove_variable = te_cw_role
+	}
+	# The type that rose (te_civil_war_record_type), for either winner: the
+	# winner's own where the revolutionaries won, and the dead uprising's where
+	# the government won, which the merge would otherwise hand the government.
+	if = {
+		limit = { has_variable = te_cw_type }
+		remove_variable = te_cw_type
+	}
+	scope:te_cw_loser ?= {
+		if = {
+			limit = { has_variable = te_cw_type }
+			remove_variable = te_cw_type
+		}
 	}
 	# Still the government in another civil war: an uprising still alive points at
 	# ROOT (te_civil_war_repoint_uprisings ran first), so ROOT stays a side until

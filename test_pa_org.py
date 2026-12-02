@@ -161,7 +161,8 @@ SELF_GUARDED = {
     "te_pa_org_monthly": "its walk's limit holds te_pa_gen_org_built",
     "te_pa_org_took_power_mark": "writes only a mirror that holds an organization's stage (te_pa_mam_stage_<type>)",
     "te_pa_org_took_power_read": "its record's writes are behind te_pa_gen_org_built",
-    "te_pa_org_selfcheck_took_none": "writes no record field",
+    "te_pa_org_took_power_note": "writes no record field (a TE_ORG line)",
+    "te_pa_org_cw_start_read": "writes no record field (a TE_ORG line and a self-check), behind te_pa_gen_ma_any_hosted",
 }
 READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum"}
 
@@ -538,6 +539,30 @@ class UprisingTest(unittest.TestCase):
                       "te_pa_org_uprising_lost = yes", body)
         linked = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_cw_linked"))
         self.assertIn("exists = civil_war", linked)
+
+    def test_the_type_that_won_is_the_civil_war_layers_copy(self):
+        # The soak of 2026-12-02: vanilla removes civil_war_type_var in on_civil_war_won's own effect, before the
+        # repairs, so every win read type=none. The mark reads the layer's te_cw_type, kept from the start; the win's
+        # note and the start's reading are lines and a self-check of their own, so org_took_power's once-a-game
+        # verdict is spent only at the restore of a type in ORG_BUILT.
+        mark = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_took_power_mark"))
+        self.assertIn("var:te_cw_type ?= movement_type:$MV$", mark)
+        self.assertNotIn("civil_war_type_var", mark)
+        note = block(ORG_EFFECTS, "te_pa_org_took_power_note")
+        self.assertIn("TE_ORG cw_won", note)
+        self.assertNotIn("te_pa_sc_org_took_done", note)
+        start = block(ORG_EFFECTS, "te_pa_org_cw_start_read")
+        self.assertIn("te_pa_gen_ma_any_hosted = yes", start)
+        self.assertIn("TE_SELF_CHECK OK org_cw_type", start)
+        self.assertIn("TE_SELF_CHECK BROKEN org_cw_type", start)
+        self.assertIn("te_pa_gen_org_built_cw_type = yes", start)
+        self.assertEqual(re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_org_built_cw_type")).strip(),
+                         "var:te_cw_type ?= movement_type:movement_labor")
+        core = text("common/scripted_effects/te_pa_core_effects.txt")
+        self.assertIn("te_pa_org_took_power_note = yes", core)
+        self.assertNotIn("te_pa_org_selfcheck_took_none", core + text(ORG_EFFECTS))
+        hooks = text("common/on_actions/te_civil_war_on_actions.txt")
+        self.assertRegex(hooks, r"te_civil_war_record_type = yes\s*te_pa_org_cw_start_read = yes")
 
     def test_the_took_power_stamp_is_in_the_mirrors_time_and_marks_are_counted(self):
         mark = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_took_power_mark"))

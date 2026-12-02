@@ -2919,6 +2919,14 @@ def render_org_triggers(plan: Plan) -> str:
     lines += ["te_pa_gen_org_built = {", f"\t{_org_types_test(cfg.ORG_BUILT)}", "}"]
     out = [_block(lines)]
     lines = _comment(
+        "Scope: a country, a revolution's uprising. The movement type that rose (var:te_cw_type, the civil-war layer's "
+        "te_civil_war_record_type) runs the organizations' logic (ORG_BUILT), so its win can make an organization take "
+        "power: the org_took_power self-check is armed only for such a win.")
+    tests = [f"var:te_cw_type ?= movement_type:{m}" for m in sorted(cfg.ORG_BUILT)]
+    lines += ["te_pa_gen_org_built_cw_type = {",
+              *([f"\t{tests[0]}"] if len(tests) == 1 else ["\tOR = {", *(f"\t\t{t}" for t in tests), "\t}"]), "}"]
+    out.append(_block(lines))
+    lines = _comment(
         "Scope: a political movement, an organization. Its armed wing marches in the open (§ 7.2, ORG_FLAVOR's "
         "arm_open: the Paramilitary's militia), so it is never a secret holding.")
     opened = [cfg.ORG_FLAVOR_N[f] for f, cols in cfg.ORG_FLAVOR.items() if cols.arm_open]
