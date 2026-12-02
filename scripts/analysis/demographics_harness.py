@@ -758,6 +758,64 @@ MEDICINE_GAPS = [
 ]
 
 
+# ---- anchors: 1930 to 1980 (#2234; docs/superpowers/specs/2026-12-02-demographics-20th-century-mortality-design.md) ----
+# The technologies the design's later stages give lines: public health (Modern Sewerage, Pasteurization) and early work
+# safety (Dynamite, Electrical Generation, Steel Railway Cars). No 1836 country holds them.
+PH_TECHS = frozenset({"modern_sewerage", "pasteurization"})
+EARLY_SAFE = frozenset({"dynamite", "electrical_generation", "steel_railway_cars"})
+PRIVATE, NO_HEALTH = "law_private_health_insurance", "law_no_health_system"
+# History's inputs, as MEDICINE_SCENARIOS (label, inputs, bands). Reported by `anchors`, never gated: a row moves into
+# MEDICINE_SCENARIOS in the stage that brings it inside its bands. Bands from Clio Infra (fetch_history_anchors.py,
+# 2026-12-02): life expectancy in 1930 the United Kingdom 60.8, France 56.8, the United States 59.6; infant deaths the
+# United Kingdom 69, France and Germany 75 per 1,000. In 1975 the United Kingdom 72.7, France 72.9, West Germany 71.4;
+# infant deaths about 13 in the United Kingdom and 11 in France (between their 1970 and 1980 figures).
+HISTORY_ANCHORS = [
+    # Britain-like; a health insurance law of Britain's 1911 kind, at a Ministry of Health of 3
+    ("West 1930", dict(sol=20, literacy=0.9, urban_share=0.65, techs=MED_1900 | PH_TECHS | EARLY_SAFE | {"combustion_engine"},
+                       laws={PRIVATE}, institutions={HEALTH: 3}),
+     {"imr": (60, 75), "e0": (58, 62)}),
+    ("West 1975", dict(sol=33, literacy=0.98, urban_share=0.72,
+                       techs=MED_1950 | {"antibiotic_mass_production"} | PH_TECHS | EARLY_SAFE,
+                       laws={PHI, "law_dedicated_police", "law_regulatory_bodies"},
+                       institutions={HEALTH: 6, "institution_workplace_safety": 3, "institution_police": 3}),
+     {"imr": (10, 18), "e0": (71, 74)}),
+]
+# Countries as the AI played them (label, inputs, history's figure): each save's stored SoL, literacy, urban share and
+# crowding, people-weighted (demographics_save_inputs.py census), with the technologies and laws it held. Record-only:
+# they show how far the AI's inputs leave the census from history, and how far each stage moves them.
+AS_PLAYED = [
+    ("Britain 1927 (Romans game)", dict(sol=13.5, literacy=0.78, urban_share=0.72, crowding=0.07,
+                                         techs=MED_1900 | {"modern_vaccines", "combustion_engine"} | PH_TECHS | EARLY_SAFE,
+                                         laws={CHS}, institutions={HEALTH: 3}), "about 60"),
+    ("France 1927 (Romans game)", dict(sol=12.1, literacy=0.67, urban_share=0.54, crowding=0.02,
+                                        techs=MED_1900 | {"combustion_engine"} | PH_TECHS | EARLY_SAFE,
+                                        laws={CHS}, institutions={HEALTH: 2}), "about 56"),
+    ("France 1969 (Romans game)", dict(sol=17.2, literacy=0.83, urban_share=0.77, crowding=0.03,
+                                        techs=MED_1900 | {"antibiotics", "combustion_engine"} | PH_TECHS | EARLY_SAFE,
+                                        laws={CHS}, institutions={HEALTH: 4}), "about 71.5"),
+    ("Britain 1976 (Romans game)", dict(sol=22.3, literacy=0.98, urban_share=0.9, crowding=0.06,
+                                         techs=MED_1950 | {"antibiotic_mass_production"} | PH_TECHS | EARLY_SAFE,
+                                         laws={CHS, "law_dedicated_police"}, institutions={HEALTH: 6, "institution_police": 3}),
+     "about 72.5"),
+    ("Turkey 1977 (USA game)", dict(sol=17, literacy=0.84, urban_share=0.5, crowding=0.02,
+                                     techs=MED_1950 | {"antibiotic_mass_production"} | PH_TECHS | EARLY_SAFE,
+                                     laws={NO_HEALTH}), "about 58"),
+    ("India 1977 (USA game)", dict(sol=9.9, literacy=0.15, urban_share=0.35, crowding=0.04,
+                                    techs=MED_1950 | {"antibiotic_mass_production"} | PH_TECHS | EARLY_SAFE,
+                                    laws={CHS}, institutions={HEALTH: 1}), "about 51"),
+    ("Egypt 1977 (USA game)", dict(sol=11.7, literacy=0.71, urban_share=0.47, crowding=0.04,
+                                    techs=MED_1950 | {"antibiotic_mass_production"} | PH_TECHS | EARLY_SAFE,
+                                    laws={NO_HEALTH}), "about 53"),
+    # the early adopter (spec § 7): research decades ahead of history, Public Health Insurance (access 0.995 stored),
+    # e0 73.2 and infant deaths 10 in the save; its work deaths (x0.11 stored) came from late safety technologies this
+    # row leaves out, so the model reads it lower than the save
+    ("Germany 1932 (Singapore game)", dict(sol=19.2, literacy=0.88, urban_share=0.8, crowding=0.03,
+                                            techs=MED_1990 | PH_TECHS | EARLY_SAFE,
+                                            laws={PHI, "law_local_police", "law_child_labor_allowed"},
+                                            institutions={HEALTH: 6}), "about 61"),
+]
+
+
 def life(inp):
     """{e0, e65, imr, mmr}: both sexes' mean, infant deaths per 1,000, maternal per 100,000 births."""
     qf, qm, mmr = M.group_rates(inp)
@@ -795,6 +853,32 @@ def cmd_medicine(_args):
             parts.append(f"{k} {v:6.1f} [{lo:g}-{hi:g}]{'' if ok else ' OUT'}")
         print(f"{label:44s} " + "  ".join(parts))
     return out
+
+
+def anchor_rows(carriers=None):
+    """[(label, figures)]: HISTORY_ANCHORS' {figure: (value, low, high)}, then AS_PLAYED's {"e0", "imr", "history"}."""
+    carriers = DM.load_carriers() if carriers is None else carriers
+    rows = []
+    for label, kw, targets in HISTORY_ANCHORS:
+        got = life(scenario_inputs(carriers, **kw))
+        rows.append((label, {k: (got[k], lo, hi) for k, (lo, hi) in targets.items()}))
+    for label, kw, history in AS_PLAYED:
+        got = life(scenario_inputs(carriers, **kw))
+        rows.append((label, {"e0": got["e0"], "imr": got["imr"], "history": history}))
+    return rows
+
+
+def cmd_anchors(_args):
+    """#2234's anchors: always exit 0 (record-only)."""
+    print("History's inputs (bands from Clio Infra):")
+    rows = anchor_rows()
+    for label, figures in rows[:len(HISTORY_ANCHORS)]:
+        parts = [f"{k} {v:6.1f} [{lo:g}-{hi:g}]{'' if lo <= v <= hi else ' OUT'}" for k, (v, lo, hi) in figures.items()]
+        print(f"  {label:42s} " + "  ".join(parts))
+    print("As the AI played (history's life expectancy beside it):")
+    for label, f in rows[len(HISTORY_ANCHORS):]:
+        print(f"  {label:42s} e0 {f['e0']:5.1f}  imr {f['imr']:5.0f}   history e0 {f['history']}")
+    return 0
 
 
 # ---- lag: how far life expectancy trails its target while medicine spreads (the Causes of Death plan) -------------
@@ -2709,6 +2793,7 @@ def main(argv=None):
     p.add_argument("--top", type=int, default=10)
     p.set_defaults(fn=cmd_effects)
     sub.add_parser("medicine").set_defaults(fn=cmd_medicine)
+    sub.add_parser("anchors", help="#2234: 1930-1980 anchors, from history's inputs and as the AI played; record-only").set_defaults(fn=cmd_anchors)
     sub.add_parser("lag").set_defaults(fn=cmd_lag)
     p = sub.add_parser("consequences", help="phase 2 step 4: conscription, the youth bulge and sex balance against "
                                             "the design's §5 bands (saves: the 1836 one first)")

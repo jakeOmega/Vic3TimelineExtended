@@ -198,6 +198,27 @@ class TestHarness(unittest.TestCase):
             self.assertIn(label, out.getvalue())
         self.assertNotIn(" OUT", out.getvalue())
 
+    def test_anchors_print_every_row_and_never_fail(self):
+        """#2234: `anchors` reports history's 1930 and 1975 anchors and the countries as the AI played them; a row
+        outside its band is reported, never a failure (the gated rows are MEDICINE_SCENARIOS)."""
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(H.main(["anchors"]), 0)
+        for label, *_ in H.HISTORY_ANCHORS + H.AS_PLAYED:
+            self.assertIn(label, out.getvalue())
+
+    def test_britain_1836_is_untouched_by_the_new_techs(self):
+        """#2234: the technologies the later stages give public health and early safety: no 1836 country holds them,
+        and Britain 1836's figures don't move when they are added."""
+        carriers = H.DM.load_carriers()
+        kw = dict(H.MEDICINE_SCENARIOS[0][1])
+        self.assertEqual(H.MEDICINE_SCENARIOS[0][0], "Britain 1836")
+        base = H.life(H.scenario_inputs(carriers, **kw))
+        kw["techs"] = kw["techs"] | H.PH_TECHS | H.EARLY_SAFE
+        with_techs = H.life(H.scenario_inputs(carriers, **kw))
+        for k in ("e0", "imr"):
+            self.assertAlmostEqual(base[k], with_techs[k], places=9)
+
     def test_augmentation_reaches_only_as_far_as_access(self):
         """Phase 2 step 4 (owner: it doesn't help you that artificial hearts exist if you don't have access to them):
         augmentation's chronic treatment acts through health-care access, so with no health system (access at its
