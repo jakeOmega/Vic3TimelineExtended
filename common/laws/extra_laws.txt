@@ -4136,7 +4136,9 @@ law_freedom_of_contract = {
 
 	modifier = {
 		country_company_construction_efficiency_bonus_add = 0.4         # companies form fast
-		country_company_throughput_bonus_add = -0.10                    # cartel rents → per-company inefficiency (scales with development)
+		# No company throughput line (pa7 follow-up, the owner 2026-12-02): its −0.10 stood for cartel rents as a
+		# per-company inefficiency, which the Private Actors cartel now models directly (a cut to its sector's
+		# throughput and rents out of the investment pool, te_pa_trust_values.txt). Guilds keeps its −0.1.
 		interest_group_ig_trade_unions_pop_attraction_mult = 0.20       # workers angry about exploitative contracts; political weight gated by labor laws
 		building_minimum_wage_mult = -0.05                              # employers can negotiate wage floors down
 		state_bureaucracy_population_base_cost_factor_mult = -0.05      # less labor-regulation paperwork

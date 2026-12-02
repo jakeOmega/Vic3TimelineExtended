@@ -218,10 +218,13 @@ KEEP_IN_LIST = {
     "te_debug_*": "debug",
     "te_tp_*": "debug (the developer-only tax probes)",
     "te_demog_fast_*": "debug (the fast demographic clock)",
-    "te_pa_cartel_*": "Private Actors' cartels: a firm's, two modifiers a firm type (its cut and its rents: 652, past "
-                      "a section's MAX_GROUP), each named for the firm, the cut carrying its type's building throughput "
-                      "types, which no section's rows place; the Private Actors tab shows each firm's cartel, and All "
-                      "Modifiers the modifiers",
+    "te_pa_cartel_*": "Private Actors' cartels: a firm's rents, one modifier a firm type (326, past a section's "
+                      "MAX_GROUP), each named for the firm and carrying Wealth Concentration; the Private Actors tab "
+                      "shows each firm's cartel, and All Modifiers the modifiers",
+    "te_pa_cut_*": "Private Actors' cartels: the cut on a building type, one modifier a building type a firm type "
+                   "lists (407, past a section's MAX_GROUP), each named for the building and carrying its "
+                   "throughput, which no section's rows place; the Private Actors tab shows each cartel's part on "
+                   "its firm's page, and All Modifiers the modifiers",
     "te_pa_lab_*": "Private Actors' laboratories: a firm's, one modifier a firm type (326, past a section's MAX_GROUP), "
                    "named for the firm and carrying its type's building throughput types, which no section's rows "
                    "place; the Private Actors tab shows each firm's laboratory and its yield, and All Modifiers the "

@@ -56,17 +56,21 @@ NUMBERS = {
     # pounds, written by Task 5). First guess, for Task 5 to set against what firms actually spend.
     "campaign_full": 50000,
     # The trust (Task 4, § 6.1 stage 4). A cartel at strength 100 cuts the throughput of each of its type's building
-    # types in the country by its country's company throughput bonus (the owner, 2026-12-02: "the cartel impact
-    # should scale to the overall company throughput bonus - i.e. at maximum, it can cancel out the company bonus
-    # completely"), at most cartel_cut, the cut every cartel took at strength 100 before (te_pa_cartel_cut_cap: the
-    # bonus reaches only the company's own levels and the cut every building of the type, so the cap keeps the rest of
-    # the country from losing more than it did), in proportion below 100 (te_pa_trust_values.txt). The generated
-    # te_pa_cartel_<type> modifiers carry cartel_cut_unit (a point of throughput) a building type, applied at the cut
-    # in points. Its rents add cartel_wealth to Wealth Concentration's economic laws term at strength 100
+    # types in the country by its country's company throughput bonus times the share of the sector's levels the
+    # company owns, with no cap (the owner, 2026-12-02, on that rule: "I think this is good - it actually has a good
+    # side effect in my view: the company buildings then net get a bonus and non-company buildings net get a loss,
+    # which is an okay abstraction of monopoly power"), in proportion below 100 (te_pa_trust_values.txt). The
+    # generated te_pa_cut_<building type> modifiers (#2288: one a building type, summed over the country's cartels)
+    # carry cartel_cut_unit, a point of that type's throughput, applied at the cut in points. Its rents add cartel_wealth to Wealth Concentration's economic laws term at strength 100
     # (te_pa_cartel_rents_<type>; § 6.7: cartel rents feed it; country_wealth_concentration_economy_add, the sum
-    # te_demog_wc_econ_term reads, which the antitrust laws already move by 5), times the cartel's ratio (pa7: the
-    # rents follow the cut, its bonus at most cartel_cut over cartel_cut; te_pa_cartel_rents_mult_value).
-    "cartel_cut": 0.2,
+    # te_demog_wc_econ_term reads, which the antitrust laws already move by 5), times the cartel's ratio: the rents
+    # follow the cut, its full cut over cartel_rents_ref (the cut every cartel took at strength 100 before pa7, which
+    # earned the rents a ratio of 1 stands for), held to at most cartel_rents_ratio_max, the owner's figure of
+    # 2026-12-02 ("I might push that 3x up to 5x - half the estimated dividends withheld"): a Funds rate at most five
+    # times a firm's without a cartel, reached where it withholds 80% of its sector's output, and at most 20 Wealth
+    # Concentration before the economic term's clamp of 15 (te_pa_cartel_rents_mult_value).
+    "cartel_rents_ref": 0.2,
+    "cartel_rents_ratio_max": 4,
     "cartel_cut_unit": 0.01,
     "cartel_wealth": 5,
     # The foundation (§ 5.5) at strength 100, in its state: education access and lower mortality (first
@@ -1087,7 +1091,7 @@ LAW_TABLE = {
             when("big", 2), when("small", 1),
             why=(
                 "A cartel legal and open, growing 15 a year (§ 6.2); company construction efficiency +40% for every "
-                "firm, against company throughput -10%."
+                "firm, and no company throughput cost since the pa7 follow-up (the cartel stands for it)."
             ),
         ),
         "law_trust_busting": row(

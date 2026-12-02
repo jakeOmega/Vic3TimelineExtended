@@ -76,9 +76,10 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `firm_price_read` (Task 1) | after 20 firms' turns whose output is a traded good | some output reads a price off base (`off_base` above 0) | every output reads exactly its base price: `te_pa_gen_firm_price_<good>` fails through the owner | read the country-scope `te_pa_gen_price_<good>` in the owner's scope |
 | `law_available` (Task 1) | the first monthly pulse with the rule on, in the first country with a covered law it could move to | `untech=0`: `law_is_available` reads a law's unlocking technology | `untech` above 0: it doesn't | the open-law triggers already carry the technology and `can_enact` lines; drop the `any_law` line and mirror the disallowing laws too |
 | `ledger_size` | the first "holds 40% of its sector" line (verb 11) | the entry's size equals the share it was saved from | the size didn't arrive: a saved scope value reads as nothing in `set_variable` | stage the size in a country variable for `te_pa_ledger_add`, as `un_ledger_log_add` stages its amount |
-| `cartel_rents` (probe 2) | armed when a cartel's modifier is first applied (a quarter after it forms, a cut of 1% or more), read at the owner's next monthly pulse | `country` falls by `want` (the cut its strength and the company bonus ask, to 0.002; pa7): the cut modifier's multiplier, `var:te_pa_ct_<type>` (the cut in points), resolved against the owner; and where `seat_has=1`, the seat building's own read falls by it too: a country's `building_<type>_throughput_add` reaches the type's buildings | `country` off: the multiplier didn't resolve (the wrong ROOT) or the type isn't registered, or another cartel of a building type the two share moved the sum in the same quarter (read the numbers); `seat` off with `country` right: the country line doesn't reach the buildings | a restricted production method switched in on the firm's buildings (`activate_production_method`, one per building type, in place of the throughput line; the method's switch back when the cartel ends) |
+| `cartel_rents` (probe 2) | #2288, a building type's cut: armed in the country's refresh when a building type's cut is first applied there (a cut of 1% or more), read at the country's monthly pulse a month or more on | `country` falls by `want` (minus the cut in points x 0.01, from the variables the quarter summed, to 0.002): the type's modifier's multiplier, `var:te_pa_cc_<type>`, resolved against the country; and where `seat_has=1`, a building of the type in one of its states falls by it too: a country's `building_<type>_throughput_add` reaches the type's buildings | `country` off: the multiplier didn't resolve (the wrong ROOT) or the type isn't registered, or another line of the type's throughput moved the sum (a law, a technology: read the numbers); `seat` off with `country` right: the country line doesn't reach the buildings | a restricted production method switched in on the type's buildings (`activate_production_method`, in place of the throughput line; switched back when the cut ends) |
 | `owners_read` (pa7) | at the first firm's turn whose headquarters is at level 1 or more and half staffed or more | `pops` above 0: a pop's `workplace` compares equal to its headquarters' building, so the owners' kinds are read there (`capitalists` and `aristocrats` give the sizes found) | `pops` 0 at a staffed headquarters: `workplace` does not compare equal, and every firm's owners' group falls to its executive's (the split stays three ways in name, two in fact) | read `pop_employment_building = <its headquarters' building type>` in its state, generated per company type |
-| `cartel_co_bonus` (pa7) | at the monthly pulse, in the first country whose answer is known in advance: outside the top ten of the ranking (prestige_ranking's part under 0.1 there), with neither power bloc principle group that carries the bonus (Internal Trade, Companies), neither technology (Mass Media, Biological Immortality), no entrepreneur ruler, none of the three other laws or the National Champion amendment and none of the six event modifiers that carry it; armed until one qualifies (in 1900, 231 of the 241 countries past tenth) | `low <= read < high`: `modifier:country_company_throughput_bonus_add` is `base_values`' 0.1, the antitrust law's term (−0.1 under Guilds and Chartered Monopolies or Freedom of Contract, +0.1 under Antitrust Enforcement or Regulated Utilities, else 0) and prestige_ranking's part, so the cut and the rents' ratio are sized by the bonus the companies give (`low` is 0.1 plus the law's term less 0.001, `high` 0.1 plus the law's term plus 0.1) | `read` under `low`: the read leaves a line out (the base, the rank or the law), and every cut and ratio comes out too small; over `high`: a line no test ruled out (the Devout's Work Ethic, the Infosys company or its campus method) or a law changed within the day: read the country's modifiers before trusting the cut | under: add `base_values`' 0.1 to `te_pa_co_bonus_value` by hand |
+| `cartel_co_bonus` (pa7) | at the monthly pulse, in the first country whose answer is known in advance: outside the top ten of the ranking (prestige_ranking's part under 0.1 there), with neither power bloc principle group that carries the bonus (Internal Trade, Companies), neither technology (Mass Media, Biological Immortality), no entrepreneur ruler, none of the three other laws or the National Champion amendment and none of the six event modifiers that carry it; armed until one qualifies (in 1900, 231 of the 241 countries past tenth) | `low <= read < high`: `modifier:country_company_throughput_bonus_add` is `base_values`' 0.1, the antitrust law's term (−0.1 under Guilds and Chartered Monopolies, +0.1 under Antitrust Enforcement or Regulated Utilities, else 0, Freedom of Contract among them since the pa7 follow-up) and prestige_ranking's part, so the cut and the rents' ratio are sized by the bonus the companies give (`low` is 0.1 plus the law's term less 0.001, `high` 0.1 plus the law's term plus 0.1) | `read` under `low`: the read leaves a line out (the base, the rank or the law), and every cut and ratio comes out too small; over `high`: a line no test ruled out (the Devout's Work Ethic, the Infosys company or its campus method) or a law changed within the day: read the country's modifiers before trusting the cut | under: add `base_values`' 0.1 to `te_pa_co_bonus_value` by hand |
+| `cartel_sector` (pa7 follow-up) | at a cartel's quarter, the first five cartels whose types have levels in the country and whose company owns any (`te_pa_owned_levels_ladder` at least 1) | the quarter found the headquarters of some (`hq` above 0) and its asset count of the firm's types, each held to the country's levels of it, read some levels (`read` above 0); `over` counts those past the company's levels at home (its ladder's rung x 1.25), for the record only, since levels abroad pass it by right (#2289); the first firm's held, home and ladder figures and its share follow | `hq=0`: the quarter does not find the headquarters the turn does; `read=0`: `num_building_assets_of_type` reads nothing at the quarter | the firm's share of all the country's levels (`te_pa_levels / building_levels`) for the share, spread over its types by their levels |
 | `charter_monopoly` | armed at the first monopoly charter granted (on a petition or from Grant a Charter), read at the owner's next monthly pulse | `held=1 any=1`: `add_company_monopoly = bt:<its main building type>` gave the company the engine's monopoly on that type, and both `company_has_building_type_monopoly` and `company_has_monopoly` read it | both 0: the effect gave nothing (or the reads fail); `held=0 any=1`: a monopoly, but not on that type, or the type read fails | the block form, `add_company_monopoly = { building_type = bt:<type> }`, in `gen_private_actors.py`'s `render_charter`; failing that, the charter rests on its lawful, permanent cartel alone (built) |
 | `charter_grandfathered` (issue #2202) | inline in `te_pa_ch_monthly`'s walk of the grandfathered charters: armed on the first one whose month after the choice has come and whose window is clean (`te_pa_ch_sc_clean`: its main building type known, its country's laws that forbid monopolies those it grandfathered under, `te_pa_ch_laws`, and no other grandfathered firm there on the same main building type), its monopoly held or just granted again; read at each of that firm's monthly walks after, before the month's grant, a miss counted where the monopoly is gone; the verdict after 13 readings (`te_pa_ch_sc_months`). Disarmed, the readings void, where the window is spoilt (a law that forbids monopolies joins or replaces the other there, or another grandfathered firm there comes onto its building type) or the charter stops being grandfathered (its sunset dropped, its ten years out, the firm gone); a firm grandfathered later, or in another country, arms it again | `readings=13 missed=0`: a monopoly granted under such a law, after the engine's one strip at the law, was held at every monthly reading for 13 months with nothing else touching it: the engine does not strip it again in a year, a yearly strip included | `missed` above 0: the engine took it again at that many readings (the monthly grant puts it back, so the charter holds its monopoly for part of each month at best) | the grandfathered charter rests on its lawful, permanent cartel alone: drop the grant from `te_pa_ch_keep_all` and `te_pa_ch_monthly` |
 | `petition_answered_early` (spec § 7 fact 5) | armed at the first petition answered from the tab's petition box (`te_pa_move_answer_now`, before its clear), with the month it was answered and the month it would have ended; read at that country's first monthly pulse after the old deadline | `ended=0 gap=1 open=0`: no end event fired after the answer, the gap began at the answer's month (`te_pa_move_last`), and no move is under way: an answer run from a scripted GUI leaves the frame sound | `ended=1`: an end came after the answer, so the scripted GUI's clear did not hold and the event at the old deadline fired too; `gap=0`: the gap did not begin at the answer; `open=1`: the move is under way again. A clear since that was not an end (the rule switched off and on) moves the gap's start and disarms the check, which then waits for the next early answer | the buttons set the answer and the event at the end applies it: they set a country variable for the shape, `te_pa_move_end` reads it in place of the event, and the box says the answer is given and lands at the end |
@@ -110,7 +111,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `law_pick_chance` (pa5, 2026-12-01) | the first 20 firms whose law pick weighed a law past its cheap tests (its side above 0, open, allowed: `te_pa_g_law_cands`), at the turn (inline in `te_pa_debug_turn`); unarmed while `LAW_PICK_BY_CHANCE` is off | `named` 1 or more, `outside=0`, and the named laws' chances not one value: the pick reads each law's chance to advance (`te_pa_gen_try_chance`) and names a law with backing; `laws` and `at_floor` say how many laws the firms weighed and how many read at the floor | `named=0`: every law twenty firms favor read at the floor, which a working reading gives only where nobody in government backs any of them (each then reads its country's spare-authority bonus, 0 to 0.05, or less under a negative `country_law_enactment_success_add` such as an amendment's), so every firm would name no law, campaign for none and petition for none; `outside` above 0: not a chance of 0 to 1; or every named chance one value | `private_actors_config.LAW_PICK_BY_CHANCE = False` and a rerun of the generator: every chance reads 1, so none is at the floor and the pick is by side alone (the floor at 0 would not do it: a reading of 0 scores 0) |
 | `law_pick_factor` (pa5, laws close in score drawn, 2026-12-01) | the first 20 firms' turns (inline in `te_pa_debug_turn`, after `law_pick_chance`), each reading `te_pa_law_pick_factor` twice in a row as the walk reads it (a value multiplied by it), its draw the factor less 1; unarmed while `te_pa_law_pick_spread` is 0 or `LAW_PICK_BY_CHANCE` is off, where the factor is 1 by design | every draw within plus or minus `te_pa_law_pick_spread` (0.05), the lowest below 0 and the highest above, and `same` below `firms`: vanilla's `fixed_range` with named bounds (a negative one among them; the mod's first in an effect) rolls within them, and afresh at each read, so each law of a pick gets its own factor | a draw outside the spread (a law more than a tenth behind could be named, and the keep rule's margin over the widest swing no longer holds); none below 0 or none above (the range reads 0, one bound, or a negative bound as 0: the draw does nothing or only lifts); `same` = `firms` (one roll serves several reads, so the laws of one pick share a factor and never change places) | `te_pa_law_pick_spread = 0` in `te_pa_campaign_values.txt`: the factor reads 1 with no range read, and the pick is #2214's exactly, equal scores still drawn |
 | `law_camp_mv_modifier` (the third pass's laws track, 2026-11-30) | armed in `te_pa_gen_mvm_quarter` at a movement money modifier's first application in a country since its total was made anew, at a multiplier that moves the reading by 0.025 or more either way (`te_pa_sc_cmm_min_move`; since 2026-12-01 money for it arms it from a tenth of its full total, money against from a quarter); read at that country's next monthly pulse (`te_pa_debug_camp_mv_read`) | the capital's `modifier:state_pop_support_<type>_mult` moved by 0.25 (the modifier's value, the size for) times the multiplier as applied, within 0.01, either way: a country modifier's state line reaches the country's states | `after` = `before`: it does not reach them (a law enacted or the rule switched off and on in that month could also move it: read the multiplier against the state's pop attraction tooltip) | movement money becomes patronage for the interest group the movement most influences |
-| `favor_cartel_eased` (the third pass's Favor, F3) | armed at the quarter, before the refresh, on the first eased cartel whose modifier holds a multiplier of 0.05 or more; read at the owner's monthly pulse a month or more on | the country's cut for the firm's type (`te_pa_gen_cartel_tp_country`) rose by the share the cartel held (`want`, its old multiplier times the cut, to 0.002): an `add_modifier` at multiplier 0 cuts nothing | the sum moved by less, or not at all: a modifier at 0 still cuts, or another cartel of the type moved the sum the same month (read the ledger) | Ease the Cartel halves the cartel's strength for its term instead of applying its modifier at 0 |
+| `favor_cartel_eased` (the third pass's Favor, F3) | #2288: armed at the quarter, before the country's refresh, on the first eased cartel whose main building type holds a cut of 1% or more in its country; read at the owner's monthly pulse a month or more on, where no cartel cuts that type any more (another cartel still cutting it: disarmed for the next) | the country's sum of the type's throughput (`te_pa_gen_cartel_tp_country`) rose by the cut it held (`want`, to 0.002): the eased cartel's part left the type's cut, and the modifier taken off cuts nothing | the sum moved by less, or not at all: the modifier taken off still cuts, or another line of the type's throughput moved the sum the same month | Ease the Cartel halves the cartel's strength for its term |
 | `favor_invest_pull` (pa4's Invest Here) | armed at the first Invest Here in a state with no concession slot and no other firm leaning there (before its mark); read at the owner's monthly pulse two months or more on, while the state is still the owner's, one firm's and slotless (a term ended or another source there disarms it, to arm again) | `read` = `want` (1000, a concession's pull at strength 50): the state pulse writes Invest Here's pull for the firm's type's first building group | `read` below `want` (0): the pulse did not add it (the hook in `te_pa_cn_state_monthly`, the staged type, or the dispatcher's T and V) | `te_pa_fv_inv_on` 0 (`te_pa_favor_values.txt`) withdraws the request: the state card's section and the AI's use hidden, a term in force runs out |
 | `favor_invest_could` (pa4's Invest Here) | read where a state card's list is built, at the player's click (inline in `te_pa_fv_inv_list_open`): of the country's firms that hold one of their building types or its resource in the state (`te_pa_gen_fv_inv_holds`), how many `can_construct_building` reads true for (`te_pa_gen_fv_inv_could`); fewer than three holders with none true says nothing, and the next list counts again | `could` 1 or more: the trigger reads true from script, in the state-scope form vanilla uses (`common/script_values/india_values.txt`, `events/india_events/british_dictates.txt`); it does not rule out a true everywhere (item 366's landlocked state) | `could=0` with three or more holders: it reads false from script, and Invest Here lists no firm anywhere (or every holder there is at its resource's cap: read the state's buildings) | offer every firm that holds one of its building types or its resource in the state (`has_building`, `has_potential_resource`: `te_pa_gen_fv_inv_holds` in `te_pa_fv_inv_could`'s place) |
 | `court_cartel_ministry` (pa5, 2026-12-01) | the first monthly pulse, with the rule on, of a country whose Ministry of Consumer Protection stands at 2 levels or more (inline in `te_pa_debug_monthly`) | `read` is 5 times `level`: the institution's `country_cartel_suit_chance_add`, on its own `modifier`, reaches the country's `modifier:` sum scaled by its level, which the suit's chance reads | `read` 0 (the line does not reach `modifier:`) or 5 whatever the level (not scaled); a level changed the day before may read BROKEN once, so read the logged level against the save | the term reads the level by the quoted `institution_investment_level` and multiplies by 5 (`te_pa_consumer_ministry_level`, the first build of 2026-12-01) |
@@ -3190,19 +3191,17 @@ lawful one is proven at its first quarter, an illegal one only once proof is fou
 487. **The Bring Suits order passes an unproven cartel by.** With the order set (the Oversight orders) and a law in
     force that forbids both cartels, advance a month: no suit is brought against B; A is sued if its chance meets the
     line. (`activate_law = law_type:law_trust_busting` in a setup gives the law where Britain lacks it.)
-488. **The cut is the company bonus, at most 20%, and the rents follow it.** Advance past the next quarter, `run-setup
-    pa7cut_read`: the `TE_CUT country=` line gives the bonus read (vanilla's 0.1 and Britain's laws, principles and
-    traits), the factor for companies over the limit and the cap 0.2; each `TE_CUT firm=` line has `cut` = the smaller
-    of `bonus` and 0.2, times `strength`/100 (0 while eased), `pts` = `cut` x 100, `ratio` = the smaller of `bonus` and
-    0.2, over 0.2, `rents` = `ratio` x `strength`/100 (the Wealth Concentration modifier's multiplier: 5 x `rents` on
-    the country's Wealth Concentration) and `funds` = 1 + `rents` (its Funds' accrual). A `type_throughput` read before
-    and after the quarter falls by `cut` (the `cartel_rents` self-check reads the same). Under Guilds and Chartered
-    Monopolies or Freedom of Contract (bonus 0 or below 10% outside the top ten) the cut and the rents are that small;
-    under Antitrust Enforcement or Regulated Utilities they reach 20% and the full rents. The cartel's hover (on its
-    chip, its card and the page's summary) ends with one sentence: "Our companies' throughput bonus is n%, so the
-    cartel can withhold no more than that, and earns in proportion: r% of the rents of a cartel withholding 20%", or,
-    at 20% or more, "... can withhold up to 20%, the most any cartel may, and earns its full rents"; the card's Funds
-    Accrue figure is `rents` in percent.
+488. **The cut is the company bonus times the company's share of its sector, and the rents follow it.** Advance past
+    the next quarter, `run-setup pa7cut_read` (the copy under `cartel2/`, item 521's setup): the `TE_CUT country=`
+    line gives the bonus read (vanilla's 0.1 and Britain's laws, principles and traits), the factor for companies over
+    the limit, the rents' reference 0.2 and the ratio's hold 4; each `TE_CUT firm=` line has its part, `part` =
+    `bonus` x `share` x `strength`/100 (0 while eased), `ratio` = the smaller of `bonus` x `share` / 0.2 and 4, `rents`
+    = `ratio` x `strength`/100 (the Wealth Concentration modifier's multiplier: 5 x `rents` on the country's Wealth
+    Concentration) and `funds` = 1 + `rents` (its Funds' accrual); the country's cut on each building type is a
+    `TE_CUT type=` line (item 527). Under Guilds and Chartered
+    Monopolies (bonus 0 or below 10% outside the top ten) the cut and the rents are that small. The cartel's hover (on
+    its chip, its card and the page's summary) ends with item 522's sentence; the card's Funds Accrue figure is `rents`
+    in percent.
 489. **A cartel's lines always name it.** A cartel formed in the run writes "forms a cartel in <good>" under its firm's
     name, never "an unknown firm"; a rival's undercut of it is the open line (230), naming both. When proof is found
     (by the yearly roll, an Inquiry or a buyer's money), the ledger reads "is caught: proof is found of its cartel in
@@ -3266,6 +3265,60 @@ money buys momentum (item 497): read 492 to 496 in another country or after the 
     `momentum_from_pulse` self-check reads OK for the first party's part.
 498. **The fade, and the read's self-check.** Advance a year: each group's total fades, and the shares in its hover
     hold. `debug.log` holds one `TE_SELF_CHECK OK owners_read pops=` line with `pops` above 0 (the Self-checks table).
+
+### pa7 follow-up: what the firms take from the investment pool, and Freedom of Contract (items 499 to 505; 2026-12-02)
+
+The owner's words of 2026-12-02: "The investment pool is a critical aspect of economic growth, so the downside of
+reducing investment is something players will care about", the country's total in the Funds concept ("good idea")
+and "Maybe also in the firms summary box, in the left column of the full screen Private Actors page", the Funds
+hover's "capacity", and "We can probably remove or reduce the debuff for Freedom of Contract. We can leave it for
+Guilds, though." On the soak's 1900 save as Britain, in the full-screen layout (`view
+set:te_systems_window_wide=yes`): `python3 -m game_qa start --as GBR --save te_qa_fixture_d5105e6304fc_d19000101
+--capture --setup pa7kb_read=/home/jakef/src/.vic3te-wave/scratch/pa7/cartel2/pa7kb_read.txt --setup
+pa7cut_read=/home/jakef/src/.vic3te-wave/scratch/pa7/cartel2/pa7cut_read.txt`, then `enter-game` paused. The
+save was made before this change: the figures read 0 (and the hovers say nothing was kept back) until the first
+quarter after it. Advance past the next quarter, then `run-setup pa7kb_read`: one `TE_KB firm=` line for each firm
+that kept back anything last quarter or holds a cartel, then the `TE_KB country=` line. The figures are each
+firm's Investment Reduction (what it keeps back of its dividends, which leaves the investment pool) and the country's
+total.
+
+499. **The sums add up.** On the `TE_KB country=` line `kb_q` equals `sum_of_firms_q` and `kb_rent_q` equals
+    `rent_q_sum` (to the penny: both are the same quarter's sums), `kb_year` is 4 × `kb_q`, and `kb_share` is
+    `kb_year` over `income_year`, which is 52 × `gross_weekly`. On each `TE_KB firm=` line `row_year` is 4 ×
+    `ret_q`, `row_rents_year` 4 × `rent_q`, `row_share` `row_year` over `row_income_year`, and `row_income_year`
+    is the country's `income_year`. A firm with `fill` 1.00 (at capacity) reads `ret_q=0.00`.
+500. **The pool's income is the budget's.** Open the budget panel's investment pool: its weekly income before
+    expenses is `gross_weekly` (vanilla's trigger text calls the read "Weekly income to Investment Pool before
+    expenses"). If the panel's figure is a month's, `kb_share` and every share below are 4.3 times too small: report
+    it.
+501. **The Funds hover.** Hover a logged firm's Funds on its page and on its tab row: "Funds: £X, n% of capacity.
+    The capacity is 5 years' worth of the dividends it keeps back, at today's rate, and is where the bar ends."
+    Then "Its Investment Reduction is £Y a year at last quarter's rate, s% of the yearly income of this country's
+    Investment Pool (it keeps that money rather than invest it).", Y its `row_year` and s its `row_share` in
+    percent (one decimal), and for a firm with `rent_q` above 0, "Of that, £R a year is its cartel's rents." (R its
+    `row_rents_year`). A firm with `ret_q=0.00`: "Its Investment Reduction is zero: it kept back nothing last
+    quarter, so for now it takes nothing from this country's Investment Pool." A figure under 1,000 prints whole
+    (`850`), one over it short (`1.23K`). "Investment Reduction" is a link whose hover is the concept (item 504).
+502. **The cartel's hover.** Hover a logged cartel's chip on the tab, its card's name and strength, and the "Cartel"
+    line of its page's summary: each ends "Its rents are £R a year of the firm's Investment Reduction, at last
+    quarter's rate.", R its `row_rents_year`, or "Its rents added nothing to the firm's Investment Reduction last
+    quarter." where `rent_q` is 0 (the review shortened the line: the linked concept says the money leaves the pool).
+    Its card's Funds Accrue hover ends the same way.
+503. **The overview's line.** Under the overview's four boxes, in the tab and in the full-screen layout's left column:
+    "Investment Reduction: £T a year, s% of the Investment Pool's income", T the country's `kb_year` and s its
+    `kb_share`, "Investment Reduction" a link. Its hover says what it is ("It leaves the Investment Pool (they keep
+    it rather than invest it).", "A firm's Investment Reduction is zero once its Funds reach capacity"), gives the
+    cartels' part (`kb_rents_year`) and says it can be up to three months old. Another country's panel shows that
+    country's figure in the same words.
+504. **The concepts.** Hover "Funds" on any label: the concept says "What it keeps back leaves the pool: its
+    Investment Reduction." with the new term a link. Hover that link: Investment Reduction is "Money a firm's owners
+    would normally pay into the Investment Pool that the firm keeps as its Funds instead", last quarter's sum as a
+    yearly one, zero at capacity, and it ends on a line of its own, "All British firms together: £T a year, s% of
+    the pool's income.", the player's own figures (T `kb_year`, s `kb_share`) whatever country's panel is open.
+505. **Freedom of Contract has no company throughput line.** Britain holds Freedom of Contract in 1900. The law's
+    modifiers (the Laws panel) list no Company Throughput Bonus, and Guilds and Chartered Monopolies' still list
+    −10%. `run-setup pa7cut_read`: the `TE_CUT country=` line's `bonus_read` is 0.1 higher than before this change
+    (0.30 against 0.20 on this save), and every Britain cartel's `ratio` reads its `bonus` x `share` / 0.2 (1.5 for Bolckow Vaughan, which owns its sector).
 
 ### Organizations A2b: the petitions, the law pledge, the talks, Call Off the Strike, Sabotage and Assassinate (items 506 to 520; 2026-12-02)
 
@@ -3393,3 +3446,89 @@ last (`pa7a2b_armed` takes the Union to Armed). 515 takes a second session or th
     country's adjective in front; on the page, the name's hover has no adjective. The four bars line up with the
     firms' rows. The owner reads it by hand in the narrow layout and the full-screen one and says whether the layout
     reads better than A1a's.
+
+### pa7 follow-up: the cut sized by the company's share of its sector (items 521 to 526; 2026-12-02)
+
+The owner's words of 2026-12-02 on the rule: "I think this is good - it actually has a good side effect in my view:
+the company buildings then net get a bonus and non-company buildings net get a loss, which is an okay abstraction of
+monopoly power"; on the rents: "I might push that 3x up to 5x - half the estimated dividends withheld." The same save
+and start as items 499 to 505, with one more setup:
+`--setup pa7big_cartel=/home/jakef/src/.vic3te-wave/scratch/pa7/cartel2/pa7big_cartel.txt`.
+
+521. **The share is read at the quarter.** Advance past the next quarter, `run-setup pa7cut_read`: each `TE_CUT firm=`
+    line has a `share` from 0 to 1 and `home_levels`, the country's levels of the firm's types. In 1900, Bolckow
+    Vaughan's `share` is 1.000 (380 of 384 levels at home and 715 abroad, held to the country's), Krupp's (Germany)
+    about 0.79 and a Danish agriculture firm's about 0.29; the save's figures are the PR's table. A firm whose types
+    have no levels at home (Pirelli in the Netherlands) reads 0 and cuts nothing.
+522. **The hovers.** On a logged cartel's card, the Throughput hover reads "The cartels' cut to the throughput of the
+    firm's building types, so their goods cost more. On each building type it is this country's company throughput
+    bonus, now B%, times the type's Cartel Control. This firm's Cartel Control of its types, averaged by their levels,
+    is K% (S% at full strength), so its part of the cut is P%." (B the line's `bonus`, P its `part`, S its `share`,
+    K = P / B, which is its `share` times its strength / 100 as its quarter read them). Hover "Cartel Control": the
+    concept says what it is (each cartel firm's levels of the type at its strength, over the type's levels in the
+    country, 0 to 100%, levels abroad counted up to the country's) and that the cut is the bonus times it. The
+    cartel's hover (chip, card name and strength, the page's summary) is "Cartel", "Strength: N of 100." and its
+    status (an illegal unproven one: "It is illegal under the antitrust law in force, but unproven: the state sees the
+    cartel but cannot sue until it finds proof, which an Inquiry, a free press, stronger policing and its buyers' money
+    make likelier."), then "Its part of the cut to its building types' throughput across the country is P%, so their
+    goods cost more, and it keeps back X% more of its dividends as Funds." and the rents line (item 502), with no
+    full-strength sentence; it never runs past about 490 characters. The Funds Accrue hover opens "The cartel's rents
+    make the firm's Funds accrue X% faster" (X its `rents` in percent, 0% while eased) and gives the rise at 20%
+    (100%) and the most (400%).
+523. **The self-check.** `debug.log` holds one `TE_SELF_CHECK OK cartel_sector` line after five cartels' quarters
+    (the Self-checks table).
+524. **Competition splits the sector.** No setup: compare any two firms of one country that share building types
+    (the firm page's competitors). Each one's Market Power and `share` count only its own levels; the guide's
+    sentence ("a second company ... splits the sector") is what a player sees. Judge only that the text matches what
+    the firms show.
+525. **The rents' hold.** Not reachable on this save (it needs a cut of 80%, a bonus of 0.8 or more); the model
+    test pins it (`CartelCutTest`). Nothing to read in game.
+526. **A judgment, not a reading: can the player bring a dominant firm's cartel down?** The owner, 2026-12-02: "it
+    does make it critical that we allow for the player to adequately address it - it makes me wonder if we need
+    different levels of anti-trust or something. But that's more something to see after playtesting." `run-setup
+    pa7big_cartel` before the quarter plants the case: Bolckow Vaughan at strength 100, Britain's bonus 0.30, its
+    share 1.00, so a cut of about 30%, a ratio of 1.5 and Funds at 2.5 times the rate. After the quarter write down
+    the cut (`TE_CUT`), the firm's Investment Reduction (its Funds hover) and Britain's total (the overview line). Then
+    try each tool in turn from that point (reload between them): the Levy on Rents (where open: what it takes a
+    quarter against the rents), Ease the Cartel (its Favor price, and the cut and Investment Reduction the quarter
+    after), enacting Antitrust Enforcement (how long the enactment runs, whether the firm stalls it, and what the
+    cartel does once it is illegal and unproven) and then Bring Suit once proof is found (what it costs, how long the
+    case runs, its chance). For each, note the months until the cut and the Investment Reduction fall by half, and
+    whether anything short of the top antitrust law brings them down. The verdict for the owner: are the tools
+    adequate, and is a middle level of antitrust needed?
+
+### #2288: the cut a building type's (items 527 to 532; 2026-12-02)
+
+The coordinator's rule of 2026-12-02 on the owner's test ("the total cartel effect of multiple firms is always strictly
+less than (or maybe less than or equal) to the effect of a single firm formed from them combined"): the cut is one
+country modifier a building type, "Cartels in <building>", at the company bonus times the share of the type's levels
+the country's cartel firms own, each in proportion to its strength, never more than the bonus; the rents stay one
+modifier a firm type under the company's name. Same save and setups as items 521 to 526, the reader regenerated with a
+line a type (`make_cut_read.py` writes `pa7cut_read.txt` under `cartel2/`).
+
+527. **The country's cut a type.** Advance past the next quarter, `run-setup pa7cut_read`: each `TE_CUT type=` line has
+    `sum` (each cartel firm's strength/100 x its levels of the type, held to the country's), `levels` (the country's
+    levels of the type) and `pts` = 100 x `bonus` x the smaller of `sum` and `levels`, over `levels`: never more than
+    100 x `bonus`. `throughput` is the country's sum of the type's throughput, which already counts the cut (minus
+    `pts`/100). Each `TE_CUT firm=` line's `part` is its own cut averaged over its types, and a firm alone on its types
+    has `part` = the levels-weighted mean of its types' `pts`/100.
+528. **The country's modifiers.** All Modifiers (the Nation tab) lists one "Cartels in <building>" a type with a line
+    in item 527, its throughput at minus `pts`%, and "<company> Cartel Rents" a cartel; no "<company> Cartel" is left.
+    The description says what it is (the bonus times the type's Cartel Control, a link) and that the Private Actors
+    window shows each cartel and its part on its firm's page. Judge the names: "Cartels in Shipyards", "Cartels in
+    Motor Industries". On this save, made before the change, no raw `te_pa_cartel_company_` key shows and `error.log`
+    holds at most a line a former cartel for the old modifiers at load (the owner, 2026-12-02, on their vanishing:
+    "that's fine"), none after.
+529. **Two cartels on one type.** Where two cartels share a building type (in the owner's Byzantium 1927 save, the North
+    German Federation's motor industry under Schichau and Renault; any shared type in a run), the type's `pts` is at
+    most 100 x `bonus` (it was 1.9 x the bonus there under one share a firm), and the two firms' `part`s are each their
+    own.
+530. **A cartel that ends between quarters.** End one (a suit won, a law that bans it), then `run-setup pa7cut_read` at
+    the first of the next month and the month after: by the second its types' lines are gone or lower (the month's
+    rebuild, `te_pa_cut_rebuild`), not left until the next quarter; its rents modifier goes at once. The last cartel's
+    end leaves no "Cartels in" modifier.
+531. **The rule off and on.** Switch the Private Actors rule off: by the next month no "Cartels in" or "Cartel Rents"
+    modifier is left and `pa7cut_read` logs no type. Switch it on: they come back at the next quarter.
+532. **The self-checks.** `debug.log` holds one `TE_SELF_CHECK OK cartel_rents type=` line (the type's number in the
+    generated order) a month or two after the first cut, and `favor_cartel_eased` reads OK where an eased cartel was
+    alone on its main type (the Self-checks table).

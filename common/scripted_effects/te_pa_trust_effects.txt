@@ -1,19 +1,21 @@
 ﻿# Private Actors, the trust and the foundation (docs/systems/mod_systems/private_actors.md § The Trust; spec §§ 4.6,
 # 5.5, 6.1-6.4, 6.7; plan Task 4). The verbs a firm takes at its turn (te_pa_act), the one place funds are spent
 # (te_pa_spend_funds), and the holdings' quarter: the cartel, the captured regulator and the foundation. Numbers in
-# te_pa_trust_values.txt, triggers in te_pa_trust_triggers.txt; the modifiers, one a firm type, and their apply and
-# remove effects are generated (te_pa_gen_modifiers.txt, te_pa_gen_effects.txt; gen_private_actors.py).
+# te_pa_trust_values.txt, triggers in te_pa_trust_triggers.txt; the modifiers, one a firm type (the cut's one a
+# building type, #2288), and their apply and remove effects are generated (te_pa_gen_modifiers.txt,
+# te_pa_gen_effects.txt; gen_private_actors.py).
 #
 # A holding's record (company variables, unset while the firm has none; readers te_pa_v_<h> read unset as 0):
 #   te_pa_cartel 0-100, te_pa_cartel_proven 1 (formed lawful, or proof found) / 0 (unproven: no suit can be
 #     brought; pa7: a cartel itself is always known; every reader takes "not 1" for unproven, so a cartel with no
 #     mark, as in a save from before pa7, is proven at its quarter where lawful and found by the roll otherwise),
 #     te_pa_cartel_mark (the strongest mark the ledger has logged),
-#     te_pa_cartel_ratio (pa7: its full cut over the cap, which its rents follow), te_pa_cartel_mult (the rents
+#     te_pa_cartel_ratio (pa7: its full cut over the rents' reference, at most 4, which its rents follow), te_pa_cartel_mult (the rents
 #     modifier's multiplier, strength over 100 times the ratio), te_pa_co_bonus (its country's company
-#     throughput bonus as the quarter read it), te_pa_cartel_cut (the cut now, a share) and te_pa_cartel_cut_pts
-#     (the cut modifier's multiplier, in points), te_pa_cartel_applied (its modifiers have been applied once: the
-#     cartel_rents self-check arms on the first)
+#     throughput bonus as the quarter read it), te_pa_cartel_sector (the share of its sector's levels in the country
+#     it owns, each type's levels held to the country's, read at the quarter: the pa7 follow-up), te_pa_cartel_cut
+#     (its part of the cut now, a share, averaged over its types by their levels: the country's cut is a building
+#     type's, below), te_pa_cartel_applied (its modifiers have been applied once)
 #   te_pa_reg 0-100, te_pa_reg_known 1 / 0
 #   te_pa_found 0-100, te_pa_found_state (a state); on the state, for the state pulse: te_pa_st_found_str,
 #     te_pa_st_found_type (te_pa_g_type, for its modifier), te_pa_st_found_mult, te_pa_st_found_q (the month a firm
@@ -21,7 +23,12 @@
 #   te_pa_stall_month (te_history_month_index of its last stall), te_pa_expose_push (buyers' pressure, points),
 #   te_pa_expands (levels it has queued), te_pa_spent / te_pa_spend_amt (te_pa_spend_funds' result and stage)
 # The country list te_pa_cartels holds the firms with a cartel (rebuilt each quarter; a revolution's winner inherits
-# no lists).
+# no lists). The cartels' cut, a building type (#2288), country variables: te_pa_cs_<building type> (the quarter's
+# sum of each cartel firm's strength over 100 times its levels of the type, held to the country's; dropped once
+# applied), te_pa_cc_<building type> (the cut in points, the modifier's multiplier) and te_pa_cl_<building type> (the
+# sum it was made from, for the QA read), te_pa_cb_<n> (a bucket of types with a sum or a cut), te_pa_cut_on (a cut is
+# on), te_pa_cut_sums (a firm added this quarter), te_pa_cut_dirty (a cartel ended since the last refresh:
+# te_pa_cut_rebuild).
 #
 # Ledger verbs (Task 4a's 20-29; 4b's are 30-39), each a predicate after the firm's name (te_pa_custom_loc.txt):
 #   20 forms a cartel in <good>                                21 its cartel reaches strength <size>
@@ -421,10 +428,11 @@ te_pa_cartels_rebuild = {
 # unless it holds a monopoly charter, which makes it permanent: § 6.5, it never falls below its starting strength),
 # takes the strength step (second pass § 6.3: its ceiling, Market Power x 100, its upkeep in Funds, unpaid a loss of
 # te_pa_cartel_unpaid_year a year, above the ceiling a wear of te_pa_over_ceiling_year; its points are bought later in
-# the quarter, te_pa_strength_buy_quarter), logs a mark it passes, reads its country's company throughput bonus and
-# re-applies its two modifiers (the dynamic-modifier pattern: one refresh site, removed first): the cut, the bonus at
-# most the cap times the strength over 100 (pa7, te_pa_trust_values.txt § The cut), and the rents, the strength over
-# 100 times the cartel's ratio (the bonus at most the cap, over the cap), which its Funds' faster accrual reads too.
+# the quarter, te_pa_strength_buy_quarter), logs a mark it passes, reads its country's company throughput bonus, adds
+# its part to the country's cut on each of its building types (te_pa_gen_cut_add: its strength over 100 times its
+# levels of the type, held to the country's; the country applies the cut once every firm has added, te_pa_cut_refresh,
+# #2288), and re-applies its rents (the dynamic-modifier pattern: one refresh site, removed first), the strength over
+# 100 times the cartel's ratio (its full cut over the rents' reference, at most 4), which its Funds' accrual reads too.
 te_pa_cartel_quarter = {
 	if = {
 		limit = { te_pa_v_cartel > 0 }
@@ -462,13 +470,25 @@ te_pa_cartel_quarter = {
 			}
 			else = {
 				te_pa_cartel_marks = yes
+				# The pa7 follow-up: the share of its sector it owns, read once beside the bonus (te_pa_trust_values.txt
+				# § The cut), its headquarters looked for here as at the turn, and its part of the country's cut on each
+				# of its types (#2288; none without a headquarters, whose asset count is the only read of a type's
+				# levels); both scopes cleared after, so no later firm of the pulse reads this one's.
+				te_pa_hq_locate = yes
+				set_variable = { name = te_pa_cartel_sector value = te_pa_cartel_sector_value }
+				te_pa_debug_cartel_sector = yes
+				if = {
+					limit = { exists = scope:te_pa_hq }
+					save_scope_value_as = { name = te_pa_cut_s value = te_pa_cartel_mult_value }
+					te_pa_gen_cut_add = yes
+				}
+				clear_saved_scope = te_pa_hq
+				clear_saved_scope = te_pa_hq_seat
 				owner = { save_scope_value_as = { name = te_pa_co_bonus_now value = te_pa_co_bonus_value } }
 				set_variable = { name = te_pa_co_bonus value = scope:te_pa_co_bonus_now }
 				set_variable = { name = te_pa_cartel_ratio value = te_pa_cartel_ratio_value }
 				set_variable = { name = te_pa_cartel_mult value = te_pa_cartel_rents_mult_value }
 				set_variable = { name = te_pa_cartel_cut value = te_pa_cartel_cut_value }
-				set_variable = { name = te_pa_cartel_cut_pts value = te_pa_cartel_cut_pts_value }
-				te_pa_debug_rents_arm = yes
 				te_pa_gen_cartel_apply = yes
 				set_variable = { name = te_pa_cartel_applied value = 1 }
 			}
@@ -507,11 +527,12 @@ te_pa_cartel_mark_log = {
 	te_pa_ledger_cartel = { VERB = 21 }
 }
 
-# Company scope. The cartel ends (its share fell, or a law banned it; Task 4b's suit too): its modifier goes, the
-# ledger says so (verb 22), and the record goes. A captured regulator it
-# leaves decays unpaid.
+# Company scope. The cartel ends (its share fell, or a law banned it; Task 4b's suit too): its rents modifier goes, its
+# part of the cut at the country's next refresh (te_pa_cut_dirty: the quarter's, or the next month's rebuild), the
+# ledger says so (verb 22), and the record goes. A captured regulator it leaves decays unpaid.
 te_pa_cartel_end = {
 	te_pa_gen_cartel_remove = yes
+	owner ?= { set_variable = { name = te_pa_cut_dirty value = 1 } }
 	te_pa_ledger_cartel = { VERB = 22 }
 	save_scope_as = te_pa_cartel_gone
 	scope:te_pa_home = {
@@ -527,9 +548,56 @@ te_pa_cartel_end = {
 	te_pa_drop = { VAR = te_pa_cartel_mult }
 	te_pa_drop = { VAR = te_pa_cartel_ratio }
 	te_pa_drop = { VAR = te_pa_co_bonus }
+	te_pa_drop = { VAR = te_pa_cartel_sector }
 	te_pa_drop = { VAR = te_pa_cartel_cut }
-	te_pa_drop = { VAR = te_pa_cartel_cut_pts }
 	te_pa_strength_drop = { H = cartel }
+}
+
+# Country scope (scope:te_pa_home), the cartels' cut, a building type (#2288): the one refresh site of te_pa_cut_<type>,
+# at the end of the quarter's walk of the firms (te_pa_quarter), once each cartel has added its part
+# (te_pa_gen_cut_add), and from te_pa_cut_rebuild in a month a cartel ended. On each building type a firm type lists,
+# the cut is the company throughput bonus times the sum of the cartel firms' strength over 100 times their levels of
+# the type (each held to the country's levels of it), at most the country's levels, over the country's levels: never
+# more than the bonus, nothing where the country has none (te_pa_gen_cut_apply). A country with no cartel and no cut
+# tests three variables and stops.
+te_pa_cut_refresh = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_cut_sums
+				has_variable = te_pa_cut_on
+				has_variable = te_pa_cut_dirty
+			}
+		}
+		save_scope_value_as = { name = te_pa_cut_bonus value = te_pa_co_bonus_value }
+		te_pa_drop = { VAR = te_pa_cut_sums }
+		te_pa_drop = { VAR = te_pa_cut_on }
+		te_pa_drop = { VAR = te_pa_cut_dirty }
+		te_pa_gen_cut_apply = yes
+	}
+}
+
+# Country scope, the monthly pulse in a month without the quarter (scope:te_pa_home saved; te_pa_monthly): a cartel
+# ended since the last refresh (te_pa_cut_dirty: te_pa_cartel_end, te_pa_trust_clear, a civil war's winner), so the
+# standing cartels' parts are summed again, as at their quarter, and the cut refreshed: the ended one's part goes
+# within the month, the last cartel's with every type's modifier and variable.
+te_pa_cut_rebuild = {
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			has_variable = te_pa_cartel_applied
+			te_pa_v_cartel > 0
+		}
+		te_pa_hq_locate = yes
+		if = {
+			limit = { exists = scope:te_pa_hq }
+			save_scope_value_as = { name = te_pa_cut_s value = te_pa_cartel_mult_value }
+			te_pa_gen_cut_add = yes
+		}
+		clear_saved_scope = te_pa_hq
+		clear_saved_scope = te_pa_hq_seat
+	}
+	te_pa_cut_refresh = yes
 }
 
 # Any scope. Removes VAR when it is set.
@@ -1585,12 +1653,13 @@ te_pa_trust_quarter = {
 	}
 }
 
-# Country scope, te_pa_teardown (the rule switched off). Every firm type's cartel modifiers off this country (a
-# generated effect, so it reaches a modifier whose firm has gone), and, once for the world, every foundation's off
-# its state (the state pulse stops applying them with the rule off). The holdings' records stay, so switching the
-# rule back on re-applies them at the next quarter and state pulse.
+# Country scope, te_pa_teardown (the rule switched off). Every firm type's cartel rents and every building type's cut
+# off this country, with the cut's variables (generated effects, so they reach a modifier whose firm has gone), and,
+# once for the world, every foundation's off its state (the state pulse stops applying them with the rule off). The
+# holdings' records stay, so switching the rule back on re-applies them at the next quarter and state pulse.
 te_pa_trust_teardown = {
 	te_pa_gen_cartel_remove_all = yes
+	te_pa_gen_cut_clear = yes
 	if = {
 		limit = { has_variable_list = te_pa_cartels }
 		clear_variable_list = te_pa_cartels
@@ -1628,12 +1697,14 @@ te_pa_trust_state_resume = {
 	te_pa_month_shift_state = { VAR = te_pa_st_found_q }
 }
 
-# Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its cartel's modifier goes
-# with it; its foundation outlasts it (§ 5.5), decaying by itself once no firm writes it (te_pa_state_monthly).
+# Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its cartel's rents go with
+# it, its part of the cut at the country's next refresh (te_pa_cut_dirty); its foundation outlasts it (§ 5.5), decaying
+# by itself once no firm writes it (te_pa_state_monthly).
 te_pa_trust_clear = {
 	if = {
 		limit = { te_pa_v_cartel > 0 }
 		te_pa_gen_cartel_remove = yes
+		scope:te_pa_home = { set_variable = { name = te_pa_cut_dirty value = 1 } }
 		save_scope_as = te_pa_cartel_gone
 		scope:te_pa_home = {
 			if = {
@@ -1649,8 +1720,8 @@ te_pa_trust_clear = {
 	te_pa_drop = { VAR = te_pa_cartel_ratio }
 	te_pa_drop = { VAR = te_pa_cartel_applied }
 	te_pa_drop = { VAR = te_pa_co_bonus }
+	te_pa_drop = { VAR = te_pa_cartel_sector }
 	te_pa_drop = { VAR = te_pa_cartel_cut }
-	te_pa_drop = { VAR = te_pa_cartel_cut_pts }
 	te_pa_drop = { VAR = te_pa_cartel_open }
 	te_pa_drop = { VAR = te_pa_reg }
 	te_pa_drop = { VAR = te_pa_reg_known }
