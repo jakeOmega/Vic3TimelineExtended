@@ -116,7 +116,10 @@ class WriterTest(unittest.TestCase):
             for name, body in blocks(text):
                 if re.search(r"(set|change)_variable = \{ name = te_pa_fv(_\w+_acc)? ", body):
                     found.add((path.name, name))
-        self.assertEqual(found, {("te_pa_favor_effects.txt", "te_pa_favor_set")})
+        # The actor chassis S4: a movement actor's record given back from its country's mirror takes the Favor and the
+        # tallies it had when its movement went (a restore, not a change).
+        self.assertEqual(found, {("te_pa_favor_effects.txt", "te_pa_favor_set"),
+                                 ("te_pa_gen_effects.txt", "te_pa_gen_ma_mirror_read")})
 
     def test_the_writer_holds_favor_to_0_100_and_tallies_the_change(self):
         writer = flat(block(FX, "te_pa_favor_set"))

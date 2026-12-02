@@ -1963,6 +1963,34 @@ def report(parsed: Parsed, key: dict, bucket_years: int = 10, cadence_from: int 
                 "against 6b.")
         out.extend(pa_budget_tables(decades, top_ids, parsed.events, key, year_of, bucket_of, label_of))
 
+    # --- 6c. The movement host (the actor chassis S4: Z3, with the debug host or a hosted type on) ------------------
+    ma_rows = [r for r in ai if num(r, "pa_ma_actors") > 0]
+    if ma_rows:
+        def actors_among(r):
+            return num(r, "pa_ma_actors") > 0
+
+        def of_actors(name):
+            return Col(name[0], ratio=(field(name[1]), field("pa_ma_actors")), digits=0, scale=100,
+                       among=actors_among)
+
+        table("6c. Private Actors: movement actors (the actor chassis S4's host)", [
+            Col("Actors (world: total)", field("pa_ma_actors"), digits=1, total=True, among=actors_among),
+            of_actors(("Not yet turned, %", "pa_ma_unturned")),
+            of_actors(("Growing, %", "pa_ma_c_growing")),
+            of_actors(("Steady, %", "pa_ma_c_steady")),
+            of_actors(("Weakening, %", "pa_ma_c_weakening")),
+            Col("Dues a year, £K", field("pa_ma_dues"), digits=1, scale=0.001, among=actors_among),
+            Col("Organized (world: total)", field("n_ma_attached"), digits=1, total=True, among=actors_among),
+            Col("Re-formed (world: total)", field("n_ma_reformed"), digits=1, total=True, among=actors_among),
+            Col("Disbanded, waiting (world: total)", field("n_ma_suspended"), digits=1, total=True,
+                among=actors_among),
+        ], note="A country's movement actors (political movements holding a Private Actors record) at its yearly "
+                "report, those awaiting their first turn and their conditions as shares of them, their dues a year at "
+                "the report's rate, and the host's own ledger lines since its last report: a record made anew (340), "
+                "one given back from the country's mirror when a movement of its type re-formed (341), and a movement "
+                "disbanded with its record left waiting (342). A country's first movements get records in the rule's "
+                "first month, before the system has run a quarter there, and are counted as actors, not as organized.")
+
     # --- the last decade's laws and strategies ---------------------------------------------------------------------
     latest = {}
     for record in bucket_rows[last_start]:

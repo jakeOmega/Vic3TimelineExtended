@@ -71,7 +71,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   the values ``te_pa_gen_ma_temper_<axis>`` (a political movement's scope, its voice saved as
   ``scope:te_pa_exec_now``: the firms' temperament tables read off the voice) and the trigger
   ``te_pa_gen_ma_hosted`` (a political movement's scope: its type hosts a movement actor, ``MA_HOSTED``, or any type
-  but the cultural and religious ones while the debug switch ``te_pa_ma_debug_on`` is 1), each at the end of its file.
+  but the cultural and religious ones and those a country can hold more than one of while the debug switch
+  ``te_pa_ma_debug_on`` is 1), each at the end of its file.
 * Rivals (pa5, ``render_rival_triggers``): the trigger ``te_pa_gen_rv_shares`` (company scope, the candidate, with
   ``scope:te_pa_firm`` the attacker: their types share a building type one of them works), through
   ``te_pa_gen_rv_works_<building>`` and ``te_pa_gen_rv_near_<building>`` (company scope: its type works it, or works
@@ -766,6 +767,12 @@ class Plan:
     # only a ledger line's movement and a reading refreshed at each turn and quarter, so a renumbering costs a ledger
     # line its movement's name and lapses nothing.
     movements: tuple = ()
+    # The movement types a country can hold more than one of at once (the chassis S4's review): those whose definition
+    # picks a culture or a religion for each movement (culture_selection_trigger, religion_selection_trigger), so one
+    # country may hold a Sunni and a Shiite movement_muslim_nationalist, or a slave revolt for each enslaved culture.
+    # The movement actor's mirror is keyed by the type alone (te_pa_mam_<field>_<type key>), so such a type is never
+    # hosted (ma_debug_hosted, render_ma_triggers) until a key by culture or religion exists.
+    ma_keyed: frozenset = frozenset()
 
     def version(self) -> int:
         """te_pa_gen_version: a stable number for every list this file numbers (the company types, goods, sector and
@@ -1005,7 +1012,9 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                 untradeable=frozenset(g for g in data.goods if _unwrap(_body(data.goods, g).get("tradeable")) == "no"),
                 producers=goods_producers(data), chains={b: tuple(data.group_chain(b)) for b in buildings},
                 jobs={b: round(read_building(data, b).jobs) for b in buildings},
-                movements=tuple(sorted(data.political_movements or {})))
+                movements=tuple(sorted(data.political_movements or {})),
+                ma_keyed=frozenset(m for m in data.political_movements or {}
+                                   if MA_KEYED_FIELDS & set(_body(data.political_movements, m))))
 
 
 def goods_producers(data: Data) -> dict:
@@ -2454,10 +2463,18 @@ _CAMPAIGN_SOURCES = (
 _CAMPAIGN_MOVEMENT_PICKS = {("camp", "for"), ("camp", "against"), ("pt", "against")}
 
 
+# A movement type's fields that pick a culture or a religion for each of its movements, so a country can hold more than
+# one movement of the type (Plan.ma_keyed).
+MA_KEYED_FIELDS = frozenset({"culture_selection_trigger", "religion_selection_trigger"})
+
+
 def ma_debug_hosted(plan: Plan) -> list[str]:
-    """The movement types the debug host takes (the chassis design § 7.1): every type the generator knows but the
-    cultural and religious ones (private_actors_config.MOVEMENT_MONEY_EXCLUDED), which are never hosted."""
-    return [m for m in plan.movements if m not in cfg.MOVEMENT_MONEY_EXCLUDED]
+    """The movement types the debug host takes (the chassis design § 7.1), and the only ones a movement actor can be
+    hosted on (te_pa_gen_ma_type_do knows no other): every type the generator knows but the cultural and religious
+    ones (private_actors_config.MOVEMENT_MONEY_EXCLUDED), which are never hosted, and those a country can hold more than
+    one movement of (Plan.ma_keyed: a culture or a religion picked for each), which the mirror keyed by type cannot
+    hold (movement_hindu_nationalist, whose trigger names one religion, goes out with them for simplicity)."""
+    return [m for m in plan.movements if m not in cfg.MOVEMENT_MONEY_EXCLUDED and m not in plan.ma_keyed]
 
 
 def render_ma_values(plan: Plan) -> str:
@@ -2485,13 +2502,20 @@ def render_ma_triggers(plan: Plan) -> str:
             raise ValueError(f"MA_HOSTED names {m}, a cultural or religious movement (MOVEMENT_MONEY_EXCLUDED)")
         if m not in plan.movements:
             raise ValueError(f"MA_HOSTED names {m}, which is no movement type the generator knows")
+        if m in plan.ma_keyed:
+            raise ValueError(f"MA_HOSTED names {m}, a type a country can hold more than one movement of (a culture or "
+                             "a religion picked for each), which the mirror keyed by type cannot hold")
+        if m not in ma_debug_hosted(plan):
+            raise ValueError(f"MA_HOSTED names {m}, which te_pa_gen_ma_type_do does not know")
     debug = ["\t\tte_pa_ma_debug_on > 0", "\t\tOR = {",
              *(f"\t\t\tis_political_movement_type = {m}" for m in ma_debug_hosted(plan)), "\t\t}"]
     lines = [
         "# Scope: a political movement. Its type hosts a movement actor (the chassis design § 7.1,",
         "# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,",
         "# while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The",
-        "# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug.",
+        "# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug, nor is a type a",
+        "# country can hold more than one movement of (one whose definition picks a culture or a religion for each:",
+        "# the mirror is keyed by type alone).",
         "te_pa_gen_ma_hosted = {",
     ]
     if cfg.MA_HOSTED:
@@ -2500,6 +2524,187 @@ def render_ma_triggers(plan: Plan) -> str:
     else:
         lines += [line[1:] for line in debug]
     lines.append("}")
+    lines += [
+        "",
+        "# Any scope. Whether the host can hold anything: the debug switch is on, or private_actors_config.MA_HOSTED names",
+        "# a type. Free: a constant's compare, or always. te_pa_repair_after_civil_war reads it before ma_revolution's",
+        "# BROKEN line for a loser that does not resolve, so a build that hosts nothing never writes the line.",
+        "te_pa_gen_ma_any_hosted = {",
+        "\talways = yes" if cfg.MA_HOSTED else "\tte_pa_ma_debug_on > 0",
+        "}",
+    ]
+    listed = [
+        "# Any scope. Whether the type is one of private_actors_config.MA_HOSTED, read where no movement of the type is at",
+        "# hand (te_pa_gen_ma_mirror_clear clears a mirror whose type is neither listed nor taken by the debug switch).",
+    ]
+    for m in ma_debug_hosted(plan):
+        listed += [f"te_pa_gen_ma_listed_{m} = {{", f"\talways = {'yes' if m in cfg.MA_HOSTED else 'no'}", "}"]
+    return _block(lines) + "\n" + _block(listed)
+
+
+# ---------------------------------------------------------------------------
+# The movement host's mirror (the chassis S4, design § 7.4)
+# ---------------------------------------------------------------------------
+
+MA_MIRROR_PREAMBLE = """
+# ---------------------------------------------------------------------------
+# The movement host's mirror (the chassis S4: docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md § 7.4;
+# private_actors_config.MA_MIRROR_FIELDS, MA_MONTH_STAMPS). A movement actor's record is on the movement while it
+# lives; its country keeps a copy of the lasting fields, the mirror, in country variables keyed by the type's key,
+# te_pa_mam_<field without te_pa_>_<type key>, with te_pa_mam_month_<type key> the month it was written, so a movement
+# gone (disbanded, or lost to an uprising's win) is given back whole when one of its type forms again. MV is the type's
+# key. An unset field is removed from the mirror, never copied, so no read of an unset variable logs. Each effect is
+# called only through te_pa_gen_ma_type_do (from a movement) or te_pa_gen_ma_each_type (from a country), over the same
+# types, so every name written is read and every name read is written.
+# ---------------------------------------------------------------------------
+"""
+
+
+def ma_mirror_var(field: str, mv: str) -> str:
+    """A record field's mirror variable on the country: te_pa_mam_<field without te_pa_>_<type key>."""
+    return f"te_pa_mam_{field.removeprefix('te_pa_')}_{mv}"
+
+
+def _ma_check_lists() -> None:
+    lists = {"MA_MIRROR_FIELDS": cfg.MA_MIRROR_FIELDS, "MA_DERIVED_FIELDS": cfg.MA_DERIVED_FIELDS,
+             "MA_STAGED_FIELDS": cfg.MA_STAGED_FIELDS}
+    seen: dict[str, str] = {}
+    for name, fields in lists.items():
+        for f in fields:
+            if not f.startswith("te_pa_"):
+                raise ValueError(f"{name} names {f}, which is no record field (te_pa_*)")
+            if f in seen:
+                raise ValueError(f"{f} is in both {seen[f]} and {name}")
+            seen[f] = name
+    for f in cfg.MA_MONTH_STAMPS:
+        if f not in cfg.MA_MIRROR_FIELDS:
+            raise ValueError(f"MA_MONTH_STAMPS names {f}, which is not in MA_MIRROR_FIELDS")
+    if "te_pa_ma_born" in cfg.MA_MONTH_STAMPS:
+        raise ValueError("te_pa_ma_born is the month the record was made: mirrored, never shifted")
+
+
+def _ma_copy(dst: str, src_scope: str, src: str, indent: str) -> list[str]:
+    """Set dst (in the current scope) from src on src_scope, or remove dst while src_scope holds none."""
+    return [f"{indent}if = {{ limit = {{ {src_scope} = {{ has_variable = {src} }} }} "
+            f"set_variable = {{ name = {dst} value = {src_scope}.var:{src} }} }}",
+            f"{indent}else_if = {{ limit = {{ has_variable = {dst} }} remove_variable = {dst} }}"]
+
+
+def render_ma_host_effects(plan: Plan) -> str:
+    """The mirror's seven effects (the chassis design § 7.4)."""
+    _ma_check_lists()
+    types = ma_debug_hosted(plan)
+    out = [MA_MIRROR_PREAMBLE]
+    month = "te_pa_mam_month_$MV$"
+
+    lines = _comment(
+        "Scope: a political movement, a movement actor (te_pa_row_sync's end, through te_pa_gen_ma_type_do; "
+        "te_pa_ma_suspend's last write). Its lasting fields onto its country's mirror for its type, each field "
+        "unset on the record removed from the mirror, and the month written.")
+    lines += ["te_pa_gen_ma_mirror_write = {", "\tsave_scope_as = te_pa_mam_actor", "\towner = {"]
+    for f in cfg.MA_MIRROR_FIELDS:
+        lines += _ma_copy(ma_mirror_var(f, "$MV$"), "scope:te_pa_mam_actor", f, "\t\t")
+    lines += [f"\t\tset_variable = {{ name = {month} value = te_history_month_index }}", "\t}", "}"]
+    out.append(_block(lines))
+
+    lines = _comment(
+        "Scope: a political movement with no record (te_pa_ma_attach, through te_pa_gen_ma_type_do; scope:te_pa_home "
+        "its country). Each lasting field from the country's mirror for its type, or removed where the mirror holds "
+        "none, so with no mirror the movement keeps nothing of an old record and with one the record comes back as it "
+        "was (te_pa_init among the fields: the attach reads it to tell a restore from a new record). Then, on the "
+        "country, the months since the mirror was written (te_pa_ma_gap, never below 0, for the stamps' shift; the "
+        "attach removes it), and the ma_revolution self-check's mark for the type, moved to te_pa_ma_rev_want for the "
+        "attach to read.")
+    lines += ["te_pa_gen_ma_mirror_read = {"]
+    for f in cfg.MA_MIRROR_FIELDS:
+        lines += _ma_copy(f, "scope:te_pa_home", ma_mirror_var(f, "$MV$"), "\t")
+    lines += ["\tscope:te_pa_home = {",
+              f"\t\tif = {{ limit = {{ has_variable = {month} }} set_variable = {{ name = te_pa_ma_gap value = "
+              f"{{ value = te_history_month_index subtract = var:{month} min = 0 }} }} }}",
+              "\t\tif = {", "\t\t\tlimit = { has_variable = te_pa_ma_rev_$MV$ }",
+              "\t\t\tset_variable = { name = te_pa_ma_rev_want value = var:te_pa_ma_rev_$MV$ }",
+              "\t\t\tremove_variable = te_pa_ma_rev_$MV$", "\t\t}", "\t}", "}"]
+    out.append(_block(lines))
+
+    lines = _comment(
+        "Country scope, te_pa_monthly's step after its movement walk (through te_pa_gen_ma_each_type). A mirror whose "
+        "type is not hosted (neither in private_actors_config.MA_HOSTED nor taken by the debug switch "
+        "te_pa_ma_debug_on) is cleared, with the ma_revolution self-check's mark for the type, so switching the debug "
+        "host off, or taking a type out of the list, leaves no mirror behind, even where no movement of the type is "
+        "left to suspend.")
+    lines += ["te_pa_gen_ma_mirror_clear = {", "\tif = {", "\t\tlimit = {", f"\t\t\thas_variable = {month}",
+              "\t\t\tte_pa_gen_ma_listed_$MV$ = no", "\t\t\tNOT = { te_pa_ma_debug_on > 0 }", "\t\t}"]
+    for f in cfg.MA_MIRROR_FIELDS:
+        v = ma_mirror_var(f, "$MV$")
+        lines.append(f"\t\tif = {{ limit = {{ has_variable = {v} }} remove_variable = {v} }}")
+    # the ma_revolution self-check's mark for the type (te_pa_gen_ma_cw_restore), which goes with its mirror
+    lines.append("\t\tif = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }")
+    lines += [f"\t\tremove_variable = {month}", "\t}", "}"]
+    out.append(_block(lines))
+
+    lines = _comment(
+        "Country scope, a civil war's winner where the revolutionaries won (te_pa_repair_after_civil_war, through "
+        "te_pa_gen_ma_each_type; scope:te_cw_loser the original, which still resolves, and scope:te_pa_home the "
+        "winner). The winner continues the nation (owner, 2026-09-26), and where both sides held a variable the "
+        "winner's own value is kept, so a mirror the uprising wrote during the war would beat the nation's: where the "
+        "loser held a mirror for the type, it is copied over the winner's field by field, and the winner's movement "
+        "of the type lets its own record go (te_pa_ma_suspend, no mirror write), so the next pulse's attach gives it "
+        "the nation's. Where the loser held none, the winner's own record stands. The ma_revolution self-check's mark: "
+        "the loser's te_pa_ma_born for the type, on the winner, read at the attach that restores the type.")
+    lines += ["te_pa_gen_ma_cw_restore = {", "\tif = {", f"\t\tlimit = {{ scope:te_cw_loser ?= {{ has_variable = {month} }} }}"]
+    for f in cfg.MA_MIRROR_FIELDS:
+        v = ma_mirror_var(f, "$MV$")
+        lines += _ma_copy(v, "scope:te_cw_loser", v, "\t\t")
+    born = ma_mirror_var("te_pa_ma_born", "$MV$")
+    lines += [f"\t\tset_variable = {{ name = {month} value = scope:te_cw_loser.var:{month} }}",
+              "\t\tif = {", "\t\t\tlimit = {", "\t\t\t\tNOT = { has_global_variable = te_pa_sc_ma_rev_done }",
+              f"\t\t\t\tscope:te_cw_loser = {{ has_variable = {born} }}", "\t\t\t}",
+              f"\t\t\tset_variable = {{ name = te_pa_ma_rev_$MV$ value = scope:te_cw_loser.var:{born} }}", "\t\t}",
+              "\t\tevery_political_movement = {", "\t\t\tlimit = {", "\t\t\t\tis_political_movement_type = $MV$",
+              "\t\t\t\thas_variable = te_pa_init", "\t\t\t\tte_pa_is_ma = yes", "\t\t\t}",
+              "\t\t\tte_pa_ma_suspend = { MIRROR = no }", "\t\t}", "\t}", "}"]
+    out.append(_block(lines))
+
+    lines = _comment(
+        "Scope: a political movement of a type a movement actor can be hosted on. Calls DO with MV its type's key: the "
+        "one place a movement is taken to its key (every type the generator knows but the cultural and religious "
+        "ones; nothing for another).")
+    lines += ["te_pa_gen_ma_type_do = {"]
+    for n, m in enumerate(types):
+        keyword = "if" if n == 0 else "else_if"
+        lines.append(f"\t{keyword} = {{ limit = {{ is_political_movement_type = {m} }} $DO$ = {{ MV = {m} }} }}")
+    lines.append("}")
+    out.append(_block(lines))
+
+    lines = _comment(
+        "Country scope. Calls DO with MV each type's key, for every type te_pa_gen_ma_type_do knows, in the same "
+        "order.")
+    lines += ["te_pa_gen_ma_each_type = {", *(f"\t$DO$ = {{ MV = {m} }}" for m in types), "}"]
+    out.append(_block(lines))
+
+    lines = _comment(
+        "Scope: a political movement, a movement actor (te_pa_ma_attach after a restore; te_pa_resume's movement walk), "
+        "with scope:te_pa_home its country holding te_pa_ma_gap, the months the record waited. Each month stamp the "
+        "record keeps (private_actors_config.MA_MONTH_STAMPS) moves on by them, so a wait or a deadline holds as if "
+        "no time had passed; nothing while the record holds none, or the country no gap.")
+    lines += ["te_pa_gen_ma_stamps_shift = {"]
+    for f in cfg.MA_MONTH_STAMPS:
+        lines += ["\tif = {", "\t\tlimit = {", f"\t\t\thas_variable = {f}",
+                  "\t\t\tscope:te_pa_home = { has_variable = te_pa_ma_gap }", "\t\t}",
+                  f"\t\tchange_variable = {{ name = {f} add = scope:te_pa_home.var:te_pa_ma_gap }}", "\t}"]
+    lines.append("}")
+    out.append(_block(lines))
+    return "\n".join(out)
+
+
+def render_ma_host_values(plan: Plan) -> str:
+    """How many of the lasting fields a movement actor's record holds (the ma_mirror_round_trip self-check)."""
+    lines = _comment(
+        "Scope: a political movement. How many of the lasting fields (private_actors_config.MA_MIRROR_FIELDS) it holds: "
+        "the ma_mirror_round_trip self-check counts them at the suspend it arms and again at the attach that restores "
+        "the record (te_pa_ma_effects.txt).")
+    lines += ["te_pa_gen_ma_fields_set = {", "\tvalue = 0",
+              *(f"\tif = {{ limit = {{ has_variable = {f} }} add = 1 }}" for f in cfg.MA_MIRROR_FIELDS), "}"]
     return _block(lines)
 
 
@@ -3852,6 +4057,7 @@ def render_effects(plan: Plan) -> str:
         CONCESSION_PREFIX_DOC + render_concession_effects(plan),
         render_wage_walk(plan),
         render_favor(plan)[1],
+        render_ma_host_effects(plan),
     ])
 
 
@@ -4114,6 +4320,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_favor(plan)[0])
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_values(plan))
     parts.append(render_ma_values(plan))
+    parts.append(render_ma_host_values(plan))
     return "\n".join(parts)
 
 

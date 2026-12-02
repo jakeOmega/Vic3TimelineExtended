@@ -123,6 +123,11 @@ class IncomeTest(unittest.TestCase):
             ("te_pa_make_record", "set_variable", "0"),
             ("te_pa_income", "set_variable", "te_pa_funds_after_income"),
             ("te_pa_spend_funds", "set_variable", "te_pa_funds_after_spend"),
+            # The actor chassis S4 (§ 7.4): a movement actor's record starts as a firm's does (0, then its starting
+            # capital through te_pa_income), and a record given back from its country's mirror takes the Funds it had
+            # when its movement went: a restore, not income.
+            ("te_pa_ma_attach", "set_variable", "0"),
+            ("te_pa_gen_ma_mirror_read", "set_variable", "scope:te_pa_home.var:te_pa_mam_funds_$MV$"),
         })
         after = dict(items(parse(CORE_VALUES)["te_pa_funds_after_income"][1]))
         self.assertEqual((after["value"], after["add"]), ("te_pa_v_funds", "var:te_pa_inc_amt"))

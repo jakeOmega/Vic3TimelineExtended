@@ -982,6 +982,12 @@ class PrivateActorsTest(unittest.TestCase):
         self.assertEqual([f for f in z1 if f.startswith("pa_g_")],
                          [f"pa_g_{g}" for g in gen_ai_probe.PA_GOALS] + ["pa_g_none"])
         self.assertEqual(self.key["pa_lines"]["Z2"], [f"n_pa_{c}" for c in gen_ai_probe.PA_COUNTERS])
+        # the actor chassis S4's Z3: the movement actors, and the host's lines, keyed n_ma_ so the report's sum of Z2's
+        # n_pa_ fields counts each line once
+        z3 = self.key["pa_lines"]["Z3"]
+        self.assertEqual(z3[0], "pa_ma_actors")
+        self.assertEqual([f for f in z3 if f.startswith("n_")], [f"n_ma_{c}" for c in gen_ai_probe.PA_MA_COUNTERS])
+        self.assertFalse([f for f in z3 if f.startswith("n_pa_")])
         # The counters fold as the N lines' do when a country reports twice in a year (once_a_year: `n_*`).
         self.assertTrue(all(f.startswith("n_") for f in self.key["pa_lines"]["Z2"]))
 
@@ -1015,13 +1021,17 @@ class PrivateActorsTest(unittest.TestCase):
     def test_every_tier_is_counted_and_every_counter_reset(self):
         hook = block("te_aip_pa_ledger", self.effects)
         counted = set(re.findall(r"te_aip_pa_count = \{ N = ([a-z_]+) \}", hook))
-        self.assertEqual(counted, set(gen_ai_probe.PA_COUNTERS))
+        # the actor chassis S4: the movement host's three lines, by code, beside their tier (Z3)
+        host = [f"ma_{name}" for name in gen_ai_probe.PA_MA_COUNTERS]
+        self.assertEqual(counted, set(gen_ai_probe.PA_COUNTERS) | set(host))
+        for name, code in gen_ai_probe.PA_MA_COUNTERS.items():
+            self.assertRegex(hook, rf"if = \{{ limit = \{{ te_aip_pa_verb_now = {code} \}} te_aip_pa_count = \{{ N = ma_{name} \}} \}}")
         for i, tier in enumerate(gen_ai_probe.PA_TIERS, 1):
             self.assertIn(f"limit = {{ te_aip_pa_tier_now = {i} }} te_aip_pa_count = {{ N = {tier} }}", hook)
         self.assertIn("else = { te_aip_pa_count = { N = unknown } }", hook)
         snapshot = block("te_aip_pa_snapshot", self.effects)
         reset = re.findall(r"set_variable = \{ name = te_aip_n_pa_([a-z_]+) value = 0 \}", snapshot)
-        self.assertEqual(reset, gen_ai_probe.PA_COUNTERS)
+        self.assertEqual(reset, gen_ai_probe.PA_COUNTERS + host)
         helper = block("te_aip_pa_count", self.effects)
         self.assertLess(helper.index("set_variable = { name = te_aip_n_pa_$N$ value = 0 }"),
                         helper.index("change_variable = { name = te_aip_n_pa_$N$ add = 1 }"))
@@ -1221,6 +1231,24 @@ class PrivateActorsReportTest(unittest.TestCase):
         self.assertIn("The state's actions, the whole run: is placed under inquiry 500.", budget)
         self.assertIn("**Are declared moves within § 4.6's budget?** Yes", budget)
         self.assertIn("The cap broke 1 times", budget)
+
+    def test_the_movement_host_renders_where_a_country_has_movement_actors(self):
+        """The actor chassis S4's Z3: no section on a log with no movement actor; one with their counts and shares."""
+        self.assertNotIn("6c. Private Actors: movement actors", self.out)
+        lines = []
+        for line in pa_log(countries=3, years=range(1850, 1856)):
+            lines.append(line)
+            if " S Z2 " in line:
+                head = line.split(" S Z2 ")[1].split(" n_pa_")[0]
+                lines.append(line.split(" S Z2 ")[0] + f" S Z3 {head} pa_ma_actors=4 pa_ma_unturned=1 pa_ma_c_growing=2 "
+                             "pa_ma_c_steady=1 pa_ma_c_weakening=1 pa_ma_dues=3000 n_ma_attached=1 n_ma_reformed=1 "
+                             "n_ma_suspended=2")
+        out = ai_probe_report.report(ai_probe_report.parse_lines(lines, self.key), self.key)
+        section = out[out.index("## 6c. Private Actors: movement actors"):]
+        row = next(line for line in section.splitlines() if line.startswith("| 1850s"))
+        # actors, not yet turned, growing, steady, weakening (shares of the actors), dues in £K, the three lines
+        cells = [c.split(" (")[0].strip() for c in row.strip("|").split("|")][1:]
+        self.assertEqual(cells, ["4.0", "25", "50", "25", "25", "3.0", "1.0", "1.0", "2.0"])
 
     def test_a_run_over_budget_is_said_to_be(self):
         lines = [line.replace("n_pa_declared=0", "n_pa_declared=1") for line in pa_log(countries=21)]
