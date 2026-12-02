@@ -10,7 +10,7 @@
 #            opened for this kind by te_pa_relief_monthly) holds what it asks: te_pa_pt_ask 2 a tariff on its output
 #            (te_pa_pt_good to te_pa_pt_level), 6 a relief line. The four options are the frame's: Rescue, Stand aside,
 #            Let it fail, and the posture's default as the default option. Rescue, where the state could name a term
-#            (a cartel or a captured regulator it knows of), opens te_pa.101 first and grants nothing yet.
+#            (its cartel, or a captured regulator it knows of), opens te_pa.101 first and grants nothing yet.
 # te_pa.101  A Rescue's term (§ 11.2: "the state may name one term"), fired by te_pa.100's Rescue, the firm staged
 #            as te_pa_rl_terms_firm: rescue without a term, or on condition it give up its cartel or its regulator.
 #            A firm with Boldness te_pa_relief_terms_bold or more turns a term down, and that is Stand aside

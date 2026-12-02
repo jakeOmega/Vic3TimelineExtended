@@ -382,7 +382,7 @@ def country(ji=None, authority=0.0, firms=(), ministry=0, labor_ministry=0, laws
 
 def firm(cartel=76.0, conn=26.0, reg=0.0, reg_known=1, month=0, **vars):
     f = Scope("company", **vars)
-    f.vars.update(te_pa_cartel=cartel, te_pa_cartel_known=1, te_pa_conn=conn)
+    f.vars.update(te_pa_cartel=cartel, te_pa_cartel_proven=1, te_pa_conn=conn)
     if reg:
         f.vars.update(te_pa_reg=reg, te_pa_reg_known=reg_known)
     return f
@@ -1001,11 +1001,11 @@ class PressureTest(unittest.TestCase):
                 self.assertEqual(e.one("te_pa_case_pressable", "=", "yes", f), running)
                 self.assertEqual(e.ev("te_pa_press_total_value", c), 200.0 if running else 0.0)
         pressable = no_comments(block(ACTIONS_TRIGGERS, "te_pa_case_pressable"))
-        for call in ("te_pa_holds_known_cartel = yes", "te_pa_cartel_lawful = no", "te_pa_cartel_immune = no"):
+        for call in ("te_pa_holds_proven_cartel = yes", "te_pa_cartel_lawful = no", "te_pa_cartel_immune = no"):
             self.assertIn(call, pressable)
         # the verdict's own test of the same three, so the two cannot drift apart
         verdict = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_verdict"))
-        for call in ("te_pa_holds_known_cartel = yes", "te_pa_cartel_lawful = no", "te_pa_cartel_immune = no"):
+        for call in ("te_pa_holds_proven_cartel = yes", "te_pa_cartel_lawful = no", "te_pa_cartel_immune = no"):
             self.assertIn(call, verdict)
 
     def test_the_modifier_is_the_sum_over_running_suits_from_one_refresh_site(self):

@@ -444,13 +444,13 @@ PA_LEDGER = {
     20: ("routine", "forms a cartel"),
     21: ("threshold", "builds its cartel to a strength mark"),
     22: ("outcome", "no longer holds a cartel"),
-    23: ("outcome", "is exposed as a cartel's author"),
+    23: ("outcome", "is caught: proof found of its cartel"),
     24: ("outcome", "is exposed as having captured the regulator"),
     25: ("routine", "captures the regulator"),
     26: ("routine", "stalls a law"),
     27: ("opportunistic", "endows a foundation"),
     28: ("outcome", "no longer keeps a foundation"),
-    29: ("routine", "pays to expose a cartel"),
+    29: ("routine", "pays to find proof against a cartel"),
     # Task 4b, declared moves (te_pa_moves_effects.txt) and the state's actions (te_pa_actions_effects.txt)
     30: ("declared", "declares a petition"),
     31: ("answer", "the state grants it"),
@@ -595,8 +595,7 @@ PA_LEDGER = {
     # Pressure on a rival's holding (issue #2160, te_pa_rivals_effects.txt; 230-244): the four attacks (a firm's own
     # verbs, by its goal), a secret stirring exposed and a holding free of pressure (outcomes), and Leave Them Be, a
     # Favor request, and its end (the state of the relation).
-    230: ("routine", "undercuts a rival's known cartel"),
-    231: ("routine", "undercuts a secret cartel"),
+    230: ("routine", "undercuts a rival's cartel"),
     232: ("routine", "wages a press war on a rival's paper"),
     233: ("routine", "hires away a rival's researchers"),
     234: ("routine", "stirs up a rival's company town in secret"),
