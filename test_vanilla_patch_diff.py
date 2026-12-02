@@ -561,6 +561,16 @@ class TargetsTest(unittest.TestCase):
             "@@@@@@ technology/technologies/radio  (changed in 10_production.txt)"])
         self.assertFalse([l for l in vpd.format_targets(self.report, diffs="none") if "@@" in l])
 
+    def test_an_inject_that_now_lands_on_vanillas_entry_restates_its_fields(self):
+        """INJECT_OR_CREATE:law_now_exists created the law; now vanilla's has a group."""
+        self.assertEqual(self.section("INJECT blocks that restate a field vanilla changed"), [
+            "replaced  laws/law_now_exists  common/laws/te_laws.txt:32  group  "
+            "(the game reads the mod's copy alone: port vanilla's change)"])
+        self.assertEqual(self.section("vanilla's diff of each field an INJECT block replaces"), [
+            "@@@@@@ laws/law_now_exists  group  (added in 01_more_laws.txt)",
+            "@@ -0,0 +1 @@",
+            "+\tgroup = lawgroup_y"])
+
     def test_the_comparison_needs_no_git(self):
         def decoded(tree):   # as a utf-8-sig read gives it
             return {p: t.lstrip(BOM) for p, t in tree.items()}
@@ -785,6 +795,284 @@ class SweepEdgesTest(unittest.TestCase):
              "warning": "1 block(s) still open at the end of the file"},
             {"file": "game/common/laws/00.txt", "where": "the new commit",
              "warning": "line 4: '}' with no open block"}])
+
+
+def _section(lines, title):
+    """The lines under the `== <title>...` heading of a report, up to the next heading."""
+    start = next(i for i, line in enumerate(lines) if line.lstrip("\n").startswith("== " + title))
+    out = []
+    for line in lines[start + 1:]:
+        if line.startswith("\n=="):
+            break
+        out.append(line)
+    return out
+
+
+# 1.15.3's power plant (#2221), cut down: vanilla added a term to `ai_value`,
+# and the mod's INJECT restates the whole field, so the term never reached the game.
+POWER_OLD = (
+    "building_power_plant = {\n"
+    "\tbuilding_group = bg_power\n"
+    "\tcity_type = city # the old comment\n"
+    "\tunlocking_technologies = { electrical_generation }\n"
+    "\tai_value = {\n"
+    "\t\tvalue = 1000\n"
+    "\t\tif = {\n\t\t\tlimit = { has_power = no }\n\t\t\tadd = 4000\n\t\t}\n"
+    "\t}\n"
+    "}\n")
+POWER_NEW = (
+    "building_power_plant = {\n"
+    "\tbuilding_group = bg_power\n"
+    "    city_type   =   city\n"                     # reformatted, comment gone: no change
+    "\tunlocking_technologies = { electrical_generation dynamo }\n"
+    "\tai_value = {\n"
+    "\t\tvalue = 1000\n"
+    "\t\tif = {\n\t\t\tlimit = { has_power = no }\n\t\t\tadd = 4000\n\t\t}\n"
+    "\t\t# Favor industrialized states\n"
+    "\t\tadd = {\n\t\t\tvalue = manufacturing\n\t\t\tmultiply = 100\n\t\t}\n"
+    "\t}\n"
+    "}\n")
+POWER_MOD = (
+    "INJECT:building_power_plant = {\n"                                   # line 1
+    "\t# the mod's own term, on vanilla's whole field\n"
+    "\tai_value = {\n"                                                    # line 3
+    "\t\tvalue = 1000\n"
+    "\t\tif = {\n\t\t\tlimit = { has_power = no }\n\t\t\tadd = 4000\n\t\t}\n"
+    "\t\tadd = te_term\n"
+    "\t}\n"
+    "\tcity_type = city\n"                                                # line 11: unchanged
+    "\tunlocking_technologies = { te_fusion }\n"                          # line 12
+    "}\n")
+
+
+class InjectFieldsTest(unittest.TestCase):
+    """`targets`'s list of the top-level fields an INJECT block sets that
+    vanilla changed, each with what the INJECT does to vanilla's (#2221)."""
+
+    def sweep(self, old, new, mod):
+        return vpd.sweep_targets(old, new, mod)
+
+    def rows(self, report):
+        return [(r["kind"], f"{r['group']}/{r['key']}", f"{r['file']}:{r['line']}", r["field"])
+                for r in report["inject_fields"]]
+
+    def test_the_power_plants_ai_value_is_replaced_and_its_vanilla_diff_printed(self):
+        report = self.sweep({"common/buildings/00_buildings.txt": POWER_OLD},
+                            {"common/buildings/00_buildings.txt": POWER_NEW},
+                            {"common/buildings/te_buildings.txt": POWER_MOD})
+        # city_type is set on both sides but vanilla only reformatted it.
+        self.assertEqual(self.rows(report), [
+            ("replaced", "buildings/building_power_plant", "common/buildings/te_buildings.txt:3",
+             "ai_value"),
+            ("appended", "buildings/building_power_plant", "common/buildings/te_buildings.txt:12",
+             "unlocking_technologies")])
+        lines = vpd.format_targets(report)
+        self.assertEqual(_section(lines, "INJECT blocks that restate a field vanilla changed: 2"), [
+            "replaced  buildings/building_power_plant  common/buildings/te_buildings.txt:3  ai_value  "
+            "(the game reads the mod's copy alone: port vanilla's change)",
+            "appended  buildings/building_power_plant  common/buildings/te_buildings.txt:12  "
+            "unlocking_technologies  (a list: its items add to vanilla's)"])
+        # The block itself is no REPLACE, so its whole diff is not printed, only the field's.
+        self.assertEqual(_section(lines, "vanilla's diff of each changed entry the mod restates"), [])
+        self.assertEqual(_section(lines, "vanilla's diff of each field an INJECT block replaces"), [
+            "@@@@@@ buildings/building_power_plant  ai_value  (changed in 00_buildings.txt)",
+            "@@ -4,4 +4,9 @@",
+            " \t\t\tlimit = { has_power = no }",
+            " \t\t\tadd = 4000",
+            " \t\t}",
+            "+\t\t# Favor industrialized states",
+            "+\t\tadd = {",
+            "+\t\t\tvalue = manufacturing",
+            "+\t\t\tmultiply = 100",
+            "+\t\t}",
+            " \t}"])
+        self.assertNotIn("vanilla's diff of each field",
+                         "\n".join(vpd.format_targets(report, diffs="none")))
+
+    def test_each_kind_of_field(self):
+        old = {
+            "common/laws/00_laws.txt": (
+                "law_a = {\n\tmodifier = { x_add = 1 }\n"
+                "\tai_enact_weight_modifier = { value = 1 }\n\tprogressiveness = 10\n}\n"),
+            "common/company_types/00_companies.txt": (
+                "company_a = {\n\tbuilding_types = { building_a }\n"
+                "\tprosperity_modifier = { y_mult = 0.1 }\n\tai_will_do = 1\n}\n"),
+            "common/static_modifiers/00_static.txt": (
+                "base_values = {\n\ticon = old.dds\n\tcountry_x_add = 3\n}\n"),
+            "common/script_values/00_values.txt": "war_support = {\n\tvalue = 0\n\tadd = 1\n}\n",
+            "common/journal_entries/00_je.txt": "je_a = {\n\toutcome = { a = 1 }\n}\n",
+            "common/ideologies/00_ideologies.txt": (
+                "ideology_a = {\n\tlawgroup_army = { law_a = approve }\n}\n"),
+            "common/ai_strategies/00_default.txt": (
+                "ai_strategy_default = {\n\tsubsidies = { building_a = must_have }\n"
+                "\tgoods_stances = { grain = { stance = wants_export } }\n"
+                "\tpro_movements = { movement_a }\n\tchange_law_chance = { value = 1 }\n}\n"),
+        }
+        new = {
+            "common/laws/00_laws.txt": (
+                "law_a = {\n\tmodifier = { x_add = 2 }\n"
+                "\tai_enact_weight_modifier = { value = 2 }\n\tprogressiveness = 20\n}\n"),
+            "common/company_types/00_companies.txt": (
+                "company_a = {\n\tbuilding_types = { building_a building_b }\n"
+                "\tprosperity_modifier = { y_mult = 0.2 }\n\tai_will_do = 2\n}\n"),
+            "common/static_modifiers/00_static.txt": (
+                "base_values = {\n\ticon = new.dds\n\tcountry_x_add = 2\n}\n"),
+            "common/script_values/00_values.txt": "war_support = {\n\tvalue = 1\n\tadd = 2\n}\n",
+            "common/journal_entries/00_je.txt": "je_a = {\n\toutcome = { a = 2 }\n}\n",
+            "common/ideologies/00_ideologies.txt": (
+                "ideology_a = {\n\tlawgroup_army = { law_a = disapprove }\n}\n"),
+            "common/ai_strategies/00_default.txt": (
+                "ai_strategy_default = {\n\tsubsidies = { building_a = nice_to_have }\n"
+                "\tgoods_stances = { grain = { stance = wants_high_supply } }\n"
+                "\tpro_movements = { movement_a movement_b }\n\tchange_law_chance = { value = 2 }\n}\n"),
+        }
+        mod = {
+            "common/laws/te_laws.txt": (
+                "INJECT:law_a = {\n\tmodifier = { z_add = 1 }\n"
+                "\tai_enact_weight_modifier = { value = 2 add = 5 }\n\tprogressiveness = 30\n}\n"),
+            "common/company_types/te_companies.txt": (
+                "INJECT:company_a = {\n\tbuilding_types = { building_te }\n"
+                "\tprosperity_modifier = { z_mult = 0.1 }\n\tai_will_do = 3\n}\n"),
+            "common/static_modifiers/te_static.txt": (
+                "INJECT:base_values = {\n\ticon = te.dds\n\tcountry_x_add = -1\n}\n"),
+            "common/script_values/te_values.txt": "INJECT:war_support = {\n\tvalue = 5\n\tadd = 3\n}\n",
+            "common/journal_entries/te_je.txt": "INJECT:je_a = {\n\toutcome = { b = 1 }\n}\n",
+            "common/ideologies/te_ideologies.txt": (
+                "INJECT:ideology_a = {\n\tlawgroup_army = { law_te = approve }\n}\n"),
+            "common/ai_strategies/te_default.txt": (
+                "INJECT:ai_strategy_default = {\n\tsubsidies = { building_te = must_have }\n"
+                "\tgoods_stances = { steel = { stance = wants_export } }\n"
+                "\tpro_movements = { movement_te }\n\tchange_law_chance = { value = 1 add = 39 }\n}\n"),
+        }
+        report = self.sweep(old, new, mod)
+        self.assertEqual({(r["group"], r["field"]): (r["kind"], r["why"])
+                          for r in report["inject_fields"]}, {
+            ("laws", "modifier"): ("summed", "a modifier block: its lines add to vanilla's"),
+            # named like a modifier block, read as a script value
+            ("laws", "ai_enact_weight_modifier"):
+                ("replaced", "the game reads the mod's copy alone: port vanilla's change"),
+            ("laws", "progressiveness"):
+                ("replaced", "the game reads the mod's copy alone: port vanilla's change"),
+            ("company_types", "building_types"): ("appended", "a list: its items add to vanilla's"),
+            ("company_types", "prosperity_modifier"):
+                ("summed", "a modifier block: its lines add to vanilla's"),
+            ("company_types", "ai_will_do"):
+                ("replaced", "the game reads the mod's copy alone: port vanilla's change"),
+            ("static_modifiers", "country_x_add"): ("summed", "a modifier line: it adds to vanilla's"),
+            ("static_modifiers", "icon"):
+                ("replaced", "the game reads the mod's copy alone: port vanilla's change"),
+            ("script_values", "value"):
+                ("replaced", "a `value` step starts the count again: port vanilla's change"),
+            ("script_values", "add"): ("appended", "a step: it runs after vanilla's steps"),
+            ("journal_entries", "outcome"): ("appended", "another entry beside vanilla's"),
+            ("ideologies", "lawgroup_army"):
+                ("appended", "a second block beside vanilla's: both apply"),
+            ("ai_strategies", "subsidies"):
+                ("merged", "key by key: a key vanilla's block holds keeps vanilla's value"),
+            ("ai_strategies", "goods_stances"):
+                ("merged", "key by key, as `subsidies` (unread): a key vanilla's block holds keeps "
+                           "vanilla's value"),
+            ("ai_strategies", "pro_movements"):
+                ("appended", "a list: taken to add to vanilla's, unread on an AI strategy "
+                             "(TE_SELF_CHECK ai_movement_lists)"),
+            ("ai_strategies", "change_law_chance"):
+                ("replaced", "the game reads the mod's copy alone: port vanilla's change"),
+        })
+        # The replaced first, then the merged, the appended and the summed.
+        kinds = [r["kind"] for r in report["inject_fields"]]
+        self.assertEqual(kinds, sorted(kinds, key=vpd._KIND_ORDER.get))
+        self.assertEqual(kinds[:6], ["replaced"] * 6)
+        # One diff per replaced field, each of the field's lines alone.
+        self.assertEqual([(d["group"], d["key"], d["field"]) for d in report["inject_diffs"]], [
+            ("ai_strategies", "ai_strategy_default", "change_law_chance"),
+            ("company_types", "company_a", "ai_will_do"),
+            ("laws", "law_a", "ai_enact_weight_modifier"),
+            ("laws", "law_a", "progressiveness"),
+            ("script_values", "war_support", "value"),
+            ("static_modifiers", "base_values", "icon")])
+        diff = next(d for d in report["inject_diffs"] if d["field"] == "progressiveness")
+        self.assertEqual(diff["lines"], ["@@ -1 +1 @@", "-\tprogressiveness = 10",
+                                         "+\tprogressiveness = 20"])
+
+    def test_only_inject_blocks_on_changed_or_added_entries_and_only_changed_fields(self):
+        old = {"common/laws/00.txt": (
+            "law_changed = {\n\tgroup = g\n\tprogressiveness = 10\n\tdropped = yes\n}\n"
+            "law_gone = {\n\tgroup = g\n}\n"
+            "law_restated = {\n\tgroup = g\n}\n")}
+        new = {"common/laws/00.txt": (
+            "law_changed = {\n\tgroup = g\n\tprogressiveness = 20\n\tadded = yes\n}\n"
+            "law_restated = {\n\tgroup = h\n}\n"
+            "law_arrived = {\n\tgroup = g\n}\n")}
+        mod = {"common/laws/te.txt": (
+            "INJECT:law_changed = {\n"                       # line 1
+            "\tgroup = g\n"                                  # unchanged in vanilla: not listed
+            "\tprogressiveness = 30\n"                       # line 3
+            "\tprogressiveness = 40\n"                       # the same field again: one line
+            "\tdropped = no\n"                               # vanilla dropped it: listed
+            "\tadded = no\n"                                 # vanilla added it: listed
+            "}\n"
+            "TRY_INJECT:law_changed = {\n\tprogressiveness = 50\n}\n"     # line 8: another block
+            "INJECT:law_gone = {\n\tgroup = te\n}\n"                      # no target now
+            "REPLACE:law_restated = {\n\tgroup = te\n}\n"                 # restated whole: not here
+            "INJECT_OR_CREATE:law_arrived = {\n\tgroup = te\n}\n")}       # line 17: lands on vanilla's
+        report = self.sweep(old, new, mod)
+        self.assertEqual(self.rows(report), [
+            ("replaced", "laws/law_arrived", "common/laws/te.txt:18", "group"),
+            ("replaced", "laws/law_changed", "common/laws/te.txt:3", "progressiveness"),
+            ("replaced", "laws/law_changed", "common/laws/te.txt:5", "dropped"),
+            ("replaced", "laws/law_changed", "common/laws/te.txt:6", "added"),
+            ("replaced", "laws/law_changed", "common/laws/te.txt:9", "progressiveness")])
+        # A field two blocks replace has one diff.
+        diffs = {(d["key"], d["field"]): d["lines"] for d in report["inject_diffs"]}
+        self.assertEqual(sorted(diffs), [("law_arrived", "group"), ("law_changed", "added"),
+                                         ("law_changed", "dropped"),
+                                         ("law_changed", "progressiveness")])
+        self.assertEqual(diffs[("law_changed", "dropped")], ["@@ -1 +0,0 @@", "-\tdropped = yes"])
+        self.assertEqual(diffs[("law_arrived", "group")], ["@@ -0,0 +1 @@", "+\tgroup = g"])
+
+    def test_a_replace_directive_on_the_field_and_a_one_line_block(self):
+        old = {"common/laws/00.txt": "law_a = { modifier = { x_add = 1 } weight = 1 }\n"}
+        new = {"common/laws/00.txt": "law_a = { modifier = { x_add = 2 } weight = 2 }\n"}
+        mod = {"common/laws/te.txt": "\n\nINJECT:law_a = { REPLACE:modifier = { y_add = 1 } weight = 3 }\n"}
+        report = self.sweep(old, new, mod)
+        self.assertEqual([(r["kind"], r["line"], r["field"], r["why"]) for r in report["inject_fields"]], [
+            ("replaced", 3, "modifier", "a REPLACE: field: port vanilla's change"),
+            ("replaced", 3, "weight", "the game reads the mod's copy alone: port vanilla's change")])
+
+    def test_entry_fields_reads_the_top_level_of_a_block(self):
+        blocks, _w = vpd.blocks_in("buildings", "x = 1\n" + POWER_NEW)
+        fields = vpd.entry_fields(blocks[1])
+        self.assertEqual([(f.key, f.line) for f in fields], [
+            ("building_group", 3), ("city_type", 4), ("unlocking_technologies", 5), ("ai_value", 6)])
+        self.assertEqual(fields[2].value, "{ electrical_generation dynamo }")
+        self.assertEqual(fields[3].lines[0], "\tai_value = {")
+        self.assertEqual(fields[3].lines[-1], "\t}")     # not the entry's closing brace
+        self.assertEqual(vpd.entry_fields(blocks[0]), [])   # a scalar has none
+        # A comment after a field belongs to no field.
+        blocks, _w = vpd.blocks_in("laws", "law_a = {\n\ta = 1\n\t# about b\n\n\tb = 2\n}\n")
+        self.assertEqual([f.lines for f in vpd.entry_fields(blocks[0])], [["\ta = 1"], ["\tb = 2"]])
+
+    def test_the_kind_of_a_field_by_its_shape(self):
+        kind = vpd.inject_field_kind
+        self.assertEqual(kind("laws", "modifier", "{ x_add = 1 }")[0], vpd.SUMMED)
+        self.assertEqual(kind("production_methods", "building_modifiers",
+                              "{ workforce_scaled = { goods_input_coal_add = 5 } }")[0], vpd.SUMMED)
+        # A modifier-named field that is a script value on either side is replaced.
+        self.assertEqual(kind("laws", "x_modifier", "{ add = 1 }")[0], vpd.REPLACED)
+        self.assertEqual(kind("laws", "x_modifier", "{ y = 1 }", ["{ value = 1 }"])[0], vpd.REPLACED)
+        self.assertEqual(kind("laws", "ai_x_modifier", "{ y = 1 }")[0], vpd.REPLACED)
+        # A scalar named like a modifier is a plain field (building groups' construction_efficiency_modifier).
+        self.assertEqual(kind("building_groups", "construction_efficiency_modifier", "0.5")[0],
+                         vpd.REPLACED)
+        # Lists, of words or of blocks; an empty block is no list.
+        self.assertEqual(kind("company_types", "building_types", "{ a b }")[0], vpd.APPENDED)
+        self.assertEqual(kind("terrain", "textures", "{ { weight = 1 } }")[0], vpd.APPENDED)
+        self.assertEqual(kind("laws", "possible", "{ }")[0], vpd.REPLACED)
+        # A flat line of a static modifier sums; elsewhere a number is a plain field.
+        self.assertEqual(kind("static_modifiers", "x_add", "-0.5")[0], vpd.SUMMED)
+        self.assertEqual(kind("static_modifiers", "x_add", ".5")[0], vpd.SUMMED)
+        self.assertEqual(kind("buildings", "levels_per_mesh", "50")[0], vpd.REPLACED)
+        self.assertEqual(kind("buildings", "ai_value", "{ value = 1 }")[0], vpd.REPLACED)
 
 
 class ConsequenceTest(unittest.TestCase):

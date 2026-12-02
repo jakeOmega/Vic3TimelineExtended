@@ -550,6 +550,35 @@ def render_summary_triggers_effects(entries: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+# An iterator: a trigger `any_<x>` or an effect `every_<x>` / `random_<x>` /
+# `ordered_<x>`. Those the dump gives no Supported Targets (`every_in_list`,
+# `random_list`, `any_false`) walk no scope type and are left out.
+_ITERATOR_NAME_RE = re.compile(r"^(?:any|every|random|ordered)_")
+ITERATOR_TARGETS_NOTE = (
+    "name|targets: each iterator (any_<x> in triggers.log, every_/random_/ordered_<x> in effects.log) "
+    "and its Supported Targets, the scope its block runs in."
+)
+
+
+def render_summary_iterator_targets(triggers: list[dict], effects: list[dict]) -> str:
+    """`name|targets` for every iterator the dump gives Supported Targets.
+
+    The other summaries carry an entry's supported scopes only, and an
+    iterator's target is not always its name: `any_active_law` walks laws,
+    `every_scope_regional_hqs` buildings, `every_combat_unit` the
+    `new_combat_unit` scope (#2240)."""
+    targets: dict[str, list[str]] = {}
+    for entry in list(triggers) + list(effects):
+        name = entry.get("name", "")
+        if not _ITERATOR_NAME_RE.match(name) or not entry.get("targets"):
+            continue
+        row = targets.setdefault(name, [])
+        for target in entry["targets"]:
+            if target not in row:
+                row.append(target)
+    return "".join(f"{name}|{','.join(row)}\n" for name, row in sorted(targets.items()))
+
+
 def render_summary_modifiers(entries: list[dict]) -> str:
     lines = []
     for entry in sorted(entries, key=lambda e: e.get("name", "")):
@@ -691,6 +720,11 @@ def render_all(
         "effects_summary.txt",
         _txt_header("effects.log", effects_version, REGIONAL_ITERATOR_NOTE)
         + render_summary_triggers_effects(effects),
+    )
+    _write(
+        "iterator_targets_summary.txt",
+        _txt_header("triggers.log + effects.log", triggers_version or effects_version, ITERATOR_TARGETS_NOTE)
+        + render_summary_iterator_targets(triggers, effects),
     )
     _write("modifiers_summary.txt", _txt_header("modifiers.log", modifiers_version) + render_summary_modifiers(modifiers))
     _write(
