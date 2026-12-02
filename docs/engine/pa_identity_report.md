@@ -9,6 +9,6 @@ _None._
 
 ## Coverage
 
-- roots: 135
-- definitions read: 476
+- roots: 157
+- definitions read: 1427
 - flags: 0

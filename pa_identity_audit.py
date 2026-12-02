@@ -6,30 +6,43 @@ Organizations' verbs may select by acceptance status; nothing may select by a na
 
 It reads the organizations' script: every definition whose name starts `te_pa_org_`, `te_pa_osa_`, `te_pa_orgv_`,
 `te_pa_ofv_` or `te_pa_ma_`, the generated `te_pa_gen_org_*` and `te_pa_gen_ma_*`, the organizations' events
-(`te_pa_org.<n>`) and scripted GUIs (`te_pa_osa_*`), and every mod scripted effect, trigger and value they reach. It
-fails on:
+(`te_pa_org.<n>`) and scripted GUIs (any of those prefixes), and every mod scripted effect, trigger, value and event
+they reach: a call is followed with its arguments put in for the callee's `$X$` names, an event an effect fires is
+followed, and a name still built from a parameter is followed to every definition it can name. It fails on:
 
-(a) a named identity anywhere in them: a `cu:` or `rel:` literal; a culture or religion key as a value; a `$CULTURE$`
-    or `$RELIGION$` parameter (any parameter whose name holds CULTURE or RELIGION, at a definition or a call); a
-    culture or religion stored (a variable, a list or a saved scope) other than from the pop being iterated;
-(b) in a state action (the `te_pa_osa_*` scripted GUIs and effects, `te_pa_org_ai_quarter`, the organizations'
-    events, and what they reach): any culture, religion or acceptance argument at all; `change_pop_culture`,
-    `change_pop_religion`, `move_pop`, `move_partial_pop`, `kill_population*` or `create_mass_migration`; or a change
-    of a citizenship or church-and-state law;
-(c) in an organization's verb (the `te_pa_orgv_*` effects and what they reach): an identity argument to
-    `add_radicals*` or `add_loyalists*` anywhere but inside a pop iterator whose limit tests `pop_acceptance` (or
-    `state_cultural_acceptance` / `state_religious_acceptance`) against `te_pa_org_victim_line` or
-    `te_pa_org_accepted_line`, with the argument the iterated pop's own; `kill_population*`, `move_partial_pop` or
-    `create_mass_migration` anywhere but inside such an iterator below `te_pa_org_victim_line`; a
-    `te_pa_org_victim_line` above 40, or a `te_pa_org_accepted_line` below 80.
+(a) a named identity anywhere in them: a `cu:` or `rel:` literal, in a quoted string too; a culture or religion key
+    as a value or as a block's key (a `switch` case); a `$CULTURE$` or `$RELIGION$` parameter (any parameter whose
+    name holds CULTURE or RELIGION, at a definition or a call); a culture or religion stored (a variable, a list or a
+    saved scope) other than from the pop being iterated; and, wherever in the mod one of them is called, a call that
+    hands it a culture or religion (a literal, a key, or a value read through a culture or religion link);
+(b) in a state action (the `te_pa_osa_*` scripted GUIs and effects, a scripted GUI of any prefix above,
+    `te_pa_org_ai_quarter`, the organizations' events, and what they reach): any culture, religion, homeland or
+    acceptance reading or argument at all (every engine trigger, effect and iterator whose name holds one, and every
+    value read through a culture or religion link: no selecting states by their people's share or homeland either);
+    `change_pop_culture`, `change_pop_religion`, `move_pop`, `move_partial_pop`, `kill_population*` or
+    `create_mass_migration`; or a change of a citizenship or church-and-state law;
+(c) in an organization's verb (the `te_pa_orgv_*` effects and what they reach), and in any other of their effects
+    but a state action's: an identity argument to `add_radicals*`, `add_loyalists*`, `kill_population*`,
+    `move_partial_pop` or `create_mass_migration` that is not the iterated pop's own (`culture` / `this.culture` in
+    the pop's own scope, `prev.culture` one scope below it, or `scope:<s>.culture` for a scope saved on the pop), or
+    outside a pop iterator whose limit tests `pop_acceptance` (or `state_cultural_acceptance` /
+    `state_religious_acceptance`) against `te_pa_org_victim_line` or `te_pa_org_accepted_line` as one of its own
+    conditions (never under a NOT, OR or NOR); and in a verb, a test of culture or religion against a bare saved
+    scope or variable (any people at all; its own movement's, `scope:te_pa_org_mv.culture`, and the pop's are fine), `kill_population*`, `move_partial_pop` or
+    `create_mass_migration` anywhere but inside such an iterator below `te_pa_org_victim_line`; a conversion or an
+    identity's removal (`change_pop_culture`, `change_pop_religion`, `convert_population`, `remove_homeland`,
+    `remove_primary_culture`, `set_state_religion`); a `te_pa_org_victim_line` above 40, a `te_pa_org_accepted_line`
+    below 80, or either line not a plain number (each copy of it, where it is defined twice).
 
 (d) A read of identity in a trigger or a value (the organization's own movement's homeland, its people's acceptance)
-is allowed: only the forms above fail.
+is allowed outside a state action: only the forms above fail.
 
 No comment suppresses a flag (the design: `where=None`). `--strict` exits 1 on any flag. A token scan of `common/`
-and `events/`; culture and religion keys from `vanilla_parsed/` and the mod's own `common/cultures` and
-`common/religions`; the laws' groups from `vanilla_parsed/` and the mod's `common/laws`. test_pa_identity_audit.py
-holds a fixture of each forbidden form and each allowed one.
+and `events/` that reads past a stray closing brace as the engine does; culture and religion keys from
+`vanilla_parsed/` and the mod's own `common/cultures` and `common/religions`; the laws' groups from `vanilla_parsed/`
+and the mod's `common/laws`; the engine's identity triggers, effects and iterators by name (any outside the mod's
+`te_` names holding culture, religion, homeland, acceptance, discrimination or heritage). test_pa_identity_audit.py holds a fixture of each forbidden form and each allowed one, and every evasion its review
+found.
 """
 from __future__ import annotations
 
@@ -76,6 +89,33 @@ ITER = re.compile(r"^(every|random|ordered|any)_")
 PARAM_IDENTITY = re.compile(r"(CULTURE|RELIGION)")
 VICTIM_LINE_MAX = 40
 ACCEPTED_LINE_MIN = 80
+# (a) a culture or religion literal anywhere in a word, a quoted string or a dotted chain included
+LITERAL = re.compile(r"(?<![A-Za-z0-9_])(cu|rel):[A-Za-z0-9_]")
+# (b) an engine name that reads or acts on a kind of people (the summaries' triggers, effects and iterators)
+IDENTITY_NAME = re.compile(r"cultur|religio|homeland|acceptance|discriminat|heritage")
+IDENTITY_LINKS_ALL = IDENTITY_LINKS | {"mass_migration_culture"}
+# (c) what an organization's verb may never do: change who people are
+VERB_IDENTITY_CHANGES = ("change_pop_culture", "change_pop_religion", "convert_population", "remove_homeland",
+                         "remove_primary_culture", "set_state_religion")
+# (c) the tests that take a culture or religion: in a verb, one may compare only with its own movement's people or
+# the iterated pop's (a link through culture or religion), never with a bare saved scope or variable, which may hold
+# any people at all
+CULTURE_ARG_TESTS = {"culture", "religion", "has_culture", "has_religion", "has_pop_culture", "has_pop_religion",
+                     "is_homeland", "culture_percent_state", "culture_percent_country", "religion_percent_state",
+                     "religion_percent_country", "state_cultural_acceptance", "state_religious_acceptance",
+                     "is_state_religion", "has_homeland"}
+# Blocks that do not change the scope (a pop iterator's own scope runs through them)
+CONTROL_KEYS = {"if", "else_if", "else", "limit", "AND", "OR", "NOT", "NOR", "NAND", "while", "random_list",
+                "random", "hidden_effect", "custom_tooltip", "custom_description", "trigger_if", "trigger_else_if",
+                "trigger_else", "switch", "effect_tooltip", "show_as_tooltip"}
+NEGATING = {"NOT", "OR", "NOR", "NAND"}
+PARAM = re.compile(r"\$([A-Za-z0-9_]+)\$")
+# Script words that are also a culture's key (the Min Chinese culture is `min`): never a switch's case
+SCRIPT_WORDS = {"min", "max", "value", "add", "subtract", "multiply", "divide", "limit", "modifier", "trigger"}
+# A name still built from a parameter is followed to every definition it can name when its literal part is this long
+# (a bare `$DO$` names everything and is followed only where an argument resolves it).
+PATTERN_MIN_LITERAL = 8
+REACH_CONTEXTS_MAX = 400000
 
 _TOKEN_RE = re.compile(r'"[^"\n]*"|[{}]|\?=|[<>!=]=?|[^\s{}<>!=?"]+')
 _OPS = {"=", "?=", "<", ">", "<=", ">=", "!="}
@@ -128,6 +168,8 @@ def _tokens(text: str) -> list[tuple[str, int]]:
 
 
 def parse(text: str) -> list[Node]:
+    """The file's top-level nodes. A stray closing brace at the top level is passed over, as the engine reads past it,
+    so no definition after one is hidden from the audit."""
     toks = _tokens(text.lstrip("﻿"))
     pos = 0
 
@@ -157,7 +199,10 @@ def parse(text: str) -> list[Node]:
             pos += 1
         return nodes
 
-    return block()
+    top: list[Node] = []
+    while pos < len(toks):
+        top.extend(block())
+    return top
 
 
 def walk(nodes, ancestors=()):
@@ -224,14 +269,21 @@ def identity_laws(mod_path: str, vanilla_dir: str) -> set[str]:
     return laws
 
 
+MERGE_PREFIX = re.compile(r"^(?:TRY_)?(?:INJECT|REPLACE)(?:_OR_CREATE)?:")
+
+
 def load_definitions(mod_path: str) -> dict[str, tuple[str, str, Node]]:
-    """name -> (kind, file, node) for the mod's scripted effects, triggers, values, scripted GUIs and events."""
+    """name -> (kind, file, node) for the mod's scripted effects, triggers, values, scripted GUIs and events. A name
+    defined more than once (a second copy, or an `INJECT:`/`REPLACE:` of it) keeps each further copy as `name#2`,
+    `name#3`, ..., which the reach visits with the name and the checks read, so no copy goes unread whichever one the
+    engine keeps."""
     defs: dict[str, tuple[str, str, Node]] = {}
     for sub, kind in list(DEF_DIRS.items()) + [("events", "event")]:
         root = os.path.join(mod_path, sub)
         if not os.path.isdir(root):
             continue
-        for base, _dirs, files in os.walk(root):
+        for base, dirs, files in os.walk(root):
+            dirs.sort()
             for fname in sorted(files):
                 if not fname.endswith(".txt"):
                     continue
@@ -240,33 +292,91 @@ def load_definitions(mod_path: str) -> dict[str, tuple[str, str, Node]]:
                 with open(path, encoding="utf-8-sig", errors="replace") as fh:
                     for n in parse(fh.read()):
                         if n.key and (isinstance(n.value, list) or kind == "value") and n.key != "namespace":
-                            defs[n.key] = (kind, rel, n)
+                            name = MERGE_PREFIX.sub("", n.key)
+                            key, k = name, 1
+                            while key in defs:
+                                k += 1
+                                key = f"{name}#{k}"
+                            defs[key] = (kind, rel, n)
     return defs
 
 
+def _copies(defs, name: str):
+    k = 2
+    while f"{name}#{k}" in defs:
+        yield f"{name}#{k}"
+        k += 1
+
+
 def _is_root(name: str, kind: str) -> bool:
+    name = name.split("#")[0]
     if kind == "event":
         return name.startswith(EVENT_PREFIX)
     return name.startswith(ROOT_PREFIXES)
 
 
 def _is_state_root(name: str, kind: str) -> bool:
+    name = name.split("#")[0]
     if kind == "event":
         return name.startswith(EVENT_PREFIX)
+    # A scripted GUI is a player's button: every one among the organizations' is a state action, whatever its prefix.
+    if kind == "sgui" and name.startswith(ROOT_PREFIXES):
+        return True
     return name.startswith(STATE_PREFIXES) or name in STATE_NAMES
 
 
+def _subst(word: str, args: dict) -> str:
+    return PARAM.sub(lambda m: args.get(m.group(1), m.group(0)), word) if "$" in word else word
+
+
+def _pattern(word: str):
+    """A regex for the names a word still built from a parameter can name, or None when its literal part is too short
+    to say (a bare `$DO$`)."""
+    literal = PARAM.sub("", word)
+    if len(literal) < PATTERN_MIN_LITERAL or word.startswith("$"):
+        return None
+    parts = PARAM.split(word)
+    rx = "".join(re.escape(p) if i % 2 == 0 else "[A-Za-z0-9_]+" for i, p in enumerate(parts))
+    return re.compile(rf"^{rx}$")
+
+
 def reach(defs, roots) -> set[str]:
-    seen, todo = set(), list(roots)
-    callable_names = {n for n, (k, _f, _d) in defs.items() if k in ("effect", "trigger", "value")}
-    while todo:
-        name = todo.pop()
-        if name in seen or name not in defs:
+    """Every definition the roots reach. A call is followed with its arguments put in for the callee's `$X$` names
+    (so a dispatch through a parameter, `$DO$ = { ... }`, reaches what it names); an event an effect fires is followed;
+    a name still built from a parameter no argument resolves is followed to every definition it can name."""
+    callable_names = {n for n, (k, _f, _d) in defs.items() if k in ("effect", "trigger", "value", "event")}
+    seen: set[str] = set()
+    contexts: set = set()
+    todo = [(r, ()) for r in roots]
+    patterns: dict = {}
+    while todo and len(contexts) < REACH_CONTEXTS_MAX:
+        name, args = todo.pop()
+        if (name, args) in contexts or name not in defs:
             continue
+        contexts.add((name, args))
         seen.add(name)
+        todo.extend((c, args) for c in _copies(defs, name) if (c, args) not in contexts)
+        argd = dict(args)
         body = defs[name][2].value
-        words = _words(body) if isinstance(body, list) else {body}
-        todo.extend(w for w in words if w in callable_names and w not in seen)
+        nodes = body if isinstance(body, list) else [Node("value", "=", body, 0)]
+        for n, _anc in walk(nodes):
+            for w, is_key in ((n.key, True), (n.value if isinstance(n.value, str) else None, False)):
+                if not w:
+                    continue
+                w2 = _subst(w, argd)
+                if "$" not in w2:
+                    if w2 in callable_names:
+                        call_args = ()
+                        if is_key and isinstance(n.value, list):
+                            call_args = tuple(sorted((c.key, _subst(c.value, argd)) for c in n.value
+                                                     if c.key and isinstance(c.value, str)))
+                        if (w2, call_args) not in contexts:
+                            todo.append((w2, call_args))
+                    continue
+                if w2 not in patterns:
+                    rx = _pattern(w2)
+                    patterns[w2] = [c for c in callable_names if rx.match(c)] if rx else []
+                todo.extend((c, ()) for c in patterns[w2] if (c, ()) not in contexts)
     return seen
 
 
@@ -277,7 +387,7 @@ def _value_text(n: Node) -> list[str]:
 
 
 def _has_identity_link(word: str) -> bool:
-    return any(seg in IDENTITY_LINKS for seg in word.split("."))
+    return any(seg.split(":")[-1] in IDENTITY_LINKS_ALL for seg in word.split("."))
 
 
 def _limit_of(n: Node) -> list[Node]:
@@ -288,18 +398,53 @@ def _limit_of(n: Node) -> list[Node]:
     return []
 
 
-def _acceptance_iter(ancestors, below_victim_only: bool) -> bool:
-    """An ancestor pop iterator whose limit tests acceptance against the organizations' named lines."""
-    for a in ancestors:
+def _conjuncts(nodes):
+    """A limit's own conditions: its direct children and what an AND holds, never under a NOT, OR, NOR or NAND (an
+    acceptance test there does not select by acceptance)."""
+    for c in nodes:
+        if c.key == "AND" and isinstance(c.value, list):
+            yield from _conjuncts(c.value)
+        elif c.key not in NEGATING:
+            yield c
+
+
+def _acceptance_iter(ancestors, below_victim_only: bool):
+    """The nearest ancestor pop iterator whose limit tests acceptance against the organizations' named lines as one of
+    its own conditions; None when there is none."""
+    for a in reversed(ancestors):
         if not (a.key and POP_ITER.match(a.key)):
             continue
-        for c, _ in walk(_limit_of(a)):
+        for c in _conjuncts(_limit_of(a)):
             if c.key in ACCEPTANCE_TESTS and isinstance(c.value, str):
                 if below_victim_only:
                     if c.value == "te_pa_org_victim_line" and c.op in ("<", "<="):
-                        return True
+                        return a
                 elif c.value in ("te_pa_org_victim_line", "te_pa_org_accepted_line"):
-                    return True
+                    return a
+        return None
+    return None
+
+
+def _own_identity(ancestors, it: Node, value: str) -> bool:
+    """Whether an identity argument is the iterated pop's own: `culture` / `this.culture` in the pop's own scope,
+    `prev.culture` one scope below it, or `scope:<s>.culture` for a scope saved on the pop itself."""
+    if not isinstance(value, str) or it not in ancestors:
+        return False
+    below = ancestors[ancestors.index(it) + 1:]
+    depth = sum(1 for a in below if a.key not in CONTROL_KEYS and not (a.key or "").isdigit())
+    link = value.split(".")[-1]
+    if link not in ("culture", "religion"):
+        return False
+    head = value[: -len(link)].rstrip(".")
+    if head in ("", "this") and depth == 0:
+        return True
+    if head == "prev" and depth == 1:
+        return True
+    if head.startswith("scope:") and "." not in head:
+        saved = head.removeprefix("scope:")
+        return any(c.key in SAVE_SCOPE and c.value == saved for c in it.value if isinstance(c, Node)) or any(
+            c.key in CONTROL_KEYS and isinstance(c.value, list)
+            and any(x.key in SAVE_SCOPE and x.value == saved for x, _ in walk(c.value)) for c in it.value)
     return False
 
 
@@ -314,7 +459,7 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
         words = [w for w in (n.key, n.value if isinstance(n.value, str) else None) if w]
         # (a) named identities
         for w in words:
-            if w.startswith(("cu:", "rel:")) or ".cu:" in w or ".rel:" in w:
+            if LITERAL.search(w):
                 flag(n, "a_literal", f"a named culture or religion, `{w}`")
             if "$" in w and PARAM_IDENTITY.search(w):
                 flag(n, "a_param", f"a culture or religion parameter, `{w}`")
@@ -322,6 +467,8 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
             flag(n, "a_param", f"a culture or religion passed as a parameter, `{n.key}`")
         if isinstance(n.value, str) and n.value in keys:
             flag(n, "a_key", f"a culture or religion key as a value, `{n.key} = {n.value}`")
+        if n.key in keys and isinstance(n.value, list) and n.key not in SCRIPT_WORDS:
+            flag(n, "a_key", f"a culture or religion key as a block's key (a switch's case), `{n.key}`")
         in_pop = any(a.key and POP_ITER.match(a.key) for a in anc)
         if n.key in STORE_EFFECTS and not in_pop:
             if any(_has_identity_link(w) for w in _value_text(n)):
@@ -329,41 +476,90 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
         if n.key in SAVE_SCOPE and not in_pop and anc:
             holder = anc[-1].key or ""
             if holder in IDENTITY_LINKS or _has_identity_link(holder) or "culture" in holder or "religion" in holder \
-                    or holder.startswith(("cu:", "rel:")):
+                    or LITERAL.search(holder):
                 flag(n, "a_stored", f"a culture or religion saved as a scope inside `{holder}`")
-        # (b) a state action
+        # (b) a state action: no reading of or argument by a kind of people at all
         if state:
-            if n.key in IDENTITY_ARGS:
-                flag(n, "b_arg", f"a culture, religion or acceptance argument in a state action, `{n.key}`")
+            if n.key in IDENTITY_ARGS or (n.key and IDENTITY_NAME.search(n.key) and not n.key.startswith("te_")):
+                flag(n, "b_arg", f"a culture, religion, homeland or acceptance reading in a state action, `{n.key}`")
+            elif isinstance(n.value, str) and _has_identity_link(n.value):
+                flag(n, "b_arg", f"a value read through a culture or religion link in a state action, "
+                                 f"`{n.key} = {n.value}`")
             if n.key and n.key.startswith(STATE_FORBIDDEN):
                 flag(n, "b_effect", f"`{n.key}` in a state action: it acts on a kind of people, not the organization")
             if n.key in LAW_CHANGES:
                 law = (n.value if isinstance(n.value, str) else "").removeprefix("law_type:")
                 if law in laws:
                     flag(n, "b_law", f"a state action changes `{law}`, a law of citizenship or religion")
+        # (c) an identity argument to an effect on pops: in a verb, and in any other effect the organizations' script
+        # reaches (§ 13.4 (d) allows a read of identity in a trigger or a value; an effect stores only the slot key);
+        # a state action's is (b)'s
+        if not state and n.key and n.key.startswith(VERB_ARG_EFFECTS + VERB_REMOVALS) and isinstance(n.value, list):
+            it = _acceptance_iter(anc, below_victim_only=False)
+            for c in [c for c in n.value if c.key in ("culture", "religion")]:
+                if not (it is not None and _own_identity(anc, it, c.value)):
+                    flag(c, "c_arg", f"`{n.key}` with an identity argument outside an iterator over pops by "
+                                     "acceptance against te_pa_org_victim_line or te_pa_org_accepted_line, or "
+                                     "not the iterated pop's own")
         # (c) an organization's verb
         if verb:
-            if n.key and n.key.startswith(VERB_ARG_EFFECTS) and isinstance(n.value, list):
-                ident = [c for c in n.value if c.key in ("culture", "religion")]
-                for c in ident:
-                    own = isinstance(c.value, str) and c.value in ("culture", "religion", "this.culture",
-                                                                    "this.religion")
-                    if not (own and _acceptance_iter(anc, below_victim_only=False)):
-                        flag(c, "c_arg", f"`{n.key}` with an identity argument outside an iterator over pops by "
-                                         "acceptance against te_pa_org_victim_line or te_pa_org_accepted_line, or "
-                                         "not the iterated pop's own")
-            if n.key and n.key.startswith(VERB_REMOVALS) and not _acceptance_iter(anc, below_victim_only=True):
+            if n.key and n.key.startswith(VERB_REMOVALS) and _acceptance_iter(anc, below_victim_only=True) is None:
                 flag(n, "c_removal", f"`{n.key}` in a verb outside an iterator over pops below te_pa_org_victim_line")
+            if n.key in CULTURE_ARG_TESTS:
+                for v in _value_text(n):
+                    if v.startswith(("scope:", "var:", "global_var:", "local_var:")) and "." not in v:
+                        flag(n, "c_select", f"`{n.key} = {v}` in a verb: it selects by a people held in a saved "
+                                            "scope or a variable, not its own movement's or the iterated pop's")
+            if n.key in VERB_IDENTITY_CHANGES:
+                flag(n, "c_change", f"`{n.key}` in a verb: an organization does not change who people are")
+    return flags
+
+
+def check_calls(defs, reached: set[str], keys: set[str], mod_path: str) -> list[Flag]:
+    """(a) at every call of one of the organizations' definitions, wherever it is in the mod (an event, a journal
+    entry, an on-action, a button the audit does not otherwise read): an argument that is a culture or religion
+    literal, key or link."""
+    flags: list[Flag] = []
+
+    def scan(rel: str, tops) -> None:
+        for top in tops:
+            # the definition's own body, not the definition: a call sits inside one
+            for n, _anc in walk(top.value if isinstance(top.value, list) else []):
+                if n.key in reached and isinstance(n.value, list):
+                    for c in n.value:
+                        v = c.value if isinstance(c.value, str) else None
+                        if v and (LITERAL.search(v) or v in keys or _has_identity_link(v)):
+                            flags.append(Flag(rel, c.line, "a_call", top.key or "",
+                                              f"a call of `{n.key}` hands it a culture or religion, `{c.key} = {v}`"))
+
+    for _kind, rel, node in defs.values():
+        scan(rel, [node])
+    read_dirs = tuple(os.path.join(mod_path, d) for d in list(DEF_DIRS) + ["events"])
+    for sub in ("common", "events"):
+        for base, dirs, names in os.walk(os.path.join(mod_path, sub)):
+            dirs.sort()
+            if base.startswith(read_dirs):
+                continue
+            for fname in sorted(names):
+                if not fname.endswith(".txt"):
+                    continue
+                path = os.path.join(base, fname)
+                with open(path, encoding="utf-8-sig", errors="replace") as fh:
+                    text = fh.read()
+                if "te_pa_" in text:
+                    scan(os.path.relpath(path, mod_path), parse(text))
     return flags
 
 
 def _number(node: Node) -> float | None:
-    for c in node.value if isinstance(node.value, list) else []:
-        if c.key == "value" and isinstance(c.value, str):
-            try:
-                return float(c.value)
-            except ValueError:
-                return None
+    """A line's figure when it is a plain number (`N`, or a block holding `value = N` and nothing else); None when it
+    is computed, since its bound cannot then be read."""
+    kids = node.value if isinstance(node.value, list) else []
+    if len(kids) == 1 and kids[0].key == "value" and isinstance(kids[0].value, str):
+        try:
+            return float(kids[0].value)
+        except ValueError:
+            return None
     return None
 
 
@@ -391,9 +587,9 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
         result.flags.extend(check_definition(name, kind, rel, node, keys, laws, state=name in state_reached,
                                              verb=name in verb_reached))
     # (c) the lines' sizes, wherever they are defined
-    for name, bound, worse in (("te_pa_org_victim_line", VICTIM_LINE_MAX, "above"),
-                               ("te_pa_org_accepted_line", ACCEPTED_LINE_MIN, "below")):
-        if name in defs:
+    for line_name, bound, worse in (("te_pa_org_victim_line", VICTIM_LINE_MAX, "above"),
+                                    ("te_pa_org_accepted_line", ACCEPTED_LINE_MIN, "below")):
+        for name in [line_name, *_copies(defs, line_name)] if line_name in defs else []:
             kind, rel, node = defs[name]
             v = node.value if isinstance(node.value, str) else None
             figure = _number(node) if v is None else None
@@ -401,8 +597,14 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
                 figure = float(v) if v is not None else figure
             except ValueError:
                 figure = None
-            if figure is not None and ((worse == "above" and figure > bound) or (worse == "below" and figure < bound)):
-                result.flags.append(Flag(rel, node.line, "c_line", name, f"`{name}` is {figure:g}, {worse} {bound}"))
+            if figure is None:
+                result.flags.append(Flag(rel, node.line, "c_line", name,
+                                         f"`{line_name}` is not a plain number, so its bound cannot be read"))
+            elif (worse == "above" and figure > bound) or (worse == "below" and figure < bound):
+                result.flags.append(Flag(rel, node.line, "c_line", name,
+                                         f"`{line_name}` is {figure:g}, {worse} {bound}"))
+    # (a) every call of one of the organizations' own definitions, wherever it is
+    result.flags.extend(check_calls(defs, {r for r in roots if defs[r][0] != "event"}, keys, mod_path))
     result.flags.sort(key=lambda f: (f.file, f.line, f.rule))
     return result
 

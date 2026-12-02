@@ -6,9 +6,10 @@ The owner, 2026-12-01: "is this action targeting the organization or the kind of
 Pinned: the audit fails a fixture of each forbidden form (a named culture or religion, a culture or religion
 parameter, a stored identity; in a state action an identity argument, a move, kill or conversion of pops, a change of
 a citizenship law; in a verb an identity argument or a removal outside the acceptance lines, and lines past their
-bounds), reached through a helper or an event as well as at a root; it passes a fixture of each allowed form (a read
-in a trigger, an identity from the iterated pop, a verb's selection by acceptance, a state action's general form, the
-lines at their bounds); the repository passes; and its registry entry takes no comment and fails CI.
+bounds), reached through a helper or an event as well as at a root, and each evasion of the first version its review
+found (PR #2249); it passes a fixture of each allowed form (a read in a trigger, an identity from the iterated pop in
+the engine's own scopes, a verb's selection by acceptance, a state action's general form, the lines at their bounds);
+the repository passes; and its registry entry takes no comment and fails CI.
 
 Run: .venv/bin/python -m pytest test_pa_identity_audit.py -q
 """
@@ -40,6 +41,41 @@ te_pa_osa_fx_law = { activate_law = law_type:law_ethnostate }
 te_pa_orgv_fx_arg = { every_scope_pop = { add_radicals = { value = 0.1 culture = culture } } }
 te_pa_orgv_fx_removal = { random_scope_state = { kill_population_in_state = { value = 10 } } }
 """,
+    # The break-it review's evasions of the first version (PR #2249), each closed and pinned here.
+    "common/scripted_effects/fx_evasions.txt": """
+te_pa_osa_ev_built = { te_pa_osa_ev_built_inner = { WHO = bad } }
+te_pa_osa_ev_built_inner = { te_ev_$WHO$_effect = yes }
+te_ev_bad_effect = { every_scope_state = { add_radicals_in_state = { value = 0.3 culture = cu:japanese } } }
+te_pa_orgv_ev_event = { trigger_event = { id = te_ev_other.1 } }
+te_pa_osa_ev_homeland = { owner = { every_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_radicals_in_state = { value = 0.2 } } } }
+te_pa_osa_ev_share = { owner = { every_scope_state = { limit = { culture_percent_state = { target = scope:te_pa_org_mv.culture value > 0.2 } } add_modifier = { name = te_ev_curfew } } } }
+te_pa_orgv_ev_not_own = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } state = { kill_population_percent_in_state = { percent = 0.05 culture = owner.primary_culture } } } } }
+te_pa_orgv_ev_under_not = { owner = { every_scope_pop = { limit = { NOT = { pop_acceptance < te_pa_org_victim_line } } state = { kill_population_percent_in_state = { percent = 0.05 culture = prev.culture } } } } }
+te_pa_orgv_ev_or = { owner = { every_scope_pop = { limit = { OR = { pop_acceptance < te_pa_org_victim_line culture = scope:te_pa_org_mv.culture } } state = { kill_population_in_state = { value = 10 } } } } }
+te_pa_osa_ev_pop_store = { owner = { random_scope_pop = { limit = { pop_acceptance < 20 } owner = { set_variable = { name = te_ev_target value = prev.culture } } } every_scope_state = { limit = { culture_percent_state = { target = owner.var:te_ev_target value > 0.1 } } add_modifier = { name = te_ev_curfew } } } }
+te_pa_org_ev_fine = { set_variable = { name = te_pa_ev value = 1 } }
+}
+te_pa_org_ev_after_brace = { set_variable = { name = te_pa_ev value = cu:japanese } }
+te_pa_org_ev_switch = { switch = { trigger = culture japanese = { add_radicals = { value = 0.2 } } } }
+te_pa_osa_ev_param = { every_scope_state = { limit = { is_homeland = $WHO$ } add_modifier = { name = te_ev_purge } } }
+te_pa_osa_ev_expel = { owner = { every_scope_pop = { limit = { pop_acceptance < 40 } move_partial_pop = { state = scope:te_ev_s } } } }
+te_pa_orgv_ev_movement = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } add_radicals = { value = 0.1 culture = scope:te_pa_org_mv.culture } } } }
+te_pa_orgv_ev_twice = { set_variable = { name = te_pa_ev value = rel:catholic } }
+te_pa_orgv_ev_twice = { set_variable = { name = te_pa_ev value = 1 } }
+INJECT:te_pa_orgv_ev_injected = { add_to_variable_list = { name = te_ev_l target = rel:catholic } }
+te_pa_org_ev_effect_arg = { owner = { add_radicals = { value = 0.1 culture = scope:te_pa_org_mv.culture } } }
+te_pa_orgv_ev_convert = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line } change_pop_religion = { target = scope:te_pa_org_mv.religion value = 0.1 } } } }
+te_pa_orgv_ev_saved_target = { owner = { every_scope_pop = { limit = { pop_acceptance < te_pa_org_victim_line culture = scope:te_ev_chosen } state = { kill_population_in_state = { value = 10 culture = prev.culture } } } } }
+""",
+    "common/script_values/fx_evasion_values.txt": """
+te_pa_org_ev_quoted = { value = "culture_percent_country(cu:japanese)" }
+""",
+    "common/scripted_guis/fx_evasion_guis.txt": """
+te_pa_org_ev_button = { scope = country effect = { every_scope_state = { add_radicals_in_state = { value = 0.1 } limit = { has_culture = scope:te_ev_x } } } }
+""",
+    "common/on_actions/fx_evasion_on_actions.txt": """
+on_monthly_pulse_country = { effect = { te_pa_osa_ev_param = { WHO = cu:japanese } } }
+""",
     "common/scripted_triggers/fx_triggers.txt": """
 te_pa_org_fx_key = { owner = { any_scope_pop = { has_culture = british } } }
 """,
@@ -56,13 +92,17 @@ te_pa_org.99 = {
 		random_scope_state = { move_partial_pop = { value = 0.1 } }
 	}
 }
+namespace = te_ev_other
+te_ev_other.1 = { type = country_event immediate = { random_scope_state = { kill_population_percent_in_state = { percent = 0.05 culture = cu:japanese } } } }
 """,
 }
 
 # (definition, rule) the audit must report on the forbidden tree, and nothing else.
 EXPECTED = {
     ("te_pa_org_fx_literal", "a_literal"),
+    ("te_pa_org_fx_literal", "c_arg"),          # an identity argument in an effect, and not the iterated pop's
     ("te_pa_org_fx_param", "a_param"),
+    ("te_pa_org_fx_param", "c_arg"),
     ("te_pa_org_fx_param_call", "a_param"),
     ("te_pa_org_fx_stored", "a_stored"),
     ("te_pa_org_fx_saved", "a_stored"),
@@ -76,6 +116,45 @@ EXPECTED = {
     ("te_pa_org_victim_line", "c_line"),
     ("te_pa_org_accepted_line", "c_line"),
     ("te_pa_org.99", "b_effect"),
+    # the review's evasions
+    ("te_ev_bad_effect", "a_literal"),          # a helper named by `$WHO$`, its argument put in
+    ("te_ev_bad_effect", "b_arg"),
+    ("te_ev_other.1", "a_literal"),             # an event of another namespace a verb fires
+    ("te_ev_other.1", "c_arg"),
+    ("te_ev_other.1", "c_removal"),
+    ("te_pa_osa_ev_homeland", "b_arg"),         # states selected by the movement's homeland
+    ("te_pa_osa_ev_share", "b_arg"),            # states selected by the movement's people's share
+    ("te_pa_orgv_ev_not_own", "c_arg"),         # a removal naming a people not the iterated pop's
+    ("te_pa_orgv_ev_under_not", "c_arg"),       # the acceptance test under a NOT
+    ("te_pa_orgv_ev_under_not", "c_removal"),
+    ("te_pa_orgv_ev_or", "c_removal"),          # the acceptance test OR'd with a culture
+    ("te_pa_osa_ev_pop_store", "b_arg"),        # a culture stored in a pop iterator, used by a state action
+    ("te_pa_org_ev_after_brace", "a_literal"),  # a definition after a stray closing brace
+    ("te_pa_org_ev_switch", "a_key"),           # a switch's case keyed by a culture
+    ("te_pa_osa_ev_param", "b_arg"),            # a parameter not named CULTURE ...
+    ("on_monthly_pulse_country", "a_call"),     # ... handed a culture by a caller outside the reach
+    ("te_pa_osa_ev_expel", "b_arg"),            # a state action selecting pops by acceptance
+    ("te_pa_osa_ev_expel", "b_effect"),
+    ("te_pa_orgv_ev_movement", "c_arg"),        # the movement's people radicalized from a verb, not the pop's own
+    ("te_pa_orgv_ev_twice", "a_literal"),       # the first of two copies, the one the engine keeps
+    ("te_pa_orgv_ev_injected", "a_literal"),    # an INJECT: of a definition
+    ("te_pa_org_ev_effect_arg", "c_arg"),       # an identity argument in an effect that is not a verb
+    ("te_pa_orgv_ev_convert", "c_change"),      # a conversion
+    ("te_pa_orgv_ev_saved_target", "c_select"), # victims selected by a people held in a saved scope
+    ("te_pa_org_ev_quoted", "a_literal"),       # a literal inside a quoted string
+    ("te_pa_org_ev_button", "b_arg"),           # a scripted GUI not named te_pa_osa_
+}
+
+# A line computed rather than written (its figure could not be read), and a line defined twice, the second within
+# bounds.
+LINES_HIDDEN = {
+    "common/script_values/fx_lines.txt": """
+te_pa_org_victim_line = { value = 30 add = 25 }
+""",
+    "common/script_values/fx_lines_b.txt": """
+te_pa_org_accepted_line = 70
+te_pa_org_accepted_line = 80
+""",
 }
 
 ALLOWED = {
@@ -91,15 +170,22 @@ te_pa_orgv_ok_select = {
 	owner = {
 		every_scope_pop = {
 			limit = { pop_acceptance < te_pa_org_victim_line }
-			add_radicals = { value = 0.1 culture = culture }
+			owner = { add_radicals = { value = 0.1 culture = prev.culture } }
 		}
 		every_scope_pop = {
 			limit = { pop_acceptance >= te_pa_org_accepted_line }
-			add_loyalists = { value = 0.1 religion = religion }
+			save_scope_as = te_pa_org_ok_victim
+			state = { add_loyalists_in_state = { value = 0.1 religion = scope:te_pa_org_ok_victim.religion } }
 		}
 		every_scope_pop = {
-			limit = { pop_acceptance <= te_pa_org_victim_line }
-			kill_population = { value = 0.01 }
+			limit = {
+				AND = { pop_acceptance <= te_pa_org_victim_line }
+				culture = scope:te_pa_org_mv.culture
+			}
+			if = {
+				limit = { is_employed = yes }
+				state = { kill_population_in_state = { value = 10 culture = prev.culture } }
+			}
 		}
 	}
 }
@@ -141,6 +227,12 @@ class ForbiddenFormsTest(unittest.TestCase):
             result = audit_mod.audit(mod_path=root, vanilla_dir=str(VANILLA))
         self.assertTrue(result.failed)
         self.assertEqual(result.exemptions, [], "no comment suppresses a flag")
+
+
+class HiddenLinesTest(unittest.TestCase):
+    def test_a_computed_line_and_each_copy_of_a_line_are_read(self):
+        self.assertEqual(flags_of(LINES_HIDDEN), {("te_pa_org_victim_line", "c_line"),
+                                                  ("te_pa_org_accepted_line", "c_line")})
 
 
 class AllowedFormsTest(unittest.TestCase):
