@@ -462,16 +462,11 @@ te_pa_own_read = {
 	}
 }
 
-# Market Power (second pass §§ 6.2, 6.4; the values are te_pa_core_values.txt's). The firm's own headquarters is
-# looked for first in the state the last turn found it in, while that state stays in the country (te_pa_hq_state as
-# scope:te_pa_hq_seat, a few buildings), then in every building of its home country (te_pa_gen_hq_find, generated:
-# scope:te_pa_hq). Its owned levels of its building types are read there; without one (a new company before its
-# building exists, a headquarters in a state that has left the country, a type the generator does not know) they are
-# the levels ladder, as the share reads them. Then its market's levels of those types, the import share, Hold, Reach's
-# three parts, Reach and Power, each written before what is made of it. A main output that cannot be traded
-# (te_pa_reach_local 1, generated) gives a Reach of 1 and its three parts are not read (0). A tradeable good nobody
-# makes or consumes reads 0 (an advantage of -1), so its Reach is the tariff's (te_pa_gen_values.txt).
-te_pa_read_power = {
+# Company scope, scope:te_pa_home its country saved. Its headquarters, saved as scope:te_pa_hq (unset when none is
+# found): looked for first in the state the last turn found it in (te_pa_hq_state, saved as scope:te_pa_hq_seat) while
+# that state stays in the country, then in every building of the country (te_pa_gen_hq_find). The turn's
+# (te_pa_read_power) and the cartel's quarter's (te_pa_cartel_quarter, the pa7 follow-up: its share of the sector).
+te_pa_hq_locate = {
 	clear_saved_scope = te_pa_hq_seat
 	if = {
 		limit = {
@@ -484,6 +479,19 @@ te_pa_read_power = {
 		var:te_pa_hq_state = { save_scope_as = te_pa_hq_seat }
 	}
 	te_pa_gen_hq_find = yes
+}
+
+# Market Power (second pass §§ 6.2, 6.4; the values are te_pa_core_values.txt's). The firm's own headquarters is
+# looked for first in the state the last turn found it in, while that state stays in the country (te_pa_hq_state as
+# scope:te_pa_hq_seat, a few buildings), then in every building of its home country (te_pa_gen_hq_find, generated:
+# scope:te_pa_hq). Its owned levels of its building types are read there; without one (a new company before its
+# building exists, a headquarters in a state that has left the country, a type the generator does not know) they are
+# the levels ladder, as the share reads them. Then its market's levels of those types, the import share, Hold, Reach's
+# three parts, Reach and Power, each written before what is made of it. A main output that cannot be traded
+# (te_pa_reach_local 1, generated) gives a Reach of 1 and its three parts are not read (0). A tradeable good nobody
+# makes or consumes reads 0 (an advantage of -1), so its Reach is the tariff's (te_pa_gen_values.txt).
+te_pa_read_power = {
+	te_pa_hq_locate = yes
 	# pa7: its owners' group, read where its headquarters is found (the split of its money, te_pa_cm_pick).
 	te_pa_own_read = yes
 	if = {
@@ -1294,13 +1302,14 @@ te_pa_row_sync = {
 			# Holdings' strengths, 0 until the tasks that build them (Tasks 4 to 9) set their variables. The regulator's
 			# as the state knows it (0 while secret); the cartel's always (pa7: a cartel is always known), with whether
 			# the state can prove it (te_pa_cartel_proven: 0 unproven, so no suit can be brought), its cut now, the
-			# company throughput bonus its quarter sized the cut by and the ratio its rents follow (te_pa_trust_values.txt
-			# § The cut).
+			# company throughput bonus and the share of its sector its quarter sized the cut by and the ratio its rents
+			# follow (te_pa_trust_values.txt § The cut).
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel TO = te_pa_r_cartel }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_open TO = te_pa_r_cartel_open }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_proven TO = te_pa_r_cartel_proven }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_cut TO = te_pa_r_cartel_cut }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_co_bonus TO = te_pa_r_co_bonus }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_sector TO = te_pa_r_cartel_sector }
 			te_pa_drop = { VAR = te_pa_r_cartel_ratio }
 			if = {
 				limit = { scope:te_pa_sync_firm = { has_variable = te_pa_cartel_ratio } }

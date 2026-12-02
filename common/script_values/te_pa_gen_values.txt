@@ -10,7 +10,8 @@ te_pa_gen_big_share = 0.4
 te_pa_gen_patent_pool_lab = 80
 te_pa_gen_tech_held_bonus = 0.5
 te_pa_gen_campaign_full = 50000
-te_pa_gen_cartel_cut = 0.2
+te_pa_gen_cartel_rents_ref = 0.2
+te_pa_gen_cartel_rents_ratio_max = 4
 te_pa_gen_cartel_cut_unit = 0.01
 te_pa_gen_cartel_wealth = 5
 te_pa_gen_found_education = 0.1
@@ -3778,6 +3779,8 @@ te_pa_gen_seat_levels_company_zastava = {
 # (te_pa_gen_hq_find) and scope:te_pa_home (its country) saved, te_pa_g_out_good (te_pa_gen_assess) current.
 #   te_pa_gen_own_levels   the levels its headquarters owns of its type's building types (0 without one)
 #   te_pa_gen_mkt_levels   those types' levels in every country of its home market (a customs union's members too)
+#   te_pa_gen_home_levels  those types' levels in its home country alone (any scope:te_pa_hq; the pa7 follow-up: its
+#                          cartel's share of the sector, read at the cartel's quarter, te_pa_cartel_quarter)
 #   te_pa_gen_world_share  its market's production of its main output over the world's (te_pa_wp_<good>), 0 to 1
 #   te_pa_gen_export_adv   its main output's relative export advantage at its home country's capital, -1 with none
 #   te_pa_gen_imp_share    its market's imports of its main output over its consumption, 0 to 1
@@ -9357,6 +9360,2626 @@ te_pa_gen_mkt_levels = {
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
 				add = "country_has_building_type_levels(bt:building_zastava_kragujevac_arsenal)"
 			}
+		}
+	}
+}
+
+te_pa_gen_home_levels = {
+	value = 0
+	if = {
+		limit = { is_company_type = company_type:company_a_markwald_and_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_rice_farm)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_markwald_bangkok_rice_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_airbus }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_airbus_lagardere_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ajinomoto }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_sugar)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_drinks)"
+			add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
+			add = "country_has_building_type_levels(bt:building_ajinomoto_kawasaki_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_aker_mek }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_aker_oslo_shipyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_alibaba }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_alibaba_cainiao_park)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_allatini_mills }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_wheat_farm)"
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_allatini_thessaloniki_flour_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_altos_hornos_baracaldo_furnaces)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_amazon }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_amazon_fulfillment_center)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_persian_oil }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_anglo_persian_abadan_refinery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_sicilian_sulphur_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_sulfur_mine)"
+			add = "country_has_building_type_levels(bt:building_anglo_sicilian_licata_wharf)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ansaldo }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_ansaldo_sestri_ponente_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ap_moller }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_ap_moller_copenhagen_wharf)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_apple }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
+			add = "country_has_building_type_levels(bt:building_apple_park)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_argentinian_wine }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_vineyard)"
+			add = "country_has_building_type_levels(bt:building_argentinian_wine_mendoza_bodega)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_armstrong_whitworth }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_armstrong_elswick_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_asml }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
+			add = "country_has_building_type_levels(bt:building_asml_veldhoven_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_assam_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tea_plantation)"
+			add = "country_has_building_type_levels(bt:building_assam_company_nazira_tea_estate)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_axiom_space }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_tourism_industry)"
+			add = "country_has_building_type_levels(bt:building_space_mine)"
+			add = "country_has_building_type_levels(bt:building_space_resort)"
+			add = "country_has_building_type_levels(bt:building_axiom_space_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_b_grimm }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_rice_farm)"
+			add = "country_has_building_type_levels(bt:building_b_grimm_bangkok_warehouse)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bacardi }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_glassworks)"
+			add = "country_has_building_type_levels(bt:building_bacardi_santiago_distillery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bae_systems }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_bae_samlesbury_aerodrome)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basf }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_basf_ludwigshafen_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_advanced_materials }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
+			add = "country_has_building_type_levels(bt:building_generic_materials_lab)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_aerospace }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_generic_proving_grounds)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_agriculture_1 }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_wheat_farm)"
+			add = "country_has_building_type_levels(bt:building_rye_farm)"
+			add = "country_has_building_type_levels(bt:building_generic_granary_complex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_agriculture_2 }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_rice_farm)"
+			add = "country_has_building_type_levels(bt:building_millet_farm)"
+			add = "country_has_building_type_levels(bt:building_maize_farm)"
+			add = "country_has_building_type_levels(bt:building_generic_granary_complex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_autarky }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_oil)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
+			add = "country_has_building_type_levels(bt:building_generic_resource_depository)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_biotechnology }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_sugar)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_meat)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_fruit)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_drinks)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
+			add = "country_has_building_type_levels(bt:building_generic_rd_complex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_chemicals }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
+			add = "country_has_building_type_levels(bt:building_generic_chem_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_colonial_plantations_1 }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_opium_plantation)"
+			add = "country_has_building_type_levels(bt:building_tea_plantation)"
+			add = "country_has_building_type_levels(bt:building_generic_colonial_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_colonial_plantations_2 }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coffee_plantation)"
+			add = "country_has_building_type_levels(bt:building_sugar_plantation)"
+			add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
+			add = "country_has_building_type_levels(bt:building_generic_export_warehouse)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_electrics }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electrics_industry)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_generic_electronics_lab)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_electronics }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
+			add = "country_has_building_type_levels(bt:building_generic_robotics_institute)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_entertainment }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_art_academy)"
+			add = "country_has_building_type_levels(bt:building_tourism_industry)"
+			add = "country_has_building_type_levels(bt:building_generic_media_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_fabrics }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_cotton_plantation)"
+			add = "country_has_building_type_levels(bt:building_livestock_ranch)"
+			add = "country_has_building_type_levels(bt:building_generic_textile_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_fishing }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_fishing_wharf)"
+			add = "country_has_building_type_levels(bt:building_whaling_station)"
+			add = "country_has_building_type_levels(bt:building_generic_fish_market)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_food }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_generic_cold_storage)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_forestry }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_rubber_plantation)"
+			add = "country_has_building_type_levels(bt:building_generic_lumber_yard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_gold_mining }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_gold_mine)"
+			add = "country_has_building_type_levels(bt:building_generic_assay_office)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_home_goods }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_glassworks)"
+			add = "country_has_building_type_levels(bt:building_furniture_manufactory)"
+			add = "country_has_building_type_levels(bt:building_generic_furniture_showroom)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_metal_mining }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_lead_mine)"
+			add = "country_has_building_type_levels(bt:building_copper_mine)"
+			add = "country_has_building_type_levels(bt:building_bauxite_mine)"
+			add = "country_has_building_type_levels(bt:building_chromium_mine)"
+			add = "country_has_building_type_levels(bt:building_manganese_mine)"
+			add = "country_has_building_type_levels(bt:building_specialty_alloy_metal_mine)"
+			add = "country_has_building_type_levels(bt:building_precious_minor_base_metal_mine)"
+			add = "country_has_building_type_levels(bt:building_nickel_cobalt_mine)"
+			add = "country_has_building_type_levels(bt:building_lithium_mine)"
+			add = "country_has_building_type_levels(bt:building_generic_ore_processing)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_metalworks }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_generic_machine_shop)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_mineral_mining }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_sulfur_mine)"
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_rare_earth_metals_mine)"
+			add = "country_has_building_type_levels(bt:building_platinum_group_metals_mine)"
+			add = "country_has_building_type_levels(bt:building_graphite_mine)"
+			add = "country_has_building_type_levels(bt:building_phosphate_mine)"
+			add = "country_has_building_type_levels(bt:building_potash_mine)"
+			add = "country_has_building_type_levels(bt:building_industrial_mineral_salt_mine)"
+			add = "country_has_building_type_levels(bt:building_generic_mineral_refinery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_motors }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_generic_motor_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_munitions }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_explosives_factory)"
+			add = "country_has_building_type_levels(bt:building_generic_ordnance_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_oil }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_oil)"
+			add = "country_has_building_type_levels(bt:building_generic_tank_farm)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_paper }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_paper_mill)"
+			add = "country_has_building_type_levels(bt:building_generic_paper_mill_complex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_power }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_hydro_plant)"
+			add = "country_has_building_type_levels(bt:building_renewable_energy_plant)"
+			add = "country_has_building_type_levels(bt:building_generic_power_hub)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_shipyards }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_generic_dry_dock)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_silk_and_dye }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_silk_plantation)"
+			add = "country_has_building_type_levels(bt:building_dye_plantation)"
+			add = "country_has_building_type_levels(bt:building_generic_silk_exchange)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_software }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_generic_data_fortress)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_steel }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_generic_foundry_complex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_synthetics }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_silk)"
+			add = "country_has_building_type_levels(bt:building_generic_dye_fiber_park)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_textiles }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_generic_textile_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_weapons }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_generic_arsenal)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_wine_and_fruit }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_vineyard)"
+			add = "country_has_building_type_levels(bt:building_banana_plantation)"
+			add = "country_has_building_type_levels(bt:building_generic_vintner_hall)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basileiades }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_basileiades_piraeus_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bayer }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_silk)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
+			add = "country_has_building_type_levels(bt:building_bayer_leverkusen_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bengal_coal_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_bengal_coal_raniganj_mine)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bgi }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_fruit)"
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_bgi_national_genebank)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bhp_group }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_copper_mine)"
+			add = "country_has_building_type_levels(bt:building_potash_mine)"
+			add = "country_has_building_type_levels(bt:building_nickel_cobalt_mine)"
+			add = "country_has_building_type_levels(bt:building_ocean_mine)"
+			add = "country_has_building_type_levels(bt:building_bhp_mount_whaleback_mine)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biocon }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_biocon_park)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biontech }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_biontech_mainz_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_blackberry }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry)"
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_blackberry_rim_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boeing }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_boeing_everett_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bolckow_vaughan }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_bolckow_eston_ironworks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_burmah_trading_corporation }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_rubber_plantation)"
+			add = "country_has_building_type_levels(bt:building_bombay_burmah_rangoon_timber_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_dyeing_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_bombay_dyeing_spring_mills)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boston_dynamics }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_robotics_industry)"
+			add = "country_has_building_type_levels(bt:building_boston_dynamics_ai_institute)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bp }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_oil)"
+			add = "country_has_building_type_levels(bt:building_bp_refinery_complex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_branobel }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_nobel_baku_refinery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_broken_hill_proprietary_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_gold_mine)"
+			add = "country_has_building_type_levels(bt:building_copper_mine)"
+			add = "country_has_building_type_levels(bt:building_bhp_broken_hill_mine)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bunge_born }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_wheat_farm)"
+			add = "country_has_building_type_levels(bt:building_maize_farm)"
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_bunge_born_buenos_aires_grain_silo)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bytedance }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_art_academy)"
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_bytedance_data_fortress)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_calcutta_electric }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_calcutta_electric_victoria_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_caribbean_petroleum }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_caribbean_petroleum_maracaibo_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_catl }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_catl_gigafactory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ccci }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_rubber_plantation)"
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_ccci_leopoldville_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cfr }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_cfr_bucharest_railway_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cgv }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_vineyard)"
+			add = "country_has_building_type_levels(bt:building_cgv_haut_brion_estate)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_chr_hansens }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_chr_hansen_copenhagen_laboratory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cochlear }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_cochlear_global_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_colt_firearms }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_colt_hartford_armory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_livestock_ranch)"
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_sansinena_avellaneda_frigorifico)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_construction_power_bloc }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_construction_sector)"
+			add = "country_has_building_type_levels(bt:building_generic_industrial_zone)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cordoba_railway }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_cordoba_railway_alta_gracia_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_csfa }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_sulfur_mine)"
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_csfa_sicilian_sulfur_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_da_afghan_nassaji_sherkat }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_afghan_nassaji_kabul_mills)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dassault_aviation }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_dassault_merignac_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_david_sassoon }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_opium_plantation)"
+			add = "country_has_building_type_levels(bt:building_cotton_plantation)"
+			add = "country_has_building_type_levels(bt:building_sassoon_bombay_docks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_de_beers }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_gold_mine)"
+			add = "country_has_building_type_levels(bt:building_de_beers_sorting_office)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_disney }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_art_academy)"
+			add = "country_has_building_type_levels(bt:building_tourism_industry)"
+			add = "country_has_building_type_levels(bt:building_disney_world)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dmc }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_dmc_mulhouse_mills)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dobrush_paper }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_paper_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_douro_wine_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_vineyard)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_douro_wine_lodge)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dupont }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
+			add = "country_has_building_type_levels(bt:building_explosives_factory)"
+			add = "country_has_building_type_levels(bt:building_dupont_experimental_station)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_duro_y_compania }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_duro_la_felguera_steelworks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_east_india_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tea_plantation)"
+			add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
+			add = "country_has_building_type_levels(bt:building_opium_plantation)"
+			add = "country_has_building_type_levels(bt:building_eic_trading_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eea }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_eea_dock_sud_power_station)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_egyptian_rail }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_egyptian_rail_cairo_central)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_el_aguila }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_el_aguila_tampico_refinery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_electricidad_de_caracas }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_electricidad_caracas_power_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_elso_budapesti_gozmalom }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_wheat_farm)"
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_elso_budapesti_steam_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eni }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_eni_palazzo)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ericsson }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electrics_industry)"
+			add = "country_has_building_type_levels(bt:building_ericsson_telefonplan)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_erste_brunner }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_erste_brunner_maschinenwerk)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_espana_industrial }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_cotton_plantation)"
+			add = "country_has_building_type_levels(bt:building_espana_industrial_sants_mills)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estaleiro_maua }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_estaleiro_maua_niteroi_dockyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estanifera_llallagua }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_lead_mine)"
+			add = "country_has_building_type_levels(bt:building_copper_mine)"
+			add = "country_has_building_type_levels(bt:building_estanifera_llallagua_tin_concentrator)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_famae }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_famae_santiago_arsenal)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fanuc }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_robotics_industry)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_fanuc_forest)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fcm }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_fcm_la_seyne_shipyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferranti_ltd }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
+			add = "country_has_building_type_levels(bt:building_ferranti_hollinwood_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferrari }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_ferrari_maranello_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiat }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_fiat_lingotto_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiskars }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_foochow_arsenal }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_foochow_mawei_dockyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ford_motor }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_ford_rouge_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_franco_belge }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_franco_belge_raismes_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundicao_ipanema }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_fundicao_ipanema_sorocaba_foundry)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundidora_monterrey }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_fundidora_monterrey_blast_furnace)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_galician_carpathian_oil }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_galician_boryslaw_oil_field)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gazprom }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_gazprom_lakhta_center)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gebruder_thonet }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_furniture_manufactory)"
+			add = "country_has_building_type_levels(bt:building_thonet_bystrice_bentwood_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_genentech }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
+			add = "country_has_building_type_levels(bt:building_genentech_dna_way_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_general_electric }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electrics_industry)"
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_ge_schenectady_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_getzner_mutter }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_getzner_bludenz_textile_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_google }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_googleplex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gotaverken }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_gotaverken_gothenburg_shipyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gran_azucarera }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_sugar_plantation)"
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_livestock_ranch)"
+			add = "country_has_building_type_levels(bt:building_gran_azucarera_aranjuez_refinery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_great_indian_railway }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_great_indian_railway_jamalpur_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_grodno_tobacco }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guinness }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_guinness_st_james_gate_brewery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guthrie }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coffee_plantation)"
+			add = "country_has_building_type_levels(bt:building_tea_plantation)"
+			add = "country_has_building_type_levels(bt:building_guthrie_singapore_agency)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gwr }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_gwr_swindon_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanka_precision }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_nanofabrication_center)"
+			add = "country_has_building_type_levels(bt:building_hanka_precision_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanseong_jeongi_hoesa }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_hanseong_jeongi_gwanghwamun_station)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanyang_arsenal }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_hanyang_arsenal_iron_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hbc }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_fishing_wharf)"
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_hbc_york_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hispano_suiza }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_hispano_suiza_barcelona_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hp }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
+			add = "country_has_building_type_levels(bt:building_hp_labs)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_huawei }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry)"
+			add = "country_has_building_type_levels(bt:building_huawei_ox_horn_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hyundai }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_hyundai_ulsan_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ig_farben }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
+			add = "country_has_building_type_levels(bt:building_ig_farben_buna_werke)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ikea }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_furniture_manufactory)"
+			add = "country_has_building_type_levels(bt:building_ikea_almhult_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ilva }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_ilva_bagnoli_steelworks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_arsenal }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_imperial_arsenal_golden_horn)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_ethiopian_railways }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_ethiopian_railway_dire_dawa_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_tobacco }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
+			add = "country_has_building_type_levels(bt:building_imperial_tobacco_wills_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infosys }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_infosys_mysore_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infrastructure }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_highway)"
+			add = "country_has_building_type_levels(bt:building_airport)"
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_generic_logistics_hub)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingen }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tourism_industry)"
+			add = "country_has_building_type_levels(bt:building_livestock_ranch)"
+			add = "country_has_building_type_levels(bt:building_ingen_biological_preserve)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingolstadt_electrical_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_ingolstadt_power_station)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_intel }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
+			add = "country_has_building_type_levels(bt:building_intel_ronler_acres)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_iranian_state_railway }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_iranian_state_railway_veresk_station)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_izhevsk_arms_plant }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_izhevsk_arms_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_j_p_coats }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_coats_ferguslie_mills)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jakub_klein }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_paper_mill)"
+			add = "country_has_building_type_levels(bt:building_klein_galician_paper_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jardine_matheson }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_trade_center)"
+			add = "country_has_building_type_levels(bt:building_jardine_princeps_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jiangnan_weaving_bureaus }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_silk_plantation)"
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_jiangnan_nanjing_brocade_hall)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jingdezhen }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_glassworks)"
+			add = "country_has_building_type_levels(bt:building_jingdezhen_imperial_kiln)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_brown }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_john_brown_clydebank_yard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_cockerill }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_cockerill_seraing_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_holt }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_rubber_plantation)"
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_john_holt_lagos_trading_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_hughes }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_hughes_yuzovka_steelworks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsr }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_jsr_yokkaichi_complex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsw_steel }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_jsw_vijayanagar_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kablin }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_paper_mill)"
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_kablin_zarate_paper_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kaiping_mining }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_kaiping_tangshan_colliery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kharitonenko_and_son }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_wheat_farm)"
+			add = "country_has_building_type_levels(bt:building_rye_farm)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kinkozan_sobei }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_glassworks)"
+			add = "country_has_building_type_levels(bt:building_kinkozan_kiyomizu_kiln)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kirgizian_mining_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_kirgizian_copper_smelter)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_klanicko_drustvo }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_livestock_ranch)"
+			add = "country_has_building_type_levels(bt:building_klanicko_belgrade_slaughterhouse)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_glassworks)"
+			add = "country_has_building_type_levels(bt:building_meissen_porcelain_manufactory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kouppas }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_kouppas_piraeus_foundry)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kreenholmi_manufaktuur }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_livestock_ranch)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_krupp }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_krupp_essen_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_la_rosada }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_la_rosada_buenos_aires_arsenal)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lanfang_kongsi }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_gold_mine)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_lanfang_pontianak_kongsi_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lee_wilson }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_cotton_plantation)"
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_wheat_farm)"
+			add = "country_has_building_type_levels(bt:building_lee_wilson_plantation_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lilpop }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_lilpop_warsaw_metalworks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lkab }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_lkab_kiruna_mine)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lockheed_martin }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_lockheed_skunk_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ludwig_moser_and_sons }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_glassworks)"
+			add = "country_has_building_type_levels(bt:building_moser_karlsbad_glass_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_madura_mills }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_madura_mills_madurai_complex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maison_worth }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_worth_rue_de_la_paix_atelier)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_malaxa }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_manfred_weiss }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_manfred_weiss_csepel_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantero_seta }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_silk_plantation)"
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_mantero_como_silk_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantetsu }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_glassworks)"
+			add = "country_has_building_type_levels(bt:building_mantetsu_dalian_railway_hub)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maple_and_co }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_furniture_manufactory)"
+			add = "country_has_building_type_levels(bt:building_maple_tottenham_court_showroom)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maschinenfabrik_oerlikon }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_mfo_oerlikon_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maslosoyuz }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_livestock_ranch)"
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_massey_harris }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_massey_harris_toronto_implement_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mate_gavrilovic }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_gavrilovic_petrinja_meatworks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mav }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_mav_budapest_locomotive_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_megastructure_consortium }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
+			add = "country_has_building_type_levels(bt:building_megastructure_consortium_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_michelin }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_rubber_plantation)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
+			add = "country_has_building_type_levels(bt:building_michelin_clermont_ferrand)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_microsoft }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_microsoft_redmond_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mines_anzin }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_anzin_colliery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_misr }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_cotton_plantation)"
+			add = "country_has_building_type_levels(bt:building_misr_mahalla_textile_complex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsubishi }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_paper_mill)"
+			add = "country_has_building_type_levels(bt:building_mitsubishi_nagasaki_shipyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsui }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_silk_plantation)"
+			add = "country_has_building_type_levels(bt:building_dye_plantation)"
+			add = "country_has_building_type_levels(bt:building_mitsui_trading_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_monsanto }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_maize_farm)"
+			add = "country_has_building_type_levels(bt:building_cotton_plantation)"
+			add = "country_has_building_type_levels(bt:building_sugar_plantation)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_sugar)"
+			add = "country_has_building_type_levels(bt:building_monsanto_chesterfield_center)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_moscow_irrigation_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_cotton_plantation)"
+			add = "country_has_building_type_levels(bt:building_rice_farm)"
+			add = "country_has_building_type_levels(bt:building_moscow_irrigation_cotton_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mozambique_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_cotton_plantation)"
+			add = "country_has_building_type_levels(bt:building_tea_plantation)"
+			add = "country_has_building_type_levels(bt:building_millet_farm)"
+			add = "country_has_building_type_levels(bt:building_mozambique_company_beira_concession)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nam_dinh }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_nam_dinh_textile_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_national_iranian_oil }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_nioc_masjed_soleyman_field)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nederlandse_petroleum }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_nederlandse_petroleum_pangkalan_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_netflix }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_art_academy)"
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_netflix_animation_studios)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_neurovault }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
+			add = "country_has_building_type_levels(bt:building_mind_upload_nexus)"
+			add = "country_has_building_type_levels(bt:building_neurovault_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nhm }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coffee_plantation)"
+			add = "country_has_building_type_levels(bt:building_sugar_plantation)"
+			add = "country_has_building_type_levels(bt:building_dye_plantation)"
+			add = "country_has_building_type_levels(bt:building_nhm_factorij_batavia)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nicolas_portalis }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_silk_plantation)"
+			add = "country_has_building_type_levels(bt:building_portalis_lyon_silk_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nintendo }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_art_academy)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_nintendo_development_center)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_noda_shoyu }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_noda_shoyu_goyogura)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nokia }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_paper_mill)"
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_nokia_cable_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_norsk_hydro }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_norsk_hydro_rjukan_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_novo_nordisk }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_sugar)"
+			add = "country_has_building_type_levels(bt:building_novo_nordisk_kalundborg_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nvidia }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_nvidia_endeavor_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oesterreichisch_alpine_montangesellschaft }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_alpine_donawitz_steelworks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oevg }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_oevg_steyr_arms_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_office_cherifien_des_phosphates }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_sulfur_mine)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_ocp_khouribga_mine)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ong_lung_sheng_tea_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tea_plantation)"
+			add = "country_has_building_type_levels(bt:building_ong_lung_sheng_tea_warehouse)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_openai }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_openai_research_lab)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_opium_export_monopoly }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_opium_plantation)"
+			add = "country_has_building_type_levels(bt:building_opium_ghazipur_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oracle }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_oracle_cloud_data_center)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_orient_express }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_orient_express_sirkeci_terminal)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_consolidated_mining }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_gold_mine)"
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_ocmc_unsan_gold_mines)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_development_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_rice_farm)"
+			add = "country_has_building_type_levels(bt:building_millet_farm)"
+			add = "country_has_building_type_levels(bt:building_wheat_farm)"
+			add = "country_has_building_type_levels(bt:building_oriental_dev_kunsan_granary)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ottoman_tobacco_regie }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
+			add = "country_has_building_type_levels(bt:building_tobacco_regie_cibali_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_panama_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_trade_center)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_panama_company_culebra_cut)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_paradox }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_art_academy)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry)"
+			add = "country_has_building_type_levels(bt:building_paradox_kvarnholmen_studio)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pedro_domecq }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_vineyard)"
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_pedro_domecq_jerez_bodega)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pernambuco_textiles }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_pernambuco_recife_cotton_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_perskhlopok }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_cotton_plantation)"
+			add = "country_has_building_type_levels(bt:building_perskhlopok_cotton_combines)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_persshelk }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_silk_plantation)"
+			add = "country_has_building_type_levels(bt:building_persshelk_silk_reeling_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_peruvian_amazon }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_rubber_plantation)"
+			add = "country_has_building_type_levels(bt:building_peruvian_amazon_iquitos_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_petrobras }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_petrobras_cenpes_center)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pfizer }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
+			add = "country_has_building_type_levels(bt:building_pfizer_rd_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_philips }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electrics_industry)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_philips_eindhoven_natlab)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pirelli }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_rubber_plantation)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
+			add = "country_has_building_type_levels(bt:building_pirelli_bicocca_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_poznanski_cotton_products }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_prussian_state_railways }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_prussian_railway_directorate)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_putilov_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_putilov_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ralli_brothers }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_rice_farm)"
+			add = "country_has_building_type_levels(bt:building_wheat_farm)"
+			add = "country_has_building_type_levels(bt:building_ralli_odessa_grain_elevator)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ramirez }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_fishing_wharf)"
+			add = "country_has_building_type_levels(bt:building_ramirez_vila_real_cannery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rejoovenesense }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
+			add = "country_has_building_type_levels(bt:building_rejoovenesense_compound)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rekal }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_mind_upload_nexus)"
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_rekal_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_reliance }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_reliance_jamnagar_refinery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_renault }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_renault_billancourt_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_resita_works }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rheinmetall }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_explosives_factory)"
+			add = "country_has_building_type_levels(bt:building_rheinmetall_unterluss_proving_ground)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ricordi }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_art_academy)"
+			add = "country_has_building_type_levels(bt:building_ricordi_galleria_vittorio_emanuele)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roche }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
+			add = "country_has_building_type_levels(bt:building_roche_tower)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rodriguez_arguelles_y_cia }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
+			add = "country_has_building_type_levels(bt:building_rodriguez_arguelles_havana_tobacco_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rolls_royce }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_rolls_royce_derby_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_romanian_star }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_romanian_star_ploiesti_refinery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosatom }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_nuclear_plant)"
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
+			add = "country_has_building_type_levels(bt:building_rosatom_mayak_association)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roscosmos }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_roscosmos_vostochny_cosmodrome)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosen_association }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_meat)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
+			add = "country_has_building_type_levels(bt:building_robotics_industry)"
+			add = "country_has_building_type_levels(bt:building_livestock_ranch)"
+			add = "country_has_building_type_levels(bt:building_rosen_association_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rossi }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_rossi_sao_leopoldo_arms_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russian_american_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_whaling_station)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_rac_sitka_trading_post)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russo-baltic_wagon_factory }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saint_etienne }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_saint_etienne_arms_manufactory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_samsung }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_samsung_digital_city)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_san_miguel }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_san_miguel_manila_brewery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sao_paulo_railway }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_sao_paulo_railway_paranapiacaba_workshop)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sap }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_sap_headquarters)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saudi_aramco }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_saudi_aramco_abqaiq_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_savva_morozov }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_morozov_orekhovo_zuevo_mills)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schichau }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_schichau_elbing_shipyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schneider_creusot }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_schneider_le_creusot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_secn }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_secn_ferrol_shipyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shell }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
+			add = "country_has_building_type_levels(bt:building_shell_pernis_refinery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkat_shemali }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_cotton_plantation)"
+			add = "country_has_building_type_levels(bt:building_sherkat_shemali_cotton_gin)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkate_eslamiya }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_sherkate_eslamiya_isfahan_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shopify }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_highway)"
+			add = "country_has_building_type_levels(bt:building_shopify_fulfillment_hub)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siam_electrical_company_limited }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_siam_electric_wat_liab_station)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sibur }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_sibur_tobolsk_complex)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siemens_and_halske }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electrics_industry)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_siemens_erlangen_campus)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_skoda }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_skoda_pilsen_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_logging_camp)"
+			add = "country_has_building_type_levels(bt:building_sfct_hon_gai_collieries)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_mokta_el_hadid }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_sulfur_mine)"
+			add = "country_has_building_type_levels(bt:building_mokta_el_hadid_beni_saf_mine)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_softbank }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_softbank_vision_fund_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sony }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
+			add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
+			add = "country_has_building_type_levels(bt:building_art_academy)"
+			add = "country_has_building_type_levels(bt:building_sony_pictures_studios)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_spacex }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_space_mine)"
+			add = "country_has_building_type_levels(bt:building_spacex_starbase)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stabilimento_tecnico_di_fiume }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_explosives_factory)"
+			add = "country_has_building_type_levels(bt:building_stf_fiume_torpedo_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_standard_oil }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_standard_oil_refinery)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_steel_brothers }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_rice_farm)"
+			add = "country_has_building_type_levels(bt:building_steel_brothers_syriam_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stt }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_stt_haskoy_shipyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sudamericana_de_vapores }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_sudamericana_valparaiso_pier)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_suez_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_trade_center)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_suez_company_ismailia_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sumitomo }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_copper_mine)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_sumitomo_besshi_mine)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sunhwaguk }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
+			add = "country_has_building_type_levels(bt:building_rice_farm)"
+			add = "country_has_building_type_levels(bt:building_sunhwaguk_seoul_tobacco_factory)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tashkent_railroad }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_tashkent_railroad_workshops)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tata }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_textile_mill)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_tata_jamshedpur_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tencent }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_art_academy)"
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_tencent_seafront_towers)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tessier_ashpool }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_software_industry)"
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_mind_upload_nexus)"
+			add = "country_has_building_type_levels(bt:building_tessier_ashpool_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_thyssen }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_thyssen_steelworks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tokyo_electric_light_company }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_power_plant)"
+			add = "country_has_building_type_levels(bt:building_tokyo_electric_asakusa_station)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_toyota }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_robotics_industry)"
+			add = "country_has_building_type_levels(bt:building_toyota_kaikan_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_trubia }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_trubia_cannon_foundry)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tsmc }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
+			add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
+			add = "country_has_building_type_levels(bt:building_tsmc_fab_18)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_turkish_petroleum }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_turkish_petroleum_kirkuk_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tycho_manufacturing }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_space_elevator)"
+			add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
+			add = "country_has_building_type_levels(bt:building_tycho_manufacturing_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_uniao_fabril }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_chemical_plant)"
+			add = "country_has_building_type_levels(bt:building_wheat_farm)"
+			add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
+			add = "country_has_building_type_levels(bt:building_uniao_fabril_barreiro_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_fruit }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_sugar_plantation)"
+			add = "country_has_building_type_levels(bt:building_banana_plantation)"
+			add = "country_has_building_type_levels(bt:building_united_fruit_great_white_fleet_terminal)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_tobacco_factories }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
+			add = "country_has_building_type_levels(bt:building_united_tobacco_moscow_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_universal }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_art_academy)"
+			add = "country_has_building_type_levels(bt:building_universal_studios_hollywood)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ursus }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_ursus_warsaw_tractor_plant)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_us_steel }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_carnegie_homestead_mill)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vale }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_nickel_cobalt_mine)"
+			add = "country_has_building_type_levels(bt:building_manganese_mine)"
+			add = "country_has_building_type_levels(bt:building_bauxite_mine)"
+			add = "country_has_building_type_levels(bt:building_copper_mine)"
+			add = "country_has_building_type_levels(bt:building_potash_mine)"
+			add = "country_has_building_type_levels(bt:building_ocean_mine)"
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_vale_carajas_mine)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_tooling_workshop)"
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_van_vlissingen_oostenburg_works)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_verizon }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_network_infrastructure)"
+			add = "country_has_building_type_levels(bt:building_electrics_industry)"
+			add = "country_has_building_type_levels(bt:building_verizon_building)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vodka_monopoly }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_vineyard)"
+			add = "country_has_building_type_levels(bt:building_vodka_monopoly_warehouse)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_volkswagen }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_automotive_industry)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_highway)"
+			add = "country_has_building_type_levels(bt:building_volkswagen_autostadt)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_wadia_shipbuilders }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_artillery_foundry)"
+			add = "country_has_building_type_levels(bt:building_wadia_bombay_dockyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_west_ural_petroleum }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_oil_rig)"
+			add = "country_has_building_type_levels(bt:building_west_ural_oil_depot)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_white_star_line }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_white_star_albion_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_cramp }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_shipyard)"
+			add = "country_has_building_type_levels(bt:building_motor_industry)"
+			add = "country_has_building_type_levels(bt:building_cramp_philadelphia_shipyard)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_sandford }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_steel_mill)"
+			add = "country_has_building_type_levels(bt:building_sandford_newcastle_natal_ironworks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_witkowitzer_bergbau_und_huttengewerkschaft }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_coal_mine)"
+			add = "country_has_building_type_levels(bt:building_iron_mine)"
+			add = "country_has_building_type_levels(bt:building_witkowitzer_ostrava_ironworks)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yasuda }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_sulfur_mine)"
+			add = "country_has_building_type_levels(bt:building_railway)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_yasuda_atosanupuri_mine)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ynchausti_y_compania }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_food_industry)"
+			add = "country_has_building_type_levels(bt:building_port)"
+			add = "country_has_building_type_levels(bt:building_sugar_plantation)"
+			add = "country_has_building_type_levels(bt:building_ynchausti_manila_trading_house)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yoyodyne_propulsion }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_aerospace_industry)"
+			add = "country_has_building_type_levels(bt:building_antimatter_engine)"
+			add = "country_has_building_type_levels(bt:building_yoyodyne_propulsion_hq)"
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_zastava }
+		owner = {
+			add = "country_has_building_type_levels(bt:building_arms_industry)"
+			add = "country_has_building_type_levels(bt:building_munition_plant)"
+			add = "country_has_building_type_levels(bt:building_zastava_kragujevac_arsenal)"
 		}
 	}
 }

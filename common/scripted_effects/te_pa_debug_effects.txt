@@ -1360,6 +1360,78 @@ te_pa_debug_co_bonus = {
 	}
 }
 
+# cartel_sector (the pa7 follow-up), in te_pa_cartel_quarter just after the share of its sector a firm owns is read
+# (te_pa_cartel_sector_value), scope:te_pa_hq its headquarters if found: the first te_pa_sc_sector_sample cartels
+# whose types have levels in the country and whose company owns any. It counts the headquarters found (hq), those
+# whose asset count of the firm's types read any (read), and those whose count passes what the company owns in all
+# (over: above its levels ladder's rung times te_pa_sc_ladder_top, company_owned_levels, another read than the one it
+# tests), with the first such firm's own, home and ladder figures and its share. OK: some headquarters found, some
+# count read, none over. BROKEN names which: hq 0, the quarter does not find the headquarters the turn does; read 0,
+# num_building_assets_of_type reads nothing at the quarter; over above 0, it counts more than the company owns. The
+# fallback for any: the firm's share of all the country's levels (te_pa_levels / building_levels) for the share.
+te_pa_debug_cartel_sector = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_sec_done }
+			te_pa_gen_home_levels >= 1
+			te_pa_owned_levels_ladder >= 1
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_sec_n } }
+			set_global_variable = { name = te_pa_sc_sec_n value = 0 }
+			set_global_variable = { name = te_pa_sc_sec_hq value = 0 }
+			set_global_variable = { name = te_pa_sc_sec_read value = 0 }
+			set_global_variable = { name = te_pa_sc_sec_over value = 0 }
+			set_global_variable = { name = te_pa_sc_sec_own value = te_pa_gen_own_levels }
+			set_global_variable = { name = te_pa_sc_sec_home value = te_pa_gen_home_levels }
+			set_global_variable = { name = te_pa_sc_sec_ladder value = te_pa_owned_levels_ladder }
+			set_global_variable = { name = te_pa_sc_sec_share value = te_pa_v_cartel_sector }
+		}
+		change_global_variable = { name = te_pa_sc_sec_n add = 1 }
+		if = {
+			limit = { exists = scope:te_pa_hq }
+			change_global_variable = { name = te_pa_sc_sec_hq add = 1 }
+			if = {
+				limit = { te_pa_gen_own_levels >= 1 }
+				change_global_variable = { name = te_pa_sc_sec_read add = 1 }
+			}
+			if = {
+				limit = {
+					te_pa_gen_own_levels > {
+						value = te_pa_owned_levels_ladder
+						multiply = te_pa_sc_ladder_top
+						add = 1
+					}
+				}
+				change_global_variable = { name = te_pa_sc_sec_over add = 1 }
+			}
+		}
+		if = {
+			limit = { global_var:te_pa_sc_sec_n >= te_pa_sc_sector_sample }
+			set_global_variable = { name = te_pa_sc_sec_done value = 1 }
+			if = {
+				limit = {
+					global_var:te_pa_sc_sec_hq >= 1
+					global_var:te_pa_sc_sec_read >= 1
+					global_var:te_pa_sc_sec_over <= 0
+				}
+				debug_log = "TE_SELF_CHECK OK cartel_sector cartels=[GetGlobalVariable('te_pa_sc_sec_n').GetValue|0] hq=[GetGlobalVariable('te_pa_sc_sec_hq').GetValue|0] read=[GetGlobalVariable('te_pa_sc_sec_read').GetValue|0] over=0 first: own=[GetGlobalVariable('te_pa_sc_sec_own').GetValue|0] home=[GetGlobalVariable('te_pa_sc_sec_home').GetValue|0] ladder=[GetGlobalVariable('te_pa_sc_sec_ladder').GetValue|0] share=[GetGlobalVariable('te_pa_sc_sec_share').GetValue|2] (a cartel's headquarters found at its quarter, its asset count of the firm's types read, never above what the company owns) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN cartel_sector cartels=[GetGlobalVariable('te_pa_sc_sec_n').GetValue|0] hq=[GetGlobalVariable('te_pa_sc_sec_hq').GetValue|0] read=[GetGlobalVariable('te_pa_sc_sec_read').GetValue|0] over=[GetGlobalVariable('te_pa_sc_sec_over').GetValue|0] first: own=[GetGlobalVariable('te_pa_sc_sec_own').GetValue|0] home=[GetGlobalVariable('te_pa_sc_sec_home').GetValue|0] ladder=[GetGlobalVariable('te_pa_sc_sec_ladder').GetValue|0] share=[GetGlobalVariable('te_pa_sc_sec_share').GetValue|2] (hq 0: the quarter does not find the headquarters; read 0: the asset count reads nothing at the quarter; over: it counts more than the company owns. Fallback: the share of all the country's levels, te_pa_levels / building_levels) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_sec_n
+			remove_global_variable = te_pa_sc_sec_hq
+			remove_global_variable = te_pa_sc_sec_read
+			remove_global_variable = te_pa_sc_sec_over
+			remove_global_variable = te_pa_sc_sec_own
+			remove_global_variable = te_pa_sc_sec_home
+			remove_global_variable = te_pa_sc_sec_ladder
+			remove_global_variable = te_pa_sc_sec_share
+		}
+	}
+}
+
 # cartel_rents (probe 2), armed in company scope inside te_pa_cartel_quarter, just before a firm's cartel modifier is
 # applied for the first time (an add isn't seen in the block that makes it, so these reads are the sums without it):
 # the firm, the cut its quarter asks (te_pa_sc_rents_want, negative: te_pa_cartel_cut, written just before), its owner's sum of its main building type's

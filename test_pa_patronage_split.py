@@ -372,8 +372,11 @@ class OwnersReadTest(unittest.TestCase):
     """The owners' group: read at the firm's turn where its headquarters is found, by the owners' kind."""
 
     def test_read_where_the_headquarters_is_found(self):
+        # the headquarters is looked for first (te_pa_hq_locate, shared with the cartel's quarter since the pa7
+        # follow-up), then the owners are read where it is found
         power = block(CORE_EFFECTS, "te_pa_read_power")
-        self.assertLess(power.index("te_pa_gen_hq_find = yes"), power.index("te_pa_own_read = yes"))
+        self.assertLess(power.index("te_pa_hq_locate = yes"), power.index("te_pa_own_read = yes"))
+        self.assertIn("te_pa_gen_hq_find = yes", block(CORE_EFFECTS, "te_pa_hq_locate"))
         turn = block(CORE_EFFECTS, "te_pa_turn")
         self.assertIn("save_scope_as = te_pa_firm", turn[:turn.index("te_pa_read_power = yes")])
 

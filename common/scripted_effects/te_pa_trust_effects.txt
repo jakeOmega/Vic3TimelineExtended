@@ -9,9 +9,10 @@
 #     brought; pa7: a cartel itself is always known; every reader takes "not 1" for unproven, so a cartel with no
 #     mark, as in a save from before pa7, is proven at its quarter where lawful and found by the roll otherwise),
 #     te_pa_cartel_mark (the strongest mark the ledger has logged),
-#     te_pa_cartel_ratio (pa7: its full cut over the cap, which its rents follow), te_pa_cartel_mult (the rents
+#     te_pa_cartel_ratio (pa7: its full cut over the rents' reference, at most 4, which its rents follow), te_pa_cartel_mult (the rents
 #     modifier's multiplier, strength over 100 times the ratio), te_pa_co_bonus (its country's company
-#     throughput bonus as the quarter read it), te_pa_cartel_cut (the cut now, a share) and te_pa_cartel_cut_pts
+#     throughput bonus as the quarter read it), te_pa_cartel_sector (the share of its sector's levels in the country
+#     it owns, read at the quarter: the pa7 follow-up), te_pa_cartel_cut (the cut now, a share) and te_pa_cartel_cut_pts
 #     (the cut modifier's multiplier, in points), te_pa_cartel_applied (its modifiers have been applied once: the
 #     cartel_rents self-check arms on the first)
 #   te_pa_reg 0-100, te_pa_reg_known 1 / 0
@@ -462,6 +463,14 @@ te_pa_cartel_quarter = {
 			}
 			else = {
 				te_pa_cartel_marks = yes
+				# The pa7 follow-up: the share of its sector it owns, read once beside the bonus (te_pa_trust_values.txt
+				# § The cut), its headquarters looked for here as at the turn; both scopes cleared after, so no later
+				# firm of the pulse reads this one's.
+				te_pa_hq_locate = yes
+				set_variable = { name = te_pa_cartel_sector value = te_pa_cartel_sector_value }
+				te_pa_debug_cartel_sector = yes
+				clear_saved_scope = te_pa_hq
+				clear_saved_scope = te_pa_hq_seat
 				owner = { save_scope_value_as = { name = te_pa_co_bonus_now value = te_pa_co_bonus_value } }
 				set_variable = { name = te_pa_co_bonus value = scope:te_pa_co_bonus_now }
 				set_variable = { name = te_pa_cartel_ratio value = te_pa_cartel_ratio_value }
@@ -527,6 +536,7 @@ te_pa_cartel_end = {
 	te_pa_drop = { VAR = te_pa_cartel_mult }
 	te_pa_drop = { VAR = te_pa_cartel_ratio }
 	te_pa_drop = { VAR = te_pa_co_bonus }
+	te_pa_drop = { VAR = te_pa_cartel_sector }
 	te_pa_drop = { VAR = te_pa_cartel_cut }
 	te_pa_drop = { VAR = te_pa_cartel_cut_pts }
 	te_pa_strength_drop = { H = cartel }
@@ -1640,6 +1650,7 @@ te_pa_trust_clear = {
 	te_pa_drop = { VAR = te_pa_cartel_ratio }
 	te_pa_drop = { VAR = te_pa_cartel_applied }
 	te_pa_drop = { VAR = te_pa_co_bonus }
+	te_pa_drop = { VAR = te_pa_cartel_sector }
 	te_pa_drop = { VAR = te_pa_cartel_cut }
 	te_pa_drop = { VAR = te_pa_cartel_cut_pts }
 	te_pa_drop = { VAR = te_pa_cartel_open }

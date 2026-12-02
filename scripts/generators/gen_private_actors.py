@@ -45,7 +45,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   ``te_pa_gen_seat_levels_<company type>`` (state scope), the order the seat is picked by; and Market Power's
   readings (company scope): ``te_pa_gen_own_levels`` (the levels its headquarters owns of its building types,
   ``num_building_assets_of_type``), ``te_pa_gen_mkt_levels`` (those types' levels in every country of its home
-  market), and, by its main output, ``te_pa_gen_world_share``, ``te_pa_gen_export_adv``, ``te_pa_gen_imp_share`` and
+  market), ``te_pa_gen_home_levels`` (in its home country alone: its cartel's share of the sector), and, by its main
+  output, ``te_pa_gen_world_share``, ``te_pa_gen_export_adv``, ``te_pa_gen_imp_share`` and
   ``te_pa_gen_reach_local`` (1 for an output that cannot be traded, ``Plan.local_outputs``); and the concession's
   readings (state scope, the Concessions track's C2): ``te_pa_gen_cn_owned_levels`` (the levels the home's investors
   own of the firm type's plain building types in the state, the site's tier and privilege's multiple under a basis
@@ -1630,6 +1631,8 @@ POWER_VALUES_PREAMBLE = """\
 # (te_pa_gen_hq_find) and scope:te_pa_home (its country) saved, te_pa_g_out_good (te_pa_gen_assess) current.
 #   te_pa_gen_own_levels   the levels its headquarters owns of its type's building types (0 without one)
 #   te_pa_gen_mkt_levels   those types' levels in every country of its home market (a customs union's members too)
+#   te_pa_gen_home_levels  those types' levels in its home country alone (any scope:te_pa_hq; the pa7 follow-up: its
+#                          cartel's share of the sector, read at the cartel's quarter, te_pa_cartel_quarter)
 #   te_pa_gen_world_share  its market's production of its main output over the world's (te_pa_wp_<good>), 0 to 1
 #   te_pa_gen_export_adv   its main output's relative export advantage at its home country's capital, -1 with none
 #   te_pa_gen_imp_share    its market's imports of its main output over its consumption, 0 to 1
@@ -1658,6 +1661,13 @@ def render_power_values(plan: Plan) -> str:
                 "\t\t\t}", "\t\t}"]
     own += ["\t}", "}"]
     mkt += ["\t}", "}"]
+    # pa7 follow-up: the same types' levels in its home country alone, for its cartel's share of the sector
+    home = ["te_pa_gen_home_levels = {", "\tvalue = 0"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        home += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}", "\t\towner = {",
+                 *(f"\t\t\tadd = \"country_has_building_type_levels(bt:{b})\"" for b in s.buildings), "\t\t}", "\t}"]
+    home.append("}")
 
     world = ["te_pa_gen_world_share = {", "\tvalue = 0"]
     adv = ["te_pa_gen_export_adv = {", "\tvalue = -1"]
@@ -1701,7 +1711,7 @@ def render_power_values(plan: Plan) -> str:
         keyword = "if" if position == 0 else "else_if"
         local.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {plan.good_index(g)} }} value = 1 }}  # {g}")
     local.append("}")
-    return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (own, mkt, world, adv, imports, local))
+    return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (own, mkt, home, world, adv, imports, local))
 
 
 CONCESSION_VALUES_PREAMBLE = """\
@@ -3198,8 +3208,10 @@ STATIC_MODIFIERS_PREAMBLE = """\
 # with the strength over 100 as their multiplier (te_pa_gen_cartel_apply from the quarter, te_pa_gen_found_apply
 # from the state pulse). A cartel cuts the throughput of each of the type's building types in the country (the
 # market price rises from the supply it takes away, § 6.7): te_pa_cartel_<type> carries one point a building type,
-# applied at the cut in points (te_pa_cartel_cut_pts: the company throughput bonus, at most the cap, times the
-# strength over 100; the owner, 2026-12-02: "at maximum, it can cancel out the company bonus completely"); its rents
+# applied at the cut in points (te_pa_cartel_cut_pts: the company throughput bonus times the share of the sector's
+# levels in the country the company owns, times the strength over 100; the owner, 2026-12-02: "at maximum, it can
+# cancel out the company bonus completely", and on the share: "the company buildings then net get a bonus and
+# non-company buildings net get a loss, which is an okay abstraction of monopoly power"); its rents
 # add to Wealth Concentration's economic laws term (te_pa_cartel_rents_<type>, at the strength over 100). A cartel
 # is always known and always named: only the proof a suit needs can be missing. A foundation gives
 # its state education access and lower mortality, with the census's cause tag beside its mortality line at its value

@@ -144,7 +144,9 @@ te_pa_cartel_funds_factor = {
 
 # ---------------------------------------------------------------------------
 # The cut (pa7; the owner, 2026-12-02: "the cartel impact should scale to the overall company throughput bonus -
-# i.e. at maximum, it can cancel out the company bonus completely")
+# i.e. at maximum, it can cancel out the company bonus completely"; and on the rule below: "I think this is good - it
+# actually has a good side effect in my view: the company buildings then net get a bonus and non-company buildings
+# net get a loss, which is an okay abstraction of monopoly power")
 # ---------------------------------------------------------------------------
 # A company's throughput bonus is the country's country_company_throughput_bonus_add (vanilla's base 0.1, its
 # prestige ranking's 0 to 0.1 or the top ten's 0.1 to 0.2, and the laws, technologies, principles, traits and events
@@ -152,11 +154,11 @@ te_pa_cartel_funds_factor = {
 # (COMPANY_OVER_LIMIT_BONUS_PENALTY_MIN). The engine gives it to a building in proportion to the levels the company's
 # headquarters owns there (vanilla's COMPANY_THROUGHPUT_BONUS_MULT: "A multiplier of ... from ... out of ... levels
 # owned by the" headquarters), so it reaches the company's own levels; the cut is a country modifier on the building
-# type, so it reaches every building of the type. At strength 100 the cut is the bonus, at most te_pa_cartel_cut_cap
-# (te_pa_gen_cartel_cut, 0.2: what every cartel cut at strength 100 before), so it cancels the bonus on the
-# company's own buildings wherever the bonus is no more than the cap, and never takes more from the rest of the
-# country than it did; below 100 in proportion to its strength (te_pa_cartel_mult_value). The coordinator's choice
-# (the PR): the cap, or the cut sized by the company's share of its type's levels.
+# type, so it reaches every building of the type. At strength 100 the cut is the bonus times the share of the
+# sector's levels in the country the company owns (te_pa_cartel_sector), with no cap: the output the sector loses
+# then equals what the company's bonus added, its own buildings keep the rest of their bonus (bonus x (1 - share))
+# and the others lose bonus x share. Below 100 in proportion to its strength (te_pa_cartel_mult_value); none while
+# eased.
 
 # Country scope. Vanilla's COMPANY_OVER_LIMIT_BONUS_PENALTY_MIN (held to the defines by test_private_actors_trust.py).
 # Its comment ("the penalty is scaled proportionally to the limit ... and the minimum value is this") reads two ways:
@@ -193,31 +195,61 @@ te_pa_co_bonus_value = {
 	multiply = te_pa_co_over_factor
 	min = 0
 }
-# The most a cartel at strength 100 cuts from each building of its type: the cut every cartel took before.
-te_pa_cartel_cut_cap = { value = te_pa_gen_cartel_cut }
+# The cut a cartel at strength 100 took before pa7, now the rents' reference: a cartel that withholds this share of
+# its sector's output earns the rents a ratio of 1 stands for (te_pa_cartel_ratio_value).
+te_pa_cartel_rents_ref = { value = te_pa_gen_cartel_rents_ref }
+# The most the ratio may be, the owner's figure of 2026-12-02 ("I might push that 3x up to 5x - half the estimated
+# dividends withheld"): a Funds rate at most five times a firm's without a cartel, at most 20 Wealth Concentration
+# before the economic term's clamp of 15 (te_demog_wc_econ_term).
+te_pa_cartel_rents_ratio_max = { value = te_pa_gen_cartel_rents_ratio_max }
+# The most the Funds' rate can rise by, for the Funds Accrue hover: the extra at a ratio of 1, times the most.
+te_pa_cartel_funds_rise_max = { value = te_pa_cartel_funds_extra multiply = te_pa_cartel_rents_ratio_max }
 # Company scope. Its country's company bonus as its cartel's quarter read it (te_pa_co_bonus, the one read), 0 unset.
 te_pa_v_co_bonus = { value = 0 if = { limit = { has_variable = te_pa_co_bonus } value = var:te_pa_co_bonus } }
-# Company scope, at the quarter (te_pa_co_bonus written). Its cartel's cut at strength 100: that bonus, at most the cap.
-te_pa_cartel_cut_full_value = {
-	value = te_pa_v_co_bonus
-	max = te_pa_cartel_cut_cap
-	min = 0
-}
-# Company scope, at the quarter. The cartel's ratio (pa7; the coordinator's call of 2026-12-02 on the owner's rule,
-# theirs to move): its full cut over the cap, min(bonus, cap) / cap, 0 to 1, the share of a full cartel's restriction
-# its country's company bonus allows. Its rents follow the same ratio, so a cartel that can withhold little earns
-# little: the Funds factor's extra (te_pa_cartel_funds_factor) and the Wealth Concentration its rents modifier adds
-# (te_pa_cartel_rents_mult_value) are times it. Written at its quarter beside the cut (te_pa_cartel_quarter), from the
-# same read of the bonus; 0 unset, so a cartel formed since its last quarter earns no rents until that quarter, as it
-# cuts nothing until then.
-te_pa_cartel_ratio_value = {
-	value = te_pa_cartel_cut_full_value
-	divide = {
-		value = te_pa_cartel_cut_cap
-		min = 0.01
+# Company scope, at the cartel's quarter, its headquarters looked for (te_pa_hq_locate). The share of its sector it
+# owns: the levels its headquarters owns of its type's building types (te_pa_gen_own_levels; the levels ladder,
+# te_pa_v_levels, without a headquarters, as Market Power's turn does) over those types' levels in its home country
+# (te_pa_gen_home_levels), 0 to 1, 0 where the country has none. The asset count is worldwide (the 1900 soak save:
+# Bolckow Vaughan's 1,097 read at its turn against 380 owned at home and 715 abroad in the save's ownership), and the
+# engine has no read of a company's levels in one country, so the levels it owns abroad count too, held to the
+# country's levels: a firm with many levels abroad reads high (1900: a Cuban plantation firm 1 against 0.59).
+te_pa_cartel_sector_value = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_home_levels > 0 }
+		if = {
+			limit = { exists = scope:te_pa_hq }
+			value = te_pa_gen_own_levels
+		}
+		else = {
+			value = te_pa_v_levels
+		}
+		max = te_pa_gen_home_levels
+		divide = te_pa_gen_home_levels
 	}
 	min = 0
 	max = 1
+}
+# Company scope. Its sector share as its cartel's quarter read it (te_pa_cartel_sector), 0 unset.
+te_pa_v_cartel_sector = { value = 0 if = { limit = { has_variable = te_pa_cartel_sector } value = var:te_pa_cartel_sector } }
+# Company scope, at the quarter (te_pa_co_bonus and te_pa_cartel_sector written). Its cartel's cut at strength 100:
+# the bonus times the share, no cap.
+te_pa_cartel_cut_full_value = {
+	value = te_pa_v_co_bonus
+	multiply = te_pa_v_cartel_sector
+	min = 0
+}
+# Company scope, at the quarter. The cartel's ratio: its full cut over the rents' reference, at most the most (the
+# rents follow the cut: the coordinator's call of 2026-12-02, its hold the owner's figure), so a cartel that can
+# withhold little earns little and one that withholds more than a fifth of its sector's output earns more than the old
+# full rents. The Funds factor's extra (te_pa_cartel_funds_factor) and the Wealth Concentration its rents modifier
+# adds (te_pa_cartel_rents_mult_value) are times it. Written at its quarter beside the cut, from the same reads; 0
+# unset, so a cartel formed since its last quarter earns no rents until that quarter, as it cuts nothing until then.
+te_pa_cartel_ratio_value = {
+	value = te_pa_cartel_cut_full_value
+	divide = te_pa_cartel_rents_ref
+	min = 0
+	max = te_pa_cartel_rents_ratio_max
 }
 te_pa_v_cartel_ratio = { value = 0 if = { limit = { has_variable = te_pa_cartel_ratio } value = var:te_pa_cartel_ratio } }
 # Company scope, at the quarter (te_pa_cartel_ratio written): the rents modifier's multiplier (te_pa_cartel_mult; its
@@ -615,6 +647,21 @@ te_pa_row_cartel_unproven = {
 	}
 }
 # Container scope (a row): the cartel's ratio (te_pa_cartel_ratio_value), 0 before its first quarter on this build.
+# Container scope (a row): the share of its sector the firm's company owns, as its cartel's quarter read it, and the
+# cut that gives at full strength, the bonus times it (te_pa_cartel_cut_full_value, read from the row's copies).
+te_pa_row_cartel_sector = { value = 0 if = { limit = { has_variable = te_pa_r_cartel_sector } value = var:te_pa_r_cartel_sector } }
+te_pa_row_cartel_full_cut = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_co_bonus
+			has_variable = te_pa_r_cartel_sector
+		}
+		value = var:te_pa_r_co_bonus
+		multiply = var:te_pa_r_cartel_sector
+		min = 0
+	}
+}
 te_pa_row_cartel_ratio = {
 	value = 0
 	if = {

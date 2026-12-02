@@ -427,122 +427,261 @@ class LedgerAndChecksTest(unittest.TestCase):
 
 
 class CartelCutTest(unittest.TestCase):
-    """pa7, the owner's words of 2026-12-02: "the cartel impact should scale to the overall company throughput bonus -
-    i.e. at maximum, it can cancel out the company bonus completely". The cut at strength 100 is the country's company
-    throughput bonus (after the over-limit penalty), at most the cap (the 20% every cartel cut before), never below 0;
-    below 100 in proportion; none while eased. Run through the script values by the suit tests' small engine and held
-    to a model written here."""
+    """pa7 and its follow-up, the owner's words of 2026-12-02: "the cartel impact should scale to the overall company
+    throughput bonus - i.e. at maximum, it can cancel out the company bonus completely", and on sizing it by the share
+    of the sector the firm owns: "I think this is good - it actually has a good side effect in my view: the company
+    buildings then net get a bonus and non-company buildings net get a loss, which is an okay abstraction of monopoly
+    power". The cut at strength 100 is the country's company throughput bonus (after the over-limit penalty, never
+    below 0) times that share, with no cap; below 100 in proportion; none while eased. The rents follow the cut: the
+    ratio is the full cut over the old full cut (0.2), held to at most 4 (the owner: "I might push that 3x up to 5x -
+    half the estimated dividends withheld"). Run through the script values by the suit tests' small engine and held to
+    a model written here."""
 
-    CAP = 0.2
+    REF = 0.2
+    MOST = 4.0
     FLOOR = 0.33
+    WEALTH = 5.0
 
     @classmethod
     def setUpClass(cls):
         from test_private_actors_suit import Engine, Scope
-        cls.Engine, cls.Scope = Engine, Scope
 
-    def model(self, bonus, n, most, strength, eased):
+        class Exists(Engine):
+            """The suit tests' engine, which also answers `exists = scope:x` (the share's read asks whether the
+            quarter found the headquarters)."""
+
+            def one(self, key, op, arg, s):
+                if key == "exists" and isinstance(arg, str) and arg.startswith("scope:"):
+                    return arg[6:] in self.saved
+                return super().one(key, op, arg, s)
+
+        cls.Engine, cls.Scope = Exists, Scope
+
+    def given(self, bonus, n, most):
+        """The bonus the companies give: the line times what the over-limit penalty leaves, never below 0."""
         share = max(0.0, (n - most) / most) if most > 0 else 0.0
         factor = max(0.0, min(1 - share, 1 - self.FLOOR)) if share > 0 else 1.0
-        full = min(max(bonus * factor, 0.0), self.CAP)
-        return full, full * (0.0 if eased else min(max(strength / 100, 0.0), 1.0)), max(bonus * factor, 0.0)
+        return max(bonus * factor, 0.0)
 
-    def test_the_numbers(self):
-        self.assertAlmostEqual(gen.cfg.NUMBERS["cartel_cut"], self.CAP)
-        self.assertAlmostEqual(gen.cfg.NUMBERS["cartel_cut_unit"], 0.01)
-        values = parse("common/script_values/te_pa_trust_values.txt")
-        self.assertEqual(values["te_pa_co_over_limit_min"][1], str(self.FLOOR))
-        defines = json.loads((ROOT / "vanilla_parsed/defines.json").read_text(encoding="utf-8"))
-        self.assertEqual(float(defines["NEconomy"]["COMPANY_OVER_LIMIT_BONUS_PENALTY_MIN"]), self.FLOOR)
+    def model(self, given, share, strength, eased):
+        full = given * share
+        mult = 0.0 if eased else min(max(strength / 100, 0.0), 1.0)
+        ratio = min(full / self.REF, self.MOST)
+        return {"full": full, "cut": full * mult, "ratio": ratio, "funds": 1 + mult * ratio,
+                "wealth": self.WEALTH * mult * ratio}
 
-    def test_the_cut_is_the_bonus_at_most_the_cap(self):
-        for bonus in (-0.1, 0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.45):
-            for n, most in ((3, 4), (4, 4), (5, 4), (6, 4), (7, 4), (8, 4), (12, 4), (2, 0)):
-                for strength in (0.0, 25.0, 60.0, 100.0):
-                    for eased in (0, 1):
-                        with self.subTest(bonus=bonus, companies=n, limit=most, strength=strength, eased=eased):
-                            e = self.Engine()
-                            country = self.Scope("country")
-                            country.values.update({"modifier:country_company_throughput_bonus_add": bonus,
-                                                   "num_companies": n, "max_num_companies": most})
-                            full, cut, given = self.model(bonus, n, most, strength, eased)
-                            self.assertAlmostEqual(e.ev("te_pa_co_bonus_value", country), given, places=6)
-                            # the quarter writes the one read (te_pa_co_bonus) before it sizes the cut by it
-                            firm = self.Scope("company", owner=country, te_pa_cartel=strength,
-                                              te_pa_co_bonus=e.ev("te_pa_co_bonus_value", country))
-                            firm.values["te_pa_fv_eased"] = eased
-                            self.assertAlmostEqual(e.ev("te_pa_cartel_cut_full_value", firm), full, places=6)
-                            self.assertAlmostEqual(e.ev("te_pa_cartel_cut_value", firm), cut, places=6)
-                            self.assertAlmostEqual(e.ev("te_pa_cartel_cut_pts_value", firm), cut / 0.01, places=4)
-                            # the owner's sentence: never more than the bonus, and never more than before
-                            self.assertLessEqual(full, given + 1e-9)
-                            self.assertLessEqual(full, self.CAP + 1e-9)
-
-    # The eight rows of the PR's 1900 table: the bonus a country's companies give, and at strength 100 the cut, the
-    # ratio, the Funds factor and the Wealth Concentration (the coordinator's call of 2026-12-02 on the owner's rule:
-    # the rents follow the cut, ratio = min(bonus, cap) / cap). Freedom of Contract's rows as they read since the pa7
-    # follow-up took the law's -0.10 away (Britain 0.20 and Denmark 0.081 before).
-    ROWS_1900 = (
-        ("Britain, Freedom of Contract", 0.30, 0.20, 1.0, 2.0, 5.0),
-        ("Germany, an Experienced Entrepreneur ruler", 0.239, 0.20, 1.0, 2.0, 5.0),
-        ("Britain under Antitrust Enforcement", 0.40, 0.20, 1.0, 2.0, 5.0),
-        ("Brazil, Guilds", 0.094, 0.094, 0.47, 1.47, 2.35),
-        ("Brazil with Mass Media", 0.144, 0.144, 0.72, 1.72, 3.6),
-        ("Brazil with Mass Media and Companies", 0.244, 0.20, 1.0, 2.0, 5.0),
-        ("Denmark, Freedom of Contract", 0.181, 0.181, 0.905, 1.905, 4.525),
-        ("Belgium, Command or Cooperative Economy", 0.185, 0.185, 0.925, 1.925, 4.625),
-    )
-
-    def rents(self, e, bonus, strength, eased=0):
+    def firm(self, e, bonus, strength, own, home, eased=0, n=1, most=4, hq=True, ladder=0.0):
+        """A firm at its cartel's quarter: the share read and written, then the bonus, then the ratio, as
+        te_pa_cartel_quarter writes them; its values read after."""
         country = self.Scope("country")
         country.values.update({"modifier:country_company_throughput_bonus_add": bonus,
-                               "num_companies": 1, "max_num_companies": 4})
-        read = e.ev("te_pa_co_bonus_value", country)
-        firm = self.Scope("company", owner=country, te_pa_cartel=strength, te_pa_co_bonus=read)
-        firm.values["te_pa_fv_eased"] = eased
-        ratio = e.ev("te_pa_cartel_ratio_value", firm)
-        firm.vars["te_pa_cartel_ratio"] = ratio
-        return (e.ev("te_pa_cartel_cut_value", firm), ratio, e.ev("te_pa_cartel_funds_factor", firm),
-                e.ev("te_pa_cartel_rents_mult_value", firm) * gen.cfg.NUMBERS["cartel_wealth"])
+                               "num_companies": n, "max_num_companies": most})
+        firm = self.Scope("company", owner=country, te_pa_cartel=strength)
+        firm.values.update({"te_pa_gen_own_levels": own, "te_pa_gen_home_levels": home, "te_pa_v_levels": ladder,
+                            "te_pa_fv_eased": eased})
+        e.saved.pop("te_pa_hq", None)
+        if hq:
+            e.saved["te_pa_hq"] = firm
+        firm.vars["te_pa_cartel_sector"] = e.ev("te_pa_cartel_sector_value", firm)
+        firm.vars["te_pa_co_bonus"] = e.ev("te_pa_co_bonus_value", country)
+        firm.vars["te_pa_cartel_ratio"] = e.ev("te_pa_cartel_ratio_value", firm)
+        return firm, {"share": firm.vars["te_pa_cartel_sector"], "given": firm.vars["te_pa_co_bonus"],
+                      "full": e.ev("te_pa_cartel_cut_full_value", firm), "cut": e.ev("te_pa_cartel_cut_value", firm),
+                      "pts": e.ev("te_pa_cartel_cut_pts_value", firm), "ratio": firm.vars["te_pa_cartel_ratio"],
+                      "funds": e.ev("te_pa_cartel_funds_factor", firm),
+                      "wealth": e.ev("te_pa_cartel_rents_mult_value", firm) * gen.cfg.NUMBERS["cartel_wealth"]}
 
-    def test_the_rents_follow_the_cut_in_the_1900_rows(self):
+    def test_the_numbers(self):
+        self.assertNotIn("cartel_cut", gen.cfg.NUMBERS)
+        self.assertAlmostEqual(gen.cfg.NUMBERS["cartel_rents_ref"], self.REF)
+        self.assertAlmostEqual(gen.cfg.NUMBERS["cartel_rents_ratio_max"], self.MOST)
+        self.assertAlmostEqual(gen.cfg.NUMBERS["cartel_cut_unit"], 0.01)
+        self.assertAlmostEqual(gen.cfg.NUMBERS["cartel_wealth"], self.WEALTH)
+        values = parse("common/script_values/te_pa_trust_values.txt")
+        self.assertEqual(values["te_pa_co_over_limit_min"][1], str(self.FLOOR))
+        self.assertNotIn("te_pa_cartel_cut_cap", values)
+        defines = json.loads((ROOT / "vanilla_parsed/defines.json").read_text(encoding="utf-8"))
+        self.assertEqual(float(defines["NEconomy"]["COMPANY_OVER_LIMIT_BONUS_PENALTY_MIN"]), self.FLOOR)
+        self.assertAlmostEqual(self.Engine().ev("te_pa_cartel_funds_rise_max", self.Scope("company")), self.MOST)
+
+    def test_the_share_is_the_owned_levels_over_the_countrys(self):
         e = self.Engine()
-        for name, bonus, cut, ratio, funds, wc in self.ROWS_1900:
+        for own, home, hq, ladder, want in ((30, 100, True, 0, 0.3), (0, 100, True, 0, 0.0), (100, 100, True, 0, 1.0),
+                                            # the asset count is worldwide: levels abroad count, held to the country's
+                                            (160, 100, True, 0, 1.0),
+                                            # no levels of its types in the country: no share, no cut
+                                            (40, 0, True, 0, 0.0),
+                                            # no headquarters found: the levels ladder, as Market Power's turn takes it
+                                            (999, 200, False, 50, 0.25)):
+            with self.subTest(own=own, home=home, hq=hq):
+                self.assertAlmostEqual(self.firm(e, 0.3, 100.0, own, home, hq=hq, ladder=ladder)[1]["share"], want)
+
+    def test_the_cut_is_the_bonus_times_the_share_with_no_cap(self):
+        e = self.Engine()
+        for bonus in (-0.1, 0.0, 0.09, 0.19, 0.30, 0.45):
+            for share in (0.0, 0.1, 0.3, 0.6, 1.0):
+                for n, most in ((4, 4), (5, 4), (8, 4), (12, 4), (2, 0)):
+                    for strength in (0.0, 50.0, 100.0):
+                        for eased in (0, 1):
+                            with self.subTest(bonus=bonus, share=share, companies=n, limit=most, strength=strength,
+                                              eased=eased):
+                                given = self.given(bonus, n, most)
+                                want = self.model(given, share, strength, eased)
+                                got = self.firm(e, bonus, strength, share * 100, 100, eased, n, most)[1]
+                                self.assertAlmostEqual(got["given"], given, places=6)
+                                for k in ("full", "cut", "ratio", "funds", "wealth"):
+                                    self.assertAlmostEqual(got[k], want[k], places=6, msg=k)
+                                self.assertAlmostEqual(got["pts"], want["cut"] / 0.01, places=4)
+                                # the owner's picture: never more than the bonus, and the company's own levels keep
+                                # bonus x (1 - share) of it
+                                self.assertLessEqual(got["full"], given + 1e-9)
+
+    def test_the_cut_passes_the_old_cap_and_the_rents_stop_at_the_hold(self):
+        e = self.Engine()
+        # (bonus, share, ratio): 1.4; 3; past the hold, held to 4
+        for bonus, share, ratio in ((0.35, 0.8, 1.4), (0.6, 1.0, 3.0), (1.0, 0.9, 4.0)):
+            with self.subTest(bonus=bonus, share=share):
+                got = self.firm(e, bonus, 100.0, share * 100, 100)[1]
+                self.assertAlmostEqual(got["cut"], bonus * share, places=6)
+                self.assertGreater(got["cut"], self.REF)
+                self.assertAlmostEqual(got["ratio"], ratio, places=6)
+                self.assertAlmostEqual(got["funds"], 1 + ratio, places=6)
+                self.assertAlmostEqual(got["wealth"], self.WEALTH * ratio, places=6)
+                self.assertLessEqual(got["funds"], 1 + self.MOST + 1e-9)
+        # Wealth Concentration's economic term holds its sum to 15 whatever a cartel adds (up to 20 at the hold)
+        econ = parse("common/script_values/te_demog_values.txt")["te_demog_wc_econ_term"][1]
+        self.assertEqual(econ["max"], ("=", "15"))
+        self.assertEqual(econ["min"], ("=", "-15"))
+
+    # The 1900 soak's cartels (the PR's table): the bonus under the pa7 follow-up's Freedom of Contract, the share
+    # read, and at strength 100 the cut, the ratio and the Funds factor.
+    ROWS_1900 = (
+        ("Meissen, Germany", 0.339, 0.932, 0.3159, 1.5797, 2.5797),
+        ("Krupp, Germany", 0.339, 0.792, 0.2685, 1.3424, 2.3424),
+        ("CGV, France", 0.278, 1.0, 0.278, 1.39, 2.39),
+        ("Jiangnan Weaving Bureaus, China", 0.196, 1.0, 0.196, 0.98, 1.98),
+        ("Danish agriculture, Freedom of Contract", 0.181, 0.292, 0.0529, 0.2643, 1.2643),
+        ("Zanzibari wine and fruit, Guilds", 0.067, 0.889, 0.0596, 0.2978, 1.2978),
+    )
+
+    def test_the_1900_rows(self):
+        e = self.Engine()
+        for name, bonus, share, cut, ratio, funds in self.ROWS_1900:
             with self.subTest(row=name):
-                got = self.rents(e, bonus, 100.0)
-                self.assertAlmostEqual(got[0], cut, places=6)
-                self.assertAlmostEqual(got[1], ratio, places=6)
-                self.assertAlmostEqual(got[2], funds, places=6)
-                self.assertAlmostEqual(got[3], wc, places=6)
-                # in proportion below strength 100, and the plain rate while eased
-                half = self.rents(e, bonus, 50.0)
-                self.assertAlmostEqual(half[2], 1 + (funds - 1) / 2, places=6)
-                self.assertAlmostEqual(half[3], wc / 2, places=6)
-                eased = self.rents(e, bonus, 100.0, eased=1)
-                self.assertAlmostEqual(eased[0], 0.0, places=6)
-                self.assertAlmostEqual(eased[2], 1.0, places=6)
-                self.assertAlmostEqual(eased[3], 0.0, places=6)
+                got = self.firm(e, bonus, 100.0, share * 1000, 1000)[1]
+                self.assertAlmostEqual(got["cut"], cut, places=3)
+                self.assertAlmostEqual(got["ratio"], ratio, places=3)
+                self.assertAlmostEqual(got["funds"], funds, places=3)
+                half = self.firm(e, bonus, 50.0, share * 1000, 1000)[1]
+                self.assertAlmostEqual(half["funds"], 1 + (funds - 1) / 2, places=3)
+                eased = self.firm(e, bonus, 100.0, share * 1000, 1000, eased=1)[1]
+                self.assertAlmostEqual(eased["cut"], 0.0, places=6)
+                self.assertAlmostEqual(eased["funds"], 1.0, places=6)
+                self.assertAlmostEqual(eased["wealth"], 0.0, places=6)
 
-    def test_the_ratio_is_the_cut_over_the_cap(self):
-        e = self.Engine()
-        for bonus in (-0.1, 0.0, 0.03, 0.1, 0.2, 0.31):
-            with self.subTest(bonus=bonus):
-                cut, ratio, funds, wc = self.rents(e, bonus, 100.0)
-                self.assertAlmostEqual(ratio, cut / self.CAP, places=6)
-                self.assertGreaterEqual(ratio, 0.0)
-                self.assertLessEqual(ratio, 1.0)
-        # before its first quarter on this build (no ratio written) a cartel earns no rents, as it cuts nothing
+    def test_no_rents_before_the_first_quarter(self):
         country = self.Scope("country")
         firm = self.Scope("company", owner=country, te_pa_cartel=100.0)
         firm.values["te_pa_fv_eased"] = 0
-        self.assertAlmostEqual(e.ev("te_pa_cartel_funds_factor", firm), 1.0, places=6)
+        self.assertAlmostEqual(self.Engine().ev("te_pa_cartel_funds_factor", firm), 1.0, places=6)
+
+    # The owner, 2026-12-02, on two cartels in one sector: "if that can happen, we may want to consider altering the
+    # market power or cartel formulae, so the total cartel effect of multiple firms is always strictly less than (or
+    # maybe less than or equal) to the effect of a single firm formed from them combined." Modelled: firms of one
+    # country, each with a set of building types; per firm its headquarters' levels of each type, at home and abroad.
+    # Its share is the script's (te_pa_cartel_sector_value: its levels of its types, held to the country's, over the
+    # country's), its Market Power Hold x Reach (te_pa_hold_own_ratio: the same levels over its market's, here the
+    # country's, times a Reach and import part that do not read the share), its strength its ceiling (Market Power x
+    # 100), its cut the script's on every type it has, and its rents its own rate (its levels) times strength x ratio.
+    # The combined firm has every type of the parts and all their levels.
+
+    def market(self, e, bonus, firms, home):
+        """Each firm's cut per building type and its rents, at its ceiling; firms is a list of {type: (home, abroad)}.
+        A cartel needs Market Power 0.5 (te_pa_cartel_share): below it the firm forms none."""
+        cuts, rents = {}, 0.0
+        for owned in firms:
+            types = set(owned)
+            own = sum(h + a for h, a in owned.values())
+            levels = sum(home[t] for t in types)
+            power = min(own / levels, 1.0) if levels else 0.0
+            if power < 0.5:
+                continue
+            got = self.firm(e, bonus, power * 100, own, levels)[1]
+            for t in types:
+                cuts[t] = cuts.get(t, 0.0) + got["cut"]
+            rents += own * (got["funds"] - 1)
+        return cuts, rents
+
+    def combined(self, firms):
+        out = {}
+        for owned in firms:
+            for t, (h, a) in owned.items():
+                h0, a0 = out.get(t, (0, 0))
+                out[t] = (h0 + h, a0 + a)
+        return out
+
+    def splits(self):
+        """Splits of a sector of two building types (A and B, 100 levels each at home) into two and three firms:
+        full overlap (every firm has both types), partial (one firm has A alone), each at home only."""
+        home = {"A": 100, "B": 100}
+        for a in range(10, 100, 10):
+            for b in range(0, 100 - a + 1, 10):
+                yield "two, full", home, [{"A": (a, 0), "B": (a, 0)}, {"A": (b, 0), "B": (b, 0)}]
+                for c in range(0, 100 - a - b + 1, 20):
+                    yield "three, full", home, [{"A": (a, 0), "B": (a, 0)}, {"A": (b, 0), "B": (b, 0)},
+                                                {"A": (c, 0), "B": (c, 0)}]
+
+    def test_split_firms_with_the_same_types_never_pass_the_combined_firm(self):
+        e = self.Engine()
+        equal = []
+        for bonus in (0.1, 0.3, 0.6):
+            for kind, home, firms in self.splits():
+                with self.subTest(bonus=bonus, kind=kind, firms=firms):
+                    cuts, rents = self.market(e, bonus, firms, home)
+                    whole_cuts, whole_rents = self.market(e, bonus, [self.combined(firms)], home)
+                    for t in home:
+                        self.assertLessEqual(cuts.get(t, 0.0), whole_cuts.get(t, 0.0) + 1e-9)
+                    self.assertLessEqual(rents, whole_rents + 1e-6)
+                    owners = sum(1 for f in firms if sum(h for h, _a in f.values()) > 0)
+                    if whole_rents <= 0:
+                        # equal at nothing: the combined firm's Market Power is under the line, so no cartel forms
+                        self.assertEqual(rents, 0.0)
+                    elif owners > 1 and rents >= whole_rents - 1e-9:
+                        equal.append((bonus, kind, firms))
+        # Equality only where one firm owns all of it (the others nothing) or nothing forms: two firms that each own
+        # some always cut and earn strictly less, since each one's strength, its Market Power, falls with its share.
+        self.assertEqual(equal, [])
+
+    def test_where_the_owners_rule_fails_as_built(self):
+        """Two cases pass the combined firm, each pinned here until the owner decides (the PR): levels abroad, which
+        the worldwide asset count lets each firm read as its own up to the whole country's; and types that only partly
+        overlap, where one share over all a firm's types lets it cut a type it owns little of."""
+        e = self.Engine()
+        home = {"A": 100, "B": 100}
+        # each owns half of the country's levels at home and as much again abroad: each reads the whole country
+        abroad = [{"A": (50, 60), "B": (50, 60)}, {"A": (50, 60), "B": (50, 60)}]
+        cuts, rents = self.market(e, 0.3, abroad, home)
+        whole, whole_rents = self.market(e, 0.3, [self.combined(abroad)], home)
+        self.assertAlmostEqual(cuts["A"], 0.6, places=6)
+        self.assertAlmostEqual(whole["A"], 0.3, places=6)
+        # one firm owns all of A and has A alone; the other owns all of B and has A and B: A is cut by both
+        partial = [{"A": (100, 0)}, {"A": (0, 0), "B": (100, 0)}]
+        cuts, rents = self.market(e, 0.3, partial, home)
+        whole, whole_rents = self.market(e, 0.3, [self.combined(partial)], home)
+        self.assertAlmostEqual(cuts["A"], 0.3 + 0.3 * 0.5 * 0.5, places=6)
+        self.assertAlmostEqual(whole["A"], 0.3, places=6)
 
     def test_the_refresh_writes_the_cut_before_it_applies_it(self):
         text = (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig")
         quarter = text.split("\nte_pa_cartel_quarter = {")[1].split("\n}")[0]
-        # one read of the bonus, then the ratio, the rents and the cut from it
+        # one read of the share and of the bonus, then the ratio, the rents and the cut from them
         self.assertEqual(quarter.count("te_pa_co_bonus_value"), 1)
-        order = ["name = te_pa_co_bonus value = scope:te_pa_co_bonus_now",
+        self.assertEqual(quarter.count("te_pa_cartel_sector_value"), 1)
+        order = ["te_pa_hq_locate = yes",
+                 "name = te_pa_cartel_sector value = te_pa_cartel_sector_value",
+                 "te_pa_debug_cartel_sector = yes",
+                 "clear_saved_scope = te_pa_hq",
+                 "name = te_pa_co_bonus value = scope:te_pa_co_bonus_now",
                  "name = te_pa_cartel_ratio value = te_pa_cartel_ratio_value",
                  "name = te_pa_cartel_mult value = te_pa_cartel_rents_mult_value",
                  "name = te_pa_cartel_cut value = te_pa_cartel_cut_value",

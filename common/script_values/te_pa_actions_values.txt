@@ -789,8 +789,8 @@ te_pa_v_audit_found = { value = 0 if = { limit = { has_variable = te_pa_audit_fo
 # ---------------------------------------------------------------------------
 # Levy on rents (§ 6.6): while it stands, the treasury takes half the cartel's rents each quarter
 # ---------------------------------------------------------------------------
-# The rents are the part of the firm's retained earnings its cartel adds (te_pa_cartel_funds_factor: up to double at
-# strength 100), kept back from the investment pool with the rest at the quarter's accrual (te_pa_rent_q, second pass
+# The rents are the part of the firm's retained earnings its cartel adds (te_pa_cartel_funds_factor: 1 + its ratio at
+# strength 100, up to five times; nothing here assumes less), kept back from the investment pool with the rest at the quarter's accrual (te_pa_rent_q, second pass
 # § 6.1). The levy takes this share of them out of the firm's Funds (te_pa_spend_funds) and pays the same sum to the
 # treasury, so the money moves once, from the firm to the state.
 te_pa_levy_share = 0.5

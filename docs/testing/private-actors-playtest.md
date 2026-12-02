@@ -79,6 +79,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `cartel_rents` (probe 2) | armed when a cartel's modifier is first applied (a quarter after it forms, a cut of 1% or more), read at the owner's next monthly pulse | `country` falls by `want` (the cut its strength and the company bonus ask, to 0.002; pa7): the cut modifier's multiplier, `var:te_pa_ct_<type>` (the cut in points), resolved against the owner; and where `seat_has=1`, the seat building's own read falls by it too: a country's `building_<type>_throughput_add` reaches the type's buildings | `country` off: the multiplier didn't resolve (the wrong ROOT) or the type isn't registered, or another cartel of a building type the two share moved the sum in the same quarter (read the numbers); `seat` off with `country` right: the country line doesn't reach the buildings | a restricted production method switched in on the firm's buildings (`activate_production_method`, one per building type, in place of the throughput line; the method's switch back when the cartel ends) |
 | `owners_read` (pa7) | at the first firm's turn whose headquarters is at level 1 or more and half staffed or more | `pops` above 0: a pop's `workplace` compares equal to its headquarters' building, so the owners' kinds are read there (`capitalists` and `aristocrats` give the sizes found) | `pops` 0 at a staffed headquarters: `workplace` does not compare equal, and every firm's owners' group falls to its executive's (the split stays three ways in name, two in fact) | read `pop_employment_building = <its headquarters' building type>` in its state, generated per company type |
 | `cartel_co_bonus` (pa7) | at the monthly pulse, in the first country whose answer is known in advance: outside the top ten of the ranking (prestige_ranking's part under 0.1 there), with neither power bloc principle group that carries the bonus (Internal Trade, Companies), neither technology (Mass Media, Biological Immortality), no entrepreneur ruler, none of the three other laws or the National Champion amendment and none of the six event modifiers that carry it; armed until one qualifies (in 1900, 231 of the 241 countries past tenth) | `low <= read < high`: `modifier:country_company_throughput_bonus_add` is `base_values`' 0.1, the antitrust law's term (−0.1 under Guilds and Chartered Monopolies, +0.1 under Antitrust Enforcement or Regulated Utilities, else 0, Freedom of Contract among them since the pa7 follow-up) and prestige_ranking's part, so the cut and the rents' ratio are sized by the bonus the companies give (`low` is 0.1 plus the law's term less 0.001, `high` 0.1 plus the law's term plus 0.1) | `read` under `low`: the read leaves a line out (the base, the rank or the law), and every cut and ratio comes out too small; over `high`: a line no test ruled out (the Devout's Work Ethic, the Infosys company or its campus method) or a law changed within the day: read the country's modifiers before trusting the cut | under: add `base_values`' 0.1 to `te_pa_co_bonus_value` by hand |
+| `cartel_sector` (pa7 follow-up) | at a cartel's quarter, the first five cartels whose types have levels in the country and whose company owns any (`te_pa_owned_levels_ladder` at least 1) | the quarter found the headquarters of some (`hq` above 0), its asset count of the firm's types read some levels (`read` above 0), and none read more than the company owns in all (`over=0`: never above its levels ladder's rung x 1.25, `company_owned_levels`, another read); the first firm's own, home and ladder figures and its share follow | `hq=0`: the quarter does not find the headquarters the turn does; `read=0`: `num_building_assets_of_type` reads nothing at the quarter; `over` above 0: it counts more than the company owns | the firm's share of all the country's levels (`te_pa_levels / building_levels`) for the share |
 | `charter_monopoly` | armed at the first monopoly charter granted (on a petition or from Grant a Charter), read at the owner's next monthly pulse | `held=1 any=1`: `add_company_monopoly = bt:<its main building type>` gave the company the engine's monopoly on that type, and both `company_has_building_type_monopoly` and `company_has_monopoly` read it | both 0: the effect gave nothing (or the reads fail); `held=0 any=1`: a monopoly, but not on that type, or the type read fails | the block form, `add_company_monopoly = { building_type = bt:<type> }`, in `gen_private_actors.py`'s `render_charter`; failing that, the charter rests on its lawful, permanent cartel alone (built) |
 | `charter_grandfathered` (issue #2202) | inline in `te_pa_ch_monthly`'s walk of the grandfathered charters: armed on the first one whose month after the choice has come and whose window is clean (`te_pa_ch_sc_clean`: its main building type known, its country's laws that forbid monopolies those it grandfathered under, `te_pa_ch_laws`, and no other grandfathered firm there on the same main building type), its monopoly held or just granted again; read at each of that firm's monthly walks after, before the month's grant, a miss counted where the monopoly is gone; the verdict after 13 readings (`te_pa_ch_sc_months`). Disarmed, the readings void, where the window is spoilt (a law that forbids monopolies joins or replaces the other there, or another grandfathered firm there comes onto its building type) or the charter stops being grandfathered (its sunset dropped, its ten years out, the firm gone); a firm grandfathered later, or in another country, arms it again | `readings=13 missed=0`: a monopoly granted under such a law, after the engine's one strip at the law, was held at every monthly reading for 13 months with nothing else touching it: the engine does not strip it again in a year, a yearly strip included | `missed` above 0: the engine took it again at that many readings (the monthly grant puts it back, so the charter holds its monopoly for part of each month at best) | the grandfathered charter rests on its lawful, permanent cartel alone: drop the grant from `te_pa_ch_keep_all` and `te_pa_ch_monthly` |
 | `petition_answered_early` (spec § 7 fact 5) | armed at the first petition answered from the tab's petition box (`te_pa_move_answer_now`, before its clear), with the month it was answered and the month it would have ended; read at that country's first monthly pulse after the old deadline | `ended=0 gap=1 open=0`: no end event fired after the answer, the gap began at the answer's month (`te_pa_move_last`), and no move is under way: an answer run from a scripted GUI leaves the frame sound | `ended=1`: an end came after the answer, so the scripted GUI's clear did not hold and the event at the old deadline fired too; `gap=0`: the gap did not begin at the answer; `open=1`: the move is under way again. A clear since that was not an end (the rule switched off and on) moves the gap's start and disarms the check, which then waits for the next early answer | the buttons set the answer and the event at the end applies it: they set a country variable for the shape, `te_pa_move_end` reads it in place of the event, and the box says the answer is given and lands at the end |
@@ -3189,20 +3190,17 @@ lawful one is proven at its first quarter, an illegal one only once proof is fou
 487. **The Bring Suits order passes an unproven cartel by.** With the order set (the Oversight orders) and a law in
     force that forbids both cartels, advance a month: no suit is brought against B; A is sued if its chance meets the
     line. (`activate_law = law_type:law_trust_busting` in a setup gives the law where Britain lacks it.)
-488. **The cut is the company bonus, at most 20%, and the rents follow it.** Advance past the next quarter, `run-setup
-    pa7cut_read`: the `TE_CUT country=` line gives the bonus read (vanilla's 0.1 and Britain's laws, principles and
-    traits), the factor for companies over the limit and the cap 0.2; each `TE_CUT firm=` line has `cut` = the smaller
-    of `bonus` and 0.2, times `strength`/100 (0 while eased), `pts` = `cut` x 100, `ratio` = the smaller of `bonus` and
-    0.2, over 0.2, `rents` = `ratio` x `strength`/100 (the Wealth Concentration modifier's multiplier: 5 x `rents` on
-    the country's Wealth Concentration) and `funds` = 1 + `rents` (its Funds' accrual). A `type_throughput` read before
-    and after the quarter falls by `cut` (the `cartel_rents` self-check reads the same). Under Guilds and Chartered
-    Monopolies (bonus 0 or below 10% outside the top ten) the cut and the rents are that small; under Freedom of
-    Contract (no bonus line since the pa7 follow-up), Antitrust Enforcement or Regulated Utilities they reach 20% or
-    near it and the full rents or near them. The cartel's hover (on its chip, its card and the page's summary) ends
-    with one sentence: "This country's company throughput bonus is n%, so the cartel can withhold no more than that,
-    and earns in proportion: r% of the rents of a cartel withholding 20%", or,
-    at 20% or more, "... can withhold up to 20%, the most any cartel may, and earns its full rents"; the card's Funds
-    Accrue figure is `rents` in percent.
+488. **The cut is the company bonus times the company's share of its sector, and the rents follow it.** Advance past
+    the next quarter, `run-setup pa7cut_read` (the copy under `cartel2/`, item 506's setup): the `TE_CUT country=`
+    line gives the bonus read (vanilla's 0.1 and Britain's laws, principles and traits), the factor for companies over
+    the limit, the rents' reference 0.2 and the ratio's hold 4; each `TE_CUT firm=` line has `cut` = `bonus` x
+    `share` x `strength`/100 (0 while eased), `pts` = `cut` x 100, `ratio` = the smaller of `bonus` x `share` / 0.2 and
+    4, `rents` = `ratio` x `strength`/100 (the Wealth Concentration modifier's multiplier: 5 x `rents` on the
+    country's Wealth Concentration) and `funds` = 1 + `rents` (its Funds' accrual). A `type_throughput` read before and
+    after the quarter falls by `cut` (the `cartel_rents` self-check reads the same). Under Guilds and Chartered
+    Monopolies (bonus 0 or below 10% outside the top ten) the cut and the rents are that small. The cartel's hover (on
+    its chip, its card and the page's summary) ends with item 507's sentence; the card's Funds Accrue figure is `rents`
+    in percent.
 489. **A cartel's lines always name it.** A cartel formed in the run writes "forms a cartel in <good>" under its firm's
     name, never "an unknown firm"; a rival's undercut of it is the open line (230), naming both. When proof is found
     (by the yearly roll, an Inquiry or a buyer's money), the ledger reads "is caught: proof is found of its cartel in
@@ -3276,7 +3274,7 @@ hover's "capacity", and "We can probably remove or reduce the debuff for Freedom
 Guilds, though." On the soak's 1900 save as Britain, in the full-screen layout (`view
 set:te_systems_window_wide=yes`): `python3 -m game_qa start --as GBR --save te_qa_fixture_d5105e6304fc_d19000101
 --capture --setup pa7kb_read=/home/jakef/src/.vic3te-wave/scratch/pa7/cartel2/pa7kb_read.txt --setup
-pa7cut_read=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/cartel/pa7cut_read.txt`, then `enter-game` paused. The
+pa7cut_read=/home/jakef/src/.vic3te-wave/scratch/pa7/cartel2/pa7cut_read.txt`, then `enter-game` paused. The
 save was made before this change: the figures read 0 (and the hovers say nothing was kept back) until the first
 quarter after it. Advance past the next quarter, then `run-setup pa7kb_read`: one `TE_KB firm=` line for each firm
 that kept back anything last quarter or holds a cartel, then the `TE_KB country=` line. The figures are each
@@ -3319,4 +3317,48 @@ total.
 505. **Freedom of Contract has no company throughput line.** Britain holds Freedom of Contract in 1900. The law's
     modifiers (the Laws panel) list no Company Throughput Bonus, and Guilds and Chartered Monopolies' still list
     −10%. `run-setup pa7cut_read`: the `TE_CUT country=` line's `bonus_read` is 0.1 higher than before this change
-    (0.30 against 0.20 on this save), and every Britain cartel's `ratio` reads 1.000 (its cut can reach the cap).
+    (0.30 against 0.20 on this save), and every Britain cartel's `ratio` reads its `bonus` x `share` / 0.2 (1.5 for Bolckow Vaughan, which owns its sector).
+
+### pa7 follow-up: the cut sized by the company's share of its sector (items 506 to 511; 2026-12-02)
+
+The owner's words of 2026-12-02 on the rule: "I think this is good - it actually has a good side effect in my view:
+the company buildings then net get a bonus and non-company buildings net get a loss, which is an okay abstraction of
+monopoly power"; on the rents: "I might push that 3x up to 5x - half the estimated dividends withheld." The same save
+and start as items 499 to 505, with one more setup:
+`--setup pa7big_cartel=/home/jakef/src/.vic3te-wave/scratch/pa7/cartel2/pa7big_cartel.txt`.
+
+506. **The share is read at the quarter.** Advance past the next quarter, `run-setup pa7cut_read`: each `TE_CUT firm=`
+    line has a `share` from 0 to 1 and `home_levels`, the country's levels of the firm's types. In 1900, Bolckow
+    Vaughan's `share` is 1.000 (380 of 384 levels at home and 715 abroad, held to the country's), Krupp's (Germany)
+    about 0.79 and a Danish agriculture firm's about 0.29; the save's figures are the PR's table. A firm whose types
+    have no levels at home (Pirelli in the Netherlands) reads 0 and cuts nothing.
+507. **The hovers.** On a logged cartel's card, the Throughput hover reads "At full strength the cut is this country's
+    company throughput bonus, now B%, times the share of the sector's building levels the company owns, now S%. So
+    the company's own buildings keep the rest of their bonus, and the sector's other buildings, which never had the
+    bonus, lose output." (B the line's `bonus`, S its `share`), with no cap. The cartel's hover (chip, card, the page's
+    summary) ends "At full strength it withholds C% of its sector's output: this country's company throughput bonus,
+    B%, times the S% of the sector the company owns. Its rents grow with what it withholds: R% of those of a cartel
+    withholding 20%, at most 400%." (C = B x S, R = `ratio` in percent); a cartel held at 4 reads "... and are at
+    their most, 400% of those of a cartel withholding 20%." The Funds Accrue hover gives the rise at 20% (100%), the
+    most (400%) and this cartel's rise, `rents` in percent.
+508. **The self-check.** `debug.log` holds one `TE_SELF_CHECK OK cartel_sector` line after five cartels' quarters
+    (the Self-checks table).
+509. **Competition splits the sector.** No setup: compare any two firms of one country that share building types
+    (the firm page's competitors). Each one's Market Power and `share` count only its own levels; the guide's
+    sentence ("a second company ... splits the sector") is what a player sees. Judge only that the text matches what
+    the firms show.
+510. **The rents' hold.** Not reachable on this save (it needs a cut of 80%, a bonus of 0.8 or more); the model
+    test pins it (`CartelCutTest`). Nothing to read in game.
+511. **A judgment, not a reading: can the player bring a dominant firm's cartel down?** The owner, 2026-12-02: "it
+    does make it critical that we allow for the player to adequately address it - it makes me wonder if we need
+    different levels of anti-trust or something. But that's more something to see after playtesting." `run-setup
+    pa7big_cartel` before the quarter plants the case: Bolckow Vaughan at strength 100, Britain's bonus 0.30, its
+    share 1.00, so a cut of about 30%, a ratio of 1.5 and Funds at 2.5 times the rate. After the quarter write down
+    the cut (`TE_CUT`), the firm's Investment Reduction (its Funds hover) and Britain's total (the overview line). Then
+    try each tool in turn from that point (reload between them): the Levy on Rents (where open: what it takes a
+    quarter against the rents), Ease the Cartel (its Favor price, and the cut and Investment Reduction the quarter
+    after), enacting Antitrust Enforcement (how long the enactment runs, whether the firm stalls it, and what the
+    cartel does once it is illegal and unproven) and then Bring Suit once proof is found (what it costs, how long the
+    case runs, its chance). For each, note the months until the cut and the Investment Reduction fall by half, and
+    whether anything short of the top antitrust law brings them down. The verdict for the owner: are the tools
+    adequate, and is a middle level of antitrust needed?

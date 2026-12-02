@@ -6,8 +6,10 @@
 # with the strength over 100 as their multiplier (te_pa_gen_cartel_apply from the quarter, te_pa_gen_found_apply
 # from the state pulse). A cartel cuts the throughput of each of the type's building types in the country (the
 # market price rises from the supply it takes away, § 6.7): te_pa_cartel_<type> carries one point a building type,
-# applied at the cut in points (te_pa_cartel_cut_pts: the company throughput bonus, at most the cap, times the
-# strength over 100; the owner, 2026-12-02: "at maximum, it can cancel out the company bonus completely"); its rents
+# applied at the cut in points (te_pa_cartel_cut_pts: the company throughput bonus times the share of the sector's
+# levels in the country the company owns, times the strength over 100; the owner, 2026-12-02: "at maximum, it can
+# cancel out the company bonus completely", and on the share: "the company buildings then net get a bonus and
+# non-company buildings net get a loss, which is an okay abstraction of monopoly power"); its rents
 # add to Wealth Concentration's economic laws term (te_pa_cartel_rents_<type>, at the strength over 100). A cartel
 # is always known and always named: only the proof a suit needs can be missing. A foundation gives
 # its state education access and lower mortality, with the census's cause tag beside its mortality line at its value

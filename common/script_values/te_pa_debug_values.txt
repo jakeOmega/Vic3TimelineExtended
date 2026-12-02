@@ -2,6 +2,10 @@
 
 # Firms a sample holds before its verdict.
 te_pa_sc_sample = 20
+# cartel_sector (the pa7 follow-up): cartels are few (12 in the world in the 1900 soak), so it reads the first five.
+te_pa_sc_sector_sample = 5
+# A rung of the levels ladder is a quarter above the last, so a company's owned levels are below its rung times this.
+te_pa_sc_ladder_top = 1.25
 
 # ledger_size: how far the entry's size may sit from the share it was saved from.
 te_pa_sc_size_tolerance = 0.001
