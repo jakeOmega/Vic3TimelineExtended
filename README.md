@@ -317,7 +317,7 @@ Files at the repo root form the data-server spine plus a handful of one-shot gen
 **Reference (auto-generated, do not hand-edit):**
 All under `docs/engine/`:
 - `laws.txt`, `technologies.txt`, `buildings.txt`, `goods.txt`, `combat_units.txt` — flat reference of every entity, regenerated on server reload.
-- `vic3_triggers_effects_reference.md`, `vic3_modifier_type_definitions_reference.md`, `triggers_summary.txt`, `effects_summary.txt`, `modifiers_summary.txt`, `country_triggers.txt`, `triggers_parsed.txt`, `event_targets_summary.txt`, `on_actions_summary.txt`, `custom_localization_summary.txt`, `modifier_patterns.md` — engine docs rendered for grep.
+- `vic3_triggers_effects_reference.md`, `vic3_modifier_type_definitions_reference.md`, `triggers_summary.txt`, `effects_summary.txt`, `iterator_targets_summary.txt`, `modifiers_summary.txt`, `country_triggers.txt`, `triggers_parsed.txt`, `event_targets_summary.txt`, `on_actions_summary.txt`, `custom_localization_summary.txt`, `modifier_patterns.md` — engine docs rendered for grep.
 - `engine_coverage_report.md` — output of `/validate/engine-coverage`.
 - `error_log_digest.md` — game-log digest (gitignored, machine-local).
 - `event_image_inventory.md` — events ↔ image/video map (gitignored, machine-local).
