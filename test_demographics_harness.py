@@ -207,17 +207,26 @@ class TestHarness(unittest.TestCase):
         for label, *_ in H.HISTORY_ANCHORS + H.AS_PLAYED:
             self.assertIn(label, out.getvalue())
 
-    def test_britain_1836_is_untouched_by_the_new_techs(self):
-        """#2234: the technologies the later stages give public health and early safety: no 1836 country holds them,
-        and Britain 1836's figures don't move when they are added."""
-        carriers = H.DM.load_carriers()
-        kw = dict(H.MEDICINE_SCENARIOS[0][1])
-        self.assertEqual(H.MEDICINE_SCENARIOS[0][0], "Britain 1836")
-        base = H.life(H.scenario_inputs(carriers, **kw))
-        kw["techs"] = kw["techs"] | H.PH_TECHS | H.EARLY_SAFE
-        with_techs = H.life(H.scenario_inputs(carriers, **kw))
-        for k in ("e0", "imr"):
-            self.assertAlmostEqual(base[k], with_techs[k], places=9)
+    def test_britain_1836_keeps_its_figures(self):
+        """#2234 (spec § 6): Britain 1836 keeps its figures through every stage. Pinned, so a stage that moves them
+        (stage 3's Charitable access is the one to watch) has to say so."""
+        label, kw, _bands = H.MEDICINE_SCENARIOS[0]
+        self.assertEqual(label, "Britain 1836")
+        got = H.life(H.scenario_inputs(H.DM.load_carriers(), **kw))
+        self.assertAlmostEqual(got["e0"], 39.8978, places=3)
+        self.assertAlmostEqual(got["imr"], 169.488, places=2)
+
+    def test_no_1836_country_starts_with_the_new_techs(self):
+        """#2234: no country's history names the technologies the later stages give public health, reach and early
+        safety, so they reach no 1836 figure. vanilla_parsed holds the country files only; vanilla's starting tiers
+        (00_starting_inventions.txt) grant none of them either (checked by hand, 2026-12-02)."""
+        techs = H.PH_TECHS | H.EARLY_SAFE | {"modern_vaccines"}
+        text = json.dumps(json.loads((ROOT / "vanilla_parsed/history/countries.json").read_text(encoding="utf-8")))
+        for path in (ROOT / "common/history").rglob("*.txt"):
+            text += path.read_text(encoding="utf-8-sig")
+        self.assertRegex(text, r"\brailways\b")  # the files do name the techs countries start with
+        for t in sorted(techs):
+            self.assertNotRegex(text, r"\b%s\b" % t, t)
 
     def test_augmentation_reaches_only_as_far_as_access(self):
         """Phase 2 step 4 (owner: it doesn't help you that artificial hearts exist if you don't have access to them):
