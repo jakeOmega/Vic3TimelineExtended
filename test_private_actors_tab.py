@@ -210,10 +210,11 @@ class StructureTest(unittest.TestCase):
     def test_the_sections_in_order(self):
         body = _type_body(self.gui, "te_pa_tab_body")
         content = _no_comments(body[body.index('block "te_pa_tab_layout"'):])
-        # the second pass's petition box (Task W1) straight under the overview, the QoL pass's Standing Orders under it
+        # the second pass's petition box (Task W1) straight under the overview, the QoL pass's Standing Orders under
+        # it, the chassis S3's movement actors between them and the firms (shown only while one exists)
         self.assertEqual(re.findall(r"^\t+(te_pa_\w+_panel) = \{\}", content, re.M),
-                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel", "te_pa_roster_panel",
-                          "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"])
+                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel", "te_pa_ma_roster_panel",
+                          "te_pa_roster_panel", "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"])
         self.assertIn("GetVariableSystem.Set('te_popup', 'help_private_actors')", body)
         self.assertIn('blockoverride "tab_open_journal" {}', body)
         self.assertIn("te_window_private_actors_tab_sgui", body[body.index('blockoverride "tab_gate"'):])
@@ -221,9 +222,11 @@ class StructureTest(unittest.TestCase):
     def test_the_columns(self):
         columns = assert_wide_matches_narrow(self, "te_pa_wide_sections",
                                              layout=("te_pa_tab_body", "te_pa_tab_layout"))
-        # in the tab's order, the roster a column of its own, Politics (Task 5a) and Abroad (Task 9) above the ledger;
-        # none hides while the tab is open
-        self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel"],
+        # in the tab's order, the roster a column of its own, Politics (Task 5a) and Abroad (Task 9) above the ledger,
+        # the chassis S3's movement actors at the foot of column 1; none but theirs hides while the tab is open (it
+        # shows only while a movement actor exists)
+        self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel",
+                                    "te_pa_ma_roster_panel"],
                                    ["te_pa_roster_panel"],
                                    ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"]])
         self.assertNotIn("_visible", _type_body(self.gui, "te_pa_wide_sections"))
@@ -408,7 +411,10 @@ class StructureTest(unittest.TestCase):
                                                                   "te_pa_view_cap", "te_pa_view_src", "te_pa_view_slot",
                                                                   # the rights track's third pass: the petition box's
                                                                   # reach line, shown for kind 6 (a country variable)
-                                                                  "te_pa_move_kind"}
+                                                                  "te_pa_move_kind",
+                                                                  # the chassis S3: the movement actors' rows (a
+                                                                  # country list)
+                                                                  "te_pa_ma_rows"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}

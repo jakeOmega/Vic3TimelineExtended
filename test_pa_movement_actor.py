@@ -549,7 +549,9 @@ class RowsTest(unittest.TestCase):
         firm's branch too."""
         firm_end = self.sync.index("else = {")
         firm, movement = self.sync[:firm_end], self.sync[firm_end:]
-        own = {"te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_dues_y TO = te_pa_r_inc_dues }"}
+        own = {"te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_dues_y TO = te_pa_r_inc_dues }",
+               # the chassis S3: its support at its last turn, which its page shows
+               "te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ma_sup_last TO = te_pa_r_ma_sup }"}
         repeated = [ln for ln in lines(movement) if ln.startswith(("te_pa_copy_", "set_variable")) and ln not in own]
         self.assertGreater(len(repeated), 20)
         firm_lines = set(lines(firm))
@@ -563,22 +565,165 @@ class RowsTest(unittest.TestCase):
         self.assertEqual(tally.count("inc_dues"), 1)
 
     def test_nothing_but_the_rows_script_names_the_movement_rows_yet(self):
-        """S3 draws the movement actors' section; until then only the rows' script side names their list, so the Firms
-        roster and the overview read te_pa_rows alone."""
+        """In script, the rows' side names their list, and S3's count (te_pa_ma_values.txt's te_pa_ma_tab_n); so the
+        Firms roster and the overview read te_pa_rows alone. In the GUI (whose names sit in expressions, which mask
+        blanks), S3's te_pa_ma_* types name it, and no firm type but the window's body, which holds the movement
+        actors' pages beside the firms' and picks its "choose" note by it."""
         users = set()
         for folder in ("common", "events", "gui"):
             for path in sorted((ROOT / folder).rglob("*")):
                 if path.suffix in (".txt", ".gui") and path.is_file():
                     if re.search(r"\bte_pa_ma_rows\b", mask(path.read_text(encoding="utf-8-sig", errors="replace"))):
                         users.add(path.name)
-        self.assertEqual(users, {"te_pa_core_effects.txt"})
+        self.assertEqual(users, {"te_pa_core_effects.txt", "te_pa_ma_values.txt"})
+        # the GUI names it inside its expressions, which mask blanks: read it with the comments alone cut
+        gui = re.sub(r"#[^\n]*", "", (ROOT / "gui" / "te_pa_widgets.gui").read_text(encoding="utf-8-sig"))
+        named = set()
+        for m in re.finditer(r"(?m)^\ttype (\w+) = ", gui):
+            end = gui.find("\n\ttype ", m.end())
+            if re.search(r"\bte_pa_ma_rows\b", gui[m.end():end if end > 0 else len(gui)]):
+                named.add(m.group(1))
+        self.assertEqual({n for n in named if not n.startswith("te_pa_ma_")}, {"te_pa_actor_popup_body"})
+
+
+LEDGER_EFFECTS = "common/scripted_effects/te_pa_ledger_effects.txt"
+LEDGER_VALUES = "common/script_values/te_pa_ledger_values.txt"
+WIDGETS = "gui/te_pa_widgets.gui"
+CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
+MA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ma_rows') ) )"
+IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
+
+
+def gui_type(name: str) -> str:
+    """The body of `type name = ...` in te_pa_widgets.gui, comments stripped."""
+    source = mask(text(WIDGETS))
+    m = re.search(rf"(?m)^\ttype {re.escape(name)} = \w+ \{{", source)
+    assert m, f"no type {name}"
+    depth, i = 0, m.end() - 1
+    while True:
+        depth += {"{": 1, "}": -1}.get(source[i], 0)
+        if depth == 0:
+            return text(WIDGETS)[m.end():i]
+        i += 1
+
+
+class LedgerKindTest(unittest.TestCase):
+    """The chassis S3 (§ 7.6): a movement actor's ledger entry carries its kind, and its turn writes its own lines."""
+
+    def test_an_entry_by_a_movement_actor_carries_its_kind(self):
+        add = block(LEDGER_EFFECTS, "te_pa_ledger_add")
+        m = re.search(r"if = \{\s*limit = \{ scope:te_pa_l_actor \?= \{ te_pa_is_ma = yes \} \}\s*"
+                      r"set_variable = \{ name = te_pa_l_akind value = 2 \}\s*\}", add)
+        self.assertIsNotNone(m)
+        # inside the new entry, after its actor: a rewritten entry keeps the field its actor gave it
+        self.assertLess(add.index("name = te_pa_l_actor value = scope:te_pa_l_actor"), m.start())
+        self.assertLess(m.start(), add.index("scope:te_pa_l_replace = {"))
+        self.assertEqual(add.count("te_pa_l_akind"), 1)
+        value = block(LEDGER_VALUES, "te_pa_l_is_ma_value")
+        self.assertIn("if = { limit = { var:te_pa_l_akind ?= 2 } value = 1 }", value)
+        self.assertIn("value = 0", value)
+
+    def test_the_turn_writes_weakening_and_a_new_voice(self):
+        turn = block(MA_EFFECTS, "te_pa_ma_turn")
+        weak = re.search(r"if = \{\s*limit = \{\s*te_pa_ma_cond_value < 0\s*NOT = \{ var:te_pa_cond \?= -1 \}\s*\}\s*"
+                         r"te_pa_ledger_firm = \{ VERB = 343 \}\s*\}", turn)
+        self.assertIsNotNone(weak)
+        # read against the last turn's condition, before this turn's is written
+        self.assertLess(weak.start(), turn.index("set_variable = { name = te_pa_cond value = te_pa_ma_cond_value }"))
+        voice = re.search(r"if = \{\s*limit = \{\s*has_variable = te_pa_exec\s*"
+                          r"NOT = \{ scope:te_pa_exec_now = var:te_pa_exec \}\s*\}\s*save_scope_as = te_pa_l_actor\s*"
+                          r"scope:te_pa_exec_now = \{ save_scope_as = te_pa_l_target \}\s*"
+                          r"scope:te_pa_home = \{ te_pa_ledger_add = \{ VERB = 344 KNOWN = 1 \} \}\s*\}", turn)
+        self.assertIsNotNone(voice)
+        self.assertLess(voice.start(), turn.index("set_variable = { name = te_pa_exec value = scope:te_pa_exec_now }"))
+
+    def test_each_chassis_line_has_its_text(self):
+        line = block(CUSTOM_LOC, "te_pa_ledger_line")
+        for verb in range(340, 345):
+            with self.subTest(verb=verb):
+                self.assertIn(f"trigger = {{ var:te_pa_l_verb ?= {verb} }}\n\t\tlocalization_key = "
+                              f"te_pa_ledger_verb_{verb}", line)
+        # the fallback stays last
+        self.assertGreater(line.index("te_pa_ledger_verb_unknown"), line.index("te_pa_ledger_verb_344"))
+
+
+class MovementGuiTest(unittest.TestCase):
+    """The chassis S3 (§ 7.6): the movement actors' own section, list, page and ledger line, shown only while one
+    exists; the firm's widgets draw no movement actor's line."""
+
+    def test_each_section_shows_only_while_a_movement_actor_exists(self):
+        for name in ("te_pa_ma_roster_panel", "te_pa_ma_actor_list"):
+            with self.subTest(section=name):
+                body = gui_type(name)
+                self.assertIn(f'visible = "[{MA_EMPTY}]"', body)
+                self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ma_rows')]\"", body)
+        popup = gui_type("te_pa_actor_popup_body")
+        self.assertIn("te_pa_ma_actor_list = {}", popup)
+        self.assertLess(popup.index("te_pa_ma_actor_list = {}"), popup.index('text = "te_pa_roster_header"'))
+        pages = popup[popup.index("te_pa_ma_rows"):]
+        self.assertIn("GetPoliticalMovement.GetNameNoFormatting )", pages)
+        self.assertIn("te_pa_ma_page = {}", pages)
+
+    def test_the_ledger_draws_a_line_by_its_kind(self):
+        panel = gui_type("te_pa_ledger_panel")
+        firm = f"EqualTo_CFixedPoint( {IS_MA}, '(CFixedPoint)0' )"
+        movement = f"GreaterThan_CFixedPoint( {IS_MA}, '(CFixedPoint)0' )"
+        self.assertLess(panel.index(firm), panel.index("te_pa_ledger_row = {}"))
+        self.assertLess(panel.index("te_pa_ledger_row = {}"), panel.index(movement))
+        self.assertLess(panel.index(movement), panel.index("te_pa_ma_ledger_row = {}"))
+        self.assertIn(firm, gui_type("te_pa_page_recent"))
+        self.assertIn(movement, gui_type("te_pa_ma_page_recent"))
+
+    def test_a_movement_actor_is_named_by_its_movement(self):
+        """The owner, 2026-12-01: a movement actor is called by its movement's own vanilla name ("sounds good!")."""
+        for name in ("te_pa_ma_row", "te_pa_ma_switch_row", "te_pa_ma_page_header"):
+            with self.subTest(type=name):
+                body = gui_type(name)
+                self.assertIn("PoliticalMovement.GetNameNoFormatting", body)
+                self.assertIn("PoliticalMovement.GetTexture", body)
+                self.assertNotIn("Company", body)
+        for name in ("te_pa_ma_row", "te_pa_ma_page_header"):
+            body = gui_type(name)
+            self.assertIn("InformationPanelBar.OpenPoliticalMovementPanel( PoliticalMovement.AccessSelf )", body)
+            self.assertIn("FancyTooltip_PoliticalMovement = {}", body)
+        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        self.assertIn("te_pa_ma_ledger_row_named:0 \"#b [ScriptContainer.MakeScope.Var('te_pa_l_actor')"
+                      ".GetPoliticalMovement.GetNameNoFormatting]#!", loc)
+
+    def test_the_row_shows_its_dues_and_fits(self):
+        row = gui_type("te_pa_ma_row")
+        self.assertIn("'te_pa_ma_row_dues', 'te_pa_ma_row_dues_small'", row)
+        self.assertIn("te_pa_ma_cond_name", row)
+        # icon 28, 4, name 150, 4, condition 130, 4, bars 40, the firm's holdings and mark's slot with its gaps 96,
+        # arrow 24
+        self.assertEqual(28 + 4 + 150 + 4 + 130 + 4 + 40 + 96 + 24, 480)
+        for at in ("position = { 32 0 }", "position = { 186 0 }", "position = { 320 0 }", "position = { 456 0 }"):
+            self.assertIn(at, row)
+        from test_private_actors_tab import _Budget
+        budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
+        budget.setUpClass()
+        for key, width, font, number in (("te_pa_ma_row_dues", 130, "row", "999.9K"),
+                                          ("te_pa_ma_row_dues_small", 130, "row", "999"),
+                                          ("te_pa_ma_cond_weakening", 130, "row", "99"),
+                                          ("te_pa_ma_roster_header", 130, "heading", "99"),
+                                          ("te_pa_ma_l_dues", 136, "row", "99"),
+                                          ("te_pa_ma_l_upkeep", 136, "row", "99"),
+                                          ("te_pa_ma_page_funds", 192, "row", "999,999"),
+                                          ("te_pa_ma_page_conn", 192, "row", "100"),
+                                          ("te_pa_ma_page_cond", 236, "row", "Weakening"),
+                                          ("te_pa_ma_page_support", 236, "row", "100%")):
+            with self.subTest(key=key):
+                budget.fits(key, width, font, number)
 
 
 class PlaytestTest(unittest.TestCase):
     def test_the_slices_in_game_checks_are_listed(self):
         source = text(PLAYTEST)
         for item, words in ((432, "TE_EQ te_pa_funds_year"), (433, "pa6s1_ma"), (434, "pops total income"),
-                            (435, "pa6s2_read"), (436, "attach_raw"), (437, "on_firms=2"), (438, "te_pa_ma_rows")):
+                            (435, "pa6s2_read"), (436, "attach_raw"), (437, "on_firms=2"), (438, "te_pa_ma_rows"),
+                            # S3: the lines' kind, the section, the window, the ledger, the firms unchanged, the read
+                            (439, "akind=2"), (440, "Movements"), (441, "Voice:"), (442, "A disbanded movement"),
+                            (443, "firms are unchanged"), (444, "GetCompany.IsValid")):
             with self.subTest(item=item):
                 m = re.search(rf"^{item}\. (.*?)(?=^\d+\. |^### |\Z)", source, re.M | re.S)
                 self.assertIsNotNone(m, item)

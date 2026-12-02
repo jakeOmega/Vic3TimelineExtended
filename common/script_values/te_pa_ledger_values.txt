@@ -17,3 +17,12 @@ te_pa_ledger_months_ago = {
 	if = { limit = { has_variable = te_pa_l_month } subtract = var:te_pa_l_month }
 	min = 0
 }
+
+# Container scope, a ledger entry: 1 when its actor is a movement actor (te_pa_l_akind 2, written by te_pa_ledger_add
+# for a political movement's line; the chassis design § 7.6), 0 for a firm's line, which holds no kind. The tab, the
+# window's Recent and the ledger draw a line with the movement's widgets on 1 and the firm's on 0, so no widget reads a
+# company off a reference that holds a movement, or a movement off one that holds a company.
+te_pa_l_is_ma_value = {
+	value = 0
+	if = { limit = { var:te_pa_l_akind ?= 2 } value = 1 }
+}
