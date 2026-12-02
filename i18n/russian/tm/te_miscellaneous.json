@@ -2215,6 +2215,38 @@
   "en": "Requires a Modernization Aid agreement (in force or in this treaty)",
   "ru": "Требуется соглашение о помощи в модернизации (действующее или в этом договоре)"
  },
+ "RULER_TITLE_TE_BASILEUS": {
+  "en": "Basileus",
+  "ru": "Василевс"
+ },
+ "RULER_TITLE_TE_BASILISSA": {
+  "en": "Basilissa",
+  "ru": "Василисса"
+ },
+ "RULER_TITLE_TE_CAESAR": {
+  "en": "Caesar",
+  "ru": "Кесарь"
+ },
+ "RULER_TITLE_TE_DESPOINA": {
+  "en": "Despoina",
+  "ru": "Деспина"
+ },
+ "RULER_TITLE_TE_DESPOT": {
+  "en": "Despot",
+  "ru": "Деспот"
+ },
+ "RULER_TITLE_TE_ECUMENICAL_PATRIARCH": {
+  "en": "Ecumenical Patriarch",
+  "ru": "Вселенский патриарх"
+ },
+ "RULER_TITLE_TE_GRAND_LOGOTHETE": {
+  "en": "Grand Logothete",
+  "ru": "Великий логофет"
+ },
+ "RULER_TITLE_TE_LATIN_PATRIARCH": {
+  "en": "Latin Patriarch",
+  "ru": "Латинский патриарх"
+ },
  "SEIZE_COMPANY_ACQUISITION_BENEFIT": {
   "en": "from acquiring a rival's company",
   "ru": "из-за приобретения компании соперника"
@@ -8482,6 +8514,118 @@
  "concept_te_construction_queue_cap": {
   "en": "Queue Cap",
   "ru": "Предел очереди"
+ },
+ "concept_te_pa_basis": {
+  "en": "Legal Basis",
+  "ru": "Правовая основа"
+ },
+ "concept_te_pa_cartel_control": {
+  "en": "Cartel Control",
+  "ru": "Контроль картелей"
+ },
+ "concept_te_pa_ceiling": {
+  "en": "Ceiling",
+  "ru": "Потолок"
+ },
+ "concept_te_pa_investment_reduction": {
+  "en": "Investment Reduction",
+  "ru": "Сокращение инвестиций"
+ },
+ "concept_te_pa_petition": {
+  "en": "Petition",
+  "ru": "Петиция"
+ },
+ "concept_te_pa_reach": {
+  "en": "Reach",
+  "ru": "Охват"
+ },
+ "concept_te_pa_reach_no_interest": {
+  "en": "No Interest",
+  "ru": "Нет интереса"
+ },
+ "concept_te_pa_reach_outranks": {
+  "en": "Outranks Us",
+  "ru": "Выше нас по рангу"
+ },
+ "concept_te_pa_reach_peer": {
+  "en": "Equal in Rank",
+  "ru": "Равны по рангу"
+ },
+ "concept_te_pa_reach_sheltered": {
+  "en": "Sheltered",
+  "ru": "Под защитой"
+ },
+ "concept_te_pa_reach_within": {
+  "en": "Within Reach",
+  "ru": "В пределах досягаемости"
+ },
+ "concept_te_pa_reason_cheap_imports": {
+  "en": "Cheap Imports",
+  "ru": "Дешёвый импорт"
+ },
+ "concept_te_pa_reason_failing": {
+  "en": "Failing",
+  "ru": "Упадок"
+ },
+ "concept_te_pa_reason_friendly_law": {
+  "en": "Friendly Law",
+  "ru": "Благоприятный закон"
+ },
+ "concept_te_pa_reason_harsh_town": {
+  "en": "Harsh Town",
+  "ru": "Жёсткий посёлок"
+ },
+ "concept_te_pa_reason_hostile_law": {
+  "en": "Hostile Law",
+  "ru": "Враждебный закон"
+ },
+ "concept_te_pa_reason_input_prices": {
+  "en": "Input Prices",
+  "ru": "Цены на сырьё"
+ },
+ "concept_te_pa_reason_labor_law": {
+  "en": "Labor Law",
+  "ru": "Трудовой закон"
+ },
+ "concept_te_pa_reason_market_power": {
+  "en": "Market Power",
+  "ru": "Рыночная власть"
+ },
+ "concept_te_pa_reason_no_tariff": {
+  "en": "No Tariff",
+  "ru": "Нет пошлины"
+ },
+ "concept_te_pa_reason_ownership_law": {
+  "en": "Ownership Law",
+  "ru": "Закон о собственности"
+ },
+ "concept_te_pa_reason_rival_abroad": {
+  "en": "Rival Abroad",
+  "ru": "Соперник за рубежом"
+ },
+ "concept_te_pa_reason_slump": {
+  "en": "Slump",
+  "ru": "Спад"
+ },
+ "concept_te_pa_reason_strike": {
+  "en": "Strike",
+  "ru": "Забастовка"
+ },
+ "concept_te_pa_reason_tech_gap": {
+  "en": "Technology Gap",
+  "ru": "Технологический разрыв"
+ },
+ "concept_te_pa_reason_trouble_abroad": {
+  "en": "Trouble Abroad",
+  "ru": "Проблемы за рубежом"
+ },
+ "concept_te_pa_reason_unrest": {
+  "en": "Unrest",
+  "ru": "Волнения"
+ },
+ "concept_te_pa_strength": {
+  "en": "Holding Strength",
+  "ru": "Сила владения"
  },
  "concept_tourism_base_appeal": {
   "en": "Base Appeal",
@@ -17628,8 +17772,8 @@
   "ru": "Спросить"
  },
  "iw_catch_policy_name_1": {
-  "en": "Ask if severe",
-  "ru": "Спросить, если серьёзно"
+  "en": "Expose most",
+  "ru": "Разоблачать большинство"
  },
  "iw_catch_policy_name_2": {
   "en": "Expose",
@@ -17638,6 +17782,10 @@
  "iw_catch_policy_name_3": {
   "en": "Watch",
   "ru": "Наблюдать"
+ },
+ "iw_catch_policy_name_4": {
+  "en": "Watch most",
+  "ru": "Следить за большинством"
  },
  "iw_decrease_funding_button": {
   "en": "Decrease Covert Funding",
@@ -32383,6 +32531,18 @@
   "en": "#b Children per Woman#! [SelectLocalization( Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_trend_tfr'), '(CFixedPoint)2' ) ), 'te_demog_st_tfr_prev', '' )]\\nThe children a woman in this state would have over her life at this year's rates. Each × line below multiplies what wealth alone would give; late marriage and birth spacing are the two customs that hold births down.\\n$te_demog_st_tfr_terms$\\n[SelectLocalization( GetScriptedGui('te_demog_lx_state_mab_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_tfr_mab', 'te_demog_tfr_mab_pending' )]\\n\\n[SelectLocalization( GetScriptedGui('te_demog_state_stepped_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_births', 'te_demog_ov_births_pending' )]",
   "ru": "#b Детей на женщину#! [SelectLocalization( Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_trend_tfr'), '(CFixedPoint)2' ) ), 'te_demog_st_tfr_prev', '' )]\\nСколько детей родила бы женщина в этой области за жизнь при показателях этого года. Каждая строка с × ниже умножает то, что дало бы одно богатство; поздние браки и промежутки между родами — два обычая, сдерживающих рождаемость.\\n$te_demog_st_tfr_terms$\\n[SelectLocalization( GetScriptedGui('te_demog_lx_state_mab_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_tfr_mab', 'te_demog_tfr_mab_pending' )]\\n\\n[SelectLocalization( GetScriptedGui('te_demog_state_stepped_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_births', 'te_demog_ov_births_pending' )]"
  },
+ "te_demog_st_trt_chr": {
+  "en": "Chronic Illness Treatment",
+  "ru": "Лечение хронических болезней"
+ },
+ "te_demog_st_trt_inf": {
+  "en": "Infection Treatment",
+  "ru": "Лечение инфекций"
+ },
+ "te_demog_st_trt_mat": {
+  "en": "Childbirth Treatment",
+  "ru": "Помощь при родах"
+ },
  "te_demog_st_um_backup_tt": {
   "en": "#b Backed Up#!\\nThe share of this state's people whose minds Mind Backups saves: those in longevity care. Restored to new bodies: #v [State.MakeScope.ScriptValue('te_demog_um_restore_share')|%0]#! of all deaths by accident, violence or at work. Under the Full setting, with a Mind Upload Nexus, those in care who would die of illness or old age upload instead and go on as [concept_uploaded_minds].",
   "ru": "#b Резервные копии#!\\nДоля людей этой области, чьи сознания сохраняет Резервное копирование сознания: тех, кто охвачен медициной долголетия. Восстановлено в новых телах: #v [State.MakeScope.ScriptValue('te_demog_um_restore_share')|%0]#! всех смертей от несчастных случаев, насилия или на работе. При настройке «Полное», с Узлом загрузки сознания, люди на лечении, которые умерли бы от болезни или старости, загружаются вместо этого и продолжают жить как [concept_uploaded_minds|l]."
@@ -36806,6 +36966,490 @@
  "te_orbital_network_disrupted": {
   "en": "Orbital Network Disrupted",
   "ru": "Орбитальная сеть нарушена"
+ },
+ "te_pa_aw_bold": {
+  "en": "Boldness",
+  "ru": "Смелость"
+ },
+ "te_pa_aw_case_chance_line": {
+  "en": "Our chance as things stand: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_chance')|0]%#!",
+  "ru": "Наши шансы сейчас: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_chance')|0]%#!"
+ },
+ "te_pa_aw_goal_1_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_inputs')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_inputs')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_inputs')|0]#!.",
+  "ru": "Давление #v [ScriptContainer.GetVariableValue('te_pa_r_p_inputs')|0]#! из 100, вес #v [ScriptContainer.GetVariableValue('te_pa_r_w_inputs')|2]#!: счёт #v [ScriptContainer.GetVariableValue('te_pa_r_s_inputs')|0]#!."
+ },
+ "te_pa_aw_goal_2_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_market')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_market')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_market')|0]#!.",
+  "ru": "Давление #v [ScriptContainer.GetVariableValue('te_pa_r_p_market')|0]#! из 100, вес #v [ScriptContainer.GetVariableValue('te_pa_r_w_market')|2]#!: счёт #v [ScriptContainer.GetVariableValue('te_pa_r_s_market')|0]#!."
+ },
+ "te_pa_aw_goal_3_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_abroad')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_abroad')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_abroad')|0]#!.",
+  "ru": "Давление #v [ScriptContainer.GetVariableValue('te_pa_r_p_abroad')|0]#! из 100, вес #v [ScriptContainer.GetVariableValue('te_pa_r_w_abroad')|2]#!: счёт #v [ScriptContainer.GetVariableValue('te_pa_r_s_abroad')|0]#!."
+ },
+ "te_pa_aw_goal_4_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_law')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_law')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_law')|0]#!.",
+  "ru": "Давление #v [ScriptContainer.GetVariableValue('te_pa_r_p_law')|0]#! из 100, вес #v [ScriptContainer.GetVariableValue('te_pa_r_w_law')|2]#!: счёт #v [ScriptContainer.GetVariableValue('te_pa_r_s_law')|0]#!."
+ },
+ "te_pa_aw_goal_5_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_dominance')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_dominance')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_dominance')|0]#!.",
+  "ru": "Давление #v [ScriptContainer.GetVariableValue('te_pa_r_p_dominance')|0]#! из 100, вес #v [ScriptContainer.GetVariableValue('te_pa_r_w_dominance')|2]#!: счёт #v [ScriptContainer.GetVariableValue('te_pa_r_s_dominance')|0]#!."
+ },
+ "te_pa_aw_goal_6_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_labor')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_labor')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_labor')|0]#!.",
+  "ru": "Давление #v [ScriptContainer.GetVariableValue('te_pa_r_p_labor')|0]#! из 100, вес #v [ScriptContainer.GetVariableValue('te_pa_r_w_labor')|2]#!: счёт #v [ScriptContainer.GetVariableValue('te_pa_r_s_labor')|0]#!."
+ },
+ "te_pa_aw_goal_7_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_tech')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_tech')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_tech')|0]#!.",
+  "ru": "Давление #v [ScriptContainer.GetVariableValue('te_pa_r_p_tech')|0]#! из 100, вес #v [ScriptContainer.GetVariableValue('te_pa_r_w_tech')|2]#!: счёт #v [ScriptContainer.GetVariableValue('te_pa_r_s_tech')|0]#!."
+ },
+ "te_pa_aw_goal_8_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_survival')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_survival')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_survival')|0]#!.",
+  "ru": "Давление #v [ScriptContainer.GetVariableValue('te_pa_r_p_survival')|0]#! из 100, вес #v [ScriptContainer.GetVariableValue('te_pa_r_w_survival')|2]#!: счёт #v [ScriptContainer.GetVariableValue('te_pa_r_s_survival')|0]#!."
+ },
+ "te_pa_aw_goal_how": {
+  "en": "Pressure: $te_pa_det_pressure_tt$\\nWeight: $te_pa_det_weight_tt$\\nScore: $te_pa_det_score_tt$",
+  "ru": "Давление: $te_pa_det_pressure_tt$\\nВес: $te_pa_det_weight_tt$\\nСчёт: $te_pa_det_score_tt$"
+ },
+ "te_pa_aw_l_bd_griev": {
+  "en": "Grievance",
+  "ru": "Недовольство"
+ },
+ "te_pa_aw_l_priv": {
+  "en": "Privilege",
+  "ru": "Привилегия"
+ },
+ "te_pa_aw_power": {
+  "en": "Market Power",
+  "ru": "Рыночная власть"
+ },
+ "te_pa_aw_status_no_basis": {
+  "en": "No Basis",
+  "ru": "Нет основы"
+ },
+ "te_pa_aw_status_unpaid": {
+  "en": "Unpaid",
+  "ru": "Не оплачено"
+ },
+ "te_pa_box_left_alone": {
+  "en": "Left unanswered for #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! more months, the posture decides: [GetPlayer.GetCustom('te_pa_move_default_now')].",
+  "ru": "Если ответа не будет ещё #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! мес., решит позиция: [GetPlayer.GetCustom('te_pa_move_default_now')]."
+ },
+ "te_pa_cartel_unproven": {
+  "en": "Unproven",
+  "ru": "Не доказан"
+ },
+ "te_pa_cn_host_privileges": {
+  "en": "Concession Privileges",
+  "ru": "Привилегии концессий"
+ },
+ "te_pa_cut_word": {
+  "en": "Cartels in",
+  "ru": "Картели в отрасли:"
+ },
+ "te_pa_fv_back_btn": {
+  "en": "Back This Law",
+  "ru": "Поддержать закон"
+ },
+ "te_pa_fv_card_sub": {
+  "en": "Favors",
+  "ru": "Расположение"
+ },
+ "te_pa_fv_down_btn": {
+  "en": "Stand Down",
+  "ru": "Свернуть"
+ },
+ "te_pa_fv_ease_btn": {
+  "en": "Ease the Cartel",
+  "ru": "Ослабить картель"
+ },
+ "te_pa_fv_gov_btn": {
+  "en": "Back the Groups in Government",
+  "ru": "Поддержать группы в правительстве"
+ },
+ "te_pa_fv_inv_btn": {
+  "en": "Invest Here",
+  "ru": "Вложиться здесь"
+ },
+ "te_pa_fv_leave_btn": {
+  "en": "Leave Them Be",
+  "ru": "Не трогать"
+ },
+ "te_pa_fv_pay_tt": {
+  "en": "It spends the [concept_te_pa_favor] this asks.",
+  "ru": "Компания тратит [concept_te_pa_favor|l], которое требует это действие."
+ },
+ "te_pa_fv_peace_btn": {
+  "en": "Keep the Peace",
+  "ru": "Сохранить мир"
+ },
+ "te_pa_goal_1": {
+  "en": "Cheaper Inputs",
+  "ru": "Дешёвое сырьё"
+ },
+ "te_pa_goal_2": {
+  "en": "A Protected Market",
+  "ru": "Защищённый рынок"
+ },
+ "te_pa_goal_3": {
+  "en": "Security of Its Assets Abroad",
+  "ru": "Сохранность активов за рубежом"
+ },
+ "te_pa_goal_4": {
+  "en": "A Friendly Law",
+  "ru": "Благоприятный закон"
+ },
+ "te_pa_goal_5": {
+  "en": "Dominance",
+  "ru": "Господство"
+ },
+ "te_pa_goal_6": {
+  "en": "Labor Peace",
+  "ru": "Трудовой мир"
+ },
+ "te_pa_goal_7": {
+  "en": "A Technical Lead",
+  "ru": "Технологический отрыв"
+ },
+ "te_pa_goal_8": {
+  "en": "Survival",
+  "ru": "Выживание"
+ },
+ "te_pa_goal_short_1": {
+  "en": "Cheaper Inputs",
+  "ru": "Дешёвое сырьё"
+ },
+ "te_pa_goal_short_2": {
+  "en": "Protected Market",
+  "ru": "Защищённый рынок"
+ },
+ "te_pa_goal_short_3": {
+  "en": "Security Abroad",
+  "ru": "Защита за рубежом"
+ },
+ "te_pa_goal_short_4": {
+  "en": "A Friendly Law",
+  "ru": "Благоприятный закон"
+ },
+ "te_pa_goal_short_5": {
+  "en": "Dominance",
+  "ru": "Господство"
+ },
+ "te_pa_goal_short_6": {
+  "en": "Labor Peace",
+  "ru": "Трудовой мир"
+ },
+ "te_pa_goal_short_7": {
+  "en": "Technical Lead",
+  "ru": "Технологический отрыв"
+ },
+ "te_pa_goal_short_8": {
+  "en": "Survival",
+  "ru": "Выживание"
+ },
+ "te_pa_holding_cartel": {
+  "en": "Cartel",
+  "ru": "Картель"
+ },
+ "te_pa_holding_cartel_rents": {
+  "en": "Cartel Rents",
+  "ru": "Картельная рента"
+ },
+ "te_pa_holding_concession": {
+  "en": "Concession",
+  "ru": "Концессия"
+ },
+ "te_pa_holding_found": {
+  "en": "Foundation",
+  "ru": "Фонд"
+ },
+ "te_pa_holding_lab": {
+  "en": "Laboratory",
+  "ru": "Лаборатория"
+ },
+ "te_pa_holding_press": {
+  "en": "Press",
+  "ru": "Пресса"
+ },
+ "te_pa_holding_reg": {
+  "en": "Captured Regulator",
+  "ru": "Захваченный регулятор"
+ },
+ "te_pa_holding_town": {
+  "en": "Company Town",
+  "ru": "Посёлок компании"
+ },
+ "te_pa_how_sub_posture": {
+  "en": "Posture",
+  "ru": "Позиция"
+ },
+ "te_pa_k_l_trouble": {
+  "en": "Trouble",
+  "ru": "Проблемы"
+ },
+ "te_pa_move_grant_btn": {
+  "en": "Grant",
+  "ru": "Удовлетворить"
+ },
+ "te_pa_move_refuse_btn": {
+  "en": "Refuse",
+  "ru": "Отказать"
+ },
+ "te_pa_move_stand_btn": {
+  "en": "Stand Aside",
+  "ru": "Остаться в стороне"
+ },
+ "te_pa_mv_word": {
+  "en": "Movement",
+  "ru": "Движение"
+ },
+ "te_pa_mvmoney_word": {
+  "en": "Money from Firms",
+  "ru": "Деньги компаний"
+ },
+ "te_pa_ofv_afford_hold_tt": {
+  "en": "It holds the Favor this asks",
+  "ru": "У компании есть нужное расположение"
+ },
+ "te_pa_ofv_arms_btn": {
+  "en": "Lay Down Arms",
+  "ru": "Сложить оружие"
+ },
+ "te_pa_ofv_back_btn": {
+  "en": "Back This Law",
+  "ru": "Поддержать закон"
+ },
+ "te_pa_ofv_calloff_btn": {
+  "en": "Call Off the Strike",
+  "ru": "Прекратить забастовку"
+ },
+ "te_pa_ofv_down_btn": {
+  "en": "Stand Down",
+  "ru": "Свернуть"
+ },
+ "te_pa_ofv_gov_btn": {
+  "en": "Back the Groups in Government",
+  "ru": "Поддержать группы в правительстве"
+ },
+ "te_pa_ofv_open_btn": {
+  "en": "Come Into the Open",
+  "ru": "Выйти из тени"
+ },
+ "te_pa_ofv_pay_hold_tt": {
+  "en": "It spends the Favor this asks.",
+  "ru": "Компания тратит расположение, нужное для этого."
+ },
+ "te_pa_ord_btn_high": {
+  "en": "At [Country.MakeScope.ScriptValue('te_pa_ord_suit_high')|0]%",
+  "ru": "При [Country.MakeScope.ScriptValue('te_pa_ord_suit_high')|0]%"
+ },
+ "te_pa_ord_btn_low": {
+  "en": "At [Country.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%",
+  "ru": "При [Country.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%"
+ },
+ "te_pa_org_ask_amnesty": {
+  "en": "an amnesty for its convicted leaders",
+  "ru": "амнистия для осуждённых лидеров"
+ },
+ "te_pa_org_ask_lift": {
+  "en": "an end to its ban",
+  "ru": "снятие запрета"
+ },
+ "te_pa_org_ask_posture": {
+  "en": "an end to the government's restrictions on it",
+  "ru": "снятие правительственных ограничений"
+ },
+ "te_pa_org_ask_recog": {
+  "en": "recognition",
+  "ru": "признание"
+ },
+ "te_pa_org_ask_terms": {
+  "en": "terms: an amnesty, and its demands heard",
+  "ru": "условия: амнистия и учёт требований"
+ },
+ "te_pa_org_posture_tolerated_does_tt": {
+  "en": "$te_pa_posture_tolerated$, the default: its Connections grow at their usual pace.",
+  "ru": "$te_pa_posture_tolerated$, по умолчанию: связи растут обычными темпами."
+ },
+ "te_pa_osa_ban_btn": {
+  "en": "Ban It",
+  "ru": "Запретить"
+ },
+ "te_pa_osa_em_off_btn": {
+  "en": "Lift Emergency Measures",
+  "ru": "Снять чрезвычайные меры"
+ },
+ "te_pa_osa_em_on_btn": {
+  "en": "Emergency Measures",
+  "ru": "Чрезвычайные меры"
+ },
+ "te_pa_osa_inquiry_btn": {
+  "en": "Open an Inquiry",
+  "ru": "Начать расследование"
+ },
+ "te_pa_osa_lift_btn": {
+  "en": "Lift the Ban",
+  "ru": "Снять запрет"
+ },
+ "te_pa_osa_prosecute_btn": {
+  "en": "Prosecute",
+  "ru": "Привлечь к суду"
+ },
+ "te_pa_osa_recognize_btn": {
+  "en": "Recognize",
+  "ru": "Признать"
+ },
+ "te_pa_osa_revoke_btn": {
+  "en": "Revoke Recognition",
+  "ru": "Отозвать признание"
+ },
+ "te_pa_osa_sweep_btn": {
+  "en": "Sweep",
+  "ru": "Зачистить"
+ },
+ "te_pa_osa_terms_btn": {
+  "en": "Offer Terms",
+  "ru": "Предложить условия"
+ },
+ "te_pa_patronage_word": {
+  "en": "Patronage from Firms",
+  "ru": "Покровительство компаний"
+ },
+ "te_pa_post_word": {
+  "en": "Trading Post",
+  "ru": "Торговый пост"
+ },
+ "te_pa_posture_favored": {
+  "en": "Favored",
+  "ru": "Поощряется"
+ },
+ "te_pa_posture_favored_btn": {
+  "en": "Favor",
+  "ru": "Поощрить"
+ },
+ "te_pa_posture_restrained": {
+  "en": "Restrained",
+  "ru": "Ограничивается"
+ },
+ "te_pa_posture_restrained_btn": {
+  "en": "Restrain",
+  "ru": "Ограничить"
+ },
+ "te_pa_posture_tolerated": {
+  "en": "Tolerated",
+  "ru": "Допускается"
+ },
+ "te_pa_posture_tolerated_btn": {
+  "en": "Tolerate",
+  "ru": "Допустить"
+ },
+ "te_pa_press_heavy_btn": {
+  "en": "Heavy Pressure",
+  "ru": "Сильное давление"
+ },
+ "te_pa_press_none_btn": {
+  "en": "No Pressure",
+  "ru": "Без давления"
+ },
+ "te_pa_press_on_btn": {
+  "en": "Pressure",
+  "ru": "Давление"
+ },
+ "te_pa_relief_lift_word": {
+  "en": "Relief Works",
+  "ru": "Общественные работы"
+ },
+ "te_pa_relief_word": {
+  "en": "Relief Line",
+  "ru": "Линия помощи"
+ },
+ "te_pa_roster_view_compact": {
+  "en": "Compact",
+  "ru": "Компактный"
+ },
+ "te_pa_roster_view_expanded": {
+  "en": "Expanded",
+  "ru": "Развёрнутый"
+ },
+ "te_pa_row_conn_tt": {
+  "en": "#b Connections#!\\n$te_pa_row_conn$ of 100.",
+  "ru": "#b Связи#!\\n$te_pa_row_conn$ из 100."
+ },
+ "te_pa_row_stand_tt": {
+  "en": "#b Standing#!\\n$te_pa_row_stand$ of 100.",
+  "ru": "#b Репутация#!\\n$te_pa_row_stand$ из 100."
+ },
+ "te_pa_rx_l_conn": {
+  "en": "Connections",
+  "ru": "Связи"
+ },
+ "te_pa_rx_l_funds": {
+  "en": "Funds",
+  "ru": "Средства"
+ },
+ "te_pa_rx_l_fv": {
+  "en": "Favor",
+  "ru": "Расположение"
+ },
+ "te_pa_rx_l_stand": {
+  "en": "Standing",
+  "ru": "Репутация"
+ },
+ "te_pa_sa_arbitrate_btn": {
+  "en": "Arbitrate",
+  "ru": "Арбитраж"
+ },
+ "te_pa_sa_audit_btn": {
+  "en": "Audit the Regulator",
+  "ru": "Проверить регулятора"
+ },
+ "te_pa_sa_break_town_btn": {
+  "en": "Break the Town",
+  "ru": "Разрушить посёлок"
+ },
+ "te_pa_sa_charter_btn": {
+  "en": "Grant a Charter",
+  "ru": "Выдать хартию"
+ },
+ "te_pa_sa_close_press_btn": {
+  "en": "Close the Press",
+  "ru": "Закрыть прессу"
+ },
+ "te_pa_sa_end_relief_btn": {
+  "en": "End the Relief Line",
+  "ru": "Закрыть линию помощи"
+ },
+ "te_pa_sa_enforce_btn": {
+  "en": "Enforce the Order",
+  "ru": "Исполнить приказ"
+ },
+ "te_pa_sa_inquiry_btn": {
+  "en": "Inquiry",
+  "ru": "Расследование"
+ },
+ "te_pa_sa_levy_btn": {
+  "en": "Levy on Rents",
+  "ru": "Налог на ренту"
+ },
+ "te_pa_sa_lift_btn": {
+  "en": "Lift the Levy",
+  "ru": "Снять налог"
+ },
+ "te_pa_sa_suit_btn": {
+  "en": "Bring Suit",
+  "ru": "Подать иск"
+ },
+ "te_pa_sa_troops_btn": {
+  "en": "Send Troops",
+  "ru": "Ввести войска"
+ },
+ "te_pa_system_name": {
+  "en": "Private Actors",
+  "ru": "Частные акторы"
+ },
+ "te_pa_town_harsh_name": {
+  "en": "Company Town (Harsh)",
+  "ru": "Посёлок компании (жёсткий режим)"
  },
  "te_pb_locked_slot_3_tt": {
   "en": "This [concept_power_bloc_principle] slot opens when the [concept_power_bloc] has #v 3#! slots. $te_pb_locked_slot_sources_tt$",

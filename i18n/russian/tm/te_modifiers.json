@@ -5979,6 +5979,10 @@
   "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. 10% everywhere; communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ru": "Как быстро новая медицина достигает каждой области: доля разрыва между её [Concept('concept_health_care_access','доступом к здравоохранению')] и лечением и тем уровнем, к которому они идут, которая закрывается при каждом ежегодном подсчёте. 10% везде; связь, медицинское образование, Всемирная организация здравоохранения и принцип «Здравоохранение» [Concept('concept_power_bloc','силового блока')] добавляют больше. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
+ "state_medicine_reach_add": {
+  "en": "Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "Охват медицины[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
  "state_metro_share_add": {
   "en": "Metropolitan Share Target[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ru": "Целевая доля мегаполиса[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"

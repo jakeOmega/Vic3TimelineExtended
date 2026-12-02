@@ -2215,6 +2215,38 @@
   "en": "Requires a Modernization Aid agreement (in force or in this treaty)",
   "es": "Requiere un acuerdo de Ayuda a la modernización (en vigor o en este tratado)"
  },
+ "RULER_TITLE_TE_BASILEUS": {
+  "en": "Basileus",
+  "es": "Basileus"
+ },
+ "RULER_TITLE_TE_BASILISSA": {
+  "en": "Basilissa",
+  "es": "Basilissa"
+ },
+ "RULER_TITLE_TE_CAESAR": {
+  "en": "Caesar",
+  "es": "César"
+ },
+ "RULER_TITLE_TE_DESPOINA": {
+  "en": "Despoina",
+  "es": "Despoina"
+ },
+ "RULER_TITLE_TE_DESPOT": {
+  "en": "Despot",
+  "es": "Déspota"
+ },
+ "RULER_TITLE_TE_ECUMENICAL_PATRIARCH": {
+  "en": "Ecumenical Patriarch",
+  "es": "Patriarca ecuménico"
+ },
+ "RULER_TITLE_TE_GRAND_LOGOTHETE": {
+  "en": "Grand Logothete",
+  "es": "Gran logoteta"
+ },
+ "RULER_TITLE_TE_LATIN_PATRIARCH": {
+  "en": "Latin Patriarch",
+  "es": "Patriarca latino"
+ },
  "SEIZE_COMPANY_ACQUISITION_BENEFIT": {
   "en": "from acquiring a rival's company",
   "es": "por adquirir la compañía de un rival"
@@ -8502,6 +8534,118 @@
  "concept_te_construction_queue_cap": {
   "en": "Queue Cap",
   "es": "Límite de la cola"
+ },
+ "concept_te_pa_basis": {
+  "en": "Legal Basis",
+  "es": "Base legal"
+ },
+ "concept_te_pa_cartel_control": {
+  "en": "Cartel Control",
+  "es": "Control del cártel"
+ },
+ "concept_te_pa_ceiling": {
+  "en": "Ceiling",
+  "es": "Techo"
+ },
+ "concept_te_pa_investment_reduction": {
+  "en": "Investment Reduction",
+  "es": "Reducción de la inversión"
+ },
+ "concept_te_pa_petition": {
+  "en": "Petition",
+  "es": "Petición"
+ },
+ "concept_te_pa_reach": {
+  "en": "Reach",
+  "es": "Alcance"
+ },
+ "concept_te_pa_reach_no_interest": {
+  "en": "No Interest",
+  "es": "Sin interés"
+ },
+ "concept_te_pa_reach_outranks": {
+  "en": "Outranks Us",
+  "es": "Nos supera en rango"
+ },
+ "concept_te_pa_reach_peer": {
+  "en": "Equal in Rank",
+  "es": "Mismo rango"
+ },
+ "concept_te_pa_reach_sheltered": {
+  "en": "Sheltered",
+  "es": "Protegida"
+ },
+ "concept_te_pa_reach_within": {
+  "en": "Within Reach",
+  "es": "A nuestro alcance"
+ },
+ "concept_te_pa_reason_cheap_imports": {
+  "en": "Cheap Imports",
+  "es": "Importaciones baratas"
+ },
+ "concept_te_pa_reason_failing": {
+  "en": "Failing",
+  "es": "En declive"
+ },
+ "concept_te_pa_reason_friendly_law": {
+  "en": "Friendly Law",
+  "es": "Ley favorable"
+ },
+ "concept_te_pa_reason_harsh_town": {
+  "en": "Harsh Town",
+  "es": "Poblado duro"
+ },
+ "concept_te_pa_reason_hostile_law": {
+  "en": "Hostile Law",
+  "es": "Ley hostil"
+ },
+ "concept_te_pa_reason_input_prices": {
+  "en": "Input Prices",
+  "es": "Precio de los insumos"
+ },
+ "concept_te_pa_reason_labor_law": {
+  "en": "Labor Law",
+  "es": "Ley laboral"
+ },
+ "concept_te_pa_reason_market_power": {
+  "en": "Market Power",
+  "es": "Poder de mercado"
+ },
+ "concept_te_pa_reason_no_tariff": {
+  "en": "No Tariff",
+  "es": "Sin arancel"
+ },
+ "concept_te_pa_reason_ownership_law": {
+  "en": "Ownership Law",
+  "es": "Ley de propiedad"
+ },
+ "concept_te_pa_reason_rival_abroad": {
+  "en": "Rival Abroad",
+  "es": "Rival en el exterior"
+ },
+ "concept_te_pa_reason_slump": {
+  "en": "Slump",
+  "es": "Recesión"
+ },
+ "concept_te_pa_reason_strike": {
+  "en": "Strike",
+  "es": "Huelga"
+ },
+ "concept_te_pa_reason_tech_gap": {
+  "en": "Technology Gap",
+  "es": "Brecha tecnológica"
+ },
+ "concept_te_pa_reason_trouble_abroad": {
+  "en": "Trouble Abroad",
+  "es": "Problemas en el exterior"
+ },
+ "concept_te_pa_reason_unrest": {
+  "en": "Unrest",
+  "es": "Disturbios"
+ },
+ "concept_te_pa_strength": {
+  "en": "Holding Strength",
+  "es": "Fuerza de la posición"
  },
  "concept_tourism_base_appeal": {
   "en": "Base Appeal",
@@ -17664,8 +17808,8 @@
   "es": "Consultar"
  },
  "iw_catch_policy_name_1": {
-  "en": "Ask if severe",
-  "es": "Consultar si es grave"
+  "en": "Expose most",
+  "es": "Exponer a la mayoría"
  },
  "iw_catch_policy_name_2": {
   "en": "Expose",
@@ -17674,6 +17818,10 @@
  "iw_catch_policy_name_3": {
   "en": "Watch",
   "es": "Vigilar"
+ },
+ "iw_catch_policy_name_4": {
+  "en": "Watch most",
+  "es": "Vigilar a la mayoría"
  },
  "iw_decrease_funding_button": {
   "en": "Decrease Covert Funding",
@@ -32439,6 +32587,18 @@
   "en": "#b Children per Woman#! [SelectLocalization( Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_trend_tfr'), '(CFixedPoint)2' ) ), 'te_demog_st_tfr_prev', '' )]\\nThe children a woman in this state would have over her life at this year's rates. Each × line below multiplies what wealth alone would give; late marriage and birth spacing are the two customs that hold births down.\\n$te_demog_st_tfr_terms$\\n[SelectLocalization( GetScriptedGui('te_demog_lx_state_mab_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_tfr_mab', 'te_demog_tfr_mab_pending' )]\\n\\n[SelectLocalization( GetScriptedGui('te_demog_state_stepped_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_births', 'te_demog_ov_births_pending' )]",
   "es": "#b Hijos por mujer#! [SelectLocalization( Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_trend_tfr'), '(CFixedPoint)2' ) ), 'te_demog_st_tfr_prev', '' )]\\nLos hijos que tendría una mujer de este estado a lo largo de su vida con las tasas de este año. Cada línea × de abajo multiplica lo que daría la riqueza por sí sola; el matrimonio tardío y el espaciamiento de los nacimientos son las dos costumbres que frenan los nacimientos.\\n$te_demog_st_tfr_terms$\\n[SelectLocalization( GetScriptedGui('te_demog_lx_state_mab_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_tfr_mab', 'te_demog_tfr_mab_pending' )]\\n\\n[SelectLocalization( GetScriptedGui('te_demog_state_stepped_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_births', 'te_demog_ov_births_pending' )]"
  },
+ "te_demog_st_trt_chr": {
+  "en": "Chronic Illness Treatment",
+  "es": "Tratamiento de enfermedades crónicas"
+ },
+ "te_demog_st_trt_inf": {
+  "en": "Infection Treatment",
+  "es": "Tratamiento de infecciones"
+ },
+ "te_demog_st_trt_mat": {
+  "en": "Childbirth Treatment",
+  "es": "Atención al parto"
+ },
  "te_demog_st_um_backup_tt": {
   "en": "#b Backed Up#!\\nThe share of this state's people whose minds Mind Backups saves: those in longevity care. Restored to new bodies: #v [State.MakeScope.ScriptValue('te_demog_um_restore_share')|%0]#! of all deaths by accident, violence or at work. Under the Full setting, with a Mind Upload Nexus, those in care who would die of illness or old age upload instead and go on as [concept_uploaded_minds].",
   "es": "#b Con copia de seguridad#!\\nLa proporción de la población de este estado cuyas mentes guardan las copias de seguridad mentales: quienes reciben medicina de la longevidad. Restauradas en cuerpos nuevos: #v [State.MakeScope.ScriptValue('te_demog_um_restore_share')|%0]#! de todas las muertes por accidente, violencia o en el trabajo. Con el ajuste Completo y un Nexo de carga mental, quienes reciben cuidados y morirían por enfermedad o vejez se cargan en cambio y continúan como [concept_uploaded_minds|l]."
@@ -36866,6 +37026,490 @@
  "te_orbital_network_disrupted": {
   "en": "Orbital Network Disrupted",
   "es": "Red orbital interrumpida"
+ },
+ "te_pa_aw_bold": {
+  "en": "Boldness",
+  "es": "Audacia"
+ },
+ "te_pa_aw_case_chance_line": {
+  "en": "Our chance as things stand: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_chance')|0]%#!",
+  "es": "Nuestra probabilidad según está la situación: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_chance')|0]%#!"
+ },
+ "te_pa_aw_goal_1_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_inputs')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_inputs')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_inputs')|0]#!.",
+  "es": "Presión #v [ScriptContainer.GetVariableValue('te_pa_r_p_inputs')|0]#! de 100, peso #v [ScriptContainer.GetVariableValue('te_pa_r_w_inputs')|2]#!: una puntuación de #v [ScriptContainer.GetVariableValue('te_pa_r_s_inputs')|0]#!."
+ },
+ "te_pa_aw_goal_2_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_market')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_market')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_market')|0]#!.",
+  "es": "Presión #v [ScriptContainer.GetVariableValue('te_pa_r_p_market')|0]#! de 100, peso #v [ScriptContainer.GetVariableValue('te_pa_r_w_market')|2]#!: una puntuación de #v [ScriptContainer.GetVariableValue('te_pa_r_s_market')|0]#!."
+ },
+ "te_pa_aw_goal_3_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_abroad')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_abroad')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_abroad')|0]#!.",
+  "es": "Presión #v [ScriptContainer.GetVariableValue('te_pa_r_p_abroad')|0]#! de 100, peso #v [ScriptContainer.GetVariableValue('te_pa_r_w_abroad')|2]#!: una puntuación de #v [ScriptContainer.GetVariableValue('te_pa_r_s_abroad')|0]#!."
+ },
+ "te_pa_aw_goal_4_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_law')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_law')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_law')|0]#!.",
+  "es": "Presión #v [ScriptContainer.GetVariableValue('te_pa_r_p_law')|0]#! de 100, peso #v [ScriptContainer.GetVariableValue('te_pa_r_w_law')|2]#!: una puntuación de #v [ScriptContainer.GetVariableValue('te_pa_r_s_law')|0]#!."
+ },
+ "te_pa_aw_goal_5_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_dominance')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_dominance')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_dominance')|0]#!.",
+  "es": "Presión #v [ScriptContainer.GetVariableValue('te_pa_r_p_dominance')|0]#! de 100, peso #v [ScriptContainer.GetVariableValue('te_pa_r_w_dominance')|2]#!: una puntuación de #v [ScriptContainer.GetVariableValue('te_pa_r_s_dominance')|0]#!."
+ },
+ "te_pa_aw_goal_6_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_labor')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_labor')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_labor')|0]#!.",
+  "es": "Presión #v [ScriptContainer.GetVariableValue('te_pa_r_p_labor')|0]#! de 100, peso #v [ScriptContainer.GetVariableValue('te_pa_r_w_labor')|2]#!: una puntuación de #v [ScriptContainer.GetVariableValue('te_pa_r_s_labor')|0]#!."
+ },
+ "te_pa_aw_goal_7_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_tech')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_tech')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_tech')|0]#!.",
+  "es": "Presión #v [ScriptContainer.GetVariableValue('te_pa_r_p_tech')|0]#! de 100, peso #v [ScriptContainer.GetVariableValue('te_pa_r_w_tech')|2]#!: una puntuación de #v [ScriptContainer.GetVariableValue('te_pa_r_s_tech')|0]#!."
+ },
+ "te_pa_aw_goal_8_fig": {
+  "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_survival')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_survival')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_survival')|0]#!.",
+  "es": "Presión #v [ScriptContainer.GetVariableValue('te_pa_r_p_survival')|0]#! de 100, peso #v [ScriptContainer.GetVariableValue('te_pa_r_w_survival')|2]#!: una puntuación de #v [ScriptContainer.GetVariableValue('te_pa_r_s_survival')|0]#!."
+ },
+ "te_pa_aw_goal_how": {
+  "en": "Pressure: $te_pa_det_pressure_tt$\\nWeight: $te_pa_det_weight_tt$\\nScore: $te_pa_det_score_tt$",
+  "es": "Presión: $te_pa_det_pressure_tt$\\nPeso: $te_pa_det_weight_tt$\\nPuntuación: $te_pa_det_score_tt$"
+ },
+ "te_pa_aw_l_bd_griev": {
+  "en": "Grievance",
+  "es": "Agravio"
+ },
+ "te_pa_aw_l_priv": {
+  "en": "Privilege",
+  "es": "Privilegio"
+ },
+ "te_pa_aw_power": {
+  "en": "Market Power",
+  "es": "Poder de mercado"
+ },
+ "te_pa_aw_status_no_basis": {
+  "en": "No Basis",
+  "es": "Sin base"
+ },
+ "te_pa_aw_status_unpaid": {
+  "en": "Unpaid",
+  "es": "Sin pagar"
+ },
+ "te_pa_box_left_alone": {
+  "en": "Left unanswered for #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! more months, the posture decides: [GetPlayer.GetCustom('te_pa_move_default_now')].",
+  "es": "Si queda sin respuesta #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! meses más, decide la postura: [GetPlayer.GetCustom('te_pa_move_default_now')]."
+ },
+ "te_pa_cartel_unproven": {
+  "en": "Unproven",
+  "es": "Sin pruebas"
+ },
+ "te_pa_cn_host_privileges": {
+  "en": "Concession Privileges",
+  "es": "Privilegios de concesión"
+ },
+ "te_pa_cut_word": {
+  "en": "Cartels in",
+  "es": "Cárteles en"
+ },
+ "te_pa_fv_back_btn": {
+  "en": "Back This Law",
+  "es": "Respaldar esta ley"
+ },
+ "te_pa_fv_card_sub": {
+  "en": "Favors",
+  "es": "Favores"
+ },
+ "te_pa_fv_down_btn": {
+  "en": "Stand Down",
+  "es": "Retirarse"
+ },
+ "te_pa_fv_ease_btn": {
+  "en": "Ease the Cartel",
+  "es": "Aliviar al cártel"
+ },
+ "te_pa_fv_gov_btn": {
+  "en": "Back the Groups in Government",
+  "es": "Apoyar a los grupos del gobierno"
+ },
+ "te_pa_fv_inv_btn": {
+  "en": "Invest Here",
+  "es": "Invertir aquí"
+ },
+ "te_pa_fv_leave_btn": {
+  "en": "Leave Them Be",
+  "es": "Dejarla en paz"
+ },
+ "te_pa_fv_pay_tt": {
+  "en": "It spends the [concept_te_pa_favor] this asks.",
+  "es": "Gasta el [concept_te_pa_favor] que esto exige."
+ },
+ "te_pa_fv_peace_btn": {
+  "en": "Keep the Peace",
+  "es": "Mantener la paz"
+ },
+ "te_pa_goal_1": {
+  "en": "Cheaper Inputs",
+  "es": "Insumos más baratos"
+ },
+ "te_pa_goal_2": {
+  "en": "A Protected Market",
+  "es": "Un mercado protegido"
+ },
+ "te_pa_goal_3": {
+  "en": "Security of Its Assets Abroad",
+  "es": "Seguridad de sus activos en el exterior"
+ },
+ "te_pa_goal_4": {
+  "en": "A Friendly Law",
+  "es": "Una ley favorable"
+ },
+ "te_pa_goal_5": {
+  "en": "Dominance",
+  "es": "Dominio"
+ },
+ "te_pa_goal_6": {
+  "en": "Labor Peace",
+  "es": "Paz laboral"
+ },
+ "te_pa_goal_7": {
+  "en": "A Technical Lead",
+  "es": "Una ventaja técnica"
+ },
+ "te_pa_goal_8": {
+  "en": "Survival",
+  "es": "Supervivencia"
+ },
+ "te_pa_goal_short_1": {
+  "en": "Cheaper Inputs",
+  "es": "Insumos más baratos"
+ },
+ "te_pa_goal_short_2": {
+  "en": "Protected Market",
+  "es": "Mercado protegido"
+ },
+ "te_pa_goal_short_3": {
+  "en": "Security Abroad",
+  "es": "Seguridad en el exterior"
+ },
+ "te_pa_goal_short_4": {
+  "en": "A Friendly Law",
+  "es": "Una ley favorable"
+ },
+ "te_pa_goal_short_5": {
+  "en": "Dominance",
+  "es": "Dominio"
+ },
+ "te_pa_goal_short_6": {
+  "en": "Labor Peace",
+  "es": "Paz laboral"
+ },
+ "te_pa_goal_short_7": {
+  "en": "Technical Lead",
+  "es": "Ventaja técnica"
+ },
+ "te_pa_goal_short_8": {
+  "en": "Survival",
+  "es": "Supervivencia"
+ },
+ "te_pa_holding_cartel": {
+  "en": "Cartel",
+  "es": "Cártel"
+ },
+ "te_pa_holding_cartel_rents": {
+  "en": "Cartel Rents",
+  "es": "Rentas del cártel"
+ },
+ "te_pa_holding_concession": {
+  "en": "Concession",
+  "es": "Concesión"
+ },
+ "te_pa_holding_found": {
+  "en": "Foundation",
+  "es": "Fundación"
+ },
+ "te_pa_holding_lab": {
+  "en": "Laboratory",
+  "es": "Laboratorio"
+ },
+ "te_pa_holding_press": {
+  "en": "Press",
+  "es": "Prensa"
+ },
+ "te_pa_holding_reg": {
+  "en": "Captured Regulator",
+  "es": "Regulador cooptado"
+ },
+ "te_pa_holding_town": {
+  "en": "Company Town",
+  "es": "Poblado de empresa"
+ },
+ "te_pa_how_sub_posture": {
+  "en": "Posture",
+  "es": "Postura"
+ },
+ "te_pa_k_l_trouble": {
+  "en": "Trouble",
+  "es": "Problemas"
+ },
+ "te_pa_move_grant_btn": {
+  "en": "Grant",
+  "es": "Conceder"
+ },
+ "te_pa_move_refuse_btn": {
+  "en": "Refuse",
+  "es": "Rechazar"
+ },
+ "te_pa_move_stand_btn": {
+  "en": "Stand Aside",
+  "es": "Apartarse"
+ },
+ "te_pa_mv_word": {
+  "en": "Movement",
+  "es": "Movimiento"
+ },
+ "te_pa_mvmoney_word": {
+  "en": "Money from Firms",
+  "es": "Dinero de las empresas"
+ },
+ "te_pa_ofv_afford_hold_tt": {
+  "en": "It holds the Favor this asks",
+  "es": "Tiene el Favor que esto exige"
+ },
+ "te_pa_ofv_arms_btn": {
+  "en": "Lay Down Arms",
+  "es": "Deponer las armas"
+ },
+ "te_pa_ofv_back_btn": {
+  "en": "Back This Law",
+  "es": "Respaldar esta ley"
+ },
+ "te_pa_ofv_calloff_btn": {
+  "en": "Call Off the Strike",
+  "es": "Desconvocar la huelga"
+ },
+ "te_pa_ofv_down_btn": {
+  "en": "Stand Down",
+  "es": "Retirarse"
+ },
+ "te_pa_ofv_gov_btn": {
+  "en": "Back the Groups in Government",
+  "es": "Apoyar a los grupos del gobierno"
+ },
+ "te_pa_ofv_open_btn": {
+  "en": "Come Into the Open",
+  "es": "Salir a la luz"
+ },
+ "te_pa_ofv_pay_hold_tt": {
+  "en": "It spends the Favor this asks.",
+  "es": "Gasta el Favor que esto exige."
+ },
+ "te_pa_ord_btn_high": {
+  "en": "At [Country.MakeScope.ScriptValue('te_pa_ord_suit_high')|0]%",
+  "es": "Al [Country.MakeScope.ScriptValue('te_pa_ord_suit_high')|0]%"
+ },
+ "te_pa_ord_btn_low": {
+  "en": "At [Country.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%",
+  "es": "Al [Country.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%"
+ },
+ "te_pa_org_ask_amnesty": {
+  "en": "an amnesty for its convicted leaders",
+  "es": "una amnistía para sus líderes condenados"
+ },
+ "te_pa_org_ask_lift": {
+  "en": "an end to its ban",
+  "es": "el fin de su prohibición"
+ },
+ "te_pa_org_ask_posture": {
+  "en": "an end to the government's restrictions on it",
+  "es": "el fin de las restricciones del gobierno sobre ella"
+ },
+ "te_pa_org_ask_recog": {
+  "en": "recognition",
+  "es": "reconocimiento"
+ },
+ "te_pa_org_ask_terms": {
+  "en": "terms: an amnesty, and its demands heard",
+  "es": "condiciones: una amnistía y que se escuchen sus demandas"
+ },
+ "te_pa_org_posture_tolerated_does_tt": {
+  "en": "$te_pa_posture_tolerated$, the default: its Connections grow at their usual pace.",
+  "es": "$te_pa_posture_tolerated$, la opción por defecto: sus Contactos crecen a su ritmo habitual."
+ },
+ "te_pa_osa_ban_btn": {
+  "en": "Ban It",
+  "es": "Prohibirla"
+ },
+ "te_pa_osa_em_off_btn": {
+  "en": "Lift Emergency Measures",
+  "es": "Levantar las medidas de emergencia"
+ },
+ "te_pa_osa_em_on_btn": {
+  "en": "Emergency Measures",
+  "es": "Medidas de emergencia"
+ },
+ "te_pa_osa_inquiry_btn": {
+  "en": "Open an Inquiry",
+  "es": "Abrir una investigación"
+ },
+ "te_pa_osa_lift_btn": {
+  "en": "Lift the Ban",
+  "es": "Levantar la prohibición"
+ },
+ "te_pa_osa_prosecute_btn": {
+  "en": "Prosecute",
+  "es": "Procesar"
+ },
+ "te_pa_osa_recognize_btn": {
+  "en": "Recognize",
+  "es": "Reconocer"
+ },
+ "te_pa_osa_revoke_btn": {
+  "en": "Revoke Recognition",
+  "es": "Revocar el reconocimiento"
+ },
+ "te_pa_osa_sweep_btn": {
+  "en": "Sweep",
+  "es": "Redada"
+ },
+ "te_pa_osa_terms_btn": {
+  "en": "Offer Terms",
+  "es": "Ofrecer condiciones"
+ },
+ "te_pa_patronage_word": {
+  "en": "Patronage from Firms",
+  "es": "Patrocinio de las empresas"
+ },
+ "te_pa_post_word": {
+  "en": "Trading Post",
+  "es": "Puesto comercial"
+ },
+ "te_pa_posture_favored": {
+  "en": "Favored",
+  "es": "Favorecida"
+ },
+ "te_pa_posture_favored_btn": {
+  "en": "Favor",
+  "es": "Favorecer"
+ },
+ "te_pa_posture_restrained": {
+  "en": "Restrained",
+  "es": "Restringida"
+ },
+ "te_pa_posture_restrained_btn": {
+  "en": "Restrain",
+  "es": "Restringir"
+ },
+ "te_pa_posture_tolerated": {
+  "en": "Tolerated",
+  "es": "Tolerada"
+ },
+ "te_pa_posture_tolerated_btn": {
+  "en": "Tolerate",
+  "es": "Tolerar"
+ },
+ "te_pa_press_heavy_btn": {
+  "en": "Heavy Pressure",
+  "es": "Presión intensa"
+ },
+ "te_pa_press_none_btn": {
+  "en": "No Pressure",
+  "es": "Sin presión"
+ },
+ "te_pa_press_on_btn": {
+  "en": "Pressure",
+  "es": "Presión"
+ },
+ "te_pa_relief_lift_word": {
+  "en": "Relief Works",
+  "es": "Obras de socorro"
+ },
+ "te_pa_relief_word": {
+  "en": "Relief Line",
+  "es": "Línea de socorro"
+ },
+ "te_pa_roster_view_compact": {
+  "en": "Compact",
+  "es": "Compacta"
+ },
+ "te_pa_roster_view_expanded": {
+  "en": "Expanded",
+  "es": "Ampliada"
+ },
+ "te_pa_row_conn_tt": {
+  "en": "#b Connections#!\\n$te_pa_row_conn$ of 100.",
+  "es": "#b Contactos#!\\n$te_pa_row_conn$ de 100."
+ },
+ "te_pa_row_stand_tt": {
+  "en": "#b Standing#!\\n$te_pa_row_stand$ of 100.",
+  "es": "#b Reputación#!\\n$te_pa_row_stand$ de 100."
+ },
+ "te_pa_rx_l_conn": {
+  "en": "Connections",
+  "es": "Contactos"
+ },
+ "te_pa_rx_l_funds": {
+  "en": "Funds",
+  "es": "Fondos"
+ },
+ "te_pa_rx_l_fv": {
+  "en": "Favor",
+  "es": "Favor"
+ },
+ "te_pa_rx_l_stand": {
+  "en": "Standing",
+  "es": "Reputación"
+ },
+ "te_pa_sa_arbitrate_btn": {
+  "en": "Arbitrate",
+  "es": "Arbitrar"
+ },
+ "te_pa_sa_audit_btn": {
+  "en": "Audit the Regulator",
+  "es": "Auditar al regulador"
+ },
+ "te_pa_sa_break_town_btn": {
+  "en": "Break the Town",
+  "es": "Desmantelar el poblado"
+ },
+ "te_pa_sa_charter_btn": {
+  "en": "Grant a Charter",
+  "es": "Conceder una carta"
+ },
+ "te_pa_sa_close_press_btn": {
+  "en": "Close the Press",
+  "es": "Cerrar la prensa"
+ },
+ "te_pa_sa_end_relief_btn": {
+  "en": "End the Relief Line",
+  "es": "Cerrar la línea de socorro"
+ },
+ "te_pa_sa_enforce_btn": {
+  "en": "Enforce the Order",
+  "es": "Hacer cumplir la orden"
+ },
+ "te_pa_sa_inquiry_btn": {
+  "en": "Inquiry",
+  "es": "Investigación"
+ },
+ "te_pa_sa_levy_btn": {
+  "en": "Levy on Rents",
+  "es": "Gravar las rentas"
+ },
+ "te_pa_sa_lift_btn": {
+  "en": "Lift the Levy",
+  "es": "Retirar el gravamen"
+ },
+ "te_pa_sa_suit_btn": {
+  "en": "Bring Suit",
+  "es": "Demandar"
+ },
+ "te_pa_sa_troops_btn": {
+  "en": "Send Troops",
+  "es": "Enviar tropas"
+ },
+ "te_pa_system_name": {
+  "en": "Private Actors",
+  "es": "Agentes privados"
+ },
+ "te_pa_town_harsh_name": {
+  "en": "Company Town (Harsh)",
+  "es": "Poblado de empresa (duro)"
  },
  "te_pb_locked_slot_3_tt": {
   "en": "This [concept_power_bloc_principle] slot opens when the [concept_power_bloc] has #v 3#! slots. $te_pb_locked_slot_sources_tt$",

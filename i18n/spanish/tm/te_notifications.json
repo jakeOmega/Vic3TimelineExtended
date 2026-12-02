@@ -1,7 +1,11 @@
 {
+ "alert_sr_colony_demand_ahead_action": {
+  "en": "$je_space_race_widget_cv_autonomy$ view of $je_space_race_widget_colonies_header$ on the $te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
+  "es": "Vista «$je_space_race_widget_cv_autonomy$» de «$je_space_race_widget_colonies_header$» en la pestaña $te_window_tab_space_race$ de la ventana $te_systems_window_title$"
+ },
  "alert_sr_module_queue_empty_action": {
-  "en": "Journal Panel",
-  "es": "Panel del diario"
+  "en": "$je_space_race_widget_cv_modules$ view of $je_space_race_widget_colonies_header$ on the $te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
+  "es": "Vista «$je_space_race_widget_cv_modules$» de «$je_space_race_widget_colonies_header$» en la pestaña $te_window_tab_space_race$ de la ventana $te_systems_window_title$"
  },
  "alert_sr_module_queue_empty_desc": {
   "en": "Our [concept_sr_module] queue is empty, and our module fabrication makes #v [GetPlayer.MakeScope.ScriptValue('sr_disp_fab_rate')|1]#! points a month. The points wait in the module stock, which now holds #v [GetPlayer.MakeScope.ScriptValue('sr_disp_fab_stock')|0]#! of the #v [GetPlayer.MakeScope.ScriptValue('sr_disp_fab_stock_cap')|0]#! it can keep. Once it is full, each month's points are lost.",
@@ -30,6 +34,14 @@
  "alert_sr_module_stock_full_name": {
   "en": "Colony Module Stock Full",
   "es": "Almacén de módulos de colonia lleno"
+ },
+ "alert_te_pa_move_abroad_action": {
+  "en": "$te_pa_system_name$ tab of the Timeline Extended window",
+  "es": "Pestaña $te_pa_system_name$ de la ventana de Timeline Extended"
+ },
+ "alert_te_pa_move_pending_action": {
+  "en": "$te_pa_system_name$ window on the firm's page",
+  "es": "Ventana de $te_pa_system_name$, en la página de la empresa"
  },
  "notification_arms_race_pressure_desc": {
   "en": "[SCOPE.sCountry('arms_race_rival').GetName] is matching our military buildup, increasing pressure on our defense budget.",

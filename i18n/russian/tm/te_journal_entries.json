@@ -5899,6 +5899,14 @@
   "en": "Posture",
   "ru": "Позиция"
  },
+ "je_space_race_widget_fw_pursue_off": {
+  "en": "Pursue: Off",
+  "ru": "Добиваться: выкл."
+ },
+ "je_space_race_widget_fw_pursue_on": {
+  "en": "Pursue: On",
+  "ru": "Добиваться: вкл."
+ },
  "je_space_race_widget_fw_repair": {
   "en": "Repair a Month",
   "ru": "Ремонт в месяц"
@@ -14122,6 +14130,18 @@
  "je_world_war": {
   "en": "The Gathering Storm",
   "ru": "Сгущающиеся тучи"
+ },
+ "je_world_war_brink_powers_met": {
+  "en": "\\n  @green_checkmark! At least three great powers",
+  "ru": "\\n  @green_checkmark! Не менее трёх великих держав"
+ },
+ "je_world_war_brink_powers_unmet": {
+  "en": "\\n  @red_cross! At least three great powers",
+  "ru": "\\n  @red_cross! Не менее трёх великих держав"
+ },
+ "je_world_war_brink_tension_met": {
+  "en": "\\n  @green_checkmark! Ideological tension of #v 70%#! or more",
+  "ru": "\\n  @green_checkmark! Идеологическая напряжённость не ниже #v 70%#!"
  },
  "je_world_war_complete_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with the #b world war#! over",

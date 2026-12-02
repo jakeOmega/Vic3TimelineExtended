@@ -6023,6 +6023,14 @@
   "en": "Posture",
   "de": "Haltung"
  },
+ "je_space_race_widget_fw_pursue_off": {
+  "en": "Pursue: Off",
+  "de": "Verfolgen: Aus"
+ },
+ "je_space_race_widget_fw_pursue_on": {
+  "en": "Pursue: On",
+  "de": "Verfolgen: An"
+ },
  "je_space_race_widget_fw_repair": {
   "en": "Repair a Month",
   "de": "Reparatur pro Monat"
@@ -14334,6 +14342,18 @@
  "je_world_war": {
   "en": "The Gathering Storm",
   "de": "Der aufziehende Sturm"
+ },
+ "je_world_war_brink_powers_met": {
+  "en": "\\n  @green_checkmark! At least three great powers",
+  "de": "\\n  @green_checkmark! Mindestens drei Großmächte"
+ },
+ "je_world_war_brink_powers_unmet": {
+  "en": "\\n  @red_cross! At least three great powers",
+  "de": "\\n  @red_cross! Mindestens drei Großmächte"
+ },
+ "je_world_war_brink_tension_met": {
+  "en": "\\n  @green_checkmark! Ideological tension of #v 70%#! or more",
+  "de": "\\n  @green_checkmark! Ideologische Spannung von #v 70%#! oder mehr"
  },
  "je_world_war_complete_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with the #b world war#! over",
