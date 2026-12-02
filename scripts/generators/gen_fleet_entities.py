@@ -55,11 +55,11 @@ SHIPS = [
     ("ship_type_stealth_battlecruiser",                  "ship_type_dreadnought"),
     ("ship_type_networked_air_defense_cruiser",          "ship_type_light_cruiser"),
     ("ship_type_swarm_coordination_vessel",              "ship_type_light_cruiser"),
-    ("ship_type_amphibious_assault_ship",                "ship_type_troop_ship"),
-    ("ship_type_marine_assault_ship",                    "ship_type_troop_ship"),
-    ("ship_type_expeditionary_sea_base",                 "ship_type_troop_ship"),
-    ("ship_type_expeditionary_fast_transport",           "ship_type_troop_ship"),
-    ("ship_type_orbital_support_amphibious_mothership",  "ship_type_troop_ship"),
+    ("ship_type_amphibious_assault_ship",                "ship_type_troop_ship", "te_amphibious_modern"),
+    ("ship_type_marine_assault_ship",                    "ship_type_troop_ship", "te_amphibious_modern_marine"),
+    ("ship_type_expeditionary_sea_base",                 "ship_type_troop_ship", "te_amphibious_modern_seabase"),
+    ("ship_type_expeditionary_fast_transport",           "ship_type_troop_ship", "te_amphibious_modern_fast"),
+    ("ship_type_orbital_support_amphibious_mothership",  "ship_type_troop_ship", "te_amphibious_modern_orbital"),
 ]
 
 @dataclass(frozen=True)
@@ -88,6 +88,34 @@ class Model:
 _GUN = Weapon("te_gun_naval_127_entity", fire_angle=90)
 _CIWS = Weapon("te_ciws_entity", fire_angle=90)
 
+# The amphibious assault ship (te_amphibious_modern) serves five ship types, each with its own
+# weapons and aircraft. Mounts on the starboard sponsons and the island train to starboard in
+# battle (90 from a locator facing the bow, -90 from one facing aft); those on the port
+# sponsons stay still, as vanilla's troop ship's port guns do, and so do the aircraft.
+_LHD_FIRE = {"mount_bow_s": 90, "mount_mid_s": 90, "mount_island_f": 90, "mount_stern_s": -90,
+             "mount_island_a": -90}
+
+
+def _lhd_attach(locator, part, first=0):
+    """One locator of the amphibious ship: `part` (an attachment's mesh name, or a tuple with
+    one per level) from level `first` (0 light, 1 medium, 2 high) up."""
+    parts = (part,) * 3 if isinstance(part, str) else part
+    angle = _LHD_FIRE.get(locator)
+    return Attach(locator, "ship_mod_slot_guns", tuple(
+        None if i < first or p is None else Weapon(f"{p}_entity", fire_angle=angle, disabled=angle is None)
+        for i, p in enumerate(parts)))
+
+
+def _lhd(*attach):
+    """The amphibious ship with these (locator, part, first level) attachments.
+
+    Motion below vanilla's troop ship (0.7, 3) and the modern destroyer (0.6, 2): a 40,000-tonne
+    flat-decked ship rolls far less than either; its slab sides and island still catch the
+    wind, so it leans as the destroyer does."""
+    return Model(entity="te_amphibious_modern_base_entity", motion_intensity=0.5, max_wind_lean=2,
+                 attach=(Attach("root", "ship_mod_slot_armor", ("te_amphibious_modern_hull_entity",) * 3),
+                         *(_lhd_attach(*a) for a in attach)))
+
 MODELS = {
     # gfx/models/military/navy_modular/te_destroyer_modern/ and te_weapons_modern/
     # Motion below vanilla's destroyer (0.7, 3): a modern destroyer is several times its
@@ -103,6 +131,47 @@ MODELS = {
             Attach("ciws_fore", "ship_mod_slot_guns", (_CIWS, _CIWS, _CIWS)),
             Attach("ciws_aft", "ship_mod_slot_guns", (None, _CIWS, _CIWS)),
         ),
+    ),
+    # gfx/models/military/navy_modular/te_amphibious_modern/; the aircraft fill the deck's spots
+    # level by level, as vanilla's carrier's planes do. The landing helicopter assault ship
+    # (unlocked in the Second World War era) flies helicopters only.
+    "te_amphibious_modern": _lhd(
+        ("mount_bow_s", "te_ram_launcher"), ("mount_stern_s", "te_ciws"),
+        ("mount_island_f", "te_ciws", 1), ("mount_bow_p", "te_ram_launcher", 1),
+        ("mount_island_a", "te_ram_launcher", 2), ("mount_stern_p", "te_ciws", 2),
+        ("air_01", "te_helicopter"), ("air_02", "te_helicopter"), ("air_03", "te_helicopter"),
+        ("air_04", "te_helicopter", 1), ("air_05", "te_helicopter", 1),
+        ("air_06", "te_helicopter", 2), ("air_07", "te_helicopter", 2),
+    ),
+    # the Cold War LHA: jump jets on the landing spots beside the helicopters, more defences
+    "te_amphibious_modern_marine": _lhd(
+        ("mount_bow_s", "te_ram_launcher"), ("mount_stern_s", "te_ram_launcher"), ("mount_island_f", "te_ciws"),
+        ("mount_island_a", "te_ciws", 1), ("mount_bow_p", "te_ciws", 1), ("mount_stern_p", "te_ram_launcher", 1),
+        ("mount_mid_s", "te_ciws", 2), ("mount_mid_p", "te_ciws", 2),
+        ("air_01", "te_jet_fighter"), ("air_02", "te_helicopter"), ("air_03", "te_jet_fighter"),
+        ("air_04", "te_helicopter"), ("air_05", "te_helicopter", 1), ("air_06", "te_jet_fighter", 1),
+        ("air_07", "te_helicopter", 2), ("air_08", "te_jet_fighter", 2),
+    ),
+    # the expeditionary sea base: a few tiltrotors and helicopters, close-in guns only
+    "te_amphibious_modern_seabase": _lhd(
+        ("mount_island_f", "te_ciws"), ("mount_stern_s", "te_ciws", 1),
+        ("air_01", "te_tiltrotor"), ("air_02", "te_helicopter"), ("air_03", "te_tiltrotor", 1),
+        ("air_05", "te_helicopter", 2),
+    ),
+    # the fast transport: one gun, and a drone that a helicopter replaces from the medium level
+    "te_amphibious_modern_fast": _lhd(
+        ("mount_bow_s", "te_gun_naval_127"),
+        ("air_03", ("te_uav", "te_helicopter", "te_helicopter")),
+    ),
+    # the orbital mothership: every spot filled, lasers on the island and amidships
+    "te_amphibious_modern_orbital": _lhd(
+        ("mount_bow_s", "te_ram_launcher"), ("mount_stern_s", "te_ciws"), ("mount_island_f", "te_laser_turret"),
+        ("mount_island_a", "te_laser_turret", 1), ("mount_mid_s", "te_laser_turret", 1),
+        ("mount_bow_p", "te_ram_launcher", 1), ("mount_mid_p", "te_laser_turret", 2),
+        ("mount_stern_p", "te_ciws", 2),
+        ("air_01", "te_tiltrotor"), ("air_02", "te_jet_fighter"), ("air_03", "te_tiltrotor"),
+        ("air_04", "te_helicopter"), ("air_05", "te_uav"), ("air_06", "te_jet_fighter", 1),
+        ("air_07", "te_uav", 1), ("air_08", "te_jet_fighter", 2), ("air_09", "te_tiltrotor", 2),
     ),
 }
 
