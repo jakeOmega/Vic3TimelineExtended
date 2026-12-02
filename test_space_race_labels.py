@@ -730,6 +730,9 @@ CELLS = {
     "a fleet's stance on its page (te_sr_stance_choice, 2026-11-25 design § 5.1)": (
         ("te_sr_stance_choice", 'block "sc_label"'),
         r"je_space_race_widget_fl_stance_\d"),
+    "a fleet's Pursue order on its page (te_sr_pursue_toggle, 2026-11-25 design § 6)": (
+        ("te_sr_pursue_toggle", 'text = "je_space_race_widget_fw_pursue_on"'),
+        r"je_space_race_widget_fw_pursue_(on|off)"),
     "seize or destroy (te_sr_fleet_row)": (
         ("te_sr_fleet_row", 'text = "je_space_race_widget_fl_seize"'),
         r"je_space_race_widget_fl_(seize|destroy)"),

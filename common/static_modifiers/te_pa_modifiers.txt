@@ -209,3 +209,18 @@ te_pa_org_backlash = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
 	political_movement_radicalism_add = 0.05
 }
+
+# Organizations A2a (§ 10.3): a Union's strike at a firm's seat, on the state for six months (te_pa_st_strike_until), at
+# a multiplier of the Union's reach (0.2 to 1.5: -0.01 to -0.075 throughput), removed and re-added by the state pulse
+# (te_pa_orgv_strike_state_monthly, its one refresh site) and removed when its mark ends. Two copies of one effect, for
+# their descriptions (A2a's review): te_pa_org_strike where the government knows who called the strike, and
+# te_pa_org_strike_secret where it does not (an Underground Union's strike, until its network is exposed:
+# te_pa_st_strike_known). The pulse applies one.
+te_pa_org_strike = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.05
+}
+te_pa_org_strike_secret = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.05
+}

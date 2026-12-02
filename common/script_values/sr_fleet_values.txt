@@ -253,6 +253,11 @@ sr_bt_break_share = { value = 0.5 }
 # That is Engage's. Avoid and Hit and Run break at this share, Fight to the
 # Last never (design § 5.1, a first guess as § 3's, 2026-11-25).
 sr_bt_break_share_early = { value = 0.25 }
+# A broken fleet that a faster enemy pursues fires back at this share of its
+# fire (design § 6; the owner, 2026-12-02: "Three-quarters, pursuit is cheaper
+# than a regular battle, but given the losses are nonlinear, I think we should
+# still give most of the fire to the fleeing fleet").
+sr_bt_pursued_fire = { value = 0.75 }
 # The battle forecast (design § 5.4): a clear win where ours is at least this
 # many times theirs, strength x fire (a 1.75 : 1 force of like ships), a rout
 # where theirs is as many times ours. The winner's share lost while the loser
