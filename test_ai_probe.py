@@ -988,6 +988,9 @@ class PrivateActorsTest(unittest.TestCase):
         self.assertEqual(z3[0], "pa_ma_actors")
         self.assertEqual([f for f in z3 if f.startswith("n_")], [f"n_ma_{c}" for c in gen_ai_probe.PA_MA_COUNTERS])
         self.assertFalse([f for f in z3 if f.startswith("n_pa_")])
+        # Organizations A1a's Z4: the stage and uprising lines (360 to 368), keyed n_org_
+        z4 = self.key["pa_lines"]["Z4"]
+        self.assertEqual([f for f in z4 if f.startswith("n_")], [f"n_org_{c}" for c in gen_ai_probe.PA_ORG_COUNTERS])
         # The counters fold as the N lines' do when a country reports twice in a year (once_a_year: `n_*`).
         self.assertTrue(all(f.startswith("n_") for f in self.key["pa_lines"]["Z2"]))
 
@@ -1022,10 +1025,15 @@ class PrivateActorsTest(unittest.TestCase):
         hook = block("te_aip_pa_ledger", self.effects)
         counted = set(re.findall(r"te_aip_pa_count = \{ N = ([a-z_]+) \}", hook))
         # the actor chassis S4: the movement host's three lines, by code, beside their tier (Z3)
+        # Organizations A1a: the stage and uprising lines, by code (Z4)
         host = [f"ma_{name}" for name in gen_ai_probe.PA_MA_COUNTERS]
+        host += [f"org_{name}" for name in gen_ai_probe.PA_ORG_COUNTERS]
         self.assertEqual(counted, set(gen_ai_probe.PA_COUNTERS) | set(host))
-        for name, code in gen_ai_probe.PA_MA_COUNTERS.items():
-            self.assertRegex(hook, rf"if = \{{ limit = \{{ te_aip_pa_verb_now = {code} \}} te_aip_pa_count = \{{ N = ma_{name} \}} \}}")
+        by_code = {**{f"ma_{n}": c for n, c in gen_ai_probe.PA_MA_COUNTERS.items()},
+                   **{f"org_{n}": c for n, c in gen_ai_probe.PA_ORG_COUNTERS.items()}}
+        for name, code in by_code.items():
+            self.assertRegex(hook, rf"if = \{{ limit = \{{ te_aip_pa_verb_now = {code} \}} te_aip_pa_count = \{{ N = {name} \}} \}}")
+            self.assertIn(code, gen_ai_probe.PA_LEDGER)
         for i, tier in enumerate(gen_ai_probe.PA_TIERS, 1):
             self.assertIn(f"limit = {{ te_aip_pa_tier_now = {i} }} te_aip_pa_count = {{ N = {tier} }}", hook)
         self.assertIn("else = { te_aip_pa_count = { N = unknown } }", hook)

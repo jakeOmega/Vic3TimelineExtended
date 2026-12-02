@@ -3033,6 +3033,15 @@ te_aip_pa_org_cw = {
 		add = 1
 	}
 }
+te_aip_n_org_militant = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_militant } value = var:te_aip_n_pa_org_militant } }
+te_aip_n_org_underground = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_underground } value = var:te_aip_n_pa_org_underground } }
+te_aip_n_org_armed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_armed } value = var:te_aip_n_pa_org_armed } }
+te_aip_n_org_disarmed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_disarmed } value = var:te_aip_n_pa_org_disarmed } }
+te_aip_n_org_surfaced = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_surfaced } value = var:te_aip_n_pa_org_surfaced } }
+te_aip_n_org_lawful = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_lawful } value = var:te_aip_n_pa_org_lawful } }
+te_aip_n_org_uprising = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_uprising } value = var:te_aip_n_pa_org_uprising } }
+te_aip_n_org_defeated = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_defeated } value = var:te_aip_n_pa_org_defeated } }
+te_aip_n_org_power = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_power } value = var:te_aip_n_pa_org_power } }
 # The ledger line being counted (te_aip_pa_ledger), and its tier (PA_TIERS, 1-based; 0 for a code PA_LEDGER
 # lacks). The chain is PA_LEDGER's runs of codes with one tier.
 te_aip_pa_verb_now = { value = 0 if = { limit = { has_variable = te_aip_pa_verb } value = var:te_aip_pa_verb } }

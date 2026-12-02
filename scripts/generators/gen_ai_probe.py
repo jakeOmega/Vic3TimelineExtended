@@ -645,6 +645,13 @@ PA_COUNTERS = PA_TIERS + ["unknown", "secret"]
 # movement disbanded (the record waiting). Their lines are written only once the system has run a quarter in the
 # country (te_pa_ma_attach's guard), so a game's first movements are in Z3's actors and not in attached.
 PA_MA_COUNTERS = {"attached": 340, "reformed": 341, "suspended": 342}
+# Organizations A1a (the organizations design § 21.21; the soak of 2026-12-02 could not count them): an organization's
+# stage lines and its uprising's, counted by code beside their tier's count and printed in Z4 (te_aip_n_pa_org_<name>,
+# as n_org_<name>), so a soak reads the ladder's traffic by year.
+PA_ORG_COUNTERS = {
+    "militant": 360, "underground": 361, "armed": 362, "disarmed": 363, "surfaced": 364, "lawful": 365,
+    "uprising": 366, "defeated": 367, "power": 368,
+}
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
 PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
 # Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
@@ -1921,6 +1928,7 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
         + [orgs(f"pa_org_a{n}", f"te_pa_gen_org_arch = {n}") for n in range(1, 5)]
         + [orgs(f"pa_org_m{lo}", f"te_pa_v_mil >= {lo} te_pa_v_mil < {hi}") for lo, hi in PA_ORG_MIL_BANDS]
         + [orgs("pa_org_cw", "var:te_pa_org_cw ?= 1")]
+        + [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_COUNTERS]
     )
     return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized)]
 
@@ -1969,7 +1977,7 @@ def pa_effects() -> str:
     ]
     for name, fields in pa_lines():
         out.append(f'\tdebug_log = "TE_AIP S {name} {LINE_HEAD} ' + " ".join(f.accessor() for f in fields) + '"\n')
-    for name in PA_COUNTERS + [f"ma_{name}" for name in PA_MA_COUNTERS]:
+    for name in PA_COUNTERS + [f"ma_{name}" for name in PA_MA_COUNTERS] + [f"org_{name}" for name in PA_ORG_COUNTERS]:
         out.append(f"\tset_variable = {{ name = te_aip_n_pa_{name} value = 0 }}\n")
     out.append("}\n\n")
     count = []
@@ -1977,9 +1985,11 @@ def pa_effects() -> str:
         word = "if" if i == 1 else "else_if"
         count.append(f"\t{word} = {{ limit = {{ te_aip_pa_tier_now = {i} }} te_aip_pa_count = {{ N = {name} }} }}\n")
     count.append("\telse = { te_aip_pa_count = { N = unknown } }\n")
-    for i, (name, code) in enumerate(PA_MA_COUNTERS.items()):
+    by_code = [("ma", name, code) for name, code in PA_MA_COUNTERS.items()]
+    by_code += [("org", name, code) for name, code in PA_ORG_COUNTERS.items()]
+    for i, (prefix, name, code) in enumerate(by_code):
         word = "if" if i == 0 else "else_if"
-        count.append(f"\t{word} = {{ limit = {{ te_aip_pa_verb_now = {code} }} te_aip_pa_count = {{ N = ma_{name} }} }}\n")
+        count.append(f"\t{word} = {{ limit = {{ te_aip_pa_verb_now = {code} }} te_aip_pa_count = {{ N = {prefix}_{name} }} }}\n")
     out.append(
         "# A Private Actors ledger line, counted for the country whose ledger it goes in (country scope; scope:te_pa_l_actor\n"
         "# the firm). Called from the ledger's one writer, te_pa_ledger_add (te_pa_ledger_effects.txt), behind the probe's\n"
@@ -2156,6 +2166,7 @@ def render_key(cat: dict) -> str:
         "pa_conditions": dict(PA_CONDITIONS),
         "pa_ma_conditions": dict(PA_MA_CONDITIONS),
         "pa_ma_counters": PA_MA_COUNTERS,
+        "pa_org_counters": PA_ORG_COUNTERS,
         "pa_survival_line": PA_SURVIVAL_LINE,
         "pa_kinds": PA_KINDS,
         "pa_tiers": PA_TIERS,

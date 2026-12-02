@@ -172,7 +172,7 @@ te_pa_org_stage_read = {
 # both readings (§ 21.17); its holdings move (te_pa_org_holdings_move); the first time it takes up arms its wing is
 # named (§ 12). A change for WHY 1, 2 or 5 writes its ledger line (360 to 365) with its militancy and reason and posts a
 # player's feed notice; a defeat and a rise to power write their own lines (367, 368) where they are called. The first
-# twenty changes in a game are logged for the soak (te_pa_org_stage_log, TE_ORG_STAGE). A TO equal to its stage still
+# 200 changes in a game are logged for the soak (te_pa_org_stage_log, TE_ORG_STAGE). A TO equal to its stage still
 # resets the readings and stamps nothing.
 # What a caller may rely on (A1b's Ban, Come Into the Open, Lay Down Arms; the review of PR #2249):
 #   - a ban (WHY 2) is a floor: it raises a stage below TO to TO and leaves a stage at or above TO as it is, with no
@@ -681,7 +681,8 @@ te_pa_org_row_secret = {
 # staged), called twice: before the stage moves (the readings, the lines and the holdings as they were) and after its
 # holdings have moved. A plain reading for the soak, not a self-check (no engine fact rests on it: the hysteresis'
 # arithmetic is pinned by test_pa_org.py's model): the first te_pa_org_stage_log_max changes in a game each write one
-# TE_ORG_STAGE line with the movement, its country, its archetype (te_pa_gen_org_arch), the stage from and to, the
+# TE_ORG_STAGE line with the movement's type (its number, te_pa_gen_mv_n), its country's tag, its archetype
+# (te_pa_gen_org_arch), the stage from and to, the
 # reason (WHY), this quarter's militancy, the two readings' counts (up_n, down_n), the lines (the next stage's, and its
 # own less the margin) and each holding before and after (> between). The staged globals live only between the calls.
 te_pa_org_stage_log = {
@@ -690,8 +691,13 @@ te_pa_org_stage_log = {
 		set_global_variable = { name = te_pa_org_log_org_a value = te_pa_v_org }
 		set_global_variable = { name = te_pa_org_log_cell_a value = te_pa_v_cell }
 		set_global_variable = { name = te_pa_org_log_arm_a value = te_pa_v_arm }
-		save_scope_as = te_pa_org_log_mv
-		debug_log = "TE_ORG_STAGE n=[GetGlobalVariable('te_pa_org_log_n').GetValue|0] movement=[SCOPE.sPoliticalMovement('te_pa_org_log_mv').GetName] country=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] arch=[GetGlobalVariable('te_pa_org_log_arch').GetValue|0] from=[GetGlobalVariable('te_pa_org_log_from').GetValue|0] to=[GetGlobalVariable('te_pa_org_log_to').GetValue|0] why=[GetGlobalVariable('te_pa_org_log_why').GetValue|0] mil=[GetGlobalVariable('te_pa_org_log_mil').GetValue|1] up_n=[GetGlobalVariable('te_pa_org_log_un').GetValue|0] down_n=[GetGlobalVariable('te_pa_org_log_dn').GetValue|0] line_up=[GetGlobalVariable('te_pa_org_log_lu').GetValue|0] line_down=[GetGlobalVariable('te_pa_org_log_ld').GetValue|0] org=[GetGlobalVariable('te_pa_org_log_org_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_org_a').GetValue|1] cell=[GetGlobalVariable('te_pa_org_log_cell_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_cell_a').GetValue|1] arm=[GetGlobalVariable('te_pa_org_log_arm_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_arm_a').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+		set_global_variable = { name = te_pa_org_log_mvn value = te_pa_gen_mv_n }
+		# printed in the country's scope: THIS.GetCountry renders in a debug_log there, as the probe's tags do, where the
+		# soak's SCOPE.sCountry('te_pa_home') and SCOPE.sPoliticalMovement printed blank and tooltip markup
+		scope:te_pa_home ?= {
+			debug_log = "TE_ORG_STAGE n=[GetGlobalVariable('te_pa_org_log_n').GetValue|0] type=[GetGlobalVariable('te_pa_org_log_mvn').GetValue|0] country=[THIS.GetCountry.GetTagName] arch=[GetGlobalVariable('te_pa_org_log_arch').GetValue|0] from=[GetGlobalVariable('te_pa_org_log_from').GetValue|0] to=[GetGlobalVariable('te_pa_org_log_to').GetValue|0] why=[GetGlobalVariable('te_pa_org_log_why').GetValue|0] mil=[GetGlobalVariable('te_pa_org_log_mil').GetValue|1] up_n=[GetGlobalVariable('te_pa_org_log_un').GetValue|0] down_n=[GetGlobalVariable('te_pa_org_log_dn').GetValue|0] line_up=[GetGlobalVariable('te_pa_org_log_lu').GetValue|0] line_down=[GetGlobalVariable('te_pa_org_log_ld').GetValue|0] org=[GetGlobalVariable('te_pa_org_log_org_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_org_a').GetValue|1] cell=[GetGlobalVariable('te_pa_org_log_cell_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_cell_a').GetValue|1] arm=[GetGlobalVariable('te_pa_org_log_arm_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_arm_a').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_pa_org_log_mvn
 		remove_global_variable = te_pa_org_log_on
 		remove_global_variable = te_pa_org_log_arch
 		remove_global_variable = te_pa_org_log_from
