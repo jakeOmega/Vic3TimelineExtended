@@ -3215,6 +3215,14 @@ ICONS: dict[str, dict[str, dict]] = {
                                 "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
         "pm_molecular_spirits": {"subject": "a plain unlabelled glass spirits bottle of amber liquid beside a big ball-and-stick molecule model", "seed": 2,
                                  "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
+        # The steel mill's four methods of #2230, on borrowed icons until now: Bessemer and Electric Arc for the two
+        # processes, the chemical plant's two automation methods for casting and control. Vanilla's own steel tan.
+        # Basic Oxygen is a converter like Bessemer's: upright, with the lance from above, where Bessemer's tilts. The
+        # first subject's pick (raws pm_basic_oxygen_steelmaking_r1) was spindly beside vanilla's chunky converters.
+        "pm_basic_oxygen_steelmaking": {"subject": "a big fat egg-shaped steelmaking converter vessel with thick walls standing upright, held by a thick ring between two stout square pillars, one thick straight pipe coming down from above into its wide open mouth, a burst of sparks around the pipe", "seed": 2},
+        "pm_hydrogen_direct_reduction": {"subject": "a tall round shaft furnace tower beside a fat round gas storage sphere standing on short legs, a thick pipe joining them, a small heap of round iron pellets at the tower's foot", "seed": 1},
+        "pm_continuous_casting": {"subject": "a big steel ladle tipping a thick stream into a small funnel, below it one long thick steel slab curving down from upright to level and running out over a row of round rollers", "seed": 3},
+        "pm_computerized_process_control": {"subject": "a boxy computer control console with a big square screen and a row of chunky buttons, a thick cable running from it to a big steel ladle hanging from a hook", "seed": 1},
     },
     "carbon_capture": {
         "carbon_capture_none": {"now": f"{_GI}/production_method_icons/cat_shield_gold_p0.dds", "subject": "a factory chimney with a capture hood on top inside a thick round ring with one thick diagonal bar across it", "seed": 4},
