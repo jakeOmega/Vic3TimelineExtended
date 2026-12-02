@@ -245,7 +245,10 @@ class ClosingTests(unittest.TestCase):
         endings = ["said why", "come forward", "asked the price", "counted the dead", "read the letter",
                    "paid the bill"]
         mod = rechain(mod, "event_flavor", 6, "lead", lambda v, j: f"{v}{PARAGRAPH}Nobody has yet {endings[j]}.")
-        mod = [replace(t, chain=f"lead_{j % 4}") if t.chain == "lead" else t for j, t in enumerate(mod)]
+        # Spread the six over four chains by their own count, not their place in the sample: a
+        # pattern vanilla never uses needs four chains, and the sample's order moves with vanilla.
+        leads = iter(range(6))
+        mod = [replace(t, chain=f"lead_{next(leads) % 4}") if t.chain == "lead" else t for t in mod]
         found = by(lct.detect_closings(mod, ref), "closing")
         self.assertIn("nobody has yet …", [p for f in found for p in [f.pattern, *f.variants]])
 
@@ -290,7 +293,9 @@ class PunctuationTests(unittest.TestCase):
         mod, ref = corpora()
         plain = "The town waited for the harvest to come in late."
         dashed = "The town waited — for the harvest to come in late."
-        body = " ".join([dashed] * 3 + [plain] * 7)
+        # 7 dashes per 100 words: over three times vanilla's dashiest chain of either kind (1.9 per 100
+        # in 1.15.3), so the reference sample's 95th percentile can't reach it whichever chains it draws.
+        body = " ".join([dashed] * 7 + [plain] * 3)
         mod = rechain(mod, "event_flavor", 8, "dash_chain", lambda v, j: body)
         mod = rechain(mod, "event_desc", 8, "dash_chain_2", lambda v, j: body)
         found = [f for f in lct.detect_punctuation(mod, ref) if f.pattern.startswith("—")]
