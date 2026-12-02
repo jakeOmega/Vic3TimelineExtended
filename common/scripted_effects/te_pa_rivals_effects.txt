@@ -6,7 +6,9 @@
 #
 # On the target firm (company variables, unset at 0), <h> one of cartel, press, town, lab:
 #   te_pa_rv_<h>            pressure on that holding, 0 to te_pa_rv_cap; written only by te_pa_rv_set
-#   te_pa_rv_<h>_by         the firm that pressed it last (for the card; dropped when that firm is dissolved)
+#   te_pa_rv_<h>_by         the firm that pressed it last (for the card; dropped when that firm is dissolved), or
+#                           an organization (the Union's Drive and Strike on a town: organizations design § 11.2),
+#                           whose kind every reader that compares the author with a firm tests first (te_pa_rv_by_firm)
 #   te_pa_rv_<h>_known      1 when that press was open, 0 when secret (Stir Up Its Town until exposed; the undercut
 #                           of a cartel the state does not know)
 #   te_pa_rv_<h>_in_acc/_y, te_pa_rv_<h>_fade_acc/_y   the year's pressure taken and faded, moved at its turn
@@ -337,6 +339,7 @@ te_pa_rv_expose_stir = {
 			limit = {
 				has_variable = te_pa_init
 				var:te_pa_rv_town_known ?= 0
+				te_pa_rv_by_firm = { H = town }
 				var:te_pa_rv_town_by ?= scope:te_pa_rv_stirrer
 			}
 			set_variable = { name = te_pa_rv_town_known value = 1 }
@@ -390,10 +393,13 @@ te_pa_rv_by_shown = {
 		limit = {
 			NOT = { te_pa_st_hidden = { H = $H$ } }
 			var:te_pa_rv_$H$_known ?= 1
+			te_pa_rv_by_firm = { H = $H$ }
 			var:te_pa_rv_$H$_by ?= { has_variable = te_pa_init }
 		}
 		set_variable = { name = te_pa_rv_$H$_by_shown value = var:te_pa_rv_$H$_by }
 	}
+	# Organizations A2a (§ 11.2): an organization's press (the Union's Drive and Strike on a town), shown apart.
+	te_pa_orgv_by_shown = { H = $H$ }
 }
 
 # Company scope, te_pa_watch_write: the Watch line's item, a holding the state knows of under pressure, still
@@ -499,7 +505,10 @@ te_pa_rv_clear = {
 }
 te_pa_rv_unname = {
 	if = {
-		limit = { var:te_pa_rv_$H$_by ?= scope:te_pa_rv_gone }
+		limit = {
+			te_pa_rv_by_firm = { H = $H$ }
+			var:te_pa_rv_$H$_by ?= scope:te_pa_rv_gone
+		}
 		remove_variable = te_pa_rv_$H$_by
 		te_pa_drop = { VAR = te_pa_rv_$H$_by_shown }
 		# Its row too, now: the row is written again only at the firm's next quarter, and until then its card would
@@ -515,5 +524,6 @@ te_pa_rv_tally_drop = {
 	te_pa_drop = { VAR = te_pa_rv_$H$_cut_shown }
 	te_pa_drop = { VAR = te_pa_rv_$H$_p_shown }
 	te_pa_drop = { VAR = te_pa_rv_$H$_by_shown }
+	te_pa_drop = { VAR = te_pa_rv_$H$_by_mv_shown }
 	te_pa_drop = { VAR = te_pa_rv_$H$_in_shown }
 }

@@ -317,7 +317,12 @@ te_pa_campaign_spend = {
 				remove_variable = te_pa_cm_stage_paid
 				remove_variable = te_pa_cm_stage_mom
 			}
-			te_pa_bet_place = { FORM = 1 }
+			# Organizations A2a: an organization places no wager (the firms' Connections game, settled at a firm's
+			# quarter, te_pa_bet_quarter).
+			if = {
+				limit = { te_pa_is_ma = no }
+				te_pa_bet_place = { FORM = 1 }
+			}
 			te_pa_cm_lines = { OPEN = 43 }
 		}
 		# The third pass's laws track (L1): a campaign's money for or against a movement (te_pa_campaign_effects.txt).
@@ -338,7 +343,10 @@ te_pa_campaign_spend = {
 				limit = { var:te_pa_cm_hidden > 0 }
 				te_pa_gen_cms_add = yes
 			}
-			te_pa_bet_place = { FORM = 2 }
+			if = {
+				limit = { te_pa_is_ma = no }
+				te_pa_bet_place = { FORM = 2 }
+			}
 			te_pa_cm_lines = { OPEN = 44 }
 		}
 		if = {
@@ -385,7 +393,15 @@ te_pa_cm_pick = {
 		}
 		if = {
 			limit = { NOT = { exists = scope:te_pa_cm_party } }
-			executive ?= { interest_group ?= { party ?= { save_scope_as = te_pa_cm_party } } }
+			# Organizations A2a (§ 10.3; chassis § 7.3, the executive's read converted): an organization's group, its
+			# turn's reading, in place of an executive's.
+			if = {
+				limit = { te_pa_is_ma = yes }
+				var:te_pa_ma_ig ?= { party ?= { save_scope_as = te_pa_cm_party } }
+			}
+			else = {
+				executive ?= { interest_group ?= { party ?= { save_scope_as = te_pa_cm_party } } }
+			}
 		}
 		scope:te_pa_cm_party ?= {
 			ordered_member = {
@@ -431,7 +447,14 @@ te_pa_cm_pick = {
 		}
 		if = {
 			limit = { NOT = { exists = scope:te_pa_cm_ig } }
-			executive ?= { interest_group ?= { save_scope_as = te_pa_cm_ig } }
+			# Organizations A2a: an organization's group (te_pa_ma_ig), as above.
+			if = {
+				limit = { te_pa_is_ma = yes }
+				var:te_pa_ma_ig ?= { save_scope_as = te_pa_cm_ig }
+			}
+			else = {
+				executive ?= { interest_group ?= { save_scope_as = te_pa_cm_ig } }
+			}
 		}
 		scope:te_pa_cm_ig ?= { save_scope_as = te_pa_cm_bet_ig }
 	}

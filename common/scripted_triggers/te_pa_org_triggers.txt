@@ -120,3 +120,19 @@ te_pa_org_cw_linked = {
 		}
 	}
 }
+
+# Not shut out of power this quarter (te_pa_org_shut_quarter; the owner, 2026-12-02): its group is in government (the
+# share term's read), its movement has no most desired law (what it wants is in force: the demand term's), or a law its
+# movement stands for is being enacted (the enacting term's read of the law in enactment, its stance above neutral: a
+# law on its way to passing, which passes in its last quarter of enactment). Slice A2b's kept petition pledge resets it
+# too (the hook: an OR line here).
+te_pa_org_not_shut = {
+	OR = {
+		var:te_pa_ig_gov ?= 1
+		NOT = { exists = most_desired_law }
+		AND = {
+			owner = { enacting_any_law = yes }
+			law_enactment_stance = { law = owner.currently_enacting_law.type value > neutral }
+		}
+	}
+}

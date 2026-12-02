@@ -1387,6 +1387,8 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_town_cut_shown TO = te_pa_r_rv_town }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_town_p_shown TO = te_pa_r_rv_town_p }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rv_town_by_shown TO = te_pa_r_rv_town_by }
+			# Organizations A2a (§ 11.2): the Union, where its Drive or Strike pressed the town in the open.
+			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rv_town_by_mv_shown TO = te_pa_r_rv_town_by_mv }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_town_in_y TO = te_pa_r_rv_town_in }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_lab_cut_shown TO = te_pa_r_rv_lab }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_lab_p_shown TO = te_pa_r_rv_lab_p }
@@ -2107,6 +2109,7 @@ te_pa_resume_world = {
 				has_variable = te_pa_st_town_str
 				has_variable = te_pa_st_sb_until
 				has_variable = te_pa_st_lift_type
+				has_variable = te_pa_st_strike_until
 			}
 		}
 		# Task 4a: a foundation's freshness (te_pa_trust_effects.txt).
@@ -2119,6 +2122,8 @@ te_pa_resume_world = {
 		te_pa_abroad_state_resume = yes
 		# Task 10: a slot's pledge, campaign money, its exposure and an inquiry (te_pa_protect_effects.txt).
 		te_pa_protect_state_resume = yes
+		# Organizations A2a: a Union's strike's end (te_pa_orgv_effects.txt).
+		te_pa_orgv_state_resume = yes
 	}
 	remove_global_variable = te_pa_off_gap_world
 	remove_global_variable = te_pa_off_month_world

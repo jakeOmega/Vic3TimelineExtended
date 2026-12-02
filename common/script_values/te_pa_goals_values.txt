@@ -396,6 +396,12 @@ te_pa_p_labor_law = {
 	}
 }
 
+# A Union's strike at the seat (te_pa_st_strike_until, te_pa_st_strike_pts: te_pa_orgv_strike), 0 with none.
+te_pa_p_labor_org_strike = {
+	value = 0
+	var:te_pa_seat ?= { add = te_pa_orgv_st_strike_term }
+}
+
 te_pa_p_labor_staff_factor = {
 	value = te_pa_gen_labor_band
 	multiply = te_pa_p_labor_band_per
@@ -408,6 +414,9 @@ te_pa_p_labor_value = {
 	if = { limit = { owner = { has_journal_entry = je_strike } } add = te_pa_p_labor_strike }
 	# Task 6 (§ 9.3): a harsh company town's radicals, more each year it stands (te_pa_workforce_values.txt).
 	add = te_pa_p_labor_harsh
+	# Organizations A2a (§ 10.3, § 11.1): a Union's strike at its seat, 20 x the Union's reach for six months; 0 where
+	# none runs (every firm on main, where nothing sets the mark: test_pa_orgv.py's model).
+	add = te_pa_p_labor_org_strike
 	multiply = te_pa_p_labor_staff_factor
 	# Task 6 (§§ 9.2, 9.4): half under Corporatized Unions, 0 for the two years an arbitration holds.
 	multiply = te_pa_p_labor_factor
