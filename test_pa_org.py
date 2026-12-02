@@ -566,7 +566,138 @@ class HoldingsTest(unittest.TestCase):
         for move in re.findall(r"value = \{ value = te_pa_v_\w+ ((?:(?:min|max) = \w+ ?)+)\}", body):
             with self.subTest(move=move):
                 self.assertNotIn("max =", move)
-        self.assertIn("name = te_pa_org value = { value = te_pa_v_org min = te_pa_org_half_cell }", body)
+        self.assertIn("name = te_pa_org value = { value = te_pa_v_org min = te_pa_org_half_cell min = te_pa_org_seed_org }",
+                      body)
+
+
+# The floor (the review of PR #2249): the holding that keeps an organization alive, org while open, else cell, never
+# ends and never stands below half org's seed; the module alone moves it above. A model of te_pa_org_h_quarter.
+SEED_ORG, SEED_CELL, FLOOR, WEAR_Q, UNPAID_Q = 10, 5, 5, 5 / 4, 5 / 4
+
+
+def h_quarter(v, floored, paid, ceiling):
+    """One quarter of a holding (None: it holds none): the floor, the module's step (unpaid upkeep and the wear above
+    the ceiling), the floor again."""
+    if floored and (v or 0) < FLOOR:
+        v = FLOOR
+    if v is None or v <= 0:
+        return None
+    if not paid:
+        v = max(0.0, v - UNPAID_Q)
+    if v > ceiling:
+        v = max(ceiling, 0.0, v - WEAR_Q)
+    if floored:
+        return max(v, FLOOR)
+    return v if v > 0 else None
+
+
+def round_trip(org, cell):
+    """A fall to Underground and the return: the cells take the most of their seed, their strength and half the body,
+    the body closes; back in the open, the body reopens at the larger of half the cells and its seed, the cells halve."""
+    cell = max(SEED_CELL, cell, org / 2)
+    org = 0.0
+    org = max(org, cell / 2, SEED_ORG)
+    return org, cell / 2
+
+
+class FloorTest(unittest.TestCase):
+    def test_the_floor_is_half_the_seed(self):
+        ev = Eval(parse(ORG_VALUES), {})
+        self.assertEqual(ev.num("te_pa_org_seed_org"), SEED_ORG)
+        self.assertEqual(ev.num("te_pa_org_h_floor"), FLOOR)
+
+    def test_an_open_body_unpaid_for_years_stays_at_the_floor(self):
+        v = 12.0
+        for _ in range(40):
+            v = h_quarter(v, floored=True, paid=False, ceiling=0)
+            self.assertGreaterEqual(v, FLOOR)
+        self.assertEqual(v, FLOOR)
+
+    def test_the_floor_gives_nothing_above_itself(self):
+        for v in (5.0, 7.5, 20.0, 60.0):
+            for paid in (True, False):
+                for ceiling in (0, 10, 40):
+                    with self.subTest(v=v, paid=paid, ceiling=ceiling):
+                        floored = h_quarter(v, True, paid, ceiling)
+                        free = h_quarter(v, False, paid, ceiling) or 0.0
+                        self.assertLessEqual(floored, max(free, FLOOR))
+
+    def test_a_holding_not_floored_still_ends(self):
+        v = 3.0
+        for _ in range(4):
+            v = h_quarter(v, floored=False, paid=False, ceiling=0) if v else None
+        self.assertIsNone(v)
+
+    def test_round_trips_pay_out_nothing_but_the_seed(self):
+        """Falls and returns repeated (a ban and Come Into the Open, or the readings): the body never comes back above
+        the most of what it had, its cells and its seed, and after the first trip the total only falls, to the seeds'
+        fixed point (10 and 2.5), even before a closed holding's wear is counted."""
+        for org in range(0, 101, 5):
+            for cell in range(0, 101, 5):
+                with self.subTest(org=org, cell=cell):
+                    o, c = round_trip(org, cell)
+                    totals = [o + c]
+                    for _ in range(12):
+                        self.assertLessEqual(o, max(org, cell, SEED_ORG))
+                        o, c = round_trip(o, c)
+                        totals.append(o + c)
+                    self.assertEqual(totals, sorted(totals, reverse=True))
+                    self.assertGreaterEqual(o, SEED_ORG)
+
+    def test_the_script_is_the_models(self):
+        body = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_h_quarter"))
+        self.assertIn("limit = { te_pa_org_h_floored = { H = $H$ } } if = { limit = { te_pa_v_$H$ < te_pa_org_h_floor } "
+                      "set_variable = { name = te_pa_$H$ value = te_pa_org_h_floor } } te_pa_strength_step = { H = $H$ } "
+                      "if = { limit = { te_pa_v_$H$ < te_pa_org_h_floor } set_variable = { name = te_pa_$H$ value = "
+                      "te_pa_org_h_floor } } }", body)
+        self.assertIn("else_if = { limit = { te_pa_v_$H$ > 0 } te_pa_strength_step = { H = $H$ } if = { limit = { "
+                      "te_pa_v_$H$ <= 0 } te_pa_org_h_zero = { H = $H$ } } }", body)
+        trig = text(ORG_TRIGGERS)
+        self.assertRegex(trig, r"te_pa_org_floored_org = \{\s*te_pa_org_open_org = yes\s*\}")
+        self.assertRegex(trig, r"te_pa_org_floored_cell = \{\s*te_pa_org_open_org = no\s*te_pa_org_open_cell = yes\s*\}")
+        self.assertIn("te_pa_org_floored_arm = { always = no }", trig)
+        cell_from = {cfg.ORG_FLAVOR_DEFAULT.cell_from} | {c.cell_from for c in cfg.ORG_FLAVOR.values()}
+        self.assertLessEqual(cell_from, {2, 3}, "the cells are open wherever the body is closed (Underground on)")
+
+
+class StageSetTest(unittest.TestCase):
+    """What A1b may rely on (the review of PR #2249): a ban (WHY 2) is a floor, and a frozen organization moves only by
+    its uprising's own ends (3 a defeat, 4 power)."""
+
+    @staticmethod
+    def stage_set(stage, to, why, frozen=False):
+        if frozen and why not in (3, 4):
+            return stage, False
+        if why == 2 and not to > stage:
+            return stage, False
+        return to, to != stage
+
+    def test_a_ban_raises_and_never_lowers(self):
+        self.assertEqual(self.stage_set(1, 3, 2), (3, True))
+        self.assertEqual(self.stage_set(2, 3, 2), (3, True))
+        self.assertEqual(self.stage_set(3, 3, 2), (3, False))
+        self.assertEqual(self.stage_set(4, 3, 2), (4, False), "a ban on an Armed organization changes nothing")
+
+    def test_a_frozen_organization_moves_only_by_its_uprisings_ends(self):
+        for why in (1, 2, 5):
+            self.assertEqual(self.stage_set(4, 3, why, frozen=True), (4, False))
+        self.assertEqual(self.stage_set(4, 3, 3, frozen=True), (3, True))
+        self.assertEqual(self.stage_set(2, 1, 4, frozen=True), (1, True))
+
+    def test_the_script_is_the_models(self):
+        body = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_stage_set"))
+        self.assertIn("if = { limit = { OR = { te_pa_org_frozen = no var:te_pa_org_why = 3 var:te_pa_org_why = 4 } "
+                      "OR = { NOT = { var:te_pa_org_why = 2 } var:te_pa_org_to > var:te_pa_org_from } } if = { limit = "
+                      "{ NOT = { var:te_pa_org_to = var:te_pa_org_from } }", body)
+        # the readings' reset, the line and the notice are inside the guard: a refused call writes nothing
+        guard = body.index("OR = { te_pa_org_frozen = no")
+        for inside in ("te_pa_drop = { VAR = te_pa_stage_up_n }", "te_pa_ledger_add", "post_notification"):
+            with self.subTest(inside=inside):
+                self.assertGreater(body.index(inside), guard)
+        self.assertTrue(body.rstrip().rstrip("}").rstrip().endswith("remove_variable = te_pa_org_why"))
+        # the uprising's defeat leaves its frozen state before it moves the stage
+        lost = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_uprising_lost"))
+        self.assertLess(lost.index("remove_variable = te_pa_org_cw"), lost.index("te_pa_org_stage_set = { TO = 3 WHY = 3 }"))
 
 
 # ---------------------------------------------------------------------------

@@ -25,6 +25,8 @@ te_pa_org_up_readings = 2
 te_pa_org_down_readings = 2
 te_pa_org_down_margin = 10
 te_pa_org_hold_months = 12
+# The soak's reading of stage changes (te_pa_org_stage_log): the first this many in a game each log a TE_ORG_STAGE line.
+te_pa_org_stage_log_max = 20
 
 # ---------------------------------------------------------------------------
 # Militancy's terms (§ 8.1): each a value, written to the record as te_pa_ml_<term> at the quarter and copied to the
@@ -353,6 +355,9 @@ te_pa_org_seed_org = 10
 te_pa_org_seed_cell = 5
 te_pa_org_seed_militia = 5
 te_pa_org_seed_arm = 10
+# The floor of the holding that keeps the organization alive (te_pa_org_h_floored): half org's seed. Below every reach's
+# minimum (§ 21.1: strength / 50, held to 0.2), so it does nothing a holding of 0 would not.
+te_pa_org_h_floor = { value = te_pa_org_seed_org multiply = 0.5 }
 
 # Paid in Funds; org at the press's base price and upkeep, cell and arm at the cartel's (secret, so they pay as secret
 # spending while te_pa_st_hidden holds them).

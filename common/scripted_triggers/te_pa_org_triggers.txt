@@ -39,6 +39,20 @@ te_pa_org_open_arm = {
 	}
 }
 
+# The holding the floor keeps alive (te_pa_org_h_quarter, the review of PR #2249): org while its open body is open; else
+# cell, which is open at every stage where org is closed (te_pa_gen_org_cell_from is Underground or Militant); never arm.
+te_pa_org_h_floored = {
+	te_pa_org_floored_$H$ = yes
+}
+te_pa_org_floored_org = {
+	te_pa_org_open_org = yes
+}
+te_pa_org_floored_cell = {
+	te_pa_org_open_org = no
+	te_pa_org_open_cell = yes
+}
+te_pa_org_floored_arm = { always = no }
+
 # The strength module's secrecy (te_pa_st_hidden, te_pa_trust_triggers.txt): a holding the state does not know pays as
 # secret spending (§ 6.3). org is open; cell is secret until exposed, and known for three years after (te_pa_org_cell_known,
 # A1b's exposure, § 21.7); arm likewise, but the Paramilitary's militia, which marches in the open (§ 7.2).

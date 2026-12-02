@@ -171,88 +171,104 @@ te_pa_org_stage_read = {
 # a request of the government's: A1b's Come Into the Open and Lay Down Arms). Every change stamps the month and resets
 # both readings (§ 21.17); its holdings move (te_pa_org_holdings_move); the first time it takes up arms its wing is
 # named (§ 12). A change for WHY 1, 2 or 5 writes its ledger line (360 to 365) with its militancy and reason and posts a
-# player's feed notice; a defeat and a rise to power write their own lines (367, 368) where they are called. The
-# org_stage_moves self-check reads the first change by readings. A TO equal to its stage still resets the readings and
-# stamps nothing.
+# player's feed notice; a defeat and a rise to power write their own lines (367, 368) where they are called. The first
+# twenty changes in a game are logged for the soak (te_pa_org_stage_log, TE_ORG_STAGE). A TO equal to its stage still
+# resets the readings and stamps nothing.
+# What a caller may rely on (A1b's Ban, Come Into the Open, Lay Down Arms; the review of PR #2249):
+#   - a ban (WHY 2) is a floor: it raises a stage below TO to TO and leaves a stage at or above TO as it is, with no
+#     line, no notice and its readings kept (a ban on an Armed organization changes nothing);
+#   - while its movement's uprising has frozen it (te_pa_org_frozen) no reason moves it, its uprising's own ends
+#     excepted (3 a defeat, 4 power): the call changes nothing and writes nothing.
 te_pa_org_stage_set = {
 	set_variable = { name = te_pa_org_from value = te_pa_v_stage }
 	set_variable = { name = te_pa_org_to value = $TO$ }
 	set_variable = { name = te_pa_org_why value = $WHY$ }
 	if = {
-		limit = { NOT = { var:te_pa_org_to = var:te_pa_org_from } }
-		if = {
-			limit = { var:te_pa_org_why = 1 }
-			te_pa_org_selfcheck_stage = yes
+		limit = {
+			OR = {
+				te_pa_org_frozen = no
+				var:te_pa_org_why = 3
+				var:te_pa_org_why = 4
+			}
+			OR = {
+				NOT = { var:te_pa_org_why = 2 }
+				var:te_pa_org_to > var:te_pa_org_from
+			}
 		}
-		set_variable = { name = te_pa_stage value = var:te_pa_org_to }
-		set_variable = { name = te_pa_stage_month value = te_history_month_index }
-		te_pa_org_holdings_move = yes
 		if = {
-			limit = {
-				OR = {
-					var:te_pa_org_why = 1
-					var:te_pa_org_why = 2
-					var:te_pa_org_why = 5
-				}
-			}
-			# the line's code: up 358 + the stage reached (360 to 362), down 366 less it (363 to 365)
+			limit = { NOT = { var:te_pa_org_to = var:te_pa_org_from } }
+			te_pa_org_stage_log = yes
+			set_variable = { name = te_pa_stage value = var:te_pa_org_to }
+			set_variable = { name = te_pa_stage_month value = te_history_month_index }
+			te_pa_org_holdings_move = yes
+			te_pa_org_stage_log = yes
 			if = {
-				limit = { var:te_pa_org_to > var:te_pa_org_from }
-				set_variable = { name = te_pa_org_verb value = { value = var:te_pa_org_to add = 358 } }
-			}
-			else = {
-				set_variable = { name = te_pa_org_verb value = { value = 366 subtract = var:te_pa_org_to } }
-			}
-			save_scope_value_as = { name = te_pa_l_size value = te_pa_v_mil }
-			save_scope_as = te_pa_l_actor
-			save_scope_as = te_pa_org_ledger_mv
-			scope:te_pa_home = {
-				if = {
-					limit = { scope:te_pa_org_ledger_mv = { var:te_pa_org_verb = 360 } }
-					te_pa_ledger_add = { VERB = 360 KNOWN = 1 }
+				limit = {
+					OR = {
+						var:te_pa_org_why = 1
+						var:te_pa_org_why = 2
+						var:te_pa_org_why = 5
+					}
 				}
-				else_if = {
-					limit = { scope:te_pa_org_ledger_mv = { var:te_pa_org_verb = 361 } }
-					te_pa_ledger_add = { VERB = 361 KNOWN = 1 }
-				}
-				else_if = {
-					limit = { scope:te_pa_org_ledger_mv = { var:te_pa_org_verb = 362 } }
-					te_pa_ledger_add = { VERB = 362 KNOWN = 1 }
-				}
-				else_if = {
-					limit = { scope:te_pa_org_ledger_mv = { var:te_pa_org_verb = 363 } }
-					te_pa_ledger_add = { VERB = 363 KNOWN = 1 }
-				}
-				else_if = {
-					limit = { scope:te_pa_org_ledger_mv = { var:te_pa_org_verb = 364 } }
-					te_pa_ledger_add = { VERB = 364 KNOWN = 1 }
-				}
-				else = {
-					te_pa_ledger_add = { VERB = 365 KNOWN = 1 }
-				}
-			}
-			scope:te_pa_l_new ?= {
-				set_variable = { name = te_pa_l_why value = scope:te_pa_org_ledger_mv.var:te_pa_org_why }
-			}
-			remove_variable = te_pa_org_verb
-			if = {
-				limit = { scope:te_pa_home = { is_ai = no } }
-				save_scope_as = te_pa_note_mv
+				# the line's code: up 358 + the stage reached (360 to 362), down 366 less it (363 to 365)
 				if = {
 					limit = { var:te_pa_org_to > var:te_pa_org_from }
-					scope:te_pa_home = { post_notification = te_pa_org_stage_up }
+					set_variable = { name = te_pa_org_verb value = { value = var:te_pa_org_to add = 358 } }
 				}
 				else = {
-					scope:te_pa_home = { post_notification = te_pa_org_stage_down }
+					set_variable = { name = te_pa_org_verb value = { value = 366 subtract = var:te_pa_org_to } }
 				}
+				save_scope_value_as = { name = te_pa_l_size value = te_pa_v_mil }
+				save_scope_as = te_pa_l_actor
+				save_scope_as = te_pa_org_ledger_mv
+				scope:te_pa_home = {
+					if = {
+						limit = { scope:te_pa_org_ledger_mv = { var:te_pa_org_verb = 360 } }
+						te_pa_ledger_add = { VERB = 360 KNOWN = 1 }
+					}
+					else_if = {
+						limit = { scope:te_pa_org_ledger_mv = { var:te_pa_org_verb = 361 } }
+						te_pa_ledger_add = { VERB = 361 KNOWN = 1 }
+					}
+					else_if = {
+						limit = { scope:te_pa_org_ledger_mv = { var:te_pa_org_verb = 362 } }
+						te_pa_ledger_add = { VERB = 362 KNOWN = 1 }
+					}
+					else_if = {
+						limit = { scope:te_pa_org_ledger_mv = { var:te_pa_org_verb = 363 } }
+						te_pa_ledger_add = { VERB = 363 KNOWN = 1 }
+					}
+					else_if = {
+						limit = { scope:te_pa_org_ledger_mv = { var:te_pa_org_verb = 364 } }
+						te_pa_ledger_add = { VERB = 364 KNOWN = 1 }
+					}
+					else = {
+						te_pa_ledger_add = { VERB = 365 KNOWN = 1 }
+					}
+				}
+				scope:te_pa_l_new ?= {
+					set_variable = { name = te_pa_l_why value = scope:te_pa_org_ledger_mv.var:te_pa_org_why }
+				}
+				remove_variable = te_pa_org_verb
+				if = {
+					limit = { scope:te_pa_home = { is_ai = no } }
+					save_scope_as = te_pa_note_mv
+					if = {
+						limit = { var:te_pa_org_to > var:te_pa_org_from }
+						scope:te_pa_home = { post_notification = te_pa_org_stage_up }
+					}
+					else = {
+						scope:te_pa_home = { post_notification = te_pa_org_stage_down }
+					}
+				}
+				# A1b (§ 8.5): the stage events go here, a player's popup at a rise to Underground (te_pa_org.1) or to Armed
+				# (te_pa_org.2), each naming the largest term, after the line and in place of the notice; an AI government
+				# answers by its quarter (§ 15). This is their one call site.
 			}
-			# A1b (§ 8.5): the stage events go here, a player's popup at a rise to Underground (te_pa_org.1) or to Armed
-			# (te_pa_org.2), each naming the largest term, after the line and in place of the notice; an AI government
-			# answers by its quarter (§ 15). This is their one call site.
 		}
+		te_pa_drop = { VAR = te_pa_stage_up_n }
+		te_pa_drop = { VAR = te_pa_stage_down_n }
 	}
-	te_pa_drop = { VAR = te_pa_stage_up_n }
-	te_pa_drop = { VAR = te_pa_stage_down_n }
 	remove_variable = te_pa_org_from
 	remove_variable = te_pa_org_to
 	remove_variable = te_pa_org_why
@@ -263,8 +279,8 @@ te_pa_org_stage_set = {
 #   - a fall from the open stages to Underground or below: half the open body passes to the secret network where that
 #     is more (cell at least 5, a first opening's seed), and the open body ends (its ceiling is 0 there);
 #   - a cell opening otherwise (the Vanguard flavor's at Militant): seeded at 5;
-#   - a return from hiding to the open stages: the open body reopens at half the network's strength, and the network
-#     halves;
+#   - a return from hiding to the open stages: the open body reopens at the larger of half the network's strength and
+#     its seed (10), and the network halves;
 #   - an armed wing opening: seeded at 5 for the Paramilitary's militia at Militant, at 10 at Armed, and named the first
 #     time; a rise to Armed where it was already open (the militia): at least 10;
 #   - a step down out of Armed where the wing is not open below it: the wing halves at once (its ceiling is 0 now, so it
@@ -292,7 +308,7 @@ te_pa_org_holdings_move = {
 			var:te_pa_org_from >= 3
 			var:te_pa_org_to <= 2
 		}
-		set_variable = { name = te_pa_org value = { value = te_pa_v_org min = te_pa_org_half_cell } }
+		set_variable = { name = te_pa_org value = { value = te_pa_v_org min = te_pa_org_half_cell min = te_pa_org_seed_org } }
 		if = {
 			limit = { te_pa_v_cell > 0 }
 			set_variable = { name = te_pa_cell value = te_pa_org_half_cell }
@@ -340,9 +356,26 @@ te_pa_org_holdings_move = {
 # Political movement scope, te_pa_org_quarter. Holding H (org, cell, arm), while it holds it: the strength module's step
 # (its ceiling, te_pa_<h>_ceiling_value, 0 outside its open stages; its upkeep in Funds, as secret spending while
 # te_pa_st_hidden holds it; a holding above its ceiling worn toward it; the next point's price). Worn or unpaid to 0, it
-# ends (te_pa_org_h_zero).
+# ends (te_pa_org_h_zero). The floor (the review of PR #2249): the organization's floored holding (te_pa_org_h_floored:
+# org while its open body is open, else cell, open at every stage where org is closed) never ends and never stands
+# below te_pa_org_h_floor (half org's seed, 5), before the step and after it, so no stage leaves an organization with
+# nothing it can buy back. The floor gives nothing above itself: a holding at or above it is the module's alone, and
+# 5 is below every reach's minimum (strength / 50, held to 0.2: § 21.1), so a floored holding does no more than an
+# empty one; it keeps the body alive, and its upkeep is still paid or missed.
 te_pa_org_h_quarter = {
 	if = {
+		limit = { te_pa_org_h_floored = { H = $H$ } }
+		if = {
+			limit = { te_pa_v_$H$ < te_pa_org_h_floor }
+			set_variable = { name = te_pa_$H$ value = te_pa_org_h_floor }
+		}
+		te_pa_strength_step = { H = $H$ }
+		if = {
+			limit = { te_pa_v_$H$ < te_pa_org_h_floor }
+			set_variable = { name = te_pa_$H$ value = te_pa_org_h_floor }
+		}
+	}
+	else_if = {
 		limit = { te_pa_v_$H$ > 0 }
 		te_pa_strength_step = { H = $H$ }
 		if = {
@@ -643,54 +676,63 @@ te_pa_org_row_secret = {
 # Self-checks (the organizations design § 18 A1, § 9.2; docs/testing/private-actors-playtest.md § Self-checks)
 # ---------------------------------------------------------------------------
 
-# Political movement scope, te_pa_org_stage_set by readings (WHY 1), te_pa_org_from and _to staged, the stage not yet
-# moved. org_stage_moves, once a game: OK when the readings and the line agree with the change: up, militancy at or
-# above the line it crossed and two readings counted; down, militancy below its own line less the margin, two readings
-# and the stage held a year.
-te_pa_org_selfcheck_stage = {
+# Political movement scope, te_pa_org_stage_set, a change of stage for any reason (te_pa_org_from, _to and _why
+# staged), called twice: before the stage moves (the readings, the lines and the holdings as they were) and after its
+# holdings have moved. A plain reading for the soak, not a self-check (no engine fact rests on it: the hysteresis'
+# arithmetic is pinned by test_pa_org.py's model): the first te_pa_org_stage_log_max changes in a game each write one
+# TE_ORG_STAGE line with the movement, its country, its archetype (te_pa_gen_org_arch), the stage from and to, the
+# reason (WHY), this quarter's militancy, the two readings' counts (up_n, down_n), the lines (the next stage's, and its
+# own less the margin) and each holding before and after (> between). The staged globals live only between the calls.
+te_pa_org_stage_log = {
 	if = {
-		limit = { NOT = { has_global_variable = te_pa_sc_org_stage_done } }
-		set_global_variable = { name = te_pa_sc_org_stage_done value = 1 }
-		set_global_variable = { name = te_pa_sc_org_stage_from value = var:te_pa_org_from }
-		set_global_variable = { name = te_pa_sc_org_stage_to value = var:te_pa_org_to }
-		set_global_variable = { name = te_pa_sc_org_stage_mil value = te_pa_v_mil }
-		set_global_variable = { name = te_pa_sc_org_stage_up value = te_pa_org_line_up_value }
-		set_global_variable = { name = te_pa_sc_org_stage_down value = te_pa_org_line_down_value }
-		set_global_variable = { name = te_pa_sc_org_stage_un value = te_pa_v_stage_up_n }
-		set_global_variable = { name = te_pa_sc_org_stage_dn value = te_pa_v_stage_down_n }
-		set_global_variable = { name = te_pa_sc_org_stage_held value = te_pa_org_stage_months }
-		set_global_variable = { name = te_pa_sc_org_stage_raw value = te_pa_org_mil_raw }
-		if = {
-			limit = {
-				OR = {
-					AND = {
-						var:te_pa_org_to > var:te_pa_org_from
-						te_pa_v_mil >= te_pa_org_line_up_value
-						te_pa_v_stage_up_n >= te_pa_org_up_readings
-					}
-					AND = {
-						var:te_pa_org_to < var:te_pa_org_from
-						te_pa_v_mil < te_pa_org_line_down_value
-						te_pa_v_stage_down_n >= te_pa_org_down_readings
-						te_pa_org_stage_months >= te_pa_org_hold_months
-					}
-				}
+		limit = { has_global_variable = te_pa_org_log_on }
+		set_global_variable = { name = te_pa_org_log_org_a value = te_pa_v_org }
+		set_global_variable = { name = te_pa_org_log_cell_a value = te_pa_v_cell }
+		set_global_variable = { name = te_pa_org_log_arm_a value = te_pa_v_arm }
+		save_scope_as = te_pa_org_log_mv
+		debug_log = "TE_ORG_STAGE n=[GetGlobalVariable('te_pa_org_log_n').GetValue|0] movement=[SCOPE.sPoliticalMovement('te_pa_org_log_mv').GetName] country=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] arch=[GetGlobalVariable('te_pa_org_log_arch').GetValue|0] from=[GetGlobalVariable('te_pa_org_log_from').GetValue|0] to=[GetGlobalVariable('te_pa_org_log_to').GetValue|0] why=[GetGlobalVariable('te_pa_org_log_why').GetValue|0] mil=[GetGlobalVariable('te_pa_org_log_mil').GetValue|1] up_n=[GetGlobalVariable('te_pa_org_log_un').GetValue|0] down_n=[GetGlobalVariable('te_pa_org_log_dn').GetValue|0] line_up=[GetGlobalVariable('te_pa_org_log_lu').GetValue|0] line_down=[GetGlobalVariable('te_pa_org_log_ld').GetValue|0] org=[GetGlobalVariable('te_pa_org_log_org_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_org_a').GetValue|1] cell=[GetGlobalVariable('te_pa_org_log_cell_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_cell_a').GetValue|1] arm=[GetGlobalVariable('te_pa_org_log_arm_b').GetValue|1]>[GetGlobalVariable('te_pa_org_log_arm_a').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_global_variable = te_pa_org_log_on
+		remove_global_variable = te_pa_org_log_arch
+		remove_global_variable = te_pa_org_log_from
+		remove_global_variable = te_pa_org_log_to
+		remove_global_variable = te_pa_org_log_why
+		remove_global_variable = te_pa_org_log_mil
+		remove_global_variable = te_pa_org_log_un
+		remove_global_variable = te_pa_org_log_dn
+		remove_global_variable = te_pa_org_log_lu
+		remove_global_variable = te_pa_org_log_ld
+		remove_global_variable = te_pa_org_log_org_b
+		remove_global_variable = te_pa_org_log_cell_b
+		remove_global_variable = te_pa_org_log_arm_b
+		remove_global_variable = te_pa_org_log_org_a
+		remove_global_variable = te_pa_org_log_cell_a
+		remove_global_variable = te_pa_org_log_arm_a
+	}
+	else_if = {
+		limit = {
+			OR = {
+				NOT = { has_global_variable = te_pa_org_log_n }
+				global_var:te_pa_org_log_n < te_pa_org_stage_log_max
 			}
-			debug_log = "TE_SELF_CHECK OK org_stage_moves from=[GetGlobalVariable('te_pa_sc_org_stage_from').GetValue|0] to=[GetGlobalVariable('te_pa_sc_org_stage_to').GetValue|0] mil=[GetGlobalVariable('te_pa_sc_org_stage_mil').GetValue|1] terms=[GetGlobalVariable('te_pa_sc_org_stage_raw').GetValue|1] line_up=[GetGlobalVariable('te_pa_sc_org_stage_up').GetValue|0] line_down=[GetGlobalVariable('te_pa_sc_org_stage_down').GetValue|0] up_n=[GetGlobalVariable('te_pa_sc_org_stage_un').GetValue|0] down_n=[GetGlobalVariable('te_pa_sc_org_stage_dn').GetValue|0] held=[GetGlobalVariable('te_pa_sc_org_stage_held').GetValue|0] (an organization's first stage change by its readings agrees with its line and its counts) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN org_stage_moves from=[GetGlobalVariable('te_pa_sc_org_stage_from').GetValue|0] to=[GetGlobalVariable('te_pa_sc_org_stage_to').GetValue|0] mil=[GetGlobalVariable('te_pa_sc_org_stage_mil').GetValue|1] terms=[GetGlobalVariable('te_pa_sc_org_stage_raw').GetValue|1] line_up=[GetGlobalVariable('te_pa_sc_org_stage_up').GetValue|0] line_down=[GetGlobalVariable('te_pa_sc_org_stage_down').GetValue|0] up_n=[GetGlobalVariable('te_pa_sc_org_stage_un').GetValue|0] down_n=[GetGlobalVariable('te_pa_sc_org_stage_dn').GetValue|0] held=[GetGlobalVariable('te_pa_sc_org_stage_held').GetValue|0] (the change disagrees with the line or the counts: a line read 0, a counter not kept, or the months held misread; fallback: write the line and the counts the change read to the record and read them in the row's hover) date=[TimeKeeper.GetCurrentDate.GetString]"
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_org_log_n } }
+			set_global_variable = { name = te_pa_org_log_n value = 0 }
 		}
-		debug_log_scopes = yes
-		remove_global_variable = te_pa_sc_org_stage_from
-		remove_global_variable = te_pa_sc_org_stage_to
-		remove_global_variable = te_pa_sc_org_stage_mil
-		remove_global_variable = te_pa_sc_org_stage_up
-		remove_global_variable = te_pa_sc_org_stage_down
-		remove_global_variable = te_pa_sc_org_stage_un
-		remove_global_variable = te_pa_sc_org_stage_dn
-		remove_global_variable = te_pa_sc_org_stage_held
-		remove_global_variable = te_pa_sc_org_stage_raw
+		change_global_variable = { name = te_pa_org_log_n add = 1 }
+		set_global_variable = { name = te_pa_org_log_on value = 1 }
+		set_global_variable = { name = te_pa_org_log_arch value = te_pa_gen_org_arch }
+		set_global_variable = { name = te_pa_org_log_from value = var:te_pa_org_from }
+		set_global_variable = { name = te_pa_org_log_to value = var:te_pa_org_to }
+		set_global_variable = { name = te_pa_org_log_why value = var:te_pa_org_why }
+		set_global_variable = { name = te_pa_org_log_mil value = te_pa_v_mil }
+		set_global_variable = { name = te_pa_org_log_un value = te_pa_v_stage_up_n }
+		set_global_variable = { name = te_pa_org_log_dn value = te_pa_v_stage_down_n }
+		set_global_variable = { name = te_pa_org_log_lu value = te_pa_org_line_up_value }
+		set_global_variable = { name = te_pa_org_log_ld value = te_pa_org_line_down_value }
+		set_global_variable = { name = te_pa_org_log_org_b value = te_pa_v_org }
+		set_global_variable = { name = te_pa_org_log_cell_b value = te_pa_v_cell }
+		set_global_variable = { name = te_pa_org_log_arm_b value = te_pa_v_arm }
 	}
 }
 
