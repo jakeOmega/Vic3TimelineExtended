@@ -32,7 +32,8 @@ definition it can name. It fails on:
     their people's share or homeland either); `change_pop_culture`, `change_pop_religion`, `move_pop`,
     `move_partial_pop`, `kill_population*` or `create_mass_migration`; a change of a law of a group that acts by kind
     of people (`copy_laws` included, and a law the audit cannot read); or a modifier that acts by kind of people,
-    added, removed or carried by an entity it starts (below);
+    added, removed or carried by an entity it starts (below); but where it decides only availability or price, a
+    read of its own organization's people is allowed (below);
 (c) in the organizations' own doing: a verb (the `te_pa_orgv_*` effects and what they reach) and every other of
     their effects a state action does not reach (their turn, a stage's change, the deed's verdict, a journal entry of
     theirs; #2262's review): an identity argument to `add_radicals*`, `add_loyalists*`, `kill_population*`,
@@ -58,6 +59,39 @@ definition it can name. It fails on:
 (d) A read of identity in a trigger or a value (the organization's own movement's homeland, its people's acceptance)
 is allowed outside a state action, and a verb may choose a state by its own movement's homeland (Disobedience,
 Parallel Administration): only the forms above fail.
+
+**Availability and price** (decided by the owner, 2026-12-02: "I think this is fair to allow, I think."): a state
+action may read its own organization's people where that decides only whether it can be taken or what the government
+pays, never whom or what its effect acts on or how hard. How the audit tells them apart, by position, not by name:
+
+- The gates (`gate_roots`): a scripted GUI's, button's, decision's or interaction's GATE_FIELDS (`is_shown`,
+  `is_valid`, `possible`, `ai_chance`, ...); an event's own `trigger` and an option's `trigger`,
+  `show_as_unavailable` and `ai_chance`; in the AI's own decision (`te_pa_org_ai_*` and STATE_NAMES) the limits of
+  an `if` / `else_if` / `else` chain every branch of which only takes actions (ACTION_PREFIXES, ACTION_NAMES) and
+  keeps its books; and the prices: the multiplier and term of a modifier every line of which is a cost (COST_TYPES:
+  authority, legitimacy, a group's approval), the `BY` handed to `te_pa_favor_set`, the value of `add_treasury`, and
+  the limits of a ladder every branch of which only adds or removes such a modifier (the literal multipliers a timed
+  modifier needs). A chain's limits decide every branch, the `else` too: one branch that does anything else makes
+  them all the effect's.
+- The state actions' reach is walked twice: with the gates (`bg`) and without them (`be`). What only the first
+  reaches decides availability or price alone and is held to the availability rule; what the second reaches is held
+  to (b), whatever else also reaches it (a value that is a price in one place and a size in another is a size). A
+  state action's own trigger or value (`te_pa_osa_*`) that another system outside the organizations' reach names
+  anywhere but in a gate stays under (b), with what it reaches.
+- The availability rule: an identity read passes only when its subject (`key = X`, or the block's `target` or
+  `this`) is an organization's own people: a `culture` or `religion` link of the scope that names the organization
+  the action acts on (ORG_ANCHOR: `scope:te_pa_act_firm`, `scope:te_pa_org_ev_mv`, the row's `var:te_pa_r_firm`), or
+  `culture` / `this.culture` / `prev.culture` in an iteration over the country's organizations (one testing
+  `te_pa_osa_is_org` or `te_pa_osa_live`). A named people fails here as everywhere (a), and so does a read whose
+  subject is anything else: another movement's or country's people, a bare saved scope or variable, the current
+  scope's own (`pop_acceptance`, a bare `culture` outside an iteration over organizations), an iteration
+  over cultures.
+
+What it cannot tell, and fails closed on: whether one of ORG_ANCHOR's scopes really holds the organization (A1b's
+names are trusted: review a new save of them); an `if` in an effect that is not the AI's decision or a price ladder
+(any branch inside an effect is the effect's, whatever it then does); a price handed on through a variable (the store
+is an effect's position); a cost type outside COST_TYPES; a gate field the lists do not name; and an event's
+descriptions (`triggered_desc`), which are text but not a gate.
 
 **Vanilla's definitions** (#2258): a call of a vanilla scripted effect, trigger or script value is followed into the
 snapshot with the same rules, carrying the call's arguments; a vanilla definition whose file the mod replaces (same
@@ -196,6 +230,39 @@ SLOT_KEY = re.compile(r"^te_pa_mai(?:\d+|\$[A-Za-z0-9_]+\$)_who$")
 # included). No script may read one (`a_display`): only loc and the GUI do, so a copy never selects anyone.
 DISPLAY_KEYS = ("te_pa_l_who", "te_pa_r_who")
 DISPLAY_WORD = re.compile(r"(?<![A-Za-z0-9_])te_pa_[lr]_who(?![A-Za-z0-9_])")
+# Availability and price (the owner, 2026-12-02: "I think this is fair to allow, I think."): a state action may read
+# its own organization's people where that decides only whether it can be taken or what the government pays, never
+# whom or what its effect acts on. The positions that decide availability (GATE_*), the price sites (PRICE_*), and the
+# AI's own decisions (AI_DECISION_*) are found by `gate_roots`; what they reach and nothing else reaches is held to the
+# availability rule (`_own_people_read`) instead of rule (b).
+# A scripted GUI's, a button's, a decision's or an interaction's fields that decide whether it shows or can be taken,
+# and whether the AI takes it
+GATE_FIELDS = {"is_shown", "is_valid", "ai_is_valid", "possible", "potential", "visible", "ai_chance", "ai_will_do",
+               "ai_potential"}
+# An event's own trigger, and an option's
+EVENT_GATES = {"trigger"}
+OPTION_GATES = {"trigger", "show_as_unavailable", "ai_chance"}
+# A price: a modifier every line of which is one of these (the government's authority, legitimacy, a group's approval:
+# what the actions of § 10.5 cost), its multiplier and its term; the Favor a call of te_pa_favor_set moves; the money
+# `add_treasury` moves. A modifier with any other line is an effect, and its multiplier the size of one.
+COST_TYPES = {"country_authority_cost_add", "country_legitimacy_base_add", "interest_group_approval_add"}
+PRICE_MODIFIER_ARGS = {"multiplier", "days", "months", "years"}
+PRICE_ARGS = {"te_pa_favor_set": {"BY"}}
+PRICE_EFFECTS = {"add_treasury"}
+# The AI government's own decision: its effects (`te_pa_org_ai_*`, the AI's half of the state's actions, and the two
+# STATE_NAMES) branch on what to do; a branch whose body only takes actions (ACTION_PREFIXES, ACTION_NAMES) and keeps
+# its books decides availability, and its limit is a gate. An iterator's limit or order there chooses whom: an effect.
+AI_DECISION_PREFIXES = ("te_pa_org_ai_",)
+ACTION_PREFIXES = ("te_pa_osa_", "te_pa_ofv_", "te_pa_org_ai_")
+ACTION_NAMES = ("te_pa_set_posture",)
+BOOKKEEPING = {"set_variable", "remove_variable", "te_pa_drop", "set_suppression", "custom_tooltip", "text"}
+# The organization a state action, its event or its row names: the read of its people goes through one of these
+# (`scope:te_pa_act_firm.culture`, `scope:te_pa_org_ev_mv.religion`, `scope:te_pa_row.var:te_pa_r_firm.culture`), or
+# through `this` / `prev` in an iteration over the country's organizations (a price summed over them).
+ORG_ANCHOR = re.compile(r"^(?:scope:(?:te_pa_act_firm|te_pa_org_ev_mv)|(?:scope:te_pa_row\.)?var:te_pa_r_firm)"
+                        r"\.(?:culture|religion)$")
+ORG_ITER = re.compile(r"^(?:every|any|random|ordered)_political_movement$")
+ORG_TESTS = ("te_pa_osa_is_org", "te_pa_osa_live")
 # (c) the tests that take a culture or religion: in a verb, one may compare only with its own movement's people or
 # the iterated pop's (a link through culture or religion), never with a bare saved scope or variable, which may hold
 # any people at all
@@ -427,6 +494,8 @@ class AuditResult(_AuditResult):
     vanilla_read: int = 0
     modifiers_read: int = 0
     entities_read: int = 0
+    # definitions a state action reaches for its availability or price alone, read under that rule
+    gates_read: int = 0
     law_groups: dict = field(default_factory=dict)
     # a flag is reviewed only by an entry of OWNER_ALLOWED (`apply_reviewed`), never by a comment in script
 
@@ -487,6 +556,16 @@ def walk(nodes, ancestors=()):
         yield n, ancestors
         if isinstance(n.value, list):
             yield from walk(n.value, ancestors + (n,))
+
+
+def walk_skip(nodes, skip: set, ancestors=()):
+    """`walk` without the nodes whose ids are in `skip`, or what they hold."""
+    for n in nodes:
+        if id(n) in skip:
+            continue
+        yield n, ancestors
+        if isinstance(n.value, list):
+            yield from walk_skip(n.value, skip, ancestors + (n,))
 
 
 def _words(nodes) -> set[str]:
@@ -1088,7 +1167,7 @@ def _event_ids(n: Node) -> list[str]:
 
 def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None = None,
           engine: set[str] | None = None, seeds=(), into: Reach | None = None,
-          entities: EntityTable | None = None) -> Reach:
+          entities: EntityTable | None = None, gates=None) -> Reach:
     """Every definition the roots reach. A call is followed with its arguments put in for the callee's `$X$` names
     (so a dispatch through a parameter, `$DO$ = { ... }`, reaches what it names); an event an effect fires is followed;
     a name still built from a parameter no argument resolves is followed to every definition it can name. A call into
@@ -1097,7 +1176,9 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
     followed: each is returned in `unresolved`. `seeds` are further (definition, arguments) to start from (a call
     from outside the reach, with its arguments), walked on into `into` where given. With `entities`, an entity an
     effect starts (ENTITY_STARTS: a journal entry, a decree, a trait, ...) is followed as a definition, and one that
-    cannot be read is returned in `unresolved`."""
+    cannot be read is returned in `unresolved`. With `gates` (`gate_roots` bound to the run's tables), what decides
+    only availability or price is left out (the effects' reach of the state's actions): each gate's block, and a price
+    handed to the cost machinery (PRICE_ARGS) as an argument."""
     callable_names = {n for n, (k, _f, _d) in defs.items() if k in ("effect", "trigger", "value", "event")}
     sorted_callable = sorted(callable_names)
     events = {n.split("#")[0] for n, (k, _f, _d) in defs.items() if k == "event"}
@@ -1134,7 +1215,8 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
         _kind, rel, node = defs[name]
         body = node.value
         nodes = body if isinstance(body, list) else [Node("value", "=", body, node.line)]
-        for n, _anc in walk(nodes):
+        skip = gates(name, _kind, nodes, argd) if gates is not None and isinstance(body, list) else set()
+        for n, _anc in walk_skip(nodes, skip):
             # an event's, a button's or a journal entry's own fields (`hidden = yes`, `can_revolution_inherit = yes`,
             # `complete = { NOT = { ... } }`) are not calls; what their blocks hold is
             field = not _anc and _kind in ("event", "sgui", "je")
@@ -1165,8 +1247,9 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
                     if w2 in callable_names:
                         call_args = ()
                         if is_key and isinstance(n.value, list):
-                            call_args = tuple(sorted((c.key, _subst(c.value, argd)) for c in n.value
-                                                     if c.key and isinstance(c.value, str)))
+                            priced = PRICE_ARGS.get(w2, set()) if gates is not None else set()
+                            call_args = tuple(sorted((c.key, "0" if c.key in priced else _subst(c.value, argd))
+                                                     for c in n.value if c.key and isinstance(c.value, str)))
                         follow(w2, call_args, name, rel, n.line, site)
                     elif (engine is not None and "$" in w and is_key and w2 not in engine
                           and w2 not in CONTROL_KEYS and not w2.isupper() and not re.search(r"[:.@]", w2)
@@ -1412,14 +1495,166 @@ def _law_of(value) -> str | None:
     return None
 
 
+def _cost_modifier(name: str | None, statics: dict) -> bool:
+    """Whether a static modifier is a price: every copy's every line one of COST_TYPES."""
+    copies = statics.get(name or "")
+    return bool(copies) and all(lines and all(ln in COST_TYPES for ln in lines) for _src, lines in copies)
+
+
+def _price_only(n: Node, statics: dict, argd: dict) -> bool:
+    """Whether a block's statements only charge a price: a cost modifier added or removed (COST_TYPES), wrapped in a
+    tooltip or a hidden effect, or a further branch of the same (a ladder of literal multipliers by a price's size,
+    the form a timed modifier needs: te_pa_sa_backers_apply's)."""
+    for c in n.value if isinstance(n.value, list) else []:
+        if c.key == "limit":
+            continue
+        if c.key in MODIFIER_EFFECTS + REMOVE_MODIFIER_EFFECTS or c.key == "remove_modifier_if_exists_effect":
+            names = [c.value] if isinstance(c.value, str) else [x.value for x in c.value
+                                                                 if x.key in ("name", "MODIFIER")]
+            if not names or not all(_cost_modifier(_subst(x, argd), statics) for x in names):
+                return False
+        elif c.key in ("if", "else_if", "else", "hidden_effect", "custom_tooltip") and isinstance(c.value, list):
+            if not _price_only(c, statics, argd):
+                return False
+        elif c.key not in ("text", "custom_tooltip"):
+            return False
+    return True
+
+
+def _action_only(n: Node, defs: dict) -> bool:
+    """Whether an AI branch's body only takes actions (ACTION_PREFIXES, ACTION_NAMES) and keeps its books
+    (BOOKKEEPING, saved scopes), in any scope it moves to."""
+    for c in n.value if isinstance(n.value, list) else []:
+        k = c.key or ""
+        if k == "limit" or k in SAVE_SCOPE:
+            continue
+        if k in BOOKKEEPING:
+            if any(_has_identity_link(w) for w in _value_text(c)):
+                return False
+            continue
+        if k in defs and defs[k][0] == "effect" and (k.startswith(ACTION_PREFIXES) or k in ACTION_NAMES):
+            continue
+        if isinstance(c.value, list) and (k in ("if", "else_if", "else", "hidden_effect") or k.startswith(
+                ("scope:", "var:")) or k in ("root", "owner", "prev", "this")):
+            if not _action_only(c, defs):
+                return False
+            continue
+        return False
+    return True
+
+
+def gate_roots(name: str, kind: str, nodes, argd: dict, statics: dict, defs: dict) -> set[int]:
+    """The ids of the nodes of one definition that decide only availability or price: a button's, a decision's or an
+    interaction's GATE_FIELDS; an event's trigger and an option's OPTION_GATES; a price (a cost modifier's multiplier
+    and term, PRICE_ARGS' arguments, PRICE_EFFECTS, the limits of a ladder every branch of which, `else` included,
+    only charges a price); and in the AI's own decision (AI_DECISION_PREFIXES, STATE_NAMES) the limits of an `if` /
+    `else_if` / `else` chain every branch of which only takes actions."""
+    out: set[int] = set()
+    base = name.split("#")[0]
+    if kind == "sgui":
+        out |= {id(n) for n in nodes if n.key in GATE_FIELDS}
+    if kind == "event":
+        for n in nodes:
+            if n.key in EVENT_GATES:
+                out.add(id(n))
+            elif n.key == "option" and isinstance(n.value, list):
+                out |= {id(c) for c in n.value if c.key in OPTION_GATES}
+    ai = base.startswith(AI_DECISION_PREFIXES) or base in STATE_NAMES
+
+    def chains(block) -> None:
+        # an `if` and the `else_if`s and `else` after it are one choice: the limits decide every branch, so they are a
+        # gate only when every branch charges a price alone or, in the AI's decision, takes actions alone (an `if`
+        # that charges a price with an `else` that radicalizes branches the effect on the people)
+        chain: list = []
+        for c in [*block, None]:
+            if c is not None and c.key in ("else_if", "else") and chain:
+                chain.append(c)
+                continue
+            if chain and all(isinstance(m.value, list) and (_price_only(m, statics, argd) or (
+                    ai and _action_only(m, defs))) for m in chain):
+                out.update(id(x) for m in chain for x in m.value if x.key == "limit")
+            chain = [c] if c is not None and c.key == "if" else []
+
+    chains(nodes)
+    for n, _anc in walk_skip(nodes, out):
+        if not isinstance(n.value, list) and n.key not in PRICE_EFFECTS:
+            continue
+        if isinstance(n.value, list):
+            chains(n.value)
+        if n.key in MODIFIER_EFFECTS and isinstance(n.value, list):
+            names = [_subst(c.value, argd) for c in n.value if c.key == "name" and isinstance(c.value, str)]
+            if names and all(_cost_modifier(x, statics) for x in names):
+                out |= {id(c) for c in n.value if c.key in PRICE_MODIFIER_ARGS}
+        elif _subst(n.key or "", argd) in PRICE_ARGS and isinstance(n.value, list):
+            out |= {id(c) for c in n.value if c.key in PRICE_ARGS[_subst(n.key, argd)]}
+        elif n.key in PRICE_EFFECTS:
+            out.add(id(n))
+    return out
+
+
+def outside_uses(defs, vanilla: set[str], others, candidates: set[str], inside: set[str], gates) -> set[str]:
+    """The `candidates` (a state action's own triggers and values that its buttons, events and effects reach for
+    availability or price alone) that a definition outside the organizations' reach (`inside`), or a file outside the
+    definitions (an on-action), names anywhere but in what decides availability or price (`gates`): another system's
+    effect that reads the same value as a size or a selection. The customizable localization, which picks text, is not
+    one."""
+    out: set[str] = set()
+    if not candidates:
+        return out
+    items = [(name, kind, node.value) for name, (kind, _rel, node) in defs.items()
+             if name not in vanilla and name not in inside and isinstance(node.value, list)]
+    items += [(None, None, [top]) for rel, tops in others
+              if not rel.replace("\\", "/").startswith("common/customizable_localization") for top in tops]
+    for name, kind, body in items:
+        skip = gates(name, kind, body, {}) if name else set()
+        for n, _anc in walk_skip(body, skip):
+            for w in (n.key, n.value if isinstance(n.value, str) else None):
+                if w in candidates:
+                    out.add(w)
+    return out
+
+
+def _org_people(value: str, anc) -> bool:
+    """Whether a value is an organization's own people: a culture or religion link of ORG_ANCHOR's scopes (the
+    organization the action acts on), or `culture` / `this.culture` / `prev.culture` (one scope below) in an iteration
+    over the country's organizations (its limit, or an `any_`'s own body, testing te_pa_osa_is_org or
+    te_pa_osa_live): each organization's own people in turn, never a movement that is not one."""
+    if not isinstance(value, str):
+        return False
+    if ORG_ANCHOR.match(value):
+        return True
+    for a in reversed(anc):
+        if a.key and ORG_ITER.match(a.key):
+            # an effect's or a value's iterator tests in its `limit`; a trigger's `any_` in its own body
+            tests = _limit_of(a) or (a.value if a.key.startswith("any_") and isinstance(a.value, list) else [])
+            if any(c.key in ORG_TESTS and c.value == "yes" for c in _conjuncts(tests)):
+                return _own_identity(anc, a, value)
+            return False
+    return False
+
+
+def _own_people_read(n: Node, anc) -> bool:
+    """Whether an identity read tests the acting organization's own people (§ 13.4 (b), availability and price): its
+    subject (`key = X`, or a block's `target`, `this` or bare value) is each `_org_people`. A read with no such
+    subject (`pop_acceptance < 40`, an iterator over cultures, a scope moved into a culture) cannot be told to be the
+    organization's, and fails."""
+    subjects = [n.value] if isinstance(n.value, str) else [c.value for c in n.value
+                                                           if c.key in ("target", "this", None)
+                                                           and isinstance(c.value, str)]
+    return bool(subjects) and all(_org_people(v, anc) for v in subjects)
+
+
 def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str], laws: set[str], *,
-                     state: bool, verb: bool, ctx: dict | None = None) -> list[Flag]:
-    """The flags of one definition. `state`: reached from a state action, rule (b); `verb`: the organizations' own
-    doing (a verb, and every other of their effects but a state action's: their turn, a stage's change, the deed's
-    verdict), rule (c). `ctx` holds the definitions (`defs`), the scripted triggers' names (`triggers`) and the scopes
-    saved on a pop (`pop_saved`), for the reading of what chooses an act's people."""
+                     state: bool, verb: bool, ctx: dict | None = None, gate: bool = False) -> list[Flag]:
+    """The flags of one definition. `state`: reached from a state action's effect, rule (b), its gates
+    (`ctx["gates"]`, gate_roots) held to the availability rule; `gate`: reached from a state action's availability or
+    price alone, the availability rule throughout; `verb`: the organizations' own doing (a verb, and every other of
+    their effects but a state action's: their turn, a stage's change, the deed's verdict), rule (c). `ctx` holds the
+    definitions (`defs`), the scripted triggers' names (`triggers`) and the scopes saved on a pop (`pop_saved`), for
+    the reading of what chooses an act's people."""
     flags: list[Flag] = []
     pop_saved = ctx["pop_saved"] if ctx else set()
+    gate_ids = ctx["gates"](name, kind, node.value, {}) if state and ctx and ctx.get("gates") else set()
     who = "a verb or another of the organizations' effects"
 
     def flag(n: Node, rule: str, msg: str):
@@ -1458,16 +1693,28 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
             if holder in IDENTITY_LINKS or _has_identity_link(holder) or "culture" in holder or "religion" in holder \
                     or LITERAL.search(holder):
                 flag(n, "a_stored", f"a culture or religion saved as a scope inside `{holder}`")
-        # (b) a state action: no reading of or argument by a kind of people at all
-        if state:
-            if n.key in IDENTITY_ARGS or (n.key and IDENTITY_NAME.search(n.key) and not n.key.startswith("te_")):
-                flag(n, "b_arg", f"a culture, religion, homeland or acceptance reading in a state action, `{n.key}`")
+        # (b) a state action: no reading of or argument by a kind of people at all, but where it decides only
+        # availability or price, a read of its own organization's people (the owner, 2026-12-02)
+        if state or gate:
+            gated = gate or id(n) in gate_ids or any(id(a) in gate_ids for a in anc)
+            reads = n.key in IDENTITY_ARGS or (n.key and IDENTITY_NAME.search(n.key) and not n.key.startswith("te_"))
+            where = ("in what decides a state action's availability or price, which may read only its own "
+                     "organization's people (`scope:te_pa_act_firm.culture`, `scope:te_pa_org_ev_mv.religion`, "
+                     "`scope:te_pa_row.var:te_pa_r_firm.culture`) as a trigger's argument") if gated else \
+                "in a state action"
+            parent_read = bool(anc) and (anc[-1].key in IDENTITY_ARGS or bool(
+                anc[-1].key and IDENTITY_NAME.search(anc[-1].key) and not anc[-1].key.startswith("te_")))
+            if reads:
+                if not (gated and _own_people_read(n, anc)):
+                    flag(n, "b_arg", f"a culture, religion, homeland or acceptance reading {where}, `{n.key}`")
             elif isinstance(n.value, str) and _has_identity_link(n.value) and not (
-                    n.key == "value" and anc and _display_store(anc[-1])):
-                # (a display copy is kept for the text, wherever the ledger or the row is written)
-                flag(n, "b_arg", f"a value read through a culture or religion link in a state action, "
+                    n.key == "value" and anc and _display_store(anc[-1])) and not (
+                    gated and (parent_read or _org_people(n.value, anc))):
+                # (a display copy is kept for the text, wherever the ledger or the row is written; in a gate, the
+                # read that holds this value decides)
+                flag(n, "b_arg", f"a value read through a culture or religion link {where}, "
                                  f"`{n.key} = {n.value}`")
-            if n.key and n.key.startswith(STATE_FORBIDDEN):
+            if state and n.key and n.key.startswith(STATE_FORBIDDEN):
                 flag(n, "b_effect", f"`{n.key}` in a state action: it acts on a kind of people, not the organization")
         # a law changed: (b) in a state action, (c) by the organizations' own script (nothing in the design changes a
         # law from an organization's effect; one of a group that acts by kind would be the same act)
@@ -1817,8 +2064,19 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     runs = {}
     others = other_files(mod_path)
     index = call_index(defs, vanilla, others)
-    for label, rs in (("all", roots), ("b", state_roots), ("c", verb_roots)):
-        run = runs[label] = reach(defs, rs, vanilla=vanilla, patterns=patterns, engine=engine, entities=entities)
+
+    def gates(name, kind, nodes, argd):
+        return gate_roots(name, kind, nodes, argd, statics, defs)
+
+    # "b": everything a state action reaches, its own scripted triggers and values among the roots; "bg": what its
+    # buttons, events and effects reach, in any position; "be": the same with their availability and price left out.
+    # A definition in "bg" but not "be" decides availability or price alone; a state action's own trigger or value
+    # that no button, event or effect reaches (one another system reads) stays a state action's, under rule (b).
+    effect_roots = [n for n in state_roots if defs[n][0] not in ("trigger", "value")]
+    for label, rs, gate_fn in (("all", roots, None), ("b", state_roots, None), ("bg", effect_roots, None),
+                               ("be", effect_roots, gates), ("c", verb_roots, None)):
+        run = runs[label] = reach(defs, rs, vanilla=vanilla, patterns=patterns, engine=engine, entities=entities,
+                                  gates=gate_fn)
         # a root event, scripted GUI, button, decision or journal entry is read even when nothing calls it
         for r in rs:
             if defs[r][0] in ("event", "sgui", "je"):
@@ -1833,24 +2091,37 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
                 break
             done |= seeds
             reach(defs, (), vanilla=vanilla, patterns=patterns, engine=engine, seeds=seeds, into=run,
-                  entities=entities)
+                  entities=entities, gates=gate_fn)
     reached = {n for n in runs["all"].names if n not in vanilla}
     state_reached = {n for n in runs["b"].names if n not in vanilla}
+    # reached by a state action's availability or price alone: the availability rule (the owner, 2026-12-02). A state
+    # action's own trigger or value (`te_pa_osa_*`, a root by its name before this rule) that another system names as
+    # a size or a selection stays under rule (b), with all it reaches (the price's side door); a definition of another
+    # prefix another system reads is that system's, as it was
+    inside = reached | state_reached | {n for n in runs["c"].names if n not in vanilla}
+    gate_only = {n for n in runs["bg"].names - runs["be"].names if n not in vanilla}
+    own_roots = {r.split("#")[0] for r in state_roots if defs[r][0] in ("trigger", "value")}
+    used = outside_uses(defs, vanilla, others, {n.split("#")[0] for n in gate_only} & own_roots, inside, gates)
+    if used:
+        reach(defs, sorted(c for u in used for c in [u, *_copies(defs, u)]), vanilla=vanilla, patterns=patterns,
+              engine=engine, into=runs["be"], entities=entities, gates=gates)
+        gate_only = {n for n in runs["bg"].names - runs["be"].names if n not in vanilla}
+    state_effect = state_reached - gate_only
     verb_reached = {n for n in runs["c"].names if n not in vanilla}
     # (c) binds the organizations' own doing: a verb, and every other of their effects a state action does not reach
     # (their turn, a stage's change, the deed's verdict), #2262's review
     own = verb_reached | (reached - state_reached)
     ctx = {"defs": defs, "triggers": {n for n, (k, _f, _d) in defs.items() if k == "trigger"},
            "law_why": {law: f"{group_of[law]}, {law_groups[group_of[law]]}" for law in laws},
-           "pop_saved": _pop_saved(defs, runs["all"].names | runs["b"].names | runs["c"].names)}
-    result = AuditResult(roots=len(roots), law_groups=law_groups)
+           "pop_saved": _pop_saved(defs, runs["all"].names | runs["b"].names | runs["c"].names), "gates": gates}
+    result = AuditResult(roots=len(roots), law_groups=law_groups, gates_read=len(gate_only))
     for name in sorted(reached | state_reached | verb_reached):
         kind, rel, node = defs[name]
         result.definitions_read += 1
         if not isinstance(node.value, list):
             node = Node(node.key, node.op, [Node("value", "=", node.value, node.line)], node.line)
-        found = check_definition(name, kind, rel, node, keys, laws, state=name in state_reached,
-                                 verb=name in own, ctx=ctx)
+        found = check_definition(name, kind, rel, node, keys, laws, state=name in state_effect,
+                                 verb=name in own, ctx=ctx, gate=name in gate_only)
         if kind == "entity":
             # an entity's flag names the action that started it
             starts = sorted(entities.started_by.get(name.split("#")[0], ()))
@@ -1867,14 +2138,15 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     result.vanilla_read = len({name for name, _site in pairs})
     checked: dict = {}
     for (name, site), labels in sorted(pairs.items(), key=lambda p: (p[0][0], str(p[0][1]))):
-        state, verb = "b" in labels, "c" in labels or labels == {"all"}
-        if (name, state, verb) not in checked:
+        gate = "bg" in labels and "be" not in labels
+        state, verb = "b" in labels and not gate, "c" in labels or labels == {"all"}
+        if (name, state, verb, gate) not in checked:
             kind, vrel, node = defs[name]
             if not isinstance(node.value, list):
                 node = Node(node.key, node.op, [Node("value", "=", node.value, node.line)], node.line)
-            checked[(name, state, verb)] = check_definition(name, kind, vrel, node, keys, laws, state=state,
-                                                            verb=verb, ctx=ctx)
-        for f in checked[(name, state, verb)]:
+            checked[(name, state, verb, gate)] = check_definition(name, kind, vrel, node, keys, laws, state=state,
+                                                                  verb=verb, ctx=ctx, gate=gate)
+        for f in checked[(name, state, verb, gate)]:
             result.flags.append(_through(site, name, defs[name][1], f))
     # what cannot be followed into vanilla fails closed
     for run in runs.values():
@@ -1951,7 +2223,8 @@ def render(result: AuditResult) -> str:
     head = ("pa_identity_audit: Organizations' verbs may select by acceptance status; nothing may select by a named "
             "culture or religion.")
     coverage = (f"{result.definitions_read} definitions read from {result.roots} roots, {result.vanilla_read} of "
-                f"vanilla's, {result.modifiers_read} static modifiers, {result.entities_read} entities started")
+                f"vanilla's, {result.modifiers_read} static modifiers, {result.entities_read} entities started, "
+                f"{result.gates_read} read as a state action's availability or price alone")
     if not result.flags and not result.stale:
         return f"{head} No flag ({coverage})."
     lines = [f"{head} {len(result.unreviewed)} flag(s), {len(result.exemptions)} reviewed ({coverage}); no comment "
@@ -1990,6 +2263,8 @@ def render_report(result: AuditResult, reviewed: tuple[dict, ...] | None = None)
             f"- static modifiers read (added by a state action or the organizations' own script): "
             f"{result.modifiers_read}",
             f"- entities started (a journal entry, a decree, a trait, ...): {result.entities_read}",
+            f"- definitions a state action reaches for its availability or price alone (an organization's own people "
+            f"may be read there): {result.gates_read}",
             f"- flags: {len(result.unreviewed)}", f"- reviewed: {len(result.exemptions)}", "",
             "## Law groups that act by kind of people", ""]
     for group, why in sorted(result.law_groups.items()):
@@ -2005,6 +2280,7 @@ def regenerate(mod_state=None) -> dict:
     write_text(os.path.join(mod_path, "docs", "engine", "pa_identity_report.md"), render_report(result))
     out = {"roots": result.roots, "definitions_read": result.definitions_read, "vanilla_read": result.vanilla_read,
            "modifiers_read": result.modifiers_read, "entities_read": result.entities_read,
+           "gates_read": result.gates_read,
            "total_flags": len(result.flags), "unreviewed": len(result.unreviewed),
            "exempted": len(result.exemptions)}
     if result.stale:

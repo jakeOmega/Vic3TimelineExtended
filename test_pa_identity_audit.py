@@ -12,9 +12,11 @@ a citizenship law; in a verb an identity argument or a removal outside the accep
 bounds), reached through a helper or an event as well as at a root, and each evasion of the first version its review
 found (PR #2249); it passes a fixture of each allowed form (a read in a trigger, an identity from the iterated pop in
 the engine's own scopes, a verb's selection by acceptance, a state action's general form, the lines at their bounds)
-and of each form the over-firing battery of 2026-12-02 found it wrongly flagged; the reviewed list (OWNER_ALLOWED, the
-owner's word of 2026-12-02) lets only a whole, live entry through; the repository passes; and its registry entry takes
-no comment and fails CI.
+and of each form the over-firing battery of 2026-12-02 found it wrongly flagged; a state action may read its own
+organization's people for its availability or price (the owner's decision of 2026-12-02), each allowed form passing and
+its nearest neighbour (the read in the effect, a price also read as a size, a named people, another's people) failing;
+the reviewed list (OWNER_ALLOWED, the owner's word of 2026-12-02) lets only a whole, live entry through; the repository
+passes; and its registry entry takes no comment and fails CI.
 
 Run: .venv/bin/python -m pytest test_pa_identity_audit.py -q
 """
@@ -598,6 +600,435 @@ EXPECTED_LEGIT_LIMITS = {
     ("te_pa_org_ll_je", "v_unresolved"),
     ("te_pa_org.941", "v_unresolved"),
 }
+
+# The availability-and-price rule (the owner, 2026-12-02, asked whether a government action may read an organization's
+# own people when deciding only its availability or price, and never whom it affects: "I think this is fair to allow,
+# I think."). AVAIL: each allowed form, as a slice C builder would write it (A01 to A13 in its comments); AVAIL_NEAR:
+# each one's nearest forbidden neighbour (N01 to N18), and the flags each raises.
+
+# Stubs the fixtures call: a state action, the AI's bookkeeping, the Favor setter, the organization's tests.
+AVAIL_STUBS = {
+    "common/scripted_effects/av_stubs.txt": """
+te_pa_osa_av_terms = { set_variable = te_pa_osa_av_terms_done }
+te_pa_org_ai_took = { scope:te_pa_home = { set_variable = { name = te_pa_osa_ai_done value = 1 } } }
+te_pa_favor_set = { change_variable = { name = te_pa_favor add = $BY$ } set_variable = { name = te_pa_fv_why value = 1 } }
+te_pa_set_posture = { set_variable = { name = te_pa_posture value = $POSTURE$ } }
+""",
+    "common/scripted_triggers/av_stubs.txt": """
+te_pa_osa_is_org = { has_variable = te_pa_init }
+te_pa_osa_live = { has_variable = te_pa_init }
+te_pa_osa_can_terms = { has_variable = te_pa_init }
+""",
+    "common/static_modifiers/av_modifiers.txt": """
+te_pa_osa_av_ban_auth = { icon = gfx/x.dds country_authority_cost_add = 50 }
+te_pa_osa_av_ban_legit = { icon = gfx/x.dds country_legitimacy_base_add = -1 }
+te_pa_osa_av_backers = { icon = gfx/x.dds interest_group_approval_add = -1 }
+te_pa_osa_av_protected = { icon = gfx/x.dds state_construction_mult = 0.05 }
+te_pa_osa_av_unrest = { icon = gfx/x.dds state_construction_mult = -0.1 }
+""",
+}
+
+AVAIL = {
+    **AVAIL_STUBS,
+    "common/scripted_effects/av_effects.txt": """
+# A01 the Ban's authority surcharge: a cost modifier on the government, its multiplier the price
+te_pa_osa_av_ban = {
+	save_scope_as = te_pa_act_firm
+	set_variable = te_pa_org_banned
+	scope:te_pa_home = {
+		remove_modifier = te_pa_osa_av_ban_auth
+		add_modifier = { name = te_pa_osa_av_ban_auth days = 730 multiplier = te_pa_osa_av_majority_mult }
+	}
+}
+# A02 the same price as a ladder of literal multipliers (a timed modifier must not read a saved scope later)
+te_pa_osa_av_ban_ladder = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_av_ban_auth }
+		if = {
+			limit = { scope:te_pa_act_firm = { te_pa_osa_av_majority = yes } }
+			add_modifier = { name = te_pa_osa_av_ban_auth days = 730 multiplier = 2 }
+		}
+		else = {
+			add_modifier = { name = te_pa_osa_av_ban_auth days = 730 }
+		}
+	}
+}
+remove_modifier_if_exists_effect = { remove_modifier = $MODIFIER$ }
+# A08 a Favor price, A09 a money price
+te_pa_osa_av_request = {
+	save_scope_as = te_pa_act_firm
+	te_pa_favor_set = { BY = te_pa_osa_av_favor_price WHY = spent }
+	scope:te_pa_home = { add_treasury = te_pa_osa_av_money_price }
+}
+# A10 a price summed over the country's organizations, at the one refresh site
+te_pa_osa_av_refresh = {
+	remove_modifier = te_pa_osa_av_ban_legit
+	add_modifier = { name = te_pa_osa_av_ban_legit multiplier = te_pa_osa_av_bans_weight }
+}
+te_pa_osa_av_ban_refresh = { scope:te_pa_home = { te_pa_osa_av_refresh = yes } }
+# A04 an AI that weighs Offer Terms by the standing of the organization's people; A13 its posture by the same
+te_pa_org_ai_quarter = {
+	save_scope_as = te_pa_home
+	every_political_movement = {
+		limit = { te_pa_osa_live = yes }
+		te_pa_org_ai_av_armed = yes
+		te_pa_org_ai_av_posture = yes
+	}
+}
+te_pa_org_ai_av_armed = {
+	save_scope_as = te_pa_act_firm
+	if = {
+		limit = {
+			te_pa_osa_can_terms = yes
+			scope:te_pa_home = {
+				any_scope_state = { state_cultural_acceptance = { target = scope:te_pa_act_firm.culture value < 40 } }
+			}
+		}
+		te_pa_osa_av_terms = yes
+		te_pa_org_ai_took = yes
+	}
+}
+te_pa_org_ai_av_posture = {
+	save_scope_as = te_pa_act_firm
+	if = {
+		limit = { scope:te_pa_home = { religion_percent_country = { target = scope:te_pa_act_firm.religion value > 0.5 } } }
+		te_pa_set_posture = { POSTURE = 1 }
+	}
+	else = {
+		te_pa_set_posture = { POSTURE = 0 }
+	}
+}
+""",
+    "common/scripted_triggers/av_triggers.txt": """
+# A07 a button's helper read only where it decides whether the button shows
+te_pa_osa_av_in_homeland = {
+	scope:te_pa_state ?= { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
+}
+te_pa_osa_av_majority = {
+	scope:te_pa_home = {
+		any_scope_state = {
+			state_region = { is_homeland = scope:te_pa_act_firm.culture }
+			culture_percent_state = { target = scope:te_pa_act_firm.culture value >= 0.5 }
+		}
+	}
+}
+""",
+    "common/script_values/av_values.txt": """
+te_pa_osa_av_majority_mult = {
+	value = 1
+	if = { limit = { te_pa_osa_av_majority = yes } add = 1 }
+}
+te_pa_osa_av_favor_price = {
+	value = -10
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } add = -10 }
+}
+te_pa_osa_av_money_price = {
+	value = -1000
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } multiply = 2 }
+}
+te_pa_osa_av_bans_weight = {
+	value = 0
+	every_political_movement = {
+		limit = { te_pa_osa_is_org = yes has_variable = te_pa_org_banned }
+		add = 1
+		if = { limit = { owner = { culture_percent_country = { target = prev.culture value >= 0.5 } } } add = 1 }
+	}
+}
+""",
+    "common/scripted_guis/av_guis.txt": """
+# A03 Protect, offered in the organization's homeland states: the state is the player's click, the homeland decides
+# only whether the button can be taken
+te_pa_osa_av_protect_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_shown = { te_pa_osa_av_in_homeland = yes }
+	is_valid = {
+		scope:te_pa_state = { state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture } }
+	}
+	effect = {
+		scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_protected days = 730 } }
+	}
+}
+# A12 a button available where the clicked state holds a tenth of the organization's faith
+te_pa_osa_av_faith_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_valid = { scope:te_pa_state = { religion_percent_state = { target = scope:te_pa_row.var:te_pa_r_firm.religion value >= 0.1 } } }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_av_ban = yes } } }
+}
+""",
+    "events/av_events.txt": """
+namespace = te_pa_org
+# A11 an event that fires only where the organization's people have a homeland state; A05 an option shown only where
+# its religion is the state religion; A06 the AI's weight by its people's standing
+te_pa_org.950 = {
+	type = country_event
+	placement = root
+	title = te_pa_org.950.t
+	desc = te_pa_org.950.d
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	duration = 3
+	trigger = { any_scope_state = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } } }
+	immediate = { save_scope_as = te_pa_home }
+	option = {
+		name = te_pa_org.950.a
+		trigger = { country_has_state_religion = scope:te_pa_org_ev_mv.religion }
+		show_as_unavailable = { always = yes }
+		scope:te_pa_org_ev_mv ?= { te_pa_osa_av_ban = yes te_pa_osa_av_ban_ladder = yes te_pa_osa_av_request = yes te_pa_osa_av_ban_refresh = yes }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { any_scope_state = { state_cultural_acceptance = { target = scope:te_pa_org_ev_mv.culture value < 40 } } }
+				add = 10
+			}
+		}
+	}
+	option = {
+		name = te_pa_org.950.b
+		default_option = yes
+		ai_chance = { base = 1 }
+	}
+}
+""",
+}
+
+# Each allowed form's nearest forbidden neighbour, and the flags it must raise.
+AVAIL_NEAR = {
+    **AVAIL_STUBS,
+    "common/scripted_effects/an_effects.txt": """
+remove_modifier_if_exists_effect = { remove_modifier = $MODIFIER$ }
+# N01 the price also read as a size: the same value radicalizes
+te_pa_osa_an_ban_size = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		add_modifier = { name = te_pa_osa_av_ban_auth days = 730 multiplier = te_pa_osa_an_mult_n1 }
+		add_radicals = { value = te_pa_osa_an_mult_n1 }
+	}
+}
+# N02 a ladder whose branch does more than charge a price
+te_pa_osa_an_ladder = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		if = {
+			limit = { scope:te_pa_act_firm = { te_pa_osa_an_majority_n2 = yes } }
+			add_modifier = { name = te_pa_osa_av_ban_auth days = 730 multiplier = 2 }
+			add_radicals = { value = 0.05 }
+		}
+	}
+}
+# N03 Protect in an effect that picks the homeland states itself
+te_pa_osa_an_protect = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		every_scope_state = {
+			limit = { state_region = { is_homeland = scope:te_pa_act_firm.culture } }
+			add_modifier = { name = te_pa_osa_av_protected days = 730 }
+		}
+	}
+}
+# N04 the price's value as a modifier's multiplier on a state (a size, not a price)
+te_pa_osa_an_unrest = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home.capital = { add_modifier = { name = te_pa_osa_av_unrest days = 730 multiplier = te_pa_osa_an_mult_n4 } }
+}
+# N08 the Favor price also a size: loyalists
+te_pa_osa_an_favor = {
+	save_scope_as = te_pa_act_firm
+	te_pa_favor_set = { BY = te_pa_osa_an_favor_n8 WHY = spent }
+	scope:te_pa_home = { add_loyalists = { value = te_pa_osa_an_favor_n8 } }
+}
+# N09 the money price also the order that picks a state
+te_pa_osa_an_money = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		add_treasury = te_pa_osa_an_money_n9
+		ordered_scope_state = { order_by = te_pa_osa_an_money_n9 add_modifier = { name = te_pa_osa_av_protected days = 730 } }
+	}
+}
+# N10 a sum over every movement, not the country's organizations
+te_pa_osa_an_refresh = { add_modifier = { name = te_pa_osa_av_ban_legit multiplier = te_pa_osa_an_weight_n10 } }
+te_pa_osa_an_ban_refresh = { scope:te_pa_home = { te_pa_osa_an_refresh = yes } }
+# N13 an AI branch that does more than take an action; N15 an AI iterator that picks by the people
+te_pa_org_ai_posture = {
+	save_scope_as = te_pa_act_firm
+	if = {
+		limit = { scope:te_pa_home = { religion_percent_country = { target = scope:te_pa_act_firm.religion value > 0.5 } } }
+		te_pa_set_posture = { POSTURE = 1 }
+		scope:te_pa_home = { add_radicals = { value = 0.05 } }
+	}
+	owner = {
+		ordered_political_movement = {
+			limit = { te_pa_osa_live = yes te_pa_osa_an_share_n15 = yes }
+			te_pa_osa_av_terms = yes
+		}
+	}
+	te_pa_org_ai_an_else = yes
+}
+# N17 a price ladder whose `else` radicalizes: its limit decides the radicals too
+te_pa_osa_an_ladder_else = {
+	save_scope_as = te_pa_act_firm
+	scope:te_pa_home = {
+		if = {
+			limit = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.5 } }
+			add_modifier = { name = te_pa_osa_av_ban_auth days = 730 multiplier = 2 }
+		}
+		else = { add_radicals = { value = 0.05 } }
+	}
+}
+# N18 an AI branch that takes an action, with an `else` that radicalizes
+te_pa_org_ai_an_else = {
+	save_scope_as = te_pa_act_firm
+	if = {
+		limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.5 } } }
+		te_pa_osa_av_terms = yes
+	}
+	else = { scope:te_pa_home = { add_radicals = { value = 0.05 } } }
+}
+""",
+    "common/scripted_triggers/an_triggers.txt": """
+te_pa_osa_an_majority_n2 = {
+	scope:te_pa_home = { any_scope_state = { culture_percent_state = { target = scope:te_pa_act_firm.culture value >= 0.5 } } }
+}
+# N07 a button's helper the effect also selects by
+te_pa_osa_an_in_homeland_n7 = {
+	state_region = { is_homeland = scope:te_pa_row.var:te_pa_r_firm.culture }
+}
+te_pa_osa_an_share_n15 = { owner = { culture_percent_country = { target = scope:te_pa_act_firm.culture value > 0.2 } } }
+""",
+    "common/script_values/an_values.txt": """
+te_pa_osa_an_mult_n1 = {
+	value = 1
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.5 } } } add = 1 }
+}
+te_pa_osa_an_mult_n4 = {
+	value = 1
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.5 } } } add = 1 }
+}
+te_pa_osa_an_favor_n8 = {
+	value = -10
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } add = -10 }
+}
+te_pa_osa_an_money_n9 = {
+	value = -1000
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } } multiply = 2 }
+}
+te_pa_osa_an_weight_n10 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_org_banned }
+		if = { limit = { owner = { culture_percent_country = { target = prev.culture value >= 0.5 } } } add = 1 }
+	}
+}
+""",
+    "common/scripted_guis/an_guis.txt": """
+# N07: the helper of the button's availability, also the effect's selection
+te_pa_osa_an_protect_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_shown = { scope:te_pa_state = { te_pa_osa_an_in_homeland_n7 = yes } }
+	effect = {
+		every_scope_state = {
+			limit = { te_pa_osa_an_in_homeland_n7 = yes }
+			add_modifier = { name = te_pa_osa_av_protected days = 730 }
+		}
+	}
+}
+# N12 the same availability by a named culture
+te_pa_osa_an_named_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_valid = { scope:te_pa_state = { state_region = { is_homeland = cu:polish } } }
+	effect = { scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_protected days = 730 } } }
+}
+# N14 the availability by the organization's country's people, not its own
+te_pa_osa_an_country_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_state }
+	is_valid = { country_has_state_religion = scope:te_pa_row.var:te_pa_r_firm.owner.religion }
+	effect = { scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_protected days = 730 } } }
+}
+""",
+    # N16 a price another system reads as a size: the button reads it for its availability, a firms' effect radicalizes
+    # by it
+    "common/scripted_effects/an_outside.txt": """
+te_pa_firm_an_size = { add_radicals = { value = te_pa_osa_an_side_n16 } }
+""",
+    "common/scripted_guis/an_side.txt": """
+te_pa_osa_an_side_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_valid = { te_pa_osa_an_side_n16 > 1 }
+	effect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_av_terms = yes } } }
+}
+""",
+    "common/script_values/an_side.txt": """
+te_pa_osa_an_side_n16 = {
+	value = 1
+	if = { limit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_row.var:te_pa_r_firm.culture value >= 0.5 } } } add = 1 }
+}
+""",
+    "events/an_events.txt": """
+namespace = te_pa_org
+te_pa_org.951 = {
+	type = country_event
+	placement = root
+	title = te_pa_org.951.t
+	desc = te_pa_org.951.d
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	duration = 3
+	# N11 the event's own effect branches on the people
+	immediate = {
+		save_scope_as = te_pa_home
+		if = {
+			limit = { any_scope_state = { state_region = { is_homeland = scope:te_pa_org_ev_mv.culture } } }
+			scope:te_pa_org_ev_mv ?= { te_pa_osa_an_ban_size = yes te_pa_osa_an_ladder = yes te_pa_osa_an_protect = yes te_pa_osa_an_unrest = yes te_pa_osa_an_favor = yes te_pa_osa_an_money = yes te_pa_osa_an_ban_refresh = yes te_pa_osa_an_ladder_else = yes }
+		}
+	}
+	option = {
+		name = te_pa_org.951.a
+		# N05 the option's own effect branches on the state religion; N06 its AI weight by another movement's people
+		if = {
+			limit = { country_has_state_religion = scope:te_pa_org_ev_mv.religion }
+			scope:te_pa_org_ev_mv ?= { te_pa_osa_av_terms = yes }
+		}
+		ai_chance = {
+			base = 5
+			modifier = { trigger = { any_scope_state = { state_cultural_acceptance = { target = scope:te_pa_an_other_mv.culture value < 40 } } } add = 10 }
+		}
+	}
+	option = {
+		name = te_pa_org.951.b
+		# N05b the option shown by a named religion
+		trigger = { country_has_state_religion = rel:catholic }
+		default_option = yes
+		ai_chance = { base = 1 }
+	}
+}
+""",
+}
+
+EXPECTED_AVAIL_NEAR = {
+    ("te_pa_osa_an_mult_n1", "b_arg", 4),            # N01 the price also read as a size
+    ("te_pa_osa_an_majority_n2", "b_arg", 3),        # N02 a ladder whose branch also radicalizes
+    ("te_pa_osa_an_protect", "b_arg", 27),           # N03 the effect picks the homeland states itself
+    ("te_pa_osa_an_mult_n4", "b_arg", 8),            # N04 the value as a state modifier's multiplier
+    ("te_pa_org.951", "b_arg", 22),                  # N05 the option's own effect branches on the state religion
+    ("te_pa_org.951", "a_literal", 33), ("te_pa_org.951", "b_arg", 33),   # N05b the option shown by a named religion
+    ("te_pa_org.951", "b_arg", 27),                  # N06 the AI's weight by another movement's people
+    ("te_pa_osa_an_in_homeland_n7", "b_arg", 7),     # N07 the availability's helper, also the effect's selection
+    ("te_pa_osa_an_favor_n8", "b_arg", 12),          # N08 the Favor price also the loyalists' size
+    ("te_pa_osa_an_money_n9", "b_arg", 16),          # N09 the money price also the order that picks a state
+    ("te_pa_osa_an_weight_n10", "b_arg", 22),        # N10 a sum over every movement, not the organizations
+    ("te_pa_org.951", "b_arg", 14),                  # N11 the event's own effect branches on the people
+    ("te_pa_osa_an_named_sgui", "a_literal", 18), ("te_pa_osa_an_named_sgui", "b_arg", 18),  # N12 a named culture
+    ("te_pa_org_ai_posture", "b_arg", 58),           # N13 an AI branch that does more than take an action
+    ("te_pa_osa_an_country_sgui", "b_arg", 25),      # N14 the organization's country's people, not its own
+    ("te_pa_osa_an_share_n15", "b_arg", 9),         # N15 an AI iterator picks by the people
+    ("te_pa_osa_an_side_n16", "b_arg", 4),           # N16 a state action's own value another system reads as a size
+    ("te_pa_osa_an_ladder_else", "b_arg", 75),       # N17 a price ladder whose `else` radicalizes
+    ("te_pa_org_ai_an_else", "b_arg", 85),           # N18 an AI branch whose `else` radicalizes
+}
 # The OWNER_ALLOWED list's entries, named here too so that one is added on purpose, in both places (empty on 2026-12-02).
 EXPECTED_OWNER_ALLOWED = ()
 # A fixture for the list's mechanics: a state action's homeland read, and an entry for it whole in every field.
@@ -811,6 +1242,38 @@ class OverFiringTest(unittest.TestCase):
 
     def test_what_stays_caught_beside_them(self):
         self.assertEqual(flags_of(LEGIT_LIMITS), EXPECTED_LEGIT_LIMITS)
+
+
+class AvailabilityAndPriceTest(unittest.TestCase):
+    """The owner, 2026-12-02: a state action may read its own organization's people where that decides only whether
+    it can be taken or what the government pays; never where it decides whom or what its effect acts on."""
+
+    def test_each_allowed_form_passes(self):
+        self.assertEqual(flags_of(AVAIL), set())
+
+    def test_each_nearest_neighbour_fails(self):
+        with tree(AVAIL_NEAR) as root:
+            result = audit_mod.audit(mod_path=root, vanilla_dir=str(VANILLA))
+        self.assertEqual({(f.definition, f.rule, f.line) for f in result.flags}, EXPECTED_AVAIL_NEAR)
+
+    def test_without_the_rule_each_allowed_form_fails(self):
+        """The fixtures exercise the rule: read as the rest of a state action, each allowed form's read fails."""
+        real = audit_mod.gate_roots
+        audit_mod.gate_roots = lambda *a, **k: set()
+        try:
+            found = {d for d, _r in flags_of(AVAIL)}
+        finally:
+            audit_mod.gate_roots = real
+        self.assertLessEqual({"te_pa_osa_av_majority", "te_pa_osa_av_favor_price", "te_pa_osa_av_money_price",
+                              "te_pa_osa_av_bans_weight", "te_pa_osa_av_in_homeland", "te_pa_osa_av_protect_sgui",
+                              "te_pa_osa_av_faith_sgui", "te_pa_org_ai_av_armed", "te_pa_org_ai_av_posture",
+                              "te_pa_org.950"}, found)
+
+    def test_the_report_counts_what_it_read_so(self):
+        with tree(AVAIL) as root:
+            result = audit_mod.audit(mod_path=root, vanilla_dir=str(VANILLA))
+        self.assertGreater(result.gates_read, 5)
+        self.assertIn("availability or price alone", audit_mod.render_report(result))
 
 
 class ReviewedListTest(unittest.TestCase):
