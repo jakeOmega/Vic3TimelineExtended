@@ -12,7 +12,7 @@ entity = {
 
 	locator = { name = "loc_root" position = { 0.0 0.0 0.0} }
 	locator = { name = "loc_damage_01" position = { 0.0 0.49 -3.1 } scale = 1.0 rotation = { 0 0 0 } }
-	locator = { name = "loc_damage_02" position = { 0.0 0.71 -2.0 } scale = 1.0 rotation = { 0 0 0 } }
+	locator = { name = "loc_damage_02" position = { -0.3 0.71 -2.0 } scale = 1.0 rotation = { 0 0 0 } }
 	locator = { name = "loc_damage_03" position = { 0.0 1.19 -0.9 } scale = 1.0 rotation = { 0 0 0 } }
 	locator = { name = "loc_damage_04" position = { 0.0 0.71 1.5 } scale = 1.0 rotation = { 0 0 0 } }
 
@@ -52,9 +52,9 @@ entity = {
 	name = "te_destroyer_modern_damage_vfx_entity"
 	cull_radius = 10.0
 
-	locator = { name = "loc_damage_01" position = { 0.0 0.71 0.3 } scale = 1.0 }
-	locator = { name = "loc_damage_02" position = { 0.0 0.71 0.3 } scale = 0.8 }
-	locator = { name = "loc_damage_03" position = { 0.0 0.71 0.3 } scale = 1.2 }
+	locator = { name = "loc_damage_01" position = { -0.25 0.71 0.3 } scale = 1.0 }
+	locator = { name = "loc_damage_02" position = { -0.25 0.71 0.3 } scale = 0.8 }
+	locator = { name = "loc_damage_03" position = { -0.25 0.71 0.3 } scale = 1.2 }
 
 	default_state = "idle"
 	state = { name = "idle" state_time = 5 looping = yes 

@@ -124,10 +124,12 @@ _CRUISER_UAV = Weapon("te_uav_entity", disabled=True)
 _CRUISER_HELICOPTER = Weapon("te_helicopter_entity", disabled=True)
 
 # Vanilla's destroyer fires burn at y -3.1, -2.0, -0.9 and 1.5; on our model the third is
-# inside the bridge and the fourth under the 01 level's roof. The same stations, on top.
+# inside the bridge and the fourth under the 01 level's roof. The same stations, on top; the
+# second beside the forward close-in gun or laser rather than in it, and the hit beside a
+# fitting on the 01 roof's centreline.
 _DESTROYER_DAMAGE = Damage(
-    fires=((0.0, -3.1, 0.49), (0.0, -2.0, 0.71), (0.0, -0.9, 1.19), (0.0, 1.5, 0.71)),
-    hit=(0.0, 0.3, 0.71),
+    fires=((0.0, -3.1, 0.49), (-0.3, -2.0, 0.71), (0.0, -0.9, 1.19), (0.0, 1.5, 0.71)),
+    hit=(-0.25, 0.3, 0.71),
 )
 # The ASW destroyer's torpedo tubes rest fore and aft; the starboard set trains outboard to fire,
 # the port set stays put, as vanilla's destroyer's port tubes do. The laser escort's lasers stand
