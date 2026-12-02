@@ -179,22 +179,22 @@ te_tax_ai_manage_packages = {
 		if = {
 			limit = { te_tax_can_package_reschedule = { SLOT = a } }
 			te_tax_cmd_package_reschedule = { SLOT = a }
-			te_tax_ai_log_rescheduled = yes
+			te_tax_ai_log = { WHAT = rescheduled }
 		}
 		else_if = {
 			limit = { te_tax_can_package_release = { SLOT = a } }
 			te_tax_cmd_package_release = { SLOT = a }
-			te_tax_ai_log_released = yes
+			te_tax_ai_log = { WHAT = released }
 		}
 		if = {
 			limit = { te_tax_can_package_reschedule = { SLOT = b } }
 			te_tax_cmd_package_reschedule = { SLOT = b }
-			te_tax_ai_log_rescheduled = yes
+			te_tax_ai_log = { WHAT = rescheduled }
 		}
 		else_if = {
 			limit = { te_tax_can_package_release = { SLOT = b } }
 			te_tax_cmd_package_release = { SLOT = b }
-			te_tax_ai_log_released = yes
+			te_tax_ai_log = { WHAT = released }
 		}
 	}
 }
@@ -308,14 +308,14 @@ te_tax_ai_manage_bill = {
 		if = {
 			limit = { te_tax_can_reschedule = yes }
 			te_tax_cmd_reschedule = yes
-			te_tax_ai_log_bill_rescheduled = yes
+			te_tax_ai_log = { WHAT = bill_rescheduled }
 		}
 		if = {
 			limit = { te_tax_can_pass = yes }
 			te_tax_gen_ai_record_marks = yes
 			set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_pass }
 			te_tax_cmd_pass = yes
-			te_tax_ai_log_passed = yes
+			te_tax_ai_log = { WHAT = passed }
 			te_tax_ai_reset_bill_state = yes
 		}
 		else_if = {
@@ -337,7 +337,7 @@ te_tax_ai_manage_bill = {
 				te_tax_gen_ai_record_marks = yes
 				set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_pass }
 				te_tax_cmd_force_through = yes
-				te_tax_ai_log_forced = yes
+				te_tax_ai_log = { WHAT = forced }
 				te_tax_ai_reset_bill_state = yes
 			}
 		}
@@ -367,7 +367,7 @@ te_tax_ai_accept_offer = {
 		}
 		change_variable = { name = te_tax_ai_offer_count add = 1 }
 		set_variable = { name = te_tax_ai_offer_month value = te_tax_ai_now }
-		te_tax_ai_log_accepted = yes
+		te_tax_ai_log = { WHAT = accepted }
 		trigger_event = { id = te_tax.8 days = 1 }
 	}
 }
@@ -384,7 +384,7 @@ te_tax_ai_withdraw = {
 		limit = { te_tax_code_full = yes }
 		if = {
 			limit = { legitimacy < te_tax_passage_legitimacy }
-			te_tax_ai_withdraw_legitimacy = yes
+			te_tax_ai_withdraw_for = { REASON = legitimacy }
 		}
 		else_if = {
 			limit = {
@@ -395,123 +395,48 @@ te_tax_ai_withdraw = {
 					}
 				}
 			}
-			te_tax_ai_withdraw_slots = yes
+			te_tax_ai_withdraw_for = { REASON = slots }
 		}
 		else_if = {
 			limit = { te_tax_ai_force_blocked_by_authority = yes }
-			te_tax_ai_withdraw_authority = yes
+			te_tax_ai_withdraw_for = { REASON = authority }
 		}
 		else_if = {
 			limit = { te_tax_ai_bill_hopeless = yes }
-			te_tax_ai_withdraw_support = yes
+			te_tax_ai_withdraw_for = { REASON = support }
 		}
 		else_if = {
 			limit = { te_tax_ai_bill_age >= te_tax_ai_bill_patience }
-			te_tax_ai_withdraw_patience = yes
+			te_tax_ai_withdraw_for = { REASON = patience }
 		}
 		else = {
-			te_tax_ai_withdraw_support = yes
+			te_tax_ai_withdraw_for = { REASON = support }
 		}
 	}
 }
 
-# One effect per reason, since debug_log cannot print a parameter. Each closes
-# the bill through the Withdraw command, starts the failure cooldown and logs
-# ai_withdrawn, and ai_no_viable once per episode: the marker is read before
-# the reset (which writes 0) and set after it, so only a pass or the need
-# ending (te_tax_ai_step) starts a new episode. The marker set with the
-# failure cooldown is what holds an emergency to that cooldown
+# The withdrawal, for a reason (REASON): legitimacy (below the passage line),
+# slots (both package slots taken), authority (force-through short of
+# override capacity or Authority), support (too little support, with no
+# offer or force path left; also the reason when no other applies) or
+# patience (open te_tax_ai_bill_patience months). It closes the bill through
+# the Withdraw command, starts the failure cooldown and logs ai_withdrawn, and
+# ai_no_viable once per episode: the marker is read before the reset (which
+# writes 0) and set after it, so only a pass or the need ending
+# (te_tax_ai_step) starts a new episode. The marker set with the failure
+# cooldown is what holds an emergency to that cooldown
 # (te_tax_ai_initiative_ready).
-
-# Withdrawal: legitimacy below the passage line.
-te_tax_ai_withdraw_legitimacy = {
+te_tax_ai_withdraw_for = {
 	if = {
 		limit = { te_tax_code_full = yes }
 		if = {
 			limit = { te_tax_can_withdraw = yes }
 			te_tax_cmd_withdraw = yes
 			set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_withdrawal }
-			te_tax_ai_log_withdrawn_legitimacy = yes
+			te_tax_ai_log_withdrawn = { REASON = $REASON$ }
 			if = {
 				limit = { var:te_tax_ai_noviable = 0 }
-				te_tax_ai_log_no_viable_legitimacy = yes
-			}
-			te_tax_ai_reset_bill_state = yes
-			set_variable = { name = te_tax_ai_noviable value = 1 }
-		}
-	}
-}
-
-# Withdrawal: both package slots taken.
-te_tax_ai_withdraw_slots = {
-	if = {
-		limit = { te_tax_code_full = yes }
-		if = {
-			limit = { te_tax_can_withdraw = yes }
-			te_tax_cmd_withdraw = yes
-			set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_withdrawal }
-			te_tax_ai_log_withdrawn_slots = yes
-			if = {
-				limit = { var:te_tax_ai_noviable = 0 }
-				te_tax_ai_log_no_viable_slots = yes
-			}
-			te_tax_ai_reset_bill_state = yes
-			set_variable = { name = te_tax_ai_noviable value = 1 }
-		}
-	}
-}
-
-# Withdrawal: force-through short of override capacity or Authority.
-te_tax_ai_withdraw_authority = {
-	if = {
-		limit = { te_tax_code_full = yes }
-		if = {
-			limit = { te_tax_can_withdraw = yes }
-			te_tax_cmd_withdraw = yes
-			set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_withdrawal }
-			te_tax_ai_log_withdrawn_authority = yes
-			if = {
-				limit = { var:te_tax_ai_noviable = 0 }
-				te_tax_ai_log_no_viable_authority = yes
-			}
-			te_tax_ai_reset_bill_state = yes
-			set_variable = { name = te_tax_ai_noviable value = 1 }
-		}
-	}
-}
-
-# Withdrawal: too little support, with no offer or force path left; also the
-# reason when no other applies.
-te_tax_ai_withdraw_support = {
-	if = {
-		limit = { te_tax_code_full = yes }
-		if = {
-			limit = { te_tax_can_withdraw = yes }
-			te_tax_cmd_withdraw = yes
-			set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_withdrawal }
-			te_tax_ai_log_withdrawn_support = yes
-			if = {
-				limit = { var:te_tax_ai_noviable = 0 }
-				te_tax_ai_log_no_viable_support = yes
-			}
-			te_tax_ai_reset_bill_state = yes
-			set_variable = { name = te_tax_ai_noviable value = 1 }
-		}
-	}
-}
-
-# Withdrawal: open te_tax_ai_bill_patience months.
-te_tax_ai_withdraw_patience = {
-	if = {
-		limit = { te_tax_code_full = yes }
-		if = {
-			limit = { te_tax_can_withdraw = yes }
-			te_tax_cmd_withdraw = yes
-			set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_withdrawal }
-			te_tax_ai_log_withdrawn_patience = yes
-			if = {
-				limit = { var:te_tax_ai_noviable = 0 }
-				te_tax_ai_log_no_viable_patience = yes
+				te_tax_ai_log_no_viable = { REASON = $REASON$ }
 			}
 			te_tax_ai_reset_bill_state = yes
 			set_variable = { name = te_tax_ai_noviable value = 1 }
@@ -716,7 +641,7 @@ te_tax_ai_introduce_and_judge = {
 		if = {
 			limit = { te_tax_bill_active = yes }
 			set_variable = { name = te_tax_ai_bill_month value = te_tax_ai_now }
-			te_tax_ai_log_introduced = yes
+			te_tax_ai_log = { WHAT = introduced }
 			if = {
 				limit = { te_tax_ai_bill_hopeless = yes }
 				te_tax_ai_withdraw = yes
@@ -724,10 +649,10 @@ te_tax_ai_introduce_and_judge = {
 		}
 		else = {
 			set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_withdrawal }
-			te_tax_ai_log_withdrawn_draft = yes
+			te_tax_ai_log_withdrawn = { REASON = draft }
 			if = {
 				limit = { var:te_tax_ai_noviable = 0 }
-				te_tax_ai_log_no_viable_draft = yes
+				te_tax_ai_log_no_viable = { REASON = draft }
 			}
 			set_variable = { name = te_tax_ai_noviable value = 1 }
 			set_variable = { name = te_tax_ai_tpl value = 0 }
@@ -764,10 +689,14 @@ te_tax_ai_reset_bill_state = {
 # (tpl, 0 none), R, D and G (te_tax_ai_values.txt), the deficit and surplus
 # streaks, and the month, date and country every tax code line carries. They
 # replace the commands' own lines, which are written for players only.
-# debug_log cannot print a parameter, so there is one effect per verb and per
-# reason. SCOPE.ScriptValue reads against ROOT, the country in te_tax.8 and
-# te_tax.1. Withdrawal and no-viable reasons: support, legitimacy, slots,
-# authority, patience (open too long) and draft (introduction refused).
+# One effect serves every verb (te_tax_ai_log, WHAT) and one each the
+# withdrawal and no-viable reasons (REASON): since 1.15 an argument is
+# substituted inside a quoted string (scripting_best_practices.md, "1.15:
+# quoted arguments"), and the game stops loading past about 8,190 scripted
+# effects (2026-11-30). SCOPE.ScriptValue reads against ROOT, the country in
+# te_tax.8 and te_tax.1. Withdrawal and no-viable reasons: support,
+# legitimacy, slots, authority, patience (open too long) and draft
+# (introduction refused).
 
 # The yearly summary for an observer run (spec §2.10; runbook PT-13): on the
 # 1st of January, from the processor, each AI country logs its drift counters,
@@ -785,45 +714,15 @@ te_tax_ai_log_year = {
 	}
 }
 
-# The country's signals, for the console (Task 22); the step itself logs only
-# its actions.
-te_tax_ai_log_step = {
-	debug_log = "TE_TAX ai_step tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI introduced a bill.
-te_tax_ai_log_introduced = {
-	debug_log = "TE_TAX ai_introduced tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI passed its bill.
-te_tax_ai_log_passed = {
-	debug_log = "TE_TAX ai_passed tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI forced its bill through in an emergency.
-te_tax_ai_log_forced = {
-	debug_log = "TE_TAX ai_forced tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI accepted an interest group's offer.
-te_tax_ai_log_accepted = {
-	debug_log = "TE_TAX ai_accepted tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI released a held package.
-te_tax_ai_log_released = {
-	debug_log = "TE_TAX ai_released tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI rescheduled a missed package.
-te_tax_ai_log_rescheduled = {
-	debug_log = "TE_TAX ai_rescheduled tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI moved its bill's due month to next month: it came during debate.
-te_tax_ai_log_bill_rescheduled = {
-	debug_log = "TE_TAX ai_bill_rescheduled tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
+# One line per action, TE_TAX ai_<WHAT>: step (the country's signals, for the
+# console, Task 22; the step itself logs only its actions), introduced (the AI
+# introduced a bill), passed (it passed its bill), forced (it forced its bill
+# through in an emergency), accepted (it accepted an interest group's offer),
+# released (it released a held package), rescheduled (it rescheduled a missed
+# package) and bill_rescheduled (it moved its bill's due month to next month:
+# it came during debate).
+te_tax_ai_log = {
+	debug_log = "TE_TAX ai_$WHAT$ tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
 }
 
 # The bill fails only on legitimacy while the native tax level is off medium; the step retries the day after the pin.
@@ -831,63 +730,16 @@ te_tax_ai_log_waiting_legitimacy_native_level = {
 	debug_log = "TE_TAX ai_waiting reason=legitimacy_native_level tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
 }
 
-# The AI withdrew its bill: support.
-te_tax_ai_log_withdrawn_support = {
-	debug_log = "TE_TAX ai_withdrawn reason=support tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
+# The AI withdrew its bill, TE_TAX ai_withdrawn reason=<REASON>: support,
+# legitimacy, slots, authority, patience, or draft (its draft was refused at
+# introduction, te_tax_ai_introduce_and_judge: no bill opened; the draft was
+# discarded).
+te_tax_ai_log_withdrawn = {
+	debug_log = "TE_TAX ai_withdrawn reason=$REASON$ tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
 }
 
-# The AI withdrew its bill: legitimacy.
-te_tax_ai_log_withdrawn_legitimacy = {
-	debug_log = "TE_TAX ai_withdrawn reason=legitimacy tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI withdrew its bill: slots.
-te_tax_ai_log_withdrawn_slots = {
-	debug_log = "TE_TAX ai_withdrawn reason=slots tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI withdrew its bill: authority.
-te_tax_ai_log_withdrawn_authority = {
-	debug_log = "TE_TAX ai_withdrawn reason=authority tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI withdrew its bill: patience.
-te_tax_ai_log_withdrawn_patience = {
-	debug_log = "TE_TAX ai_withdrawn reason=patience tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# The AI's draft was refused at introduction (te_tax_ai_introduce_and_judge):
-# no bill opened; the draft was discarded.
-te_tax_ai_log_withdrawn_draft = {
-	debug_log = "TE_TAX ai_withdrawn reason=draft tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# No viable bill this episode: support.
-te_tax_ai_log_no_viable_support = {
-	debug_log = "TE_TAX ai_no_viable reason=support tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# No viable bill this episode: legitimacy.
-te_tax_ai_log_no_viable_legitimacy = {
-	debug_log = "TE_TAX ai_no_viable reason=legitimacy tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# No viable bill this episode: slots.
-te_tax_ai_log_no_viable_slots = {
-	debug_log = "TE_TAX ai_no_viable reason=slots tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# No viable bill this episode: authority.
-te_tax_ai_log_no_viable_authority = {
-	debug_log = "TE_TAX ai_no_viable reason=authority tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# No viable bill this episode: patience.
-te_tax_ai_log_no_viable_patience = {
-	debug_log = "TE_TAX ai_no_viable reason=patience tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
-}
-
-# No viable bill this episode: draft.
-te_tax_ai_log_no_viable_draft = {
-	debug_log = "TE_TAX ai_no_viable reason=draft tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
+# No viable bill this episode, TE_TAX ai_no_viable reason=<REASON>: the same
+# reasons.
+te_tax_ai_log_no_viable = {
+	debug_log = "TE_TAX ai_no_viable reason=$REASON$ tpl=[SCOPE.ScriptValue('te_tax_ai_view_tpl')|0] R=[SCOPE.ScriptValue('te_tax_ai_ratio')|2] D=[SCOPE.ScriptValue('te_tax_ai_debt')|2] G=[SCOPE.ScriptValue('te_tax_ai_reserves')|2] def=[SCOPE.ScriptValue('te_tax_ai_view_def_streak')|0] sur=[SCOPE.ScriptValue('te_tax_ai_view_sur_streak')|0]; month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] country=[THIS.GetCountry.GetNameNoFormatting]"
 }

@@ -15,8 +15,10 @@ planning and council tools were free both ways, the leaning tools cost 4% a
 round trip and the deposit guarantee 1%, and two council tools gained
 loyalists once in five years.
 
-Every tool is read from `banking_policy_effects.txt`'s enable/disable pairs,
-so a new tool is held to the routine rule the moment its effects exist.
+Every tool is read from `banking_policy_effects.txt`'s enable/disable pairs
+(a tool whose switching off is the modifier alone shares
+`banking_effect_tool_off`, read with its arguments), so a new tool is held to
+the routine rule the moment its effects exist.
 """
 
 import re
@@ -102,16 +104,20 @@ def _effects():
 
 
 def _pairs():
-    """tool -> (enable body, disable body), for every pair in the effects file."""
+    """tool -> (enable body, disable body), for every pair in the effects file: the tool's own disable, or the
+    shared one with the tool's arguments (test_banking_tool_roster._disable_body)."""
     effects = _effects()
     pairs = {}
     for name, body in effects.items():
         m = re.fullmatch(r"banking_effect_(c[bew])_(?!disable_)(\w+)", name)
         if not m:
             continue
+        tool = "%s_%s" % m.groups()
         off = "banking_effect_%s_disable_%s" % m.groups()
         if off in effects:
-            pairs["%s_%s" % m.groups()] = (body, effects[off])
+            pairs[tool] = (body, effects[off])
+        elif tool in roster._shared_off_calls():
+            pairs[tool] = (body, roster._disable_body(tool))
     return pairs
 
 

@@ -407,8 +407,7 @@ class ConsequenceTests(unittest.TestCase):
         e = read(EFFECTS)
         # The entry declares it while the countdown runs.
         self.assertIn("limit = { has_variable = gm_boon_homecoming } add = 1", declaration("gm_boon_homecoming") or "")
-        self.assertIn("gm_tr_country_monthly = yes", squash(block(e, "gm_country_monthly")))
-        self.assertEqual(squash(block(read(TR_EFFECTS), "gm_tr_country_monthly")), "gm_tick_boon = { SRC = homecoming }")
+        self.assertIn("gm_tick_boon = { SRC = homecoming }", squash(block(e, "gm_country_monthly")))
         L = loc()
         for key in ("gm_boon_homecoming", "gm_boon_homecoming_desc"):
             self.assertIn(key, L)

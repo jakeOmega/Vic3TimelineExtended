@@ -1298,7 +1298,7 @@
      ],
      "law_total_separation": [
       "=",
-      "strongly_disapprove"
+      "disapprove"
      ],
      "law_state_atheism": [
       "=",
@@ -1361,7 +1361,7 @@
      ],
      "law_total_separation": [
       "=",
-      "strongly_disapprove"
+      "disapprove"
      ],
      "law_state_atheism": [
       "=",
@@ -5358,7 +5358,7 @@
      ],
      "law_total_separation": [
       "=",
-      "strongly_disapprove"
+      "disapprove"
      ],
      "law_state_atheism": [
       "=",
@@ -5877,7 +5877,7 @@
      ],
      "law_total_separation": [
       "=",
-      "strongly_disapprove"
+      "disapprove"
      ],
      "law_state_atheism": [
       "=",
@@ -5961,7 +5961,7 @@
      ],
      "law_total_separation": [
       "=",
-      "strongly_disapprove"
+      "disapprove"
      ],
      "law_state_atheism": [
       "=",
@@ -8820,19 +8820,13 @@
       "=",
       "approve"
      ],
-     "law_national_guard": [
-      [
-       "=",
-       "neutral"
-      ],
-      [
-       "=",
-       "disapprove"
-      ]
-     ],
      "law_no_home_affairs": [
       "=",
       "neutral"
+     ],
+     "law_national_guard": [
+      "=",
+      "disapprove"
      ],
      "law_secret_police": [
       "=",
@@ -53095,6 +53089,34 @@
      "law_cooperative_ownership": [
       "=",
       "approve"
+     ],
+     "law_command_economy": [
+      "=",
+      "approve"
+     ],
+     "law_interventionism": [
+      "=",
+      "neutral"
+     ],
+     "law_agrarianism": [
+      "=",
+      "disapprove"
+     ],
+     "law_traditionalism": [
+      "=",
+      "strongly_disapprove"
+     ],
+     "law_laissez_faire": [
+      "=",
+      "disapprove"
+     ],
+     "law_industry_banned": [
+      "=",
+      "strongly_disapprove"
+     ],
+     "law_extraction_economy": [
+      "=",
+      "strongly_disapprove"
      ]
     }
    ],

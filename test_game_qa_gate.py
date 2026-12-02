@@ -17,7 +17,7 @@ from unittest import mock
 
 from game_qa import __main__ as cli
 from game_qa import fixture as fixture_mod
-from game_qa import crash_reporter, gate, restore, snapshot
+from game_qa import crash_reporter, force, gate, restore, snapshot
 
 IDLE = [gate.GpuSample(14, 1607, 10240)] * 5
 MINE = gate.ProcId(100, "2026-11-10T12:00:00.0000000Z")
@@ -2086,6 +2086,152 @@ class CommandLineTest(unittest.TestCase):
     def test_held_and_recover_on_an_empty_root(self):
         self.assertEqual(self.run_cli("held"), ({"held": []}, 0))
         self.assertEqual(self.run_cli("recover"), ({"runs": []}, 0))
+
+    # -- the other game a force quit leaves, and the owner's release (#2194) --------------------------------
+
+    PHANTOM = gate.ProcId(23400, gate.UNKNOWN_START)       # 2026-11-30: no start time, six seconds before the exit
+
+    def watched_with(self, *looks):
+        """snapshot, launch, then `watch` over `looks` (each a list of games, "run" for the run's own, or an
+        exception); the snapshot's id and the run's game."""
+        taken, _ = self.run_cli("snapshot")
+        run = self.game(seconds_from_now=-1)
+        self.start_result = run
+        self.launch(taken["id"], "-debug_mode")
+        self.start_result = None
+        self.games = [[run if g == "run" else g for g in look] if isinstance(look, list) else look for look in looks]
+        self.run_cli("watch", taken["id"])
+        self.games = []
+        return taken["id"], run
+
+    def journal_of(self, event):
+        return [e for e in snapshot.journal(self.the_snapshot()) if e["event"] == event]
+
+    def test_watch_numbers_its_looks_and_notes_the_logs(self):
+        snap_id = self.watched_with(["run"], ["run"], ["run"], [])[0]
+        self.assertEqual([(e["watch"], e["look"]) for e in self.journal_of("heartbeat")], [(1, 2), (1, 3)])
+        self.assertEqual([(e["watch"], e["look"]) for e in self.journal_of("game_exited")], [(1, 4)])
+        record = json.loads((self.the_snapshot().dir / force.LOG_ACTIVITY).read_text())
+        self.assertEqual(record["logs"]["debug.log"][1], len("the owner's log\n"))
+        self.assertEqual(self.run_cli("restore", snap_id)[0]["held"], False)
+
+    def test_an_unknown_game_seen_once_beside_the_dying_game_does_not_hold(self):
+        snap_id = self.watched_with(["run"], ["run"], ["run", self.PHANTOM], [])[0]
+        before = self.tree()
+        out, code = self.run_cli("restore", snap_id)
+        self.assertEqual((code, out["held"]), (0, False), self.why(out))
+        self.assertEqual(out[cli.UNCONFIRMED], ["pid 23400 (started unknown)"])
+        self.assertEqual(self.tree(), before)
+        self.assertEqual(self.events()[-1], "restored")
+
+    def test_at_the_first_look_too(self):
+        snap_id = self.watched_with(["run", self.PHANTOM], [])[0]
+        out, code = self.run_cli("restore", snap_id)
+        self.assertEqual((code, out["held"], out[cli.UNCONFIRMED]), (0, False, ["pid 23400 (started unknown)"]))
+
+    def test_the_unconfirmed_rule_does_not_swallow_a_real_second_game(self):
+        owner = self.game(pid=99, seconds_from_now=10)
+        cases = {
+            "seen in two looks": (["run"], ["run", self.PHANTOM], ["run", self.PHANTOM], []),
+            "a readable start time": (["run"], ["run"], ["run", owner], []),
+            "seen at the exit look, after the run's game had gone": (["run"], ["run"], [self.PHANTOM]),
+            "gone looks before the exit": (["run"], ["run", self.PHANTOM], ["run"], ["run"], []),
+            "seen again after a failed look": (["run"], ["run", self.PHANTOM], gate.GateError("x"),
+                                               ["run", self.PHANTOM], []),
+        }
+        for name, looks in cases.items():
+            with self.subTest(name):
+                self.setUp()
+                snap_id = self.watched_with(*looks)[0]
+                before = self.tree()
+                out, code = self.run_cli("restore", snap_id)
+                self.assertEqual((code, out["held"]), (2, True), out)
+                self.assertIn(out["reason"], ("other_game_ran", "unwatched_stretch"))
+                self.assertNotIn(cli.UNCONFIRMED, out)
+                self.assertEqual(self.tree(), before)
+
+    def test_an_unknown_game_from_a_watch_older_than_the_numbering_still_holds(self):
+        snap_id = self.watched_with(["run"], ["run"], [])[0]
+        snapshot.record(self.the_snapshot(), "other_game", pid=23400, created=gate.UNKNOWN_START)
+        out, code = self.run_cli("restore", snap_id)
+        self.assertEqual((code, out["held"], out["reason"]), (2, True, "other_game_ran"))
+
+    def a_held_run(self):
+        snap_id = self.watched_with(["run"], ["run", self.PHANTOM], ["run", self.PHANTOM], [])[0]
+        out, code = self.run_cli("restore", snap_id)
+        self.assertEqual((code, out["reason"]), (2, "other_game_ran"))
+        return snap_id
+
+    def test_release_journals_the_owners_words_and_changes_nothing_else(self):
+        snap_id = self.a_held_run()
+        (self.user / "continue_game.json").write_text('{"title": "the run\'s"}')
+        before, events = self.tree(), self.events()
+        out, code = self.run_cli("release", snap_id, "--owner-words", "I started no game (2026-12-01)")
+        self.assertEqual((code, out["released"]["reason"]), (0, "other_game_ran"), out)
+        self.assertEqual(out["released"]["other_games"], ["pid 23400 (started unknown)"])
+        self.assertEqual(self.tree(), before)                                  # it restores nothing itself
+        self.assertEqual(self.events(), events + ["owner_released"])
+        self.assertEqual(self.journal_of("owner_released")[0]["words"], "I started no game (2026-12-01)")
+        self.assertEqual(restore.held(self.backups)[0].id, snap_id)            # still held until a restore
+        out, code = self.run_cli("restore", snap_id)
+        self.assertEqual((code, out["held"]), (0, False), self.why(out))
+        self.assertIn("continue_game.json", out["restored"])
+
+    def test_release_refuses_beside_a_running_game_and_journals_nothing(self):
+        snap_id = self.a_held_run()
+        events = self.events()
+        for games in ([self.game(pid=99)], gate.GateError("no PowerShell")):
+            with self.subTest(games=games):
+                self.games = [games] if isinstance(games, Exception) else games
+                out, code = self.run_cli("release", snap_id, "--owner-words", "you may")
+                self.assertEqual((code, out["refused"]), (2, "game_running" if isinstance(games, list) else
+                                                          "cannot_look"))
+                self.assertEqual(self.events(), events)
+        self.games = []
+
+    def test_release_refuses_what_it_cannot_release(self):
+        snap_id = self.a_held_run()
+        out, code = self.run_cli("release", snap_id, "--owner-words", "  ")
+        self.assertEqual((code, out["refused"]), (2, "no_owner_words"))
+        snapshot.record(self.the_snapshot(), "held", reason="modified_after_exit")
+        out, code = self.run_cli("release", snap_id, "--owner-words", "you may")
+        self.assertEqual((code, out["refused"]), (2, "not_released_by_this"))
+        restored = self.launched_run()
+        self.assertEqual(self.run_cli("restore", restored)[1], 0)
+        out, code = self.run_cli("release", restored, "--owner-words", "you may")
+        self.assertEqual((code, out["refused"]), (2, "not_held"))
+
+    def test_another_game_after_the_release_still_holds(self):
+        snap_id = self.a_held_run()
+        self.run_cli("release", snap_id, "--owner-words", "you may")
+        snapshot.record(self.the_snapshot(), "other_game", pid=99, created="2026-12-01T09:00:00.0000000Z")
+        out, code = self.run_cli("restore", snap_id)
+        self.assertEqual((code, out["reason"]), (2, "other_game_ran"))
+
+    def test_an_already_judged_hold_says_whether_the_playset_went_back(self):
+        # The session removes its overlay after a hold only when the playset is back (`_keep_overlay`).
+        taken, _ = self.run_cli("snapshot")
+        snap = self.the_snapshot()
+        snapshot.record(snap, "playset", sha256="0" * 64)
+        snapshot.record(snap, "held", reason="other_game_ran")
+        out, code = self.run_cli("restore", taken["id"], "--unless-judged")
+        self.assertEqual((code, out["held"], out["reason"]), (2, True, "already_judged"))
+        self.assertNotIn("playset_restored", out)
+        snapshot.record(snap, "playset_restored", sha256="0" * 64)
+        out, code = self.run_cli("restore", taken["id"], "--unless-judged")
+        self.assertTrue(out["playset_restored"])
+
+    def test_restore_unless_judged_never_judges_a_run_again(self):
+        with self.naps_clock():
+            snap_id = self.launched_run()
+            out, code = self.run_cli("restore", snap_id)
+        self.assertEqual((code, out["held"]), (0, False), self.why(out))
+        (self.user / "continue_game.json").write_text('{"title": "the owner, since"}')
+        before = self.tree()
+        out, code = self.run_cli("restore", snap_id, "--unless-judged")
+        self.assertEqual((code, out["reason"], out["verdict"]), (0, "already_judged", "restored"))
+        self.assertEqual(self.tree(), before)
+        self.assertEqual(self.events()[-1], "restored")
 
 
 if __name__ == "__main__":

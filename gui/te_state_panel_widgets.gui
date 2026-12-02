@@ -1188,8 +1188,11 @@ types te_state_panel_widget_types
 	### keeps every secret holding off it (§ 4.6). Display only but for the
 	### arrow to the player's own firm's page and the two buttons on a foreign
 	### firm's concession in the player's state.
+	### pa4's Invest Here (te_pa_favor_effects.txt; design 2026-11-30 § 1)
+	### shows the card on the player's own state too, with or without a line,
+	### for its own section at the foot (te_state_pa_inv).
 	type te_state_pa_card = flowcontainer {
-		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ) )]"
+		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End ) ) ) )]"
 		direction = vertical
 		parentanchor = hcenter
 		margin_top = 10
@@ -1226,6 +1229,132 @@ types te_state_panel_widget_types
 						te_state_pa_line = { datacontext = "[Scope.GetScriptContainer]" }
 					}
 				}
+
+				te_state_pa_inv = {}
+			}
+		}
+	}
+
+	### pa4's Invest Here (te_pa_favor_effects.txt; design 2026-11-30 § 1;
+	### private_actors.md § Favor): on the player's own state, not to an
+	### observer, while the request is on. A line and its button, 270 + 4 +
+	### 236 = 510: "List the Firms" makes the list for this state at the click
+	### (which firms are listed is read then, not every frame), "Close the
+	### List" takes it away. The list's lines are script containers on the
+	### state's te_pa_st_ih_rows (te_pa_ih_firm, te_pa_ih_state), each a firm
+	### and its own button; an empty list says so. While the list is open each
+	### line's button reads its validity and its price (the firm can build
+	### here, the state's holdings) at most ten times a second.
+	type te_state_pa_inv = flowcontainer {
+		visible = "[And( And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End ) )]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		minimumsize = { 510 -1 }
+
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 4
+
+			textbox = {
+				size = { 270 28 }
+				align = left|vcenter|nobaseline
+				using = te_pa_fontsize_row
+				elide = right
+				text = "te_state_pa_inv_title"
+				tooltip = "te_state_pa_inv_title_tt"
+			}
+			te_pa_action_button = {
+				visible = "[Not( State.MakeScope.Var('te_pa_st_ih_shown').IsSet )]"
+				datacontext = "[GetScriptedGui('te_pa_fv_inv_list_sgui')]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End )]"
+				tooltip = "te_state_pa_inv_list_tt"
+				blockoverride "action_text" {
+					text = "te_state_pa_inv_list"
+				}
+			}
+			te_pa_action_button = {
+				visible = "[State.MakeScope.Var('te_pa_st_ih_shown').IsSet]"
+				datacontext = "[GetScriptedGui('te_pa_fv_inv_unlist_sgui')]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End )]"
+				tooltip = "te_state_pa_inv_close_tt"
+				blockoverride "action_text" {
+					text = "te_state_pa_inv_close"
+				}
+			}
+		}
+		textbox = {
+			visible = "[And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_ih_rows') ) )]"
+			autoresize = yes
+			multiline = yes
+			maximumsize = { 510 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			text = "te_state_pa_inv_none"
+		}
+		### Each line's button reads its request's validity (the generated
+		### readings by firm type): the list updates ten times a second, not
+		### every frame (gotcha #54, as journal_entry.gui's lists do).
+		flowcontainer = {
+			visible = "[State.MakeScope.Var('te_pa_st_ih_shown').IsSet]"
+			datamodel = "[State.MakeScope.GetList('te_pa_st_ih_rows')]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			max_update_rate = 10
+
+			item = {
+				te_state_pa_inv_line = { datacontext = "[Scope.GetScriptContainer]" }
+			}
+		}
+	}
+
+	### One firm of the list, its line the datacontext: the firm's icon
+	### (vanilla's company tooltip, a click to its panel), its name and its
+	### Favor, and the request's button, its price and its reasons on the
+	### hover (the request's own walk: the price reads the state as well).
+	### 28 + 6 + 236 + 4 + 236 = 510. A line whose firm is gone shows nothing.
+	type te_state_pa_inv_line = flowcontainer {
+		visible = "[ScriptContainer.MakeScope.Var('te_pa_ih_firm').GetCompany.IsValid]"
+		direction = horizontal
+		ignoreinvisible = yes
+
+		widget = {
+			size = { 28 28 }
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ih_firm').GetCompany]"
+
+			button = {
+				size = { 28 28 }
+				parentanchor = center
+				texture = "[Company.GetCompanyType.GetIcon]"
+				onclick = "[InformationPanelBar.OpenCompanyPanel( Company.Self )]"
+
+				tooltipwidget = {
+					FancyTooltip_Company = {}
+				}
+			}
+		}
+		widget = {
+			size = { 6 28 }
+		}
+		textbox = {
+			size = { 236 28 }
+			align = left|vcenter|nobaseline
+			using = te_pa_fontsize_row
+			elide = right
+			text = "te_state_pa_inv_firm"
+		}
+		widget = {
+			size = { 4 28 }
+		}
+		te_pa_action_button = {
+			datacontext = "[GetScriptedGui('te_pa_fv_inv_sgui')]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
+			tooltip = "te_pa_fv_inv_btn_tt"
+			blockoverride "action_text" {
+				text = "te_pa_fv_inv_btn"
 			}
 		}
 	}

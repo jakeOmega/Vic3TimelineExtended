@@ -2451,10 +2451,11 @@ types covert_operations_widget_types
 			}
 
 			### The standing order for a caught foreign operation (owner,
-			### 2026-11-04): the button cycles Ask, Ask about severe ones only,
-			### Always expose, Always watch (covert_catch_policy_sgui, which
-			### sets iw_catch_policy). A value row's 320 + 140 cells, the
-			### value a button.
+			### 2026-11-04): the button cycles Ask, Expose most, Always expose,
+			### Always watch, Watch most (the two "most" ask about severe ones
+			### only; covert_catch_policy_sgui, which sets iw_catch_policy). A
+			### value row's 320 + 140 cells, the value a button: a name takes
+			### at most 13 characters (test_covert_layout).
 			flowcontainer = {
 				direction = horizontal
 				ignoreinvisible = yes

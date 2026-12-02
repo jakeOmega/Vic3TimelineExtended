@@ -36,7 +36,7 @@ space_race_events.1 = {
 		name = space_race_events.1.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_apply_suborbital_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = suborbital }
 		# Celebrate the achievement - loyalists
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		add_loyalists = { value = small_radicals }
@@ -45,7 +45,7 @@ space_race_events.1 = {
 	option = {
 		name = space_race_events.1.b
 		ai_chance = { base = 3 }
-		sr_apply_suborbital_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = suborbital }
 		# Channel momentum into next milestone - innovation boost. Its own
 		# modifier: sr_suborbital is the permanent reward of a country that
 		# was not first, and adding it again here would collide with it.
@@ -81,7 +81,7 @@ space_race_events.2 = {
 		default_option = yes
 		trigger = { has_variable = sr_orbital_civilian }
 		ai_chance = { base = 5 }
-		sr_apply_orbital_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = orbital }
 		add_modifier = {
 			name = sr_orbital_civilian_astronaut
 			days = long_modifier_time
@@ -96,7 +96,7 @@ space_race_events.2 = {
 		name = space_race_events.2.b
 		trigger = { has_variable = sr_orbital_military }
 		ai_chance = { base = 5 }
-		sr_apply_orbital_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = orbital }
 		add_modifier = {
 			name = sr_orbital_military_pilot
 			days = long_modifier_time
@@ -112,7 +112,7 @@ space_race_events.2 = {
 		name = space_race_events.2.c
 		trigger = { has_variable = sr_orbital_scientist }
 		ai_chance = { base = 5 }
-		sr_apply_orbital_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = orbital }
 		add_modifier = {
 			name = sr_orbital_scientist
 			days = long_modifier_time
@@ -131,7 +131,7 @@ space_race_events.2 = {
 		}
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_apply_orbital_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = orbital }
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = medium_radicals }
 	}
@@ -180,7 +180,7 @@ space_race_events.3 = {
 		default_option = yes
 		trigger = { has_variable = sr_moon_site_shackleton }
 		ai_chance = { base = 5 }
-		sr_apply_moon_landing_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = moon_landing }
 		add_modifier = {
 			name = sr_shackleton_crater
 			days = long_modifier_time
@@ -194,7 +194,7 @@ space_race_events.3 = {
 		name = space_race_events.3.b
 		trigger = { has_variable = sr_moon_site_equatorial }
 		ai_chance = { base = 5 }
-		sr_apply_moon_landing_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = moon_landing }
 		add_modifier = {
 			name = sr_equatorial_plain
 			days = long_modifier_time
@@ -209,7 +209,7 @@ space_race_events.3 = {
 		name = space_race_events.3.e
 		trigger = { has_variable = sr_moon_site_tranquility }
 		ai_chance = { base = 5 }
-		sr_apply_moon_landing_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = moon_landing }
 		add_modifier = {
 			name = sr_sea_of_tranquility
 			days = long_modifier_time
@@ -223,7 +223,7 @@ space_race_events.3 = {
 		name = space_race_events.3.g
 		trigger = { has_variable = sr_moon_site_far_side }
 		ai_chance = { base = 5 }
-		sr_apply_moon_landing_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = moon_landing }
 		add_modifier = {
 			name = sr_far_side
 			days = long_modifier_time
@@ -243,7 +243,7 @@ space_race_events.3 = {
 		}
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_apply_moon_landing_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = moon_landing }
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = medium_radicals }
 	}
@@ -284,7 +284,7 @@ space_race_events.4 = {
 		default_option = yes
 		trigger = { has_variable = sr_probe_target_venus }
 		ai_chance = { base = 5 }
-		sr_apply_probe_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = probe }
 		add_modifier = {
 			name = sr_probe_target_venus
 			days = long_modifier_time
@@ -298,7 +298,7 @@ space_race_events.4 = {
 		name = space_race_events.4.b
 		trigger = { has_variable = sr_probe_target_mars }
 		ai_chance = { base = 5 }
-		sr_apply_probe_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = probe }
 		add_modifier = {
 			name = sr_probe_target_mars
 			days = long_modifier_time
@@ -313,7 +313,7 @@ space_race_events.4 = {
 		name = space_race_events.4.c
 		trigger = { has_variable = sr_probe_target_asteroid }
 		ai_chance = { base = 5 }
-		sr_apply_probe_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = probe }
 		add_modifier = {
 			name = sr_probe_target_asteroid
 			days = long_modifier_time
@@ -327,7 +327,7 @@ space_race_events.4 = {
 		name = space_race_events.4.g
 		trigger = { has_variable = sr_probe_target_tour }
 		ai_chance = { base = 5 }
-		sr_apply_probe_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = probe }
 		add_modifier = {
 			name = sr_probe_target_tour
 			days = very_long_modifier_time
@@ -348,7 +348,7 @@ space_race_events.4 = {
 		}
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_apply_probe_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = probe }
 		add_loyalists = { value = medium_radicals pop_type = academics }
 		custom_tooltip = {
 			text = SR_SHARE_DATA_RELATIONS_TT
@@ -468,7 +468,7 @@ space_race_events.5 = {
 # Base milestone is retired: the first lunar world a country founds with its own
 # fleet takes its place, and sr_lunar_colony_founded (space_race_effects.txt)
 # fires this the day after the world's founding event. The option pays the
-# first or later reward the Moon Base paid (sr_apply_moon_base_reward).
+# first or later reward the Moon Base paid (sr_apply_milestone_reward_base = { MILESTONE = moon_base }).
 space_race_events.6 = {
 	type = country_event
 	placement = root
@@ -496,7 +496,7 @@ space_race_events.6 = {
 	option = {
 		name = space_race_events.6.a
 		default_option = yes
-		sr_apply_moon_base_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = moon_base }
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = medium_radicals }
 	}
@@ -544,7 +544,7 @@ space_race_events.7 = {
 		default_option = yes
 		trigger = { has_variable = sr_mars_direct }
 		ai_chance = { base = 5 }
-		sr_apply_mars_landing_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = mars_landing }
 		add_modifier = {
 			name = sr_mars_direct_landing
 			days = long_modifier_time
@@ -558,7 +558,7 @@ space_race_events.7 = {
 		name = space_race_events.7.b
 		trigger = { has_variable = sr_mars_orbital_first }
 		ai_chance = { base = 5 }
-		sr_apply_mars_landing_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = mars_landing }
 		add_modifier = {
 			name = sr_mars_orbital_first
 			days = long_modifier_time
@@ -572,7 +572,7 @@ space_race_events.7 = {
 		name = space_race_events.7.c
 		trigger = { has_variable = sr_mars_robotic }
 		ai_chance = { base = 5 }
-		sr_apply_mars_landing_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = mars_landing }
 		add_modifier = {
 			name = sr_mars_robotic_precursor
 			days = long_modifier_time
@@ -599,7 +599,7 @@ space_race_events.7 = {
 		}
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_apply_mars_landing_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = mars_landing }
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = large_radicals }
 	}
@@ -637,7 +637,7 @@ space_race_events.8 = {
 		name = space_race_events.8.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		sr_apply_interstellar_probe_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = interstellar_probe }
 		# Fusion torch drive - proven technology, reliable thrust
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = large_radicals }
@@ -646,7 +646,7 @@ space_race_events.8 = {
 	option = {
 		name = space_race_events.8.b
 		ai_chance = { base = 3 }
-		sr_apply_interstellar_probe_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = interstellar_probe }
 		# Antimatter catalyzed drive - experimental but faster
 		add_loyalists = { value = large_radicals pop_type = academics }
 		add_loyalists = { value = medium_radicals pop_type = engineers }
@@ -656,7 +656,7 @@ space_race_events.8 = {
 	option = {
 		name = space_race_events.8.c
 		ai_chance = { base = 2 }
-		sr_apply_interstellar_probe_reward = yes
+		sr_apply_milestone_reward_base = { MILESTONE = interstellar_probe }
 		# International probe - share costs and data with all spacefaring nations
 		custom_tooltip = {
 			text = SR_INTL_PROBE_RELATIONS_TT

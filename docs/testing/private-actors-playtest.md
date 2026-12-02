@@ -43,12 +43,21 @@ investment rights and Corporate Concessions (items 250 to 264, and the `rights_t
 terms as concepts item 272. The firms in the law tooltip add items 273 to 276, and the `law_tooltip` self-check.
 The owner's notes of 2026-11-30 add a petition abroad that says where (item 277) and the Move Abroad alert kept to
 the parties (item 278). The third pass's Favor track adds Favor, its earns and the four requests (items 310 to 329, and
-the `favor_cartel_eased` self-check).
+the `favor_cartel_eased` self-check). pa4 adds two more requests, Invest Here and Keep the Peace, and the company town's
+employment term (items 365 to 379, and the `favor_invest_pull` and `favor_invest_could` self-checks).
 
 The third pass's rights track (2026-11-30) adds investment rights granted by an overlord, asks within reach and what
 would meet a petition (items 287 to 294, and the `rights_overlord_basis` self-check). The third pass's laws track adds
 the campaign for a law, its movement money and the rule once private ownership has ended (items 295 to 309, and the
-`law_camp_chance`, `law_camp_chance_enacting` and `law_camp_mv_modifier` self-checks).
+`law_camp_chance`, `law_camp_chance_enacting` and `law_camp_mv_modifier` self-checks). Three fixes (issues #2168,
+#2171 and #2188) add items 380 to 385 and the `fix_inv_add` and `fix_inv_take` self-checks.
+pa5's numbers track (2026-12-01) adds items 386 to 389: Favor's earn table raised, movement money weaker against a
+movement than for it, and the movements probe off.
+
+pa5 adds which law a firm asks for, weighed by its chance and skipping a law with no backing (items 398 to 405, and
+the `law_pick_chance` self-check). A law that forbids monopolies ending or grandfathering the charters (issue #2202)
+adds items 406 to 415 and the `charter_grandfathered` self-check. pa5's draw among laws close in score adds items
+416 to 419 and the `law_pick_factor` self-check.
 
 ## Self-checks
 
@@ -69,6 +78,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `ledger_size` | the first "holds 40% of its sector" line (verb 11) | the entry's size equals the share it was saved from | the size didn't arrive: a saved scope value reads as nothing in `set_variable` | stage the size in a country variable for `te_pa_ledger_add`, as `un_ledger_log_add` stages its amount |
 | `cartel_rents` (probe 2) | armed when a cartel's modifier is first applied (a quarter after it forms, strength 5 or more), read at the owner's next monthly pulse | `country` falls by `want` (the cut its strength asks, to 0.002): the modifier's multiplier, `var:te_pa_cm_<type>`, resolved against the owner; and where `seat_has=1`, the seat building's own read falls by it too: a country's `building_<type>_throughput_add` reaches the type's buildings | `country` off: the multiplier didn't resolve (the wrong ROOT) or the type isn't registered, or another cartel of a building type the two share moved the sum in the same quarter (read the numbers); `seat` off with `country` right: the country line doesn't reach the buildings | a restricted production method switched in on the firm's buildings (`activate_production_method`, one per building type, in place of the throughput line; the method's switch back when the cartel ends) |
 | `charter_monopoly` | armed at the first monopoly charter granted (on a petition or from Grant a Charter), read at the owner's next monthly pulse | `held=1 any=1`: `add_company_monopoly = bt:<its main building type>` gave the company the engine's monopoly on that type, and both `company_has_building_type_monopoly` and `company_has_monopoly` read it | both 0: the effect gave nothing (or the reads fail); `held=0 any=1`: a monopoly, but not on that type, or the type read fails | the block form, `add_company_monopoly = { building_type = bt:<type> }`, in `gen_private_actors.py`'s `render_charter`; failing that, the charter rests on its lawful, permanent cartel alone (built) |
+| `charter_grandfathered` (issue #2202) | inline in `te_pa_ch_monthly`'s walk of the grandfathered charters: armed on the first one whose month after the choice has come and whose window is clean (`te_pa_ch_sc_clean`: its main building type known, its country's laws that forbid monopolies those it grandfathered under, `te_pa_ch_laws`, and no other grandfathered firm there on the same main building type), its monopoly held or just granted again; read at each of that firm's monthly walks after, before the month's grant, a miss counted where the monopoly is gone; the verdict after 13 readings (`te_pa_ch_sc_months`). Disarmed, the readings void, where the window is spoilt (a law that forbids monopolies joins or replaces the other there, or another grandfathered firm there comes onto its building type) or the charter stops being grandfathered (its sunset dropped, its ten years out, the firm gone); a firm grandfathered later, or in another country, arms it again | `readings=13 missed=0`: a monopoly granted under such a law, after the engine's one strip at the law, was held at every monthly reading for 13 months with nothing else touching it: the engine does not strip it again in a year, a yearly strip included | `missed` above 0: the engine took it again at that many readings (the monthly grant puts it back, so the charter holds its monopoly for part of each month at best) | the grandfathered charter rests on its lawful, permanent cartel alone: drop the grant from `te_pa_ch_keep_all` and `te_pa_ch_monthly` |
 | `petition_answered_early` (spec § 7 fact 5) | armed at the first petition answered from the tab's petition box (`te_pa_move_answer_now`, before its clear), with the month it was answered and the month it would have ended; read at that country's first monthly pulse after the old deadline | `ended=0 gap=1 open=0`: no end event fired after the answer, the gap began at the answer's month (`te_pa_move_last`), and no move is under way: an answer run from a scripted GUI leaves the frame sound | `ended=1`: an end came after the answer, so the scripted GUI's clear did not hold and the event at the old deadline fired too; `gap=0`: the gap did not begin at the answer; `open=1`: the move is under way again. A clear since that was not an end (the rule switched off and on) moves the gap's start and disarms the check, which then waits for the next early answer | the buttons set the answer and the event at the end applies it: they set a country variable for the shape, `te_pa_move_end` reads it in place of the event, and the box says the answer is given and lands at the end |
 | `law_progress` (probe 10) | armed at the first firm's speed (`te_pa_do_speed`), just before its `add_law_progress`; read at the country's next monthly pulse | `same=1` with the phase the same or later, or `passed=1`: progress added from a pulse leaves the enactment sound; `with_setback=1` says a firm set the same law back within the year too (probe 10's second question). The checkpoint's bar itself has no script read: item 47 watches it | `same=1` with an earlier phase: the progress set the enactment back; `same=0 passed=0`: the enactment ended unpassed (broken, or a failure the engine rolled: read the law panel's history) | a timed `country_law_enactment_success_add` modifier in place of `add_law_progress`, as vanilla's strike events use |
 | `momentum_from_pulse` (probe 9) | armed at the first campaign money that buys momentum (`te_pa_campaign_spend`, in a campaign); the party's momentum read just before, at once after, and at the country's next monthly pulse | `momentum` rose by half the amount or more at once: `add_momentum` from a pulse moves the party's momentum; `in_government` says whether it was a governing party (probe 9's "for any party") | no rise at once: if `month` rose by the amount, the effect waits for a tick and works (move the OK to the month's read); if not, it does nothing from a pulse | patronage everywhere: `te_pa_cm_momentum_form` = `always = no` |
@@ -83,7 +93,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `involvement_added` (probe 1) | armed at the first quarterly `add_involvement` in a region where the concession's home holds no interest tier (None); the adds of that concession summed; read after each add | the home's tier in the region rose (with `added`, what went in by then): Involvement added from a pulse stays long enough to move a tier | `added` reached 2,500 (vanilla's Texas entry's step from None) and the tier is still None: script-added Involvement doesn't stay, or `add_involvement`'s `value` takes no script value (the effect gets `scope:te_pa_cn_state.var:te_pa_cn_w_add`) | Involvement added once when a concession opens, a literal, and never taken back (probe 1's own); a literal ladder if only the script value fails |
 | `colonization_rights_pact` (probe 5's answer) | armed at the first colonization rights Back on the frontier creates (the host, the trading post's state, the home, whether its law has colonial affairs); read at the home's monthly pulse a month later | `pact=1 truce=1`: the home holds vanilla's `colonization_rights` pact over the host and the two-way truce its requirement reads, so `create_diplomatic_pact` makes a pact vanilla marks unselectable (`colony` says whether a colony of the home grows in the state region yet) | `pact=0`: the engine refused the pact or its requirement cancelled it at once (`truce` says whether the truce held) | built and automatic: while the home holds no rights over the host, the trading post's colony growth twice over (`te_pa_cn_post_write`); else a play of the mod's own with the `colonization_rights` war goal |
 | `play_from_script` (probe 6) | armed at the first play pressed over a lost pledge (`te_pa_rd_press`); read at the home's next monthly pulse | the home leads a play the host is party to, or is at war with it: vanilla's `dp_give_foreign_investment_rights`, `dp_open_market` or `dp_make_protectorate` started from script | no play of the home's against the host a month on: the type's `possible` (aggressive plays permitted, the interest marker investment rights requires) or the engine refused it | a play type of the mod's own for each of the three, as `dp_te_independence_war` is (not built) |
-| `involvement_taken_back` (probe 1, its negative half). **BROKEN 2026-11-29** (a harness run, a year on from a copy of the 1936 save: `tier_before=4`, not fallen a month later; which of the two readings it is, is #2171's to settle, with the bounds assertion `add_involvement` trips) | armed at the first Involvement of 2,500 or more taken back (Forbid's Comply or Stay quietly, Enforce the Order won, Compensate) where the home holds a tier in the region; read a month later | the home's tier in the region fell: a negative `add_involvement` takes Involvement back | the tier did not fall: it takes nothing back, or the home's other Involvement there holds the tier (look at the diplomatic lens's figure before and after) | take nothing back (spec § 16, probe 1); drop the add in `te_pa_pr_take_back` |
+| `involvement_taken_back` (probe 1, its negative half). **BROKEN 2026-11-29** (a harness run, a year on from a copy of the 1936 save: `tier_before=4`, not fallen a month later; which of the two readings it is, is #2171's to settle, with the bounds assertion `add_involvement` trips) | armed at the first Involvement of 2,500 or more taken back (since issue #2171 what is taken back is the faded tally, what could still remain of the concession's adds, so it seldom arms: the fix_inv lines below read the take-back instead) (Forbid's Comply or Stay quietly, Enforce the Order won, Compensate) where the home holds a tier in the region; read a month later | the home's tier in the region fell: a negative `add_involvement` takes Involvement back | the tier did not fall: it takes nothing back, or the home's other Involvement there holds the tier (look at the diplomatic lens's figure before and after) | take nothing back (spec § 16, probe 1); drop the add in `te_pa_pr_take_back` |
+| `fix_inv_add` (issue #2171) | the first add of Involvement to a country at Pervasive (4) or Hegemonic (5) in the region (a concession's quarterly add, to its home or its protector, or Back's step) | always OK, with `tier`, `asked` and `added`: at 5 `added=0`, at 4 at most 1,000 | (no BROKEN form; the bounds assertion `add_involvement` tripped, `error.log`'s Involvement line, coming back is the failure) | hold every add at Pervasive or above to 0 (`te_pa_inv_room` 0 from tier 4) |
+| `fix_inv_take` (issue #2171) | the first Involvement taken back (Forbid's Comply or Stay quietly, Enforce the Order won, Compensate) that shows something: the fade's tally above 0 or the home at Observant or above (the second review; most take-backs read 0 at None) | always OK, with `tier`, `built` (what the concession added in all: what the take-back took before the fix), `left` (what the fade at 20 a week leaves of it) and `taken` (that, held to the bottom of the home's tier less 100, the decay of the 30 days a risen tier is kept, so 0 at Observant and None): `built` above the top of `tier` (100 None, 1,000 Observant, 2,500 Engaged, 5,000 Influential, 9,000 Pervasive) means the old take-back would have passed 0, the issue's second case | (no BROKEN form; the assertion coming back is the failure) | take nothing back (spec § 16, probe 1's fallback) |
 | `state_card_list` (spec § 7 fact 4; the second pass, Task W3) | armed at the end of a country's quarterly `te_pa_cards_refresh` on the first state it gave the state card's lines, with their count and the month they were made (`te_pa_st_cards_q`); read at that country's first monthly pulse a month or more later | `lines` = `read`, one or more: the state's own variable list `te_pa_st_cards` still holds every line (a script container parented to the state, tag `te_pa_card`) a month on. Whether the state view draws them (`State.MakeScope.GetList`, as `gm_trophies_here` does) is the in-game item's, which no script can read | `read` below `lines`: the containers did not last on the state's list. A list rebuilt since (a click's refresh, the quarter), cleared (the rule off) or rebuilt by another owner disarms the check, which then arms at the next refresh | the card filters the owner's firm rows (`te_pa_rows`) by state, and a host's concessions by its Abroad rows (`te_pa_ab_here`), with no list on the state |
 | `rights_treaty` (spec § 7 fact 2; the Concessions track, Task C5) | armed at the first investment rights treaty an AI government signs for a firm's pledge (`te_pa_rights_ai_treaty`, once its guard passed: the host, the home and the month) and read at once; if the article is not there yet, read again at the home's monthly pulse a month later. No line while the case says nothing: the home gone, or at the later read the host gone, the two at war or one the other's subject; the check then arms at the next such treaty | `article=1` (`months=0` when read at once): the host holds a `foreign_investment_rights` article with source the host and target the home, so `create_treaty` from a pulse makes an in-force investment rights treaty between two AI countries without the host's acceptance, and the pledge is kept at that month's read (line 162) | `article=0`: no such article at once nor a month on, the two at peace and neither the other's subject: the treaty was not made, was made as a draft, or waits on the host's acceptance; the AI's pledge then stands as a player's would, kept only by a basis made otherwise. A host that broke the treaty within its first month can still read here: check the host's treaties in the save before calling it | the spec's (§ 7 fact 2): an AI government's Grant weighed only where it already holds leverage or rank over the host, making the article directly; or no AI government grants this kind |
 | `rights_overlord_basis` (the third pass's rights track, R1) | after the legal basis is written for a candidate site (`te_pa_cn_site_weigh`) or a concession's quarter (`te_pa_cn_basis_read`): the first host that is a subject, not of the firm's home, not decentralized, whose top overlord holds a `foreign_investment_rights` article whose target is the home, found by a walk of the overlord's treaties apart from the trigger it checks. No line while no such host and article turn up | `via=1 code=2`: `te_pa_cn_rights_via_overlord` reads the overlord's grant (its `top_overlord ?=` scope and its `source_country = <host>.top_overlord` chain work), and the state's basis is 2, Investment Rights through its overlord; `own=` says whether the host had granted its own as well | `via=0`: the trigger missed the article the walk found (the scope or the chain failed); or `via=1` with another code (a basis read before it, or none) | basis 2 reads the host's own article only, the behavior before the third pass, so a subject's firms ask in vain (the owner's report of 2026-11-30); the overlord's grant then needs another reading, such as a walk of its treaties as the self-check's |
@@ -91,10 +103,16 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `concession_draw` **OK 2026-11-29** (the same run: wanted 0.062, the state's sum moved 0.100 to 0.162) (plan facts 2 and 8; the Concessions track, Task C4) | armed in the state pulse at the first concession that draws (a legal basis, not kept quietly, strength 10 or more, of a firm type with a draw group) whose modifier was not on the month before (a new concession, a basis regained, a quiet one exposed), in a state with no other concession, before its modifier is applied: the state's construction efficiency of the type's first draw group (`before`, `te_pa_gen_cn_draw_read`) and the state's levels in that group (`levels`); read at that state's next monthly pulse, before the re-apply. A `TE_PA_INFO concession_draw_levels` line follows twelve months after arming | `after` is at least `before` plus 99% of `want` (the multiplier last applied times `concession_draw`): `te_pa_concession_<type>`'s `building_group_<group>_construction_efficiency_add`, at the multiplier held in `var:te_pa_st_cn_mult<N>`, reaches the state's sum and `modifier:` reads it in state scope; `after` minus `before` equal to `want` says nothing else moved it. The info line's `levels` then and a year on (whoever built them) are data for the owner on whether the draw brings investment, not a verdict | `after` short: the multiplier didn't resolve against the state, a state modifier's building group field doesn't reach the state's sum, or `modifier:` doesn't read it in state scope (the state's modifiers tooltip, "<company> Concession", says which); another source of that group's construction efficiency falling in the same month moves the sum too. A slot that stops drawing before the read disarms the check for the next | no draw: `concession_draw` 0 in `private_actors_config.py` and a rerun of `gen_private_actors.py`, which writes the concession modifiers with no line; the state card hides the figure at 0 |
 | `cc_names_firm` (plan facts 3 and 4, spec § 7 fact 3; the Concessions track, Task C6) | the first monthly pulse (`te_pa_rights_monthly`, its end) of a country that is the target of an in-force Corporate Concessions article, found by the article's type and that party alone; it waits, with no line, while the named company is not a firm of that country with a record, or while no third country has a company to compare | `input=1 named=1 other=0`: the article's `input_company` resolves to a firm of the target, and the basis trigger itself (`te_pa_cn_b_cc`, the article's source as the host) holds for that firm and not for another country's company, so basis 4 licenses the named firm alone; and a firm was named at all, so the treaty window (or the AI) offered the target's companies (fact 3). Item 262 looks at the window itself | `input=0`: the company input read as nothing, or the company it named is gone (the diplomacy panel shows which); `named=0`: `input_company ?= <a company>` failed for the named firm; `other=1`: it held for a company the article does not name | the plan's: a scripted button on the host's Abroad section granting a named foreign firm the right, held in script and read as basis 4 |
 | `law_tooltip` (the firms in the law tooltip, 2026-11-29). **OK 2026-11-29** (a harness run on a copy of a 1936 save: `number=11 want=11 for=0/0 against=5/5 shown=1`, a country enacting a covered law) | the first monthly pulse, with the rule on, of a country enacting a covered law on which some firm stands (`te_pa_debug_lawtip_read`, from `te_pa_debug_politics_monthly`) | `number` = `want`, above 0: the enacting law, a law scope (`currently_enacting_law`), saved as `scope:te_pa_tip_law` as the tooltip saves the hovered law, matches the law table through `scope:te_pa_tip_law.type = law_type:<law>`; `for` and `against` each equal the Politics section's live count (`te_pa_side_count_<side>`); `shown=1`. Whether the tooltip's `Law.MakeScope` arrives as a law at all, script cannot see: item 273 | `number=0`: a saved law's type does not compare to a law type that way; counts that differ: the generated ladder misses a law (a generator bug) | `number=0`: the block's first level alone, the law being enacted from the Politics section's stored figures, a side with no spender yet shown by its count alone: `FIRMS_ANY_LAW = False` in `gen_law_effects_gui.py`, then rerun it and `organize_loc.py` |
-| `law_camp_chance` (the third pass's laws track, 2026-11-30) | the first reading of each of the first ten campaigns for a law in the game (`te_pa_debug_camp_chance`, from `te_pa_camp_read`) | `above` 1 or more, `outside=0`, and `advance` or `stall` not one value: the quoted `"enactment_chance_for_law(law_type:<law>)"` and `"stall_chance_for_law(law_type:<law>)"` store the chances as numbers (read so in game on 2026-11-30; a campaign's law does not pass yet, so many readings are low) | `above=0`, `outside` above 0, or every reading one value: the numbers are not the chances (a law in force or one the country cannot enact reads 0.05 to advance) | the block-form ladder of comparisons (`enactment_chance_for_law = { target = law_type:<law> value > N }`, steps of 0.05) the laws track first built |
-| `law_camp_chance_enacting` (the same) | the first five readings of a campaign while its country enacts another law | `above` 1 or more: an enactment under way does not hide another law's chance (read so in game on 2026-11-30) | `above=0`: every reading during another enactment is the floor, so no law is ripe while one runs | ripeness during an enactment from the firm's last readings taken outside one |
-| `law_camp_mv_modifier` (the third pass's laws track, 2026-11-30) | armed in `te_pa_gen_mvm_quarter` at a movement money modifier's first application in a country since its total was made anew, at a multiplier of 0.1 or more either way; read at that country's next monthly pulse (`te_pa_debug_camp_mv_read`) | the capital's `modifier:state_pop_support_<type>_mult` moved by 0.25 times the multiplier, within 0.01: a country modifier's state line reaches the country's states | `after` = `before`: it does not reach them (a law enacted or the rule switched off and on in that month could also move it: read the multiplier against the state's pop attraction tooltip) | movement money becomes patronage for the interest group the movement most influences |
+| `law_camp_chance` (the third pass's laws track, 2026-11-30; pa5) | the first reading of each of the first ten campaigns for a law in the game (`te_pa_debug_camp_chance`, from `te_pa_camp_read`) | `above` 1 or more, `outside=0`, and `advance` or `stall` not one value: the quoted `"enactment_chance_for_law(law_type:<law>)"` and `"stall_chance_for_law(law_type:<law>)"` store the chances as numbers (read so in game on 2026-11-30; a campaign's law does not pass yet, so many readings are low) | `above=0`, `outside` above 0, or every reading one value: the numbers are not the chances (a law in force, one the country cannot enact or one nobody in government backs reads only the country's `country_law_enactment_success_add`, 0 to 0.05 from the mod's spare-authority bonus, `legislative_efficiency`; 0.05 in 1836 Britain, where the readings of 2026-11-30 were taken); or, since pa5 with the pick's floor on, every reading at the floor although each law's pick read it above the floor that turn (`te_pa_gen_camp_chance` disagrees with `te_pa_gen_try_chance`). The 64-year AI run read on 2026-12-01 logged BROKEN with every advance reading at 0.05 or less and stall readings from 0 to 0.34: the numbers were read, and its firms were campaigning for laws nobody in government backed, which read 0 to 0.05 by their country's spare authority (most of the run's campaigns were for Combination Acts), a degenerate input the old verdict took for unread numbers. Since pa5 `above` counts readings above `te_pa_law_pick_floor`, no campaign begins for a law at the floor, and ten readings all at the floor with the floor off (`LAW_PICK_BY_CHANCE` False) log nothing and re-arm. No verdict rests on a reading of exactly 0.05: unbacked laws reading 0 where authority is short are at the floor too | the block-form ladder of comparisons (`enactment_chance_for_law = { target = law_type:<law> value > N }`, steps of 0.05) the laws track first built; for the pa5 disagreement, a generator fault: compare the two readers |
+| `law_camp_chance_enacting` (the same) | the first five readings of a campaign while its country enacts another law | `above` 1 or more (above `te_pa_law_pick_floor`): an enactment under way does not hide another law's chance (read so in game on 2026-11-30). Since pa5 a campaign the pick no longer names ends before its reading, so the readings are of laws the pick read above the floor that turn and an OK is all but given; `law_pick_chance` is the check that would see an enactment hiding every chance | `above=0`: every reading during another enactment is the floor, so no law is ripe while one runs (since pa5, only where the campaign's reader disagrees with the pick's) | ripeness during an enactment from the firm's last readings taken outside one |
+| `law_pick_chance` (pa5, 2026-12-01) | the first 20 firms whose law pick weighed a law past its cheap tests (its side above 0, open, allowed: `te_pa_g_law_cands`), at the turn (inline in `te_pa_debug_turn`); unarmed while `LAW_PICK_BY_CHANCE` is off | `named` 1 or more, `outside=0`, and the named laws' chances not one value: the pick reads each law's chance to advance (`te_pa_gen_try_chance`) and names a law with backing; `laws` and `at_floor` say how many laws the firms weighed and how many read at the floor | `named=0`: every law twenty firms favor read at the floor, which a working reading gives only where nobody in government backs any of them (each then reads its country's spare-authority bonus, 0 to 0.05, or less under a negative `country_law_enactment_success_add` such as an amendment's), so every firm would name no law, campaign for none and petition for none; `outside` above 0: not a chance of 0 to 1; or every named chance one value | `private_actors_config.LAW_PICK_BY_CHANCE = False` and a rerun of the generator: every chance reads 1, so none is at the floor and the pick is by side alone (the floor at 0 would not do it: a reading of 0 scores 0) |
+| `law_pick_factor` (pa5, laws close in score drawn, 2026-12-01) | the first 20 firms' turns (inline in `te_pa_debug_turn`, after `law_pick_chance`), each reading `te_pa_law_pick_factor` twice in a row as the walk reads it (a value multiplied by it), its draw the factor less 1; unarmed while `te_pa_law_pick_spread` is 0 or `LAW_PICK_BY_CHANCE` is off, where the factor is 1 by design | every draw within plus or minus `te_pa_law_pick_spread` (0.05), the lowest below 0 and the highest above, and `same` below `firms`: vanilla's `fixed_range` with named bounds (a negative one among them; the mod's first in an effect) rolls within them, and afresh at each read, so each law of a pick gets its own factor | a draw outside the spread (a law more than a tenth behind could be named, and the keep rule's margin over the widest swing no longer holds); none below 0 or none above (the range reads 0, one bound, or a negative bound as 0: the draw does nothing or only lifts); `same` = `firms` (one roll serves several reads, so the laws of one pick share a factor and never change places) | `te_pa_law_pick_spread = 0` in `te_pa_campaign_values.txt`: the factor reads 1 with no range read, and the pick is #2214's exactly, equal scores still drawn |
+| `law_camp_mv_modifier` (the third pass's laws track, 2026-11-30) | armed in `te_pa_gen_mvm_quarter` at a movement money modifier's first application in a country since its total was made anew, at a multiplier that moves the reading by 0.025 or more either way (`te_pa_sc_cmm_min_move`; since 2026-12-01 money for it arms it from a tenth of its full total, money against from a quarter); read at that country's next monthly pulse (`te_pa_debug_camp_mv_read`) | the capital's `modifier:state_pop_support_<type>_mult` moved by 0.25 (the modifier's value, the size for) times the multiplier as applied, within 0.01, either way: a country modifier's state line reaches the country's states | `after` = `before`: it does not reach them (a law enacted or the rule switched off and on in that month could also move it: read the multiplier against the state's pop attraction tooltip) | movement money becomes patronage for the interest group the movement most influences |
 | `favor_cartel_eased` (the third pass's Favor, F3) | armed at the quarter, before the refresh, on the first eased cartel whose modifier holds a multiplier of 0.05 or more; read at the owner's monthly pulse a month or more on | the country's cut for the firm's type (`te_pa_gen_cartel_tp_country`) rose by the share the cartel held (`want`, its old multiplier times the cut, to 0.002): an `add_modifier` at multiplier 0 cuts nothing | the sum moved by less, or not at all: a modifier at 0 still cuts, or another cartel of the type moved the sum the same month (read the ledger) | Ease the Cartel halves the cartel's strength for its term instead of applying its modifier at 0 |
+| `favor_invest_pull` (pa4's Invest Here) | armed at the first Invest Here in a state with no concession slot and no other firm leaning there (before its mark); read at the owner's monthly pulse two months or more on, while the state is still the owner's, one firm's and slotless (a term ended or another source there disarms it, to arm again) | `read` = `want` (1000, a concession's pull at strength 50): the state pulse writes Invest Here's pull for the firm's type's first building group | `read` below `want` (0): the pulse did not add it (the hook in `te_pa_cn_state_monthly`, the staged type, or the dispatcher's T and V) | `te_pa_fv_inv_on` 0 (`te_pa_favor_values.txt`) withdraws the request: the state card's section and the AI's use hidden, a term in force runs out |
+| `favor_invest_could` (pa4's Invest Here) | read where a state card's list is built, at the player's click (inline in `te_pa_fv_inv_list_open`): of the country's firms that hold one of their building types or its resource in the state (`te_pa_gen_fv_inv_holds`), how many `can_construct_building` reads true for (`te_pa_gen_fv_inv_could`); fewer than three holders with none true says nothing, and the next list counts again | `could` 1 or more: the trigger reads true from script, in the state-scope form vanilla uses (`common/script_values/india_values.txt`, `events/india_events/british_dictates.txt`); it does not rule out a true everywhere (item 366's landlocked state) | `could=0` with three or more holders: it reads false from script, and Invest Here lists no firm anywhere (or every holder there is at its resource's cap: read the state's buildings) | offer every firm that holds one of its building types or its resource in the state (`has_building`, `has_potential_resource`: `te_pa_gen_fv_inv_holds` in `te_pa_fv_inv_could`'s place) |
+| `court_cartel_ministry` (pa5, 2026-12-01) | the first monthly pulse, with the rule on, of a country whose Ministry of Consumer Protection stands at 2 levels or more (inline in `te_pa_debug_monthly`) | `read` is 5 times `level`: the institution's `country_cartel_suit_chance_add`, on its own `modifier`, reaches the country's `modifier:` sum scaled by its level, which the suit's chance reads | `read` 0 (the line does not reach `modifier:`) or 5 whatever the level (not scaled); a level changed the day before may read BROKEN once, so read the logged level against the save | the term reads the level by the quoted `institution_investment_level` and multiplies by 5 (`te_pa_consumer_ministry_level`, the first build of 2026-12-01) |
+| `court_labor_ministry` (pa5, 2026-12-01) | the first monthly pulse, with the rule on, of a country under Pro-Labor or Pro-Capital Ministry of Labor with the institution at 2 levels or more (inline in `te_pa_debug_monthly`) | `read` is 5 times `level` under Pro-Labor, -5 times under Pro-Capital: a law's `institution_modifier` line reaches the country's `modifier:` sum scaled by the level | anything else, as above | the term reads the law (`has_law`) and the level (`te_pa_labor_ministry_level`) and multiplies by 5 or -5, the first build |
 
 ## An observer run (Task 11a)
 
@@ -1561,7 +1579,7 @@ money without elections; and one country under Command Economy for item 307.
     shows "Favor N" right of the name (the name shrinks toward 12 before it elides), and the page's currencies end with
     a Favor meter and its five figures. Every figure 0 until something earns it.
 311. **A law it wanted.** Enact a law some firms are for (the Politics section's "for" side). When it passes, each of
-    them gains 5 a point of its stance, and the ledger has one line from the largest of them ("counts X, now in force,
+    them gains 15 a point of its stance (5 before 2026-12-01), and the ledger has one line from the largest of them ("counts X, now in force,
     in its government's favor, one of N firms that do"). Repeal and re-enact a law of the same group within ten years:
     no second earn.
 312. **A trade policy.** The same with a trade policy a firm is for: it still earns, though its stance reads 0 once
@@ -1573,15 +1591,16 @@ money without elections; and one country under Command Economy for item 307.
     the N/2 the same law earns it unasked". Nothing changes at the answer; when the law comes into force the firm gains
     the double and a line "counts its petition, met, in its government's favor: Favor +N". The settlement pays it
     nothing more for that law.
-315. **The other petitions' answers.** A tariff petition's Take it up (10 at its five years held), a rescue (30 at the
-    relief line's natural end, or 30 for a rescue's tariff), Back abroad (30 at its ten years), rights (16 when the
-    basis stands), a charter (20 at once) and a buyers' suit (10 at once): each answer's hover states it. Refuse says
+315. **The other petitions' answers.** A tariff petition's Take it up (10 at its five years held), a rescue (40 at the
+    relief line's natural end, or 40 for a rescue's tariff), Back abroad (40 at its ten years), rights (24 when the
+    basis stands), a charter (30 at once) and a buyers' suit (10 at once): each answer's hover states it (the figures
+    since 2026-12-01). Refuse says
     "Favor -10, never below 0"; Stand aside "no change either way". The review's fixes: Back abroad over a concession
-    lost meanwhile pays nothing at ten years, only when the redress is kept (broken, -20 and nothing else); a Back
+    lost meanwhile pays nothing at ten years, only when the redress is kept (broken, -30 and nothing else); a Back
     whose concession was already gone, with no redress, records nothing. A firm whose rights petition is before you
-    when the basis appears gets no unasked 8: Grant then pays 16, never 24. With a standing order suing two cartels in
+    when the basis appears gets no unasked 12: Grant then pays 24, never 36. With a standing order suing two cartels in
     one month, each suit's line names a buyer of its own good.
-316. **Losses.** Break a pledge (let a law pledge's deadline pass, or End the Relief Line early): -20, the End the
+316. **Losses.** Break a pledge (let a law pledge's deadline pass, or End the Relief Line early): -30, the End the
     Relief Line hover saying so first. Bring Suit, Levy on Rents, Close the Press, Send Troops or Break the Town: each
     hover says the firm's Favor falls by 5, and it does.
 317. **Fade and Favored.** A firm at Favor 40 holds 38 a turn later. A Favored firm below 20 gains 1 a year; at 20 or
@@ -1646,6 +1665,81 @@ money without elections; and one country under Command Economy for item 307.
     back at the next month for the months it had left. A revolution's winner takes the scandal at its next month too.
 329. **Logs.** With the card open and its hovers up, `error.log` shows no line naming `te_pa_fv_`, and the answer
     hovers raise none.
+
+### pa4: Invest Here, Keep the Peace and the company town's employment term (items 365 to 379)
+
+Design: `docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md`; how it is built: `private_actors.md` § Favor
+and § The State Card.
+
+365. **The state card's section.** With the rule on, a state of yours shows the Private Actors card at the foot of its
+    Overview even with no holding there: "Ask a Firm to Invest Here" and "List the Firms". A foreign state's card has
+    no such section; an observer sees none.
+366. **The list.** Click "List the Firms": one line a firm of yours that could build one of its building types there
+    now (its icon, its name, its Favor, "Invest Here"); a state where none could says so. "Close the List", or listing
+    another state, takes it away. Check the lines against the state: a state with iron and no mine lists your iron
+    miner, a landlocked one lists no shipbuilder. If no state ever lists a firm, `can_construct_building` reads false
+    from script: record it (the list would read `has_building` or `has_potential_resource` instead). Read the
+    `favor_invest_could` line in `debug.log` after the first lists: OK once a list counts a firm that holds one of its
+    building types there and can build another. Then, on a large country (twenty firms or more), open a state's list
+    and leave it open for a minute at speed 5: each line's button reads its conditions and price up to ten times a
+    second, so the game should keep its speed. If it slows, record the country, the number of lines and the speed with
+    the list open and closed.
+367. **Invest Here's price.** The button's hover gives the price in its lines: 20; +50% where the state has none of
+    the firm's building types and none of the resources they stand on; +50% under Laissez-Faire, -25% under
+    Interventionism or Dirigiste Policy (each naming the law in force); Grievance; held to 100. Greyed with a reason a
+    condition: not enough Favor, its investment already leaning to a state, nothing it can build there; under Command
+    Economy or Cooperative Ownership the one reason "our firms keep no money of their own". The reasons hold no line
+    of debug text, and a firm that qualifies shows every reason met (the line's firm and state are saved bare, before
+    the reasons, as vanilla saves a scope before the reason that reads it; if a stray line shows above the reasons,
+    that save is what prints it).
+368. **The lean.** Click: the firm's Favor falls by the price, the ledger says "leans its investment to <state> for ten
+    years at its government's request, for N Favor", and the firm's Favors card says "Invests in <state> at our request:
+    120 months left". Over the next years, watch the private construction queue in that state against a like state:
+    the firm's building types should be chosen there more often. Read the `favor_invest_pull` line in `debug.log`.
+369. **Two firms, one state.** Two firms of different types leaning to one state: each type's buildings are favored. A
+    state whose concession slot the firm also holds (a home state taken from a host, before the slot's next quarter
+    closes it) adds no second pull.
+370. **Invest Here's ends.** Ten years on, a line "no longer leans its investment to <state>: the ten years are out" and
+    the card's line goes. Give the state away (a peace deal, a release): the line says the state left the country, at
+    the firm's next quarter, and the lean stopped at the state's next monthly pulse. Enact Command Economy: "keep no
+    money of their own". No Favor comes back. Ask again at once: the full price again.
+371. **Keep the Peace's button.** On the Favors card, a fifth button, "Keep the Peace": 15; +50% while the executive's
+    Paternalism (the Temperament hover) is below 0; +50% under Guild System, Combination Acts or Anti-Strike Laws,
+    -25% under Right to Associate or while a court bars the firm from strikebreaking, each naming the law in force.
+    Greyed under Corporatized Unions or Factory Councils with the law named, while an arbitration holds the firm, with
+    its Funds below a year's welfare, or with its seat not ours.
+372. **Keep the Peace's effect.** Click: the Favor falls by the price, the firm's Funds by a year's welfare (line 60 and
+    line 249 "keeps the peace at its works for five years ..."), loyalists at its seat, Standing +2, a mild company
+    town founded at its seat where no town stands or its town grown (as the hover says), and a running Strike entry
+    eased. The card says "Keeps the peace at its works at our request: 60 months left".
+373. **No strike broken.** For the five years the firm's turn breaks no strike, open or secret (no line 61 from it),
+    and, while it seeks Labor Peace, pays welfare instead where its Funds allow; it founds no harsh company town and
+    turns no mild one harsh; a harsh town it held stands (Break the Town still works on it). A secret strikebreaking
+    from before the term exposed during it founds, hardens and grows no town (no line 65 or 66, the town's strength
+    unchanged), and a harsh town's welfare turns toward mild are kept. Five years on, line 250, and strikebreaking may
+    come back.
+374. **Keep the Peace's other end.** Enact Command Economy during the term: line 251 at the next quarter.
+375. **An AI government.** In an observer run, read the AI ledgers: "leans its investment to <its capital> ... (the
+    firm with the most Favor, for the capital, a year after any other request)", rare: at most one a year a country,
+    only from a firm at 45 Favor or more (60 before 2026-12-01); and "keeps the peace at its works ... (the largest employer in a state in
+    turmoil)" in a quarter with no Send Troops, Arbitrate or Break the Town line from that government. Note how often
+    each appears. No troops are sent to a firm keeping the peace, in any quarter of its five years (an Industrialist
+    government arbitrates it instead, if anything), and a Trade Unions government asks no firm whose harsh town it
+    means to break. Watch the capitals too: an AI government leans one firm a year at most to its capital, each for ten
+    years, so up to ten firms can lean there at once, and two of one type add their pulls. Count the firms leaning to
+    each large AI's capital at 1900 and 1950, and if several of one type stack there, compare the capital's private
+    construction with its other states'.
+376. **The company town's employment term.** A firm with a company town at its seat where it holds half the seat's
+    building levels or more: the town's ceiling hover says "its share of its seat's building levels: +20" and the
+    ceiling is 20 higher than before (60 at a Neutral posture); with a quarter of the levels, +10. A town its firm's
+    seat has moved away from reads +0. A harsh town under Worker Protections or Right to Associate stays at 40.
+377. **The rule off and on.** With Invest Here and Keep the Peace in force and a list open: switch the rule off: the
+    state's lean goes at once (no pull), the list closes; switched back on, the terms' months left are where they were,
+    the lean back at the state's next monthly pulse.
+378. **A firm gone.** Dissolve a firm with a line on an open list: the line shows nothing and logs nothing; a firm
+    leaning to a state that is dissolved: the state's lean goes at its next pulse.
+379. **Logs.** With the state card's list open and the buttons' hovers up, `error.log` shows no line naming `te_pa_fv_`,
+    `te_pa_ih_` or `te_pa_st_ih`.
 
 ### Top-bar alert clicks (issue #2179, 2026-11-30)
 
@@ -1741,3 +1835,490 @@ tab or view means the keys did not take.
     popup open, the first click only closes it (item 331). In German, each of the eight leads where its item says; the
     module alerts read "Keine Koloniemodule in der Warteschlange" and "Koloniemodul-Bestand voll" (their
     translations kept, the link taken out), and their action texts show in English until the next translation pass.
+
+### Rivals: pressure on a rival's holding (issue #2160, items 350 to 364)
+
+Built on the offline gate alone (no self-check: nothing here rests on an unverified engine fact). Console to set a
+case up: a firm's goal, Boldness and Funds are company variables (`te_pa_goal`, `te_pa_funds`); the turn is
+`te_pa_turn` from the firm's yearly pulse.
+
+350. **An attack and its line.** In a country with two firms of one sector, one seeking Dominance with a harsh
+    company town or a cartel and Funds over a year's accrual plus a year's upkeep: at its turn the other presses it
+    (Undercut the Cartel against a known cartel). The ledger has "undercuts the cartel of <firm> in <good> for £N:
+    pressure 10 on its Ceiling (a competitor; its goal is …)", the Funds' Rivals spending shows £N, and the attacker
+    makes no second attack for a year whatever the kind. A firm that can't afford a press goes on rolling its Funds
+    into points at its turn: it never saves up for an attack.
+351. **The card.** The pressed holding's card shows "Under pressure from <firm>: Ceiling −10" under its strength
+    row; the hover gives the pressure, the fade of 5 and the cap of 30 and the pressure taken over its last year; the
+    ceiling's own hover ends "Less its rivals' pressure: −10". The ceiling mark moves down at the holding's next
+    quarter, not at once.
+352. **Wearing down, never ended.** A holding above its lowered ceiling loses 5 a year (a quarter of it each quarter)
+    and stops at the ceiling; its trend reads "-5/yr". Pressure never takes a ceiling below 10: a Restrained firm's
+    press under Censorship (bare ceiling 0 to 20) shows little or no cut, and no rival pays to press it further. Nor
+    does any rival pay to press a holding that would still sit under its lowered ceiling (a new press at strength 5
+    under a ceiling of 40): every line 230 to 234 is followed by the holding's strength above its ceiling.
+353. **The fade.** Left alone, 30 of pressure is gone in six of the target's turns (25, 20, 15, 10, 5, 0), with a
+    line "is free of its rivals' pressure on its <holding>" at the last; the card line goes with it.
+354. **Press War.** While a law is enacted that two firms with presses take opposite strong stances on (the Politics
+    section's sides), one presses the other's press: "wages a press war on the paper of <firm>". A firm whose press was
+    discredited (an exposure) in the last twelve months wages none.
+355. **Hire Away Its Researchers.** A firm seeking A Technical Lead with its own laboratory presses a competitor's
+    laboratory; without a laboratory of its own it doesn't.
+356. **A secret cartel undercut.** Against a cartel you don't know of, the line reads "Author unknown undercuts a
+    cartel in <good> whose firm is not known", with no sum; the attacker's Rivals spending doesn't rise (it is
+    secret), and no card or Watch line shows the cartel's pressure. Once that cartel is exposed, its card shows "Under
+    pressure, author unknown".
+357. **Stir Up Its Town.** A bold firm (Boldness 0.25 or more) seeking Dominance presses a competitor's harsh town in
+    secret: "Author unknown stirs up the workers of <firm>'s company town", the card "Under pressure, author unknown".
+    A mild town is never stirred. A second stirring, a year on, writes a second line rather than rewriting the first.
+    Accepted: the author can often be guessed from the competitors' goals (Dominance or A Protected Market) on their
+    rows; the design takes that as it is.
+358. **Its exposure.** With a free press and strong courts, a secret stirring is in time exposed: the 234 lines get
+    the stirrer's name, a line "is exposed stirring up the workers of <firm>'s company town", the stirrer loses 15
+    Standing (7.5 with a press) and 10 Connections, its press is discredited, and the target gains 10 Connections; the
+    card now names the stirrer.
+359. **Leave Them Be.** On a firm's Favors card, the fifth button: 10 Favor (20 while its goal is Dominance, more
+    with Grievance). After it, the card reads "Leaves its rivals be: N months left", the ledger "leaves its rivals be for
+    five years at its government's request", and the firm presses no one for five years; at their end, "may press its
+    rivals again". Grayed while in force, without the Favor, and under Command Economy or Cooperative Ownership with
+    the law named; and grayed, with the reason, on a firm that could press no one now (a cautious executive, or a goal
+    such as Labor Peace with no press and strong stance behind it). A card whose pressure has no known author
+    doesn't suggest it. An AI government never asks it.
+360. **The Watch line.** A pressed holding (one you know of) whose strength stands within 5 of its ceiling gets a
+    Watch item: "Its <holding> is under a rival's pressure, N below its Ceiling".
+361. **Dissolution.** Dissolve a firm that has pressed a rival (console `disband_company` or its last building gone):
+    the rival's card says "Under pressure, author unknown" at once (not after its next quarter) and the pressure fades
+    as before; the lines that named a dissolved target read "a dissolved firm".
+362. **The rule off and on.** Switch the rule off for two years and back on: no pressure faded or grew meanwhile,
+    the attacker's year between attacks and a discredited press's wait resume where they stood, and Leave Them Be's
+    five years run on from where they paused.
+363. **The AI.** In an observer run with the rule on, a large economy's ledger has a few attacks a decade, not one a
+    firm a year: count 230-234 lines in the probe's routine tier (`ai_probe_report.py`). Note if two firms press each
+    other year on year and either goes short of upkeep (it should not: each keeps a year's upkeep in hand). Look at the
+    holdings' strength too, not only the count of attacks: a press costs a year's accrual, so a firm that buys points
+    can rarely afford one, and pressure may seldom climb past 10; compare the large economies' mean holding strength
+    with a run on the base branch.
+364. **The logs.** No `error.log` or `debug.log` line names `te_pa_rv_`, `te_pa_ledger_rv_` or
+    `te_pa_fv_leave` (a missing scope in a card line or a ledger reason would log there).
+
+### Three fixes: the rule back on, Involvement's bounds, a cartel's side (issues #2168, #2171, #2188; 2026-11-30)
+
+380. **Every wait resumes** (#2168; private_actors.md § The Rule). With a firm that stalled a law this year, a firm
+    whose relief line is running, a firm with a laboratory, a protector's countdown on a pledged concession and a
+    concession or a company town abroad, note on each the wait's stamp (`te_pa_stall_month`, `te_pa_rl_until`,
+    `te_pa_lab_again`, `te_pa_pr_pb_until`; on the host state `te_pa_c1_q`, `te_pa_st_town_q`) and the holding's
+    strength on the state card. Switch the rule off for a year, then on. At the first month back each stamp is later
+    by the months off; `te_pa_off_month_world` and `te_pa_off_gap_world` are gone from the globals; no holding on the
+    state card has lost strength between the return and the first quarter back (before the fix: about 15 points over
+    the three pulses); the firm that stalled can't stall again before its year is up, counting only the months on.
+381. **The order of the pulses.** In the month the rule comes back, a state's pulse may come before its firms'
+    country's. Whichever runs first, the state stamps move once (`te_pa_resume_world`): a slot's `te_pa_c<N>_q` read
+    before and after the first monthly pulse back differs by the months off, not twice that.
+382. **Involvement stays in bounds** (#2171). In a long game with concessions abroad, at least one Forbid answered
+    (Comply, Stay quietly, Enforce the Order won or Compensate) and a home at Pervasive or Hegemonic in a region where
+    its concessions sit: `error.log` holds no assertion line about Involvement (the engine's 0 to 10,000), and
+    `debug.log` holds `fix_inv_add` and `fix_inv_take` (the Self-checks table says how to read them). A concession in
+    a region where its home is Hegemonic adds nothing (`added=0`), and Back's step at Pervasive adds at most 1,000.
+383. **The take-back is what could remain.** On a Forbid's Comply after several years of a concession's adds, the
+    take-back (`taken` in `fix_inv_take`) is at most one quarter's add (125 at strength 100), however long the
+    concession ran (`built` up to 3,000): the engine's decay (20 a week, about 260 a quarter) wears an add of 125
+    down within its quarter, so that much at most is left of the adds when the home sits above its target. Look at
+    the diplomatic lens's Involvement figure for the home in the region before and after: it falls by about `taken`
+    or less. A home below its target keeps more of the adds than the take-back takes (the engine grows such an
+    interest toward its target instead): expected, the fade reads the decay only.
+384. **A charter stands against the laws that forbid monopolies** (#2188 and its second review). A small firm holding
+    a cartel under a monopoly charter (Grant a Charter), its country enacting Antitrust Enforcement (or Laissez-Faire):
+    the firm's row reads Against on the law being enacted, and its goal's reason, if it names that law, says it would
+    burden the firm, never favor it; the law tooltip's Firms block counts it among those against; its money goes on the
+    side against (`te_pa_side_against`), never for; it may stall the law and never speeds it; it never picks the law to
+    campaign or petition for. A small firm with no cartel still reads For. The same chartered firm, if it is in
+    infrastructure or utilities, reads For on Regulated Utilities (a charter keeps its cartel lawful and uncapped
+    there), and a utility firm whose unchartered cartel is lawful under Freedom of Contract reads Against it. A small
+    firm with a cartel the state does not know of (lawful under the law in force, never exposed or audited) reads
+    neither For nor Against on the row and in the tooltip's Firms block, and spends on neither side; once the cartel is
+    known it reads Against. Afterwards, with Antitrust Enforcement passed: does the chartered firm still hold its
+    building-type monopoly (the Company panel)? The script keeps the charter (`te_pa_charter`); note what the engine
+    shows.
+385. **Favor reads the same side.** The same firm, asked to Stand Down, is priced as the most opposed (the cartel line
+    of the hover: "The law would outlaw its cartel or take its monopoly charter"), and having stood down spends nothing
+    against the law (`te_pa_fv_side_free`). Under Antitrust Enforcement in force, with Command Economy being enacted, a
+    firm with a cartel the state does not know of shows no cartel line on Stand Down or Back This Law, and its price is
+    the one its side's line states.
+
+### pa5: Favor's earn table, movement money's two sizes, the movements probe off (items 386 to 389; 2026-12-01)
+
+How it is built: `private_actors.md` §§ Favor ("The earn table's sizes") and Politics at Home ("Movement money's two
+sizes"). Every figure below is read from the script values, so a hover that shows the old figure is a stale deploy.
+
+386. **A law asked for and kept pays the new Favor.** Take up a firm's petition for a law it is for. The answer's
+    hover reads "Favor 30 with <firm> when the pledge is kept, the law in force: twice the 15 the same law earns it
+    unasked" (60 and 30 for a firm strongly for it). Enact the law: when it passes, the firm gains that much at once (held at 100 if it held more
+    than 40 before; its page's meter shows 100, not more), the ledger has "counts its petition, met, in its
+    government's favor: Favor +30" (or +60), and the year's "Petitions Met" figure on its page counts it. Every other
+    firm for the law gains 15 a point of its stance at the settlement, one line from the largest of them.
+387. **The other sizes on their hovers.** Grant a Charter unasked: Favor +15 (the hover says the petition's Grant pays
+    30). A rescue's relief line and Back abroad: their answers' hovers read 40, twice a base of 20; the rights
+    petition's 24, twice 12. Break a pledge (End the Relief Line early, or let a law pledge's deadline pass): -30,
+    and the Favor concept's hover and the page's "Lost" hover both say 30 for a broken pledge. A refusal still costs
+    10, an action against the firm 5, a tariff held its year 5.
+388. **An observer run's two readings.** In an AI-only run, count the AI ledgers' Invest Here lines ("leans its
+    investment to <its capital> ..."): with the earns raised and the threshold at 45, some AI governments should now
+    ask (none did in the 1900 run, whose highest firm held 41). Note how many firms hold 45 or more in 1900, and
+    whether the `favor_invest_pull` and `favor_invest_could` self-checks now log. In the same run's `debug.log`, no
+    `TE_MV_LONG` line appears: the movements probe is off (`te_mv_probe_on = 0`).
+389. **Movement money's two sizes.** A campaigning firm gives to a movement that stands for its law: All Modifiers
+    shows "Money from Firms: <movement>" at most +25% to the movement's pull on pops (Pop Attraction in a state's
+    tooltip names it), at a full total of money. Against a movement that stands against its law: at most -10%, the
+    same modifier at a negative multiplier of at most 0.4. The Politics section's row says "+N% support from
+    firms' money" (signed, up to +25% or down to -10%), and its hover "at most +25% for it and -10% against it". Two
+    firms on opposite sides still cancel. Read `TE_SELF_CHECK ... law_camp_mv_modifier`: OK either way, its
+    `after - before` the multiplier times 0.25. Over a year of money against a movement, note whether its support
+    moves at all (the one reading before the change, -16.5% to its pull, was of the modifier, not of the support).
+
+### pa5: who is a rival (items 390 to 394)
+
+A competitor is now any firm of the country whose type shares a building type with the attacker's that one of the two
+works and the other works or may extend into (private_actors.md § Rivals, "Who is a rival"), and Press War is open to a
+firm seeking Dominance or A Protected Market against a competitor's press. No self-check: the test reads a firm's
+`te_pa_g_type` by number, as Invest Here does. The first long run laid no pressure before 1900; these items check that
+it now happens, and not too often.
+
+390. **A competitor by a shared building type.** In Great Britain with the Hudson's Bay Company and Arthur Guinness Son &
+    Co. both firms (the first may extend into the food industry the second works), one seeking Dominance with Funds
+    over a year's accrual plus a year's upkeep and Boldness 0 or more, the other holding a cartel the state knows of
+    (a secret one gets line 231, which names neither firm nor a reason) above the ceiling a press would leave: at the
+    first one's turn the ledger has "undercuts the cartel of <firm> in <good> … (a competitor; its goal is
+    Dominance)". Console: set `te_pa_goal` to 5 on the attacker.
+391. **Press War against a competitor.** The same pair, the target's cartel at the cap or gone and both holding a press,
+    with no law being enacted and no petition before the government: "wages a press war on the paper of <firm> … (a
+    competitor; its goal is …)". A firm whose press was discredited in the last twelve months wages none, and a firm
+    seeking A Friendly Law presses no competitor's press while nothing is before the government.
+392. **The reason named.** While a law is enacted, a firm seeking Dominance with a strong stance on it presses the press
+    of a competitor on the other side: the line reads "(the other side of the law being enacted; …)". Against a
+    competitor on its own side of that law, the line reads "(a competitor; …)".
+393. **An extension both may take makes no rivals.** In Turkey, Allatini Mills and the Ottoman Tobacco Company (whose
+    only shared building is the Integrated Biorefinery, which neither works) never press each other as competitors:
+    no line 230 or 232 between them that reads "a competitor", and no line 233 or 234 between them at all (Hire Away
+    Its Researchers and Stir Up Its Town press only a competitor). A 234 line shows no reason, and no author until it
+    is exposed: read the town's `te_pa_rv_town_by` on the console.
+394. **How often.** In an observer run to 1900 or later, count lines 230 to 234 by decade in the probe's routine tier
+    (`ai_probe_report.py`): the aim is a few a decade across the large economies by the 1880s and 1890s, more as
+    countries gain firms, where the run of 2026-12-01 had none. Note any pair that presses each other every year for
+    more than a decade, and whether their holdings stay worn down to the floor of 10.
+
+### pa5: which law a firm asks for (items 398 to 405)
+
+A firm names the law it favors weighed by its chance to advance if enacted now, and skips a law nobody in its
+government backs (private_actors.md § Politics at Home, "Which law a firm names"; the `law_pick_chance` self-check).
+Play a country with several firms whose government is hostile to the labor law they favor most (a 1900 Netherlands
+or Chile, where the 64-year run read Combination Acts at 0.17 and 0.05 to advance), the rule on, for ten years or
+more, and read a firm's law in the console with `te_pa_g_law_best_law` (its number in the law table) and
+`te_pa_g_law_best_chance`. A law nobody backs reads only the country's `country_law_enactment_success_add`: the mod's
+spare-authority bonus (`legislative_efficiency`, up to 5% at production twice usage, less with less authority to
+spare), plus any other source the country holds, so read the country's spare authority and its modifiers beside each
+check.
+
+398. **No backing, the nearer law.** Under a government none of whose groups backs the law a firm favors most (its
+    Advance in the Politics panel's enactment preview reads 5% or less), a firm seeking A Friendly Law names another
+    law it favors that does have backing, or none: its page never says "Campaigning for" a law whose Advance reads 5%
+    or less, and no ledger line begins a campaign for one. Check the law named against the preview: a law the firm
+    favors less but with some backing. Then, where a law event's success modifier (or a power bloc's Ideological Union
+    headquarters) lifts every law's Advance above 5%, note whether firms name and campaign for unbacked laws while it
+    holds, and that those campaigns end with "ends its campaign" at the firm's next turn after it lapses.
+399. **The far law where it is plausible.** Change the government (or wait for an election) so a group in government
+    backs the law it favors most: at its next turn the firm names that law, and campaigns for it, where its chance is
+    no worse than about half of the nearer law's (a law it favors twice as much at a chance above half the other's;
+    where it already campaigns or petitions for the nearer law, the far law must score a quarter more, a chance above
+    five-eighths of the other's).
+400. **No law at all.** A firm whose every favored law reads 5% or less names none: no campaign, no petition for a
+    law, its goal's reason never "<law> would favor it, and the country could enact it", and A Friendly Law is its
+    goal only where a law in force or being enacted burdens it, a law being enacted favors it, or a tariff it wants.
+    Note how often A Friendly Law is still the most common goal.
+401. **A campaign does not flip.** Follow one campaigning firm for five years: its campaign's law stays the same
+    from year to year while it keeps some backing, with no "ends its campaign" line followed by a "begins to campaign"
+    line for another law in the same turn, unless the other law's chance jumped (a government change). Read the
+    ledger's 180 and 181 lines across the country: count pairs within one turn.
+402. **A campaign ends when its backing goes.** A government change that leaves the campaign's law with no backing
+    (its Advance at 5% or less) ends the campaign at the firm's next turn ("ends its campaign for <law>"), and the firm
+    names another law with backing or none.
+403. **Labor Peace the same.** A firm seeking Labor Peace in a country with no backing for Combination Acts asks for
+    a nearer labor law with backing (Anti-Strike Laws, Child Labor Allowed), or none, and keeps to welfare, its
+    company town and arbitration; its page never campaigns for a labor law at 5% or less.
+404. **Antitrust Enforcement only with backing.** A firm seeking Cheaper Inputs whose input a lawful cartel makes asks
+    for Antitrust Enforcement only where its Advance reads above 5%; elsewhere it asks for a lower tariff on its input
+    or nothing.
+405. **The self-checks.** Read `debug.log` for `TE_SELF_CHECK OK|BROKEN law_pick_chance` (within a few months of
+    switching the rule on, once 20 firms with a law they favor have had a turn) and `law_camp_chance` (after ten
+    campaigns begin): § Self-checks gives what each means and the fallback. `law_camp_chance` should now read OK,
+    every campaign's first reading above the floor (0.05, `te_pa_law_pick_floor`).
+
+### A law that forbids monopolies: the charters end, or stand ten years (issue #2202, items 406 to 415)
+
+Read in game on 2026-12-01 before the build (QA session `20261201T171217Z`, Britain on the 1900 fixture, build
+`ebf1472e7`; it answers item 384's last question): under Interventionism Britain's three chartered firms each held the
+engine's monopoly. Right after `activate_law = law_type:law_laissez_faire` they still did; 8 days later no company in
+Britain held one. `te_pa_gen_charter_grant` (`add_company_monopoly`) on each, still under Laissez-Faire, gave all three
+back, and they held 8 and 38 days later (a monthly tick included). `remove_monopoly = bt:building_fishing_wharf`
+(country scope; the Hudson's Bay Company's chartered type) took that one away at once. `te_pa_charter` was untouched
+throughout. Unread: whether the engine strips again later (a year on, on a reload, when one forbidding law replaces
+the other); `charter_grandfathered` and item 410 read it.
+
+406. **The event, once.** A player country with two or more chartered firms (Grant a Charter under Guilds and
+    Chartered Monopolies) enacts Laissez-Faire. At the first monthly pulse after it comes into force, "Charters Under
+    the New Law" (`te_pa.5`) opens as a window: its description names Laissez-Faire and the number of chartered
+    companies and the largest by name (with one charter, its one variant names that firm); each option lists the firms
+    (four at most, then "and N more") and says what happens to them. Left open past the next pulse, it does not open
+    a second time (the country's `te_pa_ch_asked` is 1 until it is answered); once answered it does not open again,
+    nor when Antitrust Enforcement is enacted later beside Laissez-Faire (one forbidding law joining or replacing the
+    other). A country already under such a law with charters, on a save from before the change, sees it once at its
+    first pulse.
+407. **"The law applies to all".** Every chartered firm gets a ledger line "loses its monopoly charter: Laissez-Faire
+    forbids monopolies"; the Company panel shows no monopoly for it; the cartel chip's hover no longer says it is
+    chartered, and reads lawful or illegal by the antitrust law. Its Favor and Grievance are unchanged. Under Antitrust
+    Enforcement instead, the cartel reads "known to the state, and illegal": Bring Suit can now be brought against it,
+    and its cartel ends at a quarter when its Market Power falls below the line.
+408. **The default.** Let the event lapse: the charters end as in 407.
+409. **"Existing charters stand".** Each chartered firm gets a ledger line "keeps its monopoly charter 10 more years
+    under Laissez-Faire, and counts it in its government's favor: N Favor", and its Favor rises by N, the figure the
+    player guide's table gives a monopoly charter granted unasked (`te_pa_favor_charter`). The Petty
+    Bourgeoisie gain "Resents a Monopoly Charter" (one copy, five years). From the next month the country holds
+    "Grandfathered Monopoly Charters" (−5 legitimacy) in All Modifiers, and the legitimacy figure is 5 lower. The cartel
+    chip's hover (tab and firm's page) says the charter stands under a law forbidding monopolies, with "Years left: 10".
+410. **The monopoly holds.** In 409's game, the Company panel shows each firm's monopoly a month after the choice and
+    each month after (the monthly grant restores one the engine strips; note any month it is missing). `debug.log` holds
+    `TE_SELF_CHECK OK|BROKEN charter_grandfathered` about 14 months after the choice (`readings=13`, and `missed`).
+    Then save, reload and read the Company panel at once and after a month; then enact Antitrust Enforcement beside
+    Laissez-Faire and read it again after a month (enacted inside those 14 months, it voids the self-check's window
+    instead: no line until a later grandfathering, there or elsewhere, has run its 13 readings).
+411. **The ten years.** With a grandfathered charter (409), advance ten years (or, in the QA harness, set the firm's
+    `te_pa_ch_until` to the current month index): at the next monthly pulse the ledger says "loses its monopoly charter:
+    its 10 years under Laissez-Faire are out", the monopoly is gone from the Company panel and the cartel reads as in
+    407. The legitimacy cost ended five years after the choice.
+412. **The law goes, and comes back.** With a grandfathered charter, enact Interventionism (leaving every forbidding
+    law): at the next pulse the cartel chip's hover says only that it holds a monopoly charter (no years left) and
+    `te_pa_ch_until` is gone; the charter stands with its monopoly. Enact Laissez-Faire again: `te_pa.5` opens again.
+    Its "Existing charters stand" hover now says these firms earn no Favor, having kept their charters the same way
+    less than 10 years ago (or, with some new charters among them, how many earn it and how many don't). Choose it:
+    the ten years, the monopoly, the Petty Bourgeoisie's resentment and the legitimacy cost come as in 409, but each
+    such firm's Favor stays where it was and its ledger line reads "… and earns its government no Favor for it: it
+    kept its charter the same way less than 10 years ago" (`te_pa_ch_fv_month` on the firm is the first choice's
+    month).
+413. **No new charter under such a law.** Under Laissez-Faire with Guilds and Chartered Monopolies, Grant a Charter is
+    greyed, its hover's failing line reading "Neither Antitrust Enforcement nor Laissez-Faire is in force: each forbids
+    monopolies". No firm declares a charter petition while the law stands. A charter petition declared before the law
+    came into force and answered after it (the event's Grant, or an AI government's grant) grants nothing: its line says
+    "granted too late: nothing changed".
+414. **An AI government.** In an observer run (or the probe's report), an AI country with a Favored chartered firm that
+    comes under Laissez-Faire or Antitrust Enforcement writes a 256 line for each of its chartered firms and takes the
+    legitimacy cost; one with none Favored writes 255 lines. The probe counts 255 and 256 as the state's lines and 257
+    as an outcome, never as unknown. In the QA harness, `play` another country while 406's event is open: the
+    country left behind answers as an AI government would (stand with a Favored chartered firm, else end), every
+    time.
+415. **The rule off and on.** With a grandfathered charter and the legitimacy cost running, switch the rule off: the
+    modifier leaves All Modifiers at the next pulse. Switch it on a year later: it is back at the first pulse,
+    `te_pa_ch_until` and the country's `te_pa_ch_legit_until` are later by the months off, and the chip's years left
+    are what they were at the switch.
+
+### pa5: laws close in score are drawn (items 416 to 419)
+
+Each law a firm could ask for has its score (its side times its chance to advance) multiplied by a factor drawn
+between 0.95 and 1.05, afresh for each law at each pick, before the pick compares them, so two laws within about a
+tenth of each other can change places, the closer the more often, and laws further apart never do (private_actors.md
+§ Politics at Home, "Which law a firm names"; the `law_pick_factor` self-check). A campaign, a petition or a pledge
+keeps its law as before: the keep rule reads the scores without the factor. Read a firm's law in the console as for
+items 398 to 405 (`te_pa_g_law_best_law`, `te_pa_g_law_best_score`, `te_pa_g_law_best_chance`; Labor Peace's
+`te_pa_g_labor_best_*`).
+
+416. **Like firms name different close laws.** Find firms of one company type in two or three countries alike in
+    their laws and governments, all favoring two laws equally whose Advance reads within a few percent of each other in
+    the enactment preview (the 1900 save had Sweden's No Workers' Rights at 0.1744 and Child Labor Allowed at 0.17355
+    to advance, both at side 2 for its labor-heavy firms). Over a decade or two, the firms that begin a campaign or
+    name a law should name one of the two in some countries and the other in others (about 45% to 55% for Sweden's
+    pair); before the draw every such firm named the higher. Where the two read more than a tenth apart, every firm
+    names the higher.
+417. **A campaign keeps its law.** Follow a campaigning firm whose law has a close rival for five years: its campaign's
+    law stays the same from year to year, with no "ends its campaign" line followed in the same turn by a "begins to
+    campaign" line for the rival, unless the rival comes to score a quarter more (a government change); then the law
+    it names scores more than the one it left. Count the 180 and 181 pairs within one turn across the country, as in
+    item 401: no more than before the draw.
+418. **Campaigns that never ripen while a ripe law waits** (the owner, 2026-12-01, on a ripe law losing to an unripe
+    one with a slightly higher score: "I think it might be worth seeing if it feels like they are spending too much
+    effort on unrealistic things in game before bothering to change it"). Over a few decades of play, note the firms
+    that campaign for a law that never ripens (its Advance stays below 25%, or within 10 points of its Stall) while
+    another law they favor is ripe (25% or more and 10 points clear of its Stall, as a petition needs: read it in the
+    enactment preview), and how long such campaigns last, from the ledger's "begins to campaign" line to its "ends its
+    campaign" or the law's passing, and what campaign money they spend meanwhile (the firm's page). This is for the
+    owner's judgment on whether ripeness should weigh in the pick; nothing changes it yet.
+419. **The self-check.** Read `debug.log` for `TE_SELF_CHECK OK|BROKEN law_pick_factor` within a few months of
+    switching the rule on (20 firms' turns): § Self-checks gives what it means and the fallback. OK's `draw` should
+    spread from about -0.05 to about 0.05 and `same` be 0 or 1.
+
+### pa5: the ministries weigh on a case, and laws weigh a firm's Connections (items 420 to 427; 2026-12-01)
+
+The Ministry of Consumer Protection adds 5 a level to a cartel suit's chance where the law forbids the cartel, and the
+Ministry of Labor moves a labor case's 5 a level, up under Pro-Labor Ministry of Labor and down under Pro-Capital
+(private_actors.md § The State's Actions, "The ministries in a case"). Neither is scaled by Judicial Independence;
+both are read at the verdict; the chance stays within 5 to 95. Since the owner's follow-up the institution and the
+two laws carry the figures as script-only modifiers (`country_cartel_suit_chance_add`,
+`country_labor_case_chance_add`), which the chance reads from the country's sum (self-checks `court_cartel_ministry`
+and `court_labor_ministry`), and five laws weigh a firm's Connections in every case
+(`country_firm_connections_in_court_mult`: Neocameralism +100%, Contracted Administration and Oligarchy +50%, Wealth
+Voting and Hereditary Bureaucrats +25%, at most double in all; "Connections in court"). Use the console to set up what
+the era would not give you (`set_institution_investment_level`, the laws, a firm's `te_pa_cartel_known`).
+
+420. **The line on Bring Suit.** Under Antitrust Enforcement, with the Ministry of Consumer Protection at 4 levels,
+    hover Bring Suit on a known cartel (say strength 60, Connections 20, Judicial Independence 50): "Our chance as
+    things stand: 72%", with Base 50, the case's strength +5, "Our Ministry of Consumer Protection: +20", the firm's
+    influence -3, our pressure +0. Lower the ministry to 0: the line goes and the chance falls by 20. Bring the
+    suit: the ledger's line prints the same figure, and the card's Our Chance in Court hover has the same line.
+    Hover the institution in the Politics panel: "Chance in a Suit against a Cartel the Law Forbids: +20" (5 a
+    level), with its description. Note whether the hover now reads too long.
+421. **Lawful, and the levels counted at the verdict.** Switch to Freedom of Contract (the cartel lawful): Bring Suit
+    grays and its hover reads "Our Ministry of Consumer Protection: nothing, as our law allows this cartel". Back
+    under Antitrust Enforcement, sue, and lower the ministry's investment during the case: the card's chance falls at
+    once, and the verdict rolls at the lower figure (the ledger's verdict line, read against the card's last).
+422. **A sure case.** With the ministry at 9 levels and a cartel of strength 80 at Judicial Independence 50, the
+    chance reads 95% before any pressure; the Pressure and Heavy Pressure buttons say "With less pressure than this
+    our chance already reaches 95% ... this would add nothing to it" and stay open, the hover's "up to more" line is
+    gone, and an AI government in the same position (an observer run, or the console's AI tag) leaves the suit at No
+    Pressure. At 6 levels and Connections 26 it should take Pressure, not Heavy Pressure.
+423. **The Ministry of Labor in a labor case.** Under Right to Associate, expose a firm's secret strikebreaking until a
+    labor case opens (half the time). With Pro-Labor Ministry of Labor at 4 levels, the In Court line's hover reads
+    the chance as 50, "+20 from the government's Ministry of Labor, whose inspectors build the case", less the firm's
+    influence, and the ledger's line 72 prints that chance; under Pro-Capital at 4 levels, "-20 ... which sides with
+    the employer"; with No Ministry of Labor, neither. Switch the law during the case: the chance follows at once
+    and at the verdict. A cartel suit and Enforce the Order's case show no Ministry of Labor line. The two laws'
+    tooltips (and the institution under each) show "Chance in a Labor Case against a Strikebreaking Firm" at +5 and
+    -5 a level.
+424. **The laws show the weight.** Hover Neocameralism, Contracted Administration, Oligarchy, Wealth Voting and
+    Hereditary Bureaucrats in the law panel: each lists "Weight of Firms’ Connections in Court" at +100%, +50%, +50%,
+    +25% and +25%, in red, with its description. Corporate State and Unregulated Donations list none.
+425. **The Connections line in the breakdown.** Under Oligarchy, hover Bring Suit on a known unlawful cartel with
+    Connections 40 at Judicial Independence 50: "The firm's influence: -9, its Connections counted 50% more under our
+    laws" (0.3 x 40 x 1.5 x 0.5), and the chance 3 lower than under Autocracy (-6). Under Neocameralism and
+    Oligarchy together it reads 100%, not 150%. A suit petition's Grant hover and a labor case's In Court hover
+    say the same; with none of the five laws, no such words.
+426. **The worked case.** A cartel of strength 60, the ministry at 9 levels, Connections 60, Judicial Independence
+    50, no pressure: 91% under another government law, 82% under Neocameralism; at Judicial Independence 100, 95%
+    either way. An AI government in the Neocameralism case presses again where the room below 95% lets pressure buy
+    something.
+427. **The two self-checks.** With the rule on, a country with the Ministry of Consumer Protection at 2 levels or more
+    logs `TE_SELF_CHECK OK court_cartel_ministry level=N read=5N`, and one under Pro-Labor or Pro-Capital Ministry of
+    Labor at 2 levels or more `TE_SELF_CHECK OK court_labor_ministry` with `read` at 5 or -5 times the level. A
+    BROKEN line names the fallback (§ Self-checks).
+
+### pa5: laws that bring firms into the state make their favors cheaper (items 428 to 431; 2026-12-01)
+
+Every request's Favor price is multiplied by the laws' script-only `country_firm_favor_price_mult` (private_actors.md
+§ Favor, "The laws' discount"): Neocameralism -50%, Contracted Administration -25%, together -75%, after the request's
+own terms and their floor of half the base, before the rounding; no price below 1 or above 100. The read is the one
+the Connections weight makes (a law's line through `modifier:` on the country), so there is no self-check. Use the
+console for the laws (`activate_law`) and a firm's Favor (`te_pa_fv`).
+
+428. **The laws show it.** Hover Neocameralism and Contracted Administration in the law panel: each lists "Favor Price
+    of Requests to Firms" at -50% and -25%, in green, under its "Weight of Firms’ Connections in Court" line, with
+    the description on hover.
+429. **The prices and the line.** With no such law, note each request's price on a firm's Favors card and Invest Here
+    on a state's card. Enact Neocameralism: every price on the card is half (rounded), and each button's hover ends,
+    after Grievance, with "The whole price 50% less under our laws"; add Contracted Administration: a quarter, "75%
+    less". A firm holding less than the old price and at least the new one can now be asked (the button no longer
+    greyed for "It holds the Favor this asks"); the ledger's line for the request prints the price paid, and the
+    firm's Favor falls by that much.
+430. **The holds.** Under Contracted Administration alone, a chartered cartel at strength 100 seeking Dominance (180
+    before the law) still reads 100 with the note "held to its most"; under Neocameralism it reads 90 with no note.
+    Under both, Stand Down from a firm at stance -1 reads 3 (2.5), never 0; no line "held to its least" shows (it
+    would only below the guard).
+431. **An AI government.** In an observer run, or with the console's AI tag on a Neocameralism country, an AI
+    government's Favor ledger lines (Back This Law, Ease the Cartel, Back the Groups in Government, Invest Here,
+    Keep the Peace) show the discounted price as their size, and it asks Invest Here from a firm at 45 Favor or more
+    as before.
+
+### pa6 S1: the actor's kind, the Funds rate by kind, a movement's readings (items 432 to 434; 2026-12-01)
+
+The chassis's first slice (`docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md` § 8, S1): `te_pa_funds_year`
+dispatches on the record's kind (`te_pa_is_ma`), a firm's rate moved word for word to `te_pa_funds_year_firm`, and
+`te_pa_ma_values.txt` holds a movement actor's readings. Nothing makes a movement actor yet and nothing a player sees
+changes. No self-check (S4 adds `ma_hooks_read`). A clean log proves nothing for a movement's path (the chassis § 7.7):
+the readings below do. The three setups are the builder's (`/home/jakef/src/.vic3te-wave/scratch/pa6/s1/setups/`,
+outside the repository): `pa6s1_eq.txt`, `pa6s1_ma.txt`, `pa6s1_clean.txt`, each given at `start`.
+
+432. **The firms' rate is unchanged (the equivalence probe, § 7.7 item 3).** On the 1900 save of the 64-year AI-only
+    run (`te_qa_fixture_4c788705a12e_d19000101`, the rule on), with this build deployed, run `pa6s1_eq` once loaded
+    and again after a monthly pulse (`enter-game`, `advance 31`). Each run logs `TE_EQ te_pa_funds_year firms=N diff=0
+    max=0` with N about 131, and `TE_EQ te_pa_funds_year nonzero=K is_ma=0 sample_new=X sample_old=X` with K above 0
+    and the two samples equal. Any `diff` above 0, `is_ma` above 0, or `nonzero=0` (a comparison of zeros) fails it.
+    Then delete `te_pa_funds_year_old` (`te_pa_core_values.txt`) in the next slice's pull request. **Read in game on
+    2026-12-01** (QA session `20261201T225301Z`, the 1900 fixture `te_qa_fixture_4c788705a12e_d19000101`, vanilla
+    1.15.3, the mod at `56765369a`): as loaded `firms=131 diff=0 max=0`, `nonzero=126 is_ma=0`, and after a monthly
+    pulse `firms=132 diff=0 max=0`, `nonzero=127 is_ma=0`, the samples 1118422.79 and 1117586.61 (each run's two
+    equal). Passed; S2 deleted `te_pa_funds_year_old`.
+433. **A hand-armed movement reads above 0.** Same session: `pa6s1_ma` arms Britain's best-supported movement that is
+    neither insurrectionary nor cultural or religious and logs one `TE_S1` line a reading. Expect `found=1`, `is_ma=1`,
+    `hosted=2` (no type is hosted on `main`), a `support` above 0, `home_gdp` Britain's GDP, `dues_year` = support x
+    GDP x 0.0025 (half that with `suppressed=1`), `funds_year` the same figure and `fy_is_dues=1`, `dues_quarter` a
+    quarter of it, `cond=0` (no last support) and `cond_grown=1` (a last support of half today's), and, with
+    `voice=1` or `3`, at least one `temper_*` line not 0 (with `voice=2` all four 0; `temper_attach` is the
+    traits' and ideology's part alone: the culture term, +0.5 where the voice's culture is a primary culture of the
+    country and -0.5 otherwise, is added by the movement actor's turn, `te_pa_ma_turn`, as the firm's turn adds it,
+    and item 435 reads it). Then `pa6s1_clean` logs `cleared=1`. **Read in game on 2026-12-01** (the same session):
+    `found=1`, `voice=1`, `is_ma=1`, `hosted=2`, `suppressed=2`, `support` 0.1546 (0.1556 a month on), `home_gdp`
+    151,935,621 (154,747,884), `dues_year` 58,738.31 (60,216.27), which is support x GDP x 0.0025, `funds_year` the
+    same with `fy_is_dues=1`, `dues_quarter` 14,684.57 (15,054.06), `cond=0`, `cond_grown=1`, Boldness -0.50,
+    Force 0, Paternalism 1.00, attachment's part 0, and `cleared=1`. Passed. One engine assertion was logged when a
+    setup ran on the country-select screen before `enter-game`: enter the game before the first setup.
+434. **For S4's soak: dues against the pops' income.** The owner's bound (2026-12-01): dues are new money "as long is
+    it is small relative to the pops total income". No script reads the pops' income; GDP is the nearest reading
+    (`te_pa_ma_values.txt`, `te_pa_ma_dues_share`). In the soak's AI probe, print each movement actor's dues a year
+    beside its country's GDP and the share, dues over GDP: 0.025% at a tenth's support, 0.25% at all of it, half while
+    suppressed. Beside the soak's save, read the pops' wage bill (`scripts/analysis/econ_save_series.py`, the
+    pops' budget's wages) for the same countries and give dues over wages: about 0.125% at a tenth's support at the
+    median wage share one game measured (a fifth of GDP), at most about 4% at all of it where wages are a sixteenth
+    of GDP. Larger than that, take it to the owner before S5 sets labor's share.
+
+### pa6 S2: movement actors are walked beside firms and take their own turn and quarter (items 435 to 438; 2026-12-01)
+
+The chassis's second slice (the design's § 8, S2; private_actors.md § The Turn, "A movement actor's turn and quarter"):
+beside each of the chassis's company walks a walk over the country's political movements, a movement actor's own turn
+(`te_pa_ma_turn`) and quarter (`te_pa_ma_quarter_one`, its dues as income), and its row on `te_pa_ma_rows`. Nothing
+makes a movement actor on `main` yet (S4's attach), so a game shows nothing new and no self-check is added; a clean log
+proves nothing for a movement's path (the chassis § 7.7): the readings below do. The setups are the builder's
+(`/home/jakef/src/.vic3te-wave/scratch/pa6/s2/setups/`, outside the repository): `pa6s2_arm.txt`, `pa6s2_read.txt`,
+`pa6s2_clean.txt`, each given at `start`; each logs `TE_S2` lines, and a reading of 0 is printed as a literal (a
+variable set to 0 holds no value).
+
+The session, on this build deployed: `start --as GBR --switch-rule te_private_actors_rule=te_private_actors_enabled`
+with the three setups (a fresh 1836 save; the rule switched on 2 January), `enter-game` (before the first setup),
+`run-setup pa6s2_arm`, `advance 122`, `run-setup pa6s2_read`, `run-setup pa6s2_clean`, `stop`; then `grep -a TE_S2`
+the run's `debug.log`. Four monthly pulses pass: the actors' turn at the first, their quarter at the third.
+
+435. **Armed by hand, each takes one turn and one quarter.** `pa6s2_arm` logs `rule=1`, `actor=1 found=1` (Britain's
+    best-supported movement that is neither insurrectionary nor cultural or religious) with its `support`,
+    `home_gdp` and `dues_quarter` (support x GDP x 0.0025 / 4, half while suppressed), and `actor=2 found=1`
+    (France's, an AI government's). With `actor=1 found=2` Britain has no such movement: start again `--as USA`.
+    `pa6s2_read` then logs, for each actor: `turns=1`, `turn_in` 8 or 9 (12 at the turn, less the pulses since),
+    `age_q=1`; `funds` above 0, `dues_acc` the same figure (the quarter's dues, nothing spent: it holds no holding),
+    and `funds_per_dues_q` 0.9 to 1.1 (Funds against one quarter's dues read now; GDP and support move a little in two
+    months); `dues_y=0` (the first turn tallied no year). Any `turns` but 1, `age_q` but 1, or `funds=0` fails it.
+436. **The turn wrote the record from the movement's readings.** For each actor: `cond=0` (the first turn has no
+    last support), `sup_last` above 0 and near `support`; `cycle` the country's economic cycle (any figure, 0 at a
+    neutral cycle); `ig=1` with `ig_gov` and `ig_marginal` 0 or 1 (`ig=2` when it influences no group, then both 0);
+    `voice` 1 (a supporting character) or 3 (its group's leader), and with `voice=2` every temperament line 0 and no
+    `attach_raw` line; `bold`, `force` and `patern` each -1 to 1; `attach` equal to `attach_raw` + 0.5 with
+    `primary=1` or `attach_raw` - 0.5 with `primary=2`, held to -1..1 (the culture term, as the firm's turn adds it);
+    `seat=1` (the capital) and `fallback=1`; `posture=0` for Britain's (a player's government sets none), and for
+    France's `posture=1` with `ig_gov=1`, else `-1` with `ig_marginal=1`, else 0 (the AI government's posture, line
+    14 to 16 in France's ledger, in the firm's words until S3). After the quarter `conn` is 19.00 with `ig_gov=0`,
+    20.25 with `ig_gov=1` and posture 0, 20.88 with `ig_gov=1` and posture 1 (20 less the quarter's 5% fading, plus
+    a quarter of 5 a year in government, times 1.5 while Favored), and `stand` 50.00 (no Standing terms: its anchor is
+    the neutral 50). An `attach` that equals `attach_raw` with a voice fails it (the culture term not added).
+437. **Its row is on its own list.** For each country `ma_rows=1`; for each actor `row=1`, `on_ma=1`, `on_firms=2`,
+    `row_firm=1` (the row names the movement), `row_funds` equal to `funds` (the row synced at the quarter, nothing
+    since), `row_dues=0` (the year's dues reach the row at the second turn), and no `row_power` line (a firm's figure
+    on a movement actor's row). The Private Actors tab's Firms roster and overview show the same firms as before the
+    arm: no movement there (S3 draws their section). Then `pa6s2_clean` logs `cleared=2`.
+438. **The rule off and on, by hand.** With a movement actor armed (`pa6s2_arm`, a month passed), switch the rule off
+    (the change-country screen, or a session's `--switch-rule` on a save of it): at each country's next monthly pulse
+    its `te_pa_ma_rows` goes with every row destroyed, and each movement actor keeps its record (`te_pa_init`,
+    `te_pa_funds`, `te_pa_turn_in`): read `has_variable_list = te_pa_ma_rows` no and the record's fields yes. Switch
+    it on again: the first pulse after rebuilds the list (`te_pa_rows_check`, `ma_rows=1` in `pa6s2_read`), and the
+    actor's months to its turn resume where they stood.

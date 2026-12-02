@@ -972,6 +972,15 @@ class WidthBudgetTest(unittest.TestCase):
                 text = "100 " + _shown(self.loc[option], self.loc)
                 self.assertLessEqual(len(text) * UNITS["overview"] * MARGIN, 140, text)
 
+    def test_the_standing_order_names_fit_the_button(self):
+        # The Counterintelligence section's standing order shows its name in a
+        # 140-wide button whose textbox has max_width = 130 (2026-12-01: Watch
+        # most made five; "Watch unless severe" would have elided).
+        self.assertIn("max_width = 130", self.gui[self.gui.index("covert_catch_policy_sgui')]"):][:600])
+        for n in range(5):
+            with self.subTest(n=n):
+                self._fits(f"iw_catch_policy_name_{n}", 130, "row")
+
     def test_the_overview_funding_word_is_short(self):
         # "Covert Network" does not fit a 108-unit cell, so the cell says
         # "Funding 3" and the name is on hover.

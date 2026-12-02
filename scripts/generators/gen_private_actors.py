@@ -13,7 +13,9 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
     setting ``te_pa_gen_tech_held_<index>`` (a global variable, 1) where some country holds it and removing it
     where none does. ``te_pa_gen_assess`` reads it for the technology gap; run it once a year.
   - ``te_pa_gen_law_pick`` (company scope): the stances on the covered laws in force, open and being enacted,
-    with each one's index, into ``te_pa_g_law_*`` (for the reason line).
+    with each one's index, into ``te_pa_g_law_*`` (for the reason line); the open law it names is the one whose side
+    times its chance to advance scores most, a law at the floor left out (pa5, ``te_pa_gen_try_chance``), laws close
+    in score drawn (pa5, each score times ``te_pa_law_pick_factor`` in the walk's comparisons).
   - ``te_pa_gen_law_selfcheck`` (country scope): the tally behind a self-check of the open-law reading.
   - ``te_pa_gen_seat_pick`` (company scope): the seat (§ 4.5), the incorporated home state with the most levels of
     its building types, saved as ``scope:te_pa_seat_pick``.
@@ -65,6 +67,15 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
 * Favor (the third pass, ``render_favor``): ``te_pa_gen_fv_law_group`` (country scope, the law group's number of the
   law its ``te_pa_fv_law`` numbers), and for a firm's once-per-group span the effects ``te_pa_gen_fv_lg_stamp``,
   ``_clear`` and ``_shift`` and the trigger ``te_pa_gen_fv_lg_recent`` (each reading the staged ``te_pa_fv_g``).
+* Movement actors (the chassis design, docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md §§ 7.1, 7.2):
+  the values ``te_pa_gen_ma_temper_<axis>`` (a political movement's scope, its voice saved as
+  ``scope:te_pa_exec_now``: the firms' temperament tables read off the voice) and the trigger
+  ``te_pa_gen_ma_hosted`` (a political movement's scope: its type hosts a movement actor, ``MA_HOSTED``, or any type
+  but the cultural and religious ones while the debug switch ``te_pa_ma_debug_on`` is 1), each at the end of its file.
+* Rivals (pa5, ``render_rival_triggers``): the trigger ``te_pa_gen_rv_shares`` (company scope, the candidate, with
+  ``scope:te_pa_firm`` the attacker: their types share a building type one of them works), through
+  ``te_pa_gen_rv_works_<building>`` and ``te_pa_gen_rv_near_<building>`` (company scope: its type works it, or works
+  it or may extend into it).
 * ``common/customizable_localization/te_pa_gen_custom_loc.txt``: a good's or a law's name from its index, read
   from a script container (``NAME_LOCS``); and ``te_pa_cn_draw_groups`` (container scope, an Abroad row or a
   concession's state card line): the building groups a firm type's concession draws investment to, by the row's
@@ -89,6 +100,10 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   - Task 4b: the effect ``te_pa_gen_charter_grant`` (a monopoly charter's ``add_company_monopoly`` on the type's
     main building type, ``Sector.expand``'s first) and the trigger ``te_pa_gen_charter_held`` (the
     ``charter_monopoly`` self-check's read).
+  - Issue #2202, a law that forbids monopolies (``private_actors_config.MONOPOLY_FORBIDDING``): the effect
+    ``te_pa_gen_charter_remove`` (``remove_monopoly`` on the main building type, where the company holds it), the
+    trigger ``te_pa_gen_forbids_monopoly``, the values ``te_pa_gen_forbidding_law_index`` and
+    ``te_pa_gen_forbidding_law_set`` (country scope), and the country custom loc ``te_pa_gen_forbidding_law_name``.
 * Technology (plan Task 7; spec § 10): ``add_technology_progress`` takes a literal amount, and script has no technology
   iterator and no link from a key to a technology, so every technology gets its rules here, on covert tech theft's
   pattern (``gen_covert_tech_theft.py``). Technologies are numbered by key from 1 over every researchable one
@@ -115,7 +130,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
 How the sector is read (the config says why for each hand-set part):
 
 * A type's building types are its ``building_types`` (company_building types only; ``extension_building_types``
-  are left out, as an extension needs an industry charter, one at a time, so it is not the firm's sector).
+  are left out, as an extension needs an industry charter, one at a time, so it is not the firm's sector; only the
+  rivals' competitor test reads them, ``Sector.extensions``).
 * A building's **base methods** are, in each of its method groups, the method with ``is_default = yes`` or else
   the first (vanilla and the mod list the ungated method first; ``is_default`` marks the few exceptions).
 * **Inputs**: amount x the good's base price, ``workforce_scaled`` and ``level_scaled`` inputs of the base
@@ -541,6 +557,10 @@ class Sector:
     # Its building types that are not a company flagship (a flagship's name is the company's: a secret cartel's
     # modifier reaches only these, te_pa_cartel_secret_<type>).
     plain: tuple[str, ...] = ()
+    # Its extension_building_types that are not a flagship nor one of its own building types: the buildings an
+    # industry charter could add to it. Not its sector (see the module's docstring); read only by the rivals'
+    # competitor test (render_rival_triggers).
+    extensions: tuple[str, ...] = ()
 
 
 def law_sets(data: Data) -> dict:
@@ -635,8 +655,14 @@ def build_sectors(data: Data) -> list[Sector]:
         main = sorted((b for b in plain if output and read[b].outputs.get(output, 0) > 0),
                       key=lambda b: -read[b].outputs[output])
         expand = tuple(main + [b for b in plain if b not in main] + [b for b in buildings if b not in plain])
+        extensions = []
+        for b in _names(_body(data.company_types, company).get("extension_building_types")):
+            if b.startswith("building_") and b in data.buildings and b not in buildings and b not in extensions \
+                    and not data.is_flagship(b):
+                extensions.append(b)
         sectors.append(Sector(company, tuple(buildings), inputs, output,
-                              bool(output and data.is_local(output)), jobs, techs, features, expand, tuple(plain)))
+                              bool(output and data.is_local(output)), jobs, techs, features, expand, tuple(plain),
+                              tuple(extensions)))
     return sectors
 
 
@@ -1219,10 +1245,28 @@ LAW_PICK_PREAMBLE = """\
 # Scope: a company. Its stances on the covered laws (te_pa_gen_stance_<law>), with the index of the law each
 # comes from (the table's order, from 1; 0 none), for the reason line and te_pa_row_reason_law:
 #   te_pa_g_law_worst, _worst_law        the law in force that burdens the sector most (stance <= 0)
-#   te_pa_g_law_best, _best_law          the law it could move to that favors it most (stance >= 0;
-#                                        te_pa_gen_law_open_<law>); among laws tied at that stance, one drawn
-#                                        fairly (te_pa_g_law_best_ties, the count, gone after the pick)
-#   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered
+#   te_pa_g_law_best, _best_law          the law it names: of the laws it could move to that favor it (its side > 0,
+#                                        issue #2188: never one that would outlaw its cartel or take its charter;
+#                                        te_pa_gen_law_open_<law>), the one whose side times its chance to advance if
+#                                        enacted now scores most (pa5, the owner, 2026-12-01: "the firm should aim for
+#                                        what is plausible"), a law read at or below te_pa_law_pick_floor left out;
+#                                        te_pa_g_law_best its side (0 when none is named), which the goal's pressure
+#                                        and the ask read; laws close in score drawn (pa5: each score times
+#                                        te_pa_law_pick_factor, 1 plus a draw within te_pa_law_pick_spread, in the
+#                                        walk's comparisons), and among laws tied after it, one drawn fairly
+#                                        (te_pa_g_law_best_ties, the count, gone after the pick); the law a campaign,
+#                                        a petition or a pledge of the firm already names (te_pa_law_keep_value) kept
+#                                        while it is still a candidate, unless the highest score is
+#                                        te_pa_law_pick_keep times its own or more (both without the factor)
+#   te_pa_g_law_best_score, _best_chance the named law's score (its side times its chance, without the factor) and
+#                                        its chance to advance (0 when none)
+#   te_pa_g_law_cands, _floor_n          the laws that passed the tests before the chance (its side above 0, open,
+#                                        allowed), and of them those read at the floor: the law_pick_chance
+#                                        self-check's and the save scan's
+#   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered: its stance (a labor
+#                                        law's pressure, te_pa_p_labor_law, where stance and side are one)
+#   te_pa_g_law_side_enacting            its side on that law (issue #2188, te_pa_gen_side_<law>), what counts it for
+#                                        or against, and the goal's pressure from it and its reason
 # The stances read the firm's own record too (te_pa_share, te_pa_posture, te_pa_lab, te_pa_campaign_total),
 # so run it after the turn has written those.
 """
@@ -1245,62 +1289,94 @@ te_pa_gen_law_pick_in_force = {
 	}
 }
 
-# Scope: a company. One covered law the home country could move to: kept when it favors the sector more than
-# the best so far; one that favors it as much as the best so far (above 0) takes the best's place with a chance of
-# one in the count of such laws found (te_pa_gen_law_tie_chance), a reservoir draw, so each of the tied laws is
-# named as often as another (the owner, 2026-11-29: the law goal "sufficiently dynamic", and "a bit of randomness
-# ... enough to occasionally be the difference between close options"). The stance kept, and so the goal's
-# pressure, is the same whichever law carries it. The law a firm campaigns for (te_pa_camp_law, the third pass's laws
-# track) is kept among those tied with it, never drawn away (te_pa_g_law_best_kept, gone after the pick), so a
-# campaign is not ended and begun again at each turn by the draw. L7: a law it may not campaign or petition for in its
-# country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number, gone after the pick) is left out, so neither its
-# goal's pressure nor its stake rests on it.
+# Scope: a company. One covered law: a candidate when its side is above 0 (issue #2188: the firm's side on it, SIDE:
+# its stance, or te_pa_gen_side_<law> where the law could outlaw a cartel or take a charter, so a firm never picks a
+# law that would outlaw its own cartel or take its charter to campaign or petition for), the home country could move
+# to it, and the firm may campaign or petition for it there (L7: te_pa_camp_law_allowed, te_pa_g_law_try the law's
+# number, gone after the pick, so neither its goal's pressure nor its stake rests on a law it may not ask for). Only
+# then is its chance read (pa5, the owner, 2026-12-01: "ideally, the firm should aim for what is plausible"): the
+# chance that an enactment begun now would advance at a checkpoint (te_pa_gen_try_chance, the quoted call that stores
+# the number, as the campaign reads it), at or below te_pa_law_pick_floor (0.05: a law nobody in government backs reads
+# only the country's country_law_enactment_success_add, of which the mod's spare-authority bonus, legislative_efficiency,
+# gives at most 0.05) leaving it out, so the firm names no law with no backing. A candidate's score is its side times
+# that chance; the highest is kept, so a law at 2 with a 28% chance beats one at 1 with 30%, and one at 1 with 25%
+# beats one at 2 at the floor. Laws close in score are drawn (pa5, the owner, 2026-12-01: "Sure, if it is relatively
+# easy", on a draw among laws within about 10% of the best): the walk compares each score times te_pa_law_pick_factor
+# (te_pa_g_law_try_drawn), 1 plus a draw within te_pa_law_pick_spread rolled afresh for each law, so two laws within
+# about a tenth of each other can change places, the closer the more often, and laws further apart never do; the floor
+# is read on the chance before it. One whose drawn score equals the best so far (te_pa_g_law_pick_drawn) takes the
+# best's place with a chance of one in the count of such laws found (te_pa_gen_law_tie_chance), a reservoir draw, so
+# each of the tied laws is named as often as another (the owner, 2026-11-29: the law goal "sufficiently dynamic", and
+# "a bit of randomness ... enough to occasionally be the difference between close options"); with the spread at 0 that
+# is the only draw, as in #2214's pick. The law named carries its own side, which the goal's pressure reads, and its
+# own score without the factor (te_pa_g_law_best_score). The law a campaign, a petition or a pledge of the firm already
+# names (te_pa_g_law_keep, from te_pa_law_keep_value) has its score kept apart (te_pa_g_law_kept_*), and
+# te_pa_gen_law_pick names it after the walk unless the highest score without the factor (te_pa_g_law_pick_top) is
+# te_pa_law_pick_keep times its own or more: kept among tied laws as before (the third pass's laws track), and against
+# a law a little ahead too, so a campaign is not ended and begun again each year as the chances move, and the draw never
+# decides whether it is kept. The counts te_pa_g_law_cands and _floor_n are the law_pick_chance self-check's.
 te_pa_gen_law_pick_open = {
 	set_variable = { name = te_pa_g_law_try value = $N$ }
+	set_variable = { name = te_pa_g_law_try_side value = $SIDE$ }
 	if = {
 		limit = {
-			te_pa_gen_stance_$LAW$ > var:te_pa_g_law_best
+			var:te_pa_g_law_try_side > 0
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
 			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 		}
-		set_variable = { name = te_pa_g_law_best value = te_pa_gen_stance_$LAW$ }
-		set_variable = { name = te_pa_g_law_best_law value = $N$ }
-		set_variable = { name = te_pa_g_law_best_ties value = 1 }
-		te_pa_drop = { VAR = te_pa_g_law_best_kept }
+		change_variable = { name = te_pa_g_law_cands add = 1 }
+		set_variable = { name = te_pa_g_law_try_chance value = te_pa_gen_try_chance }
 		if = {
-			limit = { var:te_pa_camp_law ?= $N$ }
-			set_variable = { name = te_pa_g_law_best_kept value = 1 }
-		}
-	}
-	else_if = {
-		limit = {
-			var:te_pa_g_law_best > 0
-			te_pa_gen_stance_$LAW$ >= var:te_pa_g_law_best
-			owner = { te_pa_gen_law_open_$LAW$ = yes }
-			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
-		}
-		change_variable = { name = te_pa_g_law_best_ties add = 1 }
-		if = {
-			limit = { var:te_pa_camp_law ?= $N$ }
-			set_variable = { name = te_pa_g_law_best_law value = $N$ }
-			set_variable = { name = te_pa_g_law_best_kept value = 1 }
-		}
-		else_if = {
-			limit = { NOT = { has_variable = te_pa_g_law_best_kept } }
-			random = {
-				chance = te_pa_gen_law_tie_chance
-				set_variable = { name = te_pa_g_law_best_law value = $N$ }
+			limit = { var:te_pa_g_law_try_chance > te_pa_law_pick_floor }
+			set_variable = { name = te_pa_g_law_try_score value = var:te_pa_g_law_try_side }
+			change_variable = { name = te_pa_g_law_try_score multiply = var:te_pa_g_law_try_chance }
+			set_variable = { name = te_pa_g_law_try_drawn value = var:te_pa_g_law_try_score }
+			change_variable = { name = te_pa_g_law_try_drawn multiply = te_pa_law_pick_factor }
+			if = {
+				limit = { var:te_pa_g_law_try_score > var:te_pa_g_law_pick_top }
+				set_variable = { name = te_pa_g_law_pick_top value = var:te_pa_g_law_try_score }
 			}
+			if = {
+				limit = { var:te_pa_g_law_keep ?= $N$ }
+				set_variable = { name = te_pa_g_law_kept_score value = var:te_pa_g_law_try_score }
+				set_variable = { name = te_pa_g_law_kept_side value = var:te_pa_g_law_try_side }
+				set_variable = { name = te_pa_g_law_kept_chance value = var:te_pa_g_law_try_chance }
+			}
+			if = {
+				limit = { var:te_pa_g_law_try_drawn > var:te_pa_g_law_pick_drawn }
+				set_variable = { name = te_pa_g_law_best value = var:te_pa_g_law_try_side }
+				set_variable = { name = te_pa_g_law_best_law value = $N$ }
+				set_variable = { name = te_pa_g_law_best_score value = var:te_pa_g_law_try_score }
+				set_variable = { name = te_pa_g_law_best_chance value = var:te_pa_g_law_try_chance }
+				set_variable = { name = te_pa_g_law_best_ties value = 1 }
+				set_variable = { name = te_pa_g_law_pick_drawn value = var:te_pa_g_law_try_drawn }
+			}
+			else_if = {
+				limit = { var:te_pa_g_law_try_drawn >= var:te_pa_g_law_pick_drawn }
+				change_variable = { name = te_pa_g_law_best_ties add = 1 }
+				random = {
+					chance = te_pa_gen_law_tie_chance
+					set_variable = { name = te_pa_g_law_best value = var:te_pa_g_law_try_side }
+					set_variable = { name = te_pa_g_law_best_law value = $N$ }
+					set_variable = { name = te_pa_g_law_best_score value = var:te_pa_g_law_try_score }
+					set_variable = { name = te_pa_g_law_best_chance value = var:te_pa_g_law_try_chance }
+				}
+			}
+		}
+		else = {
+			change_variable = { name = te_pa_g_law_floor_n add = 1 }
 		}
 	}
 }
 
-# Scope: a company. One covered law, when the home country is enacting it.
+# Scope: a company. One covered law, when the home country is enacting it: its stance (a labor law's pressure) and its
+# side (SIDE, issue #2188: what its row shows, te_pa_r_stance_enacting, and the goal's pressure from it).
 te_pa_gen_law_pick_enacting = {
 	if = {
 		limit = { owner = { is_enacting_law = law_type:$LAW$ } }
 		set_variable = { name = te_pa_g_law_enacting value = te_pa_gen_stance_$LAW$ }
 		set_variable = { name = te_pa_g_law_enacting_law value = $N$ }
+		set_variable = { name = te_pa_g_law_side_enacting value = $SIDE$ }
 	}
 }
 """
@@ -1310,21 +1386,126 @@ def _signed(law: Law) -> bool:
     return bool(law.row.terms)
 
 
+def _side(law: Law) -> str:
+    """The value a reader that counts a firm for or against the law reads (issue #2188): its side, where the law
+    could outlaw a cartel or take a charter (cfg.cartel_threat_kinds), else its stance."""
+    return f"te_pa_gen_side_{law.key}" if cfg.cartel_threat_kinds(law.key) else f"te_pa_gen_stance_{law.key}"
+
+
+def _threat_tests(kinds: tuple) -> list:
+    """The tests under te_pa_gen_outlaws_cartel_<law>, after the cartel held: one kind's own, or, for a law of two
+    kinds, an OR of each kind's (an AND where a kind has more than one)."""
+    if len(kinds) == 1:
+        return [f"\t{test}" for test in cfg.CARTEL_OUTLAWING_TESTS[kinds[0]]]
+    lines = ["\tOR = {"]
+    for kind in kinds:
+        tests = cfg.CARTEL_OUTLAWING_TESTS[kind]
+        if len(tests) == 1:
+            lines.append(f"\t\t{tests[0]}")
+        else:
+            lines += ["\t\tAND = {"] + [f"\t\t\t{test}" for test in tests] + ["\t\t}"]
+    return lines + ["\t}"]
+
+
+def render_cartel_outlaw_triggers(plan: Plan) -> str:
+    """te_pa_gen_outlaws_cartel_<law> for each law cfg.cartel_threat_kinds names (CARTEL_OUTLAWING, MONOPOLY_FORBIDDING),
+    and te_pa_gen_enacting_outlaws_cartel."""
+    laws = [law for law in plan.laws if cfg.cartel_threat_kinds(law.key)]
+    parts = ["# Issue #2188 (private_actors_config.CARTEL_OUTLAWING, MONOPOLY_FORBIDDING). Scope: a company. It holds a cartel\n"
+             "# the law, enacted, would outlaw (one that bans every cartel, or, while an unchartered cartel is lawful, one under\n"
+             "# which it would not be) or whose monopoly charter it would take (a law that forbids monopolies).\n"]
+    for law in laws:
+        kinds = cfg.cartel_threat_kinds(law.key)
+        lines = _comment(f"{law.key}: {', '.join(kinds)}") + [f"te_pa_gen_outlaws_cartel_{law.key} = {{",
+                                                              "\thas_variable = te_pa_cartel", "\tvar:te_pa_cartel > 0"]
+        lines += _threat_tests(kinds)
+        parts.append(_block(lines + ["}"]))
+    enacting = ["# Scope: a company. The law its home country is enacting would outlaw the cartel it holds or take its charter",
+                "# (te_pa_law_threatens_cartel's reading, te_pa_trust_triggers.txt).",
+                "te_pa_gen_enacting_outlaws_cartel = {", "\towner = { enacting_any_law = yes }", "\tOR = {"]
+    for law in laws:
+        enacting += ["\t\tAND = {", f"\t\t\towner = {{ is_enacting_law = law_type:{law.key} }}",
+                     f"\t\t\tte_pa_gen_outlaws_cartel_{law.key} = yes", "\t\t}"]
+    parts.append(_block(enacting + ["\t}", "}"]))
+    return "\n".join(parts)
+
+
+def render_side_values(plan: Plan) -> str:
+    """te_pa_gen_side_<law> for each law cfg.cartel_threat_kinds names, and te_pa_gen_side_enacting (issue #2188)."""
+    signed = [law for law in plan.laws if _signed(law)]
+    parts = ["# Issue #2188. Scope: a company. Its side on a law that could outlaw a cartel or take a charter: its stance, but\n"
+             f"# at most {cfg.CARTEL_SIDE} where it holds a cartel the law would outlaw or a charter it would take\n"
+             "# (te_pa_gen_outlaws_cartel_<law>), whatever the law\n"
+             f"# table gives it; at most {cfg.CARTEL_SIDE_SECRET} while the state does not know of the cartel, since the side is shown (the\n"
+             "# law's tooltip, the firm's row) and against would give it away. The readers that count a firm for or against\n"
+             "# a law read it (the generator's _side).\n"]
+    for law in signed:
+        if cfg.cartel_threat_kinds(law.key):
+            parts.append(_block([
+                f"te_pa_gen_side_{law.key} = {{", f"\tvalue = te_pa_gen_stance_{law.key}",
+                "\tif = {", f"\t\tlimit = {{ te_pa_gen_outlaws_cartel_{law.key} = yes }}",
+                f"\t\tmax = {cfg.CARTEL_SIDE_SECRET}",
+                f"\t\tif = {{ limit = {{ var:te_pa_cartel_known ?= 1 }} max = {cfg.CARTEL_SIDE} }}",
+                "\t}", "}"]))
+    enacting = ["# Scope: a company. Its side on the law the home country is enacting (te_pa_gen_stance_enacting, its side where",
+                "# its cartel is at stake); 0 when none, or not covered.",
+                "te_pa_gen_side_enacting = {", "\tvalue = 0", "\tif = {",
+                "\t\tlimit = { owner = { enacting_any_law = yes } }"]
+    for position, law in enumerate(signed):
+        keyword = "if" if position == 0 else "else_if"
+        enacting.append(f"\t\t{keyword} = {{ limit = {{ owner = {{ is_enacting_law = law_type:{law.key} }} }}"
+                        f" value = {_side(law)} }}")
+    enacting += ["\t}", "}"]
+    parts.append(_block(enacting))
+    return "\n".join(parts)
+
+
+# The temporaries of the law picks' walks (te_pa_gen_law_pick_open, te_pa_gen_labor_pick_open), dropped after each pick.
+# pa5's draw among close laws adds three: a law's score times te_pa_law_pick_factor (te_pa_g_law_try_drawn), the
+# highest of those so far (te_pa_g_law_pick_drawn, which the walk compares against) and the highest score without the
+# factor (te_pa_g_law_pick_top, which the keep rule reads).
+_PICK_TEMPORARIES = ("te_pa_g_law_keep", "te_pa_g_law_kept_score", "te_pa_g_law_kept_side", "te_pa_g_law_kept_chance",
+                     "te_pa_g_law_try", "te_pa_g_law_try_side", "te_pa_g_law_try_chance", "te_pa_g_law_try_score",
+                     "te_pa_g_law_try_drawn", "te_pa_g_law_pick_drawn", "te_pa_g_law_pick_top")
+
+# The two the walk compares against, started at 0 before each pick's walk (both picks share them).
+_PICK_WALK_START = ["\tset_variable = { name = te_pa_g_law_pick_drawn value = 0 }",
+                    "\tset_variable = { name = te_pa_g_law_pick_top value = 0 }"]
+
+
+def _pick_keep_lines(prefix: str) -> list:
+    """After a law pick's walk (pa5, rule 3): the law a campaign, a petition or a pledge already names
+    (te_pa_g_law_keep, its score this turn te_pa_g_law_kept_score where it is still a candidate) stays the pick unless
+    the highest score is te_pa_law_pick_keep times its own or more (te_pa_law_pick_keep_line). Both are scores without
+    the draw's factor (te_pa_g_law_pick_top, the walk's highest), so the draw among close laws decides which of them is
+    named and never whether the kept law stays. `prefix` the pick's variables: te_pa_g_law_best or te_pa_g_labor_best.
+    Then the walk's temporaries go."""
+    lines = ["\tif = {", "\t\tlimit = {", "\t\t\thas_variable = te_pa_g_law_kept_score",
+             "\t\t\tvar:te_pa_g_law_pick_top < te_pa_law_pick_keep_line", "\t\t}",
+             f"\t\tset_variable = {{ name = {prefix} value = var:te_pa_g_law_kept_side }}",
+             f"\t\tset_variable = {{ name = {prefix}_law value = var:te_pa_g_law_keep }}",
+             f"\t\tset_variable = {{ name = {prefix}_score value = var:te_pa_g_law_kept_score }}",
+             f"\t\tset_variable = {{ name = {prefix}_chance value = var:te_pa_g_law_kept_chance }}", "\t}",
+             f"\tremove_variable = {prefix}_ties"]
+    return lines + [f"\tte_pa_drop = {{ VAR = {var} }}" for var in _PICK_TEMPORARIES]
+
+
 def render_law_pick(plan: Plan) -> str:
     signed = [law for law in plan.laws if _signed(law)]
     lines = ["te_pa_gen_law_pick = {"]
-    for name in ("worst", "worst_law", "best", "best_law", "best_ties", "enacting", "enacting_law"):
+    for name in ("worst", "worst_law", "best", "best_law", "best_ties", "best_score", "best_chance", "cands",
+                 "floor_n", "enacting", "enacting_law", "side_enacting"):
         lines.append(f"\tset_variable = {{ name = te_pa_g_law_{name} value = 0 }}")
+    lines.append("\tset_variable = { name = te_pa_g_law_keep value = te_pa_law_keep_value }")
+    lines += _PICK_WALK_START
     # The trade policy in force is read by its burden (te_pa_trade_burden_value), and its own stance is 0 (no move),
     # so the in-force pick leaves the trade policies out.
     lines += [f"\tte_pa_gen_law_pick_in_force = {{ LAW = {law.key} N = {law.index} }}" for law in signed
               if law.group != cfg.TRADE_POLICY_GROUP]
-    lines += [f"\tte_pa_gen_law_pick_open = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
-    lines.append("\tremove_variable = te_pa_g_law_best_ties")
-    lines.append("\tte_pa_drop = { VAR = te_pa_g_law_best_kept }")
-    lines.append("\tte_pa_drop = { VAR = te_pa_g_law_try }")
+    lines += [f"\tte_pa_gen_law_pick_open = {{ LAW = {law.key} N = {law.index} SIDE = {_side(law)} }}" for law in signed]
+    lines += _pick_keep_lines("te_pa_g_law_best")
     lines += ["\tif = {", "\t\tlimit = { owner = { enacting_any_law = yes } }"]
-    lines += [f"\t\tte_pa_gen_law_pick_enacting = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
+    lines += [f"\t\tte_pa_gen_law_pick_enacting = {{ LAW = {law.key} N = {law.index} SIDE = {_side(law)} }}" for law in signed]
     lines += ["\t}", "}"]
     return _block(lines)
 
@@ -1942,6 +2123,80 @@ def render_charter_trigger(plan: Plan) -> str:
     return _block(lines)
 
 
+# Issue #2202: a law that forbids monopolies (private_actors_config.MONOPOLY_FORBIDDING) ends a monopoly charter, or
+# grandfathers it for ten years (te_pa_ch_monthly and its kin, te_pa_trust_effects.txt). The laws are read from the
+# table here, so a law added to it reaches the detection, the grant's refusal, the ledger line and the event's name.
+CHARTER_REMOVE_PREAMBLE = """\
+# Issue #2202. Scope: a company whose monopoly charter ends under a law that forbids monopolies (te_pa_charter_end):
+# the engine's monopoly on its main building type goes (remove_monopoly, country scope, which takes the monopoly on a
+# building type from whichever company holds it there). Only where the company holds it: the engine strips every
+# monopoly once, within days of such a law coming into force (read in game, 2026-12-01), and nobody has read what a
+# remove_monopoly does where none is held.
+"""
+
+
+def render_charter_remove(plan: Plan) -> str:
+    lines = ["te_pa_gen_charter_remove = {"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        b = s.expand[0]
+        lines += [f"\t{keyword} = {{",
+                  f"\t\tlimit = {{ is_company_type = company_type:{s.company} company_has_building_type_monopoly = bt:{b} }}",
+                  f"\t\towner = {{ remove_monopoly = bt:{b} }}", "\t}"]
+    lines.append("}")
+    return _block(lines)
+
+
+def monopoly_forbidding_laws(plan: Plan) -> list:
+    """MONOPOLY_FORBIDDING's laws in the table's order, each as the plan numbers it (in the real data all are covered:
+    test_pa_cartel_side; a synthetic plan may lack one)."""
+    by_key = {law.key: law for law in plan.laws}
+    return [by_key[key] for key in cfg.MONOPOLY_FORBIDDING if key in by_key]
+
+
+def render_monopoly_law_trigger(plan: Plan) -> str:
+    lines = ["# Issue #2202. Scope: a country. A law that forbids monopolies is in force",
+             "# (private_actors_config.MONOPOLY_FORBIDDING: country_forbid_monopoly_bool). No new charter is granted",
+             "# while one is (te_pa_charter_grantable), and its coming into force ends or grandfathers every charter",
+             "# (te_pa_ch_monthly).",
+             "te_pa_gen_forbids_monopoly = {", "\tOR = {"]
+    lines += [f"\t\thas_law = law_type:{law.key}" for law in monopoly_forbidding_laws(plan)]
+    return _block(lines + ["\t}", "}"])
+
+
+def render_monopoly_law_index(plan: Plan) -> str:
+    lines = ["# Issue #2202. Scope: a country. The law table's number of the first law in force that forbids monopolies",
+             "# (MONOPOLY_FORBIDDING's order), 0 when none: a charter's lines name it (te_pa_l_law, te_pa_ledger_law).",
+             "te_pa_gen_forbidding_law_index = {", "\tvalue = 0"]
+    for position, law in enumerate(monopoly_forbidding_laws(plan)):
+        keyword = "if" if position == 0 else "else_if"
+        lines.append(f"\t{keyword} = {{ limit = {{ has_law = law_type:{law.key} }} value = {law.index} }}")
+    return _block(lines + ["}"])
+
+
+def render_monopoly_law_set(plan: Plan) -> str:
+    lines = ["# Issue #2202. Scope: a country. Which laws that forbid monopolies are in force, a bit a law in",
+             "# MONOPOLY_FORBIDDING's order (1, 2, 4, ...), 0 when none. te_pa_ch_keep_all stamps it on the country",
+             "# (te_pa_ch_laws); the charter_grandfathered self-check reads no firm of a country where it has changed",
+             "# since (a law joining or replacing the other strips the monopolies again: te_pa_ch_sc_clean).",
+             "te_pa_gen_forbidding_law_set = {", "\tvalue = 0"]
+    for position, law in enumerate(monopoly_forbidding_laws(plan)):
+        lines.append(f"\tif = {{ limit = {{ has_law = law_type:{law.key} }} add = {2 ** position} }}")
+    return _block(lines + ["}"])
+
+
+def render_monopoly_law_name(plan: Plan) -> str:
+    lines = ["# Issue #2202. The first law in force that forbids monopolies, by its own name (MONOPOLY_FORBIDDING's",
+             "# order), read live from a country: [Country.GetCustom('te_pa_gen_forbidding_law_name')] (te_pa.5, the",
+             "# greyed Grant a Charter and the charter's hover).",
+             "te_pa_gen_forbidding_law_name = {", "\ttype = country", "\trandom_valid = no"]
+    for law in monopoly_forbidding_laws(plan):
+        lines += ["\ttext = {", f"\t\ttrigger = {{ has_law = law_type:{law.key} }}",
+                  f"\t\tlocalization_key = {law.key}", "\t}"]
+    lines += ["\ttext = {", f"\t\tlocalization_key = {LAW_UNKNOWN_KEY}", "\t}", "}"]
+    return _block(lines)
+
+
 def render_found_pick(plan: Plan) -> str:
     return (
         "# Scope: a company endowing a foundation (te_pa_do_endow, § 4.5): the incorporated home state with the most\n"
@@ -2033,17 +2288,25 @@ LABOR_PICK_PREAMBLE = """\
 # (ask 5, te_pa_pt_ask_labor). Run after te_pa_gen_law_pick, which the stances' record readings share.
 # The third pass's laws track (L3): a law some political movement stands against (law_enactment_stance below neutral,
 # against the law in force) with support at or above te_pa_lp_mv_support is left out (te_pa_mv_lp_blocks): Labor
-# Peace wants no law that would rouse a movement against it. Issue #2169: among laws tied at the best stance one is
-# drawn fairly (te_pa_g_labor_best_ties and te_pa_gen_labor_tie_chance, the general pick's reservoir draw), the law it
-# campaigns for (te_pa_camp_law) kept among those tied with it (te_pa_g_labor_best_kept); and the stance on the law
-# being enacted is stored beside it (te_pa_g_labor_enacting, the general pick's te_pa_g_law_enacting), so the ask
-# (te_pa_pt_ask_labor) names only a law it favors strictly more. L7: a law it may not campaign or petition for in its
-# country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number) is left out, as in the general pick.
+# Peace wants no law that would rouse a movement against it. pa5: as in the general pick, a candidate's chance to
+# advance if enacted now is read only once the tests before it pass (te_pa_gen_try_chance), one at or below
+# te_pa_law_pick_floor is left out, and the law named is the one whose stance times that chance scores most
+# (te_pa_g_labor_best_score, _best_chance; te_pa_g_labor_best its stance, 0 when none is named). pa5: laws close in
+# score are drawn as in the general pick (each score times te_pa_law_pick_factor in the walk's comparisons,
+# te_pa_g_law_try_drawn against te_pa_g_law_pick_drawn; the stored scores are without it). Issue #2169: among laws tied
+# after that one is drawn fairly (te_pa_g_labor_best_ties and te_pa_gen_labor_tie_chance, the general pick's reservoir
+# draw); the law a campaign, a petition or a pledge already names (te_pa_g_law_keep) is kept unless the highest score
+# is te_pa_law_pick_keep times its own or more (te_pa_gen_labor_law_pick, after the walk, te_pa_g_law_pick_top; both
+# without the factor), so among tied laws as before; and the stance on the law being enacted is stored beside it
+# (te_pa_g_labor_enacting, the general pick's te_pa_g_law_enacting), so the ask (te_pa_pt_ask_labor) names only a law
+# it favors strictly more. L7: a law it may not campaign or petition for in its country (te_pa_camp_law_allowed,
+# te_pa_g_law_try the law's number) is left out, as in the general pick.
 te_pa_gen_labor_pick_open = {
 \tset_variable = { name = te_pa_g_law_try value = $N$ }
+\tset_variable = { name = te_pa_g_law_try_side value = te_pa_gen_stance_$LAW$ }
 \tif = {
 \t\tlimit = {
-\t\t\tte_pa_gen_stance_$LAW$ > var:te_pa_g_labor_best
+\t\t\tvar:te_pa_g_law_try_side > 0
 \t\t\towner = { te_pa_gen_law_open_$LAW$ = yes }
 \t\t\tte_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 \t\t\tNOT = {
@@ -2055,41 +2318,42 @@ te_pa_gen_labor_pick_open = {
 \t\t\t\t}
 \t\t\t}
 \t\t}
-\t\tset_variable = { name = te_pa_g_labor_best value = te_pa_gen_stance_$LAW$ }
-\t\tset_variable = { name = te_pa_g_labor_best_law value = $N$ }
-\t\tset_variable = { name = te_pa_g_labor_best_ties value = 1 }
-\t\tte_pa_drop = { VAR = te_pa_g_labor_best_kept }
+\t\tset_variable = { name = te_pa_g_law_try_chance value = te_pa_gen_try_chance }
 \t\tif = {
-\t\t\tlimit = { var:te_pa_camp_law ?= $N$ }
-\t\t\tset_variable = { name = te_pa_g_labor_best_kept value = 1 }
-\t\t}
-\t}
-\telse_if = {
-\t\tlimit = {
-\t\t\tvar:te_pa_g_labor_best > 0
-\t\t\tte_pa_gen_stance_$LAW$ >= var:te_pa_g_labor_best
-\t\t\towner = { te_pa_gen_law_open_$LAW$ = yes }
-\t\t\tte_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
-\t\t\tNOT = {
-\t\t\t\towner = {
-\t\t\t\t\tany_political_movement = {
-\t\t\t\t\t\tlaw_enactment_stance = { law = law_type:$LAW$ value < neutral }
-\t\t\t\t\t\tte_pa_mv_lp_blocks = yes
-\t\t\t\t\t}
-\t\t\t\t}
+\t\t\tlimit = { var:te_pa_g_law_try_chance > te_pa_law_pick_floor }
+\t\t\tset_variable = { name = te_pa_g_law_try_score value = var:te_pa_g_law_try_side }
+\t\t\tchange_variable = { name = te_pa_g_law_try_score multiply = var:te_pa_g_law_try_chance }
+\t\t\tset_variable = { name = te_pa_g_law_try_drawn value = var:te_pa_g_law_try_score }
+\t\t\tchange_variable = { name = te_pa_g_law_try_drawn multiply = te_pa_law_pick_factor }
+\t\t\tif = {
+\t\t\t\tlimit = { var:te_pa_g_law_try_score > var:te_pa_g_law_pick_top }
+\t\t\t\tset_variable = { name = te_pa_g_law_pick_top value = var:te_pa_g_law_try_score }
 \t\t\t}
-\t\t}
-\t\tchange_variable = { name = te_pa_g_labor_best_ties add = 1 }
-\t\tif = {
-\t\t\tlimit = { var:te_pa_camp_law ?= $N$ }
-\t\t\tset_variable = { name = te_pa_g_labor_best_law value = $N$ }
-\t\t\tset_variable = { name = te_pa_g_labor_best_kept value = 1 }
-\t\t}
-\t\telse_if = {
-\t\t\tlimit = { NOT = { has_variable = te_pa_g_labor_best_kept } }
-\t\t\trandom = {
-\t\t\t\tchance = te_pa_gen_labor_tie_chance
+\t\t\tif = {
+\t\t\t\tlimit = { var:te_pa_g_law_keep ?= $N$ }
+\t\t\t\tset_variable = { name = te_pa_g_law_kept_score value = var:te_pa_g_law_try_score }
+\t\t\t\tset_variable = { name = te_pa_g_law_kept_side value = var:te_pa_g_law_try_side }
+\t\t\t\tset_variable = { name = te_pa_g_law_kept_chance value = var:te_pa_g_law_try_chance }
+\t\t\t}
+\t\t\tif = {
+\t\t\t\tlimit = { var:te_pa_g_law_try_drawn > var:te_pa_g_law_pick_drawn }
+\t\t\t\tset_variable = { name = te_pa_g_labor_best value = var:te_pa_g_law_try_side }
 \t\t\t\tset_variable = { name = te_pa_g_labor_best_law value = $N$ }
+\t\t\t\tset_variable = { name = te_pa_g_labor_best_score value = var:te_pa_g_law_try_score }
+\t\t\t\tset_variable = { name = te_pa_g_labor_best_chance value = var:te_pa_g_law_try_chance }
+\t\t\t\tset_variable = { name = te_pa_g_labor_best_ties value = 1 }
+\t\t\t\tset_variable = { name = te_pa_g_law_pick_drawn value = var:te_pa_g_law_try_drawn }
+\t\t\t}
+\t\t\telse_if = {
+\t\t\t\tlimit = { var:te_pa_g_law_try_drawn >= var:te_pa_g_law_pick_drawn }
+\t\t\t\tchange_variable = { name = te_pa_g_labor_best_ties add = 1 }
+\t\t\t\trandom = {
+\t\t\t\t\tchance = te_pa_gen_labor_tie_chance
+\t\t\t\t\tset_variable = { name = te_pa_g_labor_best value = var:te_pa_g_law_try_side }
+\t\t\t\t\tset_variable = { name = te_pa_g_labor_best_law value = $N$ }
+\t\t\t\t\tset_variable = { name = te_pa_g_labor_best_score value = var:te_pa_g_law_try_score }
+\t\t\t\t\tset_variable = { name = te_pa_g_labor_best_chance value = var:te_pa_g_law_try_chance }
+\t\t\t\t}
 \t\t\t}
 \t\t}
 \t}
@@ -2099,15 +2363,52 @@ te_pa_gen_labor_pick_open = {
 
 def render_labor_law_pick(plan: Plan) -> str:
     labor = [law for law in plan.laws if law.group in cfg.LABOR_LAW_GROUPS and _signed(law)]
-    lines = ["te_pa_gen_labor_law_pick = {",
-             "\tset_variable = { name = te_pa_g_labor_best value = 0 }",
-             "\tset_variable = { name = te_pa_g_labor_best_law value = 0 }",
-             "\tset_variable = { name = te_pa_g_labor_best_ties value = 0 }",
-             "\tset_variable = { name = te_pa_g_labor_enacting value = te_pa_v_law_enacting }"]
+    lines = ["te_pa_gen_labor_law_pick = {"]
+    lines += [f"\tset_variable = {{ name = te_pa_g_labor_{name} value = 0 }}"
+              for name in ("best", "best_law", "best_ties", "best_score", "best_chance")]
+    lines += ["\tset_variable = { name = te_pa_g_labor_enacting value = te_pa_v_law_enacting }",
+              "\tset_variable = { name = te_pa_g_law_keep value = te_pa_law_keep_value }"]
+    lines += _PICK_WALK_START
     lines += [f"\tte_pa_gen_labor_pick_open = {{ LAW = {law.key} N = {law.index} }}" for law in labor]
-    lines += ["\tremove_variable = te_pa_g_labor_best_ties", "\tte_pa_drop = { VAR = te_pa_g_labor_best_kept }",
-              "\tte_pa_drop = { VAR = te_pa_g_law_try }"]
+    lines += _pick_keep_lines("te_pa_g_labor_best")
     return _block(lines + ["}"])
+
+
+def render_pick_chance_values(plan: Plan) -> str:
+    """The chances the law asks weigh (pa5; cfg.LAW_PICK_BY_CHANCE): te_pa_gen_try_chance (company scope, the law
+    numbered by te_pa_g_law_try, one branch a law the table signs, the campaign's quoted call through its owner), read
+    by both law picks for a law that passed their tests; te_pa_gen_antitrust_chance (country scope), ask 4's one law;
+    and te_pa_gen_law_pick_by_chance, 1 while they read the chance, which the law_pick_chance self-check reads. With
+    the switch off each reads 1: every law weighs the same and none is at the floor, the pick before pa5."""
+    signed = [law for law in plan.laws if _signed(law)]
+    on = cfg.LAW_PICK_BY_CHANCE
+    head = ["# pa5 (the owner, 2026-12-01: \"the firm should aim for what is plausible\"; private_actors_config.",
+            f"# LAW_PICK_BY_CHANCE, {on}). Scope: a company, inside te_pa_gen_law_pick_open and te_pa_gen_labor_pick_open,",
+            "# a law that passed their tests. The chance that an enactment of the law numbered by te_pa_g_law_try, begun",
+            "# now, would advance at a checkpoint, 0 to 1: the quoted call that stores the number, as the campaign reads",
+            "# it (te_pa_gen_camp_chance). A law nobody in government backs, one in force or one that cannot be enacted",
+            "# reads only the country's country_law_enactment_success_add: 0 to 0.05 from the mod's spare-authority bonus",
+            "# (legislative_efficiency; 0.05 in 1836 Britain, read in game on 2026-11-30), more or less with another",
+            "# source. 1 for every law with the switch off.",
+            "te_pa_gen_try_chance = {"]
+    if on:
+        lines = head + ["\tvalue = 0"]
+        for n, law in enumerate(signed):
+            keyword = "if" if n == 0 else "else_if"
+            lines.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_law_try ?= {law.index} }} owner = {{ add = "
+                         f"\"enactment_chance_for_law(law_type:{law.key})\" }} }}")
+    else:
+        lines = head + ["\tvalue = 1"]
+    parts = [_block(lines + ["}"])]
+    anti = ["# Scope: a country. Ask 4's law, Antitrust Enforcement (te_pa_pt_ask_antitrust): its chance to advance if",
+            "# enacted now, read as te_pa_gen_try_chance reads a law's. 1 with the switch off.",
+            "te_pa_gen_antitrust_chance = {"]
+    anti += (["\tvalue = 0", "\tadd = \"enactment_chance_for_law(law_type:law_trust_busting)\""] if on else ["\tvalue = 1"])
+    parts.append(_block(anti + ["}"]))
+    parts.append(_block(["# Any scope. 1 while the law asks weigh the chance (LAW_PICK_BY_CHANCE), 0 with the switch off: the",
+                         "# law_pick_chance self-check stays unarmed then.",
+                         f"te_pa_gen_law_pick_by_chance = {1 if on else 0}"]))
+    return "\n".join(parts)
 
 
 # ---------------------------------------------------------------------------
@@ -2131,7 +2432,9 @@ CAMPAIGN_PREAMBLE = """\
 # 2026-11-30, 1836 Britain: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098; vanilla's own estimate of a
 # law's chance, law_estimated_pass_chance in negotiation_values.txt, is the first less the second). The block form
 # takes target = law_type:<law>; any other key is accepted silently and reads 0, so test_private_actors_campaign.py
-# holds every read here to these two forms. A law in force or one that cannot be enacted reads 0.05 to advance.
+# holds every read here to these two forms. A law in force or one that cannot be enacted read 0.05 to advance there:
+# not an engine floor but the mod's spare-authority bonus (legislative_efficiency, country_law_enactment_success_add
+# 0.05 in full at production twice usage), so such a law reads 0 to 0.05 by the country's spare authority.
 # The movements (te_pa_gen_<want|pt>_against = { TEST }, te_pa_gen_<want|pt>_mv_<for|against> = { TEST SAVE }): a
 # political movement of the country whose stance on the law, against the law in force in its group
 # (law_enactment_stance), is below neutral (against) or above it (for), and which passes the movement trigger TEST.
@@ -2149,6 +2452,55 @@ _CAMPAIGN_SOURCES = (
 # The movement picks generated (te_pa_gen_<part>_mv_<side>): te_pa_camp_mv_pick and te_pa_camp_read read the
 # campaign's law, te_pa_pt_read the petition's; ripeness needs only the trigger (te_pa_gen_want_against).
 _CAMPAIGN_MOVEMENT_PICKS = {("camp", "for"), ("camp", "against"), ("pt", "against")}
+
+
+def ma_debug_hosted(plan: Plan) -> list[str]:
+    """The movement types the debug host takes (the chassis design § 7.1): every type the generator knows but the
+    cultural and religious ones (private_actors_config.MOVEMENT_MONEY_EXCLUDED), which are never hosted."""
+    return [m for m in plan.movements if m not in cfg.MOVEMENT_MONEY_EXCLUDED]
+
+
+def render_ma_values(plan: Plan) -> str:
+    """A movement actor's temperament (the chassis design § 7.2): its voice's, from the firms' tables."""
+    parts = [
+        "# Scope: a political movement, a movement actor, inside its turn (the chassis design § 7.2,\n"
+        "# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md), with its voice saved as scope:te_pa_exec_now:\n"
+        "# its most popular supporting character, else the leader of the interest group it influences most. The voice's\n"
+        "# temperament on each axis, from the tables te_pa_gen_temper_<axis> reads (private_actors_config.TRAIT_TEMPERAMENT\n"
+        "# and IDEOLOGY_TEMPERAMENT), summed and clamped to -1..1; 0 with no voice, as a firm with no executive reads.\n"
+    ]
+    for axis, lines_of in temperament_weights(plan).items():
+        lines = [f"te_pa_gen_ma_temper_{axis} = {{", "\tvalue = 0", "\tscope:te_pa_exec_now ?= {"]
+        lines += [f"\t\tif = {{ limit = {{ {_temper_test(kind, key)} }} add = {_fmt(weight)} }}"
+                  for kind, key, weight in lines_of]
+        lines += ["\t}", "\tmin = -1", "\tmax = 1", "}"]
+        parts.append(_block(lines))
+    return "\n".join(parts)
+
+
+def render_ma_triggers(plan: Plan) -> str:
+    """Whether a movement's type hosts a movement actor (the chassis design § 7.1)."""
+    for m in cfg.MA_HOSTED:
+        if m in cfg.MOVEMENT_MONEY_EXCLUDED:
+            raise ValueError(f"MA_HOSTED names {m}, a cultural or religious movement (MOVEMENT_MONEY_EXCLUDED)")
+        if m not in plan.movements:
+            raise ValueError(f"MA_HOSTED names {m}, which is no movement type the generator knows")
+    debug = ["\t\tte_pa_ma_debug_on > 0", "\t\tOR = {",
+             *(f"\t\t\tis_political_movement_type = {m}" for m in ma_debug_hosted(plan)), "\t\t}"]
+    lines = [
+        "# Scope: a political movement. Its type hosts a movement actor (the chassis design § 7.1,",
+        "# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,",
+        "# while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The",
+        "# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug.",
+        "te_pa_gen_ma_hosted = {",
+    ]
+    if cfg.MA_HOSTED:
+        lines += ["\tOR = {", *(f"\t\tis_political_movement_type = {m}" for m in cfg.MA_HOSTED),
+                  "\t\tAND = {", *("\t" + line for line in debug), "\t\t}", "\t}"]
+    else:
+        lines += [line[1:] for line in debug]
+    lines.append("}")
+    return _block(lines)
 
 
 def render_campaign_values(plan: Plan) -> str:
@@ -2238,7 +2590,10 @@ def render_campaign_effects(plan: Plan) -> str:
                 pick = ("ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:"
                         f"{law.key} value {cmp} neutral }} $TEST$ = yes }} order_by = political_movement_support"
                         " position = 0 check_range_bounds = no save_scope_as = $SAVE$ }")
-                where = f"owner = {{ {pick} }}" if part == "want" else pick
+                # ordered_political_movement is a country's: a company's pick goes through its owner (the source's own
+                # reading, `read`). The campaign's picks ran in company scope until 2026-12-01 and found no movement,
+                # with a "Wrong scope for effect: company, expected country" line each time (609 in an evening's play).
+                where = read(pick)
                 lines.append(f"\t{keyword} = {{ limit = {{ var:{var} ?= {law.index} }} {where} }}")
             parts.append(_block(lines + ["}"]))
     return "\n".join(parts)
@@ -2377,9 +2732,11 @@ PATRONAGE_MODIFIERS_PREAMBLE = """\
 MOVEMENT_MONEY_MODIFIERS_PREAMBLE = """\
 # The campaign for a law (the third pass's laws track, L1): the firms' money behind a political movement or against it,
 # one country modifier a movement type whose pop-support modifier is registered (Plan.fundable_movements). It moves
-# the movement's pull on pops in every state of the country by at most camp_mv_cap, applied with the country's signed
-# total for the movement over its full figure, -1 to 1 (te_pa_gen_mvm_quarter, from the quarter only): money for it
-# and money against it cancel. A total decays once the money stops (te_pa_campaign_effects.txt).
+# the movement's pull on pops in every state of the country by at most camp_mv_cap_for for it and camp_mv_cap_against
+# against it: its value is the first, applied with the country's signed total for the movement over its full figure,
+# up to 1 for it and, scaled by against / for, down to -0.4 at these sizes against it (te_pa_gen_mvm_quarter, from
+# the quarter only): money for it and money against it cancel. A total decays once the money stops
+# (te_pa_campaign_effects.txt).
 """
 
 
@@ -2454,7 +2811,7 @@ def render_static_modifiers(plan: Plan) -> str:
         parts.append(_block([
             f"{MOVEMENT_MONEY_PREFIX}{m} = {{",
             f"\ticon = {MOVEMENT_MONEY_ICON}",
-            f"\t{MOVEMENT_SUPPORT.format(m)} = {_modifier_value(cfg.NUMBERS['camp_mv_cap'])}",
+            f"\t{MOVEMENT_SUPPORT.format(m)} = {_modifier_value(cfg.NUMBERS['camp_mv_cap_for'])}",
             "}",
         ]))
     return "\n".join(parts)
@@ -2662,8 +3019,8 @@ MOVEMENT_MONEY_PREAMBLE = """\
 # The campaign for a law's movement money (the third pass's laws track, L1; te_pa_campaign_effects.txt calls these).
 # One line or branch a movement type the money can move (Plan.fundable_movements; numbered as every movement is, by
 # key from 1, te_pa_gen_mv_n): the country's signed total for each (te_pa_mvt_<type>, units: money for it above 0,
-# against it below), its modifier's multiplier (te_pa_mvx_<type>, -1 to 1); on a firm, the signed units its secret
-# money bought each (te_pa_cmv_<type>), taken back on exposure. The per-type work is the hand-written helpers'
+# against it below), its modifier's multiplier (te_pa_mvx_<type>, -against/for to 1); on a firm, the signed units its
+# secret money bought each (te_pa_cmv_<type>), taken back on exposure. The per-type work is the hand-written helpers'
 # (te_pa_<x>_one = { MV N }); these only name every type.
 """
 
@@ -2802,7 +3159,7 @@ def render_tip_values(plan: Plan) -> str:
              "# below 0, read now), the block's gate; any_company stops at the first.",
              "te_pa_gen_tip_shown = {", "\tvalue = 0", "\tif = {", f"\t\t{TIP_GUARD}"]
     shown += _tip_ladder(signed, lambda law: [
-        f"if = {{ limit = {{ any_company = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} != 0 }} }} value = 1 }}"])
+        f"if = {{ limit = {{ any_company = {{ has_variable = te_pa_init {_side(law)} != 0 }} }} value = 1 }}"])
     shown += ["\t}", "}"]
     parts = [TIP_PREAMBLE + _block(index), _block(shown)]
     for side, test in (("for", "> 0"), ("against", "< 0")):
@@ -2810,7 +3167,7 @@ def render_tip_values(plan: Plan) -> str:
                  f"# {test}, read now), one pass over its companies.",
                  f"te_pa_gen_tip_n_{side} = {{", "\tvalue = 0", "\tif = {", f"\t\t{TIP_GUARD}"]
         count += _tip_ladder(signed, lambda law, test=test: [
-            f"every_company = {{ limit = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} {test} }} add = 1 }}"])
+            f"every_company = {{ limit = {{ has_variable = te_pa_init {_side(law)} {test} }} add = 1 }}"])
         count += ["\t}", "}"]
         parts.append(_block(count))
     return "\n".join(parts)
@@ -2826,7 +3183,7 @@ def render_tip_effects(plan: Plan) -> str:
                  f"te_pa_gen_tip_names_{side} = {{", "\tif = {", f"\t\t{TIP_GUARD}"]
         lines += _tip_ladder(signed, lambda law, test=test: [
             "ordered_company = {",
-            f"\tlimit = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} {test} }}",
+            f"\tlimit = {{ has_variable = te_pa_init {_side(law)} {test} }}",
             "\torder_by = te_pa_v_power",
             f"\tmax = {cfg.LAW_TIP_NAMED}",
             "\tcheck_range_bounds = no",
@@ -2914,13 +3271,14 @@ def render_petition_values(plan: Plan) -> str:
     index = ["# Each covered law's number in the law table (te_pa_stake_law, te_pa_pt_law and their kin), for the",
              "# hand-written script that names one law (the buyers' petition for Antitrust Enforcement)."]
     index += [f"te_pa_gen_law_index_{law.key} = {law.index}" for law in plan.laws]
-    stance = ["# Scope: a company. Its stance (-2 to 2) on the law its country's petition is about (the owner's",
+    stance = ["# Scope: a company. Its side (-2 to 2) on the law its country's petition is about (the owner's",
               "# te_pa_pt_law, the law table's number): who stands for and against a petition for a law; 0 with none.",
+              "# Its stance, or its side where the law could outlaw a cartel or take a charter (te_pa_gen_side_<law>, #2188).",
               "te_pa_gen_stance_petition = {", "\tvalue = 0"]
     for n, law in enumerate(plan.laws):
         keyword = "if" if n == 0 else "else_if"
         stance.append(f"\t{keyword} = {{ limit = {{ owner = {{ var:te_pa_pt_law ?= {law.index} }} }}"
-                      f" value = te_pa_gen_stance_{law.key} }}")
+                      f" value = {_side(law) if _signed(law) else f'te_pa_gen_stance_{law.key}'} }}")
     ig = ["# Scope: an interest group. Its stance on the law its country's petition is about (the owner's te_pa_pt_law),",
           "# +2 strongly approves to -2 strongly disapproves (law_stance), for an AI government's answer; 0 with none.",
           "te_pa_gen_ig_petition_stance = {", "\tvalue = 0"]
@@ -3344,6 +3702,123 @@ def render_favor(plan: Plan) -> tuple[str, str, str]:
             FAVOR_PREAMBLE + _block(recent))
 
 
+FAVOR_INVEST_PREAMBLE = """\
+# Favor's Invest Here (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md § 1; private_actors.md § Favor).
+# State scope, the firm saved as scope:te_pa_fv_inv_firm (its type numbered te_pa_g_type), one branch a firm type, over
+# its building types that are not a flagship (Sector.plain: the buildings its concession's pull reaches):
+#   te_pa_gen_fv_inv_could  one level of one of them can be built here now (can_construct_building): the state card
+#                           lists the firm, and the request is open
+#   te_pa_gen_fv_inv_holds  the state has one of them already, or the resource one of them stands on
+#                           (has_potential_resource, for a building under private_actors_config.RESOURCE_GROUPS); with
+#                           neither, the price's +0.5 (te_pa_fv_inv_against)
+"""
+
+
+def favor_invest_resource(plan: Plan, building: str) -> bool:
+    """Invest Here: the building stands on a resource of the state (a group of cfg.RESOURCE_GROUPS in its chain)."""
+    return bool(set((plan.chains or {}).get(building, ())) & set(cfg.RESOURCE_GROUPS))
+
+
+def render_favor_invest_triggers(plan: Plan) -> str:
+    """Invest Here's two state readings by the firm's type (FAVOR_INVEST_PREAMBLE)."""
+    could, holds = [], []
+    for s in plan.sectors:
+        if not s.plain:
+            continue
+        head = f"\t\tAND = {{ scope:te_pa_fv_inv_firm = {{ var:te_pa_g_type ?= {plan.type_index(s.company)} }} OR = {{"
+        could.append(head + "".join(f" can_construct_building = {b}" for b in s.plain) + f" }} }}  # {s.company}")
+        tests = [f" has_building = {b}" for b in s.plain]
+        tests += [f" has_potential_resource = {b}" for b in s.plain if favor_invest_resource(plan, b)]
+        holds.append(head + "".join(tests) + f" }} }}  # {s.company}")
+    out = []
+    for name, cases in (("te_pa_gen_fv_inv_could", could), ("te_pa_gen_fv_inv_holds", holds)):
+        lines = [f"{name} = {{"]
+        lines += ["\tOR = {", *cases, "\t}"] if cases else ["\talways = no"]
+        out.append(_block(lines + ["}"]))
+    return FAVOR_INVEST_PREAMBLE + "\n".join(out)
+
+
+RIVAL_PREAMBLE = """\
+# Rivals (private_actors.md § Rivals; pa5-rivals): who is a competitor (te_pa_rv_competitor). Company scope, THIS the
+# candidate and scope:te_pa_firm the attacker at its turn, each read by its type's number (te_pa_g_type, which its turn
+# writes: a firm not yet read has none and competes with no one). Two firms of a country compete where one works a
+# building type (its building_types, a flagship aside: Sector.plain) that the other works or may extend into (its
+# extension_building_types, Sector.extensions: an industry charter adds one, and no trigger reads a charter). An
+# extension both may take and neither works makes no rivals.
+#   te_pa_gen_rv_works_<building>  its type works the building
+#   te_pa_gen_rv_near_<building>   its type works it or may extend into it
+#   te_pa_gen_rv_shares            THIS and scope:te_pa_firm compete: one branch a type, over the buildings it works
+#                                  (the attacker works or may extend into one) and those it may extend into (the
+#                                  attacker works one)
+"""
+
+
+def rival_buildings(plan: Plan) -> tuple[dict, dict]:
+    """The competitor test's two readings by building type: the firm types that work it (Sector.plain), and those
+    that work it or may extend into it (Sector.extensions too), each a sorted list of type numbers."""
+    works: dict[str, set] = {}
+    near: dict[str, set] = {}
+    for s in plan.sectors:
+        n = plan.type_index(s.company)
+        for b in s.plain:
+            works.setdefault(b, set()).add(n)
+            near.setdefault(b, set()).add(n)
+        for b in s.extensions:
+            near.setdefault(b, set()).add(n)
+    return ({b: sorted(v) for b, v in works.items()}, {b: sorted(v) for b, v in near.items()})
+
+
+def rival_terms(plan: Plan) -> dict[str, list[tuple[str, str]]]:
+    """Each firm type's tests of the attacker, ("near" or "works", building): each building it works that another
+    type works or may extend into, and each it may extend into that another type works."""
+    works, near = rival_buildings(plan)
+    out = {}
+    for s in plan.sectors:
+        n = plan.type_index(s.company)
+        terms = [("near", b) for b in s.plain if set(near.get(b, ())) - {n}]
+        terms += [("works", b) for b in s.extensions if set(works.get(b, ())) - {n}]
+        out[s.company] = terms
+    return out
+
+
+def rival_partners(plan: Plan) -> dict[str, set[str]]:
+    """The firm types each competes with, as te_pa_gen_rv_shares reads them (for the tests and the counts)."""
+    works, near = rival_buildings(plan)
+    by_index = {plan.type_index(s.company): s.company for s in plan.sectors}
+    out = {}
+    for company, terms in rival_terms(plan).items():
+        found = set()
+        for kind, b in terms:
+            found |= set((near if kind == "near" else works)[b])
+        out[company] = {by_index[m] for m in found} - {company}
+    return out
+
+
+def render_rival_triggers(plan: Plan) -> str:
+    """The competitor test (RIVAL_PREAMBLE)."""
+    works, near = rival_buildings(plan)
+    table = rival_terms(plan)
+    used: set[tuple[str, str]] = set()
+    cases = []
+    for s in plan.sectors:
+        terms = table[s.company]
+        if not terms:
+            continue
+        used |= set(terms)
+        tests = "".join(f" te_pa_gen_rv_{kind}_{b.removeprefix('building_')} = yes" for kind, b in terms)
+        cases.append(f"\t\tAND = {{ var:te_pa_g_type ?= {plan.type_index(s.company)} scope:te_pa_firm = {{ OR = {{"
+                     f"{tests} }} }} }}  # {s.company}")
+    out = []
+    for kind, b in sorted(used, key=lambda t: (t[1], t[0])):
+        numbers = (near if kind == "near" else works)[b]
+        out.append(_block([f"te_pa_gen_rv_{kind}_{b.removeprefix('building_')} = {{",
+                           "\tOR = {" + "".join(f" var:te_pa_g_type ?= {m}" for m in numbers) + " }", "}"]))
+    lines = ["te_pa_gen_rv_shares = {"]
+    lines += ["\tOR = {", *cases, "\t}"] if cases else ["\talways = no"]
+    out.append(_block(lines + ["}"]))
+    return RIVAL_PREAMBLE + "\n".join(out)
+
+
 def render_effects(plan: Plan) -> str:
     return "\n".join([
         HEADER + EFFECTS_PREAMBLE,
@@ -3366,6 +3841,7 @@ def render_effects(plan: Plan) -> str:
         MOVEMENT_MONEY_PREAMBLE + render_movement_money_effects(plan),
         EXPAND_PREAMBLE + render_expand(plan),
         CHARTER_PREAMBLE + render_charter(plan),
+        CHARTER_REMOVE_PREAMBLE + render_charter_remove(plan),
         POLITICS_PREAMBLE + render_politics_effects(plan),
         render_tip_effects(plan),
         PETITION_PREAMBLE + render_petition_effects(plan),
@@ -3443,7 +3919,9 @@ def render_triggers(plan: Plan) -> str:
                if not policy.candidate]
     parts.append(_block(closed + ["\t}", "}"]))
     parts.append(render_trust_triggers(plan))
+    parts.append(render_cartel_outlaw_triggers(plan))
     parts.append(render_charter_trigger(plan))
+    parts.append(render_monopoly_law_trigger(plan))
     parts.append(render_town_reads(plan)[0])
     parts.append(render_drawless_trigger(plan))
     parts.append(render_site_has_trigger(plan))
@@ -3452,6 +3930,9 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_business_triggers(plan))
     parts.append(render_favor(plan)[2])
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_triggers(plan))
+    parts.append(render_favor_invest_triggers(plan))
+    parts.append(render_rival_triggers(plan))
+    parts.append(render_ma_triggers(plan))
     return "\n".join(parts)
 
 
@@ -3570,6 +4051,7 @@ def render_values(plan: Plan) -> str:
                         f" value = te_pa_gen_stance_{law.key} }}")
     enacting += ["\t}", "}"]
     parts.append(_block(enacting))
+    parts.append(render_side_values(plan))
 
     worst = ["# Scope: a company. The most negative of its stances on the covered laws in force; 0 when none burdens it.",
              "te_pa_gen_stance_in_force_worst = {", "\tvalue = 0"]
@@ -3582,9 +4064,10 @@ def render_values(plan: Plan) -> str:
     worst.append("}")
     parts.append(_block(worst))
 
+    parts.append(render_pick_chance_values(plan))
     parts.append(_block([
         "# Scope: a company, inside te_pa_gen_law_pick. The chance, in percent, that the law just found tied at the best",
-        "# stance takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one",
+        "# score takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one",
         "# counted), so the n-th replaces the pick 1 time in n and every tied law ends up named as often (a reservoir",
         "# draw). A named script value is the proven form for random's chance (covert_op_roll_chance).",
         "te_pa_gen_law_tie_chance = {",
@@ -3597,7 +4080,7 @@ def render_values(plan: Plan) -> str:
     ]))
     parts.append(_block([
         "# Scope: a company, inside te_pa_gen_labor_law_pick: the same draw among the labor laws tied at Labor Peace's",
-        "# best stance (te_pa_g_labor_best_ties; issue #2169).",
+        "# best score (te_pa_g_labor_best_ties; issue #2169).",
         "te_pa_gen_labor_tie_chance = {",
         "\tvalue = 100",
         "\tif = {",
@@ -3624,10 +4107,13 @@ def render_values(plan: Plan) -> str:
     parts.append(render_tip_values(plan))
     parts.append(PETITION_PREAMBLE + render_tariff_values(plan))
     parts.append(render_petition_values(plan))
+    parts.append(render_monopoly_law_index(plan))
+    parts.append(render_monopoly_law_set(plan))
     parts.append(render_research_values(plan))
     parts.append(render_standing_values(plan))
     parts.append(render_favor(plan)[0])
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_values(plan))
+    parts.append(render_ma_values(plan))
     return "\n".join(parts)
 
 
@@ -3676,6 +4162,7 @@ def render_custom_loc(plan: Plan) -> str:
         lines += ["\ttext = {", f"\t\tlocalization_key = {unknown[entry.kind]}", "\t}", "}"]
         parts.append(_block(lines))
     parts.append(render_draw_groups_custom(plan))
+    parts.append(render_monopoly_law_name(plan))
     return "\n".join(parts)
 
 

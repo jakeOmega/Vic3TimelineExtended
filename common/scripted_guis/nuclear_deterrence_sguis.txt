@@ -231,19 +231,19 @@ nd_posture_sgui = {
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 12 }
-			nd_set_doctrine_2 = yes
+			nd_set_doctrine = { D = 2 OFFENSIVE = no LEAVES_NFU = yes }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 13 }
-			nd_set_doctrine_3 = yes
+			nd_set_doctrine = { D = 3 OFFENSIVE = no LEAVES_NFU = yes }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 14 }
-			nd_set_doctrine_4 = yes
+			nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 15 }
-			nd_set_doctrine_5 = yes
+			nd_set_doctrine = { D = 5 OFFENSIVE = yes LEAVES_NFU = yes }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 20 }
@@ -251,31 +251,31 @@ nd_posture_sgui = {
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 21 }
-			nd_set_readiness_target_1 = yes
+			nd_set_readiness_target = { R = 1 STANDDOWN = yes }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 22 }
-			nd_set_readiness_target_2 = yes
+			nd_set_readiness_target = { R = 2 STANDDOWN = no }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 23 }
-			nd_set_readiness_target_3 = yes
+			nd_set_readiness_target = { R = 3 STANDDOWN = no }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 31 }
-			nd_set_authority_1 = yes
+			nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 32 }
-			nd_set_authority_2 = yes
+			nd_set_authority = { A = 2 DELEGATED = yes AUTOMATIC = no }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 33 }
-			nd_set_authority_3 = yes
+			nd_set_authority = { A = 3 DELEGATED = yes AUTOMATIC = no }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 34 }
-			nd_set_authority_4 = yes
+			nd_set_authority = { A = 4 DELEGATED = no AUTOMATIC = yes }
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 40 }

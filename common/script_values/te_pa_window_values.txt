@@ -499,6 +499,31 @@ te_pa_page_case_influence = {
 	var:te_pa_r_firm ?= { add = te_pa_case_influence_shown_term }
 	round = yes
 }
+# How much more the firm's Connections count under its country's laws, 0 to 1 (the influence line's "counted N% more").
+te_pa_page_case_conn_weight = {
+	value = 0
+	var:te_pa_r_firm ?= {
+		add = te_pa_case_conn_weight_value
+		subtract = 1
+	}
+}
+# The Ministry of Consumer Protection's part of a cartel suit, and 1 where the government invests in it but the law in
+# force allows the cartel (the hover's line saying why it adds nothing).
+te_pa_page_case_ministry = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_ministry_term }
+	round = yes
+}
+te_pa_page_case_ministry_idle = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_ministry_idle }
+}
+# The Ministry of Labor's part of a labor case: up under a Pro-Labor ministry, down under a Pro-Capital one.
+te_pa_page_case_labor_ministry = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_labor_ministry_term }
+	round = yes
+}
 te_pa_page_case_press = {
 	value = 0
 	var:te_pa_r_firm ?= { add = te_pa_case_press_term }
@@ -579,6 +604,8 @@ te_pa_page_funds_read = {
 				AND = { has_variable = te_pa_r_out_labor var:te_pa_r_out_labor > 0 }
 				AND = { has_variable = te_pa_r_out_abroad var:te_pa_r_out_abroad > 0 }
 				AND = { has_variable = te_pa_r_out_other var:te_pa_r_out_other > 0 }
+				# Issue #2160: pressing its rivals openly.
+				AND = { has_variable = te_pa_r_out_rival var:te_pa_r_out_rival > 0 }
 			}
 		}
 		value = 1
@@ -817,4 +844,6 @@ te_pa_page_watch_n = {
 	if = { limit = { var:te_pa_r_watch_relief ?= 1 } add = 1 }
 	if = { limit = { var:te_pa_r_watch_relief ?= 2 } add = 1 }
 	if = { limit = { var:te_pa_r_watch_cn ?= 1 } add = 1 }
+	# Issue #2160: a holding under a rival's pressure near its ceiling.
+	if = { limit = { var:te_pa_r_watch_rv ?= 1 } add = 1 }
 }

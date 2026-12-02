@@ -10,6 +10,7 @@ balance study. Everything here is derived from the journal entry's
 is registered, and fails until the rest of it is.
 """
 
+import functools
 import re
 import unittest
 from pathlib import Path
@@ -105,6 +106,56 @@ def _active_trigger(modifier):
     return m.group(1)
 
 
+# The switch-off of a tool whose switching off is the modifier alone (the history
+# marker, the modifier, the week's mark): one effect called with TOOL and MODIFIER
+# since 2026-11-30, when the game was found to stop loading past about 8,190
+# scripted effects. A tool whose switching off does more keeps its own
+# banking_effect_<economy>_disable_<tool>.
+SHARED_OFF = "banking_effect_tool_off"
+
+
+def _disable(tool):
+    return "banking_effect_%s_disable_%s" % (tool[:2], tool[3:])
+
+
+@functools.lru_cache(maxsize=None)
+def _shared_off_calls():
+    """{tool: modifier} for every call of the shared switch-off under common/; every caller of a tool passes the
+    same modifier."""
+    calls = {}
+    for path in sorted((ROOT / "common").rglob("*.txt")):
+        for tool, modifier in re.findall(r"\b%s = \{ TOOL = (\w+) MODIFIER = (\w+) \}" % SHARED_OFF, _text(path)):
+            if calls.setdefault(tool, modifier) != modifier:
+                raise AssertionError("%s is switched off with %s and with %s" % (tool, calls[tool], modifier))
+    return calls
+
+
+def _disable_call(tool):
+    """The call that switches a tool off: its own effect, or the shared one with the tool and the modifier its
+    switch-on adds."""
+    if _has_top_level(_text(EFFECTS), _disable(tool)):
+        return _disable(tool) + " = yes"
+    return "%s = { TOOL = %s MODIFIER = %s }" % (SHARED_OFF, tool, _modifier(tool))
+
+
+def _disable_block(tool):
+    """What switching the tool off runs, as a top-level block: its own effect, or the shared one with the TOOL and
+    MODIFIER its callers pass filled in, as the engine fills a parameterized effect's arguments in as text."""
+    effects = _text(EFFECTS)
+    if _has_top_level(effects, _disable(tool)):
+        return _top_level_block(effects, _disable(tool) + " = {")
+    if tool not in _shared_off_calls():
+        raise AssertionError("nothing switches %s off" % tool)
+    block = _top_level_block(effects, SHARED_OFF + " = {")
+    return block.replace("$TOOL$", tool).replace("$MODIFIER$", _shared_off_calls()[tool])
+
+
+def _disable_body(tool):
+    """_disable_block's body, without its first line and closing brace."""
+    block = _disable_block(tool)
+    return block[block.index("\n") + 1:-1]
+
+
 class RosterTests(unittest.TestCase):
     def test_roster_is_not_empty(self):
         # Guards every per-tool test below from passing vacuously.
@@ -132,7 +183,7 @@ class RosterTests(unittest.TestCase):
                 self.assertIn("banking_effect_%s = yes" % tool, enable)
                 self.assertIn("ai_chance", enable)
                 disable = _top_level_block(body, "cb_disable_%s = {" % _suffix(tool))
-                self.assertIn("banking_effect_cb_disable_%s = yes" % _suffix(tool), disable)
+                self.assertIn(_disable_call(tool), disable)
                 self.assertIn("ai_chance", disable)
 
     def test_each_tool_has_shared_helpers(self):
@@ -141,14 +192,14 @@ class RosterTests(unittest.TestCase):
             with self.subTest(tool=tool):
                 self.assertTrue(_has_top_level(possible, "banking_possible_" + tool))
                 self.assertTrue(_has_top_level(effects, "banking_effect_" + tool))
-                self.assertTrue(_has_top_level(effects, "banking_effect_cb_disable_" + _suffix(tool)))
+                self.assertTrue(_has_top_level(effects, _disable_call(tool).split(" = ")[0]))
 
     def test_each_tool_records_history_markers(self):
         effects = _text(EFFECTS)
         for tool in _tools():
             with self.subTest(tool=tool):
                 on = _top_level_block(effects, "banking_effect_%s = {" % tool)
-                off = _top_level_block(effects, "banking_effect_cb_disable_%s = {" % _suffix(tool))
+                off = _disable_block(tool)
                 self.assertIn("MARK = on_%s }" % tool, on)
                 self.assertIn("MARK = off_%s }" % tool, off)
 
@@ -222,9 +273,11 @@ class RosterTests(unittest.TestCase):
         # the same off_* history marker as its manual Disable, so the chart
         # shows it ending (te_banking_economy_law_cleanup, #337 follow-up).
         manual = {}
-        for m in re.finditer(r"(?ms)^banking_effect_\w+_disable_\w+ = \{\n(.*?)^\}", _text(EFFECTS)):
-            mark = re.search(r"MARK = (off_\w+) \}", m.group(1))
-            removed = re.search(r"remove_modifier = (\w+) \}", m.group(1))
+        offs = [m.group(1) for m in re.finditer(r"(?ms)^banking_effect_\w+_disable_\w+ = \{\n(.*?)^\}", _text(EFFECTS))]
+        offs += [_disable_body(tool) for tool in _shared_off_calls()]
+        for body in offs:
+            mark = re.search(r"MARK = (off_\w+) \}", body)
+            removed = re.search(r"remove_modifier = (\w+) \}", body)
             if mark and removed:
                 manual[removed.group(1)] = mark.group(1)
         pairs = re.findall(
@@ -381,10 +434,6 @@ def _switch_on_tools():
     return out
 
 
-def _disable(tool):
-    return "banking_effect_%s_disable_%s" % (tool[:2], tool[3:])
-
-
 class OneCopyTests(unittest.TestCase):
     """#1811: a second press before the first one lands must not add a second copy of a tool's modifier.
 
@@ -422,10 +471,9 @@ class OneCopyTests(unittest.TestCase):
                                          "banking_tool_not_pending = { MODIFIER = %s }" % modifier])
 
     def test_each_switch_off_clears_the_mark(self):
-        effects = _text(EFFECTS)
         for tool, modifier in _switch_on_tools().items():
             with self.subTest(tool=tool):
-                body = _top_level_block(effects, _disable(tool) + " = {")
+                body = _disable_block(tool)
                 remove = "je:je_banking_cycle = { remove_modifier = %s }" % modifier
                 clear = "banking_tool_clear_pending = { MODIFIER = %s }" % modifier
                 self.assertIn(remove, body)

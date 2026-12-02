@@ -139,7 +139,7 @@ class AiConsoleTest(unittest.TestCase):
         self.assertIn("TE_TAX ai_year", effect)
         body = block(read(SCHEDULE), "te_tax_process_month")
         self.assertLess(body.index("te_tax_ai_dispatch = yes"), body.index("te_tax_ai_log_year = yes"))
-        self.assertLess(body.index("te_tax_ai_log_year = yes"), body.index("te_tax_gen_sunset_wage = yes"))
+        self.assertLess(body.index("te_tax_ai_log_year = yes"), body.index("te_tax_gen_sunset = { KEY = wage INST = 1 }"))
 
 
 SCHEMA_DOC = "docs/systems/tax_code_schema.md"
@@ -154,7 +154,10 @@ class DebugTagIndexTest(unittest.TestCase):
         written = set()
         for folder in ("common", "events"):
             for path in sorted((ROOT / folder).rglob("*.txt")):
-                written |= set(re.findall(r'debug_log = "TE_TAX ([a-z_]+)', path.read_text(encoding="utf-8-sig")))
+                text = path.read_text(encoding="utf-8-sig")
+                written |= set(re.findall(r'debug_log = "TE_TAX ([a-z_]+)(?![$a-z_])', text))
+                # te_tax_ai_log's line names its verb from WHAT (ai_$WHAT$): each verb a caller passes is a tag
+                written |= {"ai_" + verb for verb in re.findall(r"\bte_tax_ai_log = \{ WHAT = (\w+) \}", text)}
         doc = (ROOT / SCHEMA_DOC).read_text(encoding="utf-8")
         start = doc.index("### Debug-line index")
         section = doc[start:doc.index("\n### ", start + 1)]

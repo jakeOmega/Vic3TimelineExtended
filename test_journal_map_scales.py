@@ -352,6 +352,33 @@ def effect_body(text, name):
     return body[:body.index("\n}\n") + 2]
 
 
+def call_parts(call):
+    """(effect, {argument: value}) of a call as the generator writes it: `name = yes` or `name = { K = v ... }`."""
+    name, rest = call.split(" = ", 1)
+    return name, ({} if rest == "yes" else dict(re.findall(r"(\w+) = (\S+)", rest[1:-1])))
+
+
+def instance(text, call):
+    """The effect a call runs, as it runs it: a family's body (gen.FAMILIES) with the map's arguments filled in, the
+    way the engine fills a parameterized effect's $ARG$s; a map's own effect as it stands."""
+    name, args = call_parts(call)
+    body = effect_body(text, name)
+    for key, value in args.items():
+        body = body.replace(f"${key}$", value)
+    return body
+
+
+def filled(tree, args):
+    """A parsed effect with each $ARG$ replaced by its argument."""
+    if isinstance(tree, str):
+        for key, value in args.items():
+            tree = tree.replace(f"${key}$", value)
+        return tree
+    if isinstance(tree, (list, tuple)):
+        return type(tree)(filled(each, args) for each in tree)
+    return tree
+
+
 ROOM = [s for s in FITTED if gen.in_room(s)]
 ENTRY = [s for s in FITTED if not gen.in_room(s)]
 OWN = [s for s in FITTED if gen.range_name(s) == s["name"]]
@@ -369,7 +396,7 @@ class RangesTest(unittest.TestCase):
     def test_each_range_counts_its_states_then_takes_both_ends_at_the_trim(self):
         for scale in OWN:
             n = scale["name"]
-            body, ends = effect_body(self.text, f"te_jmap_range_{n}"), effect_body(self.text, f"te_jmap_measure_{n}")
+            body, ends = instance(self.text, gen.range_call(scale)), instance(self.text, gen.measure_call(scale))
             limit = " ".join(gen.measured(scale))
             with self.subTest(map=n):
                 self.assertIn(f"remove_global_variable = te_jmap_rng_{n}_lo", body)
@@ -385,7 +412,7 @@ class RangesTest(unittest.TestCase):
                 trim = "te_jmap_trim_count" if gen.in_room(scale) else "te_jmap_trim_count_entry"
                 self.assertLess(body.index("every_state = {"),
                                 body.index(f"set_global_variable = {{ name = te_jmap_k value = {trim} }}"))
-                self.assertLess(body.index("name = te_jmap_k value"), body.index(f"te_jmap_measure_at = {{ MAP = {n} }}"))
+                self.assertLess(body.index("name = te_jmap_k value"), body.index(gen.measure_at_call(scale)))
                 # a literal position, the argument: position takes no script value
                 self.assertEqual(ends.count("position = $K$"), 2)
                 self.assertNotRegex(body, r"\bposition\s*=")
@@ -400,14 +427,17 @@ class RangesTest(unittest.TestCase):
 
     def test_the_ladder_holds_a_literal_position_for_every_trim(self):
         # te_jmap_measure_at: K = 0 .. TRIM_MAX, each taken while the trim is below the next whole number, and
-        # nothing at all where no state has a figure
-        ladder = effect_body(self.text, "te_jmap_measure_at")
-        calls = re.findall(r"(?:limit = \{ te_jmap_cut < (\d+) \}|else = \{)\s*te_jmap_measure_\$MAP\$ = \{ K = (\d+) \}",
-                           ladder)
-        self.assertEqual([int(k) for _lt, k in calls], list(range(gen.TRIM_MAX + 1)))
-        self.assertEqual([int(lt) for lt, _k in calls[:-1]], list(range(1, gen.TRIM_MAX + 1)))
-        self.assertEqual(calls[-1][0], "", "the last position takes every larger trim")
-        self.assertRegex(ladder, r"^te_jmap_measure_at = \{\n\tif = \{\n\t\tlimit = \{ te_jmap_states > 0 \}")
+        # nothing at all where no state has a figure; a family's ladder the same, passing the family's arguments on
+        for name, call in (("te_jmap_measure_at", r"te_jmap_measure_\$MAP\$ = \{ K = (\d+) \}"),
+                           ("te_jmap_family_measure_at", r"te_jmap_family_measure_\$FAMILY\$ = \{ MAP = \$MAP\$ "
+                                                         r"FIGURE = \$FIGURE\$ K = (\d+) \}")):
+            ladder = effect_body(self.text, name)
+            calls = re.findall(r"(?:limit = \{ te_jmap_cut < (\d+) \}|else = \{)\s*" + call, ladder)
+            with self.subTest(ladder=name):
+                self.assertEqual([int(k) for _lt, k in calls], list(range(gen.TRIM_MAX + 1)))
+                self.assertEqual([int(lt) for lt, _k in calls[:-1]], list(range(1, gen.TRIM_MAX + 1)))
+                self.assertEqual(calls[-1][0], "", "the last position takes every larger trim")
+                self.assertRegex(ladder, rf"^{name} = \{{\n\tif = \{{\n\t\tlimit = \{{ te_jmap_states > 0 \}}")
         self.assertGreaterEqual(gen.TRIM_MAX, gen.TRIM)
 
     def test_each_range_measures_the_states_the_map_paints(self):
@@ -438,7 +468,7 @@ class RangesTest(unittest.TestCase):
         self.assertEqual(sorted(s["name"] for s in ENTRY), ["gm", "gw"])
         for scale in OWN:
             n = scale["name"]
-            both = effect_body(self.text, f"te_jmap_range_{n}") + effect_body(self.text, f"te_jmap_measure_{n}")
+            both = instance(self.text, gen.range_call(scale)) + instance(self.text, gen.measure_call(scale))
             with self.subTest(map=n):
                 if gen.in_room(scale):
                     self.assertEqual(both.count("te_jmap_in_area = yes"), 3, "the count and both orderings")
@@ -455,11 +485,14 @@ class RangesTest(unittest.TestCase):
 
     def test_every_fitted_pick_is_measured(self):
         body = self.text[self.text.index("te_jmap_refresh_range = {"):]
-        picked = {int(sel): name for sel, name in
-                  re.findall(r"limit = \{ te_jmap_selector = (\d+) \}\s*(te_jmap_range_\w+) = yes", body)}
-        self.assertEqual(picked, {s["sel"]: f"te_jmap_range_{gen.range_name(s)}" for s in ROOM})
+        picked = {int(sel): call for sel, call in
+                  re.findall(r"limit = \{ te_jmap_selector = (\d+) \}\s*(te_jmap_range_\w+ = (?:yes|\{[^{}\n]*\}))", body)}
+        self.assertEqual(picked, {s["sel"]: gen.range_call(s) for s in ROOM})
+        # each the range of the map it reads: its own, or range_of's (Current Comfort reads Base Comfort's)
+        for scale in ROOM:
+            self.assertEqual(call_parts(picked[scale["sel"]])[1].get("MAP", gen.range_name(scale)), gen.range_name(scale))
         # the Map Room's Emissions and Grandeur measure their own ranges, not the entries'
-        self.assertEqual((picked[18], picked[24]), ("te_jmap_range_gw_room", "te_jmap_range_gm_room"))
+        self.assertEqual((picked[18], picked[24]), ("te_jmap_range_gw_room = yes", "te_jmap_range_gm_room = yes"))
         self.assertEqual([k for k, _ in self.defs["te_jmap_refresh_entry_ranges"]],
                          ["te_jmap_range_gw", "te_jmap_range_gm"])
 
@@ -746,9 +779,16 @@ class Run:
                 for each in rows:
                     self.run(body, args, each)
             else:
-                name = key.replace("$MAP$", args.get("MAP", ""))
-                self.test.assertIn(name, self.effects, key)
-                self.run(self.effects[name], dict(arg) if isinstance(arg, list) else args, state)
+                self.test.assertIn(key, self.effects, key)
+                self.call_effect(key, dict(arg) if isinstance(arg, list) else {}, state)
+
+    def call_effect(self, name, args, state=None):
+        """A scripted effect, run as the engine runs a parameterized one: each $ARG$ in its body filled in first."""
+        self.run(filled(self.effects[name], args), args, state)
+
+    def call(self, call):
+        """A call as the generator writes it (gen.range_call, gen.rank_call)."""
+        self.call_effect(*call_parts(call))
 
 
 class RangeRunTest(unittest.TestCase):
@@ -767,7 +807,7 @@ class RangeRunTest(unittest.TestCase):
         run = Run(self, self.effects, self.values, [State(*each) for each in states],
                   named={"te_jmap_trim": option, "te_jmap_area": area},
                   globs={"te_jmap_rng_%s_lo" % n: -1, "te_jmap_rng_%s_hi" % n: -1})     # stale, from the last measure
-        run.run(self.effects[f"te_jmap_range_{n}"])
+        run.call(gen.range_call(scale))
         return run.globs, run.clamped
 
     def expect(self, states, limited, option=0, area=0):
@@ -1041,7 +1081,7 @@ class RankRunTest(unittest.TestCase):
         for i, value in (stale or {}).items():
             states[i].vars["te_jmap_rank"] = value
         run = Run(self, self.effects, self.values, states, named=named or {})
-        run.run(self.effects[f"te_jmap_rank_{scale['name']}"])
+        run.call(gen.rank_call(scale))
         return states, run
 
     def check(self, scale, figures):
@@ -1115,7 +1155,7 @@ class RankRunTest(unittest.TestCase):
         for j, i in enumerate(ranked):
             self.assertAlmostEqual(states[i].vars["te_jmap_rank"], want[j], delta=2e-5)
         for scale in ROOM:
-            body = effect_body(self.text, f"te_jmap_rank_{scale['name']}")
+            body = instance(self.text, gen.rank_call(scale))
             limit = " ".join(gen.measured(scale))
             with self.subTest(map=scale["name"]):
                 self.assertNotIn("\n\tlimit = {  }", body)
@@ -1174,17 +1214,53 @@ class RankRunTest(unittest.TestCase):
 
     def test_every_fitted_pick_has_its_own_places(self):
         body = effect_body(self.text, "te_jmap_refresh_rank")
-        picked = {int(sel): name for sel, name in
-                  re.findall(r"limit = \{ te_jmap_selector = (\d+) \}\s*(te_jmap_rank_\w+) = yes", body)}
-        self.assertEqual(picked, {s["sel"]: f"te_jmap_rank_{s['name']}" for s in ROOM})
-        self.assertEqual((picked[27], picked[28]), ("te_jmap_rank_comfort_base", "te_jmap_rank_comfort"))
+        picked = {int(sel): call for sel, call in
+                  re.findall(r"limit = \{ te_jmap_selector = (\d+) \}\s*(te_jmap_rank_\w+ = (?:yes|\{[^{}\n]*\}))", body)}
+        self.assertEqual(picked, {s["sel"]: gen.rank_call(s) for s in ROOM})
+        # each map by its own figure: Current Comfort shares Base Comfort's range, not its places
+        self.assertEqual((call_parts(picked[27])[1]["MAP"], call_parts(picked[28])[1]["MAP"]), ("comfort_base", "comfort"))
         dispatch = effect_body(self.text, "te_jmap_refresh_range")
         self.assertLess(dispatch.index("te_jmap_clear_ranks = yes"), dispatch.index("te_jmap_selector = 1 }"))
         self.assertRegex(dispatch, r"if = \{\n\t\tlimit = \{ te_jmap_scale = 3 \}\n\t\tte_jmap_refresh_rank = yes\n\t\}\n\}$")
         # a range's own effect stores no place: the once-a-game range check measures GDP per capita whatever the
         # pick, and must not leave GDP's places under another map
         for scale in OWN:
-            self.assertNotIn("te_jmap_rank", effect_body(self.text, f"te_jmap_range_{scale['name']}"))
+            self.assertNotIn("te_jmap_rank", instance(self.text, gen.range_call(scale)))
+
+
+class FamilyTest(unittest.TestCase):
+    """Maps alike but for the one figure their states are picked by share one effect per job (gen.FAMILIES, 2026-11-30:
+    the game stops loading past about 8,190 scripted effects). The tests above run each map through its family's
+    effect with its arguments filled in; this holds the families to their rows."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = _read(EFFECTS_OUT)
+
+    def test_a_family_s_call_fills_in_the_row_s_own_where(self):
+        for scale in ROOM:
+            fam = gen.family(scale)
+            if fam is None:
+                continue
+            with self.subTest(map=scale["name"]):
+                self.assertEqual(" ".join(gen.FAMILIES[fam[0]]).replace("$FIGURE$", fam[1]), " ".join(scale["where"]))
+                self.assertEqual(call_parts(gen.rank_call(scale))[1]["FIGURE"], fam[1])
+                # and no effect of its own beside the family's
+                for job in ("range", "measure", "rank"):
+                    self.assertNotIn(f"\nte_jmap_{job}_{scale['name']} = {{", self.text)
+
+    def test_most_maps_are_in_a_family(self):
+        # 64 of the 78 ranges the Map Room reads, when the families came in
+        self.assertGreaterEqual(sum(1 for s in OWN if gen.family(s)), 60)
+        # a system's own entry keeps its own range: it reads the whole world, not the Map Room's area
+        self.assertEqual([s["name"] for s in ENTRY if gen.family(s)], [])
+
+    def test_a_map_outside_a_family_keeps_its_own(self):
+        for scale in OWN:
+            if gen.family(scale) is None:
+                with self.subTest(map=scale["name"]):
+                    self.assertEqual(gen.range_call(scale), f"te_jmap_range_{scale['name']} = yes")
+                    self.assertIn(f"\nte_jmap_measure_{scale['name']} = {{", self.text)
 
 
 class UseTest(unittest.TestCase):

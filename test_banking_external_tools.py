@@ -10,6 +10,7 @@ import re
 import unittest
 from pathlib import Path
 
+import test_banking_tool_roster as roster
 from mod_state import split_loc_line
 from paradox_file_parser import ParadoxFileParser
 
@@ -208,7 +209,14 @@ class Script:
                 '>=': operator.ge, '<=': operator.le}[op](a, b)
 
     def effect(self, name):
-        self.execute(self.effects[name])
+        self.run(self.effects[name])
+
+    def call(self, text):
+        """Run one call as script writes it (`x = yes`, `x = { ARG = value }`), as effect() runs a name."""
+        self.run(parse_body(text))
+
+    def run(self, body):
+        self.execute(body)
         self.inputs['gold_reserves'] += self.cash_delta
         self.cash_delta = 0
         self.tools.difference_update(self.pending_removals)
@@ -664,7 +672,7 @@ class OneCopyScenarios(unittest.TestCase):
             with self.subTest(tool=tool):
                 s = self.script()
                 s.effect('banking_effect_' + tool)
-                s.effect('banking_effect_cb_disable_' + tool[len('cb_'):])
+                s.call(roster._disable_call(tool))
                 self.assertTrue(s.check(s.triggers['banking_possible_' + tool]))
                 s.effect('banking_effect_' + tool)
                 self.assertEqual(s.tools, {tool[len('cb_'):]: 1})

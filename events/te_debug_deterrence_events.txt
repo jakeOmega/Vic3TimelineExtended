@@ -117,7 +117,7 @@ te_debug_deterrence.1 = { # REVIEWED 2026-09-25: console-only test event (`event
 		add_technology_researched = mainframe_computers
 		if = {
 			limit = { nd_is_initialized = yes }
-			nd_set_authority_4 = yes
+			nd_set_authority = { A = 4 DELEGATED = no AUTOMATIC = yes }
 		}
 	}
 }

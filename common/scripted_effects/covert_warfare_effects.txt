@@ -2000,9 +2000,23 @@ covert_ops_roll_detection_all = {
 					}
 				}
 				# A player: its standing order first (iw_catch_policy), else
-				# covert_warfare.3 asks.
+				# covert_warfare.3 asks. Watch most (4) watches what Watch
+				# would and asks about a severe operation, as Expose most (1)
+				# exposes what Expose would.
 				else_if = {
-					limit = { scope:iw_catch_target = { covert_catch_policy_watches = yes } }
+					limit = {
+						scope:iw_catch_target = {
+							OR = {
+								covert_catch_policy_watches = yes
+								AND = {
+									var:iw_catch_policy ?= 4
+									scope:iw_burned_op = {
+										NOT = { covert_code_tier_severe = { VAR = iw_type_code } }
+									}
+								}
+							}
+						}
+					}
 					scope:iw_burned_op = { save_scope_as = iw_caught_op }
 					scope:iw_burned_op = {
 						scope:iw_catch_target = { set_variable = { name = iw_caught_type_code value = PREV.var:iw_type_code } }

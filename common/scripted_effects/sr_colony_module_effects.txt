@@ -428,14 +428,6 @@ sr_mod_activate_best_fabrication = {
 	}
 }
 
-sr_mod_stop_fabrication = {
-	sr_mod_run_method = { PM = pm_sr_fabrication_none }
-}
-
-sr_mod_stop_storage = {
-	sr_mod_run_method = { PM = pm_sr_storage_none }
-}
-
 # ---- AI (design § 10) -----------------------------------------------------------------------
 # Country scope, from the entry's pulse; once a year. A holder or top-three
 # space power (sr_ai_tends_colonies) with money to spare queues one module at
@@ -478,11 +470,11 @@ sr_mod_ai_review = {
 			sr_mod_activate_best_fabrication = yes
 		}
 		else = {
-			sr_mod_stop_fabrication = yes
+			sr_mod_run_method = { PM = pm_sr_fabrication_none }
 		}
 		# No storage (the owner, 2026-11-15): the AI queues only within its
 		# colonies' slots, where the base stock is always enough.
-		sr_mod_stop_storage = yes
+		sr_mod_run_method = { PM = pm_sr_storage_none }
 	}
 }
 

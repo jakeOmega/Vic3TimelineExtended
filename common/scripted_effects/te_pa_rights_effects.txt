@@ -522,7 +522,7 @@ te_pa_rights_mark_declared = {
 # pledges are (te_pa_politics_teardown; the owner, 2026-11-29: "let's keep for now"), with the ask each rests on (C2's
 # te_pa_cn_ask and te_pa_cn_ask_host, which the teardown never touched): te_pa_teardown records the month the rule went
 # off and te_pa_rights_resume gives the months back, so no deadline runs while the rule is off. The five years' wait
-# before a firm asks again (te_pa_rights_again) runs on, as the law's own wait does.
+# before a firm asks again (te_pa_rights_again) waits too, as the law's own wait does (issue #2168).
 te_pa_rights_teardown = {
 	te_pa_drop = { VAR = te_pa_rights_marked }
 }
@@ -532,11 +532,16 @@ te_pa_rights_teardown = {
 # kept across the rule-off, gets those months back, so its months left are what they were when the rule went off: its
 # deadline (te_pa_rp_until) is the one pledge variable that holds a month index. Its state, its host and its reminder
 # (te_pa_rp_state, _host, _reminded) stay as they are. A state that changed hands while the rule was off lapses the
-# pledge at the first month back, as it would have then.
+# pledge at the first month back, as it would have then. Issue #2168: the wait before a firm petitions for rights
+# again (te_pa_rights_again) moves too, as the law's own wait does (te_pa_actions_resume's te_pa_law_again).
 te_pa_rights_resume = {
 	every_company = {
 		limit = { has_variable = te_pa_rp_state }
 		te_pa_month_shift = { VAR = te_pa_rp_until }
+	}
+	every_company = {
+		limit = { has_variable = te_pa_rights_again }
+		te_pa_month_shift = { VAR = te_pa_rights_again }
 	}
 }
 

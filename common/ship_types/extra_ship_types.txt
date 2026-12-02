@@ -90,6 +90,13 @@
 # ship (exploits everything), as the owner chose. test_ship_modules.py checks
 # the mapping against the vanilla snapshot, so a future vanilla rescale fails
 # it until the values are re-derived.
+#
+# Troop capacity (1.15.3, owner 2026-12-01). Vanilla raised its troopship's
+# ship_carrying_capacity_add from 1.25 to 2 and gave it a +0.25
+# ship_naval_invasion_efficiency_mult. The five troop ships follow: carrying
+# capacity x1.6 (vanilla's ratio) and +0.25 invasion efficiency on what each
+# had, so each keeps its margin over the troopship it succeeds
+# (test_ship_modules.py, TroopCapacity).
 # =============================================================================
 
 
@@ -627,10 +634,10 @@ ship_type_expeditionary_sea_base = {
 		ship_visibility_add = 200
 		ship_detection_add = 150
 		ship_blockade_strength_add = 800
-		ship_carrying_capacity_add = 2.0
+		ship_carrying_capacity_add = 3.2
 		ship_marine_capacity_add = 1.0
 
-		ship_naval_invasion_efficiency_mult = 0.30
+		ship_naval_invasion_efficiency_mult = 0.55
 		ship_supply_efficiency_add = 0.25
 		ship_max_distance_to_port_mult = 0.20
 	}
@@ -719,10 +726,10 @@ ship_type_expeditionary_fast_transport = {
 		ship_visibility_add = 80
 		ship_detection_add = 80
 		ship_blockade_strength_add = 200
-		ship_carrying_capacity_add = 0.5
+		ship_carrying_capacity_add = 0.8
 		ship_marine_capacity_add = 0.25
 
-		ship_naval_invasion_efficiency_mult = 0.10
+		ship_naval_invasion_efficiency_mult = 0.35
 	}
 
 	construction_goods = {
@@ -1203,10 +1210,10 @@ ship_type_amphibious_assault_ship = {
 		ship_visibility_add = 150
 		ship_detection_add = 100
 		ship_blockade_strength_add = 300
-		ship_carrying_capacity_add = 1.2
+		ship_carrying_capacity_add = 1.92
 		ship_marine_capacity_add = 0.5
 
-		ship_naval_invasion_efficiency_mult = 0.20
+		ship_naval_invasion_efficiency_mult = 0.45
 		ship_supply_efficiency_add = 0.15
 	}
 
@@ -1297,10 +1304,10 @@ ship_type_marine_assault_ship = {
 		ship_visibility_add = 180
 		ship_detection_add = 120
 		ship_blockade_strength_add = 500
-		ship_carrying_capacity_add = 1.6
+		ship_carrying_capacity_add = 2.56
 		ship_marine_capacity_add = 0.7
 
-		ship_naval_invasion_efficiency_mult = 0.25
+		ship_naval_invasion_efficiency_mult = 0.50
 		ship_supply_efficiency_add = 0.20
 	}
 
@@ -1873,10 +1880,10 @@ ship_type_orbital_support_amphibious_mothership = {
 		ship_visibility_add = 200
 		ship_detection_add = 250
 		ship_blockade_strength_add = 1500
-		ship_carrying_capacity_add = 4.0
+		ship_carrying_capacity_add = 6.4
 		ship_marine_capacity_add = 2.0
 
-		ship_naval_invasion_efficiency_mult = 0.50
+		ship_naval_invasion_efficiency_mult = 0.75
 		ship_supply_efficiency_add = 0.40
 		ship_max_distance_to_port_mult = 0.40
 	}

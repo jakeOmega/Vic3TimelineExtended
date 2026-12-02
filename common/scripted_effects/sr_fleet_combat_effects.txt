@@ -1708,7 +1708,10 @@ sr_site_seize = {
 # occupier is set); the world gives its modifiers to no one (the sync), and
 # counts in war support (§ 10).
 sr_site_occupy = {
-	sr_site_note_garrison_dead = { KEY = $KEY$ }
+	# The battalions that defended it die (sr_site_shared_marines_<key>: on the
+	# Moon and Mars, its holder's there too, all of which the fall removes), and
+	# their owner keeps the figure for its notice (.102, sr_occ_dead).
+	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_shared_marines_$KEY$ NOTICE = yes }
 	sr_site_lose_shared_marines_$KEY$ = yes
 	set_global_variable = { name = sr_site_occupier_$KEY$ value = this }
 	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
@@ -1725,7 +1728,8 @@ sr_site_occupy = {
 # occupier's garrison is gone, and dies (space forces personnel design § 5.1),
 # the liberators' marines stand there.
 sr_site_liberate = {
-	sr_site_note_garrison_dead = { KEY = $KEY$ }
+	# As at an occupation: the garrison's battalions die, with the figure kept for .102.
+	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_shared_marines_$KEY$ NOTICE = yes }
 	sr_site_occupation_notice = { KEY = $KEY$ INDEX = $INDEX$ KIND = 3 }
 	remove_global_variable = sr_site_occupier_$KEY$
 	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
@@ -1800,8 +1804,12 @@ sr_site_destroy = {
 			add = 120
 		}
 	}
-	# The garrison dies with the colony (space forces personnel design § 5.1).
-	sr_site_note_destroyed_dead = { KEY = $KEY$ }
+	# The garrison dies with the colony (space forces personnel design § 5.1):
+	# only its own battalions (sr_site_marines_value_<key>). On the Moon and Mars
+	# the holder's marines at its other colonies there stay in service, since the
+	# release removes this world's alone (review of #2020). No .102 follows, so
+	# no notice figure (the destruction has its own, .103).
+	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_marines_value_$KEY$ NOTICE = no }
 	sr_site_release_$KEY$ = yes
 	set_global_variable = { name = sr_site_ruined_$KEY$ value = yes days = 9125 }
 	sr_sites_recompute_stage = yes

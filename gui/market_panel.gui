@@ -63,12 +63,15 @@ types market_panel
 		blockoverride "fixed_top"
 		{
 			### TE: Climate and Reserve tabs (te_global_warming, te_strategic_reserve):
-			### vanilla's four tabs and the mod's two need six slots, one more than
-			### tab_buttons has, so the strip is te_tab_buttons_six
-			### (gui/te_system_tab_widgets.gui), vanilla's type with a sixth slot.
-			### Vanilla's four tabs' blockoverrides below are unchanged; this type
-			### name is the only vanilla line changed.
-			te_tab_buttons_six = {
+			### vanilla's five tabs (1.15.3 added Straits) and the mod's two need
+			### seven slots, two more than tab_buttons has, so the strip is
+			### te_tab_buttons_seven (gui/te_system_tab_widgets.gui), vanilla's type
+			### with a sixth and a seventh slot. Vanilla's five tabs' blockoverrides
+			### below are unchanged; this type name is the only vanilla line
+			### changed. All seven labels together run past the strip's width, so
+			### each tab is narrower than vanilla's when both of the mod's show
+			### (owner, 2026-12-01: keep both tabs on the panel).
+			te_tab_buttons_seven = {
 				blockoverride "first_button" {
 					text = "MARKET_PANEL_DETAILS_TAB_LABEL"
 				}
@@ -111,45 +114,64 @@ types market_panel
 				}
 
 				blockoverride "third_button" {
-					text = "MARKET_PANEL_FOOD_SECURITY_TAB_LABEL"
+					text = "MARKET_PANEL_STRAITS_TAB_LABEL"
 				}
 				blockoverride "third_button_tooltip" {
-					tooltip = "MARKET_PANEL_FOOD_SECURITY_TAB_LABEL" 
+					tooltip = "MARKET_PANEL_STRAITS_TAB_LABEL"
 				}
 				blockoverride "third_button_click" {
-					onclick = "[InformationPanel.SelectTab('food_security')]"
+					onclick = "[InformationPanel.SelectTab('straits')]"
 				}
 				blockoverride "third_button_visibility" {
-					visible = "[InformationPanel.IsTabSelected('food_security')]"
+					visible = "[InformationPanel.IsTabSelected('straits')]"
 				}
 				blockoverride "third_button_visibility_checked" {
-					visible = "[Not( InformationPanel.IsTabSelected('food_security') )]"
+					visible = "[Not( InformationPanel.IsTabSelected('straits') )]"
 				}
 				blockoverride "third_button_selected" {
-					text = "MARKET_PANEL_FOOD_SECURITY_TAB_LABEL"
+					text = "MARKET_PANEL_STRAITS_TAB_LABEL_BOLD"
 				}
 
 				blockoverride "fourth_button" {
-					text = "MARKET_PANEL_STATES_TAB_LABEL"
+					text = "MARKET_PANEL_FOOD_SECURITY_TAB_LABEL"
+				}
+				blockoverride "fourth_button_tooltip" {
+					tooltip = "MARKET_PANEL_FOOD_SECURITY_TAB_LABEL" 
 				}
 				blockoverride "fourth_button_click" {
-					onclick = "[InformationPanel.SelectTab('states')]"
+					onclick = "[InformationPanel.SelectTab('food_security')]"
 				}
 				blockoverride "fourth_button_visibility" {
-					visible = "[InformationPanel.IsTabSelected('states')]"
+					visible = "[InformationPanel.IsTabSelected('food_security')]"
 				}
 				blockoverride "fourth_button_visibility_checked" {
-					visible = "[Not( InformationPanel.IsTabSelected('states') )]"
+					visible = "[Not( InformationPanel.IsTabSelected('food_security') )]"
 				}
 				blockoverride "fourth_button_selected" {
+					text = "MARKET_PANEL_FOOD_SECURITY_TAB_LABEL"
+				}
+
+				blockoverride "fifth_button" {
+					text = "MARKET_PANEL_STATES_TAB_LABEL"
+				}
+				blockoverride "fifth_button_click" {
+					onclick = "[InformationPanel.SelectTab('states')]"
+				}
+				blockoverride "fifth_button_visibility" {
+					visible = "[InformationPanel.IsTabSelected('states')]"
+				}
+				blockoverride "fifth_button_visibility_checked" {
+					visible = "[Not( InformationPanel.IsTabSelected('states') )]"
+				}
+				blockoverride "fifth_button_selected" {
 					text = "MARKET_PANEL_STATES_TAB_LABEL_BOLD"
 				}
 
 				### TE: Climate and Reserve tabs (te_global_warming, te_strategic_reserve) ###
 				# Two tabs showing journal entries' own panels (the content blocks at
 				# the end of scrollarea_content's container): Climate, the Global
-				# Warming entry, in slot 5, and Reserve, the Strategic Reserve entry,
-				# in slot 6. Each is on the strip once its unlock gate's is_shown
+				# Warming entry, in slot 6, and Reserve, the Strategic Reserve entry,
+				# in slot 7, after vanilla's five. Each is on the strip once its unlock gate's is_shown
 				# holds (te_market_<system>_tab_unlock_sgui) and greyed until its
 				# entry runs (te_market_<system>_tab_sgui). The tooltip has three
 				# branches: the tab's own while the entry runs; else, when the
@@ -157,7 +179,7 @@ types market_panel
 				# saying so, because IsValidTooltip prints nothing for a passing
 				# test and the checklist would read as empty (te_system_tab_met_tt);
 				# else the unlock conditions with a tick or a cross.
-				# te_tab_buttons_six defaults both halves of an unused slot to
+				# te_tab_buttons_seven defaults both halves of an unused slot to
 				# `visible = no`, so each visibility block tests the gate as well as
 				# the tab. Gates: common/scripted_guis/te_system_tab_sguis.txt.
 				# An observer has no GetPlayer, so each visibility block checks
@@ -177,43 +199,43 @@ types market_panel
 				# note (the content block), not an empty body under no tab.
 				#
 				# No icon, as vanilla's tabs have none (the owner, 2026-09-30).
-				blockoverride "fifth_button" {
+				blockoverride "sixth_button" {
 					text = "te_market_tab_global_warming"
 				}
-				blockoverride "fifth_button_tooltip" {
+				blockoverride "sixth_button_tooltip" {
 					tooltip = "[SelectLocalization( GetScriptedGui('te_market_global_warming_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_market_tab_global_warming_tt', SelectLocalization( GetScriptedGui('te_market_global_warming_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_market_tab_global_warming_locked_tt' ), GetScriptedGui('te_market_global_warming_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
 				}
-				blockoverride "fifth_button_click" {
+				blockoverride "sixth_button_click" {
 					enabled = "[GetScriptedGui('te_market_global_warming_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[InformationPanel.SelectTab('te_global_warming')]"
 				}
-				blockoverride "fifth_button_visibility" {
+				blockoverride "sixth_button_visibility" {
 					visible = "[And( Not( GetMetaPlayer.IsObserver ), And( InformationPanel.IsTabSelected('te_global_warming'), GetScriptedGui('te_market_global_warming_tab_unlock_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				}
-				blockoverride "fifth_button_visibility_checked" {
+				blockoverride "sixth_button_visibility_checked" {
 					visible = "[And( Not( GetMetaPlayer.IsObserver ), And( Not( InformationPanel.IsTabSelected('te_global_warming') ), GetScriptedGui('te_market_global_warming_tab_unlock_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				}
-				blockoverride "fifth_button_selected" {
+				blockoverride "sixth_button_selected" {
 					text = "te_market_tab_global_warming"
 				}
 
-				blockoverride "sixth_button" {
+				blockoverride "seventh_button" {
 					text = "te_market_tab_strategic_reserve"
 				}
-				blockoverride "sixth_button_tooltip" {
+				blockoverride "seventh_button_tooltip" {
 					tooltip = "[SelectLocalization( GetScriptedGui('te_market_strategic_reserve_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_market_tab_strategic_reserve_tt', SelectLocalization( GetScriptedGui('te_market_strategic_reserve_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_market_tab_strategic_reserve_locked_tt' ), GetScriptedGui('te_market_strategic_reserve_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
 				}
-				blockoverride "sixth_button_click" {
+				blockoverride "seventh_button_click" {
 					enabled = "[GetScriptedGui('te_market_strategic_reserve_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[InformationPanel.SelectTab('te_strategic_reserve')]"
 				}
-				blockoverride "sixth_button_visibility" {
+				blockoverride "seventh_button_visibility" {
 					visible = "[And( Not( GetMetaPlayer.IsObserver ), And( InformationPanel.IsTabSelected('te_strategic_reserve'), GetScriptedGui('te_market_strategic_reserve_tab_unlock_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 				}
-				blockoverride "sixth_button_visibility_checked" {
+				blockoverride "seventh_button_visibility_checked" {
 					visible = "[And( Not( GetMetaPlayer.IsObserver ), And( Not( InformationPanel.IsTabSelected('te_strategic_reserve') ), And( GetScriptedGui('te_market_strategic_reserve_tab_unlock_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), MarketPanel.GetMarket.IsSame( GetPlayer.GetCapital.GetMarket ) ) ) )]"
 				}
-				blockoverride "sixth_button_selected" {
+				blockoverride "seventh_button_selected" {
 					text = "te_market_tab_strategic_reserve"
 				}
 				### END TE ###
@@ -339,7 +361,7 @@ types market_panel
 						using = dropdown_background
 					}
 
-					section_header_button = {					
+					section_header_button = {
 						blockoverride "left_text" {
 							elide = right
 							fontsize_min = 12
@@ -355,7 +377,7 @@ types market_panel
 						blockoverride "onclick" {
 							onclick = "[GetVariableSystem.Toggle( 'market_filters' )]"
 						}
-	
+
 						blockoverride "onclick_showmore" {
 							visible = "[GetVariableSystem.Exists( 'market_filters' )]" # Flipped to show by Default
 						}
@@ -561,7 +583,7 @@ types market_panel
 					parentanchor = hcenter
 					margin_bottom = 10
 
-					section_header_button = {					
+					section_header_button = {
 						blockoverride "left_text" {
 							using = elide_fontsize_min
 							text = "CHARTS"
@@ -570,7 +592,7 @@ types market_panel
 						blockoverride "onclick" {
 							onclick = "[GetVariableSystem.Toggle( 'market_world_market_charts' )]"
 						}
-						
+
 						blockoverride "onclick_showmore" {
 							visible = "[GetVariableSystem.Exists( 'market_world_market_charts' )]" # Flipped to show by Default
 						}
@@ -718,7 +740,7 @@ types market_panel
 							blockoverride "color" {
 								color = "[Goods.GetColor]"
 							}
-							
+
 							blockoverride "pie_item_goto_button" {
 								button = {
 									size = { 100% 100% }
@@ -1387,6 +1409,16 @@ types market_panel
 
 				market_panel_states_content = {
 					visible = "[InformationPanel.IsTabSelected('states')]"
+					using = default_fade_in_out
+
+					state = {
+						name = _show
+						on_start = "[MarketPanel.GetMapModeList.SelectDefault]"
+					}
+				}
+
+				market_panel_straits_content = {
+					visible = "[InformationPanel.IsTabSelected('straits')]"
 					using = default_fade_in_out
 
 					state = {
