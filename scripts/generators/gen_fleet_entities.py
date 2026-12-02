@@ -63,8 +63,8 @@ SHIPS = [
     ("ship_type_antimatter_battleship",                  "ship_type_super_dreadnought"),
     ("ship_type_hypersonic_missile_platform",            "ship_type_super_dreadnought"),
     ("ship_type_stealth_battlecruiser",                  "ship_type_dreadnought"),
-    ("ship_type_networked_air_defense_cruiser",          "ship_type_light_cruiser"),
-    ("ship_type_swarm_coordination_vessel",              "ship_type_light_cruiser"),
+    ("ship_type_networked_air_defense_cruiser",          "ship_type_light_cruiser", "te_cruiser_modern"),
+    ("ship_type_swarm_coordination_vessel",              "ship_type_light_cruiser", "te_cruiser_modern_swarm"),
     ("ship_type_amphibious_assault_ship",                "ship_type_troop_ship"),
     ("ship_type_marine_assault_ship",                    "ship_type_troop_ship"),
     ("ship_type_expeditionary_sea_base",                 "ship_type_troop_ship"),
@@ -111,6 +111,15 @@ class Model:
 
 _GUN = Weapon("te_gun_naval_127_entity", fire_angle=90)
 _CIWS = Weapon("te_ciws_entity", fire_angle=90)
+# The cruiser's: after mounts rest on locators turned 180 and fire at -90, as vanilla's after guns
+# do; a port-side mount stands static, as vanilla's port wing guns do (the ship fights to
+# starboard); aircraft are static fittings.
+_CRUISER_GUN_AFT = Weapon("te_gun_naval_127_entity", fire_angle=-90)
+_CRUISER_RAM = Weapon("te_ram_launcher_entity", fire_angle=90)
+_CRUISER_RAM_AFT = Weapon("te_ram_launcher_entity", fire_angle=-90)
+_CRUISER_CIWS_PORT = Weapon("te_ciws_entity", disabled=True)
+_CRUISER_UAV = Weapon("te_uav_entity", disabled=True)
+_CRUISER_HELICOPTER = Weapon("te_helicopter_entity", disabled=True)
 
 # Vanilla's destroyer fires burn at y -3.1, -2.0, -0.9 and 1.5; on our model the third is
 # inside the bridge and the fourth under the 01 level's roof. The same stations, on top.
@@ -134,6 +143,44 @@ MODELS = {
             Attach("gun_fore", "ship_mod_slot_guns", (_GUN, _GUN, _GUN)),
             Attach("ciws_fore", "ship_mod_slot_guns", (_CIWS, _CIWS, _CIWS)),
             Attach("ciws_aft", "ship_mod_slot_guns", (None, _CIWS, _CIWS)),
+        ),
+    ),
+    # gfx/models/military/navy_modular/te_cruiser_modern/, te_weapons_modern/ and te_aircraft_modern/
+    # Motion as the modern destroyer's (vanilla gives every steel ship 0.7 and 3 whatever its
+    # size; a modern cruiser displaces about what the modern destroyer does and carries no
+    # rigging). Every mount shows at every gun level, as on vanilla's light cruiser.
+    "te_cruiser_modern": Model(
+        entity="te_cruiser_modern_base_entity",
+        motion_intensity=0.6,
+        max_wind_lean=2,
+        attach=(
+            Attach("root", "ship_mod_slot_armor", ("te_cruiser_modern_hull_entity",) * 3),
+            Attach("gun_fore", "ship_mod_slot_guns", (_GUN,) * 3),
+            Attach("gun_aft", "ship_mod_slot_guns", (_CRUISER_GUN_AFT,) * 3),
+            Attach("ram_fore", "ship_mod_slot_guns", (_CRUISER_RAM,) * 3),
+            Attach("ram_aft", "ship_mod_slot_guns", (_CRUISER_RAM_AFT,) * 3),
+            Attach("ciws_r", "ship_mod_slot_guns", (_CIWS,) * 3),
+            Attach("ciws_l", "ship_mod_slot_guns", (_CRUISER_CIWS_PORT,) * 3),
+        ),
+    ),
+    # The swarm coordination vessel: the same ship with drones parked on the flight deck and on
+    # the fantail where the after gun stands on the air-defense cruiser, and a helicopter on the
+    # landing spot.
+    "te_cruiser_modern_swarm": Model(
+        entity="te_cruiser_modern_base_entity",
+        motion_intensity=0.6,
+        max_wind_lean=2,
+        attach=(
+            Attach("root", "ship_mod_slot_armor", ("te_cruiser_modern_hull_entity",) * 3),
+            Attach("gun_fore", "ship_mod_slot_guns", (_GUN,) * 3),
+            Attach("ram_fore", "ship_mod_slot_guns", (_CRUISER_RAM,) * 3),
+            Attach("ram_aft", "ship_mod_slot_guns", (_CRUISER_RAM_AFT,) * 3),
+            Attach("ciws_r", "ship_mod_slot_guns", (_CIWS,) * 3),
+            Attach("ciws_l", "ship_mod_slot_guns", (_CRUISER_CIWS_PORT,) * 3),
+            Attach("gun_aft", "ship_mod_slot_guns", (_CRUISER_UAV,) * 3),
+            Attach("uav_deck_l", "ship_mod_slot_guns", (_CRUISER_UAV,) * 3),
+            Attach("uav_deck_r", "ship_mod_slot_guns", (_CRUISER_UAV,) * 3),
+            Attach("heli_deck", "ship_mod_slot_guns", (_CRUISER_HELICOPTER,) * 3),
         ),
     ),
 }
