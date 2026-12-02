@@ -169,11 +169,20 @@ SELF_GUARDED = {
     "te_pa_org_cw_start_read": "writes no record field (a TE_ORG line and a self-check), behind te_pa_gen_ma_any_hosted",
     "te_pa_org_ai_quarter": "its gate's first condition is te_pa_gen_ma_any_hosted, and its walks' limits hold "
                             "te_pa_osa_is_org (te_pa_gen_org_built)",
+    # A2a's hook into the firms' Workforce chain (te_pa_orgv_effects.txt)
+    "te_pa_org_hit": "its gate's first condition is te_pa_gen_ma_any_hosted, and its walk's limit holds te_pa_orgv_union "
+                     "(te_pa_osa_is_org: te_pa_gen_org_built)",
+    # A2a's review: a law passed resets the lockout's stamp (on_law_activated, te_pa_on_actions.txt)
+    "te_pa_org_law_passed": "its gate's first condition is te_pa_gen_ma_any_hosted, and its walk's limit holds "
+                            "te_pa_osa_is_org (te_pa_gen_org_built)",
 }
 # The files that define the organizations' te_pa_org_ names: A1a's, and A1b's state actions (te_pa_osa_*), which define
 # a few under the te_pa_org_ prefix (the review of #2255: they were outside the gate's reach).
 ORG_DEFINING = (ORG_EFFECTS, ORG_TRIGGERS, ORG_VALUES, "common/scripted_effects/te_pa_osa_effects.txt",
-                "common/scripted_triggers/te_pa_osa_triggers.txt", "common/script_values/te_pa_osa_values.txt")
+                "common/scripted_triggers/te_pa_osa_triggers.txt", "common/script_values/te_pa_osa_values.txt",
+                # A2a's turn, verbs and hooks
+                "common/scripted_effects/te_pa_orgv_effects.txt", "common/scripted_triggers/te_pa_orgv_triggers.txt",
+                "common/script_values/te_pa_orgv_values.txt")
 READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum"}
 
 
@@ -191,7 +200,7 @@ class GateTest(unittest.TestCase):
         for path in sorted((ROOT / "common").rglob("*.txt")) + sorted((ROOT / "events").rglob("*.txt")):
             # (organizations A1b's own files, te_pa_osa_*: the state's actions and the requests, reached only through
             # the organizations' quarter and month, the page's buttons on an organization's row and the stage events)
-            if path.name.startswith(("te_pa_org_", "te_pa_osa_")) or "customizable_localization" in path.parts:
+            if path.name.startswith(("te_pa_org_", "te_pa_osa_", "te_pa_orgv_")) or "customizable_localization" in path.parts:
                 continue
             lines = path.read_text(encoding="utf-8-sig").splitlines()
             for n, line in enumerate(lines):
@@ -220,6 +229,11 @@ class GateTest(unittest.TestCase):
         # condition, before te_pa_osa_any_org's walk of the movements
         quarter = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_ai_quarter"))
         self.assertTrue(quarter.strip().startswith("if = { limit = { te_pa_gen_ma_any_hosted = yes is_ai = yes"))
+        # A2a's hook (the brief: it does nothing where there is no Union): its first condition, before its walk
+        hit = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_orgv_effects.txt", "te_pa_org_hit"))
+        self.assertTrue(hit.strip().startswith("if = { limit = { te_pa_gen_ma_any_hosted = yes } hidden_effect = {"))
+        self.assertIn("random_political_movement = { limit = { te_pa_orgv_union = yes te_pa_org_frozen = no } "
+                      "te_pa_org_hit_$WHAT$ = yes }", hit)
 
     def test_the_self_guarded_guard_inside(self):
         self.assertIn("te_pa_gen_org_built = yes", block(ORG_EFFECTS, "te_pa_org_buy"))
@@ -247,7 +261,7 @@ class GateTest(unittest.TestCase):
                             r"te_pa_arm|te_pa_org_[a-z_]+)\b")
         for path in sorted((ROOT / "common").rglob("*.txt")):
             # (organizations A1b's files, te_pa_osa_*, are the organizations' too: the state's actions write its marks)
-            if path.name.startswith(("te_pa_org_", "te_pa_gen_", "te_pa_osa_")):
+            if path.name.startswith(("te_pa_org_", "te_pa_gen_", "te_pa_osa_", "te_pa_orgv_")):
                 continue
             code = "\n".join(ln.split("#", 1)[0] for ln in path.read_text(encoding="utf-8-sig").splitlines())
             with self.subTest(file=path.name):
@@ -344,17 +358,26 @@ def model(r: dict) -> float:
     """§ 8.1's formula, written from the design's table: the sum of the terms before the clamp."""
     out = r["base"] + r["bold"] * 10 + r["force"] * 15 + r["voice"] + 6 * r["griev"]
     if not r["gov"]:
-        lock = 25 * r["activism"] * max(0.0, 1 - r["support"] / 0.2) + 5
+        # the owner's addition (2026-12-02, slice A2a): the size discount fades with the years shut out, none of it for
+        # ten years, then evenly to the whole of it at twenty-five
+        fade = min(1.0, max(0.0, (r["shut_years"] - 10) / 15))
+        lock = 25 * r["activism"] * max(0.0, 1 - r["support"] / 0.2 * (1 - fade)) + 5
         out += lock * (1.5 if r["marginal"] or not r["has_ig"] else 1)
     else:
         out -= 20
     out += max(0.0, 20 * (r["activism"] - 0.25))
     out += min(35, (20 if r["banned"] else 0) + (5 if r["posture"] == -1 else 0) + (8 if r["suppressed"] else 0))
+    # hardship: its sources and A2a's easings (a firm's welfare or arbitration in the last year, Keep the Peace asked of
+    # a firm, 2 each, the Union's alone) added first, the sum then held to 0 to 10 (A2a's review, the coordinator's
+    # reading of the design: an easing takes 2 off what the sources give, not off a figure already held to 10)
     hardship = 0
     if r["arch"] == 1 or (r["arch"] == 2 and r["flavor"] == 1):
         hardship += 5 if r["slump"] else 0
-        hardship += 2 * r["towns"] if r["arch"] == 1 else 0
-    out += min(10, hardship)
+        if r["arch"] == 1:
+            hardship += 2 * r["towns"]
+            hardship -= 2 if r["mild"] else 0
+            hardship -= 2 if r["peace"] else 0
+    out += max(0, min(10, hardship))
     out -= 15 if not r["demand"] else 0
     out -= 15 if r["recog"] else 0
     out -= 10 if r["posture"] == 1 else 0
@@ -364,8 +387,12 @@ def model(r: dict) -> float:
 def reading(**kw) -> dict:
     r = {"base": 10, "arch": 1, "flavor": 0, "bold": 0.0, "force": 0.0, "voice": 0, "griev": 0, "gov": False,
          "marginal": False, "has_ig": True, "activism": 0.0, "support": 0.0, "banned": False, "posture": 0,
-         "suppressed": False, "slump": False, "towns": 0, "demand": True, "recog": False}
+         "suppressed": False, "slump": False, "towns": 0, "demand": True, "recog": False, "shut_years": None,
+         "mild": False, "peace": False}
     r.update(kw)
+    if r["shut_years"] is None:
+        r["shut_years"] = 0.0
+        r["_no_stamp"] = True
     return r
 
 
@@ -379,6 +406,12 @@ def env_of(r: dict) -> dict:
            "var:te_pa_ig_gov": 1 if r["gov"] else 0, "var:te_pa_ig_marginal": 1 if r["marginal"] else 0,
            "var:te_pa_posture": r["posture"], "var:te_pa_cycle": -1 if r["slump"] else 0,
            "te_history_month_index": 1000}
+    # A2a's hardship easings (te_pa_orgv_values.txt), none running; the shut-out stamp where the reading has one (a
+    # reading with none reads 0 years, as a record's before its first quarter writes it)
+    env.update({"te_pa_orgv_v_mild": 1005 if r["mild"] else -1000, "te_pa_orgv_v_peace": 1005 if r["peace"] else -1000,
+                "te_pa_ml_hardship_ease": 2})
+    if not r.get("_no_stamp"):
+        env["var:te_pa_org_shut_since"] = 1000 - r["shut_years"] * 12
     if r["has_ig"]:
         env["var:te_pa_ma_ig"] = 1
     if r["banned"]:
@@ -437,6 +470,80 @@ class MilitancyTest(unittest.TestCase):
                         suppressed=banned, slump=slump, towns=3, demand=demand)
             with self.subTest(r=r):
                 self.assertAlmostEqual(script_sum(r)[0], model(r), places=6)
+
+    def test_hardship_adds_its_easings_before_it_is_held_to_ten(self):
+        """A2a's review: the hardship term adds its sources and its easings, then is held to 0 to 10, so an easing on
+        a Union whose sources give more than 10 takes its 2 off what they give (13 with one easing reads 10, not 8)."""
+        cases = ((dict(slump=True, towns=4), 10), (dict(slump=True, towns=4, mild=True), 10),
+                 (dict(slump=True, towns=4, mild=True, peace=True), 9), (dict(towns=1, mild=True), 0),
+                 (dict(slump=True, mild=True, peace=True), 1), (dict(arch=2, flavor=1, slump=True, mild=True), 5))
+        for kw, want in cases:
+            r = reading(**kw)
+            with self.subTest(**kw):
+                values = parse(ORG_VALUES)
+                self.assertEqual(Eval(values, env_of(r)).num("te_pa_ml_hardship_value"), want)
+                self.assertAlmostEqual(script_sum(r)[0], model(r), places=6)
+
+    def test_a_mass_union_shut_out_long_enough_reads_a_fringes_lockout(self):
+        """The owner, 2026-12-02 (slice A2a): "large Unions that are excluded from government and fail to get laws
+        passed they want for prolonged periods should probably also count as being shut out of power too, eventually."
+        A mass Union (support 15%, activism 0.3) out of government: its lockout at 5, 10, 17.5 and 25 years shut out,
+        the size discount fading from ten years to none at twenty-five, where it reads what a fringe of the same
+        activism reads."""
+        values = parse(ORG_VALUES)
+
+        def lockout(**kw):
+            return Eval(values, env_of(reading(**{"activism": 0.3, "support": 0.15, **kw}))).num(
+                "te_pa_ml_lockout_value")
+
+        # 25 x 0.3 x (1 - 0.75 x (1 - fade)) + 5: 6.875 with no fade, 9.6875 at half, 12.5 at the whole
+        for years, want in ((0, 6.875), (5, 6.875), (10, 6.875), (17.5, 9.6875), (25, 12.5), (40, 12.5)):
+            with self.subTest(years=years):
+                got = lockout(shut_years=years)
+                self.assertAlmostEqual(got, want, places=6)
+                self.assertAlmostEqual(got, model(reading(activism=0.3, support=0.15, shut_years=years))
+                                       - model(reading(activism=0.3, support=0.15, shut_years=years, gov=True))
+                                       - 20, places=6)
+        self.assertAlmostEqual(lockout(shut_years=25), lockout(support=0.0, shut_years=0), places=6)
+        # no stamp reads as 0 years; the fade's bounds are the named first guesses
+        self.assertAlmostEqual(lockout(), 6.875, places=6)
+        self.assertEqual(values["te_pa_ml_lockout_fade_from"], ("=", "10"))
+        self.assertEqual(values["te_pa_ml_lockout_fade_full"], ("=", "25"))
+
+    def test_the_shut_out_stamp_is_reset_whenever_it_is_not_shut_out(self):
+        """At each quarter, before militancy is written: set to the present while its group governs or its movement
+        wants no law (its demand in force), and at once when a law it stands for passes; moved on by the quarter while
+        frozen in an uprising; set at founding and on a record that has none. Lasting, a month stamp (moved at an attach
+        and a resume: a movement that did not exist for decades comes back with the years it had, not those decades)."""
+        quarter = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_quarter"))
+        self.assertLess(quarter.index("te_pa_org_shut_quarter = yes"), quarter.index("te_pa_org_mil_write = yes"))
+        shut = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_shut_quarter"))
+        self.assertIn("limit = { te_pa_org_frozen = yes has_variable = te_pa_org_shut_since } change_variable = { "
+                      "name = te_pa_org_shut_since add = te_pa_org_shut_quarter_months }", shut)
+        self.assertIn("OR = { NOT = { has_variable = te_pa_org_shut_since } te_pa_org_not_shut = yes } } "
+                      "set_variable = { name = te_pa_org_shut_since value = te_history_month_index }", shut)
+        not_shut = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_not_shut"))
+        for reads in ("var:te_pa_ig_gov ?= 1", "NOT = { exists = most_desired_law }"):
+            self.assertIn(reads, not_shut)
+        # The owner's "fail to get laws passed they want": a law in enactment, which may yet fail, resets nothing (the
+        # review of A2a); a law its movement stands for resets the stamp when it passes (on_law_activated, ROOT the
+        # law), behind the host's switch and the rule.
+        self.assertNotIn("law_enactment_stance", not_shut)
+        self.assertNotIn("enacting_any_law", not_shut)
+        passed = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_law_passed"))
+        self.assertTrue(passed.strip().startswith("if = { limit = { te_pa_gen_ma_any_hosted = yes te_pa_on = yes }"))
+        self.assertIn("every_political_movement = { limit = { te_pa_osa_is_org = yes has_variable = te_pa_org_shut_since "
+                      "law_stance = { law = root.type value > neutral } } set_variable = { name = te_pa_org_shut_since "
+                      "value = te_history_month_index } }", passed)
+        on_actions = re.sub(r"\s+", " ", text("common/on_actions/te_pa_on_actions.txt"))
+        self.assertIn("on_law_activated = { on_actions = { te_pa_org_law_activated } }", on_actions)
+        self.assertIn("te_pa_org_law_activated = { effect = { te_pa_org_law_passed = yes } }", on_actions)
+        self.assertIn("name = te_pa_org_shut_since value = te_history_month_index", block(ORG_EFFECTS, "te_pa_org_found"))
+        self.assertIn("te_pa_org_shut_since", cfg.MA_MIRROR_FIELDS)
+        self.assertIn("te_pa_org_shut_since", cfg.MA_MONTH_STAMPS)
+        # the hover names the years once the fade has begun, and only then
+        self.assertIn("value = te_pa_org_shut_years", block(ORG_VALUES, "te_pa_org_shut_shown"))
+        self.assertIn("te_pa_ml_lockout_fade > 0", block(ORG_VALUES, "te_pa_org_shut_shown"))
 
     def test_the_later_slices_terms_read_their_fields_as_0_until_set(self):
         r = reading()

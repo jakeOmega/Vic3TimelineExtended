@@ -59,3 +59,17 @@ guns; `vulnerability_exploitation` is still unset on every mod ship (it exploits
 | **Escorts.** A fleet of Networked Air Defense Cruisers and base-game Light Cruisers. | The mod cruisers take about 5 times the hits per ship of a Light Cruiser (25 against 5), down from about 12. | |
 | **Unescorted capitals.** Mod capitals with no escorts against a late attacker (Super Dreadnoughts, which exploit up to 140); then the same with three Pulsed Laser Escorts. | The escorts take a real share of the fire and the capitals' losses drop, as Light Cruisers shield Dreadnoughts. | The capitals lose as much with escorts as without: note the battle log's screening figures for both fleets. |
 | **Transports.** An escorted invasion fleet: 4 capitals, 4 Pulsed Laser Escorts and 4 Marine Assault Ships. Read the formation panel's screening ratio, then send it into battle. | The screening ratio is about what it was before the change (1.12 with medium guns; the troop ships were rescaled with the capitals for this). The transports draw about the share of fire they did before (147 against the capitals' 125, as 245 against 225). | A ratio near 0.84: the troop ships' values did not deploy. Transports lost in nearly every battle: compare with a fleet of base-game Troopships. |
+
+## High-module technology gates (#2222)
+
+Each mod ship's four high modules need a second technology (`HIGH_MODULE_GATES` in `test_ship_modules.py`; the guide's
+Heavy ship modification list), as the base game's have since 1.15.3. The offline tests check the keys exist and the
+eras; only the game shows how the designer, the AI and old designs take a gate.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Designer.** Grant Network Centric Warfare but not Early Nanotechnology; design an Arsenal Ship. | The heavy armor is locked or missing, and its tooltip names Early Nanotechnology; the light and medium armor are there. Grant Early Nanotechnology and it can be fitted. | The heavy armor can be fitted at once: the gate is ignored. Read debug.log for a line on `extra_ship_modifications.txt`. |
+| **Technology tooltip.** Hover Early Nanotechnology and Modern Materials in the technology screen. | Each lists the heavy armor of its ships (six era-9 ships; the three era-6 ships) under what it unlocks. | No ship modifications listed: the gate works but the player can't see it. Say so in the guide's appendix entry. |
+| **Old designs.** Load a save with a mod ship designed with heavy modules before this change, in a country without the gate technology. | The ships keep fighting. Note whether the design is flagged, can be built again, or asks for a retrofit. | A ship that lost its modules or a broken template: note which ship and module. |
+| **AI.** Watch an AI at war in the 1990s or later. | Its late ships carry medium modules until it has the gate technology, high after. No error lines for its designs. | AI ships stuck on light modules, or an AI that stops building a ship type: note the type and the technology it lacks. |
+| **Logs.** Read debug.log after loading. | No unknown-technology line naming `extra_ship_modifications.txt`. | A key the snapshot has and the game lacks: compare with the 1.15.3 technology files. |

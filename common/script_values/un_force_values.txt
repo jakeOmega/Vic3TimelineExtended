@@ -102,8 +102,8 @@ un_standing_force_ai_chance = {
 # They are counted as the loop's calls less one. A goal against the host is
 # struck as it is added, so the loop usually finds one, the newest, and every
 # earlier call took a goal against another country. The count is wrong only
-# where goals against the host stood before the strike could act (the mission,
-# the tier or the Force arrived mid-play). Then each extra one is refunded,
+# where goals against the host, or against one of its subjects, stood before
+# the strike could act (the mission, the tier or the Force arrived mid-play). Then each extra one is refunded,
 # though it was not collateral. And a goal against another country added while
 # such a goal stood was never charged, since the strike ran in place of the
 # surcharge, but is refunded if it goes. Either way the error is one surcharge

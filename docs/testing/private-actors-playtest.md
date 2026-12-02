@@ -120,8 +120,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_joins_uprising` (A1a) | the first organization to join its movement's civil war (`te_pa_org_month`, at the monthly walk) | it joined within a month of its country first reading the war (`joined` at most `war_read` + 1); `link` says which link read it: 1 the movement's own `civil_war` (a revolution), 2 the country's civil war's `political_movement` (a secession). **Read OK on 2026-12-02** (the soak): `joined=22261 war_read=22261 link=1`, Portugal, February 24, 1855 | `war_read=0`: its country took no stamp, so the war was read only through the movement; `joined` later: the link reads late in the war | the country-side walk alone (`any_civil_war` with `political_movement`), or the movement's `civil_war` alone, whichever read |
 | `org_war_reads_started` (A1a, the review of #2249) | each answer once a game: OK at a joined organization's first month after its join whose war still reads begun; BROKEN at the first defeat (`te_pa_org_uprising_lost`) of an organization whose movement a civil war below progress 1 still names (`te_pa_org_month`) | OK: a civil war that has begun keeps `civil_war_progress` 1 while it runs, so the join's test (`te_pa_org_in_uprising`, progress 1, since a civil war object exists while a revolution only brews) holds through the war. **Read OK on 2026-12-02** (the soak): Portugal, March 26, 1855 | BROKEN `link` 1 (the movement's own `civil_war`) or 2 (the country's civil war's `political_movement`): either the war's progress fell below 1 while it ran, a defeat mid-war, or a revolution brewed again at once after the defeat, which is right; the war's end in the log says which | stay joined while either link holds at any progress (`te_pa_org_cw_linked`), joining still only at progress 1 |
 | `org_took_power` (A1a; armed only for a type in `ORG_BUILT` since the soak fixes of 2026-12-02) | the first organization restored on a revolution's winner (`te_pa_org_took_power_read`, at its movement's attach after the win), within a year of the win: only a type in `ORG_BUILT` reaches it; only where the host can hold anything | the restored record is Moderate (`stage=1`): the winner's type was read off `var:te_cw_type` (the civil-war layer's copy, kept on the uprising from the revolution's start) at `on_civil_war_won` and the mark reached the mirror | `stage` above 1: the mirror's stage was not the one the mark wrote. **Read BROKEN on 2026-12-02** (the soak), in the old form `type=none` at a peasant revolt (Modena, April 20, 1838): vanilla removes `civil_war_type_var` in `on_civil_war_won`'s own effect before the mod's hook, so no win was marked (Portugal's Union won in 1855 unmarked), and the once-a-game verdict was spent on a type with no organization. Fixed: the type is kept as `te_cw_type` from the start, a win with no type kept is a `TE_ORG cw_won` line and spends nothing, and `org_cw_type` reads the start. The OK is unread | set the stage at the attach from the mark |
-| `org_cw_type` (the soak fixes, 2026-12-02) | the first revolution's start in the game (`te_pa_org_cw_start_read`, from the civil-war layer's `te_civil_war_on_revolution_type`), only where the host can hold anything; each start also logs a `TE_ORG cw_start` line, and each revolutionaries' win a `TE_ORG cw_won` line (`kept`, `built`, `vanilla_var`) | the type that rose was kept on the uprising (`te_cw_type`): `via=1` read as vanilla reads it (the country's revolution begun, its `political_movement.type`), `via=2` only from the copy of `civil_war_type_var`; `vanilla_var=1` says the engine ran `on_revolution_start`'s own effect before the mod's child on-action | no type kept: neither read worked (`method` 2: no revolution begun in the country at its start; `vanilla_var` 2: vanilla's variable not written yet) | mark the type on the uprising at the organization's join (`te_pa_org_month`'s 366), from its movement's civil war |
-| `org_ai_suppress` (A1b) | the first AI government's pairing (`te_pa_org_ai_pair`: a Restrained organization's movement, not suppressed, where the speech law is not Protected Speech) arms it; read at that country's next quarter (`te_pa_osa_selfcheck_suppress_read`, before the pairing runs again) on an organization the pairing marked (`te_pa_org_ai_supp`) | the movement reads suppressed a quarter later: `set_suppression = yes` from script holds on a movement an AI government holds | the movement is not suppressed: the engine's own AI, or the call, undid it | drop step 2 of the AI quarter (the pairing) and leave suppression to vanilla's AI |
+| `org_cw_type` (the soak fixes, 2026-12-02) | the first revolution's start in the game (`te_pa_org_cw_start_read`, from the civil-war layer's `te_civil_war_on_revolution_type`), only where the host can hold anything; each start also logs a `TE_ORG cw_start` line, and each revolutionaries' win a `TE_ORG cw_won` line (`kept`, `built`, `vanilla_var`) | the type that rose was kept on the uprising (`te_cw_type`): `via=1` read as vanilla reads it (the country's revolution begun, its `political_movement.type`), `via=2` only from the copy of `civil_war_type_var`; `vanilla_var=1` says the engine ran `on_revolution_start`'s own effect before the mod's child on-action. **Read OK on 2026-12-02** (session F, `main` at `b6b3c17b8`): `via=1 vanilla_var=1 built=2 … date=February 2, 1900`, the type that rose kept on the uprising at its revolution's start, read as vanilla reads it (the first half of #2257's took-power fix seen in game) | no type kept: neither read worked (`method` 2: no revolution begun in the country at its start; `vanilla_var` 2: vanilla's variable not written yet) | mark the type on the uprising at the organization's join (`te_pa_org_month`'s 366), from its movement's civil war |
+| `org_ai_suppress` (A1b) | the first AI government's pairing (`te_pa_org_ai_pair`: a Restrained organization's movement, not suppressed, where the speech law is not Protected Speech) arms it; read at that country's next quarter (`te_pa_osa_selfcheck_suppress_read`, before the pairing runs again) on an organization the pairing marked (`te_pa_org_ai_supp`) | the movement reads suppressed a quarter later: `set_suppression = yes` from script holds on a movement an AI government holds. **Read OK on 2026-12-02** (session F, `main` at `b6b3c17b8`): `country=Greece … date=September 8, 1900`; the line printed the movement as `_name` (cosmetic: a saved scope's name does not render in a `debug_log`); since A2a's review it prints `type=<n>`, the type's number (`te_pa_gen_mv_n`) staged in a global as `TE_ORG_STAGE` does | the movement is not suppressed: the engine's own AI, or the call, undid it | drop step 2 of the AI quarter (the pairing) and leave suppression to vanilla's AI |
+| `org_strike_seat` (A2a) | the first strike a Union calls whose firm can show it (`te_pa_orgv_selfcheck_strike`, at the strike: the firm's labor factor above 0, its Labor Peace pressure above 0 before the mark and below 100 after it, where the clamp would hide the term), read at once from the mark the strike just set on the firm's seat | the firm's Labor Peace rose by the strike's points (as the strike staged them, not read back through the seat) times its staff band and labor factor (`gap` within 0.01; `rise`, `expected` and the firm named): a firm's value reads its seat's state variable through `var:te_pa_seat` in the same effect | the rise differs from the term: the firm's read of its seat's mark (`te_pa_p_labor_org_strike`) does not see it | the mark on the struck firm's own record (a company variable the strike sets, read by `te_pa_p_labor_org_strike` in place of the seat's), the state modifier kept on the seat |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -2904,7 +2905,14 @@ the Underground `pa7a1b_ev1` left to Armed).
     `te_pa_osa_em_legit` under Right of Assembly or Protected Speech. **Not exercised on 2026-12-02** (session D):
     `pa7a1b_em_on` read `can_em=2`: Britain had 58 authority free against the 150 it needs (`te_pa_c_armed_n=1`), so
     nothing was set (`em_set=2` throughout, `te_pa_c_emergency=0`). `pa7a1b_free_auth` is the setup it lacked; to
-    read.
+    read. **Read on 2026-12-02, held** (session F, run `20261202T163042Z`, the debug host's build of `main` at `b6b3c17b8`, as Britain, the soak's 1900 save): after `pa7a1b_ban` (Britain's own `free_authority` -81
+    that day) and `pa7a1b_free_auth` (`free_authority=323` the next day), `pa7a1b_armed`, `pa7a1b_em_on`: `em_set=1`,
+    `em_in_force=2`, `te_pa_c_emergency=22801`; `pa7a1b_em_off` the same day: `em_set=2`, `te_pa_c_emergency=0`; after
+    `advance 31`, `te_pa_osa_em_auth=2`, `te_pa_osa_em_legit=2`, `te_pa_c_emergency=0`, `free_authority=253` (the
+    month's own drift: Britain's free authority swung by 60 to 70 a month in every session on this save). Then
+    `pa7a1b_em_on` alone and `advance 62`: `em_set=1`, `em_in_force=1`, `te_pa_osa_em_auth=1`, `te_pa_osa_em_legit=1`
+    (Right of Assembly), `free_authority=103`, exactly 150 below the reading before. Not read: the authority and
+    legitimacy breakdowns (not cropped).
 464. **Lay Down Arms and its breach.** `run-setup pa7a1b_armed` (Favor 100), `run-setup pa7a1b_arms`: `stage=2` (3 if
     banned), `arm=0`, `pledge=1`, `deal_until` 60 months on, `fv` down by `price_arms`; the ledger's "lays down its arms
     at the government's request, for N Favor". Then the breach, by one of two acts. Prosecute only in a game with no
@@ -2923,6 +2931,13 @@ the Underground `pa7a1b_ev1` left to Armed).
     `stage` 4 to 3 (banned, so Underground), `arm=0`, `pledge=1`, `deal_until=22863` (60 months on); `TE_ORG_STAGE …
     from=4 to=3 why=5`. `pa7a1b_breach` changed nothing (`pledge=1` after): its Prosecute was closed because the
     organization was immune from item 462's acquittal. Not read: the breach, the request's ledger line and the hover.
+    **Read on 2026-12-02, held, the breach by a Sweep** (session F, run `20261202T163042Z`, the debug host's build of `main` at `b6b3c17b8`, as Britain, the soak's 1900 save): `pa7a1b_favor` (Favor 100), `pa7a1b_arms`:
+    `price_arms=59`, `fv` 100 to 41, `stage` 4 to 3 (banned), `arm=0`, `pledge=1`, `deal_until=22864`.
+    `pa7a1b_breach_sweep` with item 463's Emergency Measures in force (`hidden=1`, `exposed=2`, `em_in_force=1`,
+    `planted=2`): after, `pledge=2`, `griev` 0 to 2.0, `fv` 41 to 11 (30 less), `outrage=15.0`, `broke_month=22804`,
+    `sweep=1`, `known=1`, `cell` 26.2 to 5.0 (the Sweep's cut, held at the floor). Not read: the ledger's lines (the
+    request's and the breach's) and the breaching act's hover with its red breach line (not cropped); the breach by
+    Prosecute.
 465. **The two events, the alerts and Offer Terms.** Session 1, Britain's Union at stage 2: `run-setup pa7a1b_ev1`:
     the popup "Gone Underground" with the organization's movement named, a description that opens on its largest term,
     the Union's flavor (the committee's instructions, a list), the picture, and four options: Open an Inquiry, Offer
@@ -2956,6 +2971,12 @@ the Underground `pa7a1b_ev1` left to Armed).
     the weapons down." (live), "We will not act yet." (the default, ticked). The picture: men with muskets and a sabre
     on a barricade, 1848 in dress, in the left half, no country's uniforms. "We will not act yet." was taken. Not read:
     Offer Terms and its answer, the alerts and their clicks, the greyed options' hovers, and session 2 (Denmark).
+    **Offer Terms read on 2026-12-02, held for an acceptance** (session G, run `20261202T164802Z`, a fresh copy as
+    Britain, `main` at `b6b3c17b8`): `pa7a1b_ev1` (Britain's Union to Underground by the readings), then "Offer them
+    terms before this goes any further." taken in the event: after, `stage=2`, `org=14.3`, `cell=14.3` (half of 28.7
+    each way), `arm=0`, `banned=2`, `recog=1`, `pledge=1`, `deal_until=22860`, `fv` 5.2 to 20.2, `terms_value=69`,
+    `can_terms=2`, `can_recognize=2`; the page after it, `crop_06_page_after_terms.png`. Still not read: a refusal, the
+    feed notice, the alerts and their clicks, the greyed options' hovers, and Denmark's session.
 466. **The AI quarter after a year.** `advance 365`, `run-setup pa7a1b_ai`: a line each AI organization, with its
     posture, `ig_gov`, `suppressed` and `ai_supp` (1 only where the posture is −1, the speech law is not Protected
     Speech and the country had 100 authority free when it was placed; never on an organization frozen in an uprising), and the marks the quarter's actions left. In the soak's probe (`ai_probe_report.py`, Z5): the
@@ -2968,7 +2989,15 @@ the Underground `pa7a1b_ev1` left to Armed).
     the pledges it gives. **Not exercised on 2026-12-02**: neither session ran a year (session D two game months,
     session E its first days); to read in a session or soak that runs one. Sessions D and E logged the AI posture's
     script error fixed since (`is_strongest_ig_in_government` asked of a group outside government: nine lines in D,
-    one in E, all from `te_pa_org_ai_posture`): the next reading's `error.log` has none.
+    one in E, all from `te_pa_org_ai_posture`): the next reading's `error.log` has none. **Read on 2026-12-02,
+    held** (session F, run `20261202T163042Z`, the debug host's build of `main` at `b6b3c17b8`, as Britain, the soak's 1900 save), after `advance 183` twice (15 May 1901): `pa7a1b_ai` read 38 AI organizations, by stage 15
+    Moderate, 19 Militant, 4 Underground; by posture 28 Tolerated, 6 Favored, 4 Restrained; every Favored one
+    `ig_gov=1` (6 of 6); 9 recognized; 2 with a case running; 3 under inquiry; none banned; none with a pledge;
+    `suppressed=1` on 6 and `ai_supp=1` on none at the read; no organization with `ig_gov=1` banned, prosecuted or
+    swept. `TE_SELF_CHECK OK org_ai_suppress … country=Greece … date=September 8, 1900` (§ Self-checks). The session's
+    `error.log` (264 lines) holds no `is_strongest_ig_in_government` line and no script error naming a `te_pa` file.
+    Not read: the probe's Z5 counters (no soak ran), so the pledges kept (`n_org_breach` 0) are unread; the self-check's
+    line prints the movement as `_name` (a saved scope's name in a `debug_log`, cosmetic: open, § Self-checks gives the fix).
 467. **The row's chips and the posture's buttons.** In item 460's session after `pa7a1b_ban`: the labor row's second
     line reads "Banned" in the dues line's place, with its hover; on the page, the three posture buttons under the
     posture line (the one in force greyed) and "Its movement: …" beside it; a posture set by hand and back within a
@@ -3035,3 +3064,89 @@ at `c0e7975fa`). Each says what was seen and where; an item is closed by a readi
     each opened "Its leaders are bold, and they do not rule out force." (`crop_04_event_underground.png`,
     `crop_06_event_arms.png`, item 465, session E): each description opens on the organization's largest term, and the
     same term led both times, as designed. Noted for the owner's read of the two events' text.
+
+### Organizations A2a: the Union's turn, its Drive, Strike and Boycott, and the firms' hooks (items 474 to 481; 2026-12-02)
+
+Slice A2a of the organizations design (private_actors.md § Organizations, "The Union's turn"): the Union chooses an aim
+each year and takes one verb, Drive, Strike and Boycott press the country's firms, the firms' Workforce chain reaches
+back into the Union through one hook a site, the rivals' pressure reaches an organization's holdings, and the lockout's
+size discount fades with the years shut out. As for A1a and A1b, every reading needs **the debug host's build** (§ pa6
+S4 says how to make it and put `main` back), on `main` with A2a merged. The setups are the builder's
+(`/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/`, outside the repository, written by `make_setups.py` beside
+them), each given at `start`; each acts on the played country's labor organization and logs `TE_A2A` lines, a 0 printed
+as a literal and codes 1 yes / 2 no. A setup that calls a verb calls its effect directly, the price paid from Funds
+`pa7a2a_open` planted; the verb's own test (`can_<verb>`) is logged beside it, so a verb the turn would not take shows 2.
+
+**Session 1, as Britain**, on the soak's 1900 save (`te_qa_fixture_d5105e6304fc_d19000101`; its Union Militant at
+about 36): `python3 -m game_qa start --as GBR --save te_qa_fixture_d5105e6304fc_d19000101 --setup pa7a2a_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_read.txt --setup pa7a2a_open=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_open.txt --setup pa7a2a_harsh=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_harsh.txt --setup pa7a2a_drive=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_drive.txt --setup pa7a2a_strike=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_strike.txt --setup pa7a2a_strike_after=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_strike_after.txt --setup pa7a2a_boycott=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_boycott.txt --setup pa7a2a_turn=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_turn.txt --setup pa7a2a_hooks=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_hooks.txt --setup pa7a2a_under=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_under.txt --setup pa7a2a_shut=/home/jakef/src/.vic3te-wave/scratch/pa7/a2a/setups/pa7a2a_shut.txt`, then `advance 1`.
+The order in one game: 474 (`pa7a2a_read`, `pa7a2a_open`, `pa7a2a_turn`); `pa7a2a_harsh` (plants a harsh company town
+where Britain has none, `planted=1`); 475; 476, then `advance 31` and its second half; 477; 479; 480; 478 last (it
+takes the Union Underground). 481 takes a second session (six months of a strike). The page in the full-screen layout:
+`view set:com_open_window=te_systems_window then set:te_systems_window_tab=private_actors then
+set:te_systems_window_wide=yes`, the labor row's arrow; the firm's page from its own row.
+
+474. **The Union chooses an aim and takes one verb a year.** `run-setup pa7a2a_read`: `goal` one of 301, 302, 303,
+    304, 306 or 308 once it has had a turn (none before: no line on the page), the six pressures (`p_demand` 40 + 60 ×
+    `activism` with a most desired law; `p_recog` 50 unrecognized and out of government, else 0; `p_share` 10 a harsh
+    town, +20 for a labor law, +30 under the Strike entry; `p_defend` 0: no Paramilitary organization exists before
+    slice B), the five tests, `price` a quarter of a year's dues. `run-setup pa7a2a_open` (Militant, `org=50`, reach 1,
+    Funds 5000), then `run-setup pa7a2a_turn`: `goal` the highest pressure's (the held aim kept on a tie), and Funds less
+    the price of the first verb on the aim's list it can take (a quarter's dues for Drive, Strike and Boycott, half a
+    year's for Rally, a full campaign's for Campaign) (§ 21.4's lists: the Demand Campaign then Rally;
+    Recognition Rally; Growth Rally then Drive; Labor's Share Strike, Drive, Boycott; Resistance and Defend Its Own none
+    in this slice, Funds unchanged). The page's Organization section reads "Aim: <name>" under Kind, with its hover;
+    crop it for the owner.
+475. **Drive presses the harshest town, and its card names the Union.** `run-setup pa7a2a_drive`: `town_p_before`
+    then `town_p_after` 10 × reach higher (10 at reach 1, held to 30), `town_cut_after` the cut that pressure makes on the
+    town's ceiling (at most its ceiling less 10), `by_org=1`, `known=1`, Funds a quarter's dues lower; the ledger's
+    Recent on the country "organizes the workers at <firm>'s company town for £N: pressure 10 on its Ceiling". On the
+    firm's page, after its next quarter (or `advance 92`), the town's card reads "Under pressure from the organization of
+    the <movement>: Ceiling −N" and its hover "Pressure From Its Workers" with the pressure, the cut, the floor, the
+    wear and the fade. The owner looks at the card and the hover.
+476. **Strike raises the seat's Labor Peace for six months and slows its state.** `run-setup pa7a2a_strike`:
+    `labor_after` − `labor_before` = `seat_term` × `staff` × `factor` (20 × reach at the seat), `strike_until` six
+    months on, `strike_at=1`; in `debug.log` `TE_SELF_CHECK OK org_strike_seat` with the same figures (§ Self-checks);
+    the ledger's "calls a strike at the works of <firm> for £N, raising its Labor Peace pressure by 20, for six months".
+    Then `advance 31` and `run-setup pa7a2a_strike_after`: the state named, `modifier=1`, `st_pts` and `st_mult` (the
+    reach) as set, the firm's `seat_term` unchanged; the state's hover lists "Strike" at −5% throughput × the reach (the
+    owner looks). The firm's Workforce card shows the higher Labor Peace at its next quarter.
+477. **Boycott takes Standing and Connections from the town's firm.** At Militant (`pa7a2a_open`): `run-setup
+    pa7a2a_boycott`: `stand_after` and `conn_after` each `step` (5 × the open body's reach) below `stand_before` and
+    `conn_before`, never below 0; the ledger's "calls a boycott of <firm> for £N: its Standing and Connections −5 each".
+478. **Underground, the Drive is secret and its author unknown.** `run-setup pa7a2a_under` (last: it leaves the Union
+    Underground): `stage=3`, `reach` the network's (40 ÷ 50 = 0.8), `can_drive=1`, `town_p_after` 8 higher, `by_org=1`,
+    `known=2`; the ledger shows no line until the network is exposed (line 401 is written unknown), and the town's card
+    reads "Under pressure, author unknown". Where the session can expose the network (Open an Inquiry, then the turn's
+    roll), the line appears, the card names the Union, and its hover reads as in 475. Before the exposure the card's
+    hover opens "Pressure, Author Unknown" and names no firm (A2a's review). Where `pa7a2a_strike` runs after
+    `pa7a2a_under` instead, the struck state's hover lists "Strike" with "A secret strike committee has called out the
+    workers of a company seated in this state" (`te_pa_org_strike_secret`), and after an exposure, at the next month,
+    the description that names the labor movement's organization (`te_pa_org_strike`). The owner looks at both.
+479. **The firms' hooks reach the Union.** `run-setup pa7a2a_hooks` (each from one home firm): after `blood`,
+    Grievance 2 and outrage 10 above `hooks_before` (outrage held to 30); after `welfare`, `mild_until` twelve months on
+    and `hardship` 2 lower where it was 2 or more; after `troops`, Grievance 1 more, `repress` 5 more, Favor 5 lower. On
+    `main`'s own build (the debug host off) a hook does nothing: its first test is the host's switch. The review's
+    limits (A2a, the owner's rule of 2026-12-02 for Grievance): `run-setup pa7a2a_hooks` three times in the same month
+    adds Grievance 3 in all, not 2 + 1 + 2 + 1 + ... (bloodshed and Send Troops together at most 3 in twelve months;
+    outrage, repression and Favor still move each time), and a pledge broken in that month (Offer Terms on the
+    organization's page, then break them) still adds its 2; Arbitrate the same firm twice in a year (each time it is troubled) and the Union's
+    Favor-from-the-government rises 5 once, with no line for the second. With the Union frozen (its movement's uprising
+    begun), a hook changes nothing on it.
+480. **A mass Union shut out long enough reads a fringe's lockout.** `run-setup pa7a2a_shut`: `shut_years=17.5`,
+    `fade=0.5`, `shut_shown=17.5` and `lockout_after` above `lockout_before` by 25 × `activism` × (`support` ÷ 0.2,
+    at most 1) × 0.5, scaled by 1.5 if its group is marginalized; `in_gov=2` (in government the stamp resets at the
+    quarter and the term is 0). The row's militancy hover reads "Shut out of power: N, for 17 years"; before the fade
+    begins (under ten years) it reads as before, with no years. The owner looks at the hover. Then (the review's
+    change: a law passed, not one in enactment, resets the stamp) pass a law the labor movement approves of in the
+    console (`effect activate_law = law_type:law_right_to_associate` where it holds a worse one) right after
+    `pa7a2a_shut`, and `run-setup pa7a2a_read`: `shut_years=0` (the stamp set to the present by `te_pa_org_law_passed`,
+    from `on_law_activated`), where without the law it would read 17.5; a law in enactment alone leaves it there.
+481. **A strike's modifier ends with its mark.** A second session (the same start, `run-setup pa7a2a_open`, `run-setup
+    pa7a2a_harsh`, `run-setup pa7a2a_strike`), then `advance 200`: `run-setup pa7a2a_strike_after` reads
+    `mark=2` or `modifier=2` once the six months have run (the state pulse removes the modifier and the mark's
+    variables in the month the mark ends), `seat_term=0` and the firm's Labor Peace back by the term. With the rule
+    switched off mid-strike, the next month the state has no `te_pa_org_strike` (the teardown removes it from every
+    state on the list), and switched back on, the mark's months left resume (`te_pa_orgv_state_resume`). A third
+    variation (A2a's review): mid-strike, give the struck state to another country in the console
+    (`effect s:<state region>.region_state:<the country's tag> = { set_state_owner = c:<another tag> }`); at the next month the state has neither strike modifier and
+    no `te_pa_st_strike_*` variable, and at the Union's next quarter `strike_at=2` and it may strike again.
