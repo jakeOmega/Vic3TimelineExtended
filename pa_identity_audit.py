@@ -32,7 +32,9 @@ definition it can name. It fails on:
     their people's share or homeland either); `change_pop_culture`, `change_pop_religion`, `move_pop`,
     `move_partial_pop`, `kill_population*` or `create_mass_migration`; a change of a law of a group that acts by kind
     of people (`copy_laws` included, and a law the audit cannot read); or a modifier that acts by kind of people,
-    added, removed or carried by an entity it starts (below);
+    added, removed or carried by an entity it starts (below). A read of the action's own organization's people
+    that decides only its availability or price fails here too: the owner allowed it (below), and the reviewed list
+    holds that, not a rule;
 (c) in the organizations' own doing: a verb (the `te_pa_orgv_*` effects and what they reach) and every other of
     their effects a state action does not reach (their turn, a stage's change, the deed's verdict, a journal entry of
     theirs; #2262's review): an identity argument to `add_radicals*`, `add_loyalists*`, `kill_population*`,
@@ -95,16 +97,34 @@ reads elsewhere to act by kind (review of any new type: `acts_by_kind`'s words, 
 `modifier_type_definitions`); an ideology given to a character or a group, a diplomatic action, a building's methods
 changed later by the player.
 
+**Availability and price** (decided by the owner, 2026-12-02; held by the reviewed list since the coordinator's
+decision of the same day). The owner, asked "whether a government action may read an organization's own people when
+deciding only its availability or price, and never whom it affects": "I think this is fair to allow, I think." No
+rule tells such a read from one that targets: two break-it reviews of a rule for it (#2277) found 34 of 64 and then 63
+of 67 forbidden forms passing it (a read made in the clicked state, through `owner` or `root` of a foreign scope, in
+an existence test narrowed to one target, behind a call the text does not spell, through a name filled from a pop, in
+a reward in a price's place, in the AI's bookkeeping). The rule and the forms it pinned are kept on the branch
+`pa7-audit-avail-rule`. So the audit flags every such read under (b), and the coordinator, after reading it against
+AVAILABILITY_CHECKLIST, lists the flag in OWNER_ALLOWED with `decision = "availability_or_price"` and the owner's
+sentence quoted; a builder never adds an entry. test_pa_identity_audit.py pins the forms such an entry would be for.
+
+**Entities read whole** (#2277's reviews): a journal entry, a scripted button and a scripted progress bar an action
+starts are read whole (WHOLE_ENTITIES): its conditions, its `outcome` blocks, `current_value`, `is_progressing`, its
+button and bar (followed), and `scaling_modifiers_while_active`'s modifiers, all but its cosmetic fields. Reading only
+`immediate`, `effect` and `on_*` let an action start an entry whose 1.15 outcome or button acted by kind.
+
 No comment suppresses a flag (the design: `where=None`). A flag the owner has allowed is listed in OWNER_ALLOWED with their
-words and the date (the owner, 2026-12-02), and the report prints the list; `--strict` exits 1 on any other flag and
-on an entry that lacks a field or matches no live flag. A token scan of `common/`
+words, the decision it rests on (OWNER_DECISIONS) and the date (the owner, 2026-12-02), and the report prints the list
+with the checklist; `--strict` exits 1 on any other flag and on an entry that lacks a field, rests on no decision of
+the owner's or matches no live flag. A token scan of `common/`
 and `events/` that reads past a stray closing brace as the engine does (an unclosed brace is `mod_structure_audit`'s:
 the engine drops the rest of the file); culture and religion keys from `vanilla_parsed/` and the mod's own
 `common/cultures` and `common/religions`, discrimination traits and their groups likewise; the laws' groups from
 `vanilla_parsed/` and the mod's `common/laws`; the engine's identity triggers, effects and iterators by name (any
 outside the mod's `te_` names holding culture, religion, homeland, acceptance, discrimination or heritage).
 test_pa_identity_audit.py holds a fixture of each forbidden form and each allowed one, and every evasion its two
-reviews found.
+reviews found and the two #2277 reviews' batteries (`test_fixtures/pa_identity/review_forms.json`: X01 to X89, Y01 to
+Y67), none of which the audit lets pass.
 """
 from __future__ import annotations
 
@@ -330,8 +350,23 @@ ENTITY_STARTS = {
 ENTITY_VANILLA = {"journal_entries": "journal_entries.json", "decrees": "decrees.json",
                   "character_traits": "character_traits.json", "amendments": "amendments.json",
                   "interest_group_traits": "interest_group_traits.json", "buildings": "buildings.json",
-                  "production_methods": "pms.json", "institutions": "institutions.json"}
+                  "production_methods": "pms.json", "institutions": "institutions.json",
+                  "scripted_buttons": "scripted_buttons.json", "scripted_progress_bars": "scripted_progress_bars.json"}
 ENTITY_SCRIPT = re.compile(r"^(?:immediate|effect|on_[a-z_]+|modifiers_while_active)$")
+# A journal entry, a scripted button and a scripted progress bar an action starts are read whole (#2277's reviews): since
+# vanilla 1.15 a journal entry's ends are its `outcome` blocks (`trigger`, `effect`, `effect_all_involved`), what
+# decides them is its conditions (`possible`, `complete`, `fail`, `invalid` ...), `current_value`, `goal_add_value`,
+# `is_progressing`, its bar's progress and its buttons (`scripted_button`, `scripted_progress_bar`, each followed), and
+# `scaling_modifiers_while_active` adds modifiers as `modifiers_while_active` does. Reading only `immediate`, `effect`
+# and `on_*` let an action start an entry whose outcome or button acted by kind, or whose conditions read a people.
+# Only these cosmetic fields are left out.
+WHOLE_ENTITIES = ("journal_entries", "scripted_buttons", "scripted_progress_bars")
+ENTITY_COSMETIC = {"icon", "group", "name", "desc", "short_desc", "second_desc", "status_desc", "progress_desc",
+                   "activation_description", "how_tutorial", "why_tutorial", "map_color", "map_color_second",
+                   "map_tooltip", "widget", "highlight", "progress_texture", "glow_texture", "glow_line_texture",
+                   "background_texture", "left_icon", "right_icon", "marker", "tags"}
+# a journal entry's fields that name another entity it runs, in its scope
+ENTITY_LINKS = {"scripted_button": "scripted_buttons", "scripted_progress_bar": "scripted_progress_bars"}
 
 _TOKEN_RE = re.compile(r'"[^"\n]*"|[{}]|\?=|[<>!=]=?|[^\s{}<>!=?"]+')
 _OPS = {"=", "?=", "<", ">", "<=", ">=", "!="}
@@ -361,12 +396,36 @@ class Flag:
 # a marker beside the code is the easiest thing to add by habit. An allowed flag is listed here instead, one place the
 # report prints in full. Each entry is a dict of OWNER_ALLOWED_FIELDS: the flag's definition (or entity, `<type>:<name>`),
 # its rule's code, its file, a phrase of its message (`says`, so a new flag of the same rule in the same definition is
-# not let through with it), the reason in a sentence, the date (YYYY-MM-DD) and the owner's words that allowed it,
-# quoted. A listed flag is reported as reviewed and does not fail `--strict`; an entry without each field, without a
-# quoted sentence of the owner's and a date, or that matches no live flag, fails it (`Stale`), so no exemption lingers.
-# test_pa_identity_audit.py names the entries too (EXPECTED_OWNER_ALLOWED), so one is added on purpose, in both places.
+# not let through with it), the reason in a sentence, the owner's decision it rests on (`decision`, a key of
+# OWNER_DECISIONS), the date (YYYY-MM-DD) and the owner's words that allowed it, quoted (they must quote that
+# decision's sentence). A listed flag is reported as reviewed and does not fail `--strict`; an entry without each
+# field, without a quoted sentence of the owner's and a date, resting on no decision of theirs, or that matches no live
+# flag, fails it (`Stale`), so no exemption lingers. test_pa_identity_audit.py names the entries too
+# (EXPECTED_OWNER_ALLOWED), so one is added on purpose, in both places. The coordinator adds an entry, after reading
+# the flagged script against AVAILABILITY_CHECKLIST where it rests on `availability_or_price`; a builder never does.
 OWNER_ALLOWED: tuple[dict, ...] = ()
-OWNER_ALLOWED_FIELDS = ("definition", "rule", "file", "says", "reason", "date", "owner")
+OWNER_ALLOWED_FIELDS = ("definition", "rule", "file", "says", "reason", "decision", "date", "owner")
+# The owner's decisions an entry may rest on, each with the sentence of theirs the entry's `owner` quotes:
+# - a false positive marked as reviewed (the owner, 2026-12-02, the words above);
+# - a state action's read of its own organization's people that decides only its availability or price (the owner,
+#   2026-12-02, asked "whether a government action may read an organization's own people when deciding only its
+#   availability or price, and never whom it affects"). Held by this list, not by a rule, since the coordinator's
+#   decision of the same day: two break-it reviews of a rule for it (#2277) found 34 of 64 and then 63 of 67 forbidden
+#   forms passing; the rule and its pinned forms are kept on the branch `pa7-audit-avail-rule`.
+OWNER_DECISIONS = {
+    "reviewed_false_positive": "The false positives aren't terrible if we can mark them as reviewed",
+    "availability_or_price": "I think this is fair to allow, I think.",
+}
+# What the coordinator checks before an `availability_or_price` entry: what both reviews showed no audit can hold.
+AVAILABILITY_CHECKLIST = (
+    "The read decides availability or price for the action as a whole, never per target: an action offered only where "
+    "the people live is refused (the coordinator's reading of \"never whom it affects\").",
+    "A price is a cost, never a reward (the coordinator's reading of \"what it costs\"): authority given back, "
+    "legitimacy or approval gained, money or Favor received, a standing cost lifted are rewards.",
+    "An AI weight sized by the people is a bounded factor on a base, never 0 and never forcing the choice.",
+    "The read is of the acted-on organization's own movement, reached from the action's own scope.",
+    "It is not one piece of a pattern that works as a campaign against a people.",
+)
 _QUOTED = re.compile(r'["\u201c][^"\u201d]{12,}["\u201d]')
 _DATE = re.compile(r"^20\d\d-[01]\d-[0-3]\d$")
 
@@ -387,6 +446,12 @@ def reviewed_problems(entry: dict) -> list[str]:
         out.append("`date` is not YYYY-MM-DD")
     if isinstance(entry.get("owner"), str) and entry["owner"].strip() and not _QUOTED.search(entry["owner"]):
         out.append("`owner` quotes no sentence of the owner's")
+    decision = entry.get("decision")
+    if isinstance(decision, str) and decision.strip():
+        if decision not in OWNER_DECISIONS:
+            out.append(f"`decision` names none of the owner's decisions ({', '.join(OWNER_DECISIONS)})")
+        elif isinstance(entry.get("owner"), str) and OWNER_DECISIONS[decision] not in entry["owner"]:
+            out.append(f"`owner` does not quote the decision it rests on (`{decision}`)")
     return out
 
 
@@ -939,9 +1004,13 @@ class EntityTable:
         for k, (rel, node) in enumerate(copies, 1):
             ck = key if k == 1 else f"{key}#{k}"
             body = node.value if isinstance(node.value, list) else []
-            script = [c for c in body if c.key and ENTITY_SCRIPT.match(c.key)]
-            lines = [ln for c in body if c.key and "modifier" in c.key and c.key != "modifiers_while_active"
-                     and isinstance(c.value, list) for ln in _modifier_block_lines(c.value)]
+            if etype in WHOLE_ENTITIES:
+                script = [c for c in body if c.key and c.key not in ENTITY_COSMETIC]
+            else:
+                script = [c for c in body if c.key and ENTITY_SCRIPT.match(c.key)]
+            lines = [ln for c in body if c.key and "modifier" in c.key and c.key not in (
+                "modifiers_while_active", "scaling_modifiers_while_active")
+                and isinstance(c.value, list) for ln in _modifier_block_lines(c.value)]
             if etype == "buildings":
                 lines += self._building_pm_lines(body)
             self.defs[ck] = ("entity", rel, Node(key, "=", script, node.line))
@@ -1135,18 +1204,25 @@ def reach(defs, roots, *, vanilla: set[str] = frozenset(), patterns: dict | None
         body = node.value
         nodes = body if isinstance(body, list) else [Node("value", "=", body, node.line)]
         for n, _anc in walk(nodes):
-            # an event's, a button's or a journal entry's own fields (`hidden = yes`, `can_revolution_inherit = yes`,
-            # `complete = { NOT = { ... } }`) are not calls; what their blocks hold is
-            field = not _anc and _kind in ("event", "sgui", "je")
+            # an event's, a button's, a journal entry's or a started entity's own fields (`hidden = yes`,
+            # `can_revolution_inherit = yes`, `complete = { NOT = { ... } }`) are not calls; what their blocks hold is
+            field = not _anc and _kind in ("event", "sgui", "je", "entity")
             for ev in _event_ids(n):
                 ev2 = _subst(ev, argd)
                 if "$" not in ev2 and ev2 not in events:
                     unresolved(name, rel, n.line, site,
                                f"fires `{ev2}`, an event the mod does not define: the snapshot holds no events, so "
                                "what it does cannot be read")
-            if entities is not None and n.key in ENTITY_STARTS:
-                etype = ENTITY_STARTS[n.key][0]
-                for ent in _entity_names(n, argd):
+            if entities is not None and (n.key in ENTITY_STARTS or (
+                    _kind == "entity" and not _anc and n.key in ENTITY_LINKS and isinstance(n.value, str))):
+                if n.key in ENTITY_STARTS:
+                    etype = ENTITY_STARTS[n.key][0]
+                    ents = _entity_names(n, argd)
+                else:
+                    # a journal entry's button or progress bar: started with it, in its scope
+                    etype = ENTITY_LINKS[n.key]
+                    ents = [_subst(n.value, argd)]
+                for ent in ents:
                     ekey = entities.ensure(etype, ent) if ent else None
                     if ekey is None:
                         what = f"`{ent}`, which neither the mod nor the snapshot defines" if ent else \
@@ -1563,6 +1639,9 @@ def _modifier_calls(node: Node) -> list[tuple[Node, str | None]]:
         if n.key == "modifiers_while_active" and isinstance(n.value, list):
             # a journal entry's: each bare name a static modifier it adds while it runs
             out.extend((n, c.value) for c in n.value if c.key is None and isinstance(c.value, str))
+        elif n.key == "scaling_modifiers_while_active" and isinstance(n.value, list):
+            # vanilla 1.15's declared modifiers: `modifier = <name>` at the strength its `value` reads (#2277's review)
+            out.extend((n, c.value) for c in n.value if c.key == "modifier" and isinstance(c.value, str))
         elif n.key in MODIFIER_EFFECTS or n.key in KIND_MODIFIER_EFFECTS or n.key in REMOVE_MODIFIER_EFFECTS:
             if isinstance(n.value, str):
                 out.append((n, n.value))
@@ -1971,7 +2050,15 @@ def render_report(result: AuditResult, reviewed: tuple[dict, ...] | None = None)
            "Generated by `pa_identity_audit.py` on every reload; do not edit by hand. Organizations' verbs may select "
            "by acceptance status; nothing may select by a named culture or religion (the organizations design "
            "§ 13.4). No comment suppresses a flag: a flag the owner has allowed is listed in the module's `OWNER_ALLOWED`, "
-           "with the owner's words, and printed below.", "", "## Flags", ""]
+           "with the owner's words and the decision it rests on, and printed below.", "",
+           "A state action's read of its own organization's people that decides only its availability or price was "
+           "decided by the owner, 2026-12-02 (\"I think this is fair to allow, I think.\"), and is held by this list "
+           "since the coordinator's decision of the same day, not by a rule: the audit flags every such read, and the "
+           "coordinator lists one after reading it against the checklist below (`AVAILABILITY_CHECKLIST`). Two "
+           "break-it reviews of a rule for it found 34 of 64 and then 63 of 67 forbidden forms passing; it is kept on "
+           "the branch `pa7-audit-avail-rule`.", ""]
+    out += [f"{i}. {c}" for i, c in enumerate(AVAILABILITY_CHECKLIST, 1)]
+    out += ["", "## Flags", ""]
     if not result.unreviewed:
         out += ["_None._", ""]
     for f in result.unreviewed:
@@ -1981,7 +2068,7 @@ def render_report(result: AuditResult, reviewed: tuple[dict, ...] | None = None)
         out += ["_None._", ""]
     for e in entries:
         out.append(f"- `{e.get('file')}` — `{e.get('definition')}` — [{e.get('rule')}] \"{e.get('says')}\": "
-                   f"{e.get('reason')} **{e.get('date')}**, the owner: {e.get('owner')}")
+                   f"{e.get('reason')} (`{e.get('decision')}`) **{e.get('date')}**, the owner: {e.get('owner')}")
     if result.stale:
         out += ["", "### Entries that fail", ""]
         out += [f"- {t.tag}" for t in result.stale]

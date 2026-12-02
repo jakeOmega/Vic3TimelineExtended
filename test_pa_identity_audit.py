@@ -20,6 +20,7 @@ Run: .venv/bin/python -m pytest test_pa_identity_audit.py -q
 """
 
 import functools
+import json
 import tempfile
 import time
 import unittest
@@ -605,8 +606,60 @@ ALLOWED_FIXTURE = {"common/scripted_effects/rd_effects.txt":
                     "te_pa_osa_rd = { every_scope_state = { limit = { is_homeland = scope:x } } }\n"}
 ALLOWED_ENTRY = {
     "definition": "te_pa_osa_rd", "rule": "b_arg", "file": "common/scripted_effects/rd_effects.txt",
-    "says": "`is_homeland`", "reason": "A fixture: the mechanics of the reviewed list.", "date": "2026-12-02",
+    "says": "`is_homeland`", "reason": "A fixture: the mechanics of the reviewed list.",
+    "decision": "reviewed_false_positive", "date": "2026-12-02",
     "owner": "The owner, 2026-12-02: \"The false positives aren't terrible if we can mark them as reviewed.\"",
+}
+# An entry resting on the owner's decision on availability and price: it quotes that sentence.
+AVAILABILITY_ENTRY = {
+    **ALLOWED_ENTRY, "decision": "availability_or_price",
+    "reason": "A fixture: a read of the organization's people that decides only the action's availability.",
+    "owner": "The owner, 2026-12-02, asked whether a government action may read an organization's own people when "
+             "deciding only its availability or price: \"I think this is fair to allow, I think.\"",
+}
+
+# The two #2277 reviews' batteries and the first build's forms (2026-12-02), as data: `fails` must flag, the kept
+# hardening's forms with their exact flags; `owner_allowed` reads the people for availability or price, the forms an
+# OWNER_ALLOWED entry resting on `availability_or_price` would be for; `no_people` reads none and passes.
+REVIEW_FORMS = json.loads((ROOT / "test_fixtures" / "pa_identity" / "review_forms.json").read_text(encoding="utf-8"))
+# A started journal entry, button and progress bar that read no people, beside the forms reading one whole now fails.
+WHOLE_ENTITY_USES = {
+    "E1": {
+        "common/journal_entries/e1.txt": """
+je_te_pa_e1_talks = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_internal_affairs
+	scripted_button = te_pa_e1_offer
+	possible = { has_variable = te_pa_e1_talking }
+	complete = { scope:journal_entry = { is_goal_complete = yes } }
+	fail = { NOT = { has_variable = te_pa_e1_talking } }
+	current_value = { value = scope:journal_entry.var:te_pa_e1_rounds }
+	goal_add_value = { value = 6 }
+	outcome = {
+		trigger = { scope:journal_entry = { is_goal_complete = yes } }
+		effect = { remove_variable = te_pa_e1_talking add_modifier = { name = te_pa_e1_calm days = 365 } }
+	}
+	weight = 100
+}
+""",
+        "common/scripted_buttons/e1.txt": """
+te_pa_e1_offer = {
+	name = "te_pa_e1_offer"
+	desc = "te_pa_e1_offer_desc"
+	visible = { has_variable = te_pa_e1_talking }
+	possible = { treasury >= 1000 }
+	effect = { add_treasury = -1000 add_modifier = { name = te_pa_e1_calm days = 180 } }
+	ai_chance = { value = 10 }
+}
+""",
+        "common/static_modifiers/e1.txt": "te_pa_e1_calm = { icon = gfx/x.dds country_bureaucracy_add = 10 }\n",
+        "common/scripted_effects/e1.txt": """
+te_pa_osa_e1_open = { scope:te_pa_home = { set_variable = te_pa_e1_talking add_journal_entry = { type = je_te_pa_e1_talks } } }
+""",
+        "common/scripted_guis/e1.txt": """
+te_pa_osa_e1_sgui = { scope = country effect = { te_pa_osa_e1_open = yes } }
+""",
+    },
 }
 
 
@@ -861,9 +914,82 @@ class ReviewedListTest(unittest.TestCase):
                 self.assertEqual(result.exemptions, [], "a broken entry allows nothing")
                 self.assertTrue(result.failed)
 
+    def test_an_entry_rests_on_one_of_the_owners_decisions_and_quotes_it(self):
+        """The coordinator's decision of 2026-12-02: the owner's decision on availability and price is held by this list,
+        each entry naming the decision it rests on and quoting its sentence."""
+        self.assertEqual(set(audit_mod.OWNER_DECISIONS), {"reviewed_false_positive", "availability_or_price"})
+        self.assertEqual(audit_mod.OWNER_DECISIONS["availability_or_price"], "I think this is fair to allow, I think.")
+        self.assertEqual(audit_mod.reviewed_problems(AVAILABILITY_ENTRY), [])
+        result = self.run_with((AVAILABILITY_ENTRY,))
+        self.assertEqual([(f.definition, f.rule) for f in result.exemptions], [("te_pa_osa_rd", "b_arg")])
+        self.assertFalse(result.failed)
+        report = audit_mod.render_report(result, (AVAILABILITY_ENTRY,))
+        self.assertIn("availability_or_price", report)
+        for item in audit_mod.AVAILABILITY_CHECKLIST:
+            self.assertIn(item, report, "the report prints the checklist the coordinator applies")
+        for broken in ({**AVAILABILITY_ENTRY, "decision": "the coordinator agreed"},
+                       {**AVAILABILITY_ENTRY, "decision": "reviewed_false_positive"},
+                       {**ALLOWED_ENTRY, "decision": "availability_or_price"}):
+            with self.subTest(decision=broken["decision"], owner=broken["owner"][:40]):
+                self.assertNotEqual(audit_mod.reviewed_problems(broken), [])
+                self.assertTrue(self.run_with((broken,)).failed)
+
     def test_the_report_prints_the_list(self):
         text = (ROOT / "docs" / "engine" / "pa_identity_report.md").read_text(encoding="utf-8")
         self.assertIn("## Reviewed: the owner's allowances (`OWNER_ALLOWED`)", text)
+
+
+def form_flags(form: dict) -> set:
+    return flags_of({**REVIEW_FORMS["stubs"][form["stubs"]], **form["files"]})
+
+
+class ReviewFormsTest(unittest.TestCase):
+    """#2277's two break-it reviews (2026-12-02) wrote their forms against a rule that let a state action read its
+    organization's people for availability or price; the coordinator withdrew the rule the same day (it is kept on the
+    branch `pa7-audit-avail-rule`) and the owner's decision is held by the reviewed list. The forms stay as data."""
+
+    def test_no_form_of_the_reviews_passes(self):
+        """Most fail as plain rule (b) or (a); those the kept hardening catches (a started entity read whole) fail with
+        their pinned flags."""
+        forms = {k: f for k, f in REVIEW_FORMS["forms"].items() if f["group"] == "fails"}
+        self.assertGreater(len(forms), 120)
+        for cid, form in forms.items():
+            with self.subTest(cid):
+                got = form_flags(form)
+                self.assertNotEqual(got, set(), f"{cid}: {form['desc']}")
+                if "flags" in form:
+                    self.assertEqual(got, {tuple(x) for x in form["flags"]})
+                if "flagged_definitions" in form:
+                    self.assertEqual({d for d, _r in got}, set(form["flagged_definitions"]))
+
+    def test_the_forms_an_owner_allowed_entry_would_be_for(self):
+        """Each reads the acted-on organization's own people where it decides only the action's availability or price
+        (the owner's decision of 2026-12-02): the audit flags it, and an entry resting on `availability_or_price`,
+        added by the coordinator against AVAILABILITY_CHECKLIST, is what would let it through."""
+        forms = {k: f for k, f in REVIEW_FORMS["forms"].items() if f["group"] == "owner_allowed"}
+        self.assertGreater(len(forms), 25)
+        for cid, form in forms.items():
+            with self.subTest(cid):
+                got = form_flags(form)
+                self.assertNotEqual(got, set(), f"{cid}: {form['desc']}")
+                if "flagged_definitions" in form:
+                    self.assertEqual({d for d, _r in got}, set(form["flagged_definitions"]))
+
+    def test_a_form_that_reads_no_people_passes(self):
+        for cid, form in REVIEW_FORMS["forms"].items():
+            if form["group"] == "no_people":
+                with self.subTest(cid):
+                    self.assertEqual(form_flags(form), set(), form["note"])
+
+    def test_a_started_entity_is_read_whole(self):
+        """A journal entry, scripted button and progress bar an action starts: their conditions, outcomes, values and
+        declared modifiers are read; one that reads no people passes."""
+        self.assertEqual(audit_mod.WHOLE_ENTITIES, ("journal_entries", "scripted_buttons", "scripted_progress_bars"))
+        self.assertEqual(audit_mod.ENTITY_LINKS, {"scripted_button": "scripted_buttons",
+                                                  "scripted_progress_bar": "scripted_progress_bars"})
+        for cid, files in WHOLE_ENTITY_USES.items():
+            with self.subTest(cid):
+                self.assertEqual(flags_of(files), set())
 
 
 class RepositoryTest(unittest.TestCase):
