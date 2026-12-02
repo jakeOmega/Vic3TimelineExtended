@@ -1592,6 +1592,7 @@ one brings you back to the fleet.
 | Go | Sends the fleet to the destination chosen. It can't leave while it refits, when it is all but destroyed (below the minimum strength), when its propellant doesn't cover this month's trip (leaving Earth outside a launch window takes more), from Earth while Earth is blockaded or your launch site occupied, or without a Space Command (below). You can choose a destination before it can leave, and Fleet Destination says what holds it back |
 | Transfer | Opens a window to move ships and marines into a new fleet, or into another of your fleets at the same location. Each role and the marines start at half; − and + change an amount by 1, with Shift, Ctrl and Alt by 10, 100 and 1,000, and a right-click sets none or all. The marines stay within what the assault carriers on each side can hold, so moving carriers can change them too. Ships moved into another fleet give it the slower drive and the lower share of propellant and supply; moving all of a fleet merges the two |
 | Stance | Avoid, Hit and Run, Engage or Fight to the Last: whom the fleet fights and when it breaks off, from the next week (see [Battles in space](#battles-in-space)). On the card one button shows the stance and a click sets the next, while the fleet flies and where its posture buttons show; in the Fleets window a button for each, always. A new fleet engages |
+| Pursue | In the Fleets window only, under the stances: whether the fleet keeps fighting an enemy fleet that breaks off, if it is faster (see [Battles in space](#battles-in-space)). A click turns it on or off, from the next week; a new fleet's is off |
 | Land, Embark | Each opens Marines: your colonies at the fleet's location, with your marines at each and Due where a garrison you ordered waits for them, and an amount, which starts at every marine aboard for Land and at the room aboard for Embark (− and + as in Transfer). Land on a row puts up to that many of the marines aboard at that colony; Embark takes up to that many of yours there back aboard, as many as the carriers hold. The window stays open, so you can split the marines between colonies. At Earth, your colonies on the Moon | <!-- style: allow ai-vocab -->
 
 Your fleets take orders only while you have a Space Command level in a state
@@ -1653,13 +1654,27 @@ caught again the next week. Two equal fleets that engage both break; at two to
 one the weaker breaks, having cost the stronger about a tenth of its strength.
 Two that fight to the last can fight on into the next week.
 
+A fleet with Pursue on doesn't let a broken enemy fleet go if it is faster: a
+better drive, or rapid response alone on the same drive, at Earth as anywhere.
+It keeps fighting the broken fleet until that fleet is destroyed or the
+pursuer breaks off itself, while it goes on fighting the enemy fleets that
+haven't broken. The fleeing fleet fires back at three-quarters of its fire, so
+a pursuit costs the pursuer little: at two to one, it runs the enemy fleet down
+for about another fortieth of its strength. A fleet no faster than the broken
+one can't follow it, and a fleet set to Avoid never pursues, though it keeps
+the order for when it engages. Turn Pursue on where your drives are better and
+you expect to win; leave it off where your fleet would only follow a faster
+fleet into a long fight. A fleet that fights to the last never breaks, so it is
+never pursued.
+
 Fleet Destination's Battle column and the warnings of an enemy fleet on its way
 give Space Command's forecast: your fleets there and on their way, with the
 fleets of any country at war with an enemy that has fleets there, against the enemy's, each by
 strength times fire, Orbital Battlestations counted at Earth. It reads Clear win,
 Costly win, Defeat or Rout, and the column's hover gives the strengths and what
-the winner would lose if both sides engage. It leaves out the batteries and each
-fleet's stance, and the column is worked out when Fleet Destination opens.
+the winner would lose if both sides engage. It leaves out the batteries, each
+fleet's stance and pursuit, so a fleet that breaks can lose more than it shows
+to a faster enemy with Pursue on; the column is worked out when Fleet Destination opens.
 
 Posture decides what a fleet does to the colonies there, set by the four posture
 buttons under its orders. The one in force is lit, and one the fleet can't take
@@ -1849,7 +1864,8 @@ strongest free fleet if it would win alone, else its free fleets that can reach
 it, strongest first, until together they would win, else none; while an enemy
 fleet is at Earth or on its way, its fleets at Earth stay home. In a battle an AI engages where its
 fleets' and its friends' strength times fire is at least the enemy's there, and avoids
-otherwise; it uses only those two stances, and without a Space Command its fleets keep the one they had. At war,
+otherwise; it uses only those two stances. It turns Pursue on where that strength times fire is at least three
+times the enemy's, the forecast's Clear win, and off otherwise, and without a Space Command its fleets keep the stance and the Pursue they had. At war,
 once a month, an AI sends one fleet from a dock to the nearest enemy location
 within a year's flight, when the fleet is at least half again as strong as the
 enemy's fleets and its colonies' Defenses there and can fly home again or dock

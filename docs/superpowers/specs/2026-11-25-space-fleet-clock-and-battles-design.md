@@ -182,3 +182,43 @@ A friend of a power at a location is another fleet power at peace with it and at
 ### 5.5 Checks
 
 Tests in `test_space_fleet_battle.py`: each stance's break (Hit and Run and a caught Avoid at about 73 of 100, Fight to the Last never, destroyed rather than break when it loses, two that never break reaching the ceiling with no BROKEN), the card's step and the page's set; the retreat from a Spaceport home, and staying with nowhere else; friends engaging together, the enemy seeing them together, a power at peace with all no friend, the defence counting a friend there; the forecast's tiers and losses, the popup counting this fleet and friends, the alert with nothing of ours. In game (the play-test list's step 12): the buttons' fit, the column, the alerts' sentence.
+
+## 6. Pursuit (issue #2075)
+
+The owner, 2026-11-25: "a fleet with better drives should be able to pursue and attack an enemy until completely destroyed, even if it tries to flee, but it shouldn't be forced to do so." The rules below are the owner's answers of 2026-12-02, as the coordinator relayed them, and the decisions made in building it.
+
+### 6.1 The order
+
+- **Pursue** is an order of its own beside the stance (`sr_fl_<n>_pursue`, set or absent), off for a new fleet and for every fleet in a save from before it. It is set on the Fleets window's page, under the four stances (`te_sr_pursue_toggle`, 180 wide as a stance button: "Pursue: On" or "Pursue: Off", a click the other, `sr_fleet_pursue_sgui`), not on the card, whose orders line is full. Only with a Space Command, as the stance.
+- **Avoid.** Any stance but Avoid may pursue. The toggle stays clickable under Avoid and does nothing while the fleet avoids (`sr_bt_set_stance` sets `bt_pur` only for a fleet that engages); its hover says so. Decision: the order is kept apart from the stance, so a player can set it before leaving Avoid and keep it across a change of stance, and a greyed toggle under Avoid would read as an order lost.
+- **The slot's life.** Pursue is one of `SLOT_VARS`, so `sr_fl_clear_at` clears it with the stance: a new fleet and the new fleet of a transfer start with it off; a fleet merged into another (`sr_fl_transfer_into`) leaves the receiving fleet's order as it was, as its stance; a revolution's winner inherits it, a country variable; switching the rule off leaves it inert, as the stance.
+
+### 6.2 The battle
+
+- **A broken fleet stays in the battle** (`sr_fl_bt_apply_at` no longer removes `bt_in` when it breaks), as a target: § 2.3's pair rule holds while neither of two fleets is broken; once one is, the two are paired only while the other **pursues** it: Pursue on, engaging, not broken itself, and **strictly faster** (`bt_pace`, the drive, +1 for a fleet of rapid response alone). Being tied no longer counts once a fleet is broken, at Earth too: there being tied decides only whether a fleet is caught when the battle starts (owner's rule 5). Two broken fleets never fight. A fleet no faster than the broken one can't follow it.
+- **The steps go on** while any pair is left: until the broken fleet is destroyed (below `sr_fl_minimum_strength`), the pursuer breaks, no pursuer is left, or the ceiling (`sr_bt_max_steps`, 60). A broken fleet that no enemy pursues is paired with nothing, so a step that finds no pair ends the battle as before; only then does a broken fleet that survived leave (§ 5.2).
+- **The pursued fleet's fire** is `sr_bt_pursued_fire`, 0.75 of its fire (`sr_fl_bt_snap_at`), and it fires only at its pursuers. The owner: "Three-quarters, pursuit is cheaper than a regular battle, but given the losses are nonlinear, I think we should still give most of the fire to the fleeing fleet".
+- **Pairs are per fleet**: a pursuer goes on fighting the enemy fleets that haven't broken, its fire shared among its pairs by strength as before.
+- **Fight to the Last** keeps nothing back (`bt_keep` 0), never breaks, and so is never pursued.
+- **The Orbital Battlestation** never pursues (`sr_fl_bs_bt_pur` 0, pace 0).
+- **Counting.** A fleet run down (broken, then destroyed in pursuit) counts once among the battle's ends, when it broke; its destruction adds to `sr_bt_run_down` instead, and its `bt_broke` is cleared so it doesn't try to leave. Its strength lost is in `sr_bt_lost` as any other, so war support's rout (a side's force there destroyed outright) follows from it.
+- **Cost.** Pursuit costs the pursuer nothing beyond the fire it takes (rule 6, the coordinator's default, for the owner to change: a propellant or supply charge would be the obvious one).
+- **Examples** (Mars, warships alone, A faster with Pursue on, B on Engage): 200 against 100, B breaks at 43 after 6 steps and A runs it down in 5 more, at 172 against the 177 it keeps without pursuing; 150 against 100, 16 steps against 8, A at 112 against 120; 120 against 100, 24 steps against 10, A at 69 against 82. At 101 against 100 both break in the same step, and neither pursues.
+
+### 6.3 The AI
+
+With a Space Command, `sr_bt_ai_choose` sets Pursue on where its side's strength × fire is at least `sr_fc_clear` (3) times the enemy's, the same products its engage test sums and the forecast's clear win, and off otherwise (`sr_fl_bt_ai_at`, before the stance is read into the battle). Whether a fleet is faster than a broken enemy is the pair rule's, fleet by fleet. Without a Space Command its fleets keep the order they had, as their stance.
+
+### 6.4 The panel and the forecast
+
+The forecast's arithmetic is unchanged: it reckons the loser's loss at its break. Its hover (`je_space_race_widget_fc_<loc>_tt`) gains a line, `sr_fc_pursuit_note`: a fleet that breaks off can be pursued by a faster enemy fleet with Pursue on, and lose more than the hover shows. The battle report (`.101`) is unchanged: a "destroyed in pursuit" line needs a figure kept per power, a note for it, an `if` in the event and a clear in its after block, more than one line; left for a follow-up.
+
+### 6.5 Self-checks
+
+- `fleet_battle`'s BROKEN keeps its rule: units still paired at the ceiling that could break, with fire at least half their strength. A pursued fleet counts at the fire it fires, three-quarters, so a pursuit the ceiling cuts short is BROKEN only where the fire is real.
+- `fleet_pursuit`, OK only, once a game: the first battle in which a broken fleet was run down inside the ceiling (`sr_bt_pursuit_check`). There is no BROKEN of its own: the engine fact pursuit rests on (a broken fleet kept in the loop as a target) shows as this OK, and a pursuit with real fire that the ceiling cuts short is `fleet_battle`'s BROKEN.
+- Found on the way: `sr_fl_bt_count_at` counted the pair mark of a fleet that had left the battle (`sr_bt_engaged` resets it only for a unit still in), so once every fleet had broken or been destroyed beside two Orbital Battlestations, they went on exchanging full steps to the ceiling rather than stop (§ 2.11's rule). It now asks the fleet be in.
+
+### 6.6 Checks
+
+Tests in `test_space_fleet_battle.py` (`PursuitTest`, `PursuitCeilingTest`): a faster pursuer runs a broken fleet down inside the ceiling (no retreat, counted once, war support's rout, the OK logged); Pursue off lets it go; an equal or slower pace can't follow; rapid response alone is a drive ahead; Avoid never pursues; Fight to the Last is never pursued; at Earth a slower engager doesn't pursue and a faster one does; one step by hand, the pursued fleet's fire at 0.75 and the pursuer's fire shared with an unbroken enemy; two broken fleets never fight; the AI on at R 4 and off at R 2.25, and keeping its order without a Space Command; the toggle and its gate; the forecast's hover line; a ceiling pursuit at reduced fire with no BROKEN and one with real fire BROKEN; the pair mark of a fleet gone. `test_space_fleet_window.py`: the page's toggle, its slot and its width. In game (the play-test list's items 23 and 24): the toggle's fit under the stances, and a pursuit seen.
