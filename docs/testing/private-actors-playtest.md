@@ -2614,7 +2614,14 @@ are fine; the scripted-effect count does not change):
     pulse let every record go without a mirror write and cleared every mirror of a type no longer hosted. The tab's
     Movements section is gone, and the firms read as before. A session for reading only: a save made on the debug
     build leaves the records' other fields on its live movements once the host is off, so it is never one to play
-    on (private_actors.md § The Movement Host).
+    on (private_actors.md § The Movement Host). **Read on 2026-12-02** (session of 06:43, plain `main` at `479d1016d`
+    with the debug switch 0, as Denmark, on the soak's 1900 save `te_qa_fixture_d5105e6304fc_d19000101`): `rule=1`,
+    `debug=2`, `movements=12`, `hosted=0`, `actors=0`, `unhosted=0`, `bare=0`, `ma_rows=0`, `mirrors=0`, `waiting=0`,
+    `mirror_match=0`: the first pulse let every record go and cleared every mirror. A1a's read on the same game:
+    `organizations=0`, `other_actors=0`, and `record=2` for Denmark's labor movement, which still carries its old
+    fields (`stage=3`, `cell=5.00`, `mil=60.50`, `named=1`), as § The Movement Host says a save made on the debug
+    build does. Not read: the tab on `main` (not opened), so the Movements section's absence and the firms' rows are
+    unseen. Passed but for the tab.
 452. **Disbanding and re-forming for real, and a revolution.** In the soak's log and report: 6c's "Disbanded,
     waiting" and "Re-formed" above 0 (the on-action `te_pa_movement_disbanded` ran, and a later movement of the type
     took its record back), `ma_mirror_round_trip` OK (item 449's reading, on a real disbanding), and, where an
@@ -2632,7 +2639,14 @@ are fine; the scripted-effect count does not change):
     click it again: five. Full screen (`set:te_systems_window_wide=yes`): the same at the foot of column 1. A row's
     hovers and arrow read as item 440's; its arrow opens the movement's page (item 441's), with its figures after 64
     years: Funds held to its cap, Connections, Standing and Favor where they stood, its tallies, and Recent. The
-    owner looks at both pictures. `stop`.
+    owner looks at both pictures. `stop`. **Read on 2026-12-02** (run `20261202T133143Z`, the debug host's build of
+    `main` at `479d1016d`, as Britain, the soak's 1900 save; pictures in the run folder under
+    `/mnt/d/vic3_qa_backups/runs/`): the Movements section shows its count (8), five rows and "Show All", with Firms
+    below in reach (`crop_05_movements_narrow.png`, narrow; `shot_33.png`, full screen, at the foot of column 1).
+    "Show All" in the full-screen layout drew all eight rows and the button read "Show Fewer" (`shot_46.png`). In the
+    full-screen layout a row's arrow opened the page (item 457's `crop_39_page_union.png`). Not read: the click back
+    to five rows; the arrow in the narrow layout (the harness's console covers the left fifth of the screen even when
+    see-through). Passed but for the click back.
 
 ### Organizations A1a: an organization's identity, militancy, stages and holdings (items 454 to 458; 2026-12-01)
 
@@ -2707,7 +2721,22 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     (Moderate white, Militant yellow, Underground gold, Armed red) over "Militancy N". Hover the stage (the line it moves up at, and the one it moves down below) and
     the militancy (the eighteen terms by name, "Together" equal to N). Click the row's arrow: the page's Organization
     section (name, kind "Union", stage and militancy cells) and Holdings (Union locals with a figure; Secret cells and
-    the Workers' militia "Hidden" or none at Moderate). The owner looks at both pictures.
+    the Workers' militia "Hidden" or none at Moderate). The owner looks at both pictures. **Read on 2026-12-02** (run
+    `20261202T133143Z`, item 453's session): the labor row reads "British Union of Tr …", cut with an ellipsis in
+    the narrow layout and in the full-screen one (item 468), over "Labor Movement", and "Militant" in yellow over
+    "Militancy 36" (`crop_05_movements_narrow.png`). The militancy hover lists the eighteen terms by name with
+    "Together 36.5, held to 0 to 100" under "Militancy: 36 of 100" (`crop_14_hover_militancy.png`: Its kind 10.0, Its
+    voice's temperament 10.0, Its voice's ideology 3.0, Shut out of power 9.1, Repression 5.0, Favor -0.5, the rest
+    0.0); the terms that raise militancy were drawn green and the one that lowers it red (item 469). The name's hover:
+    "The Union of Trades" in bold, then "The organization of the Labor Movement: its members, offices and leaders, who
+    decide how far outside the law the movement goes." (`crop_18_hover_name.png`). The page
+    (`crop_39_page_union.png`): "Labor Movement", Posture: Restrained, Voice: William Fothergill, Condition: Steady,
+    Support: 9.0%, Grievance: 0.0; Organization: "Name: British Union of Trades", "Kind: Union", "Stage: Militant",
+    "Militancy: 36"; Holdings: "Union locals: 57 of 50, -5 a year" (item 470), "Secret cells: a secret, its strength
+    unknown", "Workers' militia: a secret, its strength unknown"; Funds £153K, Dues £21.8K, Upkeep £1.03K,
+    Connections 21, Standing 50, Favor 5; Recent: "The Union of Trades grows militant, and strikes and marches in open
+    defiance (militancy 45)". Not read: the stage's hover (cropped as `crop_16_hover_stage.png`, its text not read).
+    Passed but for the stage's hover and the name's ellipsis.
 458. **A forced stage change writes its line and moves the holdings.** In the same session, `run-setup
     pa7a1a_force` (what a ban does at the next quarter: `te_pa_org_stage_set` TO 3 WHY 2): `before` the stage (1 or 2)
     and the three holdings; `after` `stage=3`, `org=0`, `cell` the most of 5, its strength before and half of `org`
@@ -2716,7 +2745,18 @@ with a 0 printed as a literal and codes 1 yes / 2 no. `check_terms.py` beside th
     the organization. `advance 1`, then `run-setup pa7a1a_back` (TO 2 WHY 5): `after` `stage=2`, `org` half the cells
     before or 10, the larger (its seed), `cell` halved, `ledger_verb=364`, `ledger_why=5`; the feed's notice (good), "… comes out
     of hiding". Each writes a `TE_ORG_STAGE` line (`why=2`, then `why=5`) while the game has logged fewer than 200.
-    `stop`.
+    `stop`. **Read on 2026-12-02** (run `20261202T133143Z`, item 453's session): `pa7a1a_force`: before `stage=2
+    org=57.50 cell=0 arm=0`; after `stage=3 org=0 cell=28.75 arm=0`, `stage_month=22801` = `now`, `ledger_verb=361`,
+    `ledger_why=2`, `ledger_named=1`; `TE_ORG_STAGE n=22 type=21 country=GBR arch=1 from=2 to=3 why=2 mil=36.5 up_n=0
+    down_n=0 line_up=55 line_down=20 org=57.5>0.0 cell=0.0>28.7 arm=0.0>0.0`. Recent's first line then read "The
+    Union of Trades goes underground (banned; militancy 36)" (`crop_42_page_after_force.png`). The page's
+    Organization and Holdings cells still showed Militant and the locals at 57 until the next row sync: the setup
+    calls `te_pa_org_stage_set` alone and syncs no row (item 471). After `advance 1` (the quarter's step fell on that
+    day) the row read "Undergro…", cut, in gold (`shot_46.png`, item 468). `pa7a1a_back`: before `stage=3 org=0
+    cell=27.50`; after `stage=2 org=13.75 cell=13.75`, `ledger_verb=364`, `ledger_why=5`, `ledger_named=1`;
+    `TE_ORG_STAGE n=23 type=21 country=GBR arch=1 from=3 to=2 why=5 … org=0.0>13.7 cell=27.5>13.7`. Every figure is
+    the rule's (the cells the larger of 5, 0 and half of 57.5; the locals back at half the cells, above the seed of
+    10). Not read: the feed's notices of both changes (not cropped). Passed but for the notices.
 
 ### pa7 fix: a movement's widgets read its country from the list they are drawn from (item 459; 2026-12-02)
 
@@ -2758,7 +2798,16 @@ it can be item 455's session with these readings added. The setups are A1a's (§
     not contain a 'Country' data context" and "Data error in loc string 'te_pa_org_adj_row'" 891 times in a few
     minutes, at about 60 a second from the moment the tab opened, two seconds before the session's first hover, and
     the window stopped answering (`game_gone`), so the pictures of items 453 and 457 to 459 were not taken. The
-    session was stopped and restored cleanly. Fixed by the soak fixes (above); to read again.
+    session was stopped and restored cleanly. Fixed by the soak fixes (above); to read again. **Read again on
+    2026-12-02** (run `20261202T133143Z`, the debug host's build of `main` at `479d1016d` with the soak fixes, as
+    Britain): the name draws with the adjective on the row and the page ("British Union of Trades"), and with the
+    article in the hover and in Recent's lines ("The Union of Trades", item 457's crops). The game's live `error.log`
+    before the stop (2,751 lines): 0 `Data error in loc string 'te_pa…`, 0 "does not contain a 'Country' data
+    context", 0 `Invalid promote` or `failed reading property` lines other than vanilla's `NAVAL_BATTLE` ones, 0 lines
+    naming `te_pa_ma_effects.txt`, no script error naming a `te_pa` scripted effect or `te_pa_widgets.gui`. Not read:
+    the live log's first lines, so whether it covers the load's start (the `Duplicated key
+    has_indian_primary_culture` grep, #2254) is unknown, and the zeros prove nothing of the load itself. Passed but
+    for the load's start.
 
 ### Organizations A1b: the state's actions, the requests, the stage events and the AI's handling (items 460 to 467; 2026-12-02)
 
@@ -2841,3 +2890,26 @@ until a posture is set by hand.
     line reads "Banned" in the dues line's place, with its hover; on the page, the three posture buttons under the
     posture line (the one in force greyed) and "Its movement: …" beside it; a posture set by hand and back within a
     month buys nothing (the Favor line, Connections and militancy as before). `stop`.
+
+### Seen in the sessions of 2026-12-02 and not yet fixed (items 468 to 471)
+
+Open items from the readings of items 453 to 458 (run `20261202T133143Z`, the debug host's build of `main` at
+`479d1016d`, as Britain, the soak's 1900 save; pictures in the run folder under `/mnt/d/vic3_qa_backups/runs/`). Each
+says what was seen and where; an item is closed by a reading that shows it gone.
+
+468. **The organization's name and the stage word are cut.** The labor row's first line read "British Union of Tr …"
+    and, after the forced fall, its stage cell "Undergro…", each with an ellipsis, in the narrow layout and in the
+    full-screen one (`crop_05_movements_narrow.png`, `shot_46.png`; items 457 and 458). The style guide's rule:
+    nothing a player reads ends in "...".
+469. **The militancy hover's colors read the wrong way round.** Its terms that raise militancy were drawn green and
+    the one that lowers it (Favor, -0.5) red (`crop_14_hover_militancy.png`, item 457). Militancy is a figure the
+    government whose tab this is would rather see fall, so a term that raises it is bad news to the reader: green is
+    good for the player and red bad, whatever the direction (`gui_style_guide.md` § 5).
+470. **A holding above its ceiling reads oddly.** The page's Holdings read "Union locals: 57 of 50, -5 a year"
+    (`crop_39_page_union.png`, item 457): a strength above its ceiling after the Restrained posture lowered the
+    ceiling, with no word of why it stands above it or that it is falling back.
+471. **The page lags a stage change made outside a turn, a quarter or a click.** After `pa7a1a_force` the page's
+    Organization and Holdings cells read Militant and the locals at 57 until the next row sync, though the record had
+    gone Underground (`crop_42_page_after_force.png`, item 458). Only a setup changes a stage that way today (it calls
+    `te_pa_org_stage_set` alone); a button's click and the quarter sync the row, and A1b's sessions (items 461 and
+    467) should show a Ban's click update the row and the page at once.
