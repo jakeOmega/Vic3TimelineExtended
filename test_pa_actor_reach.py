@@ -250,6 +250,8 @@ WALKS = {
     "te_pa_pol_refresh": {"every_company": ["S5"]},
     "te_pa_politics_ai_quarter": {"any_company": ["S5"], "random_company": ["S5"]},
     "te_pa_politics_monthly": {"every_company": ["S5", "S5"]},
+    # pa7: each firm's own patronage records fade with the groups' totals (te_pa_gen_pu_quarter)
+    "te_pa_politics_quarter": {"every_company": ["S5"]},
     "te_pa_politics_resume": {"every_company": ["S5"]},
     "te_pa_politics_teardown": {"every_company": ["S5", "S5"]},
     "te_pa_politics_waits_resume": {"every_company": ["S5"]},
@@ -260,6 +262,10 @@ WALKS = {
     "te_pa_pt_count_against_live": {"every_company": ["S5"]},
     "te_pa_pt_monthly": {"every_company": ["S5"]},
     "te_pa_pt_top_one": {"any_company": ["S5"], "ordered_company": ["S5"]},
+    # pa7: the Politics row's hover ranks the firms by their patronage records (te_pa_pu_<group>); a movement actor
+    # gives no patronage until S5, and its money would join "given in secret, or by firms since gone" until then
+    "te_pa_pv_firms": {"every_company": ["S5", "S5"]},
+    "te_pa_pv_slot": {"any_company": ["S5"], "ordered_company": ["S5"]},
     "te_pa_rv_resume": {"every_company": ["S5"]},
     "te_pa_side_count_against": {"every_company": ["S5"]},
     "te_pa_side_count_for": {"every_company": ["S5"]},

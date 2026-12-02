@@ -2369,6 +2369,194 @@ te_pa_pol_row_gov_text = {
 	}
 }
 
+# pa7, the split (te_pa_cm_pick): a Politics row's patron K (te_pa_pv_slot), why its money goes to the row's group:
+# te_pa_pv_r<K> 1 the side its law asks for, 2 its executive's own (the split's second part), 3 its executive's as no
+# group takes its side on its law, 4 its executive's as it has no law at stake, 5 the government's side, 6 the side its
+# law asks for, which is its executive's own too, 0 earlier money, fading. The side's words are te_pa_pv_side_<K>'s.
+te_pa_pv_why_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 1 }
+		localization_key = te_pa_pv_why_1_law
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 2 }
+		localization_key = te_pa_pv_why_1_exec
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 3 }
+		localization_key = te_pa_pv_why_nolaw
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 4 }
+		localization_key = te_pa_pv_why_nostake
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 5 }
+		localization_key = te_pa_pv_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_pv_r1 ?= 6 }
+		localization_key = te_pa_pv_why_1_both
+	}
+	text = {
+		localization_key = te_pa_pv_why_old
+	}
+}
+te_pa_pv_why_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 1 }
+		localization_key = te_pa_pv_why_2_law
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 2 }
+		localization_key = te_pa_pv_why_2_exec
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 3 }
+		localization_key = te_pa_pv_why_nolaw
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 4 }
+		localization_key = te_pa_pv_why_nostake
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 5 }
+		localization_key = te_pa_pv_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_pv_r2 ?= 6 }
+		localization_key = te_pa_pv_why_2_both
+	}
+	text = {
+		localization_key = te_pa_pv_why_old
+	}
+}
+te_pa_pv_why_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 1 }
+		localization_key = te_pa_pv_why_3_law
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 2 }
+		localization_key = te_pa_pv_why_3_exec
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 3 }
+		localization_key = te_pa_pv_why_nolaw
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 4 }
+		localization_key = te_pa_pv_why_nostake
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 5 }
+		localization_key = te_pa_pv_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_pv_r3 ?= 6 }
+		localization_key = te_pa_pv_why_3_both
+	}
+	text = {
+		localization_key = te_pa_pv_why_old
+	}
+}
+
+# The side patron K's law asks of the group (te_pa_pv_t<K> 1 the trade policy, toward Free Trade unless te_pa_pv_g<K>
+# is -1; otherwise the law te_pa_pv_s<K> names, for it or, at -1, against it).
+te_pa_pv_side_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_pv_t1 ?= 1
+			var:te_pa_pv_g1 ?= -1
+		}
+		localization_key = te_pa_pv_side_trade_against
+	}
+	text = {
+		trigger = { var:te_pa_pv_t1 ?= 1 }
+		localization_key = te_pa_pv_side_trade_for
+	}
+	text = {
+		trigger = { var:te_pa_pv_g1 ?= -1 }
+		localization_key = te_pa_pv_side_1_against
+	}
+	text = {
+		localization_key = te_pa_pv_side_1_for
+	}
+}
+te_pa_pv_side_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_pv_t2 ?= 1
+			var:te_pa_pv_g2 ?= -1
+		}
+		localization_key = te_pa_pv_side_trade_against
+	}
+	text = {
+		trigger = { var:te_pa_pv_t2 ?= 1 }
+		localization_key = te_pa_pv_side_trade_for
+	}
+	text = {
+		trigger = { var:te_pa_pv_g2 ?= -1 }
+		localization_key = te_pa_pv_side_2_against
+	}
+	text = {
+		localization_key = te_pa_pv_side_2_for
+	}
+}
+te_pa_pv_side_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_pv_t3 ?= 1
+			var:te_pa_pv_g3 ?= -1
+		}
+		localization_key = te_pa_pv_side_trade_against
+	}
+	text = {
+		trigger = { var:te_pa_pv_t3 ?= 1 }
+		localization_key = te_pa_pv_side_trade_for
+	}
+	text = {
+		trigger = { var:te_pa_pv_g3 ?= -1 }
+		localization_key = te_pa_pv_side_3_against
+	}
+	text = {
+		localization_key = te_pa_pv_side_3_for
+	}
+}
+
+# pa7, the split: a ledger line of campaign money (43) or patronage (44) that a firm split between two groups names
+# the second and both parts' shares (te_pa_l_ig2, te_pa_l_sh, te_pa_l_sh2: te_pa_cm_line); a line of one group, none.
+te_pa_ledger_split = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_pa_l_ig2
+			var:te_pa_l_verb ?= 43
+		}
+		localization_key = te_pa_ledger_split_43
+	}
+	text = {
+		trigger = { has_variable = te_pa_l_ig2 }
+		localization_key = te_pa_ledger_split_44
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
 # Task 5b: an import tariff level by its number (0 none to 3 max), vanilla's names: a petition's on its row, its ledger
 # entries and the country's record, and a pledge's in the firm's detail.
 # The row's declared move (te_pa_r_move_level).

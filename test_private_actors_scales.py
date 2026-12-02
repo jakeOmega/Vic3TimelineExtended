@@ -370,7 +370,12 @@ class LedgerReplaceTest(unittest.TestCase):
     def test_patronage_and_campaign_lines_replace(self):
         line = block(POLITICS_EFFECTS, "te_pa_cm_line")
         self.assertIn("te_pa_ledger_add_replacing = { VERB = $VERB$ KNOWN = $KNOWN$ }", line)
-        self.assertNotIn("te_pa_ledger_add = {", line)
+        # pa7, the split: a new line (the plain writer, its replace cleared first) only where the line the writer
+        # would rewrite names another second group (te_pa_cm_l_two_gap), so no line sums money two pairs were given.
+        plain = line.index("te_pa_ledger_add = {")
+        self.assertLess(line.index("te_pa_cm_l_two_gap > 0.5"), plain)
+        self.assertLess(line.index("clear_saved_scope = te_pa_l_replace"), plain)
+        self.assertEqual(line.count("te_pa_ledger_add = {"), 1)
         # The group is the line's target, so a firm that patronizes two groups keeps a line for each.
         self.assertIn("save_scope_as = te_pa_l_target", line)
         lines = block(POLITICS_EFFECTS, "te_pa_cm_lines")
@@ -536,12 +541,12 @@ class RowSecrecyTest(unittest.TestCase):
         ret = values["te_pa_inc_ret_shown_value"]
         for needed in ("value = te_pa_v_inc_ret_y", "add = te_pa_v_inc_conc_y", "subtract = te_pa_inc_conc_shown_value"):
             self.assertIn(needed, ret)
+        self.assertNotIn("rent", ret)
         # Likewise the concessions' share from a concession kept quietly (te_pa_inc_conc_hid, the firm's own).
         self.assertIn("FROM = te_pa_inc_conc_shown TO = te_pa_r_inc_conc }", sync)
         self.assertIn("te_pa_tally_move = { K = inc_conc_hid }", tally)
         self.assertNotIn("te_pa_inc_conc_hid", sync)
         # The Concessions track's C3: the concessions' share is the privilege its hosts pay, and a quiet slot's sum
-        self.assertNotIn("rent", ret)
         # joins the hidden tally where it is paid (te_pa_cn_pay, test_private_actors_privilege.py).
         pay = effects["te_pa_cn_pay"]
         self.assertLess(pay.index("te_pa_cn_is_quiet = { N = $N$ }"),
