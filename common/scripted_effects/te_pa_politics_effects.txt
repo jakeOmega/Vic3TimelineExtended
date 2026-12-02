@@ -296,9 +296,16 @@ te_pa_campaign_spend = {
 	te_pa_spend_funds = { AMOUNT = te_pa_cm_spend_value USE = camp }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
-		# Second pass: its secret part is a secret spend, so the row's campaign money is the open part alone (an
-		# organization's too since A2b, te_pa_cm_hidden_value).
+		# Second pass: its secret part is a secret spend, so the row's campaign money is the open part alone.
 		if = {
+			limit = { te_pa_is_ma = no }
+			if = {
+				limit = { var:te_pa_cm_hidden > 0 }
+				te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }
+			}
+		}
+		# Organizations A2b: an organization's secret part too (te_pa_org_cm_hidden_value, § 21.7).
+		else_if = {
 			limit = { var:te_pa_cm_hidden > 0 }
 			te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }
 		}
