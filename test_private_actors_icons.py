@@ -93,7 +93,9 @@ class PrivateActorsIconsTest(unittest.TestCase):
 
     def test_the_overview(self):
         panel = _type_body(self.gui, "te_pa_overview_panel")
-        for icon in ("ov_firms", "ov_largest", "ov_goal"):
+        # the Condition box's word and figure carry the direction: no trend arrow in its place
+        self.assertNotIn("trend_", panel)
+        for icon in ("ov_firms", "ov_condition", "ov_largest", "ov_goal"):
             with self.subTest(icon=icon):
                 self.assertEqual(panel.count(f'texture = "{PA}{icon}.dds"'), 1)
 
@@ -139,8 +141,9 @@ class PrivateActorsIconsTest(unittest.TestCase):
         for section, key in (("te_pa_page_currencies", "te_pa_aw_funds"), ("te_pa_page_currencies", "te_pa_row_conn"),
                              ("te_pa_page_currencies", "te_pa_row_stand"), ("te_pa_ma_page_currencies", "te_pa_ma_page_funds"),
                              ("te_pa_ma_page_currencies", "te_pa_ma_page_conn"),
-                             ("te_pa_ma_page_currencies", "te_pa_ma_page_stand")):
-            icon = "cur_" + key.rsplit("_", 1)[1]
+                             ("te_pa_ma_page_currencies", "te_pa_ma_page_stand"),
+                             ("te_pa_page_currencies", "te_pa_row_fv"), ("te_pa_ma_page_currencies", "te_pa_ma_page_fv")):
+            icon = "cur_" + {"fv": "favor"}.get(key.rsplit("_", 1)[1], key.rsplit("_", 1)[1])
             with self.subTest(meter=key):
                 self.assertRegex(_type_body(self.gui, section),
                                  rf'texture = "{re.escape(PA)}{icon}\.dds"\s*\}}\s*\}}\s*blockoverride "meter_text" '
@@ -148,6 +151,17 @@ class PrivateActorsIconsTest(unittest.TestCase):
         for section, icon in (("te_pa_page_power", "power"), ("te_pa_page_boldness", "boldness")):
             with self.subTest(heading=section):
                 self.assertIn(f'texture = "{PA}{icon}.dds"', _type_body(self.gui, section))
+
+    def test_an_organizations_holdings(self):
+        holdings = _type_body(self.gui, "te_pa_ma_page_holdings")
+        for h in ("org", "cell", "arm"):
+            with self.subTest(holding=h):
+                self.assertRegex(holdings, rf'texture = "{re.escape(PA)}ohold_{h}\.dds"\s*\}}\s*'
+                                           rf'blockoverride "holding_line" \{{\s*tooltip = "te_pa_org_h_{h}_tt"')
+        line = _type_body(self.gui, "te_pa_org_holding_line")
+        self.assertIn("size = { 22 22 }", line)
+        self.assertIn("maximumsize = { 452 -1 }", line)
+        self.assertEqual(22 + 6 + 452, 480)
 
     def test_the_state_card(self):
         for kind, icon in ((2, "hold_foundation"), (7, "hold_post"), (8, "hold_hq")):

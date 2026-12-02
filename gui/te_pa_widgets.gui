@@ -249,8 +249,9 @@ types te_pa_widget_types
 				alpha = 0.3
 			}
 
-			### One icon, its texture the "icon" block's; the Condition box
-			### puts its three arrows here in its place.
+			### One icon, its texture the "icon" block's (the Condition box
+			### put vanilla's three trend arrows in "icons" until it had its
+			### own, 2026-12-02).
 			block "icons" {
 				icon = {
 					size = { 44 44 }
@@ -341,30 +342,13 @@ types te_pa_widget_types
 								text = "te_pa_ov_firms_fig"
 							}
 						}
-						### Up while more firms prosper than fail, down while more
-						### fail, level otherwise (te_pa_ov_prospering and
-						### te_pa_ov_failing, the counts the box shows).
+						### How many firms prosper and how many fail: its word and
+						### figure carry the direction (te_pa_tab_prospering and
+						### te_pa_tab_failing, the counts the box shows).
 						te_pa_ov_cell = {
 							tooltip = "te_pa_ov_cond_tt"
-							blockoverride "icons" {
-								icon = {
-									visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_prospering'), Country.MakeScope.ScriptValue('te_pa_tab_failing') )]"
-									size = { 44 44 }
-									parentanchor = center
-									texture = "gfx/interface/icons/generic_icons/trend_up.dds"
-								}
-								icon = {
-									visible = "[LessThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_prospering'), Country.MakeScope.ScriptValue('te_pa_tab_failing') )]"
-									size = { 44 44 }
-									parentanchor = center
-									texture = "gfx/interface/icons/generic_icons/trend_down.dds"
-								}
-								icon = {
-									visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_prospering'), Country.MakeScope.ScriptValue('te_pa_tab_failing') )]"
-									size = { 44 44 }
-									parentanchor = center
-									texture = "gfx/interface/icons/generic_icons/trend_nochange.dds"
-								}
+							blockoverride "icon" {
+								texture = "gfx/interface/icons/private_actors_icons/ov_condition.dds"
 							}
 							blockoverride "caption" {
 								text = "te_pa_ov_cond_cap"
@@ -3256,6 +3240,13 @@ types te_pa_widget_types
 		### to its last turn.
 		te_pa_page_meter = {
 			tooltip = "te_pa_row_fv_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_favor.dds"
+				}
+			}
 			blockoverride "meter_text" {
 				text = "te_pa_row_fv"
 			}
@@ -7750,10 +7741,29 @@ blockoverride "link_own" {
 		}
 	}
 
+	### An organization's holding's line: its icon 22 ("holding_icon"), 6,
+	### the line 452 ("holding_line": its hover and text): 480.
+	type te_pa_org_holding_line = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 6
+
+		icon = {
+			size = { 22 22 }
+			block "holding_icon" {}
+		}
+		te_pa_line = {
+			minimumsize = { 452 -1 }
+			maximumsize = { 452 -1 }
+			block "holding_line" {}
+		}
+	}
+
 	### Organizations A1a (§ 16, § 6.3): its holdings, one line each with its
 	### archetype's name for it: strength over ceiling and the trend, or
 	### that the state does not know it (a secret network or wing), or that
-	### it holds none.
+	### it holds none. Each its icon, whatever the archetype calls it: the
+	### body in the open, in hiding, under arms.
 	type te_pa_ma_page_holdings = flowcontainer {
 		visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
 		direction = vertical
@@ -7765,17 +7775,32 @@ blockoverride "link_own" {
 				text = "te_pa_org_page_holdings"
 			}
 		}
-		te_pa_line = {
-			tooltip = "te_pa_org_h_org_tt"
-			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_org'), '(CFixedPoint)0' ), 'te_pa_org_page_h_org', 'te_pa_org_page_h_org_none' )]"
+		te_pa_org_holding_line = {
+			blockoverride "holding_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+			}
+			blockoverride "holding_line" {
+				tooltip = "te_pa_org_h_org_tt"
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_org'), '(CFixedPoint)0' ), 'te_pa_org_page_h_org', 'te_pa_org_page_h_org_none' )]"
+			}
 		}
-		te_pa_line = {
-			tooltip = "te_pa_org_h_cell_tt"
-			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell_hid'), '(CFixedPoint)0' ), 'te_pa_org_page_h_cell_hid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell'), '(CFixedPoint)0' ), 'te_pa_org_page_h_cell', 'te_pa_org_page_h_cell_none' ) )]"
+		te_pa_org_holding_line = {
+			blockoverride "holding_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/ohold_cell.dds"
+			}
+			blockoverride "holding_line" {
+				tooltip = "te_pa_org_h_cell_tt"
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell_hid'), '(CFixedPoint)0' ), 'te_pa_org_page_h_cell_hid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell'), '(CFixedPoint)0' ), 'te_pa_org_page_h_cell', 'te_pa_org_page_h_cell_none' ) )]"
+			}
 		}
-		te_pa_line = {
-			tooltip = "te_pa_org_h_arm_tt"
-			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm_hid'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm_hid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm', 'te_pa_org_page_h_arm_none' ) )]"
+		te_pa_org_holding_line = {
+			blockoverride "holding_icon" {
+				texture = "gfx/interface/icons/private_actors_icons/ohold_arm.dds"
+			}
+			blockoverride "holding_line" {
+				tooltip = "te_pa_org_h_arm_tt"
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm_hid'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm_hid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm', 'te_pa_org_page_h_arm_none' ) )]"
+			}
 		}
 	}
 
@@ -8041,6 +8066,13 @@ blockoverride "link_own" {
 
 		te_pa_page_meter = {
 			tooltip = "te_pa_ma_row_fv_tt"
+			blockoverride "meter_icon" {
+				icon = {
+					size = { 20 20 }
+					parentanchor = left|vcenter
+					texture = "gfx/interface/icons/private_actors_icons/cur_favor.dds"
+				}
+			}
 			blockoverride "meter_text" {
 				text = "te_pa_ma_page_fv"
 			}

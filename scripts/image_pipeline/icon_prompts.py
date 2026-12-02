@@ -3367,6 +3367,43 @@ ICONS: dict[str, dict[str, dict]] = {
         # The petition alone: the mark beside a firm's name while its petition runs (about 20 px).
         "petition": {"subject": "a rolled parchment petition tied with a red ribbon and sealed with a red wax seal",
                      "seed": 3, "now": f"{_GI}/alert_icons/can_establish_company.dds"},
+        # The 2026-12-02 round. The overview's Condition box, on vanilla's three trend arrows until now: its word and
+        # figure carry the direction. A face divided into weather, not numbered: a dial gets lettered.
+        "ov_condition": {"subject": "a round brass barometer with one thick black needle, its face divided into a bright "
+                                    "yellow half with a small sun and a dark slate-blue half with a small grey storm "
+                                    "cloud, on a short dark wooden mount", "seed": 1,
+                         "now": f"{_GI}/generic_icons/trend_up.dds"},
+        # Favor, the fourth currency, beside the pouch, the handshake and the medal (the page's four meters): a favor
+        # done, as a gift. A brass key with a ribbon (raws cur_favor_r1) was a thin line under its bow at 20 px. Not a
+        # letter or a note, which get written on.
+        "cur_favor": {"subject": "a small square gift box wrapped in plain dark green paper, tied with a wide red "
+                                 "ribbon in a big bow on top", "seed": 0,
+                      "now": f"{_GI}/generic_icons/obligation.dds"},
+        # An organization's three holdings (private_actors.md § Organizations: `org`, `cell`, `arm`), one line each in
+        # its page's Holdings section. The names follow the archetype (the Union's are Union locals, Secret cells and
+        # Workers' militia), so each subject fits any: the body in the open, in hiding and under arms. Red brick by
+        # day, a cellar by candlelight, rifles with the alert's red armband (org_armed, #2255). A trapdoor propped
+        # open on candlelight (raws ohold_cell_r1) cut out to a murky frame; s3 of the cellar signed its steps.
+        "ohold_org": {"subject": "a small red-brick meeting hall with a wide arched wooden double door standing open, "
+                                 "warm yellow light inside, a plain red pennant on a short pole on its roof",
+                      "seed": 0, "now": f"{_GI}/ig_icons/trade_unions.dds"},
+        "ohold_cell": {"subject": "a short flight of worn dark stone steps leading down to a low arched cellar doorway, "
+                                  "warm yellow candlelight glowing inside it", "seed": 2,
+                       "now": f"{_GI}/alert_icons/radicalized.dds"},
+        # A rack, the wing's armory: a stack of arms (raws ohold_arm_v2) broke on three seeds, and the fourth repeated
+        # the Under Arms alert's crossed rifles, which the Armed stage shows on the same page.
+        "ohold_arm": {"subject": "a small wooden rifle rack holding three dark bolt-action rifles standing upright side "
+                                 "by side, a red cloth armband hanging from its top rail", "seed": 0,
+                      "now": f"{_GI}/generic_icons/battalions.dds"},
+        # An organization's four stages (§ Organizations, "Stages"): lawful politics, direct action, hiding, arms. The
+        # last two are the alerts' pictures (org_underground's lantern, org_armed's rifles, #2255), so a stage and its
+        # alert say one thing; these are the first two.
+        "stage_moderate": {"subject": "a sturdy dark wooden ballot box with a brass slot in its lid, a folded tan paper "
+                                      "ballot half pushed into the slot", "seed": 3,
+                           "now": f"{_GI}/ig_icons/politically_unaligned.dds"},
+        "stage_militant": {"subject": "a strong raised clenched fist seen from the front, in a rolled-up dark blue work "
+                                      "shirt sleeve", "seed": 0,
+                           "now": f"{_GI}/generic_icons/population_radical.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.
