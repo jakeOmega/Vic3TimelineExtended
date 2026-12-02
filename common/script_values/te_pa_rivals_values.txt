@@ -165,10 +165,6 @@ te_pa_conn_after_rv_sympathy = {
 # What the government sees (company scope, te_pa_rv_row_prep; the row copies them, te_pa_row_sync)
 # ---------------------------------------------------------------------------
 
-# Each holding's cut and pressure as the state knows them: 0 while the holding is secret (a cartel the state does not
-# know: § 4.6), so a secret holding's card, which does not draw, and the Watch line foretell nothing of it.
-te_pa_rv_cut_cartel_shown = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 } value = te_pa_rv_cut_cartel } }
-te_pa_rv_p_cartel_shown = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 } value = te_pa_rv_v_cartel } }
 # A holding's strength's distance below its ceiling, the Watch line's (te_pa_rv_watch_try stages the holding's
 # strength and ceiling as te_pa_rv_w_s and te_pa_rv_w_ceil).
 te_pa_rv_v_w_s = { value = 0 if = { limit = { has_variable = te_pa_rv_w_s } value = var:te_pa_rv_w_s } }

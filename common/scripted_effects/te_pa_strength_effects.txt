@@ -33,7 +33,7 @@
 #   te_pa_c<N>_ceil, _price, _upk, _st, the same four; its _st also reads 3, no legal
 #   basis this quarter (second pass § 6.5: no upkeep, no points, the unpaid rate's decay); and _sf, 1 where its
 #   privilege or frontier trade covers its upkeep (te_pa_cn_strength_step).
-# The row copies them (te_pa_row_sync; the Abroad row te_pa_ab_*): a secret cartel's or regulator's as 0.
+# The row copies them (te_pa_row_sync; the Abroad row te_pa_ab_*): a secret regulator's as 0 (a cartel is always known, pa7).
 
 # ---------------------------------------------------------------------------
 # The quarter
@@ -84,7 +84,7 @@ te_pa_strength_step = {
 # Company scope, the step: the upkeep in Funds (te_pa_spend_funds, USE upkeep); unpaid, the holding loses its unpaid
 # rate. te_pa_st_s holds its strength (the upkeep's curve reads it).
 te_pa_strength_pay_funds = {
-	# Second pass: a holding the state doesn't know (te_pa_st_hidden: a secret cartel) pays as a secret spend.
+	# Second pass: a holding the state doesn't know (te_pa_st_hidden: a captured regulator not exposed) pays as a secret spend.
 	if = {
 		limit = { te_pa_st_hidden = { H = $H$ } }
 		te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = secret }

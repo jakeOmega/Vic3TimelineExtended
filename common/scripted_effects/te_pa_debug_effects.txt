@@ -22,6 +22,12 @@
 #   cartel_rents     (armed at a cartel modifier's first application, te_pa_cartel_quarter; read at the owner's next
 #                    monthly pulse) probe 2: the country's sum of the firm's main building type's throughput, and a
 #                    building of the type at its seat, fall by the cut the cartel's strength asks
+#   cartel_co_bonus  (pa7, the monthly pulse, te_pa_debug_monthly: te_pa_debug_co_bonus) in a country outside the
+#                    top ten with no other line, modifier:country_company_throughput_bonus_add reads base_values' 0.1,
+#                    the antitrust law's term and prestige_ranking's part, so the cut and the rents are sized by the
+#                    bonus the companies give
+#   owners_read      (pa7, inline in te_pa_own_read, the firm's turn: te_pa_debug_own_read) a pop's workplace compares
+#                    equal to its firm's headquarters, so the owners' kinds (and the split's owners' group) are read
 #   charter_monopoly (armed at the first charter granted, te_pa_charter_grant; read at the owner's next monthly pulse)
 #                    add_company_monopoly = bt:<its main building type> gives the company the engine's monopoly on it
 #   charter_grandfathered (issue #2202, inline in te_pa_ch_monthly, te_pa_trust_effects.txt: armed at the first
@@ -687,6 +693,8 @@ te_pa_debug_revolution_read = {
 # Country scope, each monthly pulse with the rule on.
 te_pa_debug_monthly = {
 	te_pa_debug_law_available = yes
+	# pa7: cartel_co_bonus, until a country qualifies.
+	te_pa_debug_co_bonus = yes
 	te_pa_debug_rents_read = yes
 	te_pa_debug_charter_read = yes
 	# The second pass's W1: spec § 7 fact 5's read.
@@ -909,20 +917,21 @@ te_pa_debug_progress_read = {
 
 # momentum_from_pulse (probe 9), armed in company scope inside te_pa_campaign_spend just before the first add_momentum
 # (scope:te_pa_cm_party the party, scope:te_pa_stake_firm the firm): the party, its momentum before, the momentum the
-# money buys, and whether the party is in government (probe 9's "for any party"). Degenerate inputs left out: an
-# amount under te_pa_sc_mom_min, which a read could not tell from nothing.
+# money buys it (pa7: the split's first part, te_pa_cm_mom_a_value), and whether the party is in government (probe
+# 9's "for any party"). Degenerate inputs left out: an amount under te_pa_sc_mom_min, which a read could not tell from
+# nothing.
 te_pa_debug_momentum_arm = {
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_pa_sc_mom_done }
 			NOT = { has_global_variable = te_pa_sc_mom_armed }
 			exists = scope:te_pa_cm_party
-			te_pa_cm_momentum_value >= te_pa_sc_mom_min
+			te_pa_cm_mom_a_value >= te_pa_sc_mom_min
 		}
 		set_global_variable = { name = te_pa_sc_mom_armed value = 1 }
 		set_global_variable = { name = te_pa_sc_mom_party value = scope:te_pa_cm_party }
 		set_global_variable = { name = te_pa_sc_mom_month value = te_history_month_index }
-		set_global_variable = { name = te_pa_sc_mom_want value = te_pa_cm_momentum_value }
+		set_global_variable = { name = te_pa_sc_mom_want value = te_pa_cm_mom_a_value }
 		set_global_variable = { name = te_pa_sc_mom_gov value = 0 }
 		owner = { set_global_variable = { name = te_pa_sc_mom_country value = this } }
 		scope:te_pa_cm_party = {
@@ -1244,11 +1253,118 @@ te_pa_debug_early_disarm = {
 	}
 }
 
+# cartel_co_bonus (pa7), country scope, the monthly pulse (te_pa_debug_monthly). The engine fact: a country's
+# modifier:country_company_throughput_bonus_add carries the static base_values' 0.1 and prestige_ranking's part
+# (00_code_static_modifiers.txt), which the cut's size and the rents' ratio rest on. Judged once a game, at the first
+# country whose answer is known in advance (review, 2026-12-02: a floor alone passes a read that leaves a line out
+# wherever another line covers it): outside the top ten of the ranking (prestige_ranking's 0.1 times 1 - rank / count
+# there, under 0.1; the define TOP_PRESTIGE_RANK_BONUS_THRESHOLD), with none of the positive lines a cheap test rules
+# out. Its read must then lie in [0.1 + the antitrust law's term, that + 0.1) (te_pa_sc_cob_low_value, _high_value,
+# te_pa_debug_values.txt; the law's term -0.1 under Guilds and Chartered Monopolies or Freedom of Contract, +0.1 under
+# Antitrust Enforcement or Regulated Utilities, 0 under the rest). OK: in the range; BROKEN: outside it, with the three
+# numbers. Lines no cheap test rules out (the Devout's Work Ethic trait, the Infosys company and its campus method)
+# can only push the read over the range, so they can make it read BROKEN, never OK falsely. Stays armed until a
+# country qualifies. A law enacted within the last day may read BROKEN once (a modifier sum can lag a day). Fallback:
+# add base_values' 0.1 to te_pa_co_bonus_value by hand (te_pa_trust_values.txt) where the read falls under.
+# owners_read (pa7, inline in te_pa_own_read, the firm's turn; scope:te_pa_hq its headquarters): the first
+# headquarters at level 1 or more and half staffed or more is walked for the pops that work there. OK: some pop's
+# workplace compares equal to the building, so the owners' kinds are read (with the capitalists and aristocrats
+# found); BROKEN: none, so every firm's owners' group falls to its executive's.
+te_pa_debug_own_read = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_own_done }
+			scope:te_pa_hq ?= {
+				level >= 1
+				occupancy >= 0.5
+			}
+		}
+		set_global_variable = { name = te_pa_sc_own_done value = 1 }
+		set_global_variable = { name = te_pa_sc_own_pops value = te_pa_sc_own_pops_value }
+		set_global_variable = { name = te_pa_sc_own_occ value = te_pa_sc_own_occ_value }
+		set_global_variable = { name = te_pa_sc_own_cap value = var:te_pa_own_cap }
+		set_global_variable = { name = te_pa_sc_own_ari value = var:te_pa_own_ari }
+		owner = {
+			if = {
+				limit = { global_var:te_pa_sc_own_pops > 0 }
+				debug_log = "TE_SELF_CHECK OK owners_read pops=[GetGlobalVariable('te_pa_sc_own_pops').GetValue|0] capitalists=[GetGlobalVariable('te_pa_sc_own_cap').GetValue|0] aristocrats=[GetGlobalVariable('te_pa_sc_own_ari').GetValue|0] occupancy=[GetGlobalVariable('te_pa_sc_own_occ').GetValue|2] country=[THIS.GetCountry.GetTagName] (a pop's workplace compares equal to its headquarters, so the owners' kinds are read there) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN owners_read pops=[GetGlobalVariable('te_pa_sc_own_pops').GetValue|0] capitalists=[GetGlobalVariable('te_pa_sc_own_cap').GetValue|0] aristocrats=[GetGlobalVariable('te_pa_sc_own_ari').GetValue|0] occupancy=[GetGlobalVariable('te_pa_sc_own_occ').GetValue|2] country=[THIS.GetCountry.GetTagName] (a staffed headquarters reads no pops: workplace does not compare equal to the building, and every firm's owners' group falls to its executive's. Fallback: read pop_employment_building = its headquarters' building type in its state, generated per company type) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_global_variable = te_pa_sc_own_pops
+		remove_global_variable = te_pa_sc_own_occ
+		remove_global_variable = te_pa_sc_own_cap
+		remove_global_variable = te_pa_sc_own_ari
+	}
+}
+
+te_pa_debug_co_bonus = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_cob_done }
+			# outside the top ten: prestige_ranking's line, 0.1 scaled below 1 by rank, not top_prestige_ranking's
+			global_country_ranking > te_pa_sc_cob_top
+			# none of the positive lines a cheap test can rule out: the two power bloc principle groups that carry
+			# the bonus, the two technologies, the ruler's two traits, the three laws outside the antitrust group, the
+			# National Champion amendment, and the six static modifiers (vanilla's three, the mod's three)
+			NOT = {
+				power_bloc ?= {
+					OR = {
+						has_principle_group = principle_group:principle_group_internal_trade
+						has_principle_group = principle_group:principle_group_companies
+					}
+				}
+			}
+			NOT = { has_technology_researched = mass_media }
+			NOT = { has_technology_researched = biological_immortality }
+			NOT = {
+				ruler ?= {
+					OR = {
+						has_trait = experienced_entrepreneur
+						has_trait = expert_entrepreneur
+					}
+				}
+			}
+			NOT = { has_law = law_type:law_unregulated_internet }
+			NOT = { has_law = law_type:law_corporate_genetic_licensing }
+			NOT = { has_law = law_type:law_neocameralism }
+			NOT = {
+				active_law:lawgroup_antitrust ?= { has_amendment = amendment_type:amendment_national_champion_exemption }
+			}
+			NOT = { has_modifier = modifier_russia_armaments_showcase }
+			NOT = { has_modifier = modifier_wealth_of_the_east }
+			NOT = { has_modifier = modifier_peninsula_control_company_bonus }
+			NOT = { has_modifier = ste_designer_baby_corporate }
+			NOT = { has_modifier = finreg_banking_stability }
+			NOT = { has_modifier = antitrust_market_competition_boost }
+		}
+		set_global_variable = { name = te_pa_sc_cob_done value = 1 }
+		set_global_variable = { name = te_pa_sc_cob_read value = modifier:country_company_throughput_bonus_add }
+		set_global_variable = { name = te_pa_sc_cob_low value = te_pa_sc_cob_low_value }
+		set_global_variable = { name = te_pa_sc_cob_high value = te_pa_sc_cob_high_value }
+		if = {
+			limit = {
+				global_var:te_pa_sc_cob_read >= global_var:te_pa_sc_cob_low
+				global_var:te_pa_sc_cob_read < global_var:te_pa_sc_cob_high
+			}
+			debug_log = "TE_SELF_CHECK OK cartel_co_bonus read=[GetGlobalVariable('te_pa_sc_cob_read').GetValue|3] low=[GetGlobalVariable('te_pa_sc_cob_low').GetValue|3] high=[GetGlobalVariable('te_pa_sc_cob_high').GetValue|3] country=[THIS.GetCountry.GetTagName] (outside the top ten with no other line: the company throughput bonus read is base_values' 0.1, the antitrust law's term and prestige_ranking's part, so the cut is sized by the bonus the companies give) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN cartel_co_bonus read=[GetGlobalVariable('te_pa_sc_cob_read').GetValue|3] low=[GetGlobalVariable('te_pa_sc_cob_low').GetValue|3] high=[GetGlobalVariable('te_pa_sc_cob_high').GetValue|3] country=[THIS.GetCountry.GetTagName] (outside base_values' 0.1 plus the antitrust law's term plus prestige_ranking's under 0.1: under it, the read leaves a line out; over it, a line no test ruled out, read its modifiers in game. Fallback: add base_values' 0.1 to te_pa_co_bonus_value by hand where under) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_pa_sc_cob_read
+		remove_global_variable = te_pa_sc_cob_low
+		remove_global_variable = te_pa_sc_cob_high
+	}
+}
+
 # cartel_rents (probe 2), armed in company scope inside te_pa_cartel_quarter, just before a firm's cartel modifier is
 # applied for the first time (an add isn't seen in the block that makes it, so these reads are the sums without it):
-# the firm, the cut its strength asks (te_pa_sc_rents_want, negative), its owner's sum of its main building type's
+# the firm, the cut its quarter asks (te_pa_sc_rents_want, negative: te_pa_cartel_cut, written just before), its owner's sum of its main building type's
 # throughput modifier and a seat building's (te_pa_gen_cartel_tp_country / _seat). Degenerate inputs left out: a
-# cut under te_pa_sc_rents_min (strength under 5).
+# cut under te_pa_sc_rents_min (a cut under 1%: a weak cartel, or a country whose company bonus is near 0).
 te_pa_debug_rents_arm = {
 	if = {
 		limit = {
@@ -1270,7 +1386,7 @@ te_pa_debug_rents_arm = {
 # Country scope, the armed firm's owner, at a monthly pulse a month or two after arming (before its next quarter
 # re-applies the modifier). OK: the country's sum fell by the cut (to te_pa_sc_rents_tolerance), and so did the seat
 # building's where the seat has one (seat_has=1). BROKEN, country off: the multiplier didn't resolve
-# (var:te_pa_cm_<type> read against the wrong ROOT) or the type isn't registered; country right and seat off: a
+# (var:te_pa_ct_<type>, the cut in points, read against the wrong ROOT) or the type isn't registered; country right and seat off: a
 # country modifier's building_<type>_throughput_add doesn't reach the buildings. Fallback (the spec's): a
 # restricted production method switched in on the firm's buildings by activate_production_method, one per building
 # type, in place of the throughput line. A firm gone before the read disarms the check for the next one.
@@ -1304,7 +1420,7 @@ te_pa_debug_rents_read = {
 						te_pa_sc_rents_seat_gap < te_pa_sc_rents_tolerance
 					}
 				}
-				debug_log = "TE_SELF_CHECK OK cartel_rents want=[GetGlobalVariable('te_pa_sc_rents_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_rents_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_c1').GetValue|3] seat_has=[GetGlobalVariable('te_pa_sc_rents_has').GetValue|0] seat=[GetGlobalVariable('te_pa_sc_rents_s0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_s1').GetValue|3] country=[THIS.GetCountry.GetTagName] (a cartel's country modifier cuts its building types' throughput by its strength's share) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK OK cartel_rents want=[GetGlobalVariable('te_pa_sc_rents_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_rents_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_c1').GetValue|3] seat_has=[GetGlobalVariable('te_pa_sc_rents_has').GetValue|0] seat=[GetGlobalVariable('te_pa_sc_rents_s0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_s1').GetValue|3] country=[THIS.GetCountry.GetTagName] (a cartel's country modifier cuts its building types' throughput by the cut its quarter applied: the company bonus, at most the cap, times its strength's share) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN cartel_rents want=[GetGlobalVariable('te_pa_sc_rents_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_rents_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_c1').GetValue|3] seat_has=[GetGlobalVariable('te_pa_sc_rents_has').GetValue|0] seat=[GetGlobalVariable('te_pa_sc_rents_s0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_s1').GetValue|3] country=[THIS.GetCountry.GetTagName] (country off by the want: the multiplier var:te_pa_cm_<type> did not resolve, or another cartel of the type moved the sum; seat off only: the country line does not reach the buildings. Fallback: a restricted production method switched in on the firm's buildings) date=[TimeKeeper.GetCurrentDate.GetString]"

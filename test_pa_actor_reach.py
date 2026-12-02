@@ -146,6 +146,12 @@ ALLOW = {
         "it sums the country's firms' secret campaign money into the country's figure. An organization's Campaign "
         "(A2a) moves momentum as a firm's does, so the country's view is refreshed the same way; it reads the firms, "
         "writes the country, and stores nothing on the movement.",
+    **{("walker", name, it): "pa7: the Politics view's refresh (te_pa_pol_refresh, after any campaign spend, in the "
+                             "country's scope) ranks the country's firms by their own patronage records for each row's "
+                             "hover; it reads the firms, writes the country's rows and stores nothing on the movement. An "
+                             "organization's part is read from its country's te_pa_pom_<group>, not from a walk."
+       for name, it in (("te_pa_pv_firms", "every_company"), ("te_pa_pv_slot", "any_company"),
+                        ("te_pa_pv_slot", "ordered_company"))},
     ("firm_enters_ma", "te_pa_org_hit", "te_pa_gen_ma_any_hosted"):
         "The firms' hook's first condition (A2a, § 11.1): te_pa_gen_ma_any_hosted is the host's switch, a comparison of "
         "a constant (te_pa_ma_debug_on > 0) that reads nothing of its scope, so a firm's call tests it as a country's "
@@ -197,6 +203,9 @@ REF_KINDS = {
     ("var", "te_pa_rv_$H$_by_mv_shown"): "movement",
     ("var", "te_pa_r_rv_town_by_mv"): "movement",
     ("scope", "te_pa_stake_firm"): "either",
+    # pa7: a campaign spend's ledger line keeps its spender (te_pa_cm_line), a firm or an organization; the line's
+    # previous one is found by te_pa_l_akind before its author is compared (te_pa_cm_line_prev)
+    ("scope", "te_pa_cm_line_firm"): "either",
     # a firm alone
     ("scope", "te_pa_gone_firm"): "company",    # te_pa_clear_firm
     # organizations A2a: the firm a Union's verb strikes, the firm a hook reports, and the rivals' firms whose
@@ -321,6 +330,8 @@ WALKS = {
     "te_pa_pol_refresh": {"every_company": ["S5"]},
     "te_pa_politics_ai_quarter": {"any_company": ["S5"], "random_company": ["S5"]},
     "te_pa_politics_monthly": {"every_company": ["S5", "S5"]},
+    # pa7: each firm's own patronage records fade with the groups' totals (te_pa_gen_pu_quarter)
+    "te_pa_politics_quarter": {"every_company": ["S5"]},
     "te_pa_politics_resume": {"every_company": ["S5"]},
     "te_pa_politics_teardown": {"every_company": ["S5", "S5"]},
     "te_pa_politics_waits_resume": {"every_company": ["S5"]},
@@ -331,6 +342,11 @@ WALKS = {
     "te_pa_pt_count_against_live": {"every_company": ["S5"]},
     "te_pa_pt_monthly": {"every_company": ["S5"]},
     "te_pa_pt_top_one": {"any_company": ["S5"], "ordered_company": ["S5"]},
+    # pa7: the Politics row's hover ranks the firms by their patronage records (te_pa_pu_<group>); an organization's
+    # open patronage (A2a) is counted on its country by group (te_pa_pom_<group>) and shown as one line, so no movement
+    # sibling is needed
+    "te_pa_pv_firms": {"every_company": ["S5", "S5"]},
+    "te_pa_pv_slot": {"any_company": ["S5"], "ordered_company": ["S5"]},
     "te_pa_rv_resume": {"every_company": ["S5"]},
     "te_pa_side_count_against": {"every_company": ["S5"]},
     "te_pa_side_count_for": {"every_company": ["S5"]},
@@ -356,7 +372,7 @@ WALKS = {
     "te_pa_fv_req2_resume": {"every_company": ["firm"]},
     "te_pa_fv_sued": {"every_company": ["firm"], "ordered_in_list:te_pa_fv_buyers": ["firm"]},
     "te_pa_gen_ver_state": {"random_company": ["firm", "firm", "firm"]},
-    "te_pa_holds_known_cartels": {"any_in_list:te_pa_cartels": ["firm"]},
+    "te_pa_holds_cartels": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_k_found_claimed": {"any_company": ["firm"]},
     "te_pa_k_post_line": {"random_company": ["firm"]},
     "te_pa_mvm_quarter_one": {"every_company": ["firm"]},
