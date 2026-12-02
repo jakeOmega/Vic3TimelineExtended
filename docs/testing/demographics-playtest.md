@@ -1978,3 +1978,28 @@ with `modifier:` like the census's other script-only state types.
    pace.
 5. **The rule off and on** (Full, then Disabled across a state's yearly pulse, then Full). The reseed keeps the
    state's public-health share: its hover line reads as before, arrow and all, and doesn't jump to the target.
+
+## Access caps, reach and early safety (#2234 stage 3, 2026-12-02)
+
+Charity Hospitals and Private Health Insurance give 6 and 8 points of health-care access a Ministry of Health level;
+access stops at 80% under Charity Hospitals or No Health System and 90% under Private. Infection's medicine reaches past
+access as far as Modern Vaccines' line (0.25) times literacy. Dynamite, Electrical Generation and Steel Railway Cars
+prevent a fifth of work deaths, and Knowledge Economy's work line is 0.05 (`docs/systems/mod_systems/demographics.md`,
+"Access", "Reach", "Modern safety"). Offline: `test_demographics_registry.py` holds the cap and reach to the model
+(`TestAccessCapScript`, `test_reach_matches_the_model`), `test_demographics_modifiers.py` the carriers. No self-check:
+`has_law_or_variant` and `modifier:` reads, as elsewhere in the census. No health law has a variant today, so the cap's
+variant read is the registry's alone (`test_a_variant_of_public_reaches_everyone`).
+
+1. **The cap in the hover** (Full). Under Charity Hospitals at Ministry of Health level 7 or more, the Health Care
+   Access hover's "The most the health law allows" reads 80%, and "Where it is heading" stops there while markets,
+   charity and the law add up to more. Enact Public Health Insurance: the cap reads 100%.
+2. **Reach** (Full). After Modern Vaccines, the infection row's Medicine factor falls at the next yearly count by
+   more in a literate state than in an illiterate one with the same access; the hover's lore names Reach of Medicine.
+   An old save's states read medicine without reach until their next count; no error.log line about `te_dg_in_reach`.
+3. **The tooltips** (any rule). Modern Vaccines lists Reach of Medicine 25%; Dynamite, Electrical Generation and Steel
+   Railway Cars list work safety 7%, 7% and 6%; Knowledge Economy 5%. With the census off each carries the "census
+   only" tag.
+4. **The observer run to 1980** (Full, observer). France and Britain about 53M and 56M in 1976 (#2234's complaint:
+   about 30M); life expectancy in the West about 66 in 1950 and 70 or more by 1980
+   (`demographics_observer_report.py --saves`, its 1950 and 1980 columns). The 1836–1900 world multiple stays inside
+   ×1.40–1.65; the offline bounds put stages 2 and 3 together at +1% at most.

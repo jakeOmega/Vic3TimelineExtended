@@ -25,8 +25,11 @@ MILESTONES = (30, 50, 60, 100, YEAR_END - YEAR0)
 # today's rich state: the medicine scenarios' Rich today (health law, institutions) with the workforce scenarios' laws
 # (2026-10-16: with the Combustion Engine's traffic and modern safety's era 7-9 carriers, which a state of 2020 holds,
 # and the Ministry of Public Safety at 5, whose levels lower deaths from violence since the same day; #1045: with
-# Pharmaceuticals, the era 2 technology every later medical one stands on, whose infection treatment it lacked)
-_RICH_TECHS = frozenset({"medical_degrees", "pharmaceuticals", "modern_nursing", "antibiotics", "modern_vaccines",
+# Pharmaceuticals, the era 2 technology every later medical one stands on, whose infection treatment it lacked; #2234:
+# with the public-health technologies, Modern Sewerage and Pasteurization, and the era 3 safety ones, Dynamite,
+# Electrical Generation and Steel Railway Cars, which every country holds long before 2020)
+_RICH_TECHS = frozenset({"modern_sewerage", "pasteurization", "dynamite", "electrical_generation", "steel_railway_cars",
+                         "medical_degrees", "pharmaceuticals", "modern_nursing", "antibiotics", "modern_vaccines",
                          "antibiotic_mass_production",
                          "contraceptive_pill", "modern_pharmaceuticals", "vulcanization", "feminism",
                          "second_wave_feminism", "personal_appliances", "telemedicine", "combustion_engine",
@@ -372,10 +375,12 @@ def young_adult_infection(inp):
 # Western Europe) to 0.045 (the United States), men about 0.035-0.06 to 0.09.
 ADULT_BANDS = {"women": (0.015, 0.045), "men": (0.03, 0.09)}
 # #1045 (owner, 2026-10-18: the rich world in eras 9-10, well below it after): infection deaths a year per 100,000 aged
-# 15-44, the rich state with each era's medicine, against the rich world's 3-6 (2000-2020) and below it
+# 15-44, the rich state with each era's medicine, against the rich world's 3-6 (2000-2020) and below it. From 2.5 since
+# #2234: the rich state holds Modern Sewerage and Pasteurization, as every state of 2020 does, and public health cuts
+# infection at every age (2.68; the model's adults and infants against history's: issue #2281)
 INFECTION_ERAS = [  # (name, technologies, extra laws, (low, high))
-    ("Today (eras 9-10's medicine)", frozenset(), frozenset(), (3, 6)),
-    ("Era 10", ERA10, frozenset(), (3, 6)),
+    ("Today (eras 9-10's medicine)", frozenset(), frozenset(), (2.5, 6)),
+    ("Era 10", ERA10, frozenset(), (2.5, 6)),
     ("Era 11", ERA11, frozenset({"law_medical_augmentation_only"}), (1, 3)),
     ("Era 12", ERA12, frozenset({"law_medical_augmentation_only"}), (0, 1)),
 ]

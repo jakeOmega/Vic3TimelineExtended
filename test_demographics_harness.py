@@ -238,7 +238,9 @@ class TestHarness(unittest.TestCase):
         rows = {label: kw for label, kw, _bands in H.MEDICINE_SCENARIOS}
         for label in ("West 1950", "West 1990", "Rich today", "India 1975", "Medicine, no health system"):
             self.assertLessEqual(H.PH_TECHS, rows[label]["techs"], label)
-        self.assertFalse(H.PH_TECHS & rows["Britain 1836"]["techs"])
+            # and stage 3's early work safety, era 3 (the same review's point)
+            self.assertLessEqual(H.EARLY_SAFE, rows[label]["techs"], label)
+        self.assertFalse((H.PH_TECHS | H.EARLY_SAFE) & rows["Britain 1836"]["techs"])
 
     def test_only_public_reaches_everyone(self):
         """#2234 stage 3 (spec § 4.3): access stops at 80% under No Health System and Charitable, 90% under Private;

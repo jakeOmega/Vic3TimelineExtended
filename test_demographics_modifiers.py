@@ -275,19 +275,32 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
         self-driving cars in era 11, 0.50. One law carries both (owner, 2026-11-24): Clade Citizenship, people born
         to bodies built for the work in workplaces and streets rebuilt around them, work 0.05 (the cap, 0.95; its
         technology, Self-Directed Evolution, carried that until then) and accidents and violence 0.15 (0.65)."""
+        # #2234 stage 3 (spec § 4.5): three era 3 technologies prevent a fifth of work deaths first, and Knowledge
+        # Economy's line went from 0.25 to 0.05 so the technologies still reach 0.90 by era 9 and Clade Citizenship
+        # the cap (every line counts: the assertion below)
         carried = {}
         for c in self.carriers:
             if c.type in P.SAFETY_TYPES.values():
                 carried.setdefault(c.type, {})[c.key] = c.value
         self.assertEqual(carried, {
-            P.SAFETY_TYPES["work"]: {"prefabricated_construction": 0.15, "robotics": 0.35, "containerization": 0.15,
-                                     "knowledge_economy": 0.25, "law_clade_citizenship": 0.05},
+            P.SAFETY_TYPES["work"]: {"dynamite": 0.07, "electrical_generation": 0.07, "steel_railway_cars": 0.06,
+                                     "prefabricated_construction": 0.15, "robotics": 0.35, "containerization": 0.15,
+                                     "knowledge_economy": 0.05, "law_clade_citizenship": 0.05},
             P.SAFETY_TYPES["external"]: {"modern_urban_planning": 0.2, "computer_aided_design": 0.1,
                                          "cellular_networks": 0.1, "autonomous_vehicles": 0.1,
                                          "law_clade_citizenship": 0.15}})
         self.assertEqual({c.kind for c in self.carriers
                           if c.type in P.SAFETY_TYPES.values() and c.key == "law_clade_citizenship"}, {"law"})
         self.assertLessEqual(max(sum(v.values()) for v in carried.values()), P.SAFETY_MAX)
+
+    def test_early_safety_is_a_fifth_and_the_laws_stay_bigger(self):
+        """#2234 stage 3 (spec § 4.5): safer blasting, electric light and air brakes prevent a fifth of work deaths by
+        era 4; Workplace Safety at level 5 under Regulatory Bodies still takes more, half."""
+        early = DM.totals(self.carriers, {"dynamite", "electrical_generation", "steel_railway_cars"})
+        self.assertAlmostEqual(early[P.SAFETY_TYPES["work"]], 0.20)
+        laws = DM.totals(self.carriers, laws={"law_regulatory_bodies"}, institutions={"institution_workplace_safety": 5},
+                         institution_impact=1.0)
+        self.assertLessEqual(sum(laws[t] for t in P.MORTALITY_TYPES["work"]), -0.5 + 1e-9)
 
     def test_policing_and_criminal_justice_lower_deaths_from_violence(self):
         """Accidents and violence (2026-10-16): every police law but No Police lowers the cause a level of the Ministry of

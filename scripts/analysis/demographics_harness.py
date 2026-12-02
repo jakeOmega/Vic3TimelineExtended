@@ -711,7 +711,8 @@ RICH_TODAY = dict(sol=40, literacy=0.99, urban_share=0.8, techs=MED_TODAY,
 # e0 and e65 in years, imr per 1,000 births, mmr maternal deaths per 100,000 births.
 # #2234: the technologies the design gives lines: public health (Modern Sewerage, Pasteurization) and early work safety
 # (Dynamite, Electrical Generation, Steel Railway Cars). No 1836 country holds them; every country holds the first two
-# by 1950, so the gated rows from 1950 hold them (the review of Task 5: the gate saw no public health without them).
+# by 1950, so the gated rows from 1950 hold them (the review of Task 5: the gate saw no public health without them),
+# and the three era 3 safety technologies too (stage 3).
 PH_TECHS = frozenset({"modern_sewerage", "pasteurization"})
 EARLY_SAFE = frozenset({"dynamite", "electrical_generation", "steel_railway_cars"})
 # #2234: the year AI Britain held Modern Sewerage (era 2), for Britain 1900's public health, drifted from it. No save of
@@ -727,7 +728,7 @@ MEDICINE_SCENARIOS = [
      # infant deaths from 115 (#2234 stage 3: Charitable's +0.06 a level takes them to about 118, under history's
      # floor; the approved spec's § 6 had 91 after its four stages: the model's infants die less often than history's)
      {"imr": (115, 170), "e0": (44, 52)}),
-    ("West 1950", dict(sol=25, literacy=0.95, urban_share=0.65, techs=MED_1950 | PH_TECHS,
+    ("West 1950", dict(sol=25, literacy=0.95, urban_share=0.65, techs=MED_1950 | PH_TECHS | EARLY_SAFE,
                        laws={PHI, "law_dedicated_police", "law_regulatory_bodies"},
                        institutions={HEALTH: 5, "institution_workplace_safety": 2, "institution_police": 3}),
      # e0 from 60: the model's deaths at 20-50 run three to four times Britain's in 1950 (the
@@ -735,19 +736,19 @@ MEDICINE_SCENARIOS = [
      # (#2234: public health takes them to about 16, stage 3's reach to 15.0; the spec's § 6 table had 17, history
      # 21-52; the model's infants die less often than history's while its adults die more often)
      {"imr": (13, 55), "e0": (60, 71), "e65": (12, 16), "mmr": (30, 150)}),
-    ("West 1990", dict(sol=38, literacy=0.98, urban_share=0.75, techs=MED_1990 | PH_TECHS,
+    ("West 1990", dict(sol=38, literacy=0.98, urban_share=0.75, techs=MED_1990 | PH_TECHS | EARLY_SAFE,
                        laws={PHI, "law_old_age_pension", "law_dedicated_police", "law_worker_protections"},
                        institutions={HEALTH: 6, "institution_workplace_safety": 4,
                                      "institution_ministry_of_consumer_protection": 3, "institution_police": 4}),
      {"imr": (0, 12), "e0": (72, 80), "e65": (15, 20), "mmr": (0, 25)}),
-    ("Rich today", dict(RICH_TODAY, techs=RICH_TODAY["techs"] | PH_TECHS),
+    ("Rich today", dict(RICH_TODAY, techs=RICH_TODAY["techs"] | PH_TECHS | EARLY_SAFE),
      {"imr": (0, 6), "e0": (77, 84), "e65": (18, 23), "mmr": (0, 15)}),
-    ("India 1975", dict(sol=9, literacy=0.35, urban_share=0.2, techs=MED_1950 | PH_TECHS, laws={CHS},
+    ("India 1975", dict(sol=9, literacy=0.35, urban_share=0.2, techs=MED_1950 | PH_TECHS | EARLY_SAFE, laws={CHS},
                         institutions={HEALTH: 1}),
      # infant deaths from 85 (#2234: public health takes them to about 98, stage 3's access to 94 and its reach to 88;
      # the spec's § 6 table had 94, history 110-150; as West 1950's)
      {"imr": (85, 150), "e0": (46, 56)}),
-    ("Medicine, no health system", dict(sol=10, literacy=0.3, urban_share=0.15, techs=MED_1990 | PH_TECHS),
+    ("Medicine, no health system", dict(sol=10, literacy=0.3, urban_share=0.15, techs=MED_1990 | PH_TECHS | EARLY_SAFE),
      {"imr": (70, 130), "e0": (48, 60)}),
 ]
 # (label, with the law, without it, (low, high) for the gain in e0): a health law before modern

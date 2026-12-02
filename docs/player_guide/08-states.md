@@ -930,7 +930,9 @@ Ministry of Health, in incorporated states only, up to four in five people under
 Charity Hospitals, nine in ten under Private Health Insurance and everyone
 under Public Health Insurance. So a Public Health Insurance
 law does little before antibiotics, and medicine without a health system
-reaches less than half the people. Sewers and safe milk cut infection in
+reaches less than half the people. From Modern Vaccines, vaccination campaigns
+and pharmacies carry medicine against infection to some of the rest, more where
+more people read. Sewers and safe milk cut infection in
 towns over decades, from Modern Sewerage a little and from Pasteurization
 most: in full where three in five people are urban, less in a rural state.
 The medical technologies and the health,
@@ -940,9 +942,10 @@ level of the Ministry of Public Safety in incorporated states: 3% a level under 
 Dedicated or Militarized Police Force, 2% under Local Police or Private Policing,
 nothing under No Police. Restorative Justice lowers them 4% and
 Rehabilitation-Focused Criminal Justice 8%; Penal Labor Camps raise deaths at
-work. Later technologies make work and everyday life safer whatever the
-laws: Prefabricated Construction, Industrial Robotics, Containerization and
-Knowledge Economy together prevent nine in ten deaths at work. Modern Urban
+work. Technologies make work and everyday life safer whatever the laws:
+Dynamite, Electrical Generation and Steel Railway Cars prevent a fifth of deaths
+at work, and Prefabricated Construction, Industrial Robotics, Containerization
+and Knowledge Economy take that to nine in ten. Modern Urban
 Planning, Computer-Aided Design and Cellular Networks prevent two in five deaths
 from accidents and violence, half once Autonomous Vehicles is researched. One
 law goes further: under Clade Citizenship, people born to bodies built for the

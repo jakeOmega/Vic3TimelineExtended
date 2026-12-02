@@ -206,6 +206,8 @@ INJECT:flash_freezing = {
 INJECT:dynamite = {
 	modifier = {
 		country_st_res_ammunition_decay_add = -0.005
+		# census only, early work safety (#2234): safer blasting than black powder and nitroglycerin
+		state_work_safety_add = 0.07
 	}
 }
 
