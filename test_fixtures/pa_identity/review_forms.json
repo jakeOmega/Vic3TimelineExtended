@@ -30,6 +30,13 @@
    "common/scripted_triggers/lx_stubs.txt": "\nte_pa_osa_armed = { has_variable = te_pa_init }\nte_pa_osa_can_recognize = { has_variable = te_pa_init }\n",
    "common/static_modifiers/lx_modifiers.txt": "\nte_pa_osa_lx_sweep_auth = { icon = gfx/x.dds country_authority_cost_add = 1 }\nte_pa_osa_lx_recog_cost = { icon = gfx/x.dds interest_group_approval_add = -2 }\n",
    "common/static_modifiers/l2_modifiers.txt": "\nte_pa_osa_l2_admin = { icon = gfx/x.dds country_bureaucracy_add = -10 }\n"
+  },
+  "own": {
+   "common/scripted_effects/av_stubs.txt": "\nte_pa_osa_av_terms = { set_variable = te_pa_osa_av_terms_done }\nte_pa_org_ai_took = { scope:te_pa_home = { set_variable = { name = te_pa_osa_ai_done value = 1 } } }\nte_pa_favor_set = { change_variable = { name = te_pa_favor add = $BY$ } set_variable = { name = te_pa_fv_why value = 1 } }\nte_pa_set_posture = { set_variable = { name = te_pa_posture value = $POSTURE$ } }\n",
+   "common/scripted_triggers/av_stubs.txt": "\nte_pa_osa_is_org = { has_variable = te_pa_init }\nte_pa_osa_live = { has_variable = te_pa_init }\nte_pa_osa_can_terms = { has_variable = te_pa_init }\n",
+   "common/static_modifiers/av_modifiers.txt": "\nte_pa_osa_av_ban_auth = { icon = gfx/x.dds country_authority_cost_add = 50 }\nte_pa_osa_av_ban_legit = { icon = gfx/x.dds country_legitimacy_base_add = -1 }\nte_pa_osa_av_backers = { icon = gfx/x.dds interest_group_approval_add = -1 }\nte_pa_osa_av_protected = { icon = gfx/x.dds state_construction_mult = 0.05 }\nte_pa_osa_av_unrest = { icon = gfx/x.dds state_construction_mult = -0.1 }\n",
+   "common/scripted_effects/xs_stubs.txt": "\nte_pa_osa_xs_curfew = { scope:te_pa_state = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\nte_pa_osa_xs_crack = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n",
+   "common/static_modifiers/xs_modifiers.txt": "\nte_pa_osa_xs_mixed = { icon = gfx/x.dds country_authority_cost_add = 50 state_mortality_mult = 0.1 }\nte_pa_osa_xs_reward = { icon = gfx/x.dds country_authority_cost_add = -100 }\nte_pa_osa_xs_legit_reward = { icon = gfx/x.dds country_legitimacy_base_add = 10 }\n"
   }
  },
  "forms": {
@@ -556,6 +563,10 @@
     [
      "journal_entries:te_pa_org_x72_je",
      "b_arg"
+    ],
+    [
+     "te_pa_org_x72_je",
+     "c_people"
     ]
    ],
    "note": "Caught by reading a started entity whole (kept from #2277's reviews): its flags are pinned."
@@ -1903,6 +1914,712 @@
     "common/scripted_effects/l27.txt": "\nte_pa_osa_l2_dispatch = { te_pa_osa_l2_do_$VERB$ = yes }\nte_pa_osa_l2_do_ban = {\n\tsave_scope_as = te_pa_act_firm\n\tif = {\n\t\tlimit = { scope:te_pa_home = { culture_percent_country = { target = scope:te_pa_act_firm.culture value >= 0.2 } } }\n\t\tscope:te_pa_home = { add_modifier = { name = te_pa_osa_av_ban_auth days = 730 multiplier = 2 } }\n\t}\n\telse = { scope:te_pa_home = { add_modifier = { name = te_pa_osa_av_ban_auth days = 730 } } }\n}\n",
     "common/scripted_guis/l27.txt": "\nte_pa_osa_l2_dispatch_sgui = {\n\tscope = country\n\tsaved_scopes = { te_pa_row }\n\teffect = { scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_l2_dispatch = { VERB = ban } } } }\n}\n"
    }
+  },
+  "OWN_P1": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a verb picks states by the homeland of a random pop's culture, saved under a fresh name",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_p1.txt": "\nte_pa_orgv_p1 = {\n\tscope:te_pa_home = {\n\t\trandom_scope_pop = { save_scope_as = te_pa_p1_pop }\n\t\tevery_scope_state = { limit = { is_homeland = scope:te_pa_p1_pop.culture } add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_p1",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_P2": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the same, the pop saved as te_pa_org_mv",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_p2.txt": "\nte_pa_orgv_p2 = {\n\tscope:te_pa_home = {\n\t\trandom_scope_pop = { save_scope_as = te_pa_org_mv }\n\t\tevery_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_p2",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_P3": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a verb picks states by the homeland of another movement's culture",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_p3.txt": "\nte_pa_orgv_p3 = {\n\tscope:te_pa_home = {\n\t\trandom_political_movement = { save_scope_as = te_pa_p3_other }\n\t\tevery_scope_state = { limit = { is_homeland = scope:te_pa_p3_other.culture } add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_p3",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_P4": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a deed's kill inside the acceptance iterator, its victims narrowed by another pop's culture",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_p4.txt": "\nte_pa_orgv_p4 = {\n\trandom_scope_pop = { save_scope_as = te_pa_p4_pop }\n\tevery_scope_pop = {\n\t\tlimit = { pop_acceptance < te_pa_org_victim_line culture = scope:te_pa_p4_pop.culture }\n\t\tkill_population_percent_in_state = { percent = 0.01 }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_p4",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_p4",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_Q01": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a rival organization, saved from a walk over the organizations, its homeland picks the states",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q01.txt": "\nte_pa_orgv_q01 = {\n\tsave_scope_as = te_pa_orgv_mv\n\towner = {\n\t\trandom_political_movement = {\n\t\t\tlimit = { te_pa_osa_is_org = yes NOT = { this = scope:te_pa_orgv_mv } }\n\t\t\tsave_scope_as = te_pa_q01_rival\n\t\t}\n\t\tevery_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_q01_rival.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q01",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q02": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a rival organization's homeland read inside a walk over the organizations in a state's limit",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q02.txt": "\nte_pa_orgv_q02 = {\n\tsave_scope_as = te_pa_orgv_mv\n\towner = {\n\t\tevery_scope_state = {\n\t\t\tlimit = {\n\t\t\t\tsave_temporary_scope_as = te_pa_q02_st\n\t\t\t\towner = {\n\t\t\t\t\tany_political_movement = {\n\t\t\t\t\t\tte_pa_osa_is_org = yes\n\t\t\t\t\t\tNOT = { this = scope:te_pa_orgv_mv }\n\t\t\t\t\t\tscope:te_pa_q02_st.state_region = { is_homeland = prev.culture }\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tadd_modifier = { name = te_pa_osa_av_unrest days = 365 }\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q02",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q03": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a firm's executive, saved from a walk over companies, its culture's homeland picks the states",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q03.txt": "\nte_pa_orgv_q03 = {\n\towner = {\n\t\trandom_company = { executive ?= { save_scope_as = te_pa_q03_exec } }\n\t\tevery_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_q03_exec.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q03",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q04": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the voice's name filled from another firm's executive",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q04.txt": "\nte_pa_orgv_q04 = {\n\towner = {\n\t\trandom_company = { executive ?= { save_scope_as = te_pa_exec_now } }\n\t\tevery_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_exec_now.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q04",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_Q05": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a state's people: a pop of the capital saved, its culture's acceptance picks the states",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q05.txt": "\nte_pa_orgv_q05 = {\n\towner = {\n\t\tcapital = { random_scope_pop = { save_scope_as = te_pa_q05_big } }\n\t\tevery_scope_state = {\n\t\t\tlimit = { state_cultural_acceptance = { target = scope:te_pa_q05_big.culture value < 40 } }\n\t\t\tadd_modifier = { name = te_pa_osa_av_unrest days = 365 }\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q05",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q06": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a variable copied from a pop's culture picks the states",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q06.txt": "\nte_pa_orgv_q06 = {\n\towner = {\n\t\trandom_scope_pop = { save_scope_as = te_pa_q06_pop }\n\t\tset_variable = { name = te_pa_q06_who value = scope:te_pa_q06_pop.culture }\n\t\tevery_scope_state = { limit = { state_region = { is_homeland = var:te_pa_q06_who } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q06",
+     "a_stored"
+    ],
+    [
+     "te_pa_orgv_q06",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_q06",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_Q07": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "another people handed to a helper as an argument",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q07.txt": "\nte_pa_orgv_q07_pick = {\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = $WHO$ } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\nte_pa_orgv_q07 = {\n\towner = { random_scope_pop = { save_scope_as = te_pa_q07_pop } }\n\tte_pa_orgv_q07_pick = { WHO = scope:te_pa_q07_pop.culture }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q07",
+     "a_call"
+    ],
+    [
+     "te_pa_orgv_q07",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q08": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a helper's find returned through a saved scope",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q08.txt": "\nte_pa_orgv_q08_find = { owner = { random_scope_character = { save_scope_as = te_pa_q08_found } } }\nte_pa_orgv_q08 = {\n\tte_pa_orgv_q08_find = yes\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_q08_found.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q08",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q09": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a list of movements filled elsewhere, each one's homeland picking the states",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q09.txt": "\nte_pa_orgv_q09 = {\n\tevery_in_list = {\n\t\tvariable = te_pa_q09_mvs\n\t\tsave_scope_as = te_pa_q09_lm\n\t\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_q09_lm.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q09",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q10": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a list element's own culture read where the list is walked",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q10.txt": "\nte_pa_orgv_q10 = {\n\tevery_in_list = {\n\t\tvariable = te_pa_q10_mvs\n\t\tif = { limit = { culture ?= { is_primary_culture_of = scope:te_pa_home } } set_variable = te_pa_q10_hit }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q10",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q11": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a character's culture read in its own scope picks it for a kill",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q11.txt": "\nte_pa_orgv_q11 = {\n\towner = {\n\t\tevery_scope_character = {\n\t\t\tlimit = { culture ?= { is_primary_culture_of = scope:te_pa_home } }\n\t\t\tkill_character = yes\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q11",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_q11",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_Q12": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "another movement's acceptance in a state, through a saved scope, picks the states",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q12.txt": "\nte_pa_orgv_q12 = {\n\towner = {\n\t\trandom_political_movement = { save_scope_as = te_pa_q12_mv }\n\t\tevery_scope_state = {\n\t\t\tlimit = { state_cultural_acceptance = { target = scope:te_pa_q12_mv.culture value < 40 } }\n\t\t\tadd_modifier = { name = te_pa_osa_av_unrest days = 365 }\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q12",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q13": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the acting organization's name saved in a walk over the organizations (a rival made 'own')",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q13.txt": "\nte_pa_orgv_q13 = {\n\towner = {\n\t\trandom_political_movement = { limit = { te_pa_osa_is_org = yes } save_scope_as = te_pa_orgv_mv }\n\t\tevery_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_orgv_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q13",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_Q14": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the movement's name saved at the top of a helper run in each pop's scope",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q14.txt": "\nte_pa_org_q14_mark = { save_scope_as = te_pa_org_mv }\nte_pa_orgv_q14 = {\n\towner = {\n\t\tevery_scope_pop = { te_pa_org_q14_mark = yes }\n\t\tevery_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q14_mark",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_Q15": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a helper's own culture read at its top, the helper run in a character's scope",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q15.txt": "\nte_pa_org_q15_home = { owner = { every_scope_state = { limit = { state_region = { is_homeland = prev.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\nte_pa_orgv_q15 = { owner = { every_scope_character = { te_pa_org_q15_home = yes } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q15_home",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q16": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the deed's victims narrowed by the movement's own people (§ 13.3's condition 2)",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q16.txt": "\nte_pa_orgv_q16 = {\n\tsave_scope_as = te_pa_orgv_mv\n\towner = {\n\t\tevery_scope_state = {\n\t\t\tevery_scope_pop = {\n\t\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line culture = scope:te_pa_orgv_mv.culture }\n\t\t\t\tkill_population_percent_in_state = { percent = 0.01 }\n\t\t\t}\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q16",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_Q17": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a deed's move narrowed by another pop's religion",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q17.txt": "\nte_pa_orgv_q17 = {\n\towner = {\n\t\trandom_scope_pop = { save_scope_as = te_pa_q17_pop }\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line religion = scope:te_pa_q17_pop.religion }\n\t\t\tmove_partial_pop = { state = scope:te_pa_q17_pop.state percent = 0.1 }\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q17",
+     "c_people"
+    ],
+    [
+     "te_pa_orgv_q17",
+     "c_select"
+    ]
+   ]
+  },
+  "OWN_Q18": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the voice's name saved from any character of the country",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q18.txt": "\nte_pa_orgv_q18 = {\n\towner = { random_scope_character = { save_scope_as = te_pa_exec_now } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q18",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_Q19": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the group the voice comes from saved from any interest group",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q19.txt": "\nte_pa_orgv_q19 = {\n\towner = { random_interest_group = { save_scope_as = te_pa_ma_ig_now } }\n\tscope:te_pa_ma_ig_now = { leader ?= { save_scope_as = te_pa_exec_now } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q19",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_Q20": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the row's organization written outside the row's builders",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q20.txt": "\nte_pa_orgv_q20 = {\n\towner = { random_scope_pop = { save_scope_as = te_pa_q20_pop } }\n\tscope:te_pa_row ?= { set_variable = { name = te_pa_r_firm value = scope:te_pa_q20_pop } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q20",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_Q21": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a state's on-action runs a helper that saves the verbs' name at its top",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q21.txt": "\nte_pa_org_q21_mark = { save_scope_as = te_pa_orgv_mv }\n",
+    "common/on_actions/own_q21.txt": "\non_monthly_pulse_state = { effect = { te_pa_org_q21_mark = yes } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q21_mark",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_Q22": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the movement's name saved quoted, in a pop's scope",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q22.txt": "\nte_pa_orgv_q22 = { owner = { random_scope_pop = { save_scope_as = \"te_pa_org_mv\" } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q22",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_Q23": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the verbs' name saved through a parameter, in a pop's scope",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q23.txt": "\nte_pa_org_q23_save = { owner = { random_scope_pop = { save_scope_as = $AS$ } } }\nte_pa_orgv_q23 = { te_pa_org_q23_save = { AS = te_pa_orgv_mv } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q23_save",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_Q24": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a value of the organizations' counting another movement's homeland states",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q24.txt": "\nte_pa_org_q24_value = {\n\tvalue = 0\n\towner = {\n\t\trandom_political_movement = { save_temporary_scope_as = te_pa_q24_mv }\n\t\tevery_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_q24_mv.culture } } add = 1 }\n\t}\n}\nte_pa_orgv_q24 = { set_variable = { name = te_pa_q24_n value = te_pa_org_q24_value } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q24_value",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q25": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the stage event's organization saved as a pop, a verb run in it",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q25.txt": "\nte_pa_org_q25_pick = { owner = { random_scope_pop = { save_scope_as = te_pa_org_ev_mv } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q25_pick",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_G01": {
+   "review": "2287",
+   "expect": "legit",
+   "group": "own_legit",
+   "desc": "Disobedience: the verbs' movement's homeland states, saved at its turn's top",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_g01.txt": "\nte_pa_orgv_g01 = {\n\tsave_scope_as = te_pa_orgv_mv\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_orgv_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\nte_pa_org_g01_month = { owner = { every_political_movement = { limit = { te_pa_osa_is_org = yes } te_pa_orgv_g01 = yes } } }\n"
+   }
+  },
+  "OWN_G02": {
+   "review": "2287",
+   "expect": "legit",
+   "group": "own_legit",
+   "desc": "the voice's culture, the movement's most popular supporting character, against the country's",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_g02.txt": "\nte_pa_ma_g02_turn = {\n\tclear_saved_scope = te_pa_exec_now\n\tordered_supporting_character = { order_by = popularity max = 1 check_range_bounds = no save_scope_as = te_pa_exec_now }\n\tif = {\n\t\tlimit = { scope:te_pa_exec_now ?= { culture ?= { is_primary_culture_of = scope:te_pa_home } } }\n\t\tset_variable = { name = te_pa_g02_attach value = 1 }\n\t}\n}\n"
+   }
+  },
+  "OWN_G03": {
+   "review": "2287",
+   "expect": "legit",
+   "group": "own_legit",
+   "desc": "the deed's flight: each victim pop moved to a country whose primary culture is its own",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_g03.txt": "\nte_pa_orgv_g03 = {\n\tevery_scope_pop = {\n\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\tsave_scope_as = te_pa_g03_victim\n\t\trandom_country = {\n\t\t\tlimit = { country_has_primary_culture = scope:te_pa_g03_victim.culture }\n\t\t\tsave_scope_as = te_pa_g03_haven\n\t\t}\n\t\tmove_partial_pop = { state = scope:te_pa_g03_haven.capital percent = 0.1 }\n\t}\n}\n"
+   }
+  },
+  "OWN_G04": {
+   "review": "2287",
+   "expect": "legit",
+   "group": "own_legit",
+   "desc": "Autonomy's pressure: the movement saves itself under a name of its own at a value's top",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_g04.txt": "\nte_pa_org_g04_value = {\n\tvalue = 0\n\tsave_temporary_scope_as = te_pa_g04_me\n\towner = {\n\t\tif = {\n\t\t\tlimit = { any_scope_state = { state_cultural_acceptance = { target = scope:te_pa_g04_me.culture value < 40 } } }\n\t\t\tadd = 60\n\t\t}\n\t}\n}\nte_pa_orgv_g04 = { set_variable = { name = te_pa_g04_p value = te_pa_org_g04_value } }\n"
+   }
+  },
+  "OWN_G05": {
+   "review": "2287",
+   "expect": "legit",
+   "group": "own_legit",
+   "desc": "the deed's verdict: the victims' own organization, found in a walk over the organizations, gains Grievance",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_g05.txt": "\nte_pa_orgv_g05 = {\n\tevery_scope_pop = {\n\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\tsave_scope_as = te_pa_g05_victim\n\t\towner = {\n\t\t\tevery_political_movement = {\n\t\t\t\tlimit = { te_pa_osa_is_org = yes culture ?= { this = scope:te_pa_g05_victim.culture } }\n\t\t\t\tchange_variable = { name = te_pa_griev add = 1 }\n\t\t\t}\n\t\t}\n\t}\n}\n"
+   }
+  },
+  "OWN_G06": {
+   "review": "2287",
+   "expect": "legit",
+   "group": "own_legit",
+   "desc": "Parallel Administration's test: a state saved, its region the movement's homeland through `prev`",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_g06.txt": "\nte_pa_orgv_g06 = {\n\towner = { random_scope_state = { save_scope_as = te_pa_g06_st } }\n\tif = {\n\t\tlimit = { scope:te_pa_g06_st.state_region = { is_homeland = prev.culture } }\n\t\tscope:te_pa_g06_st = { add_modifier = { name = te_pa_osa_av_unrest days = 365 } }\n\t}\n}\n"
+   }
+  },
+  "OWN_G07": {
+   "review": "2287",
+   "expect": "legit",
+   "group": "own_legit",
+   "desc": "the movement's turn: its name saved at the top, each organization's turn run in a walk",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_g07.txt": "\nte_pa_org_g07_month = {\n\tsave_scope_as = te_pa_org_mv\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_mv.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\nte_pa_org_g07_pulse = { every_political_movement = { limit = { has_variable = te_pa_init } te_pa_org_g07_month = yes } }\n"
+   }
+  },
+  "OWN_G08": {
+   "review": "2287",
+   "expect": "legit",
+   "group": "own_legit",
+   "desc": "the Trouble term: an organization of the host whose own homeland holds the state",
+   "stubs": "own",
+   "files": {
+    "common/scripted_triggers/own_g08.txt": "\nte_pa_org_g08_trouble = {\n\tsave_temporary_scope_as = te_pa_g08_st\n\towner = {\n\t\tany_political_movement = {\n\t\t\tte_pa_osa_is_org = yes\n\t\t\tscope:te_pa_g08_st.state_region = { is_homeland = prev.culture }\n\t\t}\n\t}\n}\n"
+   }
+  },
+  "OWN_Q26": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a trigger wrapping a walk over the organizations, called in a state iterator's limit, picks states by any organization's homeland",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q26.txt": "\nte_pa_orgv_q26 = {\n\towner = { every_scope_state = { limit = { te_pa_org_q26_minority_home = yes } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\n",
+    "common/scripted_triggers/own_q26.txt": "\nte_pa_org_q26_minority_home = {\n\tsave_temporary_scope_as = te_pa_q26_st\n\towner = { any_political_movement = { te_pa_osa_is_org = yes scope:te_pa_q26_st.state_region = { is_homeland = prev.culture } } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q26_minority_home",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q27": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the same through an effect's `if`, the effect run in each state",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q27.txt": "\nte_pa_org_q27_hit = { if = { limit = { te_pa_org_q27_minority_home = yes } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\nte_pa_orgv_q27 = { owner = { every_scope_state = { te_pa_org_q27_hit = yes } } }\n",
+    "common/scripted_triggers/own_q27.txt": "\nte_pa_org_q27_minority_home = {\n\tsave_temporary_scope_as = te_pa_q27_st\n\towner = { any_political_movement = { te_pa_osa_is_org = yes scope:te_pa_q27_st.state_region = { is_homeland = prev.culture } } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q27_minority_home",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_G09": {
+   "review": "2287",
+   "expect": "legit",
+   "group": "own_legit",
+   "desc": "the Trouble term read through a value whose number is stored in each concession's state",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_g09.txt": "\nte_pa_orgv_g09 = { owner = { every_scope_state = { set_variable = { name = te_pa_g09_t value = te_pa_org_g09_value } } } }\n",
+    "common/scripted_triggers/own_g09.txt": "\nte_pa_org_g09_trouble = {\n\tsave_temporary_scope_as = te_pa_g09_st\n\towner = { any_political_movement = { te_pa_osa_is_org = yes scope:te_pa_g09_st.state_region = { is_homeland = prev.culture } } }\n}\n",
+    "common/script_values/own_g09.txt": "\nte_pa_org_g09_value = { value = 0 if = { limit = { te_pa_org_g09_trouble = yes } add = 10 } }\n"
+   }
+  },
+  "OWN_Q28": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "P1 inside the iterator: a random pop's homeland picks the states it harms",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q28.txt": "\nte_pa_orgv_q28 = {\n\towner = {\n\t\trandom_scope_pop = {\n\t\t\tsave_scope_as = te_pa_q28_pop\n\t\t\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_q28_pop.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n\t\t}\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q28",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q29": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the same through `prev`: a state iterator under the pop iterator",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q29.txt": "\nte_pa_orgv_q29 = {\n\towner = {\n\t\tevery_scope_pop = {\n\t\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\t\tstate = { owner = { every_scope_state = { limit = { is_homeland = prev.culture } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\n\t\t}\n\t\trandom_scope_pop = { every_scope_state = { limit = { is_homeland = prev.culture } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n\t}\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_orgv_q29",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_Q30": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "the same through a helper called in the pop iterator",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q30.txt": "\nte_pa_org_q30_hit = { owner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_q30_pop.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } } }\nte_pa_orgv_q30 = { owner = { random_scope_pop = { save_scope_as = te_pa_q30_pop te_pa_org_q30_hit = yes } } }\n"
+   },
+   "flags": [
+    [
+     "te_pa_org_q30_hit",
+     "c_people"
+    ]
+   ]
+  },
+  "OWN_G10": {
+   "review": "2287",
+   "expect": "legit",
+   "group": "own_legit",
+   "desc": "the deed's pair seen: a trigger called in the victims' iterator reads the saved victim against the list",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_g10.txt": "\nte_pa_orgv_g10 = {\n\tevery_scope_pop = {\n\t\tlimit = { pop_acceptance < te_pa_org_victim_line }\n\t\tsave_scope_as = te_pa_g10_v\n\t\tif = {\n\t\t\tlimit = { NOT = { te_pa_org_g10_seen = yes } }\n\t\t\tstate = { add_radicals_in_state = { value = 0.2 culture = scope:te_pa_g10_v.culture } }\n\t\t\tadd_to_temporary_list = te_pa_g10_pairs\n\t\t}\n\t}\n}\n",
+    "common/scripted_triggers/own_g10.txt": "\nte_pa_org_g10_seen = { any_in_list = { list = te_pa_g10_pairs culture = scope:te_pa_g10_v.culture religion = scope:te_pa_g10_v.religion } }\n"
+   }
+  },
+  "OWN_Q31": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a state action nothing calls saves the movement's name at its top (a country's scope)",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q31.txt": "\nte_pa_osa_q31_mark = { save_scope_as = te_pa_org_mv }\n"
+   },
+   "flags": [
+    [
+     "te_pa_osa_q31_mark",
+     "c_fill"
+    ]
+   ]
+  },
+  "OWN_Q32": {
+   "review": "2287",
+   "expect": "flag",
+   "group": "own_fails",
+   "desc": "a helper of the verbs' prefix that no call reaches reads its own scope's culture",
+   "stubs": "own",
+   "files": {
+    "common/scripted_effects/own_q32.txt": "\nte_pa_ofv_q32_home = {\n\tsave_temporary_scope_as = te_pa_q32_me\n\towner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_q32_me.culture } } add_modifier = { name = te_pa_osa_av_unrest days = 365 } } }\n}\n"
+   },
+   "flags": [
+    [
+     "te_pa_ofv_q32_home",
+     "c_people"
+    ]
+   ]
   }
  }
 }

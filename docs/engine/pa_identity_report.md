@@ -10,6 +10,22 @@ A state action's read of its own organization's people that decides only its ava
 4. The read is of the acted-on organization's own movement, reached from the action's own scope.
 5. It is not one piece of a pattern that works as a campaign against a people.
 
+A verb's "own movement" is checked, not assumed (#2287): in the organizations' own doing a culture or religion read is the acting organization's only through the names below, through its own scope where every call of the definition is an actor's, through the slot key or a display copy, as the iterated pop's own (choosing no state, pop or character, and never the deed's victims), or as a walked organization's own that no choosing condition reads; any other is another people's (`c_people`), and a trusted name filled from anything but the acting organization fails (`c_fill`).
+
+## The acting organization's names
+
+- trusted: `scope:te_pa_org_mv`, `scope:te_pa_orgv_mv` (the acting organization), `scope:te_pa_exec_now` (its voice); a verb is also run in `scope:te_pa_org_ev_mv`, `scope:te_pa_row.var:te_pa_r_firm`, `var:te_pa_r_firm`
+- every name the organizations' definitions save at an actor's own scope (a read of an untrusted one's people fails):
+  - `te_pa_act_firm` (not trusted): `te_pa_org_ai_armed`
+  - `te_pa_firm` (not trusted): `te_pa_ma_turn`
+  - `te_pa_l_actor` (not trusted): `te_pa_org_stage_set`, `te_pa_orgv_line`
+  - `te_pa_ma_gone` (not trusted): `te_pa_ma_suspend`
+  - `te_pa_note_mv` (not trusted): `te_pa_org_stage_notice`, `te_pa_org_terms_break`, `te_pa_org_terms_settle`
+  - `te_pa_org_ev_mv` (a verb run in it is the organization's; a read of its people fails): `te_pa_org_stage_notice`
+  - `te_pa_org_ledger_mv` (not trusted): `te_pa_org_stage_set`
+  - `te_pa_org_mv` (trusted): `te_pa_org_month`
+  - `te_pa_orgv_mv` (trusted): `te_pa_orgv_reveal_cell`, `te_pa_orgv_suspend`, `te_pa_orgv_turn`
+
 ## Flags
 
 _None._
