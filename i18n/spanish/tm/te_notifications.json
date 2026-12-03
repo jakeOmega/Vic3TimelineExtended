@@ -2569,11 +2569,11 @@
  },
  "notification_te_pa_firm_failing_desc": {
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]'s prosperity is low and falling, or it has been failing for a year. While it fails, Survival weighs more in what it seeks.",
-  "es": "La prosperidad de [SCOPE.sCompany('te_pa_note_firm').GetName] es baja y va a menos, o lleva un año fracasando. Mientras fracasa, la Supervivencia pesa más en lo que busca."
+  "es": "La prosperidad de [SCOPE.sCompany('te_pa_note_firm').GetName] es baja y va a menos, o lleva un año en declive. Mientras está en declive, la Supervivencia pesa más en lo que busca."
  },
  "notification_te_pa_firm_failing_name": {
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Is Failing",
-  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] fracasa"
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] está en declive"
  },
  "notification_te_pa_fv_scandal_desc": {
   "en": "We asked [SCOPE.sCompany('te_pa_note_firm').GetName] to put its money behind our side, and part of it went in secret. It has come out, and the scandal is ours as well as the firm's: our [concept_legitimacy] suffers for five years.",

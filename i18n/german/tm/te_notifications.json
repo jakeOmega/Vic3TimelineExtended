@@ -2569,11 +2569,11 @@
  },
  "notification_te_pa_firm_failing_desc": {
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]'s prosperity is low and falling, or it has been failing for a year. While it fails, Survival weighs more in what it seeks.",
-  "de": "Der Wohlstand von [SCOPE.sCompany('te_pa_note_firm').GetName] ist niedrig und sinkt, oder es scheitert seit einem Jahr. Solange es scheitert, wiegt Überleben schwerer in dem, was es anstrebt."
+  "de": "Der Wohlstand von [SCOPE.sCompany('te_pa_note_firm').GetName] ist niedrig und sinkt, oder es ist seit einem Jahr angeschlagen. Solange es angeschlagen ist, wiegt Überleben schwerer in dem, was es anstrebt."
  },
  "notification_te_pa_firm_failing_name": {
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Is Failing",
-  "de": "[SCOPE.sCompany('te_pa_note_firm').GetName] scheitert"
+  "de": "[SCOPE.sCompany('te_pa_note_firm').GetName] ist angeschlagen"
  },
  "notification_te_pa_fv_scandal_desc": {
   "en": "We asked [SCOPE.sCompany('te_pa_note_firm').GetName] to put its money behind our side, and part of it went in secret. It has come out, and the scandal is ours as well as the firm's: our [concept_legitimacy] suffers for five years.",
@@ -2733,7 +2733,7 @@
  },
  "notification_te_pa_play_pressed_name": {
   "en": "A Play over [SCOPE.sState('te_pa_note_state').GetName]",
-  "de": "Ein Diplomatisches Spiel um [SCOPE.sState('te_pa_note_state').GetName]"
+  "de": "Ein Diplomatiespiel um [SCOPE.sState('te_pa_note_state').GetName]"
  },
  "notification_te_pa_pledge_broken_abroad_desc": {
   "en": "We pledged to protect the concession of [SCOPE.sCompany('te_pa_note_firm').GetName] in [SCOPE.sState('te_pa_note_state').GetName], and did not act when it was lost. Our prestige suffers for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! years, every firm's Boldness rises, and every firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Connections.",

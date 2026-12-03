@@ -25697,11 +25697,11 @@
  },
  "te_pa.140.d_frontier": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to protect its trading post at [SCOPE.sState('te_pa_mv_target').GetName], on the frontier, from the people who hold that land. If we back it, we raise our Involvement in the region, stake our claim to the land around the post and take colonization rights over the people who hold it, as if we had beaten them in war: a colony of ours there grows faster, and for ten years neither they nor we may make war on the other. If we forbid it, the firm is to leave, though it may not obey.",
-  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat uns gebeten, seinen Handelsposten bei [SCOPE.sState('te_pa_mv_target').GetName] an der Grenze vor den Menschen zu schützen, die dieses Land halten. Unterstützen wir es, erhöhen wir unser Engagement in der Region, erheben Anspruch auf das Land um den Posten und erlangen Kolonisierungsrechte über die Menschen, die es halten, als hätten wir sie im Krieg besiegt: Eine Kolonie von uns dort wächst schneller, und zehn Jahre lang dürfen weder sie noch wir Krieg gegen den anderen führen. Verbieten wir es, soll das Unternehmen gehen, auch wenn es vielleicht nicht gehorcht."
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat uns gebeten, seinen Handelsposten bei [SCOPE.sState('te_pa_mv_target').GetName] im Grenzgebiet vor den Menschen zu schützen, die dieses Land halten. Unterstützen wir es, erhöhen wir unser Engagement in der Region, erheben Anspruch auf das Land um den Posten und erlangen Kolonisierungsrechte über die Menschen, die es halten, als hätten wir sie im Krieg besiegt: Eine Kolonie von uns dort wächst schneller, und zehn Jahre lang dürfen weder sie noch wir Krieg gegen den anderen führen. Verbieten wir es, soll das Unternehmen gehen, auch wenn es vielleicht nicht gehorcht."
  },
  "te_pa.140.d_lost": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] asks us to act over its concession in [SCOPE.sState('te_pa_mv_target').GetName], which the government there has already taken from it. If we back the firm now, we take the loss as ours to redress: within two years we move against [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], in a play or at war, or our word is broken.",
-  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] bittet uns, wegen seiner Konzession in [SCOPE.sState('te_pa_mv_target').GetName] tätig zu werden, die ihm die dortige Regierung bereits genommen hat. Unterstützen wir das Unternehmen jetzt, machen wir den Verlust zu einem, den wir wiedergutmachen müssen: Binnen zwei Jahren gehen wir gegen [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('AKK')] vor, in einem diplomatischen Spiel oder im Krieg, oder unser Wort ist gebrochen."
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] bittet uns, wegen seiner Konzession in [SCOPE.sState('te_pa_mv_target').GetName] tätig zu werden, die ihm die dortige Regierung bereits genommen hat. Unterstützen wir das Unternehmen jetzt, machen wir den Verlust zu einem, den wir wiedergutmachen müssen: Binnen zwei Jahren gehen wir gegen [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('AKK')] vor, in einem Diplomatiespiel oder im Krieg, oder unser Wort ist gebrochen."
  },
  "te_pa.140.e": {
   "en": "As our standing policy has it.",
@@ -25785,7 +25785,7 @@
  },
  "te_pa.143.a.tt": {
   "en": "We start a play against [SCOPE.sCountry('te_pa_rd_host_now').GetName] now, and the infamy we earn is halved for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! years.",
-  "de": "Wir beginnen jetzt ein diplomatisches Spiel gegen [SCOPE.sCountry('te_pa_rd_host_now').GetAltName('AKK')], und die Verrufenheit, die wir erwerben, wird #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! Jahre lang halbiert."
+  "de": "Wir beginnen jetzt ein Diplomatiespiel gegen [SCOPE.sCountry('te_pa_rd_host_now').GetAltName('AKK')], und die Verrufenheit, die wir erwerben, wird #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! Jahre lang halbiert."
  },
  "te_pa.143.b": {
   "en": "We will choose our moment.",
@@ -25793,7 +25793,7 @@
  },
  "te_pa.143.b.tt": {
   "en": "Nothing yet. If we are not at war with [SCOPE.sCountry('te_pa_rd_host_now').GetName] or leading a play against it in time, the pledge is broken.",
-  "de": "Noch nichts. Sind wir nicht rechtzeitig im Krieg mit [SCOPE.sCountry('te_pa_rd_host_now').GetAltName('DAT')] oder führen ein diplomatisches Spiel gegen dieses Land an, ist die Zusage gebrochen."
+  "de": "Noch nichts. Sind wir nicht rechtzeitig im Krieg mit [SCOPE.sCountry('te_pa_rd_host_now').GetAltName('DAT')] oder führen ein Diplomatiespiel gegen dieses Land an, ist die Zusage gebrochen."
  },
  "te_pa.143.c": {
   "en": "Let it pass. We cannot fight for every office.",
