@@ -169,8 +169,8 @@ class ToolsDocTests(unittest.TestCase):
         self.assertTrue(any("PROSE_FIGURES" in p for p in problems), problems)
 
     def test_an_audit_out_of_ci_left_unnamed(self):
-        stale = self.text.replace("Both, `mod_structure_audit` and `modifier_visibility_audit`, need",
-                                  "Both, `mod_structure_audit` and another, need")
+        stale = self.text.replace("come to one: `modifier_visibility_audit`, which needs",
+                                  "come to one: another, which needs")
         self.assertNotEqual(stale, self.text)
         problems = audit_registry.check_tools_doc(stale)[1]
         self.assertEqual(len(problems), 1, problems)
@@ -223,7 +223,7 @@ class WiringTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             run_audits.resolve(["no_such"])
         with self.assertRaises(SystemExit):
-            run_audits.resolve(["mod_structure"])  # reload only
+            run_audits.resolve(["modifier_visibility"])  # reload only
 
     def test_registry_imports_no_audit(self):
         tree = ast.parse(read("audit_registry.py"))
