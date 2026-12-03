@@ -769,6 +769,9 @@ te_pa_cn_trouble_value = {
 	if = { limit = { te_pa_org_cn_homeland_term = yes } add = te_pa_cn_t_org }
 	if = { limit = { te_pa_orgv_c_v_cboy > te_history_month_index } add = te_pa_cn_t_org_boycott }
 	if = { limit = { te_pa_orgv_c_v_csab > te_history_month_index } add = te_pa_cn_t_org_sabotage }
+	# Organizations B2 (§ 13.3 D2; te_pa_orgv_b2_values.txt): an attack on civilians' unrest in the state, while it
+	# stands (te_pa_org_unrest).
+	if = { limit = { has_modifier = te_pa_org_unrest } add = te_pa_cn_t_org_unrest }
 	min = 0
 	max = 100
 }

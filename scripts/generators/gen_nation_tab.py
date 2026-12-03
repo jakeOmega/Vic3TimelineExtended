@@ -259,6 +259,9 @@ KEEP_IN_LIST = {
                            "each banned organization's row and hover say so, and All Modifiers the modifier",
     "te_pa_osa_sweep_auth": "Private Actors' organizations: the authority the Sweeps in progress cost; each swept "
                             "organization's page gives the months left, and All Modifiers the modifier",
+    "te_pa_osa_protect_auth": "Private Actors' organizations: the authority the states under Protect hold, two "
+                              "years each after an attack on civilians; the attack's event and the ledger name the "
+                              "states, and All Modifiers the modifier",
     "te_pa_osa_em_auth": "Private Actors' organizations: Emergency Measures' authority while in force; an "
                          "organization's page shows them in force, and All Modifiers the modifier",
     "te_pa_osa_em_legit": "Private Actors' organizations: Emergency Measures' legitimacy under the freer speech laws "

@@ -405,8 +405,9 @@ te_pa_fv_inv_could = {
 	scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_could = yes }
 }
 
-# Invest Here is open: its owner's private ownership stands, the state is its owner's, the firm can invest there and
-# leans nowhere at the government's request already.
+# Invest Here is open: its owner's private ownership stands, the state is its owner's and no attack on civilians' unrest
+# stands there (Organizations B2, § 13.3 D2: te_pa_org_unrest; a lean already running there runs out its term), the
+# firm can invest there and leans nowhere at the government's request already.
 te_pa_fv_inv_open = {
 	te_pa_fv_inv_on > 0
 	owner = {
@@ -414,6 +415,7 @@ te_pa_fv_inv_open = {
 		save_temporary_scope_as = te_pa_fv_inv_home
 	}
 	scope:te_pa_fv_inv_st ?= { owner ?= scope:te_pa_fv_inv_home }
+	scope:te_pa_fv_inv_st ?= { NOT = { has_modifier = te_pa_org_unrest } }
 	te_pa_fv_inv_could = yes
 	te_pa_fv_investing = no
 }
@@ -482,6 +484,10 @@ te_pa_fv_can_inv_line = {
 			exists = owner
 			owner = root
 		}
+	}
+	custom_tooltip = {
+		text = te_pa_fv_inv_no_unrest_tt
+		scope:te_pa_fv_inv_st ?= { NOT = { has_modifier = te_pa_org_unrest } }
 	}
 	te_pa_fv_owned_ok = yes
 	trigger_if = {

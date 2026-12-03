@@ -3100,6 +3100,10 @@ te_aip_n_org_cn_boycott = { value = 0 if = { limit = { has_variable = te_aip_n_p
 te_aip_n_org_cn_sabotage = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_cn_sabotage } value = var:te_aip_n_pa_org_cn_sabotage } }
 te_aip_n_org_cn_sabotage_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_cn_sabotage_s } value = var:te_aip_n_pa_org_cn_sabotage_s } }
 te_aip_n_org_parallel_swept = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_parallel_swept } value = var:te_aip_n_pa_org_parallel_swept } }
+te_aip_n_org_deed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_deed } value = var:te_aip_n_pa_org_deed } }
+te_aip_n_org_protect = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_protect } value = var:te_aip_n_pa_org_protect } }
+te_aip_n_org_deed_let = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_deed_let } value = var:te_aip_n_pa_org_deed_let } }
+te_aip_n_org_deed_answered = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_deed_answered } value = var:te_aip_n_pa_org_deed_answered } }
 # The ledger line being counted (te_aip_pa_ledger), and its tier (PA_TIERS, 1-based; 0 for a code PA_LEDGER
 # lacks). The chain is PA_LEDGER's runs of codes with one tier.
 te_aip_pa_verb_now = { value = 0 if = { limit = { has_variable = te_aip_pa_verb } value = var:te_aip_pa_verb } }
@@ -3216,6 +3220,9 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 433 te_aip_pa_verb_now <= 435 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 436 te_aip_pa_verb_now <= 442 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now = 443 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 450 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 451 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 452 te_aip_pa_verb_now <= 453 } value = 7 }
 }
 # What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
 # can't see a saved scope).

@@ -213,6 +213,8 @@ te_pa_osa_recog_lapse = {
 te_pa_osa_ban = {
 	save_scope_as = te_pa_act_firm
 	te_pa_osa_breach_if = yes
+	# slice B2 (§ 21.19): against the open window's author, the government has acted
+	te_pa_osa_deed_acted_if = yes
 	custom_tooltip = {
 		text = te_pa_osa_ban_does_tt
 		te_pa_osa_recog_lapse = yes
@@ -294,6 +296,8 @@ te_pa_osa_lift = {
 te_pa_osa_prosecute = {
 	save_scope_as = te_pa_act_firm
 	te_pa_osa_breach_if = yes
+	# slice B2 (§ 21.19): against the open window's author, the government has acted
+	te_pa_osa_deed_acted_if = yes
 	custom_tooltip = {
 		text = te_pa_osa_prosecute_does_tt
 		set_variable = { name = te_pa_org_case_end value = te_pa_case_end_value }
@@ -373,6 +377,8 @@ te_pa_osa_case_verdict = {
 te_pa_osa_sweep = {
 	save_scope_as = te_pa_act_firm
 	te_pa_osa_breach_if = yes
+	# slice B2 (§ 21.19): against the open window's author, the government has acted
+	te_pa_osa_deed_acted_if = yes
 	custom_tooltip = {
 		text = te_pa_osa_sweep_does_tt
 		set_variable = { name = te_pa_org_sweep_until value = te_pa_osa_sweep_end }
@@ -990,6 +996,7 @@ te_pa_osa_month_end = {
 				has_variable = te_pa_c_violence
 				has_variable = te_pa_c_ban_legit
 				has_variable = te_pa_c_sweep_auth
+				has_variable = te_pa_c_protect_auth
 				has_variable = te_pa_c_under_month
 				has_modifier = te_pa_osa_em_auth
 			}
@@ -1001,7 +1008,8 @@ te_pa_osa_month_end = {
 # Country scope, ROOT this country (a button's, an event's, the pulse's: each modifier's multiplier resolves against
 # ROOT). The organizations' Armed and banned counts (the alerts'); Emergency Measures' lapse, six months after none is
 # Armed; and each country cost from its sum: political violence (-2 legitimacy an organization that attacked in the last
-# year, at most -10), the bans' legitimacy by the speech law, the Sweeps' authority, and Emergency Measures' costs while
+# year, at most -10), the bans' legitimacy by the speech law, the Sweeps' authority, Protect's authority (50 a state
+# under it, slice B2), and Emergency Measures' costs while
 # in force (authority 150; legitimacy -5 under Right of Assembly, -10 under Protected Speech; -2 approval for each group
 # whose leader is liberal or radical). Every modifier is removed and given again here alone, with the rule on.
 te_pa_osa_refresh = {
@@ -1086,6 +1094,19 @@ te_pa_osa_refresh = {
 		else = {
 			te_pa_drop = { VAR = te_pa_c_sweep_auth }
 		}
+		# slice B2 (§ 10.5): Protect's authority, 50 a state under it (te_pa_osa_protect_auth_total)
+		remove_modifier = te_pa_osa_protect_auth
+		if = {
+			limit = {
+				te_pa_on = yes
+				te_pa_osa_protect_auth_total > 0
+			}
+			set_variable = { name = te_pa_c_protect_auth value = te_pa_osa_protect_auth_total }
+			add_modifier = { name = te_pa_osa_protect_auth multiplier = var:te_pa_c_protect_auth }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_c_protect_auth }
+		}
 		te_pa_osa_em_costs_clear = yes
 		if = {
 			limit = {
@@ -1169,8 +1190,10 @@ te_pa_org_ai_posture = {
 # with an organization. Step 2 for each live organization: vanilla's suppression paired with the posture (suppressed
 # while Restrained, where the speech law is not Protected Speech and authority is spare; let go when it no longer is,
 # or free authority is below 0, if this pairing suppressed it).
-# Then one action a quarter across its organizations, the most militant first: steps 4 to 7 (step 3, an attack on
-# civilians, is slice B's).
+# Then one action a quarter: step 3, an attack on civilians within its six-month window (te_pa_org_ai_deed, slice B2:
+# Prosecute, else Ban, else Protect; it looks away where the author's group governs; it also runs where the author is
+# gone, so the window may hold the quarter with no organization left); then across its organizations, the most militant
+# first, steps 4 to 7.
 #   4 Armed: Offer Terms where they would be accepted; else a Sweep where the police law allows and authority is spare;
 #     else Emergency Measures where two or more are Armed; else Prosecute where its leaders are known.
 #   5 Underground: an Inquiry; then Prosecute once known; Offer Terms where its Grievance and lockout terms make most of
@@ -1187,13 +1210,17 @@ te_pa_org_ai_quarter = {
 		limit = {
 			te_pa_gen_ma_any_hosted = yes
 			is_ai = yes
-			te_pa_osa_any_org = yes
+			OR = {
+				te_pa_osa_any_org = yes
+				has_variable = te_pa_c_deed_until
+			}
 		}
 		save_scope_as = te_pa_home
 		every_political_movement = {
 			limit = { te_pa_osa_live = yes }
 			te_pa_org_ai_pair = yes
 		}
+		te_pa_org_ai_deed = yes
 		ordered_political_movement = {
 			limit = {
 				te_pa_osa_live = yes
@@ -1416,6 +1443,9 @@ te_pa_osa_teardown = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_regicide_shock }
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_sweep_legit }
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_terms_legit }
+	# slice B2: Protect's authority, and the attack on civilians' costs (te_pa_org_deed_teardown)
+	remove_modifier = te_pa_osa_protect_auth
+	te_pa_org_deed_teardown = yes
 	every_interest_group = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_recog_cost }
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_ban_cost }
@@ -1447,13 +1477,17 @@ te_pa_osa_teardown = {
 	te_pa_drop = { VAR = te_pa_c_violence }
 	te_pa_drop = { VAR = te_pa_c_ban_legit }
 	te_pa_drop = { VAR = te_pa_c_sweep_auth }
+	te_pa_drop = { VAR = te_pa_c_protect_auth }
 }
-# Country scope, te_pa_resume (scope:te_pa_home this country): Emergency Measures' month, its lapse clock and the
-# underground alert's month moved on by the months off, as the records' stamps are (te_pa_gen_ma_stamps_shift).
+# Country scope, te_pa_resume (scope:te_pa_home this country): Emergency Measures' month, its lapse clock, the
+# underground alert's month and an attack on civilians' window moved on by the months off, as the records' stamps are
+# (te_pa_gen_ma_stamps_shift).
 te_pa_osa_resume = {
 	te_pa_month_shift = { VAR = te_pa_c_emergency }
 	te_pa_month_shift = { VAR = te_pa_c_em_none_since }
 	te_pa_month_shift = { VAR = te_pa_c_under_month }
+	# slice B2: an attack on civilians' open window
+	te_pa_org_deed_resume = yes
 }
 
 # Political movement scope, te_pa_ma_suspend before the mirror's last write (§ 21.12): a running case or Sweep closes with

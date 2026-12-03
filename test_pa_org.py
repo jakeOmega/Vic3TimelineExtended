@@ -147,11 +147,13 @@ class MappingTest(unittest.TestCase):
         self.assertLessEqual(set(cfg.ORG_VOICE_IDEOLOGY), set(plan().ideologies))
         self.assertTrue(all(-5 <= v <= 5 for v in cfg.ORG_VOICE_IDEOLOGY.values()))
 
-    def test_the_debug_host_still_holds_38(self):
-        # slice C: the debug host's 38 types keyed by type, and the five slot types, keyed by identity slot (§ 14)
-        self.assertEqual(len(gen.ma_type_keys(plan())), 38)
+    def test_the_debug_host_holds_39(self):
+        # slice C: the debug host's types keyed by type, and the five slot types, keyed by identity slot (§ 14); slice
+        # B2: the cultural majority's joins the first, 38 to 39 (MA_HOST_WAITS empty)
+        self.assertEqual(len(gen.ma_type_keys(plan())), 39)
+        self.assertIn("movement_cultural_majority", gen.ma_type_keys(plan()))
         self.assertEqual(len(gen.ma_slot_types(plan())), 5)
-        self.assertEqual(len(gen.ma_debug_hosted(plan())), 43)
+        self.assertEqual(len(gen.ma_debug_hosted(plan())), 44)
 
 
 # ---------------------------------------------------------------------------
@@ -208,14 +210,16 @@ READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
 
 class GateTest(unittest.TestCase):
     def test_org_built_is_labor_and_the_vanguard_and_the_gate_names_them_alone(self):
-        # slice B1: the Union and the Vanguard or paramilitary's sixteen types (the cultural majority's waits for B2);
-        # slice C: and the National organization's eleven (§ 7.1)
-        self.assertEqual(cfg.ORG_BUILT, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_NATIONAL_C))
+        # slice B1: the Union and the Vanguard or paramilitary's sixteen types; slice B2: the seventeenth, the cultural
+        # majority's; slice C: and the National organization's eleven (§ 7.1)
+        self.assertEqual(cfg.ORG_BUILT, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_VANGUARD_B2,
+                                         *cfg.ORG_NATIONAL_C))
         self.assertEqual(len(cfg.ORG_VANGUARD_B1), 16)
+        self.assertEqual(cfg.ORG_VANGUARD_B2, ("movement_cultural_majority",))
+        self.assertEqual(cfg.ORG_ARCHETYPE["movement_cultural_majority"], ("vanguard", "paramilitary"))
         self.assertEqual(len(cfg.ORG_NATIONAL_C), 11)
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "national" for m in cfg.ORG_NATIONAL_C))
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "vanguard" for m in cfg.ORG_VANGUARD_B1))
-        self.assertNotIn("movement_cultural_majority", cfg.ORG_BUILT)
         gate = re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_org_built")).strip()
         self.assertEqual(sorted(re.findall(r"is_political_movement_type = (\w+)", gate)), sorted(cfg.ORG_BUILT))
 

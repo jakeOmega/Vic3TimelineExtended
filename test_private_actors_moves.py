@@ -155,6 +155,11 @@ class FrameTest(unittest.TestCase):
             # to .32), and answer no move
             "te_pa_orgv_march_turn": "set_variable = { name = te_pa_org_march_month",
             "te_pa_org_regicide_answer": "te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }",
+            # Organizations B2: the attack's event reads the organization staged first (te_pa_org.3), and answers no
+            # move; the window's notice (te_pa_org.4) follows the costs it reports, the country's copy of the author's
+            # name staged before it
+            "te_pa_orgv_d_line": "te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }",
+            "te_pa_org_deed_verdict": "te_pa_org_deed_stage = yes",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -635,7 +640,10 @@ class StateActionsTest(unittest.TestCase):
                                  "te_pa_org_march_forbidden", "te_pa_org_regicide_shock",
                                  # organizations C: Disobedience's and a Parallel Administration's marks on a state
                                  # (te_pa_orgv_c_effects.txt)
-                                 "te_pa_org_disobey", "te_pa_org_parallel"})
+                                 "te_pa_org_disobey", "te_pa_org_parallel",
+                                 # organizations B2: an attack on civilians' unrest in its state and, where let be, the
+                                 # groups' approval and the patron's blame (te_pa_orgv_b2_effects.txt)
+                                 "te_pa_org_unrest", "te_pa_org_deed_ig_cost", "te_pa_org_patron_blame"})
         guarded = 0
         for name, body in bodies.items():
             for m in re.finditer(r"\bremove_modifier = (\S+)", body):
@@ -688,9 +696,11 @@ class AlertsTest(unittest.TestCase):
         # organizations design § 16): one Armed (red), one gone underground in the last three months (yellow)
         # organizations A2b's two, an organization's petition, yellow and red as the firms' (the alert's text names a
         # firm, so the organization's petition has its own pair)
+        # organizations B2's, an attack on civilians' six-month window with nothing done yet, red (§ 16)
         self.assertEqual(set(alerts), {"te_pa_move_pending", "te_pa_move_due", "te_pa_move_abroad",
                                        "te_pa_org_armed", "te_pa_org_underground", "te_pa_org_pt_pending",
-                                       "te_pa_org_pt_due"})
+                                       "te_pa_org_pt_due", "te_pa_org_deed"})
+        self.assertEqual(dict(items(alerts["te_pa_org_deed"][1]))["color"], "red")
         self.assertEqual(dict(items(alerts["te_pa_move_pending"][1]))["color"], "yellow")
         self.assertEqual(dict(items(alerts["te_pa_move_due"][1]))["color"], "red")
         self.assertEqual(dict(items(alerts["te_pa_org_underground"][1]))["color"], "yellow")
@@ -707,7 +717,7 @@ class AlertsTest(unittest.TestCase):
                     self.assertIsNone(self.LIST_KEYS.search(key), key)
                     self.assertIn(key, {"te_pa_on", "has_variable", "OR", "var:te_pa_move_hand",
                                         "te_pa_v_move_months", "var:te_pa_fm_home", "var:te_pa_fm_prot",
-                                        "var:te_pa_fm_state", "owner"}, key)
+                                        "var:te_pa_fm_state", "owner", "var:te_pa_c_deed_acted"}, key)
                 reader = [k for k, _ in walk(values["te_pa_v_move_months"][1])]
                 self.assertFalse([k for k in reader if self.LIST_KEYS.search(k)])
 
@@ -739,8 +749,8 @@ class AlertsTest(unittest.TestCase):
                 self.assertNotIn(texture, seen, "two alerts share one picture")
                 seen.add(texture)
         # the three moves' and organizations A1b's two (an organization under arms, one gone underground), and A2b's
-        # two (an organization's petition, pending and due)
-        self.assertEqual(len(seen), 7)
+        # two (an organization's petition, pending and due), and B2's (an attack on civilians' window)
+        self.assertEqual(len(seen), 8)
 
 
 class LedgerTest(unittest.TestCase):

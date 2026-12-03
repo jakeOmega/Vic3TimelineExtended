@@ -10158,6 +10158,7 @@ te_pa_gen_ma_hosted = {
 		is_political_movement_type = movement_miguelist
 		is_political_movement_type = movement_tokugawa_loyalist
 		is_political_movement_type = movement_meiji_restorationist
+		is_political_movement_type = movement_cultural_majority
 		is_political_movement_type = movement_cultural_minority
 		is_political_movement_type = movement_slave_revolt
 		is_political_movement_type = movement_religious_minority
@@ -10182,6 +10183,7 @@ te_pa_gen_ma_hosted = {
 				is_political_movement_type = movement_communist
 				is_political_movement_type = movement_corporatist
 				is_political_movement_type = movement_cossack
+				is_political_movement_type = movement_cultural_majority
 				is_political_movement_type = movement_cultural_minority
 				is_political_movement_type = movement_dominican_national
 				is_political_movement_type = movement_environmental
@@ -10279,6 +10281,9 @@ te_pa_gen_ma_listed_movement_corporatist = {
 	always = no
 }
 te_pa_gen_ma_listed_movement_cossack = {
+	always = yes
+}
+te_pa_gen_ma_listed_movement_cultural_majority = {
 	always = yes
 }
 te_pa_gen_ma_listed_movement_dominican_national = {
@@ -10435,6 +10440,9 @@ te_pa_gen_ma_of_movement_corporatist = {
 te_pa_gen_ma_of_movement_cossack = {
 	is_political_movement_type = movement_cossack
 }
+te_pa_gen_ma_of_movement_cultural_majority = {
+	is_political_movement_type = movement_cultural_majority
+}
 te_pa_gen_ma_of_movement_dominican_national = {
 	is_political_movement_type = movement_dominican_national
 }
@@ -10565,6 +10573,9 @@ te_pa_gen_ma_won_movement_corporatist = {
 }
 te_pa_gen_ma_won_movement_cossack = {
 	var:te_cw_type ?= movement_type:movement_cossack
+}
+te_pa_gen_ma_won_movement_cultural_majority = {
+	var:te_cw_type ?= movement_type:movement_cultural_majority
 }
 te_pa_gen_ma_won_movement_dominican_national = {
 	var:te_cw_type ?= movement_type:movement_dominican_national
@@ -10811,7 +10822,7 @@ te_pa_gen_ma_won_i4 = {
 # private_actors_config.ORG_BUILT, which grows a slice at a time): a hosted movement of another type is a bare
 # movement actor, with no militancy, stage, holding or name.
 te_pa_gen_org_built = {
-	OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_communist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_fascist is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_labor is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_socialist is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_yugoslav_national }
+	OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_communist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_fascist is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_labor is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_socialist is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_yugoslav_national }
 }
 
 # Scope: a country, a revolution's uprising. The movement type that rose (var:te_cw_type, the civil-war
@@ -10825,6 +10836,7 @@ te_pa_gen_org_built_cw_type = {
 		var:te_cw_type ?= movement_type:movement_carlist
 		var:te_cw_type ?= movement_type:movement_communist
 		var:te_cw_type ?= movement_type:movement_cossack
+		var:te_cw_type ?= movement_type:movement_cultural_majority
 		var:te_cw_type ?= movement_type:movement_cultural_minority
 		var:te_cw_type ?= movement_type:movement_dominican_national
 		var:te_cw_type ?= movement_type:movement_fascist
@@ -10861,6 +10873,13 @@ te_pa_gen_org_arm_open = {
 # flavor, every Legitimist, every National organization (slice C) and the pan-religious one (slice E).
 te_pa_gen_org_regicide = {
 	OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_yugoslav_national }
+}
+
+# Scope: a political movement, an organization. Its type carries violence against civilians at Armed (the
+# organizations design § 13.3, private_actors_config.ORG_CIVILIAN_VIOLENCE, slice B2): the Paramilitary
+# flavor's types whose program is a hierarchy of peoples.
+te_pa_gen_org_civilian = {
+	OR = { is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_fascist is_political_movement_type = movement_pro_slavery }
 }
 
 # Scope: a political movement, an organization; VAR names a record field holding a Demand's number

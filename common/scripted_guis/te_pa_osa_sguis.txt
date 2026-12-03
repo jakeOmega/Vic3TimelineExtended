@@ -134,6 +134,20 @@ te_pa_osa_em_off_sgui = {
 	}
 }
 
+# Protect the State (§ 10.5, slice B2): the state an organization attacked civilians in, under guard for two years,
+# while the attack's six-month window is open; on every organization's page beside Emergency Measures (a country's
+# action, not the organization's), and in the attack's event.
+te_pa_osa_protect_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_protect_row = yes }
+	effect = {
+		te_pa_osa_protect = yes
+	}
+}
+
 te_pa_ofv_hold_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row }

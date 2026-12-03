@@ -103,7 +103,9 @@ SECTIONS = {
                                     "te_pa_bet_until"},
     "te_pa_rights_resume": {"te_pa_rp_until", "te_pa_rights_again"},
     # Organizations A1b: Emergency Measures' month, the clock of their lapse, and the underground alert's month
-    "te_pa_osa_resume": {"te_pa_c_emergency", "te_pa_c_em_none_since", "te_pa_c_under_month"},
+    # B2 (§ 21.19): an attack on civilians' window, its end and its month (te_pa_org_deed_resume)
+    "te_pa_osa_resume": {"te_pa_c_emergency", "te_pa_c_em_none_since", "te_pa_c_under_month", "te_pa_c_deed_until",
+                         "te_pa_c_deed_month"},
     # Organizations C (§ 14): each identity slot's month taken, through te_pa_gen_ma_each_slot
     "te_pa_org_slots_resume": {"te_pa_mai<P>_since"},
 }

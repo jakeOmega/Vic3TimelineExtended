@@ -168,6 +168,26 @@ te_pa_org_armed = {
 	color = red
 }
 
+# Organizations B2 (the organizations design § 16, § 21.19): an organization of ours has attacked civilians and the
+# six-month window is open with nothing done against it yet (te_pa_c_deed_acted, 0 from the attack until Prosecute,
+# Ban, a Sweep against its author or Protect; the window's variables go at its end, te_pa_org_deed_close). Red: at the
+# window's end, if nothing was done, the costs fall. It leads to the Private Actors tab (te_alert_click_pa_tab), where
+# the author's page carries the actions and Protect. Its icon is derived (private_actors_gui_icons.md): the Armed
+# alert's rifles with the due hourglass.
+te_pa_org_deed = {
+	script_context = player_country
+	texture = "gfx/interface/icons/private_actors_icons/org_deed.dds"
+
+	valid = {
+		te_pa_on = yes
+		var:te_pa_c_deed_acted ?= 0
+	}
+
+	open_panel = companies
+	type = alert
+	color = red
+}
+
 te_pa_org_underground = {
 	script_context = player_country
 	texture = "gfx/interface/icons/private_actors_icons/org_underground.dds"

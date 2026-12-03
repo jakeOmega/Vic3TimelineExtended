@@ -414,8 +414,12 @@ class MovementActorTest(unittest.TestCase):
         self.assertFalse(set(cfg.MA_HOSTED) & set(cfg.MA_HOST_WAITS))
         for movement in cfg.MA_HOSTED:
             self.assertIn(movement, self.plan.movements)
-        # a type of a culture's or a religion's own that is hosted is a slot type, never keyed by type
-        self.assertLessEqual(set(cfg.MA_HOSTED) & set(cfg.MOVEMENT_MONEY_EXCLUDED), set(gen.ma_slot_types(self.plan)))
+        # a type of a culture's or a religion's own that is hosted is a slot type, never keyed by type; the one
+        # exception is slice B2's cultural majority, one a country (its definition picks no culture for each movement)
+        self.assertLessEqual(set(cfg.MA_HOSTED) & set(cfg.MOVEMENT_MONEY_EXCLUDED) - set(cfg.ORG_VANGUARD_B2),
+                             set(gen.ma_slot_types(self.plan)))
+        for movement in cfg.ORG_VANGUARD_B2:
+            self.assertNotIn(movement, self.plan.ma_keyed)
         hosted = block(self.triggers, "te_pa_gen_ma_hosted")
         named = re.findall(r"is_political_movement_type = (\w+)", hosted)
         self.assertTrue(named)
@@ -472,8 +476,12 @@ class MovementActorTest(unittest.TestCase):
         hosted = block(self.triggers, "te_pa_gen_ma_hosted")
         # organizations A2b: the labor movement is hosted on main (the owner, 2026-12-02: "Let's do it!"), the debug
         # switch's other types beside it
-        # slice B1: and the Vanguard or paramilitary's sixteen types; slice C: and the National organization's eleven
-        self.assertEqual(cfg.MA_HOSTED, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_NATIONAL_C))
+        # slice B1: and the Vanguard or paramilitary's sixteen types; slice B2: and the cultural majority's; slice C:
+        # and the National organization's eleven
+        self.assertEqual(cfg.MA_HOSTED, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_VANGUARD_B2,
+                                         *cfg.ORG_NATIONAL_C))
+        # slice B2 hosts the last type that waited
+        self.assertEqual(cfg.MA_HOST_WAITS, {})
         listed = "".join(f"\t\tis_political_movement_type = {m}\n" for m in cfg.MA_HOSTED)
         self.assertTrue(hosted.startswith("\n\tOR = {\n" + listed + "\t\tAND = {\n\t\t\tte_pa_ma_debug_on > 0\n\t\t\tOR = {\n"))
         self.assertNotRegex(hosted, r"OR = \{\s*\}")

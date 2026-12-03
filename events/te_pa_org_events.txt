@@ -9,6 +9,14 @@
 # te_pa_org.1  It goes underground. The state's actions at their prices: Open an Inquiry, Offer Terms, Ban It, and Let
 #              It Be, the default (a player who lets the event lapse declines to act, § 8.5).
 # te_pa_org.2  It takes up arms: a Sweep, Emergency Measures, Offer Terms, and Let It Be, the default.
+# te_pa_org.3  Slice B2: it has attacked civilians (§ 13.3; te_pa_orgv_d_line), and the six-month window opens: who did
+#              it, where, how many were killed and fled. Prosecute, Ban, a Sweep, Protect the State, each behind its own
+#              test, and Look Away, the default, which says what it will cost. Each option shows the costs of its
+#              column (acted or tolerated; Favored at the deed, tolerated whatever is done). No picture of the deed, no
+#              number on a button (§ 13.3 condition 5): the government's room, not the street.
+# te_pa_org.4  Slice B2: six months on, nothing was done (or it was Favored): the costs take hold (te_pa_org_deed_verdict).
+#              No choice. scope:te_pa_org_ev_mv may be gone (the organization disbanded): the text names it by the
+#              country's stage (te_pa_org_ev_stage), which falls back to its movement's name.
 # te_pa_org.5  Slice A2b: its petition falls due (the declared move's kind 7, te_pa_org_pt_close; § 10.4): Grant, Stand
 #              aside, Refuse, and our policy's answer, the default (te_pa_org_pt_default).
 # te_pa_org.10 Slice A2b: the talks' first round (te_pa_org_talks_gov; § 10.8): its asks, and Accept, a counter that
@@ -319,6 +327,169 @@ te_pa_org.2 = {
 # ---------------------------------------------------------------------------
 # Slice A2b: an organization's petition (te_pa_org_pt_effects.txt)
 # ---------------------------------------------------------------------------
+
+te_pa_org.3 = {
+	type = country_event
+	placement = root
+
+	title = te_pa_org.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:te_pa_c_deed_fled ?= 0 }
+				desc = te_pa_org.3.d_none_fled
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_pa_org.3.d
+			}
+		}
+	}
+
+	event_image = { video = "unspecific_politicians_arguing" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_org_ev_mv
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+	}
+
+	option = { # Prosecute
+		name = te_pa_org.3.a
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_prosecute_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_prosecute = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_prosecute = yes }
+				te_pa_osa_prosecute = yes
+			}
+		}
+		te_pa_org_ev_deed_column = yes
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Ban
+		name = te_pa_org.3.b
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_ban_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_ban = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_ban = yes }
+				te_pa_osa_ban = yes
+			}
+		}
+		te_pa_org_ev_deed_column = yes
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Sweep
+		name = te_pa_org.3.c
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_sweep_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_sweep = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_sweep = yes }
+				te_pa_osa_sweep = yes
+			}
+		}
+		te_pa_org_ev_deed_column = yes
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Protect the State
+		name = te_pa_org.3.e
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_protect_tt
+				te_pa_osa_can_protect = yes
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		if = {
+			limit = { te_pa_osa_can_protect = yes }
+			te_pa_osa_protect = yes
+		}
+		te_pa_org_ev_deed_column = yes
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Look Away
+		# REVIEWED 2026-12-03 (no_effect_option): looking away is the choice (§ 13.3: a player who lets the event lapse has tolerated it); the tooltip gives every cost that falls at the window's end, which the panel's actions can still avert until then
+		name = te_pa_org.3.g
+		default_option = yes
+		custom_tooltip = te_pa_org_ev_deed_look_away_tt
+		custom_tooltip = te_pa_org_ev_deed_costs_tt
+		ai_chance = { base = 1 }
+	}
+}
+
+te_pa_org.4 = {
+	type = country_event
+	placement = root
+
+	title = te_pa_org.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:te_pa_org_ev_favored }
+				desc = te_pa_org.4.d_favored
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_pa_org.4.d
+			}
+		}
+	}
+
+	event_image = { video = "unspecific_politicians_arguing" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+	}
+
+	option = {
+		name = te_pa_org.4.a
+		default_option = yes
+		custom_tooltip = te_pa_org_ev_deed_fallen_tt
+	}
+}
 
 te_pa_org.5 = {
 	type = country_event

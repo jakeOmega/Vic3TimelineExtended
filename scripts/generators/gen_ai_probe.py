@@ -111,7 +111,9 @@ the failed attempts `_lead_failed`, `_voice_failed`), the attempts on the head o
 `_march_forbidden`), keyed the same way. Slice C (2026-12-03) adds Z8: the National organization's Disobedience and
 Parallel Administration (`n_org_disobey`, `_parallel`, each with the author unknown `_s`), its Boycott and Sabotage of
 a concession (`_cn_boycott`, `_cn_sabotage`, `_cn_sabotage_s`) and a Sweep's end of a Parallel Administration
-(`_parallel_swept`), keyed the same way; its Attack, Sabotage of infrastructure and Assassinate count in Z7's.
+(`_parallel_swept`), keyed the same way; its Attack, Sabotage of infrastructure and Assassinate count in Z7's. Slice
+B2 (2026-12-03) adds Z9: the attack on civilians (`n_org_deed`), Protect (`_protect`) and the six-month window's
+verdict, let be or answered (`_deed_let`, `_deed_answered`), keyed the same way.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -739,6 +741,12 @@ PA_LEDGER = {
     441: ("routine", "sabotages a foreign concession"),
     442: ("routine", "sabotages a foreign concession through an armed cell"),
     443: ("state", "has its parallel administration broken up by a Sweep"),
+    # Organizations B2 (§ 13.3, § 10.5; te_pa_orgv_b2_effects.txt): the attack on civilians, routine as the others'
+    # verbs; Protect, the state's; the window's verdict, an outcome
+    450: ("routine", "attacks civilians in a state"),
+    451: ("state", "has the state it attacked protected by the government"),
+    452: ("outcome", "is let be: its attack on civilians goes unanswered"),
+    453: ("outcome", "is answered for its attack on civilians"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -782,18 +790,21 @@ PA_ORG_COUNTERS = {
     # their own (its Attack, Sabotage of infrastructure and Assassinate count in Z7's, B1's lines)
     "disobey": 436, "disobey_s": 437, "parallel": 438, "parallel_s": 439, "cn_boycott": 440, "cn_sabotage": 441,
     "cn_sabotage_s": 442, "parallel_swept": 443,
+    # B2: the attack on civilians, Protect and the window's verdict (§ 13.3, § 21.19), in Z9, a line of their own
+    "deed": 450, "protect": 451, "deed_let": 452, "deed_answered": 453,
 }
 PA_ORG_A2B_COUNTERS = ["petition", "pt_granted", "talks", "calloff", "sabotage", "assn", "sabotage_s", "assn_s",
                        "assn_failed"]
 PA_ORG_B1_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 416 <= code <= 435]
 PA_ORG_C_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 436 <= code <= 449]
+PA_ORG_B2_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 450 <= code <= 469]
 # Z4 prints the stage and uprising lines, Z5 the state's answers and (A2a) the Union's verbs, Z6 (A2b) the petitions,
 # the talks, Call Off the Strike and the armed verbs, Z7 (B1) the Vanguard or paramilitary's verbs and the March, Z8 (C)
-# the National organization's verbs (the split above).
+# the National organization's verbs, Z9 (B2) the attack on civilians and its answers (the split above).
 PA_ORG_STAGE_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code < 370]
 PA_ORG_ANSWER_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items()
                           if code >= 370 and name not in PA_ORG_A2B_COUNTERS and name not in PA_ORG_B1_COUNTERS
-                          and name not in PA_ORG_C_COUNTERS]
+                          and name not in PA_ORG_C_COUNTERS and name not in PA_ORG_B2_COUNTERS]
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
 PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
 # Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
@@ -2084,8 +2095,11 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
     # Z8 (slice C): the National organization's Disobedience, Parallel Administration and the Boycott and Sabotage of a
     # concession, and a Sweep's end of a Parallel Administration, since the last report.
     national = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_C_COUNTERS]
+    # Z9 (slice B2): the attack on civilians, Protect, and the window's verdict (let be or answered), since the last
+    # report.
+    civilian = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_B2_COUNTERS]
     return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized), ("Z5", answered), ("Z6", petitioned),
-            ("Z7", marched), ("Z8", national)]
+            ("Z7", marched), ("Z8", national), ("Z9", civilian)]
 
 
 def pa_values() -> str:
