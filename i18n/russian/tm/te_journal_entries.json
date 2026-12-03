@@ -2116,8 +2116,8 @@
   "ru": "Пойманные иностранные операции"
  },
  "je_iw_catch_policy_tt": {
-  "en": "#b Standing order#!\\nWhat our counterintelligence does when it catches a foreign operation against us: now #v [GetPlayer.GetCustom('covert_catch_policy_name')]#!. Click to change it.\\n\\n#b $iw_catch_policy_name_0$#!: we decide each time.\\n#b $iw_catch_policy_name_1$#!: we decide about severe operations and expose the rest.\\n#b $iw_catch_policy_name_2$#!: every one is exposed, and our counterintelligence goes on alert.\\n#b $iw_catch_policy_name_3$#!: every one is left to run and watched. They are listed under Known Foreign Operations, each with its Expose button.",
-  "ru": "#b Постоянный приказ#!\\nЧто делает наша контрразведка, поймав иностранную операцию против нас: сейчас #v [GetPlayer.GetCustom('covert_catch_policy_name')]#!. Нажмите, чтобы изменить.\\n\\n#b $iw_catch_policy_name_0$#!: решаем каждый раз.\\n#b $iw_catch_policy_name_1$#!: о серьёзных операциях решаем сами, остальные разоблачаем.\\n#b $iw_catch_policy_name_2$#!: разоблачается каждая, а наша контрразведка переходит в режим тревоги.\\n#b $iw_catch_policy_name_3$#!: каждой позволяют идти своим ходом под наблюдением. Они перечислены в разделе «Известные иностранные операции», у каждой есть кнопка «Разоблачить»."
+  "en": "#b Standing order#!\\nWhat our counterintelligence does when it catches a foreign operation against us: now #v [GetPlayer.GetCustom('covert_catch_policy_name')]#!. Click to change it.\\n\\n#b $iw_catch_policy_name_0$#!: we decide each time.\\n#b $iw_catch_policy_name_1$#!: we decide about severe operations and expose the rest.\\n#b $iw_catch_policy_name_2$#!: every one is exposed, and our counterintelligence goes on alert.\\n#b $iw_catch_policy_name_3$#!: every one is left to run and watched. They are listed under Known Foreign Operations, each with its Expose button.\\n#b $iw_catch_policy_name_4$#!: we decide about severe operations and watch the rest.",
+  "ru": "#b Постоянное распоряжение#!\\nЧто делает наша контрразведка, поймав иностранную операцию против нас: сейчас #v [GetPlayer.GetCustom('covert_catch_policy_name')]#!. Нажмите, чтобы изменить.\\n\\n#b $iw_catch_policy_name_0$#!: решаем каждый раз.\\n#b $iw_catch_policy_name_1$#!: о серьёзных операциях решаем сами, остальные разоблачаем.\\n#b $iw_catch_policy_name_2$#!: разоблачается каждая, а наша контрразведка переходит в режим тревоги.\\n#b $iw_catch_policy_name_3$#!: каждой позволяют идти своим ходом под наблюдением. Они перечислены в разделе «Известные иностранные операции», у каждой есть кнопка «Разоблачить».\\n#b $iw_catch_policy_name_4$#!: о серьёзных операциях решаем сами, за остальными наблюдаем."
  },
  "je_iw_ci_economic_label": {
   "en": "Economic defense",
@@ -2984,8 +2984,8 @@
   "ru": "Результативность"
  },
  "je_nuclear_ov_delivery_tt_theirs": {
-  "en": "#tooltip_header Delivery: [Country.GetCustom('nd_delivery_word')]#!\\n$TOOLTIP_DELIMITER$\\nHow their warheads would reach a target. The world sees missile tests and boats at sea, so this is public.\\n\\nBombers: their neighbors and the neighbors of a subject or a host of their weapons, and every country with a state in a strategic region where one of them holds one.[Country.GetCustom('nd_delivery_icbm_line')][Country.GetCustom('nd_delivery_subs_line')]",
-  "ru": "#tooltip_header Доставка: [Country.GetCustom('nd_delivery_word')]#!\\n$TOOLTIP_DELIMITER$\\nКак их боезаряды достигли бы цели. Мир видит испытания ракет и лодки в море, поэтому это известно всем.\\n\\nБомбардировщики: их соседи и соседи зависимого государства или принимающей стороны их оружия, а также каждая страна, имеющая область в стратегическом регионе, где такое оружие держит кто-то из них.[Country.GetCustom('nd_delivery_icbm_line')][Country.GetCustom('nd_delivery_subs_line')]"
+  "en": "#tooltip_header Delivery: [Country.GetCustom('nd_delivery_word')]#!\\n$TOOLTIP_DELIMITER$\\nHow their warheads would reach a target. The world sees missile tests and boats at sea, so this is public.\\n\\nBombers: the states next to them, to one of their subjects or to a host of their weapons, and every state in a strategic region where one of them holds one.[Country.GetCustom('nd_delivery_icbm_line')][Country.GetCustom('nd_delivery_subs_line')]",
+  "ru": "#tooltip_header Доставка: [Country.GetCustom('nd_delivery_word')]#!\\n$TOOLTIP_DELIMITER$\\nКак их боезаряды достигли бы цели. Мир видит испытания ракет и лодки в море, поэтому это известно всем.\\n\\nБомбардировщики: области, граничащие с ними, с одним из их зависимых государств или с принимающей страной их оружия, и каждая область в стратегическом регионе, где область есть у одного из них.[Country.GetCustom('nd_delivery_icbm_line')][Country.GetCustom('nd_delivery_subs_line')]"
  },
  "je_nuclear_ov_doctrine_change_in": {
   "en": "Change in #v [Country.MakeScope.ScriptValue('nd_display_doctrine_months_left')|0]#! mo",
@@ -5272,8 +5272,8 @@
   "ru": "#header Изготовление модулей#!\\nМетод «Изготовление модулей» Космической программы даёт очки каждый месяц: $pm_sr_fabrication_orbital_assembly$ 5, $pm_sr_fabrication_lunar_foundries$ 12, $pm_sr_fabrication_fusion_shipyards$ 25. Он растёт с пропускной способностью программы (её финансированием) и падает при нехватке персонала. $sr_colony_imbrium_massdriver$ даёт собственные очки, каждая $sr_mq_module_yard$ — 4. Каждый модуль стоит 100, жилой модуль сверх предела — больше.\\nНадбавка ко всем источникам изготовления: #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_mult_pct')|0]%#! (технология «$von_neumann_machines$» даёт +100%)\\nСклад, который сохраняется, пока очередь стоит, вмещает до #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_stock_cap')|0]#! очков:\\nБазово: #v 500#!\\nИзготовление за год по темпу этого месяца: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_stock_year')|0]#!\\n$pmg_space_program_module_storage$: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fab_storage')|0]#!\\nОчки сверх него теряются, если только следующий модуль не стоит больше."
  },
  "je_space_race_widget_fc_asteroids_tt": {
-  "en": "#header Battle at $sr_loc_name_asteroids$#!\\nIf this fleet goes there and both sides engage:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nOurs there and on the way, with this fleet and the fleets of powers at war with the same enemy, come to a strength of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_asteroids')|0]#!; the enemy's there and on the way, to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_asteroids')|0]#!. The side that wins loses about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_asteroids')|0]%#! of its strength by the time the other has lost half.\\n\\nSpace Command's forecast, by the square law of strength and fire, kept when this list opened. It leaves out the batteries at Earth and each fleet's stance.",
-  "ru": "#header Бой: $sr_loc_name_asteroids$#!\\nЕсли этот флот отправится туда и обе стороны вступят в бой: [AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nНаши силы там и в пути, вместе с этим флотом и флотами держав, воюющих с тем же противником, составляют #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_asteroids')|0]#!; силы противника там и в пути — #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_asteroids')|0]#!. Победившая сторона теряет около #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_asteroids')|0]%#! своей силы к тому времени, как другая потеряет половину.\\n\\nПрогноз Космического командования по квадратичному закону силы и огня, сохраняется на момент открытия этого списка. Он не учитывает батареи у Земли и позицию каждого флота."
+  "en": "#header Battle at $sr_loc_name_asteroids$#!\\nIf this fleet goes there and both sides engage:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nOurs there and on the way, with this fleet and the fleets of powers at war with the same enemy, come to a strength of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_asteroids')|0]#!; the enemy's there and on the way, to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_asteroids')|0]#!. The side that wins loses about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_asteroids')|0]%#! of its strength by the time the other has lost half.\\n\\nSpace Command's forecast, kept when this list opened. It leaves out the batteries at Earth and each fleet's stance.\\n$sr_fc_pursuit_note$",
+  "ru": "#header Бой: $sr_loc_name_asteroids$#!\\nЕсли этот флот отправится туда и обе стороны вступят в бой:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_asteroids'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nНаши силы там и в пути, вместе с этим флотом и флотами держав, воюющих с тем же противником, составляют #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_asteroids')|0]#!; силы противника там и в пути — #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_asteroids')|0]#!. Победившая сторона теряет около #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_asteroids')|0]%#! своей силы к тому времени, как другая потеряет половину.\\n\\nПрогноз Космического командования, сохранённый при открытии этого списка. Он не учитывает батареи у Земли и позицию каждого флота.\\n$sr_fc_pursuit_note$"
  },
  "je_space_race_widget_fc_earth_tt": {
   "en": "#header Battle at $sr_loc_name_earth$#!\\nIf this fleet goes there and both sides engage:[AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)1' ), 'sr_fc_verdict_1' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)2' ), 'sr_fc_verdict_2' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)3' ), 'sr_fc_verdict_3' )][AddLocalizationIf( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_tier_earth'), '(CFixedPoint)4' ), 'sr_fc_verdict_4' )]\\nOurs there and on the way, with this fleet and the fleets of powers at war with the same enemy, come to a strength of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_os_earth')|0]#!; the enemy's there and on the way, to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_ts_earth')|0]#!. The side that wins loses about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fc_loss_earth')|0]%#! of its strength by the time the other has lost half.\\n\\nSpace Command's forecast, by the square law of strength and fire, kept when this list opened. It leaves out the batteries at Earth and each fleet's stance.",
@@ -5684,8 +5684,8 @@
   "ru": "#header Сила#!\\nНынешняя сила флота и полная. Потери боя — наполовину уничтоженные корабли и наполовину повреждения, которые чинит док. Значки над ней — [Concept('concept_sr_ship_role','роли кораблей')]."
  },
  "je_space_race_widget_fl_supply_tt": {
-  "en": "#header Supply#!\\nMonths of supply left, of the months it carries when full. It counts down away from a dock and refills when the fleet docks. With none left the fleet loses #v 5%#! of its strength a month. [concept_sr_role_tender]s lengthen it.",
-  "ru": "#header Снабжение#!\\nОсталось месяцев снабжения из тех, что флот несёт при полной загрузке. Отсчёт идёт вдали от дока, пополнение — при стыковке. Когда снабжение кончается, флот теряет #v 5%#! силы в месяц. [Concept('concept_sr_role_tender','Суда снабжения')] удлиняют его."
+  "en": "#header Supply#!\\nMonths of supply left, of the months it carries when full. It falls by one each month the fleet spends at a location with no dock, holds while the fleet is in flight, and refills when it docks. With none left the fleet loses #v 5%#! of its strength a month. [concept_sr_role_tender]s lengthen it.",
+  "ru": "#header Снабжение#!\\nОсталось месяцев снабжения из тех, что флот несёт при полной загрузке. Уменьшается на один за каждый месяц, который флот проводит там, где нет причала, не меняется, пока флот в полёте, и пополняется при стыковке. Когда снабжение кончается, флот теряет #v 5%#! силы в месяц. [Concept('concept_sr_role_tender','Суда снабжения')] удлиняют его."
  },
  "je_space_race_widget_fl_transfer": {
   "en": "Transfer",
@@ -6524,8 +6524,8 @@
   "ru": "#header Внеземной курорт#!\\nОтели под куполом для тех, кто может оплатить дорогу: каждый укомплектованный уровень добавляет здесь место для #v 20#! уровней наших зданий $building_space_resort$ при [Concept('concept_sr_resort_draw','притоке на курорт')] колонии. Требуется технология [GetTechnology('space_colonization').GetName]. Не действует, пока колония блокирована или оккупирована."
  },
  "je_space_race_widget_mod_terra_tt": {
-  "en": "#header Terraforming#!\\nOrbital mirrors to warm the world, factories to thicken its air, a sunshade to cool Venus: each staffed level adds #v 4%#! of the colony's starting room for people a year. Up to #v 3#! levels work at once, and a world is finished at #v +300%#!, #v 25#! years at the quickest. What the work has done stays with the world, whoever holds it and whether or not its levels still stand. A finished world's levels stand down and free their crews. An occupation stops the work.",
-  "ru": "#header Терраформирование#!\\nОрбитальные зеркала согревают мир, заводы сгущают его воздух, солнечный экран охлаждает Венеру: каждый укомплектованный уровень добавляет #v 4%#! изначального места для людей в колонии в год. Одновременно работают до #v 3#! уровней, и мир считается завершённым при #v +300%#!, при самом быстром ходе — за #v 25#! лет. Сделанное остаётся с миром, кто бы им ни владел и стоят ли ещё его уровни. Уровни завершённого мира сворачиваются и освобождают свои экипажи. Оккупация останавливает работы."
+  "en": "#header Terraforming#!\\nOrbital mirrors, factories to thicken the air, a sunshade for Venus, ice for the Moon. The work is the world's (Mars's five sites are one world, the Moon's six another): every colony there gains by it, whoever holds it. Worked in full, a world gains #v 12%#! of each colony's starting room a year, to #v +300%#! in #v 25#! years. That takes #v 3#! levels a site times the world's difficulty, from #v 1#! on Mars to #v 5#! on Mercury. Fewer work at their share of the pace. An occupation stops a colony's work.",
+  "ru": "#header Терраформирование#!\\nОрбитальные зеркала, заводы, сгущающие воздух, солнечный экран для Венеры, лёд для Луны. Работы принадлежат миру (пять площадок Марса — один мир, шесть площадок Луны — другой): от них выигрывает каждая колония там, кто бы ею ни владел. При полной отдаче мир получает #v 12%#! изначального места каждой колонии в год, до #v +300%#! за #v 25#! лет. Для этого нужно #v 3#! уровня на площадку, умноженных на сложность мира: от #v 1#! на Марсе до #v 5#! на Меркурии. Если уровней меньше, работы идут соответственно медленнее. Оккупация останавливает работы колонии."
  },
  "je_space_race_widget_mod_train_tt": {
   "en": "#header Training Ground#!\\nLow-gravity and vacuum drill for our soldiers: #v +4%#! army experience gain a staffed level. Under Full Colonies our [concept_sr_marines] also count #v 5%#! more a staffed level, at most #v +25%#!, when they seize a colony and when they hold one against a seizure, so fewer of them do the same work. Under Full Colonies each level also takes #v 1,000#! [concept_sr_space_personnel].",
@@ -8340,8 +8340,8 @@
   "ru": "работ нет"
  },
  "je_space_race_widget_terra_progress_tt": {
-  "en": "#header Terraformed#!\\nThe room for people this world's Terraforming has added, as a share of the colony's starting room: #v +300%#! once it is finished. Each staffed level adds #v 4%#! a year, and up to #v 3#! work at once; the years to go are at this month's pace. The work stays with the world through a cession, a release or its levels coming down.",
-  "ru": "#header Терраформировано#!\\nМесто для людей, добавленное терраформированием этого мира, как доля изначального места колонии: #v +300%#! по завершении. Каждый укомплектованный уровень добавляет #v 4%#! в год, и одновременно работают до #v 3#!; оставшиеся годы рассчитаны по темпу этого месяца. Работа остаётся с миром при уступке, освобождении или демонтаже его уровней."
+  "en": "#header Terraformed#!\\nThe room for people this world's Terraforming has added, as a share of the colony's starting room: #v +300%#! once it is finished. Worked in full, a world gains #v 12%#! a year. The years to go are at this month's pace, every colony's work on the world counted. The work stays with the world through a cession, a release or its levels coming down.",
+  "ru": "#header Терраформировано#!\\nМесто для людей, добавленное терраформированием этого мира, как доля изначального места колонии: #v +300%#! по завершении. При полной отдаче мир получает #v 12%#! в год. Оставшиеся годы рассчитаны по темпу этого месяца с учётом работ всех колоний на этом мире. Работа остаётся с миром при уступке, освобождении или демонтаже его уровней."
  },
  "je_space_race_widget_terra_years_left": {
   "en": "years to go",
@@ -8886,6 +8886,10 @@
  "je_te_map_room_reason": {
   "en": "Maps of the world drawn from the census and the state of the realm. Pick a map with the buttons above; hover a state for its figure. The map shows only while this page is open: the eye at the top left fades the page, so you can see the map behind it.",
   "ru": "Карты мира, составленные по переписи населения и состоянию державы. Выберите карту кнопками выше; наведите курсор на область, чтобы увидеть её показатель. Карта показывается, только пока эта страница открыта: глаз в левом верхнем углу делает страницу прозрачной, чтобы за ней была видна карта."
+ },
+ "je_tp_tsar_heir_of_alexander_combined_transport_share_tt": {
+  "en": "Together, two of $mobilization_option_rail_transport$, $mobilization_option_air_transport$ and $mobilization_option_space_transport$ are used by at least 75% of [Concept('concept_battalion','$concept_battalions|q$')] (add their shares above)",
+  "ru": "Любые два из вариантов $mobilization_option_rail_transport$, $mobilization_option_air_transport$ и $mobilization_option_space_transport$ вместе используются не менее чем в 75% [Concept('concept_battalion','батальонов')] (сложите их доли выше)"
  },
  "je_un_act_champion_label": {
   "en": "Champion the Order",
@@ -14131,6 +14135,26 @@
   "en": "The Gathering Storm",
   "ru": "Сгущающиеся тучи"
  },
+ "je_world_war_brink_chance": {
+  "en": "\\n#italic Once all of these hold, it comes by chance: about #v 20%#! a month, so it usually comes within a year.#!",
+  "ru": "\\n#italic Когда всё это выполнено, она наступает случайно: примерно #v 20%#! в месяц, поэтому обычно наступает в течение года.#!"
+ },
+ "je_world_war_brink_clear_met": {
+  "en": "\\n  @green_checkmark! No world war under way, in its aftermath or being decided",
+  "ru": "\\n  @green_checkmark! Нет мировой войны — ни идущей, ни в стадии последствий, ни решающейся"
+ },
+ "je_world_war_brink_clear_unmet": {
+  "en": "\\n  @red_cross! No world war under way, in its aftermath or being decided",
+  "ru": "\\n  @red_cross! Нет мировой войны — ни идущей, ни в стадии последствий, ни решающейся"
+ },
+ "je_world_war_brink_cooldown_unmet": {
+  "en": "\\n  @red_cross! Ten years since it last came to us",
+  "ru": "\\n  @red_cross! С её последнего прихода к нам прошло десять лет"
+ },
+ "je_world_war_brink_header": {
+  "en": "\\n#bold $world_war_events.5.t$ needs:#!",
+  "ru": "\\n#bold $world_war_events.5.t$: условия#!"
+ },
  "je_world_war_brink_powers_met": {
   "en": "\\n  @green_checkmark! At least three great powers",
   "ru": "\\n  @green_checkmark! Не менее трёх великих держав"
@@ -14139,9 +14163,33 @@
   "en": "\\n  @red_cross! At least three great powers",
   "ru": "\\n  @red_cross! Не менее трёх великих держав"
  },
+ "je_world_war_brink_rival_met": {
+  "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",
+  "ru": "\\n  @green_checkmark! Великая держава противоположного лагеря, которую мы объявили своим [Concept('concept_rivalry','соперником')]"
+ },
+ "je_world_war_brink_rival_named": {
+  "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]: #v [ROOT.GetCountry.MakeScope.Var('ww_brink_rival').GetCountry.GetName]#!",
+  "ru": "\\n  @green_checkmark! Великая держава противоположного лагеря, которую мы объявили своим [Concept('concept_rivalry','соперником')]: #v [ROOT.GetCountry.MakeScope.Var('ww_brink_rival').GetCountry.GetName]#!"
+ },
+ "je_world_war_brink_rival_not_ready": {
+  "en": "\\n  @red_cross! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]: ours isn't in $je_world_war$ yet (it lacks the technology) or is in a world war's aftermath",
+  "ru": "\\n  @red_cross! Великая держава противоположного лагеря, которую мы объявили своим [Concept('concept_rivalry','соперником')]: наш соперник ещё не в «$je_world_war$» (ему не хватает технологии) или находится в стадии последствий мировой войны"
+ },
+ "je_world_war_brink_rival_unmet": {
+  "en": "\\n  @red_cross! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')] (opposed great powers: #v [ROOT.GetCountry.MakeScope.ScriptValue('ww_tension_opposed_count')|0]#!)",
+  "ru": "\\n  @red_cross! Великая держава противоположного лагеря, которую мы объявили своим [Concept('concept_rivalry','соперником')] (противостоящих великих держав: #v [ROOT.GetCountry.MakeScope.ScriptValue('ww_tension_opposed_count')|0]#!)"
+ },
  "je_world_war_brink_tension_met": {
   "en": "\\n  @green_checkmark! Ideological tension of #v 70%#! or more",
   "ru": "\\n  @green_checkmark! Идеологическая напряжённость не ниже #v 70%#!"
+ },
+ "je_world_war_brink_tension_unmet": {
+  "en": "\\n  @red_cross! Ideological tension of #v 70%#! or more (now #v [ROOT.GetCountry.MakeScope.ScriptValue('ww_ideological_tension')|0]%#!)",
+  "ru": "\\n  @red_cross! Идеологическая напряжённость #v 70%#! или выше (сейчас #v [ROOT.GetCountry.MakeScope.ScriptValue('ww_ideological_tension')|0]%#!)"
+ },
+ "je_world_war_camps_tt": {
+  "en": "#tooltip_header Ideological Camps#!\\nA country's camp follows from its laws.\\n#b Democratic:#! $law_census_voting$, $law_universal_suffrage$, $law_liquid_democracy$, $law_wealth_voting$ or $law_landed_voting$, with $law_presidential_republic$, $law_parliamentary_republic$ or $law_monarchy$\\n#b Communist:#! $law_council_republic$, with $law_command_economy$ or $law_cooperative_ownership$\\n#b Fascist:#! $law_corporate_state$ with $law_single_party_state$; $law_ethnostate$ with $law_single_party_state$ or $law_autocracy$; $law_national_supremacy$ with $law_single_party_state$ unless a left-wing group leads the government, or with $law_autocracy$ when a Fascist or Ethno-Nationalist group leads it; never with $law_council_republic$\\n#b Authoritarian:#! $law_autocracy$, $law_single_party_state$ or $law_oligarchy$, when neither communist nor fascist\\n$TOOLTIP_DELIMITER$\\nDemocratic opposes communist and fascist, and communist opposes fascist. Authoritarian and Non-Aligned oppose no one, except that under Early Unlock democratic and authoritarian oppose each other while neither side has $combined_arms$.",
+  "ru": "#tooltip_header Идеологические лагеря#!\\nЛагерь страны определяется её законами.\\n#b Демократический:#! $law_census_voting$, $law_universal_suffrage$, $law_liquid_democracy$, $law_wealth_voting$ или $law_landed_voting$, при $law_presidential_republic$, $law_parliamentary_republic$ или $law_monarchy$\\n#b Коммунистический:#! $law_council_republic$ при $law_command_economy$ или $law_cooperative_ownership$\\n#b Фашистский:#! $law_corporate_state$ при $law_single_party_state$; $law_ethnostate$ при $law_single_party_state$ или $law_autocracy$; $law_national_supremacy$ при $law_single_party_state$, если правительство не возглавляет левая группа, или при $law_autocracy$, когда его возглавляет фашистская или этнонационалистическая группа; никогда при $law_council_republic$\\n#b Авторитарный:#! $law_autocracy$, $law_single_party_state$ или $law_oligarchy$, если лагерь не коммунистический и не фашистский\\n$TOOLTIP_DELIMITER$\\nДемократический лагерь противостоит коммунистическому и фашистскому, а коммунистический — фашистскому. Авторитарный и неприсоединившийся лагеря не противостоят никому, за исключением того, что при «раннем открытии» демократический и авторитарный противостоят друг другу, пока ни у одной из сторон нет технологии $combined_arms$."
  },
  "je_world_war_complete_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with the #b world war#! over",
@@ -14152,24 +14200,32 @@
   "ru": "$concept_journal_entry$ завершилась нашим падением из числа #b великих держав#!"
  },
  "je_world_war_ideology_authoritarian": {
-  "en": "\\n#bold Our Ideology:#! Authoritarian",
-  "ru": "\\n#bold Наша идеология:#! Авторитарная"
+  "en": "\\n#bold Our Ideology:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Authoritarian#!, which no camp opposes",
+  "ru": "\\n#bold Наша идеология:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Авторитарная#!, которой не противостоит ни один лагерь"
+ },
+ "je_world_war_ideology_authoritarian_early": {
+  "en": "\\n#bold Our Ideology:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Authoritarian#!, opposed to democratic great powers while neither side has $combined_arms$",
+  "ru": "\\n#bold Наша идеология:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Авторитарная#!, противостоящая демократическим великим державам, пока ни у одной из сторон нет технологии $combined_arms$"
  },
  "je_world_war_ideology_communist": {
-  "en": "\\n#bold Our Ideology:#! Communist",
-  "ru": "\\n#bold Наша идеология:#! Коммунистическая"
+  "en": "\\n#bold Our Ideology:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Communist#!, opposed to democratic and fascist great powers",
+  "ru": "\\n#bold Наша идеология:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Коммунистическая#!, противостоящая демократическим и фашистским великим державам"
  },
  "je_world_war_ideology_democratic": {
-  "en": "\\n#bold Our Ideology:#! Democratic",
-  "ru": "\\n#bold Наша идеология:#! Демократическая"
+  "en": "\\n#bold Our Ideology:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Democratic#!, opposed to communist and fascist great powers",
+  "ru": "\\n#bold Наша идеология:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Демократическая#!, противостоящая коммунистическим и фашистским великим державам"
+ },
+ "je_world_war_ideology_democratic_early": {
+  "en": "\\n#bold Our Ideology:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Democratic#!, opposed to communist and fascist great powers, and to authoritarian ones while neither side has $combined_arms$",
+  "ru": "\\n#bold Наша идеология:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Демократическая#!, противостоящая коммунистическим и фашистским великим державам, а также авторитарным, пока ни у одной из сторон нет технологии $combined_arms$"
  },
  "je_world_war_ideology_fascist": {
-  "en": "\\n#bold Our Ideology:#! Fascist",
-  "ru": "\\n#bold Наша идеология:#! Фашистская"
+  "en": "\\n#bold Our Ideology:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Fascist#!, opposed to democratic and communist great powers",
+  "ru": "\\n#bold Наша идеология:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Фашистская#!, противостоящая демократическим и коммунистическим великим державам"
  },
  "je_world_war_ideology_nonaligned": {
-  "en": "\\n#bold Our Ideology:#! Non-Aligned",
-  "ru": "\\n#bold Наша идеология:#! Неприсоединившаяся"
+  "en": "\\n#bold Our Ideology:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Non-Aligned#!, which no camp opposes",
+  "ru": "\\n#bold Наша идеология:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt Неприсоединившаяся#!, которой не противостоит ни один лагерь"
  },
  "je_world_war_invalid_conclusion_desc": {
   "en": "The $concept_journal_entry$ ended when the World War game rule was switched off, or was switched to Late Unlock before $combined_arms$. Switched off, it won't return this campaign; switched to Late Unlock, it returns at $combined_arms$ once no world war is winding down.",
@@ -14216,7 +14272,11 @@
   "ru": "#bold ВОЙНА ОБЪЯВЛЕНА.#! Идеологические блоки взялись за оружие. Мир затаил дыхание."
  },
  "je_world_war_tension_line": {
-  "en": "\\n#bold Ideological Tension:#! #v [ROOT.GetCountry.MakeScope.ScriptValue('ww_ideological_tension')|0]%#!",
-  "ru": "\\n#bold Идеологическая напряжённость:#! #v [ROOT.GetCountry.MakeScope.ScriptValue('ww_ideological_tension')|0]%#!"
+  "en": "\\n#bold Ideological Tension:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_tension_tt #v [ROOT.GetCountry.MakeScope.ScriptValue('ww_ideological_tension')|0]%#!#!",
+  "ru": "\\n#bold Идеологическая напряжённость:#! #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_tension_tt #v [ROOT.GetCountry.MakeScope.ScriptValue('ww_ideological_tension')|0]%#!#!"
+ },
+ "je_world_war_tension_tt": {
+  "en": "#tooltip_header Ideological Tension: [GetPlayer.MakeScope.ScriptValue('ww_ideological_tension')|0]%#!\\nA great power of an opposed camp is our [Concept('concept_rivalry','$concept_rival|q$')]: #v [GetPlayer.MakeScope.ScriptValue('ww_tension_rival_term')|+0]%#!\\nOpposed great powers, #v [GetPlayer.MakeScope.ScriptValue('ww_tension_opposed_count')|0]#! of them: #v [GetPlayer.MakeScope.ScriptValue('ww_tension_opposed_term')|+0]%#!\\nOur camp: #v [GetPlayer.MakeScope.ScriptValue('ww_tension_camp_term')|+0]%#!\\nNuclear weapons of our own: #v [GetPlayer.MakeScope.ScriptValue('ww_tension_nuclear_term')|+0]%#!\\nAt war (any war): #v [GetPlayer.MakeScope.ScriptValue('ww_tension_war_term')|+0]%#!\\n$TOOLTIP_DELIMITER$\\nThe sum is #v [GetPlayer.MakeScope.ScriptValue('ww_tension_sum')|0]%#!, and the tension is held between #v 0%#! and #v 100%#!. A great power counts as opposed when its camp opposes ours. The rival line counts once, however many rivals qualify, and only for a rival we have declared ourselves.",
+  "ru": "#tooltip_header Идеологическая напряжённость: [GetPlayer.MakeScope.ScriptValue('ww_ideological_tension')|0]%#!\\nВеликая держава противоположного лагеря — наш [Concept('concept_rivalry','соперник')]: #v [GetPlayer.MakeScope.ScriptValue('ww_tension_rival_term')|+0]%#!\\nПротивостоящие великие державы, их #v [GetPlayer.MakeScope.ScriptValue('ww_tension_opposed_count')|0]#!: #v [GetPlayer.MakeScope.ScriptValue('ww_tension_opposed_term')|+0]%#!\\nНаш лагерь: #v [GetPlayer.MakeScope.ScriptValue('ww_tension_camp_term')|+0]%#!\\nСобственное ядерное оружие: #v [GetPlayer.MakeScope.ScriptValue('ww_tension_nuclear_term')|+0]%#!\\nВ состоянии войны (любой): #v [GetPlayer.MakeScope.ScriptValue('ww_tension_war_term')|+0]%#!\\n$TOOLTIP_DELIMITER$\\nСумма равна #v [GetPlayer.MakeScope.ScriptValue('ww_tension_sum')|0]%#!, а напряжённость удерживается в пределах от #v 0%#! до #v 100%#!. Великая держава считается противостоящей, когда её лагерь противостоит нашему. Строка соперника учитывается один раз, сколько бы соперников ни подходило, и только для того, кого мы объявили сами."
  }
 }

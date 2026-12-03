@@ -26135,6 +26135,86 @@
   "en": "Our Counteroffer Refused",
   "ru": "Наше встречное предложение отвергнуто"
  },
+ "te_pa_org.2.a": {
+  "en": "Order a sweep of its network.",
+  "ru": "Приказать зачистить его сеть."
+ },
+ "te_pa_org.2.b": {
+  "en": "Declare emergency measures.",
+  "ru": "Объявить чрезвычайные меры."
+ },
+ "te_pa_org.2.c": {
+  "en": "Offer them terms to put the weapons down.",
+  "ru": "Предложить им условия, чтобы они сложили оружие."
+ },
+ "te_pa_org.2.d": {
+  "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] has taken up arms. It now keeps an armed wing, answerable to its own leaders and not to any law. Its members have bought or taken weapons, and some of them have learned to use them.",
+  "ru": "Организация движения [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] взялась за оружие. Теперь у неё есть вооружённое крыло, подотчётное только её собственным руководителям, а не какому-либо закону. Её члены купили или забрали оружие, а некоторые научились им пользоваться."
+ },
+ "te_pa_org.2.e": {
+  "en": "We will not act yet.",
+  "ru": "Пока мы ничего не предпримем."
+ },
+ "te_pa_org.2.f": {
+  "en": "Remarks heard in the capital in the week the news spread.\\n\\n\\\"The shop on the corner has put bars on its windows, and the baker opposite says he will do the same.\\\"\\n\\n\\\"I gave them money when they were collecting for the families. I would not give it now.\\\"\\n\\n\\\"My son goes to their meetings. I have told him not to bring anything home.\\\"\\n\\n\\\"My landlord says he will sell the building and go to his sister's in the country before any shooting starts.\\\"",
+  "ru": "Разговоры, услышанные в столице в ту неделю, когда разошлась новость.\\n\\n«Лавка на углу поставила решётки на окна, и пекарь напротив говорит, что сделает то же самое».\\n\\n«Я давал им деньги, когда они собирали для семей. Сейчас не дал бы».\\n\\n«Мой сын ходит на их собрания. Я велел ему ничего не приносить домой».\\n\\n«Мой хозяин говорит, что продаст дом и уедет к сестре в деревню, пока не началась стрельба»."
+ },
+ "te_pa_org.2.f_union": {
+  "en": "\\\"You are my brother, so I will tell you and nobody else. I have joined the squads. We drill on Sundays past the gravel pits, twenty of us, with what guns the committee could buy. I did not join to start anything. If men are sent to break a picket, or soldiers, I want someone on our side who can stand their ground.\\\"",
+  "ru": "«Ты мне брат, поэтому скажу тебе, и больше никому. Я вступил в отряды. По воскресеньям мы занимаемся строевой за гравийными карьерами, нас двадцать человек, с теми ружьями, что смог купить комитет. Я вступал не для того, чтобы что-то начинать. Если пошлют людей разгонять пикет или солдат, я хочу, чтобы на нашей стороне был кто-то, кто сумеет постоять за себя»."
+ },
+ "te_pa_org.2.t": {
+  "en": "Under Arms",
+  "ru": "Под ружьём"
+ },
+ "te_pa_org.5.a": {
+  "en": "Grant what they ask.",
+  "ru": "Удовлетворить их просьбу."
+ },
+ "te_pa_org.5.b": {
+  "en": "We will neither grant it nor refuse it.",
+  "ru": "Мы не удовлетворим её и не откажем."
+ },
+ "te_pa_org.5.c": {
+  "en": "Refuse the petition.",
+  "ru": "Отказать в петиции."
+ },
+ "te_pa_org.5.d_demand": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. It does not ask for the law at once. It asks for our pledge that the law will be in force within two years. Its branches collected names for the petition at their meetings, and its leaders wait for our answer.",
+  "ru": "Организация [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] обратилась к правительству с петицией о принятии закона [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. Она не требует закона немедленно. Она просит нашего обязательства, что закон вступит в силу в течение двух лет. Её отделения собирали подписи под петицией на своих собраниях, а её руководители ждут нашего ответа."
+ },
+ "te_pa_org.5.d_demand_mil": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')], and asks for our pledge that the law will be in force within two years. Its leaders have presented the petition as their last request. They have told their members that if we refuse, the organization will ask the government for nothing more.",
+  "ru": "Организация [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] обратилась к правительству с петицией о принятии закона [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')] и просит нашего обязательства, что закон вступит в силу в течение двух лет. Её руководители представили петицию как последнюю просьбу. Они сказали своим членам, что в случае нашего отказа организация больше ни о чём не будет просить правительство."
+ },
+ "te_pa_org.5.d_recog": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to recognize it: to deal with its officers as the lawful representatives of its members, and to say so publicly. It keeps its offices and its lists of members open, and its leaders wait for our answer.",
+  "ru": "Организация [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] обратилась к правительству с петицией о признании: просит иметь дело с её должностными лицами как с законными представителями её членов и заявить об этом публично. Её конторы и списки членов открыты, а её руководители ждут нашего ответа."
+ },
+ "te_pa_org.5.d_terms": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')], which works in hiding, has sent word that it is ready to come back into the open on terms: an amnesty for its members, and its demands heard. The message reached us through a go-between, who knows only that it came from the organization's leaders.",
+  "ru": "Организация [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')], работающая в подполье, передала, что готова выйти из тени на определённых условиях: амнистия для её членов и выслушанные требования. Послание дошло до нас через посредника, который знает лишь, что оно исходит от руководства организации."
+ },
+ "te_pa_org.5.e": {
+  "en": "Answer as our policy toward the organization has it.",
+  "ru": "Ответить в соответствии с нашей политикой в отношении организации."
+ },
+ "te_pa_org.5.f": {
+  "en": "A clerk at the government's registry, to a new colleague:\\n\\n\\\"This one came with its own porters. Four boxes of names, every page numbered and signed at the foot by someone who swears the names on it are real. We count the pages, not the names. We note the day it came, write the receipt for the porters, and carry the boxes upstairs, where they will stand in the corridor until somebody above us decides what to answer.\\\"",
+  "ru": "Служащий государственного реестра — новому коллеге:\\n\\n«Эти пришли со своими носильщиками. Четыре ящика с именами, каждая страница пронумерована и внизу подписана тем, кто клянётся, что имена на ней настоящие. Мы считаем страницы, а не имена. Отмечаем день, когда принесли, выписываем расписку носильщикам и несём ящики наверх, где они простоят в коридоре, пока кто-нибудь выше нас не решит, что отвечать»."
+ },
+ "te_pa_org.5.f_terms": {
+  "en": "The go-between came to the side door of the government building after dark and asked for the officer on duty. She carried one envelope, unsealed, and waited while he read the letter inside. It asked for an amnesty and named the organization, but no person. When he asked who had sent her, she said a man she did not know had paid her in the market that morning. The officer wrote down what she said, kept the envelope, and let her go.",
+  "ru": "Посредница пришла к боковой двери здания правительства после наступления темноты и попросила дежурного офицера. При ней был один конверт, незапечатанный, и она ждала, пока он читал письмо. В нём просили об амнистии и называли организацию, но ни одного человека. Когда он спросил, кто её послал, она сказала, что незнакомый мужчина заплатил ей на рынке этим утром. Офицер записал её слова, оставил конверт у себя и отпустил её."
+ },
+ "te_pa_org.5.f_union": {
+  "en": "To the government, from the executive committee of the union. We send our request in writing, with the names of the members who stand behind it, branch by branch. Our members have been told that the committee asked for this and for nothing else, and that they are to keep to their work while they wait. The committee will read the government's answer aloud at every branch when it comes.",
+  "ru": "Правительству, от исполнительного комитета союза. Мы направляем нашу просьбу в письменном виде, с именами членов, которые за ней стоят, по отделениям. Нашим членам сказано, что комитет просил об этом и ни о чём другом и что им следует заниматься своим делом, пока они ждут. Комитет прочтёт ответ правительства вслух в каждом отделении, когда он придёт."
+ },
+ "te_pa_org.5.t": {
+  "en": "An Organization's Petition",
+  "ru": "Петиция организации"
+ },
  "te_pb_summit.1.a": {
   "en": "Reaffirm what binds us together.",
   "ru": "Подтвердить то, что нас связывает."
