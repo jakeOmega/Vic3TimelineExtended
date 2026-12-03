@@ -55,6 +55,10 @@
   "en": "Mines d’Anzin Colliery [concept_throughput]",
   "de": "[concept_throughput] – Zeche Mines d’Anzin"
  },
+ "building_anzin_colliery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Mines d’Anzin Colliery buildings",
+  "de": "Ein Bonus oder Malus auf Input und Output der Gebäude Zeche Mines d’Anzin"
+ },
  "building_ap_moller_copenhagen_wharf_throughput_add": {
   "en": "$building_ap_moller_copenhagen_wharf$ [concept_throughput]",
   "de": "[concept_throughput] – $building_ap_moller_copenhagen_wharf$"
@@ -507,6 +511,10 @@
   "en": "Vintner’s Hall [concept_throughput]",
   "de": "[concept_throughput] – Winzerhalle"
  },
+ "building_generic_vintner_hall_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Vintner’s Hall buildings",
+  "de": "Ein Bonus oder Malus auf Input und Output der Gebäude Winzerhalle"
+ },
  "building_getzner_bludenz_textile_works_throughput_add": {
   "en": "$building_getzner_bludenz_textile_works$ [concept_throughput]",
   "de": "[concept_throughput] – $building_getzner_bludenz_textile_works$"
@@ -531,6 +539,10 @@
   "en": "Guinness St. James’s Gate Brewery [concept_throughput]",
   "de": "[concept_throughput] – Brauerei Guinness St. James’s Gate"
  },
+ "building_guinness_st_james_gate_brewery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Guinness St. James’s Gate Brewery buildings",
+  "de": "Ein Bonus oder Malus auf Input und Output der Gebäude Brauerei Guinness St. James’s Gate"
+ },
  "building_guthrie_singapore_agency_throughput_add": {
   "en": "$building_guthrie_singapore_agency$ [concept_throughput]",
   "de": "[concept_throughput] – $building_guthrie_singapore_agency$"
@@ -554,6 +566,10 @@
  "building_hbc_york_factory_throughput_add": {
   "en": "Hudson’s Bay York Factory [concept_throughput]",
   "de": "[concept_throughput] – Hudson’s Bay York Factory"
+ },
+ "building_hbc_york_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Hudson’s Bay York Factory buildings",
+  "de": "Ein Bonus oder Malus auf Input und Output der Gebäude Hudson’s Bay York Factory"
  },
  "building_hispano_suiza_barcelona_factory_throughput_add": {
   "en": "$building_hispano_suiza_barcelona_factory$ [concept_throughput]",
@@ -1599,6 +1615,10 @@
   "en": "$company_cochlear$ $te_pa_holding_cartel_rents$",
   "de": "$te_pa_holding_cartel_rents$ – $company_cochlear$"
  },
+ "te_pa_cartel_rents_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_cartel_rents$",
+  "de": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_cartel_rents$"
+ },
  "te_pa_cartel_rents_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_holding_cartel_rents$",
   "de": "$te_pa_holding_cartel_rents$ – $company_compania_sansinena_de_carnes_congeladas$"
@@ -2063,6 +2083,10 @@
   "en": "$company_microsoft$ $te_pa_holding_cartel_rents$",
   "de": "$te_pa_holding_cartel_rents$ – $company_microsoft$"
  },
+ "te_pa_cartel_rents_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_cartel_rents$",
+  "de": "Compagnie des mines d’Anzin $te_pa_holding_cartel_rents$"
+ },
  "te_pa_cartel_rents_company_misr": {
   "en": "$company_misr$ $te_pa_holding_cartel_rents$",
   "de": "$te_pa_holding_cartel_rents$ – $company_misr$"
@@ -2314,6 +2338,10 @@
  "te_pa_cartel_rents_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_holding_cartel_rents$",
   "de": "$te_pa_holding_cartel_rents$ – $company_russo-baltic_wagon_factory$"
+ },
+ "te_pa_cartel_rents_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_cartel_rents$",
+  "de": "Manufacture d’armes de Saint-Étienne $te_pa_holding_cartel_rents$"
  },
  "te_pa_cartel_rents_company_samsung": {
   "en": "$company_samsung$ $te_pa_holding_cartel_rents$",
@@ -3854,6 +3882,22 @@
  "te_pa_concession_company_zastava": {
   "en": "$company_zastava$ $te_pa_holding_concession$",
   "de": "$te_pa_holding_concession$ – $company_zastava$"
+ },
+ "te_pa_cut_building_anzin_colliery": {
+  "en": "$te_pa_cut_word$ Mines d’Anzin Colliery",
+  "de": "$te_pa_cut_word$ Zeche Mines d’Anzin"
+ },
+ "te_pa_cut_building_generic_vintner_hall": {
+  "en": "$te_pa_cut_word$ Vintner’s Hall",
+  "de": "$te_pa_cut_word$ Winzerhalle"
+ },
+ "te_pa_cut_building_guinness_st_james_gate_brewery": {
+  "en": "$te_pa_cut_word$ Guinness St. James’s Gate Brewery",
+  "de": "$te_pa_cut_word$ Brauerei Guinness St. James’s Gate"
+ },
+ "te_pa_cut_building_hbc_york_factory": {
+  "en": "$te_pa_cut_word$ Hudson’s Bay York Factory",
+  "de": "$te_pa_cut_word$ Hudson’s Bay York Factory"
  },
  "te_pa_found_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_holding_found$",
@@ -6446,6 +6490,38 @@
  "te_pa_mvname_movement_royalist_constitutional": {
   "en": "$movement_royalist_constitutional_short$ $te_pa_mv_word$",
   "de": "$te_pa_mv_word$ ($movement_royalist_constitutional_short$)"
+ },
+ "te_pa_oname_1": {
+  "en": "Labor Assembly",
+  "de": "Arbeiterversammlung"
+ },
+ "te_pa_oname_2": {
+  "en": "Workers' Alliance",
+  "de": "Arbeiterallianz"
+ },
+ "te_pa_oname_3": {
+  "en": "Trades Council",
+  "de": "Gewerkschaftsrat"
+ },
+ "te_pa_oname_4": {
+  "en": "Trades Confederation",
+  "de": "Gewerkschaftsverband"
+ },
+ "te_pa_oname_5": {
+  "en": "Union of Trades",
+  "de": "Union der Gewerke"
+ },
+ "te_pa_oname_6": {
+  "en": "Workers' Defense Corps",
+  "de": "Arbeiter-Schutzkorps"
+ },
+ "te_pa_oname_7": {
+  "en": "Workers' Guards",
+  "de": "Arbeitergarden"
+ },
+ "te_pa_oname_8": {
+  "en": "Workers' Self-Defense",
+  "de": "Arbeiter-Selbstschutz"
  },
  "te_pa_post_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_post_word$",
