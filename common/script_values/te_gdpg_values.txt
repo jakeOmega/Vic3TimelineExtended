@@ -1,0 +1,46 @@
+﻿# The Nation tab's GDP by Good (common/scripted_effects/te_gdpg_effects.txt).
+
+# How many goods the tab shows before Show All, and the most the sort walks (more than every good).
+te_gdpg_top_rows = 10
+te_gdpg_max_rows = 200
+
+# State goods scope: the good's price in the state over its base price, 1 at base, from the
+# engine's reads of how far above or below base it is (as te_grid_state_price_disp reads
+# Electricity's; the power grid's grid_price self-check held the read to the engine's price).
+te_gdpg_price_factor = {
+	value = 1
+	add = {
+		value = state_goods_pricier
+		min = 0
+	}
+	subtract = {
+		value = state_goods_cheaper
+		min = 0
+	}
+	min = 0
+}
+
+# Container scope: the sort key, the good's value a week.
+te_gdpg_order = {
+	value = 0
+	if = {
+		limit = { has_variable = te_gdpg_v }
+		value = var:te_gdpg_v
+	}
+}
+
+# Country scope: the readings the tab and the self-check print (guarded: 0 before the first pass).
+te_gdpg_total_disp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_gdpg_total }
+		value = var:te_gdpg_total
+	}
+}
+te_gdpg_sum_disp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_gdpg_sum }
+		value = var:te_gdpg_sum
+	}
+}

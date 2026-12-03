@@ -1,0 +1,170 @@
+﻿# The Nation tab's GDP by Good (docs/systems/mod_systems/state_and_nation_panels.md § GDP by Good):
+# what a week's output of each good is worth, summed over the country's states, the national
+# counterpart of the state panel's GDP hover (vanilla CURRENT_GDP_STATE, which only the GUI can
+# read, a state at a time: State.GetGDPGoodsContribution). Here a state's part of a good is its
+# production (state_goods_production, a week's) at the state's own price (te_gdpg_price_factor
+# times the good's base price), so it can differ a little from the engine's hover.
+#
+# Storage, per country: te_gdpg_all, a list of script containers (tag te_gdpg, parent the country),
+# one a good the country makes, each holding
+#   te_gdpg_g      the good (a goods scope)
+#   te_gdpg_v      its output's value, a week
+#   te_gdpg_share  its share of te_gdpg_total, 0 to 1
+#   te_gdpg_bar    its value over the largest good's, 0 to 1 (the row's bar)
+# and the two views the tab draws, largest first: te_gdpg_top, the first te_gdpg_top_rows, and
+# te_gdpg_rest, the others. te_gdpg_total is the sum of every good's value.
+#
+# Players' countries only (te_gdpg_monthly_on_action): a list for every country would keep
+# thousands of containers in the save for a tab mostly read for one's own. A country that is
+# no longer a player's is cleared at its next monthly pulse. Lost to a revolution's winner (a list),
+# and rebuilt at the next pulse.
+
+# Country scope: a player's, monthly and a week into a game (te_nation.2). Rebuilds the
+# store and both views from scratch.
+te_gdpg_refresh = {
+	save_scope_as = te_gdpg_home
+	te_gdpg_clear = yes
+	set_variable = { name = te_gdpg_total value = 0 }
+	te_gdpg_gen_all_goods = yes
+	if = {
+		limit = { has_variable_list = te_gdpg_all }
+		# The largest good's value, for the bars.
+		ordered_in_list = {
+			variable = te_gdpg_all
+			order_by = te_gdpg_order
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_gdpg_first
+		}
+		set_variable = { name = te_gdpg_top_v value = scope:te_gdpg_first.var:te_gdpg_v }
+		set_variable = { name = te_gdpg_n value = 0 }
+		# ordered_in_list walks largest first (scripting_best_practices.md, "Containers as a bounded
+		# time series"), so the views are appended in the order the tab draws them.
+		ordered_in_list = {
+			variable = te_gdpg_all
+			order_by = te_gdpg_order
+			min = 0
+			max = te_gdpg_max_rows
+			check_range_bounds = no
+			save_scope_as = te_gdpg_item
+			set_variable = {
+				name = te_gdpg_share
+				value = {
+					value = var:te_gdpg_v
+					divide = { value = scope:te_gdpg_home.var:te_gdpg_total min = 0.001 }
+				}
+			}
+			set_variable = {
+				name = te_gdpg_bar
+				value = {
+					value = var:te_gdpg_v
+					divide = { value = scope:te_gdpg_home.var:te_gdpg_top_v min = 0.001 }
+					max = 1
+				}
+			}
+			scope:te_gdpg_home = {
+				if = {
+					limit = { var:te_gdpg_n < te_gdpg_top_rows }
+					add_to_variable_list = { name = te_gdpg_top target = scope:te_gdpg_item }
+				}
+				else = {
+					add_to_variable_list = { name = te_gdpg_rest target = scope:te_gdpg_item }
+				}
+				change_variable = { name = te_gdpg_n add = 1 }
+			}
+		}
+		remove_variable = te_gdpg_n
+	}
+}
+
+# Country scope (scope:te_gdpg_home), from te_gdpg_gen_all_goods. GOOD: a good's key. Sums the
+# good's value over the country's states and, if it makes any, adds a container for it.
+te_gdpg_good = {
+	set_variable = {
+		name = te_gdpg_sum
+		value = {
+			value = 0
+			every_scope_state = {
+				sg:$GOOD$ ?= {
+					add = {
+						value = state_goods_production
+						multiply = te_gdpg_price_factor
+					}
+				}
+			}
+			g:$GOOD$ = {
+				multiply = base_price
+			}
+		}
+	}
+	if = {
+		limit = { var:te_gdpg_sum > 0 }
+		change_variable = { name = te_gdpg_total add = var:te_gdpg_sum }
+		clear_saved_scope = te_gdpg_new
+		create_container = {
+			tags = { te_gdpg }
+			parent = scope:te_gdpg_home
+			save_scope_as = te_gdpg_new
+		}
+		if = {
+			limit = { exists = scope:te_gdpg_new }
+			scope:te_gdpg_new = {
+				set_variable = { name = te_gdpg_g value = g:$GOOD$ }
+				set_variable = { name = te_gdpg_v value = scope:te_gdpg_home.var:te_gdpg_sum }
+			}
+			add_to_variable_list = { name = te_gdpg_all target = scope:te_gdpg_new }
+			# Self-check, once a game: a variable set to a goods scope reads back as that good, which
+			# the tab's name and icon (Var('te_gdpg_g').GetGoods) rest on. Vanilla keeps a building
+			# type in a variable (negotiation.1's promised_building_type); a good is unproven.
+			if = {
+				limit = { NOT = { has_global_variable = te_gdpg_selfcheck_done } }
+				set_global_variable = te_gdpg_selfcheck_done
+				if = {
+					limit = {
+						scope:te_gdpg_new = {
+							has_variable = te_gdpg_g
+							var:te_gdpg_g ?= g:$GOOD$
+						}
+					}
+					debug_log = "TE_SELF_CHECK OK gdp_goods_scope country=[THIS.GetCountry.GetTagName] good=$GOOD$ value=[THIS.ScriptValue('te_gdpg_sum_disp')|2] a week"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN gdp_goods_scope country=[THIS.GetCountry.GetTagName] good=$GOOD$ a variable set to a good does not read back as it: the tab's rows draw no name or icon"
+				}
+			}
+		}
+	}
+	remove_variable = te_gdpg_sum
+}
+
+# Country scope: drops the views, the store and its containers, and the totals.
+te_gdpg_clear = {
+	if = {
+		limit = { has_variable_list = te_gdpg_top }
+		clear_variable_list = te_gdpg_top
+	}
+	if = {
+		limit = { has_variable_list = te_gdpg_rest }
+		clear_variable_list = te_gdpg_rest
+	}
+	if = {
+		limit = { has_variable_list = te_gdpg_all }
+		every_in_list = {
+			variable = te_gdpg_all
+			add_to_temporary_list = te_gdpg_old
+		}
+		clear_variable_list = te_gdpg_all
+		every_in_list = {
+			list = te_gdpg_old
+			destroy_container = yes
+		}
+	}
+	if = {
+		limit = { has_variable = te_gdpg_total }
+		remove_variable = te_gdpg_total
+	}
+	if = {
+		limit = { has_variable = te_gdpg_top_v }
+		remove_variable = te_gdpg_top_v
+	}
+}
