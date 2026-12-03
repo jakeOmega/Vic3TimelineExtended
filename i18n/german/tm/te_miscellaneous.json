@@ -3667,6 +3667,10 @@
   "en": "How Construction Works",
   "de": "So funktioniert der Bau"
  },
+ "TE_DC_HOW_SUB_SITES": {
+  "en": "Construction Sites",
+  "de": "Baustellen"
+ },
  "TE_DC_SECTION_HEADER": {
   "en": "Direct Construction",
   "de": "Direkter Bau"
@@ -22911,6 +22915,14 @@
   "en": "World Crises",
   "de": "Weltkrisen"
  },
+ "nd_wc_btn_back": {
+  "en": "Back",
+  "de": "Zurück"
+ },
+ "nd_wc_btn_withdraw": {
+  "en": "Withdraw",
+  "de": "Zurückziehen"
+ },
  "nd_wc_detail_backed": {
   "en": "The target's nuclear guarantor stands with it.",
   "de": "Der nukleare Garant des Ziels steht hinter ihm."
@@ -24494,6 +24506,10 @@
  "sr_aut_alert_break_hold_some": {
   "en": " Under Full Colonies, marines of ours stationed there can hold it by force instead.",
   "de": " Bei „Volle Kolonien“ können dort stationierte Marineinfanteristen von uns es stattdessen mit Gewalt halten."
+ },
+ "sr_aut_alert_break_more_some": {
+  "en": " #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_break_more')|0]#! more of our colonies reach it in that time.",
+  "de": " #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_break_more')|0]#! weitere unserer Kolonien erreichen es in dieser Zeit."
  },
  "sr_aut_charter_tt": {
   "en": "The colony's autonomy falls by #v 30#!, and by #v 0.4#! more each month. Its specializations work at #v 80%#! for us for as long as the charter stands.",
@@ -34187,6 +34203,10 @@
   "en": "Queues a $building_grid_transfer_station$ here, in our government's construction queue.",
   "de": "Reiht hier eine $building_grid_transfer_station$ in die Bauwarteschlange unserer Regierung ein."
  },
+ "te_grid_build_tech_tt": {
+  "en": "We have researched $electrical_capacitors$",
+  "de": "Wir haben $electrical_capacitors$ erforscht"
+ },
  "te_grid_cables_intro": {
   "en": "Joined by cable to:",
   "de": "Per Kabel verbunden mit:"
@@ -36239,9 +36259,17 @@
   "en": "#b [THIS.GetState.GetName]#!\\nReceives #v [THIS.GetState.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|0]#! $electricity$ a week, after losses, from the grid around #v [THIS.GetState.MakeScope.Var('te_grid_hub').GetState.GetName]#!.$te_jmap_tt_grid_staff$",
   "de": "#b [THIS.GetState.GetName]#!\\nEmpfängt #v [THIS.GetState.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|0]#! $electricity$ pro Woche, nach Verlusten, aus dem Netz um #v [THIS.GetState.MakeScope.Var('te_grid_hub').GetState.GetName]#!.$te_jmap_tt_grid_staff$"
  },
+ "te_jmap_tt_grid_receive_k": {
+  "en": "#b [THIS.GetState.GetName]#!\\nReceives #v [THIS.GetState.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K]#! $electricity$ a week, after losses, from the grid around #v [THIS.GetState.MakeScope.Var('te_grid_hub').GetState.GetName]#!.$te_jmap_tt_grid_staff$",
+  "de": "#b [THIS.GetState.GetName]#!\\nEmpfängt #v [THIS.GetState.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K]#! $electricity$ pro Woche, nach Verlusten, aus dem Netz um #v [THIS.GetState.MakeScope.Var('te_grid_hub').GetState.GetName]#!.$te_jmap_tt_grid_staff$"
+ },
  "te_jmap_tt_grid_send": {
   "en": "#b [THIS.GetState.GetName]#!\\nSends #v [THIS.GetState.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|0]#! $electricity$ a week to the grid around #v [THIS.GetState.MakeScope.Var('te_grid_hub').GetState.GetName]#!.$te_jmap_tt_grid_staff$",
   "de": "#b [THIS.GetState.GetName]#!\\nSendet #v [THIS.GetState.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|0]#! $electricity$ pro Woche an das Netz um #v [THIS.GetState.MakeScope.Var('te_grid_hub').GetState.GetName]#!.$te_jmap_tt_grid_staff$"
+ },
+ "te_jmap_tt_grid_send_k": {
+  "en": "#b [THIS.GetState.GetName]#!\\nSends #v [THIS.GetState.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K]#! $electricity$ a week to the grid around #v [THIS.GetState.MakeScope.Var('te_grid_hub').GetState.GetName]#!.$te_jmap_tt_grid_staff$",
+  "de": "#b [THIS.GetState.GetName]#!\\nSendet #v [THIS.GetState.MakeScope.ScriptValue('te_grid_electricity_moved_disp')|K]#! $electricity$ pro Woche an das Netz um #v [THIS.GetState.MakeScope.Var('te_grid_hub').GetState.GetName]#!.$te_jmap_tt_grid_staff$"
  },
  "te_jmap_tt_growth": {
   "en": "#b [THIS.GetState.GetName]#!\\nPopulation growth: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_pop_growth')|+1]#! per 1,000 people over the last year (#v [THIS.GetState.MakeScope.Var('te_dg_walk_pop').GetValue|K]#! now, #v [THIS.GetState.MakeScope.Var('te_dg_walk_pop_prev').GetValue|K]#! a year before)",
@@ -36403,6 +36431,10 @@
   "en": "#b [THIS.GetState.GetName]#!\\nA concession of [THIS.GetState.MakeScope.Var('te_pa_c1_firm').GetCompany.GetName], of [THIS.GetState.MakeScope.Var('te_pa_c1_home').GetCountry.GetName]: strength #v [THIS.GetState.MakeScope.Var('te_pa_c1_str').GetValue|0]#!, Trouble #v [THIS.GetState.MakeScope.Var('te_pa_c1_trouble').GetValue|0]#!.",
   "de": "#b [THIS.GetState.GetName]#!\\nEine Konzession des Unternehmens [THIS.GetState.MakeScope.Var('te_pa_c1_firm').GetCompany.GetName] (Herkunftsland: [THIS.GetState.MakeScope.Var('te_pa_c1_home').GetCountry.GetName]): Stärke #v [THIS.GetState.MakeScope.Var('te_pa_c1_str').GetValue|0]#!, Ärger #v [THIS.GetState.MakeScope.Var('te_pa_c1_trouble').GetValue|0]#!."
  },
+ "te_jmap_tt_pa_foreign_2": {
+  "en": "#b [THIS.GetState.GetName]#!\\nA concession of [THIS.GetState.MakeScope.Var('te_pa_c2_firm').GetCompany.GetName], of [THIS.GetState.MakeScope.Var('te_pa_c2_home').GetCountry.GetName]: strength #v [THIS.GetState.MakeScope.Var('te_pa_c2_str').GetValue|0]#!, Trouble #v [THIS.GetState.MakeScope.Var('te_pa_c2_trouble').GetValue|0]#!.",
+  "de": "#b [THIS.GetState.GetName]#!\\nEine Konzession des Unternehmens [THIS.GetState.MakeScope.Var('te_pa_c2_firm').GetCompany.GetName] (Herkunftsland: [THIS.GetState.MakeScope.Var('te_pa_c2_home').GetCountry.GetName]): Stärke #v [THIS.GetState.MakeScope.Var('te_pa_c2_str').GetValue|0]#!, Ärger #v [THIS.GetState.MakeScope.Var('te_pa_c2_trouble').GetValue|0]#!."
+ },
  "te_jmap_tt_pa_home": {
   "en": "#b [THIS.GetState.GetName]#!\\nOne of our firms keeps its seat, a company town, a laboratory or a foundation here.",
   "de": "#b [THIS.GetState.GetName]#!\\nEines unserer Unternehmen hat hier seinen Sitz, eine Werkssiedlung, ein Labor oder eine Stiftung."
@@ -36411,9 +36443,21 @@
   "en": "#b [THIS.GetState.GetName]#!\\nNo firm holds a concession here.",
   "de": "#b [THIS.GetState.GetName]#!\\nHier hält kein Unternehmen eine Konzession."
  },
+ "te_jmap_tt_pa_other_1": {
+  "en": "#b [THIS.GetState.GetName]#!\\nA concession of [THIS.GetState.MakeScope.Var('te_pa_c1_firm').GetCompany.GetName], of [THIS.GetState.MakeScope.Var('te_pa_c1_home').GetCountry.GetName]: strength #v [THIS.GetState.MakeScope.Var('te_pa_c1_str').GetValue|0]#!, Trouble #v [THIS.GetState.MakeScope.Var('te_pa_c1_trouble').GetValue|0]#!.",
+  "de": "#b [THIS.GetState.GetName]#!\\nEine Konzession des Unternehmens [THIS.GetState.MakeScope.Var('te_pa_c1_firm').GetCompany.GetName] (Herkunftsland: [THIS.GetState.MakeScope.Var('te_pa_c1_home').GetCountry.GetName]): Stärke #v [THIS.GetState.MakeScope.Var('te_pa_c1_str').GetValue|0]#!, Ärger #v [THIS.GetState.MakeScope.Var('te_pa_c1_trouble').GetValue|0]#!."
+ },
+ "te_jmap_tt_pa_other_2": {
+  "en": "#b [THIS.GetState.GetName]#!\\nA concession of [THIS.GetState.MakeScope.Var('te_pa_c2_firm').GetCompany.GetName], of [THIS.GetState.MakeScope.Var('te_pa_c2_home').GetCountry.GetName]: strength #v [THIS.GetState.MakeScope.Var('te_pa_c2_str').GetValue|0]#!, Trouble #v [THIS.GetState.MakeScope.Var('te_pa_c2_trouble').GetValue|0]#!.",
+  "de": "#b [THIS.GetState.GetName]#!\\nEine Konzession des Unternehmens [THIS.GetState.MakeScope.Var('te_pa_c2_firm').GetCompany.GetName] (Herkunftsland: [THIS.GetState.MakeScope.Var('te_pa_c2_home').GetCountry.GetName]): Stärke #v [THIS.GetState.MakeScope.Var('te_pa_c2_str').GetValue|0]#!, Ärger #v [THIS.GetState.MakeScope.Var('te_pa_c2_trouble').GetValue|0]#!."
+ },
  "te_jmap_tt_pa_ours_1": {
   "en": "#b [THIS.GetState.GetName]#!\\nA concession of [THIS.GetState.MakeScope.Var('te_pa_c1_firm').GetCompany.GetName], of our country: strength #v [THIS.GetState.MakeScope.Var('te_pa_c1_str').GetValue|0]#!, Trouble #v [THIS.GetState.MakeScope.Var('te_pa_c1_trouble').GetValue|0]#!.",
   "de": "#b [THIS.GetState.GetName]#!\\nEine Konzession des Unternehmens [THIS.GetState.MakeScope.Var('te_pa_c1_firm').GetCompany.GetName] aus unserem Land: Stärke #v [THIS.GetState.MakeScope.Var('te_pa_c1_str').GetValue|0]#!, Ärger #v [THIS.GetState.MakeScope.Var('te_pa_c1_trouble').GetValue|0]#!."
+ },
+ "te_jmap_tt_pa_ours_2": {
+  "en": "#b [THIS.GetState.GetName]#!\\nA concession of [THIS.GetState.MakeScope.Var('te_pa_c2_firm').GetCompany.GetName], of our country: strength #v [THIS.GetState.MakeScope.Var('te_pa_c2_str').GetValue|0]#!, Trouble #v [THIS.GetState.MakeScope.Var('te_pa_c2_trouble').GetValue|0]#!.",
+  "de": "#b [THIS.GetState.GetName]#!\\nEine Konzession des Unternehmens [THIS.GetState.MakeScope.Var('te_pa_c2_firm').GetCompany.GetName] aus unserem Land: Stärke #v [THIS.GetState.MakeScope.Var('te_pa_c2_str').GetValue|0]#!, Ärger #v [THIS.GetState.MakeScope.Var('te_pa_c2_trouble').GetValue|0]#!."
  },
  "te_jmap_tt_people": {
   "en": "#b [THIS.GetState.GetName]#!\\nPopulation: #v [THIS.GetState.GetPopulationSize|D]#!",
@@ -38087,6 +38131,10 @@
   "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#! abroad",
   "de": "#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#! im Ausland"
  },
+ "te_pa_aw_cn_pay_none": {
+  "en": "None",
+  "de": "Keine"
+ },
  "te_pa_aw_cn_row_expel": {
   "en": "Its host has declared it will expel it",
   "de": "Das Gastland hat erklärt, sie auszuweisen"
@@ -38123,9 +38171,37 @@
   "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_cartel_dy')|+=0]#!/yr",
   "de": "#v [ScriptContainer.GetVariableValue('te_pa_r_cartel_dy')|+=0]#!/Jahr"
  },
+ "te_pa_aw_dy_cn": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_ab_dy')|+=0]#!/yr",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_ab_dy')|+=0]#!/Jahr"
+ },
  "te_pa_aw_dy_cn_tt": {
   "en": "#b Trend#!\\nWhere the concession's strength is heading: the change from its last quarter to this one, over a year. That counts the points it bought, what it lost going unpaid or above its ceiling, its Trouble's wear above 50 and a rival's take. It climbs no higher than its ceiling and wears down no lower than it. #v Steady#! means it holds where it is.",
   "de": "#b Trend#!\\nWohin sich die Stärke der Konzession entwickelt: die Veränderung vom letzten Quartal zu diesem, aufs Jahr gerechnet. Darin zählen die Punkte, die sie kaufte, was sie verlor, weil sie unbezahlt blieb oder über ihrer Obergrenze lag, die Abnutzung durch ihren Ärger über 50 und was ein Rivale nimmt. Sie steigt nicht höher als ihre Obergrenze und fällt nicht tiefer als sie. #v Stabil#! heißt, sie hält sich, wo sie ist."
+ },
+ "te_pa_aw_dy_flat": {
+  "en": "Steady",
+  "de": "Stetig"
+ },
+ "te_pa_aw_dy_found": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_found_dy')|+=0]#!/yr",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_r_found_dy')|+=0]#!/Jahr"
+ },
+ "te_pa_aw_dy_lab": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_lab_dy')|+=0]#!/yr",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_r_lab_dy')|+=0]#!/Jahr"
+ },
+ "te_pa_aw_dy_press": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_press_dy')|+=0]#!/yr",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_r_press_dy')|+=0]#!/Jahr"
+ },
+ "te_pa_aw_dy_reg": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_reg_dy')|+=0]#!/yr",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_r_reg_dy')|+=0]#!/Jahr"
+ },
+ "te_pa_aw_dy_town": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_town_dy')|+=0]#!/yr",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_r_town_dy')|+=0]#!/Jahr"
  },
  "te_pa_aw_dy_tt": {
   "en": "#b Trend#!\\nWhere its strength is heading: the change over a year at its last quarter's pace. That pace is the points it bought, less what it lost going unpaid or being worn down above its ceiling. It climbs no higher than its ceiling and wears down no lower than it. #v Steady#! means it holds where it is.\\nAn exposure, an audit or a failure moves its strength at other times, and the trend leaves them out.",
@@ -38183,29 +38259,57 @@
   "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_inputs')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_inputs')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_inputs')|0]#!.",
   "de": "Druck #v [ScriptContainer.GetVariableValue('te_pa_r_p_inputs')|0]#! von 100, Gewicht #v [ScriptContainer.GetVariableValue('te_pa_r_w_inputs')|2]#!: Punktzahl #v [ScriptContainer.GetVariableValue('te_pa_r_s_inputs')|0]#!."
  },
+ "te_pa_aw_goal_2_chance": {
+  "en": "$te_pa_aw_goal_2_fig$\\nChance this turn: [ScriptContainer.GetVariableValue('te_pa_r_n_market')|+=1]",
+  "de": "$te_pa_aw_goal_2_fig$\\nChance in diesem Zug: [ScriptContainer.GetVariableValue('te_pa_r_n_market')|+=1]"
+ },
  "te_pa_aw_goal_2_fig": {
   "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_market')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_market')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_market')|0]#!.",
   "de": "Druck #v [ScriptContainer.GetVariableValue('te_pa_r_p_market')|0]#! von 100, Gewicht #v [ScriptContainer.GetVariableValue('te_pa_r_w_market')|2]#!: Punktzahl #v [ScriptContainer.GetVariableValue('te_pa_r_s_market')|0]#!."
+ },
+ "te_pa_aw_goal_3_chance": {
+  "en": "$te_pa_aw_goal_3_fig$\\nChance this turn: [ScriptContainer.GetVariableValue('te_pa_r_n_abroad')|+=1]",
+  "de": "$te_pa_aw_goal_3_fig$\\nChance in diesem Zug: [ScriptContainer.GetVariableValue('te_pa_r_n_abroad')|+=1]"
  },
  "te_pa_aw_goal_3_fig": {
   "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_abroad')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_abroad')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_abroad')|0]#!.",
   "de": "Druck #v [ScriptContainer.GetVariableValue('te_pa_r_p_abroad')|0]#! von 100, Gewicht #v [ScriptContainer.GetVariableValue('te_pa_r_w_abroad')|2]#!: Punktzahl #v [ScriptContainer.GetVariableValue('te_pa_r_s_abroad')|0]#!."
  },
+ "te_pa_aw_goal_4_chance": {
+  "en": "$te_pa_aw_goal_4_fig$\\nChance this turn: [ScriptContainer.GetVariableValue('te_pa_r_n_law')|+=1]",
+  "de": "$te_pa_aw_goal_4_fig$\\nChance in diesem Zug: [ScriptContainer.GetVariableValue('te_pa_r_n_law')|+=1]"
+ },
  "te_pa_aw_goal_4_fig": {
   "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_law')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_law')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_law')|0]#!.",
   "de": "Druck #v [ScriptContainer.GetVariableValue('te_pa_r_p_law')|0]#! von 100, Gewicht #v [ScriptContainer.GetVariableValue('te_pa_r_w_law')|2]#!: Punktzahl #v [ScriptContainer.GetVariableValue('te_pa_r_s_law')|0]#!."
+ },
+ "te_pa_aw_goal_5_chance": {
+  "en": "$te_pa_aw_goal_5_fig$\\nChance this turn: [ScriptContainer.GetVariableValue('te_pa_r_n_dominance')|+=1]",
+  "de": "$te_pa_aw_goal_5_fig$\\nChance in diesem Zug: [ScriptContainer.GetVariableValue('te_pa_r_n_dominance')|+=1]"
  },
  "te_pa_aw_goal_5_fig": {
   "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_dominance')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_dominance')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_dominance')|0]#!.",
   "de": "Druck #v [ScriptContainer.GetVariableValue('te_pa_r_p_dominance')|0]#! von 100, Gewicht #v [ScriptContainer.GetVariableValue('te_pa_r_w_dominance')|2]#!: Punktzahl #v [ScriptContainer.GetVariableValue('te_pa_r_s_dominance')|0]#!."
  },
+ "te_pa_aw_goal_6_chance": {
+  "en": "$te_pa_aw_goal_6_fig$\\nChance this turn: [ScriptContainer.GetVariableValue('te_pa_r_n_labor')|+=1]",
+  "de": "$te_pa_aw_goal_6_fig$\\nChance in diesem Zug: [ScriptContainer.GetVariableValue('te_pa_r_n_labor')|+=1]"
+ },
  "te_pa_aw_goal_6_fig": {
   "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_labor')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_labor')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_labor')|0]#!.",
   "de": "Druck #v [ScriptContainer.GetVariableValue('te_pa_r_p_labor')|0]#! von 100, Gewicht #v [ScriptContainer.GetVariableValue('te_pa_r_w_labor')|2]#!: Punktzahl #v [ScriptContainer.GetVariableValue('te_pa_r_s_labor')|0]#!."
  },
+ "te_pa_aw_goal_7_chance": {
+  "en": "$te_pa_aw_goal_7_fig$\\nChance this turn: [ScriptContainer.GetVariableValue('te_pa_r_n_tech')|+=1]",
+  "de": "$te_pa_aw_goal_7_fig$\\nChance in diesem Zug: [ScriptContainer.GetVariableValue('te_pa_r_n_tech')|+=1]"
+ },
  "te_pa_aw_goal_7_fig": {
   "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_tech')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_tech')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_tech')|0]#!.",
   "de": "Druck #v [ScriptContainer.GetVariableValue('te_pa_r_p_tech')|0]#! von 100, Gewicht #v [ScriptContainer.GetVariableValue('te_pa_r_w_tech')|2]#!: Punktzahl #v [ScriptContainer.GetVariableValue('te_pa_r_s_tech')|0]#!."
+ },
+ "te_pa_aw_goal_8_chance": {
+  "en": "$te_pa_aw_goal_8_fig$\\nChance this turn: [ScriptContainer.GetVariableValue('te_pa_r_n_survival')|+=1]",
+  "de": "$te_pa_aw_goal_8_fig$\\nChance in diesem Zug: [ScriptContainer.GetVariableValue('te_pa_r_n_survival')|+=1]"
  },
  "te_pa_aw_goal_8_fig": {
   "en": "Pressure #v [ScriptContainer.GetVariableValue('te_pa_r_p_survival')|0]#! of 100, weight #v [ScriptContainer.GetVariableValue('te_pa_r_w_survival')|2]#!: a score of #v [ScriptContainer.GetVariableValue('te_pa_r_s_survival')|0]#!.",
@@ -38275,6 +38379,10 @@
   "en": "#b Income#!\\nWhat came into the firm's Funds over the year to its last turn, by source.",
   "de": "#b Einnahmen#!\\nWas im Jahr bis zu seinem letzten Zug in die Mittel des Unternehmens floss, nach Quelle."
  },
+ "te_pa_aw_l_abroad": {
+  "en": "Abroad",
+  "de": "Im Ausland"
+ },
  "te_pa_aw_l_bd_attach": {
   "en": "Attachment",
   "de": "Bindung"
@@ -38282,6 +38390,10 @@
  "te_pa_aw_l_bd_base": {
   "en": "Base",
   "de": "Basis"
+ },
+ "te_pa_aw_l_bd_cn": {
+  "en": "Concessions",
+  "de": "Konzessionen"
  },
  "te_pa_aw_l_bd_griev": {
   "en": "Grievance",
@@ -38299,6 +38411,10 @@
   "en": "Temperament",
   "de": "Temperament"
  },
+ "te_pa_aw_l_bd_total": {
+  "en": "Total",
+  "de": "Gesamt"
+ },
  "te_pa_aw_l_camp": {
   "en": "Campaigns",
   "de": "Kampagnen"
@@ -38306,6 +38422,10 @@
  "te_pa_aw_l_cartel_funds": {
   "en": "Funds Accrue",
   "de": "Mittel wachsen"
+ },
+ "te_pa_aw_l_draw": {
+  "en": "Construction",
+  "de": "Bau"
  },
  "te_pa_aw_l_drift": {
   "en": "Drifting To",
@@ -38323,6 +38443,10 @@
   "en": "Foundings",
   "de": "Gründungen"
  },
+ "te_pa_aw_l_found_education": {
+  "en": "Education",
+  "de": "Bildung"
+ },
  "te_pa_aw_l_found_mortality": {
   "en": "Mortality",
   "de": "Sterblichkeit"
@@ -38330,6 +38454,10 @@
  "te_pa_aw_l_fv_earned": {
   "en": "Earned",
   "de": "Verdient"
+ },
+ "te_pa_aw_l_fv_fade": {
+  "en": "Faded",
+  "de": "Verblasst"
  },
  "te_pa_aw_l_fv_lost": {
   "en": "Lost",
@@ -38346,6 +38474,10 @@
  "te_pa_aw_l_gained": {
   "en": "Gained",
   "de": "Gewonnen"
+ },
+ "te_pa_aw_l_lab_research": {
+  "en": "Research",
+  "de": "Forschung"
  },
  "te_pa_aw_l_labor": {
   "en": "Labor",
@@ -38391,6 +38523,14 @@
   "en": "Exposure",
   "de": "Aufdeckung"
  },
+ "te_pa_aw_l_relief": {
+  "en": "Relief",
+  "de": "Entlastung"
+ },
+ "te_pa_aw_l_rent": {
+  "en": "Cartel Rents",
+  "de": "Kartellrenten"
+ },
  "te_pa_aw_l_ret": {
   "en": "Earnings",
   "de": "Gewinne"
@@ -38398,6 +38538,10 @@
  "te_pa_aw_l_rival": {
   "en": "Rivals",
   "de": "Rivalen"
+ },
+ "te_pa_aw_l_sn_base": {
+  "en": "Base",
+  "de": "Basis"
  },
  "te_pa_aw_l_sn_climate": {
   "en": "Political Climate",
@@ -38410,6 +38554,18 @@
  "te_pa_aw_l_sn_price": {
   "en": "Price of Its Good",
   "de": "Preis seines Guts"
+ },
+ "te_pa_aw_l_sn_wage": {
+  "en": "Wages",
+  "de": "Gehälter"
+ },
+ "te_pa_aw_l_spent": {
+  "en": "Spent",
+  "de": "Ausgegeben"
+ },
+ "te_pa_aw_l_tech": {
+  "en": "Research",
+  "de": "Forschung"
  },
  "te_pa_aw_l_throughput": {
   "en": "Throughput",
@@ -38707,6 +38863,10 @@
   "en": "In [ScriptContainer.MakeScope.Var('te_pa_r_found_state').GetState.GetName]",
   "de": "In [ScriptContainer.MakeScope.Var('te_pa_r_found_state').GetState.GetName]"
  },
+ "te_pa_aw_where_lab": {
+  "en": "In [ScriptContainer.MakeScope.Var('te_pa_r_lab_state').GetState.GetName]",
+  "de": "In [ScriptContainer.MakeScope.Var('te_pa_r_lab_state').GetState.GetName]"
+ },
  "te_pa_aw_works": {
   "en": "Works: [ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetName]",
   "de": "Werke: [ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetName]"
@@ -38739,6 +38899,10 @@
   "en": "#b [Concept('concept_te_pa_basis','Basis')] Undisclosed#!\\nThe concession is worked through local agents, so the right it stands on is not known. Its host still pays its privilege.",
   "de": "#b [Concept('concept_te_pa_basis','Rechtsgrundlage')] nicht offengelegt#!\\nDie Konzession wird über örtliche Agenten betrieben, daher ist das Recht, auf dem sie steht, nicht bekannt. Ihr Gastland zahlt ihr Privileg dennoch."
  },
+ "te_pa_basis_none": {
+  "en": "None",
+  "de": "Keine"
+ },
  "te_pa_basis_none_tt": {
   "en": "#b No [concept_te_pa_basis]#!\\nThe firm's home country holds no right for it in the host, so the concession is owed no privilege and has #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cn_t_no_basis')|0]#! more Trouble.",
   "de": "#b Keine [concept_te_pa_basis]#!\\nDas Herkunftsland des Unternehmens hält im Gastland kein Recht für es, daher steht der Konzession kein Privileg zu, und sie hat #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cn_t_no_basis')|0]#! mehr Ärger."
@@ -38770,6 +38934,10 @@
  "te_pa_box_asks": {
   "en": "[Country.MakeScope.Var('te_pa_move_firm').GetCompany.GetNameNoIcon] asks for [Country.GetCustom('te_pa_box_ask_text')].",
   "de": "[Country.MakeScope.Var('te_pa_move_firm').GetCompany.GetNameNoIcon] verlangt [Country.GetCustom('te_pa_box_ask_text')]."
+ },
+ "te_pa_box_asks_public": {
+  "en": "[Country.MakeScope.Var('te_pa_move_firm').GetCompany.GetNameNoIcon] asks for [Country.GetCustom('te_pa_box_ask_public')].",
+  "de": "[Country.MakeScope.Var('te_pa_move_firm').GetCompany.GetNameNoIcon] verlangt [Country.GetCustom('te_pa_box_ask_public')]."
  },
  "te_pa_box_asks_tt": {
   "en": "The firm's petition, as it stands today. Its page in the $te_pa_system_name$ window, which opens on the player's own firms, gives its goal and the reason behind it.",
@@ -38830,6 +38998,14 @@
  "te_pa_camp_money_owned": {
   "en": " Private ownership has ended here, so it spends nothing on the campaign and presses through its [concept_te_pa_connections] alone.",
   "de": " Privateigentum ist hier beendet, daher gibt es nichts für den Wahlkampf aus und drängt allein über seine [concept_te_pa_connections]."
+ },
+ "te_pa_camp_opp": {
+  "en": "Its strongest opponent is the #v [ScriptContainer.GetCustom('te_pa_row_camp_mv')]#!, [ScriptContainer.GetCustom('te_pa_camp_mood_text')].",
+  "de": "Ihr stärkster Gegner ist #v [ScriptContainer.GetCustom('te_pa_row_camp_mv')]#!, [ScriptContainer.GetCustom('te_pa_camp_mood_text')]."
+ },
+ "te_pa_camp_opp_none": {
+  "en": "No [concept_political_movement] with #v [GetPlayer.MakeScope.ScriptValue('te_pa_camp_mv_min')|%0]#! [Concept('concept_political_movement_support','$concept_political_movement_support_short|q$')] or more opposes it.",
+  "de": "Keine [concept_political_movement] mit #v [GetPlayer.MakeScope.ScriptValue('te_pa_camp_mv_min')|%0]#! [Concept('concept_political_movement_support','$concept_political_movement_support_short|q$')] oder mehr ist dagegen."
  },
  "te_pa_camp_status_1": {
   "en": "A movement against the law is strong and active enough that enacting it would stir unrest.",
@@ -38955,6 +39131,10 @@
   "en": "Our [concept_legitimacy] falls by #R [GetPlayer.MakeScope.ScriptValue('te_pa_ch_legit_pts')|0]#! for #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_legit_years')|0]#! years, for keeping the charters against the spirit of our own new law.",
   "de": "Unsere [concept_legitimacy] sinkt um #R [GetPlayer.MakeScope.ScriptValue('te_pa_ch_legit_pts')|0]#! für #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_legit_years')|0]#! Jahre, weil wir die Chartas gegen den Geist unseres eigenen neuen Gesetzes behalten."
  },
+ "te_pa_ch_more_tt": {
+  "en": "and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_more_value')|0]#! more",
+  "de": "und #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_more_value')|0]#! weitere"
+ },
  "te_pa_charter_grant_tt": {
   "en": "The firm is granted a monopoly on its main building type. Its cartel becomes lawful under the antitrust law in force and permanent: it no longer ends when the firm's Market Power falls. Its Connections rise by #v [GetPlayer.MakeScope.ScriptValue('te_pa_charter_conn')|0]#!.",
   "de": "Das Unternehmen erhält ein Monopol auf seinen Hauptgebäudetyp. Sein Kartell wird nach dem geltenden Kartellrecht rechtmäßig und dauerhaft: Es endet nicht mehr, wenn die Marktmacht des Unternehmens sinkt. Seine Beziehungen steigen um #v [GetPlayer.MakeScope.ScriptValue('te_pa_charter_conn')|0]#!."
@@ -39051,6 +39231,10 @@
   "en": "$te_pa_aw_status_unpaid$: it is owed no privilege this quarter.",
   "de": "$te_pa_aw_status_unpaid$: Ihr wird in diesem Quartal kein Privileg geschuldet."
  },
+ "te_pa_cn_pay_out_no_basis": {
+  "en": "It is owed no privilege.",
+  "de": "Ihr wird kein Privileg geschuldet."
+ },
  "te_pa_cn_pay_out_none": {
   "en": "It is paid nothing this quarter.",
   "de": "Ihr wird in diesem Quartal nichts gezahlt."
@@ -39062,6 +39246,10 @@
  "te_pa_cn_pay_out_trade": {
   "en": "$te_pa_aw_l_trade$ #v @money![ScriptContainer.GetVariableValue('te_pa_ab_tw')|1]#! a week, new money.",
   "de": "$te_pa_aw_l_trade$ #v @money![ScriptContainer.GetVariableValue('te_pa_ab_tw')|1]#! pro Woche, neues Geld."
+ },
+ "te_pa_cn_pay_out_unpaid": {
+  "en": "$te_pa_aw_status_unpaid$: it is owed no privilege this quarter.",
+  "de": "$te_pa_aw_status_unpaid$: Ihr wird in diesem Quartal kein Privileg geschuldet."
  },
  "te_pa_cn_priv_tt": {
   "en": "#b Privilege#!\\nWhat the host pays the firm for this concession on its $te_pa_cn_host_privileges$ budget line: #v @money![ScriptContainer.GetVariableValue('te_pa_ab_pw')|1]#! a week, #v @money![ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_pay_q')|D0]#! a quarter.",
@@ -39090,6 +39278,10 @@
  "te_pa_cond_prospering": {
   "en": "Prospering",
   "de": "Florierend"
+ },
+ "te_pa_cond_steady": {
+  "en": "Steady",
+  "de": "Stetig"
  },
  "te_pa_cut_desc": {
   "en": "The cartels of the firms that work this building type hold back its supply across the country, so its goods cost more. The cut is the throughput bonus this country's companies give the buildings they own, times the type's [concept_te_pa_cartel_control]. The Private Actors window shows each cartel and its part on its firm's page; each cartel's rents show among these modifiers under its company's name.",
@@ -39191,9 +39383,17 @@
   "en": "Goals",
   "de": "Ziele"
  },
+ "te_pa_det_griev_none": {
+  "en": "None",
+  "de": "Keine"
+ },
  "te_pa_det_griev_tt": {
   "en": "#b Grievance#!\\nIt adds #v [ScriptContainer.GetVariableValue('te_pa_r_bd_griev')|+0]#! to the firm's Boldness.",
   "de": "#b Missstand#!\\nEr erhöht den Wagemut des Unternehmens um #v [ScriptContainer.GetVariableValue('te_pa_r_bd_griev')|+0]#!."
+ },
+ "te_pa_det_holdings_none": {
+  "en": "None",
+  "de": "Keine"
  },
  "te_pa_det_holdings_none_tt": {
   "en": "A holding is a position the firm has built and keeps while it pays its upkeep: a $te_pa_holding_cartel$, a $te_pa_holding_reg$, a $te_pa_holding_press$, a $te_pa_holding_town$, a $te_pa_holding_lab$, a $te_pa_holding_found$, or a concession abroad.",
@@ -39259,6 +39459,10 @@
   "en": "The government's pledge: a legal basis in [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] for [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] within #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! months[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reach')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]",
   "de": "Die Zusage der Regierung: eine Rechtsgrundlage [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetAltName('IN')] für [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] binnen #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! Monaten[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reichweite')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]"
  },
+ "te_pa_det_score_head": {
+  "en": "Score",
+  "de": "Wert"
+ },
  "te_pa_det_score_tt": {
   "en": "Pressure times weight, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_goal_held_bonus')|0]#! more for the goal it already holds, and this turn's chance, at most #v [ScriptContainer.MakeScope.ScriptValue('te_pa_goal_chance')|0]#! either way. The highest score is its goal, if any is above 0.",
   "de": "Druck mal Gewicht, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_goal_held_bonus')|0]#! mehr für das Ziel, das es bereits verfolgt, und die Chance dieses Zugs, höchstens #v [ScriptContainer.MakeScope.ScriptValue('te_pa_goal_chance')|0]#! in jede Richtung. Die höchste Punktzahl ist sein Ziel, sofern eine über 0 liegt."
@@ -39302,6 +39506,14 @@
  "te_pa_ev_odds": {
   "en": "If we began enacting it now, it would have #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_gen_pt_chance')|%0]#! to [Concept('concept_enactment_advance','$concept_enactment_advance_short|q$')] and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_gen_pt_stall')|%0]#! to [Concept('concept_enactment_stall','$concept_enactment_stall_short|q$')] at each checkpoint; companies ask for a law only once its chance to advance reaches #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pt_chance_min')|%0]#!, #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pt_margin_min_pts')|0]#! points above its chance to stall. [ROOT.GetCountry.GetCustom('te_pa_ev_opp_text')][ROOT.GetCountry.GetCustom('te_pa_pt_risk_text')]",
   "de": "Würden wir es jetzt verabschieden, hätte es bei jedem Kontrollpunkt #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_gen_pt_chance')|%0]#! Chance, zu [Concept('concept_enactment_advance','$concept_enactment_advance_short|q$')], und #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_gen_pt_stall')|%0]#!, zu [Concept('concept_enactment_stall','$concept_enactment_stall_short|q$')]; Unternehmen bitten erst um ein Gesetz, wenn seine Chance voranzukommen #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pt_chance_min')|%0]#! erreicht, #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pt_margin_min_pts')|0]#! Punkte über seiner Chance zu stocken. [ROOT.GetCountry.GetCustom('te_pa_ev_opp_text')][ROOT.GetCountry.GetCustom('te_pa_pt_risk_text')]"
+ },
+ "te_pa_ev_opp": {
+  "en": "Its strongest opponent is the #v [ROOT.GetCountry.GetCustom('te_pa_pt_mv_name')]#!, [ROOT.GetCountry.GetCustom('te_pa_pt_mood_text')].",
+  "de": "Ihr stärkster Gegner ist #v [ROOT.GetCountry.GetCustom('te_pa_pt_mv_name')]#!, [ROOT.GetCountry.GetCustom('te_pa_pt_mood_text')]."
+ },
+ "te_pa_ev_opp_none": {
+  "en": "No [concept_political_movement] with #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_camp_mv_min')|%0]#! [Concept('concept_political_movement_support','$concept_political_movement_support_short|q$')] or more opposes it.",
+  "de": "Keine [concept_political_movement] mit #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_camp_mv_min')|%0]#! [Concept('concept_political_movement_support','$concept_political_movement_support_short|q$')] oder mehr ist dagegen."
  },
  "te_pa_ex_why_1": {
   "en": " (over the Trouble there)",
@@ -39575,6 +39787,10 @@
   "en": "Stand Down",
   "de": "Zurückziehen"
  },
+ "te_pa_fv_down_btn_tt": {
+  "en": "#b $te_pa_fv_down_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_down')|0]#! [concept_te_pa_favor]#!\\nThe firm holds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_fv_down_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_down')|0]#! [concept_te_pa_favor]#!\\nDas Unternehmen hält #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
  "te_pa_fv_down_does_tt": {
   "en": "For the rest of this enactment, [SCOPE.sCompany('te_pa_act_firm').GetName] stalls the law no more and puts no money against it.",
   "de": "Für den Rest dieser Verabschiedung verzögert [SCOPE.sCompany('te_pa_act_firm').GetName] das Gesetz nicht mehr und setzt kein Geld dagegen."
@@ -39590,6 +39806,10 @@
  "te_pa_fv_ease_btn": {
   "en": "Ease the Cartel",
   "de": "Kartell entlasten"
+ },
+ "te_pa_fv_ease_btn_tt": {
+  "en": "#b $te_pa_fv_ease_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_ease')|0]#! [concept_te_pa_favor]#!\\nThe firm holds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_fv_ease_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_ease')|0]#! [concept_te_pa_favor]#!\\nDas Unternehmen hält #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_pa_fv_ease_does_tt": {
   "en": "Until #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_years')|0]#! years from now, [SCOPE.sCompany('te_pa_act_firm').GetName]'s cartel restricts no supply, from the next quarter's refresh on: its modifier is applied at nothing, and its Funds take no rents beyond the plain rate. The cartel, its strength and its upkeep stand. It ends early, with no refund, if the cartel goes.",
@@ -39631,6 +39851,10 @@
   "en": "Back the Groups in Government",
   "de": "Regierungsgruppen stützen"
  },
+ "te_pa_fv_gov_btn_tt": {
+  "en": "#b $te_pa_fv_gov_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_gov')|0]#! [concept_te_pa_favor]#!\\nThe firm holds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_fv_gov_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_gov')|0]#! [concept_te_pa_favor]#!\\nDas Unternehmen hält #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
  "te_pa_fv_gov_does_ig_tt": {
   "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] spends @money!#v [SCOPE.ScriptValue('te_pa_fv_act_cm_amount')|K]#! of its own money: the [SCOPE.gsInterestGroup('te_pa_cm_ig').GetName] gain political strength.",
   "de": "[SCOPE.sCompany('te_pa_act_firm').GetName] gibt @money!#v [SCOPE.ScriptValue('te_pa_fv_act_cm_amount')|K]#! seines eigenen Geldes aus: Die [SCOPE.gsInterestGroup('te_pa_cm_ig').GetName] gewinnen politische Stärke."
@@ -39654,6 +39878,10 @@
  "te_pa_fv_gov_room_tt": {
   "en": "It has money it can give: room left under [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName] to give openly, or an executive bold enough to give past it in secret",
   "de": "Es hat Geld, das es geben kann: noch Spielraum unter [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName], offen zu geben, oder einen Geschäftsführer, mutig genug, im Geheimen darüber hinauszugehen"
+ },
+ "te_pa_fv_gov_t_base_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_gov_base')|0]#!",
+  "de": "Preis: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_gov_base')|0]#!"
  },
  "te_pa_fv_gov_t_hostile_tt": {
   "en": "The largest group in government is hostile to business: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_gov_hostile')|+=%0]#!",
@@ -39703,6 +39931,10 @@
   "en": "The state has none of its building types and none of the resources they stand on, so it would break new ground for us: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_bare')|+=%0]#!",
   "de": "Der Staat hat keinen seiner Gebäudetypen und keine der Ressourcen, auf denen sie beruhen, daher würde es für uns Neuland betreten: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_bare')|+=%0]#!"
  },
+ "te_pa_fv_inv_t_base_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_base')|0]#!",
+  "de": "Preis: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_base')|0]#!"
+ },
  "te_pa_fv_inv_t_dirigiste_tt": {
   "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] the state already chooses whom to favor, so little is given up: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_directed')|+=%0]#!",
   "de": "Unter [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] wählt der Staat bereits, wen er begünstigt, daher wird wenig aufgegeben: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_directed')|+=%0]#!"
@@ -39731,9 +39963,17 @@
   "en": "Leave Them Be",
   "de": "In Ruhe lassen"
  },
+ "te_pa_fv_leave_btn_tt": {
+  "en": "#b $te_pa_fv_leave_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_leave')|0]#! [concept_te_pa_favor]#!\\nThe firm holds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_fv_leave_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_leave')|0]#! [concept_te_pa_favor]#!\\nDas Unternehmen hält #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
  "te_pa_fv_leave_does_tt": {
   "en": "For #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_leave_years')|0]#! years, [SCOPE.sCompany('te_pa_act_firm').GetName] presses none of its rivals' holdings. The pressure it has already laid stands and fades as before.",
   "de": "Für #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_leave_years')|0]#! Jahre setzt [SCOPE.sCompany('te_pa_act_firm').GetName] keine Beteiligungen seiner Rivalen unter Druck. Der Druck, den es bereits ausgeübt hat, bleibt bestehen und klingt ab wie zuvor."
+ },
+ "te_pa_fv_leave_t_base_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_leave_base')|0]#!",
+  "de": "Preis: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_leave_base')|0]#!"
  },
  "te_pa_fv_leave_t_goal_tt": {
   "en": "Its goal is $te_pa_goal_5$, the one goal that raises this price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_leave_goal')|+=%0]#!",
@@ -39751,6 +39991,30 @@
   "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_back')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
   "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_back')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
  },
+ "te_pa_fv_pay_down_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_down')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_down')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
+ "te_pa_fv_pay_ease_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_ease')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_ease')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
+ "te_pa_fv_pay_gov_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_gov')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_gov')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
+ "te_pa_fv_pay_inv_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_inv')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_inv')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
+ "te_pa_fv_pay_leave_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_leave')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_leave')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
+ "te_pa_fv_pay_peace_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_peace')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "de": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_peace')|0]#! seiner #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
  "te_pa_fv_pay_tt": {
   "en": "It spends the [concept_te_pa_favor] this asks.",
   "de": "Es gibt die [concept_te_pa_favor] aus, die dies verlangt."
@@ -39763,6 +40027,10 @@
   "en": "Keep the Peace",
   "de": "Frieden wahren"
  },
+ "te_pa_fv_peace_btn_tt": {
+  "en": "#b $te_pa_fv_peace_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_peace')|0]#! [concept_te_pa_favor]#!\\nThe firm holds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_fv_peace_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_peace')|0]#! [concept_te_pa_favor]#!\\nDas Unternehmen hält #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
  "te_pa_fv_peace_does_tt": {
   "en": "For #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_years')|0]#! years, [SCOPE.sCompany('te_pa_act_firm').GetName] breaks no strike, openly or in secret, and founds no harsh company town nor turns its town harsh. A harsh town it already holds stands. While it seeks [concept_te_pa_goal_labor], its own turn pays for its workers' welfare where it would have broken their strike, if its Funds allow. It ends early, with no refund, if our firms come to keep no money of their own.",
   "de": "Für #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_years')|0]#! Jahre bricht [SCOPE.sCompany('te_pa_act_firm').GetName] keinen Streik, weder offen noch im Geheimen, gründet keine harte Werkssiedlung und macht seine Siedlung nicht hart. Eine harte Siedlung, die es bereits hält, bleibt bestehen. Solange es [concept_te_pa_goal_labor] anstrebt, zahlt sein eigener Zug für die Wohlfahrt seiner Arbeiter, wo es sonst ihren Streik gebrochen hätte, sofern seine Mittel es zulassen. Es endet vorzeitig, ohne Erstattung, wenn unsere Unternehmen kein eigenes Geld mehr besitzen."
@@ -39774,6 +40042,10 @@
  "te_pa_fv_peace_law_tt": {
   "en": "A firm can break a strike under [GetPlayer.GetActiveLawFromGroup('lawgroup_labour_associations').GetName]: under $law_corporatized_unions$ or $law_factory_councils$ none can, so there is nothing to give up",
   "de": "Ein Unternehmen kann unter [GetPlayer.GetActiveLawFromGroup('lawgroup_labour_associations').GetName] einen Streik brechen: Unter $law_corporatized_unions$ oder $law_factory_councils$ kann keines, daher gibt es nichts aufzugeben"
+ },
+ "te_pa_fv_peace_t_base_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_base')|0]#!",
+  "de": "Preis: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_base')|0]#!"
  },
  "te_pa_fv_peace_t_court_tt": {
   "en": "A court bars it from hiring men to break a strike for now, so little is given up: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_forbidden')|+=%0]#!",
@@ -39806,6 +40078,10 @@
  "te_pa_fv_pledge_tariff_tt": {
   "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_tariff')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName] when the tariff has held its five years: twice the #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_tariff')|0]#! a tariff moved its way earns it unasked.",
   "de": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_tariff')|0]#! bei [SCOPE.sCompany('te_pa_mv_firm').GetName], wenn der Zoll seine fünf Jahre gehalten hat: das Doppelte der #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_tariff')|0]#!, die ein in seinem Sinne verschobener Zoll ihm ungefragt einbringt."
+ },
+ "te_pa_fv_refused_tt": {
+  "en": "[concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_refused')|0]#! with the firm, never below 0.",
+  "de": "[concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_refused')|0]#! beim Unternehmen, nie unter 0."
  },
  "te_pa_fv_rescue_tt": {
   "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_rescue')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName] when its relief line runs its course: a rescue is twice the base of #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rescue')|0]#!, since the firm asked. Ending the line early breaks the pledge: [concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!.",
@@ -40023,6 +40299,10 @@
   "en": "Goals, and Why They Change",
   "de": "Ziele und warum sie sich ändern"
  },
+ "te_pa_how_sub_holdings": {
+  "en": "Holdings",
+  "de": "Beteiligungen"
+ },
  "te_pa_how_sub_moves": {
   "en": "Petitions",
   "de": "Petitionen"
@@ -40066,6 +40346,10 @@
  "te_pa_k_head_foreign_tt": {
   "en": "$te_pa_k_firm_name$, a firm from [ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry.GetName], holds a concession in this state.",
   "de": "$te_pa_k_firm_name$, ein Unternehmen [ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry.GetAltName('VON')], hält in diesem Staat eine Konzession."
+ },
+ "te_pa_k_head_gone": {
+  "en": "#b A Former Firm#!",
+  "de": "#b Ein ehemaliges Unternehmen#!"
  },
  "te_pa_k_head_gone_tt": {
   "en": "#b A Former Firm#!\\nNo firm keeps this holding up any longer, so it weakens by itself until it is gone.",
@@ -40287,6 +40571,14 @@
   "en": "has its petition taken up: the government pledges to begin enacting [ScriptContainer.GetCustom('te_pa_ledger_law')]",
   "de": "hat seine Petition aufgegriffen: Die Regierung sagt zu, die Verabschiedung von [ScriptContainer.GetCustom('te_pa_ledger_law')] zu beginnen"
  },
+ "te_pa_ledger_move_31_3_labor": {
+  "en": "has its petition taken up: the government pledges to begin enacting [ScriptContainer.GetCustom('te_pa_ledger_law')]",
+  "de": "hat seine Petition aufgegriffen: Die Regierung sagt zu, die Verabschiedung von [ScriptContainer.GetCustom('te_pa_ledger_law')] zu beginnen"
+ },
+ "te_pa_ledger_move_31_3_law": {
+  "en": "has its petition taken up: the government pledges to begin enacting [ScriptContainer.GetCustom('te_pa_ledger_law')]",
+  "de": "hat seine Petition aufgegriffen: Die Regierung sagt zu, die Verabschiedung von [ScriptContainer.GetCustom('te_pa_ledger_law')] zu beginnen"
+ },
  "te_pa_ledger_move_31_3_lower": {
   "en": "has its petition taken up: the government lowers the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] to [ScriptContainer.GetCustom('te_pa_ledger_level_name')]",
   "de": "hat seine Petition aufgegriffen: Die Regierung senkt den Importzoll auf [ScriptContainer.GetCustom('te_pa_ledger_good')] auf [ScriptContainer.GetCustom('te_pa_ledger_level_name')]"
@@ -40335,7 +40627,19 @@
   "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] left unanswered",
   "de": "seine Petition um [ScriptContainer.GetCustom('te_pa_ledger_law')] bleibt unbeantwortet"
  },
+ "te_pa_ledger_move_32_3_labor": {
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] left unanswered",
+  "de": "seine Petition um [ScriptContainer.GetCustom('te_pa_ledger_law')] bleibt unbeantwortet"
+ },
+ "te_pa_ledger_move_32_3_law": {
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] left unanswered",
+  "de": "seine Petition um [ScriptContainer.GetCustom('te_pa_ledger_law')] bleibt unbeantwortet"
+ },
  "te_pa_ledger_move_32_3_lower": {
+  "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] left unanswered",
+  "de": "seine Petition zum Importzoll auf [ScriptContainer.GetCustom('te_pa_ledger_good')] bleibt unbeantwortet"
+ },
+ "te_pa_ledger_move_32_3_raise": {
   "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] left unanswered",
   "de": "seine Petition zum Importzoll auf [ScriptContainer.GetCustom('te_pa_ledger_good')] bleibt unbeantwortet"
  },
@@ -40364,6 +40668,14 @@
   "de": "wird ein Gesetz oder ein Zoll verweigert, und die Unternehmen dagegen gewinnen Beziehungen"
  },
  "te_pa_ledger_move_33_3_antitrust": {
+  "en": "is refused [ScriptContainer.GetCustom('te_pa_ledger_law')], and the firms against it gain Connections",
+  "de": "wird [ScriptContainer.GetCustom('te_pa_ledger_law')] verweigert, und die Unternehmen dagegen gewinnen Beziehungen"
+ },
+ "te_pa_ledger_move_33_3_labor": {
+  "en": "is refused [ScriptContainer.GetCustom('te_pa_ledger_law')], and the firms against it gain Connections",
+  "de": "wird [ScriptContainer.GetCustom('te_pa_ledger_law')] verweigert, und die Unternehmen dagegen gewinnen Beziehungen"
+ },
+ "te_pa_ledger_move_33_3_law": {
   "en": "is refused [ScriptContainer.GetCustom('te_pa_ledger_law')], and the firms against it gain Connections",
   "de": "wird [ScriptContainer.GetCustom('te_pa_ledger_law')] verweigert, und die Unternehmen dagegen gewinnen Beziehungen"
  },
@@ -40671,6 +40983,10 @@
   "en": "is paid @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#! by its government to give up its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
   "de": "erhält von seiner Regierung @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!, damit es seine Konzession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] aufgibt"
  },
+ "te_pa_ledger_verb_15": {
+  "en": "is now $te_pa_posture_tolerated$ by the state",
+  "de": "hat vom Staat nun die Haltung $te_pa_posture_tolerated$ erhalten"
+ },
  "te_pa_ledger_verb_150": {
   "en": "is backed by its government after all, which keeps its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] from [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName]",
   "de": "wird von seiner Regierung doch noch gestützt, und seine Konzession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] bleibt vor dem Zugriff [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetAltName('GEN')] sicher"
@@ -40710,6 +41026,10 @@
  "te_pa_ledger_verb_159": {
   "en": "is the subject of the government's inquiry into foreign money at [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
   "de": "ist Gegenstand der Untersuchung der Regierung zu ausländischem Geld in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_verb_16": {
+  "en": "is now $te_pa_posture_restrained$ by the state",
+  "de": "hat vom Staat nun die Haltung $te_pa_posture_restrained$ erhalten"
  },
  "te_pa_ledger_verb_160": {
   "en": "loses the legal basis for its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
@@ -40770,6 +41090,10 @@
  "te_pa_ledger_verb_19": {
   "en": "sees its petition lapse unanswered after an update to the game, and may ask again",
   "de": "sieht seine Petition nach einer Spielaktualisierung unbeantwortet verfallen und kann erneut fragen"
+ },
+ "te_pa_ledger_verb_2": {
+  "en": "now seeks $te_pa_goal_2$: [ScriptContainer.GetCustom('te_pa_reason_text')]",
+  "de": "strebt jetzt $te_pa_goal_2$ an: [ScriptContainer.GetCustom('te_pa_reason_text')]"
  },
  "te_pa_ledger_verb_20": {
   "en": "forms a cartel in [ScriptContainer.GetCustom('te_pa_ledger_good')]",
@@ -40958,6 +41282,10 @@
  "te_pa_ledger_verb_29": {
   "en": "pays to find proof against the cartel in [ScriptContainer.GetCustom('te_pa_ledger_good')]",
   "de": "zahlt für Beweise gegen das Kartell bei [ScriptContainer.GetCustom('te_pa_ledger_good')]"
+ },
+ "te_pa_ledger_verb_3": {
+  "en": "now seeks $te_pa_goal_3$: [ScriptContainer.GetCustom('te_pa_reason_text')]",
+  "de": "strebt jetzt $te_pa_goal_3$ an: [ScriptContainer.GetCustom('te_pa_reason_text')]"
  },
  "te_pa_ledger_verb_34": {
   "en": "is placed under inquiry for a year",
@@ -41163,6 +41491,10 @@
   "en": "has its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')] refused by the government[ScriptContainer.GetCustom('te_pa_org_why_c')]",
   "de": "sieht ihre Petition für [ScriptContainer.GetCustom('te_pa_org_ask_c')] von der Regierung abgelehnt[ScriptContainer.GetCustom('te_pa_org_why_c')]"
  },
+ "te_pa_ledger_verb_4": {
+  "en": "now seeks $te_pa_goal_4$: [ScriptContainer.GetCustom('te_pa_reason_text')]",
+  "de": "strebt jetzt $te_pa_goal_4$ an: [ScriptContainer.GetCustom('te_pa_reason_text')]"
+ },
  "te_pa_ledger_verb_40": {
   "en": "speeds [ScriptContainer.GetCustom('te_pa_ledger_law')] toward its next checkpoint",
   "de": "bringt [ScriptContainer.GetCustom('te_pa_ledger_law')] schneller zu seinem nächsten Kontrollpunkt"
@@ -41267,6 +41599,10 @@
   "en": "has its press closed by the government",
   "de": "sieht seine Presse von der Regierung geschlossen"
  },
+ "te_pa_ledger_verb_5": {
+  "en": "now seeks $te_pa_goal_5$: [ScriptContainer.GetCustom('te_pa_reason_text')]",
+  "de": "strebt jetzt $te_pa_goal_5$ an: [ScriptContainer.GetCustom('te_pa_reason_text')]"
+ },
  "te_pa_ledger_verb_50": {
   "en": "spends #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! Connections against the petition of [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName]",
   "de": "setzt #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! Beziehungen gegen die Petition von [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName] ein"
@@ -41298,6 +41634,10 @@
  "te_pa_ledger_verb_57": {
   "en": "has the government's pledge on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] lapse: the government no longer sets that tariff",
   "de": "sieht die Zusage der Regierung zum Einfuhrzoll auf [ScriptContainer.GetCustom('te_pa_ledger_good')] verfallen: Die Regierung legt diesen Zoll nicht mehr fest"
+ },
+ "te_pa_ledger_verb_6": {
+  "en": "now seeks $te_pa_goal_6$: [ScriptContainer.GetCustom('te_pa_reason_text')]",
+  "de": "strebt jetzt $te_pa_goal_6$ an: [ScriptContainer.GetCustom('te_pa_reason_text')]"
  },
  "te_pa_ledger_verb_60": {
   "en": "pays @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#! for its workers' welfare in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
@@ -41339,6 +41679,10 @@
   "en": "has troops sent against its striking workers in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
   "de": "lässt Truppen gegen seine streikenden Arbeiter in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] schicken"
  },
+ "te_pa_ledger_verb_7": {
+  "en": "now seeks $te_pa_goal_7$: [ScriptContainer.GetCustom('te_pa_reason_text')]",
+  "de": "strebt jetzt $te_pa_goal_7$ an: [ScriptContainer.GetCustom('te_pa_reason_text')]"
+ },
  "te_pa_ledger_verb_70": {
   "en": "is put to arbitration: it pays a year of its workers' welfare, and its Labor Peace is held at 0 for two years",
   "de": "wird einem Schlichtungsverfahren unterworfen: Es zahlt ein Jahr Arbeiterfürsorge, und sein Arbeitsfrieden wird zwei Jahre lang bei 0 gehalten"
@@ -41358,6 +41702,10 @@
  "te_pa_ledger_verb_74": {
   "en": "wins its case over the men it hired, and cannot be sued again for ten years",
   "de": "gewinnt den Prozess um die angeheuerten Männer und kann zehn Jahre lang nicht erneut verklagt werden"
+ },
+ "te_pa_ledger_verb_8": {
+  "en": "now seeks $te_pa_goal_8$: [ScriptContainer.GetCustom('te_pa_reason_text')]",
+  "de": "strebt jetzt $te_pa_goal_8$ an: [ScriptContainer.GetCustom('te_pa_reason_text')]"
  },
  "te_pa_ledger_verb_80": {
   "en": "funds research on [ScriptContainer.GetCustom('te_pa_ledger_tech')], #v +[ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! progress",
@@ -41411,6 +41759,10 @@
   "en": "Growing",
   "de": "Wachsend"
  },
+ "te_pa_ma_cond_steady": {
+  "en": "Steady",
+  "de": "Stetig"
+ },
  "te_pa_ma_cond_weakening": {
   "en": "Weakening",
   "de": "Schwächelnd"
@@ -41450,6 +41802,10 @@
  "te_pa_ma_l_dues": {
   "en": "Dues",
   "de": "Beiträge"
+ },
+ "te_pa_ma_l_upkeep": {
+  "en": "Upkeep",
+  "de": "Unterhalt"
  },
  "te_pa_ma_ledger_row_gone": {
   "en": "#b A disbanded movement#! [ScriptContainer.GetCustom('te_pa_ledger_line')]",
@@ -41563,6 +41919,10 @@
   "en": "Dues: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_inc_dues')|K]#!",
   "de": "Beiträge: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_inc_dues')|K]#!"
  },
+ "te_pa_ma_row_dues_small": {
+  "en": "Dues: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_inc_dues')|0]#!",
+  "de": "Beiträge: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_inc_dues')|0]#!"
+ },
  "te_pa_ma_row_funds_tt": {
   "en": "#b Funds#!\\nFunds: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_funds')|D0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_funds_fill')|%0]#! of capacity.\\nThe capacity is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_funds_cap_years')|0]#! years' worth of its dues, at today's rate, and is where the bar ends. No dues come in while its Funds are at capacity.",
   "de": "#b Mittel#!\\nMittel: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_funds')|D0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_funds_fill')|%0]#! der Kapazität.\\nDie Kapazität entspricht den Beiträgen von #v [ScriptContainer.MakeScope.ScriptValue('te_pa_funds_cap_years')|0]#! Jahren zum heutigen Satz und ist das Ende der Leiste. Solange ihre Mittel die Kapazität erreichen, kommen keine Beiträge herein."
@@ -41651,6 +42011,10 @@
   "en": "protection of its concession in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName], under the government of [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName]",
   "de": "Schutz seiner Konzession in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName] unter der Regierung von [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName]"
  },
+ "te_pa_move_kind_5_at_public": {
+  "en": "protection of its concession in [Country.MakeScope.Var('te_pa_move_target').GetState.GetName], under the government of [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName]",
+  "de": "Schutz seiner Konzession in [Country.MakeScope.Var('te_pa_move_target').GetState.GetName] unter der Regierung von [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName]"
+ },
  "te_pa_move_kind_5_frontier_favored": {
   "en": "protection of its trading post at [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName], on the frontier (we favor the firm, so a petition left unanswered is backed, and we stake our claim to the land around the post and take colonization rights over it, with a ten-year truce)",
   "de": "Schutz seines Handelspostens bei [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName] im Grenzgebiet (wir begünstigen das Unternehmen, daher wird eine unbeantwortete Petition gestützt, und wir beanspruchen das Land um den Posten und übernehmen die Kolonisierungsrechte darüber, mit zehnjährigem Waffenstillstand)"
@@ -41658,6 +42022,10 @@
  "te_pa_move_kind_5_post": {
   "en": "protection of its trading post at [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName], on the frontier",
   "de": "Schutz seines Handelspostens bei [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName] im Grenzgebiet"
+ },
+ "te_pa_move_kind_5_post_public": {
+  "en": "protection of its trading post at [Country.MakeScope.Var('te_pa_move_target').GetState.GetName], on the frontier",
+  "de": "Schutz seines Handelspostens bei [Country.MakeScope.Var('te_pa_move_target').GetState.GetName] im Grenzgebiet"
  },
  "te_pa_move_kind_6": {
   "en": "investment rights abroad, to open a concession",
@@ -41667,13 +42035,25 @@
   "en": "investment rights in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName], to open a concession in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName]",
   "de": "Investitionsrechte in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName], um eine Konzession in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName] zu eröffnen"
  },
+ "te_pa_move_kind_6_at_public": {
+  "en": "investment rights in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName], to open a concession in [Country.MakeScope.Var('te_pa_move_target').GetState.GetName]",
+  "de": "Investitionsrechte in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName], um eine Konzession in [Country.MakeScope.Var('te_pa_move_target').GetState.GetName] zu eröffnen"
+ },
  "te_pa_move_kind_6_in": {
   "en": "investment rights for a concession in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName]",
   "de": "Investitionsrechte für eine Konzession in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName]"
  },
+ "te_pa_move_kind_6_in_public": {
+  "en": "investment rights for a concession in [Country.MakeScope.Var('te_pa_move_target').GetState.GetName]",
+  "de": "Investitionsrechte für eine Konzession in [Country.MakeScope.Var('te_pa_move_target').GetState.GetName]"
+ },
  "te_pa_move_kind_6_via": {
   "en": "investment rights in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName], which its overlord [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetName] grants, to open a concession in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName]",
   "de": "Investitionsrechte in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName], die deren Suzerän [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetName] gewährt, um eine Konzession in [GetPlayer.MakeScope.Var('te_pa_move_target').GetState.GetName] zu eröffnen"
+ },
+ "te_pa_move_kind_6_via_public": {
+  "en": "investment rights in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName], which its overlord [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetName] grants, to open a concession in [Country.MakeScope.Var('te_pa_move_target').GetState.GetName]",
+  "de": "Investitionsrechte in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName], die deren Suzerän [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetName] gewährt, um eine Konzession in [Country.MakeScope.Var('te_pa_move_target').GetState.GetName] zu eröffnen"
  },
  "te_pa_move_kind_unknown": {
   "en": "a ruling in its favor",
@@ -41694,6 +42074,14 @@
  "te_pa_move_stand_btn": {
   "en": "Stand Aside",
   "de": "Sich heraushalten"
+ },
+ "te_pa_mv_case_conn_weight_line": {
+  "en": ", its [concept_te_pa_connections] counted #v [GetPlayer.MakeScope.ScriptValue('te_pa_court_conn_extra')|%0]#! more under our laws",
+  "de": ", seine [concept_te_pa_connections] zählen unter unseren Gesetzen um #v [GetPlayer.MakeScope.ScriptValue('te_pa_court_conn_extra')|%0]#! mehr"
+ },
+ "te_pa_mv_case_ministry_line": {
+  "en": "\\n Our $institution_ministry_of_consumer_protection$: [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_ministry')|+0]",
+  "de": "\\n Unser $institution_ministry_of_consumer_protection$: [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_ministry')|+0]"
  },
  "te_pa_mv_case_more_line": {
   "en": ", up to [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_more')|+0] if $te_pa_press_heavy_btn$ is kept until the verdict",
@@ -41719,6 +42107,10 @@
   "en": "the law it wants",
   "de": "das Gesetz, das sie will"
  },
+ "te_pa_ofv_afford_calloff_tt": {
+  "en": "It holds the Favor this asks",
+  "de": "Es besitzt die Gunst, die dies verlangt"
+ },
  "te_pa_ofv_afford_hold_tt": {
   "en": "It holds the Favor this asks",
   "de": "Es besitzt die Gunst, die dies verlangt"
@@ -41743,6 +42135,10 @@
   "en": "Back This Law",
   "de": "Dieses Gesetz stützen"
  },
+ "te_pa_ofv_back_btn_tt": {
+  "en": "#b $te_pa_ofv_back_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_back')|0]#! Favor#!\\nIt holds #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_ofv_back_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_back')|0]#! Gunst#!\\nSie hat #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
  "te_pa_ofv_back_down_tt": {
   "en": "It stands down: for the rest of this enactment, it gives no campaign money of its own.",
   "de": "Sie zieht sich zurück: Für den Rest dieses Gesetzgebungsverfahrens gibt sie kein eigenes Wahlkampfgeld."
@@ -41758,6 +42154,10 @@
  "te_pa_ofv_calloff_btn": {
   "en": "Call Off the Strike",
   "de": "Streik abblasen"
+ },
+ "te_pa_ofv_calloff_btn_tt": {
+  "en": "#b $te_pa_ofv_calloff_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_calloff')|0]#! Favor#!\\nIt holds #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_ofv_calloff_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_calloff')|0]#! Gunst#!\\nSie hat #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_pa_ofv_calloff_does_tt": {
   "en": "Its strike ends, a Strike under way moves #v 6#! months further from a general strike, and it calls no new strike for #v [GetPlayer.MakeScope.ScriptValue('te_pa_ofv_calloff_bar_months')|0]#! months. It can be asked once a year.",
@@ -41783,6 +42183,10 @@
   "en": "Stand Down",
   "de": "Zurückziehen"
  },
+ "te_pa_ofv_down_btn_tt": {
+  "en": "#b $te_pa_ofv_down_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_down')|0]#! Favor#!\\nIt holds #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_ofv_down_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_down')|0]#! Gunst#!\\nSie hat #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
  "te_pa_ofv_down_does_tt": {
   "en": "For the rest of this enactment, it gives no campaign money of its own.",
   "de": "Für den Rest dieses Gesetzgebungsverfahrens gibt sie kein eigenes Wahlkampfgeld."
@@ -41795,6 +42199,10 @@
   "en": "Back the Groups in Government",
   "de": "Regierungsgruppen stützen"
  },
+ "te_pa_ofv_gov_btn_tt": {
+  "en": "#b $te_pa_ofv_gov_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_gov')|0]#! Favor#!\\nIt holds #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_ofv_gov_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_gov')|0]#! Gunst#!\\nSie hat #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
  "te_pa_ofv_gov_does_ig_tt": {
   "en": "It spends @money!#v [SCOPE.ScriptValue('te_pa_ofv_cm_amount')|K]#! of its own money: the [SCOPE.gsInterestGroup('te_pa_cm_ig').GetName] gain political strength.",
   "de": "Sie gibt @money!#v [SCOPE.ScriptValue('te_pa_ofv_cm_amount')|K]#! ihres eigenen Geldes aus: Die [SCOPE.gsInterestGroup('te_pa_cm_ig').GetName] gewinnen an politischer Stärke."
@@ -41806,6 +42214,10 @@
  "te_pa_ofv_gov_waited_tt": {
   "en": "It has not given at the government's request in the last year",
   "de": "Sie hat im letzten Jahr nicht auf Bitte der Regierung gegeben"
+ },
+ "te_pa_ofv_hold_btn_tt": {
+  "en": "#b $te_pa_ofv_hold_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_hold')|0]#! Favor#!\\nIt holds #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_ofv_hold_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_hold')|0]#! Gunst#!\\nSie hat #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_pa_ofv_hold_does_tt": {
   "en": "For three years the organization takes no direct action: no strikes, boycotts, disobedience or street fights. It ends early if the organization goes underground.",
@@ -41839,6 +42251,10 @@
   "en": "Its Funds hold a full campaign's spend, and the Electoral Finance law lets it give",
   "de": "Ihre Mittel reichen für die volle Ausgabe einer Kampagne, und das Gesetz zur Wahlkampffinanzierung lässt sie geben"
  },
+ "te_pa_ofv_no_treasury_tt": {
+  "en": "None of it goes to the treasury.",
+  "de": "Nichts davon geht an die Staatskasse."
+ },
  "te_pa_ofv_not_backing_tt": {
   "en": "It does not already back this law",
   "de": "Sie stützt dieses Gesetz noch nicht"
@@ -41854,6 +42270,10 @@
  "te_pa_ofv_open_btn": {
   "en": "Come Into the Open",
   "de": "An die Öffentlichkeit treten"
+ },
+ "te_pa_ofv_open_btn_tt": {
+  "en": "#b $te_pa_ofv_open_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_open')|0]#! Favor#!\\nIt holds #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b $te_pa_ofv_open_btn$: #v [ScriptContainer.GetVariableValue('te_pa_r_ofv_open')|0]#! Gunst#!\\nSie hat #v [ScriptContainer.GetVariableValue('te_pa_r_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_pa_ofv_open_does_tt": {
   "en": "The organization comes back into the open at once as Militant, and half its network's strength returns to its open body.",
@@ -41871,7 +42291,19 @@
   "en": "Requests",
   "de": "Anfragen"
  },
+ "te_pa_ofv_pay_arms_tt": {
+  "en": "It spends the Favor this asks.",
+  "de": "Es gibt die Gunst aus, die dies verlangt."
+ },
+ "te_pa_ofv_pay_calloff_tt": {
+  "en": "It spends the Favor this asks.",
+  "de": "Es gibt die Gunst aus, die dies verlangt."
+ },
  "te_pa_ofv_pay_hold_tt": {
+  "en": "It spends the Favor this asks.",
+  "de": "Es gibt die Gunst aus, die dies verlangt."
+ },
+ "te_pa_ofv_pay_open_tt": {
   "en": "It spends the Favor this asks.",
   "de": "Es gibt die Gunst aus, die dies verlangt."
  },
@@ -41899,6 +42331,10 @@
   "en": "Off",
   "de": "Aus"
  },
+ "te_pa_ord_btn_on": {
+  "en": "On",
+  "de": "An"
+ },
  "te_pa_ord_header": {
   "en": "Standing Orders",
   "de": "Daueranweisungen"
@@ -41918,6 +42354,14 @@
  "te_pa_ord_suit_high_does_tt": {
   "en": "Each month we take to court every firm that is not Favored and holds a cartel the law forbids, once our chance in court is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ord_suit_high')|0]%#! or more.",
   "de": "Jeden Monat ziehen wir jedes Unternehmen vor Gericht, das nicht begünstigt ist und ein vom Gesetz verbotenes Kartell hält, sobald unsere Chance vor Gericht #v [GetPlayer.MakeScope.ScriptValue('te_pa_ord_suit_high')|0]%#! oder mehr beträgt."
+ },
+ "te_pa_ord_suit_low_btn_tt": {
+  "en": "#b Bring Suits: At $te_pa_ord_btn_low$#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]",
+  "de": "#b Klagen erheben: $te_pa_ord_btn_low$#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ },
+ "te_pa_ord_suit_low_does_tt": {
+  "en": "Each month we take to court every firm that is not Favored and holds a cartel the law forbids, once our chance in court is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%#! or more.",
+  "de": "Jeden Monat ziehen wir jedes Unternehmen vor Gericht, das nicht begünstigt ist und ein vom Gesetz verbotenes Kartell hält, sobald unsere Chance vor Gericht #v [GetPlayer.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%#! oder mehr beträgt."
  },
  "te_pa_ord_suit_off": {
   "en": "Bring Suits: #v Off#!",
@@ -41994,6 +42438,10 @@
  "te_pa_org_ask_demand": {
   "en": "a pledge to enact [ScriptContainer.GetCustom('te_pa_od_law_c')]",
   "de": "eine Zusage, [ScriptContainer.GetCustom('te_pa_od_law_c')] zu erlassen"
+ },
+ "te_pa_org_ask_demand_cn": {
+  "en": "a pledge to enact [GetPlayer.GetCustom('te_pa_od_law_cn')]",
+  "de": "eine Zusage, [GetPlayer.GetCustom('te_pa_od_law_cn')] zu erlassen"
  },
  "te_pa_org_ask_lift": {
   "en": "an end to its ban",
@@ -42207,6 +42655,34 @@
   "en": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: none",
   "de": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: nicht vorhanden"
  },
+ "te_pa_org_page_h_cell": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_cell')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_cell_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_cell_dy')|=-0]#! a year",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_cell')|0]#! von #v [ScriptContainer.GetVariableValue('te_pa_r_cell_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_cell_dy')|=-0]#! im Jahr"
+ },
+ "te_pa_org_page_h_cell_hid": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: a secret, its strength unknown",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: ein Geheimnis, Stärke unbekannt"
+ },
+ "te_pa_org_page_h_cell_none": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: none",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: nicht vorhanden"
+ },
+ "te_pa_org_page_h_org": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_h_org_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_org')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_org_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_org_dy')|+0]#! a year",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_h_org_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_org')|0]#! von #v [ScriptContainer.GetVariableValue('te_pa_r_org_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_org_dy')|+0]#! im Jahr"
+ },
+ "te_pa_org_page_h_org_none": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_h_org_c')]: none",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_h_org_c')]: nicht vorhanden"
+ },
+ "te_pa_org_page_heading": {
+  "en": "Organization",
+  "de": "Organisation"
+ },
+ "te_pa_org_page_holdings": {
+  "en": "Holdings",
+  "de": "Beteiligungen"
+ },
  "te_pa_org_page_mil": {
   "en": "Militancy: #v [ScriptContainer.GetVariableValue('te_pa_r_mil')|0]#!",
   "de": "Militanz: #v [ScriptContainer.GetVariableValue('te_pa_r_mil')|0]#!"
@@ -42379,9 +42855,17 @@
   "en": "It moves up a stage after two quarterly readings in a row at a militancy of #v [ScriptContainer.GetVariableValue('te_pa_r_line_up')|0]#! or more.",
   "de": "Sie rückt eine Stufe nach oben nach zwei vierteljährlichen Messungen in Folge bei einer Militanz von #v [ScriptContainer.GetVariableValue('te_pa_r_line_up')|0]#! oder mehr."
  },
+ "te_pa_org_strike": {
+  "en": "Strike",
+  "de": "Schlag"
+ },
  "te_pa_org_strike_desc": {
   "en": "The labor movement's organization has called a strike at the works of a company seated in this state.",
   "de": "Die Organisation der Arbeiterbewegung hat in den Werken eines in diesem Staat ansässigen Unternehmens einen Streik ausgerufen."
+ },
+ "te_pa_org_strike_secret": {
+  "en": "Strike",
+  "de": "Schlag"
  },
  "te_pa_org_strike_secret_desc": {
   "en": "A secret strike committee has called out the workers of a company seated in this state.",
@@ -42511,6 +42995,10 @@
   "en": "An organization of ours is under arms",
   "de": "Eine Organisation von uns ist bewaffnet"
  },
+ "te_pa_osa_em_auth": {
+  "en": "Emergency Measures",
+  "de": "Notmaßnahmen"
+ },
  "te_pa_osa_em_auth_desc": {
   "en": "We have declared Emergency Measures against armed organizations, and they hold authority while they stand.",
   "de": "Wir haben Notmaßnahmen gegen bewaffnete Organisationen verhängt, und sie binden Autorität, solange sie gelten."
@@ -42603,6 +43091,10 @@
   "en": "No case against it is under way",
   "de": "Es läuft kein Fall gegen sie"
  },
+ "te_pa_osa_no_inquiry_tt": {
+  "en": "No inquiry into it is open",
+  "de": "Keine Untersuchung gegen sie läuft"
+ },
  "te_pa_osa_no_pledge_tt": {
   "en": "No amnesty's pledge of it holds",
   "de": "Für sie gilt keine Amnestiezusage"
@@ -42638,6 +43130,10 @@
  "te_pa_osa_page_case": {
   "en": "A case against its leaders: #v [ScriptContainer.GetVariableValue('te_pa_r_ocase_left')|0]#! months to the verdict",
   "de": "Ein Fall gegen ihre Anführer: #v [ScriptContainer.GetVariableValue('te_pa_r_ocase_left')|0]#! Monate bis zum Urteil"
+ },
+ "te_pa_osa_page_em": {
+  "en": "Emergency Measures stand",
+  "de": "Notmaßnahmen gelten"
  },
  "te_pa_osa_page_expose": {
   "en": "Chance of exposure: #v [ScriptContainer.GetVariableValue('te_pa_r_oexpose')|0]%#! a year",
@@ -42718,6 +43214,10 @@
  "te_pa_osa_sweep_authority_cost_tt": {
   "en": "It holds #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_sweep_authority')|0]#! authority while it runs.",
   "de": "Sie bindet #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_sweep_authority')|0]#! Autorität, solange sie läuft."
+ },
+ "te_pa_osa_sweep_authority_tt": {
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_sweep_authority')|0]#! authority free",
+  "de": "Wir haben #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_sweep_authority')|0]#! Autorität frei"
  },
  "te_pa_osa_sweep_btn": {
   "en": "Sweep",
@@ -42803,6 +43303,10 @@
   "en": "Prospering: #v [Country.MakeScope.ScriptValue('te_pa_tab_prospering')|0]#!",
   "de": "Florierend: #v [Country.MakeScope.ScriptValue('te_pa_tab_prospering')|0]#!"
  },
+ "te_pa_ov_firms_cap": {
+  "en": "Firms",
+  "de": "Unternehmen"
+ },
  "te_pa_ov_firms_fig": {
   "en": "Steady: #v [Country.MakeScope.ScriptValue('te_pa_tab_steady')|0]#!",
   "de": "Stabil: #v [Country.MakeScope.ScriptValue('te_pa_tab_steady')|0]#!"
@@ -42826,6 +43330,10 @@
  "te_pa_ov_goal_tt": {
   "en": "#b Common Goal: [Country.GetCustom('te_pa_ov_goal_name')]#!\\nThe goal more of the country's firms pursue than any other: #v [Country.MakeScope.ScriptValue('te_pa_tab_goal_n')|0]#! of #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#!. Each firm chooses its goal at its yearly turn.",
   "de": "#b Gemeinsames Ziel: [Country.GetCustom('te_pa_ov_goal_name')]#!\\nDas Ziel, das mehr Unternehmen des Landes verfolgen als jedes andere: #v [Country.MakeScope.ScriptValue('te_pa_tab_goal_n')|0]#! von #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#!. Jedes Unternehmen wählt sein Ziel bei seinem Jahreszug."
+ },
+ "te_pa_ov_goal_word_none": {
+  "en": "None",
+  "de": "Keine"
  },
  "te_pa_ov_kb_none": {
   "en": "[concept_te_pa_investment_reduction]: none last quarter",
@@ -42854,6 +43362,10 @@
  "te_pa_ov_none_tt": {
   "en": "A firm is a [concept_company]. Each of the country's companies becomes one at the start of the month after it is founded, or after the $te_pa_system_name$ game rule is switched on.",
   "de": "Ein Unternehmen ist ein [concept_company]. Jedes der Unternehmen des Landes wird zu einem zu Beginn des Monats nach seiner Gründung oder nach dem Einschalten der Spielregel $te_pa_system_name$."
+ },
+ "te_pa_ov_top_fig_none": {
+  "en": "None",
+  "de": "Keine"
  },
  "te_pa_ov_top_tt": {
   "en": "#b Market Power: [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_has_top'), '(CFixedPoint)0' ), 'te_pa_ov_top_fig', 'te_pa_ov_top_fig_none' )]#!\\nThe firm that can most set its own prices, with #v [Country.MakeScope.ScriptValue('te_pa_tab_top_points')|0]#! Market Power at its last turn. A firm whose Market Power reaches #v [Country.MakeScope.ScriptValue('te_pa_big_power_points')|0]#! is announced once.",
@@ -42898,6 +43410,10 @@
  "te_pa_pol_for_tt": {
   "en": "#b For the Law#!\\nThe firms whose sectors the law favors, and what they have put behind it openly. The three that have put in most are listed below. Money given in secret counts only in the secret money below, author unknown, until it is exposed.",
   "de": "#b Für das Gesetz#!\\nDie Unternehmen, deren Branchen das Gesetz begünstigt, und was sie offen dafür eingesetzt haben. Die drei mit den höchsten Einsätzen sind unten aufgeführt. Heimlich gegebenes Geld zählt nur im heimlichen Geld unten, Urheber unbekannt, bis es enttarnt wird."
+ },
+ "te_pa_pol_header": {
+  "en": "Politics",
+  "de": "Politik"
  },
  "te_pa_pol_law": {
   "en": "Enacting: [Country.GetCustom('te_pa_pol_side_law')]",
@@ -42966,6 +43482,14 @@
  "te_pa_pol_pt_ask_raise": {
   "en": "[Country.GetCustom('te_pa_pt_level_name')] on imports of [Country.GetCustom('te_pa_pt_good_name')]",
   "de": "[Country.GetCustom('te_pa_pt_level_name')] auf Einfuhren von [Country.GetCustom('te_pa_pt_good_name')]"
+ },
+ "te_pa_pol_pt_ask_relief": {
+  "en": "a relief line from the treasury",
+  "de": "ein Hilfsprogramm aus der Staatskasse"
+ },
+ "te_pa_pol_pt_ask_unknown": {
+  "en": "a law or a tariff in its favor",
+  "de": "ein Gesetz oder ein Zoll in seinem Sinne"
  },
  "te_pa_pol_pt_for": {
   "en": "For: #v [Country.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections, #v [Country.MakeScope.ScriptValue('te_pa_pol_pt_n_for')|0]#! [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_n_for'), '(CFixedPoint)1' ), 'te_pa_word_firm', 'te_pa_word_firms' )]",
@@ -43055,6 +43579,14 @@
   "en": "It is not $te_pa_posture_favored$ already",
   "de": "Es hat nicht bereits die Haltung $te_pa_posture_favored$"
  },
+ "te_pa_posture_not_held_restrained_tt": {
+  "en": "It is not $te_pa_posture_restrained$ already",
+  "de": "Es hat nicht bereits die Haltung $te_pa_posture_restrained$"
+ },
+ "te_pa_posture_not_held_tolerated_tt": {
+  "en": "It is not $te_pa_posture_tolerated$ already",
+  "de": "Es hat nicht bereits die Haltung $te_pa_posture_tolerated$"
+ },
  "te_pa_posture_ours_tt": {
   "en": "It is one of our firms",
   "de": "Es ist eines unserer Unternehmen"
@@ -43110,6 +43642,10 @@
  "te_pa_pr_defiance_desc": {
   "en": "A firm of ours keeps a concession abroad open against our order to give it up.",
   "de": "Ein Unternehmen von uns hält eine Konzession im Ausland entgegen unserer Anordnung, sie aufzugeben, offen."
+ },
+ "te_pa_pr_forbid_conn_tt": {
+  "en": "The firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#! Connections.",
+  "de": "Das Unternehmen verliert #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#! Beziehungen."
  },
  "te_pa_pr_forbid_ladder_tt": {
   "en": "The firm may not obey. Its Boldness decides: it complies, keeps the concession open in secret, defies us openly, or asks another power to take it under its flag. Most firms comply.",
@@ -43247,6 +43783,38 @@
   "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_1')], its owners' group and its executive's own",
   "de": "die Gruppe, [ScriptContainer.GetCustom('te_pa_pv_side_1')], die Gruppe seiner Eigentümer und die seines Geschäftsführers"
  },
+ "te_pa_pv_role_2_l": {
+  "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_2')]",
+  "de": "die Gruppe, [ScriptContainer.GetCustom('te_pa_pv_side_2')]"
+ },
+ "te_pa_pv_role_2_le": {
+  "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_2')], and its executive's own",
+  "de": "die Gruppe, [ScriptContainer.GetCustom('te_pa_pv_side_2')], und die Gruppe seines Geschäftsführers"
+ },
+ "te_pa_pv_role_2_lo": {
+  "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_2')], and its owners' group",
+  "de": "die Gruppe, [ScriptContainer.GetCustom('te_pa_pv_side_2')], und die Gruppe seiner Eigentümer"
+ },
+ "te_pa_pv_role_2_loe": {
+  "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_2')], its owners' group and its executive's own",
+  "de": "die Gruppe, [ScriptContainer.GetCustom('te_pa_pv_side_2')], die Gruppe seiner Eigentümer und die seines Geschäftsführers"
+ },
+ "te_pa_pv_role_3_l": {
+  "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_3')]",
+  "de": "die Gruppe, [ScriptContainer.GetCustom('te_pa_pv_side_3')]"
+ },
+ "te_pa_pv_role_3_le": {
+  "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_3')], and its executive's own",
+  "de": "die Gruppe, [ScriptContainer.GetCustom('te_pa_pv_side_3')], und die Gruppe seines Geschäftsführers"
+ },
+ "te_pa_pv_role_3_lo": {
+  "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_3')], and its owners' group",
+  "de": "die Gruppe, [ScriptContainer.GetCustom('te_pa_pv_side_3')], und die Gruppe seiner Eigentümer"
+ },
+ "te_pa_pv_role_3_loe": {
+  "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_3')], its owners' group and its executive's own",
+  "de": "die Gruppe, [ScriptContainer.GetCustom('te_pa_pv_side_3')], die Gruppe seiner Eigentümer und die seines Geschäftsführers"
+ },
  "te_pa_pv_role_e": {
   "en": "its executive's own group",
   "de": "die Gruppe seines Geschäftsführers"
@@ -43267,6 +43835,22 @@
   "en": "that most favors [ScriptContainer.GetCustom('te_pa_pv_law_1')], which it wants",
   "de": "die sich am stärksten für [ScriptContainer.GetCustom('te_pa_pv_law_1')] einsetzt, das es will"
  },
+ "te_pa_pv_side_2_against": {
+  "en": "that most opposes [ScriptContainer.GetCustom('te_pa_pv_law_2')], as it does",
+  "de": "die sich am stärksten gegen [ScriptContainer.GetCustom('te_pa_pv_law_2')] stellt, wie es selbst"
+ },
+ "te_pa_pv_side_2_for": {
+  "en": "that most favors [ScriptContainer.GetCustom('te_pa_pv_law_2')], which it wants",
+  "de": "die sich am stärksten für [ScriptContainer.GetCustom('te_pa_pv_law_2')] einsetzt, das es will"
+ },
+ "te_pa_pv_side_3_against": {
+  "en": "that most opposes [ScriptContainer.GetCustom('te_pa_pv_law_3')], as it does",
+  "de": "die sich am stärksten gegen [ScriptContainer.GetCustom('te_pa_pv_law_3')] stellt, wie es selbst"
+ },
+ "te_pa_pv_side_3_for": {
+  "en": "that most favors [ScriptContainer.GetCustom('te_pa_pv_law_3')], which it wants",
+  "de": "die sich am stärksten für [ScriptContainer.GetCustom('te_pa_pv_law_3')] einsetzt, das es will"
+ },
  "te_pa_pv_side_trade_against": {
   "en": "that most opposes $law_free_trade$, as it wants a tariff",
   "de": "die sich am stärksten gegen $law_free_trade$ stellt, da es einen Zoll will"
@@ -43278,6 +43862,14 @@
  "te_pa_pv_why_1_part": {
   "en": ", from [ScriptContainer.GetCustom('te_pa_pv_shw_1')] of its money, as [ScriptContainer.GetCustom('te_pa_pv_role_1')][ScriptContainer.GetCustom('te_pa_pv_nl_1')]",
   "de": ", von [ScriptContainer.GetCustom('te_pa_pv_shw_1')] seines Geldes, für [ScriptContainer.GetCustom('te_pa_pv_role_1')][ScriptContainer.GetCustom('te_pa_pv_nl_1')]"
+ },
+ "te_pa_pv_why_2_part": {
+  "en": ", from [ScriptContainer.GetCustom('te_pa_pv_shw_2')] of its money, as [ScriptContainer.GetCustom('te_pa_pv_role_2')][ScriptContainer.GetCustom('te_pa_pv_nl_2')]",
+  "de": ", von [ScriptContainer.GetCustom('te_pa_pv_shw_2')] seines Geldes, für [ScriptContainer.GetCustom('te_pa_pv_role_2')][ScriptContainer.GetCustom('te_pa_pv_nl_2')]"
+ },
+ "te_pa_pv_why_3_part": {
+  "en": ", from [ScriptContainer.GetCustom('te_pa_pv_shw_3')] of its money, as [ScriptContainer.GetCustom('te_pa_pv_role_3')][ScriptContainer.GetCustom('te_pa_pv_nl_3')]",
+  "de": ", von [ScriptContainer.GetCustom('te_pa_pv_shw_3')] seines Geldes, für [ScriptContainer.GetCustom('te_pa_pv_role_3')][ScriptContainer.GetCustom('te_pa_pv_nl_3')]"
  },
  "te_pa_pv_why_gov": {
   "en": ", from all of its money, as the governing group with the most clout: it backs the government, as it pledged or was asked",
@@ -43415,6 +44007,10 @@
   "en": "Its holdings keep #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_keep_full')|%0]#! of their strength.",
   "de": "Seine Beteiligungen behalten #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_keep_full')|%0]#! ihrer Stärke."
  },
+ "te_pa_relief_halve_half_tt": {
+  "en": "Its holdings keep #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_keep_half')|%0]#! of their strength.",
+  "de": "Seine Beteiligungen behalten #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_keep_half')|%0]#! ihrer Stärke."
+ },
  "te_pa_relief_lift_desc": {
   "en": "A relief line from the treasury keeps this company's works in the state open and staffed.",
   "de": "Ein Hilfsprogramm aus der Staatskasse hält die Werke dieses Unternehmens im Staat offen und besetzt."
@@ -43442,6 +44038,10 @@
  "te_pa_relief_swing_fail_full_tt": {
   "en": "Every firm's Boldness falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_swing_fail_full_size')|0]#! for #v [GetPlayer.MakeScope.ScriptValue('te_pa_bold_swing_years')|0]#! years.",
   "de": "Der Wagemut aller Unternehmen sinkt für #v [GetPlayer.MakeScope.ScriptValue('te_pa_bold_swing_years')|0]#! Jahre um #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_swing_fail_full_size')|0]#!."
+ },
+ "te_pa_relief_swing_fail_half_tt": {
+  "en": "Every firm's Boldness falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_swing_fail_half_size')|1]#! for #v [GetPlayer.MakeScope.ScriptValue('te_pa_bold_swing_years')|0]#! years.",
+  "de": "Der Wagemut aller Unternehmen sinkt für #v [GetPlayer.MakeScope.ScriptValue('te_pa_bold_swing_years')|0]#! Jahre um #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_swing_fail_half_size')|1]#!."
  },
  "te_pa_relief_swing_rescue_tt": {
   "en": "Every firm's Boldness rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_swing_rescue')|0]#! for #v [GetPlayer.MakeScope.ScriptValue('te_pa_bold_swing_years')|0]#! years: we have shown that we pay.",
@@ -43486,6 +44086,14 @@
  "te_pa_retrench_line_5": {
   "en": "Retrenching: no longer pays for its press, foundation, laboratory or weakest concession, whichever it holds",
   "de": "Sparkurs: Zahlt nicht mehr für seine Presse, Stiftung, sein Labor oder seine schwächste Konzession, soweit vorhanden"
+ },
+ "te_pa_roster_header": {
+  "en": "Firms",
+  "de": "Unternehmen"
+ },
+ "te_pa_roster_none": {
+  "en": "No firms.",
+  "de": "Keine Unternehmen."
  },
  "te_pa_roster_view_compact": {
   "en": "Compact",
@@ -43535,9 +44143,25 @@
   "en": "Nothing presses on it.",
   "de": "Nichts drängt es."
  },
+ "te_pa_row_move_kind_3_antitrust": {
+  "en": "the enactment of [ScriptContainer.GetCustom('te_pa_row_move_law')]",
+  "de": "die Verabschiedung von [ScriptContainer.GetCustom('te_pa_row_move_law')]"
+ },
+ "te_pa_row_move_kind_3_labor": {
+  "en": "the enactment of [ScriptContainer.GetCustom('te_pa_row_move_law')]",
+  "de": "die Verabschiedung von [ScriptContainer.GetCustom('te_pa_row_move_law')]"
+ },
+ "te_pa_row_move_kind_3_law": {
+  "en": "the enactment of [ScriptContainer.GetCustom('te_pa_row_move_law')]",
+  "de": "die Verabschiedung von [ScriptContainer.GetCustom('te_pa_row_move_law')]"
+ },
  "te_pa_row_move_kind_3_lower": {
   "en": "a lower tariff on [ScriptContainer.GetCustom('te_pa_row_move_good')], [ScriptContainer.GetCustom('te_pa_row_move_level_name')]",
   "de": "ein niedrigerer Zoll auf [ScriptContainer.GetCustom('te_pa_row_move_good')], [ScriptContainer.GetCustom('te_pa_row_move_level_name')]"
+ },
+ "te_pa_row_move_kind_3_raise": {
+  "en": "[ScriptContainer.GetCustom('te_pa_row_move_level_name')] on imports of [ScriptContainer.GetCustom('te_pa_row_move_good')]",
+  "de": "[ScriptContainer.GetCustom('te_pa_row_move_level_name')] auf Einfuhren von [ScriptContainer.GetCustom('te_pa_row_move_good')]"
  },
  "te_pa_row_petition_tt": {
   "en": "#b A Petition#!\\nThe firm has petitioned the government, and awaits its answer. The petition box under the overview says what it asks for, and on the player's own tab its buttons answer it.",
@@ -43583,9 +44207,17 @@
   "en": "[concept_te_pa_reach_no_interest] in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetCapital.GetStateRegion.GetStrategicRegion.GetName]",
   "de": "[concept_te_pa_reach_no_interest] in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetCapital.GetStateRegion.GetStrategicRegion.GetName]"
  },
+ "te_pa_rp_box_interest_via": {
+  "en": "[concept_te_pa_reach_no_interest] in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetCapital.GetStateRegion.GetStrategicRegion.GetName]",
+  "de": "[concept_te_pa_reach_no_interest] in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetCapital.GetStateRegion.GetStrategicRegion.GetName]"
+ },
  "te_pa_rp_box_sheltered": {
   "en": "[concept_te_pa_reach_sheltered] by [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetPowerBloc.GetLeader.GetName]",
   "de": "[concept_te_pa_reach_sheltered] durch [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetPowerBloc.GetLeader.GetName]"
+ },
+ "te_pa_rp_box_sheltered_via": {
+  "en": "[concept_te_pa_reach_sheltered] by [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetPowerBloc.GetLeader.GetName]",
+  "de": "[concept_te_pa_reach_sheltered] durch [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetPowerBloc.GetLeader.GetName]"
  },
  "te_pa_rp_box_ways_host_tt": {
   "en": "[Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName] grants investment rights in [Country.MakeScope.Var('te_pa_move_target').GetState.GetName] itself. Any of these would meet the petition:\\n• An investment rights treaty with [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName]; a [concept_diplomatic_play] can force one\\n• [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName] as [Country.GetName]'s [concept_subject]\\n• [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName] as a lower-ranked member of [Country.GetName]'s [concept_power_bloc] under its $principle_group_foreign_investment$ principle\\n• A $corporate_concessions$ article from [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetName] naming the firm",
@@ -43610,6 +44242,14 @@
  "te_pa_rp_refuse_tt": {
   "en": "We will not seek rights in [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] for the company.",
   "de": "Wir werden für das Unternehmen keine Rechte [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('IN')] suchen."
+ },
+ "te_pa_rp_row_interest": {
+  "en": "[concept_te_pa_reach_no_interest] in [ScriptContainer.MakeScope.Var('te_pa_r_rp_grantor').GetCountry.GetCapital.GetStateRegion.GetStrategicRegion.GetName]",
+  "de": "[concept_te_pa_reach_no_interest] in [ScriptContainer.MakeScope.Var('te_pa_r_rp_grantor').GetCountry.GetCapital.GetStateRegion.GetStrategicRegion.GetName]"
+ },
+ "te_pa_rp_row_sheltered": {
+  "en": "[concept_te_pa_reach_sheltered] by [ScriptContainer.MakeScope.Var('te_pa_r_rp_shelter').GetCountry.GetName]",
+  "de": "[concept_te_pa_reach_sheltered] durch [ScriptContainer.MakeScope.Var('te_pa_r_rp_shelter').GetCountry.GetName]"
  },
  "te_pa_rp_row_via_text": {
   "en": ", through its overlord [ScriptContainer.MakeScope.Var('te_pa_r_rp_grantor').GetCountry.GetName]",
@@ -43643,6 +44283,10 @@
   "en": "[concept_te_pa_reach_sheltered] by a [concept_great_power]",
   "de": "[concept_te_pa_reach_sheltered] durch eine [concept_great_power]"
  },
+ "te_pa_rp_word_sheltered": {
+  "en": "[concept_te_pa_reach_sheltered] by a [concept_power_bloc]",
+  "de": "[concept_te_pa_reach_sheltered] durch eine [concept_power_bloc]"
+ },
  "te_pa_rv_card_ask_tt": {
   "en": " Asking that firm to $te_pa_fv_leave_btn$, on its $te_pa_fv_card_sub$ card, ends its pressing, not the pressure.",
   "de": " Ein Klick auf $te_pa_fv_leave_btn$ auf der Karte $te_pa_fv_card_sub$ dieses Unternehmens beendet sein Drängen, nicht den Druck."
@@ -43659,13 +44303,37 @@
   "en": "Under pressure, author unknown: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_cartel')|0]#!",
   "de": "Unter Druck, Urheber unbekannt: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_cartel')|0]#!"
  },
+ "te_pa_rv_card_lab_named": {
+  "en": "Under pressure from #b [ScriptContainer.MakeScope.Var('te_pa_r_rv_lab_by').GetCompany.GetName]#!: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_lab')|0]#!",
+  "de": "Unter Druck von #b [ScriptContainer.MakeScope.Var('te_pa_r_rv_lab_by').GetCompany.GetName]#!: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_lab')|0]#!"
+ },
  "te_pa_rv_card_lab_tt": {
   "en": "#b Pressure From Rivals#!\\nA rival firm of its own country has pressed this holding (Hire Away Its Researchers). Its pressure of #v [ScriptContainer.GetVariableValue('te_pa_r_rv_lab_p')|0]#! lowers the holding's [concept_te_pa_ceiling] by #v [ScriptContainer.GetVariableValue('te_pa_r_rv_lab')|0]#! from its next quarter, never below #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_floor')|0]#!, and a holding above its ceiling wears down to it by #v [GetPlayer.MakeScope.ScriptValue('te_pa_over_ceiling_year')|0]#! a year. The pressure fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_fade')|0]#! a year at the firm's turn; each new press adds #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_step')|0]#!, up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_cap')|0]#!. Over its last year it took #v [ScriptContainer.GetVariableValue('te_pa_r_rv_lab_in')|0]#!.[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_lab_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_lab_by').GetCompany.IsValid ), 'te_pa_rv_card_ask_tt', 'te_pa_empty' )]",
   "de": "#b Druck von Rivalen#!\\nEin rivalisierendes Unternehmen aus dem eigenen Land hat diese Beteiligung bedrängt (Forscher abwerben). Sein Druck von #v [ScriptContainer.GetVariableValue('te_pa_r_rv_lab_p')|0]#! senkt die [concept_te_pa_ceiling] der Beteiligung ab dem nächsten Quartal um #v [ScriptContainer.GetVariableValue('te_pa_r_rv_lab')|0]#!, nie unter #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_floor')|0]#!, und eine Beteiligung über ihrer Obergrenze wird um #v [GetPlayer.MakeScope.ScriptValue('te_pa_over_ceiling_year')|0]#! im Jahr auf diese abgebaut. Der Druck lässt bei jedem Zug des Unternehmens um #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_fade')|0]#! im Jahr nach; jeder neue Vorstoß fügt #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_step')|0]#! hinzu, bis höchstens #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_cap')|0]#!. Im letzten Jahr hat sie #v [ScriptContainer.GetVariableValue('te_pa_r_rv_lab_in')|0]#! abbekommen.[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_lab_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_lab_by').GetCompany.IsValid ), 'te_pa_rv_card_ask_tt', 'te_pa_empty' )]"
  },
+ "te_pa_rv_card_lab_unknown": {
+  "en": "Under pressure, author unknown: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_lab')|0]#!",
+  "de": "Unter Druck, Urheber unbekannt: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_lab')|0]#!"
+ },
+ "te_pa_rv_card_press_named": {
+  "en": "Under pressure from #b [ScriptContainer.MakeScope.Var('te_pa_r_rv_press_by').GetCompany.GetName]#!: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_press')|0]#!",
+  "de": "Unter Druck von #b [ScriptContainer.MakeScope.Var('te_pa_r_rv_press_by').GetCompany.GetName]#!: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_press')|0]#!"
+ },
  "te_pa_rv_card_press_tt": {
   "en": "#b Pressure From Rivals#!\\nA rival firm of its own country has pressed this holding (Press War). Its pressure of #v [ScriptContainer.GetVariableValue('te_pa_r_rv_press_p')|0]#! lowers the holding's [concept_te_pa_ceiling] by #v [ScriptContainer.GetVariableValue('te_pa_r_rv_press')|0]#! from its next quarter, never below #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_floor')|0]#!, and a holding above its ceiling wears down to it by #v [GetPlayer.MakeScope.ScriptValue('te_pa_over_ceiling_year')|0]#! a year. The pressure fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_fade')|0]#! a year at the firm's turn; each new press adds #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_step')|0]#!, up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_cap')|0]#!. Over its last year it took #v [ScriptContainer.GetVariableValue('te_pa_r_rv_press_in')|0]#!.[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_press_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_press_by').GetCompany.IsValid ), 'te_pa_rv_card_ask_tt', 'te_pa_empty' )]",
   "de": "#b Druck von Rivalen#!\\nEin rivalisierendes Unternehmen aus dem eigenen Land hat diese Beteiligung bedrängt (Pressekrieg). Sein Druck von #v [ScriptContainer.GetVariableValue('te_pa_r_rv_press_p')|0]#! senkt die [concept_te_pa_ceiling] der Beteiligung ab dem nächsten Quartal um #v [ScriptContainer.GetVariableValue('te_pa_r_rv_press')|0]#!, nie unter #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_floor')|0]#!, und eine Beteiligung über ihrer Obergrenze wird um #v [GetPlayer.MakeScope.ScriptValue('te_pa_over_ceiling_year')|0]#! im Jahr auf diese abgebaut. Der Druck lässt bei jedem Zug des Unternehmens um #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_fade')|0]#! im Jahr nach; jeder neue Vorstoß fügt #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_step')|0]#! hinzu, bis höchstens #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_cap')|0]#!. Im letzten Jahr hat sie #v [ScriptContainer.GetVariableValue('te_pa_r_rv_press_in')|0]#! abbekommen.[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_press_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_press_by').GetCompany.IsValid ), 'te_pa_rv_card_ask_tt', 'te_pa_empty' )]"
+ },
+ "te_pa_rv_card_press_unknown": {
+  "en": "Under pressure, author unknown: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_press')|0]#!",
+  "de": "Unter Druck, Urheber unbekannt: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_press')|0]#!"
+ },
+ "te_pa_rv_card_town_anon": {
+  "en": "Under pressure, author unknown: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_town')|0]#!",
+  "de": "Unter Druck, Urheber unbekannt: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_town')|0]#!"
+ },
+ "te_pa_rv_card_town_named": {
+  "en": "Under pressure from #b [ScriptContainer.MakeScope.Var('te_pa_r_rv_town_by').GetCompany.GetName]#!: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_town')|0]#!",
+  "de": "Unter Druck von #b [ScriptContainer.MakeScope.Var('te_pa_r_rv_town_by').GetCompany.GetName]#!: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_town')|0]#!"
  },
  "te_pa_rv_card_town_org": {
   "en": "Under pressure from the organization of the #b [ScriptContainer.MakeScope.Var('te_pa_r_rv_town_by_mv').GetPoliticalMovement.GetNameNoFormatting]#!: [concept_te_pa_ceiling] #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_town')|0]#!",
@@ -43690,6 +44358,18 @@
  "te_pa_rv_ceil_cartel_tt": {
   "en": "\\nLess its rivals' pressure: #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_cartel')|0]#!",
   "de": "\\nAbzüglich des Drucks seiner Rivalen: #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_cartel')|0]#!"
+ },
+ "te_pa_rv_ceil_lab_tt": {
+  "en": "\\nLess its rivals' pressure: #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_lab')|0]#!",
+  "de": "\\nAbzüglich des Drucks seiner Rivalen: #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_lab')|0]#!"
+ },
+ "te_pa_rv_ceil_press_tt": {
+  "en": "\\nLess its rivals' pressure: #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_press')|0]#!",
+  "de": "\\nAbzüglich des Drucks seiner Rivalen: #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_press')|0]#!"
+ },
+ "te_pa_rv_ceil_town_tt": {
+  "en": "\\nLess its rivals' pressure: #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_town')|0]#!",
+  "de": "\\nAbzüglich des Drucks seiner Rivalen: #R -[ScriptContainer.GetVariableValue('te_pa_r_rv_town')|0]#!"
  },
  "te_pa_rx_l_conn": {
   "en": "Connections",
@@ -43867,9 +44547,17 @@
   "en": "It costs no approval: the firm's Standing is too low for its backers to object.",
   "de": "Es kostet keine Zustimmung: Das Ansehen des Unternehmens ist zu gering, als dass seine Unterstützer sich daran stören."
  },
+ "te_pa_sa_no_case_tt": {
+  "en": "No case against it is under way",
+  "de": "Es läuft kein Fall gegen sie"
+ },
  "te_pa_sa_no_charter_tt": {
   "en": "It holds no charter yet",
   "de": "Es hat noch keine Charta"
+ },
+ "te_pa_sa_no_inquiry_tt": {
+  "en": "No inquiry into it is open",
+  "de": "Keine Untersuchung gegen sie läuft"
  },
  "te_pa_sa_no_troops_tt": {
   "en": "No strike at its seat has been broken in the last year",
@@ -43999,6 +44687,10 @@
   "en": "#b $te_pa_holding_cartel$#!\\nThe firm holds no cartel.",
   "de": "#b $te_pa_holding_cartel$#!\\nDas Unternehmen hält kein Kartell."
  },
+ "te_pa_sum_power_unread": {
+  "en": "$te_pa_link_power$: Not read yet",
+  "de": "$te_pa_link_power$: Noch nicht abgelesen"
+ },
  "te_pa_sum_unproven_tt": {
   "en": "#b $te_pa_cartel_unproven$#!\\nThe state knows of the cartel but holds no proof against it, so it cannot take the firm to court over it, and the Bring Suits order passes it by. Proof may come to light at the firm's yearly turn, likelier while an inquiry runs, while a buyer pays to bring it out, or while a rival's newspaper digs into it, and less likely while the firm's own newspaper covers for it.",
   "de": "#b $te_pa_cartel_unproven$#!\\nDer Staat kennt das Kartell, hat aber keinen Beweis dagegen, kann das Unternehmen deshalb nicht verklagen, und die Anordnung „Klage erheben“ übergeht es. Der Beweis kann beim jährlichen Zug des Unternehmens ans Licht kommen, wahrscheinlicher während einer Untersuchung, solange ein Käufer dafür zahlt, ihn ans Licht zu bringen, oder solange die Zeitung eines Rivalen dem nachgeht, und weniger wahrscheinlich, solange die eigene Zeitung des Unternehmens es deckt."
@@ -44046,6 +44738,10 @@
  "te_pa_troops_unions": {
   "en": "Troops Sent Against Strikers",
   "de": "Truppen gegen Streikende entsandt"
+ },
+ "te_pa_troops_unions_desc": {
+  "en": "The government has sent troops to break a strike at a firm's works.",
+  "de": "Die Regierung hat Truppen entsandt, um einen Streik in den Werken eines Unternehmens niederzuschlagen."
  },
  "te_pa_watch_cartel": {
   "en": "• Its cartel ends below [concept_te_pa_market_power] #v [ScriptContainer.GetVariableValue('te_pa_r_watch_cartel_floor')|0]#!, and the firm is at #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_power_points')|0]#!.",
@@ -44174,6 +44870,10 @@
  "te_pa_why_203": {
   "en": " (the largest firm against the law being enacted, which could not pay for more)",
   "de": " (das größte Unternehmen gegen das Gesetz, das verabschiedet wird, das nicht für mehr zahlen konnte)"
+ },
+ "te_pa_why_21": {
+  "en": " (its executive's interest group is in government)",
+  "de": " (die Interessengruppe seines Geschäftsführers ist an der Regierung)"
  },
  "te_pa_why_22": {
   "en": " (no investment rights treaty it could sign with the host now)",
@@ -46154,6 +46854,10 @@
  "te_window_tab_power_grids_tt": {
   "en": "Our [concept_power_grid]s and their stations: what each grid sends and delivers, its price, and how each station is doing.",
   "de": "Unsere [Concept('concept_power_grid','Stromnetze')] und ihre Stationen: was jedes Netz sendet und liefert, seinen Preis und wie es um jede Station steht."
+ },
+ "te_window_tab_private_actors_locked_tt": {
+  "en": "#b $te_window_tab_private_actors$#!\\nNot open yet. It opens once:\\n",
+  "de": "#b $te_window_tab_private_actors$#!\\nNoch nicht geöffnet. Er öffnet sich, sobald:\\n"
  },
  "te_window_tab_private_actors_tt": {
   "en": "Our firms: what each wants and why, its Funds, Connections and Standing, and our posture toward it; and the ledger of what they have done.",

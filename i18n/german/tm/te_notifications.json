@@ -15,6 +15,10 @@
   "en": "Banking Crash Risk High",
   "de": "Bankencrash-Risiko hoch"
  },
+ "alert_banking_panic_unanswered_action": {
+  "en": "Budget Panel",
+  "de": "Haushaltsfenster"
+ },
  "alert_banking_panic_unanswered_desc": {
   "en": "The cycle is in Panic at #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#!, and neither the Bank Holiday nor the Emergency Liquidity Program is running. A Bank Holiday stops the fall at once and holds it for 90 days, once in five years; Emergency Liquidity adds #v 12#! to the cycle value at once and steadies it after.",
   "de": "Der Zyklus befindet sich bei #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#! in der Panik, und weder der Bankfeiertag noch das Notliquiditätsprogramm läuft. Ein Bankfeiertag stoppt den Fall sofort und hält ihn 90 Tage lang auf, einmal in fünf Jahren; Notliquidität addiert sofort #v 12#! zum Zykluswert und stabilisiert ihn danach."
@@ -22,6 +26,10 @@
  "alert_banking_panic_unanswered_hint": {
   "en": "Both are in $banking_dash_cat_crisis$ on the $te_budget_tab_banking$ tab of the Budget panel: the Bank Holiday for 2 points, Emergency Liquidity for 4 and 1.2% of GDP. Lifting another tool frees its points. This alert goes once either runs.",
   "de": "Beide stehen unter $banking_dash_cat_crisis$ auf dem Reiter $te_budget_tab_banking$ des Haushaltsfensters: der Bankfeiertag für 2 Punkte, Notliquidität für 4 und 1,2% des BIP. Das Aufheben eines anderen Instruments gibt dessen Punkte frei. Dieser Alarm verschwindet, sobald eines von beiden läuft."
+ },
+ "alert_banking_panic_unanswered_name": {
+  "en": "Banking Panic",
+  "de": "Bankenpanik"
  },
  "alert_colonial_empire_falling_action": {
   "en": "$te_window_tab_colonial_empire$ tab of the $te_systems_window_title$ window",
@@ -55,6 +63,14 @@
   "en": "Covert Operation at Risk",
   "de": "Verdeckte Operation in Gefahr"
  },
+ "alert_nd_crisis_alert_action": {
+  "en": "Military Panel",
+  "de": "Militärfenster"
+ },
+ "alert_nd_crisis_alert_acute_action": {
+  "en": "Military Panel",
+  "de": "Militärfenster"
+ },
  "alert_nd_crisis_alert_acute_desc": {
   "en": "Our nuclear crisis with [GetPlayer.MakeScope.Var('nd_crisis_opponent').GetCountry.GetName] is at the [GetPlayer.GetCustom('nd_crisis_stage_word')] stage, with danger at #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_danger')|0]#! of 100 and #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_weeks_left')|0]#! weeks to its deadline. As danger rises, accidents and misreadings grow likelier on both sides. At the deadline the country that made the threat decides what it meant: more time, holding firm, a stand-down or a trade where one is open, or letting it lapse.",
   "de": "Unsere nukleare Krise mit [GetPlayer.MakeScope.Var('nd_crisis_opponent').GetCountry.GetAltName('DAT')] steht im Stadium [GetPlayer.GetCustom('nd_crisis_stage_word')], mit einer Gefahr von #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_danger')|0]#! von 100 und #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_weeks_left')|0]#! Wochen bis zu ihrer Frist. Mit steigender Gefahr werden Unfälle und Fehleinschätzungen auf beiden Seiten wahrscheinlicher. Zur Frist entscheidet das Land, das die Drohung ausgesprochen hat, was sie bedeutete: mehr Zeit, Festhalten, ein Rückzug oder ein Handel, wo einer offen ist, oder Verfallenlassen."
@@ -71,6 +87,14 @@
   "en": "The Nuclear Crisis section of the $te_military_tab_nuclear$ tab of the Military panel names the opponent and the dispute, lists our moves under $nd_w_crisis_moves_sub$, and shows what each outcome would bring.",
   "de": "Der Abschnitt „Nukleare Krise“ des Reiters $te_military_tab_nuclear$ des Militärfensters nennt den Gegner und den Streitpunkt, listet unsere Schritte unter $nd_w_crisis_moves_sub$ auf und zeigt, was jeder Ausgang brächte."
  },
+ "alert_nd_crisis_alert_name": {
+  "en": "Nuclear Crisis",
+  "de": "Nukleare Krise"
+ },
+ "alert_nd_exchange_alert_action": {
+  "en": "Military Panel",
+  "de": "Militärfenster"
+ },
  "alert_nd_exchange_alert_desc": {
   "en": "A nuclear exchange is open between us and [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName], though we are at peace, and either side may answer with nuclear weapons while it lasts. After seven days with no launch, both governments decide whether to stand down: if both do, it ends in a five-year truce; if either refuses, a conventional war follows.",
   "de": "Zwischen uns und [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetAltName('DAT')] ist ein nuklearer Schlagabtausch eröffnet, obwohl wir im Frieden sind, und jede Seite kann, solange er andauert, mit Nuklearwaffen antworten. Nach sieben Tagen ohne Start entscheiden beide Regierungen, ob sie sich zurückziehen: Tun es beide, endet er in einem fünfjährigen Waffenstillstand; verweigert einer, folgt ein konventioneller Krieg."
@@ -83,6 +107,10 @@
   "en": "Nuclear Exchange Under Way",
   "de": "Nuklearer Schlagabtausch läuft"
  },
+ "alert_nd_high_alert_held_action": {
+  "en": "Military Panel",
+  "de": "Militärfenster"
+ },
  "alert_nd_high_alert_held_desc": {
   "en": "Our nuclear forces have stood at #v High Alert#! for #v [GetPlayer.MakeScope.Var('nd_high_alert_quiet_months').GetValue|0]#! months with no crisis under way. In peacetime, incidents at High Alert are ten times as likely as at Routine, and crew strain, now #v [GetPlayer.MakeScope.ScriptValue('nd_display_strain')|0]#! of 100, raises the odds further.",
   "de": "Unsere Nuklearstreitkräfte stehen seit #v [GetPlayer.MakeScope.Var('nd_high_alert_quiet_months').GetValue|0]#! Monaten auf #v Hohe Alarmbereitschaft#!, ohne dass eine Krise läuft. In Friedenszeiten sind Zwischenfälle bei Hoher Alarmbereitschaft zehnmal so wahrscheinlich wie bei Routine, und die Belastung der Besatzungen, jetzt #v [GetPlayer.MakeScope.ScriptValue('nd_display_strain')|0]#! von 100, erhöht die Chancen weiter."
@@ -90,6 +118,10 @@
  "alert_nd_high_alert_held_hint": {
   "en": "We can lower readiness under $nd_w_posture_header$, in the $te_military_tab_nuclear$ tab of the Military panel. This alert goes as soon as we order a lower readiness.",
   "de": "Unter $nd_w_posture_header$ auf dem Reiter $te_military_tab_nuclear$ des Militärfensters können wir die Bereitschaft senken. Dieser Alarm verschwindet, sobald wir eine niedrigere Bereitschaft anordnen."
+ },
+ "alert_nd_high_alert_held_name": {
+  "en": "Forces Still on High Alert",
+  "de": "Streitkräfte weiter in Hoher Alarmbereitschaft"
  },
  "alert_sr_colony_break_ahead_desc": {
   "en": "The [concept_sr_colony_autonomy] of [GetPlayer.GetCustom('sr_aut_alert_break_name')] is #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_break_now')|0]#!, and at today's pressure it reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! within #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_months')|0]#! months, when the colony declares itself free and keeps its people and modules.[GetPlayer.GetCustom('sr_aut_alert_break_hold_line')][GetPlayer.GetCustom('sr_aut_alert_break_more_line')]",
@@ -162,6 +194,10 @@
  "alert_sr_module_stock_full_name": {
   "en": "Colony Module Stock Full",
   "de": "Koloniemodul-Bestand voll"
+ },
+ "alert_sr_rival_may_lead_action": {
+  "en": "$te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
+  "de": "Reiter $te_window_tab_space_race$ des Fensters $te_systems_window_title$"
  },
  "alert_sr_rival_may_lead_desc": {
   "en": "On the [GetPlayer.GetCustom('sr_race_alert_milestone')], our progress is #v [GetPlayer.MakeScope.ScriptValue('sr_race_alert_ours_pct')|0]%#! of the goal, and the top of a rival's estimated range on our $je_space_race_widget_rivals_header$ rows is #v [GetPlayer.MakeScope.ScriptValue('sr_race_alert_theirs_pct')|0]%#!. No country has completed it yet.[GetPlayer.GetCustom('sr_race_alert_more_line')]",
@@ -247,6 +283,10 @@
   "en": "The organization's page in the Movements section of the $te_pa_system_name$ tab shows the petition and answers it.",
   "de": "Die Seite der Organisation im Abschnitt „Bewegungen“ des Reiters $te_pa_system_name$ zeigt die Petition und beantwortet sie."
  },
+ "alert_te_pa_org_pt_pending_name": {
+  "en": "An Organization's Petition",
+  "de": "Die Petition einer Organisation"
+ },
  "alert_te_pa_org_underground_desc": {
   "en": "An organization in our country has gone underground in the last three months.",
   "de": "Eine Organisation in unserem Land ist in den letzten drei Monaten in den Untergrund gegangen."
@@ -258,6 +298,10 @@
  "alert_te_pa_org_underground_name": {
   "en": "An Organization Gone Underground",
   "de": "Eine Organisation im Untergrund"
+ },
+ "alert_te_seabed_claims_unused_action": {
+  "en": "$te_window_tab_seabed$ tab of the $te_systems_window_title$ window",
+  "de": "Reiter $te_window_tab_seabed$ des Fensters $te_systems_window_title$"
  },
  "alert_te_seabed_claims_unused_desc": {
   "en": "We hold #v [GetPlayer.MakeScope.ScriptValue('te_seabed_alert_claims')|0]#! [concept_seabed_claim]s that no $building_ocean_mine$ level holds, built or queued. Next January's sharing can take back up to #v [GetPlayer.MakeScope.ScriptValue('te_seabed_jan_loss_disp')|0]#! of our claims.",
@@ -271,9 +315,33 @@
   "en": "Unused Seabed Claims",
   "de": "Ungenutzte Meeresbodenansprüche"
  },
+ "banking_crash_risk_setting_name": {
+  "en": "Banking Crash Risk High",
+  "de": "Bankencrash-Risiko hoch"
+ },
  "banking_panic_unanswered_setting_name": {
   "en": "Banking Panic Unanswered",
   "de": "Bankenpanik unbeantwortet"
+ },
+ "colonial_empire_falling_setting_name": {
+  "en": "Colonial Stability Falling",
+  "de": "Koloniale Stabilität sinkt"
+ },
+ "iw_detection_high_setting_name": {
+  "en": "Covert Operation at Risk",
+  "de": "Verdeckte Operation in Gefahr"
+ },
+ "nd_crisis_alert_acute_setting_name": {
+  "en": "Urgent Nuclear Crisis",
+  "de": "Dringende nukleare Krise"
+ },
+ "nd_crisis_alert_setting_name": {
+  "en": "Nuclear Crisis",
+  "de": "Nukleare Krise"
+ },
+ "nd_exchange_alert_setting_name": {
+  "en": "Nuclear Exchange Under Way",
+  "de": "Nuklearer Schlagabtausch läuft"
  },
  "nd_high_alert_held_setting_name": {
   "en": "Nuclear Forces Held at High Alert",
@@ -2575,6 +2643,10 @@
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Is Failing",
   "de": "[SCOPE.sCompany('te_pa_note_firm').GetName] ist angeschlagen"
  },
+ "notification_te_pa_foreign_move_name": {
+  "en": "A Move Abroad",
+  "de": "Ein Schritt ins Ausland"
+ },
  "notification_te_pa_fv_scandal_desc": {
   "en": "We asked [SCOPE.sCompany('te_pa_note_firm').GetName] to put its money behind our side, and part of it went in secret. It has come out, and the scandal is ours as well as the firm's: our [concept_legitimacy] suffers for five years.",
   "de": "Wir haben [SCOPE.sCompany('te_pa_note_firm').GetName] gebeten, sein Geld hinter unsere Seite zu stellen, und ein Teil davon ging im Geheimen. Es ist herausgekommen, und der Skandal gehört ebenso uns wie dem Unternehmen: Unsere [concept_legitimacy] leidet fünf Jahre lang."
@@ -2635,6 +2707,10 @@
   "en": "The head of [SCOPE.sCompany('te_pa_note_firm').GetName] has been killed, and we do not know by whom. The company will have a new executive.",
   "de": "Der Leiter von [SCOPE.sCompany('te_pa_note_firm').GetName] wurde getötet, und wir wissen nicht, von wem. Das Unternehmen bekommt einen neuen Geschäftsführer."
  },
+ "notification_te_pa_org_assn_unknown_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Its Head Killed",
+  "de": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Leiter getötet"
+ },
  "notification_te_pa_org_cm_scandal_desc": {
   "en": "We asked the [GetPlayer.GetCustom('te_pa_org_name_cn')] to put its campaign money behind our side, and part of it went in secret. It has come out, and the scandal is ours: our [concept_legitimacy] suffers for five years.",
   "de": "Wir haben [GetPlayer.GetCustom('te_pa_org_name_cn')] gebeten, sein Wahlkampfgeld hinter unsere Seite zu stellen, und ein Teil davon ging im Geheimen. Es ist herausgekommen, und der Skandal ist unserer: Unsere [concept_legitimacy] leidet fünf Jahre lang."
@@ -2670,6 +2746,10 @@
  "notification_te_pa_org_sabotage_unknown_desc": {
   "en": "The works of [SCOPE.sCompany('te_pa_note_firm').GetName] have been sabotaged, and we do not know by whom. The company's strongest holding is damaged, and the buildings of the state where it is seated produce less for a year.",
   "de": "Die Werke von [SCOPE.sCompany('te_pa_note_firm').GetName] wurden sabotiert, und wir wissen nicht, von wem. Die stärkste Beteiligung des Unternehmens ist beschädigt, und die Gebäude des Staates, in dem es seinen Sitz hat, produzieren ein Jahr lang weniger."
+ },
+ "notification_te_pa_org_sabotage_unknown_name": {
+  "en": "Sabotage at [SCOPE.sCompany('te_pa_note_firm').GetName]",
+  "de": "Sabotage bei [SCOPE.sCompany('te_pa_note_firm').GetName]"
  },
  "notification_te_pa_org_stage_down_desc": {
   "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] has stepped back toward the law. Its stage, its militancy and the terms behind it are in the $te_pa_system_name$ tab's Movements section.",
@@ -3330,5 +3410,9 @@
  "te_pa_org_underground_setting_name": {
   "en": "Organization Gone Underground",
   "de": "Organisation im Untergrund"
+ },
+ "te_seabed_claims_unused_setting_name": {
+  "en": "Unused Seabed Claims",
+  "de": "Ungenutzte Meeresbodenansprüche"
  }
 }

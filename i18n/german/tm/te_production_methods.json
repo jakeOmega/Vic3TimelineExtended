@@ -1871,6 +1871,10 @@
   "en": "Partial Carbon Capture (70 Coal)",
   "de": "Teilweise CO2-Abscheidung (70 Kohle)"
  },
+ "pm_carbon_capture_1_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
  "pm_carbon_capture_1_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Partial Carbon Capture (10 Coal)",
   "de": "Partielle CO2-Abscheidung (10 Kohle)"
@@ -3147,6 +3151,10 @@
   "en": "Carbon Capture and Storage (70 Coal)",
   "de": "CO2-Abscheidung und -Speicherung (70 Kohle)"
  },
+ "pm_carbon_capture_2_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
  "pm_carbon_capture_2_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Carbon Capture and Storage (10 Coal)",
   "de": "CO2-Abscheidung und -Speicherung (10 Kohle)"
@@ -4422,6 +4430,10 @@
  "pm_carbon_capture_3_steelmaking_process_coal70_oil0": {
   "en": "Advanced Carbon Capture (70 Coal)",
   "de": "Fortgeschrittene CO2-Abscheidung (70 Kohle)"
+ },
+ "pm_carbon_capture_3_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
  "pm_carbon_capture_3_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Advanced Carbon Capture (10 Coal)",

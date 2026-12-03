@@ -1871,6 +1871,10 @@
   "en": "Partial Carbon Capture (70 Coal)",
   "es": "Captura parcial de carbono (70 de carbón)"
  },
+ "pm_carbon_capture_1_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "es": "Captura el 25,00% de las emisiones de combustible de este grupo de métodos de producción. La dotación de personal y el rendimiento escalan los costes de eliminación y de funcionamiento."
+ },
  "pm_carbon_capture_1_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Partial Carbon Capture (10 Coal)",
   "es": "Captura de carbono parcial (10 de carbón)"
@@ -3147,6 +3151,10 @@
   "en": "Carbon Capture and Storage (70 Coal)",
   "es": "Captura y almacenamiento de carbono (70 de carbón)"
  },
+ "pm_carbon_capture_2_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "es": "Captura el 50,00% de las emisiones de combustible de este grupo de métodos de producción. La dotación de personal y el rendimiento escalan los costes de eliminación y de funcionamiento."
+ },
  "pm_carbon_capture_2_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Carbon Capture and Storage (10 Coal)",
   "es": "Captura y almacenamiento de carbono (10 de carbón)"
@@ -4422,6 +4430,10 @@
  "pm_carbon_capture_3_steelmaking_process_coal70_oil0": {
   "en": "Advanced Carbon Capture (70 Coal)",
   "es": "Captura de carbono avanzada (70 de carbón)"
+ },
+ "pm_carbon_capture_3_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "es": "Captura el 75,00% de las emisiones de combustible de este grupo de métodos de producción. La dotación de personal y el rendimiento escalan los costes de eliminación y de funcionamiento."
  },
  "pm_carbon_capture_3_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Advanced Carbon Capture (10 Coal)",

@@ -1060,8 +1060,8 @@
   "es": "Los colectivos de cultura $scottish$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_british_status_complete": {
-  "en": "The merge is complete: $british$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $british$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $british$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $british$."
  },
  "je_te_cm_british_status_hold_british": {
   "en": "$british$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_british_british').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
@@ -1132,8 +1132,8 @@
   "es": "Los colectivos de cultura $hakka$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_chinese_status_complete": {
-  "en": "The merge is complete: $han$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $han$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $han$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $han$."
  },
  "je_te_cm_chinese_status_gate": {
   "en": "Spoken languages this far apart gave way to one only once schools taught the national standard in every village, whoever ran them. The merge begins once the $law_public_schools$ law is in force or our literacy is at least [GetPlayer.MakeScope.ScriptValue('te_cm_gate_literacy')|%0].",
@@ -1336,8 +1336,8 @@
   "es": "Los colectivos de cultura $flemish$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_dutch_status_complete": {
-  "en": "The merge is complete: $dutch$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $dutch$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $dutch$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $dutch$."
  },
  "je_te_cm_dutch_status_hold_dutch": {
   "en": "$dutch$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_dutch_dutch').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
@@ -1488,8 +1488,8 @@
   "es": "Los colectivos de cultura $byelorussian$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_east_slavic_status_complete": {
-  "en": "The merge is complete: $cm_east_slavic$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $cm_east_slavic$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $cm_east_slavic$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $cm_east_slavic$."
  },
  "je_te_cm_east_slavic_status_hold_byelorussian": {
   "en": "$byelorussian$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_east_slavic_byelorussian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
@@ -1572,8 +1572,8 @@
   "es": "Los colectivos de cultura $ilocano$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_filipino_status_complete": {
-  "en": "The merge is complete: $filipino$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $filipino$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $filipino$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $filipino$."
  },
  "je_te_cm_filipino_status_gate": {
   "en": "A national culture here was the work of the independence movement and the state it won, not of foreign rule. The merge begins once we are not a subject of another country.",
@@ -1644,8 +1644,8 @@
   "es": "Los colectivos de cultura $karelian$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_finnish_status_complete": {
-  "en": "The merge is complete: $finnish$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $finnish$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $finnish$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $finnish$."
  },
  "je_te_cm_finnish_status_hold_finnish": {
   "en": "$finnish$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_finnish_finnish').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
@@ -1832,8 +1832,8 @@
   "es": "Los colectivos de cultura $ecuadorian$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_gran_colombian_status_complete": {
-  "en": "The merge is complete: $cm_gran_colombian$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $cm_gran_colombian$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $cm_gran_colombian$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $cm_gran_colombian$."
  },
  "je_te_cm_gran_colombian_status_gate": {
   "en": "Bolívar's republic broke into three, each building an identity of its own, and only their union can undo it. The merge begins once we have formed $GCO$.",
@@ -1920,8 +1920,8 @@
   "es": "Los colectivos de cultura $bageli$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_hindustani_status_complete": {
-  "en": "The merge is complete: $hindustani$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $hindustani$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $hindustani$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $hindustani$."
  },
  "je_te_cm_hindustani_status_gate": {
   "en": "A national culture here was the work of the independence movement and the state it won, not of foreign rule. The merge begins once we are not a subject of another country.",
@@ -1996,8 +1996,8 @@
   "es": "Los colectivos de cultura $szekely$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_hungarian_status_complete": {
-  "en": "The merge is complete: $hungarian$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $hungarian$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $hungarian$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $hungarian$."
  },
  "je_te_cm_hungarian_status_hold_hungarian": {
   "en": "$hungarian$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_hungarian_hungarian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
@@ -2196,8 +2196,8 @@
   "es": "Los colectivos de cultura $ryukyuan$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_japanese_status_complete": {
-  "en": "The merge is complete: $japanese$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $japanese$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $japanese$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $japanese$."
  },
  "je_te_cm_japanese_status_gate": {
   "en": "The shogunate kept Ryukyu nominally foreign to protect its trade with China. The modern state that followed annexed it and schooled its people in the standard language. The merge begins once $je_meiji_restoration$ has concluded, or the $law_bakufu$ law is gone.",
@@ -2368,8 +2368,8 @@
   "es": "Los colectivos de cultura $xhosa$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_nguni_status_complete": {
-  "en": "The merge is complete: $cm_nguni$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $cm_nguni$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $cm_nguni$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $cm_nguni$."
  },
  "je_te_cm_nguni_status_hold_nguni": {
   "en": "$nguni$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_nguni_nguni').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
@@ -2484,8 +2484,8 @@
   "es": "La cultura $filipino$ aún se está formando en su propia fusión, que debe terminar primero."
  },
  "je_te_cm_pan_malay_status_complete": {
-  "en": "The merge is complete: $cm_pan_malay$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $cm_pan_malay$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $cm_pan_malay$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $cm_pan_malay$."
  },
  "je_te_cm_pan_malay_status_component_filipino": {
   "en": "The $filipino$ merge has to finish first.",
@@ -2840,8 +2840,8 @@
   "es": "Los colectivos de cultura $paraguayan$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_platine_status_complete": {
-  "en": "The merge is complete: $cm_platine$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $cm_platine$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $cm_platine$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $cm_platine$."
  },
  "je_te_cm_platine_status_gate": {
   "en": "The provinces of the River Plate broke apart into rival republics, and only their union can undo what separate statehood made. The merge begins once we have formed $PLT$.",
