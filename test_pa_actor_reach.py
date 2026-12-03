@@ -128,6 +128,14 @@ MA_ROOTS = {
     "te_pa_ofv_gov": PM,
     "te_pa_ofv_settled@every_political_movement#1": PM,
     "te_pa_osa_teardown@every_political_movement#2": PM,
+    # Organizations C: the identity slots (te_pa_org_slot_effects.txt). The ranking's walks over the country's movements
+    # (the slot found on each with no record, each record's reading), a slot's take (which runs the attach) and the
+    # challenge, and the eviction's walk (its line, then the suspend); the guard and the find are reached from the attach.
+    "te_pa_org_slots_rank@every_political_movement#1": PM,
+    "te_pa_org_slots_rank@every_political_movement#2": PM,
+    "te_pa_org_slot_take": PM,
+    "te_pa_org_slot_challenge": PM,
+    "te_pa_org_slot_evict@every_political_movement#1": PM,
 }
 
 # (kind, definition, what) -> why it may stand.
@@ -255,6 +263,11 @@ REF_KINDS = {
     # (te_pa_pol_refresh), and its exposure reveals its own lines (te_pa_org_cm_reveal)
     ("scope", "te_pa_pv_org"): "movement",
     ("scope", "te_pa_org_cm_mv"): "movement",
+    # organizations C: the identity slots' movements, a slot's taker, its challenger and the record a displacement
+    # closes (te_pa_org_slot_effects.txt)
+    ("scope", "te_pa_slot_taker"): "movement",
+    ("scope", "te_pa_slot_chal"): "movement",
+    ("scope", "te_pa_slot_old"): "movement",
     # a firm alone
     ("scope", "te_pa_gone_firm"): "company",    # te_pa_clear_firm
     # organizations A2a: the firm a Union's verb strikes, the firm a hook reports, and the rivals' firms whose

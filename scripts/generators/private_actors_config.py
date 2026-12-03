@@ -167,14 +167,14 @@ MOVEMENT_MONEY_EXCLUDED = (
 # 2026-12-02: "Let's do it!"): a labor movement is represented by its Union in every country where it has formed; the
 # types of ORG_VANGUARD_B1 since slice B1. The
 # generated trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1
-# it takes every type the generator knows as well. Never a type of MOVEMENT_MONEY_EXCLUDED (the owner's standing rule: no
-# mechanic that targets a culture or a religion), in play or in debug; test_gen_private_actors.py fails on one. Never a
-# type whose definition picks a culture or a religion for each movement (culture_selection_trigger,
-# religion_selection_trigger: movement_muslim_nationalist, movement_slave_revolt, and movement_hindu_nationalist with
-# them for simplicity, the generator's Plan.ma_keyed, read off the parsed types), since a country can hold more than
-# one movement of such a type and the mirror is keyed by type alone: such types need a key by culture or religion,
-# which the organizations design (docs/superpowers/specs/2026-12-01-pa-organizations-design.md) will give. The
-# generator refuses a type here that te_pa_gen_ma_type_do does not know.
+# it takes every type the generator knows as well. Never a type of MA_NEVER_HOSTED (the state church's) or MA_HOST_WAITS
+# (the cultural majority's, slice B2), in play or in debug: the organizations design § 21.3 made MA_NEVER_HOSTED the
+# hosting guard in place of the firms' movement-money list, MOVEMENT_MONEY_EXCLUDED. A type whose definition picks a
+# culture or a religion for each movement (culture_selection_trigger, religion_selection_trigger: the generator's
+# Plan.ma_keyed, read off the parsed types) can have more than one movement in a country, so it is hosted through the
+# identity slots (slice C, § 14: ORG_SLOT_N a country, each holding the type and the movement's own culture or religion,
+# the mirror keyed by slot), never by its type key. The generator refuses a type here that te_pa_gen_ma_type_do does
+# not know.
 # Slice B1 (the organizations design § 18 B): the Vanguard or paramilitary's sixteen types, its Vanguard, Paramilitary
 # and Legitimist flavors; the cultural majority's Supremacist organization waits for slice B2, with the attack on
 # civilians it carries (§ 13.3, MA_HOST_WAITS).
@@ -184,7 +184,6 @@ ORG_VANGUARD_B1: tuple = (
     "movement_royalist_absolutist", "movement_legitimist", "movement_orleanist", "movement_bonapartist",
     "movement_carlist", "movement_miguelist", "movement_tokugawa_loyalist", "movement_meiji_restorationist",
 )
-MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1)
 # Slice C (the organizations design § 18 C): the National organization's eleven types (§ 7.3). Five pick a culture or a
 # religion for each movement (Plan.ma_keyed less the state church's: the cultural and religious minorities, the slave
 # revolts, the Hindu and Muslim nationalists), so a country can hold several, and they are hosted through the identity
@@ -195,9 +194,15 @@ ORG_NATIONAL_C: tuple = (
     "movement_india_pan_national", "movement_german_national", "movement_italian_national",
     "movement_yugoslav_national", "movement_dominican_national", "movement_cossack",
 )
+MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_NATIONAL_C)
 # The identity slots a country holds (§ 14; the owner, 2026-12-01: "Good, as long as it is the 4 largest, I think this
 # works"): the four largest movements of the slot types (those whose definition picks a culture or a religion for each
-# movement) hold one each.
+# movement) hold one each. A slot is the country's te_pa_mai<n>_type (the type's te_pa_gen_mv_n), te_pa_mai<n>_who (the
+# movement's own culture or religion, stored from its own link) and te_pa_mai<n>_since (the month taken), with
+# te_pa_mam_sup_i<n> its support at the quarter's last reading; the slot's mirror is keyed i<n>
+# (te_pa_mam_<field>_i<n>), so the generated mirror's effects serve a slot as they serve a type (MV = i<n>). The record
+# holds its slot as te_pa_org_slot (MA_DERIVED_FIELDS: found again from its own people at every attach). The quarter's
+# ranking and its margins: te_pa_org_slot_effects.txt, te_pa_org_slot_values.txt.
 ORG_SLOT_N: int = 4
 
 # A movement actor's record outlasts its host (the chassis S4, design § 7.4). While the movement lives the record is on
@@ -410,6 +415,12 @@ MA_DERIVED_FIELDS: tuple = (
     "te_pa_cm_n2", "te_pa_cm_n3",
     # organizations (A2b): its Demand's number in ORG_DEMAND_LAWS, written at each turn (te_pa_orgv_turn)
     "te_pa_org_demand",
+    # organizations (C, § 14): its identity slot, 1 to ORG_SLOT_N, found from its own people at every attach
+    # (te_pa_gen_ma_slot_find) and set by the quarter's ranking when it takes one (te_pa_org_slot_take); the mirror is
+    # the slot's, so the field is never mirrored; and a movement's count of the quarter's readings that it beat a slot
+    # by both margins (te_pa_org_slot_challenge), on a movement with no record, dropped at a reading it fails and when it
+    # takes a slot
+    "te_pa_org_slot", "te_pa_mv_slot_chal_n",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).
@@ -435,6 +446,9 @@ MA_STAGED_FIELDS: tuple = (
     "te_pa_stake_law", "te_pa_stake_trade", "te_pa_stake_sign", "te_pa_cm_lawside", "te_pa_cm_gov", "te_pa_ofv_click",
     # and its secret part's reclassing in its Funds' tallies (te_pa_spend_reclass), now an organization's too (§ 21.7)
     "te_pa_reclass_amt",
+    # organizations (C): the challenger's own mark while the org_slots_largest self-check counts the other movements
+    # that beat the slot (te_pa_org_selfcheck_slots_largest_arm)
+    "te_pa_mv_slot_sc",
 )
 
 # ---------------------------------------------------------------------------
@@ -627,17 +641,17 @@ ORG_REGICIDE = (
 
 # The types the organizations' logic runs for (§ 21.3: te_pa_gen_org_built), a slice at a time: A the Union; B the
 # Vanguard or paramilitary's 17 (B1's sixteen, ORG_VANGUARD_B1; B2 the cultural majority's); C the National
-# organization's 11; D the Reform league's 15; E the pan-religious type. A type hosted outside it (under the debug
-# switch every hostable type is hosted) is a bare movement actor: no militancy, stage, holding or name.
-ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1)
+# organization's 11 (ORG_NATIONAL_C); D the Reform league's 15; E the pan-religious type. A type hosted outside it
+# (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy, stage, holding or name.
+ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_NATIONAL_C)
 # The hosting guard (§ 21.3), in place of the firms' movement-money list (MOVEMENT_MONEY_EXCLUDED, which stays the firms'
 # list, so firms never fund the supremacist movement): a type never hosted, in play or in debug. The state church's
 # movement has no organization (§ 7.3).
 MA_NEVER_HOSTED: tuple = ("movement_religious_majority",)
 # Types not hosted yet, each with the slice that hosts it: the cultural majority's organization is the identity bar's
 # hardest case, and waits for slice B, after the identity audit has merged (§ 7.3). The types a country can hold more
-# than one movement of (a culture or a religion picked for each: Plan.ma_keyed) are not hosted by type at all; slice C
-# hosts them through the identity slots (§ 14).
+# than one movement of (a culture or a religion picked for each: Plan.ma_keyed) are not hosted by type at all: since
+# slice C they are hosted through the identity slots (§ 14, ORG_SLOT_N).
 MA_HOST_WAITS = {"movement_cultural_majority": ("slice B2 (§ 7.3, § 13.3): hosted by type with the attack on civilians "
                                                 "its Supremacist organization carries")}
 

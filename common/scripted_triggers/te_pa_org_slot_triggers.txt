@@ -1,0 +1,36 @@
+﻿# Private Actors: the identity slots (the organizations design § 14, slice C). Effects in te_pa_org_slot_effects.txt,
+# margins in te_pa_org_slot_values.txt.
+
+# Scope: a political movement (te_pa_ma_attach). It may hold a record: its type is keyed by type, or it holds an
+# identity slot (te_pa_org_slot, found from its own people at the attach, te_pa_gen_ma_slot_find).
+te_pa_org_slot_ok = {
+	OR = {
+		te_pa_gen_ma_slot_type = no
+		has_variable = te_pa_org_slot
+	}
+}
+
+# Scope: a political movement, in the ranking's walks (te_pa_org_slots_rank, scope:te_pa_home its country). A movement
+# of a slot type the host can hold, with no record and no slot of its own, at or above the founding floor: one the
+# ranking reads for a free slot or as a challenger.
+te_pa_org_slot_candidate = {
+	NOT = { has_variable = te_pa_init }
+	NOT = { has_variable = te_pa_org_slot }
+	te_pa_gen_ma_slot_type = yes
+	te_pa_gen_ma_hosted = yes
+	te_pa_org_may_found = yes
+}
+
+# Scope: a political movement, a challenger (te_pa_org_slot_challenge; org_slots_largest's arm). Its support beats the
+# slot challenged (scope:te_pa_home's te_pa_slot_tgt_sup) by both margins: 1.25 times it and 1 point more.
+te_pa_org_slot_beats = {
+	te_pa_ma_support_value >= te_pa_org_slot_need_mult
+	te_pa_ma_support_value >= te_pa_org_slot_need_add
+}
+
+# Country scope, the ranking's challenge. The slot challenged (te_pa_slot_tgt_since, its month taken) has been held four
+# quarters at least.
+te_pa_org_slot_tgt_held = {
+	has_variable = te_pa_slot_tgt_since
+	var:te_pa_slot_tgt_since <= te_pa_org_slot_held_by
+}

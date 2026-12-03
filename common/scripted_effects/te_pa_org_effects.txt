@@ -29,6 +29,7 @@
 #   360 grows militant          361 goes underground        362 takes up arms
 #   363 lays down its arms      364 comes out of hiding     365 returns to moderation
 #   366 joins its movement's uprising    367 is defeated in the uprising    368 takes power with the uprising
+#   369 is no longer among the four largest of its kind, its record closed (slice C, te_pa_org_slot_effects.txt)
 # Each stage line carries its militancy (te_pa_l_size) and its reason (te_pa_l_why: 1 its militancy, 2 a ban, 5 a
 # request); 367 and 368 stand for the stage they set.
 
@@ -595,11 +596,14 @@ te_pa_org_uprising_lost = {
 # winner's mirror, is set Moderate with its readings reset, its Grievance 0, and its outrage, ban, pledge, immunity and
 # uprising cleared, with the fallen government's other actions against it (A1b's case, Sweep, inquiry and the rest), so whenever its movement forms there again it comes back so; and a mark the next attach reads for
 # the line and the self-check (te_pa_org_took_power_read), with te_pa_org_took_any on the country so an attach looks
-# for it only then. A type with no organization (no te_pa_mam_stage_<type>) is left as it is.
+# for it only then. A type with no organization (no te_pa_mam_stage_<type>) is left as it is. An identity slot's key
+# (MV i<n>, the organizations design § 14) is the winning type's when the slot holds that type and no other slot does
+# (te_pa_gen_ma_won_<key>): a revolution names a type, not a people, so of two slots of the winning type neither is set
+# in power (the play-test list's item).
 te_pa_org_took_power_mark = {
 	if = {
 		limit = {
-			var:te_cw_type ?= movement_type:$MV$
+			te_pa_gen_ma_won_$MV$ = yes
 			has_variable = te_pa_mam_stage_$MV$
 		}
 		set_variable = { name = te_pa_mam_stage_$MV$ value = 1 }

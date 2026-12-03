@@ -1134,6 +1134,9 @@ class RepositoryTest(unittest.TestCase):
             # A2b (#2284): the petition's nominee (te_pa_move_ocand's source, whose holder fills te_pa_org_ev_mv:
             # every write checked, #2287's review), a revealed cell's, a ledger line's and a suspended organization's
             "te_pa_org_nom", "te_pa_org_cm_mv", "te_pa_org_line_mv", "te_pa_org_gone_mv",
+            # C (§ 14): the movement taking an identity slot, whose own link alone the slot key is stored from (the
+            # store's form, `_slot_store`), and the slot's challenger, named in the notice
+            "te_pa_slot_taker", "te_pa_slot_chal",
         }, result.acting_saves)
         self.assertGreater(result.roots, 50, "the organizations' and the movement actors' definitions are its roots")
         self.assertGreater(result.definitions_read, result.roots)

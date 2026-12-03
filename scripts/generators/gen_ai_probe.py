@@ -645,6 +645,9 @@ PA_LEDGER = {
     366: ("outcome", "joins its movement's uprising"),
     367: ("outcome", "is defeated with its movement's uprising"),
     368: ("outcome", "comes to power with its movement's uprising"),
+    # Organizations C (the organizations design § 14; te_pa_org_slot_effects.txt): a live organization of a cultural
+    # or religious kind displaced from its identity slot by a larger movement, its record closed.
+    369: ("outcome", "disbands, displaced by a larger minority or faith movement"),
     # Organizations A1b (the organizations design § 10.2, § 10.5, § 21.20; te_pa_osa_effects.txt): the state's actions
     # and the requests it grants (the state's), a verdict, an answer to terms and a broken pledge (outcomes), an
     # exposure and recognition lapsing (thresholds), and the organization's own Rally (routine).
@@ -742,6 +745,8 @@ PA_MA_COUNTERS = {"attached": 340, "reformed": 341, "suspended": 342}
 PA_ORG_COUNTERS = {
     "militant": 360, "underground": 361, "armed": 362, "disarmed": 363, "surfaced": 364, "lawful": 365,
     "uprising": 366, "defeated": 367, "power": 368,
+    # C: an organization displaced from its identity slot (§ 14), in Z4 with the uprising's lines
+    "slot_lost": 369,
     "inquiry": 370, "recognize": 371, "revoke": 372, "ban": 373, "lift": 374, "prosecute": 375, "convicted": 376,
     "acquitted": 377, "sweep": 378, "emergency": 381, "terms_yes": 383, "terms_no": 384, "hold": 385, "arms": 387,
     "breach": 388,

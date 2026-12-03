@@ -1,0 +1,15 @@
+﻿# ============================================================================
+# PRIVATE ACTORS: the identity slots' notice (the organizations design § 14, slice C)
+# ============================================================================
+# te_pa_org_slot_displace (te_pa_org_slot_effects.txt) posts it to a player's country when a larger movement of a
+# cultural or religious kind takes the slot of a live organization, whose record is closed: scope:te_pa_note_mv the
+# movement whose organization is closed, scope:te_pa_note_new the movement whose organization takes its place.
+# Loc: notification_<message>_name / _desc / _tooltip, in te_notifications_l_english.yml.
+# ============================================================================
+
+te_pa_org_slot_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}

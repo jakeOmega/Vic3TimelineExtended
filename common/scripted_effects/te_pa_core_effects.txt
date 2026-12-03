@@ -151,6 +151,8 @@ te_pa_monthly = {
 			}
 		}
 		te_pa_gen_ma_each_type = { DO = te_pa_gen_ma_mirror_clear }
+		# Organizations C (§ 14): an identity slot whose type is no longer hosted is let go (te_pa_org_slot_effects.txt).
+		te_pa_org_slots_month = yes
 		every_company = {
 			limit = { has_variable = te_pa_turn_in }
 			change_variable = { name = te_pa_turn_in add = -1 }
@@ -805,6 +807,16 @@ te_pa_quarter = {
 			te_pa_is_ma = yes
 		}
 		te_pa_ma_quarter_one = yes
+	}
+	# Organizations C (§ 14): the identity slots ranked, once every movement actor's quarter has run, before the rows'
+	# sweep (te_pa_org_slots_rank, te_pa_org_slot_effects.txt). Never on an uprising while its war runs, so it holds no
+	# slot the merge could give a government that won.
+	if = {
+		limit = {
+			te_pa_gen_ma_any_slot_hosted = yes
+			NOT = { has_variable = te_cw_origin }
+		}
+		te_pa_org_slots_rank = yes
 	}
 	te_pa_rows_sweep = yes
 	# An AI government's action against a cartel whose price passes its line (§ 12.1).
@@ -2553,6 +2565,15 @@ te_pa_repair_after_civil_war = {
 			# (te_pa_orgv_cw_unname, te_pa_orgv_effects.txt).
 			te_pa_orgv_cw_unname = yes
 		}
+	}
+	# Organizations C (§ 14): a seceded country starts with no identity slot. The uprising holds none while its war runs
+	# (te_pa_quarter's ranking skips te_cw_origin); one it was given at its making would name its old country's peoples.
+	if = {
+		limit = {
+			var:te_cw_role ?= 2
+			NOT = { var:te_cw_rebels_won ?= 1 }
+		}
+		te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_free }
 	}
 	# ma_revolution's other verdict: where the revolutionaries won and the loser does not resolve, nothing can copy the
 	# nation's mirror, so the attach that would read the mark never comes. Logged once a game under the attach's done

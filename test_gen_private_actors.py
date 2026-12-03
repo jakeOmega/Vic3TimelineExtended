@@ -399,8 +399,9 @@ class mock_hosted:
 
 class MovementActorTest(unittest.TestCase):
     """The chassis design's movement actor (docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md §§ 7.1,
-    7.2): its voice's temperament from the firms' tables, and the hosted types, never a cultural or religious one
-    (the owner's standing rule; § 3's anti-goal)."""
+    7.2): its voice's temperament from the firms' tables, and the hosted types. A cultural or religious type is hosted
+    only through an identity slot (the organizations design § 14, slice C), under the identity bar (§ 13,
+    pa_identity_audit.py); the state church's is never hosted and the cultural majority's waits (§ 7.3)."""
 
     @classmethod
     def setUpClass(cls):
@@ -408,58 +409,71 @@ class MovementActorTest(unittest.TestCase):
         cls.values = read(gen.VALUES_OUT)
         cls.triggers = read(gen.TRIGGERS_OUT)
 
-    def test_no_hosted_type_is_cultural_or_religious(self):
-        self.assertFalse(set(cfg.MA_HOSTED) & set(cfg.MOVEMENT_MONEY_EXCLUDED))
+    def test_the_hosting_guard(self):
+        self.assertFalse(set(cfg.MA_HOSTED) & set(cfg.MA_NEVER_HOSTED))
+        self.assertFalse(set(cfg.MA_HOSTED) & set(cfg.MA_HOST_WAITS))
         for movement in cfg.MA_HOSTED:
             self.assertIn(movement, self.plan.movements)
+        # a type of a culture's or a religion's own that is hosted is a slot type, never keyed by type
+        self.assertLessEqual(set(cfg.MA_HOSTED) & set(cfg.MOVEMENT_MONEY_EXCLUDED), set(gen.ma_slot_types(self.plan)))
         hosted = block(self.triggers, "te_pa_gen_ma_hosted")
         named = re.findall(r"is_political_movement_type = (\w+)", hosted)
         self.assertTrue(named)
-        for movement in cfg.MOVEMENT_MONEY_EXCLUDED:
-            self.assertIn(movement, self.plan.movements, "an excluded type the generator does not know")
+        for movement in (*cfg.MA_NEVER_HOSTED, *cfg.MA_HOST_WAITS):
+            self.assertIn(movement, self.plan.movements, "a guarded type the generator does not know")
             self.assertNotIn(movement, named)
-        self.assertEqual(sorted(set(named)), sorted(set(self.plan.movements) - set(cfg.MOVEMENT_MONEY_EXCLUDED)
-                                                    - set(self.plan.ma_keyed)))
+        self.assertEqual(sorted(set(named)), sorted(set(self.plan.movements) - set(cfg.MA_NEVER_HOSTED)
+                                                    - set(cfg.MA_HOST_WAITS)))
 
-    def test_no_type_a_country_can_hold_twice_is_hosted(self):
+    def test_a_type_a_country_can_hold_twice_is_hosted_through_its_slots_alone(self):
         """The chassis S4's review: a type whose definition picks a culture or a religion for each movement can have
-        more than one movement in a country, and the mirror is keyed by type alone, so a second movement of the type
-        would be given the first's live record. Read off the parsed types, never a hand list."""
+        more than one movement in a country, so a mirror keyed by type would give a second movement of the type the
+        first's live record. Such a type is keyed by identity slot (i1 to ORG_SLOT_N), never by its own name. Read off
+        the parsed types, never a hand list."""
         keyed = {m for m in self.plan.movements
                  if {"culture_selection_trigger", "religion_selection_trigger"}
                  & set(gen._body(state().get_data("Political Movements") or {}, m))}
         self.assertEqual(set(self.plan.ma_keyed), keyed)
         for movement in ("movement_muslim_nationalist", "movement_slave_revolt", "movement_hindu_nationalist"):
             self.assertIn(movement, self.plan.ma_keyed)
-        hosted = block(self.triggers, "te_pa_gen_ma_hosted")
         effects = read(gen.EFFECTS_OUT)
         type_do = block(effects, "te_pa_gen_ma_type_do")
         each = block(effects, "te_pa_gen_ma_each_type")
         for movement in self.plan.ma_keyed:
             with self.subTest(movement=movement):
-                self.assertNotRegex(hosted, rf"\b{movement}\b")
-                self.assertNotRegex(type_do, rf"\b{movement}\b")
+                self.assertNotRegex(type_do, rf"is_political_movement_type = {movement}\b")
                 self.assertNotRegex(each, rf"\b{movement}\b")
                 self.assertNotRegex(self.triggers, rf"te_pa_gen_ma_listed_{movement}\b")
-                with mock_hosted((movement,)), self.assertRaises(ValueError):
-                    gen.render_ma_triggers(self.plan)
-        # every type the debug host takes is one te_pa_gen_ma_type_do knows, and the generator refuses any other
-        self.assertEqual(re.findall(r"is_political_movement_type = (\w+)", type_do), gen.ma_debug_hosted(self.plan))
+                self.assertNotRegex(self.triggers, rf"te_pa_gen_ma_won_{movement}\b")
+        self.assertEqual(set(gen.ma_slot_types(self.plan)), set(self.plan.ma_keyed) - set(cfg.MA_NEVER_HOSTED)
+                         - set(cfg.MA_HOST_WAITS))
+        # te_pa_gen_ma_type_do keys the debug host's types by type, but the slot types, which it sends to the slot the
+        # record holds; each_type walks the same keys, then the slots
+        self.assertEqual(re.findall(r"is_political_movement_type = (\w+)", type_do), gen.ma_type_keys(self.plan))
+        self.assertEqual(sorted(gen.ma_type_keys(self.plan) + gen.ma_slot_types(self.plan)),
+                         sorted(gen.ma_debug_hosted(self.plan)))
+        self.assertIn("limit = { te_pa_gen_ma_slot_type = yes }", type_do)
+        self.assertEqual(re.findall(r"\$DO\$ = \{ MV = (\w+) \}", each), gen.ma_keys(self.plan))
 
-    def test_the_generator_refuses_a_cultural_or_religious_hosted_type(self):
-        for movement in cfg.MOVEMENT_MONEY_EXCLUDED:
+    def test_the_generator_refuses_a_guarded_or_unknown_hosted_type(self):
+        for movement in (*cfg.MA_NEVER_HOSTED, *cfg.MA_HOST_WAITS):
             with self.subTest(movement=movement), mock_hosted((movement,)):
                 with self.assertRaises(ValueError):
                     gen.render_ma_triggers(self.plan)
         with mock_hosted(("movement_no_such_type",)), self.assertRaises(ValueError):
             gen.render_ma_triggers(self.plan)
+        # a slot type is hosted through its slots (slice C)
+        for movement in gen.ma_slot_types(self.plan):
+            with self.subTest(movement=movement), mock_hosted((movement,)):
+                body = block(gen.render_ma_triggers(self.plan), "te_pa_gen_ma_listed_i1")
+                self.assertIn(f"var:te_pa_mai1_type ?= {self.plan.movement_index(movement)}", body)
 
     def test_hosted_reads_the_list_and_the_debug_switch_and_writes_no_empty_or(self):
         hosted = block(self.triggers, "te_pa_gen_ma_hosted")
         # organizations A2b: the labor movement is hosted on main (the owner, 2026-12-02: "Let's do it!"), the debug
         # switch's other types beside it
-        # slice B1: and the Vanguard or paramilitary's sixteen types
-        self.assertEqual(cfg.MA_HOSTED, ("movement_labor", *cfg.ORG_VANGUARD_B1))
+        # slice B1: and the Vanguard or paramilitary's sixteen types; slice C: and the National organization's eleven
+        self.assertEqual(cfg.MA_HOSTED, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_NATIONAL_C))
         listed = "".join(f"\t\tis_political_movement_type = {m}\n" for m in cfg.MA_HOSTED)
         self.assertTrue(hosted.startswith("\n\tOR = {\n" + listed + "\t\tAND = {\n\t\t\tte_pa_ma_debug_on > 0\n\t\t\tOR = {\n"))
         self.assertNotRegex(hosted, r"OR = \{\s*\}")

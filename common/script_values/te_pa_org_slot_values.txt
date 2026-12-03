@@ -1,0 +1,43 @@
+﻿# Private Actors: the identity slots (the organizations design § 14, slice C: docs/superpowers/specs/2026-12-01-pa-
+# organizations-design.md; docs/systems/mod_systems/private_actors.md § Organizations). The movements of the slot types
+# (those whose definition picks a culture or a religion for each movement: the cultural and religious minorities, the
+# slave revolts, the Hindu and Muslim nationalists) can be several in one country, so the four largest each hold a slot
+# (private_actors_config.ORG_SLOT_N), whose mirror is keyed by the slot (te_pa_mam_<field>_i<n>). The quarter's ranking
+# (te_pa_org_slots_rank, te_pa_org_slot_effects.txt) gives a free slot to the largest movement without one and lets the
+# largest challenge the smallest slotted one by these margins: so two movements of like size never swap, and a newly
+# slotted one is safe for a year (§ 8.4's pattern, and the owner's standing default against switching back and forth).
+
+# A challenger displaces a slotted organization when its support is at least this many times the other's...
+te_pa_org_slot_margin_mult = 1.25
+# ... and at least this much more (1 point of support)...
+te_pa_org_slot_margin_add = 0.01
+# ... at this many quarterly readings running (a waiting record, whose movement is gone, goes at the first)...
+te_pa_org_slot_readings = 2
+# ... once the slotted one has held its slot this many months (four quarters).
+te_pa_org_slot_hold_months = 12
+
+# Country scope, the ranking's challenge (te_pa_slot_tgt_sup: the support of the slot challenged at this reading, 0 for
+# a waiting record). The support a challenger needs: both margins at once (te_pa_org_slot_beats).
+te_pa_org_slot_need_mult = {
+	value = scope:te_pa_home.var:te_pa_slot_tgt_sup
+	multiply = te_pa_org_slot_margin_mult
+}
+te_pa_org_slot_need_add = {
+	value = scope:te_pa_home.var:te_pa_slot_tgt_sup
+	add = te_pa_org_slot_margin_add
+}
+# The month a slot taken at or before has been held four quarters.
+te_pa_org_slot_held_by = {
+	value = te_history_month_index
+	subtract = te_pa_org_slot_hold_months
+}
+# org_slots_largest's verdict (te_pa_org_selfcheck_slots_largest): the support the largest movement without a slot needs
+# to beat the smallest slotted one by both margins, from the verdict's own reading of it.
+te_pa_org_slot_sc_need_mult = {
+	value = global_var:te_pa_sc_org_big_min
+	multiply = te_pa_org_slot_margin_mult
+}
+te_pa_org_slot_sc_need_add = {
+	value = global_var:te_pa_sc_org_big_min
+	add = te_pa_org_slot_margin_add
+}
