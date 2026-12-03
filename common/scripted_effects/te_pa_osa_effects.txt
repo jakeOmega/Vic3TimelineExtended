@@ -1456,9 +1456,10 @@ te_pa_org_suspend = {
 # off, whose teardown let go), the movement frozen in its uprising or no longer an organization (3), no longer
 # Restrained (4), Protected Speech in force (5: vanilla lifts every suppression when it passes), the country no longer
 # an AI government (6) or its free authority below 0 (7: the pairing lets go there itself); and an arm whose country never
-# read it within two quarters (8: the country gone). The first version read any movement of the reading country that
-# held the pairing's mark (te_pa_sc_org_supp_month and _read): the markers are renamed (te_pa_sc_org_supp2_), so a game
-# that read it arms again. Fallback: drop the pairing (step 2) and leave suppression to vanilla's AI.
+# read it within two quarters (8: the country gone, or the rule off that long). The first version read any movement of
+# the reading country that held the pairing's mark (te_pa_sc_org_supp_month and _read): the markers are renamed
+# (te_pa_sc_org_supp2_), so a game that read it arms again. Fallback: drop the pairing (step 2) and leave suppression to
+# vanilla's AI.
 # Political movement scope, te_pa_org_ai_pair's suppression (scope:te_pa_home its country).
 te_pa_osa_selfcheck_suppress = {
 	if = {
@@ -1544,7 +1545,7 @@ te_pa_osa_selfcheck_suppress_read = {
 			has_global_variable = te_pa_sc_org_supp2_month
 			global_var:te_pa_sc_org_supp2_month < te_pa_osa_sc_supp_lapse
 		}
-		debug_log = "TE_SELF_CHECK NO_VERDICT org_ai_suppress why=8 type=[GetGlobalVariable('te_pa_sc_org_supp2_mvn').GetValue|0] (its country never read the arm within two quarters: the country gone; the next pairing arms it again) date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SELF_CHECK NO_VERDICT org_ai_suppress why=8 type=[GetGlobalVariable('te_pa_sc_org_supp2_mvn').GetValue|0] (its country never read the arm within two quarters: the country gone, or the rule off that long; the next pairing arms it again) date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_pa_osa_selfcheck_suppress_drop = yes
 	}
 }
