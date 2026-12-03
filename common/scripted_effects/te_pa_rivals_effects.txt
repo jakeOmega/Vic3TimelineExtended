@@ -460,6 +460,8 @@ te_pa_rv_clear = {
 	te_pa_rv_tally_drop = { H = press }
 	te_pa_rv_tally_drop = { H = town }
 	te_pa_rv_tally_drop = { H = lab }
+	# The year's pressure has a shown copy for the cartel alone (te_pa_rv_row_prep); the other rows copy the tally.
+	te_pa_drop = { VAR = te_pa_rv_cartel_in_shown }
 	te_pa_drop = { VAR = te_pa_rv_again }
 	te_pa_drop = { VAR = te_pa_rv_kind }
 	te_pa_drop = { VAR = te_pa_press_disc_month }
@@ -517,5 +519,4 @@ te_pa_rv_tally_drop = {
 	te_pa_drop = { VAR = te_pa_rv_$H$_p_shown }
 	te_pa_drop = { VAR = te_pa_rv_$H$_by_shown }
 	te_pa_drop = { VAR = te_pa_rv_$H$_by_mv_shown }
-	te_pa_drop = { VAR = te_pa_rv_$H$_in_shown }
 }

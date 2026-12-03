@@ -467,6 +467,14 @@
   "en": "Diplomatic Friction",
   "ru": "Дипломатическое трение"
  },
+ "te_jmap_tt_reach_bombers_subject_next": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
+  "ru": "#b [THIS.GetState.GetName]#!\\nВ зоне досягаемости ваших бомбардировщиков: область рядом с вашим зависимым государством #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#!."
+ },
+ "te_jmap_tt_reach_bombers_subject_region": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
+  "ru": "#b [THIS.GetState.GetName]#!\\nВ зоне досягаемости ваших бомбардировщиков: ваше зависимое государство #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#! владеет областью в стратегическом регионе #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!."
+ },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "ru": "Страна [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] наложила на страну [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] технологическое эмбарго."

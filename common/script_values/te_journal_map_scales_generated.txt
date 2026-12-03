@@ -6238,7 +6238,7 @@ te_jmap_tourism_factor = {
 }
 
 # Local Climate's penalty before any relief, percent of migration attraction (stored yearly), split at none.
-# Fitted to the world on each side of 0; before the first measure, -10.8 to 80.
+# Fitted to the world on each side of 0; before the first measure, -10 to 80.
 te_jmap_comfort_base_input = {
 	value = 0
 	if = {
@@ -6251,7 +6251,7 @@ te_jmap_comfort_base_input_neg = {
 	multiply = -1
 }
 te_jmap_comfort_base_lo = {
-	value = -10.8
+	value = -10
 	if = {
 		limit = { has_global_variable = te_jmap_rng_comfort_base_lo }
 		value = global_var:te_jmap_rng_comfort_base_lo
@@ -6754,7 +6754,7 @@ te_jmap_comfort_base_factor_upper = {
 }
 
 # Local Climate's penalty in force, after the relief its owner's technologies give (stored yearly), split at none, on Base Comfort's range.
-# Fitted to the world on each side of 0; before the first measure, -10.8 to 80.
+# Fitted to the world on each side of 0; before the first measure, -10 to 80.
 te_jmap_comfort_input = {
 	value = 0
 	if = {

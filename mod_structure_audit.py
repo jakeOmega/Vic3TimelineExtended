@@ -33,7 +33,7 @@ Suppression (INJECT only): inline `# REVIEWED YYYY-MM-DD: rationale` on the
 are unambiguously bugs in the source.
 
 A reload runs it (`regenerate`). From the command line it prints the report;
-`--strict` exits 1 on an unreviewed flag.
+`--strict` (CI) exits 1 on an unreviewed flag.
 """
 import os
 import re
@@ -395,18 +395,20 @@ def main(argv=None) -> int:
     from path_constants import mod_path
 
     def run(args) -> AuditResult:
-        from mod_state import ModState
-        # base_game_paths / mod_paths live in mod_state_script, not path_constants
-        # (path_constants only exports the root paths). Importing them from
-        # path_constants raised ImportError, so this CLI never ran.
-        from mod_state_script import base_game_paths, mod_paths
-        ms = ModState(base_game_paths, mod_paths)
+        import mod_state_server
+        # Vanilla from where a server load takes it: the vanilla_parsed/
+        # snapshot without a game install, as in CI (#2296). The silent-INJECT
+        # check needs vanilla's names; a bare ModState(base_game_paths, ...)
+        # has none there, and every INJECT into a vanilla entity the mod also
+        # declares bare read as mod-only.
+        ms = mod_state_server.cli_mod_state()
         if not any(getattr(p, "data", None) for p in ms.base_parsers.values()):
             print(
-                "WARNING: no vanilla data parsed (is base_game_path configured?). "
-                "The silent-INJECT check needs the vanilla name index; without it "
-                "every INJECT into a vanilla entity that the mod also declares "
-                "bare will be misreported as mod-only.",
+                "WARNING: no vanilla data loaded (no game files and no "
+                "vanilla_parsed/ snapshot). The silent-INJECT check needs the "
+                "vanilla name index; without it every INJECT into a vanilla "
+                "entity that the mod also declares bare will be misreported as "
+                "mod-only.",
                 file=sys.stderr,
             )
         return audit(ms, mod_path=mod_path)

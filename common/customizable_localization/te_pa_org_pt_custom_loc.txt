@@ -70,8 +70,9 @@ te_pa_org_ask_cn = {
 # Why the government answered an organization's petition as it did (te_pa_l_why; te_pa_org_pt_answered writes it):
 # nothing for a player's own answer; 1 its posture's default, 5 the governing groups' stance on the law, 17 a Demand
 # withheld (a law the government would not enact now), 300 its group's place in government (Recognition), 301 what
-# accepting would cost (Terms). Its own, not the firms' te_pa_ledger_why, whose other reasons name firms.
-te_pa_org_why_c = {
+# accepting would cost (Terms). Its own, not the firms' te_pa_ledger_why, whose other reasons name firms, nor the stage
+# lines' te_pa_org_why_c (te_pa_custom_loc.txt), whose codes mean other things: lines 397 to 399 read it (#2296).
+te_pa_org_pt_why_c = {
 	type = container
 	random_valid = no
 	text = {

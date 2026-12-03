@@ -5,7 +5,9 @@
 # te_climate_penalty: the percent of its migration attraction a state loses (local_climate_discomfort,
 # state_migration_pull_mult). Four terms only cost; winter's mildness and its sunshine are signed, so a
 # mild-wintered or sunny state with little else against it gains (te_climate_bonus, local_climate_amenity;
-# § 12, § 13). A region with no row reads 0. The constants are the
+# § 12, § 13). Relief closes each term's gap to its best, not to 0: no cost for the four, the largest draw
+# for winter and sunshine, so no technology lowers comfort and a country holding them all reads the best
+# climate's draw, 10%, in every state (owner, 2026-12-03; § 14). A region with no row reads 0. The constants are the
 # calibration's (§ 11.4); scripts/analysis/local_climate_calibration.py mirrors this file and prints
 # its anchor table, and test_local_climate_comfort.py pins the anchors' targets. Change a constant
 # here and rerun both.
@@ -16,13 +18,17 @@
 #   heat    = (a x + b x^2) x (1 - heat relief)
 #   winter' = winter + winter warming
 #   cold    = max(0, C0 - winter') x cold weight x (1 - cold relief)
-#   winter  = (max(0, N - winter') - max(0, min(winter', M) - N) x summer share) x per degree
-#             x (1 - winter relief)                                    negative: a bonus
+#   winter raw = (max(0, N - winter') - max(0, min(winter', M) - N) x summer share) x per degree
+#             negative: a bonus
+#   winter  = winter raw x (1 - winter relief) - per degree x (M - N) x winter relief
 #   summer share = max(0, 1 - raw heat / K): a hot summer cancels a mild winter's draw
 #   dry     = W x aridity x (1 - water relief)
 #   disease = D x malaria x (1 - disease relief)
-#   sun     = (max(0, S0 - sun) - max(0, min(sun, S1) - S0) x summer share) x per hour
-#             x (1 - sun relief)                                       negative: a bonus
+#   sun raw = (max(0, S0 - sun) - max(0, min(sun, S1) - S0) x summer share) x per hour
+#             negative: a bonus
+#   sun     = sun raw x (1 - sun relief) - per hour x (S1 - S0) x sun relief
+#   (each term after relief r is raw x (1 - r) + best x r: best 0 for the four costs, and minus the
+#   largest draw for winter and sunshine, § 14)
 #   penalty = min(P_max, heat + cold + winter + dry + disease + sun)
 
 # Tuning constants (§ 11.4), in percent of migration attraction.
@@ -41,8 +47,8 @@ te_climate_malaria_per_class = 5 # D: per malaria class (1 seasonal or local, 2 
 te_climate_penalty_max = 80 # P_max: climate alone never takes all of a state's pull; a boom's jobs can still draw people
 # Winter sunshine (§ 13): the mean daily hours of sun in the three months around the winter solstice.
 te_climate_sun_neutral = 2.4 # S0: London's (the same satellite estimate as every row), which neither costs nor draws
-te_climate_sun_full = 6 # S1: winters sunnier than this draw no more, so the bonus is at most 3.6
-te_climate_sun_per_hour = 1 # per hour of winter sun from S0: Denver's 5.5 h draws 3.1, Bergen's 1.3 h costs 1.1
+te_climate_sun_full = 5.2 # S1: winters sunnier than this draw no more, so the bonus is at most 2.8 and the best climate draws 10 (7.2 + 2.8; owner, 2026-12-03)
+te_climate_sun_per_hour = 1 # per hour of winter sun from S0: Denver's 5.5 h draws 2.8, Bergen's 1.3 h costs 1.1
 # Winter warming's amplification by latitude (§ 6, § 11.3): 1 up to the low latitude, rising in a straight
 # line to the maximum at the Arctic (or Antarctic) Circle and beyond, as observed warming runs. Arctic
 # amplification is a cold-season effect, so the hot days take the world's warming as it is.
@@ -242,7 +248,28 @@ te_climate_sun_raw = {
 	subtract = te_climate_sun_bright
 }
 
-# Each term after relief: what the state panel shows, term by term.
+# The largest draw each signed term can give: a winter of te_climate_winter_mild or milder, and
+# te_climate_sun_full hours of sun or more, with a summer that doesn't cancel them. Relief closes each term's
+# gap to minus this (§ 14), so the best climate's draw, their sum, is where every state ends.
+te_climate_winter_draw_max = {
+	value = te_climate_winter_mild
+	subtract = te_climate_winter_neutral
+	multiply = te_climate_winter_per_degree
+}
+te_climate_sun_draw_max = {
+	value = te_climate_sun_full
+	subtract = te_climate_sun_neutral
+	multiply = te_climate_sun_per_hour
+}
+# The best climate's draw, 10: the tooltips quote it.
+te_climate_comfort_best = {
+	value = te_climate_winter_draw_max
+	add = te_climate_sun_draw_max
+}
+
+# Each term after relief: what the state panel shows, term by term. Relief closes its share of the gap
+# between the raw term and the term's best (§ 14). For the four costs the best is 0, so that is the raw
+# term times one less the relief.
 te_climate_heat_term = {
 	value = te_climate_heat_raw
 	multiply = {
@@ -257,11 +284,17 @@ te_climate_cold_term = {
 		subtract = te_climate_relief_cold
 	}
 }
+# Winter's and sunshine's best is their largest draw, so relief eases a harsh or gloomy winter's cost and adds
+# to a mild or sunny one's draw alike. A term is never below its best, so relief only ever raises comfort.
 te_climate_winter_term = {
 	value = te_climate_winter_raw
 	multiply = {
 		value = 1
 		subtract = te_climate_relief_winter
+	}
+	subtract = {
+		value = te_climate_winter_draw_max
+		multiply = te_climate_relief_winter
 	}
 }
 te_climate_dry_term = {
@@ -284,12 +317,15 @@ te_climate_sun_term = {
 		value = 1
 		subtract = te_climate_relief_sun
 	}
+	subtract = {
+		value = te_climate_sun_draw_max
+		multiply = te_climate_relief_sun
+	}
 }
 
 # The comfort penalty, at most te_climate_penalty_max. Negative only through a mild winter and a sunny one,
-# so never below minus te_climate_winter_per_degree x (te_climate_winter_mild - te_climate_winter_neutral)
-# less te_climate_sun_per_hour x (te_climate_sun_full - te_climate_sun_neutral). A region with no row reads
-# 0 whatever the warming.
+# so never below minus te_climate_comfort_best, which every state with a row reads once all six reliefs are
+# whole. A region with no row reads 0 whatever the warming.
 te_climate_penalty = {
 	value = 0
 	if = {

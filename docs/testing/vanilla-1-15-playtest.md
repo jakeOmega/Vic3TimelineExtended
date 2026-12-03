@@ -543,21 +543,38 @@ From the prep doc's § 7.1 shortlist and § 4.11. Thresholds here are first gues
 - **`enact_law` on six event options (#1443; C20's `enact_law` part).** `cultural_hegemony.16.a`,
   `extra_law_events.36.b`, `decolonization_events.75.a` and `.c`, `te_judiciary_events.5.a` and `te_peg.3.b` pass their
   law with `enact_law` through `te_enact_law_checked` (`common/scripted_effects/te_enact_law_effects.txt`) where they
-  used `activate_law`. What a player should see: the law passes the day the option is picked, as before, and now as a
+  used `activate_law` (and, written for it, `te_demog_wave.11.a` and `.b`, #2234). What a player should see: the law passes the day the option is picked, as before, and now as a
   successful enactment, with the interest-group approval and the movement loyalists vanilla gives one (the engine
   docs' words: "with on_enact, movement loyalists and interest group approval"). A hidden check a day on
-  (`te_enact_law.1`, or `.2` when an enactment was already running; both run `te_enact_law_check`) logs one line per
+  (`te_enact_law.1`, or `.2` when an enactment was already running; both run `te_enact_law_check`; `.3`, for a country
+  in a civil war at the call, only repairs) logs one line per
   verdict in `debug.log`, once a game: `TE_SELF_CHECK OK|BROKEN enact_law`, with the law, the country,
   `enacting_before` (1 if the country was enacting a law when the option was picked) and, on OK, `enacting_now`. Judged only for a country that did not already hold the
-  law. **OK:** the law is in force; with `enacting_before=1`, `enacting_now=1` means the enactment already running
+  law and is in no civil war, at the call or a day on (`te_enact_law_in_civil_war`: an uprising, or a country an
+  uprising still stands against; #2301). **OK:** the law is in force; with `enacting_before=1`, `enacting_now=1` means the enactment already running
   survived and `enacting_now=0` means `enact_law` ended it. **BROKEN `started=yes`:** `enact_law` started an
   enactment rather than passing the law; the check cancelled it and activated the law. **BROKEN `started=no`:**
   `enact_law` did nothing, as it would if it reads the law's `can_enact`; the check activated the law. Either BROKEN
   leaves play as it was before #1443, a day late. Fallback for either: `activate_law` back at the six call sites (the
-  parent of #1443's commit), and delete `te_enact_law_effects.txt`, `events/te_enact_law_events.txt` and
-  `te_enact_law_values.txt`. Record the answer in `docs/audits/vanilla_1_15_prep.md` § 2, C20, and in
+  parent of #1443's commit), and delete `te_enact_law_effects.txt`, `events/te_enact_law_events.txt`,
+  `te_enact_law_triggers.txt` and `te_enact_law_values.txt`. Record the answer in `docs/audits/vanilla_1_15_prep.md` § 2, C20, and in
   `scripting_best_practices.md`. These options are rare (a hegemon's pressure, a backlash, a war of independence, a
   court-packing, a suspended peg), so the first verdict may take more than one game.
+  **2026-12-02: BROKEN `started=no` on a degenerate input** (1.15.3, the owner's game, 23 January 2002):
+  `law=Interventionism country=Aotearoan Uprising enacting_before=0`, from `extra_law_events.36.b` on New South
+  Wales' secession on its first day (`TE_CIVIL_WAR: New South Wales faces an uprising` three seconds earlier). Vanilla
+  refuses a country in a civil war an enactment (`LAW_IS_CIVIL_WAR`, "Cannot do this while in Civil War!"), so the
+  line can't tell "`enact_law` does nothing" from "`enact_law` does nothing in a civil war", and the fallback does not
+  follow from it. Excluded since (#2301): a country in a civil war gets the repair and no verdict, and the markers are
+  `te_sc_enact_law_ok_v2` / `_broken_v2`, so a game that logged this line can still log a normal country's verdict.
+  **Awaiting a normal country's verdict.** The same issue keeps the backlash `extra_law_events.36` (Societal Tremors)
+  off uprisings: an uprising is given its origin's laws, each firing `on_law_activated`, and this one, risen from a
+  single-party council republic (exempt), read an inherited Cooperative Ownership or Command Economy as its own and
+  reversed it. The trigger's `is_revolutionary` / `is_secessionist` are taken to hold while those laws are copied, as
+  vanilla's own law `on_activate` assumes (`00_distribution_of_power.txt`, "Revolter tags are handled a different
+  way"). To check: when a revolution or secession rises from a country holding one of the five radical laws, no
+  Societal Tremors reaches the rebels (play on as them, or read the rebels' laws in a save from that week: the origin's radical
+  law is still in force, not Interventionism, Homesteading, Freedom of Conscience or Traditional Family Structure).
 
 ## 1.15.1 hotfix (2026-11-11)
 
