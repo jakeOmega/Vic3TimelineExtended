@@ -187,10 +187,14 @@ READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum"}
 
 
 class GateTest(unittest.TestCase):
-    def test_org_built_is_labor_and_the_gate_names_it_alone(self):
-        self.assertEqual(cfg.ORG_BUILT, ("movement_labor",))
-        self.assertEqual(re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_org_built")).strip(),
-                         "is_political_movement_type = movement_labor")
+    def test_org_built_is_labor_and_the_vanguard_and_the_gate_names_them_alone(self):
+        # slice B1: the Union and the Vanguard or paramilitary's sixteen types (the cultural majority's waits for B2)
+        self.assertEqual(cfg.ORG_BUILT, ("movement_labor", *cfg.ORG_VANGUARD_B1))
+        self.assertEqual(len(cfg.ORG_VANGUARD_B1), 16)
+        self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "vanguard" for m in cfg.ORG_VANGUARD_B1))
+        self.assertNotIn("movement_cultural_majority", cfg.ORG_BUILT)
+        gate = re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_org_built")).strip()
+        self.assertEqual(sorted(re.findall(r"is_political_movement_type = (\w+)", gate)), sorted(cfg.ORG_BUILT))
 
     def test_every_call_from_outside_is_gated_or_guarded(self):
         defined = set()
@@ -688,8 +692,8 @@ class UprisingTest(unittest.TestCase):
         self.assertIn("TE_SELF_CHECK OK org_cw_type", start)
         self.assertIn("TE_SELF_CHECK BROKEN org_cw_type", start)
         self.assertIn("te_pa_gen_org_built_cw_type = yes", start)
-        self.assertEqual(re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_org_built_cw_type")).strip(),
-                         "var:te_cw_type ?= movement_type:movement_labor")
+        cw_type = re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_org_built_cw_type")).strip()
+        self.assertEqual(sorted(re.findall(r"var:te_cw_type \?= movement_type:(\w+)", cw_type)), sorted(cfg.ORG_BUILT))
         core = text("common/scripted_effects/te_pa_core_effects.txt")
         self.assertIn("te_pa_org_took_power_note = yes", core)
         self.assertNotIn("te_pa_org_selfcheck_took_none", core + text(ORG_EFFECTS))
@@ -949,11 +953,11 @@ class StageSetTest(unittest.TestCase):
 FROZEN_PARTS = [
     "Labor Assembly", "Workers' Alliance", "Trades Council", "Trades Confederation", "Union of Trades",
     "Workers' Defense Corps", "Workers' Guards", "Workers' Self-Defense",
-    "League", "Party", "Revolutionary Committee", "Workers' Vanguard", "People's Brigades", "Fighting Detachments",
+    "League", "Circle", "Revolutionary Committee", "Workers' Vanguard", "People's Brigades", "Fighting Detachments",
     "Combat Organization",
-    "Patriotic League", "Veterans' Association", "Defense League", "Order", "Volunteer Corps", "Volunteer Legions",
+    "Patriotic League", "Veterans' Association", "Defense Union", "Order", "Volunteer Corps", "Volunteer Legions",
     "Patriotic Militia",
-    "Circles", "Committee", "Society", "League", "Volunteers", "Partisans",
+    "Circles", "Committee", "Society", "League", "Volunteer Bands", "Partisans",
     "National Union", "People's Council", "Association", "Rights League", "National Assembly", "Volunteer Army",
     "Liberation Army", "Freedom Fighters",
     "League", "Society", "Association", "Union", "Defense Corps",

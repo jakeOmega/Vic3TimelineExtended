@@ -107337,6 +107337,33 @@ te_pa_gen_org_name_draw = {
 			1 = { set_variable = { name = te_pa_org_name value = 5 } }  # Union of Trades
 		}
 	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 1 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_name value = 9 } }  # League
+			1 = { set_variable = { name = te_pa_org_name value = 10 } }  # Circle
+			1 = { set_variable = { name = te_pa_org_name value = 11 } }  # Revolutionary Committee
+			1 = { set_variable = { name = te_pa_org_name value = 12 } }  # Workers' Vanguard
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 2 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_name value = 16 } }  # Patriotic League
+			1 = { set_variable = { name = te_pa_org_name value = 17 } }  # Veterans' Association
+			1 = { set_variable = { name = te_pa_org_name value = 18 } }  # Defense Union
+			1 = { set_variable = { name = te_pa_org_name value = 19 } }  # Order
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 3 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_name value = 23 } }  # Circles
+			1 = { set_variable = { name = te_pa_org_name value = 24 } }  # Committee
+			1 = { set_variable = { name = te_pa_org_name value = 25 } }  # Society
+			1 = { set_variable = { name = te_pa_org_name value = 26 } }  # League
+		}
+	}
 }
 
 # Scope: a political movement, an organization, the first time it reaches Armed (te_pa_org_stage_set). Its
@@ -107350,6 +107377,29 @@ te_pa_gen_org_wing_draw = {
 			1 = { set_variable = { name = te_pa_org_wing value = 6 } }  # Workers' Defense Corps
 			1 = { trigger = { game_date >= 1900.1.1 } set_variable = { name = te_pa_org_wing value = 7 } }  # Workers' Guards
 			1 = { set_variable = { name = te_pa_org_wing value = 8 } }  # Workers' Self-Defense
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 1 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_wing value = 13 } }  # People's Brigades
+			1 = { set_variable = { name = te_pa_org_wing value = 14 } }  # Fighting Detachments
+			1 = { set_variable = { name = te_pa_org_wing value = 15 } }  # Combat Organization
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 2 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_wing value = 20 } }  # Volunteer Corps
+			1 = { set_variable = { name = te_pa_org_wing value = 21 } }  # Volunteer Legions
+			1 = { set_variable = { name = te_pa_org_wing value = 22 } }  # Patriotic Militia
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 3 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_wing value = 27 } }  # Volunteer Bands
+			1 = { set_variable = { name = te_pa_org_wing value = 28 } }  # Partisans
 		}
 	}
 }

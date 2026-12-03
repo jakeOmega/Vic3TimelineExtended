@@ -164,7 +164,8 @@ MOVEMENT_MONEY_EXCLUDED = (
 # The movement types that host a movement actor (the chassis design § 7.1,
 # docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): a political movement of one of these types holds a
 # Private Actors record of its own (S4's attach). movement_labor since the organizations' slice A2b (the owner,
-# 2026-12-02: "Let's do it!"): a labor movement is represented by its Union in every country where it has formed. The
+# 2026-12-02: "Let's do it!"): a labor movement is represented by its Union in every country where it has formed; the
+# types of ORG_VANGUARD_B1 since slice B1. The
 # generated trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1
 # it takes every type the generator knows as well. Never a type of MOVEMENT_MONEY_EXCLUDED (the owner's standing rule: no
 # mechanic that targets a culture or a religion), in play or in debug; test_gen_private_actors.py fails on one. Never a
@@ -174,7 +175,16 @@ MOVEMENT_MONEY_EXCLUDED = (
 # one movement of such a type and the mirror is keyed by type alone: such types need a key by culture or religion,
 # which the organizations design (docs/superpowers/specs/2026-12-01-pa-organizations-design.md) will give. The
 # generator refuses a type here that te_pa_gen_ma_type_do does not know.
-MA_HOSTED: tuple = ("movement_labor",)
+# Slice B1 (the organizations design § 18 B): the Vanguard or paramilitary's sixteen types, its Vanguard, Paramilitary
+# and Legitimist flavors; the cultural majority's Supremacist organization waits for slice B2, with the attack on
+# civilians it carries (§ 13.3, MA_HOST_WAITS).
+ORG_VANGUARD_B1: tuple = (
+    "movement_socialist", "movement_communist", "movement_anarchist", "movement_nihilist",
+    "movement_fascist", "movement_anti_communist", "movement_reactionary", "movement_pro_slavery",
+    "movement_royalist_absolutist", "movement_legitimist", "movement_orleanist", "movement_bonapartist",
+    "movement_carlist", "movement_miguelist", "movement_tokugawa_loyalist", "movement_meiji_restorationist",
+)
+MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1)
 
 # A movement actor's record outlasts its host (the chassis S4, design § 7.4). While the movement lives the record is on
 # it; the country keeps a copy of its lasting state, the mirror, in country variables keyed by the type's key
@@ -591,10 +601,10 @@ ORG_REGICIDE = (
 )
 
 # The types the organizations' logic runs for (§ 21.3: te_pa_gen_org_built), a slice at a time: A the Union; B the
-# Vanguard or paramilitary's 17; C the National organization's 11; D the Reform league's 15; E the pan-religious type. A
-# type hosted outside it (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy,
-# stage, holding or name.
-ORG_BUILT: tuple = ("movement_labor",)
+# Vanguard or paramilitary's 17 (B1's sixteen, ORG_VANGUARD_B1; B2 the cultural majority's); C the National
+# organization's 11; D the Reform league's 15; E the pan-religious type. A type hosted outside it (under the debug
+# switch every hostable type is hosted) is a bare movement actor: no militancy, stage, holding or name.
+ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1)
 # The hosting guard (§ 21.3), in place of the firms' movement-money list (MOVEMENT_MONEY_EXCLUDED, which stays the firms'
 # list, so firms never fund the supremacist movement): a type never hosted, in play or in debug. The state church's
 # movement has no organization (§ 7.3).
@@ -603,7 +613,8 @@ MA_NEVER_HOSTED: tuple = ("movement_religious_majority",)
 # hardest case, and waits for slice B, after the identity audit has merged (§ 7.3). The types a country can hold more
 # than one movement of (a culture or a religion picked for each: Plan.ma_keyed) are not hosted by type at all; slice C
 # hosts them through the identity slots (§ 14).
-MA_HOST_WAITS = {"movement_cultural_majority": "slice B (§ 7.3): hosted by type once the identity audit has merged"}
+MA_HOST_WAITS = {"movement_cultural_majority": ("slice B2 (§ 7.3, § 13.3): hosted by type with the attack on civilians "
+                                                "its Supremacist organization carries")}
 
 
 @dataclass(frozen=True)
@@ -640,7 +651,9 @@ ORG_NAME_PARTS: tuple = (
     OrgNamePart("Workers' Self-Defense", "union", None, "adj", wing=True),
     # 9-15 the Vanguard (slice B)
     OrgNamePart("League", "vanguard", "vanguard", "adj_short"),
-    OrgNamePart("Party", "vanguard", "vanguard", "adj_short"),
+    # the design's "Party" rendered "<Adj> Communist Party" and "<Adj> Socialist Party", real parties of many
+    # countries (the deny-list test, slice B1): changed before any save stored the number
+    OrgNamePart("Circle", "vanguard", "vanguard", "adj_short"),
     OrgNamePart("Revolutionary Committee", "vanguard", "vanguard", "adj"),
     OrgNamePart("Workers' Vanguard", "vanguard", "vanguard", "adj"),
     OrgNamePart("People's Brigades", "vanguard", "vanguard", "adj", wing=True),
@@ -649,7 +662,9 @@ ORG_NAME_PARTS: tuple = (
     # 16-22 the Paramilitary (slice B)
     OrgNamePart("Patriotic League", "vanguard", "paramilitary", "adj"),
     OrgNamePart("Veterans' Association", "vanguard", "paramilitary", "adj"),
-    OrgNamePart("Defense League", "vanguard", "paramilitary", "adj_short"),
+    # the design's "Defense League" rendered "Estonian <short> Defense League", the Estonian Defence League's words
+    # and one more (slice B1)
+    OrgNamePart("Defense Union", "vanguard", "paramilitary", "adj_short"),
     OrgNamePart("Order", "vanguard", "paramilitary", "adj_short"),
     OrgNamePart("Volunteer Corps", "vanguard", "paramilitary", "adj", wing=True),
     OrgNamePart("Volunteer Legions", "vanguard", "paramilitary", "adj", wing=True),
@@ -659,8 +674,12 @@ ORG_NAME_PARTS: tuple = (
     OrgNamePart("Committee", "vanguard", "legitimist", "adj_short"),
     OrgNamePart("Society", "vanguard", "legitimist", "adj_short"),
     OrgNamePart("League", "vanguard", "legitimist", "adj_short"),
-    OrgNamePart("Volunteers", "vanguard", "legitimist", "short", wing=True),
-    OrgNamePart("Partisans", "vanguard", "legitimist", "short", wing=True),
+    # the design's § 12.3 template for the flavor, [Adj] <short> <part> ("French Bonapartist Volunteers"): the
+    # widgets put the country's adjective before every built part (org_check); changed from "short" in slice B1,
+    # before any save stored the number
+    # "Volunteers" rendered "Irish <short> Volunteers", the Irish Volunteers' words and one more (slice B1)
+    OrgNamePart("Volunteer Bands", "vanguard", "legitimist", "adj_short", wing=True),
+    OrgNamePart("Partisans", "vanguard", "legitimist", "adj_short", wing=True),
     # 29-36 the National organization (slice C)
     OrgNamePart("National Union", "national", None, "who"),
     OrgNamePart("People's Council", "national", None, "who"),
@@ -693,6 +712,52 @@ ORG_SHORT_NAMES = {"movement_carlist": "Carlist", "movement_miguelist": "Migueli
 ORG_DEMAND_LAWS: tuple = (
     "law_worker_protections", "law_compulsory_primary_school", "law_right_to_associate", "law_factory_councils",
     "law_pro_labor_ministry_of_labor",
+    # Slice B's (the Vanguard or paramilitary's sixteen hosted types, the cultural majority's waiting for slice B2): each
+    # law its type's own movement ideology strongly approves, then each it approves, in ORG_ARCHETYPE's order, less the
+    # laws already listed and every law of a group that acts by kind of people: the identity audit's (pa_identity_audit
+    # docs/engine/pa_identity_report.md, "Law groups that act by kind of people": citizenship, church and state,
+    # slavery, minority rights, language policy, state power, bodily autonomy, genetic rights, human augmentation, caste
+    # hegemony, colonization, the Edo system) and the mod's LGBTQ rights (Active Persecution, Legal Limbo). A
+    # government's grant is a pledge to enact the law (§ 10.4), so no organization asks the state to pledge an act by
+    # kind of people (§ 13.1); a movement whose most desired law is one of those declares no Demand and its aim passes
+    # to its next verb (§ 21.5). ORG_DEMAND_KIND_GROUPS holds the groups, test_pa_org_pt.py the rule.
+    "law_automation_dividend", "law_statutory_courts", "law_command_cooperative_economy",
+    "law_publicly_funded_elections", "law_revolutionary_guard", "law_national_ai_licensing",
+    "law_state_ai_monopoly", "law_international_ai_oversight", "law_open_weights", "law_robot_tax",
+    "law_human_labor_quotas", "law_local_police", "law_elected_bureaucrats", "law_communal_administration",
+    "law_regulated_utilities", "law_state_sponsored_family_planning", "law_donation_limits",
+    "law_equal_inheritance", "law_state_universal_heir", "law_council_republic", "law_liquid_democracy",
+    "law_universal_suffrage", "law_national_militia", "law_command_economy", "law_cooperative_ownership",
+    "law_graduated_taxation", "law_executive_tribunals", "law_communal_child_rearing", "law_open_source_innovation",
+    "law_algorithmic_jurisprudence", "law_no_ip_protection", "law_state_intellectual_property",
+    "law_labour_suffrage", "law_rehabilitation_focused_criminal_justice", "law_direct_democracy", "law_anarchy",
+    "law_protected_speech", "law_restorative_justice", "law_no_ministry_of_thought_control",
+    "law_no_ministry_of_propaganda", "law_no_police", "law_right_of_assembly", "law_no_ministry_of_religion",
+    "law_penal_labor_camps", "law_pro_natalist_subsidies", "law_population_control_measures",
+    "law_state_controlled_internet", "law_directed_credit_development_banks", "law_ministry_of_propaganda",
+    "law_corporate_state", "law_single_party_state", "law_mass_conscription", "law_militarized_police",
+    "law_outlawed_dissent", "law_punishment_focused_criminal_justice", "law_dirigisme",
+    "law_traditional_family_structure", "law_universal_banking_light_prudence", "law_state_owned_banking",
+    "law_unregulated_donations", "law_social_monarchy", "law_autocracy", "law_professional_army",
+    "law_dedicated_police", "law_oligarchy", "law_presidential_republic", "law_parliamentary_republic",
+    "law_census_voting", "law_contracted_administration", "law_no_home_affairs", "law_interventionism",
+    "law_anti_strike_laws", "law_ministry_of_intelligence_and_security", "law_migration_controls",
+    "law_no_ministry_of_refugee_affairs", "law_pro_capital_ministry_of_labor", "law_ministry_of_culture",
+    "law_unrestricted_extraction", "law_no_ministry_of_the_environment", "law_state_secrets", "law_monarchy",
+    "law_theocracy", "law_closed_borders", "law_private_policing", "law_landed_voting",
+    "law_hereditary_bureaucrats", "law_military_bureaucrats", "law_appointed_bureaucrats", "law_traditionalism",
+    "law_primogeniture", "law_censorship", "law_guild_system", "law_laissez_faire", "law_free_trade",
+    "law_partible", "law_wealth_voting", "law_combination_acts", "law_auxiliary_fleet", "law_professional_navy",
+    "law_diplomatic_navy", "law_corporatized_unions", "law_agrarianism", "law_peasant_levies",
+    "law_littoral_defense", "law_merchant_navy", "law_secret_police", "law_jeune_ecole", "law_isolationism",
+)
+# The law groups no Demand may name (ORG_DEMAND_LAWS' comment): the identity audit's groups that act by kind of people,
+# and the mod's LGBTQ rights.
+ORG_DEMAND_KIND_GROUPS: tuple = (
+    "lawgroup_bodily_autonomy", "lawgroup_caste_hegemony", "lawgroup_church_and_state", "lawgroup_citizenship",
+    "lawgroup_colonization", "lawgroup_edo_social_system", "lawgroup_genetic_rights", "lawgroup_human_augmentation",
+    "lawgroup_language_policy", "lawgroup_minority_rights", "lawgroup_slavery", "lawgroup_state_power",
+    "lawgroup_LGBTQ_rights",
 )
 
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
