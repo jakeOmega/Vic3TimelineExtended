@@ -67,6 +67,10 @@
   "en": "Space Race",
   "es": "Carrera espacial"
  },
+ "rule_te_batch_investment_rule": {
+  "en": "Batched Private Investment",
+  "es": "Inversión privada por lotes"
+ },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "es": "Cupos de principios del bloque de poder"
@@ -92,16 +96,16 @@
   "es": "Culturas híbridas"
  },
  "setting_assimilation_cultures_hybrid_desc": {
-  "en": "A [concept_pop] living among a people of another heritage group takes up their language and keeps its heritage, in a hybrid culture such as $hc_anglophone_african$. It joins the majority only where the $lawgroup_bodily_autonomy$ law in force allows it. A game begun before these cultures were added plays as $setting_assimilation_cultures_unrestricted$.",
-  "es": "Un [concept_pop|l] que vive entre un pueblo de otro grupo de herencia adopta su idioma y conserva su herencia, en una cultura híbrida como $hc_anglophone_african$. Solo se une a la mayoría donde lo permite la ley $lawgroup_bodily_autonomy$ en vigor. Una partida iniciada antes de que se añadieran estas culturas se juega como $setting_assimilation_cultures_unrestricted$."
+  "en": "A [concept_pop] of another heritage group takes up the majority's language and keeps its heritage, in a hybrid culture such as $hc_anglophone_african$. It joins the majority only if a $lawgroup_bodily_autonomy$ law allows it, or if its [concept_culture] shares a homeland you hold with a primary culture of a neighboring heritage group.",
+  "es": "Un [concept_pop|l] de otro grupo de herencia adopta el idioma de la mayoría y conserva su herencia, en una cultura híbrida como $hc_anglophone_african$. Solo se une a la mayoría si lo permite una ley $lawgroup_bodily_autonomy$, o si su [concept_culture|l] comparte con una cultura primaria de un grupo de herencia vecino una patria que controlas."
  },
  "setting_assimilation_cultures_none": {
   "en": "None",
   "es": "Ninguna"
  },
  "setting_assimilation_cultures_none_desc": {
-  "en": "No [concept_pop] joins a [concept_culture] of another heritage group, and no hybrid cultures form, unless the $lawgroup_bodily_autonomy$ law in force allows it. Within a heritage group pops assimilate as before. Hybrid pops from another setting stay as they are.",
-  "es": "Ningún [concept_pop|l] se une a una [concept_culture|l] de otro grupo de herencia, y no se forman culturas híbridas, salvo que lo permita la ley $lawgroup_bodily_autonomy$ en vigor. Dentro de un grupo de herencia, los colectivos se asimilan como antes. Los colectivos híbridos de otro ajuste se quedan como están."
+  "en": "No hybrid cultures form, and no [concept_pop] joins a [concept_culture] of another heritage group unless a $lawgroup_bodily_autonomy$ law allows it or the two are of neighboring heritage groups and share a homeland you hold. Within a heritage group pops assimilate as before. Hybrid pops from another setting stay as they are.",
+  "es": "No se forman culturas híbridas, y ningún [concept_pop|l] se une a una [concept_culture|l] de otro grupo de herencia salvo que lo permita una ley $lawgroup_bodily_autonomy$ o que ambas sean de grupos de herencia vecinos y compartan una patria que controlas. Dentro de un grupo de herencia, los colectivos se asimilan como antes. Los colectivos híbridos de otro ajuste se quedan como están."
  },
  "setting_assimilation_cultures_unrestricted": {
   "en": "Unrestricted",
@@ -447,6 +451,22 @@
   "en": "The [concept_space_race] journal entries are active. [Concept('concept_great_power', 'Great powers')] and [Concept('concept_major_power', 'major powers')] race through milestones from suborbital flight to interstellar probes, at a pace their funding sets. A colony stays with the power that founded it.",
   "es": "Las anotaciones en el diario de la [concept_space_race|l] están activas. Las [Concept('concept_great_power', 'grandes potencias')] y las [Concept('concept_major_power', 'potencias importantes')] compiten por hitos, del vuelo suborbital a las sondas interestelares, a un ritmo que marca su financiación. Una colonia sigue en manos de la potencia que la fundó."
  },
+ "setting_te_batch_investment_disabled": {
+  "en": "Batched Investment Disabled",
+  "es": "Inversión por lotes desactivada"
+ },
+ "setting_te_batch_investment_disabled_desc": {
+  "en": "Investors always queue one building level at a time, as in the base game. In a very large late-game economy each week then takes longer to work out. Turned off mid-game, it applies at once.",
+  "es": "Los inversores siempre ponen en cola un nivel de edificio cada vez, como en el juego base. En una economía muy grande de fase tardía, cada semana tarda entonces más en calcularse. Si se desactiva a mitad de partida, se aplica de inmediato."
+ },
+ "setting_te_batch_investment_enabled": {
+  "en": "Batched Investment Enabled",
+  "es": "Inversión por lotes activada"
+ },
+ "setting_te_batch_investment_enabled_desc": {
+  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
+  "es": "Acelera la fase tardía. Cuando los inversores de un país ponen en cola cientos de niveles de edificio a la semana, cada edificio que eligen en su propio país crece de golpe hasta una décima parte de su tamaño, en lugar de un nivel. En el extranjero siguen invirtiendo un nivel cada vez, así que va menos dinero allí."
+ },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
   "es": "Hasta ocho"
@@ -462,6 +482,22 @@
  "setting_te_principle_slots_four_desc": {
   "en": "A [concept_power_bloc] holds up to #v 4#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')], opened by [concept_power_bloc_rank] and members as in the base game. Technologies add no slots.",
   "es": "Un [concept_power_bloc|l] tiene hasta #v 4#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')|l], que se abren según el [concept_power_bloc_rank|l] y los miembros, como en el juego base. Las tecnologías no añaden cupos."
+ },
+ "setting_te_private_actors_disabled": {
+  "en": "$te_pa_system_name$ Disabled",
+  "es": "$te_pa_system_name$ desactivados"
+ },
+ "setting_te_private_actors_disabled_desc": {
+  "en": "Companies take no part of their own, as in the base game.",
+  "es": "Las compañías no toman iniciativa propia, como en el juego base."
+ },
+ "setting_te_private_actors_enabled": {
+  "en": "$te_pa_system_name$ Enabled",
+  "es": "$te_pa_system_name$ activados"
+ },
+ "setting_te_private_actors_enabled_desc": {
+  "en": "Experimental. Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
+  "es": "Experimental. Cada compañía se convierte en una empresa con un objetivo propio, que se lee cada año a partir de sus mercados, las leyes y sus trabajadores. Las empresas de los países controlados por la IA juegan igual. Si se desactiva en una partida en curso, las empresas se detienen y se reanudan cuando se vuelve a activar."
  },
  "setting_te_small_economy_construction_disabled": {
   "en": "Full Cost for Every Country",

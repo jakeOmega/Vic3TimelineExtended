@@ -67,6 +67,10 @@
   "en": "Space Race",
   "ru": "Космическая гонка"
  },
+ "rule_te_batch_investment_rule": {
+  "en": "Batched Private Investment",
+  "ru": "Пакетные частные инвестиции"
+ },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "ru": "Ячейки принципов силового блока"
@@ -92,16 +96,16 @@
   "ru": "Гибридные культуры"
  },
  "setting_assimilation_cultures_hybrid_desc": {
-  "en": "A [concept_pop] living among a people of another heritage group takes up their language and keeps its heritage, in a hybrid culture such as $hc_anglophone_african$. It joins the majority only where the $lawgroup_bodily_autonomy$ law in force allows it. A game begun before these cultures were added plays as $setting_assimilation_cultures_unrestricted$.",
-  "ru": "[concept_pop], живущая среди народа другой группы наследия, перенимает его язык и сохраняет своё наследие в гибридной культуре, например «$hc_anglophone_african$». Она присоединяется к большинству, только если это допускает действующий закон из группы «$lawgroup_bodily_autonomy$». Игра, начатая до добавления этих культур, идёт как «$setting_assimilation_cultures_unrestricted$»."
+  "en": "A [concept_pop] of another heritage group takes up the majority's language and keeps its heritage, in a hybrid culture such as $hc_anglophone_african$. It joins the majority only if a $lawgroup_bodily_autonomy$ law allows it, or if its [concept_culture] shares a homeland you hold with a primary culture of a neighboring heritage group.",
+  "ru": "[concept_pop] другой группы наследия перенимает язык большинства и сохраняет своё наследие в гибридной культуре, например «$hc_anglophone_african$». Она присоединяется к большинству, только если это допускает закон из группы «$lawgroup_bodily_autonomy$» или если её [concept_culture|l] делит с основной культурой соседней группы наследия историческую родину, которую вы удерживаете."
  },
  "setting_assimilation_cultures_none": {
   "en": "None",
   "ru": "Нет"
  },
  "setting_assimilation_cultures_none_desc": {
-  "en": "No [concept_pop] joins a [concept_culture] of another heritage group, and no hybrid cultures form, unless the $lawgroup_bodily_autonomy$ law in force allows it. Within a heritage group pops assimilate as before. Hybrid pops from another setting stay as they are.",
-  "ru": "Ни одна [concept_pop|l] не присоединяется к [Concept('concept_culture','культуре')] другой группы наследия, и гибридные культуры не образуются, если только это не допускает действующий закон из группы «$lawgroup_bodily_autonomy$». Внутри группы наследия группы населения ассимилируются, как и прежде. Гибридные группы населения из другой настройки остаются как есть."
+  "en": "No hybrid cultures form, and no [concept_pop] joins a [concept_culture] of another heritage group unless a $lawgroup_bodily_autonomy$ law allows it or the two are of neighboring heritage groups and share a homeland you hold. Within a heritage group pops assimilate as before. Hybrid pops from another setting stay as they are.",
+  "ru": "Гибридные культуры не образуются, и ни одна [concept_pop|l] не присоединяется к [Concept('concept_culture','культуре')] другой группы наследия, если только это не допускает закон из группы «$lawgroup_bodily_autonomy$» или обе не относятся к соседним группам наследия и не делят историческую родину, которую вы удерживаете. Внутри группы наследия группы населения ассимилируются, как и прежде. Гибридные группы населения из другой настройки остаются как есть."
  },
  "setting_assimilation_cultures_unrestricted": {
   "en": "Unrestricted",
@@ -447,6 +451,22 @@
   "en": "The [concept_space_race] journal entries are active. [Concept('concept_great_power', 'Great powers')] and [Concept('concept_major_power', 'major powers')] race through milestones from suborbital flight to interstellar probes, at a pace their funding sets. A colony stays with the power that founded it.",
   "ru": "Записи журнала о [Concept('concept_space_race','космической гонке')] активны. [Concept('concept_great_power','Великие державы')] и [Concept('concept_major_power','крупные державы')] соревнуются, проходя этапы от суборбитального полёта до межзвёздных зондов, в темпе, который задаёт их финансирование. Колония остаётся за державой, которая её основала."
  },
+ "setting_te_batch_investment_disabled": {
+  "en": "Batched Investment Disabled",
+  "ru": "Пакетные инвестиции отключены"
+ },
+ "setting_te_batch_investment_disabled_desc": {
+  "en": "Investors always queue one building level at a time, as in the base game. In a very large late-game economy each week then takes longer to work out. Turned off mid-game, it applies at once.",
+  "ru": "Инвесторы всегда ставят в очередь по одному уровню здания, как в базовой игре. В очень большой экономике поздней игры каждая неделя тогда считается дольше. Если отключить в середине игры, действует сразу."
+ },
+ "setting_te_batch_investment_enabled": {
+  "en": "Batched Investment Enabled",
+  "ru": "Пакетные инвестиции включены"
+ },
+ "setting_te_batch_investment_enabled_desc": {
+  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
+  "ru": "Ускоряет позднюю игру. Когда инвесторы страны ставят в очередь сотни уровней зданий в неделю, каждое выбранное ими дома здание растёт сразу до десятой доли своего размера, а не на один уровень. За рубежом они по-прежнему инвестируют по одному уровню, поэтому туда уходит меньше их денег."
+ },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
   "ru": "До восьми"
@@ -462,6 +482,22 @@
  "setting_te_principle_slots_four_desc": {
   "en": "A [concept_power_bloc] holds up to #v 4#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')], opened by [concept_power_bloc_rank] and members as in the base game. Technologies add no slots.",
   "ru": "[Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]: не более #v 4#! в одном [Concept('concept_power_bloc','силовом блоке')]; слоты открывают [concept_power_bloc_rank|l] и члены блока, как в базовой игре. Технологии слотов не добавляют."
+ },
+ "setting_te_private_actors_disabled": {
+  "en": "$te_pa_system_name$ Disabled",
+  "ru": "$te_pa_system_name$ отключены"
+ },
+ "setting_te_private_actors_disabled_desc": {
+  "en": "Companies take no part of their own, as in the base game.",
+  "ru": "Компании не действуют сами по себе, как в базовой игре."
+ },
+ "setting_te_private_actors_enabled": {
+  "en": "$te_pa_system_name$ Enabled",
+  "ru": "$te_pa_system_name$ включены"
+ },
+ "setting_te_private_actors_enabled_desc": {
+  "en": "Experimental. Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
+  "ru": "Экспериментально. Каждая компания обретает собственную цель, которую ежегодно определяет по своим рынкам, законам и работникам. Компании стран под управлением ИИ действуют так же. Если отключить в идущей игре, компании замирают и возобновляют работу при повторном включении."
  },
  "setting_te_small_economy_construction_disabled": {
   "en": "Full Cost for Every Country",

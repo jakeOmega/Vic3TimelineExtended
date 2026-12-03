@@ -351,6 +351,98 @@
   "en": "Bharatiya Vigyan Sangha",
   "ru": "Бхаратия Виджнан Сангх"
  },
+ "dyn_c_byz_adj": {
+  "en": "East Roman",
+  "ru": "Восточноримский"
+ },
+ "dyn_c_byz_caliphate_of_rum": {
+  "en": "Caliphate of Rum",
+  "ru": "Румский халифат"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes": {
+  "en": "Commonwealth of the Demes",
+  "ru": "Содружество димов"
+ },
+ "dyn_c_byz_commune_of_new_rome": {
+  "en": "Commune of New Rome",
+  "ru": "Коммуна Нового Рима"
+ },
+ "dyn_c_byz_commune_of_the_romans": {
+  "en": "Commune of the Romans",
+  "ru": "Коммуна римлян"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn": {
+  "en": "Consortium of the Golden Horn",
+  "ru": "Консорциум Золотого Рога"
+ },
+ "dyn_c_byz_despotate_of_epirus": {
+  "en": "Despotate of Epirus",
+  "ru": "Эпирский деспотат"
+ },
+ "dyn_c_byz_despotate_of_the_morea": {
+  "en": "Despotate of the Morea",
+  "ru": "Морейский деспотат"
+ },
+ "dyn_c_byz_despotate_of_the_romans": {
+  "en": "Despotate of the Romans",
+  "ru": "Деспотат римлян"
+ },
+ "dyn_c_byz_east_roman_consortium": {
+  "en": "East Roman Consortium",
+  "ru": "Восточноримский консорциум"
+ },
+ "dyn_c_byz_east_roman_state": {
+  "en": "East Roman State",
+  "ru": "Восточноримское государство"
+ },
+ "dyn_c_byz_empire_of_nicaea": {
+  "en": "Empire of Nicaea",
+  "ru": "Никейская империя"
+ },
+ "dyn_c_byz_empire_of_the_romans": {
+  "en": "Empire of the Romans",
+  "ru": "Империя римлян"
+ },
+ "dyn_c_byz_empire_of_thessalonica": {
+  "en": "Empire of Thessalonica",
+  "ru": "Фессалоникийская империя"
+ },
+ "dyn_c_byz_empire_of_trebizond": {
+  "en": "Empire of Trebizond",
+  "ru": "Трапезундская империя"
+ },
+ "dyn_c_byz_latin_empire": {
+  "en": "Latin Empire",
+  "ru": "Латинская империя"
+ },
+ "dyn_c_byz_latin_patriarchate": {
+  "en": "Latin Patriarchate of Constantinople",
+  "ru": "Латинский патриархат Константинополя"
+ },
+ "dyn_c_byz_logothesion_of_the_romans": {
+  "en": "Logothesion of the Romans",
+  "ru": "Логофесион римлян"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome": {
+  "en": "Patriarchate of New Rome",
+  "ru": "Патриархат Нового Рима"
+ },
+ "dyn_c_byz_politeia_of_the_romans": {
+  "en": "Politeia of the Romans",
+  "ru": "Политейя римлян"
+ },
+ "dyn_c_byz_roman_empire": {
+  "en": "Roman Empire",
+  "ru": "Римская империя"
+ },
+ "dyn_c_byz_roman_empire_adj": {
+  "en": "Roman",
+  "ru": "Римский"
+ },
+ "dyn_c_byz_sultanate_of_rum": {
+  "en": "Sultanate of Rum",
+  "ru": "Румский султанат"
+ },
  "dyn_c_caliphate_adj": {
   "en": "Caliphal",
   "ru": "халифатский"

@@ -471,6 +471,14 @@
   "en": "Basic Fume Scrubbers",
   "ru": "Базовые газоочистные скрубберы"
  },
+ "pm_basic_oxygen_steelmaking": {
+  "en": "Basic Oxygen Steelmaking",
+  "ru": "Кислородно-конвертерная выплавка стали"
+ },
+ "pm_basic_oxygen_steelmaking_desc": {
+  "en": "Pure oxygen is blown into molten iron in a tilting converter and burns out the carbon in under an hour, where an open-hearth furnace took most of a day. The molten iron comes from coke-fired blast furnaces, so our mills burn a great deal of coke and draw little electricity.",
+  "ru": "Чистый кислород продувается через расплавленный чугун в наклоняемом конвертере и выжигает углерод меньше чем за час, тогда как мартеновской печи на это требовалась большая часть суток. Расплавленный чугун поступает из коксовых доменных печей, поэтому наши заводы сжигают много кокса и потребляют мало электричества."
+ },
  "pm_basic_production": {
   "en": "Basic Production",
   "ru": "Базовое производство"
@@ -1795,6 +1803,14 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
+ "pm_carbon_capture_1_steelmaking_process_coal70_oil0": {
+  "en": "Partial Carbon Capture (70 Coal)",
+  "ru": "Частичное улавливание углерода (70 угля)"
+ },
+ "pm_carbon_capture_1_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
  "pm_carbon_capture_1_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Partial Carbon Capture (10 Coal)",
   "ru": "Частичное улавливание углерода (уголь: 10)"
@@ -3064,6 +3080,14 @@
   "ru": "Улавливание и хранение углерода (уголь: 30)"
  },
  "pm_carbon_capture_2_steelmaking_process_coal30_oil0_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_steelmaking_process_coal70_oil0": {
+  "en": "Carbon Capture and Storage (70 Coal)",
+  "ru": "Улавливание и хранение углерода (70 угля)"
+ },
+ "pm_carbon_capture_2_steelmaking_process_coal70_oil0_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -4339,6 +4363,14 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
+ "pm_carbon_capture_3_steelmaking_process_coal70_oil0": {
+  "en": "Advanced Carbon Capture (70 Coal)",
+  "ru": "Усовершенствованное улавливание углерода (70 угля)"
+ },
+ "pm_carbon_capture_3_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
  "pm_carbon_capture_3_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Advanced Carbon Capture (10 Coal)",
   "ru": "Усовершенствованное улавливание углерода (уголь: 10)"
@@ -4959,6 +4991,14 @@
   "en": "Patterns are laid out on a screen to waste as little cloth as possible, and a computer-guided blade cuts a whole stack of layers at once. Each bolt of fabric yields more garments than when cutters traced the patterns by hand.",
   "ru": "Выкройки раскладывают на экране так, чтобы тратить как можно меньше ткани, а лезвие под управлением компьютера режет сразу целую стопку слоёв. Из каждого рулона ткани выходит больше одежды, чем когда закройщики обводили выкройки вручную."
  },
+ "pm_computerized_process_control": {
+  "en": "Computerized Process Control",
+  "ru": "Компьютерное управление процессом"
+ },
+ "pm_computerized_process_control_desc": {
+  "en": "Computers read the temperature and chemistry of each batch and set the furnaces, casters and rolling mills from them, so the mill no longer needs an operator at every stand. Fewer batches are scrapped for missing their grade.",
+  "ru": "Компьютеры считывают температуру и химический состав каждой плавки и по ним настраивают печи, разливочные машины и прокатные станы, поэтому заводу больше не нужен оператор у каждой клети. Меньше плавок бракуется за несоответствие марке."
+ },
  "pm_concrete_bunkers": {
   "en": "Concrete Bunkers",
   "ru": "Бетонные бункеры"
@@ -5018,6 +5058,14 @@
  "pm_continuous_bleaching": {
   "en": "Continuous Bleaching",
   "ru": "Непрерывная отбелка"
+ },
+ "pm_continuous_casting": {
+  "en": "Continuous Casting",
+  "ru": "Непрерывная разливка"
+ },
+ "pm_continuous_casting_desc": {
+  "en": "Molten steel runs into a water-cooled mold and is drawn out below as an unbroken strand, cut into slabs ready for the rolling mill. The ingot molds, the soaking pits that reheated the ingots and the crews who worked them are gone, and less metal is lost in cropped ends and scale.",
+  "ru": "Расплавленная сталь течёт в водоохлаждаемую изложницу и вытягивается из неё непрерывной полосой, которую режут на слябы, готовые для прокатного стана. Изложницы для слитков, нагревательные колодцы, в которых слитки разогревали, и бригады, которые с ними работали, больше не нужны, а при обрезке концов и образовании окалины теряется меньше металла."
  },
  "pm_continuous_miners_building_coal_mine": {
   "en": "Continuous Miners",
@@ -6014,6 +6062,14 @@
  "pm_hydraulic_equipment_building_rice_farm": {
   "en": "Hydraulic Equipment",
   "ru": "Гидравлическое оборудование"
+ },
+ "pm_hydrogen_direct_reduction": {
+  "en": "Hydrogen Direct Reduction",
+  "ru": "Прямое восстановление водородом"
+ },
+ "pm_hydrogen_direct_reduction_desc": {
+  "en": "Hydrogen made from water by electrolysis strips the oxygen out of iron ore in a shaft furnace, and an electric furnace melts the result into steel. The mill burns no coal and gives off water vapor where a blast furnace gives off carbon dioxide. Making the hydrogen takes a great deal of electricity.",
+  "ru": "Водород, полученный из воды электролизом, вытесняет кислород из железной руды в шахтной печи, а электропечь выплавляет из результата сталь. Завод не сжигает угля и выделяет водяной пар там, где доменная печь выделяет углекислый газ. Получение водорода требует очень много электричества."
  },
  "pm_hydrogen_fuel_cell_engines": {
   "en": "Hydrogen Fuel Cell Engines",
