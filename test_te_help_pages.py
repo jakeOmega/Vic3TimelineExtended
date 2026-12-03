@@ -211,8 +211,9 @@ TOPICS = {
         "te_nation_how_sub_tab", "te_nation_how_tab", "te_nation_how_sub_rows", "te_nation_how_rows",
         "te_nation_how_sub_override", "te_nation_how_override", "te_nation_how_sub_jud", "te_nation_how_jud",
         "te_nation_how_sub_mandate", "te_nation_how_mandate", "te_nation_how_sub_wc", "te_nation_how_wc",
-        "te_nation_how_sub_construction", "te_nation_how_construction", "te_nation_how_sub_tech",
-        "te_nation_how_tech", "te_nation_how_sub_lists", "te_nation_how_lists",
+        "te_nation_how_sub_construction", "te_nation_how_construction", "te_nation_how_sub_gdp",
+        "te_nation_how_gdp", "te_nation_how_sub_tech", "te_nation_how_tech", "te_nation_how_sub_lists",
+        "te_nation_how_lists",
     ],
     "budget_breakdown": [
         "te_budget_chart_how_sub_admin", "te_budget_chart_how_admin", "te_budget_chart_how_sub_civil",
