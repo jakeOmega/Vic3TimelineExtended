@@ -877,10 +877,14 @@ te_pa_cm_line = {
 	}
 }
 
-# Company scope (scope:te_pa_home its country, scope:te_pa_l_actor the firm, scope:te_pa_l_target the group): saves
-# scope:te_pa_cm_l_prev, the line te_pa_ledger_add_replacing would rewrite for this verb and known flag, where the
-# ledger holds one: the firm's newest of them with this target (a firm's line, never a movement actor's, so the
-# actors compared are companies alone).
+# The spender's scope, a firm or an organization (scope:te_pa_home its country, scope:te_pa_l_actor the spender,
+# scope:te_pa_l_target the group): saves scope:te_pa_cm_l_prev, the line te_pa_ledger_add_replacing would rewrite for
+# this verb and known flag, where the ledger holds one: the spender's newest of them with this target, found by the
+# replacing walk's own rule, so an organization's line is rewritten as a firm's is (its spend is never split, so its
+# gaps are 0). A line of the spender's own kind alone (te_pa_l_akind 2 a movement actor's, unset a firm's) is compared
+# with it, and a gone line never: a firm's line compared with an organization logged "Left side and right side during
+# comparison were of different types (left was 'company', right was 'political_movement')" at each Union's Campaign
+# (#2321).
 te_pa_cm_line_prev = {
 	clear_saved_scope = te_pa_cm_l_prev
 	scope:te_pa_home = {
@@ -893,11 +897,20 @@ te_pa_cm_line_prev = {
 				variable = te_pa_ledger
 				limit = {
 					has_tag = te_pa_ledger
+					NOT = { has_variable = te_pa_l_gone }
 					var:te_pa_l_verb ?= $VERB$
 					var:te_pa_l_known ?= $KNOWN$
-					NOT = { has_variable = te_pa_l_akind }
+					OR = {
+						AND = {
+							var:te_pa_l_akind ?= 2
+							scope:te_pa_l_actor = { te_pa_is_ma = yes }
+						}
+						AND = {
+							NOT = { has_variable = te_pa_l_akind }
+							scope:te_pa_l_actor = { te_pa_is_ma = no }
+						}
+					}
 					var:te_pa_l_actor ?= scope:te_pa_l_actor
-					NOT = { has_variable = te_pa_l_gone }
 					var:te_pa_l_target ?= scope:te_pa_l_target
 				}
 				order_by = te_pa_ledger_recency_order
