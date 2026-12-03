@@ -525,13 +525,15 @@ number in `ORG_DEMAND_LAWS`), but the aim's name doesn't say it.
 
 **Change** (display, S):
 
-- [ ] Eight aim concepts (`concept_te_pa_org_goal_<key>`) and four kind concepts (`concept_te_pa_org_kind_<key>`),
+- [x] Eight aim concepts (`concept_te_pa_org_goal_<key>`) and four kind concepts (`concept_te_pa_org_kind_<key>`),
       each with the firms' three parts: what it wants, what makes it want it more, its moves (the kit by stage). The
       page's line, the row and the tab's links read them, through link keys as the firms' goals do.
-- [ ] "Its Demand" names the law: "Aim: Its Demand (Universal Suffrage)", through a generated custom loc on
+- [x] "Its Demand" names the law: "Aim: Its Demand (Universal Suffrage)", through a generated custom loc on
       `te_pa_org_demand` (the generator already numbers `ORG_DEMAND_LAWS`); "Its Demand" alone while none is set.
 
 Tests: `GoalConceptTest`'s pattern for both sets.
+*Done:* three kind concepts, not four: the Reform league (kind 4) is not built until slice D, so it keeps its plain
+name and gets its concept with its kit. The row shows neither aim nor kind, so the page's two lines carry the links.
 **Guide:** `07-social-movements.md` § Organizations and militancy names the aims; keep its names matching the
 concepts', and name the Demand the same way.
 

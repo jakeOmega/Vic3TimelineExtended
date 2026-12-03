@@ -686,10 +686,12 @@ te_pa_orgv_line = {
 	}
 }
 
-# Row (container) scope, te_pa_org_row_copy (scope:te_pa_sync_firm the organization): its goal (the page's line), and the
-# years it has been shut out of power once its lockout's size discount has begun to fade (the militancy hover's).
+# Row (container) scope, te_pa_org_row_copy (scope:te_pa_sync_firm the organization): its goal and its Demand's law by
+# number (the page's aim line, te_pa_org_goal_link: "Its Demand (Universal Suffrage)"; 0 with none), and the years it
+# has been shut out of power once its lockout's size discount has begun to fade (the militancy hover's).
 te_pa_orgv_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_goal TO = te_pa_r_ogoal }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_demand TO = te_pa_r_odemand }
 	scope:te_pa_sync_firm = {
 		save_scope_value_as = { name = te_pa_r_oshut_now value = te_pa_org_shut_shown }
 	}

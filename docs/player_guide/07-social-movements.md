@@ -327,10 +327,12 @@ holding's strength only for three years after it is exposed.
 
 ### What a Union does
 
-Once a year the Union chooses an aim (its Demand, recognition, growth,
-resistance or labor's share; its page shows which) and takes one act toward it,
-paid from its Funds. Most acts press the firm whose harsh company town at home
-is the strongest.
+Once a year the Union chooses an aim (Its Demand, Recognition, Growth,
+Resistance, Labor's Share or Defend Its Own) and takes one act toward it, paid
+from its Funds. Its page shows the aim, with the law for Its Demand ("Its Demand
+(Universal Suffrage)"), and its kind; hover either for what it wants, what
+makes it want it more and what it does at each stage. Most acts press the firm
+whose harsh company town at home is the strongest.
 
 | Act | Stage | Does |
 |---|---|---|

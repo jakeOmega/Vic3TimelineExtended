@@ -310,6 +310,118 @@ SCRIPT_VALUES_DIR = os.path.join(REPO, "common", "script_values")
 VANILLA_CONCEPTS = os.path.join(REPO, "vanilla_parsed", "common", "game_concepts.json")
 
 
+# U2 of the play-test notes of 2026-12-03 ("aims should be concepts. Kinds probably should as well"): an organization's
+# eight aims in code order (te_pa_goal 301-308), each key its own in script (te_pa_p_o_<aim>_value), and the three kinds
+# built (te_pa_gen_org_arch 1-3; the Reform league, 4, is slice D's and keeps its plain name).
+ORG_AIMS = (("demand", 301), ("recog", 302), ("growth", 303), ("resist", 304), ("power", 305), ("share", 306),
+            ("auton", 307), ("defend", 308))
+ORG_KINDS = (("union", 1), ("vanguard", 2), ("national", 3))
+# The aims each kind pursues, as its concept names them: Labor's Share is the Union's alone (te_pa_p_o_share_value reads
+# te_pa_gen_org_arch = 1), Power the Vanguard or paramilitary's (arch 2), Autonomy the National organization's (arch 3),
+# and Recognition every kind's but the Vanguard's (te_pa_osa_recognizable).
+ORG_KIND_AIMS = {
+    "union": {"demand", "recog", "growth", "resist", "share", "defend"},
+    "vanguard": {"demand", "growth", "resist", "defend", "power"},
+    "national": {"demand", "recog", "growth", "resist", "auton"},
+}
+ORGV_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_orgv_values.txt")
+ORGV_C_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_orgv_c_values.txt")
+ORGV_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_orgv_effects.txt")
+GEN_CUSTOM_LOC = os.path.join(REPO, "common", "customizable_localization", "te_pa_gen_custom_loc.txt")
+
+
+class OrgConceptTest(unittest.TestCase):
+    """An organization's aims and kinds as concepts, on the goals' pattern (GoalConceptTest)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.loc = _all_loc()
+        cls.concepts = set(re.findall(r"(?m)^(concept_\w+) = \{", _read(CONCEPTS)))
+
+    def rendered(self, value, depth=0):
+        """What a hover prints, as long_tooltip_audit counts it: splices and concept links by their names, formatting
+        out, a data expression one character."""
+        self.assertLess(depth, 6)
+        value = re.sub(r"\$(\w+)(?:\|[^$]*)?\$", lambda m: self.rendered(self.loc[m.group(1)], depth + 1), value)
+        value = re.sub(r"\[Concept\('\w+',\s*'([^']*)'\)\]", lambda m: m.group(1), value)
+        value = re.sub(r"\[(concept_\w+)\]", lambda m: self.rendered(self.loc[m.group(1)], depth + 1), value)
+        value = re.sub(r"\[[^\]]*\]", "1", value)
+        return re.sub(r"#\w+ ", "", value).replace("#!", "")
+
+    def check_desc(self, concept):
+        desc = self.loc[f"{concept}_desc"]
+        words = len(self.rendered(desc).split())
+        self.assertGreaterEqual(words, 40, "the rule, enough to plan around (loc_style_guide.md)")
+        self.assertLessEqual(len(self.rendered(desc)), 500, "long_tooltip_audit's limit, names rendered")
+        self.assertNotIn("\u2014", desc)
+        for linked in re.findall(r"\[(concept_\w+)\]|\[Concept\('(\w+)'", desc):
+            name = linked[0] or linked[1]
+            self.assertIn(name, self.loc, name)
+            self.assertNotEqual(name, concept, "a concept doesn't link itself")
+        return desc
+
+    def test_every_aim_has_a_concept(self):
+        ours = {c for c in self.concepts if c.startswith("concept_te_pa_org_goal_")}
+        self.assertEqual(ours, {f"concept_te_pa_org_goal_{a}" for a, _ in ORG_AIMS})
+        values = _read(ORGV_VALUES) + _read(ORGV_C_VALUES)
+        for aim, code in ORG_AIMS:
+            with self.subTest(aim=aim):
+                # the key is the aim's own in script, and the name the aim's own label, written once
+                self.assertRegex(values, rf"(?m)^te_pa_p_o_{aim}_value = \{{")
+                self.assertEqual(self.loc[f"concept_te_pa_org_goal_{aim}"], f"$te_pa_org_goal_{code}$")
+                self.check_desc(f"concept_te_pa_org_goal_{aim}")
+        # the eight codes are the turn's (te_pa_orgv_act's lists)
+        act = _txt_block(_read(ORGV_EFFECTS), "te_pa_orgv_act")
+        self.assertEqual(sorted(int(c) for c in re.findall(r"var:te_pa_goal \?= (\d+)", act)), [c for _, c in ORG_AIMS])
+
+    def test_every_kind_built_has_a_concept(self):
+        ours = {c for c in self.concepts if c.startswith("concept_te_pa_org_kind_")}
+        self.assertEqual(ours, {f"concept_te_pa_org_kind_{k}" for k, _ in ORG_KINDS})
+        for kind, n in ORG_KINDS:
+            with self.subTest(kind=kind):
+                self.assertEqual(self.loc[f"concept_te_pa_org_kind_{kind}"], f"$te_pa_org_arch_{n}$")
+                desc = self.check_desc(f"concept_te_pa_org_kind_{kind}")
+                # it names the aims its kind pursues, each as its concept, and no other
+                linked = set(re.findall(r"\[concept_te_pa_org_goal_(\w+)\]", desc))
+                self.assertEqual(linked, ORG_KIND_AIMS[kind])
+
+    def test_the_links(self):
+        for aim, _ in ORG_AIMS:
+            self.assertEqual(self.loc[f"te_pa_org_goal_link_{aim}"], f"[concept_te_pa_org_goal_{aim}]")
+        for kind, _ in ORG_KINDS:
+            self.assertEqual(self.loc[f"te_pa_org_kind_link_{kind}"], f"[concept_te_pa_org_kind_{kind}]")
+        # Its Demand names its law: "Its Demand (Universal Suffrage)"
+        self.assertEqual(self.loc["te_pa_org_goal_link_demand_law"],
+                         "[concept_te_pa_org_goal_demand] ([ScriptContainer.GetCustom('te_pa_od_law_rdm')])")
+
+    def test_the_page_prints_the_links(self):
+        options = custom_options("te_pa_org_goal_link")
+        self.assertEqual(options[0], ("var:te_pa_r_ogoal ?= 301 has_variable = te_pa_r_odemand var:te_pa_r_odemand > 0",
+                                      "te_pa_org_goal_link_demand_law"))
+        self.assertEqual(options[1:8], [(f"var:te_pa_r_ogoal ?= {c}", f"te_pa_org_goal_link_{a}") for a, c in ORG_AIMS[:7]])
+        self.assertEqual(options[8:], [("", "te_pa_org_goal_link_defend")])
+        options = custom_options("te_pa_org_kind_link")
+        self.assertEqual(options, [(f"var:te_pa_r_oarch ?= {n}", f"te_pa_org_kind_link_{k}") for k, n in ORG_KINDS]
+                         + [("", "te_pa_org_arch_4")])
+        self.assertEqual(self.loc["te_pa_org_page_goal"], "Aim: [ScriptContainer.GetCustom('te_pa_org_goal_link')]")
+        self.assertEqual(self.loc["te_pa_org_page_arch"], "Kind: [ScriptContainer.GetCustom('te_pa_org_kind_link')]")
+        gui = _no_comments(_read(GUI))
+        self.assertIn('text = "te_pa_org_page_goal"', gui)
+        self.assertIn('text = "te_pa_org_page_arch"', gui)
+        # the kind hover's heading keeps the plain name
+        self.assertTrue(self.loc["te_pa_org_arch_tt"].startswith("#b [ScriptContainer.GetCustom('te_pa_org_arch_c')]#!"))
+
+    def test_the_row_carries_the_demands_law(self):
+        # the row copy writes the Demand's number (0 with none: te_pa_copy_from), and the generated custom loc names
+        # each law in ORG_DEMAND_LAWS by it, the fallback never shown (the line takes it only above 0)
+        copy = _txt_block(_read(ORGV_EFFECTS), "te_pa_orgv_row_copy")
+        self.assertIn("te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_demand TO = te_pa_r_odemand }", copy)
+        rdm = _txt_block(_read(GEN_CUSTOM_LOC), "te_pa_od_law_rdm")
+        rpt = _txt_block(_read(GEN_CUSTOM_LOC), "te_pa_od_law_rpt")
+        self.assertEqual(rdm, rpt.replace("var:te_pa_r_opt_law", "var:te_pa_r_odemand"))
+        self.assertGreater(rdm.count("localization_key = law_"), 10)
+
+
 def _term_link(term):
     return (f"[concept_te_pa_{term}]", f"[Concept('concept_te_pa_{term}',")
 
@@ -357,9 +469,11 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
     that reads its figures live and links only concepts that exist."""
 
     def test_every_term_has_a_concept(self):
-        # the reasons, the goals and the reach's words are keywords, held to their own tests
+        # the reasons, the goals and the reach's words are keywords, held to their own tests, and an organization's
+        # aims and kinds are OrgConceptTest's
         ours = {c for c in self.concepts if c.startswith("concept_te_pa_") and
-                not c.startswith(("concept_te_pa_reason_", "concept_te_pa_goal_", "concept_te_pa_reach_"))}
+                not c.startswith(("concept_te_pa_reason_", "concept_te_pa_goal_", "concept_te_pa_reach_",
+                                  "concept_te_pa_org_"))}
         self.assertEqual(ours, {f"concept_te_pa_{t}" for t in TERMS})
         for term, (source, values) in TERMS.items():
             concept = f"concept_te_pa_{term}"
