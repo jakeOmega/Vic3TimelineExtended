@@ -2569,11 +2569,11 @@
  },
  "notification_te_pa_firm_failing_desc": {
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]'s prosperity is low and falling, or it has been failing for a year. While it fails, Survival weighs more in what it seeks.",
-  "ru": "Процветание компании [SCOPE.sCompany('te_pa_note_firm').GetName] низко и падает, или она терпит крах уже год. Пока она терпит крах, Выживание весит больше в том, чего она добивается."
+  "ru": "Процветание компании [SCOPE.sCompany('te_pa_note_firm').GetName] низко и падает, или она в упадке уже год. Пока она в упадке, Выживание весит больше в том, чего она добивается."
  },
  "notification_te_pa_firm_failing_name": {
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Is Failing",
-  "ru": "Компания [SCOPE.sCompany('te_pa_note_firm').GetName] терпит крах"
+  "ru": "Компания [SCOPE.sCompany('te_pa_note_firm').GetName] в упадке"
  },
  "notification_te_pa_fv_scandal_desc": {
   "en": "We asked [SCOPE.sCompany('te_pa_note_firm').GetName] to put its money behind our side, and part of it went in secret. It has come out, and the scandal is ours as well as the firm's: our [concept_legitimacy] suffers for five years.",
