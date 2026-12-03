@@ -36176,12 +36176,12 @@
   "ru": "#b [THIS.GetState.GetName]#!\\nВ зоне досягаемости ваших бомбардировщиков."
  },
  "te_jmap_tt_reach_bombers_host_next": {
-  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#!, which hosts your weapons.",
-  "ru": "#b [THIS.GetState.GetName]#!\\nВ зоне досягаемости ваших бомбардировщиков: граничит со страной #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#!, принимающей ваше оружие."
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!, which hosts your weapons.",
+  "ru": "#b [THIS.GetState.GetName]#!\\nВ зоне досягаемости ваших бомбардировщиков: граничит со страной #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!, принимающей ваше оружие."
  },
  "te_jmap_tt_reach_bombers_host_region": {
-  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#!, which hosts your weapons, holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
-  "ru": "#b [THIS.GetState.GetName]#!\\nВ зоне досягаемости ваших бомбардировщиков: принимающая ваше оружие страна #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#! держит область в её стратегическом регионе, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!."
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!, which hosts your weapons, holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
+  "ru": "#b [THIS.GetState.GetName]#!\\nВ зоне досягаемости ваших бомбардировщиков: принимающая ваше оружие страна #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! держит область в её стратегическом регионе, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!."
  },
  "te_jmap_tt_reach_bombers_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to you, across a border or the sea, or your war or diplomatic play with its owner puts it in range.",
@@ -41172,16 +41172,16 @@
   "ru": "видит, как правительство прерывает переговоры"
  },
  "te_pa_ledger_verb_397": {
-  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')] granted by the government[ScriptContainer.GetCustom('te_pa_org_why_c')]",
-  "ru": "получает от правительства удовлетворение петиции: [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_why_c')]"
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')] granted by the government[ScriptContainer.GetCustom('te_pa_org_pt_why_c')]",
+  "ru": "получает от правительства удовлетворение петиции: [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_pt_why_c')]"
  },
  "te_pa_ledger_verb_398": {
-  "en": "sees the government stand aside on its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_why_c')]",
-  "ru": "видит, как правительство остаётся в стороне от её петиции: [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_why_c')]"
+  "en": "sees the government stand aside on its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_pt_why_c')]",
+  "ru": "видит, как правительство остаётся в стороне от её петиции: [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_pt_why_c')]"
  },
  "te_pa_ledger_verb_399": {
-  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')] refused by the government[ScriptContainer.GetCustom('te_pa_org_why_c')]",
-  "ru": "получает от правительства отказ по петиции: [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_why_c')]"
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')] refused by the government[ScriptContainer.GetCustom('te_pa_org_pt_why_c')]",
+  "ru": "получает от правительства отказ по петиции: [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_pt_why_c')]"
  },
  "te_pa_ledger_verb_4": {
   "en": "now seeks $te_pa_goal_4$: [ScriptContainer.GetCustom('te_pa_reason_text')]",
