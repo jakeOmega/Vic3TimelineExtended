@@ -369,7 +369,11 @@ principle_advanced_research_4 = {
 		# Nuclear-gate flavor: military R&D specialization
 		country_military_tech_research_speed_mult = 0.05
 		country_engineers_pol_str_mult = 0.10
-		country_academics_pol_str_mult = 0.05
+		# Flat, never per Ministry level: the Ministry already gives academics
+		# +5% a level, and a per-level copy here counted it twice (IV and V
+		# gave +45% and +125% at level 8; docs/systems/mod_systems/power_blocs.md
+		# § Advanced Research IV and V)
+		country_academics_pol_str_mult = 0.15
 
 		# Ministry caps at level 9; multiply its punch instead of trying to extend the ceiling
 		country_institution_impact_institution_ministry_of_science_mult = 0.10
@@ -383,7 +387,6 @@ principle_advanced_research_4 = {
 		country_weekly_innovation_max_add = 15
 
 		country_tech_group_research_speed_mult = 0.01
-		country_academics_pol_str_mult = 0.05
 	}
 
 	ai_weight = {
@@ -411,10 +414,11 @@ principle_advanced_research_5 = {
 		country_weekly_innovation_max_add = 25
 		country_enactment_success_chance_law_ministry_of_science_add = 0.2
 
-		# Tier IV's military R&D and clout, restated (tiers replace, not add)
+		# Tier IV's military R&D and clout, restated (tiers replace, not add);
+		# academics flat, as in tier IV, and raised from its 15%
 		country_military_tech_research_speed_mult = 0.05
 		country_engineers_pol_str_mult = 0.10
-		country_academics_pol_str_mult = 0.05
+		country_academics_pol_str_mult = 0.25
 
 		# Knowledge-economy gate flavor: civilian frontier R&D
 		country_society_tech_research_speed_mult = 0.10
@@ -441,7 +445,6 @@ principle_advanced_research_5 = {
 		country_weekly_innovation_max_add = 25
 
 		country_tech_group_research_speed_mult = 0.01
-		country_academics_pol_str_mult = 0.15
 		country_authority_add = 50
 	}
 
