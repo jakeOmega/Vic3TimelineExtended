@@ -168,27 +168,33 @@ migration pull, worked out again once a year, and hovering a reading shows what
 it costs before and after technology. In 1836 a hot, humid, malarial state
 such as Georgia loses about 27%, Bengal about 50% and Yakutsk about 64%;
 London loses nothing and Paris 4%. A mild, sunny winter with little else
-against it adds pull, at most about 11%: Madeira gains 10%, Hawaii 9% and Cape
-Town 8%. A hot summer cancels that, so Bengal's or Singapore's warm, bright
+against it adds pull, at most 10%: Madeira gains 10%, Hawaii 8% and Cape
+Town 7%. A hot summer cancels that, so Bengal's or Singapore's warm, bright
 winter adds nothing. Sunshine on its own counts for little: Denver's bright
 winters add 3%, Bergen's dark ones cost 1%, and London, Seattle and Vancouver
 sit near nothing. Climate never costs more than 80%.
 
-Technologies ease each cost, for the country that researches them:
+Technologies move each part toward the best climate, for the country that
+researches them. A cost shrinks, and a winter moves toward the pull of a mild,
+sunny one:
 
 - Frost eases early, with steam heating and concrete.
-- Winter's pull, harsh against mild, shrinks more slowly with heating and
-  insulation, and goes only with the last eras' technologies.
+- Winter moves toward a mild winter's pull more slowly, with heating and
+  insulation, and gets there only with the last eras' technologies.
 - Malaria goes with Quinine and then Malaria Prevention.
 - Water follows mechanized farming, welding and chemistry.
 - Heat waits for the 20th century's appliances and air conditioning.
-- Sunshine's pull, gloomy against bright, lasts longest, since a warm, well-lit
-  house doesn't bring the sun out. Geoengineering's weather modification eases
-  it a little, and Terraforming ends it.
+- Sunshine moves last, since a warm, well-lit house doesn't bring the sun out.
+  Geoengineering's weather modification brings a little of a bright winter's
+  pull, and Terraforming the rest.
 
-By the last era none of the six costs or adds anything. On the way, air
-conditioning eases the South's heat sooner than heating closes the gap between
-winters, so once central air arrives Georgia costs less than Massachusetts.
+No technology lowers a state's comfort, and by the last era every state adds
+10%, as the best climates do in 1836. Technology raises every state of a
+country alike, so it doesn't change where people move inside the country, but a
+country with the technologies draws more migrants than one without. On the
+way, air conditioning eases the South's heat sooner than heating closes the gap
+between winters, so once central air arrives Georgia costs less than
+Massachusetts.
 
 The record is today's climate. With [global warming](15-climate.md) at 0 the
 world runs about a degree colder than that, and winters more toward the

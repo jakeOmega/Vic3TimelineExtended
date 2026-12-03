@@ -281,7 +281,6 @@ vale:signs-of-ai-writing.StandInEndings	space_race_events.34.f
 vale:signs-of-ai-writing.StandInEndings	sr_probe_target_tour_desc
 vale:signs-of-ai-writing.StandInEndings	te_demog_capital.1.f
 vale:signs-of-ai-writing.StandInEndings	te_pa_chip_concession_tt
-vale:signs-of-ai-writing.StandInEndings	te_state_climate_comfort_tt
 vale:signs-of-ai-writing.Vocabulary	amendment_langreform_revived_mayan_desc
 vale:signs-of-ai-writing.Vocabulary	ch_touring_exhibition_desc
 vale:signs-of-ai-writing.Vocabulary	gm_landmark_bunker_hill_monument_desc
