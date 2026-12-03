@@ -249,3 +249,9 @@ With #2292 the full-screen root had no `visible` of its own and the frame inside
 | **2. The first opening.** Quit to the desktop, start the game, load a save, and open the window from the launcher before anything else, in Side Panel mode. Repeat a few times. | The side panel appears with no full-screen frame drawn first. | A flicker over the whole screen: the full screen's root drew at a stale default. Over the side panel's area only: see item 1 of the section above. |
 | **3. Side Panel and back.** In Full Screen, click Side Panel, then Full Screen again. | Each switch takes effect at once, the tab kept, and the HUD shows in Side Panel and hides in Full Screen. | The frame doesn't come back: its root's `visible` isn't being read while it is hidden. |
 | **4. Sound.** Switch to Full Screen with the game running, back to Side Panel, then open the window straight into Full Screen and close it. | The world's sound drops in Full Screen and comes back on Side Panel and on closing. | It doesn't drop on opening straight into Full Screen: the frame's `_show` doesn't run when its root shows. Moving the sound to a `_show` on the root would fix that. |
+
+## Read on 2026-12-02 (the Private Actors tab)
+
+Harness run `20261203T014610Z` (a fresh 1836 game, France, this mod only, `main` at `b34591687`;
+`docs/testing/game-qa-results-2026-12-02.md`): with Private Actors on, Full Screen draws the frame and the Private
+Actors tab's columns. The flash at the window's first opening was not looked for, and no other tab was opened.

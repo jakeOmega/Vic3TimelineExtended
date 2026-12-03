@@ -575,6 +575,12 @@ From the prep doc's § 7.1 shortlist and § 4.11. Thresholds here are first gues
   way"). To check: when a revolution or secession rises from a country holding one of the five radical laws, no
   Societal Tremors reaches the rebels (play on as them, or read the rebels' laws in a save from that week: the origin's radical
   law is still in force, not Interventionism, Homesteading, Freedom of Conscience or Traditional Family Structure).
+  **2026-12-02, a normal country, read directly** (1.15.3, harness run `20261203T014610Z`: a fresh 1836 game, France,
+  no enactment under way; `docs/testing/game-qa-results-2026-12-02.md`): after options a and b of `te_demog_wave.11`,
+  which pass their law through `te_enact_law_checked`, the law was in force at once, read straight after each pick.
+  That run's own line, `BROKEN enact_law started=no law=Private Health Insurance country=France` (January 3, 1836),
+  is the test's doing and no verdict: its setup put No Health System back by `activate_law` before the next option,
+  so a day on the law was gone. A game's own OK line for a normal country is still awaited.
 
 ## 1.15.1 hotfix (2026-11-11)
 
