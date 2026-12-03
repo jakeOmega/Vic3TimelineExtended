@@ -105667,7 +105667,10 @@ te_pa_gen_fv_lg_shift = {
 # gone (disbanded, or lost to an uprising's win) is given back whole when one of its type forms again. MV is the type's
 # key. An unset field is removed from the mirror, never copied, so no read of an unset variable logs. Each effect is
 # called only through te_pa_gen_ma_type_do (from a movement) or te_pa_gen_ma_each_type (from a country), over the same
-# types, so every name written is read and every name read is written.
+# keys, so every name written is read and every name read is written. Since the organizations' slice C a key is a type's
+# or an identity slot's (i1 to private_actors_config.ORG_SLOT_N, the organizations design § 14): a movement of a slot type
+# (one whose definition picks a culture or a religion for each movement) is sent to the slot its record holds
+# (te_pa_org_slot), the slot found from its own people at its attach (te_pa_gen_ma_slot_find).
 # ---------------------------------------------------------------------------
 
 # Scope: a political movement, a movement actor (te_pa_row_sync's end, through te_pa_gen_ma_type_do;
@@ -106404,9 +106407,9 @@ te_pa_gen_ma_mirror_read = {
 
 # Country scope, te_pa_monthly's step after its movement walk (through te_pa_gen_ma_each_type). A mirror whose
 # type is not hosted (neither in private_actors_config.MA_HOSTED nor taken by the debug switch
-# te_pa_ma_debug_on) is cleared, with the ma_revolution self-check's mark for the type, so switching the debug
-# host off, or taking a type out of the list, leaves no mirror behind, even where no movement of the type is
-# left to suspend.
+# te_pa_ma_debug_on) is cleared (te_pa_gen_ma_mirror_drop), so switching the debug host off, or taking a type
+# out of the list, leaves no mirror behind, even where no movement of the type is left to suspend. A slot's
+# own keys go after it (te_pa_org_slots_month).
 te_pa_gen_ma_mirror_clear = {
 	if = {
 		limit = {
@@ -106414,185 +106417,192 @@ te_pa_gen_ma_mirror_clear = {
 			te_pa_gen_ma_listed_$MV$ = no
 			NOT = { te_pa_ma_debug_on > 0 }
 		}
-		if = { limit = { has_variable = te_pa_mam_init_$MV$ } remove_variable = te_pa_mam_init_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_kind_$MV$ } remove_variable = te_pa_mam_kind_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_turn_in_$MV$ } remove_variable = te_pa_mam_turn_in_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_ma_born_$MV$ } remove_variable = te_pa_mam_ma_born_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_turns_$MV$ } remove_variable = te_pa_mam_turns_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_age_q_$MV$ } remove_variable = te_pa_mam_age_q_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_goal_$MV$ } remove_variable = te_pa_mam_goal_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_reason_$MV$ } remove_variable = te_pa_mam_reason_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_reason_val_$MV$ } remove_variable = te_pa_mam_reason_val_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_reason_good_$MV$ } remove_variable = te_pa_mam_reason_good_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_reason_law_$MV$ } remove_variable = te_pa_mam_reason_law_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_funds_$MV$ } remove_variable = te_pa_mam_funds_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_$MV$ } remove_variable = te_pa_mam_conn_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_stand_$MV$ } remove_variable = te_pa_mam_stand_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_griev_$MV$ } remove_variable = te_pa_mam_griev_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_restrained_q_$MV$ } remove_variable = te_pa_mam_restrained_q_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_posture_$MV$ } remove_variable = te_pa_mam_posture_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_posture_hand_$MV$ } remove_variable = te_pa_mam_posture_hand_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_$MV$ } remove_variable = te_pa_mam_fv_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } remove_variable = te_pa_mam_inc_ret_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_ret_y_$MV$ } remove_variable = te_pa_mam_inc_ret_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_rent_acc_$MV$ } remove_variable = te_pa_mam_inc_rent_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_rent_y_$MV$ } remove_variable = te_pa_mam_inc_rent_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_conc_acc_$MV$ } remove_variable = te_pa_mam_inc_conc_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_conc_y_$MV$ } remove_variable = te_pa_mam_inc_conc_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_relief_acc_$MV$ } remove_variable = te_pa_mam_inc_relief_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_relief_y_$MV$ } remove_variable = te_pa_mam_inc_relief_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_other_acc_$MV$ } remove_variable = te_pa_mam_inc_other_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_other_y_$MV$ } remove_variable = te_pa_mam_inc_other_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_trade_acc_$MV$ } remove_variable = te_pa_mam_inc_trade_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_trade_y_$MV$ } remove_variable = te_pa_mam_inc_trade_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_dues_acc_$MV$ } remove_variable = te_pa_mam_inc_dues_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_dues_y_$MV$ } remove_variable = te_pa_mam_inc_dues_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_conc_hid_acc_$MV$ } remove_variable = te_pa_mam_inc_conc_hid_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_inc_conc_hid_y_$MV$ } remove_variable = te_pa_mam_inc_conc_hid_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_points_acc_$MV$ } remove_variable = te_pa_mam_out_points_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_points_y_$MV$ } remove_variable = te_pa_mam_out_points_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_upkeep_acc_$MV$ } remove_variable = te_pa_mam_out_upkeep_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_upkeep_y_$MV$ } remove_variable = te_pa_mam_out_upkeep_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_found_acc_$MV$ } remove_variable = te_pa_mam_out_found_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_found_y_$MV$ } remove_variable = te_pa_mam_out_found_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_camp_acc_$MV$ } remove_variable = te_pa_mam_out_camp_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_camp_y_$MV$ } remove_variable = te_pa_mam_out_camp_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_tech_acc_$MV$ } remove_variable = te_pa_mam_out_tech_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_tech_y_$MV$ } remove_variable = te_pa_mam_out_tech_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_labor_acc_$MV$ } remove_variable = te_pa_mam_out_labor_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_labor_y_$MV$ } remove_variable = te_pa_mam_out_labor_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_abroad_acc_$MV$ } remove_variable = te_pa_mam_out_abroad_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_abroad_y_$MV$ } remove_variable = te_pa_mam_out_abroad_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_other_acc_$MV$ } remove_variable = te_pa_mam_out_other_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_other_y_$MV$ } remove_variable = te_pa_mam_out_other_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_rival_acc_$MV$ } remove_variable = te_pa_mam_out_rival_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_rival_y_$MV$ } remove_variable = te_pa_mam_out_rival_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_secret_acc_$MV$ } remove_variable = te_pa_mam_out_secret_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_out_secret_y_$MV$ } remove_variable = te_pa_mam_out_secret_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_in_acc_$MV$ } remove_variable = te_pa_mam_conn_in_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_in_y_$MV$ } remove_variable = te_pa_mam_conn_in_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_out_acc_$MV$ } remove_variable = te_pa_mam_conn_out_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_out_y_$MV$ } remove_variable = te_pa_mam_conn_out_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_spent_acc_$MV$ } remove_variable = te_pa_mam_conn_spent_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_spent_y_$MV$ } remove_variable = te_pa_mam_conn_spent_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_ev_acc_$MV$ } remove_variable = te_pa_mam_conn_ev_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_ev_y_$MV$ } remove_variable = te_pa_mam_conn_ev_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_secret_acc_$MV$ } remove_variable = te_pa_mam_conn_secret_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_conn_secret_y_$MV$ } remove_variable = te_pa_mam_conn_secret_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_stand_ev_acc_$MV$ } remove_variable = te_pa_mam_stand_ev_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_stand_ev_y_$MV$ } remove_variable = te_pa_mam_stand_ev_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_earned_acc_$MV$ } remove_variable = te_pa_mam_fv_earned_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_earned_y_$MV$ } remove_variable = te_pa_mam_fv_earned_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_petition_acc_$MV$ } remove_variable = te_pa_mam_fv_petition_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_petition_y_$MV$ } remove_variable = te_pa_mam_fv_petition_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_spent_acc_$MV$ } remove_variable = te_pa_mam_fv_spent_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_spent_y_$MV$ } remove_variable = te_pa_mam_fv_spent_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_lost_acc_$MV$ } remove_variable = te_pa_mam_fv_lost_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_lost_y_$MV$ } remove_variable = te_pa_mam_fv_lost_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_fade_acc_$MV$ } remove_variable = te_pa_mam_fv_fade_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_fade_y_$MV$ } remove_variable = te_pa_mam_fv_fade_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_cartel_$MV$ } remove_variable = te_pa_mam_cartel_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_reg_$MV$ } remove_variable = te_pa_mam_reg_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_press_$MV$ } remove_variable = te_pa_mam_press_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_found_$MV$ } remove_variable = te_pa_mam_found_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_town_$MV$ } remove_variable = te_pa_mam_town_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_lab_$MV$ } remove_variable = te_pa_mam_lab_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_ma_sc_month_$MV$ } remove_variable = te_pa_mam_ma_sc_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_ma_sc_funds_$MV$ } remove_variable = te_pa_mam_ma_sc_funds_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_ma_sc_turns_$MV$ } remove_variable = te_pa_mam_ma_sc_turns_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_ma_sc_n_$MV$ } remove_variable = te_pa_mam_ma_sc_n_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_stage_$MV$ } remove_variable = te_pa_mam_stage_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_stage_month_$MV$ } remove_variable = te_pa_mam_stage_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_stage_up_n_$MV$ } remove_variable = te_pa_mam_stage_up_n_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_stage_down_n_$MV$ } remove_variable = te_pa_mam_stage_down_n_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_name_$MV$ } remove_variable = te_pa_mam_org_name_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_wing_$MV$ } remove_variable = te_pa_mam_org_wing_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_outrage_$MV$ } remove_variable = te_pa_mam_org_outrage_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_outrage_month_$MV$ } remove_variable = te_pa_mam_org_outrage_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_$MV$ } remove_variable = te_pa_mam_org_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_cell_$MV$ } remove_variable = te_pa_mam_cell_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_arm_$MV$ } remove_variable = te_pa_mam_arm_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_defeat_month_$MV$ } remove_variable = te_pa_mam_org_defeat_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_free_ban_until_$MV$ } remove_variable = te_pa_mam_org_free_ban_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_cw_$MV$ } remove_variable = te_pa_mam_org_cw_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_banned_$MV$ } remove_variable = te_pa_mam_org_banned_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_recog_$MV$ } remove_variable = te_pa_mam_org_recog_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_deal_until_$MV$ } remove_variable = te_pa_mam_org_deal_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_convict_month_$MV$ } remove_variable = te_pa_mam_org_convict_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_repress_pts_$MV$ } remove_variable = te_pa_mam_org_repress_pts_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_immune_until_$MV$ } remove_variable = te_pa_mam_org_immune_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_cell_known_$MV$ } remove_variable = te_pa_mam_org_cell_known_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_arm_known_$MV$ } remove_variable = te_pa_mam_org_arm_known_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_inquiry_until_$MV$ } remove_variable = te_pa_mam_org_inquiry_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_case_end_$MV$ } remove_variable = te_pa_mam_org_case_end_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_sweep_until_$MV$ } remove_variable = te_pa_mam_org_sweep_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_hold_until_$MV$ } remove_variable = te_pa_mam_org_hold_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_recog_fv_month_$MV$ } remove_variable = te_pa_mam_org_recog_fv_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_lift_fv_month_$MV$ } remove_variable = te_pa_mam_org_lift_fv_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_terms_month_$MV$ } remove_variable = te_pa_mam_org_terms_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_broke_month_$MV$ } remove_variable = te_pa_mam_org_broke_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_rally_until_$MV$ } remove_variable = te_pa_mam_org_rally_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_backlash_until_$MV$ } remove_variable = te_pa_mam_org_backlash_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_ban_free_$MV$ } remove_variable = te_pa_mam_org_ban_free_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_ai_supp_$MV$ } remove_variable = te_pa_mam_org_ai_supp_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_attack_month_$MV$ } remove_variable = te_pa_mam_org_attack_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_deed_month_$MV$ } remove_variable = te_pa_mam_org_deed_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_mild_until_$MV$ } remove_variable = te_pa_mam_org_mild_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_peace_until_$MV$ } remove_variable = te_pa_mam_org_peace_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_strike_until_$MV$ } remove_variable = te_pa_mam_org_strike_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_shut_since_$MV$ } remove_variable = te_pa_mam_org_shut_since_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_arb_fv_month_$MV$ } remove_variable = te_pa_mam_org_arb_fv_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_break_fv_month_$MV$ } remove_variable = te_pa_mam_org_break_fv_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_case_fv_month_$MV$ } remove_variable = te_pa_mam_org_case_fv_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_peace_fv_month_$MV$ } remove_variable = te_pa_mam_org_peace_fv_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_vgr_month_$MV$ } remove_variable = te_pa_mam_org_vgr_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_strike_at_$MV$ } remove_variable = te_pa_mam_org_strike_at_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_vgr_pts_$MV$ } remove_variable = te_pa_mam_org_vgr_pts_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_org_$MV$ } remove_variable = te_pa_mam_rv_org_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_org_by_$MV$ } remove_variable = te_pa_mam_rv_org_by_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_org_known_$MV$ } remove_variable = te_pa_mam_rv_org_known_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_cell_$MV$ } remove_variable = te_pa_mam_rv_cell_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_cell_by_$MV$ } remove_variable = te_pa_mam_rv_cell_by_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_cell_known_$MV$ } remove_variable = te_pa_mam_rv_cell_known_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_org_in_acc_$MV$ } remove_variable = te_pa_mam_rv_org_in_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_org_in_y_$MV$ } remove_variable = te_pa_mam_rv_org_in_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_org_fade_acc_$MV$ } remove_variable = te_pa_mam_rv_org_fade_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_org_fade_y_$MV$ } remove_variable = te_pa_mam_rv_org_fade_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_cell_in_acc_$MV$ } remove_variable = te_pa_mam_rv_cell_in_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_cell_in_y_$MV$ } remove_variable = te_pa_mam_rv_cell_in_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_cell_fade_acc_$MV$ } remove_variable = te_pa_mam_rv_cell_fade_acc_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_rv_cell_fade_y_$MV$ } remove_variable = te_pa_mam_rv_cell_fade_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_campaign_total_$MV$ } remove_variable = te_pa_mam_campaign_total_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_campaign_open_$MV$ } remove_variable = te_pa_mam_campaign_open_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_pt_again_$MV$ } remove_variable = te_pa_mam_org_pt_again_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_pl_until_$MV$ } remove_variable = te_pa_mam_org_pl_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_pl_kept_month_$MV$ } remove_variable = te_pa_mam_org_pl_kept_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_talks_month_$MV$ } remove_variable = te_pa_mam_org_talks_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_calloff_month_$MV$ } remove_variable = te_pa_mam_org_calloff_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_assn_month_$MV$ } remove_variable = te_pa_mam_org_assn_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_gov_month_$MV$ } remove_variable = te_pa_mam_org_gov_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_pt_ask_$MV$ } remove_variable = te_pa_mam_org_pt_ask_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_pt_law_$MV$ } remove_variable = te_pa_mam_org_pt_law_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_pl_law_$MV$ } remove_variable = te_pa_mam_org_pl_law_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_talks_round_$MV$ } remove_variable = te_pa_mam_org_talks_round_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_talks_a1_$MV$ } remove_variable = te_pa_mam_org_talks_a1_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_talks_a2_$MV$ } remove_variable = te_pa_mam_org_talks_a2_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_talks_a3_$MV$ } remove_variable = te_pa_mam_org_talks_a3_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_talks_d1_$MV$ } remove_variable = te_pa_mam_org_talks_d1_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_talks_d2_$MV$ } remove_variable = te_pa_mam_org_talks_d2_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_talks_pen_$MV$ } remove_variable = te_pa_mam_org_talks_pen_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_cm_secret_$MV$ } remove_variable = te_pa_mam_org_cm_secret_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_cm_asked_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_fv_cm_asked_law_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_law_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_down_law_$MV$ } remove_variable = te_pa_mam_org_down_law_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_back_law_$MV$ } remove_variable = te_pa_mam_org_back_law_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_march_month_$MV$ } remove_variable = te_pa_mam_org_march_month_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_march_until_$MV$ } remove_variable = te_pa_mam_org_march_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_revulsion_until_$MV$ } remove_variable = te_pa_mam_org_revulsion_until_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_org_anger_until_$MV$ } remove_variable = te_pa_mam_org_anger_until_$MV$ }
-		if = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }
-		remove_variable = te_pa_mam_month_$MV$
+		te_pa_gen_ma_mirror_drop = { MV = $MV$ }
 	}
+}
+
+# Country scope. The mirror for the key removed whole, every field, the month and the ma_revolution self-
+# check's mark for the key (te_pa_gen_ma_cw_restore's): te_pa_gen_ma_mirror_clear's, and the identity slot's
+# when its record is closed or the slot let go (te_pa_org_slot_free, the organizations design § 14).
+te_pa_gen_ma_mirror_drop = {
+	if = { limit = { has_variable = te_pa_mam_init_$MV$ } remove_variable = te_pa_mam_init_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_kind_$MV$ } remove_variable = te_pa_mam_kind_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_turn_in_$MV$ } remove_variable = te_pa_mam_turn_in_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_ma_born_$MV$ } remove_variable = te_pa_mam_ma_born_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_turns_$MV$ } remove_variable = te_pa_mam_turns_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_age_q_$MV$ } remove_variable = te_pa_mam_age_q_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_goal_$MV$ } remove_variable = te_pa_mam_goal_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_reason_$MV$ } remove_variable = te_pa_mam_reason_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_reason_val_$MV$ } remove_variable = te_pa_mam_reason_val_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_reason_good_$MV$ } remove_variable = te_pa_mam_reason_good_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_reason_law_$MV$ } remove_variable = te_pa_mam_reason_law_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_funds_$MV$ } remove_variable = te_pa_mam_funds_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_$MV$ } remove_variable = te_pa_mam_conn_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_stand_$MV$ } remove_variable = te_pa_mam_stand_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_griev_$MV$ } remove_variable = te_pa_mam_griev_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_restrained_q_$MV$ } remove_variable = te_pa_mam_restrained_q_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_posture_$MV$ } remove_variable = te_pa_mam_posture_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_posture_hand_$MV$ } remove_variable = te_pa_mam_posture_hand_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_$MV$ } remove_variable = te_pa_mam_fv_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } remove_variable = te_pa_mam_inc_ret_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_ret_y_$MV$ } remove_variable = te_pa_mam_inc_ret_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_rent_acc_$MV$ } remove_variable = te_pa_mam_inc_rent_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_rent_y_$MV$ } remove_variable = te_pa_mam_inc_rent_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_conc_acc_$MV$ } remove_variable = te_pa_mam_inc_conc_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_conc_y_$MV$ } remove_variable = te_pa_mam_inc_conc_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_relief_acc_$MV$ } remove_variable = te_pa_mam_inc_relief_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_relief_y_$MV$ } remove_variable = te_pa_mam_inc_relief_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_other_acc_$MV$ } remove_variable = te_pa_mam_inc_other_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_other_y_$MV$ } remove_variable = te_pa_mam_inc_other_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_trade_acc_$MV$ } remove_variable = te_pa_mam_inc_trade_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_trade_y_$MV$ } remove_variable = te_pa_mam_inc_trade_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_dues_acc_$MV$ } remove_variable = te_pa_mam_inc_dues_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_dues_y_$MV$ } remove_variable = te_pa_mam_inc_dues_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_conc_hid_acc_$MV$ } remove_variable = te_pa_mam_inc_conc_hid_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_inc_conc_hid_y_$MV$ } remove_variable = te_pa_mam_inc_conc_hid_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_points_acc_$MV$ } remove_variable = te_pa_mam_out_points_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_points_y_$MV$ } remove_variable = te_pa_mam_out_points_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_upkeep_acc_$MV$ } remove_variable = te_pa_mam_out_upkeep_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_upkeep_y_$MV$ } remove_variable = te_pa_mam_out_upkeep_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_found_acc_$MV$ } remove_variable = te_pa_mam_out_found_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_found_y_$MV$ } remove_variable = te_pa_mam_out_found_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_camp_acc_$MV$ } remove_variable = te_pa_mam_out_camp_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_camp_y_$MV$ } remove_variable = te_pa_mam_out_camp_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_tech_acc_$MV$ } remove_variable = te_pa_mam_out_tech_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_tech_y_$MV$ } remove_variable = te_pa_mam_out_tech_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_labor_acc_$MV$ } remove_variable = te_pa_mam_out_labor_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_labor_y_$MV$ } remove_variable = te_pa_mam_out_labor_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_abroad_acc_$MV$ } remove_variable = te_pa_mam_out_abroad_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_abroad_y_$MV$ } remove_variable = te_pa_mam_out_abroad_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_other_acc_$MV$ } remove_variable = te_pa_mam_out_other_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_other_y_$MV$ } remove_variable = te_pa_mam_out_other_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_rival_acc_$MV$ } remove_variable = te_pa_mam_out_rival_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_rival_y_$MV$ } remove_variable = te_pa_mam_out_rival_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_secret_acc_$MV$ } remove_variable = te_pa_mam_out_secret_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_secret_y_$MV$ } remove_variable = te_pa_mam_out_secret_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_in_acc_$MV$ } remove_variable = te_pa_mam_conn_in_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_in_y_$MV$ } remove_variable = te_pa_mam_conn_in_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_out_acc_$MV$ } remove_variable = te_pa_mam_conn_out_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_out_y_$MV$ } remove_variable = te_pa_mam_conn_out_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_spent_acc_$MV$ } remove_variable = te_pa_mam_conn_spent_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_spent_y_$MV$ } remove_variable = te_pa_mam_conn_spent_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_ev_acc_$MV$ } remove_variable = te_pa_mam_conn_ev_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_ev_y_$MV$ } remove_variable = te_pa_mam_conn_ev_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_secret_acc_$MV$ } remove_variable = te_pa_mam_conn_secret_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_conn_secret_y_$MV$ } remove_variable = te_pa_mam_conn_secret_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_stand_ev_acc_$MV$ } remove_variable = te_pa_mam_stand_ev_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_stand_ev_y_$MV$ } remove_variable = te_pa_mam_stand_ev_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_earned_acc_$MV$ } remove_variable = te_pa_mam_fv_earned_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_earned_y_$MV$ } remove_variable = te_pa_mam_fv_earned_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_petition_acc_$MV$ } remove_variable = te_pa_mam_fv_petition_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_petition_y_$MV$ } remove_variable = te_pa_mam_fv_petition_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_spent_acc_$MV$ } remove_variable = te_pa_mam_fv_spent_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_spent_y_$MV$ } remove_variable = te_pa_mam_fv_spent_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_lost_acc_$MV$ } remove_variable = te_pa_mam_fv_lost_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_lost_y_$MV$ } remove_variable = te_pa_mam_fv_lost_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_fade_acc_$MV$ } remove_variable = te_pa_mam_fv_fade_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_fade_y_$MV$ } remove_variable = te_pa_mam_fv_fade_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_cartel_$MV$ } remove_variable = te_pa_mam_cartel_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_reg_$MV$ } remove_variable = te_pa_mam_reg_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_press_$MV$ } remove_variable = te_pa_mam_press_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_found_$MV$ } remove_variable = te_pa_mam_found_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_town_$MV$ } remove_variable = te_pa_mam_town_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_lab_$MV$ } remove_variable = te_pa_mam_lab_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_ma_sc_month_$MV$ } remove_variable = te_pa_mam_ma_sc_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_ma_sc_funds_$MV$ } remove_variable = te_pa_mam_ma_sc_funds_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_ma_sc_turns_$MV$ } remove_variable = te_pa_mam_ma_sc_turns_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_ma_sc_n_$MV$ } remove_variable = te_pa_mam_ma_sc_n_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_stage_$MV$ } remove_variable = te_pa_mam_stage_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_stage_month_$MV$ } remove_variable = te_pa_mam_stage_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_stage_up_n_$MV$ } remove_variable = te_pa_mam_stage_up_n_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_stage_down_n_$MV$ } remove_variable = te_pa_mam_stage_down_n_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_name_$MV$ } remove_variable = te_pa_mam_org_name_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_wing_$MV$ } remove_variable = te_pa_mam_org_wing_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_outrage_$MV$ } remove_variable = te_pa_mam_org_outrage_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_outrage_month_$MV$ } remove_variable = te_pa_mam_org_outrage_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_$MV$ } remove_variable = te_pa_mam_org_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_cell_$MV$ } remove_variable = te_pa_mam_cell_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_arm_$MV$ } remove_variable = te_pa_mam_arm_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_defeat_month_$MV$ } remove_variable = te_pa_mam_org_defeat_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_free_ban_until_$MV$ } remove_variable = te_pa_mam_org_free_ban_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_cw_$MV$ } remove_variable = te_pa_mam_org_cw_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_banned_$MV$ } remove_variable = te_pa_mam_org_banned_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_recog_$MV$ } remove_variable = te_pa_mam_org_recog_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_deal_until_$MV$ } remove_variable = te_pa_mam_org_deal_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_convict_month_$MV$ } remove_variable = te_pa_mam_org_convict_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_repress_pts_$MV$ } remove_variable = te_pa_mam_org_repress_pts_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_immune_until_$MV$ } remove_variable = te_pa_mam_org_immune_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_cell_known_$MV$ } remove_variable = te_pa_mam_org_cell_known_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_arm_known_$MV$ } remove_variable = te_pa_mam_org_arm_known_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_inquiry_until_$MV$ } remove_variable = te_pa_mam_org_inquiry_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_case_end_$MV$ } remove_variable = te_pa_mam_org_case_end_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_sweep_until_$MV$ } remove_variable = te_pa_mam_org_sweep_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_hold_until_$MV$ } remove_variable = te_pa_mam_org_hold_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_recog_fv_month_$MV$ } remove_variable = te_pa_mam_org_recog_fv_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_lift_fv_month_$MV$ } remove_variable = te_pa_mam_org_lift_fv_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_terms_month_$MV$ } remove_variable = te_pa_mam_org_terms_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_broke_month_$MV$ } remove_variable = te_pa_mam_org_broke_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_rally_until_$MV$ } remove_variable = te_pa_mam_org_rally_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_backlash_until_$MV$ } remove_variable = te_pa_mam_org_backlash_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_ban_free_$MV$ } remove_variable = te_pa_mam_org_ban_free_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_ai_supp_$MV$ } remove_variable = te_pa_mam_org_ai_supp_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_attack_month_$MV$ } remove_variable = te_pa_mam_org_attack_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_deed_month_$MV$ } remove_variable = te_pa_mam_org_deed_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_mild_until_$MV$ } remove_variable = te_pa_mam_org_mild_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_peace_until_$MV$ } remove_variable = te_pa_mam_org_peace_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_strike_until_$MV$ } remove_variable = te_pa_mam_org_strike_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_shut_since_$MV$ } remove_variable = te_pa_mam_org_shut_since_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_arb_fv_month_$MV$ } remove_variable = te_pa_mam_org_arb_fv_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_break_fv_month_$MV$ } remove_variable = te_pa_mam_org_break_fv_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_case_fv_month_$MV$ } remove_variable = te_pa_mam_org_case_fv_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_peace_fv_month_$MV$ } remove_variable = te_pa_mam_org_peace_fv_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_vgr_month_$MV$ } remove_variable = te_pa_mam_org_vgr_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_strike_at_$MV$ } remove_variable = te_pa_mam_org_strike_at_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_vgr_pts_$MV$ } remove_variable = te_pa_mam_org_vgr_pts_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_org_$MV$ } remove_variable = te_pa_mam_rv_org_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_org_by_$MV$ } remove_variable = te_pa_mam_rv_org_by_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_org_known_$MV$ } remove_variable = te_pa_mam_rv_org_known_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_cell_$MV$ } remove_variable = te_pa_mam_rv_cell_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_cell_by_$MV$ } remove_variable = te_pa_mam_rv_cell_by_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_cell_known_$MV$ } remove_variable = te_pa_mam_rv_cell_known_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_org_in_acc_$MV$ } remove_variable = te_pa_mam_rv_org_in_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_org_in_y_$MV$ } remove_variable = te_pa_mam_rv_org_in_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_org_fade_acc_$MV$ } remove_variable = te_pa_mam_rv_org_fade_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_org_fade_y_$MV$ } remove_variable = te_pa_mam_rv_org_fade_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_cell_in_acc_$MV$ } remove_variable = te_pa_mam_rv_cell_in_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_cell_in_y_$MV$ } remove_variable = te_pa_mam_rv_cell_in_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_cell_fade_acc_$MV$ } remove_variable = te_pa_mam_rv_cell_fade_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_rv_cell_fade_y_$MV$ } remove_variable = te_pa_mam_rv_cell_fade_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_campaign_total_$MV$ } remove_variable = te_pa_mam_campaign_total_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_campaign_open_$MV$ } remove_variable = te_pa_mam_campaign_open_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_pt_again_$MV$ } remove_variable = te_pa_mam_org_pt_again_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_pl_until_$MV$ } remove_variable = te_pa_mam_org_pl_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_pl_kept_month_$MV$ } remove_variable = te_pa_mam_org_pl_kept_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_talks_month_$MV$ } remove_variable = te_pa_mam_org_talks_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_calloff_month_$MV$ } remove_variable = te_pa_mam_org_calloff_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_assn_month_$MV$ } remove_variable = te_pa_mam_org_assn_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_gov_month_$MV$ } remove_variable = te_pa_mam_org_gov_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_pt_ask_$MV$ } remove_variable = te_pa_mam_org_pt_ask_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_pt_law_$MV$ } remove_variable = te_pa_mam_org_pt_law_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_pl_law_$MV$ } remove_variable = te_pa_mam_org_pl_law_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_talks_round_$MV$ } remove_variable = te_pa_mam_org_talks_round_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_talks_a1_$MV$ } remove_variable = te_pa_mam_org_talks_a1_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_talks_a2_$MV$ } remove_variable = te_pa_mam_org_talks_a2_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_talks_a3_$MV$ } remove_variable = te_pa_mam_org_talks_a3_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_talks_d1_$MV$ } remove_variable = te_pa_mam_org_talks_d1_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_talks_d2_$MV$ } remove_variable = te_pa_mam_org_talks_d2_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_talks_pen_$MV$ } remove_variable = te_pa_mam_org_talks_pen_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_cm_secret_$MV$ } remove_variable = te_pa_mam_org_cm_secret_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_cm_asked_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_fv_cm_asked_law_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_law_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_down_law_$MV$ } remove_variable = te_pa_mam_org_down_law_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_back_law_$MV$ } remove_variable = te_pa_mam_org_back_law_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_march_month_$MV$ } remove_variable = te_pa_mam_org_march_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_march_until_$MV$ } remove_variable = te_pa_mam_org_march_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_revulsion_until_$MV$ } remove_variable = te_pa_mam_org_revulsion_until_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_anger_until_$MV$ } remove_variable = te_pa_mam_org_anger_until_$MV$ }
+	if = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_month_$MV$ } remove_variable = te_pa_mam_month_$MV$ }
 }
 
 # Country scope, a civil war's winner where the revolutionaries won (te_pa_repair_after_civil_war, through
@@ -106602,7 +106612,10 @@ te_pa_gen_ma_mirror_clear = {
 # loser held a mirror for the type, it is copied over the winner's field by field, and the winner's movement
 # of the type lets its own record go (te_pa_ma_suspend, no mirror write), so the next pulse's attach gives it
 # the nation's. Where the loser held none, the winner's own record stands. The ma_revolution self-check's
-# mark: the loser's te_pa_ma_born for the type, on the winner, read at the attach that restores the type.
+# mark: the loser's te_pa_ma_born for the type, on the winner, read at the attach that restores the type. An
+# identity slot's mirror is copied the same way (MV = i<n>); the slot's own keys (its type, its people and its
+# month) reach the winner in the merge, since an uprising holds no slot while its war runs (te_pa_quarter's
+# ranking skips it, as the host's walk does), and the record of the slot's people restores at the attach.
 te_pa_gen_ma_cw_restore = {
 	if = {
 		limit = { scope:te_cw_loser ?= { has_variable = te_pa_mam_month_$MV$ } }
@@ -106968,7 +106981,7 @@ te_pa_gen_ma_cw_restore = {
 		}
 		every_political_movement = {
 			limit = {
-				is_political_movement_type = $MV$
+				te_pa_gen_ma_of_$MV$ = yes
 				has_variable = te_pa_init
 				te_pa_is_ma = yes
 			}
@@ -106977,9 +106990,10 @@ te_pa_gen_ma_cw_restore = {
 	}
 }
 
-# Scope: a political movement of a type a movement actor can be hosted on. Calls DO with MV its type's key:
-# the one place a movement is taken to its key (every type the generator knows but the cultural and religious
-# ones; nothing for another).
+# Scope: a political movement of a type a movement actor can be hosted on. Calls DO with MV its key: the one
+# place a movement is taken to its key. A type keyed by type, its type's key; a slot type
+# (te_pa_gen_ma_slot_type: one whose definition picks a culture or a religion for each movement), the identity
+# slot its record holds (te_pa_org_slot, i<n>), nothing while it holds none. Nothing for any other type.
 te_pa_gen_ma_type_do = {
 	if = { limit = { is_political_movement_type = movement_anarchist } $DO$ = { MV = movement_anarchist } }
 	else_if = { limit = { is_political_movement_type = movement_anti_communist } $DO$ = { MV = movement_anti_communist } }
@@ -107019,10 +107033,17 @@ te_pa_gen_ma_type_do = {
 	else_if = { limit = { is_political_movement_type = movement_transhumanist } $DO$ = { MV = movement_transhumanist } }
 	else_if = { limit = { is_political_movement_type = movement_utilitarian } $DO$ = { MV = movement_utilitarian } }
 	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } $DO$ = { MV = movement_yugoslav_national } }
+	else_if = {
+		limit = { te_pa_gen_ma_slot_type = yes }
+		if = { limit = { var:te_pa_org_slot ?= 1 } $DO$ = { MV = i1 } }
+		else_if = { limit = { var:te_pa_org_slot ?= 2 } $DO$ = { MV = i2 } }
+		else_if = { limit = { var:te_pa_org_slot ?= 3 } $DO$ = { MV = i3 } }
+		else_if = { limit = { var:te_pa_org_slot ?= 4 } $DO$ = { MV = i4 } }
+	}
 }
 
-# Country scope. Calls DO with MV each type's key, for every type te_pa_gen_ma_type_do knows, in the same
-# order.
+# Country scope. Calls DO with MV each key, for every type te_pa_gen_ma_type_do keys by type and then every
+# identity slot (i1 to private_actors_config.ORG_SLOT_N), in the same order.
 te_pa_gen_ma_each_type = {
 	$DO$ = { MV = movement_anarchist }
 	$DO$ = { MV = movement_anti_communist }
@@ -107062,6 +107083,184 @@ te_pa_gen_ma_each_type = {
 	$DO$ = { MV = movement_transhumanist }
 	$DO$ = { MV = movement_utilitarian }
 	$DO$ = { MV = movement_yugoslav_national }
+	$DO$ = { MV = i1 }
+	$DO$ = { MV = i2 }
+	$DO$ = { MV = i3 }
+	$DO$ = { MV = i4 }
+}
+
+# Any scope. Calls DO with N each identity slot's number, 1 to private_actors_config.ORG_SLOT_N (the
+# organizations design § 14): the slots' ranking and its steps (te_pa_org_slot_effects.txt), so the count
+# lives in the config alone.
+te_pa_gen_ma_each_slot = {
+	$DO$ = { N = 1 }
+	$DO$ = { N = 2 }
+	$DO$ = { N = 3 }
+	$DO$ = { N = 4 }
+}
+
+# Scope: a political movement of a slot type (te_pa_ma_attach; te_pa_org_slots_rank, for a movement with no
+# record), its country its owner. The identity slot its own people hold (the organizations design § 14): the
+# slot whose type (te_pa_mai<n>_type) is its type's te_pa_gen_mv_n and whose people (te_pa_mai<n>_who, stored
+# from a movement's own link when the slot was taken) are its own culture or religion, compared through its
+# own link and nothing else, set as te_pa_org_slot; with none, te_pa_org_slot removed.
+te_pa_gen_ma_slot_find = {
+	if = { limit = { has_variable = te_pa_org_slot } remove_variable = te_pa_org_slot }
+	if = {
+		limit = { is_political_movement_type = movement_cultural_minority }
+		if = {
+			limit = {
+				owner ?= { var:te_pa_mai1_type ?= 12 }
+				culture ?= { this = prev.owner.var:te_pa_mai1_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 1 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai2_type ?= 12 }
+				culture ?= { this = prev.owner.var:te_pa_mai2_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 2 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai3_type ?= 12 }
+				culture ?= { this = prev.owner.var:te_pa_mai3_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 3 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai4_type ?= 12 }
+				culture ?= { this = prev.owner.var:te_pa_mai4_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 4 }
+		}
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_hindu_nationalist }
+		if = {
+			limit = {
+				owner ?= { var:te_pa_mai1_type ?= 18 }
+				religion ?= { this = prev.owner.var:te_pa_mai1_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 1 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai2_type ?= 18 }
+				religion ?= { this = prev.owner.var:te_pa_mai2_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 2 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai3_type ?= 18 }
+				religion ?= { this = prev.owner.var:te_pa_mai3_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 3 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai4_type ?= 18 }
+				religion ?= { this = prev.owner.var:te_pa_mai4_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 4 }
+		}
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_muslim_nationalist }
+		if = {
+			limit = {
+				owner ?= { var:te_pa_mai1_type ?= 29 }
+				religion ?= { this = prev.owner.var:te_pa_mai1_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 1 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai2_type ?= 29 }
+				religion ?= { this = prev.owner.var:te_pa_mai2_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 2 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai3_type ?= 29 }
+				religion ?= { this = prev.owner.var:te_pa_mai3_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 3 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai4_type ?= 29 }
+				religion ?= { this = prev.owner.var:te_pa_mai4_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 4 }
+		}
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_religious_minority }
+		if = {
+			limit = {
+				owner ?= { var:te_pa_mai1_type ?= 37 }
+				religion ?= { this = prev.owner.var:te_pa_mai1_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 1 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai2_type ?= 37 }
+				religion ?= { this = prev.owner.var:te_pa_mai2_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 2 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai3_type ?= 37 }
+				religion ?= { this = prev.owner.var:te_pa_mai3_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 3 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai4_type ?= 37 }
+				religion ?= { this = prev.owner.var:te_pa_mai4_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 4 }
+		}
+	}
+	else_if = {
+		limit = { is_political_movement_type = movement_slave_revolt }
+		if = {
+			limit = {
+				owner ?= { var:te_pa_mai1_type ?= 40 }
+				culture ?= { this = prev.owner.var:te_pa_mai1_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 1 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai2_type ?= 40 }
+				culture ?= { this = prev.owner.var:te_pa_mai2_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 2 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai3_type ?= 40 }
+				culture ?= { this = prev.owner.var:te_pa_mai3_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 3 }
+		}
+		else_if = {
+			limit = {
+				owner ?= { var:te_pa_mai4_type ?= 40 }
+				culture ?= { this = prev.owner.var:te_pa_mai4_who }
+			}
+			set_variable = { name = te_pa_org_slot value = 4 }
+		}
+	}
 }
 
 # Scope: a political movement, a movement actor (te_pa_ma_attach after a restore; te_pa_resume's movement
@@ -107420,6 +107619,16 @@ te_pa_gen_org_name_draw = {
 			1 = { set_variable = { name = te_pa_org_name value = 26 } }  # League
 		}
 	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 3 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_name value = 29 } }  # National Union
+			1 = { set_variable = { name = te_pa_org_name value = 30 } }  # People's Council
+			1 = { set_variable = { name = te_pa_org_name value = 31 } }  # Association
+			1 = { set_variable = { name = te_pa_org_name value = 32 } }  # Rights League
+			1 = { trigger = { game_date >= 1900.1.1 } set_variable = { name = te_pa_org_name value = 33 } }  # National Assembly
+		}
+	}
 }
 
 # Scope: a political movement, an organization, the first time it reaches Armed (te_pa_org_stage_set). Its
@@ -107456,6 +107665,14 @@ te_pa_gen_org_wing_draw = {
 		random_list = {
 			1 = { set_variable = { name = te_pa_org_wing value = 27 } }  # Volunteer Bands
 			1 = { set_variable = { name = te_pa_org_wing value = 28 } }  # Partisans
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 3 }
+		random_list = {
+			1 = { trigger = { game_date < 1900.1.1 } set_variable = { name = te_pa_org_wing value = 34 } }  # Volunteer Army
+			1 = { trigger = { game_date >= 1900.1.1 } set_variable = { name = te_pa_org_wing value = 35 } }  # Liberation Army
+			1 = { trigger = { game_date >= 1945.1.1 } set_variable = { name = te_pa_org_wing value = 36 } }  # Freedom Fighters
 		}
 	}
 }

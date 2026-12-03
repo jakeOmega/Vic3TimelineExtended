@@ -7155,6 +7155,26 @@ te_pa_org_name_c = {
 		localization_key = te_pa_oname_26
 	}
 	text = {
+		trigger = { OR = { var:te_pa_r_oname ?= 29 var:te_pa_l_oname ?= 29 } }
+		localization_key = te_pa_oname_29
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_oname ?= 30 var:te_pa_l_oname ?= 30 } }
+		localization_key = te_pa_oname_30
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_oname ?= 31 var:te_pa_l_oname ?= 31 } }
+		localization_key = te_pa_oname_31
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_oname ?= 32 var:te_pa_l_oname ?= 32 } }
+		localization_key = te_pa_oname_32
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_oname ?= 33 var:te_pa_l_oname ?= 33 } }
+		localization_key = te_pa_oname_33
+	}
+	text = {
 		localization_key = te_pa_org_name_none
 	}
 }
@@ -7206,6 +7226,18 @@ te_pa_org_wing_c = {
 	text = {
 		trigger = { OR = { var:te_pa_r_owing ?= 28 var:te_pa_l_owing ?= 28 } }
 		localization_key = te_pa_oname_28
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_owing ?= 34 var:te_pa_l_owing ?= 34 } }
+		localization_key = te_pa_oname_34
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_owing ?= 35 var:te_pa_l_owing ?= 35 } }
+		localization_key = te_pa_oname_35
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_owing ?= 36 var:te_pa_l_owing ?= 36 } }
+		localization_key = te_pa_oname_36
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -7445,6 +7477,26 @@ te_pa_org_name_cn = {
 		localization_key = te_pa_oname_f_26_25
 	}
 	text = {
+		trigger = { var:te_pa_org_name_stage ?= 29 }
+		localization_key = te_pa_oname_29
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 30 }
+		localization_key = te_pa_oname_30
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 31 }
+		localization_key = te_pa_oname_31
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 32 }
+		localization_key = te_pa_oname_32
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 33 }
+		localization_key = te_pa_oname_33
+	}
+	text = {
 		localization_key = te_pa_org_name_none
 	}
 }
@@ -7680,6 +7732,26 @@ te_pa_org_pt_name_cn = {
 	text = {
 		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 26 is_political_movement_type = movement_meiji_restorationist } }
 		localization_key = te_pa_oname_f_26_25
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 29 } }
+		localization_key = te_pa_oname_29
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 30 } }
+		localization_key = te_pa_oname_30
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 31 } }
+		localization_key = te_pa_oname_31
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 32 } }
+		localization_key = te_pa_oname_32
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 33 } }
+		localization_key = te_pa_oname_33
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -7918,6 +7990,26 @@ te_pa_org_tname_c = {
 	text = {
 		trigger = { var:te_pa_l_toname ?= 26 var:te_pa_l_tmvn ?= 25 }
 		localization_key = te_pa_oname_f_26_25
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 29 }
+		localization_key = te_pa_oname_29
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 30 }
+		localization_key = te_pa_oname_30
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 31 }
+		localization_key = te_pa_oname_31
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 32 }
+		localization_key = te_pa_oname_32
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 33 }
+		localization_key = te_pa_oname_33
 	}
 	text = {
 		localization_key = te_pa_org_name_none

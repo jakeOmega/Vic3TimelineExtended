@@ -1,0 +1,626 @@
+﻿# Private Actors: the identity slots (the organizations design § 14, slice C: docs/superpowers/specs/2026-12-01-pa-
+# organizations-design.md; docs/systems/mod_systems/private_actors.md § Organizations). A movement type whose definition
+# picks a culture or a religion for each movement (the slot types, te_pa_gen_ma_slot_type: the cultural and religious
+# minorities, the slave revolts, the Hindu and Muslim nationalists) can have several movements in one country, so its
+# organizations' mirrors cannot be keyed by type. A country holds private_actors_config.ORG_SLOT_N slots (four: the
+# owner, 2026-12-01, "Good, as long as it is the 4 largest, I think this works"), each on the country:
+#   te_pa_mai<n>_type   the type's te_pa_gen_mv_n
+#   te_pa_mai<n>_who    its people: the movement's own culture or religion, stored from its own link when it took the
+#                       slot (te_pa_org_slot_take) and read only in a comparison with a movement's own link
+#                       (te_pa_gen_ma_slot_find), never as a value (the identity bar, § 13.4)
+#   te_pa_mai<n>_since  the month taken
+#   te_pa_mam_sup_i<n>  its support at the quarter's last reading (0 while its record waits)
+# and its mirror, the generated mirror's fields keyed i<n> (te_pa_mam_<field>_i<n>: te_pa_gen_ma_type_do sends a slotted
+# record's writes there). The record holds its slot as te_pa_org_slot, found from its own people at every attach.
+#
+# The quarter ranks them (te_pa_org_slots_rank), reading every movement of a slot type above the founding floor:
+#   - a free slot is taken by the largest movement without one;
+#   - with none free, the largest without one challenges the smallest slotted one, a waiting record (its movement gone,
+#     reading 0) first, else the live organization of least support, and displaces it when its support is at least
+#     1.25 times the other's and 1 point more (te_pa_org_slot_values.txt), at two quarterly readings running
+#     (te_pa_mv_slot_chal_n, on the challenger's movement, reset by a reading that fails, and by another's being the
+#     largest), and the slotted one has held its slot four quarters at least; a waiting record goes at the first reading.
+# A displaced live organization writes ledger line 369 ("is no longer among the four largest of its kind; its record is
+# closed"), and its record is closed as at a suspend with nothing mirrored (te_pa_ma_suspend, MIRROR = no): its holdings
+# go with the record, a pledge lapses with no breach on either side, a running case, Sweep or talks close with no
+# verdict, pressure it authored loses its author, its ledger lines are marked gone. Its movement stays vanilla's and may
+# challenge again, as a new organization with a new name. The new one's record is made at once (te_pa_ma_attach: ledger
+# 340), and a player's country is told (te_pa_org_slot_lost).
+#
+# A revolution's winner takes the nation's slots in the merge (an uprising holds none while its war runs: te_pa_quarter
+# ranks no country holding te_cw_origin) and their mirrors through te_pa_gen_ma_cw_restore; a seceded country starts
+# with none. A slot whose type the host no longer holds is let go with its mirror (te_pa_org_slots_month); a rule-off
+# keeps slots, records and mirrors, as it keeps the rest.
+#
+# Ledger: 369 (te_pa_ledger_effects.txt's table). Self-checks (once a game, TE_SELF_CHECK OK|BROKEN, the play-test
+# list's Self-checks table): org_slot_key, org_two_slots, org_slots_largest, each at its effect below.
+
+# ---------------------------------------------------------------------------
+# The quarter's ranking
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_quarter after every movement actor's quarter (scope:te_pa_home this country), behind
+# te_pa_gen_ma_any_slot_hosted and never on an uprising while its war runs. Each movement of a slot type with no record
+# finds the slot its own people hold, if any (a waiting record's movement re-formed: the next monthly walk restores it);
+# each slot's support is read (te_pa_slot_live_<n> while its record lives); a slot with no record living or waiting is
+# let go; the free slots are filled; with none free, the largest challenges. The reading's temporaries go at the end.
+te_pa_org_slots_rank = {
+	every_political_movement = {
+		limit = {
+			NOT = { has_variable = te_pa_init }
+			te_pa_gen_ma_slot_type = yes
+		}
+		te_pa_gen_ma_slot_find = yes
+	}
+	te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_read_start }
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_is_ma = yes
+			has_variable = te_pa_org_slot
+		}
+		save_scope_value_as = { name = te_pa_slot_sup_now value = te_pa_ma_support_value }
+		te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_read_live }
+	}
+	te_pa_org_selfcheck_slot_collide = yes
+	te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_free_stuck }
+	te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_fill }
+	set_variable = { name = te_pa_slot_free_n value = 0 }
+	te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_count_free }
+	clear_saved_scope = te_pa_slot_chal
+	if = {
+		limit = { var:te_pa_slot_free_n ?= 0 }
+		ordered_political_movement = {
+			limit = { te_pa_org_slot_candidate = yes }
+			order_by = te_pa_ma_support_value
+			max = 1
+			check_range_bounds = no
+			te_pa_org_slot_challenge = yes
+		}
+	}
+	# The slot challenged changes hands where the challenge carried (te_pa_slot_due): its record closed, the slot
+	# filled again by the largest movement without one, the challenger.
+	if = {
+		limit = { has_variable = te_pa_slot_due }
+		te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_displace }
+		remove_variable = te_pa_slot_due
+	}
+	# A reading counts only for the largest movement without a slot while none is free: every other's goes.
+	if = {
+		limit = { exists = scope:te_pa_slot_chal }
+		every_political_movement = {
+			limit = {
+				has_variable = te_pa_mv_slot_chal_n
+				NOT = { this = scope:te_pa_slot_chal }
+			}
+			remove_variable = te_pa_mv_slot_chal_n
+		}
+	}
+	else = {
+		every_political_movement = {
+			limit = { has_variable = te_pa_mv_slot_chal_n }
+			remove_variable = te_pa_mv_slot_chal_n
+		}
+	}
+	te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_read_end }
+	remove_variable = te_pa_slot_free_n
+	te_pa_drop = { VAR = te_pa_slot_tgt }
+	te_pa_drop = { VAR = te_pa_slot_tgt_sup }
+	te_pa_drop = { VAR = te_pa_slot_tgt_since }
+	te_pa_drop = { VAR = te_pa_slot_tgt_wait }
+}
+
+# Country scope, through te_pa_gen_ma_each_slot (N the slot). A slot taken reads 0 until its record's reading below.
+te_pa_org_slot_read_start = {
+	te_pa_drop = { VAR = te_pa_slot_live_$N$ }
+	if = {
+		limit = { has_variable = te_pa_mai$N$_type }
+		set_variable = { name = te_pa_mam_sup_i$N$ value = 0 }
+	}
+}
+
+# Political movement scope, a record that holds a slot (scope:te_pa_slot_sup_now its support), through
+# te_pa_gen_ma_each_slot: the slot's reading and its live mark, on its country.
+te_pa_org_slot_read_live = {
+	if = {
+		limit = { var:te_pa_org_slot ?= $N$ }
+		owner = {
+			set_variable = { name = te_pa_mam_sup_i$N$ value = scope:te_pa_slot_sup_now }
+			set_variable = { name = te_pa_slot_live_$N$ value = 1 }
+		}
+	}
+}
+
+# Country scope, through te_pa_gen_ma_each_slot. A slot taken whose record neither lives nor waits in its mirror (the
+# attach that took it made none, or its mirror was let go) is let go.
+te_pa_org_slot_free_stuck = {
+	if = {
+		limit = {
+			has_variable = te_pa_mai$N$_type
+			NOT = { has_variable = te_pa_slot_live_$N$ }
+			NOT = { has_variable = te_pa_mam_month_i$N$ }
+		}
+		te_pa_org_slot_free = { N = $N$ }
+	}
+}
+
+# Country scope, through te_pa_gen_ma_each_slot. A free slot is taken by the largest movement without one
+# (te_pa_org_slot_candidate: no record, no slot, at or above the founding floor).
+te_pa_org_slot_fill = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_mai$N$_type } }
+		ordered_political_movement = {
+			limit = { te_pa_org_slot_candidate = yes }
+			order_by = te_pa_ma_support_value
+			max = 1
+			check_range_bounds = no
+			te_pa_org_slot_take = { N = $N$ }
+		}
+	}
+}
+
+# Country scope, through te_pa_gen_ma_each_slot: the free slots counted (te_pa_slot_free_n).
+te_pa_org_slot_count_free = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_mai$N$_type } }
+		change_variable = { name = te_pa_slot_free_n add = 1 }
+	}
+}
+
+# Country scope, through te_pa_gen_ma_each_slot: the reading's live mark goes (te_pa_mam_sup_i<n> stays with the slot).
+te_pa_org_slot_read_end = {
+	te_pa_drop = { VAR = te_pa_slot_live_$N$ }
+}
+
+# ---------------------------------------------------------------------------
+# Taking a slot, the challenge and the displacement
+# ---------------------------------------------------------------------------
+
+# Political movement scope, a movement of a slot type with no record (te_pa_org_slot_fill, te_pa_org_slot_displace;
+# scope:te_pa_home its country): it takes slot N, its people stored from its own link (its culture, or its religion for
+# a faith's movement: te_pa_gen_org_people), its type's number and the month, its challenger's readings dropped; then
+# its record is made as at any attach (te_pa_ma_attach: the slot found again from its own people, the founding floor,
+# ledger 340, the row). The org_slot_key and org_two_slots self-checks read it; where no record came of it, the slot is
+# let go.
+te_pa_org_slot_take = {
+	save_scope_as = te_pa_slot_taker
+	save_scope_value_as = { name = te_pa_slot_taker_n value = te_pa_gen_mv_n }
+	save_scope_value_as = { name = te_pa_slot_taker_sup value = te_pa_ma_support_value }
+	scope:te_pa_home = {
+		set_variable = { name = te_pa_mai$N$_type value = scope:te_pa_slot_taker_n }
+		set_variable = { name = te_pa_mai$N$_since value = te_history_month_index }
+		set_variable = { name = te_pa_mam_sup_i$N$ value = scope:te_pa_slot_taker_sup }
+	}
+	if = {
+		limit = { te_pa_gen_org_people = 2 }
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_mai$N$_who value = scope:te_pa_slot_taker.religion }
+		}
+	}
+	else = {
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_mai$N$_who value = scope:te_pa_slot_taker.culture }
+		}
+	}
+	te_pa_drop = { VAR = te_pa_mv_slot_chal_n }
+	te_pa_ma_attach = yes
+	te_pa_org_selfcheck_slot_key = { N = $N$ }
+	if = {
+		limit = { has_variable = te_pa_init }
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_slot_live_$N$ value = 1 }
+		}
+		te_pa_org_selfcheck_two_slots = { N = $N$ }
+	}
+	else = {
+		scope:te_pa_home = {
+			te_pa_org_slot_free = { N = $N$ }
+		}
+	}
+}
+
+# Political movement scope, the largest movement of a slot type without a slot while every slot is taken
+# (te_pa_org_slots_rank; scope:te_pa_home its country). The slot it challenges: a waiting record first (the lowest
+# such slot), else the live one of least support (te_pa_slot_tgt, its support te_pa_slot_tgt_sup and its month
+# te_pa_slot_tgt_since, on the country). A reading past both margins counts (te_pa_mv_slot_chal_n, at most the
+# readings needed); one that fails drops the count. It displaces the slot at the readings needed (a waiting record at
+# the first), once the slot has been held four quarters: te_pa_slot_due on the country, for the ranking's next step
+# (te_pa_org_slot_displace, at the country's scope, so the challenger takes the slot through the fill's walk over
+# movements as every taker does, the only way pa_identity_audit lets a slot's people be compared).
+te_pa_org_slot_challenge = {
+	save_scope_as = te_pa_slot_chal
+	owner = {
+		set_variable = { name = te_pa_slot_tgt value = 0 }
+		set_variable = { name = te_pa_slot_tgt_sup value = 0 }
+		te_pa_drop = { VAR = te_pa_slot_tgt_wait }
+		te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_pick_waiting }
+		if = {
+			limit = { var:te_pa_slot_tgt ?= 0 }
+			te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_pick_least }
+		}
+	}
+	if = {
+		limit = {
+			scope:te_pa_home = { NOT = { var:te_pa_slot_tgt ?= 0 } }
+			te_pa_org_slot_beats = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = te_pa_mv_slot_chal_n } }
+			set_variable = { name = te_pa_mv_slot_chal_n value = 0 }
+		}
+		if = {
+			limit = { var:te_pa_mv_slot_chal_n < te_pa_org_slot_readings }
+			change_variable = { name = te_pa_mv_slot_chal_n add = 1 }
+		}
+		if = {
+			limit = {
+				scope:te_pa_home = { te_pa_org_slot_tgt_held = yes }
+				OR = {
+					scope:te_pa_home = { var:te_pa_slot_tgt_wait ?= 1 }
+					var:te_pa_mv_slot_chal_n >= te_pa_org_slot_readings
+				}
+			}
+			te_pa_org_selfcheck_slots_largest_arm = yes
+			scope:te_pa_home = {
+				set_variable = { name = te_pa_slot_due value = 1 }
+			}
+		}
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_mv_slot_chal_n }
+	}
+}
+
+# Country scope, through te_pa_gen_ma_each_slot: a waiting record's slot (taken, its record not living), the first.
+te_pa_org_slot_pick_waiting = {
+	if = {
+		limit = {
+			var:te_pa_slot_tgt ?= 0
+			has_variable = te_pa_mai$N$_type
+			NOT = { has_variable = te_pa_slot_live_$N$ }
+		}
+		set_variable = { name = te_pa_slot_tgt value = $N$ }
+		set_variable = { name = te_pa_slot_tgt_sup value = 0 }
+		set_variable = { name = te_pa_slot_tgt_since value = var:te_pa_mai$N$_since }
+		set_variable = { name = te_pa_slot_tgt_wait value = 1 }
+	}
+}
+
+# Country scope, through te_pa_gen_ma_each_slot: the live slot of least support at this reading (the lowest slot of
+# equal ones).
+te_pa_org_slot_pick_least = {
+	if = {
+		limit = {
+			has_variable = te_pa_mai$N$_type
+			has_variable = te_pa_mam_sup_i$N$
+			OR = {
+				var:te_pa_slot_tgt ?= 0
+				var:te_pa_mam_sup_i$N$ < var:te_pa_slot_tgt_sup
+			}
+		}
+		set_variable = { name = te_pa_slot_tgt value = $N$ }
+		set_variable = { name = te_pa_slot_tgt_sup value = var:te_pa_mam_sup_i$N$ }
+		set_variable = { name = te_pa_slot_tgt_since value = var:te_pa_mai$N$_since }
+	}
+}
+
+# Country scope (scope:te_pa_home), the ranking where a challenge carried (te_pa_slot_due), through
+# te_pa_gen_ma_each_slot: the slot challenged (te_pa_slot_tgt) changes hands. The old record is closed
+# (te_pa_org_slot_evict: its line 369), and the slot is filled as a free one is (te_pa_org_slot_fill): by the largest
+# movement without a slot, the challenger (scope:te_pa_slot_chal; the movement just closed was smaller), its line 340. A
+# player's country is told when a live organization made way for the challenger's. org_slots_largest reads after it
+# (armed by the challenge where no other movement without a slot also beat the slot).
+te_pa_org_slot_displace = {
+	if = {
+		limit = { var:te_pa_slot_tgt ?= $N$ }
+		te_pa_org_slot_evict = { N = $N$ }
+		te_pa_org_slot_fill = { N = $N$ }
+		if = {
+			limit = {
+				is_ai = no
+				exists = scope:te_pa_slot_old
+				exists = scope:te_pa_slot_chal
+				scope:te_pa_slot_chal = {
+					has_variable = te_pa_init
+					var:te_pa_org_slot ?= $N$
+				}
+			}
+			scope:te_pa_slot_chal = { save_scope_as = te_pa_note_new }
+			scope:te_pa_slot_old = { save_scope_as = te_pa_note_mv }
+			post_notification = te_pa_org_slot_lost
+		}
+		te_pa_org_selfcheck_slots_largest = yes
+	}
+}
+
+# Country scope (scope:te_pa_home): slot N's record is closed and the slot let go. A live record writes its line (369)
+# and is suspended with nothing mirrored (te_pa_ma_suspend, MIRROR = no: § 21.12's suspend, its ledger lines marked
+# gone, its row destroyed), its slot dropped; it is left as scope:te_pa_slot_old for the notice. A waiting record has no
+# movement to write a line: its mirror goes with the slot.
+te_pa_org_slot_evict = {
+	clear_saved_scope = te_pa_slot_old
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_is_ma = yes
+			var:te_pa_org_slot ?= $N$
+		}
+		save_scope_as = te_pa_slot_old
+		te_pa_ledger_firm = { VERB = 369 }
+		te_pa_ma_suspend = { MIRROR = no }
+		remove_variable = te_pa_org_slot
+	}
+	te_pa_org_slot_free = { N = $N$ }
+}
+
+# Country scope: slot N let go, its mirror (te_pa_gen_ma_mirror_drop), its keys, its reading, and a mark of its type's
+# rise to power that no attach will read (te_pa_org_took_power_mark), with the country's count of those.
+te_pa_org_slot_free = {
+	te_pa_gen_ma_mirror_drop = { MV = i$N$ }
+	te_pa_drop = { VAR = te_pa_mai$N$_type }
+	te_pa_drop = { VAR = te_pa_mai$N$_who }
+	te_pa_drop = { VAR = te_pa_mai$N$_since }
+	te_pa_drop = { VAR = te_pa_mam_sup_i$N$ }
+	te_pa_drop = { VAR = te_pa_slot_live_$N$ }
+	if = {
+		limit = { has_variable = te_pa_mam_took_power_i$N$ }
+		remove_variable = te_pa_mam_took_power_i$N$
+		if = {
+			limit = {
+				has_variable = te_pa_org_took_any
+				var:te_pa_org_took_any > 1
+			}
+			change_variable = { name = te_pa_org_took_any add = -1 }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_org_took_any }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The month and the attach
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_monthly after the mirrors of types not hosted are cleared (te_pa_gen_ma_mirror_clear): a slot
+# whose type the host no longer holds (neither listed nor taken by the debug switch) is let go, so switching the debug
+# host off, or taking a type out of the list, leaves no slot behind. Four reads a month where no slot is held.
+te_pa_org_slots_month = {
+	if = {
+		limit = { NOT = { te_pa_ma_debug_on > 0 } }
+		te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_unlisted }
+	}
+}
+
+# Country scope, through te_pa_gen_ma_each_slot.
+te_pa_org_slot_unlisted = {
+	if = {
+		limit = {
+			has_variable = te_pa_mai$N$_type
+			te_pa_gen_ma_listed_i$N$ = no
+		}
+		te_pa_org_slot_free = { N = $N$ }
+	}
+}
+
+# Political movement scope, a movement of a slot type with no record (te_pa_ma_attach, after te_pa_gen_ma_slot_find;
+# scope:te_pa_home its country). A slot another record already holds is not its own: two movements cannot share a
+# slot's people unless the comparison misreads (org_two_slots's BROKEN case), and a second record restored from a live
+# slot's mirror would double it.
+te_pa_org_slot_guard = {
+	if = {
+		limit = { has_variable = te_pa_org_slot }
+		te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_guard_one }
+	}
+}
+
+te_pa_org_slot_guard_one = {
+	if = {
+		limit = {
+			var:te_pa_org_slot ?= $N$
+			scope:te_pa_home = {
+				any_political_movement = {
+					has_variable = te_pa_init
+					te_pa_is_ma = yes
+					var:te_pa_org_slot ?= $N$
+				}
+			}
+		}
+		remove_variable = te_pa_org_slot
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Self-checks (TE_SELF_CHECK, docs/testing/private-actors-playtest.md § Self-checks)
+# ---------------------------------------------------------------------------
+
+# org_slot_key (§ 14: unread whether a culture or religion stored as a country variable compares equal to a movement's
+# own culture or religion link). The first slot taken in a game: the attach after the take finds the slot again from
+# the movement's own people (te_pa_gen_ma_slot_find, the comparison every restore by slot rests on). OK when the
+# record holds slot N; BROKEN when the find missed (the slot is then let go and the movement gets no record). The slot,
+# its type's number and whom the organization speaks for (1 a culture, 2 a religion) are logged, the movement among the
+# scopes. Fallback: the limit (§ 14's fourth way: one organization of each slot type a country, its largest, keyed by
+# type).
+te_pa_org_selfcheck_slot_key = {
+	if = {
+		limit = { NOT = { has_global_variable = te_pa_sc_org_slot_key_done } }
+		set_global_variable = { name = te_pa_sc_org_slot_key_done value = 1 }
+		set_global_variable = { name = te_pa_sc_org_sk_n value = $N$ }
+		set_global_variable = { name = te_pa_sc_org_sk_mvn value = scope:te_pa_slot_taker_n }
+		set_global_variable = { name = te_pa_sc_org_sk_people value = te_pa_gen_org_people }
+		if = {
+			limit = {
+				has_variable = te_pa_init
+				var:te_pa_org_slot ?= $N$
+			}
+			debug_log = "TE_SELF_CHECK OK org_slot_key slot=[GetGlobalVariable('te_pa_sc_org_sk_n').GetValue|0] type=[GetGlobalVariable('te_pa_sc_org_sk_mvn').GetValue|0] people=[GetGlobalVariable('te_pa_sc_org_sk_people').GetValue|0] (the people stored from the movement's own link compare equal to it: its slot is found again at its attach) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN org_slot_key slot=[GetGlobalVariable('te_pa_sc_org_sk_n').GetValue|0] type=[GetGlobalVariable('te_pa_sc_org_sk_mvn').GetValue|0] people=[GetGlobalVariable('te_pa_sc_org_sk_people').GetValue|0] (a culture or religion stored as a variable does not compare equal to the movement's own link, so no slot is found and no organization of a slot type is made; fallback: the limit, one organization of each slot type a country, keyed by type) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		debug_log_scopes = yes
+		remove_global_variable = te_pa_sc_org_sk_n
+		remove_global_variable = te_pa_sc_org_sk_mvn
+		remove_global_variable = te_pa_sc_org_sk_people
+	}
+}
+
+# org_two_slots (§ 14: whether two movements of one slot type in one country, of two peoples, take two slots). OK at the
+# first take whose record is the country's second of its type, the other in another slot (te_pa_org_slot_take). BROKEN
+# at the first ranking that finds a movement with no record whose people match a slot a live record holds
+# (te_pa_org_selfcheck_slot_collide): one movement a people and a type (vanilla's selection triggers), so only a
+# comparison that misreads matches two; the match is dropped. Fallback: the limit.
+te_pa_org_selfcheck_two_slots = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_org_two_done }
+			scope:te_pa_home = {
+				any_political_movement = {
+					has_variable = te_pa_init
+					te_pa_is_ma = yes
+					has_variable = te_pa_org_slot
+					NOT = { var:te_pa_org_slot ?= $N$ }
+					te_pa_gen_mv_n = scope:te_pa_slot_taker_n
+				}
+			}
+		}
+		set_global_variable = { name = te_pa_sc_org_two_done value = 1 }
+		set_global_variable = { name = te_pa_sc_org_two_n value = $N$ }
+		set_global_variable = { name = te_pa_sc_org_two_mvn value = scope:te_pa_slot_taker_n }
+		debug_log = "TE_SELF_CHECK OK org_two_slots slot=[GetGlobalVariable('te_pa_sc_org_two_n').GetValue|0] type=[GetGlobalVariable('te_pa_sc_org_two_mvn').GetValue|0] (a second movement of one slot type in one country took a slot of its own beside the first's) date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log_scopes = yes
+		remove_global_variable = te_pa_sc_org_two_n
+		remove_global_variable = te_pa_sc_org_two_mvn
+	}
+}
+
+# Country scope, the ranking after each slot's reading: org_two_slots' BROKEN case (above). Every movement with no record
+# whose slot a live record holds loses the match; the first ranking that finds any logs the count.
+te_pa_org_selfcheck_slot_collide = {
+	set_variable = { name = te_pa_slot_collide_n value = 0 }
+	every_political_movement = {
+		limit = {
+			NOT = { has_variable = te_pa_init }
+			has_variable = te_pa_org_slot
+		}
+		te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_collide_one }
+	}
+	if = {
+		limit = {
+			var:te_pa_slot_collide_n > 0
+			NOT = { has_global_variable = te_pa_sc_org_two_done }
+		}
+		set_global_variable = { name = te_pa_sc_org_two_done value = 1 }
+		set_global_variable = { name = te_pa_sc_org_two_n value = var:te_pa_slot_collide_n }
+		debug_log = "TE_SELF_CHECK BROKEN org_two_slots matched=[GetGlobalVariable('te_pa_sc_org_two_n').GetValue|0] (movements with no record matched a slot a live record holds: the comparison of a stored culture or religion with a movement's own reads equal for two peoples; fallback: the limit, one organization of each slot type a country, keyed by type) date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log_scopes = yes
+		remove_global_variable = te_pa_sc_org_two_n
+	}
+	remove_variable = te_pa_slot_collide_n
+}
+
+# Political movement scope, a movement with no record that matched a slot, through te_pa_gen_ma_each_slot.
+te_pa_org_slot_collide_one = {
+	if = {
+		limit = {
+			var:te_pa_org_slot ?= $N$
+			owner = { has_variable = te_pa_slot_live_$N$ }
+		}
+		owner = { change_variable = { name = te_pa_slot_collide_n add = 1 } }
+		remove_variable = te_pa_org_slot
+	}
+}
+
+# org_slots_largest (§ 14: the slots end with the four largest). Armed by the first challenge that carries
+# (te_pa_org_slot_challenge, the challenger's scope) where no movement without a slot but the challenger beats the slot
+# challenged (te_pa_org_slot_beats, read on each), so a queue of challengers waiting their turn cannot read as BROKEN;
+# read at the country's scope after the slot is filled again (te_pa_org_slot_displace): the smallest slot's support read
+# afresh (each live record's own, 0 for a waiting one) against the largest movement without a slot. OK when that
+# movement does not beat the smallest by both margins; BROKEN when it does, the figures logged (the readings the ranking
+# compares misread a movement's support, or its pick of the smallest or the largest is wrong). Fallback: rank by the
+# readings the check takes.
+te_pa_org_selfcheck_slots_largest_arm = {
+	if = {
+		limit = { NOT = { has_global_variable = te_pa_sc_org_big_done } }
+		set_variable = { name = te_pa_mv_slot_sc value = 1 }
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_slot_sc_others value = 0 }
+			every_political_movement = {
+				limit = {
+					te_pa_org_slot_candidate = yes
+					NOT = { has_variable = te_pa_mv_slot_sc }
+					te_pa_org_slot_beats = yes
+				}
+				owner = { change_variable = { name = te_pa_slot_sc_others add = 1 } }
+			}
+			if = {
+				limit = { var:te_pa_slot_sc_others ?= 0 }
+				set_global_variable = { name = te_pa_sc_org_big_armed value = 1 }
+			}
+			remove_variable = te_pa_slot_sc_others
+		}
+		remove_variable = te_pa_mv_slot_sc
+	}
+}
+
+te_pa_org_selfcheck_slots_largest = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_org_big_armed
+			NOT = { has_global_variable = te_pa_sc_org_big_done }
+		}
+		set_global_variable = { name = te_pa_sc_org_big_done value = 1 }
+		remove_global_variable = te_pa_sc_org_big_armed
+		set_global_variable = { name = te_pa_sc_org_big_min value = 1 }
+		set_global_variable = { name = te_pa_sc_org_big_max value = 0 }
+		te_pa_gen_ma_each_slot = { DO = te_pa_org_selfcheck_slots_waiting }
+		every_political_movement = {
+			limit = {
+				has_variable = te_pa_init
+				te_pa_is_ma = yes
+				has_variable = te_pa_org_slot
+				te_pa_ma_support_value < global_var:te_pa_sc_org_big_min
+			}
+			set_global_variable = { name = te_pa_sc_org_big_min value = te_pa_ma_support_value }
+		}
+		ordered_political_movement = {
+			limit = { te_pa_org_slot_candidate = yes }
+			order_by = te_pa_ma_support_value
+			max = 1
+			check_range_bounds = no
+			set_global_variable = { name = te_pa_sc_org_big_max value = te_pa_ma_support_value }
+		}
+		if = {
+			limit = {
+				OR = {
+					global_var:te_pa_sc_org_big_max < te_pa_org_slot_sc_need_mult
+					global_var:te_pa_sc_org_big_max < te_pa_org_slot_sc_need_add
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK org_slots_largest smallest=[GetGlobalVariable('te_pa_sc_org_big_min').GetValue|3] largest_unslotted=[GetGlobalVariable('te_pa_sc_org_big_max').GetValue|3] (after the first displacement no movement without a slot beats the smallest slotted one by both margins) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN org_slots_largest smallest=[GetGlobalVariable('te_pa_sc_org_big_min').GetValue|3] largest_unslotted=[GetGlobalVariable('te_pa_sc_org_big_max').GetValue|3] (after the first displacement a movement without a slot beats the smallest slotted one by both margins: the ranking's readings or its picks misread; fallback: rank by the support read afresh at the ranking, as this check does) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		debug_log_scopes = yes
+		remove_global_variable = te_pa_sc_org_big_min
+		remove_global_variable = te_pa_sc_org_big_max
+	}
+}
+
+# Country scope, through te_pa_gen_ma_each_slot: a waiting record's slot (taken, no live record) reads 0 for the
+# verdict's smallest.
+te_pa_org_selfcheck_slots_waiting = {
+	if = {
+		limit = {
+			has_variable = te_pa_mai$N$_type
+			NOT = {
+				any_political_movement = {
+					has_variable = te_pa_init
+					var:te_pa_org_slot ?= $N$
+				}
+			}
+		}
+		set_global_variable = { name = te_pa_sc_org_big_min value = 0 }
+	}
+}

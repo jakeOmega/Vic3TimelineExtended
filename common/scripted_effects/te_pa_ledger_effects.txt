@@ -47,6 +47,8 @@
 #   360  grows militant           361  goes underground          362  takes up arms
 #   363  lays down its arms       364  comes out of hiding       365  returns to moderation
 #   366  joins its movement's uprising   367  is defeated in the uprising   368  takes power with the uprising
+#   369  is no longer among the four largest of its kind, its record closed (slice C's identity slots,
+#        te_pa_org_slot_effects.txt)
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),

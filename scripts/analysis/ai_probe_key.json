@@ -3108,7 +3108,8 @@
    "n_org_lawful",
    "n_org_uprising",
    "n_org_defeated",
-   "n_org_power"
+   "n_org_power",
+   "n_org_slot_lost"
   ],
   "Z5": [
    "n_org_inquiry",
@@ -3201,6 +3202,7 @@
   "uprising": 366,
   "defeated": 367,
   "power": 368,
+  "slot_lost": 369,
   "inquiry": 370,
   "recognize": 371,
   "revoke": 372,
@@ -4036,6 +4038,10 @@
   "368": [
    "outcome",
    "comes to power with its movement's uprising"
+  ],
+  "369": [
+   "outcome",
+   "disbands, displaced by a larger minority or faith movement"
   ],
   "370": [
    "state",

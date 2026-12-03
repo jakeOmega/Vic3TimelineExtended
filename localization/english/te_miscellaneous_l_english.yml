@@ -11960,6 +11960,7 @@
  te_pa_ledger_verb_366:0 "joins its movement's uprising"
  te_pa_ledger_verb_367:0 "is defeated with its movement's uprising, and driven underground"
  te_pa_ledger_verb_368:0 "comes to power with its movement's uprising"
+ te_pa_ledger_verb_369:0 "disbands, displaced by a larger minority or faith movement"
  te_pa_ledger_verb_37:0 "wins its case over its cartel in [ScriptContainer.GetCustom('te_pa_ledger_good')], and cannot be sued again for ten years"
  te_pa_ledger_verb_370:0 "is put under inquiry by the government"
  te_pa_ledger_verb_371:0 "is recognized by the government"

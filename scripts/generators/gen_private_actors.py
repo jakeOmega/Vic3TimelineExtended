@@ -786,8 +786,9 @@ class Plan:
     # The movement types a country can hold more than one of at once (the chassis S4's review): those whose definition
     # picks a culture or a religion for each movement (culture_selection_trigger, religion_selection_trigger), so one
     # country may hold a Sunni and a Shiite movement_muslim_nationalist, or a slave revolt for each enslaved culture.
-    # The movement actor's mirror is keyed by the type alone (te_pa_mam_<field>_<type key>), so such a type is never
-    # hosted (ma_debug_hosted, render_ma_triggers) until a key by culture or religion exists.
+    # The movement actor's mirror is keyed by the type (te_pa_mam_<field>_<type key>), so such a type is never hosted
+    # by its type key: since the organizations' slice C it is hosted through the identity slots (ma_slot_types,
+    # te_pa_mam_<field>_i<n>).
     ma_keyed: frozenset = frozenset()
     # Organizations slice C (the organizations design § 14, § 21.10): of Plan.ma_keyed, the field each picks by,
     # "culture" (culture_selection_trigger) or "religion" (religion_selection_trigger), by key: a National
@@ -2606,12 +2607,43 @@ def ma_debug_hosted(plan: Plan) -> list[str]:
     """The movement types the debug host takes (the chassis design § 7.1), and the only ones a movement actor can be
     hosted on (te_pa_gen_ma_type_do knows no other): every type the generator knows but those never hosted
     (private_actors_config.MA_NEVER_HOSTED, the state church's: the organizations design § 21.3, in place of the firms'
-    movement-money list), those not hosted yet (MA_HOST_WAITS: the cultural majority's, slice B's), and those a country
-    can hold more than one movement of (Plan.ma_keyed: a culture or a religion picked for each), which the mirror keyed
-    by type cannot hold (movement_hindu_nationalist, whose trigger names one religion, goes out with them for
-    simplicity; slice C hosts them through identity slots)."""
-    return [m for m in plan.movements
-            if m not in cfg.MA_NEVER_HOSTED and m not in cfg.MA_HOST_WAITS and m not in plan.ma_keyed]
+    movement-money list) and those not hosted yet (MA_HOST_WAITS: the cultural majority's, slice B's). The types a
+    country can hold more than one movement of (Plan.ma_keyed: a culture or a religion picked for each) are among them
+    since slice C, hosted through the identity slots (ma_slot_types), the rest by their type key (ma_type_keys)."""
+    return [m for m in plan.movements if m not in cfg.MA_NEVER_HOSTED and m not in cfg.MA_HOST_WAITS]
+
+
+def ma_type_keys(plan: Plan) -> list[str]:
+    """The hostable types keyed by type (the chassis S4): a country holds one movement of each at most, so the type's
+    key names its mirror (te_pa_mam_<field>_<type key>)."""
+    return [m for m in ma_debug_hosted(plan) if m not in plan.ma_keyed]
+
+
+def ma_slot_types(plan: Plan) -> list[str]:
+    """The hostable types hosted through the identity slots (the organizations design § 14, slice C): those a country
+    can hold more than one movement of (Plan.ma_keyed: the cultural and religious minorities, the slave revolts, the
+    Hindu and Muslim nationalists), whose mirror is the slot's (te_pa_mam_<field>_i<n>). The Hindu nationalists' trigger
+    names one religion, but S4 left every type with a selection trigger out of the type keys, so they rank with the
+    rest (§ 14)."""
+    return [m for m in ma_debug_hosted(plan) if m in plan.ma_keyed]
+
+
+def ma_slot_keys() -> list[str]:
+    """The identity slots' keys, i1 to private_actors_config.ORG_SLOT_N: the mirror's MV for a slot."""
+    return [f"i{n}" for n in range(1, cfg.ORG_SLOT_N + 1)]
+
+
+def ma_keys(plan: Plan) -> list[str]:
+    """Every key a mirror is held under: each type keyed by type, then each slot (te_pa_gen_ma_each_type's order)."""
+    return ma_type_keys(plan) + ma_slot_keys()
+
+
+def ma_slot_people(plan: Plan, movement: str) -> str:
+    """The link a slot type's movement is read by, "culture" or "religion" (Plan.ma_people), for its slot's key."""
+    people = (plan.ma_people or {}).get(movement)
+    if people not in ("culture", "religion"):
+        raise ValueError(f"{movement} is a slot type with no culture or religion selection trigger read")
+    return people
 
 
 def render_ma_values(plan: Plan) -> str:
@@ -2633,7 +2665,8 @@ def render_ma_values(plan: Plan) -> str:
 
 
 def render_ma_triggers(plan: Plan) -> str:
-    """Whether a movement's type hosts a movement actor (the chassis design § 7.1)."""
+    """Whether a movement's type hosts a movement actor (the chassis design § 7.1), and the keys its mirror is held
+    under: a type's, or an identity slot's (the organizations design § 14)."""
     for m in cfg.MA_HOSTED:
         if m in cfg.MA_NEVER_HOSTED:
             raise ValueError(f"MA_HOSTED names {m}, a type never hosted (MA_NEVER_HOSTED)")
@@ -2641,11 +2674,10 @@ def render_ma_triggers(plan: Plan) -> str:
             raise ValueError(f"MA_HOSTED names {m}, which is not hosted yet: {cfg.MA_HOST_WAITS[m]}")
         if m not in plan.movements:
             raise ValueError(f"MA_HOSTED names {m}, which is no movement type the generator knows")
-        if m in plan.ma_keyed:
-            raise ValueError(f"MA_HOSTED names {m}, a type a country can hold more than one movement of (a culture or "
-                             "a religion picked for each), which the mirror keyed by type cannot hold")
         if m not in ma_debug_hosted(plan):
             raise ValueError(f"MA_HOSTED names {m}, which te_pa_gen_ma_type_do does not know")
+    for m in ma_slot_types(plan):
+        ma_slot_people(plan, m)
     debug = ["\t\tte_pa_ma_debug_on > 0", "\t\tOR = {",
              *(f"\t\t\tis_political_movement_type = {m}" for m in ma_debug_hosted(plan)), "\t\t}"]
     lines = [
@@ -2653,8 +2685,9 @@ def render_ma_triggers(plan: Plan) -> str:
         "# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,",
         "# while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The",
         "# state church's type (MA_NEVER_HOSTED) is never hosted, in play or in debug, the cultural majority's not yet",
-        "# (MA_HOST_WAITS: slice B), nor is a type a country can hold more than one movement of (one whose definition",
-        "# picks a culture or a religion for each: the mirror is keyed by type alone; slice C's identity slots).",
+        "# (MA_HOST_WAITS: slice B). A type a country can hold more than one movement of (one whose definition picks a",
+        "# culture or a religion for each) is hosted through an identity slot (the organizations design § 14): a movement",
+        "# of it gets a record only while it holds one (te_pa_org_slot_ok, te_pa_org_slot_effects.txt).",
         "te_pa_gen_ma_hosted = {",
     ]
     if cfg.MA_HOSTED:
@@ -2672,13 +2705,76 @@ def render_ma_triggers(plan: Plan) -> str:
         "\talways = yes" if cfg.MA_HOSTED else "\tte_pa_ma_debug_on > 0",
         "}",
     ]
-    listed = [
-        "# Any scope. Whether the type is one of private_actors_config.MA_HOSTED, read where no movement of the type is at",
-        "# hand (te_pa_gen_ma_mirror_clear clears a mirror whose type is neither listed nor taken by the debug switch).",
+    slot_types = ma_slot_types(plan)
+    listed_slots = [m for m in cfg.MA_HOSTED if m in slot_types]
+    lines += [
+        "",
+        "# Any scope. Whether the host can hold a movement of a slot type (the organizations design § 14): the debug switch",
+        "# is on, or private_actors_config.MA_HOSTED names one. Free, as te_pa_gen_ma_any_hosted: te_pa_quarter's ranking",
+        "# of the identity slots runs only behind it (te_pa_org_slots_rank).",
+        "te_pa_gen_ma_any_slot_hosted = {",
+        "\talways = yes" if listed_slots else "\tte_pa_ma_debug_on > 0",
+        "}",
+        "",
+        "# Scope: a political movement. Its type is one of the slot types (private_actors_config.ORG_SLOT_N slots a",
+        "# country, § 14): a type whose definition picks a culture or a religion for each movement, hostable (in",
+        "# MA_HOSTED or under the debug switch, te_pa_gen_ma_hosted says which), read off the parsed types.",
+        "te_pa_gen_ma_slot_type = {",
     ]
-    for m in ma_debug_hosted(plan):
+    if slot_types:
+        lines += ["\tOR = {", *(f"\t\tis_political_movement_type = {m}" for m in slot_types), "\t}"]
+    else:
+        lines.append("\talways = no")
+    lines.append("}")
+    listed = [
+        "# Any scope for a type, country scope for a slot. Whether the key's type is one of private_actors_config.MA_HOSTED,",
+        "# read where no movement of the type is at hand (te_pa_gen_ma_mirror_clear clears a mirror whose type is neither",
+        "# listed nor taken by the debug switch): for an identity slot (i<n>), whether the type the slot holds",
+        "# (te_pa_mai<n>_type, its te_pa_gen_mv_n) is listed.",
+    ]
+    for m in ma_type_keys(plan):
         listed += [f"te_pa_gen_ma_listed_{m} = {{", f"\talways = {'yes' if m in cfg.MA_HOSTED else 'no'}", "}"]
-    return _block(lines) + "\n" + _block(listed)
+    for n, key in enumerate(ma_slot_keys(), 1):
+        listed.append(f"te_pa_gen_ma_listed_{key} = {{")
+        if listed_slots:
+            listed += ["\tOR = {", *(f"\t\tvar:te_pa_mai{n}_type ?= {plan.movement_index(m)}" for m in listed_slots),
+                       "\t}"]
+        else:
+            listed.append("\talways = no")
+        listed.append("}")
+    of = [
+        "# Scope: a political movement. Whether its record's mirror is the key's: a type's own movements for a type's key;",
+        "# for an identity slot (i<n>), the record that holds the slot (te_pa_org_slot). te_pa_gen_ma_cw_restore reads it",
+        "# for the winner's movement whose war-time record gives way to the nation's.",
+    ]
+    for m in ma_type_keys(plan):
+        of += [f"te_pa_gen_ma_of_{m} = {{", f"\tis_political_movement_type = {m}", "}"]
+    for n, key in enumerate(ma_slot_keys(), 1):
+        of += [f"te_pa_gen_ma_of_{key} = {{", f"\tvar:te_pa_org_slot ?= {n}", "}"]
+    won = [
+        "# Country scope, a revolution's winner (te_pa_org_took_power_mark, through te_pa_gen_ma_each_type). Whether the",
+        "# type that won (var:te_cw_type, the civil-war layer's copy) is the key's: a type's own for a type's key; for an",
+        "# identity slot (i<n>), the type the slot holds, where no other slot holds that type (two slots of the winning",
+        "# type cannot be told apart without its people, so neither is marked: the organizations design § 14, slice C).",
+    ]
+    for m in ma_type_keys(plan):
+        won += [f"te_pa_gen_ma_won_{m} = {{", f"\tvar:te_cw_type ?= movement_type:{m}", "}"]
+    keys = ma_slot_keys()
+    for n, key in enumerate(keys, 1):
+        won.append(f"te_pa_gen_ma_won_{key} = {{")
+        if slot_types:
+            won.append("\tOR = {")
+            for m in slot_types:
+                num = plan.movement_index(m)
+                others = [f"\t\t\tNOT = {{ var:te_pa_mai{k}_type ?= {num} }}" for k in range(1, len(keys) + 1)
+                          if k != n]
+                won += ["\t\tAND = {", f"\t\t\tvar:te_pa_mai{n}_type ?= {num}",
+                        f"\t\t\tvar:te_cw_type ?= movement_type:{m}", *others, "\t\t}"]
+            won.append("\t}")
+        else:
+            won.append("\talways = no")
+        won.append("}")
+    return _block(lines) + "\n" + _block(listed) + "\n" + _block(of) + "\n" + _block(won)
 
 
 # ---------------------------------------------------------------------------
@@ -2694,7 +2790,10 @@ MA_MIRROR_PREAMBLE = """
 # gone (disbanded, or lost to an uprising's win) is given back whole when one of its type forms again. MV is the type's
 # key. An unset field is removed from the mirror, never copied, so no read of an unset variable logs. Each effect is
 # called only through te_pa_gen_ma_type_do (from a movement) or te_pa_gen_ma_each_type (from a country), over the same
-# types, so every name written is read and every name read is written.
+# keys, so every name written is read and every name read is written. Since the organizations' slice C a key is a type's
+# or an identity slot's (i1 to private_actors_config.ORG_SLOT_N, the organizations design § 14): a movement of a slot type
+# (one whose definition picks a culture or a religion for each movement) is sent to the slot its record holds
+# (te_pa_org_slot), the slot found from its own people at its attach (te_pa_gen_ma_slot_find).
 # ---------------------------------------------------------------------------
 """
 
@@ -2730,9 +2829,11 @@ def _ma_copy(dst: str, src_scope: str, src: str, indent: str) -> list[str]:
 
 
 def render_ma_host_effects(plan: Plan) -> str:
-    """The mirror's seven effects (the chassis design § 7.4)."""
+    """The mirror's effects (the chassis design § 7.4), by type and by identity slot (the organizations design § 14)."""
     _ma_check_lists()
-    types = ma_debug_hosted(plan)
+    types = ma_type_keys(plan)
+    slot_types = ma_slot_types(plan)
+    keys = ma_keys(plan)
     out = [MA_MIRROR_PREAMBLE]
     month = "te_pa_mam_month_$MV$"
 
@@ -2768,17 +2869,24 @@ def render_ma_host_effects(plan: Plan) -> str:
     lines = _comment(
         "Country scope, te_pa_monthly's step after its movement walk (through te_pa_gen_ma_each_type). A mirror whose "
         "type is not hosted (neither in private_actors_config.MA_HOSTED nor taken by the debug switch "
-        "te_pa_ma_debug_on) is cleared, with the ma_revolution self-check's mark for the type, so switching the debug "
-        "host off, or taking a type out of the list, leaves no mirror behind, even where no movement of the type is "
-        "left to suspend.")
+        "te_pa_ma_debug_on) is cleared (te_pa_gen_ma_mirror_drop), so switching the debug host off, or taking a type "
+        "out of the list, leaves no mirror behind, even where no movement of the type is left to suspend. A slot's "
+        "own keys go after it (te_pa_org_slots_month).")
     lines += ["te_pa_gen_ma_mirror_clear = {", "\tif = {", "\t\tlimit = {", f"\t\t\thas_variable = {month}",
-              "\t\t\tte_pa_gen_ma_listed_$MV$ = no", "\t\t\tNOT = { te_pa_ma_debug_on > 0 }", "\t\t}"]
+              "\t\t\tte_pa_gen_ma_listed_$MV$ = no", "\t\t\tNOT = { te_pa_ma_debug_on > 0 }", "\t\t}",
+              "\t\tte_pa_gen_ma_mirror_drop = { MV = $MV$ }", "\t}", "}"]
+    out.append(_block(lines))
+
+    lines = _comment(
+        "Country scope. The mirror for the key removed whole, every field, the month and the ma_revolution "
+        "self-check's mark for the key (te_pa_gen_ma_cw_restore's): te_pa_gen_ma_mirror_clear's, and the identity "
+        "slot's when its record is closed or the slot let go (te_pa_org_slot_free, the organizations design § 14).")
+    lines += ["te_pa_gen_ma_mirror_drop = {"]
     for f in cfg.MA_MIRROR_FIELDS:
         v = ma_mirror_var(f, "$MV$")
-        lines.append(f"\t\tif = {{ limit = {{ has_variable = {v} }} remove_variable = {v} }}")
-    # the ma_revolution self-check's mark for the type (te_pa_gen_ma_cw_restore), which goes with its mirror
-    lines.append("\t\tif = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }")
-    lines += [f"\t\tremove_variable = {month}", "\t}", "}"]
+        lines.append(f"\tif = {{ limit = {{ has_variable = {v} }} remove_variable = {v} }}")
+    lines.append("\tif = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }")
+    lines += [f"\tif = {{ limit = {{ has_variable = {month} }} remove_variable = {month} }}", "}"]
     out.append(_block(lines))
 
     lines = _comment(
@@ -2789,7 +2897,10 @@ def render_ma_host_effects(plan: Plan) -> str:
         "loser held a mirror for the type, it is copied over the winner's field by field, and the winner's movement "
         "of the type lets its own record go (te_pa_ma_suspend, no mirror write), so the next pulse's attach gives it "
         "the nation's. Where the loser held none, the winner's own record stands. The ma_revolution self-check's mark: "
-        "the loser's te_pa_ma_born for the type, on the winner, read at the attach that restores the type.")
+        "the loser's te_pa_ma_born for the type, on the winner, read at the attach that restores the type. An identity "
+        "slot's mirror is copied the same way (MV = i<n>); the slot's own keys (its type, its people and its month) "
+        "reach the winner in the merge, since an uprising holds no slot while its war runs (te_pa_quarter's ranking "
+        "skips it, as the host's walk does), and the record of the slot's people restores at the attach.")
     lines += ["te_pa_gen_ma_cw_restore = {", "\tif = {", f"\t\tlimit = {{ scope:te_cw_loser ?= {{ has_variable = {month} }} }}"]
     for f in cfg.MA_MIRROR_FIELDS:
         v = ma_mirror_var(f, "$MV$")
@@ -2799,26 +2910,61 @@ def render_ma_host_effects(plan: Plan) -> str:
               "\t\tif = {", "\t\t\tlimit = {", "\t\t\t\tNOT = { has_global_variable = te_pa_sc_ma_rev_done }",
               f"\t\t\t\tscope:te_cw_loser = {{ has_variable = {born} }}", "\t\t\t}",
               f"\t\t\tset_variable = {{ name = te_pa_ma_rev_$MV$ value = scope:te_cw_loser.var:{born} }}", "\t\t}",
-              "\t\tevery_political_movement = {", "\t\t\tlimit = {", "\t\t\t\tis_political_movement_type = $MV$",
+              "\t\tevery_political_movement = {", "\t\t\tlimit = {", "\t\t\t\tte_pa_gen_ma_of_$MV$ = yes",
               "\t\t\t\thas_variable = te_pa_init", "\t\t\t\tte_pa_is_ma = yes", "\t\t\t}",
               "\t\t\tte_pa_ma_suspend = { MIRROR = no }", "\t\t}", "\t}", "}"]
     out.append(_block(lines))
 
     lines = _comment(
-        "Scope: a political movement of a type a movement actor can be hosted on. Calls DO with MV its type's key: the "
-        "one place a movement is taken to its key (every type the generator knows but the cultural and religious "
-        "ones; nothing for another).")
+        "Scope: a political movement of a type a movement actor can be hosted on. Calls DO with MV its key: the one "
+        "place a movement is taken to its key. A type keyed by type, its type's key; a slot type (te_pa_gen_ma_slot_type: "
+        "one whose definition picks a culture or a religion for each movement), the identity slot its record holds "
+        "(te_pa_org_slot, i<n>), nothing while it holds none. Nothing for any other type.")
     lines += ["te_pa_gen_ma_type_do = {"]
     for n, m in enumerate(types):
         keyword = "if" if n == 0 else "else_if"
         lines.append(f"\t{keyword} = {{ limit = {{ is_political_movement_type = {m} }} $DO$ = {{ MV = {m} }} }}")
+    if slot_types:
+        lines += [f"\t{'if' if not types else 'else_if'} = {{", "\t\tlimit = { te_pa_gen_ma_slot_type = yes }"]
+        for n, key in enumerate(ma_slot_keys(), 1):
+            keyword = "if" if n == 1 else "else_if"
+            lines.append(f"\t\t{keyword} = {{ limit = {{ var:te_pa_org_slot ?= {n} }} $DO$ = {{ MV = {key} }} }}")
+        lines.append("\t}")
     lines.append("}")
     out.append(_block(lines))
 
     lines = _comment(
-        "Country scope. Calls DO with MV each type's key, for every type te_pa_gen_ma_type_do knows, in the same "
-        "order.")
-    lines += ["te_pa_gen_ma_each_type = {", *(f"\t$DO$ = {{ MV = {m} }}" for m in types), "}"]
+        "Country scope. Calls DO with MV each key, for every type te_pa_gen_ma_type_do keys by type and then every "
+        "identity slot (i1 to private_actors_config.ORG_SLOT_N), in the same order.")
+    lines += ["te_pa_gen_ma_each_type = {", *(f"\t$DO$ = {{ MV = {k} }}" for k in keys), "}"]
+    out.append(_block(lines))
+
+    lines = _comment(
+        "Any scope. Calls DO with N each identity slot's number, 1 to private_actors_config.ORG_SLOT_N (the "
+        "organizations design § 14): the slots' ranking and its steps (te_pa_org_slot_effects.txt), so the count lives "
+        "in the config alone.")
+    lines += ["te_pa_gen_ma_each_slot = {", *(f"\t$DO$ = {{ N = {n} }}" for n in range(1, cfg.ORG_SLOT_N + 1)), "}"]
+    out.append(_block(lines))
+
+    lines = _comment(
+        "Scope: a political movement of a slot type (te_pa_ma_attach; te_pa_org_slots_rank, for a movement with no "
+        "record), its country its owner. The identity slot its own people hold (the organizations design § 14): the "
+        "slot whose type (te_pa_mai<n>_type) is its type's te_pa_gen_mv_n and whose people (te_pa_mai<n>_who, stored "
+        "from a movement's own link when the slot was taken) are its own culture or religion, compared through its own "
+        "link and nothing else, set as te_pa_org_slot; with none, te_pa_org_slot removed.")
+    lines += ["te_pa_gen_ma_slot_find = {",
+              "\tif = { limit = { has_variable = te_pa_org_slot } remove_variable = te_pa_org_slot }"]
+    for t, m in enumerate(slot_types):
+        num = plan.movement_index(m)
+        people = ma_slot_people(plan, m)
+        lines += [f"\t{'if' if t == 0 else 'else_if'} = {{", f"\t\tlimit = {{ is_political_movement_type = {m} }}"]
+        for n in range(1, cfg.ORG_SLOT_N + 1):
+            lines += [f"\t\t{'if' if n == 1 else 'else_if'} = {{", "\t\t\tlimit = {",
+                      f"\t\t\t\towner ?= {{ var:te_pa_mai{n}_type ?= {num} }}",
+                      f"\t\t\t\t{people} ?= {{ this = prev.owner.var:te_pa_mai{n}_who }}", "\t\t\t}",
+                      f"\t\t\tset_variable = {{ name = te_pa_org_slot value = {n} }}", "\t\t}"]
+        lines.append("\t}")
+    lines.append("}")
     out.append(_block(lines))
 
     lines = _comment(
@@ -2914,7 +3060,8 @@ def org_check(plan: Plan) -> None:
         # custom loc cannot read it (org_part_text). A part with no adjective ("short", "who") needs the widgets to
         # choose first, so a slice that builds one changes them with it.
         for _n, part in org_parts(org_kind(m), False) + org_parts(org_kind(m), True):
-            if part.template not in ("adj", "adj_short"):
+            # slice C's National parts ("who", "short") are drawn from here on; their widgets come with the names' work
+            if part.template not in ("adj", "adj_short") and org_kind(m) != ("national", None):
                 raise ValueError(f"ORG_BUILT names {m}, whose part {part.text!r} has the template {part.template!r}: "
                                  "the widgets put the country's adjective before every built part's key")
     for name in ("ORG_CIVILIAN_VIOLENCE", "ORG_REGICIDE"):

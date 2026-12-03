@@ -148,7 +148,10 @@ class MappingTest(unittest.TestCase):
         self.assertTrue(all(-5 <= v <= 5 for v in cfg.ORG_VOICE_IDEOLOGY.values()))
 
     def test_the_debug_host_still_holds_38(self):
-        self.assertEqual(len(gen.ma_debug_hosted(plan())), 38)
+        # slice C: the debug host's 38 types keyed by type, and the five slot types, keyed by identity slot (§ 14)
+        self.assertEqual(len(gen.ma_type_keys(plan())), 38)
+        self.assertEqual(len(gen.ma_slot_types(plan())), 5)
+        self.assertEqual(len(gen.ma_debug_hosted(plan())), 43)
 
 
 # ---------------------------------------------------------------------------
@@ -175,6 +178,15 @@ SELF_GUARDED = {
     # A2a's review: a law passed resets the lockout's stamp (on_law_activated, te_pa_on_actions.txt)
     "te_pa_org_law_passed": "its gate's first condition is te_pa_gen_ma_any_hosted, and its walk's limit holds "
                             "te_pa_osa_is_org (te_pa_gen_org_built)",
+    # slice C's identity slots (te_pa_org_slot_effects.txt, § 14): every slot type is in ORG_BUILT
+    "te_pa_org_slots_rank": "behind te_pa_gen_ma_any_slot_hosted at its call (te_pa_quarter); it takes and challenges "
+                            "only for movements of a slot type (te_pa_org_slot_candidate: te_pa_gen_ma_slot_type), each "
+                            "in ORG_BUILT (ORG_NATIONAL_C), and its record's writes are te_pa_ma_attach's",
+    "te_pa_org_slots_month": "writes only the country's slot keys and their mirror (te_pa_org_slot_free)",
+    "te_pa_org_slot_free": "writes only the country's slot keys and their mirror (a seceded country's, "
+                           "te_pa_repair_after_civil_war)",
+    "te_pa_org_slot_guard": "removes te_pa_org_slot alone, on a movement of a slot type (te_pa_ma_attach's "
+                            "te_pa_gen_ma_slot_type branch)",
 }
 # The files that define the organizations' te_pa_org_ names: A1a's, and A1b's state actions (te_pa_osa_*), which define
 # a few under the te_pa_org_ prefix (the review of #2255: they were outside the gate's reach).
@@ -182,15 +194,24 @@ ORG_DEFINING = (ORG_EFFECTS, ORG_TRIGGERS, ORG_VALUES, "common/scripted_effects/
                 "common/scripted_triggers/te_pa_osa_triggers.txt", "common/script_values/te_pa_osa_values.txt",
                 # A2a's turn, verbs and hooks
                 "common/scripted_effects/te_pa_orgv_effects.txt", "common/scripted_triggers/te_pa_orgv_triggers.txt",
-                "common/script_values/te_pa_orgv_values.txt")
-READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum"}
+                "common/script_values/te_pa_orgv_values.txt",
+                # C's identity slots
+                "common/scripted_effects/te_pa_org_slot_effects.txt",
+                "common/scripted_triggers/te_pa_org_slot_triggers.txt",
+                "common/script_values/te_pa_org_slot_values.txt")
+READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
+         # C: whether a movement of a slot type holds a slot (te_pa_ma_attach's founding limit)
+         "te_pa_org_slot_ok"}
 
 
 class GateTest(unittest.TestCase):
     def test_org_built_is_labor_and_the_vanguard_and_the_gate_names_them_alone(self):
-        # slice B1: the Union and the Vanguard or paramilitary's sixteen types (the cultural majority's waits for B2)
-        self.assertEqual(cfg.ORG_BUILT, ("movement_labor", *cfg.ORG_VANGUARD_B1))
+        # slice B1: the Union and the Vanguard or paramilitary's sixteen types (the cultural majority's waits for B2);
+        # slice C: and the National organization's eleven (§ 7.1)
+        self.assertEqual(cfg.ORG_BUILT, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_NATIONAL_C))
         self.assertEqual(len(cfg.ORG_VANGUARD_B1), 16)
+        self.assertEqual(len(cfg.ORG_NATIONAL_C), 11)
+        self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "national" for m in cfg.ORG_NATIONAL_C))
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "vanguard" for m in cfg.ORG_VANGUARD_B1))
         self.assertNotIn("movement_cultural_majority", cfg.ORG_BUILT)
         gate = re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_org_built")).strip()
@@ -682,8 +703,11 @@ class UprisingTest(unittest.TestCase):
         # note and the start's reading are lines and a self-check of their own, so org_took_power's once-a-game
         # verdict is spent only at the restore of a type in ORG_BUILT.
         mark = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_took_power_mark"))
-        self.assertIn("var:te_cw_type ?= movement_type:$MV$", mark)
+        # slice C: through the generated key's trigger, var:te_cw_type for a type's key, the slot's type for a slot's
+        self.assertIn("te_pa_gen_ma_won_$MV$ = yes", mark)
         self.assertNotIn("civil_war_type_var", mark)
+        won = re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_ma_won_movement_labor"))
+        self.assertEqual(won.strip(), "var:te_cw_type ?= movement_type:movement_labor")
         note = block(ORG_EFFECTS, "te_pa_org_took_power_note")
         self.assertIn("TE_ORG cw_won", note)
         self.assertNotIn("te_pa_sc_org_took_done", note)

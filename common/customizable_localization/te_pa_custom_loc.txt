@@ -800,6 +800,11 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 368 }
 		localization_key = te_pa_ledger_verb_368
 	}
+	# Slice C's identity slots (te_pa_org_slot_effects.txt): a larger movement of its kind took its slot.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 369 }
+		localization_key = te_pa_ledger_verb_369
+	}
 	text = {
 		trigger = { var:te_pa_l_verb ?= 370 }
 		localization_key = te_pa_ledger_verb_370
