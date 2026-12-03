@@ -207,8 +207,8 @@ year was a rally or a street fight:
 | Forbid the march | Its Favor −5, a point of its Grievance, more repression in its militancy; under Protected Speech, Legitimacy −3 for a year |
 
 **An attempt on the head of state or the heir.** One in twenty of an Armed
-anarchist, nihilist or dynastic organization's assassination attempts aims at
-your ruler, and one in twenty at your heir where you have one. Its chance is 30 for a
+anarchist, nihilist, dynastic or National organization's assassination attempts
+aims at your ruler, and one in twenty at your heir where you have one. Its chance is 30 for a
 wing of 50 (up to half again for a stronger one), then:
 
 - No Police +5; Dedicated Police −10; Militarized Police −20.
@@ -224,6 +224,33 @@ killed ruler costs you 20% of your Authority for five years. A failure costs it
 year a ban against it costs no Legitimacy and half its approval, a prosecution
 costs half and has 20 more chance, and a Sweep takes half its call on your
 police; Emergency Measures cost the same.
+
+### What a National organization's acts do
+
+Each act costs it a quarter's dues and scales with the holding that does it: as
+given for a holding of 50, from a quarter as much for a weak one to half again
+for a strong one.
+
+| Act | Does |
+|---|---|
+| Disobedience | Tax Refusal in one of its states: tax collection −15% for a year. Once in two years, never while it holds back |
+| Parallel Administration | In its state with the most turmoil, for two years: tax collection −25% and bureaucracy cost +10%. Half a year's dues into its Funds when it starts and at each of its turns while it stands, never past its Funds' cap. One at a time; a Sweep against the organization ends it |
+| Boycott | A foreign concession in its people's homeland: Trouble +15 for a year |
+| Sabotage | A foreign concession there: Trouble +20 for a year and 20 off the concession's strength; or, as the Vanguard's, infrastructure −20% and construction −10% for a year in one of its states |
+| Attack | As the Vanguard's, in one of its states |
+| Assassinate | As the Vanguard's: the leader of the governing group most against its Demand, or the strongest group where it makes none |
+
+**Autonomy** weighs 60 where its people's acceptance is below 40 in any of its
+homeland states, 40 below 60, 20 below 80, and nothing above; a faith's
+organization reads the three incorporated states with the most turmoil. Its
+weight rises with its leader's boldness. A culture's organization at Militant
+or above adds 10 Trouble to every foreign concession in its homeland.
+
+**The four places.** A larger minority or faith movement takes the smallest
+organization's place when its support is at least 1.25 times that
+organization's and a point more at two quarterly readings in a row, and the
+organization has held its place for a year; a waiting organization, whose
+movement has disbanded, goes at the first such reading.
 
 ### Answers to an organization's petition
 
