@@ -2211,7 +2211,7 @@ The source anchor is every script error's, so the signature alone also matched t
 
 ### `jomini_script_system.cpp:247` — `on_start_expanding_building` fired with a null building
 - source: `jomini_script_system.cpp:247`
-- reviewed: mod frame, the mod's three hooks on `on_start_expanding_building` are the only frames: each fails at its opening line (an `effect` or `immediate`, or the batch-investment hook's `trigger`), before any of its script runs, because the engine handed it the null building (read 2026-11-17: 6 lines, 3 pairs, each pair in one second; 2026-12-02: 3 lines, one a hook, in one second)
+- reviewed: mod frame, the mod's three hooks on `on_start_expanding_building` are the only frames: each fails at its opening line (an `effect` or `immediate`, or the batch-investment hook's `trigger`), before any of its script runs, because the engine handed it the null building (read 2026-11-17: 6 lines, 3 pairs, each pair in one second; 2026-12-02: 3 lines, one per hook, in one second)
 
 ```
 untyped effect [ Scoped object is not valid. Type: Building  (4294967295) ]
