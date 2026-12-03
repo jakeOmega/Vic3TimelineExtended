@@ -3776,9 +3776,16 @@ te_pa_ledger_ex_why = {
 # host's declared expulsion (Task 9's te_pa_ex_declare), or a firm's petition for investment rights (8, the
 # Concessions track's C5), by what the shown country is to it (the protector asked, the home that answers, the host that
 # declared or is asked about, or a country concerned).
+# First, a mark that is gone: the top bar can keep the alert after its `valid` turns false, and reads this text then.
+# Byzantium's save of 5 March 1998 held no te_pa_fm_* (the countdown had ended, te_pa_fm_monthly) while the alert
+# showed with blank names, NULL_STATE and 0 months (2026-12-01). A firm cleared (te_pa_actions_clear) does the same.
 te_pa_fm_kind_now = {
 	type = country
 	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = te_pa_fm_months } }
+		localization_key = te_pa_fm_text_over
+	}
 	text = {
 		trigger = { var:te_pa_fm_kind ?= 5 }
 		localization_key = te_pa_fm_text_5
