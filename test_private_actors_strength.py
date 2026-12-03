@@ -238,10 +238,13 @@ class HoldingsTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_$H$_st value = 1 }", unpaid)
         self.assertIn("subtract = te_pa_$H$_unpaid_quarter min = 0", unpaid)
         self.assertIn("set_variable = { name = te_pa_$H$_st value = 2 }", step)
-        # Each holding's end drops its figures, so the reserve and the row read none.
+        # Each holding's end drops its figures, so the reserve and the row read none; the regulator and the foundation,
+        # which no rival presses, drop only those (#2299: a pressure drop there reads names nothing sets).
         for h, (_v, efile, _q) in HOLDINGS.items():
             with self.subTest(holding=h):
-                self.assertIn(f"te_pa_strength_drop = {{ H = {h} }}", read(f"common/scripted_effects/{efile}"))
+                drop = "te_pa_strength_drop_figures" if h in ("reg", "found") else "te_pa_strength_drop"
+                self.assertIn(f"{drop} = {{ H = {h} }}", read(f"common/scripted_effects/{efile}"))
+        self.assertIn("te_pa_strength_drop_figures = { H = $H$ }", block(read(STRENGTH_EFFECTS), "te_pa_strength_drop"))
         # The cartel's upkeep is never cut by retrenchment.
         trust = parse("common/script_values/te_pa_trust_values.txt")
         self.assertNotIn("te_pa_retrench_cuts", str(trust["te_pa_cartel_upkeep_value"][1]))
@@ -611,7 +614,7 @@ class TrendTest(unittest.TestCase):
         trend = block(self.text, "te_pa_strength_trend")
         self.assertIn("name = te_pa_$H$_dy value = te_pa_st_dy_value", trend)
         self.assertIn("remove_variable = te_pa_$H$_q0", trend)
-        drop = block(self.text, "te_pa_strength_drop")
+        drop = block(self.text, "te_pa_strength_drop_figures")
         for field in ("q0", "dy"):
             self.assertIn(f"te_pa_drop = {{ VAR = te_pa_$H$_{field} }}", drop)
 

@@ -772,18 +772,31 @@ te_pa_orgv_suspend = {
 }
 
 # Country scope, te_pa_rv_clear (a firm dissolved: scope:te_pa_rv_gone, still live): each organization's open body or
-# network that firm pressed (its strikebreaking, te_pa_orgv_sb_press) no longer names it, through the firms' own
-# unnaming (te_pa_rv_unname: the author's kind tested first). Otherwise its record's mirror, which copies the author at
-# every sync of its row, would read a company the engine has deleted ("returned an invalid object") each quarter while
-# the pressure fades. Behind the host's switch (te_pa_gen_ma_any_hosted, always since A2b hosts the labor movement).
+# network that firm pressed (its strikebreaking, te_pa_orgv_sb_press) no longer names it (te_pa_orgv_unname_one: the
+# author's kind tested first). Otherwise its record's mirror, which copies the author at every sync of its row, would
+# read a company the engine has deleted ("returned an invalid object") each quarter while the pressure fades. Behind
+# the host's switch (te_pa_gen_ma_any_hosted, always since A2b hosts the labor movement).
 te_pa_orgv_unname = {
 	if = {
 		limit = { te_pa_gen_ma_any_hosted = yes }
 		every_political_movement = {
 			limit = { te_pa_osa_is_org = yes }
-			te_pa_rv_unname = { H = org }
-			te_pa_rv_unname = { H = cell }
+			te_pa_orgv_unname_one = { H = org }
+			te_pa_orgv_unname_one = { H = cell }
 		}
+	}
+}
+# Movement scope, an organization: holding H's author goes if it is the dissolved firm. The firms' own unnaming
+# (te_pa_rv_unname) also drops their copies of the author (_by_shown and the row's te_pa_r_rv_<h>_by); an organization
+# keeps neither (its mirror copies te_pa_rv_<h>_by at its next sync), and dropping them here would read four names
+# nothing sets, which the engine lists at every launch (#2299).
+te_pa_orgv_unname_one = {
+	if = {
+		limit = {
+			te_pa_rv_by_firm = { H = $H$ }
+			var:te_pa_rv_$H$_by ?= scope:te_pa_rv_gone
+		}
+		remove_variable = te_pa_rv_$H$_by
 	}
 }
 
