@@ -509,6 +509,10 @@ That is not the end of it, and the first write-up stopped there. **Read the whol
 
 `change_variable effect [ Variable not of the 'value' scope type. Type: empty ]` is `change_variable` on a variable nothing has set (`scripting_best_practices.md` § "`change_variable` Does Not Create a Variable"). The UN cease-fire order's `un_cf_debit_months` had one `set_variable`, the reset after a booking, behind `has_variable` of itself; the issue's own first reading was that a sibling counter had the same fault, and that one was set at imposition, 120 lines up. `python3 change_variable_init_audit.py` answers it for the whole mod in five seconds, and names the guarded sets.
 
+### "1.15 loads no older save" retires pre-1.15 saves only: a migration for a mod release on 1.15 serves the next update (2026-12-02)
+
+#2299 was filed to remove the Terraforming save migration as old-save code. Its per-site records came from mod 1.3.0 to 1.4.0, which ran on vanilla 1.15, and the last release, 1.4.0, still sets them, so a player updating mid-game needs the migration; `docs/guides/release_checklist.md` § 1 says to leave such a removal open. Before cutting old-save code, check which release last wrote the name: `git grep -c <name> <last tag> -- common`, and `git merge-base --is-ancestor <commit> <last tag>` for the change that retired it. A name the last tag still sets belongs to a live save: register its never-set lines (L33) and file the removal for the owner (#2306).
+
 ## Single messages worth knowing
 
 ### `add_loyalists` and `add_radicals` share the same `*_radicals` script values (2026-05-05)
