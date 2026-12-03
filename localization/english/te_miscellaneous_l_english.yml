@@ -12360,6 +12360,7 @@
  te_pa_org_page_mil:0 "Militancy: #v [ScriptContainer.GetVariableValue('te_pa_r_mil')|0]#!"
  te_pa_org_page_name:0 "Name: #v [Country.GetAdjectiveNoFormatting] [ScriptContainer.GetCustom('te_pa_org_name_c')]#!"
  te_pa_org_page_name_tt:0 "#b The [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\nThe organization of the [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]: its members, offices and leaders, who decide how far outside the law the movement goes."
+ te_pa_org_page_name_who:0 "Name: #v [ScriptContainer.GetCustom('te_pa_org_name_c')]#!"
  te_pa_org_page_stage:0 "Stage: [ScriptContainer.GetCustom('te_pa_org_stage_c')]"
  te_pa_org_page_vanilla:0 "Its movement: [ScriptContainer.GetCustom('te_pa_org_vanilla_c')]"
  te_pa_org_pl_page:0 "Pledged: [ScriptContainer.GetCustom('te_pa_od_law_rpl')] in force within #v [ScriptContainer.GetVariableValue('te_pa_r_opl_left')|0]#! months"

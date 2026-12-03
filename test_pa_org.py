@@ -949,7 +949,9 @@ class StageSetTest(unittest.TestCase):
 
 # The parts as numbered on 2026-12-01: append only (§ 21.13), so a stored part names the same words for good. (Parts 1
 # and 4, "Labor Federation" and the design's "Confederation of Labor", failed the deny list read in any order and were
-# changed in place before any save stored a number: the review of PR #2249.)
+# changed in place before any save stored a number: the review of PR #2249. Parts 31 and 32, the design's "Association"
+# and "Rights League", likewise in slice C, read with every people's name: "German Association", "Catholic Rights
+# League".)
 FROZEN_PARTS = [
     "Labor Assembly", "Workers' Alliance", "Trades Council", "Trades Confederation", "Union of Trades",
     "Workers' Defense Corps", "Workers' Guards", "Workers' Self-Defense",
@@ -958,7 +960,8 @@ FROZEN_PARTS = [
     "Patriotic League", "Veterans' Association", "Defense Union", "Order", "Volunteer Corps", "Volunteer Legions",
     "Patriotic Militia",
     "Circles", "Committee", "Society", "League", "Volunteer Bands", "Partisans",
-    "National Union", "People's Council", "Association", "Rights League", "National Assembly", "Volunteer Army",
+    "National Union", "People's Council", "Cultural Association", "Rights Committee", "National Assembly",
+    "Volunteer Army",
     "Liberation Army", "Freedom Fighters",
     "League", "Society", "Association", "Union", "Defense Corps",
 ]
@@ -1020,6 +1023,60 @@ def adjectives() -> set[str]:
     return {a for a in out if a and "$" not in a and "[" not in a}
 
 
+_LOC = None
+
+
+def english_loc() -> dict:
+    """Vanilla's English loc with the mod's over it (a key the mod defines reads as the mod's)."""
+    global _LOC
+    if _LOC is None:
+        _LOC = json.loads((ROOT / "vanilla_parsed" / "localization_english.json").read_text(encoding="utf-8"))
+        for path in sorted((ROOT / "localization" / "english").rglob("*.yml")):
+            for m in re.finditer(r'^\s*([A-Za-z0-9_.\-]+):\d*\s*"(.*)"\s*$', path.read_text(encoding="utf-8-sig"),
+                                 re.M):
+                _LOC[m.group(1)] = m.group(2)
+    return _LOC
+
+
+def rendered(value: str, depth: int = 0) -> str:
+    """A loc value with its $key$ splices put in (the hybrid cultures' "$language_anglophone$ $heritage_group_african$")."""
+    if depth > 6:
+        return value
+    return re.sub(r"\$([A-Za-z0-9_.\-]+)\$",
+                  lambda m: rendered(english_loc().get(m.group(1), m.group(0)), depth + 1), value)
+
+
+def people_names(kind: str) -> set[str]:
+    """Every culture's or religion's name (kind "culture" or "religion"), vanilla's and the mod's, as the National
+    organization's [Who] renders it (slice C). A name that reads script is left out (the custom religion's, which the
+    player names)."""
+    folder, snapshot = {"culture": ("cultures", "cultures.json"), "religion": ("religions", "religions.json")}[kind]
+    keys = set(json.loads((ROOT / "vanilla_parsed" / "common" / snapshot).read_text(encoding="utf-8")))
+    for path in (ROOT / "common" / folder).glob("*.txt"):
+        keys |= set(re.findall(r"^([a-z_0-9]+) = \{", path.read_text(encoding="utf-8-sig"), re.M))
+    out = {rendered(english_loc().get(k, "")) for k in keys}
+    return {n for n in out if n and "$" not in n and "[" not in n}
+
+
+def who_words(movement: str) -> set[str]:
+    """A National type's [Who] as it renders (gen.org_who_kind): its people's every possible name, or its cause's word."""
+    kind = gen.org_who_kind(plan(), movement)
+    if kind in ("culture", "religion"):
+        return people_names(kind)
+    return {rendered(gen.org_who_text(plan(), movement))}
+
+
+def rendered_names(kind: tuple, types: list, part, adjs: set[str], shorts: dict) -> list[str]:
+    """Every name a part of a kind renders for its types: with every country adjective, the type's short name, or, for
+    the National organization ("who"), with every word its [Who] can be."""
+    if part.template == "who":
+        return sorted({f"{w} {part.text}" for m in types for w in who_words(m)})
+    return [name for adj in adjs for name in {"adj": [f"{adj} {part.text}"],
+                                              "adj_short": [f"{adj} {shorts[m]} {part.text}" for m in types],
+                                              "short": [f"{shorts[m]} {part.text}" for m in types]
+                                              }.get(part.template, [])]
+
+
 class NamesTest(unittest.TestCase):
     def test_the_parts_list_is_append_only(self):
         self.assertEqual([p.text for p in cfg.ORG_NAME_PARTS][:len(FROZEN_PARTS)], FROZEN_PARTS)
@@ -1036,13 +1093,11 @@ class NamesTest(unittest.TestCase):
             types = [m for m in cfg.ORG_BUILT if gen.org_kind(m) == kind]
             for wing in (False, True):
                 for _n, part in gen.org_parts(kind, wing):
-                    for adj in adjs:
-                        names = {"adj": [f"{adj} {part.text}"],
-                                 "adj_short": [f"{adj} {shorts[m]} {part.text}" for m in types],
-                                 "short": [f"{shorts[m]} {part.text}" for m in types]}.get(part.template, [])
-                        for name in names:
-                            words = norm(name)
-                            hits += [(name, " ".join(d)) for d in deny if denied(words, d, generic)]
+                    names = rendered_names(kind, types, part, adjs, shorts)
+                    self.assertTrue(names, f"{part.text}: no name rendered for its template {part.template!r}")
+                    for name in names:
+                        words = norm(name)
+                        hits += [(name, " ".join(d)) for d in deny if denied(words, d, generic)]
         self.assertEqual(sorted(set(hits)), [], "a part lands on a real organization: change the part")
 
     def test_the_rule_catches_its_cases(self):

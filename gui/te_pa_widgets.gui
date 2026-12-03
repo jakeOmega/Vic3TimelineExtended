@@ -7626,7 +7626,10 @@ blockoverride "link_own" {
 			### wraps after "Workers' Defense", 116.7). The hover's first line
 			### puts the Country's adjective before the part custom loc picks,
 			### which cannot read it (gui_modding_guide.md, "Text a Custom
-			### Localization Picks Sees Only What It Is Called On").
+			### Localization Picks Sees Only What It Is Called On"), but not
+			### before a National organization's (archetype 3, slice C), whose
+			### part names its people or cause ("Irish People's Council"): that
+			### one takes the page's hover, the same words with no adjective.
 			textbox = {
 				visible = "[ScriptContainer.HasVariable('te_pa_r_oname')]"
 				parentanchor = left|vcenter
@@ -7637,7 +7640,7 @@ blockoverride "link_own" {
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"
-				tooltip = "te_pa_org_row_name_tt"
+				tooltip = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_oarch'), '(CFixedPoint)3' ), 'te_pa_org_page_name_tt', 'te_pa_org_row_name_tt' )]"
 				text = "te_pa_org_row_name"
 			}
 		}
@@ -8111,9 +8114,11 @@ blockoverride "link_own" {
 		}
 		### A2b's review: its own hover, without the Country's adjective, which a hover
 		### inside the page cannot read (the row's, te_pa_org_row_name_tt, has it).
+		### Slice C: no adjective before a National organization's name (archetype 3),
+		### whose part names its people or cause (te_pa_org_who_c).
 		te_pa_line = {
 			tooltip = "te_pa_org_page_name_tt"
-			text = "te_pa_org_page_name"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_oarch'), '(CFixedPoint)3' ), 'te_pa_org_page_name_who', 'te_pa_org_page_name' )]"
 		}
 		te_pa_line = {
 			tooltip = "te_pa_org_arch_tt"
