@@ -580,7 +580,10 @@ From the prep doc's § 7.1 shortlist and § 4.11. Thresholds here are first gues
   which pass their law through `te_enact_law_checked`, the law was in force at once, read straight after each pick.
   That run's own line, `BROKEN enact_law started=no law=Private Health Insurance country=France` (January 3, 1836),
   is the test's doing and no verdict: its setup put No Health System back by `activate_law` before the next option,
-  so a day on the law was gone. A game's own OK line for a normal country is still awaited.
+  so a day on the law was gone. **2026-12-02, a game's own line** (harness run `20261203T032200Z`, a copy of a
+  2005 game on the owner's playset, 38 days played): `TE_SELF_CHECK OK enact_law law=Fiat Money country=Ivory Coast
+  enacting_before=1 enacting_now=1`, dated August 10, 2005: the law in force a day after `enact_law`, and the
+  enactment already running kept.
 
 ## 1.15.1 hotfix (2026-11-11)
 
