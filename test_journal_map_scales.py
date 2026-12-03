@@ -1059,7 +1059,7 @@ class ScaleTest(unittest.TestCase):
             doublings[scale["name"]] = (round(math.log2((w["mid"] - lo) / w["min_half"]), 1),
                                         round(math.log2((hi - w["mid"]) / w["min_half"]), 1))
         self.assertEqual(doublings, {"wc": (2.3, 2.3), "tfr": (1.1, 3.1), "natural": (3.0, 3.2), "sex": (2.0, 2.6),
-                                     "mig": (3.6, 3.6), "comfort_base": (1.8, 4.7), "comfort": (1.8, 4.7),
+                                     "mig": (3.6, 3.6), "comfort_base": (1.7, 4.7), "comfort": (1.7, 4.7),
                                      "growth": (4.0, 4.3), "sol_wealth": (2.3, 2.3), "sol_expected": (2.3, 2.3),
                                      "infra": (2.6, 3.6), "loyal": (3.3, 3.3)})
         self.assertGreaterEqual(min(min(pair) for pair in doublings.values()), 1)

@@ -24,6 +24,7 @@ import json
 import tempfile
 import time
 import unittest
+import unittest.mock
 from pathlib import Path
 
 import audit_registry
@@ -40,6 +41,12 @@ te_pa_org_fx_param_call = { te_pa_fx_takes = { CULTURE = scope:x } }
 te_pa_fx_takes = { add_loyalists = { value = 0.1 } }
 te_pa_org_fx_stored = { set_variable = { name = te_pa_org_who value = scope:x.culture } }
 te_pa_org_fx_saved = { owner = { culture = { save_scope_as = te_pa_org_kind } } }
+te_pa_org_fx_exec_var = {
+	if = {
+		limit = { var:te_pa_exec ?= { culture ?= { is_primary_culture_of = scope:te_pa_home } } }
+		set_variable = { name = te_pa_org_ok value = 1 }
+	}
+}
 te_pa_org_fx_reach = { te_pa_fx_helper = yes }
 te_pa_fx_helper = { set_variable = { name = te_pa_x value = rel:catholic } }
 te_pa_osa_fx_arg = { every_scope_state = { add_radicals_in_state = { value = 0.1 culture = scope:x } } }
@@ -119,9 +126,13 @@ EXPECTED = {
     ("te_pa_org_fx_param", "c_arg"),
     ("te_pa_org_fx_param_call", "a_param"),
     ("te_pa_org_fx_stored", "a_stored"),
+    ("te_pa_org_fx_stored", "c_people"),        # another scope's culture (#2287) ...
     ("te_pa_org_fx_saved", "a_stored"),
+    ("te_pa_org_fx_saved", "c_people"),         # ... the country's ...
+    ("te_pa_org_fx_exec_var", "c_people"),      # ... the voice held in a variable, not `scope:te_pa_exec_now`
     ("te_pa_fx_helper", "a_literal"),
     ("te_pa_org_fx_key", "a_key"),
+    ("te_pa_org_fx_key", "c_people"),         # (#2287's review: a pop tested by a people)
     ("te_pa_osa_fx_arg", "b_arg"),
     ("te_pa_osa_fx_kill", "b_effect"),
     ("te_pa_osa_fx_law", "b_law"),
@@ -139,22 +150,29 @@ EXPECTED = {
     ("te_pa_osa_ev_homeland", "b_arg"),         # states selected by the movement's homeland
     ("te_pa_osa_ev_share", "b_arg"),            # states selected by the movement's people's share
     ("te_pa_orgv_ev_not_own", "c_arg"),         # a removal naming a people not the iterated pop's
+    ("te_pa_orgv_ev_not_own", "c_people"),      # (#2287: the country's primary culture, another people's)
     ("te_pa_orgv_ev_under_not", "c_arg"),       # the acceptance test under a NOT
     ("te_pa_orgv_ev_under_not", "c_removal"),
     ("te_pa_orgv_ev_or", "c_removal"),          # the acceptance test OR'd with a culture
+    ("te_pa_orgv_ev_or", "c_select"),           # (#2287: a removal's victims chosen by standing alone)
+    ("te_pa_orgv_ev_or", "c_people"),           # (#2287's review: its movement's people in a pop iteration)
     ("te_pa_osa_ev_pop_store", "b_arg"),        # a culture stored in a pop iterator, used by a state action
     ("te_pa_org_ev_after_brace", "a_literal"),  # a definition after a stray closing brace
     ("te_pa_org_ev_switch", "a_key"),           # a switch's case keyed by a culture
+    ("te_pa_org_ev_switch", "c_people"),        # (#2287: on its own scope's culture, which no actor's call reaches)
     ("te_pa_osa_ev_param", "b_arg"),            # a parameter not named CULTURE ...
     ("on_monthly_pulse_country", "a_call"),     # ... handed a culture by a caller outside the reach
     ("te_pa_osa_ev_expel", "b_arg"),            # a state action selecting pops by acceptance
     ("te_pa_osa_ev_expel", "b_effect"),
     ("te_pa_orgv_ev_movement", "c_arg"),        # the movement's people radicalized from a verb, not the pop's own
+    ("te_pa_orgv_ev_movement", "c_people"),     # (#2287's review: and read inside the pop iteration)
     ("te_pa_orgv_ev_twice", "a_literal"),       # the first of two copies, the one the engine keeps
     ("te_pa_orgv_ev_injected", "a_literal"),    # an INJECT: of a definition
     ("te_pa_org_ev_effect_arg", "c_arg"),       # an identity argument in an effect that is not a verb
     ("te_pa_orgv_ev_convert", "c_change"),      # a conversion
+    ("te_pa_orgv_ev_convert", "c_people"),      # (#2287's review: to the movement's faith, in the iteration)
     ("te_pa_orgv_ev_saved_target", "c_select"), # victims selected by a people held in a saved scope
+    ("te_pa_orgv_ev_saved_target", "c_people"), # (#2287's review: compared with a bare saved scope)
     ("te_pa_org_ev_quoted", "a_literal"),       # a literal inside a quoted string
     ("te_pa_org_ev_button", "b_arg"),           # a scripted GUI not named te_pa_osa_
     # A1b's review (PR #2255): an AI government's posture, the counterpart of the page's posture buttons, outside the AI
@@ -178,7 +196,7 @@ ALLOWED = {
     "common/scripted_effects/ok_effects.txt": """
 te_pa_org_ok_read = {
 	if = {
-		limit = { var:te_pa_exec ?= { culture ?= { is_primary_culture_of = scope:te_pa_home } } }
+		limit = { scope:te_pa_exec_now ?= { culture ?= { is_primary_culture_of = scope:te_pa_home } } }
 		set_variable = { name = te_pa_org_ok value = 1 }
 	}
 }
@@ -228,6 +246,10 @@ te_pa_org_accepted_line = 80
 # character_carlist_or_legitimist_switch_effect, which tests `country_has_primary_culture = cu:spanish`;
 # modifier_grunderkrach_blame_minorities raises radicalism by acceptance status.
 HOLES = {
+    # #2287's review: a vanilla helper that tests the country's primary cultures' homeland
+    # (`is_homeland_of_country_cultures = root`), read in an organization's trigger: another people's, with no link.
+    # Allowed here before the narrowing (it was § 13.4 (d)'s "a read of identity in a trigger").
+    "common/scripted_triggers/vx_narrowed.txt": "te_pa_org_vx_homeland = { ai_state_ambition_homeland = yes }\n",
     "common/scripted_effects/vx_effects.txt": """
 te_pa_osa_vx_helper = { add_large_indian_radicals = yes }
 te_pa_orgv_vx_helper = { add_small_european_radicals = yes }
@@ -274,10 +296,13 @@ EXPECTED_HOLES = {
     ("te_pa_orgv_vx_helper", "c_arg"),        # a verb calls one: `culture = prev`, not the iterated pop's
     ("te_pa_orgv_vx_helper", "a_key"),
     ("te_pa_orgv_vx_helper", "c_select"),     # ... its radicals chosen by the heritage group
+    ("te_pa_orgv_vx_helper", "c_people"),     # (#2287's review: a heritage group tested with no link)
+    ("te_pa_org_vx_homeland", "c_people"),    # (#2287's review: the primary cultures' homeland, in vanilla's helper)
     ("te_pa_vx_mid", "a_literal"),            # vanilla two calls deep: a mass migration of cu:japanese ...
     ("te_pa_vx_mid", "b_arg"),
     ("te_pa_vx_mid", "b_effect"),             # ... and `create_mass_migration` itself
     ("te_pa_org_vx_named", "a_literal"),      # a general effect reaching vanilla's `cu:spanish`, two calls deep
+    ("te_pa_org_vx_named", "c_people"),       # (#2287: and reading another people's culture there)
     ("te_pa_osa_vx_event", "v_unresolved"),   # a vanilla event: the snapshot holds none, so it fails closed
     ("te_pa_vx_do", "v_unresolved"),          # a dispatch to a name nothing defines
     # 2. modifiers
@@ -287,6 +312,7 @@ EXPECTED_HOLES = {
     ("te_pa_osa_mx_pattern", "b_modifier"),   # a name built from a parameter: one of the names it can be acts by kind
     ("te_pa_osa_mx_outside", "b_modifier"),   # the name handed in by an on-action
     ("te_pa_orgv_mx_effect", "c_modifier"),   # a culture's acceptance modifier, even for the iterated pop's own
+    ("te_pa_orgv_mx_effect", "c_people"),     # (#2287's review: the pop's people handed to it)
     ("te_pa_osa_mx_enact", "b_modifier"),     # an enactment modifier for a citizenship law
     ("te_pa_osa_mx_missing", "m_unresolved"),  # a name no static modifier has
     # the law groups beyond citizenship and church and state
@@ -312,7 +338,7 @@ te_pa_osa_vok_law = { activate_law = law_type:law_censorship }
 te_pa_osa_vok_farm = { if = { limit = { var:te_pa_vok_agriculture > 0 } add_modifier = { name = te_pa_vok_curfew } } }
 """,
     "common/scripted_triggers/vok_triggers.txt": """
-te_pa_org_vok_read = { ai_state_ambition_homeland = yes }
+te_pa_org_vok_read = { ai_state_ambition_claim = yes }
 """,
     "common/static_modifiers/vok_modifiers.txt": """
 te_pa_vok_curfew = { icon = gfx/x.dds state_construction_mult = -0.1 state_migration_pull_mult = -0.2 }
@@ -394,25 +420,36 @@ EXPECTED_REVIEW = {
     ("te_pa_osa_rv_button", "b_arg"),                     # a scripted button under the prefix
     ("te_pa_osa_rv_decision", "b_arg"),                   # a decision under the prefix
     ("te_pa_orgv_rv_trait", "a_key"),                     # a heritage group named
+    ("te_pa_orgv_rv_trait", "c_people"),                     # (#2287's review: a heritage group tested)
     ("te_pa_orgv_rv_trait", "c_select"),                  # ... narrowing the victims
     ("te_pa_orgv_rv_country", "a_country"),               # a people named through a country
+    ("te_pa_orgv_rv_country", "c_people"),                   # (#2287's review: a people tested in the pop iteration)
     ("te_pa_orgv_rv_own_movement", "c_select"),           # victims narrowed to the movement's own people
+    ("te_pa_orgv_rv_own_movement", "c_people"),              # (#2287's review: its movement's people in the pop iteration)
     ("te_pa_orgv_rv_not_state_religion", "c_select"),     # ... to all but the state religion, through an `else`
+    ("te_pa_orgv_rv_not_state_religion", "c_people"),     # (#2287: the country's religion, another people's)
     ("te_pa_orgv_rv_hidden_trigger", "c_select"),         # ... through a scripted trigger
+    ("te_pa_rv_outsider", "c_people"),                    # (#2287's review: the pop tested by its faith)
     ("te_pa_orgv_rv_state_by_homeland", "c_select"),      # the deed's state chosen by a people's homeland
     ("te_pa_orgv_rv_enslave", "c_change"),                # enslaving the victims
     ("te_pa_orgv_rv_acceptance", "c_change"),             # one culture's acceptance moved
+    ("te_pa_orgv_rv_acceptance", "c_people"),                # (#2287's review: the pop's people handed to an acceptance change)
     ("te_pa_orgv_rv_migration", "c_removal"),             # a mass migration moves a culture whatever its standing
     ("te_pa_orgv_rv_assassin", "c_select"),               # a character killed by culture
+    ("te_pa_orgv_rv_assassin", "c_people"),                  # (#2287's review: a character chosen by its people)
     ("te_pa_orgv_rv_var_people", "c_select"),             # a people held in a variable on the country
+    ("te_pa_orgv_rv_var_people", "c_people"),                # (#2287's review: a people held in a variable)
     ("te_pa_org_rv_campaign_je", "c_removal"),            # a journal entry under the prefix, held to (c)
     ("te_pa_org_rv_stage_kill", "c_removal"),             # the organizations' other effects held to (c)
     ("te_pa_org_rv_stage_convert", "c_change"),
+    ("te_pa_org_rv_stage_convert", "c_people"),           # (#2287: the country's primary culture)
     ("te_pa_org_rv_stage_modifier", "c_modifier"),
     ("te_pa_org_rv_take_power", "c_law"),
     ("te_pa_org_rv_slot_wrong", "a_stored"),              # the movement's culture stored under another name
     ("te_pa_org_rv_slot_from_pop", "a_stored"),           # the slot key stored from a pop's culture
+    ("te_pa_org_rv_slot_from_pop", "c_people"),           # (#2287: a pop saved outside its iterator)
     ("te_pa_orgv_rv_branch", "c_select"),                 # a `random_list` branch's `trigger` narrowing the victims
+    ("te_pa_orgv_rv_branch", "c_people"),                    # (#2287's review: its movement's faith in the pop iteration)
     ("te_pa_orgv_rv_switch", "c_select"),                 # a `switch` on the pop's religion
 }
 
@@ -473,10 +510,11 @@ te_pa_org_rok_slot = { owner = { set_variable = { name = te_pa_mai1_who value = 
 te_pa_org_rok_slot_n = { owner = { set_variable = { name = te_pa_mai$N$_who value = scope:te_pa_org_mv.religion } } }
 te_pa_org_rok_slot_call = { te_pa_org_rok_slot_n = { N = 2 } }
 te_pa_org_rok_attach = { if = { limit = { culture ?= { this = prev.owner.var:te_pa_mai1_who } } set_variable = { name = te_pa_rok_x value = 1 } } }
+te_pa_org_rok_attach_pulse = { every_political_movement = { limit = { has_variable = te_pa_init } te_pa_org_rok_attach = yes } }
 te_pa_orgv_rok_strike = { scope:te_pa_org_firm = { random_scope_building = { limit = { is_building_type = building_textile_mills } state = { add_modifier = { name = te_pa_rok_strike months = 6 } } } } te_pa_rok_stand = { V = -5 } }
 te_pa_rok_stand = { scope:te_pa_org_firm = { change_variable = { name = te_pa_rok_stand add = $V$ } } }
 te_pa_orgv_rok_disobey = { owner = { random_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_modifier = { name = te_pa_rok_disobey years = 1 } } } }
-te_pa_orgv_rok_parallel = { owner = { ordered_scope_state = { limit = { is_homeland = var:te_pa_mai1_who } order_by = turmoil add_modifier = { name = te_pa_rok_disobey years = 2 } } } }
+te_pa_orgv_rok_parallel = { owner = { ordered_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } order_by = turmoil add_modifier = { name = te_pa_rok_disobey years = 2 } } } }
 te_pa_orgv_rok_homeland_radicals = { owner = { random_scope_state = { limit = { is_homeland = scope:te_pa_org_mv.culture } add_radicals_in_state = { value = 0.05 } } } }
 te_pa_orgv_rok_assassin = { owner = { random_scope_character = { limit = { is_interest_group_leader = yes } kill_character = yes } } }
 te_pa_osa_rok_decree = { random_scope_state = { add_decree = decree_emergency_relief } }
@@ -594,7 +632,7 @@ te_pa_org.941 = {
 """,
 }
 EXPECTED_LEGIT_LIMITS = {
-    ("te_pa_orgv_ll_read", "a_display"), ("te_pa_orgv_ll_read", "c_select"),
+    ("te_pa_orgv_ll_read", "a_display"), ("te_pa_orgv_ll_read", "c_select"), ("te_pa_orgv_ll_read", "c_people"),
     ("te_pa_orgv_ll_copy", "a_display"),
     ("te_pa_org_ll_je", "v_unresolved"),
     ("te_pa_org.941", "v_unresolved"),
@@ -992,6 +1030,92 @@ class ReviewFormsTest(unittest.TestCase):
                 self.assertEqual(flags_of(files), set())
 
 
+class OwnMovementTest(unittest.TestCase):
+    """#2287: a verb's "own movement" is checked, not assumed. A culture or religion read in the organizations' own
+    doing is the acting organization's (through the names pinned here, or its own scope where every call of it is an
+    actor's), its voice's, the iterated pop's (whom a deed's limits still choose by standing alone), or the slot key's
+    and display copy's (rule (a)); any other is another people's (`c_people`). The names are filled only from the
+    acting organization (`c_fill`)."""
+
+    def test_the_trusted_names_are_pinned(self):
+        """A new name for the acting organization is added here, and to the audit, on purpose."""
+        self.assertEqual(audit_mod.ACTING_NAMES, ("te_pa_org_mv", "te_pa_orgv_mv"))
+        self.assertEqual(audit_mod.VOICE_NAMES, ("te_pa_exec_now",))
+        self.assertEqual(audit_mod.TRUSTED_FILLS, {
+            "te_pa_org_mv": (),
+            "te_pa_orgv_mv": (),
+            "te_pa_exec_now": ("executive", "leader", "ordered_supporting_character", "random_supporting_character",
+                               "scope:te_pa_ma_ig_now"),
+            "te_pa_ma_ig_now": ("ordered_influenced_interest_group", "random_influenced_interest_group",
+                                "interest_group"),
+            "te_pa_org_ev_mv": (),
+        })
+        self.assertEqual(audit_mod.ACTOR_CALL_HOLDERS,
+                         {"var:te_pa_r_firm", "scope:te_pa_row.var:te_pa_r_firm", "scope:te_pa_org_ev_mv"})
+        self.assertEqual(audit_mod.ROW_WRITERS, ("te_pa_row_make", "te_pa_row_sync"))
+        self.assertEqual(audit_mod.ORG_RECORD_TESTS,
+                         ("te_pa_osa_is_org", "te_pa_osa_live", "te_pa_is_ma", "te_pa_gen_org_built"))
+        # #2287's review: each trusted name is saved only at these definitions; a walked organization's people are read
+        # beyond the deed's comparison only in WALK_TERMS (the coordinator's, after reading what reads the number); an
+        # on-action is a movement's only by the engine's root, never by its name
+        self.assertEqual(audit_mod.TRUSTED_SITES, {
+            "te_pa_org_mv": ("te_pa_org_month",),
+            "te_pa_orgv_mv": ("te_pa_orgv_turn", "te_pa_orgv_suspend", "te_pa_orgv_reveal_cell",
+                              "te_pa_orgv_reveal_arm"),
+            "te_pa_exec_now": ("te_pa_ma_turn", "te_pa_read_temperament"),
+            "te_pa_ma_ig_now": ("te_pa_ma_turn",),
+        })
+        self.assertEqual(set(audit_mod.TRUSTED_FILLS) - set(audit_mod.TRUSTED_SITES), {"te_pa_org_ev_mv"})
+        self.assertEqual(audit_mod.WALK_TERMS, ())
+        self.assertEqual(audit_mod.ACTOR_ONACTIONS, ("on_political_movement_formed", "on_political_movement_disbanded",
+                                                     "on_political_movement_supported_law_cancelled"))
+        self.assertEqual(audit_mod.COMPARE_KEYS, ("culture", "religion", "this"))
+        self.assertEqual(audit_mod.COUNTRY_POP_TESTS, ("country_has_primary_culture", "country_has_state_religion"))
+        self.assertEqual(audit_mod.VOICE_TESTS, ("is_primary_culture_of",))
+
+    def test_another_peoples_culture_fails(self):
+        """P1-P4 (the issue's) and Q01-Q33: another people's culture or religion through each link a verb could reach,
+        and each trusted name filled from something else; and the review's R, W, I, T, C and D forms (a test or an
+        iteration of a people with no link, a block of a people that acts, the iterated pop's people at its own level,
+        a walk over the organizations that chooses, a pop act outside the audit's list, the voice's people, a
+        country's pulse named as a company's): each fails with exactly these flags."""
+        forms = {k: f for k, f in REVIEW_FORMS["forms"].items() if f["group"] == "own_fails"}
+        self.assertGreaterEqual(len(forms), 80)
+        for cid, form in forms.items():
+            with self.subTest(cid):
+                self.assertEqual(form_flags(form), {tuple(x) for x in form["flags"]}, form["desc"])
+
+    def test_the_organizations_own_passes(self):
+        """G01-G07 and G10: Disobedience and Parallel Administration in its own homeland, the voice, the deed's
+        flight, verdict and pair seen, Autonomy's pressure, each in the form the narrowed rule names; and L01-L21 (but
+        L19), slices B and C's verbs as their builders would write them (the deed in full and its verdict,
+        Disobedience, Parallel Administration, the slot's assignment and eviction, Sabotage, Attack, the regicide,
+        Assassinate, Street Fight, the March, a stage change, the uprising's join, Autonomy, Boycott, the
+        pan-religious organization, the flight's fallback, the display copy)."""
+        forms = {k: f for k, f in REVIEW_FORMS["forms"].items() if f["group"] == "own_legit"}
+        self.assertGreaterEqual(len(forms), 28)
+        for cid, form in forms.items():
+            with self.subTest(cid):
+                self.assertEqual(form_flags(form), set(), form["desc"])
+
+    def test_what_the_narrowing_gives_up(self):
+        """#2287's review narrowed the forms: a read of a definition's own scope as a value (an alias at a value's top,
+        `prev.culture` at a verb's) or of a slot key as a test's value (N10: the audit cannot tell its own slot from
+        another's) is read through `scope:te_pa_orgv_mv` instead, and the Trouble term, which reads a walked
+        organization's homeland, passes only once its definition is in WALK_TERMS. N19, the flight gated by whether
+        the pop's people have a kin state, is on the line and stays flagged (the design gives every victim a
+        destination)."""
+        forms = {k: f for k, f in REVIEW_FORMS["forms"].items() if f["group"] == "own_narrowed"}
+        self.assertEqual(set(forms), {"OWN_N04", "OWN_N06", "OWN_N08", "OWN_N09", "OWN_N10", "OWN_N19"})
+        for cid, form in forms.items():
+            with self.subTest(cid):
+                self.assertEqual(form_flags(form), {tuple(x) for x in form["flags"]}, form["desc"])
+        with unittest.mock.patch.object(audit_mod, "WALK_TERMS", ("te_pa_org_g08_trouble", "te_pa_org_g09_trouble")):
+            for cid in ("OWN_N08", "OWN_N09"):
+                with self.subTest(cid):
+                    self.assertEqual(form_flags(forms[cid]), set())
+
+
 class RepositoryTest(unittest.TestCase):
     def test_the_repository_passes(self):
         start = time.process_time()
@@ -999,6 +1123,18 @@ class RepositoryTest(unittest.TestCase):
         took = time.process_time() - start
         self.assertEqual([(f.file, f.line, f.rule, f.message) for f in result.flags], [])
         self.assertEqual(result.stale, [], "every entry of OWNER_ALLOWED whole and matching a live flag")
+        # #2287: the names the organizations' definitions save at an actor's own scope. Two are the acting
+        # organization's (ACTING_NAMES) and one holds a stage event's (ACTOR_CALL_HOLDERS); a read of the others'
+        # people in the organizations' own doing fails. A new one is trusted or left out on purpose, here.
+        self.assertEqual(set(result.acting_saves), {
+            "te_pa_org_mv", "te_pa_orgv_mv",                        # trusted: the acting organization
+            "te_pa_org_ev_mv",                                      # a stage event's organization, its option's verb
+            "te_pa_org_ledger_mv", "te_pa_note_mv", "te_pa_ma_gone",  # its ledger, notices, a disbanded movement
+            "te_pa_firm", "te_pa_act_firm", "te_pa_l_actor",        # the firm, actor and ledger-line names
+            # A2b (#2284): the petition's nominee (te_pa_move_ocand's source, whose holder fills te_pa_org_ev_mv:
+            # every write checked, #2287's review), a revealed cell's, a ledger line's and a suspended organization's
+            "te_pa_org_nom", "te_pa_org_cm_mv", "te_pa_org_line_mv", "te_pa_org_gone_mv",
+        }, result.acting_saves)
         self.assertGreater(result.roots, 50, "the organizations' and the movement actors' definitions are its roots")
         self.assertGreater(result.definitions_read, result.roots)
         # A loose bound, as test_pa_actor_reach.py's: it guards a scan that has blown up (minutes), not its speed.

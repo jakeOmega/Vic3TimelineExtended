@@ -103,3 +103,18 @@ The yearly refresh writes `te_climate_bonus_applied` from the stored penalty ins
 | Check | Expect | If it fails |
 |---|---|---|
 | **A mild-winter state.** Madeira, or another state whose penalty is negative, a year in. | The tile's Comfort row and the attraction breakdown show "Local Climate" as a bonus, the same size as before this change. | No bonus where there was one: read `var:te_climate_bonus_applied` and `var:te_climate_penalty_applied` on the state; the first should be the second times −1. |
+
+## Relief toward the best climate (2026-12-03)
+
+Relief closes each term's gap to its best, not to 0: winter's toward a mild winter's +7.2%, sunshine's toward a bright
+one's +2.8% (now capped at 5.2 h), so no technology lowers comfort and every state reads +10% with every carrier
+(spec § 14). It supersedes the figures above where they differ: Hawaii now about +8%, Cape Colony +7%, Colorado's sun
++2.8%, and the Map Room's comfort scale ends at −10.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| Comfort hover | The last sentence reads "the best climate … draws +10%", the figure in green | A raw `[...]` or 0: `te_climate_comfort_best` not read at state scope |
+| Winter hover | "the gap between that and a mild winter's +7.2%"; Sunshine's "a bright winter's +2.8%" | `te_climate_winter_draw_max`, `te_climate_sun_draw_max` |
+| London | With Water-tube Boiler, London's Comfort turns green, about +1%, at the next yearly refresh; about +3% by era 10's technologies | The `subtract` block in `te_climate_winter_term` |
+| A good climate keeps its draw | Guadalajara (Jalisco) reads about +10% at every era, never less as technologies arrive | The relief multiplying the draw again |
+| Relief descriptions | Winter Relief's and Winter Sun Relief's descriptions say they move the state toward a mild or bright winter's draw | |
