@@ -1056,8 +1056,8 @@ class OwnMovementTest(unittest.TestCase):
         self.assertEqual(audit_mod.ORG_RECORD_TESTS,
                          ("te_pa_osa_is_org", "te_pa_osa_live", "te_pa_is_ma", "te_pa_gen_org_built"))
         # #2287's review: each trusted name is saved only at these definitions; a walked organization's people are read
-        # beyond the deed's comparison only in WALK_TERMS (the coordinator's, after reading what reads the number); an
-        # on-action is a movement's only by the engine's root, never by its name
+        # beyond the deed's comparison only in WALK_TERMS (the concession's Trouble term, slice C: its number is read by
+        # te_pa_cn_trouble_value alone); an on-action is a movement's only by the engine's root, never by its name
         self.assertEqual(audit_mod.TRUSTED_SITES, {
             "te_pa_org_mv": ("te_pa_org_month",),
             "te_pa_orgv_mv": ("te_pa_orgv_turn", "te_pa_orgv_suspend", "te_pa_orgv_reveal_cell",
@@ -1066,7 +1066,7 @@ class OwnMovementTest(unittest.TestCase):
             "te_pa_ma_ig_now": ("te_pa_ma_turn",),
         })
         self.assertEqual(set(audit_mod.TRUSTED_FILLS) - set(audit_mod.TRUSTED_SITES), {"te_pa_org_ev_mv"})
-        self.assertEqual(audit_mod.WALK_TERMS, ())
+        self.assertEqual(audit_mod.WALK_TERMS, ("te_pa_org_cn_homeland_term",))
         self.assertEqual(audit_mod.ACTOR_ONACTIONS, ("on_political_movement_formed", "on_political_movement_disbanded",
                                                      "on_political_movement_supported_law_cancelled"))
         self.assertEqual(audit_mod.COMPARE_KEYS, ("culture", "religion", "this"))

@@ -108,7 +108,10 @@ the same way. Slice B1 (2026-12-03) adds Z7: the Vanguard or paramilitary's verb
 (`n_org_fight`, `_expropriate`, `_attack`, `_infra`, `_lead`, `_voice`, each open or with the author unknown `_s`, and
 the failed attempts `_lead_failed`, `_voice_failed`), the attempts on the head of state and the heir (`_regicide`,
 `_heir`, `_regicide_failed`, `_heir_failed`) and the March's answers (`_march_let`, `_march_policed`,
-`_march_forbidden`), keyed the same way.
+`_march_forbidden`), keyed the same way. Slice C (2026-12-03) adds Z8: the National organization's Disobedience and
+Parallel Administration (`n_org_disobey`, `_parallel`, each with the author unknown `_s`), its Boycott and Sabotage of
+a concession (`_cn_boycott`, `_cn_sabotage`, `_cn_sabotage_s`) and a Sweep's end of a Parallel Administration
+(`_parallel_swept`), keyed the same way; its Attack, Sabotage of infrastructure and Assassinate count in Z7's.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -723,6 +726,16 @@ PA_LEDGER = {
     433: ("state", "marches its militia through the capital, let pass"),
     434: ("state", "marches its militia through the capital, the route policed"),
     435: ("state", "is forbidden to march its militia through the capital"),
+    # Organizations C (§ 10.3; te_pa_orgv_c_effects.txt): the National organization's verbs, routine as the others'
+    # verbs; a Sweep's breaking up of its Parallel Administration, the state's
+    436: ("routine", "leads a refusal of taxes in a state"),
+    437: ("routine", "leads a refusal of taxes in a state through its secret network"),
+    438: ("routine", "sets up its own courts and tax collectors in a state"),
+    439: ("routine", "sets up its own courts and tax collectors in a state through its secret network"),
+    440: ("routine", "calls a boycott of a foreign concession"),
+    441: ("routine", "sabotages a foreign concession"),
+    442: ("routine", "sabotages a foreign concession through an armed cell"),
+    443: ("state", "has its parallel administration broken up by a Sweep"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -760,16 +773,22 @@ PA_ORG_COUNTERS = {
     "lead": 423, "lead_s": 424, "voice": 425, "voice_s": 426, "lead_failed": 427, "voice_failed": 428,
     "regicide": 429, "heir": 430, "regicide_failed": 431, "heir_failed": 432,
     "march_let": 433, "march_policed": 434, "march_forbidden": 435,
+    # C: the National organization's verbs and a Sweep's end of its Parallel Administration (§ 10.3), in Z8, a line of
+    # their own (its Attack, Sabotage of infrastructure and Assassinate count in Z7's, B1's lines)
+    "disobey": 436, "disobey_s": 437, "parallel": 438, "parallel_s": 439, "cn_boycott": 440, "cn_sabotage": 441,
+    "cn_sabotage_s": 442, "parallel_swept": 443,
 }
 PA_ORG_A2B_COUNTERS = ["petition", "pt_granted", "talks", "calloff", "sabotage", "assn", "sabotage_s", "assn_s",
                        "assn_failed"]
 PA_ORG_B1_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 416 <= code <= 435]
+PA_ORG_C_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 436 <= code <= 449]
 # Z4 prints the stage and uprising lines, Z5 the state's answers and (A2a) the Union's verbs, Z6 (A2b) the petitions,
-# the talks, Call Off the Strike and the armed verbs, Z7 (B1) the Vanguard or paramilitary's verbs and the March (the
-# split above).
+# the talks, Call Off the Strike and the armed verbs, Z7 (B1) the Vanguard or paramilitary's verbs and the March, Z8 (C)
+# the National organization's verbs (the split above).
 PA_ORG_STAGE_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code < 370]
 PA_ORG_ANSWER_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items()
-                          if code >= 370 and name not in PA_ORG_A2B_COUNTERS and name not in PA_ORG_B1_COUNTERS]
+                          if code >= 370 and name not in PA_ORG_A2B_COUNTERS and name not in PA_ORG_B1_COUNTERS
+                          and name not in PA_ORG_C_COUNTERS]
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
 PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
 # Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
@@ -2057,8 +2076,11 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
     # Z7 (slice B1): the Vanguard or paramilitary's verbs, the Union's Street Fight, the attempts on the head of state
     # or the heir, and the March's answers, since the last report.
     marched = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_B1_COUNTERS]
+    # Z8 (slice C): the National organization's Disobedience, Parallel Administration and the Boycott and Sabotage of a
+    # concession, and a Sweep's end of a Parallel Administration, since the last report.
+    national = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_C_COUNTERS]
     return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized), ("Z5", answered), ("Z6", petitioned),
-            ("Z7", marched)]
+            ("Z7", marched), ("Z8", national)]
 
 
 def pa_values() -> str:

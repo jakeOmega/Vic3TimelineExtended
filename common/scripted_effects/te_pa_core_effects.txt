@@ -2211,6 +2211,8 @@ te_pa_resume_world = {
 				has_variable = te_pa_st_sb_until
 				has_variable = te_pa_st_lift_type
 				has_variable = te_pa_st_strike_until
+				has_variable = te_pa_st_cboy_until
+				has_variable = te_pa_st_csab_until
 			}
 		}
 		# Task 4a: a foundation's freshness (te_pa_trust_effects.txt).

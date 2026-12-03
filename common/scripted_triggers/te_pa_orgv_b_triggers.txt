@@ -4,7 +4,8 @@
 # effects in te_pa_orgv_b_effects.txt). Political movement scope, an organization, at its turn (scope:te_pa_orgv_mv),
 # unless a line says otherwise. Nothing here reads a culture, a religion, a homeland or an acceptance (the identity bar,
 # § 13.4 (b)): the verbs aim at an organization, a state by its turmoil, the treasury, an interest group's leader, an
-# organization's voice, and rarely the head of state or the heir.
+# organization's voice, and rarely the head of state or the heir. Slice C opens Attack, Sabotage of infrastructure and
+# Assassinate of a leader to the National organization, whose states are slice C's (te_pa_orgv_c_triggers.txt).
 
 # ---------------------------------------------------------------------------
 # The two sides (§ 10.6, § 11.2: "the Union counts as the left's")
@@ -105,21 +106,36 @@ te_pa_orgv_kit_expropriate = {
 	te_pa_gen_org_flavor = 1
 	te_pa_v_stage >= 3
 }
-# Attack: Armed, every flavor of the Vanguard or paramilitary ("all but the Union" among the archetypes built).
+# Attack: Armed, every flavor of the Vanguard or paramilitary and the National organization (slice C; "all but the
+# Union" among the archetypes built).
 te_pa_orgv_kit_attack = {
-	te_pa_gen_org_arch = 2
+	OR = {
+		te_pa_gen_org_arch = 2
+		te_pa_gen_org_arch = 3
+	}
 	te_pa_v_stage = 4
 }
-# Sabotage of infrastructure: the Vanguard flavor's, Armed (its Sabotage of a firm's works is te_pa_orgv_kit_sabotage).
+# Sabotage of infrastructure: the Vanguard flavor's and the National organization's (slice C, § 10.7's "Sabotage
+# (infrastructure, outsiders' concessions)"), Armed (the Vanguard's Sabotage of a firm's works is
+# te_pa_orgv_kit_sabotage, the National organization's of a concession te_pa_orgv_kit_sabotage_cn).
 te_pa_orgv_kit_sabotage_infra = {
-	te_pa_gen_org_arch = 2
-	te_pa_gen_org_flavor = 1
+	OR = {
+		AND = {
+			te_pa_gen_org_arch = 2
+			te_pa_gen_org_flavor = 1
+		}
+		te_pa_gen_org_arch = 3
+	}
 	te_pa_v_stage = 4
 }
-# Assassinate of a leader: Armed, every flavor of the Vanguard or paramilitary (the Union's aims at an employer,
+# Assassinate of a leader: Armed, every flavor of the Vanguard or paramilitary and the National organization (slice C,
+# § 10.7's "Assassinate (rarely the ruler or heir, § 10.10)"; the Union's aims at an employer,
 # te_pa_orgv_kit_assassinate).
 te_pa_orgv_kit_assn_leader = {
-	te_pa_gen_org_arch = 2
+	OR = {
+		te_pa_gen_org_arch = 2
+		te_pa_gen_org_arch = 3
+	}
 	te_pa_v_stage = 4
 }
 
@@ -142,18 +158,32 @@ te_pa_orgv_can_expropriate = {
 	te_pa_osa_pledge_running = no
 	te_pa_orgv_expr_value > 0
 }
-# Attack and Sabotage of infrastructure: no amnesty's pledge running, a quarter's dues, an incorporated state to strike.
+# Attack and Sabotage of infrastructure: no amnesty's pledge running, a quarter's dues, an incorporated state to strike;
+# for the National organization (slice C, § 21.10), one of its states not under the mark already
+# (te_pa_orgv_c_has_tgt).
 te_pa_orgv_can_attack = {
 	te_pa_orgv_kit_attack = yes
 	te_pa_osa_pledge_running = no
 	te_pa_orgv_affordable = yes
-	owner = { any_scope_state = { is_incorporated = yes } }
+	trigger_if = {
+		limit = { te_pa_gen_org_arch = 3 }
+		te_pa_orgv_c_has_tgt = { V = attacked }
+	}
+	trigger_else = {
+		owner = { any_scope_state = { is_incorporated = yes } }
+	}
 }
 te_pa_orgv_can_sabotage_infra = {
 	te_pa_orgv_kit_sabotage_infra = yes
 	te_pa_osa_pledge_running = no
 	te_pa_orgv_affordable = yes
-	owner = { any_scope_state = { is_incorporated = yes } }
+	trigger_if = {
+		limit = { te_pa_gen_org_arch = 3 }
+		te_pa_orgv_c_has_tgt = { V = sabotaged_infra }
+	}
+	trigger_else = {
+		owner = { any_scope_state = { is_incorporated = yes } }
+	}
 }
 # Assassinate of a leader (§ 10.3: "Armed; once in five years, a 10% chance at a turn where open"; the roll is the
 # verb's own, te_pa_orgv_do_assn_leader): no amnesty's pledge running, five years since its last attempt (the Union's

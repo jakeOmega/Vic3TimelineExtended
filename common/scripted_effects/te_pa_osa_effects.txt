@@ -366,7 +366,8 @@ te_pa_osa_case_verdict = {
 }
 
 # Sweep: six months. At its start each secret holding rolls exposure at its chance +40, the network and the wing lose
-# 30 (45 under Emergency Measures), radicals 0.01 in the country, repress +5; at its end 10 more (15). Authority 100
+# 30 (45 under Emergency Measures), radicals 0.01 in the country, repress +5, and a National organization's Parallel
+# Administration is broken up (slice C); at its end 10 more (15). Authority 100
 # held while it runs (te_pa_osa_sweep_auth, te_pa_osa_refresh); under Right of Assembly the Intelligentsia -2 approval
 # for three years, under Protected Speech that and legitimacy -5 for three years. A running pledge is broken first.
 te_pa_osa_sweep = {
@@ -388,6 +389,9 @@ te_pa_osa_sweep = {
 		}
 		set_variable = { name = te_pa_org_repress_pts value = te_pa_osa_repress_after_step }
 		te_pa_ledger_firm = { VERB = 378 }
+		# Slice C: a National organization's Parallel Administration is broken up, its own line after the Sweep's
+		# (te_pa_orgv_c_effects.txt).
+		te_pa_orgv_c_parallel_end = yes
 		scope:te_pa_home = { add_radicals = { value = te_pa_osa_sweep_radicals } }
 	}
 	custom_tooltip = te_pa_osa_sweep_authority_cost_tt

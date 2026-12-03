@@ -1,0 +1,179 @@
+﻿# Private Actors organizations, slice C: the National organization's kit (Disobedience, Parallel Administration, the
+# Boycott and Sabotage of an outsider's concession, and its share of slice B1's Attack, Sabotage of infrastructure and
+# Assassinate of a leader), its states and the concession's Trouble term (the organizations design § 10.3, § 10.6,
+# § 10.7, § 11.2, § 21.4, § 21.10, § 21.18; values in te_pa_orgv_c_values.txt, effects in te_pa_orgv_c_effects.txt).
+# Political movement scope, an organization at its turn (scope:te_pa_orgv_mv, saved by te_pa_orgv_turn), unless a line
+# says otherwise.
+#
+# The identity bar (§ 13.4): a National organization's people are read here only as the design allows, by its own
+# movement and as a test's value: `state_region = { is_homeland = scope:te_pa_orgv_mv.culture }` for the states of a
+# people (§ 21.10: its people's homeland states), never stored or handed on. The concession's Trouble term
+# (te_pa_org_cn_homeland_term) reads each organization of the host by the walk, as § 11.2 has it: the identity audit
+# names that definition in its WALK_TERMS (pa_identity_audit.py).
+
+# ---------------------------------------------------------------------------
+# The kit (§ 10.7, the National organization's table)
+# ---------------------------------------------------------------------------
+
+# Disobedience (§ 10.3): Militant and Underground (slice D adds the Reform league's, in the capital).
+te_pa_orgv_kit_disobey = {
+	te_pa_gen_org_arch = 3
+	te_pa_v_stage >= 2
+	te_pa_v_stage <= 3
+}
+# Parallel Administration (§ 10.3): Underground and Armed.
+te_pa_orgv_kit_parallel = {
+	te_pa_gen_org_arch = 3
+	te_pa_v_stage >= 3
+}
+# Boycott of an outsider's concession (§ 10.3, § 10.7's Militant row).
+te_pa_orgv_kit_boycott_cn = {
+	te_pa_gen_org_arch = 3
+	te_pa_v_stage = 2
+}
+# Sabotage of an outsider's concession (§ 10.7's Armed row, "Sabotage (infrastructure, outsiders' concessions)"); its
+# Sabotage of infrastructure is slice B1's verb, its kit opened to the National organization
+# (te_pa_orgv_kit_sabotage_infra).
+te_pa_orgv_kit_sabotage_cn = {
+	te_pa_gen_org_arch = 3
+	te_pa_v_stage = 4
+}
+
+# ---------------------------------------------------------------------------
+# Its states (§ 21.10): where Disobedience, Parallel Administration, the concession's verbs and Attack land
+# ---------------------------------------------------------------------------
+
+# Its country holds one of its states that passes the verb's test (te_pa_orgv_c_tgt_<V>): for a people's organization
+# (te_pa_gen_org_people 1) a state of its people's homeland, incorporated or not (§ 21.10: "its people's homeland
+# states"); for a faith's or a cause's, an incorporated state. The verb takes the turn only where its pick finds one
+# among the three with most turmoil (te_pa_orgv_c_pick), so a state further down lets the test pass and the verb spend
+# nothing, and the turn falls to the next on the list (te_pa_orgv_try).
+te_pa_orgv_c_has_tgt = {
+	trigger_if = {
+		limit = { te_pa_gen_org_people = 1 }
+		owner = {
+			any_scope_state = {
+				state_region = { is_homeland = scope:te_pa_orgv_mv.culture }
+				te_pa_orgv_c_tgt_$V$ = yes
+			}
+		}
+	}
+	trigger_else = {
+		owner = {
+			any_scope_state = {
+				is_incorporated = yes
+				te_pa_orgv_c_tgt_$V$ = yes
+			}
+		}
+	}
+}
+
+# State scope, a candidate: each verb's own test. A state already under the verb's mark is passed over, so a second
+# year's act lands on its next state (one copy of a mark at a state): the modifier, or its owner field, which is read
+# at once where it is set (two organizations of a country act in one pulse) and goes with the modifier at the state
+# pulse.
+te_pa_orgv_c_tgt_disobey = {
+	NOT = { has_modifier = te_pa_org_disobey }
+	NOT = { has_variable = te_pa_st_disobey_by }
+}
+te_pa_orgv_c_tgt_parallel = {
+	NOT = { has_modifier = te_pa_org_parallel }
+	NOT = { has_variable = te_pa_st_parallel_by }
+}
+te_pa_orgv_c_tgt_attacked = {
+	NOT = { has_modifier = te_pa_org_attacked }
+	NOT = { has_variable = te_pa_st_attacked_by }
+}
+te_pa_orgv_c_tgt_sabotaged_infra = {
+	NOT = { has_modifier = te_pa_org_sabotaged_infra }
+	NOT = { has_variable = te_pa_st_sabotaged_infra_by }
+}
+# An outsider's concession stands in the state, and no Boycott (or Sabotage) of it is running.
+te_pa_orgv_c_tgt_boycott_cn = {
+	te_pa_orgv_c_cn_any = yes
+	te_pa_orgv_c_v_cboy <= te_history_month_index
+}
+te_pa_orgv_c_tgt_sabotage_cn = {
+	te_pa_orgv_c_cn_any = yes
+	te_pa_orgv_c_v_csab <= te_history_month_index
+}
+# State scope: concession slot N stands (Task 9's slots, te_pa_abroad_effects.txt: a slot holds a firm of another
+# country, never of the state's own, so every concession is an outsider's).
+te_pa_orgv_c_cn_on = {
+	has_variable = te_pa_c$N$_str
+	var:te_pa_c$N$_str > 0
+}
+te_pa_orgv_c_cn_any = {
+	OR = {
+		te_pa_orgv_c_cn_on = { N = 1 }
+		te_pa_orgv_c_cn_on = { N = 2 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Each verb, open at its turn (te_pa_orgv_act's lists)
+# ---------------------------------------------------------------------------
+
+# Disobedience: not holding back (Hold Back, "Suspend the Campaign" for the National organization, bars it: § 21.17),
+# two years since its last (te_pa_org_disobey_month; mine, so a Militant organization's Boycott has its turns), a
+# quarter's dues, one of its states not under its mark.
+te_pa_orgv_can_disobey = {
+	te_pa_orgv_kit_disobey = yes
+	te_pa_osa_holding_back = no
+	te_pa_orgv_c_v_disobey <= te_pa_orgv_c_disobey_since
+	te_pa_orgv_affordable = yes
+	te_pa_orgv_c_has_tgt = { V = disobey }
+}
+# Parallel Administration: one at a time (te_pa_orgv_c_parallel_on), a quarter's dues, one of its states not under one.
+te_pa_orgv_can_parallel = {
+	te_pa_orgv_kit_parallel = yes
+	te_pa_orgv_c_parallel_on = no
+	te_pa_orgv_affordable = yes
+	te_pa_orgv_c_has_tgt = { V = parallel }
+}
+# Boycott of a concession: not holding back, a quarter's dues, a concession in one of its states that no Boycott holds.
+te_pa_orgv_can_boycott_cn = {
+	te_pa_orgv_kit_boycott_cn = yes
+	te_pa_osa_holding_back = no
+	te_pa_orgv_affordable = yes
+	te_pa_orgv_c_has_tgt = { V = boycott_cn }
+}
+# Sabotage of a concession: no amnesty's pledge running (§ 21.17: no Armed verb while it runs), a quarter's dues, a
+# concession in one of its states that no Sabotage of the last year holds.
+te_pa_orgv_can_sabotage_cn = {
+	te_pa_orgv_kit_sabotage_cn = yes
+	te_pa_osa_pledge_running = no
+	te_pa_orgv_affordable = yes
+	te_pa_orgv_c_has_tgt = { V = sabotage_cn }
+}
+
+# Its Parallel Administration stands: the state it is in kept on its record (te_pa_org_parallel_at) and its two years
+# running (te_pa_org_parallel_until). The quarter drops the state once the time is past, the state gone or another's,
+# or the modifier gone (a Sweep, the rule switched off): te_pa_orgv_c_quarter.
+te_pa_orgv_c_parallel_on = {
+	has_variable = te_pa_org_parallel_at
+	te_pa_orgv_c_v_parallel > te_history_month_index
+}
+
+# ---------------------------------------------------------------------------
+# The concession's Trouble term (§ 11.2, § 13.4): the host's organization of the people whose homeland holds it
+# ---------------------------------------------------------------------------
+
+# State scope, the concession's (te_pa_cn_trouble_value, at its slot's quarter: scope:te_pa_cn_state this state,
+# scope:te_pa_cn_host its owner). An organization of the host, live and not frozen in its movement's uprising, a
+# people's National organization (te_pa_gen_org_people 1: a faith's or a cause's has no homeland, § 21.10) at Militant or
+# above, whose people's homeland holds the state. The one definition that reads a walked organization's people beyond a
+# comparison: the identity audit names it in WALK_TERMS (the design's route, § 13.4 (d)).
+te_pa_org_cn_homeland_term = {
+	scope:te_pa_cn_host = {
+		any_political_movement = {
+			te_pa_osa_is_org = yes
+			has_variable = te_pa_stage
+			te_pa_gen_org_arch = 3
+			te_pa_gen_org_people = 1
+			te_pa_v_stage >= 2
+			te_pa_org_frozen = no
+			scope:te_pa_cn_state.state_region = { is_homeland = prev.culture }
+		}
+	}
+}

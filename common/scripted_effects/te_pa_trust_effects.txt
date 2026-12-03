@@ -1050,6 +1050,19 @@ te_pa_state_monthly = {
 		}
 		te_pa_orgv_mark_state_monthly = yes
 	}
+	# Organizations C: Disobedience's and Parallel Administration's marks end where the state changes owner, and a
+	# concession's Boycott and Sabotage marks go once past (te_pa_orgv_c_effects.txt).
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_st_disobey_by
+				has_variable = te_pa_st_parallel_by
+				has_variable = te_pa_st_cn_org_by
+			}
+			te_pa_on = yes
+		}
+		te_pa_orgv_c_state_monthly = yes
+	}
 }
 
 # State scope, te_pa_state_monthly first (ROOT the state). The state families keep a firm type's number for their

@@ -75,7 +75,7 @@ these forms (the comment above COMPARE_KEYS):
   organization's, any other definition nothing calls fails closed), and a walked organization's in its walk's own
   condition: only compared, with `this`, `culture` or `religion`, with the slot key (§ 14's attach) or the iterated
   pop's own (D6); a walk's test at a definition's own level fails where a choice reads it (`_test_chooses`); a walked
-  organization's people read otherwise only in WALK_TERMS (empty: the Trouble term waits on it);
+  organization's people read otherwise only in WALK_TERMS (the concession's Trouble term);
 - the slot key, only in such a comparison and in its store; a display copy, stored for text only;
 - the iterated pop's own: an act's argument, or COMPARE_KEYS / COUNTRY_POP_TESTS in the own condition of a country, a
   list element or an organization it chooses (POP_MAY_CHOOSE: the flight's destination, the kin, the pair seen, the
@@ -1671,9 +1671,10 @@ CHOSEN_USES = {("state", "move_partial_pop"), ("state", "move_pop"), ("country",
 # the home country, whose list a chosen country may join (the deed's kin kept for the verdict, § 21.19)
 HOME_SCOPES = ("root", "root.owner", "owner", "scope:te_pa_home")
 # The definitions in which a walked organization's own people may be read beyond the comparison above (the concession's
-# Trouble term, § 13.4: whether an organization's homeland holds the state). None yet: the coordinator adds one after
-# reading what reads its number; the test pins the list.
-WALK_TERMS: tuple[str, ...] = ()
+# Trouble term, § 13.4 (d): whether an organization's homeland holds the state). Its number is read by the concession's
+# Trouble alone (te_pa_cn_trouble_value, +te_pa_cn_t_org while the term holds), never stored or handed on; the test
+# pins the list.
+WALK_TERMS: tuple[str, ...] = ("te_pa_org_cn_homeland_term",)
 # each trusted name, and the links (besides the names' own blocks) a save of it may sit under, from the actor's scope
 TRUSTED_FILLS = {
     "te_pa_org_mv": (),

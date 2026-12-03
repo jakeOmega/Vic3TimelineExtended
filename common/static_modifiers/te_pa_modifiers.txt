@@ -249,6 +249,22 @@ te_pa_org_sabotaged_infra = {
 	state_infrastructure_mult = -0.20
 	state_construction_mult = -0.10
 }
+
+# Organizations C (§ 10.3): a National organization's Disobedience, on one of its states for a year, at a multiplier of
+# its open body's reach (its network's at Underground), and its Parallel Administration, on its state with most turmoil
+# for two years, at its network's reach (days = 365 and 730, timed: the one copy at a state, removed before it is
+# added; te_pa_orgv_c_effects.txt's ladders, 0.25 to 1.5). Their descriptions name no author. The state changing hands,
+# a Sweep of the organization (Parallel Administration) or the rule switched off ends them (te_pa_orgv_mark_end,
+# te_pa_orgv_c_parallel_end, te_pa_orgv_c_teardown).
+te_pa_org_disobey = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_collection_mult = -0.15
+}
+te_pa_org_parallel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_tax_collection_mult = -0.25
+	state_bureaucracy_population_base_cost_factor_mult = 0.1
+}
 # On a movement, untimed with a stamp (§ 21.9), kept by te_pa_orgv_b_quarter and dropped by te_pa_org_suspend:
 # - te_pa_org_march: the Paramilitary's March let through, its movement's attraction for a year (§ 10.9).
 # - te_pa_org_revulsion: the revulsion after its organization killed the head of state, for two years (§ 10.10).
