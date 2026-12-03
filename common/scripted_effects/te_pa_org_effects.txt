@@ -701,6 +701,9 @@ te_pa_org_took_power_read = {
 # (te_pa_l_oname), the wing's (te_pa_l_owing) and its type's number for a short name (te_pa_l_mvn, te_pa_gen_mv_n).
 # Not its country: a ledger line names an organization without the adjective (te_pa_ma_ledger_row_org), since a
 # country's ledger holds only its own organizations, and custom loc could not read it there anyway.
+# Slice C (§ 12.2, § 21.13): a National organization's people, its movement's own culture or religion (the type's
+# te_pa_gen_org_people), copied for [Who] (te_pa_l_who, read by te_pa_org_who_c alone: pa_identity_audit's display
+# copy, which no script reads), so the line still names them after its movement is gone.
 te_pa_org_ledger_fields = {
 	set_variable = { name = te_pa_l_oname value = scope:te_pa_l_actor.var:te_pa_org_name }
 	if = {
@@ -709,6 +712,14 @@ te_pa_org_ledger_fields = {
 	}
 	scope:te_pa_l_actor = { save_scope_value_as = { name = te_pa_l_mvn_now value = te_pa_gen_mv_n } }
 	set_variable = { name = te_pa_l_mvn value = scope:te_pa_l_mvn_now }
+	if = {
+		limit = { scope:te_pa_l_actor = { te_pa_gen_org_people = 1 } }
+		set_variable = { name = te_pa_l_who value = scope:te_pa_l_actor.culture }
+	}
+	else_if = {
+		limit = { scope:te_pa_l_actor = { te_pa_gen_org_people = 2 } }
+		set_variable = { name = te_pa_l_who value = scope:te_pa_l_actor.religion }
+	}
 }
 
 # Row (container) scope, te_pa_row_sync's movement branch for an organization (scope:te_pa_sync_firm the movement):
@@ -728,6 +739,19 @@ te_pa_org_row_copy = {
 	}
 	set_variable = { name = te_pa_r_mvn value = scope:te_pa_r_mvn_now }
 	set_variable = { name = te_pa_r_oarch value = scope:te_pa_r_oarch_now }
+	# Slice C (§ 12.2, § 21.10): a National organization's people, its movement's own culture or religion, copied for
+	# its name's [Who] (te_pa_r_who, read by te_pa_org_who_c alone: pa_identity_audit's display copy)
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_gen_org_people = 1 } }
+		set_variable = { name = te_pa_r_who value = scope:te_pa_sync_firm.culture }
+	}
+	else_if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_gen_org_people = 2 } }
+		set_variable = { name = te_pa_r_who value = scope:te_pa_sync_firm.religion }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_r_who }
+	}
 	set_variable = { name = te_pa_r_line_up value = scope:te_pa_r_line_up_now }
 	set_variable = { name = te_pa_r_line_down value = scope:te_pa_r_line_down_now }
 	set_variable = { name = te_pa_r_mil_raw value = scope:te_pa_r_mil_raw_now }

@@ -705,11 +705,14 @@ ORG_NAME_PARTS: tuple = (
     # "Volunteers" rendered "Irish <short> Volunteers", the Irish Volunteers' words and one more (slice B1)
     OrgNamePart("Volunteer Bands", "vanguard", "legitimist", "adj_short", wing=True),
     OrgNamePart("Partisans", "vanguard", "legitimist", "adj_short", wing=True),
-    # 29-36 the National organization (slice C)
+    # 29-36 the National organization (slice C). Parts 31 and 32 were changed in place in slice C, before any save
+    # stored a number (no National type was hosted before): the design's "Association" rendered "German Association",
+    # the German National Association less a word, and "Indian Association", a real body of 1876; its "Rights League"
+    # rendered "Catholic Rights League", the Catholic League and a word (the deny-list test with every people's name)
     OrgNamePart("National Union", "national", None, "who"),
     OrgNamePart("People's Council", "national", None, "who"),
-    OrgNamePart("Association", "national", None, "who"),
-    OrgNamePart("Rights League", "national", None, "who"),
+    OrgNamePart("Cultural Association", "national", None, "who"),
+    OrgNamePart("Rights Committee", "national", None, "who"),
     OrgNamePart("National Assembly", "national", None, "who", from_year=1900),
     OrgNamePart("Volunteer Army", "national", None, "who", wing=True, to_year=1900),
     OrgNamePart("Liberation Army", "national", None, "who", wing=True, from_year=1900),
@@ -724,6 +727,22 @@ ORG_NAME_PARTS: tuple = (
 # A movement type with no short name in vanilla (§ 21.13): the generator writes te_pa_org_short_<type> from its own key
 # where vanilla has one ($movement_<type>_short$), and from these where it has none.
 ORG_SHORT_NAMES = {"movement_carlist": "Carlist", "movement_miguelist": "Miguelist"}
+# The National organization's [Who] (§ 12.2, § 21.10, slice C). A type whose definition picks a culture or a religion
+# for each movement (Plan.ma_people) is named by its people: the culture's or the faith's name, copied from the
+# movement's own link for the text alone (te_pa_r_who on its row, te_pa_l_who on a ledger line or on the country for a
+# notice; pa_identity_audit's display copies). Every other National type is named by its cause, as are the types listed
+# here though their movement has a faith: the Hindu nationalists, whose faith is always Hinduism, are named apart from
+# a Hindu minority's organization (§ 21.10: "the Hindu nationalists' by $movement_hindu_nationalist_short$").
+ORG_WHO_BY_NAME: tuple = ("movement_hindu_nationalist",)
+# A cause's word for [Who]: the type's own short name ($movement_<type>_short$) unless it is listed here. Vanilla's
+# short names for the pan-national types end in "National" ("German National"), which doubles with the National parts
+# ("German National National Union") and lands on real organizations ("German National Association", "Indian National
+# Liberation Army" one word from the Indian National Army: the deny-list test), so these name the cause by its people's
+# adjective alone ("German People's Council"). The Cossacks and the Hindu nationalists keep vanilla's ("Cossack",
+# "Hindu Nationalist").
+ORG_WHO_NAMES = {"movement_india_pan_national": "Indian", "movement_german_national": "German",
+                 "movement_italian_national": "Italian", "movement_yugoslav_national": "Yugoslav",
+                 "movement_dominican_national": "Dominican"}
 
 # Organizations A2b (§ 10.4, § 21.5): the laws an organization's Demand may name, its own list and not the firms'
 # LAW_TABLE, so no firm gains a stance row on a law it does not care about. A Demand is its movement's most desired law

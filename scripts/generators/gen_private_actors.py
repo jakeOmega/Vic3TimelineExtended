@@ -2857,6 +2857,48 @@ ORG_TEMPLATES = ("adj", "adj_short", "short", "who")
 # for the templates that splice one (te_pa_oshort_<type>).
 ORG_NAME_PREFIX = "te_pa_oname_"
 ORG_SHORT_PREFIX = "te_pa_oshort_"
+# Slice C: the archetype whose parts name its people or cause ([Who] <part>, the template "who") and take no country's
+# adjective; the widgets that put the adjective before the other archetypes' names leave it out for the row's
+# archetype number (te_pa_r_oarch) of this one (te_pa_org_page_name, te_pa_org_row_name_tt; test_pa_org_names.py).
+ORG_NO_ADJ_ARCH = "national"
+# The [Who] keys (all under ORG_NAME_PREFIX, so organize_loc files them with the parts): a cause's word by type
+# (te_pa_oname_who_<type>); the people read off a row's or a ledger line's display copy, a culture's name or a
+# faith's (te_pa_oname_who_<r|l><c|r>); a petition's organization named by its movement, whose people no route
+# reaches (te_pa_oname_pt_who).
+ORG_WHO_PREFIX = ORG_NAME_PREFIX + "who_"
+ORG_WHO_READS = {("r", "culture"): "[ScriptContainer.MakeScope.Var('te_pa_r_who').GetCulture.GetNameNoFormatting]",
+                 ("r", "religion"): "[ScriptContainer.MakeScope.Var('te_pa_r_who').GetReligion.GetNameNoFormatting]",
+                 ("l", "culture"): "[ScriptContainer.MakeScope.Var('te_pa_l_who').GetCulture.GetNameNoFormatting]",
+                 ("l", "religion"): "[ScriptContainer.MakeScope.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]"}
+# The same people staged on the country for a notice or an event (te_pa_org_ev_stage), read by te_pa_org_name_cn.
+ORG_WHO_COUNTRY_READS = {"culture": "[Country.MakeScope.Var('te_pa_l_who').GetCulture.GetNameNoFormatting]",
+                         "religion": "[Country.MakeScope.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]"}
+
+
+def org_who_kind(plan: Plan, movement: str) -> str:
+    """How a National type's [Who] reads (§ 21.10): "culture" or "religion", its people's name, for a type whose
+    definition picks one for each movement (Plan.ma_people), unless ORG_WHO_BY_NAME names it; "name" otherwise, its
+    cause's word (org_who_text)."""
+    if movement in cfg.ORG_WHO_BY_NAME:
+        return "name"
+    return (plan.ma_people or {}).get(movement, "name")
+
+
+def org_who_text(plan: Plan, movement: str) -> str | None:
+    """A cause's word for [Who]: ORG_WHO_NAMES's, else the type's own short name as a splice where vanilla or the mod
+    has one with no script in it, else ORG_SHORT_NAMES's; None with none."""
+    if movement in cfg.ORG_WHO_NAMES:
+        return cfg.ORG_WHO_NAMES[movement]
+    own = plan.loc(f"{movement}_short") if plan.loc else None
+    if own and "[" not in own:
+        return f"${movement}_short$"
+    return cfg.ORG_SHORT_NAMES.get(movement)
+
+
+def org_who_types(plan: Plan, kind: str) -> list:
+    """The built National types whose [Who] reads as kind ("culture", "religion" or "name"), in ORG_BUILT's order."""
+    return [m for m in cfg.ORG_BUILT
+            if org_kind(m)[0] == ORG_NO_ADJ_ARCH and m in plan.movements and org_who_kind(plan, m) == kind]
 
 
 def org_archetype_by_rule(plan: Plan, movement: str):
@@ -2910,13 +2952,20 @@ def org_check(plan: Plan) -> None:
             raise ValueError(f"ORG_BUILT names {m}, which has no organization")
         if m not in ma_debug_hosted(plan):
             raise ValueError(f"ORG_BUILT names {m}, which the movement host cannot hold")
-        # The widgets put the country's adjective before the part's key (te_pa_org_row_name, te_pa_org_page_name):
-        # custom loc cannot read it (org_part_text). A part with no adjective ("short", "who") needs the widgets to
-        # choose first, so a slice that builds one changes them with it.
-        for _n, part in org_parts(org_kind(m), False) + org_parts(org_kind(m), True):
-            if part.template not in ("adj", "adj_short"):
-                raise ValueError(f"ORG_BUILT names {m}, whose part {part.text!r} has the template {part.template!r}: "
-                                 "the widgets put the country's adjective before every built part's key")
+        # The widgets put the country's adjective before the part's key (te_pa_org_page_name, te_pa_org_row_name_tt):
+        # custom loc cannot read it (org_part_text). They leave it out for the National organization alone, whose
+        # parts name their people or cause instead ("who", slice C: the widgets test the row's archetype,
+        # te_pa_r_oarch, against ORG_NO_ADJ_ARCH's number), so a built kind's parts all take the adjective, or all
+        # are the National's "who"; a part of another template needs the widgets to choose first.
+        templates = {p.template for _n, p in org_parts(org_kind(m), False) + org_parts(org_kind(m), True)}
+        allowed = {"who"} if org_kind(m)[0] == ORG_NO_ADJ_ARCH else {"adj", "adj_short"}
+        if templates - allowed:
+            raise ValueError(f"ORG_BUILT names {m}, whose parts have the templates {sorted(templates)}: the widgets "
+                             f"read {sorted(allowed)} for its archetype (the country's adjective before every part "
+                             f"but the {ORG_NO_ADJ_ARCH} organization's)")
+        if org_kind(m)[0] == ORG_NO_ADJ_ARCH and org_who_kind(plan, m) == "name" and not org_who_text(plan, m):
+            raise ValueError(f"ORG_BUILT names {m}, a National type named by its cause, with no word for [Who]: "
+                             "vanilla's short name, ORG_SHORT_NAMES or ORG_WHO_NAMES")
     for name in ("ORG_CIVILIAN_VIOLENCE", "ORG_REGICIDE"):
         if set(getattr(cfg, name)) - with_org:
             raise ValueError(f"{name} names {sorted(set(getattr(cfg, name)) - with_org)}, which have no organization")
@@ -2925,6 +2974,13 @@ def org_check(plan: Plan) -> None:
         if part.archetype not in cfg.ORG_ARCHETYPE_N or part.template not in ORG_TEMPLATES \
                 or (part.flavor is not None and part.flavor not in cfg.ORG_FLAVOR_N):
             raise ValueError(f"ORG_NAME_PARTS {n} ({part.text}): no archetype, flavor or template the design has")
+        if (part.template == "who") != (part.archetype == ORG_NO_ADJ_ARCH):
+            raise ValueError(f"ORG_NAME_PARTS {n} ({part.text}): the template \"who\" is the {ORG_NO_ADJ_ARCH} "
+                             "organization's, and its alone (§ 12.2)")
+    for name in ("ORG_WHO_BY_NAME", "ORG_WHO_NAMES"):
+        stray = {m for m in getattr(cfg, name) if (cfg.ORG_ARCHETYPE.get(m) or (None,))[0] != ORG_NO_ADJ_ARCH}
+        if stray:
+            raise ValueError(f"{name} names {sorted(stray)}, which have no National organization")
 
 
 def org_kind(movement: str) -> tuple:
@@ -3113,12 +3169,12 @@ def render_org_name_effects(plan: Plan) -> str:
 
 def org_part_text(plan: Plan, part) -> str:
     """A part's name as its key reads (§ 12.2): the part, after the type's short name through the container's custom
-    loc (te_pa_org_short_c) where the template has one. Never the country's adjective: these keys are reached through
-    custom loc (te_pa_org_name_c), whose text sees only the ScriptContainer it is called on, not the widget's Country
-    (gui_modding_guide.md, "Text a Custom Localization Picks Sees Only What It Is Called On"). A widget that shows the
-    whole name puts [Country.GetAdjectiveNoFormatting] before it in its own key (te_pa_org_row_name); a ledger line
-    names it with the article alone (te_pa_ma_ledger_row_org). The "who" template's people (slice C, not built) must be
-    read at the widget's level too: its te_pa_org_who_c splice is never written today (org_check)."""
+    loc (te_pa_org_short_c) where the template has one, or after its people or cause (te_pa_org_who_c) for the National
+    organization's "who". Never the country's adjective: these keys are reached through custom loc (te_pa_org_name_c),
+    whose text sees only the ScriptContainer it is called on, not the widget's Country (gui_modding_guide.md, "Text a
+    Custom Localization Picks Sees Only What It Is Called On"). A widget that shows the whole name puts
+    [Country.GetAdjectiveNoFormatting] before it in its own key (te_pa_org_page_name), but not for the National
+    organization (ORG_NO_ADJ_ARCH); a ledger line names it with the article alone (te_pa_ma_ledger_row_org)."""
     short = "[ScriptContainer.GetCustom('te_pa_org_short_c')]"
     return {"adj": part.text, "adj_short": f"{short} {part.text}", "short": f"{short} {part.text}",
             "who": f"[ScriptContainer.GetCustom('te_pa_org_who_c')] {part.text}"}[part.template]
@@ -3134,29 +3190,61 @@ def org_flat_key(n: int, plan: Plan, movement: str) -> str:
     """Slice B1: the key of part n's name with movement's short name already spliced (te_pa_oname_f_<n>_<type number>),
     for a custom loc whose text sees no script container: a country's (a notice's or an event's,
     te_pa_org_name_cn) or a ledger line's other organization (te_pa_org_tname_c, which reads other fields than the
-    short name's te_pa_l_mvn)."""
+    short name's te_pa_l_mvn). Slice C: a National part of a type named by its cause, its word spliced the same way."""
     return f"{ORG_NAME_PREFIX}f_{n}_{plan.movement_index(movement)}"
 
 
+@dataclass(frozen=True)
+class OrgFlatPart:
+    """One name of a part for a custom loc that reaches no script container (org_flat_parts). ``types``: the (type,
+    number) pairs it names, None for a part every type of its kind shares ("adj"); ``text``: the key's text where this
+    module writes it here (None: the part's own key, te_pa_oname_<n>); ``staged``: it reads the people a notice staged
+    on the country (te_pa_l_who, te_pa_org_ev_stage), so only te_pa_org_name_cn, which reads the staged name, uses it."""
+    n: int
+    part: object
+    key: str
+    types: tuple | None
+    text: str | None = None
+    staged: bool = False
+
+
 def org_flat_parts(plan: Plan, wing: bool = False) -> list:
-    """(number, part, its key, its trigger's extra test or None) for every built kind's part: an "adj" part's own key
-    and no extra test; an "adj_short" part once a built type of its kind, the flat key (org_flat_key) and the type's
-    number as the test's value."""
+    """Every built kind's part as a custom loc with no script container names it: an "adj" part's own key, for any
+    type; an "adj_short" part once a built type of its kind, its short name spliced (org_flat_key); a National ("who")
+    part once a type named by its cause, its word spliced, and once for the culture types and once for the religion
+    types, reading the people staged on the country (staged)."""
     out = []
     for kind in org_built_kinds():
+        typed = [(m, plan.movement_index(m)) for m in cfg.ORG_BUILT if org_kind(m) == kind and m in plan.movements]
         for n, part in org_parts(kind, wing):
             if part.template == "adj_short":
-                for m in cfg.ORG_BUILT:
-                    if org_kind(m) == kind:
-                        out.append((n, part, org_flat_key(n, plan, m), (m, plan.movement_index(m))))
+                for m, i in typed:
+                    out.append(OrgFlatPart(n, part, org_flat_key(n, plan, m), ((m, i),),
+                                           f"${ORG_SHORT_PREFIX}{m}$ {part.text}"))
+            elif part.template == "who":
+                for m, i in typed:
+                    if org_who_kind(plan, m) == "name":
+                        out.append(OrgFlatPart(n, part, org_flat_key(n, plan, m), ((m, i),),
+                                               f"${ORG_WHO_PREFIX}{m}$ {part.text}"))
+                for people, letter in (("culture", "c"), ("religion", "r")):
+                    pairs = tuple((m, i) for m, i in typed if org_who_kind(plan, m) == people)
+                    if pairs:
+                        out.append(OrgFlatPart(n, part, f"{ORG_NAME_PREFIX}f{letter}_{n}", pairs,
+                                               f"{ORG_WHO_COUNTRY_READS[people]} {part.text}", staged=True))
             else:
-                out.append((n, part, f"{ORG_NAME_PREFIX}{n}", None))
+                out.append(OrgFlatPart(n, part, f"{ORG_NAME_PREFIX}{n}", None))
     return out
 
 
+def _org_or(tests: list) -> str:
+    return tests[0] if len(tests) == 1 else "OR = { " + " ".join(tests) + " }"
+
+
 def org_loc_entries(plan: Plan) -> dict:
-    """The organizations' generated loc: each built kind's parts, and the built types' short names where a part
-    splices one (§ 21.13: $movement_<type>_short$ where vanilla has one, ORG_SHORT_NAMES where it has none)."""
+    """The organizations' generated loc: each built kind's parts, the built types' short names where a part splices
+    one (§ 21.13: $movement_<type>_short$ where vanilla has one, ORG_SHORT_NAMES where it has none), and the National
+    organization's [Who] (§ 12.2, § 21.10): a cause's word by type, the people read off a row's or a ledger line's
+    display copy, and a petition's organization named by its movement."""
     entries = {}
     for kind in org_built_kinds():
         for wing in (False, True):
@@ -3166,16 +3254,28 @@ def org_loc_entries(plan: Plan) -> dict:
         own = plan.loc(f"{m}_short") if plan.loc else None
         entries[f"{ORG_SHORT_PREFIX}{m}"] = (f'0 "${m}_short$"' if own and "[" not in own
                                              else f'0 "{cfg.ORG_SHORT_NAMES[m]}"')
-    for _n, part, key, extra in org_flat_parts(plan):
-        if extra is not None:
-            entries[key] = f'0 "${ORG_SHORT_PREFIX}{extra[0]}$ {part.text}"'
+    for m in org_who_types(plan, "name"):
+        entries[f"{ORG_WHO_PREFIX}{m}"] = f'0 "{org_who_text(plan, m)}"'
+    for (holder, people), read in ORG_WHO_READS.items():
+        if org_who_types(plan, people):
+            entries[f"{ORG_WHO_PREFIX}{holder}{people[0]}"] = f'0 "{read}"'
+    if org_who_types(plan, "culture") or org_who_types(plan, "religion"):
+        # a petition's alerts read the country's petition (te_pa_move_org), whose movement's people no route reaches:
+        # the country's one staged copy (te_pa_l_who) is a notice's, which a later notice writes over while the alert
+        # lasts, and a movement read out of a variable gives its name and nothing further (gui_modding_guide.md, "A
+        # Movement Read Out of a Variable Is Const")
+        entries[f"{ORG_WHO_PREFIX}pt"] = \
+            "0 \"[Country.MakeScope.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]'s organization\""
+    for flat in org_flat_parts(plan):
+        if flat.text is not None:
+            entries[flat.key] = f'0 "{flat.text}"'
     return entries
 
 
 def render_org_custom_loc(plan: Plan) -> str:
     """The containers' custom loc that picks a name's part (te_pa_org_name_c, te_pa_org_wing_c) by the number a row
-    (te_pa_r_oname, te_pa_r_owing) or a ledger entry (te_pa_l_oname, te_pa_l_owing) carries, and a type's short name
-    (te_pa_org_short_c) by its movement number (te_pa_r_mvn, te_pa_l_mvn)."""
+    (te_pa_r_oname, te_pa_r_owing) or a ledger entry (te_pa_l_oname, te_pa_l_owing) carries, a type's short name
+    (te_pa_org_short_c) by its movement number (te_pa_r_mvn, te_pa_l_mvn), and slice C's [Who] (te_pa_org_who_c)."""
     org_check(plan)
     out = []
     for name, wing, row, entry in (("te_pa_org_name_c", False, "te_pa_r_oname", "te_pa_l_oname"),
@@ -3196,27 +3296,47 @@ def render_org_custom_loc(plan: Plan) -> str:
     # Slice B1: a part that splices its type's short name ("adj_short") is named by its flat key, its short name spliced
     # (org_flat_parts), since a country's custom loc reaches no script container's te_pa_org_short_c; the type comes
     # from the staged number (te_pa_org_mvn_stage) or the petition's movement.
-    for name, cond, typed, what in (
-            ("te_pa_org_name_cn", "var:te_pa_org_name_stage ?= {n}", "var:te_pa_org_name_stage ?= {n} "
-             "var:te_pa_org_mvn_stage ?= {i}", "staged on the country for a notice or an event (te_pa_org_name_stage)"),
+    # Slice C: a National part by its flat key too: a cause's word spliced, or its people's name read off the country's
+    # staged copy (te_pa_l_who, staged with the name), which only the notice's entry reads; the petition's names a
+    # culture's or a faith's organization by its movement (te_pa_oname_who_pt).
+    for name, cond, typed, what, staged in (
+            ("te_pa_org_name_cn", "var:te_pa_org_name_stage ?= {n}",
+             lambda n, pairs: f"var:te_pa_org_name_stage ?= {n} "
+                              + _org_or([f"var:te_pa_org_mvn_stage ?= {i}" for _m, i in pairs]),
+             "staged on the country for a notice or an event (te_pa_org_name_stage)", True),
             ("te_pa_org_pt_name_cn", "var:te_pa_move_org ?= {{ var:te_pa_org_name ?= {n} }}",
-             "var:te_pa_move_org ?= {{ var:te_pa_org_name ?= {n} is_political_movement_type = {m} }}",
-             "the organization whose petition the country holds (te_pa_move_org)")):
+             lambda n, pairs: f"var:te_pa_move_org ?= {{ var:te_pa_org_name ?= {n} "
+                              + _org_or([f"is_political_movement_type = {m}" for m, _i in pairs]) + " }",
+             "the organization whose petition the country holds (te_pa_move_org)", False)):
         lines = [f"# An organization's name, {what}.", f"{name} = {{", "\ttype = country", "\trandom_valid = no"]
-        for n, _part, key, extra in org_flat_parts(plan):
-            test = cond.format(n=n) if extra is None else typed.format(n=n, m=extra[0], i=extra[1])
-            lines += ["\ttext = {", f"\t\ttrigger = {{ {test} }}", f"\t\tlocalization_key = {key}", "\t}"]
+        if not staged:
+            people = org_who_types(plan, "culture") + org_who_types(plan, "religion")
+            if people:
+                lines += ["\ttext = {",
+                          f"\t\ttrigger = {{ var:te_pa_move_org ?= {{ "
+                          f"{_org_or([f'is_political_movement_type = {m}' for m in sorted(people)])} }} }}",
+                          f"\t\tlocalization_key = {ORG_WHO_PREFIX}pt", "\t}"]
+        for flat in org_flat_parts(plan):
+            if flat.staged and not staged:
+                continue
+            test = cond.format(n=flat.n) if flat.types is None else typed(flat.n, flat.types)
+            lines += ["\ttext = {", f"\t\ttrigger = {{ {test} }}", f"\t\tlocalization_key = {flat.key}", "\t}"]
         lines += ["\ttext = {", "\t\tlocalization_key = te_pa_org_name_none", "\t}", "}"]
         out.append(_block(lines))
     # Slice B1: the other organization a ledger line names (a Street Fight's target, an Assassinate's victim's
     # organization): its part's number and its type's number on the entry (te_pa_l_toname, te_pa_l_tmvn), each part by
-    # its flat key, since te_pa_org_short_c reads the actor's te_pa_l_mvn.
+    # its flat key, since te_pa_org_short_c reads the actor's te_pa_l_mvn. Slice C: no line copies the other
+    # organization's people, so a National organization of a people is named only where its cause names it (no verb
+    # aims at a National organization: te_pa_orgv_tgt_foe, te_pa_orgv_tgt_voice).
     lines = ["# The other organization a ledger line names, from its part's number (var:te_pa_l_toname) and its type's",
              "# number (var:te_pa_l_tmvn) on the entry (slice B1).",
              "te_pa_org_tname_c = {", "\ttype = container", "\trandom_valid = no"]
-    for n, _part, key, extra in org_flat_parts(plan):
-        test = f"var:te_pa_l_toname ?= {n}" + ("" if extra is None else f" var:te_pa_l_tmvn ?= {extra[1]}")
-        lines += ["\ttext = {", f"\t\ttrigger = {{ {test} }}", f"\t\tlocalization_key = {key}", "\t}"]
+    for flat in org_flat_parts(plan):
+        if flat.staged:
+            continue
+        test = f"var:te_pa_l_toname ?= {flat.n}" + ("" if flat.types is None else " " + _org_or(
+            [f"var:te_pa_l_tmvn ?= {i}" for _m, i in flat.types]))
+        lines += ["\ttext = {", f"\t\ttrigger = {{ {test} }}", f"\t\tlocalization_key = {flat.key}", "\t}"]
     lines += ["\ttext = {", "\t\tlocalization_key = te_pa_org_name_none", "\t}", "}"]
     out.append(_block(lines))
     lines = ["# A type's short name for the names that splice one, by the movement's number on a row (var:te_pa_r_mvn) or",
@@ -3228,7 +3348,33 @@ def render_org_custom_loc(plan: Plan) -> str:
                   f"\t\tlocalization_key = {ORG_SHORT_PREFIX}{m}", "\t}"]
     lines += ["\ttext = {", "\t\tlocalization_key = te_pa_empty", "\t}", "}"]
     out.append(_block(lines))
+    if any(org_who_types(plan, kind) for kind in ("culture", "religion", "name")):
+        out.append(render_org_who_custom_loc(plan))
     return "\n".join(out)
+
+
+def render_org_who_custom_loc(plan: Plan) -> str:
+    """Slice C (§ 12.2, § 21.10, § 21.13): the National organization's [Who] on a row or a ledger entry, by the type's
+    number there (te_pa_r_mvn, te_pa_l_mvn): a cause's word (te_pa_oname_who_<type>), or its people's name read off the
+    display copy the row or the entry holds (te_pa_r_who, te_pa_l_who: the movement's own culture or religion, stored
+    for the text alone; te_pa_org_row_copy, te_pa_org_ledger_fields), a culture's or a faith's by the type. Nothing
+    where the copy is missing, so the part reads alone."""
+    lines = ["# The National organization's [Who] (the organizations design § 12.2, § 21.10): a cause's word by the type's",
+             "# number on a row (var:te_pa_r_mvn) or a ledger entry (var:te_pa_l_mvn), or its people's name off the copy",
+             "# the row or the entry holds (var:te_pa_r_who, var:te_pa_l_who), a culture's or a faith's by the type.",
+             "te_pa_org_who_c = {", "\ttype = container", "\trandom_valid = no"]
+    for m in org_who_types(plan, "name"):
+        i = plan.movement_index(m)
+        lines += ["\ttext = {", f"\t\ttrigger = {{ OR = {{ var:te_pa_r_mvn ?= {i} var:te_pa_l_mvn ?= {i} }} }}",
+                  f"\t\tlocalization_key = {ORG_WHO_PREFIX}{m}", "\t}"]
+    for (holder, people) in ORG_WHO_READS:
+        types = org_who_types(plan, people)
+        if types:
+            numbers = _org_or([f"var:te_pa_{holder}_mvn ?= {plan.movement_index(m)}" for m in types])
+            lines += ["\ttext = {", f"\t\ttrigger = {{ has_variable = te_pa_{holder}_who {numbers} }}",
+                      f"\t\tlocalization_key = {ORG_WHO_PREFIX}{holder}{people[0]}", "\t}"]
+    lines += ["\ttext = {", "\t\tlocalization_key = te_pa_empty", "\t}", "}"]
+    return _block(lines)
 
 
 def org_demand_laws(plan: Plan) -> list:

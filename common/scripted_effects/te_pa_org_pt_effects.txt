@@ -225,12 +225,23 @@ te_pa_org_ev_stage = {
 	# organization by its own name)
 	te_pa_drop = { VAR = te_pa_org_name_stage }
 	te_pa_drop = { VAR = te_pa_org_mvn_stage }
+	te_pa_drop = { VAR = te_pa_l_who }
 	if = {
 		limit = { scope:$MV$ ?= { has_variable = te_pa_org_name } }
 		set_variable = { name = te_pa_org_name_stage value = scope:$MV$.var:te_pa_org_name }
 		# slice B1: its type's number, for a part that splices the type's short name (te_pa_org_name_cn's flat keys)
 		scope:$MV$ = { save_scope_value_as = { name = te_pa_org_mvn_now value = te_pa_gen_mv_n } }
 		set_variable = { name = te_pa_org_mvn_stage value = scope:te_pa_org_mvn_now }
+		# slice C: a National organization's people for its name's [Who] (te_pa_org_name_cn's National keys read it),
+		# its movement's own culture or religion (pa_identity_audit's display copy, which no script reads)
+		if = {
+			limit = { scope:$MV$ = { te_pa_gen_org_people = 1 } }
+			set_variable = { name = te_pa_l_who value = scope:$MV$.culture }
+		}
+		else_if = {
+			limit = { scope:$MV$ = { te_pa_gen_org_people = 2 } }
+			set_variable = { name = te_pa_l_who value = scope:$MV$.religion }
+		}
 	}
 	if = {
 		limit = { scope:$MV$ ?= { has_variable = te_pa_org_pt_law } }
