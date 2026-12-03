@@ -129,6 +129,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_assassin_exec` (A2b) | the first successful assassination in a game (`te_pa_orgv_assn_kill` arms it: the victim marked `te_pa_orgv_victim`, the firm and the month in globals), read at the next month's walk (`te_pa_orgv_selfcheck_assn_read`, from `te_pa_org_monthly`) | the firm has an executive and it is not the marked one: `kill_character` on a company's executive kills him and the engine names another (`TE_SELF_CHECK OK org_assassin_exec firm=…`) | BROKEN: the firm has no executive a month on, or still the marked one (the kill did not take, or no successor was named) | the Union's Assassinate dropped from its verb lists (`te_pa_orgv_act`); the firm gone by the reading clears the check unread |
 | `org_regicide_succession` (B1) | the first head of state an organization kills in a game (`te_pa_orgv_regicide_attempt` calls `te_pa_orgv_selfcheck_regicide`: the victim marked `te_pa_orgv_victim`, the country and the month in globals), read at the next month's walk (`te_pa_orgv_selfcheck_regicide_read`, from `te_pa_org_monthly`) | the country has a ruler and he is not the marked one: `kill_character` on a head of state kills him and the engine's succession names another (`TE_SELF_CHECK OK org_regicide_succession country=…`) | BROKEN: a month on the country has no ruler, or still the marked one | the head of state dropped from the carriers' aims (`te_pa_orgv_regicide_open`: the heir alone, or neither); a country gone by the reading clears the check unread, and the next kill arms it again |
 | `org_gov_stance` (#2298) | the first AI government's answer to a Demand (`te_pa_org_pt_ai_answer` calls `te_pa_org_selfcheck_gov_stance`) where the trigger form, `te_pa_gen_od_gov_keeps`, finds a governing group above neutral on the law and none below; other answers are left out, since the sum could then rightly be 0 | the generated `te_pa_gen_od_gov_stance` (an `every_interest_group` a band, `law_stance` in its limit) reads `sum` 1 or more: the bands' limits read each governing group's stance on the law (`law` its number in `ORG_DEMAND_LAWS`) | `sum` 0 or less: the limits do not read `law_stance` on the group, and an AI answers a Demand on its posture alone | the former form, an `if` chain a band inside one iterator a law, which read right in game (five AI grants on the stance in the owner's 2003 autosave) at the cost of a load-time line a band |
+| `org_slot_key` (C, § 14) | the first slot taken in a game (`te_pa_org_slot_take`: the slot's type, `who` from the movement's own `culture` or `religion`, then the attach) | the attach found the slot again from the movement's own link: `culture ?= { this = prev.owner.var:te_pa_mai<n>_who }` (or `religion`) compares a stored culture or faith equal to the movement's (`slot`, `type` its `te_pa_gen_mv_n`, `people` 1 culture, 2 religion) | the find missed: the slot is let go and no record is made | one organization a slot type a country, its largest movement, keyed by type (§ 14's limit) |
+| `org_two_slots` (C, § 14) | OK at the first take whose record is its country's second of one slot type, the first in another slot; BROKEN at the first ranking that finds a movement with no record matching a slot a live record holds (`te_pa_org_selfcheck_slot_collide`) | two movements of one type in one country, each its own people, hold two slots (`slot`, `type`) | a recordless movement matched a slot another movement's live record holds: the stored people do not tell two movements apart (`matched`, the count; the match is dropped) | as `org_slot_key`'s |
+| `org_slots_largest` (C, § 14) | armed by the first challenge that carries with no other unslotted movement past the target too (a queue of challengers would read BROKEN), read after the refill | the largest unslotted movement no longer beats the smallest slotted one by both margins (`smallest`, `largest_unslotted`; a waiting slot reads 0) | it still does: the ranking's `ordered_political_movement` by `te_pa_ma_support_value` did not take the largest | rank by support read afresh at the ranking into a variable, as the check itself reads it |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -3666,3 +3669,75 @@ now for a mark that is gone (`te_pa_fm_kind_now`, `te_pa_fm_text_over`).
     its hover reads "This move abroad is over." with no blank name, and the alert is gone a day later. Note how long
     it stayed (the rest of the paused day, or longer): that is the engine's refresh, which no one has measured. An
     alert that stays past the next day means something else keeps it, and goes to the owner.
+
+### Organizations C: the National organization, the identity slots and the names (items 550 to 567; 2026-12-03)
+
+Slice C of the organizations design (private_actors.md § Organizations, "The identity slots" and "The National
+organization"). The eleven National types are hosted on `main`, so a plain build serves; for a player's side set the
+stage and holdings from the console as for B1 (`te_pa_stage`, `te_pa_arm`, `te_pa_cell`, `te_pa_mil`). Countries that
+host them early: Austria, the Ottoman Empire and Russia (cultural and religious minorities at the start), the United
+States and Brazil (a slave revolt), British India (the Hindu and Muslim nationalists later), the German and Italian
+states before unification (the pan-national types), Russia's Cossacks. The design's first task for the slice, counting
+movements a country on the 1900 and 1936 fixtures to confirm that four slots suffice, needs the game and is item 554's.
+
+550. **Hosted and named.** A cultural minority's movement over 3% shows an organization named for its people with no
+    country adjective ("Irish People's Council", "Czech National Union"), a religious minority's for its faith
+    ("Catholic Rights Committee"), the Cossacks' "Cossack ..." and a pan-national type's its cause's adjective ("German
+    National Union", never "German National National Union"). Check the row, its hover, the page's Name line, a ledger
+    line and a notice. This is the design's open question (§ 12.2): if the name reads with nothing before the part ("
+    People's Council"), the culture or faith read from a container variable does not render, and the fallback is
+    § 12.2's `[Adj] National <part>` for the people types (in `org_part_text` give "who" the "adj" route for them, and
+    let the widgets keep the adjective).
+551. **A notice and a petition's alerts.** A notice about a people's organization names it through the country's
+    staged copy (`te_pa_l_who`): "the Irish People's Council". A petition's two alerts, which last months and so do not
+    read the staged copy, name it through its movement: "the Irish National Movement's organization". Both read right,
+    with no blank and no raw key.
+552. **Long names.** A long people's name in the row's two-line name cell ("Afro-Brazilian Autonomy Congress") elides
+    at the right and the hover gives it whole.
+553. **Two minorities in one country.** A country with two cultural minorities' movements over 3% (Austria) shows two
+    organizations, each named for its own people, and `debug.log` has `TE_SELF_CHECK OK org_two_slots` and
+    `OK org_slot_key` (§ Self-checks). A BROKEN line goes to the owner with the fallback the table names.
+554. **The cap of four.** In a country with five or more minority or faith movements over 3% (Austria, the Ottomans,
+    Russia, British India), four organizations form, the four largest, and the fifth movement has none. Count each
+    country's movements of the five slot types on the 1900 and 1936 fixtures: if many countries have more than four
+    above 3%, four slots may be too few (§ 18 C).
+555. **A displacement.** Raise a slotless movement past the smallest slotted one by both margins (1.25 times its
+    support and a point more): nothing happens at the first quarter; at the second, if the slotted one has held its
+    slot a year, it disbands (ledger 369, "disbands, displaced by a larger minority or faith movement"), the player
+    has the notice "<movement>: Its Organization Disbands" naming both movements, and the larger movement's organization forms (340). The old one's holdings, pledges, cases and
+    talks close with no verdict and no breach. `debug.log` has `TE_SELF_CHECK OK org_slots_largest`.
+556. **A waiting slot.** A slotted movement that disbands leaves its record waiting: if it re-forms before a challenger
+    comes, its organization returns (341); otherwise a challenger takes the slot at its first reading past it, once the
+    slot has been held a year.
+557. **A revolution won by a slot type.** Its organization comes back in power where it is the only slot of the
+    winning type. With two slots of that type, neither is set in power: a revolution names a type, not a people. Say
+    whether that is acceptable.
+558. **A secession won by a minority.** The new country starts with no slots, and its own movements rank afresh at its
+    first quarter.
+559. **Autonomy and Disobedience.** A culture people's organization at Militant where its people's acceptance is
+    below 40 in a homeland state: its aim reads Autonomy, and Disobedience lands on one of its homeland states (state
+    tax collection −15% for a year, "Tax Refusal"), with the notice and ledger 436 (437 with the author unknown,
+    Underground, until the network is exposed). It does not disobey again for two years.
+560. **Parallel Administration.** The same organization at Underground or Armed: Parallel Administration lands on the
+    homeland state with the most turmoil (tax collection −25%, bureaucracy cost +10%, two years), ledger 438 (439
+    secret), its Funds rise at setup and at its next turn. A Sweep against it ends the administration at once, with
+    ledger 443.
+561. **A faith's Autonomy.** A religious minority's organization reads its pressure in the three incorporated states
+    with the most turmoil, and its verbs land there; a pan-national type's or the Cossacks' never takes Autonomy.
+562. **Concessions in a minority's homeland.** A foreign concession in a homeland state of a Militant culture people's
+    organization: its Trouble hover rises by 10. After a Boycott (Militant, ledger 440), 15 more for a year; after a
+    Sabotage (Armed, ledger 441, 442 secret), 20 more for a year and the concession's strength falls by up to 20.
+563. **The armed verbs at home.** An Armed National organization's Attack and Sabotage of infrastructure land in its
+    homeland states (a culture people's) or its three most-turmoil states (a faith's or a cause's), and its
+    Assassinate aims at the leader of the governing group most hostile to its Demand. An Armed slave revolt's or
+    pan-national organization's attempt sometimes aims at the ruler or the heir (§ 10.10, item 543's figures).
+564. **An AI government's side.** An observer run on a plain build to 1920: the probe's Z8 line counts the National
+    verbs (`n_org_disobey` to `n_org_parallel_swept`) and Z4 the displacements (`slot_lost`, ledger 369), by country.
+565. **The rule off.** Switch Private Actors off with a Tax Refusal, a Parallel Administration and a concession's mark
+    running, `advance 31`: the state modifiers are gone; slots, records and mirrors stay. On again, nothing returns
+    but the waits and the concession marks, moved on by the months off.
+566. **The debug switch.** With the debug host on, then off, holding a slot whose type is no longer hosted: the slot
+    and its mirror are let go at the next monthly pulse.
+567. **The cost.** Every quarter each country ranks its slots, and every month each recordless movement of a slot type
+    looks for its slot (up to 5 types times 4 slots of tests). Compare the tick time of a late game with the rule on
+    against main's.
