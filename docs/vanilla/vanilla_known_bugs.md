@@ -1275,6 +1275,16 @@ Wrong scope for effect: none
 
 `suffragist_events.9`'s `immediate` creates a feminist agitator only when some eligible interest group lacks a feminist leader. When every one already has one, the `else` branch picks a feminist-led group, creates nobody, and `random_scope_character = { limit = { has_variable = suffragette_agitator } }` finds no one, so option a's `scope:suffragette_agitator_scope = { add_modifier = ... }` runs in no scope. The mod does not touch the event or `je_suffragists`, which fires it. 3 lines, 2026-10-10.
 
+### `events/suffragist_events.txt:779` — the suffragist newspaper event reads every interest group's leader with no guard
+- stack: vanilla only
+
+```
+Could not get leader of interest group
+Event target link 'leader' returned an unset scope
+```
+
+`suffragist_events.7`'s `trigger` (fired from `je_suffragists`' monthly pulse) holds `NOT = { any_interest_group = { OR = { leader = { has_modifier = treatise_on_the_rights_of_women } … } } }`, with no `has_leader` or `?=`, so each check in a country with a leaderless group logs the pair. Same pattern as the other `leader` entries above. 2026-12-02 (1.15.3): 8 + 8 lines, one pair a month from 1 August 2001 to 1 March 2002, all Zambia's Petite Bourgeoisie, across three launches (14:22, 15:59, 16:56), no mod frame. The mod has no file at this path, and neither fires the event nor overrides `je_suffragists`.
+
 ### `common/buildings/11_private_infrastructure.txt:257` — the Trade Center's private-construction check reads a dead investor
 
 ```
@@ -2201,13 +2211,16 @@ The source anchor is every script error's, so the signature alone also matched t
 
 ### `jomini_script_system.cpp:247` — `on_start_expanding_building` fired with a null building
 - source: `jomini_script_system.cpp:247`
-- reviewed: mod frame, the mod's two hooks on `on_start_expanding_building` are the only frames: each fails at its opening line, before any of its script runs, because the engine handed it the null building (read 2026-11-17: 6 lines, 3 pairs, each pair in one second)
+- reviewed: mod frame, the mod's three hooks on `on_start_expanding_building` are the only frames: each fails at its opening line (an `effect` or `immediate`, or the batch-investment hook's `trigger`), before any of its script runs, because the engine handed it the null building (read 2026-11-17: 6 lines, 3 pairs, each pair in one second; 2026-12-02: 3 lines, one a hook, in one second)
 
 ```
 untyped effect [ Scoped object is not valid. Type: Building  (4294967295) ]
+untyped trigger [ Scoped object of type 'building' is not valid (Building  (4294967295)) ]
 ```
 
 Now and then the engine fires `on_start_expanding_building` (vanilla documents `Root = Building`) with a root that is the null building. Every hook on it then fails before its first line, which the engine reports at the hook's opening line: for the mod, `te_on_building_retooling_cleanup`'s `effect` (in te_construction_market_on_actions.txt) and `te_construction_market_building_events.1`'s `immediate` (in te_construction_market_building_events.txt), one line each, in the same second. Script cannot guard a root that is invalid before the block runs, and vanilla's own hook is empty. The mod paths are left unquoted on purpose: a backticked `.txt` path here would put that mod file in the registry's basename index, and a null building in the day-later `te_construction_market_building_events.3` would then be swallowed too. 2026-10-04: twice in about an hour of play. 2026-10-10: three times in six and a half hours; the first pair came in the same second as the engine assert `Failed creating backing building for Building Type building_coffee_plantation (30) in State 'Moluccas'`, so a failed placement is one way the engine gets a null building into this hook. What a miss costs is that one state's construction-market site (`te_construction_market_state_on_start` never runs for it); with no building to name, it can't be traced further from the log. Since #1721 the site waits for its owner's next recalc (a border change it takes part in, or its yearly pulse) where any country's recalc used to place it within days. Capacity is national, since `te_construction_market_site_throughput` splits the purchase over the site levels there are, so the miss shows only as a state with construction under way and no site.
+
+Batched private investment added a third hook on the same on-action (te_bi_on_start_expanding, in te_batch_investment_on_actions.txt). Its opening block is a `trigger`, so the null root is reported in the trigger's wording, the second line above, at that block's line. 2026-12-02 (1.15.3): once, all three hooks in the same second as `Failed creating backing building for Building Type building_rice_farm (37) in State 'West Indies' (493)`. The batch hook loses nothing lasting by the miss: it tells who placed a level from the length of the owner's private queue, so its next call in a watched country counts what this one missed.
 
 ### `pdx_data_factory.cpp:1662` — vanilla NAVAL_BATTLE desc accessor requires non-const promote
 - source: `pdx_data_factory.cpp:1662`
@@ -2323,12 +2336,13 @@ Engine assertions fired when formation bookkeeping (exile-status update, `loiter
 - source: `building_manager.cpp:1575`
 - source: `building_manager.cpp:1580`
 - source: `building_manager.cpp:1579`
+- source: `building_manager.cpp:1586`
 
 ```
 and can only support
 ```
 
-Engine reports that a state has more levels of a building type than the state can support (e.g. `Building in Natalia has 10 of building type Barracks and can only support 5, its level will be reduced`) and auto-downsizes. Normal vanilla rebalancing, not an error. Cosmetic. 1.15 logs it at `:1580` (2026-11-07). The mod's Grid Transfer Station shows up here when two parts of a split state merge: it is one level a state (a flat `state_building_grid_transfer_station_max_level_add = 1` in `base_values`), so the merged state holds two and the engine takes one away, once (Gujarat and Bundelkhand, 2026-11-07). 1.15.1 logs it at `:1579` (2026-11-12). The mod's Highway shows up here too: its cap is a per-state maximum that the owner's technologies, power-bloc principle and company raise (`state_building_highway_max_level_add`), so a state that changes hands or loses one of those keeps levels the new cap can't carry. Seven lines over four launches of one 1931–1938 game: Shanghai and Goa (6 of 5), Kyiv and Moscow (6 of 4) and Kazan (5 of 4), the Russian three in 1936–1937.
+Engine reports that a state has more levels of a building type than the state can support (e.g. `Building in Natalia has 10 of building type Barracks and can only support 5, its level will be reduced`) and auto-downsizes. Normal vanilla rebalancing, not an error. Cosmetic. 1.15 logs it at `:1580` (2026-11-07). The mod's Grid Transfer Station shows up here when two parts of a split state merge: it is one level a state (a flat `state_building_grid_transfer_station_max_level_add = 1` in `base_values`), so the merged state holds two and the engine takes one away, once (Gujarat and Bundelkhand, 2026-11-07). 1.15.1 logs it at `:1579` (2026-11-12). The mod's Highway shows up here too: its cap is a per-state maximum that the owner's technologies, power-bloc principle and company raise (`state_building_highway_max_level_add`), so a state that changes hands or loses one of those keeps levels the new cap can't carry. Seven lines over four launches of one 1931–1938 game: Shanghai and Goa (6 of 5), Kyiv and Moscow (6 of 4) and Kazan (5 of 4), the Russian three in 1936–1937. 1.15.3 logs it at `:1586` (2026-12-02, 11 lines in a 2001–2003 game): Highway 5 of 4 in eight Indian states in one second, Grid Transfer Station 2 of 1 twice (Gelre; New South Welsh South Island as a secession ended), and Logging Camps 2 of 1 in Zanzibar the day its revolution won.
 
 ### `pdx_data_callstack.cpp:52` — vanilla GUI `interest_group_top` animation on missing widget
 - source: `pdx_data_callstack.cpp:52`
