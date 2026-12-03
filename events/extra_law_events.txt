@@ -3764,6 +3764,14 @@ extra_law_events.36 = {
 	duration = 3
 
 	trigger = {
+		# Not an uprising (#2301). The country of a revolution or a secession is
+		# given its origin's laws, each firing on_law_activated, so this fired
+		# for radical laws it inherited, not chose: an AI uprising a day old,
+		# risen from an exempt single-party council republic, answered with
+		# Reverse Course. Nor can it change a law by its own law screen while
+		# its civil war runs (vanilla's refusal LAW_IS_CIVIL_WAR).
+		is_revolutionary = no
+		is_secessionist = no
 	}
 
 	immediate = {
