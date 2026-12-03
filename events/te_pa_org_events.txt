@@ -14,6 +14,12 @@
 # te_pa_org.10 Slice A2b: the talks' first round (te_pa_org_talks_gov; § 10.8): its asks, and Accept, a counter that
 #              drops one ask, or Break Off, the default.
 # te_pa_org.11 The talks' second round, after it rejected our counter: Give It All, a second counter, or Break Off.
+# te_pa_org.20 Slice B1: the Paramilitary marches its militia (§ 10.9; te_pa_orgv_march_turn): Let It March, the
+#              default, Police the Route, or Forbid It.
+# te_pa_org.30 Slice B1: an organization has killed the head of state (§ 10.10; te_pa_orgv_regicide_attempt), .31 the
+#              heir, .32 an attempt on either has failed (te_pa_org_note_aim): Prosecute, Ban, a Sweep or Emergency
+#              Measures, each behind its own test, and Hold Firm, the default. The year of public anger that begins
+#              halves what Prosecute, Ban and a Sweep against it cost, and a Ban costs no legitimacy.
 #
 # The description opens on the largest of the terms that pushed its militancy up (te_pa_org_top_is); the flavor is by
 # archetype, the Union's written (A1 hosts the Union alone), and a general one for the others until their slices write
@@ -828,3 +834,423 @@ te_pa_org.11 = {
 	}
 }
 
+
+# ---------------------------------------------------------------------------
+# Slice B1: the Paramilitary's March (§ 10.9; te_pa_orgv_b_effects.txt). Each option is the answer's effect on the
+# organization (te_pa_org_march_let, _police, _forbid), the same an AI takes by weights.
+# ---------------------------------------------------------------------------
+
+te_pa_org.20 = {
+	type = country_event
+	placement = root
+
+	title = te_pa_org.20.t
+	desc = te_pa_org.20.d
+	flavor = te_pa_org.20.f
+
+	event_image = { video = "unspecific_military_parade" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_org_ev_mv
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+	}
+
+	option = { # Let It March
+		name = te_pa_org.20.a
+		default_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			custom_tooltip = {
+				text = te_pa_org_march_let_tt
+				te_pa_org_march_let = yes
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Police the Route
+		name = te_pa_org.20.b
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			custom_tooltip = {
+				text = te_pa_org_march_police_tt
+				te_pa_org_march_police = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Forbid It
+		name = te_pa_org.20.c
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			custom_tooltip = {
+				text = te_pa_org_march_forbid_tt
+				te_pa_org_march_forbid = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Slice B1: an attempt on the head of state or the heir (§ 10.10; te_pa_orgv_b_effects.txt). Each option is the A1b
+# action's effect behind its own test, both when shown and when taken; the year of public anger (te_pa_org_anger_until)
+# makes them cheaper.
+# ---------------------------------------------------------------------------
+
+te_pa_org.30 = {
+	type = country_event
+	placement = root
+
+	title = te_pa_org.30.t
+	desc = te_pa_org.30.d
+
+	event_image = { video = "europenorthamerica_political_extremism" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_org_ev_mv
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+	}
+
+	option = { # Prosecute
+		name = te_pa_org.30.a
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_prosecute_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_prosecute = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_prosecute = yes }
+				te_pa_osa_prosecute = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Ban
+		name = te_pa_org.30.b
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_ban_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_ban = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_ban = yes }
+				te_pa_osa_ban = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Sweep
+		name = te_pa_org.30.c
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_sweep_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_sweep = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_sweep = yes }
+				te_pa_osa_sweep = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Emergency Measures
+		name = te_pa_org.30.e
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_em_tt
+				te_pa_osa_can_em_set = yes
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= { save_scope_as = te_pa_act_firm }
+		if = {
+			limit = { te_pa_osa_can_em_set = yes }
+			te_pa_osa_em_on = yes
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Hold Firm
+		# REVIEWED 2026-12-03 (no_effect_option): holding firm is the choice; the tooltip says the year of public anger keeps each action cheaper on the organization's page
+		name = te_pa_org.30.g
+		default_option = yes
+		custom_tooltip = te_pa_org_ev_hold_firm_tt
+		ai_chance = { base = 1 }
+	}
+}
+
+te_pa_org.31 = {
+	type = country_event
+	placement = root
+
+	title = te_pa_org.31.t
+	desc = te_pa_org.31.d
+
+	event_image = { video = "europenorthamerica_political_extremism" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_org_ev_mv
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+	}
+
+	option = { # Prosecute
+		name = te_pa_org.31.a
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_prosecute_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_prosecute = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_prosecute = yes }
+				te_pa_osa_prosecute = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Ban
+		name = te_pa_org.31.b
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_ban_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_ban = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_ban = yes }
+				te_pa_osa_ban = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Sweep
+		name = te_pa_org.31.c
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_sweep_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_sweep = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_sweep = yes }
+				te_pa_osa_sweep = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Emergency Measures
+		name = te_pa_org.31.e
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_em_tt
+				te_pa_osa_can_em_set = yes
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= { save_scope_as = te_pa_act_firm }
+		if = {
+			limit = { te_pa_osa_can_em_set = yes }
+			te_pa_osa_em_on = yes
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Hold Firm
+		# REVIEWED 2026-12-03 (no_effect_option): holding firm is the choice; the tooltip says the year of public anger keeps each action cheaper on the organization's page
+		name = te_pa_org.31.g
+		default_option = yes
+		custom_tooltip = te_pa_org_ev_hold_firm_tt
+		ai_chance = { base = 1 }
+	}
+}
+
+te_pa_org.32 = {
+	type = country_event
+	placement = root
+
+	title = te_pa_org.32.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:te_pa_org_note_aim ?= 2 }
+				desc = te_pa_org.32.d_heir
+			}
+			triggered_desc = {
+				desc = te_pa_org.32.d
+			}
+		}
+	}
+
+	event_image = { video = "middleeast_police_breaking_door" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_org_ev_mv
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+	}
+
+	option = { # Prosecute
+		name = te_pa_org.32.a
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_prosecute_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_prosecute = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_prosecute = yes }
+				te_pa_osa_prosecute = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Ban
+		name = te_pa_org.32.b
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_ban_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_ban = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_ban = yes }
+				te_pa_osa_ban = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Sweep
+		name = te_pa_org.32.c
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_sweep_tt
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_sweep = yes }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= {
+			if = {
+				limit = { te_pa_osa_can_sweep = yes }
+				te_pa_osa_sweep = yes
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Emergency Measures
+		name = te_pa_org.32.e
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_org_ev_em_tt
+				te_pa_osa_can_em_set = yes
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		root = { save_scope_as = te_pa_home }
+		scope:te_pa_org_ev_mv ?= { save_scope_as = te_pa_act_firm }
+		if = {
+			limit = { te_pa_osa_can_em_set = yes }
+			te_pa_osa_em_on = yes
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = { # Hold Firm
+		# REVIEWED 2026-12-03 (no_effect_option): holding firm is the choice; the tooltip says the year of public anger keeps each action cheaper on the organization's page
+		name = te_pa_org.32.g
+		default_option = yes
+		custom_tooltip = te_pa_org_ev_hold_firm_tt
+		ai_chance = { base = 1 }
+	}
+}

@@ -106020,6 +106020,14 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_org_down_law_$MV$ } remove_variable = te_pa_mam_org_down_law_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_back_law } } set_variable = { name = te_pa_mam_org_back_law_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_back_law } }
 		else_if = { limit = { has_variable = te_pa_mam_org_back_law_$MV$ } remove_variable = te_pa_mam_org_back_law_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_march_month } } set_variable = { name = te_pa_mam_org_march_month_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_march_month } }
+		else_if = { limit = { has_variable = te_pa_mam_org_march_month_$MV$ } remove_variable = te_pa_mam_org_march_month_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_march_until } } set_variable = { name = te_pa_mam_org_march_until_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_march_until } }
+		else_if = { limit = { has_variable = te_pa_mam_org_march_until_$MV$ } remove_variable = te_pa_mam_org_march_until_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_revulsion_until } } set_variable = { name = te_pa_mam_org_revulsion_until_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_revulsion_until } }
+		else_if = { limit = { has_variable = te_pa_mam_org_revulsion_until_$MV$ } remove_variable = te_pa_mam_org_revulsion_until_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_anger_until } } set_variable = { name = te_pa_mam_org_anger_until_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_anger_until } }
+		else_if = { limit = { has_variable = te_pa_mam_org_anger_until_$MV$ } remove_variable = te_pa_mam_org_anger_until_$MV$ }
 		set_variable = { name = te_pa_mam_month_$MV$ value = te_history_month_index }
 	}
 }
@@ -106376,6 +106384,14 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_org_down_law } remove_variable = te_pa_org_down_law }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_back_law_$MV$ } } set_variable = { name = te_pa_org_back_law value = scope:te_pa_home.var:te_pa_mam_org_back_law_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_back_law } remove_variable = te_pa_org_back_law }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_march_month_$MV$ } } set_variable = { name = te_pa_org_march_month value = scope:te_pa_home.var:te_pa_mam_org_march_month_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_org_march_month } remove_variable = te_pa_org_march_month }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_march_until_$MV$ } } set_variable = { name = te_pa_org_march_until value = scope:te_pa_home.var:te_pa_mam_org_march_until_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_org_march_until } remove_variable = te_pa_org_march_until }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_revulsion_until_$MV$ } } set_variable = { name = te_pa_org_revulsion_until value = scope:te_pa_home.var:te_pa_mam_org_revulsion_until_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_org_revulsion_until } remove_variable = te_pa_org_revulsion_until }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_anger_until_$MV$ } } set_variable = { name = te_pa_org_anger_until value = scope:te_pa_home.var:te_pa_mam_org_anger_until_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_org_anger_until } remove_variable = te_pa_org_anger_until }
 	scope:te_pa_home = {
 		if = { limit = { has_variable = te_pa_mam_month_$MV$ } set_variable = { name = te_pa_ma_gap value = { value = te_history_month_index subtract = var:te_pa_mam_month_$MV$ min = 0 } } }
 		if = {
@@ -106570,6 +106586,10 @@ te_pa_gen_ma_mirror_clear = {
 		if = { limit = { has_variable = te_pa_mam_fv_cm_asked_law_$MV$ } remove_variable = te_pa_mam_fv_cm_asked_law_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_org_down_law_$MV$ } remove_variable = te_pa_mam_org_down_law_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_org_back_law_$MV$ } remove_variable = te_pa_mam_org_back_law_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_org_march_month_$MV$ } remove_variable = te_pa_mam_org_march_month_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_org_march_until_$MV$ } remove_variable = te_pa_mam_org_march_until_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_org_revulsion_until_$MV$ } remove_variable = te_pa_mam_org_revulsion_until_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_org_anger_until_$MV$ } remove_variable = te_pa_mam_org_anger_until_$MV$ }
 		if = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }
 		remove_variable = te_pa_mam_month_$MV$
 	}
@@ -106930,6 +106950,14 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_org_down_law_$MV$ } remove_variable = te_pa_mam_org_down_law_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_back_law_$MV$ } } set_variable = { name = te_pa_mam_org_back_law_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_back_law_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_back_law_$MV$ } remove_variable = te_pa_mam_org_back_law_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_march_month_$MV$ } } set_variable = { name = te_pa_mam_org_march_month_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_march_month_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_org_march_month_$MV$ } remove_variable = te_pa_mam_org_march_month_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_march_until_$MV$ } } set_variable = { name = te_pa_mam_org_march_until_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_march_until_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_org_march_until_$MV$ } remove_variable = te_pa_mam_org_march_until_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_revulsion_until_$MV$ } } set_variable = { name = te_pa_mam_org_revulsion_until_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_revulsion_until_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_org_revulsion_until_$MV$ } remove_variable = te_pa_mam_org_revulsion_until_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_anger_until_$MV$ } } set_variable = { name = te_pa_mam_org_anger_until_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_anger_until_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_org_anger_until_$MV$ } remove_variable = te_pa_mam_org_anger_until_$MV$ }
 		set_variable = { name = te_pa_mam_month_$MV$ value = scope:te_cw_loser.var:te_pa_mam_month_$MV$ }
 		if = {
 			limit = {
@@ -107321,6 +107349,34 @@ te_pa_gen_ma_stamps_shift = {
 		}
 		change_variable = { name = te_pa_org_gov_month add = scope:te_pa_home.var:te_pa_ma_gap }
 	}
+	if = {
+		limit = {
+			has_variable = te_pa_org_march_month
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_org_march_month add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_org_march_until
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_org_march_until add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_org_revulsion_until
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_org_revulsion_until add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_org_anger_until
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_org_anger_until add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
 }
 
 # Scope: a political movement, an organization, at its founding (te_pa_org_found). Its name's part, drawn once
@@ -107337,6 +107393,33 @@ te_pa_gen_org_name_draw = {
 			1 = { set_variable = { name = te_pa_org_name value = 5 } }  # Union of Trades
 		}
 	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 1 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_name value = 9 } }  # League
+			1 = { set_variable = { name = te_pa_org_name value = 10 } }  # Circle
+			1 = { set_variable = { name = te_pa_org_name value = 11 } }  # Revolutionary Committee
+			1 = { set_variable = { name = te_pa_org_name value = 12 } }  # Workers' Vanguard
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 2 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_name value = 16 } }  # Patriotic League
+			1 = { set_variable = { name = te_pa_org_name value = 17 } }  # Veterans' Association
+			1 = { set_variable = { name = te_pa_org_name value = 18 } }  # Defense Union
+			1 = { set_variable = { name = te_pa_org_name value = 19 } }  # Order
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 3 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_name value = 23 } }  # Circles
+			1 = { set_variable = { name = te_pa_org_name value = 24 } }  # Committee
+			1 = { set_variable = { name = te_pa_org_name value = 25 } }  # Society
+			1 = { set_variable = { name = te_pa_org_name value = 26 } }  # League
+		}
+	}
 }
 
 # Scope: a political movement, an organization, the first time it reaches Armed (te_pa_org_stage_set). Its
@@ -107350,6 +107433,29 @@ te_pa_gen_org_wing_draw = {
 			1 = { set_variable = { name = te_pa_org_wing value = 6 } }  # Workers' Defense Corps
 			1 = { trigger = { game_date >= 1900.1.1 } set_variable = { name = te_pa_org_wing value = 7 } }  # Workers' Guards
 			1 = { set_variable = { name = te_pa_org_wing value = 8 } }  # Workers' Self-Defense
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 1 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_wing value = 13 } }  # People's Brigades
+			1 = { set_variable = { name = te_pa_org_wing value = 14 } }  # Fighting Detachments
+			1 = { set_variable = { name = te_pa_org_wing value = 15 } }  # Combat Organization
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 2 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_wing value = 20 } }  # Volunteer Corps
+			1 = { set_variable = { name = te_pa_org_wing value = 21 } }  # Volunteer Legions
+			1 = { set_variable = { name = te_pa_org_wing value = 22 } }  # Patriotic Militia
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_arch = 2 te_pa_gen_org_flavor = 3 }
+		random_list = {
+			1 = { set_variable = { name = te_pa_org_wing value = 27 } }  # Volunteer Bands
+			1 = { set_variable = { name = te_pa_org_wing value = 28 } }  # Partisans
 		}
 	}
 }

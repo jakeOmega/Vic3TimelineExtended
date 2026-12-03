@@ -104,7 +104,11 @@ adds the Union's verbs to it (Drive, Strike and Boycott, open and secret: `n_org
 `_strike_s`, `_boycott`). Slice A2b (2026-12-02) adds Z6: an organization's petitions (`n_org_petition`) and those
 granted (`_pt_granted`), the talks opened (`_talks`), Call Off the Strike (`_calloff`), Sabotage and Assassinate
 (`_sabotage`, `_assn`, and with the author unknown `_sabotage_s`, `_assn_s`; a failed attempt `_assn_failed`), keyed
-the same way.
+the same way. Slice B1 (2026-12-03) adds Z7: the Vanguard or paramilitary's verbs and the Union's Street Fight
+(`n_org_fight`, `_expropriate`, `_attack`, `_infra`, `_lead`, `_voice`, each open or with the author unknown `_s`, and
+the failed attempts `_lead_failed`, `_voice_failed`), the attempts on the head of state and the heir (`_regicide`,
+`_heir`, `_regicide_failed`, `_heir_failed`) and the March's answers (`_march_let`, `_march_policed`,
+`_march_forbidden`), keyed the same way.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -697,6 +701,28 @@ PA_LEDGER = {
     413: ("state", "backs a law at the government's request"),
     414: ("state", "gives patronage at the government's request"),
     415: ("state", "gives to a campaign at the government's request"),
+    # Organizations B1 (§ 10.3, § 10.9, § 10.10; te_pa_orgv_b_effects.txt): the Vanguard or paramilitary's verbs and the
+    # Union's Street Fight, routine as the Union's other verbs; the March's three answers, the state's
+    416: ("routine", "fights a rival organization in the streets"),
+    417: ("routine", "fights a rival organization in the streets through its network"),
+    418: ("routine", "robs the treasury"),
+    419: ("routine", "attacks the police and the tax offices in a state"),
+    420: ("routine", "attacks the police and the tax offices in a state through an armed cell"),
+    421: ("routine", "sabotages a state's railways and power lines"),
+    422: ("routine", "sabotages a state's railways and power lines through an armed cell"),
+    423: ("routine", "kills the leader of an interest group"),
+    424: ("routine", "kills the leader of an interest group through an armed cell"),
+    425: ("routine", "kills the leader of a rival organization"),
+    426: ("routine", "kills the leader of a rival organization through an armed cell"),
+    427: ("routine", "fails in an attempt to kill the leader of an interest group"),
+    428: ("routine", "fails in an attempt to kill the leader of a rival organization"),
+    429: ("routine", "kills the head of state"),
+    430: ("routine", "kills the heir"),
+    431: ("routine", "fails in an attempt to kill the head of state"),
+    432: ("routine", "fails in an attempt to kill the heir"),
+    433: ("state", "marches its militia through the capital, let pass"),
+    434: ("state", "marches its militia through the capital, the route policed"),
+    435: ("state", "is forbidden to march its militia through the capital"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -728,14 +754,22 @@ PA_ORG_COUNTERS = {
     # A2b's review: and their lines with the author unknown (an armed wing is secret until exposed, so these are the
     # common ones), and a failed attempt on a life
     "sabotage_s": 408, "assn_s": 410, "assn_failed": 411,
+    # B1: the Vanguard or paramilitary's verbs, the Union's Street Fight, the head of state's or heir's attempts and the
+    # March's answers (§ 10.3, § 10.9, § 10.10; § 21.21's "armed attacks"), in Z7, a line of their own
+    "fight": 416, "fight_s": 417, "expropriate": 418, "attack": 419, "attack_s": 420, "infra": 421, "infra_s": 422,
+    "lead": 423, "lead_s": 424, "voice": 425, "voice_s": 426, "lead_failed": 427, "voice_failed": 428,
+    "regicide": 429, "heir": 430, "regicide_failed": 431, "heir_failed": 432,
+    "march_let": 433, "march_policed": 434, "march_forbidden": 435,
 }
 PA_ORG_A2B_COUNTERS = ["petition", "pt_granted", "talks", "calloff", "sabotage", "assn", "sabotage_s", "assn_s",
                        "assn_failed"]
+PA_ORG_B1_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 416 <= code <= 435]
 # Z4 prints the stage and uprising lines, Z5 the state's answers and (A2a) the Union's verbs, Z6 (A2b) the petitions,
-# the talks, Call Off the Strike and the armed verbs (the split above).
+# the talks, Call Off the Strike and the armed verbs, Z7 (B1) the Vanguard or paramilitary's verbs and the March (the
+# split above).
 PA_ORG_STAGE_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code < 370]
 PA_ORG_ANSWER_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items()
-                          if code >= 370 and name not in PA_ORG_A2B_COUNTERS]
+                          if code >= 370 and name not in PA_ORG_A2B_COUNTERS and name not in PA_ORG_B1_COUNTERS]
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
 PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
 # Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
@@ -2020,7 +2054,11 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
     # Z6 (slice A2b): an organization's petitions and those granted, the talks opened, Call Off the Strike, Sabotage and
     # Assassinate, since the last report.
     petitioned = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_A2B_COUNTERS]
-    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized), ("Z5", answered), ("Z6", petitioned)]
+    # Z7 (slice B1): the Vanguard or paramilitary's verbs, the Union's Street Fight, the attempts on the head of state
+    # or the heir, and the March's answers, since the last report.
+    marched = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_B1_COUNTERS]
+    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized), ("Z5", answered), ("Z6", petitioned),
+            ("Z7", marched)]
 
 
 def pa_values() -> str:

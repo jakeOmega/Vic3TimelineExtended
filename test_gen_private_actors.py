@@ -458,9 +458,10 @@ class MovementActorTest(unittest.TestCase):
         hosted = block(self.triggers, "te_pa_gen_ma_hosted")
         # organizations A2b: the labor movement is hosted on main (the owner, 2026-12-02: "Let's do it!"), the debug
         # switch's other types beside it
-        self.assertEqual(cfg.MA_HOSTED, ("movement_labor",))
-        self.assertRegex(hosted, r"^\n\tOR = \{\n\t\tis_political_movement_type = movement_labor\n\t\tAND = \{\n"
-                                 r"\t\t\tte_pa_ma_debug_on > 0\n\t\t\tOR = \{\n")
+        # slice B1: and the Vanguard or paramilitary's sixteen types
+        self.assertEqual(cfg.MA_HOSTED, ("movement_labor", *cfg.ORG_VANGUARD_B1))
+        listed = "".join(f"\t\tis_political_movement_type = {m}\n" for m in cfg.MA_HOSTED)
+        self.assertTrue(hosted.startswith("\n\tOR = {\n" + listed + "\t\tAND = {\n\t\t\tte_pa_ma_debug_on > 0\n\t\t\tOR = {\n"))
         self.assertNotRegex(hosted, r"OR = \{\s*\}")
         # with nothing listed, the switch alone
         with mock_hosted(()):

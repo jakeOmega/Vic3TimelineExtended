@@ -3047,6 +3047,13 @@ def render_org_triggers(plan: Plan) -> str:
     lines += ([f"\tte_pa_gen_org_flavor = {opened[0]}"] if len(opened) == 1
               else ["\tOR = {", *(f"\t\tte_pa_gen_org_flavor = {n}" for n in opened), "\t}"])
     out.append(_block(lines + ["}"]))
+    lines = _comment(
+        "Scope: a political movement, an organization. Its type may aim, rarely, at the head of state or the heir (the "
+        "organizations design § 10.10, private_actors_config.ORG_REGICIDE): the anarchist and nihilist Vanguard "
+        "flavor, every Legitimist, every National organization (slice C) and the pan-religious one (slice E).")
+    present = [m for m in cfg.ORG_REGICIDE if m in plan.movements]
+    lines += ["te_pa_gen_org_regicide = {", f"\t{_org_types_test(present)}", "}"]
+    out.append(_block(lines))
     return "\n".join(out)
 
 
@@ -3102,6 +3109,30 @@ def org_needs_short() -> list:
             if any(p.template in ("adj_short", "short") for _n, p in org_parts(org_kind(m), False) + org_parts(org_kind(m), True))]
 
 
+def org_flat_key(n: int, plan: Plan, movement: str) -> str:
+    """Slice B1: the key of part n's name with movement's short name already spliced (te_pa_oname_f_<n>_<type number>),
+    for a custom loc whose text sees no script container: a country's (a notice's or an event's,
+    te_pa_org_name_cn) or a ledger line's other organization (te_pa_org_tname_c, which reads other fields than the
+    short name's te_pa_l_mvn)."""
+    return f"{ORG_NAME_PREFIX}f_{n}_{plan.movement_index(movement)}"
+
+
+def org_flat_parts(plan: Plan, wing: bool = False) -> list:
+    """(number, part, its key, its trigger's extra test or None) for every built kind's part: an "adj" part's own key
+    and no extra test; an "adj_short" part once a built type of its kind, the flat key (org_flat_key) and the type's
+    number as the test's value."""
+    out = []
+    for kind in org_built_kinds():
+        for n, part in org_parts(kind, wing):
+            if part.template == "adj_short":
+                for m in cfg.ORG_BUILT:
+                    if org_kind(m) == kind:
+                        out.append((n, part, org_flat_key(n, plan, m), (m, plan.movement_index(m))))
+            else:
+                out.append((n, part, f"{ORG_NAME_PREFIX}{n}", None))
+    return out
+
+
 def org_loc_entries(plan: Plan) -> dict:
     """The organizations' generated loc: each built kind's parts, and the built types' short names where a part
     splices one (§ 21.13: $movement_<type>_short$ where vanilla has one, ORG_SHORT_NAMES where it has none)."""
@@ -3114,6 +3145,9 @@ def org_loc_entries(plan: Plan) -> dict:
         own = plan.loc(f"{m}_short") if plan.loc else None
         entries[f"{ORG_SHORT_PREFIX}{m}"] = (f'0 "${m}_short$"' if own and "[" not in own
                                              else f'0 "{cfg.ORG_SHORT_NAMES[m]}"')
+    for _n, part, key, extra in org_flat_parts(plan):
+        if extra is not None:
+            entries[key] = f'0 "${ORG_SHORT_PREFIX}{extra[0]}$ {part.text}"'
     return entries
 
 
@@ -3138,17 +3172,32 @@ def render_org_custom_loc(plan: Plan) -> str:
     # the country, for a notice's or an event's text, which reads it with the article and no adjective ("the Union of
     # Trades"): staged from the organization (te_pa_org_name_stage, te_pa_org_ev_stage), or read through the country's
     # petition (var:te_pa_move_org, the petition's alerts, which show at any time).
-    for name, cond, what in (("te_pa_org_name_cn", "var:te_pa_org_name_stage ?= {n}",
-                              "staged on the country for a notice or an event (te_pa_org_name_stage)"),
-                             ("te_pa_org_pt_name_cn", "var:te_pa_move_org ?= {{ var:te_pa_org_name ?= {n} }}",
-                              "the organization whose petition the country holds (te_pa_move_org)")):
+    # Slice B1: a part that splices its type's short name ("adj_short") is named by its flat key, its short name spliced
+    # (org_flat_parts), since a country's custom loc reaches no script container's te_pa_org_short_c; the type comes
+    # from the staged number (te_pa_org_mvn_stage) or the petition's movement.
+    for name, cond, typed, what in (
+            ("te_pa_org_name_cn", "var:te_pa_org_name_stage ?= {n}", "var:te_pa_org_name_stage ?= {n} "
+             "var:te_pa_org_mvn_stage ?= {i}", "staged on the country for a notice or an event (te_pa_org_name_stage)"),
+            ("te_pa_org_pt_name_cn", "var:te_pa_move_org ?= {{ var:te_pa_org_name ?= {n} }}",
+             "var:te_pa_move_org ?= {{ var:te_pa_org_name ?= {n} is_political_movement_type = {m} }}",
+             "the organization whose petition the country holds (te_pa_move_org)")):
         lines = [f"# An organization's name, {what}.", f"{name} = {{", "\ttype = country", "\trandom_valid = no"]
-        for kind in org_built_kinds():
-            for n, _part in org_parts(kind, False):
-                lines += ["\ttext = {", f"\t\ttrigger = {{ {cond.format(n=n)} }}",
-                          f"\t\tlocalization_key = {ORG_NAME_PREFIX}{n}", "\t}"]
+        for n, _part, key, extra in org_flat_parts(plan):
+            test = cond.format(n=n) if extra is None else typed.format(n=n, m=extra[0], i=extra[1])
+            lines += ["\ttext = {", f"\t\ttrigger = {{ {test} }}", f"\t\tlocalization_key = {key}", "\t}"]
         lines += ["\ttext = {", "\t\tlocalization_key = te_pa_org_name_none", "\t}", "}"]
         out.append(_block(lines))
+    # Slice B1: the other organization a ledger line names (a Street Fight's target, an Assassinate's victim's
+    # organization): its part's number and its type's number on the entry (te_pa_l_toname, te_pa_l_tmvn), each part by
+    # its flat key, since te_pa_org_short_c reads the actor's te_pa_l_mvn.
+    lines = ["# The other organization a ledger line names, from its part's number (var:te_pa_l_toname) and its type's",
+             "# number (var:te_pa_l_tmvn) on the entry (slice B1).",
+             "te_pa_org_tname_c = {", "\ttype = container", "\trandom_valid = no"]
+    for n, _part, key, extra in org_flat_parts(plan):
+        test = f"var:te_pa_l_toname ?= {n}" + ("" if extra is None else f" var:te_pa_l_tmvn ?= {extra[1]}")
+        lines += ["\ttext = {", f"\t\ttrigger = {{ {test} }}", f"\t\tlocalization_key = {key}", "\t}"]
+    lines += ["\ttext = {", "\t\tlocalization_key = te_pa_org_name_none", "\t}", "}"]
+    out.append(_block(lines))
     lines = ["# A type's short name for the names that splice one, by the movement's number on a row (var:te_pa_r_mvn) or",
              "# a ledger entry (var:te_pa_l_mvn), for the built types whose parts splice it (org_needs_short).",
              "te_pa_org_short_c = {", "\ttype = container", "\trandom_valid = no"]
@@ -3244,6 +3293,19 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
             lines.append(f"\t\tAND = {{ var:$VAR$ ?= {n} owner = {{ {test(key, law)} }} }}")
         lines += ["\t}", "}"]
         triggers.append(_block(lines))
+    # Slice B1 (§ 21.18): an interest group's stance on the acting organization's Demand (scope:te_pa_orgv_mv's
+    # te_pa_org_demand) below STANCE (neutral or disapprove), read in the group: an Assassinate's "most hostile
+    # governing group", tested in an iterator's limit (#2298: never an if inside a value's every_*).
+    lines = _comment(
+        "Scope: an interest group; scope:te_pa_orgv_mv an organization at its turn. The group's stance on that "
+        "organization's Demand (its te_pa_org_demand, a number in ORG_DEMAND_LAWS) is below STANCE (neutral or "
+        "disapprove); false with no Demand.")
+    lines += ["te_pa_gen_od_ig_below = {", "\tOR = {"]
+    for n, key, _law in laws:
+        lines.append(f"\t\tAND = {{ scope:te_pa_orgv_mv = {{ var:te_pa_org_demand ?= {n} }} "
+                     f"law_stance = {{ law = law_type:{key} value < $STANCE$ }} }}")
+    lines += ["\t}", "}"]
+    triggers.append(_block(lines))
     custom = []
     for name, kind, tests, what in (
         ("te_pa_od_law_c", "container", ("var:te_pa_l_olaw",), "a ledger entry's (te_pa_l_olaw)"),

@@ -187,6 +187,44 @@ Grievance from bloodshed and Send Troops rises at most 3 points a year. Welfare
 and Keep the Peace ease its hardship; Arbitrate, Break the Town and a labor case
 you win each earn its Favor, at most once a year each.
 
+### What a Vanguard or paramilitary's acts do
+
+| Act | Does |
+|---|---|
+| Street Fight | 10 pressure on what keeps the other side's organization going (its open body, or its cells once it is underground) for a fighter of 50 strength, up to half again for a stronger one, and 10 to its outrage. The Union fights back only once Armed |
+| Expropriate | Twice a year of its dues from your treasury into its Funds, never past the Funds' cap |
+| Attack | The incorporated state with the most turmoil: tax collection −15% and construction −10% for a year, for a wing of 50; from a quarter as much for a weak wing to half again for a strong one |
+| Sabotage | The left's: a firm's works as the Union's Sabotage, or the state with the most turmoil: infrastructure −20% and construction −10% for a year, scaled as an Attack |
+| Assassinate | As the Union's: tried at a year's turn with a 10% chance, at most once in five years, succeeding at 50% less 5 for each level of Home Affairs and 15 under a secret police law, scaled by the wing's strength. The group or organization names a new leader |
+
+**The March**, once in three years for a Militant paramilitary whose act that
+year was a rally or a street fight:
+
+| Answer | Effect |
+|---|---|
+| Let them march | Its movement +5% attraction for a year; the left's organizations' outrage +5 |
+| Line the route with police | Authority −25 for six months |
+| Forbid the march | Its Favor −5, a point of its Grievance, more repression in its militancy; under Protected Speech, Legitimacy −3 for a year |
+
+**An attempt on the head of state or the heir.** One in twenty of an Armed
+anarchist, nihilist or dynastic organization's assassination attempts aims at
+your ruler, and one in twenty at your heir where you have one. Its chance is 30 for a
+wing of 50 (up to half again for a stronger one), then:
+
+- No Police +5; Dedicated Police −10; Militarized Police −20.
+- −5 for each level of Home Affairs.
+- −20 under a secret police law; −5 under National Guard.
+- −15 under Intrusive Surveillance System; −8 under Minimal Privacy Protection.
+- −10 while Emergency Measures are in force.
+
+At 0 or less no attempt aims at the ruler or heir at all. A success costs the
+organization 30 Standing and its movement 15% attraction for two years, and a
+killed ruler costs you 20% of your Authority for five years. A failure costs it
+15 Standing and 10 of its armed wing. Either way its wing is exposed, and for a
+year a ban against it costs no Legitimacy and half its approval, a prosecution
+costs half and has 20 more chance, and a Sweep takes half its call on your
+police; Emergency Measures cost the same.
+
 ### Answers to an organization's petition
 
 | Answer | Effect |

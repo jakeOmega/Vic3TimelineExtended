@@ -167,6 +167,11 @@ ALLOW = {
     ("walker", "te_pa_orgv_reveal_cell", "every_company"):
         "Its network exposed (§ 21.7): each firm's town it pressed in secret becomes known to be its (te_pa_rv_town_known "
         "1), behind te_pa_rv_by_org and its own reference; written on the firm, read by the firm's card.",
+    ("walker", "te_pa_orgv_kill", "every_company"):
+        "Organizations B1: before an Assassinate of a leader or a regicide kills its victim, each of the country's firms "
+        "whose executive he is lets go of him (remove_variable te_pa_exec, then te_pa_row_sync, the firm's own writer), "
+        "as the Union's kill does on its target firm: a stored reference is cleared where the object goes. It reads and "
+        "writes the firm in its own scope and stores nothing on the movement.",
     ("walker", "te_pa_orgv_suspend", "every_company"):
         "Its movement disbanded: its authorship of a firm's town pressure goes from each firm it pressed (behind "
         "te_pa_rv_by_org and its own reference), so no card or comparison reads a movement that is gone.",
@@ -510,6 +515,9 @@ WALKS = {
     # A2a's review: a revolution's winner (te_pa_repair_after_civil_war, country scope) lets go of each of its firms'
     # town authors that name an organization or no longer exist (te_pa_orgv_cw_unname)
     "te_pa_orgv_cw_unname": {"every_company": ["org"]},
+    # Organizations B1: an Assassinate of a leader or a regicide that kills drops every firm's reference to the victim
+    # as its executive before the kill (te_pa_orgv_kill), as the Union's kill drops its target firm's
+    "te_pa_orgv_kill": {"every_company": ["org"]},
 }
 
 

@@ -6,8 +6,9 @@ Each figure is evaluated from the script (te_pa_org_pt_values.txt, te_pa_orgv_va
 test_pa_osa's evaluator) and held to a Python model written from the design's figures, so a play-test that moves one
 hears of it here. Pinned:
 
-- the Demand's law list: append-only (a save holds a law's number), each law real and in a labor group the Union's
-  ideology approves of; the generated reading names each in order;
+- the Demand's law list: append-only (a save holds a law's number), each law real; the Union's five in a labor group
+  its ideology approves of, each later one approved by a hosted type's movement ideology, and none in a group that
+  acts by kind of people; the generated reading names each in order;
 - the petition's kind on the firms' frame: its own code (7), its own country references (no firm reader compares a
   movement with a company), the frame's steps branch on them, and the firms' six kinds are untouched;
 - an AI government's answer (the lean) for each ask, and that it never pledges a law its governing groups do not want;
@@ -102,20 +103,73 @@ def labor_ideology_stances() -> dict:
     return out
 
 
+def law_groups() -> dict:
+    """Every law, vanilla's and the mod's, to its group."""
+    if "groups" not in _CACHE:
+        import test_pa_org as org
+        data = org.gen.Data.from_state(org.gen.load_state(ROOT))
+        _CACHE["data"] = data
+        laws = org.gen.load_state(ROOT).get_data("Laws")
+        _CACHE["groups"] = {law: org.gen._unwrap(org.gen._body(laws, law).get("group")) for law in laws}
+    return _CACHE["groups"]
+
+
+def hosted_ideology_wants() -> set:
+    """The laws each hosted organization type's movement ideology approves or strongly approves."""
+    import test_pa_org as org
+    law_groups()
+    data = _CACHE["data"]
+    out = set()
+    for movement in cfg.MA_HOSTED:
+        ideology = org.gen._unwrap(org.gen._body(data.political_movements, movement).get("ideology"))
+        for key, body in org.gen._body(data.ideologies, ideology).items():
+            if not key.startswith("lawgroup_"):
+                continue
+            for law, stance in org.gen._unwrap(body).items():
+                if org.gen._unwrap(stance) in ("approve", "strongly_approve"):
+                    out.add(law)
+    return out
+
+
 class DemandLawsTest(unittest.TestCase):
     def test_append_only(self):
         self.assertEqual(tuple(cfg.ORG_DEMAND_LAWS[:len(SHIPPED_DEMAND_LAWS)]), SHIPPED_DEMAND_LAWS)
         self.assertEqual(len(set(cfg.ORG_DEMAND_LAWS)), len(cfg.ORG_DEMAND_LAWS))
 
     def test_each_is_a_labor_law_the_union_wants(self):
+        # the Union's five, as slice A2b shipped them
         stances = labor_ideology_stances()
         laws = osa.law_names()
-        for law in cfg.ORG_DEMAND_LAWS:
+        for law in SHIPPED_DEMAND_LAWS:
             with self.subTest(law=law):
                 self.assertIn(law, laws)
                 group, stance = stances[law]
                 self.assertIn(group, cfg.LABOR_LAW_GROUPS)
                 self.assertIn(stance, ("approve", "strongly_approve"))
+
+    def test_each_later_one_is_wanted_by_a_hosted_type(self):
+        # slice B's: each law some hosted type's movement ideology approves or strongly approves (§ 21.5)
+        wanted = hosted_ideology_wants()
+        laws = osa.law_names()
+        for law in cfg.ORG_DEMAND_LAWS[len(SHIPPED_DEMAND_LAWS):]:
+            with self.subTest(law=law):
+                self.assertIn(law, laws)
+                self.assertIn(law, wanted)
+
+    def test_none_acts_by_kind_of_people(self):
+        # no organization asks a government to pledge a law of a group that acts by kind of people: the identity
+        # audit's list, which ORG_DEMAND_KIND_GROUPS must hold whole, and the mod's LGBTQ rights
+        kind = set(cfg.ORG_DEMAND_KIND_GROUPS)
+        self.assertIn("lawgroup_LGBTQ_rights", kind)
+        report = text("docs/engine/pa_identity_report.md")
+        audit = set(re.findall(r"^- `(lawgroup_\w+)`", report.split("## Law groups that act by kind of people")[1],
+                               re.M))
+        self.assertTrue(audit)
+        self.assertLessEqual(audit, kind)
+        groups = law_groups()
+        for law in cfg.ORG_DEMAND_LAWS:
+            with self.subTest(law=law):
+                self.assertNotIn(groups[law], kind)
 
     def test_the_generated_reading_numbers_them_in_order(self):
         gen = block("common/script_values/te_pa_gen_values.txt", "te_pa_gen_od_law_n")
@@ -477,8 +531,11 @@ class ArmedVerbTest(unittest.TestCase):
         self.assertIn("te_pa_orgv_v_assn <= te_pa_orgv_assn_since", one_line(ORGV_TRIGGERS, "te_pa_orgv_can_assassinate"))
 
     def test_at_armed_alone(self):
+        # B1: the Union's Assassinate, and Sabotage the Union's and the Vanguard flavor's (test_pa_orgv.KIT by kind)
+        self.assertEqual(one_line(ORGV_TRIGGERS, "te_pa_orgv_kit_assassinate").strip(" {}"),
+                         "te_pa_gen_org_arch = 1 te_pa_v_stage = 4")
+        self.assertTrue(one_line(ORGV_TRIGGERS, "te_pa_orgv_kit_sabotage").strip(" {}").startswith("te_pa_v_stage = 4"))
         for verb in ("sabotage", "assassinate"):
-            self.assertEqual(one_line(ORGV_TRIGGERS, f"te_pa_orgv_kit_{verb}").strip(" {}"), "te_pa_v_stage = 4")
             # A2b's review: and never while an amnesty's pledge runs (§ 21.17: no Armed verb under the pledge)
             self.assertIn("te_pa_osa_pledge_running = no", one_line(ORGV_TRIGGERS, f"te_pa_orgv_can_{verb}"))
 

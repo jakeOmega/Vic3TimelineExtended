@@ -997,8 +997,10 @@ class PrivateActorsTest(unittest.TestCase):
         # Organizations A2b's Z6: the petitions, the talks, Call Off the Strike and the armed verbs (a line of their
         # own: Z5 with them ran past 1,500 characters); every organization counter on exactly one of the three lines
         self.assertEqual(self.key["pa_lines"]["Z6"], [f"n_org_{c}" for c in gen_ai_probe.PA_ORG_A2B_COUNTERS])
+        # Organizations B1's Z7: the Vanguard or paramilitary's verbs and the March (a line of their own)
+        self.assertEqual(self.key["pa_lines"]["Z7"], [f"n_org_{c}" for c in gen_ai_probe.PA_ORG_B1_COUNTERS])
         self.assertEqual(sorted(gen_ai_probe.PA_ORG_STAGE_COUNTERS + gen_ai_probe.PA_ORG_ANSWER_COUNTERS
-                                + gen_ai_probe.PA_ORG_A2B_COUNTERS),
+                                + gen_ai_probe.PA_ORG_A2B_COUNTERS + gen_ai_probe.PA_ORG_B1_COUNTERS),
                          sorted(gen_ai_probe.PA_ORG_COUNTERS))
         self.assertTrue(all(gen_ai_probe.PA_ORG_COUNTERS[c] < 370 for c in gen_ai_probe.PA_ORG_STAGE_COUNTERS))
         # The counters fold as the N lines' do when a country reports twice in a year (once_a_year: `n_*`).

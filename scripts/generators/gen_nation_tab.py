@@ -361,6 +361,9 @@ NOT_ON_COUNTRY = {
     # Private Actors' organizations (slice A2a): a Union's strike on the struck firm's seat, from the state pulse
     "te_pa_org_strike": "states",
     "te_pa_org_strike_secret": "states",
+    # Private Actors' organizations (slice B1): a March let through and the revulsion after a head of state's killing,
+    # on the organization's movement
+    "te_pa_org_march": "political movements", "te_pa_org_revulsion": "political movements",
     "te_reserve_cadre_*": "states",
     "resettlement_*_destination": "states", "resettlement_arrivals": "the destination's buildings",
     "resettlement_transit_deaths": "the destination's buildings", "resettlement_recruits": "states",

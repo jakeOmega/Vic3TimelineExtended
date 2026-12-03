@@ -3071,6 +3071,26 @@ te_aip_n_org_assn = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_
 te_aip_n_org_sabotage_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_sabotage_s } value = var:te_aip_n_pa_org_sabotage_s } }
 te_aip_n_org_assn_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_assn_s } value = var:te_aip_n_pa_org_assn_s } }
 te_aip_n_org_assn_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_assn_failed } value = var:te_aip_n_pa_org_assn_failed } }
+te_aip_n_org_fight = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_fight } value = var:te_aip_n_pa_org_fight } }
+te_aip_n_org_fight_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_fight_s } value = var:te_aip_n_pa_org_fight_s } }
+te_aip_n_org_expropriate = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_expropriate } value = var:te_aip_n_pa_org_expropriate } }
+te_aip_n_org_attack = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_attack } value = var:te_aip_n_pa_org_attack } }
+te_aip_n_org_attack_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_attack_s } value = var:te_aip_n_pa_org_attack_s } }
+te_aip_n_org_infra = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_infra } value = var:te_aip_n_pa_org_infra } }
+te_aip_n_org_infra_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_infra_s } value = var:te_aip_n_pa_org_infra_s } }
+te_aip_n_org_lead = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_lead } value = var:te_aip_n_pa_org_lead } }
+te_aip_n_org_lead_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_lead_s } value = var:te_aip_n_pa_org_lead_s } }
+te_aip_n_org_voice = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_voice } value = var:te_aip_n_pa_org_voice } }
+te_aip_n_org_voice_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_voice_s } value = var:te_aip_n_pa_org_voice_s } }
+te_aip_n_org_lead_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_lead_failed } value = var:te_aip_n_pa_org_lead_failed } }
+te_aip_n_org_voice_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_voice_failed } value = var:te_aip_n_pa_org_voice_failed } }
+te_aip_n_org_regicide = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_regicide } value = var:te_aip_n_pa_org_regicide } }
+te_aip_n_org_heir = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_heir } value = var:te_aip_n_pa_org_heir } }
+te_aip_n_org_regicide_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_regicide_failed } value = var:te_aip_n_pa_org_regicide_failed } }
+te_aip_n_org_heir_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_heir_failed } value = var:te_aip_n_pa_org_heir_failed } }
+te_aip_n_org_march_let = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_march_let } value = var:te_aip_n_pa_org_march_let } }
+te_aip_n_org_march_policed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_march_policed } value = var:te_aip_n_pa_org_march_policed } }
+te_aip_n_org_march_forbidden = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_march_forbidden } value = var:te_aip_n_pa_org_march_forbidden } }
 # The ledger line being counted (te_aip_pa_ledger), and its tier (PA_TIERS, 1-based; 0 for a code PA_LEDGER
 # lacks). The chain is PA_LEDGER's runs of codes with one tier.
 te_aip_pa_verb_now = { value = 0 if = { limit = { has_variable = te_aip_pa_verb } value = var:te_aip_pa_verb } }
@@ -3183,6 +3203,8 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now = 406 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now >= 407 te_aip_pa_verb_now <= 411 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now >= 412 te_aip_pa_verb_now <= 415 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 416 te_aip_pa_verb_now <= 432 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 433 te_aip_pa_verb_now <= 435 } value = 6 }
 }
 # What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
 # can't see a saved scope).

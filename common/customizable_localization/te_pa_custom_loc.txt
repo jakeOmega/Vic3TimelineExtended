@@ -986,6 +986,86 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_415
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 416 }
+		localization_key = te_pa_ledger_verb_416
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 417 }
+		localization_key = te_pa_ledger_verb_417
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 418 }
+		localization_key = te_pa_ledger_verb_418
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 419 }
+		localization_key = te_pa_ledger_verb_419
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 420 }
+		localization_key = te_pa_ledger_verb_420
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 421 }
+		localization_key = te_pa_ledger_verb_421
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 422 }
+		localization_key = te_pa_ledger_verb_422
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 423 }
+		localization_key = te_pa_ledger_verb_423
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 424 }
+		localization_key = te_pa_ledger_verb_424
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 425 }
+		localization_key = te_pa_ledger_verb_425
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 426 }
+		localization_key = te_pa_ledger_verb_426
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 427 }
+		localization_key = te_pa_ledger_verb_427
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 428 }
+		localization_key = te_pa_ledger_verb_428
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 429 }
+		localization_key = te_pa_ledger_verb_429
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 430 }
+		localization_key = te_pa_ledger_verb_430
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 431 }
+		localization_key = te_pa_ledger_verb_431
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 432 }
+		localization_key = te_pa_ledger_verb_432
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 433 }
+		localization_key = te_pa_ledger_verb_433
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 434 }
+		localization_key = te_pa_ledger_verb_434
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 435 }
+		localization_key = te_pa_ledger_verb_435
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -4828,6 +4908,10 @@ te_pa_org_goal_c = {
 	text = {
 		trigger = { var:te_pa_r_ogoal ?= 304 }
 		localization_key = te_pa_org_goal_304
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 305 }
+		localization_key = te_pa_org_goal_305
 	}
 	text = {
 		trigger = { var:te_pa_r_ogoal ?= 306 }

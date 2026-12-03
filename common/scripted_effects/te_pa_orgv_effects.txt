@@ -53,11 +53,16 @@ te_pa_orgv_rv_fade = {
 	}
 }
 
-# Not frozen (te_pa_org_turn's gate): the Union's goal, then one verb (§ 10.3, § 21.4). The other archetypes' goals and
-# kits are slices B to D's.
+# Not frozen (te_pa_org_turn's gate): its goal, then one verb (§ 10.3, § 21.4), for the Union (A2) and the Vanguard or
+# paramilitary (slice B1, its three flavors). The National organization's and the Reform league's are slices C and D's.
 te_pa_orgv_turn = {
 	if = {
-		limit = { te_pa_gen_org_arch = 1 }
+		limit = {
+			OR = {
+				te_pa_gen_org_arch = 1
+				te_pa_gen_org_arch = 2
+			}
+		}
 		save_scope_as = te_pa_orgv_mv
 		# Donation Limits' year (te_pa_cm_cap_room) starts again at its turn, as a firm's does (te_pa_politics_turn).
 		te_pa_drop = { VAR = te_pa_cm_open_year }
@@ -71,6 +76,8 @@ te_pa_orgv_turn = {
 		}
 		te_pa_orgv_choose_goal = yes
 		te_pa_orgv_act = yes
+		# Slice B1 (§ 10.9): the Paramilitary's March, at a Militant turn whose verb was Rally or Street Fight.
+		te_pa_orgv_march_turn = yes
 		clear_saved_scope = te_pa_orgv_foe
 	}
 }
@@ -79,26 +86,26 @@ te_pa_orgv_turn = {
 # bonus, this turn's chance through te_pa_goal_chance_roll), the highest the goal, the one held first so a tie keeps it.
 # No line for a change of goal (the routine lines' rule); the page shows it (te_pa_org_row_copy).
 te_pa_orgv_choose_goal = {
-	# Defend Its Own's foe (§ 10.6): the opposite flavor's organization with the strongest open body or armed wing; for
-	# the Union, the Paramilitary flavor's (none before slice B builds them).
+	# Defend Its Own's foe (§ 10.6, § 11.2): the opposite side's live organization with the strongest open body or armed
+	# wing (te_pa_orgv_tgt_foe: the left, the Union and the Vanguard flavor, against the Paramilitary flavor, and the other
+	# way round); none for the Legitimist flavor, whose Defend Its Own reads 0.
 	clear_saved_scope = te_pa_orgv_foe
 	owner = {
 		ordered_political_movement = {
-			limit = {
-				te_pa_osa_is_org = yes
-				te_pa_gen_org_arch = 2
-				te_pa_gen_org_flavor = 2
-			}
+			limit = { te_pa_orgv_tgt_foe = yes }
 			order_by = te_pa_orgv_fight_str
 			position = 0
 			check_range_bounds = no
 			save_scope_as = te_pa_orgv_foe
 		}
 	}
+	# Each archetype weighs a subset (§ 10.6): a goal it does not weigh reads a pressure of 0 (te_pa_p_o_recog_value,
+	# _share, _power), so it scores 0 and is never chosen.
 	te_pa_score_one = { G = o_demand CODE = 301 }
 	te_pa_score_one = { G = o_recog CODE = 302 }
 	te_pa_score_one = { G = o_growth CODE = 303 }
 	te_pa_score_one = { G = o_resist CODE = 304 }
+	te_pa_score_one = { G = o_power CODE = 305 }
 	te_pa_score_one = { G = o_share CODE = 306 }
 	te_pa_score_one = { G = o_defend CODE = 308 }
 	set_local_variable = { name = te_pa_best_s value = 0 }
@@ -107,22 +114,30 @@ te_pa_orgv_choose_goal = {
 	te_pa_choose_held = { G = o_recog CODE = 302 }
 	te_pa_choose_held = { G = o_growth CODE = 303 }
 	te_pa_choose_held = { G = o_resist CODE = 304 }
+	te_pa_choose_held = { G = o_power CODE = 305 }
 	te_pa_choose_held = { G = o_share CODE = 306 }
 	te_pa_choose_held = { G = o_defend CODE = 308 }
 	te_pa_choose_one = { G = o_demand CODE = 301 }
 	te_pa_choose_one = { G = o_recog CODE = 302 }
 	te_pa_choose_one = { G = o_growth CODE = 303 }
 	te_pa_choose_one = { G = o_resist CODE = 304 }
+	te_pa_choose_one = { G = o_power CODE = 305 }
 	te_pa_choose_one = { G = o_share CODE = 306 }
 	te_pa_choose_one = { G = o_defend CODE = 308 }
 	set_variable = { name = te_pa_goal value = local_var:te_pa_best_g }
 }
 
-# One verb a turn (§ 21.4): the goal's ordered list (Rally is A1b's te_pa_orgv_rally), each verb skipped where it is not in the kit at its stage
-# (te_pa_orgv_kit_<verb>) or does not pass (te_pa_orgv_can_<verb>); the first that passes is taken. A verb another
-# slice builds is named where it stands in the list and skipped, so the turn takes the next.
+# One verb a turn (§ 21.4): the goal's ordered list (Rally is A1b's te_pa_orgv_rally), each verb skipped where it is not
+# in the kit of its archetype, flavor and stage (te_pa_orgv_kit_<verb>) or does not pass (te_pa_orgv_can_<verb>); the
+# first that passes is taken. One list a goal serves every archetype: a verb outside an archetype's kit is skipped. A
+# verb another slice builds (Disobedience, the deed) is named where it stands in the list and skipped, so the turn takes
+# the next. The verb taken is marked for the turn (local te_pa_orgv_did_<verb>, te_pa_orgv_try) for the March
+# (te_pa_orgv_march_turn): a local lives to the end of the effect that runs every organization's turn, so the two the
+# March reads are reset here.
 te_pa_orgv_act = {
 	set_local_variable = { name = te_pa_orgv_done value = 0 }
+	set_local_variable = { name = te_pa_orgv_did_rally value = 0 }
+	set_local_variable = { name = te_pa_orgv_did_street_fight value = 0 }
 	if = {
 		limit = { var:te_pa_goal ?= 301 }
 		# The Demand: its petition (Demand, an ultimatum at Militant; slice A2b's te_pa_org_pt_effects.txt) first; then
@@ -139,9 +154,10 @@ te_pa_orgv_act = {
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 303 }
-		# Growth: Rally, Drive (Expropriate is the Vanguard flavor's, slice B).
+		# Growth: Rally, Drive (the Union's), Expropriate (the Vanguard flavor's, slice B1).
 		te_pa_orgv_try = { V = rally }
 		te_pa_orgv_try = { V = drive }
+		te_pa_orgv_try = { V = expropriate }
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 306 }
@@ -157,15 +173,33 @@ te_pa_orgv_act = {
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 304 }
-		# Resistance: Disobedience, Street Fight and Attack are slice B's, not the Union's; Sabotage (Armed), then its
-		# petition for Terms (slice A2b's).
+		# Resistance: Disobedience (slices C and D), Street Fight (slice B1), Attack (B1, not the Union's), Sabotage
+		# (Armed: a firm's works, then for the Vanguard flavor infrastructure), then its petition for Terms (A2b's).
+		te_pa_orgv_try = { V = street_fight }
+		te_pa_orgv_try = { V = attack }
 		te_pa_orgv_try = { V = sabotage }
+		te_pa_orgv_try = { V = sabotage_infra }
 		te_pa_orgv_try = { V = terms }
 	}
 	else_if = {
+		limit = { var:te_pa_goal ?= 305 }
+		# Power (slice B1, the Vanguard or paramilitary's): Assassinate (of a leader, its own roll), the deed (slice B2),
+		# Attack, Sabotage, Expropriate, Street Fight, Rally.
+		te_pa_orgv_try = { V = assn_leader }
+		te_pa_orgv_try = { V = attack }
+		te_pa_orgv_try = { V = sabotage }
+		te_pa_orgv_try = { V = sabotage_infra }
+		te_pa_orgv_try = { V = expropriate }
+		te_pa_orgv_try = { V = street_fight }
+		te_pa_orgv_try = { V = rally }
+	}
+	else_if = {
 		limit = { var:te_pa_goal ?= 308 }
-		# Defend Its Own: Street Fight and the deed are slice B's; Assassinate (Armed: an employer, slice A2b's).
+		# Defend Its Own: Street Fight (slice B1), the deed (slice B2), Assassinate (Armed: the Union's an employer, A2b's;
+		# the Vanguard or paramilitary's a leader, B1's).
+		te_pa_orgv_try = { V = street_fight }
 		te_pa_orgv_try = { V = assassinate }
+		te_pa_orgv_try = { V = assn_leader }
 	}
 }
 # A verb takes the turn only where its spend went through (te_pa_spend_funds sets te_pa_spent 1; a verb that found
@@ -182,6 +216,7 @@ te_pa_orgv_try = {
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_local_variable = { name = te_pa_orgv_done value = 1 }
+			set_local_variable = { name = te_pa_orgv_did_$V$ value = 1 }
 		}
 	}
 }
@@ -657,7 +692,7 @@ te_pa_orgv_row_copy = {
 # ---------------------------------------------------------------------------
 
 # te_pa_osa_expose_roll's exposure of holding H (te_pa_orgv_reveal_$H$): its network's (cell) gives its secret lines
-# their author (401, 403) and makes each town it pressed in secret known to be pressed by it.
+# their author (401, 403; slice B1's 417, 418) and makes each town it pressed in secret known to be pressed by it.
 te_pa_orgv_reveal_cell = {
 	save_scope_as = te_pa_orgv_mv
 	scope:te_pa_home ?= {
@@ -675,6 +710,9 @@ te_pa_orgv_reveal_cell = {
 					OR = {
 						var:te_pa_l_verb ?= 401
 						var:te_pa_l_verb ?= 403
+						# slice B1: its secret Street Fights and Expropriations
+						var:te_pa_l_verb ?= 417
+						var:te_pa_l_verb ?= 418
 					}
 				}
 				set_variable = { name = te_pa_l_known value = 1 }
@@ -708,7 +746,8 @@ te_pa_orgv_reveal_cell = {
 		}
 	}
 }
-# Its armed wing's (slice A2b): its secret Sabotage and its attempts on a life whose author was unknown get it (408, 410).
+# Its armed wing's (slice A2b): its secret Sabotage and its attempts on a life whose author was unknown get it (408, 410;
+# slice B1's 420, 422, 424, 426).
 te_pa_orgv_reveal_arm = {
 	save_scope_as = te_pa_orgv_mv
 	scope:te_pa_home ?= {
@@ -725,6 +764,11 @@ te_pa_orgv_reveal_arm = {
 					OR = {
 						var:te_pa_l_verb ?= 408
 						var:te_pa_l_verb ?= 410
+						# slice B1: its secret Attacks, Sabotage of infrastructure and killings of leaders and voices
+						var:te_pa_l_verb ?= 420
+						var:te_pa_l_verb ?= 422
+						var:te_pa_l_verb ?= 424
+						var:te_pa_l_verb ?= 426
 					}
 				}
 				set_variable = { name = te_pa_l_known value = 1 }
@@ -923,6 +967,8 @@ te_pa_orgv_teardown = {
 			limit = { has_modifier = te_pa_org_sabotaged }
 			remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged }
 		}
+		# Slice B1: an Attack's and a Sabotage of infrastructure's marks (te_pa_orgv_b_effects.txt).
+		te_pa_orgv_b_teardown = yes
 	}
 }
 

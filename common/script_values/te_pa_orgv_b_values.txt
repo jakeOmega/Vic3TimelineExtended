@@ -1,0 +1,226 @@
+﻿# Private Actors organizations, slice B1: the Vanguard or paramilitary's verbs and the Union's Street Fight (the
+# organizations design § 10.3, § 10.9, § 10.10, § 21.1, § 21.8, § 21.18). Effects: te_pa_orgv_b_effects.txt; triggers:
+# te_pa_orgv_b_triggers.txt. Every figure is a first guess, named here with the design's section beside it so a
+# play-test can move it; test_pa_orgv_b.py holds each to a Python model. Political movement scope (an organization)
+# unless a line says otherwise. Nothing here reads a culture, a religion, a homeland or an acceptance (the identity bar,
+# § 13.4 (b)).
+
+# ---------------------------------------------------------------------------
+# Street Fight (§ 10.3, § 21.8)
+# ---------------------------------------------------------------------------
+
+# Rivals' pressure 10 on the foe's floored holding, times the fighter's reach (its open body's at Militant, its
+# network's at Underground, its armed wing's at Armed: § 21.1, the holding that does the fighting); the foe's outrage
+# +10 (held to A1a's 30); a quarter's dues (te_pa_orgv_price_value).
+te_pa_orgv_fight_step = 10
+te_pa_orgv_fight_outrage = 10
+te_pa_orgv_fight_reach = {
+	value = te_pa_orgv_reach_now
+	if = { limit = { te_pa_osa_armed = yes } value = te_pa_org_reach_arm }
+}
+te_pa_orgv_fight_step_value = {
+	value = te_pa_orgv_fight_step
+	multiply = te_pa_orgv_fight_reach
+}
+# Movement scope, the foe: its outrage after the fight.
+te_pa_orgv_outrage_after_fight = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_orgv_fight_outrage
+	max = te_pa_org_outrage_max
+}
+
+# ---------------------------------------------------------------------------
+# Expropriate (§ 10.3): from the treasury, twice a year's dues, into its Funds
+# ---------------------------------------------------------------------------
+
+# Twice a year's dues at today's rate (te_pa_funds_year: halved at Underground and Armed, § 21.15), held to the room
+# under its Funds' cap (te_pa_funds_room: five years' dues less its Funds), never below 0. The treasury pays it.
+te_pa_orgv_expr_years = 2
+te_pa_orgv_expr_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_orgv_expr_years
+	max = te_pa_funds_room
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# Attack and Sabotage of infrastructure (§ 10.3, § 21.18)
+# ---------------------------------------------------------------------------
+
+# State scope: the order of the states an Attack or a Sabotage of infrastructure may strike, its turmoil (0 to 1): the
+# incorporated state with most turmoil is struck. The marks' sizes are their static modifiers' (te_pa_org_attacked:
+# tax collection -15%, construction -10%; te_pa_org_sabotaged_infra: infrastructure -20%, construction -10%), times
+# the armed wing's reach (te_pa_orgv_mark ladder), for a year.
+te_pa_orgv_st_turmoil = {
+	value = turmoil
+}
+
+# ---------------------------------------------------------------------------
+# Assassinate of a leader (§ 10.3, § 21.18)
+# ---------------------------------------------------------------------------
+
+# The attempt's chance is the Union's (te_pa_orgv_assn_chance: 50, less 5 a level of the Ministry of Home Affairs and
+# 15 under Secret Police or a variant, times the wing's reach), its roll the Union's 10%, its wait the Union's five
+# years (te_pa_orgv_values.txt).
+# The governing group it aims at (§ 21.18: "the one whose stance on the organization's Demand is lowest, ties to the
+# most clout; with no Demand, the largest governing group") is picked in three passes, each an iterator whose limit
+# holds the stance test (te_pa_gen_od_ig_below, law_stance read in the group: #2298's form), ordered by clout:
+# strongly disapproving, then disapproving, then any (te_pa_orgv_pick_gov_ig).
+
+# ---------------------------------------------------------------------------
+# The ruler or the heir as a target (§ 10.10)
+# ---------------------------------------------------------------------------
+
+# Of a carrier's attempts, 5% aim at the head of state and 5% at the heir where one exists: literal weights in
+# te_pa_orgv_assn_leader_attempt's random_list (5, 5 and 90), which takes no script value for one.
+# Its chance, te_pa_org_regicide_chance: 30 times the armed wing's reach; the police law: No Police +5, Local and
+# Private Policing 0, Dedicated -10, Militarized -20; Home Affairs -5 a level; Secret Police, its variants and the
+# Extraordinary Commission -20, National Guard -5; the mod's privacy law: Intrusive Surveillance -15, Minimal Privacy
+# Protection -8; Emergency Measures in force -10; held at 0 (a strong police state reads 0: no attempt at all). Each
+# term is its own value, so the page lists it (te_pa_org_regicide_<term>_value).
+te_pa_org_regicide_base = 30
+te_pa_org_regicide_no_police = 5
+te_pa_org_regicide_dedicated = 10
+te_pa_org_regicide_militarized = 20
+te_pa_org_regicide_home_affairs = 5
+te_pa_org_regicide_secret = 20
+te_pa_org_regicide_guard = 5
+te_pa_org_regicide_intrusive = 15
+te_pa_org_regicide_minimal = 8
+te_pa_org_regicide_emergency = 10
+te_pa_org_regicide_reach_value = {
+	value = te_pa_org_regicide_base
+	multiply = te_pa_org_reach_arm
+}
+te_pa_org_regicide_police_value = {
+	value = 0
+	owner ?= {
+		if = { limit = { has_law = law_type:law_no_police } add = te_pa_org_regicide_no_police }
+		else_if = { limit = { has_law = law_type:law_dedicated_police } subtract = te_pa_org_regicide_dedicated }
+		else_if = { limit = { has_law = law_type:law_militarized_police } subtract = te_pa_org_regicide_militarized }
+	}
+}
+te_pa_org_regicide_home_value = {
+	value = 0
+	owner ?= { subtract = { value = te_pa_org_home_affairs_level multiply = te_pa_org_regicide_home_affairs } }
+}
+te_pa_org_regicide_internal_value = {
+	value = 0
+	owner ?= {
+		if = { limit = { te_pa_orgv_secret_police = yes } subtract = te_pa_org_regicide_secret }
+		else_if = { limit = { has_law = law_type:law_national_guard } subtract = te_pa_org_regicide_guard }
+	}
+}
+te_pa_org_regicide_privacy_value = {
+	value = 0
+	owner ?= {
+		if = { limit = { has_law = law_type:law_intrusive_surveillance } subtract = te_pa_org_regicide_intrusive }
+		else_if = { limit = { has_law = law_type:law_minimal_privacy_protection } subtract = te_pa_org_regicide_minimal }
+	}
+}
+te_pa_org_regicide_em_value = {
+	value = 0
+	owner ?= {
+		if = { limit = { te_pa_osa_em_in_force = yes } subtract = te_pa_org_regicide_emergency }
+	}
+}
+te_pa_org_regicide_chance = {
+	value = te_pa_org_regicide_reach_value
+	add = te_pa_org_regicide_police_value
+	add = te_pa_org_regicide_home_value
+	add = te_pa_org_regicide_internal_value
+	add = te_pa_org_regicide_privacy_value
+	add = te_pa_org_regicide_em_value
+	min = 0
+	round = yes
+}
+# Success (§ 10.10): its wing exposed at once, Standing -30, its movement's attraction -0.15 for two years (revulsion:
+# te_pa_org_revulsion, untimed with its stamp, § 21.9). Failure: its wing exposed at once, arm -10, Standing -15. Either
+# way a year of public anger against it (te_pa_org_anger_until): Ban, Sweep, Prosecute and Emergency Measures against
+# it cost half, a Ban costs no legitimacy, Prosecute's chance +20 (te_pa_osa_values.txt reads te_pa_osa_anger).
+te_pa_org_regicide_stand_won = 30
+te_pa_org_regicide_stand_failed = 15
+te_pa_org_regicide_arm_failed = 10
+te_pa_org_revulsion_months = 24
+te_pa_org_anger_months = 12
+te_pa_org_revulsion_end = {
+	value = te_history_month_index
+	add = te_pa_org_revulsion_months
+}
+te_pa_org_anger_end = {
+	value = te_history_month_index
+	add = te_pa_org_anger_months
+}
+te_pa_org_stand_after_regicide = {
+	value = te_pa_v_stand
+	subtract = te_pa_org_regicide_stand_won
+	min = 0
+	max = 100
+}
+te_pa_org_stand_after_regicide_failed = {
+	value = te_pa_v_stand
+	subtract = te_pa_org_regicide_stand_failed
+	min = 0
+	max = 100
+}
+te_pa_org_arm_after_regicide_failed = {
+	value = te_pa_v_arm
+	subtract = te_pa_org_regicide_arm_failed
+	min = 0
+}
+# Readers (-1000 while unset): the revulsion's end and the public anger's end.
+te_pa_orgv_v_revulsion = { value = -1000 if = { limit = { has_variable = te_pa_org_revulsion_until } value = var:te_pa_org_revulsion_until } }
+te_pa_orgv_v_anger = { value = -1000 if = { limit = { has_variable = te_pa_org_anger_until } value = var:te_pa_org_anger_until } }
+
+# ---------------------------------------------------------------------------
+# The Paramilitary's March (§ 10.9)
+# ---------------------------------------------------------------------------
+
+# Once in three years (te_pa_org_march_month). Let It March: its movement's attraction +0.05 for a year (te_pa_org_march,
+# untimed with its stamp, § 21.9), the left's and the Union's outrage +5. Police the Route: authority +25 for six
+# months (te_pa_org_march_policed, country_authority_cost_add, a timed country modifier). Forbid It: a hostile act
+# (Grievance +1, Favor -5) and the fading part of its repress +5; under Protected Speech, legitimacy -3 for a year
+# (te_pa_org_march_forbidden, timed).
+te_pa_orgv_march_years_months = 36
+te_pa_orgv_march_since = {
+	value = te_history_month_index
+	subtract = te_pa_orgv_march_years_months
+}
+te_pa_orgv_v_march = { value = -1000 if = { limit = { has_variable = te_pa_org_march_month } value = var:te_pa_org_march_month } }
+te_pa_org_march_months = 12
+te_pa_org_march_end = {
+	value = te_history_month_index
+	add = te_pa_org_march_months
+}
+te_pa_orgv_v_march_until = { value = -1000 if = { limit = { has_variable = te_pa_org_march_until } value = var:te_pa_org_march_until } }
+te_pa_org_march_outrage = 5
+te_pa_org_march_griev = 1
+te_pa_org_march_fv = 5
+te_pa_org_march_repress = 5
+te_pa_fv_by_omarch = { value = te_pa_org_march_fv multiply = -1 }
+# Movement scope, a left organization: its outrage after a march let through.
+te_pa_orgv_outrage_after_march = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_org_march_outrage
+	max = te_pa_org_outrage_max
+}
+te_pa_orgv_repress_after_march = {
+	value = te_pa_osa_v_repress_pts
+	add = te_pa_org_march_repress
+}
+# An AI government's answer (§ 10.9, "the same choice by weights"; mine): Let It March where the Paramilitary's group is
+# in government, Police the Route otherwise, Forbid It where the Paramilitary is Restrained; each a weight, the largest
+# the likeliest.
+te_pa_org_march_ai_let = {
+	value = 1
+	if = { limit = { var:te_pa_ig_gov ?= 1 } add = 4 }
+	if = { limit = { var:te_pa_posture ?= 1 } add = 4 }
+}
+te_pa_org_march_ai_police = {
+	value = 3
+}
+te_pa_org_march_ai_forbid = {
+	value = 1
+	if = { limit = { var:te_pa_posture ?= -1 } add = 4 }
+	if = { limit = { var:te_pa_ig_gov ?= 1 } value = 0 }
+}
