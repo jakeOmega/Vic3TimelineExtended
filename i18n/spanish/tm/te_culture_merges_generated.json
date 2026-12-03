@@ -712,8 +712,8 @@
   "es": "Los colectivos de cultura $bolivian$ ya forman parte de otra fusión, que debe terminar primero con ellos."
  },
  "je_te_cm_andean_status_complete": {
-  "en": "The merge is complete: $cm_andean$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "es": "La fusión está completada: $cm_andean$ es la cultura nacional en toda la esfera de influencia. Las culturas que cumplan los requisitos más adelante aún pueden sumarse."
+  "en": "The merge is complete: $cm_andean$ is the national culture across the sphere.",
+  "es": "La fusión está completada: la cultura nacional en toda la esfera de influencia es $cm_andean$."
  },
  "je_te_cm_andean_status_gate": {
   "en": "Peru and Bolivia were one confederation until war split them, and only a union can undo what separate statehood made. The merge begins once we have formed $PBC$ or $FND$.",
