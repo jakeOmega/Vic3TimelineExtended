@@ -34,6 +34,7 @@ import fnmatch
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -255,6 +256,24 @@ RELATED_TESTS = {
 }
 
 
+# pytest's lines that name a failure: its short summary (-rfE) and xdist's word on a worker that died. A failing check
+# shows the last 80 lines of its output, and a long traceback can fill them (an xdist INTERNALERROR on 2026-12-03 hid
+# both FAILED lines), so check_tests repeats these at the end, where the tail always shows them.
+TEST_FAILURE_LINE = re.compile(r"^(FAILED|ERROR) |\bnode down\b|replacing crashed worker|crashed while running")
+TEST_FAILURES_SHOWN = 40
+
+
+def failures_last(output: str) -> str:
+    """The suite's output with the lines naming its failures repeated at the end (at most TEST_FAILURES_SHOWN)."""
+    found = [line for line in output.splitlines() if TEST_FAILURE_LINE.search(line)]
+    if not found:
+        return output
+    shown = found[:TEST_FAILURES_SHOWN]
+    if len(found) > len(shown):
+        shown.append(f"... and {len(found) - len(shown)} more: rerun with --only tests and read the full output")
+    return output.rstrip() + "\n\nWhat failed (pytest's summary, repeated):\n" + "\n".join(shown) + "\n"
+
+
 def check_tests(ctx: Ctx) -> Result:
     tests = sorted(f for f in git("ls-files", "test_*.py").split("\n") if f)
     tests += sorted(
@@ -280,10 +299,13 @@ def check_tests(ctx: Ctx) -> Result:
     # --dist loadfile runs each file whole on one worker, as unittest does;
     # under loadscope a file's classes are split and tearDownModule runs early.
     workers = str(ctx.jobs) if ctx.jobs else "auto"
-    argv = [PY, "-m", "pytest", "-n", workers, "--dist", "loadfile", "-p", "no:cacheprovider", "-q"]
+    argv = [PY, "-m", "pytest", "-n", workers, "--dist", "loadfile", "-p", "no:cacheprovider", "-q", "-rfE"]
     if ctx.ci:
         argv.append("--durations=25")
-    return sh(ctx, argv + tests)
+    result = sh(ctx, argv + tests)
+    if not result.ok and isinstance(result.output, str):
+        result.output = failures_last(result.output)
+    return result
 
 
 def check_loc_style(ctx: Ctx) -> Result:
