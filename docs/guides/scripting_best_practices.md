@@ -6403,8 +6403,8 @@ what it can't take on to the states after it.
 
 The round alerts above the outliner ("Can Establish a new Company", "No Active Research") and the lines inside the
 briefcase of important actions are vanilla's `common/alert_types/00_alert_types.txt`, and a mod can add its own:
-`script_context` (an engine list in the file's header, `player_country` for a country test), `texture` (any icon;
-vanilla's are 150 × 150 in `gfx/interface/icons/alert_icons/`), `valid` (a trigger in that scope), `open_panel =
+`script_context` (an engine list in the file's header, `player_country` for a country test), `texture` (one object on
+a transparent ground, next section; vanilla's are 150 × 150 in `gfx/interface/icons/alert_icons/`), `valid` (a trigger in that scope), `open_panel =
 <panel>|<tab>` or `open_popup`, `type = alert` (an icon of its own) or `important_action` /
 `angry_important_action` (inside the briefcase, angry first), `color = green | yellow | red`, and `alert_group`
 (`common/alert_groups/`) to fold several into one briefcase line. The text is `alert_<key>_name`, `_desc`, `_hint`
@@ -6444,6 +6444,22 @@ hook is its name in a button's `visible` and its `_action` text. Seen in game on
 20261130T223032Z): the names compare equal and the buttons take the click (`docs/testing/private-actors-playtest.md`
 items 330 and 331). While a popup is open, its click-outside backdrop covers the top bar, so a first click on an alert
 only closes the popup. `gui.log` held no "already registered" line for the redefined type: the proof is the behavior.
+
+## An Alert's Texture Must Be an Object on a Transparent Ground: the Engine Tints the Disc Behind It by the Alert's `color`
+
+Vanilla draws a round alert (`gui/topfrontend.gui`, "ALERT BUTTON") as a 70 px button: a grey disc
+(`alert_button_background_brighter.png`) tinted by the alert's `color` (`color = "[Alert.GetColor]"`, the defines'
+`ALERT_COLOR_GREEN`/`_YELLOW`/`_RED`), a brass rim (`alert_button_rim.png`), and the alert's `texture` over both at
+63 px, centred. The colour is only what shows round the icon. Vanilla's 48 alert textures are one object each on a
+transparent ground, clear at the corners and at most 0.31 opaque in the band past 0.84 of the half-side, where the disc
+ends and the rim begins. A texture opaque there hides the tint: the mod's Nuclear Crisis alert, `color = yellow`, drew as
+a red disc in game on 2026-12-02 (1.15.3, twice, once with the mod alone), because its icon, the Nuclear tab's
+`crisis.dds`, was a red disc with the bomb on it, and the red Urgent Nuclear Crisis drawing the same icon looked the
+same. The seabed alert's building picture would have drawn as a square over the button. So a panel icon drawn on a disc
+or a square of its own is no alert icon: give the alert the object alone (`nuclear_icons/crisis_alert.dds` is
+`crisis.dds` without its disc, #2322). `test_alert_textures.py` checks every texture in `common/alert_types/`, where
+the file is on disk. The fixed alerts' look is still to be seen in game (`docs/testing/top-bar-alerts-playtest.md`
+items 5, 6, 8 and 9).
 
 ## `start_privately_funded_building_construction` Takes a Literal Building and No Investor, and Queues Past the Engine's 1,000
 

@@ -5,8 +5,8 @@ and red), a peacetime nuclear exchange, forces held at High Alert, a covert oper
 banking panic left unanswered, unused seabed claims, a rival that may lead a space race milestone, a colony that will
 demand self-government or break away within 18 months, and a hostile fleet bound for Earth. Nine are in
 `common/alert_types/te_system_alerts.txt`, the space race's four in `te_space_race_alerts.txt`. How each is built:
-the "Alerts" or "Top-bar alert" note in each system's file under `docs/systems/mod_systems/`. None has been seen in a
-game. Mod alert files do load: the owner saw Private Actors' Move Abroad alert on the top bar (2026-11-30).
+the "Alerts" or "Top-bar alert" note in each system's file under `docs/systems/mod_systems/`. Only Nuclear Crisis
+has been seen in a game (2026-12-02, item 5). Mod alert files do load: the owner saw Private Actors' Move Abroad alert on the top bar (2026-11-30).
 
 Each alert's hover has a name, a description with live figures and a hint, and each has its own switch in the game's
 alert settings. For every item below, also check: no raw key or `0` where a figure belongs in the hover, and the switch
@@ -40,21 +40,31 @@ Race's two module-queue alerts. Items 4, 9 to 12 and 16 below raise them.
 5. **Nuclear Crisis** (yellow). Warn a country privately: as the issuer the yellow alert shows at once, with the
    stage (Warning), danger and the weeks to the deadline as the overview's crisis box gives them. As the target (load
    as the warned country, or have an AI warn you), it shows from the crisis's start, as the panel does, before the
-   threat event arrives.
+   threat event arrives. The button is yellow round the bomb and its "!" badge, its brass rim showing.
+   *Seen 2026-12-02 (QA harness runs `20261203T020753Z`, the full playset, and `20261203T023146Z`, the mod alone;
+   1.15.3):* it drew as a red disc at the Confrontation stage with 8 weeks to the deadline, while vanilla's green
+   No Research alert beside it drew green: its icon was the Nuclear tab's `crisis.dds`, a filled red disc that covered
+   the tint. Fixed by #2322 (`crisis_alert.dds`, the bomb and badge on a clear ground); the colour is owed a re-look.
 6. **Urgent Nuclear Crisis** (red). Let the same crisis come within two weeks of its deadline, or turn it Acute (hold
    firm at the deadline, or let danger reach 70): the yellow alert gives way to the red one, never both at once. When
-   the crisis closes, either goes.
+   the crisis closes, either goes. The red button looks like the yellow one but for its colour, and unlike Nuclear
+   Exchange Under Way's (a larger bomb, no badge). *2026-12-02:* not seen itself; both drew the same icon, so the
+   yellow one's red disc (item 5) made them look alike. Fixed by #2322, re-look owed.
 7. **Covert Operation at Risk** (yellow). Run an operation against a country with strong counterintelligence at
    priority 3 and low funding until its row's Detection Risk reads 20% or more: the alert shows, counting the
    operations at 20% or more. Lower the priority or stand it down until none is: it goes at the click. A
    Counterintelligence Support operation never counts.
 8. **Banking Crash Risk High** (yellow). In a market economy, let the cycle reach the overview's crash warning (90 or
    more, or a Boom with momentum Surging): with no leaning tool on, the alert shows, with the cycle value, momentum and
-   bubble pressure. Switch on Moral Suasion: it goes. A command or cooperative economy never shows it.
+   bubble pressure. Switch on Moral Suasion: it goes. A command or cooperative economy never shows it. The button is
+   yellow round the overview's High bubble (gold rim), its brass rim showing. *2026-12-02 (#2322, not seen in game):*
+   its icon was Severe's bubble, whose red rim lay over the button's in a mock-up; changed to High's, re-look owed.
 9. **Unused Seabed Claims** (green). With Abyssal Plain Mining and a share of five claims or more in a basin, the
    alert shows with the claims and what next January can take. Queue Deep-Sea Mine levels for all but four of them:
    it goes at the next month's recording, not at once. Tick Build only on local claims while holding claims only in a
-   basin without our coast: it goes.
+   basin without our coast: it goes. The button is round and green, the Deep-Sea Mine's crawler on it.
+   *2026-12-02 (#2322, not seen in game):* its icon was the Deep-Sea Mine's building picture, a square that would
+   cover the button; changed to its production method's crawler, re-look owed.
 10. **A Rival May Lead the Race** (yellow). Fund a milestone a rival also runs, with the rival's band (on the Rivals
     rows) reaching above our progress: within a month the alert shows, naming the milestone with our progress and the
     top of the band in percent. Set its funding to 0: it goes. When any country completes it: it goes at once.
