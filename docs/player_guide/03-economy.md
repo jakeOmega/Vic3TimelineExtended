@@ -505,7 +505,7 @@ technologies also set how far an undersea cable reaches (below):
 |---|---|---|---|
 | Electrical Capacitors | 4 | 75% | — |
 | Rural Electrification | 6 | 85% | — |
-| Transistors | 7 | 90% | — |
+| Transistor Technology | 7 | 90% | — |
 | Microprocessor | 8 | 92% | — |
 | Clean Energy Technologies | 9 | 95% | 1 Sea Node |
 | Smart Grids | 11 | 98% | 2 Sea Nodes |
@@ -542,7 +542,7 @@ while a grid is settling and prices are off the grid's.
 
 Three things join grids that don't touch:
 
-- With Transistors, you can build an HVDC Undersea Interconnector in a
+- With Transistor Technology, you can build an HVDC Undersea Interconnector in a
 coastal state that has a station, built or queued: one
 per state, for 400 construction. Your government pays its engineers,
 Electronic Components and Conductive Metals. It lays an undersea cable with an
