@@ -44,12 +44,16 @@ Race's two module-queue alerts. Items 4, 9 to 12 and 16 below raise them.
    *Seen 2026-12-02 (QA harness runs `20261203T020753Z`, the full playset, and `20261203T023146Z`, the mod alone;
    1.15.3):* it drew as a red disc at the Confrontation stage with 8 weeks to the deadline, while vanilla's green
    No Research alert beside it drew green: its icon was the Nuclear tab's `crisis.dds`, a filled red disc that covered
-   the tint. Fixed by #2322 (`crisis_alert.dds`, the bomb and badge on a clear ground); the colour is owed a re-look.
+   the tint. Fixed by #2322 (`crisis_alert.dds`, the bomb and badge on a clear ground). *Read 2026-12-02 on the fixed
+   build* (run `20261203T032200Z`, the same save and playset, a public ultimatum to Egypt): a yellow button with its
+   brass rim, the grey bomb and the dark badge with its red "!" on it, as the mock-up drew it.
 6. **Urgent Nuclear Crisis** (red). Let the same crisis come within two weeks of its deadline, or turn it Acute (hold
    firm at the deadline, or let danger reach 70): the yellow alert gives way to the red one, never both at once. When
    the crisis closes, either goes. The red button looks like the yellow one but for its colour, and unlike Nuclear
    Exchange Under Way's (a larger bomb, no badge). *2026-12-02:* not seen itself; both drew the same icon, so the
-   yellow one's red disc (item 5) made them look alike. Fixed by #2322, re-look owed.
+   yellow one's red disc (item 5) made them look alike. Fixed by #2322. *Read the same run, 38 days on:* with the
+   crisis Acute and five weeks from its deadline, the red Urgent Nuclear Crisis button stood where the yellow one
+   had, the same bomb and badge on red.
 7. **Covert Operation at Risk** (yellow). Run an operation against a country with strong counterintelligence at
    priority 3 and low funding until its row's Detection Risk reads 20% or more: the alert shows, counting the
    operations at 20% or more. Lower the priority or stand it down until none is: it goes at the click. A
@@ -58,13 +62,19 @@ Race's two module-queue alerts. Items 4, 9 to 12 and 16 below raise them.
    more, or a Boom with momentum Surging): with no leaning tool on, the alert shows, with the cycle value, momentum and
    bubble pressure. Switch on Moral Suasion: it goes. A command or cooperative economy never shows it. The button is
    yellow round the overview's High bubble (gold rim), its brass rim showing. *2026-12-02 (#2322, not seen in game):*
-   its icon was Severe's bubble, whose red rim lay over the button's in a mock-up; changed to High's, re-look owed.
+   its icon was Severe's bubble, whose red rim lay over the button's in a mock-up; changed to High's, re-look owed
+   (the 2005 East Rome save of the re-check had Moral Suasion and Reserve Requirements on, so the alert could not
+   show there).
 9. **Unused Seabed Claims** (green). With Abyssal Plain Mining and a share of five claims or more in a basin, the
    alert shows with the claims and what next January can take. Queue Deep-Sea Mine levels for all but four of them:
    it goes at the next month's recording, not at once. Tick Build only on local claims while holding claims only in a
    basin without our coast: it goes. The button is round and green, the Deep-Sea Mine's crawler on it.
    *2026-12-02 (#2322, not seen in game):* its icon was the Deep-Sea Mine's building picture, a square that would
-   cover the button; changed to its production method's crawler, re-look owed.
+   cover the button; changed to its production method's crawler. *Read 2026-12-02 on the fixed build* (run
+   `20261203T032200Z`; nine unbuilt Pacific claims set by a harness setup): a green button with its brass rim, the
+   tan crawler on it. The setup set that one basin's variable on a country with no seabed record, and
+   `te_seabed_unbuilt_total` then logged `Value of wrong type ... 'none'` at the alert's line four times every
+   eight seconds: the test's doing, since `te_seabed_init_country` creates the five basins' variables together.
 10. **A Rival May Lead the Race** (yellow). Fund a milestone a rival also runs, with the rival's band (on the Rivals
     rows) reaching above our progress: within a month the alert shows, naming the milestone with our progress and the
     top of the band in percent. Set its funding to 0: it goes. When any country completes it: it goes at once.
