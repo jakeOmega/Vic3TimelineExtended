@@ -23,6 +23,8 @@
 #   te_pa_c_deed_favored  1 where the author was Favored at the deed (tolerated whatever is done)
 #   te_pa_c_deed_ig       the author's interest group at the deed (D4 spares it)
 #   te_pa_c_deed_dead, te_pa_c_deed_fled   the deed's deaths and its flight abroad, for the text
+#   te_pa_c_deed_dest     the country the largest group of the victims fled to, for the text alone (a country, never a
+#                         people; no script reads it: pa_identity_audit's CHOSEN_TEXT_VARS)
 #   te_pa_c_deed_kin      a variable list of the kin and receiving countries (countries, never a people: § 21.19)
 #   te_pa_c_protect_auth  the authority Protect holds (te_pa_osa_refresh, its one site)
 # On a kin or receiving country: te_pa_deed_rel_1 and te_pa_deed_rel_2, variable lists of the countries a tolerated
@@ -94,6 +96,8 @@ te_pa_orgv_d_strike = {
 	set_local_variable = { name = te_pa_orgv_d_v0 value = te_pa_orgv_d_victims }
 	set_local_variable = { name = te_pa_orgv_d_s0 value = te_pa_orgv_d_spared }
 	set_local_variable = { name = te_pa_orgv_d_mv value = 0 }
+	set_local_variable = { name = te_pa_orgv_d_big value = 0 }
+	scope:te_pa_home = { te_pa_drop = { VAR = te_pa_c_deed_dest } }
 	te_demog_note_kills = { VALUE = te_pa_orgv_d_dead_value }
 	every_scope_pop = {
 		limit = { pop_acceptance < te_pa_org_victim_line }
@@ -153,6 +157,12 @@ te_pa_orgv_d_strike = {
 				NOT = { is_pop_type = slaves }
 			}
 			change_local_variable = { name = te_pa_orgv_d_mv add = total_size }
+			# the largest group's destination, named by the event's text alone (pa_identity_audit's CHOSEN_TEXT_VARS)
+			if = {
+				limit = { total_size > local_var:te_pa_orgv_d_big }
+				set_local_variable = { name = te_pa_orgv_d_big value = total_size }
+				scope:te_pa_home = { set_variable = { name = te_pa_c_deed_dest value = scope:te_pa_orgv_d_dest } }
+			}
 			move_partial_pop = { state = scope:te_pa_orgv_d_dest.capital population_ratio = 0.03 }
 		}
 	}
@@ -493,6 +503,7 @@ te_pa_org_deed_close = {
 	te_pa_drop = { VAR = te_pa_c_deed_ig }
 	te_pa_drop = { VAR = te_pa_c_deed_dead }
 	te_pa_drop = { VAR = te_pa_c_deed_fled }
+	te_pa_drop = { VAR = te_pa_c_deed_dest }
 }
 
 # ---------------------------------------------------------------------------

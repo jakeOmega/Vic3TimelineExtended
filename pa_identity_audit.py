@@ -80,7 +80,7 @@ these forms (the comment above COMPARE_KEYS):
 - the iterated pop's own: an act's argument, or COMPARE_KEYS / COUNTRY_POP_TESTS in the own condition of a country, a
   list element or an organization it chooses (POP_MAY_CHOOSE: the flight's destination, the kin, the pair seen, the
   victims' organization), that chooser doing CHOSEN_BODY only and the names and lists it saves used as CHOSEN_USES
-  only; above an act, compared only with the list the victims' own iteration fills (the pairs handled). An act made
+  only, or stored for the text in a CHOSEN_TEXT_VARS variable that no script reads; above an act, compared only with the list the victims' own iteration fills (the pairs handled). An act made
   in a block of a saved scope is chosen by the limits above that scope's saves too (`_saved_choosers`).
 Any other is another people's (`c_people`). The narrowing gives up a definition's own scope or a slot key read as a
 value (read `scope:te_pa_orgv_mv.culture`), the Trouble term (WALK_TERMS) and a flight gated on whether a kin state
@@ -1668,6 +1668,12 @@ CHOSEN_BODY = ("limit", "order_by", "position", "max", "min", "check_range_bound
 # is there (the key and, where it sits in a block, that block's key)
 CHOSEN_USES = {("state", "move_partial_pop"), ("state", "move_pop"), ("country", "change_relations"),
                ("exists", None)}
+# the variables a chosen country may be stored in, on the home country, for the text alone (the owner, 2026-12-03, on
+# the attack's event: "If you are not directing those people, I don't see how this violates the spirit of the rule"):
+# naming where the victims fled acts on no one. `set_variable = { name = <one of these> value = scope:<chosen> }` is the
+# store; a script read of the variable (`var:<it>`) in the organizations' own doing fails, so it is read only by the
+# localization (§ 13.3's event).
+CHOSEN_TEXT_VARS = ("te_pa_c_deed_dest",)
 # the home country, whose list a chosen country may join (the deed's kin kept for the verdict, § 21.19)
 HOME_SCOPES = ("root", "root.owner", "owner", "scope:te_pa_home")
 # The definitions in which a walked organization's own people may be read beyond the comparison above (the concession's
@@ -2277,6 +2283,12 @@ def implicit_problem(n: Node, anc, name: str, kind: str, ctx: dict) -> str | Non
            "current scope's own identity, a country's cultures or a bare scope)"
 
 
+def _text_store(node: Node) -> bool:
+    """Whether a `set_variable` block stores into one of CHOSEN_TEXT_VARS (its `name` a literal one of them)."""
+    return isinstance(node.value, list) and any(
+        c.key == "name" and isinstance(c.value, str) and c.value.strip('"') in CHOSEN_TEXT_VARS for c in node.value)
+
+
 def chosen_use_flags(defs, own_names, ctx: dict) -> list[Flag]:
     """(c) a country a pop's people chose (the deed's flight and kin, saved in its chooser: `chosen_names`) named in the
     organizations' own doing other than as CHOSEN_USES (#2287's review): entered as a scope, or picked again by
@@ -2291,10 +2303,16 @@ def chosen_use_flags(defs, own_names, ctx: dict) -> list[Flag]:
                           r")(?![A-Za-z0-9_])") if xs else None
 
     word, text = rx(names), rx(texts)
+    stored = re.compile(r"(?:^|[^A-Za-z0-9_])var:(" + "|".join(re.escape(x) for x in CHOSEN_TEXT_VARS) +
+                        r")(?![A-Za-z0-9_])")
     for name in sorted(own_names):
         _kind, rel, node = defs[name]
         for n, anc in walk(node.value if isinstance(node.value, list) else []):
             shown = f"`{n.key} = {n.value if isinstance(n.value, str) else '{ ... }'}`"
+            if any(isinstance(w, str) and stored.search(w) for w in (n.key, n.value)):
+                out.append(Flag(rel, n.line, "c_people", name.split("#")[0],
+                                f"{shown}: a country the iterated pop's people chose, stored for the text, read by "
+                                "script (only the localization may read a CHOSEN_TEXT_VARS variable)"))
             if n.key in SAVE_SCOPE or n.key == "clear_saved_scope":
                 continue
             if lists and n.key and ITER.match(n.key) and n.key.endswith("_in_list") and isinstance(n.value, list) \
@@ -2316,6 +2334,8 @@ def chosen_use_flags(defs, own_names, ctx: dict) -> list[Flag]:
                     continue
                 holder = anc[-1].key if anc else None
                 if not as_key and ((n.key, holder) in CHOSEN_USES or (n.key, None) in CHOSEN_USES):
+                    continue
+                if not as_key and n.key == "value" and holder == "set_variable" and _text_store(anc[-1]):
                     continue
                 out.append(Flag(rel, n.line, "c_people", name.split("#")[0],
                                 f"{shown}: a country the iterated pop's people chose, used other than as the flight's "

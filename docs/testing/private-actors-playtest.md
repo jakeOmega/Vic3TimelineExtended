@@ -3768,12 +3768,12 @@ victims die but do not flee. Every figure is a first guess, so note where one fe
     gains pops of that culture; where there is none, a bordering country's capital (the most open citizenship law
     first). Enslaved pops do not move. `debug.log` has `TE_SELF_CHECK OK org_flight_abroad`. Relations with each of
     those countries fall by 5.
-572. **The event.** As a player, `te_pa_org.3` "Attack in <State>": who did it, how many died and how many fled, in
-    plain words, with no number on an option. Its options are Prosecute, Ban, Sweep and Protect the State, each greyed
-    with its reason where it can't be taken, and Look Away, the default; each one's tooltip lists its column of the
-    costs. With no one fled the description says so. The picture is of arguing politicians, not of the deed. **The owner
-    reads this text in the game** (design § 22 asks for the owner's read of every line before B merges; the PR asked for
-    it on the loc).
+572. **The event.** As a player, `te_pa_org.3` "Attack in <State>": who did it, how many died and how many fled, and the
+    country the largest group fled to (it renders as a country's name, never blank), in plain words, with no number on
+    an option. Its options are Prosecute, Ban, Sweep and Protect the State, each greyed with its reason where it can't
+    be taken, and Look Away, the default; each one's tooltip lists its column of the costs. With no one fled the
+    description says so. The picture is of arguing politicians, not of the deed. **The owner reads this text in the
+    game** (design § 22 asks for the owner's read of every line before B merges; the PR asked for it on the loc).
 573. **The state's unrest.** The struck state shows "Attack on Civilians" (construction −25%, migration pull −50%,
     throughput −5%) for two and a half years. A firm's Invest Here request for that state is greyed with the reason, and
     a foreign concession there shows Trouble +20 in its hover.

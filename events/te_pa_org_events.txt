@@ -340,8 +340,12 @@ te_pa_org.3 = {
 				desc = te_pa_org.3.d_none_fled
 			}
 			triggered_desc = {
-				trigger = { always = yes }
+				trigger = { has_variable = te_pa_c_deed_dest }
 				desc = te_pa_org.3.d
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_pa_org.3.d_abroad
 			}
 		}
 	}

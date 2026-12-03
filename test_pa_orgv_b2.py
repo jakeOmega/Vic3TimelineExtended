@@ -201,7 +201,9 @@ class WindowTest(unittest.TestCase):
 
     def test_open_writes_what_close_drops(self):
         opened = block(B2_EFFECTS, "te_pa_orgv_d_open")
-        set_vars = set(re.findall(r"set_variable = \{ name = (te_pa_c_deed_\w+)", opened))
+        # the window's variables: the open's, and the largest group's destination the strike stores for the text
+        set_vars = set(re.findall(r"set_variable = \{ name = (te_pa_c_deed_\w+)",
+                                  opened + block(B2_EFFECTS, "te_pa_orgv_d_strike")))
         closed = block(B2_EFFECTS, "te_pa_org_deed_close")
         dropped = set(re.findall(r"te_pa_drop = \{ VAR = (te_pa_c_deed_\w+) \}", closed))
         self.assertTrue(set_vars)
@@ -342,6 +344,18 @@ class ShowTest(unittest.TestCase):
         # fired by the deed for a player, and by the verdict where tolerated
         self.assertIn("trigger_event = { id = te_pa_org.3 popup = yes }", flat(B2_EFFECTS, "te_pa_orgv_d_line"))
         self.assertIn("trigger_event = { id = te_pa_org.4 popup = yes }", flat(B2_EFFECTS, "te_pa_org_deed_verdict"))
+
+    def test_the_flights_destination_is_for_the_text_alone(self):
+        # the owner, 2026-12-03: naming where the victims fled acts on no one (pa_identity_audit's CHOSEN_TEXT_VARS)
+        strike = flat(B2_EFFECTS, "te_pa_orgv_d_strike")
+        self.assertIn("scope:te_pa_home = { set_variable = { name = te_pa_c_deed_dest value = scope:te_pa_orgv_d_dest } }",
+                      strike)
+        self.assertIn("te_pa_c_deed_dest", block(EVENTS, "te_pa_org.3"))
+        readers = [p.name for d in ("common", "events") for p in (ROOT / d).rglob("*.txt")
+                   if "var:te_pa_c_deed_dest" in p.read_text("utf-8-sig")]
+        self.assertEqual(readers, [], "only the localization reads it")
+        loc = (ROOT / "localization/english/te_events_l_english.yml").read_text("utf-8-sig")
+        self.assertIn("Var('te_pa_c_deed_dest').GetCountry.GetName", loc)
 
     def test_no_number_on_a_button(self):
         loc = text("localization/english/te_events_l_english.yml")
