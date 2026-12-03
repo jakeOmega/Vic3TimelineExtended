@@ -24,7 +24,8 @@ What is pinned here:
   (te_pa_pu_<group>), so a group's total is its firms' records plus the money no record names;
 - the patronage modifier keeps its one refresh site and a group's total its one writer;
 - the ledger's lines 43 and 44 name every part on the same line, what each is for on an open line alone, and a line is
-  rewritten only for the same split;
+  rewritten only for the same split; an organization's line (never split) is found and rewritten as a firm's is, the
+  line it would rewrite found by te_pa_ledger_add_replacing's own conditions (#2321);
 - the Politics row's hover: its three largest patrons, each with its share and its roles in the game's terms, the
   other firms' share and what no record names; every key the hover reaches exists and the three places match.
 
@@ -40,8 +41,10 @@ from paradox_file_parser import ParadoxFileParser
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 
 import gen_private_actors as gen  # noqa: E402
+import pa_actor_reach as reach  # noqa: E402
 import private_actors_config as cfg  # noqa: E402
 
 POLITICS_EFFECTS = "common/scripted_effects/te_pa_politics_effects.txt"
@@ -576,6 +579,81 @@ class LedgerTest(unittest.TestCase):
             self.assertIn(needed, prev)
         # the akind test comes before the actor comparison, so no movement is compared with a company
         self.assertLess(prev.index("te_pa_l_akind"), prev.index("var:te_pa_l_actor ?="))
+
+    def test_an_organizations_line_is_found_and_rewritten_as_a_firms_is(self):
+        # #2321: an organization's Campaign spends through te_pa_campaign_spend, so te_pa_cm_line's spender, and the
+        # scope:te_pa_l_actor te_pa_cm_line_prev compares each line's actor with, may be a political movement. The
+        # design (organizations § 10.3, "43, 44 (shared)"; § Politics at Home) gives its lines the firms' rule: one line
+        # a spender, verb, known flag and group, rewritten with its sum added. So te_pa_cm_line_prev finds the line
+        # te_pa_ledger_add_replacing would rewrite, by the same conditions (a line of the spender's own kind alone, the
+        # gone check before any comparison; test_pa_actor_reach.py's ledger_pair_findings holds the kinds), and an
+        # organization's spend, never split, stands 0 from its own earlier line on every gap, so it is rewritten.
+        def walk_limit(rel, name):
+            d = next(n for n in reach.parse_file(ROOT / rel) if n.key == name)
+
+            def find(nodes):
+                for n in nodes or []:
+                    if n.key == "ordered_in_list":
+                        return next(c.val for c in n.val if c.key == "limit")
+                    if isinstance(n.val, list) and (got := find(n.val)) is not None:
+                        return got
+                return None
+            return [reach._flat(c) for c in find(d.val)]
+
+        prev = walk_limit(POLITICS_EFFECTS, "te_pa_cm_line_prev")
+        repl = walk_limit("common/scripted_effects/te_pa_ledger_effects.txt", "te_pa_ledger_add_replacing")
+        target = "var:te_pa_l_target scope:te_pa_l_target"
+        self.assertIn(target, prev)
+        self.assertTrue(any(c.startswith("OR AND exists scope:te_pa_l_target " + target) for c in repl))
+        self.assertEqual(sorted(c for c in prev if c != target), sorted(c for c in repl if not c.startswith("OR AND exists")))
+        actor = prev.index("var:te_pa_l_actor scope:te_pa_l_actor")
+        self.assertLess(prev.index("NOT has_variable te_pa_l_gone"), actor)
+        self.assertLess(next(i for i, c in enumerate(prev) if c.startswith("OR AND var:te_pa_l_akind 2")), actor)
+
+        values = {n.key: n for n in reach.parse_file(ROOT / POLITICS_VALUES)}
+
+        def gap(name: str, line: dict, spender: dict) -> float:
+            """te_pa_cm_l_<k>_gap in a line's scope (its variables `line`), scope:te_pa_cm_line_firm's `spender`."""
+            out, last = 0.0, None
+            for n in values[name].val:
+                if n.key == "value":
+                    out = float(n.val)
+                    continue
+                if n.key == "else":
+                    body, ok = n.val, not last
+                else:
+                    self.assertEqual(n.key, "if")
+                    cond = next(c for c in n.val if c.key == "limit").val[0]
+                    if cond.key == "has_variable":
+                        ok = cond.val in line
+                    else:
+                        self.assertEqual(cond.key, "scope:te_pa_cm_line_firm")
+                        ok = cond.val[0].val in spender
+                    body, last = [c for c in n.val if c.key != "limit"], ok
+                for c in body if ok else []:
+                    src = c.val.split("var:")[-1]
+                    num = float(c.val) if reach.NUM.match(c.val) else (
+                        spender[src] if c.val.startswith("scope:te_pa_cm_line_firm.") else line[src])
+                    out = num if c.key == "value" else out - num
+            return out
+
+        gaps = ("te_pa_cm_l_two_gap", "te_pa_cm_l_three_gap", "te_pa_cm_l_sh_gap", "te_pa_cm_l_sh2_gap")
+        # an organization: te_pa_cm_pick writes share 1 and no second or third part for every spender, and its line
+        # carries no split (te_pa_cm_line drops the fields and writes them only where te_pa_cm_n2 > 0)
+        org = {"te_pa_cm_sh": 1, "te_pa_cm_sh2": 0, "te_pa_cm_sh3": 0, "te_pa_cm_n2": 0, "te_pa_cm_n3": 0}
+        for name in gaps:
+            with self.subTest(organization=name):
+                self.assertEqual(gap(name, {}, org), 0)
+        # a firm: the same split rewrites its line, another writes a new one
+        firm = {"te_pa_cm_sh": 0.5, "te_pa_cm_sh2": 0.25, "te_pa_cm_sh3": 0.25, "te_pa_cm_n2": 3, "te_pa_cm_n3": 7}
+        same = {"te_pa_l_ig2": 3, "te_pa_l_ig3": 7, "te_pa_l_sh": 0.5, "te_pa_l_sh2": 0.25}
+        self.assertEqual([gap(name, same, firm) for name in gaps], [0, 0, 0, 0])
+        self.assertNotEqual([gap(name, {**same, "te_pa_l_ig2": 4}, firm) for name in gaps], [0, 0, 0, 0])
+        self.assertNotEqual([gap(name, {}, firm) for name in gaps], [0, 0, 0, 0])
+        line = block(POLITICS_EFFECTS, "te_pa_cm_line")
+        self.assertIn("limit = { scope:te_pa_cm_line_firm = { var:te_pa_cm_n2 > 0 } }", line)
+        self.assertIn("else = {\n\t\tscope:te_pa_home = { te_pa_ledger_add_replacing = { VERB = $VERB$ KNOWN = $KNOWN$ } }",
+                      line)
 
     def test_the_lines_text(self):
         keys = loc()

@@ -1705,6 +1705,199 @@ def ledger_compare_findings(root, texts: dict | None = None) -> list:
     return list({f.key: f for f in found}.values())
 
 
+# A ledger line's actor against the other side's kind (#2321). ledger_compare_findings asks that a line's kind be tested
+# before its actor is compared; that is not enough where the other side may hold either kind: te_pa_cm_line_prev kept
+# movement actors' lines out and then compared every firm's line with the spender, a political movement since an
+# organization's Campaign, and the engine logged a type error at each. Here each condition that must hold before the
+# comparison (the walk's limit up to it, and the limits of the if, else_if and else blocks around the walk) narrows the
+# pairs (the line's kind, the other side's kind), 'f' a firm and 'm' a movement actor, that can reach it, and neither
+# mixed pair may. A condition is read as two sets, the pairs for which it can be true and those for which it can be
+# false, so a NOT or an else is read soundly.
+_PAIR_ALL = frozenset((line, other) for line in "fm" for other in "fm")
+_PAIR_MIXED = frozenset({("f", "m"), ("m", "f")})
+_PAIR_NONE = (_PAIR_ALL, _PAIR_ALL)                  # a condition that tests neither kind
+_PAIR_CONTROL = {"if", "else_if", "else", "AND", "OR", "NOT", "NOR", "NAND", "while", "trigger", "effect"}
+_PAIR_WALK_KEYS = {"variable", "limit", "count", "percent", "order_by", "position", "min", "max", "check_range_bounds"}
+_PAIR_LIST_WALK = re.compile(r"^(every|ordered|any|random)_in_list$")
+
+
+def _pair_side(side: str, kind: str) -> tuple:
+    """An exact test that the line ("line") or the other side ("other") is of kind 'f' or 'm': (can be true, can be
+    false)."""
+    yes = frozenset(p for p in _PAIR_ALL if p[0 if side == "line" else 1] == kind)
+    return yes, _PAIR_ALL - yes
+
+
+def _pair_ref(word: str, root_is_this: bool) -> str:
+    """A reference as a path from the definition's own scope ("" itself): root.var:x is var:x where root is the
+    definition's own scope (a script value's); a saved scope stands alone."""
+    word = word.strip()
+    if root_is_this and word.startswith("root."):
+        return word[5:]
+    if root_is_this and word == "root":
+        return ""
+    return word
+
+
+def _pair_cond(node: Node, other: str, path, rit: bool) -> tuple:
+    """(can be true, can be false) of a condition, for the other side at path `other`, the condition at scope `path`
+    (None where unknown)."""
+    k, v, op = node.key, node.val, node.op
+    if k == "var:te_pa_l_akind" and op in ("=", "?=") and v == "2":
+        return _pair_side("line", "m")
+    if k == "has_variable" and v == "te_pa_l_akind":
+        return _pair_side("line", "m")
+    if k == "te_pa_l_is_ma_value" and isinstance(v, str):
+        if (op == ">" and v == "0") or (op in ("=", "?=", ">=") and v == "1"):
+            return _pair_side("line", "m")
+        if (op in ("=", "?=", "<=") and v == "0") or (op == "<" and v == "1"):
+            return _pair_side("line", "f")
+    if k == "var:te_pa_l_verb" and op in ("=", "?=") and isinstance(v, str) and NUM.match(v):
+        n = int(float(v))
+        # true only on a line of the kind that writes the verb; false on either
+        if n >= 300:
+            return _pair_side("line", "m")[0], _PAIR_ALL
+        if n not in SHARED_VERBS:
+            return _pair_side("line", "f")[0], _PAIR_ALL
+    if k == GATE and v in ("yes", "no") and path is not None and path == other:
+        return _pair_side("other", "m" if v == "yes" else "f")
+    if isinstance(v, list):
+        if k in ("AND", "limit"):
+            return _pair_conj(v, other, path, rit)
+        if k == "OR":
+            t, f = frozenset(), _PAIR_ALL
+            for c in v:
+                ct, cf = _pair_cond(c, other, path, rit)
+                t, f = t | ct, f & cf
+            return t, f
+        if k == "NOR":
+            t, f = _pair_cond(Node("OR", "=", v), other, path, rit)
+            return f, t
+        if k in ("NOT", "NAND"):
+            t, f = _pair_conj(v, other, path, rit)
+            return f, t
+        if k and op in ("=", "?=") and _REF.match(k) and _pair_into(k, path, rit) == other:
+            # `scope:x = { te_pa_is_ma = yes }`: a test of the other side's own kind
+            return _pair_conj(v, other, other, rit)
+    return _PAIR_NONE
+
+
+def _pair_conj(nodes, other: str, path, rit: bool) -> tuple:
+    t, f = _PAIR_ALL, frozenset()
+    for c in nodes or []:
+        ct, cf = _pair_cond(c, other, path, rit)
+        t, f = t & ct, f | cf
+    return t, f
+
+
+def _pair_cmp_other(node: Node):
+    """The other side of a comparison of a line's actor (`var:te_pa_l_actor ?= X` or `X = var:te_pa_l_actor`)."""
+    if node.op not in ("=", "?=") or not isinstance(node.val, str):
+        return None
+    if node.key == "var:te_pa_l_actor" and _REF.match(node.val):
+        return node.val
+    if node.val == "var:te_pa_l_actor" and node.key and _REF.match(node.key):
+        return node.key
+    return None
+
+
+def _pair_into(key: str, path, rit: bool):
+    """The scope path inside a block keyed `key` that changes scope (None where it cannot be followed)."""
+    ref = _pair_ref(key, rit)
+    if ref.startswith("scope:") or ref == "":
+        return ref
+    if path is None or ref.startswith(("root", "prev", "this")):
+        return None
+    return f"{path}.{ref}" if path else ref
+
+
+class _PairWalk:
+    """One definition's walks over the ledger, each comparison of a line's actor checked against what must hold
+    before it. outer: the (limit nodes, their path, True for an else's reading of them as false) around this point."""
+
+    def __init__(self, ref_kinds: dict, where: str, rel: str, rit: bool, found: list):
+        self.ref_kinds, self.where, self.rel, self.rit, self.found = ref_kinds, where, rel, rit, found
+
+    def walk(self, nodes, path, outer: list):
+        chain: list = []                          # the limits of the if/else_if chain this block is in
+        for n in nodes or []:
+            if not isinstance(n.val, list):
+                chain = []
+                continue
+            limit = next((c for c in n.val if c.key == "limit" and isinstance(c.val, list)), None)
+            rest = [c for c in n.val if c is not limit]
+            if n.key in ("if", "else_if"):
+                if n.key == "if":
+                    chain = []
+                lim = (limit.val if limit else [], path)
+                self.walk(rest, path, outer + [(*c, True) for c in chain] + [(*lim, False)])
+                chain.append(lim)
+                continue
+            if n.key == "else":
+                self.walk(n.val, path, outer + [(*c, True) for c in chain])
+                chain = []
+                continue
+            chain = []
+            lname = next((c.val for c in n.val if c.key == "variable" and isinstance(c.val, str)), None)
+            if n.key and _PAIR_LIST_WALK.match(n.key) and lname in LEDGER_LISTS:
+                conds = limit.val if limit else ([c for c in n.val if c.key not in _PAIR_WALK_KEYS]
+                                                 if n.key == "any_in_list" else [])
+                self.check(conds, outer)
+                self.walk(rest, None, outer)
+            elif n.key in _PAIR_CONTROL or n.key == "limit":
+                self.walk(n.val, path, outer)
+            elif n.key and (_REF.match(n.key) or n.key in ("owner", "root")):
+                self.walk(n.val, _pair_into(n.key, path, self.rit), outer)
+            else:
+                self.walk(n.val, None, outer)
+
+    def check(self, conds, outer):
+        for i, c in enumerate(conds):
+            other = _pair_cmp_other(c)
+            if other is None:
+                continue
+            o = _pair_ref(other, self.rit)
+            kind = _ref_kind(other, "", self.ref_kinds, {})
+            allowed = {"company": _pair_side("other", "f")[0], "movement": _pair_side("other", "m")[0]}.get(
+                kind, _PAIR_ALL)
+            for lim, lpath, as_false in outer:
+                t, f = _pair_conj(lim, o, lpath, self.rit)
+                allowed &= f if as_false else t
+            allowed &= _pair_conj(conds[:i], o, None, self.rit)[0]
+            if allowed & _PAIR_MIXED:
+                mixed = " and ".join(f"a {'firm' if a == 'f' else 'movement actor'}'s line with a "
+                                     f"{'firm' if b == 'f' else 'movement actor'}"
+                                     for a, b in sorted(allowed & _PAIR_MIXED))
+                self.found.append(Finding(
+                    "kind_pair", f"var:te_pa_l_actor = {other}", self.where, (self.rel, self.where),
+                    f"{other} ({kind or 'not in the kind table'}) can be compared as {mixed}: test the line's kind and "
+                    "the other side's together before the comparison (te_pa_ledger_add_replacing's OR of two ANDs)"))
+
+
+def ledger_pair_findings(root, ref_kinds: dict, texts: dict | None = None) -> list:
+    """Each comparison of a ledger line's actor (var:te_pa_l_actor) in a walk over te_pa_ledger or te_pa_ledger_view
+    that can run with the line and the other side of different kinds is a Finding of kind "kind_pair" (#2321). The
+    other side's kind is ref_kinds' (test_pa_actor_reach.py's kind table: "company", "movement", or "either", which
+    anything the table lacks is taken to be), narrowed by the walk's limit before the comparison and the limits of the
+    if, else_if and else blocks around the walk: te_pa_is_ma on the other side (inside its own scope block, or bare
+    where the block's scope is that side), and te_pa_l_akind, te_pa_l_is_ma_value or a verb only one kind writes on the
+    line. texts: {path relative to root: text} to read instead of the files (a test plants one)."""
+    root = Path(root)
+    if texts is None:
+        texts = {}
+        for folder in ("scripted_effects", "scripted_triggers", "script_values", "customizable_localization"):
+            for p in sorted((root / "common" / folder).glob("*.txt")):
+                texts[str(p.relative_to(root))] = p.read_text(encoding="utf-8-sig", errors="replace")
+    found: list = []
+    for rel, raw in sorted(texts.items()):
+        if "te_pa_l_actor" not in raw:
+            continue
+        rit = "script_values" in rel                # a script value's root is its own scope
+        for d in _nodes(_PARSER.parse_object(_PARSER.tokenize("{" + raw + "}"))[0]):
+            if d.key and isinstance(d.val, list):
+                _PairWalk(ref_kinds, d.key, rel, rit, found).walk(d.val, "", [])
+    return list({f.key: f for f in found}.values())
+
 # ---------------------------------------------------------------------------------------------------------------
 # The kind table (S3's review; the chassis S4): a comparison of a reference that may hold a movement actor with one
 # that holds a firm logs a script error at each evaluation where the two differ in type
@@ -1918,6 +2111,7 @@ def main(argv=None) -> int:
     findings = (reach_findings(m, t.MA_ROOTS) + check_walk_table(m, t.WALKS) + firm_side_findings(m)
                 + text_findings(m, t.MA_ROOTS, t.MA_GUI_ROOTS) + gui_company_reads(m, t.MA_GUI_ROOTS)
                 + ledger_compare_findings(m.root)
+                + ledger_pair_findings(m.root, t.REF_KINDS)
                 + record_field_findings(m, t.MA_ROOTS, *t.ma_field_lists())
                 + actor_store_findings(m, t.MA_ROOTS, t.REF_KINDS)
                 + kind_compare_table_findings(m, t.MA_ROOTS, t.REF_KINDS))

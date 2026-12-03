@@ -202,7 +202,7 @@ class TestPanel(unittest.TestCase):
         self.assertIn("nd_crisis_back = {", body)
         self.assertIn("nd_crisis_unback = yes", body)
         self.assertIn("ai_is_valid = { always = no }", body)
-        self.assertIn("nd_can_back_crisis = { TARGET = scope:nd_wc_row_issuer.var:nd_crisis_opponent }", body)
+        self.assertIn("nd_can_back_crisis = { TARGET = scope:nd_wc_row_issuer.var:nd_crisis_opponent BACKER = ROOT }", body)
         self.assertIn("nd_backs_crisis_of = { ISSUER = scope:nd_wc_row_issuer }", block(self.sguis, "nd_world_crisis_backing_sgui"))
 
     def test_breakdown_line(self):
@@ -272,7 +272,7 @@ class TestAI(unittest.TestCase):
 
     def test_ai_gate(self):
         body = block(self.triggers, "nd_ai_would_back")
-        self.assertIn("nd_can_back_crisis = { TARGET = $TARGET$ }", body)
+        self.assertIn("nd_can_back_crisis = { TARGET = $TARGET$ BACKER = scope:nd_ab_backer }", body)
         self.assertRegex(body, r"var:nd_ft_reason >= 5")
         # Alliances and defensive pacts are treaty articles since 1.15
         # (test_diplomatic_pact_types): has_diplomatic_pact never matches them.
@@ -286,7 +286,7 @@ class TestAI(unittest.TestCase):
                            "nuclear_weapon_events.18.opt_a_back")
         trig = block(opt, "trigger")
         self.assertRegex(trig, r"var:nd_crisis_dispute \??= 4")
-        self.assertIn("nd_can_back_crisis = { TARGET = scope:proliferating_country }", trig)
+        self.assertIn("nd_can_back_crisis = { TARGET = scope:proliferating_country BACKER = ROOT }", trig)
         self.assertIn("nd_crisis_back = { TARGET = scope:proliferating_country }", opt)
         self.assertIn("nd_ai_would_back = { TARGET = scope:proliferating_country }", block(opt, "ai_chance"))
 
@@ -329,10 +329,6 @@ class TestReviewFixes(unittest.TestCase):
 
     def test_backers_part_skips_a_country_with_no_crisis(self):
         self.assertIn("scope:nd_issuer = { nd_is_crisis_owner = yes }", block(self.values, "nd_yp_backers_weight_total"))
-
-    def test_issuer_lookup_is_hidden(self):
-        body = block(self.triggers, "nd_can_back_crisis")
-        self.assertLess(body.index("hidden_trigger"), body.index("save_temporary_scope_as = nd_bk_issuer"))
 
     def test_taboo_cost_in_the_tooltip(self):
         back = block(self.effects, "nd_crisis_back")

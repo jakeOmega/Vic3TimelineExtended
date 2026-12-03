@@ -37015,6 +37015,30 @@
   "en": " The $rule_te_small_economy_construction_rule$ game rule has been changed since the last yearly update, and its new setting applies from the next one.",
   "ru": " Игровое правило «$rule_te_small_economy_construction_rule$» изменено с последнего годового обновления, и его новая настройка применяется со следующего."
  },
+ "te_nation_gdpg_fewer": {
+  "en": "Show Fewer",
+  "ru": "Показать меньше"
+ },
+ "te_nation_gdpg_more": {
+  "en": "Show All",
+  "ru": "Показать все"
+ },
+ "te_nation_gdpg_none": {
+  "en": "Counted once a month for a player's country. The first count is due within the month.",
+  "ru": "Подсчитывается раз в месяц для страны игрока. Первый подсчёт — в течение месяца."
+ },
+ "te_nation_gdpg_row_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_gdpg_g').GetGoods.GetNameNoIcon]#!\\n$TOOLTIP_DELIMITER$\\n@money!#v [ScriptContainer.GetVariableValue('te_gdpg_v')|D]#! a week, #v [ScriptContainer.GetVariableValue('te_gdpg_share')|%0]#! of the country's output.",
+  "ru": "#header [ScriptContainer.MakeScope.Var('te_gdpg_g').GetGoods.GetNameNoIcon]#!\\n$TOOLTIP_DELIMITER$\\n@money!#v [ScriptContainer.GetVariableValue('te_gdpg_v')|D]#! в неделю, #v [ScriptContainer.GetVariableValue('te_gdpg_share')|%0]#! выпуска страны."
+ },
+ "te_nation_gdpg_total_row": {
+  "en": "Output: @money!#v [Country.MakeScope.ScriptValue('te_gdpg_total_disp')|D]#! a week",
+  "ru": "Выпуск: @money!#v [Country.MakeScope.ScriptValue('te_gdpg_total_disp')|D]#! в неделю"
+ },
+ "te_nation_gdpg_total_row_tt": {
+  "en": "The value of a week's output of every good the country makes: each state's production at that state's price, added up. Counted once a month.",
+  "ru": "Стоимость недельного выпуска всех товаров, которые производит страна: производство каждой области по цене этой области, в сумме. Подсчитывается раз в месяц."
+ },
  "te_nation_grp_acceptance": {
   "en": "Acceptance and Assimilation",
   "ru": "Принятие и ассимиляция"
@@ -37091,6 +37115,10 @@
   "en": "A rich country needs more construction for each building and each level of upkeep once few of its workers are idle, so it can't outbuild its population, and a poor one catches up. The scaling is set each year from GDP per capita and the share of the workforce that are peasants or unemployed, and multiplies with the other construction-cost modifiers.",
   "ru": "Богатой стране требуется больше строительства на каждое здание и каждый уровень содержания, когда немногие её работники простаивают, поэтому она не может строить быстрее, чем растёт её население, а бедная страна догоняет. Масштабирование устанавливается раз в год по ВВП на душу населения и доле рабочей силы, которая состоит из крестьян или безработных, и умножается на остальные модификаторы стоимости строительства."
  },
+ "te_nation_how_gdp": {
+  "en": "The state panel's $GDP_SHORT$ hover lists what a week's output of each good is worth in that state. This section adds those figures up over every state the country owns, largest first, with each good's share of the total and a bar against the largest. A state's production is valued at its own price, so a figure can differ from the sum of the hovers. The total is not a week's GDP: in the hover, too, a state's goods can add up to more than its part of GDP. It is counted once a month, for players' countries only, so National Info shows it for another country only while a player holds it.",
+  "ru": "Всплывающая подсказка к $GDP_SHORT$ на панели области показывает, сколько стоит недельный выпуск каждого товара в этой области. Этот раздел складывает эти значения по всем областям страны, от большего к меньшему, с долей каждого товара в сумме и полосой относительно наибольшего. Производство области оценивается по её собственной цене, поэтому значение может отличаться от суммы подсказок. Сумма — это не недельный ВВП: и в подсказке товары области могут в сумме давать больше, чем её доля в ВВП. Подсчёт идёт раз в месяц и только для стран игроков, поэтому «Национальная информация» показывает раздел для другой страны, только пока ею управляет игрок."
+ },
  "te_nation_how_header": {
   "en": "How the Nation Works",
   "ru": "Как работает нация"
@@ -37118,6 +37146,10 @@
  "te_nation_how_sub_construction": {
   "en": "Construction Cost",
   "ru": "Стоимость строительства"
+ },
+ "te_nation_how_sub_gdp": {
+  "en": "GDP by Good",
+  "ru": "ВВП по товарам"
  },
  "te_nation_how_sub_rows": {
   "en": "Reading the Rows",
@@ -37314,6 +37346,10 @@
  "te_nation_sec_economy": {
   "en": "Economy",
   "ru": "Экономика"
+ },
+ "te_nation_sec_gdp": {
+  "en": "GDP by Good",
+  "ru": "ВВП по товарам"
  },
  "te_nation_sec_governance": {
   "en": "Governance",

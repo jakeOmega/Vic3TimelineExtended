@@ -4624,6 +4624,12 @@ ICONS.update({
                    "marks": [{"draw": "disc", "colour": "red", "under": True, "at": (0.5, 0.5), "scale": 1.0},
                              {"icon": f"{_GI}/generic_icons/warning.dds", "at": (0.74, 0.74), "scale": 0.5}],
                    "now": f"{_GI}/diplomatic_action_icons/nd_nuclear_ultimatum_action.dds"},
+        # The two crisis alerts' (#2322; common/alert_types/te_system_alerts.txt, wired by hand): crisis without its
+        # disc. The top bar draws an alert's icon over a disc tinted by the alert's colour, and crisis's own red disc
+        # hid the yellow one's. The warning mark tells it from warheads, the exchange alert's.
+        "crisis_alert": {"from": "nuclear_part/warhead", "base": {"scale": 0.78, "at": (0.5, 0.5)},
+                         "marks": [{"icon": f"{_GI}/generic_icons/warning.dds", "at": (0.74, 0.74), "scale": 0.5}],
+                         "now": f"{_GI}/nuclear_icons/crisis.dds"},
         # Doctrine: the warhead with what it answers to.
         "doctrine_nfu": {"from": "nuclear_part/warhead", "base": {"scale": 0.62, "at": (0.5, 0.48)},
                          "marks": [{"draw": "shield", "colour": "gold", "filled": True, "under": True,

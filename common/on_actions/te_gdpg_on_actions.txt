@@ -1,0 +1,36 @@
+﻿# The Nation tab's GDP by Good (common/scripted_effects/te_gdpg_effects.txt): a player's
+# country recounts every month; a country no longer a player's drops its count. The first
+# count comes a week after the lobby (te_nation.2).
+on_monthly_pulse_country = {
+	on_actions = {
+		te_gdpg_monthly_on_action
+	}
+}
+
+te_gdpg_monthly_on_action = {
+	effect = {
+		if = {
+			limit = { is_player = yes }
+			te_gdpg_refresh = yes
+		}
+		else_if = {
+			limit = { has_variable_list = te_gdpg_all }
+			te_gdpg_clear = yes
+		}
+	}
+}
+
+on_game_started_after_lobby = {
+	on_actions = {
+		te_gdpg_seed_on_action
+	}
+}
+
+te_gdpg_seed_on_action = {
+	effect = {
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = te_nation.2 days = 7 }
+		}
+	}
+}

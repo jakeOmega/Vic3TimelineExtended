@@ -27,3 +27,18 @@ te_nation.1 = {
 		te_nation_refresh_source_flags = yes
 	}
 }
+
+# The Nation tab's GDP by Good (te_gdpg_refresh, common/scripted_effects/
+# te_gdpg_effects.txt): a player's country's first count, raised a week after
+# the lobby by te_gdpg_seed_on_action (common/on_actions/te_gdpg_on_actions.txt),
+# once the markets have run a week, so the tab doesn't wait for the country's
+# first monthly pulse. Firing it again (console: event te_nation.2) only counts
+# early.
+te_nation.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_gdpg_refresh = yes
+	}
+}

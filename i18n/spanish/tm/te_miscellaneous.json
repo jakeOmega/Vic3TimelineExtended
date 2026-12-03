@@ -37071,6 +37071,30 @@
   "en": " The $rule_te_small_economy_construction_rule$ game rule has been changed since the last yearly update, and its new setting applies from the next one.",
   "es": " La regla de juego $rule_te_small_economy_construction_rule$ se ha cambiado desde la última actualización anual, y su nuevo ajuste se aplica a partir de la siguiente."
  },
+ "te_nation_gdpg_fewer": {
+  "en": "Show Fewer",
+  "es": "Mostrar menos"
+ },
+ "te_nation_gdpg_more": {
+  "en": "Show All",
+  "es": "Mostrar todos"
+ },
+ "te_nation_gdpg_none": {
+  "en": "Counted once a month for a player's country. The first count is due within the month.",
+  "es": "Se calcula una vez al mes para el país de un jugador. El primer cálculo se hará en el plazo de un mes."
+ },
+ "te_nation_gdpg_row_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_gdpg_g').GetGoods.GetNameNoIcon]#!\\n$TOOLTIP_DELIMITER$\\n@money!#v [ScriptContainer.GetVariableValue('te_gdpg_v')|D]#! a week, #v [ScriptContainer.GetVariableValue('te_gdpg_share')|%0]#! of the country's output.",
+  "es": "#header [ScriptContainer.MakeScope.Var('te_gdpg_g').GetGoods.GetNameNoIcon]#!\\n$TOOLTIP_DELIMITER$\\n@money!#v [ScriptContainer.GetVariableValue('te_gdpg_v')|D]#! a la semana, el #v [ScriptContainer.GetVariableValue('te_gdpg_share')|%0]#! de la producción del país."
+ },
+ "te_nation_gdpg_total_row": {
+  "en": "Output: @money!#v [Country.MakeScope.ScriptValue('te_gdpg_total_disp')|D]#! a week",
+  "es": "Producción: @money!#v [Country.MakeScope.ScriptValue('te_gdpg_total_disp')|D]#! a la semana"
+ },
+ "te_nation_gdpg_total_row_tt": {
+  "en": "The value of a week's output of every good the country makes: each state's production at that state's price, added up. Counted once a month.",
+  "es": "El valor de la producción semanal de cada bien que fabrica el país: la producción de cada estado al precio de ese estado, sumada. Se calcula una vez al mes."
+ },
  "te_nation_grp_acceptance": {
   "en": "Acceptance and Assimilation",
   "es": "Aceptación y asimilación"
@@ -37147,6 +37171,10 @@
   "en": "A rich country needs more construction for each building and each level of upkeep once few of its workers are idle, so it can't outbuild its population, and a poor one catches up. The scaling is set each year from GDP per capita and the share of the workforce that are peasants or unemployed, and multiplies with the other construction-cost modifiers.",
   "es": "Un país rico necesita más construcción por cada edificio y cada nivel de mantenimiento cuando pocos de sus trabajadores están ociosos, de modo que no puede construir por encima de su población, y uno pobre se pone al día. El escalado se fija cada año a partir del PIB per cápita y de la proporción de la mano de obra que son campesinos o desempleados, y se multiplica con los demás modificadores de coste de construcción."
  },
+ "te_nation_how_gdp": {
+  "en": "The state panel's $GDP_SHORT$ hover lists what a week's output of each good is worth in that state. This section adds those figures up over every state the country owns, largest first, with each good's share of the total and a bar against the largest. A state's production is valued at its own price, so a figure can differ from the sum of the hovers. The total is not a week's GDP: in the hover, too, a state's goods can add up to more than its part of GDP. It is counted once a month, for players' countries only, so National Info shows it for another country only while a player holds it.",
+  "es": "La descripción emergente del $GDP_SHORT$ en el panel Estado indica cuánto vale la producción semanal de cada bien en ese estado. Esta sección suma esas cifras en todos los estados del país, de mayor a menor, con la parte del total de cada bien y una barra frente al mayor. La producción de un estado se valora a su propio precio, así que una cifra puede diferir de la suma de las descripciones emergentes. El total no es el PIB de una semana: también en la descripción emergente, los bienes de un estado pueden sumar más que su parte del PIB. Se calcula una vez al mes y solo para los países de los jugadores, así que Información nacional solo muestra la sección para otro país mientras lo juegue un jugador."
+ },
  "te_nation_how_header": {
   "en": "How the Nation Works",
   "es": "Cómo funciona la nación"
@@ -37174,6 +37202,10 @@
  "te_nation_how_sub_construction": {
   "en": "Construction Cost",
   "es": "Coste de construcción"
+ },
+ "te_nation_how_sub_gdp": {
+  "en": "GDP by Good",
+  "es": "PIB por bienes"
  },
  "te_nation_how_sub_rows": {
   "en": "Reading the Rows",
@@ -37374,6 +37406,10 @@
  "te_nation_sec_economy": {
   "en": "Economy",
   "es": "Economía"
+ },
+ "te_nation_sec_gdp": {
+  "en": "GDP by Good",
+  "es": "PIB por bienes"
  },
  "te_nation_sec_governance": {
   "en": "Governance",

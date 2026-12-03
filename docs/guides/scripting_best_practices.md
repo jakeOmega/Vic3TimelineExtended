@@ -2379,6 +2379,16 @@ The guard rests on the same rule as the parameter-preview gotcha below (§ "`$D$
 
 A saved scope is no such fence. The walk writes no variable, but `save_scope_as = x` on the current scope followed by `limit = { exists = scope:x }` let it through, so it must save a scope it can resolve. `nd_dispatch_strategic_strike` was fenced that way. While `nuclear_incident.50` sat open, the walk of its first-use option's `hidden_effect` went on into `nuclear_first_strike` and evaluated the `random_list` weights there. Both weights read `scope:target_state`, saved inside an `ordered_scope_state`, and both logged `Value of wrong type in '<file>:<weight line>'. Got value of type 'none'`: 1,606 lines in 16 seconds (2026-10-25). So the walk evidently enters that iterator with no state. Both dispatchers (strategic and tactical) now use the variable marker. `nd_crisis_close` kept the same fence, and a comment above `nd_crisis_open` still said the walk doesn't run `save_scope_as`. On 2026-11-06, while `nuclear_crisis.2` sat open, the walk of its Let It Go option went into the close and logged `Failed to fetch variable for 'nd_crisis_outcome_now'` and its two companion lines at every read of the outcome it had just "set", 6,725 `error.log` lines in two seconds. The October archives already held the same errors. Both effects now use the marker. When this section rules a pattern out, search for its other uses the same day. A scope saved inside `create_container` is different: the walk creates no container, so the scope stays unset and an `exists` guard on it holds (`nd_ledger_create`).
 
+## A Temporary Scope Saved Inside `hidden_trigger` Is Gone When the Engine Builds the Trigger's Tooltip
+
+A trigger is read twice for a greyed button: once plainly, for `enabled` (`ScriptedGui.IsValid`), and again, line by line, to build its tooltip (`IsValidTooltip`; presumably a decision's or a scripted button's `possible` the same way, which nobody has looked at). A `save_temporary_scope_as` inside a `hidden_trigger` runs in the first read and not in the second. Either the tooltip's pass skips `hidden_trigger` or it keeps nothing saved there; the advice is the same. This is the reverse of an effect's tooltip walk, which goes through `hidden_effect` (§ "Saved Scopes vs Variables in Localization").
+
+Seen in game on 2026-12-02 (vanilla 1.15.3, QA harness run `20261203T020753Z`). `nd_can_back_crisis` saved the backer (`nd_bk_backer`) and the issuer (`nd_bk_issuer`) inside a `hidden_trigger` and read them in the `custom_tooltip` clauses below it. While the cursor rested on World Crises' Back button, `error.log` gained four lines a frame: `Undefined event target 'nd_bk_backer'`, `Event target link 'scope' returned an unset scope`, and `is_direct_subject_of trigger [ Invalid Country! ]` twice. That came to 27,089 lines in 148 seconds, and none with the cursor anywhere else. The tooltip listed "They are under a nuclear threat from another country" (`exists = scope:nd_bk_issuer`) as unmet although it was met, the three clauses behind `trigger_if = { limit = { exists = scope:nd_bk_issuer } … }` passed without being judged, and so did the protector clause, whose two reads of `scope:nd_bk_backer` errored to false inside a `NOT`. The tooltip draws only the lines that fail, so a clause that passes unjudged is simply missing from it. The button itself was right. An emulation of the same shape, read at a breakpoint in the same run, shows both passes at once: the read's value was yes, and the description the debugger then built listed its lines as failing and logged `Undefined event target 'iss'` for the scope the first pass had used.
+
+Make every clause a tooltip shows stand on its own. Pass in what the clauses need (`nd_can_back_crisis = { TARGET = … BACKER = ROOT }`), and reach a related country through a link from it in each clause that needs it: `$TARGET$ = { var:nd_crisis_opponent ?= { … } }`, or `$TARGET$.var:nd_crisis_id` on the right of a comparison. Keep such a chain to two `var:` links after the argument is pasted in: the mod and the base game have two (`scope:actor.var:un_mandate_current.var:un_mnd_target`), and nothing has three. A test the tooltip should not list still goes in `hidden_trigger`; a save the clauses read does not.
+
+Not verified: whether a `save_temporary_scope_as` placed outside `hidden_trigger`, before the `custom_tooltip` that reads it, survives the tooltip's pass. Vanilla does it (`abdicate_monarch`'s `possible` saves `most_desired_law` as `revolutionary_law` before the `custom_tooltip` that reads it, `common/character_interactions/00_character_interactions.txt`), and so do `nd_plan_can_set_leadership` and `te_pa_fv_can_inv_line`, but none of these has been read in this mod's game. Don't build a new gate on it. A helper that saves and reads its own scope inside one `custom_tooltip` clause (the dispute helpers, `nd_is_guaranteed_by_treaty`) is expected to work, since the engine reads a `custom_tooltip` block as a whole (§ "Guard Scope References in Triggers"). The same run supports it for three of them: the quarrel line was judged in the tooltip's pass for those 148 seconds by a country with 16 subjects under its umbrella, which takes it through `nd_dispute_guarantee_against` (`nd_dg_self`), `nd_dispute_peacetime_strike_by` (`nd_dps_self`) and `nd_under_an_umbrella` (`nd_ua_self`), and `error.log` has no line naming any of the three. `nd_guarantee_ben3`, `nd_dp_self`, `nd_dd_self` and `nd_uw_self` are still unseen. `test_nuclear_back_tooltip_scopes.py`'s `hidden_saved_scope_reads` checks one block for the shape. A sweep of `common/` and `events/` on 2026-12-02 found no other `hidden_trigger` that saves a scope. #2323 proposes an audit.
+
 ## A Scripted GUI's Effect Changes Nothing When Its Change Would Be Nothing: a Right-Click May Not Respect `enabled`
 
 A button greyed by `enabled = "[ScriptedGui.IsValid( ... op A ... )]"` is greyed for the left click's op. Its `onrightclick` (or a `click_modifiers` entry) running op B has no validity check of its own, and it is unverified whether the engine fires `onrightclick` on a disabled button, or whether `Execute` re-checks `is_valid` first. So write the effect so that a call whose change would be zero does nothing at all: clamp the step first, then do the side effects (switching a mode off, recording a move, re-running a forecast) only when the value actually changes. The Extraplanetary Base's `sr_ebase_assign_sgui` switched the checkbox off before it clamped ±25, so a right-click on a greyed + would have switched the checkbox off and changed nothing else; `render_assign` in `gen_ebase.py` now works out the new target first (ground types final review S3, 2026-11-21). The precedent for `onrightclick` with an `op` scope is the tax workbench's steppers (`te_tax_workbench_widget.gui`).
@@ -6403,8 +6413,8 @@ what it can't take on to the states after it.
 
 The round alerts above the outliner ("Can Establish a new Company", "No Active Research") and the lines inside the
 briefcase of important actions are vanilla's `common/alert_types/00_alert_types.txt`, and a mod can add its own:
-`script_context` (an engine list in the file's header, `player_country` for a country test), `texture` (any icon;
-vanilla's are 150 × 150 in `gfx/interface/icons/alert_icons/`), `valid` (a trigger in that scope), `open_panel =
+`script_context` (an engine list in the file's header, `player_country` for a country test), `texture` (one object on
+a transparent ground, next section; vanilla's are 150 × 150 in `gfx/interface/icons/alert_icons/`), `valid` (a trigger in that scope), `open_panel =
 <panel>|<tab>` or `open_popup`, `type = alert` (an icon of its own) or `important_action` /
 `angry_important_action` (inside the briefcase, angry first), `color = green | yellow | red`, and `alert_group`
 (`common/alert_groups/`) to fold several into one briefcase line. The text is `alert_<key>_name`, `_desc`, `_hint`
@@ -6444,6 +6454,22 @@ hook is its name in a button's `visible` and its `_action` text. Seen in game on
 20261130T223032Z): the names compare equal and the buttons take the click (`docs/testing/private-actors-playtest.md`
 items 330 and 331). While a popup is open, its click-outside backdrop covers the top bar, so a first click on an alert
 only closes the popup. `gui.log` held no "already registered" line for the redefined type: the proof is the behavior.
+
+## An Alert's Texture Must Be an Object on a Transparent Ground: the Engine Tints the Disc Behind It by the Alert's `color`
+
+Vanilla draws a round alert (`gui/topfrontend.gui`, "ALERT BUTTON") as a 70 px button: a grey disc
+(`alert_button_background_brighter.png`) tinted by the alert's `color` (`color = "[Alert.GetColor]"`, the defines'
+`ALERT_COLOR_GREEN`/`_YELLOW`/`_RED`), a brass rim (`alert_button_rim.png`), and the alert's `texture` over both at
+63 px, centred. The colour is only what shows round the icon. Vanilla's 48 alert textures are one object each on a
+transparent ground, clear at the corners and at most 0.31 opaque in the band past 0.84 of the half-side, where the disc
+ends and the rim begins. A texture opaque there hides the tint: the mod's Nuclear Crisis alert, `color = yellow`, drew as
+a red disc in game on 2026-12-02 (1.15.3, twice, once with the mod alone), because its icon, the Nuclear tab's
+`crisis.dds`, was a red disc with the bomb on it, and the red Urgent Nuclear Crisis drawing the same icon looked the
+same. The seabed alert's building picture would have drawn as a square over the button. So a panel icon drawn on a disc
+or a square of its own is no alert icon: give the alert the object alone (`nuclear_icons/crisis_alert.dds` is
+`crisis.dds` without its disc, #2322). `test_alert_textures.py` checks every texture in `common/alert_types/`, where
+the file is on disk. The fixed alerts' look is still to be seen in game (`docs/testing/top-bar-alerts-playtest.md`
+items 5, 6, 8 and 9).
 
 ## `start_privately_funded_building_construction` Takes a Literal Building and No Investor, and Queues Past the Engine's 1,000
 
@@ -6623,6 +6649,16 @@ a type. `pa_actor_reach.py`'s `ledger_compare_findings` (in `test_pa_actor_reach
 compares a line's actor before its kind or a firm-only verb, or its target before its verb. The lobby-appeasement
 wrapper's `THIS` (§ "`change_appeasement`'s `appeasement_special_events_*` Factor Names the Event, Not the Sign")
 was the same error.
+
+Where both sides can hold either type, a test of one side's kind is not enough: tie the two in one condition, as
+`te_pa_ledger_add_replacing` does (`OR = { AND = { var:te_pa_l_akind ?= 2 scope:te_pa_l_actor = { te_pa_is_ma = yes } }
+AND = { NOT = { has_variable = te_pa_l_akind } scope:te_pa_l_actor = { te_pa_is_ma = no } } }`). `te_pa_cm_line_prev`
+tested the line's kind alone (firms' lines only), and once an organization's Campaign spent through the firms' path
+the spender was a political movement: 33 lines (`left was 'company', right was 'political_movement'`) in 18 game
+months of a played 2003 game, one for each firm's line of the same verb and known flag in the ledger at each line an
+organization's spend wrote (#2321). `pa_actor_reach.py`'s `ledger_pair_findings` fails on a ledger walk whose conditions before the comparison
+(its limit, and the `if`, `else_if` and `else` blocks around it) let a firm's line meet a movement actor or the reverse,
+taking the other side's kind from the kind table in `test_pa_actor_reach.py`.
 
 ## `is_strongest_ig_in_government` Logs on a Group Outside Government: Test `is_in_government` First (Read in Game, 2026-12-02)
 
