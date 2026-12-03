@@ -9,8 +9,8 @@ target 'nd_bk_backer'", 27,089 lines in 148 seconds) and listed the met line
 "They are under a nuclear threat from another country" as unmet, while every
 clause guarded by `exists = scope:nd_bk_issuer` passed without being judged
 (QA run 20261203T020753Z, 1.15.3; #2320; scripting_best_practices.md § "A
-Temporary Scope Saved Inside hidden_trigger Is Gone When the Engine Builds the
-Trigger's Tooltip").
+Temporary Scope Saved Inside `hidden_trigger` Is Gone When the Engine Builds
+the Trigger's Tooltip").
 
 The trigger now takes the backer as `$BACKER$` and reaches the issuer through
 `$TARGET$`'s `nd_crisis_opponent` in each clause.

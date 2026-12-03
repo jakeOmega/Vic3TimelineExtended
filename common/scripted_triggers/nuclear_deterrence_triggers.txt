@@ -2297,7 +2297,8 @@ nd_backs_crisis_of = {
 # nd_crisis_opponent, read where each clause needs it. A scope saved inside a
 # hidden_trigger is not there when the engine builds the button's tooltip
 # (scripting_best_practices.md § "A Temporary Scope Saved Inside
-# hidden_trigger Is Gone When the Engine Builds the Trigger's Tooltip"; #2320).
+# `hidden_trigger` Is Gone When the Engine Builds the Trigger's Tooltip";
+# #2320).
 nd_can_back_crisis = {
 	custom_tooltip = {
 		text = nd_tt_need_arsenal
