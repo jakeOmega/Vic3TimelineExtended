@@ -11,7 +11,8 @@ square. Vanilla's 48 alert textures have clear corners and at most 0.31 of that 
 0.33.
 
 The check reads the file where it is on disk. CI's main job checks out no gfx/ (.github/workflows/ci.yml), so there it
-holds only that each texture is a tracked file; preflight on a full checkout runs the rest.
+holds only that each texture is a tracked file; preflight on a full checkout runs the rest. CI installs no Pillow
+either, so the tests that open or draw a picture skip there.
 """
 import os
 import re
@@ -20,7 +21,13 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+
+try:
+    from PIL import Image, ImageDraw
+except ImportError:  # CI installs numpy but not Pillow (.claude/rules/python.md)
+    Image = ImageDraw = None
+
+NEEDS_PIL = unittest.skipIf(Image is None, "needs Pillow, which CI does not install")
 
 ROOT = Path(__file__).resolve().parent
 ALERT_TYPES = ROOT / "common" / "alert_types"
@@ -64,7 +71,7 @@ def vanilla_root() -> Path | None:
     return game if game is not None and game.is_dir() else None
 
 
-def faults(im: Image.Image) -> list[str]:
+def faults(im) -> list[str]:
     """What keeps `im` from drawing as an object on the alert's tinted disc; empty when it does."""
     a = np.asarray(im.convert("RGBA"), np.float32)[..., 3] / 255
     h, w = a.shape
@@ -91,21 +98,25 @@ def _canvas(side=150):
 class FaultsTest(unittest.TestCase):
     """The check itself, on drawn shapes, so it runs where gfx/ is not checked out."""
 
+    @NEEDS_PIL
     def test_an_object_on_a_clear_ground_passes(self):
         im = _canvas()
         ImageDraw.Draw(im).ellipse([30, 20, 120, 130], fill=(150, 150, 150, 255))
         self.assertEqual(faults(im), [])
 
+    @NEEDS_PIL
     def test_a_filled_disc_fails(self):
         im = _canvas()
         ImageDraw.Draw(im).ellipse([0, 0, 149, 149], fill=(200, 40, 40, 255))
         self.assertEqual(len(faults(im)), 1)
         self.assertIn("edge band", faults(im)[0])
 
+    @NEEDS_PIL
     def test_a_square_picture_fails(self):
         im = Image.new("RGBA", (256, 256), (60, 80, 90, 255))
         self.assertEqual(len(faults(im)), 5)
 
+    @NEEDS_PIL
     def test_the_textures_that_hid_their_tint_fail(self):
         """crisis.dds (a red disc under the warhead) and building_ocean_mine.dds (a square picture), the alerts'
         textures until #2322, where they are on disk."""
@@ -145,6 +156,7 @@ class AlertTexturesTest(unittest.TestCase):
                     self.skipTest(f"{rel} is not the mod's, and there is no Victoria 3 install to look in")
                 self.assertTrue((game / rel).is_file(), f"{rel} is neither the mod's nor vanilla's")
 
+    @NEEDS_PIL
     def test_each_texture_is_an_object_on_a_transparent_ground(self):
         game = vanilla_root()
         for name, rel in self.textures.items():
