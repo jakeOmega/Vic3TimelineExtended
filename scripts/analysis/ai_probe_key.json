@@ -3175,6 +3175,12 @@
    "n_org_cn_sabotage",
    "n_org_cn_sabotage_s",
    "n_org_parallel_swept"
+  ],
+  "Z9": [
+   "n_org_deed",
+   "n_org_protect",
+   "n_org_deed_let",
+   "n_org_deed_answered"
   ]
  },
  "pa_goals": [
@@ -3269,7 +3275,11 @@
   "cn_boycott": 440,
   "cn_sabotage": 441,
   "cn_sabotage_s": 442,
-  "parallel_swept": 443
+  "parallel_swept": 443,
+  "deed": 450,
+  "protect": 451,
+  "deed_let": 452,
+  "deed_answered": 453
  },
  "pa_survival_line": 80,
  "pa_kinds": [
@@ -4356,6 +4366,22 @@
   "443": [
    "state",
    "has its parallel administration broken up by a Sweep"
+  ],
+  "450": [
+   "routine",
+   "attacks civilians in a state"
+  ],
+  "451": [
+   "state",
+   "has the state it attacked protected by the government"
+  ],
+  "452": [
+   "outcome",
+   "is let be: its attack on civilians goes unanswered"
+  ],
+  "453": [
+   "outcome",
+   "is answered for its attack on civilians"
   ]
  }
 }

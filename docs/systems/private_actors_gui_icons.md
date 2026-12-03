@@ -74,7 +74,7 @@ two on the expanded chip and the card, as the overview box's `icons` block once 
 
 ## Top-bar alerts
 
-Set in `common/alert_types/te_pa_alerts.txt`, 150 by 150 like vanilla's alert icons: the petitions' three since #2197 (§ Declared Moves), the organizations' two since #2255, and an organization's petition's two (organizations A2b).
+Set in `common/alert_types/te_pa_alerts.txt`, 150 by 150 like vanilla's alert icons: the petitions' three since #2197 (§ Declared Moves), the organizations' two since #2255, an organization's petition's two (organizations A2b), and the attack on civilians' window (organizations B2).
 
 | Alert | Key | Shows | Replaced |
 |---|---|---|---|
@@ -85,6 +85,7 @@ Set in `common/alert_types/te_pa_alerts.txt`, 150 by 150 like vanilla's alert ic
 | `te_pa_org_underground` (yellow): an organization of ours went underground in the last three months | `org_underground` | a black oil lantern, its shutter half closed, on a bundle of plain papers | `alert_icons/radicalized.dds` |
 | `te_pa_org_pt_pending` (yellow): an organization's petition before the government (organizations A2b) | `org_pt_pending` | derived, no render of its own: the open body's hall (`ohold_org`) with the firms' petition (`petition`) before it; the builder's interim picture, for the next icon review | `alert_icons/can_establish_company.dds` |
 | `te_pa_org_pt_due` (red): the organization's petition falls due with no posture set by hand | `org_pt_due` | derived: the hall with the firms' due hourglass (`move_due`) before it; interim, as above | `alert_icons/company_losing_prosperity.dds` |
+| `te_pa_org_deed` (red): an organization of ours attacked civilians, the six-month window running with nothing done (organizations B2) | `org_deed` | derived: the Under Arms alert's crossed rifles (`org_armed`) with the firms' due hourglass (`move_due`) before them, the clock running; no picture of the attack itself (the design's § 13.3 condition 5); interim, as above | `alert_icons/revolution.dds` |
 
 ## An organization's page
 

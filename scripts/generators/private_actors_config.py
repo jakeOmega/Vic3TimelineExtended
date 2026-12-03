@@ -165,10 +165,10 @@ MOVEMENT_MONEY_EXCLUDED = (
 # docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): a political movement of one of these types holds a
 # Private Actors record of its own (S4's attach). movement_labor since the organizations' slice A2b (the owner,
 # 2026-12-02: "Let's do it!"): a labor movement is represented by its Union in every country where it has formed; the
-# types of ORG_VANGUARD_B1 since slice B1. The
+# types of ORG_VANGUARD_B1 since slice B1, ORG_VANGUARD_B2's since B2. The
 # generated trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1
 # it takes every type the generator knows as well. Never a type of MA_NEVER_HOSTED (the state church's) or MA_HOST_WAITS
-# (the cultural majority's, slice B2), in play or in debug: the organizations design § 21.3 made MA_NEVER_HOSTED the
+# (empty since slice B2), in play or in debug: the organizations design § 21.3 made MA_NEVER_HOSTED the
 # hosting guard in place of the firms' movement-money list, MOVEMENT_MONEY_EXCLUDED. A type whose definition picks a
 # culture or a religion for each movement (culture_selection_trigger, religion_selection_trigger: the generator's
 # Plan.ma_keyed, read off the parsed types) can have more than one movement in a country, so it is hosted through the
@@ -176,14 +176,18 @@ MOVEMENT_MONEY_EXCLUDED = (
 # the mirror keyed by slot), never by its type key. The generator refuses a type here that te_pa_gen_ma_type_do does
 # not know.
 # Slice B1 (the organizations design § 18 B): the Vanguard or paramilitary's sixteen types, its Vanguard, Paramilitary
-# and Legitimist flavors; the cultural majority's Supremacist organization waits for slice B2, with the attack on
-# civilians it carries (§ 13.3, MA_HOST_WAITS).
+# and Legitimist flavors. Slice B2 hosts the seventeenth, the cultural majority's Supremacist organization, with the
+# attack on civilians it carries (§ 13.3, ORG_VANGUARD_B2).
 ORG_VANGUARD_B1: tuple = (
     "movement_socialist", "movement_communist", "movement_anarchist", "movement_nihilist",
     "movement_fascist", "movement_anti_communist", "movement_reactionary", "movement_pro_slavery",
     "movement_royalist_absolutist", "movement_legitimist", "movement_orleanist", "movement_bonapartist",
     "movement_carlist", "movement_miguelist", "movement_tokugawa_loyalist", "movement_meiji_restorationist",
 )
+# Slice B2 (§ 7.3, § 13.3): the cultural majority's organization, a Paramilitary of the Supremacist flavor. One a country
+# (its definition picks no culture for each movement), so hosted by type; it waited for the identity audit and for the
+# attack on civilians, whose downsides are built with it.
+ORG_VANGUARD_B2: tuple = ("movement_cultural_majority",)
 # Slice C (the organizations design § 18 C): the National organization's eleven types (§ 7.3). Five pick a culture or a
 # religion for each movement (Plan.ma_keyed less the state church's: the cultural and religious minorities, the slave
 # revolts, the Hindu and Muslim nationalists), so a country can hold several, and they are hosted through the identity
@@ -194,7 +198,7 @@ ORG_NATIONAL_C: tuple = (
     "movement_india_pan_national", "movement_german_national", "movement_italian_national",
     "movement_yugoslav_national", "movement_dominican_national", "movement_cossack",
 )
-MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_NATIONAL_C)
+MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C)
 # The identity slots a country holds (§ 14; the owner, 2026-12-01: "Good, as long as it is the 4 largest, I think this
 # works"): the four largest movements of the slot types (those whose definition picks a culture or a religion for each
 # movement) hold one each. A slot is the country's te_pa_mai<n>_type (the type's te_pa_gen_mv_n), te_pa_mai<n>_who (the
@@ -650,20 +654,19 @@ ORG_REGICIDE = (
 )
 
 # The types the organizations' logic runs for (§ 21.3: te_pa_gen_org_built), a slice at a time: A the Union; B the
-# Vanguard or paramilitary's 17 (B1's sixteen, ORG_VANGUARD_B1; B2 the cultural majority's); C the National
+# Vanguard or paramilitary's 17 (B1's sixteen, ORG_VANGUARD_B1; B2's the cultural majority's, ORG_VANGUARD_B2); C the National
 # organization's 11 (ORG_NATIONAL_C); D the Reform league's 15; E the pan-religious type. A type hosted outside it
 # (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy, stage, holding or name.
-ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_NATIONAL_C)
+ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C)
 # The hosting guard (§ 21.3), in place of the firms' movement-money list (MOVEMENT_MONEY_EXCLUDED, which stays the firms'
 # list, so firms never fund the supremacist movement): a type never hosted, in play or in debug. The state church's
 # movement has no organization (§ 7.3).
 MA_NEVER_HOSTED: tuple = ("movement_religious_majority",)
-# Types not hosted yet, each with the slice that hosts it: the cultural majority's organization is the identity bar's
-# hardest case, and waits for slice B, after the identity audit has merged (§ 7.3). The types a country can hold more
-# than one movement of (a culture or a religion picked for each: Plan.ma_keyed) are not hosted by type at all: since
-# slice C they are hosted through the identity slots (§ 14, ORG_SLOT_N).
-MA_HOST_WAITS = {"movement_cultural_majority": ("slice B2 (§ 7.3, § 13.3): hosted by type with the attack on civilians "
-                                                "its Supremacist organization carries")}
+# Types not hosted yet, each with the slice that hosts it (the type's key, the reason). Empty since slice B2, which hosts
+# the cultural majority's organization, the identity bar's hardest case, once the identity audit had merged (§ 7.3). The
+# types a country can hold more than one movement of (a culture or a religion picked for each: Plan.ma_keyed) are not
+# hosted by type at all: since slice C they are hosted through the identity slots (§ 14, ORG_SLOT_N).
+MA_HOST_WAITS: dict = {}
 
 
 @dataclass(frozen=True)

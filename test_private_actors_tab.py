@@ -418,7 +418,10 @@ class StructureTest(unittest.TestCase):
                                                                   "te_pa_ma_rows", "te_pa_ma_all_open",
                                                                   # organizations A1b: Emergency Measures' stamp (a
                                                                   # country variable) its button swaps on
-                                                                  "te_pa_c_emergency"}
+                                                                  "te_pa_c_emergency",
+                                                                  # B2: an attack on civilians' window (a country
+                                                                  # variable) that shows Protect the State
+                                                                  "te_pa_c_deed_until"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}

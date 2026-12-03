@@ -7333,6 +7333,10 @@ te_pa_org_name_cn = {
 		localization_key = te_pa_oname_f_18_33
 	}
 	text = {
+		trigger = { var:te_pa_org_name_stage ?= 18 var:te_pa_org_mvn_stage ?= 11 }
+		localization_key = te_pa_oname_f_18_11
+	}
+	text = {
 		trigger = { var:te_pa_org_name_stage ?= 19 var:te_pa_org_mvn_stage ?= 15 }
 		localization_key = te_pa_oname_f_19_15
 	}
@@ -7347,6 +7351,10 @@ te_pa_org_name_cn = {
 	text = {
 		trigger = { var:te_pa_org_name_stage ?= 19 var:te_pa_org_mvn_stage ?= 33 }
 		localization_key = te_pa_oname_f_19_33
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 19 var:te_pa_org_mvn_stage ?= 11 }
+		localization_key = te_pa_oname_f_19_11
 	}
 	text = {
 		trigger = { var:te_pa_org_name_stage ?= 23 var:te_pa_org_mvn_stage ?= 38 }
@@ -7754,6 +7762,10 @@ te_pa_org_pt_name_cn = {
 		localization_key = te_pa_oname_f_18_33
 	}
 	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 18 is_political_movement_type = movement_cultural_majority } }
+		localization_key = te_pa_oname_f_18_11
+	}
+	text = {
 		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 19 is_political_movement_type = movement_fascist } }
 		localization_key = te_pa_oname_f_19_15
 	}
@@ -7768,6 +7780,10 @@ te_pa_org_pt_name_cn = {
 	text = {
 		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 19 is_political_movement_type = movement_pro_slavery } }
 		localization_key = te_pa_oname_f_19_33
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 19 is_political_movement_type = movement_cultural_majority } }
+		localization_key = te_pa_oname_f_19_11
 	}
 	text = {
 		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 23 is_political_movement_type = movement_royalist_absolutist } }
@@ -8132,6 +8148,10 @@ te_pa_org_tname_c = {
 		localization_key = te_pa_oname_f_18_33
 	}
 	text = {
+		trigger = { var:te_pa_l_toname ?= 18 var:te_pa_l_tmvn ?= 11 }
+		localization_key = te_pa_oname_f_18_11
+	}
+	text = {
 		trigger = { var:te_pa_l_toname ?= 19 var:te_pa_l_tmvn ?= 15 }
 		localization_key = te_pa_oname_f_19_15
 	}
@@ -8146,6 +8166,10 @@ te_pa_org_tname_c = {
 	text = {
 		trigger = { var:te_pa_l_toname ?= 19 var:te_pa_l_tmvn ?= 33 }
 		localization_key = te_pa_oname_f_19_33
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 19 var:te_pa_l_tmvn ?= 11 }
+		localization_key = te_pa_oname_f_19_11
 	}
 	text = {
 		trigger = { var:te_pa_l_toname ?= 23 var:te_pa_l_tmvn ?= 38 }
@@ -8488,6 +8512,10 @@ te_pa_org_short_c = {
 	text = {
 		trigger = { OR = { var:te_pa_r_mvn ?= 25 var:te_pa_l_mvn ?= 25 } }
 		localization_key = te_pa_oshort_movement_meiji_restorationist
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 11 var:te_pa_l_mvn ?= 11 } }
+		localization_key = te_pa_oshort_movement_cultural_majority
 	}
 	text = {
 		localization_key = te_pa_empty

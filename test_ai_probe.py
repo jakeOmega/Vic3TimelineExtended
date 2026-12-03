@@ -1001,9 +1001,12 @@ class PrivateActorsTest(unittest.TestCase):
         self.assertEqual(self.key["pa_lines"]["Z7"], [f"n_org_{c}" for c in gen_ai_probe.PA_ORG_B1_COUNTERS])
         # Organizations slice C's Z8: the National organization's verbs and the Sweep's end of a Parallel Administration
         self.assertEqual(self.key["pa_lines"]["Z8"], [f"n_org_{c}" for c in gen_ai_probe.PA_ORG_C_COUNTERS])
+        # Organizations slice B2's Z9: the attack on civilians, Protect and the window's verdict
+        self.assertEqual(self.key["pa_lines"]["Z9"], [f"n_org_{c}" for c in gen_ai_probe.PA_ORG_B2_COUNTERS])
+        self.assertEqual(gen_ai_probe.PA_ORG_B2_COUNTERS, ["deed", "protect", "deed_let", "deed_answered"])
         self.assertEqual(sorted(gen_ai_probe.PA_ORG_STAGE_COUNTERS + gen_ai_probe.PA_ORG_ANSWER_COUNTERS
                                 + gen_ai_probe.PA_ORG_A2B_COUNTERS + gen_ai_probe.PA_ORG_B1_COUNTERS
-                                + gen_ai_probe.PA_ORG_C_COUNTERS),
+                                + gen_ai_probe.PA_ORG_C_COUNTERS + gen_ai_probe.PA_ORG_B2_COUNTERS),
                          sorted(gen_ai_probe.PA_ORG_COUNTERS))
         self.assertTrue(all(gen_ai_probe.PA_ORG_COUNTERS[c] < 370 for c in gen_ai_probe.PA_ORG_STAGE_COUNTERS))
         # The counters fold as the N lines' do when a country reports twice in a year (once_a_year: `n_*`).

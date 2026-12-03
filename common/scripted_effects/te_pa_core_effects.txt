@@ -247,6 +247,9 @@ te_pa_monthly = {
 		# alerts' counts at the month's end, their one refresh site (te_pa_osa_effects.txt); nothing where no
 		# organization can be hosted and none of their costs stands.
 		te_pa_osa_month_end = yes
+		# Organizations B2 (§ 21.19): an attack on civilians' six-month window, its verdict at its end (kept on the
+		# country, so it runs whether or not its organization still stands).
+		te_pa_org_deed_monthly = yes
 		te_pa_ov_refresh = yes
 		te_pa_debug_monthly = yes
 	}
@@ -2227,6 +2230,7 @@ te_pa_resume_world = {
 				has_variable = te_pa_st_strike_until
 				has_variable = te_pa_st_cboy_until
 				has_variable = te_pa_st_csab_until
+				has_variable = te_pa_st_protect_until
 			}
 		}
 		# Task 4a: a foundation's freshness (te_pa_trust_effects.txt).

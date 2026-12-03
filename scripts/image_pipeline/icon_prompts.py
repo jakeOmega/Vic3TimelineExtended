@@ -3429,6 +3429,13 @@ ICONS: dict[str, dict[str, dict]] = {
         "org_pt_due": {"from": "pa/ohold_org", "base": {"scale": 0.72, "at": (0.64, 0.36)},
                        "marks": [{"part": "pa/move_due", "at": (0.36, 0.64), "scale": 0.66}],
                        "now": f"{_GI}/alert_icons/company_losing_prosperity.dds"},
+        # Organizations B2 (§ 16): an attack on civilians with its six-month window running and nothing done (red),
+        # derived: the Under Arms alert's crossed rifles (org_armed) with the firms' due hourglass (move_due) before
+        # them, the clock running on an armed organization. No picture of the deed (§ 13.3 condition 5). Composed on
+        # 2026-12-03 from the two written icons; the builder's interim picture, for the next icon review.
+        "org_deed": {"from": "pa/org_armed", "base": {"scale": 0.78, "at": (0.6, 0.4)},
+                     "marks": [{"part": "pa/move_due", "at": (0.34, 0.66), "scale": 0.62}],
+                     "now": f"{_GI}/alert_icons/revolution.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.

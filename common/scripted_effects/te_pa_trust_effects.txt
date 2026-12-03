@@ -1063,6 +1063,15 @@ te_pa_state_monthly = {
 		}
 		te_pa_orgv_c_state_monthly = yes
 	}
+	# Organizations B2: Protect's mark ends once its two years are out or the state changes owner
+	# (te_pa_orgv_b2_effects.txt).
+	if = {
+		limit = {
+			has_variable = te_pa_st_protect_until
+			te_pa_on = yes
+		}
+		te_pa_osa_protect_state_monthly = yes
+	}
 }
 
 # State scope, te_pa_state_monthly first (ROOT the state). The state families keep a firm type's number for their

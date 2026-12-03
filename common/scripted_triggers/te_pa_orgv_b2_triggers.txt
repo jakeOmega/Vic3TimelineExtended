@@ -1,0 +1,132 @@
+﻿# Private Actors organizations, slice B2: the attack on civilians (the organizations design § 13.3, § 21.19), its gate,
+# its state, the window's readings and Protect (§ 10.5). Values in te_pa_orgv_b2_values.txt, effects in
+# te_pa_orgv_b2_effects.txt. Political movement scope, an organization, unless a line says otherwise.
+#
+# The identity bar (§ 13.3 condition 2): the state and the victims are chosen by standing alone (te_pa_orgv_d_victims,
+# pop_acceptance against te_pa_org_victim_line); nothing here names a culture or a religion. The state actions'
+# triggers (te_pa_osa_*) read no culture, religion, homeland or acceptance at all (§ 13.4 (b)).
+
+# ---------------------------------------------------------------------------
+# The deed's gate (§ 13.3 condition 5)
+# ---------------------------------------------------------------------------
+
+# The kit: the Paramilitary flavor's types whose program is a hierarchy of peoples (ORG_CIVILIAN_VIOLENCE, the generated
+# te_pa_gen_org_civilian: the fascist, pro-slavery and cultural majority organizations), at Armed.
+te_pa_orgv_kit_deed = {
+	te_pa_gen_org_civilian = yes
+	te_pa_v_stage = 4
+}
+# State scope: a state the deed may strike: incorporated, not under Protect, and its victims (its pops below the
+# victims' line) at least 5% of its population.
+te_pa_orgv_d_state_ok = {
+	is_incorporated = yes
+	te_pa_osa_v_st_protect <= te_history_month_index
+	te_pa_orgv_d_victims > 0
+	te_pa_orgv_d_victims >= te_pa_orgv_d_floor
+}
+# Open at its turn: its armed wing at 10 or more, no amnesty's pledge running, not in its movement's uprising, two years
+# since its last deed, a quarter's dues, no window open in its country (one deed at a time: the window and its verdict
+# are the country's, § 21.19), and a state to strike. Nobody orders, aims or times it (condition 1): no button, request
+# or option reaches this gate.
+te_pa_orgv_can_deed = {
+	te_pa_orgv_kit_deed = yes
+	te_pa_v_arm >= te_pa_orgv_d_arm_min
+	te_pa_osa_pledge_running = no
+	te_pa_org_frozen = no
+	te_pa_orgv_v_deed <= te_pa_orgv_deed_since
+	te_pa_orgv_affordable = yes
+	owner = {
+		NOT = { has_variable = te_pa_c_deed_until }
+		any_scope_state = { te_pa_orgv_d_state_ok = yes }
+	}
+}
+# Pop scope, a victim (scope:te_pa_orgv_d_v this pop): a pop of its culture and religion in its state has been handled
+# already (a pair handled once: kill_population_percent_in_state and add_radicals_in_state act on every pop of the pair
+# in the state, so a second call would compound). One trigger a list, each the list its own iteration fills
+# (pa_identity_audit reads the list's name, so it is never a parameter): the deed's (te_pa_orgv_d_pairs), and the
+# verdict's D3 and D4 (te_pa_org_d3_pairs, te_pa_org_d4_pairs, whose states differ, so the state is compared too).
+te_pa_orgv_d_pair_seen = {
+	any_in_list = {
+		list = te_pa_orgv_d_pairs
+		culture = scope:te_pa_orgv_d_v.culture
+		religion = scope:te_pa_orgv_d_v.religion
+	}
+}
+te_pa_org_d3_pair_seen = {
+	any_in_list = {
+		list = te_pa_org_d3_pairs
+		culture = scope:te_pa_orgv_d_v.culture
+		religion = scope:te_pa_orgv_d_v.religion
+		state = scope:te_pa_orgv_d_v.state
+	}
+}
+te_pa_org_d4_pair_seen = {
+	any_in_list = {
+		list = te_pa_org_d4_pairs
+		culture = scope:te_pa_orgv_d_v.culture
+		religion = scope:te_pa_orgv_d_v.religion
+	}
+}
+# Country scope, a candidate for the flight's destination where a victim has no kin country (§ 21.18): another country
+# that borders the deed's country (one of its neighboring states is the deed's country's), with a capital to go to.
+te_pa_orgv_d_neighbor_ok = {
+	NOT = { this = scope:te_pa_home }
+	exists = capital
+	any_neighbouring_state = {
+		exists = owner
+		owner = scope:te_pa_home
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The window (§ 21.19), country scope
+# ---------------------------------------------------------------------------
+
+# Tolerated so far: the organization was Favored when it acted, or nothing has been done against it (Prosecute, Ban,
+# Sweep or Protect: te_pa_c_deed_acted) since.
+te_pa_org_deed_tolerated = {
+	OR = {
+		var:te_pa_c_deed_favored ?= 1
+		NOT = { var:te_pa_c_deed_acted ?= 1 }
+	}
+}
+# Political movement scope: the window's author (its deed's month is the window's): an organization of the system's.
+te_pa_org_d_author = {
+	te_pa_osa_is_org = yes
+	te_pa_orgv_v_deed >= te_pa_org_v_c_deed
+	te_pa_orgv_v_deed <= te_pa_org_v_c_deed
+}
+
+# ---------------------------------------------------------------------------
+# Protect (§ 10.5): a state action, country scope (ROOT the government)
+# ---------------------------------------------------------------------------
+
+# State scope: the window's state may be Protected: it is still the government's, and not Protected already.
+te_pa_osa_protect_open = {
+	exists = owner
+	owner = root
+	te_pa_osa_v_st_protect <= te_history_month_index
+}
+# Open: a window running, its state open to it, the authority free.
+te_pa_osa_can_protect = {
+	has_variable = te_pa_c_deed_until
+	var:te_pa_c_deed_state ?= { te_pa_osa_protect_open = yes }
+	te_pa_free_authority >= te_pa_osa_protect_authority
+}
+# The button (te_pa_osa_protect_sgui; scope:te_pa_row the organization's row whose page carries it, as Emergency
+# Measures'): one custom_tooltip a condition.
+te_pa_osa_protect_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_osa_protect_window_tt
+		has_variable = te_pa_c_deed_until
+	}
+	custom_tooltip = {
+		text = te_pa_osa_protect_state_tt
+		var:te_pa_c_deed_state ?= { te_pa_osa_protect_open = yes }
+	}
+	custom_tooltip = {
+		text = te_pa_osa_protect_authority_tt
+		te_pa_free_authority >= te_pa_osa_protect_authority
+	}
+}

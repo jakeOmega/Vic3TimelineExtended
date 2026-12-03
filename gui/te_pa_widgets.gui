@@ -8707,6 +8707,16 @@ blockoverride "link_own" {
 							text = "te_pa_osa_em_off_btn"
 						}
 					}
+					te_pa_action_button = {
+						visible = "[GetPlayer.MakeScope.Var('te_pa_c_deed_until').IsSet]"
+						datacontext = "[GetScriptedGui('te_pa_osa_protect_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_osa_protect_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_osa_protect_btn"
+						}
+					}
 				}
 			}
 		}

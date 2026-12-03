@@ -107026,6 +107026,7 @@ te_pa_gen_ma_type_do = {
 	else_if = { limit = { is_political_movement_type = movement_communist } $DO$ = { MV = movement_communist } }
 	else_if = { limit = { is_political_movement_type = movement_corporatist } $DO$ = { MV = movement_corporatist } }
 	else_if = { limit = { is_political_movement_type = movement_cossack } $DO$ = { MV = movement_cossack } }
+	else_if = { limit = { is_political_movement_type = movement_cultural_majority } $DO$ = { MV = movement_cultural_majority } }
 	else_if = { limit = { is_political_movement_type = movement_dominican_national } $DO$ = { MV = movement_dominican_national } }
 	else_if = { limit = { is_political_movement_type = movement_environmental } $DO$ = { MV = movement_environmental } }
 	else_if = { limit = { is_political_movement_type = movement_fascist } $DO$ = { MV = movement_fascist } }
@@ -107076,6 +107077,7 @@ te_pa_gen_ma_each_type = {
 	$DO$ = { MV = movement_communist }
 	$DO$ = { MV = movement_corporatist }
 	$DO$ = { MV = movement_cossack }
+	$DO$ = { MV = movement_cultural_majority }
 	$DO$ = { MV = movement_dominican_national }
 	$DO$ = { MV = movement_environmental }
 	$DO$ = { MV = movement_fascist }

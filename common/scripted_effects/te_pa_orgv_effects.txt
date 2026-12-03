@@ -200,6 +200,7 @@ te_pa_orgv_act = {
 		# Power (slice B1, the Vanguard or paramilitary's): Assassinate (of a leader, its own roll), the deed (slice B2),
 		# Attack, Sabotage, Expropriate, Street Fight, Rally.
 		te_pa_orgv_try = { V = assn_leader }
+		te_pa_orgv_try = { V = deed }
 		te_pa_orgv_try = { V = attack }
 		te_pa_orgv_try = { V = sabotage }
 		te_pa_orgv_try = { V = sabotage_infra }
@@ -228,6 +229,7 @@ te_pa_orgv_act = {
 		# Defend Its Own: Street Fight (slice B1), the deed (slice B2), Assassinate (Armed: the Union's an employer, A2b's;
 		# the Vanguard or paramilitary's a leader, B1's).
 		te_pa_orgv_try = { V = street_fight }
+		te_pa_orgv_try = { V = deed }
 		te_pa_orgv_try = { V = assassinate }
 		te_pa_orgv_try = { V = assn_leader }
 	}
@@ -987,6 +989,8 @@ te_pa_orgv_state_resume = {
 	te_pa_month_shift_state = { VAR = te_pa_st_strike_until }
 	# Slice C: a concession's Boycott and Sabotage marks (te_pa_orgv_c_effects.txt).
 	te_pa_orgv_c_state_resume = yes
+	# Slice B2: Protect's two years (te_pa_orgv_b2_effects.txt).
+	te_pa_osa_protect_state_resume = yes
 }
 # Country scope, te_pa_osa_teardown (the rule switched off): the strikes' modifiers off their states (the state pulse
 # applies nothing with the rule off); the marks stay, so the rule back on re-applies them for the months they had left.

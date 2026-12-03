@@ -132,6 +132,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_slot_key` (C, § 14) | the first slot taken in a game (`te_pa_org_slot_take`: the slot's type, `who` from the movement's own `culture` or `religion`, then the attach) | the attach found the slot again from the movement's own link: `culture ?= { this = prev.owner.var:te_pa_mai<n>_who }` (or `religion`) compares a stored culture or faith equal to the movement's (`slot`, `type` its `te_pa_gen_mv_n`, `people` 1 culture, 2 religion) | the find missed: the slot is let go and no record is made | one organization a slot type a country, its largest movement, keyed by type (§ 14's limit) |
 | `org_two_slots` (C, § 14) | OK at the first take whose record is its country's second of one slot type, the first in another slot; BROKEN at the first ranking that finds a movement with no record matching a slot a live record holds (`te_pa_org_selfcheck_slot_collide`) | two movements of one type in one country, each its own people, hold two slots (`slot`, `type`) | a recordless movement matched a slot another movement's live record holds: the stored people do not tell two movements apart (`matched`, the count; the match is dropped) | as `org_slot_key`'s |
 | `org_slots_largest` (C, § 14) | armed by the first challenge that carries with no other unslotted movement past the target too (a queue of challengers would read BROKEN), read after the refill | the largest unslotted movement no longer beats the smallest slotted one by both margins (`smallest`, `largest_unslotted`; a waiting slot reads 0) | it still does: the ranking's `ordered_political_movement` by `te_pa_ma_support_value` did not take the largest | rank by support read afresh at the ranking into a variable, as the check itself reads it |
+| `org_victims_by_standing` (B2, § 21.19 "Pairs") | the first deed in a game whose state holds 1,000 or more people below the victims' line and at least one pop at or above it (`te_pa_orgv_selfcheck_deed`, at the end of `te_pa_orgv_d_strike`), read within the deed's own effect: the victims and the spared before the kills (`v0`, `s0`) and after them (`v1`, `s1`) | the spared kept 99.9% or more of their number and the victims fell to 99.6% or less (`TE_SELF_CHECK OK org_victims_by_standing state=… victims=a->b spared=c->d`): culture and religion passed together to `kill_population_percent_in_state` act as AND, so only the victim pairs died | BROKEN: the spared fell by more than 0.1%, or the victims did not fall | pass the culture alone, and only for a culture with no pop at or above the line in the state (checked by `any_scope_pop` first), so no accepted pop can be hit; a smaller state reads no verdict and the next deed arms it. Read at once, not a week later as the design wrote: a pop's size moves within the effect, and a census a week on has moved for other reasons |
+| `org_flight_abroad` (B2, § 4.3) | the first deed in a game whose victims with a destination number 1,000 or more (`mv`), read within the deed's effect after the moves | the victims fell by 2.5% or more of `mv` after the kills (`TE_SELF_CHECK OK org_flight_abroad … movable= fled= need=`): `move_partial_pop` moves a pop abroad | BROKEN: they fell by less | no flight, and D1 counts the deaths alone (the kin from the victims' cultures, no receiving country) |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -3611,8 +3613,8 @@ socialist or anarchist movement over 3% in France or Italy by the 1880s, a react
 Spain at the start, the pro-slavery one in the United States or Brazil.
 
 537. **Hosted and named.** A country with a socialist, fascist or legitimist movement over 3% shows an organization
-    for it on the tab: its own name (no real party's), its kind and its stage. A cultural majority's movement still
-    shows no organization (B2).
+    for it on the tab: its own name (no real party's), its kind and its stage. A cultural majority's movement showed
+    no organization until B2 (item 568).
 538. **Goals.** On a Vanguard or paramilitary's page the aim is one of Its Demand, Growth, Resistance, Power or Defend
     Its Own, never Recognition or Labor's Share; Power appears only at Underground and Armed. A Legitimist never reads
     Defend Its Own above 0.
@@ -3741,3 +3743,70 @@ movements a country on the 1900 and 1936 fixtures to confirm that four slots suf
 567. **The cost.** Every quarter each country ranks its slots, and every month each recordless movement of a slot type
     looks for its slot (up to 5 types times 4 slots of tests). Compare the tick time of a late game with the rule on
     against main's.
+
+### Organizations B2: the attack on civilians, Protect and the cultural majority's organization (items 568 to 583; 2026-12-03)
+
+Slice B2 of the organizations design (private_actors.md § Organizations, "The attack on civilians"). The cultural
+majority's type is hosted on `main`, so a plain build serves; for a player's side set the stage and holdings from the
+console as for B1 (`te_pa_stage`, `te_pa_arm` on the organization). The deed needs a state where pops below acceptance
+40 (Violent Hostility, Cultural Erasure) are at least 5% of the people: a country whose laws hold a large minority there
+(read each pop's acceptance in the state's pop list; a country that has turned to an ethnostate is the surest). Enslaved
+victims die but do not flee. Every figure is a first guess, so note where one feels wrong.
+
+568. **Hosted and named.** A country with a cultural majority movement over 3% shows an organization for it on the tab,
+    of the Paramilitary kind: its own name (no real party's), its stage and its holdings. Its goals and verbs are a
+    fascist organization's.
+569. **Rare, and at its own turn.** An Armed fascist, pro-slavery or cultural majority organization with its armed wing
+    at 10 or more: over a few years, now and then (a 20% roll at a turn where it is open, at most once in two years),
+    Recent shows "attacks civilians in <state>: N killed and M driven abroad". It never happens while an amnesty's
+    pledge runs, in its movement's uprising, in a state under Protect or while another attack's six months run in the
+    country. No button, request or option makes it happen.
+570. **The victims, by standing alone.** In the struck state, the pops below acceptance 40 are about 0.5% fewer from the
+    deaths and 3% fewer from the flight, and 20% of them radical; every pop at 40 or above is the same size. `debug.log`
+    has `TE_SELF_CHECK OK org_victims_by_standing` (§ Self-checks); if it reads BROKEN, the fallback is in the table.
+571. **The flight.** The capital state of the largest country whose primary cultures include a victim pop's culture
+    gains pops of that culture; where there is none, a bordering country's capital (the most open citizenship law
+    first). Enslaved pops do not move. `debug.log` has `TE_SELF_CHECK OK org_flight_abroad`. Relations with each of
+    those countries fall by 5.
+572. **The event.** As a player, `te_pa_org.3` "Attack in <State>": who did it, how many died and how many fled, and the
+    country the largest group fled to (it renders as a country's name, never blank), in plain words, with no number on
+    an option. Its options are Prosecute, Ban, Sweep and Protect the State, each greyed with its reason where it can't
+    be taken, and Look Away, the default; each one's tooltip lists its column of the costs. With no one fled the
+    description says so. The picture is of arguing politicians, not of the deed. **The owner reads this text in the
+    game** (design § 22 asks for the owner's read of every line before B merges; the PR asked for it on the loc).
+573. **The state's unrest.** The struck state shows "Attack on Civilians" (construction −25%, migration pull −50%,
+    throughput −5%) for two and a half years. A firm's Invest Here request for that state is greyed with the reason, and
+    a foreign concession there shows Trouble +20 in its hover.
+574. **The alert.** A red "An Attack on Civilians" on the top bar with the months left; a click opens the Private Actors
+    tab. It goes once the government has acted, and in any case when the six months end.
+575. **Acting.** Prosecute (or Ban, or Sweep) the organization within the six months: the action's hover says it counts
+    as acting against the attack, and the alert goes. Six months on there is no second event; Recent shows "is answered
+    for its attack on civilians in <state>", and a National organization of the victims' people, where one stands, gains
+    Favor 5. An inquiry, Offer Terms and Emergency Measures don't count.
+576. **Protect the State.** Beside Emergency Measures on any organization's page while the six months run: greyed with
+    its reason when the state is no longer ours, already guarded, or 50 authority isn't free. Taken: the country's
+    authority shows "States Under Guard" holding 50 for two years, no organization attacks civilians there in that time
+    (its Attack verb still can), and Recent shows "sees the government put <state> under guard after its attack". Give
+    the state away: the guard and its authority end at the next month.
+577. **Looking away.** Let the six months pass: `te_pa_org.4` "No Answer Was Given" names the state's region and the
+    organization, with one option listing the costs. Then: infamy +5; relations −15 more with each country that took in
+    those who fled or where the victims' people live; the state's unrest now runs five years from the attack; 10% more
+    radicals among the victims in every state, 5% among the state's pops at acceptance 80 or more; every interest group
+    but the organization's own −2 approval for five years ("An Attack Left Unanswered"); legitimacy −10 for five years
+    ("Blamed for an Attack"); a National organization of the victims' people Grievance +2 and outrage +15. Recent shows
+    "goes unanswered for its attack on civilians in <state>, and the government is held responsible".
+578. **Favored.** Favor the organization before its attack: in `te_pa_org.3` each acting option says the costs fall
+    whatever is done, the alert stays until the government acts, and `te_pa_org.4` fires six months on with the Favored
+    text.
+579. **The cap.** Two tolerated attacks with the same kin country: its relations fall by 40 in all from them; a third
+    adds nothing.
+580. **The author gone.** Disband or ban the organization out of existence inside the six months without acting against
+    the attack: the verdict still lands, and `te_pa_org.4` still names it.
+581. **An AI government's side.** An observer run on a plain build to 1920: the probe's Z9 line counts the attacks
+    (`n_org_deed`), the Protects and the two verdicts (`_deed_let`, `_deed_answered`), by country. Most AI governments
+    answer (Prosecute, else Ban, else Protect); one whose governing groups include the organization's looks away.
+582. **The rule off.** Switch Private Actors off with an attack's six months and a Protect running, `advance 31`: the
+    unrest, the patron's blame, the groups' approval and the guard's authority are gone. On again: the six months and
+    the guard's two years resume where they stood, moved on by the months off.
+583. **A revolution inside the six months.** Its winner's verdict lands with no kin countries to count (the kin list, a
+    variable list, is not inherited); everything else lands as item 577 or 575 says.

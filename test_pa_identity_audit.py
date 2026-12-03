@@ -1116,6 +1116,53 @@ class OwnMovementTest(unittest.TestCase):
                     self.assertEqual(form_flags(forms[cid]), set())
 
 
+# The owner, 2026-12-03, on the attack's event naming where the victims fled: "If you are not directing those people, I
+# don't see how this violates the spirit of the rule." A country the iterated pop's people chose may be stored on the
+# home country for the text alone (CHOSEN_TEXT_VARS); stored under another name, or read back by script, it still fails.
+FLIGHT_TEXT = """
+te_pa_orgv_ft_flight = {
+	owner = {
+		save_scope_as = te_pa_home
+		every_scope_pop = {
+			limit = { pop_acceptance < te_pa_org_victim_line }
+			clear_saved_scope = te_pa_ft_dest
+			ordered_country = {
+				limit = { country_has_primary_culture = prev.culture }
+				order_by = gdp
+				save_scope_as = te_pa_ft_dest
+			}
+			if = {
+				limit = { exists = scope:te_pa_ft_dest }
+				scope:te_pa_home = { set_variable = { name = %s value = scope:te_pa_ft_dest } }
+				move_partial_pop = { state = scope:te_pa_ft_dest.capital population_ratio = 0.03 }
+			}
+		}
+	}
+}
+"""
+FLIGHT_TEXT_READ = """
+te_pa_orgv_ft_read = { owner = { var:te_pa_c_deed_dest ?= { change_relations = { country = prev value = -5 } } } }
+"""
+
+
+class FlightTextTest(unittest.TestCase):
+    def files(self, body: str) -> dict:
+        return {**REVIEW_FORMS["stubs"]["own"], "common/scripted_effects/ft.txt": body,
+                "common/script_values/ft.txt": "te_pa_org_victim_line = 40\nte_pa_org_accepted_line = 80\n"}
+
+    def test_the_destination_stored_for_the_text_passes(self):
+        self.assertEqual(audit_mod.CHOSEN_TEXT_VARS, ("te_pa_c_deed_dest",))
+        self.assertEqual(flags_of(self.files(FLIGHT_TEXT % "te_pa_c_deed_dest")), set())
+
+    def test_stored_under_another_name_fails(self):
+        self.assertEqual(flags_of(self.files(FLIGHT_TEXT % "te_pa_c_deed_kin_one")),
+                         {("te_pa_orgv_ft_flight", "c_people")})
+
+    def test_read_back_by_script_fails(self):
+        self.assertEqual(flags_of(self.files(FLIGHT_TEXT % "te_pa_c_deed_dest" + FLIGHT_TEXT_READ)),
+                         {("te_pa_orgv_ft_read", "c_people")})
+
+
 class RepositoryTest(unittest.TestCase):
     def test_the_repository_passes(self):
         start = time.process_time()

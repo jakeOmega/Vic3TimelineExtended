@@ -362,12 +362,15 @@ GOALS_EFFECTS_REL = "common/scripted_effects/te_pa_goals_effects.txt"
 # before Terms; Autonomy's (307) is the National organization's, Parallel Administration first, then Disobedience, the
 # Boycott of a concession, Assassinate of a leader (Power's place for it), the Sabotage of a concession, Attack and
 # Sabotage of infrastructure (test_pa_orgv_c.py says why the design's order moved).
+# Slice B2 (§ 13.3): the deed, violence against civilians, after Assassinate of a leader in Power's and after Street
+# Fight in Defend Its Own's; its kit is by type, not by archetype and flavor (test_pa_orgv_b2.py).
 VERB_LISTS = {301: ["demand", "campaign", "rally"], 302: ["recog", "rally"], 303: ["rally", "drive", "expropriate"],
               306: ["strike", "drive", "boycott", "assassinate", "sabotage"],
               304: ["disobey", "street_fight", "attack", "sabotage", "sabotage_infra", "sabotage_cn", "terms"],
-              305: ["assn_leader", "attack", "sabotage", "sabotage_infra", "expropriate", "street_fight", "rally"],
+              305: ["assn_leader", "deed", "attack", "sabotage", "sabotage_infra", "expropriate", "street_fight",
+                    "rally"],
               307: ["parallel", "disobey", "boycott_cn", "assn_leader", "sabotage_cn", "attack", "sabotage_infra"],
-              308: ["street_fight", "assassinate", "assn_leader"]}
+              308: ["street_fight", "deed", "assassinate", "assn_leader"]}
 # § 10.7's tables: the stages each verb is in the kit at, by archetype and flavor ((1, 0) the Union; (2, 1) the
 # Vanguard, (2, 2) the Paramilitary, (2, 3) the Legitimist; (3, 0) the National organization, slice C). A verb an
 # archetype lacks has no stage.

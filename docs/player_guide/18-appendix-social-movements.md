@@ -225,6 +225,22 @@ year a ban against it costs no Legitimacy and half its approval, a prosecution
 costs half and has 20 more chance, and a Sweep takes half its call on your
 police; Emergency Measures cost the same.
 
+**An attack on civilians.** An Armed fascist, pro-slavery or cultural majority
+organization whose armed wing is 10 or more, at a year's turn with a 20%
+chance, at most once in two years, never under an amnesty pledge, for a
+quarter's dues. Its target is your incorporated state, not under Protect the
+State, with the most people below 40 acceptance, where they are at least 5% of
+its population; a country has one attack's six months running at a time.
+
+| When | Effect |
+|---|---|
+| At the attack | 0.5% of the victims die and 3% of each victim pop flees (enslaved pops stay) to the capital of the largest country where its culture is primary, or of a neighbor, the most open citizenship law first. 20% of the victims turn radical. Relations −5 with each country they fled to or whose primary culture is theirs. The state: construction −25%, migration pull −50% and output −5% for two and a half years, no firm may be asked to invest there, and a foreign concession there has 20 more Trouble. Like any attack, it costs you 2 Legitimacy for a year |
+| Six months on, if you did nothing or Favored it when it struck | Infamy +5; relations −15 more with each of those countries, at most −40 from such attacks; the state's unrest runs to five years from the attack; 10% more of the victims turn radical in every state, and 5% of the state's pops at 80 acceptance or more; every interest group but its own −2 approval for five years; Legitimacy −10 for five years; a National organization of the victims' people gains 2 Grievance and 15 outrage |
+| Six months on, if you acted | A National organization of the victims' people gains 5 Favor |
+
+Prosecute, Ban, Sweep and Protect the State count as acting; an inquiry,
+Emergency Measures and an offer of terms do not.
+
 ### What a National organization's acts do
 
 Each act costs it a quarter's dues and scales with the holding that does it: as
@@ -294,6 +310,7 @@ years, or 10 under Publicly Funded Elections.
 | Sweep | A hidden holding exposed in the last three years, or Emergency Measures | Six months that cut its cells and militia and expose them more easily; holds 100 Authority |
 | Emergency Measures | An organization Armed | A standing order: exposure +20, Sweeps cut harder, a ban costs no Legitimacy; holds 150 Authority, costs Legitimacy under Right of Assembly or Protected Speech, and liberal and radical-led groups lose approval |
 | Offer Terms | Underground or Armed; once in two years | Opens the talks |
+| Protect the State | An attack on civilians in the last six months, its state still yours and not already protected | Two years with no attack on civilians in that state, holding 50 Authority; counts as acting against the attack |
 
 ### Talks over terms
 

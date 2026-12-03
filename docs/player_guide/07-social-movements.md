@@ -356,8 +356,9 @@ strike:
 
 - **The revolutionary left** (socialist, communist, anarchist and nihilist
   movements) builds secret cells from Militant and takes up arms in secret.
-- **The paramilitary right** (fascist, anti-communist, reactionary and
-  pro-slavery movements) marches an open militia from Militant.
+- **The paramilitary right** (fascist, anti-communist, reactionary,
+  pro-slavery and cultural majority movements) marches an open militia from
+  Militant.
 - **The dynastic circles** (royalist movements and the movements for a
   pretender's claim) plot quietly and fight no one in the streets.
 
@@ -399,6 +400,27 @@ killing turns the country against the killers for two years, and a killed ruler
 costs you a fifth of your Authority for five years while the succession settles.
 An event offers you Prosecute, Ban, Sweep or Emergency Measures, or holding
 firm. The figures are in [Organization
+details](18-appendix-social-movements.md#organization-details).
+
+**An attack on civilians.** An Armed fascist, pro-slavery or cultural majority
+organization may turn its wing on the people your laws treat worst, at most
+once in two years. You can't order or aim it, and the game picks the victims by
+their standing alone: the pops below 40 acceptance in your incorporated state
+with the most of them, where they make up at least 5% of its people. Some die,
+some flee abroad to their own people or to a neighbor, and the state's
+construction and output suffer for two and a half years. An event names the
+state and offers Prosecute, Ban, Sweep or Protect the State at their prices, or
+looking away, and a red alert stays while you have done none of them. Protect
+the State, also beside Emergency Measures on any organization's page, keeps
+every organization from attacking civilians in that state for two years and
+holds 50 Authority while it lasts. If six months pass with none of these done,
+or you Favored the organization when it struck, the attack's costs fall on you:
+infamy, worse relations with the countries the victims fled to or belong to,
+five years of unrest in the state, more radicals among the victims and among
+your accepted pops there, every interest group but its own less approving, and
+10 Legitimacy lost for five years. A National organization of the victims'
+people grows angrier if you looked away and gains Favor if you acted. Each
+option of the event lists its costs, and the figures are in [Organization
 details](18-appendix-social-movements.md#organization-details).
 
 ### The National organization
@@ -483,7 +505,8 @@ button is grayed with its reason and priced in its hover; the figures are in
   give openly goes in secret, and if that money is ever exposed the scandal is
   yours.
 - Actions work against it: an inquiry, recognition or a ban, prosecution,
-  Sweeps, Emergency Measures while one is armed, and an offer of terms.
+  Sweeps, Emergency Measures while one is armed, and an offer of terms. After
+  an attack on civilians, Protect the State guards the state it struck.
 
 An offer of terms opens talks. The Union states up to three asks; each round
 you accept them all, drop one, or break off, and it disarms under a five-year
@@ -497,7 +520,10 @@ recognizes a Union or National organization whose group governs, bans a
 Militant one whose group is marginalized where the ban costs nothing, asks it to call off its
 strike while the Strike entry runs, and meets an armed Union with terms it would
 accept, failing that a Sweep or a prosecution. It pledges a law only where its
-governing groups favor it and none opposes it.
+governing groups favor it and none opposes it. Within six months of an attack
+on civilians it prosecutes the organization, bans it or protects the state,
+unless the organization's group governs, in which case it looks away and pays
+the costs.
 
 ## What the Social Movements rule turns off
 

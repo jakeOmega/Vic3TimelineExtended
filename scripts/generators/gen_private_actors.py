@@ -3277,6 +3277,13 @@ def render_org_triggers(plan: Plan) -> str:
     present = [m for m in cfg.ORG_REGICIDE if m in plan.movements]
     lines += ["te_pa_gen_org_regicide = {", f"\t{_org_types_test(present)}", "}"]
     out.append(_block(lines))
+    lines = _comment(
+        "Scope: a political movement, an organization. Its type carries violence against civilians at Armed (the "
+        "organizations design § 13.3, private_actors_config.ORG_CIVILIAN_VIOLENCE, slice B2): the Paramilitary "
+        "flavor's types whose program is a hierarchy of peoples.")
+    present = [m for m in cfg.ORG_CIVILIAN_VIOLENCE if m in plan.movements]
+    lines += ["te_pa_gen_org_civilian = {", f"\t{_org_types_test(present)}", "}"]
+    out.append(_block(lines))
     return "\n".join(out)
 
 

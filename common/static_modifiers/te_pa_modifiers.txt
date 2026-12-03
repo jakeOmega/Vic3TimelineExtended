@@ -293,3 +293,32 @@ te_pa_org_march_forbidden = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_legitimacy_base_add = -3
 }
+
+# Organizations B2 (§ 13.3's costs, D2 and D4, D5; § 10.5's Protect), violence against civilians:
+# - te_pa_org_unrest: D2, on the state struck, timed: two and a half years at the deed (short_modifier_time), re-added for
+#   five years from the deed where the government let it be (1642 days at the window's end). The one copy at a state,
+#   removed before it is added. While it stands, no firm may Invest Here in the state and a concession there takes
+#   Trouble +20. Its description names no author.
+# - te_pa_org_deed_ig_cost: D4, on every interest group but the organization's own, for five years where the government
+#   let it be.
+# - te_pa_org_patron_blame: D5, on the country, for five years where the government let it be; one copy, refreshed.
+# - te_pa_osa_protect_auth: Protect's authority, on the country from te_pa_osa_refresh only (the month's end), at 50 a
+#   state under Protect, untimed, gone the month its count is 0 (a capacity held, the Sweep's pattern).
+te_pa_org_unrest = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_construction_mult = -0.25
+	state_migration_pull_mult = -0.5
+	building_throughput_add = -0.05
+}
+te_pa_org_deed_ig_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
+te_pa_org_patron_blame = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+}
+te_pa_osa_protect_auth = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 1
+}
