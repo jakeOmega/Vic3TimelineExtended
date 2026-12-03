@@ -6710,7 +6710,7 @@
  te_pa_org.20.b:0 "Let them march, and line the route with police."
  te_pa_org.20.c:0 "Forbid the march."
  te_pa_org.20.d:0 "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has announced that its militia will march through the capital. Its members will walk in ranks and in uniform behind their banners. Its leaders say the march is lawful and peaceful. The organizations of the left say it is meant to frighten them, and that they will not stand aside if it comes through their districts."
- te_pa_org.20.f:0 "The tailor on the square had been sewing armbands for three weeks. He kept them in a box under the counter and sold them only to men who gave the right name. On the morning of the march he put the box in the window, and by noon it was empty."
+ te_pa_org.20.f:0 "The tailor on the square had sewn armbands for three weeks and kept them in a box under the counter. On the morning of the march he set the box on the counter and stood behind it. Young men came in by twos, paid, and pinned the bands on at his mirror. One asked whether he meant to close the shop while the column passed. \"I will be at the window,\" the tailor said, \"like everyone else on this street.\" He folded the bands as they went, counted the coins into the drawer and wrote each sale in the back of his order book."
  te_pa_org.20.t:0 "The Militia Marches"
  te_pa_org.30.a:0 "Bring its leaders to trial."
  te_pa_org.30.b:0 "Ban the organization."
