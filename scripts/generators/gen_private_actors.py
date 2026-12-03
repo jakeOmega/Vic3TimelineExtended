@@ -3176,6 +3176,17 @@ def _od_open_test(key: str, law) -> str:
             f"any_law = {{ type = law_type:{key} law_is_available = yes }}")
 
 
+# te_pa_gen_od_gov_stance's bands, a governing group's part of the sum: (its law_stance tests, all of which hold; what
+# it adds). Exclusive, as the if chain they replace (#2298): above approve +2, above neutral up to approve +1, below
+# disapprove -2, below neutral down to disapprove -1, neutral nothing.
+_OD_GOV_BANDS = (
+    (("> approve",), 2),
+    (("> neutral", "<= approve"), 1),
+    (("< disapprove",), -2),
+    (("< neutral", ">= disapprove"), -1),
+)
+
+
 def _od_keeps_test(key: str, law) -> str:
     """Country scope: a governing interest group stands above neutral on the law and none below it."""
     return (f"any_interest_group = {{ is_in_government = yes law_stance = {{ law = law_type:{key} value > neutral }} }} "
@@ -3200,23 +3211,18 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
         "Scope: a political movement, an organization with a petition's law (te_pa_org_pt_law, its Demand's number). "
         "The governing groups' stance on that law, summed: each group in government +2 strongly approve to -2 strongly "
         "disapprove (law_stance, as kind 3's AI answer reads a petition's law, te_pa_gen_ig_petition_stance); 0 with "
-        "no number.")
+        "no number. Each band is an iterator of its own with its test in the iterator's limit (#2298): the load-time "
+        "check types an if inside a script value's every_* against the scope outside the iterator (the country here), "
+        "so law_stance there logged an Inconsistent trigger scopes line a band at every launch, though the game read "
+        "it in the group.")
     stance += ["te_pa_gen_od_gov_stance = {", "\tvalue = 0"]
     for n, key, _law in laws:
-        stance += [
-            "\tif = {",
-            f"\t\tlimit = {{ var:te_pa_org_pt_law ?= {n} }}",
-            "\t\towner = {",
-            "\t\t\tevery_interest_group = {",
-            "\t\t\t\tlimit = { is_in_government = yes }",
-            f"\t\t\t\tif = {{ limit = {{ law_stance = {{ law = law_type:{key} value > approve }} }} add = 2 }}",
-            f"\t\t\t\telse_if = {{ limit = {{ law_stance = {{ law = law_type:{key} value > neutral }} }} add = 1 }}",
-            f"\t\t\t\telse_if = {{ limit = {{ law_stance = {{ law = law_type:{key} value < disapprove }} }} add = -2 }}",
-            f"\t\t\t\telse_if = {{ limit = {{ law_stance = {{ law = law_type:{key} value < neutral }} }} add = -1 }}",
-            "\t\t\t}",
-            "\t\t}",
-            "\t}",
-        ]
+        stance += ["\tif = {", f"\t\tlimit = {{ var:te_pa_org_pt_law ?= {n} }}", "\t\towner = {"]
+        for tests, add in _OD_GOV_BANDS:
+            stance += ["\t\t\tevery_interest_group = {", "\t\t\t\tlimit = {", "\t\t\t\t\tis_in_government = yes"]
+            stance += [f"\t\t\t\t\tlaw_stance = {{ law = law_type:{key} value {test} }}" for test in tests]
+            stance += ["\t\t\t\t}", f"\t\t\t\tadd = {add}", "\t\t\t}"]
+        stance += ["\t\t}", "\t}"]
     stance += ["}"]
     triggers = []
     for name, what, test in (

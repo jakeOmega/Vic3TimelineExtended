@@ -27860,18 +27860,44 @@ te_pa_gen_od_law_n = {
 # Scope: a political movement, an organization with a petition's law (te_pa_org_pt_law, its Demand's number).
 # The governing groups' stance on that law, summed: each group in government +2 strongly approve to -2
 # strongly disapprove (law_stance, as kind 3's AI answer reads a petition's law,
-# te_pa_gen_ig_petition_stance); 0 with no number.
+# te_pa_gen_ig_petition_stance); 0 with no number. Each band is an iterator of its own with its test in the
+# iterator's limit (#2298): the load-time check types an if inside a script value's every_* against the scope
+# outside the iterator (the country here), so law_stance there logged an Inconsistent trigger scopes line a
+# band at every launch, though the game read it in the group.
 te_pa_gen_od_gov_stance = {
 	value = 0
 	if = {
 		limit = { var:te_pa_org_pt_law ?= 1 }
 		owner = {
 			every_interest_group = {
-				limit = { is_in_government = yes }
-				if = { limit = { law_stance = { law = law_type:law_worker_protections value > approve } } add = 2 }
-				else_if = { limit = { law_stance = { law = law_type:law_worker_protections value > neutral } } add = 1 }
-				else_if = { limit = { law_stance = { law = law_type:law_worker_protections value < disapprove } } add = -2 }
-				else_if = { limit = { law_stance = { law = law_type:law_worker_protections value < neutral } } add = -1 }
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_worker_protections value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_worker_protections value > neutral }
+					law_stance = { law = law_type:law_worker_protections value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_worker_protections value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_worker_protections value < neutral }
+					law_stance = { law = law_type:law_worker_protections value >= disapprove }
+				}
+				add = -1
 			}
 		}
 	}
@@ -27879,11 +27905,34 @@ te_pa_gen_od_gov_stance = {
 		limit = { var:te_pa_org_pt_law ?= 2 }
 		owner = {
 			every_interest_group = {
-				limit = { is_in_government = yes }
-				if = { limit = { law_stance = { law = law_type:law_compulsory_primary_school value > approve } } add = 2 }
-				else_if = { limit = { law_stance = { law = law_type:law_compulsory_primary_school value > neutral } } add = 1 }
-				else_if = { limit = { law_stance = { law = law_type:law_compulsory_primary_school value < disapprove } } add = -2 }
-				else_if = { limit = { law_stance = { law = law_type:law_compulsory_primary_school value < neutral } } add = -1 }
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_compulsory_primary_school value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_compulsory_primary_school value > neutral }
+					law_stance = { law = law_type:law_compulsory_primary_school value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_compulsory_primary_school value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_compulsory_primary_school value < neutral }
+					law_stance = { law = law_type:law_compulsory_primary_school value >= disapprove }
+				}
+				add = -1
 			}
 		}
 	}
@@ -27891,11 +27940,34 @@ te_pa_gen_od_gov_stance = {
 		limit = { var:te_pa_org_pt_law ?= 3 }
 		owner = {
 			every_interest_group = {
-				limit = { is_in_government = yes }
-				if = { limit = { law_stance = { law = law_type:law_right_to_associate value > approve } } add = 2 }
-				else_if = { limit = { law_stance = { law = law_type:law_right_to_associate value > neutral } } add = 1 }
-				else_if = { limit = { law_stance = { law = law_type:law_right_to_associate value < disapprove } } add = -2 }
-				else_if = { limit = { law_stance = { law = law_type:law_right_to_associate value < neutral } } add = -1 }
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_right_to_associate value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_right_to_associate value > neutral }
+					law_stance = { law = law_type:law_right_to_associate value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_right_to_associate value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_right_to_associate value < neutral }
+					law_stance = { law = law_type:law_right_to_associate value >= disapprove }
+				}
+				add = -1
 			}
 		}
 	}
@@ -27903,11 +27975,34 @@ te_pa_gen_od_gov_stance = {
 		limit = { var:te_pa_org_pt_law ?= 4 }
 		owner = {
 			every_interest_group = {
-				limit = { is_in_government = yes }
-				if = { limit = { law_stance = { law = law_type:law_factory_councils value > approve } } add = 2 }
-				else_if = { limit = { law_stance = { law = law_type:law_factory_councils value > neutral } } add = 1 }
-				else_if = { limit = { law_stance = { law = law_type:law_factory_councils value < disapprove } } add = -2 }
-				else_if = { limit = { law_stance = { law = law_type:law_factory_councils value < neutral } } add = -1 }
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_factory_councils value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_factory_councils value > neutral }
+					law_stance = { law = law_type:law_factory_councils value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_factory_councils value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_factory_councils value < neutral }
+					law_stance = { law = law_type:law_factory_councils value >= disapprove }
+				}
+				add = -1
 			}
 		}
 	}
@@ -27915,11 +28010,34 @@ te_pa_gen_od_gov_stance = {
 		limit = { var:te_pa_org_pt_law ?= 5 }
 		owner = {
 			every_interest_group = {
-				limit = { is_in_government = yes }
-				if = { limit = { law_stance = { law = law_type:law_pro_labor_ministry_of_labor value > approve } } add = 2 }
-				else_if = { limit = { law_stance = { law = law_type:law_pro_labor_ministry_of_labor value > neutral } } add = 1 }
-				else_if = { limit = { law_stance = { law = law_type:law_pro_labor_ministry_of_labor value < disapprove } } add = -2 }
-				else_if = { limit = { law_stance = { law = law_type:law_pro_labor_ministry_of_labor value < neutral } } add = -1 }
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_pro_labor_ministry_of_labor value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_pro_labor_ministry_of_labor value > neutral }
+					law_stance = { law = law_type:law_pro_labor_ministry_of_labor value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_pro_labor_ministry_of_labor value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_pro_labor_ministry_of_labor value < neutral }
+					law_stance = { law = law_type:law_pro_labor_ministry_of_labor value >= disapprove }
+				}
+				add = -1
 			}
 		}
 	}

@@ -127,6 +127,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_ai_suppress` (A1b) | the first AI government's pairing (`te_pa_org_ai_pair`: a Restrained organization's movement, not suppressed, where the speech law is not Protected Speech) arms it; read at that country's next quarter (`te_pa_osa_selfcheck_suppress_read`, before the pairing runs again) on an organization the pairing marked (`te_pa_org_ai_supp`) | the movement reads suppressed a quarter later: `set_suppression = yes` from script holds on a movement an AI government holds. **Read OK on 2026-12-02** (session F, `main` at `b6b3c17b8`): `country=Greece … date=September 8, 1900`; the line printed the movement as `_name` (cosmetic: a saved scope's name does not render in a `debug_log`); since A2a's review it prints `type=<n>`, the type's number (`te_pa_gen_mv_n`) staged in a global as `TE_ORG_STAGE` does | the movement is not suppressed: the engine's own AI, or the call, undid it | drop step 2 of the AI quarter (the pairing) and leave suppression to vanilla's AI |
 | `org_strike_seat` (A2a) | the first strike a Union calls whose firm can show it (`te_pa_orgv_selfcheck_strike`, at the strike: the firm's labor factor above 0, its Labor Peace pressure above 0 before the mark and below 100 after it, where the clamp would hide the term), read at once from the mark the strike just set on the firm's seat | the firm's Labor Peace rose by the strike's points (as the strike staged them, not read back through the seat) times its staff band and labor factor (`gap` within 0.01; `rise`, `expected` and the firm named): a firm's value reads its seat's state variable through `var:te_pa_seat` in the same effect | the rise differs from the term: the firm's read of its seat's mark (`te_pa_p_labor_org_strike`) does not see it | the mark on the struck firm's own record (a company variable the strike sets, read by `te_pa_p_labor_org_strike` in place of the seat's), the state modifier kept on the seat |
 | `org_assassin_exec` (A2b) | the first successful assassination in a game (`te_pa_orgv_assn_kill` arms it: the victim marked `te_pa_orgv_victim`, the firm and the month in globals), read at the next month's walk (`te_pa_orgv_selfcheck_assn_read`, from `te_pa_org_monthly`) | the firm has an executive and it is not the marked one: `kill_character` on a company's executive kills him and the engine names another (`TE_SELF_CHECK OK org_assassin_exec firm=…`) | BROKEN: the firm has no executive a month on, or still the marked one (the kill did not take, or no successor was named) | the Union's Assassinate dropped from its verb lists (`te_pa_orgv_act`); the firm gone by the reading clears the check unread |
+| `org_gov_stance` (#2298) | the first AI government's answer to a Demand (`te_pa_org_pt_ai_answer` calls `te_pa_org_selfcheck_gov_stance`) where the trigger form, `te_pa_gen_od_gov_keeps`, finds a governing group above neutral on the law and none below; other answers are left out, since the sum could then rightly be 0 | the generated `te_pa_gen_od_gov_stance` (an `every_interest_group` a band, `law_stance` in its limit) reads `sum` 1 or more: the bands' limits read each governing group's stance on the law (`law` its number in `ORG_DEMAND_LAWS`) | `sum` 0 or less: the limits do not read `law_stance` on the group, and an AI answers a Demand on its posture alone | the former form, an `if` chain a band inside one iterator a law, which read right in game (five AI grants on the stance in the owner's 2003 autosave) at the cost of a load-time line a band |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -3532,3 +3533,20 @@ line a type (`make_cut_read.py` writes `pa7cut_read.txt` under `cartel2/`).
 532. **The self-checks.** `debug.log` holds one `TE_SELF_CHECK OK cartel_rents type=` line (the type's number in the
     generated order) a month or two after the first cut, and `favor_cartel_eased` reads OK where an eased cartel was
     alone on its main type (the Self-checks table).
+
+### #2298: the AI's answer to a Demand reads its governing groups (items 533 and 534; 2026-12-02)
+
+`te_pa_gen_od_gov_stance`, the governing groups' summed stance on a Demand's law that an AI government's answer reads
+(`te_pa_org_pt_ai_lean`), is now four `every_interest_group` iterators a law with each band's `law_stance` test in the
+iterator's limit, in place of an `if` chain inside one iterator. The old chain read right in game (in the owner's
+2003.10.1 autosave five AI governments granted a Demand with reason 5, the stance, which needs a sum of 2 or more), but
+the load-time check typed its `if`s against the country and logged 20 lines at every launch.
+
+533. **No load-time lines.** On the next launch `error.log` holds no
+    `Inconsistent trigger scopes … te_pa_gen_values.txt` line (there were 20: four a law, at
+    `te_pa_gen_od_gov_stance`).
+534. **An AI government's answer follows its governing groups.** Once the Union petitions for its Demand in AI
+    countries (a year or two after the rule is on), the ledger's answered lines (397 to 399, the reason 5 "the
+    governing groups' stance") still come: a Grant with reason 5 from a Tolerated or Restrained organization means the
+    stance carried it. `debug.log` holds one `TE_SELF_CHECK OK org_gov_stance` line (§ Self-checks); a BROKEN line
+    means the AI answers a Demand on its posture alone.
