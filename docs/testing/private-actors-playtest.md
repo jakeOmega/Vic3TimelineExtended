@@ -3532,3 +3532,20 @@ line a type (`make_cut_read.py` writes `pa7cut_read.txt` under `cartel2/`).
 532. **The self-checks.** `debug.log` holds one `TE_SELF_CHECK OK cartel_rents type=` line (the type's number in the
     generated order) a month or two after the first cut, and `favor_cartel_eased` reads OK where an eased cartel was
     alone on its main type (the Self-checks table).
+
+### #2296: an organization's petition answer gives its own reason (item 533; 2026-12-02)
+
+The petition answers' reason container (`te_pa_org_pt_why_c`) shared its name with the stage lines'
+(`te_pa_org_why_c`), and the engine kept the stage lines' copy, so an answer read "militancy N" or "at the government's
+request". Renamed; lines 397 to 399 read the new one. Any save where an organization has petitioned (item 506's setups,
+or an AI country over a few years).
+
+533. **The answer's reason.** `error.log` holds no `Duplicated key te_pa_org_why_c` line at load. An AI government's
+    answer reads "has its petition for <ask> granted by the government", "sees the government stand aside on its
+    petition for <ask>" or "has its petition for <ask> refused by the government", each followed by one of "(its
+    posture's default)", "(the governing groups' stance on what it asks)", "(a law its government would not enact
+    now)", "(its interest group's place in government)" or "(what accepting would cost the government against what it
+    offers)"; a player's own answer has no reason, and one left to the posture's default reads "(its posture's
+    default)". No answer line reads "militancy" or "at the government's request". The stage lines (360 to 365, "grows
+    militant", "goes underground" and the rest) still end with "(militancy N)", "(banned; militancy N)", "(at the
+    government's request; militancy N)" or "(on the government's terms; militancy N)".

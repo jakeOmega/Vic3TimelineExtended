@@ -250,6 +250,24 @@ class AiAnswerTest(unittest.TestCase):
         for code in (1, 5, 17, 300, 301):
             self.assertIn(f"var:te_pa_l_why ?= {code} }}\n\t\tlocalization_key = te_pa_why_{code}", cl)
 
+    def test_the_answers_lines_read_their_own_reason(self):
+        # #2296: the answers' container once shared its name with the stage lines' (te_pa_custom_loc.txt), and the
+        # engine kept that one, so an answer's reason read in the stage ladder's words. Each name is declared once,
+        # and the answers' lines (397-399) read theirs, the stage lines (360-365) the stage's.
+        folder = ROOT / "common" / "customizable_localization"
+        decls = {name: [] for name in ("te_pa_org_pt_why_c", "te_pa_org_why_c")}
+        for path in sorted(folder.glob("*.txt")):
+            for name in decls:
+                decls[name] += [path.name] * len(re.findall(rf"(?m)^{name} = \{{", path.read_text("utf-8-sig")))
+        self.assertEqual(decls, {"te_pa_org_pt_why_c": ["te_pa_org_pt_custom_loc.txt"],
+                                 "te_pa_org_why_c": ["te_pa_custom_loc.txt"]})
+        loc = text(LOC_MISC)
+        for n, name in [(n, "te_pa_org_pt_why_c") for n in (397, 398, 399)] + \
+                       [(n, "te_pa_org_why_c") for n in range(360, 366)]:
+            with self.subTest(verb=n):
+                line = re.search(rf"(?m)^ te_pa_ledger_verb_{n}:0 \"(.*)\"$", loc).group(1)
+                self.assertEqual(re.findall(r"GetCustom\('(te_pa_org(?:_pt)?_why_c)'\)", line), [name])
+
 
 # ---------------------------------------------------------------------------
 # The pledge (§ 10.4, § 10.7)
