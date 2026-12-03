@@ -1255,6 +1255,56 @@ _DENIED_ACCESSORS_BY_CONTEXT: dict[str, dict[str, str]] = {
 }
 
 
+# Script variables and script values are read only off a script scope (#2297).
+# In the engine's data types (1.15.3) `Var`, `GetVariable` and their kin are
+# `Scope`'s alone, and `ScriptValue` is `Scope`'s and `TopScope`'s; a typed
+# object (a State, a Country) has none of them. So `THIS.GetState.Var('x')`
+# logs `Could not find promote for 'Var'` on every frame it renders and draws
+# nothing, where `THIS.GetState.MakeScope.Var('x')` works. The catalog can't
+# tell the two apart: it types ROOT and THIS, which are Scopes, as the object
+# they hold, and so gives `state` and `country` a `Var`. This check reads the
+# names instead: the accessor before one of these functions must be one the
+# data types say returns a Scope (or a TopScope, for `ScriptValue`) on some
+# type. `GetTarget` is the one such name that returns an object on other types
+# (a war goal's, a play's), so a `Var` after one of those slips through. A first
+# step is left alone, since what it is depends on where the loc renders: ROOT,
+# THIS and PREV are Scopes, a GUI datacontext named `Country` is not.
+# test_localization_accessor_audit.py checks both sets against the data types
+# where a dump is at hand.
+SCOPE_RETURNING_ACCESSORS = frozenset({
+    "AccessScope", "GetLocalVariable", "GetParent", "GetRootScope", "GetTarget",
+    "GetVariable", "GetVariableFromVariableMap", "MakeScope", "Var",
+})
+TOPSCOPE_RETURNING_ACCESSORS = frozenset({
+    "AddList", "AddScope", "End", "GetTopScope", "SetRoot",
+})
+_SCOPE_READERS: dict[str, frozenset[str]] = {
+    **{name: SCOPE_RETURNING_ACCESSORS for name in (
+        "Var", "GetVariable", "GetVariableFromVariableMap", "VarRemaining",
+        "VariableMapContainsKey", "VariableMapContainsValue", "VariableMapExists",
+    )},
+    "ScriptValue": SCOPE_RETURNING_ACCESSORS | TOPSCOPE_RETURNING_ACCESSORS,
+}
+
+
+def scope_reader_reason(chain: "Chain") -> str | None:
+    """Why a scope-only function in `chain` follows an accessor that returns no
+    scope, or None. Only an accessor before it counts, never the first step."""
+    for index in range(2, len(chain.steps)):
+        name = _step_name(chain.steps[index])
+        allowed = _SCOPE_READERS.get(name)
+        if allowed is None:
+            continue
+        before = _step_name(chain.steps[index - 1])
+        if before not in allowed:
+            return (
+                f"'{name}' is read off a script scope, and '{before}' returns "
+                f"an object, not a scope: write '{before}.MakeScope.{name}(…)' "
+                "(the engine finds no such promote there and draws nothing)"
+            )
+    return None
+
+
 # The hand-typed table as written above, before the vanilla fold's terminals
 # join it below. The blind-pair detector tells a hand-typed `value` from a
 # folded one by it, and the fold drops an extras entry that a pair here shadows.
@@ -1609,7 +1659,8 @@ def validate_chain(chain: Chain, context: str, catalog: dict[str, dict[str, str]
       the upstream filter).
 
     Each subsequent step must be a valid accessor on the prior step's resolved
-    type per the catalog.
+    type per the catalog, and a scope-only function (`Var`, `ScriptValue`, …)
+    must follow an accessor that returns a scope (`scope_reader_reason`).
     """
     if not chain.steps:
         return None
@@ -1627,6 +1678,10 @@ def validate_chain(chain: Chain, context: str, catalog: dict[str, dict[str, str]
         for step_full in chain.steps:
             if _step_name(step_full) in denied_accessors:
                 return denied_accessors[_step_name(step_full)]
+    # Names, not types, so it holds after an unknown first step too (#2297).
+    scope_reason = scope_reader_reason(chain)
+    if scope_reason is not None:
+        return scope_reason
 
     current = resolve_first_step(first, context)
 

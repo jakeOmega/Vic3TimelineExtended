@@ -2774,7 +2774,7 @@ class NuclearReachMapTest(_RoomBranches, unittest.TestCase):
         texts = loc_values()
         for key in ("te_jmap_tt_reach_bombers_subject_next", "te_jmap_tt_reach_bombers_subject_region",
                     "te_jmap_tt_reach_bombers_host_next", "te_jmap_tt_reach_bombers_host_region"):
-            self.assertIn("[THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]", texts[key], key)
+            self.assertIn("[THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]", texts[key], key)
         for key in ("te_jmap_tt_reach_bombers_region", "te_jmap_tt_reach_bombers_subject_region",
                     "te_jmap_tt_reach_bombers_host_region", "te_jmap_tt_reach_none"):
             self.assertIn("[THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]", texts[key], key)
