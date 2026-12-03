@@ -1161,7 +1161,6 @@ te_pa_org_ai_quarter = {
 			te_pa_osa_any_org = yes
 		}
 		save_scope_as = te_pa_home
-		te_pa_osa_selfcheck_suppress_read = yes
 		every_political_movement = {
 			limit = { te_pa_osa_live = yes }
 			te_pa_org_ai_pair = yes
@@ -1217,7 +1216,7 @@ te_pa_org_ai_took = {
 # suppression paired with the posture, only where the country has authority to spare (te_pa_osa_ai_supp_authority
 # free, as the firms' actions test theirs: vanilla's own cost of a suppression is not a figure script can read), and
 # let go once its free authority falls below 0, or the posture or the speech law no longer allows it. Self-check
-# org_ai_suppress reads whether the engine took it.
+# org_ai_suppress reads whether the engine kept it (te_pa_osa_selfcheck_suppress arms it on this movement).
 te_pa_org_ai_pair = {
 	if = {
 		limit = {
@@ -1423,8 +1422,8 @@ te_pa_osa_resume = {
 # no verdict, and the movement's modifiers go with it (their stamps wait in the mirror; a re-formed movement gets them
 # back at its quarter while they run). The AI pairing lets go of its suppression and drops its mark: the pairing walks
 # only live records, so nothing else would end a suppression it placed on a movement no longer hosted (the debug
-# switch off), and the mark restored onto a re-formed movement that is not suppressed, the org_ai_suppress self-check
-# would read it as BROKEN.
+# switch off), and the mark restored onto a re-formed movement that is not suppressed, the pairing would take for a
+# suppression of its own.
 te_pa_org_suspend = {
 	# Organizations A2b: its petition under way lapses, its candidacy goes, its talks close (te_pa_org_pt_suspend).
 	te_pa_org_pt_suspend = yes
@@ -1445,42 +1444,115 @@ te_pa_org_suspend = {
 # Self-checks (TE_SELF_CHECK, docs/testing/private-actors-playtest.md § Self-checks)
 # ---------------------------------------------------------------------------
 
-# org_ai_suppress (§ 15 step 2: unread whether set_suppression from script takes on a movement an AI government holds):
-# armed at the first pairing, read at the next quarter's: OK when the movement reads suppressed, BROKEN otherwise, with
-# its support. Fallback: drop the pairing (step 2) and leave suppression to vanilla's AI.
+# org_ai_suppress (§ 15 step 2: unread whether set_suppression from script takes on a movement an AI government holds;
+# read OK in Greece in 1900 and BROKEN in Sokoto in 2003 on 2026-12-02, #2302). The first pairing to suppress a movement
+# arms it on that movement itself: a reference to it, its type's number (te_pa_gen_mv_n, for the line) and its country,
+# with whether it read suppressed at once after the call (took). That country's next quarter reads it, before its
+# pairing runs again (te_pa_quarter calls the read before te_pa_org_ai_quarter, so a country no longer governed by the
+# AI still reads): OK when the movement reads suppressed, BROKEN otherwise, each with the country's free authority and
+# whether vanilla now promotes the movement. The verdict is taken only where the pairing would still hold the
+# suppression; otherwise NO_VERDICT, the arm is let go and the next pairing arms it again: the movement gone or re-formed
+# since (why=1: the reference no longer resolves to a movement of its type), the pairing's mark gone (2: the rule went
+# off, whose teardown let go), the movement frozen in its uprising or no longer an organization (3), no longer
+# Restrained (4), Protected Speech in force (5: vanilla lifts every suppression when it passes), the country no longer
+# an AI government (6) or its free authority below 0 (7: the pairing lets go there itself); and an arm whose country never
+# read it within two quarters (8: the country gone). The first version read any movement of the reading country that
+# held the pairing's mark (te_pa_sc_org_supp_month and _read): the markers are renamed (te_pa_sc_org_supp2_), so a game
+# that read it arms again. Fallback: drop the pairing (step 2) and leave suppression to vanilla's AI.
+# Political movement scope, te_pa_org_ai_pair's suppression (scope:te_pa_home its country).
 te_pa_osa_selfcheck_suppress = {
 	if = {
-		limit = { NOT = { has_global_variable = te_pa_sc_org_supp_month } }
-		set_global_variable = { name = te_pa_sc_org_supp_month value = te_history_month_index }
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_org_supp2_month }
+			NOT = { has_global_variable = te_pa_sc_org_supp2_read }
+		}
+		set_global_variable = { name = te_pa_sc_org_supp2_month value = te_history_month_index }
+		set_global_variable = { name = te_pa_sc_org_supp2_mv value = this }
+		set_global_variable = { name = te_pa_sc_org_supp2_mvn value = te_pa_gen_mv_n }
+		set_global_variable = { name = te_pa_sc_org_supp2_home value = scope:te_pa_home }
+		set_global_variable = { name = te_pa_sc_org_supp2_took value = te_pa_osa_row_suppr }
 	}
 }
-# Country scope, te_pa_org_ai_quarter's start (before the pairing, which would set it again): the verdict, a quarter
-# after the arm, on an organization this pairing suppressed.
+# Country scope, te_pa_quarter before te_pa_org_ai_quarter (every country's quarter, an AI government's or not): the
+# verdict on the armed movement at its country's next quarter, or NO_VERDICT; either way the arm is let go. The figures a
+# line prints are staged in globals (a debug_log reads no saved scope), and removed after it.
 te_pa_osa_selfcheck_suppress_read = {
 	if = {
 		limit = {
-			has_global_variable = te_pa_sc_org_supp_month
-			NOT = { has_global_variable = te_pa_sc_org_supp_read }
-			global_var:te_pa_sc_org_supp_month < te_history_month_index
+			has_global_variable = te_pa_sc_org_supp2_month
+			global_var:te_pa_sc_org_supp2_home ?= this
+			global_var:te_pa_sc_org_supp2_month < te_history_month_index
 		}
-		random_political_movement = {
-			limit = { has_variable = te_pa_org_ai_supp }
-			save_scope_as = te_pa_sc_supp_mv
+		global_var:te_pa_sc_org_supp2_mv ?= {
+			if = {
+				limit = { global_var:te_pa_sc_org_supp2_mvn = te_pa_gen_mv_n }
+				save_scope_as = te_pa_sc_supp_mv
+			}
+		}
+		set_global_variable = { name = te_pa_sc_supp_why value = 0 }
+		set_global_variable = { name = te_pa_sc_supp_auth value = te_pa_free_authority }
+		if = {
+			limit = { NOT = { exists = scope:te_pa_sc_supp_mv } }
+			set_global_variable = { name = te_pa_sc_supp_why value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_sc_supp_mv = { NOT = { has_variable = te_pa_org_ai_supp } } }
+			set_global_variable = { name = te_pa_sc_supp_why value = 2 }
+		}
+		else_if = {
+			limit = { scope:te_pa_sc_supp_mv = { te_pa_osa_live = no } }
+			set_global_variable = { name = te_pa_sc_supp_why value = 3 }
+		}
+		else_if = {
+			limit = { scope:te_pa_sc_supp_mv = { NOT = { var:te_pa_posture ?= -1 } } }
+			set_global_variable = { name = te_pa_sc_supp_why value = 4 }
+		}
+		else_if = {
+			limit = { has_law = law_type:law_protected_speech }
+			set_global_variable = { name = te_pa_sc_supp_why value = 5 }
+		}
+		else_if = {
+			limit = { is_ai = no }
+			set_global_variable = { name = te_pa_sc_supp_why value = 6 }
+		}
+		else_if = {
+			limit = { te_pa_free_authority < 0 }
+			set_global_variable = { name = te_pa_sc_supp_why value = 7 }
 		}
 		if = {
-			limit = { exists = scope:te_pa_sc_supp_mv }
-			set_global_variable = { name = te_pa_sc_org_supp_read value = 1 }
-			# The movement by its type's number (te_pa_gen_mv_n), staged in a global as TE_ORG_STAGE's is: a saved
-			# movement's name prints as _name in a debug_log (session F, 2026-12-02).
-			scope:te_pa_sc_supp_mv = { set_global_variable = { name = te_pa_sc_supp_mvn value = te_pa_gen_mv_n } }
+			limit = { global_var:te_pa_sc_supp_why ?= 0 }
+			set_global_variable = { name = te_pa_sc_org_supp2_read value = 1 }
+			scope:te_pa_sc_supp_mv = { set_global_variable = { name = te_pa_sc_supp_prom value = te_pa_osa_row_bolst } }
 			if = {
 				limit = { scope:te_pa_sc_supp_mv = { is_being_suppressed = yes } }
-				debug_log = "TE_SELF_CHECK OK org_ai_suppress type=[GetGlobalVariable('te_pa_sc_supp_mvn').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (an AI government's set_suppression from script holds a quarter later) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK OK org_ai_suppress type=[GetGlobalVariable('te_pa_sc_org_supp2_mvn').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] authority=[GetGlobalVariable('te_pa_sc_supp_auth').GetValue|0] took=[GetGlobalVariable('te_pa_sc_org_supp2_took').GetValue|0] (an AI government's set_suppression from script holds a quarter later on the movement it suppressed) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN org_ai_suppress type=[GetGlobalVariable('te_pa_sc_supp_mvn').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (set_suppression = yes from script did not hold a quarter later; fallback: drop the pairing, te_pa_org_ai_pair) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN org_ai_suppress type=[GetGlobalVariable('te_pa_sc_org_supp2_mvn').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] authority=[GetGlobalVariable('te_pa_sc_supp_auth').GetValue|0] took=[GetGlobalVariable('te_pa_sc_org_supp2_took').GetValue|0] promoted=[GetGlobalVariable('te_pa_sc_supp_prom').GetValue|0] (set_suppression = yes from script did not hold a quarter later on the movement it suppressed, still Restrained and marked, the speech law and authority allowing it: took=1 then vanilla undid it, took=0 it may never have taken; fallback: drop the pairing, te_pa_org_ai_pair) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
-			remove_global_variable = te_pa_sc_supp_mvn
+			remove_global_variable = te_pa_sc_supp_prom
 		}
+		else = {
+			debug_log = "TE_SELF_CHECK NO_VERDICT org_ai_suppress why=[GetGlobalVariable('te_pa_sc_supp_why').GetValue|0] type=[GetGlobalVariable('te_pa_sc_org_supp2_mvn').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (no reading: 1 the movement gone or re-formed, 2 the pairing's mark gone, 3 frozen in its uprising, 4 no longer Restrained, 5 Protected Speech, 6 no longer an AI government, 7 free authority below 0; the next pairing arms it again) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_pa_sc_supp_why
+		remove_global_variable = te_pa_sc_supp_auth
+		te_pa_osa_selfcheck_suppress_drop = yes
 	}
+	else_if = {
+		limit = {
+			has_global_variable = te_pa_sc_org_supp2_month
+			global_var:te_pa_sc_org_supp2_month < te_pa_osa_sc_supp_lapse
+		}
+		debug_log = "TE_SELF_CHECK NO_VERDICT org_ai_suppress why=8 type=[GetGlobalVariable('te_pa_sc_org_supp2_mvn').GetValue|0] (its country never read the arm within two quarters: the country gone; the next pairing arms it again) date=[TimeKeeper.GetCurrentDate.GetString]"
+		te_pa_osa_selfcheck_suppress_drop = yes
+	}
+}
+# The arm let go (the read's end): the next pairing to suppress a movement arms it again, unless a verdict was read.
+te_pa_osa_selfcheck_suppress_drop = {
+	remove_global_variable = te_pa_sc_org_supp2_month
+	remove_global_variable = te_pa_sc_org_supp2_mv
+	remove_global_variable = te_pa_sc_org_supp2_mvn
+	remove_global_variable = te_pa_sc_org_supp2_home
+	remove_global_variable = te_pa_sc_org_supp2_took
 }
