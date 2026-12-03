@@ -6624,6 +6624,16 @@ compares a line's actor before its kind or a firm-only verb, or its target befor
 wrapper's `THIS` (§ "`change_appeasement`'s `appeasement_special_events_*` Factor Names the Event, Not the Sign")
 was the same error.
 
+Where both sides can hold either type, a test of one side's kind is not enough: tie the two in one condition, as
+`te_pa_ledger_add_replacing` does (`OR = { AND = { var:te_pa_l_akind ?= 2 scope:te_pa_l_actor = { te_pa_is_ma = yes } }
+AND = { NOT = { has_variable = te_pa_l_akind } scope:te_pa_l_actor = { te_pa_is_ma = no } } }`). `te_pa_cm_line_prev`
+tested the line's kind alone (firms' lines only), and once an organization's Campaign spent through the firms' path
+the spender was a political movement: 33 lines (`left was 'company', right was 'political_movement'`) in 18 game
+months of a played 2003 game, one for each firm's line of the same verb and known flag in the ledger at each line an
+organization's spend wrote (#2321). `pa_actor_reach.py`'s `ledger_pair_findings` fails on a ledger walk whose conditions before the comparison
+(its limit, and the `if`, `else_if` and `else` blocks around it) let a firm's line meet a movement actor or the reverse,
+taking the other side's kind from the kind table in `test_pa_actor_reach.py`.
+
 ## `is_strongest_ig_in_government` Logs on a Group Outside Government: Test `is_in_government` First (Read in Game, 2026-12-02)
 
 `is_strongest_ig_in_government = yes` on an interest group that is not in government is not a quiet false: each

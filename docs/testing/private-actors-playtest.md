@@ -3567,3 +3567,23 @@ the load-time check typed its `if`s against the country and logged 20 lines at e
     governing groups' stance") still come: a Grant with reason 5 from a Tolerated or Restrained organization means the
     stance carried it. `debug.log` holds one `TE_SELF_CHECK OK org_gov_stance` line (§ Self-checks); a BROKEN line
     means the AI answers a Demand on its posture alone.
+
+### #2321: an organization's campaign money finds its own line (item 536; 2026-12-02)
+
+`te_pa_cm_line_prev`, which finds the line a campaign-money spend would rewrite, compared every firm's line with the
+spender once an organization spent through the firms' path, and logged `Left side and right side during comparison
+were of different types (left was 'company', right was 'political_movement')` at `te_pa_politics_effects.txt:899` (33
+lines in 18 game months of a played 2003 game). It now ties the line's kind to the spender's, as
+`te_pa_ledger_add_replacing` does. The ledger was right before (the writer's own walk already tied the kinds), and is
+the same now: an organization keeps one campaign line for each verb (43 a campaign, 44 patronage), known flag and
+group, its sum added at each spend, as a firm does. Any save where a labor organization spends while firms' campaign
+lines (43, 44) are in the ledger: an AI country's Union over a year or two, or the builder's setup
+(`/home/jakef/src/.vic3te-wave/scratch/rel150/fix-cmline/pa2321_spend.txt`, outside the repository; `TE_2321` lines,
+run twice on the same day).
+
+536. **No type error, one line rewritten.** `error.log` holds no `different types` line at
+    `te_pa_politics_effects.txt` (the comparison is now near line 913). With the setup: the first run logs `spent=1` and
+    `after orglines` one more than `before orglines` where the organization had no line for that verb and group, the
+    same where it had; the second run logs the same `orglines` before and after and an `orgsum` higher by the spend.
+    On the ledger tab the organization shows one "gives ... in patronage to <group>" (or "to the campaign of the party
+    of <group>") line, its sum the two spends', not two lines.
