@@ -3165,6 +3165,16 @@
    "n_org_march_let",
    "n_org_march_policed",
    "n_org_march_forbidden"
+  ],
+  "Z8": [
+   "n_org_disobey",
+   "n_org_disobey_s",
+   "n_org_parallel",
+   "n_org_parallel_s",
+   "n_org_cn_boycott",
+   "n_org_cn_sabotage",
+   "n_org_cn_sabotage_s",
+   "n_org_parallel_swept"
   ]
  },
  "pa_goals": [
@@ -3251,7 +3261,15 @@
   "heir_failed": 432,
   "march_let": 433,
   "march_policed": 434,
-  "march_forbidden": 435
+  "march_forbidden": 435,
+  "disobey": 436,
+  "disobey_s": 437,
+  "parallel": 438,
+  "parallel_s": 439,
+  "cn_boycott": 440,
+  "cn_sabotage": 441,
+  "cn_sabotage_s": 442,
+  "parallel_swept": 443
  },
  "pa_survival_line": 80,
  "pa_kinds": [
@@ -4306,6 +4324,38 @@
   "435": [
    "state",
    "is forbidden to march its militia through the capital"
+  ],
+  "436": [
+   "routine",
+   "leads a refusal of taxes in a state"
+  ],
+  "437": [
+   "routine",
+   "leads a refusal of taxes in a state through its secret network"
+  ],
+  "438": [
+   "routine",
+   "sets up its own courts and tax collectors in a state"
+  ],
+  "439": [
+   "routine",
+   "sets up its own courts and tax collectors in a state through its secret network"
+  ],
+  "440": [
+   "routine",
+   "calls a boycott of a foreign concession"
+  ],
+  "441": [
+   "routine",
+   "sabotages a foreign concession"
+  ],
+  "442": [
+   "routine",
+   "sabotages a foreign concession through an armed cell"
+  ],
+  "443": [
+   "state",
+   "has its parallel administration broken up by a Sweep"
   ]
  }
 }

@@ -624,3 +624,16 @@ te_pa_org_selfcheck_slots_waiting = {
 		set_global_variable = { name = te_pa_sc_org_big_min value = 0 }
 	}
 }
+
+# Country scope, te_pa_resume (§ 21.12, issue #2168: off pauses, on resumes): each slot's month taken moves on by the
+# months off, so the year a slot is held before a challenge can carry has as long left as it had at the switch. A
+# challenger's readings (te_pa_mv_slot_chal_n) are a count, not a month, and the ranking's copies of a target's month
+# (te_pa_slot_tgt_since) are dropped within the ranking.
+te_pa_org_slots_resume = {
+	te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_resume_one }
+}
+
+# Country scope, through te_pa_gen_ma_each_slot (N the slot).
+te_pa_org_slot_resume_one = {
+	te_pa_month_shift = { VAR = te_pa_mai$N$_since }
+}

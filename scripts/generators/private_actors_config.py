@@ -315,6 +315,12 @@ ORG_RECORD_A2B: tuple = (
 ORG_RECORD_B1: tuple = (
     "te_pa_org_march_month", "te_pa_org_march_until", "te_pa_org_revulsion_until", "te_pa_org_anger_until",
 )
+# Organizations (slice C, te_pa_orgv_c_effects.txt): the National organization's last Disobedience (once in two years)
+# and its Parallel Administration's end (two years), both month stamps (ORG_RECORD_C_STAMPS), and the state that
+# administration stands in (a state reference: the quarter drops it once the state is gone or another's, and the
+# Sweep and the rule's teardown end the administration there).
+ORG_RECORD_C_STAMPS: tuple = ("te_pa_org_disobey_month", "te_pa_org_parallel_until")
+ORG_RECORD_C: tuple = (*ORG_RECORD_C_STAMPS, "te_pa_org_parallel_at")
 # The fields of ORG_RECORD_STATE that are not month stamps: the free ban's flag and the AI pairing's mark.
 ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # Militancy's terms (§ 8.1), in the order the hover lists them: each a value te_pa_ml_<term>_value
@@ -354,6 +360,8 @@ MA_MIRROR_FIELDS: tuple = (
     *ORG_RECORD_A2B,
     # organizations (B1): the March's and the regicide's stamps
     *ORG_RECORD_B1,
+    # organizations (slice C): the National organization's Disobedience's and Parallel Administration's
+    *ORG_RECORD_C,
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
@@ -379,6 +387,8 @@ MA_MONTH_STAMPS: tuple = (
     *ORG_RECORD_A2B_STAMPS,
     # organizations (B1): the March's month and its year's end, the revulsion's end and the public anger's
     *ORG_RECORD_B1,
+    # organizations (slice C): the last Disobedience's month and the Parallel Administration's end
+    *ORG_RECORD_C_STAMPS,
 )
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
@@ -402,11 +412,11 @@ MA_DERIVED_FIELDS: tuple = (
     # at each quarter)
     "te_pa_mil", *(f"te_pa_ml_{t}" for t in ORG_MIL_TERMS),
     *(f"te_pa_{h}_{part}" for h in ("org", "cell", "arm") for part in ("ceil", "upk", "st", "price", "q0", "dy")),
-    # organizations (A2a): its goals' pressure, weight, score and chance this turn (te_pa_score_one's, for its six goals,
-    # § 10.6), and a campaign's staging, the firms' shared spender's (its sum wanted, open and secret parts, paid, units
+    # organizations (A2a): its goals' pressure, weight, score and chance this turn (te_pa_score_one's, for its goals,
+    # § 10.6; slice C's Autonomy among them), and a campaign's staging, the firms' shared spender's (its sum wanted, open and secret parts, paid, units
     # and momentum; and its open money since its last turn, dropped at each turn, Donation Limits' year)
     *(f"te_pa_{k}_o_{g}" for k in ("p", "w", "s", "n")
-      for g in ("demand", "recog", "growth", "resist", "power", "share", "defend")),
+      for g in ("demand", "recog", "growth", "resist", "power", "share", "auton", "defend")),
     "te_pa_cm_want", "te_pa_cm_open", "te_pa_cm_hidden", "te_pa_cm_paid", "te_pa_cm_units", "te_pa_cm_mom",
     "te_pa_cm_open_year",
     # pa7: the spend's parts, which te_pa_cm_pick writes afresh for every spender (an organization's one part, share 1,

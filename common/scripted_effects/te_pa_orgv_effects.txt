@@ -53,14 +53,15 @@ te_pa_orgv_rv_fade = {
 	}
 }
 
-# Not frozen (te_pa_org_turn's gate): its goal, then one verb (§ 10.3, § 21.4), for the Union (A2) and the Vanguard or
-# paramilitary (slice B1, its three flavors). The National organization's and the Reform league's are slices C and D's.
+# Not frozen (te_pa_org_turn's gate): its goal, then one verb (§ 10.3, § 21.4), for the Union (A2), the Vanguard or
+# paramilitary (slice B1, its three flavors) and the National organization (slice C). The Reform league's is slice D's.
 te_pa_orgv_turn = {
 	if = {
 		limit = {
 			OR = {
 				te_pa_gen_org_arch = 1
 				te_pa_gen_org_arch = 2
+				te_pa_gen_org_arch = 3
 			}
 		}
 		save_scope_as = te_pa_orgv_mv
@@ -73,6 +74,12 @@ te_pa_orgv_turn = {
 		}
 		else = {
 			te_pa_drop = { VAR = te_pa_org_demand }
+		}
+		# Slice C: the National organization's Autonomy reading and its Parallel Administration's income
+		# (te_pa_orgv_c_effects.txt).
+		if = {
+			limit = { te_pa_gen_org_arch = 3 }
+			te_pa_orgv_c_turn = yes
 		}
 		te_pa_orgv_choose_goal = yes
 		te_pa_orgv_act = yes
@@ -107,6 +114,7 @@ te_pa_orgv_choose_goal = {
 	te_pa_score_one = { G = o_resist CODE = 304 }
 	te_pa_score_one = { G = o_power CODE = 305 }
 	te_pa_score_one = { G = o_share CODE = 306 }
+	te_pa_score_one = { G = o_auton CODE = 307 }
 	te_pa_score_one = { G = o_defend CODE = 308 }
 	set_local_variable = { name = te_pa_best_s value = 0 }
 	set_local_variable = { name = te_pa_best_g value = 0 }
@@ -116,6 +124,7 @@ te_pa_orgv_choose_goal = {
 	te_pa_choose_held = { G = o_resist CODE = 304 }
 	te_pa_choose_held = { G = o_power CODE = 305 }
 	te_pa_choose_held = { G = o_share CODE = 306 }
+	te_pa_choose_held = { G = o_auton CODE = 307 }
 	te_pa_choose_held = { G = o_defend CODE = 308 }
 	te_pa_choose_one = { G = o_demand CODE = 301 }
 	te_pa_choose_one = { G = o_recog CODE = 302 }
@@ -123,6 +132,7 @@ te_pa_orgv_choose_goal = {
 	te_pa_choose_one = { G = o_resist CODE = 304 }
 	te_pa_choose_one = { G = o_power CODE = 305 }
 	te_pa_choose_one = { G = o_share CODE = 306 }
+	te_pa_choose_one = { G = o_auton CODE = 307 }
 	te_pa_choose_one = { G = o_defend CODE = 308 }
 	set_variable = { name = te_pa_goal value = local_var:te_pa_best_g }
 }
@@ -130,7 +140,7 @@ te_pa_orgv_choose_goal = {
 # One verb a turn (§ 21.4): the goal's ordered list (Rally is A1b's te_pa_orgv_rally), each verb skipped where it is not
 # in the kit of its archetype, flavor and stage (te_pa_orgv_kit_<verb>) or does not pass (te_pa_orgv_can_<verb>); the
 # first that passes is taken. One list a goal serves every archetype: a verb outside an archetype's kit is skipped. A
-# verb another slice builds (Disobedience, the deed) is named where it stands in the list and skipped, so the turn takes
+# verb another slice builds (the deed, slice B2's) is named where it stands in the list and skipped, so the turn takes
 # the next. The verb taken is marked for the turn (local te_pa_orgv_did_<verb>, te_pa_orgv_try) for the March
 # (te_pa_orgv_march_turn): a local lives to the end of the effect that runs every organization's turn, so the two the
 # March reads are reset here.
@@ -173,12 +183,16 @@ te_pa_orgv_act = {
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 304 }
-		# Resistance: Disobedience (slices C and D), Street Fight (slice B1), Attack (B1, not the Union's), Sabotage
-		# (Armed: a firm's works, then for the Vanguard flavor infrastructure), then its petition for Terms (A2b's).
+		# Resistance: Disobedience (slice C's National organization; slice D's Reform league), Street Fight (slice B1),
+		# Attack (B1, not the Union's), Sabotage (Armed: a firm's works, then for the Vanguard flavor and the National
+		# organization infrastructure, then the National organization's of a concession), then its petition for Terms
+		# (A2b's).
+		te_pa_orgv_try = { V = disobey }
 		te_pa_orgv_try = { V = street_fight }
 		te_pa_orgv_try = { V = attack }
 		te_pa_orgv_try = { V = sabotage }
 		te_pa_orgv_try = { V = sabotage_infra }
+		te_pa_orgv_try = { V = sabotage_cn }
 		te_pa_orgv_try = { V = terms }
 	}
 	else_if = {
@@ -192,6 +206,22 @@ te_pa_orgv_act = {
 		te_pa_orgv_try = { V = expropriate }
 		te_pa_orgv_try = { V = street_fight }
 		te_pa_orgv_try = { V = rally }
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 307 }
+		# Autonomy (slice C, the National organization's; § 21.4's list, Parallel Administration, Disobedience, Boycott,
+		# Attack, Sabotage): Parallel Administration (Underground and Armed, one at a time), Disobedience (once in two
+		# years), the Boycott of a concession (Militant), then at Armed Assassinate of a leader (its own 10% roll and five
+		# years' wait, before the rest as the Power list has it), the Sabotage of a concession, Attack and the Sabotage of
+		# infrastructure. A verb whose mark already lies on each of its states passes the turn on, so the armed verbs
+		# take their turns in its states.
+		te_pa_orgv_try = { V = parallel }
+		te_pa_orgv_try = { V = disobey }
+		te_pa_orgv_try = { V = boycott_cn }
+		te_pa_orgv_try = { V = assn_leader }
+		te_pa_orgv_try = { V = sabotage_cn }
+		te_pa_orgv_try = { V = attack }
+		te_pa_orgv_try = { V = sabotage_infra }
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 308 }
@@ -692,7 +722,8 @@ te_pa_orgv_row_copy = {
 # ---------------------------------------------------------------------------
 
 # te_pa_osa_expose_roll's exposure of holding H (te_pa_orgv_reveal_$H$): its network's (cell) gives its secret lines
-# their author (401, 403; slice B1's 417, 418) and makes each town it pressed in secret known to be pressed by it.
+# their author (401, 403; slice B1's 417, 418; slice C's 437, 439) and makes each town it pressed in secret known to be
+# pressed by it.
 te_pa_orgv_reveal_cell = {
 	save_scope_as = te_pa_orgv_mv
 	scope:te_pa_home ?= {
@@ -713,6 +744,9 @@ te_pa_orgv_reveal_cell = {
 						# slice B1: its secret Street Fights and Expropriations
 						var:te_pa_l_verb ?= 417
 						var:te_pa_l_verb ?= 418
+						# slice C: its secret Disobedience and Parallel Administration
+						var:te_pa_l_verb ?= 437
+						var:te_pa_l_verb ?= 439
 					}
 				}
 				set_variable = { name = te_pa_l_known value = 1 }
@@ -747,7 +781,7 @@ te_pa_orgv_reveal_cell = {
 	}
 }
 # Its armed wing's (slice A2b): its secret Sabotage and its attempts on a life whose author was unknown get it (408, 410;
-# slice B1's 420, 422, 424, 426).
+# slice B1's 420, 422, 424, 426; slice C's 442).
 te_pa_orgv_reveal_arm = {
 	save_scope_as = te_pa_orgv_mv
 	scope:te_pa_home ?= {
@@ -769,6 +803,8 @@ te_pa_orgv_reveal_arm = {
 						var:te_pa_l_verb ?= 422
 						var:te_pa_l_verb ?= 424
 						var:te_pa_l_verb ?= 426
+						# slice C: its secret Sabotage of a concession
+						var:te_pa_l_verb ?= 442
 					}
 				}
 				set_variable = { name = te_pa_l_known value = 1 }
@@ -949,6 +985,8 @@ te_pa_orgv_strike_quarter = {
 # te_pa_resume_world (the rule on again): the mark's end moves on by the months the rule was off.
 te_pa_orgv_state_resume = {
 	te_pa_month_shift_state = { VAR = te_pa_st_strike_until }
+	# Slice C: a concession's Boycott and Sabotage marks (te_pa_orgv_c_effects.txt).
+	te_pa_orgv_c_state_resume = yes
 }
 # Country scope, te_pa_osa_teardown (the rule switched off): the strikes' modifiers off their states (the state pulse
 # applies nothing with the rule off); the marks stay, so the rule back on re-applies them for the months they had left.
@@ -969,6 +1007,8 @@ te_pa_orgv_teardown = {
 		}
 		# Slice B1: an Attack's and a Sabotage of infrastructure's marks (te_pa_orgv_b_effects.txt).
 		te_pa_orgv_b_teardown = yes
+		# Slice C: Disobedience's and Parallel Administration's (te_pa_orgv_c_effects.txt).
+		te_pa_orgv_c_teardown = yes
 	}
 }
 

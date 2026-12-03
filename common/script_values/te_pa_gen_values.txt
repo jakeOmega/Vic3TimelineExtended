@@ -27711,6 +27711,9 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_march_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_revulsion_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_anger_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_disobey_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_parallel_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_parallel_at } add = 1 }
 }
 
 # Scope: a political movement. Its organization's archetype (the organizations design § 7.2,

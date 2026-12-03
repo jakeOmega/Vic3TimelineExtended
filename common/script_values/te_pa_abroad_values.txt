@@ -763,6 +763,12 @@ te_pa_cn_trouble_value = {
 	# (§ 8.6).
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_pledge } } subtract = te_pa_pr_guard_cut }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_cm_x } } add = te_pa_pr_cm_trouble }
+	# Organizations C (§ 11.2, § 10.3; te_pa_orgv_c_values.txt): an organization of the host whose people's homeland
+	# holds the state, Militant or above (te_pa_org_cn_homeland_term, the identity audit's one WALK_TERMS definition),
+	# and a National organization's Boycott and Sabotage of the concession, each for its year.
+	if = { limit = { te_pa_org_cn_homeland_term = yes } add = te_pa_cn_t_org }
+	if = { limit = { te_pa_orgv_c_v_cboy > te_history_month_index } add = te_pa_cn_t_org_boycott }
+	if = { limit = { te_pa_orgv_c_v_csab > te_history_month_index } add = te_pa_cn_t_org_sabotage }
 	min = 0
 	max = 100
 }

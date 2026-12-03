@@ -1,0 +1,109 @@
+﻿# Private Actors organizations, slice C: the National organization's figures (the organizations design § 10.3, § 10.6,
+# § 11.2, § 21.4; triggers in te_pa_orgv_c_triggers.txt, effects in te_pa_orgv_c_effects.txt). Every figure is a first
+# guess, named here with the design's section beside it so a play-test can move it; test_pa_orgv_c.py holds each to a
+# Python model. Political movement scope (an organization) unless a line says otherwise. No value here reads a culture,
+# a religion, a homeland or an acceptance: Autonomy's reading is the turn's (te_pa_orgv_c_auton_read), handed to its
+# pressure as a number.
+
+# ---------------------------------------------------------------------------
+# Readers (-1000 while unset)
+# ---------------------------------------------------------------------------
+
+# Its record's month stamps (ORG_RECORD_C, private_actors_config.py): its last Disobedience, and its Parallel
+# Administration's end.
+te_pa_orgv_c_v_disobey = { value = -1000 if = { limit = { has_variable = te_pa_org_disobey_month } value = var:te_pa_org_disobey_month } }
+te_pa_orgv_c_v_parallel = { value = -1000 if = { limit = { has_variable = te_pa_org_parallel_until } value = var:te_pa_org_parallel_until } }
+# State scope: the end month of a Boycott and of a Sabotage of a concession there (te_pa_st_cboy_until,
+# te_pa_st_csab_until), which the concession's Trouble reads (te_pa_cn_trouble_value).
+te_pa_orgv_c_v_cboy = { value = -1000 if = { limit = { has_variable = te_pa_st_cboy_until } value = var:te_pa_st_cboy_until } }
+te_pa_orgv_c_v_csab = { value = -1000 if = { limit = { has_variable = te_pa_st_csab_until } value = var:te_pa_st_csab_until } }
+
+# ---------------------------------------------------------------------------
+# 307 Autonomy (§ 10.6, § 21.4): its pressure in bands
+# ---------------------------------------------------------------------------
+
+# 60 where its people's acceptance is below 40 in any of its homeland states, 40 below 60, 20 below 80, else 0; for a
+# faith's organization the same by its religion's acceptance in the three incorporated states with most turmoil; 0 for
+# a cause's (the pan-national types and the Cossacks, whose Demand carries their cause). The acceptance is a comparison
+# (state_cultural_acceptance, state_religious_acceptance), so the turn reads the bands state by state into the local
+# te_pa_orgv_af (te_pa_orgv_c_auton_read, at its 40, 60 and 80 lines) before its goals are scored, and the pressure
+# takes the number: the National organization's alone (a local lives on through the country's walk, so another
+# archetype's turn must not read one a National organization's left).
+te_pa_p_o_auton_hi = 60
+te_pa_p_o_auton_mid = 40
+te_pa_p_o_auton_lo = 20
+te_pa_p_o_auton_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_gen_org_arch = 3
+			has_local_variable = te_pa_orgv_af
+		}
+		value = local_var:te_pa_orgv_af
+	}
+	min = 0
+	max = te_pa_pressure_max
+}
+# Its weight (§ 21.4, § 15): its voice's Boldness raises it, as the Demand's (mine: half a weight an axis).
+te_pa_w_o_auton_value = {
+	value = 1
+	add = { value = te_pa_v_bold_t multiply = te_pa_w_o_bold }
+	min = te_pa_weight_min
+	max = te_pa_weight_max
+}
+
+# ---------------------------------------------------------------------------
+# The verbs' sizes and waits (§ 10.3)
+# ---------------------------------------------------------------------------
+
+# Disobedience: once in two years (mine: a Militant organization's turns alternate it with a Boycott), a year of
+# te_pa_org_disobey (state_tax_collection_mult -0.15 at the open body's reach, or the network's at Underground:
+# te_pa_orgv_reach_now) on one of its states; a quarter's dues.
+te_pa_orgv_c_disobey_wait = 24
+te_pa_orgv_c_disobey_since = {
+	value = te_history_month_index
+	subtract = te_pa_orgv_c_disobey_wait
+}
+# Parallel Administration: two years of te_pa_org_parallel (state_tax_collection_mult -0.25 and the state's bureaucracy
+# cost +10%, at the network's reach) on its state with most turmoil; a quarter's dues to set it up, then half a year's
+# dues into its Funds at each turn while it stands (§ 10.3: "Funds + half a year's dues a year"), held to the room under
+# the Funds' cap.
+te_pa_orgv_c_parallel_months = 24
+te_pa_orgv_c_parallel_end = {
+	value = te_history_month_index
+	add = te_pa_orgv_c_parallel_months
+}
+te_pa_orgv_c_parallel_share = 0.5
+te_pa_orgv_c_parallel_income = {
+	value = te_pa_funds_year
+	multiply = te_pa_orgv_c_parallel_share
+	max = te_pa_funds_room
+	min = 0
+}
+# The Boycott and the Sabotage of a concession: each its state's mark for a year (te_pa_st_cboy_until,
+# te_pa_st_csab_until), which adds to the concession's Trouble while it runs (§ 10.3: +15 and +20).
+te_pa_orgv_c_cn_months = 12
+te_pa_orgv_c_cn_end = {
+	value = te_history_month_index
+	add = te_pa_orgv_c_cn_months
+}
+# The Sabotage's cut to the concession's strength (§ 10.3: -20), times the armed wing's reach (§ 21.1), never below 0;
+# the stronger of the state's two slots takes it.
+te_pa_orgv_c_csab_cut = 20
+te_pa_orgv_c_csab_cut_value = {
+	value = te_pa_orgv_c_csab_cut
+	multiply = te_pa_org_reach_arm
+}
+# State scope: slot N's strength, -1 where the slot holds nothing (the cut's pick).
+te_pa_orgv_c_cn_str_1 = { value = -1 if = { limit = { has_variable = te_pa_c1_str } value = var:te_pa_c1_str } }
+te_pa_orgv_c_cn_str_2 = { value = -1 if = { limit = { has_variable = te_pa_c2_str } value = var:te_pa_c2_str } }
+
+# ---------------------------------------------------------------------------
+# The concession's Trouble (§ 11.2, § 10.3; te_pa_cn_trouble_value's terms, te_pa_abroad_values.txt)
+# ---------------------------------------------------------------------------
+
+# While an organization of the host whose people's homeland holds the state is Militant or above
+# (te_pa_org_cn_homeland_term); while a National organization's Boycott of it runs; while its Sabotage's year runs.
+te_pa_cn_t_org = 10
+te_pa_cn_t_org_boycott = 15
+te_pa_cn_t_org_sabotage = 20

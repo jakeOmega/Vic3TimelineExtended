@@ -2182,6 +2182,8 @@ te_pa_resume = {
 	# Organizations A1b (§ 21.12): Emergency Measures' month, its lapse clock and the underground alert's month
 	# (te_pa_osa_effects.txt).
 	te_pa_osa_resume = yes
+	# Organizations C (§ 14): each identity slot's month taken (te_pa_org_slot_effects.txt).
+	te_pa_org_slots_resume = yes
 	# The chassis S4 (§ 7.4): each movement actor's month stamps (private_actors_config.MA_MONTH_STAMPS) by the months
 	# off. A record whose movement was gone through the rule-off waits in the mirror, whose month predates the teardown,
 	# and moves at its attach by the months since, so no stamp moves twice. Nothing for a rule off and on in one month.
@@ -2223,6 +2225,8 @@ te_pa_resume_world = {
 				has_variable = te_pa_st_sb_until
 				has_variable = te_pa_st_lift_type
 				has_variable = te_pa_st_strike_until
+				has_variable = te_pa_st_cboy_until
+				has_variable = te_pa_st_csab_until
 			}
 		}
 		# Task 4a: a foundation's freshness (te_pa_trust_effects.txt).

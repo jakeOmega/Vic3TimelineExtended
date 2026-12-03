@@ -10,7 +10,7 @@ A state action's read of its own organization's people that decides only its ava
 4. The read is of the acted-on organization's own movement, reached from the action's own scope.
 5. It is not one piece of a pattern that works as a campaign against a people.
 
-A verb's "own movement" is checked, not assumed (#2287, narrowed by its review to a list of forms): in the organizations' own doing a culture or religion read is the acting organization's only as a test's value or a block of tests through the two names below (never inside a pop iteration that chooses), as its voice's in a block of `is_primary_culture_of`, as its own scope's or a walked organization's only compared with the slot key or the iterated pop's own, or as the iterated pop's own choosing a country, a list's element or its own organization; any other is another people's (`c_people`), and a trusted name filled from anything but the acting organization, or from a variable some write of which is not, fails (`c_fill`). Pinned sites (`TRUSTED_SITES`): `te_pa_org_mv` at `te_pa_org_month`; `te_pa_orgv_mv` at `te_pa_orgv_turn`, `te_pa_orgv_suspend`, `te_pa_orgv_reveal_cell`, `te_pa_orgv_reveal_arm`; `te_pa_exec_now` at `te_pa_ma_turn`, `te_pa_read_temperament`; `te_pa_ma_ig_now` at `te_pa_ma_turn`. `WALK_TERMS`: none.
+A verb's "own movement" is checked, not assumed (#2287, narrowed by its review to a list of forms): in the organizations' own doing a culture or religion read is the acting organization's only as a test's value or a block of tests through the two names below (never inside a pop iteration that chooses), as its voice's in a block of `is_primary_culture_of`, as its own scope's or a walked organization's only compared with the slot key or the iterated pop's own, or as the iterated pop's own choosing a country, a list's element or its own organization; any other is another people's (`c_people`), and a trusted name filled from anything but the acting organization, or from a variable some write of which is not, fails (`c_fill`). Pinned sites (`TRUSTED_SITES`): `te_pa_org_mv` at `te_pa_org_month`; `te_pa_orgv_mv` at `te_pa_orgv_turn`, `te_pa_orgv_suspend`, `te_pa_orgv_reveal_cell`, `te_pa_orgv_reveal_arm`; `te_pa_exec_now` at `te_pa_ma_turn`, `te_pa_read_temperament`; `te_pa_ma_ig_now` at `te_pa_ma_turn`. `WALK_TERMS`: `te_pa_org_cn_homeland_term`.
 
 ## The acting organization's names
 
@@ -18,11 +18,11 @@ A verb's "own movement" is checked, not assumed (#2287, narrowed by its review t
 - every name the organizations' definitions save at an actor's own scope (a read of an untrusted one's people fails):
   - `te_pa_act_firm` (not trusted): `te_pa_org_ai_armed`
   - `te_pa_firm` (not trusted): `te_pa_ma_turn`
-  - `te_pa_l_actor` (not trusted): `te_pa_org_stage_set`, `te_pa_orgv_arm_line`, `te_pa_orgv_assn_attempt`, `te_pa_orgv_line`
+  - `te_pa_l_actor` (not trusted): `te_pa_org_march_line`, `te_pa_org_stage_set`, `te_pa_orgv_arm_line`, `te_pa_orgv_assn_attempt`, `te_pa_orgv_assn_leader_roll`, `te_pa_orgv_c_line`, `te_pa_orgv_do_expropriate`, `te_pa_orgv_do_street_fight`, `te_pa_orgv_hit_state`, `te_pa_orgv_line`, `te_pa_orgv_regicide_attempt`
   - `te_pa_ma_gone` (not trusted): `te_pa_ma_suspend`
-  - `te_pa_note_mv` (not trusted): `te_pa_org_pl_month`, `te_pa_org_stage_notice`, `te_pa_org_terms_break`, `te_pa_org_terms_settle`, `te_pa_orgv_arm_notice`
+  - `te_pa_note_mv` (not trusted): `te_pa_org_pl_month`, `te_pa_org_stage_notice`, `te_pa_org_terms_break`, `te_pa_org_terms_settle`, `te_pa_orgv_arm_notice`, `te_pa_orgv_b_notice`
   - `te_pa_org_cm_mv` (not trusted): `te_pa_org_cm_reveal`
-  - `te_pa_org_ev_mv` (a verb run in it is the organization's; a read of its people fails): `te_pa_org_stage_notice`, `te_pa_org_talks_gov`
+  - `te_pa_org_ev_mv` (a verb run in it is the organization's; a read of its people fails): `te_pa_org_stage_notice`, `te_pa_org_talks_gov`, `te_pa_orgv_march_turn`, `te_pa_orgv_regicide_attempt`
   - `te_pa_org_gone_mv` (not trusted): `te_pa_org_pt_suspend`
   - `te_pa_org_ledger_mv` (not trusted): `te_pa_org_stage_set`
   - `te_pa_org_line_mv` (not trusted): `te_pa_org_pl_line`, `te_pa_org_talks_counter`
@@ -42,10 +42,10 @@ _None._
 
 ## Coverage
 
-- roots: 793
-- definitions read: 2335
+- roots: 976
+- definitions read: 2565
 - vanilla definitions reached: 3
-- static modifiers read (added by a state action or the organizations' own script): 344
+- static modifiers read (added by a state action or the organizations' own script): 353
 - entities started (a journal entry, a decree, a trait, ...): 0
 - flags: 0
 - reviewed: 0
