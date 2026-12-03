@@ -183,7 +183,6 @@ AUDITS: tuple[Audit, ...] = (
         "Unbalanced braces in a `common/` file (the engine drops the rest of the file), an `INJECT:` on "
         "an entity the mod itself defines or REPLACEs (it never applies), and two bare declarations of "
         "one top-level name (only one survives).",
-        ci=None,
         where="trailing on the `INJECT:<name>` line (brace and collision flags take none)",
         builds_mod_state=True,
     ),
@@ -799,7 +798,7 @@ PROSE_FIGURES: tuple[Figure, ...] = (
     Figure("The other {N} build one.",
            lambda _: (len(_ci_builders()),),
            "CI audits whose `builds_mod_state` is True"),
-    Figure("The other {N} post-load audits stay out of CI.",
+    Figure("The post-load audits CI leaves out come to {N}:",
            lambda _: (len(_out_of_ci()),),
            "post-load audits with no CI command"),
     Figure("the {N} offline audit CLIs (all in CI)",
@@ -823,7 +822,7 @@ PROSE_NAMES: tuple[Names, ...] = (
     Names("CI-only audits (", ")", _ci_only, "the audits only CI runs"),
     Names("build one.", "Each prints its report", _ci_builders,
           "the CI audits whose `builds_mod_state` is True", exact=False),
-    Names("post-load audits stay out of CI.", "(vanilla data, loc index)", _out_of_ci,
+    Names("post-load audits CI leaves out come to", "(vanilla data, loc index)", _out_of_ci,
           "the post-load audits with no CI command"),
 )
 

@@ -308,16 +308,24 @@ te_pa_strength_buy_conn = {
 	}
 }
 
-# Company scope. A holding has ended: its four figures go, so the row and the reserve read none.
+# Company scope. A holding a rival can press (cartel, press, town, lab) has ended: its figures go, and so does its
+# pressure.
 te_pa_strength_drop = {
+	te_pa_strength_drop_figures = { H = $H$ }
+	# Issue #2160: a rival's pressure ends with the holding, so a new one never inherits it (te_pa_rivals_effects.txt).
+	te_pa_rv_drop = { H = $H$ }
+}
+
+# Company scope. A holding has ended: its four figures go, so the row and the reserve read none. The regulator and the
+# foundation end through this alone: no rival presses them (te_pa_rv_set's holdings), and a pressure drop there would
+# read six names nothing sets, which the engine lists at every launch (#2299).
+te_pa_strength_drop_figures = {
 	te_pa_drop = { VAR = te_pa_$H$_ceil }
 	te_pa_drop = { VAR = te_pa_$H$_price }
 	te_pa_drop = { VAR = te_pa_$H$_upk }
 	te_pa_drop = { VAR = te_pa_$H$_st }
 	te_pa_drop = { VAR = te_pa_$H$_q0 }
 	te_pa_drop = { VAR = te_pa_$H$_dy }
-	# Issue #2160: a rival's pressure ends with the holding, so a new one never inherits it (te_pa_rivals_effects.txt).
-	te_pa_rv_drop = { H = $H$ }
 }
 
 # ---------------------------------------------------------------------------

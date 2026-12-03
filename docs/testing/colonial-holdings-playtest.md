@@ -177,6 +177,11 @@ record of the entry, `colonial_empire_has_ended` and Negotiated Withdrawal (a sm
 ten years, decaying). The colony test did not flicker: each time the AI pressed Planned Full Decolonization seconds after
 the add (`DECOL_DEBUG`), Bornu during the civil war that had made its states look like colonies (#1735, fixed in #1746).
 
+**2026-12-02: OK, `ended_before=yes`, four times, on 1.15.3.** The owner's campaign, launch of 16:56 (`main` at
+about `380a1d4f9`), `debug.log`: the Qing (`ZHO`, added 2001.11.5, OK 2001.12.5), the Iberian Union (2002.7.2, OK
+2002.8.1), the United Netherlands (2002.7.10, OK 2002.8.9) and Zealand (`D29`, 2003.3.26, OK 2003.4.25). No add went
+without its verdict.
+
 ### Checks
 
 | Check | Expect | If it fails |

@@ -826,3 +826,75 @@ Percent, negative a bonus, every carrier to each era, the world's anomaly 0:
 - **Yellow fever and sleeping sickness**: neither yields to Quinine, so each would need its own field and relief; the
   tsetse fly's large effect on settlement runs through cattle and draft animals, which belongs with agriculture from
   climate.
+
+## 14. Relief toward the best climate, and a best of 10% (2026-12-03)
+
+### 14.1 Why
+
+Relief multiplied every term by one less the relief, winter's and sunshine's too, so it shrank a mild or sunny
+winter's draw as it shrank a harsh one's cost, and with every kind at 1.0 in era 13 every state ended at 0.
+Technology lowered comfort wherever the climate was good: Guadalajara lost its 10.7% draw by era 13, and a country
+holding every technology ended with states less attractive than a backward country's mild highland. The owner's
+ruling (2026-12-03): no technology should lower comfort, and the end of the game should bring every state toward
+the best a climate gives without technology. Easing only the costs would stop the fall but leave the gap: Wallachia
+under every technology would end at a 0.3% draw while Guadalajara kept 10.7.
+
+### 14.2 Formula
+
+Relief closes its share of each term's gap to the term's best, not to 0:
+
+```
+term after relief = raw x (1 - relief) + best x relief
+best    = 0 for heat, frost, dry land and malaria                  unchanged: raw x (1 - relief)
+best    = -(per degree x (M - N)) = -7.2 for winter                te_climate_winter_draw_max
+best    = -(per hour x (S1 - S0)) = -2.8 for sunshine              te_climate_sun_draw_max
+```
+
+- No term starts better than its best, so relief only ever raises comfort. With every relief whole, every state
+  draws the best climate's `te_climate_comfort_best`, 10%, whatever its record and the warming.
+- Within one country nothing moves people differently: two states' terms differ by one less the relief times their
+  raw difference, as before. Only the level rises, so a country with the technologies draws more than one without.
+  London minus Wallachia at era 10 is 3.3 under both rules; the Sun Belt's turn (§ 12.4) and the Front Range's
+  (§ 13.5) hold as they did.
+- The summer share stays before relief. What a hot state's winter and sun draw is what relief gives every state
+  alike, never its own: Singapore draws less than London at every era to 12 (era 10: 1.7% against 2.9%).
+- The early heating technologies (Water-tube Boiler and Rural Electrification, 0.1 winter relief each) now give
+  every state a small winter draw, London 0.7% by era 4 and 2.9% by era 10. The owner accepted that rather than split
+  Winter Relief into a cost relief and a later draw relief, which would need a seventh type (2026-12-03).
+
+### 14.3 The best climate draws 10%
+
+`te_climate_sun_full` falls from 6 to 5.2 h, so sunshine draws at most 2.8 and the best climate 7.2 + 2.8 = 10, a
+round figure for the player (owner, 2026-12-03). Two alternatives were set aside: the same total from a mild
+winter's limit of 14.3 °C, an odd constant, and 15% from winter's weight per degree at 0.95, which also raises every
+harsh winter's cost (Moscow 16.8 to 21.1): a rebalance, not a tidying.
+
+In 1836 a region's comfort moves 0.1 points on average. Those with between 5.2 and 6 h of winter sun and a mild
+summer lose up to 0.8: Guadalajara 10.7 to 9.9, Hawaii 8.7 to 8.0, Cape Colony 8.1 to 7.3; Denver's sun term draws
+2.8 for 3.1. 47 regions have a bonus over 0.5 in 1836, against 53. The Map Room's comfort scale takes −10 as its
+default end, and Current Comfort stays on Base Comfort's range, since the best raw climate draws 10 too.
+
+### 14.4 Calibration
+
+Percent, negative a bonus, every carrier to each era, the world's anomaly 0. Under § 13 every row read 0 at era 13.
+
+| Region | 1836 | Era 4 | Era 7 | Era 10 | Era 11 | Era 12 | Era 13 |
+|---|---|---|---|---|---|---|---|
+| Home Counties (London) | 0 | −0.7 | −1.4 | −2.9 | −4.3 | −6.6 | −10 |
+| Wallachia (Bucharest) | 26.0 | 12.7 | 4.1 | 0.4 | −2.3 | −5.4 | −10 |
+| Jalisco (Guadalajara) | −9.9 | −9.9 | −10.0 | −10.0 | −10.0 | −10.0 | −10 |
+| Moscow | 16.8 | 11.4 | 8.6 | 4.0 | 1.1 | −3.8 | −10 |
+| Malaya (Singapore) | 27.3 | 14.9 | 1.5 | −1.7 | −3.9 | −6.0 | −10 |
+| Colorado (Denver) | 18.9 | 13.6 | 4.2 | −0.8 | −4.5 | −6.9 | −10 |
+| Yakutsk | 63.7 | 43.3 | 34.2 | 19.9 | 13.3 | 2.1 | −10 |
+
+- Regions with a bonus over 0.5 for a country holding every carrier: 185 in era 7 (130 under § 13) and 371 in era 10
+  (161).
+- `test_local_climate_comfort.py` pins the end (`test_end_game_is_the_best_climate`), that no era's technologies
+  lower any term (`test_no_technology_lowers_comfort`) and that the gaps between states shrink as before
+  (`test_relief_keeps_the_gaps_between_states`).
+
+### 14.5 Old saves
+
+A state keeps the penalty its last yearly refresh applied until the next one, at most a year; the tile's hovers show
+the new parts at once. No repair.

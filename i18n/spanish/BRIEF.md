@@ -121,6 +121,13 @@ Earlier passes settled these words too, which are too short or too common for th
 | Resort Draw (how many guests a world draws) | Atractivo turístico, and *atractivo* in prose |
 | default on debts ("only out of default") | impago: «si no está en impago» |
 | a hybrid culture's name / a minted diaspora | the language word as a capitalized masculine singular, then the insert: «Birmano $heritage_group_african$» / «Diáspora $heritage_group_african$» |
+| Private Actors: a firm / its Funds, Standing, Connections / Favor | empresa / Fondos, Reputación, Contactos / Favor |
+| the government's posture toward a firm (Favored, Tolerated, Restrained) | postura («Favorecida», «Tolerada», «Restringida») |
+| a firm's holding / pledge / turn / the ledger | posición / compromiso / turno / libro mayor |
+| a firm's condition (Prospering, Failing) | «Próspera», «En declive»; in prose *en declive* |
+| Hold (a market-power factor) / the Oversight order / retrenchment | «Cuota», not *Control* / «Supervisión» / austeridad |
+| a concession's host / Involvement in a region | anfitrión / Implicación |
+| a movement organization's militancy | combatividad |
 
 Names and titles take a capital on the first word only, as the official Spanish writes them: «Libre comercio», «Bloque de poder», «Industrias de armamento», «Anotación en el diario». Don't copy English Title Case. Proper names of real organisations keep their capitals («Naciones Unidas», «Banco Mundial»).
 

@@ -174,13 +174,14 @@ Vanilla's reciprocal-article check skips its own two mutual articles but not the
 - source: `country.cpp:9780`
 - source: `country.cpp:9781`
 - source: `country.cpp:9767`
+- source: `country.cpp:9842`
 - tracked: `docs/audits/open_issues.md#l28-zero-construction-speed-with-a-queued-project-unattributed`
 
 ```
 The total construction speed is zero
 ```
 
-The engine's estimate of a country's queue length divides by its construction speed, and logs this when that speed is zero. It names no country and no script, so the cause isn't known. 2026-10-24: 3,208 lines over three and a half hours of play, steady at 20 to 40 a minute from about half an hour after the launch, a third of every `error.log`; the 2026-10-11 observer runs logged it at `:9594` ("queues"), so it predates that day's builds. Vanilla 1.15 moved both lines, to `:9794` ("queue") and `:9780` ("queues"): 720 lines in the 2026-11-05/06 sessions, untagged until the two anchors were added. 2026-11-12 (1.15.1, a 1932–1939 game): about 1,000 an hour, all at `:9780`, so not grown. 2026-11-13 (a 1945–1946 game): about 650 an hour, and a first candidate for the cause: in an autosave of that game two countries (Canada and `E64`) had buildings queued and Construction Sites with no laborer at all, so no construction to spend, and a site hires only one laborer a week (`docs/testing/ai-economy-playtest.md`, "First verdict"). Not shown to be the line's only source. Vanilla 1.15.2 moved both again: `:9781` is the "queue" line (2026-11-19, the first 1.15.2 session, which this entry first read as "queues") and `:9767` the "queues" one, first logged on 2026-11-26 in a new 1836 game (136 lines in 33 minutes, beside 136 at `:9781`; the 1.15.2 exe, `57c82c481d9`, of every launch that week). Tracked at `docs/audits/open_issues.md#l28-zero-construction-speed-with-a-queued-project-unattributed`.
+The engine's estimate of a country's queue length divides by its construction speed, and logs this when that speed is zero. It names no country and no script, so the cause isn't known. 2026-10-24: 3,208 lines over three and a half hours of play, steady at 20 to 40 a minute from about half an hour after the launch, a third of every `error.log`; the 2026-10-11 observer runs logged it at `:9594` ("queues"), so it predates that day's builds. Vanilla 1.15 moved both lines, to `:9794` ("queue") and `:9780` ("queues"): 720 lines in the 2026-11-05/06 sessions, untagged until the two anchors were added. 2026-11-12 (1.15.1, a 1932–1939 game): about 1,000 an hour, all at `:9780`, so not grown. 2026-11-13 (a 1945–1946 game): about 650 an hour, and a first candidate for the cause: in an autosave of that game two countries (Canada and `E64`) had buildings queued and Construction Sites with no laborer at all, so no construction to spend, and a site hires only one laborer a week (`docs/testing/ai-economy-playtest.md`, "First verdict"). Not shown to be the line's only source. Vanilla 1.15.2 moved both again: `:9781` is the "queue" line (2026-11-19, the first 1.15.2 session, which this entry first read as "queues") and `:9767` the "queues" one, first logged on 2026-11-26 in a new 1836 game (136 lines in 33 minutes, beside 136 at `:9781`; the 1.15.2 exe, `57c82c481d9`, of every launch that week). Vanilla 1.15.3 moved the "queue" line to `:9842`: 883 lines on 2026-12-02 (the owner's campaign, 14:29 to 17:41, game 2001 to 2003). Tracked at `docs/audits/open_issues.md#l28-zero-construction-speed-with-a-queued-project-unattributed`.
 
 ### `common/decrees/extra_decrees.txt` — the engine checks a decree's country_trigger with no country
 - tracked: `docs/audits/open_issues.md#l29-a-decrees-country_trigger-checked-with-no-country`
@@ -248,3 +249,31 @@ Duplicated key free_construction will not be created from file: common/game_rule
 ```
 
 One line per launch, and it is the copy working: `00_a_te_free_construction.txt` sorts before vanilla's file and `game_rules` keeps the first bare definition (read 2026-11-13, #1768). The signature names vanilla's file on purpose: a line naming the mod's file means the mod's copy lost, and that one must not be filtered.
+
+### `jomini_effect.cpp:1144` — Terraforming: the save migration's per-site reads flagged never-set
+- source: `jomini_effect.cpp:1144`
+- tracked: `docs/audits/open_issues.md#l33-terraforming-the-save-migrations-per-site-reads-flagged-never-set`
+
+```
+Variable 'sr_site_terra_done_arcadia_planitia' is used but is never set
+Variable 'sr_site_terra_done_callisto' is used but is never set
+Variable 'sr_site_terra_done_ganymede' is used but is never set
+Variable 'sr_site_terra_done_hellas_planitia' is used but is never set
+Variable 'sr_site_terra_done_olympus_mons' is used but is never set
+Variable 'sr_site_terra_done_titan' is used but is never set
+Variable 'sr_site_terra_done_utopia_planitia' is used but is never set
+Variable 'sr_site_terra_done_valles_marineris' is used but is never set
+Variable 'sr_site_terra_done_venus' is used but is never set
+```
+
+Nine lines once per launch, from the Terraforming save migration (`sr_terra_worlds_migrate_once`, generated by `gen_solar_sites.render_terra_migration`). From mod 1.3.0 to 1.4.0 each of these sites kept its own record; since #2142 the work is the world's and nothing sets the per-site names, so the once-a-save migration that moves a 1.4.0 save's records into its worlds' is their only reader. Every read sits behind `has_global_variable` and reads false in a new game, as it should. The migration stays while a save from the last release may need it (`docs/guides/release_checklist.md` § 1; #2306 is its removal). Each signature names its own variable, so a new never-set Terraforming name still shows.
+
+### `jomini_effect.cpp:1144` — Space fleets: the battlestation's break-off read flagged never-set
+- source: `jomini_effect.cpp:1144`
+- tracked: `docs/audits/open_issues.md#l34-space-fleets-the-battlestations-break-off-read-flagged-never-set`
+
+```
+Variable 'sr_fl_bs_bt_broke' is used but is never set
+```
+
+One line per launch, from the fleet battle (`sr_fleet_combat_effects.txt`). The passes that read only a unit's battle figures run over the nine slots and the Orbital Battlestation (`sr_bt_each_unit`, `N = bs`), and `sr_bt_me` and the pair test `sr_bt_paired` read whether a unit broke off. Only a slot's loss sets that (`sr_fl_bt_apply_at`); the battlestation's (`sr_bt_apply_bs`) fights until its strength is gone, by design, so for it the read is always false, which is the right answer. The signature names only the battlestation's variable: a slot's (`sr_fl_<n>_bt_broke`) listed would mean the break-off's set went missing, and must not be filtered.

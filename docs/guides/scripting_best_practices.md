@@ -5535,6 +5535,8 @@ Also worth knowing: some countries have **no** consistent landing spot, and the 
 
 **An uprising's laws are built one group at a time, and a hook that writes a group the build has not reached yet is overwritten.** The engine gives the new country its origin's laws and its movement's demands, each firing `on_law_activated`, so every hook in the list runs against a half-built law list. Kalat's socialist uprising (1978.10.4; saves either side, read 2026-11-19 with `save_country_probe.py --laws`, whose `replaced` field shows each group's last two laws): Economic System went from Agrarianism (copied) to Command Economy (demanded); the banking cascade then enacted State-Owned Banking; and Financial Regulation's copy came later and put Kalat's Narrow Banking back over it, which was still there three months on. The consistency sweep ran in the same build (the stack of `extra_law_consistency_generated.txt` above Single-Party State's `on_activate`, #1852), there against a law the uprising really held. By `on_revolution_start` / `on_secession_start` the list is whole (vanilla's own reads the uprising's Single-Party State there), so a hook whose write must survive repeats it from there: `banking_law_cascade_on_uprising`, with the self-check `cw_sob_survives_build` on the timing.
 
+**A hook that reacts to a law the country chose must skip uprisings, and a self-check of a law effect must skip a country in a civil war** (#2301, 2026-12-02). The same copy fires every event the list sends: Societal Tremors (`extra_law_events.36`, a backlash at a radical law passed under an unaligned government) reached the Aotearoan Uprising on its first day, risen from New South Wales, a single-party council republic the backlash exempts, and its AI reversed the inherited law with Reverse Course. The event's trigger now takes `is_revolutionary = no` and `is_secessionist = no`; vanilla tests the same pair in law `on_activate` blocks ("Revolter tags are handled a different way", `00_distribution_of_power.txt`), so they should hold during the copy (unmeasured: `docs/testing/vanilla-1-15-playtest.md`, the `enact_law` item). That option ran `enact_law`, and the check a day on logged BROKEN `started=no`: vanilla refuses a country in a civil war an enactment (`LAW_IS_CIVIL_WAR`, "Cannot do this while in Civil War!", among the law panel's refusal reasons in `interfaces_l_english.yml`), so the line said nothing about other countries. `te_enact_law_in_civil_war` (an uprising, or a country an uprising still stands against, read from the rebels as `nd_in_civil_war` does) keeps such a country out of the `enact_law` verdict.
+
 ## An `add_modifier` `multiplier` Scales EVERY Field — Split Off an Unscaled Companion
 
 `add_modifier = { name = X multiplier = <script value> }` multiplies **every field** of `X`, not just the one you were thinking about. That is the point when all of `X`'s fields share a unit (a `_cost` modifier, a rate-paid unit modifier), and a trap the moment they do not.
@@ -6646,3 +6648,19 @@ flag and hull-damage textures bare, and gives each texture of its own a `te_` na
 can't be confused. `test_ship_models.py` checks that the mod's ship-model textures exist under those names and that
 each `meshsettings` name equals a sub-mesh of its `.mesh`; the pipeline is `docs/guides/ship_models.md` (#2228,
 2026-12-01).
+
+## In a script value, an `if` inside an `every_*` is typed at load against the scope outside the iterator: put the test in the iterator's `limit`
+
+`owner = { every_interest_group = { limit = { is_in_government = yes } if = { limit = { law_stance = { ... } } add = 2 }
+} }` in a script value logs `Inconsistent trigger scopes (country vs. character, interest_group, political_movement)` at
+each `law_stance` line on every launch: the load-time check types the iterator's own `limit` as the group (its
+`is_in_government`, an interest-group-only trigger, logs nothing) but the `if`'s limit as the country outside the
+iterator. The game evaluates it in the group all the same: in the owner's 2003.10.1 autosave five AI governments
+granted a Union's Demand with reason 5, which needs `te_pa_gen_od_gov_stance`, the value written that way, at 2 or more
+(#2298). So the line is noise, not a value reading 0; but write each branch as an iterator of its own with its test in
+the `limit` (`every_interest_group = { limit = { is_in_government = yes law_stance = { ... value > approve } } add =
+2 }`, a band each, made exclusive with `<=`/`>=`), as vanilla's `law_estimated_stall_chance` does. Vanilla's own `if`s
+inside a script value's iterator (`occupation_values.txt`, `01_power_bloc_values.txt`, `movement_values.txt`) log
+nothing because the iterator sits at the value's root or under a saved scope, whose type the check doesn't know, or the
+`if` tests something any scope takes (`exists`, `ROOT = { }`). The mod's `te_pa_fv_gov_top_hostile` is that unflagged
+shape too, and reads right.

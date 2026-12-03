@@ -1,4 +1,4 @@
-"""Local Climate: comfort (docs/superpowers/specs/2026-11-01-local-climate-design.md § 5, § 6, § 11, § 12, § 13).
+"""Local Climate: comfort (docs/superpowers/specs/2026-11-01-local-climate-design.md § 5, § 6, § 11, § 12, § 13, § 14).
 
 The six relief types and the technologies that carry them, the comfort formula and its
 calibration, and the modifier that applies the penalty.
@@ -38,8 +38,11 @@ CONSTANTS = {
     "te_climate_dry_per_class": 16, "te_climate_malaria_per_class": 5, "te_climate_penalty_max": 80,
     "te_climate_amp_low_lat": 30, "te_climate_amp_high_lat": 66.5, "te_climate_amp_max": 2.5,
     "te_climate_normals_warming": 1.1,
-    "te_climate_sun_neutral": 2.4, "te_climate_sun_full": 6, "te_climate_sun_per_hour": 1,
+    "te_climate_sun_neutral": 2.4, "te_climate_sun_full": 5.2, "te_climate_sun_per_hour": 1,
 }
+# The best climate's draw, percent: the largest winter draw (0.6 x (15 - 3) = 7.2) and sunshine draw (1 x (5.2 - 2.4)
+# = 2.8), chosen to make a round figure to explain to players (owner, 2026-12-03; spec § 14).
+COMFORT_BEST = 10
 # Each term's raw value and the relief that eases it (the dry term's is water).
 TERMS = {"heat": "heat", "cold": "cold", "winter": "winter", "dry": "water", "disease": "disease", "sun": "sun"}
 # The terms that only cost; the winter and sunshine terms are signed (spec § 12, § 13).
@@ -172,10 +175,22 @@ class Formula(unittest.TestCase):
         # No floor: a mild winter can make the total a bonus (spec § 12).
         self.assertTrue(body.endswith("max = te_climate_penalty_max"), body)
         self.assertNotIn("min = 0", body)
+        # Relief closes each term's gap to its best (spec § 14): 0 for a cost, so the raw term times one less the
+        # relief; minus the largest draw for winter and sunshine.
         for kind, relief in TERMS.items():
             term = values_body(f"te_climate_{kind}_term")
-            self.assertEqual(term, f"value = te_climate_{kind}_raw "
-                                   f"multiply = {{ value = 1 subtract = te_climate_relief_{relief} }}", kind)
+            want = f"value = te_climate_{kind}_raw multiply = {{ value = 1 subtract = te_climate_relief_{relief} }}"
+            if kind not in COSTS:
+                want += f" subtract = {{ value = te_climate_{kind}_draw_max multiply = te_climate_relief_{relief} }}"
+            self.assertEqual(term, want, kind)
+        self.assertEqual(values_body("te_climate_winter_draw_max"),
+                         "value = te_climate_winter_mild subtract = te_climate_winter_neutral "
+                         "multiply = te_climate_winter_per_degree")
+        self.assertEqual(values_body("te_climate_sun_draw_max"),
+                         "value = te_climate_sun_full subtract = te_climate_sun_neutral multiply = te_climate_sun_per_hour")
+        self.assertEqual(values_body("te_climate_comfort_best"),
+                         "value = te_climate_winter_draw_max add = te_climate_sun_draw_max")
+        self.assertAlmostEqual(sum(cal.draw_max(self.c).values()), COMFORT_BEST, places=9)
 
     def test_relief_values_clamp(self):
         for kind in KINDS:
@@ -240,11 +255,13 @@ class Formula(unittest.TestCase):
         self.assertGreater(cal.terms(self.rows["STATE_MASSACHUSETTS"], 1, c, s)["winter"], 0)
         for r in self.rows.values():
             self.assertGreaterEqual(cal.terms(r, 1, c, s, 4.0)["winter"], -bonus_max - 1e-9, r.state)
-            # No state whose summer costs te_climate_winter_heat_cancel or more draws on its winter, at any era.
+            # No state whose summer costs te_climate_winter_heat_cancel or more draws on its winter, at any era: what
+            # it draws there is only what relief gives every state alike, never its own winter's (spec § 14).
             for era in (1, 7, 10):
                 got = cal.terms(r, era, c, s)
                 if cal.terms(r, 1, c, s)["heat"] >= c["te_climate_winter_heat_cancel"]:
-                    self.assertGreaterEqual(got["winter"], 0, (r.state, era))
+                    relief = cal.relief_at(s, "winter", era)
+                    self.assertGreaterEqual(got["winter"], -bonus_max * relief - 1e-9, (r.state, era))
         # Madeira's summer is mild, so it keeps its whole draw.
         self.assertAlmostEqual(cal.terms(self.rows["STATE_MADEIRA"], 1, c, s)["winter"], -7.1, delta=0.1)
 
@@ -352,11 +369,39 @@ class Formula(unittest.TestCase):
                 for s in ("STATE_LOWER_ANDALUSIA", "STATE_GEORGIA")}
         self.assertLess(heat["STATE_LOWER_ANDALUSIA"], heat["STATE_GEORGIA"])
 
-    def test_end_game_is_free(self):
+    def test_end_game_is_the_best_climate(self):
+        """With every relief whole, every state reads the best climate's draw, whatever its record and the warming
+        (owner, 2026-12-03; spec § 14): technology brings a cold Danube plain as close to comfort as a Mexican
+        highland, rather than both to nothing."""
         for r in self.rows.values():
             for warming in (0.0, 4.0):
-                self.assertAlmostEqual(cal.terms(r, 13, self.c, self.s, warming)["penalty"], 0, places=9,
+                self.assertAlmostEqual(cal.terms(r, 13, self.c, self.s, warming)["penalty"], -COMFORT_BEST, places=9,
                                        msg=(r.state, warming))
+
+    def test_no_technology_lowers_comfort(self):
+        """Relief closes each term's gap to its best, and no term starts better than its best, so each era's
+        technologies can only raise a state's comfort (owner, 2026-12-03; spec § 14). Under the old rule, relief
+        shrank a mild or sunny winter's draw too, and Guadalajara lost its 10.7% by era 13."""
+        eras = range(1, 14)
+        for r in self.rows.values():
+            for warming in (-1.0, 0.0, 3.0):
+                got = [cal.terms(r, era, self.c, self.s, warming) for era in eras]
+                for before, after in zip(got, got[1:]):
+                    for name in ("heat", "cold", "winter", "dry", "disease", "sun", "penalty"):
+                        self.assertLessEqual(after[name], before[name] + 1e-9, (r.state, warming, name))
+
+    def test_relief_keeps_the_gaps_between_states(self):
+        """Within one country, relief narrows the gap between two states as it did when it eased every term toward
+        0: each term's difference shrinks by one less its relief. Only the level rises (spec § 14)."""
+        a, b = self.rows["STATE_HOME_COUNTIES"], self.rows["STATE_WALLACHIA"]
+        bare = {r.state: cal.terms(r, 0, self.c, self.s) for r in (a, b)}
+        for era in (4, 7, 10, 12):
+            now = {r.state: cal.terms(r, era, self.c, self.s) for r in (a, b)}
+            for term, relief in TERMS.items():
+                shrink = 1 - cal.relief_at(self.s, relief, era)
+                self.assertAlmostEqual(now[a.state][term] - now[b.state][term],
+                                       (bare[a.state][term] - bare[b.state][term]) * shrink, places=9,
+                                       msg=(era, term))
 
     def test_penalty_bounds_under_warming(self):
         rows = list(self.rows.values()) + [neutral_row()]
@@ -792,6 +837,12 @@ class Tile(unittest.TestCase):
         # The figures the text quotes come from the constants, so a retune can't leave them stale.
         self.assertIn("State.MakeScope.ScriptValue('te_climate_heat_start')", loc_value("te_state_climate_hot_day_tt"))
         self.assertIn("State.MakeScope.ScriptValue('te_climate_penalty_max')", comfort)
+        self.assertIn("State.MakeScope.ScriptValue('te_climate_comfort_best')", comfort)
+        for key, draw in (("te_state_climate_winter_tt", "winter_draw_max"), ("te_state_climate_sun_tt", "sun_draw_max")):
+            self.assertIn(f"State.MakeScope.ScriptValue('te_climate_{draw}')", loc_value(key), key)
+        # The concept has no state to splice from, so it types the best climate's draw: held to the formula here.
+        self.assertIn(f"{COMFORT_BEST}%", loc_value("concept_local_climate_desc"))
+        self.assertAlmostEqual(ScriptValues().read("te_climate_comfort_best", {}), COMFORT_BEST, places=9)
 
     def test_seasons_show_the_climate_now(self):
         """The Hot days and Winter rows show the record with the warming against today's normals, as the formula

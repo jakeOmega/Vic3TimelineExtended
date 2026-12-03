@@ -8,8 +8,8 @@ from path_constants import base_game_path, doc_path, mod_path
 
 # Every entity type ModState knows, vanilla and mod-only, from mod_state's
 # tables: the same pair the server builds. Standalone runs (this script,
-# mod_structure_audit's CLI, gen_event_inventory) import them from here, since
-# importing mod_state_server would load the whole server.
+# gen_event_inventory) import them from here, since importing mod_state_server
+# would load the whole server.
 base_game_paths, mod_paths = entity_paths(base_game_path, mod_path)
 
 

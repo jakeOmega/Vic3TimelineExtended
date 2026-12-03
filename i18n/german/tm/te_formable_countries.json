@@ -1051,6 +1051,833 @@
   "de": "von Bharatiya Vigyan Sangha",
   "base": "dyn_c_bharatiya_vigyan_sangha"
  },
+ "dyn_c_byz_adj": {
+  "en": "East Roman",
+  "de": "Oströmisch"
+ },
+ "dyn_c_byz_caliphate_of_rum": {
+  "en": "Caliphate of Rum",
+  "de": "Kalifat von Rum"
+ },
+ "dyn_c_byz_caliphate_of_rum_AKK": {
+  "en": "Caliphate of Rum",
+  "de": "das Kalifat von Rum",
+  "base": "dyn_c_byz_caliphate_of_rum"
+ },
+ "dyn_c_byz_caliphate_of_rum_DAT": {
+  "en": "Caliphate of Rum",
+  "de": "dem Kalifat von Rum",
+  "base": "dyn_c_byz_caliphate_of_rum"
+ },
+ "dyn_c_byz_caliphate_of_rum_GEN": {
+  "en": "Caliphate of Rum",
+  "de": "des Kalifats von Rum",
+  "base": "dyn_c_byz_caliphate_of_rum"
+ },
+ "dyn_c_byz_caliphate_of_rum_IN": {
+  "en": "Caliphate of Rum",
+  "de": "im Kalifat von Rum",
+  "base": "dyn_c_byz_caliphate_of_rum"
+ },
+ "dyn_c_byz_caliphate_of_rum_NACH": {
+  "en": "Caliphate of Rum",
+  "de": "in das Kalifat von Rum",
+  "base": "dyn_c_byz_caliphate_of_rum"
+ },
+ "dyn_c_byz_caliphate_of_rum_NOM": {
+  "en": "Caliphate of Rum",
+  "de": "das Kalifat von Rum",
+  "base": "dyn_c_byz_caliphate_of_rum"
+ },
+ "dyn_c_byz_caliphate_of_rum_VON": {
+  "en": "Caliphate of Rum",
+  "de": "vom Kalifat von Rum",
+  "base": "dyn_c_byz_caliphate_of_rum"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes": {
+  "en": "Commonwealth of the Demes",
+  "de": "Gemeinwesen der Demen"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes_AKK": {
+  "en": "Commonwealth of the Demes",
+  "de": "das Gemeinwesen der Demen",
+  "base": "dyn_c_byz_commonwealth_of_the_demes"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes_DAT": {
+  "en": "Commonwealth of the Demes",
+  "de": "dem Gemeinwesen der Demen",
+  "base": "dyn_c_byz_commonwealth_of_the_demes"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes_GEN": {
+  "en": "Commonwealth of the Demes",
+  "de": "des Gemeinwesens der Demen",
+  "base": "dyn_c_byz_commonwealth_of_the_demes"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes_IN": {
+  "en": "Commonwealth of the Demes",
+  "de": "im Gemeinwesen der Demen",
+  "base": "dyn_c_byz_commonwealth_of_the_demes"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes_NACH": {
+  "en": "Commonwealth of the Demes",
+  "de": "in das Gemeinwesen der Demen",
+  "base": "dyn_c_byz_commonwealth_of_the_demes"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes_NOM": {
+  "en": "Commonwealth of the Demes",
+  "de": "das Gemeinwesen der Demen",
+  "base": "dyn_c_byz_commonwealth_of_the_demes"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes_VON": {
+  "en": "Commonwealth of the Demes",
+  "de": "vom Gemeinwesen der Demen",
+  "base": "dyn_c_byz_commonwealth_of_the_demes"
+ },
+ "dyn_c_byz_commune_of_new_rome": {
+  "en": "Commune of New Rome",
+  "de": "Kommune von Neurom"
+ },
+ "dyn_c_byz_commune_of_new_rome_AKK": {
+  "en": "Commune of New Rome",
+  "de": "die Kommune von Neurom",
+  "base": "dyn_c_byz_commune_of_new_rome"
+ },
+ "dyn_c_byz_commune_of_new_rome_DAT": {
+  "en": "Commune of New Rome",
+  "de": "der Kommune von Neurom",
+  "base": "dyn_c_byz_commune_of_new_rome"
+ },
+ "dyn_c_byz_commune_of_new_rome_GEN": {
+  "en": "Commune of New Rome",
+  "de": "der Kommune von Neurom",
+  "base": "dyn_c_byz_commune_of_new_rome"
+ },
+ "dyn_c_byz_commune_of_new_rome_IN": {
+  "en": "Commune of New Rome",
+  "de": "in der Kommune von Neurom",
+  "base": "dyn_c_byz_commune_of_new_rome"
+ },
+ "dyn_c_byz_commune_of_new_rome_NACH": {
+  "en": "Commune of New Rome",
+  "de": "in die Kommune von Neurom",
+  "base": "dyn_c_byz_commune_of_new_rome"
+ },
+ "dyn_c_byz_commune_of_new_rome_NOM": {
+  "en": "Commune of New Rome",
+  "de": "die Kommune von Neurom",
+  "base": "dyn_c_byz_commune_of_new_rome"
+ },
+ "dyn_c_byz_commune_of_new_rome_VON": {
+  "en": "Commune of New Rome",
+  "de": "von der Kommune von Neurom",
+  "base": "dyn_c_byz_commune_of_new_rome"
+ },
+ "dyn_c_byz_commune_of_the_romans": {
+  "en": "Commune of the Romans",
+  "de": "Kommune der Römer"
+ },
+ "dyn_c_byz_commune_of_the_romans_AKK": {
+  "en": "Commune of the Romans",
+  "de": "die Kommune der Römer",
+  "base": "dyn_c_byz_commune_of_the_romans"
+ },
+ "dyn_c_byz_commune_of_the_romans_DAT": {
+  "en": "Commune of the Romans",
+  "de": "der Kommune der Römer",
+  "base": "dyn_c_byz_commune_of_the_romans"
+ },
+ "dyn_c_byz_commune_of_the_romans_GEN": {
+  "en": "Commune of the Romans",
+  "de": "der Kommune der Römer",
+  "base": "dyn_c_byz_commune_of_the_romans"
+ },
+ "dyn_c_byz_commune_of_the_romans_IN": {
+  "en": "Commune of the Romans",
+  "de": "in der Kommune der Römer",
+  "base": "dyn_c_byz_commune_of_the_romans"
+ },
+ "dyn_c_byz_commune_of_the_romans_NACH": {
+  "en": "Commune of the Romans",
+  "de": "in die Kommune der Römer",
+  "base": "dyn_c_byz_commune_of_the_romans"
+ },
+ "dyn_c_byz_commune_of_the_romans_NOM": {
+  "en": "Commune of the Romans",
+  "de": "die Kommune der Römer",
+  "base": "dyn_c_byz_commune_of_the_romans"
+ },
+ "dyn_c_byz_commune_of_the_romans_VON": {
+  "en": "Commune of the Romans",
+  "de": "von der Kommune der Römer",
+  "base": "dyn_c_byz_commune_of_the_romans"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn": {
+  "en": "Consortium of the Golden Horn",
+  "de": "Konsortium des Goldenen Horns"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn_AKK": {
+  "en": "Consortium of the Golden Horn",
+  "de": "das Konsortium des Goldenen Horns",
+  "base": "dyn_c_byz_consortium_of_the_golden_horn"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn_DAT": {
+  "en": "Consortium of the Golden Horn",
+  "de": "dem Konsortium des Goldenen Horns",
+  "base": "dyn_c_byz_consortium_of_the_golden_horn"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn_GEN": {
+  "en": "Consortium of the Golden Horn",
+  "de": "des Konsortiums des Goldenen Horns",
+  "base": "dyn_c_byz_consortium_of_the_golden_horn"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn_IN": {
+  "en": "Consortium of the Golden Horn",
+  "de": "im Konsortium des Goldenen Horns",
+  "base": "dyn_c_byz_consortium_of_the_golden_horn"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn_NACH": {
+  "en": "Consortium of the Golden Horn",
+  "de": "in das Konsortium des Goldenen Horns",
+  "base": "dyn_c_byz_consortium_of_the_golden_horn"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn_NOM": {
+  "en": "Consortium of the Golden Horn",
+  "de": "das Konsortium des Goldenen Horns",
+  "base": "dyn_c_byz_consortium_of_the_golden_horn"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn_VON": {
+  "en": "Consortium of the Golden Horn",
+  "de": "vom Konsortium des Goldenen Horns",
+  "base": "dyn_c_byz_consortium_of_the_golden_horn"
+ },
+ "dyn_c_byz_despotate_of_epirus": {
+  "en": "Despotate of Epirus",
+  "de": "Despotat von Epirus"
+ },
+ "dyn_c_byz_despotate_of_epirus_AKK": {
+  "en": "Despotate of Epirus",
+  "de": "das Despotat von Epirus",
+  "base": "dyn_c_byz_despotate_of_epirus"
+ },
+ "dyn_c_byz_despotate_of_epirus_DAT": {
+  "en": "Despotate of Epirus",
+  "de": "dem Despotat von Epirus",
+  "base": "dyn_c_byz_despotate_of_epirus"
+ },
+ "dyn_c_byz_despotate_of_epirus_GEN": {
+  "en": "Despotate of Epirus",
+  "de": "des Despotats von Epirus",
+  "base": "dyn_c_byz_despotate_of_epirus"
+ },
+ "dyn_c_byz_despotate_of_epirus_IN": {
+  "en": "Despotate of Epirus",
+  "de": "im Despotat von Epirus",
+  "base": "dyn_c_byz_despotate_of_epirus"
+ },
+ "dyn_c_byz_despotate_of_epirus_NACH": {
+  "en": "Despotate of Epirus",
+  "de": "in das Despotat von Epirus",
+  "base": "dyn_c_byz_despotate_of_epirus"
+ },
+ "dyn_c_byz_despotate_of_epirus_NOM": {
+  "en": "Despotate of Epirus",
+  "de": "das Despotat von Epirus",
+  "base": "dyn_c_byz_despotate_of_epirus"
+ },
+ "dyn_c_byz_despotate_of_epirus_VON": {
+  "en": "Despotate of Epirus",
+  "de": "vom Despotat von Epirus",
+  "base": "dyn_c_byz_despotate_of_epirus"
+ },
+ "dyn_c_byz_despotate_of_the_morea": {
+  "en": "Despotate of the Morea",
+  "de": "Despotat von Morea"
+ },
+ "dyn_c_byz_despotate_of_the_morea_AKK": {
+  "en": "Despotate of the Morea",
+  "de": "das Despotat von Morea",
+  "base": "dyn_c_byz_despotate_of_the_morea"
+ },
+ "dyn_c_byz_despotate_of_the_morea_DAT": {
+  "en": "Despotate of the Morea",
+  "de": "dem Despotat von Morea",
+  "base": "dyn_c_byz_despotate_of_the_morea"
+ },
+ "dyn_c_byz_despotate_of_the_morea_GEN": {
+  "en": "Despotate of the Morea",
+  "de": "des Despotats von Morea",
+  "base": "dyn_c_byz_despotate_of_the_morea"
+ },
+ "dyn_c_byz_despotate_of_the_morea_IN": {
+  "en": "Despotate of the Morea",
+  "de": "im Despotat von Morea",
+  "base": "dyn_c_byz_despotate_of_the_morea"
+ },
+ "dyn_c_byz_despotate_of_the_morea_NACH": {
+  "en": "Despotate of the Morea",
+  "de": "in das Despotat von Morea",
+  "base": "dyn_c_byz_despotate_of_the_morea"
+ },
+ "dyn_c_byz_despotate_of_the_morea_NOM": {
+  "en": "Despotate of the Morea",
+  "de": "das Despotat von Morea",
+  "base": "dyn_c_byz_despotate_of_the_morea"
+ },
+ "dyn_c_byz_despotate_of_the_morea_VON": {
+  "en": "Despotate of the Morea",
+  "de": "vom Despotat von Morea",
+  "base": "dyn_c_byz_despotate_of_the_morea"
+ },
+ "dyn_c_byz_despotate_of_the_romans": {
+  "en": "Despotate of the Romans",
+  "de": "Despotat der Römer"
+ },
+ "dyn_c_byz_despotate_of_the_romans_AKK": {
+  "en": "Despotate of the Romans",
+  "de": "das Despotat der Römer",
+  "base": "dyn_c_byz_despotate_of_the_romans"
+ },
+ "dyn_c_byz_despotate_of_the_romans_DAT": {
+  "en": "Despotate of the Romans",
+  "de": "dem Despotat der Römer",
+  "base": "dyn_c_byz_despotate_of_the_romans"
+ },
+ "dyn_c_byz_despotate_of_the_romans_GEN": {
+  "en": "Despotate of the Romans",
+  "de": "des Despotats der Römer",
+  "base": "dyn_c_byz_despotate_of_the_romans"
+ },
+ "dyn_c_byz_despotate_of_the_romans_IN": {
+  "en": "Despotate of the Romans",
+  "de": "im Despotat der Römer",
+  "base": "dyn_c_byz_despotate_of_the_romans"
+ },
+ "dyn_c_byz_despotate_of_the_romans_NACH": {
+  "en": "Despotate of the Romans",
+  "de": "in das Despotat der Römer",
+  "base": "dyn_c_byz_despotate_of_the_romans"
+ },
+ "dyn_c_byz_despotate_of_the_romans_NOM": {
+  "en": "Despotate of the Romans",
+  "de": "das Despotat der Römer",
+  "base": "dyn_c_byz_despotate_of_the_romans"
+ },
+ "dyn_c_byz_despotate_of_the_romans_VON": {
+  "en": "Despotate of the Romans",
+  "de": "vom Despotat der Römer",
+  "base": "dyn_c_byz_despotate_of_the_romans"
+ },
+ "dyn_c_byz_east_roman_consortium": {
+  "en": "East Roman Consortium",
+  "de": "Oströmisches Konsortium"
+ },
+ "dyn_c_byz_east_roman_consortium_AKK": {
+  "en": "East Roman Consortium",
+  "de": "das Oströmische Konsortium",
+  "base": "dyn_c_byz_east_roman_consortium"
+ },
+ "dyn_c_byz_east_roman_consortium_DAT": {
+  "en": "East Roman Consortium",
+  "de": "dem Oströmischen Konsortium",
+  "base": "dyn_c_byz_east_roman_consortium"
+ },
+ "dyn_c_byz_east_roman_consortium_GEN": {
+  "en": "East Roman Consortium",
+  "de": "des Oströmischen Konsortiums",
+  "base": "dyn_c_byz_east_roman_consortium"
+ },
+ "dyn_c_byz_east_roman_consortium_IN": {
+  "en": "East Roman Consortium",
+  "de": "im Oströmischen Konsortium",
+  "base": "dyn_c_byz_east_roman_consortium"
+ },
+ "dyn_c_byz_east_roman_consortium_NACH": {
+  "en": "East Roman Consortium",
+  "de": "in das Oströmische Konsortium",
+  "base": "dyn_c_byz_east_roman_consortium"
+ },
+ "dyn_c_byz_east_roman_consortium_NOM": {
+  "en": "East Roman Consortium",
+  "de": "das Oströmische Konsortium",
+  "base": "dyn_c_byz_east_roman_consortium"
+ },
+ "dyn_c_byz_east_roman_consortium_VON": {
+  "en": "East Roman Consortium",
+  "de": "vom Oströmischen Konsortium",
+  "base": "dyn_c_byz_east_roman_consortium"
+ },
+ "dyn_c_byz_east_roman_state": {
+  "en": "East Roman State",
+  "de": "Oströmischer Staat"
+ },
+ "dyn_c_byz_east_roman_state_AKK": {
+  "en": "East Roman State",
+  "de": "den Oströmischen Staat",
+  "base": "dyn_c_byz_east_roman_state"
+ },
+ "dyn_c_byz_east_roman_state_DAT": {
+  "en": "East Roman State",
+  "de": "dem Oströmischen Staat",
+  "base": "dyn_c_byz_east_roman_state"
+ },
+ "dyn_c_byz_east_roman_state_GEN": {
+  "en": "East Roman State",
+  "de": "des Oströmischen Staates",
+  "base": "dyn_c_byz_east_roman_state"
+ },
+ "dyn_c_byz_east_roman_state_IN": {
+  "en": "East Roman State",
+  "de": "im Oströmischen Staat",
+  "base": "dyn_c_byz_east_roman_state"
+ },
+ "dyn_c_byz_east_roman_state_NACH": {
+  "en": "East Roman State",
+  "de": "in den Oströmischen Staat",
+  "base": "dyn_c_byz_east_roman_state"
+ },
+ "dyn_c_byz_east_roman_state_NOM": {
+  "en": "East Roman State",
+  "de": "der Oströmische Staat",
+  "base": "dyn_c_byz_east_roman_state"
+ },
+ "dyn_c_byz_east_roman_state_VON": {
+  "en": "East Roman State",
+  "de": "vom Oströmischen Staat",
+  "base": "dyn_c_byz_east_roman_state"
+ },
+ "dyn_c_byz_empire_of_nicaea": {
+  "en": "Empire of Nicaea",
+  "de": "Kaiserreich von Nikaia"
+ },
+ "dyn_c_byz_empire_of_nicaea_AKK": {
+  "en": "Empire of Nicaea",
+  "de": "das Kaiserreich von Nikaia",
+  "base": "dyn_c_byz_empire_of_nicaea"
+ },
+ "dyn_c_byz_empire_of_nicaea_DAT": {
+  "en": "Empire of Nicaea",
+  "de": "dem Kaiserreich von Nikaia",
+  "base": "dyn_c_byz_empire_of_nicaea"
+ },
+ "dyn_c_byz_empire_of_nicaea_GEN": {
+  "en": "Empire of Nicaea",
+  "de": "des Kaiserreichs von Nikaia",
+  "base": "dyn_c_byz_empire_of_nicaea"
+ },
+ "dyn_c_byz_empire_of_nicaea_IN": {
+  "en": "Empire of Nicaea",
+  "de": "im Kaiserreich von Nikaia",
+  "base": "dyn_c_byz_empire_of_nicaea"
+ },
+ "dyn_c_byz_empire_of_nicaea_NACH": {
+  "en": "Empire of Nicaea",
+  "de": "in das Kaiserreich von Nikaia",
+  "base": "dyn_c_byz_empire_of_nicaea"
+ },
+ "dyn_c_byz_empire_of_nicaea_NOM": {
+  "en": "Empire of Nicaea",
+  "de": "das Kaiserreich von Nikaia",
+  "base": "dyn_c_byz_empire_of_nicaea"
+ },
+ "dyn_c_byz_empire_of_nicaea_VON": {
+  "en": "Empire of Nicaea",
+  "de": "vom Kaiserreich von Nikaia",
+  "base": "dyn_c_byz_empire_of_nicaea"
+ },
+ "dyn_c_byz_empire_of_the_romans": {
+  "en": "Empire of the Romans",
+  "de": "Kaiserreich der Römer"
+ },
+ "dyn_c_byz_empire_of_the_romans_AKK": {
+  "en": "Empire of the Romans",
+  "de": "das Kaiserreich der Römer",
+  "base": "dyn_c_byz_empire_of_the_romans"
+ },
+ "dyn_c_byz_empire_of_the_romans_DAT": {
+  "en": "Empire of the Romans",
+  "de": "dem Kaiserreich der Römer",
+  "base": "dyn_c_byz_empire_of_the_romans"
+ },
+ "dyn_c_byz_empire_of_the_romans_GEN": {
+  "en": "Empire of the Romans",
+  "de": "des Kaiserreichs der Römer",
+  "base": "dyn_c_byz_empire_of_the_romans"
+ },
+ "dyn_c_byz_empire_of_the_romans_IN": {
+  "en": "Empire of the Romans",
+  "de": "im Kaiserreich der Römer",
+  "base": "dyn_c_byz_empire_of_the_romans"
+ },
+ "dyn_c_byz_empire_of_the_romans_NACH": {
+  "en": "Empire of the Romans",
+  "de": "in das Kaiserreich der Römer",
+  "base": "dyn_c_byz_empire_of_the_romans"
+ },
+ "dyn_c_byz_empire_of_the_romans_NOM": {
+  "en": "Empire of the Romans",
+  "de": "das Kaiserreich der Römer",
+  "base": "dyn_c_byz_empire_of_the_romans"
+ },
+ "dyn_c_byz_empire_of_the_romans_VON": {
+  "en": "Empire of the Romans",
+  "de": "vom Kaiserreich der Römer",
+  "base": "dyn_c_byz_empire_of_the_romans"
+ },
+ "dyn_c_byz_empire_of_thessalonica": {
+  "en": "Empire of Thessalonica",
+  "de": "Kaiserreich von Thessalonike"
+ },
+ "dyn_c_byz_empire_of_thessalonica_AKK": {
+  "en": "Empire of Thessalonica",
+  "de": "das Kaiserreich von Thessalonike",
+  "base": "dyn_c_byz_empire_of_thessalonica"
+ },
+ "dyn_c_byz_empire_of_thessalonica_DAT": {
+  "en": "Empire of Thessalonica",
+  "de": "dem Kaiserreich von Thessalonike",
+  "base": "dyn_c_byz_empire_of_thessalonica"
+ },
+ "dyn_c_byz_empire_of_thessalonica_GEN": {
+  "en": "Empire of Thessalonica",
+  "de": "des Kaiserreichs von Thessalonike",
+  "base": "dyn_c_byz_empire_of_thessalonica"
+ },
+ "dyn_c_byz_empire_of_thessalonica_IN": {
+  "en": "Empire of Thessalonica",
+  "de": "im Kaiserreich von Thessalonike",
+  "base": "dyn_c_byz_empire_of_thessalonica"
+ },
+ "dyn_c_byz_empire_of_thessalonica_NACH": {
+  "en": "Empire of Thessalonica",
+  "de": "in das Kaiserreich von Thessalonike",
+  "base": "dyn_c_byz_empire_of_thessalonica"
+ },
+ "dyn_c_byz_empire_of_thessalonica_NOM": {
+  "en": "Empire of Thessalonica",
+  "de": "das Kaiserreich von Thessalonike",
+  "base": "dyn_c_byz_empire_of_thessalonica"
+ },
+ "dyn_c_byz_empire_of_thessalonica_VON": {
+  "en": "Empire of Thessalonica",
+  "de": "vom Kaiserreich von Thessalonike",
+  "base": "dyn_c_byz_empire_of_thessalonica"
+ },
+ "dyn_c_byz_empire_of_trebizond": {
+  "en": "Empire of Trebizond",
+  "de": "Kaiserreich von Trapezunt"
+ },
+ "dyn_c_byz_empire_of_trebizond_AKK": {
+  "en": "Empire of Trebizond",
+  "de": "das Kaiserreich von Trapezunt",
+  "base": "dyn_c_byz_empire_of_trebizond"
+ },
+ "dyn_c_byz_empire_of_trebizond_DAT": {
+  "en": "Empire of Trebizond",
+  "de": "dem Kaiserreich von Trapezunt",
+  "base": "dyn_c_byz_empire_of_trebizond"
+ },
+ "dyn_c_byz_empire_of_trebizond_GEN": {
+  "en": "Empire of Trebizond",
+  "de": "des Kaiserreichs von Trapezunt",
+  "base": "dyn_c_byz_empire_of_trebizond"
+ },
+ "dyn_c_byz_empire_of_trebizond_IN": {
+  "en": "Empire of Trebizond",
+  "de": "im Kaiserreich von Trapezunt",
+  "base": "dyn_c_byz_empire_of_trebizond"
+ },
+ "dyn_c_byz_empire_of_trebizond_NACH": {
+  "en": "Empire of Trebizond",
+  "de": "in das Kaiserreich von Trapezunt",
+  "base": "dyn_c_byz_empire_of_trebizond"
+ },
+ "dyn_c_byz_empire_of_trebizond_NOM": {
+  "en": "Empire of Trebizond",
+  "de": "das Kaiserreich von Trapezunt",
+  "base": "dyn_c_byz_empire_of_trebizond"
+ },
+ "dyn_c_byz_empire_of_trebizond_VON": {
+  "en": "Empire of Trebizond",
+  "de": "vom Kaiserreich von Trapezunt",
+  "base": "dyn_c_byz_empire_of_trebizond"
+ },
+ "dyn_c_byz_latin_empire": {
+  "en": "Latin Empire",
+  "de": "Lateinisches Kaiserreich"
+ },
+ "dyn_c_byz_latin_empire_AKK": {
+  "en": "Latin Empire",
+  "de": "das Lateinische Kaiserreich",
+  "base": "dyn_c_byz_latin_empire"
+ },
+ "dyn_c_byz_latin_empire_DAT": {
+  "en": "Latin Empire",
+  "de": "dem Lateinischen Kaiserreich",
+  "base": "dyn_c_byz_latin_empire"
+ },
+ "dyn_c_byz_latin_empire_GEN": {
+  "en": "Latin Empire",
+  "de": "des Lateinischen Kaiserreichs",
+  "base": "dyn_c_byz_latin_empire"
+ },
+ "dyn_c_byz_latin_empire_IN": {
+  "en": "Latin Empire",
+  "de": "im Lateinischen Kaiserreich",
+  "base": "dyn_c_byz_latin_empire"
+ },
+ "dyn_c_byz_latin_empire_NACH": {
+  "en": "Latin Empire",
+  "de": "in das Lateinische Kaiserreich",
+  "base": "dyn_c_byz_latin_empire"
+ },
+ "dyn_c_byz_latin_empire_NOM": {
+  "en": "Latin Empire",
+  "de": "das Lateinische Kaiserreich",
+  "base": "dyn_c_byz_latin_empire"
+ },
+ "dyn_c_byz_latin_empire_VON": {
+  "en": "Latin Empire",
+  "de": "vom Lateinischen Kaiserreich",
+  "base": "dyn_c_byz_latin_empire"
+ },
+ "dyn_c_byz_latin_patriarchate": {
+  "en": "Latin Patriarchate of Constantinople",
+  "de": "Lateinisches Patriarchat von Konstantinopel"
+ },
+ "dyn_c_byz_latin_patriarchate_AKK": {
+  "en": "Latin Patriarchate of Constantinople",
+  "de": "das Lateinische Patriarchat von Konstantinopel",
+  "base": "dyn_c_byz_latin_patriarchate"
+ },
+ "dyn_c_byz_latin_patriarchate_DAT": {
+  "en": "Latin Patriarchate of Constantinople",
+  "de": "dem Lateinischen Patriarchat von Konstantinopel",
+  "base": "dyn_c_byz_latin_patriarchate"
+ },
+ "dyn_c_byz_latin_patriarchate_GEN": {
+  "en": "Latin Patriarchate of Constantinople",
+  "de": "des Lateinischen Patriarchats von Konstantinopel",
+  "base": "dyn_c_byz_latin_patriarchate"
+ },
+ "dyn_c_byz_latin_patriarchate_IN": {
+  "en": "Latin Patriarchate of Constantinople",
+  "de": "im Lateinischen Patriarchat von Konstantinopel",
+  "base": "dyn_c_byz_latin_patriarchate"
+ },
+ "dyn_c_byz_latin_patriarchate_NACH": {
+  "en": "Latin Patriarchate of Constantinople",
+  "de": "in das Lateinische Patriarchat von Konstantinopel",
+  "base": "dyn_c_byz_latin_patriarchate"
+ },
+ "dyn_c_byz_latin_patriarchate_NOM": {
+  "en": "Latin Patriarchate of Constantinople",
+  "de": "das Lateinische Patriarchat von Konstantinopel",
+  "base": "dyn_c_byz_latin_patriarchate"
+ },
+ "dyn_c_byz_latin_patriarchate_VON": {
+  "en": "Latin Patriarchate of Constantinople",
+  "de": "vom Lateinischen Patriarchat von Konstantinopel",
+  "base": "dyn_c_byz_latin_patriarchate"
+ },
+ "dyn_c_byz_logothesion_of_the_romans": {
+  "en": "Logothesion of the Romans",
+  "de": "Logothesion der Römer"
+ },
+ "dyn_c_byz_logothesion_of_the_romans_AKK": {
+  "en": "Logothesion of the Romans",
+  "de": "das Logothesion der Römer",
+  "base": "dyn_c_byz_logothesion_of_the_romans"
+ },
+ "dyn_c_byz_logothesion_of_the_romans_DAT": {
+  "en": "Logothesion of the Romans",
+  "de": "dem Logothesion der Römer",
+  "base": "dyn_c_byz_logothesion_of_the_romans"
+ },
+ "dyn_c_byz_logothesion_of_the_romans_GEN": {
+  "en": "Logothesion of the Romans",
+  "de": "des Logothesions der Römer",
+  "base": "dyn_c_byz_logothesion_of_the_romans"
+ },
+ "dyn_c_byz_logothesion_of_the_romans_IN": {
+  "en": "Logothesion of the Romans",
+  "de": "im Logothesion der Römer",
+  "base": "dyn_c_byz_logothesion_of_the_romans"
+ },
+ "dyn_c_byz_logothesion_of_the_romans_NACH": {
+  "en": "Logothesion of the Romans",
+  "de": "in das Logothesion der Römer",
+  "base": "dyn_c_byz_logothesion_of_the_romans"
+ },
+ "dyn_c_byz_logothesion_of_the_romans_NOM": {
+  "en": "Logothesion of the Romans",
+  "de": "das Logothesion der Römer",
+  "base": "dyn_c_byz_logothesion_of_the_romans"
+ },
+ "dyn_c_byz_logothesion_of_the_romans_VON": {
+  "en": "Logothesion of the Romans",
+  "de": "vom Logothesion der Römer",
+  "base": "dyn_c_byz_logothesion_of_the_romans"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome": {
+  "en": "Patriarchate of New Rome",
+  "de": "Patriarchat von Neurom"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome_AKK": {
+  "en": "Patriarchate of New Rome",
+  "de": "das Patriarchat von Neurom",
+  "base": "dyn_c_byz_patriarchate_of_new_rome"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome_DAT": {
+  "en": "Patriarchate of New Rome",
+  "de": "dem Patriarchat von Neurom",
+  "base": "dyn_c_byz_patriarchate_of_new_rome"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome_GEN": {
+  "en": "Patriarchate of New Rome",
+  "de": "des Patriarchats von Neurom",
+  "base": "dyn_c_byz_patriarchate_of_new_rome"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome_IN": {
+  "en": "Patriarchate of New Rome",
+  "de": "im Patriarchat von Neurom",
+  "base": "dyn_c_byz_patriarchate_of_new_rome"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome_NACH": {
+  "en": "Patriarchate of New Rome",
+  "de": "in das Patriarchat von Neurom",
+  "base": "dyn_c_byz_patriarchate_of_new_rome"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome_NOM": {
+  "en": "Patriarchate of New Rome",
+  "de": "das Patriarchat von Neurom",
+  "base": "dyn_c_byz_patriarchate_of_new_rome"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome_VON": {
+  "en": "Patriarchate of New Rome",
+  "de": "vom Patriarchat von Neurom",
+  "base": "dyn_c_byz_patriarchate_of_new_rome"
+ },
+ "dyn_c_byz_politeia_of_the_romans": {
+  "en": "Politeia of the Romans",
+  "de": "Politeia der Römer"
+ },
+ "dyn_c_byz_politeia_of_the_romans_AKK": {
+  "en": "Politeia of the Romans",
+  "de": "die Politeia der Römer",
+  "base": "dyn_c_byz_politeia_of_the_romans"
+ },
+ "dyn_c_byz_politeia_of_the_romans_DAT": {
+  "en": "Politeia of the Romans",
+  "de": "der Politeia der Römer",
+  "base": "dyn_c_byz_politeia_of_the_romans"
+ },
+ "dyn_c_byz_politeia_of_the_romans_GEN": {
+  "en": "Politeia of the Romans",
+  "de": "der Politeia der Römer",
+  "base": "dyn_c_byz_politeia_of_the_romans"
+ },
+ "dyn_c_byz_politeia_of_the_romans_IN": {
+  "en": "Politeia of the Romans",
+  "de": "in der Politeia der Römer",
+  "base": "dyn_c_byz_politeia_of_the_romans"
+ },
+ "dyn_c_byz_politeia_of_the_romans_NACH": {
+  "en": "Politeia of the Romans",
+  "de": "in die Politeia der Römer",
+  "base": "dyn_c_byz_politeia_of_the_romans"
+ },
+ "dyn_c_byz_politeia_of_the_romans_NOM": {
+  "en": "Politeia of the Romans",
+  "de": "die Politeia der Römer",
+  "base": "dyn_c_byz_politeia_of_the_romans"
+ },
+ "dyn_c_byz_politeia_of_the_romans_VON": {
+  "en": "Politeia of the Romans",
+  "de": "von der Politeia der Römer",
+  "base": "dyn_c_byz_politeia_of_the_romans"
+ },
+ "dyn_c_byz_roman_empire": {
+  "en": "Roman Empire",
+  "de": "Römisches Reich"
+ },
+ "dyn_c_byz_roman_empire_AKK": {
+  "en": "Roman Empire",
+  "de": "das Römische Reich",
+  "base": "dyn_c_byz_roman_empire"
+ },
+ "dyn_c_byz_roman_empire_DAT": {
+  "en": "Roman Empire",
+  "de": "dem Römischen Reich",
+  "base": "dyn_c_byz_roman_empire"
+ },
+ "dyn_c_byz_roman_empire_GEN": {
+  "en": "Roman Empire",
+  "de": "des Römischen Reiches",
+  "base": "dyn_c_byz_roman_empire"
+ },
+ "dyn_c_byz_roman_empire_IN": {
+  "en": "Roman Empire",
+  "de": "im Römischen Reich",
+  "base": "dyn_c_byz_roman_empire"
+ },
+ "dyn_c_byz_roman_empire_NACH": {
+  "en": "Roman Empire",
+  "de": "in das Römische Reich",
+  "base": "dyn_c_byz_roman_empire"
+ },
+ "dyn_c_byz_roman_empire_NOM": {
+  "en": "Roman Empire",
+  "de": "das Römische Reich",
+  "base": "dyn_c_byz_roman_empire"
+ },
+ "dyn_c_byz_roman_empire_VON": {
+  "en": "Roman Empire",
+  "de": "vom Römischen Reich",
+  "base": "dyn_c_byz_roman_empire"
+ },
+ "dyn_c_byz_roman_empire_adj": {
+  "en": "Roman",
+  "de": "Römisch"
+ },
+ "dyn_c_byz_sultanate_of_rum": {
+  "en": "Sultanate of Rum",
+  "de": "Sultanat von Rum"
+ },
+ "dyn_c_byz_sultanate_of_rum_AKK": {
+  "en": "Sultanate of Rum",
+  "de": "das Sultanat von Rum",
+  "base": "dyn_c_byz_sultanate_of_rum"
+ },
+ "dyn_c_byz_sultanate_of_rum_DAT": {
+  "en": "Sultanate of Rum",
+  "de": "dem Sultanat von Rum",
+  "base": "dyn_c_byz_sultanate_of_rum"
+ },
+ "dyn_c_byz_sultanate_of_rum_GEN": {
+  "en": "Sultanate of Rum",
+  "de": "des Sultanats von Rum",
+  "base": "dyn_c_byz_sultanate_of_rum"
+ },
+ "dyn_c_byz_sultanate_of_rum_IN": {
+  "en": "Sultanate of Rum",
+  "de": "im Sultanat von Rum",
+  "base": "dyn_c_byz_sultanate_of_rum"
+ },
+ "dyn_c_byz_sultanate_of_rum_NACH": {
+  "en": "Sultanate of Rum",
+  "de": "in das Sultanat von Rum",
+  "base": "dyn_c_byz_sultanate_of_rum"
+ },
+ "dyn_c_byz_sultanate_of_rum_NOM": {
+  "en": "Sultanate of Rum",
+  "de": "das Sultanat von Rum",
+  "base": "dyn_c_byz_sultanate_of_rum"
+ },
+ "dyn_c_byz_sultanate_of_rum_VON": {
+  "en": "Sultanate of Rum",
+  "de": "vom Sultanat von Rum",
+  "base": "dyn_c_byz_sultanate_of_rum"
+ },
  "dyn_c_caliphate_adj": {
   "en": "Caliphal",
   "de": "Kalifal"

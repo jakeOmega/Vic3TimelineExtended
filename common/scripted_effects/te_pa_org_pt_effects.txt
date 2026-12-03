@@ -396,6 +396,7 @@ te_pa_org_pt_default = {
 # posture where the answer is its default, else the ask's term (5 the groups' stance on the law, 300 its group's place
 # in government, 301 what its terms are worth to it), 17 a Demand withheld.
 te_pa_org_pt_ai_answer = {
+	te_pa_org_selfcheck_gov_stance = yes
 	set_local_variable = { name = te_pa_org_ai_lean value = te_pa_ai_lean_posture }
 	change_local_variable = { name = te_pa_org_ai_lean add = te_pa_org_pt_ai_lean }
 	if = {
@@ -430,6 +431,34 @@ te_pa_org_pt_ai_why = {
 	}
 	else = {
 		set_local_variable = { name = te_pa_org_pt_why value = te_pa_org_pt_ai_why_code }
+	}
+}
+
+# Political movement scope, an AI government's answer to its Demand (te_pa_org_pt_ai_answer). org_gov_stance (#2298),
+# once a game: the generated te_pa_gen_od_gov_stance, an iterator a band with law_stance in its limit, against the
+# trigger form (te_pa_gen_od_gov_keeps, any_interest_group). Judged only where the trigger form says some governing
+# group stands above neutral on the law and none below, so the sum must be 1 or more: OK at 1 or more, BROKEN at 0 or
+# less (a band's limit does not read law_stance on the group, and the AI answers a Demand on its posture alone).
+te_pa_org_selfcheck_gov_stance = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_org_gs_done }
+			var:te_pa_org_pt_ask ?= 1
+			te_pa_gen_od_gov_keeps = { VAR = te_pa_org_pt_law }
+		}
+		set_global_variable = { name = te_pa_sc_org_gs_done value = 1 }
+		set_global_variable = { name = te_pa_sc_org_gs_sum value = te_pa_gen_od_gov_stance }
+		set_global_variable = { name = te_pa_sc_org_gs_law value = var:te_pa_org_pt_law }
+		if = {
+			limit = { global_var:te_pa_sc_org_gs_sum > 0 }
+			debug_log = "TE_SELF_CHECK OK org_gov_stance sum=[GetGlobalVariable('te_pa_sc_org_gs_sum').GetValue|0] law=[GetGlobalVariable('te_pa_sc_org_gs_law').GetValue|0] (the governing groups' summed stance on a Demand's law reads 1 or more where a governing group stands above neutral on it and none below: the bands' limits read law_stance on each group) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN org_gov_stance sum=[GetGlobalVariable('te_pa_sc_org_gs_sum').GetValue|0] law=[GetGlobalVariable('te_pa_sc_org_gs_law').GetValue|0] (a governing group stands above neutral on the Demand's law and none below, yet the summed stance reads 0 or less: the bands' limits do not read law_stance on the group, so an AI answers a Demand on its posture alone; fallback: the former form, an if chain a band inside one iterator a law, which read right in game at the cost of a load-time line a band) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		debug_log_scopes = yes
+		remove_global_variable = te_pa_sc_org_gs_sum
+		remove_global_variable = te_pa_sc_org_gs_law
 	}
 }
 

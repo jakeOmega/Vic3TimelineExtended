@@ -168,13 +168,21 @@ def amplification(lat, c):
     return 1 + share * (c["te_climate_amp_max"] - 1)
 
 
+def draw_max(c):
+    """The largest draw each signed term can give, in percent: te_climate_winter_draw_max and te_climate_sun_draw_max.
+    Their sum, te_climate_comfort_best, is the best climate's draw, where relief takes every state (spec § 14)."""
+    return {"winter": c["te_climate_winter_per_degree"] * (c["te_climate_winter_mild"] - c["te_climate_winter_neutral"]),
+            "sun": c["te_climate_sun_per_hour"] * (c["te_climate_sun_full"] - c["te_climate_sun_neutral"])}
+
+
 def terms(row, era, c, schedule, warming=0.0):
     """A row's six terms (winter's and sunshine's signed, negative a bonus) and their sum, for a country holding every
     carrier up to `era`.
 
     `warming` is the world's felt anomaly (temperature_anomaly_display; 0 in 1836). The record holds at
     te_climate_normals_warming, so the row's hot days feel the anomaly less that, and its winter that times
-    its latitude's amplification. Mirrors local_climate_values.txt step by step."""
+    its latitude's amplification. Relief closes its share of each term's gap to the term's best: 0 for the four
+    costs, minus the largest draw for winter and sunshine (spec § 14). Mirrors local_climate_values.txt step by step."""
     summer_felt = warming - c["te_climate_normals_warming"]
     winter = row.winter_mean_c + summer_felt * amplification(row.latitude, c)
     excess = max(0.0, row.heat_index + summer_felt * c["te_climate_index_per_degree"] - c["te_climate_heat_start"])
@@ -193,7 +201,11 @@ def terms(row, era, c, schedule, warming=0.0):
     raw["sun"] = (max(0.0, c["te_climate_sun_neutral"] - row.winter_sun_h)
                   - max(0.0, min(row.winter_sun_h, c["te_climate_sun_full"]) - c["te_climate_sun_neutral"]) * summer_share
                   ) * c["te_climate_sun_per_hour"]
-    out = {term: value * (1 - relief_at(schedule, TERM_RELIEF[term], era)) for term, value in raw.items()}
+    best = {term: -value for term, value in draw_max(c).items()}
+    out = {}
+    for term, value in raw.items():
+        relief = relief_at(schedule, TERM_RELIEF[term], era)
+        out[term] = value * (1 - relief) + best.get(term, 0.0) * relief
     out["penalty"] = min(c["te_climate_penalty_max"], sum(out.values()))
     return out
 

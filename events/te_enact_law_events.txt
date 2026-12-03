@@ -4,9 +4,10 @@
 # enact_law: the check a day on (#1443)
 # ============================================================================
 # te_enact_law_checked (common/scripted_effects/te_enact_law_effects.txt)
-# passes a law with enact_law and queues one of these, which run
-# te_enact_law_check: .1 when no enactment was running at the call, .2 when
-# one was. No `trigger`: a delayed event's trigger is also read when it is
+# passes a law with enact_law and queues one of these: .1 and .2 run
+# te_enact_law_check, .1 when no enactment was running at the call, .2 when
+# one was; .3, for a country in a civil war at the call, runs only its repair
+# (#2301). No `trigger`: a delayed event's trigger is also read when it is
 # queued (scripting_best_practices.md), so the conditions sit in the effect.
 # ============================================================================
 
@@ -27,5 +28,17 @@ te_enact_law.2 = {
 
 	immediate = {
 		te_enact_law_check = { BEFORE = 1 }
+	}
+}
+
+# ROOT = the country, with scope:te_enact_law; it was in a civil war at the
+# call (te_enact_law_in_civil_war), where vanilla refuses an enactment: no
+# verdict, the law put in force if enact_law did not.
+te_enact_law.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_enact_law_repair = yes
 	}
 }

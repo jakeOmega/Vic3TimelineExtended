@@ -309,16 +309,17 @@ TABLE = [
               "is the score of a region the table doesn't list"),
     # Local Climate's comfort penalty, in percent of migration attraction: one range for both maps (Base Comfort's,
     # which holds the larger penalties), so a color means the same before and after the owner's technologies.
-    # Negative is a mild or sunny winter's bonus, at most 10.8 (7.2 for mildness and 3.6 for sunshine).
+    # Negative is a mild or sunny winter's bonus, at most 10 (7.2 for mildness and 2.8 for sunshine), which every state
+    # reaches once its owner's relief is whole (Local Climate spec § 14), so Current Comfort stays on Base's range.
     dict(name="comfort_base", input="var:te_climate_base_penalty", guards=["te_climate_base_penalty"], three=True,
          sel=27, where=["has_variable = te_climate_base_penalty"],
-         world=rel_mid(diverging(-10.8, 0, (30, 80)), 0, 3), min_span=3,
+         world=rel_mid(diverging(-10, 0, (30, 80)), 0, 3), min_span=3,
          note="Local Climate's penalty before any relief, percent of migration attraction (stored yearly), split "
               "at none"),
     dict(name="comfort", input="var:te_climate_penalty_applied", guards=["te_climate_penalty_applied"], three=True,
          sel=28, range_of="comfort_base", where=["has_variable = te_climate_base_penalty"],
          paint=["has_variable = te_climate_penalty_applied"],     # the yearly refresh stores the two together
-         world=rel_mid(diverging(-10.8, 0, (30, 80)), 0, 3), min_span=3,
+         world=rel_mid(diverging(-10, 0, (30, 80)), 0, 3), min_span=3,
          note="Local Climate's penalty in force, after the relief its owner's technologies give (stored yearly), "
               "split at none, on Base Comfort's range"),
     dict(name="gdppc", input="gdp_per_capita", guards=[], three=False, sel=29, where=["gdp_per_capita > 0"],
