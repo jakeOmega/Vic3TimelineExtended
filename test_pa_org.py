@@ -975,7 +975,7 @@ class StageSetTest(unittest.TestCase):
 # and 4, "Labor Federation" and the design's "Confederation of Labor", failed the deny list read in any order and were
 # changed in place before any save stored a number: the review of PR #2249. Parts 31 and 32, the design's "Association"
 # and "Rights League", likewise in slice C, read with every people's name: "German Association", "Catholic Rights
-# League".)
+# League"; and part 33, "National Assembly", a real parliament's name with many peoples' ("French National Assembly").)
 FROZEN_PARTS = [
     "Labor Assembly", "Workers' Alliance", "Trades Council", "Trades Confederation", "Union of Trades",
     "Workers' Defense Corps", "Workers' Guards", "Workers' Self-Defense",
@@ -984,7 +984,7 @@ FROZEN_PARTS = [
     "Patriotic League", "Veterans' Association", "Defense Union", "Order", "Volunteer Corps", "Volunteer Legions",
     "Patriotic Militia",
     "Circles", "Committee", "Society", "League", "Volunteer Bands", "Partisans",
-    "National Union", "People's Council", "Cultural Association", "Rights Committee", "National Assembly",
+    "National Union", "People's Council", "Cultural Association", "Rights Committee", "Autonomy Congress",
     "Volunteer Army",
     "Liberation Army", "Freedom Fighters",
     "League", "Society", "Association", "Union", "Defense Corps",

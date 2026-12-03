@@ -107626,7 +107626,7 @@ te_pa_gen_org_name_draw = {
 			1 = { set_variable = { name = te_pa_org_name value = 30 } }  # People's Council
 			1 = { set_variable = { name = te_pa_org_name value = 31 } }  # Cultural Association
 			1 = { set_variable = { name = te_pa_org_name value = 32 } }  # Rights Committee
-			1 = { trigger = { game_date >= 1900.1.1 } set_variable = { name = te_pa_org_name value = 33 } }  # National Assembly
+			1 = { trigger = { game_date >= 1900.1.1 } set_variable = { name = te_pa_org_name value = 33 } }  # Autonomy Congress
 		}
 	}
 }

@@ -722,12 +722,14 @@ ORG_NAME_PARTS: tuple = (
     # 29-36 the National organization (slice C). Parts 31 and 32 were changed in place in slice C, before any save
     # stored a number (no National type was hosted before): the design's "Association" rendered "German Association",
     # the German National Association less a word, and "Indian Association", a real body of 1876; its "Rights League"
-    # rendered "Catholic Rights League", the Catholic League and a word (the deny-list test with every people's name)
+    # rendered "Catholic Rights League", the Catholic League and a word (the deny-list test with every people's name).
+    # Part 33, the design's "National Assembly", likewise: it rendered "French National Assembly" and "Hungarian
+    # National Assembly", the names of real parliaments, which the deny list does not hold but a player would misread
     OrgNamePart("National Union", "national", None, "who"),
     OrgNamePart("People's Council", "national", None, "who"),
     OrgNamePart("Cultural Association", "national", None, "who"),
     OrgNamePart("Rights Committee", "national", None, "who"),
-    OrgNamePart("National Assembly", "national", None, "who", from_year=1900),
+    OrgNamePart("Autonomy Congress", "national", None, "who", from_year=1900),
     OrgNamePart("Volunteer Army", "national", None, "who", wing=True, to_year=1900),
     OrgNamePart("Liberation Army", "national", None, "who", wing=True, from_year=1900),
     OrgNamePart("Freedom Fighters", "national", None, "who", wing=True, from_year=1945),
