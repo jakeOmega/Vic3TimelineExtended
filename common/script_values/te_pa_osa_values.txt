@@ -643,6 +643,12 @@ te_pa_orgv_rally_value = {
 # posture (a Sweep's worth: vanilla's own cost of a suppression is the engine's, not a figure script reads); it lets
 # go below 0.
 te_pa_osa_ai_supp_authority = 100
+# Self-check org_ai_suppress: an arm made before this month has lapsed (two quarters on, its country's own quarter, a
+# quarter after the arm, never read it: the country gone, or the rule off that long; te_pa_osa_selfcheck_suppress_read).
+te_pa_osa_sc_supp_lapse = {
+	value = te_history_month_index
+	subtract = 6
+}
 # Step 5: its Grievance and lockout terms make most of its militancy (at least half of it).
 te_pa_osa_ai_wrongs = {
 	value = 0

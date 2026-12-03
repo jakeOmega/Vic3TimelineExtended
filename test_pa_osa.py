@@ -793,6 +793,101 @@ class AiTableTest(unittest.TestCase):
         self.assertEqual(OsaEval({}).value("te_pa_osa_ai_supp_authority"), 100)
 
 
+def flat(rel: str, name: str) -> str:
+    return re.sub(r"\s+", " ", block(rel, name))
+
+
+class SuppressSelfCheckTest(unittest.TestCase):
+    """org_ai_suppress (#2302): read OK in Greece (1900) and BROKEN in Sokoto (2003) on 2026-12-02. The first version
+    read any movement of the reading country holding the pairing's mark; the check now reads the movement it armed on,
+    at that country's next quarter, and gives no verdict where the pairing would no longer hold the suppression."""
+
+    def test_the_arm_holds_the_movement_itself(self):
+        arm = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress")
+        self.assertIn("limit = { NOT = { has_global_variable = te_pa_sc_org_supp2_month } "
+                      "NOT = { has_global_variable = te_pa_sc_org_supp2_read } }", arm)
+        for name, value in (("month", "te_history_month_index"), ("mv", "this"), ("mvn", "te_pa_gen_mv_n"),
+                            ("home", "scope:te_pa_home"), ("took", "te_pa_osa_row_suppr")):
+            with self.subTest(name=name):
+                self.assertIn(f"set_global_variable = {{ name = te_pa_sc_org_supp2_{name} value = {value} }}", arm)
+        # armed by the pairing's suppression, after its mark
+        pair = flat(OSA_EFFECTS, "te_pa_org_ai_pair")
+        self.assertLess(pair.index("set_suppression = yes"), pair.index("te_pa_osa_selfcheck_suppress = yes"))
+        self.assertLess(pair.index("name = te_pa_org_ai_supp value = 1"), pair.index("te_pa_osa_selfcheck_suppress = yes"))
+        # every global the arm sets, the drop removes
+        armed = set(re.findall(r"set_global_variable = \{ name = (te_pa_sc_org_supp2_\w+)", arm))
+        dropped = set(re.findall(r"remove_global_variable = (\w+)", flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress_drop")))
+        self.assertEqual(armed, dropped)
+
+    def test_the_read_reads_the_armed_movement_only(self):
+        read = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress_read")
+        self.assertNotIn("random_political_movement", read, "the first version's read: any marked movement")
+        self.assertIn("global_var:te_pa_sc_org_supp2_home ?= this", read)
+        self.assertIn("global_var:te_pa_sc_org_supp2_mv ?= { if = { limit = { global_var:te_pa_sc_org_supp2_mvn = "
+                      "te_pa_gen_mv_n } save_scope_as = te_pa_sc_supp_mv } }", read)
+        self.assertIn("limit = { NOT = { exists = scope:te_pa_sc_supp_mv } }", read)
+        # a verdict, or none; the arm let go either way, and a lapsed arm too
+        for line in ("TE_SELF_CHECK OK org_ai_suppress", "TE_SELF_CHECK BROKEN org_ai_suppress",
+                     "TE_SELF_CHECK NO_VERDICT org_ai_suppress why=[", "TE_SELF_CHECK NO_VERDICT org_ai_suppress why=8"):
+            with self.subTest(line=line):
+                self.assertIn(line, read)
+        self.assertEqual(read.count("te_pa_osa_selfcheck_suppress_drop = yes"), 2)
+        self.assertIn("global_var:te_pa_sc_org_supp2_month < te_pa_osa_sc_supp_lapse", read)
+        self.assertEqual(OsaEval({"te_history_month_index": 24040}).value("te_pa_osa_sc_supp_lapse"), 24034)
+        # the verdict only where none of the exclusions held
+        verdict = read[read.index("limit = { global_var:te_pa_sc_supp_why ?= 0 }"):]
+        self.assertLess(verdict.index("set_global_variable = { name = te_pa_sc_org_supp2_read value = 1 }"),
+                        verdict.index("TE_SELF_CHECK OK"))
+
+    def test_the_read_excludes_what_the_pairing_would_let_go(self):
+        # Each condition on which the pairing lets go of its suppression, and the mark it lets go by, is an exclusion
+        # of the read: no verdict where the pairing would no longer hold it.
+        read = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress_read")
+        exclusions = re.findall(r"else_if = \{ limit = \{ (.*?) \} set_global_variable = \{ name = te_pa_sc_supp_why "
+                                r"value = (\d) \}", read)
+        whys = {int(w): cond for cond, w in exclusions}
+        self.assertEqual(sorted(whys), [2, 3, 4, 5, 6, 7])
+        self.assertIn("NOT = { has_variable = te_pa_org_ai_supp }", whys[2])
+        self.assertIn("te_pa_osa_live = no", whys[3])
+        self.assertIn("NOT = { var:te_pa_posture ?= -1 }", whys[4])
+        self.assertEqual("has_law = law_type:law_protected_speech", whys[5])
+        self.assertEqual("is_ai = no", whys[6])
+        self.assertEqual("te_pa_free_authority < 0", whys[7])
+        let_go = flat(OSA_EFFECTS, "te_pa_org_ai_pair").split("else_if", 1)[1]
+        for cond in ("var:te_pa_posture ?= -1", "has_law = law_type:law_protected_speech", "te_pa_free_authority < 0",
+                     "has_variable = te_pa_org_ai_supp"):
+            with self.subTest(cond=cond):
+                self.assertIn(cond, let_go)
+                self.assertIn(cond, " ".join(whys.values()))
+
+    def test_every_country_reads_before_its_pairing(self):
+        # Called from te_pa_quarter, not inside te_pa_org_ai_quarter's AI gate: a country no longer governed by the AI
+        # reads its arm (why=6) rather than never reading it.
+        quarter = flat("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
+        self.assertLess(quarter.index("te_pa_osa_selfcheck_suppress_read = yes"), quarter.index("te_pa_org_ai_quarter = yes"))
+        self.assertNotIn("te_pa_osa_selfcheck_suppress_read", flat(OSA_EFFECTS, "te_pa_org_ai_quarter"))
+
+    def test_the_first_versions_markers_are_retired(self):
+        # Renamed so a game that read the first version arms again (a comment may name them).
+        for path in ROOT.glob("common/**/*.txt"):
+            source = "\n".join(line.split("#", 1)[0]
+                               for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines())
+            for old in ("te_pa_sc_org_supp_month", "te_pa_sc_org_supp_read", "te_pa_sc_supp_mvn"):
+                with self.subTest(path=path.name, old=old):
+                    self.assertNotRegex(source, rf"\b{old}\b")
+
+    def test_each_figure_a_line_prints_is_set_and_the_staged_ones_removed(self):
+        read = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress_read")
+        arm = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress")
+        printed = set(re.findall(r"GetGlobalVariable\('(\w+)'\)", read))
+        set_here = set(re.findall(r"set_global_variable = \{ name = (\w+)", read + arm))
+        self.assertTrue(printed)
+        self.assertLessEqual(printed, set_here)
+        staged = set(re.findall(r"set_global_variable = \{ name = (te_pa_sc_supp_\w+)", read))
+        removed = set(re.findall(r"remove_global_variable = (te_pa_sc_supp_\w+)", read))
+        self.assertEqual(staged, removed)
+
+
 # The AI posture's leaf conditions (te_pa_org_ai_posture), from a circumstance: the stage, whether the movement has a
 # group it influences (te_pa_ma_ig set), whether that group is in government (te_pa_ig_gov is set from the same live
 # read each turn) and whether it is the strongest there.

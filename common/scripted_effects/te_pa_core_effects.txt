@@ -809,8 +809,10 @@ te_pa_quarter = {
 	te_pa_rows_sweep = yes
 	# An AI government's action against a cartel whose price passes its line (§ 12.1).
 	te_pa_sa_ai_quarter = yes
-	# Organizations A1b (§ 15): an AI government's action against its organizations, one a quarter, and vanilla's
-	# suppression paired with each one's posture (te_pa_osa_effects.txt).
+	# Organizations A1b (§ 15): the org_ai_suppress self-check's read at the armed country's quarter, before its pairing
+	# and whether or not the AI governs it (#2302); then an AI government's action against its organizations, one a
+	# quarter, and vanilla's suppression paired with each one's posture (te_pa_osa_effects.txt).
+	te_pa_osa_selfcheck_suppress_read = yes
 	te_pa_org_ai_quarter = yes
 	# The third pass's Favor: an AI government's request, one a quarter (te_pa_favor_effects.txt).
 	te_pa_fv_ai_quarter = yes

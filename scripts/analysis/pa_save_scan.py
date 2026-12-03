@@ -69,7 +69,10 @@ BINARY LAYOUT (on top of save_country_probe.py's, whose decoder this uses; read 
                                                 0x00db = { 0x00e1 = "<movement type>" } 0x0555 = { <variables> } ... } } }
              Read on a 1.15.3 autosave of 2026-12-01 (the actor chassis S4): the record's identity block holds its
              type as a reference's does (0x00db, 0x00e1); characters (0x06e3), pops (0x3160), ideology (0x2a0e) and
-             the rest are not read.
+             the rest are not read. Not read either, found for #2302 (2026-12-02, 1.15.3): vanilla's suppression and
+             promotion is 0x4efe = <token>, the text save's managed_status=suppressed|promoted, absent when neither;
+             token 20221 is read as suppressed and 12220 as promoted, inferred from the types holding each (anarchist,
+             fascist and anti-communist movements nearly all hold 20221, religious majorities only 12220).
   globals    the gamestate's first 0x0555 block, at depth 0 in its head after the counters (2.5 KB in, on the 1882
              save: 607 globals, the same first names in the same order as the plain-text save's top-level
              variables). Looked for in the first 64 KB only, and read only when the braces counted from the start
