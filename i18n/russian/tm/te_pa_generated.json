@@ -55,6 +55,10 @@
   "en": "Mines d’Anzin Colliery [concept_throughput]",
   "ru": "[concept_throughput] угольной шахты Мин д’Анзен"
  },
+ "building_anzin_colliery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Mines d’Anzin Colliery buildings",
+  "ru": "Бонус или штраф к затратам и выпуску зданий «Угольные копи Анзена»"
+ },
  "building_ap_moller_copenhagen_wharf_throughput_add": {
   "en": "$building_ap_moller_copenhagen_wharf$ [concept_throughput]",
   "ru": "$building_ap_moller_copenhagen_wharf$: [concept_throughput]"
@@ -507,6 +511,10 @@
   "en": "Vintner’s Hall [concept_throughput]",
   "ru": "[concept_throughput] Дома виноделов"
  },
+ "building_generic_vintner_hall_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Vintner’s Hall buildings",
+  "ru": "Бонус или штраф к затратам и выпуску зданий «Дом виноделов»"
+ },
  "building_getzner_bludenz_textile_works_throughput_add": {
   "en": "$building_getzner_bludenz_textile_works$ [concept_throughput]",
   "ru": "$building_getzner_bludenz_textile_works$: [concept_throughput]"
@@ -531,6 +539,10 @@
   "en": "Guinness St. James’s Gate Brewery [concept_throughput]",
   "ru": "[concept_throughput] пивоварни Гиннесс на Сент-Джеймс-Гейт"
  },
+ "building_guinness_st_james_gate_brewery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Guinness St. James’s Gate Brewery buildings",
+  "ru": "Бонус или штраф к затратам и выпуску зданий «Пивоварня Гиннесс у ворот Сент-Джеймс»"
+ },
  "building_guthrie_singapore_agency_throughput_add": {
   "en": "$building_guthrie_singapore_agency$ [concept_throughput]",
   "ru": "$building_guthrie_singapore_agency$: [concept_throughput]"
@@ -554,6 +566,10 @@
  "building_hbc_york_factory_throughput_add": {
   "en": "Hudson’s Bay York Factory [concept_throughput]",
   "ru": "[concept_throughput] фактории Йорк-Фактори компании Гудзонова залива"
+ },
+ "building_hbc_york_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Hudson’s Bay York Factory buildings",
+  "ru": "Бонус или штраф к затратам и выпуску зданий «Фактория Йорк компании Гудзонова залива»"
  },
  "building_hispano_suiza_barcelona_factory_throughput_add": {
   "en": "$building_hispano_suiza_barcelona_factory$ [concept_throughput]",
@@ -1599,6 +1615,10 @@
   "en": "$company_cochlear$ $te_pa_holding_cartel_rents$",
   "ru": "$company_cochlear$: $te_pa_holding_cartel_rents$"
  },
+ "te_pa_cartel_rents_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_cartel_rents$",
+  "ru": "Патентованная оружейная мануфактура Кольта: $te_pa_holding_cartel_rents$"
+ },
  "te_pa_cartel_rents_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_holding_cartel_rents$",
   "ru": "$company_compania_sansinena_de_carnes_congeladas$: $te_pa_holding_cartel_rents$"
@@ -2063,6 +2083,10 @@
   "en": "$company_microsoft$ $te_pa_holding_cartel_rents$",
   "ru": "$company_microsoft$: $te_pa_holding_cartel_rents$"
  },
+ "te_pa_cartel_rents_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_cartel_rents$",
+  "ru": "Компания шахт Анзена: $te_pa_holding_cartel_rents$"
+ },
  "te_pa_cartel_rents_company_misr": {
   "en": "$company_misr$ $te_pa_holding_cartel_rents$",
   "ru": "$company_misr$: $te_pa_holding_cartel_rents$"
@@ -2314,6 +2338,10 @@
  "te_pa_cartel_rents_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_holding_cartel_rents$",
   "ru": "$company_russo-baltic_wagon_factory$: $te_pa_holding_cartel_rents$"
+ },
+ "te_pa_cartel_rents_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_cartel_rents$",
+  "ru": "Оружейная мануфактура Сент-Этьена: $te_pa_holding_cartel_rents$"
  },
  "te_pa_cartel_rents_company_samsung": {
   "en": "$company_samsung$ $te_pa_holding_cartel_rents$",
@@ -3854,6 +3882,22 @@
  "te_pa_concession_company_zastava": {
   "en": "$company_zastava$ $te_pa_holding_concession$",
   "ru": "$company_zastava$: $te_pa_holding_concession$"
+ },
+ "te_pa_cut_building_anzin_colliery": {
+  "en": "$te_pa_cut_word$ Mines d’Anzin Colliery",
+  "ru": "$te_pa_cut_word$ Угольные копи Анзена"
+ },
+ "te_pa_cut_building_generic_vintner_hall": {
+  "en": "$te_pa_cut_word$ Vintner’s Hall",
+  "ru": "$te_pa_cut_word$ Дом виноделов"
+ },
+ "te_pa_cut_building_guinness_st_james_gate_brewery": {
+  "en": "$te_pa_cut_word$ Guinness St. James’s Gate Brewery",
+  "ru": "$te_pa_cut_word$ Пивоварня Гиннесс у ворот Сент-Джеймс"
+ },
+ "te_pa_cut_building_hbc_york_factory": {
+  "en": "$te_pa_cut_word$ Hudson’s Bay York Factory",
+  "ru": "$te_pa_cut_word$ Фактория Йорк компании Гудзонова залива"
  },
  "te_pa_found_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_holding_found$",
@@ -6446,6 +6490,38 @@
  "te_pa_mvname_movement_royalist_constitutional": {
   "en": "$movement_royalist_constitutional_short$ $te_pa_mv_word$",
   "ru": "$te_pa_mv_word$ ($movement_royalist_constitutional_short$)"
+ },
+ "te_pa_oname_1": {
+  "en": "Labor Assembly",
+  "ru": "Рабочая ассамблея"
+ },
+ "te_pa_oname_2": {
+  "en": "Workers' Alliance",
+  "ru": "Рабочий союз"
+ },
+ "te_pa_oname_3": {
+  "en": "Trades Council",
+  "ru": "Совет профсоюзов"
+ },
+ "te_pa_oname_4": {
+  "en": "Trades Confederation",
+  "ru": "Конфедерация профсоюзов"
+ },
+ "te_pa_oname_5": {
+  "en": "Union of Trades",
+  "ru": "Союз профессий"
+ },
+ "te_pa_oname_6": {
+  "en": "Workers' Defense Corps",
+  "ru": "Корпус рабочей обороны"
+ },
+ "te_pa_oname_7": {
+  "en": "Workers' Guards",
+  "ru": "Рабочая гвардия"
+ },
+ "te_pa_oname_8": {
+  "en": "Workers' Self-Defense",
+  "ru": "Рабочая самооборона"
  },
  "te_pa_post_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_post_word$",

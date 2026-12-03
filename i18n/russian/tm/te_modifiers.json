@@ -79,6 +79,14 @@
   "en": "An increase or decrease to the [concept_bubble_pressure] of the [concept_banking_cycle], affecting the likelihood of a financial bubble causing a [concept_banking_crash].",
   "ru": "Рост или снижение [Concept('concept_bubble_pressure','давления пузыря')] в [Concept('concept_banking_cycle','банковском цикле')], влияющее на вероятность того, что финансовый пузырь вызовет [Concept('concept_banking_crash','банковский крах')]."
  },
+ "country_cartel_suit_chance_add": {
+  "en": "Chance in a Suit against a Cartel the Law Forbids",
+  "ru": "Шанс в иске против запрещённого законом картеля"
+ },
+ "country_cartel_suit_chance_add_desc": {
+  "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
+  "ru": "Добавляется в пунктах к шансу правительства выиграть иск против картеля компании там, где действующий антимонопольный закон запрещает этот картель. Учитывается полностью независимо от [Concept('concept_judicial_independence','независимости судов')], а шанс остаётся между 5% и 95%."
+ },
  "country_coal_export_tariffs_rate_add": {
   "en": "Maximum $coal$ Export Tariff Rate",
   "ru": "Максимальная ставка экспортной пошлины: $coal$"
@@ -414,6 +422,22 @@
  "country_finance_value_monthly_add_desc": {
   "en": "A direct monthly change to the current [concept_banking_cycle] value.",
   "ru": "Прямое ежемесячное изменение текущего значения [Concept('concept_banking_cycle','банковского цикла')]."
+ },
+ "country_firm_connections_in_court_mult": {
+  "en": "Weight of Firms’ Connections in Court",
+  "ru": "Вес Связей компаний в суде"
+ },
+ "country_firm_connections_in_court_mult_desc": {
+  "en": "How much more a firm's [concept_te_pa_connections] count against the government in a case against it: a suit over its cartel, a labor case or Enforce the Order's. They never count less than in full nor more than double.",
+  "ru": "Насколько больше [concept_te_pa_connections|l] компании идут в счёт против правительства в деле против неё: иск против её картеля, трудовое дело или дело по «Исполнить приказ». Они никогда не весят меньше полного значения и больше двойного."
+ },
+ "country_firm_favor_price_mult": {
+  "en": "Favor Price of Requests to Firms",
+  "ru": "Цена Расположения для просьб к компаниям"
+ },
+ "country_firm_favor_price_mult_desc": {
+  "en": "How much more or less [concept_te_pa_favor] each request to a firm costs, on its Favors card or a state's Invest Here, applied to the price the request's own terms give. No request costs less than 1, and together the laws never make one cost more than double what it would.",
+  "ru": "Насколько больше или меньше [concept_te_pa_favor|l] стоит каждая просьба к компании, на её карточке «Расположение» или в «Вложиться здесь» области, к цене, которую задают условия самой просьбы. Ни одна просьба не стоит меньше 1, а законы вместе не делают её дороже чем вдвое."
  },
  "country_gm_monument_ceremonial_share_add": {
   "en": "Grandeur of Every Monument in Legitimacy and Authority",
@@ -946,6 +970,14 @@
  "country_judicial_independence_ceiling_mult_desc": {
   "en": "The executive can ignore its courts, so they earn less trust.",
   "ru": "Исполнительная власть может игнорировать свои суды, поэтому они заслуживают меньше доверия."
+ },
+ "country_labor_case_chance_add": {
+  "en": "Chance in a Labor Case against a Strikebreaking Firm",
+  "ru": "Шанс в трудовом деле против компании со штрейкбрехерами"
+ },
+ "country_labor_case_chance_add_desc": {
+  "en": "Added, in points, to the government's chance of winning its case against a firm exposed hiring men to break its workers' strikes. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
+  "ru": "Добавляется в пунктах к шансу правительства выиграть дело против компании, уличённой в найме людей для подавления забастовок её рабочих. Учитывается полностью независимо от [Concept('concept_judicial_independence','независимости судов')], а шанс остаётся между 5% и 95%."
  },
  "country_legislative_override_capacity_add_desc": {
   "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition; at 4 or more, it can force them through outright. Each point also trims the [concept_authority] cost — modestly below +5 (about -3% at +2, -9% at +4) and steeply beyond it (about -20% at +5, -50% at +8, -75% at +16). Forcing a law temporarily depletes capacity, recovering over about five years, so capacity above a threshold acts as a buffer that lets the regime act again sooner and at higher tiers. Authoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda), and certain power bloc principles raise capacity; democratic suffrage, decentralization, feudal arrangements, and protected liberties lower it.",
@@ -5983,6 +6015,10 @@
   "en": "Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ru": "Охват медицины[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
+ "state_medicine_reach_add_desc": {
+  "en": "How much of the medicine for infection reaches the people the health system doesn't: vaccination campaigns, nurses and pharmacies. It counts as far as people read, since those who can read seek medicine out and take it up. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Какая доля лекарств от инфекций доходит до людей, до которых не дотягивается система здравоохранения: кампании вакцинации, медсёстры и аптеки. Учитывается в той мере, в какой люди умеют читать, поскольку грамотные сами ищут лекарства и принимают их. Используется переписью населения на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_metro_share_add": {
   "en": "Metropolitan Share Target[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ru": "Целевая доля мегаполиса[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -6078,6 +6114,14 @@
  "state_pop_support_movement_transhumanist_mult_desc": {
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_transhumanist_name$.",
   "ru": "Увеличение или уменьшение доли [Concept('concept_pop', 'групп населения')], привлечённых движением «$movement_transhumanist_name$»."
+ },
+ "state_public_health_add": {
+  "en": "Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "Общественное здоровье[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_public_health_add_desc": {
+  "en": "The share of infection deaths that sewers, clean water and safe milk prevent, at most 50%. It builds up over decades, and a state gets all of it only where its urban share, the people who don't work the land or the mines, is 60% or more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Доля смертей от инфекций, которую предотвращают канализация, чистая вода и безопасное молоко, не более 50%. Она накапливается десятилетиями, и область получает её целиком лишь там, где доля городского населения, то есть людей, не работающих на земле или в шахтах, составляет 60% или больше. Используется переписью населения на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_rejuvenation_add": {
   "en": "Rejuvenation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
