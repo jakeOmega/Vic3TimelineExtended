@@ -3292,8 +3292,8 @@
   "de": "Lokales Klima"
  },
  "concept_local_climate_desc": {
-  "en": "The climate where most of a [concept_state_region]'s people live: the heat and humidity of its hottest days, its winters and how much sun they get, the water it has and how common malaria was there. Every part of a split region shares the region's climate. A harsh climate costs a state [concept_migration_pull] until its owner's technologies ease it, and a winter milder or sunnier than London's draws a little; the state panel's Comfort row gives the result.",
-  "de": "Das Klima, in dem die meisten Menschen einer [concept_state_region] leben: die Hitze und Feuchtigkeit ihrer heißesten Tage, ihre Winter und wie viel Sonne diese bekommen, das vorhandene Wasser und wie verbreitet die Malaria dort war. Jeder Teil einer geteilten Region teilt das Klima der Region. Ein raues Klima kostet einen Staat [concept_migration_pull], bis die Technologien seines Besitzers es mildern, und ein milderer oder sonnigerer Winter als in London zieht ein wenig an; die Zeile „Komfort“ der Staatstafel zeigt das Ergebnis."
+  "en": "The climate where most of a [concept_state_region]'s people live: the heat and humidity of its hottest days, its winters and how much sun they get, the water it has and how common malaria was there. Every part of a split region shares the region's climate. A harsh climate costs a state [concept_migration_pull], and a winter milder or sunnier than London's draws a little: 10% for the best climate. Its owner's technologies move each part toward the best, so with the last of them every state draws 10%. The state panel's Comfort row gives the result.",
+  "de": "Das Klima, in dem die meisten Menschen einer [concept_state_region] leben: die Hitze und Feuchtigkeit ihrer heißesten Tage, ihre Winter und wie viel Sonne diese bekommen, das vorhandene Wasser und wie verbreitet die Malaria dort war. Jeder Teil einer geteilten Region teilt das Klima der Region. Ein raues Klima kostet einen Staat [concept_migration_pull], und ein milderer oder sonnigerer Winter als in London zieht ein wenig an: 10% beim besten Klima. Die Technologien seines Besitzers rücken jeden Bestandteil näher an das beste heran, sodass mit den letzten von ihnen jeder Staat 10% anzieht. Die Zeile „Komfort“ der Staatstafel zeigt das Ergebnis."
  },
  "concept_mental_health_crisis_desc": {
   "en": "Growing awareness of mental health issues in an industrializing and modernizing society. Tied to criminal justice reform, with progression from punishment-focused systems toward rehabilitation and restorative justice approaches.",
@@ -7720,8 +7720,8 @@
   "de": "Lokales Klima"
  },
  "local_climate_amenity_desc": {
-  "en": "Newcomers weigh the [concept_local_climate] where they would live: a winter milder or sunnier than London's draws them, and little else in this state's climate turns them away. Heating and warm clothing narrow the difference as technologies arrive, and the last of them bring every winter its sun; it is recalculated every year.",
-  "de": "Neuankömmlinge wägen das [concept_local_climate] ihres künftigen Wohnorts ab: Ein Winter, der milder oder sonniger ist als der in London, zieht sie an, und sonst schreckt sie kaum etwas am Klima dieses Staates ab. Heizung und warme Kleidung verringern den Unterschied, sobald neue Technologien verfügbar werden, und die letzten davon bringen jedem Winter seine Sonne; die Berechnung erfolgt jedes Jahr neu."
+  "en": "Newcomers weigh the [concept_local_climate] where they would live, and this state's draws them: a mild or sunny winter, or technologies that bring life here close to the best climate's. It is recalculated every year.",
+  "de": "Neuankömmlinge wägen das [concept_local_climate] ihres künftigen Wohnorts ab, und das dieses Staates zieht sie an: ein milder oder sonniger Winter oder Technologien, die das Leben hier dem im besten Klima nahebringen. Es wird jedes Jahr neu berechnet."
  },
  "local_climate_discomfort": {
   "en": "Local Climate",

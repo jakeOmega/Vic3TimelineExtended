@@ -5572,8 +5572,8 @@
   "ru": "Компенсация зимнего солнца"
  },
  "state_climate_sun_relief_add_desc": {
-  "en": "How far weather modification and the last technologies close the gap between a gloomy winter and a sunny one, shrinking by this share both what a dark winter costs a state in [concept_local_climate] and what a bright one draws.",
-  "ru": "Насколько изменение погоды и последние технологии сокращают разрыв между мрачной и солнечной зимой, уменьшая на эту долю как потери области от тёмной зимы, так и выигрыш от яркой по части [Concept('concept_local_climate','местного климата')]."
+  "en": "How far weather modification and the last technologies close the gap between a state's winter sun and a bright winter's, moving what its sunshine costs or draws in [concept_local_climate] this share of the way to a bright winter's draw.",
+  "ru": "Насколько изменение погоды и последние технологии сокращают разрыв между зимним солнцем области и солнцем яркой зимы, сдвигая то, чего стоит или что приносит её солнце по части [Concept('concept_local_climate','местного климата')], на эту долю пути к выигрышу яркой зимы."
  },
  "state_climate_water_relief_add": {
   "en": "Water Supply",
@@ -5588,8 +5588,8 @@
   "ru": "Облегчение зимы"
  },
  "state_climate_winter_relief_add_desc": {
-  "en": "How far heating, insulation and warm clothing close the gap between a raw winter and a mild one, shrinking by this share both what a harsh winter costs a state in [concept_local_climate] and what a mild one draws.",
-  "ru": "Насколько отопление, теплоизоляция и тёплая одежда сокращают разрыв между суровой и мягкой зимой, уменьшая на эту долю как потери области от суровой зимы, так и выигрыш от мягкой по части [Concept('concept_local_climate','местного климата')]."
+  "en": "How far heating, insulation and warm clothing close the gap between a state's winter and a mild one, moving what its winter costs or draws in [concept_local_climate] this share of the way to a mild winter's draw.",
+  "ru": "Насколько отопление, теплоизоляция и тёплая одежда сокращают разрыв между зимой области и мягкой зимой, сдвигая то, чего стоит или что приносит её зима по части [Concept('concept_local_climate','местного климата')], на эту долю пути к выигрышу мягкой зимы."
  },
  "state_contraception_add": {
   "en": "Contraception[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",

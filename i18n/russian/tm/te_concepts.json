@@ -3288,8 +3288,8 @@
   "ru": "Местный климат"
  },
  "concept_local_climate_desc": {
-  "en": "The climate where most of a [concept_state_region]'s people live: the heat and humidity of its hottest days, its winters and how much sun they get, the water it has and how common malaria was there. Every part of a split region shares the region's climate. A harsh climate costs a state [concept_migration_pull] until its owner's technologies ease it, and a winter milder or sunnier than London's draws a little; the state panel's Comfort row gives the result.",
-  "ru": "Климат, в котором живёт большинство жителей [Concept('concept_state_region','региона')]: жара и влажность его самых жарких дней, зимы и количество солнца в них, доступная вода и то, насколько распространена там была малярия. Все части разделённого региона имеют общий климат региона. У области с суровым климатом снижается [concept_migration_pull|l], пока технологии её владельца не смягчат климат, а зима мягче или солнечнее лондонской слегка его повышает; результат показывает строка «Комфорт» на панели области."
+  "en": "The climate where most of a [concept_state_region]'s people live: the heat and humidity of its hottest days, its winters and how much sun they get, the water it has and how common malaria was there. Every part of a split region shares the region's climate. A harsh climate costs a state [concept_migration_pull], and a winter milder or sunnier than London's draws a little: 10% for the best climate. Its owner's technologies move each part toward the best, so with the last of them every state draws 10%. The state panel's Comfort row gives the result.",
+  "ru": "Климат, в котором живёт большинство жителей [Concept('concept_state_region','региона')]: жара и влажность его самых жарких дней, зимы и количество солнца в них, доступная вода и то, насколько распространена там была малярия. Все части разделённого региона имеют общий климат региона. У области с суровым климатом снижается [concept_migration_pull|l], а зима мягче или солнечнее лондонской слегка его повышает: на 10% при лучшем климате. Технологии владельца приближают каждую составляющую к лучшему климату, так что с последними из них каждая область получает 10%. Результат показывает строка «Комфорт» на панели области."
  },
  "concept_mental_health_crisis_desc": {
   "en": "Growing awareness of mental health issues in an industrializing and modernizing society. Tied to criminal justice reform, with progression from punishment-focused systems toward rehabilitation and restorative justice approaches.",
@@ -7716,8 +7716,8 @@
   "ru": "Местный климат"
  },
  "local_climate_amenity_desc": {
-  "en": "Newcomers weigh the [concept_local_climate] where they would live: a winter milder or sunnier than London's draws them, and little else in this state's climate turns them away. Heating and warm clothing narrow the difference as technologies arrive, and the last of them bring every winter its sun; it is recalculated every year.",
-  "ru": "Новоприбывшие оценивают [concept_local_climate|l] там, где собираются жить: зима мягче или солнечнее лондонской привлекает их, а всё остальное в климате этой области их почти не отталкивает. Отопление и тёплая одежда сглаживают разницу по мере появления технологий, а последние из них дарят солнце каждой зиме; пересчитывается каждый год."
+  "en": "Newcomers weigh the [concept_local_climate] where they would live, and this state's draws them: a mild or sunny winter, or technologies that bring life here close to the best climate's. It is recalculated every year.",
+  "ru": "Новоприбывшие оценивают [concept_local_climate|l] там, где собираются жить, и климат этой области их привлекает: мягкая или солнечная зима либо технологии, которые приближают жизнь здесь к жизни в лучшем климате. Пересчитывается каждый год."
  },
  "local_climate_discomfort": {
   "en": "Local Climate",
