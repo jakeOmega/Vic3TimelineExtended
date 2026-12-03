@@ -363,7 +363,9 @@ entry, in no country's journal.
   so a reason another player's build left is never read; a state a war brought next to the viewer since the build says
   so live (`te_jmap_reach_next_to_viewer`). The hovers name the state's strategic region
   (`GetStateRegion.GetStrategicRegion.GetNameNoFormatting`) and the subject or host (`Var('te_jmap_rch_via')`, the one
-  variable a reach hover reads: the map's own, and public).
+  variable a reach hover reads: the map's own, and public). It is read as `THIS.GetState.MakeScope.Var(...)`: a
+  `State` has no `Var`, so `THIS.GetState.Var(...)` logged `Could not find promote for 'Var'` on every frame of a hover
+  and drew a broken tooltip until 2026-12-02 (#2297).
 - **Picks are scripted GUIs on a page widget, not scripted buttons.** The engine locks a scripted button for a country
   not involved in its entry ("Countries that are not involved in the Journal Entry may not take this action"), and
   nobody is involved in the Map Room. So `te_jmap_pick_<map>_sgui`
