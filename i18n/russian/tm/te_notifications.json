@@ -3137,7 +3137,7 @@
  },
  "notification_un_mission_aid_succeeded_notice_desc": {
   "en": "The UN [Concept('concept_un_mission_aid', 'aid mission')] in [SCOPE.sState('un_msn_state_done').GetName] has accomplished its work. The Assembly's record of delivery grows, and the countries that served in it are honored for it.",
-  "ru": "Миссия ООН в области [SCOPE.sState('un_msn_state_done').GetName] (тип миссии: [Concept('concept_un_mission_aid', 'aid mission')]) выполнила свою работу. Счёт результативности Ассамблеи растёт, а страны, которые в ней служили, получают за это почести."
+  "ru": "[Concept('concept_un_mission_aid','Миссия помощи ООН')] в области [SCOPE.sState('un_msn_state_done').GetName] выполнила свою работу. Счёт результативности Ассамблеи растёт, а страны, которые в ней служили, получают за это почести."
  },
  "notification_un_mission_aid_succeeded_notice_name": {
   "en": "A UN Aid Mission Accomplished",
@@ -3193,7 +3193,7 @@
  },
  "notification_un_mission_peacekeeping_succeeded_notice_desc": {
   "en": "The UN [Concept('concept_un_mission_peacekeeping', 'peacekeeping mission')] in [SCOPE.sState('un_msn_state_done').GetName] has accomplished its work. The Assembly's record of delivery grows, and the countries that served in it are honored for it.",
-  "ru": "Миссия ООН в области [SCOPE.sState('un_msn_state_done').GetName] (тип миссии: [Concept('concept_un_mission_peacekeeping', 'peacekeeping mission')]) выполнила свою работу. Счёт результативности Ассамблеи растёт, а страны, которые в ней служили, получают за это почести."
+  "ru": "[Concept('concept_un_mission_peacekeeping','Миротворческая миссия ООН')] в области [SCOPE.sState('un_msn_state_done').GetName] выполнила свою работу. Счёт результативности Ассамблеи растёт, а страны, которые в ней служили, получают за это почести."
  },
  "notification_un_mission_peacekeeping_succeeded_notice_name": {
   "en": "A UN Peacekeeping Mission Accomplished",
@@ -3217,7 +3217,7 @@
  },
  "notification_un_mission_stabilisation_succeeded_notice_desc": {
   "en": "The UN [Concept('concept_un_mission_stabilisation', 'stabilization mission')] in [SCOPE.sState('un_msn_state_done').GetName] has accomplished its work. The Assembly's record of delivery grows, and the countries that served in it are honored for it.",
-  "ru": "Миссия ООН в области [SCOPE.sState('un_msn_state_done').GetName] (тип миссии: [Concept('concept_un_mission_stabilisation', 'stabilization mission')]) выполнила свою работу. Счёт результативности Ассамблеи растёт, а страны, которые в ней служили, получают за это почести."
+  "ru": "[Concept('concept_un_mission_stabilisation','Стабилизационная миссия ООН')] в области [SCOPE.sState('un_msn_state_done').GetName] выполнила свою работу. Счёт результативности Ассамблеи растёт, а страны, которые в ней служили, получают за это почести."
  },
  "notification_un_mission_stabilisation_succeeded_notice_name": {
   "en": "A UN Stabilization Mission Accomplished",
