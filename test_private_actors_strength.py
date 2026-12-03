@@ -238,10 +238,13 @@ class HoldingsTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_$H$_st value = 1 }", unpaid)
         self.assertIn("subtract = te_pa_$H$_unpaid_quarter min = 0", unpaid)
         self.assertIn("set_variable = { name = te_pa_$H$_st value = 2 }", step)
-        # Each holding's end drops its figures, so the reserve and the row read none.
+        # Each holding's end drops its figures, so the reserve and the row read none; the regulator and the foundation,
+        # which no rival presses, drop only those (#2299: a pressure drop there reads names nothing sets).
         for h, (_v, efile, _q) in HOLDINGS.items():
             with self.subTest(holding=h):
-                self.assertIn(f"te_pa_strength_drop = {{ H = {h} }}", read(f"common/scripted_effects/{efile}"))
+                drop = "te_pa_strength_drop_figures" if h in ("reg", "found") else "te_pa_strength_drop"
+                self.assertIn(f"{drop} = {{ H = {h} }}", read(f"common/scripted_effects/{efile}"))
+        self.assertIn("te_pa_strength_drop_figures = { H = $H$ }", block(read(STRENGTH_EFFECTS), "te_pa_strength_drop"))
         # The cartel's upkeep is never cut by retrenchment.
         trust = parse("common/script_values/te_pa_trust_values.txt")
         self.assertNotIn("te_pa_retrench_cuts", str(trust["te_pa_cartel_upkeep_value"][1]))
@@ -499,7 +502,9 @@ class RowTest(unittest.TestCase):
     def test_secret_holdings_copy_nothing(self):
         sync = block(read(CORE_EFFECTS), "te_pa_row_sync")
         values = parse(STRENGTH_VALUES)
-        for h in ("cartel", "reg"):
+        # pa7: a cartel is always known, so only the regulator is copied as the state knows it; the cartel's fields
+        # are copied as they stand, as the open holdings' are.
+        for h in ("reg",):
             for field in ("ceil", "price", "upk", "st"):
                 with self.subTest(holding=h, field=field):
                     self.assertIn(f"set_variable = {{ name = te_pa_{h}_{field}_shown value = te_pa_{h}_{field}_shown_value }}",
@@ -511,11 +516,12 @@ class RowTest(unittest.TestCase):
                     branch = dict(items(dict(shown)["if"]))
                     self.assertIn(f"te_pa_{h}_known", str(branch["limit"]))
                     self.assertEqual(branch["value"], f"var:te_pa_{h}_{field}")
-        for h in ("press", "found", "town", "lab"):
+        for h in ("cartel", "press", "found", "town", "lab"):
             for field in ("ceil", "price", "upk", "st"):
                 with self.subTest(holding=h, field=field):
                     self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = te_pa_{h}_{field} "
                                   f"TO = te_pa_r_{h}_{field} }}", sync)
+                    self.assertNotIn(f"te_pa_{h}_{field}_shown_value", values)
 
 
 def _dy(s, q0, ceil, values):
@@ -608,7 +614,7 @@ class TrendTest(unittest.TestCase):
         trend = block(self.text, "te_pa_strength_trend")
         self.assertIn("name = te_pa_$H$_dy value = te_pa_st_dy_value", trend)
         self.assertIn("remove_variable = te_pa_$H$_q0", trend)
-        drop = block(self.text, "te_pa_strength_drop")
+        drop = block(self.text, "te_pa_strength_drop_figures")
         for field in ("q0", "dy"):
             self.assertIn(f"te_pa_drop = {{ VAR = te_pa_$H$_{field} }}", drop)
 
@@ -632,12 +638,13 @@ class TrendTest(unittest.TestCase):
 
     def test_the_row_holds_it_unset_until_measured_and_while_secret(self):
         sync = block(read(CORE_EFFECTS), "te_pa_row_sync")
-        for h in ("cartel", "reg"):
+        # pa7: only the regulator can be secret; a cartel's trend is copied as it stands
+        for h in ("reg",):
             with self.subTest(holding=h):
                 self.assertIn(f"te_pa_trend_shown = {{ H = {h} }}", sync)
                 self.assertIn(f"te_pa_copy_scope = {{ FIRM = te_pa_sync_firm FROM = te_pa_{h}_dy_shown "
                               f"TO = te_pa_r_{h}_dy }}", sync)
-        for h in ("press", "found", "town", "lab"):
+        for h in ("cartel", "press", "found", "town", "lab"):
             with self.subTest(holding=h):
                 self.assertIn(f"te_pa_copy_scope = {{ FIRM = te_pa_sync_firm FROM = te_pa_{h}_dy TO = te_pa_r_{h}_dy }}",
                               sync)

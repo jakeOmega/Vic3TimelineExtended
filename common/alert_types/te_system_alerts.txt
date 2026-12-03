@@ -22,7 +22,10 @@
 # (docs/testing/top-bar-alerts-playtest.md) has the fallback, the panel alone.
 #
 # Icons: the panels' own, each the icon of the box or section the alert is
-# about (docs/systems/mod_systems/*.md, each system's "Alerts" line).
+# about (docs/systems/mod_systems/*.md, each system's "Alerts" line), and each
+# an object on a transparent ground: the engine draws the alert's texture over
+# a disc tinted by its `color`, so a filled disc or a square picture hides the
+# colour (#2322; gui_modding_guide.md, test_alert_textures.py).
 # ============================================================================
 
 # ---- Colonial empire (decolonization.md) ------------------------------------
@@ -56,10 +59,12 @@ colonial_empire_falling = {
 # weeks off, when the overview's crisis box turns its deadline red
 # (je_nuclear_ov_crisis_figure). The two are each other's complement. The rule
 # first: a crisis is closed only at the month's cleanup after the rule goes.
-# A country that guarantees one side holds no record and sees neither.
+# A country that guarantees one side holds no record and sees neither. The
+# icon is the overview's crisis.dds without its red disc (crisis_alert.dds),
+# which hid the yellow (#2322).
 nd_crisis_alert = {
 	script_context = player_country
-	texture = "gfx/interface/icons/nuclear_icons/crisis.dds"
+	texture = "gfx/interface/icons/nuclear_icons/crisis_alert.dds"
 
 	valid = {
 		has_game_rule = nuclear_weapons_enabled
@@ -75,7 +80,7 @@ nd_crisis_alert = {
 
 nd_crisis_alert_acute = {
 	script_context = player_country
-	texture = "gfx/interface/icons/nuclear_icons/crisis.dds"
+	texture = "gfx/interface/icons/nuclear_icons/crisis_alert.dds"
 
 	valid = {
 		has_game_rule = nuclear_weapons_enabled
@@ -170,10 +175,12 @@ iw_detection_high = {
 # market economy with none of the four leaning tools in Prudential Regulation
 # running, so it goes the moment the player leans. A command or cooperative
 # economy has other tools and is left out. The readings move at the monthly
-# pulse; a tool switched on clears it at once.
+# pulse; a tool switched on clears it at once. The icon is the overview's High
+# bubble, its gold rim inside the button's: Severe's red rim lay over the
+# button's own and read as a red alert (#2322).
 banking_crash_risk = {
 	script_context = player_country
-	texture = "gfx/interface/icons/banking_icons/bubble_severe.dds"
+	texture = "gfx/interface/icons/banking_icons/bubble_high.dds"
 
 	valid = {
 		te_banking_cycle_running = yes
@@ -222,10 +229,12 @@ banking_panic_unanswered = {
 # (5) or more (te_seabed_alert_claims: only the basins we have coast in under
 # Build only on local claims). Next January's sharing can take them. Green, as
 # vanilla's chances to act are. As of the month's recording: levels queued
-# since count from the next.
+# since count from the next. The icon is the Deep-Sea Mine's own production
+# method's, its crawler: the building's icon is a square picture, which covered
+# the round button and its green (#2322).
 te_seabed_claims_unused = {
 	script_context = player_country
-	texture = "gfx/interface/icons/building_icons/building_ocean_mine.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_ocean_mine.dds"
 
 	valid = {
 		te_global_commons_enabled = yes

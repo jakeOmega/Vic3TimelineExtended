@@ -16,6 +16,8 @@ sr_fl_1_stance_1 = { sr_fl_1_stance_value = 1 }
 sr_fl_1_stance_2 = { sr_fl_1_stance_value = 2 }
 sr_fl_1_stance_3 = { sr_fl_1_stance_value = 3 }
 sr_fl_1_stance_4 = { sr_fl_1_stance_value = 4 }
+# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).
+sr_fl_1_pursuing = { has_variable = sr_fl_1_pursue }
 # The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.
 sr_fl_1_pick_is_stance = {
 	OR = {
@@ -838,6 +840,8 @@ sr_fl_2_stance_1 = { sr_fl_2_stance_value = 1 }
 sr_fl_2_stance_2 = { sr_fl_2_stance_value = 2 }
 sr_fl_2_stance_3 = { sr_fl_2_stance_value = 3 }
 sr_fl_2_stance_4 = { sr_fl_2_stance_value = 4 }
+# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).
+sr_fl_2_pursuing = { has_variable = sr_fl_2_pursue }
 # The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.
 sr_fl_2_pick_is_stance = {
 	OR = {
@@ -1660,6 +1664,8 @@ sr_fl_3_stance_1 = { sr_fl_3_stance_value = 1 }
 sr_fl_3_stance_2 = { sr_fl_3_stance_value = 2 }
 sr_fl_3_stance_3 = { sr_fl_3_stance_value = 3 }
 sr_fl_3_stance_4 = { sr_fl_3_stance_value = 4 }
+# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).
+sr_fl_3_pursuing = { has_variable = sr_fl_3_pursue }
 # The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.
 sr_fl_3_pick_is_stance = {
 	OR = {
@@ -2482,6 +2488,8 @@ sr_fl_4_stance_1 = { sr_fl_4_stance_value = 1 }
 sr_fl_4_stance_2 = { sr_fl_4_stance_value = 2 }
 sr_fl_4_stance_3 = { sr_fl_4_stance_value = 3 }
 sr_fl_4_stance_4 = { sr_fl_4_stance_value = 4 }
+# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).
+sr_fl_4_pursuing = { has_variable = sr_fl_4_pursue }
 # The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.
 sr_fl_4_pick_is_stance = {
 	OR = {
@@ -3304,6 +3312,8 @@ sr_fl_5_stance_1 = { sr_fl_5_stance_value = 1 }
 sr_fl_5_stance_2 = { sr_fl_5_stance_value = 2 }
 sr_fl_5_stance_3 = { sr_fl_5_stance_value = 3 }
 sr_fl_5_stance_4 = { sr_fl_5_stance_value = 4 }
+# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).
+sr_fl_5_pursuing = { has_variable = sr_fl_5_pursue }
 # The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.
 sr_fl_5_pick_is_stance = {
 	OR = {
@@ -4126,6 +4136,8 @@ sr_fl_6_stance_1 = { sr_fl_6_stance_value = 1 }
 sr_fl_6_stance_2 = { sr_fl_6_stance_value = 2 }
 sr_fl_6_stance_3 = { sr_fl_6_stance_value = 3 }
 sr_fl_6_stance_4 = { sr_fl_6_stance_value = 4 }
+# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).
+sr_fl_6_pursuing = { has_variable = sr_fl_6_pursue }
 # The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.
 sr_fl_6_pick_is_stance = {
 	OR = {
@@ -4948,6 +4960,8 @@ sr_fl_7_stance_1 = { sr_fl_7_stance_value = 1 }
 sr_fl_7_stance_2 = { sr_fl_7_stance_value = 2 }
 sr_fl_7_stance_3 = { sr_fl_7_stance_value = 3 }
 sr_fl_7_stance_4 = { sr_fl_7_stance_value = 4 }
+# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).
+sr_fl_7_pursuing = { has_variable = sr_fl_7_pursue }
 # The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.
 sr_fl_7_pick_is_stance = {
 	OR = {
@@ -5770,6 +5784,8 @@ sr_fl_8_stance_1 = { sr_fl_8_stance_value = 1 }
 sr_fl_8_stance_2 = { sr_fl_8_stance_value = 2 }
 sr_fl_8_stance_3 = { sr_fl_8_stance_value = 3 }
 sr_fl_8_stance_4 = { sr_fl_8_stance_value = 4 }
+# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).
+sr_fl_8_pursuing = { has_variable = sr_fl_8_pursue }
 # The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.
 sr_fl_8_pick_is_stance = {
 	OR = {
@@ -6592,6 +6608,8 @@ sr_fl_9_stance_1 = { sr_fl_9_stance_value = 1 }
 sr_fl_9_stance_2 = { sr_fl_9_stance_value = 2 }
 sr_fl_9_stance_3 = { sr_fl_9_stance_value = 3 }
 sr_fl_9_stance_4 = { sr_fl_9_stance_value = 4 }
+# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).
+sr_fl_9_pursuing = { has_variable = sr_fl_9_pursue }
 # The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.
 sr_fl_9_pick_is_stance = {
 	OR = {

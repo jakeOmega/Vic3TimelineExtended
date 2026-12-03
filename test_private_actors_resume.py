@@ -99,6 +99,8 @@ SECTIONS = {
     "te_pa_politics_waits_resume": {"te_pa_speed_law_month", "te_pa_speed_month", "te_pa_press_again",
                                     "te_pa_bet_until"},
     "te_pa_rights_resume": {"te_pa_rp_until", "te_pa_rights_again"},
+    # Organizations A1b: Emergency Measures' month, the clock of their lapse, and the underground alert's month
+    "te_pa_osa_resume": {"te_pa_c_emergency", "te_pa_c_em_none_since", "te_pa_c_under_month"},
 }
 COUNTRY_RESUMES = {"te_pa_trust_resume", "te_pa_workforce_resume", "te_pa_tech_resume", "te_pa_relief_resume",
                    "te_pa_abroad_resume", "te_pa_protect_resume"}

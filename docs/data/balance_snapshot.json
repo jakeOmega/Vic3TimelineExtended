@@ -4851,6 +4851,36 @@
     {
       "file": "common/production_methods/carbon_capture_generated_pms.txt",
       "modifiers": {
+        "goods_input_electricity_add": "19",
+        "goods_input_engines_add": "11",
+        "goods_input_fertilizer_add": "14",
+        "goods_input_steel_add": "12"
+      },
+      "name": "pm_carbon_capture_1_steelmaking_process_coal70_oil0"
+    },
+    {
+      "file": "common/production_methods/carbon_capture_generated_pms.txt",
+      "modifiers": {
+        "goods_input_electricity_add": "32",
+        "goods_input_engines_add": "15",
+        "goods_input_fertilizer_add": "19",
+        "goods_input_steel_add": "16"
+      },
+      "name": "pm_carbon_capture_2_steelmaking_process_coal70_oil0"
+    },
+    {
+      "file": "common/production_methods/carbon_capture_generated_pms.txt",
+      "modifiers": {
+        "goods_input_electricity_add": "35",
+        "goods_input_engines_add": "15",
+        "goods_input_fertilizer_add": "19",
+        "goods_input_steel_add": "16"
+      },
+      "name": "pm_carbon_capture_3_steelmaking_process_coal70_oil0"
+    },
+    {
+      "file": "common/production_methods/carbon_capture_generated_pms.txt",
+      "modifiers": {
         "goods_input_electricity_add": "3",
         "goods_input_engines_add": "2",
         "goods_input_fertilizer_add": "2",
@@ -6665,6 +6695,23 @@
     {
       "file": "common/production_methods/extra_pms.txt",
       "modifiers": {
+        "goods_input_coal_add": "70",
+        "goods_input_electricity_add": "30",
+        "goods_input_iron_add": "220"
+      },
+      "name": "pm_basic_oxygen_steelmaking"
+    },
+    {
+      "file": "common/production_methods/extra_pms.txt",
+      "modifiers": {
+        "goods_input_electricity_add": "240",
+        "goods_input_iron_add": "180"
+      },
+      "name": "pm_hydrogen_direct_reduction"
+    },
+    {
+      "file": "common/production_methods/extra_pms.txt",
+      "modifiers": {
         "goods_input_electricity_add": "180",
         "goods_input_iron_add": "150",
         "goods_input_launch_capacity_add": "50"
@@ -6678,6 +6725,25 @@
         "goods_input_iron_add": "50"
       },
       "name": "pm_fusion_torch_reclamation"
+    },
+    {
+      "file": "common/production_methods/extra_pms.txt",
+      "modifiers": {
+        "goods_input_electricity_add": "10",
+        "goods_input_iron_add": "-10",
+        "goods_input_tools_add": "5"
+      },
+      "name": "pm_continuous_casting"
+    },
+    {
+      "file": "common/production_methods/extra_pms.txt",
+      "modifiers": {
+        "goods_input_electricity_add": "15",
+        "goods_input_electronic_components_add": "5",
+        "goods_input_iron_add": "-10",
+        "goods_input_tools_add": "5"
+      },
+      "name": "pm_computerized_process_control"
     },
     {
       "file": "common/production_methods/extra_pms.txt",
@@ -15323,7 +15389,7 @@
         "ship_accuracy_add": "6",
         "ship_armor_add": "70",
         "ship_blockade_strength_add": "800",
-        "ship_carrying_capacity_add": "2.0",
+        "ship_carrying_capacity_add": "3.2",
         "ship_construction_progress_max_add": "25",
         "ship_crew_damage_add": "20",
         "ship_crew_max_add": "1000",
@@ -15356,7 +15422,7 @@
         "ship_accuracy_add": "5",
         "ship_armor_add": "31",
         "ship_blockade_strength_add": "200",
-        "ship_carrying_capacity_add": "0.5",
+        "ship_carrying_capacity_add": "0.8",
         "ship_construction_progress_max_add": "25",
         "ship_crew_damage_add": "10",
         "ship_crew_max_add": "200",
@@ -15527,7 +15593,7 @@
         "ship_accuracy_add": "5",
         "ship_armor_add": "49",
         "ship_blockade_strength_add": "300",
-        "ship_carrying_capacity_add": "1.2",
+        "ship_carrying_capacity_add": "1.92",
         "ship_construction_progress_max_add": "25",
         "ship_crew_damage_add": "15",
         "ship_crew_max_add": "600",
@@ -15560,7 +15626,7 @@
         "ship_accuracy_add": "5",
         "ship_armor_add": "60",
         "ship_blockade_strength_add": "500",
-        "ship_carrying_capacity_add": "1.6",
+        "ship_carrying_capacity_add": "2.56",
         "ship_construction_progress_max_add": "25",
         "ship_crew_damage_add": "18",
         "ship_crew_max_add": "700",
@@ -15772,7 +15838,7 @@
         "ship_accuracy_add": "6",
         "ship_armor_add": "140",
         "ship_blockade_strength_add": "1500",
-        "ship_carrying_capacity_add": "4.0",
+        "ship_carrying_capacity_add": "6.4",
         "ship_construction_progress_max_add": "25",
         "ship_crew_damage_add": "30",
         "ship_crew_max_add": "1200",
@@ -16315,506 +16381,16 @@
     {
       "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
       "modifiers": {
-        "building_port_throughput_add": "-0.2"
+        "building_port_throughput_add": "-0.01"
       },
-      "name": "te_pa_cartel_company_a_markwald_and_company"
+      "name": "te_pa_cut_building_port"
     },
     {
       "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
       "modifiers": {
-        "building_port_throughput_add": "-0.2"
+        "building_shipyard_throughput_add": "-0.01"
       },
-      "name": "te_pa_cartel_secret_company_a_markwald_and_company"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_aker_mek"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_aker_mek"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_amazon"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_amazon"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_ap_moller"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_ap_moller"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_armstrong_whitworth"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_armstrong_whitworth"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_bae_systems"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_bae_systems"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_basic_shipyards"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_basic_shipyards"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_basileiades"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_basileiades"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_estaleiro_maua"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_estaleiro_maua"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_fcm"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_fcm"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_foochow_arsenal"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_foochow_arsenal"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_gotaverken"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_gotaverken"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_hyundai"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_hyundai"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_imperial_arsenal"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_imperial_arsenal"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_infrastructure"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_infrastructure"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_jardine_matheson"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_jardine_matheson"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_john_brown"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_john_brown"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_john_holt"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_john_holt"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_lanfang_kongsi"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_lanfang_kongsi"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_mitsubishi"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_mitsubishi"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_panama_company"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_panama_company"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_putilov_company"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_putilov_company"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_russian_american_company"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_russian_american_company"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_samsung"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_samsung"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_schichau"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_schichau"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_secn"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_secn"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_stabilimento_tecnico_di_fiume"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_stabilimento_tecnico_di_fiume"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_stt"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_stt"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_sudamericana_de_vapores"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_sudamericana_de_vapores"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_suez_company"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_suez_company"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_van_vlissingen_en_dudok_van_heel"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_van_vlissingen_en_dudok_van_heel"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_wadia_shipbuilders"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_wadia_shipbuilders"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_white_star_line"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_white_star_line"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_william_cramp"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_shipyard_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_william_cramp"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_yasuda"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_yasuda"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_company_ynchausti_y_compania"
-    },
-    {
-      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
-      "modifiers": {
-        "building_port_throughput_add": "-0.2"
-      },
-      "name": "te_pa_cartel_secret_company_ynchausti_y_compania"
+      "name": "te_pa_cut_building_shipyard"
     },
     {
       "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
@@ -16871,6 +16447,13 @@
         "building_shipyard_throughput_add": "0.05"
       },
       "name": "te_pa_lab_company_basileiades"
+    },
+    {
+      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
+      "modifiers": {
+        "building_port_throughput_add": "0.05"
+      },
+      "name": "te_pa_lab_company_douro_wine_company"
     },
     {
       "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
@@ -17127,6 +16710,13 @@
     {
       "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
       "modifiers": {
+        "building_port_throughput_add": "0.1"
+      },
+      "name": "te_pa_town_harsh_company_douro_wine_company"
+    },
+    {
+      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
+      "modifiers": {
         "building_shipyard_throughput_add": "0.1"
       },
       "name": "te_pa_town_harsh_company_estaleiro_maua"
@@ -17375,6 +16965,13 @@
         "building_shipyard_throughput_add": "0.1"
       },
       "name": "te_pa_relief_lift_company_basileiades"
+    },
+    {
+      "file": "common/static_modifiers/te_pa_gen_modifiers.txt",
+      "modifiers": {
+        "building_port_throughput_add": "0.1"
+      },
+      "name": "te_pa_relief_lift_company_douro_wine_company"
     },
     {
       "file": "common/static_modifiers/te_pa_gen_modifiers.txt",

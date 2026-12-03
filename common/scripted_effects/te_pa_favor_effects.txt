@@ -277,6 +277,8 @@ te_pa_fv_law_settled = {
 		te_pa_drop = { VAR = te_pa_fv_down_law }
 		te_pa_drop = { VAR = te_pa_fv_back_law }
 	}
+	# Organizations A2b: an organization's marks on the enactment go too (te_pa_org_pt_effects.txt).
+	te_pa_ofv_settled = yes
 }
 
 # ---------------------------------------------------------------------------
@@ -1142,7 +1144,6 @@ te_pa_fv_cm_exposed = {
 		save_scope_as = te_pa_l_actor
 		save_scope_value_as = { name = te_pa_l_size value = te_pa_fv_v_cm_asked }
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = 217 KNOWN = 1 } }
-		save_scope_as = te_pa_note_firm
 		scope:te_pa_home = {
 			set_variable = { name = te_pa_fv_scandal_until value = te_pa_fv_scandal_until_value }
 			set_variable = { name = te_pa_fv_scandal_kind value = 1 }
@@ -1151,10 +1152,27 @@ te_pa_fv_cm_exposed = {
 			limit = { var:te_pa_fv_cm_asked_law ?= 2 }
 			scope:te_pa_home = { set_variable = { name = te_pa_fv_scandal_kind value = 2 } }
 		}
-		scope:te_pa_home = {
-			if = {
-				limit = { is_ai = no }
-				post_notification = te_pa_fv_scandal
+		# Organizations A2b's review (the coordinator's decision, 2026-12-02): an organization's money the government
+		# asked for (Back This Law, Back the Groups in Government) takes this same scandal (te_pa_org_cm_expose); its
+		# notice names it by its own name, a movement not being a company.
+		if = {
+			limit = { te_pa_is_ma = yes }
+			save_scope_as = te_pa_note_mv
+			scope:te_pa_home = {
+				if = {
+					limit = { is_ai = no }
+					te_pa_org_ev_stage = { MV = te_pa_note_mv }
+					post_notification = te_pa_org_cm_scandal
+				}
+			}
+		}
+		else = {
+			save_scope_as = te_pa_note_firm
+			scope:te_pa_home = {
+				if = {
+					limit = { is_ai = no }
+					post_notification = te_pa_fv_scandal
+				}
 			}
 		}
 		te_pa_fv_cm_unmark = yes
@@ -1385,21 +1403,21 @@ te_pa_fv_tariff_clear = {
 }
 
 # ---------------------------------------------------------------------------
-# The self-check favor_cartel_eased (an add_modifier at multiplier 0 leaves nothing of the cartel's cut)
+# The self-check favor_cartel_eased (an eased cartel's part leaves the cut on its building types)
 # ---------------------------------------------------------------------------
 
-# Company scope, the quarter (te_pa_fv_firm_quarter, before te_pa_trust_quarter re-applies the modifier): the first
-# eased cartel whose modifier still holds its old multiplier (te_pa_cartel_applied, te_pa_cartel_mult at 0.05 or
-# more, so the rise is large enough to read) arms it: the country's cut for its type now, and the rise the refresh at 0
-# should give (its old multiplier times the cut).
+# Company scope, the quarter (te_pa_fv_firm_quarter, before the country's refresh, te_pa_cut_refresh, applies the cut
+# again): the first eased cartel whose main building type still holds a cut of 0.01 or more in its country
+# (te_pa_cartel_applied; te_pa_gen_cut_main_pts, so the rise is large enough to read) arms it: the country's sum of the
+# type's throughput modifier now, and the rise the refresh should give if this cartel's was the type's only part (the
+# type's cut now, #2288: the cut is a building type's, summed over its cartels; the eased one adds nothing).
 te_pa_fv_debug_ease_arm = {
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_pa_sc_fv_ease_done }
 			NOT = { has_global_variable = te_pa_sc_fv_ease_armed }
 			has_variable = te_pa_cartel_applied
-			has_variable = te_pa_cartel_mult
-			var:te_pa_cartel_mult >= te_pa_fv_sc_ease_min
+			te_pa_fv_sc_ease_want >= te_pa_fv_sc_ease_min
 		}
 		set_global_variable = { name = te_pa_sc_fv_ease_armed value = 1 }
 		set_global_variable = { name = te_pa_sc_fv_ease_firm value = this }
@@ -1409,9 +1427,11 @@ te_pa_fv_debug_ease_arm = {
 	}
 }
 
-# Country scope, the monthly pulse (te_pa_debug_monthly), a month or more after arming, before the next quarter: OK, the
-# country's sum for the type rose by the cut it held (to 0.002); BROKEN, it did not: a modifier added at multiplier 0
-# still cuts. Fallback: Ease the Cartel halves the cartel's strength for its term instead.
+# Country scope, the monthly pulse (te_pa_debug_monthly), a month or more after arming, before the next quarter: where
+# the type's cut is now gone (te_pa_gen_cut_main_pts 0: no other cartel cuts it), OK, the country's sum for the type
+# rose by the cut it held (to 0.002); BROKEN, it did not: the cut's modifier, taken off where its sum is 0, still cuts.
+# Where another cartel still cuts the type the reads don't compare, and the check waits for the next eased cartel.
+# Fallback: Ease the Cartel halves the cartel's strength for its term instead.
 te_pa_fv_debug_read = {
 	if = {
 		limit = {
@@ -1420,7 +1440,14 @@ te_pa_fv_debug_read = {
 		}
 		if = {
 			limit = {
-				NOT = { global_var:te_pa_sc_fv_ease_firm ?= { has_variable = te_pa_fv_ease_until } }
+				OR = {
+					NOT = { global_var:te_pa_sc_fv_ease_firm ?= { has_variable = te_pa_fv_ease_until } }
+					AND = {
+						global_var:te_pa_sc_fv_ease_firm ?= { owner = root }
+						te_pa_fv_sc_ease_age >= 1
+						global_var:te_pa_sc_fv_ease_firm ?= { te_pa_gen_cut_main_pts > 0 }
+					}
+				}
 			}
 			te_pa_fv_debug_disarm = yes
 		}
@@ -1435,10 +1462,10 @@ te_pa_fv_debug_read = {
 			set_global_variable = { name = te_pa_sc_fv_ease_done value = 1 }
 			if = {
 				limit = { te_pa_fv_sc_ease_gap < te_pa_sc_rents_tolerance }
-				debug_log = "TE_SELF_CHECK OK favor_cartel_eased want=[GetGlobalVariable('te_pa_sc_fv_ease_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_fv_ease_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_fv_ease_c1').GetValue|3] country=[THIS.GetCountry.GetTagName] (an eased cartel's modifier, refreshed at multiplier 0, cuts nothing) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK OK favor_cartel_eased want=[GetGlobalVariable('te_pa_sc_fv_ease_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_fv_ease_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_fv_ease_c1').GetValue|3] country=[THIS.GetCountry.GetTagName] (an eased cartel's part leaves its type's cut: with no other cartel on the type, its modifier goes and the throughput comes back) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN favor_cartel_eased want=[GetGlobalVariable('te_pa_sc_fv_ease_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_fv_ease_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_fv_ease_c1').GetValue|3] country=[THIS.GetCountry.GetTagName] (the country's cut for the type did not rise by the eased cartel's share: a modifier at multiplier 0 still cuts, or another cartel of the type moved the sum. Fallback: Ease the Cartel halves the cartel's strength for its term) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN favor_cartel_eased want=[GetGlobalVariable('te_pa_sc_fv_ease_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_fv_ease_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_fv_ease_c1').GetValue|3] country=[THIS.GetCountry.GetTagName] (the country's sum for the type did not rise by the cut it held, though no cartel cuts it now: the modifier taken off still cuts, or another line of the type's throughput moved the sum. Fallback: Ease the Cartel halves the cartel's strength for its term) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			te_pa_fv_debug_disarm = yes
 		}
@@ -1781,6 +1808,7 @@ te_pa_fv_req_peace = {
 			set_variable = { name = te_pa_fv_peace_until value = te_pa_fv_peace_until_value }
 		}
 		te_pa_fv_req_line = { VERB = 249 }
+		te_pa_org_hit = { WHAT = peace }
 		custom_tooltip = {
 			text = te_pa_fv_peace_welfare_tt
 			te_pa_fv_peace_welfare = yes

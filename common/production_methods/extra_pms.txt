@@ -6596,7 +6596,7 @@ pm_chromium_substitution = {
 # what they leave there. Basic Oxygen is the cheap, coal-heavy route; Hydrogen Direct
 # Reduction burns no coal.
 pm_basic_oxygen_steelmaking = {
-	texture = "gfx/interface/icons/production_method_icons/bessemer_process.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_basic_oxygen_steelmaking.dds"
 
 	unlocking_technologies = {
 		prefabricated_construction
@@ -6638,7 +6638,7 @@ pm_basic_oxygen_steelmaking = {
 }
 
 pm_hydrogen_direct_reduction = {
-	texture = "gfx/interface/icons/production_method_icons/electric_arc_process.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_hydrogen_direct_reduction.dds"
 
 	unlocking_technologies = {
 		clean_energy_technologies
@@ -6767,7 +6767,7 @@ pm_fusion_torch_reclamation = {
 # cropped and reheated. Computerized Process Control also cuts machinists, so it skips
 # Microgravity Alloying and Fusion Torch Reclamation, which hire none.
 pm_continuous_casting = {
-	texture = "gfx/interface/icons/production_method_icons/pm_continuous_processing.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_continuous_casting.dds"
 
 	unlocking_technologies = {
 		modern_tools
@@ -6798,7 +6798,7 @@ pm_continuous_casting = {
 }
 
 pm_computerized_process_control = {
-	texture = "gfx/interface/icons/production_method_icons/pm_advanced_process_control.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_computerized_process_control.dds"
 
 	unlocking_technologies = {
 		microprocessor

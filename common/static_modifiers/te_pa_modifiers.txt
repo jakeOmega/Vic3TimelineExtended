@@ -117,3 +117,163 @@ te_pa_ch_grandfathered = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_legitimacy_base_add = -5
 }
+
+# ---------------------------------------------------------------------------
+# Organizations A1b: the state's actions against an organization, the requests and Rally (the organizations design
+# § 9.1, § 10.5, § 21.9; te_pa_osa_effects.txt). Each is removed by te_pa_osa_teardown.
+# ---------------------------------------------------------------------------
+
+# On an interest group, for five years, decaying (Recognize: the governing groups whose stance on
+# the organization's Demand is below neutral; Ban: the organization's own group; Offer Terms, accepted: the governing
+# groups hostile to its program).
+te_pa_osa_recog_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
+te_pa_osa_ban_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -3
+}
+te_pa_osa_terms_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -3
+}
+
+# On the Intelligentsia, from te_pa_osa_sweep for three years, decaying: a Sweep under Right of Assembly or
+# Protected Speech.
+te_pa_osa_sweep_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
+
+# On a country, from te_pa_osa_sweep under Protected Speech, for three years: the police have raided an organization's
+# people where speech and assembly are protected.
+te_pa_osa_sweep_legit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+# On a country, from te_pa_org_terms_settle for five years, where the organization had attacked civilians: the
+# government has come to terms with it.
+te_pa_osa_terms_legit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+# On a country, from te_pa_osa_refresh only (the month's end), each at a multiplier the refresh counts, untimed, gone
+# the month its count is 0:
+# - te_pa_osa_ban_legit: the legitimacy of the bans in force, each for two years from its making, by the speech law in
+#   force now (Outlawed Dissent 0, Censorship 3, Right of Assembly 8, Protected Speech 15; none while Emergency
+#   Measures are in force).
+# - te_pa_org_violence: 2 for each organization that made an armed attack in the country in the last twelve months, at
+#   most 5 (§ 9.1).
+# - te_pa_osa_sweep_auth: 100 authority for each Sweep running (a capacity held, the court pressure's pattern).
+te_pa_osa_ban_legit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -1
+}
+te_pa_org_violence = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_base_add = -2
+}
+te_pa_osa_sweep_auth = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 1
+}
+
+# On a country while Emergency Measures are held (te_pa_osa_refresh only): the authority they hold, and the
+# legitimacy under Right of Assembly (once) or Protected Speech (twice); on each interest group whose leader is liberal
+# or radical, the approval.
+te_pa_osa_em_auth = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 150
+}
+te_pa_osa_em_legit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+te_pa_osa_em_ig = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}
+
+# On a movement, untimed with a stamp (§ 21.9), synced by te_pa_osa_quarter and dropped by te_pa_org_suspend:
+# - te_pa_org_rally: the organization's Rally, for a year, at a multiplier of its reach (te_pa_orgv_rally_apply's
+#   ladder, 0.2 to 1.4).
+# - te_pa_org_backlash: a ban's backlash among the movement's own supporters, for two years.
+te_pa_org_rally = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.10
+}
+te_pa_org_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	political_movement_radicalism_add = 0.05
+}
+
+# Organizations A2a (§ 10.3): a Union's strike at a firm's seat, on the state for six months (te_pa_st_strike_until), at
+# a multiplier of the Union's reach (0.2 to 1.5: -0.01 to -0.075 throughput), removed and re-added by the state pulse
+# (te_pa_orgv_strike_state_monthly, its one refresh site) and removed when its mark ends. Two copies of one effect, for
+# their descriptions (A2a's review): te_pa_org_strike where the government knows who called the strike, and
+# te_pa_org_strike_secret where it does not (an Underground Union's strike, until its network is exposed:
+# te_pa_st_strike_known). The pulse applies one.
+te_pa_org_strike = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.05
+}
+te_pa_org_strike_secret = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.05
+}
+
+# Organizations A2b (§ 10.3): a Union's Sabotage of a firm's works, on the firm's seat for a year (days = 365, a timed
+# modifier: the one copy at a seat, removed before it is added, so it needs no refresh site), at a multiplier of the
+# armed wing's reach (0.2 to 1.5: -0.02 to -0.15 throughput). Its description names no author: the ledger says who, when
+# the government knows. The rule switched off removes it (te_pa_orgv_teardown), and it is not given back.
+te_pa_org_sabotaged = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.10
+}
+
+# Organizations B1 (§ 10.3, § 21.18): a Vanguard or paramilitary's Attack and the Vanguard flavor's Sabotage of
+# infrastructure, on the incorporated state with most turmoil for a year (days = 365, timed: the one copy at a state,
+# removed before it is added), at a multiplier of the armed wing's reach (0.25 to 1.5, te_pa_orgv_mark's ladder). Their
+# descriptions name no author. The state changing hands or the rule switched off ends them (te_pa_orgv_mark_end,
+# te_pa_orgv_teardown).
+te_pa_org_attacked = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_tax_collection_mult = -0.15
+	state_construction_mult = -0.10
+}
+te_pa_org_sabotaged_infra = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	state_infrastructure_mult = -0.20
+	state_construction_mult = -0.10
+}
+# On a movement, untimed with a stamp (§ 21.9), kept by te_pa_orgv_b_quarter and dropped by te_pa_org_suspend:
+# - te_pa_org_march: the Paramilitary's March let through, its movement's attraction for a year (§ 10.9).
+# - te_pa_org_revulsion: the revulsion after its organization killed the head of state, for two years (§ 10.10).
+te_pa_org_march = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.05
+}
+te_pa_org_revulsion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_pop_attraction_mult = -0.15
+}
+# On the country, timed (§ 10.10): the shock of a head of state killed by an organization, for vanilla's normal time
+# (normal_modifier_time); a copy of vanilla's assassination_success_modifier, the mod's own so the rule's teardown may
+# remove it without touching one vanilla's own events applied.
+te_pa_org_regicide_shock = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.2
+}
+# On the country, timed (§ 10.9): Police the Route's cost in authority for six months, and Forbid It's cost in
+# legitimacy for a year under Protected Speech.
+te_pa_org_march_policed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 25
+}
+te_pa_org_march_forbidden = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -3
+}

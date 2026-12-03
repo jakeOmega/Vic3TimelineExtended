@@ -1,0 +1,1231 @@
+﻿# Private Actors organizations, slice A2a: the Union's turn (its goal and its one verb), its Drive, Strike and Boycott,
+# its Campaign through the firms' shared path, the firms' hooks into its record (te_pa_org_hit), and the rivals' keys
+# for an organization's holdings (docs/superpowers/specs/2026-12-01-pa-organizations-design.md § 10.3, § 10.6, § 10.7,
+# § 11.1, § 21.4, § 21.7, § 21.8, § 21.15, § 21.18). Values: te_pa_orgv_values.txt; triggers: te_pa_orgv_triggers.txt.
+# Political movement scope, an organization, unless a line says otherwise. Nothing here reads, stores or hands on a
+# culture, a religion, a homeland or an acceptance (the identity bar, § 13.4 (b); pa_identity_audit reads every
+# te_pa_orgv_ definition under its verb rule): the Union presses a firm, a firm's holding or a state's throughput.
+#
+# On the organization (ORG_RECORD_A2, private_actors_config.py: mirrored, its month stamps moved at a resume):
+#   te_pa_org_mild_until     a firm's welfare (or arbitration's) eases its hardship until this month (§ 21.15)
+#   te_pa_org_peace_until    Keep the Peace asked of a firm eases its hardship until this month (§ 21.15)
+#   te_pa_org_strike_until   its strike runs until this month; te_pa_org_strike_at the state it is at (slice A2b's
+#                            Call Off the Strike reads both)
+#   te_pa_rv_org, te_pa_rv_cell (_by, _known, and the year's _in and _fade tallies)   the rivals' pressure on its open
+#                            body and its network (§ 21.8): a firm's strikebreaking now, slice B's Street Fight later
+# On a firm's seat (state variables; te_pa_orgv_strike_states the index the teardown walks):
+#   te_pa_st_strike_until    the strike's end month: te_pa_p_labor_value adds te_pa_st_strike_pts until it
+#   te_pa_st_strike_mult     te_pa_org_strike's multiplier, its reach, applied by the state pulse (one refresh site)
+# On a firm: its company town's author (te_pa_rv_town_by) may hold the Union, whose kind every comparing reader tests
+# first (te_pa_rv_by_firm); te_pa_rv_<h>_by_mv_shown is the Union's authorship as the state knows it, for the row.
+#
+# Ledger verbs (the Union's block, 400-411 of the verbs' 400-449, § 21.20), each a predicate after the organization's
+# name, in its country's ledger (405 and 406, its petition's, are te_pa_org_pt_effects.txt's):
+#   400 drives to organize the workers of <firm>'s company town      401 the same, in secret (KNOWN 0)
+#   402 calls a strike at the works of <firm>                         403 the same, its strike committee secret (KNOWN 0)
+#   404 calls a boycott of <firm>
+#   407 sabotages the works of <firm>                         408 the same, its author unknown (KNOWN 0)
+#   409 assassinates the head of <firm>                       410 the same, its author unknown (KNOWN 0)
+#   411 fails in an attempt on the life of the head of <firm>, and its armed wing is exposed
+# The size is the Funds spent; te_pa_l_rv_p the pressure the town carries now (400, 401), the strike's Labor Peace
+# points (402, 403) or the Standing and Connections the boycott took (404). An exposure of its network names it as the
+# author of its secret lines and presses (te_pa_orgv_reveal_cell, § 21.7).
+
+# ---------------------------------------------------------------------------
+# The turn (te_pa_org_turn, te_pa_osa_effects.txt; scope:te_pa_firm this, scope:te_pa_home its country)
+# ---------------------------------------------------------------------------
+
+# Every turn, frozen or not: the rivals' pressure on its holdings fades (§ 21.8, the firms' te_pa_rv_fade at the
+# target's own turn) with no line (a routine change: the soak of 2026-12-02 found routine lines crowding the ledger),
+# and the year's tallies move.
+te_pa_orgv_rv_turn = {
+	te_pa_orgv_rv_fade = { H = org }
+	te_pa_orgv_rv_fade = { H = cell }
+	te_pa_rv_tally = { K = rv_org_in }
+	te_pa_rv_tally = { K = rv_cell_in }
+	te_pa_rv_tally = { K = rv_org_fade }
+	te_pa_rv_tally = { K = rv_cell_fade }
+}
+te_pa_orgv_rv_fade = {
+	if = {
+		limit = { te_pa_rv_v_$H$ > 0 }
+		te_pa_rv_set = { H = $H$ TO = te_pa_rv_after_fade WHY = fade }
+	}
+}
+
+# Not frozen (te_pa_org_turn's gate): its goal, then one verb (§ 10.3, § 21.4), for the Union (A2) and the Vanguard or
+# paramilitary (slice B1, its three flavors). The National organization's and the Reform league's are slices C and D's.
+te_pa_orgv_turn = {
+	if = {
+		limit = {
+			OR = {
+				te_pa_gen_org_arch = 1
+				te_pa_gen_org_arch = 2
+			}
+		}
+		save_scope_as = te_pa_orgv_mv
+		# Donation Limits' year (te_pa_cm_cap_room) starts again at its turn, as a firm's does (te_pa_politics_turn).
+		te_pa_drop = { VAR = te_pa_cm_open_year }
+		# Slice A2b (§ 21.5): its Demand, its movement's most desired law where ORG_DEMAND_LAWS lists it, by number.
+		if = {
+			limit = { te_pa_gen_od_law_n > 0 }
+			set_variable = { name = te_pa_org_demand value = te_pa_gen_od_law_n }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_org_demand }
+		}
+		te_pa_orgv_choose_goal = yes
+		te_pa_orgv_act = yes
+		# Slice B1 (§ 10.9): the Paramilitary's March, at a Militant turn whose verb was Rally or Street Fight.
+		te_pa_orgv_march_turn = yes
+		clear_saved_scope = te_pa_orgv_foe
+	}
+}
+
+# Its goal (§ 10.6): each pressure scored and weighed as a firm's (te_pa_score_one: pressure x weight, the held goal's
+# bonus, this turn's chance through te_pa_goal_chance_roll), the highest the goal, the one held first so a tie keeps it.
+# No line for a change of goal (the routine lines' rule); the page shows it (te_pa_org_row_copy).
+te_pa_orgv_choose_goal = {
+	# Defend Its Own's foe (§ 10.6, § 11.2): the opposite side's live organization with the strongest open body or armed
+	# wing (te_pa_orgv_tgt_foe: the left, the Union and the Vanguard flavor, against the Paramilitary flavor, and the other
+	# way round); none for the Legitimist flavor, whose Defend Its Own reads 0.
+	clear_saved_scope = te_pa_orgv_foe
+	owner = {
+		ordered_political_movement = {
+			limit = { te_pa_orgv_tgt_foe = yes }
+			order_by = te_pa_orgv_fight_str
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_orgv_foe
+		}
+	}
+	# Each archetype weighs a subset (§ 10.6): a goal it does not weigh reads a pressure of 0 (te_pa_p_o_recog_value,
+	# _share, _power), so it scores 0 and is never chosen.
+	te_pa_score_one = { G = o_demand CODE = 301 }
+	te_pa_score_one = { G = o_recog CODE = 302 }
+	te_pa_score_one = { G = o_growth CODE = 303 }
+	te_pa_score_one = { G = o_resist CODE = 304 }
+	te_pa_score_one = { G = o_power CODE = 305 }
+	te_pa_score_one = { G = o_share CODE = 306 }
+	te_pa_score_one = { G = o_defend CODE = 308 }
+	set_local_variable = { name = te_pa_best_s value = 0 }
+	set_local_variable = { name = te_pa_best_g value = 0 }
+	te_pa_choose_held = { G = o_demand CODE = 301 }
+	te_pa_choose_held = { G = o_recog CODE = 302 }
+	te_pa_choose_held = { G = o_growth CODE = 303 }
+	te_pa_choose_held = { G = o_resist CODE = 304 }
+	te_pa_choose_held = { G = o_power CODE = 305 }
+	te_pa_choose_held = { G = o_share CODE = 306 }
+	te_pa_choose_held = { G = o_defend CODE = 308 }
+	te_pa_choose_one = { G = o_demand CODE = 301 }
+	te_pa_choose_one = { G = o_recog CODE = 302 }
+	te_pa_choose_one = { G = o_growth CODE = 303 }
+	te_pa_choose_one = { G = o_resist CODE = 304 }
+	te_pa_choose_one = { G = o_power CODE = 305 }
+	te_pa_choose_one = { G = o_share CODE = 306 }
+	te_pa_choose_one = { G = o_defend CODE = 308 }
+	set_variable = { name = te_pa_goal value = local_var:te_pa_best_g }
+}
+
+# One verb a turn (§ 21.4): the goal's ordered list (Rally is A1b's te_pa_orgv_rally), each verb skipped where it is not
+# in the kit of its archetype, flavor and stage (te_pa_orgv_kit_<verb>) or does not pass (te_pa_orgv_can_<verb>); the
+# first that passes is taken. One list a goal serves every archetype: a verb outside an archetype's kit is skipped. A
+# verb another slice builds (Disobedience, the deed) is named where it stands in the list and skipped, so the turn takes
+# the next. The verb taken is marked for the turn (local te_pa_orgv_did_<verb>, te_pa_orgv_try) for the March
+# (te_pa_orgv_march_turn): a local lives to the end of the effect that runs every organization's turn, so the two the
+# March reads are reset here.
+te_pa_orgv_act = {
+	set_local_variable = { name = te_pa_orgv_done value = 0 }
+	set_local_variable = { name = te_pa_orgv_did_rally value = 0 }
+	set_local_variable = { name = te_pa_orgv_did_street_fight value = 0 }
+	if = {
+		limit = { var:te_pa_goal ?= 301 }
+		# The Demand: its petition (Demand, an ultimatum at Militant; slice A2b's te_pa_org_pt_effects.txt) first; then
+		# Campaign, Rally.
+		te_pa_orgv_try = { V = demand }
+		te_pa_orgv_try = { V = campaign }
+		te_pa_orgv_try = { V = rally }
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 302 }
+		# Recognition: its petition first (slice A2b's); then Rally.
+		te_pa_orgv_try = { V = recog }
+		te_pa_orgv_try = { V = rally }
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 303 }
+		# Growth: Rally, Drive (the Union's), Expropriate (the Vanguard flavor's, slice B1).
+		te_pa_orgv_try = { V = rally }
+		te_pa_orgv_try = { V = drive }
+		te_pa_orgv_try = { V = expropriate }
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 306 }
+		# Labor's Share: Strike, Drive, Boycott, then at Armed Assassinate and Sabotage (slice A2b's). Assassinate before
+		# Sabotage (the coordinator's decision on A2b's review, 2026-12-02): every firm it may aim at is one Sabotage may,
+		# so behind Sabotage it was never reached; its own 10% roll and five years' wait keep it rare, and a turn whose
+		# roll fails falls to Sabotage (nothing spent, te_pa_orgv_try).
+		te_pa_orgv_try = { V = strike }
+		te_pa_orgv_try = { V = drive }
+		te_pa_orgv_try = { V = boycott }
+		te_pa_orgv_try = { V = assassinate }
+		te_pa_orgv_try = { V = sabotage }
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 304 }
+		# Resistance: Disobedience (slices C and D), Street Fight (slice B1), Attack (B1, not the Union's), Sabotage
+		# (Armed: a firm's works, then for the Vanguard flavor infrastructure), then its petition for Terms (A2b's).
+		te_pa_orgv_try = { V = street_fight }
+		te_pa_orgv_try = { V = attack }
+		te_pa_orgv_try = { V = sabotage }
+		te_pa_orgv_try = { V = sabotage_infra }
+		te_pa_orgv_try = { V = terms }
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 305 }
+		# Power (slice B1, the Vanguard or paramilitary's): Assassinate (of a leader, its own roll), the deed (slice B2),
+		# Attack, Sabotage, Expropriate, Street Fight, Rally.
+		te_pa_orgv_try = { V = assn_leader }
+		te_pa_orgv_try = { V = attack }
+		te_pa_orgv_try = { V = sabotage }
+		te_pa_orgv_try = { V = sabotage_infra }
+		te_pa_orgv_try = { V = expropriate }
+		te_pa_orgv_try = { V = street_fight }
+		te_pa_orgv_try = { V = rally }
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 308 }
+		# Defend Its Own: Street Fight (slice B1), the deed (slice B2), Assassinate (Armed: the Union's an employer, A2b's;
+		# the Vanguard or paramilitary's a leader, B1's).
+		te_pa_orgv_try = { V = street_fight }
+		te_pa_orgv_try = { V = assassinate }
+		te_pa_orgv_try = { V = assn_leader }
+	}
+}
+# A verb takes the turn only where its spend went through (te_pa_spend_funds sets te_pa_spent 1; a verb that found
+# no target or could not pay leaves it 0, as set here first): one that cannot be paid for falls to the next on the
+# list, and where none can be done the turn does nothing and writes nothing (A2a's review).
+te_pa_orgv_try = {
+	if = {
+		limit = {
+			NOT = { local_var:te_pa_orgv_done ?= 1 }
+			te_pa_orgv_can_$V$ = yes
+		}
+		set_variable = { name = te_pa_spent value = 0 }
+		te_pa_orgv_do_$V$ = yes
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			set_local_variable = { name = te_pa_orgv_done value = 1 }
+			set_local_variable = { name = te_pa_orgv_did_$V$ value = 1 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The verbs (te_pa_orgv_act; scope:te_pa_orgv_mv the organization, scope:te_pa_home its country)
+# ---------------------------------------------------------------------------
+
+# The last pick's target goes before a new one.
+te_pa_orgv_pick_clear = {
+	clear_saved_scope = te_pa_orgv_target
+}
+# The harshest town's firm (§ 21.18): among the country's firms holding a harsh company town and passing the verb's
+# test (WHO: te_pa_orgv_<who>), the one whose town is strongest.
+te_pa_orgv_pick = {
+	te_pa_orgv_pick_clear = yes
+	owner = {
+		ordered_company = {
+			limit = { te_pa_orgv_tgt_$WHO$ = yes }
+			order_by = te_pa_v_town
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_orgv_target
+		}
+	}
+}
+# Drive (§ 10.3, § 21.8): rivals' pressure on the harshest town that one more press would bite, its step 10 times its
+# reach; the Union the author, in the open at Moderate and Militant, in secret at Underground.
+te_pa_orgv_do_drive = {
+	te_pa_orgv_pick = { WHO = drive }
+	if = {
+		limit = { exists = scope:te_pa_orgv_target }
+		# its Funds pay a quarter's dues (te_pa_orgv_price_value), as secret spending at Underground
+		if = {
+			limit = { te_pa_osa_hidden_stage = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = rival }
+		}
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			set_variable = { name = te_pa_orgv_step value = te_pa_orgv_drive_step_value }
+			te_pa_orgv_press_town = yes
+			te_pa_orgv_line = { OPEN = 400 SECRET = 401 }
+			scope:te_pa_l_new ?= {
+				set_variable = { name = te_pa_l_rv_p value = 0 }
+				if = {
+					limit = { scope:te_pa_orgv_target = { has_variable = te_pa_rv_town } }
+					set_variable = { name = te_pa_l_rv_p value = scope:te_pa_orgv_target.var:te_pa_rv_town }
+				}
+			}
+			remove_variable = te_pa_orgv_step
+		}
+	}
+	te_pa_orgv_pick_clear = yes
+}
+# The target's town takes the staged step (te_pa_orgv_step) through the rivals' one writer, where one more press bites
+# (te_pa_rv_pressable: a Strike's town may not), with the organization as its author, known while it acts in the open.
+te_pa_orgv_press_town = {
+	scope:te_pa_orgv_target = {
+		if = {
+			limit = { te_pa_rv_pressable = { H = town } }
+			te_pa_rv_set = { H = town TO = te_pa_orgv_rv_after_step WHY = in }
+			set_variable = { name = te_pa_rv_town_by value = scope:te_pa_orgv_mv }
+			if = {
+				limit = { scope:te_pa_orgv_mv = { te_pa_osa_hidden_stage = yes } }
+				set_variable = { name = te_pa_rv_town_known value = 0 }
+			}
+			else = {
+				set_variable = { name = te_pa_rv_town_known value = 1 }
+			}
+		}
+	}
+}
+
+# Strike (§ 10.3): at the harshest town's firm's seat for six months, the firm's Labor Peace +20 times its reach (the
+# seat's mark, which te_pa_p_labor_value reads), te_pa_org_strike on the state (the state pulse applies it at its
+# reach), the town pressed with Drive's step, vanilla's Strike entry hardened where it runs (te_pa_strike_harden: three
+# months); a quarter's dues. In the open at Militant; at Underground its author secret. One at a time.
+te_pa_orgv_do_strike = {
+	te_pa_orgv_pick = { WHO = strike }
+	if = {
+		limit = { exists = scope:te_pa_orgv_target }
+		# its Funds pay a quarter's dues (te_pa_orgv_price_value), as secret spending at Underground
+		if = {
+			limit = { te_pa_osa_hidden_stage = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = labor }
+		}
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			set_variable = { name = te_pa_orgv_step value = te_pa_orgv_drive_step_value }
+			set_variable = { name = te_pa_orgv_pts value = te_pa_orgv_strike_pts_value }
+			set_variable = { name = te_pa_orgv_mult value = te_pa_orgv_reach_now }
+			# org_strike_seat (te_pa_orgv_selfcheck_strike): the firm's Labor Peace before the mark, at the first strike
+			if = {
+				limit = { NOT = { has_global_variable = te_pa_sc_org_strike_2 } }
+				scope:te_pa_orgv_target = {
+					save_scope_value_as = { name = te_pa_orgv_sc_before value = te_pa_p_labor_value }
+				}
+			}
+			scope:te_pa_orgv_target = {
+				var:te_pa_seat ?= {
+					set_variable = { name = te_pa_st_strike_until value = te_pa_orgv_strike_end }
+					set_variable = { name = te_pa_st_strike_pts value = scope:te_pa_orgv_mv.var:te_pa_orgv_pts }
+					set_variable = { name = te_pa_st_strike_mult value = scope:te_pa_orgv_mv.var:te_pa_orgv_mult }
+					# the mark's country (its seat is at home): the mark ends if the state changes hands
+					set_variable = { name = te_pa_st_strike_by value = scope:te_pa_home }
+					# whether the government knows who called it (the modifier's description): not at Underground
+					if = {
+						limit = { scope:te_pa_orgv_mv = { te_pa_osa_hidden_stage = yes } }
+						set_variable = { name = te_pa_st_strike_known value = 0 }
+					}
+					else = {
+						set_variable = { name = te_pa_st_strike_known value = 1 }
+					}
+					save_scope_as = te_pa_orgv_strike_state
+					if = {
+						limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_orgv_strike_states target = this } } }
+						add_to_global_variable_list = { name = te_pa_orgv_strike_states target = this }
+					}
+				}
+			}
+			set_variable = { name = te_pa_org_strike_until value = te_pa_orgv_strike_end }
+			if = {
+				limit = { exists = scope:te_pa_orgv_strike_state }
+				set_variable = { name = te_pa_org_strike_at value = scope:te_pa_orgv_strike_state }
+			}
+			te_pa_orgv_press_town = yes
+			scope:te_pa_home = { te_pa_strike_harden = yes }
+			te_pa_orgv_selfcheck_strike = yes
+			te_pa_orgv_line = { OPEN = 402 SECRET = 403 }
+			scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rv_p value = scope:te_pa_orgv_mv.var:te_pa_orgv_pts } }
+			remove_variable = te_pa_orgv_step
+			remove_variable = te_pa_orgv_pts
+			remove_variable = te_pa_orgv_mult
+			clear_saved_scope = te_pa_orgv_strike_state
+		}
+	}
+	te_pa_orgv_pick_clear = yes
+}
+
+# Boycott (§ 10.3): the harshest town's firm loses Standing and Connections 5 times its open body's reach, through the
+# firms' own setters (Connections as an event's, WHY = ev; Standing's setter tallies every change so); a quarter's dues.
+te_pa_orgv_do_boycott = {
+	te_pa_orgv_pick = { WHO = town }
+	if = {
+		limit = { exists = scope:te_pa_orgv_target }
+		# its Funds pay a quarter's dues (te_pa_orgv_price_value), as secret spending at Underground
+		if = {
+			limit = { te_pa_osa_hidden_stage = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
+		}
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			set_variable = { name = te_pa_orgv_step value = te_pa_orgv_boycott_step_value }
+			scope:te_pa_orgv_target = {
+				te_pa_stand_set = { TO = te_pa_orgv_stand_after_boycott }
+				te_pa_conn_set = { TO = te_pa_orgv_conn_after_boycott WHY = ev }
+			}
+			te_pa_orgv_line = { OPEN = 404 SECRET = 404 }
+			scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rv_p value = scope:te_pa_orgv_mv.var:te_pa_orgv_step } }
+			remove_variable = te_pa_orgv_step
+		}
+	}
+	te_pa_orgv_pick_clear = yes
+}
+
+# Sabotage (§ 10.3, slice A2b): Armed. At the harshest town's firm, its strongest holding of its works (cartel,
+# regulatory capture, press, company town, laboratory: the foundation is a charity's, not works) loses 15 times the
+# armed wing's reach, never below 1, and its seat takes te_pa_org_sabotaged for a year (building_throughput_add -0.10 at
+# the wing's reach, te_pa_orgv_sabot_mark's ladder): a timed modifier, the one copy at a seat (removed before it is
+# added), so it needs no refresh site and ends by itself. A quarter's dues, secret; its attack's month (political violence, § 9.3); its line (407 with its
+# wing known, 408 with its author unknown until the wing is exposed: te_pa_orgv_reveal_arm) and a notice to a player.
+te_pa_orgv_do_sabotage = {
+	te_pa_orgv_pick = { WHO = town }
+	if = {
+		limit = { exists = scope:te_pa_orgv_target }
+		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			set_variable = { name = te_pa_orgv_step value = te_pa_orgv_sabot_cut_value }
+			set_local_variable = { name = te_pa_orgv_sm value = te_pa_org_reach_arm }
+			scope:te_pa_orgv_target = {
+				set_local_variable = { name = te_pa_orgv_sh value = 0 }
+				set_local_variable = { name = te_pa_orgv_sh_n value = 0 }
+				te_pa_orgv_sabot_best = { H = cartel N = 1 }
+				te_pa_orgv_sabot_best = { H = reg N = 2 }
+				te_pa_orgv_sabot_best = { H = press N = 3 }
+				te_pa_orgv_sabot_best = { H = town N = 4 }
+				te_pa_orgv_sabot_best = { H = lab N = 5 }
+				te_pa_orgv_sabot_hit = { H = cartel N = 1 }
+				te_pa_orgv_sabot_hit = { H = reg N = 2 }
+				te_pa_orgv_sabot_hit = { H = press N = 3 }
+				te_pa_orgv_sabot_hit = { H = town N = 4 }
+				te_pa_orgv_sabot_hit = { H = lab N = 5 }
+				var:te_pa_seat ?= { te_pa_orgv_sabot_mark = yes }
+				te_pa_row_sync = yes
+			}
+			set_variable = { name = te_pa_org_attack_month value = te_history_month_index }
+			te_pa_orgv_arm_line = { OPEN = 407 SECRET = 408 }
+			scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rv_p value = scope:te_pa_orgv_mv.var:te_pa_orgv_step } }
+			te_pa_orgv_arm_notice = { KNOWN = te_pa_org_sabotage_known UNKNOWN = te_pa_org_sabotage_unknown }
+			remove_variable = te_pa_orgv_step
+		}
+	}
+	te_pa_orgv_pick_clear = yes
+}
+# State scope, the struck firm's seat: te_pa_org_sabotaged for a year at the wing's reach (local te_pa_orgv_sm, 0.2 to
+# 1.5), as a rung of literals (a quarter's steps, each from the midpoint below it): a timed modifier's multiplier is read
+# again after the effect, so it reads no saved scope or local (scripting_best_practices.md, "A Timed Modifier's
+# `multiplier` Must Not Read a Saved Scope"). The one copy at a seat: the old removed first, behind its test. The state
+# keeps the country whose Union struck it (te_pa_st_sabot_by), so the state pulse ends the mark where the state changes
+# owner (te_pa_orgv_sabot_state_monthly; A2a's rule for a mark on a state, A2b's review).
+te_pa_orgv_sabot_mark = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged }
+	set_variable = { name = te_pa_st_sabot_by value = scope:te_pa_home }
+	if = {
+		limit = { local_var:te_pa_orgv_sm >= 1.375 }
+		add_modifier = { name = te_pa_org_sabotaged days = 365 multiplier = 1.5 }
+	}
+	else_if = {
+		limit = { local_var:te_pa_orgv_sm >= 1.125 }
+		add_modifier = { name = te_pa_org_sabotaged days = 365 multiplier = 1.25 }
+	}
+	else_if = {
+		limit = { local_var:te_pa_orgv_sm >= 0.875 }
+		add_modifier = { name = te_pa_org_sabotaged days = 365 multiplier = 1 }
+	}
+	else_if = {
+		limit = { local_var:te_pa_orgv_sm >= 0.625 }
+		add_modifier = { name = te_pa_org_sabotaged days = 365 multiplier = 0.75 }
+	}
+	else_if = {
+		limit = { local_var:te_pa_orgv_sm >= 0.375 }
+		add_modifier = { name = te_pa_org_sabotaged days = 365 multiplier = 0.5 }
+	}
+	else = {
+		add_modifier = { name = te_pa_org_sabotaged days = 365 multiplier = 0.25 }
+	}
+}
+
+# State scope, te_pa_state_monthly where a Sabotage marked the state (te_pa_st_sabot_by): the mark ends where the state
+# is no longer the struck country's (gone, or another's: as the strike's mark, te_pa_orgv_strike_ours), and its owner
+# field goes once the timed modifier has run out by itself.
+te_pa_orgv_sabot_state_monthly = {
+	if = {
+		limit = { NOT = { has_modifier = te_pa_org_sabotaged } }
+		remove_variable = te_pa_st_sabot_by
+	}
+	else_if = {
+		limit = {
+			trigger_if = {
+				limit = { exists = var:te_pa_st_sabot_by }
+				NAND = {
+					exists = owner
+					owner = var:te_pa_st_sabot_by
+				}
+			}
+		}
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged }
+		remove_variable = te_pa_st_sabot_by
+	}
+}
+
+# Company scope, the target: holding H (number N) is its strongest so far (local te_pa_orgv_sh, its strength, and
+# te_pa_orgv_sh_n, its number); ties keep the first.
+te_pa_orgv_sabot_best = {
+	if = {
+		limit = { te_pa_v_$H$ > local_var:te_pa_orgv_sh }
+		set_local_variable = { name = te_pa_orgv_sh value = te_pa_v_$H$ }
+		set_local_variable = { name = te_pa_orgv_sh_n value = $N$ }
+	}
+}
+# Company scope, the target: holding H takes the cut where it is the strongest (scope:te_pa_orgv_mv's te_pa_orgv_step).
+te_pa_orgv_sabot_hit = {
+	if = {
+		limit = { local_var:te_pa_orgv_sh_n ?= $N$ }
+		set_variable = {
+			name = te_pa_$H$
+			value = {
+				value = var:te_pa_$H$
+				subtract = scope:te_pa_orgv_mv.var:te_pa_orgv_step
+				min = te_pa_orgv_sabot_floor
+			}
+		}
+	}
+}
+
+# Assassinate (§ 10.3, slice A2b): Armed, once in five years, and only at 10% of the turns it is open (its own roll).
+# Its target, the executive of the harshest town's firm (an employer: never a ruler or an heir, § 10.10); the attempt
+# succeeds at te_pa_orgv_assn_chance (50, less 5 a level of the Ministry of Home Affairs and 15 under Secret Police or a
+# variant, times the wing's reach). A success kills the character (kill_character, no vanilla notice: the line and the
+# notice say it), whom the engine replaces (self-check org_assassin_exec); the references the mod keeps to him go first.
+# A failure is a line too and exposes its wing at once. Either way a quarter's dues, secret, and its attack's month.
+te_pa_orgv_do_assassinate = {
+	random = {
+		chance = te_pa_orgv_assn_roll
+		te_pa_orgv_assn_attempt = yes
+	}
+}
+# The attempt itself, past the turn's roll (a harness setup calls it directly to force one).
+te_pa_orgv_assn_attempt = {
+	te_pa_orgv_pick = { WHO = assn }
+	if = {
+		limit = { exists = scope:te_pa_orgv_target }
+		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			set_variable = { name = te_pa_org_assn_month value = te_history_month_index }
+			set_variable = { name = te_pa_org_attack_month value = te_history_month_index }
+			clear_saved_scope = te_pa_orgv_victim
+			scope:te_pa_orgv_target = { executive ?= { save_scope_as = te_pa_orgv_victim } }
+			set_local_variable = { name = te_pa_orgv_assn_ok value = 0 }
+			random = {
+				chance = te_pa_orgv_assn_chance
+				set_local_variable = { name = te_pa_orgv_assn_ok value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_pa_orgv_assn_ok = 1
+					exists = scope:te_pa_orgv_victim
+				}
+				te_pa_orgv_assn_kill = yes
+				te_pa_orgv_arm_line = { OPEN = 409 SECRET = 410 }
+				te_pa_orgv_arm_notice = { KNOWN = te_pa_org_assn_known UNKNOWN = te_pa_org_assn_unknown }
+			}
+			else = {
+				save_scope_as = te_pa_l_actor
+				scope:te_pa_orgv_target = { save_scope_as = te_pa_l_target }
+				save_scope_value_as = { name = te_pa_l_size value = var:te_pa_spend_amt }
+				scope:te_pa_home = { te_pa_ledger_add = { VERB = 411 KNOWN = 1 } }
+				if = {
+					limit = { te_pa_st_hidden_arm = yes }
+					set_variable = { name = te_pa_org_arm_known value = te_history_month_index }
+					te_pa_ledger_firm = { VERB = 380 }
+					te_pa_orgv_reveal_arm = yes
+				}
+				te_pa_orgv_arm_notice = { KNOWN = te_pa_org_assn_failed UNKNOWN = te_pa_org_assn_failed }
+			}
+		}
+	}
+	te_pa_orgv_pick_clear = yes
+}
+# The kill (scope:te_pa_orgv_victim the executive, scope:te_pa_orgv_target his firm): the firm's and any movement's
+# voice that names him dropped first (a stored reference is cleared where the object goes; the firm reads its new
+# executive at its next turn), the self-check armed, then kill_character with no vanilla notice.
+te_pa_orgv_assn_kill = {
+	scope:te_pa_orgv_target = {
+		if = {
+			limit = { var:te_pa_exec ?= scope:te_pa_orgv_victim }
+			remove_variable = te_pa_exec
+		}
+		te_pa_row_sync = yes
+	}
+	scope:te_pa_home = {
+		every_political_movement = {
+			limit = { var:te_pa_exec ?= scope:te_pa_orgv_victim }
+			remove_variable = te_pa_exec
+		}
+	}
+	te_pa_orgv_selfcheck_assn = yes
+	scope:te_pa_orgv_victim = {
+		set_variable = { name = te_pa_orgv_victim value = 1 }
+		kill_character = { hidden = yes }
+	}
+}
+# An armed verb's line (OPEN with its wing known, SECRET while its author is unknown, te_pa_st_hidden_arm), the target
+# firm named and the Funds spent its size; the line left as scope:te_pa_l_new.
+te_pa_orgv_arm_line = {
+	save_scope_as = te_pa_l_actor
+	scope:te_pa_orgv_target = { save_scope_as = te_pa_l_target }
+	save_scope_value_as = { name = te_pa_l_size value = var:te_pa_spend_amt }
+	if = {
+		limit = { te_pa_st_hidden_arm = yes }
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = $SECRET$ KNOWN = 0 } }
+	}
+	else = {
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = $OPEN$ KNOWN = 1 } }
+	}
+}
+# A player's notice of an armed act (the firm scope:te_pa_note_firm, the organization scope:te_pa_note_mv): KNOWN the
+# one that names the organization, UNKNOWN the one that names no author (its wing unexposed).
+te_pa_orgv_arm_notice = {
+	save_scope_as = te_pa_note_mv
+	scope:te_pa_orgv_target = { save_scope_as = te_pa_note_firm }
+	scope:te_pa_home = {
+		if = {
+			limit = { is_ai = no }
+			# its name for a notice that names it (te_pa_org_name_cn)
+			te_pa_org_ev_stage = { MV = te_pa_note_mv }
+			if = {
+				limit = { scope:te_pa_note_mv = { te_pa_st_hidden_arm = yes } }
+				post_notification = $UNKNOWN$
+			}
+			else = {
+				post_notification = $KNOWN$
+			}
+		}
+	}
+}
+
+# Campaign (§ 10.3): the firms' campaign money, through their one spender (te_pa_campaign_spend, a full campaign's),
+# converted for an organization: te_pa_cm_pick gives it to its group (te_pa_ma_ig), or in an election to its group's
+# party, in place of a firm's executive's; it splits its money into open and secret parts by the Electoral Finance law
+# and its Boldness, as a firm does (te_pa_cm_hidden_value; its secret part is its own record's since slice A2b,
+# te_pa_org_cm_secret, rolled at its turn) and places no wager (te_pa_bet_place is a firm's). Its lines are the
+# shared 43 and 44, the secret one written with its author unknown.
+te_pa_orgv_do_campaign = {
+	te_pa_campaign_spend = { SIZE = full }
+}
+# Rally (A1b's verb, te_pa_orgv_rally), as the turn's list takes it.
+te_pa_orgv_do_rally = {
+	te_pa_orgv_rally = yes
+}
+
+# A verb's line (OPEN in the open, SECRET at Underground with its author unknown), the target firm named and the Funds
+# spent its size; the line left as scope:te_pa_l_new for the verb's figure.
+te_pa_orgv_line = {
+	save_scope_as = te_pa_l_actor
+	scope:te_pa_orgv_target = { save_scope_as = te_pa_l_target }
+	save_scope_value_as = { name = te_pa_l_size value = var:te_pa_spend_amt }
+	if = {
+		limit = { te_pa_osa_hidden_stage = yes }
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = $SECRET$ KNOWN = 0 } }
+	}
+	else = {
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = $OPEN$ KNOWN = 1 } }
+	}
+}
+
+# Row (container) scope, te_pa_org_row_copy (scope:te_pa_sync_firm the organization): its goal (the page's line), and the
+# years it has been shut out of power once its lockout's size discount has begun to fade (the militancy hover's).
+te_pa_orgv_row_copy = {
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_goal TO = te_pa_r_ogoal }
+	scope:te_pa_sync_firm = {
+		save_scope_value_as = { name = te_pa_r_oshut_now value = te_pa_org_shut_shown }
+	}
+	set_variable = { name = te_pa_r_oshut_y value = scope:te_pa_r_oshut_now }
+	# A2b (te_pa_org_pt_values.txt): its petition's ask and law while one is under way (te_pa_r_opt_ask, _law; 0 with
+	# none), the government's pledge's law and the months left on it (te_pa_r_opl_law, _left), its talks' round
+	# (te_pa_r_otalks), and the A2b requests' prices.
+	scope:te_pa_sync_firm = {
+		save_scope_value_as = { name = te_pa_r_opt_ask_now value = te_pa_org_pt_row_ask }
+		save_scope_value_as = { name = te_pa_r_opt_law_now value = te_pa_org_pt_row_law }
+		save_scope_value_as = { name = te_pa_r_opl_law_now value = te_pa_org_pl_row_law }
+		save_scope_value_as = { name = te_pa_r_opl_left_now value = te_pa_org_pl_row_left }
+		save_scope_value_as = { name = te_pa_r_otalks_now value = te_pa_org_talks_row }
+		save_scope_value_as = { name = te_pa_r_ofv_down_now value = te_pa_ofv_price_down }
+		save_scope_value_as = { name = te_pa_r_ofv_back_now value = te_pa_ofv_price_back }
+		save_scope_value_as = { name = te_pa_r_ofv_gov_now value = te_pa_ofv_price_gov }
+		save_scope_value_as = { name = te_pa_r_ofv_calloff_now value = te_pa_ofv_price_calloff }
+	}
+	set_variable = { name = te_pa_r_opt_ask value = scope:te_pa_r_opt_ask_now }
+	set_variable = { name = te_pa_r_opt_law value = scope:te_pa_r_opt_law_now }
+	set_variable = { name = te_pa_r_opl_law value = scope:te_pa_r_opl_law_now }
+	set_variable = { name = te_pa_r_opl_left value = scope:te_pa_r_opl_left_now }
+	set_variable = { name = te_pa_r_otalks value = scope:te_pa_r_otalks_now }
+	set_variable = { name = te_pa_r_ofv_down value = scope:te_pa_r_ofv_down_now }
+	set_variable = { name = te_pa_r_ofv_back value = scope:te_pa_r_ofv_back_now }
+	set_variable = { name = te_pa_r_ofv_gov value = scope:te_pa_r_ofv_gov_now }
+	set_variable = { name = te_pa_r_ofv_calloff value = scope:te_pa_r_ofv_calloff_now }
+}
+
+# ---------------------------------------------------------------------------
+# Secrecy (§ 21.7): its network exposed names it as the author of its secret Drives and Strikes
+# ---------------------------------------------------------------------------
+
+# te_pa_osa_expose_roll's exposure of holding H (te_pa_orgv_reveal_$H$): its network's (cell) gives its secret lines
+# their author (401, 403; slice B1's 417, 418) and makes each town it pressed in secret known to be pressed by it.
+te_pa_orgv_reveal_cell = {
+	save_scope_as = te_pa_orgv_mv
+	scope:te_pa_home ?= {
+		if = {
+			limit = { has_variable_list = te_pa_ledger }
+			save_scope_as = te_pa_l_home
+			every_in_list = {
+				variable = te_pa_ledger
+				limit = {
+					NOT = { has_variable = te_pa_l_gone }
+					var:te_pa_l_known ?= 0
+					# an organization's line alone (te_pa_l_akind 2): a firm's compared with a movement logs
+					var:te_pa_l_akind ?= 2
+					var:te_pa_l_actor ?= scope:te_pa_orgv_mv
+					OR = {
+						var:te_pa_l_verb ?= 401
+						var:te_pa_l_verb ?= 403
+						# slice B1: its secret Street Fights and Expropriations
+						var:te_pa_l_verb ?= 417
+						var:te_pa_l_verb ?= 418
+					}
+				}
+				set_variable = { name = te_pa_l_known value = 1 }
+			}
+			te_pa_ledger_view_rebuild = yes
+		}
+	}
+	owner = {
+		every_company = {
+			limit = {
+				has_variable = te_pa_init
+				var:te_pa_rv_town_known ?= 0
+				te_pa_rv_by_org = { H = town }
+				var:te_pa_rv_town_by ?= scope:te_pa_orgv_mv
+			}
+			set_variable = { name = te_pa_rv_town_known value = 1 }
+		}
+	}
+	# A strike it called in secret, still running: the state's modifier takes the known description at its next
+	# refresh (te_pa_st_strike_known, A2a's review).
+	if = {
+		limit = {
+			has_variable = te_pa_org_strike_at
+			exists = var:te_pa_org_strike_at
+		}
+		var:te_pa_org_strike_at = {
+			if = {
+				limit = { var:te_pa_st_strike_known ?= 0 }
+				set_variable = { name = te_pa_st_strike_known value = 1 }
+			}
+		}
+	}
+}
+# Its armed wing's (slice A2b): its secret Sabotage and its attempts on a life whose author was unknown get it (408, 410;
+# slice B1's 420, 422, 424, 426).
+te_pa_orgv_reveal_arm = {
+	save_scope_as = te_pa_orgv_mv
+	scope:te_pa_home ?= {
+		if = {
+			limit = { has_variable_list = te_pa_ledger }
+			save_scope_as = te_pa_l_home
+			every_in_list = {
+				variable = te_pa_ledger
+				limit = {
+					NOT = { has_variable = te_pa_l_gone }
+					var:te_pa_l_known ?= 0
+					var:te_pa_l_akind ?= 2
+					var:te_pa_l_actor ?= scope:te_pa_orgv_mv
+					OR = {
+						var:te_pa_l_verb ?= 408
+						var:te_pa_l_verb ?= 410
+						# slice B1: its secret Attacks, Sabotage of infrastructure and killings of leaders and voices
+						var:te_pa_l_verb ?= 420
+						var:te_pa_l_verb ?= 422
+						var:te_pa_l_verb ?= 424
+						var:te_pa_l_verb ?= 426
+					}
+				}
+				set_variable = { name = te_pa_l_known value = 1 }
+			}
+			te_pa_ledger_view_rebuild = yes
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The firms' side (§ 11.2): what the state knows of the Union's presses, and its authorship at a suspend
+# ---------------------------------------------------------------------------
+
+# Company scope, te_pa_rv_by_shown (te_pa_rv_row_prep): holding H's organization author as the state knows it, set
+# while that press was open and the organization lives (its record), unset otherwise; the firm's row copies the town's
+# (te_pa_r_rv_town_by_mv) and its card names the movement's organization.
+te_pa_orgv_by_shown = {
+	te_pa_drop = { VAR = te_pa_rv_$H$_by_mv_shown }
+	if = {
+		limit = {
+			var:te_pa_rv_$H$_known ?= 1
+			te_pa_rv_by_org = { H = $H$ }
+			var:te_pa_rv_$H$_by ?= { has_variable = te_pa_init }
+		}
+		set_variable = { name = te_pa_rv_$H$_by_mv_shown value = var:te_pa_rv_$H$_by }
+	}
+}
+
+# te_pa_org_suspend (its movement disbands, § 21.8): its authorship of a firm's town pressure goes (the pressure fades
+# as any), so no card or comparison reads a movement that is gone.
+te_pa_orgv_suspend = {
+	save_scope_as = te_pa_orgv_mv
+	owner ?= {
+		every_company = {
+			limit = {
+				has_variable = te_pa_init
+				te_pa_rv_by_org = { H = town }
+				var:te_pa_rv_town_by ?= scope:te_pa_orgv_mv
+			}
+			remove_variable = te_pa_rv_town_by
+			te_pa_drop = { VAR = te_pa_rv_town_by_mv_shown }
+			var:te_pa_row ?= { te_pa_drop = { VAR = te_pa_r_rv_town_by_mv } }
+		}
+	}
+}
+
+# Country scope, te_pa_rv_clear (a firm dissolved: scope:te_pa_rv_gone, still live): each organization's open body or
+# network that firm pressed (its strikebreaking, te_pa_orgv_sb_press) no longer names it (te_pa_orgv_unname_one: the
+# author's kind tested first). Otherwise its record's mirror, which copies the author at every sync of its row, would
+# read a company the engine has deleted ("returned an invalid object") each quarter while the pressure fades. Behind
+# the host's switch (te_pa_gen_ma_any_hosted, always since A2b hosts the labor movement).
+te_pa_orgv_unname = {
+	if = {
+		limit = { te_pa_gen_ma_any_hosted = yes }
+		every_political_movement = {
+			limit = { te_pa_osa_is_org = yes }
+			te_pa_orgv_unname_one = { H = org }
+			te_pa_orgv_unname_one = { H = cell }
+		}
+	}
+}
+# Movement scope, an organization: holding H's author goes if it is the dissolved firm. The firms' own unnaming
+# (te_pa_rv_unname) also drops their copies of the author (_by_shown and the row's te_pa_r_rv_<h>_by); an organization
+# keeps neither (its mirror copies te_pa_rv_<h>_by at its next sync), and dropping them here would read four names
+# nothing sets, which the engine lists at every launch (#2299).
+te_pa_orgv_unname_one = {
+	if = {
+		limit = {
+			te_pa_rv_by_firm = { H = $H$ }
+			var:te_pa_rv_$H$_by ?= scope:te_pa_rv_gone
+		}
+		remove_variable = te_pa_rv_$H$_by
+	}
+}
+
+# Country scope, a revolution's winner (te_pa_repair_after_civil_war, where the revolutionaries won and the host can
+# hold an organization). The winner keeps none of the nation's movements, and a movement the war takes may go without
+# its disbanding's on-action (te_pa_orgv_suspend's unnaming), so each of its firms whose company town names an
+# organization as its author, or an author that no longer exists, lets the author go (the pressure fades as any).
+te_pa_orgv_cw_unname = {
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			has_variable = te_pa_rv_town_by
+			OR = {
+				NOT = { exists = var:te_pa_rv_town_by }
+				te_pa_rv_by_org = { H = town }
+			}
+		}
+		remove_variable = te_pa_rv_town_by
+		te_pa_drop = { VAR = te_pa_rv_town_by_mv_shown }
+		var:te_pa_row ?= { te_pa_drop = { VAR = te_pa_r_rv_town_by_mv } }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The strike's state modifier (State scope, ROOT the state: the state pulse, te_pa_state_monthly, its one refresh site)
+# ---------------------------------------------------------------------------
+
+# te_pa_org_strike at the seat's multiplier while the mark runs, removed and re-added each month; at the mark's end the
+# modifier and the mark go and the state leaves the index. A mark whose state has changed hands since the strike, or
+# whose striking country is gone (te_pa_orgv_strike_ours), ends at once the same way (A2a's review). Then the index
+# drops any state the engine has deleted (te_pa_orgv_strike_states_prune).
+te_pa_orgv_strike_state_monthly = {
+	remove_modifier = te_pa_org_strike
+	remove_modifier = te_pa_org_strike_secret
+	if = {
+		limit = {
+			var:te_pa_st_strike_until > te_history_month_index
+			te_pa_orgv_strike_ours = yes
+		}
+		# the description by what the government knows (te_pa_st_strike_known: 0 for a secret strike committee)
+		if = {
+			limit = { var:te_pa_st_strike_known ?= 0 }
+			add_modifier = { name = te_pa_org_strike_secret multiplier = var:te_pa_st_strike_mult }
+		}
+		else = {
+			add_modifier = { name = te_pa_org_strike multiplier = var:te_pa_st_strike_mult }
+		}
+	}
+	else = {
+		remove_variable = te_pa_st_strike_until
+		te_pa_drop = { VAR = te_pa_st_strike_pts }
+		te_pa_drop = { VAR = te_pa_st_strike_mult }
+		te_pa_drop = { VAR = te_pa_st_strike_by }
+		te_pa_drop = { VAR = te_pa_st_strike_known }
+		remove_list_global_variable = { name = te_pa_orgv_strike_states target = this }
+	}
+	te_pa_orgv_strike_states_prune = yes
+}
+# Any scope. The index of struck states (te_pa_orgv_strike_states) rebuilt from its live entries where one is a state
+# the engine has deleted (its last province taken or merged into another state): every reader of the index tests
+# exists = this first (the grid's te_grid_record_clear_effect reads its own index so), and none is left to read.
+te_pa_orgv_strike_states_prune = {
+	if = {
+		limit = {
+			any_in_global_list = {
+				variable = te_pa_orgv_strike_states
+				NOT = { exists = this }
+			}
+		}
+		every_in_global_list = {
+			variable = te_pa_orgv_strike_states
+			limit = { exists = this }
+			add_to_temporary_list = te_pa_orgv_live_states
+		}
+		clear_global_variable_list = te_pa_orgv_strike_states
+		every_in_list = {
+			list = te_pa_orgv_live_states
+			add_to_global_variable_list = { name = te_pa_orgv_strike_states target = this }
+		}
+	}
+}
+# Political movement scope, its quarter (te_pa_org_quarter; scope:te_pa_home its country). The state its strike is at
+# (te_pa_org_strike_at, for slice A2b's Call Off the Strike) is let go once the strike's end has passed, or the state is
+# gone or another country's (the state pulse ends the mark there; the strike ends for the Union too, so it may strike
+# again): the record's mirror copies the field at every sync and must never read a state the engine has deleted.
+te_pa_orgv_strike_quarter = {
+	if = {
+		limit = {
+			has_variable = te_pa_org_strike_at
+			OR = {
+				te_pa_orgv_v_strike <= te_history_month_index
+				NOT = { exists = var:te_pa_org_strike_at }
+				AND = {
+					exists = var:te_pa_org_strike_at
+					var:te_pa_org_strike_at = { NOT = { owner ?= scope:te_pa_home } }
+				}
+			}
+		}
+		remove_variable = te_pa_org_strike_at
+		if = {
+			limit = { te_pa_orgv_v_strike > te_history_month_index }
+			set_variable = { name = te_pa_org_strike_until value = te_history_month_index }
+		}
+	}
+}
+# te_pa_resume_world (the rule on again): the mark's end moves on by the months the rule was off.
+te_pa_orgv_state_resume = {
+	te_pa_month_shift_state = { VAR = te_pa_st_strike_until }
+}
+# Country scope, te_pa_osa_teardown (the rule switched off): the strikes' modifiers off their states (the state pulse
+# applies nothing with the rule off); the marks stay, so the rule back on re-applies them for the months they had left.
+te_pa_orgv_teardown = {
+	every_in_global_list = {
+		variable = te_pa_orgv_strike_states
+		limit = { exists = this }
+		remove_modifier = te_pa_org_strike
+		remove_modifier = te_pa_org_strike_secret
+	}
+	# Slice A2b: a Sabotage's timed modifier at a seat (te_pa_orgv_do_sabotage) goes too, not given back (as A1b's
+	# timed approval costs: te_pa_osa_teardown).
+	if = {
+		limit = { te_pa_gen_ma_any_hosted = yes }
+		every_scope_state = {
+			limit = { has_modifier = te_pa_org_sabotaged }
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged }
+		}
+		# Slice B1: an Attack's and a Sabotage of infrastructure's marks (te_pa_orgv_b_effects.txt).
+		te_pa_orgv_b_teardown = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The firms' hooks (§ 11.1): one call in each of the Workforce chain's effects, te_pa_org_hit = { WHAT }
+# ---------------------------------------------------------------------------
+
+# Company scope, the firm (or the state's act on it: scope:te_pa_act_firm's block). Finds its country's Union (its labor
+# movement's organization, te_pa_orgv_union) and does to it what WHAT says; does nothing where none is hosted (the
+# first condition, te_pa_gen_ma_any_hosted, a constant) or the country has none, or where its Union is frozen in its
+# movement's uprising (A2a's review: no Favor, Grievance, hardship, outrage or pressure lands on it then, as A1b's
+# month does nothing to it). Hidden, so a button's hover that walks the firm's effect shows nothing of it, and it writes
+# nothing on the firm (scope:te_pa_hit_firm is a saved scope).
+te_pa_org_hit = {
+	if = {
+		limit = { te_pa_gen_ma_any_hosted = yes }
+		hidden_effect = {
+			save_scope_as = te_pa_hit_firm
+			owner ?= {
+				random_political_movement = {
+					limit = {
+						te_pa_orgv_union = yes
+						te_pa_org_frozen = no
+					}
+					te_pa_org_hit_$WHAT$ = yes
+				}
+			}
+			clear_saved_scope = te_pa_hit_firm
+		}
+	}
+}
+# Welfare, a firm's or arbitration's (te_pa_welfare_paid): its hardship -2 for a year.
+te_pa_org_hit_welfare = {
+	set_variable = { name = te_pa_org_mild_until value = te_pa_orgv_mild_end }
+}
+# Strikebreaking (te_pa_do_strikebreak): rivals' pressure 5 on its floored holding (its open body while open, else its
+# network), the firm its author, unknown while the strikebreaking is secret; outrage +5.
+te_pa_org_hit_sb_open = {
+	te_pa_orgv_sb_hit = { KNOWN = 1 }
+}
+te_pa_org_hit_sb_secret = {
+	te_pa_orgv_sb_hit = { KNOWN = 0 }
+}
+te_pa_orgv_sb_hit = {
+	if = {
+		limit = { te_pa_org_floored_org = yes }
+		te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ }
+	}
+	else_if = {
+		limit = { te_pa_org_floored_cell = yes }
+		te_pa_orgv_sb_press = { H = cell KNOWN = $KNOWN$ }
+	}
+	te_pa_orgv_outrage = { TO = te_pa_orgv_outrage_after_sb }
+}
+te_pa_orgv_sb_press = {
+	te_pa_rv_set = { H = $H$ TO = te_pa_orgv_rv_after_sb WHY = in }
+	set_variable = { name = te_pa_rv_$H$_by value = scope:te_pa_hit_firm }
+	set_variable = { name = te_pa_rv_$H$_known value = $KNOWN$ }
+}
+# Bloodshed (te_pa_bloodshed): Grievance +2 within the violence's yearly cap (te_pa_orgv_griev_violence), outrage +10.
+te_pa_org_hit_blood = {
+	te_pa_orgv_griev_violence = { BY = te_pa_orgv_blood_griev }
+	te_pa_orgv_outrage = { TO = te_pa_orgv_outrage_after_blood }
+}
+# Send Troops (te_pa_sa_troops): Grievance +1 within the violence's yearly cap, the fading part of repress +5, Favor -5.
+te_pa_org_hit_troops = {
+	te_pa_orgv_griev_violence = { BY = te_pa_orgv_troops_griev }
+	set_variable = { name = te_pa_org_repress_pts value = te_pa_orgv_repress_after_troops }
+	te_pa_favor_set = { BY = te_pa_fv_by_otroops WHY = lost }
+}
+# Arbitrate, Break the Town, a labor case won by the government: Favor +5, each kind once in twelve months
+# (te_pa_orgv_hit_favor).
+te_pa_org_hit_arbitrate = {
+	te_pa_orgv_hit_favor = { K = arb }
+}
+te_pa_org_hit_break = {
+	te_pa_orgv_hit_favor = { K = break }
+}
+te_pa_org_hit_case_won = {
+	te_pa_orgv_hit_favor = { K = case }
+}
+# Favor +5 from one kind K of the firms' hooks (arb, break, case, peace), at most once in twelve months a kind, by its
+# month stamp on the record (te_pa_org_<K>_fv_month: lasting, mirrored and moved at a resume), on the firms' pattern for
+# Favor that comes once in N (te_pa_fv_charter). A repeat inside the year earns none, and says nothing (A2a's review:
+# ten arbitrations in a year earned 50 toward an Industrial Truce).
+te_pa_orgv_hit_favor = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = te_pa_org_$K$_fv_month }
+				var:te_pa_org_$K$_fv_month <= te_pa_osa_since_12
+			}
+		}
+		te_pa_favor_set = { BY = te_pa_orgv_hit_fv WHY = earned }
+		set_variable = { name = te_pa_org_$K$_fv_month value = te_history_month_index }
+	}
+}
+# Keep the Peace asked of a firm (te_pa_fv_req_peace): Favor +5 once in twelve months, and its hardship -2 while the
+# firm's term runs (its end month copied, the later of two).
+te_pa_org_hit_peace = {
+	te_pa_orgv_hit_favor = { K = peace }
+	if = {
+		limit = {
+			scope:te_pa_hit_firm = { has_variable = te_pa_fv_peace_until }
+			scope:te_pa_hit_firm.var:te_pa_fv_peace_until > te_pa_orgv_v_peace
+		}
+		set_variable = { name = te_pa_org_peace_until value = scope:te_pa_hit_firm.var:te_pa_fv_peace_until }
+	}
+}
+# Its Grievance by BY from the Workforce chain's violence (bloodshed, Send Troops: the two hooks that can repeat without
+# limit), at most te_pa_orgv_vgr_cap points in a window of twelve months that opens at the first such Grievance
+# (te_pa_org_vgr_month, a lasting month stamp, and te_pa_org_vgr_pts, the points taken in it; both mirrored, the stamp
+# moved at a resume). The owner, 2026-12-02: "hmm, I might suggest something like a cap in how much it can rise in a
+# year or something - repeated bloodshed year after year does seem like something that could lead to issues. As is,
+# once you're at 30 you have next to no incentive to avoid grievance, no?" So the term from Grievance has no ceiling,
+# and a year of violence adds at most the cap: a window opens at its first entry and closes twelve months later, so
+# two windows back to back can hold twice the cap across their join, and never more on average than the cap a year.
+# The deliberate acts (a refused petition, a broken pledge, Revoke, a prosecution, a ban's) add their Grievance in full
+# outside this cap (their own change_variable). A hook past the cap does all else it does (outrage, repress, Favor).
+te_pa_orgv_griev_violence = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = te_pa_org_vgr_month }
+				var:te_pa_org_vgr_month <= te_pa_osa_since_12
+			}
+		}
+		set_variable = { name = te_pa_org_vgr_month value = te_history_month_index }
+		set_variable = { name = te_pa_org_vgr_pts value = 0 }
+	}
+	# what it may add: BY held to the room left (te_pa_orgv_vgr_room reads te_pa_org_vgr_pts, which the first add
+	# leaves as it was, so both adds take the same figure); written inline, with no staged variable, as a button's
+	# hover walks this hook (Send Troops) and a variable set in the walk reads unset (tooltip_walk_variable_audit)
+	if = {
+		limit = { te_pa_orgv_vgr_room > 0 }
+		if = {
+			limit = { NOT = { has_variable = te_pa_griev } }
+			set_variable = { name = te_pa_griev value = 0 }
+		}
+		change_variable = { name = te_pa_griev add = { value = $BY$ max = te_pa_orgv_vgr_room } }
+		change_variable = { name = te_pa_org_vgr_pts add = { value = $BY$ max = te_pa_orgv_vgr_room } }
+	}
+}
+# Its outrage to TO (held to 30) with the month of the harm.
+te_pa_orgv_outrage = {
+	set_variable = { name = te_pa_org_outrage value = $TO$ }
+	set_variable = { name = te_pa_org_outrage_month value = te_history_month_index }
+}
+
+# ---------------------------------------------------------------------------
+# Self-check (TE_SELF_CHECK, docs/testing/private-actors-playtest.md § Self-checks)
+# ---------------------------------------------------------------------------
+
+# org_strike_seat (the design's § 23 self-check): at the first strike that can show it, the struck firm's Labor Peace
+# rose by the strike's term (the points the strike staged, te_pa_orgv_pts, times its staff band and labor factor: not
+# read through the seat, so a seat read that misses the mark is BROKEN), read at once from the mark the strike just set
+# through the firm's seat. Degenerate inputs read nothing: a factor of 0 (an arbitration's two years)
+# or a pressure held at 0 before the mark or at its cap (100) after it, where the clamp hides the term. Fallback: the
+# term's read of the seat in te_pa_p_labor_value (te_pa_p_labor_org_strike)
+# is the suspect; read the mark from the firm's own record instead.
+# The line prints figures staged in globals, read here where the saved scopes are in place: a debug_log's ScriptValue
+# can't see a saved scope, so the first line (2026-12-02) printed the firm's Labor Peace as its rise, an expectation of
+# 0 and a blank firm under a sound OK (#2300). The firm is named by its type's number (te_pa_g_type, te_pa_gen_assess's
+# branch order) and its country's tag, printed in the country's scope. Re-armed (te_pa_sc_org_strike_2) for that line.
+te_pa_orgv_selfcheck_strike = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_org_strike_2 }
+			exists = scope:te_pa_orgv_sc_before
+		}
+		scope:te_pa_orgv_target = {
+			if = {
+				limit = {
+					te_pa_orgv_sc_expected > 0
+					scope:te_pa_orgv_sc_before > 0
+					te_pa_p_labor_value < te_pa_pressure_max
+				}
+				set_global_variable = { name = te_pa_sc_org_strike_2 value = 1 }
+				set_global_variable = { name = te_pa_sc_strike_before value = scope:te_pa_orgv_sc_before }
+				set_global_variable = { name = te_pa_sc_strike_rise value = te_pa_orgv_sc_rise }
+				set_global_variable = { name = te_pa_sc_strike_exp value = te_pa_orgv_sc_expected }
+				set_global_variable = { name = te_pa_sc_strike_type value = 0 }
+				if = {
+					limit = { has_variable = te_pa_g_type }
+					set_global_variable = { name = te_pa_sc_strike_type value = var:te_pa_g_type }
+				}
+				if = {
+					limit = {
+						te_pa_orgv_sc_gap > -0.01
+						te_pa_orgv_sc_gap < 0.01
+					}
+					owner = {
+						debug_log = "TE_SELF_CHECK OK org_strike_seat type=[GetGlobalVariable('te_pa_sc_strike_type').GetValue|0] country=[THIS.GetCountry.GetTagName] before=[GetGlobalVariable('te_pa_sc_strike_before').GetValue|2] rise=[GetGlobalVariable('te_pa_sc_strike_rise').GetValue|2] expected=[GetGlobalVariable('te_pa_sc_strike_exp').GetValue|2] (the struck firm's Labor Peace reads its seat's strike mark at once) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+				}
+				else = {
+					owner = {
+						debug_log = "TE_SELF_CHECK BROKEN org_strike_seat type=[GetGlobalVariable('te_pa_sc_strike_type').GetValue|0] country=[THIS.GetCountry.GetTagName] before=[GetGlobalVariable('te_pa_sc_strike_before').GetValue|2] rise=[GetGlobalVariable('te_pa_sc_strike_rise').GetValue|2] expected=[GetGlobalVariable('te_pa_sc_strike_exp').GetValue|2] (its Labor Peace did not rise by the strike's term; fallback: read the mark from the firm's record, te_pa_p_labor_org_strike) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+				}
+				remove_global_variable = te_pa_sc_strike_before
+				remove_global_variable = te_pa_sc_strike_rise
+				remove_global_variable = te_pa_sc_strike_exp
+				remove_global_variable = te_pa_sc_strike_type
+			}
+		}
+	}
+}
+
+# org_assassin_exec (slice A2b; the design's in-game check: "an assassination of an employer kills the character and
+# replaces the executive"; unread whether kill_character on a company's executive takes, and whether the engine names
+# another): armed at the first kill, the firm kept in a global (te_pa_sc_org_assn_firm) and the victim marked
+# (te_pa_orgv_victim, a character variable the kill takes with him); read a month on (te_pa_orgv_selfcheck_assn_read,
+# te_pa_org_monthly): OK when the firm has an executive who is not the marked character (its executive before the kill
+# is the expectation's source, read through the firm, not the kill), BROKEN when it has none or still the marked one.
+# A firm dissolved before the read leaves no verdict, and the next kill arms it again. Fallback: drop the Union's
+# Assassinate from its lists (te_pa_orgv_act).
+te_pa_orgv_selfcheck_assn = {
+	if = {
+		limit = { NOT = { has_global_variable = te_pa_sc_org_assn_month } }
+		set_global_variable = { name = te_pa_sc_org_assn_month value = te_history_month_index }
+		set_global_variable = { name = te_pa_sc_org_assn_firm value = scope:te_pa_orgv_target }
+	}
+}
+# Country scope, te_pa_org_monthly: the verdict, a month after the arm.
+te_pa_orgv_selfcheck_assn_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_org_assn_month
+			NOT = { has_global_variable = te_pa_sc_org_assn_read }
+			global_var:te_pa_sc_org_assn_month < te_history_month_index
+		}
+		if = {
+			limit = { exists = global_var:te_pa_sc_org_assn_firm }
+			set_global_variable = { name = te_pa_sc_org_assn_read value = 1 }
+			global_var:te_pa_sc_org_assn_firm = { save_scope_as = te_pa_sc_assn_firm }
+			if = {
+				limit = {
+					scope:te_pa_sc_assn_firm = {
+						executive ?= { NOT = { has_variable = te_pa_orgv_victim } }
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK org_assassin_exec firm=[SCOPE.sCompany('te_pa_sc_assn_firm').GetNameNoFormatting] (kill_character took the executive and the engine named another) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN org_assassin_exec firm=[SCOPE.sCompany('te_pa_sc_assn_firm').GetNameNoFormatting] (a month after the kill the firm has no executive, or still the marked one; fallback: drop the Union's Assassinate, te_pa_orgv_act) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_org_assn_firm
+		}
+		else = {
+			# the firm gone before the reading: the check waits for the next kill
+			remove_global_variable = te_pa_sc_org_assn_month
+			if = {
+				limit = { has_global_variable = te_pa_sc_org_assn_firm }
+				remove_global_variable = te_pa_sc_org_assn_firm
+			}
+		}
+	}
+}
+

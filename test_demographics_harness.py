@@ -198,6 +198,73 @@ class TestHarness(unittest.TestCase):
             self.assertIn(label, out.getvalue())
         self.assertNotIn(" OUT", out.getvalue())
 
+    def test_anchors_print_every_row_and_never_fail(self):
+        """#2234: `anchors` reports history's 1930 and 1975 anchors and the countries as the AI played them; a row
+        outside its band is reported, never a failure (the gated rows are MEDICINE_SCENARIOS)."""
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(H.main(["anchors"]), 0)
+        for label, *_ in H.HISTORY_ANCHORS + H.AS_PLAYED:
+            self.assertIn(label, out.getvalue())
+
+    def test_britain_1836_keeps_its_figures(self):
+        """#2234 (spec § 6): Britain 1836 keeps its figures through every stage. Pinned, so a stage that moves them
+        has to say so. Stage 3's Charitable access did (Charity Hospitals at Ministry of Health level 1, +0.03 access):
+        39.8978 and 169.488 before, 39.9 and 169 in the approved spec's table either way."""
+        label, kw, _bands = H.MEDICINE_SCENARIOS[0]
+        self.assertEqual(label, "Britain 1836")
+        got = H.life(H.scenario_inputs(H.DM.load_carriers(), **kw))
+        self.assertAlmostEqual(got["e0"], 39.9208, places=3)
+        self.assertAlmostEqual(got["imr"], 169.334, places=2)
+
+    def test_britain_1900_holds_sewerage_drifted_from_the_year_ai_britain_had_it(self):
+        """#2234 Task 6: Britain 1900 holds Modern Sewerage, its public health drifted from 0 since
+        BRITAIN_SEWERAGE_YEAR, one step a year, as the census does."""
+        label, kw, _bands = H.MEDICINE_SCENARIOS[1]
+        self.assertEqual(label, "Britain 1900")
+        self.assertIn("modern_sewerage", kw["techs"])
+        self.assertEqual(kw["public_health_years"], 1900 - H.BRITAIN_SEWERAGE_YEAR)
+        carriers = H.DM.load_carriers()
+        inp = H.scenario_inputs(carriers, **kw)
+        share = 0.0
+        for _ in range(kw["public_health_years"]):
+            share = M.public_health_drift(share, inp)
+        self.assertGreater(share, 0)
+        self.assertAlmostEqual(inp.public_health, share, places=12)
+
+    def test_the_gated_rows_from_1950_hold_public_health(self):
+        """The Task 5 review: every country holds Modern Sewerage (era 2) and nearly every one Pasteurization (era 4) by
+        1950, so the gated rows from 1950 on hold both, and the gate sees the factor."""
+        rows = {label: kw for label, kw, _bands in H.MEDICINE_SCENARIOS}
+        for label in ("West 1950", "West 1990", "Rich today", "India 1975", "Medicine, no health system"):
+            self.assertLessEqual(H.PH_TECHS, rows[label]["techs"], label)
+            # and stage 3's early work safety, era 3 (the same review's point)
+            self.assertLessEqual(H.EARLY_SAFE, rows[label]["techs"], label)
+        self.assertFalse((H.PH_TECHS | H.EARLY_SAFE) & rows["Britain 1836"]["techs"])
+
+    def test_only_public_reaches_everyone(self):
+        """#2234 stage 3 (spec § 4.3): access stops at 80% under No Health System and Charitable, 90% under Private;
+        only Public reaches 100%."""
+        def lvl9(law):
+            return M.medicine_targets(H.scenario_inputs(H.DM.load_carriers(), techs=H.MED_1950, laws={law},
+                                                        institutions={H.HEALTH: 9}))["access"]
+        self.assertAlmostEqual(lvl9(H.CHS), 0.80)
+        self.assertAlmostEqual(lvl9("law_private_health_insurance"), 0.90)
+        self.assertAlmostEqual(lvl9(H.PHI), 1.0)
+        self.assertAlmostEqual(M.access_cap(M.Inputs()), 0.80)   # no health law
+
+    def test_no_1836_country_starts_with_the_new_techs(self):
+        """#2234: no country's history names the technologies the later stages give public health, reach and early
+        safety, so they reach no 1836 figure. vanilla_parsed holds the country files only; vanilla's starting tiers
+        (00_starting_inventions.txt) grant none of them either (checked by hand, 2026-12-02)."""
+        techs = H.PH_TECHS | H.EARLY_SAFE | {"modern_vaccines"}
+        text = json.dumps(json.loads((ROOT / "vanilla_parsed/history/countries.json").read_text(encoding="utf-8")))
+        for path in (ROOT / "common/history").rglob("*.txt"):
+            text += path.read_text(encoding="utf-8-sig")
+        self.assertRegex(text, r"\brailways\b")  # the files do name the techs countries start with
+        for t in sorted(techs):
+            self.assertNotRegex(text, r"\b%s\b" % t, t)
+
     def test_augmentation_reaches_only_as_far_as_access(self):
         """Phase 2 step 4 (owner: it doesn't help you that artificial hearts exist if you don't have access to them):
         augmentation's chronic treatment acts through health-care access, so with no health system (access at its
@@ -1212,6 +1279,41 @@ class TestFidelity(unittest.TestCase):
         self.assertEqual((own.mods[work], own.mods[ext]), (0.5, 0.1))
         self.assertTrue(set(H.SAFETY_VARS) <= set(H.FIDELITY_VARS))
 
+    def test_public_health_comes_from_the_step_where_it_stored_it(self):
+        """#2234: a step's stored te_dg_ph replaces the target; a census whose step stored none keeps the input's."""
+        inp = M.Inputs(sol=40.0, literacy=1.0, public_health=0.2)
+        got = dict(self.STORED)
+        self.assertEqual(H.census_inputs(inp, got).public_health, 0.2)
+        got["te_dg_ph"] = 0.35
+        self.assertEqual(H.census_inputs(inp, got).public_health, 0.35)
+        self.assertIn("te_dg_ph", H.FIDELITY_VARS)
+
+    def test_reach_comes_from_the_step_where_it_stored_it(self):
+        """#2234 stage 3: a step stores reach as the type x its literacy; census_inputs reads the type back, so the
+        model's reach is the stored figure. A census whose step stored none keeps the owner's type."""
+        inp = M.Inputs(sol=12.0, literacy=0.5, mods={P.REACH_TYPE: 0.25})
+        got = dict(self.STORED)
+        self.assertAlmostEqual(M.reach(H.census_inputs(inp, got)), 0.125)
+        got.update(te_dg_in_reach=0.18, te_dg_in_lit=0.6)
+        self.assertAlmostEqual(M.reach(dataclasses.replace(H.census_inputs(inp, got), literacy=0.6)), 0.18)
+        got.update(te_dg_in_reach=0.0, te_dg_in_lit=0.0)
+        self.assertEqual(H.census_inputs(inp, got).mods[P.REACH_TYPE], 0.0)
+        self.assertIn("te_dg_in_reach", H.FIDELITY_VARS)
+
+    def test_fidelity_runs_on_the_stored_public_health(self):
+        """#2234: fidelity's model reads the step's te_dg_ph, and a census from before #2234 (none stored) had no
+        public-health factor, whatever the state's technologies now give."""
+        inp = M.Inputs(sol=self.GAME_SOL, literacy=self.GAME_LIT, turmoil=0.5, public_health=0.3,
+                       medicine={"access": 0.45, "infection": 0.2, "maternal": 0.3, "chronic": 0.0})
+        path = self.save(False, M.cause_multipliers(inp)["infection"], extra=self.STORED + (("te_dg_ph", 0.3),))
+        (_t, _s, _p, pairs, _sol, _lit), = H.fidelity_rows(path, DM.load_carriers())
+        self.assertAlmostEqual(pairs["infection"][0] / pairs["infection"][1], 1.0, places=4)
+        before = dataclasses.replace(inp, public_health=0.0)
+        path = self.save(False, M.cause_multipliers(before)["infection"], extra=self.STORED)
+        with unittest.mock.patch.object(M, "public_health_target", return_value=0.5):
+            (_t, _s, _p, pairs, _sol, _lit), = H.fidelity_rows(path, DM.load_carriers())
+        self.assertAlmostEqual(pairs["infection"][0] / pairs["infection"][1], 1.0, places=4)
+
     STEP_SOL, STEP_LIT = 12.0, 0.6   # the step's stored SoL and literacy, where a later walk moved the walk's
 
     def step_infection(self, sol, literacy):
@@ -1330,9 +1432,20 @@ class TestLag(unittest.TestCase):
         cls.rows = H.lag_rows()
 
     def test_every_scenario_starts_a_whole_gap_behind_and_closes(self):
+        """A whole gap behind at first, less reach's share where reach changes (#2234 stage 3): reach is the step's
+        input, Modern Vaccines' line x literacy, and reaches at once what treatment the state already has; the
+        treatment itself drifts. The 1940s' share is under a hundredth of its gap."""
+        carriers = DM.load_carriers()
+        kws = {label: (b, a) for label, b, a in H.LAG_SCENARIOS}
         for label, rate, before, target, behind in self.rows:
             with self.subTest(label):
-                self.assertAlmostEqual(behind[0], target - before, places=6)
+                b, a = kws[label]
+                at_once = (target - before) - behind[0]
+                if M.reach(H.scenario_inputs(carriers, **b)) == M.reach(H.scenario_inputs(carriers, **a)):
+                    self.assertAlmostEqual(at_once, 0.0, places=6)
+                else:
+                    self.assertGreater(at_once, 0.0)
+                    self.assertLess(at_once, 0.02 * (target - before))
                 years = sorted(behind)
                 self.assertTrue(all(behind[a] >= behind[b] - 1e-9 for a, b in zip(years, years[1:])), "never widens")
                 self.assertGreaterEqual(behind[0], 0.0)

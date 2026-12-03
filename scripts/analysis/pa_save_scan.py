@@ -29,7 +29,8 @@ and how long they have waited, then a line for each country holding two or more 
 chassis S4's review: the mirror is keyed by type, so such a type must never be hosted), the types the host can hold
 (the checkout's te_pa_gen_ma_listed_<type>; expect none) apart from the keyed and excluded ones (a culture or a
 religion picked for each movement, or a cultural or religious type); --json writes the same as the extract's
-movement_types_held_twice. With --tag, that country's movement actors a row each. --movements-csv OUT writes
+movement_types_held_twice; and the organizations (A1a): how many, by stage, their militancy and those in an
+uprising. With --tag, that country's movement actors a row each, with an organization's stage and militancy. --movements-csv OUT writes
 every movement actor of every input, a row each (the input's label, movement id, owner tag, movement type, then every
 te_pa_ variable any of them holds). An extract written before 2026-12-01 holds no movements and reads none.
 
@@ -68,7 +69,10 @@ BINARY LAYOUT (on top of save_country_probe.py's, whose decoder this uses; read 
                                                 0x00db = { 0x00e1 = "<movement type>" } 0x0555 = { <variables> } ... } } }
              Read on a 1.15.3 autosave of 2026-12-01 (the actor chassis S4): the record's identity block holds its
              type as a reference's does (0x00db, 0x00e1); characters (0x06e3), pops (0x3160), ideology (0x2a0e) and
-             the rest are not read.
+             the rest are not read. Not read either, found for #2302 (2026-12-02, 1.15.3): vanilla's suppression and
+             promotion is 0x4efe = <token>, the text save's managed_status=suppressed|promoted, absent when neither;
+             token 20221 is read as suppressed and 12220 as promoted, inferred from the types holding each (anarchist,
+             fascist and anti-communist movements nearly all hold 20221, religious majorities only 12220).
   globals    the gamestate's first 0x0555 block, at depth 0 in its head after the counters (2.5 KB in, on the 1882
              save: 607 globals, the same first names in the same order as the plain-text save's top-level
              variables). Looked for in the first 64 KB only, and read only when the braces counted from the start
@@ -732,9 +736,13 @@ def readings(data, gen_version=None, ends=None):
         put(f"{name}: unpaid / above its ceiling, last quarter",
             f"{sum(v.get(f'te_pa_{h}_st', 0) == 1 for v in held)} / {sum(v.get(f'te_pa_{h}_st', 0) == 2 for v in held)}")
     put("Monopoly charters", pct(sum(v.get("te_pa_charter", 0) == 1 for v in V), n))
-    put("Secret holdings (cartel or regulator the state doesn't know of)",
-        str(sum((v.get("te_pa_cartel", 0) > 0 and v.get("te_pa_cartel_known", 0) != 1)
-                + (v.get("te_pa_reg", 0) > 0 and v.get("te_pa_reg_known", 0) != 1) for v in V)))
+    # pa7: a cartel is always known; what it can lack is proof (te_pa_cartel_proven; a save from before pa7 holds the
+    # same mark as te_pa_cartel_known, which the scan reads in its place).
+    put("Unproven cartels (no suit can be brought yet)",
+        str(sum(v.get("te_pa_cartel", 0) > 0 and v.get("te_pa_cartel_proven", v.get("te_pa_cartel_known", 0)) != 1
+                for v in V)))
+    put("Secret regulators (captured, the state doesn't know)",
+        str(sum(v.get("te_pa_reg", 0) > 0 and v.get("te_pa_reg_known", 0) != 1 for v in V)))
     share = [v.get("te_pa_share", 0) for v in V]
     put("Sector share 0.4 or more / exactly 1",
         f"{pct(sum(x >= 0.4 for x in share), n)} / {pct(sum(x >= 0.9995 for x in share), n)}")
@@ -819,14 +827,17 @@ def readings_table(columns, gen_version=None):
 
 
 def holding_cell(v, h):
-    """A holding's strength, `/ceiling` when it has one, `*` while the state doesn't know of it; '-' with none."""
+    """A holding's strength, `/ceiling` when it has one, `*` for a cartel the state cannot prove or a regulator it
+    doesn't know of; '-' with none."""
     s = v.get(f"te_pa_{h}", 0)
     if s <= 0:
         return "-"
     cell = f"{s:.0f}"
     if f"te_pa_{h}_ceil" in v:
         cell += f"/{v[f'te_pa_{h}_ceil']:.0f}"
-    if h in ("cartel", "reg") and v.get(f"te_pa_{h}_known", 0) != 1:
+    if h == "cartel" and v.get("te_pa_cartel_proven", v.get("te_pa_cartel_known", 0)) != 1:
+        cell += "*"
+    if h == "reg" and v.get("te_pa_reg_known", 0) != 1:
         cell += "*"
     return cell
 
@@ -940,6 +951,10 @@ def movement_readings(data, hostable=None):
     postures = collections.Counter(int(v.get("te_pa_posture", 0)) for _, v in actors)
     waiting = waiting_mirrors(data)
     twice = types_held_twice(data, hostable_types() if hostable is None else hostable)
+    # Organizations (A1a, the organizations design § 6): the movement actors with a stage, by stage, their militancy
+    # and those in their movement's uprising.
+    orgs = [v for _, v in actors if "te_pa_stage" in v]
+    stages = collections.Counter(int(v["te_pa_stage"]) for v in orgs)
     rows = [
         ("Date", data.get("date", "?")),
         ("Political movements (with a record)", f"{len(every)} ({n})"),
@@ -963,6 +978,10 @@ def movement_readings(data, hostable=None):
         ("Months waited", quartiles([w for _, _, w in waiting if w is not None])),
         ("Types held twice in a country (hostable / keyed or excluded)",
          " / ".join(str(len(v)) for v in twice.values())),
+        ("Organizations (a stage)", str(len(orgs))),
+        ("Stage (Moderate / Militant / Underground / Armed)", " / ".join(str(stages.get(k, 0)) for k in (1, 2, 3, 4))),
+        ("Militancy", quartiles([v.get("te_pa_mil", 0) for v in orgs])),
+        ("In their movement's uprising", str(sum(1 for v in orgs if v.get("te_pa_org_cw") == 1))),
     ]
     return rows
 
@@ -976,7 +995,9 @@ def movements_table(columns):
 
 
 MA_HEADER = ["movement", "id", "turns", "support", "cond", "posture", "voice", "funds", "dues_y", "conn", "stand", "fv",
-             "born"]
+             "born", "stage", "mil"]
+# An organization's stage by number (the organizations design § 8.2).
+ORG_STAGES = {1: "Moderate", 2: "Militant", 3: "Underground", 4: "Armed"}
 
 
 def movement_rows(data, tag):
@@ -991,6 +1012,8 @@ def movement_rows(data, tag):
             fmt(v.get("te_pa_funds", 0)), fmt(v.get("te_pa_inc_dues_y", 0)), f"{v.get('te_pa_conn', 0):.1f}",
             f"{v.get('te_pa_stand', 50):.1f}", f"{v.get('te_pa_fv', 0):.0f}",
             f"{v['te_pa_ma_born']:.0f}" if "te_pa_ma_born" in v else "-",
+            ORG_STAGES.get(int(v["te_pa_stage"]), "?") if "te_pa_stage" in v else "-",
+            f"{v['te_pa_mil']:.1f}" if "te_pa_mil" in v else "-",
         ])
     return rows
 
@@ -1052,7 +1075,7 @@ def main(argv=None):
             print(f"WARNING ({label}): {w}")
     for tag in args.tag:
         for label, data in columns:
-            print(f"\n{tag} in {label} ({data.get('date', '?')}); strength/ceiling, * a holding the state doesn't know of")
+            print(f"\n{tag} in {label} ({data.get('date', '?')}); strength/ceiling, * an unproven cartel or a secret regulator")
             rows = firm_rows(data, tag, goods)
             print(table(FIRM_HEADER, rows) if rows else "no firms")
     if args.movements:

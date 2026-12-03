@@ -40,7 +40,13 @@
 #   340  is organized (S4's attach)          341  re-forms (S4's attach, from its country's mirror)
 #   342  disbands, and its organization waits (S4's suspend)
 #   343  is weakening (te_pa_ma_turn: its condition turns to -1)
-#   344  has a new voice (te_pa_ma_turn; target: the character)
+#   344  has a new voice: reserved, no longer written (its lines crowded the firms' out of the ledger, the soak of
+#        2026-12-02); its text stays for lines an older save holds
+# The organizations' (the organizations design § 21.20: 360 to 499; A1a's, te_pa_org_effects.txt), written after the
+# organization's name (te_pa_l_oname), each stage line with its militancy (size) and reason (te_pa_l_why):
+#   360  grows militant           361  goes underground          362  takes up arms
+#   363  lays down its arms       364  comes out of hiding       365  returns to moderation
+#   366  joins its movement's uprising   367  is defeated in the uprising   368  takes power with the uprising
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),
@@ -87,6 +93,12 @@ te_pa_ledger_add = {
 				if = {
 					limit = { scope:te_pa_l_actor ?= { te_pa_is_ma = yes } }
 					set_variable = { name = te_pa_l_akind value = 2 }
+				}
+				# Organizations A1a (§ 21.13): an organization's line carries its name's pieces, so it renders after its
+				# movement is gone (te_pa_org_ledger_fields).
+				if = {
+					limit = { scope:te_pa_l_actor ?= { has_variable = te_pa_org_name } }
+					te_pa_org_ledger_fields = yes
 				}
 				if = {
 					limit = { exists = scope:te_pa_l_target }
@@ -157,6 +169,9 @@ te_pa_ledger_add_replacing = {
 			variable = te_pa_ledger
 			limit = {
 				has_tag = te_pa_ledger
+				# a line whose actor has gone is never compared (the engine logs a reference to a deleted object compared:
+				# an organization's campaign lines, 43 and 44 since organizations A2a, outlive its disbanded movement)
+				NOT = { has_variable = te_pa_l_gone }
 				var:te_pa_l_verb ?= $VERB$
 				var:te_pa_l_known ?= $KNOWN$
 				# a line of the actor's own kind alone (te_pa_l_akind 2 a movement actor's, unset a firm's; the chassis S3):
@@ -172,7 +187,6 @@ te_pa_ledger_add_replacing = {
 					}
 				}
 				var:te_pa_l_actor ?= scope:te_pa_l_actor
-				NOT = { has_variable = te_pa_l_gone }
 				OR = {
 					AND = {
 						exists = scope:te_pa_l_target

@@ -127,17 +127,22 @@ sr_combat_at = {
 #      strength before (sr_bt_before);
 #   2. at Earth, the ground-to-orbit batteries fire once (§ 2.5);
 #   3. the strength each unit brings (the break's measure) and each power's
-#      totals; an AI sets Engage or Avoid by its side's win test (§§ 2.7, 5.3);
+#      totals; an AI sets Engage or Avoid by its side's win test (§§ 2.7, 5.3),
+#      and Pursue on a clear win (§ 6);
 #   4. the battle (§ 2.4): steps of the square law per unit, each unit's fire
 #      shared among the hostile units it is paired with (sr_bt_paired) by their
 #      strength, until no pair is left or sr_bt_max_steps; a unit breaks once
-#      it keeps no more than its stance's share of what it brought, or is
-#      destroyed below sr_fl_minimum_strength, and drops out (the battlestation
-#      and a fleet fighting to the last never break);
-#   5. the broken fleets leave for the nearest dock they may, never the one
-#      they are at (sr_fl_retreat_at, § 5.2);
+#      it keeps no more than its stance's share of what it brought (the
+#      battlestation and a fleet fighting to the last never break), or is
+#      destroyed below sr_fl_minimum_strength and drops out. A broken fleet
+#      stays in as a target for a strictly faster enemy fleet that pursues
+#      (§ 6: Pursue on, engaging, not broken), firing back at sr_bt_pursued_fire
+#      of its fire, until it is destroyed (run down), its pursuers break or
+#      leave, or the ceiling;
+#   5. the broken fleets left leave for the nearest dock they may, never the
+#      one they are at (sr_fl_retreat_at, § 5.2);
 #   6. the records: war support, the report (.101), the location's battle
-#      stamp, debris at Earth, the self-check; everything cleared, and the
+#      stamp, debris at Earth, the self-checks; everything cleared, and the
 #      location records rebuilt.
 # A unit is a slot 1-9 or bs; the passes that read only its battle figures go
 # through sr_bt_each_unit, the ones that read or cut a fleet through
@@ -188,6 +193,8 @@ sr_battle_run = {
 	set_local_variable = { name = sr_bt_kinetic value = 0 }
 	set_local_variable = { name = sr_bt_ends value = 0 }
 	set_local_variable = { name = sr_bt_steps value = 0 }
+	# Broken fleets destroyed in pursuit (§ 6), for the self-check.
+	set_local_variable = { name = sr_bt_run_down value = 0 }
 	# 1. The units.
 	every_in_global_list = {
 		variable = sr_fleet_powers
@@ -307,6 +314,7 @@ sr_battle_run = {
 		te_debris_add = { LOW = local_var:sr_cb_debris_low HIGH = 0 }
 	}
 	sr_bt_self_check = { CODE = $CODE$ }
+	sr_bt_pursuit_check = { CODE = $CODE$ }
 	every_in_global_list = {
 		variable = sr_fleet_powers
 		limit = { has_variable = sr_bt_before }
@@ -341,9 +349,10 @@ sr_bt_each_unit = {
 
 # 1. Slot N at the location (local_var:sr_cb_code), not all but destroyed,
 # joins: its pace, tied or not, whether it engages (every stance but Avoid),
-# and the share of what it brings it keeps before it breaks (sr_fl_<n>_bt_keep,
+# the share of what it brings it keeps before it breaks (sr_fl_<n>_bt_keep,
 # 2026-11-25 design § 5.1): Engage, a new fleet's, half; Avoid and Hit and Run
-# three quarters; Fight to the Last none, so it never breaks.
+# three quarters; Fight to the Last none, so it never breaks; and whether it
+# pursues (§ 6, sr_fl_<n>_bt_pur).
 sr_fl_bt_setup_at = {
 	if = {
 		limit = {
@@ -364,8 +373,9 @@ sr_fl_bt_setup_at = {
 	}
 }
 
-# Slot N's stance into its battle figures: engaging or not, and the share it
-# keeps before it breaks (sr_fl_bt_setup_at; again after an AI's choice).
+# Slot N's stance and Pursue order into its battle figures: engaging or not,
+# the share it keeps before it breaks, and pursuing or not (sr_fl_bt_setup_at;
+# again after an AI's choice).
 sr_bt_set_stance = {
 	set_variable = { name = sr_fl_$N$_bt_eng value = 1 }
 	set_variable = { name = sr_fl_$N$_bt_keep value = { value = 1 subtract = sr_bt_break_share } }
@@ -382,10 +392,23 @@ sr_bt_set_stance = {
 		limit = { sr_fl_$N$_stance_value = 4 }
 		set_variable = { name = sr_fl_$N$_bt_keep value = 0 }
 	}
+	# Pursue (§ 6; the owner, 2026-12-02): an order of its own, off unless set
+	# (sr_fl_<n>_pursue). Only a fleet that engages pursues: Avoid seeks no
+	# fight, so its Pursue does nothing while it avoids. Whether it is fast
+	# enough to follow a broken enemy is the pair rule's, fleet by fleet.
+	set_variable = { name = sr_fl_$N$_bt_pur value = 0 }
+	if = {
+		limit = {
+			sr_fl_$N$_pursuing = yes
+			NOT = { sr_fl_$N$_stance_value = 1 }
+		}
+		set_variable = { name = sr_fl_$N$_bt_pur value = 1 }
+	}
 }
 
 # The Orbital Battlestation, at Earth, for its owner while its state is held
-# (design § 7.5): it always engages, is always tied, and is the slowest.
+# (design § 7.5): it always engages, is always tied, is the slowest, and
+# never pursues (§ 6).
 sr_bt_setup_bs = {
 	if = {
 		limit = { sr_battlestation_held = yes }
@@ -399,6 +422,7 @@ sr_bt_setup_bs = {
 			set_variable = { name = sr_fl_bs_bt_pace value = 0 }
 			set_variable = { name = sr_fl_bs_bt_eng value = 1 }
 			set_variable = { name = sr_fl_bs_bt_tied value = 1 }
+			set_variable = { name = sr_fl_bs_bt_pur value = 0 }
 			change_variable = { name = sr_bt_before add = var:sr_battlestation_strength }
 			change_local_variable = { name = sr_bt_units add = 1 }
 		}
@@ -527,7 +551,11 @@ sr_bt_ready_bs = {
 # peace with it and at war with a power there at war with it, whatever their
 # stances (a player's Avoid can still be caught). Battlestations count. The
 # stance is its fleets' own, kept after the battle: Engage or Avoid; the AI
-# leaves Hit and Run and Fight to the Last to players.
+# leaves Hit and Run and Fight to the Last to players. It also sets Pursue
+# (§ 6): on where the same products are a clear win, ours at least sr_fc_clear
+# times theirs (the forecast's clear win, sr_fc_judge's ratio), off otherwise;
+# whether a fleet is faster than a broken enemy is the pair rule's, fleet by
+# fleet (sr_bt_paired).
 sr_bt_ai_choose = {
 	save_temporary_scope_as = sr_bt_side
 	set_local_variable = { name = sr_bt_us_s value = var:sr_bt_s }
@@ -575,6 +603,17 @@ sr_bt_ai_choose = {
 		limit = { local_var:sr_bt_ours >= local_var:sr_bt_theirs }
 		set_local_variable = { name = sr_bt_ai_eng value = 1 }
 	}
+	set_local_variable = { name = sr_bt_ai_pur value = 0 }
+	if = {
+		limit = {
+			local_var:sr_bt_ours >= {
+				value = local_var:sr_bt_them_s
+				multiply = local_var:sr_bt_them_f
+				multiply = sr_fc_clear
+			}
+		}
+		set_local_variable = { name = sr_bt_ai_pur value = 1 }
+	}
 	sr_fl_each_slot = { DO = bt_ai }
 }
 
@@ -590,6 +629,14 @@ sr_fl_bt_ai_at = {
 		}
 		else = {
 			set_variable = { name = sr_fl_$N$_stance value = 1 }
+		}
+		if = {
+			limit = { local_var:sr_bt_ai_pur = 1 }
+			set_variable = { name = sr_fl_$N$_pursue value = yes }
+		}
+		else_if = {
+			limit = { has_variable = sr_fl_$N$_pursue }
+			remove_variable = sr_fl_$N$_pursue
 		}
 		sr_bt_set_stance = { N = $N$ }
 	}
@@ -665,6 +712,9 @@ sr_fl_bt_snap_at = {
 			value = {
 				value = sr_fl_$N$_fire_fleets
 				if = { limit = { has_variable = sr_bt_qr } multiply = var:sr_bt_qr }
+				# Broken, it fires only at a pursuer (sr_bt_paired), and at
+				# three-quarters (§ 6, sr_bt_pursued_fire): fleeing costs it fire.
+				if = { limit = { has_variable = sr_fl_$N$_bt_broke } multiply = sr_bt_pursued_fire }
 			}
 		}
 	}
@@ -683,6 +733,12 @@ sr_bt_me = {
 	set_local_variable = { name = sr_bt_my_eng value = var:sr_fl_$N$_bt_eng }
 	set_local_variable = { name = sr_bt_my_tied value = var:sr_fl_$N$_bt_tied }
 	set_local_variable = { name = sr_bt_my_pace value = var:sr_fl_$N$_bt_pace }
+	set_local_variable = { name = sr_bt_my_pur value = var:sr_fl_$N$_bt_pur }
+	set_local_variable = { name = sr_bt_my_broke value = 0 }
+	if = {
+		limit = { has_variable = sr_fl_$N$_bt_broke }
+		set_local_variable = { name = sr_bt_my_broke value = 1 }
+	}
 }
 
 sr_bt_engaged = {
@@ -750,10 +806,12 @@ sr_bt_add_fire = {
 	}
 }
 
-# Slot N's loss taken; destroyed below sr_fl_minimum_strength, or broken at
-# the share of what it brought its stance keeps (sr_fl_<n>_bt_keep; never at
-# Fight to the Last's none): either way out of the battle, a broken one marked
-# to leave (sr_fl_retreat_at).
+# Slot N's loss taken; destroyed below sr_fl_minimum_strength, out of the
+# battle; or broken at the share of what it brought its stance keeps
+# (sr_fl_<n>_bt_keep; never at Fight to the Last's none), marked to leave
+# (sr_fl_retreat_at). A broken fleet stays in the battle (§ 6): from the next
+# step it is paired only with a faster enemy that pursues it (sr_bt_paired),
+# and a step that finds none leaves it unpaired, so the battle ends without it.
 sr_fl_bt_apply_at = {
 	if = {
 		limit = {
@@ -769,16 +827,26 @@ sr_fl_bt_apply_at = {
 		if = {
 			limit = { sr_fl_$N$_strength < sr_fl_minimum_strength }
 			remove_variable = sr_fl_$N$_bt_in
-			change_local_variable = { name = sr_bt_ends add = 1 }
+			if = {
+				# Broken before and destroyed now: run down in pursuit (§ 6). It
+				# ended once already, when it broke, and is no longer to leave.
+				limit = { has_variable = sr_fl_$N$_bt_broke }
+				remove_variable = sr_fl_$N$_bt_broke
+				change_local_variable = { name = sr_bt_run_down add = 1 }
+			}
+			else = {
+				change_local_variable = { name = sr_bt_ends add = 1 }
+			}
 		}
 		else_if = {
 			limit = {
+				# A fleet already broken doesn't break again.
+				NOT = { has_variable = sr_fl_$N$_bt_broke }
 				sr_fl_$N$_strength <= {
 					value = var:sr_fl_$N$_bt_keep
 					multiply = var:sr_fl_$N$_bt_brought
 				}
 			}
-			remove_variable = sr_fl_$N$_bt_in
 			set_variable = { name = sr_fl_$N$_bt_broke value = yes }
 			change_local_variable = { name = sr_bt_ends add = 1 }
 		}
@@ -936,10 +1004,32 @@ sr_bt_self_check = {
 	}
 }
 
+# Global scope, after the battle (§ 6): TE_SELF_CHECK fleet_pursuit, once a
+# game, OK at the first battle in which a broken fleet was run down (destroyed
+# while a faster enemy pursued it) inside the step ceiling: a broken fleet stays
+# in the loop as a target and the steps go on until it is gone. A pursuit the
+# ceiling cuts short with real fire is fleet_battle's BROKEN (sr_fl_bt_left_at).
+sr_bt_pursuit_check = {
+	if = {
+		limit = {
+			local_var:sr_bt_run_down > 0
+			local_var:sr_bt_steps < sr_bt_max_steps
+			NOT = { has_global_variable = sr_bt_pursuit_logged }
+		}
+		set_global_variable = { name = sr_bt_pursuit_logged value = yes }
+		set_global_variable = { name = sr_bt_log_loc value = $CODE$ }
+		set_global_variable = { name = sr_bt_log_steps value = local_var:sr_bt_steps }
+		set_global_variable = { name = sr_bt_log_run_down value = local_var:sr_bt_run_down }
+		debug_log = "TE_SELF_CHECK OK fleet_pursuit location=[GetGlobalVariable('sr_bt_log_loc').GetValue|0] steps=[GetGlobalVariable('sr_bt_log_steps').GetValue|0] run_down=[GetGlobalVariable('sr_bt_log_run_down').GetValue|0] (a broken fleet stayed in the battle as a faster pursuer's target and was destroyed inside the ceiling of sr_bt_max_steps; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
 # A fleet still paired at the ceiling that could have broken (the
 # battlestation and a fleet fighting to the last never break, and two that
 # don't can grind on past the ceiling: review of #2069, design § 5.1), and a
-# fleet paired this step (sr_bt_step).
+# fleet paired this step (sr_bt_step). A broken fleet still pursued counts at
+# the fire it fires, three-quarters (sr_fl_bt_snap_at, § 6), so a pursuit cut
+# by the ceiling is BROKEN only where the fire on both sides is real.
 sr_fl_bt_left_at = {
 	if = {
 		limit = {
@@ -955,6 +1045,9 @@ sr_fl_bt_left_at = {
 sr_fl_bt_count_at = {
 	if = {
 		limit = {
+			# Still in: a fleet destroyed keeps the mark of the last step it was
+			# paired in, as sr_bt_engaged sets it only for a unit in the battle.
+			has_variable = sr_fl_$N$_bt_in
 			has_variable = sr_fl_$N$_bt_p
 			var:sr_fl_$N$_bt_p = 1
 		}
@@ -980,6 +1073,7 @@ sr_bt_end_bs = {
 	if = { limit = { has_variable = sr_fl_bs_bt_pace } remove_variable = sr_fl_bs_bt_pace }
 	if = { limit = { has_variable = sr_fl_bs_bt_eng } remove_variable = sr_fl_bs_bt_eng }
 	if = { limit = { has_variable = sr_fl_bs_bt_tied } remove_variable = sr_fl_bs_bt_tied }
+	if = { limit = { has_variable = sr_fl_bs_bt_pur } remove_variable = sr_fl_bs_bt_pur }
 	if = { limit = { has_variable = sr_fl_bs_bt_brought } remove_variable = sr_fl_bs_bt_brought }
 	if = { limit = { has_variable = sr_fl_bs_bt_s } remove_variable = sr_fl_bs_bt_s }
 	if = { limit = { has_variable = sr_fl_bs_bt_f } remove_variable = sr_fl_bs_bt_f }
@@ -1026,6 +1120,20 @@ sr_fl_cycle_stance_at = {
 	}
 	else = {
 		set_variable = { name = sr_fl_$N$_stance value = 1 }
+	}
+}
+
+# Slot N's Pursue order (2026-11-25 design § 6; the owner, 2026-12-02): on
+# (sr_fl_<n>_pursue) or off, a new fleet's, turned over by the Fleets window's
+# toggle (sr_fleet_pursue_sgui). Kept apart from the stance, so a fleet set to
+# Avoid keeps it, doing nothing, for when it engages again.
+sr_fl_toggle_pursue_at = {
+	if = {
+		limit = { has_variable = sr_fl_$N$_pursue }
+		remove_variable = sr_fl_$N$_pursue
+	}
+	else = {
+		set_variable = { name = sr_fl_$N$_pursue value = yes }
 	}
 }
 

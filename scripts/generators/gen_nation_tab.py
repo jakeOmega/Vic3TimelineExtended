@@ -218,10 +218,13 @@ KEEP_IN_LIST = {
     "te_debug_*": "debug",
     "te_tp_*": "debug (the developer-only tax probes)",
     "te_demog_fast_*": "debug (the fast demographic clock)",
-    "te_pa_cartel_*": "Private Actors' cartels: a firm's, one modifier a firm type (two each, open and secret: 652, past "
-                      "a section's MAX_GROUP), named for the firm once it is open or exposed and Restricted Supply "
-                      "while it is secret, and each carrying its type's building throughput types, which no section's "
-                      "rows place; the Private Actors tab shows each firm's cartel, and All Modifiers the modifier",
+    "te_pa_cartel_*": "Private Actors' cartels: a firm's rents, one modifier a firm type (326, past a section's "
+                      "MAX_GROUP), each named for the firm and carrying Wealth Concentration; the Private Actors tab "
+                      "shows each firm's cartel, and All Modifiers the modifiers",
+    "te_pa_cut_*": "Private Actors' cartels: the cut on a building type, one modifier a building type a firm type "
+                   "lists (407, past a section's MAX_GROUP), each named for the building and carrying its "
+                   "throughput, which no section's rows place; the Private Actors tab shows each cartel's part on "
+                   "its firm's page, and All Modifiers the modifiers",
     "te_pa_lab_*": "Private Actors' laboratories: a firm's, one modifier a firm type (326, past a section's MAX_GROUP), "
                    "named for the firm and carrying its type's building throughput types, which no section's rows "
                    "place; the Private Actors tab shows each firm's laboratory and its yield, and All Modifiers the "
@@ -247,6 +250,19 @@ KEEP_IN_LIST = {
                               "letting its firms' monopoly charters stand under a law that forbids monopolies, which "
                               "the system's own monthly refresh adds and removes; the Private Actors ledger names the "
                               "firms, and All Modifiers the modifier",
+    # Private Actors' organizations (slice A1b): the country's costs of the state's actions against them, each set by
+    # the system's own monthly refresh (te_pa_osa_refresh) at a multiplier of its count or removed
+    "te_pa_org_violence": "Private Actors' organizations: Political Violence, the legitimacy a government loses for "
+                          "each of its organizations that attacked in the last year; the organizations' rows and the "
+                          "ledger name them, and All Modifiers the modifier",
+    "te_pa_osa_ban_legit": "Private Actors' organizations: the legitimacy the bans in force cost by the speech law; "
+                           "each banned organization's row and hover say so, and All Modifiers the modifier",
+    "te_pa_osa_sweep_auth": "Private Actors' organizations: the authority the Sweeps in progress cost; each swept "
+                            "organization's page gives the months left, and All Modifiers the modifier",
+    "te_pa_osa_em_auth": "Private Actors' organizations: Emergency Measures' authority while in force; an "
+                         "organization's page shows them in force, and All Modifiers the modifier",
+    "te_pa_osa_em_legit": "Private Actors' organizations: Emergency Measures' legitimacy under the freer speech laws "
+                          "while in force; an organization's page shows them in force, and All Modifiers the modifier",
     "sr_orbital_superiority": "a wartime edge from holding Earth orbit, refreshed monthly with the fleets there: it "
                               "belongs beside the anti-satellite strike's timed te_orbital_network_disrupted in "
                               "All Modifiers",
@@ -338,6 +354,16 @@ NOT_ON_COUNTRY = {
     # Private Actors' concessions abroad and their trading posts' colony growth, state modifiers from the state pulse
     # (Task 9).
     "te_pa_concession_*": "states", "te_pa_post_*": "states",
+    # Private Actors' organizations (slice A1b): a Rally's and a ban's backlash on the organization's movement, and
+    # Emergency Measures' approval on each group hostile to them
+    "te_pa_org_rally": "political movements", "te_pa_org_backlash": "political movements",
+    "te_pa_osa_em_ig": "interest groups",
+    # Private Actors' organizations (slice A2a): a Union's strike on the struck firm's seat, from the state pulse
+    "te_pa_org_strike": "states",
+    "te_pa_org_strike_secret": "states",
+    # Private Actors' organizations (slice B1): a March let through and the revulsion after a head of state's killing,
+    # on the organization's movement
+    "te_pa_org_march": "political movements", "te_pa_org_revulsion": "political movements",
     "te_reserve_cadre_*": "states",
     "resettlement_*_destination": "states", "resettlement_arrivals": "the destination's buildings",
     "resettlement_transit_deaths": "the destination's buildings", "resettlement_recruits": "states",

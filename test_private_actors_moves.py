@@ -143,6 +143,18 @@ class FrameTest(unittest.TestCase):
             "te_pa_move_answer_now": "te_pa_move_clear = yes",
             # Issue #2202: a charter undecided under a law that forbids monopolies; te_pa.5 marked out before it fires
             "te_pa_ch_monthly": "set_variable = { name = te_pa_ch_asked value = 1 }",
+            # Organizations A1b: the stage events read the organization saved before each fires (their trigger asks
+            # that it exists); they answer no move, so there is none to close
+            "te_pa_org_stage_notice": "save_scope_as = te_pa_org_ev_mv",
+            # Organizations A2b: an organization's petition clears the move before its event, as the firms' close; the
+            # talks' rounds read the organization saved before each fires (te_pa_org.10, .11), and answer no move
+            "te_pa_org_pt_close": "te_pa_move_clear = yes",
+            "te_pa_org_talks_gov": "save_scope_as = te_pa_org_ev_mv",
+            # Organizations B1: the March's month is stamped before its event (te_pa_org.20), so its test
+            # (te_pa_orgv_may_march) is closed; the regicide's events read the organization staged first (te_pa_org.30
+            # to .32), and answer no move
+            "te_pa_orgv_march_turn": "set_variable = { name = te_pa_org_march_month",
+            "te_pa_org_regicide_answer": "te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -609,8 +621,18 @@ class StateActionsTest(unittest.TestCase):
                 if re.search(r"\b(days|weeks|months|years) = |\bis_decaying\b", added):
                     timed.add(re.search(r"\bname = (\S+)", added).group(1))
         # the third pass's Favor's scandal is untimed, its end month a variable (the dynamic-modifier pattern)
+        # organizations A1b: the approval costs of Recognize, Ban, Offer Terms and Sweep on the hostile groups, and the
+        # legitimacy of a Sweep and of terms with an organization that attacked civilians (te_pa_osa_effects.txt)
         self.assertEqual(timed, {"te_pa_charter_resented", "te_pa_sa_backers", "te_pa_troops_unions",
-                                 "te_pa_troops_industrialists", "te_pa_bloodshed_blame"})
+                                 "te_pa_troops_industrialists", "te_pa_bloodshed_blame",
+                                 "te_pa_osa_recog_cost", "te_pa_osa_ban_cost", "te_pa_osa_terms_cost",
+                                 "te_pa_osa_sweep_cost", "te_pa_osa_sweep_legit", "te_pa_osa_terms_legit",
+                                 # organizations A2b: a Union's Sabotage at its target firm's seat (te_pa_orgv_effects.txt)
+                                 "te_pa_org_sabotaged",
+                                 # organizations B1: an Attack's and a Sabotage of infrastructure's marks on a state, the
+                                 # March's costs and the shock of a head of state killed (te_pa_orgv_b_effects.txt)
+                                 "te_pa_org_attacked", "te_pa_org_sabotaged_infra", "te_pa_org_march_policed",
+                                 "te_pa_org_march_forbidden", "te_pa_org_regicide_shock"})
         guarded = 0
         for name, body in bodies.items():
             for m in re.finditer(r"\bremove_modifier = (\S+)", body):
@@ -621,11 +643,16 @@ class StateActionsTest(unittest.TestCase):
         self.assertGreaterEqual(guarded, 10)
 
     def test_actions_on_a_holding_need_one_the_state_knows_of(self):
+        # pa7: a suit and a levy need a cartel the state can prove; a charter, which makes it lawful, any cartel
+        # (a cartel is always known).
         triggers = te_pa("common/scripted_triggers")
-        for name in ("te_pa_sa_suable", "te_pa_sa_can_levy", "te_pa_sa_can_charter"):
+        for name in ("te_pa_sa_suable", "te_pa_sa_can_levy"):
             keys = [k for k, _ in walk(triggers[name][1])]
-            self.assertIn("te_pa_holds_known_cartel", keys, name)
+            self.assertIn("te_pa_holds_proven_cartel", keys, name)
             self.assertNotIn("te_pa_holds_cartel", keys, name)
+        keys = [k for k, _ in walk(triggers["te_pa_sa_can_charter"][1])]
+        self.assertIn("te_pa_holds_cartel", keys)
+        self.assertNotIn("te_pa_holds_proven_cartel", keys)
 
     def test_the_inquiry_is_a_term_in_the_exposure_hook(self):
         hook = block("common/script_values/te_pa_trust_values.txt", "te_pa_expose_hook_value")
@@ -654,10 +681,17 @@ class AlertsTest(unittest.TestCase):
 
     def test_two_alerts_yellow_and_red(self):
         alerts = parse(ALERTS)
-        # Task 10's third, a move abroad shown to those it concerns (§ 12.2 rule 3)
-        self.assertEqual(set(alerts), {"te_pa_move_pending", "te_pa_move_due", "te_pa_move_abroad"})
+        # Task 10's third, a move abroad shown to those it concerns (§ 12.2 rule 3); organizations A1b's two (the
+        # organizations design § 16): one Armed (red), one gone underground in the last three months (yellow)
+        # organizations A2b's two, an organization's petition, yellow and red as the firms' (the alert's text names a
+        # firm, so the organization's petition has its own pair)
+        self.assertEqual(set(alerts), {"te_pa_move_pending", "te_pa_move_due", "te_pa_move_abroad",
+                                       "te_pa_org_armed", "te_pa_org_underground", "te_pa_org_pt_pending",
+                                       "te_pa_org_pt_due"})
         self.assertEqual(dict(items(alerts["te_pa_move_pending"][1]))["color"], "yellow")
         self.assertEqual(dict(items(alerts["te_pa_move_due"][1]))["color"], "red")
+        self.assertEqual(dict(items(alerts["te_pa_org_underground"][1]))["color"], "yellow")
+        self.assertEqual(dict(items(alerts["te_pa_org_armed"][1]))["color"], "red")
 
     def test_valid_reads_variables_only_and_walks_no_list(self):
         values = te_pa("common/script_values")
@@ -701,7 +735,9 @@ class AlertsTest(unittest.TestCase):
                 self.assertTrue(tracked or (ROOT / texture).is_file(), f"{texture} is not in the repository")
                 self.assertNotIn(texture, seen, "two alerts share one picture")
                 seen.add(texture)
-        self.assertEqual(len(seen), 3)
+        # the three moves' and organizations A1b's two (an organization under arms, one gone underground), and A2b's
+        # two (an organization's petition, pending and due)
+        self.assertEqual(len(seen), 7)
 
 
 class LedgerTest(unittest.TestCase):
@@ -737,7 +773,7 @@ class ReviewFixesTest(unittest.TestCase):
         self.assertIn("custom_tooltip = te_pa_answer_charter_moot_tt", grant)
         self.assertIn("name = te_pa_move_why value = 16", grant)
         grantable = block("common/scripted_triggers/te_pa_trust_triggers.txt", "te_pa_charter_grantable")
-        for needed in ("te_pa_holds_known_cartel = yes", "te_pa_cartel_banned = no",
+        for needed in ("te_pa_holds_cartel = yes", "te_pa_cartel_banned = no",
                        "NOT = { has_variable = te_pa_charter }"):
             self.assertIn(needed, grantable)
         self.assertIn("name = te_pa_move_why value = 16", block(self.TRUST, "te_pa_answer_suit_grant"))

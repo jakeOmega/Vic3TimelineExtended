@@ -928,8 +928,10 @@ class TabLayoutTest(unittest.TestCase):
     def test_sections_in_order(self):
         body = self.gui[self.gui.index("type te_nation_tab_sections"):]
         order = re.findall(r"^\t\t(te_nation_\w+) = \{\}", body, re.M)
-        self.assertEqual(order, ["te_nation_overview_panel"]
-                         + [f"te_nation_section_{s}" for s in gen.SECTIONS]
+        sections = [f"te_nation_section_{s}" for s in gen.SECTIONS]
+        # GDP by Good follows the Economy: a section with no modifiers, so none of the registry's (test_gdp_goods.py).
+        sections.insert(sections.index("te_nation_section_economy") + 1, "te_nation_section_gdp")
+        self.assertEqual(order, ["te_nation_overview_panel"] + sections
                          + ["te_nation_sources_panel", "te_nation_all_panel"])
         self.assertNotIn("te_nation_how_panel", self.gui)
 
@@ -948,17 +950,18 @@ class TabLayoutTest(unittest.TestCase):
         # International, Where These Come From, All Modifiers): it closes up on
         # their four gates only when all four hide, early in a game.
         assert_column_closes_with_its_sections(self, "te_nation_wide_sections", 3, column_3)
-        # balanced by height, in the tab's order (2026-11-24: 740, 800, 840 in a great power's 2032)
+        # balanced by height, in the tab's order (2026-11-24: 740, 800, 840 in a great power's 2032); GDP by Good
+        # (2026-12-02) follows the Economy, so it ends column 2 in the tab's order
         self.assertEqual(columns, [
             ["te_nation_overview_panel", "te_nation_section_governance"],
-            ["te_nation_section_society", "te_nation_section_economy"],
+            ["te_nation_section_society", "te_nation_section_economy", "te_nation_section_gdp"],
             column_3])
         # Full screen each heading is its column's 520, not the side panel's 554
         # (te_nation_header's te_nation_header_size), so two columns' headings
         # stand 30 apart instead of meeting across the gutter.
         wide = _type_body(self.gui, "te_nation_wide_sections")
         headed = [s for s in sum(columns, []) if "te_nation_header = {" in _type_body(self.gui, s)]
-        self.assertEqual(len(headed), 5)
+        self.assertEqual(len(headed), 6)
         for section in headed:
             with self.subTest(section=section):
                 self.assertRegex(wide, rf'{section} = \{{\s*blockoverride "te_nation_header_size" \{{\s*'

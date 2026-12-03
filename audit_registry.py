@@ -183,7 +183,6 @@ AUDITS: tuple[Audit, ...] = (
         "Unbalanced braces in a `common/` file (the engine drops the rest of the file), an `INJECT:` on "
         "an entity the mod itself defines or REPLACEs (it never applies), and two bare declarations of "
         "one top-level name (only one survives).",
-        ci=None,
         where="trailing on the `INJECT:<name>` line (brace and collision flags take none)",
         builds_mod_state=True,
     ),
@@ -280,6 +279,76 @@ AUDITS: tuple[Audit, ...] = (
              "`=` is read as a comparison only after the keys listed. The engine's names come from "
              "`docs/engine/triggers_summary.txt` and `event_targets_summary.txt`, vanilla's script values from "
              "`vanilla_parsed/`.",
+    ),
+    Audit(
+        "pa_identity_audit",
+        "The organizations' identity bar (Private Actors, the organizations design § 13.4): Organizations' verbs may "
+        "select by acceptance status; nothing may select by a named culture or religion. In the organizations' "
+        "script and what it reaches (calls followed with their arguments, into vanilla's scripted effects, triggers "
+        "and script values through `vanilla_parsed/` too, the events it fires, and the entities it starts: a journal "
+        "entry, a decree, a trait, an amendment, a building): a `cu:` or `rel:` literal, a culture, religion or "
+        "discrimination trait key as a value or a key, a people named through a country (`c:JAP`), a `$CULTURE$` or "
+        "`$RELIGION$` parameter, a culture or religion stored other than from the pop being iterated, as the slot "
+        "key `te_pa_mai<n>_who` from the movement's own, or as a display copy for a ledger line's or a row's text "
+        "(`te_pa_l_who`, `te_pa_r_who`), a display copy read by any script but the customizable localization, or a "
+        "call from anywhere in the mod that hands one of its definitions a culture or religion; in a state action, "
+        "any culture, religion, homeland or acceptance reading "
+        "or argument, an effect that moves, kills or converts pops, a change of a law of a group that acts by kind "
+        "of people (citizenship, church and state, slavery, and every group one of whose laws' modifiers or script "
+        "act by kind), or a modifier added, removed or carried by an entity it starts whose lines act by kind of "
+        "people (acceptance, assimilation, conversion, a status, the enslaved, a people's movement, a culture's or a "
+        "religion's own); in a verb and every other of the organizations' own effects, an identity argument outside "
+        "an iterator over pops by acceptance against te_pa_org_victim_line or te_pa_org_accepted_line or not the "
+        "iterated pop's own, a removal of pops outside such an iterator below te_pa_org_victim_line, a mass "
+        "migration, the people an act reaches chosen by anything but standing and the pop's own identity (the "
+        "movement's people, a religion, a homeland, a trait, in a limit above the act or a scripted trigger it "
+        "calls; a removal so held whatever its arguments), a conversion, enslavement or acceptance change, a "
+        "selection by a people held in a saved scope or a variable, a culture or religion read that is not its own "
+        "movement's (`c_people`: only in a list of forms: `scope:te_pa_org_mv` or `scope:te_pa_orgv_mv` as a "
+        "test's value or a block of tests, the voice `scope:te_pa_exec_now` in a block of `is_primary_culture_of`, "
+        "its own scope or a walked organization's only compared with the slot key or the iterated pop's own, the "
+        "iterated pop's own choosing a country, a list's element or its own organization), one of those names "
+        "filled from anything but the acting organization (`c_fill`), a law of a group that acts "
+        "by kind, or a modifier that acts by kind; and either line past its "
+        "bound or not a plain number. It fails closed on what it cannot read: an event the mod does not define "
+        "(`v_unresolved`, the snapshot holds no events), a call that names nothing the mod, the snapshot or the "
+        "engine has (an event's, a button's or a journal entry's own fields are not calls), an entity nothing "
+        "defines or named through a scope, and a modifier name no static modifier has "
+        "(`m_unresolved`). A flag in vanilla's text names the mod's call site. Target the organization (its "
+        "holdings, leaders, Funds, legal standing), never the kind of people. No comment in script suppresses a "
+        "flag: one the owner has allowed is listed in the module's `OWNER_ALLOWED` (its definition, rule, file and a "
+        "phrase of it, the reason, the owner's decision it rests on, the date and the owner's words quoted), the "
+        "report prints the list, and an entry that lacks a field, rests on no decision of the owner's or matches no "
+        "live flag fails. A journal entry, scripted button or progress bar an action starts is read whole (its "
+        "conditions, outcomes, `current_value`, `is_progressing`, its button and bar, "
+        "`scaling_modifiers_while_active`). A state action's read of its own organization's people that decides only "
+        "its availability or price flags like any other: the owner allowed it (2026-12-02), and the coordinator "
+        "lists such a flag, after reading it against the module's checklist, resting on `availability_or_price`; a "
+        "builder never adds an entry.",
+        note="The owner's bar (2026-12-01): an action may target the organization, even tyrannically, but not the "
+             "kind of people. A read of identity in a trigger or a value is allowed outside a state action. "
+             "`test_pa_identity_audit.py` holds a fixture of each forbidden and each allowed form, and each evasion "
+             "its two reviews found. Since #2258 it walks into vanilla through the committed snapshot (no game "
+             "install), reads each static modifier a state action or the organizations' own script adds or removes "
+             "against `acts_by_kind` (its words, statuses and families, and the types left out and why, are in the "
+             "module), and walks on from every call of a root made outside the organizations' script with that "
+             "call's arguments. It follows calls, not data: a variable, flag or list the organizations' script sets "
+             "that a system outside its reach reads to act by kind, and a neutral-named script-only modifier type the "
+             "mod's script reads elsewhere, are for review (the module's docstring lists what is not caught). The "
+             "reviewed list is the owner's word (2026-12-02): \"The false positives aren't terrible if we can mark "
+             "them as reviewed, so rare over-firing is not a problem, but if it is tuned to what we have but over "
+             "fires on many new cases, we'll start ignoring it by habit, and then it is no longer useful.\" Its "
+             "over-firing check that day: 40 legitimate cases of the next slices laid on the organizations' script, "
+             "3 flagged, each the audit's fault and fixed (a display copy of the people's name, and an event's, a "
+             "button's and a journal entry's own fields read as calls); the test pins their forms. Availability and "
+             "price: decided by the owner, 2026-12-02 (asked whether a government action may read an organization's "
+             "own people when deciding only its availability or price, and never whom it affects: \"I think this is "
+             "fair to allow, I think.\"); held by the reviewed list since the coordinator's decision of the same "
+             "day, not by a rule: two break-it reviews of a rule for it (#2277) found 34 of 64 and then 63 of 67 "
+             "forbidden forms passing. The rule is kept on the branch `pa7-audit-avail-rule`; the reviews' forms are "
+             "test data (`test_fixtures/pa_identity/review_forms.json`), none of which the audit lets pass. Since "
+             "#2287 a verb's \"own movement\" is checked, not assumed: the test pins the trusted names and every "
+             "name the organizations' definitions save at an actor's scope, so a new name is added on purpose.",
     ),
     Audit(
         "change_variable_init_audit",
@@ -729,7 +798,7 @@ PROSE_FIGURES: tuple[Figure, ...] = (
     Figure("The other {N} build one.",
            lambda _: (len(_ci_builders()),),
            "CI audits whose `builds_mod_state` is True"),
-    Figure("The other {N} post-load audits stay out of CI.",
+    Figure("The post-load audits CI leaves out come to {N}:",
            lambda _: (len(_out_of_ci()),),
            "post-load audits with no CI command"),
     Figure("the {N} offline audit CLIs (all in CI)",
@@ -753,7 +822,7 @@ PROSE_NAMES: tuple[Names, ...] = (
     Names("CI-only audits (", ")", _ci_only, "the audits only CI runs"),
     Names("build one.", "Each prints its report", _ci_builders,
           "the CI audits whose `builds_mod_state` is True", exact=False),
-    Names("post-load audits stay out of CI.", "(vanilla data, loc index)", _out_of_ci,
+    Names("post-load audits CI leaves out come to", "(vanilla data, loc index)", _out_of_ci,
           "the post-load audits with no CI command"),
 )
 

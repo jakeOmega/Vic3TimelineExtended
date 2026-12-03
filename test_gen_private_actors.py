@@ -456,14 +456,19 @@ class MovementActorTest(unittest.TestCase):
 
     def test_hosted_reads_the_list_and_the_debug_switch_and_writes_no_empty_or(self):
         hosted = block(self.triggers, "te_pa_gen_ma_hosted")
-        self.assertEqual(cfg.MA_HOSTED, ())
-        self.assertIn("te_pa_ma_debug_on > 0", hosted)
+        # organizations A2b: the labor movement is hosted on main (the owner, 2026-12-02: "Let's do it!"), the debug
+        # switch's other types beside it
+        # slice B1: and the Vanguard or paramilitary's sixteen types
+        self.assertEqual(cfg.MA_HOSTED, ("movement_labor", *cfg.ORG_VANGUARD_B1))
+        listed = "".join(f"\t\tis_political_movement_type = {m}\n" for m in cfg.MA_HOSTED)
+        self.assertTrue(hosted.startswith("\n\tOR = {\n" + listed + "\t\tAND = {\n\t\t\tte_pa_ma_debug_on > 0\n\t\t\tOR = {\n"))
         self.assertNotRegex(hosted, r"OR = \{\s*\}")
-        with mock_hosted(("movement_labor",)):
+        # with nothing listed, the switch alone
+        with mock_hosted(()):
             text = gen.render_ma_triggers(self.plan)
         body = block(text, "te_pa_gen_ma_hosted")
-        self.assertRegex(body, r"^\n\tOR = \{\n\t\tis_political_movement_type = movement_labor\n\t\tAND = \{\n"
-                               r"\t\t\tte_pa_ma_debug_on > 0\n\t\t\tOR = \{\n")
+        self.assertIn("te_pa_ma_debug_on > 0", body)
+        self.assertNotIn("\tOR = {\n\t\tis_political_movement_type = movement_labor\n\t\tAND", body)
         self.assertNotRegex(body, r"OR = \{\s*\}")
         # the switch is a hand-written value, 0 on main
         switch = (ROOT / "common/script_values/te_pa_ma_values.txt").read_text(encoding="utf-8-sig")
@@ -473,10 +478,11 @@ class MovementActorTest(unittest.TestCase):
         """The chassis S4's review: ma_revolution's BROKEN line for a loser that does not resolve is gated on the host
         being able to hold anything, by a trigger that costs nothing: the switch's compare while MA_HOSTED is empty,
         always once it names a type."""
-        self.assertEqual(block(self.triggers, "te_pa_gen_ma_any_hosted").split(), ["te_pa_ma_debug_on", ">", "0"])
-        with mock_hosted(("movement_labor",)):
+        # organizations A2b: always on main, which hosts the labor movement; the switch's compare with nothing listed
+        self.assertEqual(block(self.triggers, "te_pa_gen_ma_any_hosted").split(), ["always", "=", "yes"])
+        with mock_hosted(()):
             text = gen.render_ma_triggers(self.plan)
-        self.assertEqual(block(text, "te_pa_gen_ma_any_hosted").split(), ["always", "=", "yes"])
+        self.assertEqual(block(text, "te_pa_gen_ma_any_hosted").split(), ["te_pa_ma_debug_on", ">", "0"])
         repair = block(read("common/scripted_effects/te_pa_core_effects.txt"), "te_pa_repair_after_civil_war")
         broken = re.search(r"if = \{\s*limit = \{\s*var:te_cw_rebels_won \?= 1\s*NOT = \{ exists = scope:te_cw_loser \}\s*"
                            r"te_pa_gen_ma_any_hosted = yes\s*NOT = \{ has_global_variable = te_pa_sc_ma_rev_done \}\s*\}\s*"

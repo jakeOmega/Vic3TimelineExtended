@@ -631,6 +631,10 @@
   "en": "With the economy faltering and order books thin, the [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have asked for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] exempting the nation's leading companies from antitrust action. Only firms of real size, their spokesmen say, can hold their own against foreign competitors in hard times. Small proprietors point out that hard times are when large firms swallow small ones.",
   "de": "Da die Wirtschaft ins Stocken geraten ist und die Auftragsbücher dünn sind, haben [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] einen [concept_amendment] zu [SCOPE.sLaw('petition_law').GetName] beantragt, der die führenden Unternehmen des Landes von kartellrechtlichen Maßnahmen ausnimmt. Nur Firmen von echter Größe, so ihre Sprecher, könnten sich in schweren Zeiten gegen ausländische Konkurrenten behaupten. Kleine Inhaber geben zu bedenken, dass große Firmen gerade in schweren Zeiten die kleinen verschlucken."
  },
+ "amendment_petition_events.4.d_firm": {
+  "en": "[SCOPE.sCompany('petition_firm').GetName], which holds the largest cartel in the country, has asked through the [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] exempting the nation's leading companies from antitrust action. Its directors say that only firms of real size can hold their own against foreign competitors. Small proprietors reply that the exemption would protect its cartel before any other company.",
+  "de": "[SCOPE.sCompany('petition_firm').GetName], das das größte Kartell des Landes hält, hat über die [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] einen Antrag auf [concept_amendment] zu [SCOPE.sLaw('petition_law').GetName] gestellt: Die führenden Unternehmen der Nation sollen von kartellrechtlichen Maßnahmen ausgenommen werden. Seine Direktoren sagen, nur Unternehmen von echter Größe könnten sich gegen ausländische Konkurrenten behaupten. Kleine Eigentümer entgegnen, die Ausnahme würde sein Kartell vor jedem anderen Unternehmen schützen."
+ },
  "amendment_petition_events.4.f": {
   "en": "\\\"You want me to tell the commission to leave the company alone,\\\" the official said.\\n\\n\\\"I want you to tell the commission what the company is. It employs nine thousand people. It buys from half the suppliers in the province. Its bonds sit in the vault of every savings bank in the country.\\\"\\n\\n\\\"All the more reason to watch it.\\\"\\n\\n\\\"Watch it by all means,\\\" the chairman said, rising and buttoning his coat. \\\"But if the commission breaks it up this year, the pieces will go cheap to whoever can buy them, and foreign firms have the money and we do not. I have brought the order books for the last three years. I will leave them with your secretary.\\\"",
   "de": "„Sie wollen, dass ich der Kommission sage, sie solle das Unternehmen in Ruhe lassen“, sagte der Beamte.\\n\\n„Ich will, dass Sie der Kommission sagen, was dieses Unternehmen ist. Es beschäftigt neuntausend Menschen. Es kauft bei der Hälfte der Zulieferer der Provinz. Seine Anleihen liegen im Tresor jeder Sparkasse des Landes.“\\n\\n„Ein Grund mehr, es im Auge zu behalten.“\\n\\n„Behalten Sie es ruhig im Auge“, sagte der Vorsitzende, stand auf und knöpfte seinen Mantel zu. „Aber wenn die Kommission es dieses Jahr zerschlägt, gehen die Stücke billig an den, der sie kaufen kann, und ausländische Firmen haben das Geld und wir nicht. Ich habe die Auftragsbücher der letzten drei Jahre mitgebracht. Ich lasse sie bei Ihrem Sekretär.“"
@@ -15631,6 +15635,10 @@
   "en": "Issue a strategic deterrent ultimatum.",
   "de": "Ein Ultimatum zur strategischen Abschreckung stellen"
  },
+ "nuclear_weapon_events.18.opt_a_back": {
+  "en": "Back the demand already made of them.",
+  "de": "Die bereits an sie gestellte Forderung unterstützen."
+ },
  "nuclear_weapon_events.18.opt_a_sabre": {
   "en": "Denounce their program and rattle the saber.",
   "de": "Ihr Programm verurteilen und mit dem Säbel rasseln"
@@ -23112,8 +23120,8 @@
   "de": "Die verlorene Generation"
  },
  "te_debug_demog.80.d": {
-  "en": "Fire one of the demographic event wave's ten events on our country now. Neither its condition nor its once-a-generation hold is checked, and firing it here sets no hold.",
-  "de": "Eines der zehn Ereignisse der demografischen Ereigniswelle jetzt in unserem Land auslösen. Weder seine Bedingung noch seine Sperre von einmal je Generation wird geprüft, und das Auslösen hier setzt keine Sperre."
+  "en": "Fire one of the demographic event wave's eleven events on our country now. Neither its condition nor its hold is checked, and firing it here sets no hold.",
+  "de": "Eines der elf Ereignisse der demografischen Ereigniswelle jetzt in unserem Land auslösen. Weder seine Bedingung noch seine Sperre wird geprüft, und das Auslösen hier setzt keine Sperre."
  },
  "te_debug_demog.80.d_opt": {
   "en": "The Graying of the Nation",
@@ -23146,6 +23154,10 @@
  "te_debug_demog.80.j": {
   "en": "The Last Generation?",
   "de": "Die letzte Generation?"
+ },
+ "te_debug_demog.80.k": {
+  "en": "A Report on Social Insurance",
+  "de": "Ein Bericht über die Sozialversicherung"
  },
  "te_debug_demog.80.t": {
   "en": "Demographic Events Test",
@@ -24739,6 +24751,42 @@
   "en": "The Last Generation?",
   "de": "Die letzte Generation?"
  },
+ "te_demog_wave.11.a": {
+  "en": "Insure every citizen at the state's expense.",
+  "de": "Jeden Bürger auf Staatskosten versichern."
+ },
+ "te_demog_wave.11.b": {
+  "en": "Leave the hospitals in private hands, and let families insure themselves.",
+  "de": "Die Krankenhäuser in privater Hand lassen und die Familien sich selbst versichern lassen."
+ },
+ "te_demog_wave.11.c": {
+  "en": "Thank the commission and file its report.",
+  "de": "Der Kommission danken und ihren Bericht ablegen."
+ },
+ "te_demog_wave.11.c.tt": {
+  "en": "A new report on social insurance can come no sooner than ten years from now.",
+  "de": "Ein neuer Bericht über die Sozialversicherung kann frühestens in zehn Jahren kommen."
+ },
+ "te_demog_wave.11.d": {
+  "en": "The commission we appointed to look into sickness among our people has reported. Infections that killed within days can now be cured, it writes, where a doctor is called in time and the family can pay for the drugs. Most of our families call one only when it is too late. It sets out two remedies: insurance run by the state for every citizen, or private hospitals paid through insurance that families buy for themselves.",
+  "de": "Die Kommission, die wir ernannt haben, um die Krankheiten unter unserem Volk zu untersuchen, hat Bericht erstattet. Infektionen, die binnen Tagen töteten, lassen sich nun heilen, schreibt sie, wo rechtzeitig ein Arzt gerufen wird und die Familie die Arzneien bezahlen kann. Die meisten unserer Familien rufen einen erst, wenn es zu spät ist. Sie nennt zwei Heilmittel: eine vom Staat geführte Versicherung für jeden Bürger oder private Krankenhäuser, bezahlt durch Versicherungen, die Familien selbst abschließen."
+ },
+ "te_demog_wave.11.d_behind": {
+  "en": "The commission we appointed to look into sickness among our people has set our census beside [SCOPE.sCountry('te_dg_hr_neighbour').GetName]'s. By our count, [SCOPE.sCountry('te_dg_hr_self').MakeScope.Var('te_dg_imr').GetValue|0] in every thousand of our infants die before their first birthday. In [SCOPE.sCountry('te_dg_hr_neighbour').GetName], [SCOPE.sCountry('te_dg_hr_neighbour').MakeScope.Var('te_dg_imr').GetValue|0] do. Infections that killed within days can now be cured, it writes, where a doctor is called in time and the family can pay for the drugs. It sets out two remedies: insurance run by the state for every citizen, or private hospitals paid through insurance that families buy for themselves.",
+  "de": "Die Kommission, die wir ernannt haben, um die Krankheiten unter unserem Volk zu untersuchen, hat unsere Volkszählung neben die [SCOPE.sCountry('te_dg_hr_neighbour').GetAltName('VON')] gelegt. Nach unserer Zählung sterben [SCOPE.sCountry('te_dg_hr_self').MakeScope.Var('te_dg_imr').GetValue|0] von tausend unserer Säuglinge vor ihrem ersten Geburtstag. [SCOPE.sCountry('te_dg_hr_neighbour').GetAltName('IN')|U] sind es [SCOPE.sCountry('te_dg_hr_neighbour').MakeScope.Var('te_dg_imr').GetValue|0]. Infektionen, die binnen Tagen töteten, lassen sich nun heilen, schreibt sie, wo rechtzeitig ein Arzt gerufen wird und die Familie die Arzneien bezahlen kann. Sie nennt zwei Heilmittel: eine vom Staat geführte Versicherung für jeden Bürger oder private Krankenhäuser, bezahlt durch Versicherungen, die Familien selbst abschließen."
+ },
+ "te_demog_wave.11.d_war": {
+  "en": "More than one in twenty of our men of fighting age died in the war that has just ended. A commission has reported on the health of the soldiers who came home and of their families. Infections that killed within days can now be cured, it writes, where a doctor is called in time and the family can pay for the drugs. It sets out two remedies: insurance run by the state for every citizen, or private hospitals paid through insurance that families buy for themselves.",
+  "de": "Mehr als jeder zwanzigste unserer Männer im kampffähigen Alter starb in dem Krieg, der gerade zu Ende gegangen ist. Eine Kommission hat über die Gesundheit der heimgekehrten Soldaten und ihrer Familien berichtet. Infektionen, die binnen Tagen töteten, lassen sich nun heilen, schreibt sie, wo rechtzeitig ein Arzt gerufen wird und die Familie die Arzneien bezahlen kann. Sie nennt zwei Heilmittel: eine vom Staat geführte Versicherung für jeden Bürger oder private Krankenhäuser, bezahlt durch Versicherungen, die Familien selbst abschließen."
+ },
+ "te_demog_wave.11.f": {
+  "en": "Remarks heard in the weeks after the commission's report was published.\\n\\n\\\"I see children who were ill for a week before anyone sent for me. By then the fever has done its work. A visit costs what a laborer earns in two days, so families wait.\\\"\\n\\n\\\"When our youngest had the fever, we pawned my mother's ring to pay for the medicine, and we are still paying the doctor.\\\"\\n\\n\\\"If the state pays every doctor, the money comes out of taxes, and the taxes come out of my wages. I want to see the commission's figure for what it will cost a man who is never ill.\\\"\\n\\n\\\"Our mutual aid society has paid its members' doctors for as long as our books go back. If everyone is to be insured, let people insure with societies like ours. We know our members, and we know which claims are honest.\\\"",
+  "de": "Äußerungen aus den Wochen nach der Veröffentlichung des Kommissionsberichts.\\n\\n„Ich sehe Kinder, die eine Woche krank waren, bevor jemand nach mir schickte. Dann hat das Fieber sein Werk getan. Ein Besuch kostet, was ein Arbeiter in zwei Tagen verdient, also warten die Familien.“\\n\\n„Als unser Jüngster das Fieber hatte, haben wir den Ring meiner Mutter versetzt, um die Medizin zu bezahlen, und den Arzt zahlen wir noch immer ab.“\\n\\n„Wenn der Staat jeden Arzt bezahlt, kommt das Geld aus Steuern, und die Steuern kommen aus meinem Lohn. Ich möchte die Zahl der Kommission sehen, was es einen Mann kostet, der nie krank ist.“\\n\\n„Unser Hilfsverein zahlt die Ärzte seiner Mitglieder, solange unsere Bücher zurückreichen. Wenn jeder versichert sein soll, dann lasst die Leute sich bei Vereinen wie unserem versichern. Wir kennen unsere Mitglieder, und wir wissen, welche Forderungen ehrlich sind.“"
+ },
+ "te_demog_wave.11.t": {
+  "en": "A Report on Social Insurance",
+  "de": "Ein Bericht über die Sozialversicherung"
+ },
  "te_demog_wave.2.a": {
   "en": "Homes fit for heroes.",
   "de": "Wohnungen, die Helden würdig sind."
@@ -25514,6 +25562,682 @@
  "te_orbital_debris.2.t": {
   "en": "Our Satellites Destroyed",
   "de": "Unsere Satelliten zerstört"
+ },
+ "te_pa.1.a": {
+  "en": "Grant it. The trade is theirs already in all but law.",
+  "de": "Gewähren. Das Geschäft gehört ihnen schon, nur dem Gesetz nach nicht."
+ },
+ "te_pa.1.b": {
+  "en": "We will neither grant it nor forbid what they do now.",
+  "de": "Wir werden es weder gewähren noch verbieten, was sie jetzt tun."
+ },
+ "te_pa.1.c": {
+  "en": "Refuse. No company holds a trade by right.",
+  "de": "Ablehnen. Kein Unternehmen hält ein Geschäft von Rechts wegen."
+ },
+ "te_pa.1.d": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government for a monopoly charter. Its cartel already holds back supply in its trade and sets the price. A charter would make the cartel lawful and permanent, and give the company alone the right to build in its main line of business. Shopkeepers and small manufacturers, who pay the cartel's prices, have written to oppose it.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung um eine Monopolcharta gebeten. Sein Kartell hält bereits das Angebot in seinem Gewerbe zurück und setzt den Preis. Eine Charta würde das Kartell rechtmäßig und dauerhaft machen und dem Unternehmen allein das Recht geben, in seinem Hauptgeschäftszweig zu bauen. Verkäufer und kleine Hersteller, die die Preise des Kartells zahlen, haben geschrieben, um sich dagegen auszusprechen."
+ },
+ "te_pa.1.e": {
+  "en": "Answer as our policy toward the firm has it.",
+  "de": "Entsprechend unserer Politik gegenüber dem Unternehmen antworten."
+ },
+ "te_pa.1.f": {
+  "en": "To the government, from the directors of [SCOPE.sCompany('te_pa_mv_firm').GetName].\\n\\nWe ask for a charter to do by right what we already do by agreement. Our works have run through good years and lean ones, and our workers have been paid in both. With a charter we could plan our building twenty years ahead instead of one, and borrow on the strength of it. We enclose our accounts for the last five years, and a list of the works we would build under the charter with what each would cost.",
+  "de": "An die Regierung, von den Direktoren von [SCOPE.sCompany('te_pa_mv_firm').GetName].\\n\\nWir bitten um eine Charta, um von Rechts wegen zu tun, was wir schon per Vereinbarung tun. Unsere Werke haben gute Jahre und magere durchlaufen, und unsere Arbeiter wurden in beiden bezahlt. Mit einer Charta könnten wir unser Bauen zwanzig Jahre im Voraus planen statt eines und darauf Kredite aufnehmen. Wir legen unsere Bücher der letzten fünf Jahre bei sowie eine Liste der Werke, die wir unter der Charta bauen würden, mit den Kosten jedes einzelnen."
+ },
+ "te_pa.1.t": {
+  "en": "A Monopoly by Charter",
+  "de": "Ein Monopol per Charta"
+ },
+ "te_pa.100.a": {
+  "en": "We will see the company through this.",
+  "de": "Wir bringen das Unternehmen durch diese Zeit."
+ },
+ "te_pa.100.b": {
+  "en": "We will neither rescue it nor stand in its way.",
+  "de": "Wir werden es weder retten noch ihm im Weg stehen."
+ },
+ "te_pa.100.c": {
+  "en": "Let it fail. Its debts are not the public's.",
+  "de": "Es soll scheitern. Seine Schulden sind nicht die der Allgemeinheit."
+ },
+ "te_pa.100.d_line": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to keep it alive. Its directors say the company can no longer meet its costs from what it earns, and that without help it will close works and lay off the people in them. They ask for a relief line: @money![ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0] a year from the treasury at today's figures, for five years, paid to the company, with its works at its seat kept running meanwhile.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, es am Leben zu erhalten. Seine Direktoren sagen, das Unternehmen könne seine Kosten nicht mehr aus seinen Einnahmen decken und werde ohne Hilfe Werke schließen und die dort Beschäftigten entlassen. Sie bitten um ein Hilfsprogramm: @money![ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0] im Jahr aus der Staatskasse zu heutigen Werten, fünf Jahre lang, an das Unternehmen gezahlt, während seine Werke an seinem Sitz weiterlaufen."
+ },
+ "te_pa.100.d_line_panic": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to keep it alive. Its directors say the company can no longer meet its costs from what it earns, and that without help it will close works and lay off the people in them. They ask for a relief line: @money![ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0] a year from the treasury at today's figures, for five years, paid to the company, with its works at its seat kept running meanwhile. In the banking panic, the first two years would be paid at once.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, es am Leben zu erhalten. Seine Direktoren sagen, das Unternehmen könne seine Kosten nicht mehr aus seinen Einnahmen decken und werde ohne Hilfe Werke schließen und die dort Beschäftigten entlassen. Sie bitten um ein Hilfsprogramm: @money![ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0] im Jahr aus der Staatskasse zu heutigen Werten, fünf Jahre lang, an das Unternehmen gezahlt, während seine Werke an seinem Sitz weiterlaufen. In der Bankenpanik würden die ersten beiden Jahre sofort gezahlt."
+ },
+ "te_pa.100.d_tariff": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to keep it alive. Its directors say the company can no longer meet its costs from what it earns, because foreign [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] sells in our market at prices it cannot match. They ask us to raise the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')] and hold it there for five years. Without help, they say, the company will close works and lay off the people in them.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, es am Leben zu erhalten. Seine Direktoren sagen, das Unternehmen könne seine Kosten nicht mehr aus seinen Einnahmen decken, weil [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] aus dem Ausland in unserem Markt zu Preisen verkauft werde, mit denen es nicht mithalten könne. Sie bitten uns, den Einfuhrzoll auf [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] auf [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')] zu erhöhen und dort fünf Jahre lang zu halten. Ohne Hilfe, sagen sie, werde das Unternehmen Werke schließen und die dort Beschäftigten entlassen."
+ },
+ "te_pa.100.e": {
+  "en": "Answer as our policy toward the firm has it.",
+  "de": "Entsprechend unserer Politik gegenüber dem Unternehmen antworten."
+ },
+ "te_pa.100.f": {
+  "en": "What the directors of [SCOPE.sCompany('te_pa_mv_firm').GetName] have cut this year, from the letter that came with their petition:\\n\\nNew building, all of it, because no lender will advance the company more until it shows a profit.\\nThe night shift at its largest works, since the orders it still takes do not fill one.\\nThe directors' own fees, by half, so that no one can say they ask the public to pay them.\\nRepairs that can wait, which the engineers have listed by what each will cost if it waits another year.\\nIts notices in the newspapers, since its buyers know its goods already and are buying fewer of them.",
+  "de": "Was die Direktoren von [SCOPE.sCompany('te_pa_mv_firm').GetName] in diesem Jahr gestrichen haben, aus dem Brief, der ihrer Petition beilag:\\n\\nAlle Neubauten, weil kein Geldgeber dem Unternehmen mehr vorstreckt, bevor es einen Gewinn zeigt.\\nDie Nachtschicht im größten Werk, da die Aufträge, die es noch annimmt, nicht einmal eine füllen.\\nDie eigenen Honorare der Direktoren, um die Hälfte, damit niemand sagen kann, sie verlangten von der Allgemeinheit, sie zu bezahlen.\\nReparaturen, die warten können und die die Ingenieure danach geordnet haben, was jede kostet, wenn sie ein weiteres Jahr wartet.\\nIhre Anzeigen in den Zeitungen, da ihre Käufer ihre Waren schon kennen und weniger davon kaufen."
+ },
+ "te_pa.100.t": {
+  "en": "A Company Asks to Be Rescued",
+  "de": "Ein Unternehmen bittet um Rettung"
+ },
+ "te_pa.101.a": {
+  "en": "Rescue it without conditions.",
+  "de": "Es ohne Bedingungen retten."
+ },
+ "te_pa.101.b": {
+  "en": "Only if it dissolves its cartel.",
+  "de": "Nur wenn es sein Kartell auflöst."
+ },
+ "te_pa.101.c": {
+  "en": "Only if it lets the regulator go.",
+  "de": "Nur wenn es die Aufsicht freigibt."
+ },
+ "te_pa.101.d": {
+  "en": "We have agreed to rescue [SCOPE.sCompany('te_pa_mv_firm').GetName], and may ask one thing of it first. It holds a cartel, or a captured regulator we know of, and the rescue can be made to wait on its giving that up. A firm sure enough of itself turns such a term down: [SCOPE.sCompany('te_pa_mv_firm').GetName]'s Boldness is [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_bold_value')|0], and a firm at [GetPlayer.MakeScope.ScriptValue('te_pa_relief_terms_bold')|0] or more refuses. If it refuses, there is no rescue.",
+  "de": "Wir haben zugestimmt, [SCOPE.sCompany('te_pa_mv_firm').GetName] zu retten, und dürfen zuvor eines von ihm verlangen. Es hält ein Kartell oder eine uns bekannte vereinnahmte Aufsicht, und die Rettung kann davon abhängig gemacht werden, dass es sie aufgibt. Ein Unternehmen, das seiner selbst sicher genug ist, lehnt eine solche Bedingung ab: Der Wagemut von [SCOPE.sCompany('te_pa_mv_firm').GetName] liegt bei [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_bold_value')|0], und ein Unternehmen bei [GetPlayer.MakeScope.ScriptValue('te_pa_relief_terms_bold')|0] oder mehr lehnt ab. Lehnt es ab, gibt es keine Rettung."
+ },
+ "te_pa.101.f": {
+  "en": "Two officials of the government argued over the draft of the rescue.\\n\\n\\\"Write the condition in. The company spent its good years on arrangements to keep its rivals out and the inspectors away, and now it wants the public to carry it through the bad ones.\\\"\\n\\n\\\"If we write it in and they refuse, there is no rescue, and the works close all the same. The people laid off there will not ask which clause did it.\\\"\\n\\n\\\"Then we draft it both ways, and the government can choose which to send.\\\"",
+  "de": "Zwei Beamte der Regierung stritten über den Entwurf der Rettung.\\n\\n„Schreibt die Bedingung hinein. Das Unternehmen hat seine guten Jahre mit Absprachen verbracht, um seine Rivalen fernzuhalten und die Prüfer abzuwehren, und jetzt will es, dass die Allgemeinheit es durch die schlechten trägt.“\\n\\n„Schreiben wir sie hinein und sie lehnen ab, gibt es keine Rettung, und die Werke schließen trotzdem. Die dort Entlassenen werden nicht fragen, welche Klausel es war.“\\n\\n„Dann entwerfen wir es in beiden Fassungen, und die Regierung kann wählen, welche sie schickt.“"
+ },
+ "te_pa.101.t": {
+  "en": "The Terms of a Rescue",
+  "de": "Die Bedingungen einer Rettung"
+ },
+ "te_pa.120.a": {
+  "en": "Carry it out. They leave.",
+  "de": "Durchführen. Sie gehen."
+ },
+ "te_pa.120.a.tt": {
+  "en": "The concession closes, and our relations with [SCOPE.sCountry('te_pa_ex_ev_home').GetName] fall by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ex_ev_rel_size')|0]#!.",
+  "de": "Die Konzession schließt, und unsere Beziehungen zu [SCOPE.sCountry('te_pa_ex_ev_home').GetAltName('DAT')] sinken um #v [GetPlayer.MakeScope.ScriptValue('te_pa_ex_ev_rel_size')|0]#!."
+ },
+ "te_pa.120.a.tt_free": {
+  "en": "The concession closes. No government answers for it, so our relations suffer with no one.",
+  "de": "Die Konzession schließt. Keine Regierung steht für sie ein, daher leiden unsere Beziehungen bei niemandem."
+ },
+ "te_pa.120.b": {
+  "en": "Let them stay.",
+  "de": "Sie bleiben lassen."
+ },
+ "te_pa.120.b.tt": {
+  "en": "The concession stays, and the expulsion lapses. We may declare another in a year.",
+  "de": "Die Konzession bleibt, und die Ausweisung verfällt. In einem Jahr dürfen wir eine neue erklären."
+ },
+ "te_pa.120.d": {
+  "en": "Six months ago we declared that [SCOPE.sCompany('te_pa_ex_ev_firm').GetName] of [SCOPE.sCountry('te_pa_ex_ev_home').GetName] must give up its concession in [SCOPE.sState('te_pa_ex_ev_state').GetName]. The time is up. If we carry it out, the company leaves, its buildings there lose the output it brought them, and our relations with [SCOPE.sCountry('te_pa_ex_ev_home').GetName] suffer.",
+  "de": "Vor sechs Monaten haben wir erklärt, dass [SCOPE.sCompany('te_pa_ex_ev_firm').GetName] [SCOPE.sCountry('te_pa_ex_ev_home').GetAltName('VON')] seine Konzession in [SCOPE.sState('te_pa_ex_ev_state').GetName] aufgeben muss. Die Frist ist um. Führen wir es durch, verlässt das Unternehmen das Land, seine Gebäude dort verlieren den Ertrag, den es ihnen brachte, und unsere Beziehungen zu [SCOPE.sCountry('te_pa_ex_ev_home').GetAltName('DAT')] leiden."
+ },
+ "te_pa.120.d_quiet": {
+  "en": "Six months ago we declared that the foreign firm working a concession in [SCOPE.sState('te_pa_ex_ev_state').GetName] must give it up. The time is up. No government answers for the firm: if we carry it out, the company leaves, its buildings there lose the output it brought them, and no one abroad takes offense.",
+  "de": "Vor sechs Monaten haben wir erklärt, dass das ausländische Unternehmen, das in [SCOPE.sState('te_pa_ex_ev_state').GetName] eine Konzession betreibt, sie aufgeben muss. Die Frist ist um. Keine Regierung steht für das Unternehmen ein: Führen wir es durch, verlässt es das Land, seine Gebäude dort verlieren den Ertrag, den es ihnen brachte, und im Ausland nimmt niemand Anstoß."
+ },
+ "te_pa.120.f": {
+  "en": "The company's agent called at the ministry three times in the last month. On his third visit he left a letter from his directors, setting out what the company had built in the province, what it paid in wages and what it had lent the provincial treasury. The minister had it copied for the cabinet and kept the original in his desk.",
+  "de": "Der Agent des Unternehmens sprach im letzten Monat dreimal im Ministerium vor. Bei seinem dritten Besuch ließ er einen Brief seiner Direktoren zurück, der darlegte, was das Unternehmen in der Provinz gebaut hatte, was es an Löhnen zahlte und was es der Provinzkasse geliehen hatte. Der Minister ließ ihn für das Kabinett abschreiben und behielt das Original in seinem Schreibtisch."
+ },
+ "te_pa.120.t": {
+  "en": "Expelling a Foreign Concession",
+  "de": "Eine ausländische Konzession ausweisen"
+ },
+ "te_pa.140.a": {
+  "en": "We stand behind the company.",
+  "de": "Wir stehen hinter dem Unternehmen."
+ },
+ "te_pa.140.b": {
+  "en": "The company can look after itself.",
+  "de": "Das Unternehmen kann für sich selbst sorgen."
+ },
+ "te_pa.140.c": {
+  "en": "Order them out. It is not worth the trouble.",
+  "de": "Sie zum Gehen auffordern. Es lohnt die Mühe nicht."
+ },
+ "te_pa.140.d_country": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to protect its concession in [SCOPE.sState('te_pa_mv_target').GetName], under the government of [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. Its people there face unrest, a hostile government or a threat of expulsion. If we back it, we raise our Involvement in the region and guarantee the concession, and [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] will resent it. If we forbid it, the firm is to leave, though it may not obey.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat uns gebeten, seine Konzession in [SCOPE.sState('te_pa_mv_target').GetName] unter der Regierung [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('GEN')] zu schützen. Seine Leute dort sehen sich Unruhen, einer feindlichen Regierung oder der Drohung einer Ausweisung gegenüber. Unterstützen wir es, erhöhen wir unser Engagement in der Region und garantieren die Konzession, und [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('NOM')] wird es uns verübeln. Verbieten wir es, soll das Unternehmen gehen, auch wenn es vielleicht nicht gehorcht."
+ },
+ "te_pa.140.d_frontier": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to protect its trading post at [SCOPE.sState('te_pa_mv_target').GetName], on the frontier, from the people who hold that land. If we back it, we raise our Involvement in the region, stake our claim to the land around the post and take colonization rights over the people who hold it, as if we had beaten them in war: a colony of ours there grows faster, and for ten years neither they nor we may make war on the other. If we forbid it, the firm is to leave, though it may not obey.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat uns gebeten, seinen Handelsposten bei [SCOPE.sState('te_pa_mv_target').GetName] im Grenzgebiet vor den Menschen zu schützen, die dieses Land halten. Unterstützen wir es, erhöhen wir unser Engagement in der Region, erheben Anspruch auf das Land um den Posten und erlangen Kolonisierungsrechte über die Menschen, die es halten, als hätten wir sie im Krieg besiegt: Eine Kolonie von uns dort wächst schneller, und zehn Jahre lang dürfen weder sie noch wir Krieg gegen den anderen führen. Verbieten wir es, soll das Unternehmen gehen, auch wenn es vielleicht nicht gehorcht."
+ },
+ "te_pa.140.d_lost": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] asks us to act over its concession in [SCOPE.sState('te_pa_mv_target').GetName], which the government there has already taken from it. If we back the firm now, we take the loss as ours to redress: within two years we move against [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], in a play or at war, or our word is broken.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] bittet uns, wegen seiner Konzession in [SCOPE.sState('te_pa_mv_target').GetName] tätig zu werden, die ihm die dortige Regierung bereits genommen hat. Unterstützen wir das Unternehmen jetzt, machen wir den Verlust zu einem, den wir wiedergutmachen müssen: Binnen zwei Jahren gehen wir gegen [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('AKK')] vor, in einem Diplomatiespiel oder im Krieg, oder unser Wort ist gebrochen."
+ },
+ "te_pa.140.e": {
+  "en": "As our standing policy has it.",
+  "de": "Wie es unsere ständige Politik vorsieht."
+ },
+ "te_pa.140.f": {
+  "en": "From the directors of [SCOPE.sCompany('te_pa_mv_firm').GetName] to the Ministry. Since the spring our people at [SCOPE.sState('te_pa_mv_target').GetName] have been stopped on the roads twice and our stores searched once. The officials there say they act on orders from their capital. We have paid what could be paid on our own account. The agent's reports for the year are enclosed, with the names of the officials he dealt with.",
+  "de": "Von den Direktoren von [SCOPE.sCompany('te_pa_mv_firm').GetName] an das Ministerium. Seit dem Frühjahr wurden unsere Leute bei [SCOPE.sState('te_pa_mv_target').GetName] zweimal auf den Straßen angehalten und unsere Lager einmal durchsucht. Die Beamten dort sagen, sie handelten auf Befehl ihrer Hauptstadt. Wir haben gezahlt, was auf eigene Rechnung zu zahlen war. Die Berichte des Agenten für das Jahr liegen bei, mit den Namen der Beamten, mit denen er verhandelte."
+ },
+ "te_pa.140.t": {
+  "en": "A Petition for Protection",
+  "de": "Eine Petition um Schutz"
+ },
+ "te_pa.141.a": {
+  "en": "Our flag will fly over it.",
+  "de": "Unsere Flagge wird darüber wehen."
+ },
+ "te_pa.141.a.tt": {
+  "en": "We agree. [SCOPE.sCountry('te_pa_pq_home_s').GetName] answers within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_countdown')|0]#! months. If it lets the concession go, it passes under our flag: we take the Involvement it builds from then on, and relations between us fall.",
+  "de": "Wir stimmen zu. Die Antwort [SCOPE.sCountry('te_pa_pq_home_s').GetAltName('GEN')] kommt binnen #v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_countdown')|0]#! Monaten. Lässt die Heimat die Konzession fallen, geht sie unter unsere Flagge über: Wir übernehmen das Engagement, das sie von da an aufbaut, und die Beziehungen zwischen uns sinken."
+ },
+ "te_pa.141.b": {
+  "en": "This is not our quarrel.",
+  "de": "Das ist nicht unser Streit."
+ },
+ "te_pa.141.b.tt": {
+  "en": "We decline. The company is left with its own government's order.",
+  "de": "Wir lehnen ab. Das Unternehmen bleibt bei der Anordnung seiner eigenen Regierung."
+ },
+ "te_pa.141.d": {
+  "en": "[SCOPE.sCompany('te_pa_pq_firm_s').GetName] of [SCOPE.sCountry('te_pa_pq_home_s').GetName] has been ordered out of its concession in [SCOPE.sState('te_pa_pq_state_s').GetName] by its own government. It asks us to take the concession under our flag instead. If we agree, its government has six months to answer: it may back its firm after all, pay it off, or let the concession pass to us.",
+  "de": "[SCOPE.sCompany('te_pa_pq_firm_s').GetName] [SCOPE.sCountry('te_pa_pq_home_s').GetAltName('VON')] wurde von seiner eigenen Regierung aus seiner Konzession in [SCOPE.sState('te_pa_pq_state_s').GetName] verwiesen. Es bittet uns, die Konzession stattdessen unter unsere Flagge zu nehmen. Stimmen wir zu, hat seine Regierung sechs Monate Zeit zu antworten: Sie kann ihr Unternehmen doch noch unterstützen, es abfinden oder die Konzession an uns übergehen lassen."
+ },
+ "te_pa.141.f": {
+  "en": "The company's representative, to the under-secretary:\\n\\n\\\"My directors will keep their own staff on the concession and their own books. They will pay their dues to whichever flag flies over the office, and I have brought three years of accounts to show what the dues would come to. They would like an answer this month.\\\"",
+  "de": "Der Vertreter des Unternehmens an den Unterstaatssekretär:\\n\\n„Meine Direktoren werden ihr eigenes Personal auf der Konzession und ihre eigenen Bücher behalten. Sie werden ihre Abgaben an jene Flagge zahlen, die über dem Büro weht, und ich habe drei Jahre Abrechnungen mitgebracht, um zu zeigen, was die Abgaben ausmachen würden. Sie hätten gern diesen Monat eine Antwort.“"
+ },
+ "te_pa.141.t": {
+  "en": "A Foreign Company Asks for Our Flag",
+  "de": "Ein ausländisches Unternehmen bittet um unsere Flagge"
+ },
+ "te_pa.142.a": {
+  "en": "Back it after all. It is ours.",
+  "de": "Es doch unterstützen. Es ist unseres."
+ },
+ "te_pa.142.a.tt": {
+  "en": "We back the firm: its concession stays under our flag, our Involvement in the region rises, and we guarantee it as if we had backed it at first. Our prestige and our authority suffer for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! years.",
+  "de": "Wir unterstützen das Unternehmen: Seine Konzession bleibt unter unserer Flagge, unser Engagement in der Region steigt, und wir garantieren sie, als hätten wir es von Anfang an unterstützt. Unser Prestige und unsere Autorität leiden #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! Jahre lang."
+ },
+ "te_pa.142.a.tt_frontier": {
+  "en": "We back the firm: its trading post stays under our flag, our Involvement in the region rises, and we stake a claim to the land around it and take colonization rights over it, with a ten-year truce, as if we had backed it at first. Our prestige and our authority suffer for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! years.",
+  "de": "Wir unterstützen das Unternehmen: Sein Handelsposten bleibt unter unserer Flagge, unser Engagement in der Region steigt, und wir erheben Anspruch auf das Land um ihn und erlangen Kolonisierungsrechte darüber, mit zehnjährigem Waffenstillstand, als hätten wir es von Anfang an unterstützt. Unser Prestige und unsere Autorität leiden #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! Jahre lang."
+ },
+ "te_pa.142.b": {
+  "en": "Pay them, and close the concession.",
+  "de": "Sie abfinden und die Konzession schließen."
+ },
+ "te_pa.142.b.tt": {
+  "en": "We pay the firm @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_ev_cost_value')|K]#! from the treasury, its Grievance is cleared, and it gives the concession up.",
+  "de": "Wir zahlen dem Unternehmen @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_ev_cost_value')|K]#! aus der Staatskasse, sein Missstand wird abgebaut, und es gibt die Konzession auf."
+ },
+ "te_pa.142.c": {
+  "en": "Let it go.",
+  "de": "Es gehen lassen."
+ },
+ "te_pa.142.c.tt": {
+  "en": "The concession passes under the flag of [SCOPE.sCountry('te_pa_pp_ev_prot').GetName], which takes the Involvement it builds and its yield from now on. The firm stays ours. Our relations with [SCOPE.sCountry('te_pa_pp_ev_prot').GetName] fall by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_relations_size')|0]#!.",
+  "de": "Die Konzession geht unter die Flagge [SCOPE.sCountry('te_pa_pp_ev_prot').GetAltName('GEN')] über. Von nun an fallen das Engagement, das sie aufbaut, und ihr Ertrag dorthin. Das Unternehmen bleibt unseres. Unsere Beziehungen zu [SCOPE.sCountry('te_pa_pp_ev_prot').GetAltName('DAT')] sinken um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_relations_size')|0]#!."
+ },
+ "te_pa.142.d": {
+  "en": "[SCOPE.sCompany('te_pa_pp_ev_firm').GetName] would not leave [SCOPE.sState('te_pa_pp_ev_state').GetName] when we ordered it to. It asked [SCOPE.sCountry('te_pa_pp_ev_prot').GetName] to take the concession under its flag, and [SCOPE.sCountry('te_pa_pp_ev_prot').GetName] agreed. The six months are up. We may back the firm after all, at a cost in prestige and authority; pay it to give the concession up; or let the concession pass to [SCOPE.sCountry('te_pa_pp_ev_prot').GetName].",
+  "de": "[SCOPE.sCompany('te_pa_pp_ev_firm').GetName] wollte [SCOPE.sState('te_pa_pp_ev_state').GetName] nicht verlassen, als wir es dazu aufforderten. Es bat [SCOPE.sCountry('te_pa_pp_ev_prot').GetAltName('AKK')], die Konzession unter die eigene Flagge zu nehmen, und erhielt die Zustimmung [SCOPE.sCountry('te_pa_pp_ev_prot').GetAltName('GEN')]. Die sechs Monate sind um. Wir können das Unternehmen doch noch unterstützen, auf Kosten von Prestige und Autorität; es dafür bezahlen, die Konzession aufzugeben; oder die Konzession an [SCOPE.sCountry('te_pa_pp_ev_prot').GetAltName('AKK')] übergehen lassen."
+ },
+ "te_pa.142.f": {
+  "en": "\\\"If we let it go, every company with an office abroad will know where to write,\\\" the foreign minister said.\\n\\n\\\"If we pay, every company with an office abroad will know what to ask for,\\\" said the treasury.\\n\\n\\\"Bring me the company's accounts before the cabinet sits again,\\\" said the prime minister.",
+  "de": "„Wenn wir es gehen lassen, weiß jedes Unternehmen mit einem Büro im Ausland, wohin es schreiben muss“, sagte der Außenminister.\\n\\n„Wenn wir zahlen, weiß jedes Unternehmen mit einem Büro im Ausland, was es verlangen muss“, sagte das Schatzamt.\\n\\n„Bringen Sie mir die Bücher des Unternehmens, bevor das Kabinett wieder zusammentritt“, sagte der Premierminister."
+ },
+ "te_pa.142.t": {
+  "en": "A Concession Under Another Flag",
+  "de": "Eine Konzession unter fremder Flagge"
+ },
+ "te_pa.143.a": {
+  "en": "Press our claim on them now.",
+  "de": "Unseren Anspruch jetzt durchsetzen."
+ },
+ "te_pa.143.a.tt": {
+  "en": "We start a play against [SCOPE.sCountry('te_pa_rd_host_now').GetName] now, and the infamy we earn is halved for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! years.",
+  "de": "Wir beginnen jetzt ein Diplomatiespiel gegen [SCOPE.sCountry('te_pa_rd_host_now').GetAltName('AKK')], und die Verrufenheit, die wir erwerben, wird #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! Jahre lang halbiert."
+ },
+ "te_pa.143.b": {
+  "en": "We will choose our moment.",
+  "de": "Wir wählen unseren Zeitpunkt."
+ },
+ "te_pa.143.b.tt": {
+  "en": "Nothing yet. If we are not at war with [SCOPE.sCountry('te_pa_rd_host_now').GetName] or leading a play against it in time, the pledge is broken.",
+  "de": "Noch nichts. Sind wir nicht rechtzeitig im Krieg mit [SCOPE.sCountry('te_pa_rd_host_now').GetAltName('DAT')] oder führen ein Diplomatiespiel gegen dieses Land an, ist die Zusage gebrochen."
+ },
+ "te_pa.143.c": {
+  "en": "Let it pass. We cannot fight for every office.",
+  "de": "Es geschehen lassen. Wir können nicht für jedes Büro kämpfen."
+ },
+ "te_pa.143.c.tt": {
+  "en": "The pledge is broken now: our prestige suffers for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! years, every firm's Boldness rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_swing_broken')|0]#!, and every firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Connections.",
+  "de": "Die Zusage ist jetzt gebrochen: Unser Prestige leidet #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! Jahre lang, der Wagemut jedes Unternehmens steigt um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_swing_broken')|0]#!, und jedes Unternehmen verliert #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Beziehungen."
+ },
+ "te_pa.143.d": {
+  "en": "We pledged to protect the concession of [SCOPE.sCompany('te_pa_rd_firm_now').GetName] in [SCOPE.sState('te_pa_rd_state_now').GetName], and [SCOPE.sCountry('te_pa_rd_host_now').GetName] has taken it. We can press a play against [SCOPE.sCountry('te_pa_rd_host_now').GetName] now, for investment rights, an open market or a protectorate, at reduced infamy. If we are not at war with it or leading a play against it within #v [GetPlayer.MakeScope.ScriptValue('te_pa_rd_months_left')|0]#! months, our word is broken.",
+  "de": "Wir haben zugesagt, die Konzession von [SCOPE.sCompany('te_pa_rd_firm_now').GetName] in [SCOPE.sState('te_pa_rd_state_now').GetName] zu schützen, und sie wurde [SCOPE.sCountry('te_pa_rd_host_now').GetAltName('VON')] eingezogen. Wir können jetzt ein Diplomatiespiel gegen [SCOPE.sCountry('te_pa_rd_host_now').GetAltName('AKK')] vorantreiben, um Investitionsrechte, einen offenen Markt oder ein Protektorat, bei verminderter Verrufenheit. Sind wir nicht binnen #v [GetPlayer.MakeScope.ScriptValue('te_pa_rd_months_left')|0]#! Monaten mit diesem Land im Krieg oder führen ein Diplomatiespiel gegen es an, ist unser Wort gebrochen."
+ },
+ "te_pa.143.f": {
+  "en": "From the consul at [SCOPE.sState('te_pa_rd_state_now').GetName], by telegram. Company offices closed by order of the governor this morning. Staff confined to the compound, archives sealed. Local officials refer all questions to their capital. Company manager asks whether the guarantee stands. Awaiting instructions.",
+  "de": "Vom Konsul bei [SCOPE.sState('te_pa_rd_state_now').GetName], per Telegramm. Geschäftsstellen des Unternehmens heute Morgen auf Anordnung des Gouverneurs geschlossen. Personal im Gelände festgesetzt, Archive versiegelt. Örtliche Beamte verweisen alle Fragen an ihre Hauptstadt. Geschäftsführer des Unternehmens fragt, ob die Garantie gilt. Erwarte Anweisungen."
+ },
+ "te_pa.143.t": {
+  "en": "A Pledge Falls Due",
+  "de": "Eine Zusage wird fällig"
+ },
+ "te_pa.160.a": {
+  "en": "Take it up. We will get the company its rights.",
+  "de": "Aufgreifen. Wir verschaffen dem Unternehmen seine Rechte."
+ },
+ "te_pa.160.b": {
+  "en": "We will promise nothing about [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] for now.",
+  "de": "Wir versprechen vorerst nichts gegenüber [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('DAT')]."
+ },
+ "te_pa.160.c": {
+  "en": "Refuse. We do not bargain abroad for one company's sake.",
+  "de": "Ablehnen. Wir verhandeln im Ausland nicht für ein einzelnes Unternehmen."
+ },
+ "te_pa.160.d": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to obtain investment rights in [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] so that it can open a concession in [SCOPE.sState('te_pa_mv_target').GetName]. When it asked, we held no legal basis there for one: no investment rights treaty with [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], no $corporate_concessions$ article naming the company, and [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] was not our subject. If we take the petition up, we pledge to hold such a basis within [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] years.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat uns gebeten, Investitionsrechte [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('IN')] zu erwirken, damit es eine Konzession in [SCOPE.sState('te_pa_mv_target').GetName] eröffnen kann. Als es fragte, hatten wir dort keine Rechtsgrundlage dafür: keinen Vertrag über Investitionsrechte mit [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('DAT')], keinen Artikel $corporate_concessions$, der das Unternehmen nennt, und das Land [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] war nicht unser Klientelland. Greifen wir die Petition auf, sagen wir zu, binnen [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] Jahren eine solche Grundlage zu halten."
+ },
+ "te_pa.160.d_ours": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] asked us to obtain investment rights for a concession in [SCOPE.sState('te_pa_mv_target').GetName], from the country that held it then. [SCOPE.sState('te_pa_mv_target').GetName] is ours now, so there is no one to ask, and taking the petition up pledges nothing.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] bat uns, Investitionsrechte für eine Konzession in [SCOPE.sState('te_pa_mv_target').GetName] von dem Land zu erwirken, das damals über den Staat verfügte. Der Staat [SCOPE.sState('te_pa_mv_target').GetName] ist jetzt unser, also gibt es niemanden, den man fragen könnte, und das Aufgreifen der Petition sagt nichts zu."
+ },
+ "te_pa.160.d_reach_interest": {
+  "en": "\\n\\n[concept_te_pa_reach_no_interest]: we hold too little [concept_interest] in [SCOPE.sCountry('te_pa_rp_grantor').GetCapital.GetStateRegion.GetStrategicRegion.GetName], where [SCOPE.sCountry('te_pa_rp_grantor').GetName] has its capital, to ratify an investment rights treaty with it.",
+  "de": "\\n\\n[concept_te_pa_reach_no_interest]: Wir halten in [SCOPE.sCountry('te_pa_rp_grantor').GetCapital.GetStateRegion.GetStrategicRegion.GetName], wo die Hauptstadt [SCOPE.sCountry('te_pa_rp_grantor').GetAltName('GEN')] liegt, zu wenig [concept_interest], um einen Vertrag über Investitionsrechte mit diesem Land zu ratifizieren."
+ },
+ "te_pa.160.d_reach_leads": {
+  "en": "\\n\\n[concept_te_pa_reach_sheltered]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] leads a [concept_power_bloc] we are not in.",
+  "de": "\\n\\n[concept_te_pa_reach_sheltered]: Ein [concept_power_bloc], dem wir nicht angehören, wird von [SCOPE.sCountry('te_pa_rp_grantor').GetAltName('VON')] geführt."
+ },
+ "te_pa.160.d_reach_outranks": {
+  "en": "\\n\\n[concept_te_pa_reach_outranks]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] ranks above us.",
+  "de": "\\n\\n[concept_te_pa_reach_outranks]: Der Rang [SCOPE.sCountry('te_pa_rp_grantor').GetAltName('GEN')] liegt über dem unseren."
+ },
+ "te_pa.160.d_reach_pact": {
+  "en": "\\n\\n[concept_te_pa_reach_sheltered]: a [concept_great_power] is bound to [SCOPE.sCountry('te_pa_rp_grantor').GetName] by an alliance, a defensive pact or a guarantee of its independence.",
+  "de": "\\n\\n[concept_te_pa_reach_sheltered]: Eine [concept_great_power] ist mit [SCOPE.sCountry('te_pa_rp_grantor').GetAltName('DAT')] durch ein Bündnis, einen Verteidigungspakt oder eine Unabhängigkeitsgarantie verbunden."
+ },
+ "te_pa.160.d_reach_peer": {
+  "en": "\\n\\n[concept_te_pa_reach_peer]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] ranks with us.",
+  "de": "\\n\\n[concept_te_pa_reach_peer]: Der Rang [SCOPE.sCountry('te_pa_rp_grantor').GetAltName('GEN')] entspricht dem unseren."
+ },
+ "te_pa.160.d_reach_sheltered": {
+  "en": "\\n\\n[concept_te_pa_reach_sheltered]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] belongs to the [concept_power_bloc] of [SCOPE.sCountry('te_pa_rp_grantor').GetPowerBloc.GetLeader.GetName], which ranks with us or above us, and we are not in it.",
+  "de": "\\n\\n[concept_te_pa_reach_sheltered]: Die Zugehörigkeit [SCOPE.sCountry('te_pa_rp_grantor').GetAltName('GEN')] zum [concept_power_bloc] von [SCOPE.sCountry('te_pa_rp_grantor').GetPowerBloc.GetLeader.GetName], der mit uns gleichrangig oder uns überlegen ist, schützt dieses Land, und wir gehören ihm nicht an."
+ },
+ "te_pa.160.d_reach_within": {
+  "en": "\\n\\n[concept_te_pa_reach_within]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] ranks below us, no power bloc or great power shelters it, and we hold an [concept_interest] in its capital's region.",
+  "de": "\\n\\n[concept_te_pa_reach_within]: Der Rang [SCOPE.sCountry('te_pa_rp_grantor').GetAltName('GEN')] liegt unter dem unseren; kein Machtblock und keine Großmacht schützt dieses Land, und wir halten ein [concept_interest] in der Region seiner Hauptstadt."
+ },
+ "te_pa.160.d_via": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to obtain investment rights in [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] so that it can open a concession in [SCOPE.sState('te_pa_mv_target').GetName]. [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] is a subject of [SCOPE.sCountry('te_pa_rp_grantor').GetName] and cannot sign the treaty itself: [SCOPE.sCountry('te_pa_rp_grantor').GetName] grants investment rights for it, and its grant covers [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. When the company asked, we held no legal basis there for one: no investment rights treaty with [SCOPE.sCountry('te_pa_rp_grantor').GetName], no $corporate_concessions$ article naming the company, and neither [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] nor [SCOPE.sCountry('te_pa_rp_grantor').GetName] was our subject. If we take the petition up, we pledge to hold such a basis within [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] years.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat uns gebeten, Investitionsrechte [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('IN')] zu erwirken, damit es eine Konzession in [SCOPE.sState('te_pa_mv_target').GetName] eröffnen kann. Das Land [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] ist ein Klientelland [SCOPE.sCountry('te_pa_rp_grantor').GetAltName('GEN')] und kann den Vertrag nicht selbst unterzeichnen: Die Investitionsrechte werden für es von [SCOPE.sCountry('te_pa_rp_grantor').GetAltName('VON')] gewährt, und die Gewährung deckt [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('AKK')]. Als das Unternehmen fragte, hatten wir dort keine Rechtsgrundlage dafür: keinen Vertrag über Investitionsrechte mit [SCOPE.sCountry('te_pa_rp_grantor').GetAltName('DAT')], keinen Artikel $corporate_concessions$, der das Unternehmen nennt, und keines der beiden Länder, weder [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] noch [SCOPE.sCountry('te_pa_rp_grantor').GetName], war unser Klientelland. Greifen wir die Petition auf, sagen wir zu, binnen [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] Jahren eine solche Grundlage zu halten."
+ },
+ "te_pa.160.e": {
+  "en": "Answer as our policy toward the firm has it.",
+  "de": "Entsprechend unserer Politik gegenüber dem Unternehmen antworten."
+ },
+ "te_pa.160.f": {
+  "en": "The company's agent laid the papers out on a table in a government office, one pile at a time. First a survey of [SCOPE.sState('te_pa_mv_target').GetName]: the land, what stands on it and who works there. Then the company's figures: what it would put in, what it would buy there and what it would sell. Then a copy of [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]'s laws on foreign property, with the clauses that concern the company marked in the margin. The clerk counted the pages and wrote the number on a receipt. The agent asked when an answer could be expected, and the clerk wrote a date beneath the number and handed the receipt across.",
+  "de": "Der Agent des Unternehmens breitete die Papiere in einem Regierungsbüro auf einem Tisch aus, einen Stapel nach dem anderen. Zuerst eine Vermessung von [SCOPE.sState('te_pa_mv_target').GetName]: das Land, was darauf steht und wer dort arbeitet. Dann die Zahlen des Unternehmens: was es investieren, was es dort kaufen und was es dort verkaufen würde. Dann eine Abschrift der Gesetze [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('VON')] über ausländisches Eigentum, die Klauseln, die das Unternehmen betreffen, am Rand markiert. Der Beamte zählte die Seiten und schrieb die Zahl auf eine Quittung. Der Agent fragte, wann mit einer Antwort zu rechnen sei, und der Beamte schrieb unter die Zahl ein Datum und reichte die Quittung hinüber."
+ },
+ "te_pa.160.t": {
+  "en": "A Petition for Rights Abroad",
+  "de": "Eine Petition um Rechte im Ausland"
+ },
+ "te_pa.2.a": {
+  "en": "Take it up. The court will hear the case.",
+  "de": "Aufgreifen. Das Gericht wird den Fall hören."
+ },
+ "te_pa.2.b": {
+  "en": "We will not act on it for now.",
+  "de": "Wir handeln vorerst nicht danach."
+ },
+ "te_pa.2.c": {
+  "en": "Refuse. The courts are not for settling quarrels over prices.",
+  "de": "Ablehnen. Gerichte sind nicht dazu da, Streit um Preise zu schlichten."
+ },
+ "te_pa.2.d": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to sue [SCOPE.sCompany('te_pa_mv_target').GetName], whose cartel makes one of the goods [SCOPE.sCompany('te_pa_mv_firm').GetName] uses most and keeps its price high. The petitioners' directors say the cartel breaks the antitrust law, and want a court to break it. If we take the petition up, the suit is brought at once, and it costs us no approval with the cartel's backers.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, [SCOPE.sCompany('te_pa_mv_target').GetName] zu verklagen, dessen Kartell eines der Güter herstellt, die [SCOPE.sCompany('te_pa_mv_firm').GetName] am meisten verbraucht, und den Preis hoch hält. Die Direktoren der Petenten sagen, das Kartell verstoße gegen das Kartellgesetz, und wollen, dass ein Gericht es zerschlägt. Greifen wir die Petition auf, wird die Klage sofort erhoben, und es kostet uns keine Zustimmung bei den Förderern des Kartells."
+ },
+ "te_pa.2.e": {
+  "en": "Answer as our policy toward the firm has it.",
+  "de": "Entsprechend unserer Politik gegenüber dem Unternehmen antworten."
+ },
+ "te_pa.2.f": {
+  "en": "A director of [SCOPE.sCompany('te_pa_mv_firm').GetName], to the official who took the petition:\\n\\n\\\"Every month we pay what they ask, because we have tried every other seller and found no better price. We have cut our own orders twice this year to stay within our means. I am not asking the government to favor us over them. I am asking it to put the matter before a court, where they will have to show their books, and the court can decide whether what they do is lawful.\\\"",
+  "de": "Ein Direktor von [SCOPE.sCompany('te_pa_mv_firm').GetName] an den Beamten, der die Petition entgegennahm:\\n\\n„Jeden Monat zahlen wir, was sie verlangen, weil wir jeden anderen Verkäufer versucht und keinen besseren Preis gefunden haben. Wir haben unsere eigenen Bestellungen in diesem Jahr zweimal gekürzt, um mit unseren Mitteln auszukommen. Ich bitte die Regierung nicht, uns ihnen gegenüber zu bevorzugen. Ich bitte sie, die Sache vor ein Gericht zu bringen, wo sie ihre Bücher zeigen müssen und das Gericht entscheiden kann, ob rechtmäßig ist, was sie tun.“"
+ },
+ "te_pa.2.t": {
+  "en": "The Buyers' Petition",
+  "de": "Die Petition der Käufer"
+ },
+ "te_pa.3.a": {
+  "en": "The court has ruled, and we will abide by it.",
+  "de": "Das Gericht hat entschieden, und wir werden uns daran halten."
+ },
+ "te_pa.3.a.tt": {
+  "en": "The ruling is in force. The firm's row in the $te_pa_system_name$ tab shows what it holds now.",
+  "de": "Das Urteil ist in Kraft. Die Zeile des Unternehmens im Reiter $te_pa_system_name$ zeigt, was es jetzt hält."
+ },
+ "te_pa.3.d": {
+  "en": "The court has found for [SCOPE.sCompany('te_pa_case_firm').GetName] and dismissed the government's case against its cartel. The company cannot be sued over its cartel again for ten years.",
+  "de": "Das Gericht hat zugunsten von [SCOPE.sCompany('te_pa_case_firm').GetName] entschieden und die Klage der Regierung gegen sein Kartell abgewiesen. Das Unternehmen kann zehn Jahre lang nicht wegen seines Kartells verklagt werden."
+ },
+ "te_pa.3.d_won": {
+  "en": "The court has ruled against [SCOPE.sCompany('te_pa_case_firm').GetName] and ordered its cartel dissolved. The company may not form another for ten years, and the goods its cartel held back will come to market again.",
+  "de": "Das Gericht hat gegen [SCOPE.sCompany('te_pa_case_firm').GetName] entschieden und die Auflösung seines Kartells angeordnet. Das Unternehmen darf zehn Jahre lang kein neues bilden, und die Güter, die sein Kartell zurückhielt, kommen wieder auf den Markt."
+ },
+ "te_pa.3.f": {
+  "en": "The clerk read the ruling aloud to a half-empty room. Counsel for both sides had been handed copies at the door, and most of them were already reading ahead to the last page. When the clerk sat down, the company's lawyers loaded their boxes of exhibits onto a cart and wheeled them out first, past the people waiting in the corridor. The government's lawyers packed theirs a few minutes later and went out the same way.",
+  "de": "Der Gerichtsdiener verlas das Urteil vor einem halb leeren Saal. Den Anwälten beider Seiten waren an der Tür Abschriften ausgehändigt worden, und die meisten lasen schon auf die letzte Seite vor. Als der Gerichtsdiener sich setzte, luden die Anwälte des Unternehmens ihre Kisten mit Beweisstücken auf einen Karren und rollten sie als Erste hinaus, an den Wartenden im Flur vorbei. Die Anwälte der Regierung packten ihre wenige Minuten später und gingen denselben Weg."
+ },
+ "te_pa.3.t": {
+  "en": "The Court Rules",
+  "de": "Das Gericht entscheidet"
+ },
+ "te_pa.4.a": {
+  "en": "Take it up. The company has made its case.",
+  "de": "Aufgreifen. Das Unternehmen hat seinen Fall dargelegt."
+ },
+ "te_pa.4.b": {
+  "en": "We will promise nothing for now.",
+  "de": "Wir versprechen vorerst nichts."
+ },
+ "te_pa.4.c": {
+  "en": "Refuse. We will not do this for one company.",
+  "de": "Ablehnen. Das tun wir nicht für ein einzelnes Unternehmen."
+ },
+ "te_pa.4.d_antitrust": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge to begin enacting the law within two years. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')] zu verabschieden. Ein Kartell verkauft ihm eines der Güter, die es am meisten verbraucht, und das geltende Kartellgesetz erlaubt das Kartell, sodass kein Gericht eine Klage dagegen hören kann. Unter dem neuen Gesetz könnte eines es. Greifen wir die Petition auf, sagen wir zu, binnen zwei Jahren mit der Verabschiedung des Gesetzes zu beginnen. Kein anderes Unternehmen hat seinen Einfluss für oder gegen die Petition eingesetzt.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_antitrust_sides": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge to begin enacting the law within two years. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')] zu verabschieden. Ein Kartell verkauft ihm eines der Güter, die es am meisten verbraucht, und das geltende Kartellgesetz erlaubt das Kartell, sodass kein Gericht eine Klage dagegen hören kann. Unter dem neuen Gesetz könnte eines es. Greifen wir die Petition auf, sagen wir zu, binnen zwei Jahren mit der Verabschiedung des Gesetzes zu beginnen. Andere Unternehmen haben Partei ergriffen: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Beziehungen für die Petition und #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! dagegen.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_labor": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')] zu verabschieden. Sein Umgang mit seinen Arbeitern ist das, woran sich das Unternehmen in diesem Jahr am meisten stört, und es sagt, das Gesetz würde ihm helfen, seine Werke am Laufen zu halten. Greifen wir die Petition auf, sagen wir zu, binnen zwei Jahren mit der Verabschiedung des Gesetzes zu beginnen, und das Unternehmen wird helfen, es durchzubringen. Kein anderes Unternehmen hat seinen Einfluss für oder gegen die Petition eingesetzt.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_labor_sides": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')] zu verabschieden. Sein Umgang mit seinen Arbeitern ist das, woran sich das Unternehmen in diesem Jahr am meisten stört, und es sagt, das Gesetz würde ihm helfen, seine Werke am Laufen zu halten. Greifen wir die Petition auf, sagen wir zu, binnen zwei Jahren mit der Verabschiedung des Gesetzes zu beginnen, und das Unternehmen wird helfen, es durchzubringen. Andere Unternehmen haben Partei ergriffen: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Beziehungen für die Petition und #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! dagegen.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_law": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')] zu verabschieden, das seiner Branche nützen würde. Greifen wir die Petition auf, sagen wir zu, binnen zwei Jahren mit der Verabschiedung des Gesetzes zu beginnen, und das Unternehmen wird helfen, es durchzubringen. Kein anderes Unternehmen hat seinen Einfluss für oder gegen die Petition eingesetzt.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_law_sides": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections have been spent for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')] zu verabschieden, das seiner Branche nützen würde. Greifen wir die Petition auf, sagen wir zu, binnen zwei Jahren mit der Verabschiedung des Gesetzes zu beginnen, und das Unternehmen wird helfen, es durchzubringen. Andere Unternehmen haben Partei ergriffen: Es wurden #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Beziehungen für die Petition und #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! dagegen eingesetzt.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_lower": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to lower the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. The company uses [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] in quantity, our market buys it from abroad, and the tariff raises what the company pays. If we take the petition up, the tariff is lowered at once and kept there for five years. No other firm has spent its influence for or against the petition.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, den Einfuhrzoll auf [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] auf [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')] zu senken. Das Unternehmen verbraucht [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] in großer Menge, unser Markt kauft dieses Gut im Ausland, und der Zoll erhöht, was das Unternehmen zahlt. Greifen wir die Petition auf, wird der Zoll sofort gesenkt und fünf Jahre lang dort gehalten. Kein anderes Unternehmen hat seinen Einfluss für oder gegen die Petition eingesetzt."
+ },
+ "te_pa.4.d_lower_sides": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to lower the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. The company uses [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] in quantity, our market buys it from abroad, and the tariff raises what the company pays. If we take the petition up, the tariff is lowered at once and kept there for five years. Firms that make the good and firms that buy it have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, den Einfuhrzoll auf [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] auf [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')] zu senken. Das Unternehmen verbraucht [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] in großer Menge, unser Markt kauft dieses Gut im Ausland, und der Zoll erhöht, was das Unternehmen zahlt. Greifen wir die Petition auf, wird der Zoll sofort gesenkt und fünf Jahre lang dort gehalten. Unternehmen, die das Gut herstellen, und Unternehmen, die es kaufen, haben Partei ergriffen: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Beziehungen für die Petition und #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! dagegen."
+ },
+ "te_pa.4.d_raise": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to raise the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. Our market buys [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] from abroad, and the company makes it here. If we take the petition up, the tariff is set at once and kept there for five years. No other firm has spent its influence for or against the petition.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, den Einfuhrzoll auf [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] auf [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')] zu erhöhen. Unser Markt kauft [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] im Ausland, und das Unternehmen stellt dieses Gut hier her. Greifen wir die Petition auf, wird der Zoll sofort festgesetzt und fünf Jahre lang dort gehalten. Kein anderes Unternehmen hat seinen Einfluss für oder gegen die Petition eingesetzt."
+ },
+ "te_pa.4.d_raise_sides": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to raise the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. Our market buys [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] from abroad, and the company makes it here. If we take the petition up, the tariff is set at once and kept there for five years. Firms that make the good and firms that buy it have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.",
+  "de": "[SCOPE.sCompany('te_pa_mv_firm').GetName] hat die Regierung gebeten, den Einfuhrzoll auf [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] auf [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')] zu erhöhen. Unser Markt kauft [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] im Ausland, und das Unternehmen stellt dieses Gut hier her. Greifen wir die Petition auf, wird der Zoll sofort festgesetzt und fünf Jahre lang dort gehalten. Unternehmen, die das Gut herstellen, und Unternehmen, die es kaufen, haben Partei ergriffen: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Beziehungen für die Petition und #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! dagegen."
+ },
+ "te_pa.4.e": {
+  "en": "Answer as our policy toward the firm has it.",
+  "de": "Entsprechend unserer Politik gegenüber dem Unternehmen antworten."
+ },
+ "te_pa.4.f": {
+  "en": "Remarks heard in government offices about [SCOPE.sCompany('te_pa_mv_firm').GetName]'s petition.\\n\\n\\\"Their directors have written to every office that would take a letter, and each letter asks for the answer in writing.\\\"\\n\\n\\\"If the government grants this, the rest of us pay for it. We have sent our own figures to say so.\\\"\\n\\n\\\"The company's agents and the other side's have called at the same offices all month, a day apart.\\\"\\n\\n\\\"The file holds the petition, the replies and two sets of figures that do not agree. Whoever answers it will have to read all of them.\\\"",
+  "de": "Bemerkungen aus Regierungsbüros über die Petition von [SCOPE.sCompany('te_pa_mv_firm').GetName].\\n\\n„Seine Direktoren haben an jedes Büro geschrieben, das einen Brief annahm, und jeder Brief verlangt die Antwort schriftlich.“\\n\\n„Gewährt die Regierung das, zahlen wir übrigen dafür. Wir haben unsere eigenen Zahlen geschickt, um das zu sagen.“\\n\\n„Die Agenten des Unternehmens und die der Gegenseite haben den ganzen Monat an denselben Büros vorgesprochen, einen Tag versetzt.“\\n\\n„Die Akte enthält die Petition, die Antworten und zwei Zahlenwerke, die nicht übereinstimmen. Wer sie beantwortet, wird alle lesen müssen.“"
+ },
+ "te_pa.4.t": {
+  "en": "Asked to Take Sides",
+  "de": "Aufgefordert, Partei zu ergreifen"
+ },
+ "te_pa.5.a": {
+  "en": "The law applies to all, chartered or not.",
+  "de": "Das Gesetz gilt für alle, ob mit Charta oder ohne."
+ },
+ "te_pa.5.b": {
+  "en": "Existing charters stand. The state honors what it signed.",
+  "de": "Bestehende Chartas gelten fort. Der Staat hält, was er unterzeichnet hat."
+ },
+ "te_pa.5.d": {
+  "en": "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] is now in force, and under it no company may hold a monopoly. Our charters give one to [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_count_value')|0] companies, [SCOPE.sCompany('te_pa_ch_f1').GetName] the largest of them: each the sole right to build in its main line of business. Their directors ask that the charters stand for [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] more years. Shopkeepers and small manufacturers, who opposed the charters from the first, want them ended now. Whether the charters fall with the law or stand is for the government to say.",
+  "de": "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] ist nun in Kraft, und danach darf kein Unternehmen ein Monopol halten. Unsere Chartas geben [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_count_value')|0] Unternehmen eines, darunter [SCOPE.sCompany('te_pa_ch_f1').GetName] als größtes: jedem das alleinige Recht, in seinem Hauptgeschäftszweig zu bauen. Ihre Direktoren bitten darum, dass die Chartas noch [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] Jahre gelten. Verkäufer und kleine Hersteller, die sich den Chartas von Anfang an widersetzten, wollen sie jetzt beendet sehen. Ob die Chartas mit dem Gesetz fallen oder bestehen bleiben, entscheidet die Regierung."
+ },
+ "te_pa.5.d_one": {
+  "en": "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] is now in force, and under it no company may hold a monopoly. [SCOPE.sCompany('te_pa_ch_f1').GetName] holds one by our charter: the sole right to build in its main line of business. Its directors ask that the charter stand for [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] more years. Shopkeepers and small manufacturers, who opposed the charter from the first, want it ended now. Whether the charter falls with the law or stands is for the government to say.",
+  "de": "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] ist nun in Kraft, und danach darf kein Unternehmen ein Monopol halten. [SCOPE.sCompany('te_pa_ch_f1').GetName] hält eines durch unsere Charta: das alleinige Recht, in seinem Hauptgeschäftszweig zu bauen. Seine Direktoren bitten darum, dass die Charta noch [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] Jahre gilt. Verkäufer und kleine Hersteller, die sich der Charta von Anfang an widersetzten, wollen sie jetzt beendet sehen. Ob die Charta mit dem Gesetz fällt oder bestehen bleibt, entscheidet die Regierung."
+ },
+ "te_pa.5.f": {
+  "en": "A clerk in a chartered company's head office laid the charter beside a printed copy of the new law and went through the two line by line. Where the law said that no company might hold a monopoly, he underlined it. Where the charter gave the company the sole right to build in its trade, he underlined that too, and wrote the page of the law beside it in the margin. When he had finished he put both papers in one folder, tied it, and carried it upstairs to the directors.",
+  "de": "Ein Angestellter in der Zentrale einer Handelsgesellschaft legte die Charta neben eine gedruckte Abschrift des neuen Gesetzes und ging beide Zeile für Zeile durch. Wo das Gesetz sagte, kein Unternehmen dürfe ein Monopol halten, unterstrich er es. Wo die Charta dem Unternehmen das alleinige Recht gab, in seinem Gewerbe zu bauen, unterstrich er auch das und schrieb die Seite des Gesetzes daneben an den Rand. Als er fertig war, legte er beide Papiere in eine Mappe, band sie zu und trug sie zu den Direktoren hinauf."
+ },
+ "te_pa.5.t": {
+  "en": "Charters Under the New Law",
+  "de": "Chartas unter dem neuen Gesetz"
+ },
+ "te_pa_org.1.a": {
+  "en": "Open an inquiry. We need to know who runs it now.",
+  "de": "Eine Untersuchung eröffnen. Wir müssen wissen, wer sie jetzt führt."
+ },
+ "te_pa_org.1.b": {
+  "en": "Offer them terms before this goes any further.",
+  "de": "Ihnen Bedingungen anbieten, bevor das weiter geht."
+ },
+ "te_pa_org.1.c": {
+  "en": "Ban it outright.",
+  "de": "Sie ganz verbieten."
+ },
+ "te_pa_org.1.d": {
+  "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] has gone underground. Its offices have closed, and the people who kept them now work in small groups that know little of one another. Its leaders no longer show their faces. Until part of its network is uncovered, no court can bring a case against them.",
+  "de": "Die Organisation der [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] ist in den Untergrund gegangen. Ihre Büros sind geschlossen, und die Leute, die sie führten, arbeiten jetzt in kleinen Gruppen, die wenig voneinander wissen. Ihre Anführer zeigen sich nicht mehr. Bis ein Teil ihres Netzwerks aufgedeckt ist, kann kein Gericht Klage gegen sie erheben."
+ },
+ "te_pa_org.1.e": {
+  "en": "Leave it be for now.",
+  "de": "Vorerst in Ruhe lassen."
+ },
+ "te_pa_org.1.f": {
+  "en": "The secretary cleared the office in an afternoon. She took the letters out of the drawers in bundles, read the first lines of each, and put most of them in the stove. The register of members went into a sack with the cash box. She left the chairs, the table and the picture on the wall. When the stove had burned down she raked the ashes, locked the door and pushed the key back under it.",
+  "de": "Die Sekretärin räumte das Büro an einem Nachmittag leer. Sie nahm die Briefe bündelweise aus den Schubladen, las die ersten Zeilen jedes einzelnen und steckte die meisten in den Ofen. Das Mitgliederverzeichnis kam mit der Kasse in einen Sack. Die Stühle, den Tisch und das Bild an der Wand ließ sie zurück. Als der Ofen heruntergebrannt war, harkte sie die Asche durch, schloss die Tür ab und schob den Schlüssel darunter zurück."
+ },
+ "te_pa_org.1.f_union": {
+  "en": "Instructions from the union's central committee to its branch secretaries:\\n\\nBurn the membership rolls. If they are seized, every name on them can be found.\\nCollect dues by hand from members you know, and write down only the total.\\nDo not meet in the same room twice in a month, so that no landlord can be pressed to say who comes.\\nA member who is arrested says they left the union last year. Nobody will hold it against them.\\nKeep the strike fund apart from the dues. It belongs to the members, and they will need it.",
+  "de": "Anweisungen des Zentralkomitees der Gewerkschaft an ihre Zweigsekretäre:\\n\\nVerbrennt die Mitgliederlisten. Werden sie beschlagnahmt, lässt sich jeder Name darauf finden.\\nKassiert die Beiträge persönlich von Mitgliedern, die ihr kennt, und schreibt nur die Summe auf.\\nTrefft euch nicht zweimal im Monat im selben Raum, damit kein Vermieter gedrängt werden kann zu sagen, wer kommt.\\nEin festgenommenes Mitglied sagt, es sei im letzten Jahr ausgetreten. Niemand wird es ihm nachtragen.\\nHaltet die Streikkasse getrennt von den Beiträgen. Sie gehört den Mitgliedern, und sie werden sie brauchen."
+ },
+ "te_pa_org.1.t": {
+  "en": "Gone Underground",
+  "de": "Im Untergrund"
+ },
+ "te_pa_org.10.a": {
+  "en": "Accept its terms.",
+  "de": "Seine Bedingungen annehmen."
+ },
+ "te_pa_org.10.ask_amnesty": {
+  "en": "\\n\\nAn amnesty for its convicted leaders, so that those our courts have sentenced go free.",
+  "de": "\\n\\nEine Amnestie für seine verurteilten Anführer, damit die von unseren Gerichten Verurteilten freikommen."
+ },
+ "te_pa_org.10.ask_demand": {
+  "en": "\\n\\nA pledge to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: our promise that the law will be in force within two years.",
+  "de": "\\n\\nEine Zusage, [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')] zu verabschieden: unser Versprechen, dass das Gesetz binnen zwei Jahren in Kraft ist."
+ },
+ "te_pa_org.10.ask_lift": {
+  "en": "\\n\\nAn end to its ban, so that it may keep offices and hold meetings in the open again.",
+  "de": "\\n\\nEin Ende seines Verbots, damit es wieder offen Büros unterhalten und Versammlungen abhalten darf."
+ },
+ "te_pa_org.10.ask_posture": {
+  "en": "\\n\\nAn end to the restrictions we keep on it.",
+  "de": "\\n\\nEin Ende der Einschränkungen, die wir ihm auferlegen."
+ },
+ "te_pa_org.10.ask_recog": {
+  "en": "\\n\\nRecognition: that we deal with its officers as the lawful representatives of its members.",
+  "de": "\\n\\nAnerkennung: dass wir mit seinen Funktionären als den rechtmäßigen Vertretern seiner Mitglieder verhandeln."
+ },
+ "te_pa_org.10.b": {
+  "en": "Agree to the rest, but pledge no law.",
+  "de": "Dem Rest zustimmen, aber kein Gesetz zusagen."
+ },
+ "te_pa_org.10.c": {
+  "en": "Agree to the rest, but do not recognize it.",
+  "de": "Dem Rest zustimmen, es aber nicht anerkennen."
+ },
+ "te_pa_org.10.d": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has answered our offer of terms. It will give up its arms under an amnesty of five years, and in return it names what it wants:",
+  "de": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] hat auf unser Angebot von Bedingungen geantwortet. Es wird seine Waffen unter einer fünfjährigen Amnestie abgeben und nennt dafür, was es will:"
+ },
+ "te_pa_org.10.d_end": {
+  "en": "\\n\\nWe may accept, drop one of its asks and hear its answer in a month, or break off the talks.",
+  "de": "\\n\\nWir können annehmen, eine seiner Forderungen fallen lassen und seine Antwort in einem Monat hören oder die Gespräche abbrechen."
+ },
+ "te_pa_org.10.d_end_one": {
+  "en": "\\n\\nWe may accept, or break off the talks.",
+  "de": "\\n\\nWir können annehmen oder die Gespräche abbrechen."
+ },
+ "te_pa_org.10.e": {
+  "en": "Agree to the rest, but keep the ban.",
+  "de": "Dem Rest zustimmen, aber das Verbot aufrechterhalten."
+ },
+ "te_pa_org.10.f": {
+  "en": "Minutes of the first session between the government's delegation and the organization's, kept by the government's secretary:\\n\\nThe organization's delegates read out their conditions and handed over a written copy.\\nThe government's delegation asked whether the conditions were final. The delegates said they came from their members, and that they had no power to change them.\\nThe government's delegation asked for time to consult, and the session was closed.\\nThe next session will be held when the government has its answer.",
+  "de": "Protokoll der ersten Sitzung zwischen der Delegation der Regierung und der der Organisation, geführt vom Sekretär der Regierung:\\n\\nDie Delegierten der Organisation verlasen ihre Bedingungen und übergaben eine schriftliche Abschrift.\\nDie Delegation der Regierung fragte, ob die Bedingungen endgültig seien. Die Delegierten sagten, sie kämen von ihren Mitgliedern und hätten keine Befugnis, sie zu ändern.\\nDie Delegation der Regierung bat um Zeit zur Beratung, und die Sitzung wurde geschlossen.\\nDie nächste Sitzung findet statt, wenn die Regierung ihre Antwort hat."
+ },
+ "te_pa_org.10.f_union": {
+  "en": "The government's negotiator and the union's, at the first session of the talks.\\n\\n\\\"We have read your offer. It is an amnesty for us and nothing for the people who sent us.\\\"\\n\\n\\\"It is an amnesty for people who broke the law. That is not nothing.\\\"\\n\\n\\\"Our members broke the law because the law gave them nothing else to do. Put the rest in writing and they will keep to it.\\\"\\n\\n\\\"I can take your list back with me. I cannot tell you what will be agreed.\\\"\\n\\n\\\"Then take it back, and tell them what I said about our members.\\\"",
+  "de": "Der Unterhändler der Regierung und der der Gewerkschaft bei der ersten Sitzung der Gespräche.\\n\\n„Wir haben Ihr Angebot gelesen. Es ist eine Amnestie für uns und nichts für die Leute, die uns geschickt haben.“\\n\\n„Es ist eine Amnestie für Leute, die das Gesetz gebrochen haben. Das ist nicht nichts.“\\n\\n„Unsere Mitglieder haben das Gesetz gebrochen, weil das Gesetz ihnen sonst nichts zu tun ließ. Schreiben Sie den Rest auf, und sie werden sich daran halten.“\\n\\n„Ich kann Ihre Liste mitnehmen. Ich kann Ihnen nicht sagen, was vereinbart wird.“\\n\\n„Dann nehmen Sie sie mit und sagen Sie ihnen, was ich über unsere Mitglieder gesagt habe.“"
+ },
+ "te_pa_org.10.g": {
+  "en": "Agree to the rest, but its leaders serve their sentences.",
+  "de": "Dem Rest zustimmen, aber seine Anführer verbüßen ihre Strafen."
+ },
+ "te_pa_org.10.h": {
+  "en": "Agree to the rest, but our restrictions stay.",
+  "de": "Dem Rest zustimmen, aber unsere Einschränkungen bleiben."
+ },
+ "te_pa_org.10.i": {
+  "en": "Break off the talks.",
+  "de": "Die Gespräche abbrechen."
+ },
+ "te_pa_org.10.t": {
+  "en": "What It Wants for a Deal",
+  "de": "Was es für ein Abkommen will"
+ },
+ "te_pa_org.11.a": {
+  "en": "Give it everything it asked for.",
+  "de": "Ihm alles geben, worum es gebeten hat."
+ },
+ "te_pa_org.11.d": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has turned down our counteroffer. It holds to everything it asked for:",
+  "de": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] hat unser Gegenangebot abgelehnt. Es hält an allem fest, worum es gebeten hat:"
+ },
+ "te_pa_org.11.d_end": {
+  "en": "\\n\\nWe may give it all of it, drop another of its asks and hear its answer in a month, or break off the talks. If it refuses a second counteroffer, it will walk away.",
+  "de": "\\n\\nWir können ihm alles geben, eine weitere seiner Forderungen fallen lassen und seine Antwort in einem Monat hören oder die Gespräche abbrechen. Lehnt es ein zweites Gegenangebot ab, wird es sich abwenden."
+ },
+ "te_pa_org.11.d_end_one": {
+  "en": "\\n\\nWe may give it all of it, or break off the talks.",
+  "de": "\\n\\nWir können ihm alles geben oder die Gespräche abbrechen."
+ },
+ "te_pa_org.11.f": {
+  "en": "The government's delegate waited in the anteroom while the organization's people talked among themselves behind the door. Twice the door opened and someone asked for water. When they called him back in, the counteroffer lay on the table where he had left it, unsigned. Their spokeswoman said they would sign their own list and no other, and asked him to put that to the government in those words.",
+  "de": "Der Delegierte der Regierung wartete im Vorzimmer, während die Leute der Organisation hinter der Tür unter sich berieten. Zweimal öffnete sich die Tür, und jemand bat um Wasser. Als man ihn wieder hereinrief, lag das Gegenangebot ungezeichnet auf dem Tisch, wo er es gelassen hatte. Ihre Sprecherin sagte, sie würden ihre eigene Liste unterschreiben und keine andere, und bat ihn, das der Regierung in genau diesen Worten zu überbringen."
+ },
+ "te_pa_org.11.t": {
+  "en": "Our Counteroffer Refused",
+  "de": "Unser Gegenangebot abgelehnt"
+ },
+ "te_pa_org.2.a": {
+  "en": "Order a sweep of its network.",
+  "de": "Eine Razzia gegen ihr Netzwerk anordnen."
+ },
+ "te_pa_org.2.b": {
+  "en": "Declare emergency measures.",
+  "de": "Notmaßnahmen ausrufen."
+ },
+ "te_pa_org.2.c": {
+  "en": "Offer them terms to put the weapons down.",
+  "de": "Ihnen Bedingungen anbieten, damit sie die Waffen niederlegen."
+ },
+ "te_pa_org.2.d": {
+  "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] has taken up arms. It now keeps an armed wing, answerable to its own leaders and not to any law. Its members have bought or taken weapons, and some of them have learned to use them.",
+  "de": "Die Organisation der [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] hat zu den Waffen gegriffen. Sie unterhält jetzt einen bewaffneten Arm, der nur ihren eigenen Anführern verantwortlich ist und keinem Gesetz. Ihre Mitglieder haben Waffen gekauft oder an sich genommen, und manche von ihnen haben gelernt, damit umzugehen."
+ },
+ "te_pa_org.2.e": {
+  "en": "We will not act yet.",
+  "de": "Wir handeln noch nicht."
+ },
+ "te_pa_org.2.f": {
+  "en": "Remarks heard in the capital in the week the news spread.\\n\\n\\\"The shop on the corner has put bars on its windows, and the baker opposite says he will do the same.\\\"\\n\\n\\\"I gave them money when they were collecting for the families. I would not give it now.\\\"\\n\\n\\\"My son goes to their meetings. I have told him not to bring anything home.\\\"\\n\\n\\\"My landlord says he will sell the building and go to his sister's in the country before any shooting starts.\\\"",
+  "de": "Bemerkungen, die in der Hauptstadt in der Woche zu hören waren, in der sich die Nachricht verbreitete.\\n\\n„Der Laden an der Ecke hat Gitter vor die Fenster gesetzt, und der Bäcker gegenüber sagt, er wolle es ebenso machen.“\\n\\n„Ich habe ihnen Geld gegeben, als sie für die Familien gesammelt haben. Jetzt würde ich es nicht mehr tun.“\\n\\n„Mein Sohn geht zu ihren Versammlungen. Ich habe ihm gesagt, er soll nichts mit nach Hause bringen.“\\n\\n„Mein Vermieter sagt, er verkauft das Haus und zieht zu seiner Schwester aufs Land, bevor die Schießerei losgeht.“"
+ },
+ "te_pa_org.2.f_union": {
+  "en": "\\\"You are my brother, so I will tell you and nobody else. I have joined the squads. We drill on Sundays past the gravel pits, twenty of us, with what guns the committee could buy. I did not join to start anything. If men are sent to break a picket, or soldiers, I want someone on our side who can stand their ground.\\\"",
+  "de": "„Du bist mein Bruder, deshalb sage ich es dir und sonst niemandem. Ich bin den Trupps beigetreten. Wir üben sonntags hinter den Kiesgruben, zwanzig Mann, mit den Gewehren, die das Komitee kaufen konnte. Ich bin nicht beigetreten, um irgendetwas anzufangen. Wenn Männer geschickt werden, um eine Streikpostenkette aufzubrechen, oder Soldaten, will ich jemanden auf unserer Seite haben, der standhalten kann.“"
+ },
+ "te_pa_org.2.t": {
+  "en": "Under Arms",
+  "de": "Unter Waffen"
+ },
+ "te_pa_org.5.a": {
+  "en": "Grant what they ask.",
+  "de": "Gewähren, was sie verlangen."
+ },
+ "te_pa_org.5.b": {
+  "en": "We will neither grant it nor refuse it.",
+  "de": "Wir werden es weder gewähren noch ablehnen."
+ },
+ "te_pa_org.5.c": {
+  "en": "Refuse the petition.",
+  "de": "Die Petition ablehnen."
+ },
+ "te_pa_org.5.d_demand": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. It does not ask for the law at once. It asks for our pledge that the law will be in force within two years. Its branches collected names for the petition at their meetings, and its leaders wait for our answer.",
+  "de": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] hat bei der Regierung eine Petition eingereicht, [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')] einzuführen. Sie verlangt das Gesetz nicht sofort. Sie verlangt unsere Zusage, dass das Gesetz innerhalb von zwei Jahren in Kraft sein wird. Ihre Ortsgruppen haben bei ihren Versammlungen Namen für die Petition gesammelt, und ihre Anführer warten auf unsere Antwort."
+ },
+ "te_pa_org.5.d_demand_mil": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')], and asks for our pledge that the law will be in force within two years. Its leaders have presented the petition as their last request. They have told their members that if we refuse, the organization will ask the government for nothing more.",
+  "de": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] hat bei der Regierung eine Petition eingereicht, [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')] einzuführen, und verlangt unsere Zusage, dass das Gesetz innerhalb von zwei Jahren in Kraft sein wird. Ihre Anführer haben die Petition als ihre letzte Bitte vorgelegt. Sie haben ihren Mitgliedern gesagt, dass die Organisation von der Regierung nichts mehr verlangen wird, wenn wir ablehnen."
+ },
+ "te_pa_org.5.d_recog": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to recognize it: to deal with its officers as the lawful representatives of its members, and to say so publicly. It keeps its offices and its lists of members open, and its leaders wait for our answer.",
+  "de": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] hat bei der Regierung eine Petition eingereicht, sie anzuerkennen: mit ihren Funktionären als den rechtmäßigen Vertretern ihrer Mitglieder zu verhandeln und das öffentlich zu erklären. Sie hält ihre Büros und ihre Mitgliederlisten offen, und ihre Anführer warten auf unsere Antwort."
+ },
+ "te_pa_org.5.d_terms": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')], which works in hiding, has sent word that it is ready to come back into the open on terms: an amnesty for its members, and its demands heard. The message reached us through a go-between, who knows only that it came from the organization's leaders.",
+  "de": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')], die im Verborgenen arbeitet, hat uns wissen lassen, dass sie bereit ist, unter Bedingungen wieder an die Öffentlichkeit zu treten: eine Amnestie für ihre Mitglieder und Gehör für ihre Forderungen. Die Nachricht erreichte uns über einen Mittelsmann, der nur weiß, dass sie von den Anführern der Organisation kam."
+ },
+ "te_pa_org.5.e": {
+  "en": "Answer as our policy toward the organization has it.",
+  "de": "So antworten, wie es unsere Politik gegenüber der Organisation vorsieht."
+ },
+ "te_pa_org.5.f": {
+  "en": "A clerk at the government's registry, to a new colleague:\\n\\n\\\"This one came with its own porters. Four boxes of names, every page numbered and signed at the foot by someone who swears the names on it are real. We count the pages, not the names. We note the day it came, write the receipt for the porters, and carry the boxes upstairs, where they will stand in the corridor until somebody above us decides what to answer.\\\"",
+  "de": "Ein Schreiber im Register der Regierung zu einem neuen Kollegen:\\n\\n„Die hier kam mit eigenen Trägern. Vier Kisten voller Namen, jede Seite nummeriert und am Fuß von jemandem unterschrieben, der schwört, dass die Namen darauf echt sind. Wir zählen die Seiten, nicht die Namen. Wir notieren den Tag des Eingangs, schreiben den Trägern die Quittung und bringen die Kisten nach oben, wo sie im Flur stehen werden, bis jemand über uns entscheidet, was zu antworten ist.“"
+ },
+ "te_pa_org.5.f_terms": {
+  "en": "The go-between came to the side door of the government building after dark and asked for the officer on duty. She carried one envelope, unsealed, and waited while he read the letter inside. It asked for an amnesty and named the organization, but no person. When he asked who had sent her, she said a man she did not know had paid her in the market that morning. The officer wrote down what she said, kept the envelope, and let her go.",
+  "de": "Der Mittelsmann kam nach Einbruch der Dunkelheit zur Seitentür des Regierungsgebäudes und fragte nach dem diensthabenden Offizier. Sie trug einen einzigen Umschlag, unversiegelt, und wartete, während er den Brief darin las. Er bat um eine Amnestie und nannte die Organisation, aber keine Person. Als er fragte, wer sie geschickt habe, sagte sie, ein Mann, den sie nicht kenne, habe sie an jenem Morgen auf dem Markt bezahlt. Der Offizier schrieb auf, was sie sagte, behielt den Umschlag und ließ sie gehen."
+ },
+ "te_pa_org.5.f_union": {
+  "en": "To the government, from the executive committee of the union. We send our request in writing, with the names of the members who stand behind it, branch by branch. Our members have been told that the committee asked for this and for nothing else, and that they are to keep to their work while they wait. The committee will read the government's answer aloud at every branch when it comes.",
+  "de": "An die Regierung, vom Exekutivkomitee der Gewerkschaft. Wir senden unser Anliegen schriftlich, mit den Namen der Mitglieder, die dahinterstehen, Ortsgruppe für Ortsgruppe. Unseren Mitgliedern wurde gesagt, dass das Komitee dies erbeten hat und nichts sonst und dass sie bei ihrer Arbeit bleiben sollen, während sie warten. Das Komitee wird die Antwort der Regierung in jeder Ortsgruppe laut verlesen, wenn sie eintrifft."
+ },
+ "te_pa_org.5.t": {
+  "en": "An Organization's Petition",
+  "de": "Die Petition einer Organisation"
  },
  "te_pb_summit.1.a": {
   "en": "Reaffirm what binds us together.",

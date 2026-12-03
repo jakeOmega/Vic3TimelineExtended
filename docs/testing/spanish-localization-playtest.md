@@ -24,3 +24,12 @@ What the next play-test in Spanish should look at. The Spanish is machine-transl
 | Check | Expect | If it fails |
 |---|---|---|
 | **Hybrid culture names.** Under the Assimilation Across Heritages rule's Hybrid Cultures setting, a pop that takes up another heritage's language: hover its culture. The mod writes some names itself («Birmano $heritage_group_african$», «Bantú de los Grandes Lagos …»), and the rest insert vanilla's own language and heritage-group names (`$language_akan$ $heritage_group_central_asian$`). | Both kinds read alike: the language word, then the heritage group, agreeing as vanilla's names do. | Change the mod-written names in `i18n/spanish/tm/te_hybrid_cultures_generated.json` to vanilla's form. Each language word repeats in all nine of its heritage-group names (`hc_<language>_<group>`), so swap it in every one, by a script-written correction chunk merged like any other (`i18n/README.md` § Running a translation pass, step 6). |
+
+## The twelfth update pass (2026-12-03)
+
+Run with no game install, so Private Actors' words weren't compared with vanilla's Spanish.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Holding names.** A firm's page in the Private Actors tab and the overview's holdings: a company town, a laboratory, a concession. Also the throughput modifier on a company's own building. | The holding first, then the company: «Poblado de empresa de Krupp»; the throughput concept, then «de» and the building. | The order comes from memory entries for keys `prepare` skips, because they hold no words (`i18n/README.md`, the twelfth pass). Change the pattern in every key of that shape in `i18n/spanish/tm/te_pa_generated.json`, by script. |
+| **Panels fit.** The Private Actors tab: the overview, a firm's page with its ledger, and a movement organization's page. | Labels fit their boxes. | Shorten the label's `"es"` in `i18n/spanish/tm/<file>.json`, keeping its `"en"`. |

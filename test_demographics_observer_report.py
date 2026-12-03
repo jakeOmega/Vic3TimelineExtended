@@ -114,6 +114,14 @@ class TestSummary(unittest.TestCase):
         self.assertEqual(report["tags"]["GBR"][1836]["people"], 2_000_000)
         self.assertEqual(report["world"][1836]["people"], 2_000_000)
 
+    def test_anchors_hold_1950_and_1980_for_six_countries(self):
+        """#2234: history's population and life expectancy for the six largest Western economies in 1950 and 1980,
+        record-only (no band: one AI game is a draw, not the mean)."""
+        for tag in ("FRA", "GBR", "GER", "ITA", "JAP", "USA"):
+            for year in (1950, 1980):
+                for field in ("people", "e0"):
+                    self.assertTrue(any(a[:3] == (tag, year, field) for a in R.ANCHORS), (tag, year, field))
+
     def test_anchors_carry_target_and_logged_value(self):
         gbr_tfr = [a for a in self.report["anchors"] if a["where"] == "GBR" and a["year"] == 1836 and a["field"] == "tfr"]
         self.assertEqual(len(gbr_tfr), 1)

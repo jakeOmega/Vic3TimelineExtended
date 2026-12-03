@@ -447,7 +447,7 @@ class TestWorldsView(unittest.TestCase):
             "nd_seen_readiness_factor_target", "nd_seen_exposed_warheads_vs_saved", "nd_seen_exposed_warheads_vs_target",
             "nd_seen_survivors_vs_saved", "nd_seen_survivors_vs_target", "nd_redundancy_command_seen",
             "nd_redundancy_believed", "nd_seen_readiness_factor_issuer", "nd_seen_exposed_warheads_vs_issuer",
-            "nd_seen_survivors_vs_issuer")
+            "nd_seen_survivors_vs_issuer", "nd_ai_disarm_survivors_vs_saved")
     # The true state the world never sees (test_nuclear_layout.TRUE_VARS less
     # launch authority, public since rework spec §14.2, and readiness, which a
     # crisis shows each side of the other: test_readiness_only_in_a_crisis).
@@ -979,6 +979,80 @@ class TestCalibration(unittest.TestCase):
 
 
 
+class TestDisarmingStrike(unittest.TestCase):
+    """From a nuclear taboo of 30 the AI strikes an enemy able to answer first
+    only to disarm it, or in a war for its survival it is losing (owner,
+    2026-12-02). Whether a Forces salvo could disarm it is the world's view of
+    the victim against the attacker's spare warheads at the chance one gets
+    through. The victim is the posture, scope:nd_sv_enemy the attacker."""
+
+    VALUES = ROOT / "common/script_values/nuclear_deterrence_values.txt"
+    EFFECTS = ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"
+    # A fledgling power: one warhead, radar, nothing else hardened, Central.
+    FLEDGLING = dict(authority=1, public_estimate=1, radar=True, icbms=False, missile_submarines=False,
+                     missile_defense=False)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.model = RiskModel()
+        cls.limit = cls.model.number("nd_ai_disarm_survivors_max", Posture())
+
+    def left(self, attacker=None, **victim):
+        attacker = attacker or Posture(stockpile=9, capital_hit_share=0.9, icbms=False, pgm=False)
+        return self.model.number("nd_ai_disarm_survivors_vs_saved",
+                                 Posture(enemy=attacker, **{**self.FLEDGLING, **victim}))
+
+    def test_a_fledgling_arsenal_can_be_disarmed(self):
+        # The world's survivability at Heightened: 36 % with radar, 22.5 % without,
+        # 10 less when the attacker bases weapons next door.
+        self.assertTrue(math.isclose(self.left(), 0.36))
+        self.assertTrue(math.isclose(self.left(radar=False), 0.225))
+        self.assertTrue(math.isclose(self.left(radar=False, public_estimate=2, based_near=True), 0.25))
+        for victim in ({}, dict(radar=False), dict(radar=False, public_estimate=2, based_near=True),
+                       dict(authority=4)):
+            self.assertLessEqual(self.left(**victim), self.limit, victim)
+
+    def test_anything_more_keeps_an_answer(self):
+        for victim in (dict(public_estimate=2), dict(public_estimate=2, radar=False), dict(authority=2),
+                       dict(authority=3), dict(missile_defense=True), dict(icbms=True),
+                       dict(missile_submarines=True), dict(public_estimate=10, radar=False, based_near=True)):
+            self.assertGreater(self.left(**victim), self.limit, victim)
+
+    def test_the_salvo_must_be_able_to_land_enough(self):
+        # No spare warhead: the whole estimate is left.
+        self.assertEqual(self.left(attacker=Posture(stockpile=1, capital_hit_share=0.9, icbms=False, pgm=False)), 1)
+        # One spare at an even chance of getting through reaches half a
+        # warhead, short of the 0.64 exposed.
+        self.assertTrue(math.isclose(
+            self.left(attacker=Posture(stockpile=2, capital_hit_share=0.5, icbms=False, pgm=False)), 0.5))
+        # Precision weapons and an ICBM force double what each one destroys.
+        self.assertTrue(math.isclose(
+            self.left(attacker=Posture(stockpile=2, capital_hit_share=0.5, icbms=True, pgm=True)), 0.36))
+
+    def test_the_hidden_state_changes_nothing(self):
+        for hidden in (dict(stockpile=50), dict(survivability=0), dict(safeguards=3), dict(readiness=0)):
+            self.assertEqual(self.left(**hidden), self.left(), hidden)
+
+    def test_stored_weekly_by_an_effect(self):
+        effects = strip_comments(read(self.EFFECTS))
+        weekly = squash(block(effects, "nd_weekly_update"))
+        self.assertLess(weekly.index("nd_ai_refresh_disarmable = yes"), weekly.index("nd_log_strike_eligibility = yes"))
+        refresh = squash(block(effects, "nd_ai_refresh_disarmable"))
+        self.assertTrue(refresh.startswith("if = { limit = { has_variable_list = nd_ai_disarmable } "
+                                           "clear_variable_list = nd_ai_disarmable }"), refresh[:120])
+        for needle in ("nd_is_armed = yes", "is_at_war = yes", "nd_ai_salvo_spare_value >= 1",
+                       "has_war_with = scope:nd_dis_self", "nd_believed_armed = yes",
+                       # Unseeded, the world's estimate reads 0 and would pass anyone.
+                       "has_variable = nd_public_estimate",
+                       "NOT = { nd_has_armed_guarantor_against = { AGAINST = scope:nd_dis_self } }",
+                       "scope:nd_dis_self = { save_scope_as = nd_sv_enemy }",
+                       "limit = { nd_ai_disarm_survivors_vs_saved <= nd_ai_disarm_survivors_max }",
+                       "add_to_variable_list = { name = nd_ai_disarmable target = scope:nd_dis_enemy }"):
+            self.assertIn(needle, refresh, needle)
+        self.assertTrue(refresh.endswith("if = { limit = { exists = scope:nd_sv_enemy } "
+                                         "clear_saved_scope = nd_sv_enemy } }"), refresh[-120:])
+
+
 class TestAiSalvo(unittest.TestCase):
     """The AI's missions by rule (owner, 2026-10-28; rework spec §9, §14.4).
     The attacker is the posture; scope:nd_sv_enemy its enemy."""
@@ -1031,6 +1105,14 @@ class TestAiSalvo(unittest.TestCase):
                                       enemy=small), 2)
         self.assertEqual(self.mission(doctrine=2, stockpile=9, capital_hit_share=0.9, capital_in_reach=False,
                                       enemy=small), 1)
+        # A strike licensed only as a disarming salvo (owner, 2026-12-02): Forces
+        # under any doctrine, over Leadership, and nothing without a spare warhead.
+        self.assertEqual(self.mission(doctrine=2, stockpile=9, must_disarm=True, enemy=delegated), 2)
+        self.assertEqual(self.mission(doctrine=2, stockpile=9, capital_hit_share=0.9, must_disarm=True,
+                                      enemy=small), 2)
+        self.assertEqual(self.mission(doctrine=5, stockpile=9, capital_hit_share=0.9, must_disarm=True,
+                                      enemy=small), 2)
+        self.assertEqual(self.mission(doctrine=2, stockpile=1, must_disarm=True, enemy=delegated), 1)
 
     def test_spare_keeps_a_reserve(self):
         spare = {s: self.model.number("nd_ai_salvo_spare_value", Posture(stockpile=s)) for s in (1, 2, 3, 9, 10, 30)}
@@ -1055,6 +1137,17 @@ class TestAiSalvo(unittest.TestCase):
         # where ceil(2R) alone would land 2.4, under R.
         self.assertEqual(size("nd_ai_salvo_size_value", Posture(stockpile=30, capital_hit_share=0.4, enemy=small)),
                          13)
+        # Disarming: the Forces need at the chance a warhead gets through, so
+        # the warheads expected to land cover the arsenal. One believed warhead
+        # at 0.9 takes 2, at 0.4 takes 3; the plain Forces salvo fires 1.
+        fledgling = Posture(authority=2, believed_stockpile=1)
+        plain = Posture(doctrine=5, stockpile=30, icbms=False, pgm=False, enemy=fledgling)
+        self.assertEqual(size("nd_ai_salvo_size_value", plain), 1)
+        self.assertEqual(size("nd_ai_salvo_size_value", replace(plain, must_disarm=True)), 2)
+        self.assertEqual(size("nd_ai_salvo_size_value", replace(plain, must_disarm=True, capital_hit_share=0.4)), 3)
+        # ...within the spare: two spare warheads at 0.4.
+        self.assertEqual(size("nd_ai_salvo_size_value", replace(plain, stockpile=3, must_disarm=True,
+                                                                capital_hit_share=0.4)), 2)
 
     def test_accept_effect_routes_ai_missions(self):
         nuke = (ROOT / "common/diplomatic_actions/nuke.txt").read_text(encoding="utf-8-sig")

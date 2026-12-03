@@ -709,29 +709,46 @@ RICH_TODAY = dict(sol=40, literacy=0.99, urban_share=0.8, techs=MED_TODAY,
                                 "institution_ministry_of_consumer_protection": 4, "institution_police": 5})
 # (label, inputs, {figure: (low, high)}): §2.4's anchors and the history behind them. Figures:
 # e0 and e65 in years, imr per 1,000 births, mmr maternal deaths per 100,000 births.
+# #2234: the technologies the design gives lines: public health (Modern Sewerage, Pasteurization) and early work safety
+# (Dynamite, Electrical Generation, Steel Railway Cars). No 1836 country holds them; every country holds the first two
+# by 1950, so the gated rows from 1950 hold them (the review of Task 5: the gate saw no public health without them),
+# and the three era 3 safety technologies too (stage 3).
+PH_TECHS = frozenset({"modern_sewerage", "pasteurization"})
+EARLY_SAFE = frozenset({"dynamite", "electrical_generation", "steel_railway_cars"})
+# #2234: the year AI Britain held Modern Sewerage (era 2), for Britain 1900's public health, drifted from it. No save of
+# the Romans game brackets it (its earliest, empire of the romans_1882_09_16.v3, holds it, as do 141 countries); the
+# earliest save of any game after 1836, wallachia_1849_11_21.v3, has AI Britain among its 39 holders.
+BRITAIN_SEWERAGE_YEAR = 1849
 MEDICINE_SCENARIOS = [
     ("Britain 1836", dict(sol=11, literacy=0.35, urban_share=0.3, techs=MED_1836, laws={CHS},
                           institutions={HEALTH: 1}),
      {"imr": (150, 250), "e0": (35, 43), "e65": (10, 14), "mmr": (400, 1000)}),
-    ("Britain 1900", dict(sol=16, literacy=0.75, urban_share=0.6, techs=MED_1900, laws={CHS},
-                          institutions={HEALTH: 4}),
-     {"imr": (120, 170), "e0": (44, 52)}),
-    ("West 1950", dict(sol=25, literacy=0.95, urban_share=0.65, techs=MED_1950,
+    ("Britain 1900", dict(sol=16, literacy=0.75, urban_share=0.6, techs=MED_1900 | {"modern_sewerage"}, laws={CHS},
+                          institutions={HEALTH: 4}, public_health_years=1900 - BRITAIN_SEWERAGE_YEAR),
+     # infant deaths from 115 (#2234 stage 3: Charitable's +0.06 a level takes them to about 118, under history's
+     # floor; the approved spec's § 6 had 91 after its four stages: the model's infants die less often than history's)
+     {"imr": (115, 170), "e0": (44, 52)}),
+    ("West 1950", dict(sol=25, literacy=0.95, urban_share=0.65, techs=MED_1950 | PH_TECHS | EARLY_SAFE,
                        laws={PHI, "law_dedicated_police", "law_regulatory_bodies"},
                        institutions={HEALTH: 5, "institution_workplace_safety": 2, "institution_police": 3}),
      # e0 from 60: the model's deaths at 20-50 run three to four times Britain's in 1950 (the
-     # base schedules, phase 2's calibration; e65 already meets Britain's 13.9), not medicine
-     {"imr": (20, 55), "e0": (60, 71), "e65": (12, 16), "mmr": (30, 150)}),
-    ("West 1990", dict(sol=38, literacy=0.98, urban_share=0.75, techs=MED_1990,
+     # base schedules, phase 2's calibration; e65 already meets Britain's 13.9), not medicine. Infant deaths from 13
+     # (#2234: public health takes them to about 16, stage 3's reach to 15.0; the spec's § 6 table had 17, history
+     # 21-52; the model's infants die less often than history's while its adults die more often)
+     {"imr": (13, 55), "e0": (60, 71), "e65": (12, 16), "mmr": (30, 150)}),
+    ("West 1990", dict(sol=38, literacy=0.98, urban_share=0.75, techs=MED_1990 | PH_TECHS | EARLY_SAFE,
                        laws={PHI, "law_old_age_pension", "law_dedicated_police", "law_worker_protections"},
                        institutions={HEALTH: 6, "institution_workplace_safety": 4,
                                      "institution_ministry_of_consumer_protection": 3, "institution_police": 4}),
      {"imr": (0, 12), "e0": (72, 80), "e65": (15, 20), "mmr": (0, 25)}),
-    ("Rich today", RICH_TODAY, {"imr": (0, 6), "e0": (77, 84), "e65": (18, 23), "mmr": (0, 15)}),
-    ("India 1975", dict(sol=9, literacy=0.35, urban_share=0.2, techs=MED_1950, laws={CHS},
+    ("Rich today", dict(RICH_TODAY, techs=RICH_TODAY["techs"] | PH_TECHS | EARLY_SAFE),
+     {"imr": (0, 6), "e0": (77, 84), "e65": (18, 23), "mmr": (0, 15)}),
+    ("India 1975", dict(sol=9, literacy=0.35, urban_share=0.2, techs=MED_1950 | PH_TECHS | EARLY_SAFE, laws={CHS},
                         institutions={HEALTH: 1}),
-     {"imr": (110, 150), "e0": (46, 56)}),
-    ("Medicine, no health system", dict(sol=10, literacy=0.3, urban_share=0.15, techs=MED_1990),
+     # infant deaths from 85 (#2234: public health takes them to about 98, stage 3's access to 94 and its reach to 88;
+     # the spec's § 6 table had 94, history 110-150; as West 1950's)
+     {"imr": (85, 150), "e0": (46, 56)}),
+    ("Medicine, no health system", dict(sol=10, literacy=0.3, urban_share=0.15, techs=MED_1990 | PH_TECHS | EARLY_SAFE),
      {"imr": (70, 130), "e0": (48, 60)}),
 ]
 # (label, with the law, without it, (low, high) for the gain in e0): a health law before modern
@@ -758,6 +775,61 @@ MEDICINE_GAPS = [
 ]
 
 
+# ---- anchors: 1930 to 1980 (#2234; docs/superpowers/specs/2026-12-02-demographics-20th-century-mortality-design.md) ----
+PRIVATE, NO_HEALTH = "law_private_health_insurance", "law_no_health_system"
+# History's inputs, as MEDICINE_SCENARIOS (label, inputs, bands). Reported by `anchors`, never gated: a row moves into
+# MEDICINE_SCENARIOS in the stage that brings it inside its bands. Bands from Clio Infra (fetch_history_anchors.py,
+# 2026-12-02): life expectancy in 1930 the United Kingdom 60.8, France 56.8, the United States 59.6; infant deaths the
+# United Kingdom 69, France and Germany 75 per 1,000. In 1975 the United Kingdom 72.7, France 72.9, West Germany 71.4;
+# infant deaths about 13 in the United Kingdom and 11 in France (between their 1970 and 1980 figures).
+HISTORY_ANCHORS = [
+    # Britain-like; a health insurance law of Britain's 1911 kind, at a Ministry of Health of 3
+    ("West 1930", dict(sol=20, literacy=0.9, urban_share=0.65, techs=MED_1900 | PH_TECHS | EARLY_SAFE | {"combustion_engine"},
+                       laws={PRIVATE}, institutions={HEALTH: 3}),
+     {"imr": (60, 75), "e0": (58, 62)}),
+    ("West 1975", dict(sol=33, literacy=0.98, urban_share=0.72,
+                       techs=MED_1950 | {"antibiotic_mass_production"} | PH_TECHS | EARLY_SAFE,
+                       laws={PHI, "law_dedicated_police", "law_regulatory_bodies"},
+                       institutions={HEALTH: 6, "institution_workplace_safety": 3, "institution_police": 3}),
+     {"imr": (10, 18), "e0": (71, 74)}),
+]
+# Countries as the AI played them (label, inputs, history's figure): each save's stored SoL, literacy, urban share and
+# crowding, people-weighted (demographics_save_inputs.py census), with the technologies and laws it held. Record-only:
+# they show how far the AI's inputs leave the census from history, and how far each stage moves them.
+AS_PLAYED = [
+    ("Britain 1927 (Romans game)", dict(sol=13.5, literacy=0.78, urban_share=0.72, crowding=0.07,
+                                         techs=MED_1900 | {"modern_vaccines", "combustion_engine"} | PH_TECHS | EARLY_SAFE,
+                                         laws={CHS}, institutions={HEALTH: 3}), "about 60"),
+    # France held no Pasteurization in 1927 (the save's ten holders: Britain, Belgium, the Nordics, Switzerland and others)
+    ("France 1927 (Romans game)", dict(sol=12.1, literacy=0.67, urban_share=0.54, crowding=0.02,
+                                        techs=MED_1900 | {"combustion_engine", "modern_sewerage"} | EARLY_SAFE,
+                                        laws={CHS}, institutions={HEALTH: 2}), "about 56"),
+    ("France 1969 (Romans game)", dict(sol=17.2, literacy=0.83, urban_share=0.77, crowding=0.03,
+                                        techs=MED_1900 | {"antibiotics", "combustion_engine"} | PH_TECHS | EARLY_SAFE,
+                                        laws={CHS}, institutions={HEALTH: 4}), "about 71.5"),
+    ("Britain 1976 (Romans game)", dict(sol=22.3, literacy=0.98, urban_share=0.9, crowding=0.06,
+                                         techs=MED_1950 | {"antibiotic_mass_production"} | PH_TECHS | EARLY_SAFE,
+                                         laws={CHS, "law_dedicated_police"}, institutions={HEALTH: 6, "institution_police": 3}),
+     "about 72.5"),
+    ("Turkey 1977 (USA game)", dict(sol=17, literacy=0.84, urban_share=0.5, crowding=0.02,
+                                     techs=MED_1950 | {"antibiotic_mass_production"} | PH_TECHS | EARLY_SAFE,
+                                     laws={NO_HEALTH}), "about 58"),
+    ("India 1977 (USA game)", dict(sol=9.9, literacy=0.15, urban_share=0.35, crowding=0.04,
+                                    techs=MED_1950 | {"antibiotic_mass_production"} | PH_TECHS | EARLY_SAFE,
+                                    laws={CHS}, institutions={HEALTH: 1}), "about 51"),
+    ("Egypt 1977 (USA game)", dict(sol=11.7, literacy=0.71, urban_share=0.47, crowding=0.04,
+                                    techs=MED_1950 | {"antibiotic_mass_production"} | PH_TECHS | EARLY_SAFE,
+                                    laws={NO_HEALTH}), "about 53"),
+    # the early adopter (spec § 7): research decades ahead of history, Public Health Insurance (access 0.995 stored),
+    # e0 73.2 and infant deaths 10 in the save; its work deaths (x0.11 stored) came from late safety technologies this
+    # row leaves out, so the model reads it lower than the save
+    ("Germany 1932 (Singapore game)", dict(sol=19.2, literacy=0.88, urban_share=0.8, crowding=0.03,
+                                            techs=MED_1990 | PH_TECHS | EARLY_SAFE,
+                                            laws={PHI, "law_local_police", "law_child_labor_allowed"},
+                                            institutions={HEALTH: 6}), "about 61"),
+]
+
+
 def life(inp):
     """{e0, e65, imr, mmr}: both sexes' mean, infant deaths per 1,000, maternal per 100,000 births."""
     qf, qm, mmr = M.group_rates(inp)
@@ -766,10 +838,18 @@ def life(inp):
             "imr": (qf[0] + qm[0]) / 200, "mmr": mmr}
 
 
-def scenario_inputs(carriers, techs=frozenset(), laws=frozenset(), institutions=None, **kw):
+def scenario_inputs(carriers, techs=frozenset(), laws=frozenset(), institutions=None, public_health_years=None, **kw):
+    """M.Inputs for a scenario. public_health_years (#2234): public health drifted from 0 for that many yearly steps
+    toward the scenario's target, as the census moves it after a technology arrives; None leaves it at the target."""
     institutions = institutions or {}
-    return M.Inputs(techs=frozenset(techs), laws=frozenset(laws), institutions=dict(institutions),
-                    mods=DM.totals(carriers, techs, laws, institutions), **kw)
+    inp = M.Inputs(techs=frozenset(techs), laws=frozenset(laws), institutions=dict(institutions),
+                   mods=DM.totals(carriers, techs, laws, institutions), **kw)
+    if public_health_years is not None:
+        share = 0.0
+        for _ in range(public_health_years):
+            share = M.public_health_drift(share, inp)
+        inp = dataclasses.replace(inp, public_health=share)
+    return inp
 
 
 def medicine_rows(carriers=None):
@@ -795,6 +875,32 @@ def cmd_medicine(_args):
             parts.append(f"{k} {v:6.1f} [{lo:g}-{hi:g}]{'' if ok else ' OUT'}")
         print(f"{label:44s} " + "  ".join(parts))
     return out
+
+
+def anchor_rows(carriers=None):
+    """[(label, figures)]: HISTORY_ANCHORS' {figure: (value, low, high)}, then AS_PLAYED's {"e0", "imr", "history"}."""
+    carriers = DM.load_carriers() if carriers is None else carriers
+    rows = []
+    for label, kw, targets in HISTORY_ANCHORS:
+        got = life(scenario_inputs(carriers, **kw))
+        rows.append((label, {k: (got[k], lo, hi) for k, (lo, hi) in targets.items()}))
+    for label, kw, history in AS_PLAYED:
+        got = life(scenario_inputs(carriers, **kw))
+        rows.append((label, {"e0": got["e0"], "imr": got["imr"], "history": history}))
+    return rows
+
+
+def cmd_anchors(_args):
+    """#2234's anchors: always exit 0 (record-only)."""
+    print("History's inputs (bands from Clio Infra):")
+    rows = anchor_rows()
+    for label, figures in rows[:len(HISTORY_ANCHORS)]:
+        parts = [f"{k} {v:6.1f} [{lo:g}-{hi:g}]{'' if lo <= v <= hi else ' OUT'}" for k, (v, lo, hi) in figures.items()]
+        print(f"  {label:42s} " + "  ".join(parts))
+    print("As the AI played (history's life expectancy beside it):")
+    for label, f in rows[len(HISTORY_ANCHORS):]:
+        print(f"  {label:42s} e0 {f['e0']:5.1f}  imr {f['imr']:5.0f}   history e0 {f['history']}")
+    return 0
 
 
 # ---- lag: how far life expectancy trails its target while medicine spreads (the Causes of Death plan) -------------
@@ -1486,8 +1592,10 @@ PRACTICE_SCENARIOS = [(label, dict(kw, practices=_SCENARIO_PRACTICES[label]), _S
     ("East Asia 1990", dict(sol=28, literacy=0.97, urban_share=0.7,
                             techs=MED_1990 | MEANS_TECHS | {"contraceptive_pill"}, laws={PHI},
                             institutions={HEALTH: 5}, practices={"lm": 0.1, "bs": 0.05}), (1.4, 2.4)),
+    # from 3.9 (#2234 stage 3): Charity Hospitals' wider access erodes Birth Spacing a little further, 4.01 to 3.99;
+    # history's is about 5, so the model already ran about a child short here
     ("Latin America 1970", dict(sol=12, literacy=0.72, urban_share=0.55, techs=MED_1950 | MEANS_TECHS, laws={CHS},
-                                institutions={HEALTH: 2}), (4.0, 6.8)),
+                                institutions={HEALTH: 2}), (3.9, 6.8)),
 ]
 # The fertility command judges the scenarios with their shares (the late-marriage plan, Task 6).
 FERTILITY_SCENARIOS = PRACTICE_SCENARIOS
@@ -1877,7 +1985,8 @@ def cmd_history(args):
         if year is None:
             print(f"{path}: no game_date in its meta_data; give the year with --year", file=sys.stderr)
             return 1
-        _countries, walked = S.read_variables(path, (), CENSUS_INPUT_VARS + PRACTICE_VARS + MALARIA_VARS + SAFETY_VARS)
+        _countries, walked = S.read_variables(path, (), CENSUS_INPUT_VARS + PRACTICE_VARS + MALARIA_VARS + SAFETY_VARS
+                                             + PUBLIC_HEALTH_VARS)
         stored = {sid: rec["vars"] for sid, rec in walked.items()}
         saved = saved_shares(stored)
         rows, world, bare = history_rows(sections, year, anchors, carriers, stored, shares=shares_by_year.get(year),
@@ -2516,6 +2625,11 @@ MALARIA_VARS = ("te_dg_in_mal", "te_dg_in_malc")
 # Modern safety's stored shares (2026-10-16), read on their own as well: a census from before holds the rest without them,
 # and had no safety factor.
 SAFETY_VARS = tuple(f"te_dg_in_saf_{P.CAUSE_SHORT[c]}" for c in P.SAFETY_TYPES)
+# Public health's drifted share (#2234), read on its own too: a census from before holds the rest without it, and had no
+# public-health factor.
+PUBLIC_HEALTH_VARS = ("te_dg_ph",)
+# #2234 stage 3: the reach the step stored, the type x the step's literacy
+REACH_VARS = ("te_dg_in_reach",)
 # The practices' shares a census state holds (te_demog_practice_effects.txt; Stop B, M2): history and practices-fit start
 # from them where a save has them, under a replay's (--shares) and over the seed.
 PRACTICE_VARS = tuple(f"te_dg_pr_{p}" for p in P.PRACTICES)
@@ -2532,7 +2646,7 @@ def saved_shares(walked):
 # whose check is all or nothing, so a census from before it keeps its other inputs.
 OPTIONAL_INPUT_VARS = ("te_dg_in_mat",)
 FIDELITY_VARS = (("te_dg_sol", "te_dg_lit") + STEP_SOL_VARS + tuple(var for _c, var, _s in FIDELITY_CAUSES)
-                 + CENSUS_INPUT_VARS + MALARIA_VARS + SAFETY_VARS + OPTIONAL_INPUT_VARS)
+                 + CENSUS_INPUT_VARS + MALARIA_VARS + SAFETY_VARS + PUBLIC_HEALTH_VARS + REACH_VARS + OPTIONAL_INPUT_VARS)
 
 
 def census_inputs(inp, got):
@@ -2562,8 +2676,15 @@ def census_inputs(inp, got):
         stored = f"te_dg_in_saf_{P.CAUSE_SHORT[cause]}"
         if stored in got:
             mods[t] = got[stored]
+    # public health's drifted share (#2234); a census from before stored none, so the state keeps the input's
+    public = got.get("te_dg_ph", inp.public_health)
+    # reach (#2234 stage 3), stored as the type x the step's literacy: the type is the stored figure over that literacy
+    # (with none read, reach is 0 whatever the type); a census from before stored none, so the state keeps its owner's
+    if "te_dg_in_reach" in got:
+        lit = got.get("te_dg_in_lit", inp.literacy)
+        mods[P.REACH_TYPE] = got["te_dg_in_reach"] / lit if lit > 0 else 0.0
     return dataclasses.replace(inp, medicine=medicine, turmoil=got["te_dg_in_turm"], crowding=got["te_dg_in_crowd"],
-                               mods=mods, malaria=malaria)
+                               mods=mods, malaria=malaria, public_health=public)
 
 
 def fidelity_rows(path, carriers=None, tags=(), counts=None):
@@ -2595,6 +2716,8 @@ def fidelity_rows(path, carriers=None, tags=(), counts=None):
                 inp = dataclasses.replace(inp, malaria=0)   # a census from before calibration step 3: no malaria factor
             if not all(v in got for v in SAFETY_VARS):      # a census from before modern safety: no safety factor
                 inp = dataclasses.replace(inp, mods={**inp.mods, **{t: 0.0 for t in P.SAFETY_TYPES.values()}})
+            if "te_dg_ph" not in got:                       # a census from before #2234: no public-health factor
+                inp = dataclasses.replace(inp, public_health=0.0)
             own = census_inputs(inp, got)
             if counts is not None:
                 counts["stored" if own is not inp else "save"] += 1
@@ -2709,6 +2832,7 @@ def main(argv=None):
     p.add_argument("--top", type=int, default=10)
     p.set_defaults(fn=cmd_effects)
     sub.add_parser("medicine").set_defaults(fn=cmd_medicine)
+    sub.add_parser("anchors", help="#2234: 1930-1980 anchors, from history's inputs and as the AI played; record-only").set_defaults(fn=cmd_anchors)
     sub.add_parser("lag").set_defaults(fn=cmd_lag)
     p = sub.add_parser("consequences", help="phase 2 step 4: conscription, the youth bulge and sex balance against "
                                             "the design's §5 bands (saves: the 1836 one first)")

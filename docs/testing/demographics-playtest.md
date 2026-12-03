@@ -1956,3 +1956,94 @@ result would change. The harness's Impact of Institutions and the technology hoo
    hooks already refresh the pairs at once and again a day later (`te_demog_events.4`, then `te_demog_events.5` with
    `days = 1`, since a delayed state event never runs), so a pair that has not followed a law by the next day
    (item 2 of "Phase 2 step 1: the interfaces") is not the event's timing: bring it to the owner.
+
+## Public health (#2234, 2026-12-02)
+
+Infection gains a factor, 1 − the state's public-health share, from Modern Sewerage (0.03) and Pasteurization (0.40)
+in proportion to the urban share up to 60% (`docs/systems/mod_systems/demographics.md`, "Public health"). Offline:
+`test_demographics_registry.py` holds the script to the model (`TestPublicHealthDriftScript`, the public factor in
+`TestCauseFactorsScript`), and `test_demographics_modifiers.py` the two carriers. No self-check: the type is read
+with `modifier:` like the census's other script-only state types.
+
+1. **The hover** (Full). A state whose owner holds Pasteurization: the Causes of Death infection row's hover lists
+   Public health between Medicine and the standard of living, ×1.00 → a lower target the year Pasteurization lands,
+   the arrow closing about 5% of the gap a year. A rural state's target cuts less than a town state's.
+2. **An old save** (Full). A save from before #2234 loads with the line at ×1.00 (no stored share); a state whose owner
+   holds Pasteurization shows the arrow to its target (×1.00 → about ×0.7) until its next yearly census, which sets
+   the line to the target at once; no error.log line about `te_dg_ph`.
+3. **The technologies' tooltips** (any rule). Modern Sewerage and Pasteurization list Public Health (3% and 40%);
+   with the census off the name carries the "census only" tag.
+4. **The 1836–1900 gate run** (Full, observer, normal speed). The world multiple stays inside ×1.40–1.65
+   (`demographics_observer_report.py --saves`); the offline bound puts the change at +0.7% at most. Record when AI
+   Britain researches Pasteurization: the Romans game had it between 1882 and 1927, and the fit assumed history's
+   pace.
+5. **The rule off and on** (Full, then Disabled across a state's yearly pulse, then Full). The reseed keeps the
+   state's public-health share: its hover line reads as before, arrow and all, and doesn't jump to the target.
+
+## Access caps, reach and early safety (#2234 stage 3, 2026-12-02)
+
+Charity Hospitals and Private Health Insurance give 6 and 8 points of health-care access a Ministry of Health level;
+access stops at 80% under Charity Hospitals or No Health System and 90% under Private. Infection's medicine reaches past
+access as far as Modern Vaccines' line (0.25) times literacy. Dynamite, Electrical Generation and Steel Railway Cars
+prevent a fifth of work deaths, and Knowledge Economy's work line is 0.05 (`docs/systems/mod_systems/demographics.md`,
+"Access", "Reach", "Modern safety"). Offline: `test_demographics_registry.py` holds the cap and reach to the model
+(`TestAccessCapScript`, `test_reach_matches_the_model`), `test_demographics_modifiers.py` the carriers. No self-check:
+`has_law_or_variant` and `modifier:` reads, as elsewhere in the census. No health law has a variant today, so the cap's
+variant read is the registry's alone (`test_a_variant_of_public_reaches_everyone`).
+
+1. **The cap in the hover** (Full). Under Charity Hospitals at Ministry of Health level 7 or more, the Health Care
+   Access hover's "The most the health law allows" reads 80%, and "Where it is heading" stops there while markets,
+   charity and the law add up to more. Enact Public Health Insurance: the cap reads 100%.
+2. **Reach** (Full). After Modern Vaccines, the infection row's Medicine factor falls at the next yearly count by
+   more in a literate state than in an illiterate one with the same access; the hover's lore names Reach of Medicine.
+   An old save's states read medicine without reach until their next count; no error.log line about `te_dg_in_reach`.
+3. **The tooltips** (any rule). Modern Vaccines lists Reach of Medicine 25%; Dynamite, Electrical Generation and Steel
+   Railway Cars list work safety 7%, 7% and 6%; Knowledge Economy 5%. With the census off each carries the "census
+   only" tag.
+4. **The observer run to 1980** (Full, observer). France and Britain about 53M and 56M in 1976 (#2234's complaint:
+   about 30M); life expectancy in the West about 66 in 1950 and 70 or more by 1980
+   (`demographics_observer_report.py --saves`, its 1950 and 1980 columns). The 1836–1900 world multiple stays inside
+   ×1.40–1.65; the offline bounds put stages 2 and 3 together at +1% at most.
+
+## A Report on Social Insurance (#2234 stage 4, 2026-12-02)
+
+`te_demog_wave.11`, under Full: once any country has researched Antibiotics, a country under No Health System or
+Charity Hospitals that knows Pharmaceuticals hears it a chance in five a year, at once when a neighbor or bloc partner's
+infants die two-thirds as often or less, or as a war whose dead passed a twentieth of its men of fighting age ends; ten
+years after it fired it can come again (`docs/systems/mod_systems/demographics.md`, "A Report on Social Insurance").
+Offline: `test_demographics_wave.py`'s `TestHealthReport`, `test_enact_law.py`'s call sites. No new self-check: its
+options pass their laws through `te_enact_law_checked`, whose `TE_SELF_CHECK OK|BROKEN enact_law` already covers
+`enact_law` (`docs/testing/vanilla-1-15-playtest.md`, "Panels and systems").
+
+1. **The greyed options** (console: `event te_debug_demog.1`, option w, then "A Report on Social Insurance"). On a
+   country without Pharmaceuticals both insurance options show, greyed, with the technology crossed; on one with it both
+   are offered, and the one the country already holds is greyed. Taking either passes the law that day (the Laws panel),
+   with each interest group's approval for a law change; one being enacted in the health group is cancelled first.
+2. **Shelving.** The default option puts Social Insurance Shelved (-5 approval, fading) on each interest group whose
+   stance on either insurance law is above neutral, and on no other; its tooltip says a new report can come no sooner
+   than ten years on.
+3. **The descriptions.** Fired by the console, the behind variant shows where a neighbor qualifies, else the plain one. After a war that killed a twentieth of the men of
+   fighting age ends (a long war in an observer run), the war's variant shows. Where a
+   neighbor's infants die two-thirds as often or less, the behind variant names it, with both figures per thousand
+   (ours the larger). A war that also brings the Baby Boom sends the report fourteen days after it, still with the
+   war's variant.
+4. **The observer run to 1980** (Full, observer): `te_dg_hr_open` set within a year of the first country's Antibiotics;
+   most of the 20 largest AI economies on Public or Private Health Insurance by about 1960 (the owner's 2/3, to be
+   tuned here); no country hears the report twice within ten years. A count of the countries under each health law in
+   1950, 1960 and 1980 (`demographics_observer_report.py --saves`, or the saves' laws) is what to bring back.
+
+## The treatment rows (#2234's follow-up, 2026-12-02)
+
+The Causes of Death section shows the three treatments under Health Care Access: on a state's subtab each stored
+treatment, "now → target" while it moves, and on the country's tab its states' figures weighted by their people.
+Offline: `test_demographics_registry.py`'s `TestCausesSection` (the rows, their gates and the chronic hover's laws) and
+the moving values' test, `test_demographics_cause_deaths.py`'s weighted treatments. No self-check: the rows read
+figures the census already stores.
+
+1. **The state's rows.** Under Health Care Access: Infection Treatment, Chronic Illness Treatment and Childbirth
+   Treatment, in the legend's order, labels unclipped in the 250-wide column. A state still catching up (a newly
+   researched medical technology, or Medical Outreach) shows "now → target"; a state caught up shows the figure alone.
+2. **The country's rows.** The same three under the country's access, no arrow, once a count has run since the update
+   (an older save shows them from its next count). Each figure lies between its states' and leans to the populous ones.
+3. **The hovers.** Each state hover names its cause, the pace (the same share of the gap as access's hover), and what
+   raises it: medical technology, and for chronic illness the augmentation laws but No Augmentation and Human Purity.

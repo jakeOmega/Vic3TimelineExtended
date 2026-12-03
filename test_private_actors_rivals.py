@@ -39,6 +39,7 @@ CORE = "common/scripted_effects/te_pa_core_effects.txt"
 TRUST = "common/scripted_effects/te_pa_trust_effects.txt"
 STRENGTH = "common/scripted_effects/te_pa_strength_effects.txt"
 POLITICS = "common/scripted_effects/te_pa_politics_effects.txt"
+ORGV = "common/scripted_effects/te_pa_orgv_effects.txt"
 SGUIS = "common/scripted_guis/te_pa_sguis.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 WINDOW_VALUES = "common/script_values/te_pa_window_values.txt"
@@ -288,7 +289,7 @@ class MechanismTest(unittest.TestCase):
                 self.assertIn(f"te_pa_rv_tally = {{ K = rv_{h}_{why} }}", rv_turn)
         fade = flat(block(FX, "te_pa_rv_fade_one"))
         self.assertIn("te_pa_rv_set = { H = $H$ TO = te_pa_rv_after_fade WHY = fade }", fade)
-        # a secret cartel's fade writes no line (it would name the firm)
+        # a secret holding's fade writes no line (it would name the firm; pa7: a cartel is never one)
         self.assertIn("NOT = { te_pa_st_hidden = { H = $H$ } }", fade)
 
     def test_pressure_goes_with_its_holding_and_its_firm(self):
@@ -320,6 +321,25 @@ class MechanismTest(unittest.TestCase):
         self.assertIn("var:te_pa_row ?= { te_pa_drop = { VAR = te_pa_r_rv_$H$_by } }", unname)
         self.assertIn("set_variable = { name = te_pa_l_tgone value = 1 }", clear)
         self.assertIn("has_variable = te_pa_l_tgone", flat(block(CUSTOM_LOC, "te_pa_ledger_rv_target")))
+
+    def test_no_drop_reads_a_holding_name_nothing_sets(self):
+        # #2299: the engine lists every variable a script reads and nothing sets, at every launch. The regulator and the
+        # foundation are never pressed, so their end drops only their figures; only the cartel's row reads a shown copy
+        # of the year's pressure; an organization's holdings keep no shown copy of their author and no row copy.
+        self.assertNotIn("te_pa_rv_drop", code(block(STRENGTH, "te_pa_strength_drop_figures")))
+        trust = code(read(TRUST))
+        for h in ("reg", "found"):
+            self.assertNotIn(f"te_pa_strength_drop = {{ H = {h} }}", trust)
+        self.assertNotIn("_in_shown", block(FX, "te_pa_rv_tally_drop"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_rv_cartel_in_shown }", flat(block(FX, "te_pa_rv_clear")))
+        unname = flat(block(ORGV, "te_pa_orgv_unname"))
+        self.assertNotIn("te_pa_rv_unname", unname)
+        for h in ("org", "cell"):
+            self.assertIn(f"te_pa_orgv_unname_one = {{ H = {h} }}", unname)
+        one = flat(block(ORGV, "te_pa_orgv_unname_one"))
+        self.assertIn("remove_variable = te_pa_rv_$H$_by", one)
+        self.assertNotIn("_shown", one)
+        self.assertNotIn("te_pa_r_rv_", one)
 
 
 class RivalTest(unittest.TestCase):
@@ -629,13 +649,13 @@ class SecrecyTest(unittest.TestCase):
     def test_the_lines_and_spends_of_each_attack(self):
         fx = code(read(FX))
         calls = re.findall(r"te_pa_rv_attack = \{ H = (\w+) VERB = (\d+) KNOWN = (\d) SECRET = (\w+) NAMED = (\w+) \}", fx)
-        self.assertEqual(sorted(calls), sorted([("cartel", "230", "1", "no", "yes"), ("cartel", "231", "0", "yes", "no"),
+        # pa7: a cartel is always known, so every undercut is open (230); the secret 231 is retired.
+        self.assertEqual(sorted(calls), sorted([("cartel", "230", "1", "no", "yes"),
                                                 ("press", "232", "1", "no", "yes"), ("lab", "233", "1", "no", "yes"),
                                                 ("town", "234", "0", "yes", "yes")]))
-        # the open undercut only against a cartel the state knows
         undercut = flat(block(FX, "te_pa_do_undercut"))
-        self.assertIn("limit = { scope:te_pa_rv_target = { var:te_pa_cartel_known ?= 1 } } te_pa_rv_attack = { H = cartel VERB = 230",
-                      undercut)
+        self.assertIn("te_pa_rv_attack = { H = cartel VERB = 230", undercut)
+        self.assertNotIn("te_pa_cartel_known", undercut)
         attack = flat(block(FX, "te_pa_rv_attack"))
         self.assertIn("set_variable = { name = te_pa_rv_$H$_known value = $KNOWN$ }", attack)
         self.assertIn("limit = { always = $NAMED$ } scope:te_pa_rv_target = { save_scope_as = te_pa_l_target }", attack)
@@ -648,24 +668,24 @@ class SecrecyTest(unittest.TestCase):
     def test_the_secret_lines_name_no_reason_and_no_sum(self):
         loc = read("localization/english/te_miscellaneous_l_english.yml")
         lines = {m.group(1): m.group(2) for m in re.finditer(r'^ (te_pa_ledger_verb_23\d):0 "(.*)"$', loc, re.M)}
-        for n in (231, 234):
+        self.assertNotIn("te_pa_ledger_verb_231", lines)  # pa7: retired with the secret undercut
+        for n in (234,):
             with self.subTest(code=n):
                 text = lines[f"te_pa_ledger_verb_{n}"]
                 # the reason names the attacker's goal and the kind of rival; the sum is what it paid
                 self.assertNotIn("te_pa_ledger_rv_why", text)
                 self.assertNotIn("te_pa_l_size", text)
                 self.assertNotIn("te_pa_l_actor", text)
-        # 231 names no firm at all, neither the cartel's nor its attacker's
-        self.assertNotIn("te_pa_ledger_rv_target", lines["te_pa_ledger_verb_231"])
         for n in (230, 232, 233):
             with self.subTest(code=n):
                 self.assertIn("te_pa_ledger_rv_why", lines[f"te_pa_ledger_verb_{n}"])
 
     def test_the_row_shows_only_what_the_state_knows(self):
         prep = flat(block(FX, "te_pa_rv_row_prep"))
-        self.assertIn("name = te_pa_rv_cartel_cut_shown value = te_pa_rv_cut_cartel_shown", prep)
-        self.assertIn("var:te_pa_cartel_known ?= 1", flat(block(VA, "te_pa_rv_cut_cartel_shown")))
-        self.assertIn("var:te_pa_cartel_known ?= 1", flat(block(VA, "te_pa_rv_p_cartel_shown")))
+        # pa7: a cartel is always known, so its cut and pressure are copied as they stand, as the press's are.
+        self.assertIn("name = te_pa_rv_cartel_cut_shown value = te_pa_rv_cut_cartel }", prep)
+        self.assertIn("name = te_pa_rv_cartel_p_shown value = te_pa_rv_v_cartel }", prep)
+        self.assertNotIn("te_pa_cartel_known", prep)
         by = flat(block(FX, "te_pa_rv_by_shown"))
         self.assertIn("NOT = { te_pa_st_hidden = { H = $H$ } }", by)
         self.assertIn("var:te_pa_rv_$H$_known ?= 1", by)
@@ -871,10 +891,14 @@ class SurfaceTest(unittest.TestCase):
     def test_the_ledger_codes(self):
         fx = code(read(FX)) + code(read(FV_FX))
         # the rivals' reserved 230-244 (pa4's Favor requests hold 245-254 in the same Favor file)
+        # pa7: 231, the secret undercut, is retired (a cartel is always known) and its line with it
+        live = set(range(230, 242)) - {231}
         used = {int(v) for v in re.findall(r"VERB = (2(?:3\d|4[0-4]))\b", fx)}
-        self.assertEqual(used, set(range(230, 242)))
+        self.assertEqual(used, live)
         cl = read(CUSTOM_LOC)
-        for n in range(230, 242):
+        self.assertNotIn("te_pa_ledger_verb_231", cl)
+        self.assertNotIn(231, gen_ai_probe.PA_LEDGER)
+        for n in sorted(live):
             with self.subTest(code=n):
                 self.assertIn(f"var:te_pa_l_verb ?= {n} }}\n\t\tlocalization_key = te_pa_ledger_verb_{n}", cl)
                 self.assertIn(n, gen_ai_probe.PA_LEDGER)

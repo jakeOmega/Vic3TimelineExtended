@@ -1626,7 +1626,7 @@ nuclear_weapon_events.18 = {
 				nd_is_crisis_target = yes
 				var:nd_crisis_opponent ?= { var:nd_crisis_dispute ?= 4 }
 			}
-			nd_can_back_crisis = { TARGET = scope:proliferating_country }
+			nd_can_back_crisis = { TARGET = scope:proliferating_country BACKER = ROOT }
 		}
 		highlighted_option = yes
 		nd_crisis_back = { TARGET = scope:proliferating_country }

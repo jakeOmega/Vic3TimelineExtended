@@ -34,6 +34,8 @@ Code: `nuclear_program_display_state` (`common/script_values/extra_script_values
 | Warheads | always | the warhead alone | `warheads.dds` |
 | Crisis | while in one | the warhead on a red disc, under vanilla's warning mark | `crisis.dds` |
 
+**The crisis alerts** (`nd_crisis_alert`, `nd_crisis_alert_acute`, top bar) draw `crisis_alert.dds`: `crisis.dds` without its disc (the `nuclear_state` entry `crisis_alert`), since the top bar tints the disc behind an alert's icon by the alert's colour and a red disc of the icon's own hid the yellow (#2322). The exchange alert draws `warheads.dds`.
+
 **Another country** (National Info) sees Row 1 and, in place of Rows 2 to 4, a row of its own: the warheads as the world believes them (`warheads.dds`, the same icon) and its nuclear guarantees, with the guarantee treaty article's icon (`gfx/interface/icons/diplomatic_treaties_articles_icons/nuclear_guarantee.dds`).
 
 | Cell | Shown | Shows | File |

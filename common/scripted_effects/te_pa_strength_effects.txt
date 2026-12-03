@@ -33,7 +33,7 @@
 #   te_pa_c<N>_ceil, _price, _upk, _st, the same four; its _st also reads 3, no legal
 #   basis this quarter (second pass § 6.5: no upkeep, no points, the unpaid rate's decay); and _sf, 1 where its
 #   privilege or frontier trade covers its upkeep (te_pa_cn_strength_step).
-# The row copies them (te_pa_row_sync; the Abroad row te_pa_ab_*): a secret cartel's or regulator's as 0.
+# The row copies them (te_pa_row_sync; the Abroad row te_pa_ab_*): a secret regulator's as 0 (a cartel is always known, pa7).
 
 # ---------------------------------------------------------------------------
 # The quarter
@@ -84,7 +84,7 @@ te_pa_strength_step = {
 # Company scope, the step: the upkeep in Funds (te_pa_spend_funds, USE upkeep); unpaid, the holding loses its unpaid
 # rate. te_pa_st_s holds its strength (the upkeep's curve reads it).
 te_pa_strength_pay_funds = {
-	# Second pass: a holding the state doesn't know (te_pa_st_hidden: a secret cartel) pays as a secret spend.
+	# Second pass: a holding the state doesn't know (te_pa_st_hidden: a captured regulator not exposed) pays as a secret spend.
 	if = {
 		limit = { te_pa_st_hidden = { H = $H$ } }
 		te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = secret }
@@ -138,12 +138,21 @@ te_pa_strength_buy_quarter = {
 		te_pa_strength_buy_order = { N = te_pa_buy_points_quarter }
 		te_pa_strength_buy_conn = { H = reg N = te_pa_buy_points_quarter }
 	}
-	te_pa_strength_trend = { H = cartel }
-	te_pa_strength_trend = { H = reg }
-	te_pa_strength_trend = { H = press }
-	te_pa_strength_trend = { H = found }
-	te_pa_strength_trend = { H = town }
-	te_pa_strength_trend = { H = lab }
+	# Organizations A1a (§ 21.1): a movement actor's holdings are an organization's (org, cell, arm), a firm's its six.
+	if = {
+		limit = { te_pa_is_ma = yes }
+		te_pa_strength_trend = { H = org }
+		te_pa_strength_trend = { H = cell }
+		te_pa_strength_trend = { H = arm }
+	}
+	else = {
+		te_pa_strength_trend = { H = cartel }
+		te_pa_strength_trend = { H = reg }
+		te_pa_strength_trend = { H = press }
+		te_pa_strength_trend = { H = found }
+		te_pa_strength_trend = { H = town }
+		te_pa_strength_trend = { H = lab }
+	}
 	te_pa_debug_strength = yes
 }
 
@@ -181,7 +190,12 @@ te_pa_strength_trend = {
 # foundation, the press, the laboratory, the town). Its concessions buy on their slots, after these
 # (te_pa_cn_strength_step).
 te_pa_strength_buy_order = {
+	# Organizations A1a (§ 21.1): a movement actor buys an organization's holdings in its stage's order (te_pa_org_buy).
 	if = {
+		limit = { te_pa_is_ma = yes }
+		te_pa_org_buy = { N = $N$ }
+	}
+	else_if = {
 		limit = { var:te_pa_goal ?= 4 }
 		te_pa_strength_buy = { H = press N = $N$ }
 		te_pa_strength_buy = { H = cartel N = $N$ }
@@ -294,16 +308,24 @@ te_pa_strength_buy_conn = {
 	}
 }
 
-# Company scope. A holding has ended: its four figures go, so the row and the reserve read none.
+# Company scope. A holding a rival can press (cartel, press, town, lab) has ended: its figures go, and so does its
+# pressure.
 te_pa_strength_drop = {
+	te_pa_strength_drop_figures = { H = $H$ }
+	# Issue #2160: a rival's pressure ends with the holding, so a new one never inherits it (te_pa_rivals_effects.txt).
+	te_pa_rv_drop = { H = $H$ }
+}
+
+# Company scope. A holding has ended: its four figures go, so the row and the reserve read none. The regulator and the
+# foundation end through this alone: no rival presses them (te_pa_rv_set's holdings), and a pressure drop there would
+# read six names nothing sets, which the engine lists at every launch (#2299).
+te_pa_strength_drop_figures = {
 	te_pa_drop = { VAR = te_pa_$H$_ceil }
 	te_pa_drop = { VAR = te_pa_$H$_price }
 	te_pa_drop = { VAR = te_pa_$H$_upk }
 	te_pa_drop = { VAR = te_pa_$H$_st }
 	te_pa_drop = { VAR = te_pa_$H$_q0 }
 	te_pa_drop = { VAR = te_pa_$H$_dy }
-	# Issue #2160: a rival's pressure ends with the holding, so a new one never inherits it (te_pa_rivals_effects.txt).
-	te_pa_rv_drop = { H = $H$ }
 }
 
 # ---------------------------------------------------------------------------

@@ -96,6 +96,19 @@ holding a Private Actors record), those awaiting their first turn, by condition 
 dues a year, and the host's own lines since the last report by code (attached 340, re-formed 341, suspended 342), so a
 soak with the debug host on reads how many records were made, waited and came back. A game with no movement actor
 prints zeros there; the line is keyed under `pa_lines`, so an older log simply has none.
+The organizations' slice A1a (2026-12-01) adds Z4: the country's organizations by stage, by archetype, by militancy's
+band (0-24, 25-49, 50-74, 75-100) and those in their movement's uprising, keyed under `pa_lines` as Z3 is. Slice A1b
+(2026-12-02) adds Z5: the state's actions against its organizations, the requests it granted, the verdicts and the
+answers to terms since the last report, by ledger code (`n_org_<name>`), keyed the same way; slice A2a (2026-12-02)
+adds the Union's verbs to it (Drive, Strike and Boycott, open and secret: `n_org_drive`, `_drive_s`, `_strike`,
+`_strike_s`, `_boycott`). Slice A2b (2026-12-02) adds Z6: an organization's petitions (`n_org_petition`) and those
+granted (`_pt_granted`), the talks opened (`_talks`), Call Off the Strike (`_calloff`), Sabotage and Assassinate
+(`_sabotage`, `_assn`, and with the author unknown `_sabotage_s`, `_assn_s`; a failed attempt `_assn_failed`), keyed
+the same way. Slice B1 (2026-12-03) adds Z7: the Vanguard or paramilitary's verbs and the Union's Street Fight
+(`n_org_fight`, `_expropriate`, `_attack`, `_infra`, `_lead`, `_voice`, each open or with the author unknown `_s`, and
+the failed attempts `_lead_failed`, `_voice_failed`), the attempts on the head of state and the heir (`_regicide`,
+`_heir`, `_regicide_failed`, `_heir_failed`) and the March's answers (`_march_let`, `_march_policed`,
+`_march_forbidden`), keyed the same way.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -438,13 +451,13 @@ PA_LEDGER = {
     20: ("routine", "forms a cartel"),
     21: ("threshold", "builds its cartel to a strength mark"),
     22: ("outcome", "no longer holds a cartel"),
-    23: ("outcome", "is exposed as a cartel's author"),
+    23: ("outcome", "is caught: proof found of its cartel"),
     24: ("outcome", "is exposed as having captured the regulator"),
     25: ("routine", "captures the regulator"),
     26: ("routine", "stalls a law"),
     27: ("opportunistic", "endows a foundation"),
     28: ("outcome", "no longer keeps a foundation"),
-    29: ("routine", "pays to expose a cartel"),
+    29: ("routine", "pays to find proof against a cartel"),
     # Task 4b, declared moves (te_pa_moves_effects.txt) and the state's actions (te_pa_actions_effects.txt)
     30: ("declared", "declares a petition"),
     31: ("answer", "the state grants it"),
@@ -589,8 +602,7 @@ PA_LEDGER = {
     # Pressure on a rival's holding (issue #2160, te_pa_rivals_effects.txt; 230-244): the four attacks (a firm's own
     # verbs, by its goal), a secret stirring exposed and a holding free of pressure (outcomes), and Leave Them Be, a
     # Favor request, and its end (the state of the relation).
-    230: ("routine", "undercuts a rival's known cartel"),
-    231: ("routine", "undercuts a secret cartel"),
+    230: ("routine", "undercuts a rival's cartel"),
     232: ("routine", "wages a press war on a rival's paper"),
     233: ("routine", "hires away a rival's researchers"),
     234: ("routine", "stirs up a rival's company town in secret"),
@@ -616,12 +628,101 @@ PA_LEDGER = {
     257: ("outcome", "loses its monopoly charter: its ten years under a law that forbids monopolies are out"),
     # The actor chassis S3, a movement actor's own lines (te_pa_ma_effects.txt; 340-359 the chassis's): its record
     # attached, re-formed and suspended (S4's), and a new voice, the record's own events; its condition weakening, a
-    # threshold crossed. Its goals' (301-339, S5) and the hosted types' (360 and up) are added when they land.
+    # threshold crossed. Its goals' (301-339, S5) are added when they land; the organizations' (360 and up) below.
     340: ("chassis", "is organized, and collects dues from its supporters"),
     341: ("chassis", "re-forms, and takes up its organization where it left it"),
     342: ("chassis", "disbands, and its organization waits for it to re-form"),
     343: ("threshold", "is weakening"),
     344: ("chassis", "has a new voice"),
+    # Organizations A1a (the organizations design § 21.20; te_pa_org_effects.txt): a stage crossed, up or down, a
+    # threshold; the uprising's join, defeat and rise to power, outcomes.
+    360: ("threshold", "grows militant"),
+    361: ("threshold", "goes underground"),
+    362: ("threshold", "takes up arms"),
+    363: ("threshold", "lays down its arms but stays underground"),
+    364: ("threshold", "comes out of hiding"),
+    365: ("threshold", "returns to lawful politics"),
+    366: ("outcome", "joins its movement's uprising"),
+    367: ("outcome", "is defeated with its movement's uprising"),
+    368: ("outcome", "comes to power with its movement's uprising"),
+    # Organizations A1b (the organizations design § 10.2, § 10.5, § 21.20; te_pa_osa_effects.txt): the state's actions
+    # and the requests it grants (the state's), a verdict, an answer to terms and a broken pledge (outcomes), an
+    # exposure and recognition lapsing (thresholds), and the organization's own Rally (routine).
+    370: ("state", "is put under inquiry by the government"),
+    371: ("state", "is recognized by the government"),
+    372: ("state", "has its recognition revoked by the government"),
+    373: ("state", "is banned by the government"),
+    374: ("state", "has its ban lifted by the government"),
+    375: ("state", "has its leaders prosecuted"),
+    376: ("outcome", "has its leaders convicted"),
+    377: ("outcome", "has its leaders acquitted"),
+    378: ("state", "is swept by the state"),
+    379: ("threshold", "has its network exposed"),
+    380: ("threshold", "has its armed wing exposed"),
+    381: ("state", "is answered with Emergency Measures by the government"),
+    382: ("state", "sees the government lift its Emergency Measures"),
+    383: ("outcome", "accepts the government's terms"),
+    384: ("outcome", "refuses the government's terms"),
+    385: ("state", "agrees to hold back for three years"),
+    387: ("state", "lays down its arms at the government's request"),
+    388: ("outcome", "has the amnesty's pledge broken by the government"),
+    389: ("threshold", "loses its recognition"),
+    # Organizations A2a (the organizations design § 10.3, § 21.20; te_pa_orgv_effects.txt): the Union's verbs, routine
+    # as the firms' presses on a rival are (230 to 234).
+    400: ("routine", "organizes the workers at a firm's company town"),
+    401: ("routine", "organizes the workers at a firm's company town in secret"),
+    402: ("routine", "calls a strike at a firm's works"),
+    403: ("routine", "calls a strike at a firm's works through a secret strike committee"),
+    404: ("routine", "calls a boycott of a firm"),
+    # Organizations A2b (§ 10.2, § 10.4, § 10.8, § 10.3's armed verbs; te_pa_org_pt_effects.txt, te_pa_orgv_effects.txt):
+    # Call Off the Strike (a request granted, the state's), the law pledge kept or broken and the talks' ends
+    # (outcomes), the talks' rounds (the state's, its own answers outcomes), the petition declared and answered (as the
+    # firms' declared moves and answers, 30 to 33), and the Union's armed verbs (routine, as its other verbs).
+    386: ("state", "calls off its strike at the government's request"),
+    390: ("outcome", "sees the government keep its pledge"),
+    391: ("outcome", "has the government's pledge broken"),
+    392: ("state", "opens talks with the government over its terms"),
+    393: ("state", "is offered terms without one of its asks"),
+    394: ("outcome", "rejects the government's counteroffer"),
+    395: ("outcome", "walks away from the talks"),
+    396: ("state", "has the talks broken off by the government"),
+    397: ("answer", "has its petition granted by the government"),
+    398: ("answer", "sees the government stand aside on its petition"),
+    399: ("answer", "has its petition refused by the government"),
+    405: ("declared", "petitions the government"),
+    406: ("outcome", "sees its petition lapse unanswered"),
+    407: ("routine", "sabotages a firm's works"),
+    408: ("routine", "sabotages a firm's works through an armed cell"),
+    409: ("routine", "kills the head of a firm"),
+    410: ("routine", "kills the head of a firm through an armed cell"),
+    411: ("routine", "fails in an attempt to kill the head of a firm"),
+    # the shared requests granted (§ 10.2; a player's alone, § 15), the state's as Call Off's
+    412: ("state", "stands down on a law at the government's request"),
+    413: ("state", "backs a law at the government's request"),
+    414: ("state", "gives patronage at the government's request"),
+    415: ("state", "gives to a campaign at the government's request"),
+    # Organizations B1 (§ 10.3, § 10.9, § 10.10; te_pa_orgv_b_effects.txt): the Vanguard or paramilitary's verbs and the
+    # Union's Street Fight, routine as the Union's other verbs; the March's three answers, the state's
+    416: ("routine", "fights a rival organization in the streets"),
+    417: ("routine", "fights a rival organization in the streets through its network"),
+    418: ("routine", "robs the treasury"),
+    419: ("routine", "attacks the police and the tax offices in a state"),
+    420: ("routine", "attacks the police and the tax offices in a state through an armed cell"),
+    421: ("routine", "sabotages a state's railways and power lines"),
+    422: ("routine", "sabotages a state's railways and power lines through an armed cell"),
+    423: ("routine", "kills the leader of an interest group"),
+    424: ("routine", "kills the leader of an interest group through an armed cell"),
+    425: ("routine", "kills the leader of a rival organization"),
+    426: ("routine", "kills the leader of a rival organization through an armed cell"),
+    427: ("routine", "fails in an attempt to kill the leader of an interest group"),
+    428: ("routine", "fails in an attempt to kill the leader of a rival organization"),
+    429: ("routine", "kills the head of state"),
+    430: ("routine", "kills the heir"),
+    431: ("routine", "fails in an attempt to kill the head of state"),
+    432: ("routine", "fails in an attempt to kill the heir"),
+    433: ("state", "marches its militia through the capital, let pass"),
+    434: ("state", "marches its militia through the capital, the route policed"),
+    435: ("state", "is forbidden to march its militia through the capital"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -632,8 +733,48 @@ PA_COUNTERS = PA_TIERS + ["unknown", "secret"]
 # movement disbanded (the record waiting). Their lines are written only once the system has run a quarter in the
 # country (te_pa_ma_attach's guard), so a game's first movements are in Z3's actors and not in attached.
 PA_MA_COUNTERS = {"attached": 340, "reformed": 341, "suspended": 342}
+# Organizations A1a and A1b (the organizations design § 21.21; the soak of 2026-12-02 could not count them): an
+# organization's lines, counted by code beside their tier's count (te_aip_n_pa_org_<name>, as n_org_<name>). Its stage
+# lines and its uprising's (360 to 368) print in Z4, so a soak reads the ladder's traffic by year; the state's actions
+# against it, its requests granted, a verdict and an answer to terms (370 and up, slice A1b) print in Z5, a line of their
+# own (Z4 with them ran past the probe's 1,500 characters), so a soak reads what an AI government did with its
+# organizations (the AI quarter, § 15).
+PA_ORG_COUNTERS = {
+    "militant": 360, "underground": 361, "armed": 362, "disarmed": 363, "surfaced": 364, "lawful": 365,
+    "uprising": 366, "defeated": 367, "power": 368,
+    "inquiry": 370, "recognize": 371, "revoke": 372, "ban": 373, "lift": 374, "prosecute": 375, "convicted": 376,
+    "acquitted": 377, "sweep": 378, "emergency": 381, "terms_yes": 383, "terms_no": 384, "hold": 385, "arms": 387,
+    "breach": 388,
+    # A2a: the Union's verbs (te_pa_orgv_effects.txt), in Z5 beside the state's answers (Z5 runs to about 1,330
+    # characters with them, under the probe's 1,500)
+    "drive": 400, "drive_s": 401, "strike": 402, "strike_s": 403, "boycott": 404,
+    # A2b: its petitions and the talks, Call Off the Strike, and the Union's armed verbs (§ 21.21: "talks and their
+    # outcomes, armed attacks"), in Z6, a line of their own (Z5 with them ran past the probe's 1,500 characters)
+    "petition": 405, "pt_granted": 397, "talks": 392, "calloff": 386, "sabotage": 407, "assn": 409,
+    # A2b's review: and their lines with the author unknown (an armed wing is secret until exposed, so these are the
+    # common ones), and a failed attempt on a life
+    "sabotage_s": 408, "assn_s": 410, "assn_failed": 411,
+    # B1: the Vanguard or paramilitary's verbs, the Union's Street Fight, the head of state's or heir's attempts and the
+    # March's answers (§ 10.3, § 10.9, § 10.10; § 21.21's "armed attacks"), in Z7, a line of their own
+    "fight": 416, "fight_s": 417, "expropriate": 418, "attack": 419, "attack_s": 420, "infra": 421, "infra_s": 422,
+    "lead": 423, "lead_s": 424, "voice": 425, "voice_s": 426, "lead_failed": 427, "voice_failed": 428,
+    "regicide": 429, "heir": 430, "regicide_failed": 431, "heir_failed": 432,
+    "march_let": 433, "march_policed": 434, "march_forbidden": 435,
+}
+PA_ORG_A2B_COUNTERS = ["petition", "pt_granted", "talks", "calloff", "sabotage", "assn", "sabotage_s", "assn_s",
+                       "assn_failed"]
+PA_ORG_B1_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 416 <= code <= 435]
+# Z4 prints the stage and uprising lines, Z5 the state's answers and (A2a) the Union's verbs, Z6 (A2b) the petitions,
+# the talks, Call Off the Strike and the armed verbs, Z7 (B1) the Vanguard or paramilitary's verbs and the March (the
+# split above).
+PA_ORG_STAGE_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if code < 370]
+PA_ORG_ANSWER_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items()
+                          if code >= 370 and name not in PA_ORG_A2B_COUNTERS and name not in PA_ORG_B1_COUNTERS]
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
 PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
+# Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
+# sit where the organizations are (the organizations design § 21.21).
+PA_ORG_MIL_BANDS = [(0, 25), (25, 50), (50, 75), (75, 101)]
 # How the E line of an answer ends (its verb less 30); an answer whose firm's te_pa_move_why is 1 was the posture's
 # default (te_pa_moves_values.txt's reason codes: the player let the event go, or an AI answered as its posture has it).
 PA_ENDS = ["granted", "stood aside", "refused"]
@@ -1893,7 +2034,31 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
                  "te_pa_is_ma = yes }\n\t\tadd = te_pa_ma_dues_year\n\t}")]
         + [variable(f"n_ma_{name}", f"te_aip_n_pa_ma_{name}") for name in PA_MA_COUNTERS]
     )
-    return [("Z1", goals), ("Z2", moves), ("Z3", hosted)]
+    # Z4, the organizations (the organizations design § 21.21, slice A1a): the country's organizations (movement actors
+    # of a built type with a stage), by stage, by archetype, by militancy's band, and those in their movement's uprising.
+    def orgs(key: str, test: str = "") -> Field:
+        limit = "has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage" + (f" {test}" if test else "")
+        return Field(key, f"\tvalue = 0\n\tevery_political_movement = {{\n\t\tlimit = {{ {limit} }}\n\t\tadd = 1\n\t}}")
+
+    organized = (
+        [orgs("pa_org_n")]
+        + [orgs(f"pa_org_s{n}", f"var:te_pa_stage ?= {n}") for n in range(1, 5)]
+        + [orgs(f"pa_org_a{n}", f"te_pa_gen_org_arch = {n}") for n in range(1, 5)]
+        + [orgs(f"pa_org_m{lo}", f"te_pa_v_mil >= {lo} te_pa_v_mil < {hi}") for lo, hi in PA_ORG_MIL_BANDS]
+        + [orgs("pa_org_cw", "var:te_pa_org_cw ?= 1")]
+        + [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_STAGE_COUNTERS]
+    )
+    # Z5, the state's answers (slice A1b): its actions against its organizations, their requests granted, a verdict and
+    # an answer to terms, since the last report (a line of its own: Z4 with them ran past the probe's 1,500 characters).
+    answered = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_ANSWER_COUNTERS]
+    # Z6 (slice A2b): an organization's petitions and those granted, the talks opened, Call Off the Strike, Sabotage and
+    # Assassinate, since the last report.
+    petitioned = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_A2B_COUNTERS]
+    # Z7 (slice B1): the Vanguard or paramilitary's verbs, the Union's Street Fight, the attempts on the head of state
+    # or the heir, and the March's answers, since the last report.
+    marched = [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_B1_COUNTERS]
+    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized), ("Z5", answered), ("Z6", petitioned),
+            ("Z7", marched)]
 
 
 def pa_values() -> str:
@@ -1940,7 +2105,7 @@ def pa_effects() -> str:
     ]
     for name, fields in pa_lines():
         out.append(f'\tdebug_log = "TE_AIP S {name} {LINE_HEAD} ' + " ".join(f.accessor() for f in fields) + '"\n')
-    for name in PA_COUNTERS + [f"ma_{name}" for name in PA_MA_COUNTERS]:
+    for name in PA_COUNTERS + [f"ma_{name}" for name in PA_MA_COUNTERS] + [f"org_{name}" for name in PA_ORG_COUNTERS]:
         out.append(f"\tset_variable = {{ name = te_aip_n_pa_{name} value = 0 }}\n")
     out.append("}\n\n")
     count = []
@@ -1948,9 +2113,11 @@ def pa_effects() -> str:
         word = "if" if i == 1 else "else_if"
         count.append(f"\t{word} = {{ limit = {{ te_aip_pa_tier_now = {i} }} te_aip_pa_count = {{ N = {name} }} }}\n")
     count.append("\telse = { te_aip_pa_count = { N = unknown } }\n")
-    for i, (name, code) in enumerate(PA_MA_COUNTERS.items()):
+    by_code = [("ma", name, code) for name, code in PA_MA_COUNTERS.items()]
+    by_code += [("org", name, code) for name, code in PA_ORG_COUNTERS.items()]
+    for i, (prefix, name, code) in enumerate(by_code):
         word = "if" if i == 0 else "else_if"
-        count.append(f"\t{word} = {{ limit = {{ te_aip_pa_verb_now = {code} }} te_aip_pa_count = {{ N = ma_{name} }} }}\n")
+        count.append(f"\t{word} = {{ limit = {{ te_aip_pa_verb_now = {code} }} te_aip_pa_count = {{ N = {prefix}_{name} }} }}\n")
     out.append(
         "# A Private Actors ledger line, counted for the country whose ledger it goes in (country scope; scope:te_pa_l_actor\n"
         "# the firm). Called from the ledger's one writer, te_pa_ledger_add (te_pa_ledger_effects.txt), behind the probe's\n"
@@ -2127,6 +2294,7 @@ def render_key(cat: dict) -> str:
         "pa_conditions": dict(PA_CONDITIONS),
         "pa_ma_conditions": dict(PA_MA_CONDITIONS),
         "pa_ma_counters": PA_MA_COUNTERS,
+        "pa_org_counters": PA_ORG_COUNTERS,
         "pa_survival_line": PA_SURVIVAL_LINE,
         "pa_kinds": PA_KINDS,
         "pa_tiers": PA_TIERS,

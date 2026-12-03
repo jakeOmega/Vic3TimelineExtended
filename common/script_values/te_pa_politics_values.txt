@@ -238,6 +238,20 @@ te_pa_cm_secret_floor = 10
 te_pa_bet_win = 10
 te_pa_bet_lose = 5
 te_pa_bet_months = 36
+# pa7, the split in three (the owner, 2026-12-02, about 10:50: "maybe we split it three ways? 50%, 25%, 25% - with
+# the large share being law for law goals and the owners for the rest? Ideally, the owner bit could be from the owners
+# in the company headquarters building, since capitalists can sometimes favor an IG other than industrialists"). A
+# firm's money goes to three groups (or their parties in a campaign): the side its law asks for, its owners' group
+# (te_pa_own_read, read at its turn from its headquarters) and its executive's own. The lead takes
+# te_pa_cm_share_lead and each of the others te_pa_cm_share_other: the law's side leads while its goal is about the
+# law (te_pa_cm_goal_fits_law), its owners' group under any other goal. Two or three that are one group add their
+# shares; a share whose group is missing goes to the lead, or, the lead missing, is split between the others. A split
+# of what one spend buys, never more (te_pa_cm_shares, te_pa_politics_effects.txt).
+te_pa_cm_share_lead = 0.5
+te_pa_cm_share_other = 0.25
+# The Politics section's hover names a group's three largest patrons and puts the rest together: what no firm's
+# record names (secret money, firms since gone) is shown from this share of the group's patronage.
+te_pa_pv_rest_min = 0.01
 
 # Country scope. The yearly investment-pool income (the engine's figure is weekly), and a unit of campaign money.
 te_pa_cm_pool_year = {
@@ -291,16 +305,21 @@ te_pa_cm_open_value = {
 }
 te_pa_cm_hidden_value = {
 	value = 0
+	# Organizations A2a: a firm's rule (an organization's secret part, slice A2b's, is te_pa_org_cm_hidden_value, which
+	# te_pa_campaign_spend reads for an organization in place of this).
 	if = {
-		limit = { te_pa_v_bold >= te_pa_cm_secret_bold }
+		limit = { te_pa_is_ma = no }
 		if = {
-			limit = { owner = { te_pa_ef_limits = yes } }
-			value = var:te_pa_cm_want
-			subtract = te_pa_cm_cap_room
-		}
-		else_if = {
-			limit = { owner = { te_pa_ef_public = yes } }
-			value = var:te_pa_cm_want
+			limit = { te_pa_v_bold >= te_pa_cm_secret_bold }
+			if = {
+				limit = { owner = { te_pa_ef_limits = yes } }
+				value = var:te_pa_cm_want
+				subtract = te_pa_cm_cap_room
+			}
+			else_if = {
+				limit = { owner = { te_pa_ef_public = yes } }
+				value = var:te_pa_cm_want
+			}
 		}
 	}
 	min = 0
@@ -326,10 +345,13 @@ te_pa_cm_secret_units_value = {
 	multiply = te_pa_press_cm_factor
 	divide = { value = 0 owner = { add = te_pa_cm_unit } }
 }
-te_pa_cm_units_value = {
+te_pa_cm_open_units_value = {
 	value = var:te_pa_cm_open
 	multiply = te_pa_press_cm_factor
 	divide = { value = 0 owner = { add = te_pa_cm_unit } }
+}
+te_pa_cm_units_value = {
+	value = te_pa_cm_open_units_value
 	add = te_pa_cm_secret_units_value
 }
 
@@ -344,6 +366,164 @@ te_pa_cm_momentum_value = {
 	}
 	max = te_pa_cm_momentum_max
 	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# pa7, the split in three (te_pa_cm_pick, te_pa_cm_shares, te_pa_campaign_spend): the shares and the parts
+# ---------------------------------------------------------------------------
+
+# Company scope. 1 while the firm's goal is about the law itself, so the side its law asks for takes the larger part
+# of a split spend: A Friendly Law (4), the one goal whose every verb is the law (its petition, stalling and speeding
+# it, its campaign). Labor Peace and Cheaper Inputs also petition and campaign for laws among their other verbs, and
+# take the smaller part with every other goal (the coordinator's rule of 2026-12-02).
+te_pa_cm_goal_fits_law = {
+	value = 0
+	if = { limit = { var:te_pa_goal ?= 4 } value = 1 }
+}
+
+# Company scope, the spender: each part's share as te_pa_cm_shares wrote it (te_pa_cm_sh, _sh2, _sh3: the first, the
+# side its law asks for or the group standing in for it; the second, its owners' group; the third, its executive's),
+# the first 1 before any, the others 0.
+te_pa_cm_sh_a_value = {
+	value = 1
+	if = { limit = { has_variable = te_pa_cm_sh } value = var:te_pa_cm_sh }
+}
+te_pa_cm_sh_b_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_cm_sh2 } value = var:te_pa_cm_sh2 }
+}
+te_pa_cm_sh_c_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_cm_sh3 } value = var:te_pa_cm_sh3 }
+}
+
+# Company scope, inside te_pa_cm_shares (te_pa_cm_nr the roles there are). The lead's share, where it stands: its own
+# and each missing role's (three roles: te_pa_cm_share_lead; two, a quarter more; one, all of it).
+te_pa_cm_lead_share_value = {
+	value = 3
+	subtract = var:te_pa_cm_nr
+	multiply = te_pa_cm_share_other
+	add = te_pa_cm_share_lead
+	max = 1
+}
+# With the lead missing, each role there is takes an even share.
+te_pa_cm_even_share_value = {
+	value = 1
+	divide = {
+		value = var:te_pa_cm_nr
+		min = 1
+	}
+}
+
+# Company scope. Why the split has no part for the side its law asks for (te_pa_cm_nl): 1 where it has a law at stake
+# that no group takes its side on, 2 where it has none (te_pa_stake_pick).
+te_pa_cm_nl_value = {
+	value = 2
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					has_variable = te_pa_stake_law
+					var:te_pa_stake_law > 0
+				}
+				var:te_pa_stake_trade ?= 1
+			}
+		}
+		value = 1
+	}
+}
+
+# Any scope, with scope:te_pa_stake_firm the spender (an add_momentum's value is read in the party's scope): the
+# momentum each part buys, its share of what the whole spend buys (te_pa_cm_momentum_value, its cap the spend's).
+te_pa_cm_mom_a_value = {
+	value = te_pa_cm_momentum_value
+	if = {
+		limit = { scope:te_pa_stake_firm ?= { has_variable = te_pa_cm_sh } }
+		multiply = scope:te_pa_stake_firm.var:te_pa_cm_sh
+	}
+}
+te_pa_cm_mom_b_value = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_stake_firm ?= { has_variable = te_pa_cm_sh2 } }
+		value = te_pa_cm_momentum_value
+		multiply = scope:te_pa_stake_firm.var:te_pa_cm_sh2
+	}
+	min = 0
+}
+te_pa_cm_mom_c_value = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_stake_firm ?= { has_variable = te_pa_cm_sh3 } }
+		value = te_pa_cm_momentum_value
+		multiply = scope:te_pa_stake_firm.var:te_pa_cm_sh3
+	}
+	min = 0
+}
+
+# Company scope, a part staged (te_pa_cm_part, its share; 1 unset): what that part of the spend is, in pounds, in
+# momentum and in units (open and secret apart).
+te_pa_v_cm_part = {
+	value = 1
+	if = { limit = { has_variable = te_pa_cm_part } value = var:te_pa_cm_part }
+}
+te_pa_cm_part_paid_value = {
+	value = var:te_pa_cm_paid
+	multiply = te_pa_v_cm_part
+}
+te_pa_cm_part_mom_value = {
+	value = var:te_pa_cm_mom
+	multiply = te_pa_v_cm_part
+}
+te_pa_cm_part_units_value = {
+	value = var:te_pa_cm_units
+	multiply = te_pa_v_cm_part
+}
+te_pa_cm_part_open_units_value = {
+	value = te_pa_cm_open_units_value
+	multiply = te_pa_v_cm_part
+}
+te_pa_cm_part_secret_units_value = {
+	value = te_pa_cm_secret_units_value
+	multiply = te_pa_v_cm_part
+}
+
+# Container scope, a ledger line (scope:te_pa_cm_line_firm the spender): how far the line's split stands from the
+# spend's, 0 where they are the same: its second and third groups' numbers (te_pa_l_ig2, _ig3 against the firm's
+# te_pa_cm_n2, _n3; 0 with none) and its first two shares (te_pa_l_sh, _sh2 against te_pa_cm_sh, _sh2; the third is
+# the rest). A line is rewritten only for the same three groups at the same shares (te_pa_cm_line).
+te_pa_cm_l_two_gap = {
+	value = 0
+	if = { limit = { has_variable = te_pa_l_ig2 } value = var:te_pa_l_ig2 }
+	if = {
+		limit = { scope:te_pa_cm_line_firm ?= { has_variable = te_pa_cm_n2 } }
+		subtract = scope:te_pa_cm_line_firm.var:te_pa_cm_n2
+	}
+}
+te_pa_cm_l_three_gap = {
+	value = 0
+	if = { limit = { has_variable = te_pa_l_ig3 } value = var:te_pa_l_ig3 }
+	if = {
+		limit = { scope:te_pa_cm_line_firm ?= { has_variable = te_pa_cm_n3 } }
+		subtract = scope:te_pa_cm_line_firm.var:te_pa_cm_n3
+	}
+}
+te_pa_cm_l_sh_gap = {
+	value = 1
+	if = { limit = { has_variable = te_pa_l_sh } value = var:te_pa_l_sh }
+	if = {
+		limit = { scope:te_pa_cm_line_firm ?= { has_variable = te_pa_cm_sh } }
+		subtract = scope:te_pa_cm_line_firm.var:te_pa_cm_sh
+	}
+	else = { subtract = 1 }
+}
+te_pa_cm_l_sh2_gap = {
+	value = 0
+	if = { limit = { has_variable = te_pa_l_sh2 } value = var:te_pa_l_sh2 }
+	if = {
+		limit = { scope:te_pa_cm_line_firm ?= { has_variable = te_pa_cm_sh2 } }
+		subtract = scope:te_pa_cm_line_firm.var:te_pa_cm_sh2
+	}
 }
 
 # Company scope. Its campaign spending in all, after this spend (the Electoral Finance stances', which name no firm);
@@ -479,6 +659,51 @@ te_pa_party_momentum = { value = momentum }
 
 # Country scope: the campaign money units staged for te_pa_gen_pat_add / _cmp_add, and taken back (te_pa_cms_take_one).
 te_pa_v_cm_stage = { value = 0 if = { limit = { has_variable = te_pa_cm_stage } value = var:te_pa_cm_stage } }
+
+# Container scope, a Politics row (pa7, te_pa_pv_firms): of its group's patronage, what the firms beyond its three
+# largest patrons gave (te_pa_pv_named, every firm's record, less the three's te_pa_pv_u<k>), and what no firm's record
+# names (secret money, money from firms since gone).
+# Each is 0 below te_pa_pv_rest_min, so the hover names no share that prints as 0%.
+te_pa_pv_other_raw = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_named } value = var:te_pa_pv_named }
+	if = { limit = { has_variable = te_pa_pv_u1 } subtract = var:te_pa_pv_u1 }
+	if = { limit = { has_variable = te_pa_pv_u2 } subtract = var:te_pa_pv_u2 }
+	if = { limit = { has_variable = te_pa_pv_u3 } subtract = var:te_pa_pv_u3 }
+	min = 0
+}
+te_pa_pv_other_value = {
+	value = 0
+	if = { limit = { te_pa_pv_other_raw >= te_pa_pv_rest_min } value = te_pa_pv_other_raw }
+}
+# pa7: the organizations' share of the group's patronage (te_pa_pv_org_raw, staged by te_pa_pv_firms from the
+# country's te_pa_pom_<group>), and what no record names: 1 less the firms' and the organizations'.
+te_pa_pv_org_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_pv_org_raw
+			var:te_pa_pv_org_raw >= te_pa_pv_rest_min
+		}
+		value = var:te_pa_pv_org_raw
+	}
+}
+te_pa_pv_rest_raw = {
+	value = 1
+	if = { limit = { has_variable = te_pa_pv_named } subtract = var:te_pa_pv_named }
+	if = { limit = { has_variable = te_pa_pv_org_raw } subtract = var:te_pa_pv_org_raw }
+	min = 0
+}
+te_pa_pv_rest_value = {
+	value = 0
+	if = { limit = { te_pa_pv_rest_raw >= te_pa_pv_rest_min } value = te_pa_pv_rest_raw }
+}
+# Company scope, a patron of the group a Politics row is being made for: its record for the group, staged
+# (te_pa_pv_rank, te_pa_pv_firms), the order of the row's three largest (te_pa_pv_slot).
+te_pa_pv_rank_order = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_rank } value = var:te_pa_pv_rank }
+}
 
 # Container scope, a Politics row: the political strength its group's patronage gives (te_pa_patronage_cap at 1).
 te_pa_pv_pol_str = {

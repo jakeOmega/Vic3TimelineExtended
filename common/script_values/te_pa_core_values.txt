@@ -94,8 +94,8 @@ te_pa_conn_decay_quarter = 0.05
 
 te_pa_stand_neutral = 50
 te_pa_stand_drift_quarter = 0.1
-# Second pass § 6.7 (first guesses): the neutral value falls by a fifth of its cartel's strength as the state knows it
-# (the public pays the cartel's prices; a secret cartel moves nothing), by 10 for a harsh company town, and rises by
+# Second pass § 6.7 (first guesses): the neutral value falls by a fifth of its cartel's strength (the public pays the
+# cartel's prices; pa7: a cartel is always known, proven or not), by 10 for a harsh company town, and rises by
 # 5 for a mild one (te_pa_stand_neutral_now).
 te_pa_stand_cartel_part = 0.2
 te_pa_stand_town_harsh = -10
@@ -199,6 +199,43 @@ te_pa_v_months_failing = {
 te_pa_v_sector_levels = {
 	value = 0
 	if = { limit = { has_variable = te_pa_g_sector_levels } value = var:te_pa_g_sector_levels }
+}
+
+# Any scope, scope:te_pa_hq a firm's headquarters (te_pa_own_read): the capitalists and the aristocrats it employs,
+# the two kinds that hold most of a headquarters' shares (its state's pops that work there, by size).
+te_pa_own_cap_n = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		scope:te_pa_hq = {
+			state = {
+				every_scope_pop = {
+					limit = {
+						is_pop_type = capitalists
+						workplace ?= { this = scope:te_pa_hq }
+					}
+					add = total_size
+				}
+			}
+		}
+	}
+}
+te_pa_own_ari_n = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		scope:te_pa_hq = {
+			state = {
+				every_scope_pop = {
+					limit = {
+						is_pop_type = aristocrats
+						workplace ?= { this = scope:te_pa_hq }
+					}
+					add = total_size
+				}
+			}
+		}
+	}
 }
 
 # Company scope: the company's prosperity and its weekly change, as values (link reads), for comparisons.
@@ -504,11 +541,18 @@ te_pa_funds_level_share = {
 	max = 1
 }
 
-# The home investment pool's gross income over a year (the engine's figure is weekly).
+# The home investment pool's gross income over a year: the engine's figure is weekly (vanilla's own trigger text,
+# TRIGGER_INVESTMENT_POOL_GROSS_INCOME: "Weekly income to [concept_investment_pool] before expenses"). Country scope
+# (te_pa_home_pool_income_year), and the firm's, its owner's: the one read both the Funds rate and the kept-back
+# share's base take.
+te_pa_home_pool_income_year = {
+	value = investment_pool_gross_income
+	multiply = te_pa_weeks_a_year
+	min = 0
+}
 te_pa_pool_income_year = {
 	value = 0
-	owner = { add = investment_pool_gross_income }
-	multiply = te_pa_weeks_a_year
+	owner = { add = te_pa_home_pool_income_year }
 	min = 0
 }
 
@@ -544,7 +588,8 @@ te_pa_funds_year_firm = {
 	multiply = te_pa_funds_rate
 	if = { limit = { owner = { te_pa_banking_slump = yes } } multiply = te_pa_funds_slump_mult }
 	if = { limit = { var:te_pa_cond ?= -1 } multiply = te_pa_funds_failing_mult }
-	# A cartel's rents (§ 6.1 stage 4): up to double at strength 100 (te_pa_trust_values.txt). Its concessions abroad
+	# A cartel's rents (§ 6.1 stage 4): at strength 100, 1 + its ratio, so up to five times (te_pa_trust_values.txt; the
+	# capacity below is this year's worth times five, so it grows with them). Its concessions abroad
 	# no longer raise it (the Concessions track, C3): their hosts pay their privilege at each concession's quarter.
 	multiply = te_pa_cartel_funds_factor
 	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 0 }
@@ -621,6 +666,78 @@ te_pa_ret_own_value = {
 	value = te_pa_v_ret_q
 	subtract = te_pa_ret_rent_value
 	min = 0
+}
+
+# What the firms take from the investment pool, for the hovers (pa7 follow-up; the owner, 2026-12-02: "The investment
+# pool is a critical aspect of economic growth, so the downside of reducing investment is something players will care
+# about."). Each is the last quarter's sum at that rate for a year: what actually left the pool, so a firm at its
+# capacity, or with an empty pool, reads 0, and the firms' figures add up to the country's. A firm's is read from its
+# row (te_pa_r_ret_q and te_pa_r_rent_q, copied at each sync from te_pa_ret_q and te_pa_rent_q, which
+# te_pa_retain_quarter writes); the country's from the sums te_pa_retain_quarter adds to as each debit lands
+# (te_pa_kb_q, te_pa_kb_rent_q, set to 0 at the start of te_pa_quarter's walk). A share is of the pool's gross income
+# over a year as te_pa_funds_year_firm reads it (te_pa_home_pool_income_year), and 0 where that income is 0 or less,
+# so no hover divides by it then (it leaves the share out). Held to a model by test_private_actors_kept_back.py.
+
+# Container scope (a firm's row).
+te_pa_row_kb_year = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_ret_q }
+		value = var:te_pa_r_ret_q
+		multiply = te_pa_quarters_a_year
+	}
+}
+te_pa_row_kb_rent_year = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_rent_q }
+		value = var:te_pa_r_rent_q
+		multiply = te_pa_quarters_a_year
+	}
+}
+te_pa_row_pool_income_year = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_firm }
+		var:te_pa_r_firm = {
+			owner = { add = te_pa_home_pool_income_year }
+		}
+	}
+	min = 0
+}
+te_pa_row_kb_share = {
+	value = 0
+	if = {
+		limit = { te_pa_row_pool_income_year > 0 }
+		value = te_pa_row_kb_year
+		divide = te_pa_row_pool_income_year
+	}
+}
+
+# Country scope: all its firms together.
+te_pa_kb_year_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_kb_q }
+		value = var:te_pa_kb_q
+		multiply = te_pa_quarters_a_year
+	}
+}
+te_pa_kb_rent_year_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_kb_rent_q }
+		value = var:te_pa_kb_rent_q
+		multiply = te_pa_quarters_a_year
+	}
+}
+te_pa_kb_share_value = {
+	value = 0
+	if = {
+		limit = { te_pa_home_pool_income_year > 0 }
+		value = te_pa_kb_year_value
+		divide = te_pa_home_pool_income_year
+	}
 }
 
 # The firm's Funds after an income staged in te_pa_inc_amt (te_pa_income, te_pa_trust_effects.txt).
@@ -722,12 +839,20 @@ te_pa_stand_after_favored_rival = {
 # te_pa_stand_terms_write, before the anchor), 0 to 100. Each term reads only what the state knows.
 te_pa_stand_neutral_now = {
 	value = te_pa_stand_neutral
-	add = te_pa_v_sn_cartel
-	add = te_pa_v_sn_town
-	add = te_pa_v_sn_climate
-	add = te_pa_v_sn_employ
-	add = te_pa_v_sn_wage
-	add = te_pa_v_sn_price
+	# Organizations A1b (the organizations design § 21.14): a movement actor's own neutral value, an organization's by
+	# its support, recognition, group, ban, conviction and stage (te_pa_ma_stand_neutral, te_pa_osa_values.txt).
+	if = {
+		limit = { te_pa_is_ma = yes }
+		value = te_pa_ma_stand_neutral
+	}
+	else = {
+		add = te_pa_v_sn_cartel
+		add = te_pa_v_sn_town
+		add = te_pa_v_sn_climate
+		add = te_pa_v_sn_employ
+		add = te_pa_v_sn_wage
+		add = te_pa_v_sn_price
+	}
 	min = 0
 	max = 100
 }
@@ -739,9 +864,10 @@ te_pa_v_sn_wage = { value = 0 if = { limit = { has_variable = te_pa_sn_wage } va
 te_pa_v_sn_price = { value = 0 if = { limit = { has_variable = te_pa_sn_price } value = var:te_pa_sn_price } }
 
 # The terms (company scope, the quarter), each in points, signed, and held to its size.
-# The cartel: less a fifth of its strength as the state knows it (te_pa_cartel_shown_value: 0 while secret).
+# The cartel: less a fifth of its strength (pa7: a cartel is always known, proven or not, so the public pays its
+# prices and resents it either way).
 te_pa_sn_cartel_value = {
-	value = te_pa_cartel_shown_value
+	value = te_pa_v_cartel
 	multiply = te_pa_stand_cartel_part
 	multiply = -1
 }

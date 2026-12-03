@@ -168,27 +168,33 @@ migration pull, worked out again once a year, and hovering a reading shows what
 it costs before and after technology. In 1836 a hot, humid, malarial state
 such as Georgia loses about 27%, Bengal about 50% and Yakutsk about 64%;
 London loses nothing and Paris 4%. A mild, sunny winter with little else
-against it adds pull, at most about 11%: Madeira gains 10%, Hawaii 9% and Cape
-Town 8%. A hot summer cancels that, so Bengal's or Singapore's warm, bright
+against it adds pull, at most 10%: Madeira gains 10%, Hawaii 8% and Cape
+Town 7%. A hot summer cancels that, so Bengal's or Singapore's warm, bright
 winter adds nothing. Sunshine on its own counts for little: Denver's bright
 winters add 3%, Bergen's dark ones cost 1%, and London, Seattle and Vancouver
 sit near nothing. Climate never costs more than 80%.
 
-Technologies ease each cost, for the country that researches them:
+Technologies move each part toward the best climate, for the country that
+researches them. A cost shrinks, and a winter moves toward the pull of a mild,
+sunny one:
 
 - Frost eases early, with steam heating and concrete.
-- Winter's pull, harsh against mild, shrinks more slowly with heating and
-  insulation, and goes only with the last eras' technologies.
+- Winter moves toward a mild winter's pull more slowly, with heating and
+  insulation, and gets there only with the last eras' technologies.
 - Malaria goes with Quinine and then Malaria Prevention.
 - Water follows mechanized farming, welding and chemistry.
 - Heat waits for the 20th century's appliances and air conditioning.
-- Sunshine's pull, gloomy against bright, lasts longest, since a warm, well-lit
-  house doesn't bring the sun out. Geoengineering's weather modification eases
-  it a little, and Terraforming ends it.
+- Sunshine moves last, since a warm, well-lit house doesn't bring the sun out.
+  Geoengineering's weather modification brings a little of a bright winter's
+  pull, and Terraforming the rest.
 
-By the last era none of the six costs or adds anything. On the way, air
-conditioning eases the South's heat sooner than heating closes the gap between
-winters, so once central air arrives Georgia costs less than Massachusetts.
+No technology lowers a state's comfort, and by the last era every state adds
+10%, as the best climates do in 1836. Technology raises every state of a
+country alike, so it doesn't change where people move inside the country, but a
+country with the technologies draws more migrants than one without. On the
+way, air conditioning eases the South's heat sooner than heating closes the gap
+between winters, so once central air arrives Georgia costs less than
+Massachusetts.
 
 The record is today's climate. With [global warming](15-climate.md) at 0 the
 world runs about a degree colder than that, and winters more toward the
@@ -926,18 +932,31 @@ example in the children-per-woman tooltip. Life expectancy follows five
 causes of death, which standard of living, medicine, health laws and institutions
 bring down. Medicine saves lives only as far as health care reaches. Markets and
 charity give some care everywhere; a health law adds more with each level of the
-Ministry of Health, in incorporated states only. So a Public Health Insurance
+Ministry of Health, in incorporated states only, up to four in five people under
+Charity Hospitals, nine in ten under Private Health Insurance and everyone
+under Public Health Insurance. So a Public Health Insurance
 law does little before antibiotics, and medicine without a health system
-reaches less than half the people. The medical technologies and the health,
+reaches less than half the people. Once any country has researched
+Antibiotics, a country under No Health System or Charity Hospitals is sent A
+Report on Social Insurance, which can pass Public or Private Health Insurance
+at once; it comes sooner when a neighbor's infants die far less often or after
+a war that cost a generation, and a shelved report returns no sooner than ten
+years on. From Modern Vaccines, vaccination campaigns
+and pharmacies carry medicine against infection to some of the rest, more where
+more people read. Sewers and safe milk cut infection in
+towns over decades, from Modern Sewerage a little and from Pasteurization
+most: in full where three in five people are urban, less in a rural state.
+The medical technologies and the health,
 policing, criminal justice, pension and labor laws show what they do to each
 cause in their tooltips. Deaths from accidents and violence fall with each
 level of the Ministry of Public Safety in incorporated states: 3% a level under a
 Dedicated or Militarized Police Force, 2% under Local Police or Private Policing,
 nothing under No Police. Restorative Justice lowers them 4% and
 Rehabilitation-Focused Criminal Justice 8%; Penal Labor Camps raise deaths at
-work. Later technologies make work and everyday life safer whatever the
-laws: Prefabricated Construction, Industrial Robotics, Containerization and
-Knowledge Economy together prevent nine in ten deaths at work. Modern Urban
+work. Technologies make work and everyday life safer whatever the laws:
+Dynamite, Electrical Generation and Steel Railway Cars prevent a fifth of deaths
+at work, and Prefabricated Construction, Industrial Robotics, Containerization
+and Knowledge Economy take that to nine in ten. Modern Urban
 Planning, Computer-Aided Design and Cellular Networks prevent two in five deaths
 from accidents and violence, half once Autonomous Vehicles is researched. One
 law goes further: under Clade Citizenship, people born to bodies built for the
@@ -988,7 +1007,10 @@ workplaces under work, and devastation's dead, people of every age, beside the
 war dead. Each of those effects' tooltips names the cause it counts under.
 Hover a cause for its rate against a poor country's without modern medicine,
 what makes it up, where medicine is heading and, under Full, how many of its
-deaths the game added on top. Below the pie is health care access. Under Full
+deaths the game added on top. Below the pie are health care access and, for
+infection, chronic illness and childbirth, the share of their deaths treatment
+prevents among the people medicine reaches; a state's subtab shows where each
+is heading while it moves. Under Full
 the Deaths row's tooltip gives the census's own death rate against the game's.
 The Landowners' Famine Reserves
 is the exception: under Full the census sets the farm workers' saved lives

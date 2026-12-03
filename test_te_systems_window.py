@@ -237,7 +237,24 @@ class RegistrationTest(unittest.TestCase):
             self.assertTrue(os.path.isfile(path), m.group(1))
             _top_level(_read(path), m.group(2))
             found.append(m.group(2))
-        self.assertEqual(found, ["te_systems_window_launcher", "te_systems_window", "te_popups", "te_jmap_repainter"])
+        # The full screen's root after the window's: a later root draws over an earlier one on its layer.
+        self.assertEqual(found, ["te_systems_window_launcher", "te_systems_window", "te_systems_window_fullscreen",
+                                 "te_popups", "te_jmap_repainter"])
+
+    def test_each_root_has_a_visible_of_its_own(self):
+        """A registered root with no visible of its own drew nothing in game:
+        te_systems_window_fullscreen, always up with the gate on its frame,
+        left the screen empty while the HUD templates that read the same gate
+        hid the HUD (owner, 2026-12-02, #2292). Every root that draws, here and
+        in the seven other workshop mods with scripted widgets, carries its own
+        (gui_modding_guide.md gotcha #56)."""
+        for line in _strip_comments(_read(REGISTRATION)).splitlines():
+            if not line.strip():
+                continue
+            path, name = (s.strip() for s in line.split("="))
+            root = _top_level(_read(os.path.join(REPO, path)), name)
+            with self.subTest(root=name):
+                self.assertRegex(root.split("\n\n")[0], r'(?m)^\tvisible = "\[.+\]"$')
 
     def test_the_files_carry_a_bom(self):
         for path in (REGISTRATION, GUI, GENERATED):
@@ -1074,14 +1091,16 @@ WIDE = "GetVariableSystem.Exists('te_systems_window_wide')"
 
 class WideTest(unittest.TestCase):
     """The toggle between the side-panel frame and the full-screen one (spec
-    § 4): one client-side key, te_systems_window_wide, the root showing one
-    frame or the other; the chosen tab a separate key, so it survives."""
+    § 4): one client-side key, te_systems_window_wide, the window's root
+    showing the side panel without it and the full screen's own root showing
+    the frame with it; the chosen tab a separate key, so it survives."""
 
     @classmethod
     def setUpClass(cls):
         cls.gui = _read(GUI)
         cls.generated = _read(GENERATED)
         cls.root = _top_level(cls.gui, "te_systems_window")
+        cls.full_root = _top_level(cls.gui, "te_systems_window_fullscreen")
         cls.narrow = _type_body(cls.gui, "te_systems_window_panel")
         cls.wide = _type_body(cls.gui, "te_systems_window_panel_wide")
 
@@ -1093,21 +1112,43 @@ class WideTest(unittest.TestCase):
 
     def test_the_root_switches(self):
         """Narrow: where vanilla's side panels sit, its vbox under the top bar.
-        Wide: at the root's origin, full size, as vanilla's full-screen panels
-        sit in ingame_hud.gui, the frame's own top filler under the top bar."""
+        Wide: in its own root (the next test), not this one."""
         narrow = self._child("widget")
         self.assertIn(f'visible = "[Not( {WIDE} )]"', narrow.split("\n\n")[0])
         self.assertIn("size = { 100% 100% }", narrow.split("\n\n")[0])
         self.assertRegex(narrow, r"vbox = \{[^}]*margin_top = 85")
         self.assertIn("te_systems_window_panel = {}", narrow)
-        wide = self._child("te_systems_window_panel_wide")
-        self.assertEqual(wide.strip(), f'te_systems_window_panel_wide = {{\n\t\tvisible = "[{WIDE}]"\n\t}}')
+        self.assertNotIn("te_systems_window_panel_wide", self.root)
         self.assertIn("type te_systems_window_panel_wide = te_fullscreen_block_window {", self.gui)
         self.assertNotIn("margin_widget", _strip_comments(self.gui))
         # the state that closes vanilla's panels stays on the root, its own
         # and its only one: switching width doesn't rerun it
         self.assertEqual(self.root.count("name = _show"), 1)
         self.assertIn('on_start = "[InformationPanelBar.ClosePanel]"', _own_state(self.root, "_show"))
+
+    def test_the_full_screen_has_a_root_of_its_own(self):
+        """The full-screen frame in a root of its own, the whole gate (the
+        window root's, and the width) on that root's visible, and none on the
+        frame. Inside the window's root the frame, gated on the width alone,
+        was still at its default, shown, on the window's first opening, and in
+        Side Panel mode flickered over the screen (owner, 2026-12-02). With the
+        gate on the frame and its root left without a visible (#2292), nothing
+        drew at all (owner, the same day; gui_modding_guide.md gotcha #56). A
+        root's visible is read while it is hidden, and a child with no visible
+        is shown whenever its root is, so the frame can't start an opening at
+        a stale default. At the root's origin, full size, as vanilla's
+        full-screen panels sit in ingame_hud.gui, the frame's own top filler
+        under the top bar, on the window's layer."""
+        head = self.full_root.split("\n\n")[0]
+        root_vis = re.search(r'(?m)^\tvisible = "\[(.*)\]"$', self.root.split("\n\n")[0]).group(1)
+        self.assertRegex(head, rf'(?m)^\tvisible = "\[And\( {re.escape(root_vis)}, {re.escape(WIDE)} \)\]"$')
+        self.assertIn("size = { 100% 100% }", head)
+        self.assertEqual(re.findall(r"(?m)^\tlayer = (\w+)$", self.full_root),
+                         re.findall(r"(?m)^\tlayer = (\w+)$", self.root))
+        self.assertNotIn("state = {", self.full_root)       # opening's _show stays the window root's
+        children = re.findall(r"(?m)^\t(\w+) = \{\}?$", self.full_root)
+        self.assertEqual(children, ["te_systems_window_panel_wide"])
+        self.assertRegex(self.full_root, r"(?m)^\tte_systems_window_panel_wide = \{\}$")    # no gate of its own
 
     def test_the_show_state_is_the_roots_own(self):
         """Counted alone, the state could move into the side-panel branch and

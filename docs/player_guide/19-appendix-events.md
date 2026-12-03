@@ -39,7 +39,8 @@ Authority where it fires.
 These are the events behind [Demographic events](08-states.md#demographic-events)
 in States and population, under the Demographics rule's Full
 setting. Each fires when the census crosses its threshold, at most once in 25
-years (the Last Generation? once a game). Money costs are a share of your yearly
+years (the Last Generation? once a game, A Report on Social Insurance once in
+ten). Money costs are a share of your yearly
 gross income; modifiers last ten years unless the table says otherwise.
 
 | Event | When it fires | Choices |
@@ -54,6 +55,7 @@ gross income; modifiers last ten years unless the table says otherwise.
 | The Empty Villages | A state where a quarter of the people farm, the median age is 40 or more and the population fell by half a percent or more in a year | Of three harms there (idle fields, closed schools and clinics, the old alone), farm subsidies at 2% spare the first, keeping the services open for 25 authority over five years spares the second, and moving the old into the market town spares the third at the Rural Folk's cost |
 | The Overspill | One of your states reads Metropolis (60% or more of its urban people in its largest city) and is at Migration Crowding's ceiling | New towns at 5% (fewer newcomers to the city, which builds faster; your Settlement Authorities switch to Planned Towns where you have Modern Urban Planning), a green belt for twenty years (standard of living +1, crowding sooner, slower construction), or sprawl for twenty years (crowding later, worse infrastructure, more deaths) |
 | The Last Generation? | You research Biological Immortality | For twenty years: birth licenses (families want 30% fewer children, 50 authority), leave children a right, or pay for the next generation at 5% (families want 10% more) |
+| A Report on Social Insurance | Any country has researched Antibiotics, and you have No Health System or Charity Hospitals and know Pharmaceuticals: in a given year a chance in five, or at once when a neighbor or bloc partner's infants die two-thirds as often as yours or less, or as a war ends whose dead passed a twentieth of your men of fighting age | Pass Public Health Insurance or Private Health Insurance at once, or shelve the report (the interest groups that back either law lose 5 approval, fading over five years) |
 
 ## Diplomacy event lists
 

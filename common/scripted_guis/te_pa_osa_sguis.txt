@@ -1,0 +1,295 @@
+﻿# Private Actors: the buttons on an organization's page in the Private Actors window (the organizations design § 10.1,
+# § 10.2, § 10.5, § 16, § 21.14; slice A1b; effects in te_pa_osa_effects.txt, tests in te_pa_osa_triggers.txt), under
+# te_own_country_only, each with the row as its one saved scope, as the firms' are:
+#   is_valid  te_pa_osa_<x>_row or te_pa_ofv_<x>_row: one custom_tooltip a condition, so a grayed button says which
+#             fails (the organization ours, its movement's uprising not running, then the action's own)
+#   effect    the country saved as scope:te_pa_home, the row's organization as scope:te_pa_act_firm, and the action's
+#             effect in the organization's scope, which says in custom_tooltips what it does and what it costs (each
+#             priced by the laws in force, and te_pa_ma_sa_cost by its Standing)
+# The state's actions (te_pa_osa_), the requests for Favor (te_pa_ofv_), and the posture's three (te_pa_osa_posture_),
+# which set the firms' posture on the organization without the firms' declared-move bookkeeping. None is ever the AI's:
+# an AI government acts from te_pa_org_ai_quarter, through the same effects.
+
+te_pa_osa_inquiry_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_inquiry_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_inquiry = yes } }
+	}
+}
+
+te_pa_osa_recognize_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_recognize_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_recognize = yes } }
+	}
+}
+
+te_pa_osa_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_revoke_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_revoke = yes } }
+	}
+}
+
+te_pa_osa_ban_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_ban_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_ban = yes } }
+	}
+}
+
+te_pa_osa_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_lift_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_lift = yes } }
+	}
+}
+
+te_pa_osa_prosecute_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_prosecute_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_prosecute = yes } }
+	}
+}
+
+te_pa_osa_sweep_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_sweep_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_sweep = yes } }
+	}
+}
+
+te_pa_osa_terms_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_terms_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_osa_terms = yes } }
+	}
+}
+
+# Emergency Measures (a standing order on the country, § 10.5, § 21.11): set and lifted from an organization's page,
+# which its ledger line names.
+te_pa_osa_em_on_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_em_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_osa_em_on = yes
+	}
+}
+
+te_pa_osa_em_off_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_em_lift_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_osa_em_off = yes
+	}
+}
+
+te_pa_ofv_hold_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ofv_hold_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_hold = yes } }
+	}
+}
+
+te_pa_ofv_open_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ofv_open_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_open = yes } }
+	}
+}
+
+te_pa_ofv_arms_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ofv_arms_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_arms = yes } }
+	}
+}
+
+# The posture (§ 21.14): the firms' three postures, set by hand on the organization (te_pa_osa_posture_cmd).
+te_pa_osa_posture_favored_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_posture_row = { POSTURE = 1 NAME = favored } }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_osa_posture_favored_does_tt
+			te_pa_osa_posture_cmd = { POSTURE = 1 VERB = 14 }
+		}
+	}
+}
+
+te_pa_osa_posture_tolerated_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_posture_row = { POSTURE = 0 NAME = tolerated } }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_osa_posture_tolerated_does_tt
+			te_pa_osa_posture_cmd = { POSTURE = 0 VERB = 15 }
+		}
+	}
+}
+
+te_pa_osa_posture_restrained_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_posture_row = { POSTURE = -1 NAME = restrained } }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_osa_posture_restrained_does_tt
+			te_pa_osa_posture_cmd = { POSTURE = -1 VERB = 16 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Slice A2b: an organization's petition answered early (the petition box, te_pa_org_pt_answer_now), and Call Off the
+# Strike (a request, its row's button)
+# ---------------------------------------------------------------------------
+
+te_pa_osa_pt_grant_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		te_pa_org_pt_answerable = yes
+		custom_tooltip = {
+			text = te_pa_org_ev_grantable_tt
+			var:te_pa_move_org ?= { te_pa_org_pt_grantable = yes }
+		}
+	}
+	effect = { te_pa_org_pt_answer_now = { SHAPE = grant } }
+}
+te_pa_osa_pt_stand_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_org_pt_answerable = yes }
+	effect = { te_pa_org_pt_answer_now = { SHAPE = stand } }
+}
+te_pa_osa_pt_refuse_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_org_pt_answerable = yes }
+	effect = { te_pa_org_pt_answer_now = { SHAPE = refuse } }
+}
+
+te_pa_ofv_calloff_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ofv_calloff_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_calloff = yes } }
+	}
+}
+
+te_pa_ofv_down_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ofv_down_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_down = yes } }
+	}
+}
+
+te_pa_ofv_back_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ofv_back_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_back = yes } }
+	}
+}
+
+te_pa_ofv_gov_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ofv_gov_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_gov = yes } }
+	}
+}

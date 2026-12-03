@@ -250,8 +250,9 @@ class DuesTest(unittest.TestCase):
         cls.values = parse(MA_VALUES)
         cls.values.update({k: v for k, v in parse(CORE_VALUES).items() if k not in cls.values})
 
-    def dues(self, support: float, gdp: float, suppressed: bool = False) -> float:
-        env = {"this.political_movement_support": support, "owner.gdp": gdp, "is_being_suppressed": suppressed}
+    def dues(self, support: float, gdp: float, suppressed: bool = False, org_halved: bool = False) -> float:
+        env = {"this.political_movement_support": support, "owner.gdp": gdp, "is_being_suppressed": suppressed,
+               "te_pa_org_dues_halved": org_halved}
         return Eval(self.values, env).value("te_pa_ma_dues_year")
 
     def test_the_sizes_are_named_numbers(self):
@@ -266,6 +267,9 @@ class DuesTest(unittest.TestCase):
         self.assertAlmostEqual(self.dues(0.1, gdp) / gdp, 0.00025)
         self.assertAlmostEqual(self.dues(1.0, gdp) / gdp, 0.0025)
         self.assertAlmostEqual(self.dues(0.1, gdp, suppressed=True) / gdp, 0.000125)
+        # Organizations A1a (§ 21.15): banned, Underground or Armed halves them too, one factor, never stacked
+        self.assertAlmostEqual(self.dues(0.1, gdp, org_halved=True) / gdp, 0.000125)
+        self.assertAlmostEqual(self.dues(0.1, gdp, suppressed=True, org_halved=True) / gdp, 0.000125)
         self.assertEqual(self.dues(0.0, gdp), 0)
         self.assertEqual(self.dues(0.3, 0), 0, "no country GDP, no dues")
 
@@ -574,7 +578,7 @@ class RowsTest(unittest.TestCase):
         self.assertIn("te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_write }", self.sync[mirror:])
         # Market Power and its parts, the secret holdings' figures, the concessions, the firm holdings' trend and the
         # rivals' part: the firm's side only (§ 7.6)
-        for firms in ("te_pa_rv_row_prep", "TO = te_pa_r_power", "te_pa_cartel_shown", "TO = te_pa_r_cn_n",
+        for firms in ("te_pa_rv_row_prep", "TO = te_pa_r_power", "te_pa_reg_shown", "TO = te_pa_r_cn_n",
                       "te_pa_trend_shown", "TO = te_pa_r_rv_cartel", "te_pa_bd_write", "te_pa_watch_write",
                       "TO = te_pa_r_goal"):
             with self.subTest(firms=firms):
@@ -675,34 +679,30 @@ class LedgerKindTest(unittest.TestCase):
         self.assertIn("if = { limit = { var:te_pa_l_akind ?= 2 } value = 1 }", value)
         self.assertIn("value = 0", value)
 
-    def test_the_turn_writes_weakening_and_a_new_voice(self):
+    def test_the_turn_writes_weakening_and_no_line_for_a_new_voice(self):
         turn = block(MA_EFFECTS, "te_pa_ma_turn")
         weak = re.search(r"if = \{\s*limit = \{\s*te_pa_ma_cond_value < 0\s*NOT = \{ var:te_pa_cond \?= -1 \}\s*\}\s*"
                          r"te_pa_ledger_firm = \{ VERB = 343 \}\s*\}", turn)
         self.assertIsNotNone(weak)
         # read against the last turn's condition, before this turn's is written
         self.assertLess(weak.start(), turn.index("set_variable = { name = te_pa_cond value = te_pa_ma_cond_value }"))
-        # S4: a voice found after a turn with none is new only when it is not the one it had (te_pa_ma_exec_was)
-        voice = re.search(r"if = \{\s*limit = \{\s*OR = \{\s*AND = \{\s*has_variable = te_pa_exec\s*"
-                          r"NOT = \{ scope:te_pa_exec_now = var:te_pa_exec \}\s*\}\s*"
-                          r"AND = \{\s*NOT = \{ has_variable = te_pa_exec \}\s*has_variable = te_pa_ma_exec_was\s*"
-                          r"NOT = \{ scope:te_pa_exec_now = var:te_pa_ma_exec_was \}\s*\}\s*\}\s*\}\s*"
-                          r"save_scope_as = te_pa_l_actor\s*"
-                          r"scope:te_pa_exec_now = \{ save_scope_as = te_pa_l_target \}\s*"
-                          r"scope:te_pa_home = \{ te_pa_ledger_add = \{ VERB = 344 KNOWN = 1 \} \}\s*\}", turn)
-        self.assertIsNotNone(voice)
-        self.assertLess(voice.start(), turn.index("set_variable = { name = te_pa_exec value = scope:te_pa_exec_now }"))
+        # The soak of 2026-12-02: a new voice writes no ledger line (344's lines were 1,399 of the 2,729 movement lines
+        # the 1900 ledgers kept); the code stays reserved, with its text, and the row and the page show the voice
+        self.assertNotIn("VERB = 344", turn)
+        self.assertNotIn("te_pa_ma_exec_was", text(MA_EFFECTS))
 
     def test_a_record_new_or_restored_has_no_voice_until_its_first_turn(self):
-        # S4's review: the voice is not mirrored, and attach drops it before either branch, so the first voice a turn
-        # finds writes no 344, on a restored record as on a new one; the mirror's effects never name it
+        # S4's review: the voice is not mirrored, and attach drops it before either branch, on a restored record as on
+        # a new one; the mirror's effects never name it
         attach = block(MA_EFFECTS, "te_pa_ma_attach")
         branch = attach.index("limit = { has_variable = te_pa_init }")
-        for field in ("te_pa_exec", "te_pa_ma_exec_was"):
+        for field in ("te_pa_exec",):
             with self.subTest(field=field):
                 self.assertLess(attach.index(f"te_pa_drop = {{ VAR = {field} }}"), branch)
+                # the read through its wrapper (A2b's review: only where a mirror of the type is held or the
+                # movement carries a record's fields, te_pa_ma_mirror_read_held)
                 self.assertGreater(attach.index(f"te_pa_drop = {{ VAR = {field} }}"),
-                                   attach.index("te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_read }"))
+                                   attach.index("te_pa_gen_ma_type_do = { DO = te_pa_ma_mirror_read_held }"))
                 for name in ("te_pa_gen_ma_mirror_write", "te_pa_gen_ma_mirror_read", "te_pa_gen_ma_mirror_clear",
                              "te_pa_gen_ma_cw_restore"):
                     self.assertNotIn(field, block(GEN_EFFECTS, name))
@@ -777,17 +777,41 @@ class MovementGuiTest(unittest.TestCase):
         row = gui_type("te_pa_ma_row")
         self.assertIn("'te_pa_ma_row_dues', 'te_pa_ma_row_dues_small'", row)
         self.assertIn("te_pa_ma_cond_name", row)
-        # icon 28, 4, name 150, 4, condition 130, 4, bars 40, the firm's holdings and mark's slot with its gaps 96,
-        # arrow 24
-        self.assertEqual(28 + 4 + 150 + 4 + 130 + 4 + 40 + 96 + 24, 480)
-        for at in ("position = { 32 0 }", "position = { 186 0 }", "position = { 320 0 }", "position = { 456 0 }"):
+        # icon 28, 4, name 146, 4, condition 134, 4, bars 40, the firm's holdings and mark's slot with its gaps 96,
+        # arrow 24 (organizations A1b's review, 2026-12-02: the condition cell took 4 from the name's for the chips)
+        self.assertEqual(28 + 4 + 146 + 4 + 134 + 4 + 40 + 96 + 24, 480)
+        for at in ("position = { 32 0 }", "position = { 182 0 }", "position = { 320 0 }", "position = { 456 0 }"):
             self.assertIn(at, row)
+        self.assertIn("size = { 146 44 }", row)
+        self.assertIn("size = { 134 44 }", row)
+        # the condition and dues of a movement's row, and an organization's stage and militancy (A2b's layout)
+        self.assertEqual(row.count("max_width = 134"), 4)
         from test_private_actors_tab import _Budget
         budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
         budget.setUpClass()
-        for key, width, font, number in (("te_pa_ma_row_dues", 130, "row", "999.9K"),
-                                          ("te_pa_ma_row_dues_small", 130, "row", "999"),
-                                          ("te_pa_ma_cond_weakening", 130, "row", "99"),
+        # An organization's row (A2b, play-test item 468), measured in the game's EBGaramond at 17 (2026-12-02), each
+        # pinned by its text, so a longer one needs measuring again (this budget's 8.5 a character and 10% asks more):
+        # its chips in the 88 slot a word a line, "Recognized," the widest at 82.0;
+        longest = max((budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_")
+                       and not k.endswith("_tt")), key=len)
+        self.assertEqual(longest, "Recognized, Pledge")
+        chips = {budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_") and not k.endswith("_tt")}
+        self.assertEqual(max((w for c in chips for w in c.split()), key=len), "Recognized,")
+        # its stage in the 134 condition's cell, "In the Uprising" the widest at 103.2 (110.0 in bold);
+        stages = [budget.shown(k) for k in ("te_pa_org_stage_1", "te_pa_org_stage_2", "te_pa_org_stage_3",
+                                            "te_pa_org_stage_4", "te_pa_org_stage_cw")]
+        self.assertEqual(max(stages, key=len), "In the Uprising")
+        # and its own name in two lines of 146: the longest, "Workers' Defense Corps", wraps after "Workers' Defense"
+        # (116.7), and the widest on one line, "Trades Confederation", is 146.4, so it may take two
+        names = [budget.shown(f"te_pa_oname_{n}") for n in range(1, 9)]
+        self.assertEqual(max(names, key=len), "Workers' Defense Corps")
+        self.assertIn("text = \"te_pa_org_row_name\"", row)
+        self.assertIn("maximumsize = { 146 44 }", row)
+        self.assertIn("maximumsize = { 88 44 }", row)
+        for key, width, font, number in (("te_pa_ma_row_dues", 134, "row", "999.9K"),
+                                          ("te_pa_ma_row_dues_small", 134, "row", "999"),
+                                          ("te_pa_ma_cond_weakening", 88, "row", "99"),
+                                          ("te_pa_org_row_mil", 134, "row", "100"),
                                           ("te_pa_ma_roster_header", 130, "heading", "99"),
                                           ("te_pa_ma_l_dues", 136, "row", "99"),
                                           ("te_pa_ma_l_upkeep", 136, "row", "99"),

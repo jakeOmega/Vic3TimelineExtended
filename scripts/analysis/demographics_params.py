@@ -540,6 +540,12 @@ CH_BENCHMARK_MAX = 3.0   # cultural_hegemony_foreign_benchmark_max (cultural_heg
 # country_<cause>_treatment_add, at most its cap. The values of both live on their carriers in
 # the game files (demographics_modifiers.py); calibrated with `demographics_harness.py medicine`.
 BASE_ACCESS = 0.4
+# #2234 stage 3 (owner, 2026-12-02: Public stays the best health law by a good margin): access stops at the owner's
+# health law's cap, so only Public reaches everyone. Markets and charity leave some people out, as private insurance
+# left about a seventh of Americans uninsured. A law not named here (No Health System, Charitable) caps at
+# ACCESS_CAP_OTHER. The script reads the law or a variant of it (te_demog_access_cap).
+ACCESS_CAP_BY_LAW = {"law_public_health_insurance": 1.0, "law_private_health_insurance": 0.9}
+ACCESS_CAP_OTHER = 0.8
 # chronic 0.99 (owner, 2026-10-20; was 0.85, phase 2 step 4's headroom): as infection's, the technologies alone reach
 # it in the last era. modern_pharmaceuticals 0.3 (era 8), telemedicine 0.2 (era 10) and personalized_medicine 0.2 (era 11)
 # make 0.70; genetic_engineering 0.05 (era 11) 0.75; rejuvenation_therapies 0.15 (era 12) about 0.90; molecular_assemblers
@@ -603,7 +609,7 @@ CROWDING_INFECTION_PULL_MAX = 5.0
 # factor (te_demog_f_<cause>_<factor>) and each te_demog_mult_<cause> as their product; the state subtab's Causes of
 # Death section reads the same values, so the display and the census can't disagree.
 CAUSE_FACTORS = {
-    "infection": ("medicine", "sol", "poverty", "literacy", "crowding", "malaria"),
+    "infection": ("medicine", "public", "sol", "poverty", "literacy", "crowding", "malaria"),   # public: #2234
     "work": ("laws", "safety"),
     "external": ("laws", "safety", "turmoil"),
     "maternal": ("medicine", "laws"),   # laws: phase 2 step 3b's state_maternal_mortality_mult
@@ -627,6 +633,28 @@ CAUSE_SHORT = {"infection": "inf", "work": "work", "external": "ext", "maternal"
 SAFETY_TYPES = {"work": "state_work_safety_add", "external": "state_external_safety_add"}
 SAFETY_MAX = 0.95
 DEMOG_TYPES = DEMOG_TYPES + tuple(SAFETY_TYPES.values())
+# Public health (#2234; docs/superpowers/specs/2026-12-02-demographics-20th-century-mortality-design.md § 4.2): sewers,
+# clean water and safe milk took a share off infection deaths at every age, infants' above all, and most of the West's
+# gain between 1880 and 1940 came from them (clean water alone: nearly half the fall in big US cities' mortality from
+# 1900 to 1936, three quarters of the infants', Cutler and Miller 2005). The share is the type's sum, at most
+# PUBLIC_HEALTH_MAX, x how urban the state is (its urban share over PUBLIC_HEALTH_URBAN_FULL, at most 1): they were
+# urban works, and what they removed was the towns' extra mortality. Standard of living would hold back the very states
+# the issue is about (in-game SoL runs below history's in the West); an institution would hang it on AI investment.
+# The share drifts to its target at PUBLIC_HEALTH_DRIFT of the gap a year, slower than medicine (London's main drainage
+# took 1859-1875 and filtration came decades later); a seed, a new state and an old save's state start at the target.
+# Carriers: Modern Sewerage and Pasteurization (te_demog_tech_injections.txt, modified.txt).
+PUBLIC_HEALTH_TYPE = "state_public_health_add"
+PUBLIC_HEALTH_URBAN_FULL = 0.6
+PUBLIC_HEALTH_MAX = 0.5
+PUBLIC_HEALTH_DRIFT = 0.05
+DEMOG_TYPES = DEMOG_TYPES + (PUBLIC_HEALTH_TYPE,)
+# Medicine past formal care (#2234 stage 3, spec § 4.4): infection's medicine is 1 - treatment x (access + (1 - access)
+# x reach), reach the type (0 to 1) x literacy: vaccination campaigns, nurses and pharmacies reach some of the people
+# the health system doesn't, as far as people read. Infection only (chronic treatment needs doctors); not wealth
+# (standard of living acts on infection twice already) and not laws (the health law is access). On Modern Vaccines;
+# the step stores it (te_dg_in_reach, te_demog_medicine_reach).
+REACH_TYPE = "state_medicine_reach_add"
+DEMOG_TYPES = DEMOG_TYPES + (REACH_TYPE,)
 
 # ---- Calibration step 3: the regional mortality gap (owner, 2026-10-12; #894) ----------------------------------------
 # docs/superpowers/archive/specs/2026-10-12-demographics-calibration-step3-design.md. Owner calls 1-3 approved 2026-10-12.

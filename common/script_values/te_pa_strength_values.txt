@@ -192,6 +192,8 @@ te_pa_st_reserve_value = {
 	if = { limit = { te_pa_v_town > 0 } add = te_pa_v_town_upk }
 	if = { limit = { te_pa_v_lab > 0 } add = te_pa_v_lab_upk }
 	if = { limit = { te_pa_v_cn_n > 0 } add = te_pa_v_cn_upk_sum }
+	# Organizations A1a: a movement actor's are an organization's three (te_pa_org_upk_sum).
+	if = { limit = { te_pa_is_ma = yes } add = te_pa_org_upk_sum }
 	multiply = te_pa_quarters_a_year
 	multiply = te_pa_buy_reserve_years
 }
@@ -264,14 +266,11 @@ te_pa_ceiling_common = {
 # The row (company scope): a secret holding's figures as the state knows them, 0 while it is secret (§ 4.6)
 # ---------------------------------------------------------------------------
 
-# The year's Funds income as the row shows it (second pass): a cartel's rents show as plain retained earnings while
-# the cartel is not known, so its row names no cartel; the firm's te_pa_inc_rent_y stays true.
+# The year's Funds income as the row shows it (second pass): a cartel's rents always show as rents (pa7: a cartel is
+# always known); a concession kept quietly's privilege shows as retained earnings (below).
 te_pa_v_inc_ret_y = { value = 0 if = { limit = { has_variable = te_pa_inc_ret_y } value = var:te_pa_inc_ret_y } }
 te_pa_v_inc_rent_y = { value = 0 if = { limit = { has_variable = te_pa_inc_rent_y } value = var:te_pa_inc_rent_y } }
-te_pa_inc_rent_shown_value = {
-	value = 0
-	if = { limit = { var:te_pa_cartel_known ?= 1 } value = te_pa_v_inc_rent_y }
-}
+te_pa_inc_rent_shown_value = { value = te_pa_v_inc_rent_y }
 # A concession kept quietly: the privilege its host paid for it shows as retained earnings too (te_pa_cn_pay).
 te_pa_v_inc_conc_y = { value = 0 if = { limit = { has_variable = te_pa_inc_conc_y } value = var:te_pa_inc_conc_y } }
 te_pa_v_inc_conc_hid_y = { value = 0 if = { limit = { has_variable = te_pa_inc_conc_hid_y } value = var:te_pa_inc_conc_hid_y } }
@@ -281,16 +280,10 @@ te_pa_inc_conc_shown_value = {
 }
 te_pa_inc_ret_shown_value = {
 	value = te_pa_v_inc_ret_y
-	add = te_pa_v_inc_rent_y
-	subtract = te_pa_inc_rent_shown_value
 	add = te_pa_v_inc_conc_y
 	subtract = te_pa_inc_conc_shown_value
 }
 
-te_pa_cartel_ceil_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_ceil } value = var:te_pa_cartel_ceil } }
-te_pa_cartel_price_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_price } value = var:te_pa_cartel_price } }
-te_pa_cartel_upk_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_upk } value = var:te_pa_cartel_upk } }
-te_pa_cartel_st_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_st } value = var:te_pa_cartel_st } }
 te_pa_reg_ceil_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?= 1 has_variable = te_pa_reg_ceil } value = var:te_pa_reg_ceil } }
 te_pa_reg_price_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?= 1 has_variable = te_pa_reg_price } value = var:te_pa_reg_price } }
 te_pa_reg_upk_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?= 1 has_variable = te_pa_reg_upk } value = var:te_pa_reg_upk } }

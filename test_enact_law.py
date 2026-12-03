@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
-"""enact_law on six event options, with a one-day fallback (#1443).
+"""enact_law on eight event options, with a one-day fallback (#1443).
 
 Vanilla 1.15's enact_law passes a law as a successful enactment (on_enact, movement loyalists, interest group
 approval), where activate_law only switches it. Whether it respects can_enact, passes the law at once and copes with
-an enactment already running is unverified (vanilla_1_15_prep.md C20), so each of the six options calls
+an enactment already running is unverified (vanilla_1_15_prep.md C20), so each of the eight options calls
 te_enact_law_checked (common/scripted_effects/te_enact_law_effects.txt), which queues te_enact_law.1 (or .2 when an
 enactment was already running) a day on: its te_enact_law_check activates the law as before if enact_law did not pass it, and logs TE_SELF_CHECK OK|BROKEN enact_law.
+A country in a civil war, at the call or a day on, gets the repair and no verdict (#2301): vanilla refuses it an
+enactment, and the first verdict, BROKEN started=no, came from an uprising a day old. The same issue keeps
+extra_law_events.36, the backlash whose option .b was that call, off uprisings, which inherit their laws.
 Play-test row: docs/testing/vanilla-1-15-playtest.md, "Panels and systems".
 """
 
@@ -17,6 +20,7 @@ from test_decolonization_wars import _block, _close, _def, _raw, _read
 EFFECTS = _read("common", "scripted_effects", "te_enact_law_effects.txt")
 EVENTS = _read("events", "te_enact_law_events.txt")
 VALUES = _read("common", "script_values", "te_enact_law_values.txt")
+TRIGGERS = _read("common", "scripted_triggers", "te_enact_law_triggers.txt")
 PLAYTEST = _raw("docs", "testing", "vanilla-1-15-playtest.md")
 
 # option -> the laws it passes, in file order
@@ -34,6 +38,11 @@ SITES = {
         ["law_type:law_statutory_courts"],
     ("te_peg_events.txt", "te_peg.3", "te_peg.3.b"):
         ["law_type:law_fiat_currency"],
+    # #2234: A Report on Social Insurance passes a health law by event
+    ("te_demog_wave_events.txt", "te_demog_wave.11", "te_demog_wave.11.a"):
+        ["law_type:law_public_health_insurance"],
+    ("te_demog_wave_events.txt", "te_demog_wave.11", "te_demog_wave.11.b"):
+        ["law_type:law_private_health_insurance"],
 }
 
 
@@ -56,7 +65,7 @@ class CallSiteTests(unittest.TestCase):
                 self.assertEqual(re.findall(r"te_enact_law_checked\s*=\s*\{\s*LAW\s*=\s*(\S+)\s*\}", body), laws)
 
     def test_no_other_site_calls_the_check(self):
-        """The check's fallback is activate_law, which is what these six did before: a new caller is a decision of
+        """The check's fallback is activate_law, which is what the first six did before: a new caller is a decision of
         its own, so it is added here on purpose."""
         import os
         root = os.path.dirname(os.path.abspath(__file__))
@@ -77,8 +86,11 @@ class CheckTests(unittest.TestCase):
         guard = _block(hidden, "if")
         self.assertIn("NOT = { has_law = $LAW$ }", _block(guard, "limit"))
         self.assertIn("$LAW$ = { save_scope_as = te_enact_law }", guard)
-        # which event records whether an enactment was running at the call
-        running = _block(guard, "if")
+        # which event records the country at the call: in a civil war first, then whether an enactment was running
+        civil_war = _block(guard, "if")
+        self.assertIn("te_enact_law_in_civil_war = yes", _block(civil_war, "limit"))
+        self.assertIn("trigger_event = { id = te_enact_law.3 days = 1 }", civil_war)
+        running = _block(guard, "else_if")
         self.assertIn("enacting_any_law = yes", _block(running, "limit"))
         self.assertIn("trigger_event = { id = te_enact_law.2 days = 1 }", running)
         self.assertIn("trigger_event = { id = te_enact_law.1 days = 1 }", _block(guard, "else"))
@@ -86,28 +98,48 @@ class CheckTests(unittest.TestCase):
         self.assertNotIn("enact_law =", hidden)
 
     def test_the_events_take_no_trigger_and_pass_what_ran_before(self):
-        for event_id, before in (("te_enact_law.1", 0), ("te_enact_law.2", 1)):
+        for event_id, immediate in (("te_enact_law.1", "te_enact_law_check = { BEFORE = 0 }"),
+                                    ("te_enact_law.2", "te_enact_law_check = { BEFORE = 1 }"),
+                                    ("te_enact_law.3", "te_enact_law_repair = yes")):
             with self.subTest(event=event_id):
                 event = _def(EVENTS, event_id)
                 self.assertIn("hidden = yes", event)
                 self.assertNotRegex(event, r"(?<![\w.])trigger\s*=\s*\{")
-                self.assertEqual(_block(event, "immediate").split(),
-                                 ["te_enact_law_check", "=", "{", "BEFORE", "=", str(before), "}"])
+                self.assertEqual(_block(event, "immediate").split(), immediate.split())
 
     def test_the_check_falls_back_to_activate_law(self):
+        repair = _def(EFFECTS, "te_enact_law_repair")
+        guard = _block(repair, "limit")
+        self.assertIn("exists = scope:te_enact_law", guard)
+        self.assertIn("NOT = { has_law = scope:te_enact_law }", guard)
+        self.assertIn("activate_law = scope:te_enact_law", repair)
+        cancel = repair.index("cancel_enactment = yes")
+        self.assertLess(cancel, repair.index("activate_law = scope:te_enact_law"))
+        self.assertIn("is_enacting_law = scope:te_enact_law", repair[:cancel])
+        # the check repairs whatever its verdict, after judging (the BROKEN line reads the enactment first)
         check = _def(EFFECTS, "te_enact_law_check")
-        self.assertIn("exists = scope:te_enact_law", _block(check, "limit"))
-        fallback = _block(check, "else")
-        self.assertIn("activate_law = scope:te_enact_law", fallback)
-        cancel = fallback.index("cancel_enactment = yes")
-        self.assertLess(cancel, fallback.index("activate_law = scope:te_enact_law"))
-        self.assertIn("is_enacting_law = scope:te_enact_law", fallback[:cancel])
+        self.assertTrue(check.rstrip().endswith("te_enact_law_repair = yes"))
+        self.assertEqual(check.count("activate_law"), 0)
+
+    def test_a_country_in_a_civil_war_gets_no_verdict(self):
+        """#2301: the first verdict came from an uprising a day old, which vanilla refuses an enactment."""
+        trigger = _def(TRIGGERS, "te_enact_law_in_civil_war")
+        for part in ("is_revolutionary = yes", "is_secessionist = yes", "nd_in_civil_war = yes"):
+            self.assertIn(part, _block(trigger, "OR"))
+        # a day on as well: an undelayed option can run while an uprising's laws are still being built
+        check = _def(EFFECTS, "te_enact_law_check")
+        judged = _block(check, "limit")
+        self.assertIn("exists = scope:te_enact_law", judged)
+        self.assertIn("te_enact_law_in_civil_war = no", judged)
+        self.assertNotIn("te_enact_law_repair", _block(check, "if"))
 
     def test_each_verdict_logs_once_a_game(self):
         check = _def(EFFECTS, "te_enact_law_check")
-        for flag, verdicts in (("te_sc_enact_law_ok", ["TE_SELF_CHECK OK enact_law "]),
-                               ("te_sc_enact_law_broken", ["TE_SELF_CHECK BROKEN enact_law started=yes ",
-                                                           "TE_SELF_CHECK BROKEN enact_law started=no "])):
+        # _v2 since #2301 re-armed the check: the save that read the uprising's BROKEN holds the old markers
+        self.assertNotRegex(check, r"te_sc_enact_law_(ok|broken)\b")
+        for flag, verdicts in (("te_sc_enact_law_ok_v2", ["TE_SELF_CHECK OK enact_law "]),
+                               ("te_sc_enact_law_broken_v2", ["TE_SELF_CHECK BROKEN enact_law started=yes ",
+                                                              "TE_SELF_CHECK BROKEN enact_law started=no "])):
             with self.subTest(flag=flag):
                 self.assertIn(f"NOT = {{ has_global_variable = {flag} }}", check)
                 self.assertIn(f"set_global_variable = {flag}", check)
@@ -120,6 +152,18 @@ class CheckTests(unittest.TestCase):
     def test_the_play_test_list_names_the_check_and_its_fallback(self):
         self.assertIn("TE_SELF_CHECK OK|BROKEN enact_law", PLAYTEST)
         self.assertIn("#1443", PLAYTEST)
+        self.assertIn("#2301", PLAYTEST)
+
+
+class BacklashTests(unittest.TestCase):
+    def test_the_radical_law_backlash_skips_uprisings(self):
+        """#2301: an uprising is given its origin's laws, each firing on_law_activated, so extra_law_events.36 read
+        an inherited radical law as one the country chose, and its AI reversed it the next day."""
+        event = _def(_read("events", "extra_law_events.txt"), "extra_law_events.36")
+        # the event's own trigger, not a triggered_desc's
+        top = re.search(r"(?m)^\ttrigger\s*=\s*\{", event)
+        trigger = event[top.end():_close(event, top.end() - 1)]
+        self.assertEqual(trigger.split(), ["is_revolutionary", "=", "no", "is_secessionist", "=", "no"])
 
 if __name__ == "__main__":
     unittest.main()

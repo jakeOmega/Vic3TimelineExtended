@@ -79,6 +79,14 @@
   "en": "An increase or decrease to the [concept_bubble_pressure] of the [concept_banking_cycle], affecting the likelihood of a financial bubble causing a [concept_banking_crash].",
   "de": "Erhöht oder verringert den [concept_bubble_pressure] des [concept_banking_cycle] und beeinflusst so die Wahrscheinlichkeit, dass eine Finanzblase einen [concept_banking_crash] auslöst."
  },
+ "country_cartel_suit_chance_add": {
+  "en": "Chance in a Suit against a Cartel the Law Forbids",
+  "de": "Chance im Prozess gegen ein vom Gesetz verbotenes Kartell"
+ },
+ "country_cartel_suit_chance_add_desc": {
+  "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
+  "de": "Wird in Punkten zur Chance der Regierung addiert, ihren Prozess gegen das Kartell eines Unternehmens zu gewinnen, wo das geltende Kartellrecht dieses Kartell verbietet. Sie zählt voll, unabhängig von der [concept_judicial_independence], und die Chance bleibt zwischen 5% und 95%."
+ },
  "country_coal_export_tariffs_rate_add": {
   "en": "Maximum $coal$ Export Tariff Rate",
   "de": "Maximale Exportzollhöhe für $coal$"
@@ -414,6 +422,22 @@
  "country_finance_value_monthly_add_desc": {
   "en": "A direct monthly change to the current [concept_banking_cycle] value.",
   "de": "Eine direkte monatliche Änderung des aktuellen Werts des [concept_banking_cycle]."
+ },
+ "country_firm_connections_in_court_mult": {
+  "en": "Weight of Firms’ Connections in Court",
+  "de": "Gewicht der Beziehungen von Unternehmen vor Gericht"
+ },
+ "country_firm_connections_in_court_mult_desc": {
+  "en": "How much more a firm's [concept_te_pa_connections] count against the government in a case against it: a suit over its cartel, a labor case or Enforce the Order's. They never count less than in full nor more than double.",
+  "de": "Wie viel stärker die [concept_te_pa_connections] eines Unternehmens in einem Verfahren gegen es zulasten der Regierung zählen: ein Prozess um sein Kartell, ein Arbeitsprozess oder der von „Anordnung durchsetzen“. Sie zählen nie weniger als voll und nie mehr als doppelt."
+ },
+ "country_firm_favor_price_mult": {
+  "en": "Favor Price of Requests to Firms",
+  "de": "Gunstpreis von Anfragen an Unternehmen"
+ },
+ "country_firm_favor_price_mult_desc": {
+  "en": "How much more or less [concept_te_pa_favor] each request to a firm costs, on its Favors card or a state's Invest Here, applied to the price the request's own terms give. No request costs less than 1, and together the laws never make one cost more than double what it would.",
+  "de": "Wie viel mehr oder weniger [concept_te_pa_favor] jede Anfrage an ein Unternehmen kostet, auf seiner Karte „Gunst“ oder bei „Hier investieren“ eines Staates, angewandt auf den Preis, den die Bedingungen der Anfrage selbst ergeben. Keine Anfrage kostet weniger als 1, und zusammen lassen die Gesetze keine mehr als das Doppelte des sonstigen Preises kosten."
  },
  "country_gm_monument_ceremonial_share_add": {
   "en": "Grandeur of Every Monument in Legitimacy and Authority",
@@ -946,6 +970,14 @@
  "country_judicial_independence_ceiling_mult_desc": {
   "en": "The executive can ignore its courts, so they earn less trust.",
   "de": "Die Exekutive kann ihre Gerichte übergehen, daher genießen diese weniger Vertrauen."
+ },
+ "country_labor_case_chance_add": {
+  "en": "Chance in a Labor Case against a Strikebreaking Firm",
+  "de": "Chance im Arbeitsprozess gegen ein streikbrechendes Unternehmen"
+ },
+ "country_labor_case_chance_add_desc": {
+  "en": "Added, in points, to the government's chance of winning its case against a firm exposed hiring men to break its workers' strikes. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
+  "de": "Wird in Punkten zur Chance der Regierung addiert, ihren Prozess gegen ein Unternehmen zu gewinnen, das beim Anheuern von Männern zum Brechen der Streiks seiner Arbeiter aufgeflogen ist. Sie zählt voll, unabhängig von der [concept_judicial_independence], und die Chance bleibt zwischen 5% und 95%."
  },
  "country_legislative_override_capacity_add_desc": {
   "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition; at 4 or more, it can force them through outright. Each point also trims the [concept_authority] cost — modestly below +5 (about -3% at +2, -9% at +4) and steeply beyond it (about -20% at +5, -50% at +8, -75% at +16). Forcing a law temporarily depletes capacity, recovering over about five years, so capacity above a threshold acts as a buffer that lets the regime act again sooner and at higher tiers. Authoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda), and certain power bloc principles raise capacity; democratic suffrage, decentralization, feudal arrangements, and protected liberties lower it.",
@@ -5540,8 +5572,8 @@
   "de": "Wintersonnen-Ausgleich"
  },
  "state_climate_sun_relief_add_desc": {
-  "en": "How far weather modification and the last technologies close the gap between a gloomy winter and a sunny one, shrinking by this share both what a dark winter costs a state in [concept_local_climate] and what a bright one draws.",
-  "de": "Wie weit Wettermodifikation und die letzten Technologien die Lücke zwischen einem trüben und einem sonnigen Winter schließen: Um diesen Anteil schrumpfen sowohl die Kosten, die ein dunkler Winter einen Staat beim [Concept('concept_local_climate','Lokalen Klima')] kostet, als auch der Zugewinn, den ein heller bringt."
+  "en": "How far weather modification and the last technologies close the gap between a state's winter sun and a bright winter's, moving what its sunshine costs or draws in [concept_local_climate] this share of the way to a bright winter's draw.",
+  "de": "Wie weit Wettermodifikation und die letzten Technologien die Lücke zwischen der Wintersonne eines Staates und der eines hellen Winters schließen: Was sein Sonnenschein beim [Concept('concept_local_climate','Lokalen Klima')] kostet oder anzieht, rückt um diesen Anteil an die Anziehung eines hellen Winters heran."
  },
  "state_climate_water_relief_add": {
   "en": "Water Supply",
@@ -5556,8 +5588,8 @@
   "de": "Winterentlastung"
  },
  "state_climate_winter_relief_add_desc": {
-  "en": "How far heating, insulation and warm clothing close the gap between a raw winter and a mild one, shrinking by this share both what a harsh winter costs a state in [concept_local_climate] and what a mild one draws.",
-  "de": "Wie weit Heizung, Dämmung und warme Kleidung die Lücke zwischen einem rauen und einem milden Winter schließen: Um diesen Anteil schrumpfen sowohl die Kosten, die ein strenger Winter einen Staat beim [Concept('concept_local_climate','Lokalen Klima')] kostet, als auch der Zugewinn, den ein milder bringt."
+  "en": "How far heating, insulation and warm clothing close the gap between a state's winter and a mild one, moving what its winter costs or draws in [concept_local_climate] this share of the way to a mild winter's draw.",
+  "de": "Wie weit Heizung, Dämmung und warme Kleidung die Lücke zwischen dem Winter eines Staates und einem milden schließen: Was sein Winter beim [Concept('concept_local_climate','Lokalen Klima')] kostet oder anzieht, rückt um diesen Anteil an die Anziehung eines milden Winters heran."
  },
  "state_contraception_add": {
   "en": "Contraception[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -5979,6 +6011,14 @@
   "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. 10% everywhere; communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "de": "Wie schnell neue Medizin jeden Staat erreicht: der Anteil der Lücke zwischen seinem [concept_health_care_access] samt Behandlungen und dem Stand, auf den sie zusteuern, der sich bei jeder jährlichen Zählung schließt. Überall 10%; Kommunikation, medizinische Ausbildung, die Weltgesundheitsorganisation und das Prinzip „Gesundheitswesen“ eines [Concept('concept_power_bloc', 'Machtblocks')] erhöhen ihn. Wird von der Volkszählung auf dem Reiter „Demografie“ verwendet.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
+ "state_medicine_reach_add": {
+  "en": "Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "Reichweite der Medizin[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_medicine_reach_add_desc": {
+  "en": "How much of the medicine for infection reaches the people the health system doesn't: vaccination campaigns, nurses and pharmacies. It counts as far as people read, since those who can read seek medicine out and take it up. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie viel der Medizin gegen Infektionen die Menschen erreicht, die das Gesundheitssystem nicht erreicht: Impfkampagnen, Krankenschwestern und Apotheken. Sie zählt, soweit die Menschen lesen können, denn wer lesen kann, sucht Medizin auf und nimmt sie an. Wird von der Volkszählung auf dem Reiter Demografie verwendet.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_metro_share_add": {
   "en": "Metropolitan Share Target[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "de": "Zielwert des Metropolenanteils[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -6074,6 +6114,14 @@
  "state_pop_support_movement_transhumanist_mult_desc": {
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_transhumanist_name$.",
   "de": "Eine Erhöhung oder Verringerung des Anteils der [Concept('concept_pop', 'Bevölkerungsgruppen')], die sich von $movement_transhumanist_name$ angezogen fühlen."
+ },
+ "state_public_health_add": {
+  "en": "Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "Öffentliche Gesundheit[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_public_health_add_desc": {
+  "en": "The share of infection deaths that sewers, clean water and safe milk prevent, at most 50%. It builds up over decades, and a state gets all of it only where its urban share, the people who don't work the land or the mines, is 60% or more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Der Anteil der Infektionstodesfälle, den Kanalisation, sauberes Wasser und sichere Milch verhindern, höchstens 50%. Er baut sich über Jahrzehnte auf, und ein Staat erhält ihn nur dort ganz, wo sein städtischer Anteil, die Menschen, die weder Land noch Minen bearbeiten, bei 60% oder mehr liegt. Wird von der Volkszählung auf dem Reiter Demografie verwendet.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_rejuvenation_add": {
   "en": "Rejuvenation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",

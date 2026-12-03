@@ -1,0 +1,256 @@
+﻿# Private Actors organizations, slice B1: the Vanguard or paramilitary's kit (its Vanguard, Paramilitary and Legitimist
+# flavors) and the Union's Street Fight: the two sides of the street, each verb's gate and its targets (the
+# organizations design § 10.3, § 10.7, § 10.9, § 10.10, § 11.2, § 21.4, § 21.18; values in te_pa_orgv_b_values.txt,
+# effects in te_pa_orgv_b_effects.txt). Political movement scope, an organization, at its turn (scope:te_pa_orgv_mv),
+# unless a line says otherwise. Nothing here reads a culture, a religion, a homeland or an acceptance (the identity bar,
+# § 13.4 (b)): the verbs aim at an organization, a state by its turmoil, the treasury, an interest group's leader, an
+# organization's voice, and rarely the head of state or the heir.
+
+# ---------------------------------------------------------------------------
+# The two sides (§ 10.6, § 11.2: "the Union counts as the left's")
+# ---------------------------------------------------------------------------
+
+# The left: the Union, and the Vanguard flavor (the socialist, communist, anarchist and nihilist organizations).
+te_pa_orgv_left = {
+	OR = {
+		te_pa_gen_org_arch = 1
+		AND = {
+			te_pa_gen_org_arch = 2
+			te_pa_gen_org_flavor = 1
+		}
+	}
+}
+# The right: the Paramilitary flavor (the fascist, anti-communist, reactionary and pro-slavery organizations). The
+# Legitimist flavor is neither: it fights no organization in the streets and has no foe to defend against.
+te_pa_orgv_right = {
+	te_pa_gen_org_arch = 2
+	te_pa_gen_org_flavor = 2
+}
+# Movement scope, a candidate in the acting organization's country: a live organization of the other side, not frozen
+# in its movement's uprising (Defend Its Own's foe, te_pa_orgv_choose_goal; Street Fight's target).
+te_pa_orgv_tgt_foe = {
+	te_pa_osa_is_org = yes
+	has_variable = te_pa_stage
+	te_pa_org_frozen = no
+	OR = {
+		AND = {
+			te_pa_orgv_right = yes
+			scope:te_pa_orgv_mv = { te_pa_orgv_left = yes }
+		}
+		AND = {
+			te_pa_orgv_left = yes
+			scope:te_pa_orgv_mv = { te_pa_orgv_right = yes }
+		}
+	}
+}
+# Its country holds a live organization of side SIDE (te_pa_orgv_left or te_pa_orgv_right, the whole trigger's name),
+# not frozen, that the government Favors (the Favored rival rule by side, te_pa_orgv_favored_rival_quarter; § 10.1,
+# § 11.2).
+te_pa_orgv_side_favored = {
+	owner = {
+		any_political_movement = {
+			te_pa_osa_is_org = yes
+			has_variable = te_pa_stage
+			te_pa_org_frozen = no
+			$SIDE$ = yes
+			var:te_pa_posture ?= 1
+		}
+	}
+}
+# Movement scope, a candidate: a foe whose floored holding (its open body while open, else its network: the holding
+# that keeps it alive, te_pa_org_h_floored) one more press would bite: its pressure below the most its ceiling can lose
+# (§ 21.8).
+te_pa_orgv_tgt_fight = {
+	te_pa_orgv_tgt_foe = yes
+	OR = {
+		AND = {
+			te_pa_org_floored_org = yes
+			te_pa_rv_v_org < te_pa_rv_reach_org
+		}
+		AND = {
+			te_pa_org_floored_cell = yes
+			te_pa_rv_v_cell < te_pa_rv_reach_cell
+		}
+	}
+}
+
+# Street Fight's author unknown: at Underground or Armed, its network unexposed (the network does the street's work
+# whatever the holding whose reach it fights with; te_pa_orgv_reveal_cell names its secret fights, 417).
+te_pa_orgv_fight_hidden = {
+	te_pa_osa_hidden_stage = yes
+	te_pa_st_hidden_cell = yes
+}
+
+# ---------------------------------------------------------------------------
+# The kit (§ 10.7, the Vanguard or paramilitary's table, and the Union's Armed row's Street Fight)
+# ---------------------------------------------------------------------------
+
+# Street Fight: the Vanguard or paramilitary's at Militant, Underground and Armed; the Union's at Armed ("Street Fight
+# against a paramilitary"). A Legitimist has none to fight (te_pa_orgv_tgt_foe), so its gate never passes.
+te_pa_orgv_kit_street_fight = {
+	OR = {
+		AND = {
+			te_pa_gen_org_arch = 1
+			te_pa_v_stage = 4
+		}
+		AND = {
+			te_pa_gen_org_arch = 2
+			te_pa_v_stage >= 2
+		}
+	}
+}
+# Expropriate: the Vanguard flavor's, at Underground and Armed.
+te_pa_orgv_kit_expropriate = {
+	te_pa_gen_org_arch = 2
+	te_pa_gen_org_flavor = 1
+	te_pa_v_stage >= 3
+}
+# Attack: Armed, every flavor of the Vanguard or paramilitary ("all but the Union" among the archetypes built).
+te_pa_orgv_kit_attack = {
+	te_pa_gen_org_arch = 2
+	te_pa_v_stage = 4
+}
+# Sabotage of infrastructure: the Vanguard flavor's, Armed (its Sabotage of a firm's works is te_pa_orgv_kit_sabotage).
+te_pa_orgv_kit_sabotage_infra = {
+	te_pa_gen_org_arch = 2
+	te_pa_gen_org_flavor = 1
+	te_pa_v_stage = 4
+}
+# Assassinate of a leader: Armed, every flavor of the Vanguard or paramilitary (the Union's aims at an employer,
+# te_pa_orgv_kit_assassinate).
+te_pa_orgv_kit_assn_leader = {
+	te_pa_gen_org_arch = 2
+	te_pa_v_stage = 4
+}
+
+# ---------------------------------------------------------------------------
+# Each verb, open at its turn (te_pa_orgv_act's lists)
+# ---------------------------------------------------------------------------
+
+# Street Fight: not holding back (Hold Back, and the Vanguard or paramilitary's Keep Off the Streets, which is the same
+# request under its name: A1b), no amnesty's pledge running (§ 21.17), a quarter's dues, a foe to fight.
+te_pa_orgv_can_street_fight = {
+	te_pa_orgv_kit_street_fight = yes
+	te_pa_osa_holding_back = no
+	te_pa_osa_pledge_running = no
+	te_pa_orgv_affordable = yes
+	owner = { any_political_movement = { te_pa_orgv_tgt_fight = yes } }
+}
+# Expropriate: no amnesty's pledge running, and room in its Funds for what it would take (te_pa_orgv_expr_value).
+te_pa_orgv_can_expropriate = {
+	te_pa_orgv_kit_expropriate = yes
+	te_pa_osa_pledge_running = no
+	te_pa_orgv_expr_value > 0
+}
+# Attack and Sabotage of infrastructure: no amnesty's pledge running, a quarter's dues, an incorporated state to strike.
+te_pa_orgv_can_attack = {
+	te_pa_orgv_kit_attack = yes
+	te_pa_osa_pledge_running = no
+	te_pa_orgv_affordable = yes
+	owner = { any_scope_state = { is_incorporated = yes } }
+}
+te_pa_orgv_can_sabotage_infra = {
+	te_pa_orgv_kit_sabotage_infra = yes
+	te_pa_osa_pledge_running = no
+	te_pa_orgv_affordable = yes
+	owner = { any_scope_state = { is_incorporated = yes } }
+}
+# Assassinate of a leader (§ 10.3: "Armed; once in five years, a 10% chance at a turn where open"; the roll is the
+# verb's own, te_pa_orgv_do_assn_leader): no amnesty's pledge running, five years since its last attempt (the Union's
+# stamp, te_pa_org_assn_month), a quarter's dues, and someone to aim at: a leader (te_pa_orgv_has_leader_tgt), or for a
+# carrier of § 10.10 the head of state or the heir where its chance there is above 0 (te_pa_orgv_regicide_open).
+te_pa_orgv_can_assn_leader = {
+	te_pa_orgv_kit_assn_leader = yes
+	te_pa_osa_pledge_running = no
+	te_pa_orgv_v_assn <= te_pa_orgv_assn_since
+	te_pa_orgv_affordable = yes
+	OR = {
+		te_pa_orgv_has_leader_tgt = yes
+		te_pa_orgv_regicide_open = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Assassinate's targets (§ 10.3, § 21.18)
+# ---------------------------------------------------------------------------
+
+# Character scope: a person an Assassinate of a leader may aim at: not immortal, and neither a head of state nor his
+# country's heir (§ 10.10 gives those to its carriers alone, through their own rolls).
+te_pa_orgv_tgt_person = {
+	is_immortal = no
+	is_ruler_of_any_country = no
+	is_heir_of_own_country = no
+}
+# Interest group scope: a governing group whose leader may be aimed at (the Vanguard's and the Legitimist's target,
+# "the leader of the governing interest group most hostile to it").
+te_pa_orgv_tgt_gov_ig = {
+	is_in_government = yes
+	leader ?= { te_pa_orgv_tgt_person = yes }
+}
+# Interest group scope: the Trade Unions, its leader one who may be aimed at (the Paramilitary's first target).
+te_pa_orgv_tgt_unions = {
+	is_interest_group_type = ig_trade_unions
+	leader ?= { te_pa_orgv_tgt_person = yes }
+}
+# Movement scope, a candidate: an organization of the left (the Union or a Vanguard flavor's), live, whose voice may be
+# aimed at (the Paramilitary's second target, "the voice of the Union or a left organization").
+te_pa_orgv_tgt_voice = {
+	te_pa_osa_is_org = yes
+	has_variable = te_pa_stage
+	te_pa_orgv_left = yes
+	var:te_pa_exec ?= { te_pa_orgv_tgt_person = yes }
+}
+# Its country holds a leader its Assassinate may aim at: for the Paramilitary, the Trade Unions' leader or a left
+# organization's voice; for the Vanguard and the Legitimist, a governing group's leader.
+te_pa_orgv_has_leader_tgt = {
+	OR = {
+		AND = {
+			te_pa_orgv_right = yes
+			owner = {
+				OR = {
+					any_interest_group = { te_pa_orgv_tgt_unions = yes }
+					any_political_movement = { te_pa_orgv_tgt_voice = yes }
+				}
+			}
+		}
+		AND = {
+			te_pa_orgv_right = no
+			owner = { any_interest_group = { te_pa_orgv_tgt_gov_ig = yes } }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The ruler or the heir as a target (§ 10.10): its carriers, and its chance
+# ---------------------------------------------------------------------------
+
+# A carrier (ORG_REGICIDE, te_pa_gen_org_regicide: the anarchist and nihilist Vanguard flavor, every Legitimist) whose
+# chance against the head of state is above 0 (a strong police state reads 0: no chance at all, and no attempt), and a
+# head of state or an heir to aim at, neither immortal.
+te_pa_orgv_regicide_open = {
+	te_pa_gen_org_regicide = yes
+	te_pa_org_regicide_chance > 0
+	owner = {
+		OR = {
+			ruler ?= { is_immortal = no }
+			heir ?= { is_immortal = no }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The Paramilitary's March (§ 10.9)
+# ---------------------------------------------------------------------------
+
+# At its turn, after its verb: the Paramilitary flavor at Militant, its verb this turn Rally or Street Fight (the turn's
+# locals, te_pa_orgv_try), not marched in three years (te_pa_org_march_month), not frozen.
+te_pa_orgv_may_march = {
+	te_pa_orgv_right = yes
+	te_pa_v_stage = 2
+	te_pa_org_frozen = no
+	te_pa_orgv_v_march <= te_pa_orgv_march_since
+	OR = {
+		local_var:te_pa_orgv_did_rally ?= 1
+		local_var:te_pa_orgv_did_street_fight ?= 1
+	}
+}

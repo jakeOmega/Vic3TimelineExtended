@@ -6,6 +6,8 @@
 # last ended at least te_pa_move_gap months ago.
 te_pa_move_slot_open = {
 	NOT = { has_variable = te_pa_move_firm }
+	# Organizations A2b: an organization's petition holds the same slot (te_pa_move_org, te_pa_org_pt_triggers.txt).
+	te_pa_org_pt_none = yes
 	te_pa_move_since >= te_pa_move_gap
 }
 

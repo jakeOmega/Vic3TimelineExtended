@@ -367,6 +367,72 @@ class ValidationTests(unittest.TestCase):
         )
 
 
+class ScopeReaderTests(unittest.TestCase):
+    """#2297: `Var` and `ScriptValue` read off a script scope, never off the
+    object an accessor returns. `THIS.GetState.Var(...)` logged `Could not find
+    promote for 'Var'` 28 times a second on the bombers' reach map's hover."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = _load_engine_catalog("docs/engine")
+
+    def _reason(self, text, ctx="permissive"):
+        chains = extract_chains(text)
+        self.assertEqual(len(chains), 1)
+        return validate_chain(chains[0], ctx, self.catalog)
+
+    def test_a_variable_read_off_a_state_flags(self):
+        reason = self._reason("[THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]")
+        self.assertIn("'Var'", reason or "")
+        self.assertIn("'GetState'", reason)
+        self.assertIn("GetState.MakeScope.Var", reason)
+        self.assertIsNone(self._reason("[THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]"))
+
+    def test_the_same_off_any_object_and_after_an_unknown_first_step(self):
+        for text in ("[THIS.GetCountry.ScriptValue('x')|0]",
+                     "[GetPlayer.GetCapital.Var('x').GetValue]",
+                     "[ROOT.GetCountry.GetVariable('x').GetValue]",
+                     "[ROOT.GetCountry.VarRemaining('x')]",
+                     "[NoSuchMagicScope.GetState.Var('x').GetValue]"):
+            with self.subTest(text=text):
+                self.assertIsNotNone(self._reason(text))
+
+    def test_a_scope_reads_them(self):
+        # The forms vanilla's loc and the mod's use: a Scope first step, a
+        # MakeScope, a variable read off a variable, a TopScope's ScriptValue.
+        for text in ("[THIS.Var('iw_net_strength').GetValue|0]",
+                     "[ROOT.Var('emperor_var').GetCharacter.GetFirstName]",
+                     "[ROOT.GetVariable('decolonization_region_1_count').GetValue]",
+                     "[Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]",
+                     "[ROOT.GetCountry.MakeScope.Var('nd_bp_answer_from').GetCountry.GetName]",
+                     "[GetPlayer.MakeScope.ScriptValue('colonial_assim_step_term')|2]",
+                     "[SCOPE.GetRootScope.ScriptValue('peaceful_annex_gdp_requirement_multiplier')|0]",
+                     "[GuiScope.SetRoot( MarketPanel.GetMarket.MakeScope ).AddScope('base_market', "
+                     "Scope.GetMarket.MakeScope).ScriptValue('gui_exports_to_target')|vK]",
+                     "[SCOPE.ScriptValue('gm_world_rate_value')|3]"):
+            with self.subTest(text=text):
+                self.assertIsNone(self._reason(text))
+
+    def test_the_sets_are_the_data_types(self):
+        from scripts.generators import fold_vanilla_loc_accessors as fold
+        data_types = fold.load_data_types(fold.default_data_types_dir())
+        if data_types is None:
+            self.skipTest("no data_types_*.txt dump at hand (Modding-Digests checkout)")
+        returning = {"Scope": set(), "TopScope": set()}
+        readers = {}
+        for typ, accessors in data_types.items():
+            for name, entries in accessors.items():
+                for _, returns in entries:
+                    if returns in returning:
+                        returning[returns].add(name)
+                readers.setdefault(name, set()).add(typ)
+        self.assertEqual(returning["Scope"], set(audit_mod.SCOPE_RETURNING_ACCESSORS))
+        self.assertEqual(returning["TopScope"], set(audit_mod.TOPSCOPE_RETURNING_ACCESSORS))
+        for name in audit_mod._SCOPE_READERS:
+            with self.subTest(reader=name):
+                self.assertLessEqual(readers[name], {"Scope", "TopScope"})
+
+
 class SuppressionTests(unittest.TestCase):
     def test_parse_reviewed_full(self):
         out = parse_reviewed_comment(

@@ -17,9 +17,11 @@ docs/guides/gui_modding_guide.md).
 
 These tests hold each template to vanilla's (the committed fixture, which
 test_te_fullscreen_frame.py holds to the installed game) plus two terms: the
-Timeline Extended window's Full Screen, written as the window root's
-visibility AND the full-screen frame's, so the HUD hides exactly while the
-frame draws and comes back by every route that closes it; and the Community
+Timeline Extended window's Full Screen, written as the visibility of the
+full-screen frame's own root (which carries the whole gate: the played
+country, the window open, the width; the frame inside it carries none), so the
+HUD hides exactly while the frame draws and comes back by every route that
+closes it; and the Community
 Mod Framework's own full-screen key, inert without it. They parse each
 expression (balanced, And and Or with two arguments, Not with one) and
 evaluate it in each state the window can be in.
@@ -175,16 +177,16 @@ def _visible(block):
 
 
 def te_full_screen_term():
-    """The window root's visible AND the full-screen frame's: when the frame
-    draws."""
+    """The full screen's root's visible: when the frame draws. The root carries
+    the whole gate and the frame inside it none (gotcha #56), so the frame
+    draws exactly while its root shows."""
     gui = _strip_comments(_read(WINDOW))
-    root = re.search(r'^widget = \{\n\tname = "te_systems_window"$', gui, re.M)
-    assert root, "no te_systems_window root"
-    root_vis = _visible(_block_at(gui, root.start()).split("\n\n")[0])
-    frame = re.search(r"^\tte_systems_window_panel_wide = \{$", gui, re.M)
-    assert frame, "no te_systems_window_panel_wide instance"
-    frame_vis = _visible(_block_at(gui, frame.start()))
-    return ("And", [parse(root_vis), parse(frame_vis)])
+    root = re.search(r'^widget = \{\n\tname = "te_systems_window_fullscreen"$', gui, re.M)
+    assert root, "no te_systems_window_fullscreen root"
+    root = _block_at(gui, root.start())
+    assert re.search(r"^\tte_systems_window_panel_wide = \{\}$", root, re.M), \
+        "the frame in its root, with no visible of its own"
+    return parse(_visible(root.split("\n\n")[0]))
 
 
 class FileTest(unittest.TestCase):
@@ -243,9 +245,9 @@ class TemplateTest(unittest.TestCase):
                 self.assertEqual(set(our_terms), van_terms | {CMF_TERM, _text(self.te)})
 
     def test_the_full_screen_term_is_when_the_frame_draws(self):
-        # Root: the played country, not an observer, com_open_window; frame:
-        # te_systems_window_wide. So it needs the window open, not just the
-        # remembered width.
+        # The frame's: the played country, not an observer, com_open_window
+        # and te_systems_window_wide. So it needs the window open, not just
+        # the remembered width.
         text = _text(self.te)
         self.assertIn("GetVariableSystem.HasValue('com_open_window','te_systems_window')", text)
         self.assertIn("GetVariableSystem.Exists('te_systems_window_wide')", text)
@@ -283,7 +285,7 @@ class TemplateTest(unittest.TestCase):
         self.assert_full_screen(world(com_open_window="com_some_other_window", te_systems_window_wide="yes"), False)
 
     def test_not_for_an_observer_or_without_a_played_country(self):
-        # The root is hidden there, so the HUD must not be.
+        # The frame is hidden there, so the HUD must not be.
         on = dict(com_open_window="te_systems_window", te_systems_window_wide="yes")
         self.assert_full_screen(world(observer=True, **on), False)
         self.assert_full_screen(world(played=False, **on), False)

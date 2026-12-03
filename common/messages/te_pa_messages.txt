@@ -172,3 +172,208 @@ te_pa_fv_scandal = {
 	notification_type = feed
 	color = bad
 }
+
+# Organizations A1a (the organizations design § 8.5, § 16; te_pa_org_stage_set): one of the player's country's
+# organizations has moved a stage by its readings, a ban or a request, scope:te_pa_note_mv its movement. A rise to
+# Underground or to Armed takes slice A1b's popup event instead (te_pa_org.1, .2) once it lands; until then this notice.
+te_pa_org_stage_up = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_stage_down = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+
+# Organizations A1b (te_pa_osa_effects.txt), a player's country only: a case's verdict (te_pa_osa_case_verdict), an
+# answer to the government's terms (te_pa_org_terms_settle, te_pa_org_terms_break), each naming the movement
+# (scope:te_pa_note_mv); and Emergency Measures lapsing six months after no organization of the country is Armed
+# (te_pa_osa_refresh).
+te_pa_osa_verdict_won = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+
+te_pa_osa_verdict_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_osa_terms_yes = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+
+te_pa_osa_terms_no = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_osa_em_lapsed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+}
+
+# Organizations A2b, a player's country only: an organization's petition declared (te_pa_org_pt_declare: the movement
+# scope:te_pa_note_mv, its ask and law staged on the country, te_pa_org_ev_stage), the government's pledge on its Demand
+# broken (te_pa_org_pl_month), and the Union's armed acts against a firm (te_pa_orgv_arm_notice: the firm
+# scope:te_pa_note_firm), each with a copy that names no author while its armed wing is unexposed.
+te_pa_org_pt_declared = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# A2b's review (the coordinator's decision): secret campaign money the government asked one of the player's
+# organizations for has been exposed, and the scandal is the government's (te_pa_fv_cm_exposed, as te_pa_fv_scandal for
+# a firm's); the organization named on the country (te_pa_org_ev_stage).
+te_pa_org_cm_scandal = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_pl_broken = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_sabotage_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_sabotage_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_failed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# Organizations, slice B1 (te_pa_orgv_b_effects.txt): the Vanguard or paramilitary's Expropriate, Attack, Sabotage of
+# infrastructure and Assassinate of a leader or of another organization's voice, each named (its holding known) or not.
+
+te_pa_org_expr_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_expr_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_attack_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_attack_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_infra_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_infra_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_lead_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_lead_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_lead_failed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_pa_org_assn_voice_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_voice_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_assn_voice_failed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}

@@ -79,6 +79,19 @@ crowding comes near it, so no number changes.
 Fast mode's class pairs (#1046, 2026-11-12) add one sum to the walk's two absorbed blocks (CLASS_PAIR_DIGESTS), read
 only on fast mode's first Full step; no case holds a class pair, so no number changes.
 
+Public health (#2234, 2026-12-02) multiplies infection by a factor of its own, 1 - te_dg_ph, which the seed sets to its
+target where it holds none (a reseed keeps a held share) and the yearly step drifts toward it
+(MORTALITY_2234_DIGESTS, PUBLIC_HEALTH_VARS). No case holds Modern Sewerage
+or Pasteurization, so te_dg_ph is 0, the factor 1, and no number changes.
+Stage 3 caps the access target at the owner's health law's cap (te_demog_access_cap, a new block): 80%, 90% under
+Private and 1 under Public. No case's access target passes 80%, so no number changes.
+Stage 3's reach (te_dg_in_reach, REACH_VARS) lets infection's medicine reach past access as far as Modern Vaccines'
+line x literacy carries it: 1 - treatment x (access + (1 - access) x reach). Only the rich cases hold Modern Vaccines,
+under Public Health Insurance at level 5 (access 0.9, reach 0.245): infection's deaths fall by a tenth (rich_full's
+302.2 to 270.9), infant deaths per 1,000 from 19.03 to 17.23 and life expectancy from 69.54 to 69.90, with the bands,
+cohorts and births those carry (rich_full 333 values, model_rich 11; births +1.48 of 2,646). rich_full and model_rich
+were re-recorded on this tree (TE_RECORD_GOLDEN_CASES); the farm cases and the lines' two are as they were.
+
 The death rates' decimals (#967, 2026-11-12) change the three census cases on purpose, in their last places, and
 nothing else. The sweep took a cohort's survivors as people x (1 - rate / 100000), which kept only the rate's whole
 deaths per 100,000, and the seed kept its growth power as a product cut at every age; both now multiply first
@@ -356,6 +369,24 @@ SPACERS_DIGESTS = {
     ("generated_values", "te_demog_pop_death_mult"): "756a7c9fe186cecfc7dec4040babd9a40c3448d75edaa259f36e8d1ed6d29ca6",
     ("generated_effects", "te_demog_absorbed_walk_pop"): "8b60aca2108b772cfcc6125c8ab770efe0b1dc8b5029ccca95d823e78171c89d",
 }
+# Public health (#2234, the docstring): the seed sets te_dg_ph, the step drifts it, and infection multiplies in its factor
+MORTALITY_2234_DIGESTS = {
+    ("generated_effects", "te_demog_medicine_at_target"):
+        "46464879fbc17a59aec28afdcc6bd010df9459f75d6a66e3db54e7ea57bc3a83",
+    ("generated_effects", "te_demog_medicine_drift"): "ba26956d8162c0b45a16a61dad75f9d8318192db565515d1540bdf91e6fb48bf",
+    ("generated_values", "te_demog_mult_infection"): "1f0b84f55e33e7afc34523a98ff9073d832ad946ebd398b68d32cdc809c0e95b",
+    # stage 3: the access target stops at the law's cap
+    ("generated_values", "te_demog_access_target"): "f9921ba4179d6060c5d53cd4e518073221637cdbdb7ce76e0952d43d4cb5a801",
+    # and infection's medicine reaches past it: the store keeps the reach, the factor and its target read it
+    ("generated_effects", "te_demog_cause_inputs_store"):
+        "fdac75d619ed294a140c4cb352af377edd844f2af69ab6482f3ca2157a9b477e",
+    ("generated_values", "te_demog_f_infection_medicine"):
+        "8da60e2e0d346687a548275b39e5e44c41c31d1519a09db19fa1e5806fb38f66",
+    ("generated_values", "te_demog_f_infection_medicine_target"):
+        "35b7ea6c83125aaea520a0e18a1f5f7f04abaa689518343fe9595db29c97aceb",
+}
+PUBLIC_HEALTH_VARS = {"te_dg_ph"}
+REACH_VARS = {"te_dg_in_reach"}
 
 
 def _ring300(name):
@@ -521,7 +552,8 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
             now = self.now["cases"][case]
             recorded = {_ring300(name) for name in rec["vars"]}
             self.assertEqual(set(now["vars"]) - recorded - NEW_VARS - STEP3_VARS - STEP4_NEW_VARS - PHASE3_VARS
-                             - SAFETY_VARS - CAUSE_DEATH_VARS - RING300_VARS,
+                             - SAFETY_VARS - CAUSE_DEATH_VARS - RING300_VARS - PUBLIC_HEALTH_VARS
+                             - REACH_VARS,
                              set(), case)
             self.assertEqual(set(now["modifiers"]) - set(rec["modifiers"]) - NEW_MODIFIERS, set(), case)
 
@@ -566,6 +598,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
                 want = GUARDS_DIGESTS.get((key, name), want)
                 want = CLASS_PAIR_DIGESTS.get((key, name), want)
                 want = SPACERS_DIGESTS.get((key, name), want)
+                want = MORTALITY_2234_DIGESTS.get((key, name), want)
                 self.assertEqual(self.now["blocks"][key][name], want, f"{key}: {name} changed")
 
     def test_the_walk_changes_only_by_its_three_calls(self):

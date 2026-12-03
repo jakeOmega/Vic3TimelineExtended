@@ -1,0 +1,786 @@
+﻿# Private Actors: the state's actions against an organization, the requests, Rally and the AI's handling (the
+# organizations design, docs/superpowers/specs/2026-12-01-pa-organizations-design.md § 10.1 to § 10.5, § 15, § 21.6,
+# § 21.7, § 21.11, § 21.14, § 21.17; slice A1b). Effects in te_pa_osa_effects.txt, triggers in te_pa_osa_triggers.txt.
+# Political movement scope, an organization, unless a line says otherwise. Every number is a first guess (the
+# design's).
+
+# ---------------------------------------------------------------------------
+# The record's marks, read guarded (an unset stamp reads far in the past, so "running" and "within N months" are false)
+# ---------------------------------------------------------------------------
+
+te_pa_osa_v_inquiry = { value = -1000 if = { limit = { has_variable = te_pa_org_inquiry_until } value = var:te_pa_org_inquiry_until } }
+te_pa_osa_v_immune = { value = -1000 if = { limit = { has_variable = te_pa_org_immune_until } value = var:te_pa_org_immune_until } }
+te_pa_osa_v_sweep = { value = -1000 if = { limit = { has_variable = te_pa_org_sweep_until } value = var:te_pa_org_sweep_until } }
+te_pa_osa_v_hold = { value = -1000 if = { limit = { has_variable = te_pa_org_hold_until } value = var:te_pa_org_hold_until } }
+te_pa_osa_v_deal = { value = -1000 if = { limit = { has_variable = te_pa_org_deal_until } value = var:te_pa_org_deal_until } }
+te_pa_osa_v_cell_known = { value = -1000 if = { limit = { has_variable = te_pa_org_cell_known } value = var:te_pa_org_cell_known } }
+te_pa_osa_v_arm_known = { value = -1000 if = { limit = { has_variable = te_pa_org_arm_known } value = var:te_pa_org_arm_known } }
+te_pa_osa_v_recog_fv = { value = -1000 if = { limit = { has_variable = te_pa_org_recog_fv_month } value = var:te_pa_org_recog_fv_month } }
+te_pa_osa_v_lift_fv = { value = -1000 if = { limit = { has_variable = te_pa_org_lift_fv_month } value = var:te_pa_org_lift_fv_month } }
+te_pa_osa_v_terms = { value = -1000 if = { limit = { has_variable = te_pa_org_terms_month } value = var:te_pa_org_terms_month } }
+te_pa_osa_v_broke = { value = -1000 if = { limit = { has_variable = te_pa_org_broke_month } value = var:te_pa_org_broke_month } }
+te_pa_osa_v_rally = { value = -1000 if = { limit = { has_variable = te_pa_org_rally_until } value = var:te_pa_org_rally_until } }
+te_pa_osa_v_backlash = { value = -1000 if = { limit = { has_variable = te_pa_org_backlash_until } value = var:te_pa_org_backlash_until } }
+te_pa_osa_v_banned = { value = -1000 if = { limit = { has_variable = te_pa_org_banned } value = var:te_pa_org_banned } }
+te_pa_osa_v_free_ban = { value = -1000 if = { limit = { has_variable = te_pa_org_free_ban_until } value = var:te_pa_org_free_ban_until } }
+# Slice B's stamps, read here and written there (§ 9.1, § 13.3): its last armed attack, and its last attack on civilians.
+te_pa_osa_v_attack = { value = -1000 if = { limit = { has_variable = te_pa_org_attack_month } value = var:te_pa_org_attack_month } }
+te_pa_osa_v_deed = { value = -1000 if = { limit = { has_variable = te_pa_org_deed_month } value = var:te_pa_org_deed_month } }
+te_pa_osa_v_repress_pts = { value = 0 if = { limit = { has_variable = te_pa_org_repress_pts } value = var:te_pa_org_repress_pts } }
+
+# The months from which a mark still counts (any scope): a year, two, three, ten.
+te_pa_osa_since_12 = { value = te_history_month_index subtract = 12 }
+te_pa_osa_since_24 = { value = te_history_month_index subtract = 24 }
+te_pa_osa_since_120 = { value = te_history_month_index subtract = 120 }
+
+# The marks' ends, from this month (any scope).
+te_pa_osa_inquiry_months = 12
+te_pa_osa_immune_months = 60
+te_pa_osa_sweep_months = 6
+te_pa_osa_hold_months = 36
+te_pa_osa_deal_months = 60
+te_pa_osa_rally_months = 12
+te_pa_osa_backlash_months = 24
+te_pa_osa_ban_legit_months = 24
+te_pa_osa_terms_wait_months = 24
+te_pa_osa_once_months = 120
+te_pa_osa_em_lapse_months = 6
+# A Sweep's approval and legitimacy costs' span, in days (an add_modifier's days take a bare named value).
+te_pa_osa_three_years = 1095
+te_pa_osa_inquiry_end = { value = te_history_month_index add = te_pa_osa_inquiry_months }
+te_pa_osa_immune_end = { value = te_history_month_index add = te_pa_osa_immune_months }
+te_pa_osa_sweep_end = { value = te_history_month_index add = te_pa_osa_sweep_months }
+te_pa_osa_hold_end = { value = te_history_month_index add = te_pa_osa_hold_months }
+te_pa_osa_deal_end = { value = te_history_month_index add = te_pa_osa_deal_months }
+te_pa_osa_rally_end = { value = te_history_month_index add = te_pa_osa_rally_months }
+te_pa_osa_backlash_end = { value = te_history_month_index add = te_pa_osa_backlash_months }
+
+# ---------------------------------------------------------------------------
+# Its exposure chance (§ 10.5, § 21.7): te_pa_org_expose_value, its own, never the firms' te_pa_expose_chance_value
+# (which rises with a free press, because a free press exposes a firm; here the speech laws cut the other way: a free
+# society is harder to watch)
+# ---------------------------------------------------------------------------
+
+te_pa_org_expose_base = 10
+te_pa_org_expose_police_none = -5
+te_pa_org_expose_police_dedicated = 5
+te_pa_org_expose_police_militarized = 10
+te_pa_org_expose_home_affairs = 3
+te_pa_org_expose_secret_police = 15
+te_pa_org_expose_national_guard = 5
+te_pa_org_expose_liberties = -10
+te_pa_org_expose_outlawed = 5
+te_pa_org_expose_censorship = 3
+te_pa_org_expose_assembly = -5
+te_pa_org_expose_protected = -10
+te_pa_org_expose_surveillance = 10
+te_pa_org_expose_privacy = -10
+te_pa_org_expose_inquiry = 30
+te_pa_org_expose_emergency = 20
+te_pa_org_expose_restrained = 10
+te_pa_org_expose_decree = 10
+te_pa_org_expose_support = 30
+te_pa_org_expose_max = 60
+# A Sweep's roll at its start (§ 10.5).
+te_pa_org_expose_sweep = 40
+
+# Country scope: the laws' and Home Affairs' part, signed (the hover's figures read each).
+te_pa_osa_expose_police = {
+	value = 0
+	if = { limit = { has_law = law_type:law_no_police } value = te_pa_org_expose_police_none }
+	else_if = { limit = { has_law = law_type:law_dedicated_police } value = te_pa_org_expose_police_dedicated }
+	else_if = { limit = { has_law = law_type:law_militarized_police } value = te_pa_org_expose_police_militarized }
+}
+te_pa_osa_expose_ministry = {
+	value = te_pa_org_home_affairs_level
+	multiply = te_pa_org_expose_home_affairs
+}
+te_pa_osa_expose_security = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_secret_police
+				has_law = law_type:law_shinsengumi
+				has_law = law_type:law_third_section
+				has_law = law_type:law_okhrana
+				has_law = law_type:law_extraordinary_commission
+			}
+		}
+		value = te_pa_org_expose_secret_police
+	}
+	else_if = { limit = { has_law = law_type:law_national_guard } value = te_pa_org_expose_national_guard }
+	else_if = { limit = { has_law = law_type:law_guaranteed_liberties } value = te_pa_org_expose_liberties }
+}
+te_pa_osa_expose_speech = {
+	value = 0
+	if = { limit = { has_law = law_type:law_outlawed_dissent } value = te_pa_org_expose_outlawed }
+	else_if = { limit = { has_law = law_type:law_censorship } value = te_pa_org_expose_censorship }
+	else_if = { limit = { has_law = law_type:law_right_of_assembly } value = te_pa_org_expose_assembly }
+	else_if = { limit = { has_law = law_type:law_protected_speech } value = te_pa_org_expose_protected }
+}
+te_pa_osa_expose_privacy = {
+	value = 0
+	if = { limit = { has_law = law_type:law_intrusive_surveillance } value = te_pa_org_expose_surveillance }
+	else_if = { limit = { has_law = law_type:law_strong_privacy_rights } value = te_pa_org_expose_privacy }
+}
+te_pa_osa_expose_laws = {
+	value = te_pa_osa_expose_police
+	add = te_pa_osa_expose_ministry
+	add = te_pa_osa_expose_security
+	add = te_pa_osa_expose_speech
+	add = te_pa_osa_expose_privacy
+}
+
+# Its own terms, signed: an inquiry open, Emergency Measures in force, Restrained (watched), the anti-terrorism decree in
+# its seat's state, and its support (a broad base hides its people).
+te_pa_osa_expose_inquiry_term = {
+	value = 0
+	if = { limit = { te_pa_osa_under_inquiry = yes } value = te_pa_org_expose_inquiry }
+}
+te_pa_osa_expose_emergency_term = {
+	value = 0
+	if = { limit = { owner ?= { te_pa_osa_em_in_force = yes } } value = te_pa_org_expose_emergency }
+}
+te_pa_osa_expose_restrained_term = {
+	value = 0
+	if = { limit = { var:te_pa_posture ?= -1 } value = te_pa_org_expose_restrained }
+}
+te_pa_osa_expose_decree_term = {
+	value = 0
+	if = { limit = { var:te_pa_seat ?= { has_decree = decree_antiterrorism_campaign } } value = te_pa_org_expose_decree }
+}
+# Political movement scope, an organization: its movement's support's part of its exposure chance (less, the larger).
+te_pa_osa_expose_support_term = {
+	value = te_pa_ma_support_value
+	multiply = te_pa_org_expose_support
+	multiply = -1
+}
+# Political movement scope, an organization: its exposure chance, the terms above summed (the turn's roll, a Sweep's).
+te_pa_org_expose_value = {
+	value = te_pa_org_expose_base
+	owner ?= { add = te_pa_osa_expose_laws }
+	add = te_pa_osa_expose_inquiry_term
+	add = te_pa_osa_expose_emergency_term
+	add = te_pa_osa_expose_restrained_term
+	add = te_pa_osa_expose_decree_term
+	add = te_pa_osa_expose_support_term
+	min = 0
+	max = te_pa_org_expose_max
+	round = yes
+}
+# A Sweep's roll at its start: the chance and 40 more, at most 100.
+te_pa_org_expose_sweep_value = {
+	value = te_pa_org_expose_value
+	add = te_pa_org_expose_sweep
+	max = 100
+}
+
+# ---------------------------------------------------------------------------
+# Standing (§ 21.14): its own neutral value, which its Standing drifts to as a firm's does (te_pa_stand_neutral_now's
+# movement branch, te_pa_ma_stand_neutral)
+# ---------------------------------------------------------------------------
+
+te_pa_org_stand_support = 100
+te_pa_org_stand_support_max = 20
+te_pa_org_stand_recog = 15
+te_pa_org_stand_gov = 10
+te_pa_org_stand_banned = 30
+te_pa_org_stand_convict = 15
+te_pa_org_stand_armed = 20
+# Political movement scope, an organization: its movement's support's part of its neutral Standing (at most 20).
+te_pa_osa_stand_support_term = {
+	value = te_pa_ma_support_value
+	multiply = te_pa_org_stand_support
+	max = te_pa_org_stand_support_max
+}
+# Convicted: 15, fading in a straight line over three years (the convict term's span, te_pa_ml_convict_months).
+te_pa_osa_stand_convict_term = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_org_convict_month }
+		value = te_history_month_index
+		subtract = var:te_pa_org_convict_month
+		divide = te_pa_ml_convict_months
+		min = 0
+		max = 1
+		subtract = 1
+		multiply = te_pa_org_stand_convict
+	}
+}
+# Political movement scope, an organization: its own neutral Standing, the terms above summed.
+te_pa_org_stand_neutral = {
+	value = te_pa_stand_neutral
+	add = te_pa_osa_stand_support_term
+	if = { limit = { has_variable = te_pa_org_recog } add = te_pa_org_stand_recog }
+	if = { limit = { var:te_pa_ig_gov ?= 1 } add = te_pa_org_stand_gov }
+	if = { limit = { has_variable = te_pa_org_banned } subtract = te_pa_org_stand_banned }
+	add = te_pa_osa_stand_convict_term
+	if = { limit = { te_pa_v_stage >= 4 } subtract = te_pa_org_stand_armed }
+	min = 0
+	max = 100
+}
+# Political movement scope, a movement actor: its neutral value, an organization's own, the chassis's base (50) for any
+# other.
+te_pa_ma_stand_neutral = {
+	value = te_pa_stand_neutral
+	if = {
+		limit = { te_pa_gen_org_built = yes }
+		value = te_pa_org_stand_neutral
+	}
+}
+# A lost case's Standing (§ 10.5: +10, held to 100).
+te_pa_osa_stand_acquit = 10
+te_pa_osa_stand_after_acquit = {
+	value = te_pa_v_stand
+	add = te_pa_osa_stand_acquit
+	min = 0
+	max = 100
+}
+
+# ---------------------------------------------------------------------------
+# The state's actions (§ 10.5)
+# ---------------------------------------------------------------------------
+
+# Recognize: Connections +10, Favor +15 once in ten years. Revoke: Grievance +2, Favor -30. Lift the Ban: Favor +10 once
+# in ten years (the once-in-ten-years rule is the slice's: banning and lifting must not farm Favor).
+te_pa_osa_recog_conn = 10
+te_pa_osa_recog_fv = 15
+te_pa_osa_revoke_griev = 2
+te_pa_osa_revoke_fv = 30
+te_pa_osa_lift_fv = 10
+te_pa_osa_conn_after_recog = {
+	value = te_pa_v_conn
+	add = te_pa_osa_recog_conn
+	min = 0
+	max = 100
+}
+# Ban: Favor halved (what it loses).
+te_pa_osa_ban_fv = {
+	value = te_pa_v_fv
+	multiply = 0.5
+}
+# Each loss of Favor as te_pa_favor_set takes it, signed (the Favor tallies' rule: a loss is a named value times -1):
+# Revoke, Ban, a broken pledge, and the three requests' prices.
+te_pa_fv_by_orevoke = { value = te_pa_osa_revoke_fv multiply = -1 }
+te_pa_fv_by_oban = { value = te_pa_osa_ban_fv multiply = -1 }
+
+# Ban's legitimacy (§ 10.5), country scope: each ban in force for two years costs by the speech law in force, Outlawed
+# Dissent 0, Censorship 3, Right of Assembly 8, Protected Speech 15 (one refresh site, te_pa_osa_refresh: the modifier
+# te_pa_osa_ban_legit at a multiplier of the sum).
+te_pa_osa_ban_legit_censorship = 3
+te_pa_osa_ban_legit_assembly = 8
+te_pa_osa_ban_legit_protected = 15
+te_pa_osa_ban_legit_each = {
+	value = 0
+	if = { limit = { has_law = law_type:law_censorship } value = te_pa_osa_ban_legit_censorship }
+	else_if = { limit = { has_law = law_type:law_right_of_assembly } value = te_pa_osa_ban_legit_assembly }
+	else_if = { limit = { has_law = law_type:law_protected_speech } value = te_pa_osa_ban_legit_protected }
+}
+# The bans in force that cost (country scope): banned in the last two years, not in the year after a defeated
+# uprising (te_pa_org_ban_free), and none while Emergency Measures are in force (§ 10.5: a Ban costs no legitimacy
+# then; a ban under them costs from the month they end, for what is left of its two years, so setting and lifting
+# them buys nothing).
+te_pa_osa_bans_costing = {
+	value = 0
+	if = {
+		limit = { te_pa_osa_em_in_force = no }
+		every_political_movement = {
+			limit = {
+				has_variable = te_pa_init
+				te_pa_is_ma = yes
+				te_pa_gen_org_built = yes
+				te_pa_osa_v_banned > te_pa_osa_since_24
+				NOT = { has_variable = te_pa_org_ban_free }
+			}
+			add = 1
+		}
+	}
+}
+te_pa_osa_ban_legit_total = {
+	value = te_pa_osa_bans_costing
+	multiply = te_pa_osa_ban_legit_each
+}
+# Its group's approval for a Ban (three, five years), the governing groups' for Recognize (two, five years) and for
+# accepted terms (three, five years): the static modifiers' own sizes (te_pa_osa_ban_cost, _recog_cost, _terms_cost).
+
+# Prosecute's case (§ 10.5, § 21.6): the firms' twelve-month clock and arithmetic, the organization's own terms. The
+# chance: 50; + evidence (Armed 15, an exposure in the last year 10, a known attack on civilians 20); - its Connections
+# x 0.3 and its support x 40 (sympathy), both times the court's share that can be swayed; + 15 under Executive
+# Tribunals; held to the firms' 5 to 95. Pressing the court is not built for an organization's case (A1b's report).
+te_pa_osa_case_armed = 15
+te_pa_osa_case_exposed = 10
+te_pa_osa_case_deed = 20
+te_pa_osa_case_conn = 0.3
+te_pa_osa_case_support = 40
+te_pa_osa_case_tribunals = 15
+te_pa_osa_case_evidence = {
+	value = 0
+	if = { limit = { te_pa_v_stage >= 4 } add = te_pa_osa_case_armed }
+	if = {
+		limit = {
+			OR = {
+				te_pa_osa_v_cell_known > te_pa_osa_since_12
+				te_pa_osa_v_arm_known > te_pa_osa_since_12
+			}
+		}
+		add = te_pa_osa_case_exposed
+	}
+	if = { limit = { te_pa_osa_v_deed > te_pa_org_known_since } add = te_pa_osa_case_deed }
+}
+te_pa_osa_case_sway = {
+	value = 0
+	owner ?= { add = te_pa_court_sway_value }
+}
+te_pa_osa_case_sympathy = {
+	value = te_pa_v_conn
+	multiply = te_pa_osa_case_conn
+	add = {
+		value = te_pa_ma_support_value
+		multiply = te_pa_osa_case_support
+	}
+	multiply = te_pa_osa_case_sway
+	multiply = -1
+}
+te_pa_osa_case_court = {
+	value = 0
+	if = { limit = { owner ?= { has_law = law_type:law_executive_tribunals } } value = te_pa_osa_case_tribunals }
+}
+# Slice B1 (§ 10.10): a case opened in the year of public anger after an attempt on the head of state or the heir
+# (te_pa_org_anger_until past the case's first month, te_pa_org_case_end less its twelve months; before a case, this
+# month) +20.
+te_pa_osa_case_anger_bonus = 20
+te_pa_osa_case_start = {
+	value = te_history_month_index
+	if = {
+		limit = { has_variable = te_pa_org_case_end }
+		value = var:te_pa_org_case_end
+		subtract = te_pa_case_months
+	}
+}
+te_pa_osa_case_anger = {
+	value = 0
+	if = {
+		limit = { te_pa_orgv_v_anger > te_pa_osa_case_start }
+		value = te_pa_osa_case_anger_bonus
+	}
+}
+te_pa_osa_case_chance = {
+	value = te_pa_case_base
+	add = te_pa_osa_case_evidence
+	add = te_pa_osa_case_sympathy
+	add = te_pa_osa_case_court
+	add = te_pa_osa_case_anger
+	min = te_pa_case_min
+	max = te_pa_case_max
+	round = yes
+}
+
+# A won case (§ 10.5): org and cell halved, the armed wing to 0 and held there five years (te_pa_org_open_arm), the
+# convict term, Grievance +1. A lost one: immune five years, Standing +10, Grievance +1. Either: repress +5 at its start.
+te_pa_osa_case_griev = 1
+# repress' fading part (§ 21.2): +5 a Sweep or a Prosecute against it, fading 5 a year at its turn, held to 20.
+te_pa_osa_repress_step = 5
+te_pa_osa_repress_fade = 5
+te_pa_osa_repress_max = 20
+te_pa_osa_repress_after_step = {
+	value = te_pa_osa_v_repress_pts
+	add = te_pa_osa_repress_step
+	max = te_pa_osa_repress_max
+}
+te_pa_osa_repress_after_fade = {
+	value = te_pa_osa_v_repress_pts
+	subtract = te_pa_osa_repress_fade
+	min = 0
+}
+
+# Sweep (§ 10.5): cell and arm -30 at its start and -10 at its end, x1.5 under Emergency Measures; authority 100 held
+# for its six months (country_authority_cost_add, the court pressure's pattern); radicals 0.01 in the country.
+te_pa_osa_sweep_cut_start = 30
+te_pa_osa_sweep_cut_end = 10
+te_pa_osa_sweep_em_mult = 1.5
+te_pa_osa_sweep_authority = 100
+te_pa_osa_sweep_radicals = 0.01
+te_pa_osa_sweep_cut_start_value = {
+	value = te_pa_osa_sweep_cut_start
+	if = { limit = { owner ?= { te_pa_osa_em_in_force = yes } } multiply = te_pa_osa_sweep_em_mult }
+}
+te_pa_osa_sweep_cut_end_value = {
+	value = te_pa_osa_sweep_cut_end
+	if = { limit = { owner ?= { te_pa_osa_em_in_force = yes } } multiply = te_pa_osa_sweep_em_mult }
+}
+# A holding after a cut of te_pa_org_cut (staged by te_pa_osa_cut): never below 0, nor below the floor of the holding
+# that keeps it alive (A1a's te_pa_org_h_floor: org while open, else cell).
+te_pa_osa_cell_after_cut = {
+	value = te_pa_v_cell
+	subtract = var:te_pa_org_cut
+	min = 0
+	if = { limit = { te_pa_org_h_floored = { H = cell } } min = te_pa_org_h_floor }
+}
+te_pa_osa_arm_after_cut = {
+	value = te_pa_v_arm
+	subtract = var:te_pa_org_cut
+	min = 0
+}
+# Country scope: the Sweeps running (te_pa_osa_sweep_auth's multiplier: 100 authority each). Not one against an
+# organization frozen in its movement's uprising: the Sweep waits (te_pa_osa_month moves its stamp on) and its authority
+# is not held while it does.
+te_pa_osa_sweeps_running = {
+	value = 0
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_is_ma = yes
+			te_pa_gen_org_built = yes
+			te_pa_osa_v_sweep > te_history_month_index
+			te_pa_org_frozen = no
+		}
+		add = te_pa_osa_sweep_weight
+	}
+}
+# Movement scope, an organization swept: 1, or half where the Sweep began in the year of public anger against it
+# (slice B1, § 10.10: te_pa_org_anger_until past the Sweep's first month, te_pa_org_sweep_until less its six months).
+te_pa_osa_sweep_anger_mult = 0.5
+te_pa_osa_sweep_start = {
+	value = te_pa_osa_v_sweep
+	subtract = te_pa_osa_sweep_months
+}
+te_pa_osa_sweep_weight = {
+	value = 1
+	if = {
+		limit = { te_pa_orgv_v_anger > te_pa_osa_sweep_start }
+		multiply = te_pa_osa_sweep_anger_mult
+	}
+}
+
+# Emergency Measures (§ 10.5, § 21.11), country scope: authority 150 held, legitimacy 5 under Right of Assembly and 10
+# under Protected Speech (flat), the groups whose leader is liberal or radical -2 approval, all while in force.
+te_pa_osa_em_authority = 150
+
+# The organizations of the country Armed, and banned (country scope; the refresh writes them for the alerts).
+te_pa_osa_armed_count = {
+	value = 0
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_is_ma = yes
+			te_pa_gen_org_built = yes
+			te_pa_v_stage >= 4
+		}
+		add = 1
+	}
+}
+te_pa_osa_banned_count = {
+	value = 0
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_is_ma = yes
+			te_pa_gen_org_built = yes
+			has_variable = te_pa_org_banned
+		}
+		add = 1
+	}
+}
+# The months since none was Armed (country scope, te_pa_c_em_none_since while Emergency Measures stand).
+te_pa_osa_em_none_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_c_em_none_since }
+		value = te_history_month_index
+		subtract = var:te_pa_c_em_none_since
+	}
+}
+
+# Political violence (§ 9.1), country scope: legitimacy -2 for each organization that made an armed attack in the
+# country in the last twelve months (te_pa_org_attack_month, slice B's verbs and A2's Sabotage and Assassinate), at
+# most -10 (te_pa_org_violence's multiplier: the count, at most 5).
+te_pa_osa_violence_max = 5
+te_pa_osa_violence_count = {
+	value = 0
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_is_ma = yes
+			te_pa_gen_org_built = yes
+			te_pa_osa_v_attack > te_pa_osa_since_12
+		}
+		add = 1
+	}
+	max = te_pa_osa_violence_max
+}
+
+# Sweep's authority while running, and the free authority an action needs (country scope).
+te_pa_osa_sweep_auth_total = {
+	value = te_pa_osa_sweeps_running
+	multiply = te_pa_osa_sweep_authority
+}
+
+# ---------------------------------------------------------------------------
+# The requests (§ 10.2): base x (1 + against), never below half the base, rounded, 1 to 100, without the firms' laws'
+# discount (country_firm_favor_price_mult: its reason, that firms are asked from inside the house, does not fit an
+# organization; the owner, § 26 answer 11). Against: militancy / 50 and a tenth a point of Grievance.
+# ---------------------------------------------------------------------------
+
+te_pa_ofv_mil_div = 50
+te_pa_ofv_griev_div = 10
+te_pa_ofv_hold_base = 20
+te_pa_ofv_open_base = 20
+te_pa_ofv_arms_base = 30
+te_pa_ofv_against = {
+	value = te_pa_v_mil
+	divide = te_pa_ofv_mil_div
+	add = {
+		value = te_pa_v_griev
+		divide = te_pa_ofv_griev_div
+	}
+}
+te_pa_ofv_mult = {
+	value = te_pa_ofv_against
+	add = 1
+	min = te_pa_fv_mult_floor
+}
+te_pa_ofv_price_hold = {
+	value = te_pa_ofv_mult
+	multiply = te_pa_ofv_hold_base
+	round = yes
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_ofv_price_open = {
+	value = te_pa_ofv_mult
+	multiply = te_pa_ofv_open_base
+	round = yes
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_ofv_price_arms = {
+	value = te_pa_ofv_mult
+	multiply = te_pa_ofv_arms_base
+	round = yes
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_ohold = { value = te_pa_ofv_price_hold multiply = -1 }
+te_pa_fv_by_oopen = { value = te_pa_ofv_price_open multiply = -1 }
+te_pa_fv_by_oarms = { value = te_pa_ofv_price_arms multiply = -1 }
+
+# A broken pledge (§ 10.2, § 21.17): Grievance +2, Favor -30, outrage +15 (held to A1a's 30).
+te_pa_osa_breach_griev = 2
+te_pa_osa_breach_fv = 30
+te_pa_fv_by_obreach = { value = te_pa_osa_breach_fv multiply = -1 }
+te_pa_osa_breach_outrage = 15
+te_pa_osa_outrage_after_breach = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_outrage } value = var:te_pa_org_outrage }
+	add = te_pa_osa_breach_outrage
+	max = te_pa_org_outrage_max
+}
+
+# ---------------------------------------------------------------------------
+# Offer Terms (§ 10.5, § 15): its answer by te_pa_org_terms_value, accepted at 50 or more
+# ---------------------------------------------------------------------------
+
+te_pa_org_terms_base = 30
+te_pa_org_terms_favor = 0.5
+te_pa_org_terms_demand = 15
+te_pa_org_terms_recog = 10
+te_pa_org_terms_vanguard = 10
+te_pa_org_terms_broke = 20
+te_pa_org_terms_line = 50
+# The offer's Demand (slice A2b): 15 where the offer takes up its Demand (a law pledge, te_pa_org_pl_take). While talks
+# run (§ 10.8), where its Demand is among the asks the government has not dropped; before them (an AI government's
+# look ahead, the button's hover), where it has a Demand an offer would take up (te_pa_org_talks_ask_demand).
+te_pa_org_terms_demand_term = {
+	value = 0
+	if = {
+		limit = { te_pa_org_talks_running = yes }
+		if = {
+			limit = { te_pa_org_talks_keeps = { A = 1 } }
+			value = te_pa_org_terms_demand
+		}
+	}
+	else_if = {
+		limit = { te_pa_org_talks_ask_demand > 0 }
+		value = te_pa_org_terms_demand
+	}
+}
+# 10 where it is already recognized, or the offer recognizes it: while talks run, where recognition is among the asks
+# kept; before them, where an offer can recognize it (te_pa_osa_terms_recognizes: a Union, National or Reform
+# organization not banned).
+te_pa_org_terms_recog_term = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_org_recog }
+		value = te_pa_org_terms_recog
+	}
+	else_if = {
+		limit = { te_pa_org_talks_running = yes }
+		if = {
+			limit = { te_pa_org_talks_keeps = { A = 2 } }
+			value = te_pa_org_terms_recog
+		}
+	}
+	else_if = {
+		limit = { te_pa_osa_terms_recognizes = yes }
+		value = te_pa_org_terms_recog
+	}
+}
+# Its militancy past its Underground line.
+te_pa_org_terms_mil_term = {
+	value = te_pa_v_mil
+	subtract = te_pa_gen_org_line_3
+	multiply = -1
+}
+te_pa_org_terms_flavor_term = {
+	value = 0
+	if = { limit = { te_pa_gen_org_flavor = 1 } value = { value = te_pa_org_terms_vanguard multiply = -1 } }
+}
+te_pa_org_terms_broke_term = {
+	value = 0
+	if = { limit = { te_pa_osa_v_broke > te_pa_osa_since_120 } value = { value = te_pa_org_terms_broke multiply = -1 } }
+}
+te_pa_org_terms_value = {
+	value = te_pa_org_terms_base
+	add = { value = te_pa_v_fv multiply = te_pa_org_terms_favor }
+	add = te_pa_org_terms_demand_term
+	add = te_pa_org_terms_recog_term
+	add = te_pa_org_terms_mil_term
+	add = te_pa_org_terms_flavor_term
+	add = te_pa_org_terms_broke_term
+	round = yes
+}
+
+# ---------------------------------------------------------------------------
+# Rally (§ 10.3, § 21.1): its movement's attraction +0.10 x its open body's reach for a year, for half a year's dues
+# ---------------------------------------------------------------------------
+
+te_pa_orgv_rally_reach_div = 50
+te_pa_orgv_rally_reach_min = 0.2
+te_pa_orgv_rally_reach_max = 1.5
+te_pa_org_reach_org = {
+	value = te_pa_v_org
+	divide = te_pa_orgv_rally_reach_div
+	min = te_pa_orgv_rally_reach_min
+	max = te_pa_orgv_rally_reach_max
+}
+te_pa_orgv_rally_value = {
+	value = te_pa_funds_year
+	multiply = 0.5
+}
+
+# ---------------------------------------------------------------------------
+# The AI government (§ 15)
+# ---------------------------------------------------------------------------
+
+# Step 2: the free authority an AI government keeps before it pairs a suppression with a Restrained organization's
+# posture (a Sweep's worth: vanilla's own cost of a suppression is the engine's, not a figure script reads); it lets
+# go below 0.
+te_pa_osa_ai_supp_authority = 100
+# Self-check org_ai_suppress: an arm made before this month has lapsed (two quarters on, its country's own quarter, a
+# quarter after the arm, never read it: the country gone, or the rule off that long; te_pa_osa_selfcheck_suppress_read).
+te_pa_osa_sc_supp_lapse = {
+	value = te_history_month_index
+	subtract = 6
+}
+# Step 5: its Grievance and lockout terms make most of its militancy (at least half of it).
+te_pa_osa_ai_wrongs = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ml_griev } add = var:te_pa_ml_griev }
+	if = { limit = { has_variable = te_pa_ml_lockout } add = var:te_pa_ml_lockout }
+}
+te_pa_osa_ai_half_mil = {
+	value = te_pa_v_mil
+	multiply = 0.5
+}
+# Its militancy, the order an AI government takes its organizations in.
+te_pa_osa_ai_order = { value = te_pa_v_mil }
+
+# ---------------------------------------------------------------------------
+# The stage events (te_pa_org.1, .2): the largest of militancy's terms that push it up, named in the text
+# ---------------------------------------------------------------------------
+
+te_pa_org_top_term = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ml_base } min = var:te_pa_ml_base }
+	if = { limit = { has_variable = te_pa_ml_temper } min = var:te_pa_ml_temper }
+	if = { limit = { has_variable = te_pa_ml_voice_ideo } min = var:te_pa_ml_voice_ideo }
+	if = { limit = { has_variable = te_pa_ml_griev } min = var:te_pa_ml_griev }
+	if = { limit = { has_variable = te_pa_ml_lockout } min = var:te_pa_ml_lockout }
+	if = { limit = { has_variable = te_pa_ml_activism } min = var:te_pa_ml_activism }
+	if = { limit = { has_variable = te_pa_ml_enacting } min = var:te_pa_ml_enacting }
+	if = { limit = { has_variable = te_pa_ml_repress } min = var:te_pa_ml_repress }
+	if = { limit = { has_variable = te_pa_ml_outrage } min = var:te_pa_ml_outrage }
+	if = { limit = { has_variable = te_pa_ml_hardship } min = var:te_pa_ml_hardship }
+}
+
+# ---------------------------------------------------------------------------
+# The row (te_pa_org_row_copy's A1b part): the chips, the requests' prices and the actions' figures as the page shows
+# them
+# ---------------------------------------------------------------------------
+
+te_pa_osa_row_banned = { value = 0 if = { limit = { has_variable = te_pa_org_banned } value = 1 } }
+te_pa_osa_row_recog = { value = 0 if = { limit = { has_variable = te_pa_org_recog } value = 1 } }
+te_pa_osa_row_pledge = { value = 0 if = { limit = { te_pa_osa_pledge_running = yes } value = 1 } }
+te_pa_osa_row_bolst = { value = 0 if = { limit = { is_being_bolstered = yes } value = 1 } }
+te_pa_osa_row_suppr = { value = 0 if = { limit = { is_being_suppressed = yes } value = 1 } }
+# The months left of a running mark, 0 with none.
+te_pa_osa_row_case_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_org_case_end }
+		value = var:te_pa_org_case_end
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+te_pa_osa_row_sweep_left = { value = te_pa_osa_v_sweep subtract = te_history_month_index min = 0 }
+te_pa_osa_row_inquiry_left = { value = te_pa_osa_v_inquiry subtract = te_history_month_index min = 0 }
+te_pa_osa_row_hold_left = { value = te_pa_osa_v_hold subtract = te_history_month_index min = 0 }
+te_pa_osa_row_deal_left = { value = te_pa_osa_v_deal subtract = te_history_month_index min = 0 }
+te_pa_osa_row_immune_left = { value = te_pa_osa_v_immune subtract = te_history_month_index min = 0 }
+# The legitimacy a ban would cost a year now (0 within a year of a defeated uprising, in the year of public anger after
+# an attempt on the head of state or the heir, slice B1, or while Emergency Measures are in force).
+te_pa_osa_row_ban_legit = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_osa_v_free_ban <= te_history_month_index
+			te_pa_orgv_v_anger <= te_history_month_index
+			owner ?= { te_pa_osa_em_in_force = no }
+		}
+		owner ?= { add = te_pa_osa_ban_legit_each }
+	}
+}
+
+# Country scope: the month the amber alert "An organization has gone underground" ends, three months after the last
+# rise to Underground (te_pa_c_under_month, te_pa_org_stage_notice; te_pa_osa_refresh drops the stamp then).
+te_pa_osa_under_alert_months = 3
+te_pa_osa_under_alert_end = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_c_under_month }
+		value = var:te_pa_c_under_month
+	}
+	add = te_pa_osa_under_alert_months
+}
+
+# Row scope (the row's own copy, te_pa_org_row_copy): how many of the chips Banned, Recognized and Pledge the row
+# carries (the stage cell's second line shows them in the dues line's place while any is).
+te_pa_osa_chips_value = {
+	value = 0
+	if = {
+		limit = { var:te_pa_r_obanned ?= 1 }
+		add = 1
+	}
+	if = {
+		limit = { var:te_pa_r_orecog ?= 1 }
+		add = 1
+	}
+	if = {
+		limit = { var:te_pa_r_opledge ?= 1 }
+		add = 1
+	}
+}
+
+# The Favor a breach and a Revoke take, as positive figures for their hovers.

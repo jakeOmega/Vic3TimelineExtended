@@ -148,6 +148,14 @@ Earlier passes settled these words too, which are too short or too common for th
 | Launch Credit (nuclear) | Startgutschrift, as the modifier reads |
 | default on debts ("only out of default") | Zahlungsausfall: „solange es nicht im Zahlungsausfall ist“ |
 | a hybrid culture's name / a minted diaspora | the language word as a capitalized, uninflected adjective, then the insert: „Burmesisch $heritage_group_african$“ / „Diaspora ($heritage_group_african$)“ |
+| Private Actors: a firm / its Funds, Standing, Connections / Favor | Unternehmen / Mittel, Ansehen, Beziehungen / Gunst |
+| the government's posture toward a firm (Favored, Tolerated, Restrained) | Haltung („Begünstigt“, „Geduldet“, „Eingeschränkt“) |
+| a firm's holding / pledge / turn / the ledger | Beteiligung / Zusage / Zug / Hauptbuch |
+| a firm's condition (Prospering, Failing) | „Florierend“, „Angeschlagen“; in prose *angeschlagen*, never a form of *scheitern* |
+| Hold (a market-power factor) / the Oversight order / retrenchment | „Anteil“, not *Marktanteil* / „Überwachung“ (*Aufsicht* is the regulator) / Sparkurs |
+| a frontier (where trading posts stand) / a concession's host / Involvement in a region | Grenzgebiet / Gastland / Engagement |
+| a movement organization's militancy | Militanz |
+| a diplomatic play, in plain text | Diplomatiespiel (neuter), as the base game says, not *diplomatisches Spiel* |
 
 Proper names stay as they are: companies, people, places, historical buildings, products, real political parties ("Bharatiya Janata Party", "En Marche!"). A generic descriptive name is not a proper name and is translated, as the official German does ("Communist Party" → „Kommunistische Partei", "Technocratic Party" → „Technokratische Partei"). Use an established German name where one exists ("Eiffelturm", "Vereinte Nationen"), and translate the descriptive part of a compound name ("Getzner Bludenz Textile Works" → „Textilwerke Getzner Bludenz“).
 

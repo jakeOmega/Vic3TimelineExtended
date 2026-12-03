@@ -7,7 +7,7 @@ Vanilla's fullscreen_block_window (gui/block_windows.gui), as 1.14 and 1.15 have
   draws over) and its content vbox at margin_top = 100, margin_left = 50,
   block "content_margin_right" (45);
 - a _show state that ducks the world's sound (snapshot mute_world_80) and a
-  0.2 s _hide fade;
+  0.2 s _hide fade (the mod's copy hides at once, below);
 - the header: block "window_header_name"; block "back_button_fullscreen"
   around back_button_large, onclick InformationPanelBar.OpenPreviousPanel,
   input_action "back"; close_button_large outside any block, onclick
@@ -18,8 +18,10 @@ Vanilla's fullscreen_block_window (gui/block_windows.gui), as 1.14 and 1.15 have
 
 Its Close does nothing for a scripted widget, which isn't a vanilla panel,
 so the mod's copy is generated from the committed fixture by
-scripts/generators/gen_te_systems_window.py with three changes: the type's
-name, and Back and Close clearing com_open_window as the narrow frame's do.
+scripts/generators/gen_te_systems_window.py with four changes: the type's
+name, Back and Close clearing com_open_window as the narrow frame's do, and
+an instant _hide, so Side Panel and closing take the frame away at once
+(FRAME_CHANGES in the generator says why).
 A vanilla patch that changes the type: replace the fixture, rerun the
 generator.
 """
@@ -53,7 +55,7 @@ class FrameTest(unittest.TestCase):
         cls.ours = _type((ROOT / "gui" / "te_systems_window_generated.gui").read_text(encoding="utf-8-sig"),
                          "te_fullscreen_block_window")
 
-    def test_it_is_vanillas_but_for_the_name_back_and_close(self):
+    def test_it_is_vanillas_but_for_the_name_back_close_and_the_hide(self):
         """Line for line, but that a line of vanilla's holding only tabs is empty in ours: the generated file passes
         the tab check (scripts/format_paradox_tabs.py; test_te_systems_window.py holds it to that)."""
         self.assertTrue(any(ln and not ln.strip() for ln in self.vanilla.splitlines()), "vanilla has no such line now")
@@ -67,7 +69,23 @@ class FrameTest(unittest.TestCase):
             f"+{CLEAR}",
             '-onclick = "[InformationPanelBar.ClosePanel]"',
             f"+{CLEAR}",
+            "-duration = 0.2",
+            "-using = Animation_Curve_Default",
+            "+duration = 0",
         ]))
+
+    def test_the_hide_is_instant(self):
+        """Side Panel and closing take the frame away at once. The instant hide was first tried against the
+        flicker on the window's first opening (owner, 2026-12-02) and did not cure it: the frame's own root,
+        which carries the whole gate, is the cure (test_te_systems_window.py, WideTest). It stays, though with
+        the frame ungated in that root it may never run. The show stays vanilla's, which ducks the world's
+        sound."""
+        states = {m.group(1): m.group(0) for m in re.finditer(r"state = \{\s*name = (_show|_hide)[^}]*\}", self.ours)}
+        self.assertEqual(set(states), {"_show", "_hide"})
+        self.assertRegex(states["_hide"], r"\bduration = 0\s")
+        self.assertNotIn("Animation_Curve", states["_hide"])
+        vanilla_show = re.search(r"state = \{\s*name = _show.*?\n\t\t\}", self.vanilla, re.S).group(0)
+        self.assertIn(vanilla_show, self.ours)
 
     def test_back_and_close_close_the_window(self):
         back = self.ours[self.ours.index('block "back_button_fullscreen"'):]

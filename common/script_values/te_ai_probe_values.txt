@@ -2935,6 +2935,162 @@ te_aip_pa_ma_dues = {
 te_aip_n_ma_attached = { value = 0 if = { limit = { has_variable = te_aip_n_pa_ma_attached } value = var:te_aip_n_pa_ma_attached } }
 te_aip_n_ma_reformed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_ma_reformed } value = var:te_aip_n_pa_ma_reformed } }
 te_aip_n_ma_suspended = { value = 0 if = { limit = { has_variable = te_aip_n_pa_ma_suspended } value = var:te_aip_n_pa_ma_suspended } }
+te_aip_pa_org_n = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage }
+		add = 1
+	}
+}
+te_aip_pa_org_s1 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage var:te_pa_stage ?= 1 }
+		add = 1
+	}
+}
+te_aip_pa_org_s2 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage var:te_pa_stage ?= 2 }
+		add = 1
+	}
+}
+te_aip_pa_org_s3 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage var:te_pa_stage ?= 3 }
+		add = 1
+	}
+}
+te_aip_pa_org_s4 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage var:te_pa_stage ?= 4 }
+		add = 1
+	}
+}
+te_aip_pa_org_a1 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_gen_org_arch = 1 }
+		add = 1
+	}
+}
+te_aip_pa_org_a2 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_gen_org_arch = 2 }
+		add = 1
+	}
+}
+te_aip_pa_org_a3 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_gen_org_arch = 3 }
+		add = 1
+	}
+}
+te_aip_pa_org_a4 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_gen_org_arch = 4 }
+		add = 1
+	}
+}
+te_aip_pa_org_m0 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_v_mil >= 0 te_pa_v_mil < 25 }
+		add = 1
+	}
+}
+te_aip_pa_org_m25 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_v_mil >= 25 te_pa_v_mil < 50 }
+		add = 1
+	}
+}
+te_aip_pa_org_m50 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_v_mil >= 50 te_pa_v_mil < 75 }
+		add = 1
+	}
+}
+te_aip_pa_org_m75 = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage te_pa_v_mil >= 75 te_pa_v_mil < 101 }
+		add = 1
+	}
+}
+te_aip_pa_org_cw = {
+	value = 0
+	every_political_movement = {
+		limit = { has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage var:te_pa_org_cw ?= 1 }
+		add = 1
+	}
+}
+te_aip_n_org_militant = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_militant } value = var:te_aip_n_pa_org_militant } }
+te_aip_n_org_underground = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_underground } value = var:te_aip_n_pa_org_underground } }
+te_aip_n_org_armed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_armed } value = var:te_aip_n_pa_org_armed } }
+te_aip_n_org_disarmed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_disarmed } value = var:te_aip_n_pa_org_disarmed } }
+te_aip_n_org_surfaced = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_surfaced } value = var:te_aip_n_pa_org_surfaced } }
+te_aip_n_org_lawful = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_lawful } value = var:te_aip_n_pa_org_lawful } }
+te_aip_n_org_uprising = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_uprising } value = var:te_aip_n_pa_org_uprising } }
+te_aip_n_org_defeated = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_defeated } value = var:te_aip_n_pa_org_defeated } }
+te_aip_n_org_power = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_power } value = var:te_aip_n_pa_org_power } }
+te_aip_n_org_inquiry = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_inquiry } value = var:te_aip_n_pa_org_inquiry } }
+te_aip_n_org_recognize = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_recognize } value = var:te_aip_n_pa_org_recognize } }
+te_aip_n_org_revoke = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_revoke } value = var:te_aip_n_pa_org_revoke } }
+te_aip_n_org_ban = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_ban } value = var:te_aip_n_pa_org_ban } }
+te_aip_n_org_lift = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_lift } value = var:te_aip_n_pa_org_lift } }
+te_aip_n_org_prosecute = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_prosecute } value = var:te_aip_n_pa_org_prosecute } }
+te_aip_n_org_convicted = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_convicted } value = var:te_aip_n_pa_org_convicted } }
+te_aip_n_org_acquitted = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_acquitted } value = var:te_aip_n_pa_org_acquitted } }
+te_aip_n_org_sweep = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_sweep } value = var:te_aip_n_pa_org_sweep } }
+te_aip_n_org_emergency = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_emergency } value = var:te_aip_n_pa_org_emergency } }
+te_aip_n_org_terms_yes = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_terms_yes } value = var:te_aip_n_pa_org_terms_yes } }
+te_aip_n_org_terms_no = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_terms_no } value = var:te_aip_n_pa_org_terms_no } }
+te_aip_n_org_hold = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_hold } value = var:te_aip_n_pa_org_hold } }
+te_aip_n_org_arms = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_arms } value = var:te_aip_n_pa_org_arms } }
+te_aip_n_org_breach = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_breach } value = var:te_aip_n_pa_org_breach } }
+te_aip_n_org_drive = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_drive } value = var:te_aip_n_pa_org_drive } }
+te_aip_n_org_drive_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_drive_s } value = var:te_aip_n_pa_org_drive_s } }
+te_aip_n_org_strike = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_strike } value = var:te_aip_n_pa_org_strike } }
+te_aip_n_org_strike_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_strike_s } value = var:te_aip_n_pa_org_strike_s } }
+te_aip_n_org_boycott = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_boycott } value = var:te_aip_n_pa_org_boycott } }
+te_aip_n_org_petition = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_petition } value = var:te_aip_n_pa_org_petition } }
+te_aip_n_org_pt_granted = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_pt_granted } value = var:te_aip_n_pa_org_pt_granted } }
+te_aip_n_org_talks = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_talks } value = var:te_aip_n_pa_org_talks } }
+te_aip_n_org_calloff = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_calloff } value = var:te_aip_n_pa_org_calloff } }
+te_aip_n_org_sabotage = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_sabotage } value = var:te_aip_n_pa_org_sabotage } }
+te_aip_n_org_assn = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_assn } value = var:te_aip_n_pa_org_assn } }
+te_aip_n_org_sabotage_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_sabotage_s } value = var:te_aip_n_pa_org_sabotage_s } }
+te_aip_n_org_assn_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_assn_s } value = var:te_aip_n_pa_org_assn_s } }
+te_aip_n_org_assn_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_assn_failed } value = var:te_aip_n_pa_org_assn_failed } }
+te_aip_n_org_fight = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_fight } value = var:te_aip_n_pa_org_fight } }
+te_aip_n_org_fight_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_fight_s } value = var:te_aip_n_pa_org_fight_s } }
+te_aip_n_org_expropriate = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_expropriate } value = var:te_aip_n_pa_org_expropriate } }
+te_aip_n_org_attack = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_attack } value = var:te_aip_n_pa_org_attack } }
+te_aip_n_org_attack_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_attack_s } value = var:te_aip_n_pa_org_attack_s } }
+te_aip_n_org_infra = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_infra } value = var:te_aip_n_pa_org_infra } }
+te_aip_n_org_infra_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_infra_s } value = var:te_aip_n_pa_org_infra_s } }
+te_aip_n_org_lead = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_lead } value = var:te_aip_n_pa_org_lead } }
+te_aip_n_org_lead_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_lead_s } value = var:te_aip_n_pa_org_lead_s } }
+te_aip_n_org_voice = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_voice } value = var:te_aip_n_pa_org_voice } }
+te_aip_n_org_voice_s = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_voice_s } value = var:te_aip_n_pa_org_voice_s } }
+te_aip_n_org_lead_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_lead_failed } value = var:te_aip_n_pa_org_lead_failed } }
+te_aip_n_org_voice_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_voice_failed } value = var:te_aip_n_pa_org_voice_failed } }
+te_aip_n_org_regicide = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_regicide } value = var:te_aip_n_pa_org_regicide } }
+te_aip_n_org_heir = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_heir } value = var:te_aip_n_pa_org_heir } }
+te_aip_n_org_regicide_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_regicide_failed } value = var:te_aip_n_pa_org_regicide_failed } }
+te_aip_n_org_heir_failed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_heir_failed } value = var:te_aip_n_pa_org_heir_failed } }
+te_aip_n_org_march_let = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_march_let } value = var:te_aip_n_pa_org_march_let } }
+te_aip_n_org_march_policed = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_march_policed } value = var:te_aip_n_pa_org_march_policed } }
+te_aip_n_org_march_forbidden = { value = 0 if = { limit = { has_variable = te_aip_n_pa_org_march_forbidden } value = var:te_aip_n_pa_org_march_forbidden } }
 # The ledger line being counted (te_aip_pa_ledger), and its tier (PA_TIERS, 1-based; 0 for a code PA_LEDGER
 # lacks). The chain is PA_LEDGER's runs of codes with one tier.
 te_aip_pa_verb_now = { value = 0 if = { limit = { has_variable = te_aip_pa_verb } value = var:te_aip_pa_verb } }
@@ -3016,7 +3172,8 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 210 te_aip_pa_verb_now <= 216 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now = 217 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 218 } value = 6 }
-	else_if = { limit = { te_aip_pa_verb_now >= 230 te_aip_pa_verb_now <= 234 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 230 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 232 te_aip_pa_verb_now <= 234 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now >= 235 te_aip_pa_verb_now <= 239 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now >= 240 te_aip_pa_verb_now <= 241 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 245 te_aip_pa_verb_now <= 251 } value = 6 }
@@ -3025,6 +3182,29 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 340 te_aip_pa_verb_now <= 342 } value = 10 }
 	else_if = { limit = { te_aip_pa_verb_now = 343 } value = 3 }
 	else_if = { limit = { te_aip_pa_verb_now = 344 } value = 10 }
+	else_if = { limit = { te_aip_pa_verb_now >= 360 te_aip_pa_verb_now <= 365 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 366 te_aip_pa_verb_now <= 368 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 370 te_aip_pa_verb_now <= 375 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 376 te_aip_pa_verb_now <= 377 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 378 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 379 te_aip_pa_verb_now <= 380 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 381 te_aip_pa_verb_now <= 382 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 383 te_aip_pa_verb_now <= 384 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 385 te_aip_pa_verb_now <= 387 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 388 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 389 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 390 te_aip_pa_verb_now <= 391 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 392 te_aip_pa_verb_now <= 393 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 394 te_aip_pa_verb_now <= 395 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 396 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 397 te_aip_pa_verb_now <= 399 } value = 5 }
+	else_if = { limit = { te_aip_pa_verb_now >= 400 te_aip_pa_verb_now <= 404 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 405 } value = 4 }
+	else_if = { limit = { te_aip_pa_verb_now = 406 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 407 te_aip_pa_verb_now <= 411 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 412 te_aip_pa_verb_now <= 415 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 416 te_aip_pa_verb_now <= 432 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 433 te_aip_pa_verb_now <= 435 } value = 6 }
 }
 # What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
 # can't see a saved scope).

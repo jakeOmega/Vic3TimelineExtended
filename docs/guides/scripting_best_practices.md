@@ -253,6 +253,16 @@ The channel that *does* work at fractional magnitudes is **expectations**. `stat
 
 An interest group's approval is shown as a whole number, but the engine adds its contributions together first and rounds the total (owner, 2026-10-16). So a fractional `interest_group_ig_*_approval_add`, a −1 unit line behind `add_modifier { multiplier = … }` or a −3 line at a multiplier of 0.3, counts. Two lines that would each round to 0 can move approval by a point together. This differs from standard of living (above), where a fraction alone does nothing. Rounding each line to whole points before applying it, as the tax code's light reactions do (`gen_tax_code.py`), is not needed for the engine and throws those fractions away. The longevity gap's politics (`te_demog_lx_gap_politics`, demographics phase 3) apply −3 × a 0–1 multiplier on this basis.
 
+## Script Cannot Read Which Interest Group a Pop Supports
+
+No trigger, event target or script value reads the interest group a pop supports, or how much of a kind's political strength goes to one group (1.15.3; checked for Private Actors' owners' group, pa7, 2026-12-02). Three facts close every route:
+
+- **A pop leads to no interest group.** Its event targets are its culture, religion, state, workplace, owner, home country and `pop_weight_modifier_scale` (the engine's `event_targets.log`); none is a group.
+- **An interest group's pop list holds every pop with any pull toward it, each at its full size.** `every_scope_pop` in interest-group scope walks that list, so a sum over it counts a pop once for each group it leans to. The 1900 soak's save (`te_qa_fixture_d5105e6304fc_d19000101`) lists 88% of its 55,425 pops under two groups or more and 616 under all eight; of the 655 pops at its 111 company headquarters, 571 sit under more than one.
+- **The strength triggers split by group or by kind, never both.** `ig_state_pol_strength_share` (state scope) gives a group's share of a state's political strength, and `political_strength_share` (country or state) a pop type's, religion's or culture's. Neither answers "the capitalists' strength for the Trade Unions in this state".
+
+What script can read is a kind's usual group. Walk a building's staff (`every_scope_pop` in its state, limited to `workplace ?= { this = scope:<the building> }`), sum the kinds that own it, and map each kind to the group vanilla's interest-group definitions pull it to most (capitalists 250 to the Industrialists, aristocrats 250 to the Landowners, bureaucrats 150 to the Intelligentsia, shopkeepers 150 to the Petty Bourgeoisie, clergy 250 to the Devout). `te_pa_own_read` (`te_pa_core_effects.txt`) does this for a firm's headquarters. Against the 1900 save's own support figures it names the group the owners favor most for 103 of 111 headquarters; the eight misses are capitalists who favor the Trade Unions, the Petty Bourgeoisie or the Rural Folk. The self-check `owners_read` reads whether `workplace` compares equal to the building.
+
 ## A Rounded Stock Moved by a Fraction of Its Gap Stalls Short of Its Target
 
 A stored figure that eases toward a target each month by a share of the gap (`mask + (target − mask) × 0.08`) and is then rounded (`multiply = 100 round = yes divide = 100`, to keep a displayed reading in hundredths) stops moving once the share is under half a unit: at 0.08 a month that is any gap below 0.07, so the stock never arrives and a "back to 0" never happens. Floor the step at one unit, signed, and cap it at the gap, inside the script value (`if = { limit = { gap > 0 } min = 0.01 max = gap }`, the mirror for a negative gap). Geoengineering's aerosol mask does this (`gw_aerosol_mask_next`, `global_warming_aerosol_values.txt`), and `test_gw_geoengineering.py` runs the step in Python to show the stock arrives.
@@ -1728,7 +1738,13 @@ The engine makes a building type for each company type, `building_<company type>
 
 ## A Headquarters' Owned Levels of One Type Read as `"num_building_assets_of_type(building_X)"`; an Unknown Type Logs `Invalid building type`
 
-In a headquarters' building scope, `add = "num_building_assets_of_type(building_tooling_workshop)"` counts the levels of that type its company owns, wherever they stand. Kouppas's read 16 tooling workshops of Byzantium's 17 and 4 motor industry of its 4, and its levels over the nine owner groups (`te_demog_building_owned_levels`) came to 33, the headquarters' own `level` (the same run). A name that isn't a building type (`building_textile_mills`) is an `Invalid building type` script error in `error.log`, not a quiet 0, so a generated list of types shows its mistakes at the first launch. Private Actors' Hold sums it over a firm's types (`te_pa_gen_own_levels`) against its market's `"country_has_building_type_levels(bt:building_X)"`, and `power_parts` checks that no firm owns more than its market holds.
+In a headquarters' building scope, `add = "num_building_assets_of_type(building_tooling_workshop)"` counts the levels of that type its company owns, wherever they stand. Kouppas's read 16 tooling workshops of Byzantium's 17 and 4 motor industry of its 4, and its levels over the nine owner groups (`te_demog_building_owned_levels`) came to 33, the headquarters' own `level` (the same run). A name that isn't a building type (`building_textile_mills`) is an `Invalid building type` script error in `error.log`, not a quiet 0, so a generated list of types shows its mistakes at the first launch. Private Actors' Hold sums it over a firm's types (`te_pa_gen_own_levels`) against its market's `"country_has_building_type_levels(bt:building_X)"`, and `power_parts` checks that no firm owns more than its market holds (which levels abroad can pass by right: the next section).
+
+## `num_building_assets_of_type` Counts a Company's Levels Worldwide, and Nothing Reads Its Levels in One Country: Hold Each Type's Count to the Country's Levels of It
+
+The headquarters' `"num_building_assets_of_type(building_X)"` counts every level of the type the company owns, in its own country and abroad, and no trigger, value or link reads how many of them stand in one country (`company_owned_levels` is a comparison trigger over all of them, and a building has no link to its owning company). Read on the 1900 fixture (2026-12-02): Bolckow Vaughan's headquarters read 1,097 levels of its types at its turn, against 380 owned at home and 715 abroad in the save's ownership section; a decoder of the binary save's ownership records (levels, owner building, target building; `/home/jakef/src/.vic3te-wave/scratch/pa7/cartel2/saves/measure.py`) matched the mod's own read (`te_pa_own_levels`) exactly for 128 of 171 firms in the owner's Byzantium 1927 save, the rest by levels bought since the last quarter. So a share computed as the count over a country's levels can pass 1, and two firms can each read the whole country: in that save Schichau's 8 motor-industry levels abroad and Renault's 4 (it owns none at home) put both firms' cartels on the North German Federation's motor industry at 1.9 times the company bonus under one share a firm (#2288).
+
+**Rule:** hold a firm's count of each building type to the country's levels of that type (`max = "country_has_building_type_levels(bt:building_X)"` inside the type's term, not on the sum), so levels abroad of one type never fill another, and where several firms' counts meet, sum them under the country's levels again (`te_pa_gen_held_levels`, `te_pa_gen_cut_add`). That bounds every figure by the country's own levels; what it can't do is tell a level at home from one abroad, so two firms whose counts of a type each reach the country's levels still read as owning it all. A true home count, from the ownership the engine does not expose, is issue #2289.
 
 ## `any_scope_regional_hqs` Reaches a Company's Regional Headquarters, Each With a State and Countable Levels
 
@@ -2362,6 +2378,16 @@ custom_tooltip = {
 The guard rests on the same rule as the parameter-preview gotcha below (§ "`$D$ = 1` Is Not a Trigger"): a preview tests a `limit` against the state as it stands. It held in game (2026-10-09). `te_debug_demog.1` sat open for eight seconds with nothing logged, and option a, clicked, still wrote its `TE_DEMOG_REPLAY` lines. Use it on console and debug events. On a player event it would also hide the effects' own tooltip lines.
 
 A saved scope is no such fence. The walk writes no variable, but `save_scope_as = x` on the current scope followed by `limit = { exists = scope:x }` let it through, so it must save a scope it can resolve. `nd_dispatch_strategic_strike` was fenced that way. While `nuclear_incident.50` sat open, the walk of its first-use option's `hidden_effect` went on into `nuclear_first_strike` and evaluated the `random_list` weights there. Both weights read `scope:target_state`, saved inside an `ordered_scope_state`, and both logged `Value of wrong type in '<file>:<weight line>'. Got value of type 'none'`: 1,606 lines in 16 seconds (2026-10-25). So the walk evidently enters that iterator with no state. Both dispatchers (strategic and tactical) now use the variable marker. `nd_crisis_close` kept the same fence, and a comment above `nd_crisis_open` still said the walk doesn't run `save_scope_as`. On 2026-11-06, while `nuclear_crisis.2` sat open, the walk of its Let It Go option went into the close and logged `Failed to fetch variable for 'nd_crisis_outcome_now'` and its two companion lines at every read of the outcome it had just "set", 6,725 `error.log` lines in two seconds. The October archives already held the same errors. Both effects now use the marker. When this section rules a pattern out, search for its other uses the same day. A scope saved inside `create_container` is different: the walk creates no container, so the scope stays unset and an `exists` guard on it holds (`nd_ledger_create`).
+
+## A Temporary Scope Saved Inside `hidden_trigger` Is Gone When the Engine Builds the Trigger's Tooltip
+
+A trigger is read twice for a greyed button: once plainly, for `enabled` (`ScriptedGui.IsValid`), and again, line by line, to build its tooltip (`IsValidTooltip`; presumably a decision's or a scripted button's `possible` the same way, which nobody has looked at). A `save_temporary_scope_as` inside a `hidden_trigger` runs in the first read and not in the second. Either the tooltip's pass skips `hidden_trigger` or it keeps nothing saved there; the advice is the same. This is the reverse of an effect's tooltip walk, which goes through `hidden_effect` (§ "Saved Scopes vs Variables in Localization").
+
+Seen in game on 2026-12-02 (vanilla 1.15.3, QA harness run `20261203T020753Z`). `nd_can_back_crisis` saved the backer (`nd_bk_backer`) and the issuer (`nd_bk_issuer`) inside a `hidden_trigger` and read them in the `custom_tooltip` clauses below it. While the cursor rested on World Crises' Back button, `error.log` gained four lines a frame: `Undefined event target 'nd_bk_backer'`, `Event target link 'scope' returned an unset scope`, and `is_direct_subject_of trigger [ Invalid Country! ]` twice. That came to 27,089 lines in 148 seconds, and none with the cursor anywhere else. The tooltip listed "They are under a nuclear threat from another country" (`exists = scope:nd_bk_issuer`) as unmet although it was met, the three clauses behind `trigger_if = { limit = { exists = scope:nd_bk_issuer } … }` passed without being judged, and so did the protector clause, whose two reads of `scope:nd_bk_backer` errored to false inside a `NOT`. The tooltip draws only the lines that fail, so a clause that passes unjudged is simply missing from it. The button itself was right. An emulation of the same shape, read at a breakpoint in the same run, shows both passes at once: the read's value was yes, and the description the debugger then built listed its lines as failing and logged `Undefined event target 'iss'` for the scope the first pass had used.
+
+Make every clause a tooltip shows stand on its own. Pass in what the clauses need (`nd_can_back_crisis = { TARGET = … BACKER = ROOT }`), and reach a related country through a link from it in each clause that needs it: `$TARGET$ = { var:nd_crisis_opponent ?= { … } }`, or `$TARGET$.var:nd_crisis_id` on the right of a comparison. Keep such a chain to two `var:` links after the argument is pasted in: the mod and the base game have two (`scope:actor.var:un_mandate_current.var:un_mnd_target`), and nothing has three. A test the tooltip should not list still goes in `hidden_trigger`; a save the clauses read does not.
+
+Not verified: whether a `save_temporary_scope_as` placed outside `hidden_trigger`, before the `custom_tooltip` that reads it, survives the tooltip's pass. Vanilla does it (`abdicate_monarch`'s `possible` saves `most_desired_law` as `revolutionary_law` before the `custom_tooltip` that reads it, `common/character_interactions/00_character_interactions.txt`), and so do `nd_plan_can_set_leadership` and `te_pa_fv_can_inv_line`, but none of these has been read in this mod's game. Don't build a new gate on it. A helper that saves and reads its own scope inside one `custom_tooltip` clause (the dispute helpers, `nd_is_guaranteed_by_treaty`) is expected to work, since the engine reads a `custom_tooltip` block as a whole (§ "Guard Scope References in Triggers"). The same run supports it for three of them: the quarrel line was judged in the tooltip's pass for those 148 seconds by a country with 16 subjects under its umbrella, which takes it through `nd_dispute_guarantee_against` (`nd_dg_self`), `nd_dispute_peacetime_strike_by` (`nd_dps_self`) and `nd_under_an_umbrella` (`nd_ua_self`), and `error.log` has no line naming any of the three. `nd_guarantee_ben3`, `nd_dp_self`, `nd_dd_self` and `nd_uw_self` are still unseen. `test_nuclear_back_tooltip_scopes.py`'s `hidden_saved_scope_reads` checks one block for the shape. A sweep of `common/` and `events/` on 2026-12-02 found no other `hidden_trigger` that saves a scope. #2323 proposes an audit.
 
 ## A Scripted GUI's Effect Changes Nothing When Its Change Would Be Nothing: a Right-Click May Not Respect `enabled`
 
@@ -4273,6 +4299,7 @@ To give a mod ship its slot mods:
 2. Size it from the ship's vanilla class analogue: take the ship's total with medium modules for each stat (hull and crew damage, armor and hit points, supply capacity, power projection), split it between hull and module in the analogue's proportion, and give light and high the analogue's tier ratios. Header of `extra_ship_modifications.txt`; `test_ship_modules.py` checks every mod ship against its analogue.
 3. Scale construction goods with the modern ship's cost and use the era's goods; don't inherit vanilla's 19th-century goods or names.
 4. Update the ship's `modifications = { ... }` block to point at the new IDs.
+5. Gate its four high modules behind a second technology of the ship's era or the next, one that fits the slot (materials for armor, engines or power for propulsion, supply for range, weapons for guns), as the base game does since 1.15.3, and before the technology that makes the ship obsolete. Add its row to `HIGH_MODULE_GATES` in `test_ship_modules.py` and to the player guide's Heavy ship modification list.
 
 **Repo example:** `common/ship_modifications/extra_ship_modifications.txt`, one set for each of the 19 mod ships (design: `docs/superpowers/specs/2026-11-03-ship-module-scaling-design.md`).
 
@@ -5518,6 +5545,8 @@ Also worth knowing: some countries have **no** consistent landing spot, and the 
 
 **An uprising's laws are built one group at a time, and a hook that writes a group the build has not reached yet is overwritten.** The engine gives the new country its origin's laws and its movement's demands, each firing `on_law_activated`, so every hook in the list runs against a half-built law list. Kalat's socialist uprising (1978.10.4; saves either side, read 2026-11-19 with `save_country_probe.py --laws`, whose `replaced` field shows each group's last two laws): Economic System went from Agrarianism (copied) to Command Economy (demanded); the banking cascade then enacted State-Owned Banking; and Financial Regulation's copy came later and put Kalat's Narrow Banking back over it, which was still there three months on. The consistency sweep ran in the same build (the stack of `extra_law_consistency_generated.txt` above Single-Party State's `on_activate`, #1852), there against a law the uprising really held. By `on_revolution_start` / `on_secession_start` the list is whole (vanilla's own reads the uprising's Single-Party State there), so a hook whose write must survive repeats it from there: `banking_law_cascade_on_uprising`, with the self-check `cw_sob_survives_build` on the timing.
 
+**A hook that reacts to a law the country chose must skip uprisings, and a self-check of a law effect must skip a country in a civil war** (#2301, 2026-12-02). The same copy fires every event the list sends: Societal Tremors (`extra_law_events.36`, a backlash at a radical law passed under an unaligned government) reached the Aotearoan Uprising on its first day, risen from New South Wales, a single-party council republic the backlash exempts, and its AI reversed the inherited law with Reverse Course. The event's trigger now takes `is_revolutionary = no` and `is_secessionist = no`; vanilla tests the same pair in law `on_activate` blocks ("Revolter tags are handled a different way", `00_distribution_of_power.txt`), so they should hold during the copy (unmeasured: `docs/testing/vanilla-1-15-playtest.md`, the `enact_law` item). That option ran `enact_law`, and the check a day on logged BROKEN `started=no`: vanilla refuses a country in a civil war an enactment (`LAW_IS_CIVIL_WAR`, "Cannot do this while in Civil War!", among the law panel's refusal reasons in `interfaces_l_english.yml`), so the line said nothing about other countries. `te_enact_law_in_civil_war` (an uprising, or a country an uprising still stands against, read from the rebels as `nd_in_civil_war` does) keeps such a country out of the `enact_law` verdict.
+
 ## An `add_modifier` `multiplier` Scales EVERY Field — Split Off an Unscaled Companion
 
 `add_modifier = { name = X multiplier = <script value> }` multiplies **every field** of `X`, not just the one you were thinking about. That is the point when all of `X`'s fields share a unit (a `_cost` modifier, a rate-paid unit modifier), and a trap the moment they do not.
@@ -6384,8 +6413,8 @@ what it can't take on to the states after it.
 
 The round alerts above the outliner ("Can Establish a new Company", "No Active Research") and the lines inside the
 briefcase of important actions are vanilla's `common/alert_types/00_alert_types.txt`, and a mod can add its own:
-`script_context` (an engine list in the file's header, `player_country` for a country test), `texture` (any icon;
-vanilla's are 150 × 150 in `gfx/interface/icons/alert_icons/`), `valid` (a trigger in that scope), `open_panel =
+`script_context` (an engine list in the file's header, `player_country` for a country test), `texture` (one object on
+a transparent ground, next section; vanilla's are 150 × 150 in `gfx/interface/icons/alert_icons/`), `valid` (a trigger in that scope), `open_panel =
 <panel>|<tab>` or `open_popup`, `type = alert` (an icon of its own) or `important_action` /
 `angry_important_action` (inside the briefcase, angry first), `color = green | yellow | red`, and `alert_group`
 (`common/alert_groups/`) to fold several into one briefcase line. The text is `alert_<key>_name`, `_desc`, `_hint`
@@ -6402,7 +6431,7 @@ bar (2026-11-30, `te_pa_alerts.txt`).
 **An alert can outlive its `valid`, and its tooltip is read live meanwhile.** On 2026-12-01 Move Abroad showed on
 Byzantium with blank names, NULL_STATE and "answers in 0 months", and the save made then (5 March 1998) held none of the
 `te_pa_fm_*` its `valid` requires: the month's countdown had cleared them. How long an alert stays (the rest of a paused
-day, or longer) is unmeasured (`private-actors-playtest.md` item 454). So a `_desc` that reads what `valid` tests goes
+day, or longer) is unmeasured (`private-actors-playtest.md` item 549). So a `_desc` that reads what `valid` tests goes
 through a custom loc whose first text is for that state gone (`te_pa_fm_kind_now`'s `te_pa_fm_text_over`).
 
 A condition that needs a walk is cached by the pulse that already walks, and the alert reads the variable: the Space
@@ -6431,6 +6460,22 @@ hook is its name in a button's `visible` and its `_action` text. Seen in game on
 20261130T223032Z): the names compare equal and the buttons take the click (`docs/testing/private-actors-playtest.md`
 items 330 and 331). While a popup is open, its click-outside backdrop covers the top bar, so a first click on an alert
 only closes the popup. `gui.log` held no "already registered" line for the redefined type: the proof is the behavior.
+
+## An Alert's Texture Must Be an Object on a Transparent Ground: the Engine Tints the Disc Behind It by the Alert's `color`
+
+Vanilla draws a round alert (`gui/topfrontend.gui`, "ALERT BUTTON") as a 70 px button: a grey disc
+(`alert_button_background_brighter.png`) tinted by the alert's `color` (`color = "[Alert.GetColor]"`, the defines'
+`ALERT_COLOR_GREEN`/`_YELLOW`/`_RED`), a brass rim (`alert_button_rim.png`), and the alert's `texture` over both at
+63 px, centred. The colour is only what shows round the icon. Vanilla's 48 alert textures are one object each on a
+transparent ground, clear at the corners and at most 0.31 opaque in the band past 0.84 of the half-side, where the disc
+ends and the rim begins. A texture opaque there hides the tint: the mod's Nuclear Crisis alert, `color = yellow`, drew as
+a red disc in game on 2026-12-02 (1.15.3, twice, once with the mod alone), because its icon, the Nuclear tab's
+`crisis.dds`, was a red disc with the bomb on it, and the red Urgent Nuclear Crisis drawing the same icon looked the
+same. The seabed alert's building picture would have drawn as a square over the button. So a panel icon drawn on a disc
+or a square of its own is no alert icon: give the alert the object alone (`nuclear_icons/crisis_alert.dds` is
+`crisis.dds` without its disc, #2322). `test_alert_textures.py` checks every texture in `common/alert_types/`, where
+the file is on disk. The fixed alerts' look is still to be seen in game (`docs/testing/top-bar-alerts-playtest.md`
+items 5, 6, 8 and 9).
 
 ## `start_privately_funded_building_construction` Takes a Literal Building and No Investor, and Queues Past the Engine's 1,000
 
@@ -6611,6 +6656,31 @@ compares a line's actor before its kind or a firm-only verb, or its target befor
 wrapper's `THIS` (§ "`change_appeasement`'s `appeasement_special_events_*` Factor Names the Event, Not the Sign")
 was the same error.
 
+Where both sides can hold either type, a test of one side's kind is not enough: tie the two in one condition, as
+`te_pa_ledger_add_replacing` does (`OR = { AND = { var:te_pa_l_akind ?= 2 scope:te_pa_l_actor = { te_pa_is_ma = yes } }
+AND = { NOT = { has_variable = te_pa_l_akind } scope:te_pa_l_actor = { te_pa_is_ma = no } } }`). `te_pa_cm_line_prev`
+tested the line's kind alone (firms' lines only), and once an organization's Campaign spent through the firms' path
+the spender was a political movement: 33 lines (`left was 'company', right was 'political_movement'`) in 18 game
+months of a played 2003 game, one for each firm's line of the same verb and known flag in the ledger at each line an
+organization's spend wrote (#2321). `pa_actor_reach.py`'s `ledger_pair_findings` fails on a ledger walk whose conditions before the comparison
+(its limit, and the `if`, `else_if` and `else` blocks around it) let a firm's line meet a movement actor or the reverse,
+taking the other side's kind from the kind table in `test_pa_actor_reach.py`.
+
+## `is_strongest_ig_in_government` Logs on a Group Outside Government: Test `is_in_government` First (Read in Game, 2026-12-02)
+
+`is_strongest_ig_in_government = yes` on an interest group that is not in government is not a quiet false: each
+evaluation logs `Error: is_strongest_ig_in_government trigger [ Scoped IG cannot be the strongest IG in government,
+because it is not in the government! ]`. Private Actors' AI posture for an organization (`te_pa_org_ai_posture` in
+`te_pa_osa_effects.txt`) asked it of the group the movement influences most, once an organization's turn, and logged
+nine lines in two game months of one session (2026-12-02), one for every organization whose group was out of
+government; a long run logs thousands. Put `is_in_government = yes` before it in the same scope (a limit stops at its
+first false line), as vanilla does wherever it asks (`any_interest_group = { is_in_government = yes
+is_strongest_ig_in_government = yes ... }` in `00_victoria_on_revolution_effects.txt` and `independence.txt`;
+`ig:ig_landowners ?= { is_in_government = yes ... }` in `06_economic_regeneration.txt`; a `trigger_if` on it in
+`02_vargas.txt`). The mod's other uses, the Cultural Hegemony triggers `ch_government_led_by_*`, already carry the guard.
+`test_pa_osa.py` (`test_the_strongest_is_asked_only_of_a_group_in_government`) fails on a use in `common/` or `events/`
+without it.
+
 ## A mesh's texture is found by file name anywhere under `gfx/models/`, so a mod texture needs a name vanilla doesn't use
 
 An `.asset`'s `texture_diffuse = "x.dds"` is not a path relative to the asset: vanilla's destroyer asset
@@ -6620,3 +6690,19 @@ flag and hull-damage textures bare, and gives each texture of its own a `te_` na
 can't be confused. `test_ship_models.py` checks that the mod's ship-model textures exist under those names and that
 each `meshsettings` name equals a sub-mesh of its `.mesh`; the pipeline is `docs/guides/ship_models.md` (#2228,
 2026-12-01).
+
+## In a script value, an `if` inside an `every_*` is typed at load against the scope outside the iterator: put the test in the iterator's `limit`
+
+`owner = { every_interest_group = { limit = { is_in_government = yes } if = { limit = { law_stance = { ... } } add = 2 }
+} }` in a script value logs `Inconsistent trigger scopes (country vs. character, interest_group, political_movement)` at
+each `law_stance` line on every launch: the load-time check types the iterator's own `limit` as the group (its
+`is_in_government`, an interest-group-only trigger, logs nothing) but the `if`'s limit as the country outside the
+iterator. The game evaluates it in the group all the same: in the owner's 2003.10.1 autosave five AI governments
+granted a Union's Demand with reason 5, which needs `te_pa_gen_od_gov_stance`, the value written that way, at 2 or more
+(#2298). So the line is noise, not a value reading 0; but write each branch as an iterator of its own with its test in
+the `limit` (`every_interest_group = { limit = { is_in_government = yes law_stance = { ... value > approve } } add =
+2 }`, a band each, made exclusive with `<=`/`>=`), as vanilla's `law_estimated_stall_chance` does. Vanilla's own `if`s
+inside a script value's iterator (`occupation_values.txt`, `01_power_bloc_values.txt`, `movement_values.txt`) log
+nothing because the iterator sits at the value's root or under a saved scope, whose type the check doesn't know, or the
+`if` tests something any scope takes (`exists`, `ROOT = { }`). The mod's `te_pa_fv_gov_top_hostile` is that unflagged
+shape too, and reads right.

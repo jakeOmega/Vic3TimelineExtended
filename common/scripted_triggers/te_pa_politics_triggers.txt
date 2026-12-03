@@ -236,13 +236,13 @@ te_pa_press_allowed = {
 	}
 }
 
-# It has a secret holding a press would keep out of the papers: a secret cartel, a captured regulator not yet
-# exposed, or secret campaign money still at risk.
+# It has a secret a press would keep out of the papers: an unproven cartel (the proof against it), a captured
+# regulator not yet exposed, or secret campaign money still at risk.
 te_pa_has_secret = {
 	OR = {
 		AND = {
 			te_pa_v_cartel > 0
-			var:te_pa_cartel_known ?= 0
+			NOT = { var:te_pa_cartel_proven ?= 1 }
 		}
 		AND = {
 			te_pa_v_reg > 0
@@ -475,7 +475,7 @@ te_pa_pt_ask_law = {
 	}
 }
 
-# The buyers' other petition (§ 6.3): a cartel the state knows of, lawful under the antitrust law in force and
+# The buyers' other petition (§ 6.3): a cartel, lawful under the antitrust law in force and
 # holding no charter, makes one of its inputs, so it can't be sued; the country could move to Antitrust Enforcement,
 # under which it would not be lawful, and is not enacting it already. scope:te_pa_firm is the buyer. pa5: and the law
 # has some backing, its chance to advance if enacted now above te_pa_law_pick_floor (te_pa_gen_antitrust_chance, read
@@ -489,7 +489,7 @@ te_pa_pt_ask_antitrust = {
 		any_in_list = {
 			variable = te_pa_cartels
 			te_pa_cartel_makes_buyer_input = yes
-			te_pa_holds_known_cartel = yes
+			te_pa_holds_cartel = yes
 			te_pa_cartel_lawful = yes
 			NOT = { has_variable = te_pa_charter }
 		}

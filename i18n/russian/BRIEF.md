@@ -187,6 +187,14 @@ The first run settled these mod words too, which are too short or too common for
 | Launch Credit (nuclear) | зачёт пуска: *пуск*, the missile-launch word, not *запуск* or *кредит* |
 | a world's room for Resort Colony levels | Место для курортных колоний |
 | a hybrid culture's name | the language word as a capitalized feminine adjective agreeing with *культура*, then the insert: «Бирманская $heritage_group_african$» |
+| Private Actors: a firm / its Funds, Standing, Connections / Favor | компания / Средства, Репутация, Связи / Расположение (the button that grants it reads «Поощрить») |
+| the government's posture toward a firm (Favored, Tolerated, Restrained) | позиция («Поощряется», «Допускается», «Ограничивается») |
+| a firm's holding / pledge / turn / the ledger | владение / обязательство / ход / книга учёта |
+| a firm's condition (Prospering, Failing) | «Процветает», «В упадке»; the reason is «Упадок». Not «терпит крах», which says the firm is collapsing |
+| Hold (a market-power factor) / the Oversight order / an organization's Sweep | «Доля» / «Надзор» / «Зачистка» |
+| a frontier (where trading posts stand) / a concession's host / Involvement in a region / to expel a concession | фронтир («на фронтире») / принимающая страна / Вовлечённость / изгнать (изгнание), not *выдворить* |
+| a movement organization's militancy | воинственность |
+| throughput | пропускная способность |
 
 Level and band names read as their labels do, quoted or agreeing with *уровень*: UN authority — Угасающий / Оспариваемый / Устоявшийся / Сильный / Надгосударственный; tradecraft — Необстрелянный / Новичок / Состоявшийся / Опытный / Ветеран; nuclear readiness — пониженная / обычная / усиленная; colonial stability — Упрочена / Стабильна / Напряжена / Рушится / Разваливается; UN standing — Образцовый / Уважаемый / Нейтральный / Плохой / Опозоренный; the UN authority pillars — Участие / Приверженность / Финансирование / Политика / Доверие / Результативность; seabed regimes — Открытый / Регулируемый / Схватка.
 

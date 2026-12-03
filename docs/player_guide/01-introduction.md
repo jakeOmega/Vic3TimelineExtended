@@ -390,8 +390,9 @@ Independence and its ceiling. The first names the strongest Forceful Legislation
 option open to you, which also depends on the authority you produce.
 
 Below them are five sections: Governance, Society, Economy, Science and Space,
-and International. Each starts with its scores, if it has any. Legislative
-Override Capacity's figure names every source on hover, and the lines on its bar
+and International, with GDP by Good after Economy. Each starts with its scores,
+if it has any. Legislative Override Capacity's figure names every source on
+hover, and the lines on its bar
 mark where Forceful Legislation's options open, at 0, 2 and 4. Once a United
 Nations exists, International starts with your place in it: a member, a
 permanent member, suspended, or outside. Once you have joined it adds your
@@ -409,6 +410,15 @@ demographic policies and the UN conventions you are bound by. A row
 appears once one of those permanent effects adds to it. A state, building or
 interest group row is what your country gives each of them; their own panels add
 their local sources.
+
+GDP by Good, after Economy, adds up the state panel's GDP hover over all your
+states: what a week's output of each good is worth across the country, largest
+first, with each good's share and a bar. Ten goods show; Show All lists the
+rest. It is counted once a month, and only for players' countries, so National
+Info shows it for another country only while a player holds it. Each state's
+output is valued at that state's price, so a figure can differ from the sum of
+the state hovers. The total is not a week's GDP: in a state's hover, too, the
+goods can add up to more than the state's part of GDP.
 
 Where These Come From, collapsed below the sections, lists the permanent effects
 themselves under the section whose systems granted them, and its heading gives

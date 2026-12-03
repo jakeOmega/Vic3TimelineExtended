@@ -866,10 +866,22 @@ def _sr_live(m: str, part: str) -> list[str]:
 # --- the full-screen frame ----------------------------------------------------
 
 CLEAR_OPEN = "[GetVariableSystem.Clear('com_open_window')]"
+# The _hide state is made instant (vanilla's fades the frame out over 0.2 s),
+# so Side Panel and closing the window both take the frame away at once. It was
+# first a fix for the flicker on the window's first opening (2026-12-02): the
+# frame sat in the window's root, which is hidden while the window is closed,
+# and a widget inside a hidden container is not read (gui_modding_guide.md
+# gotcha #56), so the frame was still at its default, shown, when the window
+# first opened. The instant hide did not cure it (owner, same day); the frame
+# now has a root of its own (te_systems_window_fullscreen in
+# gui/te_systems_window.gui) that carries the whole gate, the frame none, so the
+# frame shows and hides with its root. The instant hide stays, though with the
+# frame ungated it may never run.
 FRAME_CHANGES = [
     ("type fullscreen_block_window = widget {", "type te_fullscreen_block_window = widget {"),
     ('onclick = "[InformationPanelBar.OpenPreviousPanel]"', f'onclick = "{CLEAR_OPEN}"'),
     ('onclick = "[InformationPanelBar.ClosePanel]"', f'onclick = "{CLEAR_OPEN}"'),
+    ("\t\t\tduration = 0.2\n\t\t\tusing = Animation_Curve_Default\n", "\t\t\tduration = 0\n"),
 ]
 
 
@@ -908,7 +920,8 @@ def _block_end(text: str, open_brace: int, what: str) -> int:
 def fullscreen_frame() -> list[str]:
     """Vanilla's fullscreen_block_window under the mod's name, Back and Close
     clearing the window's open state: vanilla's call the information panel
-    bar, which a scripted widget isn't in (spec § 4.1). Each change must match
+    bar, which a scripted widget isn't in (spec § 4.1). Its _hide is instant
+    (FRAME_CHANGES says why). Each change must match
     exactly once, so a patch that moves them fails here. A line of vanilla's
     that holds only tabs is written empty, as scripts/format_paradox_tabs.py
     wants it (test_te_fullscreen_frame.py's diff allows for that)."""
@@ -925,7 +938,9 @@ def fullscreen_frame() -> list[str]:
     body = [(ln[1:] if ln.startswith("\t") else ln) if ln.strip() else "" for ln in frame.split("\n")]
     return ["### The full-screen frame: vanilla's fullscreen_block_window (copied from",
             "### test_fixtures/vanilla_gui/block_windows.gui), its type name, Back and Close",
-            "### changed. It fills the screen from its origin, as vanilla's full-screen",
+            "### changed, and its _hide instant, not a 0.2 s fade, so Side Panel and Close",
+            "### take it away at once (FRAME_CHANGES in the generator).",
+            "### It fills the screen from its origin, as vanilla's full-screen",
             "### panels do (ingame_hud.gui), its own top filler under the top bar."] + body
 
 

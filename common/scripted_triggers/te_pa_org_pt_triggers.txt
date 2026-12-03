@@ -1,0 +1,401 @@
+﻿# Private Actors organizations, slice A2b: an organization's petitions (the declared move's kind 7, "org", with its three
+# asks), its law pledge, the talks that Offer Terms opens, and Call Off the Strike (the organizations design § 10.2,
+# § 10.4, § 10.8, § 21.5, § 21.17). Values in te_pa_org_pt_values.txt, effects in te_pa_org_pt_effects.txt. Political
+# movement scope, an organization, unless a line says otherwise. Nothing here reads a culture, a religion, a homeland or
+# an acceptance (the identity bar, § 13.4 (b)): an organization asks for a law, for recognition or for terms.
+
+# ---------------------------------------------------------------------------
+# The petitions (§ 10.4): the kit and each ask's test, read by the turn's list (te_pa_orgv_try's V = demand, recog,
+# terms: the Demand and Recognition head their aims' lists, Terms ends Resistance's)
+# ---------------------------------------------------------------------------
+
+# The Demand and Recognition: Moderate and Militant (an ultimatum at Militant). Terms: Underground and Armed.
+te_pa_orgv_kit_demand = {
+	te_pa_osa_open_stage = yes
+}
+te_pa_orgv_kit_recog = {
+	te_pa_osa_open_stage = yes
+}
+te_pa_orgv_kit_terms = {
+	te_pa_osa_hidden_stage = yes
+}
+
+# Every petition: not frozen in its movement's uprising, its own wait after a petition refused or left unanswered over
+# (five years, te_pa_org_pt_again), no talks of its own running, and its country's one slot for a petition open (the
+# declared move's, shared with the firms: one thing at a time for the player, § 21.5).
+te_pa_org_pt_may = {
+	te_pa_org_frozen = no
+	te_pa_org_pt_v_again <= te_history_month_index
+	te_pa_org_talks_running = no
+	owner = { te_pa_move_slot_open = yes }
+}
+
+# The Demand (ask 1): its movement's most desired law, listed in ORG_DEMAND_LAWS (te_pa_org_demand, its number, written
+# at its turn), one its country could move to and is not enacting already; no pledge of the government's to it running;
+# not banned (a banned organization petitions for nothing but terms, § 8.5); and the country's five years between
+# petitions for a law over (te_pa_pt_law_gap_over: § 21.5, "the country-wide five-year wait between petitions for a law
+# binds a Demand too").
+te_pa_orgv_can_demand = {
+	te_pa_orgv_kit_demand = yes
+	NOT = { has_variable = te_pa_org_banned }
+	NOT = { has_variable = te_pa_org_pl_law }
+	has_variable = te_pa_org_demand
+	te_pa_gen_od_open = { VAR = te_pa_org_demand }
+	NOT = { te_pa_gen_od_enacting = { VAR = te_pa_org_demand } }
+	owner = { te_pa_pt_law_gap_over = yes }
+	te_pa_org_pt_may = yes
+}
+# Recognition (ask 2): a recognizable archetype (the Union, the National organization, the Reform league), open, not
+# recognized, not banned.
+te_pa_orgv_can_recog = {
+	te_pa_orgv_kit_recog = yes
+	te_pa_osa_recognizable = yes
+	NOT = { has_variable = te_pa_org_recog }
+	NOT = { has_variable = te_pa_org_banned }
+	te_pa_org_pt_may = yes
+}
+# Terms (ask 3): Underground or Armed, no amnesty's pledge running, and Offer Terms' two years since the last offer or
+# talks over (te_pa_osa_terms_waited: what it would be granted is the talks' settlement, which that wait spaces).
+te_pa_orgv_can_terms = {
+	te_pa_orgv_kit_terms = yes
+	te_pa_osa_pledge_running = no
+	te_pa_osa_terms_waited = yes
+	te_pa_org_pt_may = yes
+}
+
+# Country scope, te_pa_move_slot_open's line: no organization's petition holds the country's slot (always true in a
+# country with no organization, so the firms' slot reads as it did).
+te_pa_org_pt_none = {
+	NOT = { has_variable = te_pa_move_org }
+}
+
+# Its petition awaits its answer (the event's options and the box's buttons read it): an ask written and not yet answered,
+# the organization live.
+te_pa_org_pt_open = {
+	has_variable = te_pa_org_pt_ask
+	te_pa_osa_live = yes
+}
+# What it asks can still be given: the Demand's law is still one its country could move to and is not in force;
+# recognition, while it is open, recognizable, not banned and not recognized; terms, while it is Underground or Armed and
+# no amnesty's pledge runs. A grant that no longer can be is not offered (the event's Grant greys with its reason).
+te_pa_org_pt_grantable = {
+	OR = {
+		AND = {
+			var:te_pa_org_pt_ask ?= 1
+			te_pa_gen_od_open = { VAR = te_pa_org_pt_law }
+		}
+		AND = {
+			var:te_pa_org_pt_ask ?= 2
+			te_pa_osa_can_recognize = yes
+		}
+		AND = {
+			var:te_pa_org_pt_ask ?= 3
+			te_pa_osa_hidden_stage = yes
+			te_pa_osa_pledge_running = no
+		}
+	}
+}
+
+# Its petition's ask (te_pa_org_pt_ask, written at the declaration and kept through the answer) is A.
+te_pa_org_pt_ask_is = {
+	var:te_pa_org_pt_ask ?= $A$
+}
+
+# Country scope, the petition box's three buttons for an organization's petition (te_pa_osa_pt_<shape>_sgui): one of
+# this country's organizations has a petition under way. One custom_tooltip, so a greyed button says why. An answered
+# petition is cleared (te_pa_move_clear), so this is false at once and no petition is answered twice.
+te_pa_org_pt_answerable = {
+	custom_tooltip = {
+		text = te_pa_org_pt_answerable_tt
+		has_variable = te_pa_move_org
+		exists = var:te_pa_move_org
+		var:te_pa_move_org = {
+			te_pa_osa_is_org = yes
+			owner = root
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The law pledge (§ 10.4: a Demand granted is a promise recorded; nothing enacts the law)
+# ---------------------------------------------------------------------------
+
+# A pledge of the government's on its Demand's law runs.
+te_pa_org_pl_running = {
+	has_variable = te_pa_org_pl_law
+}
+# Its pledge was kept within te_pa_org_pl_kept_recent months: a line of te_pa_org_not_shut (the lockout's fade, the
+# owner's addition of 2026-12-02: "large Unions that are excluded from government and fail to get laws passed they want
+# for prolonged periods should probably also count as being shut out of power too, eventually"). Kept means the law is
+# in force: a law passed, which the owner's words count; a pledge merely given does not.
+te_pa_org_pl_kept_lately = {
+	te_pa_org_pl_v_kept > te_pa_org_pl_kept_since
+}
+
+# ---------------------------------------------------------------------------
+# The talks (§ 10.8): Offer Terms opens them; up to three asks, a round a month
+# ---------------------------------------------------------------------------
+
+# Talks run (te_pa_org_talks_round 1 to 3, set while they run).
+te_pa_org_talks_running = {
+	has_variable = te_pa_org_talks_round
+}
+# The government's round: talks run, the organization live, no answer of its own awaited (te_pa_org_talks_month unset).
+te_pa_org_talks_turn_ours = {
+	te_pa_org_talks_running = yes
+	te_pa_osa_live = yes
+	NOT = { has_variable = te_pa_org_talks_month }
+}
+# Its stated asks include ask A (1 its Demand, 2 recognition, 4 the ban lifted, 5 an amnesty for its convicted, 6 the
+# Restrained posture dropped: one numbering with the petitions' asks, 3 being a petition's Terms), te_pa_org_talks_a1 to
+# _a3; kept, where no counter in force dropped it (te_pa_org_talks_d1, _d2: the first and the second counter's).
+te_pa_org_talks_asks = {
+	OR = {
+		var:te_pa_org_talks_a1 ?= $A$
+		var:te_pa_org_talks_a2 ?= $A$
+		var:te_pa_org_talks_a3 ?= $A$
+	}
+}
+te_pa_org_talks_keeps = {
+	te_pa_org_talks_asks = { A = $A$ }
+	NOT = { var:te_pa_org_talks_d1 ?= $A$ }
+	NOT = { var:te_pa_org_talks_d2 ?= $A$ }
+}
+# The government may still counter (§ 10.8: at most two counters, in rounds one and two) by dropping ask A: it is kept,
+# and the talks are in the government's round (no answer of the organization's awaited, te_pa_org_talks_month unset).
+te_pa_org_talks_droppable = {
+	te_pa_org_talks_keeps = { A = $A$ }
+	NOT = { has_variable = te_pa_org_talks_d2 }
+	NOT = { has_variable = te_pa_org_talks_month }
+}
+# Its asks would leave it one kept after a counter: a counter never drops the last.
+te_pa_org_talks_counterable = {
+	OR = {
+		AND = {
+			has_variable = te_pa_org_talks_a2
+			NOT = { has_variable = te_pa_org_talks_d1 }
+		}
+		AND = {
+			has_variable = te_pa_org_talks_a3
+			NOT = { has_variable = te_pa_org_talks_d2 }
+		}
+	}
+}
+# An opposite side's organization has its group in government (§ 10.8: an AI government breaks off then): for the Union
+# and the Vanguard flavor, a Paramilitary's; for the Paramilitary, the Union's or a Vanguard flavor's (slice B1's sides,
+# te_pa_orgv_left and te_pa_orgv_right); the Legitimist has none.
+te_pa_org_talks_foe_governs = {
+	OR = {
+		AND = {
+			te_pa_orgv_left = yes
+			owner = {
+				any_political_movement = {
+					te_pa_osa_is_org = yes
+					has_variable = te_pa_stage
+					te_pa_orgv_right = yes
+					var:te_pa_ig_gov ?= 1
+				}
+			}
+		}
+		AND = {
+			te_pa_orgv_right = yes
+			owner = {
+				any_political_movement = {
+					te_pa_osa_is_org = yes
+					has_variable = te_pa_stage
+					te_pa_orgv_left = yes
+					var:te_pa_ig_gov ?= 1
+				}
+			}
+		}
+	}
+}
+# The counter's price can be paid in Favor (te_pa_org_talks_counter_fv); otherwise the counter lowers its acceptance
+# (te_pa_org_talks_pen_step).
+te_pa_org_talks_counter_paid = {
+	te_pa_v_fv >= te_pa_org_talks_counter_fv
+}
+# An AI government accepts its asks whole (§ 10.8's weights, mine in their figures): its Demand is not among them, or
+# it would keep the pledge (te_pa_gen_od_gov_keeps: a governing group above neutral on the law and none below, its
+# answer to a Demand's test); otherwise it counters once, dropping the Demand, where its Favor pays for it, and breaks
+# off where it cannot. A2b's review (the coordinator's decision): the builder's weight let one opposed governing group
+# through, so an AI government pledged a law it would seldom pass and broke the pledge; the AI keeps the pledges it
+# gives (A1's lesson).
+te_pa_org_talks_ai_accepts = {
+	OR = {
+		NOT = { te_pa_org_talks_keeps = { A = 1 } }
+		te_pa_gen_od_gov_keeps = { VAR = te_pa_org_demand }
+	}
+}
+# An AI government's answer to a petition pledges a law only where it would keep the pledge (A2b's review, the
+# coordinator's decision): a Demand's, the law it names; a Terms petition's, its Demand where the settlement would
+# pledge it (te_pa_org_tk_set's else branch: te_pa_org_talks_ask_demand above 0). One test for all three
+# (te_pa_gen_od_gov_keeps: a governing group above neutral on the law and none below). Recognition pledges nothing.
+te_pa_org_pt_ai_keeps = {
+	trigger_if = {
+		limit = { var:te_pa_org_pt_ask ?= 1 }
+		te_pa_gen_od_gov_keeps = { VAR = te_pa_org_pt_law }
+	}
+	trigger_else_if = {
+		limit = {
+			var:te_pa_org_pt_ask ?= 3
+			te_pa_org_talks_ask_demand > 0
+		}
+		te_pa_gen_od_gov_keeps = { VAR = te_pa_org_demand }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Call Off the Strike (§ 10.2): a request for Favor, the Union at Militant
+# ---------------------------------------------------------------------------
+
+# Its own strike runs, or vanilla's Strike entry does in its country.
+te_pa_ofv_strike_on = {
+	OR = {
+		te_pa_orgv_v_strike > te_history_month_index
+		owner ?= { has_journal_entry = je_strike }
+	}
+}
+# Once in twelve months (te_pa_org_calloff_month): a government cannot keep the Strike entry eased by asking again.
+te_pa_ofv_calloff_waited = {
+	te_pa_ofv_v_calloff <= te_pa_osa_since_12
+}
+te_pa_ofv_can_calloff = {
+	te_pa_osa_live = yes
+	te_pa_gen_org_arch = 1
+	te_pa_v_stage = 2
+	te_pa_ofv_strike_on = yes
+	te_pa_ofv_calloff_waited = yes
+	te_pa_ofv_affordable = { REQ = calloff }
+}
+# The button, by condition (country scope, scope:te_pa_row the row; te_pa_osa_row_is's form).
+te_pa_ofv_calloff_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_ofv_is_union TT = te_pa_ofv_union_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_militant TT = te_pa_ofv_militant_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_strike_on TT = te_pa_ofv_strike_on_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_calloff_waited TT = te_pa_ofv_calloff_waited_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_calloff TT = te_pa_ofv_afford_calloff_tt }
+}
+te_pa_ofv_is_union = {
+	te_pa_gen_org_arch = 1
+}
+te_pa_ofv_militant = {
+	te_pa_v_stage = 2
+}
+te_pa_ofv_affordable_calloff = {
+	te_pa_ofv_affordable = { REQ = calloff }
+}
+
+# ---------------------------------------------------------------------------
+# The shared requests (§ 10.2): Stand Down, Back This Law, Back the Groups in Government. Moderate and Militant (the
+# shared requests close Underground, § 8.2's table); a player's alone (§ 15 gives an AI government none of them).
+# ---------------------------------------------------------------------------
+
+# Its country is enacting a law (te_pa_fv_enacting_n, the law's table number; 0 for none or a law outside the table).
+te_pa_ofv_enacting = {
+	te_pa_fv_enacting_n > 0
+}
+# Its movement is against the law being enacted (A2b's review, the coordinator's decision: Stand Down is offered only
+# against such a law, as the firms' needs te_pa_fv_opposes). The stance its militancy's enacting term reads
+# (te_pa_ml_enacting_value).
+te_pa_ofv_opposes = {
+	owner = { enacting_any_law = yes }
+	law_enactment_stance = {
+		law = owner.currently_enacting_law.type
+		value < neutral
+	}
+}
+# It has stood down on the law its country is enacting now (Stand Down, or Back This Law, which stands down first): it
+# gives no campaign money for this enactment (te_pa_orgv_can_campaign). A mark from an enactment that has ended matches
+# nothing, and goes at the settlement (te_pa_ofv_settled) or its quarter.
+te_pa_ofv_stood_down = {
+	has_variable = te_pa_org_down_law
+	te_pa_ofv_enacting = yes
+	te_pa_ofv_v_down_law >= te_pa_fv_enacting_n
+	te_pa_ofv_v_down_law <= te_pa_fv_enacting_n
+}
+# It backs the law its country is enacting now at the government's request (Back This Law).
+te_pa_ofv_backs_law = {
+	has_variable = te_pa_org_back_law
+	te_pa_ofv_enacting = yes
+	te_pa_ofv_v_back_law >= te_pa_fv_enacting_n
+	te_pa_ofv_v_back_law <= te_pa_fv_enacting_n
+}
+# Its campaign money can go now: a full campaign's price in its Funds (te_pa_cm_cost_full_value), and some of it open
+# (no Publicly Funded Elections, and under Donation Limits room left in the year's cap) or, past Moderate, in secret
+# (te_pa_cm_hidden_value's rule, § 21.7).
+te_pa_ofv_money_goes = {
+	te_pa_v_funds >= te_pa_cm_cost_full_value
+	owner = { te_pa_private_ownership_ended = no }
+	OR = {
+		te_pa_v_stage >= 2
+		owner = {
+			te_pa_ef_public = no
+			te_pa_ef_limits = no
+		}
+		AND = {
+			owner = { te_pa_ef_limits = yes }
+			te_pa_cm_cap_room > 0
+		}
+	}
+}
+# Once a year (te_pa_org_gov_month), as the firms' Back the Groups in Government.
+te_pa_ofv_gov_waited = {
+	te_pa_ofv_v_gov <= te_pa_osa_since_12
+}
+te_pa_ofv_can_down = {
+	te_pa_osa_live = yes
+	te_pa_osa_open_stage = yes
+	te_pa_ofv_enacting = yes
+	te_pa_ofv_opposes = yes
+	te_pa_ofv_stood_down = no
+	te_pa_ofv_affordable = { REQ = down }
+}
+te_pa_ofv_can_back = {
+	te_pa_osa_live = yes
+	te_pa_osa_open_stage = yes
+	te_pa_ofv_enacting = yes
+	te_pa_ofv_backs_law = no
+	te_pa_ofv_affordable = { REQ = back }
+}
+te_pa_ofv_can_gov = {
+	te_pa_osa_live = yes
+	te_pa_osa_open_stage = yes
+	te_pa_ofv_gov_waited = yes
+	te_pa_ofv_money_goes = yes
+	te_pa_ofv_affordable = { REQ = gov }
+}
+# The buttons, by condition (country scope, scope:te_pa_row the row; te_pa_osa_row_is's form).
+te_pa_ofv_down_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_enacting TT = te_pa_ofv_enacting_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_opposes TT = te_pa_ofv_opposes_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_ofv_stood_down TT = te_pa_ofv_not_stood_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_down TT = te_pa_ofv_afford_down_tt }
+}
+te_pa_ofv_back_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_enacting TT = te_pa_ofv_enacting_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_ofv_backs_law TT = te_pa_ofv_not_backing_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_back TT = te_pa_ofv_afford_back_tt }
+}
+te_pa_ofv_gov_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_gov_waited TT = te_pa_ofv_gov_waited_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_money_goes TT = te_pa_ofv_money_goes_tt }
+	te_pa_osa_row_is = { IS = te_pa_ofv_affordable_gov TT = te_pa_ofv_afford_gov_tt }
+}
+te_pa_ofv_affordable_down = {
+	te_pa_ofv_affordable = { REQ = down }
+}
+te_pa_ofv_affordable_back = {
+	te_pa_ofv_affordable = { REQ = back }
+}
+te_pa_ofv_affordable_gov = {
+	te_pa_ofv_affordable = { REQ = gov }
+}
+

@@ -1,0 +1,444 @@
+﻿# Private Actors organizations, slice A2a: the Union's turn (its goal and its verb), its Drive, Strike and Boycott, the
+# firms' hooks into its record, and the rivals' keys for an organization's holdings (docs/superpowers/specs/
+# 2026-12-01-pa-organizations-design.md § 10.3, § 10.6, § 10.7, § 11.1, § 21.1, § 21.4, § 21.8, § 21.15, § 21.18).
+# Effects: te_pa_orgv_effects.txt; triggers: te_pa_orgv_triggers.txt. Every figure is a first guess, named here with the
+# design's section beside it so a play-test can move it; test_pa_orgv.py holds each to a Python model. Political
+# movement scope (an organization) unless a line says otherwise. Nothing here reads a culture, a religion, a homeland
+# or an acceptance (the identity bar, § 13.4 (b)): the Union's targets are a firm, a firm's holding and a state's
+# throughput.
+
+# ---------------------------------------------------------------------------
+# Readers (0 or -1000 while unset)
+# ---------------------------------------------------------------------------
+
+# Its month stamps (the record's, ORG_RECORD_A2 in private_actors_config.py): welfare's or arbitration's easing of
+# hardship (te_pa_org_mild_until), Keep the Peace's (te_pa_org_peace_until), its strike's end (te_pa_org_strike_until),
+# and a conviction's month (A1b's te_pa_org_convict_month).
+te_pa_orgv_v_mild = { value = -1000 if = { limit = { has_variable = te_pa_org_mild_until } value = var:te_pa_org_mild_until } }
+te_pa_orgv_v_peace = { value = -1000 if = { limit = { has_variable = te_pa_org_peace_until } value = var:te_pa_org_peace_until } }
+te_pa_orgv_v_strike = { value = -1000 if = { limit = { has_variable = te_pa_org_strike_until } value = var:te_pa_org_strike_until } }
+te_pa_orgv_v_convict = { value = -1000 if = { limit = { has_variable = te_pa_org_convict_month } value = var:te_pa_org_convict_month } }
+# Three years back (§ 10.6's Resistance: a case or a Sweep in three years), and an acquittal's immunity's end that
+# lies within three years of its verdict (A1b: immune for te_pa_osa_immune_months after it).
+te_pa_orgv_since_36 = { value = te_history_month_index subtract = 36 }
+te_pa_orgv_immune_recent = {
+	value = te_pa_orgv_since_36
+	add = te_pa_osa_immune_months
+}
+
+# ---------------------------------------------------------------------------
+# Reach (§ 21.1): its secret network's, as A1b's te_pa_org_reach_org is its open body's (strength / 50, 0.2 to 1.5)
+# ---------------------------------------------------------------------------
+
+te_pa_org_reach_cell = {
+	value = te_pa_v_cell
+	divide = te_pa_orgv_rally_reach_div
+	min = te_pa_orgv_rally_reach_min
+	max = te_pa_orgv_rally_reach_max
+}
+# The reach a verb is scaled by: its open body's at Moderate and Militant, its network's at Underground (§ 21.1: the
+# reach of cell scales a secret Strike and Drive).
+te_pa_orgv_reach_now = {
+	value = te_pa_org_reach_org
+	if = { limit = { te_pa_osa_hidden_stage = yes } value = te_pa_org_reach_cell }
+}
+
+# ---------------------------------------------------------------------------
+# The goals' pressures (§ 10.6), 0 to 100, codes 301 to 308 (te_pa_orgv_choose_goal)
+# ---------------------------------------------------------------------------
+
+# 301 The Demand (§ 10.6): 40 + activism (its movement's radicalism, 0 to 1) x 60 while its movement's most desired
+# law is one of ORG_DEMAND_LAWS (§ 21.5). Its first open verb is its petition (slice A2b's), then Campaign, then Rally.
+te_pa_p_o_demand_base = 40
+te_pa_p_o_demand_activism = 60
+te_pa_p_o_demand_value = {
+	value = 0
+	if = {
+		# Slice A2b (§ 21.5): its movement's most desired law is one of its archetype's list (ORG_DEMAND_LAWS); a Demand
+		# whose law is not listed scores 0, and the goal passes to the next.
+		limit = { te_pa_gen_od_law_n > 0 }
+		value = te_pa_p_o_demand_base
+		add = { value = te_pa_org_activism_value multiply = te_pa_p_o_demand_activism }
+	}
+	min = 0
+	max = te_pa_pressure_max
+}
+# 302 Recognition (§ 10.6): 50 while unrecognized, not banned, and its group out of government; an archetype that seeks
+# recognition only (the Union, the National organization, the Reform league: te_pa_osa_recognizable), never the
+# Vanguard or paramilitary (slice B1).
+te_pa_p_o_recog_pts = 50
+te_pa_p_o_recog_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_osa_recognizable = yes
+			NOT = { has_variable = te_pa_org_recog }
+			NOT = { has_variable = te_pa_org_banned }
+			NOT = { var:te_pa_ig_gov ?= 1 }
+		}
+		value = te_pa_p_o_recog_pts
+	}
+}
+# 303 Growth (§ 10.6): 60 x (1 - its floored holding's strength over its ceiling): its open body while open, else its
+# network (te_pa_org_h_floored); 0 where that ceiling is 0.
+te_pa_p_o_growth_pts = 60
+te_pa_p_o_growth_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_org_floored_org = yes
+			te_pa_org_ceiling_value > 0
+		}
+		value = 1
+		subtract = { value = te_pa_v_org divide = te_pa_org_ceiling_value }
+	}
+	else_if = {
+		limit = {
+			te_pa_org_floored_cell = yes
+			te_pa_cell_ceiling_value > 0
+		}
+		value = 1
+		subtract = { value = te_pa_v_cell divide = te_pa_cell_ceiling_value }
+	}
+	min = 0
+	max = 1
+	multiply = te_pa_p_o_growth_pts
+}
+# 304 Resistance (§ 10.6): banned 40, Restrained 15, a case or a Sweep in three years 20 (a case under way, a conviction
+# in the last three years or an acquittal whose immunity began in them; a Sweep under way or ended in them).
+te_pa_p_o_resist_banned = 40
+te_pa_p_o_resist_restrained = 15
+te_pa_p_o_resist_case = 20
+te_pa_p_o_resist_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_banned } add = te_pa_p_o_resist_banned }
+	if = { limit = { var:te_pa_posture ?= -1 } add = te_pa_p_o_resist_restrained }
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_org_case_end
+				te_pa_orgv_v_convict > te_pa_orgv_since_36
+				te_pa_osa_v_immune > te_pa_orgv_immune_recent
+				te_pa_osa_v_sweep > te_pa_orgv_since_36
+			}
+		}
+		add = te_pa_p_o_resist_case
+	}
+	max = te_pa_pressure_max
+}
+# 306 Labor's Share (§ 10.6, § 11.1): 10 a harsh company town at home (A1a's count, te_pa_org_harsh_towns), 20 while its
+# movement's most desired law is a labor law (one of the four groups the firms' labor pick reads, LABOR_LAW_GROUPS), 30
+# while vanilla's Strike entry runs; the Union's alone (0 for the Vanguard or paramilitary, slice B1).
+te_pa_p_o_share_town = 10
+te_pa_p_o_share_law = 20
+te_pa_p_o_share_strike = 30
+te_pa_p_o_share_value = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_org_arch = 1 }
+		value = te_pa_org_harsh_towns
+		multiply = te_pa_p_o_share_town
+		if = {
+			limit = { most_desired_law ?= { te_pa_orgv_labor_law = yes } }
+			add = te_pa_p_o_share_law
+		}
+		if = {
+			limit = { owner = { has_journal_entry = je_strike } }
+			add = te_pa_p_o_share_strike
+		}
+	}
+	min = 0
+	max = te_pa_pressure_max
+}
+# 305 Power (§ 10.6, slice B1): militancy / 1.5 at Underground and Armed, the Vanguard or paramilitary's alone (its
+# three flavors); 0 otherwise.
+te_pa_p_o_power_div = 1.5
+te_pa_p_o_power_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_gen_org_arch = 2
+			te_pa_osa_hidden_stage = yes
+		}
+		value = te_pa_v_mil
+		divide = te_pa_p_o_power_div
+	}
+	min = 0
+	max = te_pa_pressure_max
+}
+# 308 Defend Its Own (§ 10.6): half the opposite side's strongest open body or armed wing (scope:te_pa_orgv_foe, the
+# turn's pick, te_pa_orgv_tgt_foe: for the Union and the Vanguard flavor, an organization of the Paramilitary flavor; for
+# the Paramilitary, the Union or a Vanguard flavor's; none for the Legitimist, so 0).
+te_pa_p_o_defend_share = 0.5
+te_pa_orgv_fight_str = {
+	value = te_pa_v_org
+	if = { limit = { te_pa_v_arm > te_pa_v_org } value = te_pa_v_arm }
+}
+te_pa_p_o_defend_value = {
+	value = 0
+	scope:te_pa_orgv_foe ?= { add = te_pa_orgv_fight_str }
+	multiply = te_pa_p_o_defend_share
+	min = 0
+	max = te_pa_pressure_max
+}
+
+# The goals' weights (§ 21.4, § 15), 0.5 to 1.5 as a firm's: its voice's Boldness (te_pa_bold_t alone, the country's
+# swing apart) raises the Demand and Labor's Share, its Force Resistance, Power (slice B1) and Defend Its Own, and a
+# Restrained posture Resistance (first guesses, mine: half a weight an axis, half a weight for the posture).
+te_pa_w_o_bold = 0.5
+te_pa_w_o_force = 0.5
+te_pa_w_o_restrained = 0.5
+te_pa_w_o_demand_value = {
+	value = 1
+	add = { value = te_pa_v_bold_t multiply = te_pa_w_o_bold }
+	min = te_pa_weight_min
+	max = te_pa_weight_max
+}
+te_pa_w_o_recog_value = { value = 1 }
+te_pa_w_o_growth_value = { value = 1 }
+te_pa_w_o_resist_value = {
+	value = 1
+	add = { value = te_pa_v_force multiply = te_pa_w_o_force }
+	if = { limit = { var:te_pa_posture ?= -1 } add = te_pa_w_o_restrained }
+	min = te_pa_weight_min
+	max = te_pa_weight_max
+}
+te_pa_w_o_share_value = {
+	value = 1
+	add = { value = te_pa_v_bold_t multiply = te_pa_w_o_bold }
+	min = te_pa_weight_min
+	max = te_pa_weight_max
+}
+te_pa_w_o_power_value = {
+	value = 1
+	add = { value = te_pa_v_force multiply = te_pa_w_o_force }
+	min = te_pa_weight_min
+	max = te_pa_weight_max
+}
+te_pa_w_o_defend_value = {
+	value = 1
+	add = { value = te_pa_v_force multiply = te_pa_w_o_force }
+	min = te_pa_weight_min
+	max = te_pa_weight_max
+}
+
+# ---------------------------------------------------------------------------
+# The verbs' sizes and prices (§ 10.3, § 21.1, § 21.8)
+# ---------------------------------------------------------------------------
+
+# Each paid verb's price: a quarter's dues (§ 10.3 gives a quarter's for Strike; Drive's and Boycott's the same, mine).
+te_pa_orgv_price_share = 0.25
+te_pa_orgv_price_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_orgv_price_share
+}
+# Drive (§ 21.8): rivals' pressure 10 on the town, times its reach (§ 21.1).
+te_pa_orgv_drive_step = 10
+te_pa_orgv_drive_step_value = {
+	value = te_pa_orgv_drive_step
+	multiply = te_pa_orgv_reach_now
+}
+# Strike (§ 10.3): six months at the firm's seat; Labor Peace +20 and te_pa_org_strike (building_throughput_add -0.05)
+# at its reach, the town pressed by Drive's step.
+te_pa_orgv_strike_months = 6
+te_pa_orgv_strike_labor = 20
+te_pa_orgv_strike_end = {
+	value = te_history_month_index
+	add = te_pa_orgv_strike_months
+}
+te_pa_orgv_strike_pts_value = {
+	value = te_pa_orgv_strike_labor
+	multiply = te_pa_orgv_reach_now
+}
+# Boycott (§ 10.3): the firm's Standing -5 and Connections -5, times its open body's reach (Militant only).
+te_pa_orgv_boycott_cut = 5
+te_pa_orgv_boycott_step_value = {
+	value = te_pa_orgv_boycott_cut
+	multiply = te_pa_org_reach_org
+}
+
+# Company scope, the target firm (scope:te_pa_orgv_mv the organization, whose te_pa_orgv_step the verb staged): the
+# rivals' writer's change (te_pa_rv_set's TO), and Boycott's Standing and Connections after it.
+te_pa_orgv_rv_after_step = {
+	value = te_pa_rv_v_old
+	add = scope:te_pa_orgv_mv.var:te_pa_orgv_step
+	max = te_pa_rv_cap
+	min = 0
+}
+te_pa_orgv_stand_after_boycott = {
+	value = te_pa_v_stand
+	subtract = scope:te_pa_orgv_mv.var:te_pa_orgv_step
+	min = 0
+	max = 100
+}
+te_pa_orgv_conn_after_boycott = {
+	value = te_pa_v_conn
+	subtract = scope:te_pa_orgv_mv.var:te_pa_orgv_step
+	min = 0
+	max = 100
+}
+
+# State scope, a firm's seat: the strike's term in its firms' Labor Peace (te_pa_p_labor_value reads it through
+# te_pa_p_labor_org_strike) while its mark runs; 0 with none (every state on main: nothing writes the mark there).
+te_pa_orgv_st_strike_term = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_st_strike_until
+			has_variable = te_pa_st_strike_pts
+			var:te_pa_st_strike_until > te_history_month_index
+		}
+		value = var:te_pa_st_strike_pts
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The firms' hooks (§ 11.1, § 21.8, § 21.15): what each does to the Union
+# ---------------------------------------------------------------------------
+
+# Welfare (§ 11.1, § 21.15; a firm's, or arbitration's, which pays it): hardship -2 for a year.
+te_pa_orgv_mild_months = 12
+te_pa_orgv_mild_end = {
+	value = te_history_month_index
+	add = te_pa_orgv_mild_months
+}
+# Strikebreaking, open or secret: rivals' pressure 5 on its floored holding (§ 21.8: not the firm's one attack a year),
+# outrage +5.
+te_pa_orgv_sb_step = 5
+te_pa_orgv_sb_outrage = 5
+te_pa_orgv_rv_after_sb = {
+	value = te_pa_rv_v_old
+	add = te_pa_orgv_sb_step
+	max = te_pa_rv_cap
+	min = 0
+}
+# Bloodshed (§ 11.1, § 21.15): Grievance +2, outrage +10.
+te_pa_orgv_blood_griev = 2
+te_pa_orgv_blood_outrage = 10
+# Send Troops (§ 11.1, § 21.15): Grievance +1, the fading part of repress +5 (A1b's te_pa_org_repress_pts, fading 5 a year), Favor -5.
+te_pa_orgv_troops_griev = 1
+te_pa_orgv_troops_repress = 5
+te_pa_orgv_troops_fv = 5
+te_pa_fv_by_otroops = { value = te_pa_orgv_troops_fv multiply = -1 }
+# Arbitrate, Break the Town, Keep the Peace asked of a firm, a labor case won by the government (§ 11.1, § 21.15):
+# Favor +5 each, each kind once in twelve months (te_pa_orgv_hit_favor, A2a's review).
+te_pa_orgv_hit_fv = 5
+# The Grievance bloodshed and Send Troops may add in a window of twelve months, together (§ 8.1, § 21.15;
+# te_pa_orgv_griev_violence; the owner's rule of 2026-12-02, the coordinator's first guess): three points, eighteen of
+# militancy.
+te_pa_orgv_vgr_cap = 3
+# What is left of it in the window running (te_pa_org_vgr_pts, the points taken; 0 in a window just opened).
+te_pa_orgv_vgr_room = {
+	value = te_pa_orgv_vgr_cap
+	if = { limit = { has_variable = te_pa_org_vgr_pts } subtract = var:te_pa_org_vgr_pts }
+	min = 0
+}
+# Its outrage after a harm (held to A1a's 30, § 21.15).
+te_pa_orgv_outrage_after_sb = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_orgv_sb_outrage
+	max = te_pa_org_outrage_max
+}
+te_pa_orgv_outrage_after_blood = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_orgv_blood_outrage
+	max = te_pa_org_outrage_max
+}
+te_pa_orgv_repress_after_troops = {
+	value = te_pa_osa_v_repress_pts
+	add = te_pa_orgv_troops_repress
+}
+# Hardship's easings (§ 21.15): -2 for a year after welfare or arbitration, -2 while Keep the Peace runs (A1a's term
+# reads them, te_pa_ml_hardship_value).
+te_pa_ml_hardship_ease = 2
+
+# ---------------------------------------------------------------------------
+# The rivals' keys for an organization's holdings (§ 21.8): org and cell, the firms' four's shape (te_pa_rivals_values.txt)
+# ---------------------------------------------------------------------------
+
+te_pa_rv_v_org = { value = 0 if = { limit = { has_variable = te_pa_rv_org } value = var:te_pa_rv_org } }
+te_pa_rv_v_cell = { value = 0 if = { limit = { has_variable = te_pa_rv_cell } value = var:te_pa_rv_cell } }
+te_pa_rv_reach_org = { value = te_pa_org_ceiling_bare subtract = te_pa_rv_floor min = 0 max = te_pa_rv_cap }
+te_pa_rv_reach_cell = { value = te_pa_cell_ceiling_bare subtract = te_pa_rv_floor min = 0 max = te_pa_rv_cap }
+te_pa_rv_cut_org = { value = te_pa_rv_v_org max = te_pa_rv_reach_org min = 0 }
+te_pa_rv_cut_cell = { value = te_pa_rv_v_cell max = te_pa_rv_reach_cell min = 0 }
+
+# ---------------------------------------------------------------------------
+# The org_strike_seat self-check (te_pa_orgv_selfcheck_strike): company scope, the struck firm
+# ---------------------------------------------------------------------------
+# Each reads a saved scope (te_pa_orgv_mv, te_pa_orgv_sc_before), so only an effect reads them right: the check's line
+# prints them staged in globals, as a debug_log's ScriptValue sees no saved scope (#2300).
+
+# The strike's term as the firm's Labor Peace should take it: the points the strike staged on the organization
+# (te_pa_orgv_pts, still set when the check runs) times the staff band and the labor factor (te_pa_p_labor_value's
+# multipliers, which follow the strike's add). Read from the strike itself, not through the seat, so a seat read that
+# sees no mark makes the rise 0 against an expectation above 0 (BROKEN), rather than both 0 and the check never judged.
+te_pa_orgv_sc_expected = {
+	value = 0
+	scope:te_pa_orgv_mv ?= { add = var:te_pa_orgv_pts }
+	multiply = te_pa_p_labor_staff_factor
+	multiply = te_pa_p_labor_factor
+}
+# Its Labor Peace now less what it read before the mark (scope:te_pa_orgv_sc_before, a saved value: the check writes
+# nothing on the firm).
+te_pa_orgv_sc_rise = {
+	value = te_pa_p_labor_value
+	subtract = scope:te_pa_orgv_sc_before
+}
+te_pa_orgv_sc_gap = {
+	value = te_pa_orgv_sc_rise
+	subtract = te_pa_orgv_sc_expected
+}
+
+# ---------------------------------------------------------------------------
+# Slice A2b: the Union's two armed verbs (§ 10.3, § 21.1: the armed wing's reach scales both)
+# ---------------------------------------------------------------------------
+
+# Its armed wing's reach (strength / 50, 0.2 to 1.5), as its open body's and its network's.
+te_pa_org_reach_arm = {
+	value = te_pa_v_arm
+	divide = te_pa_orgv_rally_reach_div
+	min = te_pa_orgv_rally_reach_min
+	max = te_pa_orgv_rally_reach_max
+}
+# Readers (-1000 while unset): its last attempt on a life.
+te_pa_orgv_v_assn = { value = -1000 if = { limit = { has_variable = te_pa_org_assn_month } value = var:te_pa_org_assn_month } }
+
+# Sabotage (§ 10.3): the firm's strongest holding (its works: cartel, regulatory capture, press, company town,
+# laboratory; not its foundation, a charity whose state it writes) -15 times the wing's reach, never below 1 (the
+# holding is damaged, not taken: one at 0 could not be bought again, § 21.1), and te_pa_org_sabotaged at its seat for a
+# year (building_throughput_add -0.10 at the wing's reach: a timed modifier, its 365 days a literal, one copy, removed
+# before it is added again, te_pa_orgv_sabot_mark); a quarter's dues, secret.
+te_pa_orgv_sabot_cut = 15
+te_pa_orgv_sabot_floor = 1
+te_pa_orgv_sabot_cut_value = {
+	value = te_pa_orgv_sabot_cut
+	multiply = te_pa_org_reach_arm
+}
+# Assassinate (§ 10.3): once in five years, its own roll 10% at a turn where it is open; the attempt's chance 50, less
+# 5 a level of the Ministry of Home Affairs and 15 under Secret Police or a variant, times the wing's reach, 0 to 95.
+te_pa_orgv_assn_years_months = 60
+te_pa_orgv_assn_since = {
+	value = te_history_month_index
+	subtract = te_pa_orgv_assn_years_months
+}
+te_pa_orgv_assn_roll = 10
+te_pa_orgv_assn_base = 50
+te_pa_orgv_assn_home_affairs = 5
+te_pa_orgv_assn_police = 15
+te_pa_orgv_assn_max = 95
+te_pa_orgv_assn_chance = {
+	value = te_pa_orgv_assn_base
+	owner ?= {
+		subtract = { value = te_pa_org_home_affairs_level multiply = te_pa_orgv_assn_home_affairs }
+		if = {
+			limit = { te_pa_orgv_secret_police = yes }
+			subtract = te_pa_orgv_assn_police
+		}
+	}
+	min = 0
+	multiply = te_pa_org_reach_arm
+	max = te_pa_orgv_assn_max
+	round = yes
+}
+
