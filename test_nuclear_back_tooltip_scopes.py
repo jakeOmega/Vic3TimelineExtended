@@ -153,9 +153,29 @@ class TestBackGate(unittest.TestCase):
         # in the tooltip: each reaches the issuer as the target's opponent.
         for needle in ("NOT = { $TARGET$ = { var:nd_crisis_opponent ?= $BACKER$ } }",
                        "var:nd_crisis_opponent ?= { has_war_with = $BACKER$ }",
-                       "var:nd_crisis_opponent ?= { is_diplomatic_play_enemy_of = $BACKER$ }",
-                       "NOT = { var:nd_backing_withdrawn_id = $TARGET$.var:nd_crisis_opponent.var:nd_crisis_id }"):
+                       "var:nd_crisis_opponent ?= { is_diplomatic_play_enemy_of = $BACKER$ }"):
             self.assertIn(needle, self.body)
+
+    def test_withdrawn_line_reads_the_targets_own_id(self):
+        # The crisis's id from the target's record, which the crisis line
+        # holds equal to the issuer's. Through the issuer, the panel's
+        # $TARGET$ (itself scope:x.var:y) would make a chain of three var:
+        # links, which nothing in the mod or the base game uses.
+        self.assertIn("NOT = { var:nd_backing_withdrawn_id = $TARGET$.var:nd_crisis_id }", self.body)
+        self.assertNotRegex(self.body, r"\$TARGET\$\.var:\w+\.var:")
+
+    def test_every_clause_is_a_custom_tooltip(self):
+        # A bare clause would be drawn with the engine's own text and read
+        # line by line, where a sibling guard does not hold.
+        children = []
+        depth = 0  # block() gives the body without its outer braces
+        for line in strip_comments(self.body).splitlines():
+            stripped = line.strip()
+            if depth == 0 and stripped:
+                children.append(stripped.split()[0])
+            depth += line.count("{") - line.count("}")
+        self.assertGreaterEqual(len(children), 9, children)
+        self.assertEqual(set(children), {"custom_tooltip"}, children)
 
     def test_crisis_line_reads_the_pair_from_the_target(self):
         clause = self.body[self.body.index("text = nd_tt_back_crisis_running"):]

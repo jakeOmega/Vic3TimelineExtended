@@ -2353,15 +2353,18 @@ nd_can_back_crisis = {
 		NOT = { $TARGET$ = { var:nd_crisis_opponent ?= { is_diplomatic_play_enemy_of = $BACKER$ } } }
 	}
 	# Withdrawn from this crisis already: no second backing (design §4; a
-	# free toggle would be micromanagement).
+	# free toggle would be micromanagement). The id is read from the target's
+	# own record, which the crisis line holds equal to the issuer's: through
+	# the issuer, the panel's target argument would make a chain of three
+	# var: links, a form nothing in the mod or the base game uses.
 	custom_tooltip = {
 		text = nd_tt_back_not_withdrawn
 		trigger_if = {
 			limit = {
 				has_variable = nd_backing_withdrawn_id
-				$TARGET$ = { var:nd_crisis_opponent ?= { has_variable = nd_crisis_id } }
+				$TARGET$ = { has_variable = nd_crisis_id }
 			}
-			NOT = { var:nd_backing_withdrawn_id = $TARGET$.var:nd_crisis_opponent.var:nd_crisis_id }
+			NOT = { var:nd_backing_withdrawn_id = $TARGET$.var:nd_crisis_id }
 		}
 	}
 }
