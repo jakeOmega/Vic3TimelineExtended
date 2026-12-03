@@ -932,7 +932,7 @@ nd_world_crisis_back_sgui = {
 			always = yes
 		}
 		trigger_else = {
-			nd_can_back_crisis = { TARGET = scope:nd_wc_row_issuer.var:nd_crisis_opponent }
+			nd_can_back_crisis = { TARGET = scope:nd_wc_row_issuer.var:nd_crisis_opponent BACKER = ROOT }
 		}
 	}
 	ai_is_valid = { always = no }
