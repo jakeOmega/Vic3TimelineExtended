@@ -7128,11 +7128,13 @@ types space_race_widget_types
 	### page alone, the card's orders line being full): one button reading
 	### "Pursue: On" or "Pursue: Off", a click the other, as Space Command's
 	### Auto-launch reads its setting. Under the stances, in their first column
-	### and at their width (te_sr_stance_choice's 180).
+	### and at their width (te_sr_stance_choice's 180). Flowed, not anchored:
+	### the stances' column is a vertical flowcontainer, where a vcenter anchor
+	### drew it 15 below its place, over the Destination row (play-test,
+	### 2026-12-03; gui_modding_guide.md gotcha #52).
 	type te_sr_pursue_toggle = button {
 		using = default_button_action
 		size = { 180 26 }
-		parentanchor = vcenter
 		block "pt_button" {}
 
 		textbox = {

@@ -310,6 +310,9 @@ class SlotsTest(unittest.TestCase):
         width = int(re.search(r"size = \{ (\d+) 26 \}", toggle).group(1))
         choice = int(re.search(r"size = \{ (\d+) 26 \}", _type_body(self.gui, "te_sr_stance_choice")).group(1))
         self.assertEqual(width, choice)
+        # Flowed in the stances' vertical column, not anchored: its vcenter drew it over the
+        # Destination row (play-test, 2026-12-03; gui_modding_guide.md gotcha #52).
+        self.assertNotIn("parentanchor", toggle.split("textbox = {")[0])
         page = self.page_type
         self.assertEqual(page.count("te_sr_pursue_toggle = {"), 1)
         # After the four stances, in their column beside the Battle caption.
