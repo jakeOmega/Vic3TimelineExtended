@@ -148,9 +148,10 @@ te_pa_orgv_do_expropriate = {
 # Attack and Sabotage of infrastructure (§ 10.3, § 21.18): a state's mark for a year
 # ---------------------------------------------------------------------------
 
-# Attack: the incorporated state with most turmoil takes te_pa_org_attacked for a year at the armed wing's reach (tax
-# collection -15%, construction -10%: te_pa_orgv_mark), the attack's month for the Political Violence term (§ 9.1), a
-# quarter's dues, secret; its line (419 with its wing known, 420 with its author unknown) and a notice.
+# Attack: the incorporated state with most turmoil (the National organization's: one of its states, slice C) takes
+# te_pa_org_attacked for a year at the armed wing's reach (tax collection -15%, construction -10%: te_pa_orgv_mark), the
+# attack's month for the Political Violence term (§ 9.1), a quarter's dues, secret; its line (419 with its wing known,
+# 420 with its author unknown) and a notice.
 te_pa_orgv_do_attack = {
 	te_pa_orgv_hit_state = { M = attacked OPEN = 419 SECRET = 420 KNOWN = te_pa_org_attack_known UNKNOWN = te_pa_org_attack_unknown }
 }
@@ -160,15 +161,23 @@ te_pa_orgv_do_sabotage_infra = {
 	te_pa_orgv_hit_state = { M = sabotaged_infra OPEN = 421 SECRET = 422 KNOWN = te_pa_org_infra_known UNKNOWN = te_pa_org_infra_unknown }
 }
 # The shared body: the target state (scope:te_pa_orgv_st_tgt), the spend, the mark, the stamp, the line and the notice.
+# The National organization's target is among its states, one not under the mark already (slice C, § 21.10:
+# te_pa_orgv_c_pick); every other archetype's the incorporated state with most turmoil (§ 21.18).
 te_pa_orgv_hit_state = {
 	clear_saved_scope = te_pa_orgv_st_tgt
-	owner = {
-		ordered_scope_state = {
-			limit = { is_incorporated = yes }
-			order_by = te_pa_orgv_st_turmoil
-			position = 0
-			check_range_bounds = no
-			save_scope_as = te_pa_orgv_st_tgt
+	if = {
+		limit = { te_pa_gen_org_arch = 3 }
+		te_pa_orgv_c_pick = { V = $M$ }
+	}
+	else = {
+		owner = {
+			ordered_scope_state = {
+				limit = { is_incorporated = yes }
+				order_by = te_pa_orgv_st_turmoil
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_orgv_st_tgt
+			}
 		}
 	}
 	if = {

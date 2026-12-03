@@ -27711,6 +27711,9 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_march_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_revulsion_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_anger_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_disobey_month } add = 1 }
+	if = { limit = { has_variable = te_pa_org_parallel_until } add = 1 }
+	if = { limit = { has_variable = te_pa_org_parallel_at } add = 1 }
 }
 
 # Scope: a political movement. Its organization's archetype (the organizations design § 7.2,
@@ -27723,6 +27726,17 @@ te_pa_gen_org_arch = {
 	else_if = { limit = { OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_communist is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_fascist is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_socialist is_political_movement_type = movement_tokugawa_loyalist } } value = 2 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_religious_minority is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_yugoslav_national } } value = 3 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_civil_rights is_political_movement_type = movement_corporatist is_political_movement_type = movement_environmental is_political_movement_type = movement_feminist is_political_movement_type = movement_land_reform is_political_movement_type = movement_liberal is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_positivist is_political_movement_type = movement_radical is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 4 }
+}
+
+# Scope: a political movement. Whom its organization speaks for (the organizations design § 21.10, slice C): 1
+# a people, its movement's own culture (a type whose definition picks a culture for each movement); 2 a faith,
+# its movement's own religion (one that picks a religion); 0 a cause (every other type: the pan-national
+# types, the Cossacks and every ideological type). A National organization's states and its name's [Who]
+# follow it. Read off the parsed types (Plan.ma_people), never a hand list.
+te_pa_gen_org_people = {
+	value = 0
+	if = { limit = { OR = { is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_slave_revolt } } value = 1 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_religious_majority is_political_movement_type = movement_religious_minority } } value = 2 }
 }
 
 # Scope: a political movement. The flavor of its Vanguard or paramilitary (§ 7.2, ORG_FLAVOR_N): 1 the
@@ -27966,6 +27980,13 @@ te_pa_gen_od_law_n = {
 		else_if = { limit = { this = law_type:law_secret_police } add = 111 }
 		else_if = { limit = { this = law_type:law_jeune_ecole } add = 112 }
 		else_if = { limit = { this = law_type:law_isolationism } add = 113 }
+		else_if = { limit = { this = law_type:law_peasant_proprietorship } add = 114 }
+		else_if = { limit = { this = law_type:law_collectivized_agriculture } add = 115 }
+		else_if = { limit = { this = law_type:law_ministry_of_religion } add = 116 }
+		else_if = { limit = { this = law_type:law_free_testation } add = 117 }
+		else_if = { limit = { this = law_type:law_national_guard } add = 118 }
+		else_if = { limit = { this = law_type:law_guaranteed_liberties } add = 119 }
+		else_if = { limit = { this = law_type:law_public_schools } add = 120 }
 	}
 }
 
@@ -31928,6 +31949,251 @@ te_pa_gen_od_gov_stance = {
 					is_in_government = yes
 					law_stance = { law = law_type:law_isolationism value < neutral }
 					law_stance = { law = law_type:law_isolationism value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 114 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_peasant_proprietorship value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_peasant_proprietorship value > neutral }
+					law_stance = { law = law_type:law_peasant_proprietorship value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_peasant_proprietorship value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_peasant_proprietorship value < neutral }
+					law_stance = { law = law_type:law_peasant_proprietorship value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 115 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_collectivized_agriculture value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_collectivized_agriculture value > neutral }
+					law_stance = { law = law_type:law_collectivized_agriculture value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_collectivized_agriculture value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_collectivized_agriculture value < neutral }
+					law_stance = { law = law_type:law_collectivized_agriculture value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 116 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_ministry_of_religion value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_ministry_of_religion value > neutral }
+					law_stance = { law = law_type:law_ministry_of_religion value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_ministry_of_religion value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_ministry_of_religion value < neutral }
+					law_stance = { law = law_type:law_ministry_of_religion value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 117 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_free_testation value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_free_testation value > neutral }
+					law_stance = { law = law_type:law_free_testation value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_free_testation value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_free_testation value < neutral }
+					law_stance = { law = law_type:law_free_testation value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 118 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_guard value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_guard value > neutral }
+					law_stance = { law = law_type:law_national_guard value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_guard value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_guard value < neutral }
+					law_stance = { law = law_type:law_national_guard value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 119 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_guaranteed_liberties value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_guaranteed_liberties value > neutral }
+					law_stance = { law = law_type:law_guaranteed_liberties value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_guaranteed_liberties value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_guaranteed_liberties value < neutral }
+					law_stance = { law = law_type:law_guaranteed_liberties value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 120 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_public_schools value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_public_schools value > neutral }
+					law_stance = { law = law_type:law_public_schools value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_public_schools value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_public_schools value < neutral }
+					law_stance = { law = law_type:law_public_schools value >= disapprove }
 				}
 				add = -1
 			}

@@ -103,8 +103,17 @@ EXTERNAL_ENTRIES = {"te_pa_clear_before_removal": "company", "te_pa_repair_after
 # whose DO runs in the country's scope (the mirror's clear, a revolution's restore) and holds no actor, so no company
 # can be THIS there; and the trigger whether the host can hold anything (te_pa_gen_ma_any_hosted, S4's review: the
 # debug switch's compare, or always), which reads no actor, before ma_revolution's BROKEN line in the civil war's
-# repair. The firm-side check (firm_side_findings) passes a call to one of these from a country's scope.
-COUNTRY_MA_ENTRIES = {"te_pa_gen_ma_each_type", "te_pa_gen_ma_any_hosted"}
+# repair. The firm-side check (firm_side_findings) passes a call to one of these from a country's scope. Organizations
+# C's identity slots (the organizations design § 14, te_pa_org_slot_effects.txt) add the country's own: the loop over
+# the slots (te_pa_gen_ma_each_slot, whose DO runs in the country's scope or in a movement's walked from it), the
+# trigger whether the host holds a slot type (te_pa_gen_ma_any_slot_hosted, a constant or the debug switch), the
+# mirror's whole removal for a key (te_pa_gen_ma_mirror_drop, the country's variables), and the debug switch itself; and,
+# by COUNTRY_MA_PATTERN, the per-key triggers that read only the country's variables: whether a key's type is still
+# listed (te_pa_gen_ma_listed_<key>: a slot's te_pa_mai<n>_type) and whether it won the revolution
+# (te_pa_gen_ma_won_<key>: var:te_cw_type, and a slot's type).
+COUNTRY_MA_ENTRIES = {"te_pa_gen_ma_each_type", "te_pa_gen_ma_any_hosted", "te_pa_gen_ma_each_slot",
+                      "te_pa_gen_ma_any_slot_hosted", "te_pa_gen_ma_mirror_drop", "te_pa_ma_debug_on"}
+COUNTRY_MA_PATTERN = re.compile(r"^te_pa_gen_ma_(?:listed|won)_\w+$")
 # The helpers a definition removes a variable through: a removal there counts as the caller's (the staged rule).
 DROP_HELPERS = {"te_pa_drop"}
 
@@ -1479,7 +1488,7 @@ class _CallSpy(Reach):
         self.calls_into_ma: list = []
 
     def call(self, name, scope, args, chain):
-        if name in COUNTRY_MA_ENTRIES and scope == "country":
+        if (name in COUNTRY_MA_ENTRIES or COUNTRY_MA_PATTERN.match(name)) and scope == "country":
             return
         if name.startswith(MA_PREFIXES) and scope not in (MOVEMENT,):
             self.calls_into_ma.append(Finding("firm_enters_ma", name, chain[-1], tuple(chain) + (name,),

@@ -800,6 +800,11 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 368 }
 		localization_key = te_pa_ledger_verb_368
 	}
+	# Slice C's identity slots (te_pa_org_slot_effects.txt): a larger movement of its kind took its slot.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 369 }
+		localization_key = te_pa_ledger_verb_369
+	}
 	text = {
 		trigger = { var:te_pa_l_verb ?= 370 }
 		localization_key = te_pa_ledger_verb_370
@@ -1064,6 +1069,38 @@ te_pa_ledger_line = {
 	text = {
 		trigger = { var:te_pa_l_verb ?= 435 }
 		localization_key = te_pa_ledger_verb_435
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 436 }
+		localization_key = te_pa_ledger_verb_436
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 437 }
+		localization_key = te_pa_ledger_verb_437
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 438 }
+		localization_key = te_pa_ledger_verb_438
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 439 }
+		localization_key = te_pa_ledger_verb_439
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 440 }
+		localization_key = te_pa_ledger_verb_440
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 441 }
+		localization_key = te_pa_ledger_verb_441
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 442 }
+		localization_key = te_pa_ledger_verb_442
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 443 }
+		localization_key = te_pa_ledger_verb_443
 	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
@@ -4923,6 +4960,10 @@ te_pa_org_goal_c = {
 	text = {
 		trigger = { var:te_pa_r_ogoal ?= 306 }
 		localization_key = te_pa_org_goal_306
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 307 }
+		localization_key = te_pa_org_goal_307
 	}
 	text = {
 		localization_key = te_pa_org_goal_308

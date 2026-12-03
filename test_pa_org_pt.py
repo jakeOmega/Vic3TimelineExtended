@@ -856,7 +856,10 @@ class ReviewTest(unittest.TestCase):
         # a labor movement below the founding floor in a country that never had a Union reads one or two fields a
         # month, not the mirror's 340
         attach = one_line("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_attach")
-        self.assertTrue(attach.strip().startswith("te_pa_gen_ma_type_do = { DO = te_pa_ma_mirror_read_held }"))
+        # (slice C: after a slot type's find of its identity slot, whose mirror the read then reads)
+        self.assertTrue(attach.strip().startswith(
+            "if = { limit = { te_pa_gen_ma_slot_type = yes } te_pa_gen_ma_slot_find = yes te_pa_org_slot_guard = yes } "
+            "te_pa_gen_ma_type_do = { DO = te_pa_ma_mirror_read_held }"), attach[:200])
         held = one_line("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_mirror_read_held")
         self.assertIn("OR = { scope:te_pa_home = { has_variable = te_pa_mam_init_$MV$ } has_variable = te_pa_ma_born }",
                       held)

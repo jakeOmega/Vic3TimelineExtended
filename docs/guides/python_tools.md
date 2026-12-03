@@ -364,7 +364,11 @@ In the 4-core cloud container a full preflight can outrun `timeout 1500`. On 202
 were cut off in the test step (exit 124), while a bare `timeout 1500 .venv/bin/python -m pytest -n auto test_*.py`
 finished the suite in 12 minutes, with one worker lost to the memory limit (its file passed alone). There, run
 `preflight.py --quick` and the suite on its own: together they are the full gate. Never run the audits beside the
-suite: the two together hit the container's memory limit.
+suite: the two together hit the container's memory limit. On 2026-12-03 workers grew to about 4 GB each and three
+were killed in a bare `-n 4` run of 15 minutes, each crashed file passing alone; `--jobs 3` was no cure (cut off at 1,500
+seconds, more workers killed). A crashed worker's test reads as failed (`worker 'gw0' crashed while running ...`), and
+the preflight now repeats those lines at the end of its output: rerun each named file alone before reading it as a
+failure.
 
 A project hook holds agents to this. `.claude/settings.json` registers `.claude/hooks/bash_timeout.py` (standard
 library only, run by the system `python3`) as a `PreToolUse` hook on Bash. It refuses a command that runs one of these

@@ -148,7 +148,10 @@ class MappingTest(unittest.TestCase):
         self.assertTrue(all(-5 <= v <= 5 for v in cfg.ORG_VOICE_IDEOLOGY.values()))
 
     def test_the_debug_host_still_holds_38(self):
-        self.assertEqual(len(gen.ma_debug_hosted(plan())), 38)
+        # slice C: the debug host's 38 types keyed by type, and the five slot types, keyed by identity slot (§ 14)
+        self.assertEqual(len(gen.ma_type_keys(plan())), 38)
+        self.assertEqual(len(gen.ma_slot_types(plan())), 5)
+        self.assertEqual(len(gen.ma_debug_hosted(plan())), 43)
 
 
 # ---------------------------------------------------------------------------
@@ -175,6 +178,17 @@ SELF_GUARDED = {
     # A2a's review: a law passed resets the lockout's stamp (on_law_activated, te_pa_on_actions.txt)
     "te_pa_org_law_passed": "its gate's first condition is te_pa_gen_ma_any_hosted, and its walk's limit holds "
                             "te_pa_osa_is_org (te_pa_gen_org_built)",
+    # slice C's identity slots (te_pa_org_slot_effects.txt, § 14): every slot type is in ORG_BUILT
+    "te_pa_org_slots_rank": "behind te_pa_gen_ma_any_slot_hosted at its call (te_pa_quarter); it takes and challenges "
+                            "only for movements of a slot type (te_pa_org_slot_candidate: te_pa_gen_ma_slot_type), each "
+                            "in ORG_BUILT (ORG_NATIONAL_C), and its record's writes are te_pa_ma_attach's",
+    "te_pa_org_slots_month": "writes only the country's slot keys and their mirror (te_pa_org_slot_free)",
+    "te_pa_org_slot_free": "writes only the country's slot keys and their mirror (a seceded country's, "
+                           "te_pa_repair_after_civil_war)",
+    "te_pa_org_slot_guard": "removes te_pa_org_slot alone, on a movement of a slot type (te_pa_ma_attach's "
+                            "te_pa_gen_ma_slot_type branch)",
+    "te_pa_org_slots_resume": "moves only a taken slot's month (te_pa_mai<n>_since, te_pa_month_shift's has_variable); "
+                              "nothing where no slot is held",
 }
 # The files that define the organizations' te_pa_org_ names: A1a's, and A1b's state actions (te_pa_osa_*), which define
 # a few under the te_pa_org_ prefix (the review of #2255: they were outside the gate's reach).
@@ -182,15 +196,24 @@ ORG_DEFINING = (ORG_EFFECTS, ORG_TRIGGERS, ORG_VALUES, "common/scripted_effects/
                 "common/scripted_triggers/te_pa_osa_triggers.txt", "common/script_values/te_pa_osa_values.txt",
                 # A2a's turn, verbs and hooks
                 "common/scripted_effects/te_pa_orgv_effects.txt", "common/scripted_triggers/te_pa_orgv_triggers.txt",
-                "common/script_values/te_pa_orgv_values.txt")
-READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum"}
+                "common/script_values/te_pa_orgv_values.txt",
+                # C's identity slots
+                "common/scripted_effects/te_pa_org_slot_effects.txt",
+                "common/scripted_triggers/te_pa_org_slot_triggers.txt",
+                "common/script_values/te_pa_org_slot_values.txt")
+READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
+         # C: whether a movement of a slot type holds a slot (te_pa_ma_attach's founding limit)
+         "te_pa_org_slot_ok"}
 
 
 class GateTest(unittest.TestCase):
     def test_org_built_is_labor_and_the_vanguard_and_the_gate_names_them_alone(self):
-        # slice B1: the Union and the Vanguard or paramilitary's sixteen types (the cultural majority's waits for B2)
-        self.assertEqual(cfg.ORG_BUILT, ("movement_labor", *cfg.ORG_VANGUARD_B1))
+        # slice B1: the Union and the Vanguard or paramilitary's sixteen types (the cultural majority's waits for B2);
+        # slice C: and the National organization's eleven (§ 7.1)
+        self.assertEqual(cfg.ORG_BUILT, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_NATIONAL_C))
         self.assertEqual(len(cfg.ORG_VANGUARD_B1), 16)
+        self.assertEqual(len(cfg.ORG_NATIONAL_C), 11)
+        self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "national" for m in cfg.ORG_NATIONAL_C))
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "vanguard" for m in cfg.ORG_VANGUARD_B1))
         self.assertNotIn("movement_cultural_majority", cfg.ORG_BUILT)
         gate = re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_org_built")).strip()
@@ -682,8 +705,11 @@ class UprisingTest(unittest.TestCase):
         # note and the start's reading are lines and a self-check of their own, so org_took_power's once-a-game
         # verdict is spent only at the restore of a type in ORG_BUILT.
         mark = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_took_power_mark"))
-        self.assertIn("var:te_cw_type ?= movement_type:$MV$", mark)
+        # slice C: through the generated key's trigger, var:te_cw_type for a type's key, the slot's type for a slot's
+        self.assertIn("te_pa_gen_ma_won_$MV$ = yes", mark)
         self.assertNotIn("civil_war_type_var", mark)
+        won = re.sub(r"\s+", " ", block(GEN_TRIGGERS, "te_pa_gen_ma_won_movement_labor"))
+        self.assertEqual(won.strip(), "var:te_cw_type ?= movement_type:movement_labor")
         note = block(ORG_EFFECTS, "te_pa_org_took_power_note")
         self.assertIn("TE_ORG cw_won", note)
         self.assertNotIn("te_pa_sc_org_took_done", note)
@@ -949,7 +975,9 @@ class StageSetTest(unittest.TestCase):
 
 # The parts as numbered on 2026-12-01: append only (§ 21.13), so a stored part names the same words for good. (Parts 1
 # and 4, "Labor Federation" and the design's "Confederation of Labor", failed the deny list read in any order and were
-# changed in place before any save stored a number: the review of PR #2249.)
+# changed in place before any save stored a number: the review of PR #2249. Parts 31 and 32, the design's "Association"
+# and "Rights League", likewise in slice C, read with every people's name: "German Association", "Catholic Rights
+# League"; and part 33, "National Assembly", a real parliament's name with many peoples' ("French National Assembly").)
 FROZEN_PARTS = [
     "Labor Assembly", "Workers' Alliance", "Trades Council", "Trades Confederation", "Union of Trades",
     "Workers' Defense Corps", "Workers' Guards", "Workers' Self-Defense",
@@ -958,7 +986,8 @@ FROZEN_PARTS = [
     "Patriotic League", "Veterans' Association", "Defense Union", "Order", "Volunteer Corps", "Volunteer Legions",
     "Patriotic Militia",
     "Circles", "Committee", "Society", "League", "Volunteer Bands", "Partisans",
-    "National Union", "People's Council", "Association", "Rights League", "National Assembly", "Volunteer Army",
+    "National Union", "People's Council", "Cultural Association", "Rights Committee", "Autonomy Congress",
+    "Volunteer Army",
     "Liberation Army", "Freedom Fighters",
     "League", "Society", "Association", "Union", "Defense Corps",
 ]
@@ -1020,6 +1049,60 @@ def adjectives() -> set[str]:
     return {a for a in out if a and "$" not in a and "[" not in a}
 
 
+_LOC = None
+
+
+def english_loc() -> dict:
+    """Vanilla's English loc with the mod's over it (a key the mod defines reads as the mod's)."""
+    global _LOC
+    if _LOC is None:
+        _LOC = json.loads((ROOT / "vanilla_parsed" / "localization_english.json").read_text(encoding="utf-8"))
+        for path in sorted((ROOT / "localization" / "english").rglob("*.yml")):
+            for m in re.finditer(r'^\s*([A-Za-z0-9_.\-]+):\d*\s*"(.*)"\s*$', path.read_text(encoding="utf-8-sig"),
+                                 re.M):
+                _LOC[m.group(1)] = m.group(2)
+    return _LOC
+
+
+def rendered(value: str, depth: int = 0) -> str:
+    """A loc value with its $key$ splices put in (the hybrid cultures' "$language_anglophone$ $heritage_group_african$")."""
+    if depth > 6:
+        return value
+    return re.sub(r"\$([A-Za-z0-9_.\-]+)\$",
+                  lambda m: rendered(english_loc().get(m.group(1), m.group(0)), depth + 1), value)
+
+
+def people_names(kind: str) -> set[str]:
+    """Every culture's or religion's name (kind "culture" or "religion"), vanilla's and the mod's, as the National
+    organization's [Who] renders it (slice C). A name that reads script is left out (the custom religion's, which the
+    player names)."""
+    folder, snapshot = {"culture": ("cultures", "cultures.json"), "religion": ("religions", "religions.json")}[kind]
+    keys = set(json.loads((ROOT / "vanilla_parsed" / "common" / snapshot).read_text(encoding="utf-8")))
+    for path in (ROOT / "common" / folder).glob("*.txt"):
+        keys |= set(re.findall(r"^([a-z_0-9]+) = \{", path.read_text(encoding="utf-8-sig"), re.M))
+    out = {rendered(english_loc().get(k, "")) for k in keys}
+    return {n for n in out if n and "$" not in n and "[" not in n}
+
+
+def who_words(movement: str) -> set[str]:
+    """A National type's [Who] as it renders (gen.org_who_kind): its people's every possible name, or its cause's word."""
+    kind = gen.org_who_kind(plan(), movement)
+    if kind in ("culture", "religion"):
+        return people_names(kind)
+    return {rendered(gen.org_who_text(plan(), movement))}
+
+
+def rendered_names(kind: tuple, types: list, part, adjs: set[str], shorts: dict) -> list[str]:
+    """Every name a part of a kind renders for its types: with every country adjective, the type's short name, or, for
+    the National organization ("who"), with every word its [Who] can be."""
+    if part.template == "who":
+        return sorted({f"{w} {part.text}" for m in types for w in who_words(m)})
+    return [name for adj in adjs for name in {"adj": [f"{adj} {part.text}"],
+                                              "adj_short": [f"{adj} {shorts[m]} {part.text}" for m in types],
+                                              "short": [f"{shorts[m]} {part.text}" for m in types]
+                                              }.get(part.template, [])]
+
+
 class NamesTest(unittest.TestCase):
     def test_the_parts_list_is_append_only(self):
         self.assertEqual([p.text for p in cfg.ORG_NAME_PARTS][:len(FROZEN_PARTS)], FROZEN_PARTS)
@@ -1036,13 +1119,11 @@ class NamesTest(unittest.TestCase):
             types = [m for m in cfg.ORG_BUILT if gen.org_kind(m) == kind]
             for wing in (False, True):
                 for _n, part in gen.org_parts(kind, wing):
-                    for adj in adjs:
-                        names = {"adj": [f"{adj} {part.text}"],
-                                 "adj_short": [f"{adj} {shorts[m]} {part.text}" for m in types],
-                                 "short": [f"{shorts[m]} {part.text}" for m in types]}.get(part.template, [])
-                        for name in names:
-                            words = norm(name)
-                            hits += [(name, " ".join(d)) for d in deny if denied(words, d, generic)]
+                    names = rendered_names(kind, types, part, adjs, shorts)
+                    self.assertTrue(names, f"{part.text}: no name rendered for its template {part.template!r}")
+                    for name in names:
+                        words = norm(name)
+                        hits += [(name, " ".join(d)) for d in deny if denied(words, d, generic)]
         self.assertEqual(sorted(set(hits)), [], "a part lands on a real organization: change the part")
 
     def test_the_rule_catches_its_cases(self):

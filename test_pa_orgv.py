@@ -331,7 +331,8 @@ class GoalTest(unittest.TestCase):
 
     def test_the_turn_scores_the_six_goals_and_takes_the_highest(self):
         body = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_choose_goal"))
-        for g, code in zip(GOALS, (301, 302, 303, 304, 305, 306, 308)):
+        # slice C: Autonomy (307), the National organization's, scored with the rest (test_pa_orgv_c.py models it)
+        for g, code in zip(GOALS[:6] + ("auton",) + GOALS[6:], (301, 302, 303, 304, 305, 306, 307, 308)):
             with self.subTest(goal=g):
                 self.assertIn(f"te_pa_score_one = {{ G = o_{g} CODE = {code} }}", body)
                 self.assertIn(f"te_pa_choose_held = {{ G = o_{g} CODE = {code} }}", body)
@@ -357,23 +358,35 @@ GOALS_EFFECTS_REL = "common/scripted_effects/te_pa_goals_effects.txt"
 # B1 (§ 21.4): one list a goal for both archetypes, each verb's kit gating it by archetype and flavor: Expropriate ends
 # Growth's; Street Fight, Attack and Sabotage of infrastructure join Resistance's; Power's (305) the Vanguard or
 # paramilitary's; Street Fight and Assassinate of a leader join Defend Its Own's.
+# Slice C (§ 21.4, the National organization): Disobedience heads Resistance's and the Sabotage of a concession joins it
+# before Terms; Autonomy's (307) is the National organization's, Parallel Administration first, then Disobedience, the
+# Boycott of a concession, Assassinate of a leader (Power's place for it), the Sabotage of a concession, Attack and
+# Sabotage of infrastructure (test_pa_orgv_c.py says why the design's order moved).
 VERB_LISTS = {301: ["demand", "campaign", "rally"], 302: ["recog", "rally"], 303: ["rally", "drive", "expropriate"],
               306: ["strike", "drive", "boycott", "assassinate", "sabotage"],
-              304: ["street_fight", "attack", "sabotage", "sabotage_infra", "terms"],
+              304: ["disobey", "street_fight", "attack", "sabotage", "sabotage_infra", "sabotage_cn", "terms"],
               305: ["assn_leader", "attack", "sabotage", "sabotage_infra", "expropriate", "street_fight", "rally"],
+              307: ["parallel", "disobey", "boycott_cn", "assn_leader", "sabotage_cn", "attack", "sabotage_infra"],
               308: ["street_fight", "assassinate", "assn_leader"]}
 # § 10.7's tables: the stages each verb is in the kit at, by archetype and flavor ((1, 0) the Union; (2, 1) the
-# Vanguard, (2, 2) the Paramilitary, (2, 3) the Legitimist). A verb an archetype lacks has no stage.
-KINDS = ((1, 0), (2, 1), (2, 2), (2, 3))
+# Vanguard, (2, 2) the Paramilitary, (2, 3) the Legitimist; (3, 0) the National organization, slice C). A verb an
+# archetype lacks has no stage.
+KINDS = ((1, 0), (2, 1), (2, 2), (2, 3), (3, 0))
 KIT = {
     "drive": {(1, 0): {1, 2, 3}}, "strike": {(1, 0): {2, 3}}, "boycott": {(1, 0): {2}},
     "campaign": {k: {1} for k in KINDS},
     "sabotage": {(1, 0): {4}, (2, 1): {4}}, "assassinate": {(1, 0): {4}},
     "street_fight": {(1, 0): {4}, (2, 1): {2, 3, 4}, (2, 2): {2, 3, 4}, (2, 3): {2, 3, 4}},
-    "expropriate": {(2, 1): {3, 4}}, "attack": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}},
-    "sabotage_infra": {(2, 1): {4}}, "assn_leader": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}},
+    "expropriate": {(2, 1): {3, 4}}, "attack": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}, (3, 0): {4}},
+    "sabotage_infra": {(2, 1): {4}, (3, 0): {4}},
+    "assn_leader": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}, (3, 0): {4}},
+    # slice C: the National organization's own (§ 10.7: Disobedience at Militant and Underground, Parallel
+    # Administration at Underground and Armed, the concession's Boycott at Militant and its Sabotage at Armed)
+    "disobey": {(3, 0): {2, 3}}, "parallel": {(3, 0): {3, 4}}, "boycott_cn": {(3, 0): {2}},
+    "sabotage_cn": {(3, 0): {4}},
 }
 ORGV_B_TRIGGERS = "common/scripted_triggers/te_pa_orgv_b_triggers.txt"
+ORGV_C_TRIGGERS = "common/scripted_triggers/te_pa_orgv_c_triggers.txt"
 
 
 def kit_holds(body, arch: int, flavor: int, stage: int) -> bool:
@@ -411,14 +424,15 @@ class VerbChoiceTest(unittest.TestCase):
         self.assertNotIn("te_pa_orgv_rally = yes", osa)
 
     def test_the_kit_by_stage(self):
-        trig = {**parse(ORGV_TRIGGERS), **parse(ORGV_B_TRIGGERS)}
+        trig = {**parse(ORGV_TRIGGERS), **parse(ORGV_B_TRIGGERS), **parse(ORGV_C_TRIGGERS)}
         for verb, by_kind in KIT.items():
             body = trig[f"te_pa_orgv_kit_{verb}"][1]
             for arch, flavor in KINDS:
                 got = {stage for stage in (1, 2, 3, 4) if kit_holds(body, arch, flavor, stage)}
                 with self.subTest(verb=verb, arch=arch, flavor=flavor):
                     self.assertEqual(got, by_kind.get((arch, flavor), set()))
-            rel = ORGV_TRIGGERS if f"te_pa_orgv_can_{verb}" in parse(ORGV_TRIGGERS) else ORGV_B_TRIGGERS
+            rel = next(f for f in (ORGV_TRIGGERS, ORGV_B_TRIGGERS, ORGV_C_TRIGGERS)
+                       if f"te_pa_orgv_can_{verb}" in parse(f))
             with self.subTest(can=verb):
                 self.assertIn(f"te_pa_orgv_kit_{verb} = yes", block(rel, f"te_pa_orgv_can_{verb}"))
         # Hold Back (A1b) bars Strike and Boycott; a Strike waits for its own to end

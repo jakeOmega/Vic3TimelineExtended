@@ -69,6 +69,9 @@ NOT_MOVED = {
     "te_pa_ma_born": "a date in the record",
     "te_pa_ma_rev_<P>": "a self-check's mark: a record's date",
     "te_pa_ma_rev_want": "a self-check's mark: a record's date",
+    # Organizations C (§ 14): the ranking's copy of the challenged slot's month taken, set and dropped within
+    # te_pa_org_slots_rank
+    "te_pa_slot_tgt_since": "a work copy",
     **{name: "dropped by the teardown" for name in DROPPED_BY_TEARDOWN},
 }
 # A self-check's arming month (te_pa_sc_*): a once-a-game reading, not a wait. The movement host's mirror
@@ -101,6 +104,8 @@ SECTIONS = {
     "te_pa_rights_resume": {"te_pa_rp_until", "te_pa_rights_again"},
     # Organizations A1b: Emergency Measures' month, the clock of their lapse, and the underground alert's month
     "te_pa_osa_resume": {"te_pa_c_emergency", "te_pa_c_em_none_since", "te_pa_c_under_month"},
+    # Organizations C (§ 14): each identity slot's month taken, through te_pa_gen_ma_each_slot
+    "te_pa_org_slots_resume": {"te_pa_mai<P>_since"},
 }
 COUNTRY_RESUMES = {"te_pa_trust_resume", "te_pa_workforce_resume", "te_pa_tech_resume", "te_pa_relief_resume",
                    "te_pa_abroad_resume", "te_pa_protect_resume"}
@@ -310,6 +315,9 @@ def shifted(effects: dict, start: str) -> set:
                 out.add("te_pa_c<N>_" + dict((k, v) for k, _o, v in items(value))["FIELD"])
             elif key in effects:
                 todo.append(key)
+            elif key == "DO" and isinstance(value, str) and value in effects:
+                # an effect handed to a dispatcher (te_pa_gen_ma_each_slot = { DO = <effect> }), which calls it as $DO$
+                todo.append(value)
     return out
 
 

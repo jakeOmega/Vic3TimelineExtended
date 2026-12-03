@@ -377,3 +377,55 @@ te_pa_org_assn_voice_failed = {
 	notification_type = feed
 	color = neutral
 }
+
+# Organizations C (te_pa_orgv_c_effects.txt): a National organization's Disobedience and Parallel Administration (each
+# naming it, or no author while its network is unexposed), its Boycott of a concession, and its Sabotage of one (naming
+# it, or no author while its armed wing is unexposed).
+te_pa_org_disobey_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_disobey_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_parallel_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_parallel_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_cboy = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_csab_known = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_csab_unknown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}

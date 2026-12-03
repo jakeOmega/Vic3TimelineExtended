@@ -280,7 +280,9 @@ forms an **organization**: its country's Union, with a name such as the British
 Labor Assembly or the French Trades Council. The revolutionary, right-wing and
 dynastic movements form one too, of the kind its page calls a Vanguard or
 paramilitary (see [The Vanguard or
-paramilitary](#the-vanguard-or-paramilitary)). Each has a row in the Movements
+paramilitary](#the-vanguard-or-paramilitary)), and the movements of a people,
+its minorities, faiths and national causes, form a National organization (see
+[The National organization](#the-national-organization)). Each has a row in the Movements
 section of the Private Actors tab and a page in the Private Actors window, as a
 firm does (see [Private actors](03-economy.md#private-actors)). Other movements
 have no organization. The Private Actors rule pauses organizations when it is
@@ -307,8 +309,9 @@ details](18-appendix-social-movements.md#organization-details).
 | Armed | 80 | Opens an armed wing; sabotages firms and may kill an employer |
 
 A Vanguard or paramilitary turns Militant at 25 (a dynastic circle at 30),
-goes Underground at 45 to 50 and takes up arms at 70 to 75; the table's last
-column is the Union's kit, and its own is below.
+goes Underground at 45 to 50 and takes up arms at 70 to 75; a National
+organization turns Militant at 30, goes Underground at 55 and takes up arms at
+75. The table's last column is the Union's kit, and the others' are below.
 
 It rises a stage after two quarterly readings in a row at or above the next
 line, and falls back one after two readings below its own line less 10, once it
@@ -384,9 +387,9 @@ else. Forbidding it is a hostile act: it costs the organization's Favor and
 adds a point of its Grievance, and under Protected Speech you lose 3 Legitimacy
 for a year. Policing is the safe choice when you have Authority to spare.
 
-**An attempt on the head of state.** The anarchists, the nihilists and the
-dynastic circles, once Armed, sometimes aim an assassination at your ruler or
-heir instead. Its chance falls with your police law, Home Affairs, a secret
+**An attempt on the head of state.** The anarchists, the nihilists, the
+dynastic circles and the National organizations, once Armed, sometimes aim an
+assassination at your ruler or heir instead. Its chance falls with your police law, Home Affairs, a secret
 police or National Guard law, a law of intrusive surveillance and Emergency
 Measures, and a strong police state stops it altogether. Whatever the outcome,
 its armed wing is exposed and for a year the public's anger is on your side:
@@ -397,6 +400,56 @@ costs you a fifth of your Authority for five years while the succession settles.
 An event offers you Prosecute, Ban, Sweep or Emergency Measures, or holding
 firm. The figures are in [Organization
 details](18-appendix-social-movements.md#organization-details).
+
+### The National organization
+
+The movements of a people form a National organization: a cultural or religious
+minority, a slave revolt, the Muslim and Hindu nationalists, the Indian, German,
+Italian, Yugoslav and Dominican national movements, and the Cossacks. It is
+named for its people or its cause, with no country adjective: the Irish
+People's Council, the Catholic National Union, the German National Union, the
+Cossack Rights Committee. Its armed wing is a Volunteer Army before 1900, a
+Liberation Army from 1900 and Freedom Fighters from 1945.
+
+**The four largest.** A country can hold many minority and faith movements, so
+only the four largest have organizations; the national causes and the Cossacks
+have one each and are not counted. A movement over 3% takes a free place. When
+none is free, a larger movement takes the place of the smallest organization
+once its support is a quarter again as large and a point more, at two
+quarterly readings in a row, and that organization has held its place for a
+year. An organization whose movement has disbanded loses its place at the
+first such reading. A displaced organization disbands with its holdings, the
+ledger records it and you get a notice; its movement can organize again later,
+under a new name.
+
+It pursues Its Demand, Recognition, Growth, Resistance and **Autonomy**, which
+it wants most where its people are least accepted in their homeland:
+acceptance below 40 in any homeland state, then below 60 and 80. A faith's
+organization reads its three most restless states; the national causes and the
+Cossacks never seek Autonomy. Most of what a minority's movement wants is a
+law on citizenship, minority rights, language or religion, and no organization
+asks you to pledge one of those, so most National organizations make no
+Demand.
+
+Its acts land in its states: its people's homeland states for a culture's
+organization, and the three incorporated states with the most turmoil for a
+faith's or a cause's. Each scales with the strength of the holding that acts.
+
+| Act | Stage | Does |
+|---|---|---|
+| Disobedience | Militant, Underground | Tax Refusal in one of its states: tax collection −15% for a year. At most once in two years, and not while it holds back |
+| Parallel Administration | Underground, Armed | Its own courts and tax collectors in its most restless state for two years: tax collection −25% and bureaucracy cost +10%. It collects half a year's dues a year there, and a Sweep against it breaks it up |
+| Boycott | Militant | A foreign concession in its people's homeland has 15 more Trouble for a year |
+| Sabotage | Armed | A foreign concession there loses strength and has 20 more Trouble for a year, or one of its states loses infrastructure, as the Vanguard's Sabotage |
+| Attack | Armed | One of its states loses tax collection and construction speed for a year, as the Vanguard's Attack |
+| Assassinate | Armed | A governing group's leader: the group most against its Demand, or the strongest where it makes none; rarely your ruler or heir |
+
+While a culture's organization is Militant or above, every foreign concession
+in its homeland has 10 more Trouble, so a firm with a concession there feels a
+minority's unrest at once (see [Concessions
+abroad](03-economy.md#concessions-abroad)). Recognition, a deal and Favor calm
+it as they calm a Union; a ban, Sweeps and a Restrained posture push it toward
+arms.
 
 ### Petitions from an organization
 
@@ -422,8 +475,9 @@ a firm), the requests you can buy with its Favor, and the state's actions. Each
 button is grayed with its reason and priced in its hover; the figures are in
 [Organization details](18-appendix-social-movements.md#organization-details).
 
-- Requests ask it to hold back: Industrial Truce, Call Off the Strike, Stand
-  Down on a law its movement opposes, Come Into the Open, Lay Down Arms. Back
+- Requests ask it to hold back (a Union's Industrial Truce, a Vanguard's Keep
+  Off the Streets, a National organization's Suspend the Campaign), Call Off
+  the Strike, Stand Down on a law its movement opposes, Come Into the Open, Lay Down Arms. Back
   This Law and Back the Groups in Government spend its campaign money on your
   side instead. Past Moderate, what your Electoral Finance law will not let it
   give openly goes in secret, and if that money is ever exposed the scandal is
@@ -439,8 +493,8 @@ breaks it.
 An AI government lets a paramilitary whose group governs march, forbids one it
 restrains, and otherwise polices the route; after an attempt on its ruler it
 prosecutes, bans, sweeps and declares Emergency Measures wherever it can. It
-recognizes a Union whose group governs, bans a Militant one
-whose group is marginalized where the ban costs nothing, asks it to call off its
+recognizes a Union or National organization whose group governs, bans a
+Militant one whose group is marginalized where the ban costs nothing, asks it to call off its
 strike while the Strike entry runs, and meets an armed Union with terms it would
 accept, failing that a Sweep or a prosecution. It pledges a law only where its
 governing groups favor it and none opposes it.

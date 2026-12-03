@@ -29,6 +29,7 @@
 #   360 grows militant          361 goes underground        362 takes up arms
 #   363 lays down its arms      364 comes out of hiding     365 returns to moderation
 #   366 joins its movement's uprising    367 is defeated in the uprising    368 takes power with the uprising
+#   369 is no longer among the four largest of its kind, its record closed (slice C, te_pa_org_slot_effects.txt)
 # Each stage line carries its militancy (te_pa_l_size) and its reason (te_pa_l_why: 1 its militancy, 2 a ban, 5 a
 # request); 367 and 368 stand for the stage they set.
 
@@ -127,6 +128,8 @@ te_pa_org_quarter = {
 	te_pa_org_shut_quarter = yes
 	# A2a's review: the state its strike was at let go once the strike is over (te_pa_orgv_effects.txt).
 	te_pa_orgv_strike_quarter = yes
+	# Slice C: the state its Parallel Administration stood in let go once it no longer stands (te_pa_orgv_c_effects.txt).
+	te_pa_orgv_c_quarter = yes
 	te_pa_org_mil_write = yes
 	if = {
 		limit = { te_pa_org_frozen = no }
@@ -595,11 +598,14 @@ te_pa_org_uprising_lost = {
 # winner's mirror, is set Moderate with its readings reset, its Grievance 0, and its outrage, ban, pledge, immunity and
 # uprising cleared, with the fallen government's other actions against it (A1b's case, Sweep, inquiry and the rest), so whenever its movement forms there again it comes back so; and a mark the next attach reads for
 # the line and the self-check (te_pa_org_took_power_read), with te_pa_org_took_any on the country so an attach looks
-# for it only then. A type with no organization (no te_pa_mam_stage_<type>) is left as it is.
+# for it only then. A type with no organization (no te_pa_mam_stage_<type>) is left as it is. An identity slot's key
+# (MV i<n>, the organizations design § 14) is the winning type's when the slot holds that type and no other slot does
+# (te_pa_gen_ma_won_<key>): a revolution names a type, not a people, so of two slots of the winning type neither is set
+# in power (the play-test list's item).
 te_pa_org_took_power_mark = {
 	if = {
 		limit = {
-			var:te_cw_type ?= movement_type:$MV$
+			te_pa_gen_ma_won_$MV$ = yes
 			has_variable = te_pa_mam_stage_$MV$
 		}
 		set_variable = { name = te_pa_mam_stage_$MV$ value = 1 }
@@ -701,6 +707,9 @@ te_pa_org_took_power_read = {
 # (te_pa_l_oname), the wing's (te_pa_l_owing) and its type's number for a short name (te_pa_l_mvn, te_pa_gen_mv_n).
 # Not its country: a ledger line names an organization without the adjective (te_pa_ma_ledger_row_org), since a
 # country's ledger holds only its own organizations, and custom loc could not read it there anyway.
+# Slice C (§ 12.2, § 21.13): a National organization's people, its movement's own culture or religion (the type's
+# te_pa_gen_org_people), copied for [Who] (te_pa_l_who, read by te_pa_org_who_c alone: pa_identity_audit's display
+# copy, which no script reads), so the line still names them after its movement is gone.
 te_pa_org_ledger_fields = {
 	set_variable = { name = te_pa_l_oname value = scope:te_pa_l_actor.var:te_pa_org_name }
 	if = {
@@ -709,6 +718,14 @@ te_pa_org_ledger_fields = {
 	}
 	scope:te_pa_l_actor = { save_scope_value_as = { name = te_pa_l_mvn_now value = te_pa_gen_mv_n } }
 	set_variable = { name = te_pa_l_mvn value = scope:te_pa_l_mvn_now }
+	if = {
+		limit = { scope:te_pa_l_actor = { te_pa_gen_org_people = 1 } }
+		set_variable = { name = te_pa_l_who value = scope:te_pa_l_actor.culture }
+	}
+	else_if = {
+		limit = { scope:te_pa_l_actor = { te_pa_gen_org_people = 2 } }
+		set_variable = { name = te_pa_l_who value = scope:te_pa_l_actor.religion }
+	}
 }
 
 # Row (container) scope, te_pa_row_sync's movement branch for an organization (scope:te_pa_sync_firm the movement):
@@ -728,6 +745,19 @@ te_pa_org_row_copy = {
 	}
 	set_variable = { name = te_pa_r_mvn value = scope:te_pa_r_mvn_now }
 	set_variable = { name = te_pa_r_oarch value = scope:te_pa_r_oarch_now }
+	# Slice C (§ 12.2, § 21.10): a National organization's people, its movement's own culture or religion, copied for
+	# its name's [Who] (te_pa_r_who, read by te_pa_org_who_c alone: pa_identity_audit's display copy)
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_gen_org_people = 1 } }
+		set_variable = { name = te_pa_r_who value = scope:te_pa_sync_firm.culture }
+	}
+	else_if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_gen_org_people = 2 } }
+		set_variable = { name = te_pa_r_who value = scope:te_pa_sync_firm.religion }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_r_who }
+	}
 	set_variable = { name = te_pa_r_line_up value = scope:te_pa_r_line_up_now }
 	set_variable = { name = te_pa_r_line_down value = scope:te_pa_r_line_down_now }
 	set_variable = { name = te_pa_r_mil_raw value = scope:te_pa_r_mil_raw_now }

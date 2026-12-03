@@ -10136,8 +10136,9 @@ te_pa_gen_rv_shares = {
 # docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,
 # while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The
 # state church's type (MA_NEVER_HOSTED) is never hosted, in play or in debug, the cultural majority's not yet
-# (MA_HOST_WAITS: slice B), nor is a type a country can hold more than one movement of (one whose definition
-# picks a culture or a religion for each: the mirror is keyed by type alone; slice C's identity slots).
+# (MA_HOST_WAITS: slice B). A type a country can hold more than one movement of (one whose definition picks a
+# culture or a religion for each) is hosted through an identity slot (the organizations design § 14): a movement
+# of it gets a record only while it holds one (te_pa_org_slot_ok, te_pa_org_slot_effects.txt).
 te_pa_gen_ma_hosted = {
 	OR = {
 		is_political_movement_type = movement_labor
@@ -10157,6 +10158,17 @@ te_pa_gen_ma_hosted = {
 		is_political_movement_type = movement_miguelist
 		is_political_movement_type = movement_tokugawa_loyalist
 		is_political_movement_type = movement_meiji_restorationist
+		is_political_movement_type = movement_cultural_minority
+		is_political_movement_type = movement_slave_revolt
+		is_political_movement_type = movement_religious_minority
+		is_political_movement_type = movement_muslim_nationalist
+		is_political_movement_type = movement_hindu_nationalist
+		is_political_movement_type = movement_india_pan_national
+		is_political_movement_type = movement_german_national
+		is_political_movement_type = movement_italian_national
+		is_political_movement_type = movement_yugoslav_national
+		is_political_movement_type = movement_dominican_national
+		is_political_movement_type = movement_cossack
 		AND = {
 			te_pa_ma_debug_on > 0
 			OR = {
@@ -10170,11 +10182,13 @@ te_pa_gen_ma_hosted = {
 				is_political_movement_type = movement_communist
 				is_political_movement_type = movement_corporatist
 				is_political_movement_type = movement_cossack
+				is_political_movement_type = movement_cultural_minority
 				is_political_movement_type = movement_dominican_national
 				is_political_movement_type = movement_environmental
 				is_political_movement_type = movement_fascist
 				is_political_movement_type = movement_feminist
 				is_political_movement_type = movement_german_national
+				is_political_movement_type = movement_hindu_nationalist
 				is_political_movement_type = movement_india_pan_national
 				is_political_movement_type = movement_italian_national
 				is_political_movement_type = movement_labor
@@ -10185,14 +10199,17 @@ te_pa_gen_ma_hosted = {
 				is_political_movement_type = movement_miguelist
 				is_political_movement_type = movement_minority_rights
 				is_political_movement_type = movement_modernizer
+				is_political_movement_type = movement_muslim_nationalist
 				is_political_movement_type = movement_nihilist
 				is_political_movement_type = movement_orleanist
 				is_political_movement_type = movement_positivist
 				is_political_movement_type = movement_pro_slavery
 				is_political_movement_type = movement_radical
 				is_political_movement_type = movement_reactionary
+				is_political_movement_type = movement_religious_minority
 				is_political_movement_type = movement_royalist_absolutist
 				is_political_movement_type = movement_royalist_constitutional
+				is_political_movement_type = movement_slave_revolt
 				is_political_movement_type = movement_socialist
 				is_political_movement_type = movement_tokugawa_loyalist
 				is_political_movement_type = movement_transhumanist
@@ -10210,8 +10227,30 @@ te_pa_gen_ma_any_hosted = {
 	always = yes
 }
 
-# Any scope. Whether the type is one of private_actors_config.MA_HOSTED, read where no movement of the type is at
-# hand (te_pa_gen_ma_mirror_clear clears a mirror whose type is neither listed nor taken by the debug switch).
+# Any scope. Whether the host can hold a movement of a slot type (the organizations design § 14): the debug switch
+# is on, or private_actors_config.MA_HOSTED names one. Free, as te_pa_gen_ma_any_hosted: te_pa_quarter's ranking
+# of the identity slots runs only behind it (te_pa_org_slots_rank).
+te_pa_gen_ma_any_slot_hosted = {
+	always = yes
+}
+
+# Scope: a political movement. Its type is one of the slot types (private_actors_config.ORG_SLOT_N slots a
+# country, § 14): a type whose definition picks a culture or a religion for each movement, hostable (in
+# MA_HOSTED or under the debug switch, te_pa_gen_ma_hosted says which), read off the parsed types.
+te_pa_gen_ma_slot_type = {
+	OR = {
+		is_political_movement_type = movement_cultural_minority
+		is_political_movement_type = movement_hindu_nationalist
+		is_political_movement_type = movement_muslim_nationalist
+		is_political_movement_type = movement_religious_minority
+		is_political_movement_type = movement_slave_revolt
+	}
+}
+
+# Any scope for a type, country scope for a slot. Whether the key's type is one of private_actors_config.MA_HOSTED,
+# read where no movement of the type is at hand (te_pa_gen_ma_mirror_clear clears a mirror whose type is neither
+# listed nor taken by the debug switch): for an identity slot (i<n>), whether the type the slot holds
+# (te_pa_mai<n>_type, its te_pa_gen_mv_n) is listed.
 te_pa_gen_ma_listed_movement_anarchist = {
 	always = yes
 }
@@ -10240,10 +10279,10 @@ te_pa_gen_ma_listed_movement_corporatist = {
 	always = no
 }
 te_pa_gen_ma_listed_movement_cossack = {
-	always = no
+	always = yes
 }
 te_pa_gen_ma_listed_movement_dominican_national = {
-	always = no
+	always = yes
 }
 te_pa_gen_ma_listed_movement_environmental = {
 	always = no
@@ -10255,13 +10294,13 @@ te_pa_gen_ma_listed_movement_feminist = {
 	always = no
 }
 te_pa_gen_ma_listed_movement_german_national = {
-	always = no
+	always = yes
 }
 te_pa_gen_ma_listed_movement_india_pan_national = {
-	always = no
+	always = yes
 }
 te_pa_gen_ma_listed_movement_italian_national = {
-	always = no
+	always = yes
 }
 te_pa_gen_ma_listed_movement_labor = {
 	always = yes
@@ -10324,14 +10363,455 @@ te_pa_gen_ma_listed_movement_utilitarian = {
 	always = no
 }
 te_pa_gen_ma_listed_movement_yugoslav_national = {
-	always = no
+	always = yes
+}
+te_pa_gen_ma_listed_i1 = {
+	OR = {
+		var:te_pa_mai1_type ?= 12
+		var:te_pa_mai1_type ?= 40
+		var:te_pa_mai1_type ?= 37
+		var:te_pa_mai1_type ?= 29
+		var:te_pa_mai1_type ?= 18
+	}
+}
+te_pa_gen_ma_listed_i2 = {
+	OR = {
+		var:te_pa_mai2_type ?= 12
+		var:te_pa_mai2_type ?= 40
+		var:te_pa_mai2_type ?= 37
+		var:te_pa_mai2_type ?= 29
+		var:te_pa_mai2_type ?= 18
+	}
+}
+te_pa_gen_ma_listed_i3 = {
+	OR = {
+		var:te_pa_mai3_type ?= 12
+		var:te_pa_mai3_type ?= 40
+		var:te_pa_mai3_type ?= 37
+		var:te_pa_mai3_type ?= 29
+		var:te_pa_mai3_type ?= 18
+	}
+}
+te_pa_gen_ma_listed_i4 = {
+	OR = {
+		var:te_pa_mai4_type ?= 12
+		var:te_pa_mai4_type ?= 40
+		var:te_pa_mai4_type ?= 37
+		var:te_pa_mai4_type ?= 29
+		var:te_pa_mai4_type ?= 18
+	}
+}
+
+# Scope: a political movement. Whether its record's mirror is the key's: a type's own movements for a type's key;
+# for an identity slot (i<n>), the record that holds the slot (te_pa_org_slot). te_pa_gen_ma_cw_restore reads it
+# for the winner's movement whose war-time record gives way to the nation's.
+te_pa_gen_ma_of_movement_anarchist = {
+	is_political_movement_type = movement_anarchist
+}
+te_pa_gen_ma_of_movement_anti_communist = {
+	is_political_movement_type = movement_anti_communist
+}
+te_pa_gen_ma_of_movement_anti_slavery = {
+	is_political_movement_type = movement_anti_slavery
+}
+te_pa_gen_ma_of_movement_anti_war = {
+	is_political_movement_type = movement_anti_war
+}
+te_pa_gen_ma_of_movement_bonapartist = {
+	is_political_movement_type = movement_bonapartist
+}
+te_pa_gen_ma_of_movement_carlist = {
+	is_political_movement_type = movement_carlist
+}
+te_pa_gen_ma_of_movement_civil_rights = {
+	is_political_movement_type = movement_civil_rights
+}
+te_pa_gen_ma_of_movement_communist = {
+	is_political_movement_type = movement_communist
+}
+te_pa_gen_ma_of_movement_corporatist = {
+	is_political_movement_type = movement_corporatist
+}
+te_pa_gen_ma_of_movement_cossack = {
+	is_political_movement_type = movement_cossack
+}
+te_pa_gen_ma_of_movement_dominican_national = {
+	is_political_movement_type = movement_dominican_national
+}
+te_pa_gen_ma_of_movement_environmental = {
+	is_political_movement_type = movement_environmental
+}
+te_pa_gen_ma_of_movement_fascist = {
+	is_political_movement_type = movement_fascist
+}
+te_pa_gen_ma_of_movement_feminist = {
+	is_political_movement_type = movement_feminist
+}
+te_pa_gen_ma_of_movement_german_national = {
+	is_political_movement_type = movement_german_national
+}
+te_pa_gen_ma_of_movement_india_pan_national = {
+	is_political_movement_type = movement_india_pan_national
+}
+te_pa_gen_ma_of_movement_italian_national = {
+	is_political_movement_type = movement_italian_national
+}
+te_pa_gen_ma_of_movement_labor = {
+	is_political_movement_type = movement_labor
+}
+te_pa_gen_ma_of_movement_land_reform = {
+	is_political_movement_type = movement_land_reform
+}
+te_pa_gen_ma_of_movement_legitimist = {
+	is_political_movement_type = movement_legitimist
+}
+te_pa_gen_ma_of_movement_liberal = {
+	is_political_movement_type = movement_liberal
+}
+te_pa_gen_ma_of_movement_meiji_restorationist = {
+	is_political_movement_type = movement_meiji_restorationist
+}
+te_pa_gen_ma_of_movement_miguelist = {
+	is_political_movement_type = movement_miguelist
+}
+te_pa_gen_ma_of_movement_minority_rights = {
+	is_political_movement_type = movement_minority_rights
+}
+te_pa_gen_ma_of_movement_modernizer = {
+	is_political_movement_type = movement_modernizer
+}
+te_pa_gen_ma_of_movement_nihilist = {
+	is_political_movement_type = movement_nihilist
+}
+te_pa_gen_ma_of_movement_orleanist = {
+	is_political_movement_type = movement_orleanist
+}
+te_pa_gen_ma_of_movement_positivist = {
+	is_political_movement_type = movement_positivist
+}
+te_pa_gen_ma_of_movement_pro_slavery = {
+	is_political_movement_type = movement_pro_slavery
+}
+te_pa_gen_ma_of_movement_radical = {
+	is_political_movement_type = movement_radical
+}
+te_pa_gen_ma_of_movement_reactionary = {
+	is_political_movement_type = movement_reactionary
+}
+te_pa_gen_ma_of_movement_royalist_absolutist = {
+	is_political_movement_type = movement_royalist_absolutist
+}
+te_pa_gen_ma_of_movement_royalist_constitutional = {
+	is_political_movement_type = movement_royalist_constitutional
+}
+te_pa_gen_ma_of_movement_socialist = {
+	is_political_movement_type = movement_socialist
+}
+te_pa_gen_ma_of_movement_tokugawa_loyalist = {
+	is_political_movement_type = movement_tokugawa_loyalist
+}
+te_pa_gen_ma_of_movement_transhumanist = {
+	is_political_movement_type = movement_transhumanist
+}
+te_pa_gen_ma_of_movement_utilitarian = {
+	is_political_movement_type = movement_utilitarian
+}
+te_pa_gen_ma_of_movement_yugoslav_national = {
+	is_political_movement_type = movement_yugoslav_national
+}
+te_pa_gen_ma_of_i1 = {
+	var:te_pa_org_slot ?= 1
+}
+te_pa_gen_ma_of_i2 = {
+	var:te_pa_org_slot ?= 2
+}
+te_pa_gen_ma_of_i3 = {
+	var:te_pa_org_slot ?= 3
+}
+te_pa_gen_ma_of_i4 = {
+	var:te_pa_org_slot ?= 4
+}
+
+# Country scope, a revolution's winner (te_pa_org_took_power_mark, through te_pa_gen_ma_each_type). Whether the
+# type that won (var:te_cw_type, the civil-war layer's copy) is the key's: a type's own for a type's key; for an
+# identity slot (i<n>), the type the slot holds, where no other slot holds that type (two slots of the winning
+# type cannot be told apart without its people, so neither is marked: the organizations design § 14, slice C).
+te_pa_gen_ma_won_movement_anarchist = {
+	var:te_cw_type ?= movement_type:movement_anarchist
+}
+te_pa_gen_ma_won_movement_anti_communist = {
+	var:te_cw_type ?= movement_type:movement_anti_communist
+}
+te_pa_gen_ma_won_movement_anti_slavery = {
+	var:te_cw_type ?= movement_type:movement_anti_slavery
+}
+te_pa_gen_ma_won_movement_anti_war = {
+	var:te_cw_type ?= movement_type:movement_anti_war
+}
+te_pa_gen_ma_won_movement_bonapartist = {
+	var:te_cw_type ?= movement_type:movement_bonapartist
+}
+te_pa_gen_ma_won_movement_carlist = {
+	var:te_cw_type ?= movement_type:movement_carlist
+}
+te_pa_gen_ma_won_movement_civil_rights = {
+	var:te_cw_type ?= movement_type:movement_civil_rights
+}
+te_pa_gen_ma_won_movement_communist = {
+	var:te_cw_type ?= movement_type:movement_communist
+}
+te_pa_gen_ma_won_movement_corporatist = {
+	var:te_cw_type ?= movement_type:movement_corporatist
+}
+te_pa_gen_ma_won_movement_cossack = {
+	var:te_cw_type ?= movement_type:movement_cossack
+}
+te_pa_gen_ma_won_movement_dominican_national = {
+	var:te_cw_type ?= movement_type:movement_dominican_national
+}
+te_pa_gen_ma_won_movement_environmental = {
+	var:te_cw_type ?= movement_type:movement_environmental
+}
+te_pa_gen_ma_won_movement_fascist = {
+	var:te_cw_type ?= movement_type:movement_fascist
+}
+te_pa_gen_ma_won_movement_feminist = {
+	var:te_cw_type ?= movement_type:movement_feminist
+}
+te_pa_gen_ma_won_movement_german_national = {
+	var:te_cw_type ?= movement_type:movement_german_national
+}
+te_pa_gen_ma_won_movement_india_pan_national = {
+	var:te_cw_type ?= movement_type:movement_india_pan_national
+}
+te_pa_gen_ma_won_movement_italian_national = {
+	var:te_cw_type ?= movement_type:movement_italian_national
+}
+te_pa_gen_ma_won_movement_labor = {
+	var:te_cw_type ?= movement_type:movement_labor
+}
+te_pa_gen_ma_won_movement_land_reform = {
+	var:te_cw_type ?= movement_type:movement_land_reform
+}
+te_pa_gen_ma_won_movement_legitimist = {
+	var:te_cw_type ?= movement_type:movement_legitimist
+}
+te_pa_gen_ma_won_movement_liberal = {
+	var:te_cw_type ?= movement_type:movement_liberal
+}
+te_pa_gen_ma_won_movement_meiji_restorationist = {
+	var:te_cw_type ?= movement_type:movement_meiji_restorationist
+}
+te_pa_gen_ma_won_movement_miguelist = {
+	var:te_cw_type ?= movement_type:movement_miguelist
+}
+te_pa_gen_ma_won_movement_minority_rights = {
+	var:te_cw_type ?= movement_type:movement_minority_rights
+}
+te_pa_gen_ma_won_movement_modernizer = {
+	var:te_cw_type ?= movement_type:movement_modernizer
+}
+te_pa_gen_ma_won_movement_nihilist = {
+	var:te_cw_type ?= movement_type:movement_nihilist
+}
+te_pa_gen_ma_won_movement_orleanist = {
+	var:te_cw_type ?= movement_type:movement_orleanist
+}
+te_pa_gen_ma_won_movement_positivist = {
+	var:te_cw_type ?= movement_type:movement_positivist
+}
+te_pa_gen_ma_won_movement_pro_slavery = {
+	var:te_cw_type ?= movement_type:movement_pro_slavery
+}
+te_pa_gen_ma_won_movement_radical = {
+	var:te_cw_type ?= movement_type:movement_radical
+}
+te_pa_gen_ma_won_movement_reactionary = {
+	var:te_cw_type ?= movement_type:movement_reactionary
+}
+te_pa_gen_ma_won_movement_royalist_absolutist = {
+	var:te_cw_type ?= movement_type:movement_royalist_absolutist
+}
+te_pa_gen_ma_won_movement_royalist_constitutional = {
+	var:te_cw_type ?= movement_type:movement_royalist_constitutional
+}
+te_pa_gen_ma_won_movement_socialist = {
+	var:te_cw_type ?= movement_type:movement_socialist
+}
+te_pa_gen_ma_won_movement_tokugawa_loyalist = {
+	var:te_cw_type ?= movement_type:movement_tokugawa_loyalist
+}
+te_pa_gen_ma_won_movement_transhumanist = {
+	var:te_cw_type ?= movement_type:movement_transhumanist
+}
+te_pa_gen_ma_won_movement_utilitarian = {
+	var:te_cw_type ?= movement_type:movement_utilitarian
+}
+te_pa_gen_ma_won_movement_yugoslav_national = {
+	var:te_cw_type ?= movement_type:movement_yugoslav_national
+}
+te_pa_gen_ma_won_i1 = {
+	OR = {
+		AND = {
+			var:te_pa_mai1_type ?= 12
+			var:te_cw_type ?= movement_type:movement_cultural_minority
+			NOT = { var:te_pa_mai2_type ?= 12 }
+			NOT = { var:te_pa_mai3_type ?= 12 }
+			NOT = { var:te_pa_mai4_type ?= 12 }
+		}
+		AND = {
+			var:te_pa_mai1_type ?= 18
+			var:te_cw_type ?= movement_type:movement_hindu_nationalist
+			NOT = { var:te_pa_mai2_type ?= 18 }
+			NOT = { var:te_pa_mai3_type ?= 18 }
+			NOT = { var:te_pa_mai4_type ?= 18 }
+		}
+		AND = {
+			var:te_pa_mai1_type ?= 29
+			var:te_cw_type ?= movement_type:movement_muslim_nationalist
+			NOT = { var:te_pa_mai2_type ?= 29 }
+			NOT = { var:te_pa_mai3_type ?= 29 }
+			NOT = { var:te_pa_mai4_type ?= 29 }
+		}
+		AND = {
+			var:te_pa_mai1_type ?= 37
+			var:te_cw_type ?= movement_type:movement_religious_minority
+			NOT = { var:te_pa_mai2_type ?= 37 }
+			NOT = { var:te_pa_mai3_type ?= 37 }
+			NOT = { var:te_pa_mai4_type ?= 37 }
+		}
+		AND = {
+			var:te_pa_mai1_type ?= 40
+			var:te_cw_type ?= movement_type:movement_slave_revolt
+			NOT = { var:te_pa_mai2_type ?= 40 }
+			NOT = { var:te_pa_mai3_type ?= 40 }
+			NOT = { var:te_pa_mai4_type ?= 40 }
+		}
+	}
+}
+te_pa_gen_ma_won_i2 = {
+	OR = {
+		AND = {
+			var:te_pa_mai2_type ?= 12
+			var:te_cw_type ?= movement_type:movement_cultural_minority
+			NOT = { var:te_pa_mai1_type ?= 12 }
+			NOT = { var:te_pa_mai3_type ?= 12 }
+			NOT = { var:te_pa_mai4_type ?= 12 }
+		}
+		AND = {
+			var:te_pa_mai2_type ?= 18
+			var:te_cw_type ?= movement_type:movement_hindu_nationalist
+			NOT = { var:te_pa_mai1_type ?= 18 }
+			NOT = { var:te_pa_mai3_type ?= 18 }
+			NOT = { var:te_pa_mai4_type ?= 18 }
+		}
+		AND = {
+			var:te_pa_mai2_type ?= 29
+			var:te_cw_type ?= movement_type:movement_muslim_nationalist
+			NOT = { var:te_pa_mai1_type ?= 29 }
+			NOT = { var:te_pa_mai3_type ?= 29 }
+			NOT = { var:te_pa_mai4_type ?= 29 }
+		}
+		AND = {
+			var:te_pa_mai2_type ?= 37
+			var:te_cw_type ?= movement_type:movement_religious_minority
+			NOT = { var:te_pa_mai1_type ?= 37 }
+			NOT = { var:te_pa_mai3_type ?= 37 }
+			NOT = { var:te_pa_mai4_type ?= 37 }
+		}
+		AND = {
+			var:te_pa_mai2_type ?= 40
+			var:te_cw_type ?= movement_type:movement_slave_revolt
+			NOT = { var:te_pa_mai1_type ?= 40 }
+			NOT = { var:te_pa_mai3_type ?= 40 }
+			NOT = { var:te_pa_mai4_type ?= 40 }
+		}
+	}
+}
+te_pa_gen_ma_won_i3 = {
+	OR = {
+		AND = {
+			var:te_pa_mai3_type ?= 12
+			var:te_cw_type ?= movement_type:movement_cultural_minority
+			NOT = { var:te_pa_mai1_type ?= 12 }
+			NOT = { var:te_pa_mai2_type ?= 12 }
+			NOT = { var:te_pa_mai4_type ?= 12 }
+		}
+		AND = {
+			var:te_pa_mai3_type ?= 18
+			var:te_cw_type ?= movement_type:movement_hindu_nationalist
+			NOT = { var:te_pa_mai1_type ?= 18 }
+			NOT = { var:te_pa_mai2_type ?= 18 }
+			NOT = { var:te_pa_mai4_type ?= 18 }
+		}
+		AND = {
+			var:te_pa_mai3_type ?= 29
+			var:te_cw_type ?= movement_type:movement_muslim_nationalist
+			NOT = { var:te_pa_mai1_type ?= 29 }
+			NOT = { var:te_pa_mai2_type ?= 29 }
+			NOT = { var:te_pa_mai4_type ?= 29 }
+		}
+		AND = {
+			var:te_pa_mai3_type ?= 37
+			var:te_cw_type ?= movement_type:movement_religious_minority
+			NOT = { var:te_pa_mai1_type ?= 37 }
+			NOT = { var:te_pa_mai2_type ?= 37 }
+			NOT = { var:te_pa_mai4_type ?= 37 }
+		}
+		AND = {
+			var:te_pa_mai3_type ?= 40
+			var:te_cw_type ?= movement_type:movement_slave_revolt
+			NOT = { var:te_pa_mai1_type ?= 40 }
+			NOT = { var:te_pa_mai2_type ?= 40 }
+			NOT = { var:te_pa_mai4_type ?= 40 }
+		}
+	}
+}
+te_pa_gen_ma_won_i4 = {
+	OR = {
+		AND = {
+			var:te_pa_mai4_type ?= 12
+			var:te_cw_type ?= movement_type:movement_cultural_minority
+			NOT = { var:te_pa_mai1_type ?= 12 }
+			NOT = { var:te_pa_mai2_type ?= 12 }
+			NOT = { var:te_pa_mai3_type ?= 12 }
+		}
+		AND = {
+			var:te_pa_mai4_type ?= 18
+			var:te_cw_type ?= movement_type:movement_hindu_nationalist
+			NOT = { var:te_pa_mai1_type ?= 18 }
+			NOT = { var:te_pa_mai2_type ?= 18 }
+			NOT = { var:te_pa_mai3_type ?= 18 }
+		}
+		AND = {
+			var:te_pa_mai4_type ?= 29
+			var:te_cw_type ?= movement_type:movement_muslim_nationalist
+			NOT = { var:te_pa_mai1_type ?= 29 }
+			NOT = { var:te_pa_mai2_type ?= 29 }
+			NOT = { var:te_pa_mai3_type ?= 29 }
+		}
+		AND = {
+			var:te_pa_mai4_type ?= 37
+			var:te_cw_type ?= movement_type:movement_religious_minority
+			NOT = { var:te_pa_mai1_type ?= 37 }
+			NOT = { var:te_pa_mai2_type ?= 37 }
+			NOT = { var:te_pa_mai3_type ?= 37 }
+		}
+		AND = {
+			var:te_pa_mai4_type ?= 40
+			var:te_cw_type ?= movement_type:movement_slave_revolt
+			NOT = { var:te_pa_mai1_type ?= 40 }
+			NOT = { var:te_pa_mai2_type ?= 40 }
+			NOT = { var:te_pa_mai3_type ?= 40 }
+		}
+	}
 }
 
 # Scope: a political movement. Its type runs the organizations' logic (the organizations design § 21.3,
 # private_actors_config.ORG_BUILT, which grows a slice at a time): a hosted movement of another type is a bare
 # movement actor, with no militancy, stage, holding or name.
 te_pa_gen_org_built = {
-	OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_communist is_political_movement_type = movement_fascist is_political_movement_type = movement_labor is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_socialist is_political_movement_type = movement_tokugawa_loyalist }
+	OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_communist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_fascist is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_labor is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary is_political_movement_type = movement_religious_minority is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_socialist is_political_movement_type = movement_tokugawa_loyalist is_political_movement_type = movement_yugoslav_national }
 }
 
 # Scope: a country, a revolution's uprising. The movement type that rose (var:te_cw_type, the civil-war
@@ -10344,18 +10824,29 @@ te_pa_gen_org_built_cw_type = {
 		var:te_cw_type ?= movement_type:movement_bonapartist
 		var:te_cw_type ?= movement_type:movement_carlist
 		var:te_cw_type ?= movement_type:movement_communist
+		var:te_cw_type ?= movement_type:movement_cossack
+		var:te_cw_type ?= movement_type:movement_cultural_minority
+		var:te_cw_type ?= movement_type:movement_dominican_national
 		var:te_cw_type ?= movement_type:movement_fascist
+		var:te_cw_type ?= movement_type:movement_german_national
+		var:te_cw_type ?= movement_type:movement_hindu_nationalist
+		var:te_cw_type ?= movement_type:movement_india_pan_national
+		var:te_cw_type ?= movement_type:movement_italian_national
 		var:te_cw_type ?= movement_type:movement_labor
 		var:te_cw_type ?= movement_type:movement_legitimist
 		var:te_cw_type ?= movement_type:movement_meiji_restorationist
 		var:te_cw_type ?= movement_type:movement_miguelist
+		var:te_cw_type ?= movement_type:movement_muslim_nationalist
 		var:te_cw_type ?= movement_type:movement_nihilist
 		var:te_cw_type ?= movement_type:movement_orleanist
 		var:te_cw_type ?= movement_type:movement_pro_slavery
 		var:te_cw_type ?= movement_type:movement_reactionary
+		var:te_cw_type ?= movement_type:movement_religious_minority
 		var:te_cw_type ?= movement_type:movement_royalist_absolutist
+		var:te_cw_type ?= movement_type:movement_slave_revolt
 		var:te_cw_type ?= movement_type:movement_socialist
 		var:te_cw_type ?= movement_type:movement_tokugawa_loyalist
+		var:te_cw_type ?= movement_type:movement_yugoslav_national
 	}
 }
 
@@ -10489,6 +10980,13 @@ te_pa_gen_od_in_force = {
 		AND = { var:$VAR$ ?= 111 owner = { has_law = law_type:law_secret_police } }
 		AND = { var:$VAR$ ?= 112 owner = { has_law = law_type:law_jeune_ecole } }
 		AND = { var:$VAR$ ?= 113 owner = { has_law = law_type:law_isolationism } }
+		AND = { var:$VAR$ ?= 114 owner = { has_law = law_type:law_peasant_proprietorship } }
+		AND = { var:$VAR$ ?= 115 owner = { has_law = law_type:law_collectivized_agriculture } }
+		AND = { var:$VAR$ ?= 116 owner = { has_law = law_type:law_ministry_of_religion } }
+		AND = { var:$VAR$ ?= 117 owner = { has_law = law_type:law_free_testation } }
+		AND = { var:$VAR$ ?= 118 owner = { has_law = law_type:law_national_guard } }
+		AND = { var:$VAR$ ?= 119 owner = { has_law = law_type:law_guaranteed_liberties } }
+		AND = { var:$VAR$ ?= 120 owner = { has_law = law_type:law_public_schools } }
 	}
 }
 
@@ -10609,6 +11107,13 @@ te_pa_gen_od_enacting = {
 		AND = { var:$VAR$ ?= 111 owner = { is_enacting_law = law_type:law_secret_police } }
 		AND = { var:$VAR$ ?= 112 owner = { is_enacting_law = law_type:law_jeune_ecole } }
 		AND = { var:$VAR$ ?= 113 owner = { is_enacting_law = law_type:law_isolationism } }
+		AND = { var:$VAR$ ?= 114 owner = { is_enacting_law = law_type:law_peasant_proprietorship } }
+		AND = { var:$VAR$ ?= 115 owner = { is_enacting_law = law_type:law_collectivized_agriculture } }
+		AND = { var:$VAR$ ?= 116 owner = { is_enacting_law = law_type:law_ministry_of_religion } }
+		AND = { var:$VAR$ ?= 117 owner = { is_enacting_law = law_type:law_free_testation } }
+		AND = { var:$VAR$ ?= 118 owner = { is_enacting_law = law_type:law_national_guard } }
+		AND = { var:$VAR$ ?= 119 owner = { is_enacting_law = law_type:law_guaranteed_liberties } }
+		AND = { var:$VAR$ ?= 120 owner = { is_enacting_law = law_type:law_public_schools } }
 	}
 }
 
@@ -10730,6 +11235,13 @@ te_pa_gen_od_open = {
 		AND = { var:$VAR$ ?= 111 owner = { NOT = { has_law = law_type:law_secret_police } any_law = { type = law_type:law_secret_police law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 112 owner = { NOT = { has_law = law_type:law_jeune_ecole } any_law = { type = law_type:law_jeune_ecole law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 113 owner = { NOT = { has_law = law_type:law_isolationism } any_law = { type = law_type:law_isolationism law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 114 owner = { NOT = { has_law = law_type:law_peasant_proprietorship } any_law = { type = law_type:law_peasant_proprietorship law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 115 owner = { NOT = { has_law = law_type:law_collectivized_agriculture } any_law = { type = law_type:law_collectivized_agriculture law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 116 owner = { NOT = { has_law = law_type:law_ministry_of_religion } any_law = { type = law_type:law_ministry_of_religion law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 117 owner = { NOT = { has_law = law_type:law_free_testation } any_law = { type = law_type:law_free_testation law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 118 owner = { NOT = { has_law = law_type:law_national_guard } any_law = { type = law_type:law_national_guard law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 119 owner = { NOT = { has_law = law_type:law_guaranteed_liberties } any_law = { type = law_type:law_guaranteed_liberties law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 120 owner = { NOT = { has_law = law_type:law_public_schools } any_law = { type = law_type:law_public_schools law_is_available = yes } } }
 	}
 }
 
@@ -10851,6 +11363,13 @@ te_pa_gen_od_gov_keeps = {
 		AND = { var:$VAR$ ?= 111 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_secret_police value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_secret_police value < neutral } } } } }
 		AND = { var:$VAR$ ?= 112 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_jeune_ecole value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_jeune_ecole value < neutral } } } } }
 		AND = { var:$VAR$ ?= 113 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_isolationism value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_isolationism value < neutral } } } } }
+		AND = { var:$VAR$ ?= 114 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_peasant_proprietorship value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_peasant_proprietorship value < neutral } } } } }
+		AND = { var:$VAR$ ?= 115 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_collectivized_agriculture value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_collectivized_agriculture value < neutral } } } } }
+		AND = { var:$VAR$ ?= 116 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_ministry_of_religion value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_ministry_of_religion value < neutral } } } } }
+		AND = { var:$VAR$ ?= 117 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_free_testation value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_free_testation value < neutral } } } } }
+		AND = { var:$VAR$ ?= 118 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_national_guard value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_national_guard value < neutral } } } } }
+		AND = { var:$VAR$ ?= 119 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_guaranteed_liberties value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_guaranteed_liberties value < neutral } } } } }
+		AND = { var:$VAR$ ?= 120 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_public_schools value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_public_schools value < neutral } } } } }
 	}
 }
 
@@ -10972,5 +11491,12 @@ te_pa_gen_od_ig_below = {
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 111 } law_stance = { law = law_type:law_secret_police value < $STANCE$ } }
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 112 } law_stance = { law = law_type:law_jeune_ecole value < $STANCE$ } }
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 113 } law_stance = { law = law_type:law_isolationism value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 114 } law_stance = { law = law_type:law_peasant_proprietorship value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 115 } law_stance = { law = law_type:law_collectivized_agriculture value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 116 } law_stance = { law = law_type:law_ministry_of_religion value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 117 } law_stance = { law = law_type:law_free_testation value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 118 } law_stance = { law = law_type:law_national_guard value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 119 } law_stance = { law = law_type:law_guaranteed_liberties value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 120 } law_stance = { law = law_type:law_public_schools value < $STANCE$ } }
 	}
 }

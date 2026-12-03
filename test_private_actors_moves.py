@@ -632,7 +632,10 @@ class StateActionsTest(unittest.TestCase):
                                  # organizations B1: an Attack's and a Sabotage of infrastructure's marks on a state, the
                                  # March's costs and the shock of a head of state killed (te_pa_orgv_b_effects.txt)
                                  "te_pa_org_attacked", "te_pa_org_sabotaged_infra", "te_pa_org_march_policed",
-                                 "te_pa_org_march_forbidden", "te_pa_org_regicide_shock"})
+                                 "te_pa_org_march_forbidden", "te_pa_org_regicide_shock",
+                                 # organizations C: Disobedience's and a Parallel Administration's marks on a state
+                                 # (te_pa_orgv_c_effects.txt)
+                                 "te_pa_org_disobey", "te_pa_org_parallel"})
         guarded = 0
         for name, body in bodies.items():
             for m in re.finditer(r"\bremove_modifier = (\S+)", body):

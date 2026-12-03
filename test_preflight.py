@@ -79,6 +79,30 @@ class SelectionTests(unittest.TestCase):
         with mock.patch("sys.stderr"), self.assertRaises(SystemExit):
             preflight.main(["--jobs", "0", "--list"])
 
+    def test_a_failing_suite_ends_with_what_failed(self):
+        # 2026-12-03: an xdist INTERNALERROR's traceback filled the 80 lines a failing check shows, and both FAILED
+        # lines were above them
+        output = "\n".join(
+            ["FAILED test_a.py::T::test_one - AssertionError", "ERROR test_b.py - ImportError",
+             "[gw2] node down: Not properly terminated", "replacing crashed worker gw2"]
+            + [f"INTERNALERROR> frame {n}" for n in range(200)]
+            + ["2 failed, 10 passed in 3.00s"])
+        with mock.patch.object(preflight, "git", return_value="test_a.py\n"), \
+                mock.patch.object(preflight, "sh", return_value=preflight.Result(False, output)):
+            result = preflight.check_tests(ctx())
+        tail = result.output.rstrip().splitlines()[-80:]
+        for line in ("FAILED test_a.py::T::test_one - AssertionError", "ERROR test_b.py - ImportError",
+                     "[gw2] node down: Not properly terminated", "replacing crashed worker gw2"):
+            self.assertIn(line, tail)
+        self.assertTrue(result.output.startswith(output))
+
+    def test_a_passing_suite_and_a_long_list_of_failures(self):
+        self.assertEqual(preflight.failures_last("10 passed in 1.00s"), "10 passed in 1.00s")
+        many = "\n".join(f"FAILED test_a.py::T::test_{n}" for n in range(100))
+        tail = preflight.failures_last(many).splitlines()
+        self.assertEqual(len([ln for ln in tail[100:] if ln.startswith("FAILED")]), preflight.TEST_FAILURES_SHOWN)
+        self.assertIn("and 60 more", tail[-1])
+
     def test_script_change_runs_the_audits(self):
         ids = [c.id for c in preflight.select(args(), ["events/banking_events.txt"])]
         self.assertIn("audits", ids)

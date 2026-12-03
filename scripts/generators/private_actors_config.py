@@ -167,14 +167,14 @@ MOVEMENT_MONEY_EXCLUDED = (
 # 2026-12-02: "Let's do it!"): a labor movement is represented by its Union in every country where it has formed; the
 # types of ORG_VANGUARD_B1 since slice B1. The
 # generated trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1
-# it takes every type the generator knows as well. Never a type of MOVEMENT_MONEY_EXCLUDED (the owner's standing rule: no
-# mechanic that targets a culture or a religion), in play or in debug; test_gen_private_actors.py fails on one. Never a
-# type whose definition picks a culture or a religion for each movement (culture_selection_trigger,
-# religion_selection_trigger: movement_muslim_nationalist, movement_slave_revolt, and movement_hindu_nationalist with
-# them for simplicity, the generator's Plan.ma_keyed, read off the parsed types), since a country can hold more than
-# one movement of such a type and the mirror is keyed by type alone: such types need a key by culture or religion,
-# which the organizations design (docs/superpowers/specs/2026-12-01-pa-organizations-design.md) will give. The
-# generator refuses a type here that te_pa_gen_ma_type_do does not know.
+# it takes every type the generator knows as well. Never a type of MA_NEVER_HOSTED (the state church's) or MA_HOST_WAITS
+# (the cultural majority's, slice B2), in play or in debug: the organizations design § 21.3 made MA_NEVER_HOSTED the
+# hosting guard in place of the firms' movement-money list, MOVEMENT_MONEY_EXCLUDED. A type whose definition picks a
+# culture or a religion for each movement (culture_selection_trigger, religion_selection_trigger: the generator's
+# Plan.ma_keyed, read off the parsed types) can have more than one movement in a country, so it is hosted through the
+# identity slots (slice C, § 14: ORG_SLOT_N a country, each holding the type and the movement's own culture or religion,
+# the mirror keyed by slot), never by its type key. The generator refuses a type here that te_pa_gen_ma_type_do does
+# not know.
 # Slice B1 (the organizations design § 18 B): the Vanguard or paramilitary's sixteen types, its Vanguard, Paramilitary
 # and Legitimist flavors; the cultural majority's Supremacist organization waits for slice B2, with the attack on
 # civilians it carries (§ 13.3, MA_HOST_WAITS).
@@ -184,7 +184,26 @@ ORG_VANGUARD_B1: tuple = (
     "movement_royalist_absolutist", "movement_legitimist", "movement_orleanist", "movement_bonapartist",
     "movement_carlist", "movement_miguelist", "movement_tokugawa_loyalist", "movement_meiji_restorationist",
 )
-MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1)
+# Slice C (the organizations design § 18 C): the National organization's eleven types (§ 7.3). Five pick a culture or a
+# religion for each movement (Plan.ma_keyed less the state church's: the cultural and religious minorities, the slave
+# revolts, the Hindu and Muslim nationalists), so a country can hold several, and they are hosted through the identity
+# slots (§ 14, ORG_SLOT_N); the pan-national types and the Cossacks are one a country and keyed by type.
+ORG_NATIONAL_C: tuple = (
+    "movement_cultural_minority", "movement_slave_revolt", "movement_religious_minority",
+    "movement_muslim_nationalist", "movement_hindu_nationalist",
+    "movement_india_pan_national", "movement_german_national", "movement_italian_national",
+    "movement_yugoslav_national", "movement_dominican_national", "movement_cossack",
+)
+MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_NATIONAL_C)
+# The identity slots a country holds (§ 14; the owner, 2026-12-01: "Good, as long as it is the 4 largest, I think this
+# works"): the four largest movements of the slot types (those whose definition picks a culture or a religion for each
+# movement) hold one each. A slot is the country's te_pa_mai<n>_type (the type's te_pa_gen_mv_n), te_pa_mai<n>_who (the
+# movement's own culture or religion, stored from its own link) and te_pa_mai<n>_since (the month taken), with
+# te_pa_mam_sup_i<n> its support at the quarter's last reading; the slot's mirror is keyed i<n>
+# (te_pa_mam_<field>_i<n>), so the generated mirror's effects serve a slot as they serve a type (MV = i<n>). The record
+# holds its slot as te_pa_org_slot (MA_DERIVED_FIELDS: found again from its own people at every attach). The quarter's
+# ranking and its margins: te_pa_org_slot_effects.txt, te_pa_org_slot_values.txt.
+ORG_SLOT_N: int = 4
 
 # A movement actor's record outlasts its host (the chassis S4, design § 7.4). While the movement lives the record is on
 # it; the country keeps a copy of its lasting state, the mirror, in country variables keyed by the type's key
@@ -296,6 +315,12 @@ ORG_RECORD_A2B: tuple = (
 ORG_RECORD_B1: tuple = (
     "te_pa_org_march_month", "te_pa_org_march_until", "te_pa_org_revulsion_until", "te_pa_org_anger_until",
 )
+# Organizations (slice C, te_pa_orgv_c_effects.txt): the National organization's last Disobedience (once in two years)
+# and its Parallel Administration's end (two years), both month stamps (ORG_RECORD_C_STAMPS), and the state that
+# administration stands in (a state reference: the quarter drops it once the state is gone or another's, and the
+# Sweep and the rule's teardown end the administration there).
+ORG_RECORD_C_STAMPS: tuple = ("te_pa_org_disobey_month", "te_pa_org_parallel_until")
+ORG_RECORD_C: tuple = (*ORG_RECORD_C_STAMPS, "te_pa_org_parallel_at")
 # The fields of ORG_RECORD_STATE that are not month stamps: the free ban's flag and the AI pairing's mark.
 ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # Militancy's terms (§ 8.1), in the order the hover lists them: each a value te_pa_ml_<term>_value
@@ -335,6 +360,8 @@ MA_MIRROR_FIELDS: tuple = (
     *ORG_RECORD_A2B,
     # organizations (B1): the March's and the regicide's stamps
     *ORG_RECORD_B1,
+    # organizations (slice C): the National organization's Disobedience's and Parallel Administration's
+    *ORG_RECORD_C,
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
@@ -360,6 +387,8 @@ MA_MONTH_STAMPS: tuple = (
     *ORG_RECORD_A2B_STAMPS,
     # organizations (B1): the March's month and its year's end, the revulsion's end and the public anger's
     *ORG_RECORD_B1,
+    # organizations (slice C): the last Disobedience's month and the Parallel Administration's end
+    *ORG_RECORD_C_STAMPS,
 )
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
@@ -383,11 +412,11 @@ MA_DERIVED_FIELDS: tuple = (
     # at each quarter)
     "te_pa_mil", *(f"te_pa_ml_{t}" for t in ORG_MIL_TERMS),
     *(f"te_pa_{h}_{part}" for h in ("org", "cell", "arm") for part in ("ceil", "upk", "st", "price", "q0", "dy")),
-    # organizations (A2a): its goals' pressure, weight, score and chance this turn (te_pa_score_one's, for its six goals,
-    # § 10.6), and a campaign's staging, the firms' shared spender's (its sum wanted, open and secret parts, paid, units
+    # organizations (A2a): its goals' pressure, weight, score and chance this turn (te_pa_score_one's, for its goals,
+    # § 10.6; slice C's Autonomy among them), and a campaign's staging, the firms' shared spender's (its sum wanted, open and secret parts, paid, units
     # and momentum; and its open money since its last turn, dropped at each turn, Donation Limits' year)
     *(f"te_pa_{k}_o_{g}" for k in ("p", "w", "s", "n")
-      for g in ("demand", "recog", "growth", "resist", "power", "share", "defend")),
+      for g in ("demand", "recog", "growth", "resist", "power", "share", "auton", "defend")),
     "te_pa_cm_want", "te_pa_cm_open", "te_pa_cm_hidden", "te_pa_cm_paid", "te_pa_cm_units", "te_pa_cm_mom",
     "te_pa_cm_open_year",
     # pa7: the spend's parts, which te_pa_cm_pick writes afresh for every spender (an organization's one part, share 1,
@@ -396,6 +425,12 @@ MA_DERIVED_FIELDS: tuple = (
     "te_pa_cm_n2", "te_pa_cm_n3",
     # organizations (A2b): its Demand's number in ORG_DEMAND_LAWS, written at each turn (te_pa_orgv_turn)
     "te_pa_org_demand",
+    # organizations (C, § 14): its identity slot, 1 to ORG_SLOT_N, found from its own people at every attach
+    # (te_pa_gen_ma_slot_find) and set by the quarter's ranking when it takes one (te_pa_org_slot_take); the mirror is
+    # the slot's, so the field is never mirrored; and a movement's count of the quarter's readings that it beat a slot
+    # by both margins (te_pa_org_slot_challenge), on a movement with no record, dropped at a reading it fails and when it
+    # takes a slot
+    "te_pa_org_slot", "te_pa_mv_slot_chal_n",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).
@@ -421,6 +456,9 @@ MA_STAGED_FIELDS: tuple = (
     "te_pa_stake_law", "te_pa_stake_trade", "te_pa_stake_sign", "te_pa_cm_lawside", "te_pa_cm_gov", "te_pa_ofv_click",
     # and its secret part's reclassing in its Funds' tallies (te_pa_spend_reclass), now an organization's too (§ 21.7)
     "te_pa_reclass_amt",
+    # organizations (C): the challenger's own mark while the org_slots_largest self-check counts the other movements
+    # that beat the slot (te_pa_org_selfcheck_slots_largest_arm)
+    "te_pa_mv_slot_sc",
 )
 
 # ---------------------------------------------------------------------------
@@ -613,17 +651,17 @@ ORG_REGICIDE = (
 
 # The types the organizations' logic runs for (§ 21.3: te_pa_gen_org_built), a slice at a time: A the Union; B the
 # Vanguard or paramilitary's 17 (B1's sixteen, ORG_VANGUARD_B1; B2 the cultural majority's); C the National
-# organization's 11; D the Reform league's 15; E the pan-religious type. A type hosted outside it (under the debug
-# switch every hostable type is hosted) is a bare movement actor: no militancy, stage, holding or name.
-ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1)
+# organization's 11 (ORG_NATIONAL_C); D the Reform league's 15; E the pan-religious type. A type hosted outside it
+# (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy, stage, holding or name.
+ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_NATIONAL_C)
 # The hosting guard (§ 21.3), in place of the firms' movement-money list (MOVEMENT_MONEY_EXCLUDED, which stays the firms'
 # list, so firms never fund the supremacist movement): a type never hosted, in play or in debug. The state church's
 # movement has no organization (§ 7.3).
 MA_NEVER_HOSTED: tuple = ("movement_religious_majority",)
 # Types not hosted yet, each with the slice that hosts it: the cultural majority's organization is the identity bar's
 # hardest case, and waits for slice B, after the identity audit has merged (§ 7.3). The types a country can hold more
-# than one movement of (a culture or a religion picked for each: Plan.ma_keyed) are not hosted by type at all; slice C
-# hosts them through the identity slots (§ 14).
+# than one movement of (a culture or a religion picked for each: Plan.ma_keyed) are not hosted by type at all: since
+# slice C they are hosted through the identity slots (§ 14, ORG_SLOT_N).
 MA_HOST_WAITS = {"movement_cultural_majority": ("slice B2 (§ 7.3, § 13.3): hosted by type with the attack on civilians "
                                                 "its Supremacist organization carries")}
 
@@ -691,12 +729,17 @@ ORG_NAME_PARTS: tuple = (
     # "Volunteers" rendered "Irish <short> Volunteers", the Irish Volunteers' words and one more (slice B1)
     OrgNamePart("Volunteer Bands", "vanguard", "legitimist", "adj_short", wing=True),
     OrgNamePart("Partisans", "vanguard", "legitimist", "adj_short", wing=True),
-    # 29-36 the National organization (slice C)
+    # 29-36 the National organization (slice C). Parts 31 and 32 were changed in place in slice C, before any save
+    # stored a number (no National type was hosted before): the design's "Association" rendered "German Association",
+    # the German National Association less a word, and "Indian Association", a real body of 1876; its "Rights League"
+    # rendered "Catholic Rights League", the Catholic League and a word (the deny-list test with every people's name).
+    # Part 33, the design's "National Assembly", likewise: it rendered "French National Assembly" and "Hungarian
+    # National Assembly", the names of real parliaments, which the deny list does not hold but a player would misread
     OrgNamePart("National Union", "national", None, "who"),
     OrgNamePart("People's Council", "national", None, "who"),
-    OrgNamePart("Association", "national", None, "who"),
-    OrgNamePart("Rights League", "national", None, "who"),
-    OrgNamePart("National Assembly", "national", None, "who", from_year=1900),
+    OrgNamePart("Cultural Association", "national", None, "who"),
+    OrgNamePart("Rights Committee", "national", None, "who"),
+    OrgNamePart("Autonomy Congress", "national", None, "who", from_year=1900),
     OrgNamePart("Volunteer Army", "national", None, "who", wing=True, to_year=1900),
     OrgNamePart("Liberation Army", "national", None, "who", wing=True, from_year=1900),
     OrgNamePart("Freedom Fighters", "national", None, "who", wing=True, from_year=1945),
@@ -710,6 +753,22 @@ ORG_NAME_PARTS: tuple = (
 # A movement type with no short name in vanilla (§ 21.13): the generator writes te_pa_org_short_<type> from its own key
 # where vanilla has one ($movement_<type>_short$), and from these where it has none.
 ORG_SHORT_NAMES = {"movement_carlist": "Carlist", "movement_miguelist": "Miguelist"}
+# The National organization's [Who] (§ 12.2, § 21.10, slice C). A type whose definition picks a culture or a religion
+# for each movement (Plan.ma_people) is named by its people: the culture's or the faith's name, copied from the
+# movement's own link for the text alone (te_pa_r_who on its row, te_pa_l_who on a ledger line or on the country for a
+# notice; pa_identity_audit's display copies). Every other National type is named by its cause, as are the types listed
+# here though their movement has a faith: the Hindu nationalists, whose faith is always Hinduism, are named apart from
+# a Hindu minority's organization (§ 21.10: "the Hindu nationalists' by $movement_hindu_nationalist_short$").
+ORG_WHO_BY_NAME: tuple = ("movement_hindu_nationalist",)
+# A cause's word for [Who]: the type's own short name ($movement_<type>_short$) unless it is listed here. Vanilla's
+# short names for the pan-national types end in "National" ("German National"), which doubles with the National parts
+# ("German National National Union") and lands on real organizations ("German National Association", "Indian National
+# Liberation Army" one word from the Indian National Army: the deny-list test), so these name the cause by its people's
+# adjective alone ("German People's Council"). The Cossacks and the Hindu nationalists keep vanilla's ("Cossack",
+# "Hindu Nationalist").
+ORG_WHO_NAMES = {"movement_india_pan_national": "Indian", "movement_german_national": "German",
+                 "movement_italian_national": "Italian", "movement_yugoslav_national": "Yugoslav",
+                 "movement_dominican_national": "Dominican"}
 
 # Organizations A2b (§ 10.4, § 21.5): the laws an organization's Demand may name, its own list and not the firms'
 # LAW_TABLE, so no firm gains a stance row on a law it does not care about. A Demand is its movement's most desired law
@@ -761,6 +820,11 @@ ORG_DEMAND_LAWS: tuple = (
     "law_partible", "law_wealth_voting", "law_combination_acts", "law_auxiliary_fleet", "law_professional_navy",
     "law_diplomatic_navy", "law_corporatized_unions", "law_agrarianism", "law_peasant_levies",
     "law_littoral_defense", "law_merchant_navy", "law_secret_police", "law_jeune_ecole", "law_isolationism",
+    # Slice C's (the National organization's eleven types), by slice B's rule. Most of what these types' ideologies
+    # want is in a group that acts by kind of people, so most National organizations declare no Demand and pursue
+    # Autonomy, Recognition and the rest (§ 21.5).
+    "law_peasant_proprietorship", "law_collectivized_agriculture", "law_ministry_of_religion", "law_free_testation",
+    "law_national_guard", "law_guaranteed_liberties", "law_public_schools",
 )
 # The law groups no Demand may name (ORG_DEMAND_LAWS' comment): the identity audit's groups that act by kind of people,
 # and the mod's LGBTQ rights.
@@ -769,6 +833,9 @@ ORG_DEMAND_KIND_GROUPS: tuple = (
     "lawgroup_colonization", "lawgroup_edo_social_system", "lawgroup_genetic_rights", "lawgroup_human_augmentation",
     "lawgroup_language_policy", "lawgroup_minority_rights", "lawgroup_slavery", "lawgroup_state_power",
     "lawgroup_LGBTQ_rights",
+    # slice C: the religious minorities' and the two nationalisms' ideology approves No Women's Rights; a pledge on
+    # women's rights acts by kind of people as one on LGBTQ rights does, so no organization asks for it
+    "lawgroup_rights_of_women",
 )
 
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
