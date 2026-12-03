@@ -26135,6 +26135,86 @@
   "en": "Our Counteroffer Refused",
   "es": "Nuestra contraoferta, rechazada"
  },
+ "te_pa_org.2.a": {
+  "en": "Order a sweep of its network.",
+  "es": "Ordenar una redada contra su red."
+ },
+ "te_pa_org.2.b": {
+  "en": "Declare emergency measures.",
+  "es": "Declarar medidas de emergencia."
+ },
+ "te_pa_org.2.c": {
+  "en": "Offer them terms to put the weapons down.",
+  "es": "Ofrecerles condiciones para que depongan las armas."
+ },
+ "te_pa_org.2.d": {
+  "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] has taken up arms. It now keeps an armed wing, answerable to its own leaders and not to any law. Its members have bought or taken weapons, and some of them have learned to use them.",
+  "es": "La organización de [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] ha tomado las armas. Ahora mantiene un brazo armado, que responde ante sus propios dirigentes y no ante ley alguna. Sus miembros han comprado o tomado armas, y algunos han aprendido a usarlas."
+ },
+ "te_pa_org.2.e": {
+  "en": "We will not act yet.",
+  "es": "Todavía no actuaremos."
+ },
+ "te_pa_org.2.f": {
+  "en": "Remarks heard in the capital in the week the news spread.\\n\\n\\\"The shop on the corner has put bars on its windows, and the baker opposite says he will do the same.\\\"\\n\\n\\\"I gave them money when they were collecting for the families. I would not give it now.\\\"\\n\\n\\\"My son goes to their meetings. I have told him not to bring anything home.\\\"\\n\\n\\\"My landlord says he will sell the building and go to his sister's in the country before any shooting starts.\\\"",
+  "es": "Comentarios oídos en la capital la semana en que se difundió la noticia.\\n\\n«La tienda de la esquina ha puesto rejas en las ventanas, y el panadero de enfrente dice que hará lo mismo.»\\n\\n«Les di dinero cuando recaudaban para las familias. Ahora no se lo daría.»\\n\\n«Mi hijo va a sus reuniones. Le he dicho que no traiga nada a casa.»\\n\\n«Mi casero dice que venderá el edificio y se irá a casa de su hermana, en el campo, antes de que empiecen los tiros.»"
+ },
+ "te_pa_org.2.f_union": {
+  "en": "\\\"You are my brother, so I will tell you and nobody else. I have joined the squads. We drill on Sundays past the gravel pits, twenty of us, with what guns the committee could buy. I did not join to start anything. If men are sent to break a picket, or soldiers, I want someone on our side who can stand their ground.\\\"",
+  "es": "«Eres mi hermano, así que te lo diré a ti y a nadie más. Me he unido a las escuadras. Hacemos instrucción los domingos, más allá de las canteras de grava, veinte hombres, con las armas que el comité pudo comprar. No me uní para empezar nada. Si envían hombres a romper un piquete, o soldados, quiero tener a alguien de nuestro lado que sepa mantenerse firme.»"
+ },
+ "te_pa_org.2.t": {
+  "en": "Under Arms",
+  "es": "En armas"
+ },
+ "te_pa_org.5.a": {
+  "en": "Grant what they ask.",
+  "es": "Conceder lo que piden."
+ },
+ "te_pa_org.5.b": {
+  "en": "We will neither grant it nor refuse it.",
+  "es": "No lo concederemos ni lo rechazaremos."
+ },
+ "te_pa_org.5.c": {
+  "en": "Refuse the petition.",
+  "es": "Rechazar la petición."
+ },
+ "te_pa_org.5.d_demand": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. It does not ask for the law at once. It asks for our pledge that the law will be in force within two years. Its branches collected names for the petition at their meetings, and its leaders wait for our answer.",
+  "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. No pide la ley de inmediato. Pide nuestro compromiso de que la ley estará en vigor en dos años. Sus delegaciones recogieron firmas para la petición en sus reuniones, y sus dirigentes esperan nuestra respuesta."
+ },
+ "te_pa_org.5.d_demand_mil": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')], and asks for our pledge that the law will be in force within two years. Its leaders have presented the petition as their last request. They have told their members that if we refuse, the organization will ask the government for nothing more.",
+  "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')], y pide nuestro compromiso de que la ley estará en vigor en dos años. Sus dirigentes han presentado la petición como su última solicitud. Han dicho a sus miembros que, si nos negamos, la organización no volverá a pedir nada al gobierno."
+ },
+ "te_pa_org.5.d_recog": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to recognize it: to deal with its officers as the lawful representatives of its members, and to say so publicly. It keeps its offices and its lists of members open, and its leaders wait for our answer.",
+  "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] ha pedido al gobierno que la reconozca: que trate con sus directivos como representantes legítimos de sus miembros y que lo diga públicamente. Mantiene abiertas sus oficinas y sus listas de miembros, y sus dirigentes esperan nuestra respuesta."
+ },
+ "te_pa_org.5.d_terms": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')], which works in hiding, has sent word that it is ready to come back into the open on terms: an amnesty for its members, and its demands heard. The message reached us through a go-between, who knows only that it came from the organization's leaders.",
+  "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')], que actúa en la clandestinidad, ha hecho saber que está dispuesta a salir a la luz con condiciones: una amnistía para sus miembros y que se oigan sus demandas. El mensaje nos llegó por un intermediario, que solo sabe que procedía de los dirigentes de la organización."
+ },
+ "te_pa_org.5.e": {
+  "en": "Answer as our policy toward the organization has it.",
+  "es": "Responder según lo que dicte nuestra política hacia la organización."
+ },
+ "te_pa_org.5.f": {
+  "en": "A clerk at the government's registry, to a new colleague:\\n\\n\\\"This one came with its own porters. Four boxes of names, every page numbered and signed at the foot by someone who swears the names on it are real. We count the pages, not the names. We note the day it came, write the receipt for the porters, and carry the boxes upstairs, where they will stand in the corridor until somebody above us decides what to answer.\\\"",
+  "es": "Un funcionario del registro del gobierno, a un nuevo compañero:\\n\\n«Esta ha venido con sus propios porteadores. Cuatro cajas de nombres, cada página numerada y firmada al pie por alguien que jura que los nombres son reales. Contamos las páginas, no los nombres. Anotamos el día en que llegó, extendemos el recibo a los porteadores y subimos las cajas, donde se quedarán en el pasillo hasta que alguien por encima de nosotros decida qué responder.»"
+ },
+ "te_pa_org.5.f_terms": {
+  "en": "The go-between came to the side door of the government building after dark and asked for the officer on duty. She carried one envelope, unsealed, and waited while he read the letter inside. It asked for an amnesty and named the organization, but no person. When he asked who had sent her, she said a man she did not know had paid her in the market that morning. The officer wrote down what she said, kept the envelope, and let her go.",
+  "es": "La intermediaria llegó a la puerta lateral del edificio del gobierno después de anochecer y preguntó por el oficial de guardia. Llevaba un solo sobre, sin sellar, y esperó mientras él leía la carta. Pedía una amnistía y nombraba a la organización, pero a ninguna persona. Cuando él le preguntó quién la enviaba, dijo que un hombre al que no conocía le había pagado en el mercado esa mañana. El oficial anotó lo que ella dijo, se quedó con el sobre y la dejó marchar."
+ },
+ "te_pa_org.5.f_union": {
+  "en": "To the government, from the executive committee of the union. We send our request in writing, with the names of the members who stand behind it, branch by branch. Our members have been told that the committee asked for this and for nothing else, and that they are to keep to their work while they wait. The committee will read the government's answer aloud at every branch when it comes.",
+  "es": "Al gobierno, del comité ejecutivo del sindicato. Enviamos nuestra solicitud por escrito, con los nombres de los miembros que la respaldan, delegación por delegación. A nuestros miembros se les ha dicho que el comité pidió esto y nada más, y que deben seguir con su trabajo mientras esperan. El comité leerá en voz alta la respuesta del gobierno en cada delegación cuando llegue."
+ },
+ "te_pa_org.5.t": {
+  "en": "An Organization's Petition",
+  "es": "La petición de una organización"
+ },
  "te_pb_summit.1.a": {
   "en": "Reaffirm what binds us together.",
   "es": "Reafirmar lo que nos une."
