@@ -10783,7 +10783,7 @@
  te_nation_gdpg_fewer:0 "Show Fewer"
  te_nation_gdpg_more:0 "Show All"
  te_nation_gdpg_none:0 "Counted once a month for a player's country. The first count is due within the month."
- te_nation_gdpg_row_tt:0 "#header [ScriptContainer.MakeScope.Var('te_gdpg_g').GetGoods.GetNameNoIcon]#!\n$TOOLTIP_DELIMITER$\n@money!#v [ScriptContainer.GetVariableValue('te_gdpg_v')|D]#! a week, #v [ScriptContainer.GetVariableValue('te_gdpg_share')|%1]#! of the country's output."
+ te_nation_gdpg_row_tt:0 "#header [ScriptContainer.MakeScope.Var('te_gdpg_g').GetGoods.GetNameNoIcon]#!\n$TOOLTIP_DELIMITER$\n@money!#v [ScriptContainer.GetVariableValue('te_gdpg_v')|D]#! a week, #v [ScriptContainer.GetVariableValue('te_gdpg_share')|%0]#! of the country's output."
  te_nation_gdpg_total_row:0 "Output: @money!#v [Country.MakeScope.ScriptValue('te_gdpg_total_disp')|D]#! a week"
  te_nation_gdpg_total_row_tt:0 "The value of a week's output of every good the country makes: each state's production at that state's price, added up. Counted once a month."
  te_nation_grp_acceptance:0 "Acceptance and Assimilation"
