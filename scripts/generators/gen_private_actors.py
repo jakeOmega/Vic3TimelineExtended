@@ -789,6 +789,10 @@ class Plan:
     # The movement actor's mirror is keyed by the type alone (te_pa_mam_<field>_<type key>), so such a type is never
     # hosted (ma_debug_hosted, render_ma_triggers) until a key by culture or religion exists.
     ma_keyed: frozenset = frozenset()
+    # Organizations slice C (the organizations design § 14, § 21.10): of Plan.ma_keyed, the field each picks by,
+    # "culture" (culture_selection_trigger) or "religion" (religion_selection_trigger), by key: a National
+    # organization's people (te_pa_gen_org_people) and the link its identity slot's key is read from.
+    ma_people: dict = None
     # Organizations (the organizations design § 7.1): each movement type's category, its own ideology, and whether its
     # religion_selection_trigger selects the state religion (is_state_religion at its top, not under a NOT), by key,
     # which the mapping's rule reads (org_archetype_by_rule)
@@ -1039,6 +1043,10 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                 movements=tuple(sorted(data.political_movements or {})),
                 ma_keyed=frozenset(m for m in data.political_movements or {}
                                    if MA_KEYED_FIELDS & set(_body(data.political_movements, m))),
+                ma_people={m: ("culture" if "culture_selection_trigger" in _body(data.political_movements, m)
+                               else "religion")
+                           for m in data.political_movements or {}
+                           if MA_KEYED_FIELDS & set(_body(data.political_movements, m))},
                 movement_rows={m: movement_row(data.political_movements, m) for m in data.political_movements or {}})
 
 
@@ -2967,6 +2975,19 @@ def render_org_values(plan: Plan) -> str:
     for n, (arch, number) in enumerate(cfg.ORG_ARCHETYPE_N.items()):
         types = [m for m, row in mapped.items() if row[0] == arch]
         lines.append(f"\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ {_org_types_test(types)} }} value = {number} }}")
+    out.append(_block(lines + ["}"]))
+    lines = _comment(
+        "Scope: a political movement. Whom its organization speaks for (the organizations design § 21.10, slice C): 1 "
+        "a people, its movement's own culture (a type whose definition picks a culture for each movement); 2 a faith, "
+        "its movement's own religion (one that picks a religion); 0 a cause (every other type: the pan-national types, "
+        "the Cossacks and every ideological type). A National organization's states and its name's [Who] follow it. "
+        "Read off the parsed types (Plan.ma_people), never a hand list.")
+    lines += ["te_pa_gen_org_people = {", "\tvalue = 0"]
+    for n, (kind, number) in enumerate((("culture", 1), ("religion", 2))):
+        types = sorted(m for m, k in (plan.ma_people or {}).items() if k == kind)
+        if types:
+            lines.append(f"\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ {_org_types_test(types)} }} "
+                         f"value = {number} }}")
     out.append(_block(lines + ["}"]))
     lines = _comment(
         "Scope: a political movement. The flavor of its Vanguard or paramilitary (§ 7.2, ORG_FLAVOR_N): 1 the "

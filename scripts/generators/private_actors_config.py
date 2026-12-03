@@ -185,6 +185,20 @@ ORG_VANGUARD_B1: tuple = (
     "movement_carlist", "movement_miguelist", "movement_tokugawa_loyalist", "movement_meiji_restorationist",
 )
 MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1)
+# Slice C (the organizations design § 18 C): the National organization's eleven types (§ 7.3). Five pick a culture or a
+# religion for each movement (Plan.ma_keyed less the state church's: the cultural and religious minorities, the slave
+# revolts, the Hindu and Muslim nationalists), so a country can hold several, and they are hosted through the identity
+# slots (§ 14, ORG_SLOT_N); the pan-national types and the Cossacks are one a country and keyed by type.
+ORG_NATIONAL_C: tuple = (
+    "movement_cultural_minority", "movement_slave_revolt", "movement_religious_minority",
+    "movement_muslim_nationalist", "movement_hindu_nationalist",
+    "movement_india_pan_national", "movement_german_national", "movement_italian_national",
+    "movement_yugoslav_national", "movement_dominican_national", "movement_cossack",
+)
+# The identity slots a country holds (§ 14; the owner, 2026-12-01: "Good, as long as it is the 4 largest, I think this
+# works"): the four largest movements of the slot types (those whose definition picks a culture or a religion for each
+# movement) hold one each.
+ORG_SLOT_N: int = 4
 
 # A movement actor's record outlasts its host (the chassis S4, design § 7.4). While the movement lives the record is on
 # it; the country keeps a copy of its lasting state, the mirror, in country variables keyed by the type's key
