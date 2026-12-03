@@ -249,6 +249,56 @@ types te_nation_widget_types
 	}
 
 	### ----------------------------------------------------------------------
+	### A good's row in GDP by Good (rule 5, the parts of a total are bars):
+	### its icon, 30, down the left; beside it the name, 300, and at the right
+	### its value a week and share, 136 (the longest name, "Chemical and
+	### Industrial Minerals", is 32 characters, about 300 at 17); under them a
+	### bar of its value over the largest good's, 442. 480 x 36. The context is
+	### the good's container (te_gdpg_effects.txt).
+	### ----------------------------------------------------------------------
+	type te_nation_gdpg_row = widget {
+		size = { 480 36 }
+		tooltip = "te_nation_gdpg_row_tt"
+
+		icon = {
+			size = { 30 30 }
+			position = { 0 0 }
+			parentanchor = left|vcenter
+			texture = "[ScriptContainer.MakeScope.Var('te_gdpg_g').GetGoods.GetTexture]"
+		}
+		textbox = {
+			position = { 38 0 }
+			autoresize = yes
+			max_width = 300
+			elide = right
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			raw_text = "[ScriptContainer.MakeScope.Var('te_gdpg_g').GetGoods.GetNameNoIcon]"
+		}
+		textbox = {
+			position = { 0 0 }
+			parentanchor = right
+			size = { 136 22 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			raw_text = "@money!#v [ScriptContainer.GetVariableValue('te_gdpg_v')|D]#! ([ScriptContainer.GetVariableValue('te_gdpg_share')|%0])"
+		}
+		widget = {
+			size = { 442 8 }
+			position = { 38 25 }
+
+			default_progressbar_horizontal = {
+				size = { 100% 100% }
+				blockoverride "values" {
+					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_gdpg_bar') )]"
+					min = 0
+					max = 1
+				}
+			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
 	### The overview: always shown (rule 1).
 	### ----------------------------------------------------------------------
 	type te_nation_overview_panel = te_nation_panel {
@@ -570,6 +620,91 @@ types te_nation_widget_types
 				}
 			}
 			te_nation_types_economy = {}
+		}
+	}
+
+	### ----------------------------------------------------------------------
+	### GDP BY GOOD: the state panel's GDP hover, summed over the country's
+	### states (te_gdpg_effects.txt): what a week's output of each good is
+	### worth, largest first, the first ten open and the rest under Show All
+	### (the client-side flag te_nation_gdpg_all_open). Each row's part sits in
+	### a fixedgridbox, so rows out of view cost nothing (gotcha #54). Counted
+	### monthly for players' countries only, so another country's National
+	### Info draws it only while a player holds that country; the player's
+	### own, before the first count, says when it comes.
+	### ----------------------------------------------------------------------
+	type te_nation_section_gdp = flowcontainer {
+		visible = "[Or( Not( IsDataModelEmpty( Country.MakeScope.GetList('te_gdpg_top') ) ), Country.IsLocalPlayer )]"
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_nation_header = {
+			blockoverride "text" {
+				text = "te_nation_sec_gdp"
+			}
+		}
+		te_nation_panel = {
+			te_nation_note = {
+				visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_gdpg_top') )]"
+				text = "te_nation_gdpg_none"
+			}
+			flowcontainer = {
+				visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_gdpg_top') ) )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_nation_row = {
+					text = "te_nation_gdpg_total_row"
+					tooltip = "te_nation_gdpg_total_row_tt"
+				}
+				fixedgridbox = {
+					addcolumn = 480
+					addrow = 40
+					max_update_rate = 10
+					datamodel = "[Country.MakeScope.GetList('te_gdpg_top')]"
+
+					item = {
+						te_nation_gdpg_row = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
+					}
+				}
+				fixedgridbox = {
+					visible = "[GetVariableSystem.Exists('te_nation_gdpg_all_open')]"
+					addcolumn = 480
+					addrow = 40
+					max_update_rate = 10
+					datamodel = "[Country.MakeScope.GetList('te_gdpg_rest')]"
+
+					item = {
+						te_nation_gdpg_row = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
+					}
+				}
+				widget = {
+					visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_gdpg_rest') ) )]"
+					size = { 480 32 }
+
+					button = {
+						using = default_button_action
+						size = { 156 28 }
+						parentanchor = center
+						onclick = "[GetVariableSystem.Toggle('te_nation_gdpg_all_open')]"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 148
+							using = te_nation_fontsize_row
+							text = "[SelectLocalization( Not( GetVariableSystem.Exists('te_nation_gdpg_all_open') ), 'te_nation_gdpg_more', 'te_nation_gdpg_fewer' )]"
+						}
+					}
+				}
+			}
 		}
 	}
 
@@ -934,6 +1069,14 @@ types te_nation_widget_types
 		}
 		te_nation_subheader = {
 			blockoverride "subheader_text" {
+				text = "te_nation_how_sub_gdp"
+			}
+		}
+		te_nation_note = {
+			text = "te_nation_how_gdp"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
 				text = "te_nation_how_sub_tech"
 			}
 		}
@@ -974,6 +1117,7 @@ types te_nation_widget_types
 		te_nation_section_governance = {}
 		te_nation_section_society = {}
 		te_nation_section_economy = {}
+		te_nation_section_gdp = {}
 		te_nation_section_science_and_space = {}
 		te_nation_section_international = {}
 		te_nation_sources_panel = {}
@@ -986,15 +1130,22 @@ types te_nation_widget_types
 	### height (2026-11-24, a great power in 2032: 740, 800 and 840 tall; the
 	### columns were 1190, 1120 and two collapsed headers): the overview and
 	### Governance; Society and the Economy; what science and the world give,
-	### then Where These Come From and All Modifiers. Each heading at its
-	### column's 520 (te_nation_header_size), so two columns' headings stand 30
-	### apart. The window mounts it in te_nation_tab_body's te_nation_tab_layout,
+	### then Where These Come From and All Modifiers. GDP by Good, after the
+	### Economy in the tab, goes under Governance, the shortest column (some
+	### 520 for its ten rows; 2026-12-02). Each heading at its column's 520
+	### (te_nation_header_size), so two columns' headings stand 30 apart. The
+	### window mounts it in te_nation_tab_body's te_nation_tab_layout,
 	### in place of te_nation_tab_sections, which carries no gate or context;
 	### its spacing of 10 is the columns' own.
 	type te_nation_wide_sections = te_ui_columns_three {
 		blockoverride "column_1" {
 			te_nation_overview_panel = {}
 			te_nation_section_governance = {
+				blockoverride "te_nation_header_size" {
+					size = { 520 44 }
+				}
+			}
+			te_nation_section_gdp = {
 				blockoverride "te_nation_header_size" {
 					size = { 520 44 }
 				}
