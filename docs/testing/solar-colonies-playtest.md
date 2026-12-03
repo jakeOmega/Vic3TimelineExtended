@@ -352,6 +352,9 @@ interdiction; fill the reserve; an enemy fleet at Earth). Grep `debug.log` for `
     fleeing fleet's fire, never under Avoid). Set to Avoid, the toggle still clicks and its hover says it does nothing
     while the fleet avoids. A new fleet, and the new fleet a transfer makes, start with it off. The destination popup's
     Battle hover ends "A broken fleet can be run down by a faster enemy."
+    **Seen 2026-12-03 drawn over the Destination row** (its `vcenter` anchor in the stances' vertical column); the
+    anchor is gone. Look for it right under Avoid and Engage, the same gap as between them, with the Destination
+    row wholly below it.
 24. **A pursuit seen (§ 6.2).** At war, put a fleet of ours on a better drive (or all rapid response on the same
     drive) with Pursue on and twice the enemy's strength at Mars with an enemy fleet, then option i: the enemy breaks
     at half and, rather than leaving for a dock, is destroyed in the same tick ("Battle Over Mars" shows their whole
