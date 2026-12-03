@@ -243,6 +243,50 @@ class AiAnswerTest(unittest.TestCase):
         # withheld, it stands aside with its reason (17)
         self.assertIn("name = te_pa_org_pt_why value = 17", body)
 
+    def test_the_governing_groups_stance_reads_each_band_in_an_iterators_limit(self):
+        # #2298: the stance is read in the iterators' own limits, never by an if inside an every_* (the load-time check
+        # types that if against the country outside the iterator and logs a line a band); each governing group adds
+        # +2 strongly approve to -2 strongly disapprove, as the if chain it replaced
+        gen = one_line("common/script_values/te_pa_gen_values.txt", "te_pa_gen_od_gov_stance")
+        for m in re.finditer(r"every_interest_group = \{", gen):
+            depth, i = 0, m.end() - 1
+            while True:
+                depth += {"{": 1, "}": -1}.get(gen[i], 0)
+                if depth == 0:
+                    break
+                i += 1
+            self.assertNotRegex(gen[m.end():i], r"\b(if|else_if) = \{")
+        levels = {"strongly_disapprove": -2, "disapprove": -1, "neutral": 0, "approve": 1, "strongly_approve": 2}
+        ops = {">": lambda a, b: a > b, ">=": lambda a, b: a >= b, "<": lambda a, b: a < b,
+               "<=": lambda a, b: a <= b, "=": lambda a, b: a == b}
+        laws = re.split(r"\bif = \{ limit = \{ var:te_pa_org_pt_law \?= (\d+) \} ", gen)[1:]
+        self.assertEqual([int(n) for n in laws[0::2]], list(range(1, len(cfg.ORG_DEMAND_LAWS) + 1)))
+        for n, body in zip(laws[0::2], laws[1::2]):
+            law = cfg.ORG_DEMAND_LAWS[int(n) - 1]
+            bands = re.findall(r"every_interest_group = \{ limit = \{ ((?:[^{}]|\{[^{}]*\})*) \} add = (-?\d+) \}", body)
+            self.assertEqual(len(bands), 4, n)
+            for stance, want in levels.items():
+                got = 0
+                for limit, add in bands:
+                    self.assertTrue(limit.startswith("is_in_government = yes "), limit)
+                    tests = re.findall(r"law_stance = \{ law = law_type:([\w-]+) value (\S+) (\w+) \}", limit)
+                    self.assertTrue(tests and all(t[0] == law for t in tests), limit)
+                    if all(ops[op](levels[stance], levels[than]) for _l, op, than in tests):
+                        got += int(add)
+                with self.subTest(law=law, stance=stance):
+                    self.assertEqual(got, want)
+
+    def test_the_gov_stance_self_check_can_fail(self):
+        # #2298: once a game, at an AI government's answer to a Demand, judged only where the trigger form says the sum
+        # must be 1 or more
+        self.assertTrue(one_line(PT_EFFECTS, "te_pa_org_pt_ai_answer").startswith(" te_pa_org_selfcheck_gov_stance = yes"))
+        check = one_line(PT_EFFECTS, "te_pa_org_selfcheck_gov_stance")
+        self.assertIn("var:te_pa_org_pt_ask ?= 1 te_pa_gen_od_gov_keeps = { VAR = te_pa_org_pt_law }", check)
+        self.assertIn("value = te_pa_gen_od_gov_stance", check)
+        self.assertIn("limit = { global_var:te_pa_sc_org_gs_sum > 0 } debug_log = \"TE_SELF_CHECK OK org_gov_stance", check)
+        self.assertIn("TE_SELF_CHECK BROKEN org_gov_stance", check)
+        self.assertIn("org_gov_stance", text("docs/testing/private-actors-playtest.md"))
+
     def test_the_reasons(self):
         for ask, code in ((1, 5), (2, 300), (3, 301)):
             self.assertEqual(val("te_pa_org_pt_ai_why_code", {"var:te_pa_org_pt_ask": ask}), code)
