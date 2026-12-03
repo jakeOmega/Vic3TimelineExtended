@@ -336,6 +336,8 @@ te_pa_rv_cut_cell = { value = te_pa_rv_v_cell max = te_pa_rv_reach_cell min = 0 
 # ---------------------------------------------------------------------------
 # The org_strike_seat self-check (te_pa_orgv_selfcheck_strike): company scope, the struck firm
 # ---------------------------------------------------------------------------
+# Each reads a saved scope (te_pa_orgv_mv, te_pa_orgv_sc_before), so only an effect reads them right: the check's line
+# prints them staged in globals, as a debug_log's ScriptValue sees no saved scope (#2300).
 
 # The strike's term as the firm's Labor Peace should take it: the points the strike staged on the organization
 # (te_pa_orgv_pts, still set when the check runs) times the staff band and the labor factor (te_pa_p_labor_value's
