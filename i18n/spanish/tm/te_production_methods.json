@@ -535,6 +535,14 @@
   "en": "Basic Fume Scrubbers",
   "es": "Depuradores de humos básicos"
  },
+ "pm_basic_oxygen_steelmaking": {
+  "en": "Basic Oxygen Steelmaking",
+  "es": "Fabricación de acero por oxígeno básico"
+ },
+ "pm_basic_oxygen_steelmaking_desc": {
+  "en": "Pure oxygen is blown into molten iron in a tilting converter and burns out the carbon in under an hour, where an open-hearth furnace took most of a day. The molten iron comes from coke-fired blast furnaces, so our mills burn a great deal of coke and draw little electricity.",
+  "es": "Se insufla oxígeno puro en el hierro fundido dentro de un convertidor basculante, que quema el carbono en menos de una hora, donde un horno Siemens-Martin tardaba casi un día. El hierro fundido sale de altos hornos alimentados con coque, así que nuestras acerías queman muchísimo coque y consumen poca electricidad."
+ },
  "pm_basic_production": {
   "en": "Basic Production",
   "es": "Producción básica"
@@ -1859,6 +1867,10 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "es": "Captura el 25,00% de las emisiones de combustible de este grupo de métodos de producción. La dotación de personal y el rendimiento escalan los costes de eliminación y de funcionamiento."
  },
+ "pm_carbon_capture_1_steelmaking_process_coal70_oil0": {
+  "en": "Partial Carbon Capture (70 Coal)",
+  "es": "Captura parcial de carbono (70 de carbón)"
+ },
  "pm_carbon_capture_1_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Partial Carbon Capture (10 Coal)",
   "es": "Captura de carbono parcial (10 de carbón)"
@@ -3130,6 +3142,10 @@
  "pm_carbon_capture_2_steelmaking_process_coal30_oil0_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "es": "Captura el 50,00% de las emisiones de combustible de este grupo de métodos de producción. La dotación de personal y el rendimiento escalan los costes de eliminación y de funcionamiento."
+ },
+ "pm_carbon_capture_2_steelmaking_process_coal70_oil0": {
+  "en": "Carbon Capture and Storage (70 Coal)",
+  "es": "Captura y almacenamiento de carbono (70 de carbón)"
  },
  "pm_carbon_capture_2_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Carbon Capture and Storage (10 Coal)",
@@ -4403,6 +4419,10 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "es": "Captura el 75,00% de las emisiones de combustible de este grupo de métodos de producción. La dotación de personal y el rendimiento escalan los costes de eliminación y de funcionamiento."
  },
+ "pm_carbon_capture_3_steelmaking_process_coal70_oil0": {
+  "en": "Advanced Carbon Capture (70 Coal)",
+  "es": "Captura de carbono avanzada (70 de carbón)"
+ },
  "pm_carbon_capture_3_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Advanced Carbon Capture (10 Coal)",
   "es": "Captura de carbono avanzada (10 de carbón)"
@@ -5023,6 +5043,14 @@
   "en": "Patterns are laid out on a screen to waste as little cloth as possible, and a computer-guided blade cuts a whole stack of layers at once. Each bolt of fabric yields more garments than when cutters traced the patterns by hand.",
   "es": "Los patrones se disponen en una pantalla para desperdiciar la menor tela posible, y una cuchilla guiada por ordenador corta de una vez toda una pila de capas. Cada pieza de tela da más prendas que cuando los cortadores trazaban los patrones a mano."
  },
+ "pm_computerized_process_control": {
+  "en": "Computerized Process Control",
+  "es": "Control de procesos informatizado"
+ },
+ "pm_computerized_process_control_desc": {
+  "en": "Computers read the temperature and chemistry of each batch and set the furnaces, casters and rolling mills from them, so the mill no longer needs an operator at every stand. Fewer batches are scrapped for missing their grade.",
+  "es": "Los ordenadores leen la temperatura y la composición química de cada colada y regulan a partir de ellas los hornos, las coladoras y los trenes de laminación, de modo que la acería ya no necesita un operario en cada tren. Se desechan menos coladas por no alcanzar su calidad."
+ },
  "pm_concrete_bunkers": {
   "en": "Concrete Bunkers",
   "es": "Búnkeres de hormigón"
@@ -5122,6 +5150,14 @@
  "pm_continuous_bleaching": {
   "en": "Continuous Bleaching",
   "es": "Blanqueo continuo"
+ },
+ "pm_continuous_casting": {
+  "en": "Continuous Casting",
+  "es": "Colada continua"
+ },
+ "pm_continuous_casting_desc": {
+  "en": "Molten steel runs into a water-cooled mold and is drawn out below as an unbroken strand, cut into slabs ready for the rolling mill. The ingot molds, the soaking pits that reheated the ingots and the crews who worked them are gone, and less metal is lost in cropped ends and scale.",
+  "es": "El acero fundido corre hacia un molde refrigerado por agua y sale por debajo como una hebra continua, cortada en planchones listos para el tren de laminación. Desaparecen los moldes de lingotes, los hornos de foso que recalentaban los lingotes y las cuadrillas que los atendían, y se pierde menos metal en puntas cortadas y cascarilla."
  },
  "pm_continuous_miners_building_bauxite_mine": {
   "en": "$pm_continuous_miners_building_iron_mine$",
@@ -6358,6 +6394,14 @@
  "pm_hydraulic_equipment_building_rice_farm": {
   "en": "Hydraulic Equipment",
   "es": "Equipo hidráulico"
+ },
+ "pm_hydrogen_direct_reduction": {
+  "en": "Hydrogen Direct Reduction",
+  "es": "Reducción directa con hidrógeno"
+ },
+ "pm_hydrogen_direct_reduction_desc": {
+  "en": "Hydrogen made from water by electrolysis strips the oxygen out of iron ore in a shaft furnace, and an electric furnace melts the result into steel. The mill burns no coal and gives off water vapor where a blast furnace gives off carbon dioxide. Making the hydrogen takes a great deal of electricity.",
+  "es": "El hidrógeno obtenido del agua por electrólisis arranca el oxígeno al mineral de hierro en un horno de cuba, y un horno eléctrico funde el resultado en acero. La acería no quema carbón y emite vapor de agua donde un alto horno emite dióxido de carbono. Producir el hidrógeno requiere muchísima electricidad."
  },
  "pm_hydrogen_fuel_cell_engines": {
   "en": "Hydrogen Fuel Cell Engines",

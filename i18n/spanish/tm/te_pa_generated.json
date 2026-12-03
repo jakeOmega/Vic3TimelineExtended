@@ -55,6 +55,10 @@
   "en": "Mines d’Anzin Colliery [concept_throughput]",
   "es": "[concept_throughput] de la mina de carbón Mines d’Anzin"
  },
+ "building_anzin_colliery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Mines d’Anzin Colliery buildings",
+  "es": "Una bonificación o penalización a la vez a los insumos y a la producción de los edificios de la mina de carbón Mines d’Anzin"
+ },
  "building_ap_moller_copenhagen_wharf_throughput_add": {
   "en": "$building_ap_moller_copenhagen_wharf$ [concept_throughput]",
   "es": "[concept_throughput] de $building_ap_moller_copenhagen_wharf$"
@@ -507,6 +511,10 @@
   "en": "Vintner’s Hall [concept_throughput]",
   "es": "[concept_throughput] del gremio de viticultores"
  },
+ "building_generic_vintner_hall_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Vintner’s Hall buildings",
+  "es": "Una bonificación o penalización a la vez a los insumos y a la producción de los edificios del salón de los vinateros"
+ },
  "building_getzner_bludenz_textile_works_throughput_add": {
   "en": "$building_getzner_bludenz_textile_works$ [concept_throughput]",
   "es": "[concept_throughput] de $building_getzner_bludenz_textile_works$"
@@ -531,6 +539,10 @@
   "en": "Guinness St. James’s Gate Brewery [concept_throughput]",
   "es": "[concept_throughput] de la cervecería Guinness St. James’s Gate"
  },
+ "building_guinness_st_james_gate_brewery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Guinness St. James’s Gate Brewery buildings",
+  "es": "Una bonificación o penalización a la vez a los insumos y a la producción de los edificios de la cervecería Guinness de St. James’s Gate"
+ },
  "building_guthrie_singapore_agency_throughput_add": {
   "en": "$building_guthrie_singapore_agency$ [concept_throughput]",
   "es": "[concept_throughput] de $building_guthrie_singapore_agency$"
@@ -554,6 +566,10 @@
  "building_hbc_york_factory_throughput_add": {
   "en": "Hudson’s Bay York Factory [concept_throughput]",
   "es": "[concept_throughput] de York Factory de Hudson’s Bay"
+ },
+ "building_hbc_york_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Hudson’s Bay York Factory buildings",
+  "es": "Una bonificación o penalización a la vez a los insumos y a la producción de los edificios de la factoría York de la Bahía de Hudson"
  },
  "building_hispano_suiza_barcelona_factory_throughput_add": {
   "en": "$building_hispano_suiza_barcelona_factory$ [concept_throughput]",
@@ -1599,6 +1615,10 @@
   "en": "$company_cochlear$ $te_pa_holding_cartel_rents$",
   "es": "$te_pa_holding_cartel_rents$ de $company_cochlear$"
  },
+ "te_pa_cartel_rents_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_cartel_rents$",
+  "es": "$te_pa_holding_cartel_rents$ de Colt’s Patent Firearms Manufacturing Company"
+ },
  "te_pa_cartel_rents_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_holding_cartel_rents$",
   "es": "$te_pa_holding_cartel_rents$ de $company_compania_sansinena_de_carnes_congeladas$"
@@ -2063,6 +2083,10 @@
   "en": "$company_microsoft$ $te_pa_holding_cartel_rents$",
   "es": "$te_pa_holding_cartel_rents$ de $company_microsoft$"
  },
+ "te_pa_cartel_rents_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_cartel_rents$",
+  "es": "$te_pa_holding_cartel_rents$ de Compagnie des mines d’Anzin"
+ },
  "te_pa_cartel_rents_company_misr": {
   "en": "$company_misr$ $te_pa_holding_cartel_rents$",
   "es": "$te_pa_holding_cartel_rents$ de $company_misr$"
@@ -2314,6 +2338,10 @@
  "te_pa_cartel_rents_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_holding_cartel_rents$",
   "es": "$te_pa_holding_cartel_rents$ de $company_russo-baltic_wagon_factory$"
+ },
+ "te_pa_cartel_rents_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_cartel_rents$",
+  "es": "$te_pa_holding_cartel_rents$ de Manufacture d’armes de Saint-Étienne"
  },
  "te_pa_cartel_rents_company_samsung": {
   "en": "$company_samsung$ $te_pa_holding_cartel_rents$",
@@ -3854,6 +3882,22 @@
  "te_pa_concession_company_zastava": {
   "en": "$company_zastava$ $te_pa_holding_concession$",
   "es": "$te_pa_holding_concession$ de $company_zastava$"
+ },
+ "te_pa_cut_building_anzin_colliery": {
+  "en": "$te_pa_cut_word$ Mines d’Anzin Colliery",
+  "es": "$te_pa_cut_word$ la mina de carbón Mines d’Anzin"
+ },
+ "te_pa_cut_building_generic_vintner_hall": {
+  "en": "$te_pa_cut_word$ Vintner’s Hall",
+  "es": "$te_pa_cut_word$ el salón de los vinateros"
+ },
+ "te_pa_cut_building_guinness_st_james_gate_brewery": {
+  "en": "$te_pa_cut_word$ Guinness St. James’s Gate Brewery",
+  "es": "$te_pa_cut_word$ la cervecería Guinness de St. James’s Gate"
+ },
+ "te_pa_cut_building_hbc_york_factory": {
+  "en": "$te_pa_cut_word$ Hudson’s Bay York Factory",
+  "es": "$te_pa_cut_word$ la factoría York de la Bahía de Hudson"
  },
  "te_pa_found_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_holding_found$",
@@ -6446,6 +6490,38 @@
  "te_pa_mvname_movement_royalist_constitutional": {
   "en": "$movement_royalist_constitutional_short$ $te_pa_mv_word$",
   "es": "$te_pa_mv_word$ ($movement_royalist_constitutional_short$)"
+ },
+ "te_pa_oname_1": {
+  "en": "Labor Assembly",
+  "es": "Asamblea laboral"
+ },
+ "te_pa_oname_2": {
+  "en": "Workers' Alliance",
+  "es": "Alianza obrera"
+ },
+ "te_pa_oname_3": {
+  "en": "Trades Council",
+  "es": "Consejo de oficios"
+ },
+ "te_pa_oname_4": {
+  "en": "Trades Confederation",
+  "es": "Confederación de oficios"
+ },
+ "te_pa_oname_5": {
+  "en": "Union of Trades",
+  "es": "Unión de oficios"
+ },
+ "te_pa_oname_6": {
+  "en": "Workers' Defense Corps",
+  "es": "Cuerpo de defensa obrera"
+ },
+ "te_pa_oname_7": {
+  "en": "Workers' Guards",
+  "es": "Guardias obreros"
+ },
+ "te_pa_oname_8": {
+  "en": "Workers' Self-Defense",
+  "es": "Autodefensa obrera"
  },
  "te_pa_post_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_post_word$",

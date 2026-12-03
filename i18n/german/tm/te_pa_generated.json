@@ -1617,7 +1617,7 @@
  },
  "te_pa_cartel_rents_company_colt_firearms": {
   "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_cartel_rents$",
-  "de": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_cartel_rents$"
+  "de": "$te_pa_holding_cartel_rents$ – Colt’s Patent Firearms Manufacturing Company"
  },
  "te_pa_cartel_rents_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_holding_cartel_rents$",
@@ -2085,7 +2085,7 @@
  },
  "te_pa_cartel_rents_company_mines_anzin": {
   "en": "Compagnie des mines d’Anzin $te_pa_holding_cartel_rents$",
-  "de": "Compagnie des mines d’Anzin $te_pa_holding_cartel_rents$"
+  "de": "$te_pa_holding_cartel_rents$ – Compagnie des mines d’Anzin"
  },
  "te_pa_cartel_rents_company_misr": {
   "en": "$company_misr$ $te_pa_holding_cartel_rents$",
@@ -2341,7 +2341,7 @@
  },
  "te_pa_cartel_rents_company_saint_etienne": {
   "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_cartel_rents$",
-  "de": "Manufacture d’armes de Saint-Étienne $te_pa_holding_cartel_rents$"
+  "de": "$te_pa_holding_cartel_rents$ – Manufacture d’armes de Saint-Étienne"
  },
  "te_pa_cartel_rents_company_samsung": {
   "en": "$company_samsung$ $te_pa_holding_cartel_rents$",

@@ -1,7 +1,135 @@
 {
+ "alert_banking_crash_risk_action": {
+  "en": "Budget Panel",
+  "es": "Panel de presupuesto"
+ },
+ "alert_banking_crash_risk_desc": {
+  "en": "A crash is at its most likely: the cycle value is #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#! with momentum #v [GetPlayer.MakeScope.Var('finance_cycle_momentum').GetValue|=+1]#!. [concept_bubble_pressure] is #v [GetPlayer.MakeScope.Var('bubble_pressure').GetValue|0]#!, and a crash's severity is about half of it. None of the four leaning tools in $banking_dash_cat_prudential$ is running.",
+  "es": "Un colapso es lo más probable: el valor del ciclo es #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#! con impulso #v [GetPlayer.MakeScope.Var('finance_cycle_momentum').GetValue|=+1]#!. La [concept_bubble_pressure|l] es #v [GetPlayer.MakeScope.Var('bubble_pressure').GetValue|0]#!, y la gravedad de un colapso es aproximadamente la mitad. Ninguna de las cuatro herramientas de contención de $banking_dash_cat_prudential$ está en marcha."
+ },
+ "alert_banking_crash_risk_hint": {
+  "en": "The leaning tools in $banking_dash_cat_prudential$, on the $te_budget_tab_banking$ tab of the Budget panel, drain bubble pressure and slow momentum every month they run: Moral Suasion, Raise Reserve Requirements, Enable Counter-cyclical Buffer and Raise Margin Requirements. This alert goes once one of them runs.",
+  "es": "Las herramientas de contención de $banking_dash_cat_prudential$, en la pestaña $te_budget_tab_banking$ del panel de presupuesto, drenan la presión de burbuja y frenan el impulso cada mes que están en marcha: Persuasión moral, Aumentar el coeficiente de reservas, Activar el colchón anticíclico y Aumentar los requisitos de margen. Esta alerta desaparece en cuanto una de ellas está en marcha."
+ },
+ "alert_banking_crash_risk_name": {
+  "en": "Banking Crash Risk High",
+  "es": "Riesgo alto de colapso bancario"
+ },
+ "alert_banking_panic_unanswered_desc": {
+  "en": "The cycle is in Panic at #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#!, and neither the Bank Holiday nor the Emergency Liquidity Program is running. A Bank Holiday stops the fall at once and holds it for 90 days, once in five years; Emergency Liquidity adds #v 12#! to the cycle value at once and steadies it after.",
+  "es": "El ciclo está en Pánico en #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#!, y ni el Cierre bancario ni el programa de Liquidez de emergencia están en marcha. Un Cierre bancario detiene la caída de inmediato y la contiene durante 90 días, una vez cada cinco años; la Liquidez de emergencia suma #v 12#! al valor del ciclo de inmediato y lo estabiliza después."
+ },
+ "alert_banking_panic_unanswered_hint": {
+  "en": "Both are in $banking_dash_cat_crisis$ on the $te_budget_tab_banking$ tab of the Budget panel: the Bank Holiday for 2 points, Emergency Liquidity for 4 and 1.2% of GDP. Lifting another tool frees its points. This alert goes once either runs.",
+  "es": "Ambos están en $banking_dash_cat_crisis$, en la pestaña $te_budget_tab_banking$ del panel de presupuesto: el Cierre bancario por 2 puntos, la Liquidez de emergencia por 4 y 1,2% del PIB. Retirar otra herramienta libera sus puntos. Esta alerta desaparece en cuanto una de las dos está en marcha."
+ },
+ "alert_colonial_empire_falling_action": {
+  "en": "$te_window_tab_colonial_empire$ tab of the $te_systems_window_title$ window",
+  "es": "Pestaña $te_window_tab_colonial_empire$ de la ventana de $te_systems_window_title$"
+ },
+ "alert_colonial_empire_falling_desc": {
+  "en": "[concept_colonial_stability] is #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, under #v 30#!, and its projected change this month is #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. At this rate it reads #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#! in a year. Below #v 40#! a colony with severely unaccepted people may declare independence, and at #v 0#! the empire collapses: up to three of our territories declare independence, two months apart.",
+  "es": "La [concept_colonial_stability|l] es #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, inferior a #v 30#!, y su cambio previsto este mes es #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. A este ritmo marcará #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#! dentro de un año. Por debajo de #v 40#!, una colonia con colectivos gravemente no aceptados puede declarar la independencia, y en #v 0#! el imperio se derrumba: hasta tres de nuestros territorios declaran la independencia, con dos meses de diferencia."
+ },
+ "alert_colonial_empire_falling_hint": {
+  "en": "Why Stability Is Moving, in the $je_colonial_empire$ entry of the Journal and on the Colonial Empire tab of the Timeline Extended window, lists what moves the bar each month. Each level of a colonial program adds a third of the program's value to it.",
+  "es": "Por qué se mueve la estabilidad, en la entrada de $je_colonial_empire$ del diario y en la pestaña Imperio colonial de la ventana de Timeline Extended, enumera lo que mueve la barra cada mes. Cada nivel de un programa colonial le suma un tercio del valor del programa."
+ },
+ "alert_colonial_empire_falling_name": {
+  "en": "Colonial Stability Falling",
+  "es": "Estabilidad colonial en descenso"
+ },
+ "alert_iw_detection_high_action": {
+  "en": "Military Panel",
+  "es": "Panel militar"
+ },
+ "alert_iw_detection_high_desc": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('covert_alert_ops_high')|0]#! of our [concept_covert_operations] against other countries run at a monthly [concept_operation_detection] of #v [GetPlayer.MakeScope.ScriptValue('covert_alert_detect_high')|0]%#! or more. Each operation rolls on its own every month, and a caught operation goes to its target, which may expose it.",
+  "es": "#v [GetPlayer.MakeScope.ScriptValue('covert_alert_ops_high')|0]#! de nuestras [concept_covert_operations|l] contra otros países corren con un [concept_operation_detection|l] mensual de #v [GetPlayer.MakeScope.ScriptValue('covert_alert_detect_high')|0]%#! o más. Cada operación se juega por separado cada mes, y una operación descubierta pasa a su objetivo, que puede exponerla."
+ },
+ "alert_iw_detection_high_hint": {
+  "en": "Each operation's row in the Operations section of the $te_military_tab_covert$ tab of the Military panel gives its Detection Risk; hover it for what makes it up. Lowering the operation's priority lowers its risk, and Stand down ends it. Funding from level 2 up lowers the risk of every operation.",
+  "es": "La fila de cada operación en la sección Operaciones de la pestaña $te_military_tab_covert$ del panel militar da su Riesgo de detección; pasa el ratón por encima para ver qué lo compone. Bajar la prioridad de la operación reduce su riesgo, y Retirarse la termina. La financiación a partir del nivel 2 reduce el riesgo de todas las operaciones."
+ },
+ "alert_iw_detection_high_name": {
+  "en": "Covert Operation at Risk",
+  "es": "Operación encubierta en riesgo"
+ },
+ "alert_nd_crisis_alert_acute_desc": {
+  "en": "Our nuclear crisis with [GetPlayer.MakeScope.Var('nd_crisis_opponent').GetCountry.GetName] is at the [GetPlayer.GetCustom('nd_crisis_stage_word')] stage, with danger at #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_danger')|0]#! of 100 and #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_weeks_left')|0]#! weeks to its deadline. As danger rises, accidents and misreadings grow likelier on both sides. At the deadline the country that made the threat decides what it meant: more time, holding firm, a stand-down or a trade where one is open, or letting it lapse.",
+  "es": "Nuestra crisis nuclear con [GetPlayer.MakeScope.Var('nd_crisis_opponent').GetCountry.GetName] está en la fase [GetPlayer.GetCustom('nd_crisis_stage_word')], con un peligro de #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_danger')|0]#! sobre 100 y #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_weeks_left')|0]#! semanas hasta su plazo. A medida que sube el peligro, los accidentes y los malentendidos se hacen más probables para ambos bandos. Al llegar el plazo, el país que lanzó la amenaza decide qué quiso decir: más tiempo, mantenerse firme, retirarse o un trato donde haya uno posible, o dejar que caduque."
+ },
+ "alert_nd_crisis_alert_acute_name": {
+  "en": "Urgent Nuclear Crisis",
+  "es": "Crisis nuclear urgente"
+ },
+ "alert_nd_crisis_alert_desc": {
+  "en": "We are in a nuclear crisis with [GetPlayer.MakeScope.Var('nd_crisis_opponent').GetCountry.GetName] at the [GetPlayer.GetCustom('nd_crisis_stage_word')] stage, with danger at #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_danger')|0]#! of 100 and #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_weeks_left')|0]#! weeks to its deadline. This alert turns red once the crisis is Acute or its deadline is under three weeks off.",
+  "es": "Estamos en una crisis nuclear con [GetPlayer.MakeScope.Var('nd_crisis_opponent').GetCountry.GetName] en la fase [GetPlayer.GetCustom('nd_crisis_stage_word')], con un peligro de #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_danger')|0]#! sobre 100 y #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_weeks_left')|0]#! semanas hasta su plazo. Esta alerta se pone roja cuando la crisis es Aguda o su plazo está a menos de tres semanas."
+ },
+ "alert_nd_crisis_alert_hint": {
+  "en": "The Nuclear Crisis section of the $te_military_tab_nuclear$ tab of the Military panel names the opponent and the dispute, lists our moves under $nd_w_crisis_moves_sub$, and shows what each outcome would bring.",
+  "es": "La sección Crisis nuclear de la pestaña $te_military_tab_nuclear$ del panel militar nombra al oponente y la disputa, enumera nuestros movimientos en $nd_w_crisis_moves_sub$ y muestra lo que traería cada desenlace."
+ },
+ "alert_nd_exchange_alert_desc": {
+  "en": "A nuclear exchange is open between us and [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName], though we are at peace, and either side may answer with nuclear weapons while it lasts. After seven days with no launch, both governments decide whether to stand down: if both do, it ends in a five-year truce; if either refuses, a conventional war follows.",
+  "es": "Hay un intercambio nuclear abierto entre nosotros y [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName], aunque estamos en paz, y cualquiera de los dos puede responder con armas nucleares mientras dure. Tras siete días sin lanzamientos, ambos gobiernos deciden si retirarse: si ambos lo hacen, termina con una tregua de cinco años; si alguno se niega, sigue una guerra convencional."
+ },
+ "alert_nd_exchange_alert_hint": {
+  "en": "The decision comes in an event at the first weekly review after seven days with no launch. Any launch, ours included, starts the seven days again. The $te_military_tab_nuclear$ tab of the Military panel shows our forces and their readiness.",
+  "es": "La decisión llega en un evento en la primera revisión semanal tras siete días sin lanzamientos. Cualquier lanzamiento, el nuestro incluido, reinicia los siete días. La pestaña $te_military_tab_nuclear$ del panel militar muestra nuestras fuerzas y su preparación."
+ },
+ "alert_nd_exchange_alert_name": {
+  "en": "Nuclear Exchange Under Way",
+  "es": "Intercambio nuclear en curso"
+ },
+ "alert_nd_high_alert_held_desc": {
+  "en": "Our nuclear forces have stood at #v High Alert#! for #v [GetPlayer.MakeScope.Var('nd_high_alert_quiet_months').GetValue|0]#! months with no crisis under way. In peacetime, incidents at High Alert are ten times as likely as at Routine, and crew strain, now #v [GetPlayer.MakeScope.ScriptValue('nd_display_strain')|0]#! of 100, raises the odds further.",
+  "es": "Nuestras fuerzas nucleares llevan #v Alerta máxima#! durante #v [GetPlayer.MakeScope.Var('nd_high_alert_quiet_months').GetValue|0]#! meses sin ninguna crisis en curso. En tiempo de paz, los incidentes en Alerta máxima son diez veces más probables que en Rutina, y el desgaste de las dotaciones, ahora #v [GetPlayer.MakeScope.ScriptValue('nd_display_strain')|0]#! sobre 100, aumenta aún más las probabilidades."
+ },
+ "alert_nd_high_alert_held_hint": {
+  "en": "We can lower readiness under $nd_w_posture_header$, in the $te_military_tab_nuclear$ tab of the Military panel. This alert goes as soon as we order a lower readiness.",
+  "es": "Podemos bajar la preparación en $nd_w_posture_header$, en la pestaña $te_military_tab_nuclear$ del panel militar. Esta alerta desaparece en cuanto ordenamos una preparación menor."
+ },
+ "alert_sr_colony_break_ahead_desc": {
+  "en": "The [concept_sr_colony_autonomy] of [GetPlayer.GetCustom('sr_aut_alert_break_name')] is #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_break_now')|0]#!, and at today's pressure it reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! within #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_months')|0]#! months, when the colony declares itself free and keeps its people and modules.[GetPlayer.GetCustom('sr_aut_alert_break_hold_line')][GetPlayer.GetCustom('sr_aut_alert_break_more_line')]",
+  "es": "La [concept_sr_colony_autonomy|l] de [GetPlayer.GetCustom('sr_aut_alert_break_name')] es #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_break_now')|0]#!, y con la presión de hoy alcanza #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! en un plazo de #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_months')|0]#! meses, cuando la colonia se declara libre y conserva a su gente y sus módulos.[GetPlayer.GetCustom('sr_aut_alert_break_hold_line')][GetPlayer.GetCustom('sr_aut_alert_break_more_line')]"
+ },
+ "alert_sr_colony_break_ahead_name": {
+  "en": "A Colony Nears Independence",
+  "es": "Una colonia se acerca a la independencia"
+ },
  "alert_sr_colony_demand_ahead_action": {
   "en": "$je_space_race_widget_cv_autonomy$ view of $je_space_race_widget_colonies_header$ on the $te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
   "es": "Vista «$je_space_race_widget_cv_autonomy$» de «$je_space_race_widget_colonies_header$» en la pestaña $te_window_tab_space_race$ de la ventana $te_systems_window_title$"
+ },
+ "alert_sr_colony_demand_ahead_desc": {
+  "en": "The [concept_sr_colony_autonomy] of [GetPlayer.GetCustom('sr_aut_alert_ask_name')] is #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_ask_now')|0]#!, and at today's pressure it will be #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_ask_ahead')|0]#! in #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_months')|0]#! months. At #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#! the colony demands self-government, and we choose a charter, a garrison or letting it go.[GetPlayer.GetCustom('sr_aut_alert_ask_more_line')]",
+  "es": "La [concept_sr_colony_autonomy|l] de [GetPlayer.GetCustom('sr_aut_alert_ask_name')] es #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_ask_now')|0]#!, y con la presión de hoy será #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_ask_ahead')|0]#! dentro de #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_months')|0]#! meses. En #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#! la colonia exige autogobierno, y elegimos entre una carta, una guarnición o dejarla marchar.[GetPlayer.GetCustom('sr_aut_alert_ask_more_line')]"
+ },
+ "alert_sr_colony_demand_ahead_hint": {
+  "en": "The $je_space_race_widget_cv_autonomy$ view of the $je_space_race_widget_colonies_header$ section in $je_space_race_solar_colonization$ shows each colony's autonomy and its drift; hover the drift for its terms. Each staffed Administration level at the colony takes #v 0.15#! a month off it.",
+  "es": "La vista de $je_space_race_widget_cv_autonomy$ de la sección $je_space_race_widget_colonies_header$ en $je_space_race_solar_colonization$ muestra la autonomía de cada colonia y su deriva; pasa el ratón por la deriva para ver sus términos. Cada nivel de Administración con personal en la colonia le resta #v 0,15#! al mes."
+ },
+ "alert_sr_colony_demand_ahead_name": {
+  "en": "A Colony Will Demand Self-Government",
+  "es": "Una colonia exigirá autogobierno"
+ },
+ "alert_sr_earth_fleet_inbound_action": {
+  "en": "$je_space_race_widget_tab_fleets$ on the $te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
+  "es": "$je_space_race_widget_tab_fleets$ en la pestaña $te_window_tab_space_race$ de la ventana de $te_systems_window_title$"
+ },
+ "alert_sr_earth_fleet_inbound_desc": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('sr_loc_hostile_inbound_count_earth')|0]#! fleets of powers at war with us are in flight to Earth, and the first lands in #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_weeks')|0]#! weeks. With what is there already, the fleets of powers at war with us at Earth or bound for it come to a strength of #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_total')|0]#!; what we have at Earth comes to #v [GetPlayer.MakeScope.ScriptValue('sr_disp_loc_ours_earth')|0]#!.",
+  "es": "#v [GetPlayer.MakeScope.ScriptValue('sr_loc_hostile_inbound_count_earth')|0]#! flotas de potencias en guerra con nosotros están en vuelo hacia la Tierra, y la primera llega en #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_weeks')|0]#! semanas. Con lo que ya hay allí, las flotas de potencias en guerra con nosotros que están en la Tierra o van hacia ella suman una fuerza de #v [GetPlayer.MakeScope.ScriptValue('sr_disp_earth_hostile_total')|0]#!; lo que tenemos en la Tierra suma #v [GetPlayer.MakeScope.ScriptValue('sr_disp_loc_ours_earth')|0]#!."
+ },
+ "alert_sr_earth_fleet_inbound_hint": {
+  "en": "The $je_space_race_widget_space_fleets_header$ section in $je_space_race_solar_colonization$ orders our fleets to Earth; the overview's Hostile Fleet cell lists every power with a fleet bound there.",
+  "es": "La sección $je_space_race_widget_space_fleets_header$ en $je_space_race_solar_colonization$ envía nuestras flotas a la Tierra; la celda de Flota hostil del resumen enumera todas las potencias con una flota rumbo a allí."
+ },
+ "alert_sr_earth_fleet_inbound_name": {
+  "en": "A Hostile Fleet Bound for Earth",
+  "es": "Una flota hostil rumbo a la Tierra"
  },
  "alert_sr_module_queue_empty_action": {
   "en": "$je_space_race_widget_cv_modules$ view of $je_space_race_widget_colonies_header$ on the $te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
@@ -35,13 +163,121 @@
   "en": "Colony Module Stock Full",
   "es": "Almacén de módulos de colonia lleno"
  },
+ "alert_sr_rival_may_lead_desc": {
+  "en": "On the [GetPlayer.GetCustom('sr_race_alert_milestone')], our progress is #v [GetPlayer.MakeScope.ScriptValue('sr_race_alert_ours_pct')|0]%#! of the goal, and the top of a rival's estimated range on our $je_space_race_widget_rivals_header$ rows is #v [GetPlayer.MakeScope.ScriptValue('sr_race_alert_theirs_pct')|0]%#!. No country has completed it yet.[GetPlayer.GetCustom('sr_race_alert_more_line')]",
+  "es": "En el hito [GetPlayer.GetCustom('sr_race_alert_milestone')], nuestro progreso es de #v [GetPlayer.MakeScope.ScriptValue('sr_race_alert_ours_pct')|0]%#! del objetivo, y el extremo superior del rango estimado de un rival en nuestras filas de $je_space_race_widget_rivals_header$ es #v [GetPlayer.MakeScope.ScriptValue('sr_race_alert_theirs_pct')|0]%#!. Ningún país lo ha completado todavía.[GetPlayer.GetCustom('sr_race_alert_more_line')]"
+ },
+ "alert_sr_rival_may_lead_hint": {
+  "en": "Each milestone's $je_space_race_widget_rivals_header$ section gives each rival's estimated range, which a covert network in that rival narrows. More funding or the Ambitious approach speeds our own progress.",
+  "es": "La sección $je_space_race_widget_rivals_header$ de cada hito da el rango estimado de cada rival, que una red encubierta en ese rival acota. Más financiación o el enfoque Ambicioso aceleran nuestro propio progreso."
+ },
+ "alert_sr_rival_may_lead_name": {
+  "en": "A Rival May Lead the Race",
+  "es": "Un rival puede liderar la carrera"
+ },
  "alert_te_pa_move_abroad_action": {
   "en": "$te_pa_system_name$ tab of the Timeline Extended window",
   "es": "Pestaña $te_pa_system_name$ de la ventana de Timeline Extended"
  },
+ "alert_te_pa_move_abroad_hint": {
+  "en": "The Abroad section of the $te_pa_system_name$ tab lists the concessions in our states and our firms' abroad, and what each faces.",
+  "es": "La sección En el exterior de la pestaña $te_pa_system_name$ enumera las concesiones en nuestros estados y las de nuestras empresas en el exterior, y a qué se enfrenta cada una."
+ },
+ "alert_te_pa_move_abroad_name": {
+  "en": "A Move Abroad",
+  "es": "Un movimiento en el exterior"
+ },
+ "alert_te_pa_move_due_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetName]'s petition for [GetPlayer.GetCustom('te_pa_move_kind_now')] is answered in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! months. We have never set a posture toward the firm, so if we leave the answer to it, the posture it holds decides: [GetPlayer.GetCustom('te_pa_move_default_now')].",
+  "es": "La petición de [GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetName] de [GetPlayer.GetCustom('te_pa_move_kind_now')] se responde en #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! meses. Nunca hemos fijado una postura hacia la empresa, así que si le dejamos la respuesta, decide la postura que mantiene: [GetPlayer.GetCustom('te_pa_move_default_now')]."
+ },
+ "alert_te_pa_move_due_hint": {
+  "en": "Answer the petition now in the petition box on the firm's page or at the top of the $te_pa_system_name$ tab, or in the event when the countdown ends; or set a posture toward the firm, and its answer becomes our standing one.",
+  "es": "Responde ya a la petición en el recuadro de peticiones de la página de la empresa o en la parte superior de la pestaña $te_pa_system_name$, o en el evento cuando termine la cuenta atrás; o fija una postura hacia la empresa, y su respuesta pasa a ser nuestra respuesta permanente."
+ },
+ "alert_te_pa_move_due_name": {
+  "en": "A Petition Falls Due",
+  "es": "Vence una petición"
+ },
  "alert_te_pa_move_pending_action": {
   "en": "$te_pa_system_name$ window on the firm's page",
   "es": "Ventana de $te_pa_system_name$, en la página de la empresa"
+ },
+ "alert_te_pa_move_pending_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetName] has petitioned the government for [GetPlayer.GetCustom('te_pa_move_kind_now')]. We may answer it now, or in an event in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! months; left unanswered, our posture toward the firm decides: [GetPlayer.GetCustom('te_pa_move_default_now')].",
+  "es": "[GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetName] ha presentado al gobierno una petición de [GetPlayer.GetCustom('te_pa_move_kind_now')]. Podemos responder ahora, o en un evento dentro de #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! meses; si queda sin responder, decide nuestra postura hacia la empresa: [GetPlayer.GetCustom('te_pa_move_default_now')]."
+ },
+ "alert_te_pa_move_pending_hint": {
+  "en": "The petition box on the firm's page, and at the top of the $te_pa_system_name$ tab of the Timeline Extended window, shows the petition and answers it.",
+  "es": "El recuadro de peticiones de la página de la empresa, y de la parte superior de la pestaña $te_pa_system_name$ de la ventana de Timeline Extended, muestra la petición y la responde."
+ },
+ "alert_te_pa_move_pending_name": {
+  "en": "A Firm's Petition",
+  "es": "La petición de una empresa"
+ },
+ "alert_te_pa_org_armed_desc": {
+  "en": "An organization in our country keeps an armed wing.",
+  "es": "Una organización de nuestro país mantiene un brazo armado."
+ },
+ "alert_te_pa_org_armed_hint": {
+  "en": "The Movements section of the $te_pa_system_name$ tab lists each organization and its stage. On an organization's page are the Sweep, Emergency Measures and Offer Terms.",
+  "es": "La sección Movimientos de la pestaña $te_pa_system_name$ enumera cada organización y su fase. En la página de una organización están la Redada, las Medidas de emergencia y Ofrecer condiciones."
+ },
+ "alert_te_pa_org_armed_name": {
+  "en": "An Organization Under Arms",
+  "es": "Una organización armada"
+ },
+ "alert_te_pa_org_pt_due_desc": {
+  "en": "The petition of the [GetPlayer.GetCustom('te_pa_org_pt_name_cn')] for [GetPlayer.GetCustom('te_pa_org_ask_cn')] is answered in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! months. We have never set a posture toward the organization, so if we leave the answer to it, the posture it holds decides.",
+  "es": "La petición de [GetPlayer.GetCustom('te_pa_org_pt_name_cn')] de [GetPlayer.GetCustom('te_pa_org_ask_cn')] se responde en #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! meses. Nunca hemos fijado una postura hacia la organización, así que si le dejamos la respuesta, decide la postura que mantiene."
+ },
+ "alert_te_pa_org_pt_due_hint": {
+  "en": "$alert_te_pa_org_pt_pending_hint$ Setting a posture toward it makes its answer ours.",
+  "es": "$alert_te_pa_org_pt_pending_hint$ Fijar una postura hacia ella hace que su respuesta sea la nuestra."
+ },
+ "alert_te_pa_org_pt_due_name": {
+  "en": "An Organization's Petition Falls Due",
+  "es": "Vence la petición de una organización"
+ },
+ "alert_te_pa_org_pt_pending_desc": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_pt_name_cn')] has petitioned the government for [GetPlayer.GetCustom('te_pa_org_ask_cn')]. We may answer it now, or in an event in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! months.",
+  "es": "[GetPlayer.GetCustom('te_pa_org_pt_name_cn')] ha presentado al gobierno una petición de [GetPlayer.GetCustom('te_pa_org_ask_cn')]. Podemos responder ahora, o en un evento dentro de #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! meses."
+ },
+ "alert_te_pa_org_pt_pending_hint": {
+  "en": "The organization's page in the Movements section of the $te_pa_system_name$ tab shows the petition and answers it.",
+  "es": "La página de la organización en la sección Movimientos de la pestaña $te_pa_system_name$ muestra la petición y la responde."
+ },
+ "alert_te_pa_org_underground_desc": {
+  "en": "An organization in our country has gone underground in the last three months.",
+  "es": "Una organización de nuestro país ha pasado a la clandestinidad en los últimos tres meses."
+ },
+ "alert_te_pa_org_underground_hint": {
+  "en": "The Movements section of the $te_pa_system_name$ tab lists each organization and its stage. On an organization's page are an inquiry, Offer Terms and the ban.",
+  "es": "La sección Movimientos de la pestaña $te_pa_system_name$ enumera cada organización y su fase. En la página de una organización están una investigación, Ofrecer condiciones y la prohibición."
+ },
+ "alert_te_pa_org_underground_name": {
+  "en": "An Organization Gone Underground",
+  "es": "Una organización en la clandestinidad"
+ },
+ "alert_te_seabed_claims_unused_desc": {
+  "en": "We hold #v [GetPlayer.MakeScope.ScriptValue('te_seabed_alert_claims')|0]#! [concept_seabed_claim]s that no $building_ocean_mine$ level holds, built or queued. Next January's sharing can take back up to #v [GetPlayer.MakeScope.ScriptValue('te_seabed_jan_loss_disp')|0]#! of our claims.",
+  "es": "Tenemos #v [GetPlayer.MakeScope.ScriptValue('te_seabed_alert_claims')|0]#! [Concept('concept_seabed_claim','reclamaciones del lecho marino')] que ningún nivel de $building_ocean_mine$, construido o en cola, respalda. El reparto del próximo enero puede quitarnos hasta #v [GetPlayer.MakeScope.ScriptValue('te_seabed_jan_loss_disp')|0]#! de nuestras reclamaciones."
+ },
+ "alert_te_seabed_claims_unused_hint": {
+  "en": "Each $building_ocean_mine$ level the government queues in a coastal state, from the Construction panel, takes a claim as its license at once. The $te_window_tab_seabed$ tab gives the room to build in its overview, and each basin's unused claims under $te_seabed_col_free$ in its $te_seabed_basins_header$ table.",
+  "es": "Cada nivel de $building_ocean_mine$ que el gobierno pone en cola en un estado costero, desde el panel de construcción, ocupa de inmediato una reclamación como licencia. La pestaña $te_window_tab_seabed$ da en su resumen el margen para construir, y las reclamaciones sin usar de cada cuenca en $te_seabed_col_free$ de su tabla de $te_seabed_basins_header$."
+ },
+ "alert_te_seabed_claims_unused_name": {
+  "en": "Unused Seabed Claims",
+  "es": "Reclamaciones del lecho marino sin usar"
+ },
+ "banking_panic_unanswered_setting_name": {
+  "en": "Banking Panic Unanswered",
+  "es": "Pánico bancario sin respuesta"
+ },
+ "nd_high_alert_held_setting_name": {
+  "en": "Nuclear Forces Held at High Alert",
+  "es": "Fuerzas nucleares en Alerta máxima"
  },
  "notification_arms_race_pressure_desc": {
   "en": "[SCOPE.sCountry('arms_race_rival').GetName] is matching our military buildup, increasing pressure on our defense budget.",
@@ -1955,17 +2191,81 @@
   "en": "Launch Authority Returns to Central",
   "es": "La autoridad de lanzamiento vuelve a la central"
  },
+ "notification_nd_backing_ended_desc": {
+  "en": "The nuclear crisis between [SCOPE.sCountry('nd_issuer').GetName] and [SCOPE.sCountry('nd_target').GetName], whose demand we backed, has ended with the demand neither met nor dropped. Our [Concept('concept_nuclear_credibility','credibility')] is unchanged.",
+  "es": "La crisis nuclear entre [SCOPE.sCountry('nd_issuer').GetName] y [SCOPE.sCountry('nd_target').GetName], cuya exigencia respaldamos, ha terminado sin que la exigencia se cumpliera ni se retirara. Nuestra [Concept('concept_nuclear_credibility','credibilidad')] no cambia."
+ },
+ "notification_nd_backing_ended_name": {
+  "en": "The Crisis We Backed Is Over",
+  "es": "Ha terminado la crisis que respaldamos"
+ },
+ "notification_nd_backing_expired_desc": {
+  "en": "The nuclear demand [SCOPE.sCountry('nd_issuer').GetName] made of [SCOPE.sCountry('nd_target').GetName], which we backed, has expired without an answer. Our [Concept('concept_nuclear_credibility','credibility')] falls by #R 3#!.",
+  "es": "La exigencia nuclear que [SCOPE.sCountry('nd_issuer').GetName] planteó a [SCOPE.sCountry('nd_target').GetName], que respaldamos, ha caducado sin respuesta. Nuestra [Concept('concept_nuclear_credibility','credibilidad')] baja #R 3#!."
+ },
+ "notification_nd_backing_expired_name": {
+  "en": "The Demand We Backed Expired",
+  "es": "Ha caducado la exigencia que respaldamos"
+ },
+ "notification_nd_backing_joined_issuer_desc": {
+  "en": "[SCOPE.sCountry('nd_backer').GetName] has publicly backed our nuclear demand on [SCOPE.sCountry('nd_target').GetName]. The pressure on [SCOPE.sCountry('nd_target').GetNameNoFlag] to concede rises while the backing lasts.",
+  "es": "[SCOPE.sCountry('nd_backer').GetName] ha respaldado públicamente nuestra exigencia nuclear a [SCOPE.sCountry('nd_target').GetName]. La presión sobre [SCOPE.sCountry('nd_target').GetNameNoFlag] para que ceda aumenta mientras dure el respaldo."
+ },
+ "notification_nd_backing_joined_issuer_name": {
+  "en": "Our Demand Has a Backer",
+  "es": "Nuestra exigencia tiene un valedor"
+ },
+ "notification_nd_backing_joined_target_desc": {
+  "en": "[SCOPE.sCountry('nd_backer').GetName] has publicly backed the nuclear demand [SCOPE.sCountry('nd_issuer').GetName] made of us. The pressure on us to concede rises while the backing lasts.",
+  "es": "[SCOPE.sCountry('nd_backer').GetName] ha respaldado públicamente la exigencia nuclear que [SCOPE.sCountry('nd_issuer').GetName] nos ha planteado. La presión sobre nosotros para que cedamos aumenta mientras dure el respaldo."
+ },
+ "notification_nd_backing_joined_target_name": {
+  "en": "Another Power Backs the Threat",
+  "es": "Otra potencia respalda la amenaza"
+ },
+ "notification_nd_backing_lapsed_desc": {
+  "en": "We can no longer back the nuclear demand [SCOPE.sCountry('nd_issuer').GetName] made of [SCOPE.sCountry('nd_target').GetName]: we hold no warheads, have turned against [SCOPE.sCountry('nd_issuer').GetName], have come to protect [SCOPE.sCountry('nd_target').GetName], or have pledged never to use nuclear weapons against them. The backing lapses at no cost to our [Concept('concept_nuclear_credibility','credibility')].",
+  "es": "Ya no podemos respaldar la exigencia nuclear que [SCOPE.sCountry('nd_issuer').GetName] planteó a [SCOPE.sCountry('nd_target').GetName]: no tenemos ojivas, nos hemos vuelto contra [SCOPE.sCountry('nd_issuer').GetName], hemos pasado a proteger a [SCOPE.sCountry('nd_target').GetName] o nos hemos comprometido a no usar nunca armas nucleares contra ellos. El respaldo caduca sin coste para nuestra [Concept('concept_nuclear_credibility','credibilidad')]."
+ },
+ "notification_nd_backing_lapsed_name": {
+  "en": "Our Backing Has Lapsed",
+  "es": "Nuestro respaldo ha caducado"
+ },
+ "notification_nd_backing_lost_desc": {
+  "en": "[SCOPE.sCountry('nd_issuer').GetName] has backed down from the nuclear demand it made of [SCOPE.sCountry('nd_target').GetName], which we backed. Our [Concept('concept_nuclear_credibility','credibility')] falls by #R 5#!.",
+  "es": "[SCOPE.sCountry('nd_issuer').GetName] ha retirado la exigencia nuclear que planteó a [SCOPE.sCountry('nd_target').GetName], que respaldamos. Nuestra [Concept('concept_nuclear_credibility','credibilidad')] baja #R 5#!."
+ },
+ "notification_nd_backing_lost_name": {
+  "en": "The Demand We Backed Was Dropped",
+  "es": "Se ha retirado la exigencia que respaldamos"
+ },
+ "notification_nd_backing_withdrawn_issuer_desc": {
+  "en": "[SCOPE.sCountry('nd_backer').GetName] has withdrawn its backing of our nuclear demand. The pressure it added is gone.",
+  "es": "[SCOPE.sCountry('nd_backer').GetName] ha retirado su respaldo a nuestra exigencia nuclear. La presión que sumaba ha desaparecido."
+ },
+ "notification_nd_backing_withdrawn_issuer_name": {
+  "en": "A Backer Withdraws",
+  "es": "Un valedor se retira"
+ },
+ "notification_nd_backing_won_desc": {
+  "en": "[SCOPE.sCountry('nd_target').GetName] has conceded the nuclear demand [SCOPE.sCountry('nd_issuer').GetName] made of it, which we backed. Our [Concept('concept_nuclear_credibility','credibility')] rises by #G 5#!.",
+  "es": "[SCOPE.sCountry('nd_target').GetName] ha cedido ante la exigencia nuclear que [SCOPE.sCountry('nd_issuer').GetName] le planteó, que respaldamos. Nuestra [Concept('concept_nuclear_credibility','credibilidad')] sube #G 5#!."
+ },
+ "notification_nd_backing_won_name": {
+  "en": "The Demand We Backed Succeeded",
+  "es": "La exigencia que respaldamos ha prosperado"
+ },
  "notification_nd_crisis_ultimatum_issued_desc": {
-  "en": "[SCOPE.sCountry('nd_issuer').GetName] has issued [SCOPE.sCountry('nd_target').GetName] a public nuclear ultimatum. It will reach them within two or three weeks, and the deadline runs from then. A $nuclear_guarantee$ for [SCOPE.sCountry('nd_target').GetNameNoFlag] from an armed country lowers the pressure on it to concede.",
-  "es": "[SCOPE.sCountry('nd_issuer').GetName] ha lanzado a [SCOPE.sCountry('nd_target').GetName] un ultimátum nuclear público. Les llegará en dos o tres semanas, y el plazo corre a partir de entonces. Una $nuclear_guarantee$ para [SCOPE.sCountry('nd_target').GetNameNoFlag] por parte de un país armado reduce la presión que sufre para ceder."
+  "en": "[SCOPE.sCountry('nd_issuer').GetName] has issued [SCOPE.sCountry('nd_target').GetName] a public nuclear ultimatum. It will reach them within two or three weeks, and the deadline runs from then. A $nuclear_guarantee$ for [SCOPE.sCountry('nd_target').GetNameNoFlag] from an armed country lowers the pressure on it to concede. A nuclear power with a quarrel of its own with [SCOPE.sCountry('nd_target').GetNameNoFlag] can back the demand from the World Crises list on the Nuclear Weapons entry.",
+  "es": "[SCOPE.sCountry('nd_issuer').GetName] ha lanzado a [SCOPE.sCountry('nd_target').GetName] un ultimátum nuclear público. Les llegará en dos o tres semanas, y el plazo corre a partir de entonces. Una $nuclear_guarantee$ para [SCOPE.sCountry('nd_target').GetNameNoFlag] por parte de un país armado reduce la presión que sufre para ceder. Una potencia nuclear con una disputa propia con [SCOPE.sCountry('nd_target').GetNameNoFlag] puede respaldar la exigencia desde la lista de Crisis mundiales de la entrada de Armas nucleares."
  },
  "notification_nd_crisis_ultimatum_issued_name": {
   "en": "A Nuclear Ultimatum",
   "es": "Un ultimátum nuclear"
  },
  "notification_nd_crisis_warning_reported_desc": {
-  "en": "Our intelligence services report that [SCOPE.sCountry('nd_issuer').GetName] has sent [SCOPE.sCountry('nd_target').GetName] a private nuclear warning. It will reach them within two or three weeks. A $nuclear_guarantee$ for [SCOPE.sCountry('nd_target').GetNameNoFlag] from an armed country lowers the pressure on it to concede.",
-  "es": "Nuestros servicios de inteligencia informan de que [SCOPE.sCountry('nd_issuer').GetName] ha enviado a [SCOPE.sCountry('nd_target').GetName] una advertencia nuclear privada. Les llegará en dos o tres semanas. Una $nuclear_guarantee$ para [SCOPE.sCountry('nd_target').GetNameNoFlag] por parte de un país armado reduce la presión que sufre para ceder."
+  "en": "Our intelligence services report that [SCOPE.sCountry('nd_issuer').GetName] has sent [SCOPE.sCountry('nd_target').GetName] a private nuclear warning. It will reach them within two or three weeks. A $nuclear_guarantee$ for [SCOPE.sCountry('nd_target').GetNameNoFlag] from an armed country lowers the pressure on it to concede. A nuclear power with a quarrel of its own with [SCOPE.sCountry('nd_target').GetNameNoFlag] can back the demand from the World Crises list on the Nuclear Weapons entry.",
+  "es": "Nuestros servicios de inteligencia informan de que [SCOPE.sCountry('nd_issuer').GetName] ha enviado a [SCOPE.sCountry('nd_target').GetName] una advertencia nuclear privada. Les llegará en dos o tres semanas. Una $nuclear_guarantee$ para [SCOPE.sCountry('nd_target').GetNameNoFlag] por parte de un país armado reduce la presión que sufre para ceder. Una potencia nuclear con una disputa propia con [SCOPE.sCountry('nd_target').GetNameNoFlag] puede respaldar la exigencia desde la lista de Crisis mundiales de la entrada de Armas nucleares."
  },
  "notification_nd_crisis_warning_reported_name": {
   "en": "A Nuclear Warning, Reported",
@@ -2219,6 +2519,262 @@
   "en": "Swap Line Called In",
   "es": "Línea de swap reclamada"
  },
+ "notification_te_pa_bloodshed_desc": {
+  "en": "Men hired by [SCOPE.sCompany('te_pa_note_firm').GetName] to break its workers' strike have killed strikers. The company loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_bloodshed_stand')|0]#! Standing, its seat gains radicals, its foundation is tainted and a harsh company town of its is halved. If we favor the company, the $ig_trade_unions$ blame us too.",
+  "es": "Hombres contratados por [SCOPE.sCompany('te_pa_note_firm').GetName] para romper la huelga de sus trabajadores han matado a huelguistas. La empresa pierde #v [GetPlayer.MakeScope.ScriptValue('te_pa_bloodshed_stand')|0]#! de Reputación, su sede gana radicales, su fundación queda manchada y un poblado de empresa duro suyo se reduce a la mitad. Si favorecemos a la empresa, los $ig_trade_unions$ nos culpan también a nosotros."
+ },
+ "notification_te_pa_bloodshed_name": {
+  "en": "Bloodshed at [SCOPE.sCompany('te_pa_note_firm').GetName]'s Works",
+  "es": "Derramamiento de sangre en las instalaciones de [SCOPE.sCompany('te_pa_note_firm').GetName]"
+ },
+ "notification_te_pa_campaign_money_big_desc": {
+  "en": "The country's firms have bought [SCOPE.sParty('te_pa_note_party').GetName] more momentum in this campaign than any single event would. Who gave what is in the $te_pa_system_name$ tab's Politics section and its ledger.",
+  "es": "Las empresas del país han comprado para [SCOPE.sParty('te_pa_note_party').GetName] más impulso en esta campaña del que daría cualquier evento por sí solo. Quién dio qué figura en la sección Política de la pestaña $te_pa_system_name$ y en su libro mayor."
+ },
+ "notification_te_pa_campaign_money_big_name": {
+  "en": "Firms Bankroll [SCOPE.sParty('te_pa_note_party').GetName]",
+  "es": "Las empresas financian a [SCOPE.sParty('te_pa_note_party').GetName]"
+ },
+ "notification_te_pa_cn_basis_lost_desc": {
+  "en": "The concession of [SCOPE.sCompany('te_pa_note_firm').GetName] in [SCOPE.sState('te_pa_note_state').GetName] no longer stands on any legal basis we hold in [SCOPE.sState('te_pa_note_state').GetOwner.GetName]. Until it does again, it can buy no strength and wears down each quarter.",
+  "es": "La concesión de [SCOPE.sCompany('te_pa_note_firm').GetName] en [SCOPE.sState('te_pa_note_state').GetName] ya no se apoya en ninguna base legal que tengamos en [SCOPE.sState('te_pa_note_state').GetOwner.GetName]. Hasta que vuelva a hacerlo, no puede comprar fuerza y se desgasta cada trimestre."
+ },
+ "notification_te_pa_cn_basis_lost_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Loses Its Legal Basis",
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] pierde su base legal"
+ },
+ "notification_te_pa_defiance_desc": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] will not give up its concession in [SCOPE.sState('te_pa_note_state').GetName] as we ordered. Until it closes we pay authority for it, and every firm's Boldness rises. Enforce the Order, on the firm's row in the $te_pa_system_name$ tab, takes it to court.",
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] no renunciará a su concesión en [SCOPE.sState('te_pa_note_state').GetName] como ordenamos. Hasta que la cierre, pagamos autoridad por ella y la Audacia de todas las empresas sube. Hacer cumplir la orden, en la fila de la empresa de la pestaña $te_pa_system_name$, la lleva a los tribunales."
+ },
+ "notification_te_pa_defiance_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Defies Us",
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] nos desafía"
+ },
+ "notification_te_pa_expel_declared_desc": {
+  "en": "The government of [SCOPE.sState('te_pa_note_state').GetOwner.GetName] has declared it will expel [SCOPE.sCompany('te_pa_note_firm').GetName] from its concession in [SCOPE.sState('te_pa_note_state').GetName] in #v [GetPlayer.MakeScope.ScriptValue('te_pa_ex_countdown')|0]#! months.[SCOPE.sState('te_pa_note_state').GetOwner.GetCustom('te_pa_ex_why_now')] The firm may ask us for protection.",
+  "es": "El gobierno de [SCOPE.sState('te_pa_note_state').GetOwner.GetName] ha declarado que expulsará a [SCOPE.sCompany('te_pa_note_firm').GetName] de su concesión en [SCOPE.sState('te_pa_note_state').GetName] dentro de #v [GetPlayer.MakeScope.ScriptValue('te_pa_ex_countdown')|0]#! meses.[SCOPE.sState('te_pa_note_state').GetOwner.GetCustom('te_pa_ex_why_now')] La empresa puede pedirnos protección."
+ },
+ "notification_te_pa_expel_declared_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Faces Expulsion",
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] se enfrenta a la expulsión"
+ },
+ "notification_te_pa_firm_big_desc": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] now has a Market Power of #v [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]#! or more: it makes much of what its market consumes, and the tariff on its good, its industry's share of the world's or its trade advantage keeps the world price from holding it down. The antitrust laws treat a firm this powerful differently from a small one.",
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] tiene ahora un Poder de mercado de #v [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]#! o más: produce gran parte de lo que consume su mercado, y el arancel sobre su bien, la parte de su industria en la mundial o su ventaja comercial impiden que el precio mundial la frene. Las leyes antimonopolio tratan a una empresa tan poderosa de forma distinta a una pequeña."
+ },
+ "notification_te_pa_firm_big_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Reaches Market Power [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]",
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] alcanza un Poder de mercado de [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]"
+ },
+ "notification_te_pa_firm_failing_desc": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]'s prosperity is low and falling, or it has been failing for a year. While it fails, Survival weighs more in what it seeks.",
+  "es": "La prosperidad de [SCOPE.sCompany('te_pa_note_firm').GetName] es baja y va a menos, o lleva un año fracasando. Mientras fracasa, la Supervivencia pesa más en lo que busca."
+ },
+ "notification_te_pa_firm_failing_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Is Failing",
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] fracasa"
+ },
+ "notification_te_pa_fv_scandal_desc": {
+  "en": "We asked [SCOPE.sCompany('te_pa_note_firm').GetName] to put its money behind our side, and part of it went in secret. It has come out, and the scandal is ours as well as the firm's: our [concept_legitimacy] suffers for five years.",
+  "es": "Pedimos a [SCOPE.sCompany('te_pa_note_firm').GetName] que pusiera su dinero detrás de nuestro bando, y parte de él fue en secreto. Ha salido a la luz, y el escándalo es nuestro además del de la empresa: nuestra [concept_legitimacy|l] se resiente durante cinco años."
+ },
+ "notification_te_pa_fv_scandal_name": {
+  "en": "Money We Asked of [SCOPE.sCompany('te_pa_note_firm').GetName] Exposed",
+  "es": "Dinero que pedimos a [SCOPE.sCompany('te_pa_note_firm').GetName], al descubierto"
+ },
+ "notification_te_pa_incident_desc": {
+  "en": "Armed men hired by [SCOPE.sCompany('te_pa_note_firm').GetName] of [SCOPE.sCountry('te_pa_note_home').GetName] to guard its concession in [SCOPE.sState('te_pa_note_state').GetName] have caused an incident. [SCOPE.sCountry('te_pa_note_home').GetName] gains infamy for it, with [SCOPE.sState('te_pa_note_state').GetOwner.GetName] its victim.",
+  "es": "Hombres armados contratados por [SCOPE.sCompany('te_pa_note_firm').GetName], de [SCOPE.sCountry('te_pa_note_home').GetName], para custodiar su concesión en [SCOPE.sState('te_pa_note_state').GetName] han provocado un incidente. [SCOPE.sCountry('te_pa_note_home').GetName] gana infamia por ello, con [SCOPE.sState('te_pa_note_state').GetOwner.GetName] como víctima."
+ },
+ "notification_te_pa_incident_name": {
+  "en": "An Incident in [SCOPE.sState('te_pa_note_state').GetName]",
+  "es": "Un incidente en [SCOPE.sState('te_pa_note_state').GetName]"
+ },
+ "notification_te_pa_labor_case_lost_desc": {
+  "en": "The court has found for [SCOPE.sCompany('te_pa_note_firm').GetName] over the men it hired against its workers. It cannot be sued again for ten years.",
+  "es": "El tribunal ha fallado a favor de [SCOPE.sCompany('te_pa_note_firm').GetName] por los hombres que contrató contra sus trabajadores. No se la podrá demandar de nuevo durante diez años."
+ },
+ "notification_te_pa_labor_case_lost_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Wins Its Labor Case",
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] gana su caso laboral"
+ },
+ "notification_te_pa_labor_case_won_desc": {
+  "en": "The court has ruled against [SCOPE.sCompany('te_pa_note_firm').GetName] over the men it hired against its workers. It may hire none for ten years, and a harsh company town of its is broken up.",
+  "es": "El tribunal ha fallado en contra de [SCOPE.sCompany('te_pa_note_firm').GetName] por los hombres que contrató contra sus trabajadores. No podrá contratar a ninguno durante diez años, y un poblado de empresa duro suyo queda desmantelado."
+ },
+ "notification_te_pa_labor_case_won_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Loses Its Labor Case",
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName] pierde su caso laboral"
+ },
+ "notification_te_pa_move_declared_desc": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has petitioned the government for [GetPlayer.GetCustom('te_pa_move_kind_now')]. We answer in #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#! months; left unanswered, our posture toward the firm decides.",
+  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha presentado al gobierno una petición de [GetPlayer.GetCustom('te_pa_move_kind_now')]. Respondemos en #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#! meses; si queda sin responder, decide nuestra postura hacia la empresa."
+ },
+ "notification_te_pa_move_declared_name": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] Petitions the Government",
+  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] presenta una petición al gobierno"
+ },
+ "notification_te_pa_org_assn_failed_desc": {
+  "en": "Members of the armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] tried to kill the head of [SCOPE.sCompany('te_pa_note_firm').GetName] and failed. We now know who leads its armed wing.",
+  "es": "Miembros del brazo armado de [GetPlayer.GetCustom('te_pa_org_name_cn')] intentaron matar al máximo responsable de [SCOPE.sCompany('te_pa_note_firm').GetName] y fracasaron. Ahora sabemos quién dirige su brazo armado."
+ },
+ "notification_te_pa_org_assn_failed_name": {
+  "en": "An Attempt on the Head of [SCOPE.sCompany('te_pa_note_firm').GetName]",
+  "es": "Un atentado contra el máximo responsable de [SCOPE.sCompany('te_pa_note_firm').GetName]"
+ },
+ "notification_te_pa_org_assn_known_desc": {
+  "en": "Members of the armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] have killed the head of [SCOPE.sCompany('te_pa_note_firm').GetName]. The company will have a new executive.",
+  "es": "Miembros del brazo armado de [GetPlayer.GetCustom('te_pa_org_name_cn')] han matado al máximo responsable de [SCOPE.sCompany('te_pa_note_firm').GetName]. La empresa tendrá un nuevo directivo."
+ },
+ "notification_te_pa_org_assn_known_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Its Head Killed",
+  "es": "[SCOPE.sCompany('te_pa_note_firm').GetName]: su máximo responsable, asesinado"
+ },
+ "notification_te_pa_org_assn_unknown_desc": {
+  "en": "The head of [SCOPE.sCompany('te_pa_note_firm').GetName] has been killed, and we do not know by whom. The company will have a new executive.",
+  "es": "El máximo responsable de [SCOPE.sCompany('te_pa_note_firm').GetName] ha sido asesinado, y no sabemos por quién. La empresa tendrá un nuevo directivo."
+ },
+ "notification_te_pa_org_cm_scandal_desc": {
+  "en": "We asked the [GetPlayer.GetCustom('te_pa_org_name_cn')] to put its campaign money behind our side, and part of it went in secret. It has come out, and the scandal is ours: our [concept_legitimacy] suffers for five years.",
+  "es": "Pedimos a [GetPlayer.GetCustom('te_pa_org_name_cn')] que pusiera el dinero de su campaña detrás de nuestro bando, y parte de él fue en secreto. Ha salido a la luz, y el escándalo es nuestro: nuestra [concept_legitimacy|l] se resiente durante cinco años."
+ },
+ "notification_te_pa_org_cm_scandal_name": {
+  "en": "Money We Asked of the [GetPlayer.GetCustom('te_pa_org_name_cn')] Exposed",
+  "es": "Dinero que pedimos a [GetPlayer.GetCustom('te_pa_org_name_cn')], al descubierto"
+ },
+ "notification_te_pa_org_pl_broken_desc": {
+  "en": "We pledged the [GetPlayer.GetCustom('te_pa_org_name_cn')] that [GetPlayer.GetCustom('te_pa_od_law_cn')] would be in force, and the deadline has passed without it. Its Grievance has risen and its Favor with us has fallen.",
+  "es": "Nos comprometimos con [GetPlayer.GetCustom('te_pa_org_name_cn')] a que [GetPlayer.GetCustom('te_pa_od_law_cn')] estaría en vigor, y el plazo ha vencido sin ella. Su Agravio ha subido y su Favor con nosotros ha bajado."
+ },
+ "notification_te_pa_org_pl_broken_name": {
+  "en": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: Our Pledge Broken",
+  "es": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: nuestro compromiso incumplido"
+ },
+ "notification_te_pa_org_pt_declared_desc": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] has petitioned the government for [GetPlayer.GetCustom('te_pa_org_ask_cn')]. We answer it when its countdown ends, or sooner from the organization's page.",
+  "es": "[GetPlayer.GetCustom('te_pa_org_name_cn')] ha presentado al gobierno una petición de [GetPlayer.GetCustom('te_pa_org_ask_cn')]. La respondemos cuando termine su cuenta atrás, o antes desde la página de la organización."
+ },
+ "notification_te_pa_org_pt_declared_name": {
+  "en": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: A Petition",
+  "es": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: una petición"
+ },
+ "notification_te_pa_org_sabotage_known_desc": {
+  "en": "The armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has sabotaged the works of [SCOPE.sCompany('te_pa_note_firm').GetName]. The company's strongest holding is damaged, and the buildings of the state where it is seated produce less for a year.",
+  "es": "El brazo armado de [GetPlayer.GetCustom('te_pa_org_name_cn')] ha saboteado las instalaciones de [SCOPE.sCompany('te_pa_note_firm').GetName]. La posición más fuerte de la empresa está dañada, y los edificios del estado donde tiene su sede producen menos durante un año."
+ },
+ "notification_te_pa_org_sabotage_known_name": {
+  "en": "Sabotage at [SCOPE.sCompany('te_pa_note_firm').GetName]",
+  "es": "Sabotaje en [SCOPE.sCompany('te_pa_note_firm').GetName]"
+ },
+ "notification_te_pa_org_sabotage_unknown_desc": {
+  "en": "The works of [SCOPE.sCompany('te_pa_note_firm').GetName] have been sabotaged, and we do not know by whom. The company's strongest holding is damaged, and the buildings of the state where it is seated produce less for a year.",
+  "es": "Las instalaciones de [SCOPE.sCompany('te_pa_note_firm').GetName] han sido saboteadas, y no sabemos por quién. La posición más fuerte de la empresa está dañada, y los edificios del estado donde tiene su sede producen menos durante un año."
+ },
+ "notification_te_pa_org_stage_down_desc": {
+  "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] has stepped back toward the law. Its stage, its militancy and the terms behind it are in the $te_pa_system_name$ tab's Movements section.",
+  "es": "La organización de [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] ha retrocedido hacia la legalidad. Su fase, su combatividad y las condiciones que hay detrás figuran en la sección Movimientos de la pestaña $te_pa_system_name$."
+ },
+ "notification_te_pa_org_stage_down_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Organization Steps Back",
+  "es": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: su organización retrocede"
+ },
+ "notification_te_pa_org_stage_up_desc": {
+  "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] has moved a step further outside the law. Its stage, its militancy and the terms behind it are in the $te_pa_system_name$ tab's Movements section.",
+  "es": "La organización de [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] ha dado un paso más fuera de la ley. Su fase, su combatividad y las condiciones que hay detrás figuran en la sección Movimientos de la pestaña $te_pa_system_name$."
+ },
+ "notification_te_pa_org_stage_up_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Organization Hardens",
+  "es": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: su organización se endurece"
+ },
+ "notification_te_pa_osa_em_lapsed_desc": {
+  "en": "No organization of ours has been under arms for six months, so our Emergency Measures have lapsed, and their costs end.",
+  "es": "Ninguna organización nuestra ha estado armada durante seis meses, así que nuestras Medidas de emergencia han caducado y sus costes terminan."
+ },
+ "notification_te_pa_osa_em_lapsed_name": {
+  "en": "Emergency Measures Lapse",
+  "es": "Caducan las Medidas de emergencia"
+ },
+ "notification_te_pa_osa_terms_no_desc": {
+  "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] has refused our terms. We can make it another offer in two years.",
+  "es": "La organización de [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] ha rechazado nuestras condiciones. Podemos hacerle otra oferta dentro de dos años."
+ },
+ "notification_te_pa_osa_terms_no_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Our Terms Refused",
+  "es": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: rechazan nuestras condiciones"
+ },
+ "notification_te_pa_osa_terms_yes_desc": {
+  "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] has accepted our terms. Its armed wing is disbanded under an amnesty that holds for five years, unless we prosecute, sweep or ban it in that time.",
+  "es": "La organización de [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] ha aceptado nuestras condiciones. Su brazo armado se disuelve bajo una amnistía que dura cinco años, salvo que en ese tiempo la procesemos, le hagamos una redada o la prohibamos."
+ },
+ "notification_te_pa_osa_terms_yes_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Our Terms Accepted",
+  "es": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: aceptan nuestras condiciones"
+ },
+ "notification_te_pa_osa_verdict_lost_desc": {
+  "en": "The court has acquitted the leaders of the organization of the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]. We cannot prosecute it again for five years, and its Standing has risen.",
+  "es": "El tribunal ha absuelto a los dirigentes de la organización de [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]. No podemos volver a procesarla durante cinco años, y su Reputación ha subido."
+ },
+ "notification_te_pa_osa_verdict_lost_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Leaders Acquitted",
+  "es": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: sus dirigentes, absueltos"
+ },
+ "notification_te_pa_osa_verdict_won_desc": {
+  "en": "The court has convicted the leaders of the organization of the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]. Its open body and its network are halved, and its armed wing is disbanded and cannot form again for five years.",
+  "es": "El tribunal ha condenado a los dirigentes de la organización de [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]. Su parte visible y su red se reducen a la mitad, y su brazo armado queda disuelto y no puede volver a formarse durante cinco años."
+ },
+ "notification_te_pa_osa_verdict_won_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Leaders Convicted",
+  "es": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: sus dirigentes, condenados"
+ },
+ "notification_te_pa_play_pressed_desc": {
+  "en": "[SCOPE.sCountry('te_pa_note_home').GetName] moves against [SCOPE.sState('te_pa_note_state').GetOwner.GetName] over the concession of [SCOPE.sCompany('te_pa_note_firm').GetName] in [SCOPE.sState('te_pa_note_state').GetName], which it had pledged to protect and which was lost.",
+  "es": "[SCOPE.sCountry('te_pa_note_home').GetName] actúa contra [SCOPE.sState('te_pa_note_state').GetOwner.GetName] por la concesión de [SCOPE.sCompany('te_pa_note_firm').GetName] en [SCOPE.sState('te_pa_note_state').GetName], que se había comprometido a proteger y que se perdió."
+ },
+ "notification_te_pa_play_pressed_name": {
+  "en": "A Play over [SCOPE.sState('te_pa_note_state').GetName]",
+  "es": "Una jugada por [SCOPE.sState('te_pa_note_state').GetName]"
+ },
+ "notification_te_pa_pledge_broken_abroad_desc": {
+  "en": "We pledged to protect the concession of [SCOPE.sCompany('te_pa_note_firm').GetName] in [SCOPE.sState('te_pa_note_state').GetName], and did not act when it was lost. Our prestige suffers for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! years, every firm's Boldness rises, and every firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Connections.",
+  "es": "Nos comprometimos a proteger la concesión de [SCOPE.sCompany('te_pa_note_firm').GetName] en [SCOPE.sState('te_pa_note_state').GetName], y no actuamos cuando se perdió. Nuestro prestigio se resiente durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! años, la Audacia de todas las empresas sube y todas las empresas pierden #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! de Contactos."
+ },
+ "notification_te_pa_pledge_broken_abroad_name": {
+  "en": "Our Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Broken",
+  "es": "Nuestro compromiso con [SCOPE.sCompany('te_pa_note_firm').GetName] incumplido"
+ },
+ "notification_te_pa_pledge_broken_desc": {
+  "en": "We took up [SCOPE.sCompany('te_pa_note_firm').GetName]'s petition and have not kept the pledge: the law is not begun, or the tariff has moved. It counts as a refusal: the company's Grievance rises by #v 1#! and it loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! Connections. The ledger names the law or the good.",
+  "es": "Atendimos la petición de [SCOPE.sCompany('te_pa_note_firm').GetName] y no hemos cumplido el compromiso: la ley no se ha iniciado o el arancel ha cambiado. Cuenta como un rechazo: el Agravio de la empresa sube #v 1#! y pierde #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! de Contactos. El libro mayor nombra la ley o el bien."
+ },
+ "notification_te_pa_pledge_broken_name": {
+  "en": "A Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Broken",
+  "es": "Un compromiso con [SCOPE.sCompany('te_pa_note_firm').GetName] incumplido"
+ },
+ "notification_te_pa_pledge_due_desc": {
+  "en": "We pledged [SCOPE.sCompany('te_pa_note_firm').GetName] to begin enacting a law within two years, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_due_months')|0]#! months are left. The firm's page in the $te_pa_system_name$ window names the law. If we are not enacting it when the time is up, the pledge is broken, and that counts as a refusal.",
+  "es": "Nos comprometimos con [SCOPE.sCompany('te_pa_note_firm').GetName] a empezar a promulgar una ley en el plazo de dos años, y quedan #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_due_months')|0]#! meses. La página de la empresa en la ventana de $te_pa_system_name$ nombra la ley. Si no la estamos promulgando al vencer el plazo, el compromiso se incumple, y eso cuenta como un rechazo."
+ },
+ "notification_te_pa_pledge_due_name": {
+  "en": "A Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Falls Due",
+  "es": "Vence un compromiso con [SCOPE.sCompany('te_pa_note_firm').GetName]"
+ },
+ "notification_te_pa_rights_broken_desc": {
+  "en": "We pledged [SCOPE.sCompany('te_pa_note_firm').GetName] a legal basis for a concession in [SCOPE.sState('te_pa_note_state').GetName] and did not obtain one in time. It counts as a refusal: the company's Grievance rises by #v 1#! and it loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! Connections.",
+  "es": "Nos comprometimos con [SCOPE.sCompany('te_pa_note_firm').GetName] a conseguir una base legal para una concesión en [SCOPE.sState('te_pa_note_state').GetName] y no la obtuvimos a tiempo. Cuenta como un rechazo: el Agravio de la empresa sube #v 1#! y pierde #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! de Contactos."
+ },
+ "notification_te_pa_rights_broken_name": {
+  "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Not Obtained",
+  "es": "Derechos comprometidos con [SCOPE.sCompany('te_pa_note_firm').GetName] no obtenidos"
+ },
+ "notification_te_pa_rights_due_desc": {
+  "en": "We pledged [SCOPE.sCompany('te_pa_note_firm').GetName] a legal basis for a concession in [SCOPE.sState('te_pa_note_state').GetName], and #v [GetPlayer.MakeScope.ScriptValue('te_pa_rp_due_months')|0]#! months are left. An investment rights treaty with [SCOPE.sCountry('te_pa_note_grantor').GetName] would keep the pledge. If we hold no basis there when the time is up, the pledge is broken, and that counts as a refusal.",
+  "es": "Nos comprometimos con [SCOPE.sCompany('te_pa_note_firm').GetName] a conseguir una base legal para una concesión en [SCOPE.sState('te_pa_note_state').GetName], y quedan #v [GetPlayer.MakeScope.ScriptValue('te_pa_rp_due_months')|0]#! meses. Un tratado de derechos de inversión con [SCOPE.sCountry('te_pa_note_grantor').GetName] cumpliría el compromiso. Si no tenemos ninguna base allí al vencer el plazo, el compromiso se incumple, y eso cuenta como un rechazo."
+ },
+ "notification_te_pa_rights_due_name": {
+  "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Fall Due",
+  "es": "Vencen los derechos comprometidos con [SCOPE.sCompany('te_pa_note_firm').GetName]"
+ },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed; a new $building_ocean_mine$ of ours on its coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
   "es": "Cada [concept_seabed_licence|l] del océano $te_seabed_basin_arctic$ está en manos de un nivel de $building_ocean_mine$, construido o en cola. Nadie tiene ya una [concept_seabed_claim|l] allí hasta que se reduzca o destruya un nivel; una nueva $building_ocean_mine$ nuestra en sus costas toma una licencia de otra cuenca donde tengamos reclamaciones, con un rendimiento reducido. Consulta la pestaña Lecho marino de la ventana $te_systems_window_title$."
@@ -2460,8 +3016,8 @@
   "es": "Grano de la Reserva Mundial de Alimentos"
  },
  "notification_un_force_war_goal_struck_notice_desc": {
-  "en": "We added a war goal against [SCOPE.sCountry('un_force_protected').GetName], which hosts a UN peacekeeping or stabilization mission. With the [concept_un_standing_force] in being and the United Nations at the Supranational tier, a member may press no further war goals on a country under its protection: ours have been struck from the play. A goal of ours of the same kind against another country in it may have gone with them, and if so the [concept_infamy] we paid for it has been returned. Only the goal the play opened with, and others of its kind, may stay, at twice the usual infamy.",
-  "es": "Hemos añadido un objetivo de guerra contra [SCOPE.sCountry('un_force_protected').GetName], que alberga una misión de mantenimiento de la paz o de estabilización de la ONU. Con la [concept_un_standing_force|l] en funcionamiento y las Naciones Unidas en el nivel supranacional, ningún miembro puede plantear más objetivos de guerra contra un país bajo su protección: los nuestros han sido eliminados de la jugada. Un objetivo nuestro del mismo tipo contra otro país de la jugada puede haber ido con ellos, y en ese caso se ha devuelto la [concept_infamy|l] que pagamos por él. Solo pueden quedarse el objetivo con el que se abrió la jugada y otros de su misma clase, con el doble de infamia de lo habitual."
+  "en": "We added a war goal against [SCOPE.sCountry('un_force_protected').GetName], which hosts a UN peacekeeping or stabilization mission, or against one of its subjects. With the [concept_un_standing_force] in being and the United Nations at the Supranational tier, a member may press no further war goals on a country under its protection: ours have been struck from the play. A goal of ours of the same kind against another country in it may have gone with them, and if so the [concept_infamy] we paid for it has been returned. Only the goal the play opened with, and others of its kind, may stay, at twice the usual infamy.",
+  "es": "Hemos añadido un objetivo de guerra contra [SCOPE.sCountry('un_force_protected').GetName], que alberga una misión de mantenimiento de la paz o de estabilización de la ONU, o contra uno de sus súbditos. Con la [concept_un_standing_force|l] en funcionamiento y las Naciones Unidas en el nivel supranacional, ningún miembro puede plantear más objetivos de guerra contra un país bajo su protección: los nuestros han sido eliminados de la jugada. Un objetivo nuestro del mismo tipo contra otro país de la jugada puede haber ido con ellos, y en ese caso se ha devuelto la [concept_infamy|l] que pagamos por él. Solo pueden quedarse el objetivo con el que se abrió la jugada y otros de su misma clase, con el doble de infamia de lo habitual."
  },
  "notification_un_force_war_goal_struck_notice_name": {
   "en": "A War Goal Struck",
@@ -2723,6 +3279,18 @@
   "en": "Space Elevator Completed",
   "es": "Ascensor espacial completado"
  },
+ "sr_colony_break_ahead_setting_name": {
+  "en": "Colony Near Independence",
+  "es": "Colonia cerca de la independencia"
+ },
+ "sr_colony_demand_ahead_setting_name": {
+  "en": "Colony to Demand Self-Government",
+  "es": "Colonia exigirá autogobierno"
+ },
+ "sr_earth_fleet_inbound_setting_name": {
+  "en": "Hostile Fleet Bound for Earth",
+  "es": "Flota hostil rumbo a la Tierra"
+ },
  "sr_module_queue_empty_setting_name": {
   "en": "Colony Module Queue Empty",
   "es": "Cola de módulos de colonia vacía"
@@ -2730,5 +3298,37 @@
  "sr_module_stock_full_setting_name": {
   "en": "Colony Module Stock Full",
   "es": "Almacén de módulos de colonia lleno"
+ },
+ "sr_rival_may_lead_setting_name": {
+  "en": "Space Race Rival May Lead",
+  "es": "Un rival de la carrera espacial puede liderar"
+ },
+ "te_pa_move_abroad_setting_name": {
+  "en": "Move Abroad Declared",
+  "es": "Movimiento en el exterior declarado"
+ },
+ "te_pa_move_due_setting_name": {
+  "en": "Firm's Petition Falls Due",
+  "es": "Vence la petición de una empresa"
+ },
+ "te_pa_move_pending_setting_name": {
+  "en": "Firm's Petition Declared",
+  "es": "Petición de una empresa declarada"
+ },
+ "te_pa_org_armed_setting_name": {
+  "en": "Organization Under Arms",
+  "es": "Organización armada"
+ },
+ "te_pa_org_pt_due_setting_name": {
+  "en": "Organization's Petition Falls Due",
+  "es": "Vence la petición de una organización"
+ },
+ "te_pa_org_pt_pending_setting_name": {
+  "en": "Organization's Petition Declared",
+  "es": "Petición de una organización declarada"
+ },
+ "te_pa_org_underground_setting_name": {
+  "en": "Organization Gone Underground",
+  "es": "Organización en la clandestinidad"
  }
 }

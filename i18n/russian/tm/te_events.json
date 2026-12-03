@@ -631,6 +631,10 @@
   "en": "With the economy faltering and order books thin, the [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have asked for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] exempting the nation's leading companies from antitrust action. Only firms of real size, their spokesmen say, can hold their own against foreign competitors in hard times. Small proprietors point out that hard times are when large firms swallow small ones.",
   "ru": "На фоне вялой экономики и скудных портфелей заказов группа интересов [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] просит о [Concept('concept_amendment','поправке')] к закону [SCOPE.sLaw('petition_law').GetName], выводящей ведущие компании страны из-под антимонопольных мер. Только по-настоящему крупные фирмы, говорят их представители, способны выстоять против иностранных конкурентов в трудные времена. Мелкие владельцы замечают, что в трудные времена крупные фирмы как раз и проглатывают мелкие."
  },
+ "amendment_petition_events.4.d_firm": {
+  "en": "[SCOPE.sCompany('petition_firm').GetName], which holds the largest cartel in the country, has asked through the [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] exempting the nation's leading companies from antitrust action. Its directors say that only firms of real size can hold their own against foreign competitors. Small proprietors reply that the exemption would protect its cartel before any other company.",
+  "ru": "Компания [SCOPE.sCompany('petition_firm').GetName], которой принадлежит крупнейший картель в стране, через группу интересов [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] попросила о [Concept('concept_amendment','поправке')] к закону [SCOPE.sLaw('petition_law').GetName], освобождающей ведущие компании страны от антимонопольных мер. Её директора говорят, что лишь по-настоящему крупные компании способны устоять перед иностранными конкурентами. Мелкие собственники возражают, что это освобождение защитит её картель прежде любой другой компании."
+ },
  "amendment_petition_events.4.f": {
   "en": "\\\"You want me to tell the commission to leave the company alone,\\\" the official said.\\n\\n\\\"I want you to tell the commission what the company is. It employs nine thousand people. It buys from half the suppliers in the province. Its bonds sit in the vault of every savings bank in the country.\\\"\\n\\n\\\"All the more reason to watch it.\\\"\\n\\n\\\"Watch it by all means,\\\" the chairman said, rising and buttoning his coat. \\\"But if the commission breaks it up this year, the pieces will go cheap to whoever can buy them, and foreign firms have the money and we do not. I have brought the order books for the last three years. I will leave them with your secretary.\\\"",
   "ru": "«Вы хотите, чтобы я сказал комиссии оставить компанию в покое», — сказал чиновник.\\n\\n«Я хочу, чтобы вы сказали комиссии, что это за компания. В ней работают девять тысяч человек. Она закупает у половины поставщиков провинции. Её облигации лежат в хранилище каждого сберегательного банка в стране».\\n\\n«Тем более за ней нужно следить».\\n\\n«Следите на здоровье, — сказал председатель, вставая и застёгивая пальто. — Но если комиссия разобьёт её в этом году, обломки дёшево уйдут тому, кто сможет их купить, а у иностранных фирм есть деньги, у нас — нет. Я принёс книги заказов за последние три года. Оставлю их у вашего секретаря»."
@@ -15631,6 +15635,10 @@
   "en": "Issue a strategic deterrent ultimatum.",
   "ru": "Выдвинуть ультиматум стратегического сдерживания."
  },
+ "nuclear_weapon_events.18.opt_a_back": {
+  "en": "Back the demand already made of them.",
+  "ru": "Поддержать требование, уже предъявленное им."
+ },
  "nuclear_weapon_events.18.opt_a_sabre": {
   "en": "Denounce their program and rattle the saber.",
   "ru": "Осудить их программу и бряцать оружием."
@@ -23112,8 +23120,8 @@
   "ru": "Потерянное поколение"
  },
  "te_debug_demog.80.d": {
-  "en": "Fire one of the demographic event wave's ten events on our country now. Neither its condition nor its once-a-generation hold is checked, and firing it here sets no hold.",
-  "ru": "Запустить для нашей страны сейчас одно из десяти событий демографической волны событий. Ни его условие, ни его удержание «раз в поколение» не проверяются, и запуск отсюда не ставит удержания."
+  "en": "Fire one of the demographic event wave's eleven events on our country now. Neither its condition nor its hold is checked, and firing it here sets no hold.",
+  "ru": "Запустить для нашей страны сейчас одно из одиннадцати событий демографической волны. Ни его условие, ни его удержание не проверяются, и запуск отсюда не ставит удержания."
  },
  "te_debug_demog.80.d_opt": {
   "en": "The Graying of the Nation",
@@ -23146,6 +23154,10 @@
  "te_debug_demog.80.j": {
   "en": "The Last Generation?",
   "ru": "Последнее поколение?"
+ },
+ "te_debug_demog.80.k": {
+  "en": "A Report on Social Insurance",
+  "ru": "Доклад о социальном страховании"
  },
  "te_debug_demog.80.t": {
   "en": "Demographic Events Test",
@@ -24739,6 +24751,38 @@
   "en": "The Last Generation?",
   "ru": "Последнее поколение?"
  },
+ "te_demog_wave.11.a": {
+  "en": "Insure every citizen at the state's expense.",
+  "ru": "Застраховать каждого гражданина за счёт государства."
+ },
+ "te_demog_wave.11.b": {
+  "en": "Leave the hospitals in private hands, and let families insure themselves.",
+  "ru": "Оставить больницы в частных руках, а семьям дать страховаться самим."
+ },
+ "te_demog_wave.11.c": {
+  "en": "Thank the commission and file its report.",
+  "ru": "Поблагодарить комиссию и сдать её доклад в архив."
+ },
+ "te_demog_wave.11.c.tt": {
+  "en": "A new report on social insurance can come no sooner than ten years from now.",
+  "ru": "Новый доклад о социальном страховании не может появиться раньше чем через десять лет."
+ },
+ "te_demog_wave.11.d": {
+  "en": "The commission we appointed to look into sickness among our people has reported. Infections that killed within days can now be cured, it writes, where a doctor is called in time and the family can pay for the drugs. Most of our families call one only when it is too late. It sets out two remedies: insurance run by the state for every citizen, or private hospitals paid through insurance that families buy for themselves.",
+  "ru": "Комиссия, которую мы назначили изучить болезни среди нашего народа, представила доклад. Инфекции, убивавшие за считаные дни, теперь излечимы, пишет она, если вовремя позвать врача и семья может оплатить лекарства. Большинство наших семей зовут его лишь тогда, когда уже поздно. Она предлагает два средства: страхование за счёт государства для каждого гражданина или частные больницы, оплачиваемые через страхование, которое семьи покупают себе сами."
+ },
+ "te_demog_wave.11.d_behind": {
+  "en": "The commission we appointed to look into sickness among our people has set our census beside [SCOPE.sCountry('te_dg_hr_neighbour').GetName]'s. By our count, [SCOPE.sCountry('te_dg_hr_self').MakeScope.Var('te_dg_imr').GetValue|0] in every thousand of our infants die before their first birthday. In [SCOPE.sCountry('te_dg_hr_neighbour').GetName], [SCOPE.sCountry('te_dg_hr_neighbour').MakeScope.Var('te_dg_imr').GetValue|0] do. Infections that killed within days can now be cured, it writes, where a doctor is called in time and the family can pay for the drugs. It sets out two remedies: insurance run by the state for every citizen, or private hospitals paid through insurance that families buy for themselves.",
+  "ru": "Комиссия, которую мы назначили изучить болезни среди нашего народа, сопоставила нашу перепись с переписью страны [SCOPE.sCountry('te_dg_hr_neighbour').GetName]. По нашим подсчётам, до первого дня рождения умирают [SCOPE.sCountry('te_dg_hr_self').MakeScope.Var('te_dg_imr').GetValue|0] из каждой тысячи наших младенцев. В стране [SCOPE.sCountry('te_dg_hr_neighbour').GetName] — [SCOPE.sCountry('te_dg_hr_neighbour').MakeScope.Var('te_dg_imr').GetValue|0]. Инфекции, убивавшие за считаные дни, теперь излечимы, пишет она, если вовремя позвать врача и семья может оплатить лекарства. Она предлагает два средства: страхование за счёт государства для каждого гражданина или частные больницы, оплачиваемые через страхование, которое семьи покупают себе сами."
+ },
+ "te_demog_wave.11.d_war": {
+  "en": "More than one in twenty of our men of fighting age died in the war that has just ended. A commission has reported on the health of the soldiers who came home and of their families. Infections that killed within days can now be cured, it writes, where a doctor is called in time and the family can pay for the drugs. It sets out two remedies: insurance run by the state for every citizen, or private hospitals paid through insurance that families buy for themselves.",
+  "ru": "Более одного из двадцати наших мужчин призывного возраста погибло в только что закончившейся войне. Комиссия представила доклад о здоровье вернувшихся домой солдат и их семей. Инфекции, убивавшие за считаные дни, теперь излечимы, пишет она, если вовремя позвать врача и семья может оплатить лекарства. Она предлагает два средства: страхование за счёт государства для каждого гражданина или частные больницы, оплачиваемые через страхование, которое семьи покупают себе сами."
+ },
+ "te_demog_wave.11.f": {
+  "en": "Remarks heard in the weeks after the commission's report was published.\\n\\n\\\"I see children who were ill for a week before anyone sent for me. By then the fever has done its work. A visit costs what a laborer earns in two days, so families wait.\\\"\\n\\n\\\"When our youngest had the fever, we pawned my mother's ring to pay for the medicine, and we are still paying the doctor.\\\"\\n\\n\\\"If the state pays every doctor, the money comes out of taxes, and the taxes come out of my wages. I want to see the commission's figure for what it will cost a man who is never ill.\\\"\\n\\n\\\"Our mutual aid society has paid its members' doctors for as long as our books go back. If everyone is to be insured, let people insure with societies like ours. We know our members, and we know which claims are honest.\\\"",
+  "ru": "Реплики, услышанные в недели после публикации доклада комиссии.\\n\\n«Я вижу детей, которые болели неделю, прежде чем за мной послали. К тому времени лихорадка уже сделала своё дело. Визит стоит столько, сколько работник зарабатывает за два дня, поэтому семьи ждут».\\n\\n«Когда наш младший заболел лихорадкой, мы заложили кольцо моей матери, чтобы заплатить за лекарство, и до сих пор платим врачу».\\n\\n«Если государство будет платить каждому врачу, деньги придут из налогов, а налоги вычтут из моей зарплаты. Я хочу увидеть цифру комиссии: во что это обойдётся человеку, который никогда не болеет».\\n\\n«Наше общество взаимопомощи оплачивает врачей своих членов столько, сколько хранятся наши книги. Если все должны быть застрахованы, пусть страхуются в обществах вроде нашего. Мы знаем своих членов и знаем, какие требования честны»."
+ },
  "te_demog_wave.2.a": {
   "en": "Homes fit for heroes.",
   "ru": "Дома, достойные героев."
@@ -25514,6 +25558,582 @@
  "te_orbital_debris.2.t": {
   "en": "Our Satellites Destroyed",
   "ru": "Наши спутники уничтожены"
+ },
+ "te_pa.1.a": {
+  "en": "Grant it. The trade is theirs already in all but law.",
+  "ru": "Удовлетворить. Это ремесло и так уже их, не считая закона."
+ },
+ "te_pa.1.b": {
+  "en": "We will neither grant it nor forbid what they do now.",
+  "ru": "Мы не станем ни даровать это, ни запрещать то, что они делают сейчас."
+ },
+ "te_pa.1.c": {
+  "en": "Refuse. No company holds a trade by right.",
+  "ru": "Отказать. Никакая компания не владеет ремеслом по праву."
+ },
+ "te_pa.1.d": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government for a monopoly charter. Its cartel already holds back supply in its trade and sets the price. A charter would make the cartel lawful and permanent, and give the company alone the right to build in its main line of business. Shopkeepers and small manufacturers, who pay the cartel's prices, have written to oppose it.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство о монопольной хартии. Её картель уже сдерживает предложение в своей отрасли и назначает цену. Хартия сделала бы картель законным и постоянным и дала бы одной компании исключительное право строить в её основной сфере бизнеса. Лавочники и мелкие производители, которые платят картельные цены, написали письма против."
+ },
+ "te_pa.1.e": {
+  "en": "Answer as our policy toward the firm has it.",
+  "ru": "Ответить так, как предписывает наша политика в отношении компании."
+ },
+ "te_pa.1.f": {
+  "en": "To the government, from the directors of [SCOPE.sCompany('te_pa_mv_firm').GetName].\\n\\nWe ask for a charter to do by right what we already do by agreement. Our works have run through good years and lean ones, and our workers have been paid in both. With a charter we could plan our building twenty years ahead instead of one, and borrow on the strength of it. We enclose our accounts for the last five years, and a list of the works we would build under the charter with what each would cost.",
+  "ru": "Правительству от директоров компании [SCOPE.sCompany('te_pa_mv_firm').GetName].\\n\\nМы просим хартию, чтобы делать по праву то, что уже делаем по соглашению. Наши предприятия работали и в хорошие годы, и в скудные, и наши работники получали жалованье и в те, и в другие. С хартией мы могли бы планировать строительство на двадцать лет вперёд, а не на год, и занимать под её гарантию. Прилагаем наши счета за последние пять лет и перечень предприятий, которые построили бы по хартии, с ценой каждого."
+ },
+ "te_pa.1.t": {
+  "en": "A Monopoly by Charter",
+  "ru": "Монополия по хартии"
+ },
+ "te_pa.100.a": {
+  "en": "We will see the company through this.",
+  "ru": "Мы проведём компанию через это."
+ },
+ "te_pa.100.b": {
+  "en": "We will neither rescue it nor stand in its way.",
+  "ru": "Мы не станем ни спасать её, ни мешать ей."
+ },
+ "te_pa.100.c": {
+  "en": "Let it fail. Its debts are not the public's.",
+  "ru": "Пусть разоряется. Её долги — не общественные."
+ },
+ "te_pa.100.d_line": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to keep it alive. Its directors say the company can no longer meet its costs from what it earns, and that without help it will close works and lay off the people in them. They ask for a relief line: @money![ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0] a year from the treasury at today's figures, for five years, paid to the company, with its works at its seat kept running meanwhile.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство сохранить её жизнь. Её директора говорят, что компания больше не может покрывать расходы за счёт доходов и что без помощи она закроет предприятия и уволит работающих на них людей. Они просят линию помощи: @money![ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0] в год из казны по сегодняшним цифрам, в течение пяти лет, с выплатой компании, чтобы её предприятия в штаб-квартире тем временем продолжали работать."
+ },
+ "te_pa.100.d_line_panic": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to keep it alive. Its directors say the company can no longer meet its costs from what it earns, and that without help it will close works and lay off the people in them. They ask for a relief line: @money![ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0] a year from the treasury at today's figures, for five years, paid to the company, with its works at its seat kept running meanwhile. In the banking panic, the first two years would be paid at once.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство сохранить её жизнь. Её директора говорят, что компания больше не может покрывать расходы за счёт доходов и что без помощи она закроет предприятия и уволит работающих на них людей. Они просят линию помощи: @money![ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0] в год из казны по сегодняшним цифрам, в течение пяти лет, с выплатой компании, чтобы её предприятия в штаб-квартире тем временем продолжали работать. Во время банковской паники первые два года были бы выплачены сразу."
+ },
+ "te_pa.100.d_tariff": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to keep it alive. Its directors say the company can no longer meet its costs from what it earns, because foreign [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] sells in our market at prices it cannot match. They ask us to raise the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')] and hold it there for five years. Without help, they say, the company will close works and lay off the people in them.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство сохранить её жизнь. Её директора говорят, что компания больше не может покрывать расходы за счёт доходов, потому что иностранный товар [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] продаётся на нашем рынке по ценам, с которыми ей не сравниться. Они просят нас поднять ввозную пошлину на [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] до уровня [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')] и удерживать её пять лет. Без помощи, говорят они, компания закроет предприятия и уволит работающих на них людей."
+ },
+ "te_pa.100.f": {
+  "en": "What the directors of [SCOPE.sCompany('te_pa_mv_firm').GetName] have cut this year, from the letter that came with their petition:\\n\\nNew building, all of it, because no lender will advance the company more until it shows a profit.\\nThe night shift at its largest works, since the orders it still takes do not fill one.\\nThe directors' own fees, by half, so that no one can say they ask the public to pay them.\\nRepairs that can wait, which the engineers have listed by what each will cost if it waits another year.\\nIts notices in the newspapers, since its buyers know its goods already and are buying fewer of them.",
+  "ru": "Что директора компании [SCOPE.sCompany('te_pa_mv_firm').GetName] сократили в этом году, из письма, приложенного к их петиции:\\n\\nНовое строительство, всё до единого, потому что ни один кредитор не даст компании больше, пока она не покажет прибыль.\\nНочную смену на крупнейшем предприятии, поскольку оставшиеся заказы не заполняют даже одной.\\nСвои директорские вознаграждения, вдвое, чтобы никто не мог сказать, что они просят общество платить им.\\nРемонт, который может подождать: инженеры перечислили его по цене каждого, если он подождёт ещё год.\\nСвои объявления в газетах, поскольку покупатели и так знают её товары и покупают их меньше."
+ },
+ "te_pa.100.t": {
+  "en": "A Company Asks to Be Rescued",
+  "ru": "Компания просит о спасении"
+ },
+ "te_pa.101.a": {
+  "en": "Rescue it without conditions.",
+  "ru": "Спасти без условий."
+ },
+ "te_pa.101.b": {
+  "en": "Only if it dissolves its cartel.",
+  "ru": "Только если она распустит картель."
+ },
+ "te_pa.101.c": {
+  "en": "Only if it lets the regulator go.",
+  "ru": "Только если она отпустит регулятора."
+ },
+ "te_pa.101.d": {
+  "en": "We have agreed to rescue [SCOPE.sCompany('te_pa_mv_firm').GetName], and may ask one thing of it first. It holds a cartel, or a captured regulator we know of, and the rescue can be made to wait on its giving that up. A firm sure enough of itself turns such a term down: [SCOPE.sCompany('te_pa_mv_firm').GetName]'s Boldness is [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_bold_value')|0], and a firm at [GetPlayer.MakeScope.ScriptValue('te_pa_relief_terms_bold')|0] or more refuses. If it refuses, there is no rescue.",
+  "ru": "Мы согласились спасти компанию [SCOPE.sCompany('te_pa_mv_firm').GetName] и можем сначала потребовать от неё одного. У неё есть картель или известный нам захваченный регулятор, и спасение можно поставить в зависимость от отказа от них. Достаточно уверенная в себе компания отвергает такое условие: Смелость компании [SCOPE.sCompany('te_pa_mv_firm').GetName] равна [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_bold_value')|0], а компания со значением [GetPlayer.MakeScope.ScriptValue('te_pa_relief_terms_bold')|0] или выше отказывается. Если она откажется, спасения не будет."
+ },
+ "te_pa.101.f": {
+  "en": "Two officials of the government argued over the draft of the rescue.\\n\\n\\\"Write the condition in. The company spent its good years on arrangements to keep its rivals out and the inspectors away, and now it wants the public to carry it through the bad ones.\\\"\\n\\n\\\"If we write it in and they refuse, there is no rescue, and the works close all the same. The people laid off there will not ask which clause did it.\\\"\\n\\n\\\"Then we draft it both ways, and the government can choose which to send.\\\"",
+  "ru": "Два чиновника правительства спорили над проектом спасения.\\n\\n«Впишите условие. Хорошие годы компания потратила на меры, чтобы не пускать конкурентов и держать инспекторов подальше, а теперь хочет, чтобы общество протащило её через плохие».\\n\\n«Если мы впишем его, а они откажутся, спасения не будет, а предприятия всё равно закроются. Уволенные там люди не спросят, какой пункт тому виной».\\n\\n«Тогда составим оба варианта, и правительство выберет, какой отправить»."
+ },
+ "te_pa.101.t": {
+  "en": "The Terms of a Rescue",
+  "ru": "Условия спасения"
+ },
+ "te_pa.120.a": {
+  "en": "Carry it out. They leave.",
+  "ru": "Исполнить. Они уйдут."
+ },
+ "te_pa.120.a.tt": {
+  "en": "The concession closes, and our relations with [SCOPE.sCountry('te_pa_ex_ev_home').GetName] fall by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ex_ev_rel_size')|0]#!.",
+  "ru": "Концессия закрывается, а наши отношения со страной [SCOPE.sCountry('te_pa_ex_ev_home').GetName] ухудшаются на #v [GetPlayer.MakeScope.ScriptValue('te_pa_ex_ev_rel_size')|0]#!."
+ },
+ "te_pa.120.a.tt_free": {
+  "en": "The concession closes. No government answers for it, so our relations suffer with no one.",
+  "ru": "Концессия закрывается. За неё никакое правительство не отвечает, так что наши отношения страдают ни с кем."
+ },
+ "te_pa.120.b": {
+  "en": "Let them stay.",
+  "ru": "Пусть остаются."
+ },
+ "te_pa.120.b.tt": {
+  "en": "The concession stays, and the expulsion lapses. We may declare another in a year.",
+  "ru": "Концессия остаётся, а изгнание теряет силу. Мы можем объявить новое через год."
+ },
+ "te_pa.120.d": {
+  "en": "Six months ago we declared that [SCOPE.sCompany('te_pa_ex_ev_firm').GetName] of [SCOPE.sCountry('te_pa_ex_ev_home').GetName] must give up its concession in [SCOPE.sState('te_pa_ex_ev_state').GetName]. The time is up. If we carry it out, the company leaves, its buildings there lose the output it brought them, and our relations with [SCOPE.sCountry('te_pa_ex_ev_home').GetName] suffer.",
+  "ru": "Полгода назад мы объявили, что компания [SCOPE.sCompany('te_pa_ex_ev_firm').GetName] страны [SCOPE.sCountry('te_pa_ex_ev_home').GetName] должна отказаться от своей концессии в области [SCOPE.sState('te_pa_ex_ev_state').GetName]. Срок вышел. Если мы исполним это, компания уйдёт, её здания там потеряют выпуск, который она им приносила, а наши отношения со страной [SCOPE.sCountry('te_pa_ex_ev_home').GetName] ухудшатся."
+ },
+ "te_pa.120.d_quiet": {
+  "en": "Six months ago we declared that the foreign firm working a concession in [SCOPE.sState('te_pa_ex_ev_state').GetName] must give it up. The time is up. No government answers for the firm: if we carry it out, the company leaves, its buildings there lose the output it brought them, and no one abroad takes offense.",
+  "ru": "Полгода назад мы объявили, что иностранная компания, ведущая концессию в области [SCOPE.sState('te_pa_ex_ev_state').GetName], должна от неё отказаться. Срок вышел. За компанию никакое правительство не отвечает: если мы исполним это, компания уйдёт, её здания там потеряют выпуск, который она им приносила, а за рубежом никто не обидится."
+ },
+ "te_pa.120.f": {
+  "en": "The company's agent called at the ministry three times in the last month. On his third visit he left a letter from his directors, setting out what the company had built in the province, what it paid in wages and what it had lent the provincial treasury. The minister had it copied for the cabinet and kept the original in his desk.",
+  "ru": "Агент компании трижды приходил в министерство за последний месяц. В третий визит он оставил письмо от своих директоров, где говорилось, что компания построила в провинции, сколько платит жалованья и сколько одолжила казне провинции. Министр велел снять копию для кабинета, а оригинал оставил у себя в столе."
+ },
+ "te_pa.120.t": {
+  "en": "Expelling a Foreign Concession",
+  "ru": "Изгнание иностранной концессии"
+ },
+ "te_pa.140.a": {
+  "en": "We stand behind the company.",
+  "ru": "Мы стоим за компанию."
+ },
+ "te_pa.140.b": {
+  "en": "The company can look after itself.",
+  "ru": "Компания может позаботиться о себе сама."
+ },
+ "te_pa.140.c": {
+  "en": "Order them out. It is not worth the trouble.",
+  "ru": "Приказать им уйти. Это не стоит хлопот."
+ },
+ "te_pa.140.d_country": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to protect its concession in [SCOPE.sState('te_pa_mv_target').GetName], under the government of [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. Its people there face unrest, a hostile government or a threat of expulsion. If we back it, we raise our Involvement in the region and guarantee the concession, and [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] will resent it. If we forbid it, the firm is to leave, though it may not obey.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила нас защитить её концессию в области [SCOPE.sState('te_pa_mv_target').GetName], которая находится под властью правительства страны [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. Её людям там грозят волнения, враждебное правительство или изгнание. Если мы поддержим её, мы повысим нашу Вовлечённость в регионе и гарантируем концессию, а страна [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] будет недовольна. Если мы запретим, компания должна уйти, хотя может не подчиниться."
+ },
+ "te_pa.140.d_frontier": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to protect its trading post at [SCOPE.sState('te_pa_mv_target').GetName], on the frontier, from the people who hold that land. If we back it, we raise our Involvement in the region, stake our claim to the land around the post and take colonization rights over the people who hold it, as if we had beaten them in war: a colony of ours there grows faster, and for ten years neither they nor we may make war on the other. If we forbid it, the firm is to leave, though it may not obey.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила нас защитить её торговый пост в области [SCOPE.sState('te_pa_mv_target').GetName] на границе от народа, который владеет этой землёй. Если мы поддержим её, мы повысим нашу Вовлечённость в регионе, заявим права на землю вокруг поста и получим права колонизации в отношении народа, который ею владеет, словно победили его в войне: наша колония там растёт быстрее, и в течение десяти лет ни они, ни мы не можем воевать друг с другом. Если мы запретим, компания должна уйти, хотя может не подчиниться."
+ },
+ "te_pa.140.d_lost": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] asks us to act over its concession in [SCOPE.sState('te_pa_mv_target').GetName], which the government there has already taken from it. If we back the firm now, we take the loss as ours to redress: within two years we move against [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], in a play or at war, or our word is broken.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] просит нас вмешаться из-за её концессии в области [SCOPE.sState('te_pa_mv_target').GetName], которую правительство там уже у неё отняло. Если мы поддержим компанию сейчас, мы принимаем потерю на себя и обязуемся её возместить: в течение двух лет мы выступим против страны [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] в дипломатической игре или на войне, иначе наше слово нарушено."
+ },
+ "te_pa.140.e": {
+  "en": "As our standing policy has it.",
+  "ru": "Как предписывает наша постоянная политика."
+ },
+ "te_pa.140.f": {
+  "en": "From the directors of [SCOPE.sCompany('te_pa_mv_firm').GetName] to the Ministry. Since the spring our people at [SCOPE.sState('te_pa_mv_target').GetName] have been stopped on the roads twice and our stores searched once. The officials there say they act on orders from their capital. We have paid what could be paid on our own account. The agent's reports for the year are enclosed, with the names of the officials he dealt with.",
+  "ru": "От директоров компании [SCOPE.sCompany('te_pa_mv_firm').GetName] в министерство. С весны наших людей в области [SCOPE.sState('te_pa_mv_target').GetName] дважды останавливали на дорогах, а наши склады один раз обыскали. Местные чиновники говорят, что действуют по приказам из своей столицы. Мы заплатили всё, что можно было заплатить за свой счёт. Отчёты агента за год прилагаются, с именами чиновников, с которыми он имел дело."
+ },
+ "te_pa.140.t": {
+  "en": "A Petition for Protection",
+  "ru": "Петиция о защите"
+ },
+ "te_pa.141.a": {
+  "en": "Our flag will fly over it.",
+  "ru": "Над ней будет развеваться наш флаг."
+ },
+ "te_pa.141.a.tt": {
+  "en": "We agree. [SCOPE.sCountry('te_pa_pq_home_s').GetName] answers within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_countdown')|0]#! months. If it lets the concession go, it passes under our flag: we take the Involvement it builds from then on, and relations between us fall.",
+  "ru": "Мы соглашаемся. Страна [SCOPE.sCountry('te_pa_pq_home_s').GetName] ответит в течение #v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_countdown')|0]#! мес. Если она отпустит концессию, та перейдёт под наш флаг: мы получим Вовлечённость, которую она создаёт с этого момента, а отношения между нами ухудшатся."
+ },
+ "te_pa.141.b.tt": {
+  "en": "We decline. The company is left with its own government's order.",
+  "ru": "Мы отказываем. Компания остаётся с приказом собственного правительства."
+ },
+ "te_pa.141.d": {
+  "en": "[SCOPE.sCompany('te_pa_pq_firm_s').GetName] of [SCOPE.sCountry('te_pa_pq_home_s').GetName] has been ordered out of its concession in [SCOPE.sState('te_pa_pq_state_s').GetName] by its own government. It asks us to take the concession under our flag instead. If we agree, its government has six months to answer: it may back its firm after all, pay it off, or let the concession pass to us.",
+  "ru": "Компании [SCOPE.sCompany('te_pa_pq_firm_s').GetName] страны [SCOPE.sCountry('te_pa_pq_home_s').GetName] её собственное правительство приказало покинуть концессию в области [SCOPE.sState('te_pa_pq_state_s').GetName]. Она просит нас взять концессию под наш флаг. Если мы согласимся, у её правительства будет шесть месяцев на ответ: оно может всё-таки поддержать свою компанию, выплатить ей компенсацию или позволить концессии перейти к нам."
+ },
+ "te_pa.141.f": {
+  "en": "The company's representative, to the under-secretary:\\n\\n\\\"My directors will keep their own staff on the concession and their own books. They will pay their dues to whichever flag flies over the office, and I have brought three years of accounts to show what the dues would come to. They would like an answer this month.\\\"",
+  "ru": "Представитель компании, помощнику министра:\\n\\n«Мои директора сохранят на концессии свой штат и свои книги. Они будут платить сборы тому флагу, который развевается над конторой, и я принёс счета за три года, чтобы показать, во сколько эти сборы обойдутся. Они хотели бы получить ответ в этом месяце»."
+ },
+ "te_pa.141.t": {
+  "en": "A Foreign Company Asks for Our Flag",
+  "ru": "Иностранная компания просит наш флаг"
+ },
+ "te_pa.142.a": {
+  "en": "Back it after all. It is ours.",
+  "ru": "Всё-таки поддержать. Она наша."
+ },
+ "te_pa.142.a.tt": {
+  "en": "We back the firm: its concession stays under our flag, our Involvement in the region rises, and we guarantee it as if we had backed it at first. Our prestige and our authority suffer for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! years.",
+  "ru": "Мы поддерживаем компанию: её концессия остаётся под нашим флагом, наша Вовлечённость в регионе растёт, и мы гарантируем её так, как если бы поддержали с самого начала. Наш престиж и наш авторитет страдают на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! г."
+ },
+ "te_pa.142.a.tt_frontier": {
+  "en": "We back the firm: its trading post stays under our flag, our Involvement in the region rises, and we stake a claim to the land around it and take colonization rights over it, with a ten-year truce, as if we had backed it at first. Our prestige and our authority suffer for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! years.",
+  "ru": "Мы поддерживаем компанию: её торговый пост остаётся под нашим флагом, наша Вовлечённость в регионе растёт, и мы заявляем права на землю вокруг него и получаем права колонизации над ней, с десятилетним перемирием, как если бы поддержали с самого начала. Наш престиж и наш авторитет страдают на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_reversal_years')|0]#! г."
+ },
+ "te_pa.142.b": {
+  "en": "Pay them, and close the concession.",
+  "ru": "Заплатить им и закрыть концессию."
+ },
+ "te_pa.142.b.tt": {
+  "en": "We pay the firm @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_ev_cost_value')|K]#! from the treasury, its Grievance is cleared, and it gives the concession up.",
+  "ru": "Мы платим компании @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_ev_cost_value')|K]#! из казны, её Недовольство снимается, и она отказывается от концессии."
+ },
+ "te_pa.142.c": {
+  "en": "Let it go.",
+  "ru": "Отпустить."
+ },
+ "te_pa.142.c.tt": {
+  "en": "The concession passes under the flag of [SCOPE.sCountry('te_pa_pp_ev_prot').GetName], which takes the Involvement it builds and its yield from now on. The firm stays ours. Our relations with [SCOPE.sCountry('te_pa_pp_ev_prot').GetName] fall by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_relations_size')|0]#!.",
+  "ru": "Концессия переходит под флаг страны [SCOPE.sCountry('te_pa_pp_ev_prot').GetName], которая с этого момента получает создаваемую ею Вовлечённость и её доход. Компания остаётся нашей. Наши отношения со страной [SCOPE.sCountry('te_pa_pp_ev_prot').GetName] ухудшаются на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pp_relations_size')|0]#!."
+ },
+ "te_pa.142.d": {
+  "en": "[SCOPE.sCompany('te_pa_pp_ev_firm').GetName] would not leave [SCOPE.sState('te_pa_pp_ev_state').GetName] when we ordered it to. It asked [SCOPE.sCountry('te_pa_pp_ev_prot').GetName] to take the concession under its flag, and [SCOPE.sCountry('te_pa_pp_ev_prot').GetName] agreed. The six months are up. We may back the firm after all, at a cost in prestige and authority; pay it to give the concession up; or let the concession pass to [SCOPE.sCountry('te_pa_pp_ev_prot').GetName].",
+  "ru": "Компания [SCOPE.sCompany('te_pa_pp_ev_firm').GetName] не ушла из области [SCOPE.sState('te_pa_pp_ev_state').GetName], когда мы приказали. Она попросила страну [SCOPE.sCountry('te_pa_pp_ev_prot').GetName] взять концессию под свой флаг, и страна [SCOPE.sCountry('te_pa_pp_ev_prot').GetName] согласилась. Шесть месяцев истекли. Мы можем всё-таки поддержать компанию ценой престижа и авторитета, заплатить ей за отказ от концессии или позволить концессии перейти к стране [SCOPE.sCountry('te_pa_pp_ev_prot').GetName]."
+ },
+ "te_pa.142.f": {
+  "en": "\\\"If we let it go, every company with an office abroad will know where to write,\\\" the foreign minister said.\\n\\n\\\"If we pay, every company with an office abroad will know what to ask for,\\\" said the treasury.\\n\\n\\\"Bring me the company's accounts before the cabinet sits again,\\\" said the prime minister.",
+  "ru": "«Если мы отпустим её, каждая компания с представительством за рубежом будет знать, куда писать», — сказал министр иностранных дел.\\n\\n«Если мы заплатим, каждая компания с представительством за рубежом будет знать, чего просить», — сказал казначей.\\n\\n«Принесите мне счета компании до следующего заседания кабинета», — сказал премьер-министр."
+ },
+ "te_pa.142.t": {
+  "en": "A Concession Under Another Flag",
+  "ru": "Концессия под чужим флагом"
+ },
+ "te_pa.143.a": {
+  "en": "Press our claim on them now.",
+  "ru": "Предъявить им претензии сейчас."
+ },
+ "te_pa.143.a.tt": {
+  "en": "We start a play against [SCOPE.sCountry('te_pa_rd_host_now').GetName] now, and the infamy we earn is halved for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! years.",
+  "ru": "Мы начинаем игру против страны [SCOPE.sCountry('te_pa_rd_host_now').GetName] сейчас, и приобретаемая нами дурная слава вдвое меньше на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! г."
+ },
+ "te_pa.143.b": {
+  "en": "We will choose our moment.",
+  "ru": "Мы сами выберем момент."
+ },
+ "te_pa.143.b.tt": {
+  "en": "Nothing yet. If we are not at war with [SCOPE.sCountry('te_pa_rd_host_now').GetName] or leading a play against it in time, the pledge is broken.",
+  "ru": "Пока ничего. Если мы не будем воевать со страной [SCOPE.sCountry('te_pa_rd_host_now').GetName] или вести против неё игру вовремя, обязательство нарушено."
+ },
+ "te_pa.143.c": {
+  "en": "Let it pass. We cannot fight for every office.",
+  "ru": "Оставить как есть. Мы не можем воевать за каждую контору."
+ },
+ "te_pa.143.c.tt": {
+  "en": "The pledge is broken now: our prestige suffers for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! years, every firm's Boldness rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_swing_broken')|0]#!, and every firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Connections.",
+  "ru": "Обязательство нарушено сейчас: наш престиж страдает на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! г., Смелость каждой компании растёт на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_swing_broken')|0]#!, и каждая компания теряет #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Связей."
+ },
+ "te_pa.143.d": {
+  "en": "We pledged to protect the concession of [SCOPE.sCompany('te_pa_rd_firm_now').GetName] in [SCOPE.sState('te_pa_rd_state_now').GetName], and [SCOPE.sCountry('te_pa_rd_host_now').GetName] has taken it. We can press a play against [SCOPE.sCountry('te_pa_rd_host_now').GetName] now, for investment rights, an open market or a protectorate, at reduced infamy. If we are not at war with it or leading a play against it within #v [GetPlayer.MakeScope.ScriptValue('te_pa_rd_months_left')|0]#! months, our word is broken.",
+  "ru": "Мы обязались защищать концессию компании [SCOPE.sCompany('te_pa_rd_firm_now').GetName] в области [SCOPE.sState('te_pa_rd_state_now').GetName], и страна [SCOPE.sCountry('te_pa_rd_host_now').GetName] её отняла. Теперь мы можем начать игру против страны [SCOPE.sCountry('te_pa_rd_host_now').GetName] ради прав на инвестиции, открытого рынка или протектората, со сниженной дурной славой. Если в течение #v [GetPlayer.MakeScope.ScriptValue('te_pa_rd_months_left')|0]#! мес. мы не будем воевать с ней или вести против неё игру, наше слово нарушено."
+ },
+ "te_pa.143.f": {
+  "en": "From the consul at [SCOPE.sState('te_pa_rd_state_now').GetName], by telegram. Company offices closed by order of the governor this morning. Staff confined to the compound, archives sealed. Local officials refer all questions to their capital. Company manager asks whether the guarantee stands. Awaiting instructions.",
+  "ru": "От консула в области [SCOPE.sState('te_pa_rd_state_now').GetName], телеграммой. Конторы компании закрыты по приказу губернатора этим утром. Персонал заперт на территории, архивы опечатаны. Местные чиновники отсылают все вопросы в свою столицу. Управляющий компании спрашивает, остаётся ли гарантия в силе. Ждём указаний."
+ },
+ "te_pa.143.t": {
+  "en": "A Pledge Falls Due",
+  "ru": "Срок обязательства"
+ },
+ "te_pa.160.a": {
+  "en": "Take it up. We will get the company its rights.",
+  "ru": "Взяться. Мы добьёмся для компании её прав."
+ },
+ "te_pa.160.b": {
+  "en": "We will promise nothing about [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] for now.",
+  "ru": "Пока мы ничего не обещаем в отношении страны [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]."
+ },
+ "te_pa.160.c": {
+  "en": "Refuse. We do not bargain abroad for one company's sake.",
+  "ru": "Отказать. Мы не торгуемся за рубежом ради одной компании."
+ },
+ "te_pa.160.d": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to obtain investment rights in [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] so that it can open a concession in [SCOPE.sState('te_pa_mv_target').GetName]. When it asked, we held no legal basis there for one: no investment rights treaty with [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], no $corporate_concessions$ article naming the company, and [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] was not our subject. If we take the petition up, we pledge to hold such a basis within [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] years.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила нас добиться прав на инвестиции в стране [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], чтобы открыть концессию в области [SCOPE.sState('te_pa_mv_target').GetName]. Когда она просила, у нас не было для этого правовой основы там: ни договора о правах на инвестиции со страной [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], ни статьи «$corporate_concessions$» с названием компании, а страна [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] не была нашим зависимым государством. Если мы возьмёмся за петицию, мы обязуемся получить такую основу в течение [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] лет."
+ },
+ "te_pa.160.d_ours": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] asked us to obtain investment rights for a concession in [SCOPE.sState('te_pa_mv_target').GetName], from the country that held it then. [SCOPE.sState('te_pa_mv_target').GetName] is ours now, so there is no one to ask, and taking the petition up pledges nothing.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] просила нас добиться прав на инвестиции для концессии в области [SCOPE.sState('te_pa_mv_target').GetName] от страны, которой она тогда принадлежала. Теперь область [SCOPE.sState('te_pa_mv_target').GetName] наша, так что просить некого, и если мы возьмёмся за петицию, это ни к чему не обязывает."
+ },
+ "te_pa.160.d_reach_interest": {
+  "en": "\\n\\n[concept_te_pa_reach_no_interest]: we hold too little [concept_interest] in [SCOPE.sCountry('te_pa_rp_grantor').GetCapital.GetStateRegion.GetStrategicRegion.GetName], where [SCOPE.sCountry('te_pa_rp_grantor').GetName] has its capital, to ratify an investment rights treaty with it.",
+  "ru": "\\n\\n[concept_te_pa_reach_no_interest]: у нас слишком мало [Concept('concept_interest','интереса')] в регионе [SCOPE.sCountry('te_pa_rp_grantor').GetCapital.GetStateRegion.GetStrategicRegion.GetName], где находится столица страны [SCOPE.sCountry('te_pa_rp_grantor').GetName], чтобы ратифицировать с ней договор о правах на инвестиции."
+ },
+ "te_pa.160.d_reach_leads": {
+  "en": "\\n\\n[concept_te_pa_reach_sheltered]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] leads a [concept_power_bloc] we are not in.",
+  "ru": "\\n\\n[concept_te_pa_reach_sheltered]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] возглавляет [Concept('concept_power_bloc','силовой блок')], в который мы не входим."
+ },
+ "te_pa.160.d_reach_outranks": {
+  "en": "\\n\\n[concept_te_pa_reach_outranks]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] ranks above us.",
+  "ru": "\\n\\n[concept_te_pa_reach_outranks]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] выше нас по рангу."
+ },
+ "te_pa.160.d_reach_pact": {
+  "en": "\\n\\n[concept_te_pa_reach_sheltered]: a [concept_great_power] is bound to [SCOPE.sCountry('te_pa_rp_grantor').GetName] by an alliance, a defensive pact or a guarantee of its independence.",
+  "ru": "\\n\\n[concept_te_pa_reach_sheltered]: [Concept('concept_great_power','великая держава')] связана со страной [SCOPE.sCountry('te_pa_rp_grantor').GetName] союзом, оборонительным пактом или гарантией её независимости."
+ },
+ "te_pa.160.d_reach_peer": {
+  "en": "\\n\\n[concept_te_pa_reach_peer]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] ranks with us.",
+  "ru": "\\n\\n[concept_te_pa_reach_peer]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] равна нам по рангу."
+ },
+ "te_pa.160.d_reach_sheltered": {
+  "en": "\\n\\n[concept_te_pa_reach_sheltered]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] belongs to the [concept_power_bloc] of [SCOPE.sCountry('te_pa_rp_grantor').GetPowerBloc.GetLeader.GetName], which ranks with us or above us, and we are not in it.",
+  "ru": "\\n\\n[concept_te_pa_reach_sheltered]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] входит в [Concept('concept_power_bloc','силовой блок')] страны [SCOPE.sCountry('te_pa_rp_grantor').GetPowerBloc.GetLeader.GetName], равной нам по рангу или выше, а мы в него не входим."
+ },
+ "te_pa.160.d_reach_within": {
+  "en": "\\n\\n[concept_te_pa_reach_within]: [SCOPE.sCountry('te_pa_rp_grantor').GetName] ranks below us, no power bloc or great power shelters it, and we hold an [concept_interest] in its capital's region.",
+  "ru": "\\n\\n[concept_te_pa_reach_within]: страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] ниже нас по рангу, её не прикрывает ни силовой блок, ни великая держава, и у нас есть [Concept('concept_interest','интерес')] в регионе её столицы."
+ },
+ "te_pa.160.d_via": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to obtain investment rights in [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] so that it can open a concession in [SCOPE.sState('te_pa_mv_target').GetName]. [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] is a subject of [SCOPE.sCountry('te_pa_rp_grantor').GetName] and cannot sign the treaty itself: [SCOPE.sCountry('te_pa_rp_grantor').GetName] grants investment rights for it, and its grant covers [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. When the company asked, we held no legal basis there for one: no investment rights treaty with [SCOPE.sCountry('te_pa_rp_grantor').GetName], no $corporate_concessions$ article naming the company, and neither [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] nor [SCOPE.sCountry('te_pa_rp_grantor').GetName] was our subject. If we take the petition up, we pledge to hold such a basis within [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] years.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила нас добиться прав на инвестиции в стране [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], чтобы открыть концессию в области [SCOPE.sState('te_pa_mv_target').GetName]. Страна [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] — зависимое государство страны [SCOPE.sCountry('te_pa_rp_grantor').GetName] и не может сама подписать договор: права на инвестиции для неё предоставляет страна [SCOPE.sCountry('te_pa_rp_grantor').GetName], и её предоставление охватывает страну [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. Когда компания просила, у нас не было для этого правовой основы там: ни договора о правах на инвестиции со страной [SCOPE.sCountry('te_pa_rp_grantor').GetName], ни статьи «$corporate_concessions$» с названием компании, и ни страна [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], ни страна [SCOPE.sCountry('te_pa_rp_grantor').GetName] не были нашими зависимыми государствами. Если мы возьмёмся за петицию, мы обязуемся получить такую основу в течение [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] лет."
+ },
+ "te_pa.160.f": {
+  "en": "The company's agent laid the papers out on a table in a government office, one pile at a time. First a survey of [SCOPE.sState('te_pa_mv_target').GetName]: the land, what stands on it and who works there. Then the company's figures: what it would put in, what it would buy there and what it would sell. Then a copy of [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]'s laws on foreign property, with the clauses that concern the company marked in the margin. The clerk counted the pages and wrote the number on a receipt. The agent asked when an answer could be expected, and the clerk wrote a date beneath the number and handed the receipt across.",
+  "ru": "Агент компании выложил бумаги на стол в государственной конторе, стопку за стопкой. Сначала обзор области [SCOPE.sState('te_pa_mv_target').GetName]: земля, что на ней стоит и кто там работает. Затем цифры компании: сколько она вложила бы, что купила бы там и что продала бы. Затем копия законов страны [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] об иностранной собственности, с пометками на полях у пунктов, касающихся компании. Клерк сосчитал страницы и записал число в расписку. Агент спросил, когда ждать ответа, и клерк написал под числом дату и передал ему расписку."
+ },
+ "te_pa.160.t": {
+  "en": "A Petition for Rights Abroad",
+  "ru": "Петиция о правах за рубежом"
+ },
+ "te_pa.2.a": {
+  "en": "Take it up. The court will hear the case.",
+  "ru": "Взяться. Суд рассмотрит дело."
+ },
+ "te_pa.2.b": {
+  "en": "We will not act on it for now.",
+  "ru": "Пока мы не будем действовать."
+ },
+ "te_pa.2.c": {
+  "en": "Refuse. The courts are not for settling quarrels over prices.",
+  "ru": "Отказать. Суды не для споров о ценах."
+ },
+ "te_pa.2.d": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to sue [SCOPE.sCompany('te_pa_mv_target').GetName], whose cartel makes one of the goods [SCOPE.sCompany('te_pa_mv_firm').GetName] uses most and keeps its price high. The petitioners' directors say the cartel breaks the antitrust law, and want a court to break it. If we take the petition up, the suit is brought at once, and it costs us no approval with the cartel's backers.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство подать иск против компании [SCOPE.sCompany('te_pa_mv_target').GetName], чей картель производит один из товаров, которыми [SCOPE.sCompany('te_pa_mv_firm').GetName] пользуется больше всего, и держит его цену высокой. Директора просителей говорят, что картель нарушает антимонопольный закон, и хотят, чтобы суд его разбил. Если мы возьмёмся за петицию, иск будет подан немедленно, и это не стоит нам одобрения у сторонников картеля."
+ },
+ "te_pa.2.f": {
+  "en": "A director of [SCOPE.sCompany('te_pa_mv_firm').GetName], to the official who took the petition:\\n\\n\\\"Every month we pay what they ask, because we have tried every other seller and found no better price. We have cut our own orders twice this year to stay within our means. I am not asking the government to favor us over them. I am asking it to put the matter before a court, where they will have to show their books, and the court can decide whether what they do is lawful.\\\"",
+  "ru": "Директор компании [SCOPE.sCompany('te_pa_mv_firm').GetName] — чиновнику, принявшему петицию:\\n\\n«Каждый месяц мы платим, сколько они просят, потому что перепробовали всех других продавцов и не нашли лучшей цены. Мы дважды за этот год урезали свои заказы, чтобы уложиться в средства. Я не прошу правительство отдать нам предпочтение перед ними. Я прошу вынести дело на суд, где им придётся показать свои книги, а суд сможет решить, законно ли то, что они делают»."
+ },
+ "te_pa.2.t": {
+  "en": "The Buyers' Petition",
+  "ru": "Петиция покупателей"
+ },
+ "te_pa.3.a": {
+  "en": "The court has ruled, and we will abide by it.",
+  "ru": "Суд вынес решение, и мы ему подчинимся."
+ },
+ "te_pa.3.a.tt": {
+  "en": "The ruling is in force. The firm's row in the $te_pa_system_name$ tab shows what it holds now.",
+  "ru": "Решение вступает в силу. Строка компании на вкладке «$te_pa_system_name$» показывает, чем она владеет теперь."
+ },
+ "te_pa.3.d": {
+  "en": "The court has found for [SCOPE.sCompany('te_pa_case_firm').GetName] and dismissed the government's case against its cartel. The company cannot be sued over its cartel again for ten years.",
+  "ru": "Суд признал правоту компании [SCOPE.sCompany('te_pa_case_firm').GetName] и отклонил иск правительства против её картеля. Компанию нельзя снова привлечь к суду из-за картеля в течение десяти лет."
+ },
+ "te_pa.3.d_won": {
+  "en": "The court has ruled against [SCOPE.sCompany('te_pa_case_firm').GetName] and ordered its cartel dissolved. The company may not form another for ten years, and the goods its cartel held back will come to market again.",
+  "ru": "Суд вынес решение против компании [SCOPE.sCompany('te_pa_case_firm').GetName] и приказал распустить её картель. Компания не может создать другой в течение десяти лет, а товары, которые удерживал её картель, снова поступят на рынок."
+ },
+ "te_pa.3.f": {
+  "en": "The clerk read the ruling aloud to a half-empty room. Counsel for both sides had been handed copies at the door, and most of them were already reading ahead to the last page. When the clerk sat down, the company's lawyers loaded their boxes of exhibits onto a cart and wheeled them out first, past the people waiting in the corridor. The government's lawyers packed theirs a few minutes later and went out the same way.",
+  "ru": "Секретарь зачитал решение вслух в полупустом зале. Адвокатам обеих сторон ещё у дверей раздали копии, и большинство уже читало вперёд, до последней страницы. Когда секретарь сел, юристы компании погрузили свои ящики с доказательствами на тележку и первыми вывезли их мимо людей, ожидавших в коридоре. Юристы правительства упаковали свои через несколько минут и вышли тем же путём."
+ },
+ "te_pa.3.t": {
+  "en": "The Court Rules",
+  "ru": "Решение суда"
+ },
+ "te_pa.4.a": {
+  "en": "Take it up. The company has made its case.",
+  "ru": "Взяться. Компания обосновала своё дело."
+ },
+ "te_pa.4.b": {
+  "en": "We will promise nothing for now.",
+  "ru": "Пока мы ничего не обещаем."
+ },
+ "te_pa.4.c": {
+  "en": "Refuse. We will not do this for one company.",
+  "ru": "Отказать. Мы не будем делать это ради одной компании."
+ },
+ "te_pa.4.d_antitrust": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge to begin enacting the law within two years. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Картель продаёт ей один из товаров, которыми она пользуется больше всего, а действующий антимонопольный закон допускает картель, поэтому ни один суд не может рассмотреть иск против него. При новом законе мог бы. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_antitrust_sides": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge to begin enacting the law within two years. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Картель продаёт ей один из товаров, которыми она пользуется больше всего, а действующий антимонопольный закон допускает картель, поэтому ни один суд не может рассмотреть иск против него. При новом законе мог бы. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет. Другие компании выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_labor": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Её отношения с работниками — то, что больше всего беспокоит компанию в этом году, и она говорит, что закон помог бы ей не останавливать предприятия. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет, и компания поможет провести его. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_labor_sides": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Её отношения с работниками — то, что больше всего беспокоит компанию в этом году, и она говорит, что закон помог бы ей не останавливать предприятия. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет, и компания поможет провести его. Другие компании выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_law": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], который был бы выгоден её виду бизнеса. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет, и компания поможет провести его. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_law_sides": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections have been spent for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], который был бы выгоден её виду бизнеса. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет, и компания поможет провести его. Другие компании выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей потрачено за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё.\\n\\n$te_pa_ev_odds$"
+ },
+ "te_pa.4.d_lower": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to lower the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. The company uses [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] in quantity, our market buys it from abroad, and the tariff raises what the company pays. If we take the petition up, the tariff is lowered at once and kept there for five years. No other firm has spent its influence for or against the petition.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство снизить ввозную пошлину на [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] до уровня [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. Компания использует [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] в большом количестве, наш рынок покупает его за рубежом, а пошлина повышает то, что платит компания. Если мы возьмёмся за петицию, пошлина будет снижена немедленно и удерживаться пять лет. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё."
+ },
+ "te_pa.4.d_lower_sides": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to lower the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. The company uses [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] in quantity, our market buys it from abroad, and the tariff raises what the company pays. If we take the petition up, the tariff is lowered at once and kept there for five years. Firms that make the good and firms that buy it have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство снизить ввозную пошлину на [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] до уровня [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. Компания использует [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] в большом количестве, наш рынок покупает его за рубежом, а пошлина повышает то, что платит компания. Если мы возьмёмся за петицию, пошлина будет снижена немедленно и удерживаться пять лет. Компании, которые производят товар, и компании, которые его покупают, выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё."
+ },
+ "te_pa.4.d_raise": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to raise the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. Our market buys [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] from abroad, and the company makes it here. If we take the petition up, the tariff is set at once and kept there for five years. No other firm has spent its influence for or against the petition.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство повысить ввозную пошлину на [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] до уровня [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. Наш рынок покупает [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] за рубежом, а компания производит его здесь. Если мы возьмёмся за петицию, пошлина будет установлена немедленно и удерживаться пять лет. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё."
+ },
+ "te_pa.4.d_raise_sides": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to raise the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. Our market buys [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] from abroad, and the company makes it here. If we take the petition up, the tariff is set at once and kept there for five years. Firms that make the good and firms that buy it have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство повысить ввозную пошлину на [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] до уровня [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. Наш рынок покупает [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] за рубежом, а компания производит его здесь. Если мы возьмёмся за петицию, пошлина будет установлена немедленно и удерживаться пять лет. Компании, которые производят товар, и компании, которые его покупают, выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё."
+ },
+ "te_pa.4.f": {
+  "en": "Remarks heard in government offices about [SCOPE.sCompany('te_pa_mv_firm').GetName]'s petition.\\n\\n\\\"Their directors have written to every office that would take a letter, and each letter asks for the answer in writing.\\\"\\n\\n\\\"If the government grants this, the rest of us pay for it. We have sent our own figures to say so.\\\"\\n\\n\\\"The company's agents and the other side's have called at the same offices all month, a day apart.\\\"\\n\\n\\\"The file holds the petition, the replies and two sets of figures that do not agree. Whoever answers it will have to read all of them.\\\"",
+  "ru": "Реплики, услышанные в правительственных конторах о петиции компании [SCOPE.sCompany('te_pa_mv_firm').GetName].\\n\\n«Её директора написали в каждую контору, которая принимает письма, и в каждом письме просят письменный ответ».\\n\\n«Если правительство удовлетворит это, платить за это придётся остальным. Мы послали свои цифры, чтобы сказать об этом».\\n\\n«Агенты компании и агенты другой стороны весь месяц заходили в одни и те же конторы с разницей в день».\\n\\n«В деле лежат петиция, ответы и два набора цифр, которые не сходятся. Тому, кто будет отвечать, придётся прочесть всё»."
+ },
+ "te_pa.4.t": {
+  "en": "Asked to Take Sides",
+  "ru": "Просят выбрать сторону"
+ },
+ "te_pa.5.a": {
+  "en": "The law applies to all, chartered or not.",
+  "ru": "Закон применяется ко всем, с хартией или без."
+ },
+ "te_pa.5.b": {
+  "en": "Existing charters stand. The state honors what it signed.",
+  "ru": "Действующие хартии остаются. Государство чтит то, что подписало."
+ },
+ "te_pa.5.d": {
+  "en": "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] is now in force, and under it no company may hold a monopoly. Our charters give one to [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_count_value')|0] companies, [SCOPE.sCompany('te_pa_ch_f1').GetName] the largest of them: each the sole right to build in its main line of business. Their directors ask that the charters stand for [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] more years. Shopkeepers and small manufacturers, who opposed the charters from the first, want them ended now. Whether the charters fall with the law or stand is for the government to say.",
+  "ru": "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] теперь действует, и по нему ни одна компания не может иметь монополию. Наши хартии дают её [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_count_value')|0] компаниям, крупнейшая из них — [SCOPE.sCompany('te_pa_ch_f1').GetName]: каждой — исключительное право строить в её основной сфере бизнеса. Их директора просят, чтобы хартии действовали ещё [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] лет. Лавочники и мелкие производители, с самого начала возражавшие против хартий, хотят отменить их сейчас. Падут ли хартии вместе с законом или останутся, решает правительство."
+ },
+ "te_pa.5.d_one": {
+  "en": "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] is now in force, and under it no company may hold a monopoly. [SCOPE.sCompany('te_pa_ch_f1').GetName] holds one by our charter: the sole right to build in its main line of business. Its directors ask that the charter stand for [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] more years. Shopkeepers and small manufacturers, who opposed the charter from the first, want it ended now. Whether the charter falls with the law or stands is for the government to say.",
+  "ru": "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] теперь действует, и по нему ни одна компания не может иметь монополию. Компания [SCOPE.sCompany('te_pa_ch_f1').GetName] имеет её по нашей хартии: исключительное право строить в своей основной сфере бизнеса. Её директора просят, чтобы хартия действовала ещё [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] лет. Лавочники и мелкие производители, с самого начала возражавшие против хартии, хотят отменить её сейчас. Падёт ли хартия вместе с законом или останется, решает правительство."
+ },
+ "te_pa.5.f": {
+  "en": "A clerk in a chartered company's head office laid the charter beside a printed copy of the new law and went through the two line by line. Where the law said that no company might hold a monopoly, he underlined it. Where the charter gave the company the sole right to build in its trade, he underlined that too, and wrote the page of the law beside it in the margin. When he had finished he put both papers in one folder, tied it, and carried it upstairs to the directors.",
+  "ru": "Клерк в головной конторе привилегированной компании положил хартию рядом с печатной копией нового закона и прошёл по обоим строка за строкой. Где закон говорил, что ни одна компания не может иметь монополию, он подчеркнул. Где хартия давала компании исключительное право строить в её отрасли, он подчеркнул и это и написал на полях страницу закона. Закончив, он положил обе бумаги в одну папку, завязал её и отнёс наверх, к директорам."
+ },
+ "te_pa.5.t": {
+  "en": "Charters Under the New Law",
+  "ru": "Хартии при новом законе"
+ },
+ "te_pa_org.1.a": {
+  "en": "Open an inquiry. We need to know who runs it now.",
+  "ru": "Начать расследование. Нам нужно знать, кто им управляет теперь."
+ },
+ "te_pa_org.1.b": {
+  "en": "Offer them terms before this goes any further.",
+  "ru": "Предложить им условия, пока всё не зашло дальше."
+ },
+ "te_pa_org.1.c": {
+  "en": "Ban it outright.",
+  "ru": "Запретить окончательно."
+ },
+ "te_pa_org.1.d": {
+  "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] has gone underground. Its offices have closed, and the people who kept them now work in small groups that know little of one another. Its leaders no longer show their faces. Until part of its network is uncovered, no court can bring a case against them.",
+  "ru": "Организация движения [SCOPE.sPoliticalMovement('te_pa_org_ev_mv').GetName] ушла в подполье. Её конторы закрыты, а люди, которые их держали, теперь работают малыми группами, почти не знающими друг друга. Её руководители больше не показываются на людях. Пока часть её сети не раскрыта, ни один суд не может возбудить дело против них."
+ },
+ "te_pa_org.1.e": {
+  "en": "Leave it be for now.",
+  "ru": "Пока не трогать."
+ },
+ "te_pa_org.1.f": {
+  "en": "The secretary cleared the office in an afternoon. She took the letters out of the drawers in bundles, read the first lines of each, and put most of them in the stove. The register of members went into a sack with the cash box. She left the chairs, the table and the picture on the wall. When the stove had burned down she raked the ashes, locked the door and pushed the key back under it.",
+  "ru": "Секретарь очистила контору за один день. Она вынимала письма из ящиков пачками, прочитывала первые строки каждого и большую часть бросала в печь. Реестр членов отправился в мешок вместе с кассой. Стулья, стол и картину на стене она оставила. Когда печь прогорела, она разворошила золу, заперла дверь и подсунула ключ под неё."
+ },
+ "te_pa_org.1.f_union": {
+  "en": "Instructions from the union's central committee to its branch secretaries:\\n\\nBurn the membership rolls. If they are seized, every name on them can be found.\\nCollect dues by hand from members you know, and write down only the total.\\nDo not meet in the same room twice in a month, so that no landlord can be pressed to say who comes.\\nA member who is arrested says they left the union last year. Nobody will hold it against them.\\nKeep the strike fund apart from the dues. It belongs to the members, and they will need it.",
+  "ru": "Указания центрального комитета профсоюза секретарям его отделений:\\n\\nСожгите списки членов. Если их изымут, будет найдено каждое имя в них.\\nСобирайте взносы вручную с членов, которых знаете, и записывайте только итог.\\nНе встречайтесь в одном помещении дважды в месяц, чтобы ни на одного домовладельца нельзя было надавить и заставить сказать, кто приходит.\\nАрестованный член говорит, что вышел из профсоюза в прошлом году. Никто не поставит ему этого в вину.\\nХраните стачечный фонд отдельно от взносов. Он принадлежит членам, и он им понадобится."
+ },
+ "te_pa_org.1.t": {
+  "en": "Gone Underground",
+  "ru": "Ушла в подполье"
+ },
+ "te_pa_org.10.a": {
+  "en": "Accept its terms.",
+  "ru": "Принять её условия."
+ },
+ "te_pa_org.10.ask_amnesty": {
+  "en": "\\n\\nAn amnesty for its convicted leaders, so that those our courts have sentenced go free.",
+  "ru": "\\n\\nАмнистию для её осуждённых руководителей, чтобы осуждённые нашими судами вышли на свободу."
+ },
+ "te_pa_org.10.ask_demand": {
+  "en": "\\n\\nA pledge to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: our promise that the law will be in force within two years.",
+  "ru": "\\n\\nОбязательство принять [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: наше обещание, что закон вступит в силу в течение двух лет."
+ },
+ "te_pa_org.10.ask_lift": {
+  "en": "\\n\\nAn end to its ban, so that it may keep offices and hold meetings in the open again.",
+  "ru": "\\n\\nСнятие запрета, чтобы она снова могла держать конторы и открыто проводить собрания."
+ },
+ "te_pa_org.10.ask_posture": {
+  "en": "\\n\\nAn end to the restrictions we keep on it.",
+  "ru": "\\n\\nОтмену ограничений, которые мы на неё наложили."
+ },
+ "te_pa_org.10.ask_recog": {
+  "en": "\\n\\nRecognition: that we deal with its officers as the lawful representatives of its members.",
+  "ru": "\\n\\nПризнание: чтобы мы имели дело с её должностными лицами как с законными представителями её членов."
+ },
+ "te_pa_org.10.b": {
+  "en": "Agree to the rest, but pledge no law.",
+  "ru": "Согласиться на остальное, но не обязываться принимать закон."
+ },
+ "te_pa_org.10.c": {
+  "en": "Agree to the rest, but do not recognize it.",
+  "ru": "Согласиться на остальное, но не признавать её."
+ },
+ "te_pa_org.10.d": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has answered our offer of terms. It will give up its arms under an amnesty of five years, and in return it names what it wants:",
+  "ru": "Ответ на наше предложение условий дала организация — [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')]. Она сложит оружие в обмен на пятилетнюю амнистию, а взамен называет, чего хочет:"
+ },
+ "te_pa_org.10.d_end": {
+  "en": "\\n\\nWe may accept, drop one of its asks and hear its answer in a month, or break off the talks.",
+  "ru": "\\n\\nМы можем принять, отбросить одно из её требований и выслушать её ответ через месяц или прервать переговоры."
+ },
+ "te_pa_org.10.d_end_one": {
+  "en": "\\n\\nWe may accept, or break off the talks.",
+  "ru": "\\n\\nМы можем принять или прервать переговоры."
+ },
+ "te_pa_org.10.e": {
+  "en": "Agree to the rest, but keep the ban.",
+  "ru": "Согласиться на остальное, но сохранить запрет."
+ },
+ "te_pa_org.10.f": {
+  "en": "Minutes of the first session between the government's delegation and the organization's, kept by the government's secretary:\\n\\nThe organization's delegates read out their conditions and handed over a written copy.\\nThe government's delegation asked whether the conditions were final. The delegates said they came from their members, and that they had no power to change them.\\nThe government's delegation asked for time to consult, and the session was closed.\\nThe next session will be held when the government has its answer.",
+  "ru": "Протокол первого заседания между делегацией правительства и делегацией организации, который вёл секретарь правительства:\\n\\nДелегаты организации зачитали свои условия и передали письменную копию.\\nДелегация правительства спросила, окончательны ли условия. Делегаты ответили, что получили их от своих членов и не вправе их менять.\\nДелегация правительства попросила время для консультаций, и заседание закрыли.\\nСледующее заседание состоится, когда у правительства будет ответ."
+ },
+ "te_pa_org.10.f_union": {
+  "en": "The government's negotiator and the union's, at the first session of the talks.\\n\\n\\\"We have read your offer. It is an amnesty for us and nothing for the people who sent us.\\\"\\n\\n\\\"It is an amnesty for people who broke the law. That is not nothing.\\\"\\n\\n\\\"Our members broke the law because the law gave them nothing else to do. Put the rest in writing and they will keep to it.\\\"\\n\\n\\\"I can take your list back with me. I cannot tell you what will be agreed.\\\"\\n\\n\\\"Then take it back, and tell them what I said about our members.\\\"",
+  "ru": "Переговорщик правительства и переговорщик профсоюза, на первом заседании переговоров.\\n\\n«Мы прочли ваше предложение. Это амнистия для нас и ничего для людей, которые нас послали».\\n\\n«Это амнистия для людей, нарушивших закон. Это не ничего».\\n\\n«Наши члены нарушили закон, потому что закон не оставил им ничего другого. Изложите остальное письменно, и они его соблюдут».\\n\\n«Я могу взять ваш список с собой. Я не могу сказать вам, о чём договорятся».\\n\\n«Тогда возьмите его назад и передайте им, что я сказал о наших членах»."
+ },
+ "te_pa_org.10.g": {
+  "en": "Agree to the rest, but its leaders serve their sentences.",
+  "ru": "Согласиться на остальное, но её руководители отбывают наказание."
+ },
+ "te_pa_org.10.h": {
+  "en": "Agree to the rest, but our restrictions stay.",
+  "ru": "Согласиться на остальное, но наши ограничения остаются."
+ },
+ "te_pa_org.10.i": {
+  "en": "Break off the talks.",
+  "ru": "Прервать переговоры."
+ },
+ "te_pa_org.10.t": {
+  "en": "What It Wants for a Deal",
+  "ru": "Чего она хочет за сделку"
+ },
+ "te_pa_org.11.a": {
+  "en": "Give it everything it asked for.",
+  "ru": "Дать ей всё, что она просила."
+ },
+ "te_pa_org.11.d": {
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has turned down our counteroffer. It holds to everything it asked for:",
+  "ru": "Организация — [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] — отвергла наше встречное предложение. Она настаивает на всём, что просила:"
+ },
+ "te_pa_org.11.d_end": {
+  "en": "\\n\\nWe may give it all of it, drop another of its asks and hear its answer in a month, or break off the talks. If it refuses a second counteroffer, it will walk away.",
+  "ru": "\\n\\nМы можем дать ей всё, отбросить ещё одно из её требований и выслушать её ответ через месяц или прервать переговоры. Если она откажется от второго встречного предложения, она уйдёт."
+ },
+ "te_pa_org.11.d_end_one": {
+  "en": "\\n\\nWe may give it all of it, or break off the talks.",
+  "ru": "\\n\\nМы можем дать ей всё или прервать переговоры."
+ },
+ "te_pa_org.11.f": {
+  "en": "The government's delegate waited in the anteroom while the organization's people talked among themselves behind the door. Twice the door opened and someone asked for water. When they called him back in, the counteroffer lay on the table where he had left it, unsigned. Their spokeswoman said they would sign their own list and no other, and asked him to put that to the government in those words.",
+  "ru": "Делегат правительства ждал в приёмной, пока люди организации совещались между собой за дверью. Дважды дверь открывалась, и кто-то просил воды. Когда его позвали обратно, встречное предложение лежало на столе там, где он его оставил, неподписанное. Их представительница сказала, что они подпишут только свой список и никакой другой, и попросила передать это правительству именно этими словами."
+ },
+ "te_pa_org.11.t": {
+  "en": "Our Counteroffer Refused",
+  "ru": "Наше встречное предложение отвергнуто"
  },
  "te_pb_summit.1.a": {
   "en": "Reaffirm what binds us together.",
