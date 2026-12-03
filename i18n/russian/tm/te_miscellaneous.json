@@ -37035,53 +37035,1013 @@
   "en": "Left unanswered for #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! more months, the posture decides: [GetPlayer.GetCustom('te_pa_move_default_now')].",
   "ru": "Если ответа не будет ещё #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! мес., решит позиция: [GetPlayer.GetCustom('te_pa_move_default_now')]."
  },
+ "te_pa_camp_status_5": {
+  "en": "It may petition at its next turn, when the government can hear a new petition.",
+  "ru": "Она может подать петицию на своём следующем ходу, когда правительство сможет рассмотреть новую петицию."
+ },
+ "te_pa_camp_status_6": {
+  "en": "Its goal no longer presses it hard enough to petition: a petition needs a score of #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#!.",
+  "ru": "Её цель больше не давит на неё настолько сильно, чтобы подавать петицию: для петиции нужна оценка #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#!."
+ },
+ "te_pa_camp_status_7": {
+  "en": "It holds a government's pledge, and petitions for nothing more until that pledge is kept or broken.",
+  "ru": "Она держит обязательство правительства и ни о чём больше не просит, пока обязательство не будет выполнено или нарушено."
+ },
+ "te_pa_camp_status_8": {
+  "en": "The government is enacting it now, so the campaign waits on the enactment.",
+  "ru": "Правительство принимает закон сейчас, поэтому кампания ждёт окончания принятия."
+ },
+ "te_pa_camp_status_9": {
+  "en": "The government is enacting another law the firm favors as much, and while that runs it asks only for a law it favors more.",
+  "ru": "Правительство принимает другой закон, который компания поддерживает не меньше, и пока это идёт, она просит лишь о законе, который поддерживает сильнее."
+ },
+ "te_pa_cartel_pool_none": {
+  "en": "\\nIts rents added nothing to the firm's [concept_te_pa_investment_reduction] last quarter.",
+  "ru": "\\nЕё ренты ничего не добавили к [concept_te_pa_investment_reduction|l] компании в прошлом квартале."
+ },
+ "te_pa_cartel_pool_some": {
+  "en": "\\nIts rents are @money!#v $te_pa_kb_rent_fig$#! a year of the firm's [concept_te_pa_investment_reduction], at last quarter's rate.",
+  "ru": "\\nЕё ренты — @money!#v $te_pa_kb_rent_fig$#! в год в составе [concept_te_pa_investment_reduction|l] компании по ставке прошлого квартала."
+ },
+ "te_pa_cartel_rents_desc": {
+  "en": "The rents the firm's cartel collects concentrate wealth in the hands of its owners. They grow with the cartel's strength and with its part of the cut, which this country's company throughput bonus and the share of its building types' levels the company owns set, up to four times those of a cartel that withholds a fifth of their output.",
+  "ru": "Ренты, которые собирает картель компании, сосредоточивают богатство в руках её владельцев. Они растут вместе с силой картеля и с его долей в изъятии, которую задают бонус пропускной способности компаний этой страны и доля уровней их типов зданий, принадлежащая компании, — вплоть до четырёхкратного значения по сравнению с картелем, который удерживает пятую часть их выпуска."
+ },
+ "te_pa_cartel_status_charter": {
+  "en": "It holds a monopoly charter: legal, and permanent.",
+  "ru": "Он обладает монопольной хартией: законный и бессрочный."
+ },
+ "te_pa_cartel_status_grandfathered": {
+  "en": "It holds a monopoly charter that stands under a law forbidding monopolies until its years are out: legal, and permanent until then. Years left: #v [ScriptContainer.GetVariableValue('te_pa_r_ch_left')|0]#!",
+  "ru": "Он обладает монопольной хартией, которая действует при законе, запрещающем монополии, пока не истекут её годы: законный и до тех пор бессрочный. Осталось лет: #v [ScriptContainer.GetVariableValue('te_pa_r_ch_left')|0]#!"
+ },
+ "te_pa_cartel_status_illegal": {
+  "en": "It is illegal under the antitrust law in force, and proven: the state has the evidence to bring a suit.",
+  "ru": "Он незаконен по действующему антимонопольному закону и доказан: у государства есть доказательства для подачи иска."
+ },
+ "te_pa_cartel_status_open": {
+  "en": "It is legal under the antitrust law in force.",
+  "ru": "Он законен по действующему антимонопольному закону."
+ },
+ "te_pa_cartel_status_unproven": {
+  "en": "It is illegal under the antitrust law in force, but unproven: the state sees the cartel but cannot sue until it finds proof, which an Inquiry, a free press, stronger policing and its buyers' money make likelier.",
+  "ru": "Он незаконен по действующему антимонопольному закону, но не доказан: государство видит картель, но не может подать иск, пока не найдёт доказательства, а их появление делают вероятнее Расследование, свободная пресса, усиленная полиция и деньги его покупателей."
+ },
  "te_pa_cartel_unproven": {
   "en": "Unproven",
   "ru": "Не доказан"
+ },
+ "te_pa_cc_firm_stands_tt": {
+  "en": "The company it names still exists and is still the receiving country's",
+  "ru": "Названная компания всё ещё существует и по-прежнему принадлежит принимающей стране"
+ },
+ "te_pa_cc_host_open_tt": {
+  "en": "[SCOPE.sCountry('source_country').GetName] is open to [SCOPE.sCountry('target_country').GetAdjective] companies: not under $law_isolationism$, the $law_canton_system$, $law_sakoku$, $law_command_economy$ or $law_cooperative_ownership$, and no embargo between the two",
+  "ru": "Страна [SCOPE.sCountry('source_country').GetName] открыта для компаний: [SCOPE.sCountry('target_country').GetAdjective] капитал допускается, если не действует ни один из законов: $law_isolationism$, $law_canton_system$, $law_sakoku$, $law_command_economy$, $law_cooperative_ownership$, и нет эмбарго между двумя странами"
+ },
+ "te_pa_ch_end_list_tt": {
+  "en": "#b The law applies to all:#! these companies lose their monopoly charters now.",
+  "ru": "#b Закон распространяется на всех:#! эти компании немедленно теряют монопольные хартии."
+ },
+ "te_pa_ch_end_tt": {
+  "en": "Each loses its monopoly on its main building type at once, and its cartel answers to our antitrust law like any other: lawful only where that law allows cartels, open to suit where it does not, and ended when the firm's [concept_te_pa_market_power] falls too low. No [concept_te_pa_favor] is lost and no [concept_te_pa_grievance] is added: the firms opposed the law already.",
+  "ru": "Каждая сразу теряет монополию на свой основной тип здания, а её картель подчиняется нашему антимонопольному закону, как любой другой: он законен лишь там, где закон допускает картели, подлежит иску там, где не допускает, и прекращается, когда [concept_te_pa_market_power|l] компании падает слишком низко. [concept_te_pa_favor] не теряется, и [concept_te_pa_grievance|l] не добавляется: компании и так были против закона."
+ },
+ "te_pa_ch_grandfathered": {
+  "en": "Grandfathered Monopoly Charters",
+  "ru": "Сохранённые монопольные хартии"
+ },
+ "te_pa_ch_grandfathered_desc": {
+  "en": "We let our firms' monopoly charters stand under a new law of ours that forbids monopolies.",
+  "ru": "Мы позволили монопольным хартиям наших компаний действовать при нашем новом законе, запрещающем монополии."
+ },
+ "te_pa_ch_keep_favor_none_tt": {
+  "en": "No [concept_te_pa_favor]: each of them kept its charter the same way less than #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! years ago, and earns none for it again.",
+  "ru": "[concept_te_pa_favor]: нет. Каждая из них сохранила свою хартию так же менее #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! г. назад и повторно ничего за это не получает."
+ },
+ "te_pa_ch_keep_favor_some_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_charter')|0]#! with #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_fv_paying_value')|0]#! of them, as for a charter granted unasked. The other #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_fv_unpaid_value')|0]#! kept their charters the same way less than #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! years ago, and earn none for it again.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_charter')|0]#! у #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_fv_paying_value')|0]#! из них, как за хартию, выданную без просьбы. Остальные (#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_fv_unpaid_value')|0]#!) сохранили свои хартии так же менее #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! г. назад и повторно ничего за это не получают."
+ },
+ "te_pa_ch_keep_favor_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_charter')|0]#! with each, as for a charter granted unasked.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_charter')|0]#! у каждой, как за хартию, выданную без просьбы."
+ },
+ "te_pa_ch_keep_list_tt": {
+  "en": "#b Existing charters stand:#! these companies keep their monopoly charters for #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0]#! more years.",
+  "ru": "#b Действующие хартии сохраняются:#! эти компании сохраняют свои монопольные хартии ещё на #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0]#! г."
+ },
+ "te_pa_ch_keep_tt": {
+  "en": "Each keeps its charter: we grant again the monopoly on its main building type that the law strips, and its cartel stays lawful and permanent. When the #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0]#! years are out, the charter ends as the law has it. If before then no law of ours forbids monopolies any longer, it stands for good.",
+  "ru": "Каждая сохраняет свою хартию: мы вновь даём монополию на её основной тип здания, которую отнимает закон, а её картель остаётся законным и бессрочным. Когда срок в #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0]#! г. истечёт, хартия прекращается, как предусматривает закон. Если до этого ни один наш закон больше не запрещает монополии, она остаётся навсегда."
+ },
+ "te_pa_ch_legit_tt": {
+  "en": "Our [concept_legitimacy] falls by #R [GetPlayer.MakeScope.ScriptValue('te_pa_ch_legit_pts')|0]#! for #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_legit_years')|0]#! years, for keeping the charters against the spirit of our own new law.",
+  "ru": "Наша [concept_legitimacy|l] падает на #R [GetPlayer.MakeScope.ScriptValue('te_pa_ch_legit_pts')|0]#! на #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_legit_years')|0]#! г. за сохранение хартий вопреки духу нашего нового закона."
+ },
+ "te_pa_charter_grant_tt": {
+  "en": "The firm is granted a monopoly on its main building type. Its cartel becomes lawful under the antitrust law in force and permanent: it no longer ends when the firm's Market Power falls. Its Connections rise by #v [GetPlayer.MakeScope.ScriptValue('te_pa_charter_conn')|0]#!.",
+  "ru": "Компании выдана монополия на её основной тип здания. Её картель становится законным по действующему антимонопольному закону и бессрочным: он больше не прекращается, когда падает её рыночная власть. Её Связи растут на #v [GetPlayer.MakeScope.ScriptValue('te_pa_charter_conn')|0]#!."
+ },
+ "te_pa_charter_resented": {
+  "en": "Resents a Monopoly Charter",
+  "ru": "Возмущение монопольной хартией"
+ },
+ "te_pa_charter_resented_desc": {
+  "en": "The government has granted a firm a monopoly charter, closing its trade to everyone else.",
+  "ru": "Правительство выдало компании монопольную хартию, закрыв торговлю для всех остальных."
+ },
+ "te_pa_chip_cartel_tt": {
+  "en": "#b $te_pa_holding_cartel$#!\\n[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#! of 100. [ScriptContainer.GetCustom('te_pa_cartel_status')]\\nIts part of the cut to its building types' throughput across the country is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_cut')|%0]#!, so their goods cost more, and it keeps back #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_funds')|%0]#! more of its dividends as [concept_te_pa_funds].[ScriptContainer.GetCustom('te_pa_cartel_pool_line')]",
+  "ru": "#b $te_pa_holding_cartel$#!\\n[Concept('concept_te_pa_strength','Сила владения')]: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#! из 100. [ScriptContainer.GetCustom('te_pa_cartel_status')]\\nЕго доля в изъятии пропускной способности типов зданий компании по всей стране — #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_cut')|%0]#!, поэтому их товары дороже, а ещё он удерживает на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_funds')|%0]#! больше своих дивидендов в виде [Concept('concept_te_pa_funds','средств')].[ScriptContainer.GetCustom('te_pa_cartel_pool_line')]"
+ },
+ "te_pa_chip_concession_tt": {
+  "en": "#b $te_pa_holding_concession$s#!\\n#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#! abroad, the [Concept('concept_te_pa_strength','strongest')] at #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#! of 100. The most troubled, in [ScriptContainer.MakeScope.Var('te_pa_r_cn_worst').GetState.GetName], has #v [ScriptContainer.GetVariableValue('te_pa_r_cn_trouble')|0]#! [concept_te_pa_trouble] of 100.\\nIts host pays a concession a privilege (a trading post earns in trade), it draws investment to its firm's kinds of building where it stands, and it adds to its home country's Involvement in its region each quarter. The Abroad section lists each one.",
+  "ru": "#b Владения: $te_pa_holding_concession$#!\\n#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#! за рубежом, [Concept('concept_te_pa_strength','самая сильная')] — #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#! из 100. У самой проблемной, в области [ScriptContainer.MakeScope.Var('te_pa_r_cn_worst').GetState.GetName], [concept_te_pa_trouble]: #v [ScriptContainer.GetVariableValue('te_pa_r_cn_trouble')|0]#! из 100.\\nПринимающая страна платит концессии привилегию (торговый пост зарабатывает на торговле), концессия привлекает инвестиции в типы зданий своей компании там, где находится, и каждый квартал увеличивает Вовлечённость родной страны в её регионе. Раздел «За рубежом» перечисляет каждую из них."
+ },
+ "te_pa_chip_found_tt": {
+  "en": "#b $te_pa_holding_found$#!\\n[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#! of 100, in [ScriptContainer.MakeScope.Var('te_pa_r_found_state').GetState.GetName].\\nIt gives its state #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_found_education')|%0]#! education access and #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_found_mortality')|%0]#! less mortality, and the firm Standing each year up to the foundation's strength. It decays once the firm stops paying for it.",
+  "ru": "#b $te_pa_holding_found$#!\\n[Concept('concept_te_pa_strength','Сила владения')]: #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#! из 100, в области [ScriptContainer.MakeScope.Var('te_pa_r_found_state').GetState.GetName].\\nОн даёт своей области #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_found_education')|%0]#! к доступу к образованию и #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_found_mortality')|%0]#! меньше смертности, а компании — репутацию каждый год вплоть до силы фонда. Он слабеет, как только компания перестаёт за него платить."
+ },
+ "te_pa_chip_lab_tt": {
+  "en": "#b $te_pa_holding_lab$#!\\n[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#! of 100, in [ScriptContainer.MakeScope.Var('te_pa_r_lab_state').GetState.GetName].\\nThe firm's research counts #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_research')|%0]#! more, and the throughput of its building types across the country rises #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_tp')|%0]#!, as the Intellectual Property law allows. It decays once the firm stops paying for it, and loses #v [ScriptContainer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#! each time a rival is caught stealing from it.",
+  "ru": "#b $te_pa_holding_lab$#!\\n[Concept('concept_te_pa_strength','Сила владения')]: #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#! из 100, в области [ScriptContainer.MakeScope.Var('te_pa_r_lab_state').GetState.GetName].\\nИсследования компании засчитываются на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_research')|%0]#! больше, а пропускная способность её типов зданий по всей стране растёт на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_tp')|%0]#! в той мере, в какой позволяет закон «Интеллектуальная собственность». Она слабеет, как только компания перестаёт за неё платить, и теряет #v [ScriptContainer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#! каждый раз, когда уличают соперника в краже у неё."
+ },
+ "te_pa_chip_press_tt": {
+  "en": "#b $te_pa_holding_press$#!\\n[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#! of 100.\\nThe yearly chance that the firm's own secret moves are exposed is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cut')|0]#! lower, and the chance for the firms on the other side of its law, and for a cartel that sells it its inputs, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_push')|0]#! higher. Its campaign money counts #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cm')|%0]#! more, and an exposure costs it less Standing.",
+  "ru": "#b $te_pa_holding_press$#!\\n[Concept('concept_te_pa_strength','Сила владения')]: #v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#! из 100.\\nЕжегодная вероятность разоблачения собственных тайных ходов компании ниже на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cut')|0]#!, а для компаний по другую сторону её закона и для картеля, который продаёт ей сырьё, — выше на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_push')|0]#!. Её деньги на кампании засчитываются на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cm')|%0]#! больше, а разоблачение отнимает у неё меньше репутации."
+ },
+ "te_pa_chip_reg_tt": {
+  "en": "#b $te_pa_holding_reg$#!\\n[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#! of 100, known to the state since it was exposed.\\nIt cuts the yearly chance that proof is found against its unproven cartel by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#!, and under $law_regulated_utilities$ it lifts the cartel's cap from #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#! toward #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!.",
+  "ru": "#b $te_pa_holding_reg$#!\\n[Concept('concept_te_pa_strength','Сила владения')]: #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#! из 100, известен государству с момента разоблачения.\\nОн снижает на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#! ежегодную вероятность найти доказательства против её недоказанного картеля, а при законе $law_regulated_utilities$ поднимает потолок картеля с #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#! в сторону #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!."
+ },
+ "te_pa_chip_town_tt": {
+  "en": "#b $te_pa_holding_town$#!\\n[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#! of 100, in [ScriptContainer.MakeScope.Var('te_pa_r_town_state').GetState.GetName].\\n[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' ), 'te_pa_town_harsh_yield', 'te_pa_town_mild_yield' )]",
+  "ru": "#b $te_pa_holding_town$#!\\n[Concept('concept_te_pa_strength','Сила владения')]: #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#! из 100, в области [ScriptContainer.MakeScope.Var('te_pa_r_town_state').GetState.GetName].\\n[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' ), 'te_pa_town_harsh_yield', 'te_pa_town_mild_yield' )]"
+ },
+ "te_pa_cn_basis_line_hidden": {
+  "en": " The right it stands on is not known.",
+  "ru": " Право, на котором она основана, неизвестно."
+ },
+ "te_pa_cn_basis_line_none": {
+  "en": " It stands on no [concept_te_pa_basis], so it is owed no privilege.",
+  "ru": " Она не опирается ни на какую [Concept('concept_te_pa_basis','правовую основу')], поэтому привилегия ей не причитается."
+ },
+ "te_pa_cn_basis_line_some": {
+  "en": " Its legal basis: [ScriptContainer.GetCustom('te_pa_cn_basis_name')], #v +[ScriptContainer.GetVariableValue('te_pa_ab_legal')|0]#! to its ceiling.",
+  "ru": " Её правовая основа: [ScriptContainer.GetCustom('te_pa_cn_basis_name')], #v +[ScriptContainer.GetVariableValue('te_pa_ab_legal')|0]#! к её потолку."
+ },
+ "te_pa_cn_draw_groups_none": {
+  "en": "the firm's kinds of building",
+  "ru": "типов зданий компании"
+ },
+ "te_pa_cn_draw_tt": {
+  "en": "#b Construction#!\\nThe concession draws investment to the kinds of building its firm runs: construction efficiency #G [ScriptContainer.GetVariableValue('te_pa_ab_draw')|=%0]#! for [ScriptContainer.GetCustom('te_pa_cn_draw_groups')] in [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName], whoever builds there. It grows with the concession's strength, to #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_concession_draw')|%0]#! at 100.",
+  "ru": "#b Строительство#!\\nКонцессия привлекает инвестиции в типы зданий, которыми занимается её компания: эффективность строительства #G [ScriptContainer.GetVariableValue('te_pa_ab_draw')|=%0]#! для [ScriptContainer.GetCustom('te_pa_cn_draw_groups')] в области [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName], кто бы там ни строил. Она растёт с силой концессии, до #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_concession_draw')|%0]#! при 100."
+ },
+ "te_pa_cn_flag_pay_tt": {
+  "en": "#b Under a Protector's Flag#!\\nWhat the concession yields goes to its protector, not its firm, so its host owes no privilege for it and a trading post earns its firm no trade.",
+  "ru": "#b Под флагом покровителя#!\\nДоход концессии идёт её покровителю, а не её компании, поэтому принимающая страна не обязана платить за неё привилегию, а торговый пост не приносит компании торговой выгоды."
  },
  "te_pa_cn_host_privileges": {
   "en": "Concession Privileges",
   "ru": "Привилегии концессий"
  },
+ "te_pa_cn_host_privileges_desc": {
+  "en": "We pay the foreign firms that hold concessions in our states for the exemptions and exclusive rights we grant them. A stronger concession costs us more, and one whose country's investors own property in its state costs up to twice as much.",
+  "ru": "Мы платим иностранным компаниям, владеющим концессиями в наших областях, за льготы и исключительные права, которые им предоставляем. Чем сильнее концессия, тем дороже она нам обходится, а концессия, в области которой инвесторы её страны владеют собственностью, обходится до двух раз дороже."
+ },
+ "te_pa_cn_nationalize_close_tt": {
+  "en": "Every foreign firm's concession in our states ends.",
+  "ru": "Концессии всех иностранных компаний в наших областях прекращаются."
+ },
+ "te_pa_cn_nationalize_trouble_tt": {
+  "en": "Foreign firms' concessions in our states face more Trouble for #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_nat_years')|0]#! years.",
+  "ru": "Концессии иностранных компаний в наших областях испытывают больше проблем на протяжении #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_nat_years')|0]#! г."
+ },
+ "te_pa_cn_pay_here_cost": {
+  "en": "Its [Concept('concept_te_pa_privilege','privilege')] costs this country #v @money![ScriptContainer.GetVariableValue('te_pa_ab_pw')|1]#! a week.",
+  "ru": "Её [Concept('concept_te_pa_privilege','привилегия')] обходится этой стране в #v @money![ScriptContainer.GetVariableValue('te_pa_ab_pw')|1]#! в неделю."
+ },
+ "te_pa_cn_pay_here_no_basis": {
+  "en": "It is owed no privilege.",
+  "ru": "Ей не причитается привилегия."
+ },
+ "te_pa_cn_pay_here_none": {
+  "en": "Its privilege costs nothing this quarter.",
+  "ru": "Её привилегия в этом квартале ничего не стоит."
+ },
+ "te_pa_cn_pay_here_unpaid": {
+  "en": "$te_pa_aw_status_unpaid$: it is owed no privilege this quarter.",
+  "ru": "$te_pa_aw_status_unpaid$: ей не причитается привилегия в этом квартале."
+ },
+ "te_pa_cn_pay_out_none": {
+  "en": "It is paid nothing this quarter.",
+  "ru": "В этом квартале ей ничего не выплачивается."
+ },
+ "te_pa_cn_pay_out_priv": {
+  "en": "$te_pa_link_privilege$ #v @money![ScriptContainer.GetVariableValue('te_pa_ab_pw')|1]#! a week.",
+  "ru": "$te_pa_link_privilege$ #v @money![ScriptContainer.GetVariableValue('te_pa_ab_pw')|1]#! в неделю."
+ },
+ "te_pa_cn_pay_out_trade": {
+  "en": "$te_pa_aw_l_trade$ #v @money![ScriptContainer.GetVariableValue('te_pa_ab_tw')|1]#! a week, new money.",
+  "ru": "$te_pa_aw_l_trade$ #v @money![ScriptContainer.GetVariableValue('te_pa_ab_tw')|1]#! в неделю, новые деньги."
+ },
+ "te_pa_cn_priv_tt": {
+  "en": "#b Privilege#!\\nWhat the host pays the firm for this concession on its $te_pa_cn_host_privileges$ budget line: #v @money![ScriptContainer.GetVariableValue('te_pa_ab_pw')|1]#! a week, #v @money![ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_pay_q')|D0]#! a quarter.",
+  "ru": "#b Привилегия#!\\nСумма, которую принимающая страна платит компании за эту концессию по статье бюджета $te_pa_cn_host_privileges$: #v @money![ScriptContainer.GetVariableValue('te_pa_ab_pw')|1]#! в неделю, #v @money![ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_pay_q')|D0]#! в квартал."
+ },
+ "te_pa_cn_sf_tt": {
+  "en": "#b Pays for Itself#!\\nIts pay, #v @money![ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_pay_q')|D0]#! a quarter, covers its upkeep of #v @money![ScriptContainer.GetVariableValue('te_pa_ab_upk')|D0]#!.",
+  "ru": "#b Окупает себя#!\\nЕё выплата, #v @money![ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_pay_q')|D0]#! в квартал, покрывает расходы на её содержание в размере #v @money![ScriptContainer.GetVariableValue('te_pa_ab_upk')|D0]#!."
+ },
+ "te_pa_cn_trade_tt": {
+  "en": "#b Frontier Trade#!\\nWhat this trading post earns its firm in trade with the peoples of the frontier: #v @money![ScriptContainer.GetVariableValue('te_pa_ab_tw')|1]#! a week, #v @money![ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_pay_q')|D0]#! a quarter.",
+  "ru": "#b Торговля на границе#!\\nСумма, которую этот торговый пост приносит компании от торговли с народами пограничья: #v @money![ScriptContainer.GetVariableValue('te_pa_ab_tw')|1]#! в неделю, #v @money![ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_pay_q')|D0]#! в квартал."
+ },
+ "te_pa_cn_unpaid_tt": {
+  "en": "#b Unpaid#!\\nThe firm could not meet the concession's upkeep this quarter, so its host owes it no privilege for the quarter.",
+  "ru": "#b Не оплачено#!\\nКомпания не смогла покрыть содержание концессии в этом квартале, поэтому принимающая страна не обязана платить ей привилегию за этот квартал."
+ },
+ "te_pa_concession_desc": {
+  "en": "A foreign firm holds a concession in this state, which makes it a better place to build the kinds of buildings the firm runs: they go up faster here, the more so the stronger the concession.",
+  "ru": "Иностранная компания владеет в этой области концессией, что делает её лучшим местом для строительства типов зданий, которыми занимается компания: они возводятся здесь быстрее, и тем быстрее, чем сильнее концессия."
+ },
+ "te_pa_cond_failing": {
+  "en": "Failing",
+  "ru": "Терпит крах"
+ },
+ "te_pa_cond_prospering": {
+  "en": "Prospering",
+  "ru": "Процветает"
+ },
+ "te_pa_cut_desc": {
+  "en": "The cartels of the firms that work this building type hold back its supply across the country, so its goods cost more. The cut is the throughput bonus this country's companies give the buildings they own, times the type's [concept_te_pa_cartel_control]. The Private Actors window shows each cartel and its part on its firm's page; each cartel's rents show among these modifiers under its company's name.",
+  "ru": "Картели компаний, работающих в этом типе здания, сдерживают его предложение по всей стране, поэтому его товары дороже. Изъятие равно бонусу пропускной способности, который компании этой страны дают принадлежащим им зданиям, умноженному на [concept_te_pa_cartel_control|l] этого типа. Окно «Частные акторы» показывает каждый картель и его долю на странице его компании; ренты каждого картеля показаны среди этих модификаторов под названием его компании."
+ },
  "te_pa_cut_word": {
   "en": "Cartels in",
   "ru": "Картели в отрасли:"
+ },
+ "te_pa_default_grant": {
+  "en": "$te_pa_posture_favored$, it is granted",
+  "ru": "Позиция «$te_pa_posture_favored$»: петиция удовлетворяется"
+ },
+ "te_pa_default_refuse": {
+  "en": "$te_pa_posture_restrained$, it is refused",
+  "ru": "Позиция «$te_pa_posture_restrained$»: петиция отклоняется"
+ },
+ "te_pa_default_stand": {
+  "en": "$te_pa_posture_tolerated$, the government stands aside",
+  "ru": "Позиция «$te_pa_posture_tolerated$»: правительство остаётся в стороне"
+ },
+ "te_pa_det_arb": {
+  "en": "Under arbitration: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_arb_left')|0]#! months left",
+  "ru": "Под арбитражем: осталось #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_arb_left')|0]#! мес."
+ },
+ "te_pa_det_arb_tt": {
+  "en": "#b Under Arbitration#!\\nThe government has arbitrated between the firm and its workers. The firm pays a year of its workers' welfare at its next quarter, and its $te_pa_goal_6$ scores 0 until the arbitration ends.",
+  "ru": "#b Под арбитражем#!\\nПравительство выступило арбитром между компанией и её работниками. В следующем квартале компания оплачивает год благосостояния работников, а её цель «$te_pa_goal_6$» оценивается в 0, пока не закончится арбитраж."
+ },
+ "te_pa_det_bold_tt": {
+  "en": "#b Boldness: #v [ScriptContainer.GetVariableValue('te_pa_r_ladder_bold')|0]#!#!\\nOrdered out of a concession abroad, from #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#! a firm may keep one open in secret, from #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#! defy the government openly, and from #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#! ask another power to take it under its flag.",
+  "ru": "#b Смелость: #v [ScriptContainer.GetVariableValue('te_pa_r_ladder_bold')|0]#!#!\\nПосле приказа покинуть концессию за рубежом: с #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#! компания может тайно сохранять её открытой, с #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#! — открыто бросить вызов правительству, с #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#! — просить другую державу принять её под свой флаг."
+ },
+ "te_pa_det_case": {
+  "en": "In court: #v [ScriptContainer.GetVariableValue('te_pa_r_case')|0]#! months to the verdict",
+  "ru": "В суде: до приговора #v [ScriptContainer.GetVariableValue('te_pa_r_case')|0]#! мес."
+ },
+ "te_pa_det_case_conn_weight": {
+  "en": " (counted #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_conn_weight')|%0]#! more under the country's laws)",
+  "ru": " (учитывается на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_conn_weight')|%0]#! больше по законам страны)"
+ },
+ "te_pa_det_case_labor_down": {
+  "en": ", [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_labor_ministry')|+0] from the government's $institution_ministry_of_labor$, which sides with the employer,",
+  "ru": ", [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_labor_ministry')|+0] от учреждения «$institution_ministry_of_labor$» правительства, которое встаёт на сторону работодателя,"
+ },
+ "te_pa_det_case_labor_tt": {
+  "en": "#b In Court#!\\nThe firm is sued over the men it hired against its workers under $law_right_to_associate$. The government's chance as things stand: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_chance')|0]%#!, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_case_base')|0]#![SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_labor_ministry'), '(CFixedPoint)0' ), 'te_pa_det_case_labor_up', SelectLocalization( GreaterThan_CFixedPoint( '(CFixedPoint)0', ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_labor_ministry') ), 'te_pa_det_case_labor_down', 'te_pa_empty' ) )] less the firm's influence from its Connections[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_conn_weight'), '(CFixedPoint)0' ), 'te_pa_det_case_conn_weight', 'te_pa_empty' )] and a known captured regulator, which counts for less the higher the country's [concept_judicial_independence]. A regulator captured in secret would lower it. Won: it may hire no men against its workers for ten years, and its harsh company town is broken up. Lost: it cannot be sued again for ten years.",
+  "ru": "#b В суде#!\\nКомпании предъявлен иск за наём людей против её работников при законе $law_right_to_associate$. Шансы правительства при нынешнем положении: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_chance')|0]%#!, исходя из #v [ScriptContainer.MakeScope.ScriptValue('te_pa_case_base')|0]#![SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_labor_ministry'), '(CFixedPoint)0' ), 'te_pa_det_case_labor_up', SelectLocalization( GreaterThan_CFixedPoint( '(CFixedPoint)0', ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_labor_ministry') ), 'te_pa_det_case_labor_down', 'te_pa_empty' ) )] за вычетом влияния компании через её Связи[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_conn_weight'), '(CFixedPoint)0' ), 'te_pa_det_case_conn_weight', 'te_pa_empty' )] и известного захваченного регулятора, значимого тем меньше, чем выше [concept_judicial_independence|l] страны. Регулятор, захваченный тайно, снизил бы эти шансы. Победа: ей запрещено нанимать людей против работников на десять лет, а её жёсткий посёлок компании ликвидируется. Поражение: на неё нельзя подать иск ещё десять лет."
+ },
+ "te_pa_det_case_labor_up": {
+  "en": ", [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_labor_ministry')|+0] from the government's $institution_ministry_of_labor$, whose inspectors build the case,",
+  "ru": ", [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_labor_ministry')|+0] от учреждения «$institution_ministry_of_labor$» правительства, чьи инспекторы готовят дело,"
+ },
+ "te_pa_det_case_ministry": {
+  "en": ", the evidence of its $institution_ministry_of_consumer_protection$",
+  "ru": ", доказательств учреждения «$institution_ministry_of_consumer_protection$»"
+ },
+ "te_pa_det_case_tt": {
+  "en": "#b In Court#!\\nThe government has sued the firm over its cartel. Its chance as things stand: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_chance')|0]%#!, from the case's strength[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_ministry'), '(CFixedPoint)0' ), 'te_pa_det_case_ministry', 'te_pa_empty' )], the firm's influence and the government's pressure on the court; the higher the country's [concept_judicial_independence], the less either side can sway it. A regulator captured in secret would lower that chance. Won: its cartel is broken and may not re-form for ten years. Lost: it cannot be sued again for ten years.",
+  "ru": "#b В суде#!\\nПравительство подало на компанию в суд из-за её картеля. Шансы при нынешнем положении: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_chance')|0]%#!, исходя из силы дела[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_ministry'), '(CFixedPoint)0' ), 'te_pa_det_case_ministry', 'te_pa_empty' )], влияния компании и давления правительства на суд; чем выше [concept_judicial_independence|l] страны, тем меньше любая из сторон может на него повлиять. Регулятор, захваченный тайно, снизил бы эти шансы. Победа: её картель разрушен и не может возродиться десять лет. Поражение: на неё нельзя подать иск ещё десять лет."
+ },
+ "te_pa_det_charter_left": {
+  "en": "Grandfathered charter, years left: #v [ScriptContainer.GetVariableValue('te_pa_r_ch_left')|0]#!",
+  "ru": "Сохранённая хартия, осталось: #v [ScriptContainer.GetVariableValue('te_pa_r_ch_left')|0]#! г."
+ },
+ "te_pa_det_charter_left_tt": {
+  "en": "#b Grandfathered Charter#!\\nA law that forbids monopolies came into force while the firm held its monopoly charter, and we let the charter stand #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0]#! more years. When they are out the charter ends: the firm loses its monopoly, and its cartel answers to our antitrust law like any other. If before then no law of ours forbids monopolies any longer, the charter stands for good.",
+  "ru": "#b Сохранённая хартия#!\\nЗакон, запрещающий монополии, вступил в силу, пока компания владела монопольной хартией, и мы позволили хартии действовать ещё #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0]#! г. Когда они истекут, хартия прекращается: компания теряет монополию, а её картель подчиняется нашему антимонопольному закону, как любой другой. Если до этого ни один наш закон больше не запрещает монополии, хартия остаётся навсегда."
+ },
+ "te_pa_det_concession": {
+  "en": "Most Troubled: [ScriptContainer.MakeScope.Var('te_pa_r_cn_worst').GetState.GetName], #v [ScriptContainer.GetVariableValue('te_pa_r_cn_trouble')|0]#! [concept_te_pa_trouble]",
+  "ru": "Наибольшие [concept_te_pa_trouble]: [ScriptContainer.MakeScope.Var('te_pa_r_cn_worst').GetState.GetName], #v [ScriptContainer.GetVariableValue('te_pa_r_cn_trouble')|0]#!"
+ },
+ "te_pa_det_defy": {
+  "en": "Defies its government over its concession in [ScriptContainer.MakeScope.Var('te_pa_r_defy_state').GetState.GetName]",
+  "ru": "Бросает вызов своему правительству из-за концессии в области [ScriptContainer.MakeScope.Var('te_pa_r_defy_state').GetState.GetName]"
+ },
+ "te_pa_det_defy_tt": {
+  "en": "#b Defiance#!\\nThe firm keeps the concession open against its government's order. Until it closes the government pays authority for it, and Enforce the Order takes the firm to court.",
+  "ru": "#b Неповиновение#!\\nКомпания держит концессию открытой вопреки приказу своего правительства. Пока она не закроется, правительство платит за это авторитетом, а «Исполнить приказ» отправляет компанию в суд."
+ },
+ "te_pa_det_enacting": {
+  "en": "Law Being Enacted: [ScriptContainer.GetCustom('te_pa_row_enacting_law')], #v [ScriptContainer.GetCustom('te_pa_stance_name')]#!",
+  "ru": "Принимаемый закон: [ScriptContainer.GetCustom('te_pa_row_enacting_law')], #v [ScriptContainer.GetCustom('te_pa_stance_name')]#!"
+ },
+ "te_pa_det_enacting_none": {
+  "en": "Law Being Enacted: None",
+  "ru": "Принимаемый закон: нет"
+ },
+ "te_pa_det_enacting_tt": {
+  "en": "#b Law Being Enacted#!\\nThe firm's stance on the law the country is enacting, from what the law does to its sector, as read at its last turn. None: nothing is being enacted, or the law is not one a firm weighs (trade policy is read from the market instead).",
+  "ru": "#b Принимаемый закон#!\\nОтношение компании к закону, который принимает страна, исходя из того, как он влияет на её отрасль, по данным её последнего хода. Нет: ничего не принимается, либо закон не из тех, что компании оценивают (торговая политика определяется по рынку)."
+ },
+ "te_pa_det_goal_held_tt": {
+  "en": "The goal it pursues now.",
+  "ru": "Цель, которую она преследует сейчас."
+ },
+ "te_pa_det_goals_sub": {
+  "en": "Goals",
+  "ru": "Цели"
+ },
+ "te_pa_det_griev_tt": {
+  "en": "#b Grievance#!\\nIt adds #v [ScriptContainer.GetVariableValue('te_pa_r_bd_griev')|+0]#! to the firm's Boldness.",
+  "ru": "#b Недовольство#!\\nДобавляет #v [ScriptContainer.GetVariableValue('te_pa_r_bd_griev')|+0]#! к смелости компании."
+ },
+ "te_pa_det_holdings_none_tt": {
+  "en": "A holding is a position the firm has built and keeps while it pays its upkeep: a $te_pa_holding_cartel$, a $te_pa_holding_reg$, a $te_pa_holding_press$, a $te_pa_holding_town$, a $te_pa_holding_lab$, a $te_pa_holding_found$, or a concession abroad.",
+  "ru": "Владение — это то, что компания создала и удерживает, пока платит за содержание: $te_pa_holding_cartel$, $te_pa_holding_reg$, $te_pa_holding_press$, $te_pa_holding_town$, $te_pa_holding_lab$, $te_pa_holding_found$ или концессия за рубежом."
+ },
+ "te_pa_det_holdings_sub": {
+  "en": "Holdings",
+  "ru": "Владения"
+ },
+ "te_pa_det_inquiry": {
+  "en": "Under inquiry",
+  "ru": "Под расследованием"
+ },
+ "te_pa_det_inquiry_tt": {
+  "en": "#b Under Inquiry#!\\nFor a year from its opening, the yearly chance that the firm's secret holdings are exposed is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_inquiry_bonus')|0]#! higher.",
+  "ru": "#b Под расследованием#!\\nВ течение года с момента начала расследования ежегодная вероятность разоблачения тайных владений компании выше на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_inquiry_bonus')|0]#!."
+ },
+ "te_pa_det_levy": {
+  "en": "Rents levied: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_levy_take')|0]#! a quarter",
+  "ru": "Ренты изъяты: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_levy_take')|0]#! в квартал"
+ },
+ "te_pa_det_levy_tt": {
+  "en": "#b Rents Levied#!\\nEach quarter the treasury takes #v [ScriptContainer.MakeScope.ScriptValue('te_pa_levy_share')|%0]#! of the rents the firm's cartel added to its Funds that quarter, while the cartel is open. The firm pays it out of its Funds. The figure is the quarter's levy as last read.",
+  "ru": "#b Налог на ренту#!\\nКаждый квартал казна забирает #v [ScriptContainer.MakeScope.ScriptValue('te_pa_levy_share')|%0]#! рент, которые картель компании добавил к её Средствам в этом квартале, пока картель открыт. Компания платит его из своих Средств. Показатель — налог за квартал по последним данным."
+ },
+ "te_pa_det_money": {
+  "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! on the law being enacted",
+  "ru": "Деньги на кампании: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! всего, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! на принимаемый закон"
+ },
+ "te_pa_det_money_tt": {
+  "en": "#b Campaign Money#!\\nWhat the firm is known to have given to parties and interest groups, out of its Funds, and how much of it backs its side of the law being enacted. Money it gave in secret counts here only once it is exposed. If the side it backed ends up in government, or the law goes its way, it gains Connections; if not, it loses them.",
+  "ru": "#b Деньги на кампании#!\\nТо, что компания, как известно, отдала партиям и группам интересов из своих Средств, и сколько из этого поддерживает её сторону в принимаемом законе. Деньги, отданные тайно, учитываются здесь лишь после разоблачения. Если поддержанная ею сторона оказывается в правительстве или закон принимается в её пользу, она получает Связи; если нет — теряет их."
+ },
+ "te_pa_det_position_sub": {
+  "en": "Position",
+  "ru": "Положение"
+ },
+ "te_pa_det_pp": {
+  "en": "Has turned to another power over a concession: its government answers in #v [ScriptContainer.GetVariableValue('te_pa_r_pp_months')|0]#! months",
+  "ru": "Обратилась к другой державе из-за концессии: правительство ответит через #v [ScriptContainer.GetVariableValue('te_pa_r_pp_months')|0]#! мес."
+ },
+ "te_pa_det_pp_tt": {
+  "en": "#b A Protector#!\\nThe firm has asked another country to take a concession its government forbade it under that country's flag, and the country agreed. When the time is up the government backs the firm after all, at a cost in prestige and authority; pays it to give the concession up; or lets the concession go.",
+  "ru": "#b Покровитель#!\\nКомпания попросила другую страну принять под свой флаг концессию, которую запретило её правительство, и страна согласилась. Когда срок истечёт, правительство всё же поддержит компанию ценой престижа и авторитета, заплатит ей за отказ от концессии или отпустит концессию."
+ },
+ "te_pa_det_pressure_tt": {
+  "en": "How hard the firm's position presses it toward the goal, from 0 to 100, at its last turn.",
+  "ru": "Насколько сильно положение компании подталкивает её к цели, от 0 до 100, по данным её последнего хода."
+ },
+ "te_pa_det_relief": {
+  "en": "Relief line: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_rl_weekly')|0]#! a week from the treasury, #v [ScriptContainer.GetVariableValue('te_pa_r_rl_left')|0]#! months left",
+  "ru": "Линия помощи: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_rl_weekly')|0]#! в неделю из казны, осталось #v [ScriptContainer.GetVariableValue('te_pa_r_rl_left')|0]#! мес."
+ },
+ "te_pa_det_relief_tt": {
+  "en": "#b A Relief Line#!\\nThe government rescued this firm. The treasury pays it each year a share of GDP equal to #v [ScriptContainer.MakeScope.ScriptValue('te_pa_relief_gdp_per_share')|%0]#! of the firm's share of the country's building levels, at most #v [ScriptContainer.MakeScope.ScriptValue('te_pa_relief_gdp_cap')|%1]#!, for #v [ScriptContainer.MakeScope.ScriptValue('te_pa_relief_years')|0]#! years, as a weekly budget line. What it pays goes to the firm's Funds. Its building types at its seat run at #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_relief_lift')|%0]#! throughput while the line runs. Received so far: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_rl_paid')|0]#!. The line ends early if Survival is no longer the firm's goal.",
+  "ru": "#b Линия помощи#!\\nПравительство спасло эту компанию. Казна выплачивает ей каждый год долю ВВП, равную #v [ScriptContainer.MakeScope.ScriptValue('te_pa_relief_gdp_per_share')|%0]#! доли компании в уровнях зданий страны, не более #v [ScriptContainer.MakeScope.ScriptValue('te_pa_relief_gdp_cap')|%1]#!, на срок #v [ScriptContainer.MakeScope.ScriptValue('te_pa_relief_years')|0]#! г., как еженедельную статью бюджета. Выплаты идут в Средства компании. Пока линия действует, её типы зданий в штаб-квартире работают с пропускной способностью на #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_relief_lift')|%0]#! выше. Получено на данный момент: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_rl_paid')|0]#!. Линия прекращается досрочно, если «Выживание» перестаёт быть целью компании."
+ },
+ "te_pa_det_retrench_tt": {
+  "en": "#b Retrenchment#!\\nThe firm's goal is Survival, so it stops paying for what it can live without, one holding a quarter in this order: its press, its foundation, its laboratory, then its weakest concession. Each decays at its own rate while unpaid. It pays for them again once Survival is no longer its goal, or once a relief line lets it.",
+  "ru": "#b Сокращение расходов#!\\nЦель компании — «Выживание», поэтому она перестаёт платить за то, без чего может прожить: по одному владению в квартал в таком порядке: пресса, фонд, лаборатория, затем самая слабая концессия. Каждое слабеет в своём темпе, пока не оплачено. Платить за них она вновь начинает, когда «Выживание» перестаёт быть её целью или когда это позволяет линия помощи."
+ },
+ "te_pa_det_rights_pledge": {
+  "en": "The government's pledge: a legal basis in [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] for [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] within #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! months[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Reach')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]",
+  "ru": "Обязательство правительства: правовая основа в стране [ScriptContainer.MakeScope.Var('te_pa_r_rp_host').GetCountry.GetName] для области [ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState.GetName] в срок #v [ScriptContainer.GetVariableValue('te_pa_r_rp_left')|0]#! мес.[ScriptContainer.GetCustom('te_pa_rp_row_via')]. [Concept('concept_te_pa_reach','Охват')]: [ScriptContainer.GetCustom('te_pa_rp_row_word')]"
+ },
+ "te_pa_det_score_tt": {
+  "en": "Pressure times weight, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_goal_held_bonus')|0]#! more for the goal it already holds, and this turn's chance, at most #v [ScriptContainer.MakeScope.ScriptValue('te_pa_goal_chance')|0]#! either way. The highest score is its goal, if any is above 0.",
+  "ru": "Давление, умноженное на вес, плюс #v [ScriptContainer.MakeScope.ScriptValue('te_pa_goal_held_bonus')|0]#! за цель, которую компания уже держит, плюс случайность этого хода, не более #v [ScriptContainer.MakeScope.ScriptValue('te_pa_goal_chance')|0]#! в любую сторону. Наивысшая оценка определяет цель, если какая-либо выше 0."
+ },
+ "te_pa_det_seat": {
+  "en": "Seat: [ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetName]",
+  "ru": "Штаб-квартира: [ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetName]"
+ },
+ "te_pa_det_seat_none": {
+  "en": "Seat: None",
+  "ru": "Штаб-квартира: нет"
+ },
+ "te_pa_det_seat_tt": {
+  "en": "#b Seat#!\\nThe home state with the most levels of the firm's building types, chosen when it has no seat or its seat leaves the country; the capital while no state has them. Unrest here weighs on its Labor Peace.",
+  "ru": "#b Штаб-квартира#!\\nРодная область с наибольшим числом уровней типов зданий компании; выбирается, когда штаб-квартиры нет или она покидает страну; столица, пока их нет ни в одной области. Волнения здесь сказываются на её «Трудовом мире»."
+ },
+ "te_pa_det_share": {
+  "en": "Market Power: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_power_points')|0]#!",
+  "ru": "Рыночная власть: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_power_points')|0]#!"
+ },
+ "te_pa_det_share_tt": {
+  "en": "#b Market Power#!\\nAt its last turn, Hold #v [ScriptContainer.GetVariableValue('te_pa_r_hold')|%0]#! times Reach #v [ScriptContainer.GetVariableValue('te_pa_r_reach')|%0]#!. Hold: the #v [ScriptContainer.GetVariableValue('te_pa_r_own_levels')|0]#! levels it owns of the building types it runs, of #v [ScriptContainer.GetVariableValue('te_pa_r_mkt_levels')|0]#! in its market, less #v [ScriptContainer.GetVariableValue('te_pa_r_imp_share')|%0]#! imported. Reach, the largest of three: the import tariff on its good, #v [ScriptContainer.GetVariableValue('te_pa_r_reach_tariff')|%0]#!; its market's share of the world's supply, #v [ScriptContainer.GetVariableValue('te_pa_r_reach_world')|%0]#!; its trade advantage, #v [ScriptContainer.GetVariableValue('te_pa_r_reach_adv')|%0]#!.",
+  "ru": "#b Рыночная власть#!\\nПо итогам последнего хода: Доля #v [ScriptContainer.GetVariableValue('te_pa_r_hold')|%0]#! умножена на Охват #v [ScriptContainer.GetVariableValue('te_pa_r_reach')|%0]#!. Доля: #v [ScriptContainer.GetVariableValue('te_pa_r_own_levels')|0]#! уровней принадлежащих ей типов зданий, которыми она занимается, из #v [ScriptContainer.GetVariableValue('te_pa_r_mkt_levels')|0]#! на её рынке, за вычетом #v [ScriptContainer.GetVariableValue('te_pa_r_imp_share')|%0]#! импортируемых. Охват — наибольшее из трёх: импортная пошлина на её товар, #v [ScriptContainer.GetVariableValue('te_pa_r_reach_tariff')|%0]#!; доля её рынка в мировом предложении, #v [ScriptContainer.GetVariableValue('te_pa_r_reach_world')|%0]#!; её торговое преимущество, #v [ScriptContainer.GetVariableValue('te_pa_r_reach_adv')|%0]#!."
+ },
+ "te_pa_det_town": {
+  "en": "$te_pa_holding_town$: #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!, in [ScriptContainer.MakeScope.Var('te_pa_r_town_state').GetState.GetName][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' ), 'te_pa_det_town_harsh', 'te_pa_det_town_mild' )]",
+  "ru": "$te_pa_holding_town$: #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!, в области [ScriptContainer.MakeScope.Var('te_pa_r_town_state').GetState.GetName][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' ), 'te_pa_det_town_harsh', 'te_pa_det_town_mild' )]"
+ },
+ "te_pa_det_town_harsh": {
+  "en": ", harsh",
+  "ru": ", жёсткий"
+ },
+ "te_pa_det_town_mild": {
+  "en": ", mild",
+  "ru": ", мягкий"
+ },
+ "te_pa_det_weight_tt": {
+  "en": "How much the firm cares, from #v [ScriptContainer.MakeScope.ScriptValue('te_pa_weight_min')|1]#! to #v [ScriptContainer.MakeScope.ScriptValue('te_pa_weight_max')|1]#!: its executive's temperament and how the firm is doing.",
+  "ru": "Насколько компании это важно, от #v [ScriptContainer.MakeScope.ScriptValue('te_pa_weight_min')|1]#! до #v [ScriptContainer.MakeScope.ScriptValue('te_pa_weight_max')|1]#!: темперамент её руководителя и то, как идут дела компании."
+ },
+ "te_pa_ev_odds": {
+  "en": "If we began enacting it now, it would have #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_gen_pt_chance')|%0]#! to [Concept('concept_enactment_advance','$concept_enactment_advance_short|q$')] and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_gen_pt_stall')|%0]#! to [Concept('concept_enactment_stall','$concept_enactment_stall_short|q$')] at each checkpoint; companies ask for a law only once its chance to advance reaches #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pt_chance_min')|%0]#!, #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pt_margin_min_pts')|0]#! points above its chance to stall. [ROOT.GetCountry.GetCustom('te_pa_ev_opp_text')][ROOT.GetCountry.GetCustom('te_pa_pt_risk_text')]",
+  "ru": "Если бы мы начали принимать закон сейчас, на каждой контрольной точке шансы составили бы: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_gen_pt_chance')|%0]#! на [Concept('concept_enactment_advance','$concept_enactment_advance_short|q$')] и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_gen_pt_stall')|%0]#! на [Concept('concept_enactment_stall','$concept_enactment_stall_short|q$')]; компании просят о законе, лишь когда его шанс продвинуться достигает #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pt_chance_min')|%0]#!, на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pt_margin_min_pts')|0]#! пунктов выше шанса застопориться. [ROOT.GetCountry.GetCustom('te_pa_ev_opp_text')][ROOT.GetCountry.GetCustom('te_pa_pt_risk_text')]"
+ },
+ "te_pa_ex_why_1": {
+  "en": " (over the Trouble there)",
+  "ru": " (из-за проблем там)"
+ },
+ "te_pa_ex_why_2": {
+  "en": " (under a law against foreign property)",
+  "ru": " (из-за закона против иностранной собственности)"
+ },
+ "te_pa_ex_why_3": {
+  "en": " (its home and the government on poor terms)",
+  "ru": " (её родная страна и правительство в плохих отношениях)"
+ },
+ "te_pa_ex_why_4": {
+  "en": " (at the urging of a firm of the country's own)",
+  "ru": " (по настоянию компании самой страны)"
+ },
+ "te_pa_ex_why_5": {
+  "en": " (over what its privileges cost the country)",
+  "ru": " (из-за того, во что стране обходятся её привилегии)"
+ },
+ "te_pa_ex_why_note_1": {
+  "en": " It points to the concession's Trouble.",
+  "ru": " Она ссылается на проблемы концессии."
+ },
+ "te_pa_ex_why_note_2": {
+  "en": " It points to its own law against foreign property.",
+  "ru": " Она ссылается на собственный закон против иностранной собственности."
+ },
+ "te_pa_ex_why_note_3": {
+  "en": " It points to its poor relations with us.",
+  "ru": " Она ссылается на плохие отношения с нами."
+ },
+ "te_pa_ex_why_note_4": {
+  "en": " A firm of its own pressed for it.",
+  "ru": " Этого добивалась компания из этой же страны."
+ },
+ "te_pa_ex_why_note_5": {
+  "en": " It points to what the concession's privileges cost its treasury.",
+  "ru": " Она ссылается на то, во что привилегии концессии обходятся её казне."
+ },
+ "te_pa_firm_open_tt": {
+  "en": "Open the firm's page in the $te_pa_system_name$ window.",
+  "ru": "Открыть страницу компании в окне «$te_pa_system_name$»."
+ },
+ "te_pa_firm_view_tt": {
+  "en": "Open the page of [Company.GetNameNoFormatting], read-only: what its own government knows of it, as its tab shows",
+  "ru": "Открыть страницу компании [Company.GetNameNoFormatting] только для чтения: то, что знает о ней её собственное правительство, как показывает её вкладка"
+ },
+ "te_pa_fm_text_5": {
+  "en": "[GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] of [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] has asked its government to protect its concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName], [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName]. Its government answers in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months: it may back the firm, stand aside or order it out.",
+  "ru": "Компания [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] из страны [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] попросила своё правительство защитить её концессию в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName] (страна [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName]). Правительство ответит через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес.: оно может поддержать компанию, остаться в стороне или приказать ей уйти."
+ },
+ "te_pa_fm_text_6": {
+  "en": "[GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] of [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName], ordered out of its concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName], has asked [GetPlayer.MakeScope.Var('te_pa_fm_prot').GetCountry.GetName] to take it under its flag, and was accepted. [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] answers in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months.",
+  "ru": "Компания [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] из страны [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName], которой приказали покинуть концессию в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName], попросила страну [GetPlayer.MakeScope.Var('te_pa_fm_prot').GetCountry.GetName] принять её под свой флаг, и её просьба принята. Страна [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] ответит через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес."
+ },
+ "te_pa_fm_text_6_home": {
+  "en": "[GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName], which we ordered out of its concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName], has asked [GetPlayer.MakeScope.Var('te_pa_fm_prot').GetCountry.GetName] to take it under its flag, and was accepted. We answer in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months: back the firm after all, pay it to give the concession up, or let the concession go.",
+  "ru": "Компания [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName], которой мы приказали покинуть концессию в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName], попросила страну [GetPlayer.MakeScope.Var('te_pa_fm_prot').GetCountry.GetName] принять её под свой флаг, и её просьба принята. Мы ответим через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес.: всё же поддержать компанию, заплатить ей за отказ от концессии или отпустить концессию."
+ },
+ "te_pa_fm_text_6_prot": {
+  "en": "We have agreed to take the concession of [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] of [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName] under our flag. [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] answers in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months; if it lets the concession go, it passes to us.",
+  "ru": "Мы согласились принять под свой флаг концессию компании [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] из страны [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. Страна [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] ответит через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес.; если она отпустит концессию, та перейдёт к нам."
+ },
+ "te_pa_fm_text_7": {
+  "en": "The government of [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName] has declared it will expel [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] of [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] from its concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. It decides in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months whether to carry it out.",
+  "ru": "Правительство страны [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName] объявило, что выдворит компанию [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] (страна [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName]) с её концессии в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. Оно решит через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес., приводить ли это в исполнение."
+ },
+ "te_pa_fm_text_7_home": {
+  "en": "The government of [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName] has declared it will expel [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] from its concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. It decides in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months whether to carry it out; the firm may ask us for protection meanwhile.",
+  "ru": "Правительство страны [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName] объявило, что выдворит компанию [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] с её концессии в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. Оно решит через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес., приводить ли это в исполнение; тем временем компания может просить нас о защите."
+ },
+ "te_pa_fm_text_7_host": {
+  "en": "We have declared we will expel [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] of [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] from its concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. We decide in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months whether to carry it out.",
+  "ru": "Мы объявили, что выдворим компанию [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] (страна [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName]) с её концессии в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. Мы решим через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес., приводить ли это в исполнение."
+ },
+ "te_pa_fm_text_8": {
+  "en": "[GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] of [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] has asked its government to obtain investment rights in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName], to open a concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] answers in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months.",
+  "ru": "Компания [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] из страны [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] попросила своё правительство добиться прав на инвестиции в стране [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName], чтобы открыть концессию в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. Страна [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] ответит через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес."
+ },
+ "te_pa_fm_text_8_grantor": {
+  "en": "[GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] of [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] has asked its government to obtain investment rights from us for [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName], our subject, to open a concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] answers in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months; if it takes the petition up, it pledges to obtain an investment rights treaty with us, or another basis, within #v [GetPlayer.MakeScope.ScriptValue('te_pa_rp_years')|0]#! years.",
+  "ru": "Компания [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] из страны [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] попросила своё правительство добиться у нас прав на инвестиции для страны [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName], нашего зависимого государства, чтобы открыть концессию в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. Страна [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] ответит через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес.; если она примет петицию, она обязуется добиться с нами договора о правах на инвестиции или иной основы в срок #v [GetPlayer.MakeScope.ScriptValue('te_pa_rp_years')|0]#! г."
+ },
+ "te_pa_fm_text_8_host": {
+  "en": "[GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] of [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] has asked its government to obtain investment rights in our country, to open a concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] answers in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months; if it takes the petition up, it pledges to obtain an investment rights treaty with us, or another basis, within #v [GetPlayer.MakeScope.ScriptValue('te_pa_rp_years')|0]#! years.",
+  "ru": "Компания [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] из страны [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] попросила своё правительство добиться прав на инвестиции в нашей стране, чтобы открыть концессию в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. Страна [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] ответит через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес.; если она примет петицию, она обязуется добиться с нами договора о правах на инвестиции или иной основы в срок #v [GetPlayer.MakeScope.ScriptValue('te_pa_rp_years')|0]#! г."
+ },
+ "te_pa_fm_text_8_host_via": {
+  "en": "[GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] of [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] has asked its government to obtain investment rights in our country, to open a concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. Our overlord [GetPlayer.MakeScope.Var('te_pa_fm_prot').GetCountry.GetName] grants them for us, so the treaty would be with [GetPlayer.MakeScope.Var('te_pa_fm_prot').GetCountry.GetName]. [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] answers in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months.",
+  "ru": "Компания [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] из страны [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] попросила своё правительство добиться прав на инвестиции в нашей стране, чтобы открыть концессию в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. Наш сюзерен, страна [GetPlayer.MakeScope.Var('te_pa_fm_prot').GetCountry.GetName], предоставляет их за нас, поэтому договор был бы со страной [GetPlayer.MakeScope.Var('te_pa_fm_prot').GetCountry.GetName]. Страна [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] ответит через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес."
+ },
+ "te_pa_fm_text_8_via": {
+  "en": "[GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] of [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] has asked its government to obtain investment rights in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName], which its overlord [GetPlayer.MakeScope.Var('te_pa_fm_prot').GetCountry.GetName] grants, to open a concession in [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] answers in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! months.",
+  "ru": "Компания [GetPlayer.MakeScope.Var('te_pa_fm_firm').GetCompany.GetName] из страны [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] попросила своё правительство добиться прав на инвестиции в стране [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetOwner.GetName], которые предоставляет её сюзерен — страна [GetPlayer.MakeScope.Var('te_pa_fm_prot').GetCountry.GetName], чтобы открыть концессию в области [GetPlayer.MakeScope.Var('te_pa_fm_state').GetState.GetName]. Страна [GetPlayer.MakeScope.Var('te_pa_fm_home').GetCountry.GetName] ответит через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_fm_months')|0]#! мес."
+ },
+ "te_pa_found_desc": {
+  "en": "A firm's foundation pays for schools and clinics in this state. Its strength sets how much they do, and it decays once its founder stops paying.",
+  "ru": "Фонд компании оплачивает школы и клиники в этой области. Его сила определяет, как много они делают, и он слабеет, как только основатель перестаёт платить."
+ },
+ "te_pa_fv_affords_tt": {
+  "en": "It holds the [concept_te_pa_favor] this asks",
+  "ru": "Она располагает [Concept('concept_te_pa_favor','расположением')], которое для этого требуется"
+ },
+ "te_pa_fv_against_tt": {
+  "en": "It is against the law being enacted, or its cartel is threatened by it",
+  "ru": "Она против принимаемого закона, или он угрожает её картелю"
+ },
+ "te_pa_fv_back_already_tt": {
+  "en": "It does not back this law at our request already",
+  "ru": "Она ещё не поддерживает этот закон по нашей просьбе"
  },
  "te_pa_fv_back_btn": {
   "en": "Back This Law",
   "ru": "Поддержать закон"
  },
+ "te_pa_fv_back_btn_tt": {
+  "en": "#b $te_pa_fv_back_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_back')|0]#! [concept_te_pa_favor]#!\\nThe firm holds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "ru": "#b $te_pa_fv_back_btn$: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_price_back')|0]#! ед. [Concept('concept_te_pa_favor','расположения')]#!\\nУ компании #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_fv')|0]#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_fv_back_down_tt": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] stands down on the law being enacted: no stall and no money against it for this enactment.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] сворачивает кампанию по принимаемому закону: ни торможения, ни денег против него на время этого принятия."
+ },
+ "te_pa_fv_back_money_tt": {
+  "en": "It puts a full spend of its own campaign money, @money!#v [SCOPE.ScriptValue('te_pa_fv_act_cm_amount')|K]#!, behind the law, to the groups or the party that stand best for it. Nothing goes to the treasury.",
+  "ru": "Она вкладывает полную сумму своих денег на кампании, @money!#v [SCOPE.ScriptValue('te_pa_fv_act_cm_amount')|K]#!, в поддержку закона, отдавая их группам или партии, которые лучше всего за него выступают. В казну ничего не поступает."
+ },
+ "te_pa_fv_back_no_money_funds_tt": {
+  "en": "No money: its Funds cannot cover a full spend.",
+  "ru": "Денег нет: её Средств не хватает на полную сумму."
+ },
+ "te_pa_fv_back_no_money_law_tt": {
+  "en": "No money: under [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName] its money could go only in secret, which its cautious executive will not risk for us.",
+  "ru": "Денег нет: при законе [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName] её деньги могли бы идти только тайно, а на такой риск её осторожный руководитель ради нас не пойдёт."
+ },
+ "te_pa_fv_back_no_money_owned_tt": {
+  "en": "No money: under [GetPlayer.GetActiveLawFromGroup('lawgroup_economic_system').GetName] it keeps no money of its own.",
+  "ru": "Денег нет: при законе [GetPlayer.GetActiveLawFromGroup('lawgroup_economic_system').GetName] у неё нет собственных денег."
+ },
+ "te_pa_fv_back_no_money_room_tt": {
+  "en": "No money: under [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName] its room to give openly is used up, and its cautious executive will not give more in secret.",
+  "ru": "Денег нет: при законе [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName] её возможности отдавать открыто исчерпаны, а её осторожный руководитель не станет отдавать больше тайно."
+ },
+ "te_pa_fv_back_no_speed_tt": {
+  "en": "No speed: a firm has sped this law within the last year.",
+  "ru": "Ускорения нет: какая-то компания уже ускоряла этот закон в течение последнего года."
+ },
+ "te_pa_fv_back_nothing_tt": {
+  "en": "Backing the law would do something: its money can go, or its speed, or it would oppose the law",
+  "ru": "Поддержка закона что-то изменила бы: могут пойти её деньги, или её ускорение, или она выступила бы против закона"
+ },
+ "te_pa_fv_back_pledge_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_back')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName] when the pledge is kept: its #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_pledge_years')|0]#! years out with the concession still its own, or our acting for it if it is lost meanwhile. That is twice the base of #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_back')|0]#!, since the firm asked. Broken, [concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_back')|0]#! у компании [SCOPE.sCompany('te_pa_mv_firm').GetName], когда обязательство выполнено: за её #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_pledge_years')|0]#! г., в течение которых концессия остаётся при ней, или за наши действия в её интересах, если концессия будет потеряна за это время. Это вдвое больше базового значения #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_back')|0]#!, поскольку компания просила. При нарушении: [concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!."
+ },
+ "te_pa_fv_back_speed_tt": {
+  "en": "It speeds the law toward its next checkpoint now, at no cost to itself.",
+  "ru": "Она ускоряет закон до следующей контрольной точки прямо сейчас, без затрат для себя."
+ },
+ "te_pa_fv_back_t_against_1_tt": {
+  "en": "It is against the law: #v +200%#!",
+  "ru": "Она против закона: #v +200%#!"
+ },
+ "te_pa_fv_back_t_against_2_tt": {
+  "en": "It is strongly against the law: #v +300%#!",
+  "ru": "Она решительно против закона: #v +300%#!"
+ },
+ "te_pa_fv_back_t_base_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_back_base')|0]#! for a law it is for, more the less it likes the law",
+  "ru": "Цена: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_back_base')|0]#! за закон, который она поддерживает, тем больше, чем меньше он ей нравится"
+ },
+ "te_pa_fv_back_t_cartel_tt": {
+  "en": "The law would outlaw its cartel or take its monopoly charter, which it would defend whatever its stance: priced as strongly against it, #v +300%#!",
+  "ru": "Закон лишил бы её картель законности или отнял бы её монопольную хартию, которые она защищала бы при любом отношении: цена как при решительном противодействии, #v +300%#!"
+ },
+ "te_pa_fv_back_t_neutral_tt": {
+  "en": "It takes no side on the law: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_back_neutral')|+=%0]#!",
+  "ru": "Она не занимает стороны в этом законе: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_back_neutral')|+=%0]#!"
+ },
+ "te_pa_fv_broken_act_tt": {
+  "en": "Ending the line breaks the rescue's pledge: [SCOPE.sCompany('te_pa_act_firm').GetName]'s [concept_te_pa_favor] with us falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!, never below 0.",
+  "ru": "Прекращение линии нарушает обязательство по спасению: [concept_te_pa_favor|l] компании [SCOPE.sCompany('te_pa_act_firm').GetName] к нам падает на #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!, но не ниже 0."
+ },
+ "te_pa_fv_broken_tt": {
+  "en": "[concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#! with the firm, never below 0: a pledge to it broken.",
+  "ru": "[concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#! у компании, но не ниже 0: обязательство перед ней нарушено."
+ },
+ "te_pa_fv_cap_tt": {
+  "en": "The terms come to more than [concept_te_pa_favor] can hold, so the price is held to its most: #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_max')|0]#!",
+  "ru": "Условия требуют больше, чем способно вместить [concept_te_pa_favor|l], поэтому цена ограничена максимумом: #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_max')|0]#!"
+ },
+ "te_pa_fv_card_back": {
+  "en": "Backs the law being enacted at our request",
+  "ru": "Поддерживает принимаемый закон по нашей просьбе"
+ },
+ "te_pa_fv_card_back_tt": {
+  "en": "#b Back This Law#!\\nAt our request it stood down on the law, sped it and put its campaign money behind it, for this enactment.",
+  "ru": "#b Поддержать закон#!\\nПо нашей просьбе она свернула кампанию по закону, ускорила его и поставила за него свои деньги на кампании на время этого принятия."
+ },
+ "te_pa_fv_card_down": {
+  "en": "Stood down on the law being enacted",
+  "ru": "Свернула кампанию по принимаемому закону"
+ },
+ "te_pa_fv_card_down_tt": {
+  "en": "#b Stand Down#!\\nAt our request it neither stalls the law being enacted nor puts money against it, for this enactment.",
+  "ru": "#b Свернуть#!\\nПо нашей просьбе она не тормозит принимаемый закон и не тратит деньги против него на время этого принятия."
+ },
+ "te_pa_fv_card_eased": {
+  "en": "Its cartel eased: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_ease_left')|0]#! months left",
+  "ru": "Её картель смягчён: осталось #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_ease_left')|0]#! мес."
+ },
+ "te_pa_fv_card_eased_tt": {
+  "en": "#b Ease the Cartel#!\\nAt our request its cartel restricts no supply until its term is out, or the cartel goes.",
+  "ru": "#b Смягчить картель#!\\nПо нашей просьбе её картель не ограничивает предложение, пока не истечёт срок или картель не исчезнет."
+ },
+ "te_pa_fv_card_inv": {
+  "en": "Invests in [ScriptContainer.MakeScope.Var('te_pa_r_fv_inv_state').GetState.GetName] at our request: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_inv_left')|0]#! months left",
+  "ru": "Вкладывается в область [ScriptContainer.MakeScope.Var('te_pa_r_fv_inv_state').GetState.GetName] по нашей просьбе: осталось #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_inv_left')|0]#! мес."
+ },
+ "te_pa_fv_card_inv_tt": {
+  "en": "#b Invest Here#!\\nAt our request the investors who choose what to build weigh its building types in that state as they would in a state where it holds a concession, until its term is out, the state leaves our country or our firms come to keep no money of their own.",
+  "ru": "#b Вложиться здесь#!\\nПо нашей просьбе инвесторы, выбирающие, что строить, оценивают её типы зданий в этой области так, как в области, где у неё есть концессия, пока не истечёт срок, область не покинет нашу страну или наши компании не перестанут держать собственные деньги."
+ },
+ "te_pa_fv_card_leave": {
+  "en": "Leaves its rivals be: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_leave_left')|0]#! months left",
+  "ru": "Не трогает соперников: осталось #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_leave_left')|0]#! мес."
+ },
+ "te_pa_fv_card_leave_tt": {
+  "en": "#b Leave Them Be#!\\nAt our request it presses none of its rivals' holdings until its term is out.",
+  "ru": "#b Не трогать#!\\nПо нашей просьбе она не давит на владения соперников, пока не истечёт срок."
+ },
+ "te_pa_fv_card_peace": {
+  "en": "Keeps the peace at its works at our request: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_peace_left')|0]#! months left",
+  "ru": "Сохраняет мир на своих предприятиях по нашей просьбе: осталось #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_peace_left')|0]#! мес."
+ },
+ "te_pa_fv_card_peace_tt": {
+  "en": "#b Keep the Peace#!\\nAt our request it breaks no strike, openly or in secret, and founds no harsh company town nor turns its town harsh, until its term is out or our firms come to keep no money of their own.",
+  "ru": "#b Сохранить мир#!\\nПо нашей просьбе она не ломает забастовок ни открыто, ни тайно, не основывает жёсткий посёлок компании и не делает жёстким свой посёлок, пока не истечёт срок или наши компании не перестанут держать собственные деньги."
+ },
  "te_pa_fv_card_sub": {
   "en": "Favors",
   "ru": "Расположение"
+ },
+ "te_pa_fv_charter_again_tt": {
+  "en": "No [concept_te_pa_favor]: the firm has counted a charter in our favor within the last #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! years.",
+  "ru": "[concept_te_pa_favor]: нет. Компания уже засчитывала хартию в нашу пользу за последние #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! г."
+ },
+ "te_pa_fv_charter_asked_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_charter')|0]#! with the firm: twice the #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_charter')|0]#! a charter granted unasked earns it.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_charter')|0]#! у компании: вдвое больше, чем #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_charter')|0]#!, которые приносит ей хартия, выданная без просьбы."
+ },
+ "te_pa_fv_charter_unasked_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_charter')|0]#! with the firm. Granted at its own petition, the same charter earns twice as much.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_charter')|0]#! у компании. Если хартия выдана по её собственной петиции, она приносит вдвое больше."
+ },
+ "te_pa_fv_cm_risk_tt": {
+  "en": "#R Risk:#! part of this money goes in secret. If it is ever exposed, the scandal is ours as well as the firm's: our [concept_legitimacy] falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_k_scandal_limits')|0]#! for five years, by #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_k_scandal_public')|0]#! where the money was given under $law_publicly_funded_elections$.",
+  "ru": "#R Риск:#! часть этих денег идёт тайно. Если это когда-нибудь вскроется, скандал станет нашим, а не только компании: наша [concept_legitimacy|l] упадёт на #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_k_scandal_limits')|0]#! на пять лет, а там, где деньги были отданы при законе $law_publicly_funded_elections$, — на #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_k_scandal_public')|0]#!."
+ },
+ "te_pa_fv_cm_t_secret_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName] #v [SCOPE.ScriptValue('te_pa_fv_act_cm_secret')|%0]#! of its campaign money would go in secret, a risk it takes for us, priced at that share: #v [SCOPE.ScriptValue('te_pa_fv_act_cm_secret')|+=%0]#!",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName] #v [SCOPE.ScriptValue('te_pa_fv_act_cm_secret')|%0]#! её денег на кампании пошло бы тайно — риск, на который она идёт ради нас, оценивается по этой доле: #v [SCOPE.ScriptValue('te_pa_fv_act_cm_secret')|+=%0]#!"
+ },
+ "te_pa_fv_down_already_tt": {
+  "en": "It has not stood down on this law already",
+  "ru": "Она ещё не сворачивала кампанию по этому закону"
  },
  "te_pa_fv_down_btn": {
   "en": "Stand Down",
   "ru": "Свернуть"
  },
+ "te_pa_fv_down_does_tt": {
+  "en": "For the rest of this enactment, [SCOPE.sCompany('te_pa_act_firm').GetName] stalls the law no more and puts no money against it.",
+  "ru": "До конца этого принятия компания [SCOPE.sCompany('te_pa_act_firm').GetName] больше не тормозит закон и не тратит деньги против него."
+ },
+ "te_pa_fv_down_t_base_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_down_base')|0]#! for each point of its stance against the law",
+  "ru": "Цена: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_down_base')|0]#! за каждый пункт её неприятия закона"
+ },
+ "te_pa_fv_down_t_cartel_tt": {
+  "en": "The law would outlaw its cartel or take its monopoly charter, which it would defend whatever its stance: priced as strongly against it, two points",
+  "ru": "Закон лишил бы её картель законности или отнял бы её монопольную хартию, которые она защищала бы при любом отношении: цена как при сильном противодействии, два пункта"
+ },
  "te_pa_fv_ease_btn": {
   "en": "Ease the Cartel",
   "ru": "Ослабить картель"
+ },
+ "te_pa_fv_ease_does_tt": {
+  "en": "Until #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_years')|0]#! years from now, [SCOPE.sCompany('te_pa_act_firm').GetName]'s cartel restricts no supply, from the next quarter's refresh on: its modifier is applied at nothing, and its Funds take no rents beyond the plain rate. The cartel, its strength and its upkeep stand. It ends early, with no refund, if the cartel goes.",
+  "ru": "В течение #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_years')|0]#! г. с этого момента картель компании [SCOPE.sCompany('te_pa_act_firm').GetName] не ограничивает предложение, начиная с обновления следующего квартала: его модификатор применяется с нулевым значением, а её Средства не получают рент сверх обычной ставки. Картель, его сила и содержание остаются. Прекращается досрочно, без возврата, если картель исчезает."
+ },
+ "te_pa_fv_ease_t_base_tt": {
+  "en": "Price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_base')|0]#!, and its cartel's strength of #v [SCOPE.ScriptValue('te_pa_fv_act_ease_strength')|0]#! over #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_strength_div')|1]#!",
+  "ru": "Цена: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_base')|0]#!, плюс сила её картеля #v [SCOPE.ScriptValue('te_pa_fv_act_ease_strength')|0]#! при делителе #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_strength_div')|1]#!"
+ },
+ "te_pa_fv_ease_t_charter_tt": {
+  "en": "It holds a monopoly charter, a right we granted: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_charter')|+=%0]#! more",
+  "ru": "У неё есть монопольная хартия — право, которое выдали мы: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_charter')|+=%0]#! больше"
+ },
+ "te_pa_fv_ease_t_dirigiste_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] its cartel is priced as lawful whatever posture we give it, since ours is the choice of whom to favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_lawful')|+=%0]#!",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] её картель оценивается как законный при любой позиции, которую мы ей дадим, поскольку нам решать, кого поощрять: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_lawful')|+=%0]#!"
+ },
+ "te_pa_fv_ease_t_goal_tt": {
+  "en": "Its goal is $te_pa_goal_5$ or $te_pa_goal_2$, which a free market works against: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_goal')|+=%0]#!",
+  "ru": "Её цель — «$te_pa_goal_5$» или «$te_pa_goal_2$», чему свободный рынок мешает: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_goal')|+=%0]#!"
+ },
+ "te_pa_fv_ease_t_lawful_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] its cartel is lawful, a right it gives up: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_lawful')|+=%0]#!",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] её картель законен — право, от которого она отказывается: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_lawful')|+=%0]#!"
+ },
+ "te_pa_fv_ease_t_unlawful_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] its cartel is unlawful, and we could sue it instead: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_unlawful')|+=%0]#!",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] её картель незаконен, и мы могли бы вместо этого подать на него в суд: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_ease_unlawful')|+=%0]#!"
+ },
+ "te_pa_fv_eased_already_tt": {
+  "en": "Its cartel is not eased already",
+  "ru": "Её картель ещё не смягчён"
+ },
+ "te_pa_fv_enacting_tt": {
+  "en": "We are enacting a law the firms take sides on",
+  "ru": "Мы принимаем закон, по которому компании занимают стороны"
  },
  "te_pa_fv_gov_btn": {
   "en": "Back the Groups in Government",
   "ru": "Поддержать группы в правительстве"
  },
+ "te_pa_fv_gov_does_ig_tt": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] spends @money!#v [SCOPE.ScriptValue('te_pa_fv_act_cm_amount')|K]#! of its own money: the [SCOPE.gsInterestGroup('te_pa_cm_ig').GetName] gain political strength.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] тратит @money!#v [SCOPE.ScriptValue('te_pa_fv_act_cm_amount')|K]#! собственных денег: группа интересов [SCOPE.gsInterestGroup('te_pa_cm_ig').GetName] набирает политическую силу."
+ },
+ "te_pa_fv_gov_does_party_tt": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] spends @money!#v [SCOPE.ScriptValue('te_pa_fv_act_cm_amount')|K]#! of its own money: the [SCOPE.sParty('te_pa_cm_party').GetName] gain momentum.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] тратит @money!#v [SCOPE.ScriptValue('te_pa_fv_act_cm_amount')|K]#! собственных денег: [SCOPE.sParty('te_pa_cm_party').GetName] набирает обороты."
+ },
+ "te_pa_fv_gov_funds_tt": {
+  "en": "Its Funds cover a full spend of its campaign money",
+  "ru": "Её Средств хватает на полную сумму денег на кампании"
+ },
+ "te_pa_fv_gov_money_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName] it can give some of its campaign money: its executive will not give it all in secret",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName] она может отдать часть своих денег на кампании: её руководитель не станет отдавать всё тайно"
+ },
+ "te_pa_fv_gov_no_treasury_tt": {
+  "en": "None of it goes to the treasury.",
+  "ru": "Ничего из этого не поступает в казну."
+ },
+ "te_pa_fv_gov_room_tt": {
+  "en": "It has money it can give: room left under [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName] to give openly, or an executive bold enough to give past it in secret",
+  "ru": "У неё есть деньги, которые она может отдать: остаётся место при законе [GetPlayer.GetActiveLawFromGroup('lawgroup_electoral_finance').GetName], чтобы отдавать открыто, или руководитель достаточно смел, чтобы отдавать сверх этого тайно"
+ },
+ "te_pa_fv_gov_t_hostile_tt": {
+  "en": "The largest group in government is hostile to business: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_gov_hostile')|+=%0]#!",
+  "ru": "Крупнейшая группа в правительстве враждебна бизнесу: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_gov_hostile')|+=%0]#!"
+ },
+ "te_pa_fv_gov_wait_tt": {
+  "en": "A year has passed since it last backed the groups in government at our request",
+  "ru": "Прошёл год с тех пор, как она последний раз поддерживала группы в правительстве по нашей просьбе"
+ },
+ "te_pa_fv_hostile_act_tt": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName]'s [concept_te_pa_favor] with us falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_hostile')|0]#!, never below 0.",
+  "ru": "[concept_te_pa_favor|l] компании [SCOPE.sCompany('te_pa_act_firm').GetName] к нам падает на #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_hostile')|0]#!, но не ниже 0."
+ },
+ "te_pa_fv_hostile_tt": {
+  "en": "[concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_hostile')|0]#! with the firm, never below 0.",
+  "ru": "[concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_hostile')|0]#! у компании, но не ниже 0."
+ },
+ "te_pa_fv_inv_already_tt": {
+  "en": "Its investment leans to no state at our request already",
+  "ru": "Её инвестиции уже не склоняются ни к какой области по нашей просьбе"
+ },
  "te_pa_fv_inv_btn": {
   "en": "Invest Here",
   "ru": "Вложиться здесь"
+ },
+ "te_pa_fv_inv_btn_tt": {
+  "en": "#b $te_pa_fv_inv_btn$#!\\n[ScriptContainer.MakeScope.Var('te_pa_ih_firm').GetCompany.GetName] holds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_line_fv')|0]#! [concept_te_pa_favor] with us.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]",
+  "ru": "#b $te_pa_fv_inv_btn$#!\\nУ компании [ScriptContainer.MakeScope.Var('te_pa_ih_firm').GetCompany.GetName] у нас #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_line_fv')|0]#! ед. [Concept('concept_te_pa_favor','расположения')].\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_fv_inv_could_tt": {
+  "en": "It can build one of its building types here now",
+  "ru": "Сейчас она может построить здесь один из своих типов зданий"
+ },
+ "te_pa_fv_inv_does_tt": {
+  "en": "For #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_years')|0]#! years, [SCOPE.sCompany('te_pa_act_firm').GetName]'s investment leans to [SCOPE.sState('te_pa_fv_inv_st').GetName], from the state's next monthly refresh on: the investors who choose what to build weigh its building types there as they would in a state where it holds a concession. It ends early, with no refund, if the state leaves our country or our firms come to keep no money of their own.",
+  "ru": "На срок #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_years')|0]#! г. инвестиции компании [SCOPE.sCompany('te_pa_act_firm').GetName] склоняются к области [SCOPE.sState('te_pa_fv_inv_st').GetName], начиная с очередного ежемесячного обновления области: инвесторы, выбирающие, что строить, оценивают её типы зданий там так, как в области, где у неё есть концессия. Прекращается досрочно, без возврата, если область покидает нашу страну или наши компании перестают держать собственные деньги."
+ },
+ "te_pa_fv_inv_list_does_tt": {
+  "en": "Our firms that could build one of their building types here now are listed, each with its [concept_te_pa_favor] and its own button.",
+  "ru": "Перечислены наши компании, которые сейчас могут построить здесь один из своих типов зданий, каждая со своим [Concept('concept_te_pa_favor','расположением')] и своей кнопкой."
+ },
+ "te_pa_fv_inv_state_ours_tt": {
+  "en": "The state is ours",
+  "ru": "Область принадлежит нам"
+ },
+ "te_pa_fv_inv_t_bare_tt": {
+  "en": "The state has none of its building types and none of the resources they stand on, so it would break new ground for us: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_bare')|+=%0]#!",
+  "ru": "В области нет ни одного из её типов зданий и ресурсов, на которых они стоят, поэтому для нас это было бы освоением новых земель: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_bare')|+=%0]#!"
+ },
+ "te_pa_fv_inv_t_dirigiste_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] the state already chooses whom to favor, so little is given up: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_directed')|+=%0]#!",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_antitrust').GetName] государство и так выбирает, кого поощрять, поэтому отдаётся мало: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_directed')|+=%0]#!"
+ },
+ "te_pa_fv_inv_t_interv_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_economic_system').GetName] the state already directs investment, so little is given up: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_directed')|+=%0]#!",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_economic_system').GetName] государство и так направляет инвестиции, поэтому отдаётся мало: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_directed')|+=%0]#!"
+ },
+ "te_pa_fv_inv_t_laissez_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_economic_system').GetName] the state directs no investment, so the firm gives up its own choice: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_laissez')|+=%0]#!",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_economic_system').GetName] государство не направляет инвестиции, поэтому компания отказывается от собственного выбора: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_laissez')|+=%0]#!"
+ },
+ "te_pa_fv_least_tt": {
+  "en": "Under our laws the price would round to no [concept_te_pa_favor] at all, so it is held to its least: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_price_least')|0]#!",
+  "ru": "При наших законах цена округлилась бы до нуля [Concept('concept_te_pa_favor','расположения')], поэтому она держится на минимуме: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_price_least')|0]#!"
+ },
+ "te_pa_fv_leave_already_tt": {
+  "en": "It has not been asked to leave its rivals be already",
+  "ru": "Её ещё не просили не трогать соперников"
+ },
+ "te_pa_fv_leave_bold_tt": {
+  "en": "Its executive is bold enough to press a rival: Boldness #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_bold_min')|1]#! or more, a cautious one presses none",
+  "ru": "Её руководитель достаточно смел, чтобы давить на соперника: смелость #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_bold_min')|1]#! или выше, осторожный ни на кого не давит"
  },
  "te_pa_fv_leave_btn": {
   "en": "Leave Them Be",
   "ru": "Не трогать"
  },
+ "te_pa_fv_leave_does_tt": {
+  "en": "For #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_leave_years')|0]#! years, [SCOPE.sCompany('te_pa_act_firm').GetName] presses none of its rivals' holdings. The pressure it has already laid stands and fades as before.",
+  "ru": "На срок #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_leave_years')|0]#! г. компания [SCOPE.sCompany('te_pa_act_firm').GetName] не давит на владения своих соперников. Уже оказанное давление сохраняется и спадает как прежде."
+ },
+ "te_pa_fv_leave_t_goal_tt": {
+  "en": "Its goal is $te_pa_goal_5$, the one goal that raises this price: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_leave_goal')|+=%0]#!",
+  "ru": "Её цель — «$te_pa_goal_5$», единственная цель, повышающая эту цену: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_leave_goal')|+=%0]#!"
+ },
+ "te_pa_fv_leave_verb_tt": {
+  "en": "It has a move against a rival: it seeks $te_pa_goal_1$, $te_pa_goal_2$, $te_pa_goal_4$, $te_pa_goal_5$ or $te_pa_goal_7$, or holds a press and a strong stance on the law or petition before us",
+  "ru": "У неё есть ход против соперника: она стремится к «$te_pa_goal_1$», «$te_pa_goal_2$», «$te_pa_goal_4$», «$te_pa_goal_5$» или «$te_pa_goal_7$», либо у неё есть пресса и сильное отношение к закону или петиции, стоящим перед нами"
+ },
+ "te_pa_fv_owned_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_economic_system').GetName] our firms keep no money of their own",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_economic_system').GetName] у наших компаний нет собственных денег"
+ },
+ "te_pa_fv_pay_back_tt": {
+  "en": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_back')|0]#! of its #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)",
+  "ru": "$te_pa_fv_pay_tt$ (#v [SCOPE.ScriptValue('te_pa_fv_act_price_back')|0]#! из её #v [SCOPE.ScriptValue('te_pa_fv_act_fv')|0]#!)"
+ },
  "te_pa_fv_pay_tt": {
   "en": "It spends the [concept_te_pa_favor] this asks.",
   "ru": "Компания тратит [concept_te_pa_favor|l], которое требует это действие."
  },
+ "te_pa_fv_peace_already_tt": {
+  "en": "It keeps no peace at our request already",
+  "ru": "Она уже не сохраняет мир по нашей просьбе"
+ },
  "te_pa_fv_peace_btn": {
   "en": "Keep the Peace",
   "ru": "Сохранить мир"
+ },
+ "te_pa_fv_peace_does_tt": {
+  "en": "For #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_years')|0]#! years, [SCOPE.sCompany('te_pa_act_firm').GetName] breaks no strike, openly or in secret, and founds no harsh company town nor turns its town harsh. A harsh town it already holds stands. While it seeks [concept_te_pa_goal_labor], its own turn pays for its workers' welfare where it would have broken their strike, if its Funds allow. It ends early, with no refund, if our firms come to keep no money of their own.",
+  "ru": "На срок #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_years')|0]#! г. компания [SCOPE.sCompany('te_pa_act_firm').GetName] не ломает забастовок ни открыто, ни тайно, не основывает жёсткий посёлок компании и не делает жёстким свой посёлок. Уже имеющийся жёсткий посёлок остаётся. Пока она стремится к [Concept('concept_te_pa_goal_labor','трудовому миру')], её ход оплачивает благосостояние работников там, где она сломала бы их забастовку, если позволяют Средства. Прекращается досрочно, без возврата, если наши компании перестают держать собственные деньги."
+ },
+ "te_pa_fv_peace_funds_tt": {
+  "en": "Its Funds hold a year's welfare at its works",
+  "ru": "Её Средства покрывают годовое благосостояние на её предприятиях"
+ },
+ "te_pa_fv_peace_law_tt": {
+  "en": "A firm can break a strike under [GetPlayer.GetActiveLawFromGroup('lawgroup_labour_associations').GetName]: under $law_corporatized_unions$ or $law_factory_councils$ none can, so there is nothing to give up",
+  "ru": "Компания может сломать забастовку при законе [GetPlayer.GetActiveLawFromGroup('lawgroup_labour_associations').GetName]: при законах $law_corporatized_unions$ или $law_factory_councils$ не может никакая, так что отказываться не от чего"
+ },
+ "te_pa_fv_peace_t_court_tt": {
+  "en": "A court bars it from hiring men to break a strike for now, so little is given up: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_forbidden')|+=%0]#!",
+  "ru": "Суд пока запрещает ей нанимать людей для слома забастовок, поэтому отдаётся мало: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_forbidden')|+=%0]#!"
+ },
+ "te_pa_fv_peace_t_open_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_labour_associations').GetName] breaking a strike is lawful and open, a right it gives up: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_lawful')|+=%0]#!",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_labour_associations').GetName] слом забастовок законен и открыт — право, от которого она отказывается: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_lawful')|+=%0]#!"
+ },
+ "te_pa_fv_peace_t_patern_tt": {
+  "en": "Its [concept_executive] sets little store by Paternalism, so it gives up what it believes in: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_patern')|+=%0]#!",
+  "ru": "Её [concept_executive|l] мало ценит Патернализм, поэтому она отказывается от того, во что верит: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_patern')|+=%0]#!"
+ },
+ "te_pa_fv_peace_t_secret_tt": {
+  "en": "Under [GetPlayer.GetActiveLawFromGroup('lawgroup_labour_associations').GetName] breaking a strike is unlawful and done only in secret, so little is given up: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_forbidden')|+=%0]#!",
+  "ru": "При законе [GetPlayer.GetActiveLawFromGroup('lawgroup_labour_associations').GetName] слом забастовок незаконен и совершается лишь тайно, поэтому отдаётся мало: #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_peace_forbidden')|+=%0]#!"
+ },
+ "te_pa_fv_peace_welfare_tt": {
+  "en": "Now it pays a year's welfare at its works, @money!#v [SCOPE.ScriptValue('te_pa_fv_act_welfare')|K]#! from its Funds: loyalists at its seat, Standing with its workers, a mild company town founded at its seat where no town stands or the town it holds grown (a harsh one a step nearer turning mild), and a strike there eased where one runs.",
+  "ru": "Сейчас она оплачивает годовое благосостояние на своих предприятиях, @money!#v [SCOPE.ScriptValue('te_pa_fv_act_welfare')|K]#! из Средств: лоялисты в её штаб-квартире, репутация среди работников, мягкий посёлок компании, основанный в штаб-квартире там, где посёлка нет, или рост имеющегося (жёсткий на шаг ближе к тому, чтобы смягчиться), и смягчение забастовки там, где она идёт."
+ },
+ "te_pa_fv_pledge_law_tt": {
+  "en": "[concept_te_pa_favor] #v [SCOPE.ScriptValue('te_pa_fv_mv_pts_law')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName] when the pledge is kept, the law in force: twice the #v [SCOPE.ScriptValue('te_pa_fv_mv_law_unasked')|0]#! the same law earns it unasked.",
+  "ru": "[concept_te_pa_favor] #v [SCOPE.ScriptValue('te_pa_fv_mv_pts_law')|0]#! у компании [SCOPE.sCompany('te_pa_mv_firm').GetName], когда обязательство выполнено и закон действует: вдвое больше, чем #v [SCOPE.ScriptValue('te_pa_fv_mv_law_unasked')|0]#!, которые тот же закон приносит ей без просьбы."
+ },
+ "te_pa_fv_pledge_rescue_tariff_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_rescue')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName] when the tariff has held its five years: a rescue is twice the base of #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rescue')|0]#!, since the firm asked.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_rescue')|0]#! у компании [SCOPE.sCompany('te_pa_mv_firm').GetName], когда тариф продержится пять лет: спасение — вдвое больше базового значения #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rescue')|0]#!, поскольку компания просила."
+ },
+ "te_pa_fv_pledge_tariff_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_tariff')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName] when the tariff has held its five years: twice the #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_tariff')|0]#! a tariff moved its way earns it unasked.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_tariff')|0]#! у компании [SCOPE.sCompany('te_pa_mv_firm').GetName], когда тариф продержится пять лет: вдвое больше, чем #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_tariff')|0]#!, которые приносит ей тариф, изменённый в её пользу без просьбы."
+ },
+ "te_pa_fv_rescue_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_rescue')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName] when its relief line runs its course: a rescue is twice the base of #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rescue')|0]#!, since the firm asked. Ending the line early breaks the pledge: [concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_rescue')|0]#! у компании [SCOPE.sCompany('te_pa_mv_firm').GetName], когда её линия помощи отработает свой срок: спасение — вдвое больше базового значения #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rescue')|0]#!, поскольку компания просила. Досрочное прекращение линии нарушает обязательство: [concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!."
+ },
+ "te_pa_fv_rights_pledge_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_basis')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName] when the pledge is kept, a legal basis held there: twice the #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_basis')|0]#! a basis where it asked earns it unasked. Broken, [concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_basis')|0]#! у компании [SCOPE.sCompany('te_pa_mv_firm').GetName], когда обязательство выполнено и правовая основа там есть: вдвое больше, чем #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_basis')|0]#!, которые приносит ей основа без просьбы. При нарушении: [concept_te_pa_favor] -#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!."
+ },
+ "te_pa_fv_rights_stands_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_basis')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName] now: the basis already stands, so the pledge is kept at once.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_basis')|0]#! у компании [SCOPE.sCompany('te_pa_mv_firm').GetName] сейчас: основа уже есть, поэтому обязательство выполнено сразу."
+ },
+ "te_pa_fv_scandal_limits": {
+  "en": "Money We Asked For Exposed",
+  "ru": "Разоблачены деньги, о которых мы просили"
+ },
+ "te_pa_fv_scandal_limits_desc": {
+  "en": "A firm gave campaign money at our request past what $law_donation_limits$ allow, in secret, and it has come out. The scandal is the government's, since it asked. It lasts five years from its exposure.",
+  "ru": "Компания по нашей просьбе тайно отдала на кампании деньги сверх разрешённого законом $law_donation_limits$, и это вскрылось. Скандал — правительственный, ведь оно просило. Он длится пять лет с момента разоблачения."
+ },
+ "te_pa_fv_scandal_public": {
+  "en": "Illegal Money We Asked For Exposed",
+  "ru": "Разоблачены незаконные деньги, о которых мы просили"
+ },
+ "te_pa_fv_scandal_public_desc": {
+  "en": "A firm gave campaign money at our request under $law_publicly_funded_elections$, where any private campaign money is illegal, and it has come out. The scandal is the government's, since it asked. It lasts five years from its exposure.",
+  "ru": "Компания по нашей просьбе отдала деньги на кампанию при законе $law_publicly_funded_elections$, где любые частные деньги на кампании незаконны, и это вскрылось. Скандал — правительственный, ведь оно просило. Он длится пять лет с момента разоблачения."
+ },
+ "te_pa_fv_stand_tt": {
+  "en": "[concept_te_pa_favor]: no change either way.",
+  "ru": "[concept_te_pa_favor]: не меняется ни в ту, ни в другую сторону."
+ },
+ "te_pa_fv_suit_asked_tt": {
+  "en": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_suit')|0]#! with [SCOPE.sCompany('te_pa_mv_firm').GetName]: twice the #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_suit')|0]#! a suit against its input's cartel earns a buyer unasked.",
+  "ru": "[concept_te_pa_favor] #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_pts_suit')|0]#! у компании [SCOPE.sCompany('te_pa_mv_firm').GetName]: вдвое больше, чем #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_suit')|0]#!, которые приносит покупателю иск против картеля, продающего ему сырьё, без просьбы."
+ },
+ "te_pa_fv_t_griev_tt": {
+  "en": "Its [concept_te_pa_grievance]: #v [SCOPE.ScriptValue('te_pa_fv_act_griev')|+=%0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_griev_step')|%0]#! a point)",
+  "ru": "Её [concept_te_pa_grievance|l]: #v [SCOPE.ScriptValue('te_pa_fv_act_griev')|+=%0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_griev_step')|%0]#! за пункт)"
+ },
+ "te_pa_fv_t_law_less_tt": {
+  "en": "The whole price #v [SCOPE.ScriptValue('te_pa_fv_act_law_less')|%0]#! less under our laws",
+  "ru": "Вся цена на #v [SCOPE.ScriptValue('te_pa_fv_act_law_less')|%0]#! ниже при наших законах"
+ },
+ "te_pa_fv_t_law_more_tt": {
+  "en": "The whole price #v [SCOPE.ScriptValue('te_pa_fv_act_law_more')|%0]#! more under our laws",
+  "ru": "Вся цена на #v [SCOPE.ScriptValue('te_pa_fv_act_law_more')|%0]#! выше при наших законах"
+ },
+ "te_pa_goal_0": {
+  "en": "No Pressing Aim",
+  "ru": "Нет насущной цели"
  },
  "te_pa_goal_1": {
   "en": "Cheaper Inputs",
@@ -37147,6 +38107,10 @@
   "en": "Survival",
   "ru": "Выживание"
  },
+ "te_pa_good_unknown": {
+  "en": "a good",
+  "ru": "некий товар"
+ },
  "te_pa_holding_cartel": {
   "en": "Cartel",
   "ru": "Картель"
@@ -37179,13 +38143,669 @@
   "en": "Company Town",
   "ru": "Посёлок компании"
  },
+ "te_pa_how_abroad": {
+  "en": "A firm seeking $te_pa_goal_1$ or $te_pa_goal_5$, with Funds to spare, opens a concession in another country: in a state that makes its input or works its own trade, or on a frontier. It needs a legal basis its home holds there: the host as its home's [concept_subject], $foreign_investment_rights$ from the host or, for a subject that cannot sign the treaty itself, from its overlord, a [concept_power_bloc] that opens the host to it, a $corporate_concessions$ article naming the firm, or $globalization$ at home; on a frontier, an [concept_interest] in the region and a colonial affairs law. A host closed to foreign property by its trade policy or economic system, or in an embargo with the home, takes no new one. The firm prefers a state where it has a regional headquarters or its country's investors own its kinds of building, and pays less where its home has an interest in the region, outranks the host or is on good terms with it. It buys the concession's strength with Funds and pays its upkeep, as for a holding at home. Each quarter its upkeep is paid, the host pays the firm a privilege on its $te_pa_cn_host_privileges$ budget line: #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_priv_mult_base')|%0]#! of the upkeep, up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_priv_mult_full')|%0]#! where a subject, investment rights or a bloc lets its home's investors own #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_priv_levels_full')|0]#! levels of the firm's kinds of building there. A trading post earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_trade_mult')|%0]#! of its upkeep in trade instead, new money. In a country a concession speeds construction of the firm's kinds of building in its state by up to #v +[GetPlayer.MakeScope.ScriptValue('te_pa_gen_concession_draw')|%0]#!, and investors favor building them there; on a frontier it speeds its home's colony nearby. Each quarter it adds to its home's Involvement in the region, so a firm can win its country an interest the government never sought. A concession whose basis ends is owed nothing, buys no strength, adds no Involvement, speeds no colony, wears down and has more Trouble; it no longer counts toward the firm's two concessions. A firm whose best site has no basis, or whose concession has lost one, may petition for investment rights there, the lost basis first, and otherwise the site whose value times its [concept_te_pa_reach] is highest: taken up, it is a pledge to hold a basis within #v [GetPlayer.MakeScope.ScriptValue('te_pa_rp_years')|0]#! years. A government run by the AI takes it up only where it can sign the treaty itself. Two concessions of different countries in one state or state region are rivals: the stronger takes strength from the weaker each quarter, and relations between their countries cool. Trouble rises with unrest, a hostile law or government, a rival and local resistance; a firm whose goal becomes $te_pa_goal_3$ answers it with bribes, which the host's counterintelligence can expose, or with armed men, who may cause an incident in its home's name. A host may declare it will expel a concession; for a foreign concession in our states, Expel on its row in the Abroad section or on the state's $te_pa_system_name$ card does that for us, and Inquire beside it looks into the money its firm pays in our politics. A firm whose concession reaches Trouble 60, or faces expulsion, petitions its government for protection: Back commits Involvement and a ten-year guarantee (on the frontier, a claim to the land and colonization rights over its people), Stand aside leaves the firm to itself, and Forbid orders it out, when its Boldness decides whether it obeys, keeps the concession in secret, defies the government or asks another power to take it under its flag. A firm whose host's government is behind its Trouble may put secret money behind the host's side least hostile to foreign property.",
+  "ru": "Компания, стремящаяся к «$te_pa_goal_1$» или «$te_pa_goal_5$» и располагающая свободными Средствами, открывает концессию в другой стране: в области, производящей её сырьё или ведущей её собственную торговлю, либо на пограничье. Ей нужна правовая основа, которой обладает её родина: принимающая страна как [Concept('concept_subject','зависимое государство')] её родины, $foreign_investment_rights$ у принимающей страны или, если зависимое государство само не может подписать договор, у её сюзерена, [Concept('concept_power_bloc','силовой блок')], открывающий принимающую страну для неё, статья $corporate_concessions$ с названием компании или $globalization$ на родине; на пограничье — [Concept('concept_interest','интерес')] в регионе и закон о колониальных делах. Принимающая страна, закрытая для иностранной собственности своей торговой политикой или экономической системой либо находящаяся в эмбарго с родиной, новых концессий не принимает. Компания предпочитает область, где у неё есть региональная штаб-квартира или инвесторы её страны владеют её типами зданий, и платит меньше, когда у её родины есть интерес в регионе, она превосходит принимающую страну по рангу или в хороших отношениях с ней. Она покупает силу концессии за Средства и платит за её содержание, как за владение на родине. Каждый квартал, когда содержание оплачено, принимающая страна платит компании привилегию по статье бюджета $te_pa_cn_host_privileges$: #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_priv_mult_base')|%0]#! содержания, до #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_priv_mult_full')|%0]#! там, где зависимое государство, права на инвестиции или блок позволяют инвесторам её родины владеть #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_priv_levels_full')|0]#! уровнями типов зданий компании. Торговый пост вместо этого зарабатывает #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_trade_mult')|%0]#! своего содержания на торговле, новыми деньгами. В стране концессия ускоряет строительство типов зданий компании в её области до #v +[GetPlayer.MakeScope.ScriptValue('te_pa_gen_concession_draw')|%0]#!, а инвесторы предпочитают строить их там; на пограничье она ускоряет колонию своей родины неподалёку. Каждый квартал она увеличивает Вовлечённость родины в регионе, поэтому компания может добиться для своей страны интереса, которого правительство не искало. Концессия, у которой основа прекращается, ничего не получает, не покупает силы, не добавляет Вовлечённости, не ускоряет колонию, ветшает, и у неё больше проблем; она больше не учитывается среди двух концессий компании. Компания, у которой у лучшего места нет основы или чья концессия её потеряла, может просить права на инвестиции там, сначала по потерянной основе, а затем по месту, где ценность, умноженная на её [concept_te_pa_reach|l], наибольшая: если петиция принята, это обязательство получить основу в срок #v [GetPlayer.MakeScope.ScriptValue('te_pa_rp_years')|0]#! г. Правительство под управлением ИИ принимает её, только если само может подписать договор. Две концессии разных стран в одной области или регионе — соперники: более сильная каждый квартал отнимает силу у более слабой, а отношения между их странами остывают. Проблемы растут с волнениями, враждебным законом или правительством, соперником и местным сопротивлением; компания, чья цель становится «$te_pa_goal_3$», отвечает на них подкупом, который может раскрыть контрразведка принимающей страны, или вооружёнными людьми, способными вызвать инцидент от имени её родины. Принимающая страна может объявить, что выдворит концессию; для иностранной концессии в наших областях это делает за нас «Выдворить» в её строке раздела «За рубежом» или на карточке области «$te_pa_system_name$», а «Расследовать» рядом проверяет деньги, которые её компания платит в нашей политике. Компания, чья концессия достигает 60 Проблем или которой грозит выдворение, просит своё правительство о защите: «Поддержать» влечёт Вовлечённость и десятилетнюю гарантию (на пограничье — претензию на землю и права на колонизацию её народа), «Остаться в стороне» оставляет компанию наедине с собой, а «Запретить» приказывает ей уйти, и тогда её Смелость решает, подчинится ли она, тайно сохранит концессию, открыто бросит вызов правительству или попросит другую державу принять её под свой флаг. Компания, чьи Проблемы вызваны правительством принимающей страны, может тайно поддержать деньгами сторону принимающей страны, наименее враждебную иностранной собственности."
+ },
+ "te_pa_how_actions": {
+  "en": "Each of our firms' pages in the $te_pa_system_name$ window holds the government's actions against it: each under the holding it acts on, and those against the firm itself after its holdings. An Inquiry raises the yearly chance that the firm's secret holdings are exposed and that proof is found against an unproven cartel, for a year. Bring Suit takes a proven cartel the law forbids to court for a year. The court rules for the government at 50%, more for a strong cartel and less for a weak one, and less again for the firm's Connections and a captured regulator. While the case runs the government may press the court, at a cost in authority for as long as it presses; what counts at the verdict is the pressure kept up over the whole case. The more independent the courts, the less either side can sway them. Won, the cartel is broken and barred for ten years; lost, the firm cannot be sued for ten. Audit the Regulator may find and break a captured regulator. Levy on Rents sends half the cartel's rents to the treasury until it is lifted. Grant a Charter gives a monopoly charter unasked, under $law_guilds_chartered_monopolies$. Moving against a firm costs approval with its executive's interest group and radicals in its seat, the more the higher its Standing; against a firm the public holds in low regard it costs no approval and wins loyalists. An AI government acts against a firm whose good sells well above its base price. The tab's Standing Orders carry out two of these each month without a click, at their usual costs: Bring Suits takes to court every firm not Favored whose proven cartel the law forbids, once the government's chance is at the line chosen, and Oversight keeps an inquiry open on every Restrained firm and audits the regulator over each with a cartel. For a firm seeking $te_pa_goal_6$, Send Troops breaks a strike at its seat at the state's hand, Arbitrate makes it pay a year of its workers' welfare and holds its labor troubles at 0 for two years, and Break the Town ends a harsh company town; an AI government takes one of them where a firm's seat is in turmoil, by who governs.",
+  "ru": "На странице каждой из наших компаний в окне «$te_pa_system_name$» собраны действия правительства против неё: каждое под владением, на которое оно направлено, а действия против самой компании — после её владений. Расследование повышает на год ежегодную вероятность того, что тайные владения компании будут разоблачены и что против недоказанного картеля найдут доказательства. «Подать иск» на год передаёт в суд доказанный картель, запрещённый законом. Суд решает в пользу правительства с вероятностью 50%, больше — для сильного картеля и меньше — для слабого, и ещё меньше — из-за Связей компании и захваченного регулятора. Пока идёт дело, правительство может давить на суд ценой авторитета, пока давит; на вердикт влияет давление, поддерживавшееся на протяжении всего дела. Чем независимее суды, тем меньше любая из сторон может на них повлиять. При победе картель разрушен и запрещён на десять лет; при поражении на компанию нельзя подать иск десять лет. «Проверить регулятора» может найти и сломать захваченного регулятора. «Налог на ренту» отправляет половину рент картеля в казну, пока его не отменят. «Выдать хартию» даёт монопольную хартию без просьбы при $law_guilds_chartered_monopolies$. Действия против компании стоят одобрения группы интересов её руководителя и радикалов в её штаб-квартире, тем больше, чем выше её репутация; против компании, к которой общественность относится плохо, они не стоят одобрения и приносят лоялистов. Правительство под управлением ИИ действует против компании, чей товар продаётся намного выше базовой цены. Постоянные распоряжения на вкладке каждый месяц выполняют два из них без клика по обычной цене: «Иски» передаёт в суд каждую компанию без позиции «Поощряется», чей доказанный картель запрещён законом, когда шансы правительства достигают выбранной черты, а «Надзор» держит расследование открытым по каждой компании с позицией «Ограничивается» и проверяет регулятора у каждой компании с картелем. Для компании, стремящейся к «$te_pa_goal_6$», «Ввести войска» ломает забастовку в её штаб-квартире рукой государства, «Арбитраж» заставляет её оплатить год благосостояния работников и держит её трудовые проблемы на 0 два года, а «Разрушить посёлок» кончает с жёстким посёлком компании; правительство под управлением ИИ применяет одно из них там, где в штаб-квартире компании беспорядки, в зависимости от того, кто правит."
+ },
+ "te_pa_how_currencies": {
+  "en": "Funds are the firm's own money, kept back from its dividends. It keeps back a tenth of its estimated dividends a year, a quarter of that each quarter, and what it keeps back leaves the country's [concept_investment_pool] then. Spending its Funds takes nothing more from the pool. Its capacity is five years' worth: once its Funds reach it, it keeps back nothing more, and the pool keeps the rest. What it keeps back is its [concept_te_pa_investment_reduction], money the pool does not invest; the overview gives the total for all the firms. A relief line or a compensation is paid to it from the treasury. None is kept back under $law_command_economy$ or $law_cooperative_ownership$. Connections, from 0 to 100, are its reach into government: they grow with its years and while its executive's [concept_interest_group] is in government, and fade a little each quarter. Standing, from 0 to 100, is how the public regards it. It drifts toward a resting level of 50, which six things move. A cartel lowers it by a fifth of the cartel's strength. A harsh company town lowers it by 10 and a mild one raises it by 5. The clout of the [Concept('concept_interest_group','$concept_interest_groups|q$')] friendly to business against those hostile to it moves it by up to 10 either way. A firm that is a large part of its state's industry gains up to 10. A firm that pays a large share of its works' earnings in wages gains up to 5, and one that pays a small share loses as much. A high price for its good lowers it by up to 10, and a low one raises it by up to 5. A foundation holds Standing up to the foundation's strength.",
+  "ru": "Средства — собственные деньги компании, которые она удерживает от дивидендов. Она удерживает десятую часть ожидаемых годовых дивидендов в год, по четверти от этого каждый квартал, и удержанное в этот момент уходит из [Concept('concept_investment_pool','инвестиционного фонда')] страны. Трата Средств больше ничего не забирает из фонда. Её вместимость — пятилетний запас: когда Средства достигают её, компания больше ничего не удерживает, а остальное остаётся в фонде. Удержанное — это её [concept_te_pa_investment_reduction|l], деньги, которые фонд не инвестирует; обзор показывает сумму по всем компаниям. Линия помощи или компенсация выплачивается ей из казны. Ничего не удерживается при $law_command_economy$ или $law_cooperative_ownership$. Связи, от 0 до 100, — её доступ к правительству: они растут с годами и пока в правительстве [concept_interest_group|l] её руководителя, и слегка угасают каждый квартал. Репутация, от 0 до 100, — то, как относится к ней общество. Она дрейфует к уровню покоя 50, который двигают шесть факторов. Картель снижает её на пятую часть силы картеля. Жёсткий посёлок компании снижает её на 10, а мягкий повышает на 5. Вес [Concept('concept_interest_group','групп интересов')], дружественных бизнесу, против враждебных ему двигает её не более чем на 10 в любую сторону. Компания, составляющая большую часть промышленности своей области, получает до 10. Компания, выплачивающая большую долю доходов своих предприятий в виде зарплат, получает до 5, а выплачивающая малую — теряет столько же. Высокая цена её товара снижает её до 10, а низкая повышает до 5. Фонд удерживает Репутацию до силы фонда."
+ },
+ "te_pa_how_firms": {
+  "en": "Every [concept_company] is a firm: an actor with an aim of its own. The tab lists a country's firms, a line each: its goal over a keyword for the reason it holds it, its three currencies as short bars, an icon for each holding, a mark while its petition is under way, and an arrow at the end. The arrow opens the firm's page in the $te_pa_system_name$ window, which lists our firms at its left: click one to show its page, with its posture and executive, its currencies, its Boldness, its goals' scores, its holdings, our actions against it, the buildings it owns and its recent lines in the ledger. Any country's firms can be read on its $te_pa_system_name$ tab in National Info; the window opens on our own firms only.",
+  "ru": "Каждая [concept_company|l] — это компания: актор со своей целью. Вкладка перечисляет компании страны, по строке на каждую: её цель над ключевым словом с причиной, по которой она её держит, три её валюты в виде коротких полос, значок для каждого владения, отметка, пока идёт её петиция, и стрелка в конце. Стрелка открывает страницу компании в окне «$te_pa_system_name$», в левой части которого перечислены наши компании: щёлкните одну, чтобы показать её страницу с позицией и руководителем, валютами, Смелостью, оценками целей, владениями, нашими действиями против неё, принадлежащими ей зданиями и последними записями в книге учёта. Компании любой страны можно прочесть на её вкладке «$te_pa_system_name$» в разделе «Информация о стране»; окно открывается только для наших собственных компаний."
+ },
+ "te_pa_how_goals": {
+  "en": "A firm pursues one of eight goals: $te_pa_goal_1$, $te_pa_goal_2$, $te_pa_goal_3$, $te_pa_goal_4$, $te_pa_goal_5$, $te_pa_goal_6$, $te_pa_goal_7$ or $te_pa_goal_8$. Each goal's pressure, from 0 to 100, is read from the firm's position: what its inputs cost, what its output sells for while the market imports it, its concessions abroad, the laws in force or being enacted that bear on its sector, its Market Power (its share of what its market consumes, times its freedom from the world price: the tariff on its good, its market's share of the world's production of it and its trade advantage in it), unrest at its seat, the technologies the country lacks, and its prosperity. Its executive's temperament and how the firm is doing weigh each pressure by #v [GetPlayer.MakeScope.ScriptValue('te_pa_weight_min')|1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_pa_weight_max')|1]#!. The score is pressure times weight, and the goal it already holds gets #v [GetPlayer.MakeScope.ScriptValue('te_pa_goal_held_bonus')|0]#! more. Each turn chance moves the score of every goal with any pressure by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_goal_chance')|0]#! either way: enough to settle a close call, never enough by itself to undo the held goal's lead, so a goal changes only when another clearly outscores it. On its row, a keyword under the goal names the reason, which the keyword's hover explains, and the goal's hover gives the reading that set it.",
+  "ru": "Компания преследует одну из восьми целей: «$te_pa_goal_1$», «$te_pa_goal_2$», «$te_pa_goal_3$», «$te_pa_goal_4$», «$te_pa_goal_5$», «$te_pa_goal_6$», «$te_pa_goal_7$» или «$te_pa_goal_8$». Давление каждой цели, от 0 до 100, определяется положением компании: сколько стоит её сырьё, по какой цене продаётся её продукция, пока рынок её импортирует, её концессии за рубежом, действующие или принимаемые законы, влияющие на её отрасль, её рыночная власть (её доля в том, что потребляет её рынок, умноженная на независимость от мировой цены: пошлина на её товар, доля её рынка в мировом производстве и её торговое преимущество), волнения в её штаб-квартире, технологии, которых нет у страны, и её процветание. Темперамент её руководителя и то, как идут дела компании, умножают каждое давление на множитель от #v [GetPlayer.MakeScope.ScriptValue('te_pa_weight_min')|1]#! до #v [GetPlayer.MakeScope.ScriptValue('te_pa_weight_max')|1]#!. Оценка — давление, умноженное на вес, а цель, которую компания уже держит, получает на #v [GetPlayer.MakeScope.ScriptValue('te_pa_goal_held_bonus')|0]#! больше. Каждый ход случайность смещает оценку каждой цели, по которой есть давление, не более чем на #v [GetPlayer.MakeScope.ScriptValue('te_pa_goal_chance')|0]#! в любую сторону: достаточно, чтобы решить близкий случай, но недостаточно, чтобы самой по себе перечеркнуть лидерство удерживаемой цели, так что цель меняется, лишь когда другая явно её опережает. В строке под целью ключевое слово называет причину, которую объясняет подсказка ключевого слова, а подсказка цели даёт показание, которое её задало."
+ },
+ "te_pa_how_header": {
+  "en": "How $te_pa_system_name$ Work",
+  "ru": "Как работают «$te_pa_system_name$»"
+ },
+ "te_pa_how_holdings": {
+  "en": "A holding is a position a firm has built and keeps while it pays for it, with a strength from 0 to 100: at home a $te_pa_holding_cartel$, a $te_pa_holding_reg$, a $te_pa_holding_press$, a $te_pa_holding_town$, a $te_pa_holding_lab$ or a $te_pa_holding_found$, and abroad a concession. A holding's strength does not grow by itself. Each quarter the firm pays its upkeep, more the stronger it is, and buys points with its Funds, each costlier than the last, up to a ceiling its posture and the laws set; a captured regulator is paid for in Connections. Left unpaid a holding loses strength, and above its ceiling it wears down to it. A rival firm of the same country may press a cartel, a press, a company town or a laboratory, which lowers that holding's ceiling for a time: the card says by how much, and from whom where the press was open. A firm whose Market Power reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! and seeks $te_pa_goal_5$ or $te_pa_goal_2$ forms a cartel, which cuts the throughput of its building types across the country, so their goods cost more. On each building type the cut is this country's company throughput bonus times the type's [concept_te_pa_cartel_control], the share of its levels the cartel firms own, each counted in proportion to its cartel's strength, so the cut is never more than the bonus: the cartel firms' own buildings keep the rest of their bonus and the type's other buildings lose output. A second company in the sector splits it, so each firm has less Market Power, a smaller part of the cut and smaller rents. Everyone sees a cartel; where the antitrust law forbids it, the state cannot sue until it has proof, which a free press, the police, Home Affairs, the courts, an Inquiry and the firms that buy its goods can find. A cartel firm may pay off a regulator, and stall a law that would outlaw it. A captured regulator is kept secret: until it is exposed it shows on no firm's row, and its ledger lines read \\\"author unknown\\\". A firm whose Standing is low endows a foundation, which gives its state education access and lower mortality. A firm seeking $te_pa_goal_7$ with Funds to spare founds a laboratory at its seat, which makes its research count up to double and raises its building types' throughput across the country as the Intellectual Property law allows. A firm seeking $te_pa_goal_6$ builds a company town at its seat: a mild one by paying for its workers' welfare, which softens what a fall in their standard of living does and draws migrants, or a harsh one by breaking their strikes, which raises its building types' throughput there and its workers' anger with it. A firm's holdings show as icons on its row and as cards on its page, the most pressing first: one that is contested (in court, its rents levied or an expulsion declared), then a concession whose Trouble is #v [GetPlayer.MakeScope.ScriptValue('te_pa_page_trouble_line')|0]#! or more, then one left unpaid or above its ceiling, then the rest by strength. Three show, and Show All lists the rest. Each card gives where its strength is heading: its change over a year at its last quarter's pace, up to its ceiling. A firm's page also keeps a Watch line for what its next turn may bring: a goal close to taking its goal's place, a cartel near the floor of Market Power it ends below, a petition for relief or for protection coming. A state's Overview lists what the firms hold in it, a line a holding with its effect on the state; a secret holding is not listed.",
+  "ru": "Владение — это то, что компания создала и удерживает, пока платит за него, с силой от 0 до 100: на родине это $te_pa_holding_cartel$, $te_pa_holding_reg$, $te_pa_holding_press$, $te_pa_holding_town$, $te_pa_holding_lab$ или $te_pa_holding_found$, а за рубежом — концессия. Сила владения сама не растёт. Каждый квартал компания платит за содержание, тем больше, чем оно сильнее, и покупает очки за Средства, каждое дороже предыдущего, до потолка, который задают позиция и законы; захваченный регулятор оплачивается Связями. Без оплаты владение теряет силу, а выше потолка сходит до него. Соперничающая компания той же страны может давить на картель, прессу, посёлок компании или лабораторию, что на время снижает потолок этого владения: карточка показывает, на сколько и от кого, если давление было открытым. Компания, чья рыночная власть достигает #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! и которая стремится к «$te_pa_goal_5$» или «$te_pa_goal_2$», образует картель, который сокращает пропускную способность её типов зданий по всей стране, поэтому их товары дороже. По каждому типу здания изъятие равно бонусу пропускной способности компаний этой страны, умноженному на [concept_te_pa_cartel_control|l] типа, то есть долю его уровней, которой владеют компании картеля, каждая в пропорции к силе её картеля, поэтому изъятие никогда не превышает бонус: здания компаний картеля сохраняют остаток бонуса, а другие здания типа теряют выпуск. Вторая компания в отрасли делит его, так что у каждой меньше рыночной власти, меньше доля изъятия и меньше рент. Картель видят все; там, где антимонопольный закон его запрещает, государство не может подать иск, пока не получит доказательства, которые могут найти свободная пресса, полиция, внутренние дела, суды, Расследование и компании, покупающие его товары. Компания картеля может подкупить регулятора и тормозить закон, который поставил бы её вне закона. Захваченный регулятор держится в тайне: пока его не разоблачили, он не показан в строке ни одной компании, а его записи в книге учёта гласят «автор неизвестен». Компания с низкой репутацией учреждает фонд, который даёт её области доступ к образованию и снижает смертность. Компания, стремящаяся к «$te_pa_goal_7$» и располагающая свободными Средствами, основывает лабораторию в штаб-квартире, которая увеличивает зачёт её исследований вплоть до двукратного и повышает пропускную способность её типов зданий по всей стране в той мере, в какой позволяет закон «Интеллектуальная собственность». Компания, стремящаяся к «$te_pa_goal_6$», строит посёлок компании в штаб-квартире: мягкий — оплачивая благосостояние работников, что смягчает последствия падения уровня жизни и привлекает мигрантов, или жёсткий — ломая забастовки, что повышает пропускную способность её типов зданий там и гнев работников на неё. Владения компании показаны значками в её строке и карточками на её странице, самые насущные первыми: оспариваемое (в суде, с налогом на ренту или с объявленным выдворением), затем концессия с Проблемами не менее #v [GetPlayer.MakeScope.ScriptValue('te_pa_page_trouble_line')|0]#!, затем неоплаченное или выше потолка, затем остальные по силе. Показаны три, остальные перечисляет «Показать все». Каждая карточка показывает, куда движется сила: её изменение за год при темпе последнего квартала, до потолка. Страница компании также содержит строку «Наблюдение» о том, что может принести её следующий ход: цель, близкая к тому, чтобы занять место её цели, картель у нижней границы рыночной власти, ниже которой он прекращается, или предстоящая петиция о помощи или защите. Обзор области перечисляет, чем в ней владеют компании: строка на владение с его действием на область; тайное владение не перечисляется."
+ },
+ "te_pa_how_moves": {
+  "en": "A petition is a firm's major move: it asks the government for something in the open, six months before the answer is due, and the top bar shows it. Only one petition can be under way against a government at a time, and none comes within a year of the last; when two firms would petition in the same month, the one whose goal scores higher goes first, except that a petition for relief goes before any other, the largest failing firm first. The government grants the petition, stands aside or refuses it. It can answer at any time before the answer is due, with the buttons of the petition box at the top of the tab or on the firm's page, which settle it at once; otherwise the event at the deadline asks. Left unanswered, the firm's posture decides: $te_pa_posture_favored$ grants it, $te_pa_posture_tolerated$ stands aside, $te_pa_posture_restrained$ refuses it. Standing aside changes nothing. Only a refusal is a ruling against the firm: it raises the firm's Grievance, which makes it bolder and fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year, and costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Connections, its reach into government. Forbidding a concession abroad costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#!, and letting a failing firm fail costs it none: its holdings halve instead. A cartel firm may ask for a monopoly charter, under $law_guilds_chartered_monopolies$ once its cartel reaches strength 80, or at any strength while $te_pa_posture_favored$. A firm that buys from a cartel the law forbids may ask the government to sue it. An AI government answers by its posture, moved by the price of the cartel's good, its governing groups' stance on antitrust and the Standing of a firm it would sue, and the ledger says which. A firm whose goal scores #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#! or more and that holds #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_conn')|0]#! Connections may ask for a law or a tariff: the law that would serve it best (a trade policy among them: a freer one for a firm whose market exports what it makes or imports what it uses, a more protective one for a firm whose market imports what it makes), a higher tariff on what it makes, a lower one on what it buys, or $law_trust_busting$ against a lawful cartel that sells to it. Until the answer, the firms that stand to gain or lose spend Connections for or against it, and the Politics section shows who. Taken up, it is a pledge: a tariff set at once and kept five years, or a law begun within two years, which the firm then speeds at no cost; a pledge broken counts as a refusal. Refused, the firms against it gain Connections. A failing firm with #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_large_share')|%0]#! of the country's building levels, or $te_pa_posture_favored$, may ask to be rescued: with a tariff on what it makes, or with a relief line from the treasury for five years, a weekly budget line that reaches its Funds and keeps its works at its seat open. A rescue makes every firm bolder for ten years, and letting a firm fail makes them less bold.",
+  "ru": "Петиция — главный ход компании: она открыто просит правительство о чём-то за шесть месяцев до срока ответа, и верхняя панель показывает её. Против правительства может идти только одна петиция одновременно, и ни одна не подаётся в течение года после предыдущей; когда две компании подали бы петиции в одном месяце, первой идёт та, чья цель оценена выше, за исключением того, что петиция о помощи идёт раньше любой другой, начиная с крупнейшей терпящей крах компании. Правительство удовлетворяет петицию, остаётся в стороне или отклоняет её. Оно может ответить в любое время до срока ответа кнопками окна петиции вверху вкладки или на странице компании, которые решают всё сразу; иначе спрашивает событие в срок. Если ответа нет, решает позиция компании: «$te_pa_posture_favored$» удовлетворяет, «$te_pa_posture_tolerated$» остаётся в стороне, «$te_pa_posture_restrained$» отклоняет. Остаться в стороне ничего не меняет. Только отказ — решение против компании: он повышает Недовольство компании, которое делает её смелее и спадает на #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! себя в год, и стоит ей #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Связей, её доступа к правительству. Запрет концессии за рубежом стоит ей #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#!, а позволить терпящей крах компании рухнуть не стоит ничего: её владения вместо этого уменьшаются вдвое. Компания картеля может просить монопольную хартию при $law_guilds_chartered_monopolies$, когда её картель достигает силы 80, или при любой силе, пока «$te_pa_posture_favored$». Компания, покупающая у запрещённого законом картеля, может просить правительство подать на него в суд. Правительство под управлением ИИ отвечает по своей позиции, смещённой ценой товара картеля, позицией его правящих групп по антимонопольному закону и репутацией компании, на которую оно подало бы иск, и книга учёта говорит, чем именно. Компания, чья цель оценена в #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#! или выше и у которой #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_conn')|0]#! Связей, может просить закон или тариф: закон, который лучше всего послужил бы ей (в том числе торговая политика: более свободная для компании, чей рынок экспортирует то, что она производит, или импортирует то, что она использует, более протекционистская для компании, чей рынок импортирует то, что она производит), более высокую пошлину на то, что она производит, более низкую на то, что она покупает, или $law_trust_busting$ против законного картеля, который ей продаёт. До ответа компании, которые выиграют или проиграют, тратят Связи за него или против, а раздел «Политика» показывает, кто. Если петиция принята, это обязательство: тариф, установленный сразу и сохраняемый пять лет, или закон, начатый в течение двух лет, который компания затем ускоряет без затрат; нарушенное обязательство считается отказом. Если отказано, компании против него получают Связи. Терпящая крах компания с долей #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_large_share')|%0]#! уровней зданий страны или при «$te_pa_posture_favored$» может просить о спасении: пошлиной на то, что она производит, или линией помощи из казны на пять лет — еженедельной статьёй бюджета, которая доходит до её Средств и сохраняет открытыми её предприятия в штаб-квартире. Спасение делает всех компаний смелее на десять лет, а допущение краха делает их менее смелыми."
+ },
+ "te_pa_how_politics": {
+  "en": "Firms take sides on the laws their sectors weigh, and on the trade policy by what their markets import and export of what they make and buy. While a law is being enacted, a firm whose goal is $te_pa_goal_4$ puts money behind its side each year, and others do so only when much is at stake; when the enactment ends, every firm that paid for the winning side gains Connections and every firm on the losing side loses them. A firm can also spend Connections to set a law it opposes back, or to push one it wants forward, once a year each. Its money is campaign money: in an election campaign it buys momentum for parties, and otherwise patronage for interest groups, which raises a group's political strength up to a cap. It splits the money three ways: between the side that stands best on the law it wants, its owners' group and its executive's own group. Half goes to the law's side while its goal is $te_pa_goal_4$ and to its owners' group otherwise, and a quarter to each of the others; on the Politics section, each group's hover names the firms behind it and why. If the side it backed ends up in government, it gains Connections. The Electoral Finance law decides how much may be given openly: past a cap, or under $law_publicly_funded_elections$, a firm gives in secret, and secret money can be exposed. A firm with a secret to hide or a law at stake may found a press, which shields its own secrets and exposes its rivals'. $law_outlawed_dissent$ closes every press; under $law_censorship$ we can close one, and a $te_pa_posture_restrained$ firm's at no cost; under freer speech laws only after winning a suit against the firm.",
+  "ru": "Компании занимают стороны по законам, которые затрагивают их отрасли, и по торговой политике — в зависимости от того, что их рынки импортируют и экспортируют из того, что они производят и покупают. Пока закон принимается, компания, чья цель — «$te_pa_goal_4$», каждый год ставит деньги за свою сторону, а остальные делают это, лишь когда на кону многое; когда принятие заканчивается, каждая компания, платившая за победившую сторону, получает Связи, а каждая на проигравшей стороне теряет их. Компания также может потратить Связи, чтобы отодвинуть закон, которому противится, или продвинуть желаемый, по одному разу в год. Её деньги — деньги на кампании: во время избирательной кампании они покупают партиям импульс, а в остальное время — покровительство группам интересов, что повышает политическую силу группы до предела. Она делит деньги тремя способами: между стороной, лучше всего стоящей по желаемому закону, группой её владельцев и группой её руководителя. Половина идёт стороне закона, пока её цель — «$te_pa_goal_4$», и группе владельцев в остальных случаях, а по четверти — остальным; в разделе «Политика» подсказка каждой группы называет компании за ней и причину. Если поддержанная ею сторона оказывается в правительстве, она получает Связи. Закон «Финансирование выборов» определяет, сколько можно отдавать открыто: сверх предела или при $law_publicly_funded_elections$ компания отдаёт тайно, а тайные деньги можно разоблачить. Компания, которой есть что скрывать или у которой на кону закон, может основать прессу, которая защищает её тайны и разоблачает чужие. $law_outlawed_dissent$ закрывает всю прессу; при $law_censorship$ мы можем закрыть одну, а прессу компании в позиции «$te_pa_posture_restrained$» — без затрат; при более свободных законах о речи — только после выигранного иска против компании."
+ },
+ "te_pa_how_posture": {
+  "en": "The government sets a posture toward each of its firms, on the firm's page in the $te_pa_system_name$ window: $te_pa_posture_favored$, $te_pa_posture_tolerated$ (the default) or $te_pa_posture_restrained$. A $te_pa_posture_favored$ firm's Connections grow half again as fast, the ceiling of each of its holdings but a cartel is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! higher, and it supports $law_dirigisme$; each of our other firms in its sector loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_favored_rival_stand')|0]#! Standing a quarter while it is favored. A $te_pa_posture_restrained$ firm's grow at half the pace, the same ceilings are as much lower, and its Grievance rises by one every five years. A petition a firm makes that is left unanswered is granted, stood aside from or refused by its posture. An AI government sets its posture toward each firm at the firm's turn.",
+  "ru": "Правительство задаёт позицию по каждой из своих компаний на её странице в окне «$te_pa_system_name$»: «$te_pa_posture_favored$», «$te_pa_posture_tolerated$» (по умолчанию) или «$te_pa_posture_restrained$». Связи компании в позиции «$te_pa_posture_favored$» растут в полтора раза быстрее, потолок каждого её владения, кроме картеля, выше на #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#!, и она поддерживает закон $law_dirigisme$; каждая из других наших компаний в её отрасли теряет #v [GetPlayer.MakeScope.ScriptValue('te_pa_favored_rival_stand')|0]#! репутации в квартал, пока она поощряется. У компании в позиции «$te_pa_posture_restrained$» Связи растут вдвое медленнее, те же потолки настолько же ниже, а её Недовольство растёт на единицу каждые пять лет. Петиция компании, оставшаяся без ответа, удовлетворяется, остаётся без последствий или отклоняется в соответствии с её позицией. Правительство под управлением ИИ задаёт позицию по каждой компании на ходу компании."
+ },
+ "te_pa_how_rule": {
+  "en": "$te_pa_system_name$ runs only with its game rule on, and it is off by default. Switched off during a game, the firms stop taking turns and this tab closes; their records and the ledger are kept, and switching the rule back on resumes from them.",
+  "ru": "«$te_pa_system_name$» работает, только когда включено игровое правило, а по умолчанию оно выключено. Если его выключить во время игры, компании перестают ходить, а эта вкладка закрывается; их записи и книга учёта сохраняются, а повторное включение правила возобновляет всё с них."
+ },
+ "te_pa_how_sub_abroad": {
+  "en": "Concessions Abroad",
+  "ru": "Концессии за рубежом"
+ },
+ "te_pa_how_sub_actions": {
+  "en": "State Actions",
+  "ru": "Действия государства"
+ },
+ "te_pa_how_sub_currencies": {
+  "en": "Funds, Connections and Standing",
+  "ru": "Средства, Связи и Репутация"
+ },
+ "te_pa_how_sub_firms": {
+  "en": "Firms",
+  "ru": "Компании"
+ },
+ "te_pa_how_sub_goals": {
+  "en": "Goals, and Why They Change",
+  "ru": "Цели и почему они меняются"
+ },
+ "te_pa_how_sub_moves": {
+  "en": "Petitions",
+  "ru": "Петиции"
+ },
+ "te_pa_how_sub_politics": {
+  "en": "Politics at Home",
+  "ru": "Политика внутри страны"
+ },
  "te_pa_how_sub_posture": {
   "en": "Posture",
   "ru": "Позиция"
  },
+ "te_pa_how_sub_rule": {
+  "en": "The Game Rule",
+  "ru": "Игровое правило"
+ },
+ "te_pa_how_sub_turn": {
+  "en": "The Turn",
+  "ru": "Ход"
+ },
+ "te_pa_how_turn": {
+  "en": "A firm takes one turn a year, in a month of its own, so a country's firms are spread over the year: it reads its position, scores its goals and picks one. Every third month their currencies accrue, and each firm pays its holdings' upkeep and buys them strength. What firms do comes in three tiers. Routine moves need nothing from the government and are written in the ledger; a secret one's line reads \\\"author unknown\\\" until it is exposed. A threshold crossing, such as a firm failing or one reaching Market Power #v [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]#!, is announced once. A major move is a petition to the government, declared six months before it is answered.",
+  "ru": "Компания делает один ход в год, в собственный месяц, поэтому компании страны распределены по году: она оценивает своё положение, подсчитывает оценки целей и выбирает одну. Каждый третий месяц накапливаются их валюты, а каждая компания оплачивает содержание владений и покупает им силу. То, что делают компании, делится на три уровня. Рутинные ходы не требуют ничего от правительства и записываются в книгу учёта; строка тайного хода гласит «автор неизвестен», пока он не разоблачён. Пересечение порога, например крах компании или достижение рыночной власти #v [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]#!, объявляется один раз. Главный ход — петиция правительству, объявляемая за шесть месяцев до ответа."
+ },
+ "te_pa_ig_unknown": {
+  "en": "an interest group",
+  "ru": "некая группа интересов"
+ },
+ "te_pa_k_firm_former": {
+  "en": "#b A Former Firm#!",
+  "ru": "#b Бывшая компания#!"
+ },
+ "te_pa_k_found_tt": {
+  "en": "#b $te_pa_holding_found$#!\\nA charity the firm endowed. It raises education access in this state and lowers mortality, more the stronger it is.",
+  "ru": "#b $te_pa_holding_found$#!\\nБлаготворительность, которую учредила компания. Она повышает доступ к образованию в этой области и снижает смертность, тем сильнее, чем сильнее сам фонд."
+ },
+ "te_pa_k_head_firm_tt": {
+  "en": "$te_pa_k_firm_name$ keeps the holdings listed under its name in this state.",
+  "ru": "$te_pa_k_firm_name$ держит в этой области владения, перечисленные под её названием."
+ },
+ "te_pa_k_head_foreign_tt": {
+  "en": "$te_pa_k_firm_name$, a firm from [ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry.GetName], holds a concession in this state.",
+  "ru": "$te_pa_k_firm_name$, компания из страны [ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry.GetName], держит в этой области концессию."
+ },
+ "te_pa_k_head_gone_tt": {
+  "en": "#b A Former Firm#!\\nNo firm keeps this holding up any longer, so it weakens by itself until it is gone.",
+  "ru": "#b Бывшая компания#!\\nНикто больше не поддерживает это владение, поэтому оно слабеет само, пока не исчезнет."
+ },
+ "te_pa_k_head_hq": {
+  "en": "$te_pa_k_firm_name$ · Headquarters",
+  "ru": "$te_pa_k_firm_name$ · Штаб-квартира"
+ },
+ "te_pa_k_head_hq_tt": {
+  "en": "#b Headquarters#!\\n$te_pa_k_firm_name$ is run from this state.",
+  "ru": "#b Штаб-квартира#!\\n$te_pa_k_firm_name$ управляется из этой области."
+ },
+ "te_pa_k_head_quiet": {
+  "en": "#b A Foreign Firm#!",
+  "ru": "#b Иностранная компания#!"
+ },
+ "te_pa_k_head_quiet_tt": {
+  "en": "#b A Foreign Firm#!\\nA concession in this state worked through local agents: no government answers for it.",
+  "ru": "#b Иностранная компания#!\\nКонцессия в этой области, действующая через местных агентов: ни одно правительство за неё не отвечает."
+ },
+ "te_pa_k_head_works": {
+  "en": "$te_pa_k_firm_name$ · Works",
+  "ru": "$te_pa_k_firm_name$ · Предприятия"
+ },
+ "te_pa_k_hq_mark_tt": {
+  "en": "#b Headquarters#!\\nThe firm is run from this state.",
+  "ru": "#b Штаб-квартира#!\\nКомпания управляется из этой области."
+ },
+ "te_pa_k_l_colony": {
+  "en": "Colony Growth",
+  "ru": "Рост колонии"
+ },
  "te_pa_k_l_trouble": {
   "en": "Trouble",
   "ru": "Проблемы"
+ },
+ "te_pa_k_lab_note": {
+  "en": "Its throughput counts in the whole country.",
+  "ru": "Её пропускная способность учитывается во всей стране."
+ },
+ "te_pa_k_lab_note_tt": {
+  "en": "The laboratory's throughput is the country's: it reaches the firm's building types in every state, not this one alone.",
+  "ru": "Пропускная способность лаборатории принадлежит стране: она охватывает типы зданий компании во всех областях, а не только в этой."
+ },
+ "te_pa_k_lab_tt": {
+  "en": "#b $te_pa_holding_lab$#!\\nThe firm's research laboratory. It raises the throughput of the firm's building types across the country, and makes the firm's research count for more.",
+  "ru": "#b $te_pa_holding_lab$#!\\nИсследовательская лаборатория компании. Она повышает пропускную способность типов зданий компании по всей стране и увеличивает зачёт её исследований."
+ },
+ "te_pa_k_lift_tt": {
+  "en": "#b $te_pa_relief_lift_word$#!\\nThe throughput of the firm's building types in this state, while its relief works run here.",
+  "ru": "#b $te_pa_relief_lift_word$#!\\nПропускная способность типов зданий компании в этой области, пока здесь идут её общественные работы."
+ },
+ "te_pa_k_post_line_tt": {
+  "en": "#b $te_pa_post_word$#!\\nA firm's trading post on this colony. It speeds the colony's growth, more the stronger it is.",
+  "ru": "#b $te_pa_post_word$#!\\nТорговый пост компании на этой колонии. Он ускоряет рост колонии, тем сильнее, чем сильнее сам пост."
+ },
+ "te_pa_k_post_tt": {
+  "en": "#b Colony Growth#!\\nHow much faster the colony grows.",
+  "ru": "#b Рост колонии#!\\nНа сколько быстрее растёт колония."
+ },
+ "te_pa_k_str_tt": {
+  "en": "#b Strength: #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#! of 100#!\\nIts effects here grow with it.",
+  "ru": "#b Сила: #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#! из 100#!\\nЕё эффекты здесь растут вместе с ней."
+ },
+ "te_pa_k_town_harsh_tt": {
+  "en": "#b $te_pa_town_harsh_name$#!\\nThe firm houses its workers here and drives them hard: its building types in this state produce more.",
+  "ru": "#b $te_pa_town_harsh_name$#!\\nКомпания селит здесь своих работников и гонит их: её типы зданий в этой области производят больше."
+ },
+ "te_pa_k_town_mild_tt": {
+  "en": "#b $te_pa_holding_town$#!\\nThe firm houses its workers here and treats them well: fewer radicals from changes in their standard of living, and more migrants drawn to the state.",
+  "ru": "#b $te_pa_holding_town$#!\\nКомпания селит здесь своих работников и хорошо с ними обращается: меньше радикалов от изменений уровня жизни и больше мигрантов, привлечённых в область."
+ },
+ "te_pa_k_trouble_tt": {
+  "en": "#b Trouble: #v [ScriptContainer.GetVariableValue('te_pa_k_trouble')|0]#!#!\\nHow badly the concession here stands with its host, of 100.",
+  "ru": "#b Проблемы: #v [ScriptContainer.GetVariableValue('te_pa_k_trouble')|0]#!#!\\nНасколько плохо стоит здешняя концессия у принимающей страны, из 100."
+ },
+ "te_pa_kb_concept_none": {
+  "en": "\\nAll [GetPlayer.GetAdjectiveNoFlag] firms together: none last quarter.",
+  "ru": "\\nВесь [GetPlayer.GetAdjectiveNoFlag] корпоративный сектор вместе: ничего в прошлом квартале."
+ },
+ "te_pa_kb_concept_plain": {
+  "en": "\\nAll [GetPlayer.GetAdjectiveNoFlag] firms together: @money!#v $te_pa_kb_p_fig$#! a year.",
+  "ru": "\\nВесь [GetPlayer.GetAdjectiveNoFlag] корпоративный сектор вместе: @money!#v $te_pa_kb_p_fig$#! в год."
+ },
+ "te_pa_kb_concept_share": {
+  "en": "\\nAll [GetPlayer.GetAdjectiveNoFlag] firms together: @money!#v $te_pa_kb_p_fig$#! a year, #v [GetPlayer.MakeScope.ScriptValue('te_pa_kb_share_value')|%1]#! of the pool's income.",
+  "ru": "\\nВесь [GetPlayer.GetAdjectiveNoFlag] корпоративный сектор вместе: @money!#v $te_pa_kb_p_fig$#! в год, #v [GetPlayer.MakeScope.ScriptValue('te_pa_kb_share_value')|%1]#! дохода фонда."
+ },
+ "te_pa_kb_line_none": {
+  "en": "\\nIts [concept_te_pa_investment_reduction] is zero: it kept back nothing last quarter, so for now it takes nothing from this country's [concept_investment_pool].",
+  "ru": "\\nЕё [concept_te_pa_investment_reduction|l] равно нулю: в прошлом квартале она ничего не удержала, поэтому пока ничего не забирает из [Concept('concept_investment_pool','инвестиционного фонда')] этой страны."
+ },
+ "te_pa_kb_line_plain": {
+  "en": "\\nIts [concept_te_pa_investment_reduction] is @money!#v $te_pa_kb_fig$#! a year at last quarter's rate: money taken from this country's [concept_investment_pool] (it keeps that money rather than invest it).[ScriptContainer.GetCustom('te_pa_kb_rent_part')]",
+  "ru": "\\nЕё [concept_te_pa_investment_reduction|l] — @money!#v $te_pa_kb_fig$#! в год по ставке прошлого квартала: деньги, изъятые из [Concept('concept_investment_pool','инвестиционного фонда')] этой страны (она оставляет эти деньги себе, а не инвестирует их).[ScriptContainer.GetCustom('te_pa_kb_rent_part')]"
+ },
+ "te_pa_kb_line_share": {
+  "en": "\\nIts [concept_te_pa_investment_reduction] is @money!#v $te_pa_kb_fig$#! a year at last quarter's rate, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_kb_share')|%1]#! of the yearly income of this country's [concept_investment_pool] (it keeps that money rather than invest it).[ScriptContainer.GetCustom('te_pa_kb_rent_part')]",
+  "ru": "\\nЕё [concept_te_pa_investment_reduction|l] — @money!#v $te_pa_kb_fig$#! в год по ставке прошлого квартала, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_kb_share')|%1]#! годового дохода [Concept('concept_investment_pool','инвестиционного фонда')] этой страны (она оставляет эти деньги себе, а не инвестирует их).[ScriptContainer.GetCustom('te_pa_kb_rent_part')]"
+ },
+ "te_pa_kb_rent_some": {
+  "en": " Of that, @money!#v $te_pa_kb_rent_fig$#! a year is its cartel's rents.",
+  "ru": " Из них @money!#v $te_pa_kb_rent_fig$#! в год — ренты её картеля."
+ },
+ "te_pa_lab_desc": {
+  "en": "A firm's laboratory, where it learns to run what it invents. At full strength it raises the throughput of the firm's building types across the country, as far as the Intellectual Property law allows; it decays once the firm stops paying for it.",
+  "ru": "Лаборатория компании, где она учится управлять тем, что изобретает. При полной силе она повышает пропускную способность типов зданий компании по всей стране в пределах, которые позволяет закон «Интеллектуальная собственность»; она слабеет, как только компания перестаёт за неё платить."
+ },
+ "te_pa_law_goto_tt": {
+  "en": "Open the Politics panel, where laws are enacted",
+  "ru": "Открыть панель «Политика», где принимаются законы"
+ },
+ "te_pa_law_unknown": {
+  "en": "a law",
+  "ru": "некий закон"
+ },
+ "te_pa_lawtip_against": {
+  "en": "Against: #v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_against')|0]#!",
+  "ru": "Против: #v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_against')|0]#!"
+ },
+ "te_pa_lawtip_enact_against": {
+  "en": "Against: #v [Country.MakeScope.ScriptValue('te_pa_pol_n_against')|0]#!, @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_against')|K]#! put in openly",
+  "ru": "Против: #v [Country.MakeScope.ScriptValue('te_pa_pol_n_against')|0]#!, @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_against')|K]#! вложено открыто"
+ },
+ "te_pa_lawtip_enact_for": {
+  "en": "For: #v [Country.MakeScope.ScriptValue('te_pa_pol_n_for')|0]#!, @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_for')|K]#! put in openly",
+  "ru": "За: #v [Country.MakeScope.ScriptValue('te_pa_pol_n_for')|0]#!, @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_for')|K]#! вложено открыто"
+ },
+ "te_pa_lawtip_for": {
+  "en": "For: #v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_for')|0]#!",
+  "ru": "За: #v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_for')|0]#!"
+ },
+ "te_pa_lawtip_header": {
+  "en": "Your firms, by what it does to them:",
+  "ru": "Ваши компании, по тому, что закон с ними делает:"
+ },
+ "te_pa_ledger_auto": {
+  "en": ", by standing order",
+  "ru": ", по постоянному распоряжению"
+ },
+ "te_pa_ledger_fv_many": {
+  "en": ", one of #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! firms that do",
+  "ru": ", одна из #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! компаний, которые так поступают"
+ },
+ "te_pa_ledger_header": {
+  "en": "Ledger",
+  "ru": "Книга учёта"
+ },
+ "te_pa_ledger_move_30_1": {
+  "en": "petitions the government for a monopoly charter in [ScriptContainer.GetCustom('te_pa_ledger_good')]",
+  "ru": "подаёт правительству петицию о монопольной хартии (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')])"
+ },
+ "te_pa_ledger_move_30_2": {
+  "en": "petitions the government to sue [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName] over its cartel in [ScriptContainer.GetCustom('te_pa_ledger_good')]",
+  "ru": "просит правительство подать в суд на компанию [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName] из-за её картеля (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')])"
+ },
+ "te_pa_ledger_move_30_3": {
+  "en": "petitions the government for a law or a tariff in its favor",
+  "ru": "просит правительство о законе или тарифе в её пользу"
+ },
+ "te_pa_ledger_move_30_3_antitrust": {
+  "en": "petitions the government to enact [ScriptContainer.GetCustom('te_pa_ledger_law')], so that a cartel selling to it could be sued",
+  "ru": "просит правительство принять закон [ScriptContainer.GetCustom('te_pa_ledger_law')], чтобы можно было подать иск против картеля, продающего ей"
+ },
+ "te_pa_ledger_move_30_3_labor": {
+  "en": "petitions the government to enact [ScriptContainer.GetCustom('te_pa_ledger_law')], a labor law in its favor",
+  "ru": "просит правительство принять закон [ScriptContainer.GetCustom('te_pa_ledger_law')], трудовой закон в её пользу"
+ },
+ "te_pa_ledger_move_30_3_law": {
+  "en": "petitions the government to enact [ScriptContainer.GetCustom('te_pa_ledger_law')]",
+  "ru": "просит правительство принять закон [ScriptContainer.GetCustom('te_pa_ledger_law')]"
+ },
+ "te_pa_ledger_move_30_3_lower": {
+  "en": "petitions the government to lower the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] to [ScriptContainer.GetCustom('te_pa_ledger_level_name')]",
+  "ru": "просит правительство снизить импортную пошлину (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')]) до уровня «[ScriptContainer.GetCustom('te_pa_ledger_level_name')]»"
+ },
+ "te_pa_ledger_move_30_3_raise": {
+  "en": "petitions the government to raise the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] to [ScriptContainer.GetCustom('te_pa_ledger_level_name')]",
+  "ru": "просит правительство повысить импортную пошлину (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')]) до уровня «[ScriptContainer.GetCustom('te_pa_ledger_level_name')]»"
+ },
+ "te_pa_ledger_move_30_4": {
+  "en": "petitions the government for relief",
+  "ru": "просит правительство о помощи"
+ },
+ "te_pa_ledger_move_30_4_line": {
+  "en": "petitions the government for a relief line from the treasury",
+  "ru": "просит правительство о линии помощи из казны"
+ },
+ "te_pa_ledger_move_30_4_tariff": {
+  "en": "petitions the government for a tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] to save it",
+  "ru": "просит правительство о тарифе (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')]), чтобы спастись"
+ },
+ "te_pa_ledger_move_30_5": {
+  "en": "petitions the government to protect its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "просит правительство защитить её концессию в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_move_30_6": {
+  "en": "petitions the government for investment rights in [ScriptContainer.MakeScope.Var('te_pa_l_host').GetCountry.GetName], to open a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "просит правительство о правах на инвестиции в стране [ScriptContainer.MakeScope.Var('te_pa_l_host').GetCountry.GetName], чтобы открыть концессию в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_move_30_6_via": {
+  "en": "petitions the government for investment rights in [ScriptContainer.MakeScope.Var('te_pa_l_host').GetCountry.GetName], which its overlord [ScriptContainer.MakeScope.Var('te_pa_l_grantor').GetCountry.GetName] grants, to open a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "просит правительство о правах на инвестиции в стране [ScriptContainer.MakeScope.Var('te_pa_l_host').GetCountry.GetName], которые предоставляет сюзерен — страна [ScriptContainer.MakeScope.Var('te_pa_l_grantor').GetCountry.GetName], чтобы открыть концессию в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_move_31_1": {
+  "en": "is granted a monopoly charter in [ScriptContainer.GetCustom('te_pa_ledger_good')]",
+  "ru": "получает монопольную хартию (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')])"
+ },
+ "te_pa_ledger_move_31_2": {
+  "en": "has its petition taken up: the government sues [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName]",
+  "ru": "добивается принятия петиции: правительство подаёт в суд на компанию [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName]"
+ },
+ "te_pa_ledger_move_31_3": {
+  "en": "has its petition for a law or a tariff taken up",
+  "ru": "добивается принятия петиции о законе или тарифе"
+ },
+ "te_pa_ledger_move_31_3_antitrust": {
+  "en": "has its petition taken up: the government pledges to begin enacting [ScriptContainer.GetCustom('te_pa_ledger_law')]",
+  "ru": "добивается принятия петиции: правительство обязуется начать принимать закон [ScriptContainer.GetCustom('te_pa_ledger_law')]"
+ },
+ "te_pa_ledger_move_31_3_lower": {
+  "en": "has its petition taken up: the government lowers the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] to [ScriptContainer.GetCustom('te_pa_ledger_level_name')]",
+  "ru": "добивается принятия петиции: правительство снижает импортную пошлину (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')]) до уровня «[ScriptContainer.GetCustom('te_pa_ledger_level_name')]»"
+ },
+ "te_pa_ledger_move_31_3_raise": {
+  "en": "has its petition taken up: the government sets the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] to [ScriptContainer.GetCustom('te_pa_ledger_level_name')]",
+  "ru": "добивается принятия петиции: правительство устанавливает импортную пошлину (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')]) на уровне «[ScriptContainer.GetCustom('te_pa_ledger_level_name')]»"
+ },
+ "te_pa_ledger_move_31_4": {
+  "en": "is rescued by the government",
+  "ru": "спасена правительством"
+ },
+ "te_pa_ledger_move_31_4_line": {
+  "en": "is rescued with a relief line from the treasury, for five years",
+  "ru": "спасена линией помощи из казны на пять лет"
+ },
+ "te_pa_ledger_move_31_4_tariff": {
+  "en": "is rescued with a tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')], held for five years",
+  "ru": "спасена тарифом (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')]), действующим пять лет"
+ },
+ "te_pa_ledger_move_31_5": {
+  "en": "is backed by the government in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "получает поддержку правительства в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_move_31_6": {
+  "en": "has its petition for investment rights for a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] taken up",
+  "ru": "добивается принятия петиции о правах на инвестиции для концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_move_31_moot": {
+  "en": "has its petition granted too late: what it asked for no longer stood, and nothing changed",
+  "ru": "получает удовлетворение петиции слишком поздно: то, о чём она просила, уже не действовало, и ничего не изменилось"
+ },
+ "te_pa_ledger_move_32_1": {
+  "en": "has its petition for a monopoly charter left unanswered",
+  "ru": "остаётся без ответа на петицию о монопольной хартии"
+ },
+ "te_pa_ledger_move_32_2": {
+  "en": "has its petition to sue [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName] left unanswered",
+  "ru": "остаётся без ответа на петицию о подаче иска на компанию [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName]"
+ },
+ "te_pa_ledger_move_32_3": {
+  "en": "has its petition for a law or a tariff left unanswered",
+  "ru": "остаётся без ответа на петицию о законе или тарифе"
+ },
+ "te_pa_ledger_move_32_3_antitrust": {
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] left unanswered",
+  "ru": "остаётся без ответа на петицию о законе [ScriptContainer.GetCustom('te_pa_ledger_law')]"
+ },
+ "te_pa_ledger_move_32_3_lower": {
+  "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] left unanswered",
+  "ru": "остаётся без ответа на петицию об импортной пошлине (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')])"
+ },
+ "te_pa_ledger_move_32_4": {
+  "en": "has its petition for relief left unanswered",
+  "ru": "остаётся без ответа на петицию о помощи"
+ },
+ "te_pa_ledger_move_32_5": {
+  "en": "has its petition for protection in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] left unanswered",
+  "ru": "остаётся без ответа на петицию о защите в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_move_32_6": {
+  "en": "has its petition for investment rights for a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] left unanswered",
+  "ru": "остаётся без ответа на петицию о правах на инвестиции для концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_move_33_1": {
+  "en": "is refused a monopoly charter in [ScriptContainer.GetCustom('te_pa_ledger_good')]",
+  "ru": "получает отказ в монопольной хартии (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')])"
+ },
+ "te_pa_ledger_move_33_2": {
+  "en": "is refused its petition to sue [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName]",
+  "ru": "получает отказ в петиции о подаче иска на компанию [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName]"
+ },
+ "te_pa_ledger_move_33_3": {
+  "en": "is refused a law or a tariff, and the firms against it gain Connections",
+  "ru": "получает отказ в законе или тарифе, а компании против него получают Связи"
+ },
+ "te_pa_ledger_move_33_3_antitrust": {
+  "en": "is refused [ScriptContainer.GetCustom('te_pa_ledger_law')], and the firms against it gain Connections",
+  "ru": "получает отказ в законе [ScriptContainer.GetCustom('te_pa_ledger_law')], а компании против него получают Связи"
+ },
+ "te_pa_ledger_move_33_3_lower": {
+  "en": "is refused a lower import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')], and the firms against it gain Connections",
+  "ru": "получает отказ в снижении импортной пошлины (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')]), а компании против него получают Связи"
+ },
+ "te_pa_ledger_move_33_3_raise": {
+  "en": "is refused a higher import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')], and the firms against it gain Connections",
+  "ru": "получает отказ в повышении импортной пошлины (товар: [ScriptContainer.GetCustom('te_pa_ledger_good')]), а компании против него получают Связи"
+ },
+ "te_pa_ledger_move_33_4": {
+  "en": "is let fail: its holdings lose half their strength, and its seat's workers are laid off",
+  "ru": "обречена на крах: её владения теряют половину силы, а работники её штаб-квартиры увольняются"
+ },
+ "te_pa_ledger_move_33_5": {
+  "en": "is ordered by the government to give up its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "получает от правительства приказ отказаться от концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_move_33_6": {
+  "en": "is refused investment rights for a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "получает отказ в правах на инвестиции для концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_move_unknown": {
+  "en": "petitions the government",
+  "ru": "подаёт правительству петицию"
+ },
+ "te_pa_ledger_none": {
+  "en": "Nothing recorded yet.",
+  "ru": "Пока ничего не записано."
+ },
+ "te_pa_ledger_r_1": {
+  "en": ", for its side on its law",
+  "ru": ", за свою сторону по своему закону"
+ },
+ "te_pa_ledger_r_1_law": {
+  "en": ", for its side on [ScriptContainer.GetCustom('te_pa_ledger_law')]",
+  "ru": ", за свою сторону по закону [ScriptContainer.GetCustom('te_pa_ledger_law')]"
+ },
+ "te_pa_ledger_r_1_trade": {
+  "en": ", for its side on trade",
+  "ru": ", за свою сторону по торговле"
+ },
+ "te_pa_ledger_r_2": {
+  "en": ", for its owners' group",
+  "ru": ", за группу владельцев"
+ },
+ "te_pa_ledger_r_3": {
+  "en": ", for its side on its law and its owners' group",
+  "ru": ", за свою сторону по своему закону и группу владельцев"
+ },
+ "te_pa_ledger_r_3_law": {
+  "en": ", for its side on [ScriptContainer.GetCustom('te_pa_ledger_law')] and its owners' group",
+  "ru": ", за свою сторону по закону [ScriptContainer.GetCustom('te_pa_ledger_law')] и группу владельцев"
+ },
+ "te_pa_ledger_r_3_trade": {
+  "en": ", for its side on trade and its owners' group",
+  "ru": ", за свою сторону по торговле и группу владельцев"
+ },
+ "te_pa_ledger_r_4": {
+  "en": ", for its executive's group",
+  "ru": ", за группу руководителя"
+ },
+ "te_pa_ledger_r_5": {
+  "en": ", for its side on its law and its executive's group",
+  "ru": ", за свою сторону по своему закону и группу руководителя"
+ },
+ "te_pa_ledger_r_5_law": {
+  "en": ", for its side on [ScriptContainer.GetCustom('te_pa_ledger_law')] and its executive's group",
+  "ru": ", за свою сторону по закону [ScriptContainer.GetCustom('te_pa_ledger_law')] и группу руководителя"
+ },
+ "te_pa_ledger_r_5_trade": {
+  "en": ", for its side on trade and its executive's group",
+  "ru": ", за свою сторону по торговле и группу руководителя"
+ },
+ "te_pa_ledger_r_6": {
+  "en": ", for its owners' group and its executive's",
+  "ru": ", за группу владельцев и группу руководителя"
+ },
+ "te_pa_ledger_rd_more": {
+  "en": ", one of #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! pledged concessions lost in the same two years",
+  "ru": ", одна из #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! концессий с обязательством, потерянных за те же два года"
+ },
+ "te_pa_ledger_row_ago_tt": {
+  "en": "Recorded #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ledger_months_ago')|0]#! months ago.",
+  "ru": "Записано #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ledger_months_ago')|0]#! мес. назад."
+ },
+ "te_pa_ledger_row_gone": {
+  "en": "#b A dissolved firm#! [ScriptContainer.GetCustom('te_pa_ledger_line')]",
+  "ru": "#b Распущенная компания#! [ScriptContainer.GetCustom('te_pa_ledger_line')]"
+ },
+ "te_pa_ledger_row_last_tt": {
+  "en": "Recorded last month.",
+  "ru": "Записано в прошлом месяце."
+ },
+ "te_pa_ledger_row_now_tt": {
+  "en": "Recorded this month.",
+  "ru": "Записано в этом месяце."
+ },
+ "te_pa_ledger_row_unknown": {
+  "en": "#b Author unknown:#! a firm [ScriptContainer.GetCustom('te_pa_ledger_line')]",
+  "ru": "#b Автор неизвестен:#! компания [ScriptContainer.GetCustom('te_pa_ledger_line')]"
+ },
+ "te_pa_ledger_rv_gone": {
+  "en": "a dissolved firm",
+  "ru": "распущенная компания"
+ },
+ "te_pa_ledger_rv_why_1": {
+  "en": " (a competitor; its goal is [ScriptContainer.GetCustom('te_pa_ledger_rv_goal')])",
+  "ru": " (конкурент; её цель — [ScriptContainer.GetCustom('te_pa_ledger_rv_goal')])"
+ },
+ "te_pa_ledger_rv_why_2": {
+  "en": " (the cartel selling it an input; its goal is [ScriptContainer.GetCustom('te_pa_ledger_rv_goal')])",
+  "ru": " (картель, продающий ей сырьё; её цель — [ScriptContainer.GetCustom('te_pa_ledger_rv_goal')])"
+ },
+ "te_pa_ledger_rv_why_3": {
+  "en": " (the other side of the law being enacted; its goal is [ScriptContainer.GetCustom('te_pa_ledger_rv_goal')])",
+  "ru": " (другая сторона принимаемого закона; её цель — [ScriptContainer.GetCustom('te_pa_ledger_rv_goal')])"
+ },
+ "te_pa_ledger_rv_why_4": {
+  "en": " (the other side of the petition before the government; its goal is [ScriptContainer.GetCustom('te_pa_ledger_rv_goal')])",
+  "ru": " (другая сторона петиции, стоящей перед правительством; её цель — [ScriptContainer.GetCustom('te_pa_ledger_rv_goal')])"
+ },
+ "te_pa_ledger_split3_43": {
+  "en": " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]), of the party of the [ScriptContainer.GetCustom('te_pa_ledger_ig2')] ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')]) and of the party of the [ScriptContainer.GetCustom('te_pa_ledger_ig3')] ([ScriptContainer.GetCustom('te_pa_ledger_shw_3')][ScriptContainer.GetCustom('te_pa_ledger_why_3')])",
+  "ru": " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]), партии группы «[ScriptContainer.GetCustom('te_pa_ledger_ig2')]» ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')]) и партии группы «[ScriptContainer.GetCustom('te_pa_ledger_ig3')]» ([ScriptContainer.GetCustom('te_pa_ledger_shw_3')][ScriptContainer.GetCustom('te_pa_ledger_why_3')])"
+ },
+ "te_pa_ledger_split3_44": {
+  "en": " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]), the [ScriptContainer.GetCustom('te_pa_ledger_ig2')] ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')]) and the [ScriptContainer.GetCustom('te_pa_ledger_ig3')] ([ScriptContainer.GetCustom('te_pa_ledger_shw_3')][ScriptContainer.GetCustom('te_pa_ledger_why_3')])",
+  "ru": " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]), группа «[ScriptContainer.GetCustom('te_pa_ledger_ig2')]» ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')]) и группа «[ScriptContainer.GetCustom('te_pa_ledger_ig3')]» ([ScriptContainer.GetCustom('te_pa_ledger_shw_3')][ScriptContainer.GetCustom('te_pa_ledger_why_3')])"
+ },
+ "te_pa_ledger_split_43": {
+  "en": " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]) and of the party of the [ScriptContainer.GetCustom('te_pa_ledger_ig2')] ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')])",
+  "ru": " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]) и партии группы «[ScriptContainer.GetCustom('te_pa_ledger_ig2')]» ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')])"
+ },
+ "te_pa_ledger_split_44": {
+  "en": " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]) and the [ScriptContainer.GetCustom('te_pa_ledger_ig2')] ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')])",
+  "ru": " ([ScriptContainer.GetCustom('te_pa_ledger_shw_1')][ScriptContainer.GetCustom('te_pa_ledger_why_1')]) и группа «[ScriptContainer.GetCustom('te_pa_ledger_ig2')]» ([ScriptContainer.GetCustom('te_pa_ledger_shw_2')][ScriptContainer.GetCustom('te_pa_ledger_why_2')])"
+ },
+ "te_pa_ledger_split_others_43": {
+  "en": ", and to others",
+  "ru": ", и прочим"
+ },
+ "te_pa_ledger_split_others_44": {
+  "en": " and others",
+  "ru": " и прочие"
+ },
+ "te_pa_ledger_verb_1": {
+  "en": "now seeks $te_pa_goal_1$: [ScriptContainer.GetCustom('te_pa_reason_text')]",
+  "ru": "теперь стремится к «$te_pa_goal_1$»: [ScriptContainer.GetCustom('te_pa_reason_text')]"
+ },
+ "te_pa_ledger_verb_10": {
+  "en": "is failing",
+  "ru": "терпит крах"
+ },
+ "te_pa_ledger_verb_100": {
+  "en": "stops paying for its press, to cut its costs",
+  "ru": "перестаёт платить за свою прессу, чтобы сократить расходы"
+ },
+ "te_pa_ledger_verb_101": {
+  "en": "stops paying for its foundation, to cut its costs",
+  "ru": "перестаёт платить за свой фонд, чтобы сократить расходы"
+ },
+ "te_pa_ledger_verb_102": {
+  "en": "stops paying for its laboratory, to cut its costs",
+  "ru": "перестаёт платить за свою лабораторию, чтобы сократить расходы"
+ },
+ "te_pa_ledger_verb_103": {
+  "en": "stops paying for its weakest concession, to cut its costs",
+  "ru": "перестаёт платить за свою самую слабую концессию, чтобы сократить расходы"
+ },
+ "te_pa_ledger_verb_104": {
+  "en": "pays for its holdings again",
+  "ru": "снова платит за свои владения"
+ },
+ "te_pa_ledger_verb_105": {
+  "en": "draws its relief line no longer, after @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! from the treasury",
+  "ru": "больше не получает линию помощи, получив @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! из казны"
+ },
+ "te_pa_ledger_verb_106": {
+  "en": "has its relief line ended early by the government, after @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! from the treasury",
+  "ru": "лишается линии помощи досрочно по решению правительства, получив @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! из казны"
+ },
+ "te_pa_ledger_verb_107": {
+  "en": "dissolves its cartel, the term of its rescue",
+  "ru": "распускает свой картель — условие её спасения"
+ },
+ "te_pa_ledger_verb_108": {
+  "en": "releases the regulator it had captured, the term of its rescue",
+  "ru": "освобождает захваченного ею регулятора — условие её спасения"
+ },
+ "te_pa_ledger_verb_109": {
+  "en": "is paid @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! at once in the banking panic, two years of its relief line",
+  "ru": "получает сразу @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! во время банковской паники: линия помощи за два года"
+ },
+ "te_pa_ledger_verb_11": {
+  "en": "reaches Market Power [ScriptContainer.MakeScope.ScriptValue('te_pa_ledger_size_points')|0]",
+  "ru": "достигает рыночной власти [ScriptContainer.MakeScope.ScriptValue('te_pa_ledger_size_points')|0]"
+ },
+ "te_pa_ledger_verb_12": {
+  "en": "is established",
+  "ru": "основана"
+ },
+ "te_pa_ledger_verb_120": {
+  "en": "opens a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] for @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!",
+  "ru": "открывает концессию в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] за @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!"
+ },
+ "te_pa_ledger_verb_121": {
+  "en": "no longer keeps its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "больше не держит концессию в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_verb_123": {
+  "en": "contests [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] with a firm of [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName]",
+  "ru": "оспаривает область [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] у компании из страны [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName]"
+ },
+ "te_pa_ledger_verb_124": {
+  "en": "is driven out of [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] by a firm of [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName]",
+  "ru": "вытеснена из области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] компанией из страны [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName]"
+ },
+ "te_pa_ledger_verb_125": {
+  "en": "drives a firm of [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName] out of [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "вытесняет компанию из страны [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName] из области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_verb_126": {
+  "en": "bribes officials at a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "подкупает чиновников при концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_verb_127": {
+  "en": "is exposed bribing officials in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "уличена в подкупе чиновников в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_verb_128": {
+  "en": "hires armed men to guard its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "нанимает вооружённых людей охранять концессию в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_verb_129": {
+  "en": "has its armed men cause an incident in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "её вооружённые люди вызывают инцидент в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_verb_13": {
+  "en": "is dissolved",
+  "ru": "распущена"
+ },
+ "te_pa_ledger_verb_130": {
+  "en": "faces expulsion from [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] in six months",
+  "ru": "через шесть месяцев ей грозит выдворение из области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_verb_131": {
+  "en": "is expelled from [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName][ScriptContainer.GetCustom('te_pa_ledger_ex_why')]",
+  "ru": "выдворена из области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName][ScriptContainer.GetCustom('te_pa_ledger_ex_why')]"
+ },
+ "te_pa_ledger_verb_132": {
+  "en": "is no longer to be expelled from [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "больше не подлежит выдворению из области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ },
+ "te_pa_ledger_verb_133": {
+  "en": "loses its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] to a nationalization",
+  "ru": "теряет концессию в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] из-за национализации"
  },
  "te_pa_ledger_verb_134": {
   "en": "has its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] troubled by a nationalization",
