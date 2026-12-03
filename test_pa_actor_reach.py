@@ -233,7 +233,8 @@ REF_KINDS = {
     ("var", "te_pa_r_rv_town_by_mv"): "movement",
     ("scope", "te_pa_stake_firm"): "either",
     # pa7: a campaign spend's ledger line keeps its spender (te_pa_cm_line), a firm or an organization; the line's
-    # previous one is found by te_pa_l_akind before its author is compared (te_pa_cm_line_prev)
+    # previous one is found by the line's kind and the spender's, tied, before its author is compared
+    # (te_pa_cm_line_prev; #2321: the line's kind alone compared every firm's line with an organization)
     ("scope", "te_pa_cm_line_firm"): "either",
     # organizations A2b: an organization's petition on the declared move's frame (its own country variables beside
     # the firms' te_pa_move_firm and te_pa_move_cand, so no firm reader compares it: te_pa_org_pt_effects.txt), the
@@ -825,7 +826,10 @@ class KindCompareTest(unittest.TestCase):
     2026-12-01, 192 lines in a few seconds from te_pa_page_recent_n, which a firm's page reads every frame, once a
     movement actor's lines were in the ledger). In a walk over the ledger a line's actor is compared only after its kind
     (te_pa_l_akind) or a firm-only verb is tested, and its target only after its verb (pa_actor_reach's
-    ledger_compare_findings)."""
+    ledger_compare_findings); and (#2321) only where what is tested before it, in the walk's limit and the if and else
+    blocks around the walk, leaves the line and the other side of one kind: a reference the kind table calls
+    "company" or "movement" against lines of its kind, one that may hold either with its own kind tied to the line's
+    (ledger_pair_findings)."""
 
     def test_no_ledger_line_is_compared_across_kinds(self):
         self.assertEqual([str(f) for f in reach.ledger_compare_findings(ROOT)], [])
@@ -843,6 +847,83 @@ class KindCompareTest(unittest.TestCase):
             with self.subTest(guard=guard):
                 text = seen.replace("var:te_pa_l_actor ?=", guard + "\n\t\t\t\t\tvar:te_pa_l_actor ?=")
                 self.assertEqual(bool(reach.ledger_compare_findings(ROOT, {"common/x.txt": text})), finds)
+
+    # #2321: te_pa_cm_line_prev as it stood, which an organization's Campaign reached with a political movement as the
+    # spender (scope:te_pa_l_actor): "Left side and right side during comparison were of different types (left was
+    # 'company', right was 'political_movement')", 33 lines in 18 game months of a 2003 game. The line's kind was tested;
+    # the spender's was not.
+    CM_LINE_PREV = ("te_pa_cm_line_prev = {\n\tclear_saved_scope = te_pa_cm_l_prev\n\tscope:te_pa_home = {\n\t\tif = {\n"
+                    "\t\t\tlimit = {\n\t\t\t\texists = scope:te_pa_l_target\n\t\t\t\thas_variable_list = te_pa_ledger\n"
+                    "\t\t\t}\n\t\t\tordered_in_list = {\n\t\t\t\tvariable = te_pa_ledger\n\t\t\t\tlimit = {\n"
+                    "\t\t\t\t\thas_tag = te_pa_ledger\n\t\t\t\t\tvar:te_pa_l_verb ?= $VERB$\n"
+                    "\t\t\t\t\tvar:te_pa_l_known ?= $KNOWN$\n\t\t\t\t\tNOT = { has_variable = te_pa_l_akind }\n"
+                    "\t\t\t\t\tvar:te_pa_l_actor ?= scope:te_pa_l_actor\n\t\t\t\t\tNOT = { has_variable = te_pa_l_gone }\n"
+                    "\t\t\t\t\tvar:te_pa_l_target ?= scope:te_pa_l_target\n\t\t\t\t}\n"
+                    "\t\t\t\torder_by = te_pa_ledger_recency_order\n\t\t\t\tposition = 0\n"
+                    "\t\t\t\tcheck_range_bounds = no\n\t\t\t\tsave_scope_as = te_pa_cm_l_prev\n\t\t\t}\n\t\t}\n\t}\n}\n")
+    KIND = "\t\t\t\t\tNOT = { has_variable = te_pa_l_akind }\n"
+    TIE = ("\t\t\t\t\tOR = {\n\t\t\t\t\t\tAND = {\n\t\t\t\t\t\t\tvar:te_pa_l_akind ?= 2\n"
+           "\t\t\t\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = yes }\n\t\t\t\t\t\t}\n\t\t\t\t\t\tAND = {\n"
+           "\t\t\t\t\t\t\tNOT = { has_variable = te_pa_l_akind }\n\t\t\t\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
+           "\t\t\t\t\t\t}\n\t\t\t\t\t}\n")
+
+    def pair(self, text: str) -> list:
+        return [(f.kind, f.where, f.what) for f in
+                reach.ledger_pair_findings(ROOT, REF_KINDS, {"common/scripted_effects/planted.txt": text})]
+
+    def test_no_ledger_line_is_compared_with_an_actor_of_the_other_kind(self):
+        self.assertEqual([str(f) for f in reach.ledger_pair_findings(ROOT, REF_KINDS)], [])
+
+    def test_the_campaign_lines_comparison_seen_in_game_is_found(self):
+        # the old shape passes the line-kind rule above (its kind is tested) and fails this one
+        self.assertEqual(reach.ledger_compare_findings(ROOT, {"common/x.txt": self.CM_LINE_PREV}), [])
+        self.assertEqual(self.pair(self.CM_LINE_PREV),
+                         [("kind_pair", "te_pa_cm_line_prev", "var:te_pa_l_actor = scope:te_pa_l_actor")])
+        # the line's kind and the spender's tied together pass, in the limit or around the walk
+        self.assertEqual(self.pair(self.CM_LINE_PREV.replace(self.KIND, self.TIE)), [])
+        held = self.CM_LINE_PREV.replace("\t\t\t\texists = scope:te_pa_l_target\n",
+                                         "\t\t\t\texists = scope:te_pa_l_target\n"
+                                         "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n")
+        self.assertEqual(self.pair(held), [])
+        # a tie that pairs a firm's line with a movement, or a guard that may be false on either kind, does not
+        crossed = self.TIE.replace("te_pa_is_ma = yes", "te_pa_is_ma = X").replace("te_pa_is_ma = no", "te_pa_is_ma = yes")
+        for bad in (crossed.replace("te_pa_is_ma = X", "te_pa_is_ma = no"),
+                    "\t\t\t\t\tNOT = { AND = { has_variable = te_pa_l_akind has_variable = te_pa_x } }\n"
+                    "\t\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"):
+            with self.subTest(bad=bad):
+                self.assertTrue(self.pair(self.CM_LINE_PREV.replace(self.KIND, bad)))
+        # an else reads its if's limit as false: the spender is a firm there, so a firm's line alone passes; inside
+        # the if, where the spender is a movement, it does not
+        walk = ("\t\tordered_in_list = {\n\t\t\tvariable = te_pa_ledger\n\t\t\tlimit = {\n"
+                "\t\t\t\tNOT = { has_variable = te_pa_l_akind }\n\t\t\t\tvar:te_pa_l_actor ?= scope:te_pa_l_actor\n"
+                "\t\t\t}\n\t\t}\n")
+        gate = "\tif = {\n\t\tlimit = { scope:te_pa_l_actor = { te_pa_is_ma = yes } }\n"
+        self.assertEqual(self.pair("te_pa_planted = {\n" + gate + "\t}\n\telse = {\n" + walk + "\t}\n}\n"), [])
+        self.assertTrue(self.pair("te_pa_planted = {\n" + gate + walk + "\t}\n}\n"))
+
+    def test_a_reference_of_one_kind_is_held_to_lines_of_its_kind(self):
+        walk = ("te_pa_planted = {\n\tevery_in_list = {\n\t\tvariable = te_pa_ledger\n\t\tlimit = {\n\t\t\tGUARD\n"
+                "\t\t\tvar:te_pa_l_actor ?= OTHER\n\t\t}\n\t}\n}\n")
+        for guard, other, finds in (("var:te_pa_l_akind ?= 2", "scope:te_pa_orgv_mv", False),
+                                    ("var:te_pa_l_akind ?= 2", "scope:te_pa_gone_firm", True),
+                                    ("NOT = { has_variable = te_pa_l_akind }", "scope:te_pa_gone_firm", False),
+                                    ("NOT = { has_variable = te_pa_l_akind }", "scope:te_pa_orgv_mv", True),
+                                    ("var:te_pa_l_verb ?= 126", "scope:te_pa_cn_firm", False),
+                                    ("var:te_pa_l_verb ?= 15", "scope:te_pa_cn_firm", True),
+                                    ("has_tag = te_pa_ledger", "scope:te_pa_l_actor", True)):
+            with self.subTest(guard=guard, other=other):
+                text = walk.replace("GUARD", guard).replace("OTHER", other)
+                self.assertEqual(bool(self.pair(text)), finds)
+        # the window's form: the row's actor tested in its own scope around the walk, a script value's root its own
+        page = ("te_pa_planted = {\n\tvar:te_pa_r_firm = {\n\t\tif = {\n\t\t\tlimit = { te_pa_is_ma = yes }\n"
+                "\t\t\towner = {\n\t\t\t\tevery_in_list = {\n\t\t\t\t\tvariable = te_pa_ledger_view\n"
+                "\t\t\t\t\tlimit = { GUARD var:te_pa_l_actor ?= root.var:te_pa_r_firm }\n\t\t\t\t}\n\t\t\t}\n\t\t}\n"
+                "\t}\n}\n")
+        for guard, finds in (("var:te_pa_l_akind ?= 2", False), ("NOT = { has_variable = te_pa_l_akind }", True)):
+            with self.subTest(page=guard):
+                found = reach.ledger_pair_findings(ROOT, REF_KINDS,
+                                                   {"common/script_values/planted.txt": page.replace("GUARD", guard)})
+                self.assertEqual(bool(found), finds)
 
 
 class ClassifierTest(unittest.TestCase):
