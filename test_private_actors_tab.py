@@ -304,6 +304,41 @@ class StructureTest(unittest.TestCase):
         self.assertIn("owner = root", can)
         self.assertIn("NOT = { var:te_pa_posture ?= $POSTURE$ }", can)
 
+    def test_the_concession_lists_start_collapsed_and_still_warn(self):
+        """U4 of the play-test notes of 2026-12-03: each of the Abroad section's lists collapses, as the ledger does,
+        and starts closed; its header keeps the count, and under the header of the list abroad a line names its most
+        troubled concession, recorded with the rows, so the closed list still warns."""
+        panel = _type_body(self.gui, "te_pa_abroad_panel")
+        for lst, count in (("here", "te_pa_ab_here_n"), ("out", "te_pa_ab_out_n")):
+            with self.subTest(list=lst):
+                flag = f"te_pa_ab_{lst}_open"
+                self.assertIn(f"GetVariableSystem.Toggle('{flag}')", panel)
+                rows = panel[panel.index(f"GetList('te_pa_ab_{lst}')") - 400:panel.index(f"GetList('te_pa_ab_{lst}')")]
+                self.assertIn(f"visible = \"[GetVariableSystem.Exists('{flag}')]\"", rows)
+                self.assertIn(f"ScriptValue('{count}')", self.loc[f"te_pa_ab_{lst}_count"])
+                # the one line that says there are none shows open or closed
+                end = panel.index(f'text = "te_pa_ab_{lst}_none"')
+                self.assertNotIn(flag, panel[panel.rindex("te_pa_note = {", 0, end):end])
+        # the warning line likewise, while a concession abroad is troubled
+        end = panel.index('text = "te_pa_ab_out_worst"')
+        worst = panel[panel.rindex("te_pa_line = {", 0, end):end]
+        self.assertNotIn("te_pa_ab_out_open", worst)
+        self.assertIn("ScriptValue('te_pa_ab_worst_n'), '(CFixedPoint)0'", worst)
+        # the record: from the rows (so a concession kept quietly stays out), all three fields or none, after them
+        fx = _no_comments(_read(os.path.join(REPO, "common", "scripted_effects", "te_pa_abroad_effects.txt")))
+        refresh = _txt_block(fx, "te_pa_ab_refresh")
+        self.assertGreater(refresh.index("te_pa_ab_worst_write = yes"), refresh.rindex("LIST = te_pa_ab_out"))
+        write = _txt_block(fx, "te_pa_ab_worst_write")
+        self.assertIn("variable = te_pa_ab_out", write)
+        self.assertIn("order_by = te_pa_ab_trouble_order", write)
+        self.assertLess(write.index("te_pa_ab_worst_clear = yes"), write.index("ordered_in_list"))
+        for field in ("state", "firm"):
+            self.assertIn(f"has_variable = te_pa_ab_{field}", write)
+            self.assertIn(f"name = te_pa_ab_worst_{field} value = scope:te_pa_ab_worst_row.var:te_pa_ab_{field}", write)
+        self.assertIn("te_pa_ab_worst_clear = yes", _txt_block(fx, "te_pa_abroad_teardown"))
+        for var in ("tr", "state", "firm"):
+            self.assertIn(f"te_pa_drop = {{ VAR = te_pa_ab_worst_{var} }}", _txt_block(fx, "te_pa_ab_worst_clear"))
+
     def test_the_ledger_starts_collapsed_newest_first(self):
         ledger = _type_body(self.gui, "te_pa_ledger_panel")
         self.assertIn("GetVariableSystem.Toggle('te_pa_ledger_open')", ledger)
@@ -421,7 +456,10 @@ class StructureTest(unittest.TestCase):
                                                                   "te_pa_c_emergency",
                                                                   # B2: an attack on civilians' window (a country
                                                                   # variable) that shows Protect the State
-                                                                  "te_pa_c_deed_until"}
+                                                                  "te_pa_c_deed_until",
+                                                                  # U4 of the play-test notes of 2026-12-03: the
+                                                                  # Abroad section's two lists' client-side flags
+                                                                  "te_pa_ab_here_open", "te_pa_ab_out_open"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}

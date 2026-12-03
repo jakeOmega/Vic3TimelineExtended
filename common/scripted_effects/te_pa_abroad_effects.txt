@@ -64,7 +64,8 @@
 # On a state, for one search's walk only: te_pa_cn_rhq_of (the firm with a regional headquarters there).
 # On a host country, its expulsion (§ 7.3), a countdown of its own: te_pa_ex_state, te_pa_ex_n, te_pa_ex_months,
 #   te_pa_ex_firm, te_pa_ex_home, te_pa_ex_why, te_pa_ex_again (the year's gap). The Abroad section's rows: the
-#   country lists te_pa_ab_here and te_pa_ab_out (containers, rebuilt each quarter: te_pa_ab_refresh). Its cost of the
+#   country lists te_pa_ab_here and te_pa_ab_out (containers, rebuilt each quarter: te_pa_ab_refresh), and the most
+#   troubled of te_pa_ab_out for the closed list's line (te_pa_ab_worst_tr, _state, _firm). Its cost of the
 #   foreign concessions in its states (C3): te_pa_cn_priv_wk, the weekly sum of their te_pa_c<N>_pw at its own
 #   quarter, the multiplier of its country modifier te_pa_cn_host_privileges ("Concession Privileges").
 #
@@ -2149,6 +2150,43 @@ te_pa_ab_refresh = {
 			}
 		}
 	}
+	te_pa_ab_worst_write = yes
+}
+
+# Country scope (scope:te_pa_ab_home the country), after the rows. U4 (the play-test notes of 2026-12-03): the list of
+# this country's concessions abroad starts collapsed, and while closed a line names the most troubled of them, so the
+# closed list still warns: its state, firm and Trouble (te_pa_ab_worst_state, _firm, _tr, all three or none, so the
+# line reads no unset one), from the rows, so a concession kept quietly stays out as it does from the list. None while
+# no row's Trouble is above 0. Stored with the rows, a quarter's reading as theirs is.
+te_pa_ab_worst_write = {
+	te_pa_ab_worst_clear = yes
+	if = {
+		limit = { has_variable_list = te_pa_ab_out }
+		ordered_in_list = {
+			variable = te_pa_ab_out
+			limit = {
+				te_pa_ab_trouble_order > 0
+				has_variable = te_pa_ab_state
+				has_variable = te_pa_ab_firm
+			}
+			order_by = te_pa_ab_trouble_order
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_ab_worst_row
+			scope:te_pa_ab_home = {
+				set_variable = { name = te_pa_ab_worst_tr value = scope:te_pa_ab_worst_row.var:te_pa_ab_trouble }
+				set_variable = { name = te_pa_ab_worst_state value = scope:te_pa_ab_worst_row.var:te_pa_ab_state }
+				set_variable = { name = te_pa_ab_worst_firm value = scope:te_pa_ab_worst_row.var:te_pa_ab_firm }
+			}
+		}
+	}
+}
+
+# Country scope: te_pa_ab_worst_write's record off (its rewrite, and the rule's teardown).
+te_pa_ab_worst_clear = {
+	te_pa_drop = { VAR = te_pa_ab_worst_tr }
+	te_pa_drop = { VAR = te_pa_ab_worst_state }
+	te_pa_drop = { VAR = te_pa_ab_worst_firm }
 }
 
 # State scope (scope:te_pa_ab_home the viewing country): slot N is a foreign firm's concession here: its row, and an
@@ -2490,6 +2528,7 @@ te_pa_abroad_teardown = {
 	te_pa_drop = { VAR = te_pa_ab_here_count }
 	te_pa_drop = { VAR = te_pa_ab_out_count }
 	te_pa_drop = { VAR = te_pa_ab_bribes }
+	te_pa_ab_worst_clear = yes
 	if = {
 		limit = { NOT = { has_global_variable = te_pa_cn_torn } }
 		set_global_variable = { name = te_pa_cn_torn value = 1 }
