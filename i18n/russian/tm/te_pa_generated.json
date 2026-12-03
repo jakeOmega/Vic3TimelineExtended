@@ -3,53 +3,105 @@
   "en": "$building_afghan_nassaji_kabul_mills$ [concept_throughput]",
   "ru": "$building_afghan_nassaji_kabul_mills$: [concept_throughput]"
  },
+ "building_afghan_nassaji_kabul_mills_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_afghan_nassaji_kabul_mills$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_afghan_nassaji_kabul_mills$»"
+ },
  "building_airbus_lagardere_plant_throughput_add": {
   "en": "$building_airbus_lagardere_plant$ [concept_throughput]",
   "ru": "$building_airbus_lagardere_plant$: [concept_throughput]"
+ },
+ "building_airbus_lagardere_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_airbus_lagardere_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_airbus_lagardere_plant$»"
  },
  "building_ajinomoto_kawasaki_plant_throughput_add": {
   "en": "$building_ajinomoto_kawasaki_plant$ [concept_throughput]",
   "ru": "$building_ajinomoto_kawasaki_plant$: [concept_throughput]"
  },
+ "building_ajinomoto_kawasaki_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ajinomoto_kawasaki_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ajinomoto_kawasaki_plant$»"
+ },
  "building_aker_oslo_shipyard_throughput_add": {
   "en": "$building_aker_oslo_shipyard$ [concept_throughput]",
   "ru": "$building_aker_oslo_shipyard$: [concept_throughput]"
+ },
+ "building_aker_oslo_shipyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_aker_oslo_shipyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_aker_oslo_shipyard$»"
  },
  "building_alibaba_cainiao_park_throughput_add": {
   "en": "$building_alibaba_cainiao_park$ [concept_throughput]",
   "ru": "$building_alibaba_cainiao_park$: [concept_throughput]"
  },
+ "building_alibaba_cainiao_park_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_alibaba_cainiao_park$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_alibaba_cainiao_park$»"
+ },
  "building_allatini_thessaloniki_flour_mill_throughput_add": {
   "en": "$building_allatini_thessaloniki_flour_mill$ [concept_throughput]",
   "ru": "$building_allatini_thessaloniki_flour_mill$: [concept_throughput]"
+ },
+ "building_allatini_thessaloniki_flour_mill_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_allatini_thessaloniki_flour_mill$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_allatini_thessaloniki_flour_mill$»"
  },
  "building_alpine_donawitz_steelworks_throughput_add": {
   "en": "$building_alpine_donawitz_steelworks$ [concept_throughput]",
   "ru": "$building_alpine_donawitz_steelworks$: [concept_throughput]"
  },
+ "building_alpine_donawitz_steelworks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_alpine_donawitz_steelworks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_alpine_donawitz_steelworks$»"
+ },
  "building_altos_hornos_baracaldo_furnaces_throughput_add": {
   "en": "$building_altos_hornos_baracaldo_furnaces$ [concept_throughput]",
   "ru": "$building_altos_hornos_baracaldo_furnaces$: [concept_throughput]"
+ },
+ "building_altos_hornos_baracaldo_furnaces_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_altos_hornos_baracaldo_furnaces$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_altos_hornos_baracaldo_furnaces$»"
  },
  "building_amazon_fulfillment_center_throughput_add": {
   "en": "$building_amazon_fulfillment_center$ [concept_throughput]",
   "ru": "$building_amazon_fulfillment_center$: [concept_throughput]"
  },
+ "building_amazon_fulfillment_center_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_amazon_fulfillment_center$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_amazon_fulfillment_center$»"
+ },
  "building_anglo_persian_abadan_refinery_throughput_add": {
   "en": "$building_anglo_persian_abadan_refinery$ [concept_throughput]",
   "ru": "$building_anglo_persian_abadan_refinery$: [concept_throughput]"
+ },
+ "building_anglo_persian_abadan_refinery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_anglo_persian_abadan_refinery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_anglo_persian_abadan_refinery$»"
  },
  "building_anglo_sicilian_licata_wharf_throughput_add": {
   "en": "$building_anglo_sicilian_licata_wharf$ [concept_throughput]",
   "ru": "$building_anglo_sicilian_licata_wharf$: [concept_throughput]"
  },
+ "building_anglo_sicilian_licata_wharf_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_anglo_sicilian_licata_wharf$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_anglo_sicilian_licata_wharf$»"
+ },
  "building_ansaldo_sestri_ponente_works_throughput_add": {
   "en": "$building_ansaldo_sestri_ponente_works$ [concept_throughput]",
   "ru": "$building_ansaldo_sestri_ponente_works$: [concept_throughput]"
  },
+ "building_ansaldo_sestri_ponente_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ansaldo_sestri_ponente_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ansaldo_sestri_ponente_works$»"
+ },
  "building_antimatter_engine_throughput_add": {
   "en": "$building_antimatter_engine$ [concept_throughput]",
   "ru": "$building_antimatter_engine$: [concept_throughput]"
+ },
+ "building_antimatter_engine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_antimatter_engine$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_antimatter_engine$»"
  },
  "building_anzin_colliery_throughput_add": {
   "en": "Mines d’Anzin Colliery [concept_throughput]",
@@ -63,449 +115,897 @@
   "en": "$building_ap_moller_copenhagen_wharf$ [concept_throughput]",
   "ru": "$building_ap_moller_copenhagen_wharf$: [concept_throughput]"
  },
+ "building_ap_moller_copenhagen_wharf_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ap_moller_copenhagen_wharf$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ap_moller_copenhagen_wharf$»"
+ },
  "building_apple_park_throughput_add": {
   "en": "$building_apple_park$ [concept_throughput]",
   "ru": "$building_apple_park$: [concept_throughput]"
+ },
+ "building_apple_park_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_apple_park$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_apple_park$»"
  },
  "building_argentinian_wine_mendoza_bodega_throughput_add": {
   "en": "$building_argentinian_wine_mendoza_bodega$ [concept_throughput]",
   "ru": "$building_argentinian_wine_mendoza_bodega$: [concept_throughput]"
  },
+ "building_argentinian_wine_mendoza_bodega_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_argentinian_wine_mendoza_bodega$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_argentinian_wine_mendoza_bodega$»"
+ },
  "building_armstrong_elswick_works_throughput_add": {
   "en": "$building_armstrong_elswick_works$ [concept_throughput]",
   "ru": "$building_armstrong_elswick_works$: [concept_throughput]"
+ },
+ "building_armstrong_elswick_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_armstrong_elswick_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_armstrong_elswick_works$»"
  },
  "building_asml_veldhoven_campus_throughput_add": {
   "en": "$building_asml_veldhoven_campus$ [concept_throughput]",
   "ru": "$building_asml_veldhoven_campus$: [concept_throughput]"
  },
+ "building_asml_veldhoven_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_asml_veldhoven_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_asml_veldhoven_campus$»"
+ },
  "building_assam_company_nazira_tea_estate_throughput_add": {
   "en": "$building_assam_company_nazira_tea_estate$ [concept_throughput]",
   "ru": "$building_assam_company_nazira_tea_estate$: [concept_throughput]"
+ },
+ "building_assam_company_nazira_tea_estate_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_assam_company_nazira_tea_estate$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_assam_company_nazira_tea_estate$»"
  },
  "building_axiom_space_hq_throughput_add": {
   "en": "$building_axiom_space_hq$ [concept_throughput]",
   "ru": "$building_axiom_space_hq$: [concept_throughput]"
  },
+ "building_axiom_space_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_axiom_space_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_axiom_space_hq$»"
+ },
  "building_b_grimm_bangkok_warehouse_throughput_add": {
   "en": "$building_b_grimm_bangkok_warehouse$ [concept_throughput]",
   "ru": "$building_b_grimm_bangkok_warehouse$: [concept_throughput]"
+ },
+ "building_b_grimm_bangkok_warehouse_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_b_grimm_bangkok_warehouse$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_b_grimm_bangkok_warehouse$»"
  },
  "building_bacardi_santiago_distillery_throughput_add": {
   "en": "$building_bacardi_santiago_distillery$ [concept_throughput]",
   "ru": "$building_bacardi_santiago_distillery$: [concept_throughput]"
  },
+ "building_bacardi_santiago_distillery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bacardi_santiago_distillery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bacardi_santiago_distillery$»"
+ },
  "building_bae_samlesbury_aerodrome_throughput_add": {
   "en": "$building_bae_samlesbury_aerodrome$ [concept_throughput]",
   "ru": "$building_bae_samlesbury_aerodrome$: [concept_throughput]"
+ },
+ "building_bae_samlesbury_aerodrome_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bae_samlesbury_aerodrome$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bae_samlesbury_aerodrome$»"
  },
  "building_basf_ludwigshafen_plant_throughput_add": {
   "en": "$building_basf_ludwigshafen_plant$ [concept_throughput]",
   "ru": "$building_basf_ludwigshafen_plant$: [concept_throughput]"
  },
+ "building_basf_ludwigshafen_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_basf_ludwigshafen_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_basf_ludwigshafen_plant$»"
+ },
  "building_basileiades_piraeus_works_throughput_add": {
   "en": "$building_basileiades_piraeus_works$ [concept_throughput]",
   "ru": "$building_basileiades_piraeus_works$: [concept_throughput]"
+ },
+ "building_basileiades_piraeus_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_basileiades_piraeus_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_basileiades_piraeus_works$»"
  },
  "building_bayer_leverkusen_plant_throughput_add": {
   "en": "$building_bayer_leverkusen_plant$ [concept_throughput]",
   "ru": "$building_bayer_leverkusen_plant$: [concept_throughput]"
  },
+ "building_bayer_leverkusen_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bayer_leverkusen_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bayer_leverkusen_plant$»"
+ },
  "building_bengal_coal_raniganj_mine_throughput_add": {
   "en": "$building_bengal_coal_raniganj_mine$ [concept_throughput]",
   "ru": "$building_bengal_coal_raniganj_mine$: [concept_throughput]"
+ },
+ "building_bengal_coal_raniganj_mine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bengal_coal_raniganj_mine$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bengal_coal_raniganj_mine$»"
  },
  "building_bgi_national_genebank_throughput_add": {
   "en": "$building_bgi_national_genebank$ [concept_throughput]",
   "ru": "$building_bgi_national_genebank$: [concept_throughput]"
  },
+ "building_bgi_national_genebank_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bgi_national_genebank$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bgi_national_genebank$»"
+ },
  "building_bhp_broken_hill_mine_throughput_add": {
   "en": "$building_bhp_broken_hill_mine$ [concept_throughput]",
   "ru": "$building_bhp_broken_hill_mine$: [concept_throughput]"
+ },
+ "building_bhp_broken_hill_mine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bhp_broken_hill_mine$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bhp_broken_hill_mine$»"
  },
  "building_bhp_mount_whaleback_mine_throughput_add": {
   "en": "$building_bhp_mount_whaleback_mine$ [concept_throughput]",
   "ru": "$building_bhp_mount_whaleback_mine$: [concept_throughput]"
  },
+ "building_bhp_mount_whaleback_mine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bhp_mount_whaleback_mine$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bhp_mount_whaleback_mine$»"
+ },
  "building_biocon_park_throughput_add": {
   "en": "$building_biocon_park$ [concept_throughput]",
   "ru": "$building_biocon_park$: [concept_throughput]"
+ },
+ "building_biocon_park_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_biocon_park$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_biocon_park$»"
  },
  "building_biontech_mainz_campus_throughput_add": {
   "en": "$building_biontech_mainz_campus$ [concept_throughput]",
   "ru": "$building_biontech_mainz_campus$: [concept_throughput]"
  },
+ "building_biontech_mainz_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_biontech_mainz_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_biontech_mainz_campus$»"
+ },
  "building_blackberry_rim_campus_throughput_add": {
   "en": "$building_blackberry_rim_campus$ [concept_throughput]",
   "ru": "$building_blackberry_rim_campus$: [concept_throughput]"
+ },
+ "building_blackberry_rim_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_blackberry_rim_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_blackberry_rim_campus$»"
  },
  "building_boeing_everett_factory_throughput_add": {
   "en": "$building_boeing_everett_factory$ [concept_throughput]",
   "ru": "$building_boeing_everett_factory$: [concept_throughput]"
  },
+ "building_boeing_everett_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_boeing_everett_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_boeing_everett_factory$»"
+ },
  "building_bolckow_eston_ironworks_throughput_add": {
   "en": "$building_bolckow_eston_ironworks$ [concept_throughput]",
   "ru": "$building_bolckow_eston_ironworks$: [concept_throughput]"
+ },
+ "building_bolckow_eston_ironworks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bolckow_eston_ironworks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bolckow_eston_ironworks$»"
  },
  "building_bombay_burmah_rangoon_timber_depot_throughput_add": {
   "en": "$building_bombay_burmah_rangoon_timber_depot$ [concept_throughput]",
   "ru": "$building_bombay_burmah_rangoon_timber_depot$: [concept_throughput]"
  },
+ "building_bombay_burmah_rangoon_timber_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bombay_burmah_rangoon_timber_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bombay_burmah_rangoon_timber_depot$»"
+ },
  "building_bombay_dyeing_spring_mills_throughput_add": {
   "en": "$building_bombay_dyeing_spring_mills$ [concept_throughput]",
   "ru": "$building_bombay_dyeing_spring_mills$: [concept_throughput]"
+ },
+ "building_bombay_dyeing_spring_mills_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bombay_dyeing_spring_mills$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bombay_dyeing_spring_mills$»"
  },
  "building_boston_dynamics_ai_institute_throughput_add": {
   "en": "$building_boston_dynamics_ai_institute$ [concept_throughput]",
   "ru": "$building_boston_dynamics_ai_institute$: [concept_throughput]"
  },
+ "building_boston_dynamics_ai_institute_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_boston_dynamics_ai_institute$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_boston_dynamics_ai_institute$»"
+ },
  "building_bp_refinery_complex_throughput_add": {
   "en": "$building_bp_refinery_complex$ [concept_throughput]",
   "ru": "$building_bp_refinery_complex$: [concept_throughput]"
+ },
+ "building_bp_refinery_complex_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bp_refinery_complex$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bp_refinery_complex$»"
  },
  "building_bunge_born_buenos_aires_grain_silo_throughput_add": {
   "en": "$building_bunge_born_buenos_aires_grain_silo$ [concept_throughput]",
   "ru": "$building_bunge_born_buenos_aires_grain_silo$: [concept_throughput]"
  },
+ "building_bunge_born_buenos_aires_grain_silo_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bunge_born_buenos_aires_grain_silo$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bunge_born_buenos_aires_grain_silo$»"
+ },
  "building_bytedance_data_fortress_throughput_add": {
   "en": "$building_bytedance_data_fortress$ [concept_throughput]",
   "ru": "$building_bytedance_data_fortress$: [concept_throughput]"
+ },
+ "building_bytedance_data_fortress_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_bytedance_data_fortress$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_bytedance_data_fortress$»"
  },
  "building_calcutta_electric_victoria_house_throughput_add": {
   "en": "$building_calcutta_electric_victoria_house$ [concept_throughput]",
   "ru": "$building_calcutta_electric_victoria_house$: [concept_throughput]"
  },
+ "building_calcutta_electric_victoria_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_calcutta_electric_victoria_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_calcutta_electric_victoria_house$»"
+ },
  "building_caribbean_petroleum_maracaibo_depot_throughput_add": {
   "en": "$building_caribbean_petroleum_maracaibo_depot$ [concept_throughput]",
   "ru": "$building_caribbean_petroleum_maracaibo_depot$: [concept_throughput]"
+ },
+ "building_caribbean_petroleum_maracaibo_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_caribbean_petroleum_maracaibo_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_caribbean_petroleum_maracaibo_depot$»"
  },
  "building_carnegie_homestead_mill_throughput_add": {
   "en": "$building_carnegie_homestead_mill$ [concept_throughput]",
   "ru": "$building_carnegie_homestead_mill$: [concept_throughput]"
  },
+ "building_carnegie_homestead_mill_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_carnegie_homestead_mill$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_carnegie_homestead_mill$»"
+ },
  "building_catl_gigafactory_throughput_add": {
   "en": "$building_catl_gigafactory$ [concept_throughput]",
   "ru": "$building_catl_gigafactory$: [concept_throughput]"
+ },
+ "building_catl_gigafactory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_catl_gigafactory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_catl_gigafactory$»"
  },
  "building_ccci_leopoldville_depot_throughput_add": {
   "en": "$building_ccci_leopoldville_depot$ [concept_throughput]",
   "ru": "$building_ccci_leopoldville_depot$: [concept_throughput]"
  },
+ "building_ccci_leopoldville_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ccci_leopoldville_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ccci_leopoldville_depot$»"
+ },
  "building_cfr_bucharest_railway_works_throughput_add": {
   "en": "$building_cfr_bucharest_railway_works$ [concept_throughput]",
   "ru": "$building_cfr_bucharest_railway_works$: [concept_throughput]"
+ },
+ "building_cfr_bucharest_railway_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_cfr_bucharest_railway_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_cfr_bucharest_railway_works$»"
  },
  "building_cgv_haut_brion_estate_throughput_add": {
   "en": "$building_cgv_haut_brion_estate$ [concept_throughput]",
   "ru": "$building_cgv_haut_brion_estate$: [concept_throughput]"
  },
+ "building_cgv_haut_brion_estate_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_cgv_haut_brion_estate$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_cgv_haut_brion_estate$»"
+ },
  "building_chr_hansen_copenhagen_laboratory_throughput_add": {
   "en": "$building_chr_hansen_copenhagen_laboratory$ [concept_throughput]",
   "ru": "$building_chr_hansen_copenhagen_laboratory$: [concept_throughput]"
+ },
+ "building_chr_hansen_copenhagen_laboratory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_chr_hansen_copenhagen_laboratory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_chr_hansen_copenhagen_laboratory$»"
  },
  "building_coats_ferguslie_mills_throughput_add": {
   "en": "$building_coats_ferguslie_mills$ [concept_throughput]",
   "ru": "$building_coats_ferguslie_mills$: [concept_throughput]"
  },
+ "building_coats_ferguslie_mills_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_coats_ferguslie_mills$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_coats_ferguslie_mills$»"
+ },
  "building_cochlear_global_hq_throughput_add": {
   "en": "$building_cochlear_global_hq$ [concept_throughput]",
   "ru": "$building_cochlear_global_hq$: [concept_throughput]"
+ },
+ "building_cochlear_global_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_cochlear_global_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_cochlear_global_hq$»"
  },
  "building_cockerill_seraing_works_throughput_add": {
   "en": "$building_cockerill_seraing_works$ [concept_throughput]",
   "ru": "$building_cockerill_seraing_works$: [concept_throughput]"
  },
+ "building_cockerill_seraing_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_cockerill_seraing_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_cockerill_seraing_works$»"
+ },
  "building_colt_hartford_armory_throughput_add": {
   "en": "$building_colt_hartford_armory$ [concept_throughput]",
   "ru": "$building_colt_hartford_armory$: [concept_throughput]"
+ },
+ "building_colt_hartford_armory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_colt_hartford_armory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_colt_hartford_armory$»"
  },
  "building_cordoba_railway_alta_gracia_works_throughput_add": {
   "en": "$building_cordoba_railway_alta_gracia_works$ [concept_throughput]",
   "ru": "$building_cordoba_railway_alta_gracia_works$: [concept_throughput]"
  },
+ "building_cordoba_railway_alta_gracia_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_cordoba_railway_alta_gracia_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_cordoba_railway_alta_gracia_works$»"
+ },
  "building_cramp_philadelphia_shipyard_throughput_add": {
   "en": "$building_cramp_philadelphia_shipyard$ [concept_throughput]",
   "ru": "$building_cramp_philadelphia_shipyard$: [concept_throughput]"
+ },
+ "building_cramp_philadelphia_shipyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_cramp_philadelphia_shipyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_cramp_philadelphia_shipyard$»"
  },
  "building_csfa_sicilian_sulfur_depot_throughput_add": {
   "en": "$building_csfa_sicilian_sulfur_depot$ [concept_throughput]",
   "ru": "$building_csfa_sicilian_sulfur_depot$: [concept_throughput]"
  },
+ "building_csfa_sicilian_sulfur_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_csfa_sicilian_sulfur_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_csfa_sicilian_sulfur_depot$»"
+ },
  "building_dassault_merignac_plant_throughput_add": {
   "en": "$building_dassault_merignac_plant$ [concept_throughput]",
   "ru": "$building_dassault_merignac_plant$: [concept_throughput]"
+ },
+ "building_dassault_merignac_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_dassault_merignac_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_dassault_merignac_plant$»"
  },
  "building_de_beers_sorting_office_throughput_add": {
   "en": "$building_de_beers_sorting_office$ [concept_throughput]",
   "ru": "$building_de_beers_sorting_office$: [concept_throughput]"
  },
+ "building_de_beers_sorting_office_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_de_beers_sorting_office$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_de_beers_sorting_office$»"
+ },
  "building_disney_world_throughput_add": {
   "en": "$building_disney_world$ [concept_throughput]",
   "ru": "$building_disney_world$: [concept_throughput]"
+ },
+ "building_disney_world_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_disney_world$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_disney_world$»"
  },
  "building_dmc_mulhouse_mills_throughput_add": {
   "en": "$building_dmc_mulhouse_mills$ [concept_throughput]",
   "ru": "$building_dmc_mulhouse_mills$: [concept_throughput]"
  },
+ "building_dmc_mulhouse_mills_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_dmc_mulhouse_mills$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_dmc_mulhouse_mills$»"
+ },
  "building_douro_wine_lodge_throughput_add": {
   "en": "$building_douro_wine_lodge$ [concept_throughput]",
   "ru": "$building_douro_wine_lodge$: [concept_throughput]"
+ },
+ "building_douro_wine_lodge_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_douro_wine_lodge$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_douro_wine_lodge$»"
  },
  "building_dupont_experimental_station_throughput_add": {
   "en": "$building_dupont_experimental_station$ [concept_throughput]",
   "ru": "$building_dupont_experimental_station$: [concept_throughput]"
  },
+ "building_dupont_experimental_station_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_dupont_experimental_station$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_dupont_experimental_station$»"
+ },
  "building_duro_la_felguera_steelworks_throughput_add": {
   "en": "$building_duro_la_felguera_steelworks$ [concept_throughput]",
   "ru": "$building_duro_la_felguera_steelworks$: [concept_throughput]"
+ },
+ "building_duro_la_felguera_steelworks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_duro_la_felguera_steelworks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_duro_la_felguera_steelworks$»"
  },
  "building_eea_dock_sud_power_station_throughput_add": {
   "en": "$building_eea_dock_sud_power_station$ [concept_throughput]",
   "ru": "$building_eea_dock_sud_power_station$: [concept_throughput]"
  },
+ "building_eea_dock_sud_power_station_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_eea_dock_sud_power_station$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_eea_dock_sud_power_station$»"
+ },
  "building_egyptian_rail_cairo_central_throughput_add": {
   "en": "$building_egyptian_rail_cairo_central$ [concept_throughput]",
   "ru": "$building_egyptian_rail_cairo_central$: [concept_throughput]"
+ },
+ "building_egyptian_rail_cairo_central_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_egyptian_rail_cairo_central$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_egyptian_rail_cairo_central$»"
  },
  "building_eic_trading_house_throughput_add": {
   "en": "$building_eic_trading_house$ [concept_throughput]",
   "ru": "$building_eic_trading_house$: [concept_throughput]"
  },
+ "building_eic_trading_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_eic_trading_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_eic_trading_house$»"
+ },
  "building_el_aguila_tampico_refinery_throughput_add": {
   "en": "$building_el_aguila_tampico_refinery$ [concept_throughput]",
   "ru": "$building_el_aguila_tampico_refinery$: [concept_throughput]"
+ },
+ "building_el_aguila_tampico_refinery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_el_aguila_tampico_refinery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_el_aguila_tampico_refinery$»"
  },
  "building_electricidad_caracas_power_house_throughput_add": {
   "en": "$building_electricidad_caracas_power_house$ [concept_throughput]",
   "ru": "$building_electricidad_caracas_power_house$: [concept_throughput]"
  },
+ "building_electricidad_caracas_power_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_electricidad_caracas_power_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_electricidad_caracas_power_house$»"
+ },
  "building_elso_budapesti_steam_mill_throughput_add": {
   "en": "$building_elso_budapesti_steam_mill$ [concept_throughput]",
   "ru": "$building_elso_budapesti_steam_mill$: [concept_throughput]"
+ },
+ "building_elso_budapesti_steam_mill_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_elso_budapesti_steam_mill$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_elso_budapesti_steam_mill$»"
  },
  "building_eni_palazzo_throughput_add": {
   "en": "$building_eni_palazzo$ [concept_throughput]",
   "ru": "$building_eni_palazzo$: [concept_throughput]"
  },
+ "building_eni_palazzo_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_eni_palazzo$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_eni_palazzo$»"
+ },
  "building_ericsson_telefonplan_throughput_add": {
   "en": "$building_ericsson_telefonplan$ [concept_throughput]",
   "ru": "$building_ericsson_telefonplan$: [concept_throughput]"
+ },
+ "building_ericsson_telefonplan_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ericsson_telefonplan$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ericsson_telefonplan$»"
  },
  "building_erste_brunner_maschinenwerk_throughput_add": {
   "en": "$building_erste_brunner_maschinenwerk$ [concept_throughput]",
   "ru": "$building_erste_brunner_maschinenwerk$: [concept_throughput]"
  },
+ "building_erste_brunner_maschinenwerk_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_erste_brunner_maschinenwerk$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_erste_brunner_maschinenwerk$»"
+ },
  "building_espana_industrial_sants_mills_throughput_add": {
   "en": "$building_espana_industrial_sants_mills$ [concept_throughput]",
   "ru": "$building_espana_industrial_sants_mills$: [concept_throughput]"
+ },
+ "building_espana_industrial_sants_mills_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_espana_industrial_sants_mills$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_espana_industrial_sants_mills$»"
  },
  "building_estaleiro_maua_niteroi_dockyard_throughput_add": {
   "en": "$building_estaleiro_maua_niteroi_dockyard$ [concept_throughput]",
   "ru": "$building_estaleiro_maua_niteroi_dockyard$: [concept_throughput]"
  },
+ "building_estaleiro_maua_niteroi_dockyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_estaleiro_maua_niteroi_dockyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_estaleiro_maua_niteroi_dockyard$»"
+ },
  "building_estanifera_llallagua_tin_concentrator_throughput_add": {
   "en": "$building_estanifera_llallagua_tin_concentrator$ [concept_throughput]",
   "ru": "$building_estanifera_llallagua_tin_concentrator$: [concept_throughput]"
+ },
+ "building_estanifera_llallagua_tin_concentrator_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_estanifera_llallagua_tin_concentrator$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_estanifera_llallagua_tin_concentrator$»"
  },
  "building_ethiopian_railway_dire_dawa_depot_throughput_add": {
   "en": "$building_ethiopian_railway_dire_dawa_depot$ [concept_throughput]",
   "ru": "$building_ethiopian_railway_dire_dawa_depot$: [concept_throughput]"
  },
+ "building_ethiopian_railway_dire_dawa_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ethiopian_railway_dire_dawa_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ethiopian_railway_dire_dawa_depot$»"
+ },
  "building_famae_santiago_arsenal_throughput_add": {
   "en": "$building_famae_santiago_arsenal$ [concept_throughput]",
   "ru": "$building_famae_santiago_arsenal$: [concept_throughput]"
+ },
+ "building_famae_santiago_arsenal_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_famae_santiago_arsenal$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_famae_santiago_arsenal$»"
  },
  "building_fanuc_forest_throughput_add": {
   "en": "$building_fanuc_forest$ [concept_throughput]",
   "ru": "$building_fanuc_forest$: [concept_throughput]"
  },
+ "building_fanuc_forest_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_fanuc_forest$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_fanuc_forest$»"
+ },
  "building_fcm_la_seyne_shipyard_throughput_add": {
   "en": "$building_fcm_la_seyne_shipyard$ [concept_throughput]",
   "ru": "$building_fcm_la_seyne_shipyard$: [concept_throughput]"
+ },
+ "building_fcm_la_seyne_shipyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_fcm_la_seyne_shipyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_fcm_la_seyne_shipyard$»"
  },
  "building_ferranti_hollinwood_works_throughput_add": {
   "en": "$building_ferranti_hollinwood_works$ [concept_throughput]",
   "ru": "$building_ferranti_hollinwood_works$: [concept_throughput]"
  },
+ "building_ferranti_hollinwood_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ferranti_hollinwood_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ferranti_hollinwood_works$»"
+ },
  "building_ferrari_maranello_factory_throughput_add": {
   "en": "$building_ferrari_maranello_factory$ [concept_throughput]",
   "ru": "$building_ferrari_maranello_factory$: [concept_throughput]"
+ },
+ "building_ferrari_maranello_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ferrari_maranello_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ferrari_maranello_factory$»"
  },
  "building_fiat_lingotto_factory_throughput_add": {
   "en": "$building_fiat_lingotto_factory$ [concept_throughput]",
   "ru": "$building_fiat_lingotto_factory$: [concept_throughput]"
  },
+ "building_fiat_lingotto_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_fiat_lingotto_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_fiat_lingotto_factory$»"
+ },
  "building_foochow_mawei_dockyard_throughput_add": {
   "en": "$building_foochow_mawei_dockyard$ [concept_throughput]",
   "ru": "$building_foochow_mawei_dockyard$: [concept_throughput]"
+ },
+ "building_foochow_mawei_dockyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_foochow_mawei_dockyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_foochow_mawei_dockyard$»"
  },
  "building_ford_rouge_plant_throughput_add": {
   "en": "$building_ford_rouge_plant$ [concept_throughput]",
   "ru": "$building_ford_rouge_plant$: [concept_throughput]"
  },
+ "building_ford_rouge_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ford_rouge_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ford_rouge_plant$»"
+ },
  "building_franco_belge_raismes_works_throughput_add": {
   "en": "$building_franco_belge_raismes_works$ [concept_throughput]",
   "ru": "$building_franco_belge_raismes_works$: [concept_throughput]"
+ },
+ "building_franco_belge_raismes_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_franco_belge_raismes_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_franco_belge_raismes_works$»"
  },
  "building_fundicao_ipanema_sorocaba_foundry_throughput_add": {
   "en": "$building_fundicao_ipanema_sorocaba_foundry$ [concept_throughput]",
   "ru": "$building_fundicao_ipanema_sorocaba_foundry$: [concept_throughput]"
  },
+ "building_fundicao_ipanema_sorocaba_foundry_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_fundicao_ipanema_sorocaba_foundry$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_fundicao_ipanema_sorocaba_foundry$»"
+ },
  "building_fundidora_monterrey_blast_furnace_throughput_add": {
   "en": "$building_fundidora_monterrey_blast_furnace$ [concept_throughput]",
   "ru": "$building_fundidora_monterrey_blast_furnace$: [concept_throughput]"
+ },
+ "building_fundidora_monterrey_blast_furnace_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_fundidora_monterrey_blast_furnace$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_fundidora_monterrey_blast_furnace$»"
  },
  "building_galician_boryslaw_oil_field_throughput_add": {
   "en": "$building_galician_boryslaw_oil_field$ [concept_throughput]",
   "ru": "$building_galician_boryslaw_oil_field$: [concept_throughput]"
  },
+ "building_galician_boryslaw_oil_field_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_galician_boryslaw_oil_field$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_galician_boryslaw_oil_field$»"
+ },
  "building_gavrilovic_petrinja_meatworks_throughput_add": {
   "en": "$building_gavrilovic_petrinja_meatworks$ [concept_throughput]",
   "ru": "$building_gavrilovic_petrinja_meatworks$: [concept_throughput]"
+ },
+ "building_gavrilovic_petrinja_meatworks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_gavrilovic_petrinja_meatworks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_gavrilovic_petrinja_meatworks$»"
  },
  "building_gazprom_lakhta_center_throughput_add": {
   "en": "$building_gazprom_lakhta_center$ [concept_throughput]",
   "ru": "$building_gazprom_lakhta_center$: [concept_throughput]"
  },
+ "building_gazprom_lakhta_center_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_gazprom_lakhta_center$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_gazprom_lakhta_center$»"
+ },
  "building_ge_schenectady_works_throughput_add": {
   "en": "$building_ge_schenectady_works$ [concept_throughput]",
   "ru": "$building_ge_schenectady_works$: [concept_throughput]"
+ },
+ "building_ge_schenectady_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ge_schenectady_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ge_schenectady_works$»"
  },
  "building_genentech_dna_way_campus_throughput_add": {
   "en": "$building_genentech_dna_way_campus$ [concept_throughput]",
   "ru": "$building_genentech_dna_way_campus$: [concept_throughput]"
  },
+ "building_genentech_dna_way_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_genentech_dna_way_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_genentech_dna_way_campus$»"
+ },
  "building_generic_arsenal_throughput_add": {
   "en": "$building_generic_arsenal$ [concept_throughput]",
   "ru": "$building_generic_arsenal$: [concept_throughput]"
+ },
+ "building_generic_arsenal_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_arsenal$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_arsenal$»"
  },
  "building_generic_assay_office_throughput_add": {
   "en": "$building_generic_assay_office$ [concept_throughput]",
   "ru": "$building_generic_assay_office$: [concept_throughput]"
  },
+ "building_generic_assay_office_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_assay_office$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_assay_office$»"
+ },
  "building_generic_chem_works_throughput_add": {
   "en": "$building_generic_chem_works$ [concept_throughput]",
   "ru": "$building_generic_chem_works$: [concept_throughput]"
+ },
+ "building_generic_chem_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_chem_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_chem_works$»"
  },
  "building_generic_cold_storage_throughput_add": {
   "en": "$building_generic_cold_storage$ [concept_throughput]",
   "ru": "$building_generic_cold_storage$: [concept_throughput]"
  },
+ "building_generic_cold_storage_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_cold_storage$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_cold_storage$»"
+ },
  "building_generic_colonial_depot_throughput_add": {
   "en": "$building_generic_colonial_depot$ [concept_throughput]",
   "ru": "$building_generic_colonial_depot$: [concept_throughput]"
+ },
+ "building_generic_colonial_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_colonial_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_colonial_depot$»"
  },
  "building_generic_data_fortress_throughput_add": {
   "en": "$building_generic_data_fortress$ [concept_throughput]",
   "ru": "$building_generic_data_fortress$: [concept_throughput]"
  },
+ "building_generic_data_fortress_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_data_fortress$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_data_fortress$»"
+ },
  "building_generic_dry_dock_throughput_add": {
   "en": "$building_generic_dry_dock$ [concept_throughput]",
   "ru": "$building_generic_dry_dock$: [concept_throughput]"
+ },
+ "building_generic_dry_dock_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_dry_dock$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_dry_dock$»"
  },
  "building_generic_dye_fiber_park_throughput_add": {
   "en": "$building_generic_dye_fiber_park$ [concept_throughput]",
   "ru": "$building_generic_dye_fiber_park$: [concept_throughput]"
  },
+ "building_generic_dye_fiber_park_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_dye_fiber_park$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_dye_fiber_park$»"
+ },
  "building_generic_electronics_lab_throughput_add": {
   "en": "$building_generic_electronics_lab$ [concept_throughput]",
   "ru": "$building_generic_electronics_lab$: [concept_throughput]"
+ },
+ "building_generic_electronics_lab_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_electronics_lab$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_electronics_lab$»"
  },
  "building_generic_export_warehouse_throughput_add": {
   "en": "$building_generic_export_warehouse$ [concept_throughput]",
   "ru": "$building_generic_export_warehouse$: [concept_throughput]"
  },
+ "building_generic_export_warehouse_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_export_warehouse$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_export_warehouse$»"
+ },
  "building_generic_fish_market_throughput_add": {
   "en": "$building_generic_fish_market$ [concept_throughput]",
   "ru": "$building_generic_fish_market$: [concept_throughput]"
+ },
+ "building_generic_fish_market_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_fish_market$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_fish_market$»"
  },
  "building_generic_foundry_complex_throughput_add": {
   "en": "$building_generic_foundry_complex$ [concept_throughput]",
   "ru": "$building_generic_foundry_complex$: [concept_throughput]"
  },
+ "building_generic_foundry_complex_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_foundry_complex$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_foundry_complex$»"
+ },
  "building_generic_furniture_showroom_throughput_add": {
   "en": "$building_generic_furniture_showroom$ [concept_throughput]",
   "ru": "$building_generic_furniture_showroom$: [concept_throughput]"
+ },
+ "building_generic_furniture_showroom_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_furniture_showroom$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_furniture_showroom$»"
  },
  "building_generic_granary_complex_throughput_add": {
   "en": "$building_generic_granary_complex$ [concept_throughput]",
   "ru": "$building_generic_granary_complex$: [concept_throughput]"
  },
+ "building_generic_granary_complex_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_granary_complex$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_granary_complex$»"
+ },
  "building_generic_industrial_zone_throughput_add": {
   "en": "$building_generic_industrial_zone$ [concept_throughput]",
   "ru": "$building_generic_industrial_zone$: [concept_throughput]"
+ },
+ "building_generic_industrial_zone_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_industrial_zone$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_industrial_zone$»"
  },
  "building_generic_logistics_hub_throughput_add": {
   "en": "$building_generic_logistics_hub$ [concept_throughput]",
   "ru": "$building_generic_logistics_hub$: [concept_throughput]"
  },
+ "building_generic_logistics_hub_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_logistics_hub$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_logistics_hub$»"
+ },
  "building_generic_lumber_yard_throughput_add": {
   "en": "$building_generic_lumber_yard$ [concept_throughput]",
   "ru": "$building_generic_lumber_yard$: [concept_throughput]"
+ },
+ "building_generic_lumber_yard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_lumber_yard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_lumber_yard$»"
  },
  "building_generic_machine_shop_throughput_add": {
   "en": "$building_generic_machine_shop$ [concept_throughput]",
   "ru": "$building_generic_machine_shop$: [concept_throughput]"
  },
+ "building_generic_machine_shop_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_machine_shop$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_machine_shop$»"
+ },
  "building_generic_materials_lab_throughput_add": {
   "en": "$building_generic_materials_lab$ [concept_throughput]",
   "ru": "$building_generic_materials_lab$: [concept_throughput]"
+ },
+ "building_generic_materials_lab_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_materials_lab$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_materials_lab$»"
  },
  "building_generic_media_hq_throughput_add": {
   "en": "$building_generic_media_hq$ [concept_throughput]",
   "ru": "$building_generic_media_hq$: [concept_throughput]"
  },
+ "building_generic_media_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_media_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_media_hq$»"
+ },
  "building_generic_mineral_refinery_throughput_add": {
   "en": "$building_generic_mineral_refinery$ [concept_throughput]",
   "ru": "$building_generic_mineral_refinery$: [concept_throughput]"
+ },
+ "building_generic_mineral_refinery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_mineral_refinery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_mineral_refinery$»"
  },
  "building_generic_motor_works_throughput_add": {
   "en": "$building_generic_motor_works$ [concept_throughput]",
   "ru": "$building_generic_motor_works$: [concept_throughput]"
  },
+ "building_generic_motor_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_motor_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_motor_works$»"
+ },
  "building_generic_ordnance_depot_throughput_add": {
   "en": "$building_generic_ordnance_depot$ [concept_throughput]",
   "ru": "$building_generic_ordnance_depot$: [concept_throughput]"
+ },
+ "building_generic_ordnance_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_ordnance_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_ordnance_depot$»"
  },
  "building_generic_ore_processing_throughput_add": {
   "en": "$building_generic_ore_processing$ [concept_throughput]",
   "ru": "$building_generic_ore_processing$: [concept_throughput]"
  },
+ "building_generic_ore_processing_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_ore_processing$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_ore_processing$»"
+ },
  "building_generic_paper_mill_complex_throughput_add": {
   "en": "$building_generic_paper_mill_complex$ [concept_throughput]",
   "ru": "$building_generic_paper_mill_complex$: [concept_throughput]"
+ },
+ "building_generic_paper_mill_complex_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_paper_mill_complex$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_paper_mill_complex$»"
  },
  "building_generic_power_hub_throughput_add": {
   "en": "$building_generic_power_hub$ [concept_throughput]",
   "ru": "$building_generic_power_hub$: [concept_throughput]"
  },
+ "building_generic_power_hub_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_power_hub$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_power_hub$»"
+ },
  "building_generic_proving_grounds_throughput_add": {
   "en": "$building_generic_proving_grounds$ [concept_throughput]",
   "ru": "$building_generic_proving_grounds$: [concept_throughput]"
+ },
+ "building_generic_proving_grounds_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_proving_grounds$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_proving_grounds$»"
  },
  "building_generic_rd_complex_throughput_add": {
   "en": "$building_generic_rd_complex$ [concept_throughput]",
   "ru": "$building_generic_rd_complex$: [concept_throughput]"
  },
+ "building_generic_rd_complex_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_rd_complex$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_rd_complex$»"
+ },
  "building_generic_resource_depository_throughput_add": {
   "en": "$building_generic_resource_depository$ [concept_throughput]",
   "ru": "$building_generic_resource_depository$: [concept_throughput]"
+ },
+ "building_generic_resource_depository_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_resource_depository$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_resource_depository$»"
  },
  "building_generic_robotics_institute_throughput_add": {
   "en": "$building_generic_robotics_institute$ [concept_throughput]",
   "ru": "$building_generic_robotics_institute$: [concept_throughput]"
  },
+ "building_generic_robotics_institute_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_robotics_institute$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_robotics_institute$»"
+ },
  "building_generic_silk_exchange_throughput_add": {
   "en": "$building_generic_silk_exchange$ [concept_throughput]",
   "ru": "$building_generic_silk_exchange$: [concept_throughput]"
+ },
+ "building_generic_silk_exchange_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_silk_exchange$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_silk_exchange$»"
  },
  "building_generic_tank_farm_throughput_add": {
   "en": "$building_generic_tank_farm$ [concept_throughput]",
   "ru": "$building_generic_tank_farm$: [concept_throughput]"
  },
+ "building_generic_tank_farm_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_tank_farm$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_tank_farm$»"
+ },
  "building_generic_textile_depot_throughput_add": {
   "en": "$building_generic_textile_depot$ [concept_throughput]",
   "ru": "$building_generic_textile_depot$: [concept_throughput]"
+ },
+ "building_generic_textile_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_generic_textile_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_generic_textile_depot$»"
  },
  "building_generic_vintner_hall_throughput_add": {
   "en": "Vintner’s Hall [concept_throughput]",
@@ -519,21 +1019,41 @@
   "en": "$building_getzner_bludenz_textile_works$ [concept_throughput]",
   "ru": "$building_getzner_bludenz_textile_works$: [concept_throughput]"
  },
+ "building_getzner_bludenz_textile_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_getzner_bludenz_textile_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_getzner_bludenz_textile_works$»"
+ },
  "building_googleplex_throughput_add": {
   "en": "$building_googleplex$ [concept_throughput]",
   "ru": "$building_googleplex$: [concept_throughput]"
+ },
+ "building_googleplex_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_googleplex$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_googleplex$»"
  },
  "building_gotaverken_gothenburg_shipyard_throughput_add": {
   "en": "$building_gotaverken_gothenburg_shipyard$ [concept_throughput]",
   "ru": "$building_gotaverken_gothenburg_shipyard$: [concept_throughput]"
  },
+ "building_gotaverken_gothenburg_shipyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_gotaverken_gothenburg_shipyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_gotaverken_gothenburg_shipyard$»"
+ },
  "building_gran_azucarera_aranjuez_refinery_throughput_add": {
   "en": "$building_gran_azucarera_aranjuez_refinery$ [concept_throughput]",
   "ru": "$building_gran_azucarera_aranjuez_refinery$: [concept_throughput]"
  },
+ "building_gran_azucarera_aranjuez_refinery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_gran_azucarera_aranjuez_refinery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_gran_azucarera_aranjuez_refinery$»"
+ },
  "building_great_indian_railway_jamalpur_works_throughput_add": {
   "en": "$building_great_indian_railway_jamalpur_works$ [concept_throughput]",
   "ru": "$building_great_indian_railway_jamalpur_works$: [concept_throughput]"
+ },
+ "building_great_indian_railway_jamalpur_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_great_indian_railway_jamalpur_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_great_indian_railway_jamalpur_works$»"
  },
  "building_guinness_st_james_gate_brewery_throughput_add": {
   "en": "Guinness St. James’s Gate Brewery [concept_throughput]",
@@ -547,21 +1067,41 @@
   "en": "$building_guthrie_singapore_agency$ [concept_throughput]",
   "ru": "$building_guthrie_singapore_agency$: [concept_throughput]"
  },
+ "building_guthrie_singapore_agency_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_guthrie_singapore_agency$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_guthrie_singapore_agency$»"
+ },
  "building_gwr_swindon_works_throughput_add": {
   "en": "$building_gwr_swindon_works$ [concept_throughput]",
   "ru": "$building_gwr_swindon_works$: [concept_throughput]"
+ },
+ "building_gwr_swindon_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_gwr_swindon_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_gwr_swindon_works$»"
  },
  "building_hanka_precision_hq_throughput_add": {
   "en": "$building_hanka_precision_hq$ [concept_throughput]",
   "ru": "$building_hanka_precision_hq$: [concept_throughput]"
  },
+ "building_hanka_precision_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_hanka_precision_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_hanka_precision_hq$»"
+ },
  "building_hanseong_jeongi_gwanghwamun_station_throughput_add": {
   "en": "$building_hanseong_jeongi_gwanghwamun_station$ [concept_throughput]",
   "ru": "$building_hanseong_jeongi_gwanghwamun_station$: [concept_throughput]"
  },
+ "building_hanseong_jeongi_gwanghwamun_station_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_hanseong_jeongi_gwanghwamun_station$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_hanseong_jeongi_gwanghwamun_station$»"
+ },
  "building_hanyang_arsenal_iron_works_throughput_add": {
   "en": "$building_hanyang_arsenal_iron_works$ [concept_throughput]",
   "ru": "$building_hanyang_arsenal_iron_works$: [concept_throughput]"
+ },
+ "building_hanyang_arsenal_iron_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_hanyang_arsenal_iron_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_hanyang_arsenal_iron_works$»"
  },
  "building_hbc_york_factory_throughput_add": {
   "en": "Hudson’s Bay York Factory [concept_throughput]",
@@ -575,717 +1115,1433 @@
   "en": "$building_hispano_suiza_barcelona_factory$ [concept_throughput]",
   "ru": "$building_hispano_suiza_barcelona_factory$: [concept_throughput]"
  },
+ "building_hispano_suiza_barcelona_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_hispano_suiza_barcelona_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_hispano_suiza_barcelona_factory$»"
+ },
  "building_hp_labs_throughput_add": {
   "en": "$building_hp_labs$ [concept_throughput]",
   "ru": "$building_hp_labs$: [concept_throughput]"
+ },
+ "building_hp_labs_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_hp_labs$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_hp_labs$»"
  },
  "building_huawei_ox_horn_campus_throughput_add": {
   "en": "$building_huawei_ox_horn_campus$ [concept_throughput]",
   "ru": "$building_huawei_ox_horn_campus$: [concept_throughput]"
  },
+ "building_huawei_ox_horn_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_huawei_ox_horn_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_huawei_ox_horn_campus$»"
+ },
  "building_hughes_yuzovka_steelworks_throughput_add": {
   "en": "$building_hughes_yuzovka_steelworks$ [concept_throughput]",
   "ru": "$building_hughes_yuzovka_steelworks$: [concept_throughput]"
+ },
+ "building_hughes_yuzovka_steelworks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_hughes_yuzovka_steelworks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_hughes_yuzovka_steelworks$»"
  },
  "building_hyundai_ulsan_factory_throughput_add": {
   "en": "$building_hyundai_ulsan_factory$ [concept_throughput]",
   "ru": "$building_hyundai_ulsan_factory$: [concept_throughput]"
  },
+ "building_hyundai_ulsan_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_hyundai_ulsan_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_hyundai_ulsan_factory$»"
+ },
  "building_ig_farben_buna_werke_throughput_add": {
   "en": "$building_ig_farben_buna_werke$ [concept_throughput]",
   "ru": "$building_ig_farben_buna_werke$: [concept_throughput]"
+ },
+ "building_ig_farben_buna_werke_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ig_farben_buna_werke$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ig_farben_buna_werke$»"
  },
  "building_ikea_almhult_campus_throughput_add": {
   "en": "$building_ikea_almhult_campus$ [concept_throughput]",
   "ru": "$building_ikea_almhult_campus$: [concept_throughput]"
  },
+ "building_ikea_almhult_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ikea_almhult_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ikea_almhult_campus$»"
+ },
  "building_ilva_bagnoli_steelworks_throughput_add": {
   "en": "$building_ilva_bagnoli_steelworks$ [concept_throughput]",
   "ru": "$building_ilva_bagnoli_steelworks$: [concept_throughput]"
+ },
+ "building_ilva_bagnoli_steelworks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ilva_bagnoli_steelworks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ilva_bagnoli_steelworks$»"
  },
  "building_imperial_arsenal_golden_horn_throughput_add": {
   "en": "$building_imperial_arsenal_golden_horn$ [concept_throughput]",
   "ru": "$building_imperial_arsenal_golden_horn$: [concept_throughput]"
  },
+ "building_imperial_arsenal_golden_horn_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_imperial_arsenal_golden_horn$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_imperial_arsenal_golden_horn$»"
+ },
  "building_imperial_tobacco_wills_factory_throughput_add": {
   "en": "$building_imperial_tobacco_wills_factory$ [concept_throughput]",
   "ru": "$building_imperial_tobacco_wills_factory$: [concept_throughput]"
+ },
+ "building_imperial_tobacco_wills_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_imperial_tobacco_wills_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_imperial_tobacco_wills_factory$»"
  },
  "building_infosys_mysore_campus_throughput_add": {
   "en": "$building_infosys_mysore_campus$ [concept_throughput]",
   "ru": "$building_infosys_mysore_campus$: [concept_throughput]"
  },
+ "building_infosys_mysore_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_infosys_mysore_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_infosys_mysore_campus$»"
+ },
  "building_ingen_biological_preserve_throughput_add": {
   "en": "$building_ingen_biological_preserve$ [concept_throughput]",
   "ru": "$building_ingen_biological_preserve$: [concept_throughput]"
+ },
+ "building_ingen_biological_preserve_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ingen_biological_preserve$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ingen_biological_preserve$»"
  },
  "building_ingolstadt_power_station_throughput_add": {
   "en": "$building_ingolstadt_power_station$ [concept_throughput]",
   "ru": "$building_ingolstadt_power_station$: [concept_throughput]"
  },
+ "building_ingolstadt_power_station_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ingolstadt_power_station$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ingolstadt_power_station$»"
+ },
  "building_intel_ronler_acres_throughput_add": {
   "en": "$building_intel_ronler_acres$ [concept_throughput]",
   "ru": "$building_intel_ronler_acres$: [concept_throughput]"
+ },
+ "building_intel_ronler_acres_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_intel_ronler_acres$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_intel_ronler_acres$»"
  },
  "building_iranian_state_railway_veresk_station_throughput_add": {
   "en": "$building_iranian_state_railway_veresk_station$ [concept_throughput]",
   "ru": "$building_iranian_state_railway_veresk_station$: [concept_throughput]"
  },
+ "building_iranian_state_railway_veresk_station_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_iranian_state_railway_veresk_station$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_iranian_state_railway_veresk_station$»"
+ },
  "building_izhevsk_arms_factory_throughput_add": {
   "en": "$building_izhevsk_arms_factory$ [concept_throughput]",
   "ru": "$building_izhevsk_arms_factory$: [concept_throughput]"
+ },
+ "building_izhevsk_arms_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_izhevsk_arms_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_izhevsk_arms_factory$»"
  },
  "building_jardine_princeps_house_throughput_add": {
   "en": "$building_jardine_princeps_house$ [concept_throughput]",
   "ru": "$building_jardine_princeps_house$: [concept_throughput]"
  },
+ "building_jardine_princeps_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_jardine_princeps_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_jardine_princeps_house$»"
+ },
  "building_jiangnan_nanjing_brocade_hall_throughput_add": {
   "en": "$building_jiangnan_nanjing_brocade_hall$ [concept_throughput]",
   "ru": "$building_jiangnan_nanjing_brocade_hall$: [concept_throughput]"
+ },
+ "building_jiangnan_nanjing_brocade_hall_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_jiangnan_nanjing_brocade_hall$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_jiangnan_nanjing_brocade_hall$»"
  },
  "building_jingdezhen_imperial_kiln_throughput_add": {
   "en": "$building_jingdezhen_imperial_kiln$ [concept_throughput]",
   "ru": "$building_jingdezhen_imperial_kiln$: [concept_throughput]"
  },
+ "building_jingdezhen_imperial_kiln_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_jingdezhen_imperial_kiln$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_jingdezhen_imperial_kiln$»"
+ },
  "building_john_brown_clydebank_yard_throughput_add": {
   "en": "$building_john_brown_clydebank_yard$ [concept_throughput]",
   "ru": "$building_john_brown_clydebank_yard$: [concept_throughput]"
+ },
+ "building_john_brown_clydebank_yard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_john_brown_clydebank_yard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_john_brown_clydebank_yard$»"
  },
  "building_john_holt_lagos_trading_house_throughput_add": {
   "en": "$building_john_holt_lagos_trading_house$ [concept_throughput]",
   "ru": "$building_john_holt_lagos_trading_house$: [concept_throughput]"
  },
+ "building_john_holt_lagos_trading_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_john_holt_lagos_trading_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_john_holt_lagos_trading_house$»"
+ },
  "building_jsr_yokkaichi_complex_throughput_add": {
   "en": "$building_jsr_yokkaichi_complex$ [concept_throughput]",
   "ru": "$building_jsr_yokkaichi_complex$: [concept_throughput]"
+ },
+ "building_jsr_yokkaichi_complex_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_jsr_yokkaichi_complex$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_jsr_yokkaichi_complex$»"
  },
  "building_jsw_vijayanagar_works_throughput_add": {
   "en": "$building_jsw_vijayanagar_works$ [concept_throughput]",
   "ru": "$building_jsw_vijayanagar_works$: [concept_throughput]"
  },
+ "building_jsw_vijayanagar_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_jsw_vijayanagar_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_jsw_vijayanagar_works$»"
+ },
  "building_kablin_zarate_paper_mill_throughput_add": {
   "en": "$building_kablin_zarate_paper_mill$ [concept_throughput]",
   "ru": "$building_kablin_zarate_paper_mill$: [concept_throughput]"
+ },
+ "building_kablin_zarate_paper_mill_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_kablin_zarate_paper_mill$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_kablin_zarate_paper_mill$»"
  },
  "building_kaiping_tangshan_colliery_throughput_add": {
   "en": "$building_kaiping_tangshan_colliery$ [concept_throughput]",
   "ru": "$building_kaiping_tangshan_colliery$: [concept_throughput]"
  },
+ "building_kaiping_tangshan_colliery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_kaiping_tangshan_colliery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_kaiping_tangshan_colliery$»"
+ },
  "building_kinkozan_kiyomizu_kiln_throughput_add": {
   "en": "$building_kinkozan_kiyomizu_kiln$ [concept_throughput]",
   "ru": "$building_kinkozan_kiyomizu_kiln$: [concept_throughput]"
+ },
+ "building_kinkozan_kiyomizu_kiln_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_kinkozan_kiyomizu_kiln$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_kinkozan_kiyomizu_kiln$»"
  },
  "building_kirgizian_copper_smelter_throughput_add": {
   "en": "$building_kirgizian_copper_smelter$ [concept_throughput]",
   "ru": "$building_kirgizian_copper_smelter$: [concept_throughput]"
  },
+ "building_kirgizian_copper_smelter_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_kirgizian_copper_smelter$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_kirgizian_copper_smelter$»"
+ },
  "building_klanicko_belgrade_slaughterhouse_throughput_add": {
   "en": "$building_klanicko_belgrade_slaughterhouse$ [concept_throughput]",
   "ru": "$building_klanicko_belgrade_slaughterhouse$: [concept_throughput]"
+ },
+ "building_klanicko_belgrade_slaughterhouse_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_klanicko_belgrade_slaughterhouse$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_klanicko_belgrade_slaughterhouse$»"
  },
  "building_klein_galician_paper_mill_throughput_add": {
   "en": "$building_klein_galician_paper_mill$ [concept_throughput]",
   "ru": "$building_klein_galician_paper_mill$: [concept_throughput]"
  },
+ "building_klein_galician_paper_mill_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_klein_galician_paper_mill$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_klein_galician_paper_mill$»"
+ },
  "building_kouppas_piraeus_foundry_throughput_add": {
   "en": "$building_kouppas_piraeus_foundry$ [concept_throughput]",
   "ru": "$building_kouppas_piraeus_foundry$: [concept_throughput]"
+ },
+ "building_kouppas_piraeus_foundry_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_kouppas_piraeus_foundry$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_kouppas_piraeus_foundry$»"
  },
  "building_krupp_essen_works_throughput_add": {
   "en": "$building_krupp_essen_works$ [concept_throughput]",
   "ru": "$building_krupp_essen_works$: [concept_throughput]"
  },
+ "building_krupp_essen_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_krupp_essen_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_krupp_essen_works$»"
+ },
  "building_la_rosada_buenos_aires_arsenal_throughput_add": {
   "en": "$building_la_rosada_buenos_aires_arsenal$ [concept_throughput]",
   "ru": "$building_la_rosada_buenos_aires_arsenal$: [concept_throughput]"
+ },
+ "building_la_rosada_buenos_aires_arsenal_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_la_rosada_buenos_aires_arsenal$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_la_rosada_buenos_aires_arsenal$»"
  },
  "building_lanfang_pontianak_kongsi_house_throughput_add": {
   "en": "$building_lanfang_pontianak_kongsi_house$ [concept_throughput]",
   "ru": "$building_lanfang_pontianak_kongsi_house$: [concept_throughput]"
  },
+ "building_lanfang_pontianak_kongsi_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_lanfang_pontianak_kongsi_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_lanfang_pontianak_kongsi_house$»"
+ },
  "building_lee_wilson_plantation_depot_throughput_add": {
   "en": "$building_lee_wilson_plantation_depot$ [concept_throughput]",
   "ru": "$building_lee_wilson_plantation_depot$: [concept_throughput]"
+ },
+ "building_lee_wilson_plantation_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_lee_wilson_plantation_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_lee_wilson_plantation_depot$»"
  },
  "building_lilpop_warsaw_metalworks_throughput_add": {
   "en": "$building_lilpop_warsaw_metalworks$ [concept_throughput]",
   "ru": "$building_lilpop_warsaw_metalworks$: [concept_throughput]"
  },
+ "building_lilpop_warsaw_metalworks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_lilpop_warsaw_metalworks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_lilpop_warsaw_metalworks$»"
+ },
  "building_lkab_kiruna_mine_throughput_add": {
   "en": "$building_lkab_kiruna_mine$ [concept_throughput]",
   "ru": "$building_lkab_kiruna_mine$: [concept_throughput]"
+ },
+ "building_lkab_kiruna_mine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_lkab_kiruna_mine$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_lkab_kiruna_mine$»"
  },
  "building_lockheed_skunk_works_throughput_add": {
   "en": "$building_lockheed_skunk_works$ [concept_throughput]",
   "ru": "$building_lockheed_skunk_works$: [concept_throughput]"
  },
+ "building_lockheed_skunk_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_lockheed_skunk_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_lockheed_skunk_works$»"
+ },
  "building_madura_mills_madurai_complex_throughput_add": {
   "en": "$building_madura_mills_madurai_complex$ [concept_throughput]",
   "ru": "$building_madura_mills_madurai_complex$: [concept_throughput]"
+ },
+ "building_madura_mills_madurai_complex_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_madura_mills_madurai_complex$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_madura_mills_madurai_complex$»"
  },
  "building_manfred_weiss_csepel_works_throughput_add": {
   "en": "$building_manfred_weiss_csepel_works$ [concept_throughput]",
   "ru": "$building_manfred_weiss_csepel_works$: [concept_throughput]"
  },
+ "building_manfred_weiss_csepel_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_manfred_weiss_csepel_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_manfred_weiss_csepel_works$»"
+ },
  "building_mantero_como_silk_mill_throughput_add": {
   "en": "$building_mantero_como_silk_mill$ [concept_throughput]",
   "ru": "$building_mantero_como_silk_mill$: [concept_throughput]"
+ },
+ "building_mantero_como_silk_mill_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_mantero_como_silk_mill$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_mantero_como_silk_mill$»"
  },
  "building_mantetsu_dalian_railway_hub_throughput_add": {
   "en": "$building_mantetsu_dalian_railway_hub$ [concept_throughput]",
   "ru": "$building_mantetsu_dalian_railway_hub$: [concept_throughput]"
  },
+ "building_mantetsu_dalian_railway_hub_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_mantetsu_dalian_railway_hub$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_mantetsu_dalian_railway_hub$»"
+ },
  "building_maple_tottenham_court_showroom_throughput_add": {
   "en": "$building_maple_tottenham_court_showroom$ [concept_throughput]",
   "ru": "$building_maple_tottenham_court_showroom$: [concept_throughput]"
+ },
+ "building_maple_tottenham_court_showroom_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_maple_tottenham_court_showroom$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_maple_tottenham_court_showroom$»"
  },
  "building_markwald_bangkok_rice_mill_throughput_add": {
   "en": "$building_markwald_bangkok_rice_mill$ [concept_throughput]",
   "ru": "$building_markwald_bangkok_rice_mill$: [concept_throughput]"
  },
+ "building_markwald_bangkok_rice_mill_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_markwald_bangkok_rice_mill$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_markwald_bangkok_rice_mill$»"
+ },
  "building_massey_harris_toronto_implement_works_throughput_add": {
   "en": "$building_massey_harris_toronto_implement_works$ [concept_throughput]",
   "ru": "$building_massey_harris_toronto_implement_works$: [concept_throughput]"
+ },
+ "building_massey_harris_toronto_implement_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_massey_harris_toronto_implement_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_massey_harris_toronto_implement_works$»"
  },
  "building_mav_budapest_locomotive_works_throughput_add": {
   "en": "$building_mav_budapest_locomotive_works$ [concept_throughput]",
   "ru": "$building_mav_budapest_locomotive_works$: [concept_throughput]"
  },
+ "building_mav_budapest_locomotive_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_mav_budapest_locomotive_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_mav_budapest_locomotive_works$»"
+ },
  "building_megastructure_consortium_hq_throughput_add": {
   "en": "$building_megastructure_consortium_hq$ [concept_throughput]",
   "ru": "$building_megastructure_consortium_hq$: [concept_throughput]"
+ },
+ "building_megastructure_consortium_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_megastructure_consortium_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_megastructure_consortium_hq$»"
  },
  "building_meissen_porcelain_manufactory_throughput_add": {
   "en": "$building_meissen_porcelain_manufactory$ [concept_throughput]",
   "ru": "$building_meissen_porcelain_manufactory$: [concept_throughput]"
  },
+ "building_meissen_porcelain_manufactory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_meissen_porcelain_manufactory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_meissen_porcelain_manufactory$»"
+ },
  "building_mfo_oerlikon_works_throughput_add": {
   "en": "$building_mfo_oerlikon_works$ [concept_throughput]",
   "ru": "$building_mfo_oerlikon_works$: [concept_throughput]"
+ },
+ "building_mfo_oerlikon_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_mfo_oerlikon_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_mfo_oerlikon_works$»"
  },
  "building_michelin_clermont_ferrand_throughput_add": {
   "en": "$building_michelin_clermont_ferrand$ [concept_throughput]",
   "ru": "$building_michelin_clermont_ferrand$: [concept_throughput]"
  },
+ "building_michelin_clermont_ferrand_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_michelin_clermont_ferrand$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_michelin_clermont_ferrand$»"
+ },
  "building_microsoft_redmond_campus_throughput_add": {
   "en": "$building_microsoft_redmond_campus$ [concept_throughput]",
   "ru": "$building_microsoft_redmond_campus$: [concept_throughput]"
+ },
+ "building_microsoft_redmond_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_microsoft_redmond_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_microsoft_redmond_campus$»"
  },
  "building_mind_upload_nexus_throughput_add": {
   "en": "$building_mind_upload_nexus$ [concept_throughput]",
   "ru": "$building_mind_upload_nexus$: [concept_throughput]"
  },
+ "building_mind_upload_nexus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_mind_upload_nexus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_mind_upload_nexus$»"
+ },
  "building_misr_mahalla_textile_complex_throughput_add": {
   "en": "$building_misr_mahalla_textile_complex$ [concept_throughput]",
   "ru": "$building_misr_mahalla_textile_complex$: [concept_throughput]"
+ },
+ "building_misr_mahalla_textile_complex_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_misr_mahalla_textile_complex$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_misr_mahalla_textile_complex$»"
  },
  "building_mitsubishi_nagasaki_shipyard_throughput_add": {
   "en": "$building_mitsubishi_nagasaki_shipyard$ [concept_throughput]",
   "ru": "$building_mitsubishi_nagasaki_shipyard$: [concept_throughput]"
  },
+ "building_mitsubishi_nagasaki_shipyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_mitsubishi_nagasaki_shipyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_mitsubishi_nagasaki_shipyard$»"
+ },
  "building_mitsui_trading_house_throughput_add": {
   "en": "$building_mitsui_trading_house$ [concept_throughput]",
   "ru": "$building_mitsui_trading_house$: [concept_throughput]"
+ },
+ "building_mitsui_trading_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_mitsui_trading_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_mitsui_trading_house$»"
  },
  "building_mokta_el_hadid_beni_saf_mine_throughput_add": {
   "en": "$building_mokta_el_hadid_beni_saf_mine$ [concept_throughput]",
   "ru": "$building_mokta_el_hadid_beni_saf_mine$: [concept_throughput]"
  },
+ "building_mokta_el_hadid_beni_saf_mine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_mokta_el_hadid_beni_saf_mine$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_mokta_el_hadid_beni_saf_mine$»"
+ },
  "building_monsanto_chesterfield_center_throughput_add": {
   "en": "$building_monsanto_chesterfield_center$ [concept_throughput]",
   "ru": "$building_monsanto_chesterfield_center$: [concept_throughput]"
+ },
+ "building_monsanto_chesterfield_center_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_monsanto_chesterfield_center$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_monsanto_chesterfield_center$»"
  },
  "building_morozov_orekhovo_zuevo_mills_throughput_add": {
   "en": "$building_morozov_orekhovo_zuevo_mills$ [concept_throughput]",
   "ru": "$building_morozov_orekhovo_zuevo_mills$: [concept_throughput]"
  },
+ "building_morozov_orekhovo_zuevo_mills_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_morozov_orekhovo_zuevo_mills$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_morozov_orekhovo_zuevo_mills$»"
+ },
  "building_moscow_irrigation_cotton_depot_throughput_add": {
   "en": "$building_moscow_irrigation_cotton_depot$ [concept_throughput]",
   "ru": "$building_moscow_irrigation_cotton_depot$: [concept_throughput]"
+ },
+ "building_moscow_irrigation_cotton_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_moscow_irrigation_cotton_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_moscow_irrigation_cotton_depot$»"
  },
  "building_moser_karlsbad_glass_works_throughput_add": {
   "en": "$building_moser_karlsbad_glass_works$ [concept_throughput]",
   "ru": "$building_moser_karlsbad_glass_works$: [concept_throughput]"
  },
+ "building_moser_karlsbad_glass_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_moser_karlsbad_glass_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_moser_karlsbad_glass_works$»"
+ },
  "building_mozambique_company_beira_concession_throughput_add": {
   "en": "$building_mozambique_company_beira_concession$ [concept_throughput]",
   "ru": "$building_mozambique_company_beira_concession$: [concept_throughput]"
+ },
+ "building_mozambique_company_beira_concession_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_mozambique_company_beira_concession$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_mozambique_company_beira_concession$»"
  },
  "building_nam_dinh_textile_plant_throughput_add": {
   "en": "$building_nam_dinh_textile_plant$ [concept_throughput]",
   "ru": "$building_nam_dinh_textile_plant$: [concept_throughput]"
  },
+ "building_nam_dinh_textile_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_nam_dinh_textile_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_nam_dinh_textile_plant$»"
+ },
  "building_nanofabrication_center_throughput_add": {
   "en": "$building_nanofabrication_center$ [concept_throughput]",
   "ru": "$building_nanofabrication_center$: [concept_throughput]"
+ },
+ "building_nanofabrication_center_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_nanofabrication_center$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_nanofabrication_center$»"
  },
  "building_nederlandse_petroleum_pangkalan_depot_throughput_add": {
   "en": "$building_nederlandse_petroleum_pangkalan_depot$ [concept_throughput]",
   "ru": "$building_nederlandse_petroleum_pangkalan_depot$: [concept_throughput]"
  },
+ "building_nederlandse_petroleum_pangkalan_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_nederlandse_petroleum_pangkalan_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_nederlandse_petroleum_pangkalan_depot$»"
+ },
  "building_netflix_animation_studios_throughput_add": {
   "en": "$building_netflix_animation_studios$ [concept_throughput]",
   "ru": "$building_netflix_animation_studios$: [concept_throughput]"
+ },
+ "building_netflix_animation_studios_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_netflix_animation_studios$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_netflix_animation_studios$»"
  },
  "building_neurovault_hq_throughput_add": {
   "en": "$building_neurovault_hq$ [concept_throughput]",
   "ru": "$building_neurovault_hq$: [concept_throughput]"
  },
+ "building_neurovault_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_neurovault_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_neurovault_hq$»"
+ },
  "building_nhm_factorij_batavia_throughput_add": {
   "en": "$building_nhm_factorij_batavia$ [concept_throughput]",
   "ru": "$building_nhm_factorij_batavia$: [concept_throughput]"
+ },
+ "building_nhm_factorij_batavia_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_nhm_factorij_batavia$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_nhm_factorij_batavia$»"
  },
  "building_nintendo_development_center_throughput_add": {
   "en": "$building_nintendo_development_center$ [concept_throughput]",
   "ru": "$building_nintendo_development_center$: [concept_throughput]"
  },
+ "building_nintendo_development_center_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_nintendo_development_center$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_nintendo_development_center$»"
+ },
  "building_nioc_masjed_soleyman_field_throughput_add": {
   "en": "$building_nioc_masjed_soleyman_field$ [concept_throughput]",
   "ru": "$building_nioc_masjed_soleyman_field$: [concept_throughput]"
+ },
+ "building_nioc_masjed_soleyman_field_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_nioc_masjed_soleyman_field$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_nioc_masjed_soleyman_field$»"
  },
  "building_nobel_baku_refinery_throughput_add": {
   "en": "$building_nobel_baku_refinery$ [concept_throughput]",
   "ru": "$building_nobel_baku_refinery$: [concept_throughput]"
  },
+ "building_nobel_baku_refinery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_nobel_baku_refinery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_nobel_baku_refinery$»"
+ },
  "building_noda_shoyu_goyogura_throughput_add": {
   "en": "$building_noda_shoyu_goyogura$ [concept_throughput]",
   "ru": "$building_noda_shoyu_goyogura$: [concept_throughput]"
+ },
+ "building_noda_shoyu_goyogura_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_noda_shoyu_goyogura$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_noda_shoyu_goyogura$»"
  },
  "building_nokia_cable_works_throughput_add": {
   "en": "$building_nokia_cable_works$ [concept_throughput]",
   "ru": "$building_nokia_cable_works$: [concept_throughput]"
  },
+ "building_nokia_cable_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_nokia_cable_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_nokia_cable_works$»"
+ },
  "building_norsk_hydro_rjukan_plant_throughput_add": {
   "en": "$building_norsk_hydro_rjukan_plant$ [concept_throughput]",
   "ru": "$building_norsk_hydro_rjukan_plant$: [concept_throughput]"
+ },
+ "building_norsk_hydro_rjukan_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_norsk_hydro_rjukan_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_norsk_hydro_rjukan_plant$»"
  },
  "building_novo_nordisk_kalundborg_plant_throughput_add": {
   "en": "$building_novo_nordisk_kalundborg_plant$ [concept_throughput]",
   "ru": "$building_novo_nordisk_kalundborg_plant$: [concept_throughput]"
  },
+ "building_novo_nordisk_kalundborg_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_novo_nordisk_kalundborg_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_novo_nordisk_kalundborg_plant$»"
+ },
  "building_nvidia_endeavor_campus_throughput_add": {
   "en": "$building_nvidia_endeavor_campus$ [concept_throughput]",
   "ru": "$building_nvidia_endeavor_campus$: [concept_throughput]"
+ },
+ "building_nvidia_endeavor_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_nvidia_endeavor_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_nvidia_endeavor_campus$»"
  },
  "building_ocmc_unsan_gold_mines_throughput_add": {
   "en": "$building_ocmc_unsan_gold_mines$ [concept_throughput]",
   "ru": "$building_ocmc_unsan_gold_mines$: [concept_throughput]"
  },
+ "building_ocmc_unsan_gold_mines_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ocmc_unsan_gold_mines$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ocmc_unsan_gold_mines$»"
+ },
  "building_ocp_khouribga_mine_throughput_add": {
   "en": "$building_ocp_khouribga_mine$ [concept_throughput]",
   "ru": "$building_ocp_khouribga_mine$: [concept_throughput]"
+ },
+ "building_ocp_khouribga_mine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ocp_khouribga_mine$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ocp_khouribga_mine$»"
  },
  "building_oevg_steyr_arms_works_throughput_add": {
   "en": "$building_oevg_steyr_arms_works$ [concept_throughput]",
   "ru": "$building_oevg_steyr_arms_works$: [concept_throughput]"
  },
+ "building_oevg_steyr_arms_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_oevg_steyr_arms_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_oevg_steyr_arms_works$»"
+ },
  "building_ong_lung_sheng_tea_warehouse_throughput_add": {
   "en": "$building_ong_lung_sheng_tea_warehouse$ [concept_throughput]",
   "ru": "$building_ong_lung_sheng_tea_warehouse$: [concept_throughput]"
+ },
+ "building_ong_lung_sheng_tea_warehouse_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ong_lung_sheng_tea_warehouse$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ong_lung_sheng_tea_warehouse$»"
  },
  "building_openai_research_lab_throughput_add": {
   "en": "$building_openai_research_lab$ [concept_throughput]",
   "ru": "$building_openai_research_lab$: [concept_throughput]"
  },
+ "building_openai_research_lab_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_openai_research_lab$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_openai_research_lab$»"
+ },
  "building_opium_ghazipur_factory_throughput_add": {
   "en": "$building_opium_ghazipur_factory$ [concept_throughput]",
   "ru": "$building_opium_ghazipur_factory$: [concept_throughput]"
+ },
+ "building_opium_ghazipur_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_opium_ghazipur_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_opium_ghazipur_factory$»"
  },
  "building_oracle_cloud_data_center_throughput_add": {
   "en": "$building_oracle_cloud_data_center$ [concept_throughput]",
   "ru": "$building_oracle_cloud_data_center$: [concept_throughput]"
  },
+ "building_oracle_cloud_data_center_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_oracle_cloud_data_center$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_oracle_cloud_data_center$»"
+ },
  "building_orient_express_sirkeci_terminal_throughput_add": {
   "en": "$building_orient_express_sirkeci_terminal$ [concept_throughput]",
   "ru": "$building_orient_express_sirkeci_terminal$: [concept_throughput]"
+ },
+ "building_orient_express_sirkeci_terminal_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_orient_express_sirkeci_terminal$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_orient_express_sirkeci_terminal$»"
  },
  "building_oriental_dev_kunsan_granary_throughput_add": {
   "en": "$building_oriental_dev_kunsan_granary$ [concept_throughput]",
   "ru": "$building_oriental_dev_kunsan_granary$: [concept_throughput]"
  },
+ "building_oriental_dev_kunsan_granary_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_oriental_dev_kunsan_granary$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_oriental_dev_kunsan_granary$»"
+ },
  "building_panama_company_culebra_cut_throughput_add": {
   "en": "$building_panama_company_culebra_cut$ [concept_throughput]",
   "ru": "$building_panama_company_culebra_cut$: [concept_throughput]"
+ },
+ "building_panama_company_culebra_cut_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_panama_company_culebra_cut$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_panama_company_culebra_cut$»"
  },
  "building_paradox_kvarnholmen_studio_throughput_add": {
   "en": "$building_paradox_kvarnholmen_studio$ [concept_throughput]",
   "ru": "$building_paradox_kvarnholmen_studio$: [concept_throughput]"
  },
+ "building_paradox_kvarnholmen_studio_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_paradox_kvarnholmen_studio$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_paradox_kvarnholmen_studio$»"
+ },
  "building_pedro_domecq_jerez_bodega_throughput_add": {
   "en": "$building_pedro_domecq_jerez_bodega$ [concept_throughput]",
   "ru": "$building_pedro_domecq_jerez_bodega$: [concept_throughput]"
+ },
+ "building_pedro_domecq_jerez_bodega_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_pedro_domecq_jerez_bodega$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_pedro_domecq_jerez_bodega$»"
  },
  "building_pernambuco_recife_cotton_mill_throughput_add": {
   "en": "$building_pernambuco_recife_cotton_mill$ [concept_throughput]",
   "ru": "$building_pernambuco_recife_cotton_mill$: [concept_throughput]"
  },
+ "building_pernambuco_recife_cotton_mill_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_pernambuco_recife_cotton_mill$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_pernambuco_recife_cotton_mill$»"
+ },
  "building_perskhlopok_cotton_combines_throughput_add": {
   "en": "$building_perskhlopok_cotton_combines$ [concept_throughput]",
   "ru": "$building_perskhlopok_cotton_combines$: [concept_throughput]"
+ },
+ "building_perskhlopok_cotton_combines_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_perskhlopok_cotton_combines$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_perskhlopok_cotton_combines$»"
  },
  "building_persshelk_silk_reeling_house_throughput_add": {
   "en": "$building_persshelk_silk_reeling_house$ [concept_throughput]",
   "ru": "$building_persshelk_silk_reeling_house$: [concept_throughput]"
  },
+ "building_persshelk_silk_reeling_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_persshelk_silk_reeling_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_persshelk_silk_reeling_house$»"
+ },
  "building_peruvian_amazon_iquitos_depot_throughput_add": {
   "en": "$building_peruvian_amazon_iquitos_depot$ [concept_throughput]",
   "ru": "$building_peruvian_amazon_iquitos_depot$: [concept_throughput]"
+ },
+ "building_peruvian_amazon_iquitos_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_peruvian_amazon_iquitos_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_peruvian_amazon_iquitos_depot$»"
  },
  "building_petrobras_cenpes_center_throughput_add": {
   "en": "$building_petrobras_cenpes_center$ [concept_throughput]",
   "ru": "$building_petrobras_cenpes_center$: [concept_throughput]"
  },
+ "building_petrobras_cenpes_center_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_petrobras_cenpes_center$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_petrobras_cenpes_center$»"
+ },
  "building_pfizer_rd_campus_throughput_add": {
   "en": "$building_pfizer_rd_campus$ [concept_throughput]",
   "ru": "$building_pfizer_rd_campus$: [concept_throughput]"
+ },
+ "building_pfizer_rd_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_pfizer_rd_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_pfizer_rd_campus$»"
  },
  "building_philips_eindhoven_natlab_throughput_add": {
   "en": "$building_philips_eindhoven_natlab$ [concept_throughput]",
   "ru": "$building_philips_eindhoven_natlab$: [concept_throughput]"
  },
+ "building_philips_eindhoven_natlab_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_philips_eindhoven_natlab$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_philips_eindhoven_natlab$»"
+ },
  "building_pirelli_bicocca_plant_throughput_add": {
   "en": "$building_pirelli_bicocca_plant$ [concept_throughput]",
   "ru": "$building_pirelli_bicocca_plant$: [concept_throughput]"
+ },
+ "building_pirelli_bicocca_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_pirelli_bicocca_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_pirelli_bicocca_plant$»"
  },
  "building_portalis_lyon_silk_house_throughput_add": {
   "en": "$building_portalis_lyon_silk_house$ [concept_throughput]",
   "ru": "$building_portalis_lyon_silk_house$: [concept_throughput]"
  },
+ "building_portalis_lyon_silk_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_portalis_lyon_silk_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_portalis_lyon_silk_house$»"
+ },
  "building_prussian_railway_directorate_throughput_add": {
   "en": "$building_prussian_railway_directorate$ [concept_throughput]",
   "ru": "$building_prussian_railway_directorate$: [concept_throughput]"
+ },
+ "building_prussian_railway_directorate_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_prussian_railway_directorate$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_prussian_railway_directorate$»"
  },
  "building_putilov_works_throughput_add": {
   "en": "$building_putilov_works$ [concept_throughput]",
   "ru": "$building_putilov_works$: [concept_throughput]"
  },
+ "building_putilov_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_putilov_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_putilov_works$»"
+ },
  "building_rac_sitka_trading_post_throughput_add": {
   "en": "$building_rac_sitka_trading_post$ [concept_throughput]",
   "ru": "$building_rac_sitka_trading_post$: [concept_throughput]"
+ },
+ "building_rac_sitka_trading_post_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_rac_sitka_trading_post$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_rac_sitka_trading_post$»"
  },
  "building_ralli_odessa_grain_elevator_throughput_add": {
   "en": "$building_ralli_odessa_grain_elevator$ [concept_throughput]",
   "ru": "$building_ralli_odessa_grain_elevator$: [concept_throughput]"
  },
+ "building_ralli_odessa_grain_elevator_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ralli_odessa_grain_elevator$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ralli_odessa_grain_elevator$»"
+ },
  "building_ramirez_vila_real_cannery_throughput_add": {
   "en": "$building_ramirez_vila_real_cannery$ [concept_throughput]",
   "ru": "$building_ramirez_vila_real_cannery$: [concept_throughput]"
+ },
+ "building_ramirez_vila_real_cannery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ramirez_vila_real_cannery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ramirez_vila_real_cannery$»"
  },
  "building_rejoovenesense_compound_throughput_add": {
   "en": "$building_rejoovenesense_compound$ [concept_throughput]",
   "ru": "$building_rejoovenesense_compound$: [concept_throughput]"
  },
+ "building_rejoovenesense_compound_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_rejoovenesense_compound$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_rejoovenesense_compound$»"
+ },
  "building_rekal_hq_throughput_add": {
   "en": "$building_rekal_hq$ [concept_throughput]",
   "ru": "$building_rekal_hq$: [concept_throughput]"
+ },
+ "building_rekal_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_rekal_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_rekal_hq$»"
  },
  "building_reliance_jamnagar_refinery_throughput_add": {
   "en": "$building_reliance_jamnagar_refinery$ [concept_throughput]",
   "ru": "$building_reliance_jamnagar_refinery$: [concept_throughput]"
  },
+ "building_reliance_jamnagar_refinery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_reliance_jamnagar_refinery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_reliance_jamnagar_refinery$»"
+ },
  "building_renault_billancourt_plant_throughput_add": {
   "en": "$building_renault_billancourt_plant$ [concept_throughput]",
   "ru": "$building_renault_billancourt_plant$: [concept_throughput]"
+ },
+ "building_renault_billancourt_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_renault_billancourt_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_renault_billancourt_plant$»"
  },
  "building_rheinmetall_unterluss_proving_ground_throughput_add": {
   "en": "$building_rheinmetall_unterluss_proving_ground$ [concept_throughput]",
   "ru": "$building_rheinmetall_unterluss_proving_ground$: [concept_throughput]"
  },
+ "building_rheinmetall_unterluss_proving_ground_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_rheinmetall_unterluss_proving_ground$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_rheinmetall_unterluss_proving_ground$»"
+ },
  "building_ricordi_galleria_vittorio_emanuele_throughput_add": {
   "en": "$building_ricordi_galleria_vittorio_emanuele$ [concept_throughput]",
   "ru": "$building_ricordi_galleria_vittorio_emanuele$: [concept_throughput]"
+ },
+ "building_ricordi_galleria_vittorio_emanuele_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ricordi_galleria_vittorio_emanuele$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ricordi_galleria_vittorio_emanuele$»"
  },
  "building_roche_tower_throughput_add": {
   "en": "$building_roche_tower$ [concept_throughput]",
   "ru": "$building_roche_tower$: [concept_throughput]"
  },
+ "building_roche_tower_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_roche_tower$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_roche_tower$»"
+ },
  "building_rodriguez_arguelles_havana_tobacco_house_throughput_add": {
   "en": "$building_rodriguez_arguelles_havana_tobacco_house$ [concept_throughput]",
   "ru": "$building_rodriguez_arguelles_havana_tobacco_house$: [concept_throughput]"
+ },
+ "building_rodriguez_arguelles_havana_tobacco_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_rodriguez_arguelles_havana_tobacco_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_rodriguez_arguelles_havana_tobacco_house$»"
  },
  "building_rolls_royce_derby_works_throughput_add": {
   "en": "$building_rolls_royce_derby_works$ [concept_throughput]",
   "ru": "$building_rolls_royce_derby_works$: [concept_throughput]"
  },
+ "building_rolls_royce_derby_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_rolls_royce_derby_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_rolls_royce_derby_works$»"
+ },
  "building_romanian_star_ploiesti_refinery_throughput_add": {
   "en": "$building_romanian_star_ploiesti_refinery$ [concept_throughput]",
   "ru": "$building_romanian_star_ploiesti_refinery$: [concept_throughput]"
+ },
+ "building_romanian_star_ploiesti_refinery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_romanian_star_ploiesti_refinery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_romanian_star_ploiesti_refinery$»"
  },
  "building_rosatom_mayak_association_throughput_add": {
   "en": "$building_rosatom_mayak_association$ [concept_throughput]",
   "ru": "$building_rosatom_mayak_association$: [concept_throughput]"
  },
+ "building_rosatom_mayak_association_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_rosatom_mayak_association$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_rosatom_mayak_association$»"
+ },
  "building_roscosmos_vostochny_cosmodrome_throughput_add": {
   "en": "$building_roscosmos_vostochny_cosmodrome$ [concept_throughput]",
   "ru": "$building_roscosmos_vostochny_cosmodrome$: [concept_throughput]"
+ },
+ "building_roscosmos_vostochny_cosmodrome_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_roscosmos_vostochny_cosmodrome$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_roscosmos_vostochny_cosmodrome$»"
  },
  "building_rosen_association_hq_throughput_add": {
   "en": "$building_rosen_association_hq$ [concept_throughput]",
   "ru": "$building_rosen_association_hq$: [concept_throughput]"
  },
+ "building_rosen_association_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_rosen_association_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_rosen_association_hq$»"
+ },
  "building_rossi_sao_leopoldo_arms_factory_throughput_add": {
   "en": "$building_rossi_sao_leopoldo_arms_factory$ [concept_throughput]",
   "ru": "$building_rossi_sao_leopoldo_arms_factory$: [concept_throughput]"
+ },
+ "building_rossi_sao_leopoldo_arms_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_rossi_sao_leopoldo_arms_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_rossi_sao_leopoldo_arms_factory$»"
  },
  "building_saint_etienne_arms_manufactory_throughput_add": {
   "en": "$building_saint_etienne_arms_manufactory$ [concept_throughput]",
   "ru": "$building_saint_etienne_arms_manufactory$: [concept_throughput]"
  },
+ "building_saint_etienne_arms_manufactory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_saint_etienne_arms_manufactory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_saint_etienne_arms_manufactory$»"
+ },
  "building_samsung_digital_city_throughput_add": {
   "en": "$building_samsung_digital_city$ [concept_throughput]",
   "ru": "$building_samsung_digital_city$: [concept_throughput]"
+ },
+ "building_samsung_digital_city_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_samsung_digital_city$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_samsung_digital_city$»"
  },
  "building_san_miguel_manila_brewery_throughput_add": {
   "en": "$building_san_miguel_manila_brewery$ [concept_throughput]",
   "ru": "$building_san_miguel_manila_brewery$: [concept_throughput]"
  },
+ "building_san_miguel_manila_brewery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_san_miguel_manila_brewery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_san_miguel_manila_brewery$»"
+ },
  "building_sandford_newcastle_natal_ironworks_throughput_add": {
   "en": "$building_sandford_newcastle_natal_ironworks$ [concept_throughput]",
   "ru": "$building_sandford_newcastle_natal_ironworks$: [concept_throughput]"
+ },
+ "building_sandford_newcastle_natal_ironworks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sandford_newcastle_natal_ironworks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sandford_newcastle_natal_ironworks$»"
  },
  "building_sansinena_avellaneda_frigorifico_throughput_add": {
   "en": "$building_sansinena_avellaneda_frigorifico$ [concept_throughput]",
   "ru": "$building_sansinena_avellaneda_frigorifico$: [concept_throughput]"
  },
+ "building_sansinena_avellaneda_frigorifico_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sansinena_avellaneda_frigorifico$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sansinena_avellaneda_frigorifico$»"
+ },
  "building_sao_paulo_railway_paranapiacaba_workshop_throughput_add": {
   "en": "$building_sao_paulo_railway_paranapiacaba_workshop$ [concept_throughput]",
   "ru": "$building_sao_paulo_railway_paranapiacaba_workshop$: [concept_throughput]"
+ },
+ "building_sao_paulo_railway_paranapiacaba_workshop_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sao_paulo_railway_paranapiacaba_workshop$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sao_paulo_railway_paranapiacaba_workshop$»"
  },
  "building_sap_headquarters_throughput_add": {
   "en": "$building_sap_headquarters$ [concept_throughput]",
   "ru": "$building_sap_headquarters$: [concept_throughput]"
  },
+ "building_sap_headquarters_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sap_headquarters$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sap_headquarters$»"
+ },
  "building_sassoon_bombay_docks_throughput_add": {
   "en": "$building_sassoon_bombay_docks$ [concept_throughput]",
   "ru": "$building_sassoon_bombay_docks$: [concept_throughput]"
+ },
+ "building_sassoon_bombay_docks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sassoon_bombay_docks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sassoon_bombay_docks$»"
  },
  "building_saudi_aramco_abqaiq_plant_throughput_add": {
   "en": "$building_saudi_aramco_abqaiq_plant$ [concept_throughput]",
   "ru": "$building_saudi_aramco_abqaiq_plant$: [concept_throughput]"
  },
+ "building_saudi_aramco_abqaiq_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_saudi_aramco_abqaiq_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_saudi_aramco_abqaiq_plant$»"
+ },
  "building_schichau_elbing_shipyard_throughput_add": {
   "en": "$building_schichau_elbing_shipyard$ [concept_throughput]",
   "ru": "$building_schichau_elbing_shipyard$: [concept_throughput]"
+ },
+ "building_schichau_elbing_shipyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_schichau_elbing_shipyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_schichau_elbing_shipyard$»"
  },
  "building_schneider_le_creusot_throughput_add": {
   "en": "$building_schneider_le_creusot$ [concept_throughput]",
   "ru": "$building_schneider_le_creusot$: [concept_throughput]"
  },
+ "building_schneider_le_creusot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_schneider_le_creusot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_schneider_le_creusot$»"
+ },
  "building_secn_ferrol_shipyard_throughput_add": {
   "en": "$building_secn_ferrol_shipyard$ [concept_throughput]",
   "ru": "$building_secn_ferrol_shipyard$: [concept_throughput]"
+ },
+ "building_secn_ferrol_shipyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_secn_ferrol_shipyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_secn_ferrol_shipyard$»"
  },
  "building_sfct_hon_gai_collieries_throughput_add": {
   "en": "$building_sfct_hon_gai_collieries$ [concept_throughput]",
   "ru": "$building_sfct_hon_gai_collieries$: [concept_throughput]"
  },
+ "building_sfct_hon_gai_collieries_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sfct_hon_gai_collieries$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sfct_hon_gai_collieries$»"
+ },
  "building_shell_pernis_refinery_throughput_add": {
   "en": "$building_shell_pernis_refinery$ [concept_throughput]",
   "ru": "$building_shell_pernis_refinery$: [concept_throughput]"
+ },
+ "building_shell_pernis_refinery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_shell_pernis_refinery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_shell_pernis_refinery$»"
  },
  "building_sherkat_shemali_cotton_gin_throughput_add": {
   "en": "$building_sherkat_shemali_cotton_gin$ [concept_throughput]",
   "ru": "$building_sherkat_shemali_cotton_gin$: [concept_throughput]"
  },
+ "building_sherkat_shemali_cotton_gin_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sherkat_shemali_cotton_gin$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sherkat_shemali_cotton_gin$»"
+ },
  "building_sherkate_eslamiya_isfahan_mill_throughput_add": {
   "en": "$building_sherkate_eslamiya_isfahan_mill$ [concept_throughput]",
   "ru": "$building_sherkate_eslamiya_isfahan_mill$: [concept_throughput]"
+ },
+ "building_sherkate_eslamiya_isfahan_mill_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sherkate_eslamiya_isfahan_mill$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sherkate_eslamiya_isfahan_mill$»"
  },
  "building_shopify_fulfillment_hub_throughput_add": {
   "en": "$building_shopify_fulfillment_hub$ [concept_throughput]",
   "ru": "$building_shopify_fulfillment_hub$: [concept_throughput]"
  },
+ "building_shopify_fulfillment_hub_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_shopify_fulfillment_hub$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_shopify_fulfillment_hub$»"
+ },
  "building_siam_electric_wat_liab_station_throughput_add": {
   "en": "$building_siam_electric_wat_liab_station$ [concept_throughput]",
   "ru": "$building_siam_electric_wat_liab_station$: [concept_throughput]"
+ },
+ "building_siam_electric_wat_liab_station_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_siam_electric_wat_liab_station$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_siam_electric_wat_liab_station$»"
  },
  "building_sibur_tobolsk_complex_throughput_add": {
   "en": "$building_sibur_tobolsk_complex$ [concept_throughput]",
   "ru": "$building_sibur_tobolsk_complex$: [concept_throughput]"
  },
+ "building_sibur_tobolsk_complex_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sibur_tobolsk_complex$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sibur_tobolsk_complex$»"
+ },
  "building_siemens_erlangen_campus_throughput_add": {
   "en": "$building_siemens_erlangen_campus$ [concept_throughput]",
   "ru": "$building_siemens_erlangen_campus$: [concept_throughput]"
+ },
+ "building_siemens_erlangen_campus_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_siemens_erlangen_campus$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_siemens_erlangen_campus$»"
  },
  "building_skoda_pilsen_works_throughput_add": {
   "en": "$building_skoda_pilsen_works$ [concept_throughput]",
   "ru": "$building_skoda_pilsen_works$: [concept_throughput]"
  },
+ "building_skoda_pilsen_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_skoda_pilsen_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_skoda_pilsen_works$»"
+ },
  "building_softbank_vision_fund_hq_throughput_add": {
   "en": "$building_softbank_vision_fund_hq$ [concept_throughput]",
   "ru": "$building_softbank_vision_fund_hq$: [concept_throughput]"
+ },
+ "building_softbank_vision_fund_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_softbank_vision_fund_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_softbank_vision_fund_hq$»"
  },
  "building_sony_pictures_studios_throughput_add": {
   "en": "$building_sony_pictures_studios$ [concept_throughput]",
   "ru": "$building_sony_pictures_studios$: [concept_throughput]"
  },
+ "building_sony_pictures_studios_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sony_pictures_studios$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sony_pictures_studios$»"
+ },
  "building_spacex_starbase_throughput_add": {
   "en": "$building_spacex_starbase$ [concept_throughput]",
   "ru": "$building_spacex_starbase$: [concept_throughput]"
+ },
+ "building_spacex_starbase_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_spacex_starbase$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_spacex_starbase$»"
  },
  "building_standard_oil_refinery_throughput_add": {
   "en": "$building_standard_oil_refinery$ [concept_throughput]",
   "ru": "$building_standard_oil_refinery$: [concept_throughput]"
  },
+ "building_standard_oil_refinery_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_standard_oil_refinery$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_standard_oil_refinery$»"
+ },
  "building_steel_brothers_syriam_depot_throughput_add": {
   "en": "$building_steel_brothers_syriam_depot$ [concept_throughput]",
   "ru": "$building_steel_brothers_syriam_depot$: [concept_throughput]"
+ },
+ "building_steel_brothers_syriam_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_steel_brothers_syriam_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_steel_brothers_syriam_depot$»"
  },
  "building_stf_fiume_torpedo_works_throughput_add": {
   "en": "$building_stf_fiume_torpedo_works$ [concept_throughput]",
   "ru": "$building_stf_fiume_torpedo_works$: [concept_throughput]"
  },
+ "building_stf_fiume_torpedo_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_stf_fiume_torpedo_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_stf_fiume_torpedo_works$»"
+ },
  "building_stt_haskoy_shipyard_throughput_add": {
   "en": "$building_stt_haskoy_shipyard$ [concept_throughput]",
   "ru": "$building_stt_haskoy_shipyard$: [concept_throughput]"
+ },
+ "building_stt_haskoy_shipyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_stt_haskoy_shipyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_stt_haskoy_shipyard$»"
  },
  "building_sudamericana_valparaiso_pier_throughput_add": {
   "en": "$building_sudamericana_valparaiso_pier$ [concept_throughput]",
   "ru": "$building_sudamericana_valparaiso_pier$: [concept_throughput]"
  },
+ "building_sudamericana_valparaiso_pier_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sudamericana_valparaiso_pier$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sudamericana_valparaiso_pier$»"
+ },
  "building_suez_company_ismailia_hq_throughput_add": {
   "en": "$building_suez_company_ismailia_hq$ [concept_throughput]",
   "ru": "$building_suez_company_ismailia_hq$: [concept_throughput]"
+ },
+ "building_suez_company_ismailia_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_suez_company_ismailia_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_suez_company_ismailia_hq$»"
  },
  "building_sumitomo_besshi_mine_throughput_add": {
   "en": "$building_sumitomo_besshi_mine$ [concept_throughput]",
   "ru": "$building_sumitomo_besshi_mine$: [concept_throughput]"
  },
+ "building_sumitomo_besshi_mine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sumitomo_besshi_mine$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sumitomo_besshi_mine$»"
+ },
  "building_sunhwaguk_seoul_tobacco_factory_throughput_add": {
   "en": "$building_sunhwaguk_seoul_tobacco_factory$ [concept_throughput]",
   "ru": "$building_sunhwaguk_seoul_tobacco_factory$: [concept_throughput]"
+ },
+ "building_sunhwaguk_seoul_tobacco_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_sunhwaguk_seoul_tobacco_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_sunhwaguk_seoul_tobacco_factory$»"
  },
  "building_synthetics_plant_fruit_throughput_add": {
   "en": "$building_synthetics_plant_fruit$ [concept_throughput]",
   "ru": "$building_synthetics_plant_fruit$: [concept_throughput]"
  },
+ "building_synthetics_plant_fruit_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_synthetics_plant_fruit$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_synthetics_plant_fruit$»"
+ },
  "building_tashkent_railroad_workshops_throughput_add": {
   "en": "$building_tashkent_railroad_workshops$ [concept_throughput]",
   "ru": "$building_tashkent_railroad_workshops$: [concept_throughput]"
+ },
+ "building_tashkent_railroad_workshops_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_tashkent_railroad_workshops$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_tashkent_railroad_workshops$»"
  },
  "building_tata_jamshedpur_works_throughput_add": {
   "en": "$building_tata_jamshedpur_works$ [concept_throughput]",
   "ru": "$building_tata_jamshedpur_works$: [concept_throughput]"
  },
+ "building_tata_jamshedpur_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_tata_jamshedpur_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_tata_jamshedpur_works$»"
+ },
  "building_tencent_seafront_towers_throughput_add": {
   "en": "$building_tencent_seafront_towers$ [concept_throughput]",
   "ru": "$building_tencent_seafront_towers$: [concept_throughput]"
+ },
+ "building_tencent_seafront_towers_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_tencent_seafront_towers$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_tencent_seafront_towers$»"
  },
  "building_tessier_ashpool_hq_throughput_add": {
   "en": "$building_tessier_ashpool_hq$ [concept_throughput]",
   "ru": "$building_tessier_ashpool_hq$: [concept_throughput]"
  },
+ "building_tessier_ashpool_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_tessier_ashpool_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_tessier_ashpool_hq$»"
+ },
  "building_thonet_bystrice_bentwood_factory_throughput_add": {
   "en": "$building_thonet_bystrice_bentwood_factory$ [concept_throughput]",
   "ru": "$building_thonet_bystrice_bentwood_factory$: [concept_throughput]"
+ },
+ "building_thonet_bystrice_bentwood_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_thonet_bystrice_bentwood_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_thonet_bystrice_bentwood_factory$»"
  },
  "building_thyssen_steelworks_throughput_add": {
   "en": "$building_thyssen_steelworks$ [concept_throughput]",
   "ru": "$building_thyssen_steelworks$: [concept_throughput]"
  },
+ "building_thyssen_steelworks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_thyssen_steelworks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_thyssen_steelworks$»"
+ },
  "building_tobacco_regie_cibali_factory_throughput_add": {
   "en": "$building_tobacco_regie_cibali_factory$ [concept_throughput]",
   "ru": "$building_tobacco_regie_cibali_factory$: [concept_throughput]"
+ },
+ "building_tobacco_regie_cibali_factory_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_tobacco_regie_cibali_factory$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_tobacco_regie_cibali_factory$»"
  },
  "building_tokyo_electric_asakusa_station_throughput_add": {
   "en": "$building_tokyo_electric_asakusa_station$ [concept_throughput]",
   "ru": "$building_tokyo_electric_asakusa_station$: [concept_throughput]"
  },
+ "building_tokyo_electric_asakusa_station_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_tokyo_electric_asakusa_station$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_tokyo_electric_asakusa_station$»"
+ },
  "building_toyota_kaikan_plant_throughput_add": {
   "en": "$building_toyota_kaikan_plant$ [concept_throughput]",
   "ru": "$building_toyota_kaikan_plant$: [concept_throughput]"
+ },
+ "building_toyota_kaikan_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_toyota_kaikan_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_toyota_kaikan_plant$»"
  },
  "building_trubia_cannon_foundry_throughput_add": {
   "en": "$building_trubia_cannon_foundry$ [concept_throughput]",
   "ru": "$building_trubia_cannon_foundry$: [concept_throughput]"
  },
+ "building_trubia_cannon_foundry_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_trubia_cannon_foundry$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_trubia_cannon_foundry$»"
+ },
  "building_tsmc_fab_18_throughput_add": {
   "en": "$building_tsmc_fab_18$ [concept_throughput]",
   "ru": "$building_tsmc_fab_18$: [concept_throughput]"
+ },
+ "building_tsmc_fab_18_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_tsmc_fab_18$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_tsmc_fab_18$»"
  },
  "building_turkish_petroleum_kirkuk_depot_throughput_add": {
   "en": "$building_turkish_petroleum_kirkuk_depot$ [concept_throughput]",
   "ru": "$building_turkish_petroleum_kirkuk_depot$: [concept_throughput]"
  },
+ "building_turkish_petroleum_kirkuk_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_turkish_petroleum_kirkuk_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_turkish_petroleum_kirkuk_depot$»"
+ },
  "building_tycho_manufacturing_hq_throughput_add": {
   "en": "$building_tycho_manufacturing_hq$ [concept_throughput]",
   "ru": "$building_tycho_manufacturing_hq$: [concept_throughput]"
+ },
+ "building_tycho_manufacturing_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_tycho_manufacturing_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_tycho_manufacturing_hq$»"
  },
  "building_uniao_fabril_barreiro_plant_throughput_add": {
   "en": "$building_uniao_fabril_barreiro_plant$ [concept_throughput]",
   "ru": "$building_uniao_fabril_barreiro_plant$: [concept_throughput]"
  },
+ "building_uniao_fabril_barreiro_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_uniao_fabril_barreiro_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_uniao_fabril_barreiro_plant$»"
+ },
  "building_united_fruit_great_white_fleet_terminal_throughput_add": {
   "en": "$building_united_fruit_great_white_fleet_terminal$ [concept_throughput]",
   "ru": "$building_united_fruit_great_white_fleet_terminal$: [concept_throughput]"
+ },
+ "building_united_fruit_great_white_fleet_terminal_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_united_fruit_great_white_fleet_terminal$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_united_fruit_great_white_fleet_terminal$»"
  },
  "building_united_tobacco_moscow_plant_throughput_add": {
   "en": "$building_united_tobacco_moscow_plant$ [concept_throughput]",
   "ru": "$building_united_tobacco_moscow_plant$: [concept_throughput]"
  },
+ "building_united_tobacco_moscow_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_united_tobacco_moscow_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_united_tobacco_moscow_plant$»"
+ },
  "building_universal_studios_hollywood_throughput_add": {
   "en": "$building_universal_studios_hollywood$ [concept_throughput]",
   "ru": "$building_universal_studios_hollywood$: [concept_throughput]"
+ },
+ "building_universal_studios_hollywood_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_universal_studios_hollywood$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_universal_studios_hollywood$»"
  },
  "building_ursus_warsaw_tractor_plant_throughput_add": {
   "en": "$building_ursus_warsaw_tractor_plant$ [concept_throughput]",
   "ru": "$building_ursus_warsaw_tractor_plant$: [concept_throughput]"
  },
+ "building_ursus_warsaw_tractor_plant_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ursus_warsaw_tractor_plant$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ursus_warsaw_tractor_plant$»"
+ },
  "building_vale_carajas_mine_throughput_add": {
   "en": "$building_vale_carajas_mine$ [concept_throughput]",
   "ru": "$building_vale_carajas_mine$: [concept_throughput]"
+ },
+ "building_vale_carajas_mine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_vale_carajas_mine$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_vale_carajas_mine$»"
  },
  "building_van_vlissingen_oostenburg_works_throughput_add": {
   "en": "$building_van_vlissingen_oostenburg_works$ [concept_throughput]",
   "ru": "$building_van_vlissingen_oostenburg_works$: [concept_throughput]"
  },
+ "building_van_vlissingen_oostenburg_works_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_van_vlissingen_oostenburg_works$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_van_vlissingen_oostenburg_works$»"
+ },
  "building_verizon_building_throughput_add": {
   "en": "$building_verizon_building$ [concept_throughput]",
   "ru": "$building_verizon_building$: [concept_throughput]"
+ },
+ "building_verizon_building_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_verizon_building$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_verizon_building$»"
  },
  "building_vodka_monopoly_warehouse_throughput_add": {
   "en": "$building_vodka_monopoly_warehouse$ [concept_throughput]",
   "ru": "$building_vodka_monopoly_warehouse$: [concept_throughput]"
  },
+ "building_vodka_monopoly_warehouse_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_vodka_monopoly_warehouse$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_vodka_monopoly_warehouse$»"
+ },
  "building_volkswagen_autostadt_throughput_add": {
   "en": "$building_volkswagen_autostadt$ [concept_throughput]",
   "ru": "$building_volkswagen_autostadt$: [concept_throughput]"
+ },
+ "building_volkswagen_autostadt_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_volkswagen_autostadt$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_volkswagen_autostadt$»"
  },
  "building_wadia_bombay_dockyard_throughput_add": {
   "en": "$building_wadia_bombay_dockyard$ [concept_throughput]",
   "ru": "$building_wadia_bombay_dockyard$: [concept_throughput]"
  },
+ "building_wadia_bombay_dockyard_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_wadia_bombay_dockyard$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_wadia_bombay_dockyard$»"
+ },
  "building_west_ural_oil_depot_throughput_add": {
   "en": "$building_west_ural_oil_depot$ [concept_throughput]",
   "ru": "$building_west_ural_oil_depot$: [concept_throughput]"
+ },
+ "building_west_ural_oil_depot_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_west_ural_oil_depot$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_west_ural_oil_depot$»"
  },
  "building_white_star_albion_house_throughput_add": {
   "en": "$building_white_star_albion_house$ [concept_throughput]",
   "ru": "$building_white_star_albion_house$: [concept_throughput]"
  },
+ "building_white_star_albion_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_white_star_albion_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_white_star_albion_house$»"
+ },
  "building_witkowitzer_ostrava_ironworks_throughput_add": {
   "en": "$building_witkowitzer_ostrava_ironworks$ [concept_throughput]",
   "ru": "$building_witkowitzer_ostrava_ironworks$: [concept_throughput]"
+ },
+ "building_witkowitzer_ostrava_ironworks_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_witkowitzer_ostrava_ironworks$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_witkowitzer_ostrava_ironworks$»"
  },
  "building_worth_rue_de_la_paix_atelier_throughput_add": {
   "en": "$building_worth_rue_de_la_paix_atelier$ [concept_throughput]",
   "ru": "$building_worth_rue_de_la_paix_atelier$: [concept_throughput]"
  },
+ "building_worth_rue_de_la_paix_atelier_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_worth_rue_de_la_paix_atelier$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_worth_rue_de_la_paix_atelier$»"
+ },
  "building_yasuda_atosanupuri_mine_throughput_add": {
   "en": "$building_yasuda_atosanupuri_mine$ [concept_throughput]",
   "ru": "$building_yasuda_atosanupuri_mine$: [concept_throughput]"
+ },
+ "building_yasuda_atosanupuri_mine_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_yasuda_atosanupuri_mine$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_yasuda_atosanupuri_mine$»"
  },
  "building_ynchausti_manila_trading_house_throughput_add": {
   "en": "$building_ynchausti_manila_trading_house$ [concept_throughput]",
   "ru": "$building_ynchausti_manila_trading_house$: [concept_throughput]"
  },
+ "building_ynchausti_manila_trading_house_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_ynchausti_manila_trading_house$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_ynchausti_manila_trading_house$»"
+ },
  "building_yoyodyne_propulsion_hq_throughput_add": {
   "en": "$building_yoyodyne_propulsion_hq$ [concept_throughput]",
   "ru": "$building_yoyodyne_propulsion_hq$: [concept_throughput]"
  },
+ "building_yoyodyne_propulsion_hq_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_yoyodyne_propulsion_hq$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_yoyodyne_propulsion_hq$»"
+ },
  "building_zastava_kragujevac_arsenal_throughput_add": {
   "en": "$building_zastava_kragujevac_arsenal$ [concept_throughput]",
   "ru": "$building_zastava_kragujevac_arsenal$: [concept_throughput]"
+ },
+ "building_zastava_kragujevac_arsenal_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of $building_zastava_kragujevac_arsenal$ buildings",
+  "ru": "Бонус или штраф к входящим и выпускаемым товарам зданий группы «$building_zastava_kragujevac_arsenal$»"
  },
  "te_pa_cartel_rents_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_holding_cartel_rents$",
@@ -2591,6 +3847,150 @@
   "en": "$company_zastava$ $te_pa_holding_cartel_rents$",
   "ru": "$company_zastava$: $te_pa_holding_cartel_rents$"
  },
+ "te_pa_cn_groups_agriculture_extraction": {
+  "en": "$bg_agriculture$ and $bg_extraction$",
+  "ru": "$bg_agriculture$ и $bg_extraction$"
+ },
+ "te_pa_cn_groups_agriculture_extraction_plantations": {
+  "en": "$bg_agriculture$, $bg_extraction$ and $bg_plantations$",
+  "ru": "$bg_agriculture$, $bg_extraction$ и $bg_plantations$"
+ },
+ "te_pa_cn_groups_agriculture_heavy_industry_plantations": {
+  "en": "$bg_agriculture$, $bg_heavy_industry$ and $bg_plantations$",
+  "ru": "$bg_agriculture$, $bg_heavy_industry$ и $bg_plantations$"
+ },
+ "te_pa_cn_groups_agriculture_infrastructure": {
+  "en": "$bg_agriculture$ and $bg_infrastructure$",
+  "ru": "$bg_agriculture$ и $bg_infrastructure$"
+ },
+ "te_pa_cn_groups_agriculture_light_industry": {
+  "en": "$bg_agriculture$ and $bg_light_industry$",
+  "ru": "$bg_agriculture$ и $bg_light_industry$"
+ },
+ "te_pa_cn_groups_agriculture_plantations": {
+  "en": "$bg_agriculture$ and $bg_plantations$",
+  "ru": "$bg_agriculture$ и $bg_plantations$"
+ },
+ "te_pa_cn_groups_extraction_heavy_industry": {
+  "en": "$bg_extraction$ and $bg_heavy_industry$",
+  "ru": "$bg_extraction$ и $bg_heavy_industry$"
+ },
+ "te_pa_cn_groups_extraction_heavy_industry_infrastructure": {
+  "en": "$bg_extraction$, $bg_heavy_industry$ and $bg_infrastructure$",
+  "ru": "$bg_extraction$, $bg_heavy_industry$ и $bg_infrastructure$"
+ },
+ "te_pa_cn_groups_extraction_heavy_industry_light_industry": {
+  "en": "$bg_extraction$, $bg_heavy_industry$ and $bg_light_industry$",
+  "ru": "$bg_extraction$, $bg_heavy_industry$ и $bg_light_industry$"
+ },
+ "te_pa_cn_groups_extraction_heavy_industry_power": {
+  "en": "$bg_extraction$, $bg_heavy_industry$ and $bg_power$",
+  "ru": "$bg_extraction$, $bg_heavy_industry$ и $bg_power$"
+ },
+ "te_pa_cn_groups_extraction_high_tech": {
+  "en": "$bg_extraction$ and $bg_high_tech$",
+  "ru": "$bg_extraction$ и $bg_high_tech$"
+ },
+ "te_pa_cn_groups_extraction_high_tech_light_industry_power": {
+  "en": "$bg_extraction$, $bg_high_tech$, $bg_light_industry$ and $bg_power$",
+  "ru": "$bg_extraction$, $bg_high_tech$, $bg_light_industry$ и $bg_power$"
+ },
+ "te_pa_cn_groups_extraction_infrastructure": {
+  "en": "$bg_extraction$ and $bg_infrastructure$",
+  "ru": "$bg_extraction$ и $bg_infrastructure$"
+ },
+ "te_pa_cn_groups_extraction_infrastructure_light_industry": {
+  "en": "$bg_extraction$, $bg_infrastructure$ and $bg_light_industry$",
+  "ru": "$bg_extraction$, $bg_infrastructure$ и $bg_light_industry$"
+ },
+ "te_pa_cn_groups_extraction_light_industry": {
+  "en": "$bg_extraction$ and $bg_light_industry$",
+  "ru": "$bg_extraction$ и $bg_light_industry$"
+ },
+ "te_pa_cn_groups_extraction_plantations_ranching": {
+  "en": "$bg_extraction$, $bg_plantations$ and $bg_ranching$",
+  "ru": "$bg_extraction$, $bg_plantations$ и $bg_ranching$"
+ },
+ "te_pa_cn_groups_extraction_power": {
+  "en": "$bg_extraction$ and $bg_power$",
+  "ru": "$bg_extraction$ и $bg_power$"
+ },
+ "te_pa_cn_groups_heavy_industry_infrastructure": {
+  "en": "$bg_heavy_industry$ and $bg_infrastructure$",
+  "ru": "$bg_heavy_industry$ и $bg_infrastructure$"
+ },
+ "te_pa_cn_groups_heavy_industry_light_industry": {
+  "en": "$bg_heavy_industry$ and $bg_light_industry$",
+  "ru": "$bg_heavy_industry$ и $bg_light_industry$"
+ },
+ "te_pa_cn_groups_heavy_industry_light_industry_military_industry": {
+  "en": "$bg_heavy_industry$, $bg_light_industry$ and $bg_military_industry$",
+  "ru": "$bg_heavy_industry$, $bg_light_industry$ и $bg_military_industry$"
+ },
+ "te_pa_cn_groups_heavy_industry_military_industry": {
+  "en": "$bg_heavy_industry$ and $bg_military_industry$",
+  "ru": "$bg_heavy_industry$ и $bg_military_industry$"
+ },
+ "te_pa_cn_groups_heavy_industry_military_industry_ship_construction": {
+  "en": "$bg_heavy_industry$, $bg_military_industry$ and $bg_ship_construction$",
+  "ru": "$bg_heavy_industry$, $bg_military_industry$ и $bg_ship_construction$"
+ },
+ "te_pa_cn_groups_heavy_industry_power": {
+  "en": "$bg_heavy_industry$ and $bg_power$",
+  "ru": "$bg_heavy_industry$ и $bg_power$"
+ },
+ "te_pa_cn_groups_heavy_industry_ship_construction": {
+  "en": "$bg_heavy_industry$ and $bg_ship_construction$",
+  "ru": "$bg_heavy_industry$ и $bg_ship_construction$"
+ },
+ "te_pa_cn_groups_high_tech_infrastructure": {
+  "en": "$bg_high_tech$ and $bg_infrastructure$",
+  "ru": "$bg_high_tech$ и $bg_infrastructure$"
+ },
+ "te_pa_cn_groups_high_tech_light_industry": {
+  "en": "$bg_high_tech$ and $bg_light_industry$",
+  "ru": "$bg_high_tech$ и $bg_light_industry$"
+ },
+ "te_pa_cn_groups_high_tech_military_industry": {
+  "en": "$bg_high_tech$ and $bg_military_industry$",
+  "ru": "$bg_high_tech$ и $bg_military_industry$"
+ },
+ "te_pa_cn_groups_high_tech_military_industry_ship_construction": {
+  "en": "$bg_high_tech$, $bg_military_industry$ and $bg_ship_construction$",
+  "ru": "$bg_high_tech$, $bg_military_industry$ и $bg_ship_construction$"
+ },
+ "te_pa_cn_groups_high_tech_power": {
+  "en": "$bg_high_tech$ and $bg_power$",
+  "ru": "$bg_high_tech$ и $bg_power$"
+ },
+ "te_pa_cn_groups_high_tech_ranching": {
+  "en": "$bg_high_tech$ and $bg_ranching$",
+  "ru": "$bg_high_tech$ и $bg_ranching$"
+ },
+ "te_pa_cn_groups_infrastructure_light_industry_plantations": {
+  "en": "$bg_infrastructure$, $bg_light_industry$ and $bg_plantations$",
+  "ru": "$bg_infrastructure$, $bg_light_industry$ и $bg_plantations$"
+ },
+ "te_pa_cn_groups_light_industry_plantations": {
+  "en": "$bg_light_industry$ and $bg_plantations$",
+  "ru": "$bg_light_industry$ и $bg_plantations$"
+ },
+ "te_pa_cn_groups_light_industry_power": {
+  "en": "$bg_light_industry$ and $bg_power$",
+  "ru": "$bg_light_industry$ и $bg_power$"
+ },
+ "te_pa_cn_groups_light_industry_ranching": {
+  "en": "$bg_light_industry$ and $bg_ranching$",
+  "ru": "$bg_light_industry$ и $bg_ranching$"
+ },
+ "te_pa_cn_groups_military_industry_ship_construction": {
+  "en": "$bg_military_industry$ and $bg_ship_construction$",
+  "ru": "$bg_military_industry$ и $bg_ship_construction$"
+ },
+ "te_pa_cn_groups_plantations_ranching": {
+  "en": "$bg_plantations$ and $bg_ranching$",
+  "ru": "$bg_plantations$ и $bg_ranching$"
+ },
  "te_pa_concession_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_holding_concession$",
   "ru": "$company_a_markwald_and_company$: $te_pa_holding_concession$"
@@ -2918,6 +4318,10 @@
  "te_pa_concession_company_cochlear": {
   "en": "$company_cochlear$ $te_pa_holding_concession$",
   "ru": "$company_cochlear$: $te_pa_holding_concession$"
+ },
+ "te_pa_concession_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_concession$",
+  "ru": "Патентованная оружейная мануфактура Кольта: $te_pa_holding_concession$"
  },
  "te_pa_concession_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_holding_concession$",
@@ -3383,6 +4787,10 @@
   "en": "$company_microsoft$ $te_pa_holding_concession$",
   "ru": "$company_microsoft$: $te_pa_holding_concession$"
  },
+ "te_pa_concession_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_concession$",
+  "ru": "Компания шахт Анзена: $te_pa_holding_concession$"
+ },
  "te_pa_concession_company_misr": {
   "en": "$company_misr$ $te_pa_holding_concession$",
   "ru": "$company_misr$: $te_pa_holding_concession$"
@@ -3634,6 +5042,10 @@
  "te_pa_concession_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_holding_concession$",
   "ru": "$company_russo-baltic_wagon_factory$: $te_pa_holding_concession$"
+ },
+ "te_pa_concession_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_concession$",
+  "ru": "Оружейная мануфактура Сент-Этьена: $te_pa_holding_concession$"
  },
  "te_pa_concession_company_samsung": {
   "en": "$company_samsung$ $te_pa_holding_concession$",
@@ -4227,6 +5639,10 @@
   "en": "$company_cochlear$ $te_pa_holding_found$",
   "ru": "$company_cochlear$: $te_pa_holding_found$"
  },
+ "te_pa_found_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_found$",
+  "ru": "Патентованная оружейная мануфактура Кольта: $te_pa_holding_found$"
+ },
  "te_pa_found_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_holding_found$",
   "ru": "$company_compania_sansinena_de_carnes_congeladas$: $te_pa_holding_found$"
@@ -4691,6 +6107,10 @@
   "en": "$company_microsoft$ $te_pa_holding_found$",
   "ru": "$company_microsoft$: $te_pa_holding_found$"
  },
+ "te_pa_found_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_found$",
+  "ru": "Компания шахт Анзена: $te_pa_holding_found$"
+ },
  "te_pa_found_company_misr": {
   "en": "$company_misr$ $te_pa_holding_found$",
   "ru": "$company_misr$: $te_pa_holding_found$"
@@ -4942,6 +6362,10 @@
  "te_pa_found_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_holding_found$",
   "ru": "$company_russo-baltic_wagon_factory$: $te_pa_holding_found$"
+ },
+ "te_pa_found_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_found$",
+  "ru": "Оружейная мануфактура Сент-Этьена: $te_pa_holding_found$"
  },
  "te_pa_found_company_samsung": {
   "en": "$company_samsung$ $te_pa_holding_found$",
@@ -5519,6 +6943,10 @@
   "en": "$company_cochlear$ $te_pa_holding_lab$",
   "ru": "$company_cochlear$: $te_pa_holding_lab$"
  },
+ "te_pa_lab_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_lab$",
+  "ru": "Патентованная оружейная мануфактура Кольта: $te_pa_holding_lab$"
+ },
  "te_pa_lab_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_holding_lab$",
   "ru": "$company_compania_sansinena_de_carnes_congeladas$: $te_pa_holding_lab$"
@@ -5983,6 +7411,10 @@
   "en": "$company_microsoft$ $te_pa_holding_lab$",
   "ru": "$company_microsoft$: $te_pa_holding_lab$"
  },
+ "te_pa_lab_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_lab$",
+  "ru": "Компания шахт Анзена: $te_pa_holding_lab$"
+ },
  "te_pa_lab_company_misr": {
   "en": "$company_misr$ $te_pa_holding_lab$",
   "ru": "$company_misr$: $te_pa_holding_lab$"
@@ -6234,6 +7666,10 @@
  "te_pa_lab_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_holding_lab$",
   "ru": "$company_russo-baltic_wagon_factory$: $te_pa_holding_lab$"
+ },
+ "te_pa_lab_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_lab$",
+  "ru": "Оружейная мануфактура Сент-Этьена: $te_pa_holding_lab$"
  },
  "te_pa_lab_company_samsung": {
   "en": "$company_samsung$ $te_pa_holding_lab$",
@@ -6851,6 +8287,10 @@
   "en": "$company_cochlear$ $te_pa_post_word$",
   "ru": "$company_cochlear$: $te_pa_post_word$"
  },
+ "te_pa_post_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_post_word$",
+  "ru": "Патентованная оружейная мануфактура Кольта: $te_pa_post_word$"
+ },
  "te_pa_post_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_post_word$",
   "ru": "$company_compania_sansinena_de_carnes_congeladas$: $te_pa_post_word$"
@@ -7315,6 +8755,10 @@
   "en": "$company_microsoft$ $te_pa_post_word$",
   "ru": "$company_microsoft$: $te_pa_post_word$"
  },
+ "te_pa_post_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_post_word$",
+  "ru": "Компания шахт Анзена: $te_pa_post_word$"
+ },
  "te_pa_post_company_misr": {
   "en": "$company_misr$ $te_pa_post_word$",
   "ru": "$company_misr$: $te_pa_post_word$"
@@ -7566,6 +9010,10 @@
  "te_pa_post_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_post_word$",
   "ru": "$company_russo-baltic_wagon_factory$: $te_pa_post_word$"
+ },
+ "te_pa_post_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_post_word$",
+  "ru": "Оружейная мануфактура Сент-Этьена: $te_pa_post_word$"
  },
  "te_pa_post_company_samsung": {
   "en": "$company_samsung$ $te_pa_post_word$",
@@ -8143,6 +9591,10 @@
   "en": "$company_cochlear$ $te_pa_relief_word$",
   "ru": "$company_cochlear$: $te_pa_relief_word$"
  },
+ "te_pa_relief_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_relief_word$",
+  "ru": "Патентованная оружейная мануфактура Кольта: $te_pa_relief_word$"
+ },
  "te_pa_relief_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_relief_word$",
   "ru": "$company_compania_sansinena_de_carnes_congeladas$: $te_pa_relief_word$"
@@ -8607,6 +10059,10 @@
   "en": "$company_microsoft$ $te_pa_relief_word$",
   "ru": "$company_microsoft$: $te_pa_relief_word$"
  },
+ "te_pa_relief_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_relief_word$",
+  "ru": "Компания шахт Анзена: $te_pa_relief_word$"
+ },
  "te_pa_relief_company_misr": {
   "en": "$company_misr$ $te_pa_relief_word$",
   "ru": "$company_misr$: $te_pa_relief_word$"
@@ -8858,6 +10314,10 @@
  "te_pa_relief_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_relief_word$",
   "ru": "$company_russo-baltic_wagon_factory$: $te_pa_relief_word$"
+ },
+ "te_pa_relief_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_relief_word$",
+  "ru": "Оружейная мануфактура Сент-Этьена: $te_pa_relief_word$"
  },
  "te_pa_relief_company_samsung": {
   "en": "$company_samsung$ $te_pa_relief_word$",
@@ -9435,6 +10895,10 @@
   "en": "$company_cochlear$ $te_pa_relief_lift_word$",
   "ru": "$company_cochlear$: $te_pa_relief_lift_word$"
  },
+ "te_pa_relief_lift_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_relief_lift_word$",
+  "ru": "Патентованная оружейная мануфактура Кольта: $te_pa_relief_lift_word$"
+ },
  "te_pa_relief_lift_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_relief_lift_word$",
   "ru": "$company_compania_sansinena_de_carnes_congeladas$: $te_pa_relief_lift_word$"
@@ -9899,6 +11363,10 @@
   "en": "$company_microsoft$ $te_pa_relief_lift_word$",
   "ru": "$company_microsoft$: $te_pa_relief_lift_word$"
  },
+ "te_pa_relief_lift_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_relief_lift_word$",
+  "ru": "Компания шахт Анзена: $te_pa_relief_lift_word$"
+ },
  "te_pa_relief_lift_company_misr": {
   "en": "$company_misr$ $te_pa_relief_lift_word$",
   "ru": "$company_misr$: $te_pa_relief_lift_word$"
@@ -10150,6 +11618,10 @@
  "te_pa_relief_lift_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_relief_lift_word$",
   "ru": "$company_russo-baltic_wagon_factory$: $te_pa_relief_lift_word$"
+ },
+ "te_pa_relief_lift_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_relief_lift_word$",
+  "ru": "Оружейная мануфактура Сент-Этьена: $te_pa_relief_lift_word$"
  },
  "te_pa_relief_lift_company_samsung": {
   "en": "$company_samsung$ $te_pa_relief_lift_word$",
@@ -10727,6 +12199,10 @@
   "en": "$company_cochlear$ $te_pa_town_harsh_name$",
   "ru": "$company_cochlear$: $te_pa_town_harsh_name$"
  },
+ "te_pa_town_harsh_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_town_harsh_name$",
+  "ru": "Патентованная оружейная мануфактура Кольта: $te_pa_town_harsh_name$"
+ },
  "te_pa_town_harsh_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_town_harsh_name$",
   "ru": "$company_compania_sansinena_de_carnes_congeladas$: $te_pa_town_harsh_name$"
@@ -11191,6 +12667,10 @@
   "en": "$company_microsoft$ $te_pa_town_harsh_name$",
   "ru": "$company_microsoft$: $te_pa_town_harsh_name$"
  },
+ "te_pa_town_harsh_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_town_harsh_name$",
+  "ru": "Компания шахт Анзена: $te_pa_town_harsh_name$"
+ },
  "te_pa_town_harsh_company_misr": {
   "en": "$company_misr$ $te_pa_town_harsh_name$",
   "ru": "$company_misr$: $te_pa_town_harsh_name$"
@@ -11442,6 +12922,10 @@
  "te_pa_town_harsh_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_town_harsh_name$",
   "ru": "$company_russo-baltic_wagon_factory$: $te_pa_town_harsh_name$"
+ },
+ "te_pa_town_harsh_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_town_harsh_name$",
+  "ru": "Оружейная мануфактура Сент-Этьена: $te_pa_town_harsh_name$"
  },
  "te_pa_town_harsh_company_samsung": {
   "en": "$company_samsung$ $te_pa_town_harsh_name$",
@@ -12019,6 +13503,10 @@
   "en": "$company_cochlear$ $te_pa_holding_town$",
   "ru": "$company_cochlear$: $te_pa_holding_town$"
  },
+ "te_pa_town_mild_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_town$",
+  "ru": "Патентованная оружейная мануфактура Кольта: $te_pa_holding_town$"
+ },
  "te_pa_town_mild_company_compania_sansinena_de_carnes_congeladas": {
   "en": "$company_compania_sansinena_de_carnes_congeladas$ $te_pa_holding_town$",
   "ru": "$company_compania_sansinena_de_carnes_congeladas$: $te_pa_holding_town$"
@@ -12483,6 +13971,10 @@
   "en": "$company_microsoft$ $te_pa_holding_town$",
   "ru": "$company_microsoft$: $te_pa_holding_town$"
  },
+ "te_pa_town_mild_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_town$",
+  "ru": "Компания шахт Анзена: $te_pa_holding_town$"
+ },
  "te_pa_town_mild_company_misr": {
   "en": "$company_misr$ $te_pa_holding_town$",
   "ru": "$company_misr$: $te_pa_holding_town$"
@@ -12734,6 +14226,10 @@
  "te_pa_town_mild_company_russo-baltic_wagon_factory": {
   "en": "$company_russo-baltic_wagon_factory$ $te_pa_holding_town$",
   "ru": "$company_russo-baltic_wagon_factory$: $te_pa_holding_town$"
+ },
+ "te_pa_town_mild_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_town$",
+  "ru": "Оружейная мануфактура Сент-Этьена: $te_pa_holding_town$"
  },
  "te_pa_town_mild_company_samsung": {
   "en": "$company_samsung$ $te_pa_holding_town$",

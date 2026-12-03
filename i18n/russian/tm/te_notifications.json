@@ -15,6 +15,10 @@
   "en": "Banking Crash Risk High",
   "ru": "Высокий риск банковского краха"
  },
+ "alert_banking_panic_unanswered_action": {
+  "en": "Budget Panel",
+  "ru": "Бюджетная панель"
+ },
  "alert_banking_panic_unanswered_desc": {
   "en": "The cycle is in Panic at #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#!, and neither the Bank Holiday nor the Emergency Liquidity Program is running. A Bank Holiday stops the fall at once and holds it for 90 days, once in five years; Emergency Liquidity adds #v 12#! to the cycle value at once and steadies it after.",
   "ru": "Цикл в Панике при #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#!, и не действуют ни «Банковские каникулы», ни «Программа экстренной ликвидности». «Банковские каникулы» сразу останавливают падение и удерживают его 90 дней, раз в пять лет; «Экстренная ликвидность» сразу добавляет #v 12#! к значению цикла и затем стабилизирует его."
@@ -22,6 +26,10 @@
  "alert_banking_panic_unanswered_hint": {
   "en": "Both are in $banking_dash_cat_crisis$ on the $te_budget_tab_banking$ tab of the Budget panel: the Bank Holiday for 2 points, Emergency Liquidity for 4 and 1.2% of GDP. Lifting another tool frees its points. This alert goes once either runs.",
   "ru": "Оба в «$banking_dash_cat_crisis$» на вкладке «$te_budget_tab_banking$» бюджетной панели: «Банковские каникулы» за 2 пункта, «Экстренная ликвидность» за 4 и 1,2% ВВП. Отмена другого инструмента освобождает его пункты. Это оповещение исчезает, как только один из них заработает."
+ },
+ "alert_banking_panic_unanswered_name": {
+  "en": "Banking Panic",
+  "ru": "Банковская паника"
  },
  "alert_colonial_empire_falling_action": {
   "en": "$te_window_tab_colonial_empire$ tab of the $te_systems_window_title$ window",
@@ -55,6 +63,14 @@
   "en": "Covert Operation at Risk",
   "ru": "Тайная операция под угрозой"
  },
+ "alert_nd_crisis_alert_action": {
+  "en": "Military Panel",
+  "ru": "Военная панель"
+ },
+ "alert_nd_crisis_alert_acute_action": {
+  "en": "Military Panel",
+  "ru": "Военная панель"
+ },
  "alert_nd_crisis_alert_acute_desc": {
   "en": "Our nuclear crisis with [GetPlayer.MakeScope.Var('nd_crisis_opponent').GetCountry.GetName] is at the [GetPlayer.GetCustom('nd_crisis_stage_word')] stage, with danger at #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_danger')|0]#! of 100 and #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_weeks_left')|0]#! weeks to its deadline. As danger rises, accidents and misreadings grow likelier on both sides. At the deadline the country that made the threat decides what it meant: more time, holding firm, a stand-down or a trade where one is open, or letting it lapse.",
   "ru": "Наш ядерный кризис со страной [GetPlayer.MakeScope.Var('nd_crisis_opponent').GetCountry.GetName] на стадии «[GetPlayer.GetCustom('nd_crisis_stage_word')]», опасность — #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_danger')|0]#! из 100, до срока #v [GetPlayer.MakeScope.ScriptValue('nd_display_crisis_weeks_left')|0]#! нед. По мере роста опасности аварии и ошибочные оценки становятся вероятнее с обеих сторон. В срок страна, выдвинувшая угрозу, решает, что она имела в виду: дать больше времени, стоять на своём, свернуть кризис или обменяться, если это возможно, или позволить угрозе утратить силу."
@@ -71,6 +87,14 @@
   "en": "The Nuclear Crisis section of the $te_military_tab_nuclear$ tab of the Military panel names the opponent and the dispute, lists our moves under $nd_w_crisis_moves_sub$, and shows what each outcome would bring.",
   "ru": "Раздел «Ядерный кризис» вкладки «$te_military_tab_nuclear$» военной панели называет противника и спор, перечисляет наши ходы в «$nd_w_crisis_moves_sub$» и показывает, что принесёт каждый исход."
  },
+ "alert_nd_crisis_alert_name": {
+  "en": "Nuclear Crisis",
+  "ru": "Ядерный кризис"
+ },
+ "alert_nd_exchange_alert_action": {
+  "en": "Military Panel",
+  "ru": "Военная панель"
+ },
  "alert_nd_exchange_alert_desc": {
   "en": "A nuclear exchange is open between us and [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName], though we are at peace, and either side may answer with nuclear weapons while it lasts. After seven days with no launch, both governments decide whether to stand down: if both do, it ends in a five-year truce; if either refuses, a conventional war follows.",
   "ru": "Между нами и страной [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName] идёт ядерный обмен, хотя мы в мире, и любая сторона может ответить ядерным оружием, пока он длится. Через семь дней без пусков оба правительства решают, свернуть ли его: если оба решают, он заканчивается пятилетним перемирием; если кто-то отказывается, следует обычная война."
@@ -83,6 +107,10 @@
   "en": "Nuclear Exchange Under Way",
   "ru": "Идёт ядерный обмен"
  },
+ "alert_nd_high_alert_held_action": {
+  "en": "Military Panel",
+  "ru": "Военная панель"
+ },
  "alert_nd_high_alert_held_desc": {
   "en": "Our nuclear forces have stood at #v High Alert#! for #v [GetPlayer.MakeScope.Var('nd_high_alert_quiet_months').GetValue|0]#! months with no crisis under way. In peacetime, incidents at High Alert are ten times as likely as at Routine, and crew strain, now #v [GetPlayer.MakeScope.ScriptValue('nd_display_strain')|0]#! of 100, raises the odds further.",
   "ru": "Наши ядерные силы находятся в состоянии «#v Повышенная готовность#!» #v [GetPlayer.MakeScope.Var('nd_high_alert_quiet_months').GetValue|0]#! мес. без кризиса. В мирное время инциденты при повышенной готовности в десять раз вероятнее, чем при обычной, а напряжение экипажей, сейчас #v [GetPlayer.MakeScope.ScriptValue('nd_display_strain')|0]#! из 100, повышает шансы ещё сильнее."
@@ -90,6 +118,10 @@
  "alert_nd_high_alert_held_hint": {
   "en": "We can lower readiness under $nd_w_posture_header$, in the $te_military_tab_nuclear$ tab of the Military panel. This alert goes as soon as we order a lower readiness.",
   "ru": "Мы можем снизить готовность в разделе «$nd_w_posture_header$» на вкладке «$te_military_tab_nuclear$» военной панели. Это оповещение исчезает, как только мы приказываем снизить готовность."
+ },
+ "alert_nd_high_alert_held_name": {
+  "en": "Forces Still on High Alert",
+  "ru": "Силы всё ещё в повышенной готовности"
  },
  "alert_sr_colony_break_ahead_desc": {
   "en": "The [concept_sr_colony_autonomy] of [GetPlayer.GetCustom('sr_aut_alert_break_name')] is #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_break_now')|0]#!, and at today's pressure it reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! within #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_months')|0]#! months, when the colony declares itself free and keeps its people and modules.[GetPlayer.GetCustom('sr_aut_alert_break_hold_line')][GetPlayer.GetCustom('sr_aut_alert_break_more_line')]",
@@ -162,6 +194,10 @@
  "alert_sr_module_stock_full_name": {
   "en": "Colony Module Stock Full",
   "ru": "Склад колониальных модулей заполнен"
+ },
+ "alert_sr_rival_may_lead_action": {
+  "en": "$te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
+  "ru": "Вкладка «$te_window_tab_space_race$» окна «$te_systems_window_title$»"
  },
  "alert_sr_rival_may_lead_desc": {
   "en": "On the [GetPlayer.GetCustom('sr_race_alert_milestone')], our progress is #v [GetPlayer.MakeScope.ScriptValue('sr_race_alert_ours_pct')|0]%#! of the goal, and the top of a rival's estimated range on our $je_space_race_widget_rivals_header$ rows is #v [GetPlayer.MakeScope.ScriptValue('sr_race_alert_theirs_pct')|0]%#!. No country has completed it yet.[GetPlayer.GetCustom('sr_race_alert_more_line')]",
@@ -247,6 +283,10 @@
   "en": "The organization's page in the Movements section of the $te_pa_system_name$ tab shows the petition and answers it.",
   "ru": "Страница организации в разделе «Движения» вкладки «$te_pa_system_name$» показывает петицию и позволяет ответить на неё."
  },
+ "alert_te_pa_org_pt_pending_name": {
+  "en": "An Organization's Petition",
+  "ru": "Петиция организации"
+ },
  "alert_te_pa_org_underground_desc": {
   "en": "An organization in our country has gone underground in the last three months.",
   "ru": "Организация в нашей стране ушла в подполье за последние три месяца."
@@ -258,6 +298,10 @@
  "alert_te_pa_org_underground_name": {
   "en": "An Organization Gone Underground",
   "ru": "Организация ушла в подполье"
+ },
+ "alert_te_seabed_claims_unused_action": {
+  "en": "$te_window_tab_seabed$ tab of the $te_systems_window_title$ window",
+  "ru": "Вкладка «$te_window_tab_seabed$» окна «$te_systems_window_title$»"
  },
  "alert_te_seabed_claims_unused_desc": {
   "en": "We hold #v [GetPlayer.MakeScope.ScriptValue('te_seabed_alert_claims')|0]#! [concept_seabed_claim]s that no $building_ocean_mine$ level holds, built or queued. Next January's sharing can take back up to #v [GetPlayer.MakeScope.ScriptValue('te_seabed_jan_loss_disp')|0]#! of our claims.",
@@ -271,9 +315,33 @@
   "en": "Unused Seabed Claims",
   "ru": "Неиспользованные претензии на морское дно"
  },
+ "banking_crash_risk_setting_name": {
+  "en": "Banking Crash Risk High",
+  "ru": "Высокий риск банковского краха"
+ },
  "banking_panic_unanswered_setting_name": {
   "en": "Banking Panic Unanswered",
   "ru": "Банковская паника без ответа"
+ },
+ "colonial_empire_falling_setting_name": {
+  "en": "Colonial Stability Falling",
+  "ru": "Колониальная стабильность падает"
+ },
+ "iw_detection_high_setting_name": {
+  "en": "Covert Operation at Risk",
+  "ru": "Тайная операция под угрозой"
+ },
+ "nd_crisis_alert_acute_setting_name": {
+  "en": "Urgent Nuclear Crisis",
+  "ru": "Срочный ядерный кризис"
+ },
+ "nd_crisis_alert_setting_name": {
+  "en": "Nuclear Crisis",
+  "ru": "Ядерный кризис"
+ },
+ "nd_exchange_alert_setting_name": {
+  "en": "Nuclear Exchange Under Way",
+  "ru": "Идёт ядерный обмен"
  },
  "nd_high_alert_held_setting_name": {
   "en": "Nuclear Forces Held at High Alert",
@@ -2575,6 +2643,10 @@
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Is Failing",
   "ru": "Компания [SCOPE.sCompany('te_pa_note_firm').GetName] в упадке"
  },
+ "notification_te_pa_foreign_move_name": {
+  "en": "A Move Abroad",
+  "ru": "Шаг за рубеж"
+ },
  "notification_te_pa_fv_scandal_desc": {
   "en": "We asked [SCOPE.sCompany('te_pa_note_firm').GetName] to put its money behind our side, and part of it went in secret. It has come out, and the scandal is ours as well as the firm's: our [concept_legitimacy] suffers for five years.",
   "ru": "Мы просили компанию [SCOPE.sCompany('te_pa_note_firm').GetName] поддержать деньгами нашу сторону, и часть денег ушла тайно. Это вышло наружу, и скандал наш, как и компании: наша [concept_legitimacy|l] страдает пять лет."
@@ -2635,6 +2707,10 @@
   "en": "The head of [SCOPE.sCompany('te_pa_note_firm').GetName] has been killed, and we do not know by whom. The company will have a new executive.",
   "ru": "Глава компании [SCOPE.sCompany('te_pa_note_firm').GetName] убит, и мы не знаем, кем. У компании будет новый руководитель."
  },
+ "notification_te_pa_org_assn_unknown_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Its Head Killed",
+  "ru": "Компания [SCOPE.sCompany('te_pa_note_firm').GetName]: её глава убит"
+ },
  "notification_te_pa_org_cm_scandal_desc": {
   "en": "We asked the [GetPlayer.GetCustom('te_pa_org_name_cn')] to put its campaign money behind our side, and part of it went in secret. It has come out, and the scandal is ours: our [concept_legitimacy] suffers for five years.",
   "ru": "Мы просили организацию [GetPlayer.GetCustom('te_pa_org_name_cn')] поддержать нашу сторону деньгами кампании, и часть денег ушла тайно. Это вышло наружу, и скандал наш: наша [concept_legitimacy|l] страдает пять лет."
@@ -2670,6 +2746,10 @@
  "notification_te_pa_org_sabotage_unknown_desc": {
   "en": "The works of [SCOPE.sCompany('te_pa_note_firm').GetName] have been sabotaged, and we do not know by whom. The company's strongest holding is damaged, and the buildings of the state where it is seated produce less for a year.",
   "ru": "На предприятиях компании [SCOPE.sCompany('te_pa_note_firm').GetName] устроена диверсия, и мы не знаем, кем. Сильнейшее владение компании повреждено, а здания области, где расположена её штаб-квартира, в течение года производят меньше."
+ },
+ "notification_te_pa_org_sabotage_unknown_name": {
+  "en": "Sabotage at [SCOPE.sCompany('te_pa_note_firm').GetName]",
+  "ru": "Диверсия у компании [SCOPE.sCompany('te_pa_note_firm').GetName]"
  },
  "notification_te_pa_org_stage_down_desc": {
   "en": "The organization of the [SCOPE.sPoliticalMovement('te_pa_note_mv').GetName] has stepped back toward the law. Its stage, its militancy and the terms behind it are in the $te_pa_system_name$ tab's Movements section.",
@@ -3330,5 +3410,9 @@
  "te_pa_org_underground_setting_name": {
   "en": "Organization Gone Underground",
   "ru": "Организация ушла в подполье"
+ },
+ "te_seabed_claims_unused_setting_name": {
+  "en": "Unused Seabed Claims",
+  "ru": "Неиспользованные претензии на морское дно"
  }
 }

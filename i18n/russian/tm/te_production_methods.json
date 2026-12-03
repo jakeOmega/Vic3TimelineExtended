@@ -1807,6 +1807,10 @@
   "en": "Partial Carbon Capture (70 Coal)",
   "ru": "Частичное улавливание углерода (70 угля)"
  },
+ "pm_carbon_capture_1_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
  "pm_carbon_capture_1_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Partial Carbon Capture (10 Coal)",
   "ru": "Частичное улавливание углерода (уголь: 10)"
@@ -3083,6 +3087,10 @@
   "en": "Carbon Capture and Storage (70 Coal)",
   "ru": "Улавливание и хранение углерода (70 угля)"
  },
+ "pm_carbon_capture_2_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
  "pm_carbon_capture_2_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Carbon Capture and Storage (10 Coal)",
   "ru": "Улавливание и хранение углерода (уголь: 10)"
@@ -4358,6 +4366,10 @@
  "pm_carbon_capture_3_steelmaking_process_coal70_oil0": {
   "en": "Advanced Carbon Capture (70 Coal)",
   "ru": "Усовершенствованное улавливание углерода (70 угля)"
+ },
+ "pm_carbon_capture_3_steelmaking_process_coal70_oil0_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
  "pm_carbon_capture_3_sumitomo_besshi_mine_coal10_oil0": {
   "en": "Advanced Carbon Capture (10 Coal)",
