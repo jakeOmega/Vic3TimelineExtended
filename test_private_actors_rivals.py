@@ -39,6 +39,7 @@ CORE = "common/scripted_effects/te_pa_core_effects.txt"
 TRUST = "common/scripted_effects/te_pa_trust_effects.txt"
 STRENGTH = "common/scripted_effects/te_pa_strength_effects.txt"
 POLITICS = "common/scripted_effects/te_pa_politics_effects.txt"
+ORGV = "common/scripted_effects/te_pa_orgv_effects.txt"
 SGUIS = "common/scripted_guis/te_pa_sguis.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 WINDOW_VALUES = "common/script_values/te_pa_window_values.txt"
@@ -320,6 +321,25 @@ class MechanismTest(unittest.TestCase):
         self.assertIn("var:te_pa_row ?= { te_pa_drop = { VAR = te_pa_r_rv_$H$_by } }", unname)
         self.assertIn("set_variable = { name = te_pa_l_tgone value = 1 }", clear)
         self.assertIn("has_variable = te_pa_l_tgone", flat(block(CUSTOM_LOC, "te_pa_ledger_rv_target")))
+
+    def test_no_drop_reads_a_holding_name_nothing_sets(self):
+        # #2299: the engine lists every variable a script reads and nothing sets, at every launch. The regulator and the
+        # foundation are never pressed, so their end drops only their figures; only the cartel's row reads a shown copy
+        # of the year's pressure; an organization's holdings keep no shown copy of their author and no row copy.
+        self.assertNotIn("te_pa_rv_drop", code(block(STRENGTH, "te_pa_strength_drop_figures")))
+        trust = code(read(TRUST))
+        for h in ("reg", "found"):
+            self.assertNotIn(f"te_pa_strength_drop = {{ H = {h} }}", trust)
+        self.assertNotIn("_in_shown", block(FX, "te_pa_rv_tally_drop"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_rv_cartel_in_shown }", flat(block(FX, "te_pa_rv_clear")))
+        unname = flat(block(ORGV, "te_pa_orgv_unname"))
+        self.assertNotIn("te_pa_rv_unname", unname)
+        for h in ("org", "cell"):
+            self.assertIn(f"te_pa_orgv_unname_one = {{ H = {h} }}", unname)
+        one = flat(block(ORGV, "te_pa_orgv_unname_one"))
+        self.assertIn("remove_variable = te_pa_rv_$H$_by", one)
+        self.assertNotIn("_shown", one)
+        self.assertNotIn("te_pa_r_rv_", one)
 
 
 class RivalTest(unittest.TestCase):

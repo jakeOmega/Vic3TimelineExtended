@@ -645,7 +645,7 @@ te_pa_reg_quarter = {
 			limit = { te_pa_v_reg <= 0 }
 			te_pa_drop = { VAR = te_pa_reg }
 			te_pa_drop = { VAR = te_pa_reg_known }
-			te_pa_strength_drop = { H = reg }
+			te_pa_strength_drop_figures = { H = reg }
 		}
 	}
 }
@@ -964,7 +964,7 @@ te_pa_found_end = {
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 28 KNOWN = 1 } }
 	te_pa_drop = { VAR = te_pa_found }
 	te_pa_drop = { VAR = te_pa_found_state }
-	te_pa_strength_drop = { H = found }
+	te_pa_strength_drop_figures = { H = found }
 }
 
 # State scope, the monthly state pulse (te_pa_state_monthly_on_action; ROOT the state, which the modifier's
