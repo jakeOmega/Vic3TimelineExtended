@@ -27980,6 +27980,13 @@ te_pa_gen_od_law_n = {
 		else_if = { limit = { this = law_type:law_secret_police } add = 111 }
 		else_if = { limit = { this = law_type:law_jeune_ecole } add = 112 }
 		else_if = { limit = { this = law_type:law_isolationism } add = 113 }
+		else_if = { limit = { this = law_type:law_peasant_proprietorship } add = 114 }
+		else_if = { limit = { this = law_type:law_collectivized_agriculture } add = 115 }
+		else_if = { limit = { this = law_type:law_ministry_of_religion } add = 116 }
+		else_if = { limit = { this = law_type:law_free_testation } add = 117 }
+		else_if = { limit = { this = law_type:law_national_guard } add = 118 }
+		else_if = { limit = { this = law_type:law_guaranteed_liberties } add = 119 }
+		else_if = { limit = { this = law_type:law_public_schools } add = 120 }
 	}
 }
 
@@ -31942,6 +31949,251 @@ te_pa_gen_od_gov_stance = {
 					is_in_government = yes
 					law_stance = { law = law_type:law_isolationism value < neutral }
 					law_stance = { law = law_type:law_isolationism value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 114 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_peasant_proprietorship value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_peasant_proprietorship value > neutral }
+					law_stance = { law = law_type:law_peasant_proprietorship value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_peasant_proprietorship value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_peasant_proprietorship value < neutral }
+					law_stance = { law = law_type:law_peasant_proprietorship value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 115 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_collectivized_agriculture value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_collectivized_agriculture value > neutral }
+					law_stance = { law = law_type:law_collectivized_agriculture value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_collectivized_agriculture value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_collectivized_agriculture value < neutral }
+					law_stance = { law = law_type:law_collectivized_agriculture value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 116 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_ministry_of_religion value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_ministry_of_religion value > neutral }
+					law_stance = { law = law_type:law_ministry_of_religion value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_ministry_of_religion value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_ministry_of_religion value < neutral }
+					law_stance = { law = law_type:law_ministry_of_religion value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 117 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_free_testation value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_free_testation value > neutral }
+					law_stance = { law = law_type:law_free_testation value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_free_testation value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_free_testation value < neutral }
+					law_stance = { law = law_type:law_free_testation value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 118 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_guard value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_guard value > neutral }
+					law_stance = { law = law_type:law_national_guard value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_guard value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_national_guard value < neutral }
+					law_stance = { law = law_type:law_national_guard value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 119 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_guaranteed_liberties value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_guaranteed_liberties value > neutral }
+					law_stance = { law = law_type:law_guaranteed_liberties value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_guaranteed_liberties value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_guaranteed_liberties value < neutral }
+					law_stance = { law = law_type:law_guaranteed_liberties value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 120 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_public_schools value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_public_schools value > neutral }
+					law_stance = { law = law_type:law_public_schools value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_public_schools value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_public_schools value < neutral }
+					law_stance = { law = law_type:law_public_schools value >= disapprove }
 				}
 				add = -1
 			}

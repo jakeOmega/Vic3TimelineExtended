@@ -10980,6 +10980,13 @@ te_pa_gen_od_in_force = {
 		AND = { var:$VAR$ ?= 111 owner = { has_law = law_type:law_secret_police } }
 		AND = { var:$VAR$ ?= 112 owner = { has_law = law_type:law_jeune_ecole } }
 		AND = { var:$VAR$ ?= 113 owner = { has_law = law_type:law_isolationism } }
+		AND = { var:$VAR$ ?= 114 owner = { has_law = law_type:law_peasant_proprietorship } }
+		AND = { var:$VAR$ ?= 115 owner = { has_law = law_type:law_collectivized_agriculture } }
+		AND = { var:$VAR$ ?= 116 owner = { has_law = law_type:law_ministry_of_religion } }
+		AND = { var:$VAR$ ?= 117 owner = { has_law = law_type:law_free_testation } }
+		AND = { var:$VAR$ ?= 118 owner = { has_law = law_type:law_national_guard } }
+		AND = { var:$VAR$ ?= 119 owner = { has_law = law_type:law_guaranteed_liberties } }
+		AND = { var:$VAR$ ?= 120 owner = { has_law = law_type:law_public_schools } }
 	}
 }
 
@@ -11100,6 +11107,13 @@ te_pa_gen_od_enacting = {
 		AND = { var:$VAR$ ?= 111 owner = { is_enacting_law = law_type:law_secret_police } }
 		AND = { var:$VAR$ ?= 112 owner = { is_enacting_law = law_type:law_jeune_ecole } }
 		AND = { var:$VAR$ ?= 113 owner = { is_enacting_law = law_type:law_isolationism } }
+		AND = { var:$VAR$ ?= 114 owner = { is_enacting_law = law_type:law_peasant_proprietorship } }
+		AND = { var:$VAR$ ?= 115 owner = { is_enacting_law = law_type:law_collectivized_agriculture } }
+		AND = { var:$VAR$ ?= 116 owner = { is_enacting_law = law_type:law_ministry_of_religion } }
+		AND = { var:$VAR$ ?= 117 owner = { is_enacting_law = law_type:law_free_testation } }
+		AND = { var:$VAR$ ?= 118 owner = { is_enacting_law = law_type:law_national_guard } }
+		AND = { var:$VAR$ ?= 119 owner = { is_enacting_law = law_type:law_guaranteed_liberties } }
+		AND = { var:$VAR$ ?= 120 owner = { is_enacting_law = law_type:law_public_schools } }
 	}
 }
 
@@ -11221,6 +11235,13 @@ te_pa_gen_od_open = {
 		AND = { var:$VAR$ ?= 111 owner = { NOT = { has_law = law_type:law_secret_police } any_law = { type = law_type:law_secret_police law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 112 owner = { NOT = { has_law = law_type:law_jeune_ecole } any_law = { type = law_type:law_jeune_ecole law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 113 owner = { NOT = { has_law = law_type:law_isolationism } any_law = { type = law_type:law_isolationism law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 114 owner = { NOT = { has_law = law_type:law_peasant_proprietorship } any_law = { type = law_type:law_peasant_proprietorship law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 115 owner = { NOT = { has_law = law_type:law_collectivized_agriculture } any_law = { type = law_type:law_collectivized_agriculture law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 116 owner = { NOT = { has_law = law_type:law_ministry_of_religion } any_law = { type = law_type:law_ministry_of_religion law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 117 owner = { NOT = { has_law = law_type:law_free_testation } any_law = { type = law_type:law_free_testation law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 118 owner = { NOT = { has_law = law_type:law_national_guard } any_law = { type = law_type:law_national_guard law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 119 owner = { NOT = { has_law = law_type:law_guaranteed_liberties } any_law = { type = law_type:law_guaranteed_liberties law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 120 owner = { NOT = { has_law = law_type:law_public_schools } any_law = { type = law_type:law_public_schools law_is_available = yes } } }
 	}
 }
 
@@ -11342,6 +11363,13 @@ te_pa_gen_od_gov_keeps = {
 		AND = { var:$VAR$ ?= 111 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_secret_police value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_secret_police value < neutral } } } } }
 		AND = { var:$VAR$ ?= 112 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_jeune_ecole value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_jeune_ecole value < neutral } } } } }
 		AND = { var:$VAR$ ?= 113 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_isolationism value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_isolationism value < neutral } } } } }
+		AND = { var:$VAR$ ?= 114 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_peasant_proprietorship value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_peasant_proprietorship value < neutral } } } } }
+		AND = { var:$VAR$ ?= 115 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_collectivized_agriculture value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_collectivized_agriculture value < neutral } } } } }
+		AND = { var:$VAR$ ?= 116 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_ministry_of_religion value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_ministry_of_religion value < neutral } } } } }
+		AND = { var:$VAR$ ?= 117 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_free_testation value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_free_testation value < neutral } } } } }
+		AND = { var:$VAR$ ?= 118 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_national_guard value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_national_guard value < neutral } } } } }
+		AND = { var:$VAR$ ?= 119 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_guaranteed_liberties value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_guaranteed_liberties value < neutral } } } } }
+		AND = { var:$VAR$ ?= 120 owner = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_public_schools value > neutral } } NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_public_schools value < neutral } } } } }
 	}
 }
 
@@ -11463,5 +11491,12 @@ te_pa_gen_od_ig_below = {
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 111 } law_stance = { law = law_type:law_secret_police value < $STANCE$ } }
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 112 } law_stance = { law = law_type:law_jeune_ecole value < $STANCE$ } }
 		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 113 } law_stance = { law = law_type:law_isolationism value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 114 } law_stance = { law = law_type:law_peasant_proprietorship value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 115 } law_stance = { law = law_type:law_collectivized_agriculture value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 116 } law_stance = { law = law_type:law_ministry_of_religion value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 117 } law_stance = { law = law_type:law_free_testation value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 118 } law_stance = { law = law_type:law_national_guard value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 119 } law_stance = { law = law_type:law_guaranteed_liberties value < $STANCE$ } }
+		AND = { scope:te_pa_orgv_mv = { var:te_pa_org_demand ?= 120 } law_stance = { law = law_type:law_public_schools value < $STANCE$ } }
 	}
 }

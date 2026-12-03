@@ -187,6 +187,8 @@ SELF_GUARDED = {
                            "te_pa_repair_after_civil_war)",
     "te_pa_org_slot_guard": "removes te_pa_org_slot alone, on a movement of a slot type (te_pa_ma_attach's "
                             "te_pa_gen_ma_slot_type branch)",
+    "te_pa_org_slots_resume": "moves only a taken slot's month (te_pa_mai<n>_since, te_pa_month_shift's has_variable); "
+                              "nothing where no slot is held",
 }
 # The files that define the organizations' te_pa_org_ names: A1a's, and A1b's state actions (te_pa_osa_*), which define
 # a few under the te_pa_org_ prefix (the review of #2255: they were outside the gate's reach).

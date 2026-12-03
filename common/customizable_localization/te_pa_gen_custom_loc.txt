@@ -9006,6 +9006,34 @@ te_pa_od_law_c = {
 		localization_key = law_isolationism
 	}
 	text = {
+		trigger = { var:te_pa_l_olaw ?= 114 }
+		localization_key = law_peasant_proprietorship
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 115 }
+		localization_key = law_collectivized_agriculture
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 116 }
+		localization_key = law_ministry_of_religion
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 117 }
+		localization_key = law_free_testation
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 118 }
+		localization_key = law_national_guard
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 119 }
+		localization_key = law_guaranteed_liberties
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 120 }
+		localization_key = law_public_schools
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -9465,6 +9493,34 @@ te_pa_od_law_rpt = {
 	text = {
 		trigger = { var:te_pa_r_opt_law ?= 113 }
 		localization_key = law_isolationism
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 114 }
+		localization_key = law_peasant_proprietorship
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 115 }
+		localization_key = law_collectivized_agriculture
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 116 }
+		localization_key = law_ministry_of_religion
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 117 }
+		localization_key = law_free_testation
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 118 }
+		localization_key = law_national_guard
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 119 }
+		localization_key = law_guaranteed_liberties
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 120 }
+		localization_key = law_public_schools
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -9928,6 +9984,34 @@ te_pa_od_law_rpl = {
 		localization_key = law_isolationism
 	}
 	text = {
+		trigger = { var:te_pa_r_opl_law ?= 114 }
+		localization_key = law_peasant_proprietorship
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 115 }
+		localization_key = law_collectivized_agriculture
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 116 }
+		localization_key = law_ministry_of_religion
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 117 }
+		localization_key = law_free_testation
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 118 }
+		localization_key = law_national_guard
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 119 }
+		localization_key = law_guaranteed_liberties
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 120 }
+		localization_key = law_public_schools
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -10387,6 +10471,34 @@ te_pa_od_law_cn = {
 	text = {
 		trigger = { var:te_pa_od_stage ?= 113 }
 		localization_key = law_isolationism
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 114 }
+		localization_key = law_peasant_proprietorship
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 115 }
+		localization_key = law_collectivized_agriculture
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 116 }
+		localization_key = law_ministry_of_religion
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 117 }
+		localization_key = law_free_testation
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 118 }
+		localization_key = law_national_guard
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 119 }
+		localization_key = law_guaranteed_liberties
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 120 }
+		localization_key = law_public_schools
 	}
 	text = {
 		localization_key = te_pa_od_law_none

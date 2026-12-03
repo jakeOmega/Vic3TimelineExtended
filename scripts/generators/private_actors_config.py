@@ -820,6 +820,11 @@ ORG_DEMAND_LAWS: tuple = (
     "law_partible", "law_wealth_voting", "law_combination_acts", "law_auxiliary_fleet", "law_professional_navy",
     "law_diplomatic_navy", "law_corporatized_unions", "law_agrarianism", "law_peasant_levies",
     "law_littoral_defense", "law_merchant_navy", "law_secret_police", "law_jeune_ecole", "law_isolationism",
+    # Slice C's (the National organization's eleven types), by slice B's rule. Most of what these types' ideologies
+    # want is in a group that acts by kind of people, so most National organizations declare no Demand and pursue
+    # Autonomy, Recognition and the rest (§ 21.5).
+    "law_peasant_proprietorship", "law_collectivized_agriculture", "law_ministry_of_religion", "law_free_testation",
+    "law_national_guard", "law_guaranteed_liberties", "law_public_schools",
 )
 # The law groups no Demand may name (ORG_DEMAND_LAWS' comment): the identity audit's groups that act by kind of people,
 # and the mod's LGBTQ rights.
@@ -828,6 +833,9 @@ ORG_DEMAND_KIND_GROUPS: tuple = (
     "lawgroup_colonization", "lawgroup_edo_social_system", "lawgroup_genetic_rights", "lawgroup_human_augmentation",
     "lawgroup_language_policy", "lawgroup_minority_rights", "lawgroup_slavery", "lawgroup_state_power",
     "lawgroup_LGBTQ_rights",
+    # slice C: the religious minorities' and the two nationalisms' ideology approves No Women's Rights; a pledge on
+    # women's rights acts by kind of people as one on LGBTQ rights does, so no organization asks for it
+    "lawgroup_rights_of_women",
 )
 
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
