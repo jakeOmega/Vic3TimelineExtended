@@ -712,8 +712,8 @@
   "de": "Pops der Kultur $bolivian$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
  },
  "je_te_cm_andean_status_complete": {
-  "en": "The merge is complete: $cm_andean$ is the national culture across the sphere. Cultures that qualify later can still join.",
-  "de": "Die Verschmelzung ist abgeschlossen: $cm_andean$ ist in der gesamten Einflusssphäre die Nationalkultur. Kulturen, welche die Bedingungen später erfüllen, können sich noch anschließen."
+  "en": "The merge is complete: $cm_andean$ is the national culture across the sphere.",
+  "de": "Die Verschmelzung ist abgeschlossen: $cm_andean$ ist in der gesamten Einflusssphäre die Nationalkultur."
  },
  "je_te_cm_andean_status_gate": {
   "en": "Peru and Bolivia were one confederation until war split them, and only a union can undo what separate statehood made. The merge begins once we have formed $PBC$ or $FND$.",
