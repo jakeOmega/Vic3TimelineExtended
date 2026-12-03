@@ -531,8 +531,11 @@ class ArmedVerbTest(unittest.TestCase):
         self.assertIn("te_pa_orgv_v_assn <= te_pa_orgv_assn_since", one_line(ORGV_TRIGGERS, "te_pa_orgv_can_assassinate"))
 
     def test_at_armed_alone(self):
+        # B1: the Union's Assassinate, and Sabotage the Union's and the Vanguard flavor's (test_pa_orgv.KIT by kind)
+        self.assertEqual(one_line(ORGV_TRIGGERS, "te_pa_orgv_kit_assassinate").strip(" {}"),
+                         "te_pa_gen_org_arch = 1 te_pa_v_stage = 4")
+        self.assertTrue(one_line(ORGV_TRIGGERS, "te_pa_orgv_kit_sabotage").strip(" {}").startswith("te_pa_v_stage = 4"))
         for verb in ("sabotage", "assassinate"):
-            self.assertEqual(one_line(ORGV_TRIGGERS, f"te_pa_orgv_kit_{verb}").strip(" {}"), "te_pa_v_stage = 4")
             # A2b's review: and never while an amnesty's pledge runs (§ 21.17: no Armed verb under the pledge)
             self.assertIn("te_pa_osa_pledge_running = no", one_line(ORGV_TRIGGERS, f"te_pa_orgv_can_{verb}"))
 

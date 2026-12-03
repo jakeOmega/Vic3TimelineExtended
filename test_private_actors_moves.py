@@ -150,6 +150,11 @@ class FrameTest(unittest.TestCase):
             # talks' rounds read the organization saved before each fires (te_pa_org.10, .11), and answer no move
             "te_pa_org_pt_close": "te_pa_move_clear = yes",
             "te_pa_org_talks_gov": "save_scope_as = te_pa_org_ev_mv",
+            # Organizations B1: the March's month is stamped before its event (te_pa_org.20), so its test
+            # (te_pa_orgv_may_march) is closed; the regicide's events read the organization staged first (te_pa_org.30
+            # to .32), and answer no move
+            "te_pa_orgv_march_turn": "set_variable = { name = te_pa_org_march_month",
+            "te_pa_org_regicide_answer": "te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -623,7 +628,11 @@ class StateActionsTest(unittest.TestCase):
                                  "te_pa_osa_recog_cost", "te_pa_osa_ban_cost", "te_pa_osa_terms_cost",
                                  "te_pa_osa_sweep_cost", "te_pa_osa_sweep_legit", "te_pa_osa_terms_legit",
                                  # organizations A2b: a Union's Sabotage at its target firm's seat (te_pa_orgv_effects.txt)
-                                 "te_pa_org_sabotaged"})
+                                 "te_pa_org_sabotaged",
+                                 # organizations B1: an Attack's and a Sabotage of infrastructure's marks on a state, the
+                                 # March's costs and the shock of a head of state killed (te_pa_orgv_b_effects.txt)
+                                 "te_pa_org_attacked", "te_pa_org_sabotaged_infra", "te_pa_org_march_policed",
+                                 "te_pa_org_march_forbidden", "te_pa_org_regicide_shock"})
         guarded = 0
         for name, body in bodies.items():
             for m in re.finditer(r"\bremove_modifier = (\S+)", body):

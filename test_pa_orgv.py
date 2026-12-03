@@ -10,7 +10,8 @@ moves a term, hears of it here. Pinned:
   Strike's 20 x reach on its firm's Labor Peace for six months, a Boycott's 5 x the open body's reach off Standing and
   Connections (never below 0), each for a quarter's dues; the reach of the network (strength / 50, 0.2 to 1.5) for a
   secret verb, of the open body otherwise;
-- the six goals' pressures and weights (§ 10.6, § 21.4, § 15) across readings;
+- the seven goals' pressures and weights (§ 10.6, § 21.4, § 15) across readings, by archetype (slice B1 adds Power,
+  the Vanguard or paramilitary's);
 - the firms' hooks (§ 11.1, § 21.15): strikebreaking's pressure 5, outrage +5 and +10 held to 30, Send Troops' repress
   +5 and Favor -5, the others' Favor +5, welfare's year and Keep the Peace's term easing hardship 2;
 - the rivals' keys org and cell (§ 21.8): the cut held to the ceiling before pressure less the floor, 0 to 30, and each
@@ -220,7 +221,7 @@ def goal_env(**kw) -> dict:
     r = {"desired": True, "activism": 0.4, "recog": False, "banned": False, "gov": False, "floored": "org", "org": 20,
          "org_ceil": 50, "cell": 0, "cell_ceil": 0, "posture": 0, "case": False, "convict": None, "immune": None,
          "sweep": None, "towns": 0, "labor_law": False, "strike_je": False, "foe": None, "bold": 0.0, "force": 0.0,
-         "listed": True}
+         "listed": True, "arch": 1, "hidden": False, "mil": 0.0}
     r.update(kw)
     env = {"te_history_month_index": 1000, "exists:most_desired_law": r["desired"],
            "te_pa_gen_od_law_n": 1 if r["desired"] and r["listed"] else 0,
@@ -230,7 +231,10 @@ def goal_env(**kw) -> dict:
            "most_desired_law.te_pa_orgv_labor_law": r["labor_law"] and r["desired"],
            "owner.has_journal_entry:je_strike": r["strike_je"], "var:te_pa_bold_t": r["bold"],
            "var:te_pa_force": r["force"], "var:te_pa_posture": r["posture"], "var:te_pa_org": r["org"],
-           "var:te_pa_cell": r["cell"], "exists:scope:te_pa_orgv_foe": r["foe"] is not None}
+           "var:te_pa_cell": r["cell"], "exists:scope:te_pa_orgv_foe": r["foe"] is not None,
+           # slice B1: the archetype (1 the Union, 2 the Vanguard or paramilitary), its stage's secrecy and militancy
+           "te_pa_gen_org_arch": r["arch"], "te_pa_osa_recognizable": r["arch"] in (1, 3, 4),
+           "te_pa_osa_hidden_stage": r["hidden"], "var:te_pa_mil": r["mil"]}
     if r["foe"] is not None:
         env["in:scope:te_pa_orgv_foe"] = {"var:te_pa_org": r["foe"][0], "var:te_pa_arm": r["foe"][1]}
     env["var:te_pa_ig_gov"] = 1 if r["gov"] else 0
@@ -250,7 +254,7 @@ def goals_model(r: dict) -> dict:
     """§ 10.6's pressures, 0 to 100."""
     # A2b (§ 21.5): the most desired law must be one the organization may petition for (ORG_DEMAND_LAWS)
     out = {"demand": clamp(40 + 60 * r["activism"], 0, 100) if r["desired"] and r["listed"] else 0.0,
-           "recog": 50.0 if not (r["recog"] or r["banned"] or r["gov"]) else 0.0}
+           "recog": 50.0 if r["arch"] in (1, 3, 4) and not (r["recog"] or r["banned"] or r["gov"]) else 0.0}
     if r["floored"] == "org" and r["org_ceil"] > 0:
         out["growth"] = 60 * clamp(1 - r["org"] / r["org_ceil"], 0, 1)
     elif r["floored"] == "cell" and r["cell_ceil"] > 0:
@@ -261,7 +265,11 @@ def goals_model(r: dict) -> dict:
               or (r["immune"] is not None and r["immune"] > 1000 - 36 + 60)
               or (r["sweep"] is not None and r["sweep"] > 1000 - 36))
     out["resist"] = clamp(40 * r["banned"] + 15 * (r["posture"] == -1) + 20 * recent, 0, 100)
-    out["share"] = clamp(10 * r["towns"] + 20 * (r["labor_law"] and r["desired"]) + 30 * r["strike_je"], 0, 100)
+    # B1: Labor's Share is the Union's alone; Power (§ 10.6) the Vanguard or paramilitary's, underground or armed: its
+    # militancy / 1.5
+    out["share"] = clamp(10 * r["towns"] + 20 * (r["labor_law"] and r["desired"]) + 30 * r["strike_je"], 0, 100) \
+        if r["arch"] == 1 else 0.0
+    out["power"] = clamp(r["mil"] / 1.5, 0, 100) if r["arch"] == 2 and r["hidden"] else 0.0
     out["defend"] = clamp(0.5 * max(r["foe"]) if r["foe"] else 0.0, 0, 100)
     return out
 
@@ -272,10 +280,10 @@ def weights_model(r: dict) -> dict:
     w = lambda x: clamp(x, 0.5, 1.5)  # noqa: E731
     return {"demand": w(1 + 0.5 * r["bold"]), "recog": 1.0, "growth": 1.0,
             "resist": w(1 + 0.5 * r["force"] + 0.5 * (r["posture"] == -1)), "share": w(1 + 0.5 * r["bold"]),
-            "defend": w(1 + 0.5 * r["force"])}
+            "power": w(1 + 0.5 * r["force"]), "defend": w(1 + 0.5 * r["force"])}
 
 
-GOALS = ("demand", "recog", "growth", "resist", "share", "defend")
+GOALS = ("demand", "recog", "growth", "resist", "power", "share", "defend")
 
 
 class GoalTest(unittest.TestCase):
@@ -313,9 +321,17 @@ class GoalTest(unittest.TestCase):
         self.check(listed=False)
         self.check(listed=False, labor_law=True)
 
+    def test_the_vanguard_or_paramilitarys_goals(self):
+        # B1: no Recognition and no Labor's Share; Power underground or armed, its militancy / 1.5 to 100
+        for hidden, mil, towns, labor in itertools.product((False, True), (0, 30, 90, 160), (0, 4), (False, True)):
+            self.check(arch=2, hidden=hidden, mil=mil, towns=towns, labor_law=labor, strike_je=labor, force=0.6)
+        self.check(arch=2, hidden=True, mil=60, foe=(40, 80))
+        # the Union reads no Power, whatever its militancy
+        self.check(arch=1, hidden=True, mil=90)
+
     def test_the_turn_scores_the_six_goals_and_takes_the_highest(self):
         body = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_choose_goal"))
-        for g, code in zip(GOALS, (301, 302, 303, 304, 306, 308)):
+        for g, code in zip(GOALS, (301, 302, 303, 304, 305, 306, 308)):
             with self.subTest(goal=g):
                 self.assertIn(f"te_pa_score_one = {{ G = o_{g} CODE = {code} }}", body)
                 self.assertIn(f"te_pa_choose_held = {{ G = o_{g} CODE = {code} }}", body)
@@ -338,11 +354,41 @@ GOALS_EFFECTS_REL = "common/scripted_effects/te_pa_goals_effects.txt"
 # and Assassinate join Labor's Share's, Sabotage heads Resistance's, Assassinate is Defend Its Own's. Assassinate before
 # Sabotage in Labor's Share's (A2b's review, the coordinator's decision): behind it, it was never reached, since every
 # firm it may aim at is one Sabotage may; its 10% roll at the turn keeps it rare.
-VERB_LISTS = {301: ["demand", "campaign", "rally"], 302: ["recog", "rally"], 303: ["rally", "drive"],
-              306: ["strike", "drive", "boycott", "assassinate", "sabotage"], 304: ["sabotage", "terms"],
-              308: ["assassinate"]}
-# § 10.7's Union table: the stages each A2a verb is in the kit at, and A2b's two armed verbs.
-KIT = {"drive": {1, 2, 3}, "strike": {2, 3}, "boycott": {2}, "campaign": {1}, "sabotage": {4}, "assassinate": {4}}
+# B1 (§ 21.4): one list a goal for both archetypes, each verb's kit gating it by archetype and flavor: Expropriate ends
+# Growth's; Street Fight, Attack and Sabotage of infrastructure join Resistance's; Power's (305) the Vanguard or
+# paramilitary's; Street Fight and Assassinate of a leader join Defend Its Own's.
+VERB_LISTS = {301: ["demand", "campaign", "rally"], 302: ["recog", "rally"], 303: ["rally", "drive", "expropriate"],
+              306: ["strike", "drive", "boycott", "assassinate", "sabotage"],
+              304: ["street_fight", "attack", "sabotage", "sabotage_infra", "terms"],
+              305: ["assn_leader", "attack", "sabotage", "sabotage_infra", "expropriate", "street_fight", "rally"],
+              308: ["street_fight", "assassinate", "assn_leader"]}
+# § 10.7's tables: the stages each verb is in the kit at, by archetype and flavor ((1, 0) the Union; (2, 1) the
+# Vanguard, (2, 2) the Paramilitary, (2, 3) the Legitimist). A verb an archetype lacks has no stage.
+KINDS = ((1, 0), (2, 1), (2, 2), (2, 3))
+KIT = {
+    "drive": {(1, 0): {1, 2, 3}}, "strike": {(1, 0): {2, 3}}, "boycott": {(1, 0): {2}},
+    "campaign": {k: {1} for k in KINDS},
+    "sabotage": {(1, 0): {4}, (2, 1): {4}}, "assassinate": {(1, 0): {4}},
+    "street_fight": {(1, 0): {4}, (2, 1): {2, 3, 4}, (2, 2): {2, 3, 4}, (2, 3): {2, 3, 4}},
+    "expropriate": {(2, 1): {3, 4}}, "attack": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}},
+    "sabotage_infra": {(2, 1): {4}}, "assn_leader": {(2, 1): {4}, (2, 2): {4}, (2, 3): {4}},
+}
+ORGV_B_TRIGGERS = "common/scripted_triggers/te_pa_orgv_b_triggers.txt"
+
+
+def kit_holds(body, arch: int, flavor: int, stage: int) -> bool:
+    """A kit trigger's tests (te_pa_v_stage, te_pa_gen_org_arch, te_pa_gen_org_flavor, AND and OR) at a reading."""
+    for key, op, v in items(body):
+        if key == "OR":
+            ok = any(kit_holds({k: (o, x)}, arch, flavor, stage) for k, o, x in items(v))
+        elif key == "AND":
+            ok = kit_holds(v, arch, flavor, stage)
+        else:
+            got = {"te_pa_v_stage": stage, "te_pa_gen_org_arch": arch, "te_pa_gen_org_flavor": flavor}[key]
+            ok = {"<=": got <= float(v), ">=": got >= float(v), "=": got == float(v)}[op]
+        if not ok:
+            return False
+    return True
 
 
 class VerbChoiceTest(unittest.TestCase):
@@ -365,21 +411,16 @@ class VerbChoiceTest(unittest.TestCase):
         self.assertNotIn("te_pa_orgv_rally = yes", osa)
 
     def test_the_kit_by_stage(self):
-        trig = parse(ORGV_TRIGGERS)
-        for verb, stages in KIT.items():
+        trig = {**parse(ORGV_TRIGGERS), **parse(ORGV_B_TRIGGERS)}
+        for verb, by_kind in KIT.items():
             body = trig[f"te_pa_orgv_kit_{verb}"][1]
-            got = set()
-            for stage in (1, 2, 3, 4):
-                ok = True
-                for key, op, v in items(body):
-                    self.assertEqual(key, "te_pa_v_stage")
-                    ok &= {"<=": stage <= float(v), ">=": stage >= float(v), "=": stage == float(v)}[op]
-                if ok:
-                    got.add(stage)
-            with self.subTest(verb=verb):
-                self.assertEqual(got, stages)
+            for arch, flavor in KINDS:
+                got = {stage for stage in (1, 2, 3, 4) if kit_holds(body, arch, flavor, stage)}
+                with self.subTest(verb=verb, arch=arch, flavor=flavor):
+                    self.assertEqual(got, by_kind.get((arch, flavor), set()))
+            rel = ORGV_TRIGGERS if f"te_pa_orgv_can_{verb}" in parse(ORGV_TRIGGERS) else ORGV_B_TRIGGERS
             with self.subTest(can=verb):
-                self.assertIn(f"te_pa_orgv_kit_{verb} = yes", block(ORGV_TRIGGERS, f"te_pa_orgv_can_{verb}"))
+                self.assertIn(f"te_pa_orgv_kit_{verb} = yes", block(rel, f"te_pa_orgv_can_{verb}"))
         # Hold Back (A1b) bars Strike and Boycott; a Strike waits for its own to end
         for verb in ("strike", "boycott"):
             self.assertIn("te_pa_osa_holding_back = no", block(ORGV_TRIGGERS, f"te_pa_orgv_can_{verb}"))
@@ -642,8 +683,10 @@ class TurnAndStrikeTest(unittest.TestCase):
     def test_a_verb_that_cannot_be_paid_for_leaves_the_turn(self):
         t = self.body("te_pa_orgv_try")
         self.assertLess(t.index("set_variable = { name = te_pa_spent value = 0 }"), t.index("te_pa_orgv_do_$V$ = yes"))
+        # B1: and the turn's verb kept by its name for the March's test (te_pa_orgv_may_march)
         self.assertIn("te_pa_orgv_do_$V$ = yes if = { limit = { var:te_pa_spent ?= 1 } "
-                      "set_local_variable = { name = te_pa_orgv_done value = 1 } }", t)
+                      "set_local_variable = { name = te_pa_orgv_done value = 1 } "
+                      "set_local_variable = { name = te_pa_orgv_did_$V$ value = 1 } }", t)
         self.assertEqual(t.count("te_pa_orgv_done value = 1"), 1)
         # each verb pays through the firms' one spender, which sets te_pa_spent 1 or 0
         for v in ("drive", "strike", "boycott"):

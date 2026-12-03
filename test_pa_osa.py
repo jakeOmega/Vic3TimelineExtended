@@ -47,7 +47,9 @@ OSA_TRIGGERS = "common/scripted_triggers/te_pa_osa_triggers.txt"
 ORG_VALUES = "common/script_values/te_pa_org_values.txt"
 ORG_TRIGGERS = "common/scripted_triggers/te_pa_org_triggers.txt"
 VALUE_FILES = (OSA_VALUES, ORG_VALUES, "common/script_values/te_pa_actions_values.txt",
-               "common/script_values/te_pa_favor_values.txt", "common/script_values/te_pa_trust_values.txt")
+               "common/script_values/te_pa_favor_values.txt", "common/script_values/te_pa_trust_values.txt",
+               # slice B1: the year of public anger's end (te_pa_orgv_v_anger), which a case and a Sweep read
+               "common/script_values/te_pa_orgv_b_values.txt")
 
 _CACHE: dict = {}
 
@@ -340,15 +342,20 @@ def judiciary_ceilings() -> dict:
     return out
 
 
-def case_model(ji, conn, support, armed=False, exposed=False, deed=False, tribunals=False) -> float:
+def case_model(ji, conn, support, armed=False, exposed=False, deed=False, tribunals=False, anger=False) -> float:
     sway = min(1, max(0, (100 - ji) / 100))
-    out = 50 + 15 * armed + 10 * exposed + 20 * deed - (conn * 0.3 + support * 40) * sway + 15 * tribunals
+    out = 50 + 15 * armed + 10 * exposed + 20 * deed - (conn * 0.3 + support * 40) * sway + 15 * tribunals \
+        + 20 * anger  # slice B1 (§ 10.10): a case opened in the year of public anger
     return paradox_round(min(95, max(5, out)))
 
 
-def case_env(ji, conn, support, armed=False, exposed=False, deed=False) -> dict:
+def case_env(ji, conn, support, armed=False, exposed=False, deed=False, anger=None, case_end=None) -> dict:
     env = {"te_history_month_index": 1000, "var:te_judicial_independence": ji, "te_pa_v_conn": conn,
            "te_pa_ma_support_value": support, "te_pa_v_stage": 4 if armed else 3}
+    if anger is not None:
+        env["var:te_pa_org_anger_until"] = anger
+    if case_end is not None:
+        env["var:te_pa_org_case_end"] = case_end
     if exposed:
         env["var:te_pa_org_cell_known"] = 995
     if deed:
@@ -380,6 +387,16 @@ class CaseTest(unittest.TestCase):
         self.assertEqual(OsaEval(case_env(100, 100, 1.0), set()).value("te_pa_osa_case_chance"), 50)
         top = OsaEval(case_env(100, 0, 0.0, True, True, True), {"law_executive_tribunals"})
         self.assertEqual(top.value("te_pa_osa_case_chance"), 95)
+
+    def test_the_year_of_public_anger(self):
+        # Slice B1 (§ 10.10): +20 to a case opened while the anger runs (its end past the case's first month, the
+        # case's end less its twelve months; before a case, this month), whenever its verdict falls
+        for anger, case_end, angry in ((1006, None, True), (1000, None, False), (995, None, False),
+                                       (1006, 1012, True), (1006, 1018, False), (1001, 1012, True),
+                                       (1000, 1012, False), (None, 1012, False)):
+            with self.subTest(anger=anger, case_end=case_end):
+                ev = OsaEval(case_env(50, 20, 0.25, anger=anger, case_end=case_end), set())
+                self.assertEqual(ev.value("te_pa_osa_case_chance"), case_model(50, 20, 0.25, anger=angry))
 
 
 # ---------------------------------------------------------------------------

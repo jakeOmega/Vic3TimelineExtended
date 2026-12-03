@@ -181,15 +181,32 @@ te_pa_org_talks_counterable = {
 		}
 	}
 }
-# An opposite flavor's organization has its group in government (§ 10.8: an AI government breaks off then); for the
-# Union, a Paramilitary's (none before slice B builds them).
+# An opposite side's organization has its group in government (§ 10.8: an AI government breaks off then): for the Union
+# and the Vanguard flavor, a Paramilitary's; for the Paramilitary, the Union's or a Vanguard flavor's (slice B1's sides,
+# te_pa_orgv_left and te_pa_orgv_right); the Legitimist has none.
 te_pa_org_talks_foe_governs = {
-	owner = {
-		any_political_movement = {
-			te_pa_osa_is_org = yes
-			te_pa_gen_org_arch = 2
-			te_pa_gen_org_flavor = 2
-			var:te_pa_ig_gov ?= 1
+	OR = {
+		AND = {
+			te_pa_orgv_left = yes
+			owner = {
+				any_political_movement = {
+					te_pa_osa_is_org = yes
+					has_variable = te_pa_stage
+					te_pa_orgv_right = yes
+					var:te_pa_ig_gov ?= 1
+				}
+			}
+		}
+		AND = {
+			te_pa_orgv_right = yes
+			owner = {
+				any_political_movement = {
+					te_pa_osa_is_org = yes
+					has_variable = te_pa_stage
+					te_pa_orgv_left = yes
+					var:te_pa_ig_gov ?= 1
+				}
+			}
 		}
 	}
 }

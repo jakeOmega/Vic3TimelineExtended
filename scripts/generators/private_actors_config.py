@@ -289,6 +289,13 @@ ORG_RECORD_A2B: tuple = (
     # Stand Down's and Back This Law's marks: the law being enacted they were asked on (te_pa_fv_enacting_n's number)
     "te_pa_org_down_law", "te_pa_org_back_law",
 )
+# Organizations (B1, te_pa_orgv_b_effects.txt): its last March (once in three years, § 10.9), the end of Let It March's
+# year (te_pa_org_march, untimed with its stamp), the end of the revulsion after it killed a head of state (two years,
+# te_pa_org_revulsion) and the end of the year of public anger after an attempt on the head of state or the heir (§
+# 10.10; kept past its end: a case opened in it reads it at its verdict). All four are month stamps.
+ORG_RECORD_B1: tuple = (
+    "te_pa_org_march_month", "te_pa_org_march_until", "te_pa_org_revulsion_until", "te_pa_org_anger_until",
+)
 # The fields of ORG_RECORD_STATE that are not month stamps: the free ban's flag and the AI pairing's mark.
 ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # Militancy's terms (§ 8.1), in the order the hover lists them: each a value te_pa_ml_<term>_value
@@ -326,6 +333,8 @@ MA_MIRROR_FIELDS: tuple = (
     *ORG_RECORD_A2,
     # organizations (A2b): the petition's, the pledge's, the talks' and the requests' marks
     *ORG_RECORD_A2B,
+    # organizations (B1): the March's and the regicide's stamps
+    *ORG_RECORD_B1,
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
@@ -349,6 +358,8 @@ MA_MONTH_STAMPS: tuple = (
     # organizations (A2b): its petition's wait, a pledge's deadline and keeping, the talks' answer, Call Off the
     # Strike's and Assassinate's once-in-N
     *ORG_RECORD_A2B_STAMPS,
+    # organizations (B1): the March's month and its year's end, the revulsion's end and the public anger's
+    *ORG_RECORD_B1,
 )
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
@@ -376,7 +387,7 @@ MA_DERIVED_FIELDS: tuple = (
     # § 10.6), and a campaign's staging, the firms' shared spender's (its sum wanted, open and secret parts, paid, units
     # and momentum; and its open money since its last turn, dropped at each turn, Donation Limits' year)
     *(f"te_pa_{k}_o_{g}" for k in ("p", "w", "s", "n")
-      for g in ("demand", "recog", "growth", "resist", "share", "defend")),
+      for g in ("demand", "recog", "growth", "resist", "power", "share", "defend")),
     "te_pa_cm_want", "te_pa_cm_open", "te_pa_cm_hidden", "te_pa_cm_paid", "te_pa_cm_units", "te_pa_cm_mom",
     "te_pa_cm_open_year",
     # pa7: the spend's parts, which te_pa_cm_pick writes afresh for every spender (an organization's one part, share 1,
@@ -1773,6 +1784,9 @@ NAME_LOCS = (
     NameLoc("te_pa_ledger_mv", "movement", "te_pa_l_mv"),
     NameLoc("te_pa_pt_mv_name", "movement", "te_pa_pt_opp_mv", "country"),
     NameLoc("te_pa_pv_mv_name", "movement", "te_pa_pv_mv"),
+    # organizations, slice B1: the interest group whose leader an organization's attempt aimed at, staged on the
+    # country for its notice (te_pa_orgv_b_notice)
+    NameLoc("te_pa_org_note_ig_name", "ig", "te_pa_org_note_ig", "country"),
 )
 
 # The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at

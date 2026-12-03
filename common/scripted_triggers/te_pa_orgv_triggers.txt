@@ -22,32 +22,48 @@ te_pa_orgv_strike_ours = {
 }
 
 # ---------------------------------------------------------------------------
-# The kit (§ 10.7, the Union's table): the stages at which each verb is in it
+# The kit (§ 10.7): the archetypes, flavors and stages at which each verb is in it. The Union's table here; the Vanguard
+# or paramilitary's verbs (slice B1) are te_pa_orgv_b_triggers.txt's. A verb whose kit names no archetype is every
+# turn-taking archetype's (the Union's and the Vanguard or paramilitary's, te_pa_orgv_turn).
 # ---------------------------------------------------------------------------
 
-# Drive: Moderate and Militant in the open, Underground in secret.
+# Drive: the Union's; Moderate and Militant in the open, Underground in secret.
 te_pa_orgv_kit_drive = {
+	te_pa_gen_org_arch = 1
 	te_pa_v_stage <= 3
 }
-# Strike: Militant in the open, Underground with a secret author.
+# Strike: the Union's; Militant in the open, Underground with a secret author.
 te_pa_orgv_kit_strike = {
+	te_pa_gen_org_arch = 1
 	te_pa_v_stage >= 2
 	te_pa_v_stage <= 3
 }
-# Boycott: Militant.
+# Boycott: the Union's (slices C and D add the National organization's and the Reform league's); Militant.
 te_pa_orgv_kit_boycott = {
+	te_pa_gen_org_arch = 1
 	te_pa_v_stage = 2
 }
-# Campaign: Moderate (the Union's table lists it there alone; § 10.3's catalog opens it at Militant to the other
-# archetypes' kits).
+# Campaign: Moderate (the Union's table and the Vanguard or paramilitary's list it there alone; § 10.3's catalog opens it
+# at Militant to the other archetypes' kits).
 te_pa_orgv_kit_campaign = {
 	te_pa_v_stage = 1
 }
-# Sabotage and Assassinate (slice A2b, § 10.3): Armed.
+# Sabotage of a firm's works (slice A2b, § 10.3): Armed; the Union's, and the Vanguard flavor's (slice B1: "Sabotage
+# (Vanguard: firms and infrastructure)", § 10.7), never the Paramilitary's or the Legitimist's.
 te_pa_orgv_kit_sabotage = {
 	te_pa_v_stage = 4
+	OR = {
+		te_pa_gen_org_arch = 1
+		AND = {
+			te_pa_gen_org_arch = 2
+			te_pa_gen_org_flavor = 1
+		}
+	}
 }
+# Assassinate of an employer (slice A2b): the Union's; Armed. The Vanguard or paramilitary's Assassinate aims at leaders
+# (te_pa_orgv_kit_assn_leader, slice B1).
 te_pa_orgv_kit_assassinate = {
+	te_pa_gen_org_arch = 1
 	te_pa_v_stage = 4
 }
 

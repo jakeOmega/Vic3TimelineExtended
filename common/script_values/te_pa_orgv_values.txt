@@ -63,12 +63,15 @@ te_pa_p_o_demand_value = {
 	min = 0
 	max = te_pa_pressure_max
 }
-# 302 Recognition (§ 10.6): 50 while unrecognized, not banned, and its group out of government.
+# 302 Recognition (§ 10.6): 50 while unrecognized, not banned, and its group out of government; an archetype that seeks
+# recognition only (the Union, the National organization, the Reform league: te_pa_osa_recognizable), never the
+# Vanguard or paramilitary (slice B1).
 te_pa_p_o_recog_pts = 50
 te_pa_p_o_recog_value = {
 	value = 0
 	if = {
 		limit = {
+			te_pa_osa_recognizable = yes
 			NOT = { has_variable = te_pa_org_recog }
 			NOT = { has_variable = te_pa_org_banned }
 			NOT = { var:te_pa_ig_gov ?= 1 }
@@ -125,26 +128,47 @@ te_pa_p_o_resist_value = {
 }
 # 306 Labor's Share (§ 10.6, § 11.1): 10 a harsh company town at home (A1a's count, te_pa_org_harsh_towns), 20 while its
 # movement's most desired law is a labor law (one of the four groups the firms' labor pick reads, LABOR_LAW_GROUPS), 30
-# while vanilla's Strike entry runs.
+# while vanilla's Strike entry runs; the Union's alone (0 for the Vanguard or paramilitary, slice B1).
 te_pa_p_o_share_town = 10
 te_pa_p_o_share_law = 20
 te_pa_p_o_share_strike = 30
 te_pa_p_o_share_value = {
-	value = te_pa_org_harsh_towns
-	multiply = te_pa_p_o_share_town
+	value = 0
 	if = {
-		limit = { most_desired_law ?= { te_pa_orgv_labor_law = yes } }
-		add = te_pa_p_o_share_law
-	}
-	if = {
-		limit = { owner = { has_journal_entry = je_strike } }
-		add = te_pa_p_o_share_strike
+		limit = { te_pa_gen_org_arch = 1 }
+		value = te_pa_org_harsh_towns
+		multiply = te_pa_p_o_share_town
+		if = {
+			limit = { most_desired_law ?= { te_pa_orgv_labor_law = yes } }
+			add = te_pa_p_o_share_law
+		}
+		if = {
+			limit = { owner = { has_journal_entry = je_strike } }
+			add = te_pa_p_o_share_strike
+		}
 	}
 	min = 0
 	max = te_pa_pressure_max
 }
-# 308 Defend Its Own (§ 10.6): half the opposite flavor's strongest open body or armed wing (scope:te_pa_orgv_foe, the
-# turn's pick: for the Union, an organization of the Paramilitary flavor; none is built before slice B, so 0 today).
+# 305 Power (§ 10.6, slice B1): militancy / 1.5 at Underground and Armed, the Vanguard or paramilitary's alone (its
+# three flavors); 0 otherwise.
+te_pa_p_o_power_div = 1.5
+te_pa_p_o_power_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_gen_org_arch = 2
+			te_pa_osa_hidden_stage = yes
+		}
+		value = te_pa_v_mil
+		divide = te_pa_p_o_power_div
+	}
+	min = 0
+	max = te_pa_pressure_max
+}
+# 308 Defend Its Own (§ 10.6): half the opposite side's strongest open body or armed wing (scope:te_pa_orgv_foe, the
+# turn's pick, te_pa_orgv_tgt_foe: for the Union and the Vanguard flavor, an organization of the Paramilitary flavor; for
+# the Paramilitary, the Union or a Vanguard flavor's; none for the Legitimist, so 0).
 te_pa_p_o_defend_share = 0.5
 te_pa_orgv_fight_str = {
 	value = te_pa_v_org
@@ -159,8 +183,8 @@ te_pa_p_o_defend_value = {
 }
 
 # The goals' weights (§ 21.4, § 15), 0.5 to 1.5 as a firm's: its voice's Boldness (te_pa_bold_t alone, the country's
-# swing apart) raises the Demand and Labor's Share, its Force Resistance and Defend Its Own, and a Restrained posture
-# Resistance (first guesses, mine: half a weight an axis, half a weight for the posture).
+# swing apart) raises the Demand and Labor's Share, its Force Resistance, Power (slice B1) and Defend Its Own, and a
+# Restrained posture Resistance (first guesses, mine: half a weight an axis, half a weight for the posture).
 te_pa_w_o_bold = 0.5
 te_pa_w_o_force = 0.5
 te_pa_w_o_restrained = 0.5
@@ -182,6 +206,12 @@ te_pa_w_o_resist_value = {
 te_pa_w_o_share_value = {
 	value = 1
 	add = { value = te_pa_v_bold_t multiply = te_pa_w_o_bold }
+	min = te_pa_weight_min
+	max = te_pa_weight_max
+}
+te_pa_w_o_power_value = {
+	value = 1
+	add = { value = te_pa_v_force multiply = te_pa_w_o_force }
 	min = te_pa_weight_min
 	max = te_pa_weight_max
 }

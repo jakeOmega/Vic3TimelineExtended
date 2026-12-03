@@ -148,6 +148,8 @@ class WriterTest(unittest.TestCase):
         values |= {name: flat(body) for name, body in blocks(code(read("common/script_values/te_pa_orgv_values.txt")))}
         # organizations A2b: a pledge on a law broken, a counter in the talks, Call Off the Strike's price
         values |= {name: flat(body) for name, body in blocks(code(read("common/script_values/te_pa_org_pt_values.txt")))}
+        # organizations B1: a Paramilitary's March forbidden (te_pa_org_march_forbid)
+        values |= {name: flat(body) for name, body in blocks(code(read("common/script_values/te_pa_orgv_b_values.txt")))}
         for by, why in calls:
             with self.subTest(by=by, why=why):
                 if why in ("spent", "lost", "fade"):

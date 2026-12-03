@@ -1038,6 +1038,18 @@ te_pa_state_monthly = {
 		}
 		te_pa_orgv_sabot_state_monthly = yes
 	}
+	# Organizations B1: an Attack's or a Sabotage of infrastructure's mark ends where the state changes owner
+	# (te_pa_orgv_b_effects.txt).
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_st_attacked_by
+				has_variable = te_pa_st_sabotaged_infra_by
+			}
+			te_pa_on = yes
+		}
+		te_pa_orgv_mark_state_monthly = yes
+	}
 }
 
 # State scope, te_pa_state_monthly first (ROOT the state). The state families keep a firm type's number for their

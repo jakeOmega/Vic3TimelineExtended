@@ -233,3 +233,47 @@ te_pa_org_sabotaged = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
 	building_throughput_add = -0.10
 }
+
+# Organizations B1 (§ 10.3, § 21.18): a Vanguard or paramilitary's Attack and the Vanguard flavor's Sabotage of
+# infrastructure, on the incorporated state with most turmoil for a year (days = 365, timed: the one copy at a state,
+# removed before it is added), at a multiplier of the armed wing's reach (0.25 to 1.5, te_pa_orgv_mark's ladder). Their
+# descriptions name no author. The state changing hands or the rule switched off ends them (te_pa_orgv_mark_end,
+# te_pa_orgv_teardown).
+te_pa_org_attacked = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_tax_collection_mult = -0.15
+	state_construction_mult = -0.10
+}
+te_pa_org_sabotaged_infra = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	state_infrastructure_mult = -0.20
+	state_construction_mult = -0.10
+}
+# On a movement, untimed with a stamp (§ 21.9), kept by te_pa_orgv_b_quarter and dropped by te_pa_org_suspend:
+# - te_pa_org_march: the Paramilitary's March let through, its movement's attraction for a year (§ 10.9).
+# - te_pa_org_revulsion: the revulsion after its organization killed the head of state, for two years (§ 10.10).
+te_pa_org_march = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.05
+}
+te_pa_org_revulsion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_pop_attraction_mult = -0.15
+}
+# On the country, timed (§ 10.10): the shock of a head of state killed by an organization, for vanilla's normal time
+# (normal_modifier_time); a copy of vanilla's assassination_success_modifier, the mod's own so the rule's teardown may
+# remove it without touching one vanilla's own events applied.
+te_pa_org_regicide_shock = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.2
+}
+# On the country, timed (§ 10.9): Police the Route's cost in authority for six months, and Forbid It's cost in
+# legitimacy for a year under Protected Speech.
+te_pa_org_march_policed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 25
+}
+te_pa_org_march_forbidden = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -3
+}

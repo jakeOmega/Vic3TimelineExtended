@@ -346,11 +346,31 @@ te_pa_osa_case_court = {
 	value = 0
 	if = { limit = { owner ?= { has_law = law_type:law_executive_tribunals } } value = te_pa_osa_case_tribunals }
 }
+# Slice B1 (§ 10.10): a case opened in the year of public anger after an attempt on the head of state or the heir
+# (te_pa_org_anger_until past the case's first month, te_pa_org_case_end less its twelve months; before a case, this
+# month) +20.
+te_pa_osa_case_anger_bonus = 20
+te_pa_osa_case_start = {
+	value = te_history_month_index
+	if = {
+		limit = { has_variable = te_pa_org_case_end }
+		value = var:te_pa_org_case_end
+		subtract = te_pa_case_months
+	}
+}
+te_pa_osa_case_anger = {
+	value = 0
+	if = {
+		limit = { te_pa_orgv_v_anger > te_pa_osa_case_start }
+		value = te_pa_osa_case_anger_bonus
+	}
+}
 te_pa_osa_case_chance = {
 	value = te_pa_case_base
 	add = te_pa_osa_case_evidence
 	add = te_pa_osa_case_sympathy
 	add = te_pa_osa_case_court
+	add = te_pa_osa_case_anger
 	min = te_pa_case_min
 	max = te_pa_case_max
 	round = yes
@@ -415,7 +435,21 @@ te_pa_osa_sweeps_running = {
 			te_pa_osa_v_sweep > te_history_month_index
 			te_pa_org_frozen = no
 		}
-		add = 1
+		add = te_pa_osa_sweep_weight
+	}
+}
+# Movement scope, an organization swept: 1, or half where the Sweep began in the year of public anger against it
+# (slice B1, § 10.10: te_pa_org_anger_until past the Sweep's first month, te_pa_org_sweep_until less its six months).
+te_pa_osa_sweep_anger_mult = 0.5
+te_pa_osa_sweep_start = {
+	value = te_pa_osa_v_sweep
+	subtract = te_pa_osa_sweep_months
+}
+te_pa_osa_sweep_weight = {
+	value = 1
+	if = {
+		limit = { te_pa_orgv_v_anger > te_pa_osa_sweep_start }
+		multiply = te_pa_osa_sweep_anger_mult
 	}
 }
 
@@ -705,13 +739,14 @@ te_pa_osa_row_inquiry_left = { value = te_pa_osa_v_inquiry subtract = te_history
 te_pa_osa_row_hold_left = { value = te_pa_osa_v_hold subtract = te_history_month_index min = 0 }
 te_pa_osa_row_deal_left = { value = te_pa_osa_v_deal subtract = te_history_month_index min = 0 }
 te_pa_osa_row_immune_left = { value = te_pa_osa_v_immune subtract = te_history_month_index min = 0 }
-# The legitimacy a ban would cost a year now (0 within a year of a defeated uprising or while Emergency Measures are in
-# force).
+# The legitimacy a ban would cost a year now (0 within a year of a defeated uprising, in the year of public anger after
+# an attempt on the head of state or the heir, slice B1, or while Emergency Measures are in force).
 te_pa_osa_row_ban_legit = {
 	value = 0
 	if = {
 		limit = {
 			te_pa_osa_v_free_ban <= te_history_month_index
+			te_pa_orgv_v_anger <= te_history_month_index
 			owner ?= { te_pa_osa_em_in_force = no }
 		}
 		owner ?= { add = te_pa_osa_ban_legit_each }

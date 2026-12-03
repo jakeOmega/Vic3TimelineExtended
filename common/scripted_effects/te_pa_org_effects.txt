@@ -134,6 +134,9 @@ te_pa_org_quarter = {
 		te_pa_org_h_quarter = { H = org }
 		te_pa_org_h_quarter = { H = cell }
 		te_pa_org_h_quarter = { H = arm }
+		# slice B1 (§ 10.1, § 11.2): a Favored organization of the other side costs it Standing, as a Favored rival
+		# costs a firm (te_pa_orgv_b_effects.txt)
+		te_pa_orgv_favored_rival_quarter = yes
 	}
 	# A1b (§ 21.9): the movement's untimed modifiers kept to their stamps, their one refresh site (te_pa_osa_quarter).
 	te_pa_osa_quarter = yes
@@ -514,6 +517,8 @@ te_pa_org_monthly = {
 	}
 	# Slice A2b: the org_assassin_exec self-check's verdict, a month after its first kill (te_pa_orgv_effects.txt).
 	te_pa_orgv_selfcheck_assn_read = yes
+	# Slice B1: the org_regicide_succession self-check's verdict, a month after its first kill (te_pa_orgv_b_effects.txt).
+	te_pa_orgv_selfcheck_regicide_read = yes
 	every_political_movement = {
 		limit = {
 			has_variable = te_pa_init

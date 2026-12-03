@@ -127,6 +127,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_ai_suppress` (A1b; re-armed on 2026-12-02, #2302, markers `te_pa_sc_org_supp2_*`) | the first pairing to suppress a movement (`te_pa_org_ai_pair`: an AI government's Restrained organization, not suppressed, where the speech law is not Protected Speech and 100 authority is free) arms it on that movement: a reference to it, its type's number (`te_pa_gen_mv_n`), its country, and `took`, whether it read suppressed at once after the call. Read at that country's next quarter (`te_pa_osa_selfcheck_suppress_read`, called from `te_pa_quarter` before the pairing runs again, whether or not the AI still governs). No verdict, a `NO_VERDICT … why=<n>` line and the next pairing arms it again, where the pairing would no longer hold it: the movement gone or re-formed (1), the pairing's mark gone, as after the rule off (2), frozen in its uprising (3), no longer Restrained (4), Protected Speech in force (5), the country no longer AI-governed (6), free authority below 0 (7); or the country never read it within two quarters, gone or the rule off that long (8) | the movement reads suppressed a quarter later: `set_suppression = yes` from script holds on a movement an AI government holds. **Read OK on 2026-12-02** (session F, `main` at `b6b3c17b8`, the first version): `country=Greece … date=September 8, 1900` (it printed the movement as `_name`, a saved scope's name in a `debug_log`; the line now prints its type's number, staged in a global) | the movement is not suppressed: the engine's own AI, or the engine, undid it (`took=1`), or the call never took (`took=0`; whether a suppression reads at once in the same effect is unread); the line prints `authority` (free) and `promoted`, whether vanilla now promotes it. **Read BROKEN on 2026-12-02** in the owner's campaign, the first version: `type=21 country=Sokoto … date=May 7, 2003`. The archived saves (`D:\vic3te-data\crash-2026-12-02-1741\`, read with `pa_save_scan.py --movements` and the movement records' `managed_status`) rule out a stale mark there: the only movement in the world holding the pairing's mark was Sokoto's Labor movement, the same movement object in all five saves (no disbanding), armed in February 2003, Restrained throughout, under Outlawed Dissent; and it was not suppressed in the saves of April 1, July 1 or October 1, 2003, each about two months after a quarter's pairing (February 7, May 7, August 7). Sokoto suppressed and promoted none of its movements in any of the five saves. So the reading looks genuine, but one OK and one BROKEN don't settle it; the first version also read any marked movement of the reading country, so it is re-armed on the movement it armed, with the exclusions and figures above, for a third reading (unread) | drop step 2 of the AI quarter (the pairing) and leave suppression to vanilla's AI |
 | `org_strike_seat` (A2a; re-armed on 2026-12-02 as `te_pa_sc_org_strike_2` for a line whose figures read, #2300) | the first strike a Union calls whose firm can show it (`te_pa_orgv_selfcheck_strike`, at the strike: the firm's labor factor above 0, its Labor Peace pressure above 0 before the mark and below 100 after it, where the clamp would hide the term), read at once from the mark the strike just set on the firm's seat | the firm's Labor Peace rose by the strike's points (as the strike staged them, not read back through the seat) times its staff band and labor factor (`gap` within 0.01; the line prints `before`, `rise` and `expected`, staged in globals, and names the firm by its type's number, `type` (`te_pa_g_type`, `te_pa_gen_assess`'s branch order), and its country's tag): a firm's value reads its seat's state variable through `var:te_pa_seat` in the same effect. **Read OK on 2026-12-02** (the owner's campaign, May 4, 2002, `main` at about `380a1d4f9`). The verdict stands: the OK branch tests the figures in the effect, where the saved scopes are in place (`expected` above 0, `gap` within 0.01). The figures that line printed were wrong: `firm= rise=52.83 expected=0.00`, with `Value of wrong type in 'te_pa_orgv_sc_rise:0'` beside it, because its `ScriptValue` reads and `SCOPE.sCompany` saw no saved scope, so `rise` was the firm's Labor Peace after the mark, `expected` 0 and the firm blank. Re-armed with the figures staged. **The new line read OK on 2026-12-02** (harness run `20261203T020753Z`, a copy of the owner's 2005 game): `type=42 country=TUN before=75.15 rise=5.76 expected=5.76`, September 4, 2005, with the figures in place | the rise differs from the term: the firm's read of its seat's mark (`te_pa_p_labor_org_strike`) does not see it | the mark on the struck firm's own record (a company variable the strike sets, read by `te_pa_p_labor_org_strike` in place of the seat's), the state modifier kept on the seat |
 | `org_assassin_exec` (A2b) | the first successful assassination in a game (`te_pa_orgv_assn_kill` arms it: the victim marked `te_pa_orgv_victim`, the firm and the month in globals), read at the next month's walk (`te_pa_orgv_selfcheck_assn_read`, from `te_pa_org_monthly`) | the firm has an executive and it is not the marked one: `kill_character` on a company's executive kills him and the engine names another (`TE_SELF_CHECK OK org_assassin_exec firm=…`) | BROKEN: the firm has no executive a month on, or still the marked one (the kill did not take, or no successor was named) | the Union's Assassinate dropped from its verb lists (`te_pa_orgv_act`); the firm gone by the reading clears the check unread |
+| `org_regicide_succession` (B1) | the first head of state an organization kills in a game (`te_pa_orgv_regicide_attempt` calls `te_pa_orgv_selfcheck_regicide`: the victim marked `te_pa_orgv_victim`, the country and the month in globals), read at the next month's walk (`te_pa_orgv_selfcheck_regicide_read`, from `te_pa_org_monthly`) | the country has a ruler and he is not the marked one: `kill_character` on a head of state kills him and the engine's succession names another (`TE_SELF_CHECK OK org_regicide_succession country=…`) | BROKEN: a month on the country has no ruler, or still the marked one | the head of state dropped from the carriers' aims (`te_pa_orgv_regicide_open`: the heir alone, or neither); a country gone by the reading clears the check unread, and the next kill arms it again |
 | `org_gov_stance` (#2298) | the first AI government's answer to a Demand (`te_pa_org_pt_ai_answer` calls `te_pa_org_selfcheck_gov_stance`) where the trigger form, `te_pa_gen_od_gov_keeps`, finds a governing group above neutral on the law and none below; other answers are left out, since the sum could then rightly be 0 | the generated `te_pa_gen_od_gov_stance` (an `every_interest_group` a band, `law_stance` in its limit) reads `sum` 1 or more: the bands' limits read each governing group's stance on the law (`law` its number in `ORG_DEMAND_LAWS`) | `sum` 0 or less: the limits do not read `law_stance` on the group, and an AI answers a Demand on its posture alone | the former form, an `if` chain a band inside one iterator a law, which read right in game (five AI grants on the stance in the owner's 2003 autosave) at the cost of a load-time line a band |
 ## An observer run (Task 11a)
 
@@ -3595,3 +3596,60 @@ run twice on the same day).
     month played after. On `main` at `019b4e80c` (run `20261203T033933Z`), the same spend once: six `different
     types` lines at `te_pa_politics_effects.txt:899`, one for each firm's line, and the same ledger figures. The
     ledger tab's line was not looked at.
+
+### Organizations B1: the Vanguard or paramilitary, Street Fight, the attacks, the regicide and the March (items 537 to 548; 2026-12-03)
+
+Slice B1 of the organizations design (private_actors.md § Organizations, "The Vanguard or paramilitary"). The
+sixteen types are hosted on `main`, so a plain build serves. No setups were written with the slice: an observer run
+reads the AI's side, and for a player's the stage and holdings are set from the console as A2b's setups did
+(`te_pa_stage`, `te_pa_arm`, `te_pa_cell`, `te_pa_mil` on the organization; the setups' pattern is in
+`/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/`, outside the repository). Countries that host them early: a
+socialist or anarchist movement over 3% in France or Italy by the 1880s, a reactionary or legitimist one in France or
+Spain at the start, the pro-slavery one in the United States or Brazil.
+
+537. **Hosted and named.** A country with a socialist, fascist or legitimist movement over 3% shows an organization
+    for it on the tab: its own name (no real party's), its kind and its stage. A cultural majority's movement still
+    shows no organization (B2).
+538. **Goals.** On a Vanguard or paramilitary's page the aim is one of Its Demand, Growth, Resistance, Power or Defend
+    Its Own, never Recognition or Labor's Share; Power appears only at Underground and Armed. A Legitimist never reads
+    Defend Its Own above 0.
+539. **Street Fight.** A Militant fascist organization in a country with a Militant socialist or labor one: within a
+    few turns Recent shows "fights the <organization> in the streets" with the rivals' pressure on it, and the foe's
+    outrage term in its militancy hover rises by 10. Through its network at Underground the line reads "through its
+    network" and names no author until the network is exposed. A Legitimist never fights.
+540. **Expropriate.** A Vanguard flavor at Underground: "robs the treasury of £N", the treasury lower and its Funds
+    higher by twice a year's dues (less where its Funds near their cap); a notice names it, or no author while its
+    network is unexposed.
+541. **Attack and Sabotage of infrastructure.** An Armed organization: the incorporated state with most turmoil shows
+    "Armed Attacks" (tax collection −15%, construction −10%) or, for the Vanguard flavor, "Sabotaged Infrastructure"
+    (infrastructure −20%, construction −10%) for a year, scaled by the wing's reach, one copy a state. The country's
+    political violence (−2 legitimacy an attacker) counts it. Give the state to another country from the console and
+    `advance 31`: the mark is gone.
+542. **Assassinate a leader.** An Armed fascist organization: the Trade Unions' leader killed, or a left
+    organization's voice; an Armed communist or legitimist one: the leader of the governing group that disapproves most
+    of its Demand. The line and the notice name the group or the organization; the group or movement has a new leader
+    next month. A failure exposes the wing and says so.
+543. **The head of state.** An Armed anarchist, nihilist or legitimist organization under No Police or Local Police
+    (where its chance is above 0): over many attempts about one in ten aims at the ruler or the heir. On a success the
+    player's event "The Head of State Is Killed" ("The Heir Is Killed") offers Prosecute, Ban, Sweep and Emergency Measures at their
+    prices and Hold Firm; the country shows "The Head of State Killed" (authority −20%) and has a new ruler; the
+    organization's Standing falls 30 and its movement's attraction carries the revulsion for two years. A month on,
+    `debug.log` has `TE_SELF_CHECK OK org_regicide_succession` (§ Self-checks). Under Militarized Police with a high
+    Ministry of Home Affairs the chance reads 0 and no attempt aims at the ruler.
+544. **The year of public anger.** After any attempt on the ruler or heir, for twelve months the organization's Ban
+    costs no legitimacy (the hover says so), Prosecute's chance reads 20 higher and its cost half, and a Sweep against
+    it counts as half; Emergency Measures' price is unchanged.
+545. **The March.** A Militant fascist or reactionary organization whose turn was a Rally or a Street Fight, not
+    marched in three years: the player's event "The Militia Marches" offers Let It March (its movement's attraction up for a year, the left's
+    outrage up), Police the Route (authority cost +25 for six months) and Forbid It (Grievance and Favor against it,
+    and under Protected Speech legitimacy −3 for a year). Recent shows the line for each.
+546. **The Favored rival rule.** Favor a fascist organization while a socialist one lives: the socialist one's
+    Standing falls each quarter as a firm's does with a Favored rival; the same the other way. Favoring a Legitimist
+    costs no one.
+547. **An AI government's side.** An observer run on a plain build to 1920: the probe's Z7 line counts
+    `n_org_fight`, `_expropriate`, `_attack`, `_infra`, `_lead`, `_voice`, their unknown-author `_s` lines, the failed
+    attempts, `_regicide`, `_heir`, `_regicide_failed`, `_heir_failed` and the March's three answers, by country. Most
+    attacks read with the author unknown; a regicide is rare (a few in a run, if any).
+548. **The rule off.** Switch Private Actors off with a state marked and a March's or the revulsion's modifier
+    running, `advance 31`: the state marks, `te_pa_org_march`, `te_pa_org_revulsion`, the March's answers' modifiers and
+    the regicide's shock are gone; on again, nothing returns but the waits, moved on by the months off.
