@@ -84,6 +84,13 @@ te_pa_conn_ig_gov_per_year = 5
 te_pa_conn_favored_mult = 1.5
 te_pa_conn_restrained_mult = 0.5
 te_pa_conn_decay_quarter = 0.05
+# The Favored pace's gain in percent, for the text (U5 of the play-test notes of 2026-12-03: "50% faster", not "half
+# again as fast").
+te_pa_conn_favored_pct = {
+	value = te_pa_conn_favored_mult
+	subtract = 1
+	multiply = 100
+}
 
 # ---------------------------------------------------------------------------
 # Standing (§ 4.3), 0-100: drifts toward a neutral value, but not down past what a foundation holds it at: a

@@ -10,7 +10,11 @@ It checks what a word list can check: stock metaphors, verdict words, the
 machine-writing words and phrases the player guide's lint already bans (shared
 from check_player_guide_style.py), " - " used as a dash, and a text that ends in
 an ellipsis or a line break, and a technology description that lists what the
-technology unlocks (the technology panel lists that itself). The judgment in the guide (is this sentence
+technology unlocks (the technology panel lists that itself). In rules text (every
+key except an event's title, description and flavor) it also fails "but" meaning
+"except" and a figure given by its relation to another ("as much lower", "half
+again"), which a player reading a tooltip misreads (the play-test notes of
+2026-12-03, U5). The judgment in the guide (is this sentence
 particular, could a game make it false, does it end on a kicker) is not here
 and cannot be.
 
@@ -94,6 +98,10 @@ RULES = {
     "ellipsis-end": "the text ends in an ellipsis (news-headline notifications excepted)",
     "trailing-newline": "the text ends in \\n",
     "tech-unlocks": "a technology description lists what it unlocks: the panel shows that; keep the description to the world",
+    "but-except": "'but' meaning 'except' in rules text ('every ceiling but a cartel's'): write 'except', which can't "
+                  "be read as a contrast",
+    "relative-figure": "a figure given by its relation to another in rules text ('as much lower', 'half again'): "
+                       "give the figure ('20 lower', '50% faster')",
 }
 
 _PATTERNS = {
@@ -107,10 +115,28 @@ _PATTERNS = {
     "trailing-newline": [re.compile(r"\\n\s*$")],
 }
 
-# Rules that hold for one kind of key only: rule -> (loc file, key test, pattern).
+# Event narrative (a title, a description, flavor) may say "every man but one" or "half again as hard"; rules text,
+# which a player plans from, gives the exception and the figure plainly (the play-test notes of 2026-12-03, U5).
+_NARRATIVE = ("event_title", "event_desc", "event_flavor")
+
+
+def _rules_text(key: str, file: str) -> bool:
+    return kind_of(key, file) not in _NARRATIVE
+
+
+# Rules that hold for one kind of key only: rule -> (loc file, or None for any, key test (key, file), pattern).
 _SCOPED = {
-    "tech-unlocks": ("te_technologies_l_english.yml", lambda key: key.endswith("_desc"),
+    "tech-unlocks": ("te_technologies_l_english.yml", lambda key, file: key.endswith("_desc"),
                      re.compile(r"(?:^|(?<=[.!?:]\s))Unlocks\b[^.]*")),
+    # "Every ceiling but a cartel's", "the ceiling of each of its holdings but a cartel", "its ceilings but a
+    # cartel's": a quantifier, then "but" and a noun, or "but a <noun>'s".
+    "but-except": (None, _rules_text,
+                   re.compile(r"\b(?:every|each)\s[^.;:,()]{1,60}?\sbut\s(?:a|an|its|the|one)\s"
+                              r"|\bbut (?:a|an) [\w-]+'s\b", re.IGNORECASE)),
+    # "ceilings as much lower", "grow half again as fast", "half as much again".
+    "relative-figure": (None, _rules_text,
+                        re.compile(r"\bas much (?:higher|lower|more|less|larger|smaller|faster|slower)\b"
+                                   r"|\bhalf (?:as much )?again\b", re.IGNORECASE)),
 }
 
 _REVIEWED = re.compile(r"#\s*REVIEWED\s+\d{4}-\d{2}-\d{2}\s*\(loc_style(?::\s*([^)]*))?\)\s*:\s*\S")
@@ -203,7 +229,7 @@ def scan(loc_dir=LOC_DIR, table: dict | None = None):
                     continue  # a news headline trails off, as the base game's do
                 line.append((rule, key, matched, path.name, number))
             for rule, (name, wants_key, pattern) in _SCOPED.items():
-                match = path.name == name and wants_key(key) and pattern.search(prose(value))
+                match = name in (None, path.name) and wants_key(key, path.name) and pattern.search(prose(value))
                 if match:
                     line.append((rule, key, match.group(0).strip(), path.name, number))
             for rule, matched in _vale_hits(gates, key, value, path.name, number, trailing):

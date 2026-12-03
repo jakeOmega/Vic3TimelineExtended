@@ -707,6 +707,24 @@ class FavoredRivalTest(unittest.TestCase):
         self.assertIn("lose 2 Standing a quarter", favored)
         self.assertIn("te_pa_favored_rival_stand", re.search(r"^ te_pa_how_posture:0 (.*)$", loc, re.M).group(1))
 
+    def test_the_posture_buttons_figures_are_the_rules(self):
+        """The posture buttons' hovers write their figures (a scripted GUI's custom_tooltip, and a row's custom loc), so
+        each is held to its value here; U5 of the play-test notes of 2026-12-03 gave them as figures ("50% faster",
+        "20 lower") where they had been relations ("half again", "as much lower")."""
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        favored = re.search(r"^ te_pa_posture_favored_does_tt:0 \"(.*)\"$", loc, re.M).group(1)
+        restrained = re.search(r"^ te_pa_posture_restrained_does_tt:0 \"(.*)\"$", loc, re.M).group(1)
+        core = (ROOT / CORE_VALUES).read_text(encoding="utf-8-sig")
+        strength = (ROOT / "common/script_values/te_pa_strength_values.txt").read_text(encoding="utf-8-sig")
+        fast = float(re.search(r"(?m)^te_pa_conn_favored_mult = ([\d.]+)", core).group(1))
+        slow = float(re.search(r"(?m)^te_pa_conn_restrained_mult = ([\d.]+)", core).group(1))
+        ceiling = int(re.search(r"(?m)^te_pa_ceiling_posture = (\d+)", strength).group(1))
+        self.assertIn(f"its Connections grow {round((fast - 1) * 100)}% faster", favored)
+        self.assertEqual(slow, 0.5)
+        self.assertIn("its Connections grow at half the pace", restrained)
+        self.assertIn(f"each of its holdings except its cartel is {ceiling} higher", favored)
+        self.assertIn(f"each of its holdings except its cartel is {ceiling} lower", restrained)
+
 
 class OrderByTest(unittest.TestCase):
     """An ordered iterator's order_by names a value the engine can read.

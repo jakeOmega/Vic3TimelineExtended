@@ -814,7 +814,7 @@ ledger.
 
 | Posture | What it does |
 |---|---|
-| Favored | Its Connections grow half again as fast, it supports Dirigiste Policy, under which its cartel is legal, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Standing a quarter while it is Favored. A petition you leave unanswered is granted |
+| Favored | Its Connections grow 50% faster, it supports Dirigiste Policy, under which its cartel is legal, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Standing a quarter while it is Favored. A petition you leave unanswered is granted |
 | Tolerated (the default) | Its Connections grow at the usual pace, and it opposes Dirigiste Policy. You stand aside from a petition you leave unanswered |
 | Restrained | Its Connections grow at half the pace, its Grievance rises by one every five years, and it opposes Dirigiste Policy. A petition you leave unanswered is refused. Under Censorship it may keep no press, and closing its press costs you nothing |
 

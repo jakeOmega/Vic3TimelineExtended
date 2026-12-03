@@ -430,6 +430,13 @@ te_pa_p_labor_value = {
 # ---------------------------------------------------------------------------
 
 te_pa_p_tech_per = 10
+# A technology some country already holds, for the text (U5 of the play-test notes of 2026-12-03: the figure, not
+# "half again"): te_pa_p_tech_per with the generator's held bonus (te_pa_gen_tech_held_bonus).
+te_pa_p_tech_per_held = {
+	value = te_pa_gen_tech_held_bonus
+	add = 1
+	multiply = te_pa_p_tech_per
+}
 
 te_pa_p_tech_value = {
 	value = te_pa_v_tech_gap

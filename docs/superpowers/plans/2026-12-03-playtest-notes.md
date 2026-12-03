@@ -578,12 +578,12 @@ Do the same for the foreign concessions in our states if that list can run long.
 
 **Change** (text, S), with the `event-text` skill and `docs/guides/loc_style_guide.md`:
 
-- [ ] Rewrite those keys: "the ceiling of each of its holdings except its cartel is 20 higher"; "the same ceilings
+- [x] Rewrite those keys: "the ceiling of each of its holdings except its cartel is 20 higher"; "the same ceilings
       are 20 lower"; "its Connections grow 50% faster" for "half again as fast".
-- [ ] Sweep the system's 2,200 hand-written keys (`te_pa_*`, `concept_te_pa_*`) for the same habits: "but a/an X"
+- [x] Sweep the system's 2,200 hand-written keys (`te_pa_*`, `concept_te_pa_*`) for the same habits: "but a/an X"
       meaning "except", "as much higher/lower", "half again", "a quarter a quarter", a figure named by its relation to
       another rather than given. Fix each in place.
-- [ ] Add the two habits to the loc style lint (the 2026-12-01 loc-ai-tells plan's checker) so they don't come back.
+- [x] Add the two habits to the loc style lint (the 2026-12-01 loc-ai-tells plan's checker) so they don't come back.
 
 **Guide:** `03-economy.md` § Posture toward a firm uses the same sentences: change them alike.
 
