@@ -142,7 +142,7 @@ entry, in no country's journal.
   `te_update_tourism_modifier` stores monthly, 20%–100%) and Local Climate's comfort, 27 Base Comfort before any
   technology's relief (`te_climate_base_penalty`, stored by `te_update_local_climate_modifier` from
   `te_climate_penalty_raw`) and 28 Current Comfort after the owner's (`te_climate_penalty_applied`, the penalty in
-  force), both yearly and on one curve and palette, diverging at none: a mild or sunny winter's draw green down to −10.8, a cost
+  force), both yearly and on one curve and palette, diverging at none: a mild or sunny winter's draw green down to −10, a cost
   red, soft-capped at 30 to the cap of 80. The census's, from each state's figures (`te_demog_effects.txt`'s header): 3 life
   expectancy, 10 infant mortality, 4 fertility, 5 median age, 14 aged 65 and over and 12 sex balance from a state's first
   seed; 9 births, 8 deaths and 7 natural change per 1,000, 13 net migration and 11 the leading cause of death only once
@@ -565,7 +565,7 @@ Ranked.
   side is ever spread over less. How much that bends a map depends on how many doublings lie between `min_half` and
   the side's end: on the default ranges 2.3 for Dynastic Wealth, 3 or more for Natural Change, Net Migration and
   Population Growth, 2 and 2.6 for Sex Balance, 4.7 for a comfort penalty; Fertility below replacement (1.1) and a
-  comfort draw (1.8) stay close to Linear. No text calls it by name: the tooltips say what it does.
+  comfort draw (1.7) stay close to Linear. No text calls it by name: the tooltips say what it does.
 - **Ranked**: each state's place in line among the states the map measures (those it paints with a figure, in the
   Map Room's area), 0 to 1. A paint can't sort, so the place is stored on the state (`te_jmap_rank`) and the
   factor's Ranked branch reads it, guarded. `te_jmap_rank_<map>` (generated, one per fitted pick) walks the states
