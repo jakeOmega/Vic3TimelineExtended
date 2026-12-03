@@ -252,7 +252,9 @@ types te_nation_widget_types
 	### A good's row in GDP by Good (rule 5, the parts of a total are bars):
 	### its icon, 30, down the left; beside it the name, 300, and at the right
 	### its value a week and share, 136 (the longest name, "Chemical and
-	### Industrial Minerals", is 32 characters, about 300 at 17); under them a
+	### Industrial Minerals", is 32 characters, about 300 at 17; German's and
+	### Spanish's run to 39, "Kabelgebundene Telekommunikationsgeräte", so a
+	### name too long shrinks to 14, about 300 for 39); under them a
 	### bar of its value over the largest good's, 442. 480 x 36. The context is
 	### the good's container (te_gdpg_effects.txt).
 	### ----------------------------------------------------------------------
@@ -270,9 +272,10 @@ types te_nation_widget_types
 			position = { 38 0 }
 			autoresize = yes
 			max_width = 300
+			using = te_nation_fontsize_row
+			fontsize_min = 14
 			elide = right
 			align = left|nobaseline
-			using = te_nation_fontsize_row
 			raw_text = "[ScriptContainer.MakeScope.Var('te_gdpg_g').GetGoods.GetNameNoIcon]"
 		}
 		textbox = {
