@@ -468,12 +468,12 @@
   "es": "Fricción diplomática"
  },
  "te_jmap_tt_reach_bombers_subject_next": {
-  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
-  "es": "#b [THIS.GetState.GetName]#!\\nA alcance de tus bombarderos: está junto a tu súbdito #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#!."
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
+  "es": "#b [THIS.GetState.GetName]#!\\nA alcance de tus bombarderos: está junto a tu súbdito #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!."
  },
  "te_jmap_tt_reach_bombers_subject_region": {
-  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
-  "es": "#b [THIS.GetState.GetName]#!\\nA alcance de tus bombarderos: tu súbdito #v [THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]#! tiene un estado en su región estratégica, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!."
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
+  "es": "#b [THIS.GetState.GetName]#!\\nA alcance de tus bombarderos: tu súbdito #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! tiene un estado en su región estratégica, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!."
  },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
