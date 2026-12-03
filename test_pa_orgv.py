@@ -710,6 +710,40 @@ class TurnAndStrikeTest(unittest.TestCase):
         self.assertIn("te_pa_org_took_power_note = yes te_pa_orgv_cw_unname = yes", repair)
 
 
+class StrikeSeatLineTest(unittest.TestCase):
+    """#2300: org_strike_seat's first line (2026-12-02) printed its figures through ScriptValue reads of values that read
+    saved scopes, which a debug_log can't see (rise the raw Labor Peace, expected 0, the firm blank) under a sound OK.
+    Its lines now read only globals the check staged, and name the country from the country's own scope."""
+
+    STAGED = {"te_pa_sc_strike_type": "var:te_pa_g_type", "te_pa_sc_strike_before": "scope:te_pa_orgv_sc_before",
+              "te_pa_sc_strike_rise": "te_pa_orgv_sc_rise", "te_pa_sc_strike_exp": "te_pa_orgv_sc_expected"}
+
+    def test_the_lines_read_only_the_globals_staged_before_them(self):
+        body = block(ORGV_EFFECTS, "te_pa_orgv_selfcheck_strike")
+        lines = list(re.finditer(r'debug_log = "([^"]*)"', body))
+        self.assertEqual(len(lines), 2)
+        for m in lines:
+            with self.subTest(line=m.group(1)[:40]):
+                self.assertNotIn("ScriptValue(", m.group(1))
+                self.assertNotIn("SCOPE.", m.group(1))
+                self.assertEqual(set(re.findall(r"GetGlobalVariable\('(\w+)'\)", m.group(1))), set(self.STAGED))
+                self.assertIn("country=[THIS.GetCountry.GetTagName]", m.group(1))
+        self.assertEqual(len(re.findall(r'owner = \{\s*debug_log = "', body)), 2)
+        for name, source in self.STAGED.items():
+            with self.subTest(name=name):
+                self.assertLess(body.index(f"set_global_variable = {{ name = {name} value = {source} }}"),
+                                lines[0].start())
+                self.assertGreater(body.index(f"remove_global_variable = {name}"), lines[1].end())
+
+    def test_the_judgment_is_unchanged_and_one_marker_arms_and_spends_it(self):
+        flat = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_selfcheck_strike"))
+        self.assertIn("te_pa_orgv_sc_expected > 0 scope:te_pa_orgv_sc_before > 0 "
+                      "te_pa_p_labor_value < te_pa_pressure_max", flat)
+        self.assertIn("te_pa_orgv_sc_gap > -0.01 te_pa_orgv_sc_gap < 0.01", flat)
+        self.assertEqual(set(re.findall(r"global_variable = \{?\s*(?:name = )?(te_pa_sc_org_strike\w*)",
+                                        text(ORGV_EFFECTS))), {"te_pa_sc_org_strike_2"})
+
+
 # ---------------------------------------------------------------------------
 # The rivals' keys for an organization's holdings (§ 21.8), and the firms' four unchanged
 # ---------------------------------------------------------------------------

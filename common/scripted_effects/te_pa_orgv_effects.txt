@@ -281,7 +281,7 @@ te_pa_orgv_do_strike = {
 			set_variable = { name = te_pa_orgv_mult value = te_pa_orgv_reach_now }
 			# org_strike_seat (te_pa_orgv_selfcheck_strike): the firm's Labor Peace before the mark, at the first strike
 			if = {
-				limit = { NOT = { has_global_variable = te_pa_sc_org_strike } }
+				limit = { NOT = { has_global_variable = te_pa_sc_org_strike_2 } }
 				scope:te_pa_orgv_target = {
 					save_scope_value_as = { name = te_pa_orgv_sc_before value = te_pa_p_labor_value }
 				}
@@ -1070,10 +1070,14 @@ te_pa_orgv_outrage = {
 # or a pressure held at 0 before the mark or at its cap (100) after it, where the clamp hides the term. Fallback: the
 # term's read of the seat in te_pa_p_labor_value (te_pa_p_labor_org_strike)
 # is the suspect; read the mark from the firm's own record instead.
+# The line prints figures staged in globals, read here where the saved scopes are in place: a debug_log's ScriptValue
+# can't see a saved scope, so the first line (2026-12-02) printed the firm's Labor Peace as its rise, an expectation of
+# 0 and a blank firm under a sound OK (#2300). The firm is named by its type's number (te_pa_g_type, te_pa_gen_assess's
+# branch order) and its country's tag, printed in the country's scope. Re-armed (te_pa_sc_org_strike_2) for that line.
 te_pa_orgv_selfcheck_strike = {
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_pa_sc_org_strike }
+			NOT = { has_global_variable = te_pa_sc_org_strike_2 }
 			exists = scope:te_pa_orgv_sc_before
 		}
 		scope:te_pa_orgv_target = {
@@ -1083,17 +1087,33 @@ te_pa_orgv_selfcheck_strike = {
 					scope:te_pa_orgv_sc_before > 0
 					te_pa_p_labor_value < te_pa_pressure_max
 				}
-				set_global_variable = { name = te_pa_sc_org_strike value = 1 }
+				set_global_variable = { name = te_pa_sc_org_strike_2 value = 1 }
+				set_global_variable = { name = te_pa_sc_strike_before value = scope:te_pa_orgv_sc_before }
+				set_global_variable = { name = te_pa_sc_strike_rise value = te_pa_orgv_sc_rise }
+				set_global_variable = { name = te_pa_sc_strike_exp value = te_pa_orgv_sc_expected }
+				set_global_variable = { name = te_pa_sc_strike_type value = 0 }
+				if = {
+					limit = { has_variable = te_pa_g_type }
+					set_global_variable = { name = te_pa_sc_strike_type value = var:te_pa_g_type }
+				}
 				if = {
 					limit = {
 						te_pa_orgv_sc_gap > -0.01
 						te_pa_orgv_sc_gap < 0.01
 					}
-					debug_log = "TE_SELF_CHECK OK org_strike_seat firm=[SCOPE.sCompany('te_pa_orgv_target').GetNameNoFormatting] rise=[THIS.ScriptValue('te_pa_orgv_sc_rise')|2] expected=[THIS.ScriptValue('te_pa_orgv_sc_expected')|2] (the struck firm's Labor Peace reads its seat's strike mark at once) date=[TimeKeeper.GetCurrentDate.GetString]"
+					owner = {
+						debug_log = "TE_SELF_CHECK OK org_strike_seat type=[GetGlobalVariable('te_pa_sc_strike_type').GetValue|0] country=[THIS.GetCountry.GetTagName] before=[GetGlobalVariable('te_pa_sc_strike_before').GetValue|2] rise=[GetGlobalVariable('te_pa_sc_strike_rise').GetValue|2] expected=[GetGlobalVariable('te_pa_sc_strike_exp').GetValue|2] (the struck firm's Labor Peace reads its seat's strike mark at once) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
 				}
 				else = {
-					debug_log = "TE_SELF_CHECK BROKEN org_strike_seat firm=[SCOPE.sCompany('te_pa_orgv_target').GetNameNoFormatting] rise=[THIS.ScriptValue('te_pa_orgv_sc_rise')|2] expected=[THIS.ScriptValue('te_pa_orgv_sc_expected')|2] (its Labor Peace did not rise by the strike's term; fallback: read the mark from the firm's record, te_pa_p_labor_org_strike) date=[TimeKeeper.GetCurrentDate.GetString]"
+					owner = {
+						debug_log = "TE_SELF_CHECK BROKEN org_strike_seat type=[GetGlobalVariable('te_pa_sc_strike_type').GetValue|0] country=[THIS.GetCountry.GetTagName] before=[GetGlobalVariable('te_pa_sc_strike_before').GetValue|2] rise=[GetGlobalVariable('te_pa_sc_strike_rise').GetValue|2] expected=[GetGlobalVariable('te_pa_sc_strike_exp').GetValue|2] (its Labor Peace did not rise by the strike's term; fallback: read the mark from the firm's record, te_pa_p_labor_org_strike) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
 				}
+				remove_global_variable = te_pa_sc_strike_before
+				remove_global_variable = te_pa_sc_strike_rise
+				remove_global_variable = te_pa_sc_strike_exp
+				remove_global_variable = te_pa_sc_strike_type
 			}
 		}
 	}
