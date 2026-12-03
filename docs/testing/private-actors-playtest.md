@@ -3587,3 +3587,11 @@ run twice on the same day).
     same where it had; the second run logs the same `orglines` before and after and an `orgsum` higher by the spend.
     On the ledger tab the organization shows one "gives ... in patronage to <group>" (or "to the campaign of the party
     of <group>") line, its sum the two spends', not two lines.
+    **Read 2026-12-02** (QA harness, the 2005 East Rome save on the full playset, 1.15.3). The setup's 5,000 Funds
+    bought nothing there (`spent=2`: a full campaign costs half a year of the organization's funds, 1,853,445.9 in
+    that save), so the runs used a copy giving it 100,000,000. On the fixed build (run `20261203T033300Z`, the three
+    fixes of #2320 to #2322 deployed): two spends, `spent=1` each, `orglines` 1 before and after both, `orgsum`
+    1,750,769.7, then 3,604,215.6, then 5,457,661.5, `firmlines=6`, and no `different types` line, nor any in the
+    month played after. On `main` at `019b4e80c` (run `20261203T033933Z`), the same spend once: six `different
+    types` lines at `te_pa_politics_effects.txt:899`, one for each firm's line, and the same ledger figures. The
+    ledger tab's line was not looked at.
