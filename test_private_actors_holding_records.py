@@ -563,6 +563,25 @@ def live(world, kind=None):
     return [c for c in world.containers if c.alive and (kind is None or f"te_pa_hh_{kind}" in c.tags)]
 
 
+def hand_record(world, h, state, strength, unset=()):
+    """A record of kind h built by hand, as step 3 will hold beside the loaded one: in state, of strength, every other
+    field of its own (the firm's figures plus 1, so none matches the firm's), the fields named in unset left unset; on
+    the firm's list, its country's rows and the global index, after the firm's own records."""
+    rec = Obj("container", f"hand{Obj._n + 1}", tags=("te_pa_hh", f"te_pa_hh_{h}"))
+    rec.parent = state
+    rec.vars["te_pa_hh_firm"] = world.firm
+    for f_name, r_name in FIELDS[h].items():
+        mine = world.firm.vars.get(f_name)
+        rec.vars[r_name] = mine + 1 if isinstance(mine, float) else (mine if mine is not None else 1.0)
+    rec.vars.update({"te_pa_hh_s": strength, "te_pa_hh_state": state})
+    for r_name in unset:
+        rec.vars.pop(r_name)
+    world.containers.append(rec)
+    for o, name in ((world.firm, "te_pa_hh_list"), (world.home, "te_pa_hh_rows"), (world.glob, "te_pa_hh_all")):
+        o.lists.setdefault(name, []).append(rec)
+    return rec
+
+
 class RecordsTest(unittest.TestCase):
     QUARTERS = 7
 
@@ -710,6 +729,68 @@ class RecordsTest(unittest.TestCase):
             run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
         self.assertEqual(live(world), recs)
         self.check_records(world)
+
+    @staticmethod
+    def migrated():
+        world = World().old_figures()
+        run = runner(world)
+        for h in ("found", "town", "lab"):
+            run.run(f"te_pa_hh_sync = {{ H = {h} }}", world.firm)
+        return world, run
+
+    def assert_loaded(self, world, h, rec):
+        firm = world.firm.vars
+        self.assertIs(firm[f"te_pa_{h}_rec"], rec)
+        for f_name, r_name in FIELDS[h].items():
+            with self.subTest(field=f_name):
+                self.assertEqual(Run.show(firm.get(f_name)), Run.show(rec.vars.get(r_name)))
+
+    def test_a_load_puts_the_record_in_the_firms_variables(self):
+        # a record whose every figure differs from the firm's: each comes into the firm's variables, set where the
+        # record's is (its _q0, which the firm lacks) and unset where the record's is though the firm's is set (the
+        # trend, the mark, a ceiling term); the record is named as the loaded one; the firm-level figures stay
+        world, run = self.migrated()
+        firm = world.firm.vars
+        gone = ("te_pa_lab_dy", "te_pa_lab_mark", "te_pa_ct_lab_posture")
+        self.assertTrue(all(f in firm for f in gone) and "te_pa_lab_q0" not in firm)
+        rec = hand_record(world, "lab", world.states["C"], 77.0,
+                          unset=("te_pa_hh_dy", "te_pa_hh_mark", "te_pa_hh_ct_posture"))
+        run.saved["te_pa_hh_cur"] = rec
+        run.run("te_pa_hh_load = { H = lab }", world.firm)
+        self.assert_loaded(world, "lab", rec)
+        self.assertEqual(firm["te_pa_lab"], 77.0)
+        self.assertIs(firm["te_pa_lab_state"], world.states["C"])
+        self.assertIn("te_pa_lab_q0", firm)
+        for f_name in gone:
+            self.assertNotIn(f_name, firm)
+        self.assertEqual((firm["te_pa_lab_tp"], firm["te_pa_lab_mult"]), (0.1, 1.2))
+
+    def test_load_top_loads_the_strongest_record(self):
+        for strengths in ((20.0, 80.0), (80.0, 20.0)):
+            with self.subTest(order=strengths):
+                world, run = self.migrated()          # the firm's own foundation, 42, first on its list
+                made = [hand_record(world, "found", world.states[s], v) for s, v in zip("BC", strengths)]
+                top = max(made, key=lambda r: r.vars["te_pa_hh_s"])
+                run.run("te_pa_hh_load_top = { H = found }", world.firm)
+                self.assert_loaded(world, "found", top)
+                self.assertEqual(world.firm.vars["te_pa_found"], 80.0)
+
+    def test_after_the_walk_the_strongest_record_is_loaded(self):
+        # the walk steps the firm's laboratories in founding order and ends on the last; the quarter then loads the
+        # strongest, so every reader after it (buying, the trend, the state card) reads the strongest
+        world, run = self.migrated()
+        weak = hand_record(world, "lab", world.states["B"], 15.0)
+        world.month += 3
+        run.run("te_pa_strength_quarter_start = yes", world.firm)
+        world.firm.vars["te_pa_st_budget"] = 90000.0
+        run.run("te_pa_hh_quarter = { H = lab }", world.firm)
+        recs = live(world, "lab")
+        self.assertEqual(len(recs), 2, "a laboratory ended in the quarter: the scenario tests nothing")
+        top = max(recs, key=lambda r: r.vars["te_pa_hh_s"])
+        self.assertIsNot(top, weak, "the last record walked is the strongest: the scenario tests nothing")
+        self.assertEqual(world.firm.lists["te_pa_hh_list"][-1], weak)
+        self.assert_loaded(world, "lab", top)
+        self.assertEqual(world.firm.vars["te_pa_lab_n"], 2.0)
 
     def test_the_yearly_sweep_ends_a_record_no_firm_holds(self):
         world = World().old_figures()
