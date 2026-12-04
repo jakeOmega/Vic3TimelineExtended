@@ -1529,6 +1529,7 @@ my_script_value = {
 - If `possible` has a condition (e.g., `NOT = { has_war_with = scope:target_country }`), add a matching `requirement_to_maintain` or the pact won't auto-cancel when conditions change
 - **War and truce checks:** Peacetime diplomatic actions need both war AND truce checks in `requirement_to_maintain`, not just in `possible`
 - Format: `requirement_to_maintain = { trigger = { custom_tooltip = { text = tooltip_key NOT = { condition } } } }`
+- **Not in a pact's forced months.** The engine's `diplomatic_action.md` says a failed requirement breaks the pact "UNLESS it is a forced duration pact", and a pact that needs approval is forced for at least `PACT_REQUIRES_APPROVAL_MIN_FORCED_MONTHS` (12). So when a pact's own effects must stop the moment a requirement fails (a game rule off, the subject freed), read a trigger of your own that restates the requirements, not `has_diplomatic_pact` alone: Support Colonial Empire's `decol_support_received` (2026-12-04, from the doc; not yet seen in game).
 
 ## A Treaty Article Ends With No Breaker on a Failed `requirement_to_maintain`
 

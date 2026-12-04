@@ -383,3 +383,32 @@ separation.
 | **France's Algeria.** France holding Algiers. | Separated, a colony as before. | Joined: the tier read 1 or more for Maghrebi or Berber against French. |
 | **Arabia's Maghreb**, as in the owner's 2020 save (Constantine in other hands). | Algiers, Oran and Morocco read not separated. | Separated: the tier is 0, or the one-state test failed (see the D2 row above). |
 | **Two states in the way.** A close people's state with two foreign states between it and our land (a Spanish-speaking state of Spain's past two foreign states, or give a neighbour two states with the console). | Not separated. With a related or distant people in the same place, separated. | Joined for every people: `ce_fill_tier_at_least` read the wrong state. Never joined: `ce_fill_two_states_between`'s saved scopes (`ce_gap_state_2`). |
+
+## Support Colonial Empire (2026-12-04, the owner's note on the release requests)
+
+An overlord's pact with a subject's colonial empire (`decolonization.md` § Support Colonial Empire): the subject's bar
+rises by up to +0.5 a month over six months; the overlord pays 10% a year of the subject's colonial GDP base (a Colonial
+Development line in the Budget panel), its infamy decays 25% more slowly, and its own bar falls by 0.2 a month while its
+own entry runs. Setup: an overlord with a Colony or Protectorate subject that holds colonies and runs `je_colonial_empire`
+(Britain or France in the 1950s, or console `event te_debug_colonial_empire.1` as the subject). Logs: `debug.log`, search
+`TE_SELF_CHECK` and `decol_support`.
+
+### Self-checks
+
+| Name | What it checks | Where | If BROKEN |
+|---|---|---|---|
+| `decol_support_pact` | Once a game, the first overlord's monthly pass after a subject accepted (the subject marked `decol_support_signed` with that overlord, 62 days) reports whether `has_diplomatic_pact = { who = <subject> type = decol_support_colonial_empire }`, read from the overlord, finds the pact. Rule off, entry ended, freed subject and war are left out. | `decol_support_selfcheck`, `decol_support_effects.txt` | The support gives and costs nothing. Track the pact in a variable on the subject instead: set it in `accept_effect`, clear it in `manual_break_effect` and a new `auto_break_effect`, and read it in `decol_support_pact_held`. |
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The offer.** As the overlord, open the subject's diplomatic actions. | Support Colonial Empire is listed with Support Regime's picture, for a subject running its entry only; its hover lists the four requirements, and the confirmation lists the terms with real figures (the weekly cost, +0.50 or less a month, 25%, 0.20). The lens bar shows its icon. | Listed for every subject: `potential` does not read the requirements; add the entry and the rule to `potential`. A raw `[SCOPE...]` call in the terms: the accept effect's tooltip has no `target_country`; give the figures through `scope:target_country` saved in a `save_scope_as`. |
+| **The subject's answer.** Offer it to an AI subject with a bar under 50 and liberty desire under 25. | It accepts. Offer it to one with liberty desire above 50: it declines, and the hover's reasons have names (no raw `DECOL_SUPPORT_` keys). | The reason lines show raw keys: a missing loc key. |
+| **The ramp.** Watch the subject's stability hover for seven months. | "Support from our overlord" rises by a sixth of its full figure a month (+0.08, +0.17, … +0.50 from a great power) and holds. The panel's "Overlord support" row matches. | Stuck at 0: the self-check says why. Full at once: `decol_support_months` was not reset at signing. |
+| **The overlord's costs.** As the overlord, the month after signing. | The Budget panel's Colonial Development line includes Colonial Support Upkeep; the infamy hover shows Backing Colonial Rule at −25%; if we run our own entry, our stability hover shows −0.20 for our support. Two supported subjects: −50% and −0.40. Four: −75% (the cap) and −0.80. | Doubled each month: the remove before the add did not run (a second `add_modifier` site). |
+| **The rule off.** Switch the Decolonization rule off mid-pact (inside the first 12 months, and once after). | The subject's term goes to 0 at once. The overlord's modifiers and its own term go within a month. After the first year the pact itself ends; inside it the pact may stay listed until the forced months run out, giving and costing nothing. | Costs stay: `decol_support_refresh_due` does not see them, or the on_action call moved under a rule gate. |
+| **Freed, or the entry ends.** Release the subject (or let its entry end by solidifying). | As for the rule: nothing given or paid from the next month. The pact ends when the engine allows. | The term stays on a freed country: `decol_support_received` did not read the overlord link. |
+| **Break and sign again.** Break the pact after the first year, as the overlord and, separately, as the subject; then try to sign again. | Signing is greyed out for a year after either break ("No Support Colonial Empire pact … has been broken in the last year"). A new pact's term starts from 0. | Signable at once after one side's break: `manual_break_effect`'s two branches did not find the subject (check which country is root there). |
+| **An AI overlord.** Watch Britain or France in an observer run, 1950 to 1970. | An AI overlord offers support to a subject whose bar is under 50 when it can afford it, and ends it once the subject's bar is back at 80, or its own falls under 25. Supported subjects press their release buttons less often. A supported AI subject whose liberty desire reaches 75 breaks the pact (console `add_liberty_desire`). | Never offered: read `will_propose`'s gates against the overlord (income, infamy decay, its own bar). Offered and broken every year: the recovered line is too close to the offer's. |
+| **A player subject of an AI overlord.** Play a subject that runs its entry. | The overlord's proposal arrives as a notification ("Offer of Colonial Support") with the terms; accepting starts the ramp. | No proposal ever: the AI's `evaluation_chance` (0.05) is too low; raise it. |

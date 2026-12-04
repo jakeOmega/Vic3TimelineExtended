@@ -709,8 +709,8 @@ colonial_state_sol_qualifying_floor = {
 # with a matching `desc` key. The full old-term -> leaf mapping is tabulated
 # in docs/systems/mod_systems/decolonization.md § Stability Bar Formula.
 #
-# The bar's 23rd and last line, the monthly cap, is not one of these leaves: it
-# clamps the sum of all 22 (see the MONTHLY CAP section after the group sums).
+# The bar's 25th and last line, the monthly cap, is not one of these leaves: it
+# clamps the sum of all 24 (see the MONTHLY CAP section after the group sums).
 #
 # Every leaf returns 0 when its gate is false (the gate moved from the bar's
 # enclosing `if` into the leaf), so the bar's `add` lines are unconditional.
@@ -936,15 +936,36 @@ colonial_stability_term_turmoil = {
 	}
 }
 
+# --- Support Colonial Empire (decol_support_colonial_empire, 2026-12-04) ---
+# The subject's side: its overlord's support while it counts
+# (decol_support_received), the full term for the overlord's rank times how
+# far up its six-month ramp it is (decol_support_term_value,
+# decol_support_values.txt). O(1): the pact, the rule, the ramp variable.
+colonial_stability_term_overlord_support = {
+	value = 0
+	if = {
+		limit = { decol_support_received = yes }
+		add = decol_support_term_value
+	}
+}
+
+# The overlord's side, while its own entry runs: decol_support_given_term for
+# each empire it supports, as its monthly pass last counted them
+# (decol_support_given_count). O(1).
+colonial_stability_term_support_given = {
+	value = decol_support_given_count_value
+	multiply = decol_support_given_term
+}
+
 # ============================================================================
 # COLONIAL STABILITY DRIFT — GROUP SUMS
 #
 # Display-only aggregation of the leaves above, one per row of the widget's
 # "Colonial Stability" panel. The BAR does not read these (it reads the leaves
 # individually so its hover keeps per-term granularity) -- these exist so the
-# widget can show nine signed rows without re-deriving anything.
+# widget can show ten signed rows without re-deriving anything.
 #
-# SCOPE: country. Six of the nine are O(1) modifier / flag / law reads and the
+# SCOPE: country. Seven of the ten are O(1) modifier / flag / law reads and the
 # widget reads them live; the three that iterate (overreach, gp, acceptance)
 # are snapshotted into variables by colonial_empire_refresh_display because the
 # widget re-evaluates every frame.
@@ -1002,7 +1023,14 @@ colonial_stability_drift_domestic = {
 	add = colonial_stability_term_turmoil
 }
 
-# Sum of all 22 leaves before the monthly cap: what the bar would move by if
+# Support Colonial Empire, received from our overlord and given to our
+# subjects. O(1), read live like the six above.
+colonial_stability_drift_support = {
+	value = colonial_stability_term_overlord_support
+	add = colonial_stability_term_support_given
+}
+
+# Sum of all 24 leaves before the monthly cap: what the bar would move by if
 # nothing limited it. Iterates (it contains the three snapshotted groups).
 colonial_stability_drift_uncapped = {
 	value = colonial_stability_drift_base
@@ -1014,6 +1042,7 @@ colonial_stability_drift_uncapped = {
 	add = colonial_stability_drift_policies
 	add = colonial_stability_drift_acceptance
 	add = colonial_stability_drift_domestic
+	add = colonial_stability_drift_support
 }
 
 # ============================================================================
@@ -1029,7 +1058,7 @@ colonial_stability_drift_uncapped = {
 # change the inputs (win the great power over, integrate the colony, release
 # it) to turn the trend around.
 #
-# The bar saves the sum of its 22 lines and adds clamp(sum) - sum as its last
+# The bar saves the sum of its 24 lines and adds clamp(sum) - sum as its last
 # line (colonial_drift_cap_tt), 0 inside the cap, so its hover shows how much the
 # cap absorbed; a block-level max / min with the same two values follows as a
 # safety net. colonial_stability_drift_total clamps with them too. Until
@@ -1046,7 +1075,7 @@ colonial_stability_drift_floor = {
 }
 
 # Projected monthly change after the cap, identical by construction to what
-# the bar applies (its 22 leaves, then the same clamp). Snapshotted
+# the bar applies (its 24 leaves, then the same clamp). Snapshotted
 # into colonial_empire_d_total for the signed history series, which is sampled
 # from the monthly pulse and can afford the iteration.
 colonial_stability_drift_total = {
@@ -1055,9 +1084,9 @@ colonial_stability_drift_total = {
 	min = colonial_stability_drift_floor
 }
 
-# The uncapped total, but safe to read from the widget every frame: the six O(1)
+# The uncapped total, but safe to read from the widget every frame: the seven O(1)
 # groups are evaluated live and the three iterating ones come from the snapshot
-# variables. That mix is deliberate rather than a compromise -- the six live
+# variables. That mix is deliberate rather than a compromise -- the seven live
 # groups are exactly the ones a button press changes, so the headline moves the
 # frame after a click, which a pure snapshot could never do (add_modifier and
 # remove_modifier results are invisible inside the effect that wrote them).
@@ -1069,6 +1098,7 @@ colonial_stability_drift_uncapped_display = {
 	add = colonial_stability_drift_rank
 	add = colonial_stability_drift_policies
 	add = colonial_stability_drift_domestic
+	add = colonial_stability_drift_support
 	if = {
 		limit = { has_variable = colonial_empire_d_overreach }
 		add = var:colonial_empire_d_overreach
@@ -1470,6 +1500,13 @@ colonial_pillar_gp_max = 2
 colonial_pillar_acceptance_min = -4
 colonial_pillar_acceptance_max = 3
 
+# colonial_stability_term_overlord_support / _support_given (Support Colonial
+# Empire): +0.5 at most from a great-power overlord (decol_support_full_term),
+# and -0.2 for each empire we support (decol_support_given_term), unbounded
+# below. Five supported empires are -1.
+colonial_pillar_support_min = -1
+colonial_pillar_support_max = 0.5
+
 # The three groups that iterate are read from the monthly snapshot, guarded
 # (the rows are behind colonial_empire_display_ready as well).
 colonial_empire_disp_d_overreach = {
@@ -1558,6 +1595,20 @@ colonial_empire_disp_pillar_domestic_pos = {
 colonial_empire_disp_pillar_domestic_neg = {
 	value = colonial_stability_drift_domestic
 	divide = colonial_pillar_domestic_min
+	multiply = -1
+	min = -1
+	max = 0
+}
+
+colonial_empire_disp_pillar_support_pos = {
+	value = colonial_stability_drift_support
+	divide = colonial_pillar_support_max
+	min = 0
+	max = 1
+}
+colonial_empire_disp_pillar_support_neg = {
+	value = colonial_stability_drift_support
+	divide = colonial_pillar_support_min
 	multiply = -1
 	min = -1
 	max = 0

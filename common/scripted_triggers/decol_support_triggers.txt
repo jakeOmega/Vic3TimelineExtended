@@ -1,0 +1,81 @@
+﻿# ============================================================================
+# SUPPORT COLONIAL EMPIRE: TRIGGERS (decol_support_colonial_empire, 2026-12-04)
+# The action: common/diplomatic_actions/decol_support_colonial_empire.txt.
+# The values: common/script_values/decol_support_values.txt. Doc:
+# docs/systems/mod_systems/decolonization.md § Support Colonial Empire.
+# ============================================================================
+
+# The pact stands between this subject and its direct overlord. Read from the
+# overlord's side, as vanilla's own subject pacts are (da_support_regime's
+# AI: `has_diplomatic_pact = { type = da_support_regime who = prev }` with the
+# overlord as root): inside `overlord`, prev is the subject.
+# Scope: country (the subject).
+decol_support_pact_held = {
+	overlord ?= {
+		has_diplomatic_pact = {
+			who = prev
+			type = decol_support_colonial_empire
+		}
+	}
+}
+
+# The support counts: the pact stands, the game rule is on, the subject runs
+# its Colonial Empire entry and is its overlord's direct subject, and the two
+# are not at war. The pact's requirement_to_maintain blocks say the same, but
+# a pact that needs approval cannot be broken for its first 12 months
+# (PACT_REQUIRES_APPROVAL_MIN_FORCED_MONTHS), and the engine's docs say a
+# requirement does not break a pact while it is forced. So the support's
+# effects read this, never the pact alone: a pact the engine keeps past its
+# purpose gives nothing and costs nothing but its influence.
+# Scope: country (the subject).
+decol_support_received = {
+	has_game_rule = decolonization_enabled
+	is_subject = yes
+	has_journal_entry = je_colonial_empire
+	decol_support_pact_held = yes
+	overlord ?= {
+		NOT = { has_war_with = prev }
+	}
+}
+
+# The overlord AI's own empire, read where it decides on support: true when it
+# runs no entry, or its bar (colonial_empire_live_bar, to the point) is at
+# least the named value $BAR$.
+# Scope: country (the overlord).
+decol_support_own_empire_holds = {
+	OR = {
+		NOT = { has_journal_entry = je_colonial_empire }
+		colonial_empire_live_bar >= $BAR$
+	}
+}
+
+# The gate of the overlord's monthly pass (decol_support_refresh): the country
+# supports an empire now, or carries last month's costs or count, or a
+# subject accepted its offer in the last 62 days (decol_support_signed, the
+# self-check's mark). The last opens the pass even when the pact read finds
+# nothing, so the self-check can report BROKEN.
+# Scope: country.
+decol_support_refresh_due = {
+	OR = {
+		has_variable = decol_support_given_count
+		has_modifier = decol_support_upkeep_modifier
+		has_modifier = decol_support_reputation_modifier
+		any_direct_subject = { decol_support_pact_held = yes }
+		any_direct_subject = { var:decol_support_signed ?= prev }
+	}
+}
+
+# An AI overlord's reasons to end its support of $SUBJECT$: it is in default
+# or its fixed income is negative, the subject's empire has recovered
+# (decol_support_ai_recovered_bar, well above the offer's line, so the pact
+# does not flip), or its own empire is failing (decol_support_ai_own_bar_break).
+# Read by the action's will_break, and by its accept_score when the engine
+# asks the overlord as if offered. Scope: country (the overlord).
+decol_support_ai_overlord_would_break = {
+	OR = {
+		in_default = yes
+		net_fixed_income < 0
+		$SUBJECT$ = { colonial_empire_live_bar >= decol_support_ai_recovered_bar }
+		NOT = { decol_support_own_empire_holds = { BAR = decol_support_ai_own_bar_break } }
+	}
+}
