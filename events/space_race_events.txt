@@ -4611,11 +4611,16 @@ space_race_events.91 = {
 # and waits for orders (colony ships design § 3.4, sr_fl_cf_note_waiting), and a
 # fleet of colony ships alone caught by an enemy fleet loses every ship
 # (§ 3.5, sr_cf_caught_at: the site if the programme sent it, the location,
-# the enemy).
+# the enemy; with two or more caught before it is read, the totals).
 space_race_events.92 = {
 	type = country_event
 	placement = root
 
+	# Caught: mission control's lost signal (the flavor's telemetry), not a colony.
+	event_image = {
+		trigger = { has_variable = sr_cf_notice_caught }
+		texture = "gfx/event_pictures/deep_space_silence.dds"
+	}
 	event_image = { texture = "gfx/event_pictures/colony_valles_marineris.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -4642,6 +4647,13 @@ space_race_events.92 = {
 	}
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = sr_cf_notice_caught_fleets
+					var:sr_cf_notice_caught_fleets >= 2
+				}
+				desc = space_race_events.92.d_caught_many
+			}
 			triggered_desc = {
 				trigger = {
 					has_variable = sr_cf_notice_caught
@@ -4699,7 +4711,13 @@ space_race_events.92 = {
 	option = {
 		name = space_race_events.92.a
 		default_option = yes
-		custom_tooltip = sr_cf_notice_where_tt
+		if = {
+			limit = { has_variable = sr_cf_notice_caught }
+			custom_tooltip = sr_cf_notice_caught_tt
+		}
+		else = {
+			custom_tooltip = sr_cf_notice_where_tt
+		}
 	}
 
 	after = {
@@ -5240,13 +5258,29 @@ space_race_events.101 = {
 			custom_tooltip = sr_battle_dead_tt
 		}
 		# Colony ships design § 3.5: the colony ships aboard our fleets there,
-		# and those lost, only when any were aboard.
+		# and those lost, only when any were aboard; one ship in its own words.
 		if = {
+			limit = {
+				has_variable = sr_battle_cf_aboard
+				var:sr_battle_cf_aboard >= 2
+			}
+			custom_tooltip = sr_battle_colony_tt
+		}
+		else_if = {
+			limit = {
+				has_variable = sr_battle_cf_aboard
+				var:sr_battle_cf_aboard >= 1
+				has_variable = sr_battle_cf_lost
+				var:sr_battle_cf_lost >= 1
+			}
+			custom_tooltip = sr_battle_colony_one_lost_tt
+		}
+		else_if = {
 			limit = {
 				has_variable = sr_battle_cf_aboard
 				var:sr_battle_cf_aboard >= 1
 			}
-			custom_tooltip = sr_battle_colony_tt
+			custom_tooltip = sr_battle_colony_one_kept_tt
 		}
 	}
 

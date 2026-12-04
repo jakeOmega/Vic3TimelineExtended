@@ -748,3 +748,99 @@ sr_cf_any_catcher = {
 		sr_fl_cf_catcher_at = { N = 9 }
 	}
 }
+
+# Country scope: slot N is at a location where its country has an armed fleet
+# of its own (sr_fl_at_<loc>, the location records: a fleet with strength, not
+# one of colony ships alone). The self-check colony_ship_caught skips such a
+# location (sr_cf_caught_check): that fleet may break the catcher every tick,
+# and a broken unit catches nothing (Stage 2's review).
+sr_fl_cf_own_armed_here = {
+	has_variable = sr_fl_$N$_loc
+	OR = {
+		AND = { var:sr_fl_$N$_loc = 1 has_variable = sr_fl_at_earth }
+		AND = { var:sr_fl_$N$_loc = 2 has_variable = sr_fl_at_inner }
+		AND = { var:sr_fl_$N$_loc = 3 has_variable = sr_fl_at_mars }
+		AND = { var:sr_fl_$N$_loc = 4 has_variable = sr_fl_at_asteroids }
+		AND = { var:sr_fl_$N$_loc = 5 has_variable = sr_fl_at_jupiter }
+		AND = { var:sr_fl_$N$_loc = 6 has_variable = sr_fl_at_saturn }
+		AND = { var:sr_fl_$N$_loc = 7 has_variable = sr_fl_at_uranus }
+		AND = { var:sr_fl_$N$_loc = 8 has_variable = sr_fl_at_neptune }
+		AND = { var:sr_fl_$N$_loc = 9 has_variable = sr_fl_at_kuiper }
+	}
+}
+
+# Country scope: Earth is hostile to a colony fleet of ours (Stage 2's review):
+# a fleet of a power at war with us is there (sr_earth_hostile_present), or a
+# power at war with us holds an Orbital Battlestation, which catches every
+# colony fleet at Earth (it engages, and at Earth every fleet is tied). The
+# AI's colony fleet waits rather than fly home into it (sr_fl_ai_cf_orders_at).
+# Stage 3's By hand, which stacks colony ships at Earth, needs the same hold.
+sr_cf_earth_hostile = {
+	OR = {
+		sr_earth_hostile_present = yes
+		AND = {
+			is_at_war = yes
+			has_global_variable_list = sr_fleet_powers
+			any_in_global_list = {
+				variable = sr_fleet_powers
+				is_country_alive = yes
+				has_war_with = prev
+				sr_battlestation_held = yes
+			}
+		}
+	}
+}
+
+# The programme at war (colony ships design § 5, Stage 2's review: a soft hold).
+# Country scope, a power at war with us: its fleet in slot N is at the location
+# of code CODE, or on its way there, with military strength (not a fleet of
+# colony ships alone, as gen_space_fleets._bound), at pace PACE or faster. A
+# colony ship of ours alone there could not slip away from it.
+sr_fl_cf_threat_at = {
+	OR = {
+		AND = { has_variable = sr_fl_$N$_loc var:sr_fl_$N$_loc = $CODE$ }
+		AND = {
+			NOT = { has_variable = sr_fl_$N$_loc }
+			has_variable = sr_fl_$N$_dest
+			var:sr_fl_$N$_dest = $CODE$
+		}
+	}
+	NOT = { sr_fl_$N$_colony_alone = yes }
+	sr_fl_$N$_pace >= $PACE$
+}
+# Country scope (ours): some power at war with us has a fleet at the location
+# of code CODE, or on its way there, at pace PACE or faster.
+sr_cf_enemy_pace_bound = {
+	has_global_variable_list = sr_fleet_powers
+	any_in_global_list = {
+		variable = sr_fleet_powers
+		is_country_alive = yes
+		has_war_with = prev
+		OR = {
+			sr_fl_cf_threat_at = { N = 1 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 2 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 3 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 4 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 5 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 6 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 7 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 8 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 9 CODE = $CODE$ PACE = $PACE$ }
+		}
+	}
+}
+# Country scope (ours): a fleet of a power at war with us at the location of
+# code CODE, or on its way there, is at least as fast as a colony ship we would
+# send now. A new colony ship flies on our newest drive (sr_fl_create sets
+# sr_fl_<n>_drive to sr_drive_level), and never at the rapid pace; the pace
+# levels are the drive levels, 0 chemical to 3 antimatter. A colony fleet
+# reused from Earth may fly an older drive (it never refits): this reads the
+# newest, so it can let such a fleet go where it is slower than the enemy.
+sr_cf_fast_enemy_bound = {
+	OR = {
+		AND = { sr_drive_level <= 0 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 0 } }
+		AND = { sr_drive_level = 1 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 1 } }
+		AND = { sr_drive_level = 2 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 2 } }
+		AND = { sr_drive_level >= 3 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 3 } }
+	}
+}

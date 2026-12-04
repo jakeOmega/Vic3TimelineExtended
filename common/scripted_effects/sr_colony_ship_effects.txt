@@ -96,9 +96,14 @@ sr_fl_cf_reuse = {
 # Slot N, at Earth, goes as a programme fleet to the world in
 # local_var:sr_cf_new_site: stance Avoid, the leg's delta-v spent from its
 # propellant (sr_fl_dispatch; the launch's sr_cf_reach_<loc> made sure it fits).
+# A reused fleet's wait marks from its last location go (Stage 2's review): the
+# AI's enemy wait (_cf_held) and the caught self-check's (_cf_prey) start again
+# where it lands.
 sr_fl_cf_send = {
 	set_variable = { name = sr_fl_$N$_colony_site value = local_var:sr_cf_new_site }
 	set_variable = { name = sr_fl_$N$_stance value = 1 }
+	if = { limit = { has_variable = sr_fl_$N$_cf_held } remove_variable = sr_fl_$N$_cf_held }
+	if = { limit = { has_variable = sr_fl_$N$_cf_prey } remove_variable = sr_fl_$N$_cf_prey }
 	sr_fl_dispatch = { N = $N$ LOC = $LOC$ CODE = $CODE$ }
 }
 
@@ -225,6 +230,7 @@ sr_fl_cf_note_waiting = {
 		set_variable = { name = sr_cf_notice_waiting value = yes }
 		if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
 		if = { limit = { has_variable = sr_cf_notice_caught } remove_variable = sr_cf_notice_caught }
+		if = { limit = { has_variable = sr_cf_notice_caught_fleets } remove_variable = sr_cf_notice_caught_fleets }
 		trigger_event = { id = space_race_events.92 days = 1 }
 	}
 }
@@ -336,7 +342,9 @@ sr_fl_cf_unload_at = {
 # strength still left in it goes as at its month, its crews booked dead
 # (sr_fl_cf_shed_military_at). The slot is cleared. A player hears of it
 # (.92's caught text: its site if the programme sent it, the location, the
-# enemy).
+# enemy). A second fleet caught while that notice waits to be read adds its
+# ships to it, and the notice gives the totals instead (sr_cf_notice_caught_fleets;
+# Stage 2's review: two notices shared one set of figures).
 sr_cf_caught_at = {
 	set_local_variable = { name = sr_cf_caught_ships value = sr_fl_$N$_colony_value }
 	set_local_variable = { name = sr_cf_had_drive value = 0 }
@@ -345,8 +353,18 @@ sr_cf_caught_at = {
 		set_local_variable = { name = sr_cf_had_drive value = 1 }
 	}
 	if = {
+		limit = {
+			is_player = yes
+			has_variable = sr_cf_notice_caught
+			has_variable = sr_cf_notice_caught_fleets
+		}
+		change_variable = { name = sr_cf_notice_caught add = local_var:sr_cf_caught_ships }
+		change_variable = { name = sr_cf_notice_caught_fleets add = 1 }
+	}
+	else_if = {
 		limit = { is_player = yes }
 		set_variable = { name = sr_cf_notice_caught value = local_var:sr_cf_caught_ships }
+		set_variable = { name = sr_cf_notice_caught_fleets value = 1 }
 		set_variable = { name = sr_cf_notice_loc value = local_var:sr_cb_code }
 		set_variable = { name = sr_cf_notice_enemy value = scope:sr_cf_catcher }
 		if = {
@@ -398,11 +416,17 @@ sr_cf_caught_ok = {
 # there: sr_cf_any_catcher, read from the fleets as they stand, not from a
 # battle), and it did a month before: every tick between should have run the
 # caught pass there. The mark is the slot's own (sr_fl_<n>_cf_prey, the month
-# first seen); a fleet no longer exposed loses it. An Orbital Battlestation is
-# left out of this test (it can only make the check miss, never fail).
+# first seen); a fleet no longer exposed, or in flight, loses it. An Orbital
+# Battlestation is left out of this test (it can only make the check miss,
+# never fail). So is a location where its country has an armed fleet of its own
+# (sr_fl_cf_own_armed_here; Stage 2's review): that fleet may break the catcher
+# every tick, and a broken unit catches nothing.
 sr_cf_caught_check = {
 	if = {
-		limit = { has_variable = sr_fl_$N$_loc }
+		limit = {
+			has_variable = sr_fl_$N$_loc
+			NOT = { sr_fl_cf_own_armed_here = { N = $N$ } }
+		}
 		set_local_variable = { name = sr_cf_prey_loc value = var:sr_fl_$N$_loc }
 		set_local_variable = { name = sr_cf_prey_pace value = sr_fl_$N$_pace }
 		set_local_variable = { name = sr_cf_prey_tied value = 0 }
@@ -444,6 +468,10 @@ sr_cf_caught_check = {
 			remove_variable = sr_fl_$N$_cf_prey
 		}
 	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_cf_prey }
+		remove_variable = sr_fl_$N$_cf_prey
+	}
 }
 
 # ---- The AI's orders for a colony fleet with no site (§ 5) ----------------------------------
@@ -467,9 +495,15 @@ sr_cf_caught_check = {
 # programme fleet waiting so keeps its site, and with it a slot, only for
 # sr_cf_ai_enemy_wait_months: the month it is first seen so is marked
 # (sr_fl_<n>_cf_held); from then on it gives up its site and takes the orders
-# below. Found there is then treated as never possible: a fleet that can't go
-# home is deleted even with a world there it may found. The mark goes once no
-# enemy fleet is there.
+# below. An enemy's presence is temporary, so a world there it may found still
+# counts against the delete (Stage 2's review, the owner's C-9: delete only
+# when neither is ever possible): a fleet that can't go home waits there and
+# founds once the enemy leaves. The mark goes once no enemy fleet is there, and
+# in flight.
+#
+# Going home waits while Earth is hostile to a colony fleet
+# (sr_cf_earth_hostile: an enemy fleet there, or an enemy's Orbital
+# Battlestation, which catches every colony fleet at Earth; Stage 2's review).
 sr_fl_ai_cf_orders_at = {
 	if = {
 		limit = {
@@ -495,6 +529,13 @@ sr_fl_ai_cf_orders_at = {
 			remove_variable = sr_fl_$N$_cf_held
 		}
 	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = sr_fl_$N$_loc }
+			has_variable = sr_fl_$N$_cf_held
+		}
+		remove_variable = sr_fl_$N$_cf_held
+	}
 	if = {
 		limit = {
 			sr_fl_$N$_colony_alone = yes
@@ -512,6 +553,7 @@ sr_fl_ai_cf_orders_at = {
 			limit = {
 				NOT = { var:sr_fl_$N$_loc = 1 }
 				sr_fl_$N$_may_depart_earth = yes
+				NOT = { sr_cf_earth_hostile = yes }
 			}
 			sr_fl_dispatch = { N = $N$ LOC = earth CODE = 1 }
 		}
@@ -520,10 +562,7 @@ sr_fl_ai_cf_orders_at = {
 				OR = {
 					AND = {
 						NOT = { var:sr_fl_$N$_loc = 1 }
-						OR = {
-							NOT = { sr_fl_$N$_has_site_here = yes }
-							sr_fl_cf_held_long = { N = $N$ }
-						}
+						NOT = { sr_fl_$N$_has_site_here = yes }
 						sr_fl_$N$_cf_never_home = yes
 					}
 					AND = {

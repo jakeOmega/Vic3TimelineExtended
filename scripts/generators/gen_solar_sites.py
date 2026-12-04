@@ -1165,9 +1165,10 @@ def full_reach(site: Site) -> str:
     """Under Full Colonies a lone colony ship's propellant covers the leg to the
     world's location this month (sr_cf_reach_<loc>; colony ships design § 3.1),
     no fleet of a power at war with us is at Earth (§ 3.1: a colony ship
-    alone there would be caught at once), and none is at the world's location or
-    on its way there (sr_cf_war_clear_<loc>; § 5, Stage 2: a ship alone would be
-    caught where it lands). A lunar world has none of the tests: it takes no
+    alone there would be caught at once), and none at the world's location or on
+    its way there could catch a ship alone where it lands (sr_cf_war_clear_<loc>;
+    § 5, Stage 2: at least as fast as our drive, or any where our colony ties
+    the ship). A lunar world has none of the tests: it takes no
     fleet and can't be intercepted (the coordinator's decision for the owner).
     Under Simple Colonies, today's rule alone. The war test is last: it walks
     every fleet power's slots, and only a country at war reaches it."""
@@ -2394,18 +2395,26 @@ def render_fleet_triggers() -> list[str]:
             out.append(f"\t\tAND = {{ {test} sr_leg_dv_best_{drive}_earth_{loc} <= sr_fl_capacity_{drive} }}")
         out += ["\t}", "}"]
     out += ["",
-            "# Colony ships at war (colony ships design § 5, Stage 2): no fleet of a power at",
-            "# war with THIS is at the location (sr_loc_ai_enemy_fleets_<loc>, the location",
-            "# records) or on its way there (sr_loc_hostile_inbound_strength_<loc>), so a",
-            "# colony ship sent alone would not be caught where it lands (§ 3.5). A country",
-            "# at no war passes at once. Under Full Colonies Automatic skips a world that",
-            "# fails it (full_reach), the bar keeping its progress, and Colony Fleets' hold",
-            "# line names it for our target. Country scope, a fleet location beyond Earth."]
+            "# Colony ships at war (colony ships design § 5, Stage 2; a soft hold since the",
+            "# stage's review): a colony ship sent alone would not be caught where it lands",
+            "# (§ 3.5, the battle's pair rule for an Avoid unit). No fleet of a power at war",
+            "# with THIS at the location or on its way there is at least as fast as our",
+            "# drive (sr_cf_fast_enemy_bound: \"a better drive slips past\"), and where",
+            "# our colony ties the ship there (sr_loc_tied_<loc>) no such fleet at all is",
+            "# there or bound there (sr_loc_ai_enemy_fleets_<loc>,",
+            "# sr_loc_hostile_inbound_strength_<loc>). So a slower picket holds nothing. A",
+            "# country at no war passes at once; the walk over the fleet powers' slots is",
+            "# last. Under Full Colonies Automatic skips a world that fails it (full_reach),",
+            "# the bar keeping its progress, and Colony Fleets' hold line names it for our",
+            "# target. Country scope, a fleet location beyond Earth (Earth is held by any",
+            "# enemy fleet, sr_earth_hostile_present)."]
     for loc in LOCATIONS[1:]:
-        out += [f"sr_cf_war_clear_{loc} = {{", "\tOR = {", "\t\tis_at_war = no",
-                f"\t\tAND = {{ NOT = {{ sr_loc_ai_enemy_fleets_{loc} > 0 }} "
-                f"NOT = {{ sr_loc_hostile_inbound_strength_{loc} > 0 }} }}",
-                "\t}", "}"]
+        out += [f"sr_cf_war_clear_{loc} = {{", "\tOR = {", "\t\tis_at_war = no", "\t\tAND = {",
+                f"\t\t\tOR = {{ NOT = {{ sr_loc_tied_{loc} = yes }} "
+                f"AND = {{ NOT = {{ sr_loc_ai_enemy_fleets_{loc} > 0 }} "
+                f"NOT = {{ sr_loc_hostile_inbound_strength_{loc} > 0 }} }} }}",
+                f"\t\t\tNOT = {{ sr_cf_fast_enemy_bound = {{ CODE = {location_code(loc)} }} }}",
+                "\t\t}", "\t}", "}"]
     beyond = [s for s in SITES if s not in LUNAR]
     out += ["",
             "# Our target (var:sr_cf_target) for Colony Fleets' hold line under Full (the review",
@@ -2422,7 +2431,8 @@ def render_fleet_triggers() -> list[str]:
             "sr_cf_target_has_slot = {", "\tOR = {",
             *[f"\t\tAND = {{ var:sr_cf_target ?= {s.index} {cf_slot_for(s)} }}" for s in beyond],
             "\t}", "}",
-            "# ... no enemy fleet at its location or on its way there (Stage 2, § 5).",
+            "# ... no enemy fleet at its location or on its way there that could catch a",
+            "# colony ship (Stage 2, § 5).",
             "sr_cf_target_war_clear = {", "\tOR = {",
             *[f"\t\tAND = {{ var:sr_cf_target ?= {s.index} sr_cf_war_clear_{s.location} = yes }}" for s in beyond],
             "\t}", "}",
@@ -2468,8 +2478,9 @@ def render_fleet_triggers() -> list[str]:
             "#                           or under Full a colony fleet waiting at Earth to send",
             "#                           (sr_cf_slot_for_<loc>_<stage>; not for the Moon, founded at",
             "#                           once), departs, under Full the leg in reach and no enemy",
-            "#                           fleet at Earth (colony ships design § 3.1) or at the",
-            "#                           world's location or bound there (§ 5), its cost",
+            "#                           fleet at Earth (colony ships design § 3.1) or one at the",
+            "#                           world's location or bound there that could catch it (§ 5),",
+            "#                           its cost",
             f"#                           covered, its transit within {HORIZON_MONTHS} months (design § 7);",
             "#                           the goal alone first, the cheap test before the window's",
             "#   sr_cf_beaten_<key>      a fleet already on its way lands no later than ours would"]
@@ -2521,8 +2532,8 @@ def render_fleet_triggers() -> list[str]:
     out += ["\t}", "}", "",
             "# The target can be launched for now: targetable, a fleet slot free (not for the",
             "# Moon, founded at once; slots never fill under races only), under Full the leg in",
-            "# reach and no enemy fleet at Earth or at the world's location or bound there,",
-            "# departs, its cost covered.",
+            "# reach and no enemy fleet at Earth, nor one at the world's location or bound",
+            "# there that could catch it, departs, its cost covered.",
             "sr_cf_target_ready = {", "\thas_variable = sr_cf_target", "\tOR = {"]
     out += [f"\t\tAND = {{ var:sr_cf_target = {s.index} sr_cf_targetable_{s.key} = yes "
             + ("" if s in LUNAR else f"{cf_slot_for(s)} {full_reach(s)} ")

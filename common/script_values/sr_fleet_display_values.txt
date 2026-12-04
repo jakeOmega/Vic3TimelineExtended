@@ -380,6 +380,11 @@ sr_disp_cf_notice_caught = {
 	value = 0
 	if = { limit = { has_variable = sr_cf_notice_caught } value = var:sr_cf_notice_caught }
 }
+# ... and the colony fleets caught, when two or more were before it was read.
+sr_disp_cf_notice_caught_fleets = {
+	value = 0
+	if = { limit = { has_variable = sr_cf_notice_caught_fleets } value = var:sr_cf_notice_caught_fleets }
+}
 sr_disp_occ_dead = {
 	value = 0
 	if = { limit = { has_variable = sr_occ_dead } value = var:sr_occ_dead }

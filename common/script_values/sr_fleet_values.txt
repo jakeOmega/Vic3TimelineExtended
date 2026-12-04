@@ -281,9 +281,19 @@ sr_bt_break_share_early = { value = 0.25 }
 sr_bt_pursued_fire = { value = 0.75 }
 # Colony ships in a battle (colony ships design § 3.5, the owner's C-4: "as
 # recommended"): a fleet carrying colony ships loses this times the share of
-# its strength it lost, of its ships, rounded to the nearest ship
-# (sr_fl_bt_cf_loss_at). 1: the same share as of its strength.
+# its strength it lost, of its ships: the whole ships of it, and one more by
+# chance for the part left over (sr_fl_bt_cf_loss_at). 1: the same share as of
+# its strength.
 sr_cf_battle_loss_mult = { value = 1 }
+# That chance, in percent: the part ship left over, as a whole percent, which
+# sr_fl_bt_cf_loss_at sets on the country just before the roll and removes
+# after it (Stage 2's review). Country scope.
+sr_cf_battle_loss_chance = {
+	value = 0
+	if = { limit = { has_variable = sr_bt_cf_chance } value = var:sr_bt_cf_chance }
+	min = 0
+	max = 100
+}
 # The AI's colony fleet waiting under an enemy fleet keeps its site, and its
 # fleet slot, this many months; then it comes home, or is deleted if it never
 # can (sr_fl_ai_cf_orders_at, the owner's C-9 rule; colony ships Stage 2).

@@ -271,6 +271,7 @@ sr_cf_note_diverted = {
 		set_variable = { name = sr_cf_notice_founded value = $FOUNDED$ }
 		if = { limit = { has_variable = sr_cf_notice_waiting } remove_variable = sr_cf_notice_waiting }
 		if = { limit = { has_variable = sr_cf_notice_caught } remove_variable = sr_cf_notice_caught }
+		if = { limit = { has_variable = sr_cf_notice_caught_fleets } remove_variable = sr_cf_notice_caught_fleets }
 		trigger_event = { id = space_race_events.92 days = 1 }
 	}
 }
@@ -282,6 +283,7 @@ sr_cf_note_lost = {
 		if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
 		if = { limit = { has_variable = sr_cf_notice_waiting } remove_variable = sr_cf_notice_waiting }
 		if = { limit = { has_variable = sr_cf_notice_caught } remove_variable = sr_cf_notice_caught }
+		if = { limit = { has_variable = sr_cf_notice_caught_fleets } remove_variable = sr_cf_notice_caught_fleets }
 		trigger_event = { id = space_race_events.92 days = 1 }
 	}
 }
@@ -291,6 +293,7 @@ sr_cf_clear_notice = {
 	if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
 	if = { limit = { has_variable = sr_cf_notice_waiting } remove_variable = sr_cf_notice_waiting }
 	if = { limit = { has_variable = sr_cf_notice_caught } remove_variable = sr_cf_notice_caught }
+	if = { limit = { has_variable = sr_cf_notice_caught_fleets } remove_variable = sr_cf_notice_caught_fleets }
 	if = { limit = { has_variable = sr_cf_notice_loc } remove_variable = sr_cf_notice_loc }
 	if = { limit = { has_variable = sr_cf_notice_enemy } remove_variable = sr_cf_notice_enemy }
 }

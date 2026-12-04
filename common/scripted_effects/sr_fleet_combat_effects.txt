@@ -1126,11 +1126,17 @@ sr_bt_end_bs = {
 # ships into the battle (sr_fl_<n>_bt_cf, the strength it joined with) loses the
 # same share of them as of that strength, damage and destruction alike, since a
 # colony ship has no armor: ships x (1 - its strength now / what it joined
-# with) x sr_cf_battle_loss_mult, rounded to the nearest ship and held to 0 and
-# the ships aboard. Destroyed (below sr_fl_minimum_strength), it loses every
-# ship. A colony ship has no strength, so it takes no share of the fire: the
-# fleet's strength alone decides its losses, and its ships follow them. A
-# broken escort has already left with what it has (step 5). The power's
+# with) x sr_cf_battle_loss_mult, held to 0 and the ships aboard. It loses the
+# whole ships of that product, and one more with a chance of the part left over
+# (sr_cf_battle_loss_chance, in percent; Stage 2's review: rounding made the
+# share a threshold, so a fleet with one ship aboard never lost it under half
+# its strength lost), so the loss expected is the share for any number of
+# ships. Destroyed (below sr_fl_minimum_strength), it loses every ship. A
+# colony ship has no strength, so it takes no share of the fire: the fleet's
+# strength alone decides its losses, and its ships follow them. A broken escort
+# has already left with what it has (step 5); its errand is over, so a
+# programme fleet's site goes (Stage 2's review: retreated to Earth, it founded
+# a free Moon site with a notice that it had reached its target). The power's
 # figures for .101 (sr_bt_cf_aboard, sr_bt_cf_lost, cleared by
 # sr_bt_end_power).
 sr_fl_bt_cf_loss_at = {
@@ -1143,7 +1149,7 @@ sr_fl_bt_cf_loss_at = {
 		}
 		else = {
 			set_local_variable = {
-				name = sr_cf_lost
+				name = sr_cf_share
 				value = {
 					value = 1
 					subtract = {
@@ -1152,11 +1158,46 @@ sr_fl_bt_cf_loss_at = {
 					}
 					multiply = local_var:sr_cf_aboard
 					multiply = sr_cf_battle_loss_mult
-					round = yes
 					min = 0
 					max = local_var:sr_cf_aboard
 				}
 			}
+			set_local_variable = {
+				name = sr_cf_lost
+				value = {
+					value = local_var:sr_cf_share
+					floor = yes
+				}
+			}
+			# The part ship left over, a whole percent (a named script value is
+			# the proven form for random's chance: sr_cf_battle_loss_chance).
+			set_variable = {
+				name = sr_bt_cf_chance
+				value = {
+					value = local_var:sr_cf_share
+					subtract = local_var:sr_cf_lost
+					multiply = 100
+					round = yes
+				}
+			}
+			if = {
+				limit = {
+					var:sr_bt_cf_chance > 0
+					local_var:sr_cf_lost < local_var:sr_cf_aboard
+				}
+				random = {
+					chance = sr_cf_battle_loss_chance
+					change_local_variable = { name = sr_cf_lost add = 1 }
+				}
+			}
+			remove_variable = sr_bt_cf_chance
+		}
+		if = {
+			limit = {
+				has_variable = sr_fl_$N$_bt_broke
+				has_variable = sr_fl_$N$_colony_site
+			}
+			remove_variable = sr_fl_$N$_colony_site
 		}
 		if = {
 			limit = { NOT = { has_variable = sr_bt_cf_aboard } }
