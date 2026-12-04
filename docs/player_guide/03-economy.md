@@ -1474,6 +1474,18 @@ ranks as high as you or higher, and a host on poor terms with you; halved for an
 unrecognized host and for your subject or a partner in your power bloc. A state
 holds at most two concessions.
 
+How many concessions a firm may hold depends on its size: one for each 0.2% of
+the world's GDP that its yearly profit makes up, rounded up, and at least one.
+At the start of 1836 the East India Company may hold two and every other firm
+one; a firm that earns 6% of the world's GDP may hold 31. A firm that may hold
+more than two looks for a site every year instead of every two years. A firm
+whose profit falls keeps the concessions it has but opens no more until it is
+under its limit again. A firm that may hold two or more, whose holdings at home
+are all at their ceilings, branches out on its own whatever its goal: it founds
+a laboratory, then a foundation, then a company town at its seat, each when it
+has the money for it and the last new one has reached its ceiling, and it opens
+concessions in states with its own kind of building.
+
 A concession starts at strength 10, and its firm buys its strength after its
 holdings at home, a point costing a third less where you hold investment rights
 in the host. For each quarter whose upkeep its firm pays, the host pays the

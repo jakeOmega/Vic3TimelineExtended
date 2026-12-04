@@ -207,6 +207,8 @@ A firm's company towns, foundations and laboratories become **records**, each a 
 
 `pa-giants` scales the concession cap by a size of its own choosing; the recommendation (§ 9) is that both read this one band, so one firm has one size: concessions 2 + the band, up to 5.
 
+**Superseded by the owner's rulings of 2026-12-04 (§ 9, decisions 8 and 9).** The size is the firm's profit as a share of the world's GDP, not its Funds income: `te_pa_size` (`te_pa_core_values.txt` § Size, built by `pa-giants`) holds the engine's company profit in 1836 pounds, and the concession cap is 500 times its share, rounded up, at least 1. Step 3's count of home holdings should read the same `te_pa_v_size` over `gm_world_gdp_1836`, with its own multiplier, so one firm has one size.
+
 ### 4.3 What money buys
 
 Count alone leaves a giant's money idle: four of each kind at 50 cost SAP about £0.5M of upkeep a year against £114M of income. So each record of a kind costs more the more the firm holds of that kind, a **span** factor on its point price and upkeep: × (1 + 0.5 × (n − 1)) for a firm holding n of that kind (`te_pa_hh_span`, 0.5), so the fourth makes every one of the four cost 2.5 times as much.
@@ -311,8 +313,8 @@ Each step is one PR.
 | 5 | A concession past the firm's cap on request: a price (+0.5 each) or a ban? | A price |
 | 6 | The legal basis abroad: a hard gate or a price? | A hard gate (the owner's rule of 2026-11-28) |
 | 7 | An AI government asks which holdings? | Foundations (literacy under 40%) and mild towns (turmoil 0.3 or more), at most once a year with Invest Here |
-| 8 | Size: a year's Funds income in 1836 pounds, or the share of the home's building levels (the plan's first idea for the concession cap)? One measure for both caps? | Income in 1836 pounds; one band for both |
-| 9 | Home holdings of each kind by band: 1, 2, 3, 4 at 8,000, 40,000 and 200,000 a year | As listed |
+| 8 | Size: a year's Funds income in 1836 pounds, or the share of the home's building levels (the plan's first idea for the concession cap)? One measure for both caps? | **Decided by the owner, 2026-12-04:** "this is hard - companies incomes span orders of magnitude over the course of a game. I'd lean towards income normalized by global GDP, as some other systems do (grand monument grandeur, for example)". Built in `pa-giants`: the size is the engine's company profit (the headquarters' `weekly_profit` and each regional headquarters', × 52) as a share of the world's GDP, read through the cached world factor, smoothed a third a reading (`te_pa_size`, § 4.2). Not Funds income: SAP's is £114 million a year against a profit of £4.33 billion, so Funds income would give it a share of 0.16% and a cap of 1, where the owner's examples need the profit |
+| 9 | Home holdings of each kind by band: 1, 2, 3, 4 at 8,000, 40,000 and 200,000 a year | **The concession cap decided by the owner, 2026-12-04:** "If there isn't a technical challenge, I would like the cap substantially higher for extremely wealthy firms. My ideal would be something like ~500 times profit as a fraction of global GDP, rounded up. At start, global GDP is ~400M. The largest company (by a decent margin) is the East India Company, with an annual profit of ~900k. So, they would get 2, every other starting company would get 1. But SAP in my game would get ~30." Built in `pa-giants`: `te_pa_cn_max_firm` = ceil(500 × the share), at least 1 (the East India Company 2 in July 1836, every other firm 1, SAP 31 in the owner's 2020 save). The home holdings' count by size is step 3's, still open: the recommendation is now the same share, not the bands above |
 | 10 | The span: each of n holdings of a kind costs × (1 + 0.5 (n − 1)) in points and upkeep | Yes |
 | 11 | Should a giant's holdings yield more, at a price scaled to its income? | No; count and span only (§ 4.3) |
 | 12 | Several laboratories: the strongest plus half of each other, up to 1.5 of one at full strength | Yes |
