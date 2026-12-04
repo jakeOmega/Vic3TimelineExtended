@@ -174,7 +174,8 @@ SLOT_ACTIONS = ("clear", "month", "arrive", "note", "new_at_earth", "take_marine
                 "land", "fill", "debug_strength", "debug_land", "ai_home",
                 "gather", "apply_losses", "toggle_destroy", "ai_recall", "debug_drive",
                 "ai_assault", "debug_icpt", "icpt_repoint", "reserve_in", "set_pick", "set_posture", "set_target",
-                "xfer_open", "xfer_step", "transfer", "land_pick", "embark_pick",
+                "xfer_open", "xfer_step", "transfer", "land_pick", "embark_pick", "found_pick",
+                "cf_hand_add", "cf_hand_new",
                 "ld_open_land", "ld_open_embark", "ld_step", "migrate_ticks",
                 "bt_setup", "bt_target", "bt_battery", "bt_ready", "bt_ai", "bt_snap", "bt_count", "bt_apply", "bt_left", "bt_end",
                 "retreat", "set_stance", "cycle_stance", "toggle_pursue", "ai_threat", "ai_guard", "fc_slot")
@@ -278,6 +279,11 @@ def render_slot_values(n: int) -> list[str]:
     out += _opt(var(n, "colony_value"), var(n, "colony"))
     out += _opt(var(n, "colony_stage_value"), var(n, "colony_stage"))
     out += _opt(var(n, "colony_site_value"), var(n, "colony_site"))
+    # What one of its colony ships is worth (Stage 3): the goal of its stage. Found's
+    # refund (sr_fl_cf_found_refund) and the Found popup read it.
+    out += [f"{var(n, 'cf_ship_goal')} = {{", "\tvalue = 0",
+            *[f"\tif = {{ limit = {{ {var(n, 'colony_stage_value')} = {stage} }} value = sr_colonization_goal_stage_{stage} }}"
+              for stage in sorted({w.stage for w in gss.SITES})], "}"]
     out += _opt(var(n, "loc_value"), var(n, "loc"))
     out += _opt(var(n, "posture_value"), var(n, "posture"))
     out += _opt(var(n, "stance_value"), var(n, "stance"), str(STANCE_DEFAULT))
@@ -707,10 +713,16 @@ def render_slot_triggers(n: int) -> list[str]:
         if m != n:
             out.append(f"\t\tAND = {{ has_variable = {var(m, 'loc')} var:{var(m, 'loc')} = var:{loc} }}")
     out += ["\t}", "}",
-            "# ... or strength to split, and an empty slot for a new fleet (Detach's).",
+            "# ... or strength to split, or colony ships to split off (two or more, or",
+            "# beside the minimum strength; Stage 3), and an empty slot for a new fleet",
+            "# (Detach's).",
             f"{var(n, 'can_detach')} = {{",
             f"\thas_variable = {loc}",
-            f"\t{var(n, 'strength')} >= {{ value = sr_fl_minimum_strength multiply = 4 }}",
+            "\tOR = {",
+            f"\t\t{var(n, 'strength')} >= {{ value = sr_fl_minimum_strength multiply = 4 }}",
+            f"\t\tAND = {{ {var(n, 'carries_colony')} = yes OR = {{ {var(n, 'colony_value')} >= 2 "
+            f"{var(n, 'strength')} >= sr_fl_minimum_strength }} }}",
+            "\t}",
             "\tsr_fl_has_free_slot = yes",
             "}",
             "# Marines aboard, at a location where we hold a colony (at Earth, one on the",
@@ -917,6 +929,20 @@ def render_colony_slot_triggers(n: int) -> list[str]:
             out.append(f"\t\tAND = {{ var:{loc} = {lc.code} {drive_test} "
                        f"{var(n, 'dv_value')} < sr_leg_dv_best_{drive}_{lc.key}_earth }}")
     out += ["\t}", "}",
+            "# The Found popup's world (scope:pick) is of its ships' stage or lower (Stage 3).",
+            f"{var(n, 'pick_stage_ok')} = {{",
+            "\tOR = {",
+            *[f"\t\tAND = {{ {var(n, 'colony_stage_value')} = {stage} sr_cf_pick_stage_upto_{stage} = yes }}"
+              for stage in sorted({w.stage for w in gss.SITES})],
+            "\t}",
+            "}",
+            "# By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with",
+            "# no site, of the stage of the next colony ship (sr_cf_hand_stage) and on our",
+            "# drive now (sr_drive_level): the ship goes up into it. A fleet of colony ships",
+            "# alone never refits, so a new ship on a newer drive starts a fleet of its own",
+            "# (the review of Stage 3: it would fly at the old drive's pace and propellant).",
+            f"{var(n, 'cf_hand_stack')} = {{ {var(n, 'cf_idle_at_earth')} = yes {var(n, 'colony_stage_value')} = sr_cf_hand_stage "
+            f"{var(n, 'drive_value')} = sr_drive_level }}",
             "# A world anywhere it could still found: unclaimed, of its ships' stage or lower",
             "# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.",
             f"{var(n, 'cf_any_site')} = {{",
@@ -943,16 +969,25 @@ def render_cf_slot_for() -> list[str]:
                              key=lambda p: (gss.LOCATIONS.index(p[0]), p[1])):
         out += [f"sr_cf_slot_for_{loc}_{stage} = {{", "\tOR = {", "\t\tsr_cf_has_free_slot = yes", "\t\tAND = {",
                 "\t\t\tsr_colonies_full_enabled = yes", "\t\t\tOR = {"]
-        out += [f"\t\t\t\tAND = {{ {_cf_reuse_ok(n, str(stage), loc)} }}" for n in range(1, SLOTS + 1)]
+        out += [f"\t\t\t\tAND = {{ {_cf_reuse_ok(n, str(stage), loc, str(CODE[loc]))} }}" for n in range(1, SLOTS + 1)]
         out += ["\t\t\t}", "\t\t}", "\t}", "}"]
     return out
 
 
-def _cf_reuse_ok(n: int, stage: str, loc: str) -> str:
-    """Slot n is a colony fleet waiting at Earth that a launch to `loc` for a
-    world of `stage` may send (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>)."""
+def _cf_reuse_ok(n: int, stage: str, loc: str, code: str) -> str:
+    """Slot n is a colony fleet waiting at Earth that a launch to `loc` (code
+    `code`) for a world of `stage` may send (sr_fl_cf_find_reuse,
+    sr_cf_slot_for_<loc>_<stage>). At war, no enemy fleet there or bound there
+    is as fast as its own drive (sr_fl_cf_outpaced; Stage 3: the world's war hold,
+    sr_cf_war_clear_<loc>, reads our newest drive, and a fleet that never
+    refits may fly an older one). One colony ship alone (the review of Stage 3:
+    a reused stack spent every ship on one launch, and its leftovers founded
+    worlds nobody chose); a stack of a player's waits for the player's orders.
+    An AI's stack, inherited from a player, may go, since the AI has no other
+    orders for it (§ 5; its leftovers found there, sr_fl_cf_founds_itself)."""
     return (f"{var(n, 'cf_idle_at_earth')} = yes {var(n, 'colony_stage_value')} >= {stage} "
-            f"{var(n, f'may_depart_{loc}')} = yes")
+            f"OR = {{ {var(n, 'colony_value')} = 1 is_ai = yes }} "
+            f"{var(n, f'may_depart_{loc}')} = yes NOT = {{ sr_fl_cf_outpaced = {{ N = {n} CODE = {code} }} }}")
 
 
 def _hostile_step_free() -> list[str]:
@@ -1041,6 +1076,10 @@ def render_triggers() -> str:
             "# A fleet of only colony ships waits at Earth with no world to go to.",
             "sr_fl_cf_any_idle_at_earth = {", "\tOR = {",
             *[f"\t\t{var(n, 'cf_idle_at_earth')} = yes" for n in range(1, SLOTS + 1)], "\t}", "}",
+            "# By hand (Stage 3, § 3.1): the next colony ship has somewhere to go up, a",
+            "# colony fleet of its stage waiting at Earth or an empty slot.",
+            "sr_cf_hand_has_room = {", "\tOR = {", "\t\tsr_fl_has_free_slot = yes",
+            *[f"\t\t{var(n, 'cf_hand_stack')} = yes" for n in range(1, SLOTS + 1)], "\t}", "}",
             *render_cf_slot_for(),
             "# A fleet of ours at Earth waits for marines (sr_fl_<n>_marines_waiting).",
             "sr_fl_any_marines_waiting = {", "\tOR = {",
@@ -1366,11 +1405,12 @@ def render_role_effects() -> list[str]:
 # Transfer (UI pass design § 6): the popup that replaced Merge and Detach
 # ---------------------------------------------------------------------------
 
-# What a transfer moves, in the popup's order: the five roles, then the
-# marines. A key's code is the step button's scope:pick; the amount chosen is
-# the country variable sr_det_amt_<key>, where it goes sr_det_to (0 a new
-# fleet in the lowest empty slot, else that slot).
-XF_KEYS: tuple[str, ...] = (*(r.key for r in ROLES), "marines")
+# What a transfer moves, in the popup's order: the five roles, the marines,
+# then the colony ships (colony ships design § 3.2, Stage 3: whole ships, of one
+# stage a fleet). A key's code is the step button's scope:pick; the amount
+# chosen is the country variable sr_det_amt_<key>, where it goes sr_det_to (0 a
+# new fleet in the lowest empty slot, else that slot).
+XF_KEYS: tuple[str, ...] = (*(r.key for r in ROLES), "marines", "colony")
 XF_CODE = {k: i for i, k in enumerate(XF_KEYS, start=1)}
 # The step buttons' scope:step: positive codes, since nothing in the mod or
 # vanilla passes a negative scope value from a GUI. 1-4 take 1, 10, 100 or
@@ -1459,7 +1499,12 @@ def render_transfer_values(n: int) -> list[str]:
             "}",
             *_xf_stay_there(n, "marines", var(n, "xf_marines_moved")),
             "# How far past its carriers' room the fleet would be after.",
-            f"{var(n, 'xf_stay_over')} = {{ value = {var(n, 'xf_stay_marines')} subtract = {var(n, 'xf_stay_room')} min = 0 }}"]
+            f"{var(n, 'xf_stay_over')} = {{ value = {var(n, 'xf_stay_marines')} subtract = {var(n, 'xf_stay_room')} min = 0 }}",
+            "# Its colony ships (Stage 3, § 3.2): whole ships, held to 0 and the ships aboard.",
+            f"{var(n, 'xf_colony')} = {{", "\tvalue = 0",
+            "\tif = { limit = { has_variable = sr_det_amt_colony } value = var:sr_det_amt_colony }",
+            f"\tmax = {var(n, 'colony_value')}", "\tmin = 0", "}",
+            *_xf_stay_there(n, "colony", var(n, "xf_colony"))]
     return out
 
 
@@ -1492,7 +1537,7 @@ def render_transfer_triggers(n: int) -> list[str]:
             "# than its assault carriers hold, and this one no further past its room than",
             "# it is now.",
             f"{var(n, 'xf_moves')} = {{ OR = {{ {var(n, 'xf_strength')} > 0 {var(n, 'xf_marines_moved')} > 0 "
-            f"AND = {{ {var(n, 'xf_left')} <= 0 {var(n, 'strength_full')} > 0 }} }} }}",
+            f"{var(n, 'xf_colony')} > 0 AND = {{ {var(n, 'xf_left')} <= 0 {var(n, 'strength_full')} > 0 }} }} }}",
             "# Some of its strength stays: else every marine goes with the last ship, and",
             "# the marines' - and + grey (sr_fleet_xfer_step_sgui).",
             f"{var(n, 'xf_some_stays')} = {{ {var(n, 'xf_left')} > 0 }}",
@@ -1502,10 +1547,25 @@ def render_transfer_triggers(n: int) -> list[str]:
             f"{var(n, 'xf_marines_least')} <= 0 }} }}",
             f"{var(n, 'xf_marines_more')} = {{ OR = {{ {var(n, 'xf_marines')} < {var(n, 'xf_marines_most')} "
             f"{var(n, 'xf_marines_most')} >= {var(n, 'marines_value')} }} }}",
-            f"{var(n, 'xf_keeps')} = {{ {var(n, 'xf_left')} >= sr_fl_minimum_strength }}",
+            "# A new fleet: this one keeps the minimum strength, or none of it and colony",
+            "# ships (a fleet of them alone, Stage 3); the new one gets the minimum, or none",
+            "# of it and colony ships.",
+            f"{var(n, 'xf_keeps')} = {{ OR = {{ {var(n, 'xf_left')} >= sr_fl_minimum_strength "
+            f"AND = {{ {var(n, 'xf_left')} <= 0 {var(n, 'xf_stay_colony')} >= 1 }} }} }}",
             f"{var(n, 'xf_keeps_or_all')} = {{ OR = {{ {var(n, 'xf_left')} >= sr_fl_minimum_strength "
             f"{var(n, 'xf_left')} <= 0 }} }}",
-            f"{var(n, 'xf_new_min')} = {{ {var(n, 'xf_strength')} >= sr_fl_minimum_strength }}",
+            f"{var(n, 'xf_new_min')} = {{ OR = {{ {var(n, 'xf_strength')} >= sr_fl_minimum_strength "
+            f"AND = {{ {var(n, 'xf_strength')} <= 0 {var(n, 'xf_colony')} >= 1 }} }} }}",
+            "# Colony ships go only into a fleet carrying none or ships of their stage (one",
+            "# stage a fleet, § 3.2).",
+            f"{var(n, 'xf_stage_ok')} = {{", "\tOR = {", f"\t\t{var(n, 'xf_colony')} <= 0", "\t\tsr_det_to_value = 0",
+            *[f"\t\tAND = {{ sr_det_to_value = {m} OR = {{ NOT = {{ {var(m, 'carries_colony')} = yes }} "
+              f"{var(m, 'colony_stage_value')} = {var(n, 'colony_stage_value')} }} }}" for m in others],
+            "\t}", "}",
+            "# The fleet it goes into, carrying colony ships, ends with the minimum strength",
+            "# or none: an escort below it would be stripped at its month (§ 3.6).",
+            f"{var(n, 'xf_there_ok')} = {{ NOT = {{ AND = {{ {var(n, 'xf_there_strength')} > 0 "
+            f"{var(n, 'xf_there_strength')} < sr_fl_minimum_strength {var(n, 'xf_there_colony')} >= 1 }} }} }}",
             f"{var(n, 'xf_partner_here')} = {{", "\tOR = {",
             *[f"\t\tAND = {{ sr_det_to_value = {m} {_here(m, n)} }}" for m in others], "\t}", "}",
             f"{var(n, 'xf_room')} = {{",
@@ -1596,7 +1656,8 @@ def _xf_shares() -> list[str]:
            "\tif = { limit = { sr_fl_$N$_xf_left <= 0 } set_local_variable = { name = sr_xf_all value = 1 } }",
            "\tset_local_variable = { name = sr_xf_ships value = sr_fl_$N$_xf_strength }",
            "\tif = { limit = { local_var:sr_xf_all = 1 } set_local_variable = { name = sr_xf_ships value = sr_fl_$N$_strength_full } }",
-           "\tset_local_variable = { name = sr_xf_marines value = sr_fl_$N$_xf_marines_moved }"]
+           "\tset_local_variable = { name = sr_xf_marines value = sr_fl_$N$_xf_marines_moved }",
+           "\tset_local_variable = { name = sr_xf_colony value = sr_fl_$N$_xf_colony }"]
     for r in ROLES:
         k = r.key
         out += [f"\tset_local_variable = {{ name = sr_xf_amt_{k} value = sr_fl_$N$_xf_{k} }}",
@@ -1640,7 +1701,21 @@ def _xf_move() -> list[str]:
                 "\t}"]
     out += ["\tset_variable = { name = sr_fl_$M$_marines value = { value = sr_fl_$M$_marines_value add = local_var:sr_xf_marines } }",
             "\tset_variable = { name = sr_fl_$N$_marines value = { value = sr_fl_$N$_marines_value "
-            "subtract = local_var:sr_xf_marines min = 0 } }"]
+            "subtract = local_var:sr_xf_marines min = 0 } }",
+            "\t# Colony ships (Stage 3): M takes N's stage when it carries none; any ship",
+            "\t# moved ends both fleets' errands and marks (sr_fl_cf_xf_marks).",
+            "\tif = {",
+            "\t\tlimit = { local_var:sr_xf_colony > 0 }",
+            "\t\tif = {",
+            "\t\t\tlimit = { NOT = { sr_fl_$M$_carries_colony = yes } }",
+            "\t\t\tset_variable = { name = sr_fl_$M$_colony value = 0 }",
+            "\t\t\tset_variable = { name = sr_fl_$M$_colony_stage value = sr_fl_$N$_colony_stage_value }",
+            "\t\t}",
+            "\t\tchange_variable = { name = sr_fl_$M$_colony add = local_var:sr_xf_colony }",
+            "\t\tset_variable = { name = sr_fl_$N$_colony value = { value = sr_fl_$N$_colony_value "
+            "subtract = local_var:sr_xf_colony min = 0 } }",
+            "\t\tsr_fl_cf_xf_marks = { N = $N$ M = $M$ }",
+            "\t}"]
     return out
 
 
@@ -1677,6 +1752,7 @@ def render_transfer() -> list[str]:
             "\tset_variable = { name = sr_fl_$M$_dv value = { value = sr_fl_$M$_dv_capacity multiply = local_var:sr_fl_dv_share } }",
             "\tset_variable = { name = sr_fl_$N$_supply value = { value = sr_fl_$N$_endurance multiply = local_var:sr_fl_supply_share } }",
             "\tset_variable = { name = sr_fl_$M$_supply value = { value = sr_fl_$M$_endurance multiply = local_var:sr_fl_supply_share } }",
+            "\tsr_fl_cf_xf_after = { N = $N$ M = $M$ }",
             "\tsr_loc_rebuild = yes",
             "}",
             "# N into M, one of ours there, Merge's rules: with ships joining, M takes the",
@@ -1727,6 +1803,7 @@ def render_transfer() -> list[str]:
             "\t\tset_variable = { name = sr_fl_$N$_dv value = { value = sr_fl_$N$_dv_capacity multiply = local_var:sr_fl_dv_share } }",
             "\t\tset_variable = { name = sr_fl_$N$_supply value = { value = sr_fl_$N$_endurance multiply = local_var:sr_fl_supply_share } }",
             "\t}",
+            "\tsr_fl_cf_xf_after = { N = $N$ M = $M$ }",
             "\tsr_loc_rebuild = yes",
             "}"]
     return out
@@ -1763,10 +1840,15 @@ def render_location_effects() -> list[str]:
         cases.append((f"var:sr_fl_$N$_loc = {lc.code}", body))
     out += _chain(cases, 2)
     out += ["\t}", "}", "",
-            "# The panel's Go: the picked destination, flown if it may be.",
+            "# The panel's Go: the picked destination, flown if it may be. A fleet the",
+            "# player sends is the player's from then on: a programme fleet's colony ships",
+            "# leave the programme's errand (sr_fl_cf_drop_errand; colony ships design",
+            "# § 3.4, review of Stage 3), so it founds nowhere by itself and waits for Found.",
+            "# Not in sr_fl_dispatch, which the programme's launch and the AI's orders use.",
             "sr_fl_go_at = {"]
     out += _chain([(f"has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = {b.code} sr_fl_$N$_may_depart_{b.key} = yes",
-                    [f"sr_fl_dispatch = {{ N = $N$ LOC = {b.key} CODE = {b.code} }}"]) for b in LOCATIONS])
+                    ["sr_fl_cf_drop_errand = { N = $N$ }",
+                     f"sr_fl_dispatch = {{ N = $N$ LOC = {b.key} CODE = {b.code} }}"]) for b in LOCATIONS])
     out += ["}", "",
             "# The destination popup's choice (UI pass design § 4): the location whose code",
             "# is scope:pick (sr_fleet_set_dest_sgui).",
@@ -2658,6 +2740,14 @@ def render_colony_effects() -> list[str]:
         cases += [(ok(w), found(w)) for w in ws]
         out += [f"sr_cf_found_any_{lc.key} = {{", *_chain(cases), "}"]
     out += ["",
+            "# Found (Stage 3, § 3.4; sr_fleet_found_on_sgui): slot N founds the world whose",
+            "# index is scope:pick, one chain over the worlds (sr_cf_found_from_fleet_by_index",
+            "# in the design), through sr_fl_cf_found_by_hand, which checks it again.",
+            "sr_fl_found_pick_at = {"]
+    out += _chain([(f"scope:pick = {w.index}",
+                    [f"sr_fl_cf_found_by_hand = {{ N = $N$ KEY = {w.key} INDEX = {w.index} STAGE = {w.stage} "
+                     f"CODE = {CODE[w.location]} }}"]) for w in gss.SITES])
+    out += ["}", "",
             "# A colony ship of the programme's (Automatic, § 3.1) into the slot in",
             "# local_var:sr_fl_n, bound for the location LOC (code CODE).",
             "sr_fl_cf_launch_by_local = {"]
@@ -2667,13 +2757,20 @@ def render_colony_effects() -> list[str]:
             "# A colony fleet of ours waiting at Earth with no site (§ 5, the owner's C-9:",
             "# reuse at Earth; for a player as for the AI since the review of the colony",
             "# ships PR) that the launch to LOC can send instead of a new ship: of ships of",
-            "# the new world's stage or higher (local_var:sr_cf_new_stage), and its own",
-            "# propellant covering the leg. The lowest such slot in local_var:sr_fl_n, 0",
-            "# none. The same test as sr_cf_slot_for_<loc>_<stage>.",
+            "# the new world's stage or higher (local_var:sr_cf_new_stage), one ship alone",
+            "# (an AI's stack too), and its own propellant covering the leg. The lowest such",
+            "# slot in local_var:sr_fl_n, 0 none. The same test as sr_cf_slot_for_<loc>_<stage>.",
             "sr_fl_cf_find_reuse = {",
             "\tset_local_variable = { name = sr_fl_n value = 0 }"]
-    out += _chain([(_cf_reuse_ok(n, "local_var:sr_cf_new_stage", "$LOC$"),
+    out += _chain([(_cf_reuse_ok(n, "local_var:sr_cf_new_stage", "$LOC$", "$CODE$"),
                     [f"set_local_variable = {{ name = sr_fl_n value = {n} }}"]) for n in range(1, SLOTS + 1)])
+    out += ["}",
+            "# By hand (Stage 3, § 3.1): the lowest colony fleet of the next ship's stage",
+            "# waiting at Earth (sr_fl_<n>_cf_hand_stack) in local_var:sr_fl_n, 0 none.",
+            "sr_fl_cf_find_hand_stack = {",
+            "\tset_local_variable = { name = sr_fl_n value = 0 }"]
+    out += _chain([(f"{var(n, 'cf_hand_stack')} = yes", [f"set_local_variable = {{ name = sr_fl_n value = {n} }}"])
+                   for n in range(1, SLOTS + 1)])
     out += ["}",
             "sr_fl_cf_reuse_by_local = {"]
     out += _chain([(f"local_var:sr_fl_n = {n}", [f"sr_fl_cf_reuse = {{ N = {n} LOC = $LOC$ CODE = $CODE$ }}"])
@@ -2716,7 +2813,8 @@ def render_colony_effects() -> list[str]:
             "# All of slot N into slot M: every role and marine chosen, then Transfer's",
             "# Merge (sr_fl_transfer_into clears N once nothing of it is left).",
             "sr_fl_ai_merge_all = {"]
-    out += [f"\tset_variable = {{ name = sr_det_amt_{k} value = sr_fl_$N$_{k}_value }}" for k in XF_KEYS]
+    out += [f"\tset_variable = {{ name = sr_det_amt_{k} value = sr_fl_$N$_{k}_value }}" for k in XF_KEYS if k != "colony"]
+    out += ["\tset_variable = { name = sr_det_amt_colony value = 0 }"]
     out += ["\tsr_fl_transfer_into = { N = $N$ M = $M$ }", "}"]
     return out
 
@@ -3227,12 +3325,19 @@ def render_custom_loc() -> str:
                     f"\t\tlocalization_key = sr_loc_bound_{lc.key}", "\t}"]
         out += ["\ttext = {", "\t\tlocalization_key = sr_site_name_unknown", "\t}", "}", "",
                 # ... and when it lands, or why it waits (review of the colony ships PR):
-                # for an enemy fleet to leave a world it will found, for the next launch
-                # at Earth, or for orders; in flight, this week, in weeks, then in months
-                # and the year, as the abstract rows read (CF_WEEKS_SHOWN).
+                # for an enemy fleet to leave a world it will found by itself, for the
+                # next launch at Earth, or for orders; in flight, this week, in weeks,
+                # then in months and the year, as the abstract rows read (CF_WEEKS_SHOWN).
+                # Under By Hand nothing launches a fleet waiting at Earth, and under
+                # Automatic a stack of two or more is not reused: either awaits orders
+                # (the review of Stage 3).
                 f"sr_fl_{n}_cf_when = {{", "\ttype = country", "\trandom_valid = no", "",
-                "\ttext = {", f"\t\ttrigger = {{ {var(n, 'has_site_here')} = yes {var(n, 'enemy_here')} = yes }}",
+                "\ttext = {", f"\t\ttrigger = {{ sr_fl_cf_founds_itself = {{ N = {n} }} {var(n, 'has_site_here')} = yes "
+                f"{var(n, 'enemy_here')} = yes }}",
                 "\t\tlocalization_key = je_space_race_widget_cf_fleet_enemy", "\t}",
+                "\ttext = {", f"\t\ttrigger = {{ {var(n, 'cf_idle_at_earth')} = yes OR = {{ has_variable = sr_cf_by_hand "
+                f"{var(n, 'colony_value')} >= 2 }} }}",
+                "\t\tlocalization_key = je_space_race_widget_cf_fleet_waiting", "\t}",
                 "\ttext = {", f"\t\ttrigger = {{ {var(n, 'cf_idle_at_earth')} = yes }}",
                 "\t\tlocalization_key = je_space_race_widget_cf_fleet_at_earth", "\t}",
                 "\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'loc')} }}",
@@ -3521,6 +3626,12 @@ def _fleet_blocks(n: int) -> list[str]:
     out += _override("fl_colony_visible", f'visible = "[{_ge(f"sr_disp_fl_{n}_colony", 1)}]"',
                      f'tooltip = "je_space_race_widget_fl_{n}_colony_tt"')
     out += _override("fl_colony", f'text = "je_space_race_widget_fl_{n}_colony"')
+    # Found (Stage 3, § 3.4): on the colony ships' line on the card, under Orders
+    # on the page; opens the slot's Found popup (te_popup sr_found_<n>), greyed
+    # with the reason (sr_fleet_found_sgui).
+    out += _override("fl_found_button", f'enabled = "{_op("sr_fleet_found_sgui", "IsValid", n)}"',
+                     f"onclick = \"[GetVariableSystem.Set('te_popup', '{_popup_key('found', n)}')]\"",
+                     f'tooltip = "{_reasoned("sr_fleet_found_sgui", n)}"')
     return out
 
 
@@ -3543,8 +3654,8 @@ def _cf_fleet_row(n: int) -> list[str]:
 _FLEET_ROW_ONLY = re.compile(r"fl_visible|fl_number|fl_open|fl_roll_(?:up|down)|fl_rolled_visible|fl_strength_brief|"
                              r"fl_stance_button|fl_stance_\d_visible|"
                              r"fl_body_visible|fl_roles_tooltip|fl_role_\w+|"
-                             # the colony ships' line and what it hides: the page's in PR 3
-                             r"fl_roles_visible|fl_military_visible|fl_colony\w*")
+                             # the colony ships' line (the page shows them as a tile)
+                             r"fl_colony")
 
 
 def _fleet_page(n: int) -> list[str]:
@@ -3563,6 +3674,12 @@ def _fleet_page(n: int) -> list[str]:
         out += _override(f"fp_banner_{drive}", f'visible = "[{test(var(n, "drive_value"), code)}]"')
     out += _override("fp_number", f'raw_text = "{NUMERALS[n - 1]}"')
     out += gss._without(_fleet_blocks(n), _FLEET_ROW_ONLY)
+    # Its colony ships as a ship type (Stage 3, § 6.2): a tile under Ships, the
+    # ships and the stage they were built for, and Found's caption under Orders
+    # while it carries any.
+    out += _override("fp_colony", f'raw_text = "#v [{_sv(var(n, "colony_value"))}|0]#!"')
+    out += _override("fp_colony_stage", f'raw_text = "#v [{_sv(var(n, "colony_stage_value"))}|0]#!"')
+    out += _override("fp_found_visible", f'visible = "[{_ge(f"sr_disp_fl_{n}_colony", 1)}]"')
     # The stance, a button each (2026-11-25 design § 5.1; the card has one that
     # steps): sr_fleet_set_stance_sgui, scope:pick the stance; the one in force lit.
     for c in STANCES:
@@ -3952,6 +4069,52 @@ def _land_slot(n: int) -> list[str]:
     return out + ["\t\t}"]
 
 
+def _found_row(n: int, w: gss.Site) -> list[str]:
+    """Slot n's row for the world w in its Found popup (Stage 3, § 6.3): shown
+    while the fleet is at w's location; the world, its stage, its holder as
+    Solar System shows it, what founding it returns to the bar (a ship's worth
+    past the world's own goal, sr_fl_cf_found_refund), and Found, greyed with
+    the reason. The popup stays open, so a fleet of three ships can found three."""
+    k = w.key
+    disp = f"sr_disp_site_{k}"
+    refund = (f"Max_CFixedPoint( '(CFixedPoint)0', Subtract_CFixedPoint( {_sv(var(n, 'cf_ship_goal'))}, "
+              f"{_sv(f'sr_cf_goal_{k}')} ) )")
+    rows = _override("fo_visible", f'visible = "[{_eq(var(n, "loc_value"), CODE[w.location])}]"')
+    rows += _override("fo_icon", f'texture = "gfx/interface/icons/space_race_icons/colony_{w.kind}.dds"')
+    rows += _override("fo_name", f'text = "sr_site_name_{k}"', f'tooltip = "je_space_race_widget_ss_site_tt_{k}"')
+    rows += _override("fo_stage", f'raw_text = "#v {w.stage}#!"')
+    rows += _override("fo_ours_visible", f'visible = "[{_eq(disp, 1)}]"')
+    rows += _override("fo_other_visible", f'visible = "[{_eq(disp, 2)}]"')
+    rows += _override("fo_context", f"datacontext = \"[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_{k}').GetState]\"")
+    rows += _override("fo_unknown_visible", f'visible = "[{_eq(disp, 3)}]"')
+    rows += _override("fo_unclaimed_visible", f'visible = "[{_eq(disp, 0)}]"')
+    rows += _override("fo_free_visible", f'visible = "[{_eq(disp, 4)}]"')
+    rows += _override("fo_occupied_visible", f'visible = "[{_eq(disp, 5)}]"')
+    rows += _override("fo_ruined_visible", f'visible = "[{_eq(disp, 6)}]"')
+    rows += _override("fo_refund", f'visible = "[GreaterThan_CFixedPoint( {refund}, \'(CFixedPoint)0\' )]"',
+                      f'raw_text = "#v +[{refund}|0]#!"')
+    rows += _override("fo_button", *_pick_lines("sr_fleet_found_on_sgui", n, w.index))
+    return ["\t\t\t\tte_sr_found_row = {", *["\t\t" + line for line in rows], "\t\t\t\t}"]
+
+
+def _found_slot(n: int) -> list[str]:
+    """Slot n's body in the Found popup: shown on te_popup sr_found_<n>; while
+    the fleet is at a location, its colony ships and their stage, then the
+    worlds there; else one line."""
+    here = _eq(f"sr_disp_fl_{n}", 1)
+    out = ["\t\tte_sr_found_slot = {"]
+    out += _override("fs_visible", f"visible = \"[GetVariableSystem.HasValue('te_popup', '{_popup_key('found', n)}')]\"")
+    out += _override("fs_here_visible", f'visible = "[{here}]"')
+    out += _override("fs_aboard", f'raw_text = "#v [{_sv(var(n, "colony_value"))}|0]#!"')
+    out += _override("fs_stage", f'raw_text = "#v [{_sv(var(n, "colony_stage_value"))}|0]#!"')
+    out += ['\t\t\tblockoverride "fs_rows" {']
+    for w in gss.panel_order():
+        out += _found_row(n, w)
+    out += ["\t\t\t}"]
+    out += _override("fs_gone_visible", f'visible = "[Not( {here} )]"')
+    return out + ["\t\t}"]
+
+
 def _sc_scope(op: int, pick: int) -> str:
     """Space Command's table: the role (op) and the step (pick), each a literal."""
     return (f"GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint){op}' ) )"
@@ -4086,6 +4249,17 @@ def render_gui() -> str:
             "\t\tignoreinvisible = yes"]
     for n in range(1, SLOTS + 1):
         out += [""] + _land_slot(n)
+    out += ["\t}", "",
+            "\t### The Found popup's slots (colony ships design § 6.3; te_sr_found_popup in",
+            "\t### space_race_widget.gui, te_popup sr_found_<n>): one body a slot, each a row",
+            "\t### per world (Solar System's order), the worlds at the fleet's location shown,",
+            "\t### passing its slot and the world's index to sr_fleet_found_on_sgui (scope:op,",
+            "\t### scope:pick).",
+            "\ttype te_sr_found_popup_body = flowcontainer {",
+            "\t\tdirection = vertical",
+            "\t\tignoreinvisible = yes"]
+    for n in range(1, SLOTS + 1):
+        out += [""] + _found_slot(n)
     out += ["\t}", "",
             "\t### The Fleets window's list (te_sr_fleet_popup in space_race_widget.gui; the",
             "\t### owner, 2026-11-25): a line a slot, the ones holding a fleet shown, a click",

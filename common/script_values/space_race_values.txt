@@ -26,8 +26,21 @@ sr_solar_colonization_goal = {
 	# gen_solar_sites.STAGE_GOALS; lunar colonization design § 3.2). Under simple
 	# and full colonies, with a target, the target's own goal (the stages are no
 	# locks there; slices 2-3 design § 9), the landing site's discount included.
+	# Under Full with By Hand dispatch, the price of the next colony ship
+	# (sr_cf_hand_goal, the goal of its stage, with no discount), so the bar fills
+	# to what the next ship costs (the review of colony ships Stage 3: the bar
+	# read 100% at the landing site's discounted goal for months with no ship).
+	# No loop: sr_cf_hand_stage reads sr_cf_targetable_<key>, which reads no goal.
 	value = sr_colonization_goal_stage_0
 	if = {
+		limit = {
+			sr_colonies_full_enabled = yes
+			has_variable = sr_cf_by_hand
+			sr_cf_hand_stage >= 0
+		}
+		value = sr_cf_hand_goal
+	}
+	else_if = {
 		limit = {
 			sr_colonies_contested_enabled = yes
 			has_variable = sr_cf_target
@@ -1097,10 +1110,31 @@ sr_mission_bill_earth_orbit = {
 # there (Stage 2, colony ships design § 5: sr_cf_target_war_clear; named before
 # 4, which changes month by month). 1 and 2 hold every world beyond the Moon,
 # so not a lunar target; 3 to 5 only a target beyond the Moon. Progress is kept
-# while it waits.
+# while it waits. By Hand (Stage 3, § 3.1) has its own two: 6 Earth hostile to a
+# colony fleet (sr_cf_earth_hostile: an enemy fleet, or an enemy's Orbital
+# Battlestation), for every ship since each waits at Earth, and 7 no fleet slot
+# and no colony fleet of the ship's stage waiting at Earth (sr_cf_hand_has_room).
 sr_cf_hold_value = {
 	value = 0
 	if = {
+		limit = {
+			sr_colonies_full_enabled = yes
+			sr_solar_colonization_running = yes
+			has_variable = sr_cf_by_hand
+		}
+		if = {
+			limit = { sr_cf_earth_hostile = yes }
+			value = 6
+		}
+		else_if = {
+			limit = {
+				sr_cf_hand_stage >= 0
+				NOT = { sr_cf_hand_has_room = yes }
+			}
+			value = 7
+		}
+	}
+	else_if = {
 		limit = {
 			sr_colonies_full_enabled = yes
 			sr_solar_colonization_running = yes

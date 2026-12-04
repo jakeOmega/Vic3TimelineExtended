@@ -132,6 +132,12 @@ sr_fleet_go_sgui = {
 
 	effect = {
 		custom_tooltip = sr_fl_go_tt
+		# A programme fleet sent by hand drops its errand (sr_fl_cf_drop_errand):
+		# from then on it founds only by Found (colony ships design § 3.4).
+		if = {
+			limit = { sr_fl_op_check = { TEST = cf_programme } }
+			custom_tooltip = sr_fl_go_programme_tt
+		}
 		hidden_effect = {
 			sr_fl_by_op = { DO = go }
 		}
@@ -180,7 +186,8 @@ sr_fleet_xfer_open_sgui = {
 }
 
 # A − or + in the popup: scope:pick the role (1 warships, 2 rapid response, 3
-# siege ships, 4 assault carriers, 5 tenders, 6 marines), scope:step its code
+# siege ships, 4 assault carriers, 5 tenders, 6 marines, 7 colony ships, whole
+# ships held to 0 and the ships aboard: Stage 3), scope:step its code
 # (gen_space_fleets.XF_STEPS: 1-4 fewer by 1, 10, 100, 1,000, 5 none; 6-9 more,
 # 10 all), the construction market's keys. The amount is then held to 0 and
 # what the slot has (sr_fl_xfer_step_role). Three chained AddScopes: unproven
@@ -314,7 +321,7 @@ sr_fleet_xfer_to_sgui = {
 	}
 }
 
-# Transfer: the chosen share of each role and the marines into a new fleet
+# Transfer: the chosen share of each role, the marines and the colony ships into a new fleet
 # (sr_det_to 0, Detach's shape) or the fleet chosen under Into (Merge's), each
 # amount held to what the slot has (sr_fl_<n>_xf_<role>). Refused, each its own
 # line: nothing moves; no slot is free for a new fleet, or the fleet chosen has
@@ -323,7 +330,11 @@ sr_fleet_xfer_to_sgui = {
 # carry more marines than its assault carriers hold, or this one be further past
 # its room than it is now (the marines' amount is held to that room, so this
 # refuses only where the two fleets together lack it: the fleet it goes into
-# is already over its own). Not gated by Space Command, as Merge and Detach
+# is already over its own). Colony ships (Stage 3, § 3.2): a fleet keeps, and a
+# new fleet gets, the minimum strength or none of it with colony ships; colony
+# ships go only into a fleet carrying none or ones of their stage; and the fleet
+# they go into, with colony ships aboard, ends with the minimum strength or
+# none. Not gated by Space Command, as Merge and Detach
 # weren't (UI pass design § 10; an open owner's call).
 sr_fleet_transfer_sgui = {
 	scope = country
@@ -370,6 +381,14 @@ sr_fleet_transfer_sgui = {
 			custom_tooltip = {
 				text = sr_fl_xf_keeps_or_all_tt
 				sr_fl_op_check = { TEST = xf_keeps_or_all }
+			}
+			custom_tooltip = {
+				text = sr_fl_xf_stage_tt
+				sr_fl_op_check = { TEST = xf_stage_ok }
+			}
+			custom_tooltip = {
+				text = sr_fl_xf_there_ok_tt
+				sr_fl_op_check = { TEST = xf_there_ok }
 			}
 		}
 		custom_tooltip = {
@@ -1305,6 +1324,151 @@ sr_pers_priority_sgui = {
 		}
 		hidden_effect = {
 			sr_pers_toggle_priority = yes
+		}
+	}
+}
+
+# ---- Colony ships (colony ships design §§ 3.1, 3.4, 6; Stage 3) ----------------------------
+# Dispatch in Colony Fleets: scope:op 1 Automatic (the default, the AI's), 2 By
+# Hand (sr_cf_by_hand). The mode in force is drawn selected, not as a button
+# (sr_disp_cf_by_hand), so a click always changes it. Switching changes only
+# what the programme does next: ships already up keep their errands. The AI
+# never chooses By Hand (ai_is_valid), and drops it when it inherits it
+# (sr_cf_launch_month).
+sr_cf_dispatch_mode_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_full_enabled = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		always = yes
+	}
+
+	effect = {
+		if = {
+			limit = { scope:op = 1 }
+			custom_tooltip = sr_cf_dispatch_auto_tt
+			hidden_effect = {
+				if = {
+					limit = { has_variable = sr_cf_by_hand }
+					remove_variable = sr_cf_by_hand
+				}
+			}
+		}
+		else = {
+			custom_tooltip = sr_cf_dispatch_hand_tt
+			hidden_effect = {
+				set_variable = { name = sr_cf_by_hand value = yes }
+			}
+		}
+	}
+}
+
+# Found: the fleet card's button (on the colony ships' line) and the page's
+# open the slot's Found popup (te_popup sr_found_<n>). A gate with no effect, as
+# the target button's: greyed in flight, with no colony ships aboard, with no
+# world here its ships may found, or with an enemy fleet here.
+sr_fleet_found_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_full_enabled = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sr_fl_not_at_location_tt
+			sr_fl_op_check = { TEST = at_location }
+		}
+		custom_tooltip = {
+			text = sr_fl_req_colony_ships_tt
+			sr_fl_op_check = { TEST = carries_colony }
+		}
+		custom_tooltip = {
+			text = sr_fl_req_found_site_tt
+			sr_fl_op_check = { TEST = has_site_here }
+		}
+		custom_tooltip = {
+			text = sr_fl_req_no_enemy_here_tt
+			NOT = { sr_fl_op_check = { TEST = enemy_here } }
+		}
+	}
+
+	effect = {
+		custom_tooltip = sr_fl_found_open_tt
+	}
+}
+
+# The Found popup's row: one colony ship founds the world whose index is
+# scope:pick, and what it is worth past the world's own goal goes back into the
+# bar (sr_fl_cf_found_by_hand, sr_fl_cf_found_refund). The popup stays open, so
+# a fleet of three ships can found three. Greyed, each its own line: claimed,
+# ruined, its stage above the ships', closed to us (the Mars Landing, Deep Space
+# Exploration or a colony beyond the Moon), an enemy fleet here.
+sr_fleet_found_on_sgui = {
+	scope = country
+	saved_scopes = { op pick }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_full_enabled = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		# True wherever the popup shows the button (its rows show only for the
+		# worlds where the fleet is): checked, not listed.
+		hidden_trigger = {
+			sr_fl_op_check = { TEST = at_location }
+			sr_fl_op_check = { TEST = pick_world_here }
+		}
+		custom_tooltip = {
+			text = sr_fl_req_colony_ships_tt
+			sr_fl_op_check = { TEST = carries_colony }
+		}
+		custom_tooltip = {
+			text = sr_fl_req_found_unclaimed_tt
+			sr_cf_pick_unclaimed = yes
+		}
+		custom_tooltip = {
+			text = sr_fl_req_found_unruined_tt
+			sr_cf_pick_unruined = yes
+		}
+		custom_tooltip = {
+			text = sr_fl_req_found_stage_tt
+			sr_fl_op_check = { TEST = pick_stage_ok }
+		}
+		custom_tooltip = {
+			text = sr_fl_req_found_open_tt
+			sr_cf_pick_targetable = yes
+		}
+		custom_tooltip = {
+			text = sr_fl_req_no_enemy_here_tt
+			NOT = { sr_fl_op_check = { TEST = enemy_here } }
+		}
+	}
+
+	effect = {
+		custom_tooltip = sr_fl_found_tt
+		hidden_effect = {
+			sr_fl_by_op = { DO = found_pick }
 		}
 	}
 }

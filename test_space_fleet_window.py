@@ -35,11 +35,11 @@ DISPLAY = os.path.join(REPO, "common", "script_values", "sr_fleets_display_gener
 COMBAT = os.path.join(REPO, "common", "scripted_effects", "sr_fleet_combat_effects.txt")
 ICONS = "gfx/interface/icons/space_race_icons/"
 SLOTS = range(1, gsf.SLOTS + 1)
-PICKERS = ("te_sr_dest_popup", "te_sr_ftarget_popup", "te_sr_xfer_popup", "te_sr_land_popup")
+PICKERS = ("te_sr_dest_popup", "te_sr_ftarget_popup", "te_sr_xfer_popup", "te_sr_land_popup", "te_sr_found_popup")
 # The orders a page shares with its card: one override, used by both.
 ORDERS = ("fl_pick_button", "fl_go_button", "fl_transfer_button", "fl_land_button", "fl_embark_button",
           "fl_posture_1_button", "fl_posture_2_button", "fl_posture_3_button", "fl_posture_4_button",
-          "fl_target_button", "fl_destroy_button", "fl_orders_visible", "fl_combat_visible")
+          "fl_target_button", "fl_destroy_button", "fl_orders_visible", "fl_combat_visible", "fl_found_button")
 
 
 def _read(path):
@@ -158,10 +158,11 @@ class WindowTest(unittest.TestCase):
         """A popup instanced before the window in the root would draw under it,
         and the window's close buttons are hidden while te_popup exists: nothing
         would be in reach. So everything the window holds may set te_popup only
-        to its own slot's four pickers, each instanced after the window."""
+        to its own slot's five pickers, each instanced after the window."""
         root = self.popups[self.popups.index('name = "te_popups"'):]
         at = root.index("\tte_sr_fleet_popup = {}")
-        kinds = {"dest": "te_sr_dest_popup", "ftarget": "te_sr_ftarget_popup", "xfer": "te_sr_xfer_popup", "land": "te_sr_land_popup"}
+        kinds = {"dest": "te_sr_dest_popup", "ftarget": "te_sr_ftarget_popup", "xfer": "te_sr_xfer_popup", "land": "te_sr_land_popup",
+                 "found": "te_sr_found_popup"}
         held = (self.popup + self.body + _type_body(self.gui, "te_sr_fleet_page") + _type_body(self.gui, "te_sr_fleet_switch_row")
                 + _type_body(self.rows, "te_sr_fleet_switch_rows"))
         self.assertEqual(re.findall(r"Set\(\s*'te_popup'", held), [])   # none written in the types themselves
@@ -261,7 +262,8 @@ class SlotsTest(unittest.TestCase):
                     self.assertEqual(_override(page, block), _override(card, block))
             # ... and each picker it opens is that slot's.
             for block, key in (("fl_pick_button", "dest"), ("fl_target_button", "ftarget"),
-                               ("fl_transfer_button", "xfer"), ("fl_land_button", "land"), ("fl_embark_button", "land")):
+                               ("fl_transfer_button", "xfer"), ("fl_land_button", "land"), ("fl_embark_button", "land"),
+                               ("fl_found_button", "found")):
                 with self.subTest(slot=n, opens=key):
                     self.assertIn(f"GetVariableSystem.Set('te_popup', 'sr_{key}_{n}')", _override(page, block))
 
@@ -351,7 +353,9 @@ class SlotsTest(unittest.TestCase):
     def test_the_page_s_lines_fit_its_columns(self):
         page = self.page_type
         tile = int(re.search(r"size = \{ (\d+) \d+ \}", _type_body(self.gui, "te_sr_page_tile")).group(1))
-        self.assertEqual(page.count("te_sr_page_tile = {"), 10)   # five roles and the drive; the two fires; dock and repair
+        # five roles and the drive; the colony ships and their stage (colony ships Stage 3);
+        # the two fires; dock and repair
+        self.assertEqual(page.count("te_sr_page_tile = {"), 12)
         self.assertLessEqual(2 * tile + 6, 472)
         gauge = int(re.search(r"size = \{ (\d+) \d+ \}", _type_body(self.gui, "te_sr_fl_gauge")).group(1))
         self.assertEqual(page.count("te_sr_fl_gauge = {"), 4)
@@ -372,7 +376,8 @@ class SlotsTest(unittest.TestCase):
         # one order it takes in flight too (2026-11-25 design § 2.9); then where to,
         # how it fights, what at, its marines.
         captions = re.findall(r'te_sr_fp_caption = \{\s*blockoverride "caption_text" \{\s*text = "je_space_race_widget_(\w+)"', page)
-        self.assertEqual(captions, ["fw_battle", "fw_destination", "fw_posture", "fw_target", "fl_col_marines"])
+        # ... and its colony ships' Found (colony ships Stage 3).
+        self.assertEqual(captions, ["fw_battle", "fw_destination", "fw_posture", "fw_target", "fl_col_marines", "fw_found_caption"])
         # Locations, the panel's own strip, in the right column: its captions' column and a column a location.
         self.assertEqual(page.count("te_sr_location_cells = {}"), 1)
         cell = int(re.search(r"size = \{ (\d+) \d+ \}", _type_body(self.gui, "te_sr_location_cell")).group(1))

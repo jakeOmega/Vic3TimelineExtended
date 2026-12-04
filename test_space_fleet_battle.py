@@ -1304,7 +1304,12 @@ class LossChanceTest(unittest.TestCase):
         # (ships, share of strength lost): (whole ships lost, chance of one more, %)
         cases = {(1, Decimal("0.265")): (0, 27), (2, Decimal("0.265")): (0, 53), (5, Decimal("0.265")): (1, 33),
                  (1, Decimal("0.512")): (0, 51), (2, Decimal("0.512")): (1, 2), (5, Decimal("0.512")): (2, 56),
-                 (1, Decimal("1")): (1, None), (2, Decimal("1")): (2, None), (5, Decimal("1")): (5, None)}
+                 (1, Decimal("1")): (1, None), (2, Decimal("1")): (2, None), (5, Decimal("1")): (5, None),
+                 # Stage 2's carry-over: an escort of two and of four ships, in fixed
+                 # point, whole ships and the chance of the part one
+                 (2, Decimal("0.25")): (0, 50), (2, Decimal("0.75")): (1, 50), (2, Decimal("0.5")): (1, None),
+                 (4, Decimal("0.265")): (1, 6), (4, Decimal("0.512")): (2, 5), (4, Decimal("0.75")): (3, None),
+                 (4, Decimal("0.1")): (0, 40), (4, Decimal("1")): (4, None)}
         for (ships, share), (whole, chance) in cases.items():
             for roll in (False, True):
                 with self.subTest(ships=ships, share=share, roll=roll):
@@ -1453,14 +1458,18 @@ class CaughtTest(unittest.TestCase):
         self.assertEqual(w.var("A", "sr_cf_notice_caught"), 3)
         self.assertEqual(w.var("A", "sr_cf_notice_loc"), 3)
         self.assertEqual(a["sr_cf_notice_enemy"], "B")
-        self.assertEqual(w.var("A", "sr_cf_notice_target"), 12)
+        # Stage 3: the caught notice's own site and due mark, apart from a waiting or
+        # diverted notice's, so one month's two notices don't overwrite each other
+        self.assertEqual(w.var("A", "sr_cf_notice_caught_target"), 12)
+        self.assertNotIn("sr_cf_notice_target", a)
+        self.assertIn("sr_cf_notice_caught_due", a)
         self.assertIn(("A", {"id": "space_race_events.92", "days": "1"}), w.events)
         # No one gains the ships, and no crew is booked dead.
         self.assertFalse([k for k in w.world["B"] if "colony" in k])
         self.assertNotIn("sr_pers_lost_month", a)
         # Without a site, the notice names none.
         w = self._run()
-        self.assertNotIn("sr_cf_notice_target", w.world["A"])
+        self.assertNotIn("sr_cf_notice_caught_target", w.world["A"])
         # An AI is told nothing.
         w = self._run(players=("B",))
         self.assertTrue(self.caught(w))
