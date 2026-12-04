@@ -408,7 +408,9 @@ class RowsTest(unittest.TestCase):
         terms = {}
         for h, t in re.findall(r"te_pa_ct_do_\$DO\$ = \{ H = (\w+) T = (\w+) \}", strength):
             terms.setdefault(h, []).append(t)
-        assert len(terms) == 9, terms
+        # (ten: holding requests step 4 added an organization's local's, lc, which no row copies yet: the page's
+        # Locals card reads the local's own state variables)
+        assert len(terms) == 10, terms
         for body in bodies:
             for key, value in walk(body):
                 if key in ("te_pa_copy_from", "te_pa_copy_scope"):

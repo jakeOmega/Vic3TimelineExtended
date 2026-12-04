@@ -14,3 +14,25 @@ te_pa_lc_ours = {
 	var:te_pa_st_lc_$MV$_by ?= scope:te_pa_home
 	owner ?= scope:te_pa_home
 }
+
+# State scope: the local of key MV here stands in its holder's own state.
+te_pa_lc_at_home = {
+	has_variable = te_pa_st_lc_$MV$_by
+	exists = var:te_pa_st_lc_$MV$_by
+	exists = owner
+	owner = var:te_pa_st_lc_$MV$_by
+}
+# State scope, scope:te_pa_lc_by the local's holder: the state is held in a civil war by the uprising against it (the
+# mod's pointer te_cw_origin on the uprising, te_civil_war_effects.txt).
+te_pa_lc_held_in_war = {
+	exists = scope:te_pa_lc_by
+	owner ?= { var:te_cw_origin ?= scope:te_pa_lc_by }
+}
+# State scope: the local of key MV here takes its modifier (te_pa_gen_lc_refresh): it stands in its holder's state and
+# its multiplier is above 0 (its organization open and its movement present: te_pa_lc_mult_value, te_pa_lc_suspend).
+te_pa_lc_on = {
+	has_variable = te_pa_st_lc_$MV$_str
+	te_pa_lc_at_home = { MV = $MV$ }
+	has_variable = te_pa_st_lc_$MV$_mult
+	var:te_pa_st_lc_$MV$_mult > 0
+}

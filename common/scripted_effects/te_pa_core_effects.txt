@@ -2819,6 +2819,8 @@ te_pa_repair_after_civil_war = {
 		}
 		save_scope_as = te_pa_home
 		te_pa_gen_ma_each_type = { DO = te_pa_gen_ma_cw_restore }
+		# Holding requests step 4: the loser's locals in the winner's states are the winner's (te_pa_lc_effects.txt).
+		te_pa_lc_cw_take = yes
 		# Organizations A1a (§ 9.2, § 21.16): the type that won takes power, its waiting record set Moderate in the
 		# mirror just copied (te_pa_org_took_power_mark); then the win's TE_ORG cw_won line (te_pa_org_took_power_note).
 		# Both only where the host can hold an organization (te_pa_gen_ma_any_hosted), so main walks no type here.

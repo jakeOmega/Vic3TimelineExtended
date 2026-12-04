@@ -1414,6 +1414,8 @@ te_pa_org_ai_open = {
 te_pa_osa_teardown = {
 	# Organizations A2a: the Union's strikes' state modifiers (te_pa_orgv_effects.txt).
 	te_pa_orgv_teardown = yes
+	# Holding requests step 4: its organizations' locals' state modifiers; the locals stay (te_pa_lc_effects.txt).
+	te_pa_lc_teardown = yes
 	# Organizations A2b: a petition an organization had under way goes, as a firm's does (te_pa_actions_teardown), its
 	# marks with it. The firms' teardown clears the country's slot only where a firm holds it (te_pa_move_firm), so the
 	# organization's (te_pa_move_org) is cleared here: left, it ran on at the rule's return with its ask gone, and its
@@ -1510,6 +1512,8 @@ te_pa_org_suspend = {
 	remove_modifier = te_pa_org_revulsion
 	# Organizations A2a (§ 21.8): its authorship of a firm's town pressure goes.
 	te_pa_orgv_suspend = yes
+	# Holding requests step 4: its locals' modifiers come off at their states' next pulse; the locals wait.
+	te_pa_lc_suspend = yes
 }
 
 # ---------------------------------------------------------------------------

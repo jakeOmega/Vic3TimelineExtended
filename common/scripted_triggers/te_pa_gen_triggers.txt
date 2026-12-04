@@ -12407,3 +12407,10 @@ te_pa_gen_lc_held_by = {
 		var:te_pa_st_lc_movement_labor_by ?= scope:te_pa_lc_by
 	}
 }
+
+# Scope: a state. It holds a local of any key (the state pulse's test before its walk of the keys).
+te_pa_gen_lc_any_here = {
+	OR = {
+		has_variable = te_pa_st_lc_movement_labor_str
+	}
+}

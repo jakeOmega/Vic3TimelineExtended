@@ -17,7 +17,13 @@ Pinned:
   others standing; closed at Underground, its ceiling is 0 and it wears down;
 - the count and the money (CountAndMoneyTest): the cap, 1 + support / 5% at most 6; the span on price and upkeep (half
   the open body's, x (1 + 0.5 (n - 1))); the reserve holds the locals' upkeep; buying walks each local and writes its
-  trend.
+  trend;
+- the state modifier (ModifierTest): the state pulse applies one copy at the local's strength over 100 while its
+  organization is open, none while it is closed (by its quarter or at once by its stage's change), none while its
+  movement is gone; a local whose state is another country's ends, its modifier with it, unless the uprising against
+  its holder holds the state in a civil war; the rule off takes every modifier and keeps the locals, and the pulse puts
+  them back; where the uprising won, the winner takes the loser's locals in its states onto its own index; a deleted
+  state leaves the index.
 
 Run: .venv/bin/python -m pytest test_pa_locals.py -q
 """
@@ -36,7 +42,7 @@ from test_private_actors_holding_records import Obj, Run  # noqa: E402
 ROOT = Path(os.environ.get("TE_HH_ROOT", HERE))
 MV = "movement_labor"
 # Generated effects the tests run (every other te_pa_gen_ effect is logged).
-GEN_RUN = ("te_pa_gen_lc_do", "te_pa_gen_lc_each")
+GEN_RUN = ("te_pa_gen_lc_do", "te_pa_gen_lc_each", "te_pa_gen_lc_refresh", "te_pa_gen_lc_remove_all")
 # The script values pinned: the open body's ceiling's raw sum of its laws' terms, the open body's point price and
 # quarter's upkeep in pounds, the movement's support.
 PINS = {"te_pa_ct_org_raw": 70.0, "te_pa_org_price_value": 100.0, "te_pa_org_upkeep_value": 20.0,
@@ -72,7 +78,28 @@ class LRun(Run):
             self.calls[key] += 1
             self.effect(substitute(self.effects[key], params), scope)
             return
+        # a scope's modifiers, a copy each: a same-name add_modifier stacks, a remove_modifier takes every copy
+        if key == "add_modifier":
+            f = self.fields(val)
+            mult = self.value(f["multiplier"], scope) if "multiplier" in f else 1.0
+            mods(scope).append((f["name"], round(mult, 6)))
+            return
+        if key == "remove_modifier":
+            scope.mods = [m for m in mods(scope) if m[0] != val]
+            return
+        if key == "every_scope_state":
+            lim = next((v for k, _o, v in val if k == "limit"), [])
+            for o in list(self.w.states.values()):
+                if o.owner is scope and self.cond(lim, o):
+                    self.effect([x for x in val if x[0] != "limit"], o)
+            return
         super().do(key, op, val, scope)
+
+
+def mods(scope):
+    if not hasattr(scope, "mods"):
+        scope.mods = []
+    return scope.mods
 
 
 class World:
@@ -230,6 +257,140 @@ class CountAndMoneyTest(unittest.TestCase):
         self.assertNotIn(st("q0"), a.vars)
         self.assertNotIn("te_pa_lc_buy_n", w.mv.vars)
         self.assertEqual(org_vars(w), {"te_pa_lc_n": 2.0, "te_pa_lc_cap": 5.0, "te_pa_lc_upk_sum": 30.0})
+
+
+MOD = f"te_pa_local_{MV}"
+
+
+class ModifierTest(unittest.TestCase):
+
+    def pulse(self, run, state):
+        run.run("te_pa_lc_state_monthly = yes", state)
+
+    def test_one_copy_at_its_strength_over_100_while_open(self):
+        w = World()
+        a = w.local("A", 40)
+        run = runner(w)
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.assertEqual(a.vars[st("mult")], 0.4)
+        self.assertNotIn("te_pa_lc_mult", w.mv.vars)
+        for _ in range(3):
+            self.pulse(run, a)
+        self.assertEqual(mods(a), [(MOD, 0.4)])
+        # the generated modifier's two lines and their sizes (§ 9 decision 14)
+        text = (ROOT / "common/static_modifiers/te_pa_gen_modifiers.txt").read_text(encoding="utf-8-sig")
+        block = text[text.index(f"{MOD} = {{"):]
+        block = block[:block.index("}")]
+        self.assertIn("state_radicals_from_political_movements_mult = -0.1", block)
+        self.assertIn(f"state_pop_support_{MV}_mult = 0.2", block)
+
+    def test_none_while_closed_and_off_within_the_month_of_the_stage(self):
+        w = World()
+        a = w.local("A", 40)
+        run = runner(w)
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.pulse(run, a)
+        self.assertEqual(mods(a), [(MOD, 0.4)])
+        w.mv.vars["te_pa_stage"] = 3.0
+        run.run("te_pa_lc_restage = yes", w.mv)
+        self.assertEqual(a.vars[st("mult")], 0.0)
+        self.assertEqual(a.vars[st("str")], 40.0)            # the stage moves nothing else of the local
+        self.pulse(run, a)
+        self.assertEqual(mods(a), [])
+        w.mv.vars["te_pa_stage"] = 2.0
+        run.run("te_pa_lc_restage = yes", w.mv)
+        self.pulse(run, a)
+        self.assertEqual(mods(a), [(MOD, 0.4)])
+        w.mv.vars["te_pa_org_banned"] = 1.0
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.pulse(run, a)
+        self.assertEqual(mods(a), [])
+
+    def test_none_while_its_movement_is_gone(self):
+        w = World()
+        a = w.local("A", 40)
+        run = runner(w)
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.pulse(run, a)
+        run.run("te_pa_lc_suspend = yes", w.mv)
+        self.pulse(run, a)
+        self.assertEqual(mods(a), [])
+        self.assertEqual(a.vars[st("str")], 40.0)            # the local waits
+        self.assertIn(a, w.home.lists["te_pa_lc_states"])
+
+    def test_a_state_another_country_took_ends_it_but_an_uprising_holds_it(self):
+        w = World()
+        a = w.local("A", 40)
+        b = w.local("B", 30)
+        run = runner(w)
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.pulse(run, a)
+        self.pulse(run, b)
+        a.owner = w.abroad                                   # conquered
+        rebels = Obj("country", "REB")
+        rebels.vars["te_cw_origin"] = w.home
+        b.owner = rebels                                     # held by the uprising against HOM
+        self.pulse(run, a)
+        self.pulse(run, b)
+        self.assertEqual((mods(a), [k for k in a.vars if k.startswith("te_pa_st_lc_")]), ([], []))
+        self.assertEqual(mods(b), [])
+        self.assertEqual(b.vars[st("str")], 30.0)
+        self.assertEqual(w.home.lists["te_pa_lc_states"], [b])
+
+    def test_the_rule_off_takes_the_modifiers_and_keeps_the_locals(self):
+        w = World()
+        a = w.local("A", 40)
+        b = w.local("B", 30)
+        run = runner(w)
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.pulse(run, a)
+        self.pulse(run, b)
+        kept = {s.name: dict(s.vars) for s in (a, b)}
+        run.run("te_pa_lc_teardown = yes", w.home)
+        self.assertEqual((mods(a), mods(b)), ([], []))
+        self.assertEqual({s.name: dict(s.vars) for s in (a, b)}, kept)
+        self.assertEqual(w.home.lists["te_pa_lc_states"], [a, b])
+        self.pulse(run, a)                                   # the rule back on: the state pulse
+        self.assertEqual(mods(a), [(MOD, 0.4)])
+        osa = (ROOT / "common/scripted_effects/te_pa_osa_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("te_pa_lc_teardown = yes", osa[osa.index("te_pa_osa_teardown = {"):])
+
+    def test_where_the_uprising_won_the_winner_takes_the_locals(self):
+        w = World()
+        a = w.local("A", 40)
+        winner = Obj("country", "WIN")
+        for s in w.states.values():
+            if s.owner is w.home:
+                s.owner = winner
+        run = runner(w)
+        run.saved["te_cw_loser"] = w.home
+        run.run("te_pa_lc_cw_take = yes", winner)
+        self.assertIs(a.vars[st("by")], winner)
+        self.assertEqual(winner.lists["te_pa_lc_states"], [a])
+        run.run("te_pa_lc_cw_take = yes", winner)           # a second repair adds no second entry
+        self.assertEqual(winner.lists["te_pa_lc_states"], [a])
+
+    def test_a_deleted_state_leaves_the_index(self):
+        w = World()
+        a = w.local("A", 40)
+        b = w.local("B", 30)
+        b.alive = False
+        run = runner(w)
+        run.visit_dead = True
+        run.run("te_pa_lc_prune = yes", w.home)
+        self.assertEqual(w.home.lists["te_pa_lc_states"], [a])
+
+    def test_an_end_takes_its_modifier(self):
+        w = World()
+        w.mv.vars["te_pa_funds"] = 0.0
+        a = w.local("A", 1)
+        run = runner(w)
+        a.vars[st("mult")] = 0.01
+        self.pulse(run, a)
+        self.assertEqual(mods(a), [(MOD, 0.01)])
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.assertEqual(mods(a), [])
+        self.assertEqual(w.home.lists["te_pa_lc_states"], [])
 
 
 if __name__ == "__main__":

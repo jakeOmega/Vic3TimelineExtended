@@ -83,3 +83,20 @@ te_pa_lc_v_upk = { value = 0 if = { limit = { has_variable = te_pa_lc_upk } valu
 te_pa_v_lc_upk_sum = { value = 0 if = { limit = { has_variable = te_pa_lc_upk_sum } value = var:te_pa_lc_upk_sum } }
 # Buying's N while the walk runs (te_pa_lc_buy stages it on the organization and removes it after).
 te_pa_lc_v_buy_n = { value = 0 if = { limit = { has_variable = te_pa_lc_buy_n } value = var:te_pa_lc_buy_n } }
+
+# ---------------------------------------------------------------------------
+# The state modifier (te_pa_local_<key>, te_pa_lc_state_one)
+# ---------------------------------------------------------------------------
+
+# The loaded local's multiplier, saved with it (te_pa_lc_save): its strength over 100 while its organization is open
+# (Moderate or Militant and not banned: § 4.6, "while Moderate or Militant, at strength 100"), else 0.
+te_pa_lc_mult_value = {
+	value = 0
+	if = {
+		limit = { te_pa_org_h_open = { H = org } }
+		value = te_pa_v_lc
+		divide = 100
+		max = 1
+		min = 0
+	}
+}

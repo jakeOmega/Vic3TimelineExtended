@@ -17,13 +17,17 @@
 #                               left them, each unset where the step left it unset
 #   te_pa_st_lc_<MV>_rv         the rivals' pressure on this local alone (a firm's strikebreaking at its seat)
 #   te_pa_st_lc_<MV>_ct_<t>     its ceiling's terms (private_actors_config.LC_CEILING_TERMS)
+#   te_pa_st_lc_<MV>_mult       its state modifier's multiplier (te_pa_lc_mult_value: its strength over 100 while its
+#                               organization is open, else 0), written at each save, 0 at its movement's suspend; the
+#                               state pulse applies te_pa_local_<MV> with it (te_pa_lc_state_one, the one refresh site)
 # On the country: te_pa_lc_states, the states where its organizations hold a local, once each whatever the key (the index
 # its walks, the teardown and the count read, each reading its own key's fields; a state joins when its first local
 # opens and leaves when its last ends, te_pa_gen_lc_held_by); te_pa_lc_wk, a copy of it while a walk runs, cleared
 # after, so a local that ends in the walk leaves the index the walk is not iterating.
 # On the organization (derived: its quarter writes them afresh): te_pa_lc_n, its count of locals; te_pa_lc_cap, the most
-# its own verb opens (te_pa_lc_cap_value, for the page's head); te_pa_lc_upk_sum, their upkeep a quarter (the reserve). While a walk runs, the loaded local's figures in the strength module's names for the
-# holding lc (te_pa_lc, te_pa_lc_ceil, ...), removed after each local is saved (te_pa_lc_unload).
+# its own verb opens (te_pa_lc_cap_value, for the page's head); te_pa_lc_upk_sum, their upkeep a quarter (the reserve).
+# While a walk runs, the loaded local's figures in the strength module's names for the holding lc (te_pa_lc,
+# te_pa_lc_ceil, ...), removed after each local is saved (te_pa_lc_unload).
 #
 # The step 3 review's traps (spec § 8, step 4), as they apply here:
 #   - an end path drops only the one local's figures: a local's rivals' pressure is its own (te_pa_st_lc_<MV>_rv), never
@@ -52,6 +56,7 @@ te_pa_lc_quarter = {
 	}
 }
 te_pa_lc_quarter_mv = {
+	scope:te_pa_home ?= { te_pa_lc_prune = yes }
 	te_pa_lc_count = { MV = $MV$ }
 	set_variable = { name = te_pa_lc_upk_sum value = 0 }
 	if = {
@@ -156,6 +161,7 @@ te_pa_lc_load = {
 	te_pa_lc_fields = { DO = load MV = $MV$ }
 }
 te_pa_lc_save = {
+	set_variable = { name = te_pa_lc_mult value = te_pa_lc_mult_value }
 	te_pa_lc_fields = { DO = save MV = $MV$ }
 }
 te_pa_lc_fld_load = {
@@ -173,6 +179,7 @@ te_pa_lc_fields = {
 	te_pa_lc_fld_$DO$ = { S = te_pa_st_lc_$MV$_q0 M = te_pa_lc_q0 }
 	te_pa_lc_fld_$DO$ = { S = te_pa_st_lc_$MV$_dy M = te_pa_lc_dy }
 	te_pa_lc_fld_$DO$ = { S = te_pa_st_lc_$MV$_rv M = te_pa_lc_rv }
+	te_pa_lc_fld_$DO$ = { S = te_pa_st_lc_$MV$_mult M = te_pa_lc_mult }
 	te_pa_lc_fld_$DO$ = { S = te_pa_st_lc_$MV$_ct_body M = te_pa_ct_lc_body }
 	te_pa_lc_fld_$DO$ = { S = te_pa_st_lc_$MV$_ct_rivals M = te_pa_ct_lc_rivals }
 }
@@ -186,16 +193,19 @@ te_pa_lc_unload = {
 	te_pa_drop = { VAR = te_pa_lc_q0 }
 	te_pa_drop = { VAR = te_pa_lc_dy }
 	te_pa_drop = { VAR = te_pa_lc_rv }
+	te_pa_drop = { VAR = te_pa_lc_mult }
 	te_pa_ct_terms_lc = { DO = drop }
 }
 
-# State scope, a local of key MV here. It ends: its figures gone, and the state off the index of the country that held
-# it where none of that country's locals is left here. Every field is the one local's: no other local's, and nothing on
-# the organization (the step 3 review's B1 for locals).
+# State scope, a local of key MV here. It ends: its modifier off, its figures gone, and the state off the index of the
+# country that held it where none of that country's locals is left here. Every field is the one local's: no other
+# local's, and nothing on the organization (the step 3 review's B1 for locals).
 te_pa_lc_end = {
 	save_scope_as = te_pa_lc_gone
 	clear_saved_scope = te_pa_lc_by
 	var:te_pa_st_lc_$MV$_by ?= { save_scope_as = te_pa_lc_by }
+	remove_modifier = te_pa_local_$MV$
+	te_pa_drop = { VAR = te_pa_st_lc_$MV$_mult }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_str }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_by }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_ceil }
@@ -217,6 +227,142 @@ te_pa_lc_end = {
 			if = {
 				limit = { has_variable_list = te_pa_lc_states }
 				remove_list_variable = { name = te_pa_lc_states target = scope:te_pa_lc_gone }
+			}
+		}
+	}
+}
+
+# Country scope. Its index rebuilt from its live entries where one is a state the engine has deleted (its last province
+# taken or merged into another state), as the strikes' index is (te_pa_orgv_strike_states_prune); every walk of it tests
+# exists = this first (te_pa_lc_ours, te_pa_lc_teardown).
+te_pa_lc_prune = {
+	if = {
+		limit = {
+			has_variable_list = te_pa_lc_states
+			any_in_list = {
+				variable = te_pa_lc_states
+				NOT = { exists = this }
+			}
+		}
+		save_scope_as = te_pa_lc_home
+		every_in_list = {
+			variable = te_pa_lc_states
+			limit = { exists = this }
+			add_to_temporary_list = te_pa_lc_live
+		}
+		clear_variable_list = te_pa_lc_states
+		every_in_list = {
+			list = te_pa_lc_live
+			save_scope_as = te_pa_lc_one
+			scope:te_pa_lc_home = { add_to_variable_list = { name = te_pa_lc_states target = scope:te_pa_lc_one } }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The state modifier (State scope, ROOT the state: the state pulse, te_pa_state_monthly, its one refresh site)
+# ---------------------------------------------------------------------------
+
+# Each key's local here that no longer stands in its holder's state ends (its holder's organization cannot reach it),
+# unless the state is held in a civil war by the uprising against its holder (te_pa_lc_held_in_war): it waits, its
+# modifier off, for the war's end (te_pa_lc_cw_take where the uprising won). A local whose holder is gone ends. Then each
+# key's modifier is removed and re-added at its local's multiplier while the local stands in its holder's state and its
+# organization is open (te_pa_gen_lc_refresh, the one refresh site; te_pa_lc_on).
+te_pa_lc_state_monthly = {
+	te_pa_gen_lc_each = { DO = te_pa_lc_state_one }
+	te_pa_gen_lc_refresh = yes
+}
+te_pa_lc_state_one = {
+	if = {
+		limit = {
+			has_variable = te_pa_st_lc_$MV$_str
+			NOT = { te_pa_lc_at_home = { MV = $MV$ } }
+		}
+		clear_saved_scope = te_pa_lc_by
+		var:te_pa_st_lc_$MV$_by ?= { save_scope_as = te_pa_lc_by }
+		if = {
+			limit = { te_pa_lc_held_in_war = no }
+			te_pa_lc_end = { MV = $MV$ }
+		}
+	}
+}
+
+# Political movement scope, its stage set (te_pa_org_stage_set, after its holdings move): each local's multiplier
+# re-saved for the new stage, so the state pulse takes a local's modifier off within the month its organization goes
+# Underground or Armed, and puts it back when it is open again (the quarter would, up to three months later).
+te_pa_lc_restage = {
+	if = {
+		limit = {
+			te_pa_gen_lc_keyed = yes
+			te_pa_v_lc_n > 0
+		}
+		te_pa_gen_lc_do = { DO = te_pa_lc_restage_mv }
+	}
+}
+te_pa_lc_restage_mv = {
+	te_pa_lc_walk = { MV = $MV$ DO = te_pa_lc_restage_one }
+}
+te_pa_lc_restage_one = {
+	te_pa_lc_load = { MV = $MV$ }
+	te_pa_lc_save = { MV = $MV$ }
+	te_pa_lc_unload = yes
+}
+
+# Political movement scope, its suspend (te_pa_org_suspend: the movement gone, its record kept): each local's multiplier
+# 0, so its modifier comes off at the state's next pulse; the local stands, unstepped, and its first quarter back writes
+# the multiplier again.
+te_pa_lc_suspend = {
+	if = {
+		limit = { te_pa_gen_lc_keyed = yes }
+		te_pa_gen_lc_do = { DO = te_pa_lc_suspend_mv }
+	}
+}
+te_pa_lc_suspend_mv = {
+	te_pa_lc_walk = { MV = $MV$ DO = te_pa_lc_mute_one }
+}
+te_pa_lc_mute_one = {
+	scope:te_pa_lc_st = { set_variable = { name = te_pa_st_lc_$MV$_mult value = 0 } }
+}
+
+# ---------------------------------------------------------------------------
+# The rule off and back on; a revolution
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_osa_teardown (the rule switched off): every local's modifier off the states of its index (the
+# state pulse applies nothing with the rule off); the locals stay, so the rule back on re-applies them at each state's
+# next pulse.
+te_pa_lc_teardown = {
+	if = {
+		limit = { has_variable_list = te_pa_lc_states }
+		every_in_list = {
+			variable = te_pa_lc_states
+			limit = { exists = this }
+			te_pa_gen_lc_remove_all = yes
+		}
+	}
+}
+
+# Country scope, te_pa_repair_after_civil_war where the uprising won (scope:te_cw_loser the old government): the winner
+# continues the nation, so a local the loser held in a state the winner now holds is the winner's, and on its index (a
+# winner inherits no list). A local in a state the uprising held in the war waited for this (te_pa_lc_held_in_war).
+te_pa_lc_cw_take = {
+	save_scope_as = te_pa_lc_win
+	every_scope_state = {
+		limit = { te_pa_gen_lc_any_here = yes }
+		save_scope_as = te_pa_lc_one
+		te_pa_gen_lc_each = { DO = te_pa_lc_cw_take_one }
+	}
+}
+te_pa_lc_cw_take_one = {
+	if = {
+		limit = { var:te_pa_st_lc_$MV$_by ?= scope:te_cw_loser }
+		set_variable = { name = te_pa_st_lc_$MV$_by value = scope:te_pa_lc_win }
+		scope:te_pa_lc_win = {
+			if = {
+				limit = {
+					NOT = { is_target_in_variable_list = { name = te_pa_lc_states target = scope:te_pa_lc_one } }
+				}
+				add_to_variable_list = { name = te_pa_lc_states target = scope:te_pa_lc_one }
 			}
 		}
 	}

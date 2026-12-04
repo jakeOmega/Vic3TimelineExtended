@@ -131473,3 +131473,19 @@ te_pa_gen_lc_do = {
 te_pa_gen_lc_each = {
 	$DO$ = { MV = movement_labor }
 }
+
+# State scope, the state pulse (te_pa_lc_state_monthly): the one refresh site of each key's local modifier,
+# removed and re-added at its local's multiplier while te_pa_lc_on holds (the local stands in its holder's
+# state, its organization open).
+te_pa_gen_lc_refresh = {
+	remove_modifier = te_pa_local_movement_labor
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_labor } }
+		add_modifier = { name = te_pa_local_movement_labor multiplier = var:te_pa_st_lc_movement_labor_mult }
+	}
+}
+
+# State scope (te_pa_lc_teardown, the rule off): every key's local modifier off; the locals stay.
+te_pa_gen_lc_remove_all = {
+	remove_modifier = te_pa_local_movement_labor
+}

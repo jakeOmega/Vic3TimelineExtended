@@ -269,6 +269,8 @@ te_pa_org_stage_set = {
 			set_variable = { name = te_pa_stage value = var:te_pa_org_to }
 			set_variable = { name = te_pa_stage_month value = te_history_month_index }
 			te_pa_org_holdings_move = yes
+			# Holding requests step 4: its locals' modifiers follow the stage within the month (te_pa_lc_effects.txt).
+			te_pa_lc_restage = yes
 			te_pa_org_stage_log = yes
 			# A1b (§ 21.17): at Underground or Armed its recognition lapses and Hold Back ends (te_pa_osa_stage_after).
 			te_pa_osa_stage_after = yes

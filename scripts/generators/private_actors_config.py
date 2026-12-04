@@ -113,7 +113,7 @@ NUMBERS = {
     # movement's support there higher (state_pop_support_<type>_mult: it organizes). The owner on the spec's +10%:
     # "maybe, or maybe double the movement strength bonus since it is local only"; the coordinator's decision on the
     # owner's behalf, 2026-12-04: support +20%, radicals -10%, each its own value, so the other form (+10%) is one
-    # change here. The generated te_pa_lc_<key> carries them, applied from the state pulse with the strength over 100.
+    # change here. The generated te_pa_local_<key> carries them, applied from the state pulse with the strength over 100.
     "lc_radicals": 0.1,
     "lc_support": 0.2,
     # Automation Policy (§ 9.5): a firm that has held Labor Peace this many turns running (a turn a year) counts
@@ -470,7 +470,7 @@ MA_DERIVED_FIELDS: tuple = (
     # strength module's figures and ceiling terms, written by the load and the step of each local in the quarter's
     # walk, saved onto its state and removed after each (te_pa_lc_unload); its count of locals, its cap and their
     # upkeep's sum, written at each quarter's walk (the span, the page's head and the reserve read them)
-    "te_pa_lc", *(f"te_pa_lc_{part}" for part in ("ceil", "upk", "st", "price", "q0", "dy", "rv")),
+    "te_pa_lc", *(f"te_pa_lc_{part}" for part in ("ceil", "upk", "st", "price", "q0", "dy", "rv", "mult")),
     *(f"te_pa_ct_lc_{t}" for t in LC_CEILING_TERMS), "te_pa_lc_n", "te_pa_lc_cap", "te_pa_lc_upk_sum",
     # organizations (C, § 14): its identity slot, 1 to ORG_SLOT_N, found from its own people at every attach
     # (te_pa_gen_ma_slot_find) and set by the quarter's ranking when it takes one (te_pa_org_slot_take); the mirror is

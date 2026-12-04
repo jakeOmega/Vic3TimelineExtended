@@ -4427,6 +4427,7 @@ def render_static_modifiers(plan: Plan) -> str:
             f"\t{MOVEMENT_SUPPORT.format(m)} = {_modifier_value(cfg.NUMBERS['camp_mv_cap_for'])}",
             "}",
         ]))
+    parts.append(render_lc_modifiers(plan))
     return "\n".join(parts)
 
 
@@ -4543,6 +4544,10 @@ def loc_entries(plan: Plan) -> dict[str, str]:
     # The Concessions track's C7: the draw's groups by name (te_pa_cn_draw_groups).
     for key, names in draw_groups_names(plan).items():
         entries[key] = f'0 "{names}"'
+    # Holding requests step 4: each local's state modifier, named by its movement (te_pa_local_<key>).
+    for m in lc_keys(plan):
+        entries[f"{LC_PREFIX}{m}"] = _name(plan, f"$te_pa_lc_word$: {_splice(plan, movement_name_key(plan, m))}", False)
+        entries[f"{LC_PREFIX}{m}_desc"] = '0 "$te_pa_lc_desc$"'
     return entries
 
 
@@ -5950,7 +5955,55 @@ def render_lc_effects(plan: Plan) -> str:
     lines.append("te_pa_gen_lc_each = {")
     lines += [f"\t$DO$ = {{ MV = {m} }}" for m in keys]
     lines.append("}")
+    lines += [""] + _comment(
+        "State scope, the state pulse (te_pa_lc_state_monthly): the one refresh site of each key's local modifier, "
+        "removed and re-added at its local's multiplier while te_pa_lc_on holds (the local stands in its holder's "
+        "state, its organization open).")
+    lines.append("te_pa_gen_lc_refresh = {")
+    for m in keys:
+        lines += [f"\tremove_modifier = {LC_PREFIX}{m}",
+                  f"\tif = {{",
+                  f"\t\tlimit = {{ te_pa_lc_on = {{ MV = {m} }} }}",
+                  f"\t\tadd_modifier = {{ name = {LC_PREFIX}{m} multiplier = var:te_pa_st_lc_{m}_mult }}",
+                  "\t}"]
+    if not keys:
+        lines.append("\t# no key holds locals")
+    lines.append("}")
+    lines += [""] + _comment(
+        "State scope (te_pa_lc_teardown, the rule off): every key's local modifier off; the locals stay.")
+    lines.append("te_pa_gen_lc_remove_all = {")
+    lines += [f"\tremove_modifier = {LC_PREFIX}{m}" for m in keys]
+    lines.append("}")
     return LC_PREAMBLE + _block(lines)
+
+
+# (not te_pa_lc_: a name the reach model splices, te_pa_lc_$MV$, would match every te_pa_lc_ definition)
+LC_PREFIX = "te_pa_local_"
+LC_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+LC_MODIFIERS_PREAMBLE = """\
+# Organizations' local branches (holding requests step 4, te_pa_lc_effects.txt): one state modifier a key,
+# te_pa_local_<key> (gen_private_actors.lc_keys), at strength 100 while its organization is Moderate or Militant: its
+# state's radicals from political movements lower and its movement's support there higher (private_actors_config.NUMBERS
+# lc_radicals, lc_support; § 9 decision 14). Applied from the state pulse with the local's strength over 100
+# (te_pa_gen_lc_refresh).
+"""
+
+
+def render_lc_modifiers(plan: Plan) -> str:
+    """te_pa_local_<key>: a local's state modifier, its movement's own support modifier checked registered."""
+    parts = [LC_MODIFIERS_PREAMBLE]
+    for m in lc_keys(plan):
+        support = MOVEMENT_SUPPORT.format(m)
+        if plan.registered and support not in plan.registered:
+            raise ValueError(f"{support} is not a registered modifier type: a local of {m} would support nothing")
+        parts.append(_block([
+            f"{LC_PREFIX}{m} = {{",
+            f"\ticon = {LC_ICON}",
+            f"\tstate_radicals_from_political_movements_mult = {_modifier_value(-cfg.NUMBERS['lc_radicals'])}",
+            f"\t{support} = {_modifier_value(cfg.NUMBERS['lc_support'])}",
+            "}",
+        ]))
+    return "\n".join(parts)
 
 
 def render_lc_triggers(plan: Plan) -> str:
@@ -5970,6 +6023,14 @@ def render_lc_triggers(plan: Plan) -> str:
     lines.append("te_pa_gen_lc_held_by = {")
     if keys:
         lines += ["\tOR = {", *(f"\t\tvar:te_pa_st_lc_{m}_by ?= scope:te_pa_lc_by" for m in keys), "\t}"]
+    else:
+        lines.append("\talways = no")
+    lines.append("}")
+    lines += [""] + _comment(
+        "Scope: a state. It holds a local of any key (the state pulse's test before its walk of the keys).")
+    lines.append("te_pa_gen_lc_any_here = {")
+    if keys:
+        lines += ["\tOR = {", *(f"\t\thas_variable = te_pa_st_lc_{m}_str" for m in keys), "\t}"]
     else:
         lines.append("\talways = no")
     lines.append("}")
