@@ -592,3 +592,26 @@ te_seabed_ai_lease_request_value_southern = {
 		}
 	}
 }
+
+# ============================================================================
+# Leases by length (play-test notes T1): the length term of the five
+# Lease <Basin> Seabed Claims articles' contextual_accept_score (pattern C,
+# te_treaty_length_ai_values.txt). A lease of more than five years weighs its
+# quantity by te_treaty_binding_period_quantity_factor (0 at five years, 1 at
+# fifteen), since the licences built on leased claims stay the lessee's.
+# The rates are per claim, at the full factor. They are first guesses beside
+# the inherent score's own: a claim asked beyond the spare costs 1, and a
+# spare claim pulls 0.2.
+#   give      the lessor's cost a claim: twice a spare claim's pull, so a
+#             fifteen-year lease of its spare costs the lessor more than the
+#             spare pulled
+#   take      the lessee's gain a claim: a quarter of the lessor's cost, as
+#             vanilla's money transfer weighs the receiver a quarter of the
+#             payer (1/100 against 1/25)
+#   take_max  the most the lessee's term adds, as vanilla's commitment term
+#             caps the receiver at 25
+# ============================================================================
+
+te_seabed_ai_lease_length_give = 0.4
+te_seabed_ai_lease_length_take = 0.1
+te_seabed_ai_lease_length_take_max = 25

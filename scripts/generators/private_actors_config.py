@@ -334,6 +334,16 @@ ORG_MIL_TERMS: tuple = (
     "base", "temper", "voice_ideo", "griev", "lockout", "activism", "enacting", "repress", "outrage", "hardship",
     "share", "demand", "recog", "deal", "favor", "posture", "defeat", "convict",
 )
+# An organization's holdings' ceiling terms (the play-test notes' U3), in the order of their lists te_pa_ct_terms_<h>
+# in common/scripted_effects/te_pa_strength_effects.txt § Ceiling terms: the strength step writes each on the record
+# as te_pa_ct_<h>_<t>, and the row copies it as te_pa_r_ct_<h>_<t>. A term added there is added here
+# (test_private_actors_ceiling_terms.py holds the two to each other).
+ORG_CEILING_TERMS: dict = {
+    "org": ("base", "posture", "protected", "assembly", "censorship", "outlawed", "assoc_free", "assoc_corp",
+            "assoc_strike", "assoc_banned", "recog", "stage", "held", "rivals"),
+    "cell": ("base", "posture", "mil", "police", "home", "stage", "held", "rivals"),
+    "arm": ("base", "posture", "mil", "police", "stage", "held"),
+}
 # The lasting set: the record fields a turn or quarter does not derive afresh. An unset field is removed from the
 # mirror, never copied, and a field the mirror lacks is removed from the record it restores, so the record comes back
 # as it was.
@@ -416,6 +426,9 @@ MA_DERIVED_FIELDS: tuple = (
     # at each quarter)
     "te_pa_mil", *(f"te_pa_ml_{t}" for t in ORG_MIL_TERMS),
     *(f"te_pa_{h}_{part}" for h in ("org", "cell", "arm") for part in ("ceil", "upk", "st", "price", "q0", "dy")),
+    # the play-test notes' U3: its holdings' ceiling terms, written with the ceiling by the strength step at each
+    # quarter (ORG_CEILING_TERMS)
+    *(f"te_pa_ct_{h}_{t}" for h, terms in ORG_CEILING_TERMS.items() for t in terms),
     # organizations (A2a): its goals' pressure, weight, score and chance this turn (te_pa_score_one's, for its goals,
     # § 10.6; slice C's Autonomy among them), and a campaign's staging, the firms' shared spender's (its sum wanted, open and secret parts, paid, units
     # and momentum; and its open money since its last turn, dropped at each turn, Donation Limits' year)

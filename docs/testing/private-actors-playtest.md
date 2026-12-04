@@ -3839,7 +3839,33 @@ organization of each built kind (set the stage from the console where a step nee
 592. **Off.** Oversight Off: no further inquiry opens on the organization; the one open runs its year, and its Inquiry
      opens again once that year is out.
 
-### The play-test notes of 2026-12-04: an organization's Demand may name any law of its cause (items 593 to 603; 2026-12-04)
+
+### The play-test notes of 2026-12-03: U3, a holding's ceiling and its terms (items 593 to 598; 2026-12-04)
+
+The owner's note: "Reason for holding ceiling is not shown - should have a breakdown". Each ceiling's hover now lists
+its terms in figures (`docs/systems/mod_systems/private_actors.md` § Strength, "The terms"). A plain build serves: a
+firm holding a press, a cartel and a laboratory, one with a concession abroad, and an organization holding its open
+body. A save from before this build shows "The ceiling's terms show from the holding's next quarter" until then.
+
+593. **The breakdown.** Hover a holding card's ceiling (the line on its strength bar, or "Ceiling" beside it): the
+     first term, then a line a term that isn't 0, each signed and named (Base 40, Favored +20 or Restrained −20, the
+     law in force by its name, its own readings), then **Ceiling** in bold. The lines add up to the ceiling, give or
+     take 1 where a term is a fraction (Market Power, Connections ÷ 5, militancy), since each prints whole.
+594. **Rivals and caps.** A press or a laboratory pressed by a rival shows "Rivals' pressure" negative, and the old
+     "Less its rivals' pressure" line is gone. A holding whose terms pass 100 or fall below 0 shows "Held between 0 and 100"
+     with what the bound took. A cartel outside the utilities under Regulated Utilities shows the cap's term and a
+     sentence giving the cap and how far a captured regulator lifts it.
+595. **A law changes.** Enact Censorship (or Protected Speech): at the press's next quarter its hover names the new law
+     and the ceiling moves by its term. The hover reads the last quarter, so it changes then, not on the day.
+596. **A concession.** On a firm's concessions card, hover a concession row's ceiling: Base, the posture, Legal Basis,
+     its home's interest in the region where it holds one, and the ceiling (at most `te_pa_cn_max`).
+597. **An organization's holdings.** On an organization's page, hover its open body (and its network or armed wing
+     where it holds them): under the holding's description, its ceiling's terms, ending in the ceiling; "Closed by its
+     stage" where its stage shuts the holding, the whole sum taken off. A holding it doesn't hold shows no list.
+598. **Secrets.** A captured regulator the state doesn't know, and an organization's network kept secret, show no
+     card and no list. Expose the regulator: its card's hover lists its terms after the next sync.
+
+### The play-test notes of 2026-12-04: an organization's Demand may name any law of its cause (items 615 to 625; 2026-12-04)
 
 The owner's rule (private_actors.md § Organizations, "The rule the identity bar serves, and laws"): a Demand may name a
 law of any group, citizenship, church and state, minority rights and language policy included, in either direction.
@@ -3853,12 +3879,12 @@ build serves: Austria at the start (Czech, Polish and other cultural minorities;
 country with a religious minority (the Ottoman Empire, Russia), the United States or Brazil (a slave revolt), and any
 country once a fascist or cultural majority movement passes 3% (set its support from the console if none does).
 
-593. **A cultural minority asks for wider rights.** In Austria at the start, a cultural minority's organization at
+615. **A cultural minority asks for wider rights.** In Austria at the start, a cultural minority's organization at
      Moderate, at its yearly turn: its aim reads "Its Demand (Indifference)", or a citizenship law broader than
      Subjecthood (Racialized, Assimilatory or Universal Citizenship), and its petition offers the pledge. Where its
      movement's first law is Cultural Citizenship, on Subjecthood's rung, it has no Demand that turn and takes another
      aim. Protection appears once the country can enact it.
-594. **Never narrower than the law in force (the breadth gate).** A cultural minority whose movement's ideology approves
+616. **Never narrower than the law in force (the breadth gate).** A cultural minority whose movement's ideology approves
      a narrower law than the one in force (Cultural or Racialized Citizenship in a country at Universal Citizenship,
      or Indifference under Protection): its organization has no Demand that turn. Its aim is another, its page shows
      no "Its Demand (...)" line and no petition names that law. In a country at Protection it may name Affirmative
@@ -3866,35 +3892,35 @@ country once a fascist or cultural majority movement passes 3% (set its support 
      what this checks is that `has_law` on each rung reads the country's law in force (`te_pa_gen_od_barred`'s
      `owner = { NOT = { OR = { has_law = ... } } }`), and that the engine's `most_desired_law` does not keep naming a
      barred law year after year while the movement wants something else it could have.
-595. **A supremacist organization asks for narrower rights.** A fascist or cultural majority organization at Moderate
+617. **A supremacist organization asks for narrower rights.** A fascist or cultural majority organization at Moderate
      or Militant: its Demand names a law on migration, Ancestral Citizenship, Violent Hostility, Ghettoization or
      another its ideology wants, never a citizenship or minority law broader than the one in force; a Grant pledges it,
      and an AI government grants it only where a governing group is above neutral on the law and none below.
-596. **A religious minority, and a law its country cannot enact.** A religious minority's organization asks for
+618. **A religious minority, and a law its country cannot enact.** A religious minority's organization asks for
      Devolved Administration, Feudal Contracts, a ministry of religion or Total Separation, never a caste law (the
      Hindu nationalists' may), Primogeniture or No Women's Rights (outside its cause). Where its movement's first law is
      one its country cannot enact (a law a technology has not unlocked), it has no Demand that turn: no "Its Demand"
      line, no Demand pressure (it takes another aim), and no petition. `te_pa_gen_od_open` gates the write at its turn
      and the pressure.
-597. **A slave revolt and the pro-slavery movement.** A slave revolt's organization asks for Slavery Banned; a
+619. **A slave revolt and the pro-slavery movement.** A slave revolt's organization asks for Slavery Banned; a
      pro-slavery organization for a slavery law (Slave Trade, Debt Slavery, Legacy Slavery).
-598. **Its foe.** A National organization with such a Demand that turns to Assassinate (Armed) aims at the leader of
+620. **Its foe.** A National organization with such a Demand that turns to Assassinate (Armed) aims at the leader of
      the governing group most against its law: for a minority's Universal Citizenship or Protection, a group that
      disapproves of it. (The paramilitary right aims at the Trade Unions or a left voice instead, whatever its Demand.)
-599. **The words.** Hover Its Demand on the page: the text reads as plain sentences, says a minority's organization asks
+621. **The words.** Hover Its Demand on the page: the text reads as plain sentences, says a minority's organization asks
      only for wider citizenship or minority rights and a paramilitary whose program ranks peoples only for narrower
      ones, and gives the order petition, then Campaign while Moderate, then Rally. The ledger line, the petition's
      alerts and its event name the law as Laws shows it.
-600. **The Union keeps to work and welfare.** A Union whose movement's first law is Universal Suffrage, a tax or an AI
+622. **The Union keeps to work and welfare.** A Union whose movement's first law is Universal Suffrage, a tax or an AI
      law has no Demand that turn; one whose first law is Workers' Protections, Compulsory Primary Schooling, a welfare
      law or an automation law names it.
-601. **Terms name the law.** An Underground or Armed organization with a Demand petitions for terms: the event reads
+623. **Terms name the law.** An Underground or Armed organization with a Demand petitions for terms: the event reads
      "an amnesty for its members, and our pledge to enact <the law>", and Grant's tooltip names the law. One with no
      Demand it could be pledged keeps the old text, and Grant's tooltip says it has no Demand to pledge.
-602. **A minority's Demand under Official Nationality.** In Russia (Official Nationality, Subjecthood's rung), a cultural
+624. **A minority's Demand under Official Nationality.** In Russia (Official Nationality, Subjecthood's rung), a cultural
      minority whose first law is Cultural Citizenship has no Demand; one whose first is Racialized Citizenship or
      broader names it.
-603. **How often a cause leaves no Demand.** An organization's Demand counts only in its type's law groups
+625. **How often a cause leaves no Demand.** An organization's Demand counts only in its type's law groups
      (`ORG_DEMAND_GROUPS`), and the engine gives one law, its movement's `most_desired_law`. Over a few decades of an
      observed game, note how many organizations of each kind show "Its Demand (...)" at some point. Watch for a type
      whose movement's first law sits outside its cause year after year (a religious minority's Primogeniture, a

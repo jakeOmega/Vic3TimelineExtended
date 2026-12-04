@@ -1130,7 +1130,7 @@ class PlaytestTest(unittest.TestCase):
     def test_the_demand_review_items_are_listed(self):
         # the review of 2026-12-04: the breadth gate, the open gate, the causes and the Terms text
         source = text("docs/testing/private-actors-playtest.md")
-        self.assertIn("(items 593 to 603; 2026-12-04)", source)
+        self.assertIn("(items 615 to 625; 2026-12-04)", source)
         for item, words in ((593, "Indifference"), (594, "breadth gate"), (596, "te_pa_gen_od_open"),
                             (600, "Universal Suffrage"), (601, "our pledge to enact"), (602, "Official Nationality"),
                             (603, "ORG_DEMAND_GROUPS")):

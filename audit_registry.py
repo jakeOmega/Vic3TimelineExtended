@@ -514,10 +514,12 @@ AUDITS: tuple[Audit, ...] = (
         "party scope in a block that does not bind it: `scope:source_country` / `scope:target_country` "
         "in `visible` / `possible` (use root and `scope:other_country`), or `scope:other_country` in "
         "`can_ratify` / `requirement_to_maintain` / `can_propose` (use source / target; first / "
-        "second on a mutual article).",
+        "second on a mutual article); or `scope:treaty` in the AI's `inherent_accept_score`, which has "
+        "no treaty (read it, the binding period included, in `contextual_accept_score`).",
         post_load=False,
         where="trailing on the flagged line, for a read in `visible`, `possible`, `can_ratify`, "
-              "`requirement_to_maintain` or `can_propose`; a read in `evaluation_chance` takes none",
+              "`requirement_to_maintain` or `can_propose`; a read in `evaluation_chance` or "
+              "`inherent_accept_score` takes none",
         tags=("treaty_scope",),
         report=None,
         note="Direct reads only: it does not open a scripted trigger or value the block calls.",

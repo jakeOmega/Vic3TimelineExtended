@@ -108,6 +108,15 @@ request_influence = {
 				add = { desc = "AI_CONCILIATORY_ATTITUDE" value = 5 }
 			}
 		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the petitioner (source) pays and is leaned on.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
 	}
 }
 
@@ -213,6 +222,15 @@ crisis_resolution = {
 				}
 			}
 		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its aid.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
 	}
 }
 
@@ -311,6 +329,15 @@ extend_influence = {
 					desc = "AI_FRIENDLY_ATTITUDE"
 					value = 20
 				}
+			}
+		}
+
+		# Treaty length, pattern A_target (te_treaty_length_ai_values.txt): the target is leaned on while the source pays, so the target commits.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = te_treaty_binding_period_target_commitment_acceptance
 			}
 		}
 	}
@@ -427,6 +454,15 @@ education_aid = {
 					desc = "AI_LOW_EDUCATION_INVESTMENT"
 					value = 15
 				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its aid.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
 			}
 		}
 	}
@@ -554,6 +590,15 @@ healthcare_aid = {
 				}
 			}
 		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its aid.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
 	}
 }
 
@@ -672,6 +717,15 @@ security_aid = {
 				}
 			}
 		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its aid.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
 	}
 }
 
@@ -779,6 +833,15 @@ development_assistance = {
 					desc = "AI_TARGET_TURMOIL"
 					value = 15
 				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its aid.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
 			}
 		}
 	}
@@ -894,6 +957,15 @@ science_aid = {
 					desc = "AI_LOW_TECH_SPREAD"
 					value = 15
 				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its aid.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
 			}
 		}
 	}
@@ -1047,6 +1119,15 @@ science_aid_2 = {
 				}
 			}
 		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its aid.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
 	}
 }
 
@@ -1165,6 +1246,15 @@ suppress_subject_liberty = {  # REVIEWED 2026-11-03 (involvement): the overlord 
 			if = {
 				limit = { scope:article.target_country = root has_attitude = { who = scope:article.source_country attitude = domineering } }
 				add = { desc = "AI_DOMINEERING_ATTITUDE" value = 15 }
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the subject (source) concedes.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
 			}
 		}
 	}
@@ -1411,6 +1501,15 @@ nuclear_disarmament = {  # REVIEWED 2026-11-03 (involvement): an imposed restric
 			if = {
 				limit = { scope:article.target_country = root scope:article.source_country = { has_variable = nd_bp_refused } }
 				add = { desc = "AI_HOSTILE_ATTITUDE" value = 25 }
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the conceding source is bound, as in vanilla's law commitment.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
 			}
 		}
 	}
@@ -1706,6 +1805,15 @@ nuclear_program_aid = {
 				}
 			}
 		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its aid.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
 	}
 }
 
@@ -1870,6 +1978,15 @@ intelligence_sharing_pact = {
 					desc = "AI_ANTAGONISTIC_ATTITUDE"
 					value = -75
 				}
+			}
+		}
+
+		# Treaty length, pattern B (te_treaty_length_ai_values.txt): both sides are bound, as in vanilla's alliance.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = te_treaty_binding_period_mutual_acceptance
 			}
 		}
 	}
@@ -2105,6 +2222,15 @@ joint_military_exercises = {
 				}
 			}
 		}
+
+		# Treaty length, pattern B (te_treaty_length_ai_values.txt): both sides are bound, as in vanilla's alliance.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = te_treaty_binding_period_mutual_acceptance
+			}
+		}
 	}
 }
 
@@ -2253,6 +2379,15 @@ join_united_nations = {  # REVIEWED 2026-11-03 (involvement): an imposed obligat
 			if = {
 				limit = { scope:article.source_country = root is_in_same_power_bloc = scope:article.target_country }
 				add = { desc = "AI_SAME_POWER_BLOC" value = 15 }
+			}
+		}
+
+		# Treaty length, pattern A_target (te_treaty_length_ai_values.txt): the target must join the United Nations while the treaty stands.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = te_treaty_binding_period_target_commitment_acceptance
 			}
 		}
 	}
@@ -2489,6 +2624,15 @@ nuclear_program_pause = {  # REVIEWED 2026-11-03 (involvement): an imposed restr
 						value = 15
 					}
 				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the conceding source is bound, as in vanilla's law commitment.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
 			}
 		}
 	}
