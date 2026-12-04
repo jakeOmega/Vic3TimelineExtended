@@ -1624,7 +1624,10 @@ month. A fleet in flight uses a month of supply each month too, so a long trip
 needs tenders. A fleet with no supply left loses 5% of its strength a month
 until it docks. It can still leave on a trip longer than its supply, and Fleet
 Destination shows that trip's weeks in red. Marines fill up at Earth only, as far as your
-Space Forces Personnel allow.
+Space Forces Personnel allow. A fleet that arrives
+where you hold a colony counts as contact for the colony's autonomy. When an
+enemy fleet sets out for a location where you hold a colony, you are warned
+with the weeks until it arrives and Space Command's forecast of the fight.
 
 A fleet carries the months of supply of its ships with the fewest (see the
 roles above), and tenders multiply them by 1 plus 6 times their share of its
@@ -1646,10 +1649,7 @@ A fleet of warships and siege ships alone (18 months) needs less: none for the
 Belt, about 14% for Jupiter and half for Saturn by chemical rocket. The fusion
 torch and antimatter reach anywhere in about a year or less, so a fleet needs
 no tenders for supply. A trip back home costs supply too, unless the fleet docks
-at a Spaceport of yours there. A fleet that arrives
-where you hold a colony counts as contact for the colony's autonomy. When an
-enemy fleet sets out for a location where you hold a colony, you are warned
-with the weeks until it arrives and Space Command's forecast of the fight.
+at a Spaceport of yours there.
 
 ### Battles in space
 
