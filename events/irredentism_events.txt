@@ -11,6 +11,9 @@
 # Event 2  "[Other] Demands Our Lands"   (target, follow-up to Event 1 option C)
 # Event 14 "A Demand on [Subject]"       (the target's overlord, in place of
 #          Event 2, when the target is another country's subject)
+# Event 15 "[Initiator] Moves Against [Subject]" (an overlord, when an
+#          irredentist opens a play against its subject; hidden Event 16 is
+#          its self-check)
 # Event 3  "An Opportunity for Union"    (unifier, peaceful proposal)
 # Event 4  "A Sister Nation Asks Us"     (target, follow-up to Event 3 option A)
 #
@@ -580,6 +583,146 @@ irredentism.14 = {
 		}
 		else = {
 			custom_tooltip = irredentism.14.lapsed_tt
+		}
+	}
+}
+
+# ============================================================================
+# Event 15: "[Initiator] Moves Against [Subject]"
+# Fires a day after an irredentist opens a diplomatic play against another
+# country's subject, on the subject's direct overlord
+# (irr_play_against_subject_on_started, te_irredentism_on_actions.txt). A
+# subject that conducts its own foreign affairs faces such a play alone, and
+# the play can carry Reunify the Nation, which annexes it whole; the overlord
+# otherwise hears of it by a feed item at most. The trigger passes only while
+# the overlord is outside every play, so the overlord of a subject without its
+# own foreign policy, which vanilla puts in the play, never gets it.
+#   A  STAND BY: the overlord joins the play on its subject's side
+#      (add_target_backers, as vanilla's Roman Republic events do), with the
+#      war that may follow. A once-a-game self-check (.16) reads it a day on.
+#   B  STAY OUT (default; what happened before): the subject answers alone,
+#      and the initiator's goodwill follows, as for an allowed cession (.14.a).
+# An AI overlord stands by mostly where it clearly outmatches the initiator;
+# the weights keep it close to vanilla, which leaves such plays to the subject.
+# Scopes as in .14: irr_unifier = the initiator, target_country = the subject;
+# irr_play = the play.
+# ============================================================================
+irredentism.15 = {
+	type = country_event
+	placement = root
+
+	event_image = { video = "unspecific_military_parade" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = irredentism.15.t
+	desc = irredentism.15.d
+	flavor = irredentism.15.f
+
+	duration = 3
+	is_popup = yes
+
+	trigger = { # REVIEWED 2026-12-04 (delayed_trigger): the hook sends this a day after the play opens; it should arrive only while the subject is still ours and in a play, and while we are in none (a subject without its own foreign policy has its overlord put in the play by vanilla), so the re-check at firing is the point
+		exists = scope:irr_play
+		exists = scope:irr_unifier
+		exists = scope:target_country
+		is_diplomatic_play_committed_participant = no
+		scope:target_country = {
+			is_direct_subject_of = root
+			is_diplomatic_play_committed_participant = yes
+		}
+	}
+
+	# --- Option A: Stand by the subject ---
+	option = {
+		name = irredentism.15.a
+		ai_chance = {
+			base = 0
+			# We clearly outmatch the initiator.
+			modifier = {
+				trigger = { irr_demander_army_ratio <= 0.5 }
+				add = 3
+			}
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:irr_unifier type = rivalry } }
+				add = 1
+			}
+			# A loyal subject is worth standing by.
+			modifier = {
+				trigger = { scope:target_country = { liberty_desire < 25 } }
+				add = 1
+			}
+		}
+		if = {
+			limit = { irr_subject_play_stands = yes }
+			custom_tooltip = irredentism.15.a.tt
+			scope:irr_play = {
+				add_target_backers = { root }
+			}
+			trigger_event = { id = irredentism.16 days = 1 }
+		}
+		else = {
+			custom_tooltip = irredentism.15.lapsed_tt
+		}
+	}
+
+	# --- Option B: Leave the subject to answer alone ---
+	option = {
+		name = irredentism.15.b
+		default_option = yes
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { irr_demander_army_ratio >= 2 }
+				add = 2
+			}
+			modifier = {
+				trigger = { scope:target_country = { liberty_desire >= 50 } }
+				add = 1
+			}
+		}
+		if = {
+			limit = { irr_subject_play_stands = yes }
+			custom_tooltip = irredentism.15.b.tt
+			change_relations = {
+				country = scope:irr_unifier
+				value = irr_overlord_allow_relations
+			}
+		}
+		else = {
+			custom_tooltip = irredentism.15.lapsed_tt
+		}
+	}
+}
+
+# ============================================================================
+# Event 16 (hidden): self-check of irredentism.15.a, once a game
+# A day after an overlord chose to stand by its subject, reads whether
+# add_target_backers put it in the play. Nobody has seen the effect take a
+# country with no interest in the play's region (vanilla uses it on a player
+# in the Roman Republic events). A play that ended in the day is excluded: the
+# subject is then in no play, and the check waits for the next case.
+# docs/testing/irredentism-playtest.md, Self-checks.
+# ============================================================================
+irredentism.16 = {
+	type = country_event
+	hidden = yes
+
+	trigger = { # REVIEWED 2026-12-04 (delayed_trigger): the check reads the state a day on by design; it runs only while the subject is still in a play, so a play that ended in the day cannot read as BROKEN
+		NOT = { has_global_variable = te_selfcheck_irr_overlord_backs_subject }
+		scope:target_country ?= { is_diplomatic_play_committed_participant = yes }
+	}
+
+	immediate = {
+		set_global_variable = te_selfcheck_irr_overlord_backs_subject
+		if = {
+			limit = { is_diplomatic_play_committed_participant = yes }
+			debug_log = "TE_SELF_CHECK OK irr_overlord_backs_subject overlord=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN irr_overlord_backs_subject overlord=[THIS.GetCountry.GetTagName] (add_target_backers did not put the overlord in its subject's play a day after irredentism.15.a: make option A say that the overlord must join from the play's panel, and drop the effect; docs/testing/irredentism-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }

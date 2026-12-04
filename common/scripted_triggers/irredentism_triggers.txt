@@ -140,6 +140,21 @@ irr_subject_demand_stands = {
 	scope:irr_demanded_state ?= { owner = scope:target_country }
 }
 
+# Country scope (ROOT = the overlord answering irredentism.15); reads
+# scope:irr_play, scope:irr_unifier and scope:target_country. The play against
+# the subject still runs when the overlord answers, up to three months after
+# the event arrived: the subject is still ROOT's and in a play, and ROOT in
+# none. Both of .15's options act only while it holds and lapse otherwise.
+irr_subject_play_stands = {
+	exists = scope:irr_play
+	exists = scope:irr_unifier
+	is_diplomatic_play_committed_participant = no
+	scope:target_country ?= {
+		is_direct_subject_of = ROOT
+		is_diplomatic_play_committed_participant = yes
+	}
+}
+
 # Country scope (ROOT only). Binary on/off gate: is the system active for
 # this country? Active iff ANY ideology driver is present (warlike or
 # peaceful flavor). Tilt (in irredentism_values.txt) determines AI bias

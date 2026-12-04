@@ -11,9 +11,13 @@ demands ended the country. Its overlord was never asked.
 
 Now a demand on another country's subject goes to the subject's overlord (irredentism.14),
 player and AI alike: allow the cession, or forbid it at a price (relations, the subject's
-liberty desire, and the demander's diplomatic play). These tests hold that routing, the
-event's answers and their guards, and the other paths that could take a third party's
-subject, each still closed. The system doc is docs/systems/mod_systems/irredentism.md.
+liberty desire, and the demander's diplomatic play). The saves can't tell that path from the
+other one that fits, a play carrying Reunify the Nation against a subject with its own foreign
+policy, which the subject faces alone; so an irredentist's play against another country's
+subject now asks the overlord whether to stand by it (irredentism.15). These tests hold both,
+and the other paths that could take a third party's subject, each still closed. The system
+doc is docs/systems/mod_systems/irredentism.md; in-game checks in
+docs/testing/irredentism-playtest.md.
 """
 import re
 import unittest
@@ -190,6 +194,80 @@ class TheOverlordsAnswer(unittest.TestCase):
         values = strip_comments(read("common/script_values/irredentism_values.txt"))
         self.assertRegex(values, r"(?m)^irr_overlord_allow_relations = \d+$")
         self.assertRegex(values, r"(?m)^irr_overlord_forbid_relations = -\d+$")
+
+
+class AnOverlordIsToldOfAPlayAgainstItsSubject(unittest.TestCase):
+    """The other way an irredentist takes a third party's subject: a play, which a subject with its own
+    foreign policy faces alone and which can carry Reunify the Nation (te_reunify_country, annexing
+    it whole). Vanilla tells the overlord by a feed item at most; irredentism.15 asks it."""
+
+    def setUp(self):
+        self.hook_file = strip_comments(read("common/on_actions/te_irredentism_on_actions.txt"))
+        self.hook = squeeze(block(self.hook_file, "irr_play_against_subject_on_started"))
+        self.event = block(EVENTS, "irredentism.15")
+        self.stand = option(self.event, "irredentism.15.a")
+        self.stay = option(self.event, "irredentism.15.b")
+
+    def test_the_hook_runs_when_a_play_opens(self):
+        self.assertIn("irr_play_against_subject_on_started",
+                      inner(block(self.hook_file, "on_diplomatic_play_started"), "on_actions = {"))
+
+    def test_only_an_irredentists_play_against_another_countrys_subject(self):
+        self.assertIn("scope:initiator = { has_technology_researched = decolonization }", self.hook)
+        self.assertIn("is_subject = yes NOT = { is_subject_of = scope:initiator }", self.hook)
+        self.assertIn("any_scope_state = { is_homeland_of_country_cultures = scope:initiator "
+                      "has_claim_by = scope:initiator }", self.hook)
+        # The same scope names as .14, so irr_demander_army_ratio reads the initiator.
+        for saved in ("save_scope_as = irr_play", "scope:initiator = { save_scope_as = irr_unifier }",
+                      "save_scope_as = target_country"):
+            self.assertIn(saved, self.hook)
+        self.assertIn("overlord = { trigger_event = { id = irredentism.15 days = 1 popup = yes } }", self.hook)
+
+    def test_it_reaches_an_overlord_outside_every_play(self):
+        # An overlord vanilla already put in the play (a subject without its own foreign policy) never gets it.
+        trigger = squeeze(inner(self.event, "\n\ttrigger = {"))
+        self.assertIn("is_diplomatic_play_committed_participant = no scope:target_country = { "
+                      "is_direct_subject_of = root is_diplomatic_play_committed_participant = yes }", trigger)
+        self.assertIn("is_popup = yes", self.event)
+
+    def test_standing_by_joins_the_play_on_the_subjects_side(self):
+        body = squeeze(self.stand)
+        self.assertIn("scope:irr_play = { add_target_backers = { root } }", body)
+        self.assertIn("trigger_event = { id = irredentism.16 days = 1 }", body)
+        self.assertNotIn("default_option", self.stand)
+
+    def test_staying_out_is_the_default_and_both_recheck_the_play(self):
+        self.assertIn("default_option = yes", self.stay)
+        self.assertIn("value = irr_overlord_allow_relations", squeeze(self.stay))
+        for body in (self.stand, self.stay):
+            body = squeeze(body)
+            self.assertIn("if = { limit = { irr_subject_play_stands = yes }", body)
+            self.assertIn("else = { custom_tooltip = irredentism.15.lapsed_tt }", body)
+        stands = squeeze(block(TRIGGERS, "irr_subject_play_stands"))
+        self.assertIn("scope:target_country ?= { is_direct_subject_of = ROOT "
+                      "is_diplomatic_play_committed_participant = yes }", stands)
+
+    def test_the_ai_weighs_strength_rivalry_and_loyalty_not_who_plays(self):
+        stand_ai = squeeze(inner(self.stand, "ai_chance = {"))
+        self.assertTrue(stand_ai.startswith("base = 0"))
+        self.assertIn("irr_demander_army_ratio <= 0.5", stand_ai)
+        self.assertIn("type = rivalry", stand_ai)
+        self.assertIn("liberty_desire < 25", stand_ai)
+        for text in (self.event, self.hook, block(TRIGGERS, "irr_subject_play_stands")):
+            self.assertNotRegex(text, r"\bis_(ai|player)\b")
+
+    def test_the_self_check_runs_once_a_game_and_only_while_the_play_runs(self):
+        check = squeeze(block(EVENTS, "irredentism.16"))
+        self.assertIn("hidden = yes", check)
+        self.assertIn("NOT = { has_global_variable = te_selfcheck_irr_overlord_backs_subject } "
+                      "scope:target_country ?= { is_diplomatic_play_committed_participant = yes }", check)
+        self.assertIn("TE_SELF_CHECK OK irr_overlord_backs_subject", check)
+        self.assertIn("TE_SELF_CHECK BROKEN irr_overlord_backs_subject", check)
+        self.assertIn("irr_overlord_backs_subject", (ROOT / "docs/testing/irredentism-playtest.md").read_text())
+
+    def test_text_exists(self):
+        for key in ("t", "d", "f", "a", "b", "a.tt", "b.tt", "lapsed_tt"):
+            self.assertIn(f"irredentism.15.{key}", KEYS)
 
 
 class OtherPathsStillSpareAThirdPartysSubject(unittest.TestCase):
