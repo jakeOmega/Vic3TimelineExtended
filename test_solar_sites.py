@@ -2497,8 +2497,15 @@ class FreeColoniesTest(unittest.TestCase):
                 self.assertIn(f"has_tag = {tag}", refresh)
                 self.assertIn(f"{add} = yes", refresh)
         for gate in ("covert_op_is_established = yes", "var:iw_funding_level >= 1", "te_covert_warfare_on = yes",
-                     "sr_cov_sabotage_pick = yes", "set_local_variable = { name = sr_cov_mult value = covert_op_effect_mult }"):
+                     "sr_cov_sabotage_pick = yes", "set_local_variable = { name = sr_cov_mult value = covert_op_applied_effect_mult }"):
             self.assertIn(gate, refresh)
+        # The priority upkeep is charged at until the next covert pulse, never the current one: a
+        # raise just before the refresh and a drop after must not buy a month's effect.
+        applied = _block(_strip(_raw("common", "script_values", "covert_warfare_script_values.txt")),
+                         "covert_op_applied_effect_mult")
+        self.assertIn("var:iw_priority_applied >= 3", applied)
+        self.assertNotIn("covert_op_priority_at_least", applied)
+        self.assertNotIn("var:iw_priority ", applied)
         # Last month's totals go first, on every country, so an operation that ended stops counting.
         self.assertLess(refresh.index("remove_variable = sr_cov_push_agitation"), refresh.index("every_in_list"))
         # Before the worlds' steps.

@@ -214,8 +214,9 @@ sr_hold_ig_refresh = {
 
 # Any scope: local_var:sr_aut_delta points of autonomy at a held world, within 0-100.
 # A gain needs people: a world under sr_free_colony_minimum (sr_site_peopled_<key>)
-# takes no autonomy from an incitement, a sabotage or a destroyed colony's
-# resentment, and only a cut (a charter, a garrison) applies there (owner, 2026-11-12).
+# takes no autonomy from a destroyed colony's resentment, and only a cut (a charter,
+# a garrison) applies there (owner, 2026-11-12). Incitement and sabotage are terms
+# of the world's pressure (sr_cov_colony_pushes_refresh), which the same rule zeroes.
 sr_site_aut_add_at = {
 	if = {
 		limit = {
@@ -431,11 +432,14 @@ sr_site_sabotage_at = {
 # count it, and the world's step takes the people (sr_site_sabotage_at). The
 # covert pulse no longer applies either. An operation counts while it is
 # established and its operator funds covert work, as the pulse's phase effects
-# did (covert_ops_apply_all_phase_effects). A stand-down or an exposure
-# destroys its container at once; one whose pact lapsed otherwise is reaped by
-# the operator's next sync (covert_op_sync), so it can count for a month at
-# most. covert_op_effect_mult reads the priority the pulse last applied
-# (iw_priority_applied).
+# did (covert_ops_apply_all_phase_effects). Its container goes when its pact
+# does: a stand-down, an exposure and a lapsed pact (auto_break_effect,
+# covert_op_end) each destroy it at once, so no pact check is needed here. The
+# multiplier is covert_op_applied_effect_mult, at the priority the covert pulse
+# last applied (iw_priority_applied), which upkeep is charged at until the next
+# pulse: the current priority would let a raise just before the 1st and a drop
+# after buy a month's effect for a few days' upkeep, should the covert entry's
+# pulse fall on another day.
 # Global scope.
 sr_cov_colony_pushes_refresh = {
 	every_country = {
@@ -472,7 +476,7 @@ sr_cov_colony_pushes_refresh = {
 					}
 					covert_op_is_established = yes
 				}
-				set_local_variable = { name = sr_cov_mult value = covert_op_effect_mult }
+				set_local_variable = { name = sr_cov_mult value = covert_op_applied_effect_mult }
 				if = {
 					limit = { has_tag = iw_op_incite_autonomy }
 					var:iw_target ?= {
