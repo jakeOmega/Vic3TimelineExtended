@@ -87,7 +87,8 @@ te_cm_monthly_on_action = {
 
 # No root scope: the global monthly pulse, once a month for the world. Every switched culture takes the fervor of
 # the culture it switched into (te_cmg_copy_fervor_all), so vanilla's reads of a merged-away culture's fervor read
-# the merged culture's, and a merged culture takes its switched core parts' traditions (te_cmg_carry_traditions).
+# the merged culture's, a merged culture takes its switched core parts' traditions (te_cmg_carry_traditions), and a
+# result's community in each state a conversion walk marked loses the new-community penalty (te_cm_lift_marked).
 # Nothing here reads ROOT. No rule gate: the pops it serves stay switched with the rule off.
 on_monthly_pulse = {
 	on_actions = { te_cm_fervor_on_action }
@@ -104,6 +105,12 @@ te_cm_fervor_on_action = {
 		te_cmg_carry_traditions = yes
 		# TEMPORARY self-check cm_definition_inject (the same file; delete with it).
 		te_cm_chk_definition_inject = yes
+		# TEMPORARY self-check cm_community_lift (the same file; delete with it). Reads the lift of 30 days ago before
+		# this month's.
+		te_cm_chk_lift = yes
+		# The communities the conversion walks marked since the last pulse lose the new-community penalty. Like the copy
+		# it serves pops that were converted already, so it has no rule gate either.
+		te_cm_lift_marked = yes
 	}
 }
 

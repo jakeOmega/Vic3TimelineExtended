@@ -503,7 +503,8 @@ class SwitchTest(unittest.TestCase):
         # hundred pops in a huge country can read 0 and would be left behind.
         self.assertIn(
             "every_country = { every_scope_pop = { limit = { culture = cu:$CULTURE$ } "
-            "change_pop_culture = { target = cu:$RESULT$ value = 1 } } }",
+            "change_pop_culture = { target = cu:$RESULT$ value = 1 } "
+            "state = { te_cm_mark_lift = { RESULT = $RESULT$ } } } }",
             self.body,
         )
         self.assertNotIn("culture_percent_country", self.body)
