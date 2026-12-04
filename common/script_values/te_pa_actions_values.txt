@@ -244,9 +244,10 @@ te_pa_case_strength_term = {
 }
 
 # Country scope. Its level of investment in the Ministry of Consumer Protection and in the Ministry of Labor, 0 without
-# the institution: the quoted call form the exposure chance reads the police and Home Affairs with
-# (te_pa_expose_state_value), which the AI probe's institution fields (its I1 line) read in game (run of 2026-11-28:
-# Great Britain's police at 5, its schools at 3). Only the self-checks court_cartel_ministry and court_labor_ministry
+# the institution: the quoted call form an organization's Home Affairs reads with (te_pa_org_home_affairs_level), and
+# the firms' exposure chance read the police and Home Affairs with until their carriers (2026-12-04), which the AI
+# probe's institution fields (its I1 line) read in game (run of 2026-11-28: Great Britain's police at 5, its schools
+# at 3). Only the self-checks court_cartel_ministry and court_labor_ministry
 # read them now (te_pa_debug_monthly), against the modifier sums the terms read; they were the terms' own reads until
 # the owner's script-only modifiers (2026-12-01), and are the fallback if a sum does not scale with the level.
 te_pa_consumer_ministry_level = {

@@ -326,7 +326,7 @@ That shows which cause carries each of the 15.
 
 **Step 2, change:**
 
-- [ ] **Hold by type, shared out.** For each building type t, a firm's count is min(its count of t, the market's
+- [x] **Hold by type, shared out.** For each building type t, a firm's count is min(its count of t, the market's
       levels of t); where the country's firms' counts of t together pass the market's levels of t, each is scaled by
       the market's levels over their sum, so firms sharing a type never hold more than the market between them. This
       is the owner's rule for cartels of 2026-12-02 ("strictly less than... the effect of a single firm formed from
@@ -334,11 +334,16 @@ That shows which cause carries each of the 15.
       `scripts/generators/gen_private_actors.py` (`te_pa_gen_own_levels` a type at a time, and a country cache of the
       per-type sums written before the firms' turns read it). Tests in `test_private_actors_power.py` with a
       two-firm model; the self-check `power_parts` gains `over_market` per type.
-- [ ] **If step 1 shows cause 2 carries firms** after the Hold fix, one of these, the owner's pick (§ Decisions,
+- [x] **If step 1 shows cause 2 carries firms** after the Hold fix, one of these, the owner's pick (§ Decisions,
       P-a): (a) Dominance eases once the firm holds what it can: its pressure × (1 − its cartel's strength over its
       ceiling) while it holds a cartel, so a cartel at its ceiling stops crowding out other goals; (b) a pressure for
       A Technical Lead at the frontier (keeping a lead: research by foreign firms in its sector), so a leader has a
       second want; (c) accept it: a hegemon's firms seek dominance.
+      *Measured 2026-12-04 (branch `pn-pa-hold`) on the 2020 Byzantium save: the Hold fix moves Hold by 0.03 at most
+      there and the other goals don't read 0 (A Friendly Law 50 to 60 for fourteen, 30 for the fifteenth). The owner
+      picked (a) on reading it ("they have achieved their goal so will attempt to improve their condition in other
+      ways") and asked for Hold to count only levels inside the market (#2289: "this would be good"), but not for
+      grouping by good. Both built on the same branch: projected on that save, nine of the fifteen stay on Dominance.*
 
 **Guide:** `03-economy.md` § Firms and their goals states Market Power's formula; update its Hold sentence.
 
