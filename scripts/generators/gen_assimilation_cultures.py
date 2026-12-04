@@ -27,6 +27,10 @@ Outputs, all rewritten only when their content changes (one UTF-8 BOM):
   pass saves. The first branch whose language trait the host has and whose first hybrid exists saves each of that
   language's hybrids as the temporary scope ``te_hc_t_<group>`` and sets the local variable ``te_hc_has_targets``
   to 1; otherwise nothing is set (a host off the roster, or a game begun before the hybrids existed).
+* ``common/scripted_triggers/00_a_te_hybrid_dress_triggers.txt``: ``te_hcg_is_hybrid`` and a bare copy of each
+  vanilla clothes trigger a hybrid answers differently, rewritten so a hybrid dresses like its language's
+  ``names_from`` (owner, 2026-12-04). Written by ``assimilation_cultures_dress.render`` from the snapshot's
+  ``lookup/scripted_triggers.json``; that module's docstring has the rule.
 * ``localization/english/te_hybrid_cultures_generated_l_english.yml``: each hybrid's name, spliced from vanilla's
   names for the language and the group (``$language_anglophone$ $heritage_group_african$``) or the roster's word
   where vanilla's is a linguist's (``Turkic $heritage_group_european$``); each minted heritage
@@ -55,6 +59,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import assimilation_cultures_config as cfg  # noqa: E402
+import assimilation_cultures_dress as dress  # noqa: E402
 import culture_merges_config as cm_cfg  # noqa: E402
 import gen_culture_merges as cm_gen  # noqa: E402
 from organize_loc import _render_loc_file, section_label  # noqa: E402
@@ -66,6 +71,7 @@ TRAITS_OUT = Path("common/discrimination_traits/te_hybrid_culture_traits.txt")
 STATIC_MODIFIERS_OUT = Path("common/static_modifiers/te_hybrid_culture_static_modifiers.txt")
 MODIFIER_TYPES_OUT = Path("common/modifier_type_definitions/te_hybrid_culture_modifier_types.txt")
 EFFECTS_OUT = Path("common/scripted_effects/te_hybrid_cultures_generated_effects.txt")
+DRESS_OUT = dress.DRESS_OUT
 LOC_OUT = Path("localization/english/te_hybrid_cultures_generated_l_english.yml")
 LOC_CATEGORY = "HYBRID_CULTURES_GENERATED"
 
@@ -176,7 +182,7 @@ def hybrid_fields(pair: cfg.Pair, cultures: dict, plan) -> dict:
         "language": cfg.LANGUAGE_PREFIX + pair.language.key,
         # The host language's (owner, 2026-12-04: a hybrid dresses like the culture it assimilated into). In
         # vanilla 1.15 graphics picks the map's unit models and route vehicles; a portrait's clothes follow the
-        # culture's heritage group (gfx/portraits/portrait_modifiers/01_clothes.txt), which this does not change.
+        # clothes triggers, which DRESS_OUT restates (assimilation_cultures_dress.py).
         "graphics": cm_gen.single(names, "graphics", names_who),
         "ethnicities": cm_gen.ethnicities(looks),
         "obsessions": [],
@@ -302,6 +308,7 @@ def plan_outputs(root: Path = ROOT) -> dict[Path, str]:
         STATIC_MODIFIERS_OUT: cm_gen.render_static_modifiers_for(keys, HEADER),
         MODIFIER_TYPES_OUT: cm_gen.render_modifier_types_for(keys, HEADER, STATIC_MODIFIERS_OUT.name),
         EFFECTS_OUT: render_effects(pairs, plan),
+        DRESS_OUT: dress.render(HEADER, dress.load_vanilla_triggers(root), dress.build_roster(cultures, plan)),
         LOC_OUT: render_loc(pairs),
     }
 
