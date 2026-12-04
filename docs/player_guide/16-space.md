@@ -457,7 +457,7 @@ Because the cost is counted in months, setbacks cost the same share of time on
 every milestone, whatever its goal or your pace; later milestones are harder
 only because their risk is higher. On Standard, setbacks add roughly a sixth to
 a milestone's time at 5% risk and two fifths at 10%. Safe roughly halves that.
-Ambitious loses about as much time as Standard, from a pace half again as fast.
+Ambitious loses about as much time as Standard, at a pace 50% faster.
 
 A setback never ends a milestone; it only costs time. Two things do: dropping
 below major power, or losing the production method or building the milestone
@@ -914,8 +914,8 @@ facilities, with the room added so far and the years to go at this month's
 pace, every colony's work on the world counted; the colony's page shows the
 same in its Terraformed tile.
 
-Each Habitat holds half of the colony's starting room, and 10 points more each
-with Nuclear Thermal Propulsion, Orbital Manufacturing, Advanced Nanofabrication,
+Each Habitat holds half of the colony's starting room, and another 10% of it
+with each of Nuclear Thermal Propulsion, Orbital Manufacturing, Advanced Nanofabrication,
 Space Colonization and Molecular Assemblers, whose tooltips list Habitat Room:
 with all five, a Habitat doubles the starting room, itself doubled by Space
 Colonization and Terraforming (see [Colony settlers](#colony-settlers)). A colony keeps the best
@@ -1348,7 +1348,7 @@ Autonomy view reads Held.
 |---|---|
 | Marines needed | One battalion for every 100,000 of its people. On the Moon and Mars your marines at all your colonies there hold every colony of yours there at 100 together |
 | Losses | Half a battalion a month for each point a month its terms exceed the 1 that settling takes off at 100: one that would settle at 120 costs a battalion about every ten months, one at 150 about every four |
-| At home | Every interest group that disapproves of Colonial Exploitation loses 2 approval for the first colony you hold, 1 more for each after and 5 at most, twice that if it strongly disapproves; each battalion lost adds radicals among its supporters. Protected Speech makes both half again as large, Censorship a quarter smaller and Outlawed Dissent half |
+| At home | Every interest group that disapproves of Colonial Exploitation loses 2 approval for the first colony you hold, 1 more for each after and 5 at most, twice that if it strongly disapproves; each battalion lost adds radicals among its supporters. Protected Speech makes both 50% larger, Censorship reduces them by a quarter and Outlawed Dissent halves them |
 | Its militia | Doesn't count for you against a seizure |
 
 When your marines there fall short, the colony declares itself free, and on the
@@ -1857,7 +1857,7 @@ Seize or Destroy button:
 
 | Choice | Needs | What follows | Price |
 |---|---|---|---|
-| Seize | More marines than half again the site's garrison and militia (a battalion for every 20,000 people, at least one). Each side's marines count 5% more for each staffed Training Ground level of its colonies, at most +25% | The site is occupied: it gives its holder nothing, counts as Colonies occupied in space in the war support breakdown, and goes back at the peace unless a Cede Colony article takes it. Its holder, or anyone at war with the occupier, frees it the same way, with more than half again the occupier's garrison | Marines as many as half the garrison and militia die taking it |
+| Seize | More marines than 1.5 times the site's garrison and militia (a battalion for every 20,000 people, at least one). Each side's marines count 5% more for each staffed Training Ground level of its colonies, at most +25% | The site is occupied: it gives its holder nothing, counts as Colonies occupied in space in the war support breakdown, and goes back at the peace unless a Cede Colony article takes it. Its holder, or anyone at war with the occupier, frees it the same way, with more than 1.5 times the occupier's garrison | A number of marines equal to half the garrison and militia die taking it |
 | Destroy | Three months closing in with more fire than its Defenses | The colony and everyone in it are lost, and the site lies ruined for 25 years | 20 infamy, 20 on your UN record of hostile acts in space, +10 autonomy at each of your colonies of 1,000 people or more and their resentment for ten years |
 
 A free colony can be attacked without a war: closing in costs 10 infamy at
@@ -1873,7 +1873,7 @@ On the Moon and Mars, where several sites share a world, a holder's colonies
 there defend one another:
 
 - **Marines.** Your marines at any of your colonies there are the garrison of
-  each, so seizing one takes more marines than half again all of them and the
+  each, so seizing one takes more marines than 1.5 times all of them and the
   colony's militia, and an enemy that seizes one kills them all. A garrison you order
   for one of them needs its two battalions anywhere on that world.
 - **Defenses.** Your Defenses at one colony fire at full strength on enemies
@@ -1999,14 +1999,14 @@ fleets' and its friends' strength times fire is at least the enemy's there, and 
 otherwise; it uses only those two stances. It turns Pursue on where that strength times fire is at least three
 times the enemy's, the forecast's Clear win, and off otherwise, and without a Space Command its fleets keep the stance and the Pursue they had. At war,
 once a month, an AI sends one fleet from a dock to the nearest enemy location
-within a year's flight, when the fleet is at least half again as strong as the
+within a year's flight, when the fleet is at least 1.5 times as strong as the
 enemy's fleets and its colonies' Defenses there and can fly home again or dock
 there. It closes in on the enemy colony with the most people and modules,
-to seize it when its marines outnumber half again the garrison and militia, and otherwise
+to seize it when its marines number more than 1.5 times the garrison and militia, and otherwise
 stands off to blockade. It comes home once the enemy's fleets there outmatch
 its own. At Earth, while no enemy fleet is there, the AI picks the enemy lunar
 colony with the most people and modules, and its strongest fleet there whose
-marines outnumber half again that colony's garrison and militia closes in on it. Its other
+marines number more than 1.5 times that colony's garrison and militia closes in on it. Its other
 fleets at Earth stay stationed. An AI never destroys a colony, never attacks a free one and never
 interdicts. With an enemy fleet at Earth, it launches its reserve once the part
 of it that it can crew and its fleets at Earth match the enemy's there. It
