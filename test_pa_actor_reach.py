@@ -489,6 +489,10 @@ WALKS = {
     "te_pa_can_undercut_but_money": {"any_company": ["own"]},
     "te_pa_cartels_rebuild": {"every_company": ["own"]},
     "te_pa_cut_rebuild": {"every_company": ["own"]},
+    # Hold by type (P1 of the 2026-12-03 play-test notes): the sums of the firms' counts by building type, which a
+    # movement actor, owning no buildings, has none of
+    "te_pa_hold_seed": {"every_company": ["own"]},
+    "te_pa_hold_sums_rebuild": {"every_company": ["own", "own"]},
     "te_pa_cc_check": {"any_company": ["own"], "random_company": ["own"]},
     "te_pa_ch_ai_keeps": {"any_company": ["own"]},
     "te_pa_ch_count_value": {"every_company": ["own"]},

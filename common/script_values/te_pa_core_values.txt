@@ -323,10 +323,10 @@ te_pa_share_value = {
 # Hold is its share of what its market consumes: its owned levels of its building types, from its headquarters (the
 # levels ladder when none is found), each type's held to the market's levels of it and shared out among the country's
 # firms that run it (P1 of the 2026-12-03 play-test notes), over every level of those types in its market, times one
-# minus the market's imports over its consumption of its main output. Reach is its freedom from the world price, the largest of three:
-# the tariff on its good, its market's share of the world's production of it, and its relative export advantage in
-# it. It replaces the share wherever the share stood for power over a market: Dominance's pressure, the cartel's
-# line, end and cap, the threshold notice, the AI government's target test, the ladder's strength and the antitrust
+# minus the market's imports over its consumption of its main output. Reach is its freedom from the world price, the
+# largest of three: the tariff on its good, its market's share of the world's production of it, and its relative
+# export advantage in it. It replaces the share wherever the share stood for power over a market: Dominance's
+# pressure, the cartel's line, end and cap, the threshold notice, the AI government's target test, the ladder's strength and the antitrust
 # laws' big and small firm. The firm's weight in the economy (te_pa_funds_level_share) is another reading.
 # ---------------------------------------------------------------------------
 
