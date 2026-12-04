@@ -31,6 +31,7 @@ FX = "common/scripted_effects/te_pa_favor_effects.txt"
 TR = "common/scripted_triggers/te_pa_favor_triggers.txt"
 VA = "common/script_values/te_pa_favor_values.txt"
 SGUIS = "common/scripted_guis/te_pa_sguis.txt"
+HTR = "common/scripted_triggers/te_pa_hreq_triggers.txt"
 CORE = "common/scripted_effects/te_pa_core_effects.txt"
 ABROAD = "common/scripted_effects/te_pa_abroad_effects.txt"
 DEBUG = "common/scripted_effects/te_pa_debug_effects.txt"
@@ -287,14 +288,17 @@ class StateCardTest(unittest.TestCase):
                                          "te_pa_ih_click } remove_variable = te_pa_ih_click"))
         self.assertIn("create_container = { tags = { te_pa_fv_inv } parent = scope:te_pa_fv_inv_st "
                       "save_scope_as = te_pa_ih_new }", open_)
-        self.assertIn("limit = { te_pa_fv_inv_could = yes }", open_)
+        # Invest Here is the list's kind 1 (P3's holdings on request are 2 to 5, te_pa_hreq_effects.txt)
+        self.assertIn("AND = { root = { var:te_pa_hr_k ?= 1 } te_pa_fv_inv_could = yes }", open_)
         clear = flat(block(FX, "te_pa_fv_inv_list_clear"))
         self.assertIn("every_in_list = { list = te_pa_ih_gone destroy_container = yes }", clear)
         rows = flat(block(FX, "te_pa_fv_inv_rows_clear"))
         self.assertLess(rows.index("add_to_temporary_list = te_pa_ih_gone"), rows.index("clear_variable_list"))
-        # the player's own states only; no per-frame walk of the firms (no is_valid on the list's button)
+        # Invest Here's own states (and since P3 the holding requests' states); no per-frame walk of the firms (no
+        # is_valid on the list's button)
         sgui = flat(block(SGUIS, "te_pa_fv_inv_list_sgui"))
-        self.assertIn("is_shown = { te_pa_fv_inv_list_shown = yes }", sgui)
+        self.assertIn("is_shown = { te_pa_hr_section_shown = yes }", sgui)
+        self.assertIn("te_pa_fv_inv_list_shown = yes", flat(block(HTR, "te_pa_hr_section_shown")))
         self.assertNotRegex(sgui, r"(?<!ai_)is_valid")
         self.assertIn("owner = root", flat(block(TR, "te_pa_fv_inv_list_shown")))
         self.assertIn("te_pa_fv_inv_on > 0", flat(block(TR, "te_pa_fv_inv_list_shown")))

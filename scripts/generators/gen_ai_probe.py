@@ -752,6 +752,14 @@ PA_LEDGER = {
     460: ("outcome", "counts a market opened to its output in its government's favor"),
     461: ("outcome", "counts a technology it wanted, now researched, in its government's favor"),
     462: ("outcome", "counts investment rights for its concession in its government's favor"),
+    # P3 (te_pa_hreq_effects.txt): holdings on request, the state's as Keep the Peace (249) is
+    463: ("state", "founds a company town at its government's request"),
+    464: ("state", "endows a foundation at its government's request"),
+    465: ("state", "founds a laboratory at its government's request"),
+    466: ("state", "agrees to open a concession at its government's request"),
+    467: ("state", "moves its company town at its government's request"),
+    468: ("state", "moves its foundation at its government's request"),
+    469: ("state", "moves its laboratory at its government's request"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

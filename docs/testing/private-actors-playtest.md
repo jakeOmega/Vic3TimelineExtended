@@ -138,8 +138,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_flight_abroad` (B2, § 4.3) | the first deed in a game whose victims with a destination number 1,000 or more (`mv`), read within the deed's effect after the moves | the victims fell by 2.5% or more of `mv` after the kills (`TE_SELF_CHECK OK org_flight_abroad … movable= fled= need=`): `move_partial_pop` moves a pop abroad | BROKEN: they fell by less | no flight, and D1 counts the deaths alone (the kin from the victims' cultures, no receiving country) |
 | `favor_market_goods` (P2 of the 2026-12-03 play-test notes, Favor's export market) | the first promise of no tariffs (`no_tariffs`) whose beneficiary is a country with firms, at that country's monthly pulse (`te_pa_fv_mk_selfcheck`, once a game) | every such article reads exactly one good (`input_goods = g:<good>` tried for every good, the generated `te_pa_gen_fv_mk_goods_n`; `articles`, `one`), so a promise of no tariffs on a firm's output pays and one on another good does not | some article reads no good (`none`: the read fails, and the route never pays for a promise of no tariffs) or more than one (`many`: it reads true for goods the article does not name, and would pay for the wrong good) | count a promise of no tariffs as trade privileges are counted, where the granting country's market imports the firm's output (`te_pa_fv_mk_article`'s third term, and `te_pa_fv_mk_meet`'s) |
 | `pa_ties_ranked` (playtest notes U1, 2026-12-04) | the first row sync of a firm the Politics section names as a group's largest patron (`te_pa_pv_f1`), giving half the group's patronage or more (`te_pa_pv_u1` 0.5) of a group whose multiplier is 0.1 or more, so its record is far above the floor a quarter's fade could take it under | `n` 1 or more: the Political Ties' `ordered_interest_group` reads the firm's records through `te_pa_gen_tie_pu` and `scope:te_pa_tie_firm` | `n` 0: the value reads nothing through the saved scope, and every firm's page says it gives no patronage | a generated `if` chain a group on the firm, writing each group's record onto the row and ranking there |
-
 | `od_movement_ideology` (the follow-up of 2026-12-04, items 626 to 630) | the first turn in a game of an organization whose type may hold more than one ideology (`te_pa_gen_od_ideology_several`: the cultural minority, the socialist, the fascist, the pro-slavery, absolutist, Carlist and Miguelist types) | `has_ideology` on the movement reads true for one of its type's ideologies and false for the labor ideology, which none of those types holds: `te_pa_gen_od_best` picks the Demand by the ideology the movement holds | none of its type's ideologies reads true, or the labor ideology does: `has_ideology` does not read a movement's ideology | built: the choice's last branch, the type's own ideology, so a cultural minority asks by its first pluralist ideology (the National Supremacy one) whatever its core; to drop the read, generate one branch a type |
+
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -4307,3 +4307,76 @@ exporting, one seeking A Technical Lead and one with a concession abroad on Corp
      48 from technologies, the latter only where the country researches what it names)
      (`private_actors.md` § Favor, "Every route, sized"). Under Free Trade and an antitrust law that forbids charters,
      check whether a firm now reaches the price of a middle request (20 to 40) within ten years.
+
+### The play-test notes of 2026-12-03: P3, holdings on request (items 675 to 690; 2026-12-04)
+
+The owner's notes P3: the government spends Favor to have a firm found a mild company town, a foundation or a
+laboratory in one of its states, or open a concession in a foreign state where our home holds a legal basis for it,
+priced by how far the state is from the firm's own choice (`docs/systems/mod_systems/private_actors.md` § Favor,
+"Holdings on request", and § The State Card, "Ask a Firm"; design `docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md`
+§ 3). A plain build serves: a country with a dozen firms and some Favor (the console's Favor or a save where firms
+hold 20 or more), one firm with a company town at its works, one with a foundation, one seeking A Technical Lead, and a
+concession abroad under investment rights.
+
+675. **The section on our own state.** Open one of our states. The state card's foot reads "Ask a Firm", with four
+     buttons: Invest, Company Town, Foundation, Laboratory (Invest only while that request is on). Click each: the
+     button grays while its list is open, one line under the buttons says what the kind does, and the list fills. "Close
+     the List" takes it away. Nothing shows for an observer.
+676. **The section on a foreign state.** Open a state of a country that granted us investment rights (or our subject,
+     or a power bloc member under the foreign investment principle at tier 3 or more). The card's foot shows "Ask a
+     Firm" with one button, Concession. A foreign state with no basis for any firm of ours shows no such section, and a
+     state at war with us shows none.
+677. **Who is listed.** Company Town lists only firms with a level of their building types in the state; Foundation and
+     Laboratory list every initialized firm of ours; Concession lists firms with a basis there whose building types (or
+     their resource) stand there or could be built there, not one that already has a concession there. Each line's
+     second row gives the figures the price reads (levels here and at its works; literacy here and the lowest; its
+     concessions on a basis against its limit) and matches the hover.
+678. **The button's hover.** Hover a line's "Ask Here". The hover shows the firm's Favor, any reason the button is
+     grayed (a town or foundation already in the state, its laboratory already there, no free concession slot,
+     retrenching, its Funds, its Favor, Command Economy), then the price term by term (base, the will line where the
+     firm would not choose this, the site line, the others), Grievance and the laws, and what it pays from its Funds.
+     Under Neocameralism the price halves. Read it aloud: plain sentences, the figures sensible.
+679. **A company town on request.** Ask a firm with no town for one in a state where it has buildings but not its works.
+     Its Favor falls by the price, its Funds by a year's welfare, and the state shows a mild company town of that firm
+     on its card at strength 10. Loyalists appear in that state; the firm's Standing rises. The home ledger reads
+     "<firm> founds a company town in <state> at its government's request, for N Favor".
+680. **The town's ceiling away from its works.** Over the next year, that town's ceiling hover shows no employment term
+     (it reads one only at the works), so its strength settles lower than a town at the works. Note whether that feels
+     like a fair cost of asking a town elsewhere, or whether the owner wants the term read where the town stands.
+681. **A move.** Ask a firm that keeps a town (best a harsh one) for one in another state. The button reads "Move It
+     Here" and the hover shows the move's 25% and, for a harsh town, 50% more. After the click the old state shows no
+     town at the next state pulse, the new one shows a mild town at half the old strength (never below 10), the firm
+     paid half a year's welfare, and the ledger reads "<firm> moves its company town to <state> ...". No line says the
+     old town ended.
+682. **A foundation on request.** Ask a firm with no foundation for one in a literate state, then another firm in our
+     least literate state without one: the second is cheaper. The state shows the foundation at strength 5, and the
+     state modifier appears at the next state pulse. A state with a foundation grays every firm's button with
+     "No firm keeps a foundation in this state".
+683. **A laboratory on request.** Ask a firm seeking A Technical Lead for a laboratory in a state away from its works:
+     the price is the base plus half the site term. Its modifier appears with the next quarter. Ask a firm that
+     closed one within five years: the hover adds the wait's 50%. Move a laboratory: the old one leaves no five years'
+     wait.
+684. **A concession on request.** On a foreign state with investment rights, ask a firm with a free slot there. Its
+     Favor and Funds fall, the state shows the concession, and both ledgers read the opening (120); ours adds
+     "<firm> agrees to open a concession in <state> at its government's request, for N Favor". A firm at its size's
+     limit is still listed, its price 50% higher for each concession at or over the limit.
+685. **The concession's site term.** For a firm whose own search has run (a concession or an ask in its history), the
+     site term is 0 in the kind of state its search would pick (where it has a regional headquarters or its own
+     buildings) and larger in a poorer one. A firm that never searched is weighed against a site with its own buildings.
+686. **Ask in What Our Firms Want.** On our own tab, each firm listed has an "Ask" button left of its arrow. Clicking
+     it opens the state of the firm's works and moves the camera there; the state card's Ask a Firm section is at the
+     foot. On another country's tab the button is not there.
+687. **Gates hold.** A firm retrenching, short of Funds or Favor has its button grayed with the reason. Under Command
+     Economy or Cooperative Ownership every holding request is grayed with the law named. A state that leaves our
+     country closes its open list at the next month; a foreign state that becomes ours closes its concession list.
+688. **An AI government asks.** In an observer run or a long AI game with the rule on, find a ledger line 464 ("endows a
+     foundation ... at its government's request", reason "a foundation for the least literate state") or 463 ("founds a
+     company town ...", reason "a mild company town for the state in the deepest turmoil"). Note how often, against
+     Invest Here's 245. An AI government asks at most one request a quarter and no holding request within a year of
+     its last.
+689. **The rule off and on.** Switch the Private Actors rule off with a list open: the section goes with the card.
+     Switch it on: the section is back and a new list can be made. A holding founded on request stays as any holding
+     does.
+690. **The exploit lens.** Try to stack: one town and one foundation a state, whoever's, so a second request for the
+     same state is grayed. Try to farm Favor: a request spends Favor and earns none. Try the posture: changing a firm's
+     posture changes no price. Note any way a player gets more than the price paid for.

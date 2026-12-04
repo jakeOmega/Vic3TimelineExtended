@@ -38,6 +38,8 @@ Two linked designs: **(1) requests**, Favor spent to have a firm found a holding
 
 **Where the plan's hypotheses differ from the files.** The foundation and the company town already keep their record on the state; only the laboratory does not, so (2)'s storage work is smaller than the plan implies. The press is national and takes no request. A foundation's own rule depends on the posture (lowest literacy only for a Favored firm), so its deviation is not a literacy distance alone (§ 3.3). A company town's own rule is the seat by the count of the firm's levels, not by its share of the state's levels; the share stays in the town's ceiling. The concession's ranking is the value `te_pa_cn_site_order` (the effect `te_pa_cn_site_weigh` calls it).
 
+**What moved since this section was written** (the builder, 2026-12-04, checked against the tree at #2373's head). #2352 fixed Hold. #2347 gave each holding's ceiling a hover listing its terms. #2369 made the concession cap a firm's size, `te_pa_cn_max_firm` = ceil(500 × its profit's share of world GDP), at least 1, and lets a large firm whose holdings at home are full diversify (`te_pa_dv_ready`), which the will term reads as wanting any holding. #2370 added per-firm Follow and Exempt and Political Ties. #2372 gave an organization's Demand within its cause. #2373 added Favor's three routes (ledger 460–462) and What Our Firms Want, whose `fw_actions` slot now holds the Ask button. The ledger codes of § 3.7 (258–262) became 463–469 (the free part of P2's block): 463–466 a new holding, 467–469 a move. Invest Here's section is at `gui/te_state_panel_widgets.gui` `te_state_pa_inv`, line numbers moved. The scripted-effect count is in the PR body.
+
 ## 3. Design (1): holdings on request
 
 ### 3.1 The requests
@@ -304,23 +306,23 @@ Each step is one PR.
 
 ## 9. Decisions for the owner
 
-| # | Question | Recommendation |
+| # | Question | The owner's answer, what was built, and the recommendation |
 |---|---|---|
-| 1 | Ship the requests first on today's one-of-each storage, or wait for several holdings a firm? | First (§ 5) |
-| 2 | The bases: town 15, foundation 15, laboratory 20, concession 25; the will term 0.5 | As listed |
-| 3 | Who pays the founding cost: the firm's own Funds, or the treasury tops up a shortfall? | The firm's Funds; grayed without them |
-| 4 | A moved holding keeps how much strength (until step 3 retires moves)? | Half, at least its starting strength |
-| 5 | A concession past the firm's cap on request: a price (+0.5 each) or a ban? | A price |
-| 6 | The legal basis abroad: a hard gate or a price? | A hard gate (the owner's rule of 2026-11-28) |
-| 7 | An AI government asks which holdings? | Foundations (literacy under 40%) and mild towns (turmoil 0.3 or more), at most once a year with Invest Here |
+| 1 | Ship the requests first on today's one-of-each storage, or wait for several holdings a firm? | **The owner, 2026-12-04:** "either - I would like both to be built soon, so whichever order minimizes total work" Built (1) first, on today's storage (Stage A), since (2)'s steps change the storage (1) reads and (1) is the smaller; (2) follows in § 8's order. (Recommended: First (§ 5)) |
+| 2 | The bases: town 15, foundation 15, laboratory 20, concession 25; the will term 0.5 | **The owner, 2026-12-04:** "I'd recommend lower for now - the price formula means you'll pay more than base if they didn't want to do it, and if they would consider doing it even if you didn't ask, it doesn't seem like a big favor" Built: town 10, foundation 10, laboratory 12, concession 15 (`te_pa_fv_h*_base`); the will term stays 0.5 (`te_pa_hr_will`). (Recommended: As listed) |
+| 3 | Who pays the founding cost: the firm's own Funds, or the treasury tops up a shortfall? | **The owner, 2026-12-04:** "as recommended" Built: the firm's Funds (`te_pa_hr_cost_<req>_value`, half for a move), the button grayed without them. (Recommended: The firm's Funds; grayed without them) |
+| 4 | A moved holding keeps how much strength (until step 3 retires moves)? | **The owner, 2026-12-04:** "doesn't matter much, we'll build the multiple version soon anyway" Built: half, at least the kind's starting strength (`te_pa_hr_move_keep` 0.5). (Recommended: Half, at least its starting strength) |
+| 5 | A concession past the firm's cap on request: a price (+0.5 each) or a ban? | **The owner, 2026-12-04:** "price" Built: +0.5 for each concession on a basis at or above the cap (`te_pa_hr_cn_over`). (Recommended: A price) |
+| 6 | The legal basis abroad: a hard gate or a price? | **The owner, 2026-12-04:** "hard gate" Built: the list holds only firms our home has a basis for (`te_pa_cn_basis_any` in `te_pa_hr_fits_hcn`), and the section shows on a foreign state only where our home holds one for some firm. (Recommended: A hard gate (the owner's rule of 2026-11-28)) |
+| 7 | An AI government asks which holdings? | **The owner, 2026-12-04:** "sounds good as recommended" Built: foundations (literacy under `te_pa_hr_ai_lit_line` 0.4) and mild towns (turmoil and radicals at `te_pa_wf_ai_unrest_line` 0.3), after Invest Here, with no request for a year (`te_pa_hr_ai`). (Recommended: Foundations (literacy under 40%) and mild towns (turmoil 0.3 or more), at most once a year with Invest Here) |
 | 8 | Size: a year's Funds income in 1836 pounds, or the share of the home's building levels (the plan's first idea for the concession cap)? One measure for both caps? | **Decided by the owner, 2026-12-04:** "this is hard - companies incomes span orders of magnitude over the course of a game. I'd lean towards income normalized by global GDP, as some other systems do (grand monument grandeur, for example)". Built in `pa-giants`: the size is the engine's company profit (the headquarters' `weekly_profit` and each regional headquarters', × 52) as a share of the world's GDP, read through the cached world factor, smoothed a third a reading (`te_pa_size`, § 4.2). Not Funds income: SAP's is £114 million a year against a profit of £4.33 billion, so Funds income would give it a share of 0.16% and a cap of 1, where the owner's examples need the profit |
 | 9 | Home holdings of each kind by band: 1, 2, 3, 4 at 8,000, 40,000 and 200,000 a year | **The concession cap decided by the owner, 2026-12-04:** "If there isn't a technical challenge, I would like the cap substantially higher for extremely wealthy firms. My ideal would be something like ~500 times profit as a fraction of global GDP, rounded up. At start, global GDP is ~400M. The largest company (by a decent margin) is the East India Company, with an annual profit of ~900k. So, they would get 2, every other starting company would get 1. But SAP in my game would get ~30." Built in `pa-giants`: `te_pa_cn_max_firm` = ceil(500 × the share), at least 1 (the East India Company 2 in July 1836, every other firm 1, SAP 31 in the owner's 2020 save). The home holdings' count by size is step 3's, still open: the recommendation is now the same share, not the bands above |
-| 10 | The span: each of n holdings of a kind costs × (1 + 0.5 (n − 1)) in points and upkeep | Yes |
-| 11 | Should a giant's holdings yield more, at a price scaled to its income? | No; count and span only (§ 4.3) |
-| 12 | Several laboratories: the strongest plus half of each other, up to 1.5 of one at full strength | Yes |
-| 13 | Locals on request for which organizations? | The Union and the Reform league; the others by their own verb only |
-| 14 | A local's yield: radicals from political movements −10% and its movement's support +10% in its state at full strength | Yes |
-| 15 | A harsh town moved or asked elsewhere becomes mild? | Yes; requests found mild towns only |
+| 10 | The span: each of n holdings of a kind costs × (1 + 0.5 (n − 1)) in points and upkeep | **The owner, 2026-12-04:** "perhaps, I may want to see in practice how that looks" For (2); the recommended span, a named value, to be shown in play before it is tuned. (Recommended: Yes) |
+| 11 | Should a giant's holdings yield more, at a price scaled to its income? | **The owner, 2026-12-04:** "hmm, maybe but probably not" For (2); the answer leans no: count and span only. (Recommended: No; count and span only (§ 4.3)) |
+| 12 | Several laboratories: the strongest plus half of each other, up to 1.5 of one at full strength | **The owner, 2026-12-04:** "sure" For (2), as recommended. (Recommended: Yes) |
+| 13 | Locals on request for which organizations? | **The owner, 2026-12-04:** "as recommended seems fine" For (2), as recommended. (Recommended: The Union and the Reform league; the others by their own verb only) |
+| 14 | A local's yield: radicals from political movements −10% and its movement's support +10% in its state at full strength | **The owner, 2026-12-04:** "maybe, or maybe double the movement strength bonus since it is local only" For (2): the simpler of the two forms is taken when it is built, the other named for the owner. (Recommended: Yes) |
+| 15 | A harsh town moved or asked elsewhere becomes mild? | **The owner, 2026-12-04:** "yes" Built: requests found mild towns only; a harsh town moved pays +0.5 more (`te_pa_hr_move_harsh`). (Recommended: Yes; requests found mild towns only) |
 
 ## 10. Left to the builder
 

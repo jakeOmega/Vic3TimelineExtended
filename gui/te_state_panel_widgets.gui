@@ -1190,9 +1190,11 @@ types te_state_panel_widget_types
 	### firm's concession in the player's state.
 	### pa4's Invest Here (te_pa_favor_effects.txt; design 2026-11-30 § 1)
 	### shows the card on the player's own state too, with or without a line,
-	### for its own section at the foot (te_state_pa_inv).
+	### for its own section at the foot (te_state_pa_inv); since P3 (holdings
+	### on request, te_pa_hreq_effects.txt) also on a foreign state where our
+	### home holds a legal basis for some firm (te_pa_hr_section_shown).
 	type te_state_pa_card = flowcontainer {
-		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End ) ) ) )]"
+		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( Not( GetMetaPlayer.IsObserver ), GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) ) )]"
 		direction = vertical
 		parentanchor = hcenter
 		margin_top = 10
@@ -1235,18 +1237,24 @@ types te_state_panel_widget_types
 		}
 	}
 
-	### pa4's Invest Here (te_pa_favor_effects.txt; design 2026-11-30 § 1;
-	### private_actors.md § Favor): on the player's own state, not to an
-	### observer, while the request is on. A line and its button, 270 + 4 +
-	### 236 = 510: "List the Firms" makes the list for this state at the click
-	### (which firms are listed is read then, not every frame), "Close the
-	### List" takes it away. The list's lines are script containers on the
-	### state's te_pa_st_ih_rows (te_pa_ih_firm, te_pa_ih_state), each a firm
-	### and its own button; an empty list says so. While the list is open each
-	### line's button reads its validity and its price (the firm can build
-	### here, the state's holdings) at most ten times a second.
+	### "Ask a Firm" (pa4's Invest Here, te_pa_favor_effects.txt, design
+	### 2026-11-30 § 1; and P3's holdings on request, te_pa_hreq_effects.txt,
+	### design 2026-12-04 § 3.7; private_actors.md § Favor and § The State
+	### Card). Not to an observer. On the player's own state four kinds, on a
+	### foreign state where our home holds a legal basis for some firm one
+	### (te_pa_hr_section_shown): each kind a visible button that lists our
+	### firms for it at the click (which firms are listed is read then, not
+	### every frame; the kind open is grayed, as the mod's other mode choices
+	### are), "Close the List" takes it away. A line saying what the open kind
+	### does, then the list: script containers on the state's
+	### te_pa_st_ih_rows (te_pa_ih_firm, te_pa_ih_state, te_pa_ih_kind and the
+	### figures its site term reads, stored at the click), each a firm and its
+	### own button; an empty list says so. While the list is open each line's
+	### button reads its validity and its price at most ten times a second.
+	### The title and Close: 270 + 4 + 236 = 510. The kinds: 124 + 4 + 124 + 4
+	### + 124 + 4 + 124 = 508.
 	type te_state_pa_inv = flowcontainer {
-		visible = "[And( And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End ) )]"
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)1' ) ).End ) )]"
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 4
@@ -1266,15 +1274,6 @@ types te_state_panel_widget_types
 				tooltip = "te_state_pa_inv_title_tt"
 			}
 			te_pa_action_button = {
-				visible = "[Not( State.MakeScope.Var('te_pa_st_ih_shown').IsSet )]"
-				datacontext = "[GetScriptedGui('te_pa_fv_inv_list_sgui')]"
-				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End )]"
-				tooltip = "te_state_pa_inv_list_tt"
-				blockoverride "action_text" {
-					text = "te_state_pa_inv_list"
-				}
-			}
-			te_pa_action_button = {
 				visible = "[State.MakeScope.Var('te_pa_st_ih_shown').IsSet]"
 				datacontext = "[GetScriptedGui('te_pa_fv_inv_unlist_sgui')]"
 				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End )]"
@@ -1284,6 +1283,74 @@ types te_state_panel_widget_types
 				}
 			}
 		}
+		### The kinds on our own state: Invest (while the request is on), Company
+		### Town, Foundation, Laboratory.
+		flowcontainer = {
+			visible = "[ObjectsEqual( State.GetOwner, GetPlayer.Self )]"
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 4
+
+			te_state_pa_kind_button = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_on'), '(CFixedPoint)0' )]"
+				enabled = "[Not( And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)1' ) ) )]"
+				onclick = "[GetScriptedGui('te_pa_fv_inv_list_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				tooltip = "te_state_pa_kind_inv_tt"
+				blockoverride "kind_text" {
+					text = "te_state_pa_kind_inv"
+				}
+			}
+			te_state_pa_kind_button = {
+				enabled = "[Not( And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)2' ) ) )]"
+				onclick = "[GetScriptedGui('te_pa_fv_inv_list_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				tooltip = "te_state_pa_kind_htown_tt"
+				blockoverride "kind_text" {
+					text = "te_state_pa_kind_htown"
+				}
+			}
+			te_state_pa_kind_button = {
+				enabled = "[Not( And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)3' ) ) )]"
+				onclick = "[GetScriptedGui('te_pa_fv_inv_list_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+				tooltip = "te_state_pa_kind_hfound_tt"
+				blockoverride "kind_text" {
+					text = "te_state_pa_kind_hfound"
+				}
+			}
+			te_state_pa_kind_button = {
+				enabled = "[Not( And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)4' ) ) )]"
+				onclick = "[GetScriptedGui('te_pa_fv_inv_list_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				tooltip = "te_state_pa_kind_hlab_tt"
+				blockoverride "kind_text" {
+					text = "te_state_pa_kind_hlab"
+				}
+			}
+		}
+		### The one kind on a foreign state: Concession.
+		flowcontainer = {
+			visible = "[Not( ObjectsEqual( State.GetOwner, GetPlayer.Self ) )]"
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 4
+
+			te_state_pa_kind_button = {
+				enabled = "[Not( And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)5' ) ) )]"
+				onclick = "[GetScriptedGui('te_pa_fv_inv_list_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+				tooltip = "te_state_pa_kind_hcn_tt"
+				blockoverride "kind_text" {
+					text = "te_state_pa_kind_hcn"
+				}
+			}
+		}
+		### What the open kind does, one line (two at most).
+		textbox = {
+			visible = "[State.MakeScope.Var('te_pa_st_ih_shown').IsSet]"
+			autoresize = yes
+			multiline = yes
+			maximumsize = { 510 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			text = "[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)2' ), 'te_state_pa_kind_htown_does', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)3' ), 'te_state_pa_kind_hfound_does', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)4' ), 'te_state_pa_kind_hlab_does', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)5' ), 'te_state_pa_kind_hcn_does', 'te_state_pa_kind_inv_does' ) ) ) )]"
+		}
 		textbox = {
 			visible = "[And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_ih_rows') ) )]"
 			autoresize = yes
@@ -1291,7 +1358,7 @@ types te_state_panel_widget_types
 			maximumsize = { 510 -1 }
 			align = left|nobaseline
 			using = te_pa_fontsize_row
-			text = "te_state_pa_inv_none"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)2' ), 'te_state_pa_hr_none_htown', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)5' ), 'te_state_pa_hr_none_hcn', SelectLocalization( GreaterThan_CFixedPoint( State.MakeScope.Var('te_pa_st_ih_kind').GetValue, '(CFixedPoint)1' ), 'te_state_pa_hr_none_home', 'te_state_pa_inv_none' ) ) )]"
 		}
 		### Each line's button reads its request's validity (the generated
 		### readings by firm type): the list updates ten times a second, not
@@ -1310,52 +1377,101 @@ types te_state_panel_widget_types
 		}
 	}
 
+	### A kind of request (te_state_pa_inv): 124 x 28, its label 116 at most
+	### ("Company Town", the longest, 12 x 8.5 x 1.1 = 112). The instance
+	### gives enabled (grayed while its list is open), onclick, tooltip and
+	### text.
+	type te_state_pa_kind_button = button {
+		using = default_button_action
+		size = { 124 28 }
+
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 116
+			using = te_pa_fontsize_row
+			block "kind_text" {}
+		}
+	}
+
 	### One firm of the list, its line the datacontext: the firm's icon
 	### (vanilla's company tooltip, a click to its panel), its name and its
-	### Favor, and the request's button, its price and its reasons on the
-	### hover (the request's own walk: the price reads the state as well).
-	### 28 + 6 + 236 + 4 + 236 = 510. A line whose firm is gone shows nothing.
+	### Favor, and the request's button (Invest Here's for kind 1, the
+	### holding request's for 2 to 5, its label "Move" where the firm holds
+	### that kind already), its price and its reasons on the hover (the
+	### request's own walk: the price reads the state as well). 28 + 6 + 236
+	### + 4 + 236 = 510. Under it, for kinds 2 to 5, the figures its site term
+	### reads, as the list stored them (indent 34, 476). A line whose firm is
+	### gone shows nothing.
 	type te_state_pa_inv_line = flowcontainer {
 		visible = "[ScriptContainer.MakeScope.Var('te_pa_ih_firm').GetCompany.IsValid]"
-		direction = horizontal
+		direction = vertical
 		ignoreinvisible = yes
 
-		widget = {
-			size = { 28 28 }
-			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ih_firm').GetCompany]"
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
 
-			button = {
+			widget = {
 				size = { 28 28 }
-				parentanchor = center
-				texture = "[Company.GetCompanyType.GetIcon]"
-				onclick = "[InformationPanelBar.OpenCompanyPanel( Company.Self )]"
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ih_firm').GetCompany]"
 
-				tooltipwidget = {
-					FancyTooltip_Company = {}
+				button = {
+					size = { 28 28 }
+					parentanchor = center
+					texture = "[Company.GetCompanyType.GetIcon]"
+					onclick = "[InformationPanelBar.OpenCompanyPanel( Company.Self )]"
+
+					tooltipwidget = {
+						FancyTooltip_Company = {}
+					}
+				}
+			}
+			widget = {
+				size = { 6 28 }
+			}
+			textbox = {
+				size = { 236 28 }
+				align = left|vcenter|nobaseline
+				using = te_pa_fontsize_row
+				elide = right
+				text = "te_state_pa_inv_firm"
+			}
+			widget = {
+				size = { 4 28 }
+			}
+			te_pa_action_button = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ih_kind'), '(CFixedPoint)1' ) )]"
+				datacontext = "[GetScriptedGui('te_pa_fv_inv_sgui')]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
+				tooltip = "te_pa_fv_inv_btn_tt"
+				blockoverride "action_text" {
+					text = "te_pa_fv_inv_btn"
+				}
+			}
+			te_pa_action_button = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ih_kind'), '(CFixedPoint)1' )]"
+				datacontext = "[GetScriptedGui('te_pa_hr_sgui')]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
+				tooltip = "te_pa_hr_btn_tt"
+				blockoverride "action_text" {
+					text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_hr_line_moves'), '(CFixedPoint)0' ), 'te_pa_hr_btn_move', 'te_pa_hr_btn_new' )]"
 				}
 			}
 		}
-		widget = {
-			size = { 6 28 }
-		}
 		textbox = {
-			size = { 236 28 }
-			align = left|vcenter|nobaseline
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ih_kind'), '(CFixedPoint)1' )]"
+			autoresize = yes
+			multiline = yes
+			maximumsize = { 476 -1 }
+			margin_left = 34
+			align = left|nobaseline
 			using = te_pa_fontsize_row
-			elide = right
-			text = "te_state_pa_inv_firm"
-		}
-		widget = {
-			size = { 4 28 }
-		}
-		te_pa_action_button = {
-			datacontext = "[GetScriptedGui('te_pa_fv_inv_sgui')]"
-			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
-			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
-			tooltip = "te_pa_fv_inv_btn_tt"
-			blockoverride "action_text" {
-				text = "te_pa_fv_inv_btn"
-			}
+			default_format = "#weak"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ih_kind'), '(CFixedPoint)3' ), 'te_state_pa_hr_fig_found', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ih_kind'), '(CFixedPoint)5' ), 'te_state_pa_hr_fig_cn', 'te_state_pa_hr_fig_works' ) )]"
 		}
 	}
 

@@ -1136,7 +1136,9 @@ The **What Our Firms Want** section of the Private Actors tab, under Standing
 Orders, lists each firm that wants one of these now: the law it is for, the
 legal basis it asks, the investment rights its concession lacks, the good it
 exports and the technology it seeks. Each line's tooltip names the action and
-what it pays, and a firm's Favors card shows the same lines.
+what it pays, and a firm's Favors card shows the same lines. A firm's Ask button
+there opens the state of its works, where the state card's Ask a Firm section
+asks it for a holding.
 
 You spend Favor on the Favors card of a firm's page. A firm with the Favor
 does what you ask; nothing is rolled. Each request's hover gives its price
@@ -1154,8 +1156,10 @@ hold:
 | Back This Law | Stands down, speeds the law now (unless a firm sped it this year) and puts a full spend of its campaign money behind it; grayed where none of the three would change anything | 15 for a law it is for, up to 60 for one it is strongly against or that threatens its cartel |
 | Back the Groups in Government | Spends its own campaign money for your side: political strength for the largest group in government, or momentum for the governing party during an election campaign. None of it goes to the treasury. Once a year | 15, twice that while the largest group in government is hostile to business |
 | Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under Corporatized Unions or Factory Councils, where no firm breaks strikes | 15; half again if its executive leans against paternalism, half again where your Labor Associations law lets strikes be broken openly, a quarter less where only in secret or a court bars it |
-| Invest Here | Asked from a state's own card, where List the Firms shows your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20; half again where the state has none of its buildings or the resources they need, half again under Laissez-Faire, a quarter less under Interventionism or Dirigiste Policy |
+| Invest Here | Asked from a state's own card, where Ask a Firm's Invest button lists your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20; half again where the state has none of its buildings or the resources they need, half again under Laissez-Faire, a quarter less under Interventionism or Dirigiste Policy |
 | Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor from a rival you can name. Grayed for a firm that could press no one now | 10, twice that while its goal is Dominance |
+| A company town, a foundation or a laboratory on request | Asked from a state's own card, where Ask a Firm lists your firms for each kind. The firm founds the holding there and pays the cost from its own Funds; a town is always mild and comes with a year's welfare for its workers there. A town needs some of the firm's buildings in the state, and a state holds one town and one foundation. A firm that already keeps one of that kind moves it: the old one ends, and the new one starts at half its strength | 10 for a town or a foundation, 12 for a laboratory. Each of these adds a share of that base: 50% if the firm would not found one now on its own; up to 100% the fewer of its buildings the state has against the state of its works (for a foundation, the smaller of that and how far the state's literacy is above your least literate state without one; for a laboratory, half of it); 50% outside an incorporated state; 25% for a move, and 50% more to give up a harsh town |
+| A concession on request | Asked from a foreign state's card, where your country holds a legal basis for the firm (investment rights, a subject, your power bloc, the open world, a frontier, or a Corporate Concessions article). The firm opens a concession there and pays the opening cost | 15. Each of these adds a share of that base: 50% if it would not open one now on its own; up to 100% the poorer the site against the best its own search has found; 50% where the state has none of the buildings it looks for; 50% for each concession on a legal basis at or over its size's limit |
 
 The money in Back This Law and Back the Groups in Government follows your
 Electoral Finance law, as a firm's own campaign money does: the part that would
@@ -1167,7 +1171,8 @@ the scandal is yours too: your legitimacy falls by 5 for five years, or 10 if
 you asked under Publicly Funded Elections, one scandal at a time; the hover
 warns of this beforehand. Under Command Economy or Cooperative Ownership your
 firms keep no money of their own, so Ease the Cartel, Back the Groups in
-Government, Keep the Peace, Invest Here and Leave Them Be are grayed (and a term
+Government, Keep the Peace, Invest Here, Leave Them Be and the holdings on
+request are grayed (and a term
 of Keep the Peace or Invest Here in force ends); Stand Down and Back This Law's
 stand-down and speed still work. An AI government asks at most once a quarter:
 it backs a law with the largest firm against it, eases a cartel whose good sells
@@ -1175,7 +1180,9 @@ a fifth over its base price, or backs its groups in a campaign, and asks for no
 secret money while its legitimacy is below 50. Rarely, a year after its last
 request, it asks the firm with the most Favor (45 or more) to invest in its
 capital; and before it sends troops to a state in turmoil it asks the largest
-employer there to keep the peace.
+employer there to keep the peace. With no request for a year, it may also ask a
+firm for a foundation in its least literate state, below 40% literacy, or for a
+mild company town in its state with the most turmoil.
 
 ### Politics at home
 

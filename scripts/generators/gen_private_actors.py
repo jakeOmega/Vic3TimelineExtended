@@ -2001,6 +2001,16 @@ def render_standing_values(plan: Plan) -> str:
         own.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company} }}"
                    f" var:te_pa_seat ?= {{ add = te_pa_gen_seat_levels_{s.company} }} }}")
     own.append("}")
+    # The holding requests (docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 3.3): the same per-type
+    # sums, read in the state a request names (scope:te_pa_fv_inv_st) in place of the seat.
+    here = ["# Scope: a company, scope:te_pa_fv_inv_st the state a holding request names. Its levels of its type's",
+            "# building types there (te_pa_gen_seat_levels_<type>), for the request's site term (te_pa_hreq_values.txt).",
+            "te_pa_gen_hr_levels_here = {", "\tvalue = 0"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        here.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company} }}"
+                    f" scope:te_pa_fv_inv_st ?= {{ add = te_pa_gen_seat_levels_{s.company} }} }}")
+    here.append("}")
     local = {s.output: s.output_local for s in plan.sectors if s.output}
     price = ["te_pa_gen_out_price_now = {", "\tvalue = 0"]
     for position, good in enumerate(sorted(local)):
@@ -2021,7 +2031,7 @@ def render_standing_values(plan: Plan) -> str:
         else:
             price.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {n} }} add = te_pa_gen_firm_price_{good} }}")
     price.append("}")
-    return STANDING_PREAMBLE + "\n".join(_block(part) for part in (own, price))
+    return STANDING_PREAMBLE + "\n".join(_block(part) for part in (own, here, price))
 
 
 def render_wage_walk(plan: Plan) -> str:

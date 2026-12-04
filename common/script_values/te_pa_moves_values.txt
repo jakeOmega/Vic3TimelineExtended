@@ -185,4 +185,6 @@ te_pa_ai_withhold_protection = 0
 #   245 the firm holding the most Favor, asked to invest at its capital a year after any other request (pa4's Invest
 #       Here; pa4's two codes follow its reserved ledger codes, so no other track's Favor reason can take them)
 #   246 the largest employer in a state in turmoil, asked to keep the peace before any other labor action (pa4)
+#   463 the state in the deepest turmoil, a firm asked to found a mild company town there (P3, te_pa_hreq_effects.txt)
+#   464 the least literate state, a firm asked to endow a foundation there (P3)
 # Later tasks add theirs from 23. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).

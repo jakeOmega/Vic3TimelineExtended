@@ -1,0 +1,419 @@
+﻿# Private Actors, holdings on request (docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 3;
+# docs/systems/mod_systems/private_actors.md § Favor, "Holdings on request"). For Favor, the government has a firm found
+# a holding in a state it names: a company town (mild), a foundation or a laboratory in one of our states, or a
+# concession in a foreign state where our home holds a legal basis for the firm. Priced by how far the state is from
+# the firm's own choice (te_pa_hreq_values.txt); gated by what is physical or legal (te_pa_hreq_triggers.txt). Asked
+# from the state card's "Ask a Firm" section (te_pa_fv_inv_list_open's kinds 2 to 5, te_pa_hr_sgui) or by an AI
+# government (te_pa_hr_ai). The firm pays the founding cost from its own Funds.
+#
+# While a firm holds one of each home holding (the storage of 2026-12-04), a request for a kind it holds moves it
+# (§ 3.4): the old one ends at once, with no line of its own and no five years' wait for a laboratory; the new one
+# starts at te_pa_hr_move_keep of the old strength, never below the kind's start; the firm pays te_pa_hr_move_cost of
+# the founding cost. Requests found mild towns only.
+#
+# On the firm, for one request only (dropped at its end): te_pa_hr_from (the strength a moved holding keeps, 0 for a
+# new one), te_pa_hr_moved (1: it moved one). On the firm for good:
+# te_pa_cn_best_ord (the best site order its last concession search found, te_pa_abroad_effects.txt; the concession's
+# price reads it). On a line of the state card's list (te_pa_fv_inv containers, te_pa_favor_effects.txt): te_pa_ih_kind
+# (1 Invest Here, 2 company town, 3 foundation, 4 laboratory, 5 concession) and the figures its site term reads, stored
+# when the list was made (te_pa_ih_here, _seat, _lit, _low, _cn_n, _cn_max: figures that describe). On the state:
+# te_pa_st_ih_kind, the kind its open list holds.
+#
+# Ledger verbs (P3 of the play-test notes of 2026-12-03; 463-469, the free part of P2's block 460-469), each a
+# predicate after the firm's name, in its home's ledger, sized by the Favor paid:
+#   463 founds a company town in <state> at its government's request
+#   464 endows a foundation in <state> at its government's request
+#   465 founds a laboratory in <state> at its government's request
+#   466 agrees to open a concession in <state> at its government's request (the opening's own line, 120, follows in
+#       both ledgers, sized by what it cost)
+#   467 moves its company town to <state> at its government's request
+#   468 moves its foundation to <state> at its government's request
+#   469 moves its laboratory to <state> at its government's request
+# Why codes (an AI government's reason, te_pa_why_<n>): 463 a mild town where turmoil runs high, 464 a foundation
+# where literacy is lowest.
+
+# ---------------------------------------------------------------------------
+# The request (country scope, ROOT the government; scope:te_pa_act_firm the firm and scope:te_pa_fv_inv_st the state:
+# the state card's button, te_pa_hr_sgui, or an AI government's quarter). REQ: htown, hfound, hlab or hcn; VERB its
+# ledger line, MOVE a move's (a concession never moves: its MOVE is its VERB). It pays its price first, as its button
+# showed it, then founds, then writes its line with the price as its size.
+# ---------------------------------------------------------------------------
+
+te_pa_hr_req = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		te_pa_hr_save_firm = yes
+		scope:te_pa_fv_inv_st ?= {
+			save_scope_as = te_pa_cn_bstate
+			owner ?= { save_scope_as = te_pa_cn_bhost }
+		}
+		te_pa_hr_terms_tt = { REQ = $REQ$ }
+		te_pa_fv_pay = { REQ = $REQ$ }
+		te_pa_hr_do_$REQ$ = yes
+		scope:te_pa_fv_inv_st ?= { save_scope_as = te_pa_l_target }
+		if = {
+			limit = { var:te_pa_hr_moved ?= 1 }
+			te_pa_fv_req_line = { VERB = $MOVE$ }
+		}
+		else = {
+			te_pa_fv_req_line = { VERB = $VERB$ }
+		}
+		te_pa_drop = { VAR = te_pa_hr_from }
+		te_pa_drop = { VAR = te_pa_hr_moved }
+		te_pa_row_sync = yes
+	}
+	# The state's card shows the new holding at once (its owner's lines: ours, or the host's for a concession).
+	scope:te_pa_fv_inv_st ?= {
+		owner ?= { te_pa_cards_refresh_click = yes }
+	}
+}
+
+# Company scope, the firm asked: saved under the names the price and the gates read (a helper of its own, so the saves
+# are a company's: scope:te_pa_act_firm may also be a movement's, and te_pa_cn_open writes on scope:te_pa_cn_firm).
+te_pa_hr_save_firm = {
+	save_scope_as = te_pa_fv_inv_firm
+	save_scope_as = te_pa_cn_firm
+}
+
+# Company scope (scope:te_pa_fv_inv_st). The price in words, a line a term that is not 0, the laws' part and the holds
+# last (te_pa_fv_cap_tt), then what the firm pays from its Funds.
+te_pa_hr_terms_tt = {
+	custom_tooltip = te_pa_hr_t_base_$REQ$_tt
+	if = {
+		limit = { te_pa_hr_wants_$REQ$ = no }
+		custom_tooltip = te_pa_hr_t_will_$REQ$_tt
+	}
+	te_pa_hr_terms_$REQ$ = yes
+	te_pa_fv_griev_tt = yes
+	te_pa_fv_cap_tt = { REQ = $REQ$ }
+	custom_tooltip = te_pa_hr_t_cost_$REQ$_tt
+}
+
+# The site and extra terms, kind by kind (company scope, scope:te_pa_fv_inv_st).
+te_pa_hr_terms_htown = {
+	if = {
+		limit = { te_pa_hr_works_measure > 0 }
+		custom_tooltip = te_pa_hr_t_works_htown_tt
+	}
+	if = {
+		limit = { scope:te_pa_fv_inv_st ?= { is_incorporated = no } }
+		custom_tooltip = te_pa_hr_t_uninc_tt
+	}
+	if = {
+		limit = { te_pa_v_town > 0 }
+		custom_tooltip = te_pa_hr_t_move_htown_tt
+		if = {
+			limit = { var:te_pa_town_harsh ?= 1 }
+			custom_tooltip = te_pa_hr_t_move_harsh_tt
+		}
+	}
+}
+te_pa_hr_terms_hfound = {
+	if = {
+		limit = { te_pa_hr_found_site > 0 }
+		custom_tooltip = te_pa_hr_t_site_hfound_tt
+	}
+	if = {
+		limit = { scope:te_pa_fv_inv_st ?= { is_incorporated = no } }
+		custom_tooltip = te_pa_hr_t_uninc_tt
+	}
+	if = {
+		limit = { te_pa_v_found > 0 }
+		custom_tooltip = te_pa_hr_t_move_hfound_tt
+	}
+}
+te_pa_hr_terms_hlab = {
+	if = {
+		limit = { te_pa_hr_lab_site > 0 }
+		custom_tooltip = te_pa_hr_t_site_hlab_tt
+	}
+	if = {
+		limit = { NOT = { te_pa_wait_over = { VAR = te_pa_lab_again } } }
+		custom_tooltip = te_pa_hr_t_lab_wait_tt
+	}
+	if = {
+		limit = { te_pa_v_lab > 0 }
+		custom_tooltip = te_pa_hr_t_move_hlab_tt
+	}
+}
+te_pa_hr_terms_hcn = {
+	if = {
+		limit = { te_pa_hr_cn_site > 0 }
+		custom_tooltip = te_pa_hr_t_site_hcn_tt
+	}
+	if = {
+		limit = { scope:te_pa_fv_inv_st ?= { te_pa_gen_cn_site_has = no } }
+		custom_tooltip = te_pa_hr_t_cn_bare_tt
+	}
+	if = {
+		limit = { te_pa_hr_cn_over_n > 0 }
+		custom_tooltip = te_pa_hr_t_cn_over_tt
+	}
+}
+
+# ---------------------------------------------------------------------------
+# What the firm does, kind by kind (company scope; scope:te_pa_home, scope:te_pa_fv_inv_st). Each pays first through
+# te_pa_spend_funds (the request's gate holds the Funds, so it always can), and only once paid ends a holding it moves
+# and founds the new one.
+# ---------------------------------------------------------------------------
+
+# A company town (mild): a year's welfare paid in the state (the welfare verb's cost, and its yield there: loyalists in
+# the state, Standing, vanilla's Strike entry eased, the Union's answer), and a mild town founded there.
+te_pa_hr_do_htown = {
+	custom_tooltip = {
+		text = te_pa_hr_does_htown_tt
+		set_variable = { name = te_pa_hr_from value = 0 }
+		te_pa_spend_funds = { AMOUNT = te_pa_hr_cost_htown_value USE = labor }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			if = {
+				limit = { te_pa_v_town > 0 }
+				set_variable = { name = te_pa_hr_from value = te_pa_hr_kept_town }
+				set_variable = { name = te_pa_hr_moved value = 1 }
+				# The old town ends at once: its state reads strength 0, so the state pulse takes its modifier off.
+				var:te_pa_town_state ?= { set_variable = { name = te_pa_st_town_str value = 0 } }
+				te_pa_town_drop = yes
+				te_pa_strength_drop = { H = town }
+			}
+			scope:te_pa_fv_inv_st = { add_loyalists_in_state = { value = te_pa_welfare_loyalists } }
+			te_pa_stand_set = { TO = te_pa_stand_after_welfare }
+			scope:te_pa_home = { te_pa_strike_ease = yes }
+			te_pa_org_hit = { WHAT = welfare }
+			set_variable = { name = te_pa_town value = te_pa_town_start }
+			if = {
+				limit = { var:te_pa_hr_from > te_pa_town_start }
+				set_variable = { name = te_pa_town value = var:te_pa_hr_from }
+			}
+			set_variable = { name = te_pa_town_state value = scope:te_pa_fv_inv_st }
+			te_pa_town_write_state = yes
+		}
+	}
+}
+
+# A foundation: the founding cost, and the foundation in the state.
+te_pa_hr_do_hfound = {
+	custom_tooltip = {
+		text = te_pa_hr_does_hfound_tt
+		set_variable = { name = te_pa_hr_from value = 0 }
+		te_pa_spend_funds = { AMOUNT = te_pa_hr_cost_hfound_value USE = found }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			if = {
+				limit = { te_pa_v_found > 0 }
+				set_variable = { name = te_pa_hr_from value = te_pa_hr_kept_found }
+				set_variable = { name = te_pa_hr_moved value = 1 }
+				# The old foundation ends at once: its state reads strength 0, so the state pulse takes its modifier
+				# off and drops the state from the index.
+				var:te_pa_found_state ?= { set_variable = { name = te_pa_st_found_str value = 0 } }
+				te_pa_drop = { VAR = te_pa_found }
+				te_pa_drop = { VAR = te_pa_found_state }
+				te_pa_strength_drop_figures = { H = found }
+			}
+			set_variable = { name = te_pa_found value = te_pa_found_start }
+			if = {
+				limit = { var:te_pa_hr_from > te_pa_found_start }
+				set_variable = { name = te_pa_found value = var:te_pa_hr_from }
+			}
+			set_variable = { name = te_pa_found_state value = scope:te_pa_fv_inv_st }
+			if = {
+				limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_found_states target = scope:te_pa_fv_inv_st } } }
+				add_to_global_variable_list = { name = te_pa_found_states target = scope:te_pa_fv_inv_st }
+			}
+			te_pa_found_write_state = yes
+		}
+	}
+}
+
+# A laboratory: the founding cost, and the laboratory in the state. Its modifier is the country's, one a firm type, so a
+# move keeps it on until the next quarter re-applies it at the new strength (the one refresh site, te_pa_lab_quarter);
+# a new one's comes with the next quarter, as a laboratory's own founding's does.
+te_pa_hr_do_hlab = {
+	custom_tooltip = {
+		text = te_pa_hr_does_hlab_tt
+		set_variable = { name = te_pa_hr_from value = 0 }
+		te_pa_spend_funds = { AMOUNT = te_pa_hr_cost_hlab_value USE = found }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			if = {
+				limit = { te_pa_v_lab > 0 }
+				set_variable = { name = te_pa_hr_from value = te_pa_hr_kept_lab }
+				set_variable = { name = te_pa_hr_moved value = 1 }
+				te_pa_strength_drop = { H = lab }
+			}
+			set_variable = { name = te_pa_lab value = te_pa_lab_start }
+			if = {
+				limit = { var:te_pa_hr_from > te_pa_lab_start }
+				set_variable = { name = te_pa_lab value = var:te_pa_hr_from }
+			}
+			set_variable = { name = te_pa_lab_state value = scope:te_pa_fv_inv_st }
+			set_variable = { name = te_pa_lab_mark value = 0 }
+		}
+	}
+}
+
+# A concession: its opening cost there with the site's soft caps, and the concession opened in the first free slot
+# (te_pa_cn_open: its own line, 120, in both ledgers; on a decentralized nation's state with the frontier basis, a
+# trading post). scope:te_pa_cn_firm and scope:te_pa_home are saved by te_pa_hr_req.
+te_pa_hr_do_hcn = {
+	custom_tooltip = {
+		text = te_pa_hr_does_hcn_tt
+		te_pa_spend_funds = { AMOUNT = te_pa_hr_cost_hcn_value USE = abroad }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			set_variable = { name = te_pa_cn_open_paid value = var:te_pa_spend_amt }
+			scope:te_pa_fv_inv_st = { te_pa_cn_open = yes }
+			remove_variable = te_pa_cn_open_paid
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The AI government (§ 3.6; country scope, an AI government's quarter, te_pa_fv_ai_quarter, after Invest Here and
+# inside its is_ai test). Rarely: only with no request this quarter and none for a year (te_pa_fv_ai_since, the wait
+# Invest Here keeps; a request here stamps it too), and only through the buttons' own effect and gates:
+#   1. Endow a Foundation Here in its incorporated state with the lowest literacy and no foundation, where that
+#      literacy is under te_pa_hr_ai_lit_line, from the firm with the most Favor among those at te_pa_fv_ai_inv_favor
+#      or more that can (why 464);
+#   2. else Found a Company Town Here in its incorporated state with the most turmoil, where turmoil and radicals
+#      average te_pa_wf_ai_unrest_line or more and no town stands, from the firm with the most of its building levels
+#      there among those that can, not one whose harsh town a Trade Unions government means to break (why 463).
+# It asks no laboratory and no concession. Nothing here reads is_ai: the quarter that calls it is the AI's.
+# ---------------------------------------------------------------------------
+
+te_pa_hr_ai = {
+	if = {
+		limit = {
+			NOT = { exists = scope:te_pa_act_firm }
+			te_pa_hr_on > 0
+			te_pa_fv_ai_since >= te_pa_fv_ai_calm_months
+			te_pa_private_ownership_ended = no
+		}
+		save_scope_as = te_pa_home
+		clear_saved_scope = te_pa_fv_inv_st
+		ordered_scope_state = {
+			limit = { te_pa_hr_ai_found_state = yes }
+			order_by = te_pa_hr_low_lit_order
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_fv_inv_st
+		}
+		if = {
+			limit = {
+				exists = scope:te_pa_fv_inv_st
+				any_company = {
+					save_temporary_scope_as = te_pa_fv_inv_firm
+					save_temporary_scope_as = te_pa_cn_firm
+					te_pa_v_fv >= te_pa_fv_ai_inv_favor
+					root = { te_pa_hr_ai_ok = { REQ = hfound } }
+				}
+			}
+			ordered_company = {
+				limit = {
+					save_temporary_scope_as = te_pa_fv_inv_firm
+					save_temporary_scope_as = te_pa_cn_firm
+					te_pa_v_fv >= te_pa_fv_ai_inv_favor
+					root = { te_pa_hr_ai_ok = { REQ = hfound } }
+				}
+				order_by = te_pa_v_fv
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_act_firm
+			}
+			scope:te_pa_act_firm ?= { set_variable = { name = te_pa_fv_why value = 464 } }
+			te_pa_hr_req = { REQ = hfound VERB = 464 MOVE = 468 }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_act_firm } }
+			clear_saved_scope = te_pa_fv_inv_st
+			ordered_scope_state = {
+				limit = { te_pa_hr_ai_town_state = yes }
+				order_by = te_pa_hr_st_unrest
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_fv_inv_st
+			}
+			if = {
+				limit = {
+					exists = scope:te_pa_fv_inv_st
+					any_company = {
+						save_temporary_scope_as = te_pa_fv_inv_firm
+						save_temporary_scope_as = te_pa_cn_firm
+						te_pa_hr_ai_town_firm = yes
+						root = { te_pa_hr_ai_ok = { REQ = htown } }
+					}
+				}
+				ordered_company = {
+					limit = {
+						save_temporary_scope_as = te_pa_fv_inv_firm
+						save_temporary_scope_as = te_pa_cn_firm
+						te_pa_hr_ai_town_firm = yes
+						root = { te_pa_hr_ai_ok = { REQ = htown } }
+					}
+					order_by = te_pa_hr_ai_town_order
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_act_firm
+				}
+				scope:te_pa_act_firm ?= { set_variable = { name = te_pa_fv_why value = 463 } }
+				te_pa_hr_req = { REQ = htown VERB = 463 MOVE = 467 }
+			}
+		}
+		if = {
+			limit = { exists = scope:te_pa_act_firm }
+			set_variable = { name = te_pa_ai_fv_last value = te_history_month_index }
+		}
+		clear_saved_scope = te_pa_fv_inv_st
+		clear_saved_scope = te_pa_fv_inv_firm
+		clear_saved_scope = te_pa_cn_firm
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The state card's list (te_pa_fv_inv_list_open, te_pa_favor_effects.txt), its kinds
+# ---------------------------------------------------------------------------
+
+# Country scope (ROOT the player), the list's click: the kind the button passed (scope:te_pa_hr_kind, a number the GUI
+# makes) onto te_pa_hr_k, for the walk; 1, Invest Here, where it passed none of the five.
+te_pa_hr_kind_read = {
+	set_variable = { name = te_pa_hr_k value = 1 }
+	if = {
+		limit = { scope:te_pa_hr_kind = 2 }
+		set_variable = { name = te_pa_hr_k value = 2 }
+	}
+	else_if = {
+		limit = { scope:te_pa_hr_kind = 3 }
+		set_variable = { name = te_pa_hr_k value = 3 }
+	}
+	else_if = {
+		limit = { scope:te_pa_hr_kind = 4 }
+		set_variable = { name = te_pa_hr_k value = 4 }
+	}
+	else_if = {
+		limit = { scope:te_pa_hr_kind = 5 }
+		set_variable = { name = te_pa_hr_k value = 5 }
+	}
+}
+
+# Container scope, a new line (scope:te_pa_act_firm its firm, scope:te_pa_fv_inv_st its state): the figures its kind's
+# site term reads, stored at the click. They describe the firm and the state as they were then; the price, a call to
+# action, reads live in the button's hover.
+te_pa_hr_line_figures = {
+	if = {
+		limit = { var:te_pa_ih_kind ?= 5 }
+		set_variable = { name = te_pa_ih_cn_n value = te_pa_hr_act_cn_n }
+		set_variable = { name = te_pa_ih_cn_max value = te_pa_hr_act_cn_max }
+	}
+	else_if = {
+		limit = {
+			has_variable = te_pa_ih_kind
+			var:te_pa_ih_kind > 1
+		}
+		set_variable = { name = te_pa_ih_here value = te_pa_hr_act_here }
+		set_variable = { name = te_pa_ih_seat value = te_pa_hr_act_seat }
+		if = {
+			limit = { var:te_pa_ih_kind ?= 3 }
+			set_variable = { name = te_pa_ih_lit value = te_pa_hr_act_lit_here }
+			set_variable = { name = te_pa_ih_low value = te_pa_hr_act_lit_low }
+		}
+	}
+}

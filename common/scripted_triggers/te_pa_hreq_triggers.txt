@@ -1,0 +1,313 @@
+﻿# Private Actors, holdings on request: the triggers (docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md
+# §§ 3.1, 3.5; private_actors.md § Favor, "Holdings on request"). The numbers are te_pa_hreq_values.txt's, the effects
+# te_pa_hreq_effects.txt's. A request's REQ is htown, hfound, hlab or hcn; the state card's list numbers them as kinds
+# 2 to 5 (1 is Invest Here).
+#
+# The readers save, before any of these: scope:te_pa_home our country (the government asking), scope:te_pa_fv_inv_st
+# the state, scope:te_pa_fv_inv_firm and scope:te_pa_cn_firm the firm, and for a foreign state scope:te_pa_cn_bstate
+# and scope:te_pa_cn_bhost (the state and its owner, which the legal bases read). te_pa_hr_line_scopes saves them from
+# a line of the list; the effects save them themselves.
+
+# ---------------------------------------------------------------------------
+# Its own rule (company scope): the firm would found this holding now, so the will term is 0. Its goal wants it, or it
+# is a large firm whose every holding at home is full and so diversifies (te_pa_dv_ready, P4).
+# ---------------------------------------------------------------------------
+
+te_pa_hr_wants_htown = {
+	OR = {
+		var:te_pa_goal ?= 6
+		te_pa_dv_ready = yes
+	}
+}
+te_pa_hr_wants_hfound = {
+	OR = {
+		te_pa_v_stand < te_pa_found_stand_line
+		te_pa_dv_ready = yes
+	}
+}
+te_pa_hr_wants_hlab = {
+	OR = {
+		var:te_pa_goal ?= 7
+		te_pa_dv_ready = yes
+	}
+}
+te_pa_hr_wants_hcn = {
+	OR = {
+		var:te_pa_goal ?= 1
+		var:te_pa_goal ?= 5
+		te_pa_dv_ready = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Where the section shows (country scope, ROOT the player; scope:te_pa_fv_inv_st the state the card shows)
+# ---------------------------------------------------------------------------
+
+# Our own state, the requests on.
+te_pa_hr_own_shown = {
+	te_pa_on = yes
+	te_pa_hr_on > 0
+	scope:te_pa_fv_inv_st ?= {
+		exists = owner
+		owner = root
+	}
+}
+
+# A foreign state where our home holds a legal basis for some firm of ours: the bases that hold for every firm of a
+# home (our subject, investment rights, our power bloc's rule, the open world, the frontier) or a Corporate
+# Concessions article from its owner to us naming any firm. Read every frame the state panel is open: a few country
+# tests, no walk of the firms (which firm may open there is read at the list's click).
+te_pa_hr_cn_shown = {
+	te_pa_on = yes
+	te_pa_hr_on > 0
+	save_temporary_scope_as = te_pa_home
+	scope:te_pa_fv_inv_st ?= {
+		save_temporary_scope_as = te_pa_cn_bstate
+		exists = owner
+		NOT = { owner = root }
+		owner = {
+			save_temporary_scope_as = te_pa_cn_bhost
+			NOT = { has_war_with = root }
+		}
+	}
+	OR = {
+		te_pa_cn_b_frontier = yes
+		AND = {
+			scope:te_pa_cn_bhost = {
+				NOT = { is_country_type = decentralized }
+				NOT = { te_pa_cn_host_closed = { HOME = root } }
+			}
+			OR = {
+				te_pa_cn_b_subject = yes
+				te_pa_cn_b_treaty = yes
+				te_pa_cn_b_bloc = yes
+				te_pa_cn_b_open = yes
+				scope:te_pa_cn_bhost = {
+					any_scope_treaty = {
+						any_scope_article = {
+							has_type = corporate_concessions
+							source_country = scope:te_pa_cn_bhost
+							target_country = root
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# The section (te_pa_fv_inv_list_sgui's is_shown): Invest Here's own state, or the holding requests' own or foreign one.
+te_pa_hr_section_shown = {
+	OR = {
+		te_pa_fv_inv_list_shown = yes
+		te_pa_hr_own_shown = yes
+		te_pa_hr_cn_shown = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Which firms a kind's list holds (country scope, ROOT the government; the scopes saved): the hard gates that are the
+# firm's own, physical or legal. The state's own gates (a town or a foundation already there, a free concession slot)
+# and the firm's money, Favor and retrenchment gray its button instead, with the reason (te_pa_hr_can_line).
+# ---------------------------------------------------------------------------
+
+te_pa_hr_fits = {
+	scope:te_pa_fv_inv_firm ?= {
+		has_variable = te_pa_init
+		has_variable = te_pa_g_type
+		owner = root
+	}
+	te_pa_hr_fits_$REQ$ = yes
+}
+
+# A company town: the state is ours, and it holds at least one level of the firm's building types (the town houses its
+# workers: the building that does the work).
+te_pa_hr_fits_htown = {
+	scope:te_pa_fv_inv_st ?= { owner ?= root }
+	scope:te_pa_fv_inv_firm ?= { te_pa_gen_hr_levels_here > 0 }
+}
+# A foundation or a laboratory: the state is ours.
+te_pa_hr_fits_hfound = {
+	scope:te_pa_fv_inv_st ?= { owner ?= root }
+}
+te_pa_hr_fits_hlab = {
+	scope:te_pa_fv_inv_st ?= { owner ?= root }
+}
+# A concession: another country's state, its owner not at war with us nor closed to our firms, a legal basis our home
+# holds there for this firm (Corporate Concessions read for it), not its own concession there already, and one of its
+# building types or the resource one stands on there, or one it could build there now (Invest Here's two readings).
+te_pa_hr_fits_hcn = {
+	scope:te_pa_fv_inv_st ?= {
+		exists = owner
+		NOT = { owner = root }
+		NOT = { owner = { has_war_with = root } }
+		NOT = { owner = { te_pa_cn_host_closed = { HOME = root } } }
+		NOT = { te_pa_cn_holds_firm = yes }
+		OR = {
+			te_pa_gen_fv_inv_holds = yes
+			te_pa_gen_fv_inv_could = yes
+		}
+	}
+	te_pa_cn_basis_any = yes
+}
+
+# ---------------------------------------------------------------------------
+# A line's button (country scope, ROOT the player; scope:te_pa_ih_line the line: te_pa_ih_firm, te_pa_ih_state,
+# te_pa_ih_kind). One custom_tooltip a condition, after the saves (te_pa_hr_line_scopes, as Invest Here's line saves its
+# firm and state bare before the reasons that read them). F9: where its firms keep no money, that is the one reason.
+# ---------------------------------------------------------------------------
+
+te_pa_hr_line_scopes = {
+	save_temporary_scope_as = te_pa_home
+	scope:te_pa_ih_line ?= {
+		var:te_pa_ih_firm ?= { te_pa_hr_firm_saved = yes }
+		var:te_pa_ih_state ?= {
+			save_temporary_scope_as = te_pa_fv_inv_st
+			save_temporary_scope_as = te_pa_cn_bstate
+			owner ?= { save_temporary_scope_as = te_pa_cn_bhost }
+		}
+	}
+}
+
+# Company scope, a line's firm: saved under the names the price and the gates read. A helper of its own, so the saves
+# are a company's (a line's firm field reads as any actor's; te_pa_cn_open writes on scope:te_pa_cn_firm).
+te_pa_hr_firm_saved = {
+	save_temporary_scope_as = te_pa_fv_inv_firm
+	save_temporary_scope_as = te_pa_cn_firm
+}
+
+te_pa_hr_can_line = {
+	te_pa_hr_line_scopes = yes
+	custom_tooltip = {
+		text = te_pa_posture_ours_tt
+		exists = scope:te_pa_fv_inv_firm
+		scope:te_pa_fv_inv_firm = {
+			has_variable = te_pa_init
+			owner = root
+		}
+	}
+	te_pa_fv_owned_ok = yes
+	trigger_if = {
+		limit = { te_pa_private_ownership_ended = no }
+		trigger_if = {
+			limit = { scope:te_pa_ih_line ?= { var:te_pa_ih_kind ?= 2 } }
+			te_pa_hr_can = { REQ = htown }
+		}
+		trigger_else_if = {
+			limit = { scope:te_pa_ih_line ?= { var:te_pa_ih_kind ?= 3 } }
+			te_pa_hr_can = { REQ = hfound }
+		}
+		trigger_else_if = {
+			limit = { scope:te_pa_ih_line ?= { var:te_pa_ih_kind ?= 4 } }
+			te_pa_hr_can = { REQ = hlab }
+		}
+		trigger_else_if = {
+			limit = { scope:te_pa_ih_line ?= { var:te_pa_ih_kind ?= 5 } }
+			te_pa_hr_can = { REQ = hcn }
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+}
+
+# Country scope, the scopes saved: every gate of REQ past the firm's ownership and the economic system law, a reason a
+# condition. An AI government's ask reads it too (te_pa_hr_ai_*).
+te_pa_hr_can = {
+	custom_tooltip = {
+		text = te_pa_hr_fits_$REQ$_tt
+		te_pa_hr_fits_$REQ$ = yes
+	}
+	te_pa_hr_state_ok_$REQ$ = yes
+	custom_tooltip = {
+		text = te_pa_hr_not_retrenching_tt
+		scope:te_pa_fv_inv_firm ?= { te_pa_retrenching = no }
+	}
+	custom_tooltip = {
+		text = te_pa_hr_funds_$REQ$_tt
+		scope:te_pa_fv_inv_firm ?= { te_pa_can_afford = { AMOUNT = te_pa_hr_cost_$REQ$_value } }
+	}
+	custom_tooltip = {
+		text = te_pa_fv_affords_tt
+		scope:te_pa_fv_inv_firm ?= { te_pa_fv_affords = { PRICE = te_pa_fv_price_$REQ$ } }
+	}
+}
+
+# The state's own gates, a reason each. One town and one foundation a state, whoever's (the state pulse applies one
+# record of each; the guard against stacking, § 3.8). A laboratory: not its own there already (laboratories may share a
+# state, their yield being the country's). A concession: a free slot.
+te_pa_hr_state_ok_htown = {
+	custom_tooltip = {
+		text = te_pa_hr_town_free_tt
+		scope:te_pa_fv_inv_st ?= { NOT = { has_variable = te_pa_st_town_str } }
+	}
+}
+te_pa_hr_state_ok_hfound = {
+	custom_tooltip = {
+		text = te_pa_hr_found_free_tt
+		scope:te_pa_fv_inv_st ?= { NOT = { has_variable = te_pa_st_found_str } }
+	}
+}
+te_pa_hr_state_ok_hlab = {
+	custom_tooltip = {
+		text = te_pa_hr_lab_elsewhere_tt
+		scope:te_pa_fv_inv_firm ?= {
+			NOT = {
+				AND = {
+					te_pa_v_lab > 0
+					var:te_pa_lab_state ?= scope:te_pa_fv_inv_st
+				}
+			}
+		}
+	}
+}
+te_pa_hr_state_ok_hcn = {
+	custom_tooltip = {
+		text = te_pa_hr_cn_slot_tt
+		scope:te_pa_fv_inv_st ?= { te_pa_cn_free_slot = yes }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The AI government (§ 3.6; country scope, the scopes saved: te_pa_hr_ai_quarter)
+# ---------------------------------------------------------------------------
+
+# A firm it may ask for REQ in the saved state: the list's gates and the button's, and the Favor for the price.
+te_pa_hr_ai_ok = {
+	te_pa_private_ownership_ended = no
+	te_pa_hr_fits = { REQ = $REQ$ }
+	te_pa_hr_can = { REQ = $REQ$ }
+}
+
+# A state a foundation is asked for: incorporated, ours, no foundation, its literacy under the line.
+te_pa_hr_ai_found_state = {
+	is_incorporated = yes
+	NOT = { has_variable = te_pa_st_found_str }
+	literacy_rate < te_pa_hr_ai_lit_line
+}
+
+# A state a town is asked for: incorporated, no town, its turmoil and radicals at the labor action's line.
+te_pa_hr_ai_town_state = {
+	is_incorporated = yes
+	NOT = { has_variable = te_pa_st_town_str }
+	te_pa_hr_st_unrest >= te_pa_wf_ai_unrest_line
+}
+
+# A firm a town is asked of: not one whose harsh town a Trade Unions government means to break (asking it to found a
+# mild town would move that town, which the government means to break instead).
+te_pa_hr_ai_town_firm = {
+	te_pa_wf_ai_breaks = no
+}
+
+# State scope (ROOT the country whose list it is), the monthly pulse (te_pa_fv_inv_list_monthly): the list open on this
+# state still belongs here. A concession's list (kind 5) on another country's state; any other kind's on its own.
+te_pa_hr_list_holds = {
+	exists = owner
+	trigger_if = {
+		limit = { var:te_pa_st_ih_kind ?= 5 }
+		NOT = { owner = root }
+	}
+	trigger_else = {
+		owner = root
+	}
+}

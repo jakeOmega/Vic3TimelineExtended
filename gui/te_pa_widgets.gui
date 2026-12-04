@@ -7733,8 +7733,11 @@ blockoverride "link_own" {
 	}
 
 	### A firm's name line in the block: its name (380, two lines at most), and
-	### at its right the firm's controls ("fw_actions", 96): its arrow to its
-	### page now, beside which a request on the firm can go.
+	### at its right the firm's controls ("fw_actions", 96): "Ask" (P3's
+	### holdings on request, 68 x 24, te_pa_hreq_effects.txt: it opens the
+	### state of the firm's works, whose card's "Ask a Firm" section asks it
+	### for a holding there at its lowest price, and from which any of our
+	### states is a click away) and its arrow to its page.
 	type te_pa_fw_firm_line = widget {
 		size = { 480 26 }
 
@@ -7762,6 +7765,26 @@ blockoverride "link_own" {
 			spacing = 4
 
 			block "fw_actions" {
+				button = {
+					using = default_button_action
+					size = { 68 24 }
+					parentanchor = vcenter
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState]"
+					visible = "[And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), State.IsValid )]"
+					tooltip = "te_pa_fw_ask_works_tt"
+					onclick = "[GetVariableSystem.Clear('te_popup')]"
+					onclick = "[InformationPanelBar.OpenStatePanel( State.AccessSelf )]"
+					onclick = "[State.ZoomToCapital]"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 60
+						using = te_pa_fontsize_row
+						text = "te_pa_fw_ask_works"
+					}
+				}
 				te_pa_firm_link = {
 					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
 					blockoverride "link_own" {
