@@ -4360,7 +4360,9 @@ concession abroad under investment rights.
      the town's state" with the firm's share of that state's building levels (the full 20 at half of them or more), so
      a town where the firm employs little settles lower than one at the works. A town at its works shows the same term
      as before this change. The hover's note names the state where the town stands.
-681. **A move.** Ask a firm that keeps a town (best a harsh one) for one in another state. The button reads "Move It
+681. **A move.** (Retired in step 3, `pn-pa-holdings3`: a request now founds one more beside those held, item 727;
+     skip this item on that build.) Ask a firm that keeps a town (best a harsh one) for one in another state. The
+     button reads "Move It
      Here" and the hover shows the move's 25% and, for a harsh town, 50% more. After the click the old state shows no
      town at the next state pulse, the new one shows a mild town at half the old strength (never below 10), the firm
      paid half a year's welfare, and the ledger reads "<firm> moves its company town to <state> ...". No line says the
@@ -4391,7 +4393,8 @@ concession abroad under investment rights.
      foundation ... at its government's request", reason "a foundation for the least literate state") or 463 ("founds a
      company town ...", reason "a mild company town for the state in the deepest turmoil"). Note how often, against
      Invest Here's 245. An AI government asks at most one request a quarter and no holding request within a year of
-     its last. It asks only a firm with none of that kind, so no AI line reads a move (467, 468); a town only of a firm
+     its last. It asks only a firm with none of that kind (step 3: under its cap of the kind by size), so no AI line
+     reads a move (467, 468); a town only of a firm
      with Paternalism 0 or more or one barred from breaking strikes (law, court, Keep the Peace).
 689. **The rule off and on.** Switch the Private Actors rule off with a list open: the section goes with the card.
      Switch it on: the section is back and a new list can be made. A holding founded on request stays as any holding
