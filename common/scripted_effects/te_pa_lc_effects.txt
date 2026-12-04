@@ -65,10 +65,12 @@ te_pa_lc_quarter_mv = {
 	}
 }
 
-# Its count of locals (te_pa_lc_n): the states of its country's index holding one of its locals there still.
+# Its count of locals (te_pa_lc_n): the states of its country's index holding one of its locals there still; and of
+# those still building (te_pa_lc_open_n, its own verb's fill rule).
 te_pa_lc_count = {
 	save_scope_as = te_pa_lc_mv
 	set_variable = { name = te_pa_lc_n value = 0 }
+	set_variable = { name = te_pa_lc_open_n value = 0 }
 	scope:te_pa_home ?= {
 		if = {
 			limit = { has_variable_list = te_pa_lc_states }
@@ -76,6 +78,10 @@ te_pa_lc_count = {
 				variable = te_pa_lc_states
 				limit = { te_pa_lc_ours = { MV = $MV$ } }
 				scope:te_pa_lc_mv = { change_variable = { name = te_pa_lc_n add = 1 } }
+				if = {
+					limit = { te_pa_lc_building = { MV = $MV$ } }
+					scope:te_pa_lc_mv = { change_variable = { name = te_pa_lc_open_n add = 1 } }
+				}
 			}
 		}
 	}
@@ -106,12 +112,13 @@ te_pa_lc_walk = {
 	}
 }
 
-# One local's quarter: loaded, stepped, then saved or, at 0, ended.
+# One local's quarter: loaded, stepped, then saved or, at 0, ended (its line, 471).
 te_pa_lc_step_one = {
 	te_pa_lc_load = { MV = $MV$ }
 	te_pa_strength_step = { H = lc }
 	if = {
 		limit = { te_pa_v_lc <= 0 }
+		te_pa_lc_line = { VERB = 471 }
 		scope:te_pa_lc_st = { te_pa_lc_end = { MV = $MV$ } }
 	}
 	else = {
@@ -463,4 +470,116 @@ te_pa_lc_rv_fade_one = {
 			}
 		}
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Its own verb (§ 4.6, "Its own verb"): at its turn, after its verb (te_pa_orgv_turn; scope:te_pa_home its country)
+# ---------------------------------------------------------------------------
+
+# While its open body is open, under its cap (te_pa_lc_cap_value), with half a year's dues in Funds, and its locals built
+# up (te_pa_lc_built_up: its first full before its second, then fewer than te_pa_lc_build_at_once still building), it
+# opens a local in the state its archetype picks (te_pa_lc_pick), for a quarter's dues. A local closes only by wearing
+# down: at Underground and Armed, and while banned, its ceiling is 0 (te_pa_lc_ceiling_value), and unpaid it loses
+# strength; at 0 it ends (te_pa_lc_step_one, its line 471).
+te_pa_lc_turn = {
+	if = {
+		limit = {
+			te_pa_gen_lc_keyed = yes
+			te_pa_org_h_open = { H = org }
+		}
+		te_pa_gen_lc_do = { DO = te_pa_lc_turn_mv }
+	}
+}
+te_pa_lc_turn_mv = {
+	te_pa_lc_count = { MV = $MV$ }
+	if = {
+		limit = {
+			te_pa_v_lc_n < te_pa_lc_cap_value
+			te_pa_v_funds >= te_pa_lc_open_funds_value
+			te_pa_lc_built_up = yes
+		}
+		te_pa_lc_pick = { MV = $MV$ }
+		if = {
+			limit = { exists = scope:te_pa_lc_pick }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = labor }
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				scope:te_pa_lc_pick = { te_pa_lc_open_at = { MV = $MV$ } }
+				te_pa_lc_line_at = { VERB = 470 }
+			}
+		}
+	}
+}
+
+# Political movement scope, scope:te_pa_home its country: the state its own verb opens a local in, saved as
+# scope:te_pa_lc_pick (none where every incorporated state holds one of this key). A Union (§ 4.6): the incorporated
+# state that holds a harsh company town and has the most turmoil, else the most populous incorporated state; any other
+# archetype that holds locals (a Reform league, once built): the most populous. No pick reads a culture or a religion
+# (the identity bar).
+te_pa_lc_pick = {
+	clear_saved_scope = te_pa_lc_pick
+	scope:te_pa_home = {
+		if = {
+			limit = { scope:te_pa_lc_mv = { te_pa_gen_org_arch = 1 } }
+			ordered_scope_state = {
+				limit = {
+					is_incorporated = yes
+					var:te_pa_st_town_harsh ?= 1
+					NOT = { has_variable = te_pa_st_lc_$MV$_str }
+				}
+				order_by = te_pa_orgv_st_turmoil
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_lc_pick
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_lc_pick } }
+			ordered_scope_state = {
+				limit = {
+					is_incorporated = yes
+					NOT = { has_variable = te_pa_st_lc_$MV$_str }
+				}
+				order_by = te_pa_lc_st_pop
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_lc_pick
+			}
+		}
+	}
+}
+
+# State scope, the state a local opens in (scope:te_pa_home the holder, scope:te_pa_lc_mv its organization, which has
+# paid). Its record is written here directly, never through the loaded figures (none is loaded outside a walk); it
+# starts at te_pa_lc_seed with no ceiling (building), its modifier's multiplier the seed's until its first quarter; the
+# state joins the holder's index once (the index's one scan, here where a local opens); the organization counts again.
+te_pa_lc_open_at = {
+	save_scope_as = te_pa_lc_one
+	set_variable = { name = te_pa_st_lc_$MV$_str value = te_pa_lc_seed }
+	set_variable = { name = te_pa_st_lc_$MV$_by value = scope:te_pa_home }
+	set_variable = { name = te_pa_st_lc_$MV$_mult value = te_pa_lc_seed_mult }
+	scope:te_pa_home = {
+		if = {
+			limit = {
+				NOT = { is_target_in_variable_list = { name = te_pa_lc_states target = scope:te_pa_lc_one } }
+			}
+			add_to_variable_list = { name = te_pa_lc_states target = scope:te_pa_lc_one }
+		}
+	}
+	scope:te_pa_lc_mv = { te_pa_lc_count = { MV = $MV$ } }
+}
+
+# Political movement scope: a local's line, the organization its actor. te_pa_lc_line_at: at the state just picked
+# (scope:te_pa_lc_pick), with what it paid (470, 472); te_pa_lc_line: at the local loaded in a walk (scope:te_pa_lc_st;
+# 471, it closes).
+te_pa_lc_line_at = {
+	save_scope_as = te_pa_l_actor
+	scope:te_pa_lc_pick = { save_scope_as = te_pa_l_target }
+	save_scope_value_as = { name = te_pa_l_size value = var:te_pa_spend_amt }
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
+}
+te_pa_lc_line = {
+	save_scope_as = te_pa_l_actor
+	scope:te_pa_lc_st = { save_scope_as = te_pa_l_target }
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
 }

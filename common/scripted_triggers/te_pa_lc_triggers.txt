@@ -36,3 +36,28 @@ te_pa_lc_on = {
 	has_variable = te_pa_st_lc_$MV$_mult
 	var:te_pa_st_lc_$MV$_mult > 0
 }
+
+# State scope: the local of key MV here is still building: no ceiling yet (a local the step has not yet stepped is open,
+# not full: the step 3 review's trap), or below its ceiling.
+te_pa_lc_building = {
+	has_variable = te_pa_st_lc_$MV$_str
+	OR = {
+		NOT = { has_variable = te_pa_st_lc_$MV$_ceil }
+		var:te_pa_st_lc_$MV$_str < var:te_pa_st_lc_$MV$_ceil
+	}
+}
+# Political movement scope, after te_pa_lc_count: its locals are built up enough for its own verb to open another. None
+# yet; or one, full; or two or more, fewer than te_pa_lc_build_at_once still building.
+te_pa_lc_built_up = {
+	OR = {
+		te_pa_v_lc_n <= 0
+		AND = {
+			te_pa_v_lc_n < 2
+			te_pa_v_lc_open_n <= 0
+		}
+		AND = {
+			te_pa_v_lc_n >= 2
+			te_pa_v_lc_open_n < te_pa_lc_build_at_once
+		}
+	}
+}

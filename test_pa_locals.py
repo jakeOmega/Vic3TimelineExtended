@@ -27,7 +27,11 @@ Pinned:
 - the verbs (VerbTest): where its own local stands at the state a verb lands in (the target firm's seat), the verb's
   reach is the larger of the local's and the open body's, plus 0.25, and as before where none stands or the
   organization is hidden; a firm's strikebreaking presses its local at the firm's seat in place of its open body, up to
-  the cap, and the open body where no local stands; a local's pressure fades at the turn and goes at 0.
+  the cap, and the open body where no local stands; a local's pressure fades at the turn and goes at 0;
+- its own verb (OwnVerbTest): at its turn, while open, under its cap and with half a year's dues, it opens a local for a
+  quarter's dues in the incorporated state with a harsh company town and the most turmoil, else the most populous
+  incorporated state, never a second of its own in one state; its first local must be full before its second, and from
+  two on fewer than te_pa_lc_build_at_once may still be building; a local worn to 0 writes its closing line.
 
 Run: .venv/bin/python -m pytest test_pa_locals.py -q
 """
@@ -39,7 +43,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from test_batch_investment import parse_block, substitute, tokenize  # noqa: E402
+from test_batch_investment import substitute  # noqa: E402
 import test_private_actors_holding_records as hr  # noqa: E402
 from test_private_actors_holding_records import Obj, Run  # noqa: E402
 
@@ -50,7 +54,9 @@ GEN_RUN = ("te_pa_gen_lc_do", "te_pa_gen_lc_each", "te_pa_gen_lc_refresh", "te_p
 # The script values pinned: the open body's ceiling's raw sum of its laws' terms, the open body's point price and
 # quarter's upkeep in pounds, the movement's support.
 PINS = {"te_pa_ct_org_raw": 70.0, "te_pa_org_price_value": 100.0, "te_pa_org_upkeep_value": 20.0,
-        "te_pa_ma_support_value": 0.2}
+        "te_pa_ma_support_value": 0.2, "te_pa_funds_year": 400.0,
+        # the engine's state readings, from the model state's own figures
+        "turmoil": lambda s: s.vars.get("_turmoil", 0.0), "state_population": lambda s: s.vars.get("_pop", 0.0)}
 
 
 def st(name):
@@ -74,6 +80,8 @@ class LRun(Run):
     def one(self, key, op, val, scope):
         if key == "is_political_movement_type":
             return getattr(scope, "mvtype", None) == val
+        if key == "is_incorporated":
+            return (scope.vars.get("_inc", 1.0) == 1.0) == (val == "yes")
         return super().one(key, op, val, scope)
 
     def do(self, key, op, val, scope):
@@ -99,6 +107,14 @@ class LRun(Run):
             if "min" in f:
                 v = max(v, self.value(f["min"], scope))
             scope.vars[f["name"]] = float(v)
+            return
+        if key == "ordered_scope_state":
+            f = self.fields(val)
+            lim = next((v for k, _o, v in val if k == "limit"), [])
+            got = [o for o in self.w.states.values() if o.owner is scope and self.cond(lim, o)]
+            got = sorted(got, key=lambda o: -self.num(f["order_by"], o))[:1]
+            for o in got:
+                self.effect([x for x in val if x[0] not in ("limit", "order_by", "position", "check_range_bounds")], o)
             return
         if key == "every_scope_state":
             lim = next((v for k, _o, v in val if k == "limit"), [])
@@ -161,9 +177,10 @@ class WalkTest(unittest.TestCase):
         mv_before = dict(w.mv.vars)
         run = runner(w)
         run.run("te_pa_lc_quarter = yes", w.mv)
-        self.assertEqual(org_vars(w), {"te_pa_lc_n": 0.0, "te_pa_lc_cap": 5.0, "te_pa_lc_upk_sum": 0.0})
+        self.assertEqual(org_vars(w), {"te_pa_lc_n": 0.0, "te_pa_lc_open_n": 0.0, "te_pa_lc_cap": 5.0,
+                                       "te_pa_lc_upk_sum": 0.0})
         self.assertEqual({k: v for k, v in w.mv.vars.items()
-                          if k not in ("te_pa_lc_n", "te_pa_lc_cap", "te_pa_lc_upk_sum")},
+                          if k not in ("te_pa_lc_n", "te_pa_lc_open_n", "te_pa_lc_cap", "te_pa_lc_upk_sum")},
                          mv_before)
         self.assertEqual({o.name: dict(o.vars) for o in (w.home, *w.states.values())}, before)
         self.assertEqual(run.calls["te_pa_strength_step"], 0)
@@ -192,7 +209,8 @@ class WalkTest(unittest.TestCase):
         self.assertEqual((b.vars[st("ct_body")], b.vars[st("ct_rivals")]), (70.0, -12.0))
         self.assertEqual(a.vars[st("q0")], 30.0)
         # nothing of a local is left on the organization outside the walk
-        self.assertEqual(org_vars(w), {"te_pa_lc_n": 2.0, "te_pa_lc_cap": 5.0, "te_pa_lc_upk_sum": 30.0})
+        self.assertEqual(org_vars(w), {"te_pa_lc_n": 2.0, "te_pa_lc_open_n": 2.0, "te_pa_lc_cap": 5.0,
+                                       "te_pa_lc_upk_sum": 30.0})
         self.assertFalse(w.home.lists.get("te_pa_lc_wk"))
 
     def test_a_local_not_ours_is_neither_stepped_nor_counted(self):
@@ -269,7 +287,8 @@ class CountAndMoneyTest(unittest.TestCase):
         self.assertGreater(a.vars[st("dy")], 0.0)            # the strength module's trend, from its step's start
         self.assertNotIn(st("q0"), a.vars)
         self.assertNotIn("te_pa_lc_buy_n", w.mv.vars)
-        self.assertEqual(org_vars(w), {"te_pa_lc_n": 2.0, "te_pa_lc_cap": 5.0, "te_pa_lc_upk_sum": 30.0})
+        self.assertEqual(org_vars(w), {"te_pa_lc_n": 2.0, "te_pa_lc_open_n": 2.0, "te_pa_lc_cap": 5.0,
+                                       "te_pa_lc_upk_sum": 30.0})
 
 
 MOD = f"te_pa_local_{MV}"
@@ -477,6 +496,95 @@ class VerbTest(unittest.TestCase):
             run.run("te_pa_lc_rv_turn = yes", w.mv)
             self.assertEqual(a.vars.get(st("rv")), want)
         self.assertEqual(a.vars[st("str")], 50.0)
+
+
+class OwnVerbTest(unittest.TestCase):
+
+    def world(self):
+        w = World()
+        for name, pop, turmoil in (("A", 100.0, 0.2), ("B", 300.0, 0.5), ("C", 200.0, 0.1)):
+            w.states[name].vars.update({"_pop": pop, "_turmoil": turmoil})
+        return w
+
+    def turn(self, w, pins=None):
+        run = runner(w, pins)
+        lines = []
+        run.on_opaque = lambda key, val, scope: lines.append(dict(run.fields(val)).get("VERB")) \
+            if key == "te_pa_ledger_add" else None
+        run.run("te_pa_lc_turn = yes", w.mv)
+        return run, lines
+
+    def opened(self, w):
+        return [s.name for s in w.states.values() if st("str") in s.vars]
+
+    def test_it_opens_where_a_harsh_town_meets_the_most_turmoil(self):
+        w = self.world()
+        w.states["A"].vars["te_pa_st_town_harsh"] = 1.0
+        w.states["C"].vars["te_pa_st_town_harsh"] = 1.0
+        _run, lines = self.turn(w)
+        c = w.states["C"]
+        self.assertEqual(self.opened(w), ["A"])                       # A's turmoil 0.2 over C's 0.1; B has no town
+        a = w.states["A"]
+        self.assertEqual((a.vars[st("str")], a.vars[st("by")], a.vars[st("mult")]), (10.0, w.home, 0.1))
+        self.assertNotIn(st("ceil"), a.vars)                          # building: no ceiling yet
+        self.assertEqual(w.home.lists["te_pa_lc_states"], [a])
+        self.assertEqual(w.mv.vars["te_pa_funds"], 10000.0 - 100.0)   # a quarter's dues, 400 / 4
+        self.assertEqual((w.mv.vars["te_pa_lc_n"], w.mv.vars["te_pa_lc_open_n"]), (1.0, 1.0))
+        self.assertEqual(lines, ["470"])
+        self.assertNotIn(st("str"), c.vars)
+
+    def test_else_the_most_populous_incorporated_state(self):
+        w = self.world()
+        w.states["B"].vars["_inc"] = 0.0                              # the most populous, not incorporated
+        self.turn(w)
+        self.assertEqual(self.opened(w), ["C"])
+        # with every incorporated state holding one, none
+        w = self.world()
+        for n in ("A", "B", "C"):
+            w.local(n, 70, ceil=70)
+        _run, lines = self.turn(w, {"te_pa_ma_support_value": 0.5})
+        self.assertEqual(lines, [])
+
+    def test_the_gates(self):
+        cases = (
+            ("closed at Underground", {"te_pa_stage": 3.0}, {}, []),
+            ("banned", {"te_pa_org_banned": 1.0}, {}, []),
+            ("under half a year's dues", {"te_pa_funds": 199.0}, {}, []),
+            ("at its cap", {}, {"te_pa_ma_support_value": 0.0}, [("A", 70, 70)]),
+            ("its first not yet full", {}, {}, [("A", 69, 70)]),
+            ("its first with no ceiling yet", {}, {}, [("A", 10, None)]),
+            ("two building of two", {}, {}, [("A", 30, 70), ("C", 10, None)]),
+        )
+        for name, mv, pins, locals_ in cases:
+            with self.subTest(name):
+                w = self.world()
+                w.mv.vars.update(mv)
+                for state, strength, ceil in locals_:
+                    w.local(state, strength, **({"ceil": ceil} if ceil is not None else {}))
+                before = set(self.opened(w))
+                _run, lines = self.turn(w, pins)
+                self.assertEqual(set(self.opened(w)), before)
+                self.assertEqual(lines, [])
+        # it opens with its first full, and with one of two still building
+        for locals_ in ([("A", 70, 70)], [("A", 70, 70), ("C", 10, None)]):
+            with self.subTest(locals_=locals_):
+                w = self.world()
+                for state, strength, ceil in locals_:
+                    w.local(state, strength, **({"ceil": ceil} if ceil is not None else {}))
+                _run, lines = self.turn(w)
+                self.assertEqual(lines, ["470"])
+                self.assertEqual(len(self.opened(w)), len(locals_) + 1)
+
+    def test_a_local_worn_to_nothing_writes_its_line(self):
+        w = World()
+        w.mv.vars["te_pa_funds"] = 0.0
+        w.local("A", 1)
+        run = runner(w)
+        lines = []
+        run.on_opaque = lambda key, val, scope: lines.append(dict(run.fields(val)).get("VERB")) \
+            if key == "te_pa_ledger_add" else None
+        run.run("te_pa_lc_quarter = yes", w.mv)
+        self.assertEqual(lines, ["471"])
 
 
 if __name__ == "__main__":

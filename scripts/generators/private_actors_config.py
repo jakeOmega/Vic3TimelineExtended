@@ -471,7 +471,7 @@ MA_DERIVED_FIELDS: tuple = (
     # walk, saved onto its state and removed after each (te_pa_lc_unload); its count of locals, its cap and their
     # upkeep's sum, written at each quarter's walk (the span, the page's head and the reserve read them)
     "te_pa_lc", *(f"te_pa_lc_{part}" for part in ("ceil", "upk", "st", "price", "q0", "dy", "rv", "mult")),
-    *(f"te_pa_ct_lc_{t}" for t in LC_CEILING_TERMS), "te_pa_lc_n", "te_pa_lc_cap", "te_pa_lc_upk_sum",
+    *(f"te_pa_ct_lc_{t}" for t in LC_CEILING_TERMS), "te_pa_lc_n", "te_pa_lc_open_n", "te_pa_lc_cap", "te_pa_lc_upk_sum",
     # and, written afresh at each of its verbs' picks and dropped at the pick's clear, the strength of its own local where
     # the verb lands (te_pa_lc_stage_at, te_pa_orgv_pick_clear); written by a strikebreaking hook's press on a local and
     # removed by the same hook (te_pa_lc_sb_press, te_pa_orgv_sb_hit)

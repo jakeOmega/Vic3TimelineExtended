@@ -123,3 +123,31 @@ te_pa_lc_reach_value = {
 	min = te_pa_lc_reach_local
 	add = te_pa_lc_reach_add
 }
+
+# ---------------------------------------------------------------------------
+# Its own verb (§ 4.6, "Its own verb"; te_pa_lc_turn)
+# ---------------------------------------------------------------------------
+
+# A new local's strength, and its modifier's multiplier until its first quarter (te_pa_lc_open_at).
+te_pa_lc_seed = 10
+te_pa_lc_seed_mult = {
+	value = te_pa_lc_seed
+	divide = 100
+}
+# It opens one with half a year's dues in Funds (te_pa_funds_year, its dues' rate), and pays a quarter's dues
+# (te_pa_orgv_price_value, as a verb).
+te_pa_lc_open_funds_share = 0.5
+te_pa_lc_open_funds_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_lc_open_funds_share
+}
+# How many of its locals may still be building when it opens another, from its second on (its first must be full
+# first): the firms' te_pa_rec_build_at_once, 2 (the owner's decision of 2026-12-04, built on the pa-fillpace branch at
+# the same time), in a name of the locals' own until that lands.
+te_pa_lc_build_at_once = 2
+# Its locals still building, as its last count found them (te_pa_lc_count: no ceiling yet, or below it).
+te_pa_v_lc_open_n = { value = 0 if = { limit = { has_variable = te_pa_lc_open_n } value = var:te_pa_lc_open_n } }
+# State scope: its population, the order of the fallback pick (the most populous incorporated state).
+te_pa_lc_st_pop = {
+	value = state_population
+}

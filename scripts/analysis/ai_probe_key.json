@@ -4422,6 +4422,14 @@
   "469": [
    "state",
    "moves its laboratory at its government's request"
+  ],
+  "470": [
+   "routine",
+   "opens a local in a state"
+  ],
+  "471": [
+   "routine",
+   "closes a local worn down to nothing"
   ]
  }
 }

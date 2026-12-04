@@ -12320,6 +12320,8 @@
  te_pa_ledger_verb_467:0 "moves its company town to [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] at its government's request, for #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! [concept_te_pa_favor][ScriptContainer.GetCustom('te_pa_ledger_why')]"
  te_pa_ledger_verb_468:0 "moves its foundation to [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] at its government's request, for #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! [concept_te_pa_favor][ScriptContainer.GetCustom('te_pa_ledger_why')]"
  te_pa_ledger_verb_469:0 "moves its laboratory to [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] at its government's request, for #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! [concept_te_pa_favor][ScriptContainer.GetCustom('te_pa_ledger_why')]"
+ te_pa_ledger_verb_470:0 "opens a local in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] for @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#!"
+ te_pa_ledger_verb_471:0 "closes its local in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName], worn down to nothing"
  te_pa_ledger_verb_47:0 "sees its press discredited when its denials fall apart"
  te_pa_ledger_verb_48:0 "no longer keeps a press"
  te_pa_ledger_verb_49:0 "has its press closed by the government"
