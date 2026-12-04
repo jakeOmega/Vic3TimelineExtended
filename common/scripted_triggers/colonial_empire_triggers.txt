@@ -370,10 +370,11 @@ is_overseas_colonial_state = {
 
 # Separated from our capital: the monthly fill (ce_refresh_separation,
 # common/scripted_effects/colonial_geography_effects.txt) did not reach it
-# over land through our own states, across one Sea Node from our land as a
-# near island, or past one state in the way. The cache names the owner it was worked
-# out for, so a state taken since then reads as not separated until its new
-# owner's pass. Scope: state.
+# over land through our own states, across a Sea Node from our land as a near
+# island, or past the states in the way its people's closeness allows (none,
+# one or two: the closeness ladder in colonial_geography_triggers.txt). The
+# cache names the owner it was worked out for, so a state taken since then
+# reads as not separated until its new owner's pass. Scope: state.
 is_separated_from_capital = {
 	custom_tooltip = {
 		text = IS_SEPARATED_FROM_CAPITAL_TT
@@ -698,7 +699,9 @@ colonial_in_own_civil_war = {
 # declaration decol_offer_pending) last decol_overlord_answer_days, 120, so
 # the default still finds them, and lapse on their own if the overlord has
 # left the game and never answers. Each answer acts only if the game rule is
-# on and, for a declaration, the subject still owns the territory. A subject of an
+# on and the subject is still the answerer's direct subject and still one it
+# decides for, and, for a declaration, the subject still owns the territory.
+# Otherwise the answer only clears the marks. A subject of an
 # AI overlord decides as before (its colony test counts the overlord's land
 # whoever plays it: ce_fill_joined). is_ai and is_player decide only who
 # answers.

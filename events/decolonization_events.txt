@@ -5285,8 +5285,8 @@ decolonization_events.405 = {
 # (scope:decol_iw_culture) and its preview. Each option gives the subject's
 # answer for it, the same effects as .70's (decol_iw_choice_*), and ends the
 # one-decision lock; decol_iw_overlord_answer runs it only while the rule is
-# on and the subject still owns the territory, and otherwise only ends the
-# lock. The subject's own tooltips say "we", so each option says what happens
+# on and the subject is still our AI direct subject and still owns the
+# territory, and otherwise only ends the lock. The subject's own tooltips say "we", so each option says what happens
 # in its own words and runs the effects hidden.
 decolonization_events.406 = {
 	type = country_event

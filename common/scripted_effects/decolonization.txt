@@ -2146,9 +2146,10 @@ colonial_empire_effect_round_table = {
 # decision's pick adds (colonial_state_round_table_ready for a Round Table,
 # is_decolonization_eligible_state again for the other two). The request
 # names the largest colony the decision would let go and, for Planned Full
-# Decolonization, how many would go. The mark lapses after 60 days if no
-# answer comes. The mark outlasts the popup (decol_overlord_answer_days), so
-# an answer, or the default the popup takes when it times out, still finds it.
+# Decolonization, how many would go. The mark lasts
+# decol_overlord_answer_days (120), longer than the popup waits, so an answer,
+# or the default the popup takes when it times out, still finds it. It lapses
+# on its own if no answer ever comes.
 # Scope: country (the subject).
 decol_ask_overlord = {
 	hidden_effect = {
@@ -2230,25 +2231,36 @@ decol_overlord_allow = {
 # (decol_release_forbidden_modifier, +10, easing over five years), its bar
 # drifts down for five months as a crackdown's does (.13.b), and its release
 # buttons wait two years. A second refusal restarts the five years at +10
-# rather than adding a second copy. Scope: country (the subject).
+# rather than adding a second copy. The refusal acts only while the rule is on
+# and the subject is still this overlord's direct subject and still one it
+# decides for (decol_overlord_decides): a subject freed, or taken over by a
+# person, while the popup waited pays nothing. The request's mark goes either
+# way. Scope: country (the subject).
 decol_overlord_forbid = {
 	remove_variable = decol_overlord_asked
-	set_variable = { name = decol_overlord_forbade days = 730 }
-	custom_tooltip = decol_overlord_forbid_tt
-	hidden_effect = {
-		if = {
-			limit = { has_modifier = decol_release_forbidden_modifier }
-			remove_modifier = decol_release_forbidden_modifier
-		}
-	}
-	add_modifier = {
-		name = decol_release_forbidden_modifier
-		days = normal_modifier_time
-		is_decaying = yes
-	}
 	if = {
-		limit = { has_journal_entry = je_colonial_empire }
-		add_modifier = { name = colonial_stability_negative_event days = 150 }
+		limit = {
+			has_game_rule = decolonization_enabled
+			is_direct_subject_of = root
+			decol_overlord_decides = yes
+		}
+		set_variable = { name = decol_overlord_forbade days = 730 }
+		custom_tooltip = decol_overlord_forbid_tt
+		hidden_effect = {
+			if = {
+				limit = { has_modifier = decol_release_forbidden_modifier }
+				remove_modifier = decol_release_forbidden_modifier
+			}
+		}
+		add_modifier = {
+			name = decol_release_forbidden_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		if = {
+			limit = { has_journal_entry = je_colonial_empire }
+			add_modifier = { name = colonial_stability_negative_event days = 150 }
+		}
 	}
 }
 

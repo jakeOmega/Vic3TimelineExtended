@@ -598,7 +598,12 @@ class ScriptShapeTests(unittest.TestCase):
 
     def test_the_fill_makes_the_near_tests_after_the_rings(self):
         norm = " ".join(_block(GEO_EFFECTS, "ce_refresh_separation").split())
-        self.assertIn("capital = { save_scope_as = ce_fill_capital ce_fill_mark = yes } ce_fill_rings = yes", norm)
+        # The front's self-check reads right after the first land rings, where nothing else
+        # can have joined a state beside the capital (at the pass's end a close homeland
+        # there would join through the states-in-the-way allowance and read OK).
+        self.assertIn("capital = { save_scope_as = ce_fill_capital ce_fill_mark = yes } ce_fill_rings = yes "
+                      "ce_fill_front_selfcheck = yes every_scope_state", norm)
+        self.assertEqual(norm.count("ce_fill_front_selfcheck = yes"), 1)
         rings = norm.index("ce_fill_rings = yes")
         tier = norm.index("ce_fill_set_tier = yes")
         loop = norm.index("while = { limit = { has_variable = ce_fill_grew }")
@@ -625,8 +630,10 @@ class ScriptShapeTests(unittest.TestCase):
         self.assertEqual(tier, "if = { limit = { any_scope_culture = { NOT = { ce_culture_related_to_fill_country = "
                                "yes } %s } } set_variable = { name = ce_fill_tier value = 0 } } else_if = { limit = { "
                                "any_scope_culture = { NOT = { ce_culture_close_to_fill_country = yes } %s } } "
-                               "set_variable = { name = ce_fill_tier value = 1 } } else = { set_variable = { name = "
-                               "ce_fill_tier value = 2 } }" % (share, share))
+                               "set_variable = { name = ce_fill_tier value = 1 } } else_if = { limit = { "
+                               "any_scope_culture = { %s } } set_variable = { name = ce_fill_tier value = 2 } } "
+                               # No culture over the share (empty or very mixed): distant, as the model's default.
+                               "else = { set_variable = { name = ce_fill_tier value = 0 } }" % (share, share, share))
         self.assertEqual(" ".join(_block(GEO_TRIGGERS, "ce_culture_close_to_fill_country").split()),
                          "OR = { shares_heritage_trait_with_any_primary_culture = scope:ce_fill_country "
                          "shares_language_trait_with_any_primary_culture = scope:ce_fill_country }")
@@ -658,11 +665,18 @@ class ScriptShapeTests(unittest.TestCase):
                       "OR = { NOT = { has_variable = ce_strait_end } "
                       "NOT = { ce_strait_pair_with = { OTHER = ce_gap_state } } } }", body)
         two = " ".join(_block(GEO_TRIGGERS, "ce_fill_two_states_between").split())
-        self.assertIn("save_temporary_scope_as = ce_gap_state any_neighbouring_state = { NOT = { owner = "
-                      "scope:ce_fill_country } OR = { ce_is_strait_endpoint = no NOT = { ce_strait_pair_with = { "
-                      "OTHER = ce_gap_state } } } save_temporary_scope_as = ce_gap_state_2 any_neighbouring_state = { "
-                      "ce_fill_joined = yes OR = { NOT = { has_variable = ce_strait_end } NOT = { ce_strait_pair_with "
-                      "= { OTHER = ce_gap_state_2 } } } } }", two)
+        # The strait list is read once per first state in the way, not once per second: only
+        # past a first state that ends a crossing does each second state take the pair test.
+        self.assertIn("save_temporary_scope_as = ce_gap_state trigger_if = { limit = { ce_is_strait_endpoint = yes } "
+                      "any_neighbouring_state = { NOT = { owner = scope:ce_fill_country } NOT = { ce_strait_pair_with "
+                      "= { OTHER = ce_gap_state } } ce_fill_second_state_between = yes } } trigger_else = { "
+                      "any_neighbouring_state = { NOT = { owner = scope:ce_fill_country } "
+                      "ce_fill_second_state_between = yes } } }", two)
+        self.assertEqual(two.count("ce_is_strait_endpoint"), 1)
+        self.assertEqual(" ".join(_block(GEO_TRIGGERS, "ce_fill_second_state_between").split()),
+                         "save_temporary_scope_as = ce_gap_state_2 any_neighbouring_state = { ce_fill_joined = yes "
+                         "OR = { NOT = { has_variable = ce_strait_end } NOT = { ce_strait_pair_with "
+                         "= { OTHER = ce_gap_state_2 } } } }")
         self.assertEqual(" ".join(_block(GEO_TRIGGERS, "ce_fill_states_in_the_way").split()),
                          "OR = { AND = { ce_fill_tier_at_least = { TIER = 1 } ce_fill_one_state_between = yes } "
                          "AND = { ce_fill_tier_at_least = { TIER = 2 } ce_fill_two_states_between = yes } }")

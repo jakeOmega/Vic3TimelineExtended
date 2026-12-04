@@ -71,7 +71,9 @@
 # (ce_fill_set_tier, a walk of its cultures), the island test (one region
 # comparison or the tier, then the Sea Node walk, about ten to twenty-five
 # states) and the states-in-the-way test (about twenty owner tests for one
-# state, some two hundred for two, only for a close people). A great empire
+# state; for two, only for a close people, some 200 owner and link tests and
+# some 200 region comparisons, the strait list read once per first state in
+# the way: ce_fill_two_states_between). A great empire
 # with 150 colonies adds some 3,000 to 5,000 cheap tests a month; a country
 # with none left adds nothing.
 #
@@ -104,8 +106,10 @@ ce_refresh_separation = {
 		save_scope_as = ce_fill_capital
 		ce_fill_mark = yes
 	}
-	# 2a. The land rings, through our bloc's states.
+	# 2a. The land rings, through our bloc's states. The front's self-check
+	#     reads here, where only the rings can have joined a state.
 	ce_fill_rings = yes
+	ce_fill_front_selfcheck = yes
 	# 2b. The closeness of what they left.
 	every_scope_state = {
 		limit = { NOT = { var:ce_linked ?= scope:ce_fill_country } }
@@ -174,7 +178,6 @@ ce_refresh_separation = {
 		}
 	}
 
-	ce_fill_front_selfcheck = yes
 	ce_fill_bloc_selfcheck = yes
 	ce_fill_every_bloc_member = { EFFECT = ce_fill_bloc_end }
 	set_variable = ce_separation_cached
@@ -187,8 +190,12 @@ ce_refresh_separation = {
 # every_in_list, clear_variable_list) and the neighbour walk; BROKEN means the
 # fill joins nothing past the capital, so every state of every country but its
 # capital reads separated: go back to the ring fill of 2026-12-04's D1 commit
-# (every unjoined state of the bloc tests its neighbours each ring). Scope:
-# country (us), at the end of the pass.
+# (every unjoined state of the bloc tests its neighbours each ring). It reads
+# right after the first land rings (step 2a), before the near islands and the
+# states in the way run: there a state beside the capital can have been joined
+# only by the rings, whereas at the end of the pass a close homeland beside the
+# capital would join through the states-in-the-way allowance even with the
+# front broken, and the check would read OK. Scope: country (us).
 ce_fill_front_selfcheck = {
 	if = {
 		limit = {
@@ -388,7 +395,9 @@ ce_fill_mark = {
 # How close this state's people are to ours (CLOSENESS,
 # colonial_geography_triggers.txt): ce_fill_tier 0 distant, 1 related,
 # 2 close, from its least close culture over colonial_state_indigenous_min_share
-# of its people. Once a pass, for a state of ours the land rings left; step 3
+# of its people. A state with no culture over that share (empty, or too mixed
+# for any one people to count) reads 0, distant: nothing shows its people
+# close to ours. Once a pass, for a state of ours the land rings left; step 3
 # clears it. Scope: state.
 ce_fill_set_tier = {
 	if = {
@@ -413,8 +422,18 @@ ce_fill_set_tier = {
 		}
 		set_variable = { name = ce_fill_tier value = 1 }
 	}
-	else = {
+	else_if = {
+		limit = {
+			any_scope_culture = {
+				prev = {
+					culture_percent_state = { target = prev value > colonial_state_indigenous_min_share }
+				}
+			}
+		}
 		set_variable = { name = ce_fill_tier value = 2 }
+	}
+	else = {
+		set_variable = { name = ce_fill_tier value = 0 }
 	}
 }
 

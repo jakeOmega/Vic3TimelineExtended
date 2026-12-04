@@ -170,6 +170,16 @@ class RequestTests(unittest.TestCase):
         modifiers = _read("common", "static_modifiers", "extra_modifiers.txt")
         self.assertIn("country_liberty_desire_add = 0.10", _def(modifiers, "decol_release_forbidden_modifier"))
 
+    def test_a_refusal_acts_only_while_it_means_something(self):
+        # The mark goes either way; the cost only while the rule is on and the subject is
+        # still this overlord's AI subject (not freed, not taken over by a person).
+        forbid = _norm(_def(EFFECTS, "decol_overlord_forbid"))
+        self.assertTrue(forbid.startswith(
+            "remove_variable = decol_overlord_asked if = { limit = { has_game_rule = decolonization_enabled "
+            "is_direct_subject_of = root decol_overlord_decides = yes } set_variable = { name = "
+            "decol_overlord_forbade days = 730 }"), forbid)
+        self.assertEqual(forbid.count("remove_variable = decol_overlord_asked"), 1)
+
     def test_the_event_allows_by_default(self):
         event = _def(EVENTS, "decolonization_events.405")
         options = dict(_options(event))
@@ -238,8 +248,11 @@ class DeclarationTests(unittest.TestCase):
 
     def test_an_answer_acts_only_while_it_means_something(self):
         answer = _norm(_def(WAR_EFFECTS, "decol_iw_overlord_answer"))
+        # The subject must still be this overlord's subject and still one it decides for: a
+        # subject freed, or taken over by a person, while the popup waited is left alone.
         self.assertEqual(answer, "if = { limit = { has_game_rule = decolonization_enabled scope:decol_iw_subject ?= { "
-                                 "is_country_alive = yes } scope:decol_iw_territory ?= { owner ?= scope:decol_iw_subject "
+                                 "is_country_alive = yes is_direct_subject_of = root decol_overlord_decides = yes } "
+                                 "scope:decol_iw_territory ?= { owner ?= scope:decol_iw_subject "
                                  "} } scope:decol_iw_subject = { $CHOICE$ = yes } } else_if = { limit = { "
                                  "scope:decol_iw_subject ?= { is_country_alive = yes } } scope:decol_iw_subject = { "
                                  "decol_iw_after_choice = yes } } scope:decol_iw_territory ?= { remove_variable = "

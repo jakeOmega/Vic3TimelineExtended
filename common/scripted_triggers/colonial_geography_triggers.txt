@@ -202,9 +202,10 @@ ce_fill_homeland_strait = {
 #              language group (Corsican and French: European heritage, Romance
 #              language; Berber and Arab: Middle Eastern heritage);
 #   0 distant: some such culture shares neither (Bengali and British,
-#              Maghrebi and French, Vietnamese and French).
-# The fill works it out once a pass for each state of ours the land rings left
-# (ce_fill_set_tier, ce_fill_tier), not once a ring. Traditions are not read:
+#              Maghrebi and French, Vietnamese and French), or no culture is
+#              over the share (an empty or very mixed state).
+# The fill works it out once a pass for each state of ours the land rings left,
+# homelands included (ce_fill_set_tier, ce_fill_tier), not once a ring. Traditions are not read:
 # few cultures have one, and the shared ones span unrelated peoples.
 # Scope: culture; scope:ce_fill_country is the country filling.
 ce_culture_close_to_fill_country = {
@@ -251,8 +252,13 @@ ce_fill_tier_at_least = {
 # (ce_sea_linked, which the fill sets and clears in the same pass). Italy keeps
 # Corsica, the Balearics and Malta, and France Corsica (Corsican is related to
 # French); Britain's Malta and Cyprus (related) share no Sea Node with British
-# land, and the USA's Cuba and Puerto Rico and Japan's Taiwan (distant) are in
-# other regions than their rulers' capitals.
+# land. The USA's Cuba and Puerto Rico (Afro-Caribbean, distant) lie in other
+# regions than Washington's. Japan's Taiwan is distant only through its
+# aboriginal people: its Min and Han, some four in five of its people in 1836,
+# are related to Japanese (East Asian heritage), and below a tenth aboriginal
+# it would join across its Sea Node with Kyushu. Portugal's Cape Verde is close
+# (Afro-Brazilian shares Portuguese's language) and in Lisbon's region, but
+# none of its Sea Nodes touches joined Portuguese land.
 ce_fill_near_island = {
 	OR = {
 		ce_fill_tier_at_least = { TIER = 1 }
@@ -310,9 +316,14 @@ ce_fill_one_state_between = {
 
 # Two states in the way, for a close people: as above, past two land borders
 # with states not ours. The middle crossing is between two states not ours,
-# which no pass may have tagged, so it reads the strait list itself
-# (ce_is_strait_endpoint). Some 200 owner tests a state, only for a close
-# people's state the rings and the tests above left.
+# which no pass may have tagged, so it reads the strait list itself, once for
+# each first state in the way (ce_is_strait_endpoint, about 45 region
+# comparisons): a crossing needs both its states to be ends, so only past a
+# first state that is one does each second state take the pair test. A state
+# has five land neighbours on average and some 25 two borders away, so the
+# test comes to some 200 owner and link tests and some 200 region comparisons
+# (rather than some 1,100 with the list read for each second state), only for
+# a close people's state the rings and the tests above left.
 ce_fill_two_states_between = {
 	any_neighbouring_state = {
 		NOT = { owner = scope:ce_fill_country }
@@ -321,20 +332,33 @@ ce_fill_two_states_between = {
 			NOT = { ce_strait_pair_with_other = yes }
 		}
 		save_temporary_scope_as = ce_gap_state
-		any_neighbouring_state = {
-			NOT = { owner = scope:ce_fill_country }
-			OR = {
-				ce_is_strait_endpoint = no
-				NOT = { ce_strait_pair_with = { OTHER = ce_gap_state } }
-			}
-			save_temporary_scope_as = ce_gap_state_2
+		trigger_if = {
+			limit = { ce_is_strait_endpoint = yes }
 			any_neighbouring_state = {
-				ce_fill_joined = yes
-				OR = {
-					NOT = { has_variable = ce_strait_end }
-					NOT = { ce_strait_pair_with = { OTHER = ce_gap_state_2 } }
-				}
+				NOT = { owner = scope:ce_fill_country }
+				NOT = { ce_strait_pair_with = { OTHER = ce_gap_state } }
+				ce_fill_second_state_between = yes
 			}
+		}
+		trigger_else = {
+			any_neighbouring_state = {
+				NOT = { owner = scope:ce_fill_country }
+				ce_fill_second_state_between = yes
+			}
+		}
+	}
+}
+
+# The second state in the way (ce_fill_two_states_between) borders a joined
+# state of ours or our bloc's by land: not across a crossing, which only a
+# tagged strait end of ours can be. Scope: state (the second state in the way).
+ce_fill_second_state_between = {
+	save_temporary_scope_as = ce_gap_state_2
+	any_neighbouring_state = {
+		ce_fill_joined = yes
+		OR = {
+			NOT = { has_variable = ce_strait_end }
+			NOT = { ce_strait_pair_with = { OTHER = ce_gap_state_2 } }
 		}
 	}
 }

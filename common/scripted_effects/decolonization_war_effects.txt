@@ -1453,16 +1453,23 @@ decol_iw_ask_overlord = {
 
 # The overlord's answer (.406), $CHOICE$ one of decol_iw_choice_concede,
 # _negotiate, _fight, run for the subject. It acts only while it still means
-# something: the game rule is on, and the subject is alive and still owns the
-# territory. Otherwise (the rule was switched off, the overlord annexed the
-# subject or took the state, or the territory changed hands while the popup
-# waited) the answer only ends the subject's lock, as every answer does.
-# Scope: country (the overlord).
+# something: the game rule is on, the subject is alive, still owns the
+# territory, is still this overlord's direct subject and is still one its
+# overlord decides for (decol_overlord_decides: an AI country). Otherwise (the
+# rule was switched off, the overlord annexed or freed the subject or took the
+# state, a person took the subject over, or the territory changed hands while
+# the popup waited) the answer only ends the subject's lock, as every answer
+# does. Without the subject tests, a former overlord could start a war for an
+# independent country or give its land away. Scope: country (the overlord).
 decol_iw_overlord_answer = {
 	if = {
 		limit = {
 			has_game_rule = decolonization_enabled
-			scope:decol_iw_subject ?= { is_country_alive = yes }
+			scope:decol_iw_subject ?= {
+				is_country_alive = yes
+				is_direct_subject_of = root
+				decol_overlord_decides = yes
+			}
 			scope:decol_iw_territory ?= { owner ?= scope:decol_iw_subject }
 		}
 		scope:decol_iw_subject = { $CHOICE$ = yes }

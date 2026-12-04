@@ -46,11 +46,12 @@ they reach depends on how close the state's people are to yours:
 | Share a heritage or a language | From any region, also past another such island | Two |
 
 An island here is a state with no land border that shares a Sea Node with your
-joined land. A state takes the least close people that make up more than a
-tenth of it. So Italy keeps Corsica and the Balearics, and France keeps
-Corsica, whose people are of a Romance language like the French. Arabia keeps
-Morocco when one Algerian state is in other hands, since Berbers and Arabs
-share a heritage group, but France's Algeria stays apart. It has a distinct people when a culture
+joined land. A state counts as close as the least close people that make up
+more than a tenth of it. So Italy keeps Corsica and the Balearics, and France
+keeps Corsica, whose people speak a Romance language, as the French do. Arabia
+keeps Morocco when one Algerian state is in other hands, since Berbers and
+Arabs share a heritage group, but France's Algeria stays apart. A state has a
+distinct people when a culture
 that shares no heritage trait with any of your primary cultures is more than a
 tenth of it. It is held down when it is unincorporated, when that people's
 average acceptance there is below 60, or when its average standard of living is
