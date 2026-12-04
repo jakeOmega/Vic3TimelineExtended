@@ -761,7 +761,8 @@ te_cm_switch_part = {
 #    country released or formed from a definition that lists only the parts.
 # 3. Pops of the part that reappear (a vanilla event converting into it, an emigrant) convert whole, behind the
 #    culture_percent_country prefilter so a country without any costs one check. No lift of the new-community penalty:
-#    these are mostly migrants, who keep it as in the base game (§ The New-Community Penalty).
+#    these are mostly migrants, who keep it as in the base game unless a conversion walk lifts the same culture in their
+#    state (§ The New-Community Penalty).
 # 4. The part leaves the primary cultures (owner, 2026-11-09, in place of spec 7's "parts stay for good") once nothing
 #    is tied to it: te_cmg_part_held_<c>, from the ledger of vanilla's reads
 #    (scripts/generators/culture_merge_primary_ledger.py). Only where the successor is a primary culture, so a country
@@ -837,7 +838,11 @@ te_cm_copy_fervor = {
 # These are people of the state who merged into a wider culture, not newcomers, so the community of the result is set
 # back to 0 in each state where the yearly conversion (te_cm_convert_part) or the switch (te_cm_switch_part) converts
 # pops into it. Not the monthly walk of te_cm_monthly_switched_culture: the pops it converts are mostly emigrants of a
-# switched part, and a culture that arrives by migration keeps the penalty, as in the base game.
+# switched part, who keep the penalty as in the base game. A state holds one community per culture, so a lift also
+# clears it for the result's recent migrants there, and for a part's migrants converted with the rest: a culture that
+# arrives by migration keeps the penalty only where nothing converts into it. The lift sets the community's whole delta
+# to 0, so it also clears a law's change of acceptance still being phased in and a script's add (a known side effect,
+# accepted as it stands: owner, 2026-12-04; the doc's section has the evidence).
 # The walks only mark the state (te_cm_mark_lift); the lift waits for the next global monthly pulse
 # (te_cm_lift_marked), so it is made once a culture a state however many parts of one merge convert there, and whether
 # change_pop_culture founds the community at once or a tick later does not matter.
