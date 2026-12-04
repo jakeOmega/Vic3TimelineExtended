@@ -33,8 +33,9 @@
 #   sr_disp_fl_<n>_months_left, _land_year  the months to its landing, rounded up, and
 #                               the year it lands (Colony Fleets' row, past CF_WEEKS_SHOWN)
 #   sr_disp_fl_<n>_colony       its colony ships: 0 none, 1 a fleet of them alone, 2 escorted
-#   sr_disp_cf_fleet_count, sr_disp_cf_ship_count  our fleets carrying colony ships, and
-#                               the ships (Colony Fleets, colony ships design § 6.1)
+#   sr_disp_cf_fleet_count, sr_disp_cf_strength  our fleets carrying colony ships, and
+#                               their colony ship strength (Colony Fleets, colony ships
+#                               design §§ 6.1, 14); sr_disp_cf_store_total our stores' strength
 sr_disp_fl_1 = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_1_loc } value = 1 }
@@ -1458,8 +1459,8 @@ sr_disp_fl_9_repair_pct = {
 	}
 }
 
-# Colony Fleets (colony ships design § 6.1): our fleets carrying colony ships and
-# the ships aboard them.
+# Colony Fleets (colony ships design § 6.1; § 14): our fleets carrying colony
+# ships, the colony ship strength aboard them, and our stores' strength.
 sr_disp_cf_fleet_count = {
 	value = 0
 	if = { limit = { sr_fl_1_carries_colony = yes } add = 1 }
@@ -1472,18 +1473,19 @@ sr_disp_cf_fleet_count = {
 	if = { limit = { sr_fl_8_carries_colony = yes } add = 1 }
 	if = { limit = { sr_fl_9_carries_colony = yes } add = 1 }
 }
-sr_disp_cf_ship_count = {
+sr_disp_cf_strength = {
 	value = 0
-	add = sr_fl_1_colony_value
-	add = sr_fl_2_colony_value
-	add = sr_fl_3_colony_value
-	add = sr_fl_4_colony_value
-	add = sr_fl_5_colony_value
-	add = sr_fl_6_colony_value
-	add = sr_fl_7_colony_value
-	add = sr_fl_8_colony_value
-	add = sr_fl_9_colony_value
+	add = sr_fl_1_colony_strength_value
+	add = sr_fl_2_colony_strength_value
+	add = sr_fl_3_colony_strength_value
+	add = sr_fl_4_colony_strength_value
+	add = sr_fl_5_colony_strength_value
+	add = sr_fl_6_colony_strength_value
+	add = sr_fl_7_colony_strength_value
+	add = sr_fl_8_colony_strength_value
+	add = sr_fl_9_colony_strength_value
 }
+sr_disp_cf_store_total = { value = sr_cf_store_total }
 
 # Per location: our strength there, the strongest other power's, the
 # inbound record (as the Solar System rows), and our worlds there.
@@ -4199,9 +4201,9 @@ sr_disp_fl_1_xf_there_tender = { value = sr_fl_1_xf_there_tender }
 sr_disp_fl_1_xf_marines = { value = sr_fl_1_xf_marines_moved }
 sr_disp_fl_1_xf_stay_marines = { value = sr_fl_1_xf_stay_marines }
 sr_disp_fl_1_xf_there_marines = { value = sr_fl_1_xf_there_marines }
-sr_disp_fl_1_xf_colony = { value = sr_fl_1_xf_colony }
-sr_disp_fl_1_xf_stay_colony = { value = sr_fl_1_xf_stay_colony }
-sr_disp_fl_1_xf_there_colony = { value = sr_fl_1_xf_there_colony }
+sr_disp_fl_1_xf_colony_strength = { value = sr_fl_1_xf_colony_strength }
+sr_disp_fl_1_xf_stay_colony_strength = { value = sr_fl_1_xf_stay_colony_strength }
+sr_disp_fl_1_xf_there_colony_strength = { value = sr_fl_1_xf_there_colony_strength }
 sr_disp_fl_1_xf_strength = { value = sr_fl_1_xf_strength }
 sr_disp_fl_1_xf_stay_strength = { value = sr_fl_1_xf_left }
 sr_disp_fl_1_xf_there_strength = { value = sr_fl_1_xf_there_strength }
@@ -4231,9 +4233,9 @@ sr_disp_fl_2_xf_there_tender = { value = sr_fl_2_xf_there_tender }
 sr_disp_fl_2_xf_marines = { value = sr_fl_2_xf_marines_moved }
 sr_disp_fl_2_xf_stay_marines = { value = sr_fl_2_xf_stay_marines }
 sr_disp_fl_2_xf_there_marines = { value = sr_fl_2_xf_there_marines }
-sr_disp_fl_2_xf_colony = { value = sr_fl_2_xf_colony }
-sr_disp_fl_2_xf_stay_colony = { value = sr_fl_2_xf_stay_colony }
-sr_disp_fl_2_xf_there_colony = { value = sr_fl_2_xf_there_colony }
+sr_disp_fl_2_xf_colony_strength = { value = sr_fl_2_xf_colony_strength }
+sr_disp_fl_2_xf_stay_colony_strength = { value = sr_fl_2_xf_stay_colony_strength }
+sr_disp_fl_2_xf_there_colony_strength = { value = sr_fl_2_xf_there_colony_strength }
 sr_disp_fl_2_xf_strength = { value = sr_fl_2_xf_strength }
 sr_disp_fl_2_xf_stay_strength = { value = sr_fl_2_xf_left }
 sr_disp_fl_2_xf_there_strength = { value = sr_fl_2_xf_there_strength }
@@ -4263,9 +4265,9 @@ sr_disp_fl_3_xf_there_tender = { value = sr_fl_3_xf_there_tender }
 sr_disp_fl_3_xf_marines = { value = sr_fl_3_xf_marines_moved }
 sr_disp_fl_3_xf_stay_marines = { value = sr_fl_3_xf_stay_marines }
 sr_disp_fl_3_xf_there_marines = { value = sr_fl_3_xf_there_marines }
-sr_disp_fl_3_xf_colony = { value = sr_fl_3_xf_colony }
-sr_disp_fl_3_xf_stay_colony = { value = sr_fl_3_xf_stay_colony }
-sr_disp_fl_3_xf_there_colony = { value = sr_fl_3_xf_there_colony }
+sr_disp_fl_3_xf_colony_strength = { value = sr_fl_3_xf_colony_strength }
+sr_disp_fl_3_xf_stay_colony_strength = { value = sr_fl_3_xf_stay_colony_strength }
+sr_disp_fl_3_xf_there_colony_strength = { value = sr_fl_3_xf_there_colony_strength }
 sr_disp_fl_3_xf_strength = { value = sr_fl_3_xf_strength }
 sr_disp_fl_3_xf_stay_strength = { value = sr_fl_3_xf_left }
 sr_disp_fl_3_xf_there_strength = { value = sr_fl_3_xf_there_strength }
@@ -4295,9 +4297,9 @@ sr_disp_fl_4_xf_there_tender = { value = sr_fl_4_xf_there_tender }
 sr_disp_fl_4_xf_marines = { value = sr_fl_4_xf_marines_moved }
 sr_disp_fl_4_xf_stay_marines = { value = sr_fl_4_xf_stay_marines }
 sr_disp_fl_4_xf_there_marines = { value = sr_fl_4_xf_there_marines }
-sr_disp_fl_4_xf_colony = { value = sr_fl_4_xf_colony }
-sr_disp_fl_4_xf_stay_colony = { value = sr_fl_4_xf_stay_colony }
-sr_disp_fl_4_xf_there_colony = { value = sr_fl_4_xf_there_colony }
+sr_disp_fl_4_xf_colony_strength = { value = sr_fl_4_xf_colony_strength }
+sr_disp_fl_4_xf_stay_colony_strength = { value = sr_fl_4_xf_stay_colony_strength }
+sr_disp_fl_4_xf_there_colony_strength = { value = sr_fl_4_xf_there_colony_strength }
 sr_disp_fl_4_xf_strength = { value = sr_fl_4_xf_strength }
 sr_disp_fl_4_xf_stay_strength = { value = sr_fl_4_xf_left }
 sr_disp_fl_4_xf_there_strength = { value = sr_fl_4_xf_there_strength }
@@ -4327,9 +4329,9 @@ sr_disp_fl_5_xf_there_tender = { value = sr_fl_5_xf_there_tender }
 sr_disp_fl_5_xf_marines = { value = sr_fl_5_xf_marines_moved }
 sr_disp_fl_5_xf_stay_marines = { value = sr_fl_5_xf_stay_marines }
 sr_disp_fl_5_xf_there_marines = { value = sr_fl_5_xf_there_marines }
-sr_disp_fl_5_xf_colony = { value = sr_fl_5_xf_colony }
-sr_disp_fl_5_xf_stay_colony = { value = sr_fl_5_xf_stay_colony }
-sr_disp_fl_5_xf_there_colony = { value = sr_fl_5_xf_there_colony }
+sr_disp_fl_5_xf_colony_strength = { value = sr_fl_5_xf_colony_strength }
+sr_disp_fl_5_xf_stay_colony_strength = { value = sr_fl_5_xf_stay_colony_strength }
+sr_disp_fl_5_xf_there_colony_strength = { value = sr_fl_5_xf_there_colony_strength }
 sr_disp_fl_5_xf_strength = { value = sr_fl_5_xf_strength }
 sr_disp_fl_5_xf_stay_strength = { value = sr_fl_5_xf_left }
 sr_disp_fl_5_xf_there_strength = { value = sr_fl_5_xf_there_strength }
@@ -4359,9 +4361,9 @@ sr_disp_fl_6_xf_there_tender = { value = sr_fl_6_xf_there_tender }
 sr_disp_fl_6_xf_marines = { value = sr_fl_6_xf_marines_moved }
 sr_disp_fl_6_xf_stay_marines = { value = sr_fl_6_xf_stay_marines }
 sr_disp_fl_6_xf_there_marines = { value = sr_fl_6_xf_there_marines }
-sr_disp_fl_6_xf_colony = { value = sr_fl_6_xf_colony }
-sr_disp_fl_6_xf_stay_colony = { value = sr_fl_6_xf_stay_colony }
-sr_disp_fl_6_xf_there_colony = { value = sr_fl_6_xf_there_colony }
+sr_disp_fl_6_xf_colony_strength = { value = sr_fl_6_xf_colony_strength }
+sr_disp_fl_6_xf_stay_colony_strength = { value = sr_fl_6_xf_stay_colony_strength }
+sr_disp_fl_6_xf_there_colony_strength = { value = sr_fl_6_xf_there_colony_strength }
 sr_disp_fl_6_xf_strength = { value = sr_fl_6_xf_strength }
 sr_disp_fl_6_xf_stay_strength = { value = sr_fl_6_xf_left }
 sr_disp_fl_6_xf_there_strength = { value = sr_fl_6_xf_there_strength }
@@ -4391,9 +4393,9 @@ sr_disp_fl_7_xf_there_tender = { value = sr_fl_7_xf_there_tender }
 sr_disp_fl_7_xf_marines = { value = sr_fl_7_xf_marines_moved }
 sr_disp_fl_7_xf_stay_marines = { value = sr_fl_7_xf_stay_marines }
 sr_disp_fl_7_xf_there_marines = { value = sr_fl_7_xf_there_marines }
-sr_disp_fl_7_xf_colony = { value = sr_fl_7_xf_colony }
-sr_disp_fl_7_xf_stay_colony = { value = sr_fl_7_xf_stay_colony }
-sr_disp_fl_7_xf_there_colony = { value = sr_fl_7_xf_there_colony }
+sr_disp_fl_7_xf_colony_strength = { value = sr_fl_7_xf_colony_strength }
+sr_disp_fl_7_xf_stay_colony_strength = { value = sr_fl_7_xf_stay_colony_strength }
+sr_disp_fl_7_xf_there_colony_strength = { value = sr_fl_7_xf_there_colony_strength }
 sr_disp_fl_7_xf_strength = { value = sr_fl_7_xf_strength }
 sr_disp_fl_7_xf_stay_strength = { value = sr_fl_7_xf_left }
 sr_disp_fl_7_xf_there_strength = { value = sr_fl_7_xf_there_strength }
@@ -4423,9 +4425,9 @@ sr_disp_fl_8_xf_there_tender = { value = sr_fl_8_xf_there_tender }
 sr_disp_fl_8_xf_marines = { value = sr_fl_8_xf_marines_moved }
 sr_disp_fl_8_xf_stay_marines = { value = sr_fl_8_xf_stay_marines }
 sr_disp_fl_8_xf_there_marines = { value = sr_fl_8_xf_there_marines }
-sr_disp_fl_8_xf_colony = { value = sr_fl_8_xf_colony }
-sr_disp_fl_8_xf_stay_colony = { value = sr_fl_8_xf_stay_colony }
-sr_disp_fl_8_xf_there_colony = { value = sr_fl_8_xf_there_colony }
+sr_disp_fl_8_xf_colony_strength = { value = sr_fl_8_xf_colony_strength }
+sr_disp_fl_8_xf_stay_colony_strength = { value = sr_fl_8_xf_stay_colony_strength }
+sr_disp_fl_8_xf_there_colony_strength = { value = sr_fl_8_xf_there_colony_strength }
 sr_disp_fl_8_xf_strength = { value = sr_fl_8_xf_strength }
 sr_disp_fl_8_xf_stay_strength = { value = sr_fl_8_xf_left }
 sr_disp_fl_8_xf_there_strength = { value = sr_fl_8_xf_there_strength }
@@ -4455,9 +4457,9 @@ sr_disp_fl_9_xf_there_tender = { value = sr_fl_9_xf_there_tender }
 sr_disp_fl_9_xf_marines = { value = sr_fl_9_xf_marines_moved }
 sr_disp_fl_9_xf_stay_marines = { value = sr_fl_9_xf_stay_marines }
 sr_disp_fl_9_xf_there_marines = { value = sr_fl_9_xf_there_marines }
-sr_disp_fl_9_xf_colony = { value = sr_fl_9_xf_colony }
-sr_disp_fl_9_xf_stay_colony = { value = sr_fl_9_xf_stay_colony }
-sr_disp_fl_9_xf_there_colony = { value = sr_fl_9_xf_there_colony }
+sr_disp_fl_9_xf_colony_strength = { value = sr_fl_9_xf_colony_strength }
+sr_disp_fl_9_xf_stay_colony_strength = { value = sr_fl_9_xf_stay_colony_strength }
+sr_disp_fl_9_xf_there_colony_strength = { value = sr_fl_9_xf_there_colony_strength }
 sr_disp_fl_9_xf_strength = { value = sr_fl_9_xf_strength }
 sr_disp_fl_9_xf_stay_strength = { value = sr_fl_9_xf_left }
 sr_disp_fl_9_xf_there_strength = { value = sr_fl_9_xf_there_strength }

@@ -42,9 +42,10 @@
 # takes no fleet and can't be intercepted, still launches (the coordinator's
 # decision for the owner, review of the colony ships PR).
 #
-# By hand (colony ships design § 3.1, Stage 3; sr_cf_by_hand, the Dispatch
-# control): under Full Colonies the programme builds colony ships at Earth for
-# the player to send (sr_cf_build_by_hand) in place of the target and the pick.
+# By hand (colony ships design § 3.1, Stage 3; § 14; sr_cf_by_hand, the
+# Dispatch control): under Full Colonies each goal the bar reaches goes aboard
+# a fleet at Earth as colony ship strength, for the player to send
+# (sr_cf_build_by_hand), in place of the target and the pick.
 # The AI never dispatches by hand: one that inherits the setting from a player
 # (a revolution's winner, or a country a player left) drops it here, before the
 # launch, as sr_sc_month drops sr_sc_orders_only (§ 5). Under Simple Colonies
@@ -292,6 +293,7 @@ sr_cf_note_diverted = {
 		set_variable = { name = sr_cf_notice_target value = $TARGET$ }
 		set_variable = { name = sr_cf_notice_founded value = $FOUNDED$ }
 		if = { limit = { has_variable = sr_cf_notice_waiting } remove_variable = sr_cf_notice_waiting }
+		if = { limit = { has_variable = sr_cf_notice_left } remove_variable = sr_cf_notice_left }
 		trigger_event = { id = space_race_events.92 days = 1 }
 	}
 }
@@ -302,6 +304,7 @@ sr_cf_note_lost = {
 		set_variable = { name = sr_cf_notice_target value = $TARGET$ }
 		if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
 		if = { limit = { has_variable = sr_cf_notice_waiting } remove_variable = sr_cf_notice_waiting }
+		if = { limit = { has_variable = sr_cf_notice_left } remove_variable = sr_cf_notice_left }
 		trigger_event = { id = space_race_events.92 days = 1 }
 	}
 }
@@ -310,6 +313,7 @@ sr_cf_clear_notice = {
 	if = { limit = { has_variable = sr_cf_notice_target } remove_variable = sr_cf_notice_target }
 	if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
 	if = { limit = { has_variable = sr_cf_notice_waiting } remove_variable = sr_cf_notice_waiting }
+	if = { limit = { has_variable = sr_cf_notice_left } remove_variable = sr_cf_notice_left }
 }
 # The caught notice's own variables (Stage 3), once the .92 that showed it is read.
 sr_cf_clear_notice_caught = {

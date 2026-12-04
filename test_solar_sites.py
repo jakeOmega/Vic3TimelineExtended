@@ -836,7 +836,10 @@ class FleetTest(unittest.TestCase):
             with self.subTest(site=site.key):
                 self.assertIn(f"set_local_variable = {{ name = sr_cf_new_site value = {site.index} }}", body)
                 self.assertIn(f"value = sr_cf_cost_{site.key}", body)
-                self.assertLess(body.index("subtract = var:sr_goal_before_colony"), body.index("sr_cf_store_new = {"))
+                # the cost is spent through the draw (colony ships design § 14: our
+                # stores at Earth first under Full, then the bar) before the fleet goes
+                self.assertIn("set_local_variable = { name = sr_cf_spend_amt value = var:sr_goal_before_colony }", body)
+                self.assertLess(body.index("sr_cf_spend = yes"), body.index("sr_cf_store_new = {"))
                 gate = re.findall(r"sr_launch_window_gate_check = \{ BODY = (\w+) \}", body)
                 self.assertEqual(gate, [site.body] if site.body else [])
                 arrival = _block(self.values, f"sr_cf_arrival_{site.key}")
@@ -888,12 +891,12 @@ class FleetTest(unittest.TestCase):
                                                         "sr_cf_after_found", "=", "{", "INDEX", "=", str(site.index), "}"])
                     self.assertNotIn("sr_cf_has_free_slot", eligible)
                     self.assertEqual(gss.transit_body(site), "moon")
-                    # the spend before the claim: progress pays the world's cost, then it is founded
+                    # the spend before the claim: our stores at Earth and the bar pay the
+                    # world's cost (sr_cf_spend, colony ships design § 14), then it is founded
                     now = gss.effect_body(self.effects, gss.cf_found_now_call(site))
                     self.assertLess(now.index(f"set_variable = {{ name = sr_goal_before_colony value = sr_cf_cost_{k} }}"),
-                                    now.index("change_variable = { name = sr_progress_solar_colonization "
-                                              "subtract = var:sr_goal_before_colony }"))
-                    self.assertLess(now.index("subtract = var:sr_goal_before_colony"), now.index(f"sr_site_found_{k} = yes"))
+                                    now.index("sr_cf_spend = yes"))
+                    self.assertLess(now.index("sr_cf_spend = yes"), now.index(f"sr_site_found_{k} = yes"))
                     # the double claim it can't make: the self-check before the claim
                     found = _block(_raw(str(gss.EFFECTS_OUT)), f"sr_site_found_{k}")
                     guard = f"has_global_variable = sr_site_holder_{k}"
@@ -905,11 +908,11 @@ class FleetTest(unittest.TestCase):
                     # under Full a fleet bound for the world's location (colony ships design § 3.1)
                     self.assertIn(f"sr_cf_store_new = {{ LOC = {site.location} CODE = {gss.location_code(site.location)} }}",
                                   dispatch)
-                    self.assertIn(f"set_local_variable = {{ name = sr_cf_new_stage value = {site.stage} }}", dispatch)
+                    self.assertIn(f"set_local_variable = {{ name = sr_cf_new_goal value = sr_cf_goal_{k} }}", dispatch)
                     self.assertIn(f"sr_cf_reach_{site.location} = yes", eligible)
-                    # a free slot, or (under Full) a colony fleet of ours at Earth that
-                    # may go in its place (review of the colony ships PR)
-                    slot = f"sr_cf_slot_for_{site.location}_{site.stage} = yes"
+                    # a free slot, or (under Full) our lowest store at Earth when the cost
+                    # draws it to nothing (colony ships design § 14)
+                    slot = f"sr_cf_slot_free_for = {{ COST = sr_cf_cost_{k} }}"
                     self.assertIn(slot, eligible)
                     self.assertLess(eligible.index(f"sr_cf_targetable_{k} = yes"), eligible.index(slot))
         ready = _block(self.triggers, "sr_cf_target_ready")
@@ -917,7 +920,7 @@ class FleetTest(unittest.TestCase):
             with self.subTest(target=site.key):
                 branch = re.search(rf"AND = \{{ var:sr_cf_target = {site.index} ([^\n]*) \}}\n", ready)
                 self.assertTrue(branch, site.key)
-                self.assertEqual(f"sr_cf_slot_for_{site.location}_{site.stage} = yes" in branch.group(1),
+                self.assertEqual(f"sr_cf_slot_free_for = {{ COST = sr_cf_cost_{site.key} }}" in branch.group(1),
                                  site not in gss.LUNAR)
                 self.assertNotIn("sr_cf_has_free_slot", branch.group(1))
                 self.assertIn(f"sr_cf_targetable_{site.key} = yes", branch.group(1))

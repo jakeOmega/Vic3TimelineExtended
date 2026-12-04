@@ -26,21 +26,11 @@ sr_solar_colonization_goal = {
 	# gen_solar_sites.STAGE_GOALS; lunar colonization design § 3.2). Under simple
 	# and full colonies, with a target, the target's own goal (the stages are no
 	# locks there; slices 2-3 design § 9), the landing site's discount included.
-	# Under Full with By Hand dispatch, the price of the next colony ship
-	# (sr_cf_hand_goal, the goal of its stage, with no discount), so the bar fills
-	# to what the next ship costs (the review of colony ships Stage 3: the bar
-	# read 100% at the landing site's discounted goal for months with no ship).
-	# No loop: sr_cf_hand_stage reads sr_cf_targetable_<key>, which reads no goal.
+	# Under Full with By Hand dispatch the same figure is the size of each load
+	# that goes aboard (sr_cf_build_by_hand; colony ships design § 14), so the
+	# bar fills to what it loads.
 	value = sr_colonization_goal_stage_0
 	if = {
-		limit = {
-			sr_colonies_full_enabled = yes
-			has_variable = sr_cf_by_hand
-			sr_cf_hand_stage >= 0
-		}
-		value = sr_cf_hand_goal
-	}
-	else_if = {
 		limit = {
 			sr_colonies_contested_enabled = yes
 			has_variable = sr_cf_target
@@ -895,9 +885,14 @@ sr_eta_months_interstellar_probe = {
 	min = 0
 	divide = sr_pace_rate_interstellar_probe
 }
+# Under Full Colonies' Automatic dispatch our stores at Earth pay a launch first
+# (sr_cf_spend; colony ships design § 14), so they count toward the next one
+# (sr_cf_store_total, 0 under the other settings). Under By Hand the bar's goal
+# is the next load, which the stores don't fill.
 sr_eta_months_solar_colonization = {
 	value = sr_solar_colonization_goal
 	if = { limit = { has_variable = sr_progress_solar_colonization } subtract = var:sr_progress_solar_colonization }
+	if = { limit = { NOT = { has_variable = sr_cf_by_hand } } subtract = sr_cf_store_total }
 	min = 0
 	divide = sr_pace_rate_solar_colonization
 }
@@ -1104,16 +1099,18 @@ sr_mission_bill_earth_orbit = {
 # Under Full Colonies, what holds our next colony ship, read live for Colony
 # Fleets' hold line (colony ships design § 6.1; review of the colony ships PR:
 # a held programme showed no reason): 0 nothing, 1 an enemy fleet at Earth, 2
-# no fleet slot (and no colony fleet waiting at Earth to send instead), 3 our
+# no fleet slot (none free, and no store at Earth that the launch's cost would
+# draw to nothing and so free: sr_cf_slot_free_for, § 14), 3 our
 # target never in reach on our drive, 4 our target out of reach this month, 5
 # a fleet of a power at war with us at our target's location or on its way
 # there (Stage 2, colony ships design § 5: sr_cf_target_war_clear; named before
 # 4, which changes month by month). 1 and 2 hold every world beyond the Moon,
 # so not a lunar target; 3 to 5 only a target beyond the Moon. Progress is kept
-# while it waits. By Hand (Stage 3, § 3.1) has its own two: 6 Earth hostile to a
-# colony fleet (sr_cf_earth_hostile: an enemy fleet, or an enemy's Orbital
-# Battlestation), for every ship since each waits at Earth, and 7 no fleet slot
-# and no colony fleet of the ship's stage waiting at Earth (sr_cf_hand_has_room).
+# while it waits. By Hand (Stage 3, § 3.1; § 14) has its own two: 6 Earth
+# hostile to a colony fleet (sr_cf_earth_hostile: an enemy fleet, or an enemy's
+# Orbital Battlestation), since each load waits at Earth, and 7 no fleet slot
+# free and no store at Earth to take the load (sr_cf_load_room), while some
+# world is open to us (sr_cf_any_targetable).
 sr_cf_hold_value = {
 	value = 0
 	if = {
@@ -1128,8 +1125,8 @@ sr_cf_hold_value = {
 		}
 		else_if = {
 			limit = {
-				sr_cf_hand_stage >= 0
-				NOT = { sr_cf_hand_has_room = yes }
+				sr_cf_any_targetable = yes
+				NOT = { sr_cf_load_room = yes }
 			}
 			value = 7
 		}
@@ -1154,8 +1151,7 @@ sr_cf_hold_value = {
 				OR = {
 					AND = {
 						NOT = { has_variable = sr_cf_target }
-						NOT = { sr_cf_has_free_slot = yes }
-						NOT = { sr_fl_cf_any_idle_at_earth = yes }
+						NOT = { sr_cf_any_has_slot = yes }
 					}
 					AND = {
 						sr_cf_target_beyond_moon = yes

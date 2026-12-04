@@ -4671,6 +4671,15 @@ space_race_events.92 = {
 				trigger = { has_variable = sr_cf_notice_waiting }
 				desc = space_race_events.92.d_waiting
 			}
+			# Colony ships design § 14: a fleet that founded a cheaper site keeps
+			# the rest of its colony ship strength (sr_cf_notice_left).
+			triggered_desc = {
+				trigger = {
+					has_variable = sr_cf_notice_founded
+					has_variable = sr_cf_notice_left
+				}
+				desc = space_race_events.92.d_diverted_left
+			}
 			triggered_desc = {
 				trigger = { has_variable = sr_cf_notice_founded }
 				desc = space_race_events.92.d_diverted
@@ -5277,30 +5286,14 @@ space_race_events.101 = {
 			}
 			custom_tooltip = sr_battle_dead_tt
 		}
-		# Colony ships design § 3.5: the colony ships aboard our fleets there,
-		# and those lost, only when any were aboard; one ship in its own words.
+		# Colony ships design § 3.5: the colony ship strength aboard our fleets
+		# there, and what was lost, only when any was aboard (§ 14).
 		if = {
 			limit = {
 				has_variable = sr_battle_cf_aboard
-				var:sr_battle_cf_aboard >= 2
+				var:sr_battle_cf_aboard >= 1
 			}
 			custom_tooltip = sr_battle_colony_tt
-		}
-		else_if = {
-			limit = {
-				has_variable = sr_battle_cf_aboard
-				var:sr_battle_cf_aboard >= 1
-				has_variable = sr_battle_cf_lost
-				var:sr_battle_cf_lost >= 1
-			}
-			custom_tooltip = sr_battle_colony_one_lost_tt
-		}
-		else_if = {
-			limit = {
-				has_variable = sr_battle_cf_aboard
-				var:sr_battle_cf_aboard >= 1
-			}
-			custom_tooltip = sr_battle_colony_one_kept_tt
 		}
 	}
 

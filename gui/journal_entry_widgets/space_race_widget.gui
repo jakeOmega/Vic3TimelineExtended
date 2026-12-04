@@ -7021,19 +7021,20 @@ types space_race_widget_types
 					}
 				}
 			}
-			### By Hand with no target (the review of colony ships Stage 3): nothing is
-			### chosen at launch; the next colony ship is built for the lowest open stage
-			### (sr_cf_hand_stage), and Choose sets the target that sets it.
+			### By Hand with no target (the review of colony ships Stage 3; § 14):
+			### nothing is chosen at launch; each time the bar reaches its goal, the
+			### stage's, that goal goes aboard our store at Earth (the load's size),
+			### and Choose sets the target whose goal sets it instead.
 			te_sr_cf_dest_row = {
 				blockoverride "dest_row" {
 					visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_target'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_by_hand'), '(CFixedPoint)1' ) )]"
-					tooltip = "je_space_race_widget_cf_destination_hand"
+					tooltip = "je_space_race_widget_cf_destination_load"
 				}
 				blockoverride "dest_label" {
-					text = "je_space_race_widget_cf_next_ship_label"
+					text = "je_space_race_widget_cf_load_label"
 				}
 				blockoverride "dest_value" {
-					text = "je_space_race_widget_cf_next_hand"
+					text = "je_space_race_widget_cf_load_value"
 				}
 				blockoverride "dest_button" {
 					button = {
@@ -7144,6 +7145,19 @@ types space_race_widget_types
 				}
 				blockoverride "row_value" {
 					text = "je_space_race_widget_cf_ships_figure"
+				}
+			}
+			### Our stores (colony ships design § 14): the colony ship strength
+			### waiting at Earth in fleets of colony ships alone with no site, which
+			### our next Automatic launch draws first, or By Hand's loads join.
+			te_sr_value_row = {
+				visible = "[GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_store_total'), '(CFixedPoint)0' )]"
+				tooltip = "je_space_race_widget_cf_store_tt"
+				blockoverride "row_label" {
+					text = "je_space_race_widget_cf_store_label"
+				}
+				blockoverride "row_value" {
+					text = "je_space_race_widget_cf_store_figure"
 				}
 			}
 			te_sr_cf_fleet_rows = {
@@ -9626,22 +9640,6 @@ types space_race_widget_types
 					elide = right
 					block "fs_aboard" {}
 				}
-				textbox = {
-					autoresize = yes
-					max_width = 200
-					align = left|nobaseline
-					using = te_sr_fontsize_row
-					elide = right
-					text = "je_space_race_widget_fo_stage"
-				}
-				textbox = {
-					autoresize = yes
-					max_width = 60
-					align = left|nobaseline
-					using = te_sr_fontsize_row
-					elide = right
-					block "fs_stage" {}
-				}
 			}
 			### The heads, te_sr_found_row's widths.
 			flowcontainer = {
@@ -9679,8 +9677,8 @@ types space_race_widget_types
 					align = left|nobaseline
 					using = te_sr_fontsize_row
 					elide = right
-					text = "je_space_race_widget_fo_col_refund"
-					tooltip = "je_space_race_widget_fo_col_refund_tt"
+					text = "je_space_race_widget_fo_col_cost"
+					tooltip = "je_space_race_widget_fo_col_cost_tt"
 				}
 			}
 			block "fs_rows" {}
@@ -9692,10 +9690,10 @@ types space_race_widget_types
 	}
 
 	### One world in a fleet's Found popup: its icon and name (Solar System's
-	### hover), its stage, its holder as Solar System shows it, what founding it
-	### returns to the bar, and Found, greyed with the reason (claimed, ruined,
-	### its stage above the ships', closed to us, an enemy fleet here). The popup
-	### stays open. 24 + 160 + 50 + 122 + 80 + 80 + 5 × 3 + 2 × 4 = 539.
+	### hover), its stage, its holder as Solar System shows it, the colony ship
+	### strength founding it uses (its goal; § 14), and Found, greyed with the
+	### reason (claimed, ruined, more than the fleet carries, closed to us, an
+	### enemy fleet here). The popup stays open. 24 + 160 + 50 + 122 + 80 + 80 + 5 × 3 + 2 × 4 = 539.
 	type te_sr_found_row = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -9836,7 +9834,7 @@ types space_race_widget_types
 		widget = {
 			size = { 80 24 }
 			parentanchor = vcenter
-			tooltip = "je_space_race_widget_fo_col_refund_tt"
+			tooltip = "je_space_race_widget_fo_col_cost_tt"
 
 			textbox = {
 				parentanchor = left|vcenter
@@ -9845,7 +9843,7 @@ types space_race_widget_types
 				align = left|nobaseline
 				using = te_sr_fontsize_row
 				elide = right
-				block "fo_refund" {}
+				block "fo_cost" {}
 			}
 		}
 		widget = {
@@ -11759,14 +11757,17 @@ types space_race_widget_types
 				}
 
 				### Its colony ships as a ship type (colony ships design § 6.2, Stage
-				### 3): how many, and the stage they were built for, while it
-				### carries any. The icon is the card's placeholder.
+				### 3): their colony ship strength (§ 14), while it carries any. The
+				### icon is the card's placeholder.
 				flowcontainer = {
 					direction = horizontal
 					spacing = 6
 					block "fl_colony_visible" {}
 
 					te_sr_page_tile = {
+						blockoverride "tile_tooltip" {
+							tooltip = "je_space_race_widget_fw_colony_tt"
+						}
 						blockoverride "tile_icon" {
 							texture = "gfx/interface/icons/event_icons/je_space_race_solar_colonization.dds"
 						}
@@ -11776,22 +11777,6 @@ types space_race_widget_types
 						blockoverride "tile_value" {
 							te_sr_page_value = {
 								block "fp_colony" {}
-							}
-						}
-					}
-					te_sr_page_tile = {
-						blockoverride "tile_tooltip" {
-							tooltip = "je_space_race_widget_fw_colony_stage_tt"
-						}
-						blockoverride "tile_icon" {
-							texture = "gfx/interface/icons/event_icons/je_space_race_solar_colonization.dds"
-						}
-						blockoverride "tile_caption" {
-							text = "je_space_race_widget_fw_colony_stage"
-						}
-						blockoverride "tile_value" {
-							te_sr_page_value = {
-								block "fp_colony_stage" {}
 							}
 						}
 					}
