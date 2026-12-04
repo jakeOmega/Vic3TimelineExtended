@@ -158,11 +158,12 @@ te_pa_orgv_can_expropriate = {
 	te_pa_osa_pledge_running = no
 	te_pa_orgv_expr_value > 0
 }
-# Attack and Sabotage of infrastructure: no amnesty's pledge running, a quarter's dues, an incorporated state to strike;
-# for the National organization (slice C, § 21.10), one of its states not under the mark already
-# (te_pa_orgv_c_has_tgt).
+# Attack and Sabotage of infrastructure: its country holds the explosives technology (P5, te_pa_orgv_explosives), no
+# amnesty's pledge running, a quarter's dues, an incorporated state to strike; for the National organization (slice C,
+# § 21.10), one of its states not under the mark already (te_pa_orgv_c_has_tgt).
 te_pa_orgv_can_attack = {
 	te_pa_orgv_kit_attack = yes
+	te_pa_orgv_explosives = yes
 	te_pa_osa_pledge_running = no
 	te_pa_orgv_affordable = yes
 	trigger_if = {
@@ -175,6 +176,7 @@ te_pa_orgv_can_attack = {
 }
 te_pa_orgv_can_sabotage_infra = {
 	te_pa_orgv_kit_sabotage_infra = yes
+	te_pa_orgv_explosives = yes
 	te_pa_osa_pledge_running = no
 	te_pa_orgv_affordable = yes
 	trigger_if = {

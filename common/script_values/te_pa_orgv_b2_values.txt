@@ -133,12 +133,32 @@ te_pa_osa_protect_end = {
 	value = te_history_month_index
 	add = te_pa_osa_protect_months
 }
-# Country scope (te_pa_osa_refresh, the one site): the authority its states under Protect hold, 50 each.
+# P5 (the play-test notes of 2026-12-03; the owner's P-e, "As the table": Protect has no gate, and the modern doctrine
+# improves it): once the country has researched Terrorism and Antiterrorism, a state under guard holds this share of
+# its authority (te_pa_osa_protect_tech). A first guess: the table offered "doubles its effect or halves its
+# authority", and halving the authority was taken (one figure, read by the gate, the hold and the hover alike).
+te_pa_osa_protect_tech_mult = 0.5
+# Country scope: the authority a state under guard holds for this country now, 50, or 25 with the technology. The
+# button's gate, its hover and the hold (te_pa_osa_protect_auth_total) all read it, so a guard already standing when
+# the technology arrives holds the lower figure from the next month's end.
+te_pa_osa_protect_authority_now = {
+	value = te_pa_osa_protect_authority
+	if = {
+		limit = { te_pa_osa_protect_tech = yes }
+		multiply = te_pa_osa_protect_tech_mult
+	}
+}
+# Country scope (te_pa_osa_refresh, the one site): the authority its states under Protect hold, 50 each (25 with the
+# technology: the count of states at the base, then the country's share).
 te_pa_osa_protect_auth_total = {
 	value = 0
 	every_scope_state = {
 		limit = { te_pa_osa_v_st_protect > te_history_month_index }
 		add = te_pa_osa_protect_authority
+	}
+	if = {
+		limit = { te_pa_osa_protect_tech = yes }
+		multiply = te_pa_osa_protect_tech_mult
 	}
 }
 

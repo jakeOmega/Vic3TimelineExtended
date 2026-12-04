@@ -134,6 +134,9 @@ concept_colonial_overreach = {}
 # What a colonial territory, an overseas colony and a colonial subject are,
 # defined once (the 2026-10-27 GUI audit, CE-4: written out five times before).
 concept_colonial_territory = {}
+# Separated from the Capital: the colony test's geography and its closeness
+# ladder (colonial_geography_triggers.txt), defined once (2026-12-04 review).
+concept_separated_from_capital = {}
 concept_overseas_colony = {}
 concept_colonial_subject = {}
 concept_united_nations_system = {}
@@ -420,6 +423,10 @@ concept_te_pa_org_goal_defend = {}
 concept_te_pa_org_kind_union = {}
 concept_te_pa_org_kind_vanguard = {}
 concept_te_pa_org_kind_national = {}
+# The bombings an organization needs Dynamite for (P5 of the play-test notes of 2026-12-03, the owner's P-e: "As the
+# table"): Attack and the three Sabotages, gated by te_pa_orgv_explosives. The aims' and kinds' concepts link it on the
+# acts it covers, so a concept at the hover's 500 characters still names the gate.
+concept_te_pa_org_bombing = {}
 
 # Private Actors: the system's terms as concepts (the owner, 2026-11-29: "holding strength and trouble, and maybe
 # holding points - any others you think might be worth it?", and "looks good" to the list). Each name is the term's

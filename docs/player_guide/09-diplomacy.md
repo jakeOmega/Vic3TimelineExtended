@@ -316,6 +316,23 @@ target cede a state or face your diplomatic play. "An Opportunity for Union"
 comes when relations are warm. Their options and costs are in [Irredentist event
 list](19-appendix-events.md#irredentist-event-list).
 
+### Demands and plays against a subject
+
+When a demand is made of another country's subject, the subject still answers
+it. If the subject agrees to cede the state, its overlord must agree as well.
+The overlord can allow the cession, which earns 10 relations with the demander,
+or forbid it. Forbidding costs 20 relations, raises the subject's liberty desire
+for five years as the resentment fades, and brings the demander's diplomatic
+play against the subject. If the demander or the subject is already in another
+play, no play opens, and forbidding costs twice as much.
+
+When an irredentist opens a play against a subject that conducts its own foreign
+affairs, such as a dominion or a protectorate, the overlord is asked whether to
+stand by the subject and join the play on its side, or to leave the subject to
+answer alone. An overlord already in another play is only told. A subject that
+backs down from a play for Reunify the Nation becomes part of the country that
+opened it.
+
 ### A bloc leader's blessing
 
 A bloc member that doesn't lead its bloc can't use the reunification war goal

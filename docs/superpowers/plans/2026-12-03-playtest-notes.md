@@ -85,10 +85,10 @@ ceilings show their terms.
 
 **Change** (rules, M; § Decisions, D-a):
 
-- [ ] **The fill counts the overlord's land.** At `colonial_geography_effects.txt:78`, a state links where its owner is
+- [x] **The fill counts the overlord's land.** At `colonial_geography_effects.txt:78`, a state links where its owner is
       the country, its overlord, or a direct subject of either; a subject's land joined to its capital through its
       overlord's is no colony. Cases in `test_colonial_geography.py`.
-- [ ] **The overlord decides for a subject it plays.** Recommended: while the subject's overlord is a player, the
+- [x] **The overlord decides for a subject it plays.** Recommended: while the subject's overlord is a player, the
       subject's AI release buttons and its release options are held (the civil-war hold's pattern,
       `colonial_ai_holds_colonies_in_civil_war`, `colonial_empire_triggers.txt:693`), and a release the subject would
       have made becomes an event to the overlord: allow it (as now), or forbid it (the subject's liberty desire and
@@ -96,7 +96,7 @@ ceilings show their terms.
       negotiate or fight. Alternative: a subject of a player runs no entry at all (a subject test in `possible` and
       the re-entry triggers, an invalid outcome, `test_colonial_empire_reentry.py`); simpler, but the subject's
       colonies then never feel decolonization.
-- [ ] Spare an overlord the contagion's year of crisis for its own subject's release (`decolonization.txt:207`: skip
+- [x] Spare an overlord the contagion's year of crisis for its own subject's release (`decolonization.txt:207`: skip
       `scope:decolonizing_parent`'s overlord).
 
 **Guide:** `12-decolonization.md`'s "Freeing colonial subjects" (about lines 370–391) says nothing of subjects running
@@ -131,12 +131,12 @@ which of the four changes below each wrongly counted state needs.
 
 **Step 2, change** (rules, M; § Decisions, D-b picks):
 
-- [ ] **Near islands.** In the fill, a state with no land neighbour, in the capital's strategic region and sharing a sea
+- [x] **Near islands.** In the fill, a state with no land neighbour, in the capital's strategic region and sharing a sea
       node with a linked state of ours counts as linked (`any_sea_node_adjacent_state`, one hop only,
       `scripting_best_practices.md:666`). Corsica, the Balearics and Malta are in `region_southern_europe` with Lazio,
       so Italy keeps them; Britain's Malta, Cuba, Puerto Rico and Taiwan stay colonies of anyone whose capital is in
       another region.
-- [ ] **One state in the way.** A state of ours counts as linked when it borders a foreign state that borders one of
+- [x] **One state in the way.** A state of ours counts as linked when it borders a foreign state that borders one of
       our linked states, straits excluded, as `ce_protectorate_state_borders_linked` reads
       (`colonial_geography_triggers.txt:175`). That answers "when one state blocks full land connection". The owner
       may want the gap held to a state of a subject or an ally (D-b).
@@ -490,6 +490,11 @@ Each gate is also read by the AI's choice of verb, so an AI organization without
 
 **Guide:** `07-social-movements.md` § Organizations and militancy ("What a Union does", "The Vanguard or
 paramilitary", "The National organization") names each gate where it lists the action.
+
+- [x] **Built** (2026-12-04, branch `pn-pa-gates`), as the table: Dynamite for Attack and the three Sabotages, with a
+      fallback to Street Fight and terms for an Armed organization left with no verb; the attack on civilians
+      ungated; Identification Documents for a Sweep; Terrorism and Antiterrorism halving Protect's authority; Mass
+      Surveillance and Automated Surveillance +5 exposure each. `private_actors.md` § Organizations, "Technology gates".
 
 ## P6. Oversight doesn't reach organizations; per-actor toggles
 

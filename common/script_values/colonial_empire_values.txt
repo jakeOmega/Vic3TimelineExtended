@@ -124,6 +124,14 @@ colonial_round_table_state_count = {
 # Round Table (decolonization_events.402.b), and printed by their tooltips.
 colonial_round_table_authority = 200
 
+# How long an overlord's answer can take (2026-12-04): a player's AI subject's
+# request to let a colony go (decol_overlord_asked, decol_ask_overlord) and a
+# declaration in its colony sent to the overlord (decol_offer_pending and the
+# territory's decol_iw_awaiting_overlord, decol_iw_ask_overlord). In days. A
+# popup event waits three months for an answer before it takes its default,
+# so the marks outlast it; each answer clears them sooner.
+decol_overlord_answer_days = 120
+
 # Count of great powers with anti-colonial stance (set via event 14).
 # Self-exclusion is `this = prev`, not `this = ROOT`: the bar reads these
 # through `owner.` from journal-entry scope, where ROOT is not guaranteed to be
