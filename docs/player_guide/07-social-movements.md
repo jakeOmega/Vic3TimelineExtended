@@ -329,10 +329,11 @@ holding's strength only for three years after it is exposed.
 
 Once a year the Union chooses an aim (Its Demand, Recognition, Growth,
 Resistance, Labor's Share or Defend Its Own) and takes one act toward it, paid
-from its Funds. Its page shows the aim, with the law for Its Demand ("Its Demand
-(Universal Suffrage)"), and its kind; hover either for what it wants, what
-makes it want it more and what it does at each stage. Most acts press the firm
-whose harsh company town at home is the strongest.
+from its Funds. Its page shows the aim, with the law for Its Demand, always a
+law on its members' work or welfare ("Its Demand (Workers' Protections)"), and
+its kind; hover either for what it wants, what makes it want it more and what
+it does at each stage. Most acts press the firm whose harsh company town at
+home is the strongest.
 
 | Act | Stage | Does |
 |---|---|---|
@@ -367,9 +368,12 @@ strike:
 They petition, campaign and rally as the Union does, and pursue Its Demand,
 Growth and Resistance; the left and the right also Defend Its Own, and once
 Underground or Armed all three seek **Power**. They never ask for recognition.
-Its Demand is whatever law its movement most wants, of any kind: a fascist or
-cultural majority organization often asks for Ancestral Citizenship or for the
-minority law Violent Hostility. The left and the right fight each other, and
+Its Demand is the law its movement most wants, where that law serves its
+cause: work, ownership and the vote for the left; who belongs, migration and
+the form of rule for the right; the throne and the church for the dynastic
+circles. An organization whose program ranks peoples asks only for a narrower
+citizenship or minority law than the one in force, never a broader one. The
+left and the right fight each other, and
 the Union counts as the left's. If you Favor an organization of one side, each
 organization of the other side loses Standing every quarter, as a firm does when you Favor its
 rival.
@@ -454,11 +458,12 @@ it wants most where its people are least accepted in their homeland:
 acceptance below 40 in any homeland state, then below 60 and 80. A faith's
 organization reads its three most restless states; the national causes and the
 Cossacks never seek Autonomy. Its Demand is the law its movement most wants,
-usually one on citizenship, minority rights or religion: a cultural minority
-asks for a citizenship law that accepts its people (up to Universal
-Citizenship) and for the minority law Protection, a religious minority for
-Total Separation,
-and a slave revolt for Slavery Banned.
+where that law bears on its people: their citizenship and rights, their faith's
+place in the state, their language and schools, or self-rule. A minority's
+organization asks only for a broader citizenship or minority law than the one
+in force, such as Indifference early on, or Protection once it can be enacted.
+A religious minority's often asks for Devolved Administration or a law on
+religion, and a slave revolt's for Slavery Banned.
 
 Its acts land in its states: its people's homeland states for a culture's
 organization, and the three incorporated states with the most turmoil for a
@@ -487,7 +492,9 @@ or an organization's, runs at a time. It asks for one of three things:
 
 - Its Demand: your pledge that the law its movement most wants will be in
   force within two years. Nothing enacts the law for you; a kept pledge earns
-  its Favor, a broken one costs Favor and Grievance.
+  its Favor, a broken one costs Favor and Grievance. An organization petitions
+  only for laws that bear on the people it speaks for: while its movement most
+  wants some other law, it has no Demand and pursues another aim.
 - Recognition, while it is Moderate or Militant.
 - Terms, while it is Underground or Armed: it disarms under a five-year amnesty,
   with its Demand pledged and recognition given where they can be.
