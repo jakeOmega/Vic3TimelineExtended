@@ -362,6 +362,13 @@ TEXT_ALLOW: dict = {
     **{("text", "text set", f"te_pa_kb_concept_{k}"):
        "the Investment Reduction concept's line on the player's firms together: a firm's figure"
        for k in ("share", "plain", "none")},
+    # Playtest notes U2 (2026-12-03): the aims' and kinds' concepts give each its moves by stage, and a Union's press
+    # firms: the Drive against a company town, the boycott of its firm, sabotage of a firm's works.
+    ("text", "text set", "concept_te_pa_org_goal_growth_desc"): "Growth's moves: a Union's Drive against a company town",
+    ("text", "text set", "concept_te_pa_org_goal_share_desc"):
+        "the Share aim is labor's share from the firms: its Drive, boycott and sabotage press firms",
+    ("text", "text set", "concept_te_pa_org_kind_union_desc"):
+        "the Union's moves by stage: Drives against company towns, sabotage of firms",
 }
 
 # The walk table (§ 7.3): every walk over companies, or over a list of them, in a Private Actors definition, by its
