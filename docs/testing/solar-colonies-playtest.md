@@ -1860,3 +1860,8 @@ the tenders' share of a fleet's propellant, and the Extraplanetary Base renamed 
 5. **Extraplanetary Mine.** The building reads Extraplanetary Mine in the build menu, the state view and
    the tooltips; the Colonies section's fifth view button reads Mines, the overview's cell Mine Room, the
    colony page's tile Mine Room. Search the panel and the events for "Extraplanetary Base": none.
+6. **A fleet's landing.** Send a fleet to Mars: when it lands, a feed notice reads "Fleet Arrived: Mars",
+   and its hover "One of our fleets has reached its destination, Mars." Two fleets landing the same week
+   give two notices. Bring one home: "Fleet Arrived: Earth Orbit". An AI's landings give us nothing, and a
+   fleet moved by Transfer posts none. Check the notice can be muted in the message settings like the
+   others.

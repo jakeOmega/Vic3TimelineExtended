@@ -4603,6 +4603,32 @@ class TenderPropellantDisplayTest(unittest.TestCase):
         self.assertEqual(len(re.findall(r'block "fl_dv_tt" \{\s*tooltip = "je_space_race_widget_fl_dv_tt"\s*\}', gui)), 2)
 
 
+class ArrivalNoticeTest(unittest.TestCase):
+    """The owner, 2026-12-04: "Notification when fleets arrive somewhere?" A
+    player's fleet that lands posts one feed notice, its type naming the place,
+    from the landing itself (no extra polling)."""
+
+    def test_a_landing_posts_the_place_s_notice(self):
+        effects = _strip(_raw(FLEET_EFFECTS))
+        arrive = _block(effects, "sr_fl_arrive_at")
+        self.assertRegex(arrive, r"set_variable = \{ name = sr_fl_\$N\$_loc value = var:sr_fl_\$N\$_dest \}")
+        self.assertLess(arrive.index("set_variable = { name = sr_fl_$N$_loc"), arrive.index("sr_fl_arrival_notice"))
+        self.assertRegex(arrive, r"limit = \{ is_player = yes \}\s*sr_fl_arrival_notice = \{ N = \$N\$ \}")
+        notice = _block(effects, "sr_fl_arrival_notice")
+        posted = re.findall(r"var:sr_fl_\$N\$_loc = (\d+) \} post_notification = sr_fleet_arrived_(\w+)_notice", notice)
+        self.assertEqual([(int(code), key) for code, key in posted], [(lc.code, lc.key) for lc in gsf.LOCATIONS])
+        messages = _raw(ROOT / "common/messages/extra_messages.txt")
+        loc = _loc_english()
+        for lc in gsf.LOCATIONS:
+            with self.subTest(location=lc.key):
+                name = f"sr_fleet_arrived_{lc.key}_notice"
+                self.assertRegex(messages, rf"(?m)^{name} = \{{\s*type = country")
+                for part in ("name", "desc", "tooltip"):
+                    self.assertIn(f"notification_{name}_{part}", loc)
+                self.assertIn(f"$sr_loc_name_{lc.key}$", loc[f"notification_{name}_name"])
+                self.assertIn(f"sr_loc_name_{lc.key}", loc)
+
+
 class HoverLengthTest(unittest.TestCase):
     """Review of #1285: the posture buttons' and Target's hovers, built at
     runtime (IsValidTooltip, te_tt_break, ExecuteTooltip) where

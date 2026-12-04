@@ -214,6 +214,10 @@ sr_fl_arrive_at = {
 		sr_fl_arrival_posture_at = { N = $N$ }
 		sr_fl_arrival_contact_at = { N = $N$ }
 		if = {
+			limit = { is_player = yes }
+			sr_fl_arrival_notice = { N = $N$ }
+		}
+		if = {
 			limit = {
 				is_ai = yes
 				sr_fl_$N$_can_land = yes
@@ -225,6 +229,22 @@ sr_fl_arrive_at = {
 			sr_fl_land_at = { N = $N$ }
 		}
 	}
+}
+
+# A player hears that a fleet of theirs has landed (the owner, 2026-12-04:
+# "Notification when fleets arrive somewhere?"): one feed notice a landing,
+# its type naming the place (sr_fleet_arrived_<loc>_notice, extra_messages.txt),
+# by the location codes of gen_launch_windows.LOCATIONS. Display only.
+sr_fl_arrival_notice = {
+	if = { limit = { var:sr_fl_$N$_loc = 1 } post_notification = sr_fleet_arrived_earth_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 2 } post_notification = sr_fleet_arrived_inner_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 3 } post_notification = sr_fleet_arrived_mars_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 4 } post_notification = sr_fleet_arrived_asteroids_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 5 } post_notification = sr_fleet_arrived_jupiter_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 6 } post_notification = sr_fleet_arrived_saturn_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 7 } post_notification = sr_fleet_arrived_uranus_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 8 } post_notification = sr_fleet_arrived_neptune_notice }
+	else_if = { limit = { var:sr_fl_$N$_loc = 9 } post_notification = sr_fleet_arrived_kuiper_notice }
 }
 
 # ---- A slot's month (the country step) ------------------------------------------------------

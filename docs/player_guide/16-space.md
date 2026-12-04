@@ -1569,7 +1569,8 @@ The Space Fleets section shows your fleets, up to nine, each as a card: where it
 is, its drive, its ships by role, and bars for its strength, its propellant in
 km/s, its months of supply and its marines, each now and at full. The arrow at
 a card's right rolls it up to one line. A fleet on its way shows how much of
-the trip is behind it and the weeks until it lands. A fleet can be at one of nine
+the trip is behind it and the weeks until it lands, and a notice tells you where
+it has landed. A fleet can be at one of nine
 locations: Earth Orbit, Mercury & Venus, Mars, the Asteroid Belt, Jupiter,
 Saturn, Uranus, Neptune and the Kuiper Belt.
 
