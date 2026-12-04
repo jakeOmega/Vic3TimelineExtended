@@ -79,3 +79,28 @@ te_pa_rec_none_open = {
 		var:te_pa_rec_$H$_open <= 0
 	}
 }
+
+# Company scope. Kind H is built up enough for the firm to found another by its own rule: the own verbs, welfare's
+# further town and diversifying (the owner, 2026-12-04: two holdings of a kind building at once,
+# te_pa_rec_build_at_once). True when it holds none of the kind. With one, the one is full (te_pa_dv_full_h, as
+# before). With several, fewer of its records are open than te_pa_rec_build_at_once and than its count (the tally's
+# te_pa_rec_<h>_open; a record with no ceiling yet is open). None of them may have been founded since the kind's last
+# quarter (no ceiling yet), so a firm still founds at most one of a kind a turn. At 1 this is "every one full".
+te_pa_rec_built_up = {
+	OR = {
+		te_pa_dv_full_h = { H = $H$ }
+		AND = {
+			te_pa_rec_many = { H = $H$ }
+			has_variable = te_pa_rec_$H$_open
+			var:te_pa_rec_$H$_open < te_pa_rec_build_at_once
+			var:te_pa_rec_$H$_open < var:te_pa_$H$_n
+			NOT = {
+				any_in_list = {
+					variable = te_pa_rec_list
+					has_tag = te_pa_rec_$H$
+					NOT = { has_variable = te_pa_rec_ceil }
+				}
+			}
+		}
+	}
+}

@@ -1486,15 +1486,25 @@ class CapsAndSpanTest(unittest.TestCase):
                 self.assertEqual([r.vars["te_pa_rec_state"].name for r in live(world, "town")],
                                  ["B"] if seat_free else [])
 
+    @staticmethod
+    def at_once(run, n):
+        """te_pa_rec_build_at_once read as n, the one value the rule reads (1: PR #2385's rule, every one full)."""
+        run.values = dict(run.values)
+        run.values["te_pa_rec_build_at_once"] = [("value", "=", str(n))]
+
+    @staticmethod
+    def gate(run, name):
+        """The trigger name with the lines the interpreter cannot read (the wait, the country's states) held true."""
+        run.triggers = dict(run.triggers)
+        run.triggers[name] = [("always", "=", "yes") if k in ("owner", "te_pa_wait_over") else (k, o, v)
+                              for k, o, v in run.triggers[name]]
+        return [(name, "=", "yes")]
+
     def test_its_own_verb_builds_one_up_before_it_founds_the_next(self):
         # D1: a firm's own founding verbs (Found a Laboratory, Endow a Foundation) found the next of the kind only
-        # when every one it holds is full, as diversifying does; at a count of 1 and of 2.
-        def gate(run, name):
-            # the lines the interpreter cannot read (the wait, the country's states) held true
-            run.triggers = dict(run.triggers)
-            run.triggers[name] = [("always", "=", "yes") if k in ("owner", "te_pa_wait_over") else (k, o, v)
-                                  for k, o, v in run.triggers[name]]
-            return [(name, "=", "yes")]
+        # when every one it holds is full, as diversifying does; at a count of 1 and of 2. Run with
+        # te_pa_rec_build_at_once at 1, so 1 gives back this rule (the owner's two at once: TwoAtOnceTest).
+        gate = self.gate
         for h, name in (("lab", "te_pa_can_found_lab_but_money"), ("found", "te_pa_can_endow_but_money")):
             with self.subTest(kind=h, count=1):
                 world, run = self.sized(0.0605)
@@ -1502,6 +1512,7 @@ class CapsAndSpanTest(unittest.TestCase):
                 firm.update({"te_pa_goal": 7.0, "te_pa_seat": world.states["A"]})
                 run.saved["te_pa_home"] = world.home
                 g = gate(run, name)
+                self.at_once(run, 1)
                 firm[f"te_pa_{h}_ceil"] = firm[f"te_pa_{h}"] + 10.0
                 self.assertFalse(run.cond(g, world.firm), "its one had room, and it founded the next")
                 firm[f"te_pa_{h}_ceil"] = firm[f"te_pa_{h}"]
@@ -1514,6 +1525,7 @@ class CapsAndSpanTest(unittest.TestCase):
                              f"te_pa_{h}_ceil": 60.0})
                 run.saved["te_pa_home"] = world.home
                 g = gate(run, name)
+                self.at_once(run, 1)
                 run.run(f"te_pa_rec_settle = {{ H = {h} }}", world.firm)
                 self.assertIs(firm[f"te_pa_{h}_rec"], own)
                 self.assertFalse(run.cond(g, world.firm), "its other had room, and it founded the next")
@@ -1577,6 +1589,10 @@ class CapsAndSpanTest(unittest.TestCase):
             self.skipTest("te_pa_spend_funds did not spend in the model firm")
         self.assertEqual(firm["te_pa_lab_n"], 2.0)
         self.assertFalse(run.cond(full, world.firm), "the laboratory founded this turn left the kind full")
+        # the owner's two at once (2026-12-04): one of two open is built up, but not one founded this turn
+        built = [("te_pa_rec_built_up", "=", [("H", "=", "lab")])]
+        self.assertFalse(run.cond(built, world.firm), "the laboratory founded this turn let a second be founded")
+        self.assertFalse(run.cond([("te_pa_dv_built", "=", "yes")], world.firm))
 
 
 class FoundingKeepsTest(unittest.TestCase):
@@ -1763,6 +1779,163 @@ class ReviewGapsTest(unittest.TestCase):
                 world, run = c.sized(share)
                 world.firm.vars.pop("te_pa_lab_n")
                 self.assertEqual(run.cond(under, world.firm), ok)
+
+
+class TwoAtOnceTest(unittest.TestCase):
+    """The owner, 2026-12-04: a firm may have two holdings of a kind building at once, so a giant fills its caps in
+    about half the time. te_pa_rec_built_up = { H } holds when the firm holds none of the kind; or holds one, and it is
+    full; or holds several, with fewer open than te_pa_rec_build_at_once (2) and than its count, and none founded since
+    the kind's last quarter. The own verbs' gates, welfare's further town and diversifying (te_pa_dv_built) read it;
+    at 1 it is PR #2385's rule, every one full."""
+
+    STRENGTHS = (60.0, 50.0, 40.0)               # the loaded record, the strongest, first
+    OWN_GATE = {"lab": "te_pa_can_found_lab_but_money", "found": "te_pa_can_endow_but_money"}
+
+    @staticmethod
+    def built(h):
+        return [("te_pa_rec_built_up", "=", [("H", "=", h)])]
+
+    def held(self, h, n, k):
+        """A firm of SAP's size holding n records of kind h, the first k of them (strongest first) open, and every
+        other kind one, full. Settled, so the count and the tally are the kind's."""
+        world, run = CapsAndSpanTest().sized(0.0605)
+        firm = world.firm.vars
+        for o in KINDS:
+            firm[f"te_pa_{o}_ceil"] = firm[f"te_pa_{o}"]
+        firm[f"te_pa_{h}"] = self.STRENGTHS[0]
+        firm[f"te_pa_{h}_ceil"] = self.STRENGTHS[0] + (10.0 if k > 0 else 0.0)
+        used = {firm[f"te_pa_{h}_state"]}
+        unset = [r for r in ("te_pa_rec_cut", "te_pa_rec_harsh") if r in FIELDS[h].values()]
+        for i in range(1, n):
+            state = next(s for s in world.states.values() if s.owner is world.home and s not in used)
+            used.add(state)
+            rec = hand_record(world, h, state, self.STRENGTHS[i], unset=unset)
+            rec.vars["te_pa_rec_ceil"] = self.STRENGTHS[i] + (10.0 if i < k else 0.0)
+        run.saved["te_pa_home"] = world.home
+        run.run(f"te_pa_rec_settle = {{ H = {h} }}", world.firm)
+        firm.update({"te_pa_goal": 7.0, "te_pa_seat": world.states["A"]})
+        return world, run
+
+    def test_the_number_is_one_named_value_read_in_one_place(self):
+        self.assertEqual(defs("common/script_values")["te_pa_rec_build_at_once"], [("value", "=", "2")])
+        readers = set()
+        for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
+            for line in path.read_text(encoding="utf-8-sig").splitlines():
+                if "te_pa_rec_build_at_once" in line and not line.lstrip().startswith("#"):
+                    readers.add((path.name, line.strip()))
+        self.assertEqual(readers, {("te_pa_rec_values.txt", "te_pa_rec_build_at_once = 2"),
+                                   ("te_pa_rec_triggers.txt", "var:te_pa_rec_$H$_open < te_pa_rec_build_at_once")})
+        # every path that founds a further one of a kind by the firm's own rule reads it through te_pa_rec_built_up
+        for path, name, kinds in (("common/scripted_triggers/te_pa_tech_triggers.txt",
+                                   "te_pa_can_found_lab_but_money", ["lab"]),
+                                  ("common/scripted_triggers/te_pa_trust_triggers.txt",
+                                   "te_pa_can_endow_but_money", ["found"]),
+                                  ("common/scripted_effects/te_pa_workforce_effects.txt",
+                                   "te_pa_town_from_welfare", ["town"]),
+                                  ("common/scripted_triggers/te_pa_trust_triggers.txt",
+                                   "te_pa_dv_built", ["found", "lab", "town"])):
+            with self.subTest(reader=name):
+                body = block_text(path, name)
+                self.assertEqual(re.findall(r"te_pa_rec_built_up = \{ H = (\w+) \}", body), kinds)
+                self.assertFalse(re.findall(r"te_pa_dv_full_h = \{ H = (?:found|lab|town) \}", body))
+
+    def test_at_counts_one_to_three_with_none_one_and_two_open(self):
+        for h in KINDS:
+            for n in (1, 2, 3):
+                for k in range(min(n, 2) + 1):
+                    with self.subTest(kind=h, count=n, open=k):
+                        world, run = self.held(h, n, k)
+                        firm = world.firm.vars
+                        self.assertEqual(firm[f"te_pa_{h}_n"], float(n))
+                        if n > 1:
+                            self.assertEqual(firm[f"te_pa_rec_{h}_open"], float(k), "the scenario's open records")
+                        want = k < min(2, n)
+                        self.assertEqual(run.cond(self.built(h), world.firm), want)
+                        # diversifying's readiness, every other kind full
+                        self.assertEqual(run.cond([("te_pa_dv_built", "=", "yes")], world.firm), want)
+                        if h in self.OWN_GATE:
+                            gate = CapsAndSpanTest.gate(run, self.OWN_GATE[h])
+                            self.assertEqual(run.cond(gate, world.firm), want)
+                        # te_pa_rec_build_at_once at 1: every one full
+                        CapsAndSpanTest.at_once(run, 1)
+                        self.assertEqual(run.cond(self.built(h), world.firm), k == 0)
+
+    def test_a_record_with_no_ceiling_yet_is_open_and_holds_the_kind_for_the_turn(self):
+        # a third founded since the kind's last quarter beside two full: open in the tally, and while it stands so the
+        # firm founds no other of the kind (one founding of a kind a turn), though one open of three is below two
+        for h in KINDS:
+            with self.subTest(kind=h):
+                world, run = self.held(h, 3, 0)
+                (third,) = [r for r in live(world, h) if r.vars.get("te_pa_rec_s") == self.STRENGTHS[2]]
+                self.assertTrue(run.cond(self.built(h), world.firm), "two full of three: the scenario tests nothing")
+                third.vars.pop("te_pa_rec_ceil")
+                run.run(f"te_pa_rec_tally = {{ H = {h} }}", world.firm)
+                self.assertEqual(world.firm.vars[f"te_pa_rec_{h}_open"], 1.0)
+                self.assertFalse(run.cond(self.built(h), world.firm), "a record founded this turn let another be founded")
+                third.vars["te_pa_rec_ceil"] = 50.0             # its first quarter: open, with a ceiling
+                run.run(f"te_pa_rec_tally = {{ H = {h} }}", world.firm)
+                self.assertTrue(run.cond(self.built(h), world.firm))
+
+    def welfare_two(self, harsh=False):
+        """welfare_firm's (its town at its seat B, mild and full) with a second town of its own at A in place of the
+        other firm's: open at 20 under 50, or harsh and full. A further town goes to C."""
+        caps = CapsAndSpanTest()
+        world, run = caps.welfare_firm(0.0605)
+        second = hand_record(world, "town", world.states["A"], 20.0,
+                             unset=("te_pa_rec_harsh", "te_pa_rec_harsh_q", "te_pa_rec_welfare_n"))
+        second.vars["te_pa_rec_ceil"] = 20.0 if harsh else 50.0
+        if harsh:
+            second.vars.update({"te_pa_rec_harsh": 1.0, "te_pa_rec_welfare_n": 2.0})
+        run.run("te_pa_rec_settle = { H = town }", world.firm)
+        return world, run, second
+
+    def test_welfare_founds_beside_one_town_building_and_grows_one_while_two_do(self):
+        world, run, second = self.welfare_two()
+        firm = world.firm.vars
+        self.assertEqual((firm["te_pa_town_n"], firm["te_pa_rec_town_open"]), (2.0, 1.0))
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        towns = live(world, "town")
+        self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in towns), ["A", "B", "C"],
+                         "welfare founded no further town beside one building")
+        # the new town's first quarter writes its ceiling: two of three are open, so the year grows a town held
+        (new,) = [r for r in towns if r.vars["te_pa_rec_state"] is world.states["C"]]
+        new.vars["te_pa_rec_ceil"] = 50.0
+        grown, founded = run.calls["te_pa_town_grow_welfare"], run.calls["te_pa_town_found_at"]
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        self.assertEqual(firm["te_pa_rec_town_open"], 2.0)
+        self.assertEqual(len(live(world, "town")), 3, "welfare founded a town while two were building")
+        self.assertEqual((run.calls["te_pa_town_grow_welfare"] - grown, run.calls["te_pa_town_found_at"] - founded),
+                         (1, 0))
+
+    def test_welfares_year_still_goes_to_a_harsh_town_first(self):
+        # two towns, both full, one harsh: none is open, but the year softens the harsh town and founds nothing
+        world, run, second = self.welfare_two(harsh=True)
+        self.assertEqual(world.firm.vars["te_pa_rec_town_open"], 0.0)
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        self.assertEqual(len(live(world, "town")), 2, "welfare founded a town while one was harsh")
+        self.assertEqual(second.vars.get("te_pa_rec_welfare_n"), 3.0, "the harsh town did not take the year")
+
+    def test_diversifying_a_further_one_beside_one_building_and_a_first_only_with_every_one_full(self):
+        world, run = self.held("lab", 2, 1)
+        firm = world.firm.vars
+        ready = CapsAndSpanTest.gate(run, "te_pa_dv_ready")
+        first = lambda h: run.cond([("te_pa_dv_first", "=", [("H", "=", h)])], world.firm)
+        self.assertTrue(run.cond(ready, world.firm), "a large firm with one of two laboratories building")
+        self.assertTrue(first("lab"))
+        # a kind it holds none of: only once every holding is full
+        firm.pop("te_pa_found")
+        run.run("te_pa_rec_sync = { H = found }", world.firm)
+        self.assertEqual(live(world, "found"), [])
+        self.assertTrue(run.cond(ready, world.firm))
+        self.assertFalse(first("found"), "a first foundation while a laboratory had room")
+        firm["te_pa_lab_ceil"] = firm["te_pa_lab"]          # the open one, the loaded, at its ceiling
+        run.run("te_pa_rec_settle = { H = lab }", world.firm)
+        self.assertEqual(firm["te_pa_rec_lab_open"], 0.0)
+        self.assertTrue(first("found"))
+        # two building: not ready
+        world, run = self.held("lab", 3, 2)
+        self.assertFalse(run.cond(CapsAndSpanTest.gate(run, "te_pa_dv_ready"), world.firm))
 
 
 class SeveralShownTest(unittest.TestCase):

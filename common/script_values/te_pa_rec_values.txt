@@ -131,6 +131,14 @@ te_pa_rec_max_found_step = {
 	divide = te_pa_rec_max_found_factor
 }
 
+# How many holdings of a kind a firm may have building at once (te_pa_rec_built_up). The owner, 2026-12-04, on the fill
+# model of PR #2385 (seven laboratories in 18 to 24 years, nineteen foundations in 54 to 72): "I think this is a bit
+# long - could we bring it to about half those numbers?", and "I think I meant more that they reach all their holdings
+# all filled in half the time, which would mean doubling the investment rate or halve the cost". With 2, a firm founds
+# the next of a kind while one is still below its ceiling, so two build at a time; the first must still be full before
+# the second. 1 gives back the rule of PR #2385: every one full before the next.
+te_pa_rec_build_at_once = 2
+
 # Company scope. The span (spec § 4.3; the owner, 2026-12-04, decision 10: "perhaps, I may want to see in practice how
 # that looks"): each of n holdings of a kind costs 1 + te_pa_rec_span × (n - 1) times as much, in its points' price and
 # its upkeep, so the fourth makes each of the four cost 2.5 times as much. n is the kind's count (te_pa_<h>_n, every
