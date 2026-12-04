@@ -1,0 +1,156 @@
+﻿# ============================================================================
+# SUPPORT COLONIAL EMPIRE (decol_support_colonial_empire, 2026-12-04)
+#
+# The owner's note: "maybe we should also add a diplomatic pact under overlord
+# actions to support their colonial empire (maybe increase their colonial
+# stability, costs the overlord reduced infamy decay, money, and if they have
+# it active, colonial stability". The action is
+# common/diplomatic_actions/decol_support_colonial_empire.txt; the overlord's
+# monthly refresh (the one site that adds the two cost modifiers and moves the
+# ramp) is decol_support_refresh in decol_support_effects.txt; the two bar
+# terms are colonial_stability_term_overlord_support and
+# colonial_stability_term_support_given in colonial_empire_values.txt. Design
+# and the evidence for each figure: docs/systems/mod_systems/decolonization.md
+# § Support Colonial Empire.
+#
+# Every figure below is a first guess, named so it is easy to change.
+# ============================================================================
+
+# --- What the subject gets ---
+# The subject's bar a month, at the end of the ramp, from a great power. A
+# full Investment programme gives +0.5 for 15% of the colonies' GDP a year; a
+# supporting peer great power's stance +0.3.
+decol_support_full_term = 0.5
+# Soft cap, not a gate: a lesser overlord's backing weighs less. A great power
+# gives the full term; a major power three quarters; any other half.
+decol_support_rank_factor_major = 0.75
+decol_support_rank_factor_minor = 0.5
+# Months for the support to reach its full term: a sixth more each month the
+# overlord's refresh finds it running. A new pact starts from nothing, so
+# breaking and re-signing gives nothing back.
+decol_support_ramp_months = 6
+
+# --- What the overlord pays ---
+# Its own bar a month for each empire it supports, while its own entry runs:
+# its garrisons, ships and officials go to another's colonies.
+decol_support_given_term = -0.2
+# Money: this share a year of the subject's colonial GDP, the base Investment
+# charges its own share of (colonial_dev_cost_base: the colonies' yearly GDP,
+# never under 1% of the subject's GDP). Investment charges 5% a level, 15% at
+# its top; the overlord pays two thirds of that, since influence and infamy
+# are its costs too.
+decol_support_rate_per_year = 0.10
+# Infamy decays this many percent slower for each empire the overlord supports
+# (vanilla's Repudiated Obligation: 25%).
+decol_support_infamy_decay_pct = 25
+
+# --- Waits ---
+# After either side breaks the pact, no new one for this long.
+decol_support_break_cooldown_days = 365
+# After the subject declines an offer, the AI does not offer again for this long.
+decol_support_decline_cooldown_days = 730
+
+# --- The AI ---
+# An AI overlord offers support below this bar and breaks it once the bar is
+# back at decol_support_ai_recovered_bar (the gap keeps it from flipping). It
+# keeps its own empire first: no offer while its own bar is under
+# decol_support_ai_own_bar_floor, and it breaks the pact under
+# decol_support_ai_own_bar_break.
+decol_support_ai_offer_below = 50
+decol_support_ai_recovered_bar = 80
+decol_support_ai_own_bar_floor = 40
+decol_support_ai_own_bar_break = 25
+# No offer once the overlord's infamy decay is already this far down (vanilla
+# Knowledge Sharing's AI keeps the tech spread it gives away to -25%).
+decol_support_ai_infamy_decay_floor = -0.5
+# An AI subject breaks the pact at this liberty desire.
+decol_support_ai_subject_break_ld = 75
+# A supported AI subject presses its three release buttons at this share of
+# their weight: its overlord pays to hold the empire together. Its release
+# options in the crisis events (.1, .3, .9, .13, .75) take the same 0.5 as a
+# literal factor, and the overlord's AI answers to a supported subject's
+# release request (.405, Forbid x5) and to a declaration in its colony (.406,
+# Fight x3) are literal too: an event's ai_chance modifier takes a number.
+decol_support_ai_release_factor = 0.5
+
+# ============================================================================
+# PER-SUBJECT VALUES. SCOPE: country (the subject).
+# ============================================================================
+
+# The overlord's rank, as the share of the full term it gives.
+decol_support_rank_factor = {
+	value = decol_support_rank_factor_minor
+	if = {
+		limit = { overlord ?= { country_rank >= rank_value:great_power } }
+		value = 1
+	}
+	else_if = {
+		limit = { overlord ?= { country_rank >= rank_value:major_power } }
+		value = decol_support_rank_factor_major
+	}
+}
+
+# How far up the ramp the support is, 0-1.
+decol_support_ramp_share = {
+	value = 0
+	if = {
+		limit = { has_variable = decol_support_months }
+		value = var:decol_support_months
+	}
+	divide = decol_support_ramp_months
+	min = 0
+	max = 1
+}
+
+# The term at the end of the ramp, from this overlord.
+decol_support_full_value = {
+	value = decol_support_full_term
+	multiply = decol_support_rank_factor
+}
+
+# The term now: the full value times the ramp.
+decol_support_term_value = {
+	value = decol_support_full_value
+	multiply = decol_support_ramp_share
+}
+
+# What supporting this subject costs its overlord a week (country_expenses_add
+# is weekly, gdp yearly). Positive.
+decol_support_weekly_cost = {
+	value = colonial_dev_cost_base
+	multiply = decol_support_rate_per_year
+	divide = colonial_weeks_per_year
+}
+
+# ============================================================================
+# THE OFFER, AS THE ACTION'S TOOLTIP READS IT. SCOPE: country (the overlord),
+# with scope:target_country the subject.
+# ============================================================================
+
+decol_support_offer_weekly_cost = {
+	value = scope:target_country.decol_support_weekly_cost
+}
+
+decol_support_offer_full_term = {
+	value = scope:target_country.decol_support_full_value
+}
+
+# ============================================================================
+# THE OVERLORD. SCOPE: country (the overlord).
+# ============================================================================
+
+# Empires supported, as the last refresh counted them.
+decol_support_given_count_value = {
+	value = 0
+	if = {
+		limit = { has_variable = decol_support_given_count }
+		value = var:decol_support_given_count
+	}
+}
+
+# decol_support_given_term as a positive figure, for the text that says the
+# overlord's bar "falls by" it.
+decol_support_given_term_display = {
+	value = decol_support_given_term
+	multiply = -1
+}

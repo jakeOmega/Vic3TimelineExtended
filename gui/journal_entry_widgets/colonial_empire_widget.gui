@@ -2052,7 +2052,7 @@ types colonial_empire_widget_types
 				text = "je_colonial_empire_conditions_pending"
 			}
 
-			# Six terms read live (a click moves them the next frame); the
+			# Seven terms read live (a click moves them the next frame); the
 			# three that iterate — overreach, great-power pressure, acceptance —
 			# read this month's snapshot, behind the display_ready gate. Each bar
 			# spans its term's range (colonial_pillar_* in
@@ -2170,6 +2170,28 @@ types colonial_empire_widget_types
 					}
 					blockoverride "row_value" {
 						text = "[Country.MakeScope.ScriptValue('colonial_stability_drift_domestic')|=+2]"
+					}
+				}
+				# Support Colonial Empire: our overlord's, and what we give our
+				# subjects (decol_support_colonial_empire). Read live, O(1).
+				colonial_empire_pillar_row = {
+					tooltip = "je_colonial_empire_drift_support_tt"
+					blockoverride "row_label" {
+						text = "je_colonial_empire_drift_support"
+					}
+					blockoverride "row_bar" {
+						double_direction_progressbar = {
+							size = { 190 14 }
+							blockoverride "value_left" {
+								value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('colonial_empire_disp_pillar_support_neg') )]"
+							}
+							blockoverride "value_right" {
+								value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('colonial_empire_disp_pillar_support_pos') )]"
+							}
+						}
+					}
+					blockoverride "row_value" {
+						text = "[Country.MakeScope.ScriptValue('colonial_stability_drift_support')|=+2]"
 					}
 				}
 				# The three that iterate read this month's snapshot, through the guarded

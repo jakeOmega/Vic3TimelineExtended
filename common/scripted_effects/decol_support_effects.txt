@@ -1,0 +1,108 @@
+﻿# ============================================================================
+# SUPPORT COLONIAL EMPIRE: THE OVERLORD'S MONTHLY PASS (2026-12-04)
+# The action: common/diplomatic_actions/decol_support_colonial_empire.txt.
+# Values: common/script_values/decol_support_values.txt. Triggers:
+# common/scripted_triggers/decol_support_triggers.txt. Doc:
+# docs/systems/mod_systems/decolonization.md § Support Colonial Empire.
+# ============================================================================
+
+# The one refresh site of the support's state, called from
+# decolonization_events_on_action (extra_on_actions.txt) once a month for a
+# country that supports an empire, or did last month:
+# - each supported subject's ramp (decol_support_months) moves a month, up to
+#   decol_support_ramp_months; a subject whose pact is gone loses it;
+# - the two cost modifiers are removed and added again at the month's figures
+#   (decol_support_upkeep_modifier: the weekly cost summed;
+#   decol_support_reputation_modifier: decol_support_infamy_decay_pct for each
+#   empire), or not at all when none is supported;
+# - decol_support_given_count, which the overlord's own bar term reads, is the
+#   month's count.
+# It counts only support that counts (decol_support_received), so a pact the
+# engine keeps in its forced months after its purpose has gone costs nothing
+# here. It reads no game rule at its gate, so the costs come off the month
+# after the rule is switched off. Call it from nowhere else: it removes, then
+# adds, and a second run in one effect would stack the modifiers.
+# Scope: country (the overlord).
+decol_support_refresh = {
+	remove_modifier_if_exists_effect = { MODIFIER = decol_support_upkeep_modifier }
+	remove_modifier_if_exists_effect = { MODIFIER = decol_support_reputation_modifier }
+	set_local_variable = { name = decol_support_n value = 0 }
+	set_local_variable = { name = decol_support_cost value = 0 }
+	every_direct_subject = {
+		limit = { decol_support_received = yes }
+		change_local_variable = { name = decol_support_n add = 1 }
+		change_local_variable = { name = decol_support_cost add = decol_support_weekly_cost }
+		if = {
+			limit = { NOT = { has_variable = decol_support_months } }
+			set_variable = { name = decol_support_months value = 0 }
+		}
+		change_variable = { name = decol_support_months add = 1 }
+		clamp_variable = { name = decol_support_months min = 0 max = decol_support_ramp_months }
+	}
+	# A pact that is gone takes its ramp with it. One the engine keeps in its
+	# forced months while the support does not count keeps its ramp, paused.
+	every_direct_subject = {
+		limit = {
+			has_variable = decol_support_months
+			decol_support_pact_held = no
+		}
+		remove_variable = decol_support_months
+	}
+	decol_support_selfcheck = yes
+	if = {
+		limit = { local_var:decol_support_n > 0 }
+		add_modifier = {
+			name = decol_support_upkeep_modifier
+			multiplier = local_var:decol_support_cost
+		}
+		set_local_variable = { name = decol_support_decay value = local_var:decol_support_n }
+		change_local_variable = { name = decol_support_decay multiply = decol_support_infamy_decay_pct }
+		add_modifier = {
+			name = decol_support_reputation_modifier
+			multiplier = local_var:decol_support_decay
+		}
+		set_variable = { name = decol_support_given_count value = local_var:decol_support_n }
+	}
+	else_if = {
+		limit = { has_variable = decol_support_given_count }
+		remove_variable = decol_support_given_count
+	}
+}
+
+# TE_SELF_CHECK decol_support_pact (2026-12-04): once a game, the first pass
+# after a subject accepted says whether the overlord's side reads the mod's
+# pact (has_diplomatic_pact with the action's own type, from the overlord, as
+# vanilla's AI reads da_support_regime). The whole support rests on that read:
+# BROKEN means no term, no cost, no ramp. Degenerate cases are left out: the
+# rule switched off, the entry ended, the subject freed or at war with us,
+# each of which ends the support anyway. The acceptance's mark
+# (decol_support_signed, 62 days) names the overlord, so another overlord's
+# mark is not read. Fallback if BROKEN: track the pact in a variable on the
+# subject, set in accept_effect and cleared in manual_break_effect and
+# auto_break_effect (docs/testing/colonial-holdings-playtest.md, Self-checks).
+# Scope: country (the overlord).
+decol_support_selfcheck = {
+	every_direct_subject = {
+		limit = {
+			has_variable = decol_support_signed
+			var:decol_support_signed ?= prev
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_sc_decol_support_pact }
+				has_game_rule = decolonization_enabled
+				has_journal_entry = je_colonial_empire
+				NOT = { has_war_with = prev }
+			}
+			set_global_variable = te_sc_decol_support_pact
+			if = {
+				limit = { decol_support_pact_held = yes }
+				debug_log = "TE_SELF_CHECK OK decol_support_pact subject=[THIS.GetCountry.GetNameNoFormatting] (the overlord's monthly pass read the Support Colonial Empire pact it had signed) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN decol_support_pact subject=[THIS.GetCountry.GetNameNoFormatting] (a subject accepted Support Colonial Empire, but the overlord's has_diplomatic_pact does not read the pact, so the support gives and costs nothing; take the fallback in colonial-holdings-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_variable = decol_support_signed
+	}
+}

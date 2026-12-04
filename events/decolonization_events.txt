@@ -132,6 +132,12 @@ decolonization_events.1 = {
 				trigger = { colonial_gp_condemners_count >= 3 }
 				add = 5
 			}
+			# Half as likely while our overlord pays to hold our empire together
+			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
+			modifier = {
+				trigger = { decol_support_received = yes }
+				factor = 0.5
+			}
 			# Not without our overlord's word, if a player rules us (2026-12-04)
 			modifier = {
 				trigger = { decol_overlord_decides = yes }
@@ -180,6 +186,12 @@ decolonization_events.1 = {
 		highlighted_option = yes
 		ai_chance = {
 			base = 4
+			# Half as likely while our overlord pays to hold our empire together
+			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
+			modifier = {
+				trigger = { decol_support_received = yes }
+				factor = 0.5
+			}
 			# Not without our overlord's word, if a player rules us (2026-12-04)
 			modifier = {
 				trigger = { decol_overlord_decides = yes }
@@ -470,6 +482,12 @@ decolonization_events.3 = {
 				trigger = { NOT = { country_rank >= rank_value:great_power } }
 				add = 5
 			}
+			# Half as likely while our overlord pays to hold our empire together
+			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
+			modifier = {
+				trigger = { decol_support_received = yes }
+				factor = 0.5
+			}
 			# Not without our overlord's word, if a player rules us (2026-12-04)
 			modifier = {
 				trigger = { decol_overlord_decides = yes }
@@ -588,6 +606,12 @@ decolonization_events.3 = {
 		highlighted_option = yes
 		ai_chance = {
 			base = 3
+			# Half as likely while our overlord pays to hold our empire together
+			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
+			modifier = {
+				trigger = { decol_support_received = yes }
+				factor = 0.5
+			}
 			# Not without our overlord's word, if a player rules us (2026-12-04)
 			modifier = {
 				trigger = { decol_overlord_decides = yes }
@@ -1205,6 +1229,12 @@ decolonization_events.9 = {
 				trigger = { colonial_low_acceptance_count >= 3 }
 				add = 5
 			}
+			# Half as likely while our overlord pays to hold our empire together
+			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
+			modifier = {
+				trigger = { decol_support_received = yes }
+				factor = 0.5
+			}
 			# Not without our overlord's word, if a player rules us (2026-12-04)
 			modifier = {
 				trigger = { decol_overlord_decides = yes }
@@ -1241,6 +1271,12 @@ decolonization_events.9 = {
 		highlighted_option = yes
 		ai_chance = {
 			base = 3
+			# Half as likely while our overlord pays to hold our empire together
+			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
+			modifier = {
+				trigger = { decol_support_received = yes }
+				factor = 0.5
+			}
 			# Not without our overlord's word, if a player rules us (2026-12-04)
 			modifier = {
 				trigger = { decol_overlord_decides = yes }
@@ -1638,6 +1674,12 @@ decolonization_events.13 = {
 				trigger = { NOT = { country_rank >= rank_value:great_power } }
 				add = 5
 			}
+			# Half as likely while our overlord pays to hold our empire together
+			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
+			modifier = {
+				trigger = { decol_support_received = yes }
+				factor = 0.5
+			}
 			# Not without our overlord's word, if a player rules us (2026-12-04)
 			modifier = {
 				trigger = { decol_overlord_decides = yes }
@@ -1739,6 +1781,12 @@ decolonization_events.13 = {
 		highlighted_option = yes
 		ai_chance = {
 			base = 3
+			# Half as likely while our overlord pays to hold our empire together
+			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
+			modifier = {
+				trigger = { decol_support_received = yes }
+				factor = 0.5
+			}
 			# Not without our overlord's word, if a player rules us (2026-12-04)
 			modifier = {
 				trigger = { decol_overlord_decides = yes }
@@ -5273,7 +5321,17 @@ decolonization_events.405 = {
 	# Forbid.
 	option = {
 		name = decolonization_events.405.b
-		ai_chance = { base = 1 }
+		ai_chance = {
+			base = 1
+			# An overlord that pays to hold the subject's empire together
+			# (Support Colonial Empire) is less willing to let a colony go: a
+			# weight, not a lock. Only an AI's answer reads it; a player
+			# chooses.
+			modifier = {
+				trigger = { scope:decol_asking_subject = { decol_support_received = yes } }
+				factor = 5
+			}
+		}
 		scope:decol_asking_subject = { decol_overlord_forbid = yes }
 	}
 }
@@ -5342,7 +5400,15 @@ decolonization_events.406 = {
 			}
 		}
 		show_as_unavailable = { always = yes }
-		ai_chance = { base = 1 }
+		ai_chance = {
+			base = 1
+			# An overlord that supports the subject's empire fights for it
+			# more readily (Support Colonial Empire): a weight, not a lock.
+			modifier = {
+				trigger = { scope:decol_iw_subject = { decol_support_received = yes } }
+				factor = 3
+			}
+		}
 		custom_tooltip = decolonization_events.406.c_tt
 		hidden_effect = {
 			decol_iw_overlord_answer = { CHOICE = decol_iw_choice_fight }
@@ -5903,6 +5969,12 @@ decolonization_events.75 = {
 		default_option = yes
 		ai_chance = {
 			base = 3
+			# Half as likely while our overlord pays to hold our empire together
+			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
+			modifier = {
+				trigger = { decol_support_received = yes }
+				factor = 0.5
+			}
 			# Not without our overlord's word, if a player rules us (2026-12-04)
 			modifier = {
 				trigger = { decol_overlord_decides = yes }
