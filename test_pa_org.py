@@ -103,6 +103,7 @@ DESIGN_BASE = {
     "movement_feminist": 6, "movement_modernizer": 5, "movement_minority_rights": 5, "movement_civil_rights": 5,
     "movement_environmental": 5, "movement_liberal": 4, "movement_royalist_constitutional": 3,
     "movement_positivist": 3, "movement_transhumanist": 3, "movement_utilitarian": 3, "movement_anti_war": 0,
+    "movement_technocratic": 3,
 }
 DESIGN_LINES = {("union", None): (30, 55, 80), ("vanguard", "vanguard"): (25, 45, 70),
                 ("vanguard", "paramilitary"): (25, 50, 70), ("vanguard", "legitimist"): (30, 50, 75),
@@ -112,7 +113,7 @@ DESIGN_LINES = {("union", None): (30, 55, 80), ("vanguard", "vanguard"): (25, 45
 class MappingTest(unittest.TestCase):
     def test_every_type_is_mapped_both_ways(self):
         self.assertEqual(set(plan().movements), set(cfg.ORG_ARCHETYPE))
-        self.assertEqual(len(cfg.ORG_ARCHETYPE), 45)
+        self.assertEqual(len(cfg.ORG_ARCHETYPE), 46)
 
     def test_the_state_church_has_none_and_is_never_hosted(self):
         self.assertIsNone(cfg.ORG_ARCHETYPE["movement_religious_majority"])
@@ -147,13 +148,15 @@ class MappingTest(unittest.TestCase):
         self.assertLessEqual(set(cfg.ORG_VOICE_IDEOLOGY), set(plan().ideologies))
         self.assertTrue(all(-5 <= v <= 5 for v in cfg.ORG_VOICE_IDEOLOGY.values()))
 
-    def test_the_debug_host_holds_39(self):
+    def test_the_debug_host_holds_40(self):
         # slice C: the debug host's types keyed by type, and the five slot types, keyed by identity slot (§ 14); slice
-        # B2: the cultural majority's joins the first, 38 to 39 (MA_HOST_WAITS empty)
-        self.assertEqual(len(gen.ma_type_keys(plan())), 39)
+        # B2: the cultural majority's joins the first, 38 to 39 (MA_HOST_WAITS empty); the Technocratic Movement,
+        # 39 to 40 (2026-12-04)
+        self.assertEqual(len(gen.ma_type_keys(plan())), 40)
         self.assertIn("movement_cultural_majority", gen.ma_type_keys(plan()))
+        self.assertIn("movement_technocratic", gen.ma_type_keys(plan()))
         self.assertEqual(len(gen.ma_slot_types(plan())), 5)
-        self.assertEqual(len(gen.ma_debug_hosted(plan())), 44)
+        self.assertEqual(len(gen.ma_debug_hosted(plan())), 45)
 
 
 # ---------------------------------------------------------------------------

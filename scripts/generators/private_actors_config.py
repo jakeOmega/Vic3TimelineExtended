@@ -561,6 +561,8 @@ ORG_ARCHETYPE: dict = {
     "movement_civil_rights": ("reform", None),
     "movement_anti_war": ("reform", None),
     "movement_transhumanist": ("reform", None),
+    # The Technocratic Movement (2026-12-04): the default rule's Reform league, at the positivists' base
+    "movement_technocratic": ("reform", None),
     # none: the state church, whose body is the Devout interest group (§ 7.3)
     "movement_religious_majority": None,
 }
@@ -610,6 +612,7 @@ ORG_BASE = {
     "movement_feminist": 6, "movement_modernizer": 5, "movement_minority_rights": 5, "movement_civil_rights": 5,
     "movement_environmental": 5, "movement_liberal": 4, "movement_royalist_constitutional": 3, "movement_positivist": 3,
     "movement_transhumanist": 3, "movement_utilitarian": 3, "movement_anti_war": 0,
+    "movement_technocratic": 3,
 }
 
 # The voice's ideology (§ 8.1, the owner's change): a small signed term of its own, the character ideology of the voice

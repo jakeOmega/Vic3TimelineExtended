@@ -27380,10 +27380,11 @@ te_pa_gen_mv_n = {
 	else_if = { limit = { is_political_movement_type = movement_royalist_constitutional } value = 39 }
 	else_if = { limit = { is_political_movement_type = movement_slave_revolt } value = 40 }
 	else_if = { limit = { is_political_movement_type = movement_socialist } value = 41 }
-	else_if = { limit = { is_political_movement_type = movement_tokugawa_loyalist } value = 42 }
-	else_if = { limit = { is_political_movement_type = movement_transhumanist } value = 43 }
-	else_if = { limit = { is_political_movement_type = movement_utilitarian } value = 44 }
-	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } value = 45 }
+	else_if = { limit = { is_political_movement_type = movement_technocratic } value = 42 }
+	else_if = { limit = { is_political_movement_type = movement_tokugawa_loyalist } value = 43 }
+	else_if = { limit = { is_political_movement_type = movement_transhumanist } value = 44 }
+	else_if = { limit = { is_political_movement_type = movement_utilitarian } value = 45 }
+	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } value = 46 }
 }
 
 # Scope: a state. The pop-support modifier (modifier:state_pop_support_<type>_mult) of the movement type
@@ -27420,9 +27421,9 @@ te_pa_gen_mv_state_support = {
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 39 } value = modifier:state_pop_support_movement_royalist_constitutional_mult }
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 40 } value = modifier:state_pop_support_movement_slave_revolt_mult }
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 41 } value = modifier:state_pop_support_movement_socialist_mult }
-	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 43 } value = modifier:state_pop_support_movement_transhumanist_mult }
-	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 44 } value = modifier:state_pop_support_movement_utilitarian_mult }
-	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 45 } value = modifier:state_pop_support_movement_yugoslav_national_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 44 } value = modifier:state_pop_support_movement_transhumanist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 45 } value = modifier:state_pop_support_movement_utilitarian_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 46 } value = modifier:state_pop_support_movement_yugoslav_national_mult }
 }
 
 # Scope: a political movement, a movement actor, inside its turn (the chassis design § 7.2,
@@ -27725,7 +27726,7 @@ te_pa_gen_org_arch = {
 	if = { limit = { is_political_movement_type = movement_labor } value = 1 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_communist is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_fascist is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_socialist is_political_movement_type = movement_tokugawa_loyalist } } value = 2 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_religious_minority is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_yugoslav_national } } value = 3 }
-	else_if = { limit = { OR = { is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_civil_rights is_political_movement_type = movement_corporatist is_political_movement_type = movement_environmental is_political_movement_type = movement_feminist is_political_movement_type = movement_land_reform is_political_movement_type = movement_liberal is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_positivist is_political_movement_type = movement_radical is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 4 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_civil_rights is_political_movement_type = movement_corporatist is_political_movement_type = movement_environmental is_political_movement_type = movement_feminist is_political_movement_type = movement_land_reform is_political_movement_type = movement_liberal is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_positivist is_political_movement_type = movement_radical is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_technocratic is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 4 }
 }
 
 # Scope: a political movement. Whom its organization speaks for (the organizations design § 21.10, slice C): 1
@@ -27773,7 +27774,7 @@ te_pa_gen_org_base = {
 	else_if = { limit = { is_political_movement_type = movement_feminist } value = 6 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_civil_rights is_political_movement_type = movement_environmental is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer } } value = 5 }
 	else_if = { limit = { is_political_movement_type = movement_liberal } value = 4 }
-	else_if = { limit = { OR = { is_political_movement_type = movement_positivist is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 3 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_positivist is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_technocratic is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 3 }
 	else_if = { limit = { is_political_movement_type = movement_anti_war } value = 0 }
 }
 
