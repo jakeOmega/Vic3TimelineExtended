@@ -1,6 +1,6 @@
 # Colony ships: colony fleets as real fleets
 
-Status: design, 2026-12-04, with the owner's answers to its ten decisions the same day (on PR #2339; § 13 quotes each, and the body follows them). Nothing is built. It answers package S3 of the play-test notes plan (`docs/superpowers/plans/2026-12-03-playtest-notes.md`) and the plan's decision S-a. It covers Full Colonies only: Simple Colonies and Races Only keep today's colony fleets (§ 4).
+Status: design, 2026-12-04, with the owner's answers to its ten decisions the same day (on PR #2339; § 13 quotes each, and the body follows them). Nothing is built. It answers package S3 of the play-test notes plan (`docs/superpowers/plans/2026-12-03-playtest-notes.md`) and the plan's decision S-a. It covers Full Colonies only: Simple Colonies and Races Only keep today's colony fleets (§ 4). § 14, added the same day after Stage 3, replaces the counted colony ships with colony ship strength, the owner's rule of that day; where § 14 and an earlier section differ, § 14 holds.
 
 Builds on the colony fleets of the population and transit design (`docs/superpowers/specs/2026-10-25-solar-colonization-population-and-transit-design.md`, slices 2 and 3), the fleets design (`docs/superpowers/archive/specs/2026-10-26-solar-colonization-fleets-design.md`), the fleets' clock and battles (`docs/superpowers/specs/2026-11-25-space-fleet-clock-and-battles-design.md`), space forces personnel (`docs/superpowers/specs/2026-11-24-space-forces-personnel-design.md`) and `docs/systems/mod_systems/space_race.md` §§ Colony fleets and Fleets, Space Command and combat.
 
@@ -340,3 +340,29 @@ The owner answered all ten on PR #2339, and C-9 a second time for the AI. Each a
 | C-8 | A fleet of colony ships alone: no Space Command, crews, supply or upkeep? | "yes" | § 3.6 |
 | C-9 | A programme fleet that finds nothing to found: lost as today, or go on and come home? | "it should just be a fleet at that location - you can order it home, use a command like the land marines button to select a new site, etc. ideally"; and for the AI: "I'd recommend they found if they can, return to earth if not. If neither is possible, just delete the fleet for AI."; on reading "neither is possible" as never possible: "agreed - good clarification"; on reusing a waiting AI fleet at Earth and deleting one that can never be used: "good ideas" | It stays at the location as an ordinary fleet, with the Found popup and the usual orders (§ 3.4). The AI's review founds there if it can, else brings the fleet home to Earth, where the next Automatic launch reuses it, else deletes it; it never sends the fleet on to another site (§ 5) |
 | C-10 | Fleet slots: colony fleets share the nine, or more slots? | "share the 9" | Share the nine; the bar waits when none is free; the AI frees one by merging idle fleets at Earth (§ 5) |
+
+## 14. Colony ship strength (owner, 2026-12-04, after Stage 3)
+
+The owner's rule, given while Stage 3 (#2380) was in review:
+
+> "One option I just thought of - we convert progress point directly into "strength" or count of colony ships. Colonizing somewhere that costs 800 points now uses 800 colony ship strength. If the fleet has less than 800, it cannot found. If it has more, the remainder is left over (e.g. if a fleet has 1000 before, it'll have 200 after)."
+
+And on the unit:
+
+> "true - if there are any items like that, and if all our costs are round numbers (e.g. multiples of 50), we could make each colony ship strength point be equal to the greatest common divisor of the costs. If there isn't anything like that, though, then no need."
+
+No reader needs a larger unit, and the Moon Landing's 225 makes the goals' greatest common divisor 25, so one progress point is one point of colony ship strength. The PR that built this section lists each choice below with its alternative.
+
+**The rules.**
+
+1. A fleet slot holds one figure, `sr_fl_<n>_colony_strength`: no count, no stage. The card reads "Colony Ships: N", a strength figure as each role's; its hover gives each location's goal, read live.
+2. Founding a world uses its goal (`sr_cf_goal_<key>`, the Moon Landing's discount included) and needs at least that aboard. The rest stays aboard; a fleet left below 1 unloads to a warfleet, or is cleared if it has no warships. There is no Unload order.
+3. Automatic: each launch is a new fleet on our newest drive carrying exactly its world's goal. The launch's cost (the goal and any off-window premium) is drawn first from our stores, the fleets of colony ships alone waiting at Earth with no site, lowest slot first, in whole points, and then from the bar. The premium is spent, never carried. A player's store is drawn as an AI's. A store drawn to nothing is cleared, so its slot is free for the launch; with every slot full and the first store bigger than the cost, the launch holds (hold 2). Warships are never drawn.
+4. By Hand: each month every whole goal on the bar (the bar's own goal, the same figure as under Automatic) goes aboard our lowest store, or a new one, with no premium. A backlog built up under a hold loads the month it lifts (the owner's default: progress made while blocked is kept).
+5. A store takes our newest drive each month, its propellant full. Points have no hulls of their own; a store has no warships, so no warship gains a drive by it.
+6. Transfer's colony row moves any amount of strength into any fleet (no stage to match); it opens at 0, since half of one world's goal founds nothing.
+7. Battles: an escort loses the exact share of its colony ship strength that it lost of its own strength, rounded to a whole point, with no roll. Caught or destroyed, it loses all of it.
+8. The AI founds while its strength pays for a world there, else goes home, where the next launch draws it, else is deleted; a store at Earth is deleted only when no world is left unclaimed.
+9. Migration, for saves made on `main` between #2374 and this section: once a game (global `sr_cf_points_migrated`), each slot's count of colony ships times its stage's goal becomes its strength, and the count and the stage go. Self-check `colony_points_migrated`.
+
+**What it supersedes.** The counted cargo of § 2 (a colony ship is still displayed as a ship type, and a fleet of colony ships alone is still allowed: C-2 holds); § 3.1's ship of a stage, one a month, and the stack per stage and drive; § 3.4's one ship per founding, the stage gate on Found and Found's refund; § 3.5's whole ships and the roll for the part left over; § 6's Built for Stage tile and Next Ship row; and Stage 3's reuse of a lone ship at Earth, with its refund of the ship's stage goal (§ 12, item 3's *Review of Stage 3*). The self-checks `colony_ship_found` (now on the founding's figures), `colony_store_draw` and `colony_points_migrated` are in the play-test list's table.
