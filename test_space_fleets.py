@@ -4068,6 +4068,23 @@ class TransferRunTest(unittest.TestCase):
         self.assertNotIn("colony_site", fx.slot(2))
         self.assertEqual(fx.slot(1), {})
 
+    def test_the_receiving_programme_fleet_gives_up_its_errand(self):
+        """Review of colony ships Stage 3, finding 6 F: colony ships moved into a
+        programme fleet (one waiting at its location under an enemy fleet, its
+        site kept) make it the player's: its site and its errand's marks go, so
+        it founds nowhere by itself and leaves the inbound record."""
+        fx = _Fx()
+        fx.fleet(1, loc=3, war=(6, 6))
+        self._colony(fx, 1, 2, 1)
+        fx.fleet(2, loc=3, war=(4, 4))
+        self._colony(fx, 2, 1, 1, colony_site=12, cf_wait=10, cf_held=10, cf_prey=10)
+        fx.choose(2, colony=1)
+        self.go(fx, 1)
+        there = fx.slot(2)
+        self.assertEqual((there["colony"], there["colony_stage"]), (2, 1))
+        for k in ("colony_site", "cf_wait", "cf_held", "cf_prey"):
+            self.assertNotIn(k, there)
+
     def test_no_phantom_role_is_left_behind(self):
         """Review I-1: 3 of 7 warships out, then the 4 shown into another fleet.
         Each amount moves exactly, so nothing of 1e-5 stays to cost the fleet its
