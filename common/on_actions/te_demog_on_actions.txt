@@ -56,6 +56,9 @@ te_demog_country_monthly_on_action = {
 		te_demog_wave_war_monthly = yes
 		# the History charts' famine pip (te_demog_history_effects.txt; issue #1029)
 		te_demog_history_note_famine = yes
+		# the panel's lists of states drawn again from the states the country holds, so one lost, merged or split since
+		# the census leaves them within the month (te_demog_effects.txt; issue #2392)
+		te_demog_country_lists_monthly = yes
 	}
 }
 
