@@ -733,3 +733,15 @@ Monthly, an AI country with Electrical Generation treats each of its power grids
 | **Retooling** (default rule only; the 1925 run had it off). The probe's `rt_all`, `rt_mfg`, `rt_mine`, and AI method flips a year. | A first wave, then no more than before. | Levels retooling stay high: raise the stickiness, or restore part of the produced-value factor, which doesn't move with prices. |
 | **Infrastructure and Transportation.** The probe's `inf_short`, AI railway levels, the Transportation price. | No worse than the baselines (in the 1925 run no worse). | States short of infrastructure: the post's own warning. |
 | **Electrification.** AI Electricity made and used by year, with and without #2151's pass. | Not later than in the baselines. | Later: many of vanilla's electric methods save labor, which the factor favored. |
+
+## Arcologies take era-10 goods (owner's play-test note, 2026-12-04)
+
+Arcologies (Public Housing, Advanced Structural Engineering, era 10) took 5 Advanced Materials a level, whose fabricator
+comes in era 11, so an era-10 country's Arcologies ran short of their main input. They now take steel 200, glass 100
+and electronic components 75 in place of it, at the same bill (`pops_and_migration.md` § Public Housing). Offline:
+`test_advanced_materials_era.py` holds every Advanced Materials consumer to the fabricator's era.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The method.** A country with Advanced Structural Engineering but not Modern Material Science: open a Public Housing building's methods. | Arcologies list steel, glass, electronic components, electricity and robotics, and no Advanced Materials. A level on Arcologies runs with no input shortage where the market sells those goods. | Advanced Materials still listed: the PM file didn't deploy. |
+| **The AI climbs.** An observer run into era 10: the AI's Public Housing in its most crowded states. | Arcologies once Advanced Structural Engineering is researched (the group is `most_productive`, each method's `ai_value` double the last). | Tower Blocks kept: the AI weighs the new inputs' cost; nothing to change unless the owner wants Arcologies cheaper. |

@@ -982,6 +982,12 @@ class WindowTest(unittest.TestCase):
         text = bodies + "\n" + _read(WINDOW_VALUES) + "\n" + _loc_closure(self.loc, _keys_shown(bodies))
         abroad = set(re.findall(r"\bTO = (te_pa_ab_\w+)", _read(ABROAD_EFFECTS)))
         abroad |= set(re.findall(r"name = (te_pa_ab_\w+)", _read(ABROAD_EFFECTS)))
+        # U3: the ceiling's terms, te_pa_ab_ct_<t>, written by te_pa_ct_cn_terms = { DO = copy } in the fill, a line a
+        # term in its list (te_pa_strength_effects.txt § Ceiling terms)
+        strength = _read(os.path.join(REPO, "common", "scripted_effects", "te_pa_strength_effects.txt"))
+        self.assertIn("te_pa_ct_cn_terms = { DO = copy N = $N$ }", _read(ABROAD_EFFECTS))
+        self.assertIn("name = te_pa_ab_ct_$T$", strength)
+        abroad |= {f"te_pa_ab_ct_{t}" for t in re.findall(r"te_pa_ct_cndo_\$DO\$ = \{ N = \$N\$ T = (\w+) \}", strength)}
         read = set(re.findall(r"\b(te_pa_ab_(?!out\b|here\b|row\b)\w+)", text))
         for name in ("te_pa_ab_ceil", "te_pa_ab_price", "te_pa_ab_upk", "te_pa_ab_st", "te_pa_ab_quiet"):
             self.assertIn(name, read)      # guard the parse

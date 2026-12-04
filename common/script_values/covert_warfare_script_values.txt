@@ -269,6 +269,12 @@ covert_tradecraft_loss_severe = 9
 covert_tradecraft_loss_war = 3
 # Monthly drift while no operation runs at all.
 covert_tradecraft_decay = 0.25
+# Funding at this level or above stops the drift (owner's play-test note,
+# 2026-12-04: "The highest covert funding levels (maybe top 2?) should stop
+# tradecraft decay"): Black Budget (4) and Deep State (5) keep the officers in
+# training with no operation running. Decay 0, not growth. 5 holds it at Deep
+# State only; 6 (above iw_funding_level_max) turns the hold off.
+covert_tradecraft_hold_funding_level = 4
 # Tier floors: Untested < 20 <= Fledgling < 40 <= Established < 60 <= Seasoned
 # < 80 <= Veteran. Unlocks: covert_tradecraft_unlocks_* (scripted triggers).
 covert_tradecraft_tier_1_floor = 20

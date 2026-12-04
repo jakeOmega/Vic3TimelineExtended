@@ -168,3 +168,17 @@ The first holder to pulse each month stores `global_max_ic`, and a 25-day global
 |---|---|---|
 | **The figure is there.** Any game past the first month with the entry active: hover the overview's Capacity bar. | "of the world's best (N)" with N the leading service's capacity, well above 1, and the standing icon (Vulnerable … Fortress) as before. | N reads 1 and every holder's bar is full: `global_max_ic` isn't being set (the display starts at 1); read `has_global_variable = iw_max_ic_lock`. A lock that never lapses would freeze the figure. |
 | **It refreshes.** The same game two months later. | N changes as the leading service grows or shrinks. | The same N month after month while capacities change: the lock isn't expiring. |
+
+## Black Budget and Deep State hold idle Tradecraft (owner's play-test note, 2026-12-04)
+
+At funding 4 (Black Budget) or 5 (Deep State), an agency with no operation running against another country keeps its
+Tradecraft: the monthly pass skips the 0.25 drift (`covert_tradecraft_held_by_funding`) and records reason 2. Offline:
+`test_covert_tradecraft.py`. Harness: `event te_debug_covert.3` sets Tradecraft (45 or 85) and runs a monthly pass.
+
+1. **Held.** With no hostile operation running, step funding to 4, then 5: after a month the score is unchanged, the
+   overview's Tradecraft arrow reads level, and its hover's last line reads "No change: no operation runs against
+   another country. Our funding is high enough to keep our officers' skills fresh."
+2. **Not held below.** Step funding to 3 with nothing running: a month later the score is 0.25 lower and the hover says
+   the skills are going stale.
+3. **The table.** In Funding Levels, the rows for levels 4 and 5 show the hold in their tooltip; rows 2 and 3 show none.
+4. **How It Works.** The Tradecraft and Funding pages give the hold level as 4.

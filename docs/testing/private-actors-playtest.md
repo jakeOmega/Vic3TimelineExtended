@@ -3840,7 +3840,33 @@ organization of each built kind (set the stage from the console where a step nee
 592. **Off.** Oversight Off: no further inquiry opens on the organization; the one open runs its year, and its Inquiry
      opens again once that year is out.
 
-### The play-test notes of 2026-12-03: P1, Hold by type, the count in the market and Dominance at the ceiling (items 593 to 599; 2026-12-04)
+
+### The play-test notes of 2026-12-03: U3, a holding's ceiling and its terms (items 593 to 598; 2026-12-04)
+
+The owner's note: "Reason for holding ceiling is not shown - should have a breakdown". Each ceiling's hover now lists
+its terms in figures (`docs/systems/mod_systems/private_actors.md` § Strength, "The terms"). A plain build serves: a
+firm holding a press, a cartel and a laboratory, one with a concession abroad, and an organization holding its open
+body. A save from before this build shows "The ceiling's terms show from the holding's next quarter" until then.
+
+593. **The breakdown.** Hover a holding card's ceiling (the line on its strength bar, or "Ceiling" beside it): the
+     first term, then a line a term that isn't 0, each signed and named (Base 40, Favored +20 or Restrained −20, the
+     law in force by its name, its own readings), then **Ceiling** in bold. The lines add up to the ceiling, give or
+     take 1 where a term is a fraction (Market Power, Connections ÷ 5, militancy), since each prints whole.
+594. **Rivals and caps.** A press or a laboratory pressed by a rival shows "Rivals' pressure" negative, and the old
+     "Less its rivals' pressure" line is gone. A holding whose terms pass 100 or fall below 0 shows "Held between 0 and 100"
+     with what the bound took. A cartel outside the utilities under Regulated Utilities shows the cap's term and a
+     sentence giving the cap and how far a captured regulator lifts it.
+595. **A law changes.** Enact Censorship (or Protected Speech): at the press's next quarter its hover names the new law
+     and the ceiling moves by its term. The hover reads the last quarter, so it changes then, not on the day.
+596. **A concession.** On a firm's concessions card, hover a concession row's ceiling: Base, the posture, Legal Basis,
+     its home's interest in the region where it holds one, and the ceiling (at most `te_pa_cn_max`).
+597. **An organization's holdings.** On an organization's page, hover its open body (and its network or armed wing
+     where it holds them): under the holding's description, its ceiling's terms, ending in the ceiling; "Closed by its
+     stage" where its stage shuts the holding, the whole sum taken off. A holding it doesn't hold shows no list.
+598. **Secrets.** A captured regulator the state doesn't know, and an organization's network kept secret, show no
+     card and no list. Expose the regulator: its card's hover lists its terms after the next sync.
+
+### The play-test notes of 2026-12-03: P1, Hold by type, the count in the market and Dominance at the ceiling (items 599 to 605; 2026-12-04)
 
 Hold counts, building type by building type, the levels a firm owns in its market (its owned levels split in and out
 of the market as its country's investors' levels of the type are: issue #2289), held to its market's levels of the
@@ -3849,23 +3875,23 @@ count is scaled by the market's levels over their sum. While a firm holds a cart
 cartel nears its ceiling (`private_actors.md` § Market Power and § Goals). A plain build serves; the owner's 2020
 Byzantium save shows the figures.
 
-593. **The Hold hover and concept.** On a firm's page, the Hold label links the new Hold concept, which gives the
+599. **The Hold hover and concept.** On a firm's page, the Hold label links the new Hold concept, which gives the
      rule. Hover Hold: it gives the levels the firm holds of the levels of its types in
      its market, the imports, and the levels it owns with how many of them stand in its market. Where the firm owns no
      levels outside its market and shares no type, the held figure and the in-market figure are the same.
-594. **Levels outside the market.** A firm with many levels outside its market (Basic Fabrics' cotton plantations in
+600. **Levels outside the market.** A firm with many levels outside its market (Basic Fabrics' cotton plantations in
      the 2020 save: 1,844 worldwide, 263 in a market of 765) reads an in-market figure near the true one (about 275
      there) and a Hold to match (about 0.47 with its imports, 0.84 before).
-595. **Two firms on one type.** Where two of the country's firms run the same building type and own more of it between
+601. **Two firms on one type.** Where two of the country's firms run the same building type and own more of it between
      them than the market has, their held levels of it add up to the market's at most (each firm's turn reads the
      others' counts as of their last turns, so a count that has grown since, or a market that has grown, can leave a
      little over until each firm's next turn).
-596. **The first pulse.** The month the build loads, nothing changes on the page; each firm's Hold changes at its own
+602. **The first pulse.** The month the build loads, nothing changes on the page; each firm's Hold changes at its own
      turn. No error line in `error.log` names `te_pa_hold_type`, `te_pa_gen_hold_read`, `te_pa_hs_` or `b:building_`.
-597. **The cost.** Over a year on a late save, the monthly pulse takes no visibly longer than before the build (each
+603. **The cost.** Over a year on a late save, the monthly pulse takes no visibly longer than before the build (each
      firm's yearly turn now walks every state once for each of its building types it owns levels of).
-598. **Dominance at the ceiling.** A firm whose cartel stands at its ceiling reads Dominance's pressure at 0 and seeks
+604. **Dominance at the ceiling.** A firm whose cartel stands at its ceiling reads Dominance's pressure at 0 and seeks
      another goal; its cartel keeps its strength. Hover Dominance among the goals on the firm's page: it says so
      in a sentence.
-599. **No flip back.** The same firm, a year on, still seeks its other goal while its cartel stands near its ceiling;
+605. **No flip back.** The same firm, a year on, still seeks its other goal while its cartel stands near its ceiling;
      it turns back to Dominance only if the cartel is broken or falls well below its ceiling.

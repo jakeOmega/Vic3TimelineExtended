@@ -161,18 +161,44 @@ te_pa_town_ceiling_value = {
 	value = te_pa_town_ceiling_bare
 	subtract = te_pa_rv_cut_town
 }
-te_pa_town_ceiling_bare = {
-	value = te_pa_ceiling_common
-	add = te_pa_v_town_emp
+# U3: the bare ceiling is the sum of its terms (te_pa_ct_town_raw), held to 0-100 (te_pa_strength_values.txt § Ceiling
+# terms; the list is te_pa_ct_terms_town). The labor law's cap is a term of its own: what it takes off the base, the
+# posture and the employment term together (0 or less), so a capped harsh town stays capped.
+te_pa_ct_town_base_value = { value = te_pa_ceiling_base }
+te_pa_ct_town_posture_value = { value = te_pa_ceiling_posture_term }
+te_pa_ct_town_employ_value = { value = te_pa_v_town_emp }
+te_pa_ct_town_law_value = {
+	value = 0
 	if = {
 		limit = {
 			var:te_pa_town_harsh ?= 1
 			owner = { te_pa_town_capped_law = yes }
 		}
-		max = te_pa_town_cap_law
+		value = te_pa_town_cap_law
+		subtract = te_pa_ct_town_base_value
+		subtract = te_pa_ct_town_posture_value
+		subtract = te_pa_ct_town_employ_value
+		max = 0
 	}
+}
+te_pa_ct_town_raw = {
+	value = te_pa_ct_town_base_value
+	add = te_pa_ct_town_posture_value
+	add = te_pa_ct_town_employ_value
+	add = te_pa_ct_town_law_value
+}
+te_pa_town_ceiling_bare = {
+	value = te_pa_ct_town_raw
 	max = te_pa_town_full
 	min = 0
+}
+te_pa_ct_town_held_value = {
+	value = te_pa_town_ceiling_bare
+	subtract = te_pa_ct_town_raw
+}
+te_pa_ct_town_rivals_value = {
+	value = te_pa_rv_cut_town
+	multiply = -1
 }
 
 # Company scope, te_pa_st_s staged: the next point's price and the quarter's upkeep in pounds of the day; the loss

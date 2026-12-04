@@ -480,8 +480,10 @@ class CeilingTest(unittest.TestCase):
             with self.subTest(code=code):
                 env = {} if code is None else {"te_pa_cn_w_basis": code}
                 self.assertEqual(value_of("te_pa_cn_legal_value", values, env), term)
-        ceiling = block(text(VALUES), "te_pa_cn_ceiling_value")
-        self.assertIn("add = te_pa_cn_legal_value", ceiling)
+        # U3: the ceiling is its terms' sum (test_private_actors_ceiling_terms.py), the legal basis one of them
+        self.assertIn("value = te_pa_ct_cn_raw", block(text(VALUES), "te_pa_cn_ceiling_value"))
+        self.assertIn("add = te_pa_ct_cn_legal_value", block(text(VALUES), "te_pa_ct_cn_raw"))
+        self.assertIn("value = te_pa_cn_legal_value", block(text(VALUES), "te_pa_ct_cn_legal_value"))
         # the first track's placeholder is gone everywhere
         for folder in ("common/script_values", "common/scripted_effects", "common/scripted_triggers", "gui"):
             for path in sorted((ROOT / folder).glob("*.*")):

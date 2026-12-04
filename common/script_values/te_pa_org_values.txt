@@ -466,33 +466,147 @@ te_pa_cell_ceiling_value = {
 	value = te_pa_cell_ceiling_bare
 	subtract = te_pa_rv_cut_cell
 }
+# U3: each of the three is the sum of its terms (te_pa_ct_<h>_raw), held to 0-100, and 0 outside its open stages: the
+# stage term takes the whole sum off there (te_pa_strength_values.txt § Ceiling terms; the lists are te_pa_ct_terms_org,
+# _cell and _arm). One term a law, so the hover names the law in force.
+#
+te_pa_ct_org_base_value = { value = te_pa_ceiling_base }
+te_pa_ct_org_posture_value = { value = te_pa_ceiling_posture_term }
+te_pa_ct_org_protected_value = {
+	value = 0
+	if = { limit = { owner = { has_law = law_type:law_protected_speech } } value = te_pa_ceiling_org_protected }
+}
+te_pa_ct_org_assembly_value = {
+	value = 0
+	if = { limit = { owner = { has_law = law_type:law_right_of_assembly } } value = te_pa_ceiling_org_assembly }
+}
+te_pa_ct_org_censorship_value = {
+	value = 0
+	if = {
+		limit = { owner = { has_law = law_type:law_censorship } }
+		value = te_pa_ceiling_org_censorship
+		multiply = -1
+	}
+}
+te_pa_ct_org_outlawed_value = {
+	value = 0
+	if = {
+		limit = { owner = { has_law = law_type:law_outlawed_dissent } }
+		value = te_pa_ceiling_org_outlawed
+		multiply = -1
+	}
+}
+# The Union's own law, the Labour Associations law (te_pa_gen_org_arch 1).
+te_pa_ct_org_assoc_free_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_gen_org_arch = 1
+			owner = { OR = { has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate } }
+		}
+		value = te_pa_ceiling_org_assoc_high
+	}
+}
+te_pa_ct_org_assoc_corp_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_gen_org_arch = 1
+			owner = { has_law = law_type:law_corporatized_unions }
+		}
+		value = te_pa_ceiling_org_assoc_mid
+	}
+}
+te_pa_ct_org_assoc_strike_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_gen_org_arch = 1
+			owner = { has_law = law_type:law_anti_strike_laws }
+		}
+		value = te_pa_ceiling_org_assoc_low
+		multiply = -1
+	}
+}
+te_pa_ct_org_assoc_banned_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_gen_org_arch = 1
+			owner = { OR = { has_law = law_type:law_combination_acts has_law = law_type:law_guild_system } }
+		}
+		value = te_pa_ceiling_org_assoc_banned
+		multiply = -1
+	}
+}
+te_pa_ct_org_recog_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_recog } value = te_pa_ceiling_org_recog }
+}
+te_pa_ct_org_raw = {
+	value = te_pa_ct_org_base_value
+	add = te_pa_ct_org_posture_value
+	add = te_pa_ct_org_protected_value
+	add = te_pa_ct_org_assembly_value
+	add = te_pa_ct_org_censorship_value
+	add = te_pa_ct_org_outlawed_value
+	add = te_pa_ct_org_assoc_free_value
+	add = te_pa_ct_org_assoc_corp_value
+	add = te_pa_ct_org_assoc_strike_value
+	add = te_pa_ct_org_assoc_banned_value
+	add = te_pa_ct_org_recog_value
+}
 # Its open body's ceiling before pressure, 0 outside its open stages (Moderate and Militant, not banned).
 te_pa_org_ceiling_bare = {
 	value = 0
 	if = {
 		limit = { te_pa_org_h_open = { H = org } }
-		value = te_pa_ceiling_common
-		if = { limit = { owner = { has_law = law_type:law_protected_speech } } add = te_pa_ceiling_org_protected }
-		else_if = { limit = { owner = { has_law = law_type:law_right_of_assembly } } add = te_pa_ceiling_org_assembly }
-		else_if = { limit = { owner = { has_law = law_type:law_censorship } } subtract = te_pa_ceiling_org_censorship }
-		else_if = { limit = { owner = { has_law = law_type:law_outlawed_dissent } } subtract = te_pa_ceiling_org_outlawed }
-		if = {
-			limit = { te_pa_gen_org_arch = 1 }
-			if = {
-				limit = { owner = { OR = { has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate } } }
-				add = te_pa_ceiling_org_assoc_high
-			}
-			else_if = { limit = { owner = { has_law = law_type:law_corporatized_unions } } add = te_pa_ceiling_org_assoc_mid }
-			else_if = { limit = { owner = { has_law = law_type:law_anti_strike_laws } } subtract = te_pa_ceiling_org_assoc_low }
-			else_if = {
-				limit = { owner = { OR = { has_law = law_type:law_combination_acts has_law = law_type:law_guild_system } } }
-				subtract = te_pa_ceiling_org_assoc_banned
-			}
-		}
-		if = { limit = { has_variable = te_pa_org_recog } add = te_pa_ceiling_org_recog }
+		value = te_pa_ct_org_raw
 		max = 100
 		min = 0
 	}
+}
+te_pa_ct_org_stage_value = {
+	value = 0
+	if = {
+		limit = { NOT = { te_pa_org_h_open = { H = org } } }
+		value = te_pa_ct_org_raw
+		multiply = -1
+	}
+}
+te_pa_ct_org_held_value = {
+	value = te_pa_org_ceiling_bare
+	subtract = te_pa_ct_org_raw
+	subtract = te_pa_ct_org_stage_value
+}
+te_pa_ct_org_rivals_value = {
+	value = te_pa_rv_cut_org
+	multiply = -1
+}
+te_pa_ct_cell_base_value = { value = te_pa_ceiling_cell_base }
+te_pa_ct_cell_posture_value = { value = te_pa_ceiling_posture_term }
+te_pa_ct_cell_mil_value = {
+	value = te_pa_v_mil
+	divide = te_pa_ceiling_cell_mil_div
+}
+te_pa_ct_cell_police_value = {
+	value = 0
+	owner = { add = te_pa_org_police_above_local }
+	multiply = te_pa_ceiling_police_step
+	multiply = -1
+}
+te_pa_ct_cell_home_value = {
+	value = 0
+	owner = { add = te_pa_org_home_affairs_level }
+	multiply = te_pa_ceiling_cell_home_affairs
+	multiply = -1
+}
+te_pa_ct_cell_raw = {
+	value = te_pa_ct_cell_base_value
+	add = te_pa_ct_cell_posture_value
+	add = te_pa_ct_cell_mil_value
+	add = te_pa_ct_cell_police_value
+	add = te_pa_ct_cell_home_value
 }
 # Its secret network's ceiling, 0 outside its open stages (from te_pa_gen_org_cell_from: Underground, the Vanguard
 # flavor's from Militant).
@@ -500,28 +614,69 @@ te_pa_cell_ceiling_bare = {
 	value = 0
 	if = {
 		limit = { te_pa_org_h_open = { H = cell } }
-		value = te_pa_ceiling_cell_base
-		add = te_pa_ceiling_posture_term
-		add = { value = te_pa_v_mil divide = te_pa_ceiling_cell_mil_div }
-		subtract = { value = 0 owner = { add = te_pa_org_police_above_local } multiply = te_pa_ceiling_police_step }
-		subtract = { value = 0 owner = { add = te_pa_org_home_affairs_level } multiply = te_pa_ceiling_cell_home_affairs }
+		value = te_pa_ct_cell_raw
 		max = 100
 		min = 0
 	}
 }
+te_pa_ct_cell_stage_value = {
+	value = 0
+	if = {
+		limit = { NOT = { te_pa_org_h_open = { H = cell } } }
+		value = te_pa_ct_cell_raw
+		multiply = -1
+	}
+}
+te_pa_ct_cell_held_value = {
+	value = te_pa_cell_ceiling_bare
+	subtract = te_pa_ct_cell_raw
+	subtract = te_pa_ct_cell_stage_value
+}
+te_pa_ct_cell_rivals_value = {
+	value = te_pa_rv_cut_cell
+	multiply = -1
+}
+te_pa_ct_arm_base_value = { value = te_pa_ceiling_arm_base }
+te_pa_ct_arm_posture_value = { value = te_pa_ceiling_posture_term }
+te_pa_ct_arm_mil_value = {
+	value = te_pa_v_mil
+	divide = te_pa_ceiling_arm_mil_div
+}
+te_pa_ct_arm_police_value = {
+	value = 0
+	owner = { add = te_pa_org_police_above_local }
+	multiply = te_pa_ceiling_police_step
+	multiply = -1
+}
+te_pa_ct_arm_raw = {
+	value = te_pa_ct_arm_base_value
+	add = te_pa_ct_arm_posture_value
+	add = te_pa_ct_arm_mil_value
+	add = te_pa_ct_arm_police_value
+}
 # Its armed wing's ceiling, 0 outside its open stages (from te_pa_gen_org_arm_from: Armed, the Paramilitary's from
-# Militant) and for five years after a conviction.
+# Militant) and for five years after a conviction. No rival presses it.
 te_pa_arm_ceiling_value = {
 	value = 0
 	if = {
 		limit = { te_pa_org_h_open = { H = arm } }
-		value = te_pa_ceiling_arm_base
-		add = te_pa_ceiling_posture_term
-		add = { value = te_pa_v_mil divide = te_pa_ceiling_arm_mil_div }
-		subtract = { value = 0 owner = { add = te_pa_org_police_above_local } multiply = te_pa_ceiling_police_step }
+		value = te_pa_ct_arm_raw
 		max = 100
 		min = 0
 	}
+}
+te_pa_ct_arm_stage_value = {
+	value = 0
+	if = {
+		limit = { NOT = { te_pa_org_h_open = { H = arm } } }
+		value = te_pa_ct_arm_raw
+		multiply = -1
+	}
+}
+te_pa_ct_arm_held_value = {
+	value = te_pa_arm_ceiling_value
+	subtract = te_pa_ct_arm_raw
+	subtract = te_pa_ct_arm_stage_value
 }
 
 # te_pa_st_s staged (te_pa_strength_effects.txt): the next point's price and the quarter's upkeep, in pounds of the day,

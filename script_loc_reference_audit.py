@@ -4,8 +4,8 @@ Background: script names loc keys directly in a handful of fields — the
 `desc = "KEY"` that labels a line of a script-value breakdown (a political
 movement's radicalism factors, a party's attraction, a treaty's AI acceptance,
 a power bloc's cohesion), `custom_tooltip = KEY`, an event's `title`/`flavor`,
-a journal entry outcome's `header` / `effect_header` / `conclusion_desc`, and
-so on. The engine resolves
+a journal entry outcome's `header` / `effect_header` / `conclusion_desc`, a
+journal entry's one-line `status_desc = KEY`, and so on. The engine resolves
 the key at render time and, when it is missing, prints the raw key in the
 tooltip. Nothing is logged. The mod's movements shipped
 `desc = "INSTITUTION_FUNDING_LEVEL_ministry_of_foreign_affairs"` copied from
@@ -17,7 +17,8 @@ its conventional keys?) and so never sees a key that only script names.
 
 Fields checked (`LOC_REFERENCE_FIELDS`): each one resolves to a loc key at
 every one of its uses in vanilla `common/` and `events/`, except for a single
-vanilla bug (`desc = POP_SERVICEMEN`). `text` counts only inside
+vanilla bug (`desc = POP_SERVICEMEN`); `status_desc` has no one-line use in
+vanilla, only the block form. `text` counts only inside
 `custom_tooltip = { }`. Inside `custom_description = { }` it names a
 `trigger_localization` entry, not a loc key. The trigger-localization fields
 (`first`, `third`, `global`, `none`, `*_not`, `*_neg`) are left out: vanilla
@@ -58,6 +59,12 @@ LOC_REFERENCE_FIELDS = frozenset({
     "effect_header",
     "conclusion_desc",
     "qualifications_growth_desc",
+    # A journal entry's one-line `status_desc = KEY`. Vanilla writes only the
+    # block form, whose `triggered_desc`/`desc` children are checked as
+    # `desc`; the bare form names the key itself, and a missing one shows raw
+    # on the entry with no audit else to see it (loc_coverage and
+    # loc_root_context both pass it).
+    "status_desc",
 })
 
 # `text` is a loc key only inside these blocks.

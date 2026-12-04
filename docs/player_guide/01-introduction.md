@@ -417,8 +417,10 @@ first, with each good's share and a bar. Ten goods show; Show All lists the
 rest. It is counted once a month, and only for players' countries, so National
 Info shows it for another country only while a player holds it. Each state's
 output is valued at that state's price, so a figure can differ from the sum of
-the state hovers. The total is not a week's GDP: in a state's hover, too, the
-goods can add up to more than the state's part of GDP.
+the state hovers. The total is gross output, so it is larger than a week of
+GDP: GDP counts only the value each building adds, its sales less the cost of
+its inputs, while gross output counts a good again in the price of everything
+made from it. A line under the total gives a week of GDP to compare.
 
 Where These Come From, collapsed below the sections, lists the permanent effects
 themselves under the section whose systems granted them, and its heading gives
