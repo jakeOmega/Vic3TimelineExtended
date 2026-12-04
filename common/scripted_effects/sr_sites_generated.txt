@@ -13513,207 +13513,211 @@ sr_cf_debug_log = {
 		debug_log = "TE_SR_SETTLERS imbrium: [GetGlobalVariable('sr_site_pop_imbrium').GetValue|0] people of [THIS.ScriptValue('sr_site_room_imbrium')|0] room"
 	}
 }
-# A fleet now for the first world ROOT may target, its cost added first so the
-# bar is unchanged (simple and full).
+# A fleet now for the first world ROOT may target, the part of its cost the bar
+# will pay added first, so the bar is unchanged (simple and full): the launch
+# draws our stores at Earth first under Full (sr_cf_spend; colony ships § 14),
+# and adding the whole cost made progress from nothing (the review of § 14).
+# A store drawn past a premium's fraction gives that fraction (below a point)
+# back to the bar.
 sr_cf_debug_dispatch_first = {
 	if = {
 		limit = { sr_cf_targetable_valles_marineris = yes sr_cf_departs_valles_marineris = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_valles_marineris }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_valles_marineris subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = valles_marineris INDEX = 1 BODY = mars LOC = mars CODE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_olympus_mons = yes sr_cf_departs_olympus_mons = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_olympus_mons }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_olympus_mons subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = olympus_mons INDEX = 2 BODY = mars LOC = mars CODE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_hellas_planitia = yes sr_cf_departs_hellas_planitia = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_hellas_planitia }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_hellas_planitia subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = hellas_planitia INDEX = 3 BODY = mars LOC = mars CODE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_utopia_planitia = yes sr_cf_departs_utopia_planitia = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_utopia_planitia }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_utopia_planitia subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = utopia_planitia INDEX = 4 BODY = mars LOC = mars CODE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_arcadia_planitia = yes sr_cf_departs_arcadia_planitia = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_arcadia_planitia }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_arcadia_planitia subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = arcadia_planitia INDEX = 5 BODY = mars LOC = mars CODE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_ceres = yes sr_cf_departs_ceres = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_ceres }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_ceres subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres LOC = asteroids CODE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_vesta = yes sr_cf_departs_vesta = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_vesta }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_vesta subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_leg = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_psyche = yes sr_cf_departs_psyche = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_psyche }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_psyche subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_leg = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_pallas = yes sr_cf_departs_pallas = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_pallas }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_pallas subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_leg = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_hygiea = yes sr_cf_departs_hygiea = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_hygiea }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_hygiea subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_leg = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_io = yes sr_cf_departs_io = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_io }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_io subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = io INDEX = 11 BODY = jupiter LOC = jupiter CODE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_europa = yes sr_cf_departs_europa = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_europa }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_europa subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = europa INDEX = 12 BODY = jupiter LOC = jupiter CODE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_ganymede = yes sr_cf_departs_ganymede = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_ganymede }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_ganymede subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = ganymede INDEX = 13 BODY = jupiter LOC = jupiter CODE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_callisto = yes sr_cf_departs_callisto = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_callisto }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_callisto subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = callisto INDEX = 14 BODY = jupiter LOC = jupiter CODE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_himalia = yes sr_cf_departs_himalia = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_himalia }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_himalia subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = himalia INDEX = 15 BODY = jupiter LOC = jupiter CODE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_amalthea = yes sr_cf_departs_amalthea = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_amalthea }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_amalthea subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = amalthea INDEX = 16 BODY = jupiter LOC = jupiter CODE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_venus = yes sr_cf_departs_venus = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_venus }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_venus subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus LOC = inner CODE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_mercury = yes sr_cf_departs_mercury = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_mercury }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_mercury subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 LOC = inner CODE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_titan = yes sr_cf_departs_titan = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_titan }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_titan subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = titan INDEX = 19 BODY = saturn LOC = saturn CODE = 6 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_enceladus = yes sr_cf_departs_enceladus = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_enceladus }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_enceladus subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = enceladus INDEX = 20 BODY = saturn LOC = saturn CODE = 6 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_rhea = yes sr_cf_departs_rhea = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_rhea }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_rhea subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = rhea INDEX = 21 BODY = saturn LOC = saturn CODE = 6 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_mimas = yes sr_cf_departs_mimas = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_mimas }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_mimas subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = mimas INDEX = 22 BODY = saturn LOC = saturn CODE = 6 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_iapetus = yes sr_cf_departs_iapetus = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_iapetus }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_iapetus subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = iapetus INDEX = 23 BODY = saturn LOC = saturn CODE = 6 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_titania = yes sr_cf_departs_titania = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_titania }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_titania subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = titania INDEX = 24 BODY = uranus LOC = uranus CODE = 7 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_oberon = yes sr_cf_departs_oberon = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_oberon }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_oberon subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = oberon INDEX = 25 BODY = uranus LOC = uranus CODE = 7 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_miranda = yes sr_cf_departs_miranda = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_miranda }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_miranda subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = miranda INDEX = 26 BODY = uranus LOC = uranus CODE = 7 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_ariel = yes sr_cf_departs_ariel = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_ariel }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_ariel subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = ariel INDEX = 27 BODY = uranus LOC = uranus CODE = 7 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_triton = yes sr_cf_departs_triton = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_triton }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_triton subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = triton INDEX = 28 BODY = neptune LOC = neptune CODE = 8 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_proteus = yes sr_cf_departs_proteus = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_proteus }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_proteus subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = proteus INDEX = 29 BODY = neptune LOC = neptune CODE = 8 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_pluto = yes sr_cf_departs_pluto = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_pluto }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_pluto subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = kuiper LOC = kuiper CODE = 9 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_eris = yes sr_cf_departs_eris = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_eris }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_eris subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = kuiper LOC = kuiper CODE = 9 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_makemake = yes sr_cf_departs_makemake = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_makemake }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_makemake subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = kuiper LOC = kuiper CODE = 9 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_haumea = yes sr_cf_departs_haumea = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_haumea }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_haumea subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = kuiper LOC = kuiper CODE = 9 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_sedna = yes sr_cf_departs_sedna = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_sedna }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_sedna subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = kuiper LOC = kuiper CODE = 9 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_shackleton = yes sr_cf_departs_shackleton = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_shackleton }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_shackleton subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_lunar = { KEY = shackleton INDEX = 35 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_peary = yes sr_cf_departs_peary = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_peary }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_peary subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_lunar = { KEY = peary INDEX = 36 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_tranquility = yes sr_cf_departs_tranquility = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_tranquility }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_tranquility subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_lunar = { KEY = tranquility INDEX = 37 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_marius_hills = yes sr_cf_departs_marius_hills = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_marius_hills }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_marius_hills subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_lunar = { KEY = marius_hills INDEX = 38 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_daedalus = yes sr_cf_departs_daedalus = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_daedalus }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_daedalus subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_lunar = { KEY = daedalus INDEX = 39 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_imbrium = yes sr_cf_departs_imbrium = yes }
-		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_imbrium }
+		change_variable = { name = sr_progress_solar_colonization add = { value = sr_cf_cost_imbrium subtract = sr_cf_store_total min = 0 } }
 		sr_cf_dispatch_lunar = { KEY = imbrium INDEX = 40 }
 	}
 }

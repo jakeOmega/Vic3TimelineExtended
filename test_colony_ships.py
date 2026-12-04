@@ -778,9 +778,30 @@ class FoundRuleTest(unittest.TestCase):
         self.assertEqual(len([1 for kind, _t in w.events if kind == "log"]), 1)
         # a founding that took other than the goal is BROKEN: here a stub that
         # leaves the strength as it was
-        w = World(_fleet(1, "mars", strength=1000), lvars={"sr_cf_found_cost": GOAL[1], "sr_cf_found_before": 1000})
+        w = World(_fleet(1, "mars", strength=1000), lvars={"sr_cf_found_goal": GOAL[1], "sr_cf_found_cost": GOAL[1],
+                                                           "sr_cf_found_before": 1000})
         w.run("sr_cf_found_cost_check", N=1, INDEX=SITE["valles_marineris"].index)
         self.assertIn("TE_SELF_CHECK BROKEN colony_ship_found", w.events[-1][1])
+
+    def test_the_self_check_reads_the_goal_apart_from_what_was_taken(self):
+        """The review of § 14 (N1): the check compares the fall in strength with
+        the goal read on its own before the founding, not with the figure the
+        founding took, so a founding that took the wrong figure is BROKEN: here
+        the Moon Landing's site founded at the undiscounted 300, its goal 225."""
+        moon = next(s for s in gss.SITES if s.stage == 0 and s.key in gss.LANDING_SITES)
+        for taken, verdict in ((225, "OK"), (300, "BROKEN")):
+            w = World(_fleet(1, "earth", strength=450 - taken),
+                      lvars={"sr_cf_found_goal": 225, "sr_cf_found_cost": taken, "sr_cf_found_before": 450})
+            w.run("sr_cf_found_cost_check", N=1, INDEX=moon.index)
+            with self.subTest(taken=taken):
+                self.assertIn(f"TE_SELF_CHECK {verdict} colony_ship_found", w.events[-1][1])
+                self.assertEqual(w.gvars["sr_cf_log_found_cost"], 225)
+        # the founding reads the check's goal before it founds, and apart from its own cost
+        found = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_fl_cf_found_site"))
+        self.assertLess(found.index("name = sr_cf_found_goal value = sr_cf_goal_$KEY$"),
+                        found.index("sr_site_found_$KEY$ = yes"))
+        check = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_cf_found_cost_check"))
+        self.assertNotIn("sr_cf_found_cost ", check.replace("sr_cf_found_cost_logged", ""))
 
 
 class MonthRuleTest(unittest.TestCase):
@@ -955,6 +976,46 @@ class DrawRuleTest(unittest.TestCase):
         # no store: nothing to check, nothing logged (a degenerate input)
         w, _ = self._spend({}, 700, 630)
         self.assertEqual([k for k, _t in w.events], [])
+
+    def test_the_console_launch_leaves_the_bar_as_it_was(self):
+        """The console's launch (te_debug_space_race.3) adds only what the bar
+        will pay, since the launch draws our stores first (the review of § 14,
+        N5: it added the whole cost, so a store's share came from nothing)."""
+        def dispatch(world, a):
+            world.lvars["sr_cf_spend_amt"] = 450
+            world.effect("sr_cf_spend", "=", "yes")
+        # (Full or Simple, the store before, the store after); the bar stays at 100
+        for full, store, left in ((True, 200, 0), (True, 600, 150), (False, 200, 200)):
+            w = World({"sr_progress_solar_colonization": 100, **_fleet(2, "earth", strength=store)},
+                      over=_readings({"sr_colonies_full_enabled": full}, sr_cf_targetable_=True, sr_cf_departs_=True,
+                                     sr_cf_cost_=450),
+                      on_call={"sr_cf_dispatch": dispatch}, stub="sr_fl_clear_at")
+            w.run("sr_cf_debug_dispatch_first")
+            with self.subTest(full=full, store=store):
+                self.assertEqual(w.vars["sr_progress_solar_colonization"], 100)
+                self.assertEqual(w.vars["sr_fl_2_colony_strength"], left)
+
+    def test_the_self_check_s_broken_cases(self):
+        """The review of § 14 (N2): the check reads the stores' total and the bar
+        before and after. BROKEN when the two falls don't add up to the cost (a
+        clamp), or when the bar paid while a store was left (the order: the
+        stores pay first). The bar taking back a fraction is no fault."""
+        def check(store_before, bar_before, cost, store_after, bar_after):
+            vars = {"sr_progress_solar_colonization": bar_after}
+            if store_after:
+                vars.update(_fleet(2, "earth", strength=store_after))
+            w = World(vars, lvars={"sr_cf_spend_store_before": store_before, "sr_cf_spend_bar_before": bar_before,
+                                   "sr_cf_spend_amt": cost},
+                      over=_readings({"sr_colonies_full_enabled": True}))
+            w.run("sr_cf_store_draw_check")
+            return w.events[-1][1].split()[1]
+        self.assertEqual(check(200, 500, 630, 0, 70), "OK")
+        self.assertEqual(check(1000, 100, 630.4, 369, 100.6), "OK", "the bar takes back a fraction")
+        self.assertEqual(check(450, 100, 450.4, 0, 99.6), "OK", "the bar pays a fraction once the stores are empty")
+        self.assertEqual(check(200, 500, 630, 0, 500), "BROKEN", "the store's 200 went nowhere")
+        self.assertEqual(check(200, 500, 630, 200, 500), "BROKEN", "nothing paid")
+        self.assertEqual(check(1000, 500, 450, 1000, 50), "BROKEN", "the bar paid while a store was left")
+        self.assertEqual(check(300, 500, 450, 100, 250), "BROKEN", "the bar paid part while a store was left")
 
     def test_the_launch_carries_the_goal(self):
         """The premium is spent, never carried: the new fleet holds the goal."""
@@ -1724,6 +1785,8 @@ class ByHandRuleTest(unittest.TestCase):
         self.assertEqual(w.vars["sr_progress_solar_colonization"], 100)
         self.assertEqual((w.vars["sr_fl_1_loc"], w.vars["sr_fl_1_colony_strength"]), (LOC_CODE["earth"], 900))
         self.assertEqual(len(w.called("sr_fl_create")), 1)
+        # a new store is colony ships alone, whatever sr_fl_create gives a new fleet
+        self.assertEqual(w.called("sr_fl_strip_military_at"), [{"N": "1"}])
         self.assertEqual(w.vars["sr_fl_1_dv"], 10)
         self.assertNotIn("sr_fl_1_colony_site", w.vars)
         self.assertEqual(w.called("sr_launch_note_held"), [])
@@ -2178,12 +2241,29 @@ class MigrationRuleTest(unittest.TestCase):
 class LegacyNamesTest(unittest.TestCase):
     """§ 14 leaves no colony ship count, stage, ship goal, refund, reuse or
     By Hand stage anywhere the game reads, but in the migration and the slot's
-    clear (gen_space_fleets.LEGACY_COLONY_VARS)."""
+    clear (gen_space_fleets.LEGACY_COLONY_VARS). The list is the colony points
+    design's § 7, every name it removed (the review of § 14, N9)."""
 
-    GONE = re.compile(r"sr_fl_(?:\d|\$N\$)_colony(?:_value|_stage(?:_value)?)?\b|cf_ship_goal|sr_cf_hand_\w+"
-                      r"|sr_fl_cf_reuse|sr_cf_unclaimed_upto_|sr_cf_slot_for_\w+_\d|sr_fl_cf_found_refund"
-                      r"|fo_col_refund|sr_cf_battle_loss_chance|sr_bt_cf_chance|sr_fl_cf_outpaced|cf_any_site"
-                      r"|cf_idle_at_earth|xf_stage_ok|fp_colony_stage|sr_cf_new_stage")
+    GONE = re.compile(
+        # variables: the count and the stage (sr_fl_<n>_colony, _colony_stage), the battle's chance
+        r"sr_fl_(?:\d|\$N\$)_colony(?:_value|_stage(?:_value)?)?\b|sr_bt_cf_chance"
+        # generated by gen_space_fleets: the ship goal, the pick's stage test, the By Hand stack,
+        # Transfer's stage test, the stage form of cf_any_site, the slot for a location and stage
+        r"|cf_ship_goal|pick_stage_ok|cf_hand_stack|xf_stage_ok|cf_any_site|sr_cf_slot_for_\w+_\d"
+        # generated by gen_solar_sites: the pick's stage lists, By Hand's stage, goal and room,
+        # the unclaimed lists by stage, the idle-at-Earth test
+        r"|sr_cf_pick_stage_upto_|sr_cf_hand_\w+|sr_cf_unclaimed_upto_|cf_idle_at_earth|sr_cf_new_stage"
+        # effects: reuse, its finders, By Hand's stack and its two steps, Found's refund
+        r"|sr_fl_cf_reuse|sr_fl_cf_find_reuse|sr_fl_cf_find_hand_stack|sr_fl_cf_hand_add_at|sr_fl_cf_hand_new_at"
+        r"|sr_fl_cf_found_refund"
+        # hand-written triggers and values
+        r"|sr_fl_cf_outpaced|sr_cf_battle_loss_chance"
+        # GUI: the page's stage tile, Found's stage and its refund column
+        r"|fp_colony_stage|\bfs_stage\b|fo_col_refund"
+        # loc: Built for Stage, Transfer's and Found's stage refusals, the one-ship battle lines,
+        # By Hand's Next Ship row
+        r"|fw_colony_stage|sr_fl_xf_stage_tt|sr_fl_req_found_stage_tt|sr_battle_colony_one_(?:kept|lost)_tt"
+        r"|je_space_race_widget_cf_next_hand|je_space_race_widget_cf_destination_hand")
     ALLOWED = ("sr_fl_cf_migrate_at", "sr_fl_any_legacy_colony", "sr_fl_clear_at")
 
     def test_no_old_names(self):
@@ -2200,6 +2280,12 @@ class LegacyNamesTest(unittest.TestCase):
                     text = text[:m.start()] + text[m.end() + len(body) + 1:]
             with self.subTest(path=path.name):
                 self.assertEqual(sorted(set(self.GONE.findall(text)))[:5], [])
+
+    def test_the_bar_s_goal_has_no_by_hand_branch(self):
+        """§ 7: the By Hand branch of sr_solar_colonization_goal went; the bar
+        fills to the same goal under either dispatch."""
+        goal = _block(_strip(_raw(ROOT / "common/script_values/space_race_values.txt")), "sr_solar_colonization_goal")
+        self.assertNotIn("sr_cf_by_hand", goal)
 
     def test_the_legacy_names_are_cleared(self):
         clear = _flat(_block(_strip(_raw(ROOT / gsf.EFFECTS_OUT)), "sr_fl_clear_at"))

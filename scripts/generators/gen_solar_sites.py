@@ -1827,14 +1827,19 @@ def render_debug() -> list[str]:
                 f"\t\tdebug_log = \"TE_SR_SETTLERS {k}: [GetGlobalVariable('sr_site_pop_{k}').GetValue|0] people of [THIS.ScriptValue('sr_site_room_{k}')|0] room\"",
                 "\t}"]
     out.append("}")
-    out += ["# A fleet now for the first world ROOT may target, its cost added first so the",
-            "# bar is unchanged (simple and full).",
+    out += ["# A fleet now for the first world ROOT may target, the part of its cost the bar",
+            "# will pay added first, so the bar is unchanged (simple and full): the launch",
+            "# draws our stores at Earth first under Full (sr_cf_spend; colony ships § 14),",
+            "# and adding the whole cost made progress from nothing (the review of § 14).",
+            "# A store drawn past a premium's fraction gives that fraction (below a point)",
+            "# back to the bar.",
             "sr_cf_debug_dispatch_first = {"]
     for i, site in enumerate(SITES):
         k = site.key
         out += ["\tif = {" if i == 0 else "\telse_if = {",
                 f"\t\tlimit = {{ sr_cf_targetable_{k} = yes sr_cf_departs_{k} = yes }}",
-                f"\t\tchange_variable = {{ name = sr_progress_solar_colonization add = sr_cf_cost_{k} }}",
+                f"\t\tchange_variable = {{ name = sr_progress_solar_colonization add = "
+                f"{{ value = sr_cf_cost_{k} subtract = sr_cf_store_total min = 0 }} }}",
                 f"\t\t{cf_dispatch_call(site)}",
                 "\t}"]
     out.append("}")
@@ -2480,7 +2485,7 @@ def render_fleet_triggers() -> list[str]:
             "#                           fleet at Earth (colony ships design § 3.1) or one at the",
             "#                           world's location or bound there that could catch it (§ 5),",
             "#                           its cost covered by our funds (the bar and, under Full, our",
-            f"#                           stores: sr_cf_funds), its transit within {HORIZON_MONTHS} months (design § 7);"
+            f"#                           stores: sr_cf_funds), its transit within {HORIZON_MONTHS} months (design § 7);",
             "#                           the goal alone first, the cheap test before the window's",
             "#   sr_cf_beaten_<key>      a fleet already on its way lands no later than ours would"]
     for site in SITES:

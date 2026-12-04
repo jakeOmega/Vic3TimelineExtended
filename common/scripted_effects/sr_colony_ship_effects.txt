@@ -182,8 +182,11 @@ sr_fl_cf_land_at = {
 # keeps going as a warfleet. A programme fleet that founds any world, its own
 # or another there, has done its errand: its site goes, so no waiting notice
 # follows the diverted one in the same pass (the review of Stage 3: both .92s
-# then showed the waiting text).
+# then showed the waiting text). The self-check reads the goal again, apart
+# from what the founding takes (sr_cf_found_goal; the review of § 14: checked
+# against the founding's own figure it could never fail).
 sr_fl_cf_found_site = {
+	set_local_variable = { name = sr_cf_found_goal value = sr_cf_goal_$KEY$ }
 	set_local_variable = { name = sr_cf_found_cost value = sr_cf_goal_$KEY$ }
 	set_local_variable = { name = sr_cf_found_before value = sr_fl_$N$_colony_strength_value }
 	if = {
@@ -241,29 +244,32 @@ sr_fl_cf_found_site = {
 # ---- Self-check: colony_ship_found (§ 10; § 14) -----------------------------------------------
 # Once a game, on the first founding from a fleet (sr_fl_cf_found_site, right
 # after the strength is taken, before a cleared slot loses it): OK when the
-# strength before less the strength after is the world's goal, BROKEN on any
-# other difference (a reader still taking a whole ship, or the goal read after
-# the founding moved the stage). The figures are logged. Degenerate inputs are
-# left out: the fleet carried at least the goal, and the goal is above 0.
+# strength before less the strength after is the world's goal, read on its own
+# before the founding (local_var:sr_cf_found_goal), not the figure the
+# founding took (sr_cf_found_cost), so a founding that takes anything else is
+# BROKEN: a reader still taking a whole ship, a goal read after the founding
+# moved the stage, or the Moon Landing's discount missed. The figures are
+# logged, cost= the goal. Degenerate inputs are left out: the fleet carried at
+# least the goal, and the goal is above 0.
 sr_cf_found_cost_check = {
 	if = {
 		limit = {
 			NOT = { has_global_variable = sr_cf_found_cost_logged }
-			local_var:sr_cf_found_cost > 0
-			local_var:sr_cf_found_before >= local_var:sr_cf_found_cost
+			local_var:sr_cf_found_goal > 0
+			local_var:sr_cf_found_before >= local_var:sr_cf_found_goal
 		}
 		set_global_variable = { name = sr_cf_found_cost_logged value = yes }
 		set_global_variable = { name = sr_cf_log_ship_slot value = $N$ }
 		set_global_variable = { name = sr_cf_log_found_site value = $INDEX$ }
 		set_global_variable = { name = sr_cf_log_found_before value = local_var:sr_cf_found_before }
 		set_global_variable = { name = sr_cf_log_found_after value = sr_fl_$N$_colony_strength_value }
-		set_global_variable = { name = sr_cf_log_found_cost value = local_var:sr_cf_found_cost }
+		set_global_variable = { name = sr_cf_log_found_cost value = local_var:sr_cf_found_goal }
 		set_local_variable = {
 			name = sr_cf_found_gap
 			value = {
 				value = local_var:sr_cf_found_before
 				subtract = sr_fl_$N$_colony_strength_value
-				subtract = local_var:sr_cf_found_cost
+				subtract = local_var:sr_cf_found_goal
 			}
 		}
 		if = {
@@ -865,12 +871,15 @@ sr_fl_cf_draw_at = {
 }
 
 # ---- Self-check: colony_store_draw (§ 14) ------------------------------------------------------
-# Once a game, on the first launch that draws a store (sr_cf_spend): OK when
-# what the stores gave and what the bar gave add up to the launch's cost, BROKEN
-# on any other sum (the draw's order or clamp is off). The figures are logged,
-# with the goal the new fleet carries (0 for a world on the Moon, founded at
-# once). Degenerate inputs are left out: a store held strength before, and the
-# cost is above 0.
+# Once a game, on the first launch that draws a store (sr_cf_spend), read from
+# the stores' total and the bar before and after, not the draw's own locals:
+# OK when what the stores gave and what the bar gave add up to the launch's
+# cost, and the bar paid anything only once no store was left (the stores pay
+# first; the bar may take back a fraction of a point); BROKEN on any other sum
+# (the draw's clamp is off) or when the bar paid while a store was left (its
+# order is off; the review of § 14). The figures are logged, with the goal the
+# new fleet carries (0 for a world on the Moon, founded at once). Degenerate
+# inputs are left out: a store held strength before, and the cost is above 0.
 sr_cf_store_draw_check = {
 	if = {
 		limit = {
@@ -899,15 +908,26 @@ sr_cf_store_draw_check = {
 				subtract = local_var:sr_cf_spend_amt
 			}
 		}
+		set_local_variable = {
+			name = sr_cf_draw_bar_paid
+			value = {
+				value = local_var:sr_cf_spend_bar_before
+				subtract = sr_progress_solar_colonization_value
+			}
+		}
 		if = {
 			limit = {
 				local_var:sr_cf_draw_gap > -0.01
 				local_var:sr_cf_draw_gap < 0.01
+				OR = {
+					local_var:sr_cf_draw_bar_paid < 0.01
+					sr_cf_store_total < 1
+				}
 			}
 			debug_log = "TE_SELF_CHECK OK colony_store_draw store=[GetGlobalVariable('sr_cf_log_draw_store_before').GetValue|0]->[GetGlobalVariable('sr_cf_log_draw_store_after').GetValue|0] bar=[GetGlobalVariable('sr_cf_log_draw_bar_before').GetValue|2]->[GetGlobalVariable('sr_cf_log_draw_bar_after').GetValue|2] cost=[GetGlobalVariable('sr_cf_log_draw_cost').GetValue|2] goal=[GetGlobalVariable('sr_cf_log_draw_goal').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a launch drew our stores at Earth first, then the bar, and the two paid its cost: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN colony_store_draw store=[GetGlobalVariable('sr_cf_log_draw_store_before').GetValue|0]->[GetGlobalVariable('sr_cf_log_draw_store_after').GetValue|0] bar=[GetGlobalVariable('sr_cf_log_draw_bar_before').GetValue|2]->[GetGlobalVariable('sr_cf_log_draw_bar_after').GetValue|2] cost=[GetGlobalVariable('sr_cf_log_draw_cost').GetValue|2] goal=[GetGlobalVariable('sr_cf_log_draw_goal').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (what the stores and the bar gave does not add up to the launch's cost: sr_cf_spend's order or clamp; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN colony_store_draw store=[GetGlobalVariable('sr_cf_log_draw_store_before').GetValue|0]->[GetGlobalVariable('sr_cf_log_draw_store_after').GetValue|0] bar=[GetGlobalVariable('sr_cf_log_draw_bar_before').GetValue|2]->[GetGlobalVariable('sr_cf_log_draw_bar_after').GetValue|2] cost=[GetGlobalVariable('sr_cf_log_draw_cost').GetValue|2] goal=[GetGlobalVariable('sr_cf_log_draw_goal').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (what the stores and the bar gave does not add up to the launch's cost, or the bar paid while a store was left: sr_cf_spend's clamp or order; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }

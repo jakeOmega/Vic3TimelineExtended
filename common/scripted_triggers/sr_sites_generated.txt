@@ -794,7 +794,8 @@ sr_has_colony_beyond_moon = {
 #                           fleet at Earth (colony ships design § 3.1) or one at the
 #                           world's location or bound there that could catch it (§ 5),
 #                           its cost covered by our funds (the bar and, under Full, our
-#                           stores: sr_cf_funds), its transit within 180 months (design § 7);#                           the goal alone first, the cheap test before the window's
+#                           stores: sr_cf_funds), its transit within 180 months (design § 7);
+#                           the goal alone first, the cheap test before the window's
 #   sr_cf_beaten_<key>      a fleet already on its way lands no later than ours would
 sr_cf_targetable_valles_marineris = {
 	NOT = { has_global_variable = sr_colony_valles_marineris }
