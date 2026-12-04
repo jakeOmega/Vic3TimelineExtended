@@ -35627,88 +35627,160 @@ sr_md_month_at = {
 		}
 	}
 }
-# One level of the ordered type comes down (never below its floor), then the
+# The order's levels of its type come down (never below its floor), then the
 # record is cleared and the world's modifiers follow (the sync).
 sr_md_finish = {
 	set_variable = { name = sr_md_last_type value = 0 }
 	if = {
 		limit = { var:sr_md_type_$KEY$ = 1 sr_site_lvl_a_value_$KEY$ > sr_md_floor_a_$KEY$ }
-		set_global_variable = { name = sr_site_lvl_a_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_lvl_a_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = sr_md_floor_a_$KEY$ } }
 		set_variable = { name = sr_md_last_type value = 1 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 2 sr_site_lvl_b_value_$KEY$ > sr_md_floor_b_$KEY$ }
-		set_global_variable = { name = sr_site_lvl_b_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_lvl_b_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = sr_md_floor_b_$KEY$ } }
 		set_variable = { name = sr_md_last_type value = 2 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 3 sr_site_hab_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_hab_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_hab_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 3 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 4 sr_site_def_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_def_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_def_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 4 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 5 sr_site_port_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_port_$KEY$ value = { value = sr_site_port_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_port_$KEY$ value = { value = sr_site_port_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 5 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 6 sr_site_mine_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_mine_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_mine_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 6 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 7 sr_site_yard_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_yard_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_yard_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 7 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 8 sr_site_lab_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_lab_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_lab_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 8 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 9 sr_site_culture_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_culture_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_culture_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 9 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 10 sr_site_resort_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_resort_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_resort_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 10 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 11 sr_site_black_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_black_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_black_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 11 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 12 sr_site_train_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_train_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_train_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 12 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 13 sr_site_bunker_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_bunker_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_bunker_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 13 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 14 sr_site_foundry_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_foundry_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_foundry_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 14 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 15 sr_site_admin_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_admin_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_admin_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 15 }
 	}
 	sr_md_clear = { KEY = $KEY$ }
 	sr_site_sync = { KEY = $KEY$ }
-	debug_log = "TE_SR_MODULES $KEY$: a module level of type [THIS.Var('sr_md_last_type').GetValue|0] dismantled country=[THIS.GetCountry.GetTagName]"
+	debug_log = "TE_SR_MODULES $KEY$: module levels of type [THIS.Var('sr_md_last_type').GetValue|0] dismantled country=[THIS.GetCountry.GetTagName]"
+}
+# The order just given at KEY (sr_md_start): its levels clamped to those that
+# can come down, a Habitat's to those its people can spare.
+sr_md_clamp = {
+	if = {
+		limit = { var:sr_md_type_$KEY$ = 1 var:sr_md_count_$KEY$ > { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 2 var:sr_md_count_$KEY$ > { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 3 var:sr_md_count_$KEY$ > { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 4 var:sr_md_count_$KEY$ > { value = sr_site_def_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 5 var:sr_md_count_$KEY$ > { value = sr_site_port_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_port_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 6 var:sr_md_count_$KEY$ > { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 7 var:sr_md_count_$KEY$ > { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 8 var:sr_md_count_$KEY$ > { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 9 var:sr_md_count_$KEY$ > { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 10 var:sr_md_count_$KEY$ > { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 11 var:sr_md_count_$KEY$ > { value = sr_site_black_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 12 var:sr_md_count_$KEY$ > { value = sr_site_train_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 13 var:sr_md_count_$KEY$ > { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 14 var:sr_md_count_$KEY$ > { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 15 var:sr_md_count_$KEY$ > { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+	}
+	if = {
+		limit = { var:sr_md_type_$KEY$ = 3 }
+		while = {
+			limit = { var:sr_md_count_$KEY$ > 1 sr_site_pop_value_$KEY$ > sr_md_room_less_hab_$KEY$ }
+			change_variable = { name = sr_md_count_$KEY$ subtract = 1 }
+		}
+	}
+	if = { limit = { var:sr_md_count_$KEY$ < 1 } set_variable = { name = sr_md_count_$KEY$ value = 1 } }
 }
 
 # The world KEY's month's work, country scope (the holder's). Ended when the
@@ -35736,93 +35808,169 @@ sr_md_month_at_terra = {
 		}
 	}
 }
-# One level of the ordered type comes down (never below its floor), then the
+# The order's levels of its type come down (never below its floor), then the
 # record is cleared and the world's modifiers follow (the sync).
 sr_md_finish_terra = {
 	set_variable = { name = sr_md_last_type value = 0 }
 	if = {
 		limit = { var:sr_md_type_$KEY$ = 1 sr_site_lvl_a_value_$KEY$ > sr_md_floor_a_$KEY$ }
-		set_global_variable = { name = sr_site_lvl_a_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_lvl_a_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = sr_md_floor_a_$KEY$ } }
 		set_variable = { name = sr_md_last_type value = 1 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 2 sr_site_lvl_b_value_$KEY$ > sr_md_floor_b_$KEY$ }
-		set_global_variable = { name = sr_site_lvl_b_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_lvl_b_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = sr_md_floor_b_$KEY$ } }
 		set_variable = { name = sr_md_last_type value = 2 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 3 sr_site_hab_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_hab_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_hab_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 3 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 4 sr_site_def_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_def_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_def_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 4 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 5 sr_site_port_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_port_$KEY$ value = { value = sr_site_port_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_port_$KEY$ value = { value = sr_site_port_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 5 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 6 sr_site_mine_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_mine_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_mine_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 6 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 7 sr_site_yard_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_yard_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_yard_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 7 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 8 sr_site_lab_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_lab_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_lab_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 8 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 9 sr_site_culture_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_culture_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_culture_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 9 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 10 sr_site_resort_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_resort_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_resort_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 10 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 11 sr_site_black_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_black_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_black_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 11 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 12 sr_site_train_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_train_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_train_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 12 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 13 sr_site_bunker_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_bunker_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_bunker_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 13 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 14 sr_site_foundry_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_foundry_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_foundry_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 14 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 15 sr_site_admin_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_admin_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_admin_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 15 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 16 sr_site_terra_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_terra_$KEY$ value = { value = sr_site_terra_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_terra_$KEY$ value = { value = sr_site_terra_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 16 }
 	}
 	sr_md_clear = { KEY = $KEY$ }
 	sr_site_sync = { KEY = $KEY$ }
-	debug_log = "TE_SR_MODULES $KEY$: a module level of type [THIS.Var('sr_md_last_type').GetValue|0] dismantled country=[THIS.GetCountry.GetTagName]"
+	debug_log = "TE_SR_MODULES $KEY$: module levels of type [THIS.Var('sr_md_last_type').GetValue|0] dismantled country=[THIS.GetCountry.GetTagName]"
+}
+# The order just given at KEY (sr_md_start): its levels clamped to those that
+# can come down, a Habitat's to those its people can spare.
+sr_md_clamp_terra = {
+	if = {
+		limit = { var:sr_md_type_$KEY$ = 1 var:sr_md_count_$KEY$ > { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 2 var:sr_md_count_$KEY$ > { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 3 var:sr_md_count_$KEY$ > { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 4 var:sr_md_count_$KEY$ > { value = sr_site_def_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 5 var:sr_md_count_$KEY$ > { value = sr_site_port_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_port_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 6 var:sr_md_count_$KEY$ > { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 7 var:sr_md_count_$KEY$ > { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 8 var:sr_md_count_$KEY$ > { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 9 var:sr_md_count_$KEY$ > { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 10 var:sr_md_count_$KEY$ > { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 11 var:sr_md_count_$KEY$ > { value = sr_site_black_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 12 var:sr_md_count_$KEY$ > { value = sr_site_train_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 13 var:sr_md_count_$KEY$ > { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 14 var:sr_md_count_$KEY$ > { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 15 var:sr_md_count_$KEY$ > { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 16 var:sr_md_count_$KEY$ > { value = sr_site_terra_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_terra_value_$KEY$ subtract = 0 } }
+	}
+	if = {
+		limit = { var:sr_md_type_$KEY$ = 3 }
+		while = {
+			limit = { var:sr_md_count_$KEY$ > 1 sr_site_pop_value_$KEY$ > sr_md_room_less_hab_$KEY$ }
+			change_variable = { name = sr_md_count_$KEY$ subtract = 1 }
+		}
+	}
+	if = { limit = { var:sr_md_count_$KEY$ < 1 } set_variable = { name = sr_md_count_$KEY$ value = 1 } }
 }
 
 # The world KEY's month's work, country scope (the holder's). Ended when the
@@ -35850,94 +35998,167 @@ sr_md_month_at_lunar = {
 		}
 	}
 }
-# One level of the ordered type comes down (never below its floor), then the
+# The order's levels of its type come down (never below its floor), then the
 # record is cleared and the world's modifiers follow (the sync).
 sr_md_finish_lunar = {
 	set_variable = { name = sr_md_last_type value = 0 }
 	if = {
 		limit = { var:sr_md_type_$KEY$ = 1 sr_site_lvl_a_value_$KEY$ > sr_md_floor_a_$KEY$ }
-		set_global_variable = { name = sr_site_lvl_a_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_lvl_a_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = sr_md_floor_a_$KEY$ } }
 		set_variable = { name = sr_md_last_type value = 1 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 2 sr_site_lvl_b_value_$KEY$ > sr_md_floor_b_$KEY$ }
-		set_global_variable = { name = sr_site_lvl_b_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_lvl_b_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = sr_md_floor_b_$KEY$ } }
 		set_variable = { name = sr_md_last_type value = 2 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 3 sr_site_hab_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_hab_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_hab_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 3 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 4 sr_site_def_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_def_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_def_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 4 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 6 sr_site_mine_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_mine_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_mine_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 6 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 7 sr_site_yard_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_yard_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_yard_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 7 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 8 sr_site_lab_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_lab_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_lab_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 8 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 9 sr_site_culture_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_culture_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_culture_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 9 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 10 sr_site_resort_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_resort_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_resort_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 10 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 11 sr_site_black_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_black_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_black_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 11 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 12 sr_site_train_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_train_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_train_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 12 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 13 sr_site_bunker_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_bunker_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_bunker_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 13 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 14 sr_site_foundry_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_foundry_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_foundry_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 14 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 15 sr_site_admin_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_admin_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_admin_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 15 }
 	}
 	else_if = {
 		limit = { var:sr_md_type_$KEY$ = 16 sr_site_terra_value_$KEY$ > 0 }
-		set_global_variable = { name = sr_site_terra_$KEY$ value = { value = sr_site_terra_value_$KEY$ subtract = 1 } }
+		set_global_variable = { name = sr_site_terra_$KEY$ value = { value = sr_site_terra_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 } }
 		set_variable = { name = sr_md_last_type value = 16 }
 	}
 	sr_md_clear = { KEY = $KEY$ }
 	sr_site_sync = { KEY = $KEY$ }
-	debug_log = "TE_SR_MODULES $KEY$: a module level of type [THIS.Var('sr_md_last_type').GetValue|0] dismantled country=[THIS.GetCountry.GetTagName]"
+	debug_log = "TE_SR_MODULES $KEY$: module levels of type [THIS.Var('sr_md_last_type').GetValue|0] dismantled country=[THIS.GetCountry.GetTagName]"
+}
+# The order just given at KEY (sr_md_start): its levels clamped to those that
+# can come down, a Habitat's to those its people can spare.
+sr_md_clamp_lunar = {
+	if = {
+		limit = { var:sr_md_type_$KEY$ = 1 var:sr_md_count_$KEY$ > { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 2 var:sr_md_count_$KEY$ > { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 3 var:sr_md_count_$KEY$ > { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 4 var:sr_md_count_$KEY$ > { value = sr_site_def_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 6 var:sr_md_count_$KEY$ > { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 7 var:sr_md_count_$KEY$ > { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 8 var:sr_md_count_$KEY$ > { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 9 var:sr_md_count_$KEY$ > { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 10 var:sr_md_count_$KEY$ > { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 11 var:sr_md_count_$KEY$ > { value = sr_site_black_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 12 var:sr_md_count_$KEY$ > { value = sr_site_train_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 13 var:sr_md_count_$KEY$ > { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 14 var:sr_md_count_$KEY$ > { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 15 var:sr_md_count_$KEY$ > { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+	}
+	else_if = {
+		limit = { var:sr_md_type_$KEY$ = 16 var:sr_md_count_$KEY$ > { value = sr_site_terra_value_$KEY$ subtract = 0 } }
+		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_terra_value_$KEY$ subtract = 0 } }
+	}
+	if = {
+		limit = { var:sr_md_type_$KEY$ = 3 }
+		while = {
+			limit = { var:sr_md_count_$KEY$ > 1 sr_site_pop_value_$KEY$ > sr_md_room_less_hab_$KEY$ }
+			change_variable = { name = sr_md_count_$KEY$ subtract = 1 }
+		}
+	}
+	if = { limit = { var:sr_md_count_$KEY$ < 1 } set_variable = { name = sr_md_count_$KEY$ value = 1 } }
 }
 
 # The world KEY's dismantling record ends (also from the unmirror).
 sr_md_clear = {
 	if = { limit = { has_variable = sr_md_type_$KEY$ } remove_variable = sr_md_type_$KEY$ }
 	if = { limit = { has_variable = sr_md_left_$KEY$ } remove_variable = sr_md_left_$KEY$ }
+	if = { limit = { has_variable = sr_md_count_$KEY$ } remove_variable = sr_md_count_$KEY$ }
 }
 
 # Country scope, from sr_mod_month: every world's dismantle, a month on.
@@ -35989,734 +36210,734 @@ sr_md_month = {
 sr_md_start_from_scope = {
 	if = {
 		limit = { scope:site = 1 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = valles_marineris CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = valles_marineris CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = valles_marineris CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = valles_marineris CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = valles_marineris CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = valles_marineris CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = valles_marineris CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = valles_marineris CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = valles_marineris CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = valles_marineris CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = valles_marineris CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = valles_marineris CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = valles_marineris CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = valles_marineris CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = valles_marineris CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = valles_marineris CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = valles_marineris CODE = 1 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = valles_marineris CODE = 2 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = valles_marineris CODE = 3 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = valles_marineris CODE = 4 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = valles_marineris CODE = 5 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = valles_marineris CODE = 6 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = valles_marineris CODE = 7 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = valles_marineris CODE = 8 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = valles_marineris CODE = 9 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = valles_marineris CODE = 10 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = valles_marineris CODE = 11 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = valles_marineris CODE = 12 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = valles_marineris CODE = 13 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = valles_marineris CODE = 14 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = valles_marineris CODE = 15 } sr_md_clamp_terra = { KEY = valles_marineris } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = valles_marineris CODE = 16 } sr_md_clamp_terra = { KEY = valles_marineris } }
 	}
 	else_if = {
 		limit = { scope:site = 2 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = olympus_mons CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = olympus_mons CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = olympus_mons CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = olympus_mons CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = olympus_mons CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = olympus_mons CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = olympus_mons CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = olympus_mons CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = olympus_mons CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = olympus_mons CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = olympus_mons CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = olympus_mons CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = olympus_mons CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = olympus_mons CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = olympus_mons CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = olympus_mons CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = olympus_mons CODE = 1 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = olympus_mons CODE = 2 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = olympus_mons CODE = 3 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = olympus_mons CODE = 4 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = olympus_mons CODE = 5 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = olympus_mons CODE = 6 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = olympus_mons CODE = 7 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = olympus_mons CODE = 8 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = olympus_mons CODE = 9 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = olympus_mons CODE = 10 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = olympus_mons CODE = 11 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = olympus_mons CODE = 12 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = olympus_mons CODE = 13 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = olympus_mons CODE = 14 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = olympus_mons CODE = 15 } sr_md_clamp_terra = { KEY = olympus_mons } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = olympus_mons CODE = 16 } sr_md_clamp_terra = { KEY = olympus_mons } }
 	}
 	else_if = {
 		limit = { scope:site = 3 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = hellas_planitia CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = hellas_planitia CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = hellas_planitia CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = hellas_planitia CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = hellas_planitia CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = hellas_planitia CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = hellas_planitia CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = hellas_planitia CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = hellas_planitia CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = hellas_planitia CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = hellas_planitia CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = hellas_planitia CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = hellas_planitia CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = hellas_planitia CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = hellas_planitia CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = hellas_planitia CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = hellas_planitia CODE = 1 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = hellas_planitia CODE = 2 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = hellas_planitia CODE = 3 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = hellas_planitia CODE = 4 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = hellas_planitia CODE = 5 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = hellas_planitia CODE = 6 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = hellas_planitia CODE = 7 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = hellas_planitia CODE = 8 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = hellas_planitia CODE = 9 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = hellas_planitia CODE = 10 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = hellas_planitia CODE = 11 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = hellas_planitia CODE = 12 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = hellas_planitia CODE = 13 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = hellas_planitia CODE = 14 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = hellas_planitia CODE = 15 } sr_md_clamp_terra = { KEY = hellas_planitia } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = hellas_planitia CODE = 16 } sr_md_clamp_terra = { KEY = hellas_planitia } }
 	}
 	else_if = {
 		limit = { scope:site = 4 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = utopia_planitia CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = utopia_planitia CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = utopia_planitia CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = utopia_planitia CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = utopia_planitia CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = utopia_planitia CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = utopia_planitia CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = utopia_planitia CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = utopia_planitia CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = utopia_planitia CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = utopia_planitia CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = utopia_planitia CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = utopia_planitia CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = utopia_planitia CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = utopia_planitia CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = utopia_planitia CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = utopia_planitia CODE = 1 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = utopia_planitia CODE = 2 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = utopia_planitia CODE = 3 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = utopia_planitia CODE = 4 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = utopia_planitia CODE = 5 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = utopia_planitia CODE = 6 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = utopia_planitia CODE = 7 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = utopia_planitia CODE = 8 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = utopia_planitia CODE = 9 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = utopia_planitia CODE = 10 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = utopia_planitia CODE = 11 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = utopia_planitia CODE = 12 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = utopia_planitia CODE = 13 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = utopia_planitia CODE = 14 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = utopia_planitia CODE = 15 } sr_md_clamp_terra = { KEY = utopia_planitia } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = utopia_planitia CODE = 16 } sr_md_clamp_terra = { KEY = utopia_planitia } }
 	}
 	else_if = {
 		limit = { scope:site = 5 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = arcadia_planitia CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = arcadia_planitia CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = arcadia_planitia CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = arcadia_planitia CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = arcadia_planitia CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = arcadia_planitia CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = arcadia_planitia CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = arcadia_planitia CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = arcadia_planitia CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = arcadia_planitia CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = arcadia_planitia CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = arcadia_planitia CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = arcadia_planitia CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = arcadia_planitia CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = arcadia_planitia CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = arcadia_planitia CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = arcadia_planitia CODE = 1 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = arcadia_planitia CODE = 2 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = arcadia_planitia CODE = 3 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = arcadia_planitia CODE = 4 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = arcadia_planitia CODE = 5 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = arcadia_planitia CODE = 6 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = arcadia_planitia CODE = 7 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = arcadia_planitia CODE = 8 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = arcadia_planitia CODE = 9 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = arcadia_planitia CODE = 10 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = arcadia_planitia CODE = 11 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = arcadia_planitia CODE = 12 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = arcadia_planitia CODE = 13 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = arcadia_planitia CODE = 14 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = arcadia_planitia CODE = 15 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = arcadia_planitia CODE = 16 } sr_md_clamp_terra = { KEY = arcadia_planitia } }
 	}
 	else_if = {
 		limit = { scope:site = 6 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = ceres CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = ceres CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = ceres CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = ceres CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = ceres CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = ceres CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = ceres CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = ceres CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = ceres CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = ceres CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = ceres CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = ceres CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = ceres CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = ceres CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = ceres CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = ceres CODE = 1 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = ceres CODE = 2 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = ceres CODE = 3 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = ceres CODE = 4 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = ceres CODE = 5 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = ceres CODE = 6 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = ceres CODE = 7 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = ceres CODE = 8 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = ceres CODE = 9 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = ceres CODE = 10 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = ceres CODE = 11 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = ceres CODE = 12 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = ceres CODE = 13 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = ceres CODE = 14 } sr_md_clamp = { KEY = ceres } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = ceres CODE = 15 } sr_md_clamp = { KEY = ceres } }
 	}
 	else_if = {
 		limit = { scope:site = 7 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = vesta CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = vesta CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = vesta CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = vesta CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = vesta CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = vesta CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = vesta CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = vesta CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = vesta CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = vesta CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = vesta CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = vesta CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = vesta CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = vesta CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = vesta CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = vesta CODE = 1 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = vesta CODE = 2 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = vesta CODE = 3 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = vesta CODE = 4 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = vesta CODE = 5 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = vesta CODE = 6 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = vesta CODE = 7 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = vesta CODE = 8 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = vesta CODE = 9 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = vesta CODE = 10 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = vesta CODE = 11 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = vesta CODE = 12 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = vesta CODE = 13 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = vesta CODE = 14 } sr_md_clamp = { KEY = vesta } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = vesta CODE = 15 } sr_md_clamp = { KEY = vesta } }
 	}
 	else_if = {
 		limit = { scope:site = 8 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = psyche CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = psyche CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = psyche CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = psyche CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = psyche CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = psyche CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = psyche CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = psyche CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = psyche CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = psyche CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = psyche CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = psyche CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = psyche CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = psyche CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = psyche CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = psyche CODE = 1 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = psyche CODE = 2 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = psyche CODE = 3 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = psyche CODE = 4 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = psyche CODE = 5 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = psyche CODE = 6 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = psyche CODE = 7 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = psyche CODE = 8 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = psyche CODE = 9 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = psyche CODE = 10 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = psyche CODE = 11 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = psyche CODE = 12 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = psyche CODE = 13 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = psyche CODE = 14 } sr_md_clamp = { KEY = psyche } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = psyche CODE = 15 } sr_md_clamp = { KEY = psyche } }
 	}
 	else_if = {
 		limit = { scope:site = 9 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = pallas CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = pallas CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = pallas CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = pallas CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = pallas CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = pallas CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = pallas CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = pallas CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = pallas CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = pallas CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = pallas CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = pallas CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = pallas CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = pallas CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = pallas CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = pallas CODE = 1 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = pallas CODE = 2 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = pallas CODE = 3 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = pallas CODE = 4 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = pallas CODE = 5 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = pallas CODE = 6 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = pallas CODE = 7 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = pallas CODE = 8 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = pallas CODE = 9 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = pallas CODE = 10 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = pallas CODE = 11 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = pallas CODE = 12 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = pallas CODE = 13 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = pallas CODE = 14 } sr_md_clamp = { KEY = pallas } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = pallas CODE = 15 } sr_md_clamp = { KEY = pallas } }
 	}
 	else_if = {
 		limit = { scope:site = 10 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = hygiea CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = hygiea CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = hygiea CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = hygiea CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = hygiea CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = hygiea CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = hygiea CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = hygiea CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = hygiea CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = hygiea CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = hygiea CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = hygiea CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = hygiea CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = hygiea CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = hygiea CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = hygiea CODE = 1 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = hygiea CODE = 2 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = hygiea CODE = 3 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = hygiea CODE = 4 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = hygiea CODE = 5 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = hygiea CODE = 6 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = hygiea CODE = 7 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = hygiea CODE = 8 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = hygiea CODE = 9 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = hygiea CODE = 10 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = hygiea CODE = 11 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = hygiea CODE = 12 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = hygiea CODE = 13 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = hygiea CODE = 14 } sr_md_clamp = { KEY = hygiea } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = hygiea CODE = 15 } sr_md_clamp = { KEY = hygiea } }
 	}
 	else_if = {
 		limit = { scope:site = 11 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = io CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = io CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = io CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = io CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = io CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = io CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = io CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = io CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = io CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = io CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = io CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = io CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = io CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = io CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = io CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = io CODE = 1 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = io CODE = 2 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = io CODE = 3 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = io CODE = 4 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = io CODE = 5 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = io CODE = 6 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = io CODE = 7 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = io CODE = 8 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = io CODE = 9 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = io CODE = 10 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = io CODE = 11 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = io CODE = 12 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = io CODE = 13 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = io CODE = 14 } sr_md_clamp = { KEY = io } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = io CODE = 15 } sr_md_clamp = { KEY = io } }
 	}
 	else_if = {
 		limit = { scope:site = 12 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = europa CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = europa CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = europa CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = europa CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = europa CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = europa CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = europa CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = europa CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = europa CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = europa CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = europa CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = europa CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = europa CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = europa CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = europa CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = europa CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = europa CODE = 1 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = europa CODE = 2 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = europa CODE = 3 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = europa CODE = 4 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = europa CODE = 5 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = europa CODE = 6 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = europa CODE = 7 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = europa CODE = 8 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = europa CODE = 9 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = europa CODE = 10 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = europa CODE = 11 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = europa CODE = 12 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = europa CODE = 13 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = europa CODE = 14 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = europa CODE = 15 } sr_md_clamp_terra = { KEY = europa } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = europa CODE = 16 } sr_md_clamp_terra = { KEY = europa } }
 	}
 	else_if = {
 		limit = { scope:site = 13 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = ganymede CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = ganymede CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = ganymede CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = ganymede CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = ganymede CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = ganymede CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = ganymede CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = ganymede CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = ganymede CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = ganymede CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = ganymede CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = ganymede CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = ganymede CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = ganymede CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = ganymede CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = ganymede CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = ganymede CODE = 1 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = ganymede CODE = 2 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = ganymede CODE = 3 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = ganymede CODE = 4 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = ganymede CODE = 5 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = ganymede CODE = 6 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = ganymede CODE = 7 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = ganymede CODE = 8 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = ganymede CODE = 9 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = ganymede CODE = 10 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = ganymede CODE = 11 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = ganymede CODE = 12 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = ganymede CODE = 13 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = ganymede CODE = 14 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = ganymede CODE = 15 } sr_md_clamp_terra = { KEY = ganymede } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = ganymede CODE = 16 } sr_md_clamp_terra = { KEY = ganymede } }
 	}
 	else_if = {
 		limit = { scope:site = 14 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = callisto CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = callisto CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = callisto CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = callisto CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = callisto CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = callisto CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = callisto CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = callisto CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = callisto CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = callisto CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = callisto CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = callisto CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = callisto CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = callisto CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = callisto CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = callisto CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = callisto CODE = 1 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = callisto CODE = 2 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = callisto CODE = 3 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = callisto CODE = 4 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = callisto CODE = 5 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = callisto CODE = 6 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = callisto CODE = 7 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = callisto CODE = 8 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = callisto CODE = 9 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = callisto CODE = 10 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = callisto CODE = 11 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = callisto CODE = 12 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = callisto CODE = 13 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = callisto CODE = 14 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = callisto CODE = 15 } sr_md_clamp_terra = { KEY = callisto } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = callisto CODE = 16 } sr_md_clamp_terra = { KEY = callisto } }
 	}
 	else_if = {
 		limit = { scope:site = 15 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = himalia CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = himalia CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = himalia CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = himalia CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = himalia CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = himalia CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = himalia CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = himalia CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = himalia CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = himalia CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = himalia CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = himalia CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = himalia CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = himalia CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = himalia CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = himalia CODE = 1 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = himalia CODE = 2 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = himalia CODE = 3 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = himalia CODE = 4 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = himalia CODE = 5 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = himalia CODE = 6 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = himalia CODE = 7 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = himalia CODE = 8 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = himalia CODE = 9 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = himalia CODE = 10 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = himalia CODE = 11 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = himalia CODE = 12 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = himalia CODE = 13 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = himalia CODE = 14 } sr_md_clamp = { KEY = himalia } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = himalia CODE = 15 } sr_md_clamp = { KEY = himalia } }
 	}
 	else_if = {
 		limit = { scope:site = 16 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = amalthea CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = amalthea CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = amalthea CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = amalthea CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = amalthea CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = amalthea CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = amalthea CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = amalthea CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = amalthea CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = amalthea CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = amalthea CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = amalthea CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = amalthea CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = amalthea CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = amalthea CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = amalthea CODE = 1 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = amalthea CODE = 2 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = amalthea CODE = 3 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = amalthea CODE = 4 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = amalthea CODE = 5 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = amalthea CODE = 6 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = amalthea CODE = 7 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = amalthea CODE = 8 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = amalthea CODE = 9 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = amalthea CODE = 10 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = amalthea CODE = 11 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = amalthea CODE = 12 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = amalthea CODE = 13 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = amalthea CODE = 14 } sr_md_clamp = { KEY = amalthea } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = amalthea CODE = 15 } sr_md_clamp = { KEY = amalthea } }
 	}
 	else_if = {
 		limit = { scope:site = 17 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = venus CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = venus CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = venus CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = venus CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = venus CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = venus CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = venus CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = venus CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = venus CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = venus CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = venus CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = venus CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = venus CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = venus CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = venus CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = venus CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = venus CODE = 1 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = venus CODE = 2 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = venus CODE = 3 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = venus CODE = 4 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = venus CODE = 5 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = venus CODE = 6 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = venus CODE = 7 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = venus CODE = 8 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = venus CODE = 9 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = venus CODE = 10 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = venus CODE = 11 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = venus CODE = 12 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = venus CODE = 13 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = venus CODE = 14 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = venus CODE = 15 } sr_md_clamp_terra = { KEY = venus } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = venus CODE = 16 } sr_md_clamp_terra = { KEY = venus } }
 	}
 	else_if = {
 		limit = { scope:site = 18 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = mercury CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = mercury CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = mercury CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = mercury CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = mercury CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = mercury CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = mercury CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = mercury CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = mercury CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = mercury CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = mercury CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = mercury CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = mercury CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = mercury CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = mercury CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = mercury CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = mercury CODE = 1 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = mercury CODE = 2 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = mercury CODE = 3 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = mercury CODE = 4 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = mercury CODE = 5 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = mercury CODE = 6 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = mercury CODE = 7 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = mercury CODE = 8 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = mercury CODE = 9 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = mercury CODE = 10 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = mercury CODE = 11 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = mercury CODE = 12 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = mercury CODE = 13 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = mercury CODE = 14 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = mercury CODE = 15 } sr_md_clamp_terra = { KEY = mercury } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = mercury CODE = 16 } sr_md_clamp_terra = { KEY = mercury } }
 	}
 	else_if = {
 		limit = { scope:site = 19 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = titan CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = titan CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = titan CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = titan CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = titan CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = titan CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = titan CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = titan CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = titan CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = titan CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = titan CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = titan CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = titan CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = titan CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = titan CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = titan CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = titan CODE = 1 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = titan CODE = 2 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = titan CODE = 3 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = titan CODE = 4 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = titan CODE = 5 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = titan CODE = 6 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = titan CODE = 7 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = titan CODE = 8 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = titan CODE = 9 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = titan CODE = 10 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = titan CODE = 11 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = titan CODE = 12 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = titan CODE = 13 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = titan CODE = 14 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = titan CODE = 15 } sr_md_clamp_terra = { KEY = titan } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = titan CODE = 16 } sr_md_clamp_terra = { KEY = titan } }
 	}
 	else_if = {
 		limit = { scope:site = 20 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = enceladus CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = enceladus CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = enceladus CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = enceladus CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = enceladus CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = enceladus CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = enceladus CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = enceladus CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = enceladus CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = enceladus CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = enceladus CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = enceladus CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = enceladus CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = enceladus CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = enceladus CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = enceladus CODE = 1 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = enceladus CODE = 2 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = enceladus CODE = 3 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = enceladus CODE = 4 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = enceladus CODE = 5 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = enceladus CODE = 6 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = enceladus CODE = 7 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = enceladus CODE = 8 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = enceladus CODE = 9 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = enceladus CODE = 10 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = enceladus CODE = 11 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = enceladus CODE = 12 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = enceladus CODE = 13 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = enceladus CODE = 14 } sr_md_clamp = { KEY = enceladus } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = enceladus CODE = 15 } sr_md_clamp = { KEY = enceladus } }
 	}
 	else_if = {
 		limit = { scope:site = 21 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = rhea CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = rhea CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = rhea CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = rhea CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = rhea CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = rhea CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = rhea CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = rhea CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = rhea CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = rhea CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = rhea CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = rhea CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = rhea CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = rhea CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = rhea CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = rhea CODE = 1 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = rhea CODE = 2 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = rhea CODE = 3 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = rhea CODE = 4 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = rhea CODE = 5 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = rhea CODE = 6 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = rhea CODE = 7 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = rhea CODE = 8 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = rhea CODE = 9 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = rhea CODE = 10 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = rhea CODE = 11 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = rhea CODE = 12 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = rhea CODE = 13 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = rhea CODE = 14 } sr_md_clamp = { KEY = rhea } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = rhea CODE = 15 } sr_md_clamp = { KEY = rhea } }
 	}
 	else_if = {
 		limit = { scope:site = 22 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = mimas CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = mimas CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = mimas CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = mimas CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = mimas CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = mimas CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = mimas CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = mimas CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = mimas CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = mimas CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = mimas CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = mimas CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = mimas CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = mimas CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = mimas CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = mimas CODE = 1 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = mimas CODE = 2 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = mimas CODE = 3 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = mimas CODE = 4 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = mimas CODE = 5 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = mimas CODE = 6 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = mimas CODE = 7 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = mimas CODE = 8 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = mimas CODE = 9 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = mimas CODE = 10 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = mimas CODE = 11 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = mimas CODE = 12 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = mimas CODE = 13 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = mimas CODE = 14 } sr_md_clamp = { KEY = mimas } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = mimas CODE = 15 } sr_md_clamp = { KEY = mimas } }
 	}
 	else_if = {
 		limit = { scope:site = 23 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = iapetus CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = iapetus CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = iapetus CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = iapetus CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = iapetus CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = iapetus CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = iapetus CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = iapetus CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = iapetus CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = iapetus CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = iapetus CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = iapetus CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = iapetus CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = iapetus CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = iapetus CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = iapetus CODE = 1 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = iapetus CODE = 2 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = iapetus CODE = 3 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = iapetus CODE = 4 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = iapetus CODE = 5 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = iapetus CODE = 6 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = iapetus CODE = 7 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = iapetus CODE = 8 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = iapetus CODE = 9 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = iapetus CODE = 10 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = iapetus CODE = 11 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = iapetus CODE = 12 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = iapetus CODE = 13 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = iapetus CODE = 14 } sr_md_clamp = { KEY = iapetus } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = iapetus CODE = 15 } sr_md_clamp = { KEY = iapetus } }
 	}
 	else_if = {
 		limit = { scope:site = 24 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = titania CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = titania CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = titania CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = titania CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = titania CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = titania CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = titania CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = titania CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = titania CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = titania CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = titania CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = titania CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = titania CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = titania CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = titania CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = titania CODE = 1 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = titania CODE = 2 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = titania CODE = 3 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = titania CODE = 4 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = titania CODE = 5 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = titania CODE = 6 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = titania CODE = 7 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = titania CODE = 8 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = titania CODE = 9 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = titania CODE = 10 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = titania CODE = 11 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = titania CODE = 12 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = titania CODE = 13 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = titania CODE = 14 } sr_md_clamp = { KEY = titania } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = titania CODE = 15 } sr_md_clamp = { KEY = titania } }
 	}
 	else_if = {
 		limit = { scope:site = 25 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = oberon CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = oberon CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = oberon CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = oberon CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = oberon CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = oberon CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = oberon CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = oberon CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = oberon CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = oberon CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = oberon CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = oberon CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = oberon CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = oberon CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = oberon CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = oberon CODE = 1 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = oberon CODE = 2 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = oberon CODE = 3 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = oberon CODE = 4 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = oberon CODE = 5 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = oberon CODE = 6 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = oberon CODE = 7 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = oberon CODE = 8 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = oberon CODE = 9 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = oberon CODE = 10 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = oberon CODE = 11 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = oberon CODE = 12 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = oberon CODE = 13 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = oberon CODE = 14 } sr_md_clamp = { KEY = oberon } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = oberon CODE = 15 } sr_md_clamp = { KEY = oberon } }
 	}
 	else_if = {
 		limit = { scope:site = 26 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = miranda CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = miranda CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = miranda CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = miranda CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = miranda CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = miranda CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = miranda CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = miranda CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = miranda CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = miranda CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = miranda CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = miranda CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = miranda CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = miranda CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = miranda CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = miranda CODE = 1 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = miranda CODE = 2 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = miranda CODE = 3 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = miranda CODE = 4 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = miranda CODE = 5 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = miranda CODE = 6 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = miranda CODE = 7 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = miranda CODE = 8 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = miranda CODE = 9 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = miranda CODE = 10 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = miranda CODE = 11 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = miranda CODE = 12 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = miranda CODE = 13 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = miranda CODE = 14 } sr_md_clamp = { KEY = miranda } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = miranda CODE = 15 } sr_md_clamp = { KEY = miranda } }
 	}
 	else_if = {
 		limit = { scope:site = 27 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = ariel CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = ariel CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = ariel CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = ariel CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = ariel CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = ariel CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = ariel CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = ariel CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = ariel CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = ariel CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = ariel CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = ariel CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = ariel CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = ariel CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = ariel CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = ariel CODE = 1 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = ariel CODE = 2 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = ariel CODE = 3 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = ariel CODE = 4 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = ariel CODE = 5 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = ariel CODE = 6 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = ariel CODE = 7 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = ariel CODE = 8 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = ariel CODE = 9 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = ariel CODE = 10 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = ariel CODE = 11 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = ariel CODE = 12 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = ariel CODE = 13 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = ariel CODE = 14 } sr_md_clamp = { KEY = ariel } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = ariel CODE = 15 } sr_md_clamp = { KEY = ariel } }
 	}
 	else_if = {
 		limit = { scope:site = 28 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = triton CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = triton CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = triton CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = triton CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = triton CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = triton CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = triton CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = triton CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = triton CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = triton CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = triton CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = triton CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = triton CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = triton CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = triton CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = triton CODE = 1 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = triton CODE = 2 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = triton CODE = 3 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = triton CODE = 4 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = triton CODE = 5 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = triton CODE = 6 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = triton CODE = 7 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = triton CODE = 8 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = triton CODE = 9 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = triton CODE = 10 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = triton CODE = 11 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = triton CODE = 12 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = triton CODE = 13 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = triton CODE = 14 } sr_md_clamp = { KEY = triton } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = triton CODE = 15 } sr_md_clamp = { KEY = triton } }
 	}
 	else_if = {
 		limit = { scope:site = 29 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = proteus CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = proteus CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = proteus CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = proteus CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = proteus CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = proteus CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = proteus CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = proteus CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = proteus CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = proteus CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = proteus CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = proteus CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = proteus CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = proteus CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = proteus CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = proteus CODE = 1 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = proteus CODE = 2 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = proteus CODE = 3 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = proteus CODE = 4 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = proteus CODE = 5 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = proteus CODE = 6 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = proteus CODE = 7 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = proteus CODE = 8 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = proteus CODE = 9 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = proteus CODE = 10 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = proteus CODE = 11 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = proteus CODE = 12 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = proteus CODE = 13 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = proteus CODE = 14 } sr_md_clamp = { KEY = proteus } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = proteus CODE = 15 } sr_md_clamp = { KEY = proteus } }
 	}
 	else_if = {
 		limit = { scope:site = 30 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = pluto CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = pluto CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = pluto CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = pluto CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = pluto CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = pluto CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = pluto CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = pluto CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = pluto CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = pluto CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = pluto CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = pluto CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = pluto CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = pluto CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = pluto CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = pluto CODE = 1 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = pluto CODE = 2 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = pluto CODE = 3 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = pluto CODE = 4 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = pluto CODE = 5 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = pluto CODE = 6 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = pluto CODE = 7 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = pluto CODE = 8 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = pluto CODE = 9 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = pluto CODE = 10 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = pluto CODE = 11 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = pluto CODE = 12 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = pluto CODE = 13 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = pluto CODE = 14 } sr_md_clamp = { KEY = pluto } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = pluto CODE = 15 } sr_md_clamp = { KEY = pluto } }
 	}
 	else_if = {
 		limit = { scope:site = 31 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = eris CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = eris CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = eris CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = eris CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = eris CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = eris CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = eris CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = eris CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = eris CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = eris CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = eris CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = eris CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = eris CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = eris CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = eris CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = eris CODE = 1 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = eris CODE = 2 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = eris CODE = 3 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = eris CODE = 4 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = eris CODE = 5 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = eris CODE = 6 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = eris CODE = 7 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = eris CODE = 8 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = eris CODE = 9 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = eris CODE = 10 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = eris CODE = 11 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = eris CODE = 12 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = eris CODE = 13 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = eris CODE = 14 } sr_md_clamp = { KEY = eris } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = eris CODE = 15 } sr_md_clamp = { KEY = eris } }
 	}
 	else_if = {
 		limit = { scope:site = 32 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = makemake CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = makemake CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = makemake CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = makemake CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = makemake CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = makemake CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = makemake CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = makemake CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = makemake CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = makemake CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = makemake CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = makemake CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = makemake CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = makemake CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = makemake CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = makemake CODE = 1 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = makemake CODE = 2 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = makemake CODE = 3 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = makemake CODE = 4 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = makemake CODE = 5 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = makemake CODE = 6 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = makemake CODE = 7 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = makemake CODE = 8 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = makemake CODE = 9 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = makemake CODE = 10 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = makemake CODE = 11 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = makemake CODE = 12 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = makemake CODE = 13 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = makemake CODE = 14 } sr_md_clamp = { KEY = makemake } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = makemake CODE = 15 } sr_md_clamp = { KEY = makemake } }
 	}
 	else_if = {
 		limit = { scope:site = 33 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = haumea CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = haumea CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = haumea CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = haumea CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = haumea CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = haumea CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = haumea CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = haumea CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = haumea CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = haumea CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = haumea CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = haumea CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = haumea CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = haumea CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = haumea CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = haumea CODE = 1 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = haumea CODE = 2 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = haumea CODE = 3 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = haumea CODE = 4 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = haumea CODE = 5 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = haumea CODE = 6 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = haumea CODE = 7 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = haumea CODE = 8 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = haumea CODE = 9 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = haumea CODE = 10 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = haumea CODE = 11 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = haumea CODE = 12 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = haumea CODE = 13 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = haumea CODE = 14 } sr_md_clamp = { KEY = haumea } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = haumea CODE = 15 } sr_md_clamp = { KEY = haumea } }
 	}
 	else_if = {
 		limit = { scope:site = 34 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = sedna CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = sedna CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = sedna CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = sedna CODE = 4 } }
-		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = sedna CODE = 5 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = sedna CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = sedna CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = sedna CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = sedna CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = sedna CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = sedna CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = sedna CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = sedna CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = sedna CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = sedna CODE = 15 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = sedna CODE = 1 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = sedna CODE = 2 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = sedna CODE = 3 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = sedna CODE = 4 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 5 } sr_md_start = { KEY = sedna CODE = 5 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = sedna CODE = 6 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = sedna CODE = 7 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = sedna CODE = 8 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = sedna CODE = 9 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = sedna CODE = 10 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = sedna CODE = 11 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = sedna CODE = 12 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = sedna CODE = 13 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = sedna CODE = 14 } sr_md_clamp = { KEY = sedna } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = sedna CODE = 15 } sr_md_clamp = { KEY = sedna } }
 	}
 	else_if = {
 		limit = { scope:site = 35 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = shackleton CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = shackleton CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = shackleton CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = shackleton CODE = 4 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = shackleton CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = shackleton CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = shackleton CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = shackleton CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = shackleton CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = shackleton CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = shackleton CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = shackleton CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = shackleton CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = shackleton CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = shackleton CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = shackleton CODE = 1 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = shackleton CODE = 2 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = shackleton CODE = 3 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = shackleton CODE = 4 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = shackleton CODE = 6 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = shackleton CODE = 7 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = shackleton CODE = 8 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = shackleton CODE = 9 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = shackleton CODE = 10 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = shackleton CODE = 11 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = shackleton CODE = 12 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = shackleton CODE = 13 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = shackleton CODE = 14 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = shackleton CODE = 15 } sr_md_clamp_lunar = { KEY = shackleton } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = shackleton CODE = 16 } sr_md_clamp_lunar = { KEY = shackleton } }
 	}
 	else_if = {
 		limit = { scope:site = 36 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = peary CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = peary CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = peary CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = peary CODE = 4 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = peary CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = peary CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = peary CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = peary CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = peary CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = peary CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = peary CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = peary CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = peary CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = peary CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = peary CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = peary CODE = 1 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = peary CODE = 2 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = peary CODE = 3 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = peary CODE = 4 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = peary CODE = 6 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = peary CODE = 7 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = peary CODE = 8 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = peary CODE = 9 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = peary CODE = 10 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = peary CODE = 11 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = peary CODE = 12 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = peary CODE = 13 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = peary CODE = 14 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = peary CODE = 15 } sr_md_clamp_lunar = { KEY = peary } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = peary CODE = 16 } sr_md_clamp_lunar = { KEY = peary } }
 	}
 	else_if = {
 		limit = { scope:site = 37 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = tranquility CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = tranquility CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = tranquility CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = tranquility CODE = 4 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = tranquility CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = tranquility CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = tranquility CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = tranquility CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = tranquility CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = tranquility CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = tranquility CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = tranquility CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = tranquility CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = tranquility CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = tranquility CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = tranquility CODE = 1 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = tranquility CODE = 2 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = tranquility CODE = 3 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = tranquility CODE = 4 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = tranquility CODE = 6 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = tranquility CODE = 7 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = tranquility CODE = 8 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = tranquility CODE = 9 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = tranquility CODE = 10 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = tranquility CODE = 11 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = tranquility CODE = 12 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = tranquility CODE = 13 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = tranquility CODE = 14 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = tranquility CODE = 15 } sr_md_clamp_lunar = { KEY = tranquility } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = tranquility CODE = 16 } sr_md_clamp_lunar = { KEY = tranquility } }
 	}
 	else_if = {
 		limit = { scope:site = 38 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = marius_hills CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = marius_hills CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = marius_hills CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = marius_hills CODE = 4 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = marius_hills CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = marius_hills CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = marius_hills CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = marius_hills CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = marius_hills CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = marius_hills CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = marius_hills CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = marius_hills CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = marius_hills CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = marius_hills CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = marius_hills CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = marius_hills CODE = 1 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = marius_hills CODE = 2 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = marius_hills CODE = 3 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = marius_hills CODE = 4 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = marius_hills CODE = 6 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = marius_hills CODE = 7 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = marius_hills CODE = 8 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = marius_hills CODE = 9 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = marius_hills CODE = 10 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = marius_hills CODE = 11 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = marius_hills CODE = 12 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = marius_hills CODE = 13 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = marius_hills CODE = 14 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = marius_hills CODE = 15 } sr_md_clamp_lunar = { KEY = marius_hills } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = marius_hills CODE = 16 } sr_md_clamp_lunar = { KEY = marius_hills } }
 	}
 	else_if = {
 		limit = { scope:site = 39 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = daedalus CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = daedalus CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = daedalus CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = daedalus CODE = 4 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = daedalus CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = daedalus CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = daedalus CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = daedalus CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = daedalus CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = daedalus CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = daedalus CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = daedalus CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = daedalus CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = daedalus CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = daedalus CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = daedalus CODE = 1 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = daedalus CODE = 2 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = daedalus CODE = 3 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = daedalus CODE = 4 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = daedalus CODE = 6 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = daedalus CODE = 7 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = daedalus CODE = 8 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = daedalus CODE = 9 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = daedalus CODE = 10 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = daedalus CODE = 11 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = daedalus CODE = 12 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = daedalus CODE = 13 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = daedalus CODE = 14 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = daedalus CODE = 15 } sr_md_clamp_lunar = { KEY = daedalus } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = daedalus CODE = 16 } sr_md_clamp_lunar = { KEY = daedalus } }
 	}
 	else_if = {
 		limit = { scope:site = 40 }
-		if = { limit = { scope:op = 1 } sr_md_start = { KEY = imbrium CODE = 1 } }
-		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = imbrium CODE = 2 } }
-		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = imbrium CODE = 3 } }
-		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = imbrium CODE = 4 } }
-		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = imbrium CODE = 6 } }
-		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = imbrium CODE = 7 } }
-		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = imbrium CODE = 8 } }
-		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = imbrium CODE = 9 } }
-		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = imbrium CODE = 10 } }
-		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = imbrium CODE = 11 } }
-		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = imbrium CODE = 12 } }
-		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = imbrium CODE = 13 } }
-		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = imbrium CODE = 14 } }
-		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = imbrium CODE = 15 } }
-		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = imbrium CODE = 16 } }
+		if = { limit = { scope:op = 1 } sr_md_start = { KEY = imbrium CODE = 1 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 2 } sr_md_start = { KEY = imbrium CODE = 2 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 3 } sr_md_start = { KEY = imbrium CODE = 3 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 4 } sr_md_start = { KEY = imbrium CODE = 4 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 6 } sr_md_start = { KEY = imbrium CODE = 6 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 7 } sr_md_start = { KEY = imbrium CODE = 7 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 8 } sr_md_start = { KEY = imbrium CODE = 8 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 9 } sr_md_start = { KEY = imbrium CODE = 9 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 10 } sr_md_start = { KEY = imbrium CODE = 10 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 11 } sr_md_start = { KEY = imbrium CODE = 11 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 12 } sr_md_start = { KEY = imbrium CODE = 12 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 13 } sr_md_start = { KEY = imbrium CODE = 13 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 14 } sr_md_start = { KEY = imbrium CODE = 14 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 15 } sr_md_start = { KEY = imbrium CODE = 15 } sr_md_clamp_lunar = { KEY = imbrium } }
+		else_if = { limit = { scope:op = 16 } sr_md_start = { KEY = imbrium CODE = 16 } sr_md_clamp_lunar = { KEY = imbrium } }
 	}
 }
 sr_md_cancel_from_scope = {

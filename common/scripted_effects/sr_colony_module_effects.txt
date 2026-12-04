@@ -199,14 +199,21 @@ sr_mod_queue = {
 
 # ---- Dismantling (owner, 2026-10-31) ----------------------------------------------
 # Country scope, from the dismantle scripted GUI (sr_md_start_from_scope,
-# generated): one level of the module of code CODE at the world KEY starts to
-# come down, sr_mod_dismantle_months from now. One at a time a world; the
-# month's work, the removal and the record's end are generated
-# (sr_md_month_at, sr_md_finish, sr_md_clear): losing the world
-# or its occupation ends the order, a blockade holds it.
+# generated): scope:amt levels of the module of code CODE at the world KEY
+# start to come down, all together sr_mod_dismantle_months from now (the owner,
+# 2026-12-04: a click 1, Shift 10, Ctrl 100; the generated sr_md_clamp that
+# follows keeps them to the levels that can come down). One type at a time a
+# world; the month's work, the removal and the record's end are generated
+# (sr_md_month_at, sr_md_finish, sr_md_clear): losing the world or its
+# occupation ends the order, a blockade holds it.
 sr_md_start = {
 	set_variable = { name = sr_md_type_$KEY$ value = $CODE$ }
 	set_variable = { name = sr_md_left_$KEY$ value = sr_mod_dismantle_months }
+	# The click's levels, read by comparison as the panel's other scope values are
+	# (gen_solar_sites.MD_STEPS; test_colony_module_dismantle holds the two alike).
+	if = { limit = { scope:amt = 100 } set_variable = { name = sr_md_count_$KEY$ value = 100 } }
+	else_if = { limit = { scope:amt = 10 } set_variable = { name = sr_md_count_$KEY$ value = 10 } }
+	else = { set_variable = { name = sr_md_count_$KEY$ value = 1 } }
 }
 
 # Country scope. One more of a world's queued modules of a type (VAR, a

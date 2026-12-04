@@ -3372,6 +3372,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_a_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_a_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_a_dismantle_button" {}
 					}
@@ -3397,6 +3400,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_b_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_b_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_b_dismantle_button" {}
@@ -3424,6 +3430,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_hab_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_hab_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_hab_dismantle_button" {}
@@ -3457,6 +3466,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_port_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_port_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_port_dismantle_button" {}
 					}
@@ -3484,6 +3496,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_def_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_def_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_def_dismantle_button" {}
 					}
@@ -3510,6 +3525,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_mine_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_mine_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_mine_dismantle_button" {}
@@ -3543,6 +3561,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_yard_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_yard_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_yard_dismantle_button" {}
 					}
@@ -3574,6 +3595,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_lab_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_lab_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_lab_dismantle_button" {}
@@ -3607,6 +3631,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_culture_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_culture_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_culture_dismantle_button" {}
 					}
@@ -3638,6 +3665,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_resort_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_resort_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_resort_dismantle_button" {}
@@ -3671,6 +3701,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_black_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_black_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_black_dismantle_button" {}
 					}
@@ -3702,6 +3735,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_train_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_train_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_train_dismantle_button" {}
@@ -3735,6 +3771,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_bunker_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_bunker_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_bunker_dismantle_button" {}
 					}
@@ -3766,6 +3805,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_foundry_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_foundry_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_foundry_dismantle_button" {}
@@ -3799,6 +3841,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_admin_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_admin_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_admin_dismantle_button" {}
 					}
@@ -3828,6 +3873,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_terra_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_terra_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_terra_dismantle_button" {}
@@ -4373,7 +4421,9 @@ types space_race_widget_types
 				}
 			}
 		}
-		### Coming down: under the name (4 + 28 + 4 = 36 in), its months to go.
+		### Coming down: under the name (4 + 28 + 4 = 36 in), the levels the order
+		### takes down (the owner, 2026-12-04: more than one at a time) and its
+		### months to go. 200 + 40 + 120 + 60 + 3 x 4 = 432, in the 436 left.
 		flowcontainer = {
 			direction = horizontal
 			ignoreinvisible = yes
@@ -4385,12 +4435,32 @@ types space_race_widget_types
 			textbox = {
 				parentanchor = vcenter
 				autoresize = yes
-				max_width = 300
+				max_width = 200
 				align = left|nobaseline
 				using = te_sr_fontsize_row
 				elide = right
 				default_format = "#R"
 				text = "je_space_race_widget_mod_coming_down"
+			}
+			textbox = {
+				parentanchor = vcenter
+				autoresize = yes
+				max_width = 40
+				align = left|nobaseline
+				using = te_sr_fontsize_row
+				elide = right
+				default_format = "#v"
+				block "row_dismantling_count" {}
+			}
+			textbox = {
+				parentanchor = vcenter
+				autoresize = yes
+				max_width = 120
+				align = left|nobaseline
+				using = te_sr_fontsize_row
+				elide = right
+				default_format = "#R"
+				text = "je_space_race_widget_mod_months_left"
 			}
 			textbox = {
 				parentanchor = vcenter

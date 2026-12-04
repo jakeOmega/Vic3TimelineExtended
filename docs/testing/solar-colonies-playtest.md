@@ -1834,9 +1834,10 @@ Full Colonies, at war with a colony holder.
 
 ## The owner's display notes (2026-12-04)
 
-The owner's notes of 2026-12-04 on the Space Race panel, display only: a colony page's People box for the
-Moon's and Mars's people, the marines a colony needs beside its status, the Upkeep cell's cost and link,
-the tenders' share of a fleet's propellant, and the Extraplanetary Base renamed Extraplanetary Mine.
+The owner's notes of 2026-12-04 on the Space Race panel: a colony page's People box for the Moon's and
+Mars's people, the marines a colony needs beside its status, the Upkeep cell's cost and link, the tenders'
+share of a fleet's propellant, the Extraplanetary Base renamed Extraplanetary Mine, a notice when a fleet
+lands, and taking several levels of a module down at once.
 
 1. **Our Lunar Population.** Full Colonies, two colonies of ours on the Moon. Open one's page: under People a
    wide box reads "Our Lunar Population" over the figure (three digits under 1,000, then "1.23K"), and the
@@ -1865,3 +1866,10 @@ the tenders' share of a fleet's propellant, and the Extraplanetary Base renamed 
    give two notices. Bring one home: "Fleet Arrived: Earth Orbit". An AI's landings give us nothing, and a
    fleet moved by Transfer posts none. Check the notice can be muted in the message settings like the
    others.
+7. **Taking several levels down.** On a colony's page with 5 Defenses, Shift-click the minus beside
+   Defenses: the line under it reads "Levels coming down: 5", "Months left: 12" (clamped from 10). After
+   12 months all five come down at once and the page reads 0. Ctrl-click on a founding specialization of 3
+   levels takes 2 (its first stays). On a colony whose people fill all but one Habitat's room, Shift-click
+   the Habitats: the order stops at the Habitats the people can spare, and growth stops at the room left.
+   A click on a module already coming down stops it, levels standing. Search `error.log` for
+   `sr_md_` and `amt`: no line. The hover names the Shift and Ctrl amounts.

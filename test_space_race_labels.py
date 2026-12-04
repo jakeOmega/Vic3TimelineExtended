@@ -863,6 +863,10 @@ CELLS = {
     "a module coming down on a colony's page (te_sr_page_mod_row)": (
         ("te_sr_page_mod_row", 'text = "je_space_race_widget_mod_coming_down"'),
         r"je_space_race_widget_mod_coming_down"),
+    # its months, after the levels the order takes down (the owner, 2026-12-04)
+    "a module's months left on a colony's page (te_sr_page_mod_row)": (
+        ("te_sr_page_mod_row", 'text = "je_space_race_widget_mod_months_left"'),
+        r"je_space_race_widget_mod_months_left"),
     # A discovery's boon under the module it doubles on a colony's page (2026-11-25).
     "a discovery's boon on a colony's page (te_sr_page_boon_line)": (
         ("te_sr_page_boon_line", None),
@@ -1137,7 +1141,9 @@ class FigureBudgetTest(unittest.TestCase):
                 need = len(figure) * UNITS_PER_CHAR[font] * MARGIN
                 self.assertLessEqual(need, width, f"{figure!r}: {need:.0f} units in a {width}-wide cell")
         mod_row = _type_body(gui, "te_sr_page_mod_row")
-        for block, figure in (("row_level", self.CELL["cell_level"]), ("row_pending", self.CELL["cell_pending"])):
+        # the levels an order takes down: at most a Ctrl-click's 100 (gen_solar_sites.MD_STEPS)
+        for block, figure in (("row_level", self.CELL["cell_level"]), ("row_pending", self.CELL["cell_pending"]),
+                              ("row_dismantling_count", "100")):
             with self.subTest(block=block):
                 box = _textbox_with(mod_row, f'block "{block}"')
                 self.assertLessEqual(len(figure) * UNITS_PER_CHAR[_font(box)] * MARGIN, _width(box))

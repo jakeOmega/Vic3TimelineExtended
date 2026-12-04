@@ -262,7 +262,7 @@ levels on the left, and Modules on the right,
 each with its control beside its heading (the settler priority, Clear, Abandon,
 and Revoke while the colony has a charter),
 its figures in tiles and every module on a line of its own with its full name,
-with buttons to queue one more level or take one down.
+with buttons to queue one more level or take levels down.
 Every colony you hold is listed down the window's left side: click one to see
 its page without closing the window. Escape, the close button or a click outside
 the window closes it. Back in the list, the buttons above the rows switch what each box
@@ -851,16 +851,18 @@ colony's room, and its last button takes all of that colony's modules out of
 the queue. The queue holds up to 20 modules and is listed in order above the
 rows, each with a button that removes it.
 
-On a colony's page, the minus button beside a module takes one level of it
-down. That takes 12 months, one level at a time at each colony, and the module
-works until it comes down; a line under its name counts the months left. A
-blockade pauses the count, and losing the colony, or its occupation, ends it
-with the level still standing, so a colony can't be stripped bare once a rival
-moves on it. The founding specialization keeps its first level. A Habitat can't
-come down while the colony's people need its room, and while one comes down the
-colony takes in no more people than the room it will have. Pressing the button
-again stops the work; the months spent are lost. The freed crew takes a new
-module once the level is gone.
+On a colony's page, the minus button beside a module takes levels of it down:
+one with a click, 10 with Shift and 100 with Ctrl, no more than can come down.
+They come down together after 12 months, one module type at a time at each
+colony, and the module works until then; a line under its name counts the
+levels and the months left. A blockade pauses the count, and losing the colony,
+or its occupation, ends it with the levels still standing, so a colony can't be
+stripped bare once a rival moves on it. The founding specialization keeps its
+first level. A Habitat can't come down while the colony's people need its room,
+an order for several stops at the Habitats they can spare, and while Habitats
+come down the colony takes in no more people than the room it will have.
+Pressing the button again stops the work; the months spent are lost. The freed
+crews take new modules once the levels are gone.
 
 Modules are built at Earth by your Space Program's third production method
 group, Module Fabrication, which starts on No Module Fabrication:

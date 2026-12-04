@@ -7080,7 +7080,8 @@ sr_disp_terra_years_moon = {
 }
 
 # Dismantling (owner, 2026-10-31), country scope: sr_disp_md_<type>_<key> 1 while
-# we take a level of the type down there; sr_disp_md_left_<key> the months to go.
+# we take levels of the type down there; sr_disp_md_left_<key> the months to go;
+# sr_disp_md_count_<key> the levels (the owner, 2026-12-04).
 sr_disp_md_a_valles_marineris = { value = 0 if = { limit = { has_variable = sr_md_type_valles_marineris var:sr_md_type_valles_marineris = 1 } value = 1 } }
 sr_disp_md_b_valles_marineris = { value = 0 if = { limit = { has_variable = sr_md_type_valles_marineris var:sr_md_type_valles_marineris = 2 } value = 1 } }
 sr_disp_md_hab_valles_marineris = { value = 0 if = { limit = { has_variable = sr_md_type_valles_marineris var:sr_md_type_valles_marineris = 3 } value = 1 } }
@@ -7101,6 +7102,7 @@ sr_disp_md_left_valles_marineris = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_valles_marineris } value = var:sr_md_left_valles_marineris }
 }
+sr_disp_md_count_valles_marineris = { value = 0 if = { limit = { has_variable = sr_md_type_valles_marineris } value = sr_md_count_value_valles_marineris } }
 sr_disp_md_a_olympus_mons = { value = 0 if = { limit = { has_variable = sr_md_type_olympus_mons var:sr_md_type_olympus_mons = 1 } value = 1 } }
 sr_disp_md_b_olympus_mons = { value = 0 if = { limit = { has_variable = sr_md_type_olympus_mons var:sr_md_type_olympus_mons = 2 } value = 1 } }
 sr_disp_md_hab_olympus_mons = { value = 0 if = { limit = { has_variable = sr_md_type_olympus_mons var:sr_md_type_olympus_mons = 3 } value = 1 } }
@@ -7121,6 +7123,7 @@ sr_disp_md_left_olympus_mons = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_olympus_mons } value = var:sr_md_left_olympus_mons }
 }
+sr_disp_md_count_olympus_mons = { value = 0 if = { limit = { has_variable = sr_md_type_olympus_mons } value = sr_md_count_value_olympus_mons } }
 sr_disp_md_a_hellas_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_hellas_planitia var:sr_md_type_hellas_planitia = 1 } value = 1 } }
 sr_disp_md_b_hellas_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_hellas_planitia var:sr_md_type_hellas_planitia = 2 } value = 1 } }
 sr_disp_md_hab_hellas_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_hellas_planitia var:sr_md_type_hellas_planitia = 3 } value = 1 } }
@@ -7141,6 +7144,7 @@ sr_disp_md_left_hellas_planitia = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_hellas_planitia } value = var:sr_md_left_hellas_planitia }
 }
+sr_disp_md_count_hellas_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_hellas_planitia } value = sr_md_count_value_hellas_planitia } }
 sr_disp_md_a_utopia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_utopia_planitia var:sr_md_type_utopia_planitia = 1 } value = 1 } }
 sr_disp_md_b_utopia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_utopia_planitia var:sr_md_type_utopia_planitia = 2 } value = 1 } }
 sr_disp_md_hab_utopia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_utopia_planitia var:sr_md_type_utopia_planitia = 3 } value = 1 } }
@@ -7161,6 +7165,7 @@ sr_disp_md_left_utopia_planitia = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_utopia_planitia } value = var:sr_md_left_utopia_planitia }
 }
+sr_disp_md_count_utopia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_utopia_planitia } value = sr_md_count_value_utopia_planitia } }
 sr_disp_md_a_arcadia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_arcadia_planitia var:sr_md_type_arcadia_planitia = 1 } value = 1 } }
 sr_disp_md_b_arcadia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_arcadia_planitia var:sr_md_type_arcadia_planitia = 2 } value = 1 } }
 sr_disp_md_hab_arcadia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_arcadia_planitia var:sr_md_type_arcadia_planitia = 3 } value = 1 } }
@@ -7181,6 +7186,7 @@ sr_disp_md_left_arcadia_planitia = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_arcadia_planitia } value = var:sr_md_left_arcadia_planitia }
 }
+sr_disp_md_count_arcadia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_arcadia_planitia } value = sr_md_count_value_arcadia_planitia } }
 sr_disp_md_a_ceres = { value = 0 if = { limit = { has_variable = sr_md_type_ceres var:sr_md_type_ceres = 1 } value = 1 } }
 sr_disp_md_b_ceres = { value = 0 if = { limit = { has_variable = sr_md_type_ceres var:sr_md_type_ceres = 2 } value = 1 } }
 sr_disp_md_hab_ceres = { value = 0 if = { limit = { has_variable = sr_md_type_ceres var:sr_md_type_ceres = 3 } value = 1 } }
@@ -7200,6 +7206,7 @@ sr_disp_md_left_ceres = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_ceres } value = var:sr_md_left_ceres }
 }
+sr_disp_md_count_ceres = { value = 0 if = { limit = { has_variable = sr_md_type_ceres } value = sr_md_count_value_ceres } }
 sr_disp_md_a_vesta = { value = 0 if = { limit = { has_variable = sr_md_type_vesta var:sr_md_type_vesta = 1 } value = 1 } }
 sr_disp_md_b_vesta = { value = 0 if = { limit = { has_variable = sr_md_type_vesta var:sr_md_type_vesta = 2 } value = 1 } }
 sr_disp_md_hab_vesta = { value = 0 if = { limit = { has_variable = sr_md_type_vesta var:sr_md_type_vesta = 3 } value = 1 } }
@@ -7219,6 +7226,7 @@ sr_disp_md_left_vesta = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_vesta } value = var:sr_md_left_vesta }
 }
+sr_disp_md_count_vesta = { value = 0 if = { limit = { has_variable = sr_md_type_vesta } value = sr_md_count_value_vesta } }
 sr_disp_md_a_psyche = { value = 0 if = { limit = { has_variable = sr_md_type_psyche var:sr_md_type_psyche = 1 } value = 1 } }
 sr_disp_md_b_psyche = { value = 0 if = { limit = { has_variable = sr_md_type_psyche var:sr_md_type_psyche = 2 } value = 1 } }
 sr_disp_md_hab_psyche = { value = 0 if = { limit = { has_variable = sr_md_type_psyche var:sr_md_type_psyche = 3 } value = 1 } }
@@ -7238,6 +7246,7 @@ sr_disp_md_left_psyche = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_psyche } value = var:sr_md_left_psyche }
 }
+sr_disp_md_count_psyche = { value = 0 if = { limit = { has_variable = sr_md_type_psyche } value = sr_md_count_value_psyche } }
 sr_disp_md_a_pallas = { value = 0 if = { limit = { has_variable = sr_md_type_pallas var:sr_md_type_pallas = 1 } value = 1 } }
 sr_disp_md_b_pallas = { value = 0 if = { limit = { has_variable = sr_md_type_pallas var:sr_md_type_pallas = 2 } value = 1 } }
 sr_disp_md_hab_pallas = { value = 0 if = { limit = { has_variable = sr_md_type_pallas var:sr_md_type_pallas = 3 } value = 1 } }
@@ -7257,6 +7266,7 @@ sr_disp_md_left_pallas = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_pallas } value = var:sr_md_left_pallas }
 }
+sr_disp_md_count_pallas = { value = 0 if = { limit = { has_variable = sr_md_type_pallas } value = sr_md_count_value_pallas } }
 sr_disp_md_a_hygiea = { value = 0 if = { limit = { has_variable = sr_md_type_hygiea var:sr_md_type_hygiea = 1 } value = 1 } }
 sr_disp_md_b_hygiea = { value = 0 if = { limit = { has_variable = sr_md_type_hygiea var:sr_md_type_hygiea = 2 } value = 1 } }
 sr_disp_md_hab_hygiea = { value = 0 if = { limit = { has_variable = sr_md_type_hygiea var:sr_md_type_hygiea = 3 } value = 1 } }
@@ -7276,6 +7286,7 @@ sr_disp_md_left_hygiea = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_hygiea } value = var:sr_md_left_hygiea }
 }
+sr_disp_md_count_hygiea = { value = 0 if = { limit = { has_variable = sr_md_type_hygiea } value = sr_md_count_value_hygiea } }
 sr_disp_md_a_io = { value = 0 if = { limit = { has_variable = sr_md_type_io var:sr_md_type_io = 1 } value = 1 } }
 sr_disp_md_b_io = { value = 0 if = { limit = { has_variable = sr_md_type_io var:sr_md_type_io = 2 } value = 1 } }
 sr_disp_md_hab_io = { value = 0 if = { limit = { has_variable = sr_md_type_io var:sr_md_type_io = 3 } value = 1 } }
@@ -7295,6 +7306,7 @@ sr_disp_md_left_io = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_io } value = var:sr_md_left_io }
 }
+sr_disp_md_count_io = { value = 0 if = { limit = { has_variable = sr_md_type_io } value = sr_md_count_value_io } }
 sr_disp_md_a_europa = { value = 0 if = { limit = { has_variable = sr_md_type_europa var:sr_md_type_europa = 1 } value = 1 } }
 sr_disp_md_b_europa = { value = 0 if = { limit = { has_variable = sr_md_type_europa var:sr_md_type_europa = 2 } value = 1 } }
 sr_disp_md_hab_europa = { value = 0 if = { limit = { has_variable = sr_md_type_europa var:sr_md_type_europa = 3 } value = 1 } }
@@ -7315,6 +7327,7 @@ sr_disp_md_left_europa = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_europa } value = var:sr_md_left_europa }
 }
+sr_disp_md_count_europa = { value = 0 if = { limit = { has_variable = sr_md_type_europa } value = sr_md_count_value_europa } }
 sr_disp_md_a_ganymede = { value = 0 if = { limit = { has_variable = sr_md_type_ganymede var:sr_md_type_ganymede = 1 } value = 1 } }
 sr_disp_md_b_ganymede = { value = 0 if = { limit = { has_variable = sr_md_type_ganymede var:sr_md_type_ganymede = 2 } value = 1 } }
 sr_disp_md_hab_ganymede = { value = 0 if = { limit = { has_variable = sr_md_type_ganymede var:sr_md_type_ganymede = 3 } value = 1 } }
@@ -7335,6 +7348,7 @@ sr_disp_md_left_ganymede = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_ganymede } value = var:sr_md_left_ganymede }
 }
+sr_disp_md_count_ganymede = { value = 0 if = { limit = { has_variable = sr_md_type_ganymede } value = sr_md_count_value_ganymede } }
 sr_disp_md_a_callisto = { value = 0 if = { limit = { has_variable = sr_md_type_callisto var:sr_md_type_callisto = 1 } value = 1 } }
 sr_disp_md_b_callisto = { value = 0 if = { limit = { has_variable = sr_md_type_callisto var:sr_md_type_callisto = 2 } value = 1 } }
 sr_disp_md_hab_callisto = { value = 0 if = { limit = { has_variable = sr_md_type_callisto var:sr_md_type_callisto = 3 } value = 1 } }
@@ -7355,6 +7369,7 @@ sr_disp_md_left_callisto = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_callisto } value = var:sr_md_left_callisto }
 }
+sr_disp_md_count_callisto = { value = 0 if = { limit = { has_variable = sr_md_type_callisto } value = sr_md_count_value_callisto } }
 sr_disp_md_a_himalia = { value = 0 if = { limit = { has_variable = sr_md_type_himalia var:sr_md_type_himalia = 1 } value = 1 } }
 sr_disp_md_b_himalia = { value = 0 if = { limit = { has_variable = sr_md_type_himalia var:sr_md_type_himalia = 2 } value = 1 } }
 sr_disp_md_hab_himalia = { value = 0 if = { limit = { has_variable = sr_md_type_himalia var:sr_md_type_himalia = 3 } value = 1 } }
@@ -7374,6 +7389,7 @@ sr_disp_md_left_himalia = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_himalia } value = var:sr_md_left_himalia }
 }
+sr_disp_md_count_himalia = { value = 0 if = { limit = { has_variable = sr_md_type_himalia } value = sr_md_count_value_himalia } }
 sr_disp_md_a_amalthea = { value = 0 if = { limit = { has_variable = sr_md_type_amalthea var:sr_md_type_amalthea = 1 } value = 1 } }
 sr_disp_md_b_amalthea = { value = 0 if = { limit = { has_variable = sr_md_type_amalthea var:sr_md_type_amalthea = 2 } value = 1 } }
 sr_disp_md_hab_amalthea = { value = 0 if = { limit = { has_variable = sr_md_type_amalthea var:sr_md_type_amalthea = 3 } value = 1 } }
@@ -7393,6 +7409,7 @@ sr_disp_md_left_amalthea = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_amalthea } value = var:sr_md_left_amalthea }
 }
+sr_disp_md_count_amalthea = { value = 0 if = { limit = { has_variable = sr_md_type_amalthea } value = sr_md_count_value_amalthea } }
 sr_disp_md_a_venus = { value = 0 if = { limit = { has_variable = sr_md_type_venus var:sr_md_type_venus = 1 } value = 1 } }
 sr_disp_md_b_venus = { value = 0 if = { limit = { has_variable = sr_md_type_venus var:sr_md_type_venus = 2 } value = 1 } }
 sr_disp_md_hab_venus = { value = 0 if = { limit = { has_variable = sr_md_type_venus var:sr_md_type_venus = 3 } value = 1 } }
@@ -7413,6 +7430,7 @@ sr_disp_md_left_venus = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_venus } value = var:sr_md_left_venus }
 }
+sr_disp_md_count_venus = { value = 0 if = { limit = { has_variable = sr_md_type_venus } value = sr_md_count_value_venus } }
 sr_disp_md_a_mercury = { value = 0 if = { limit = { has_variable = sr_md_type_mercury var:sr_md_type_mercury = 1 } value = 1 } }
 sr_disp_md_b_mercury = { value = 0 if = { limit = { has_variable = sr_md_type_mercury var:sr_md_type_mercury = 2 } value = 1 } }
 sr_disp_md_hab_mercury = { value = 0 if = { limit = { has_variable = sr_md_type_mercury var:sr_md_type_mercury = 3 } value = 1 } }
@@ -7433,6 +7451,7 @@ sr_disp_md_left_mercury = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_mercury } value = var:sr_md_left_mercury }
 }
+sr_disp_md_count_mercury = { value = 0 if = { limit = { has_variable = sr_md_type_mercury } value = sr_md_count_value_mercury } }
 sr_disp_md_a_titan = { value = 0 if = { limit = { has_variable = sr_md_type_titan var:sr_md_type_titan = 1 } value = 1 } }
 sr_disp_md_b_titan = { value = 0 if = { limit = { has_variable = sr_md_type_titan var:sr_md_type_titan = 2 } value = 1 } }
 sr_disp_md_hab_titan = { value = 0 if = { limit = { has_variable = sr_md_type_titan var:sr_md_type_titan = 3 } value = 1 } }
@@ -7453,6 +7472,7 @@ sr_disp_md_left_titan = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_titan } value = var:sr_md_left_titan }
 }
+sr_disp_md_count_titan = { value = 0 if = { limit = { has_variable = sr_md_type_titan } value = sr_md_count_value_titan } }
 sr_disp_md_a_enceladus = { value = 0 if = { limit = { has_variable = sr_md_type_enceladus var:sr_md_type_enceladus = 1 } value = 1 } }
 sr_disp_md_b_enceladus = { value = 0 if = { limit = { has_variable = sr_md_type_enceladus var:sr_md_type_enceladus = 2 } value = 1 } }
 sr_disp_md_hab_enceladus = { value = 0 if = { limit = { has_variable = sr_md_type_enceladus var:sr_md_type_enceladus = 3 } value = 1 } }
@@ -7472,6 +7492,7 @@ sr_disp_md_left_enceladus = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_enceladus } value = var:sr_md_left_enceladus }
 }
+sr_disp_md_count_enceladus = { value = 0 if = { limit = { has_variable = sr_md_type_enceladus } value = sr_md_count_value_enceladus } }
 sr_disp_md_a_rhea = { value = 0 if = { limit = { has_variable = sr_md_type_rhea var:sr_md_type_rhea = 1 } value = 1 } }
 sr_disp_md_b_rhea = { value = 0 if = { limit = { has_variable = sr_md_type_rhea var:sr_md_type_rhea = 2 } value = 1 } }
 sr_disp_md_hab_rhea = { value = 0 if = { limit = { has_variable = sr_md_type_rhea var:sr_md_type_rhea = 3 } value = 1 } }
@@ -7491,6 +7512,7 @@ sr_disp_md_left_rhea = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_rhea } value = var:sr_md_left_rhea }
 }
+sr_disp_md_count_rhea = { value = 0 if = { limit = { has_variable = sr_md_type_rhea } value = sr_md_count_value_rhea } }
 sr_disp_md_a_mimas = { value = 0 if = { limit = { has_variable = sr_md_type_mimas var:sr_md_type_mimas = 1 } value = 1 } }
 sr_disp_md_b_mimas = { value = 0 if = { limit = { has_variable = sr_md_type_mimas var:sr_md_type_mimas = 2 } value = 1 } }
 sr_disp_md_hab_mimas = { value = 0 if = { limit = { has_variable = sr_md_type_mimas var:sr_md_type_mimas = 3 } value = 1 } }
@@ -7510,6 +7532,7 @@ sr_disp_md_left_mimas = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_mimas } value = var:sr_md_left_mimas }
 }
+sr_disp_md_count_mimas = { value = 0 if = { limit = { has_variable = sr_md_type_mimas } value = sr_md_count_value_mimas } }
 sr_disp_md_a_iapetus = { value = 0 if = { limit = { has_variable = sr_md_type_iapetus var:sr_md_type_iapetus = 1 } value = 1 } }
 sr_disp_md_b_iapetus = { value = 0 if = { limit = { has_variable = sr_md_type_iapetus var:sr_md_type_iapetus = 2 } value = 1 } }
 sr_disp_md_hab_iapetus = { value = 0 if = { limit = { has_variable = sr_md_type_iapetus var:sr_md_type_iapetus = 3 } value = 1 } }
@@ -7529,6 +7552,7 @@ sr_disp_md_left_iapetus = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_iapetus } value = var:sr_md_left_iapetus }
 }
+sr_disp_md_count_iapetus = { value = 0 if = { limit = { has_variable = sr_md_type_iapetus } value = sr_md_count_value_iapetus } }
 sr_disp_md_a_titania = { value = 0 if = { limit = { has_variable = sr_md_type_titania var:sr_md_type_titania = 1 } value = 1 } }
 sr_disp_md_b_titania = { value = 0 if = { limit = { has_variable = sr_md_type_titania var:sr_md_type_titania = 2 } value = 1 } }
 sr_disp_md_hab_titania = { value = 0 if = { limit = { has_variable = sr_md_type_titania var:sr_md_type_titania = 3 } value = 1 } }
@@ -7548,6 +7572,7 @@ sr_disp_md_left_titania = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_titania } value = var:sr_md_left_titania }
 }
+sr_disp_md_count_titania = { value = 0 if = { limit = { has_variable = sr_md_type_titania } value = sr_md_count_value_titania } }
 sr_disp_md_a_oberon = { value = 0 if = { limit = { has_variable = sr_md_type_oberon var:sr_md_type_oberon = 1 } value = 1 } }
 sr_disp_md_b_oberon = { value = 0 if = { limit = { has_variable = sr_md_type_oberon var:sr_md_type_oberon = 2 } value = 1 } }
 sr_disp_md_hab_oberon = { value = 0 if = { limit = { has_variable = sr_md_type_oberon var:sr_md_type_oberon = 3 } value = 1 } }
@@ -7567,6 +7592,7 @@ sr_disp_md_left_oberon = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_oberon } value = var:sr_md_left_oberon }
 }
+sr_disp_md_count_oberon = { value = 0 if = { limit = { has_variable = sr_md_type_oberon } value = sr_md_count_value_oberon } }
 sr_disp_md_a_miranda = { value = 0 if = { limit = { has_variable = sr_md_type_miranda var:sr_md_type_miranda = 1 } value = 1 } }
 sr_disp_md_b_miranda = { value = 0 if = { limit = { has_variable = sr_md_type_miranda var:sr_md_type_miranda = 2 } value = 1 } }
 sr_disp_md_hab_miranda = { value = 0 if = { limit = { has_variable = sr_md_type_miranda var:sr_md_type_miranda = 3 } value = 1 } }
@@ -7586,6 +7612,7 @@ sr_disp_md_left_miranda = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_miranda } value = var:sr_md_left_miranda }
 }
+sr_disp_md_count_miranda = { value = 0 if = { limit = { has_variable = sr_md_type_miranda } value = sr_md_count_value_miranda } }
 sr_disp_md_a_ariel = { value = 0 if = { limit = { has_variable = sr_md_type_ariel var:sr_md_type_ariel = 1 } value = 1 } }
 sr_disp_md_b_ariel = { value = 0 if = { limit = { has_variable = sr_md_type_ariel var:sr_md_type_ariel = 2 } value = 1 } }
 sr_disp_md_hab_ariel = { value = 0 if = { limit = { has_variable = sr_md_type_ariel var:sr_md_type_ariel = 3 } value = 1 } }
@@ -7605,6 +7632,7 @@ sr_disp_md_left_ariel = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_ariel } value = var:sr_md_left_ariel }
 }
+sr_disp_md_count_ariel = { value = 0 if = { limit = { has_variable = sr_md_type_ariel } value = sr_md_count_value_ariel } }
 sr_disp_md_a_triton = { value = 0 if = { limit = { has_variable = sr_md_type_triton var:sr_md_type_triton = 1 } value = 1 } }
 sr_disp_md_b_triton = { value = 0 if = { limit = { has_variable = sr_md_type_triton var:sr_md_type_triton = 2 } value = 1 } }
 sr_disp_md_hab_triton = { value = 0 if = { limit = { has_variable = sr_md_type_triton var:sr_md_type_triton = 3 } value = 1 } }
@@ -7624,6 +7652,7 @@ sr_disp_md_left_triton = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_triton } value = var:sr_md_left_triton }
 }
+sr_disp_md_count_triton = { value = 0 if = { limit = { has_variable = sr_md_type_triton } value = sr_md_count_value_triton } }
 sr_disp_md_a_proteus = { value = 0 if = { limit = { has_variable = sr_md_type_proteus var:sr_md_type_proteus = 1 } value = 1 } }
 sr_disp_md_b_proteus = { value = 0 if = { limit = { has_variable = sr_md_type_proteus var:sr_md_type_proteus = 2 } value = 1 } }
 sr_disp_md_hab_proteus = { value = 0 if = { limit = { has_variable = sr_md_type_proteus var:sr_md_type_proteus = 3 } value = 1 } }
@@ -7643,6 +7672,7 @@ sr_disp_md_left_proteus = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_proteus } value = var:sr_md_left_proteus }
 }
+sr_disp_md_count_proteus = { value = 0 if = { limit = { has_variable = sr_md_type_proteus } value = sr_md_count_value_proteus } }
 sr_disp_md_a_pluto = { value = 0 if = { limit = { has_variable = sr_md_type_pluto var:sr_md_type_pluto = 1 } value = 1 } }
 sr_disp_md_b_pluto = { value = 0 if = { limit = { has_variable = sr_md_type_pluto var:sr_md_type_pluto = 2 } value = 1 } }
 sr_disp_md_hab_pluto = { value = 0 if = { limit = { has_variable = sr_md_type_pluto var:sr_md_type_pluto = 3 } value = 1 } }
@@ -7662,6 +7692,7 @@ sr_disp_md_left_pluto = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_pluto } value = var:sr_md_left_pluto }
 }
+sr_disp_md_count_pluto = { value = 0 if = { limit = { has_variable = sr_md_type_pluto } value = sr_md_count_value_pluto } }
 sr_disp_md_a_eris = { value = 0 if = { limit = { has_variable = sr_md_type_eris var:sr_md_type_eris = 1 } value = 1 } }
 sr_disp_md_b_eris = { value = 0 if = { limit = { has_variable = sr_md_type_eris var:sr_md_type_eris = 2 } value = 1 } }
 sr_disp_md_hab_eris = { value = 0 if = { limit = { has_variable = sr_md_type_eris var:sr_md_type_eris = 3 } value = 1 } }
@@ -7681,6 +7712,7 @@ sr_disp_md_left_eris = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_eris } value = var:sr_md_left_eris }
 }
+sr_disp_md_count_eris = { value = 0 if = { limit = { has_variable = sr_md_type_eris } value = sr_md_count_value_eris } }
 sr_disp_md_a_makemake = { value = 0 if = { limit = { has_variable = sr_md_type_makemake var:sr_md_type_makemake = 1 } value = 1 } }
 sr_disp_md_b_makemake = { value = 0 if = { limit = { has_variable = sr_md_type_makemake var:sr_md_type_makemake = 2 } value = 1 } }
 sr_disp_md_hab_makemake = { value = 0 if = { limit = { has_variable = sr_md_type_makemake var:sr_md_type_makemake = 3 } value = 1 } }
@@ -7700,6 +7732,7 @@ sr_disp_md_left_makemake = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_makemake } value = var:sr_md_left_makemake }
 }
+sr_disp_md_count_makemake = { value = 0 if = { limit = { has_variable = sr_md_type_makemake } value = sr_md_count_value_makemake } }
 sr_disp_md_a_haumea = { value = 0 if = { limit = { has_variable = sr_md_type_haumea var:sr_md_type_haumea = 1 } value = 1 } }
 sr_disp_md_b_haumea = { value = 0 if = { limit = { has_variable = sr_md_type_haumea var:sr_md_type_haumea = 2 } value = 1 } }
 sr_disp_md_hab_haumea = { value = 0 if = { limit = { has_variable = sr_md_type_haumea var:sr_md_type_haumea = 3 } value = 1 } }
@@ -7719,6 +7752,7 @@ sr_disp_md_left_haumea = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_haumea } value = var:sr_md_left_haumea }
 }
+sr_disp_md_count_haumea = { value = 0 if = { limit = { has_variable = sr_md_type_haumea } value = sr_md_count_value_haumea } }
 sr_disp_md_a_sedna = { value = 0 if = { limit = { has_variable = sr_md_type_sedna var:sr_md_type_sedna = 1 } value = 1 } }
 sr_disp_md_b_sedna = { value = 0 if = { limit = { has_variable = sr_md_type_sedna var:sr_md_type_sedna = 2 } value = 1 } }
 sr_disp_md_hab_sedna = { value = 0 if = { limit = { has_variable = sr_md_type_sedna var:sr_md_type_sedna = 3 } value = 1 } }
@@ -7738,6 +7772,7 @@ sr_disp_md_left_sedna = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_sedna } value = var:sr_md_left_sedna }
 }
+sr_disp_md_count_sedna = { value = 0 if = { limit = { has_variable = sr_md_type_sedna } value = sr_md_count_value_sedna } }
 sr_disp_md_a_shackleton = { value = 0 if = { limit = { has_variable = sr_md_type_shackleton var:sr_md_type_shackleton = 1 } value = 1 } }
 sr_disp_md_b_shackleton = { value = 0 if = { limit = { has_variable = sr_md_type_shackleton var:sr_md_type_shackleton = 2 } value = 1 } }
 sr_disp_md_hab_shackleton = { value = 0 if = { limit = { has_variable = sr_md_type_shackleton var:sr_md_type_shackleton = 3 } value = 1 } }
@@ -7757,6 +7792,7 @@ sr_disp_md_left_shackleton = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_shackleton } value = var:sr_md_left_shackleton }
 }
+sr_disp_md_count_shackleton = { value = 0 if = { limit = { has_variable = sr_md_type_shackleton } value = sr_md_count_value_shackleton } }
 sr_disp_md_a_peary = { value = 0 if = { limit = { has_variable = sr_md_type_peary var:sr_md_type_peary = 1 } value = 1 } }
 sr_disp_md_b_peary = { value = 0 if = { limit = { has_variable = sr_md_type_peary var:sr_md_type_peary = 2 } value = 1 } }
 sr_disp_md_hab_peary = { value = 0 if = { limit = { has_variable = sr_md_type_peary var:sr_md_type_peary = 3 } value = 1 } }
@@ -7776,6 +7812,7 @@ sr_disp_md_left_peary = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_peary } value = var:sr_md_left_peary }
 }
+sr_disp_md_count_peary = { value = 0 if = { limit = { has_variable = sr_md_type_peary } value = sr_md_count_value_peary } }
 sr_disp_md_a_tranquility = { value = 0 if = { limit = { has_variable = sr_md_type_tranquility var:sr_md_type_tranquility = 1 } value = 1 } }
 sr_disp_md_b_tranquility = { value = 0 if = { limit = { has_variable = sr_md_type_tranquility var:sr_md_type_tranquility = 2 } value = 1 } }
 sr_disp_md_hab_tranquility = { value = 0 if = { limit = { has_variable = sr_md_type_tranquility var:sr_md_type_tranquility = 3 } value = 1 } }
@@ -7795,6 +7832,7 @@ sr_disp_md_left_tranquility = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_tranquility } value = var:sr_md_left_tranquility }
 }
+sr_disp_md_count_tranquility = { value = 0 if = { limit = { has_variable = sr_md_type_tranquility } value = sr_md_count_value_tranquility } }
 sr_disp_md_a_marius_hills = { value = 0 if = { limit = { has_variable = sr_md_type_marius_hills var:sr_md_type_marius_hills = 1 } value = 1 } }
 sr_disp_md_b_marius_hills = { value = 0 if = { limit = { has_variable = sr_md_type_marius_hills var:sr_md_type_marius_hills = 2 } value = 1 } }
 sr_disp_md_hab_marius_hills = { value = 0 if = { limit = { has_variable = sr_md_type_marius_hills var:sr_md_type_marius_hills = 3 } value = 1 } }
@@ -7814,6 +7852,7 @@ sr_disp_md_left_marius_hills = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_marius_hills } value = var:sr_md_left_marius_hills }
 }
+sr_disp_md_count_marius_hills = { value = 0 if = { limit = { has_variable = sr_md_type_marius_hills } value = sr_md_count_value_marius_hills } }
 sr_disp_md_a_daedalus = { value = 0 if = { limit = { has_variable = sr_md_type_daedalus var:sr_md_type_daedalus = 1 } value = 1 } }
 sr_disp_md_b_daedalus = { value = 0 if = { limit = { has_variable = sr_md_type_daedalus var:sr_md_type_daedalus = 2 } value = 1 } }
 sr_disp_md_hab_daedalus = { value = 0 if = { limit = { has_variable = sr_md_type_daedalus var:sr_md_type_daedalus = 3 } value = 1 } }
@@ -7833,6 +7872,7 @@ sr_disp_md_left_daedalus = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_daedalus } value = var:sr_md_left_daedalus }
 }
+sr_disp_md_count_daedalus = { value = 0 if = { limit = { has_variable = sr_md_type_daedalus } value = sr_md_count_value_daedalus } }
 sr_disp_md_a_imbrium = { value = 0 if = { limit = { has_variable = sr_md_type_imbrium var:sr_md_type_imbrium = 1 } value = 1 } }
 sr_disp_md_b_imbrium = { value = 0 if = { limit = { has_variable = sr_md_type_imbrium var:sr_md_type_imbrium = 2 } value = 1 } }
 sr_disp_md_hab_imbrium = { value = 0 if = { limit = { has_variable = sr_md_type_imbrium var:sr_md_type_imbrium = 3 } value = 1 } }
@@ -7852,6 +7892,7 @@ sr_disp_md_left_imbrium = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_imbrium } value = var:sr_md_left_imbrium }
 }
+sr_disp_md_count_imbrium = { value = 0 if = { limit = { has_variable = sr_md_type_imbrium } value = sr_md_count_value_imbrium } }
 
 # Colony Autonomy (slice 5 design § 9), per world:
 #   sr_disp_site_aut_<key>        its autonomy, whole
