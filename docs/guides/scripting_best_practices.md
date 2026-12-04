@@ -1794,6 +1794,10 @@ clothes = {
 ```
 Without the `clothes = { usage = game ... }` wrapper, entries will not load.
 
+## A Portrait's Clothes Follow the Clothes Triggers, Not the Culture's `graphics` (2026-12-04)
+
+A culture's `graphics` picks only the map's unit models and route vehicles (`has_culture_graphics`). Clothes, headgear, accessories, hairstyles and beards come from the portrait modifier files, which test the pop's or character's culture through the scripted triggers of vanilla's `common/scripted_triggers/00_clothes_triggers.txt` (its heritage group, heritage traits and name) and, in about 110 entries, inline. To change how one set of cultures dresses, restate the triggers, not the 30,000 lines of portrait files: a bare copy in a file that sorts before `00_clothes_triggers.txt` wins (§ Load Order, fact 3) and leaves vanilla's other triggers in that file loaded. The hybrid cultures do this, generated with every other culture's tests kept as vanilla's (`docs/systems/mod_systems/assimilation_cultures.md` § Dress). A copy rebuilt from `vanilla_parsed/` lists a repeated key's values together, which reorders tests inside an `OR` or `AND` harmlessly but would break a `trigger_if` chain.
+
 ## Production Method `ai_value`
 
 - **The method field is `ai_value`, not the documented `ai_weight`.** `game/common/production_methods/production_methods.md` has listed `ai_weight = fixed_point # base AI weight, default 1.0` since at least 1.12.4. The 1.14.5 parser rejects it on a method (`Unexpected token: ai_weight` in `debug.log`) and drops the line, so #771's emissions-control ranking never ran. Vanilla's one method AI field is `ai_value` on `pm_simple_organization`, which loads without error. A field in a vanilla `.md` doesn't prove the parser takes it: check the next launch's `debug.log` for `Unexpected token`. `test_emissions_control_ai_value.py` fails on any `ai_weight` in a method or method group.
