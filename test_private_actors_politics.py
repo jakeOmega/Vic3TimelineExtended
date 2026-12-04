@@ -694,23 +694,31 @@ class LawTooltipTest(unittest.TestCase):
             with self.subTest(side=side):
                 self.assertEqual(body.count("ordered_company = {"), len(self.ladder(body)))
                 self.assertEqual(body.count("order_by = te_pa_v_power"), len(self.ladder(body)))
-                self.assertEqual(body.count(f"max = {gen.cfg.LAW_TIP_NAMED}"), len(self.ladder(body)))
-                self.assertEqual(body.count("custom_tooltip_no_bullet = te_pa_lawtip_name"), len(self.ladder(body)))
+                # how many and which line are the caller's: the law tooltip's names and the Enact button's leading
+                # firm (play-test notes U6) walk the same ladder
+                self.assertEqual(body.count("max = $MAX$"), len(self.ladder(body)))
+                self.assertEqual(body.count("custom_tooltip_no_bullet = $LINE$"), len(self.ladder(body)))
                 self.assertIn(f"te_pa_gen_stance_law_interventionism {test} }}", body)
                 self.assertIn(f"te_pa_gen_side_law_laissez_faire {test} }}", body)
                 self.assertNotIn("set_variable", body)
         self.assertEqual(gen.cfg.LAW_TIP_NAMED, 3)
 
     def test_the_scripted_guis_only_print(self):
+        """The law tooltip's names (LAW_TIP_NAMED of them, te_pa_lawtip_name) and the Enact button's leading firm
+        (one, te_pa_lawtip_lead; play-test notes U6) are the one walk, called with its count and its line."""
         sguis = text("common/scripted_guis/te_pa_sguis.txt")
         for side in ("for", "against"):
-            body = block("common/scripted_guis/te_pa_sguis.txt", f"te_pa_lawtip_{side}_sgui")
-            with self.subTest(side=side):
-                self.assertIn("saved_scopes = { te_pa_tip_law }", body)
-                self.assertIn("is_valid = { always = no }", body)
-                self.assertIn("ai_is_valid = { always = no }", body)
-                self.assertIn(f"effect = {{ te_pa_gen_tip_names_{side} = yes }}", body)
-        self.assertEqual(callers("te_pa_gen_tip_names_for"), {"te_pa_lawtip_for_sgui"})
+            for name, count, line in ((f"te_pa_lawtip_{side}_sgui", gen.cfg.LAW_TIP_NAMED, "te_pa_lawtip_name"),
+                                      (f"te_pa_lawtip_lead_{side}_sgui", 1, "te_pa_lawtip_lead")):
+                body = block("common/scripted_guis/te_pa_sguis.txt", name)
+                with self.subTest(sgui=name):
+                    self.assertIn("saved_scopes = { te_pa_tip_law }", body)
+                    self.assertIn("is_valid = { always = no }", body)
+                    self.assertIn("ai_is_valid = { always = no }", body)
+                    self.assertIn(f"effect = {{ te_pa_gen_tip_names_{side} = {{ MAX = {count} LINE = {line} }} }}", body)
+            with self.subTest(callers=side):
+                self.assertEqual(callers(f"te_pa_gen_tip_names_{side}"),
+                                 {f"te_pa_lawtip_{side}_sgui", f"te_pa_lawtip_lead_{side}_sgui"})
         self.assertIn("ExecuteTooltip", sguis)
 
     def test_the_first_levels_gate_reads_the_open_sides(self):

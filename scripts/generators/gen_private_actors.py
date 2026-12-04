@@ -63,8 +63,9 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   being enacted), each reading the hovered law as ``scope:te_pa_tip_law`` through one ladder on its type: the values
   ``te_pa_gen_tip_law_index`` (its number), ``te_pa_gen_tip_shown`` (country scope: one of the firms has a stance on
   it) and ``te_pa_gen_tip_n_for`` / ``_against`` (how many stand for and against it), and the effects
-  ``te_pa_gen_tip_names_for`` / ``_against`` (a ``te_pa_lawtip_name`` line for each of the ``LAW_TIP_NAMED`` with
-  the most Market Power, walked only by ``ExecuteTooltip``).
+  ``te_pa_gen_tip_names_for`` / ``_against`` (a ``$LINE$`` line for each of the ``$MAX$`` with the most Market
+  Power, walked only by ``ExecuteTooltip``: the law tooltip's ``LAW_TIP_NAMED`` names, the Enact button's leading
+  firm).
 * Favor (the third pass, ``render_favor``): ``te_pa_gen_fv_law_group`` (country scope, the law group's number of the
   law its ``te_pa_fv_law`` numbers), and for a firm's once-per-group span the effects ``te_pa_gen_fv_lg_stamp``,
   ``_clear`` and ``_shift`` and the trigger ``te_pa_gen_fv_lg_recent`` (each reading the staged ``te_pa_fv_g``).
@@ -4542,17 +4543,18 @@ def render_tip_effects(plan: Plan) -> str:
     signed = [law for law in plan.laws if _signed(law)]
     parts = [TIP_PREAMBLE]
     for side, test in (("for", "> 0"), ("against", "< 0")):
-        lines = [f"# Scope: a country, with scope:te_pa_tip_law a law of it (te_pa_lawtip_{side}_sgui, read only through",
-                 f"# ExecuteTooltip, so it changes nothing): a line (te_pa_lawtip_name) for each of the {cfg.LAW_TIP_NAMED} of",
-                 f"# its firms with the most Market Power that stand {side} it, the most first.",
+        lines = [f"# Scope: a country, with scope:te_pa_tip_law a law of it (te_pa_lawtip_{side}_sgui and",
+                 f"# te_pa_lawtip_lead_{side}_sgui, read only through ExecuteTooltip, so it changes nothing): a $LINE$ line",
+                 f"# for each of the $MAX$ of its firms with the most Market Power that stand {side} it, the most first (the",
+                 f"# law tooltip's {cfg.LAW_TIP_NAMED} te_pa_lawtip_name lines; the Enact button's one te_pa_lawtip_lead).",
                  f"te_pa_gen_tip_names_{side} = {{", "\tif = {", f"\t\t{TIP_GUARD}"]
         lines += _tip_ladder(signed, lambda law, test=test: [
             "ordered_company = {",
             f"\tlimit = {{ has_variable = te_pa_init {_side(law)} {test} }}",
             "\torder_by = te_pa_v_power",
-            f"\tmax = {cfg.LAW_TIP_NAMED}",
+            "\tmax = $MAX$",
             "\tcheck_range_bounds = no",
-            "\tcustom_tooltip_no_bullet = te_pa_lawtip_name",
+            "\tcustom_tooltip_no_bullet = $LINE$",
             "}",
         ])
         lines += ["\t}", "}"]
