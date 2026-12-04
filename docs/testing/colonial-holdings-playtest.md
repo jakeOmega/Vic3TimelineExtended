@@ -317,3 +317,69 @@ and `sr_hold_ig_refresh`; an interest group modifier at a `local_var:` multiplie
 | **The level scales it.** Step Garrison down to level 2, then 1. | -3.3%, then -1.7%, after the next monthly pulse. | `colonial_garrison_modifier_scale` or `local_var:colonial_garrison_ig_scale` read as 1 or 0. |
 | **A leader's change moves it.** Change an objecting group's leader to one that approves of Colonial Exploitation (or the reverse). | The modifier leaves, or arrives, within a month. | The refresh runs only while the entry is active. |
 | **It ends with the entry, and with the programme.** Step Garrison to 0, and separately let the entry end. | No group carries it after the next pulse (level 0), or at once (the entry's end). | `colonial_empire_je_cleanup_effect`'s removal. |
+
+## Near islands and one state in the way (2026-12-04, play-test notes D2)
+
+The separation fill joins two more kinds of state (`decolonization.md` § Near islands and states in the way): an
+island with no land neighbour on a Sea Node with our joined land; and a state with another country's state between it
+and our joined land. How far each reaches depends on the state's people (the closeness section below). No self-check: each engine fact it reads has a use in the mod
+already (`any_sea_node_adjacent_state`, which the power grids' `grid_sea_table` self-check matched to the map;
+`region = scope:X.region` in state scope, the colonial collapse's notices). The census `event te_debug_colonial_empire.4`
+writes each state's part of the test to `debug.log` (`TE_CE_CENSUS`).
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Italy's islands.** A save where Italy holds Corsica, Sardinia or the Balearics (or the console: `annex` a holder, or `change_state_owner`). A month on, run the census. | Each island reads not separated; none counts as a colony or shows in Italy's Colonial Holdings. | Still separated: `region = scope:ce_fill_capital.region` failed (log the capital's region in the census), or `any_sea_node_adjacent_state` found no joined state of ours (log a count). |
+| **Far islands stay.** Britain's Malta and Cyprus, the USA's Puerto Rico. | Separated, as before. | Joined: `any_sea_node_adjacent_state` found a joined state that is not on the island's coast, or (Puerto Rico, a distant people) the region comparison passed; check the saved scope `ce_fill_capital` is the capital. |
+| **One state in the way.** A country whose land is cut by one foreign state (in the owner's 2020 save Arabia's Algeria and Morocco, cut at Constantine; or give a neighbour one state of a contiguous country with the console). A month on, the census. | The far side reads not separated; the AI releases none of it. Two foreign states in a row still separate it. | Still separated: the inner `any_neighbouring_state` did not see the saved `ce_gap_state` (`ce_strait_pair_with`); remove its strait guard and test again. Joined across two states: the outer test matched one of our own states. |
+| **Gibraltar.** Spain holding the Rif without Fez, Morocco foreign. | The Rif stays separated (the crossing is refused). | Joined: the strait pair test against `ce_gap_state` failed; check `ce_strait_end` on Upper Andalusia. |
+| **No stutter.** A late-game save with a big bloc: Britain or France between 1900 and 1930, with many subjects. The month's turn. | No visible pause beyond today's. | The fill's front list (`ce_fill_rings`) should keep a pass to the land joined to each country; if the month stutters, time `ce_refresh_separation` with the performance tooling and move the closeness walk (`ce_fill_set_tier`) to a yearly cache. |
+
+## A player's subject asks first, and the bloc's land (2026-12-04, play-test notes D1)
+
+While an AI subject's overlord is a player (`decol_overlord_decides`), its three release buttons ask the overlord
+(`.405`), its release options in `.1`, `.3`, `.9`, `.13` and `.75` weigh 0, and its declarations go to the overlord
+(`.70.e` sends `.406`). The separation fill counts the bloc's land: our direct subjects', and our overlord's and its
+other direct subjects' (`decolonization.md` § A Player's Subject Asks First, § The bloc's land). Setup: a player
+overlord with an AI Colony or Protectorate subject that holds colonies of its own and runs `je_colonial_empire`
+(console `event te_debug_colonial_empire.1` as the subject, if the tag switch is allowed; otherwise wait for one).
+
+### Self-checks
+
+| Name | What it checks | Where | If BROKEN |
+|---|---|---|---|
+| `ce_fill_front` | Once a game, the first country whose capital borders a state of its own by land reports whether the first land rings joined that state, read before the near islands and the states in the way can join it. OK proves the front list (`add_to_variable_list`, `every_in_list`, `clear_variable_list` in `ce_fill_rings`) and the neighbour walk. | `ce_fill_front_selfcheck`, `colonial_geography_effects.txt` | Every state but a capital reads separated. Go back to the ring fill (every unjoined state of the bloc tests its neighbours each ring, as in the D1 commit). |
+| `ce_bloc_fill` | Once a game, the first subject whose capital borders its overlord's land (not across a strait) reports whether the separation fill joined that overlord's state, with the overlord carrying the pass's bloc mark (`ce_fill_bloc`). OK proves `ce_fill_every_bloc_member`'s `$EFFECT$ = yes` parameter on the overlord, `overlord` as an effect, and the owner test the rings make. It does not exercise `every_direct_subject`: see the bloc's land check below. | `ce_fill_bloc_selfcheck`, `colonial_geography_effects.txt` | Write the walk out three times instead of the `$EFFECT$` parameter; if it still fails, replace `owner = { var:ce_fill_bloc ?= ... }` with an `OR` of the bloc's countries saved as scopes. No line at all after a few years means no subject's capital borders its overlord's land: read it from the census (`TE_CE_CENSUS`). |
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The request.** Let the subject's bar fall (condemners, unaccepted colonies) until its AI presses a release button. | A Subject Asks Leave at us, placed at the named colony, with the variant for the button (one territory, all N of them, or a Round Table). Allow: within days the subject releases (or reconsiders) as before. Forbid: the subject shows Colonial Release Forbidden (+10% liberty desire, decaying) and Colonial Crisis, and no request comes for two years. | No popup and no release: `decol_ask_overlord` found no `scope:decol_asked_state` (check `decol_overlord_asked` on the subject). A release with no popup: the button's `effect` did not route; check `decol_overlord_decides` on the subject (the `overlord ?=` link). |
+| **The text.** Read `.405`'s three descriptions and the allow and forbid hovers. | The subject's name, the colony's name and, for Planned Full Decolonization, the count; the forbid hover lists both modifiers on the subject. | A raw `[SCOPE...]` call: the saved scope did not reach the overlord's event; pass the subject in a variable on the overlord instead. |
+| **A declaration.** Let a colony of the subject declare (its bar below 40). | Our Subject's Colony Declares at us, with three choices. Let it go: the colony forms a country out of the subject's land. Fight: the rebels' play is against the subject. The subject's own `.70` is never seen. | Two declarations stacked, or the wave not waiting: `decol_offer_pending` (120 days) was not set before `.406` fired. |
+| **Left unanswered.** Leave A Subject Asks Leave, and later Our Subject's Colony Declares, open until they time out (about three months). | Each takes its default: the subject goes ahead with its decision; the colony is let go. No second request or declaration about the same subject arrives while the first is open. | Nothing happens at the timeout: the mark (`decol_overlord_asked` or `decol_offer_pending`, `decol_overlord_answer_days`) lapsed before the popup did; lengthen the value. |
+| **The war the overlord chose.** Answer a declaration with Fight, then watch the subject's war for a year. | The subject opens no talks after six bad months, only at a stalemate. When the war ends, we get A War of Independence Ends (or No War Came), whatever our rank. | Talks open early: `decol_iw_war_month` missed `decol_overlord_decides`. No notice: check `decol_iw_post_end_notices`. |
+| **The state changes hands.** With Our Subject's Colony Declares open, take the territory from the subject (console `change_state_owner`), then Let It Go. | Nothing forms; the subject's lock ends (its buttons and other decisions work again). | A country forms from our state: the guard in `decol_iw_overlord_answer` did not read the owner. |
+| **Freed while the popup waits.** With Our Subject's Colony Declares open, free the subject (or, in multiplayer, have a person take it over), then pick Fight. Separately, with A Subject Asks Leave open, free the subject, then Forbid. | No war starts and no land changes hands; the former subject's lock ends. The refusal costs it nothing (no Colonial Release Forbidden, no stability hit). | A war for an independent country, or the refusal's modifier on it: the subject tests in `decol_iw_overlord_answer` or `decol_overlord_forbid` did not hold. |
+| **A second refusal.** Forbid twice, two years apart. | One Colonial Release Forbidden on the subject, its five years restarted. | Two copies: the remove before the add in `decol_overlord_forbid` did not run. |
+| **Nothing on its own.** Watch the subject for a year with its bar under 40 and condemners. | No release by the subject except through our answers; no `DECOL_DEBUG` button line naming the subject without a request after it. | A release from an event option: that option lacks the `decol_overlord_decides` line. |
+| **The hold's exits.** Switch to the subject's tag, or free it, with a request out. Separately, switch the Decolonization game rule off with a popup open, then answer it. | The hold lifts at once: as an independent country, or played, it decides itself; a request still out is never answered and lapses within 120 days. With the rule off, the answer opens nothing and forms nothing. | The buttons stay held: `decol_overlord_holds_releases` reads a stale variable (it should also read `decol_overlord_decides`). |
+| **An AI overlord.** Watch an AI empire's subject (Britain's or France's in an observer run). | It releases and concedes as before; no `.405` or `.406` fires. | One fires: `decol_overlord_decides` passed for an AI overlord (`is_player`). |
+| **No contagion from our own subject.** Let our subject release a colony while we run the entry. | No Colonial Crisis and no liberation notice for us; other empires get theirs. | We get it: `any_subject_or_below` did not find the releasing subject (try `is_subject_of` from the parent's side). |
+| **The bloc's land.** A subject whose land is split by its overlord's two or more states; and one split by a sibling subject's (this exercises `every_direct_subject`, which no self-check reads). | A month on, the census reads the far part not separated in both; the subject's Colonial Holdings no longer lists it. | Still separated through the overlord: see the self-checks. Only through a sibling: `every_direct_subject` as an effect iterator; write the siblings' walk as `every_subject_or_below` with `is_direct_subject_of`. |
+
+## Closeness: how far the allowances reach (2026-12-04, the owner's ruling on D2)
+
+A near island and the states in the way now reach as far as the state's people are close to ours (`decolonization.md` §
+Near islands and states in the way): distant peoples get no state in the way and only islands in the capital's region;
+related peoples (a shared heritage group or language group) one state and islands from any region; close peoples (a
+shared heritage or language) two states, and an island past another. The census (`TE_CE_CENSUS`) shows each state's
+separation.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **France's Corsica.** France holding Corsica (as at the start). A month on, the census. | Corsica reads not separated and is not in France's Colonial Holdings. | Still separated: `ce_fill_tier` on Corsica is 0; check `shares_heritage_trait_group_with_any_primary_culture` and the language group form in the engine (`ce_culture_related_to_fill_country`). |
+| **France's Algeria.** France holding Algiers. | Separated, a colony as before. | Joined: the tier read 1 or more for Maghrebi or Berber against French. |
+| **Arabia's Maghreb**, as in the owner's 2020 save (Constantine in other hands). | Algiers, Oran and Morocco read not separated. | Separated: the tier is 0, or the one-state test failed (see the D2 row above). |
+| **Two states in the way.** A close people's state with two foreign states between it and our land (a Spanish-speaking state of Spain's past two foreign states, or give a neighbour two states with the console). | Not separated. With a related or distant people in the same place, separated. | Joined for every people: `ce_fill_tier_at_least` read the wrong state. Never joined: `ce_fill_two_states_between`'s saved scopes (`ce_gap_state_2`). |

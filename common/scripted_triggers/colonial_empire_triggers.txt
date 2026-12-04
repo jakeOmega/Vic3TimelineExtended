@@ -335,7 +335,9 @@ colonial_collapse_unattached = {
 #   2. at least colonial_territory_min_population people;
 #   3. separated: not joined to our capital over land through states we own
 #      (is_separated_from_capital, the monthly cache; a strait joins only two
-#      of our homelands), third because it is one variable read and spares
+#      of our homelands; a near island in the capital's strategic region and
+#      a state with one other state in the way count as joined), third
+#      because it is one variable read and spares
 #      every contiguous state the pop walks below;
 #   4. distinct: a people sharing no heritage trait with ours is more than a
 #      tenth of it (colonial_state_distinct_people);
@@ -368,9 +370,11 @@ is_overseas_colonial_state = {
 
 # Separated from our capital: the monthly fill (ce_refresh_separation,
 # common/scripted_effects/colonial_geography_effects.txt) did not reach it
-# over land through our own states. The cache names the owner it was worked
-# out for, so a state taken since then reads as not separated until its new
-# owner's pass. Scope: state.
+# over land through our own states, across a Sea Node from our land as a near
+# island, or past the states in the way its people's closeness allows (none,
+# one or two: the closeness ladder in colonial_geography_triggers.txt). The
+# cache names the owner it was worked out for, so a state taken since then
+# reads as not separated until its new owner's pass. Scope: state.
 is_separated_from_capital = {
 	custom_tooltip = {
 		text = IS_SEPARATED_FROM_CAPITAL_TT
@@ -671,6 +675,53 @@ colonial_in_own_civil_war = {
 			is_secessionist = yes
 		}
 		NOT = { var:decol_iw_metropole ?= scope:ce_cw_self }
+	}
+}
+
+# WHO DECIDES FOR A PLAYER'S SUBJECT (2026-12-04; the owner's play-test note:
+# "Subjects losing land to decolonization, being annexed without player say is
+# annoying"). An AI subject of a player lets no colony go without its
+# overlord's word:
+#   - its three release buttons (Release Colonial Territory, Planned Full
+#     Decolonization, Round Table Conference) ask the overlord instead of
+#     opening their decision (decol_ask_overlord, decolonization_events.405):
+#     allowed, the decision opens as before; forbidden, the subject's liberty
+#     desire and its bar pay, and it asks again no sooner than two years on;
+#   - the release options of decolonization_events .1, .3, .9, .13 and .75 weigh
+#     0, the civil-war hold's places (the subject takes its other answer);
+#   - a declaration of independence in its colonies (.70) goes to the overlord,
+#     who concedes, negotiates or fights for it (.70.e, .406); .13 does not fire
+#     below a bar of 40, where it is a declaration of its own.
+# The hold ends the moment its test fails: the overlord stops being a player,
+# is annexed or frees the subject, or the subject is annexed or a person
+# plays it. A request left unanswered takes the event's default (allow,
+# concede) after three months; its marks (decol_overlord_asked, and for a
+# declaration decol_offer_pending) last decol_overlord_answer_days, 120, so
+# the default still finds them, and lapse on their own if the overlord has
+# left the game and never answers. Each answer acts only if the game rule is
+# on and the subject is still the answerer's direct subject and still one it
+# decides for, and, for a declaration, the subject still owns the territory.
+# Otherwise the answer only clears the marks. A subject of an
+# AI overlord decides as before (its colony test counts the overlord's land
+# whoever plays it: ce_fill_joined). is_ai and is_player decide only who
+# answers.
+# Scope: country (the subject).
+decol_overlord_decides = {
+	is_ai = yes
+	is_subject = yes
+	overlord ?= { is_player = yes }
+}
+
+# The subject's release buttons wait: a request is with its overlord, a
+# declaration is (decol_offer_pending, .406: a release then could take the
+# territory the overlord is answering for), or the overlord forbade one less
+# than two years ago. Scope: country (the subject).
+decol_overlord_holds_releases = {
+	decol_overlord_decides = yes
+	OR = {
+		has_variable = decol_overlord_asked
+		has_variable = decol_offer_pending
+		has_variable = decol_overlord_forbade
 	}
 }
 
