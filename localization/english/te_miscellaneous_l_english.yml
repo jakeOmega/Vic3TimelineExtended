@@ -6753,6 +6753,8 @@
  religious_mission_state_modifier:0 "Foreign Missionaries"
  renewable_investment_cost_modifier:0 "Renewable Investment: Running Cost"
  reproductive_rights_progressive_modifier:0 "Reproductive Rights Progress"
+ resettlement_8_inhabitants_loyalists_tt:0 "#P [GetPlayer.MakeScope.ScriptValue('medium_radicals')|%0]#! of the pops of each culture below $second_rate_citizen$ in [SCOPE.sState('rs_event_state').GetName] become more [concept_loyalist]."
+ resettlement_8_inhabitants_radicals_tt:0 "#N [GetPlayer.MakeScope.ScriptValue('medium_radicals')|%0]#! of the pops of each culture below $second_rate_citizen$ in [SCOPE.sState('rs_event_state').GetName] become more [concept_radical]."
  resettlement_arrivals:0 "Settlement Authority: Arrivals"
  resettlement_arrivals_desc:0 "The settlers this Settlement Authority brought here last month."
  resettlement_declaration_continue_tt:0 "#N Violating the Declaration#! stays while the program runs, and grows with the number of people it moves."

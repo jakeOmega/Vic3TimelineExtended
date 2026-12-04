@@ -9,8 +9,8 @@ them is hand-written; this writes only what each culture needs and the one ladde
 Outputs, all rewritten only when their content changes (one UTF-8 BOM):
 
 * ``common/cultures/te_hybrid_cultures.txt``: one culture per pair, in roster order. ``language_<key>`` and the
-  group's heritage trait; religion, ``name_format`` (where it has one) and every name list from the language's
-  ``names_from`` (for a merge language, from the merge's built result); graphics and ethnicities from the group's
+  group's heritage trait; religion, graphics, ``name_format`` (where it has one) and every name list from the
+  language's ``names_from`` (for a merge language, from the merge's built result); ethnicities from the group's
   ``looks_from``; ``traditions = { }`` and no obsessions, taboos, seal or ``assimilation_rate``. The color is the
   channel mean of the two reference cultures' colors (``hybrid_color``). Written through
   ``gen_culture_merges.render_culture_block``, so both families of generated culture keep one field order.
@@ -174,7 +174,10 @@ def hybrid_fields(pair: cfg.Pair, cultures: dict, plan) -> dict:
         "religion": cm_gen.single(names, "religion", names_who),
         "heritage": pair.group.heritage,
         "language": cfg.LANGUAGE_PREFIX + pair.language.key,
-        "graphics": cm_gen.single(looks, "graphics", looks_who),
+        # The host language's (owner, 2026-12-04: a hybrid dresses like the culture it assimilated into). In
+        # vanilla 1.15 graphics picks the map's unit models and route vehicles; a portrait's clothes follow the
+        # culture's heritage group (gfx/portraits/portrait_modifiers/01_clothes.txt), which this does not change.
+        "graphics": cm_gen.single(names, "graphics", names_who),
         "ethnicities": cm_gen.ethnicities(looks),
         "obsessions": [],
         "taboos": [],
@@ -194,8 +197,8 @@ def hybrid_fields(pair: cfg.Pair, cultures: dict, plan) -> dict:
 def render_cultures(pairs, cultures: dict, plan) -> str:
     blocks = []
     for pair in pairs:
-        comment = (f"# {pair.culture}: names and religion from {pair.language.names_from}, "
-                   f"looks from {pair.group.looks_from}")
+        comment = (f"# {pair.culture}: names, religion and graphics from {pair.language.names_from}, "
+                   f"ethnicities from {pair.group.looks_from}")
         blocks.append(cm_gen.render_culture_block(pair.culture, comment, hybrid_color(pair, cultures, plan),
                                                   hybrid_fields(pair, cultures, plan)))
     return HEADER + "\n\n" + "\n".join(blocks)
