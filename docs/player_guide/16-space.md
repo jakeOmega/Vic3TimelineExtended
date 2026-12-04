@@ -662,8 +662,8 @@ near their best departure. From Fusion Power every trip is in reach. Vesta,
 Psyche, Pallas and Hygiea have no launch window of their own under Full
 Colonies: a colony fleet goes to them in any month the trip to the asteroid belt
 is in reach. No colony fleet leaves for a site beyond the Moon while an enemy
-fleet is at Earth, or while one is at the site's location or on its way there,
-but the Moon's sites still launch. Colony Fleets names
+fleet is at Earth, or while an enemy fleet that could catch it is at the site's
+location or on its way there, but the Moon's sites still launch. Colony Fleets names
 whatever holds your next colony fleet, and the bar keeps its progress
 meanwhile.
 
@@ -753,16 +753,19 @@ costs only its off-window premium. Colony fleets that left before Full
 Colonies flew them in fleets land as they would have, listed under Launched
 before colony ships.
 
-At war, colony ships can be lost. A fleet that carries colony ships loses the
-same share of them as of its strength in a battle, rounded to the nearest ship,
-and all of them if it is destroyed. A fleet of colony ships alone is caught by
-an enemy fleet there that engages it and is at least as fast. Where it can't
-slip away, at Earth or where you hold a colony, it is caught at any speed. A
-caught fleet loses all its ships, and an event tells you. The program sends no
-colony fleet to a location where an enemy fleet is, or is on its way, so a
-colony fleet meets one only when the enemy arrives after it. Away from Earth
-and your colonies, a better drive than the enemy's keeps a colony fleet from
-being caught. A warfleet moved into it fights for it instead.
+At war, colony ships can be lost. A fleet that carries colony ships loses, on
+average, the same share of them as of its strength in a battle: the whole ships
+of that share, and one more by chance for the part left over. It loses all of
+them if it is destroyed. If it breaks, it also gives up its site. A fleet of
+colony ships alone is caught by an enemy fleet there that engages it and is at
+least as fast. Where it can't slip away, at Earth or where you hold a colony, it
+is caught at any speed. A caught fleet loses all its ships, and an event tells
+you. The program sends no colony fleet to a location where an enemy fleet that
+could catch it is, or is on its way. A colony fleet can still meet one: a war
+can start while it flies or waits, an enemy fleet can arrive after it, and a
+fleet coming home can find one at Earth. Away from Earth and your colonies, a
+better drive than the enemy's keeps a colony fleet from being caught. A
+warfleet moved into it fights for it instead.
 
 ### Colony settlers
 

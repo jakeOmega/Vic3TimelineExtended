@@ -1182,7 +1182,7 @@ sr_fl_bt_cf_loss_at = {
 			}
 			if = {
 				limit = {
-					var:sr_bt_cf_chance > 0
+					local_var:sr_cf_share > local_var:sr_cf_lost
 					local_var:sr_cf_lost < local_var:sr_cf_aboard
 				}
 				random = {
