@@ -35713,74 +35713,78 @@ sr_md_finish = {
 # The order just given at KEY (sr_md_start): its levels clamped to those that
 # can come down, a Habitat's to those its people can spare.
 sr_md_clamp = {
+	# Behind the guard, the button's tooltip walk reads no unset variable.
 	if = {
-		limit = { var:sr_md_type_$KEY$ = 1 var:sr_md_count_$KEY$ > { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 2 var:sr_md_count_$KEY$ > { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 3 var:sr_md_count_$KEY$ > { value = sr_site_hab_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 4 var:sr_md_count_$KEY$ > { value = sr_site_def_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 5 var:sr_md_count_$KEY$ > { value = sr_site_port_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_port_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 6 var:sr_md_count_$KEY$ > { value = sr_site_mine_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 7 var:sr_md_count_$KEY$ > { value = sr_site_yard_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 8 var:sr_md_count_$KEY$ > { value = sr_site_lab_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 9 var:sr_md_count_$KEY$ > { value = sr_site_culture_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 10 var:sr_md_count_$KEY$ > { value = sr_site_resort_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 11 var:sr_md_count_$KEY$ > { value = sr_site_black_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 12 var:sr_md_count_$KEY$ > { value = sr_site_train_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 13 var:sr_md_count_$KEY$ > { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 14 var:sr_md_count_$KEY$ > { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 15 var:sr_md_count_$KEY$ > { value = sr_site_admin_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 0 } }
-	}
-	if = {
-		limit = { var:sr_md_type_$KEY$ = 3 }
-		while = {
-			limit = { var:sr_md_count_$KEY$ > 1 sr_site_pop_value_$KEY$ > sr_md_room_less_hab_$KEY$ }
-			change_variable = { name = sr_md_count_$KEY$ subtract = 1 }
+		limit = { has_variable = sr_md_type_$KEY$ has_variable = sr_md_count_$KEY$ }
+		if = {
+			limit = { var:sr_md_type_$KEY$ = 1 var:sr_md_count_$KEY$ > { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
 		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 2 var:sr_md_count_$KEY$ > { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 3 var:sr_md_count_$KEY$ > { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 4 var:sr_md_count_$KEY$ > { value = sr_site_def_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 5 var:sr_md_count_$KEY$ > { value = sr_site_port_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_port_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 6 var:sr_md_count_$KEY$ > { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 7 var:sr_md_count_$KEY$ > { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 8 var:sr_md_count_$KEY$ > { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 9 var:sr_md_count_$KEY$ > { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 10 var:sr_md_count_$KEY$ > { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 11 var:sr_md_count_$KEY$ > { value = sr_site_black_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 12 var:sr_md_count_$KEY$ > { value = sr_site_train_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 13 var:sr_md_count_$KEY$ > { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 14 var:sr_md_count_$KEY$ > { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 15 var:sr_md_count_$KEY$ > { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+		}
+		if = {
+			limit = { var:sr_md_type_$KEY$ = 3 }
+			while = {
+				limit = { var:sr_md_count_$KEY$ > 1 sr_site_pop_value_$KEY$ > sr_md_room_less_hab_$KEY$ }
+				change_variable = { name = sr_md_count_$KEY$ subtract = 1 }
+			}
+		}
+		if = { limit = { var:sr_md_count_$KEY$ < 1 } set_variable = { name = sr_md_count_$KEY$ value = 1 } }
 	}
-	if = { limit = { var:sr_md_count_$KEY$ < 1 } set_variable = { name = sr_md_count_$KEY$ value = 1 } }
 }
 
 # The world KEY's month's work, country scope (the holder's). Ended when the
@@ -35899,78 +35903,82 @@ sr_md_finish_terra = {
 # The order just given at KEY (sr_md_start): its levels clamped to those that
 # can come down, a Habitat's to those its people can spare.
 sr_md_clamp_terra = {
+	# Behind the guard, the button's tooltip walk reads no unset variable.
 	if = {
-		limit = { var:sr_md_type_$KEY$ = 1 var:sr_md_count_$KEY$ > { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 2 var:sr_md_count_$KEY$ > { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 3 var:sr_md_count_$KEY$ > { value = sr_site_hab_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 4 var:sr_md_count_$KEY$ > { value = sr_site_def_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 5 var:sr_md_count_$KEY$ > { value = sr_site_port_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_port_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 6 var:sr_md_count_$KEY$ > { value = sr_site_mine_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 7 var:sr_md_count_$KEY$ > { value = sr_site_yard_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 8 var:sr_md_count_$KEY$ > { value = sr_site_lab_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 9 var:sr_md_count_$KEY$ > { value = sr_site_culture_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 10 var:sr_md_count_$KEY$ > { value = sr_site_resort_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 11 var:sr_md_count_$KEY$ > { value = sr_site_black_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 12 var:sr_md_count_$KEY$ > { value = sr_site_train_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 13 var:sr_md_count_$KEY$ > { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 14 var:sr_md_count_$KEY$ > { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 15 var:sr_md_count_$KEY$ > { value = sr_site_admin_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 16 var:sr_md_count_$KEY$ > { value = sr_site_terra_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_terra_value_$KEY$ subtract = 0 } }
-	}
-	if = {
-		limit = { var:sr_md_type_$KEY$ = 3 }
-		while = {
-			limit = { var:sr_md_count_$KEY$ > 1 sr_site_pop_value_$KEY$ > sr_md_room_less_hab_$KEY$ }
-			change_variable = { name = sr_md_count_$KEY$ subtract = 1 }
+		limit = { has_variable = sr_md_type_$KEY$ has_variable = sr_md_count_$KEY$ }
+		if = {
+			limit = { var:sr_md_type_$KEY$ = 1 var:sr_md_count_$KEY$ > { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
 		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 2 var:sr_md_count_$KEY$ > { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 3 var:sr_md_count_$KEY$ > { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 4 var:sr_md_count_$KEY$ > { value = sr_site_def_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 5 var:sr_md_count_$KEY$ > { value = sr_site_port_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_port_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 6 var:sr_md_count_$KEY$ > { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 7 var:sr_md_count_$KEY$ > { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 8 var:sr_md_count_$KEY$ > { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 9 var:sr_md_count_$KEY$ > { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 10 var:sr_md_count_$KEY$ > { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 11 var:sr_md_count_$KEY$ > { value = sr_site_black_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 12 var:sr_md_count_$KEY$ > { value = sr_site_train_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 13 var:sr_md_count_$KEY$ > { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 14 var:sr_md_count_$KEY$ > { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 15 var:sr_md_count_$KEY$ > { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 16 var:sr_md_count_$KEY$ > { value = sr_site_terra_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_terra_value_$KEY$ subtract = 0 } }
+		}
+		if = {
+			limit = { var:sr_md_type_$KEY$ = 3 }
+			while = {
+				limit = { var:sr_md_count_$KEY$ > 1 sr_site_pop_value_$KEY$ > sr_md_room_less_hab_$KEY$ }
+				change_variable = { name = sr_md_count_$KEY$ subtract = 1 }
+			}
+		}
+		if = { limit = { var:sr_md_count_$KEY$ < 1 } set_variable = { name = sr_md_count_$KEY$ value = 1 } }
 	}
-	if = { limit = { var:sr_md_count_$KEY$ < 1 } set_variable = { name = sr_md_count_$KEY$ value = 1 } }
 }
 
 # The world KEY's month's work, country scope (the holder's). Ended when the
@@ -36084,74 +36092,78 @@ sr_md_finish_lunar = {
 # The order just given at KEY (sr_md_start): its levels clamped to those that
 # can come down, a Habitat's to those its people can spare.
 sr_md_clamp_lunar = {
+	# Behind the guard, the button's tooltip walk reads no unset variable.
 	if = {
-		limit = { var:sr_md_type_$KEY$ = 1 var:sr_md_count_$KEY$ > { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 2 var:sr_md_count_$KEY$ > { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 3 var:sr_md_count_$KEY$ > { value = sr_site_hab_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 4 var:sr_md_count_$KEY$ > { value = sr_site_def_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 6 var:sr_md_count_$KEY$ > { value = sr_site_mine_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 7 var:sr_md_count_$KEY$ > { value = sr_site_yard_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 8 var:sr_md_count_$KEY$ > { value = sr_site_lab_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 9 var:sr_md_count_$KEY$ > { value = sr_site_culture_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 10 var:sr_md_count_$KEY$ > { value = sr_site_resort_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 11 var:sr_md_count_$KEY$ > { value = sr_site_black_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 12 var:sr_md_count_$KEY$ > { value = sr_site_train_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 13 var:sr_md_count_$KEY$ > { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 14 var:sr_md_count_$KEY$ > { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 15 var:sr_md_count_$KEY$ > { value = sr_site_admin_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 0 } }
-	}
-	else_if = {
-		limit = { var:sr_md_type_$KEY$ = 16 var:sr_md_count_$KEY$ > { value = sr_site_terra_value_$KEY$ subtract = 0 } }
-		set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_terra_value_$KEY$ subtract = 0 } }
-	}
-	if = {
-		limit = { var:sr_md_type_$KEY$ = 3 }
-		while = {
-			limit = { var:sr_md_count_$KEY$ > 1 sr_site_pop_value_$KEY$ > sr_md_room_less_hab_$KEY$ }
-			change_variable = { name = sr_md_count_$KEY$ subtract = 1 }
+		limit = { has_variable = sr_md_type_$KEY$ has_variable = sr_md_count_$KEY$ }
+		if = {
+			limit = { var:sr_md_type_$KEY$ = 1 var:sr_md_count_$KEY$ > { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ } }
 		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 2 var:sr_md_count_$KEY$ > { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lvl_b_value_$KEY$ subtract = sr_md_floor_b_$KEY$ } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 3 var:sr_md_count_$KEY$ > { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_hab_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 4 var:sr_md_count_$KEY$ > { value = sr_site_def_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_def_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 6 var:sr_md_count_$KEY$ > { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_mine_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 7 var:sr_md_count_$KEY$ > { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_yard_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 8 var:sr_md_count_$KEY$ > { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_lab_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 9 var:sr_md_count_$KEY$ > { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_culture_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 10 var:sr_md_count_$KEY$ > { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_resort_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 11 var:sr_md_count_$KEY$ > { value = sr_site_black_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_black_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 12 var:sr_md_count_$KEY$ > { value = sr_site_train_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_train_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 13 var:sr_md_count_$KEY$ > { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_bunker_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 14 var:sr_md_count_$KEY$ > { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_foundry_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 15 var:sr_md_count_$KEY$ > { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_admin_value_$KEY$ subtract = 0 } }
+		}
+		else_if = {
+			limit = { var:sr_md_type_$KEY$ = 16 var:sr_md_count_$KEY$ > { value = sr_site_terra_value_$KEY$ subtract = 0 } }
+			set_variable = { name = sr_md_count_$KEY$ value = { value = sr_site_terra_value_$KEY$ subtract = 0 } }
+		}
+		if = {
+			limit = { var:sr_md_type_$KEY$ = 3 }
+			while = {
+				limit = { var:sr_md_count_$KEY$ > 1 sr_site_pop_value_$KEY$ > sr_md_room_less_hab_$KEY$ }
+				change_variable = { name = sr_md_count_$KEY$ subtract = 1 }
+			}
+		}
+		if = { limit = { var:sr_md_count_$KEY$ < 1 } set_variable = { name = sr_md_count_$KEY$ value = 1 } }
 	}
-	if = { limit = { var:sr_md_count_$KEY$ < 1 } set_variable = { name = sr_md_count_$KEY$ value = 1 } }
 }
 
 # The world KEY's dismantling record ends (also from the unmirror).

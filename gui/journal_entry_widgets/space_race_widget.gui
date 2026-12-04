@@ -1500,7 +1500,7 @@ types space_race_widget_types
 	### window on this colony (colony_focus: sr_colony_focus its key, te_popup
 	### sr_colony). Under Races Only the row is the first line's icon and name,
 	### plain text: there is nothing to manage, so no window. Line 1: 24 + 180 + 24 + the widest
-	### view's part (Autonomy's 80 + 80 + 4) + 3 x 4 + 2 x 4 margin = 412; the
+	### view's part (Defenses' 224) + 3 x 4 + 2 x 4 margin = 472; the
 	### module cells 4 + 5 x 90 + 4 x 4 + 8 = 478, in the 480 column. Instances in te_sr_colony_rows
 	### (sr_sites_generated_rows.gui), one per world.
 	type te_sr_colony_row = flowcontainer {
@@ -1729,7 +1729,7 @@ types space_race_widget_types
 				### marines required for garrisons next to the status"): "Needs 2",
 				### red while a garrison or a hold waits on them (sr_disp_def_need_<key>,
 				### sr_disp_def_need_short_<key>). 140 + 4 + 80 = 224; line 1 is then
-				### 8 + 24 + 180 + 24 + 224 + 4 x 4 = 476, in the 480 column.
+				### 24 + 180 + 24 + 224 + 3 x 4 + 2 x 4 margin = 472, in the 480 column.
 				widget = {
 					visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_colony_view', 'defences') )]"
 					size = { 224 24 }

@@ -4623,10 +4623,13 @@ class ArrivalNoticeTest(unittest.TestCase):
             with self.subTest(location=lc.key):
                 name = f"sr_fleet_arrived_{lc.key}_notice"
                 self.assertRegex(messages, rf"(?m)^{name} = \{{\s*type = country")
+                # One Message Settings group, so a player can mute them all.
+                self.assertRegex(messages, rf'(?m)^{name} = \{{[^}}]*group = "te_space_fleet_notification_group"')
                 for part in ("name", "desc", "tooltip"):
                     self.assertIn(f"notification_{name}_{part}", loc)
                 self.assertIn(f"$sr_loc_name_{lc.key}$", loc[f"notification_{name}_name"])
                 self.assertIn(f"sr_loc_name_{lc.key}", loc)
+        self.assertIn("te_space_fleet_notification_group", loc)
 
 
 class HoverLengthTest(unittest.TestCase):

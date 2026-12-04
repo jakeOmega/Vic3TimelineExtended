@@ -3920,22 +3920,29 @@ def _md_world(shape: str, types: tuple[str, ...]) -> list[str]:
     # floor, and for a Habitat no more than leave its people room; at least one.
     out += ["# The order just given at KEY (sr_md_start): its levels clamped to those that",
             "# can come down, a Habitat's to those its people can spare.",
-            f"sr_md_clamp{shape} = {{"]
+            f"sr_md_clamp{shape} = {{",
+            # A button's tooltip walks this with nothing set (the walk writes
+            # nothing), so every read sits behind the record's own guard.
+            "\t# Behind the guard, the button's tooltip walk reads no unset variable.",
+            "\tif = {",
+            f"\t\tlimit = {{ has_variable = sr_md_type_{k} has_variable = sr_md_count_{k} }}"]
+    body = []
     for n, t in enumerate(types):
         above = f"{{ value = {level_value(t, site)} subtract = {md_floor(t, site)} }}"
-        out += ["\tif = {" if n == 0 else "\telse_if = {",
-                f"\t\tlimit = {{ var:sr_md_type_{k} = {MODULE_CODES[t]} var:sr_md_count_{k} > {above} }}",
-                f"\t\tset_variable = {{ name = sr_md_count_{k} value = {above} }}",
-                "\t}"]
-    out += ["\tif = {",
-            f"\t\tlimit = {{ var:sr_md_type_{k} = {MODULE_CODES['hab']} }}",
-            "\t\twhile = {",
-            f"\t\t\tlimit = {{ var:sr_md_count_{k} > 1 sr_site_pop_value_{k} > sr_md_room_less_hab_{k} }}",
-            f"\t\t\tchange_variable = {{ name = sr_md_count_{k} subtract = 1 }}",
-            "\t\t}",
-            "\t}",
-            f"\tif = {{ limit = {{ var:sr_md_count_{k} < 1 }} set_variable = {{ name = sr_md_count_{k} value = 1 }} }}",
-            "}"]
+        body += ["\tif = {" if n == 0 else "\telse_if = {",
+                 f"\t\tlimit = {{ var:sr_md_type_{k} = {MODULE_CODES[t]} var:sr_md_count_{k} > {above} }}",
+                 f"\t\tset_variable = {{ name = sr_md_count_{k} value = {above} }}",
+                 "\t}"]
+    body += ["\tif = {",
+             f"\t\tlimit = {{ var:sr_md_type_{k} = {MODULE_CODES['hab']} }}",
+             "\t\twhile = {",
+             f"\t\t\tlimit = {{ var:sr_md_count_{k} > 1 sr_site_pop_value_{k} > sr_md_room_less_hab_{k} }}",
+             f"\t\t\tchange_variable = {{ name = sr_md_count_{k} subtract = 1 }}",
+             "\t\t}",
+             "\t}",
+             f"\tif = {{ limit = {{ var:sr_md_count_{k} < 1 }} set_variable = {{ name = sr_md_count_{k} value = 1 }} }}"]
+    out += ["\t" + line for line in body]
+    out += ["\t}", "}"]
     return out
 
 

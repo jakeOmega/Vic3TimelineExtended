@@ -1449,7 +1449,7 @@ hulls wait on the ground in the reserve until they are launched (see
 | Rapid response | 0.5 | 0.5 | 12 | Takes losses first; a fleet of these alone flies one drive faster |
 | Siege ship | 0.5 | 2 | 18 | |
 | Assault carrier | 0.25 | 0.25 | 12 | Carries 2 marine battalions a point of strength |
-| Tender | 0.1 | 0.1 | 36 | Raises its fleet's propellant by its share of the fleet's strength (a quarter in tenders carries 25% more) and its supply by twice that share |
+| Tender | 0.1 | 0.1 | 36 | Raises its fleet's propellant by its share of the fleet's strength (a quarter in tenders carries 25% more) and, beside other ships, its supply by twice that share |
 
 Every Space Command uses a maintenance line, the same whatever its method and
 however many levels it has: 20 Electronic Components, 20 Wired and 20 Wireless
