@@ -211,6 +211,46 @@ possible = { kind = directed scripted = { scope:source_country = { is_ai = yes }
         self.assertEqual(chance.message, 'scope:other_country in root-only evaluation_chance')
 
 
+class TreatyScopeTests(unittest.TestCase):
+    """Check 3: the treaty is read in contextual_accept_score, never in
+    inherent_accept_score (vanilla's treaty_articles.md; play-test notes T1)."""
+
+    def test_the_treaty_in_inherent_accept_score_is_flagged(self):
+        text = ('a = {\n kind = directed\n ai = {\n  inherent_accept_score = {\n'
+                '   value = scope:treaty.binding_period\n  }\n }\n}')
+        self.assertEqual(found(text), [('a', 'ai.inherent_accept_score', 5, 'scope:treaty')])
+        flag, = scan_text(text, 't')
+        self.assertEqual(flag.message, 'scope:treaty in inherent_accept_score, which has no treaty: '
+                                       'read it in contextual_accept_score')
+
+    def test_it_takes_no_suppression(self):
+        text = ('a = { ai = { inherent_accept_score = {\n'
+                ' value = scope:treaty.binding_period # REVIEWED 2026-12-04 (treaty_scope): no\n} } }')
+        self.assertEqual(len(found(text)), 1)
+
+    def test_contextual_accept_score_reads_are_left_alone(self):
+        # The length term's reads, as vanilla's guarantee and money transfer make them.
+        text = '''a = {
+ kind = directed
+ ai = {
+  inherent_accept_score = { value = 0 if = { limit = { scope:source_country ?= this exists = scope:is_treaty_active } add = 1 } }
+  contextual_accept_score = {
+   if = {
+    limit = { NOT = { exists = scope:is_treaty_active } scope:treaty.binding_period > 1825 exists = scope:article.input_quantity }
+    if = { limit = { scope:source_country ?= this } subtract = 1 }
+    else = { add = { value = scope:other_country.gdp } }
+   }
+  }
+ }
+}'''
+        self.assertEqual(found(text), [])
+
+    def test_a_saved_treaty_scope_is_bound(self):
+        text = ('a = { ai = { inherent_accept_score = {\n any_scope_treaty = { save_temporary_scope_as = treaty }\n'
+                ' value = scope:treaty.binding_period\n} } }')
+        self.assertEqual(found(text), [])
+
+
 class ReviewedTests(unittest.TestCase):
     TEXT = ('a = {{\n kind = directed\n can_ratify = {{\n'
             '  scope:other_country = {{ is_ai = yes }} {comment}\n }}\n}}')
@@ -304,6 +344,26 @@ class VanillaEvidenceTests(unittest.TestCase):
                 self.assertEqual((reads - saved) & by_kind[kind], set(), f'{name}.{block} ({kind})')
         self.assertGreater(blocks, 60)
 
+    def test_vanilla_reads_the_treaty_only_in_contextual_accept_score(self):
+        """Check 3's evidence: vanilla reads `scope:treaty` in the AI's
+        contextual_accept_score (its length terms) and never in
+        inherent_accept_score."""
+        path = Path(__file__).resolve().parent / 'vanilla_parsed/common/treaty_articles.json'
+        articles = json.loads(path.read_text(encoding='utf-8'))
+        contextual = 0
+        for name, (_, body) in articles.items():
+            ai = body.get('ai', ['=', {}])[1]
+            for field, count in (('inherent_accept_score', False), ('contextual_accept_score', True)):
+                if field not in ai:
+                    continue
+                reads, saved = set(), set()
+                self.walk(ai[field], reads, saved)
+                if count:
+                    contextual += 'treaty' in reads
+                else:
+                    self.assertNotIn('treaty', reads - saved, name)
+        self.assertGreaterEqual(contextual, 5)
+
 
 class ModTests(unittest.TestCase):
     @classmethod
@@ -329,6 +389,10 @@ class ModTests(unittest.TestCase):
                               ('can_propose', 'scope:source_country'),
                               ('can_propose', 'scope:first_country'),
                               ('requirement_to_maintain', 'scope:target_country')}, seen)
+        # And check 3's: with the article scope called unbound there, the mod's reads show up.
+        with mock.patch('treaty_evaluation_scope_audit._INHERENT_UNBOUND', frozenset({'treaty', 'article'})):
+            seen = {(f.block, f.scope) for f in audit(self.root)}
+        self.assertIn(('ai.inherent_accept_score', 'scope:article'), seen)
 
     def test_formerly_fatal_articles_have_positive_base_chances(self):
         for article in ('disband_company', 'seize_company', 'nuclear_disarmament',

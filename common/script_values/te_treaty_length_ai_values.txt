@@ -1,0 +1,102 @@
+﻿# ============================================================================
+# TREATY ARTICLES: the AI's score by treaty length (play-test notes T1)
+# ============================================================================
+# Vanilla 1.15 makes some articles' AI score depend on how long the treaty
+# binds, and the mod's ongoing articles do the same. Each term sits in the
+# article's ai = { contextual_accept_score }, the one AI field that has
+# scope:treaty: inherent_accept_score has none (treaty_evaluation_scope_audit
+# flags a read there). Each weighs a proposal, not a treaty in force
+# (NOT = { exists = scope:is_treaty_active }), and shows as vanilla's
+# DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD line. Root is the country deciding.
+# scope:treaty.binding_period is in days; 1825 days is five years.
+#
+# The four patterns:
+#   A         The source commits: a guarantee, aid it gives, or a restriction
+#             it concedes. Vanilla's own treaty_binding_period_commitment_
+#             acceptance (00_diplomacy_values.txt), reused: past five years
+#             the source loses 2 a year (at most 50) and the target gains 1 a
+#             year (at most 25). Vanilla: guarantee_independence,
+#             support_independence, military_assistance, law_commitment.
+#   A_target  The target commits: te_treaty_binding_period_target_commitment_
+#             acceptance below, vanilla's A with the two sides swapped.
+#   B         A mutual tie: te_treaty_binding_period_mutual_acceptance below,
+#             vanilla's alliance and defensive pact term. Both sides lose
+#             (years x 5 - 25), at most 50: 0 at five years, 25 at ten, 50 at
+#             fifteen.
+#   C         A quantity given for the treaty's length (the seabed leases):
+#             te_treaty_binding_period_quantity_factor below, vanilla's money
+#             transfer factor, times the article's own rate per unit.
+#
+# Which article takes which pattern, and which take none:
+# test_treaty_length_ai.py and docs/systems/mod_systems/treaties.md
+# § "Treaty Length and the AI". test_treaty_length_ai.py also holds the two
+# copies below to vanilla's figures.
+# ============================================================================
+
+# A_target: vanilla's treaty_binding_period_commitment_acceptance with the
+# sides swapped, for a directed article whose TARGET commits.
+te_treaty_binding_period_target_commitment_acceptance = {
+	value = 0
+
+	if = {
+		limit = {
+			NOT = { exists = scope:is_treaty_active }
+			scope:treaty.binding_period > 1825
+		}
+
+		if = {
+			limit = {
+				scope:target_country ?= this
+			}
+			value = scope:treaty.binding_period
+			subtract = 1825
+			divide = 365
+			multiply = -2
+			min = -50
+		}
+		else = {
+			value = scope:treaty.binding_period
+			subtract = 1825
+			divide = 365
+			max = 25
+		}
+	}
+}
+
+# B: vanilla's alliance and defensive pact term (00_alliance.txt,
+# 01_defensive_pact.txt), which vanilla writes inline as a subtract. Here it
+# is a negative value, so an article adds it as A's articles add theirs.
+te_treaty_binding_period_mutual_acceptance = {
+	value = 0
+
+	if = {
+		limit = {
+			NOT = { exists = scope:is_treaty_active }
+			scope:treaty.binding_period >= 1825
+		}
+		value = scope:treaty.binding_period
+		divide = 365
+		multiply = 5
+		subtract = 25
+		max = 50
+		multiply = -1
+	}
+}
+
+# C: vanilla's money transfer factor (05_transfer_money.txt): 0 up to five
+# years, rising to 1 at fifteen. An article multiplies its quantity by its own
+# rate per unit and by this factor.
+te_treaty_binding_period_quantity_factor = {
+	value = 0
+
+	if = {
+		limit = {
+			NOT = { exists = scope:is_treaty_active }
+			scope:treaty.binding_period > 1825
+		}
+		value = scope:treaty.binding_period
+		subtract = 1825
+		divide = 3650
+		max = 1
+	}
+}
