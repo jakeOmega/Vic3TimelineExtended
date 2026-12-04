@@ -4320,7 +4320,7 @@ exporting, one seeking A Technical Lead and one with a concession abroad on Corp
      (`private_actors.md` § Favor, "Every route, sized"). Under Free Trade and an antitrust law that forbids charters,
      check whether a firm now reaches the price of a middle request (20 to 40) within ten years.
 
-### The play-test notes of 2026-12-03: P3, holdings on request (items 675 to 690; 2026-12-04)
+### The play-test notes of 2026-12-03: P3, holdings on request (items 675 to 694; 2026-12-04)
 
 The owner's notes P3: the government spends Favor to have a firm found a mild company town, a foundation or a
 laboratory in one of its states, or open a concession in a foreign state where our home holds a legal basis for it,
@@ -4347,19 +4347,25 @@ concession abroad under investment rights.
      grayed (a town or foundation already in the state, its laboratory already there, no free concession slot,
      retrenching, its Funds, its Favor, Command Economy), then the price term by term (base, the will line where the
      firm would not choose this, the site line, the others), Grievance and the laws, and what it pays from its Funds.
-     Under Neocameralism the price halves. Read it aloud: plain sentences, the figures sensible.
+     Under Neocameralism the price halves. Read it aloud: plain sentences, the figures sensible. The figures are the
+     firm's own and not 0: the town's strength (10, or half the old one on a move), the foundation's will line (its
+     Standing's line, not 60 for every firm), the site and price terms. Until the review of 2026-12-04 they read
+     through the player's scope and showed 0 in game.
 679. **A company town on request.** Ask a firm with no town for one in a state where it has buildings but not its works.
      Its Favor falls by the price, its Funds by a year's welfare, and the state shows a mild company town of that firm
      on its card at strength 10. Loyalists appear in that state; the firm's Standing rises. The home ledger reads
-     "<firm> founds a company town in <state> at its government's request, for N Favor".
-680. **The town's ceiling away from its works.** Over the next year, that town's ceiling hover shows no employment term
-     (it reads one only at the works), so its strength settles lower than a town at the works. Note whether that feels
-     like a fair cost of asking a town elsewhere, or whether the owner wants the term read where the town stands.
+     "<firm> founds a company town in <state> at its government's request, for N Favor". The hover before the click
+     ends "If the firm breaks a strike later, the town may turn harsh."
+680. **The town's ceiling away from its works.** Over the next year, that town's ceiling hover shows "Employment in
+     the town's state" with the firm's share of that state's building levels (the full 20 at half of them or more), so
+     a town where the firm employs little settles lower than one at the works. A town at its works shows the same term
+     as before this change. The hover's note names the state where the town stands.
 681. **A move.** Ask a firm that keeps a town (best a harsh one) for one in another state. The button reads "Move It
      Here" and the hover shows the move's 25% and, for a harsh town, 50% more. After the click the old state shows no
      town at the next state pulse, the new one shows a mild town at half the old strength (never below 10), the firm
      paid half a year's welfare, and the ledger reads "<firm> moves its company town to <state> ...". No line says the
-     old town ended.
+     old town ended. A move brings no welfare yield: no loyalists appear in the new state from it and the firm's
+     Standing does not rise; the click's hover says "A move comes with no year of welfare for the workers".
 682. **A foundation on request.** Ask a firm with no foundation for one in a literate state, then another firm in our
      least literate state without one: the second is cheaper. The state shows the foundation at strength 5, and the
      state modifier appears at the next state pulse. A state with a foundation grays every firm's button with
@@ -4385,10 +4391,26 @@ concession abroad under investment rights.
      foundation ... at its government's request", reason "a foundation for the least literate state") or 463 ("founds a
      company town ...", reason "a mild company town for the state in the deepest turmoil"). Note how often, against
      Invest Here's 245. An AI government asks at most one request a quarter and no holding request within a year of
-     its last.
+     its last. It asks only a firm with none of that kind, so no AI line reads a move (467, 468); a town only of a firm
+     with Paternalism 0 or more or one barred from breaking strikes (law, court, Keep the Peace).
 689. **The rule off and on.** Switch the Private Actors rule off with a list open: the section goes with the card.
      Switch it on: the section is back and a new list can be made. A holding founded on request stays as any holding
      does.
 690. **The exploit lens.** Try to stack: one town and one foundation a state, whoever's, so a second request for the
      same state is grayed. Try to farm Favor: a request spends Favor and earns none. Try the posture: changing a firm's
      posture changes no price. Note any way a player gets more than the price paid for.
+691. **The wait between requests.** Ask a firm for a foundation, then open the Foundation list on another state: the
+     firm's "Ask Here" is grayed, its one reason "The firm was asked for a foundation in the last 12 months. It can be
+     asked again in N months.", with N falling month by month to the date a year after the ask. Its Company Town and
+     Laboratory buttons are not grayed by it. An AI government's asks wait the same way (no 464 line for one firm
+     within a year). The months left read the firm's own and not 0 (a `SCOPE.ScriptValue` read on the list's
+     temporary firm scope, unverified in game).
+692. **The wait across the rule.** Ask a firm for a town, switch the Private Actors rule off for six months, then on:
+     the wait shows the months it had left when the rule went off, not six fewer.
+693. **The kind buttons with the requests off (optional, a build only).** `te_pa_hr_on` is a constant kill switch
+     (`te_pa_hreq_values.txt`). In a build with it at 0, the Company Town, Foundation and Laboratory buttons are gone
+     from our state's card and Concession from a foreign one, so no button opens a list that would show nothing;
+     Invest stays while its own request is on.
+694. **A town left behind by the works.** A firm whose works (seat) moved, keeping its town in the old state: that town's
+     ceiling term now reads the firm's share in the town's state, not 0. Note whether its strength settles where it
+     should.
