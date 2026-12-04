@@ -2087,8 +2087,10 @@ NAME_LOCS = (
 # The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at
 # Home, "The law tooltip"): for a law other than the one being enacted, each side names this many of the player's
 # firms, those with the most Market Power, and counts the rest. Three, as the Politics section names a side's three
-# largest for the law being enacted. A literal in the generated ordered_company's max (GW's emitter list is the
-# mod's precedent for max in a tooltip walk).
+# largest for the law being enacted. The generated walk (te_pa_gen_tip_names_<side>) takes its max as $MAX$ (GW's
+# emitter list is the mod's precedent for max in a tooltip walk): te_pa_lawtip_<side>_sgui passes this figure, and
+# the tooltip's "and N more" line (gen_law_effects_gui.py) subtracts it; test_private_actors_politics.py holds both
+# to it. The Enact button's summary passes 1 (te_pa_lawtip_lead_<side>_sgui).
 LAW_TIP_NAMED = 3
 
 # pa5 (the owner, 2026-12-01, on firms campaigning for Combination Acts where no group in government backed it: "I

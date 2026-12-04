@@ -1,7 +1,8 @@
 """gui/00_te_law_effects.gui (scripts/generators/gen_law_effects_gui.py):
 vanilla's law tooltips and change-law panel, with a taxation law's effects
-text, which prices its revenue at every tax level, behind a hover, and the
-Private Actors firms block in the player's own law tooltip (FirmsBlockTest)."""
+text, which prices its revenue at every tax level, behind a hover, the
+Private Actors firms block in the player's own law tooltip (FirmsBlockTest),
+and the firms' summary in the Enact button's tooltip (EnactSummaryTest)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -69,6 +70,15 @@ class GeneratedFileTest(unittest.TestCase):
                 vanilla = _read(gen.FIXTURES / fixture).split("\n")
                 for name, *_ in types:
                     with self.subTest(output=label, type=name):
+                        self.assertEqual(_unmod(_type(mod, name)), [line.strip() for line in _type(vanilla, name)])
+            # the Enact button's tooltip: redefined only while it has a summary to show
+            vanilla = _read(gen.FIXTURES / gen.ENACT_FIXTURE).split("\n")
+            for name in gen.ENACT_TYPES:
+                with self.subTest(output=label, type=name):
+                    if label.endswith("False"):
+                        with self.assertRaises(ValueError):
+                            gen.type_span(mod, name)
+                    else:
                         self.assertEqual(_unmod(_type(mod, name)), [line.strip() for line in _type(vanilla, name)])
 
     def test_every_effects_text_is_hidden_for_a_taxation_law(self):
@@ -291,8 +301,9 @@ class FirmsBlockTest(unittest.TestCase):
                                 self.assertIn(level1, around)
                                 side = re.search(r"te_pa_lawtip_(for|against)_sgui", line).group(1)
                                 self.assertIn(unspent[side], around)
-                # level 2's two side gates and two names, and level 1's two names: none with the switch off
-                self.assertEqual(hands, 6 if flag else 0)
+                # level 2's two side gates, two names and two "and N more" gates, and level 1's two names: none
+                # with the switch off
+                self.assertEqual(hands, 8 if flag else 0)
 
     def test_every_line_sits_inside_a_levels_gate(self):
         """Whatever the block prints sits inside level 1's gate or level 2's, so neither level's lines show while
@@ -328,7 +339,8 @@ class FirmsBlockTest(unittest.TestCase):
     def test_level_1_reads_the_politics_sections_figures(self):
         """The law being enacted, its sides open: the counts and money te_pa_pol_* store and the section's own lines
         for its three largest; under a side with no spender yet, level 2's names with the switch on (the law being
-        enacted handed to script), the count alone with it off."""
+        enacted handed to script), the count alone with it off. Its "and N more" reads a stored figure
+        (te_pa_tip_more_<side>), shown with the switch off only under named spenders."""
         widgets = _read(ROOT / "gui" / "te_pa_widgets.gui")
         panel = widgets[widgets.index("type te_pa_politics_panel = "):]
         for flag in self.FLAGS:
@@ -346,6 +358,13 @@ class FirmsBlockTest(unittest.TestCase):
                         # the very lines the Politics section shows
                         self.assertIn(f'text = "te_pa_pol_{side}_{n}"', panel)
                     self.assertIn(f'text = "te_pa_lawtip_enact_{side}"', joined)
+                    # the money given openly, under the count, while there is some
+                    given = [line.strip() for line in level1].index(f'text = "te_pa_lawtip_given_{side}"')
+                    self.assertIn(f"ScriptValue('te_pa_pol_{side}')", level1[given - 1])
+                    more = [line.strip() for line in level1].index(f'text = "te_pa_lawtip_enact_more_{side}"')
+                    self.assertIn(f"ScriptValue('te_pa_tip_more_{side}')", level1[more - 1])
+                    if not flag:
+                        self.assertIn(f"ScriptValue('te_pa_pol_amt_{side}_1')", level1[more - 1])
                     names = f'text = "{gen._names(side)}"'
                     if flag:
                         at = [line.strip() for line in level1].index(names)
@@ -368,12 +387,22 @@ class FirmsBlockTest(unittest.TestCase):
                 self.assertNotIn(needle, off)
         def widgets(any_law):
             return {line for line in gen.firms_block(any_law=any_law) if not line.strip().startswith("###")}
-        self.assertTrue(widgets(False) <= widgets(True))
+        # level 1's "and N more" alone differs: with the switch off it shows only under named spenders
+        self.assertEqual({line.strip() for line in widgets(False) - widgets(True)}, {
+            f"visible = \"[And( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_{side}_1'), "
+            f"'(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tip_more_{side}'), "
+            "'(CFixedPoint)0' ) )]\"" for side in ("for", "against")})
         for flag in self.FLAGS:
             with self.subTest(FIRMS_ANY_LAW=flag), mock.patch.object(gen, "FIRMS_ANY_LAW", flag):
                 self.assertEqual(gen.firms_block(), gen.firms_block(any_law=flag))
-        # outside the block, the two outputs are the same file
-        self.assertEqual(_unmod(self.lines[True]), _unmod(self.lines[False]))
+        # outside the block, the two outputs are the same file, but for the Enact button's tooltip, which the switch
+        # off leaves vanilla's (EnactSummaryTest)
+        on_lines = self.lines[True]
+        for name in gen.ENACT_TYPES:
+            start, end = gen.type_span(on_lines, name)
+            # the type and the blank line before it
+            on_lines = on_lines[:start - 1] + on_lines[end + 1:]
+        self.assertEqual(_unmod(on_lines), _unmod(self.lines[False]))
 
     def test_its_keys_values_and_scripted_guis_exist(self):
         loc = _loc()
@@ -398,23 +427,77 @@ class FirmsBlockTest(unittest.TestCase):
                         self.assertIn("saved_scopes = { te_pa_tip_law }", sguis[name])
 
     def test_the_side_lines(self):
-        """Level 2's lines read the hovered law's counts and the names' line its firm's name and Market Power (the
-        names' order), the label spliced; level 1's the stored counts and money. American, #b-free, no [b]."""
+        """Vanilla's endorsement style (play-test notes U6): the header vanilla's DATA_LAW_MOVEMENT_AND_AGITATORS_TITLE
+        form (#title and a concept link in the loc, no default_format in the GUI), each side a "Label: value" line
+        behind vanilla's @approves! / @disapproves! icon, both levels alike. Level 2's lines read the hovered law's
+        counts and the names' line its firm's name and Market Power (the names' order), the label spliced; level 1's
+        the stored counts, and the money its own line. American, #b-free, no [b]."""
         loc = _loc()
-        for side in ("for", "against"):
+        for side, icon, label in (("for", "@approves!", "Firms in favor:"), ("against", "@disapproves!", "Firms opposed:")):
             with self.subTest(side=side):
                 self.assertIn(f"{gen.FIRMS_LAW}.ScriptValue('te_pa_gen_tip_n_{side}')", loc[f"te_pa_lawtip_{side}"])
                 self.assertIn(f"ScriptValue('te_pa_pol_n_{side}')", loc[f"te_pa_lawtip_enact_{side}"])
-                self.assertIn(f"ScriptValue('te_pa_pol_{side}')", loc[f"te_pa_lawtip_enact_{side}"])
-        name = loc["te_pa_lawtip_name"]
-        self.assertIn("[THIS.GetCompany.GetNameNoFormatting]", name)
-        self.assertIn("$te_pa_aw_power$", name)
-        self.assertIn("THIS.ScriptValue('te_pa_tip_power_points')", name)
-        # the header says what the stances weigh: what the law does to the firms, not only to their sectors
-        self.assertEqual(loc["te_pa_lawtip_header"], "Your firms, by what it does to them:")
+                self.assertIn(f"ScriptValue('te_pa_pol_{side}')", loc[f"te_pa_lawtip_given_{side}"])
+                for key in (f"te_pa_lawtip_{side}", f"te_pa_lawtip_enact_{side}"):
+                    self.assertTrue(loc[key].startswith(f"{icon} {label} #v ["), loc[key])
+                    self.assertNotIn(",", loc[key].split("#v")[0])
+                self.assertTrue(loc[f"te_pa_lawtip_given_{side}"].startswith("Money given openly: @money!#v ["))
+        for key in ("te_pa_lawtip_name", "te_pa_lawtip_lead"):
+            with self.subTest(key=key):
+                self.assertIn("[THIS.GetCompany.GetNameNoFormatting]", loc[key])
+                self.assertIn("$te_pa_aw_power$", loc[key])
+                self.assertIn("THIS.ScriptValue('te_pa_tip_power_points')", loc[key])
+        self.assertTrue(loc["te_pa_lawtip_lead"].startswith("Leading firm: "))
+        self.assertEqual(loc["te_pa_lawtip_header"], "#title [Concept('concept_company','Firms')]:#!")
+        self.assertNotIn('default_format = "#title"', gen._firms_heading())
         for key, value in loc.items():
             if key.startswith("te_pa_lawtip"):
                 self.assertNotIn("[b]", value)
+                self.assertNotIn("...", value)
+
+    def test_and_n_more_is_computed_live(self):
+        """A side longer than its names ends in "and N more": level 2 its live count less the names the walk prints
+        (TIP_NAMED, the sgui's MAX and private_actors_config.LAW_TIP_NAMED), shown only above it; level 1 a stored
+        figure, the count less the spenders named, or less the three level 2 names while none has spent."""
+        sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+        import private_actors_config as cfg  # noqa: E402
+        loc = _loc()
+        self.assertEqual(gen.TIP_NAMED, cfg.LAW_TIP_NAMED)
+        self.assertEqual(gen.FIRMS_NAMED, cfg.LAW_TIP_NAMED)
+        sguis = _sgui_blocks()
+        politics = _read(ROOT / "common" / "script_values" / "te_pa_politics_values.txt")
+        for side in ("for", "against"):
+            with self.subTest(side=side):
+                self.assertIn(f"MAX = {gen.TIP_NAMED} ", sguis[f"te_pa_lawtip_{side}_sgui"])
+                self.assertEqual(
+                    loc[f"te_pa_lawtip_more_{side}"],
+                    f"and #v [Subtract_CFixedPoint( {gen.FIRMS_LAW}.ScriptValue('te_pa_gen_tip_n_{side}'), "
+                    f"'(CFixedPoint){gen.TIP_NAMED}' )|0]#! more")
+                self.assertEqual(loc[f"te_pa_lawtip_enact_more_{side}"],
+                                 f"and #v [Country.MakeScope.ScriptValue('te_pa_tip_more_{side}')|0]#! more")
+                body = politics[politics.index(f"\nte_pa_tip_more_{side} = {{"):]
+                body = body[:body.index("\n}") + 2]
+                self.assertIn(f"value = te_pa_pol_n_{side}", body)
+                self.assertIn(f"else = {{ subtract = {gen.TIP_NAMED} }}", body)
+                self.assertIn("min = 0", body)
+                # stored figures only: no pass over the companies
+                self.assertNotRegex(body, r"(every|any|ordered)_company")
+                block = self.blocks[True][0]
+                at = block.index(f'text = "te_pa_lawtip_more_{side}"')
+                self.assertEqual(block[at - 1], f"visible = \"[GreaterThan_CFixedPoint( {gen.FIRMS_LAW}.ScriptValue("
+                                                f"'te_pa_gen_tip_n_{side}'), '(CFixedPoint){gen.TIP_NAMED}' )]\"")
+
+    def test_it_does_not_repeat_the_laws_effects(self):
+        """Since #2342 several laws carry modifier lines on firms' secrets and cartels (country_firm_secret_exposure_add,
+        country_captured_regulator_exposure_add, country_cartel_ceiling_add), which the law's own effects text prints.
+        The firms' lines say who stands where and what they have given, never what the law does to secrets or
+        cartels, so the two never say the same thing twice."""
+        loc = _loc()
+        for key, value in loc.items():
+            if key.startswith("te_pa_lawtip"):
+                with self.subTest(key=key):
+                    for word in ("secret", "exposure", "expos", "ceiling", "cartel", "regulator"):
+                        self.assertNotIn(word, value.lower())
 
     def test_the_politics_sections_counts_agree_with_their_noun(self):
         """The Politics section's side lines say "1 firm", not "1 firms": the noun picked by the count, from two
@@ -428,6 +511,102 @@ class FirmsBlockTest(unittest.TestCase):
                 self.assertIn(f"[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('{count}'), "
                               "'(CFixedPoint)1' ), 'te_pa_word_firm', 'te_pa_word_firms' )]", loc[key])
                 self.assertNotRegex(loc[key], r"#! firms\b")
+
+
+def _enact_blocks(lines):
+    """Each `### MOD: Private Actors enact summary` block's lines, stripped, markers included."""
+    out, current = [], None
+    for line in lines:
+        if line.strip().startswith(gen.ENACT_OPEN):
+            current = []
+        if current is not None:
+            current.append(line.strip())
+            if line.strip() == gen.MOD_CLOSE:
+                out.append(current)
+                current = None
+    return out
+
+
+class EnactSummaryTest(unittest.TestCase):
+    """The Enact button's summary (play-test notes U6; the generator's docstring, its third change): vanilla's
+    RegularTooltip_LawEnactment ends, after its movements, with how many of the player's firms stand for and against
+    the law and the one with the most Market Power on each side; the detail is the law's own tooltip. The same cheap
+    gates as the law tooltip's block, outermost; with FIRMS_ANY_LAW off nothing is redefined."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = _read(gen.OUT).split("\n")
+        cls.blocks = _enact_blocks(cls.lines)
+
+    def test_it_ends_the_enact_buttons_tooltip(self):
+        self.assertEqual(gen.ENACT_TYPES, ("RegularTooltip_LawEnactment",))
+        self.assertEqual(len(self.blocks), 1)
+        start, end = gen.type_span(self.lines, "RegularTooltip_LawEnactment")
+        body = [line.strip() for line in self.lines[start:end + 1]]
+        opened = body.index(next(line for line in body if line.startswith(gen.ENACT_OPEN)))
+        closed = next(i for i in range(opened, len(body)) if body[i] == gen.MOD_CLOSE)
+        # after vanilla's movements, then the blockoverride's and the type's closing braces
+        self.assertIn("Law.GetAffectedMovementsFromStartEnact", "\n".join(body[:opened]))
+        self.assertEqual(body[closed + 1:], ["}", "}"])
+        # the firms block of the law tooltip is not here, nor this summary there
+        self.assertNotIn(gen.FIRMS_OPEN, "\n".join(body))
+        start, end = gen.type_span(self.lines, "FancyTooltip_Law")
+        self.assertNotIn(gen.ENACT_OPEN, "\n".join(self.lines[start:end + 1]))
+
+    def test_the_cheap_gates_come_first(self):
+        block = self.blocks[0]
+        gates = [line for line in block if line.startswith('visible = "')]
+        self.assertEqual(gates[:3], [
+            'visible = "[Law.GetCountry.IsLocalPlayer]"',
+            f'visible = "[{gen.FIRMS_RULE}]"',
+            f"visible = \"[GreaterThan_CFixedPoint( {gen.FIRMS_LAW}.ScriptValue('te_pa_gen_tip_shown'), '(CFixedPoint)0' )]\""])
+        self.assertEqual(gates[3:], [
+            f"visible = \"[GreaterThan_CFixedPoint( {gen.FIRMS_LAW}.ScriptValue('te_pa_gen_tip_n_{side}'), '(CFixedPoint)0' )]\""
+            for side in ("for", "against")])
+        # everything printed, the blank line included, sits inside all three gates
+        for line, around in zip(block, _containers(block)):
+            if line.startswith(("custom_tooltip_", "text = ")):
+                with self.subTest(line=line):
+                    self.assertEqual(around[:3], gates[:3])
+
+    def test_two_lines_a_side(self):
+        """A side's count (the law tooltip's own level-2 line) and its leading firm (te_pa_lawtip_lead_<side>_sgui,
+        the same walk with MAX = 1), nothing else: no money, no stored figure, no Country."""
+        block = self.blocks[0]
+        texts = [line for line in block if line.startswith("text = ")]
+        self.assertEqual(texts, [t for side in ("for", "against") for t in (
+            f'text = "te_pa_lawtip_{side}"', f'text = "{gen._names(side, "te_pa_lawtip_lead_{side}_sgui")}"')])
+        self.assertEqual(block.count("custom_tooltip_newline = {}"), 1)
+        joined = "\n".join(block)
+        self.assertNotIn("Country.MakeScope", joined)
+        self.assertNotIn("te_pa_pol_", joined)
+        self.assertNotIn("datacontext", joined)
+        kinds = {line.split(" = {")[0] for line in block if line.endswith("= {")}
+        self.assertEqual(kinds, {"flowcontainer", "custom_tooltip_textbox"})
+        for i, line in enumerate(block):
+            if line == "flowcontainer = {":
+                with self.subTest(at=i):
+                    self.assertIn("ignoreinvisible = yes", _children(block, i))
+
+    def test_its_keys_and_scripted_guis_exist(self):
+        loc = _loc()
+        sguis = _sgui_blocks()
+        joined = "\n".join(self.blocks[0])
+        for key in re.findall(r'text = "(\w+)"', joined):
+            with self.subTest(key=key):
+                self.assertTrue(loc.get(key), key)
+        for name in set(re.findall(r"GetScriptedGui\('(te_pa_lawtip_\w+_sgui)'\)", joined)):
+            with self.subTest(sgui=name):
+                self.assertIn("saved_scopes = { te_pa_tip_law }", sguis[name])
+                self.assertIn("MAX = 1 LINE = te_pa_lawtip_lead", sguis[name])
+
+    def test_the_switch_off_leaves_vanilla_alone(self):
+        off = _generated(False)
+        self.assertEqual(_enact_blocks(off), [])
+        with self.assertRaises(ValueError):
+            gen.type_span(off, "RegularTooltip_LawEnactment")
+        with mock.patch.object(gen, "FIRMS_ANY_LAW", False):
+            self.assertEqual(gen.enact_block(), [])
 
 
 class DriftTest(unittest.TestCase):
@@ -466,6 +645,14 @@ class DriftTest(unittest.TestCase):
     def test_a_missing_type_raises(self):
         self.assertIn("FancyTooltip_LawWithCountryContext",
                       self._raises("\ttype FancyTooltip_LawWithCountryContext = ", "\ttype Renamed = "))
+
+    def test_a_moved_enact_tooltip_raises(self):
+        start = self.tooltips.index("\ttype RegularTooltip_LawEnactment = ")
+        old = self.tooltips[start:self.tooltips.index('blockoverride "tooltip_content_after" {', start) + 41]
+        self.assertIn("RegularTooltip_LawEnactment",
+                      self._raises(old, old.replace('blockoverride "tooltip_content_after" {', 'blockoverride "x" {')))
+        self.assertIn("RegularTooltip_LawEnactment",
+                      self._raises("\ttype RegularTooltip_LawEnactment = ", "\ttype Renamed = "))
 
 
 if __name__ == "__main__":
