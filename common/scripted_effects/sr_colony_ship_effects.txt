@@ -762,7 +762,7 @@ sr_fl_cf_found_by_hand = {
 			sr_fl_$N$_colony_stage_value >= $STAGE$
 			NOT = { sr_fl_$N$_enemy_here = yes }
 		}
-		sr_fl_cf_found_refund = { N = $N$ KEY = $KEY$ INDEX = $INDEX$ }
+		sr_fl_cf_found_refund = { N = $N$ KEY = $KEY$ }
 		set_local_variable = { name = sr_cf_diverted_noted value = yes }
 		sr_fl_cf_found_site = { N = $N$ KEY = $KEY$ INDEX = $INDEX$ }
 		change_variable = { name = sr_progress_solar_colonization add = local_var:sr_cf_refund }
