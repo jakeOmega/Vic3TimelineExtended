@@ -119,7 +119,7 @@ class FiguresMatchTheScript(unittest.TestCase):
 
     def test_orbital_yard(self):
         self.assertSays("sr_mod_queue_yard_tt",
-                        f"#v {_num(_value(MODULE_VALUES, 'sr_mod_yard_points'))}#! more Module Fabrication points",
+                        f"adds #v {_num(_value(MODULE_VALUES, 'sr_mod_yard_points'))}#! Module Fabrication points a month",
                         f"#v {_num(_value(MODULE_VALUES, 'sr_mod_yard_ships'))}#! fleet strength a month to Space Command",
                         "[concept_sr_yard_reach]")
 
@@ -157,7 +157,7 @@ class FiguresMatchTheScript(unittest.TestCase):
 
     def test_spaceport(self):
         self.assertSays("sr_mod_queue_port_tt",
-                        f"repair #v {_pct(_value(FLEET_VALUES, 'sr_fl_repair_port_level'))}#! of their damage a month a level",
+                        f"each level repairs #v {_pct(_value(FLEET_VALUES, 'sr_fl_repair_port_level'))}#! of their damage a month",
                         f"comes back at #v {_num(_value(FLEET_VALUES, 'sr_integrity_regain_port'))}#! a month "
                         f"instead of #v {_num(_value(FLEET_VALUES, 'sr_integrity_regain'))}#!")
 
