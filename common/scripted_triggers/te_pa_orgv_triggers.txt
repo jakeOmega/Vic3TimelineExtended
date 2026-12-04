@@ -86,15 +86,6 @@ te_pa_orgv_tgt_strike = {
 	te_pa_orgv_tgt_town = yes
 	var:te_pa_seat ?= { owner ?= scope:te_pa_home }
 }
-# Law scope: a labor law, in one of the four groups the firms' labor pick reads (LABOR_LAW_GROUPS, Task 6).
-te_pa_orgv_labor_law = {
-	OR = {
-		is_same_law_group_as = law_type:law_no_workers_rights
-		is_same_law_group_as = law_type:law_child_labor_allowed
-		is_same_law_group_as = law_type:law_right_to_associate
-		is_same_law_group_as = law_type:law_pro_labor_ministry_of_labor
-	}
-}
 
 # ---------------------------------------------------------------------------
 # Each verb, open at its turn (te_pa_orgv_act: the goal's ordered list takes the first that passes)

@@ -16,7 +16,9 @@ What is pinned here:
   the two self-checks with their play-test rows;
 - secret money names no firm until exposed (the side's sums, its ranking, the row's total and the settlement's lines
   count the open part), its exposure taints the foundation and takes back from each group what it was given, and
-  Donation Limits caps a firm's open money a year; the teardown drops a campaign's records and its wagers (review B).
+  Donation Limits caps a firm's open money a year; the teardown drops a campaign's records and its wagers (review B);
+- a firm page's Political Ties (playtest notes U1) is written by the row sync for a firm alone, changes nothing but the
+  row, ranks the groups by the firm's open money, and names a wager only where the spend that placed it was open.
 
 Run: .venv/bin/python -m pytest test_private_actors_politics.py -q
 """
@@ -402,6 +404,82 @@ class SecretMoneyTest(unittest.TestCase):
         self.assertEqual(callers("te_pa_politics_turn"), {"te_pa_turn"})
 
 
+class TiesTest(unittest.TestCase):
+    """Playtest notes U1 (2026-12-03, the owner: "The Politics box shows support by company, but a company has no
+    display of support for IGs"): a firm page's Political Ties, display only, from figures the module keeps; secret
+    money in none of them (§ 4.6)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.row = block(POLITICS_EFFECTS, "te_pa_ties_row")
+        cls.slot = block(POLITICS_EFFECTS, "te_pa_ties_slot")
+        cls.mark = block(POLITICS_EFFECTS, "te_pa_ties_mark")
+
+    def test_the_row_sync_writes_it_for_a_firm_and_the_group_for_an_organization(self):
+        sync = text("common/scripted_effects/te_pa_core_effects.txt")
+        sync = sync[sync.index("\nte_pa_row_sync = {"):]
+        sync = sync[:sync.index("\n}")]
+        firm_at = sync.index("limit = { te_pa_is_ma = no }")
+        movement_at = sync.index("\telse = {", firm_at)
+        self.assertEqual(sync.count("te_pa_ties_row = yes"), 1)
+        self.assertTrue(firm_at < sync.index("te_pa_ties_row = yes") < movement_at)
+        self.assertGreater(sync.index("FROM = te_pa_ma_ig TO = te_pa_r_ma_ig"), movement_at)
+
+    def test_display_only(self):
+        # it writes the row and nothing else: no figure of the firm's or its country's changes
+        for name, body in (("row", self.row), ("slot", self.slot), ("mark", self.mark)):
+            with self.subTest(part=name):
+                self.assertNotIn("change_variable", body)
+                for var in re.findall(r"set_variable = \{ name = (\w+)", body):
+                    self.assertTrue(var.startswith("te_pa_r_"), var)
+
+    def test_the_groups_largest_first_from_the_open_money(self):
+        for k in (1, 2, 3):
+            self.assertIn(f"te_pa_ties_slot = {{ K = {k} POS = {k - 1} }}", self.row)
+        self.assertIn("count >= $K$", self.slot)
+        self.assertIn("order_by = te_pa_gen_tie_pu", self.slot)
+        self.assertIn("check_range_bounds = no", self.slot)
+        values = parse(gen.VALUES_OUT)
+        for name, holder, prefix in (("te_pa_gen_tie_pu", "scope:te_pa_tie_firm", "te_pa_pu_"),
+                                     ("te_pa_gen_tie_pat", "owner", "te_pa_pat_"),
+                                     ("te_pa_gen_tie_pm", "owner", "te_pa_pm_")):
+            with self.subTest(value=name):
+                read = {v for k, v in walk(values[name][1]) if k == "value" and isinstance(v, str) and "var:" in v}
+                self.assertEqual(read, {f"{holder}.var:{prefix}{ig}" for ig in plan().igs})
+        # the share is of the group's whole total, so the parts named never add up to the secret money
+        share = block(POLITICS_VALUES, "te_pa_tie_share")
+        self.assertIn("value = te_pa_gen_tie_pu", share)
+        self.assertIn("divide = te_pa_gen_tie_pat", share)
+        self.assertIn("multiply = te_pa_gen_patronage_cap", block(POLITICS_VALUES, "te_pa_tie_strength"))
+        part = block(POLITICS_VALUES, "te_pa_tie_part")
+        self.assertIn("value = te_pa_tie_share", part)
+        self.assertIn("multiply = te_pa_tie_strength", part)
+
+    def test_secret_money_stays_out(self):
+        values = text(gen.VALUES_OUT)
+        tie = values[values.index("\nte_pa_gen_tie_pu = {"):]
+        tie = tie[:tie.index("\n}")]
+        for body in (self.row, self.slot, self.mark, tie):
+            for secret in ("te_pa_cms_", "te_pa_cm_secret", "te_pa_cm_hidden"):
+                self.assertNotIn(secret, body)
+        # the wager is named only where the spend that placed it was open in part
+        place = block(POLITICS_EFFECTS, "te_pa_bet_place")
+        seen = place[place.index("var:te_pa_cm_open > 0"):]
+        self.assertIn("set_variable = { name = te_pa_bet_seen value = 1 }", seen[:200])
+        self.assertLess(place.index("te_pa_drop = { VAR = te_pa_bet_seen }"), place.index("var:te_pa_cm_open > 0"))
+        self.assertIn("var:te_pa_bet_seen ?= 1", self.row)
+        # it goes wherever the wager goes
+        effects = text(POLITICS_EFFECTS)
+        self.assertEqual(effects.count("te_pa_drop = { VAR = te_pa_bet_form }"),
+                         effects.count("te_pa_drop = { VAR = te_pa_bet_seen }") - 1)
+
+    def test_the_reason_is_the_last_spends_part(self):
+        for p in ("a", "b", "c"):
+            self.assertIn(f"te_pa_ties_mark = {{ K = $K$ P = {p} }}", self.slot)
+        self.assertIn("te_pa_gen_ig_n = scope:te_pa_sync_firm.var:te_pa_cmx_$P$", self.mark)
+        self.assertIn("value = scope:te_pa_sync_firm.var:te_pa_cmx_why_$P$", self.mark)
+
+
 class TeardownTest(unittest.TestCase):
     def test_the_rule_off_mid_campaign_leaves_no_campaign_behind(self):
         # B6: the campaign's records and the firms' wagers on it go with the election awaiting settlement
@@ -616,23 +694,31 @@ class LawTooltipTest(unittest.TestCase):
             with self.subTest(side=side):
                 self.assertEqual(body.count("ordered_company = {"), len(self.ladder(body)))
                 self.assertEqual(body.count("order_by = te_pa_v_power"), len(self.ladder(body)))
-                self.assertEqual(body.count(f"max = {gen.cfg.LAW_TIP_NAMED}"), len(self.ladder(body)))
-                self.assertEqual(body.count("custom_tooltip_no_bullet = te_pa_lawtip_name"), len(self.ladder(body)))
+                # how many and which line are the caller's: the law tooltip's names and the Enact button's leading
+                # firm (play-test notes U6) walk the same ladder
+                self.assertEqual(body.count("max = $MAX$"), len(self.ladder(body)))
+                self.assertEqual(body.count("custom_tooltip_no_bullet = $LINE$"), len(self.ladder(body)))
                 self.assertIn(f"te_pa_gen_stance_law_interventionism {test} }}", body)
                 self.assertIn(f"te_pa_gen_side_law_laissez_faire {test} }}", body)
                 self.assertNotIn("set_variable", body)
         self.assertEqual(gen.cfg.LAW_TIP_NAMED, 3)
 
     def test_the_scripted_guis_only_print(self):
+        """The law tooltip's names (LAW_TIP_NAMED of them, te_pa_lawtip_name) and the Enact button's leading firm
+        (one, te_pa_lawtip_lead; play-test notes U6) are the one walk, called with its count and its line."""
         sguis = text("common/scripted_guis/te_pa_sguis.txt")
         for side in ("for", "against"):
-            body = block("common/scripted_guis/te_pa_sguis.txt", f"te_pa_lawtip_{side}_sgui")
-            with self.subTest(side=side):
-                self.assertIn("saved_scopes = { te_pa_tip_law }", body)
-                self.assertIn("is_valid = { always = no }", body)
-                self.assertIn("ai_is_valid = { always = no }", body)
-                self.assertIn(f"effect = {{ te_pa_gen_tip_names_{side} = yes }}", body)
-        self.assertEqual(callers("te_pa_gen_tip_names_for"), {"te_pa_lawtip_for_sgui"})
+            for name, count, line in ((f"te_pa_lawtip_{side}_sgui", gen.cfg.LAW_TIP_NAMED, "te_pa_lawtip_name"),
+                                      (f"te_pa_lawtip_lead_{side}_sgui", 1, "te_pa_lawtip_lead")):
+                body = block("common/scripted_guis/te_pa_sguis.txt", name)
+                with self.subTest(sgui=name):
+                    self.assertIn("saved_scopes = { te_pa_tip_law }", body)
+                    self.assertIn("is_valid = { always = no }", body)
+                    self.assertIn("ai_is_valid = { always = no }", body)
+                    self.assertIn(f"effect = {{ te_pa_gen_tip_names_{side} = {{ MAX = {count} LINE = {line} }} }}", body)
+            with self.subTest(callers=side):
+                self.assertEqual(callers(f"te_pa_gen_tip_names_{side}"),
+                                 {f"te_pa_lawtip_{side}_sgui", f"te_pa_lawtip_lead_{side}_sgui"})
         self.assertIn("ExecuteTooltip", sguis)
 
     def test_the_first_levels_gate_reads_the_open_sides(self):

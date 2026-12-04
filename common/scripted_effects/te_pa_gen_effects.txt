@@ -90640,9 +90640,10 @@ te_pa_gen_pol_view_rebuild = {
 # exists-on-a-link form): a scope that arrives as something other than a law stops there, at most one error.log line
 # an evaluation (play-test item 273) where each rung would log one.
 
-# Scope: a country, with scope:te_pa_tip_law a law of it (te_pa_lawtip_for_sgui, read only through
-# ExecuteTooltip, so it changes nothing): a line (te_pa_lawtip_name) for each of the 3 of
-# its firms with the most Market Power that stand for it, the most first.
+# Scope: a country, with scope:te_pa_tip_law a law of it (te_pa_lawtip_for_sgui and
+# te_pa_lawtip_lead_for_sgui, read only through ExecuteTooltip, so it changes nothing): a $LINE$ line
+# for each of the $MAX$ of its firms with the most Market Power that stand for it, the most first (the
+# law tooltip's 3 te_pa_lawtip_name lines; the Enact button's one te_pa_lawtip_lead).
 te_pa_gen_tip_names_for = {
 	if = {
 		limit = { exists = scope:te_pa_tip_law exists = scope:te_pa_tip_law.type }
@@ -90651,9 +90652,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_traditionalism > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90661,9 +90662,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_interventionism > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90671,9 +90672,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_agrarianism > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90681,9 +90682,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_industry_banned > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90691,9 +90692,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_extraction_economy > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90701,9 +90702,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90711,9 +90712,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_cooperative_ownership > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90721,9 +90722,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_command_economy > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90731,9 +90732,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_no_workers_rights > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90741,9 +90742,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_regulatory_bodies > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90751,9 +90752,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_worker_protections > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90761,9 +90762,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_child_labor_allowed > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90771,9 +90772,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_compulsory_primary_school > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90781,9 +90782,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_guild_system > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90791,9 +90792,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_combination_acts > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90801,9 +90802,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_anti_strike_laws > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90811,9 +90812,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_right_to_associate > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90821,9 +90822,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_corporatized_unions > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90831,9 +90832,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_factory_councils > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90841,9 +90842,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_pro_labor_ministry_of_labor > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90851,9 +90852,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_pro_capital_ministry_of_labor > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90861,9 +90862,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_guilds_chartered_monopolies > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90871,9 +90872,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_freedom_of_contract > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90881,9 +90882,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_trust_busting > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90891,9 +90892,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_regulated_utilities > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90901,9 +90902,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_dirigisme > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90911,9 +90912,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_command_cooperative_economy > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90921,9 +90922,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_fossil_expansion_moratorium > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90931,9 +90932,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_managed_fossil_phaseout > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90941,9 +90942,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_unrestricted_automation > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90951,9 +90952,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_robot_tax > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90961,9 +90962,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_human_labor_quotas > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90971,9 +90972,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_automation_dividend > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90981,9 +90982,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_no_ip_protection > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -90991,9 +90992,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_creative_commons > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91001,9 +91002,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_traditional_ip_protection > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91011,9 +91012,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_strict_ip_protection > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91021,9 +91022,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_open_source_innovation > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91031,9 +91032,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_state_intellectual_property > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91041,9 +91042,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_unregulated_banking > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91051,9 +91052,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_free_mutual_banking > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91061,9 +91062,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_universal_banking_light_prudence > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91071,9 +91072,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_prudential_narrow_banking > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91081,9 +91082,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_directed_credit_development_banks > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91091,9 +91092,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_state_owned_banking > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91101,9 +91102,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_unregulated_donations > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91111,9 +91112,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_donation_limits > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91121,9 +91122,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_publicly_funded_elections > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91131,9 +91132,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_free_trade > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91141,9 +91142,9 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_protectionism > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91151,17 +91152,18 @@ te_pa_gen_tip_names_for = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_mercantilism > 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 	}
 }
 
-# Scope: a country, with scope:te_pa_tip_law a law of it (te_pa_lawtip_against_sgui, read only through
-# ExecuteTooltip, so it changes nothing): a line (te_pa_lawtip_name) for each of the 3 of
-# its firms with the most Market Power that stand against it, the most first.
+# Scope: a country, with scope:te_pa_tip_law a law of it (te_pa_lawtip_against_sgui and
+# te_pa_lawtip_lead_against_sgui, read only through ExecuteTooltip, so it changes nothing): a $LINE$ line
+# for each of the $MAX$ of its firms with the most Market Power that stand against it, the most first (the
+# law tooltip's 3 te_pa_lawtip_name lines; the Enact button's one te_pa_lawtip_lead).
 te_pa_gen_tip_names_against = {
 	if = {
 		limit = { exists = scope:te_pa_tip_law exists = scope:te_pa_tip_law.type }
@@ -91170,9 +91172,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_traditionalism < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91180,9 +91182,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_interventionism < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91190,9 +91192,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_agrarianism < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91200,9 +91202,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_industry_banned < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91210,9 +91212,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_extraction_economy < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91220,9 +91222,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91230,9 +91232,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_cooperative_ownership < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91240,9 +91242,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_command_economy < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91250,9 +91252,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_no_workers_rights < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91260,9 +91262,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_regulatory_bodies < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91270,9 +91272,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_worker_protections < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91280,9 +91282,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_child_labor_allowed < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91290,9 +91292,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_compulsory_primary_school < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91300,9 +91302,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_guild_system < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91310,9 +91312,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_combination_acts < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91320,9 +91322,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_anti_strike_laws < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91330,9 +91332,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_right_to_associate < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91340,9 +91342,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_corporatized_unions < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91350,9 +91352,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_factory_councils < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91360,9 +91362,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_pro_labor_ministry_of_labor < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91370,9 +91372,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_pro_capital_ministry_of_labor < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91380,9 +91382,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_guilds_chartered_monopolies < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91390,9 +91392,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_freedom_of_contract < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91400,9 +91402,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_trust_busting < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91410,9 +91412,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_regulated_utilities < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91420,9 +91422,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_dirigisme < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91430,9 +91432,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_side_law_command_cooperative_economy < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91440,9 +91442,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_fossil_expansion_moratorium < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91450,9 +91452,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_managed_fossil_phaseout < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91460,9 +91462,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_unrestricted_automation < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91470,9 +91472,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_robot_tax < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91480,9 +91482,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_human_labor_quotas < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91490,9 +91492,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_automation_dividend < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91500,9 +91502,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_no_ip_protection < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91510,9 +91512,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_creative_commons < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91520,9 +91522,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_traditional_ip_protection < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91530,9 +91532,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_strict_ip_protection < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91540,9 +91542,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_open_source_innovation < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91550,9 +91552,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_state_intellectual_property < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91560,9 +91562,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_unregulated_banking < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91570,9 +91572,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_free_mutual_banking < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91580,9 +91582,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_universal_banking_light_prudence < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91590,9 +91592,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_prudential_narrow_banking < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91600,9 +91602,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_directed_credit_development_banks < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91610,9 +91612,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_state_owned_banking < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91620,9 +91622,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_unregulated_donations < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91630,9 +91632,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_donation_limits < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91640,9 +91642,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_publicly_funded_elections < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91650,9 +91652,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_free_trade < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91660,9 +91662,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_protectionism < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 		else_if = {
@@ -91670,9 +91672,9 @@ te_pa_gen_tip_names_against = {
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_mercantilism < 0 }
 				order_by = te_pa_v_power
-				max = 3
+				max = $MAX$
 				check_range_bounds = no
-				custom_tooltip_no_bullet = te_pa_lawtip_name
+				custom_tooltip_no_bullet = $LINE$
 			}
 		}
 	}
@@ -123235,6 +123237,8 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_org_parallel_until_$MV$ } remove_variable = te_pa_mam_org_parallel_until_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_parallel_at } } set_variable = { name = te_pa_mam_org_parallel_at_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_parallel_at } }
 		else_if = { limit = { has_variable = te_pa_mam_org_parallel_at_$MV$ } remove_variable = te_pa_mam_org_parallel_at_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_ord_exempt } } set_variable = { name = te_pa_mam_ord_exempt_$MV$ value = scope:te_pa_mam_actor.var:te_pa_ord_exempt } }
+		else_if = { limit = { has_variable = te_pa_mam_ord_exempt_$MV$ } remove_variable = te_pa_mam_ord_exempt_$MV$ }
 		set_variable = { name = te_pa_mam_month_$MV$ value = te_history_month_index }
 	}
 }
@@ -123605,6 +123609,8 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_org_parallel_until } remove_variable = te_pa_org_parallel_until }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_parallel_at_$MV$ } } set_variable = { name = te_pa_org_parallel_at value = scope:te_pa_home.var:te_pa_mam_org_parallel_at_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_parallel_at } remove_variable = te_pa_org_parallel_at }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_ord_exempt_$MV$ } } set_variable = { name = te_pa_ord_exempt value = scope:te_pa_home.var:te_pa_mam_ord_exempt_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_ord_exempt } remove_variable = te_pa_ord_exempt }
 	scope:te_pa_home = {
 		if = { limit = { has_variable = te_pa_mam_month_$MV$ } set_variable = { name = te_pa_ma_gap value = { value = te_history_month_index subtract = var:te_pa_mam_month_$MV$ min = 0 } } }
 		if = {
@@ -123814,6 +123820,7 @@ te_pa_gen_ma_mirror_drop = {
 	if = { limit = { has_variable = te_pa_mam_org_disobey_month_$MV$ } remove_variable = te_pa_mam_org_disobey_month_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_parallel_until_$MV$ } remove_variable = te_pa_mam_org_parallel_until_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_parallel_at_$MV$ } remove_variable = te_pa_mam_org_parallel_at_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_ord_exempt_$MV$ } remove_variable = te_pa_mam_ord_exempt_$MV$ }
 	if = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_month_$MV$ } remove_variable = te_pa_mam_month_$MV$ }
 }
@@ -124190,6 +124197,8 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_org_parallel_until_$MV$ } remove_variable = te_pa_mam_org_parallel_until_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_parallel_at_$MV$ } } set_variable = { name = te_pa_mam_org_parallel_at_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_parallel_at_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_parallel_at_$MV$ } remove_variable = te_pa_mam_org_parallel_at_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_ord_exempt_$MV$ } } set_variable = { name = te_pa_mam_ord_exempt_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ord_exempt_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_ord_exempt_$MV$ } remove_variable = te_pa_mam_ord_exempt_$MV$ }
 		set_variable = { name = te_pa_mam_month_$MV$ value = scope:te_cw_loser.var:te_pa_mam_month_$MV$ }
 		if = {
 			limit = {

@@ -480,6 +480,9 @@ def env_of(r: dict) -> dict:
            "te_pa_gen_org_voice_ideo": r["voice"], "te_pa_org_activism_value": r["activism"],
            "te_pa_ma_support_value": r["support"], "is_being_suppressed": r["suppressed"],
            "te_pa_org_harsh_towns": r["towns"], "exists:most_desired_law": r["demand"],
+           # the follow-up of 2026-12-04: the demand term and the shut-out test read whether it asks for anything
+           # (te_pa_org_content: no Demand after its turn, else no most desired law), the reading's "demand"
+           "te_pa_org_content": not r["demand"],
            "owner.enacting_any_law": False, "law_enactment_stance": False,
            "var:te_pa_bold_t": r["bold"], "var:te_pa_force": r["force"], "var:te_pa_griev": r["griev"],
            "var:te_pa_ig_gov": 1 if r["gov"] else 0, "var:te_pa_ig_marginal": 1 if r["marginal"] else 0,
@@ -602,7 +605,7 @@ class MilitancyTest(unittest.TestCase):
         self.assertIn("OR = { NOT = { has_variable = te_pa_org_shut_since } te_pa_org_not_shut = yes } } "
                       "set_variable = { name = te_pa_org_shut_since value = te_history_month_index }", shut)
         not_shut = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_not_shut"))
-        for reads in ("var:te_pa_ig_gov ?= 1", "NOT = { exists = most_desired_law }"):
+        for reads in ("var:te_pa_ig_gov ?= 1", "te_pa_org_content = yes"):
             self.assertIn(reads, not_shut)
         # The owner's "fail to get laws passed they want": a law in enactment, which may yet fail, resets nothing (the
         # review of A2a); a law its movement stands for resets the stamp when it passes (on_law_activated, ROOT the
