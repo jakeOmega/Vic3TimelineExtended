@@ -25,6 +25,7 @@ import gen_solar_sites as gss  # noqa: E402
 import gen_space_fleets as gsf  # noqa: E402
 
 FLEET_EFFECTS = ROOT / "common/scripted_effects/sr_fleet_effects.txt"
+SHIP_EFFECTS = ROOT / "common/scripted_effects/sr_colony_ship_effects.txt"
 COMBAT_EFFECTS = ROOT / "common/scripted_effects/sr_fleet_combat_effects.txt"
 COLONY_SHIP_EFFECTS = ROOT / "common/scripted_effects/sr_colony_ship_effects.txt"
 FLEET_VALUES = ROOT / "common/script_values/sr_fleet_values.txt"
@@ -235,7 +236,9 @@ class FullColoniesGateTest(unittest.TestCase):
         # 23 with Engage / Avoid (sr_fleet_avoid_sgui, 2026-11-25 design § 2.9); 24 with the
         # stances in its place, the card's step and the page's four (sr_fleet_stance_sgui,
         # sr_fleet_set_stance_sgui, § 5.1); 25 with Pursue (sr_fleet_pursue_sgui, § 6)
-        self.assertEqual(len(names), 25)
+        # 28 with colony ships' Dispatch and Found (sr_cf_dispatch_mode_sgui,
+        # sr_fleet_found_sgui, sr_fleet_found_on_sgui; colony ships Stage 3)
+        self.assertEqual(len(names), 28)
         for name in names:
             with self.subTest(sgui=name):
                 self.assertIn("sr_colonies_full_enabled = yes", _block(sguis, name))
@@ -1850,7 +1853,10 @@ class EarthBlockadeTest(unittest.TestCase):
 
     def test_every_departure_reads_the_one_test(self):
         launch = _block(_strip(_raw(COLONY_FLEET_EFFECTS)), "sr_cf_launch_month")
-        self.assertRegex(launch, r"^\s*if = \{\s*limit = \{ sr_launches_barred = yes \}\s*sr_launch_note_held = yes")
+        # after the AI drops By Hand, which it never uses (colony ships Stage 3, § 5)
+        self.assertRegex(launch, r"^\s*if = \{\s*limit = \{\s*is_ai = yes\s*has_variable = sr_cf_by_hand\s*\}\s*"
+                                 r"remove_variable = sr_cf_by_hand\s*\}\s*"
+                                 r"if = \{\s*limit = \{ sr_launches_barred = yes \}\s*sr_launch_note_held = yes")
         step = _block(_strip(_raw(MODULE_EFFECTS)), "sr_ms_step_slot")
         self.assertRegex(step, r"limit = \{ NOT = \{ sr_launches_barred = yes \} \}\s*sr_ms_departure_by_index = yes")
         self.assertEqual(step.count("sr_ms_departure_by_index"), 1)
@@ -3274,17 +3280,24 @@ class TransferTest(unittest.TestCase):
         texts = re.findall(r"text = (\w+)\s*([^\n]*\n[^\n]*)", valid)
         self.assertEqual([t for t, _ in texts],
                          ["sr_fl_not_at_location_tt", "sr_fl_xf_moves_tt", "sr_fl_xf_free_slot_tt", "sr_fl_xf_new_min_tt",
-                          "sr_fl_xf_keeps_tt", "sr_fl_xf_partner_here_tt", "sr_fl_xf_keeps_or_all_tt", "sr_fl_xf_room_tt"])
+                          "sr_fl_xf_keeps_tt", "sr_fl_xf_partner_here_tt", "sr_fl_xf_keeps_or_all_tt",
+                          # colony ships (Stage 3): their stage, and an escort left too weak
+                          "sr_fl_xf_stage_tt", "sr_fl_xf_there_ok_tt", "sr_fl_xf_room_tt"])
         self.assertRegex(valid, r"trigger_if = \{\s*limit = \{ sr_det_to_value = 0 \}")
-        for test in ("xf_moves", "xf_new_min", "xf_keeps", "xf_partner_here", "xf_keeps_or_all", "xf_room"):
+        for test in ("xf_moves", "xf_new_min", "xf_keeps", "xf_partner_here", "xf_keeps_or_all", "xf_stage_ok",
+                     "xf_there_ok", "xf_room"):
             self.assertIn(f"sr_fl_op_check = {{ TEST = {test} }}", valid)
         effect = _block(_block(self.sguis, "sr_fleet_transfer_sgui").replace("\n\t", "\n"), "effect")
         self.assertRegex(effect, r"custom_tooltip = sr_fl_xf_transfer_tt\s*hidden_effect = \{\s*sr_fl_by_op = \{ DO = transfer \}")
         n = 4
         t = self.triggers
-        self.assertIn(f"sr_fl_{n}_xf_keeps = {{ sr_fl_{n}_xf_left >= sr_fl_minimum_strength }}", t)
+        # A new fleet: the minimum strength stays and goes, or none of it with colony
+        # ships (a fleet of them alone; colony ships Stage 3).
+        self.assertIn(f"sr_fl_{n}_xf_keeps = {{ OR = {{ sr_fl_{n}_xf_left >= sr_fl_minimum_strength "
+                      f"AND = {{ sr_fl_{n}_xf_left <= 0 sr_fl_{n}_xf_stay_colony >= 1 }} }} }}", t)
         self.assertIn(f"sr_fl_{n}_xf_keeps_or_all = {{ OR = {{ sr_fl_{n}_xf_left >= sr_fl_minimum_strength sr_fl_{n}_xf_left <= 0 }} }}", t)
-        self.assertIn(f"sr_fl_{n}_xf_new_min = {{ sr_fl_{n}_xf_strength >= sr_fl_minimum_strength }}", t)
+        self.assertIn(f"sr_fl_{n}_xf_new_min = {{ OR = {{ sr_fl_{n}_xf_strength >= sr_fl_minimum_strength "
+                      f"AND = {{ sr_fl_{n}_xf_strength <= 0 sr_fl_{n}_xf_colony >= 1 }} }} }}", t)
         room = _block(t, f"sr_fl_{n}_xf_room")
         self.assertIn(f"sr_fl_{n}_xf_there_marines <= sr_fl_{n}_xf_there_room", room)
         self.assertIn(f"OR = {{ sr_fl_{n}_xf_left <= 0 sr_fl_{n}_xf_stay_over <= sr_fl_{n}_xf_now_over }}", room)
@@ -3396,7 +3409,8 @@ class _Fx:
             for path in (gsf.ROOT / gsf.VALUES_OUT, gsf.ROOT / gsf.DISPLAY_OUT, FLEET_VALUES):
                 values.update({k: _fx_parse(_fx_tokens(v))[0] for k, v in _fx_top_raw(_raw(path)).items()})
             triggers = {**_fx_top_raw(_raw(gsf.ROOT / gsf.TRIGGERS_OUT)), **_fx_top_raw(_raw(FLEET_TRIGGERS))}
-            effects = {**_fx_top_raw(_raw(gsf.ROOT / gsf.EFFECTS_OUT)), **_fx_top_raw(_raw(FLEET_EFFECTS))}
+            effects = {**_fx_top_raw(_raw(gsf.ROOT / gsf.EFFECTS_OUT)), **_fx_top_raw(_raw(FLEET_EFFECTS)),
+                       **_fx_top_raw(_raw(SHIP_EFFECTS))}
             sguis = {k: _fx_parse(_fx_tokens(v))[0] for k, v in _fx_top_raw(_raw(SGUIS)).items()}
             _Fx._sources = values, triggers, effects, sguis, {}
         self.values, self.triggers, self.effects, self.sguis, self._parsed = _Fx._sources
@@ -4005,6 +4019,54 @@ class TransferRunTest(unittest.TestCase):
                   "sr_fl_1_war", "sr_fl_1_carrier", "sr_fl_1_dv"):
             self.assertEqual(fx.vars[k], before[k], k)
         self.assertNotIn("sr_fl_2_refit_until", fx.vars)
+
+    def _colony(self, fx, n, ships, stage, **marks):
+        fx.vars.update({f"sr_fl_{n}_colony": _fxn(ships), f"sr_fl_{n}_colony_stage": _fxn(stage),
+                        **{f"sr_fl_{n}_{k}": _fxn(v) for k, v in marks.items()}})
+
+    def test_colony_ships_split_off_into_a_fleet_of_their_own(self):
+        """Colony ships Stage 3 (§ 3.2), Transfer's colony row: two of three colony
+        ships out of an escorted programme fleet into a new fleet, which takes
+        their stage and no site, as colony ships alone; the escort keeps the one
+        left and its strength, and gives up its site and its errand's marks."""
+        fx = _Fx()
+        fx.fleet(1, loc=3, war=(6, 6))
+        self._colony(fx, 1, 3, 1, colony_site=12, cf_wait=10, cf_prey=1)
+        fx.choose(0, colony=2)
+        self.go(fx, 1)
+        new, old = fx.slot(2), fx.slot(1)
+        self.assertEqual((new["colony"], new["colony_stage"], new["loc"]), (2, 1, 3))
+        self.assertNotIn("colony_site", new)
+        self.assertEqual(new.get("war", 0), 0)
+        self.assertEqual((new["stance"], new.get("posture")), (1, None))   # Avoid, no posture: colony ships alone
+        self.assertEqual((old["colony"], old["war"]), (1, 6))
+        for k in ("colony_site", "cf_wait", "cf_prey"):
+            self.assertNotIn(k, old)
+        self.assertEqual(fx.calls[-1], "sr_loc_rebuild")
+
+    def test_colony_ships_join_only_ships_of_their_stage(self):
+        """Colony ships of one stage don't join another stage's: each fleet's
+        ships are of one stage, which its Found and its reuse read."""
+        for there, refused in ((1, False), (2, True)):
+            fx = _Fx()
+            fx.fleet(1, loc=3, war=(6, 6))
+            self._colony(fx, 1, 2, 1)
+            fx.fleet(2, loc=3, war=(4, 4))
+            self._colony(fx, 2, 1, there)
+            fx.choose(2, colony=1)
+            fx.scopes["op"] = _fxn(1)
+            with self.subTest(there=there):
+                self.assertEqual("sr_fl_xf_stage_tt" in fx.refusals("sr_fleet_transfer_sgui"), refused)
+        # all of them into a warfleet: it takes their stage, keeps its stance, and the source is gone
+        fx = _Fx()
+        fx.fleet(1, loc=3, war=(6, 6))
+        self._colony(fx, 1, 2, 1, colony_site=12)
+        fx.fleet(2, loc=3, posture=3, war=(4, 4))
+        fx.choose(2, war=6, colony=2)
+        self.go(fx, 1)
+        self.assertEqual((fx.slot(2)["colony"], fx.slot(2)["colony_stage"], fx.slot(2)["posture"]), (2, 1, 3))
+        self.assertNotIn("colony_site", fx.slot(2))
+        self.assertEqual(fx.slot(1), {})
 
     def test_no_phantom_role_is_left_behind(self):
         """Review I-1: 3 of 7 warships out, then the 4 shown into another fleet.

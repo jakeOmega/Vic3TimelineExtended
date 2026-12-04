@@ -361,10 +361,15 @@ sr_fl_1_can_merge = {
 		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = var:sr_fl_1_loc }
 	}
 }
-# ... or strength to split, and an empty slot for a new fleet (Detach's).
+# ... or strength to split, or colony ships to split off (two or more, or
+# beside the minimum strength; Stage 3), and an empty slot for a new fleet
+# (Detach's).
 sr_fl_1_can_detach = {
 	has_variable = sr_fl_1_loc
-	sr_fl_1_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+	OR = {
+		sr_fl_1_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+		AND = { sr_fl_1_carries_colony = yes OR = { sr_fl_1_colony_value >= 2 sr_fl_1_strength >= sr_fl_minimum_strength } }
+	}
 	sr_fl_has_free_slot = yes
 }
 # Marines aboard, at a location where we hold a colony (at Earth, one on the
@@ -1085,6 +1090,21 @@ sr_fl_1_cf_never_home = {
 		AND = { var:sr_fl_1_loc = 9 sr_fl_1_drive_value >= 3 sr_fl_1_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
 	}
 }
+# The Found popup's world (scope:pick) is of its ships' stage or lower (Stage 3).
+sr_fl_1_pick_stage_ok = {
+	OR = {
+		AND = { sr_fl_1_colony_stage_value = 0 sr_cf_pick_stage_upto_0 = yes }
+		AND = { sr_fl_1_colony_stage_value = 1 sr_cf_pick_stage_upto_1 = yes }
+		AND = { sr_fl_1_colony_stage_value = 2 sr_cf_pick_stage_upto_2 = yes }
+		AND = { sr_fl_1_colony_stage_value = 3 sr_cf_pick_stage_upto_3 = yes }
+		AND = { sr_fl_1_colony_stage_value = 4 sr_cf_pick_stage_upto_4 = yes }
+		AND = { sr_fl_1_colony_stage_value = 5 sr_cf_pick_stage_upto_5 = yes }
+	}
+}
+# By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
+# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
+# goes up into it.
+sr_fl_1_cf_hand_stack = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value = sr_cf_hand_stage }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_1_cf_any_site = {
@@ -1453,10 +1473,15 @@ sr_fl_2_can_merge = {
 		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = var:sr_fl_2_loc }
 	}
 }
-# ... or strength to split, and an empty slot for a new fleet (Detach's).
+# ... or strength to split, or colony ships to split off (two or more, or
+# beside the minimum strength; Stage 3), and an empty slot for a new fleet
+# (Detach's).
 sr_fl_2_can_detach = {
 	has_variable = sr_fl_2_loc
-	sr_fl_2_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+	OR = {
+		sr_fl_2_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+		AND = { sr_fl_2_carries_colony = yes OR = { sr_fl_2_colony_value >= 2 sr_fl_2_strength >= sr_fl_minimum_strength } }
+	}
 	sr_fl_has_free_slot = yes
 }
 # Marines aboard, at a location where we hold a colony (at Earth, one on the
@@ -2177,6 +2202,21 @@ sr_fl_2_cf_never_home = {
 		AND = { var:sr_fl_2_loc = 9 sr_fl_2_drive_value >= 3 sr_fl_2_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
 	}
 }
+# The Found popup's world (scope:pick) is of its ships' stage or lower (Stage 3).
+sr_fl_2_pick_stage_ok = {
+	OR = {
+		AND = { sr_fl_2_colony_stage_value = 0 sr_cf_pick_stage_upto_0 = yes }
+		AND = { sr_fl_2_colony_stage_value = 1 sr_cf_pick_stage_upto_1 = yes }
+		AND = { sr_fl_2_colony_stage_value = 2 sr_cf_pick_stage_upto_2 = yes }
+		AND = { sr_fl_2_colony_stage_value = 3 sr_cf_pick_stage_upto_3 = yes }
+		AND = { sr_fl_2_colony_stage_value = 4 sr_cf_pick_stage_upto_4 = yes }
+		AND = { sr_fl_2_colony_stage_value = 5 sr_cf_pick_stage_upto_5 = yes }
+	}
+}
+# By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
+# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
+# goes up into it.
+sr_fl_2_cf_hand_stack = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value = sr_cf_hand_stage }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_2_cf_any_site = {
@@ -2545,10 +2585,15 @@ sr_fl_3_can_merge = {
 		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = var:sr_fl_3_loc }
 	}
 }
-# ... or strength to split, and an empty slot for a new fleet (Detach's).
+# ... or strength to split, or colony ships to split off (two or more, or
+# beside the minimum strength; Stage 3), and an empty slot for a new fleet
+# (Detach's).
 sr_fl_3_can_detach = {
 	has_variable = sr_fl_3_loc
-	sr_fl_3_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+	OR = {
+		sr_fl_3_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+		AND = { sr_fl_3_carries_colony = yes OR = { sr_fl_3_colony_value >= 2 sr_fl_3_strength >= sr_fl_minimum_strength } }
+	}
 	sr_fl_has_free_slot = yes
 }
 # Marines aboard, at a location where we hold a colony (at Earth, one on the
@@ -3269,6 +3314,21 @@ sr_fl_3_cf_never_home = {
 		AND = { var:sr_fl_3_loc = 9 sr_fl_3_drive_value >= 3 sr_fl_3_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
 	}
 }
+# The Found popup's world (scope:pick) is of its ships' stage or lower (Stage 3).
+sr_fl_3_pick_stage_ok = {
+	OR = {
+		AND = { sr_fl_3_colony_stage_value = 0 sr_cf_pick_stage_upto_0 = yes }
+		AND = { sr_fl_3_colony_stage_value = 1 sr_cf_pick_stage_upto_1 = yes }
+		AND = { sr_fl_3_colony_stage_value = 2 sr_cf_pick_stage_upto_2 = yes }
+		AND = { sr_fl_3_colony_stage_value = 3 sr_cf_pick_stage_upto_3 = yes }
+		AND = { sr_fl_3_colony_stage_value = 4 sr_cf_pick_stage_upto_4 = yes }
+		AND = { sr_fl_3_colony_stage_value = 5 sr_cf_pick_stage_upto_5 = yes }
+	}
+}
+# By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
+# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
+# goes up into it.
+sr_fl_3_cf_hand_stack = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value = sr_cf_hand_stage }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_3_cf_any_site = {
@@ -3637,10 +3697,15 @@ sr_fl_4_can_merge = {
 		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = var:sr_fl_4_loc }
 	}
 }
-# ... or strength to split, and an empty slot for a new fleet (Detach's).
+# ... or strength to split, or colony ships to split off (two or more, or
+# beside the minimum strength; Stage 3), and an empty slot for a new fleet
+# (Detach's).
 sr_fl_4_can_detach = {
 	has_variable = sr_fl_4_loc
-	sr_fl_4_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+	OR = {
+		sr_fl_4_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+		AND = { sr_fl_4_carries_colony = yes OR = { sr_fl_4_colony_value >= 2 sr_fl_4_strength >= sr_fl_minimum_strength } }
+	}
 	sr_fl_has_free_slot = yes
 }
 # Marines aboard, at a location where we hold a colony (at Earth, one on the
@@ -4361,6 +4426,21 @@ sr_fl_4_cf_never_home = {
 		AND = { var:sr_fl_4_loc = 9 sr_fl_4_drive_value >= 3 sr_fl_4_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
 	}
 }
+# The Found popup's world (scope:pick) is of its ships' stage or lower (Stage 3).
+sr_fl_4_pick_stage_ok = {
+	OR = {
+		AND = { sr_fl_4_colony_stage_value = 0 sr_cf_pick_stage_upto_0 = yes }
+		AND = { sr_fl_4_colony_stage_value = 1 sr_cf_pick_stage_upto_1 = yes }
+		AND = { sr_fl_4_colony_stage_value = 2 sr_cf_pick_stage_upto_2 = yes }
+		AND = { sr_fl_4_colony_stage_value = 3 sr_cf_pick_stage_upto_3 = yes }
+		AND = { sr_fl_4_colony_stage_value = 4 sr_cf_pick_stage_upto_4 = yes }
+		AND = { sr_fl_4_colony_stage_value = 5 sr_cf_pick_stage_upto_5 = yes }
+	}
+}
+# By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
+# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
+# goes up into it.
+sr_fl_4_cf_hand_stack = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value = sr_cf_hand_stage }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_4_cf_any_site = {
@@ -4729,10 +4809,15 @@ sr_fl_5_can_merge = {
 		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = var:sr_fl_5_loc }
 	}
 }
-# ... or strength to split, and an empty slot for a new fleet (Detach's).
+# ... or strength to split, or colony ships to split off (two or more, or
+# beside the minimum strength; Stage 3), and an empty slot for a new fleet
+# (Detach's).
 sr_fl_5_can_detach = {
 	has_variable = sr_fl_5_loc
-	sr_fl_5_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+	OR = {
+		sr_fl_5_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+		AND = { sr_fl_5_carries_colony = yes OR = { sr_fl_5_colony_value >= 2 sr_fl_5_strength >= sr_fl_minimum_strength } }
+	}
 	sr_fl_has_free_slot = yes
 }
 # Marines aboard, at a location where we hold a colony (at Earth, one on the
@@ -5453,6 +5538,21 @@ sr_fl_5_cf_never_home = {
 		AND = { var:sr_fl_5_loc = 9 sr_fl_5_drive_value >= 3 sr_fl_5_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
 	}
 }
+# The Found popup's world (scope:pick) is of its ships' stage or lower (Stage 3).
+sr_fl_5_pick_stage_ok = {
+	OR = {
+		AND = { sr_fl_5_colony_stage_value = 0 sr_cf_pick_stage_upto_0 = yes }
+		AND = { sr_fl_5_colony_stage_value = 1 sr_cf_pick_stage_upto_1 = yes }
+		AND = { sr_fl_5_colony_stage_value = 2 sr_cf_pick_stage_upto_2 = yes }
+		AND = { sr_fl_5_colony_stage_value = 3 sr_cf_pick_stage_upto_3 = yes }
+		AND = { sr_fl_5_colony_stage_value = 4 sr_cf_pick_stage_upto_4 = yes }
+		AND = { sr_fl_5_colony_stage_value = 5 sr_cf_pick_stage_upto_5 = yes }
+	}
+}
+# By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
+# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
+# goes up into it.
+sr_fl_5_cf_hand_stack = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value = sr_cf_hand_stage }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_5_cf_any_site = {
@@ -5821,10 +5921,15 @@ sr_fl_6_can_merge = {
 		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = var:sr_fl_6_loc }
 	}
 }
-# ... or strength to split, and an empty slot for a new fleet (Detach's).
+# ... or strength to split, or colony ships to split off (two or more, or
+# beside the minimum strength; Stage 3), and an empty slot for a new fleet
+# (Detach's).
 sr_fl_6_can_detach = {
 	has_variable = sr_fl_6_loc
-	sr_fl_6_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+	OR = {
+		sr_fl_6_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+		AND = { sr_fl_6_carries_colony = yes OR = { sr_fl_6_colony_value >= 2 sr_fl_6_strength >= sr_fl_minimum_strength } }
+	}
 	sr_fl_has_free_slot = yes
 }
 # Marines aboard, at a location where we hold a colony (at Earth, one on the
@@ -6545,6 +6650,21 @@ sr_fl_6_cf_never_home = {
 		AND = { var:sr_fl_6_loc = 9 sr_fl_6_drive_value >= 3 sr_fl_6_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
 	}
 }
+# The Found popup's world (scope:pick) is of its ships' stage or lower (Stage 3).
+sr_fl_6_pick_stage_ok = {
+	OR = {
+		AND = { sr_fl_6_colony_stage_value = 0 sr_cf_pick_stage_upto_0 = yes }
+		AND = { sr_fl_6_colony_stage_value = 1 sr_cf_pick_stage_upto_1 = yes }
+		AND = { sr_fl_6_colony_stage_value = 2 sr_cf_pick_stage_upto_2 = yes }
+		AND = { sr_fl_6_colony_stage_value = 3 sr_cf_pick_stage_upto_3 = yes }
+		AND = { sr_fl_6_colony_stage_value = 4 sr_cf_pick_stage_upto_4 = yes }
+		AND = { sr_fl_6_colony_stage_value = 5 sr_cf_pick_stage_upto_5 = yes }
+	}
+}
+# By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
+# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
+# goes up into it.
+sr_fl_6_cf_hand_stack = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value = sr_cf_hand_stage }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_6_cf_any_site = {
@@ -6913,10 +7033,15 @@ sr_fl_7_can_merge = {
 		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = var:sr_fl_7_loc }
 	}
 }
-# ... or strength to split, and an empty slot for a new fleet (Detach's).
+# ... or strength to split, or colony ships to split off (two or more, or
+# beside the minimum strength; Stage 3), and an empty slot for a new fleet
+# (Detach's).
 sr_fl_7_can_detach = {
 	has_variable = sr_fl_7_loc
-	sr_fl_7_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+	OR = {
+		sr_fl_7_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+		AND = { sr_fl_7_carries_colony = yes OR = { sr_fl_7_colony_value >= 2 sr_fl_7_strength >= sr_fl_minimum_strength } }
+	}
 	sr_fl_has_free_slot = yes
 }
 # Marines aboard, at a location where we hold a colony (at Earth, one on the
@@ -7637,6 +7762,21 @@ sr_fl_7_cf_never_home = {
 		AND = { var:sr_fl_7_loc = 9 sr_fl_7_drive_value >= 3 sr_fl_7_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
 	}
 }
+# The Found popup's world (scope:pick) is of its ships' stage or lower (Stage 3).
+sr_fl_7_pick_stage_ok = {
+	OR = {
+		AND = { sr_fl_7_colony_stage_value = 0 sr_cf_pick_stage_upto_0 = yes }
+		AND = { sr_fl_7_colony_stage_value = 1 sr_cf_pick_stage_upto_1 = yes }
+		AND = { sr_fl_7_colony_stage_value = 2 sr_cf_pick_stage_upto_2 = yes }
+		AND = { sr_fl_7_colony_stage_value = 3 sr_cf_pick_stage_upto_3 = yes }
+		AND = { sr_fl_7_colony_stage_value = 4 sr_cf_pick_stage_upto_4 = yes }
+		AND = { sr_fl_7_colony_stage_value = 5 sr_cf_pick_stage_upto_5 = yes }
+	}
+}
+# By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
+# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
+# goes up into it.
+sr_fl_7_cf_hand_stack = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value = sr_cf_hand_stage }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_7_cf_any_site = {
@@ -8005,10 +8145,15 @@ sr_fl_8_can_merge = {
 		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = var:sr_fl_8_loc }
 	}
 }
-# ... or strength to split, and an empty slot for a new fleet (Detach's).
+# ... or strength to split, or colony ships to split off (two or more, or
+# beside the minimum strength; Stage 3), and an empty slot for a new fleet
+# (Detach's).
 sr_fl_8_can_detach = {
 	has_variable = sr_fl_8_loc
-	sr_fl_8_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+	OR = {
+		sr_fl_8_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+		AND = { sr_fl_8_carries_colony = yes OR = { sr_fl_8_colony_value >= 2 sr_fl_8_strength >= sr_fl_minimum_strength } }
+	}
 	sr_fl_has_free_slot = yes
 }
 # Marines aboard, at a location where we hold a colony (at Earth, one on the
@@ -8729,6 +8874,21 @@ sr_fl_8_cf_never_home = {
 		AND = { var:sr_fl_8_loc = 9 sr_fl_8_drive_value >= 3 sr_fl_8_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
 	}
 }
+# The Found popup's world (scope:pick) is of its ships' stage or lower (Stage 3).
+sr_fl_8_pick_stage_ok = {
+	OR = {
+		AND = { sr_fl_8_colony_stage_value = 0 sr_cf_pick_stage_upto_0 = yes }
+		AND = { sr_fl_8_colony_stage_value = 1 sr_cf_pick_stage_upto_1 = yes }
+		AND = { sr_fl_8_colony_stage_value = 2 sr_cf_pick_stage_upto_2 = yes }
+		AND = { sr_fl_8_colony_stage_value = 3 sr_cf_pick_stage_upto_3 = yes }
+		AND = { sr_fl_8_colony_stage_value = 4 sr_cf_pick_stage_upto_4 = yes }
+		AND = { sr_fl_8_colony_stage_value = 5 sr_cf_pick_stage_upto_5 = yes }
+	}
+}
+# By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
+# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
+# goes up into it.
+sr_fl_8_cf_hand_stack = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value = sr_cf_hand_stage }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_8_cf_any_site = {
@@ -9097,10 +9257,15 @@ sr_fl_9_can_merge = {
 		AND = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = var:sr_fl_9_loc }
 	}
 }
-# ... or strength to split, and an empty slot for a new fleet (Detach's).
+# ... or strength to split, or colony ships to split off (two or more, or
+# beside the minimum strength; Stage 3), and an empty slot for a new fleet
+# (Detach's).
 sr_fl_9_can_detach = {
 	has_variable = sr_fl_9_loc
-	sr_fl_9_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+	OR = {
+		sr_fl_9_strength >= { value = sr_fl_minimum_strength multiply = 4 }
+		AND = { sr_fl_9_carries_colony = yes OR = { sr_fl_9_colony_value >= 2 sr_fl_9_strength >= sr_fl_minimum_strength } }
+	}
 	sr_fl_has_free_slot = yes
 }
 # Marines aboard, at a location where we hold a colony (at Earth, one on the
@@ -9821,6 +9986,21 @@ sr_fl_9_cf_never_home = {
 		AND = { var:sr_fl_9_loc = 9 sr_fl_9_drive_value >= 3 sr_fl_9_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
 	}
 }
+# The Found popup's world (scope:pick) is of its ships' stage or lower (Stage 3).
+sr_fl_9_pick_stage_ok = {
+	OR = {
+		AND = { sr_fl_9_colony_stage_value = 0 sr_cf_pick_stage_upto_0 = yes }
+		AND = { sr_fl_9_colony_stage_value = 1 sr_cf_pick_stage_upto_1 = yes }
+		AND = { sr_fl_9_colony_stage_value = 2 sr_cf_pick_stage_upto_2 = yes }
+		AND = { sr_fl_9_colony_stage_value = 3 sr_cf_pick_stage_upto_3 = yes }
+		AND = { sr_fl_9_colony_stage_value = 4 sr_cf_pick_stage_upto_4 = yes }
+		AND = { sr_fl_9_colony_stage_value = 5 sr_cf_pick_stage_upto_5 = yes }
+	}
+}
+# By hand (Stage 3, § 3.1): a fleet of only colony ships waiting at Earth with
+# no site, of the stage of the next colony ship (sr_cf_hand_stage): the ship
+# goes up into it.
+sr_fl_9_cf_hand_stack = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value = sr_cf_hand_stage }
 # A world anywhere it could still found: unclaimed, of its ships' stage or lower
 # (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
 sr_fl_9_cf_any_site = {
@@ -9857,7 +10037,7 @@ sr_fl_1_xf_pick_here = {
 # (sr_det_to) is still here; the fleet it goes into carries no more marines
 # than its assault carriers hold, and this one no further past its room than
 # it is now.
-sr_fl_1_xf_moves = { OR = { sr_fl_1_xf_strength > 0 sr_fl_1_xf_marines_moved > 0 AND = { sr_fl_1_xf_left <= 0 sr_fl_1_strength_full > 0 } } }
+sr_fl_1_xf_moves = { OR = { sr_fl_1_xf_strength > 0 sr_fl_1_xf_marines_moved > 0 sr_fl_1_xf_colony > 0 AND = { sr_fl_1_xf_left <= 0 sr_fl_1_strength_full > 0 } } }
 # Some of its strength stays: else every marine goes with the last ship, and
 # the marines' - and + grey (sr_fleet_xfer_step_sgui).
 sr_fl_1_xf_some_stays = { sr_fl_1_xf_left > 0 }
@@ -9865,9 +10045,31 @@ sr_fl_1_xf_some_stays = { sr_fl_1_xf_left > 0 }
 # at none or every marine, where the roles' keys don't grey either.
 sr_fl_1_xf_marines_fewer = { OR = { sr_fl_1_xf_marines > sr_fl_1_xf_marines_least sr_fl_1_xf_marines_least <= 0 } }
 sr_fl_1_xf_marines_more = { OR = { sr_fl_1_xf_marines < sr_fl_1_xf_marines_most sr_fl_1_xf_marines_most >= sr_fl_1_marines_value } }
-sr_fl_1_xf_keeps = { sr_fl_1_xf_left >= sr_fl_minimum_strength }
+# A new fleet: this one keeps the minimum strength, or none of it and colony
+# ships (a fleet of them alone, Stage 3); the new one gets the minimum, or none
+# of it and colony ships.
+sr_fl_1_xf_keeps = { OR = { sr_fl_1_xf_left >= sr_fl_minimum_strength AND = { sr_fl_1_xf_left <= 0 sr_fl_1_xf_stay_colony >= 1 } } }
 sr_fl_1_xf_keeps_or_all = { OR = { sr_fl_1_xf_left >= sr_fl_minimum_strength sr_fl_1_xf_left <= 0 } }
-sr_fl_1_xf_new_min = { sr_fl_1_xf_strength >= sr_fl_minimum_strength }
+sr_fl_1_xf_new_min = { OR = { sr_fl_1_xf_strength >= sr_fl_minimum_strength AND = { sr_fl_1_xf_strength <= 0 sr_fl_1_xf_colony >= 1 } } }
+# Colony ships go only into a fleet carrying none or ships of their stage (one
+# stage a fleet, § 3.2).
+sr_fl_1_xf_stage_ok = {
+	OR = {
+		sr_fl_1_xf_colony <= 0
+		sr_det_to_value = 0
+		AND = { sr_det_to_value = 2 OR = { NOT = { sr_fl_2_carries_colony = yes } sr_fl_2_colony_stage_value = sr_fl_1_colony_stage_value } }
+		AND = { sr_det_to_value = 3 OR = { NOT = { sr_fl_3_carries_colony = yes } sr_fl_3_colony_stage_value = sr_fl_1_colony_stage_value } }
+		AND = { sr_det_to_value = 4 OR = { NOT = { sr_fl_4_carries_colony = yes } sr_fl_4_colony_stage_value = sr_fl_1_colony_stage_value } }
+		AND = { sr_det_to_value = 5 OR = { NOT = { sr_fl_5_carries_colony = yes } sr_fl_5_colony_stage_value = sr_fl_1_colony_stage_value } }
+		AND = { sr_det_to_value = 6 OR = { NOT = { sr_fl_6_carries_colony = yes } sr_fl_6_colony_stage_value = sr_fl_1_colony_stage_value } }
+		AND = { sr_det_to_value = 7 OR = { NOT = { sr_fl_7_carries_colony = yes } sr_fl_7_colony_stage_value = sr_fl_1_colony_stage_value } }
+		AND = { sr_det_to_value = 8 OR = { NOT = { sr_fl_8_carries_colony = yes } sr_fl_8_colony_stage_value = sr_fl_1_colony_stage_value } }
+		AND = { sr_det_to_value = 9 OR = { NOT = { sr_fl_9_carries_colony = yes } sr_fl_9_colony_stage_value = sr_fl_1_colony_stage_value } }
+	}
+}
+# The fleet it goes into, carrying colony ships, ends with the minimum strength
+# or none: an escort below it would be stripped at its month (§ 3.6).
+sr_fl_1_xf_there_ok = { NOT = { AND = { sr_fl_1_xf_there_strength > 0 sr_fl_1_xf_there_strength < sr_fl_minimum_strength sr_fl_1_xf_there_colony >= 1 } } }
 sr_fl_1_xf_partner_here = {
 	OR = {
 		AND = { sr_det_to_value = 2 has_variable = sr_fl_2_loc has_variable = sr_fl_1_loc var:sr_fl_2_loc = var:sr_fl_1_loc }
@@ -9908,7 +10110,7 @@ sr_fl_2_xf_pick_here = {
 # (sr_det_to) is still here; the fleet it goes into carries no more marines
 # than its assault carriers hold, and this one no further past its room than
 # it is now.
-sr_fl_2_xf_moves = { OR = { sr_fl_2_xf_strength > 0 sr_fl_2_xf_marines_moved > 0 AND = { sr_fl_2_xf_left <= 0 sr_fl_2_strength_full > 0 } } }
+sr_fl_2_xf_moves = { OR = { sr_fl_2_xf_strength > 0 sr_fl_2_xf_marines_moved > 0 sr_fl_2_xf_colony > 0 AND = { sr_fl_2_xf_left <= 0 sr_fl_2_strength_full > 0 } } }
 # Some of its strength stays: else every marine goes with the last ship, and
 # the marines' - and + grey (sr_fleet_xfer_step_sgui).
 sr_fl_2_xf_some_stays = { sr_fl_2_xf_left > 0 }
@@ -9916,9 +10118,31 @@ sr_fl_2_xf_some_stays = { sr_fl_2_xf_left > 0 }
 # at none or every marine, where the roles' keys don't grey either.
 sr_fl_2_xf_marines_fewer = { OR = { sr_fl_2_xf_marines > sr_fl_2_xf_marines_least sr_fl_2_xf_marines_least <= 0 } }
 sr_fl_2_xf_marines_more = { OR = { sr_fl_2_xf_marines < sr_fl_2_xf_marines_most sr_fl_2_xf_marines_most >= sr_fl_2_marines_value } }
-sr_fl_2_xf_keeps = { sr_fl_2_xf_left >= sr_fl_minimum_strength }
+# A new fleet: this one keeps the minimum strength, or none of it and colony
+# ships (a fleet of them alone, Stage 3); the new one gets the minimum, or none
+# of it and colony ships.
+sr_fl_2_xf_keeps = { OR = { sr_fl_2_xf_left >= sr_fl_minimum_strength AND = { sr_fl_2_xf_left <= 0 sr_fl_2_xf_stay_colony >= 1 } } }
 sr_fl_2_xf_keeps_or_all = { OR = { sr_fl_2_xf_left >= sr_fl_minimum_strength sr_fl_2_xf_left <= 0 } }
-sr_fl_2_xf_new_min = { sr_fl_2_xf_strength >= sr_fl_minimum_strength }
+sr_fl_2_xf_new_min = { OR = { sr_fl_2_xf_strength >= sr_fl_minimum_strength AND = { sr_fl_2_xf_strength <= 0 sr_fl_2_xf_colony >= 1 } } }
+# Colony ships go only into a fleet carrying none or ships of their stage (one
+# stage a fleet, § 3.2).
+sr_fl_2_xf_stage_ok = {
+	OR = {
+		sr_fl_2_xf_colony <= 0
+		sr_det_to_value = 0
+		AND = { sr_det_to_value = 1 OR = { NOT = { sr_fl_1_carries_colony = yes } sr_fl_1_colony_stage_value = sr_fl_2_colony_stage_value } }
+		AND = { sr_det_to_value = 3 OR = { NOT = { sr_fl_3_carries_colony = yes } sr_fl_3_colony_stage_value = sr_fl_2_colony_stage_value } }
+		AND = { sr_det_to_value = 4 OR = { NOT = { sr_fl_4_carries_colony = yes } sr_fl_4_colony_stage_value = sr_fl_2_colony_stage_value } }
+		AND = { sr_det_to_value = 5 OR = { NOT = { sr_fl_5_carries_colony = yes } sr_fl_5_colony_stage_value = sr_fl_2_colony_stage_value } }
+		AND = { sr_det_to_value = 6 OR = { NOT = { sr_fl_6_carries_colony = yes } sr_fl_6_colony_stage_value = sr_fl_2_colony_stage_value } }
+		AND = { sr_det_to_value = 7 OR = { NOT = { sr_fl_7_carries_colony = yes } sr_fl_7_colony_stage_value = sr_fl_2_colony_stage_value } }
+		AND = { sr_det_to_value = 8 OR = { NOT = { sr_fl_8_carries_colony = yes } sr_fl_8_colony_stage_value = sr_fl_2_colony_stage_value } }
+		AND = { sr_det_to_value = 9 OR = { NOT = { sr_fl_9_carries_colony = yes } sr_fl_9_colony_stage_value = sr_fl_2_colony_stage_value } }
+	}
+}
+# The fleet it goes into, carrying colony ships, ends with the minimum strength
+# or none: an escort below it would be stripped at its month (§ 3.6).
+sr_fl_2_xf_there_ok = { NOT = { AND = { sr_fl_2_xf_there_strength > 0 sr_fl_2_xf_there_strength < sr_fl_minimum_strength sr_fl_2_xf_there_colony >= 1 } } }
 sr_fl_2_xf_partner_here = {
 	OR = {
 		AND = { sr_det_to_value = 1 has_variable = sr_fl_1_loc has_variable = sr_fl_2_loc var:sr_fl_1_loc = var:sr_fl_2_loc }
@@ -9959,7 +10183,7 @@ sr_fl_3_xf_pick_here = {
 # (sr_det_to) is still here; the fleet it goes into carries no more marines
 # than its assault carriers hold, and this one no further past its room than
 # it is now.
-sr_fl_3_xf_moves = { OR = { sr_fl_3_xf_strength > 0 sr_fl_3_xf_marines_moved > 0 AND = { sr_fl_3_xf_left <= 0 sr_fl_3_strength_full > 0 } } }
+sr_fl_3_xf_moves = { OR = { sr_fl_3_xf_strength > 0 sr_fl_3_xf_marines_moved > 0 sr_fl_3_xf_colony > 0 AND = { sr_fl_3_xf_left <= 0 sr_fl_3_strength_full > 0 } } }
 # Some of its strength stays: else every marine goes with the last ship, and
 # the marines' - and + grey (sr_fleet_xfer_step_sgui).
 sr_fl_3_xf_some_stays = { sr_fl_3_xf_left > 0 }
@@ -9967,9 +10191,31 @@ sr_fl_3_xf_some_stays = { sr_fl_3_xf_left > 0 }
 # at none or every marine, where the roles' keys don't grey either.
 sr_fl_3_xf_marines_fewer = { OR = { sr_fl_3_xf_marines > sr_fl_3_xf_marines_least sr_fl_3_xf_marines_least <= 0 } }
 sr_fl_3_xf_marines_more = { OR = { sr_fl_3_xf_marines < sr_fl_3_xf_marines_most sr_fl_3_xf_marines_most >= sr_fl_3_marines_value } }
-sr_fl_3_xf_keeps = { sr_fl_3_xf_left >= sr_fl_minimum_strength }
+# A new fleet: this one keeps the minimum strength, or none of it and colony
+# ships (a fleet of them alone, Stage 3); the new one gets the minimum, or none
+# of it and colony ships.
+sr_fl_3_xf_keeps = { OR = { sr_fl_3_xf_left >= sr_fl_minimum_strength AND = { sr_fl_3_xf_left <= 0 sr_fl_3_xf_stay_colony >= 1 } } }
 sr_fl_3_xf_keeps_or_all = { OR = { sr_fl_3_xf_left >= sr_fl_minimum_strength sr_fl_3_xf_left <= 0 } }
-sr_fl_3_xf_new_min = { sr_fl_3_xf_strength >= sr_fl_minimum_strength }
+sr_fl_3_xf_new_min = { OR = { sr_fl_3_xf_strength >= sr_fl_minimum_strength AND = { sr_fl_3_xf_strength <= 0 sr_fl_3_xf_colony >= 1 } } }
+# Colony ships go only into a fleet carrying none or ships of their stage (one
+# stage a fleet, § 3.2).
+sr_fl_3_xf_stage_ok = {
+	OR = {
+		sr_fl_3_xf_colony <= 0
+		sr_det_to_value = 0
+		AND = { sr_det_to_value = 1 OR = { NOT = { sr_fl_1_carries_colony = yes } sr_fl_1_colony_stage_value = sr_fl_3_colony_stage_value } }
+		AND = { sr_det_to_value = 2 OR = { NOT = { sr_fl_2_carries_colony = yes } sr_fl_2_colony_stage_value = sr_fl_3_colony_stage_value } }
+		AND = { sr_det_to_value = 4 OR = { NOT = { sr_fl_4_carries_colony = yes } sr_fl_4_colony_stage_value = sr_fl_3_colony_stage_value } }
+		AND = { sr_det_to_value = 5 OR = { NOT = { sr_fl_5_carries_colony = yes } sr_fl_5_colony_stage_value = sr_fl_3_colony_stage_value } }
+		AND = { sr_det_to_value = 6 OR = { NOT = { sr_fl_6_carries_colony = yes } sr_fl_6_colony_stage_value = sr_fl_3_colony_stage_value } }
+		AND = { sr_det_to_value = 7 OR = { NOT = { sr_fl_7_carries_colony = yes } sr_fl_7_colony_stage_value = sr_fl_3_colony_stage_value } }
+		AND = { sr_det_to_value = 8 OR = { NOT = { sr_fl_8_carries_colony = yes } sr_fl_8_colony_stage_value = sr_fl_3_colony_stage_value } }
+		AND = { sr_det_to_value = 9 OR = { NOT = { sr_fl_9_carries_colony = yes } sr_fl_9_colony_stage_value = sr_fl_3_colony_stage_value } }
+	}
+}
+# The fleet it goes into, carrying colony ships, ends with the minimum strength
+# or none: an escort below it would be stripped at its month (§ 3.6).
+sr_fl_3_xf_there_ok = { NOT = { AND = { sr_fl_3_xf_there_strength > 0 sr_fl_3_xf_there_strength < sr_fl_minimum_strength sr_fl_3_xf_there_colony >= 1 } } }
 sr_fl_3_xf_partner_here = {
 	OR = {
 		AND = { sr_det_to_value = 1 has_variable = sr_fl_1_loc has_variable = sr_fl_3_loc var:sr_fl_1_loc = var:sr_fl_3_loc }
@@ -10010,7 +10256,7 @@ sr_fl_4_xf_pick_here = {
 # (sr_det_to) is still here; the fleet it goes into carries no more marines
 # than its assault carriers hold, and this one no further past its room than
 # it is now.
-sr_fl_4_xf_moves = { OR = { sr_fl_4_xf_strength > 0 sr_fl_4_xf_marines_moved > 0 AND = { sr_fl_4_xf_left <= 0 sr_fl_4_strength_full > 0 } } }
+sr_fl_4_xf_moves = { OR = { sr_fl_4_xf_strength > 0 sr_fl_4_xf_marines_moved > 0 sr_fl_4_xf_colony > 0 AND = { sr_fl_4_xf_left <= 0 sr_fl_4_strength_full > 0 } } }
 # Some of its strength stays: else every marine goes with the last ship, and
 # the marines' - and + grey (sr_fleet_xfer_step_sgui).
 sr_fl_4_xf_some_stays = { sr_fl_4_xf_left > 0 }
@@ -10018,9 +10264,31 @@ sr_fl_4_xf_some_stays = { sr_fl_4_xf_left > 0 }
 # at none or every marine, where the roles' keys don't grey either.
 sr_fl_4_xf_marines_fewer = { OR = { sr_fl_4_xf_marines > sr_fl_4_xf_marines_least sr_fl_4_xf_marines_least <= 0 } }
 sr_fl_4_xf_marines_more = { OR = { sr_fl_4_xf_marines < sr_fl_4_xf_marines_most sr_fl_4_xf_marines_most >= sr_fl_4_marines_value } }
-sr_fl_4_xf_keeps = { sr_fl_4_xf_left >= sr_fl_minimum_strength }
+# A new fleet: this one keeps the minimum strength, or none of it and colony
+# ships (a fleet of them alone, Stage 3); the new one gets the minimum, or none
+# of it and colony ships.
+sr_fl_4_xf_keeps = { OR = { sr_fl_4_xf_left >= sr_fl_minimum_strength AND = { sr_fl_4_xf_left <= 0 sr_fl_4_xf_stay_colony >= 1 } } }
 sr_fl_4_xf_keeps_or_all = { OR = { sr_fl_4_xf_left >= sr_fl_minimum_strength sr_fl_4_xf_left <= 0 } }
-sr_fl_4_xf_new_min = { sr_fl_4_xf_strength >= sr_fl_minimum_strength }
+sr_fl_4_xf_new_min = { OR = { sr_fl_4_xf_strength >= sr_fl_minimum_strength AND = { sr_fl_4_xf_strength <= 0 sr_fl_4_xf_colony >= 1 } } }
+# Colony ships go only into a fleet carrying none or ships of their stage (one
+# stage a fleet, § 3.2).
+sr_fl_4_xf_stage_ok = {
+	OR = {
+		sr_fl_4_xf_colony <= 0
+		sr_det_to_value = 0
+		AND = { sr_det_to_value = 1 OR = { NOT = { sr_fl_1_carries_colony = yes } sr_fl_1_colony_stage_value = sr_fl_4_colony_stage_value } }
+		AND = { sr_det_to_value = 2 OR = { NOT = { sr_fl_2_carries_colony = yes } sr_fl_2_colony_stage_value = sr_fl_4_colony_stage_value } }
+		AND = { sr_det_to_value = 3 OR = { NOT = { sr_fl_3_carries_colony = yes } sr_fl_3_colony_stage_value = sr_fl_4_colony_stage_value } }
+		AND = { sr_det_to_value = 5 OR = { NOT = { sr_fl_5_carries_colony = yes } sr_fl_5_colony_stage_value = sr_fl_4_colony_stage_value } }
+		AND = { sr_det_to_value = 6 OR = { NOT = { sr_fl_6_carries_colony = yes } sr_fl_6_colony_stage_value = sr_fl_4_colony_stage_value } }
+		AND = { sr_det_to_value = 7 OR = { NOT = { sr_fl_7_carries_colony = yes } sr_fl_7_colony_stage_value = sr_fl_4_colony_stage_value } }
+		AND = { sr_det_to_value = 8 OR = { NOT = { sr_fl_8_carries_colony = yes } sr_fl_8_colony_stage_value = sr_fl_4_colony_stage_value } }
+		AND = { sr_det_to_value = 9 OR = { NOT = { sr_fl_9_carries_colony = yes } sr_fl_9_colony_stage_value = sr_fl_4_colony_stage_value } }
+	}
+}
+# The fleet it goes into, carrying colony ships, ends with the minimum strength
+# or none: an escort below it would be stripped at its month (§ 3.6).
+sr_fl_4_xf_there_ok = { NOT = { AND = { sr_fl_4_xf_there_strength > 0 sr_fl_4_xf_there_strength < sr_fl_minimum_strength sr_fl_4_xf_there_colony >= 1 } } }
 sr_fl_4_xf_partner_here = {
 	OR = {
 		AND = { sr_det_to_value = 1 has_variable = sr_fl_1_loc has_variable = sr_fl_4_loc var:sr_fl_1_loc = var:sr_fl_4_loc }
@@ -10061,7 +10329,7 @@ sr_fl_5_xf_pick_here = {
 # (sr_det_to) is still here; the fleet it goes into carries no more marines
 # than its assault carriers hold, and this one no further past its room than
 # it is now.
-sr_fl_5_xf_moves = { OR = { sr_fl_5_xf_strength > 0 sr_fl_5_xf_marines_moved > 0 AND = { sr_fl_5_xf_left <= 0 sr_fl_5_strength_full > 0 } } }
+sr_fl_5_xf_moves = { OR = { sr_fl_5_xf_strength > 0 sr_fl_5_xf_marines_moved > 0 sr_fl_5_xf_colony > 0 AND = { sr_fl_5_xf_left <= 0 sr_fl_5_strength_full > 0 } } }
 # Some of its strength stays: else every marine goes with the last ship, and
 # the marines' - and + grey (sr_fleet_xfer_step_sgui).
 sr_fl_5_xf_some_stays = { sr_fl_5_xf_left > 0 }
@@ -10069,9 +10337,31 @@ sr_fl_5_xf_some_stays = { sr_fl_5_xf_left > 0 }
 # at none or every marine, where the roles' keys don't grey either.
 sr_fl_5_xf_marines_fewer = { OR = { sr_fl_5_xf_marines > sr_fl_5_xf_marines_least sr_fl_5_xf_marines_least <= 0 } }
 sr_fl_5_xf_marines_more = { OR = { sr_fl_5_xf_marines < sr_fl_5_xf_marines_most sr_fl_5_xf_marines_most >= sr_fl_5_marines_value } }
-sr_fl_5_xf_keeps = { sr_fl_5_xf_left >= sr_fl_minimum_strength }
+# A new fleet: this one keeps the minimum strength, or none of it and colony
+# ships (a fleet of them alone, Stage 3); the new one gets the minimum, or none
+# of it and colony ships.
+sr_fl_5_xf_keeps = { OR = { sr_fl_5_xf_left >= sr_fl_minimum_strength AND = { sr_fl_5_xf_left <= 0 sr_fl_5_xf_stay_colony >= 1 } } }
 sr_fl_5_xf_keeps_or_all = { OR = { sr_fl_5_xf_left >= sr_fl_minimum_strength sr_fl_5_xf_left <= 0 } }
-sr_fl_5_xf_new_min = { sr_fl_5_xf_strength >= sr_fl_minimum_strength }
+sr_fl_5_xf_new_min = { OR = { sr_fl_5_xf_strength >= sr_fl_minimum_strength AND = { sr_fl_5_xf_strength <= 0 sr_fl_5_xf_colony >= 1 } } }
+# Colony ships go only into a fleet carrying none or ships of their stage (one
+# stage a fleet, § 3.2).
+sr_fl_5_xf_stage_ok = {
+	OR = {
+		sr_fl_5_xf_colony <= 0
+		sr_det_to_value = 0
+		AND = { sr_det_to_value = 1 OR = { NOT = { sr_fl_1_carries_colony = yes } sr_fl_1_colony_stage_value = sr_fl_5_colony_stage_value } }
+		AND = { sr_det_to_value = 2 OR = { NOT = { sr_fl_2_carries_colony = yes } sr_fl_2_colony_stage_value = sr_fl_5_colony_stage_value } }
+		AND = { sr_det_to_value = 3 OR = { NOT = { sr_fl_3_carries_colony = yes } sr_fl_3_colony_stage_value = sr_fl_5_colony_stage_value } }
+		AND = { sr_det_to_value = 4 OR = { NOT = { sr_fl_4_carries_colony = yes } sr_fl_4_colony_stage_value = sr_fl_5_colony_stage_value } }
+		AND = { sr_det_to_value = 6 OR = { NOT = { sr_fl_6_carries_colony = yes } sr_fl_6_colony_stage_value = sr_fl_5_colony_stage_value } }
+		AND = { sr_det_to_value = 7 OR = { NOT = { sr_fl_7_carries_colony = yes } sr_fl_7_colony_stage_value = sr_fl_5_colony_stage_value } }
+		AND = { sr_det_to_value = 8 OR = { NOT = { sr_fl_8_carries_colony = yes } sr_fl_8_colony_stage_value = sr_fl_5_colony_stage_value } }
+		AND = { sr_det_to_value = 9 OR = { NOT = { sr_fl_9_carries_colony = yes } sr_fl_9_colony_stage_value = sr_fl_5_colony_stage_value } }
+	}
+}
+# The fleet it goes into, carrying colony ships, ends with the minimum strength
+# or none: an escort below it would be stripped at its month (§ 3.6).
+sr_fl_5_xf_there_ok = { NOT = { AND = { sr_fl_5_xf_there_strength > 0 sr_fl_5_xf_there_strength < sr_fl_minimum_strength sr_fl_5_xf_there_colony >= 1 } } }
 sr_fl_5_xf_partner_here = {
 	OR = {
 		AND = { sr_det_to_value = 1 has_variable = sr_fl_1_loc has_variable = sr_fl_5_loc var:sr_fl_1_loc = var:sr_fl_5_loc }
@@ -10112,7 +10402,7 @@ sr_fl_6_xf_pick_here = {
 # (sr_det_to) is still here; the fleet it goes into carries no more marines
 # than its assault carriers hold, and this one no further past its room than
 # it is now.
-sr_fl_6_xf_moves = { OR = { sr_fl_6_xf_strength > 0 sr_fl_6_xf_marines_moved > 0 AND = { sr_fl_6_xf_left <= 0 sr_fl_6_strength_full > 0 } } }
+sr_fl_6_xf_moves = { OR = { sr_fl_6_xf_strength > 0 sr_fl_6_xf_marines_moved > 0 sr_fl_6_xf_colony > 0 AND = { sr_fl_6_xf_left <= 0 sr_fl_6_strength_full > 0 } } }
 # Some of its strength stays: else every marine goes with the last ship, and
 # the marines' - and + grey (sr_fleet_xfer_step_sgui).
 sr_fl_6_xf_some_stays = { sr_fl_6_xf_left > 0 }
@@ -10120,9 +10410,31 @@ sr_fl_6_xf_some_stays = { sr_fl_6_xf_left > 0 }
 # at none or every marine, where the roles' keys don't grey either.
 sr_fl_6_xf_marines_fewer = { OR = { sr_fl_6_xf_marines > sr_fl_6_xf_marines_least sr_fl_6_xf_marines_least <= 0 } }
 sr_fl_6_xf_marines_more = { OR = { sr_fl_6_xf_marines < sr_fl_6_xf_marines_most sr_fl_6_xf_marines_most >= sr_fl_6_marines_value } }
-sr_fl_6_xf_keeps = { sr_fl_6_xf_left >= sr_fl_minimum_strength }
+# A new fleet: this one keeps the minimum strength, or none of it and colony
+# ships (a fleet of them alone, Stage 3); the new one gets the minimum, or none
+# of it and colony ships.
+sr_fl_6_xf_keeps = { OR = { sr_fl_6_xf_left >= sr_fl_minimum_strength AND = { sr_fl_6_xf_left <= 0 sr_fl_6_xf_stay_colony >= 1 } } }
 sr_fl_6_xf_keeps_or_all = { OR = { sr_fl_6_xf_left >= sr_fl_minimum_strength sr_fl_6_xf_left <= 0 } }
-sr_fl_6_xf_new_min = { sr_fl_6_xf_strength >= sr_fl_minimum_strength }
+sr_fl_6_xf_new_min = { OR = { sr_fl_6_xf_strength >= sr_fl_minimum_strength AND = { sr_fl_6_xf_strength <= 0 sr_fl_6_xf_colony >= 1 } } }
+# Colony ships go only into a fleet carrying none or ships of their stage (one
+# stage a fleet, § 3.2).
+sr_fl_6_xf_stage_ok = {
+	OR = {
+		sr_fl_6_xf_colony <= 0
+		sr_det_to_value = 0
+		AND = { sr_det_to_value = 1 OR = { NOT = { sr_fl_1_carries_colony = yes } sr_fl_1_colony_stage_value = sr_fl_6_colony_stage_value } }
+		AND = { sr_det_to_value = 2 OR = { NOT = { sr_fl_2_carries_colony = yes } sr_fl_2_colony_stage_value = sr_fl_6_colony_stage_value } }
+		AND = { sr_det_to_value = 3 OR = { NOT = { sr_fl_3_carries_colony = yes } sr_fl_3_colony_stage_value = sr_fl_6_colony_stage_value } }
+		AND = { sr_det_to_value = 4 OR = { NOT = { sr_fl_4_carries_colony = yes } sr_fl_4_colony_stage_value = sr_fl_6_colony_stage_value } }
+		AND = { sr_det_to_value = 5 OR = { NOT = { sr_fl_5_carries_colony = yes } sr_fl_5_colony_stage_value = sr_fl_6_colony_stage_value } }
+		AND = { sr_det_to_value = 7 OR = { NOT = { sr_fl_7_carries_colony = yes } sr_fl_7_colony_stage_value = sr_fl_6_colony_stage_value } }
+		AND = { sr_det_to_value = 8 OR = { NOT = { sr_fl_8_carries_colony = yes } sr_fl_8_colony_stage_value = sr_fl_6_colony_stage_value } }
+		AND = { sr_det_to_value = 9 OR = { NOT = { sr_fl_9_carries_colony = yes } sr_fl_9_colony_stage_value = sr_fl_6_colony_stage_value } }
+	}
+}
+# The fleet it goes into, carrying colony ships, ends with the minimum strength
+# or none: an escort below it would be stripped at its month (§ 3.6).
+sr_fl_6_xf_there_ok = { NOT = { AND = { sr_fl_6_xf_there_strength > 0 sr_fl_6_xf_there_strength < sr_fl_minimum_strength sr_fl_6_xf_there_colony >= 1 } } }
 sr_fl_6_xf_partner_here = {
 	OR = {
 		AND = { sr_det_to_value = 1 has_variable = sr_fl_1_loc has_variable = sr_fl_6_loc var:sr_fl_1_loc = var:sr_fl_6_loc }
@@ -10163,7 +10475,7 @@ sr_fl_7_xf_pick_here = {
 # (sr_det_to) is still here; the fleet it goes into carries no more marines
 # than its assault carriers hold, and this one no further past its room than
 # it is now.
-sr_fl_7_xf_moves = { OR = { sr_fl_7_xf_strength > 0 sr_fl_7_xf_marines_moved > 0 AND = { sr_fl_7_xf_left <= 0 sr_fl_7_strength_full > 0 } } }
+sr_fl_7_xf_moves = { OR = { sr_fl_7_xf_strength > 0 sr_fl_7_xf_marines_moved > 0 sr_fl_7_xf_colony > 0 AND = { sr_fl_7_xf_left <= 0 sr_fl_7_strength_full > 0 } } }
 # Some of its strength stays: else every marine goes with the last ship, and
 # the marines' - and + grey (sr_fleet_xfer_step_sgui).
 sr_fl_7_xf_some_stays = { sr_fl_7_xf_left > 0 }
@@ -10171,9 +10483,31 @@ sr_fl_7_xf_some_stays = { sr_fl_7_xf_left > 0 }
 # at none or every marine, where the roles' keys don't grey either.
 sr_fl_7_xf_marines_fewer = { OR = { sr_fl_7_xf_marines > sr_fl_7_xf_marines_least sr_fl_7_xf_marines_least <= 0 } }
 sr_fl_7_xf_marines_more = { OR = { sr_fl_7_xf_marines < sr_fl_7_xf_marines_most sr_fl_7_xf_marines_most >= sr_fl_7_marines_value } }
-sr_fl_7_xf_keeps = { sr_fl_7_xf_left >= sr_fl_minimum_strength }
+# A new fleet: this one keeps the minimum strength, or none of it and colony
+# ships (a fleet of them alone, Stage 3); the new one gets the minimum, or none
+# of it and colony ships.
+sr_fl_7_xf_keeps = { OR = { sr_fl_7_xf_left >= sr_fl_minimum_strength AND = { sr_fl_7_xf_left <= 0 sr_fl_7_xf_stay_colony >= 1 } } }
 sr_fl_7_xf_keeps_or_all = { OR = { sr_fl_7_xf_left >= sr_fl_minimum_strength sr_fl_7_xf_left <= 0 } }
-sr_fl_7_xf_new_min = { sr_fl_7_xf_strength >= sr_fl_minimum_strength }
+sr_fl_7_xf_new_min = { OR = { sr_fl_7_xf_strength >= sr_fl_minimum_strength AND = { sr_fl_7_xf_strength <= 0 sr_fl_7_xf_colony >= 1 } } }
+# Colony ships go only into a fleet carrying none or ships of their stage (one
+# stage a fleet, § 3.2).
+sr_fl_7_xf_stage_ok = {
+	OR = {
+		sr_fl_7_xf_colony <= 0
+		sr_det_to_value = 0
+		AND = { sr_det_to_value = 1 OR = { NOT = { sr_fl_1_carries_colony = yes } sr_fl_1_colony_stage_value = sr_fl_7_colony_stage_value } }
+		AND = { sr_det_to_value = 2 OR = { NOT = { sr_fl_2_carries_colony = yes } sr_fl_2_colony_stage_value = sr_fl_7_colony_stage_value } }
+		AND = { sr_det_to_value = 3 OR = { NOT = { sr_fl_3_carries_colony = yes } sr_fl_3_colony_stage_value = sr_fl_7_colony_stage_value } }
+		AND = { sr_det_to_value = 4 OR = { NOT = { sr_fl_4_carries_colony = yes } sr_fl_4_colony_stage_value = sr_fl_7_colony_stage_value } }
+		AND = { sr_det_to_value = 5 OR = { NOT = { sr_fl_5_carries_colony = yes } sr_fl_5_colony_stage_value = sr_fl_7_colony_stage_value } }
+		AND = { sr_det_to_value = 6 OR = { NOT = { sr_fl_6_carries_colony = yes } sr_fl_6_colony_stage_value = sr_fl_7_colony_stage_value } }
+		AND = { sr_det_to_value = 8 OR = { NOT = { sr_fl_8_carries_colony = yes } sr_fl_8_colony_stage_value = sr_fl_7_colony_stage_value } }
+		AND = { sr_det_to_value = 9 OR = { NOT = { sr_fl_9_carries_colony = yes } sr_fl_9_colony_stage_value = sr_fl_7_colony_stage_value } }
+	}
+}
+# The fleet it goes into, carrying colony ships, ends with the minimum strength
+# or none: an escort below it would be stripped at its month (§ 3.6).
+sr_fl_7_xf_there_ok = { NOT = { AND = { sr_fl_7_xf_there_strength > 0 sr_fl_7_xf_there_strength < sr_fl_minimum_strength sr_fl_7_xf_there_colony >= 1 } } }
 sr_fl_7_xf_partner_here = {
 	OR = {
 		AND = { sr_det_to_value = 1 has_variable = sr_fl_1_loc has_variable = sr_fl_7_loc var:sr_fl_1_loc = var:sr_fl_7_loc }
@@ -10214,7 +10548,7 @@ sr_fl_8_xf_pick_here = {
 # (sr_det_to) is still here; the fleet it goes into carries no more marines
 # than its assault carriers hold, and this one no further past its room than
 # it is now.
-sr_fl_8_xf_moves = { OR = { sr_fl_8_xf_strength > 0 sr_fl_8_xf_marines_moved > 0 AND = { sr_fl_8_xf_left <= 0 sr_fl_8_strength_full > 0 } } }
+sr_fl_8_xf_moves = { OR = { sr_fl_8_xf_strength > 0 sr_fl_8_xf_marines_moved > 0 sr_fl_8_xf_colony > 0 AND = { sr_fl_8_xf_left <= 0 sr_fl_8_strength_full > 0 } } }
 # Some of its strength stays: else every marine goes with the last ship, and
 # the marines' - and + grey (sr_fleet_xfer_step_sgui).
 sr_fl_8_xf_some_stays = { sr_fl_8_xf_left > 0 }
@@ -10222,9 +10556,31 @@ sr_fl_8_xf_some_stays = { sr_fl_8_xf_left > 0 }
 # at none or every marine, where the roles' keys don't grey either.
 sr_fl_8_xf_marines_fewer = { OR = { sr_fl_8_xf_marines > sr_fl_8_xf_marines_least sr_fl_8_xf_marines_least <= 0 } }
 sr_fl_8_xf_marines_more = { OR = { sr_fl_8_xf_marines < sr_fl_8_xf_marines_most sr_fl_8_xf_marines_most >= sr_fl_8_marines_value } }
-sr_fl_8_xf_keeps = { sr_fl_8_xf_left >= sr_fl_minimum_strength }
+# A new fleet: this one keeps the minimum strength, or none of it and colony
+# ships (a fleet of them alone, Stage 3); the new one gets the minimum, or none
+# of it and colony ships.
+sr_fl_8_xf_keeps = { OR = { sr_fl_8_xf_left >= sr_fl_minimum_strength AND = { sr_fl_8_xf_left <= 0 sr_fl_8_xf_stay_colony >= 1 } } }
 sr_fl_8_xf_keeps_or_all = { OR = { sr_fl_8_xf_left >= sr_fl_minimum_strength sr_fl_8_xf_left <= 0 } }
-sr_fl_8_xf_new_min = { sr_fl_8_xf_strength >= sr_fl_minimum_strength }
+sr_fl_8_xf_new_min = { OR = { sr_fl_8_xf_strength >= sr_fl_minimum_strength AND = { sr_fl_8_xf_strength <= 0 sr_fl_8_xf_colony >= 1 } } }
+# Colony ships go only into a fleet carrying none or ships of their stage (one
+# stage a fleet, § 3.2).
+sr_fl_8_xf_stage_ok = {
+	OR = {
+		sr_fl_8_xf_colony <= 0
+		sr_det_to_value = 0
+		AND = { sr_det_to_value = 1 OR = { NOT = { sr_fl_1_carries_colony = yes } sr_fl_1_colony_stage_value = sr_fl_8_colony_stage_value } }
+		AND = { sr_det_to_value = 2 OR = { NOT = { sr_fl_2_carries_colony = yes } sr_fl_2_colony_stage_value = sr_fl_8_colony_stage_value } }
+		AND = { sr_det_to_value = 3 OR = { NOT = { sr_fl_3_carries_colony = yes } sr_fl_3_colony_stage_value = sr_fl_8_colony_stage_value } }
+		AND = { sr_det_to_value = 4 OR = { NOT = { sr_fl_4_carries_colony = yes } sr_fl_4_colony_stage_value = sr_fl_8_colony_stage_value } }
+		AND = { sr_det_to_value = 5 OR = { NOT = { sr_fl_5_carries_colony = yes } sr_fl_5_colony_stage_value = sr_fl_8_colony_stage_value } }
+		AND = { sr_det_to_value = 6 OR = { NOT = { sr_fl_6_carries_colony = yes } sr_fl_6_colony_stage_value = sr_fl_8_colony_stage_value } }
+		AND = { sr_det_to_value = 7 OR = { NOT = { sr_fl_7_carries_colony = yes } sr_fl_7_colony_stage_value = sr_fl_8_colony_stage_value } }
+		AND = { sr_det_to_value = 9 OR = { NOT = { sr_fl_9_carries_colony = yes } sr_fl_9_colony_stage_value = sr_fl_8_colony_stage_value } }
+	}
+}
+# The fleet it goes into, carrying colony ships, ends with the minimum strength
+# or none: an escort below it would be stripped at its month (§ 3.6).
+sr_fl_8_xf_there_ok = { NOT = { AND = { sr_fl_8_xf_there_strength > 0 sr_fl_8_xf_there_strength < sr_fl_minimum_strength sr_fl_8_xf_there_colony >= 1 } } }
 sr_fl_8_xf_partner_here = {
 	OR = {
 		AND = { sr_det_to_value = 1 has_variable = sr_fl_1_loc has_variable = sr_fl_8_loc var:sr_fl_1_loc = var:sr_fl_8_loc }
@@ -10265,7 +10621,7 @@ sr_fl_9_xf_pick_here = {
 # (sr_det_to) is still here; the fleet it goes into carries no more marines
 # than its assault carriers hold, and this one no further past its room than
 # it is now.
-sr_fl_9_xf_moves = { OR = { sr_fl_9_xf_strength > 0 sr_fl_9_xf_marines_moved > 0 AND = { sr_fl_9_xf_left <= 0 sr_fl_9_strength_full > 0 } } }
+sr_fl_9_xf_moves = { OR = { sr_fl_9_xf_strength > 0 sr_fl_9_xf_marines_moved > 0 sr_fl_9_xf_colony > 0 AND = { sr_fl_9_xf_left <= 0 sr_fl_9_strength_full > 0 } } }
 # Some of its strength stays: else every marine goes with the last ship, and
 # the marines' - and + grey (sr_fleet_xfer_step_sgui).
 sr_fl_9_xf_some_stays = { sr_fl_9_xf_left > 0 }
@@ -10273,9 +10629,31 @@ sr_fl_9_xf_some_stays = { sr_fl_9_xf_left > 0 }
 # at none or every marine, where the roles' keys don't grey either.
 sr_fl_9_xf_marines_fewer = { OR = { sr_fl_9_xf_marines > sr_fl_9_xf_marines_least sr_fl_9_xf_marines_least <= 0 } }
 sr_fl_9_xf_marines_more = { OR = { sr_fl_9_xf_marines < sr_fl_9_xf_marines_most sr_fl_9_xf_marines_most >= sr_fl_9_marines_value } }
-sr_fl_9_xf_keeps = { sr_fl_9_xf_left >= sr_fl_minimum_strength }
+# A new fleet: this one keeps the minimum strength, or none of it and colony
+# ships (a fleet of them alone, Stage 3); the new one gets the minimum, or none
+# of it and colony ships.
+sr_fl_9_xf_keeps = { OR = { sr_fl_9_xf_left >= sr_fl_minimum_strength AND = { sr_fl_9_xf_left <= 0 sr_fl_9_xf_stay_colony >= 1 } } }
 sr_fl_9_xf_keeps_or_all = { OR = { sr_fl_9_xf_left >= sr_fl_minimum_strength sr_fl_9_xf_left <= 0 } }
-sr_fl_9_xf_new_min = { sr_fl_9_xf_strength >= sr_fl_minimum_strength }
+sr_fl_9_xf_new_min = { OR = { sr_fl_9_xf_strength >= sr_fl_minimum_strength AND = { sr_fl_9_xf_strength <= 0 sr_fl_9_xf_colony >= 1 } } }
+# Colony ships go only into a fleet carrying none or ships of their stage (one
+# stage a fleet, § 3.2).
+sr_fl_9_xf_stage_ok = {
+	OR = {
+		sr_fl_9_xf_colony <= 0
+		sr_det_to_value = 0
+		AND = { sr_det_to_value = 1 OR = { NOT = { sr_fl_1_carries_colony = yes } sr_fl_1_colony_stage_value = sr_fl_9_colony_stage_value } }
+		AND = { sr_det_to_value = 2 OR = { NOT = { sr_fl_2_carries_colony = yes } sr_fl_2_colony_stage_value = sr_fl_9_colony_stage_value } }
+		AND = { sr_det_to_value = 3 OR = { NOT = { sr_fl_3_carries_colony = yes } sr_fl_3_colony_stage_value = sr_fl_9_colony_stage_value } }
+		AND = { sr_det_to_value = 4 OR = { NOT = { sr_fl_4_carries_colony = yes } sr_fl_4_colony_stage_value = sr_fl_9_colony_stage_value } }
+		AND = { sr_det_to_value = 5 OR = { NOT = { sr_fl_5_carries_colony = yes } sr_fl_5_colony_stage_value = sr_fl_9_colony_stage_value } }
+		AND = { sr_det_to_value = 6 OR = { NOT = { sr_fl_6_carries_colony = yes } sr_fl_6_colony_stage_value = sr_fl_9_colony_stage_value } }
+		AND = { sr_det_to_value = 7 OR = { NOT = { sr_fl_7_carries_colony = yes } sr_fl_7_colony_stage_value = sr_fl_9_colony_stage_value } }
+		AND = { sr_det_to_value = 8 OR = { NOT = { sr_fl_8_carries_colony = yes } sr_fl_8_colony_stage_value = sr_fl_9_colony_stage_value } }
+	}
+}
+# The fleet it goes into, carrying colony ships, ends with the minimum strength
+# or none: an escort below it would be stripped at its month (§ 3.6).
+sr_fl_9_xf_there_ok = { NOT = { AND = { sr_fl_9_xf_there_strength > 0 sr_fl_9_xf_there_strength < sr_fl_minimum_strength sr_fl_9_xf_there_colony >= 1 } } }
 sr_fl_9_xf_partner_here = {
 	OR = {
 		AND = { sr_det_to_value = 1 has_variable = sr_fl_1_loc has_variable = sr_fl_9_loc var:sr_fl_1_loc = var:sr_fl_9_loc }
@@ -10656,6 +11034,22 @@ sr_fl_cf_any_idle_at_earth = {
 		sr_fl_9_cf_idle_at_earth = yes
 	}
 }
+# By hand (Stage 3, § 3.1): the next colony ship has somewhere to go up, a
+# colony fleet of its stage waiting at Earth or an empty slot.
+sr_cf_hand_has_room = {
+	OR = {
+		sr_fl_has_free_slot = yes
+		sr_fl_1_cf_hand_stack = yes
+		sr_fl_2_cf_hand_stack = yes
+		sr_fl_3_cf_hand_stack = yes
+		sr_fl_4_cf_hand_stack = yes
+		sr_fl_5_cf_hand_stack = yes
+		sr_fl_6_cf_hand_stack = yes
+		sr_fl_7_cf_hand_stack = yes
+		sr_fl_8_cf_hand_stack = yes
+		sr_fl_9_cf_hand_stack = yes
+	}
+}
 # A slot for a colony ship to the location LOC, of stage STAGE: an empty one, or
 # under Full a colony fleet waiting at Earth that would go instead (the test of
 # sr_fl_cf_find_reuse).
@@ -10665,15 +11059,15 @@ sr_cf_slot_for_inner_2 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 2 sr_fl_1_may_depart_inner = yes }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 2 sr_fl_2_may_depart_inner = yes }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 2 sr_fl_3_may_depart_inner = yes }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 2 sr_fl_4_may_depart_inner = yes }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 2 sr_fl_5_may_depart_inner = yes }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 2 sr_fl_6_may_depart_inner = yes }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 2 sr_fl_7_may_depart_inner = yes }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 2 sr_fl_8_may_depart_inner = yes }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 2 sr_fl_9_may_depart_inner = yes }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 2 sr_fl_1_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 2 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 2 sr_fl_2_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 2 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 2 sr_fl_3_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 2 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 2 sr_fl_4_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 2 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 2 sr_fl_5_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 2 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 2 sr_fl_6_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 2 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 2 sr_fl_7_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 2 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 2 sr_fl_8_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 2 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 2 sr_fl_9_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 2 } } }
 			}
 		}
 	}
@@ -10684,15 +11078,15 @@ sr_cf_slot_for_inner_3 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 3 sr_fl_1_may_depart_inner = yes }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 3 sr_fl_2_may_depart_inner = yes }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 3 sr_fl_3_may_depart_inner = yes }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 3 sr_fl_4_may_depart_inner = yes }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 3 sr_fl_5_may_depart_inner = yes }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 3 sr_fl_6_may_depart_inner = yes }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 3 sr_fl_7_may_depart_inner = yes }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 3 sr_fl_8_may_depart_inner = yes }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 3 sr_fl_9_may_depart_inner = yes }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 3 sr_fl_1_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 2 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 3 sr_fl_2_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 2 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 3 sr_fl_3_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 2 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 3 sr_fl_4_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 2 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 3 sr_fl_5_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 2 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 3 sr_fl_6_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 2 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 3 sr_fl_7_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 2 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 3 sr_fl_8_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 2 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 3 sr_fl_9_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 2 } } }
 			}
 		}
 	}
@@ -10703,15 +11097,15 @@ sr_cf_slot_for_mars_1 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 1 sr_fl_1_may_depart_mars = yes }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 1 sr_fl_2_may_depart_mars = yes }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 1 sr_fl_3_may_depart_mars = yes }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 1 sr_fl_4_may_depart_mars = yes }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 1 sr_fl_5_may_depart_mars = yes }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 1 sr_fl_6_may_depart_mars = yes }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 1 sr_fl_7_may_depart_mars = yes }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 1 sr_fl_8_may_depart_mars = yes }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 1 sr_fl_9_may_depart_mars = yes }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 1 sr_fl_1_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 3 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 1 sr_fl_2_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 3 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 1 sr_fl_3_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 3 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 1 sr_fl_4_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 3 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 1 sr_fl_5_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 3 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 1 sr_fl_6_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 3 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 1 sr_fl_7_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 3 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 1 sr_fl_8_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 3 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 1 sr_fl_9_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 3 } } }
 			}
 		}
 	}
@@ -10722,15 +11116,15 @@ sr_cf_slot_for_asteroids_1 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 1 sr_fl_1_may_depart_asteroids = yes }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 1 sr_fl_2_may_depart_asteroids = yes }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 1 sr_fl_3_may_depart_asteroids = yes }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 1 sr_fl_4_may_depart_asteroids = yes }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 1 sr_fl_5_may_depart_asteroids = yes }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 1 sr_fl_6_may_depart_asteroids = yes }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 1 sr_fl_7_may_depart_asteroids = yes }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 1 sr_fl_8_may_depart_asteroids = yes }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 1 sr_fl_9_may_depart_asteroids = yes }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 1 sr_fl_1_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 4 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 1 sr_fl_2_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 4 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 1 sr_fl_3_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 4 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 1 sr_fl_4_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 4 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 1 sr_fl_5_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 4 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 1 sr_fl_6_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 4 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 1 sr_fl_7_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 4 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 1 sr_fl_8_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 4 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 1 sr_fl_9_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 4 } } }
 			}
 		}
 	}
@@ -10741,15 +11135,15 @@ sr_cf_slot_for_jupiter_2 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 2 sr_fl_1_may_depart_jupiter = yes }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 2 sr_fl_2_may_depart_jupiter = yes }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 2 sr_fl_3_may_depart_jupiter = yes }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 2 sr_fl_4_may_depart_jupiter = yes }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 2 sr_fl_5_may_depart_jupiter = yes }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 2 sr_fl_6_may_depart_jupiter = yes }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 2 sr_fl_7_may_depart_jupiter = yes }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 2 sr_fl_8_may_depart_jupiter = yes }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 2 sr_fl_9_may_depart_jupiter = yes }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 2 sr_fl_1_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 5 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 2 sr_fl_2_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 5 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 2 sr_fl_3_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 5 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 2 sr_fl_4_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 5 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 2 sr_fl_5_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 5 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 2 sr_fl_6_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 5 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 2 sr_fl_7_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 5 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 2 sr_fl_8_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 5 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 2 sr_fl_9_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 5 } } }
 			}
 		}
 	}
@@ -10760,15 +11154,15 @@ sr_cf_slot_for_saturn_3 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 3 sr_fl_1_may_depart_saturn = yes }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 3 sr_fl_2_may_depart_saturn = yes }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 3 sr_fl_3_may_depart_saturn = yes }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 3 sr_fl_4_may_depart_saturn = yes }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 3 sr_fl_5_may_depart_saturn = yes }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 3 sr_fl_6_may_depart_saturn = yes }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 3 sr_fl_7_may_depart_saturn = yes }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 3 sr_fl_8_may_depart_saturn = yes }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 3 sr_fl_9_may_depart_saturn = yes }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 3 sr_fl_1_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 6 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 3 sr_fl_2_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 6 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 3 sr_fl_3_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 6 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 3 sr_fl_4_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 6 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 3 sr_fl_5_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 6 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 3 sr_fl_6_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 6 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 3 sr_fl_7_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 6 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 3 sr_fl_8_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 6 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 3 sr_fl_9_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 6 } } }
 			}
 		}
 	}
@@ -10779,15 +11173,15 @@ sr_cf_slot_for_uranus_4 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 4 sr_fl_1_may_depart_uranus = yes }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 4 sr_fl_2_may_depart_uranus = yes }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 4 sr_fl_3_may_depart_uranus = yes }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 4 sr_fl_4_may_depart_uranus = yes }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 4 sr_fl_5_may_depart_uranus = yes }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 4 sr_fl_6_may_depart_uranus = yes }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 4 sr_fl_7_may_depart_uranus = yes }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 4 sr_fl_8_may_depart_uranus = yes }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 4 sr_fl_9_may_depart_uranus = yes }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 4 sr_fl_1_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 7 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 4 sr_fl_2_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 7 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 4 sr_fl_3_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 7 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 4 sr_fl_4_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 7 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 4 sr_fl_5_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 7 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 4 sr_fl_6_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 7 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 4 sr_fl_7_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 7 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 4 sr_fl_8_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 7 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 4 sr_fl_9_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 7 } } }
 			}
 		}
 	}
@@ -10798,15 +11192,15 @@ sr_cf_slot_for_neptune_4 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 4 sr_fl_1_may_depart_neptune = yes }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 4 sr_fl_2_may_depart_neptune = yes }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 4 sr_fl_3_may_depart_neptune = yes }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 4 sr_fl_4_may_depart_neptune = yes }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 4 sr_fl_5_may_depart_neptune = yes }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 4 sr_fl_6_may_depart_neptune = yes }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 4 sr_fl_7_may_depart_neptune = yes }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 4 sr_fl_8_may_depart_neptune = yes }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 4 sr_fl_9_may_depart_neptune = yes }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 4 sr_fl_1_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 8 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 4 sr_fl_2_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 8 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 4 sr_fl_3_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 8 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 4 sr_fl_4_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 8 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 4 sr_fl_5_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 8 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 4 sr_fl_6_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 8 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 4 sr_fl_7_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 8 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 4 sr_fl_8_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 8 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 4 sr_fl_9_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 8 } } }
 			}
 		}
 	}
@@ -10817,15 +11211,15 @@ sr_cf_slot_for_kuiper_5 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 5 sr_fl_1_may_depart_kuiper = yes }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 5 sr_fl_2_may_depart_kuiper = yes }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 5 sr_fl_3_may_depart_kuiper = yes }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 5 sr_fl_4_may_depart_kuiper = yes }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 5 sr_fl_5_may_depart_kuiper = yes }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 5 sr_fl_6_may_depart_kuiper = yes }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 5 sr_fl_7_may_depart_kuiper = yes }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 5 sr_fl_8_may_depart_kuiper = yes }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 5 sr_fl_9_may_depart_kuiper = yes }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 5 sr_fl_1_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 9 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 5 sr_fl_2_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 9 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 5 sr_fl_3_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 9 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 5 sr_fl_4_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 9 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 5 sr_fl_5_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 9 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 5 sr_fl_6_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 9 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 5 sr_fl_7_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 9 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 5 sr_fl_8_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 9 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 5 sr_fl_9_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 9 } } }
 			}
 		}
 	}

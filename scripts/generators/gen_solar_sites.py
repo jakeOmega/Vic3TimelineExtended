@@ -2554,6 +2554,52 @@ def render_fleet_triggers() -> list[str]:
             "sr_cf_scope_site_held = {", "\tOR = {"]
     out += [f"\t\tAND = {{ scope:site = {s.index} global_var:sr_site_holder_{s.key} ?= this }}" for s in SITES]
     out += ["\t}", "}"]
+    out += render_found_pick_triggers()
+    return out
+
+
+def render_found_pick_triggers() -> list[str]:
+    """The Found popup's world (scope:pick, a world's index; colony ships design
+    § 6.3): each of Found's conditions on its own, so a greyed Found names its
+    reason. Unclaimed; not ruined; open to us (sr_cf_targetable_<key>: the Mars
+    Landing, Deep Space Exploration or a colony beyond the Moon); of stage STAGE
+    or lower (sr_cf_pick_stage_upto_<stage>, read against the ships' stage)."""
+    out = ["", "# The Found popup's world (scope:pick): unclaimed, not ruined, open to us",
+           "# (sr_cf_targetable_<key>), of a stage up to each stage.",
+           "sr_cf_pick_unclaimed = {", "\tOR = {"]
+    out += [f"\t\tAND = {{ scope:pick = {s.index} NOT = {{ has_global_variable = sr_colony_{s.key} }} }}" for s in SITES]
+    out += ["\t}", "}", "sr_cf_pick_unruined = {", "\tOR = {"]
+    out += [f"\t\tAND = {{ scope:pick = {s.index} NOT = {{ has_global_variable = sr_site_ruined_{s.key} }} }}" for s in SITES]
+    out += ["\t}", "}", "sr_cf_pick_targetable = {", "\tOR = {"]
+    out += [f"\t\tAND = {{ scope:pick = {s.index} sr_cf_targetable_{s.key} = yes }}" for s in SITES]
+    out += ["\t}", "}"]
+    for stage in sorted(STAGE_GOALS):
+        out += [f"sr_cf_pick_stage_upto_{stage} = {{", "\tOR = {"]
+        out += [f"\t\tscope:pick = {s.index}" for s in SITES if s.stage <= stage]
+        out += ["\t}", "}"]
+    return out
+
+
+def render_cf_hand_values() -> list[str]:
+    """By hand (colony ships design § 3.1): the stage of the next colony ship,
+    our target's while we may target it, else the lowest stage with a world we
+    may target (sr_cf_targetable_<key>), -1 with none; and its price, that
+    stage's goal (sr_colonization_goal_stage_<n>), with no premium and no Moon
+    Landing discount (the refund at Found returns the discount)."""
+    stages = sorted(STAGE_GOALS)
+    out = ["", "# By hand: the next colony ship's stage (our target's, else the lowest stage",
+           "# with a world we may target; -1 none) and its price, that stage's goal.",
+           "sr_cf_hand_stage = {", "\tvalue = -1", "\tif = {", "\t\tlimit = { sr_cf_target_valid = yes }"]
+    for stage in stages:
+        out += [f"\t\tif = {{ limit = {{ OR = {{ " + " ".join(f"var:sr_cf_target = {s.index}" for s in SITES if s.stage == stage)
+                + f" }} }} value = {stage} }}"]
+    out.append("\t}")
+    for stage in stages:
+        out += [f"\telse_if = {{ limit = {{ OR = {{ "
+                + " ".join(f"sr_cf_targetable_{s.key} = yes" for s in SITES if s.stage == stage) + f" }} }} value = {stage} }}"]
+    out += ["}", "sr_cf_hand_goal = {", "\tvalue = 0"]
+    out += [f"\tif = {{ limit = {{ sr_cf_hand_stage = {stage} }} value = sr_colonization_goal_stage_{stage} }}" for stage in stages]
+    out += ["}"]
     return out
 
 
@@ -2596,7 +2642,7 @@ def render_values() -> str:
     out += [f"sr_cede_held_{s.key} = {{ value = 0 if = {{ limit = {{ global_var:sr_site_holder_{s.key} ?= this }} value = 1 }} }}"
             for s in SITES]
     out += [""]
-    out += (render_fleet_values() + [""] + render_population_values() + [""] + render_module_values()
+    out += (render_fleet_values() + render_cf_hand_values() + [""] + render_population_values() + [""] + render_module_values()
             + [""] + render_terra_values() + [""] + render_dismantle_values() + [""] + render_autonomy_values() + [""] + render_slice6_values() + [""] + render_window_values())
     return "\n".join(out) + "\n"
 
@@ -5710,6 +5756,9 @@ def render_custom_loc() -> str:
              *[(f"sr_cf_slot_{n}_name", f"sr_cf_{n}_site") for n in range(1, FLEET_SLOTS + 1)],
              ("sr_cf_notice_target_name", "sr_cf_notice_target"),
              ("sr_cf_notice_founded_name", "sr_cf_notice_founded"),
+             # The caught notice's world, its own variable (colony ships Stage 3: the
+             # caught and the waiting or diverted notices no longer share one).
+             ("sr_cf_notice_caught_target_name", "sr_cf_notice_caught_target"),
              # The module queue (slice 4 design § 11): each place's world.
              *[(f"sr_mq_{n}_world_name", f"sr_mq_{n}_site") for n in range(1, QUEUE_SLOTS + 1)],
              # Slice 5's events (design § 10): each one's world.

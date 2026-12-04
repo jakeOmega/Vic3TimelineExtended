@@ -1486,3 +1486,13 @@ sr_disp_eb_unassigned = {
 	subtract = sr_eb_assigned
 	min = 0
 }
+
+# Colony Fleets' Dispatch under Full Colonies (colony ships design § 6.1, Stage
+# 3): 1 By Hand (sr_cf_by_hand), 0 Automatic.
+sr_disp_cf_by_hand = {
+	value = 0
+	if = {
+		limit = { has_variable = sr_cf_by_hand }
+		value = 1
+	}
+}

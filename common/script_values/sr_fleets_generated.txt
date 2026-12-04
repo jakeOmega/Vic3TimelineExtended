@@ -111,6 +111,15 @@ sr_fl_1_colony_site_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_1_colony_site } value = var:sr_fl_1_colony_site }
 }
+sr_fl_1_cf_ship_goal = {
+	value = 0
+	if = { limit = { sr_fl_1_colony_stage_value = 0 } value = sr_colonization_goal_stage_0 }
+	if = { limit = { sr_fl_1_colony_stage_value = 1 } value = sr_colonization_goal_stage_1 }
+	if = { limit = { sr_fl_1_colony_stage_value = 2 } value = sr_colonization_goal_stage_2 }
+	if = { limit = { sr_fl_1_colony_stage_value = 3 } value = sr_colonization_goal_stage_3 }
+	if = { limit = { sr_fl_1_colony_stage_value = 4 } value = sr_colonization_goal_stage_4 }
+	if = { limit = { sr_fl_1_colony_stage_value = 5 } value = sr_colonization_goal_stage_5 }
+}
 sr_fl_1_loc_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_1_loc } value = var:sr_fl_1_loc }
@@ -1266,6 +1275,15 @@ sr_fl_2_colony_stage_value = {
 sr_fl_2_colony_site_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_2_colony_site } value = var:sr_fl_2_colony_site }
+}
+sr_fl_2_cf_ship_goal = {
+	value = 0
+	if = { limit = { sr_fl_2_colony_stage_value = 0 } value = sr_colonization_goal_stage_0 }
+	if = { limit = { sr_fl_2_colony_stage_value = 1 } value = sr_colonization_goal_stage_1 }
+	if = { limit = { sr_fl_2_colony_stage_value = 2 } value = sr_colonization_goal_stage_2 }
+	if = { limit = { sr_fl_2_colony_stage_value = 3 } value = sr_colonization_goal_stage_3 }
+	if = { limit = { sr_fl_2_colony_stage_value = 4 } value = sr_colonization_goal_stage_4 }
+	if = { limit = { sr_fl_2_colony_stage_value = 5 } value = sr_colonization_goal_stage_5 }
 }
 sr_fl_2_loc_value = {
 	value = 0
@@ -2423,6 +2441,15 @@ sr_fl_3_colony_site_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_3_colony_site } value = var:sr_fl_3_colony_site }
 }
+sr_fl_3_cf_ship_goal = {
+	value = 0
+	if = { limit = { sr_fl_3_colony_stage_value = 0 } value = sr_colonization_goal_stage_0 }
+	if = { limit = { sr_fl_3_colony_stage_value = 1 } value = sr_colonization_goal_stage_1 }
+	if = { limit = { sr_fl_3_colony_stage_value = 2 } value = sr_colonization_goal_stage_2 }
+	if = { limit = { sr_fl_3_colony_stage_value = 3 } value = sr_colonization_goal_stage_3 }
+	if = { limit = { sr_fl_3_colony_stage_value = 4 } value = sr_colonization_goal_stage_4 }
+	if = { limit = { sr_fl_3_colony_stage_value = 5 } value = sr_colonization_goal_stage_5 }
+}
 sr_fl_3_loc_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_3_loc } value = var:sr_fl_3_loc }
@@ -3578,6 +3605,15 @@ sr_fl_4_colony_stage_value = {
 sr_fl_4_colony_site_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_4_colony_site } value = var:sr_fl_4_colony_site }
+}
+sr_fl_4_cf_ship_goal = {
+	value = 0
+	if = { limit = { sr_fl_4_colony_stage_value = 0 } value = sr_colonization_goal_stage_0 }
+	if = { limit = { sr_fl_4_colony_stage_value = 1 } value = sr_colonization_goal_stage_1 }
+	if = { limit = { sr_fl_4_colony_stage_value = 2 } value = sr_colonization_goal_stage_2 }
+	if = { limit = { sr_fl_4_colony_stage_value = 3 } value = sr_colonization_goal_stage_3 }
+	if = { limit = { sr_fl_4_colony_stage_value = 4 } value = sr_colonization_goal_stage_4 }
+	if = { limit = { sr_fl_4_colony_stage_value = 5 } value = sr_colonization_goal_stage_5 }
 }
 sr_fl_4_loc_value = {
 	value = 0
@@ -4735,6 +4771,15 @@ sr_fl_5_colony_site_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_5_colony_site } value = var:sr_fl_5_colony_site }
 }
+sr_fl_5_cf_ship_goal = {
+	value = 0
+	if = { limit = { sr_fl_5_colony_stage_value = 0 } value = sr_colonization_goal_stage_0 }
+	if = { limit = { sr_fl_5_colony_stage_value = 1 } value = sr_colonization_goal_stage_1 }
+	if = { limit = { sr_fl_5_colony_stage_value = 2 } value = sr_colonization_goal_stage_2 }
+	if = { limit = { sr_fl_5_colony_stage_value = 3 } value = sr_colonization_goal_stage_3 }
+	if = { limit = { sr_fl_5_colony_stage_value = 4 } value = sr_colonization_goal_stage_4 }
+	if = { limit = { sr_fl_5_colony_stage_value = 5 } value = sr_colonization_goal_stage_5 }
+}
 sr_fl_5_loc_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_5_loc } value = var:sr_fl_5_loc }
@@ -5890,6 +5935,15 @@ sr_fl_6_colony_stage_value = {
 sr_fl_6_colony_site_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_6_colony_site } value = var:sr_fl_6_colony_site }
+}
+sr_fl_6_cf_ship_goal = {
+	value = 0
+	if = { limit = { sr_fl_6_colony_stage_value = 0 } value = sr_colonization_goal_stage_0 }
+	if = { limit = { sr_fl_6_colony_stage_value = 1 } value = sr_colonization_goal_stage_1 }
+	if = { limit = { sr_fl_6_colony_stage_value = 2 } value = sr_colonization_goal_stage_2 }
+	if = { limit = { sr_fl_6_colony_stage_value = 3 } value = sr_colonization_goal_stage_3 }
+	if = { limit = { sr_fl_6_colony_stage_value = 4 } value = sr_colonization_goal_stage_4 }
+	if = { limit = { sr_fl_6_colony_stage_value = 5 } value = sr_colonization_goal_stage_5 }
 }
 sr_fl_6_loc_value = {
 	value = 0
@@ -7047,6 +7101,15 @@ sr_fl_7_colony_site_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_7_colony_site } value = var:sr_fl_7_colony_site }
 }
+sr_fl_7_cf_ship_goal = {
+	value = 0
+	if = { limit = { sr_fl_7_colony_stage_value = 0 } value = sr_colonization_goal_stage_0 }
+	if = { limit = { sr_fl_7_colony_stage_value = 1 } value = sr_colonization_goal_stage_1 }
+	if = { limit = { sr_fl_7_colony_stage_value = 2 } value = sr_colonization_goal_stage_2 }
+	if = { limit = { sr_fl_7_colony_stage_value = 3 } value = sr_colonization_goal_stage_3 }
+	if = { limit = { sr_fl_7_colony_stage_value = 4 } value = sr_colonization_goal_stage_4 }
+	if = { limit = { sr_fl_7_colony_stage_value = 5 } value = sr_colonization_goal_stage_5 }
+}
 sr_fl_7_loc_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_7_loc } value = var:sr_fl_7_loc }
@@ -8203,6 +8266,15 @@ sr_fl_8_colony_site_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_8_colony_site } value = var:sr_fl_8_colony_site }
 }
+sr_fl_8_cf_ship_goal = {
+	value = 0
+	if = { limit = { sr_fl_8_colony_stage_value = 0 } value = sr_colonization_goal_stage_0 }
+	if = { limit = { sr_fl_8_colony_stage_value = 1 } value = sr_colonization_goal_stage_1 }
+	if = { limit = { sr_fl_8_colony_stage_value = 2 } value = sr_colonization_goal_stage_2 }
+	if = { limit = { sr_fl_8_colony_stage_value = 3 } value = sr_colonization_goal_stage_3 }
+	if = { limit = { sr_fl_8_colony_stage_value = 4 } value = sr_colonization_goal_stage_4 }
+	if = { limit = { sr_fl_8_colony_stage_value = 5 } value = sr_colonization_goal_stage_5 }
+}
 sr_fl_8_loc_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_8_loc } value = var:sr_fl_8_loc }
@@ -9358,6 +9430,15 @@ sr_fl_9_colony_stage_value = {
 sr_fl_9_colony_site_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_9_colony_site } value = var:sr_fl_9_colony_site }
+}
+sr_fl_9_cf_ship_goal = {
+	value = 0
+	if = { limit = { sr_fl_9_colony_stage_value = 0 } value = sr_colonization_goal_stage_0 }
+	if = { limit = { sr_fl_9_colony_stage_value = 1 } value = sr_colonization_goal_stage_1 }
+	if = { limit = { sr_fl_9_colony_stage_value = 2 } value = sr_colonization_goal_stage_2 }
+	if = { limit = { sr_fl_9_colony_stage_value = 3 } value = sr_colonization_goal_stage_3 }
+	if = { limit = { sr_fl_9_colony_stage_value = 4 } value = sr_colonization_goal_stage_4 }
+	if = { limit = { sr_fl_9_colony_stage_value = 5 } value = sr_colonization_goal_stage_5 }
 }
 sr_fl_9_loc_value = {
 	value = 0
@@ -10595,6 +10676,25 @@ sr_fl_1_xf_there_marines = {
 }
 # How far past its carriers' room the fleet would be after.
 sr_fl_1_xf_stay_over = { value = sr_fl_1_xf_stay_marines subtract = sr_fl_1_xf_stay_room min = 0 }
+# Its colony ships (Stage 3, § 3.2): whole ships, held to 0 and the ships aboard.
+sr_fl_1_xf_colony = {
+	value = 0
+	if = { limit = { has_variable = sr_det_amt_colony } value = var:sr_det_amt_colony }
+	max = sr_fl_1_colony_value
+	min = 0
+}
+sr_fl_1_xf_stay_colony = { value = sr_fl_1_colony_value subtract = sr_fl_1_xf_colony }
+sr_fl_1_xf_there_colony = {
+	value = sr_fl_1_xf_colony
+	if = { limit = { sr_det_to_value = 2 } add = sr_fl_2_colony_value }
+	if = { limit = { sr_det_to_value = 3 } add = sr_fl_3_colony_value }
+	if = { limit = { sr_det_to_value = 4 } add = sr_fl_4_colony_value }
+	if = { limit = { sr_det_to_value = 5 } add = sr_fl_5_colony_value }
+	if = { limit = { sr_det_to_value = 6 } add = sr_fl_6_colony_value }
+	if = { limit = { sr_det_to_value = 7 } add = sr_fl_7_colony_value }
+	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_colony_value }
+	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_colony_value }
+}
 # Slot 1's Marines popup: the amount to land or embark, held to 0 and the
 # marines aboard or the carriers' room, whichever is more.
 sr_fl_1_ld_most = { value = sr_fl_1_marines_value min = sr_fl_1_marine_capacity }
@@ -10783,6 +10883,25 @@ sr_fl_2_xf_there_marines = {
 }
 # How far past its carriers' room the fleet would be after.
 sr_fl_2_xf_stay_over = { value = sr_fl_2_xf_stay_marines subtract = sr_fl_2_xf_stay_room min = 0 }
+# Its colony ships (Stage 3, § 3.2): whole ships, held to 0 and the ships aboard.
+sr_fl_2_xf_colony = {
+	value = 0
+	if = { limit = { has_variable = sr_det_amt_colony } value = var:sr_det_amt_colony }
+	max = sr_fl_2_colony_value
+	min = 0
+}
+sr_fl_2_xf_stay_colony = { value = sr_fl_2_colony_value subtract = sr_fl_2_xf_colony }
+sr_fl_2_xf_there_colony = {
+	value = sr_fl_2_xf_colony
+	if = { limit = { sr_det_to_value = 1 } add = sr_fl_1_colony_value }
+	if = { limit = { sr_det_to_value = 3 } add = sr_fl_3_colony_value }
+	if = { limit = { sr_det_to_value = 4 } add = sr_fl_4_colony_value }
+	if = { limit = { sr_det_to_value = 5 } add = sr_fl_5_colony_value }
+	if = { limit = { sr_det_to_value = 6 } add = sr_fl_6_colony_value }
+	if = { limit = { sr_det_to_value = 7 } add = sr_fl_7_colony_value }
+	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_colony_value }
+	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_colony_value }
+}
 # Slot 2's Marines popup: the amount to land or embark, held to 0 and the
 # marines aboard or the carriers' room, whichever is more.
 sr_fl_2_ld_most = { value = sr_fl_2_marines_value min = sr_fl_2_marine_capacity }
@@ -10971,6 +11090,25 @@ sr_fl_3_xf_there_marines = {
 }
 # How far past its carriers' room the fleet would be after.
 sr_fl_3_xf_stay_over = { value = sr_fl_3_xf_stay_marines subtract = sr_fl_3_xf_stay_room min = 0 }
+# Its colony ships (Stage 3, § 3.2): whole ships, held to 0 and the ships aboard.
+sr_fl_3_xf_colony = {
+	value = 0
+	if = { limit = { has_variable = sr_det_amt_colony } value = var:sr_det_amt_colony }
+	max = sr_fl_3_colony_value
+	min = 0
+}
+sr_fl_3_xf_stay_colony = { value = sr_fl_3_colony_value subtract = sr_fl_3_xf_colony }
+sr_fl_3_xf_there_colony = {
+	value = sr_fl_3_xf_colony
+	if = { limit = { sr_det_to_value = 1 } add = sr_fl_1_colony_value }
+	if = { limit = { sr_det_to_value = 2 } add = sr_fl_2_colony_value }
+	if = { limit = { sr_det_to_value = 4 } add = sr_fl_4_colony_value }
+	if = { limit = { sr_det_to_value = 5 } add = sr_fl_5_colony_value }
+	if = { limit = { sr_det_to_value = 6 } add = sr_fl_6_colony_value }
+	if = { limit = { sr_det_to_value = 7 } add = sr_fl_7_colony_value }
+	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_colony_value }
+	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_colony_value }
+}
 # Slot 3's Marines popup: the amount to land or embark, held to 0 and the
 # marines aboard or the carriers' room, whichever is more.
 sr_fl_3_ld_most = { value = sr_fl_3_marines_value min = sr_fl_3_marine_capacity }
@@ -11159,6 +11297,25 @@ sr_fl_4_xf_there_marines = {
 }
 # How far past its carriers' room the fleet would be after.
 sr_fl_4_xf_stay_over = { value = sr_fl_4_xf_stay_marines subtract = sr_fl_4_xf_stay_room min = 0 }
+# Its colony ships (Stage 3, § 3.2): whole ships, held to 0 and the ships aboard.
+sr_fl_4_xf_colony = {
+	value = 0
+	if = { limit = { has_variable = sr_det_amt_colony } value = var:sr_det_amt_colony }
+	max = sr_fl_4_colony_value
+	min = 0
+}
+sr_fl_4_xf_stay_colony = { value = sr_fl_4_colony_value subtract = sr_fl_4_xf_colony }
+sr_fl_4_xf_there_colony = {
+	value = sr_fl_4_xf_colony
+	if = { limit = { sr_det_to_value = 1 } add = sr_fl_1_colony_value }
+	if = { limit = { sr_det_to_value = 2 } add = sr_fl_2_colony_value }
+	if = { limit = { sr_det_to_value = 3 } add = sr_fl_3_colony_value }
+	if = { limit = { sr_det_to_value = 5 } add = sr_fl_5_colony_value }
+	if = { limit = { sr_det_to_value = 6 } add = sr_fl_6_colony_value }
+	if = { limit = { sr_det_to_value = 7 } add = sr_fl_7_colony_value }
+	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_colony_value }
+	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_colony_value }
+}
 # Slot 4's Marines popup: the amount to land or embark, held to 0 and the
 # marines aboard or the carriers' room, whichever is more.
 sr_fl_4_ld_most = { value = sr_fl_4_marines_value min = sr_fl_4_marine_capacity }
@@ -11347,6 +11504,25 @@ sr_fl_5_xf_there_marines = {
 }
 # How far past its carriers' room the fleet would be after.
 sr_fl_5_xf_stay_over = { value = sr_fl_5_xf_stay_marines subtract = sr_fl_5_xf_stay_room min = 0 }
+# Its colony ships (Stage 3, § 3.2): whole ships, held to 0 and the ships aboard.
+sr_fl_5_xf_colony = {
+	value = 0
+	if = { limit = { has_variable = sr_det_amt_colony } value = var:sr_det_amt_colony }
+	max = sr_fl_5_colony_value
+	min = 0
+}
+sr_fl_5_xf_stay_colony = { value = sr_fl_5_colony_value subtract = sr_fl_5_xf_colony }
+sr_fl_5_xf_there_colony = {
+	value = sr_fl_5_xf_colony
+	if = { limit = { sr_det_to_value = 1 } add = sr_fl_1_colony_value }
+	if = { limit = { sr_det_to_value = 2 } add = sr_fl_2_colony_value }
+	if = { limit = { sr_det_to_value = 3 } add = sr_fl_3_colony_value }
+	if = { limit = { sr_det_to_value = 4 } add = sr_fl_4_colony_value }
+	if = { limit = { sr_det_to_value = 6 } add = sr_fl_6_colony_value }
+	if = { limit = { sr_det_to_value = 7 } add = sr_fl_7_colony_value }
+	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_colony_value }
+	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_colony_value }
+}
 # Slot 5's Marines popup: the amount to land or embark, held to 0 and the
 # marines aboard or the carriers' room, whichever is more.
 sr_fl_5_ld_most = { value = sr_fl_5_marines_value min = sr_fl_5_marine_capacity }
@@ -11535,6 +11711,25 @@ sr_fl_6_xf_there_marines = {
 }
 # How far past its carriers' room the fleet would be after.
 sr_fl_6_xf_stay_over = { value = sr_fl_6_xf_stay_marines subtract = sr_fl_6_xf_stay_room min = 0 }
+# Its colony ships (Stage 3, § 3.2): whole ships, held to 0 and the ships aboard.
+sr_fl_6_xf_colony = {
+	value = 0
+	if = { limit = { has_variable = sr_det_amt_colony } value = var:sr_det_amt_colony }
+	max = sr_fl_6_colony_value
+	min = 0
+}
+sr_fl_6_xf_stay_colony = { value = sr_fl_6_colony_value subtract = sr_fl_6_xf_colony }
+sr_fl_6_xf_there_colony = {
+	value = sr_fl_6_xf_colony
+	if = { limit = { sr_det_to_value = 1 } add = sr_fl_1_colony_value }
+	if = { limit = { sr_det_to_value = 2 } add = sr_fl_2_colony_value }
+	if = { limit = { sr_det_to_value = 3 } add = sr_fl_3_colony_value }
+	if = { limit = { sr_det_to_value = 4 } add = sr_fl_4_colony_value }
+	if = { limit = { sr_det_to_value = 5 } add = sr_fl_5_colony_value }
+	if = { limit = { sr_det_to_value = 7 } add = sr_fl_7_colony_value }
+	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_colony_value }
+	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_colony_value }
+}
 # Slot 6's Marines popup: the amount to land or embark, held to 0 and the
 # marines aboard or the carriers' room, whichever is more.
 sr_fl_6_ld_most = { value = sr_fl_6_marines_value min = sr_fl_6_marine_capacity }
@@ -11723,6 +11918,25 @@ sr_fl_7_xf_there_marines = {
 }
 # How far past its carriers' room the fleet would be after.
 sr_fl_7_xf_stay_over = { value = sr_fl_7_xf_stay_marines subtract = sr_fl_7_xf_stay_room min = 0 }
+# Its colony ships (Stage 3, § 3.2): whole ships, held to 0 and the ships aboard.
+sr_fl_7_xf_colony = {
+	value = 0
+	if = { limit = { has_variable = sr_det_amt_colony } value = var:sr_det_amt_colony }
+	max = sr_fl_7_colony_value
+	min = 0
+}
+sr_fl_7_xf_stay_colony = { value = sr_fl_7_colony_value subtract = sr_fl_7_xf_colony }
+sr_fl_7_xf_there_colony = {
+	value = sr_fl_7_xf_colony
+	if = { limit = { sr_det_to_value = 1 } add = sr_fl_1_colony_value }
+	if = { limit = { sr_det_to_value = 2 } add = sr_fl_2_colony_value }
+	if = { limit = { sr_det_to_value = 3 } add = sr_fl_3_colony_value }
+	if = { limit = { sr_det_to_value = 4 } add = sr_fl_4_colony_value }
+	if = { limit = { sr_det_to_value = 5 } add = sr_fl_5_colony_value }
+	if = { limit = { sr_det_to_value = 6 } add = sr_fl_6_colony_value }
+	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_colony_value }
+	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_colony_value }
+}
 # Slot 7's Marines popup: the amount to land or embark, held to 0 and the
 # marines aboard or the carriers' room, whichever is more.
 sr_fl_7_ld_most = { value = sr_fl_7_marines_value min = sr_fl_7_marine_capacity }
@@ -11911,6 +12125,25 @@ sr_fl_8_xf_there_marines = {
 }
 # How far past its carriers' room the fleet would be after.
 sr_fl_8_xf_stay_over = { value = sr_fl_8_xf_stay_marines subtract = sr_fl_8_xf_stay_room min = 0 }
+# Its colony ships (Stage 3, § 3.2): whole ships, held to 0 and the ships aboard.
+sr_fl_8_xf_colony = {
+	value = 0
+	if = { limit = { has_variable = sr_det_amt_colony } value = var:sr_det_amt_colony }
+	max = sr_fl_8_colony_value
+	min = 0
+}
+sr_fl_8_xf_stay_colony = { value = sr_fl_8_colony_value subtract = sr_fl_8_xf_colony }
+sr_fl_8_xf_there_colony = {
+	value = sr_fl_8_xf_colony
+	if = { limit = { sr_det_to_value = 1 } add = sr_fl_1_colony_value }
+	if = { limit = { sr_det_to_value = 2 } add = sr_fl_2_colony_value }
+	if = { limit = { sr_det_to_value = 3 } add = sr_fl_3_colony_value }
+	if = { limit = { sr_det_to_value = 4 } add = sr_fl_4_colony_value }
+	if = { limit = { sr_det_to_value = 5 } add = sr_fl_5_colony_value }
+	if = { limit = { sr_det_to_value = 6 } add = sr_fl_6_colony_value }
+	if = { limit = { sr_det_to_value = 7 } add = sr_fl_7_colony_value }
+	if = { limit = { sr_det_to_value = 9 } add = sr_fl_9_colony_value }
+}
 # Slot 8's Marines popup: the amount to land or embark, held to 0 and the
 # marines aboard or the carriers' room, whichever is more.
 sr_fl_8_ld_most = { value = sr_fl_8_marines_value min = sr_fl_8_marine_capacity }
@@ -12099,6 +12332,25 @@ sr_fl_9_xf_there_marines = {
 }
 # How far past its carriers' room the fleet would be after.
 sr_fl_9_xf_stay_over = { value = sr_fl_9_xf_stay_marines subtract = sr_fl_9_xf_stay_room min = 0 }
+# Its colony ships (Stage 3, § 3.2): whole ships, held to 0 and the ships aboard.
+sr_fl_9_xf_colony = {
+	value = 0
+	if = { limit = { has_variable = sr_det_amt_colony } value = var:sr_det_amt_colony }
+	max = sr_fl_9_colony_value
+	min = 0
+}
+sr_fl_9_xf_stay_colony = { value = sr_fl_9_colony_value subtract = sr_fl_9_xf_colony }
+sr_fl_9_xf_there_colony = {
+	value = sr_fl_9_xf_colony
+	if = { limit = { sr_det_to_value = 1 } add = sr_fl_1_colony_value }
+	if = { limit = { sr_det_to_value = 2 } add = sr_fl_2_colony_value }
+	if = { limit = { sr_det_to_value = 3 } add = sr_fl_3_colony_value }
+	if = { limit = { sr_det_to_value = 4 } add = sr_fl_4_colony_value }
+	if = { limit = { sr_det_to_value = 5 } add = sr_fl_5_colony_value }
+	if = { limit = { sr_det_to_value = 6 } add = sr_fl_6_colony_value }
+	if = { limit = { sr_det_to_value = 7 } add = sr_fl_7_colony_value }
+	if = { limit = { sr_det_to_value = 8 } add = sr_fl_8_colony_value }
+}
 # Slot 9's Marines popup: the amount to land or embark, held to 0 and the
 # marines aboard or the carriers' room, whichever is more.
 sr_fl_9_ld_most = { value = sr_fl_9_marines_value min = sr_fl_9_marine_capacity }
