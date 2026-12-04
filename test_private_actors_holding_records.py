@@ -969,6 +969,40 @@ class RecordsTest(unittest.TestCase):
         self.assertNotIn(town, world.firm.lists.get("te_pa_rec_list", []))
         self.assertEqual(len(live(world)), 2)
 
+    def test_a_sync_scans_the_lists_only_where_a_record_may_be_missing(self):
+        # The review of PR #2385, C1: a sync scanned its country's rows for its record every time (some 300 entries a
+        # scan at every cap, about 150 syncs a quarter for the largest firm). Now only where the record may be
+        # missing: made by the sync, or not on the rows of the country its firm is now in, as it last saw them.
+        world, run = self.migrated()
+        home = world.home
+        recs = live(world)
+        run.calls.clear()
+        for h in KINDS:
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        self.assertEqual(run.calls["te_pa_rec_list_in"], 0, "a sync of a listed record scanned the lists")
+        # the rule switched off and on: the rows went, so each sync lists its record again
+        run.run("te_pa_rec_teardown = yes", home)
+        self.assertFalse(home.lists.get("te_pa_rec_rows"))
+        for h in KINDS:
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        self.assertEqual(sorted(r.uid for r in home.lists["te_pa_rec_rows"]), sorted(r.uid for r in recs))
+        # the firm now another country's (a revolution's winner, which inherits no lists): its records go on the new
+        # country's rows at their next sync, and the old country's quarter sweep drops them and their note
+        winner = Obj("country", "WIN")
+        world.firm.owner = winner
+        for h in KINDS:
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        self.assertEqual(sorted(r.uid for r in winner.lists["te_pa_rec_rows"]), sorted(r.uid for r in recs))
+        world.firm.owner = home
+        run.run("te_pa_rec_rows_sweep = yes", winner)
+        self.assertFalse(winner.lists.get("te_pa_rec_rows"))
+        self.assertTrue(all("te_pa_rec_rows_of" not in r.vars for r in recs), "a record dropped from rows kept its note")
+        run.calls.clear()
+        for h in KINDS:
+            run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+        self.assertEqual(run.calls["te_pa_rec_list_in"], 3)
+        self.assertEqual(sorted(r.uid for r in home.lists["te_pa_rec_rows"]), sorted(r.uid for r in recs))
+
 
 class SeveralRecordsTest(unittest.TestCase):
     """Step 3a: a firm holding two records of a kind. Each outside writer walks them or takes the one its caller names;

@@ -30,7 +30,8 @@
 #                              row
 # On the firm: te_pa_rec_list (its records, in founding order), te_pa_<h>_rec (the loaded record of kind h), te_pa_<h>_n
 # (its count of kind h, 0 or 1), te_pa_rec_walk (a copy of the list while it is walked, cleared after).
-# On the firm's country: te_pa_rec_rows (its firms' records, the Holdings cards' rows). Global: te_pa_rec_all (every
+# On the firm's country: te_pa_rec_rows (its firms' records, the Holdings cards' rows; each record notes the country
+# whose rows hold it, te_pa_rec_rows_of, so the sync scans them only when that changes). Global: te_pa_rec_all (every
 # record, for the yearly sweep). te_pa_rec_keep, on the firm or the country, holds a list's entries while the list is
 # rebuilt, cleared after (a record the engine removed leaves a dead entry no effect can name: te_pa_rec_prune).
 #
@@ -97,7 +98,21 @@ te_pa_rec_sync = {
 			}
 			var:te_pa_$H$_rec = { save_scope_as = te_pa_rec_cur }
 			te_pa_rec_save = { H = $H$ }
-			te_pa_rec_list_in = yes
+			# The review of step 3 (C1): the lists' scans only where the record may be missing from one: made by this
+			# sync, or not on its firm's country's rows as it last saw them (te_pa_rec_rows_of: a country that cleared
+			# its rows, a revolution's winner, a firm now another country's). A relisted firm's records were listed by
+			# te_pa_rec_relist. Otherwise every sync scanned the country's rows, some 300 entries at every cap.
+			clear_saved_scope = te_pa_rec_on
+			owner ?= { save_scope_as = te_pa_rec_on }
+			if = {
+				limit = {
+					OR = {
+						exists = scope:te_pa_rec_new
+						scope:te_pa_rec_cur = { NOT = { var:te_pa_rec_rows_of ?= scope:te_pa_rec_on } }
+					}
+				}
+				te_pa_rec_list_in = yes
+			}
 		}
 	}
 	else_if = {
@@ -161,9 +176,10 @@ te_pa_rec_load = {
 }
 
 # Company scope, scope:te_pa_rec_cur. The loaded record on the firm's list and its country's rows, each where it is
-# missing (a list a revolution's winner did not inherit is rebuilt so). The global index needs no test: a record joins
-# it when made (te_pa_rec_make) and leaves it when it ends (te_pa_rec_kill), and a scan of it here would read every
-# record in the world at every sync.
+# missing (a list a revolution's winner did not inherit is rebuilt so), and the country noted on the record
+# (te_pa_rec_rows_of), so the sync scans again only when that changes (C1). The global index needs no test: a record
+# joins it when made (te_pa_rec_make) and leaves it when it ends (te_pa_rec_kill), and a scan of it here would read
+# every record in the world at every sync.
 te_pa_rec_list_in = {
 	if = {
 		limit = { NOT = { is_target_in_variable_list = { name = te_pa_rec_list target = scope:te_pa_rec_cur } } }
@@ -174,6 +190,8 @@ te_pa_rec_list_in = {
 			limit = { NOT = { is_target_in_variable_list = { name = te_pa_rec_rows target = scope:te_pa_rec_cur } } }
 			add_to_variable_list = { name = te_pa_rec_rows target = scope:te_pa_rec_cur }
 		}
+		save_scope_as = te_pa_rec_on
+		scope:te_pa_rec_cur = { set_variable = { name = te_pa_rec_rows_of value = scope:te_pa_rec_on } }
 	}
 }
 
@@ -1041,6 +1059,12 @@ te_pa_rec_clear = {
 te_pa_rec_teardown = {
 	if = {
 		limit = { has_variable_list = te_pa_rec_rows }
+		# each record's note of the rows it is on goes with them (te_pa_rec_rows_of), so its sync lists it again
+		every_in_list = {
+			variable = te_pa_rec_rows
+			limit = { has_tag = te_pa_rec }
+			te_pa_drop = { VAR = te_pa_rec_rows_of }
+		}
 		clear_variable_list = te_pa_rec_rows
 	}
 }
@@ -1055,15 +1079,21 @@ te_pa_rec_rows_sweep = {
 		save_scope_as = te_pa_rec_home
 		every_in_list = {
 			variable = te_pa_rec_rows
-			limit = {
-				has_tag = te_pa_rec
-				var:te_pa_rec_firm ?= {
-					has_variable = te_pa_init
-					owner ?= scope:te_pa_rec_home
+			limit = { has_tag = te_pa_rec }
+			if = {
+				limit = {
+					var:te_pa_rec_firm ?= {
+						has_variable = te_pa_init
+						owner ?= scope:te_pa_rec_home
+					}
 				}
+				save_scope_as = te_pa_rec_one
+				scope:te_pa_rec_home = { add_to_variable_list = { name = te_pa_rec_keep target = scope:te_pa_rec_one } }
 			}
-			save_scope_as = te_pa_rec_one
-			scope:te_pa_rec_home = { add_to_variable_list = { name = te_pa_rec_keep target = scope:te_pa_rec_one } }
+			else = {
+				# off these rows: its note of them goes, so its firm's sync lists it wherever the firm now is (C1)
+				te_pa_drop = { VAR = te_pa_rec_rows_of }
+			}
 		}
 		clear_variable_list = te_pa_rec_rows
 		if = {
