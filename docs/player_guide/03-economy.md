@@ -814,7 +814,7 @@ ledger.
 
 | Posture | What it does |
 |---|---|
-| Favored | Its Connections grow half again as fast, it supports Dirigiste Policy, under which its cartel is legal, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Standing a quarter while it is Favored. A petition you leave unanswered is granted |
+| Favored | Its Connections grow 50% faster, it supports Dirigiste Policy, under which its cartel is legal, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Standing a quarter while it is Favored. A petition you leave unanswered is granted |
 | Tolerated (the default) | Its Connections grow at the usual pace, and it opposes Dirigiste Policy. You stand aside from a petition you leave unanswered |
 | Restrained | Its Connections grow at half the pace, its Grievance rises by one every five years, and it opposes Dirigiste Policy. A petition you leave unanswered is refused. Under Censorship it may keep no press, and closing its press costs you nothing |
 
@@ -1035,11 +1035,11 @@ it came by standing order, and the verdicts and exposures come as usual.
 | Order | Settings | What it does |
 |---|---|---|
 | Bring Suits | Off, At 60%, At 75% | Sues every firm that isn't Favored and holds a proven cartel that your law forbids, once your chance in court reaches the setting. It skips a firm National Champion Exemption covers, one already in court and one still immune after winning. The suit starts at No Pressure; press the court yourself |
-| Oversight | Off, On | Keeps an inquiry open on every Restrained firm, and audits the regulator over each with a cartel whenever an audit can be made. Inquiry on those firms is closed meanwhile, since the order keeps one open |
+| Oversight | Off, On | Keeps an inquiry open on every Restrained firm and organization, each at its own Inquiry's cost, and audits the regulator over each firm with a cartel whenever an audit can be made. Inquiry on those firms and organizations is closed meanwhile, since the order keeps one open |
 
 Bring Suits at 75% sues only the cases you will very likely win; at 60% it
 also sues the closer ones, and loses more of them. Oversight suits a country
-that restrains many firms: each stays under inquiry, at an Inquiry's cost once a
+that restrains many firms or organizations: each stays under inquiry, at an Inquiry's cost once a
 year.
 
 While a suit runs, the cartel's card shows your chance in court and three

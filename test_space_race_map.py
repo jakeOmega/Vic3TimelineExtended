@@ -325,5 +325,90 @@ class ColoniesWindowTest(unittest.TestCase):
                 self.assertLessEqual(len(site.name) * 8.5 * 1.1, width)   # test_space_race_labels' budget at 17
 
 
+class WorldPeopleTest(unittest.TestCase):
+    """Playtest notes S2 (2026-12-03): "Moon and Mars should show total population
+    of yours on bases there (relevant for garrisons)", and the Marines concept
+    explains the Garrison order and the hold by force."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui, cls.rows, cls.loc = _read(GUI), _read(ROWS), _read(LOC)
+        cls.values = _read(os.path.join(REPO, "common", "script_values", "sr_sites_generated.txt"))
+        cls.concepts = _read(os.path.join(REPO, "localization", "english", "te_concepts_l_english.yml"))
+
+    def _loc(self, text, key):
+        m = re.search(rf'^ {key}:0 "(.*)"$', text, re.M)
+        self.assertIsNotNone(m, key)
+        return m.group(1)
+
+    def test_a_world_s_people_are_ours_and_not_occupied(self):
+        self.assertEqual(set(gss.SHARED_WORLDS), {"moon", "mars"})
+        for w in gss.SHARED_WORLDS:
+            with self.subTest(world=w):
+                start = self.values.index(f"\nsr_world_people_{w} = {{") + 1
+                block = self.values[start:_close(self.values, self.values.index("{", start))]
+                adds = re.findall(r"add = sr_site_pop_value_(\w+)", block)
+                self.assertEqual(adds, [s.key for s in gss.world_sites(w)])
+                for k in adds:
+                    self.assertIn(f"limit = {{ global_var:sr_site_holder_{k} ?= this "
+                                  f"NOT = {{ has_global_variable = sr_site_occupier_{k} }} }} add = sr_site_pop_value_{k}", block)
+                self.assertIn(f"sr_world_hold_need_{w} = {{ value = sr_world_people_{w} divide = sr_hold_people_per_battalion }}",
+                              self.values)
+
+    def test_the_map_shows_them_on_the_moon_and_mars(self):
+        worlds = {"earth": "moon", "mars": "mars"}   # the Moon's sites are its Earth location's
+        for loc in gss.LOCATIONS:
+            with self.subTest(location=loc):
+                hover = self._loc(self.loc, f"je_space_race_widget_map_loc_tt_{loc}")
+                spliced = re.findall(r"\$je_space_race_widget_world_people_(\w+)\$", hover)
+                self.assertEqual(spliced, [worlds[loc]] if loc in worlds else [])
+        for w in gss.SHARED_WORLDS:
+            with self.subTest(world=w):
+                figure = f"[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_{w}')|D0]"
+                self.assertIn(figure, self._loc(self.loc, f"je_space_race_widget_world_people_{w}"))
+                for fmt in ("0", "K"):   # under 1,000 whole, else abbreviated ("0.00K" at zero)
+                    self.assertIn(figure.replace("|D0]", f"|{fmt}]"),
+                                  self._loc(self.loc, f"je_space_race_widget_def_world_people_{fmt.lower() if fmt == 'K' else 'n'}_{w}"))
+                tile = self._loc(self.loc, f"je_space_race_widget_def_marines_tt_{w}")
+                self.assertTrue(tile.startswith("$je_space_race_widget_def_marines_tt$"))
+                self.assertIn(f"$je_space_race_widget_world_people_{w}$", tile)
+                self.assertIn(f"ScriptValue('sr_world_hold_need_{w}')", tile)
+                self.assertIn("ScriptValue('sr_hold_people_per_battalion')", tile)
+
+    def test_the_marines_tile_shows_them_beside_the_marines(self):
+        page = _type_body(self.gui, "te_sr_colony_page")
+        row = _type_body(self.gui, "te_sr_colony_row")
+        for body in (page, row):
+            self.assertRegex(body, r'block "def_marines_tt" \{\s*tooltip = "je_space_race_widget_def_marines_tt"\s*\}')
+        self.assertRegex(page, r'block "def_marines" \{\}\s*\}\s*te_sr_page_value = \{\s*default_format = "#grey"\s*'
+                               r'block "def_world_people" \{\s*visible = no\s*\}')
+        pages = _instances(_type_body(self.rows, "te_sr_colony_pages"), "te_sr_colony_page")
+        rows = _instances(_type_body(self.rows, "te_sr_colony_rows"), "te_sr_colony_row")
+        for site, pg, rw in zip(gss.panel_order(), pages, rows):
+            w = gss.world_of(site)
+            with self.subTest(site=site.key):
+                if w in gss.SHARED_WORLDS:
+                    for inst in (pg, rw):
+                        self.assertIn(f'tooltip = "je_space_race_widget_def_marines_tt_{w}"', inst)
+                    self.assertIn(f"[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue("
+                                  f"'sr_world_people_{w}'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_{w}', "
+                                  f"'je_space_race_widget_def_world_people_k_{w}' )]", pg)
+                else:
+                    self.assertNotIn("def_marines_tt", pg + rw)
+                self.assertNotIn("def_world_people", rw)
+
+    def test_the_marines_concept_explains_garrisons_and_holds(self):
+        text = self._loc(self.concepts, "concept_sr_marines_desc")
+        hand = "".join(_read(os.path.join(REPO, "common", "script_values", f))
+                       for f in ("sr_fleet_values.txt", "sr_colony_autonomy_values.txt"))
+        for name in ("sr_garrison_marines_needed", "sr_garrison_due_months", "sr_aut_garrison_cut",
+                     "sr_aut_break_level", "sr_hold_people_per_battalion"):
+            with self.subTest(value=name):
+                self.assertIn(f"GetPlayer.MakeScope.ScriptValue('{name}')", text)
+                self.assertRegex(hand, rf"(?m)^{name} = \{{ value = -?\d+ \}}")
+        self.assertIn("[concept_sr_colony_autonomy]", text)
+        self.assertNotIn("100,000", text)   # read from its value, not written in
+
+
 if __name__ == "__main__":
     unittest.main()

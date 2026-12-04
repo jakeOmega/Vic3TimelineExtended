@@ -2619,6 +2619,19 @@ def render_population_values() -> list[str]:
     out += [f"\tif = {{ limit = {{ global_var:sr_site_holder_{s.key} ?= this }} add = sr_site_pop_value_{s.key} }}"
             for s in SITES]
     out.append("}")
+    # The shared worlds' people (playtest notes S2, 2026-12-03): what our marines on
+    # the Moon or Mars would hold, shown in the system map's hovers and on the
+    # colony page's marines tile.
+    out += ["", "# Per shared world (Moon, Mars), country scope: THIS's people there, at the",
+            "# colonies it holds that no one occupies; and the battalions a hold of them all by",
+            "# force would need, one a sr_hold_people_per_battalion (sr_site_hold_need_<key> counts",
+            "# only the colonies held so)."]
+    for w in SHARED_WORLDS:
+        out += [f"sr_world_people_{w} = {{", "\tvalue = 0"]
+        out += [f"\tif = {{ limit = {{ global_var:sr_site_holder_{s.key} ?= this "
+                f"NOT = {{ has_global_variable = sr_site_occupier_{s.key} }} }} add = sr_site_pop_value_{s.key} }}"
+                for s in world_sites(w)]
+        out += ["}", f"sr_world_hold_need_{w} = {{ value = sr_world_people_{w} divide = sr_hold_people_per_battalion }}"]
     return out
 
 
@@ -5706,7 +5719,7 @@ def _switch_row(site: Site) -> list[str]:
 # specializations' full names are the page's; the crews cell in its three colors
 # is the list's.
 _PAGE_ONLY = re.compile(r"mod_\w+_dismantl\w+|mod_\w+_boons|aut_revoke_button|module_(?:draw|resorts|resorts_tooltip)|page_name_[ab]"
-                        r"|aut_held_(?:steady|months)_visible")
+                        r"|aut_held_(?:steady|months)_visible|def_world_people")
 _ROW_ONLY = re.compile(r"settler_crews(?:_exact|_short)?|aut_held_visible")
 
 
@@ -5881,6 +5894,14 @@ def _colony_blocks(site: Site) -> list[str]:
     out += _override("def_integrity", f'raw_text = "#v [{_sv(f"sr_disp_def_integrity_{k}")}|0]%#!"')
     # The marines defending it: on the Moon and Mars, ours at our other colonies there too.
     out += _override("def_marines", f'raw_text = "#v [{_sv(f"sr_site_shared_marines_{k}")}|0]#!"')
+    # On the Moon and Mars, our people on the world beside them, and in the hover the
+    # battalions a hold of them all would need (playtest notes S2).
+    if (world := world_of(site)) in SHARED_WORLDS:
+        out += _override("def_marines_tt", f'tooltip = "je_space_race_widget_def_marines_tt_{world}"')
+        out += _override("def_world_people", "visible = yes",
+                         f"text = \"[SelectLocalization( LessThan_CFixedPoint( {_sv(f'sr_world_people_{world}')}, "
+                         f"'(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_{world}', "
+                         f"'je_space_race_widget_def_world_people_k_{world}' )]\"")
     for code, name in ((0, "calm"), (1, "blockaded"), (2, "assault"), (3, "occupied"), (4, "interdicted")):
         out += _override(f"def_{name}_visible", f'visible = "[{_eq(dstatus, code)}]"')
     out += _override("def_occupier_context",

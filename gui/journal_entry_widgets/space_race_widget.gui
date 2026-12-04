@@ -2481,7 +2481,9 @@ types space_race_widget_types
 			widget = {
 				size = { 76 24 }
 				parentanchor = vcenter
-				tooltip = "je_space_race_widget_def_marines_tt"
+				block "def_marines_tt" {
+					tooltip = "je_space_race_widget_def_marines_tt"
+				}
 
 				textbox = {
 					parentanchor = left|vcenter
@@ -2930,7 +2932,9 @@ types space_race_widget_types
 
 						te_sr_page_tile = {
 							blockoverride "tile_tooltip" {
-								tooltip = "je_space_race_widget_def_marines_tt"
+								block "def_marines_tt" {
+									tooltip = "je_space_race_widget_def_marines_tt"
+								}
 							}
 							blockoverride "tile_icon" {
 								texture = "gfx/interface/icons/generic_icons/battalions.dds"
@@ -2938,9 +2942,17 @@ types space_race_widget_types
 							blockoverride "tile_caption" {
 								text = "je_space_race_widget_ch_marines"
 							}
+							### On the Moon and Mars, our people on the world beside
+							### them (sr_world_people_<world>; playtest notes S2).
 							blockoverride "tile_value" {
 								te_sr_page_value = {
 									block "def_marines" {}
+								}
+								te_sr_page_value = {
+									default_format = "#grey"
+									block "def_world_people" {
+										visible = no
+									}
 								}
 							}
 						}
@@ -7311,6 +7323,22 @@ types space_race_widget_types
 			default_format = "#v"
 			block "fg_figure" {}
 		}
+		### The figure in red, in the same place: shown only where a gauge
+		### overrides it (the marines gauge, while the fleet's marines wait for
+		### personnel at Earth, S1 of the play-test notes of 2026-12-03), the
+		### other figure then hidden.
+		textbox = {
+			position = { 0 34 }
+			autoresize = yes
+			max_width = 114
+			elide = right
+			align = left|nobaseline
+			using = te_sr_fontsize_row
+			default_format = "#R"
+			block "fg_figure_alt" {
+				visible = no
+			}
+		}
 	}
 
 	### One fleet slot in Space Fleets, as a card (owner, 2026-11-14). Its head
@@ -7799,6 +7827,11 @@ types space_race_widget_types
 					}
 					blockoverride "fg_figure" {
 						block "fl_marines" {}
+					}
+					blockoverride "fg_figure_alt" {
+						block "fl_marines_short" {
+							visible = no
+						}
 					}
 				}
 			}
@@ -10059,8 +10092,16 @@ types space_race_widget_types
 						}
 					}
 					blockoverride "word" {
+						# Red while hulls wait for crews (sr_disp_pers_reserve_waiting; the
+						# hover counts them), as the Crewed cell reads red while short: the
+						# hull half of the alert sr_pers_unfilled (S1).
 						te_banking_ov_word = {
+							visible = "[Not( GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_reserve_waiting'), '(CFixedPoint)0' ) )]"
 							text = "je_space_race_widget_ovc_sc_reserve_word"
+						}
+						te_banking_ov_word = {
+							visible = "[GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_reserve_waiting'), '(CFixedPoint)0' )]"
+							text = "je_space_race_widget_ovc_sc_reserve_word_short"
 						}
 					}
 				}
@@ -11001,6 +11042,11 @@ types space_race_widget_types
 						}
 						blockoverride "fg_figure" {
 							block "fl_marines" {}
+						}
+						blockoverride "fg_figure_alt" {
+							block "fl_marines_short" {
+								visible = no
+							}
 						}
 					}
 				}

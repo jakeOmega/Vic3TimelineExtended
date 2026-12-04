@@ -399,6 +399,12 @@ te_pa_osa_repress_after_fade = {
 te_pa_osa_sweep_cut_start = 30
 te_pa_osa_sweep_cut_end = 10
 te_pa_osa_sweep_em_mult = 1.5
+# What Emergency Measures add to a Sweep's cuts in percent, for the text (U5 of the play-test notes of 2026-12-03).
+te_pa_osa_sweep_em_pct = {
+	value = te_pa_osa_sweep_em_mult
+	subtract = 1
+	multiply = 100
+}
 te_pa_osa_sweep_authority = 100
 te_pa_osa_sweep_radicals = 0.01
 te_pa_osa_sweep_cut_start_value = {

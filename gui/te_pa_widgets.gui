@@ -194,6 +194,27 @@ types te_pa_widget_types
 		}
 	}
 
+	### A list inside a section that collapses (U4 of the play-test notes of
+	### 2026-12-03: the Abroad section's two lists): vanilla's section header
+	### at the row's width and font, as the UN's subsection header is, its
+	### count or reading at the right ("right_text", a
+	### section_header_right_text). Its flag is named after its default
+	### (gui_style_guide.md rule 7).
+	type te_pa_list_header = section_header_button {
+		blockoverride "layout" {
+			size = { 480 30 }
+		}
+		blockoverride "fontsize" {
+			using = te_pa_fontsize_row
+		}
+		blockoverride "arrow_size" {
+			size = { 20 20 }
+		}
+		blockoverride "left_textbox_margin_left" {
+			margin_left = 32
+		}
+	}
+
 	### Explanatory text on the Help page, and a section's one line when it
 	### has nothing to list.
 	type te_pa_note = textbox {
@@ -7290,9 +7311,28 @@ blockoverride "link_own" {
 					text = "te_pa_ab_header_right"
 				}
 			}
-			te_pa_subheader = {
-				blockoverride "subheader_text" {
+			### U4 (the play-test notes of 2026-12-03): each list collapses, as the
+			### ledger does, and starts closed (te_pa_ab_here_open,
+			### te_pa_ab_out_open), since a host of many concessions, or a home of
+			### many firms abroad, lists dozens. Its header keeps the count; with
+			### none, the one line that says so shows open or closed.
+			te_pa_list_header = {
+				blockoverride "left_text" {
 					text = "te_pa_ab_here_sub"
+				}
+				blockoverride "right_text" {
+					section_header_right_text = {
+						text = "te_pa_ab_here_count"
+					}
+				}
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('te_pa_ab_here_open')]"
+				}
+				blockoverride "onclick_showmore" {
+					visible = "[Not( GetVariableSystem.Exists('te_pa_ab_here_open') )]"
+				}
+				blockoverride "onclick_showless" {
+					visible = "[GetVariableSystem.Exists('te_pa_ab_here_open')]"
 				}
 			}
 			te_pa_note = {
@@ -7301,6 +7341,7 @@ blockoverride "link_own" {
 				text = "te_pa_ab_here_none"
 			}
 			flowcontainer = {
+				visible = "[GetVariableSystem.Exists('te_pa_ab_here_open')]"
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 4
@@ -7364,9 +7405,26 @@ blockoverride "link_own" {
 				tooltip = "te_pa_ab_bribes_tt"
 				text = "te_pa_ab_bribes"
 			}
-			te_pa_subheader = {
-				blockoverride "subheader_text" {
+			### Under its header, open or closed, a line names the most troubled
+			### concession and its Trouble (te_pa_ab_worst_*, stored with the
+			### rows), so the closed list still warns.
+			te_pa_list_header = {
+				blockoverride "left_text" {
 					text = "te_pa_ab_out_sub"
+				}
+				blockoverride "right_text" {
+					section_header_right_text = {
+						text = "te_pa_ab_out_count"
+					}
+				}
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('te_pa_ab_out_open')]"
+				}
+				blockoverride "onclick_showmore" {
+					visible = "[Not( GetVariableSystem.Exists('te_pa_ab_out_open') )]"
+				}
+				blockoverride "onclick_showless" {
+					visible = "[GetVariableSystem.Exists('te_pa_ab_out_open')]"
 				}
 			}
 			te_pa_note = {
@@ -7374,7 +7432,13 @@ blockoverride "link_own" {
 				tooltip = "te_pa_ab_out_none_tt"
 				text = "te_pa_ab_out_none"
 			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_worst_n'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_ab_out_worst_tt"
+				text = "te_pa_ab_out_worst"
+			}
 			flowcontainer = {
+				visible = "[GetVariableSystem.Exists('te_pa_ab_out_open')]"
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 2

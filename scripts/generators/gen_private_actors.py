@@ -3632,6 +3632,10 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
         ("te_pa_od_law_rpt", "container", ("var:te_pa_r_opt_law",), "an organization's row, its petition's (te_pa_r_opt_law)"),
         ("te_pa_od_law_rpl", "container", ("var:te_pa_r_opl_law",),
          "an organization's row, the government's pledge's (te_pa_r_opl_law)"),
+        # U2 of the play-test notes of 2026-12-03: the page's aim line names the Demand's law, "Its Demand (Universal
+        # Suffrage)" (te_pa_org_goal_link_demand_law, chosen while te_pa_r_odemand is above 0).
+        ("te_pa_od_law_rdm", "container", ("var:te_pa_r_odemand",),
+         "an organization's row, its Demand's at its last turn (te_pa_r_odemand)"),
         ("te_pa_od_law_cn", "country", ("var:te_pa_od_stage",),
          "the country's, staged for an event's or a notice's text (te_pa_od_stage)"),
     ):

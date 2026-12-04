@@ -1031,6 +1031,17 @@ te_pa_ab_bribes_n = {
 	value = 0
 	if = { limit = { has_variable = te_pa_ab_bribes } value = var:te_pa_ab_bribes }
 }
+# U4 (the play-test notes of 2026-12-03): the Trouble of the most troubled of this country's concessions abroad, which
+# the closed list's line gives (te_pa_ab_worst_write), 0 while none is troubled.
+te_pa_ab_worst_n = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ab_worst_tr } value = var:te_pa_ab_worst_tr }
+}
+# Container scope, an Abroad row: its Trouble, 0 unset (te_pa_ab_worst_write's order).
+te_pa_ab_trouble_order = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ab_trouble } value = var:te_pa_ab_trouble }
+}
 
 # ---------------------------------------------------------------------------
 # The self-checks (te_pa_abroad_effects.txt)

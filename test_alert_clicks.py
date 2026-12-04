@@ -55,6 +55,8 @@ CLICKS = {
     "te_alert_click_sr_modules": {"sr_module_queue_empty", "sr_module_stock_full"},
     "te_alert_click_sr_autonomy": {"sr_colony_demand_ahead", "sr_colony_break_ahead"},
     "te_alert_click_sr_fleets": {"sr_earth_fleet_inbound"},
+    # S1 of the play-test notes of 2026-12-03: hulls or marines waiting for personnel (the Space Command section)
+    "te_alert_click_sr_command": {"sr_pers_unfilled"},
     "te_alert_click_sr_tab": {"sr_rival_may_lead"},
     "te_alert_click_ce_tab": {"colonial_empire_falling"},
     "te_alert_click_seabed_tab": {"te_seabed_claims_unused"},
@@ -70,6 +72,7 @@ TAB_CLICKS = {
     "te_alert_click_sr_autonomy": ("space_race", ["Set('sr_tab','colonies')", "Set('sr_colony_view','autonomy')",
                                                   "Clear('sr_panel_colonies_closed')"]),
     "te_alert_click_sr_fleets": ("space_race", ["Set('sr_tab','fleets')", "Clear('sr_panel_space_fleets_closed')"]),
+    "te_alert_click_sr_command": ("space_race", ["Set('sr_tab','fleets')", "Clear('sr_panel_space_command_closed')"]),
     "te_alert_click_sr_tab": ("space_race", []),
     "te_alert_click_ce_tab": ("colonial_empire", []),
     "te_alert_click_seabed_tab": ("seabed", []),
@@ -386,7 +389,8 @@ class ClickTest(unittest.TestCase):
         src = _read(SR_WIDGETS)
         flat = squeeze(_strip_comments(src))
         headers = {"sr_panel_colonies_closed": "je_space_race_widget_colonies_header",
-                   "sr_panel_space_fleets_closed": "je_space_race_widget_space_fleets_header"}
+                   "sr_panel_space_fleets_closed": "je_space_race_widget_space_fleets_header",
+                   "sr_panel_space_command_closed": "je_space_race_widget_sc_header"}
         for click, (_tab, views) in TAB_CLICKS.items():
             for view in views:
                 with self.subTest(click=click, view=view):
@@ -421,6 +425,8 @@ class ClickTest(unittest.TestCase):
             "sr_colony_demand_ahead": "$je_space_race_widget_cv_autonomy$ " + colonies,
             "sr_colony_break_ahead": "$alert_sr_colony_demand_ahead_action$",
             "sr_earth_fleet_inbound": "$je_space_race_widget_tab_fleets$ on the $te_window_tab_space_race$ " + window,
+            "sr_pers_unfilled": "$je_space_race_widget_sc_header$ in $je_space_race_widget_tab_fleets$ on the "
+                                "$te_window_tab_space_race$ " + window,
             "sr_rival_may_lead": "$te_window_tab_space_race$ " + window,
             "colonial_empire_falling": "$te_window_tab_colonial_empire$ " + window,
             "te_seabed_claims_unused": "$te_window_tab_seabed$ " + window,

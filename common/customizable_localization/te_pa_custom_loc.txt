@@ -4947,45 +4947,56 @@ te_pa_org_stage_c = {
 	}
 }
 
-# Its archetype's word on its page (te_pa_r_oarch, read live from its type at the sync: te_pa_gen_org_arch).
-# Row scope, an organization's (organizations A2a, te_pa_orgv_row_copy): its goal this year by code (§ 10.6); the page
-# shows the line only while it has one.
-te_pa_org_goal_c = {
+# Row scope, an organization's (organizations A2a, te_pa_orgv_row_copy): its aim this year by code (§ 10.6), as its
+# concept's link (U2 of the play-test notes of 2026-12-03: concept_te_pa_org_goal_<aim>); Its Demand names its law
+# (te_pa_r_odemand, its number in ORG_DEMAND_LAWS, the generated te_pa_od_law_rdm) while it has one. The page shows the
+# line only while it has an aim.
+te_pa_org_goal_link = {
 	type = container
 	random_valid = no
 	text = {
+		trigger = {
+			var:te_pa_r_ogoal ?= 301
+			has_variable = te_pa_r_odemand
+			var:te_pa_r_odemand > 0
+		}
+		localization_key = te_pa_org_goal_link_demand_law
+	}
+	text = {
 		trigger = { var:te_pa_r_ogoal ?= 301 }
-		localization_key = te_pa_org_goal_301
+		localization_key = te_pa_org_goal_link_demand
 	}
 	text = {
 		trigger = { var:te_pa_r_ogoal ?= 302 }
-		localization_key = te_pa_org_goal_302
+		localization_key = te_pa_org_goal_link_recog
 	}
 	text = {
 		trigger = { var:te_pa_r_ogoal ?= 303 }
-		localization_key = te_pa_org_goal_303
+		localization_key = te_pa_org_goal_link_growth
 	}
 	text = {
 		trigger = { var:te_pa_r_ogoal ?= 304 }
-		localization_key = te_pa_org_goal_304
+		localization_key = te_pa_org_goal_link_resist
 	}
 	text = {
 		trigger = { var:te_pa_r_ogoal ?= 305 }
-		localization_key = te_pa_org_goal_305
+		localization_key = te_pa_org_goal_link_power
 	}
 	text = {
 		trigger = { var:te_pa_r_ogoal ?= 306 }
-		localization_key = te_pa_org_goal_306
+		localization_key = te_pa_org_goal_link_share
 	}
 	text = {
 		trigger = { var:te_pa_r_ogoal ?= 307 }
-		localization_key = te_pa_org_goal_307
+		localization_key = te_pa_org_goal_link_auton
 	}
 	text = {
-		localization_key = te_pa_org_goal_308
+		localization_key = te_pa_org_goal_link_defend
 	}
 }
 
+# Its archetype's word in the kind hover's heading (te_pa_r_oarch, read live from its type at the sync:
+# te_pa_gen_org_arch).
 te_pa_org_arch_c = {
 	type = container
 	random_valid = no
@@ -5000,6 +5011,28 @@ te_pa_org_arch_c = {
 	text = {
 		trigger = { var:te_pa_r_oarch ?= 3 }
 		localization_key = te_pa_org_arch_3
+	}
+	text = {
+		localization_key = te_pa_org_arch_4
+	}
+}
+
+# Its kind as its concept's link on its page (U2: concept_te_pa_org_kind_<kind>), the plain name where none is built
+# (the Reform league, kind 4, slice D's); te_pa_org_arch_c keeps the plain name for the kind hover's heading.
+te_pa_org_kind_link = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 1 }
+		localization_key = te_pa_org_kind_link_union
+	}
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 2 }
+		localization_key = te_pa_org_kind_link_vanguard
+	}
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 3 }
+		localization_key = te_pa_org_kind_link_national
 	}
 	text = {
 		localization_key = te_pa_org_arch_4

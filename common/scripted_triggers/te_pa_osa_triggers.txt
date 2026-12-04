@@ -253,6 +253,9 @@ te_pa_osa_row_ours = {
 te_pa_osa_inquiry_row = {
 	te_pa_osa_row_ours = yes
 	te_pa_osa_row_isnt = { IS = te_pa_osa_under_inquiry TT = te_pa_osa_no_inquiry_tt }
+	# Playtest notes P6: an organization under standing oversight has its inquiry from the order, which keeps one open
+	# (te_pa_orders_month), so the order and a click never both pay for the same year, as on a firm's row.
+	te_pa_osa_row_isnt = { IS = te_pa_ord_oversees TT = te_pa_sa_not_overseen_tt }
 }
 te_pa_osa_recognize_row = {
 	te_pa_osa_row_ours = yes

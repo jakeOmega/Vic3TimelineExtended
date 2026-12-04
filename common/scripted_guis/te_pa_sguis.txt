@@ -28,7 +28,7 @@
 # buttons' tooltip renders with the row's datacontext alone (gotcha #24), and
 # GetPlayer needs none (the Grand Monuments rows' Carry It Off).
 #
-# What each posture does today: Connections half again as fast (Favored) or at
+# What each posture does today: Connections 50% faster (Favored) or at
 # half the pace (Restrained), and a Restrained firm's Grievance (te_pa_accrue,
 # te_pa_core_values.txt), and the Dirigiste Policy stance (Task 1's law table).
 # A task that gives a posture more to do (Task 4's petitions' default answers,

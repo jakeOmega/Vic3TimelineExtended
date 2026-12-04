@@ -152,3 +152,24 @@ sr_earth_fleet_inbound = {
 	type = alert
 	color = red
 }
+
+# Personnel leave hulls or marines unfilled (Full Colonies; play-test notes of
+# 2026-12-03, S1): hulls in the ground reserve wait for crews, or a fleet at
+# Earth has room for marines while the personnel room holds less than a
+# battalion. At exactly full capacity the Crewed cell reads a green 100% while
+# both wait, so this is the warning. The flag is written at the month's close
+# and after a launch (sr_pers_unfilled_note), since the capacity walks the
+# states. The icon is the Space Command's crewman (its Upkeep cell's).
+sr_pers_unfilled = {
+	script_context = player_country
+	texture = "gfx/interface/icons/space_race_icons/page_crews.dds"
+
+	valid = {
+		sr_colonies_full_enabled = yes
+		has_variable = sr_pers_unfilled
+	}
+
+	open_panel = journal
+	type = alert
+	color = yellow
+}

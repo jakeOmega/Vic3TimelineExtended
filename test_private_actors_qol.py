@@ -241,6 +241,40 @@ class OrdersTest(unittest.TestCase):
         self.assertIn("te_pa_ord_oversees = no", manual)
         self.assertIn("te_pa_sa_not_overseen_tt", manual)
 
+    def test_oversight_covers_organizations(self):
+        """Playtest notes P6 (2026-12-03): "I have Oversight on, and have the Socialist movement's organization under
+        Restrained, but I can still run Inquiry - why?" The order opens a Restrained organization's own inquiry, at its
+        own price, marked in the ledger, and closes its manual Inquiry; Bring Suits and the audit stay the firms'."""
+        inquires = no_comments(block(self.triggers, "te_pa_ord_org_inquires"))
+        self.assertIn("te_pa_ord_oversees = yes", inquires)
+        self.assertIn("te_pa_osa_can_inquiry = yes", inquires)
+        run = no_comments(block(self.effects, "te_pa_orders_month"))
+        walk = block_at(run, run.index("every_political_movement = {"))
+        self.assertIn("limit = { te_pa_ord_org_inquires = yes }", walk)
+        self.assertLess(walk.index("clear_saved_scope = te_pa_l_new"), walk.index("te_pa_osa_inquiry = yes"))
+        self.assertLess(walk.index("te_pa_osa_inquiry = yes"), walk.index("te_pa_ord_mark = yes"))
+        for firms_only in ("te_pa_sa_", "te_pa_ord_sues", "te_pa_ord_audits"):
+            self.assertNotIn(firms_only, walk)
+        # the walk runs only while Oversight stands, after the firms' (scope:te_pa_home saved before both)
+        self.assertLess(run.index("every_company"), run.index("every_political_movement"))
+        self.assertIn("var:te_pa_ord_watch ?= 1", run[run.index("every_company"):run.index("every_political_movement")])
+        # its own price is the organizations' button's: te_pa_osa_inquiry pays te_pa_ma_sa_cost's half itself
+        osa = no_comments(block(read("common/scripted_effects/te_pa_osa_effects.txt"), "te_pa_osa_inquiry"))
+        self.assertIn("te_pa_ma_sa_cost = { SIZE = half }", osa)
+        self.assertIn("te_pa_ledger_firm = { VERB = 370 }", osa)
+        # the manual Inquiry on an organization is closed while overseen, with the firms' tooltip
+        manual = no_comments(block(read("common/scripted_triggers/te_pa_osa_triggers.txt"), "te_pa_osa_inquiry_row"))
+        self.assertIn("te_pa_osa_row_isnt = { IS = te_pa_ord_oversees TT = te_pa_sa_not_overseen_tt }", manual)
+        # its ledger line says so, as a firm's does
+        for key in ("te_pa_ma_ledger_row_org", "te_pa_ma_ledger_row_named"):
+            self.assertIn("SelectLocalization( ScriptContainer.HasVariable('te_pa_l_auto'), 'te_pa_ledger_auto', "
+                          "'te_pa_empty' )", self.loc[key])
+        # the order's hovers name both
+        for key in ("te_pa_ord_watch_tt", "te_pa_ord_watch_on_does_tt"):
+            self.assertIn("Restrained firm and organization", self.loc[key])
+        self.assertIn("te_pa_org_expose_inquiry", self.loc["te_pa_ord_watch_tt"])
+        self.assertIn("firms and organizations", self.loc["te_pa_ord_tt"])
+
     def test_the_buttons(self):
         values = read(ACTIONS_VALUES)
         low = re.search(r"(?m)^te_pa_ord_suit_low = (\d+)", values).group(1)

@@ -676,6 +676,12 @@ def render_slot_triggers(n: int) -> list[str]:
             "}",
             "# ... room aboard; the amount is at least one; its - and + (none, the most).",
             f"{var(n, 'has_marine_room')} = {{ {var(n, 'marine_capacity')} > {var(n, 'marines_value')} }}",
+            "# Its marines wait for personnel (play-test notes of 2026-12-03, S1): at Earth,",
+            "# where they refill (sr_fl_marines_refill_at), room aboard, and the personnel",
+            "# room holds less than a battalion. The month's flag (sr_pers_unfilled_note) and",
+            "# the card's red marines figure (sr_disp_fl_<n>_marines_short) read it.",
+            f"{var(n, 'marines_waiting')} = {{ {var(n, 'at_earth')} = yes {var(n, 'has_marine_room')} = yes "
+            f"sr_pers_room_battalions < 1 }}",
             f"{var(n, 'ld_some')} = {{ {var(n, 'ld_amount')} >= 1 }}",
             f"{var(n, 'ld_fewer')} = {{ {var(n, 'ld_amount')} > 0 }}",
             f"{var(n, 'ld_more')} = {{ {var(n, 'ld_amount')} < {var(n, 'ld_most')} }}",
@@ -801,6 +807,9 @@ def render_triggers() -> str:
             "sr_fl_has_any = {", "\tOR = {", *[f"\t\t{var(n, 'exists')} = yes" for n in range(1, SLOTS + 1)], "\t}", "}",
             "sr_fl_has_free_slot = {", "\tOR = {",
             *[f"\t\tNOT = {{ {var(n, 'exists')} = yes }}" for n in range(1, SLOTS + 1)], "\t}", "}",
+            "# A fleet of ours at Earth waits for marines (sr_fl_<n>_marines_waiting).",
+            "sr_fl_any_marines_waiting = {", "\tOR = {",
+            *[f"\t\t{var(n, 'marines_waiting')} = yes" for n in range(1, SLOTS + 1)], "\t}", "}",
             "", "# A fleet of ours is at, or bound for, the location CODE.",
             "sr_fl_any_at_or_bound = {", "\tOR = {"]
     for n in range(1, SLOTS + 1):
@@ -2436,6 +2445,7 @@ def render_display() -> str:
            "#   sr_disp_fl_<n>_place        the code of the location it is at, or is bound for (the card's world icon)",
            "#   sr_disp_fl_<n>_strength_frac, _dv_frac, _supply_frac, _marines_frac  the card's bars:",
            "#                               each reading as a share of its full, 0 to 1",
+           "#   sr_disp_fl_<n>_marines_short  1 while its marines wait for personnel at Earth",
            "#   sr_disp_fl_<n>_transit_frac the share of its leg flown so far (the transit track)",
            "#   sr_disp_fl_<n>_combat, _posture, _destroy  the 6b orders",
            "#   sr_disp_fl_<n>_tgt_*        its target world's figures (the target hover)",
@@ -2511,6 +2521,10 @@ def render_display() -> str:
                     "\tmin = 0",
                     "\tmax = 1",
                     "}"]
+        # 1 while its marines wait for personnel at Earth (S1): the card's marines
+        # figure turns red.
+        out += [f"sr_disp_fl_{n}_marines_short = {{", "\tvalue = 0",
+                f"\tif = {{ limit = {{ {var(n, 'marines_waiting')} = yes }} value = 1 }}", "}"]
         out += [f"sr_disp_fl_{n}_transit_frac = {{",
                 "\tvalue = 0",
                 "\tif = {",
@@ -2984,7 +2998,15 @@ def _fleet_blocks(n: int) -> list[str]:
     out += _override("fl_refit", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_refit_left")}|0]"')
     for name, now, full in (("dv", "dv_value", "dv_capacity"), ("supply", "supply_value", "endurance"),
                             ("marines", "marines_value", "marine_capacity")):
-        out += _override(f"fl_{name}", f'raw_text = "[{_sv(var(n, now))}|0]/[{_sv(var(n, full))}|0]"')
+        figure = f'raw_text = "[{_sv(var(n, now))}|0]/[{_sv(var(n, full))}|0]"'
+        if name == "marines":
+            # Red while its marines wait for personnel at Earth (S1): the gauge's
+            # second figure, drawn #R (te_sr_fl_gauge's fg_figure_alt), in its place.
+            short = _eq(f"sr_disp_fl_{n}_marines_short", 1)
+            out += _override("fl_marines", f'visible = "[Not( {short} )]"', figure)
+            out += _override("fl_marines_short", f'visible = "[{short}]"', figure)
+        else:
+            out += _override(f"fl_{name}", figure)
         out += _override(f"fl_{name}_frac", _frac(f"sr_disp_fl_{n}_{name}_frac"))
     out += _override("fl_orders_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}", 1)}]"')
     # The destination button opens the slot's destination popup (UI pass

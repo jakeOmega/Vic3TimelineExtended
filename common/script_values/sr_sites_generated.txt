@@ -4254,6 +4254,30 @@ sr_offworld_pop_total = {
 	if = { limit = { global_var:sr_site_holder_imbrium ?= this } add = sr_site_pop_value_imbrium }
 }
 
+# Per shared world (Moon, Mars), country scope: THIS's people there, at the
+# colonies it holds that no one occupies; and the battalions a hold of them all by
+# force would need, one a sr_hold_people_per_battalion (sr_site_hold_need_<key> counts
+# only the colonies held so).
+sr_world_people_moon = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_shackleton ?= this NOT = { has_global_variable = sr_site_occupier_shackleton } } add = sr_site_pop_value_shackleton }
+	if = { limit = { global_var:sr_site_holder_peary ?= this NOT = { has_global_variable = sr_site_occupier_peary } } add = sr_site_pop_value_peary }
+	if = { limit = { global_var:sr_site_holder_tranquility ?= this NOT = { has_global_variable = sr_site_occupier_tranquility } } add = sr_site_pop_value_tranquility }
+	if = { limit = { global_var:sr_site_holder_marius_hills ?= this NOT = { has_global_variable = sr_site_occupier_marius_hills } } add = sr_site_pop_value_marius_hills }
+	if = { limit = { global_var:sr_site_holder_daedalus ?= this NOT = { has_global_variable = sr_site_occupier_daedalus } } add = sr_site_pop_value_daedalus }
+	if = { limit = { global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_occupier_imbrium } } add = sr_site_pop_value_imbrium }
+}
+sr_world_hold_need_moon = { value = sr_world_people_moon divide = sr_hold_people_per_battalion }
+sr_world_people_mars = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_valles_marineris ?= this NOT = { has_global_variable = sr_site_occupier_valles_marineris } } add = sr_site_pop_value_valles_marineris }
+	if = { limit = { global_var:sr_site_holder_olympus_mons ?= this NOT = { has_global_variable = sr_site_occupier_olympus_mons } } add = sr_site_pop_value_olympus_mons }
+	if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this NOT = { has_global_variable = sr_site_occupier_hellas_planitia } } add = sr_site_pop_value_hellas_planitia }
+	if = { limit = { global_var:sr_site_holder_utopia_planitia ?= this NOT = { has_global_variable = sr_site_occupier_utopia_planitia } } add = sr_site_pop_value_utopia_planitia }
+	if = { limit = { global_var:sr_site_holder_arcadia_planitia ?= this NOT = { has_global_variable = sr_site_occupier_arcadia_planitia } } add = sr_site_pop_value_arcadia_planitia }
+}
+sr_world_hold_need_mars = { value = sr_world_people_mars divide = sr_hold_people_per_battalion }
+
 # ===== Modules (slice 4 design §§ 2-4, 7-8) =====
 sr_mod_spec_budget = { value = 4 }
 # What a discovery's boon adds to its module's effect at its world (the owner,

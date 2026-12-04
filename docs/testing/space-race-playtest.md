@@ -125,3 +125,38 @@ The AI telemetry probe (#1848) counts every production method change into its ow
 6. **The milestone guard.** In the observer saves, find an AI program over 20% of its revenue whose mission carries a running milestone past 75% (`sr_progress_<m>` against the milestone's goal). Expected: the mission held while the milestone runs and its progress moves (`sr_ai_mission_over_months` at 6 or more, rising a month at a time), and stepped down at the first review after it completes, fails or stops moving (the country out of the global top three), and at the latest when `sr_ai_mission_over_months` reaches 42. Note any program still held past 42, and any held program whose progress stood still between two saves a year apart.
 7. **A program pulled down.** Note each `TE_SR_AI_PROGRAM demolished` line in `debug.log`: the country, its fixed income and the Earth Orbit bill (expected over a fifth of it). In a later save, that country has no Space Program, and founds or builds none within five years (`sr_ai_program_demolished`), nor while Earth Orbit would be over a tenth of its income. A colony holder among them keeps its colonies until the autonomy ask, where it most often keeps a colony under a charter and otherwise lets it go as a free colony (`space_race_events.94`'s weights: 80, 61 and the garrison's 5 at peace); note which it picked. Note any AI country that builds a program it can't pay for, since the build menu's means test (`can_build_government`) is what stops the engine's construction AI.
 8. **A revolution after a pull-down.** Variables pass to a revolution's winner, which continues the nation, but nobody has checked that a timed one keeps its countdown. In a save where a country whose program was pulled down within five years has had a revolution won, read the winner's `sr_ai_program_demolished`: expected present, with the expiry it had before (five years from the `TE_SR_AI_PROGRAM demolished` line's date). If it is gone, the winner may found a program at once, still only with Earth Orbit within a tenth of its income: harmless, note it. If it is there with no expiry, or a fresh one, the fallback is to store the date instead, a `sr_ai_program_demolished_until` of `te_history_month_index` plus 60 that `sr_ai_may_found_space_program` compares.
+
+## Hulls or marines waiting for personnel (2026-12-03, play-test notes S1)
+
+Full Colonies, a player with a Space Forces Base, a fleet and an assault carrier. Fill the personnel to exactly the
+capacity first (the Crewed cell at a green 100%), then build more hulls or bring a carrier with room home to Earth.
+
+### Checklist
+
+1. **The alert.** At the next month's close, a yellow "Hulls or Marines Wait for Personnel" on the top bar, the Space
+   Command's crewman as its icon, framed by the round button's rim and yellow tint (not covering them). Its hover has no
+   figure. A click opens the Timeline Extended window's Space Race tab on Fleets, with Space Command unfolded.
+2. **It goes.** Launch the reserve with room to crew all of it, or add Space Forces Base levels until the hulls and the
+   marines are filled: the alert goes after the Launch click at once, and otherwise at the next month's close.
+3. **The red Reserve figure.** While hulls wait, the Space Command's Reserve figure is red, and its hover's "await crews"
+   count matches; with none waiting it reads in the usual color.
+4. **The red marines figure.** A fleet at Earth with room for marines while less than a battalion of personnel is spare:
+   its card's marines figure (now/full) is red, in the same place and size as the usual one, and so is the one in the
+   Fleets window. Away from Earth, or full, it reads in the usual color.
+
+## The Moon's and Mars's people, and the Marines concept (2026-12-03, play-test notes S2)
+
+Full Colonies, a player with colonies on the Moon or Mars (two or more on one world shows the sum).
+
+### Checklist
+
+1. **The map's hovers.** Hover the Moon's and Mars's columns on the system map: below the name, "Our people on the
+   Moon, at our colonies there not occupied:" and a whole figure with thousands separators, the sum of the colony
+   pages' people there. Other locations show no such line.
+2. **The colony page.** On a Moon or Mars colony's page, the Defenses' Marines tile reads the marines, then in grey the
+   world's people ("412K on the Moon"; under 1,000, the whole number), not elided. Its hover is the usual marines text,
+   then the people line and the battalions a hold of them all would take. A colony on another world shows neither.
+3. **Occupied.** With one of the world's colonies occupied, its people leave the figure.
+4. **The concept.** Hover Marines anywhere it is linked: after the Training Grounds sentence, the garrison (2
+   battalions, 12 months, −25 autonomy written as 25, ten years) and the hold (100 autonomy, a battalion for every
+   100,000) read as figures, no raw brackets.

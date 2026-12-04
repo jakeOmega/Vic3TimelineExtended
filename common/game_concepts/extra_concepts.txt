@@ -398,6 +398,24 @@ concept_te_pa_goal_labor = {}
 concept_te_pa_goal_tech = {}
 concept_te_pa_goal_survival = {}
 
+# Private Actors organizations: the eight aims and the three kinds built as concepts (the play-test notes of 2026-12-03,
+# U2: "aims should be concepts. Kinds probably should as well"; the firms' goals above are the pattern). Each name is
+# the aim's or the kind's own (te_pa_org_goal_<code>, te_pa_org_arch_<n>, spliced), and the organization's page shows
+# the link (te_pa_org_goal_link_<aim>, te_pa_org_kind_link_<kind>, through te_pa_custom_loc.txt's te_pa_org_goal_link
+# and te_pa_org_kind_link). The aims' keys are their own in script (te_pa_p_o_<aim>_value), in code order, 301 to
+# 308. The Reform league (kind 4) has none until slice D builds it.
+concept_te_pa_org_goal_demand = {}
+concept_te_pa_org_goal_recog = {}
+concept_te_pa_org_goal_growth = {}
+concept_te_pa_org_goal_resist = {}
+concept_te_pa_org_goal_power = {}
+concept_te_pa_org_goal_share = {}
+concept_te_pa_org_goal_auton = {}
+concept_te_pa_org_goal_defend = {}
+concept_te_pa_org_kind_union = {}
+concept_te_pa_org_kind_vanguard = {}
+concept_te_pa_org_kind_national = {}
+
 # Private Actors: the system's terms as concepts (the owner, 2026-11-29: "holding strength and trouble, and maybe
 # holding points - any others you think might be worth it?", and "looks good" to the list). Each name is the term's
 # own label where the mod has one (spliced: te_pa_rx_l_funds, te_pa_aw_power and the rest), and the labels that name

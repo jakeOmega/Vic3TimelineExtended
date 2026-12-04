@@ -111,6 +111,28 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(found, [("tech-unlocks", "tech_a_desc", "te_technologies_l_english.yml"),
                                  ("tech-unlocks", "tech_b_desc", "te_technologies_l_english.yml")])
 
+    def test_rules_text_says_except_and_gives_the_figure(self):
+        """U5 of the play-test notes of 2026-12-03: in rules text, "but" meaning "except" and a figure given by its
+        relation to another fail; an event's narrative (title, description, flavor) may keep them, an option may not."""
+        body = (
+            ' concept_a_desc:0 "Every ceiling but a cartel\'s starts at 40."\n'
+            ' b_tt:0 "Its ceilings but a cartel\'s are 20 higher."\n'
+            ' c_tt:0 "Favored: 20 higher. Restrained: ceilings as much lower."\n'
+            ' d_tt:0 "Its Connections grow half again as fast."\n'
+            ' e_tt:0 "Every ceiling except a cartel\'s is 20 higher, and the same ceilings are 20 lower."\n'
+            ' f_tt:0 "It costs more, but a firm with Favor pays less."\n'
+            ' sample.1.f:0 "The air pushes back half again as hard, but a man gets used to it."\n'
+            ' sample.1.d:0 "By every measure but the law, it had won."\n'
+            ' sample.1.a:0 "Every member but the target votes."\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "te_sample_l_english.yml").write_text("\ufeffl_english:\n" + body, encoding="utf-8")
+            found = sorted((rule, key) for rule, key, *_ in cls.scan(Path(tmp))
+                           if rule in ("but-except", "relative-figure"))
+        self.assertEqual(found, [("but-except", "b_tt"), ("but-except", "concept_a_desc"),
+                                 ("but-except", "sample.1.a"), ("relative-figure", "c_tt"),
+                                 ("relative-figure", "d_tt")])
+
     def test_generated_and_unused_files_are_skipped(self):
         names = {p.name for p in cls.loc_files()}
         self.assertIn("te_events_l_english.yml", names)

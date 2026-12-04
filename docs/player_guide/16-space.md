@@ -1534,6 +1534,11 @@ give. Personnel to spare are what launches the reserve and fills marines:
   which takes the month's spare personnel first: the reserve's launch (Hulls,
   the default) or the marines of your fleets at Earth (Marines).
 
+While hulls wait on the ground or marines wait at Earth for want of personnel,
+a yellow alert, Hulls or Marines Wait for Personnel, stays on the top bar, the
+Reserve figure is red, and so is the marines figure of each fleet still waiting.
+This can happen with every place filled, when the Crewed cell reads 100%.
+
 With more in service than your bases give, as after a base loses staff, a level
 is demolished or the reserve went up during an old game's grace (below), your
 forces are short of personnel. The Crewed cell gives the share crewed, and a
@@ -1756,7 +1761,10 @@ So the colony with the most Defenses stays the hardest to take, and a colony
 with none of its own still holds out longer than it would alone. An occupied
 colony shares nothing: its occupier's garrison defends it alone, and its
 Defenses fire for no one. The Defenses view's Marines and the target's hover
-give the shared figures. The moons of Jupiter, Saturn, Uranus and Neptune share
+give the shared figures. A colony's page there shows beside its Marines
+your people on that world, in colonies of yours not occupied, as the Moon's and
+Mars's hovers on the system map do, and its Marines hover the battalions it
+would take to hold them all by force. The moons of Jupiter, Saturn, Uranus and Neptune share
 none of this: each moon is a world of its own, though an Orbital Yard on one of
 them builds for all of its planet's moons.
 
