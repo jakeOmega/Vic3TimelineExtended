@@ -445,7 +445,10 @@ class NumbersTest(unittest.TestCase):
         self.assertIn(f"#R {_percent(_number(block, 'state_capitalists_investment_pool_contribution_add'))}#! less", text)
         factor = re.search(r"(?m)^TE_AP_DIVIDEND_WELFARE_FACTOR = ([\d.]+)", _read(VALUES))
         self.assertEqual(float(factor.group(1)), 1.5)
-        self.assertIn("Half as much again", text)
+        # The welfare laws' factor, as a plain figure ("50% larger"), not a relation ("half as much again").
+        self.assertIn(f"Each effect is {float(factor.group(1)) - 1:.0%} larger under", text)
+        self.assertIn(f"The payout is {float(factor.group(1)) - 1:.0%} larger under",
+                      _loc_value("te_automation_dividend_desc"))
         welfare = _code(_top_level(_read(TRIGGERS), "te_ap_dividend_welfare_law"))
         for law in ("law_universal_basic_income", "law_post-scarcity"):
             self.assertIn(f"has_law = law_type:{law}", welfare)
