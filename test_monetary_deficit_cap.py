@@ -153,10 +153,13 @@ class RegimePull(unittest.TestCase):
     def test_a_dollarised_country_settles_at_the_anchor_plus_half_its_pressure(self):
         # Step 6: core += speed x (expected + P + pull - core), expectations pinned at the anchor.
         speed = constant('te_mon_core_speed')
+        # One interpreter for the 600 steps: pull() parses eight script files each time (50 to 70 s in CI).
+        s = Monetary(te_mon_is_dollarised=True)
         for other in (0, 1.0, 3.0):
             core = 50.0
             for _ in range(600):
-                total = other + pull(core, te_mon_is_dollarised=True)
+                s.vars['te_inflation_core'] = core
+                total = other + s.number('te_mon_pressure_regime_pull')
                 core += speed * (2 + total - core)
             self.assertAlmostEqual(core, 2 + other / 2, places=6, msg=other)
 

@@ -1209,6 +1209,7 @@ covert_nets_sync = {
 # REASON CODES (iw_tradecraft_last_reason; kept in step with
 # covert_tradecraft_last_reason in covert_warfare_custom_loc.txt):
 #    1 operations maturing (monthly gain)
+#    2 idle, held by funding (no change; covert_tradecraft_held_by_funding)
 #   20 a mild-tier operation burned        23 a wartime operation burned
 #   21 a moderate-tier operation burned    24 idle: no operation running
 #   22 a severe-tier operation burned
@@ -1311,7 +1312,9 @@ covert_tradecraft_burn_loss = {
 #      the total capped at covert_tradecraft_ops_counted. Counterintelligence
 #      Support teaches nothing (the protector gets nothing, spec 2026-10-16 § C).
 #   3. Gain if anything counted; else decay if no hostile operation runs: a
-#      service that only protects a friend is idle for this purpose.
+#      service that only protects a friend is idle for this purpose. Funding
+#      at covert_tradecraft_hold_funding_level or above (Black Budget, Deep
+#      State) holds an idle score instead (reason 2; 2026-12-04).
 # The tier bonus (iw_tradecraft_bonus) follows by itself: je_covert_warfare
 # declares it with covert_tradecraft_bonus_mult.
 # Scope: operator country
@@ -1365,7 +1368,16 @@ covert_tradecraft_monthly = {
 				}
 			}
 		}
-		covert_tradecraft_loss = { AMOUNT = covert_tradecraft_decay REASON = 24 }
+		# Black Budget and Deep State hold it (covert_tradecraft_held_by_funding;
+		# owner's play-test note, 2026-12-04): no drift, and reason 2 says why,
+		# so the hover and the trend arrow stop reading a decay that isn't one
+		if = {
+			limit = { covert_tradecraft_held_by_funding = yes }
+			set_variable = { name = iw_tradecraft_last_reason value = 2 }
+		}
+		else = {
+			covert_tradecraft_loss = { AMOUNT = covert_tradecraft_decay REASON = 24 }
+		}
 	}
 }
 

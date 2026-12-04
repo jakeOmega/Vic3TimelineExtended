@@ -517,6 +517,10 @@ class _Engine:
         self.effects.update({"te_debug_demog_wf_term_checks": "", "te_debug_demog_wf_term_landing": "",
                              "te_debug_demog_wf_pull_mark": ""})
         self.effects.update(SELF_CHECK_STUBS)
+        # the History charts' war pip (2026-12-04), which the country's monthly pulse feeds: its gate,
+        # te_history_country_is_tracked, is off unless a test says (test_demographics_war_pip.py turns it on)
+        self.effects["te_demog_history_note_war"] = _raw_blocks(
+            [ROOT / "common" / "scripted_effects" / "te_demog_history_effects.txt"])["te_demog_history_note_war"]
         self.effects.update(effects or {})
         self.values = _raw_blocks([VALUES, GENERATED_VALUES, DISPLAY_VALUES, LINE_VALUES, WORKFORCE_LINE_VALUES,
                                    WORK_VALUES, CONSEQ_VALUES, LX_VALUES, LX_GEN_VALUES, SPREAD_VALUES, PLACE_VALUES,

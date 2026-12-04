@@ -10,6 +10,15 @@
 # (`python3 vanilla_parsed.py check`) could make them flag or hide a vanilla key.
 name: CI
 
+# What runs when (2026-12-04, the owner: "Our tests run a long time - we may want to make some run only once a day or
+# something"):
+#
+# - A pull request: Python 3.12, and 3.11 only to byte-compile the repo's Python (preflight's compile311 check, in the
+#   checks job). The checks and the unit tests are separate jobs that run side by side, and the
+#   tests are split in two jobs by file (scripts/preflight.py --shard). The daily tier (preflight's DAILY_TESTS: slow
+#   tests ordinary pull requests rarely break) runs only where the pull request's diff touches what a test reads.
+# - A push to main, the daily run (cron) and a run started by hand: Python 3.11 and 3.12, every test, the daily tier
+#   included (--daily). The daily run opens an issue, or comments on the open one, when it fails or times out.
 on:
   # `push` is scoped to main so a PR branch doesn't run the whole matrix twice
   # (once for the branch push, once for the pull_request event). `pull_request`
@@ -17,9 +26,14 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # 10:23 UTC, 03:23 in Arizona: done before the owner's morning. Off the hour, when GitHub's scheduler is busiest.
+    - cron: '23 10 * * *'
+  workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # The event is in the group so the daily run and a push to main, both on main, don't cancel each other.
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -29,16 +43,12 @@ jobs:
   checks:
     name: Checks (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
-    # Green runs of 2026-11-26/27, nearly all of it the unit tests: Python 3.11
-    # took a median 19.6 minutes (max 26.9), Python 3.12 a median 22.1 (max
-    # 30.0), and 3.12 varies by about five minutes from run to run. At 30 the
-    # limit cut off 8 green 3.12 jobs in 36 hours (#2071); 45 still caps a hung
-    # step instead of burning the default 6-hour allowance.
-    timeout-minutes: 45
+    # Python, content, audits and docs: about 6 minutes, the audits most of it (3 to 5).
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.11', '3.12']
+        python-version: ${{ fromJSON(github.event_name == 'pull_request' && '["3.12"]' || '["3.11", "3.12"]') }}
     env:
       # path_constants resolves lazily, so these only need to be set, not real.
       VIC3_BASE_GAME: /nonexistent/game
@@ -65,6 +75,16 @@ jobs:
           sparse-checkout-cone-mode: false
           filter: blob:none
 
+      # 3.11 beside the job's Python, for preflight's compile311 check: a pull
+      # request runs 3.12 alone, and this way 3.12-only syntax fails on the pull
+      # request, not on main. Set up first, so the step below leaves `python3`
+      # the job's version and `python3.11` on the PATH.
+      - name: Set up Python 3.11 (byte-compile only)
+        if: ${{ matrix.python-version != '3.11' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
@@ -86,31 +106,19 @@ jobs:
           ruff --version
 
       # Every check from here on is one entry in scripts/preflight.py's CHECKS
-      # table, grouped; each step runs one group. Adding a check there adds it
-      # here, and `.venv/bin/python scripts/preflight.py` runs the same list on
-      # a developer's machine. The audits are one group: their roster,
-      # arguments and suppression comments are audit_registry.py's, and
-      # scripts/run_audits.py runs them in parallel. test_audit_registry.py
-      # fails if a group has no step below.
+      # table, grouped; each step runs one group (the tests in the job below).
+      # Adding a check there adds it here, and `.venv/bin/python
+      # scripts/preflight.py` runs the same list on a developer's machine. The
+      # audits are one group: their roster, arguments and suppression comments
+      # are audit_registry.py's, and scripts/run_audits.py runs them in
+      # parallel. test_audit_registry.py fails if a group has no step.
       #
-      # compileall, the 3.11 f-string scan and `ruff check .` (rules in
-      # ruff.toml, `[lint] select = ["F"]`; zero findings since #277).
+      # compileall with the job's Python and with 3.11, the 3.11 f-string scan
+      # (the stand-in on a machine without python3.11) and `ruff check .`
+      # (rules in ruff.toml, `[lint] select = ["F"]`; zero findings since #277).
       - name: Python — compile, lint
         if: ${{ !cancelled() }}
         run: python3 scripts/preflight.py --ci --only python
-
-      # The tests are unittest classes; pytest runs them unchanged, one worker
-      # per CPU (-n auto). --dist loadfile runs each file whole, in order, on one
-      # worker, as unittest does: under loadscope a file's classes are split into
-      # batches, and pytest runs tearDownModule after each, so
-      # test_econ_save_series lost its temporary directory midway. This step
-      # takes about 14 minutes on the runner's cores (November 2026).
-      # --durations=25 lists the slowest tests, so a new slow one shows in the
-      # log. `python3 -m unittest discover -s . -p 'test_*.py'` still runs the
-      # same tests serially.
-      - name: Unit tests
-        if: ${{ !cancelled() }}
-        run: python3 scripts/preflight.py --ci --only tests
 
       # Tab indentation, localization file sanity, American spelling,
       # organize_loc (its --check, then the writer and a clean tree: a key
@@ -135,8 +143,108 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 scripts/preflight.py --ci --only docs
 
+  tests:
+    name: Unit tests (Python ${{ matrix.python-version }}${{ matrix.shard && format(', part {0}', matrix.shard) || '' }})
+    runs-on: ubuntu-latest
+    # The whole suite on one job took 17 to 35 minutes on 2026-12-03/04 (the
+    # runners differ about twofold in speed); 45 still caps a hung step instead
+    # of burning the default 6-hour allowance.
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # A pull request: 3.12, in two parts. Otherwise: both versions, whole.
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"python-version":"3.12","shard":"1/2"},{"python-version":"3.12","shard":"2/2"}]' || '[{"python-version":"3.11","shard":""},{"python-version":"3.12","shard":""}]') }}
+    env:
+      VIC3_BASE_GAME: /nonexistent/game
+      VIC3_MOD_DEPLOY_TARGET: /nonexistent/deploy
+      VIC3_VANILLA_REPO: /nonexistent/vic3
+      VIC3_VANILLA_DOCS_RUNTIME: /nonexistent/docs
+      VIC3_GAME_LOGS: /nonexistent/logs
+    steps:
+      - name: Check out (without gfx/)
+        uses: actions/checkout@v4
+        with:
+          # As the checks job's. Depth 2 gives HEAD^1, the base side of a pull
+          # request's merge commit, for the daily tier's diff.
+          sparse-checkout: |
+            /*
+            !/gfx/
+            /gfx/models/
+            /gfx/map/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+          fetch-depth: 2
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements.txt
+          python3 -m pip install "pytest==9.1.1" "pytest-xdist==3.8.0"
+
+      # The tests are unittest classes; pytest runs them unchanged, one worker
+      # per CPU (-n auto). --dist loadfile runs each file whole, in order, on one
+      # worker, as unittest does: under loadscope a file's classes are split into
+      # batches, and pytest runs tearDownModule after each, so
+      # test_econ_save_series lost its temporary directory midway.
+      # --durations=25 lists the slowest tests and --file-durations=40 the
+      # slowest files, so a new slow one shows in the log. A pull request runs
+      # its part (--shard) and the daily-tier tests its diff touches (--base:
+      # the diff against HEAD^1); everything else runs everything (--daily).
+      # `python3 -m unittest discover -s . -p 'test_*.py'` still runs the same
+      # tests serially.
+      - name: Unit tests
+        env:
+          EVENT: ${{ github.event_name }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            python3 scripts/preflight.py --ci --only tests --base HEAD^1 --shard "$SHARD"
+          else
+            python3 scripts/preflight.py --ci --only tests --daily
+          fi
+
+  daily-failure:
+    name: Report a failed daily run
+    needs: [checks, tests]
+    # Only the daily run: a pull request's or a push's failure is in front of
+    # whoever is watching it. A job past its timeout-minutes ends "cancelled",
+    # not "failure", so that counts too.
+    if: ${{ always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open the issue, or comment on the open one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          title="CI: the daily run failed"
+          body="The daily run on main ($SHA) failed: $RUN
+
+          It runs what a pull request leaves out: Python 3.11, and the daily tier (scripts/preflight.py's DAILY_TESTS). Reproduce it with \`timeout 1500 .venv/bin/python scripts/preflight.py --only tests --daily\`, or the failing file alone. Close this issue once it is fixed; the next failure opens a new one."
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body" --label bug --label tooling
+          fi
+
   dds-dimensions:
     name: DDS texture dimensions
+    # Not the daily run: a push to main has swept every texture already.
+    if: ${{ github.event_name != 'schedule' }}
     runs-on: ubuntu-latest
     # A PR scans the textures it adds or changes; a push to main scans all of
     # gfx/ (~1.7 GB). That download takes about 30 s, but GitHub sometimes
