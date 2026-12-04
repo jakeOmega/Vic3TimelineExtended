@@ -780,20 +780,28 @@ ORG_WHO_NAMES = {"movement_india_pan_national": "Indian", "movement_german_natio
 # APPEND-ONLY (test_pa_org_pt.py holds it to the names a save may hold). A movement whose most desired law is not
 # listed declares no Demand; its aim passes to the next verb. The Union's (slice A2b): every law its type's ideology
 # approves or strongly approves in the four labor groups the firms' labor pick reads (LABOR_LAW_GROUPS; § 21.5: "the
-# groups the Union's ideology ranks", the mod's ideology_labor_movement in common/ideologies/modified.txt). Each later
-# slice appends its types' laws.
+# groups the Union's ideology ranks", the mod's ideology_labor_movement in common/ideologies/modified.txt). Every other
+# hosted type's: each law its movement's ideology approves or strongly approves, in any group (the rule below).
+#
+# A Demand may name a law of ANY group, citizenship, church and state, minority rights and language policy included,
+# in either direction. The owner, 2026-12-04, on the identity rule: "the rule I had ... was that you cannot
+# deliberately target a specific ethnic or religious group - i.e. you cannot enact a 'expel the Jews' decision or
+# destroy Mecca or the like. Having fascists unable to oppose minority protections is nonsensical at best and
+# whitewashing at worst." A law is general: it names no people, so asking for one targets nobody. Which way an
+# organization pushes is its movement's own ideology's (most_desired_law reads it): a cultural minority's pluralist
+# ideology (vanilla sets it at creation to the citizenship law that would accept the movement's culture) wants wider
+# citizenship and Minority Protection; the ethno-nationalist, fascist and reactionary ideologies want Ethnostate and
+# harsher minority laws; the religious minority's wants Total Separation; the Carlist's and the Legitimist's want State
+# Religion. Slices B1 and C had left out every group the identity audit lists as acting by kind of people, reading the
+# audit's bar on what a state action may DO as a bar on what an organization may ASK; the owner's note of 2026-12-04
+# reopened them, and test_pa_org_pt.py now holds the opposite rule (every law a hosted type wants is listed).
 ORG_DEMAND_LAWS: tuple = (
     "law_worker_protections", "law_compulsory_primary_school", "law_right_to_associate", "law_factory_councils",
     "law_pro_labor_ministry_of_labor",
     # Slice B's (the Vanguard or paramilitary's sixteen hosted types, the cultural majority's waiting for slice B2): each
     # law its type's own movement ideology strongly approves, then each it approves, in ORG_ARCHETYPE's order, less the
-    # laws already listed and every law of a group that acts by kind of people: the identity audit's (pa_identity_audit
-    # docs/engine/pa_identity_report.md, "Law groups that act by kind of people": citizenship, church and state,
-    # slavery, minority rights, language policy, state power, bodily autonomy, genetic rights, human augmentation, caste
-    # hegemony, colonization, the Edo system) and the mod's LGBTQ rights (Active Persecution, Legal Limbo). A
-    # government's grant is a pledge to enact the law (§ 10.4), so no organization asks the state to pledge an act by
-    # kind of people (§ 13.1); a movement whose most desired law is one of those declares no Demand and its aim passes
-    # to its next verb (§ 21.5). ORG_DEMAND_KIND_GROUPS holds the groups, test_pa_org_pt.py the rule.
+    # laws already listed. (Slices B1 and C also left out the groups that act by kind of people; those laws are
+    # appended at the end, by the owner's note of 2026-12-04.)
     "law_automation_dividend", "law_statutory_courts", "law_command_cooperative_economy",
     "law_publicly_funded_elections", "law_revolutionary_guard", "law_national_ai_licensing",
     "law_state_ai_monopoly", "law_international_ai_oversight", "law_open_weights", "law_robot_tax",
@@ -823,22 +831,33 @@ ORG_DEMAND_LAWS: tuple = (
     "law_partible", "law_wealth_voting", "law_combination_acts", "law_auxiliary_fleet", "law_professional_navy",
     "law_diplomatic_navy", "law_corporatized_unions", "law_agrarianism", "law_peasant_levies",
     "law_littoral_defense", "law_merchant_navy", "law_secret_police", "law_jeune_ecole", "law_isolationism",
-    # Slice C's (the National organization's eleven types), by slice B's rule. Most of what these types' ideologies
-    # want is in a group that acts by kind of people, so most National organizations declare no Demand and pursue
-    # Autonomy, Recognition and the rest (§ 21.5).
+    # Slice C's (the National organization's eleven types), by slice B's rule.
     "law_peasant_proprietorship", "law_collectivized_agriculture", "law_ministry_of_religion", "law_free_testation",
     "law_national_guard", "law_guaranteed_liberties", "law_public_schools",
-)
-# The law groups no Demand may name (ORG_DEMAND_LAWS' comment): the identity audit's groups that act by kind of people,
-# and the mod's LGBTQ rights.
-ORG_DEMAND_KIND_GROUPS: tuple = (
-    "lawgroup_bodily_autonomy", "lawgroup_caste_hegemony", "lawgroup_church_and_state", "lawgroup_citizenship",
-    "lawgroup_colonization", "lawgroup_edo_social_system", "lawgroup_genetic_rights", "lawgroup_human_augmentation",
-    "lawgroup_language_policy", "lawgroup_minority_rights", "lawgroup_slavery", "lawgroup_state_power",
-    "lawgroup_LGBTQ_rights",
-    # slice C: the religious minorities' and the two nationalisms' ideology approves No Women's Rights; a pledge on
-    # women's rights acts by kind of people as one on LGBTQ rights does, so no organization asks for it
-    "lawgroup_rights_of_women",
+    # The owner's note of 2026-12-04 (above): the laws slices B1 and C had left out, of the groups the identity audit
+    # lists as acting by kind of people (citizenship, church and state, minority rights, language policy, slavery,
+    # state power, bodily autonomy, genetic rights, caste hegemony, colonization, the Edo system) and of LGBTQ rights
+    # and women's rights. Each is a law some hosted type other than the Union approves or strongly approves, by slice
+    # B's rule, its type's ideology or a core ideology its definition sets (below).
+    "law_state_led_language_reform", "law_civic_monolingualism", "law_multilingual_federalism",
+    "law_ubiquitous_translation", "law_minority_rights_affirmative_action", "law_open_source_genetics",
+    "law_state_eugenics_program", "law_minority_rights_protection", "law_state_atheism", "law_morphological_freedom",
+    "law_clade_citizenship", "law_multicultural", "law_cultural_exclusion", "law_prescribed_form",
+    "law_linguistic_purity", "law_unitary_state", "law_minority_rights_violent_hostility", "law_ethnostate",
+    "law_minority_rights_ghettoization", "law_national_supremacy", "law_racial_segregation", "law_state_religion",
+    "law_subjecthood", "law_minority_rights_discrimination", "law_active_persecution",
+    "law_minority_rights_cultural_assimilation", "law_legal_limbo", "law_slave_trade", "law_debt_slavery",
+    "law_legacy_slavery", "law_colonial_exploitation", "law_colonial_slavery", "law_strict_edo_system",
+    "law_lax_edo_system", "law_minority_rights_indifference", "law_slavery_banned", "law_devolution",
+    "law_hindu_caste_enforced", "law_feudal_contracts", "law_hindu_caste_codified", "law_total_separation",
+    "law_no_womens_rights", "law_internal_colonization",
+    # The core ideologies (2026-12-04): a type whose definition sets its movement's core ideology at creation
+    # (set_core_ideology in its on_created: the cultural minority's four pluralist ideologies, one a citizenship law,
+    # the socialist's state and revolutionary socialist, the fascist's integralist, the pro-slavery colonial, the
+    # tsarist, the second Carlist and Miguelist) wants that ideology's laws, which slice B's rule, reading only the
+    # type's `ideology`, had missed. These are the ones in groups the slices did not leave out.
+    "law_post-scarcity", "law_old_age_pension", "law_proportional_taxation", "law_public_health_insurance",
+    "law_regulatory_bodies", "law_universal_basic_income", "law_wage_subsidies", "law_ministry_of_refugee_affairs",
 )
 
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no

@@ -7,8 +7,10 @@ test_pa_osa's evaluator) and held to a Python model written from the design's fi
 hears of it here. Pinned:
 
 - the Demand's law list: append-only (a save holds a law's number), each law real; the Union's five in a labor group
-  its ideology approves of, each later one approved by a hosted type's movement ideology, and none in a group that
-  acts by kind of people; the generated reading names each in order;
+  its ideology approves of, each later one approved by a hosted type's movement ideology (its `ideology` or a core
+  ideology its definition sets), and every law another hosted type wants listed, the groups that act by kind of
+  people included (the owner, 2026-12-04: a law names no people, so a Demand for one targets nobody), with the
+  direction each kind of movement pushes read from its ideology; the generated reading names each in order;
 - the petition's kind on the firms' frame: its own code (7), its own country references (no firm reader compares a
   movement with a company), the frame's steps branch on them, and the firms' six kinds are untouched;
 - an AI government's answer (the lean) for each ask, and that it never pledges a law its governing groups do not want;
@@ -114,20 +116,37 @@ def law_groups() -> dict:
     return _CACHE["groups"]
 
 
-def hosted_ideology_wants() -> set:
-    """The laws each hosted organization type's movement ideology approves or strongly approves."""
+def movement_ideologies(movement: str) -> list:
+    """A movement type's ideologies: its `ideology`, then each core ideology its definition sets at creation
+    (`set_core_ideology` in its `on_created`: vanilla's cultural minority picks one of four pluralist ideologies, one a
+    citizenship law, by how close its culture is to the country's primary cultures)."""
     import test_pa_org as org
     law_groups()
-    data = _CACHE["data"]
+    body = org.gen._body(_CACHE["data"].political_movements, movement)
+    out = [org.gen._unwrap(body.get("ideology"))]
+    for found in org.gen._keys_deep(body, "set_core_ideology"):
+        out += [name for name in org.gen._names(found) if name not in out]
+    return out
+
+
+def ideology_stances(ideology: str) -> dict:
+    """An ideology's law stances: law -> stance."""
+    import test_pa_org as org
+    law_groups()
+    out = {}
+    for key, body in org.gen._body(_CACHE["data"].ideologies, ideology).items():
+        if key.startswith("lawgroup_"):
+            out.update({law: org.gen._unwrap(stance) for law, stance in org.gen._unwrap(body).items()})
+    return out
+
+
+def hosted_ideology_wants(movements=None) -> set:
+    """The laws a hosted organization type's movement ideologies (movement_ideologies) approve or strongly approve."""
     out = set()
-    for movement in cfg.MA_HOSTED:
-        ideology = org.gen._unwrap(org.gen._body(data.political_movements, movement).get("ideology"))
-        for key, body in org.gen._body(data.ideologies, ideology).items():
-            if not key.startswith("lawgroup_"):
-                continue
-            for law, stance in org.gen._unwrap(body).items():
-                if org.gen._unwrap(stance) in ("approve", "strongly_approve"):
-                    out.add(law)
+    for movement in movements or cfg.MA_HOSTED:
+        for ideology in movement_ideologies(movement):
+            out |= {law for law, stance in ideology_stances(ideology).items()
+                    if stance in ("approve", "strongly_approve")}
     return out
 
 
@@ -156,20 +175,77 @@ class DemandLawsTest(unittest.TestCase):
                 self.assertIn(law, laws)
                 self.assertIn(law, wanted)
 
-    def test_none_acts_by_kind_of_people(self):
-        # no organization asks a government to pledge a law of a group that acts by kind of people: the identity
-        # audit's list, which ORG_DEMAND_KIND_GROUPS must hold whole, and the mod's LGBTQ rights
-        kind = set(cfg.ORG_DEMAND_KIND_GROUPS)
-        self.assertIn("lawgroup_LGBTQ_rights", kind)
-        report = text("docs/engine/pa_identity_report.md")
-        audit = set(re.findall(r"^- `(lawgroup_\w+)`", report.split("## Law groups that act by kind of people")[1],
-                               re.M))
-        self.assertTrue(audit)
-        self.assertLessEqual(audit, kind)
+    def test_every_law_a_hosted_type_wants_is_listed(self):
+        # The owner, 2026-12-04: no rule may keep an organization from asking for a general law; the identity rule is
+        # that nothing targets a specific ethnic or religious group. So every law a hosted type other than the Union
+        # wants is listed, in every group; the Union's are its labor groups' (slice A2b's rule, § 21.5).
         groups = law_groups()
-        for law in cfg.ORG_DEMAND_LAWS:
-            with self.subTest(law=law):
-                self.assertNotIn(groups[law], kind)
+        union = {law for law in hosted_ideology_wants(["movement_labor"]) if groups.get(law) in cfg.LABOR_LAW_GROUPS}
+        others = hosted_ideology_wants([m for m in cfg.MA_HOSTED if m != "movement_labor"])
+        listed = set(cfg.ORG_DEMAND_LAWS)
+        self.assertEqual(sorted((union | others) - listed), [])
+        # and no group is held out of the list again
+        self.assertFalse(hasattr(cfg, "ORG_DEMAND_KIND_GROUPS"))
+
+    def test_the_identity_groups_are_open_both_ways(self):
+        # citizenship, church and state, minority rights and language policy: the wider law and the narrower one
+        groups = law_groups()
+        listed = set(cfg.ORG_DEMAND_LAWS)
+        for group, wider, narrower in (
+                ("lawgroup_citizenship", "law_multicultural", "law_ethnostate"),
+                ("lawgroup_church_and_state", "law_total_separation", "law_state_religion"),
+                ("lawgroup_minority_rights", "law_minority_rights_protection", "law_minority_rights_violent_hostility"),
+                ("lawgroup_language_policy", "law_multilingual_federalism", "law_linguistic_purity")):
+            with self.subTest(group=group):
+                self.assertEqual((groups[wider], groups[narrower]), (group, group))
+                self.assertIn(wider, listed)
+                self.assertIn(narrower, listed)
+
+    def test_the_direction_is_the_movements_ideology(self):
+        # Which law a movement most desires is the engine's reading of its ideology (most_desired_law), so the
+        # direction an organization pushes is its movement's: no table here picks it, and none names a people.
+        good = ("approve", "strongly_approve")
+        bad = ("disapprove", "strongly_disapprove")
+        # the cultural minority: each of its four core ideologies wants a citizenship law wider than Ethnostate, and
+        # Minority Protection, and opposes Ethnostate (the last of them, a culture far from the country's, Multicultural)
+        cores = movement_ideologies("movement_cultural_minority")
+        self.assertEqual([c for c in cores if c.startswith("ideology_pluralist_movement_")],
+                         [f"ideology_pluralist_movement_{n}" for n in range(1, 5)])
+        for ideology in cores:
+            stances = ideology_stances(ideology)
+            with self.subTest(ideology=ideology):
+                self.assertIn(stances["law_ethnostate"], bad)
+                self.assertIn(stances["law_minority_rights_protection"], good)
+                self.assertTrue(any(stances.get(law) in good for law in (
+                    "law_national_supremacy", "law_racial_segregation", "law_cultural_exclusion", "law_multicultural")))
+        self.assertIn(ideology_stances("ideology_pluralist_movement_4")["law_multicultural"], good)
+        # the supremacists: Ethnostate, against Multicultural and against Minority Protection
+        for movement in ("movement_cultural_majority", "movement_fascist"):
+            stances = ideology_stances(movement_ideologies(movement)[0])
+            with self.subTest(movement=movement):
+                self.assertIn(stances["law_ethnostate"], good)
+                self.assertIn(stances["law_multicultural"], bad)
+                self.assertIn(stances["law_minority_rights_protection"], bad)
+        # a religious minority: the state out of religion; the Carlists and the Legitimists: a state religion
+        stances = ideology_stances(movement_ideologies("movement_religious_minority")[0])
+        self.assertIn(stances["law_total_separation"], good)
+        self.assertIn(stances["law_state_religion"], bad)
+        for movement in ("movement_carlist", "movement_legitimist"):
+            with self.subTest(movement=movement):
+                self.assertIn(ideology_stances(movement_ideologies(movement)[0])["law_state_religion"], good)
+        # a slave revolt: slavery banned and Multicultural; the pro-slavery movement: slavery
+        stances = ideology_stances(movement_ideologies("movement_slave_revolt")[0])
+        self.assertIn(stances["law_slavery_banned"], good)
+        self.assertIn(stances["law_multicultural"], good)
+        self.assertIn(ideology_stances(movement_ideologies("movement_pro_slavery")[0])["law_slave_trade"], good)
+
+    def test_no_demand_reading_names_a_people(self):
+        # the generated reading picks the Demand by the movement's most desired law alone: no culture, religion or
+        # acceptance is read in it (pa_identity_audit reads it too, as every definition the verbs reach)
+        gen = block("common/script_values/te_pa_gen_values.txt", "te_pa_gen_od_law_n")
+        self.assertIn("most_desired_law ?= {", gen)
+        reads = re.sub(r"law_type:law_[\w-]+", "", gen)  # a law's own name may hold a word (law_state_religion)
+        self.assertIsNone(re.search(r"\b(?:cu|rel):|culture|religion|acceptance|homeland", reads))
 
     def test_the_generated_reading_numbers_them_in_order(self):
         gen = block("common/script_values/te_pa_gen_values.txt", "te_pa_gen_od_law_n")
