@@ -149,8 +149,8 @@ covert_disp_tc_next_floor = {
 # Which way the score last moved, for the overview's trend arrow: 1 up, -1
 # down, 0 level. Read from why it last moved (iw_tradecraft_last_reason,
 # written by covert_tradecraft_gain / _loss): 1 is a month's gain, 20-24 an
-# exposure or idle decay. A gain at the maximum or a loss at zero moved
-# nothing, so it reads level. No new state: the reason code is the record.
+# exposure or idle decay; 2, an idle score held by funding, reads level. A gain
+# at the maximum or a loss at zero moved nothing, so it reads level. No new state: the reason code is the record.
 covert_disp_tc_trend = {
 	value = 0
 	if = {

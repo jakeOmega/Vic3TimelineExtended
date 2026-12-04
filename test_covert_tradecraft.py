@@ -189,6 +189,41 @@ class MonthlyTests(unittest.TestCase):
         self.assertNotIn("iw_tradecraft_bonus", block)
         self.assertNotIn("covert_tradecraft_refresh_bonus", _text(EFFECTS))
 
+    def test_top_funding_holds_idle_tradecraft(self):
+        """Owner's play-test note (2026-12-04): "The highest covert funding levels (maybe top 2?) should stop
+        tradecraft decay." Black Budget and Deep State skip the idle drift (decay 0, not growth), and reason 2
+        says why, so the trend arrow reads level, not down."""
+        values = _text(VALUES)
+        hold = int(re.search(r"(?m)^covert_tradecraft_hold_funding_level = (\d+)$", values).group(1))
+        top = int(re.search(r"(?m)^iw_funding_level_max = (\d+)$", values).group(1))
+        self.assertEqual((hold, top), (4, 5), "the top two levels")
+        trigger = _top_level_block(_text(TRIGGERS), "covert_tradecraft_held_by_funding = {")
+        self.assertIn("has_variable = iw_funding_level", trigger)
+        self.assertIn("var:iw_funding_level >= covert_tradecraft_hold_funding_level", trigger)
+        block = _top_level_block(_text(EFFECTS), "covert_tradecraft_monthly = {")
+        idle = block[block.index("else_if = {"):]
+        held = idle.index("covert_tradecraft_held_by_funding = yes")
+        self.assertLess(held, idle.index("covert_tradecraft_loss = { AMOUNT = covert_tradecraft_decay REASON = 24 }"))
+        self.assertIn("set_variable = { name = iw_tradecraft_last_reason value = 2 }", idle)
+        # held, nothing is gained either: the gain stays in the branch that counted operations
+        self.assertNotIn("covert_tradecraft_gain", idle)
+        trend = _top_level_block(_text(ROOT / "common/script_values/covert_display_values.txt"),
+                                 "covert_disp_tc_trend = {")
+        self.assertIn("var:iw_tradecraft_last_reason >= 20", trend)
+
+    def test_top_funding_rows_say_they_hold_tradecraft(self):
+        widget = _text(WIDGET)
+        rows = widget.split("covert_levels_row = {")
+        held = [r for r in rows if "je_iw_fund_tbl_row_hold_tt" in r.split("blockoverride", 1)[0]]
+        self.assertEqual(len(held), 2)
+        for row, level in zip(held, (4, 5)):
+            self.assertIn("'(CFixedPoint)%d'" % level, row)
+        loc = _all_loc()
+        self.assertRegex(loc, r"(?m)^ je_iw_fund_tbl_row_hold_tt:0 .*concept_tradecraft.*drift down")
+        self.assertRegex(loc, r"(?m)^ je_iw_how_tradecraft:0 .*covert_tradecraft_hold_funding_level")
+        self.assertRegex(loc, r"(?m)^ je_iw_how_funding:0 .*covert_tradecraft_hold_funding_level")
+        self.assertRegex(loc, r"(?m)^ iw_tradecraft_reason_2:0 ")
+
     def test_immediate_seeds(self):
         immediate = field(entry_text(_text(JE), "je_covert_warfare"), "immediate")
         self.assertIn("covert_tradecraft_init = yes", immediate)
@@ -293,7 +328,7 @@ class DisplayTests(unittest.TestCase):
 
     def test_custom_loc_reasons_cover_every_code(self):
         block = _top_level_block(_text(CUSTOM_LOC), "covert_tradecraft_last_reason = {")
-        for code in (1, 20, 21, 22, 23, 24):
+        for code in (1, 2, 20, 21, 22, 23, 24):
             self.assertIn("var:iw_tradecraft_last_reason = %d" % code, block)
             self.assertIn("iw_tradecraft_reason_%d" % code, block)
 

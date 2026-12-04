@@ -5347,6 +5347,7 @@
  iw_target_nuclear_programme_tt:0 "Target must be running a funded nuclear weapons program"
  iw_tradecraft_reason_0:0 "#italic No operation has yet taught our service anything.#!"
  iw_tradecraft_reason_1:0 "#italic Last change: #G our running operations#! taught our officers their trade.#!"
+ iw_tradecraft_reason_2:0 "#italic No change: no operation runs against another country. Our funding is high enough to keep our officers' skills fresh.#!"
  iw_tradecraft_reason_20:0 "#italic Last change: #R an espionage operation was exposed.#!#!"
  iw_tradecraft_reason_21:0 "#italic Last change: #R an operation meddling in a foreign government was exposed.#!#!"
  iw_tradecraft_reason_22:0 "#italic Last change: #R an operation against a foreign state itself was exposed.#!#!"
