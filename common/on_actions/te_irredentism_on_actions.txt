@@ -1,0 +1,66 @@
+﻿# ============================================================================
+# IRREDENTISM - an overlord told of a kindred country's play against its subject
+# ============================================================================
+# A play against a subject that conducts its own foreign affairs (a dominion,
+# protectorate, tributary or chartered company: vanilla's
+# can_start_own_diplomatic_plays) does not bring in the overlord, and vanilla
+# tells the overlord only by a feed item, if at all. An irredentist's play can
+# carry Reunify the Nation (te_reunify_country), which annexes the whole target
+# and which the AI adds to a play after it opens, so a subject that backs down
+# can end as a country with no word to its overlord (play-test notes of
+# 2026-12-04: the owner's dominion Oregon, absorbed by the North American
+# Union). This hook asks the overlord, a day after the play opens, whether to
+# stand by its subject (irredentism.15). An overlord already in another play
+# can't join, and gets a feed notice instead (irr_play_against_subject_notice).
+# An initiator that is a subject of the same overlord is left out: a quarrel
+# between two of its own subjects is not a third party's claim.
+#
+# Only an irredentist's play: one whose initiator has the decolonization
+# technology (irredentism's own gate) and claims a homeland of its own culture
+# in the subject, which every irredentist war goal and demand needs. Other
+# plays against an autonomous subject stay as vanilla has them.
+#
+# Root = the play; scope:initiator and scope:target are the hook's own
+# (vanilla's comment on on_diplomatic_play_started, 00_code_on_actions.txt).
+# ============================================================================
+on_diplomatic_play_started = {
+	on_actions = {
+		irr_play_against_subject_on_started
+	}
+}
+
+irr_play_against_subject_on_started = {
+	trigger = {
+		exists = scope:initiator
+		exists = scope:target
+		scope:initiator = { has_technology_researched = decolonization }
+		scope:target = {
+			is_subject = yes
+			NOT = { is_subject_of = scope:initiator }
+			any_scope_state = {
+				is_homeland_of_country_cultures = scope:initiator
+				has_claim_by = scope:initiator
+			}
+		}
+		# After the target's own test, so that its overlord is set.
+		scope:initiator = { NOT = { is_subject_of = scope:target.overlord } }
+	}
+	effect = {
+		save_scope_as = irr_play
+		# irredentism.15 shares .14's scope names, so irr_demander_army_ratio
+		# reads the initiator as scope:irr_unifier.
+		scope:initiator = { save_scope_as = irr_unifier }
+		scope:target = {
+			save_scope_as = target_country
+			overlord = {
+				if = {
+					limit = { is_diplomatic_play_committed_participant = no }
+					trigger_event = { id = irredentism.15 days = 1 popup = yes }
+				}
+				else = {
+					post_notification = irr_play_against_subject_notice
+				}
+			}
+		}
+	}
+}
