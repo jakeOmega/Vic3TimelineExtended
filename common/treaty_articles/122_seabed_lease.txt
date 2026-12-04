@@ -153,6 +153,39 @@ te_seabed_lease_pacific = {  # REVIEWED 2026-11-03 (involvement): the leased cla
 			}
 		}
 
+		# Treaty length, pattern C (te_treaty_length_ai_values.txt): the lessor
+		# gives up its claims for the treaty's length, and the licences built on
+		# them stay the lessee's. Past five years the lessor counts
+		# te_seabed_ai_lease_length_give a claim and the lessee
+		# te_seabed_ai_lease_length_take, both in full at fifteen years.
+		contextual_accept_score = {
+			value = 0
+			if = {
+				limit = {
+					exists = scope:article.input_quantity
+					te_treaty_binding_period_quantity_factor > 0
+				}
+				if = {
+					limit = { scope:source_country ?= this }
+					subtract = {
+						desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_length_give
+						multiply = te_treaty_binding_period_quantity_factor
+					}
+				}
+				else = {
+					add = {
+						desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_length_take
+						max = te_seabed_ai_lease_length_take_max
+						multiply = te_treaty_binding_period_quantity_factor
+					}
+				}
+			}
+		}
+
 		# Worth putting in a treaty only when the lessor has claims to lease and
 		# one side's motive holds.
 		proposal_weight = {
@@ -363,6 +396,39 @@ te_seabed_lease_atlantic = {  # REVIEWED 2026-11-03 (involvement): the leased cl
 				add = {
 					desc = "te_seabed_ai_lease_wanted"
 					value = te_seabed_ai_lease_request_value_atlantic
+				}
+			}
+		}
+
+		# Treaty length, pattern C (te_treaty_length_ai_values.txt): the lessor
+		# gives up its claims for the treaty's length, and the licences built on
+		# them stay the lessee's. Past five years the lessor counts
+		# te_seabed_ai_lease_length_give a claim and the lessee
+		# te_seabed_ai_lease_length_take, both in full at fifteen years.
+		contextual_accept_score = {
+			value = 0
+			if = {
+				limit = {
+					exists = scope:article.input_quantity
+					te_treaty_binding_period_quantity_factor > 0
+				}
+				if = {
+					limit = { scope:source_country ?= this }
+					subtract = {
+						desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_length_give
+						multiply = te_treaty_binding_period_quantity_factor
+					}
+				}
+				else = {
+					add = {
+						desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_length_take
+						max = te_seabed_ai_lease_length_take_max
+						multiply = te_treaty_binding_period_quantity_factor
+					}
 				}
 			}
 		}
@@ -581,6 +647,39 @@ te_seabed_lease_indian = {  # REVIEWED 2026-11-03 (involvement): the leased clai
 			}
 		}
 
+		# Treaty length, pattern C (te_treaty_length_ai_values.txt): the lessor
+		# gives up its claims for the treaty's length, and the licences built on
+		# them stay the lessee's. Past five years the lessor counts
+		# te_seabed_ai_lease_length_give a claim and the lessee
+		# te_seabed_ai_lease_length_take, both in full at fifteen years.
+		contextual_accept_score = {
+			value = 0
+			if = {
+				limit = {
+					exists = scope:article.input_quantity
+					te_treaty_binding_period_quantity_factor > 0
+				}
+				if = {
+					limit = { scope:source_country ?= this }
+					subtract = {
+						desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_length_give
+						multiply = te_treaty_binding_period_quantity_factor
+					}
+				}
+				else = {
+					add = {
+						desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_length_take
+						max = te_seabed_ai_lease_length_take_max
+						multiply = te_treaty_binding_period_quantity_factor
+					}
+				}
+			}
+		}
+
 		# Worth putting in a treaty only when the lessor has claims to lease and
 		# one side's motive holds.
 		proposal_weight = {
@@ -795,6 +894,39 @@ te_seabed_lease_arctic = {  # REVIEWED 2026-11-03 (involvement): the leased clai
 			}
 		}
 
+		# Treaty length, pattern C (te_treaty_length_ai_values.txt): the lessor
+		# gives up its claims for the treaty's length, and the licences built on
+		# them stay the lessee's. Past five years the lessor counts
+		# te_seabed_ai_lease_length_give a claim and the lessee
+		# te_seabed_ai_lease_length_take, both in full at fifteen years.
+		contextual_accept_score = {
+			value = 0
+			if = {
+				limit = {
+					exists = scope:article.input_quantity
+					te_treaty_binding_period_quantity_factor > 0
+				}
+				if = {
+					limit = { scope:source_country ?= this }
+					subtract = {
+						desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_length_give
+						multiply = te_treaty_binding_period_quantity_factor
+					}
+				}
+				else = {
+					add = {
+						desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_length_take
+						max = te_seabed_ai_lease_length_take_max
+						multiply = te_treaty_binding_period_quantity_factor
+					}
+				}
+			}
+		}
+
 		# Worth putting in a treaty only when the lessor has claims to lease and
 		# one side's motive holds.
 		proposal_weight = {
@@ -1005,6 +1137,39 @@ te_seabed_lease_southern = {  # REVIEWED 2026-11-03 (involvement): the leased cl
 				add = {
 					desc = "te_seabed_ai_lease_wanted"
 					value = te_seabed_ai_lease_request_value_southern
+				}
+			}
+		}
+
+		# Treaty length, pattern C (te_treaty_length_ai_values.txt): the lessor
+		# gives up its claims for the treaty's length, and the licences built on
+		# them stay the lessee's. Past five years the lessor counts
+		# te_seabed_ai_lease_length_give a claim and the lessee
+		# te_seabed_ai_lease_length_take, both in full at fifteen years.
+		contextual_accept_score = {
+			value = 0
+			if = {
+				limit = {
+					exists = scope:article.input_quantity
+					te_treaty_binding_period_quantity_factor > 0
+				}
+				if = {
+					limit = { scope:source_country ?= this }
+					subtract = {
+						desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_length_give
+						multiply = te_treaty_binding_period_quantity_factor
+					}
+				}
+				else = {
+					add = {
+						desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_length_take
+						max = te_seabed_ai_lease_length_take_max
+						multiply = te_treaty_binding_period_quantity_factor
+					}
 				}
 			}
 		}
