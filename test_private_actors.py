@@ -385,12 +385,27 @@ class RowsTest(unittest.TestCase):
         orgv_text = (ROOT / "common/scripted_effects/te_pa_orgv_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + orgv_text + "}"))[0]["te_pa_orgv_row_copy"][1])
+        # U3: a holding's ceiling terms, a line a term in its list te_pa_ct_terms_<h>, whose copy and zero modes write
+        # te_pa_r_ct_<h>_<t> (te_pa_strength_effects.txt § Ceiling terms); the sync runs them through te_pa_ct_row,
+        # an organization's copy and its secret holdings' through te_pa_ct_terms_<h> itself
+        strength = (ROOT / "common/scripted_effects/te_pa_strength_effects.txt").read_text(encoding="utf-8-sig")
+        for mode in ("copy", "zero"):
+            body = re.search(rf"^te_pa_ct_do_{mode} = \{{(.*?)^\}}", strength, re.M | re.S).group(1)
+            assert "te_pa_r_ct_$H$_$T$" in body, mode
+        terms = {}
+        for h, t in re.findall(r"te_pa_ct_do_\$DO\$ = \{ H = (\w+) T = (\w+) \}", strength):
+            terms.setdefault(h, []).append(t)
+        assert len(terms) == 9, terms
         for body in bodies:
             for key, value in walk(body):
                 if key in ("te_pa_copy_from", "te_pa_copy_scope"):
                     cls.written.add(dict(items(value))["TO"])
                 elif key == "set_variable":
                     cls.written.add(dict(items(value))["name"])
+                elif key == "te_pa_ct_row" or (key.startswith("te_pa_ct_terms_")
+                                               and dict(items(value)).get("DO") in ("copy", "zero")):
+                    h = dict(items(value))["H"] if key == "te_pa_ct_row" else key[len("te_pa_ct_terms_"):]
+                    cls.written |= {f"te_pa_r_ct_{h}_{t}" for t in terms[h]}
 
     def test_every_row_variable_read_is_written_by_the_sync(self):
         roots = ["common", "events", "gui", "localization/english"]

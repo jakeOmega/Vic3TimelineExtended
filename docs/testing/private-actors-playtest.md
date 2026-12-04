@@ -3839,3 +3839,28 @@ organization of each built kind (set the stage from the console where a step nee
 592. **Off.** Oversight Off: no further inquiry opens on the organization; the one open runs its year, and its Inquiry
      opens again once that year is out.
 
+
+### The play-test notes of 2026-12-03: U3, a holding's ceiling and its terms (items 593 to 598; 2026-12-04)
+
+The owner's note: "Reason for holding ceiling is not shown - should have a breakdown". Each ceiling's hover now lists
+its terms in figures (`docs/systems/mod_systems/private_actors.md` § Strength, "The terms"). A plain build serves: a
+firm holding a press, a cartel and a laboratory, one with a concession abroad, and an organization holding its open
+body. A save from before this build shows "The ceiling's terms show from the holding's next quarter" until then.
+
+593. **The breakdown.** Hover a holding card's ceiling (the line on its strength bar, or "Ceiling" beside it): the
+     first term, then a line a term that isn't 0, each signed and named (Base 40, Favored +20 or Restrained −20, the
+     law in force by its name, its own readings), then **Ceiling** in bold. The lines add up to the ceiling, give or
+     take 1 where a term is a fraction (Market Power, Connections ÷ 5, militancy), since each prints whole.
+594. **Rivals and caps.** A press or a laboratory pressed by a rival shows "Rivals' pressure" negative, and the old
+     "Less its rivals' pressure" line is gone. A holding whose terms pass 100 or fall below 0 shows "Held between 0 and 100"
+     with what the bound took. A cartel outside the utilities under Regulated Utilities shows the cap's term and a
+     sentence giving the cap and how far a captured regulator lifts it.
+595. **A law changes.** Enact Censorship (or Protected Speech): at the press's next quarter its hover names the new law
+     and the ceiling moves by its term. The hover reads the last quarter, so it changes then, not on the day.
+596. **A concession.** On a firm's concessions card, hover a concession row's ceiling: Base, the posture, Legal Basis,
+     its home's interest in the region where it holds one, and the ceiling (at most `te_pa_cn_max`).
+597. **An organization's holdings.** On an organization's page, hover its open body (and its network or armed wing
+     where it holds them): under the holding's description, its ceiling's terms, ending in the ceiling; "Closed by its
+     stage" where its stage shuts the holding, the whole sum taken off. A holding it doesn't hold shows no list.
+598. **Secrets.** A captured regulator the state doesn't know, and an organization's network kept secret, show no
+     card and no list. Expose the regulator: its card's hover lists its terms after the next sync.

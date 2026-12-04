@@ -83,7 +83,7 @@ building:
 | 0.05 | Trade Centers, Arts Academies, State Youth Centers, Software Industries, the tech metals mines (lithium, nickel and cobalt, rare earths, platinum group metals), every other mine once it runs a mechanized pump; Railways, Ports and Power Plants on their early methods |
 | 0.1 | Factories of every kind, military industry, synthetic and biotechnology plants, Shipyards, Skyscrapers, Tourism Industries, Public Housing; Railways, Ports and Power Plants on their middle methods |
 | 0.15 | Highways, Airports, Network Infrastructure, Hydro Plants, Renewable Energy Plants, Grid Transfer Stations, HVDC Undersea Interconnectors, Oil Rigs; Railways and Ports on their latest methods |
-| 0.2 | Nuclear Plants, Fusion Plants, Deep-Sea Mines, Extraplanetary Bases, Resort Colonies |
+| 0.2 | Nuclear Plants, Fusion Plants, Deep-Sea Mines, Extraplanetary Mines, Resort Colonies |
 
 Railways, Ports and Power Plants pay by the method they run, because a level on
 an early method carries a fraction of the traffic or power of a level on a late
@@ -851,6 +851,10 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
 | Company Town | Up to 20 higher by the firm's share of its seat's building levels, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
 | Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
+
+The tooltip on a card's ceiling adds it up for that holding: the base, your
+posture, each law by name, the holding's own terms and any rivals' pressure, in
+figures.
 
 A captured regulator is secret: it shows on no row or page until it is exposed,
 and its firm pays for it in secret. A cartel always shows.

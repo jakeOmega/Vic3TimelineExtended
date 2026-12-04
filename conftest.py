@@ -101,6 +101,8 @@ _PLUGIN_MANAGERS = []   # the running session's, where the terminal reporter is 
 
 def pytest_configure(config):
     _PLUGIN_MANAGERS.append(config.pluginmanager)
+    if config.getoption("file_durations", 0) and not hasattr(config, "workerinput"):
+        config.pluginmanager.register(_FileDurations(config.getoption("file_durations")), "te_file_durations")
 
 
 def pytest_unconfigure(config):
@@ -119,6 +121,100 @@ def pytest_runtest_logreport(report):
                 if kept and kept[-1] is report:
                     kept[-1] = _PASSED_SUBTEST
                     break
+
+
+# --- a passed unittest subtest is counted, never reported -------------------------------------------------------------
+#
+# Even kept as a stand-in, each passed subtest's report was made: pytest builds a full TestReport for it, an xdist
+# worker serializes it and sends it to the controller, and the controller runs every reporting hook on it and prints a
+# `u`. On 2026-12-04, test_journal_map_scales.py (291,000 subtests) took 44 s of CPU alone with no report made for a
+# passed subtest and 69 s with them; under xdist (-n 1, worker and controller together) 45 s against 166 s, and 49 s of
+# wall clock against 125 s. The suite makes about 825,000. So a passed unittest subtest makes no report: each process
+# counts them, a worker sends its count when it finishes, and the controller adds that many stand-ins to what the
+# terminal reporter counts, so the summary's "N subtests passed" is what it was. A failed or skipped subtest is
+# reported and shown whole, as before. pytest's own `subtests` fixture is untouched (the suite is unittest classes).
+# This reaches into pytest's unittest support (`TestCaseFunction.addSubTest`); if that goes, every subtest is
+# reported again, and test_conftest.py fails.
+
+_PASSED_UNREPORTED = [0]    # passed unittest subtests in this process, and in the controller its workers' too
+
+try:
+    from _pytest.unittest import TestCaseFunction as _TestCaseFunction
+except ImportError:
+    _TestCaseFunction = None
+
+if getattr(_TestCaseFunction, "addSubTest", None) is not None:
+    _report_subtest = _TestCaseFunction.addSubTest
+
+    def _add_subtest(self, test_case, test, exc_info):
+        if exc_info is None:
+            _PASSED_UNREPORTED[0] += 1
+            return
+        _report_subtest(self, test_case, test, exc_info)
+
+    _TestCaseFunction.addSubTest = _add_subtest
+
+
+def pytest_sessionstart(session):
+    _PASSED_UNREPORTED[0] = 0
+
+
+@pytest.hookimpl(optionalhook=True)
+def pytest_testnodedown(node, error):
+    """xdist, in the controller: a worker's count arrives with its last message."""
+    _PASSED_UNREPORTED[0] += (getattr(node, "workeroutput", None) or {}).get("te_passed_subtests", 0)
+
+
+def pytest_sessionfinish(session):
+    """A worker sends its count; the controller (or a run without xdist) hands the terminal reporter as many stand-ins,
+    in the category pytest would have counted them under (none at subtest verbosity 0: then pytest leaves passed
+    subtests out of the summary). Runs inside the terminal reporter's own sessionfinish, before it prints the summary."""
+    config = session.config
+    if hasattr(config, "workeroutput"):
+        config.workeroutput["te_passed_subtests"] = _PASSED_UNREPORTED[0]
+        return
+    reporter = config.pluginmanager.get_plugin("terminalreporter")
+    level = getattr(pytest.Config, "VERBOSITY_SUBTESTS", None)
+    if reporter is None or not _PASSED_UNREPORTED[0] or (level and config.get_verbosity(level) == 0):
+        return
+    reporter.stats.setdefault("subtests passed", []).extend([_PASSED_SUBTEST] * _PASSED_UNREPORTED[0])
+
+
+# --- the slowest files ------------------------------------------------------------------------------------------------
+#
+# --durations lists tests, but a file is what CI's --dist loadfile hands a worker, and what scripts/preflight.py's
+# daily tier (DAILY_TESTS) moves. --file-durations N lists the N files that took longest: each test's setup, call and
+# teardown summed per file (a subtest's time is inside its test's call). Reports reach the controller from every
+# worker, so the list is the whole run's. Module import, at collection, is not counted.
+
+def pytest_addoption(parser):
+    parser.addoption("--file-durations", type=int, default=0, metavar="N",
+                     help="List the N slowest test files: setup, call and teardown summed per file.")
+
+
+class _FileDurations:
+    def __init__(self, shown):
+        self.shown = shown
+        self.seconds = {}
+        self.tests = {}
+
+    def pytest_runtest_logreport(self, report):
+        if type(report).__name__ == "SubtestReport":
+            return
+        path = report.nodeid.split("::", 1)[0]
+        self.seconds[path] = self.seconds.get(path, 0.0) + getattr(report, "duration", 0.0)
+        if report.when == "call":
+            self.tests[path] = self.tests.get(path, 0) + 1
+
+    def pytest_terminal_summary(self, terminalreporter):
+        if not self.seconds:
+            return
+        ranked = sorted(self.seconds.items(), key=lambda kv: -kv[1])
+        total = sum(self.seconds.values())
+        terminalreporter.write_sep("=", f"slowest {min(self.shown, len(ranked))} files (of {len(ranked)}, "
+                                        f"{total:.0f} s in all)")
+        for path, seconds in ranked[:self.shown]:
+            terminalreporter.write_line(f"{seconds:8.1f}s {seconds / total:5.1%}  {path} ({self.tests.get(path, 0)} tests)")
 
 
 @pytest.fixture(autouse=True)

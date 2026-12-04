@@ -459,6 +459,8 @@ te_pa_org_h_zero = {
 	te_pa_drop = { VAR = te_pa_$H$_st }
 	te_pa_drop = { VAR = te_pa_$H$_q0 }
 	te_pa_drop = { VAR = te_pa_$H$_dy }
+	# U3: its ceiling's terms (te_pa_strength_effects.txt § Ceiling terms).
+	te_pa_ct_terms_$H$ = { DO = drop }
 	te_pa_org_rv_drop_$H$ = yes
 }
 te_pa_org_rv_drop_org = {
@@ -786,6 +788,8 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_ceil TO = te_pa_r_org_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_upk TO = te_pa_r_org_upk }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_dy TO = te_pa_r_org_dy }
+	# U3: its ceiling's terms (te_pa_strength_effects.txt § Ceiling terms); the secret two's in te_pa_org_row_secret.
+	te_pa_ct_terms_org = { DO = copy }
 	te_pa_org_row_secret = { H = cell }
 	te_pa_org_row_secret = { H = arm }
 	# A1b (§ 16): its flavor (Hold Back's name), the chips (banned, recognized, a pledge running), its movement's
@@ -847,6 +851,8 @@ te_pa_org_row_secret = {
 		set_variable = { name = te_pa_r_$H$_ceil value = 0 }
 		set_variable = { name = te_pa_r_$H$_upk value = 0 }
 		set_variable = { name = te_pa_r_$H$_dy value = 0 }
+		# U3: its ceiling's terms read 0 too, as its ceiling does.
+		te_pa_ct_terms_$H$ = { DO = zero }
 	}
 	else = {
 		set_variable = { name = te_pa_r_$H$_hid value = 0 }
@@ -854,6 +860,7 @@ te_pa_org_row_secret = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_ceil TO = te_pa_r_$H$_ceil }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_upk TO = te_pa_r_$H$_upk }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_dy TO = te_pa_r_$H$_dy }
+		te_pa_ct_terms_$H$ = { DO = copy }
 	}
 }
 

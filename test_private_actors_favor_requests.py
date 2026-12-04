@@ -477,12 +477,16 @@ class TownEmploymentTest(unittest.TestCase):
         value = flat(block(WF_VA, "te_pa_town_employ_value"))
         self.assertEqual(value, "value = te_pa_gen_seat_own_levels divide = { value = te_pa_sn_seat_levels min = 1 } "
                                 "divide = te_pa_town_employ_full min = 0 max = 1 multiply = te_pa_town_employ_max")
-        # the ceiling is its bare ceiling less its rivals' pressure (issue #2160, te_pa_rv_cut_town); the term is added
-        # to the bare ceiling before the law's cap, so a capped harsh town stays capped
+        # the ceiling is its bare ceiling less its rivals' pressure (issue #2160, te_pa_rv_cut_town); the term is one of
+        # the bare ceiling's terms (U3), and the law's cap takes what the others, the term included, bring above it, so
+        # a capped harsh town stays capped
         self.assertEqual(flat(block(WF_VA, "te_pa_town_ceiling_value")),
                          "value = te_pa_town_ceiling_bare subtract = te_pa_rv_cut_town")
-        ceiling = flat(block(WF_VA, "te_pa_town_ceiling_bare"))
-        self.assertLess(ceiling.index("add = te_pa_v_town_emp"), ceiling.index("max = te_pa_town_cap_law"))
+        self.assertEqual(flat(block(WF_VA, "te_pa_ct_town_employ_value")), "value = te_pa_v_town_emp")
+        self.assertIn("add = te_pa_ct_town_employ_value", flat(block(WF_VA, "te_pa_ct_town_raw")))
+        law = flat(block(WF_VA, "te_pa_ct_town_law_value"))
+        self.assertIn("value = te_pa_town_cap_law subtract = te_pa_ct_town_base_value subtract = "
+                      "te_pa_ct_town_posture_value subtract = te_pa_ct_town_employ_value max = 0", law)
         quarter = flat(block(WF_FX, "te_pa_town_quarter"))
         self.assertLess(quarter.index("name = te_pa_town_emp value = te_pa_town_employ_value"),
                         quarter.index("te_pa_strength_step = { H = town }"))
@@ -491,8 +495,10 @@ class TownEmploymentTest(unittest.TestCase):
                       "var:te_pa_town_state ?= scope:te_pa_town_seat_t }", quarter)
         self.assertNotRegex(quarter, r"\?= var:")
         self.assertIn("te_pa_drop = { VAR = te_pa_town_emp }", flat(block(WF_FX, "te_pa_town_drop")))
-        self.assertIn("FROM = te_pa_town_emp TO = te_pa_r_town_emp", read(CORE))
-        self.assertIn("te_pa_r_town_emp", loc()["te_pa_aw_ceil_town_tt"])
+        # the hover reads it as the ceiling's employment term (U3), so the row no longer copies te_pa_town_emp itself
+        self.assertNotIn("TO = te_pa_r_town_emp", read(CORE))
+        self.assertIn("te_pa_r_ct_town_employ", loc()["te_pa_aw_ceil_town_tt"])
+        self.assertIn("te_pa_r_ct_town_employ", loc()["te_pa_ct_town_employ"])
 
     def test_a_worked_example(self):
         def term(own, seat):

@@ -7,6 +7,7 @@
 This is the house style for everything under `localization/english/`: what a player reads in the game. It says how each kind of text should read. Where it and `event_creation_guide.md` differ on voice, this guide wins; that guide keeps the mechanics of events (keys, scope references, images, option design). Other homes:
 
 - Labels that fit their cells, type sizes, what goes in a tooltip and what in a How section: `gui_style_guide.md`.
+- How a sentence of rules text is built (tooltips, concepts, buttons, modifiers, journal entries, "Label: value" lines), from vanilla's own: `tooltip_style_guide.md`. It wins over this guide on rules text.
 - Loc syntax (scope references, `#b`, concept links, quoting): `.claude/rules/localization.md` and `scripting_best_practices.md`.
 - The player guide, which is prose about the game, not text in it: `docs/player_guide/STYLE.md`.
 
@@ -195,7 +196,7 @@ Say what the law provides and who decides, plainly enough that a player can tell
 
 ### Tooltips, concepts and journal entry text
 
-These explain rules, so they are judged on whether a player could act on them.
+These explain rules, so they are judged on whether a player could act on them. `tooltip_style_guide.md` gives the sentence-level rules (one idea a sentence, the subject named, conditions with a verb, plain figures, noun-phrase labels, concepts for recurring qualifications, transition words) with vanilla's examples; the points below are the content.
 
 - **Lead with the answer.** The first sentence says what the thing is or does. Conditions and exceptions follow.
 - **Give the figure and its unit together, where the reader meets it:** "rises 2 a month", "for a year", "3% of its throughput". Not "a small amount", and not a unit stranded at the end of the clause.
@@ -294,7 +295,7 @@ The same event in three forms, none ending on a turn:
 
 - **A dash is rare.** Prefer a comma, a colon, parentheses or a new sentence. Never ` - ` (a spaced hyphen) as a dash. In dialogue, an em dash may mark speech cut off: `"In my day —"`. An attribution line under a quote starts with one: `— Lead Propulsion Engineer`.
 - **A colon introduces what the sentence promised:** the terms, the list, the consequence. One per sentence.
-- **Semicolons** join two short facts that belong together in a rule ("Its ties rise 2 a month and fall 1 a month without supply; at full ties it asks to join"). In event prose, use a full stop.
+- **Semicolons**: use a full stop. Vanilla's tooltips have none and its concepts two in 627 (`tooltip_style_guide.md`, 2026-12-04; the lint lists a new one as "worth a look"). In event prose, a full stop too.
 - **No ellipsis** at the end of a text.
 - **Quotes** in loc are `\"`, straight, and paired.
 - **Formatting codes mean something.** `#v` marks a live figure, `#G` / `#R` good and bad for the player, `#b` a heading inside a tooltip or a word the player must not miss. None of them is decoration, and an event description carries none except to mark a threshold or a required action.
@@ -321,7 +322,7 @@ The same event in three forms, none ending on a turn:
 
 Two lints run in `scripts/preflight.py` and CI. Both are ratchets: the mod's older text is recorded in a baseline, and only new text is held to the rule.
 
-- `python3 scripts/analysis/check_loc_style.py --check` fails on a new stock metaphor, verdict word, inflated word or phrase, "not just X but Y", ` - ` as a dash, a text ending in an ellipsis or `\n`, or a technology description with a sentence that opens on "Unlocks". In rules text (every key except an event's title, description and flavor) it also fails "but" meaning "except" (`but-except`) and a figure given by its relation to another, "as much lower" or "half again" (`relative-figure`). A use that is meant takes `# REVIEWED YYYY-MM-DD (loc_style: <rule>): why` trailing on the loc line, which excuses that rule only (several go comma-separated); a bare `(loc_style)` excuses every finding on the line. After rewriting old text, run it with `--update` and commit the smaller baseline.
+- `python3 scripts/analysis/check_loc_style.py --check` fails on a new stock metaphor, verdict word, inflated word or phrase, "not just X but Y", ` - ` as a dash, a text ending in an ellipsis or `\n`, or a technology description with a sentence that opens on "Unlocks". In rules text (every key except an event's title, description and flavor) it also fails "but" meaning "except" (`but-except`), a figure given by its relation to another, "as much lower", "half again" or "cuts 50% more" (`relative-figure`), and, in text that explains a rule, a sentence opening on a bare word or list before its subject, "Moderate or Militant, it rallies" (`fronted-fragment`). Four report-only rules from `tooltip_style_guide.md` (a sentence over 35 words, a semicolon, a pile of conjunctions or of pronouns) never fail; `--check` lists their hits on changed keys under "worth a look" and `--report` lists them all. A use that is meant takes `# REVIEWED YYYY-MM-DD (loc_style: <rule>): why` trailing on the loc line, which excuses that rule only (several go comma-separated); a bare `(loc_style)` excuses every finding on the line. After rewriting old text, run it with `--update` and commit the smaller baseline.
 - The same lint runs two community-kept lists of AI-writing tells (Vale packages, vendored in `scripts/analysis/vale_styles/`), measured against vanilla's text: `docs/audits/loc_ai_tells_calibration.md` gives each rule's rate on vanilla and on the mod. `scripts/analysis/loc_style_rules.json` decides where each runs. A `gate` rule fails new text like the rules above, under the name `vale:<package>.<rule>`. A `report` rule never fails: `--check` lists its hits on the text your branch changed, under "worth a look", for a second read.
 - `python3 scripts/analysis/loc_corpus_tells.py` reports what the mod's text does far more often than vanilla's across many texts, which no single line shows: a phrase, opening or closing repeated across chains, a chain's share of short kicker lines, three-item lists, dash or colon taglines, contrast frames, rhetorical questions, and punctuation density. It never fails anything; the nightly audit reviews what it finds. With `--keys <the keys you wrote>` it lists only the findings that involve them.
 - `python3 scripts/analysis/flavor_forms.py --check` fails when a form that is over a third of its chain gains a text. After rewriting a chain, `--update`.
@@ -333,6 +334,6 @@ One audit reads the script beside the text, and is not a ratchet: `python3 faith
 ## Still open
 
 1. **Existing text.** The election chain was the pilot (2026-11-09), and the other ten batches of #1539 followed on 2026-11-12: every chain's flavor was rewritten, and nearly every description, since most had a verdict word, a stock metaphor, a closing line or an unbacked claim. What each chain's triggers guarantee is in `event_text_guarantees.md`. Not yet done: the `te_debug_*` test benches (out of scope), and text outside events (modifier and law descriptions, tooltips, concepts), which the lint's baseline still lists.
-2. **Semicolons in rules text.** About 250 tooltips and 70 concept descriptions use them. The guide allows them for paired facts and discourages them in event prose.
+2. **Semicolons in rules text.** About 210 tooltips and 90 concept descriptions use them (2026-12-04). `tooltip_style_guide.md` now asks for a full stop; `check_loc_style.py --report --rule semicolon` lists them for the rewrite.
 3. **Documents that close "We ask ...".** The guide's model for a document ends on its request, and many of the rewrite's documents do: 74 of 205 close on "We ask ..." or "I ask ..." (2026-11-12). Read in a row that is a formula too; the next pass should vary how a paper closes (its next step, the writer's office, the enclosure). `flavor_forms.py` prints the count for each chain in its `We ask` column and marks each such document under `--list`.
 4. **Gates `event_guarantees.py` does not follow**: a decision, button, treaty article or diplomatic action that fires an event, a latch variable, a building's technology, `owner = { }` in a state event. They are listed under "What a chain's triggers already guarantee".
