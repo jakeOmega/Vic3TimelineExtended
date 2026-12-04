@@ -4382,6 +4382,18 @@
   "453": [
    "outcome",
    "is answered for its attack on civilians"
+  ],
+  "460": [
+   "outcome",
+   "counts a market opened to its output in its government's favor"
+  ],
+  "461": [
+   "outcome",
+   "counts a technology it wanted, now researched, in its government's favor"
+  ],
+  "462": [
+   "outcome",
+   "counts investment rights for its concession in its government's favor"
   ]
  }
 }

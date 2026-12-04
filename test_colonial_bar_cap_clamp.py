@@ -1,6 +1,6 @@
 """The colonial stability bar's monthly cap reads the bar's own saved sum, not two more sums of every leaf.
 
-The bar sums its 22 leaves, saves the sum (`save_temporary_value_as`), and adds clamp(sum) - sum as its last line,
+The bar sums its 24 leaves, saves the sum (`save_temporary_value_as`), and adds clamp(sum) - sum as its last line,
 the "Monthly limit" line of the player's hover (the overview's stability row shows this block's breakdown). A
 block-level max / min with the same two values follows, a no-op while that line works and a safety net if the saved
 value were ever not read. Until 2026-11-12 the cap line was a leaf, colonial_stability_term_cap, the capped total
@@ -114,7 +114,7 @@ class ColonialBarCapClamp(unittest.TestCase):
         for group in groups:
             total.update(re.findall(r"(?:value|add) = (colonial_stability_term_\w+)",
                                     _flat(entry_text(self.values, group))))
-        self.assertEqual(len(bar), 22)
+        self.assertEqual(len(bar), 24)
         self.assertEqual(bar, total)
 
 

@@ -2195,6 +2195,14 @@ decolonization_events_on_action = {
 			}
 			decol_stance_monthly = yes
 		}
+		# Support Colonial Empire (decol_support_effects.txt): an overlord's
+		# month of supporting its subjects' empires, the ramp and the two cost
+		# modifiers. Whatever the rule or the era, so the costs come off once
+		# the support ends.
+		if = {
+			limit = { decol_support_refresh_due = yes }
+			decol_support_refresh = yes
+		}
 		# The Colonial Empire tab's list of the colonial powers, for every
 		# player, with the entry or without it, and whether or not their own tab
 		# is open: National Info shows another country's tab, The Colonial

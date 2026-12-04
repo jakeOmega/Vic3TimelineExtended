@@ -385,6 +385,10 @@ class RowsTest(unittest.TestCase):
         orgv_text = (ROOT / "common/scripted_effects/te_pa_orgv_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + orgv_text + "}"))[0]["te_pa_orgv_row_copy"][1])
+        # P2 of the 2026-12-03 play-test notes: the firm's branch calls te_pa_fw_row_sync, What Our Firms Want's names
+        favor_text = (ROOT / "common/scripted_effects/te_pa_favor_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + favor_text + "}"))[0]["te_pa_fw_row_sync"][1])
         # Playtest notes U1: the firm branch calls te_pa_ties_row, whose places (te_pa_ties_slot, te_pa_ties_mark; K 1
         # to 3) write the Political Ties' fields
         politics = (ROOT / "common/scripted_effects/te_pa_politics_effects.txt").read_text(encoding="utf-8-sig")
@@ -617,6 +621,15 @@ class VersionTest(unittest.TestCase):
             self.assertIn(f"te_pa_gen_ver_zero = {{ VAR = {var} }}", check)
         for var in ("te_pa_stall_law", "te_pa_speed_law"):
             self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", check)
+        # Favor's marks by number (P2 of the play-test notes of 2026-12-03, its review): the wants, the requests' marks
+        # on the enactment, the stance stamps (stamped again by the new number) and the tariff slots
+        for var in ("te_pa_fv_tw", "te_pa_fv_wl_law", "te_pa_fv_wl_pts", "te_pa_fv_wl_g", "te_pa_fv_down_law",
+                    "te_pa_fv_back_law", "te_pa_fv_lst", "te_pa_fv_lst_law"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", check)
+        for slot in ("out", "in1", "in2"):
+            self.assertIn(f"te_pa_fv_tariff_clear = {{ S = {slot} }}", check)
+        self.assertLess(check.index("set_variable = { name = te_pa_side_law value = te_pa_gen_enacting_law_index }"),
+                        check.index("te_pa_fv_sides_open = yes"))
         self.assertIn("te_pa_gen_assess = yes", block(CORE, "te_pa_gen_ver_firm"))
 
     def test_the_state_check_runs_first_and_reaches_every_family(self):

@@ -9,7 +9,9 @@
 ### collapsed. The explanations are on the Help page (gui/te_popups.gui), which
 ### the "?" in the tab's header opens. House style:
 ### docs/guides/gui_style_guide.md. System:
-### docs/systems/mod_systems/private_actors.md § The Tab.
+### docs/systems/mod_systems/private_actors.md § The Tab. What Our Firms
+### Want (P2 of the play-test notes of 2026-12-03) follows Standing Orders,
+### collapsed, our own country only.
 ###
 ### DATA. No journal entry: every read is the shown country's, Country, which
 ### the mount supplies (the window's, the player; National Info's, any
@@ -6182,6 +6184,27 @@ types te_pa_widget_types
 			tooltip = "te_pa_fv_card_leave_tt"
 			text = "te_pa_fv_card_leave"
 		}
+		### P2 of the play-test notes of 2026-12-03: what the firm wants now
+		### that would earn its Favor, as the tab's What Our Firms Want gives
+		### it; our own firm only.
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fw_n'), '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+
+				te_pa_line = {
+					tooltip = "te_pa_fw_card_head_tt"
+					text = "te_pa_fw_card_head"
+				}
+				te_pa_fw_lines = {}
+			}
+		}
 		flowcontainer = {
 			using = te_own_country_only
 			direction = vertical
@@ -7654,6 +7677,162 @@ blockoverride "link_own" {
 								}
 							}
 						}
+					}
+				}
+			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
+	### What Our Firms Want (P2 of the play-test notes of 2026-12-03, "Favor is
+	### hard to earn"; te_pa_favor_triggers.txt § P2): each of our firms that
+	### wants something now that would earn its Favor, its name, then a line a
+	### want, "Label: value", each hover the action that meets it and what it
+	### pays. Our own country only: the lines are calls to action for its
+	### government. Every line's visible reads the firm live (te_pa_fw_*_on, a
+	### call to action reads live); the names are the row's copies
+	### (te_pa_fw_row_sync). A list of many, so it starts collapsed
+	### (te_pa_fw_open), as the Abroad section's lists do (U4), its header
+	### keeping the count of firms, stored once a month (te_pa_fw_firms: a
+	### figure that describes, so no frame walks the firms for it).
+	### ----------------------------------------------------------------------
+
+	### A firm's wants, under a row's datacontext (the block's item and the
+	### Favors card): Law, Legal Basis, Investment Rights, Export Market,
+	### Research.
+	type te_pa_fw_lines = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fw_law_on'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fw_law_tt"
+			text = "te_pa_fw_law"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fw_ask_on'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fw_ask_tt"
+			text = "te_pa_fw_ask"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fw_held_on'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fw_held_tt"
+			text = "te_pa_fw_held"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fw_mk_on'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fw_mk_tt"
+			text = "te_pa_fw_mk"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fw_tech_on'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fw_tech_tt"
+			text = "te_pa_fw_tech"
+		}
+	}
+
+	### A firm's name line in the block: its name (380, two lines at most), and
+	### at its right the firm's controls ("fw_actions", 96): its arrow to its
+	### page now, beside which a request on the firm can go.
+	type te_pa_fw_firm_line = widget {
+		size = { 480 26 }
+
+		widget = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+			size = { 380 26 }
+			parentanchor = left|vcenter
+
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 380 26 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#title"
+				raw_text = "[Company.GetNameNoFormatting]"
+			}
+		}
+		flowcontainer = {
+			parentanchor = right|vcenter
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 4
+
+			block "fw_actions" {
+				te_pa_firm_link = {
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+					blockoverride "link_own" {
+						visible = "[Country.IsLocalPlayer]"
+					}
+					blockoverride "link_foreign" {
+						visible = no
+					}
+				}
+			}
+		}
+	}
+
+	type te_pa_wants_panel = flowcontainer {
+		using = te_own_country_only
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+		spacing = 4
+
+		section_header_button = {
+			tooltip = "te_pa_fw_header_tt"
+
+			blockoverride "layout" {
+				parentanchor = hcenter
+				size = { 520 38 }
+			}
+			blockoverride "left_text" {
+				text = "te_pa_fw_header"
+			}
+			blockoverride "right_text" {
+				section_header_right_text = {
+					text = "te_pa_fw_count"
+				}
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_pa_fw_open')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[Not( GetVariableSystem.Exists('te_pa_fw_open') )]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[GetVariableSystem.Exists('te_pa_fw_open')]"
+			}
+		}
+
+		te_pa_panel = {
+			visible = "[GetVariableSystem.Exists('te_pa_fw_open')]"
+
+			te_pa_note = {
+				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, '(CFixedPoint)0' ) )]"
+				text = "te_pa_fw_none"
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 8
+				margin_top = 4
+				margin_bottom = 4
+				datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+
+				item = {
+					flowcontainer = {
+						datacontext = "[Scope.GetScriptContainer]"
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fw_n'), '(CFixedPoint)0' )]"
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+
+						te_pa_fw_firm_line = {}
+						te_pa_fw_lines = {}
 					}
 				}
 			}
@@ -9522,6 +9701,8 @@ blockoverride "link_own" {
 				te_pa_overview_panel = {}
 				te_pa_petition_panel = {}
 				te_pa_orders_panel = {}
+				### P2 of the play-test notes of 2026-12-03: What Our Firms Want.
+				te_pa_wants_panel = {}
 				### The chassis S3: the movement actors' section, shown only while one exists.
 				te_pa_ma_roster_panel = {}
 				te_pa_roster_panel = {}
@@ -9547,6 +9728,8 @@ blockoverride "link_own" {
 			te_pa_overview_panel = {}
 			te_pa_petition_panel = {}
 			te_pa_orders_panel = {}
+			### P2 of the play-test notes of 2026-12-03: What Our Firms Want.
+			te_pa_wants_panel = {}
 			### The chassis S3: the movement actors' section at the foot of
 			### column 1, shown only while one exists.
 			te_pa_ma_roster_panel = {}

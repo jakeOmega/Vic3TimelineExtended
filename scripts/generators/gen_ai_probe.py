@@ -747,6 +747,11 @@ PA_LEDGER = {
     451: ("state", "has the state it attacked protected by the government"),
     452: ("outcome", "is let be: its attack on civilians goes unanswered"),
     453: ("outcome", "is answered for its attack on civilians"),
+    # P2 of the 2026-12-03 play-test notes (te_pa_favor_effects.txt § P2): Favor's three more routes, outcomes as the
+    # Favor track's earns (200-205) are
+    460: ("outcome", "counts a market opened to its output in its government's favor"),
+    461: ("outcome", "counts a technology it wanted, now researched, in its government's favor"),
+    462: ("outcome", "counts investment rights for its concession in its government's favor"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

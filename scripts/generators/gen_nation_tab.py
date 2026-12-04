@@ -185,6 +185,10 @@ SECTIONS = {
         # A great power's stance on colonialism, held while it counts
         # (decolonization_stance_effects.txt)
         "gp_anti_colonial_policy_modifier", "gp_pro_colonial_policy_modifier",
+        # Support Colonial Empire's slower infamy decay, while an overlord
+        # supports a subject's empire (decol_support_refresh; its money is a
+        # budget carrier)
+        "decol_support_reputation_modifier",
     ),
 }
 
@@ -408,8 +412,9 @@ SOURCE_GROUPS = {
     "private_actors": ("te_pa_patronage_*",),
     "family_measures": ("te_demog_ms_*",),
     "civil_rights": ("cr_*",),
-    # A colonial subject's overlord in decline, a great power's stance on colonialism
-    "decolonization": ("colonial_overlord_*", "gp_*_colonial_policy_modifier"),
+    # A colonial subject's overlord in decline, a great power's stance on colonialism, an overlord's
+    # Support Colonial Empire
+    "decolonization": ("colonial_overlord_*", "gp_*_colonial_policy_modifier", "decol_support_reputation_modifier"),
     "monetary": ("te_mon_*", "te_monetary_rate_paid", "te_monetisation_minting", "te_capital_controls_fatigue"),
     # Inflation and exchange-rate bands
     "inflation": ("te_inflation_band_*", "te_fx_*"),
@@ -533,7 +538,7 @@ TYPE_ROWS = {
         "standing": (
             "country_prestige_add", "country_prestige_mult",
             "country_cultural_pull_mult", "country_influence_mult", "country_influence_cost_add",
-            "country_diplomatic_reputation_add",
+            "country_diplomatic_reputation_add", "country_infamy_decay_mult",
             "country_leverage_generation_mult", "country_un_authority_target_add", "country_liberty_desire_add",
         ),
         "covert_defense": (
