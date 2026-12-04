@@ -1444,7 +1444,7 @@ class ByHandRuleTest(unittest.TestCase):
                 self.assertEqual(bool(w.called("sr_cf_dispatch_target")), not built)
 
 
-class FoundRuleTest(unittest.TestCase):
+class FoundByHandRuleTest(unittest.TestCase):
     """§ 3.4: Found founds the world picked at the fleet's location with one
     colony ship, if the world is unclaimed, not in ruins, of the ships' stage or
     an earlier one, open to our programme, and no enemy fleet is there; the bar

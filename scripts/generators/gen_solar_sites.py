@@ -2591,11 +2591,11 @@ def render_cf_hand_values() -> list[str]:
            "# with a world we may target; -1 none) and its price, that stage's goal.",
            "sr_cf_hand_stage = {", "\tvalue = -1", "\tif = {", "\t\tlimit = { sr_cf_target_valid = yes }"]
     for stage in stages:
-        out += [f"\t\tif = {{ limit = {{ OR = {{ " + " ".join(f"var:sr_cf_target = {s.index}" for s in SITES if s.stage == stage)
+        out += ["\t\tif = { limit = { OR = { " + " ".join(f"var:sr_cf_target = {s.index}" for s in SITES if s.stage == stage)
                 + f" }} }} value = {stage} }}"]
     out.append("\t}")
     for stage in stages:
-        out += [f"\telse_if = {{ limit = {{ OR = {{ "
+        out += ["\telse_if = { limit = { OR = { "
                 + " ".join(f"sr_cf_targetable_{s.key} = yes" for s in SITES if s.stage == stage) + f" }} }} value = {stage} }}"]
     out += ["}", "sr_cf_hand_goal = {", "\tvalue = 0"]
     out += [f"\tif = {{ limit = {{ sr_cf_hand_stage = {stage} }} value = sr_colonization_goal_stage_{stage} }}" for stage in stages]
