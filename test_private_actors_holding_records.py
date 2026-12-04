@@ -1878,9 +1878,10 @@ class TwoAtOnceTest(unittest.TestCase):
 
     def welfare_two(self, harsh=False):
         """welfare_firm's (its town at its seat B, mild and full) with a second town of its own at A in place of the
-        other firm's: open at 20 under 50, or harsh and full. A further town goes to C."""
+        other firm's: open at 20 under 50, or harsh and full. A further town goes to C, then E."""
         caps = CapsAndSpanTest()
         world, run = caps.welfare_firm(0.0605)
+        world.states["E"] = Obj("state", "E", owner=world.home)      # a state free for a fourth town
         second = hand_record(world, "town", world.states["A"], 20.0,
                              unset=("te_pa_rec_harsh", "te_pa_rec_harsh_q", "te_pa_rec_welfare_n"))
         second.vars["te_pa_rec_ceil"] = 20.0 if harsh else 50.0
