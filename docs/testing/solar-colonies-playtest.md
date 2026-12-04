@@ -1864,8 +1864,8 @@ lands, and taking several levels of a module down at once.
 6. **A fleet's landing.** Send a fleet to Mars: when it lands, a feed notice reads "Fleet Arrived: Mars",
    and its hover "One of our fleets has reached its destination, Mars." Two fleets landing the same week
    give two notices. Bring one home: "Fleet Arrived: Earth Orbit". An AI's landings give us nothing, and a
-   fleet moved by Transfer posts none. Check the notice can be muted in the message settings like the
-   others.
+   fleet moved by Transfer posts none. Message Settings lists the nine under one group, Space Fleets, and
+   muting it stops them.
 7. **Taking several levels down.** On a colony's page with 5 Defenses, Shift-click the minus beside
    Defenses: the line under it reads "Levels coming down: 5", "Months left: 12" (clamped from 10). After
    12 months all five come down at once and the page reads 0. Ctrl-click on a founding specialization of 3
