@@ -501,9 +501,7 @@ is complete.
 |---|---|
 | American | Slavery settled one way or the other, and any civil war over it ended: Slavery Banned with The Slavery Debate over, or slavery legal in every state under Slave Trade or Debt Slavery. Legacy Slavery and Colonial Slavery keep it shut |
 | Anglophone | Slavery Banned |
-| French, Han | Public Schools, or 60% literacy under any school law |
-| Hindustani, Pilipino | You aren't a subject of another country |
-| Arab, East African | You aren't a subject of another country, and Public Schools or 60% literacy |
+| French, Han, Arab, East African | Public Schools, or 60% literacy under any school law |
 
 State Religion forbids Public Schools, so a country that keeps its state
 church reaches the schooling condition through literacy, under Religious

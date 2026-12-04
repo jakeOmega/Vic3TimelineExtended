@@ -7430,10 +7430,10 @@ te_cmg_arab_result_switched = {
 	always = no
 }
 
-# Country scope. The arab merge's own precondition, a standing one (te_cm_gate_independent_schooling): read to start and, on the starter,
+# Country scope. The arab merge's own precondition, a standing one (te_cm_gate_schooling): read to start and, on the starter,
 # for as long as the merge runs. While it fails, no culture joins and none converts, complete or not.
 te_cmg_arab_gate_ok = {
-	te_cm_gate_independent_schooling = yes
+	te_cm_gate_schooling = yes
 }
 
 # Country scope. Can this country start the arab merge? The system is on, a core culture is
@@ -8857,12 +8857,6 @@ te_cmg_hindustani_result_switched = {
 	always = no
 }
 
-# Country scope. The hindustani merge's own precondition, a standing one (te_cm_gate_independent): read to start and, on the starter,
-# for as long as the merge runs. While it fails, no culture joins and none converts, complete or not.
-te_cmg_hindustani_gate_ok = {
-	te_cm_gate_independent = yes
-}
-
 # Country scope. Can this country start the hindustani merge? The system is on, a core culture is
 # primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
 # part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
@@ -9251,10 +9245,6 @@ te_cmg_hindustani_can_start = {
 	custom_tooltip = {
 		text = te_cm_tt_tech_1
 		te_cm_tier_tech = { TIER = 1 }
-	}
-	custom_tooltip = {
-		text = te_cmg_hindustani_gate_tt
-		te_cmg_hindustani_gate_ok = yes
 	}
 	custom_tooltip = {
 		text = te_cmg_hindustani_core_1_tt
@@ -10216,12 +10206,6 @@ te_cmg_filipino_result_switched = {
 	has_global_variable = te_cm_switched_filipino
 }
 
-# Country scope. The filipino merge's own precondition, a standing one (te_cm_gate_independent): read to start and, on the starter,
-# for as long as the merge runs. While it fails, no culture joins and none converts, complete or not.
-te_cmg_filipino_gate_ok = {
-	te_cm_gate_independent = yes
-}
-
 # Country scope. Can this country start the filipino merge? The system is on, a core culture is
 # primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
 # part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
@@ -10569,10 +10553,6 @@ te_cmg_filipino_can_start = {
 	custom_tooltip = {
 		text = te_cm_tt_tech_1
 		te_cm_tier_tech = { TIER = 1 }
-	}
-	custom_tooltip = {
-		text = te_cmg_filipino_gate_tt
-		te_cmg_filipino_gate_ok = yes
 	}
 	custom_tooltip = {
 		text = te_cmg_filipino_core_1_tt
@@ -13431,10 +13411,10 @@ te_cmg_east_african_result_switched = {
 	always = no
 }
 
-# Country scope. The east_african merge's own precondition, a standing one (te_cm_gate_independent_schooling): read to start and, on the starter,
+# Country scope. The east_african merge's own precondition, a standing one (te_cm_gate_schooling): read to start and, on the starter,
 # for as long as the merge runs. While it fails, no culture joins and none converts, complete or not.
 te_cmg_east_african_gate_ok = {
-	te_cm_gate_independent_schooling = yes
+	te_cm_gate_schooling = yes
 }
 
 # Country scope. Can this country start the east_african merge? The system is on, a core culture is

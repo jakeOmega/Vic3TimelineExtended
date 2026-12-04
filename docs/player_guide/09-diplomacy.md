@@ -38,6 +38,11 @@ Zone, Forced Disarmament, Nuclear Disarmament and the like), the seabed leases
 and Reduce Subject Liberty build none. The article's tooltip in the draft gives
 its figure.
 
+As with the base game's alliances and guarantees, the AI asks more for a longer
+treaty: past five years, each further year of a commitment the AI gives or
+shares counts against the treaty, and each further year of one it receives
+counts slightly in its favor.
+
 ### Choosing a company or state for an article
 
 Ten articles ask you to name something. Seize Company, Disband Company and

@@ -3744,7 +3744,7 @@ te_cmg_census_arab_country = {
 # Country scope. Joins every part of the arab merge that can join now and isn't waiting on a
 # vanilla entry: when the merge starts, and each census while its starter holds it. Nothing joins once the
 # merge's own result has switched into a higher merge's (R33).
-# Nor while the merge's standing gate (te_cm_gate_independent_schooling) fails.
+# Nor while the merge's standing gate (te_cm_gate_schooling) fails.
 te_cmg_arab_join_ready = {
 	if = {
 		limit = {
@@ -4352,13 +4352,9 @@ te_cmg_census_hindustani_country = {
 # Country scope. Joins every part of the hindustani merge that can join now and isn't waiting on a
 # vanilla entry: when the merge starts, and each census while its starter holds it. Nothing joins once the
 # merge's own result has switched into a higher merge's (R33).
-# Nor while the merge's standing gate (te_cm_gate_independent) fails.
 te_cmg_hindustani_join_ready = {
 	if = {
-		limit = {
-			NOT = { te_cmg_hindustani_result_switched = yes }
-			te_cmg_hindustani_gate_ok = yes
-		}
+		limit = { NOT = { te_cmg_hindustani_result_switched = yes } }
 		if = {
 			limit = {
 				te_cmg_hindustani_avadhi_can_join = yes
@@ -4962,13 +4958,11 @@ te_cmg_census_filipino_country = {
 # Country scope. Joins every part of the filipino merge that can join now and isn't waiting on a
 # vanilla entry: when the merge starts, and each census while its starter holds it. Nothing joins once the
 # merge's own result has switched into a higher merge's (R33), nor once a higher merge has joined it (R38).
-# Nor while the merge's standing gate (te_cm_gate_independent) fails.
 te_cmg_filipino_join_ready = {
 	if = {
 		limit = {
 			NOT = { te_cmg_filipino_result_switched = yes }
 			NOT = { has_global_variable = te_cm_in_filipino }
-			te_cmg_filipino_gate_ok = yes
 		}
 		if = {
 			limit = {
@@ -6320,7 +6314,7 @@ te_cmg_census_east_african_country = {
 # Country scope. Joins every part of the east_african merge that can join now and isn't waiting on a
 # vanilla entry: when the merge starts, and each census while its starter holds it. Nothing joins once the
 # merge's own result has switched into a higher merge's (R33).
-# Nor while the merge's standing gate (te_cm_gate_independent_schooling) fails.
+# Nor while the merge's standing gate (te_cm_gate_schooling) fails.
 te_cmg_east_african_join_ready = {
 	if = {
 		limit = {
@@ -10714,7 +10708,6 @@ te_cmg_yearly_country = {
 						var:te_cm_sol_ok_hindustani ?= 1
 					}
 				}
-				scope:te_cm_starter = { te_cmg_hindustani_gate_ok = yes }
 			}
 			if = {
 				limit = {
@@ -10919,7 +10912,6 @@ te_cmg_yearly_country = {
 						var:te_cm_sol_ok_filipino ?= 1
 					}
 				}
-				scope:te_cm_starter = { te_cmg_filipino_gate_ok = yes }
 			}
 			if = {
 				limit = {
@@ -22180,7 +22172,6 @@ te_cmg_debug_dump = {
 	if = {
 		limit = { OR = { global_var:te_cm_state_hindustani ?= 1 global_var:te_cm_state_hindustani ?= 2 te_cmg_hindustani_is_candidate = yes } }
 		te_cm_debug_dump_merge = { MERGE = hindustani }
-		te_cm_debug_dump_gate = { MERGE = hindustani }
 		te_cm_debug_dump_part = { MERGE = hindustani CULTURE = avadhi SOL_OK = te_cm_sol_ok_hindustani }
 		te_cm_debug_dump_part = { MERGE = hindustani CULTURE = bundeli SOL_OK = te_cm_sol_ok_hindustani }
 		te_cm_debug_dump_part = { MERGE = hindustani CULTURE = chhattisgarhi SOL_OK = te_cm_sol_ok_hindustani }
@@ -22208,7 +22199,6 @@ te_cmg_debug_dump = {
 	if = {
 		limit = { OR = { global_var:te_cm_state_filipino ?= 1 global_var:te_cm_state_filipino ?= 2 te_cmg_filipino_is_candidate = yes } }
 		te_cm_debug_dump_merge = { MERGE = filipino }
-		te_cm_debug_dump_gate = { MERGE = filipino }
 		te_cm_debug_dump_part = { MERGE = filipino CULTURE = visayan SOL_OK = te_cm_sol_ok_filipino }
 		te_cm_debug_dump_part = { MERGE = filipino CULTURE = tagalog SOL_OK = te_cm_sol_ok_filipino }
 		te_cm_debug_dump_part = { MERGE = filipino CULTURE = ilocano SOL_OK = te_cm_sol_ok_filipino }
