@@ -101,7 +101,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
   - Destination bonuses (above), and their clean-up once the Authority is gone.
 - **Consequences:**
   - Source unrest (Special Settlements, Rustication).
-  - Land pressure on pops below second-class acceptance at the destination: only ever a cost.
+  - Land pressure on pops below second-class acceptance at the destination: only ever a cost. `resettlement_touch_pressed_cultures` applies it, and Land Disputes' (`resettlement.8`) loyalists or radicals, once a culture through a variable list. The tooltip walk writes no variable, so in a tooltip the walk prints the line once a pop: each of the event's options wraps the call in a `custom_tooltip` (`resettlement_8_inhabitants_loyalists_tt`, `_radicals_tt`; owner, 2026-12-04).
   - One political modifier per program, `resettlement_<program>_politics`, scaled by a volume counter that decays 11/12 a month, never per building.
   - `resettlement_declaration_violation` for parties to the UN Declaration running coercive programs, announced by `resettlement.20`.
 - **Events:** `resettlement.1`–`.8` rolled at most every 18 months; `.9` on closure; `.20` the Declaration warning.
