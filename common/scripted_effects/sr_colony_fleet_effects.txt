@@ -33,20 +33,17 @@
 # automatic pick takes the eligible world with the best score (design § 7).
 # Whatever cannot leave stays staged, as under races only. Under Full Colonies
 # nothing leaves while Earth is blockaded or the launch site is occupied
-# (slice 6 fleets design § 15, sr_launches_barred), for the Moon too, nor
-# while a fleet of a power at war with us is at Earth (colony ships design
-# § 3.1: a colony ship alone there would be caught at once; the reserve's Auto
-# launch waits the same way).
+# (slice 6 fleets design § 15, sr_launches_barred), for the Moon too. Nor
+# does a colony ship leave for a world beyond the Moon while a fleet of a power
+# at war with us is at Earth (colony ships design § 3.1: a colony ship alone
+# there would be caught at once; the reserve's Auto launch waits the same way):
+# that term is in each such world's eligibility and its arm of
+# sr_cf_target_ready (gen_solar_sites.full_reach), so a lunar world, which
+# takes no fleet and can't be intercepted, still launches (the coordinator's
+# decision for the owner, review of the colony ships PR).
 sr_cf_launch_month = {
 	if = {
 		limit = { sr_launches_barred = yes }
-		sr_launch_note_held = yes
-	}
-	else_if = {
-		limit = {
-			sr_colonies_full_enabled = yes
-			sr_earth_hostile_present = yes
-		}
 		sr_launch_note_held = yes
 	}
 	else_if = {

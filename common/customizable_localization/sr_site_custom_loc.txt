@@ -69,3 +69,27 @@ sr_cf_drive_name = {
 		localization_key = sr_cf_drive_chemical
 	}
 }
+
+# Under Full Colonies, Colony Fleets' hold line: what holds our next colony
+# ship (sr_cf_hold_value; review of the colony ships PR). Each key reads the
+# Country it is called on.
+sr_cf_hold_why = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_cf_hold_value = 1 }
+		localization_key = sr_cf_hold_enemy
+	}
+	text = {
+		trigger = { sr_cf_hold_value = 2 }
+		localization_key = sr_cf_hold_slots
+	}
+	text = {
+		trigger = { sr_cf_hold_value = 3 }
+		localization_key = sr_cf_hold_never
+	}
+	text = {
+		localization_key = sr_cf_hold_month
+	}
+}

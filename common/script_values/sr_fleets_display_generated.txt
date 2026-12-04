@@ -30,6 +30,8 @@
 #                               of ours, 3 in flight
 #   sr_disp_fl_<n>_repair_pct   the share of its damage a month there repairs, in percent
 #                               (sr_fl_month_at: its dock's share, and only with a Space Command)
+#   sr_disp_fl_<n>_months_left, _land_year  the months to its landing, rounded up, and
+#                               the year it lands (Colony Fleets' row, past CF_WEEKS_SHOWN)
 #   sr_disp_fl_<n>_colony       its colony ships: 0 none, 1 a fleet of them alone, 2 escorted
 #   sr_disp_cf_fleet_count, sr_disp_cf_ship_count  our fleets carrying colony ships, and
 #                               the ships (Colony Fleets, colony ships design § 6.1)
@@ -42,6 +44,17 @@ sr_disp_fl_1_weeks_left = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_1_arrive } value = var:sr_fl_1_arrive subtract = sr_fl_tick_now }
 	min = 0
+}
+sr_disp_fl_1_months_left = {
+	value = sr_disp_fl_1_weeks_left
+	add = 3
+	divide = 4
+	floor = yes
+}
+sr_disp_fl_1_land_year = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_1_arrive } value = var:sr_fl_1_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	floor = yes
 }
 sr_disp_fl_1_refit_left = {
 	value = 0
@@ -190,6 +203,17 @@ sr_disp_fl_2_weeks_left = {
 	if = { limit = { has_variable = sr_fl_2_arrive } value = var:sr_fl_2_arrive subtract = sr_fl_tick_now }
 	min = 0
 }
+sr_disp_fl_2_months_left = {
+	value = sr_disp_fl_2_weeks_left
+	add = 3
+	divide = 4
+	floor = yes
+}
+sr_disp_fl_2_land_year = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_2_arrive } value = var:sr_fl_2_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	floor = yes
+}
 sr_disp_fl_2_refit_left = {
 	value = 0
 	if = { limit = { sr_fl_2_refitting = yes } value = var:sr_fl_2_refit_until subtract = te_history_month_index }
@@ -336,6 +360,17 @@ sr_disp_fl_3_weeks_left = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_3_arrive } value = var:sr_fl_3_arrive subtract = sr_fl_tick_now }
 	min = 0
+}
+sr_disp_fl_3_months_left = {
+	value = sr_disp_fl_3_weeks_left
+	add = 3
+	divide = 4
+	floor = yes
+}
+sr_disp_fl_3_land_year = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_3_arrive } value = var:sr_fl_3_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	floor = yes
 }
 sr_disp_fl_3_refit_left = {
 	value = 0
@@ -484,6 +519,17 @@ sr_disp_fl_4_weeks_left = {
 	if = { limit = { has_variable = sr_fl_4_arrive } value = var:sr_fl_4_arrive subtract = sr_fl_tick_now }
 	min = 0
 }
+sr_disp_fl_4_months_left = {
+	value = sr_disp_fl_4_weeks_left
+	add = 3
+	divide = 4
+	floor = yes
+}
+sr_disp_fl_4_land_year = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_4_arrive } value = var:sr_fl_4_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	floor = yes
+}
 sr_disp_fl_4_refit_left = {
 	value = 0
 	if = { limit = { sr_fl_4_refitting = yes } value = var:sr_fl_4_refit_until subtract = te_history_month_index }
@@ -630,6 +676,17 @@ sr_disp_fl_5_weeks_left = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_5_arrive } value = var:sr_fl_5_arrive subtract = sr_fl_tick_now }
 	min = 0
+}
+sr_disp_fl_5_months_left = {
+	value = sr_disp_fl_5_weeks_left
+	add = 3
+	divide = 4
+	floor = yes
+}
+sr_disp_fl_5_land_year = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_5_arrive } value = var:sr_fl_5_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	floor = yes
 }
 sr_disp_fl_5_refit_left = {
 	value = 0
@@ -778,6 +835,17 @@ sr_disp_fl_6_weeks_left = {
 	if = { limit = { has_variable = sr_fl_6_arrive } value = var:sr_fl_6_arrive subtract = sr_fl_tick_now }
 	min = 0
 }
+sr_disp_fl_6_months_left = {
+	value = sr_disp_fl_6_weeks_left
+	add = 3
+	divide = 4
+	floor = yes
+}
+sr_disp_fl_6_land_year = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_6_arrive } value = var:sr_fl_6_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	floor = yes
+}
 sr_disp_fl_6_refit_left = {
 	value = 0
 	if = { limit = { sr_fl_6_refitting = yes } value = var:sr_fl_6_refit_until subtract = te_history_month_index }
@@ -924,6 +992,17 @@ sr_disp_fl_7_weeks_left = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_7_arrive } value = var:sr_fl_7_arrive subtract = sr_fl_tick_now }
 	min = 0
+}
+sr_disp_fl_7_months_left = {
+	value = sr_disp_fl_7_weeks_left
+	add = 3
+	divide = 4
+	floor = yes
+}
+sr_disp_fl_7_land_year = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_7_arrive } value = var:sr_fl_7_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	floor = yes
 }
 sr_disp_fl_7_refit_left = {
 	value = 0
@@ -1072,6 +1151,17 @@ sr_disp_fl_8_weeks_left = {
 	if = { limit = { has_variable = sr_fl_8_arrive } value = var:sr_fl_8_arrive subtract = sr_fl_tick_now }
 	min = 0
 }
+sr_disp_fl_8_months_left = {
+	value = sr_disp_fl_8_weeks_left
+	add = 3
+	divide = 4
+	floor = yes
+}
+sr_disp_fl_8_land_year = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_8_arrive } value = var:sr_fl_8_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	floor = yes
+}
 sr_disp_fl_8_refit_left = {
 	value = 0
 	if = { limit = { sr_fl_8_refitting = yes } value = var:sr_fl_8_refit_until subtract = te_history_month_index }
@@ -1218,6 +1308,17 @@ sr_disp_fl_9_weeks_left = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_9_arrive } value = var:sr_fl_9_arrive subtract = sr_fl_tick_now }
 	min = 0
+}
+sr_disp_fl_9_months_left = {
+	value = sr_disp_fl_9_weeks_left
+	add = 3
+	divide = 4
+	floor = yes
+}
+sr_disp_fl_9_land_year = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_9_arrive } value = var:sr_fl_9_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	floor = yes
 }
 sr_disp_fl_9_refit_left = {
 	value = 0

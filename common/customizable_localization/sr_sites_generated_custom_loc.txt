@@ -13010,6 +13010,656 @@ sr_aut_alert_break_name = {
 	}
 }
 
+# Why the .92 notice's world can't be founded: claimed, ruined, else closed to us.
+sr_cf_notice_target_why = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 1
+			has_global_variable = sr_colony_valles_marineris
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 2
+			has_global_variable = sr_colony_olympus_mons
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 3
+			has_global_variable = sr_colony_hellas_planitia
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 4
+			has_global_variable = sr_colony_utopia_planitia
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 5
+			has_global_variable = sr_colony_arcadia_planitia
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 6
+			has_global_variable = sr_colony_ceres
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 7
+			has_global_variable = sr_colony_vesta
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 8
+			has_global_variable = sr_colony_psyche
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 9
+			has_global_variable = sr_colony_pallas
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 10
+			has_global_variable = sr_colony_hygiea
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 11
+			has_global_variable = sr_colony_io
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 12
+			has_global_variable = sr_colony_europa
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 13
+			has_global_variable = sr_colony_ganymede
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 14
+			has_global_variable = sr_colony_callisto
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 15
+			has_global_variable = sr_colony_himalia
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 16
+			has_global_variable = sr_colony_amalthea
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 17
+			has_global_variable = sr_colony_venus
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 18
+			has_global_variable = sr_colony_mercury
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 19
+			has_global_variable = sr_colony_titan
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 20
+			has_global_variable = sr_colony_enceladus
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 21
+			has_global_variable = sr_colony_rhea
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 22
+			has_global_variable = sr_colony_mimas
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 23
+			has_global_variable = sr_colony_iapetus
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 24
+			has_global_variable = sr_colony_titania
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 25
+			has_global_variable = sr_colony_oberon
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 26
+			has_global_variable = sr_colony_miranda
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 27
+			has_global_variable = sr_colony_ariel
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 28
+			has_global_variable = sr_colony_triton
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 29
+			has_global_variable = sr_colony_proteus
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 30
+			has_global_variable = sr_colony_pluto
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 31
+			has_global_variable = sr_colony_eris
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 32
+			has_global_variable = sr_colony_makemake
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 33
+			has_global_variable = sr_colony_haumea
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 34
+			has_global_variable = sr_colony_sedna
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 35
+			has_global_variable = sr_colony_shackleton
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 36
+			has_global_variable = sr_colony_peary
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 37
+			has_global_variable = sr_colony_tranquility
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 38
+			has_global_variable = sr_colony_marius_hills
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 39
+			has_global_variable = sr_colony_daedalus
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 40
+			has_global_variable = sr_colony_imbrium
+		}
+		localization_key = space_race_events.92.why_claimed
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 1
+			has_global_variable = sr_site_ruined_valles_marineris
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 2
+			has_global_variable = sr_site_ruined_olympus_mons
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 3
+			has_global_variable = sr_site_ruined_hellas_planitia
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 4
+			has_global_variable = sr_site_ruined_utopia_planitia
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 5
+			has_global_variable = sr_site_ruined_arcadia_planitia
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 6
+			has_global_variable = sr_site_ruined_ceres
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 7
+			has_global_variable = sr_site_ruined_vesta
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 8
+			has_global_variable = sr_site_ruined_psyche
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 9
+			has_global_variable = sr_site_ruined_pallas
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 10
+			has_global_variable = sr_site_ruined_hygiea
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 11
+			has_global_variable = sr_site_ruined_io
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 12
+			has_global_variable = sr_site_ruined_europa
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 13
+			has_global_variable = sr_site_ruined_ganymede
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 14
+			has_global_variable = sr_site_ruined_callisto
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 15
+			has_global_variable = sr_site_ruined_himalia
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 16
+			has_global_variable = sr_site_ruined_amalthea
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 17
+			has_global_variable = sr_site_ruined_venus
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 18
+			has_global_variable = sr_site_ruined_mercury
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 19
+			has_global_variable = sr_site_ruined_titan
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 20
+			has_global_variable = sr_site_ruined_enceladus
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 21
+			has_global_variable = sr_site_ruined_rhea
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 22
+			has_global_variable = sr_site_ruined_mimas
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 23
+			has_global_variable = sr_site_ruined_iapetus
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 24
+			has_global_variable = sr_site_ruined_titania
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 25
+			has_global_variable = sr_site_ruined_oberon
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 26
+			has_global_variable = sr_site_ruined_miranda
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 27
+			has_global_variable = sr_site_ruined_ariel
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 28
+			has_global_variable = sr_site_ruined_triton
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 29
+			has_global_variable = sr_site_ruined_proteus
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 30
+			has_global_variable = sr_site_ruined_pluto
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 31
+			has_global_variable = sr_site_ruined_eris
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 32
+			has_global_variable = sr_site_ruined_makemake
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 33
+			has_global_variable = sr_site_ruined_haumea
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 34
+			has_global_variable = sr_site_ruined_sedna
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 35
+			has_global_variable = sr_site_ruined_shackleton
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 36
+			has_global_variable = sr_site_ruined_peary
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 37
+			has_global_variable = sr_site_ruined_tranquility
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 38
+			has_global_variable = sr_site_ruined_marius_hills
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 39
+			has_global_variable = sr_site_ruined_daedalus
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		trigger = {
+			has_variable = sr_cf_notice_target
+			var:sr_cf_notice_target = 40
+			has_global_variable = sr_site_ruined_imbrium
+		}
+		localization_key = space_race_events.92.why_ruined
+	}
+	text = {
+		localization_key = space_race_events.92.why_closed
+	}
+}
+
 # The overview's Colonies cell (audit SPC-6): the first colony of ours, in the
 # panel's order, at or past the autonomy that demands self-government, with the
 # people to (sr_site_peopled_<key>).

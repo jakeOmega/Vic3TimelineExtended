@@ -15061,3 +15061,37 @@ sr_leg_dv_best_chemical_kuiper_earth = { value = 14.8 }
 sr_leg_dv_best_fusion_kuiper_earth = { value = 29.7 }
 sr_leg_dv_best_torch_kuiper_earth = { value = 400 }
 sr_leg_dv_best_antimatter_kuiper_earth = { value = 2000 }
+
+# ===== The leg out from Earth at its best month =====
+sr_leg_dv_best_chemical_earth_inner = { value = 4.7 }
+sr_leg_dv_best_fusion_earth_inner = { value = 30 }
+sr_leg_dv_best_torch_earth_inner = { value = 137 }
+sr_leg_dv_best_antimatter_earth_inner = { value = 226 }
+sr_leg_dv_best_chemical_earth_mars = { value = 4.4 }
+sr_leg_dv_best_fusion_earth_mars = { value = 30 }
+sr_leg_dv_best_torch_earth_mars = { value = 200 }
+sr_leg_dv_best_antimatter_earth_mars = { value = 347 }
+sr_leg_dv_best_chemical_earth_asteroids = { value = 12.5 }
+sr_leg_dv_best_fusion_earth_asteroids = { value = 30 }
+sr_leg_dv_best_torch_earth_asteroids = { value = 329 }
+sr_leg_dv_best_antimatter_earth_asteroids = { value = 572 }
+sr_leg_dv_best_chemical_earth_jupiter = { value = 8.2 }
+sr_leg_dv_best_fusion_earth_jupiter = { value = 30 }
+sr_leg_dv_best_torch_earth_jupiter = { value = 400 }
+sr_leg_dv_best_antimatter_earth_jupiter = { value = 865 }
+sr_leg_dv_best_chemical_earth_saturn = { value = 9 }
+sr_leg_dv_best_fusion_earth_saturn = { value = 30 }
+sr_leg_dv_best_torch_earth_saturn = { value = 400 }
+sr_leg_dv_best_antimatter_earth_saturn = { value = 1230 }
+sr_leg_dv_best_chemical_earth_uranus = { value = 9.2 }
+sr_leg_dv_best_fusion_earth_uranus = { value = 30 }
+sr_leg_dv_best_torch_earth_uranus = { value = 400 }
+sr_leg_dv_best_antimatter_earth_uranus = { value = 1791 }
+sr_leg_dv_best_chemical_earth_neptune = { value = 9.6 }
+sr_leg_dv_best_fusion_earth_neptune = { value = 30 }
+sr_leg_dv_best_torch_earth_neptune = { value = 400 }
+sr_leg_dv_best_antimatter_earth_neptune = { value = 2000 }
+sr_leg_dv_best_chemical_earth_kuiper = { value = 14.5 }
+sr_leg_dv_best_fusion_earth_kuiper = { value = 30 }
+sr_leg_dv_best_torch_earth_kuiper = { value = 400 }
+sr_leg_dv_best_antimatter_earth_kuiper = { value = 2000 }

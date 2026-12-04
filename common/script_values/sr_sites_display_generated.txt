@@ -12291,6 +12291,83 @@ sr_disp_win_cached = {
 	if = { limit = { has_global_variable = sr_window_cache_month } value = 1 }
 }
 
+# Colony Fleets' hold line under Full Colonies: the leg to our target's
+# location from Earth, this month and at its best month, on our drive.
+sr_disp_cf_target_leg_dv_now = {
+	value = 0
+	if = { limit = { var:sr_cf_target ?= 1 } value = sr_cf_leg_dv_now_mars }
+	if = { limit = { var:sr_cf_target ?= 2 } value = sr_cf_leg_dv_now_mars }
+	if = { limit = { var:sr_cf_target ?= 3 } value = sr_cf_leg_dv_now_mars }
+	if = { limit = { var:sr_cf_target ?= 4 } value = sr_cf_leg_dv_now_mars }
+	if = { limit = { var:sr_cf_target ?= 5 } value = sr_cf_leg_dv_now_mars }
+	if = { limit = { var:sr_cf_target ?= 6 } value = sr_cf_leg_dv_now_asteroids }
+	if = { limit = { var:sr_cf_target ?= 7 } value = sr_cf_leg_dv_now_asteroids }
+	if = { limit = { var:sr_cf_target ?= 8 } value = sr_cf_leg_dv_now_asteroids }
+	if = { limit = { var:sr_cf_target ?= 9 } value = sr_cf_leg_dv_now_asteroids }
+	if = { limit = { var:sr_cf_target ?= 10 } value = sr_cf_leg_dv_now_asteroids }
+	if = { limit = { var:sr_cf_target ?= 11 } value = sr_cf_leg_dv_now_jupiter }
+	if = { limit = { var:sr_cf_target ?= 12 } value = sr_cf_leg_dv_now_jupiter }
+	if = { limit = { var:sr_cf_target ?= 13 } value = sr_cf_leg_dv_now_jupiter }
+	if = { limit = { var:sr_cf_target ?= 14 } value = sr_cf_leg_dv_now_jupiter }
+	if = { limit = { var:sr_cf_target ?= 15 } value = sr_cf_leg_dv_now_jupiter }
+	if = { limit = { var:sr_cf_target ?= 16 } value = sr_cf_leg_dv_now_jupiter }
+	if = { limit = { var:sr_cf_target ?= 17 } value = sr_cf_leg_dv_now_inner }
+	if = { limit = { var:sr_cf_target ?= 18 } value = sr_cf_leg_dv_now_inner }
+	if = { limit = { var:sr_cf_target ?= 19 } value = sr_cf_leg_dv_now_saturn }
+	if = { limit = { var:sr_cf_target ?= 20 } value = sr_cf_leg_dv_now_saturn }
+	if = { limit = { var:sr_cf_target ?= 21 } value = sr_cf_leg_dv_now_saturn }
+	if = { limit = { var:sr_cf_target ?= 22 } value = sr_cf_leg_dv_now_saturn }
+	if = { limit = { var:sr_cf_target ?= 23 } value = sr_cf_leg_dv_now_saturn }
+	if = { limit = { var:sr_cf_target ?= 24 } value = sr_cf_leg_dv_now_uranus }
+	if = { limit = { var:sr_cf_target ?= 25 } value = sr_cf_leg_dv_now_uranus }
+	if = { limit = { var:sr_cf_target ?= 26 } value = sr_cf_leg_dv_now_uranus }
+	if = { limit = { var:sr_cf_target ?= 27 } value = sr_cf_leg_dv_now_uranus }
+	if = { limit = { var:sr_cf_target ?= 28 } value = sr_cf_leg_dv_now_neptune }
+	if = { limit = { var:sr_cf_target ?= 29 } value = sr_cf_leg_dv_now_neptune }
+	if = { limit = { var:sr_cf_target ?= 30 } value = sr_cf_leg_dv_now_kuiper }
+	if = { limit = { var:sr_cf_target ?= 31 } value = sr_cf_leg_dv_now_kuiper }
+	if = { limit = { var:sr_cf_target ?= 32 } value = sr_cf_leg_dv_now_kuiper }
+	if = { limit = { var:sr_cf_target ?= 33 } value = sr_cf_leg_dv_now_kuiper }
+	if = { limit = { var:sr_cf_target ?= 34 } value = sr_cf_leg_dv_now_kuiper }
+}
+sr_disp_cf_target_leg_dv_best = {
+	value = 0
+	if = { limit = { var:sr_cf_target ?= 1 } value = sr_cf_leg_dv_best_mars }
+	if = { limit = { var:sr_cf_target ?= 2 } value = sr_cf_leg_dv_best_mars }
+	if = { limit = { var:sr_cf_target ?= 3 } value = sr_cf_leg_dv_best_mars }
+	if = { limit = { var:sr_cf_target ?= 4 } value = sr_cf_leg_dv_best_mars }
+	if = { limit = { var:sr_cf_target ?= 5 } value = sr_cf_leg_dv_best_mars }
+	if = { limit = { var:sr_cf_target ?= 6 } value = sr_cf_leg_dv_best_asteroids }
+	if = { limit = { var:sr_cf_target ?= 7 } value = sr_cf_leg_dv_best_asteroids }
+	if = { limit = { var:sr_cf_target ?= 8 } value = sr_cf_leg_dv_best_asteroids }
+	if = { limit = { var:sr_cf_target ?= 9 } value = sr_cf_leg_dv_best_asteroids }
+	if = { limit = { var:sr_cf_target ?= 10 } value = sr_cf_leg_dv_best_asteroids }
+	if = { limit = { var:sr_cf_target ?= 11 } value = sr_cf_leg_dv_best_jupiter }
+	if = { limit = { var:sr_cf_target ?= 12 } value = sr_cf_leg_dv_best_jupiter }
+	if = { limit = { var:sr_cf_target ?= 13 } value = sr_cf_leg_dv_best_jupiter }
+	if = { limit = { var:sr_cf_target ?= 14 } value = sr_cf_leg_dv_best_jupiter }
+	if = { limit = { var:sr_cf_target ?= 15 } value = sr_cf_leg_dv_best_jupiter }
+	if = { limit = { var:sr_cf_target ?= 16 } value = sr_cf_leg_dv_best_jupiter }
+	if = { limit = { var:sr_cf_target ?= 17 } value = sr_cf_leg_dv_best_inner }
+	if = { limit = { var:sr_cf_target ?= 18 } value = sr_cf_leg_dv_best_inner }
+	if = { limit = { var:sr_cf_target ?= 19 } value = sr_cf_leg_dv_best_saturn }
+	if = { limit = { var:sr_cf_target ?= 20 } value = sr_cf_leg_dv_best_saturn }
+	if = { limit = { var:sr_cf_target ?= 21 } value = sr_cf_leg_dv_best_saturn }
+	if = { limit = { var:sr_cf_target ?= 22 } value = sr_cf_leg_dv_best_saturn }
+	if = { limit = { var:sr_cf_target ?= 23 } value = sr_cf_leg_dv_best_saturn }
+	if = { limit = { var:sr_cf_target ?= 24 } value = sr_cf_leg_dv_best_uranus }
+	if = { limit = { var:sr_cf_target ?= 25 } value = sr_cf_leg_dv_best_uranus }
+	if = { limit = { var:sr_cf_target ?= 26 } value = sr_cf_leg_dv_best_uranus }
+	if = { limit = { var:sr_cf_target ?= 27 } value = sr_cf_leg_dv_best_uranus }
+	if = { limit = { var:sr_cf_target ?= 28 } value = sr_cf_leg_dv_best_neptune }
+	if = { limit = { var:sr_cf_target ?= 29 } value = sr_cf_leg_dv_best_neptune }
+	if = { limit = { var:sr_cf_target ?= 30 } value = sr_cf_leg_dv_best_kuiper }
+	if = { limit = { var:sr_cf_target ?= 31 } value = sr_cf_leg_dv_best_kuiper }
+	if = { limit = { var:sr_cf_target ?= 32 } value = sr_cf_leg_dv_best_kuiper }
+	if = { limit = { var:sr_cf_target ?= 33 } value = sr_cf_leg_dv_best_kuiper }
+	if = { limit = { var:sr_cf_target ?= 34 } value = sr_cf_leg_dv_best_kuiper }
+}
+
 # ---- The Bases view (Extraplanetary Base ground types design § 9.1), from
 # scripts/generators/gen_ebase.py (render_view_display) ----
 # A level's output is for the method most of our mining levels run (var:sr_eb_lead_method,

@@ -1126,12 +1126,34 @@ def cf_dispatch_call(site: Site) -> str:
     where = dict(LOC=site.location, CODE=location_code(site.location), STAGE=site.stage)
     if site.body is None:
         return _call("sr_cf_dispatch_ungated", KEY=site.key, INDEX=site.index, **where)
+    if rides_location_leg(site):
+        return _call("sr_cf_dispatch_leg", KEY=site.key, INDEX=site.index, BODY=site.body, **where)
     return _call("sr_cf_dispatch", KEY=site.key, INDEX=site.index, BODY=site.body, **where)
 
 
 def location_code(loc: str) -> int:
     """A fleet location's code, 1 to 9 (gen_launch_windows.LOCATIONS' order)."""
     return LOCATIONS.index(loc) + 1
+
+
+# The body each fleet location's legs are measured to (gen_launch_windows.LOCATIONS'
+# `body`; test_colony_ships holds the two equal): Mercury flies Venus's legs and
+# the four smaller asteroids Ceres's.
+LEG_BODY: dict[str, str] = {"earth": "earth", "inner": "venus", "mars": "mars", "asteroids": "ceres",
+                            "jupiter": "jupiter", "saturn": "saturn", "uranus": "uranus", "neptune": "neptune",
+                            "kuiper": "kuiper"}
+
+
+def rides_location_leg(site: Site) -> bool:
+    """A world with a launch window of its own at a location whose legs are
+    measured to another body: Vesta, Psyche, Pallas and Hygiea, at the Asteroid
+    Belt, whose legs are Ceres's. Under Full Colonies a colony ship bound for one
+    flies the location's leg, so its own window means nothing for the trip: it
+    leaves on the location's reach alone, as Mercury does, with no window and no
+    premium (the coordinator's decision for the owner, review of the colony
+    ships PR; the alternative was a reach computed per Belt body). Simple
+    Colonies and Races Only keep each body's own window."""
+    return site.body is not None and site.body != LEG_BODY[site.location]
 
 
 # The drives by sr_drive_level (gen_launch_windows.DRIVES' keys, in order): the
@@ -1141,9 +1163,21 @@ REACH_DRIVES: tuple[str, ...] = ("chemical", "fusion", "torch", "antimatter")
 
 def full_reach(site: Site) -> str:
     """Under Full Colonies a lone colony ship's propellant covers the leg to the
-    world's location this month (sr_cf_reach_<loc>; colony ships design § 3.1).
-    Under Simple Colonies, today's rule alone."""
-    return f"OR = {{ NOT = {{ sr_colonies_full_enabled = yes }} sr_cf_reach_{site.location} = yes }}"
+    world's location this month (sr_cf_reach_<loc>; colony ships design § 3.1),
+    and no fleet of a power at war with us is at Earth (§ 3.1: a colony ship
+    alone there would be caught at once). A lunar world has neither test: it
+    takes no fleet and can't be intercepted (the coordinator's decision for the
+    owner). Under Simple Colonies, today's rule alone."""
+    return (f"OR = {{ NOT = {{ sr_colonies_full_enabled = yes }} "
+            f"AND = {{ sr_cf_reach_{site.location} = yes NOT = {{ sr_earth_hostile_present = yes }} }} }}")
+
+
+def cf_slot_for(site: Site) -> str:
+    """A slot for the world's colony ship: an empty one, or under Full Colonies a
+    fleet of colony ships waiting at Earth that the launch would send instead
+    (sr_cf_slot_for_<loc>_<stage>, gen_space_fleets: the same test as
+    sr_fl_cf_find_reuse, so a launch that passes always has somewhere to go)."""
+    return f"sr_cf_slot_for_{site.location}_{site.stage} = yes"
 
 
 def cf_found_now_call(site: Site) -> str:
@@ -1910,19 +1944,26 @@ def _dispatch() -> list[str]:
            f"\t{_call('sr_cf_found_now_ungated', KEY=k)}",
            f"\tsr_cf_after_found = {{ INDEX = {i} }}",
            "}"]
-    for name, gate in (("sr_cf_dispatch_ungated", ""), ("sr_cf_dispatch", "$BODY$")):
+    for name, gate in (("sr_cf_dispatch_ungated", ""), ("sr_cf_dispatch", "$BODY$"), ("sr_cf_dispatch_leg", "$BODY$")):
         out += [f"# A fleet leaves for the world KEY (index INDEX{', its launch window BODY' if gate else ', Mercury: no window'},",
                 "# stage STAGE, at the fleet location LOC of code CODE): its cost spent, a slot",
                 "# filled (under Full Colonies a fleet slot: colony ships design § 3.1), the",
-                "# world's inbound record.",
-                f"{name} = {{",
+                "# world's inbound record."]
+        if name == "sr_cf_dispatch_leg":
+            out += ["# A world that flies its location's leg under Full Colonies (rides_location_leg:",
+                    "# the four smaller asteroids): its window binds, and is checked, only under",
+                    "# Simple Colonies."]
+        out += [f"{name} = {{",
                 f"\tset_local_variable = {{ name = sr_cf_new_site value = {i} }}",
                 f"\tset_local_variable = {{ name = sr_cf_new_arrive value = sr_cf_arrival_{k} }}",
                 "\tset_local_variable = { name = sr_cf_new_stage value = $STAGE$ }",
                 f"\tset_local_variable = {{ name = sr_cf_new_goal value = sr_cf_goal_{k} }}",
                 f"\tset_variable = {{ name = sr_goal_before_colony value = sr_cf_cost_{k} }}",
                 "\tchange_variable = { name = sr_progress_solar_colonization subtract = var:sr_goal_before_colony }"]
-        if gate:
+        if name == "sr_cf_dispatch_leg":
+            out.append(f"\tif = {{ limit = {{ NOT = {{ sr_colonies_full_enabled = yes }} }} "
+                       f"sr_launch_window_gate_check = {{ BODY = {gate} }} }}")
+        elif gate:
             out.append(f"\tsr_launch_window_gate_check = {{ BODY = {gate} }}")
         out += ["\tremove_variable = sr_goal_before_colony",
                 "\tsr_cf_store_new = { LOC = $LOC$ CODE = $CODE$ }",
@@ -2339,6 +2380,37 @@ def render_fleet_triggers() -> list[str]:
             out.append(f"\t\tAND = {{ {test} sr_leg_dv_{drive}_earth_{loc} <= sr_fl_capacity_{drive} }}")
         out += ["\t}", "}"]
     out += ["",
+            "# ... in some month: the leg's best month (sr_leg_dv_best_<drive>_earth_<loc>) at",
+            "# most the drive's propellant. Never in reach, a target waits for a better drive",
+            "# (Colony Fleets' hold line, the Target button's hover)."]
+    for loc in LOCATIONS[1:]:
+        out += [f"sr_cf_reach_ever_{loc} = {{", "\tOR = {"]
+        for level, drive in enumerate(REACH_DRIVES):
+            test = f"sr_drive_level >= {level}" if level == len(REACH_DRIVES) - 1 else f"sr_drive_level = {level}"
+            out.append(f"\t\tAND = {{ {test} sr_leg_dv_best_{drive}_earth_{loc} <= sr_fl_capacity_{drive} }}")
+        out += ["\t}", "}"]
+    beyond = [s for s in SITES if s not in LUNAR]
+    out += ["",
+            "# Our target (var:sr_cf_target) for Colony Fleets' hold line under Full (the review",
+            "# of the colony ships PR): a world beyond the Moon; its leg in reach this month, and",
+            "# in some month, on our drive; a slot for its colony ship (cf_slot_for).",
+            "sr_cf_target_beyond_moon = {", "\tOR = {",
+            *[f"\t\tvar:sr_cf_target ?= {s.index}" for s in beyond], "\t}", "}",
+            "sr_cf_target_reach_now = {", "\tOR = {",
+            *[f"\t\tAND = {{ var:sr_cf_target ?= {s.index} sr_cf_reach_{s.location} = yes }}" for s in beyond],
+            "\t}", "}",
+            "sr_cf_target_reach_ever = {", "\tOR = {",
+            *[f"\t\tAND = {{ var:sr_cf_target ?= {s.index} sr_cf_reach_ever_{s.location} = yes }}" for s in beyond],
+            "\t}", "}",
+            "sr_cf_target_has_slot = {", "\tOR = {",
+            *[f"\t\tAND = {{ var:sr_cf_target ?= {s.index} {cf_slot_for(s)} }}" for s in beyond],
+            "\t}", "}",
+            "# The Target button's world (scope:site) is beyond the Moon and never in reach on",
+            "# our drive (its hover says so; choosing it stays open: a later drive reaches it).",
+            "sr_cf_scope_site_never_reach = {", "\tOR = {",
+            *[f"\t\tAND = {{ scope:site = {s.index} NOT = {{ sr_cf_reach_ever_{s.location} = yes }} }}" for s in beyond],
+            "\t}", "}"]
+    out += ["",
             "# An unclaimed world of stage STAGE or lower (the AI deletes a colony fleet at",
             "# Earth with none for its ships: colony ships design § 5). Any scope."]
     for stage in sorted({w.stage for w in SITES}):
@@ -2364,7 +2436,10 @@ def render_fleet_triggers() -> list[str]:
             "#                           paid launch the approach accepts, or a torch; Mercury and",
             "#                           the Moon always)",
             "#   sr_cf_eligible_<key>    the automatic pick may take it: targetable, a fleet slot free",
-            "#                           (not for the Moon, founded at once), departs, its cost",
+            "#                           or under Full a colony fleet waiting at Earth to send",
+            "#                           (sr_cf_slot_for_<loc>_<stage>; not for the Moon, founded at",
+            "#                           once), departs, under Full the leg in reach and no enemy",
+            "#                           fleet at Earth (colony ships design § 3.1), its cost",
             f"#                           covered, its transit within {HORIZON_MONTHS} months (design § 7);",
             "#                           the goal alone first, the cheap test before the window's",
             "#   sr_cf_beaten_<key>      a fleet already on its way lands no later than ours would"]
@@ -2389,13 +2464,17 @@ def render_fleet_triggers() -> list[str]:
                     "\t\t\t}",
                     "\t\t}"]
         out += ["\t}", "}"]
-        if site.body:
+        if rides_location_leg(site):
+            # Under Full its colony ship flies the location's leg: no window of its own.
+            out.append(f"sr_cf_departs_{k} = {{ OR = {{ sr_colonies_full_enabled = yes "
+                       f"sr_launch_target_cost_{site.body} < sr_launch_never }} }}")
+        elif site.body:
             out.append(f"sr_cf_departs_{k} = {{ sr_launch_target_cost_{site.body} < sr_launch_never }}")
         else:
             out.append(f"sr_cf_departs_{k} = {{ always = yes }}")
         out += [f"sr_cf_eligible_{k} = {{",
                 f"\tsr_cf_targetable_{k} = yes",
-                *([] if site in LUNAR else ["\tsr_cf_has_free_slot = yes"]),
+                *([] if site in LUNAR else [f"\t{cf_slot_for(site)}"]),
                 f"\tsr_progress_solar_colonization_value >= sr_cf_goal_{k}",
                 f"\tsr_cf_departs_{k} = yes",
                 *([] if site in LUNAR else [f"\t{full_reach(site)}"]),
@@ -2411,10 +2490,11 @@ def render_fleet_triggers() -> list[str]:
     out += [f"\t\tAND = {{ var:sr_cf_target = {s.index} sr_cf_targetable_{s.key} = yes }}" for s in SITES]
     out += ["\t}", "}", "",
             "# The target can be launched for now: targetable, a fleet slot free (not for the",
-            "# Moon, founded at once; slots never fill under races only), departs, its cost covered.",
+            "# Moon, founded at once; slots never fill under races only), under Full the leg in",
+            "# reach and no enemy fleet at Earth, departs, its cost covered.",
             "sr_cf_target_ready = {", "\thas_variable = sr_cf_target", "\tOR = {"]
     out += [f"\t\tAND = {{ var:sr_cf_target = {s.index} sr_cf_targetable_{s.key} = yes "
-            + ("" if s in LUNAR else f"sr_cf_has_free_slot = yes {full_reach(s)} ")
+            + ("" if s in LUNAR else f"{cf_slot_for(s)} {full_reach(s)} ")
             + f"sr_cf_departs_{s.key} = yes sr_progress_solar_colonization_value >= sr_cf_cost_{s.key} }}" for s in SITES]
     out += ["\t}", "}", "",
             "# The scripted GUIs' world (scope:site): targetable, our target, held by THIS.",
@@ -2518,7 +2598,12 @@ def render_fleet_values() -> list[str]:
                 *["\t" + line for line in landing],
                 "\t}",
                 "}"]
-        if site.body:
+        if rides_location_leg(site):
+            # Under Full no window of its own, so no premium (rides_location_leg).
+            out += [f"sr_cf_cost_{k} = {{", f"\tvalue = sr_launch_target_cost_{site.body}", "\tadd = 1",
+                    f"\tmultiply = sr_cf_goal_{k}",
+                    f"\tif = {{ limit = {{ sr_colonies_full_enabled = yes }} value = sr_cf_goal_{k} }}", "}"]
+        elif site.body:
             out += [f"sr_cf_cost_{k} = {{", f"\tvalue = sr_launch_target_cost_{site.body}", "\tadd = 1",
                     f"\tmultiply = sr_cf_goal_{k}", "}"]
         else:
@@ -2535,7 +2620,10 @@ def render_fleet_values() -> list[str]:
                 f"sr_cf_score_{k} = {{",
                 f"\tvalue = {SCORE_BASE - SCORE_PER_STAGE * site.stage}",
                 f"\tsubtract = {{ value = sr_transit_months_{tb} divide = {SCORE_TRANSIT_DIVISOR} }}"]
-        if site.body:
+        if rides_location_leg(site):
+            out.append(f"\tif = {{ limit = {{ NOT = {{ sr_colonies_full_enabled = yes }} }} "
+                       f"subtract = {{ value = sr_launch_target_cost_{site.body} multiply = {SCORE_PER_PREMIUM} }} }}")
+        elif site.body:
             out.append(f"\tsubtract = {{ value = sr_launch_target_cost_{site.body} multiply = {SCORE_PER_PREMIUM} }}")
         crew_room = (f"divide = {CREW_PER_LEVEL}" if SCORE_PER_CREW_ROOM == 1
                      else f"divide = {CREW_PER_LEVEL} multiply = {SCORE_PER_CREW_ROOM}")
@@ -2559,6 +2647,42 @@ def render_fleet_values() -> list[str]:
         out.append(f"\t{word} = {{ limit = {{ has_variable = sr_cf_target var:sr_cf_target = {site.index} }} "
                    f"value = sr_cf_base_goal_{site.key} }}")
     out.append("}")
+    # Colony Fleets' hold line under Full (the review of the colony ships PR): the
+    # leg to our target's location from Earth this month and at its best month, on
+    # our drive, and what a colony ship of our drive carries; 0 with no target
+    # beyond the Moon.
+    levels = list(enumerate(REACH_DRIVES))
+
+    def by_drive(name: str) -> list[str]:
+        body = [f"\tvalue = {name.format(drive=REACH_DRIVES[0])}"]
+        for level, drive in levels[1:]:
+            body.append(f"\tif = {{ limit = {{ sr_drive_level >= {level} }} value = {name.format(drive=drive)} }}")
+        return body
+
+    out += ["",
+            "# Colony Fleets' hold line under Full Colonies (the review of the colony ships",
+            "# PR): a colony ship's propellant on our drive, and the leg to each location",
+            "# from Earth this month and at its best month on our drive; then our target's.",
+            "sr_cf_capacity_now = {", *by_drive("sr_fl_capacity_{drive}"), "}"]
+    for loc in LOCATIONS[1:]:
+        out += [f"sr_cf_leg_dv_now_{loc} = {{", *by_drive(f"sr_leg_dv_{{drive}}_earth_{loc}"), "}",
+                f"sr_cf_leg_dv_best_{loc} = {{", *by_drive(f"sr_leg_dv_best_{{drive}}_earth_{loc}"), "}"]
+    return out
+
+
+def render_cf_hold_display() -> list[str]:
+    """Colony Fleets' hold line under Full Colonies (the review of the colony
+    ships PR): the leg to our target's location from Earth this month and at its
+    best month, on our drive; 0 with no target beyond the Moon. The viewer's
+    scope."""
+    beyond = [s for s in SITES if s not in LUNAR]
+    out = ["", "# Colony Fleets' hold line under Full Colonies: the leg to our target's",
+           "# location from Earth, this month and at its best month, on our drive."]
+    for kind in ("now", "best"):
+        out += [f"sr_disp_cf_target_leg_dv_{kind} = {{", "\tvalue = 0"]
+        out += [f"\tif = {{ limit = {{ var:sr_cf_target ?= {s.index} }} value = sr_cf_leg_dv_{kind}_{s.location} }}"
+                for s in beyond]
+        out.append("}")
     return out
 
 
@@ -5394,6 +5518,7 @@ def render_display() -> str:
     out += render_autonomy_display()
     out += render_overview_display()
     out += render_window_display()
+    out += render_cf_hold_display()
     out += _ebase_view().render_view_display()
     for b in ROOM_BUILDINGS:
         out += ["", *render_room_display(b)]
@@ -5572,6 +5697,22 @@ def render_custom_loc() -> str:
                     f"\t\tlocalization_key = sr_site_name_{site.key}",
                     "\t}"]
         out += ["\ttext = {", "\t\tlocalization_key = sr_site_name_unknown", "\t}", "}", ""]
+    # .92's waiting text (colony ships design § 3.4; the review of the colony ships
+    # PR): why the fleet could not found its own world, as it stands when the
+    # notice shows: claimed, ruined, else closed to us (sr_cf_targetable_<key>).
+    out += ["# Why the .92 notice's world can't be founded: claimed, ruined, else closed to us.",
+            "sr_cf_notice_target_why = {", "\ttype = country", "\trandom_valid = no", ""]
+    for why, flag in (("claimed", "sr_colony"), ("ruined", "sr_site_ruined")):
+        for site in SITES:
+            out += ["\ttext = {",
+                    "\t\ttrigger = {",
+                    "\t\t\thas_variable = sr_cf_notice_target",
+                    f"\t\t\tvar:sr_cf_notice_target = {site.index}",
+                    f"\t\t\thas_global_variable = {flag}_{site.key}",
+                    "\t\t}",
+                    f"\t\tlocalization_key = space_race_events.92.why_{why}",
+                    "\t}"]
+    out += ["\ttext = {", "\t\tlocalization_key = space_race_events.92.why_closed", "\t}", "}", ""]
     out += ["# The overview's Colonies cell (audit SPC-6): the first colony of ours, in the",
             "# panel's order, at or past the autonomy that demands self-government, with the",
             "# people to (sr_site_peopled_<key>).",

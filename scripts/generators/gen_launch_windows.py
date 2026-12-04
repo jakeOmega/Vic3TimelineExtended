@@ -1863,6 +1863,17 @@ def render_legs(plans: list[LegPlan]) -> str:
                    for v in p.dv[drive.key].values()]
             out.append(f"sr_leg_dv_best_{drive.key}_{la.key}_earth = {{ value = {_num(min(dvs))} }}")
     out.append("")
+    # The leg out from Earth to each location at its best month, by drive (the
+    # review of the colony ships PR): a colony ship whose drive's propellant is
+    # less can never make the trip (sr_cf_reach_ever_<loc>, Colony Fleets' hold
+    # line and the Target button's hover).
+    out.append("# ===== The leg out from Earth at its best month =====")
+    for lb in LOCATIONS[1:]:
+        for drive in DRIVES:
+            dvs = [float(_dv_text(drive, v)) for p in plans if p.a == LOCATIONS[0].key and p.b == lb.key
+                   for v in p.dv[drive.key].values()]
+            out.append(f"sr_leg_dv_best_{drive.key}_earth_{lb.key} = {{ value = {_num(min(dvs))} }}")
+    out.append("")
     return "\n".join(out)
 
 

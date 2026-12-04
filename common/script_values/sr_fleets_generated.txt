@@ -12115,6 +12115,12 @@ sr_det_to_value = {
 	if = { limit = { has_variable = sr_det_to } value = var:sr_det_to }
 }
 
+# Colony Fleets' row (sr_fl_<n>_cf_when): a fleet landing by this tick lands
+# this week, and one landing before the second shows its weeks; else its
+# months and year (CF_WEEKS_SHOWN = 8).
+sr_fl_cf_soon_tick = { value = sr_fl_tick_now add = 1 }
+sr_fl_cf_weeks_shown_tick = { value = sr_fl_tick_now add = 8 }
+
 # ===== Totals, country scope =====
 sr_fl_strength_total = {
 	value = 0

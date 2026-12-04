@@ -639,6 +639,10 @@ sr_fleet_set_posture_sgui = {
 		hidden_trigger = {
 			sr_fl_op_check = { TEST = at_location }
 			NOT = { sr_fl_op_check = { TEST = pick_is_posture } }
+			# Colony ships design § 3.3: a fleet of only colony ships has no posture.
+			# The card hides its posture row, so the refusal needs no line of its
+			# own (review of the colony ships PR).
+			NOT = { sr_fl_op_check = { TEST = colony_alone } }
 		}
 		# Never Stand off at Earth: listed only there, where it fails.
 		trigger_if = {
@@ -920,6 +924,12 @@ sr_fleet_set_stance_sgui = {
 		custom_tooltip = {
 			text = sr_fl_req_space_command_tt
 			sr_sc_operational = yes
+		}
+		# Colony ships design § 3.3, as the card's stance button (review of the
+		# colony ships PR).
+		custom_tooltip = {
+			text = sr_fl_colony_no_stance_tt
+			NOT = { sr_fl_op_check = { TEST = colony_alone } }
 		}
 	}
 

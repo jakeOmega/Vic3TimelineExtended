@@ -126,18 +126,26 @@ POSTURES = {1: "station", 2: "standoff", 3: "closein", 4: "interdict"}
 STANCES = {1: "avoid", 2: "hit_and_run", 3: "engage", 4: "last"}
 STANCE_DEFAULT = 3
 
+# Colony Fleets' row (colony ships design § 6.1; review of the colony ships PR):
+# a fleet in flight shows the weeks to its landing below this many weeks, then
+# the months and the year, as the abstract colony fleets' rows do.
+CF_WEEKS_SHOWN = 8
+
 # Every variable of a slot, cleared together (sr_fl_clear_at). Its Pursue order
 # (sr_fl_<n>_pursue, design § 6) is one: a new fleet, in a cleared slot, starts
 # with it off, as its stance starts at Engage.
 SLOT_VARS = ("loc", "dest", "depart", "arrive", "leg_quarters", "dv", "supply", "marines", "drive",
              "refit_until", "posture", "target", "destroy", "charged", "icpt", "stance", "pursue",
-             *("colony", "colony_stage", "colony_site"))
+             *("colony", "colony_stage", "colony_site", "cf_wait"))
 # Colony ships (the colony ships design, docs/superpowers/specs/2026-12-04-colony-ships-design.md
 # § 2): a counted cargo of a slot, as its marines are. sr_fl_<n>_colony the whole
 # ships aboard, _colony_stage the stage whose goal paid for them (0 to 5; one
 # stage a fleet), and _colony_site, on a fleet the programme dispatched
 # (Automatic, § 3.3), its world's index. They join SLOT_VARS, so a cleared slot
-# clears them. A ship has no strength, fire, crew, supply or upkeep.
+# clears them, with _cf_wait, the month the self-check colony_ship_found first
+# saw the fleet able to found and not founding (sr_cf_ship_wait_check; one a
+# fleet, review of the colony ships PR). A ship has no strength, fire, crew,
+# supply or upkeep.
 COLONY_VARS = ("colony", "colony_stage", "colony_site")
 # What a slot loses when its military strength is gone and its colony ships
 # stay, a fleet of colony ships alone (§ 3.5, § 3.6): the roles (with SLOT_VARS'
@@ -423,6 +431,11 @@ def render_values() -> str:
         out += render_transfer_values(n) + render_marines_values(n) + [""]
     out += ["# Where a transfer goes (sr_det_to): 0 a new fleet, else that slot.",
             *_opt("sr_det_to_value", "sr_det_to"), ""]
+    out += ["# Colony Fleets' row (sr_fl_<n>_cf_when): a fleet landing by this tick lands",
+            "# this week, and one landing before the second shows its weeks; else its",
+            f"# months and year (CF_WEEKS_SHOWN = {CF_WEEKS_SHOWN}).",
+            "sr_fl_cf_soon_tick = { value = sr_fl_tick_now add = 1 }",
+            f"sr_fl_cf_weeks_shown_tick = {{ value = sr_fl_tick_now add = {CF_WEEKS_SHOWN} }}", ""]
     out += ["# ===== Totals, country scope =====",
             "sr_fl_strength_total = {", "\tvalue = 0", *[f"\tadd = {var(n, 'strength')}" for n in range(1, SLOTS + 1)], "}",
             "sr_fl_strength_full_total = {", "\tvalue = 0",
@@ -876,6 +889,12 @@ def render_colony_slot_triggers(n: int) -> list[str]:
                    + " } }")
     out += ["\t}", "}",
             f"{var(n, 'can_found')} = {{ {var(n, 'has_site_here')} = yes NOT = {{ {var(n, 'enemy_here')} = yes }} }}",
+            "# A fleet of only colony ships, at Earth with no world to go to: the next",
+            "# Automatic launch sends it in place of a new colony ship, for a player as for",
+            "# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:",
+            "# reuse at Earth, \"good ideas\").",
+            f"{var(n, 'cf_idle_at_earth')} = {{ {var(n, 'at_earth')} = yes {var(n, 'colony_alone')} = yes "
+            f"NOT = {{ has_variable = {var(n, 'colony_site')} }} }}",
             "# The leg home can never fit its propellant (colony ships design § 5, the",
             "# owner's rule for the AI: \"'neither is possible' means never possible\"): away",
             "# from Earth with no Spaceport of ours there to refuel it, and less propellant",
@@ -900,6 +919,33 @@ def render_colony_slot_triggers(n: int) -> list[str]:
             "\t}",
             "}"]
     return out
+
+
+def render_cf_slot_for() -> list[str]:
+    """sr_cf_slot_for_<loc>_<stage>: a slot for a colony ship bound for a world of
+    that stage at that location (each world's sr_cf_eligible_<key> and its arm of
+    sr_cf_target_ready; review of the colony ships PR). An empty fleet slot (under
+    Simple Colonies one of the six abstract ones: sr_cf_has_free_slot), or under
+    Full a fleet of only colony ships at Earth that the launch sends instead: of
+    that stage or higher and able to make the leg (sr_fl_cf_find_reuse's own
+    test, so a launch that passes always finds a fleet to fill)."""
+    out = ["# A slot for a colony ship to the location LOC, of stage STAGE: an empty one, or",
+           "# under Full a colony fleet waiting at Earth that would go instead (the test of",
+           "# sr_fl_cf_find_reuse)."]
+    for loc, stage in sorted({(s.location, s.stage) for s in gss.SITES if s not in gss.LUNAR},
+                             key=lambda p: (gss.LOCATIONS.index(p[0]), p[1])):
+        out += [f"sr_cf_slot_for_{loc}_{stage} = {{", "\tOR = {", "\t\tsr_cf_has_free_slot = yes", "\t\tAND = {",
+                "\t\t\tsr_colonies_full_enabled = yes", "\t\t\tOR = {"]
+        out += [f"\t\t\t\tAND = {{ {_cf_reuse_ok(n, str(stage), loc)} }}" for n in range(1, SLOTS + 1)]
+        out += ["\t\t\t}", "\t\t}", "\t}", "}"]
+    return out
+
+
+def _cf_reuse_ok(n: int, stage: str, loc: str) -> str:
+    """Slot n is a colony fleet waiting at Earth that a launch to `loc` for a
+    world of `stage` may send (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>)."""
+    return (f"{var(n, 'cf_idle_at_earth')} = yes {var(n, 'colony_stage_value')} >= {stage} "
+            f"{var(n, f'may_depart_{loc}')} = yes")
 
 
 def _hostile_step_free() -> list[str]:
@@ -980,6 +1026,15 @@ def render_triggers() -> str:
             "# A fleet of ours carries colony ships (colony ships design § 2).",
             "sr_fl_any_colony = {", "\tOR = {", *[f"\t\t{var(n, 'carries_colony')} = yes" for n in range(1, SLOTS + 1)],
             "\t}", "}",
+            "# A military fleet of ours: at least the minimum strength, colony ships aboard",
+            "# or not (a fleet of only colony ships is no military fleet: colony ships design",
+            "# § 3.6). Survey Colony Defences' AI reads it (covert_operations.txt).",
+            "sr_fl_any_warfleet = {", "\tOR = {",
+            *[f"\t\t{var(n, 'strength')} >= sr_fl_minimum_strength" for n in range(1, SLOTS + 1)], "\t}", "}",
+            "# A fleet of only colony ships waits at Earth with no world to go to.",
+            "sr_fl_cf_any_idle_at_earth = {", "\tOR = {",
+            *[f"\t\t{var(n, 'cf_idle_at_earth')} = yes" for n in range(1, SLOTS + 1)], "\t}", "}",
+            *render_cf_slot_for(),
             "# A fleet of ours at Earth waits for marines (sr_fl_<n>_marines_waiting).",
             "sr_fl_any_marines_waiting = {", "\tOR = {",
             *[f"\t\t{var(n, 'marines_waiting')} = yes" for n in range(1, SLOTS + 1)], "\t}", "}",
@@ -1649,6 +1704,14 @@ def render_transfer() -> list[str]:
             *_xf_move(),
             "\tset_variable = { name = sr_fl_$M$_dv value = { value = sr_fl_$M$_dv_capacity multiply = local_var:sr_xf_m_dv_share } }",
             "\tset_variable = { name = sr_fl_$M$_supply value = { value = sr_fl_$M$_endurance multiply = local_var:sr_xf_m_supply_share } }",
+            "\t# A fleet of only colony ships has no posture (sr_fl_strip_military_at): an escort",
+            "\t# merged into it takes the posture a fleet arriving there takes (review of the",
+            "\t# colony ships PR), where none would act as Station and light no button.",
+            "\tif = {",
+            "\t\tlimit = { NOT = { has_variable = sr_fl_$M$_posture } has_variable = sr_fl_$M$_loc "
+            "sr_fl_$M$_strength >= sr_fl_minimum_strength }",
+            "\t\tsr_fl_arrival_posture_at = { N = $M$ }",
+            "\t}",
             "\tif = {",
             "\t\tlimit = { sr_fl_$N$_strength < sr_fl_minimum_strength NOT = { sr_fl_$N$_carries_colony = yes } }",
             "\t\tsr_fl_clear_at = { N = $N$ }",
@@ -2585,14 +2648,15 @@ def render_colony_effects() -> list[str]:
     out += _chain([(f"local_var:sr_fl_n = {n}", [f"sr_fl_cf_launch = {{ N = {n} LOC = $LOC$ CODE = $CODE$ }}"])
                    for n in range(1, SLOTS + 1)])
     out += ["}",
-            "# The AI's colony fleet waiting at Earth with no site (§ 5, the owner's C-9)",
-            "# that the launch to LOC can send instead of a new ship: of ships of the new",
-            "# world's stage or higher (local_var:sr_cf_new_stage), and its own propellant",
-            "# covering the leg. The lowest such slot in local_var:sr_fl_n, 0 none.",
+            "# A colony fleet of ours waiting at Earth with no site (§ 5, the owner's C-9:",
+            "# reuse at Earth; for a player as for the AI since the review of the colony",
+            "# ships PR) that the launch to LOC can send instead of a new ship: of ships of",
+            "# the new world's stage or higher (local_var:sr_cf_new_stage), and its own",
+            "# propellant covering the leg. The lowest such slot in local_var:sr_fl_n, 0",
+            "# none. The same test as sr_cf_slot_for_<loc>_<stage>.",
             "sr_fl_cf_find_reuse = {",
             "\tset_local_variable = { name = sr_fl_n value = 0 }"]
-    out += _chain([(f"{var(n, 'at_earth')} = yes {var(n, 'colony_alone')} = yes NOT = {{ has_variable = {var(n, 'colony_site')} }} "
-                    f"{var(n, 'colony_stage_value')} >= local_var:sr_cf_new_stage {var(n, 'may_depart_$LOC$')} = yes",
+    out += _chain([(_cf_reuse_ok(n, "local_var:sr_cf_new_stage", "$LOC$"),
                     [f"set_local_variable = {{ name = sr_fl_n value = {n} }}"]) for n in range(1, SLOTS + 1)])
     out += ["}",
             "sr_fl_cf_reuse_by_local = {"]
@@ -2750,6 +2814,8 @@ def render_display() -> str:
            "#                               of ours, 3 in flight",
            "#   sr_disp_fl_<n>_repair_pct   the share of its damage a month there repairs, in percent",
            "#                               (sr_fl_month_at: its dock's share, and only with a Space Command)",
+           "#   sr_disp_fl_<n>_months_left, _land_year  the months to its landing, rounded up, and",
+           "#                               the year it lands (Colony Fleets' row, past CF_WEEKS_SHOWN)",
            "#   sr_disp_fl_<n>_colony       its colony ships: 0 none, 1 a fleet of them alone, 2 escorted",
            "#   sr_disp_cf_fleet_count, sr_disp_cf_ship_count  our fleets carrying colony ships, and",
            "#                               the ships (Colony Fleets, colony ships design § 6.1)"]
@@ -2763,6 +2829,20 @@ def render_display() -> str:
                 "\tvalue = 0",
                 f"\tif = {{ limit = {{ has_variable = {var(n, 'arrive')} }} value = var:{var(n, 'arrive')} subtract = sr_fl_tick_now }}",
                 "\tmin = 0",
+                "}",
+                # Colony Fleets' row past CF_WEEKS_SHOWN weeks (review of the colony
+                # ships PR): the months to its landing, rounded up, and the year of
+                # its landing month (the abstract rows' sr_disp_cf_slot_<n>_year).
+                f"sr_disp_fl_{n}_months_left = {{",
+                f"\tvalue = sr_disp_fl_{n}_weeks_left",
+                "\tadd = 3",
+                "\tdivide = 4",
+                "\tfloor = yes",
+                "}",
+                f"sr_disp_fl_{n}_land_year = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ has_variable = {var(n, 'arrive')} }} value = var:{var(n, 'arrive')} add = 3 divide = 4 floor = yes divide = 12 }}",
+                "\tfloor = yes",
                 "}",
                 f"sr_disp_fl_{n}_refit_left = {{",
                 "\tvalue = 0",
@@ -3127,11 +3207,22 @@ def render_custom_loc() -> str:
             out += ["\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'dest')} var:{var(n, 'dest')} = {lc.code} }}",
                     f"\t\tlocalization_key = sr_loc_bound_{lc.key}", "\t}"]
         out += ["\ttext = {", "\t\tlocalization_key = sr_site_name_unknown", "\t}", "}", "",
-                # ... and when it lands, or that it awaits orders.
+                # ... and when it lands, or why it waits (review of the colony ships PR):
+                # for an enemy fleet to leave a world it will found, for the next launch
+                # at Earth, or for orders; in flight, this week, in weeks, then in months
+                # and the year, as the abstract rows read (CF_WEEKS_SHOWN).
                 f"sr_fl_{n}_cf_when = {{", "\ttype = country", "\trandom_valid = no", "",
+                "\ttext = {", f"\t\ttrigger = {{ {var(n, 'has_site_here')} = yes {var(n, 'enemy_here')} = yes }}",
+                "\t\tlocalization_key = je_space_race_widget_cf_fleet_enemy", "\t}",
+                "\ttext = {", f"\t\ttrigger = {{ {var(n, 'cf_idle_at_earth')} = yes }}",
+                "\t\tlocalization_key = je_space_race_widget_cf_fleet_at_earth", "\t}",
                 "\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'loc')} }}",
                 "\t\tlocalization_key = je_space_race_widget_cf_fleet_waiting", "\t}",
-                "\ttext = {", f"\t\tlocalization_key = je_space_race_widget_fl_{n}_cf_lands", "\t}", "}", "",
+                "\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'arrive')} var:{var(n, 'arrive')} <= sr_fl_cf_soon_tick }}",
+                "\t\tlocalization_key = je_space_race_widget_cf_fleet_lands_soon", "\t}",
+                "\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'arrive')} var:{var(n, 'arrive')} < sr_fl_cf_weeks_shown_tick }}",
+                f"\t\tlocalization_key = je_space_race_widget_fl_{n}_cf_lands", "\t}",
+                "\ttext = {", f"\t\tlocalization_key = je_space_race_widget_fl_{n}_cf_lands_months", "\t}", "}", "",
                 f"sr_fl_{n}_pick_name = {{", "\ttype = country", "\trandom_valid = no", ""]
         for lc in LOCATIONS:
             out += ["\ttext = {", f"\t\ttrigger = {{ has_variable = sr_fl_dest_pick_{n} var:sr_fl_dest_pick_{n} = {lc.code} }}",

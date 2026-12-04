@@ -3240,7 +3240,13 @@ class TransferTest(unittest.TestCase):
         self.assertIn("set_local_variable = { name = sr_xf_m_supply_share value = local_var:sr_fl_supply_share }", ships)
         self.assertIn("limit = { sr_fl_$N$_drive_value < sr_fl_$M$_drive_value }", ships)
         self.assertIn("var:sr_fl_$M$_refit_until < var:sr_fl_$N$_refit_until", ships)
-        self.assertNotIn("sr_fl_$M$_posture", self.into)
+        # M keeps its posture. Only a fleet of colony ships alone has none
+        # (sr_fl_strip_military_at): an escort merged into it takes the posture a
+        # fleet arriving there takes (review of the colony ships PR).
+        self.assertEqual(re.findall(r"[^\n]*sr_fl_\$M\$_posture[^\n]*", self.into),
+                         ["\t\tlimit = { NOT = { has_variable = sr_fl_$M$_posture } has_variable = sr_fl_$M$_loc "
+                          "sr_fl_$M$_strength >= sr_fl_minimum_strength }"])
+        self.assertIn("\t\tsr_fl_arrival_posture_at = { N = $M$ }\n", self.into)
         self.assertIn("set_variable = { name = sr_fl_$M$_dv value = { value = sr_fl_$M$_dv_capacity "
                       "multiply = local_var:sr_xf_m_dv_share } }", self.into)
 
@@ -4461,10 +4467,12 @@ class PostureRowTest(unittest.TestCase):
         self.assertEqual(re.findall(r"(?m)^\t\t(\w+) = \{", valid),
                          ["hidden_trigger", "trigger_if", "trigger_if", "trigger_if", "custom_tooltip"])
         # true wherever the button shows (at a location; the held posture is lit,
-        # not a button), so checked without a line (the hover's length)
+        # not a button; a fleet of colony ships alone shows no posture row), so
+        # checked without a line (the hover's length)
         hidden = _block("x = {" + valid.split("hidden_trigger = {", 1)[1], "x")
         self.assertRegex(hidden, r"^\s*sr_fl_op_check = \{ TEST = at_location \}\s*"
-                                 r"NOT = \{ sr_fl_op_check = \{ TEST = pick_is_posture \} \}\s*$")
+                                 r"NOT = \{ sr_fl_op_check = \{ TEST = pick_is_posture \} \}\s*"
+                                 r"NOT = \{ sr_fl_op_check = \{ TEST = colony_alone \} \}\s*$")
         # Stand off's and Interdict's Earth lines show only at Earth, where they fail
         self.assertRegex(valid, r"limit = \{\s*scope:pick = 2\s*sr_fl_op_check = \{ TEST = at_earth \}\s*\}\s*"
                                 r"custom_tooltip = \{\s*text = sr_fl_req_standoff_not_earth_tt\s*"

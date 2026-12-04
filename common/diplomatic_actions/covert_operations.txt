@@ -3378,10 +3378,17 @@ covert_survey_defences_action = {
 		}
 
 		# A fleet power of our own, against a rival or an enemy at war with us
-		# that holds a colony: the defences our fleets may have to break.
+		# that holds a colony: the defences our fleets may have to break. A
+		# military fleet or a Space Command to build one: a fleet of only colony
+		# ships makes a country a fleet power, but it breaks no defences
+		# (colony ships design § 3.6; review of the colony ships PR).
 		will_propose = {
 			scope:target_country = { sr_has_space_colony = yes }
 			sr_fleet_power = yes
+			OR = {
+				sr_fl_any_warfleet = yes
+				sr_has_space_command = yes
+			}
 			OR = {
 				has_diplomatic_pact = { who = scope:target_country type = rivalry }
 				has_war_with = scope:target_country

@@ -13549,22 +13549,22 @@ sr_cf_debug_dispatch_first = {
 	else_if = {
 		limit = { sr_cf_targetable_vesta = yes sr_cf_departs_vesta = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_vesta }
-		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_psyche = yes sr_cf_departs_psyche = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_psyche }
-		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_pallas = yes sr_cf_departs_pallas = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_pallas }
-		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_hygiea = yes sr_cf_departs_hygiea = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_hygiea }
-		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_io = yes sr_cf_departs_io = yes }
@@ -14084,6 +14084,24 @@ sr_cf_dispatch = {
 	set_variable = { name = sr_goal_before_colony value = sr_cf_cost_$KEY$ }
 	change_variable = { name = sr_progress_solar_colonization subtract = var:sr_goal_before_colony }
 	sr_launch_window_gate_check = { BODY = $BODY$ }
+	remove_variable = sr_goal_before_colony
+	sr_cf_store_new = { LOC = $LOC$ CODE = $CODE$ }
+}
+# A fleet leaves for the world KEY (index INDEX, its launch window BODY,
+# stage STAGE, at the fleet location LOC of code CODE): its cost spent, a slot
+# filled (under Full Colonies a fleet slot: colony ships design § 3.1), the
+# world's inbound record.
+# A world that flies its location's leg under Full Colonies (rides_location_leg:
+# the four smaller asteroids): its window binds, and is checked, only under
+# Simple Colonies.
+sr_cf_dispatch_leg = {
+	set_local_variable = { name = sr_cf_new_site value = $INDEX$ }
+	set_local_variable = { name = sr_cf_new_arrive value = sr_cf_arrival_$KEY$ }
+	set_local_variable = { name = sr_cf_new_stage value = $STAGE$ }
+	set_local_variable = { name = sr_cf_new_goal value = sr_cf_goal_$KEY$ }
+	set_variable = { name = sr_goal_before_colony value = sr_cf_cost_$KEY$ }
+	change_variable = { name = sr_progress_solar_colonization subtract = var:sr_goal_before_colony }
+	if = { limit = { NOT = { sr_colonies_full_enabled = yes } } sr_launch_window_gate_check = { BODY = $BODY$ } }
 	remove_variable = sr_goal_before_colony
 	sr_cf_store_new = { LOC = $LOC$ CODE = $CODE$ }
 }
@@ -16208,19 +16226,19 @@ sr_cf_dispatch_target = {
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 7 }
-		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 8 }
-		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 9 }
-		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 10 }
-		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 11 }
@@ -16557,19 +16575,19 @@ sr_cf_pick_auto = {
 	}
 	else_if = {
 		limit = { sr_cf_eligible_vesta = yes sr_cf_score_vesta >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_psyche = yes sr_cf_score_psyche >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_pallas = yes sr_cf_score_pallas >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_hygiea = yes sr_cf_score_hygiea >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 STAGE = 1 }
+		sr_cf_dispatch_leg = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_io = yes sr_cf_score_io >= local_var:sr_cf_best }

@@ -1037,6 +1037,11 @@ sr_fl_1_has_site_here = {
 	}
 }
 sr_fl_1_can_found = { sr_fl_1_has_site_here = yes NOT = { sr_fl_1_enemy_here = yes } }
+# A fleet of only colony ships, at Earth with no world to go to: the next
+# Automatic launch sends it in place of a new colony ship, for a player as for
+# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:
+# reuse at Earth, "good ideas").
+sr_fl_1_cf_idle_at_earth = { sr_fl_1_at_earth = yes sr_fl_1_colony_alone = yes NOT = { has_variable = sr_fl_1_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -2124,6 +2129,11 @@ sr_fl_2_has_site_here = {
 	}
 }
 sr_fl_2_can_found = { sr_fl_2_has_site_here = yes NOT = { sr_fl_2_enemy_here = yes } }
+# A fleet of only colony ships, at Earth with no world to go to: the next
+# Automatic launch sends it in place of a new colony ship, for a player as for
+# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:
+# reuse at Earth, "good ideas").
+sr_fl_2_cf_idle_at_earth = { sr_fl_2_at_earth = yes sr_fl_2_colony_alone = yes NOT = { has_variable = sr_fl_2_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -3211,6 +3221,11 @@ sr_fl_3_has_site_here = {
 	}
 }
 sr_fl_3_can_found = { sr_fl_3_has_site_here = yes NOT = { sr_fl_3_enemy_here = yes } }
+# A fleet of only colony ships, at Earth with no world to go to: the next
+# Automatic launch sends it in place of a new colony ship, for a player as for
+# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:
+# reuse at Earth, "good ideas").
+sr_fl_3_cf_idle_at_earth = { sr_fl_3_at_earth = yes sr_fl_3_colony_alone = yes NOT = { has_variable = sr_fl_3_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -4298,6 +4313,11 @@ sr_fl_4_has_site_here = {
 	}
 }
 sr_fl_4_can_found = { sr_fl_4_has_site_here = yes NOT = { sr_fl_4_enemy_here = yes } }
+# A fleet of only colony ships, at Earth with no world to go to: the next
+# Automatic launch sends it in place of a new colony ship, for a player as for
+# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:
+# reuse at Earth, "good ideas").
+sr_fl_4_cf_idle_at_earth = { sr_fl_4_at_earth = yes sr_fl_4_colony_alone = yes NOT = { has_variable = sr_fl_4_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -5385,6 +5405,11 @@ sr_fl_5_has_site_here = {
 	}
 }
 sr_fl_5_can_found = { sr_fl_5_has_site_here = yes NOT = { sr_fl_5_enemy_here = yes } }
+# A fleet of only colony ships, at Earth with no world to go to: the next
+# Automatic launch sends it in place of a new colony ship, for a player as for
+# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:
+# reuse at Earth, "good ideas").
+sr_fl_5_cf_idle_at_earth = { sr_fl_5_at_earth = yes sr_fl_5_colony_alone = yes NOT = { has_variable = sr_fl_5_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -6472,6 +6497,11 @@ sr_fl_6_has_site_here = {
 	}
 }
 sr_fl_6_can_found = { sr_fl_6_has_site_here = yes NOT = { sr_fl_6_enemy_here = yes } }
+# A fleet of only colony ships, at Earth with no world to go to: the next
+# Automatic launch sends it in place of a new colony ship, for a player as for
+# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:
+# reuse at Earth, "good ideas").
+sr_fl_6_cf_idle_at_earth = { sr_fl_6_at_earth = yes sr_fl_6_colony_alone = yes NOT = { has_variable = sr_fl_6_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -7559,6 +7589,11 @@ sr_fl_7_has_site_here = {
 	}
 }
 sr_fl_7_can_found = { sr_fl_7_has_site_here = yes NOT = { sr_fl_7_enemy_here = yes } }
+# A fleet of only colony ships, at Earth with no world to go to: the next
+# Automatic launch sends it in place of a new colony ship, for a player as for
+# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:
+# reuse at Earth, "good ideas").
+sr_fl_7_cf_idle_at_earth = { sr_fl_7_at_earth = yes sr_fl_7_colony_alone = yes NOT = { has_variable = sr_fl_7_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -8646,6 +8681,11 @@ sr_fl_8_has_site_here = {
 	}
 }
 sr_fl_8_can_found = { sr_fl_8_has_site_here = yes NOT = { sr_fl_8_enemy_here = yes } }
+# A fleet of only colony ships, at Earth with no world to go to: the next
+# Automatic launch sends it in place of a new colony ship, for a player as for
+# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:
+# reuse at Earth, "good ideas").
+sr_fl_8_cf_idle_at_earth = { sr_fl_8_at_earth = yes sr_fl_8_colony_alone = yes NOT = { has_variable = sr_fl_8_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -9733,6 +9773,11 @@ sr_fl_9_has_site_here = {
 	}
 }
 sr_fl_9_can_found = { sr_fl_9_has_site_here = yes NOT = { sr_fl_9_enemy_here = yes } }
+# A fleet of only colony ships, at Earth with no world to go to: the next
+# Automatic launch sends it in place of a new colony ship, for a player as for
+# the AI (sr_fl_cf_find_reuse, sr_cf_slot_for_<loc>_<stage>; the owner's C-9:
+# reuse at Earth, "good ideas").
+sr_fl_9_cf_idle_at_earth = { sr_fl_9_at_earth = yes sr_fl_9_colony_alone = yes NOT = { has_variable = sr_fl_9_colony_site } }
 # The leg home can never fit its propellant (colony ships design § 5, the
 # owner's rule for the AI: "'neither is possible' means never possible"): away
 # from Earth with no Spaceport of ours there to refuel it, and less propellant
@@ -10579,6 +10624,210 @@ sr_fl_any_colony = {
 		sr_fl_7_carries_colony = yes
 		sr_fl_8_carries_colony = yes
 		sr_fl_9_carries_colony = yes
+	}
+}
+# A military fleet of ours: at least the minimum strength, colony ships aboard
+# or not (a fleet of only colony ships is no military fleet: colony ships design
+# § 3.6). Survey Colony Defences' AI reads it (covert_operations.txt).
+sr_fl_any_warfleet = {
+	OR = {
+		sr_fl_1_strength >= sr_fl_minimum_strength
+		sr_fl_2_strength >= sr_fl_minimum_strength
+		sr_fl_3_strength >= sr_fl_minimum_strength
+		sr_fl_4_strength >= sr_fl_minimum_strength
+		sr_fl_5_strength >= sr_fl_minimum_strength
+		sr_fl_6_strength >= sr_fl_minimum_strength
+		sr_fl_7_strength >= sr_fl_minimum_strength
+		sr_fl_8_strength >= sr_fl_minimum_strength
+		sr_fl_9_strength >= sr_fl_minimum_strength
+	}
+}
+# A fleet of only colony ships waits at Earth with no world to go to.
+sr_fl_cf_any_idle_at_earth = {
+	OR = {
+		sr_fl_1_cf_idle_at_earth = yes
+		sr_fl_2_cf_idle_at_earth = yes
+		sr_fl_3_cf_idle_at_earth = yes
+		sr_fl_4_cf_idle_at_earth = yes
+		sr_fl_5_cf_idle_at_earth = yes
+		sr_fl_6_cf_idle_at_earth = yes
+		sr_fl_7_cf_idle_at_earth = yes
+		sr_fl_8_cf_idle_at_earth = yes
+		sr_fl_9_cf_idle_at_earth = yes
+	}
+}
+# A slot for a colony ship to the location LOC, of stage STAGE: an empty one, or
+# under Full a colony fleet waiting at Earth that would go instead (the test of
+# sr_fl_cf_find_reuse).
+sr_cf_slot_for_inner_2 = {
+	OR = {
+		sr_cf_has_free_slot = yes
+		AND = {
+			sr_colonies_full_enabled = yes
+			OR = {
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 2 sr_fl_1_may_depart_inner = yes }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 2 sr_fl_2_may_depart_inner = yes }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 2 sr_fl_3_may_depart_inner = yes }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 2 sr_fl_4_may_depart_inner = yes }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 2 sr_fl_5_may_depart_inner = yes }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 2 sr_fl_6_may_depart_inner = yes }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 2 sr_fl_7_may_depart_inner = yes }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 2 sr_fl_8_may_depart_inner = yes }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 2 sr_fl_9_may_depart_inner = yes }
+			}
+		}
+	}
+}
+sr_cf_slot_for_inner_3 = {
+	OR = {
+		sr_cf_has_free_slot = yes
+		AND = {
+			sr_colonies_full_enabled = yes
+			OR = {
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 3 sr_fl_1_may_depart_inner = yes }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 3 sr_fl_2_may_depart_inner = yes }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 3 sr_fl_3_may_depart_inner = yes }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 3 sr_fl_4_may_depart_inner = yes }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 3 sr_fl_5_may_depart_inner = yes }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 3 sr_fl_6_may_depart_inner = yes }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 3 sr_fl_7_may_depart_inner = yes }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 3 sr_fl_8_may_depart_inner = yes }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 3 sr_fl_9_may_depart_inner = yes }
+			}
+		}
+	}
+}
+sr_cf_slot_for_mars_1 = {
+	OR = {
+		sr_cf_has_free_slot = yes
+		AND = {
+			sr_colonies_full_enabled = yes
+			OR = {
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 1 sr_fl_1_may_depart_mars = yes }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 1 sr_fl_2_may_depart_mars = yes }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 1 sr_fl_3_may_depart_mars = yes }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 1 sr_fl_4_may_depart_mars = yes }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 1 sr_fl_5_may_depart_mars = yes }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 1 sr_fl_6_may_depart_mars = yes }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 1 sr_fl_7_may_depart_mars = yes }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 1 sr_fl_8_may_depart_mars = yes }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 1 sr_fl_9_may_depart_mars = yes }
+			}
+		}
+	}
+}
+sr_cf_slot_for_asteroids_1 = {
+	OR = {
+		sr_cf_has_free_slot = yes
+		AND = {
+			sr_colonies_full_enabled = yes
+			OR = {
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 1 sr_fl_1_may_depart_asteroids = yes }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 1 sr_fl_2_may_depart_asteroids = yes }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 1 sr_fl_3_may_depart_asteroids = yes }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 1 sr_fl_4_may_depart_asteroids = yes }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 1 sr_fl_5_may_depart_asteroids = yes }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 1 sr_fl_6_may_depart_asteroids = yes }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 1 sr_fl_7_may_depart_asteroids = yes }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 1 sr_fl_8_may_depart_asteroids = yes }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 1 sr_fl_9_may_depart_asteroids = yes }
+			}
+		}
+	}
+}
+sr_cf_slot_for_jupiter_2 = {
+	OR = {
+		sr_cf_has_free_slot = yes
+		AND = {
+			sr_colonies_full_enabled = yes
+			OR = {
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 2 sr_fl_1_may_depart_jupiter = yes }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 2 sr_fl_2_may_depart_jupiter = yes }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 2 sr_fl_3_may_depart_jupiter = yes }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 2 sr_fl_4_may_depart_jupiter = yes }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 2 sr_fl_5_may_depart_jupiter = yes }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 2 sr_fl_6_may_depart_jupiter = yes }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 2 sr_fl_7_may_depart_jupiter = yes }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 2 sr_fl_8_may_depart_jupiter = yes }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 2 sr_fl_9_may_depart_jupiter = yes }
+			}
+		}
+	}
+}
+sr_cf_slot_for_saturn_3 = {
+	OR = {
+		sr_cf_has_free_slot = yes
+		AND = {
+			sr_colonies_full_enabled = yes
+			OR = {
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 3 sr_fl_1_may_depart_saturn = yes }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 3 sr_fl_2_may_depart_saturn = yes }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 3 sr_fl_3_may_depart_saturn = yes }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 3 sr_fl_4_may_depart_saturn = yes }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 3 sr_fl_5_may_depart_saturn = yes }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 3 sr_fl_6_may_depart_saturn = yes }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 3 sr_fl_7_may_depart_saturn = yes }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 3 sr_fl_8_may_depart_saturn = yes }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 3 sr_fl_9_may_depart_saturn = yes }
+			}
+		}
+	}
+}
+sr_cf_slot_for_uranus_4 = {
+	OR = {
+		sr_cf_has_free_slot = yes
+		AND = {
+			sr_colonies_full_enabled = yes
+			OR = {
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 4 sr_fl_1_may_depart_uranus = yes }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 4 sr_fl_2_may_depart_uranus = yes }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 4 sr_fl_3_may_depart_uranus = yes }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 4 sr_fl_4_may_depart_uranus = yes }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 4 sr_fl_5_may_depart_uranus = yes }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 4 sr_fl_6_may_depart_uranus = yes }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 4 sr_fl_7_may_depart_uranus = yes }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 4 sr_fl_8_may_depart_uranus = yes }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 4 sr_fl_9_may_depart_uranus = yes }
+			}
+		}
+	}
+}
+sr_cf_slot_for_neptune_4 = {
+	OR = {
+		sr_cf_has_free_slot = yes
+		AND = {
+			sr_colonies_full_enabled = yes
+			OR = {
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 4 sr_fl_1_may_depart_neptune = yes }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 4 sr_fl_2_may_depart_neptune = yes }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 4 sr_fl_3_may_depart_neptune = yes }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 4 sr_fl_4_may_depart_neptune = yes }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 4 sr_fl_5_may_depart_neptune = yes }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 4 sr_fl_6_may_depart_neptune = yes }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 4 sr_fl_7_may_depart_neptune = yes }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 4 sr_fl_8_may_depart_neptune = yes }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 4 sr_fl_9_may_depart_neptune = yes }
+			}
+		}
+	}
+}
+sr_cf_slot_for_kuiper_5 = {
+	OR = {
+		sr_cf_has_free_slot = yes
+		AND = {
+			sr_colonies_full_enabled = yes
+			OR = {
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 5 sr_fl_1_may_depart_kuiper = yes }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 5 sr_fl_2_may_depart_kuiper = yes }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 5 sr_fl_3_may_depart_kuiper = yes }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 5 sr_fl_4_may_depart_kuiper = yes }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 5 sr_fl_5_may_depart_kuiper = yes }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 5 sr_fl_6_may_depart_kuiper = yes }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 5 sr_fl_7_may_depart_kuiper = yes }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 5 sr_fl_8_may_depart_kuiper = yes }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 5 sr_fl_9_may_depart_kuiper = yes }
+			}
+		}
 	}
 }
 # A fleet of ours at Earth waits for marines (sr_fl_<n>_marines_waiting).

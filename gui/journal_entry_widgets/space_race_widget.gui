@@ -7038,6 +7038,15 @@ types space_race_widget_types
 					text = "je_space_race_widget_cf_in_flight_figure"
 				}
 			}
+			### Full Colonies: what holds our next colony ship, read live
+			### (sr_disp_cf_hold, sr_cf_hold_why; review of the colony ships PR,
+			### where a held program showed no reason): an enemy fleet at Earth,
+			### no fleet slot, or our target out of our drive's reach this month or
+			### in any month. The bar keeps its progress meanwhile.
+			te_sr_text = {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ), GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_hold'), '(CFixedPoint)0' ) )]"
+				text = "je_space_race_widget_cf_hold"
+			}
 			### Full Colonies (colony ships design § 6.1): colony ships go up in the
 			### fleet slots, a row a fleet carrying any (te_sr_cf_fleet_rows,
 			### sr_fleets_generated_rows.gui); the abstract slots' rows only for
