@@ -231,24 +231,28 @@ Defensive pattern: make the regex match BOTH the legacy untagged form and the ta
 
 ### Before you push: `scripts/preflight.py`
 
-`timeout 1500 .venv/bin/python scripts/preflight.py` runs every check of CI's main job and prints, for each failure, the output's
-tail, the fix and the command that reruns that one check. Its `CHECKS` table is the single list of those checks:
-`.github/workflows/ci.yml` runs `preflight.py --ci --only <group>` once per group (`python`, `tests`, `content`,
-`audits`, `docs`), so a check added to the table runs in CI and locally alike.
+`timeout 1500 .venv/bin/python scripts/preflight.py` runs every check of a pull request's CI run and prints, for each
+failure, the output's tail, the fix and the command that reruns that one check. Its `CHECKS` table is the single list
+of those checks: `.github/workflows/ci.yml` runs `preflight.py --ci --only <group>` once per group (`python`, `tests`,
+`content`, `audits`, `docs`), so a check added to the table runs in CI and locally alike.
 
 | Flag | Effect |
 |---|---|
-| (none) | Everything: about 8 minutes on four cores, nearly all of it the test suite |
+| (none) | Everything a pull request's CI runs: the test suite, less the daily tier where the branch's diff doesn't reach it (below), and every other check |
+| `--daily` | The daily tier's tests too, whatever the diff, as a push to `main` and the daily run do |
 | `--quick` | Everything but the test suite: about 80 s |
 | `--changed [--base REF]` | Only checks the diff against `origin/main` (committed, uncommitted and untracked) can reach. The test run narrows only for a Python-only diff, to the changed tests and the test named for each changed module. For the loop while you work, not the gate before a push |
+| `--shard K/N` | Only part K of N of the test files, split by `SHARD_WEIGHTS` in about equal time: CI runs a pull request's tests as `1/2` and `2/2`, in two jobs |
 | `--only NAME…` / `--skip NAME…` | Groups or check ids (`--list` shows both) |
 | `--jobs N` | Run the tests on N pytest workers and the audits N at a time, instead of one per CPU. Cap it when several runs share the machine (#1803) |
 | `--ci` | Stream each check's output under a log group, and run `organize_loc`'s writer as well as its `--check` |
 | `--real-paths` | Use this machine's game paths. By default every check gets CI's dummy `VIC3_*` paths and no `PYTHONPATH`, even on a machine with the game, so the answer is CI's: with a real install some audits read vanilla's files and report differently (#1271, #1349) |
 
-Two checks exist only here, not as scripts of their own: `py311` tokenizes every Python file for f-string syntax
-3.11 rejects and 3.12 accepts (the string's own quote, a backslash, a comment or a line break inside the braces),
-and `line-endings` fails when one of the four CRLF docs has gained LF lines. `effect-count` runs
+Three checks exist only here, not as scripts of their own. `compile311` byte-compiles the tracked Python files with
+`python3.11`, as a pull request's CI runs 3.12 alone: CI's checks job sets 3.11 up beside its own Python, and there a
+missing one fails, while a machine without it skips the check. `py311`, its stand-in there, tokenizes every Python file
+for f-string syntax 3.11 rejects and 3.12 accepts (the string's own quote, a backslash, a comment or a line break
+inside the braces). And `line-endings` fails when one of the four CRLF docs has gained LF lines. `effect-count` runs
 `scripts/analysis/scripted_effect_budget.py --check`: the mod's scripted effects against the largest total measured
 to load (70,000 on vanilla 1.15.3, where nothing hung; 1.15.2 hung at 8,190), a guard against a runaway generator.
 
@@ -330,15 +334,44 @@ a heading match above a body match, and prints a section with `--show N`. It is 
 `scripting_best_practices.md`, whose sections are filed in the order they were learned. It also searches the
 log-triage lessons (`.claude/skills/log-triage/lessons.md`): give it a log line's cpp source or part of its message.
 
+### What CI runs when, and the daily tier
+
+`.github/workflows/ci.yml` (2026-12-04; the owner: "Our tests run a long time - we may want to make some run only once a
+day or something"):
+
+| Event | Python | Jobs | Tests |
+|---|---|---|---|
+| A pull request | 3.12, and 3.11 to byte-compile (`compile311`) | Checks (python, content, audits, docs) and the unit tests in two parts, side by side | The daily tier only where the pull request's diff (`--base HEAD^1`) reaches it |
+| A push to `main`, a run started by hand | 3.11 and 3.12 | Checks and the unit tests, one job each per version | Everything (`--daily`) |
+| The daily run, 10:23 UTC on `main` | 3.11 and 3.12 | The same, and on a failure or a timeout a job that opens the issue "CI: the daily run failed", or comments on the open one | Everything (`--daily`) |
+
+**The daily tier** is `scripts/preflight.py`'s `DAILY_TESTS`: test files, or single tests (`test_x.py::Class::test_y`),
+that are slow and that ordinary pull requests rarely break. Each entry says why and names the paths it reads (`reads`).
+Without `--daily` an entry still runs when the diff against `--base` touches its test file, the module it is named for
+(`test_x.py`: any `x.py`) or a path in `reads`; with no merge base (no `origin/main` fetched) every entry runs. A test
+that guards what the engine accepts in silence and content commonly gets wrong (duplicate keys, BOMs, missing loc,
+scope errors) never belongs there: that is the audits' and the pull request's work. `test_preflight.py` fails on an
+entry whose file, class or test is gone, since `--deselect` ignores an unknown id.
+
+What a pull request can now break without its CI noticing, until the next push to `main` or the daily run: a daily-tier
+test, through a file its `reads` don't name; and what Python 3.11 rejects only at run time (a 3.12-only library call,
+a float that differs in its last place). 3.11's syntax errors fail the pull request's `compile311`. A failure there reads as a failure of `main`,
+not of the pull request that caused it: find the cause in the commits since the last green run.
+
+`--shard K/N` splits the test files with `SHARD_WEIGHTS`, each file's seconds, heaviest first, each to the lighter part
+so far. A file not listed counts `SHARD_DEFAULT_SECONDS`. Only the balance rests on the figures; refresh them from a CI
+log's "slowest 40 files", which `--file-durations=40` prints (a `conftest.py` option: each file's setup, call and
+teardown summed, beside `--durations=25`'s slowest tests).
+
 ### Running the suite
 
 A bare pytest run needs no game install and no environment: `conftest.py` sets dummy `VIC3_*` paths when the machine
 has neither `paths.local.json` nor the variables. `unittest` does not read `conftest.py`.
 
 
-`timeout 1500 .venv/bin/python -m pytest -n auto test_*.py` runs every test file in parallel (pytest-xdist, one worker per CPU).
-CI's "Unit tests" step adds `--dist loadfile`, which runs each file whole, in order, on one worker, and `--durations=25`,
-which lists the slowest tests in the log. Don't use `--dist loadscope` here. It splits a file's classes into batches,
+`timeout 1500 .venv/bin/python -m pytest -n auto test_*.py` runs every test file in parallel (pytest-xdist, one worker per CPU),
+the daily tier included. CI's "Unit tests" step adds `--dist loadfile`, which runs each file whole, in order, on one
+worker, `--durations=25`, which lists the slowest tests in the log, and `--file-durations=40`, the slowest files. Don't use `--dist loadscope` here. It splits a file's classes into batches,
 and pytest runs `tearDownModule` after each batch, so `test_econ_save_series` deleted its temporary directory before
 its later classes ran (five files define `setUpModule` or `tearDownModule`). The tests are plain `unittest` classes, so
 `timeout 3600 python3 -m unittest discover -s . -p 'test_*.py'` runs the same tests one at a time. The two totals differ by about 20:
@@ -368,7 +401,8 @@ workers. `conftest.py` now lets go of it, and `test_conftest.py` holds it to tha
   file's own helpers that build lazily simply build again), and a container filled in place (`cls.rows.append(...)`,
   `_CACHE[key] = ...`) is not undone: assign a new one instead if it is large.
 - **A passed subtest's report becomes one shared stand-in** once every hook has seen it (xdist has sent it on): the
-  summary still counts it, and a failed subtest is kept and shown whole.
+  summary still counts it, and a failed subtest is kept and shown whole. Since a later change the same day a passed
+  unittest subtest makes no report at all (below, "What a passed subtest costs").
 
 What a file builds at import (`LOC = loc()` at module level), every worker pays for, so build it in `setUpClass` or on
 first use instead. A cache in a tool module stays for the whole run, on purpose where many files share it
@@ -381,6 +415,14 @@ adds 0.8 GB while it runs), not growth. To find what grows a worker, log each wo
 in a `pytest_runtest_logfinish` hook and sum each file's growth; `sys.getallocatedblocks()` tells live objects from
 memory the allocator keeps after freeing. `--max-worker-restart` is no remedy: xdist already replaces a crashed worker
 (four per worker by default), the crashed test still fails, and CI lost the whole runner.
+
+**What a passed subtest costs.** pytest 9 makes a full report for every unittest `subTest` that passes; an xdist worker
+serializes it and sends it to the controller, which runs every reporting hook on it and prints a `u`. The suite makes
+about 825,000. `test_journal_map_scales` (291,000 of them) took 69 s of CPU alone and 166 s under xdist (`-n 1`, worker
+and controller together), against 44 and 45 s with no report made for a passed subtest (2026-12-04). So `conftest.py`
+makes none: each process counts its passed subtests, a worker sends its count when it finishes, and the summary's "N
+subtests passed" is what it was. A failed or skipped subtest is reported in full, as before. The progress line no
+longer prints a `u` for each, which also cut CI's log by about 11,000 lines.
 
 ### Timeouts on long commands
 
