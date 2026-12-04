@@ -3803,16 +3803,24 @@ def render_module_triggers() -> list[str]:
 # ---------------------------------------------------------------------------
 # Dismantling (owner, 2026-10-31): a module level taken down, one at a time
 # ---------------------------------------------------------------------------
-# The holder takes down one module level at a world at a time, over
+# The holder takes down one module type at a world at a time, over
 # sr_mod_dismantle_months months (sr_colony_module_values.txt), so a colony
-# can't be stripped bare the moment someone moves on it. The order is the
-# holder's (country variables sr_md_type_<key>, the module's code, and
-# sr_md_left_<key>, the months still to go): the world leaving the holder, or
+# can't be stripped bare the moment someone moves on it. An order takes down
+# MD_STEPS' levels by the click (the owner, 2026-12-04: "more than one module of
+# a type per colony at a time"), all together when the months run out. The order
+# is the holder's (country variables sr_md_type_<key>, the module's code,
+# sr_md_count_<key>, the levels, and sr_md_left_<key>, the months still to go):
+# the world leaving the holder, or
 # its occupation, ends it (sr_site_unmirror_<key>, and the month's check), and a
 # blockade holds it where it is. A founding specialization keeps its first
 # level (the outpost itself, which no module built); a Habitat can't come down
 # while its people need its room, and while one does the colony takes in no
 # more people than the room it will have (sr_site_room_held_<key>).
+
+# The dismantle button's click_modifiers (the owner's stepper rule: a click 1,
+# Shift 10, Ctrl 100), each clamped to the levels that can come down.
+MD_STEPS = (("ondefault", 1), ("onshift", 10), ("onctrl", 100))
+
 
 def md_floor(t: str, site: Site) -> str:
     """The level a dismantle stops at: a specialization's founding level, else 0."""
@@ -3829,7 +3837,9 @@ def render_dismantle_values() -> list[str]:
            "# Per world, any scope:",
            "#   sr_md_floor_<a|b>_<key>      1 for the founding specialization, else 0: a",
            "#                                dismantle never takes the outpost's own level",
-           "#   sr_md_room_less_hab_<key>    its room with one Habitat fewer",
+           "#   sr_md_count_value_<key>      the levels its holder's order takes down: 1 with",
+           "#                                no order (what the button's first click asks)",
+           "#   sr_md_room_less_hab_<key>    its room with that many Habitats fewer",
            "#   sr_site_room_held_<key>      its room, less a Habitat's share while its holder",
            "#                                takes one down: what growth and settlers fill"]
     for site in SITES:
@@ -3837,9 +3847,14 @@ def render_dismantle_values() -> list[str]:
         for slot, option in (("a", 1), ("b", 2)):
             out.append(f"sr_md_floor_{slot}_{k} = {{ value = 0 if = {{ limit = {{ has_global_variable = sr_site_spec_{k} "
                        f"global_var:sr_site_spec_{k} = {option} }} value = 1 }} }}")
-        out += [f"sr_md_room_less_hab_{k} = {{",
+        out += [f"sr_md_count_value_{k} = {{",
+                "\tvalue = 1",
+                f"\tglobal_var:sr_site_holder_{k} ?= {{ if = {{ limit = {{ has_variable = sr_md_count_{k} }} "
+                f"add = var:sr_md_count_{k} subtract = 1 }} }}",
+                "}",
+                f"sr_md_room_less_hab_{k} = {{",
                 f"\tvalue = sr_site_hab_value_{k}",
-                "\tsubtract = 1",
+                f"\tsubtract = sr_md_count_value_{k}",
                 "\tmin = 0",
                 f"\tmultiply = {hab_share_eff(site)}",
                 "\tadd = 1",
@@ -3885,21 +3900,49 @@ def _md_world(shape: str, types: tuple[str, ...]) -> list[str]:
            "\t\t}",
            "\t}",
            "}",
-           "# One level of the ordered type comes down (never below its floor), then the",
+           "# The order's levels of its type come down (never below its floor), then the",
            "# record is cleared and the world's modifiers follow (the sync).",
            f"sr_md_finish{shape} = {{",
            "\tset_variable = { name = sr_md_last_type value = 0 }"]
     for n, t in enumerate(types):
         out += ["\tif = {" if n == 0 else "\telse_if = {",
                 f"\t\tlimit = {{ var:sr_md_type_{k} = {MODULE_CODES[t]} {level_value(t, site)} > {md_floor(t, site)} }}",
-                f"\t\tset_global_variable = {{ name = {md_level_var(t, site)} value = {{ value = {level_value(t, site)} subtract = 1 }} }}",
+                f"\t\tset_global_variable = {{ name = {md_level_var(t, site)} value = {{ value = {level_value(t, site)} "
+                f"subtract = sr_md_count_value_{k} min = {md_floor(t, site)} }} }}",
                 f"\t\tset_variable = {{ name = sr_md_last_type value = {MODULE_CODES[t]} }}",
                 "\t}"]
     out += [f"\t{md_clear_call(k)}",
             f"\t{sync_call(k)}",
-            f"\tdebug_log = \"TE_SR_MODULES {k}: a module level of type [THIS.Var('sr_md_last_type').GetValue|0] "
+            f"\tdebug_log = \"TE_SR_MODULES {k}: module levels of type [THIS.Var('sr_md_last_type').GetValue|0] "
             "dismantled country=[THIS.GetCountry.GetTagName]\"",
             "}"]
+    # The order's levels, clamped when it is given: no more than stand above the
+    # floor, and for a Habitat no more than leave its people room; at least one.
+    out += ["# The order just given at KEY (sr_md_start): its levels clamped to those that",
+            "# can come down, a Habitat's to those its people can spare.",
+            f"sr_md_clamp{shape} = {{",
+            # A button's tooltip walks this with nothing set (the walk writes
+            # nothing), so every read sits behind the record's own guard.
+            "\t# Behind the guard, the button's tooltip walk reads no unset variable.",
+            "\tif = {",
+            f"\t\tlimit = {{ has_variable = sr_md_type_{k} has_variable = sr_md_count_{k} }}"]
+    body = []
+    for n, t in enumerate(types):
+        above = f"{{ value = {level_value(t, site)} subtract = {md_floor(t, site)} }}"
+        body += ["\tif = {" if n == 0 else "\telse_if = {",
+                 f"\t\tlimit = {{ var:sr_md_type_{k} = {MODULE_CODES[t]} var:sr_md_count_{k} > {above} }}",
+                 f"\t\tset_variable = {{ name = sr_md_count_{k} value = {above} }}",
+                 "\t}"]
+    body += ["\tif = {",
+             f"\t\tlimit = {{ var:sr_md_type_{k} = {MODULE_CODES['hab']} }}",
+             "\t\twhile = {",
+             f"\t\t\tlimit = {{ var:sr_md_count_{k} > 1 sr_site_pop_value_{k} > sr_md_room_less_hab_{k} }}",
+             f"\t\t\tchange_variable = {{ name = sr_md_count_{k} subtract = 1 }}",
+             "\t\t}",
+             "\t}",
+             f"\tif = {{ limit = {{ var:sr_md_count_{k} < 1 }} set_variable = {{ name = sr_md_count_{k} value = 1 }} }}"]
+    out += ["\t" + line for line in body]
+    out += ["\t}", "}"]
     return out
 
 
@@ -3909,6 +3952,7 @@ def _md_clear() -> list[str]:
             "sr_md_clear = {",
             f"\tif = {{ limit = {{ has_variable = sr_md_type_{k} }} remove_variable = sr_md_type_{k} }}",
             f"\tif = {{ limit = {{ has_variable = sr_md_left_{k} }} remove_variable = sr_md_left_{k} }}",
+            f"\tif = {{ limit = {{ has_variable = sr_md_count_{k} }} remove_variable = sr_md_count_{k} }}",
             "}"]
 
 
@@ -3933,7 +3977,8 @@ def render_dismantle_effects() -> list[str]:
         out += ["\tif = {" if n == 0 else "\telse_if = {", f"\t\tlimit = {{ scope:site = {site.index} }}"]
         for m, t in enumerate(("a", "b", *generic_types(site))):
             out.append(f"\t\t{'if' if m == 0 else 'else_if'} = {{ limit = {{ scope:op = {MODULE_CODES[t]} }} "
-                       f"sr_md_start = {{ KEY = {site.key} CODE = {MODULE_CODES[t]} }} }}")
+                       f"sr_md_start = {{ KEY = {site.key} CODE = {MODULE_CODES[t]} }} "
+                       f"{_call(f'sr_md_clamp{module_shape(site)}', KEY=site.key)} }}")
         out.append("\t}")
     out += ["}"]
     out += _by_index("sr_md_cancel_from_scope", "scope:site", lambda s: md_clear_call(s.key))
@@ -3983,13 +4028,16 @@ def render_dismantle_triggers() -> list[str]:
 
 def render_dismantle_display() -> list[str]:
     out = ["", "# Dismantling (owner, 2026-10-31), country scope: sr_disp_md_<type>_<key> 1 while",
-           "# we take a level of the type down there; sr_disp_md_left_<key> the months to go."]
+           "# we take levels of the type down there; sr_disp_md_left_<key> the months to go;",
+           "# sr_disp_md_count_<key> the levels (the owner, 2026-12-04)."]
     for site in SITES:
         k = site.key
         for t in ("a", "b", *generic_types(site)):
             out.append(f"sr_disp_md_{t}_{k} = {{ value = 0 if = {{ limit = {{ has_variable = sr_md_type_{k} "
                        f"var:sr_md_type_{k} = {MODULE_CODES[t]} }} value = 1 }} }}")
         out += _opt_var(f"sr_disp_md_left_{k}", f"sr_md_left_{k}", global_=False)
+        out.append(f"sr_disp_md_count_{k} = {{ value = 0 if = {{ limit = {{ has_variable = sr_md_type_{k} }} "
+                   f"value = sr_md_count_value_{k} }} }}")
     return out
 
 
@@ -4950,6 +4998,11 @@ def render_autonomy_display() -> list[str]:
            "#   sr_disp_hold_<fig>_<key>      a hold's figures, ours only: marines, need, loss",
            "#                                 (the world's) a month, months it holds, and 1 while",
            "#                                 it loses nothing (steady)",
+           "#   sr_disp_def_need_<key>        the marines it needs, ours only (the owner, 2026-12-04:",
+           "#                                 beside its status): the battalions a hold of it at the",
+           "#                                 break level takes, whole, and at least",
+           "#                                 sr_garrison_marines_needed while a Garrison order waits",
+           "#   sr_disp_def_need_short_<key>  1 while a garrison or a hold waits on more than stand there",
            "#   sr_disp_free_<key>            1 while it is a free colony",
            "#   sr_disp_free_ties_<key>       our ties with it, whole",
            "#   sr_disp_free_supplied_<key>   1 while we supply it"]
@@ -4973,6 +5026,22 @@ def render_autonomy_display() -> list[str]:
                                    ("loss", f"sr_site_hold_world_loss_{k}"), ("months", f"sr_site_hold_months_{k}"))],
                 f"sr_disp_hold_steady_{k} = {{ value = 0 if = {{ limit = {{ global_var:sr_site_holder_{k} ?= this "
                 f"has_global_variable = sr_site_resisting_{k} sr_site_hold_world_loss_{k} <= 0 }} value = 1 }} }}",
+                f"sr_disp_def_need_{k} = {{",
+                "\tvalue = 0",
+                "\tif = {",
+                f"\t\tlimit = {{ global_var:sr_site_holder_{k} ?= this }}",
+                f"\t\tvalue = sr_site_hold_need_{k}",
+                "\t\tceiling = yes",
+                f"\t\tif = {{ limit = {{ has_global_variable = sr_site_garrison_due_{k} }} min = sr_garrison_marines_needed }}",
+                "\t}",
+                "}",
+                f"sr_disp_def_need_short_{k} = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ global_var:sr_site_holder_{k} ?= this has_global_variable = sr_site_garrison_due_{k} "
+                f"sr_site_shared_marines_{k} < sr_garrison_marines_needed }} value = 1 }}",
+                f"\tif = {{ limit = {{ global_var:sr_site_holder_{k} ?= this has_global_variable = sr_site_resisting_{k} "
+                f"sr_site_hold_marines_{k} < sr_site_hold_need_{k} }} value = 1 }}",
+                "}",
                 f"sr_disp_free_{k} = {{",
                 "\tvalue = 0",
                 f"\tif = {{ limit = {{ has_global_variable = sr_site_free_{k} }} value = 1 }}",
@@ -5719,8 +5788,8 @@ def _switch_row(site: Site) -> list[str]:
 # specializations' full names are the page's; the crews cell in its three colors
 # is the list's.
 _PAGE_ONLY = re.compile(r"mod_\w+_dismantl\w+|mod_\w+_boons|aut_revoke_button|module_(?:draw|resorts|resorts_tooltip)|page_name_[ab]"
-                        r"|aut_held_(?:steady|months)_visible|def_world_people")
-_ROW_ONLY = re.compile(r"settler_crews(?:_exact|_short)?|aut_held_visible")
+                        r"|aut_held_(?:steady|months)_visible|world_people(?:_visible|_tt|_caption)?")
+_ROW_ONLY = re.compile(r"settler_crews(?:_exact|_short)?|aut_held_visible|def_need_visible")
 
 
 def _without(lines: list[str], names: re.Pattern) -> list[str]:
@@ -5827,10 +5896,18 @@ def _colony_blocks(site: Site) -> list[str]:
         # down, its months to go, and the button that starts or stops it.
         out += _override(f"mod_{t}_dismantling", f'visible = "[{_eq(f"sr_disp_md_{t}_{k}", 1)}]"')
         out += _override(f"mod_{t}_dismantling_months", f'raw_text = "[{_sv(f"sr_disp_md_left_{k}")}|0]"')
+        out += _override(f"mod_{t}_dismantling_count", f'raw_text = "[{_sv(f"sr_disp_md_count_{k}")}|0]"')
+        # A click takes one level down, Shift 10, Ctrl 100 (scope:amt; MD_STEPS),
+        # each clamped in the effect; the hover and the gate read the click's.
+        md_op = {amt: site_op.replace(".End", f".AddScope( 'amt', MakeScopeValue( '(CFixedPoint){amt}' ) ).End")
+                 for _, amt in MD_STEPS}
         out += _override(f"mod_{t}_dismantle_button",
-                         f"enabled = \"[GetScriptedGui('sr_colony_dismantle_sgui').IsValid( {site_op} )]\"",
-                         f"onclick = \"[GetScriptedGui('sr_colony_dismantle_sgui').Execute( {site_op} )]\"",
-                         f'tooltip = "{_reasoned("sr_colony_dismantle_sgui", site_op)}"')
+                         f"enabled = \"[GetScriptedGui('sr_colony_dismantle_sgui').IsValid( {md_op[1]} )]\"",
+                         f'tooltip = "{_reasoned("sr_colony_dismantle_sgui", md_op[1])}"',
+                         "click_modifiers = {",
+                         *[f"\t{handler} = \"[GetScriptedGui('sr_colony_dismantle_sgui').Execute( {md_op[amt]} )]\""
+                           for handler, amt in MD_STEPS],
+                         "}")
         if boosted(site, t):
             # Its boons (DISCOVERY_BOONS; the owner, 2026-11-25), on the colony's page:
             # a line under the name for each discovery here whose option boosts it.
@@ -5894,14 +5971,27 @@ def _colony_blocks(site: Site) -> list[str]:
     out += _override("def_integrity", f'raw_text = "#v [{_sv(f"sr_disp_def_integrity_{k}")}|0]%#!"')
     # The marines defending it: on the Moon and Mars, ours at our other colonies there too.
     out += _override("def_marines", f'raw_text = "#v [{_sv(f"sr_site_shared_marines_{k}")}|0]#!"')
-    # On the Moon and Mars, our people on the world beside them, and in the hover the
-    # battalions a hold of them all would need (playtest notes S2).
+    # On the Moon and Mars, the marines' hover adds the battalions a hold of our people
+    # on the world would need (playtest notes S2); the people themselves are the
+    # page's People box (the owner, 2026-12-04: "It should be under People"): Our
+    # Lunar or Martian Population, its caption linking the planetary population
+    # concept, the figure |0 under 1,000 and |K from it.
     if (world := world_of(site)) in SHARED_WORLDS:
         out += _override("def_marines_tt", f'tooltip = "je_space_race_widget_def_marines_tt_{world}"')
-        out += _override("def_world_people", "visible = yes",
+        out += _override("world_people_visible", "visible = yes")
+        out += _override("world_people_tt", f'tooltip = "je_space_race_widget_world_people_tt_{world}"')
+        out += _override("world_people_caption", f'text = "je_space_race_widget_world_people_label_{world}"')
+        out += _override("world_people",
                          f"text = \"[SelectLocalization( LessThan_CFixedPoint( {_sv(f'sr_world_people_{world}')}, "
-                         f"'(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_{world}', "
-                         f"'je_space_race_widget_def_world_people_k_{world}' )]\"")
+                         f"'(CFixedPoint)1000' ), 'je_space_race_widget_world_people_n_{world}', "
+                         f"'je_space_race_widget_world_people_k_{world}' )]\"")
+    # The marines the colony needs, beside its status in the list and in a tile of
+    # its own on the page (the owner, 2026-12-04: "include the marines required for
+    # garrisons next to the status"), red while a garrison or a hold waits on them.
+    need, short = f"sr_disp_def_need_{k}", f"sr_disp_def_need_short_{k}"
+    out += _override("def_need_visible", f'visible = "[{_ge(need, 1)}]"')
+    out += _override("def_need", f'visible = "[{_eq(short, 0)}]"', f'raw_text = "[{_sv(need)}|0]"')
+    out += _override("def_need_short", f'visible = "[{_eq(short, 1)}]"', f'raw_text = "[{_sv(need)}|0]"')
     for code, name in ((0, "calm"), (1, "blockaded"), (2, "assault"), (3, "occupied"), (4, "interdicted")):
         out += _override(f"def_{name}_visible", f'visible = "[{_eq(dstatus, code)}]"')
     out += _override("def_occupier_context",

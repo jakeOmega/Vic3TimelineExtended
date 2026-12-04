@@ -1459,13 +1459,18 @@ ch_apply_hegemon_movement_pressure = {
 				MULT = $MULT$
 			}
 		}
-		# 13 Technocratic. Positivists need the positivism global and the
-		# target's Psychiatry; transhumanists are the late-game successor.
+		# 13 Technocratic. The Technocratic Movement first (movement_technocratic,
+		# which the model's share of world culture makes likely to form:
+		# te_technocratic_movement_values.txt); then the positivists, who need the
+		# positivism global and the target's Psychiatry and form almost only in
+		# Catholic countries; then the transhumanists, the late-game successor.
+		# All three approve of Technocracy (the modernizers, the second fallback
+		# until 2026-12-04, have no stance on it).
 		else_if = {
 			limit = { scope:cultural_hegemon = { var:ch_model = 13 } }
 			ch_apply_primary_or_fallback_movement_pressure = {
-				PRIMARY = movement_positivist
-				FALLBACK_1 = movement_modernizer
+				PRIMARY = movement_technocratic
+				FALLBACK_1 = movement_positivist
 				FALLBACK_2 = movement_transhumanist
 				MODIFIER = $MODIFIER$
 				FALLBACK_MODIFIER = $FALLBACK_MODIFIER$

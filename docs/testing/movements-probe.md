@@ -184,5 +184,6 @@ From `te_mvp_type_code`. Change this table and the script value together.
 | 13 | movement_nihilist | 28 | movement_yugoslav_national | 43 | movement_civil_rights (mod) |
 | 14 | movement_positivist | 29 | movement_dominican_national | 44 | movement_anti_war (mod) |
 | 15 | movement_land_reform | 30 | movement_utilitarian | 45 | movement_transhumanist (mod) |
+|  |  |  |  | 46 | movement_technocratic (mod) |
 
 Code 0 is a type the table does not know: a vanilla type added later, or another mod's type.

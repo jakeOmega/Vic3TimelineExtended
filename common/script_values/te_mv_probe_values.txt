@@ -7,7 +7,7 @@
 te_mv_probe_on = 0
 
 # The movement type as a number, for a debug_log line (no tested accessor prints a type's name). Read in a
-# political movement's scope. 1 to 41 are vanilla 1.15.2's types in the order its files define them, 42 to 45 the
+# political movement's scope. 1 to 41 are vanilla 1.15.2's types in the order its files define them, 42 to 46 the
 # mod's (common/political_movements/new_ideological_movements.txt); 0 is a type this table does not know (a later
 # vanilla type, or another mod's). The same table is in docs/testing/movements-probe.md: change both together.
 te_mvp_type_code = {
@@ -57,4 +57,5 @@ te_mvp_type_code = {
 	else_if = { limit = { is_political_movement_type = movement_civil_rights } value = 43 }
 	else_if = { limit = { is_political_movement_type = movement_anti_war } value = 44 }
 	else_if = { limit = { is_political_movement_type = movement_transhumanist } value = 45 }
+	else_if = { limit = { is_political_movement_type = movement_technocratic } value = 46 }
 }

@@ -300,9 +300,13 @@ TERMS = {
     # define intermediate concepts, usually"): the share of a building type's levels the cartels hold, by strength,
     # which the company throughput bonus times makes the cut; it states no figure of its own
     "cartel_control": (None, ()),
+    # P1 of the 2026-12-03 play-test notes and issue #2289: Hold, the levels a firm counts in its market, a concept of
+    # its own since Market Power's rule and Hold's together came to more than 500 characters; it states no figure
+    "hold": (None, ()),
 }
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
-              "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control"}
+              "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
+              "hold": "Hold"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 TERM_FIGURES = {"strength": {"50", "0"}}
@@ -531,7 +535,7 @@ TERM_SURFACES = {
     "te_pa_aw_funds": ("funds",),
     "te_pa_row_conn": ("connections",),
     "te_pa_row_stand": ("standing",),
-    "te_pa_aw_l_hold": ("market_power",),
+    "te_pa_aw_l_hold": ("hold",),
     "te_pa_aw_l_reach": ("market_power",),
     "te_pa_aw_l_bd_funds": ("funds",),
     "te_pa_aw_l_bd_power": ("market_power",),

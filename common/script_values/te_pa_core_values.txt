@@ -321,11 +321,12 @@ te_pa_share_value = {
 # Market Power (second pass, docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md §§ 6.2, 6.4):
 # Power = Hold x Reach, each 0 to 1 (shown as 0 to 100), read at the turn (te_pa_read_power, te_pa_core_effects.txt).
 # Hold is its share of what its market consumes: its owned levels of its building types, from its headquarters (the
-# levels ladder when none is found), over every level of those types in its market, times one minus the market's
-# imports over its consumption of its main output. Reach is its freedom from the world price, the largest of three:
-# the tariff on its good, its market's share of the world's production of it, and its relative export advantage in
-# it. It replaces the share wherever the share stood for power over a market: Dominance's pressure, the cartel's
-# line, end and cap, the threshold notice, the AI government's target test, the ladder's strength and the antitrust
+# levels ladder when none is found), each type's held to the market's levels of it and shared out among the country's
+# firms that run it (P1 of the 2026-12-03 play-test notes), over every level of those types in its market, times one
+# minus the market's imports over its consumption of its main output. Reach is its freedom from the world price, the
+# largest of three: the tariff on its good, its market's share of the world's production of it, and its relative
+# export advantage in it. It replaces the share wherever the share stood for power over a market: Dominance's
+# pressure, the cartel's line, end and cap, the threshold notice, the AI government's target test, the ladder's strength and the antitrust
 # laws' big and small firm. The firm's weight in the economy (te_pa_funds_level_share) is another reading.
 # ---------------------------------------------------------------------------
 
@@ -356,13 +357,30 @@ te_pa_v_reach_world = { value = 0 if = { limit = { has_variable = te_pa_reach_wo
 te_pa_v_reach_adv = { value = 0 if = { limit = { has_variable = te_pa_reach_adv } value = var:te_pa_reach_adv } }
 te_pa_v_own_levels = { value = 0 if = { limit = { has_variable = te_pa_own_levels } value = var:te_pa_own_levels } }
 te_pa_v_mkt_levels = { value = 0 if = { limit = { has_variable = te_pa_mkt_levels } value = var:te_pa_mkt_levels } }
+# The levels Hold counts (P1 of the 2026-12-03 play-test notes); a firm before its first turn on that build reads its
+# owned levels held to its market's, as Hold's ratio, held to 1, read them then.
+te_pa_v_held_levels = {
+	value = te_pa_v_own_levels
+	if = { limit = { has_variable = te_pa_mkt_levels } max = var:te_pa_mkt_levels }
+	if = { limit = { has_variable = te_pa_held_levels } value = var:te_pa_held_levels }
+}
+# Company scope, te_pa_hold_type: a building type's levels its country's investors own (var:te_pa_hw) below this are
+# fewer than its headquarters owns of the type (var:te_pa_ho), half a level allowed for rounding: the hold_in_market
+# self-check's inv_short.
+te_pa_hold_inv_line = { value = var:te_pa_ho subtract = 0.5 }
+# Company scope, te_pa_hold_type: a country's sum on a type (var:te_pa_hsum) past this is far enough over the market's
+# levels (var:te_pa_hm) that a count shared out must fall: power_parts' share_flat.
+te_pa_hold_share_line = { value = var:te_pa_hm multiply = 1.01 add = 1 }
 te_pa_v_imp_share = { value = 0 if = { limit = { has_variable = te_pa_imp_share } value = var:te_pa_imp_share } }
 te_pa_v_reach_local = { value = 0 if = { limit = { has_variable = te_pa_reach_local } value = var:te_pa_reach_local } }
 
-# Company scope. Hold's first factor: its owned levels over its market's levels of its building types, at most 1 (the
-# ladder, its fallback, counts levels abroad and in extension types, so it can pass the market's).
+# Company scope. Hold's first factor: the levels it holds over its market's levels of its building types, at most 1.
+# The levels it holds (te_pa_held_levels, the turn's te_pa_hold_type: P1 of the 2026-12-03 play-test notes) are, type by
+# type, its owned levels held to the market's levels of the type and shared out where the country's firms that run it
+# own more of it between them than the market holds, so they never pass the market's levels; without a headquarters,
+# the ladder held to them.
 te_pa_hold_own_ratio = {
-	value = te_pa_v_own_levels
+	value = te_pa_v_held_levels
 	divide = { value = te_pa_v_mkt_levels min = 1 }
 	min = 0
 	max = 1

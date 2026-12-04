@@ -83,7 +83,7 @@ building:
 | 0.05 | Trade Centers, Arts Academies, State Youth Centers, Software Industries, the tech metals mines (lithium, nickel and cobalt, rare earths, platinum group metals), every other mine once it runs a mechanized pump; Railways, Ports and Power Plants on their early methods |
 | 0.1 | Factories of every kind, military industry, synthetic and biotechnology plants, Shipyards, Skyscrapers, Tourism Industries, Public Housing; Railways, Ports and Power Plants on their middle methods |
 | 0.15 | Highways, Airports, Network Infrastructure, Hydro Plants, Renewable Energy Plants, Grid Transfer Stations, HVDC Undersea Interconnectors, Oil Rigs; Railways and Ports on their latest methods |
-| 0.2 | Nuclear Plants, Fusion Plants, Deep-Sea Mines, Extraplanetary Bases, Resort Colonies |
+| 0.2 | Nuclear Plants, Fusion Plants, Deep-Sea Mines, Extraplanetary Mines, Resort Colonies |
 
 Railways, Ports and Power Plants pay by the method they run, because a level on
 an early method carries a fraction of the traffic or power of a level on a late
@@ -667,7 +667,7 @@ from what the firm faces:
 | A Protected Market | Its output selling below its base price while your market imports it, or no tariff on that import |
 | Security of Its Assets Abroad | Trouble at its concessions abroad, the most troubled one's, weighed by its strength |
 | A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it and that someone in your government backs, or your tariffs: none on its output while your market imports it, or one on an input it buys |
-| Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; nothing under Command Economy or Cooperative Ownership |
+| Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; while it holds a cartel, less as the cartel nears its ceiling, and nothing at the ceiling, so a firm whose cartel is full turns to its other goals; nothing under Command Economy or Cooperative Ownership |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, a law that would end private ownership, or Managed Fossil Phaseout for a coal or oil firm |
@@ -713,7 +713,12 @@ an exposure costs it 15.
 Market Power, from 0 to 100, is how far a firm can set its own prices: its hold
 on your market times its reach. Hold is its share of what your market consumes
 of its good, the levels of its building types it owns over all such levels in
-your market, less what the market imports. Reach is its freedom from the world
+your market, less what the market imports. A firm counts only its levels inside
+your market: no game figure says where a firm's levels stand, so its levels of
+each building type are split in and out of the market as your country's
+investors' levels of that type are. It never counts more of a type than your
+market has, and when your firms together own more of a type than your market
+has, each firm's count of it is cut in proportion. Reach is its freedom from the world
 price, the largest of three: the import tariff on its good (a third a level,
 and all of it under a closed trade policy), the square root of your market's
 share of the world's production of the good (a hundredth reads a tenth, a
@@ -844,7 +849,7 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 
 | Holding | Its ceiling |
 |---|---|
-| Cartel | Its Market Power, whatever your posture; under Regulated Utilities no more than 40 outside infrastructure and power, lifted toward 80 by a captured regulator |
+| Cartel | Its Market Power, whatever your posture; under Regulated Utilities no more than 40 outside infrastructure and power, lifted toward 80 by a captured regulator; 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
 | Captured Regulator | 20 higher under Contracted Administration or the Spoils System, and higher with the firm's Connections |
 | Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
@@ -942,8 +947,9 @@ is proof. The antitrust law decides:
 An unproven cartel reads "Unproven" on its card and at the head of its firm's
 page. Until proof is found you can't sue it or levy its rents, and Bring Suits
 passes it by. Each year proof may turn up, at a chance of about 10% that
-Protected Speech, Law Enforcement and Home Affairs funding and independent
-courts raise, Outlawed Dissent and Censorship lower, an Inquiry raises by 30
+Protected Speech, Law Enforcement, Home Affairs and Ministry of Intelligence and
+Security funding and independent courts raise, Outlawed Dissent, Censorship,
+Moderate Data Privacy and Strong Privacy Rights lower, an Inquiry raises by 30
 points, and firms that buy its good raise by paying for it. When it does, the
 ledger says so, and the firm loses 15 Standing and its foundation 20 strength.
 A cartel your law allows is proven, and stays proven when a new law makes it
@@ -954,7 +960,9 @@ A cartel firm under a law with a regulator to capture (Antitrust Enforcement,
 Regulated Utilities, Dirigiste Policy) captures the regulator for 5
 Connections, then buys and keeps its strength with Connections. The captured
 regulator cuts the chance of finding proof against the cartel by its strength in
-percent; it is secret, and is exposed much the same way. While you enact a law that would
+percent; it is secret, and is exposed much the same way, more often under
+Freedom of Information (5 points) and Open Government (10), less often under
+State Secrets (10). While you enact a law that would
 outlaw its cartel, the firm spends 20 Connections a year to give the enactment
 a setback, never the setback that would make it fail.
 

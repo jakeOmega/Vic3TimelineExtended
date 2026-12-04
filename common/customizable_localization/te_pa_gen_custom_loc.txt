@@ -5790,6 +5790,10 @@ te_pa_row_camp_mv = {
 		localization_key = movement_yugoslav_national
 	}
 	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 46 }
+		localization_key = movement_technocratic
+	}
+	text = {
 		localization_key = te_pa_mv_unknown
 	}
 }
@@ -5977,6 +5981,10 @@ te_pa_ledger_mv = {
 	text = {
 		trigger = { var:te_pa_l_mv ?= 45 }
 		localization_key = movement_yugoslav_national
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 46 }
+		localization_key = movement_technocratic
 	}
 	text = {
 		localization_key = te_pa_mv_unknown
@@ -6168,6 +6176,10 @@ te_pa_pt_mv_name = {
 		localization_key = movement_yugoslav_national
 	}
 	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 46 }
+		localization_key = movement_technocratic
+	}
+	text = {
 		localization_key = te_pa_mv_unknown
 	}
 }
@@ -6355,6 +6367,10 @@ te_pa_pv_mv_name = {
 	text = {
 		trigger = { var:te_pa_pv_mv ?= 45 }
 		localization_key = movement_yugoslav_national
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 46 }
+		localization_key = movement_technocratic
 	}
 	text = {
 		localization_key = te_pa_mv_unknown
