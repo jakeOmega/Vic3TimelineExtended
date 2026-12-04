@@ -93,13 +93,13 @@ Manufacturing, Electric Vehicles, Internet of Things, Reusable Rocketry,
 Hypersonic Weapons, Cyber Warfare, Universal Basic Income and Mental Health
 Awareness. Cislunar Infrastructure opens the Space Program's Solar Colonization
 method, and with it colonies on the Moon after a Moon Landing, and In-Situ
-Resource Utilization the Extraplanetary Base. Carbon Capture and Storage
+Resource Utilization the Extraplanetary Mine. Carbon Capture and Storage
 unlocks the Carbon Conversion Works, whose Direct Air Capture takes CO₂ out of
 the atmosphere.
 
 Era 11 is the near future. Modern Material Science unlocks the Advanced Material
 Fabricator, Abyssal Plain Mining the Deep-Sea Mine, Asteroid Mining the
-Extraplanetary Base's Asteroid Mine method, Fusion Power the Fusion Plant, and
+Extraplanetary Mine's Asteroid Mine method, Fusion Power the Fusion Plant, and
 Advanced Fission a second, more productive base method for the Nuclear Plant.
 Genetic Engineering unlocks the Integrated Biorefinery and the Carbon
 Conversion Works' Synthetic Coal method, Lab-Grown Food the Cultured Meat Plant
@@ -257,7 +257,7 @@ renames eleven base-game goods to fit a longer timeline.
 | Advanced Materials | Industrial | Advanced Material Fabricator, Nanofabrication Center | Late-game production methods and megaproject construction; base price 4,000, the most expensive good in the game |
 | Construction Services | Industrial | Construction Sector | The construction market ([Economy and construction](03-economy.md)) |
 | Tourism | Luxury | Tourism Industry, National Park and others | The pops' Tourism need |
-| Tech-Critical Metals | Industrial | Lithium, Rare Earth Metals, Platinum Group Metals and Nickel and Cobalt Mines, and some from Graphite, Specialty Alloy Metal and Manganese Mines ([New mines and extraction](#new-mines-and-extraction)); also the Deep-Sea Mine and Extraplanetary Base | Electronics, robotics, modern power plants and other high-tech production methods |
+| Tech-Critical Metals | Industrial | Lithium, Rare Earth Metals, Platinum Group Metals and Nickel and Cobalt Mines, and some from Graphite, Specialty Alloy Metal and Manganese Mines ([New mines and extraction](#new-mines-and-extraction)); also the Deep-Sea Mine and Extraplanetary Mine | Electronics, robotics, modern power plants and other high-tech production methods |
 | Motor Ships | Industrial | Shipyards, from Advanced Submarine Technology | Later production methods for ports, fishing wharves and whaling stations, and the Deep-Sea Mine's tenders; the pops' Leisure need, as Steamers |
 | Magnetic Drive Ships | Industrial | Shipyards, from Modern Material Science | The last tier of the same production methods; the Leisure need too |
 | Grid Power | Industrial | Grid Transfer Stations, from a state's spare Electricity | Grid Transfer Stations, which turn it back into Electricity in short states of the same power grid ([Economy and construction](03-economy.md#power-grids)) |
@@ -334,8 +334,8 @@ existing mine costs about £260,000 a level in
 [retooling](03-economy.md#construction-maintenance-and-retooling), around 5
 years of that saving, so the switch pays back sooner while Motor Ships are
 expensive. The
-Extraplanetary Base (In-Situ Resource Utilization) costs 20,000 construction per
-level. Its staff is the same at any size: a large base needs no more workers
+Extraplanetary Mine (In-Situ Resource Utilization) costs 20,000 construction per
+level. Its staff is the same at any size: a large mine needs no more workers
 than a small one. It starts on Regolith Processing, at a thin margin: about £1,600 a
 level a week at base prices. Asteroid Mining brings the Asteroid Mine method,
 and Space Colonization the larger Mining Colony. Every mining method makes the
@@ -349,7 +349,7 @@ against a Mining Colony, a level uses a third less Launch Capacity and mines a
 quarter more of each good. With
 the Space Race rule on Simple Colonies or Full Colonies its levels need room,
 from the near-Earth asteroids (with Asteroid Mining) and your colonies, and work at −75% past it (see
-[Extraplanetary Base room](16-space.md#extraplanetary-base-room)).
+[Extraplanetary Mine room](16-space.md#extraplanetary-mine-room)).
 Space Colonization also brings the Resort Colony, a building of its own whose
 Luxury Resorts make Art and Entertainment and Tourism, about £132,000 a level a week at base
 prices. Its levels need room of their own, in Earth orbit and at your colonies,
@@ -358,10 +358,10 @@ and the Moon's landing sites and the wonders of Mars draw the most guests (see
 
 The Deep-Sea Mine mines mostly Structural and Conductive Metals, as the seabed's
 nodules are mostly manganese, nickel and copper, with a little of the
-Tech-Critical Metals an Extraplanetary Base makes far more of. It costs 5,000
-construction per level, a quarter of the Extraplanetary Base's, and at base
+Tech-Critical Metals an Extraplanetary Mine makes far more of. It costs 5,000
+construction per level, a quarter of the Extraplanetary Mine's, and at base
 prices earns more per level: about twice as much in era 11, and still more than
-a Mining Colony after Advanced Nanofabrication. Most of an Extraplanetary Base's running cost is Launch
+a Mining Colony after Advanced Nanofabrication. Most of an Extraplanetary Mine's running cost is Launch
 Capacity, and two late production method groups each cut that bill by 30%:
 Transport in Space, whose Fusion Tugs need Compact Fusion Reactors (era 12), and
 Launch to Orbit, whose Tethered Launch needs the Space Elevator technology (era

@@ -2349,6 +2349,74 @@ sr_space_command_dismantled_notice = {
 	color = bad
 }
 
+# A fleet of ours has reached its destination (the owner, 2026-12-04: "Notification
+# when fleets arrive somewhere?"). One a location, so the text names the place
+# without reading a variable later: sr_fl_arrival_notice (sr_fleet_effects.txt),
+# from the landing itself, for a player's fleets.
+sr_fleet_arrived_earth_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_inner_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_mars_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_asteroids_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_jupiter_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_saturn_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_uranus_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_neptune_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+sr_fleet_arrived_kuiper_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	group = "te_space_fleet_notification_group"
+	color = neutral
+}
+
 # ---- UN redesign phase 2 (un_ladder_effects.txt) ----
 # A charter reform may now be tabled (to member major and great powers).
 un_charter_reform_ripe_notice = {

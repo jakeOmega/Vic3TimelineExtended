@@ -7080,7 +7080,8 @@ sr_disp_terra_years_moon = {
 }
 
 # Dismantling (owner, 2026-10-31), country scope: sr_disp_md_<type>_<key> 1 while
-# we take a level of the type down there; sr_disp_md_left_<key> the months to go.
+# we take levels of the type down there; sr_disp_md_left_<key> the months to go;
+# sr_disp_md_count_<key> the levels (the owner, 2026-12-04).
 sr_disp_md_a_valles_marineris = { value = 0 if = { limit = { has_variable = sr_md_type_valles_marineris var:sr_md_type_valles_marineris = 1 } value = 1 } }
 sr_disp_md_b_valles_marineris = { value = 0 if = { limit = { has_variable = sr_md_type_valles_marineris var:sr_md_type_valles_marineris = 2 } value = 1 } }
 sr_disp_md_hab_valles_marineris = { value = 0 if = { limit = { has_variable = sr_md_type_valles_marineris var:sr_md_type_valles_marineris = 3 } value = 1 } }
@@ -7101,6 +7102,7 @@ sr_disp_md_left_valles_marineris = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_valles_marineris } value = var:sr_md_left_valles_marineris }
 }
+sr_disp_md_count_valles_marineris = { value = 0 if = { limit = { has_variable = sr_md_type_valles_marineris } value = sr_md_count_value_valles_marineris } }
 sr_disp_md_a_olympus_mons = { value = 0 if = { limit = { has_variable = sr_md_type_olympus_mons var:sr_md_type_olympus_mons = 1 } value = 1 } }
 sr_disp_md_b_olympus_mons = { value = 0 if = { limit = { has_variable = sr_md_type_olympus_mons var:sr_md_type_olympus_mons = 2 } value = 1 } }
 sr_disp_md_hab_olympus_mons = { value = 0 if = { limit = { has_variable = sr_md_type_olympus_mons var:sr_md_type_olympus_mons = 3 } value = 1 } }
@@ -7121,6 +7123,7 @@ sr_disp_md_left_olympus_mons = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_olympus_mons } value = var:sr_md_left_olympus_mons }
 }
+sr_disp_md_count_olympus_mons = { value = 0 if = { limit = { has_variable = sr_md_type_olympus_mons } value = sr_md_count_value_olympus_mons } }
 sr_disp_md_a_hellas_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_hellas_planitia var:sr_md_type_hellas_planitia = 1 } value = 1 } }
 sr_disp_md_b_hellas_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_hellas_planitia var:sr_md_type_hellas_planitia = 2 } value = 1 } }
 sr_disp_md_hab_hellas_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_hellas_planitia var:sr_md_type_hellas_planitia = 3 } value = 1 } }
@@ -7141,6 +7144,7 @@ sr_disp_md_left_hellas_planitia = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_hellas_planitia } value = var:sr_md_left_hellas_planitia }
 }
+sr_disp_md_count_hellas_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_hellas_planitia } value = sr_md_count_value_hellas_planitia } }
 sr_disp_md_a_utopia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_utopia_planitia var:sr_md_type_utopia_planitia = 1 } value = 1 } }
 sr_disp_md_b_utopia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_utopia_planitia var:sr_md_type_utopia_planitia = 2 } value = 1 } }
 sr_disp_md_hab_utopia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_utopia_planitia var:sr_md_type_utopia_planitia = 3 } value = 1 } }
@@ -7161,6 +7165,7 @@ sr_disp_md_left_utopia_planitia = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_utopia_planitia } value = var:sr_md_left_utopia_planitia }
 }
+sr_disp_md_count_utopia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_utopia_planitia } value = sr_md_count_value_utopia_planitia } }
 sr_disp_md_a_arcadia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_arcadia_planitia var:sr_md_type_arcadia_planitia = 1 } value = 1 } }
 sr_disp_md_b_arcadia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_arcadia_planitia var:sr_md_type_arcadia_planitia = 2 } value = 1 } }
 sr_disp_md_hab_arcadia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_arcadia_planitia var:sr_md_type_arcadia_planitia = 3 } value = 1 } }
@@ -7181,6 +7186,7 @@ sr_disp_md_left_arcadia_planitia = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_arcadia_planitia } value = var:sr_md_left_arcadia_planitia }
 }
+sr_disp_md_count_arcadia_planitia = { value = 0 if = { limit = { has_variable = sr_md_type_arcadia_planitia } value = sr_md_count_value_arcadia_planitia } }
 sr_disp_md_a_ceres = { value = 0 if = { limit = { has_variable = sr_md_type_ceres var:sr_md_type_ceres = 1 } value = 1 } }
 sr_disp_md_b_ceres = { value = 0 if = { limit = { has_variable = sr_md_type_ceres var:sr_md_type_ceres = 2 } value = 1 } }
 sr_disp_md_hab_ceres = { value = 0 if = { limit = { has_variable = sr_md_type_ceres var:sr_md_type_ceres = 3 } value = 1 } }
@@ -7200,6 +7206,7 @@ sr_disp_md_left_ceres = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_ceres } value = var:sr_md_left_ceres }
 }
+sr_disp_md_count_ceres = { value = 0 if = { limit = { has_variable = sr_md_type_ceres } value = sr_md_count_value_ceres } }
 sr_disp_md_a_vesta = { value = 0 if = { limit = { has_variable = sr_md_type_vesta var:sr_md_type_vesta = 1 } value = 1 } }
 sr_disp_md_b_vesta = { value = 0 if = { limit = { has_variable = sr_md_type_vesta var:sr_md_type_vesta = 2 } value = 1 } }
 sr_disp_md_hab_vesta = { value = 0 if = { limit = { has_variable = sr_md_type_vesta var:sr_md_type_vesta = 3 } value = 1 } }
@@ -7219,6 +7226,7 @@ sr_disp_md_left_vesta = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_vesta } value = var:sr_md_left_vesta }
 }
+sr_disp_md_count_vesta = { value = 0 if = { limit = { has_variable = sr_md_type_vesta } value = sr_md_count_value_vesta } }
 sr_disp_md_a_psyche = { value = 0 if = { limit = { has_variable = sr_md_type_psyche var:sr_md_type_psyche = 1 } value = 1 } }
 sr_disp_md_b_psyche = { value = 0 if = { limit = { has_variable = sr_md_type_psyche var:sr_md_type_psyche = 2 } value = 1 } }
 sr_disp_md_hab_psyche = { value = 0 if = { limit = { has_variable = sr_md_type_psyche var:sr_md_type_psyche = 3 } value = 1 } }
@@ -7238,6 +7246,7 @@ sr_disp_md_left_psyche = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_psyche } value = var:sr_md_left_psyche }
 }
+sr_disp_md_count_psyche = { value = 0 if = { limit = { has_variable = sr_md_type_psyche } value = sr_md_count_value_psyche } }
 sr_disp_md_a_pallas = { value = 0 if = { limit = { has_variable = sr_md_type_pallas var:sr_md_type_pallas = 1 } value = 1 } }
 sr_disp_md_b_pallas = { value = 0 if = { limit = { has_variable = sr_md_type_pallas var:sr_md_type_pallas = 2 } value = 1 } }
 sr_disp_md_hab_pallas = { value = 0 if = { limit = { has_variable = sr_md_type_pallas var:sr_md_type_pallas = 3 } value = 1 } }
@@ -7257,6 +7266,7 @@ sr_disp_md_left_pallas = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_pallas } value = var:sr_md_left_pallas }
 }
+sr_disp_md_count_pallas = { value = 0 if = { limit = { has_variable = sr_md_type_pallas } value = sr_md_count_value_pallas } }
 sr_disp_md_a_hygiea = { value = 0 if = { limit = { has_variable = sr_md_type_hygiea var:sr_md_type_hygiea = 1 } value = 1 } }
 sr_disp_md_b_hygiea = { value = 0 if = { limit = { has_variable = sr_md_type_hygiea var:sr_md_type_hygiea = 2 } value = 1 } }
 sr_disp_md_hab_hygiea = { value = 0 if = { limit = { has_variable = sr_md_type_hygiea var:sr_md_type_hygiea = 3 } value = 1 } }
@@ -7276,6 +7286,7 @@ sr_disp_md_left_hygiea = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_hygiea } value = var:sr_md_left_hygiea }
 }
+sr_disp_md_count_hygiea = { value = 0 if = { limit = { has_variable = sr_md_type_hygiea } value = sr_md_count_value_hygiea } }
 sr_disp_md_a_io = { value = 0 if = { limit = { has_variable = sr_md_type_io var:sr_md_type_io = 1 } value = 1 } }
 sr_disp_md_b_io = { value = 0 if = { limit = { has_variable = sr_md_type_io var:sr_md_type_io = 2 } value = 1 } }
 sr_disp_md_hab_io = { value = 0 if = { limit = { has_variable = sr_md_type_io var:sr_md_type_io = 3 } value = 1 } }
@@ -7295,6 +7306,7 @@ sr_disp_md_left_io = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_io } value = var:sr_md_left_io }
 }
+sr_disp_md_count_io = { value = 0 if = { limit = { has_variable = sr_md_type_io } value = sr_md_count_value_io } }
 sr_disp_md_a_europa = { value = 0 if = { limit = { has_variable = sr_md_type_europa var:sr_md_type_europa = 1 } value = 1 } }
 sr_disp_md_b_europa = { value = 0 if = { limit = { has_variable = sr_md_type_europa var:sr_md_type_europa = 2 } value = 1 } }
 sr_disp_md_hab_europa = { value = 0 if = { limit = { has_variable = sr_md_type_europa var:sr_md_type_europa = 3 } value = 1 } }
@@ -7315,6 +7327,7 @@ sr_disp_md_left_europa = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_europa } value = var:sr_md_left_europa }
 }
+sr_disp_md_count_europa = { value = 0 if = { limit = { has_variable = sr_md_type_europa } value = sr_md_count_value_europa } }
 sr_disp_md_a_ganymede = { value = 0 if = { limit = { has_variable = sr_md_type_ganymede var:sr_md_type_ganymede = 1 } value = 1 } }
 sr_disp_md_b_ganymede = { value = 0 if = { limit = { has_variable = sr_md_type_ganymede var:sr_md_type_ganymede = 2 } value = 1 } }
 sr_disp_md_hab_ganymede = { value = 0 if = { limit = { has_variable = sr_md_type_ganymede var:sr_md_type_ganymede = 3 } value = 1 } }
@@ -7335,6 +7348,7 @@ sr_disp_md_left_ganymede = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_ganymede } value = var:sr_md_left_ganymede }
 }
+sr_disp_md_count_ganymede = { value = 0 if = { limit = { has_variable = sr_md_type_ganymede } value = sr_md_count_value_ganymede } }
 sr_disp_md_a_callisto = { value = 0 if = { limit = { has_variable = sr_md_type_callisto var:sr_md_type_callisto = 1 } value = 1 } }
 sr_disp_md_b_callisto = { value = 0 if = { limit = { has_variable = sr_md_type_callisto var:sr_md_type_callisto = 2 } value = 1 } }
 sr_disp_md_hab_callisto = { value = 0 if = { limit = { has_variable = sr_md_type_callisto var:sr_md_type_callisto = 3 } value = 1 } }
@@ -7355,6 +7369,7 @@ sr_disp_md_left_callisto = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_callisto } value = var:sr_md_left_callisto }
 }
+sr_disp_md_count_callisto = { value = 0 if = { limit = { has_variable = sr_md_type_callisto } value = sr_md_count_value_callisto } }
 sr_disp_md_a_himalia = { value = 0 if = { limit = { has_variable = sr_md_type_himalia var:sr_md_type_himalia = 1 } value = 1 } }
 sr_disp_md_b_himalia = { value = 0 if = { limit = { has_variable = sr_md_type_himalia var:sr_md_type_himalia = 2 } value = 1 } }
 sr_disp_md_hab_himalia = { value = 0 if = { limit = { has_variable = sr_md_type_himalia var:sr_md_type_himalia = 3 } value = 1 } }
@@ -7374,6 +7389,7 @@ sr_disp_md_left_himalia = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_himalia } value = var:sr_md_left_himalia }
 }
+sr_disp_md_count_himalia = { value = 0 if = { limit = { has_variable = sr_md_type_himalia } value = sr_md_count_value_himalia } }
 sr_disp_md_a_amalthea = { value = 0 if = { limit = { has_variable = sr_md_type_amalthea var:sr_md_type_amalthea = 1 } value = 1 } }
 sr_disp_md_b_amalthea = { value = 0 if = { limit = { has_variable = sr_md_type_amalthea var:sr_md_type_amalthea = 2 } value = 1 } }
 sr_disp_md_hab_amalthea = { value = 0 if = { limit = { has_variable = sr_md_type_amalthea var:sr_md_type_amalthea = 3 } value = 1 } }
@@ -7393,6 +7409,7 @@ sr_disp_md_left_amalthea = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_amalthea } value = var:sr_md_left_amalthea }
 }
+sr_disp_md_count_amalthea = { value = 0 if = { limit = { has_variable = sr_md_type_amalthea } value = sr_md_count_value_amalthea } }
 sr_disp_md_a_venus = { value = 0 if = { limit = { has_variable = sr_md_type_venus var:sr_md_type_venus = 1 } value = 1 } }
 sr_disp_md_b_venus = { value = 0 if = { limit = { has_variable = sr_md_type_venus var:sr_md_type_venus = 2 } value = 1 } }
 sr_disp_md_hab_venus = { value = 0 if = { limit = { has_variable = sr_md_type_venus var:sr_md_type_venus = 3 } value = 1 } }
@@ -7413,6 +7430,7 @@ sr_disp_md_left_venus = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_venus } value = var:sr_md_left_venus }
 }
+sr_disp_md_count_venus = { value = 0 if = { limit = { has_variable = sr_md_type_venus } value = sr_md_count_value_venus } }
 sr_disp_md_a_mercury = { value = 0 if = { limit = { has_variable = sr_md_type_mercury var:sr_md_type_mercury = 1 } value = 1 } }
 sr_disp_md_b_mercury = { value = 0 if = { limit = { has_variable = sr_md_type_mercury var:sr_md_type_mercury = 2 } value = 1 } }
 sr_disp_md_hab_mercury = { value = 0 if = { limit = { has_variable = sr_md_type_mercury var:sr_md_type_mercury = 3 } value = 1 } }
@@ -7433,6 +7451,7 @@ sr_disp_md_left_mercury = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_mercury } value = var:sr_md_left_mercury }
 }
+sr_disp_md_count_mercury = { value = 0 if = { limit = { has_variable = sr_md_type_mercury } value = sr_md_count_value_mercury } }
 sr_disp_md_a_titan = { value = 0 if = { limit = { has_variable = sr_md_type_titan var:sr_md_type_titan = 1 } value = 1 } }
 sr_disp_md_b_titan = { value = 0 if = { limit = { has_variable = sr_md_type_titan var:sr_md_type_titan = 2 } value = 1 } }
 sr_disp_md_hab_titan = { value = 0 if = { limit = { has_variable = sr_md_type_titan var:sr_md_type_titan = 3 } value = 1 } }
@@ -7453,6 +7472,7 @@ sr_disp_md_left_titan = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_titan } value = var:sr_md_left_titan }
 }
+sr_disp_md_count_titan = { value = 0 if = { limit = { has_variable = sr_md_type_titan } value = sr_md_count_value_titan } }
 sr_disp_md_a_enceladus = { value = 0 if = { limit = { has_variable = sr_md_type_enceladus var:sr_md_type_enceladus = 1 } value = 1 } }
 sr_disp_md_b_enceladus = { value = 0 if = { limit = { has_variable = sr_md_type_enceladus var:sr_md_type_enceladus = 2 } value = 1 } }
 sr_disp_md_hab_enceladus = { value = 0 if = { limit = { has_variable = sr_md_type_enceladus var:sr_md_type_enceladus = 3 } value = 1 } }
@@ -7472,6 +7492,7 @@ sr_disp_md_left_enceladus = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_enceladus } value = var:sr_md_left_enceladus }
 }
+sr_disp_md_count_enceladus = { value = 0 if = { limit = { has_variable = sr_md_type_enceladus } value = sr_md_count_value_enceladus } }
 sr_disp_md_a_rhea = { value = 0 if = { limit = { has_variable = sr_md_type_rhea var:sr_md_type_rhea = 1 } value = 1 } }
 sr_disp_md_b_rhea = { value = 0 if = { limit = { has_variable = sr_md_type_rhea var:sr_md_type_rhea = 2 } value = 1 } }
 sr_disp_md_hab_rhea = { value = 0 if = { limit = { has_variable = sr_md_type_rhea var:sr_md_type_rhea = 3 } value = 1 } }
@@ -7491,6 +7512,7 @@ sr_disp_md_left_rhea = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_rhea } value = var:sr_md_left_rhea }
 }
+sr_disp_md_count_rhea = { value = 0 if = { limit = { has_variable = sr_md_type_rhea } value = sr_md_count_value_rhea } }
 sr_disp_md_a_mimas = { value = 0 if = { limit = { has_variable = sr_md_type_mimas var:sr_md_type_mimas = 1 } value = 1 } }
 sr_disp_md_b_mimas = { value = 0 if = { limit = { has_variable = sr_md_type_mimas var:sr_md_type_mimas = 2 } value = 1 } }
 sr_disp_md_hab_mimas = { value = 0 if = { limit = { has_variable = sr_md_type_mimas var:sr_md_type_mimas = 3 } value = 1 } }
@@ -7510,6 +7532,7 @@ sr_disp_md_left_mimas = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_mimas } value = var:sr_md_left_mimas }
 }
+sr_disp_md_count_mimas = { value = 0 if = { limit = { has_variable = sr_md_type_mimas } value = sr_md_count_value_mimas } }
 sr_disp_md_a_iapetus = { value = 0 if = { limit = { has_variable = sr_md_type_iapetus var:sr_md_type_iapetus = 1 } value = 1 } }
 sr_disp_md_b_iapetus = { value = 0 if = { limit = { has_variable = sr_md_type_iapetus var:sr_md_type_iapetus = 2 } value = 1 } }
 sr_disp_md_hab_iapetus = { value = 0 if = { limit = { has_variable = sr_md_type_iapetus var:sr_md_type_iapetus = 3 } value = 1 } }
@@ -7529,6 +7552,7 @@ sr_disp_md_left_iapetus = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_iapetus } value = var:sr_md_left_iapetus }
 }
+sr_disp_md_count_iapetus = { value = 0 if = { limit = { has_variable = sr_md_type_iapetus } value = sr_md_count_value_iapetus } }
 sr_disp_md_a_titania = { value = 0 if = { limit = { has_variable = sr_md_type_titania var:sr_md_type_titania = 1 } value = 1 } }
 sr_disp_md_b_titania = { value = 0 if = { limit = { has_variable = sr_md_type_titania var:sr_md_type_titania = 2 } value = 1 } }
 sr_disp_md_hab_titania = { value = 0 if = { limit = { has_variable = sr_md_type_titania var:sr_md_type_titania = 3 } value = 1 } }
@@ -7548,6 +7572,7 @@ sr_disp_md_left_titania = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_titania } value = var:sr_md_left_titania }
 }
+sr_disp_md_count_titania = { value = 0 if = { limit = { has_variable = sr_md_type_titania } value = sr_md_count_value_titania } }
 sr_disp_md_a_oberon = { value = 0 if = { limit = { has_variable = sr_md_type_oberon var:sr_md_type_oberon = 1 } value = 1 } }
 sr_disp_md_b_oberon = { value = 0 if = { limit = { has_variable = sr_md_type_oberon var:sr_md_type_oberon = 2 } value = 1 } }
 sr_disp_md_hab_oberon = { value = 0 if = { limit = { has_variable = sr_md_type_oberon var:sr_md_type_oberon = 3 } value = 1 } }
@@ -7567,6 +7592,7 @@ sr_disp_md_left_oberon = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_oberon } value = var:sr_md_left_oberon }
 }
+sr_disp_md_count_oberon = { value = 0 if = { limit = { has_variable = sr_md_type_oberon } value = sr_md_count_value_oberon } }
 sr_disp_md_a_miranda = { value = 0 if = { limit = { has_variable = sr_md_type_miranda var:sr_md_type_miranda = 1 } value = 1 } }
 sr_disp_md_b_miranda = { value = 0 if = { limit = { has_variable = sr_md_type_miranda var:sr_md_type_miranda = 2 } value = 1 } }
 sr_disp_md_hab_miranda = { value = 0 if = { limit = { has_variable = sr_md_type_miranda var:sr_md_type_miranda = 3 } value = 1 } }
@@ -7586,6 +7612,7 @@ sr_disp_md_left_miranda = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_miranda } value = var:sr_md_left_miranda }
 }
+sr_disp_md_count_miranda = { value = 0 if = { limit = { has_variable = sr_md_type_miranda } value = sr_md_count_value_miranda } }
 sr_disp_md_a_ariel = { value = 0 if = { limit = { has_variable = sr_md_type_ariel var:sr_md_type_ariel = 1 } value = 1 } }
 sr_disp_md_b_ariel = { value = 0 if = { limit = { has_variable = sr_md_type_ariel var:sr_md_type_ariel = 2 } value = 1 } }
 sr_disp_md_hab_ariel = { value = 0 if = { limit = { has_variable = sr_md_type_ariel var:sr_md_type_ariel = 3 } value = 1 } }
@@ -7605,6 +7632,7 @@ sr_disp_md_left_ariel = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_ariel } value = var:sr_md_left_ariel }
 }
+sr_disp_md_count_ariel = { value = 0 if = { limit = { has_variable = sr_md_type_ariel } value = sr_md_count_value_ariel } }
 sr_disp_md_a_triton = { value = 0 if = { limit = { has_variable = sr_md_type_triton var:sr_md_type_triton = 1 } value = 1 } }
 sr_disp_md_b_triton = { value = 0 if = { limit = { has_variable = sr_md_type_triton var:sr_md_type_triton = 2 } value = 1 } }
 sr_disp_md_hab_triton = { value = 0 if = { limit = { has_variable = sr_md_type_triton var:sr_md_type_triton = 3 } value = 1 } }
@@ -7624,6 +7652,7 @@ sr_disp_md_left_triton = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_triton } value = var:sr_md_left_triton }
 }
+sr_disp_md_count_triton = { value = 0 if = { limit = { has_variable = sr_md_type_triton } value = sr_md_count_value_triton } }
 sr_disp_md_a_proteus = { value = 0 if = { limit = { has_variable = sr_md_type_proteus var:sr_md_type_proteus = 1 } value = 1 } }
 sr_disp_md_b_proteus = { value = 0 if = { limit = { has_variable = sr_md_type_proteus var:sr_md_type_proteus = 2 } value = 1 } }
 sr_disp_md_hab_proteus = { value = 0 if = { limit = { has_variable = sr_md_type_proteus var:sr_md_type_proteus = 3 } value = 1 } }
@@ -7643,6 +7672,7 @@ sr_disp_md_left_proteus = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_proteus } value = var:sr_md_left_proteus }
 }
+sr_disp_md_count_proteus = { value = 0 if = { limit = { has_variable = sr_md_type_proteus } value = sr_md_count_value_proteus } }
 sr_disp_md_a_pluto = { value = 0 if = { limit = { has_variable = sr_md_type_pluto var:sr_md_type_pluto = 1 } value = 1 } }
 sr_disp_md_b_pluto = { value = 0 if = { limit = { has_variable = sr_md_type_pluto var:sr_md_type_pluto = 2 } value = 1 } }
 sr_disp_md_hab_pluto = { value = 0 if = { limit = { has_variable = sr_md_type_pluto var:sr_md_type_pluto = 3 } value = 1 } }
@@ -7662,6 +7692,7 @@ sr_disp_md_left_pluto = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_pluto } value = var:sr_md_left_pluto }
 }
+sr_disp_md_count_pluto = { value = 0 if = { limit = { has_variable = sr_md_type_pluto } value = sr_md_count_value_pluto } }
 sr_disp_md_a_eris = { value = 0 if = { limit = { has_variable = sr_md_type_eris var:sr_md_type_eris = 1 } value = 1 } }
 sr_disp_md_b_eris = { value = 0 if = { limit = { has_variable = sr_md_type_eris var:sr_md_type_eris = 2 } value = 1 } }
 sr_disp_md_hab_eris = { value = 0 if = { limit = { has_variable = sr_md_type_eris var:sr_md_type_eris = 3 } value = 1 } }
@@ -7681,6 +7712,7 @@ sr_disp_md_left_eris = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_eris } value = var:sr_md_left_eris }
 }
+sr_disp_md_count_eris = { value = 0 if = { limit = { has_variable = sr_md_type_eris } value = sr_md_count_value_eris } }
 sr_disp_md_a_makemake = { value = 0 if = { limit = { has_variable = sr_md_type_makemake var:sr_md_type_makemake = 1 } value = 1 } }
 sr_disp_md_b_makemake = { value = 0 if = { limit = { has_variable = sr_md_type_makemake var:sr_md_type_makemake = 2 } value = 1 } }
 sr_disp_md_hab_makemake = { value = 0 if = { limit = { has_variable = sr_md_type_makemake var:sr_md_type_makemake = 3 } value = 1 } }
@@ -7700,6 +7732,7 @@ sr_disp_md_left_makemake = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_makemake } value = var:sr_md_left_makemake }
 }
+sr_disp_md_count_makemake = { value = 0 if = { limit = { has_variable = sr_md_type_makemake } value = sr_md_count_value_makemake } }
 sr_disp_md_a_haumea = { value = 0 if = { limit = { has_variable = sr_md_type_haumea var:sr_md_type_haumea = 1 } value = 1 } }
 sr_disp_md_b_haumea = { value = 0 if = { limit = { has_variable = sr_md_type_haumea var:sr_md_type_haumea = 2 } value = 1 } }
 sr_disp_md_hab_haumea = { value = 0 if = { limit = { has_variable = sr_md_type_haumea var:sr_md_type_haumea = 3 } value = 1 } }
@@ -7719,6 +7752,7 @@ sr_disp_md_left_haumea = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_haumea } value = var:sr_md_left_haumea }
 }
+sr_disp_md_count_haumea = { value = 0 if = { limit = { has_variable = sr_md_type_haumea } value = sr_md_count_value_haumea } }
 sr_disp_md_a_sedna = { value = 0 if = { limit = { has_variable = sr_md_type_sedna var:sr_md_type_sedna = 1 } value = 1 } }
 sr_disp_md_b_sedna = { value = 0 if = { limit = { has_variable = sr_md_type_sedna var:sr_md_type_sedna = 2 } value = 1 } }
 sr_disp_md_hab_sedna = { value = 0 if = { limit = { has_variable = sr_md_type_sedna var:sr_md_type_sedna = 3 } value = 1 } }
@@ -7738,6 +7772,7 @@ sr_disp_md_left_sedna = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_sedna } value = var:sr_md_left_sedna }
 }
+sr_disp_md_count_sedna = { value = 0 if = { limit = { has_variable = sr_md_type_sedna } value = sr_md_count_value_sedna } }
 sr_disp_md_a_shackleton = { value = 0 if = { limit = { has_variable = sr_md_type_shackleton var:sr_md_type_shackleton = 1 } value = 1 } }
 sr_disp_md_b_shackleton = { value = 0 if = { limit = { has_variable = sr_md_type_shackleton var:sr_md_type_shackleton = 2 } value = 1 } }
 sr_disp_md_hab_shackleton = { value = 0 if = { limit = { has_variable = sr_md_type_shackleton var:sr_md_type_shackleton = 3 } value = 1 } }
@@ -7757,6 +7792,7 @@ sr_disp_md_left_shackleton = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_shackleton } value = var:sr_md_left_shackleton }
 }
+sr_disp_md_count_shackleton = { value = 0 if = { limit = { has_variable = sr_md_type_shackleton } value = sr_md_count_value_shackleton } }
 sr_disp_md_a_peary = { value = 0 if = { limit = { has_variable = sr_md_type_peary var:sr_md_type_peary = 1 } value = 1 } }
 sr_disp_md_b_peary = { value = 0 if = { limit = { has_variable = sr_md_type_peary var:sr_md_type_peary = 2 } value = 1 } }
 sr_disp_md_hab_peary = { value = 0 if = { limit = { has_variable = sr_md_type_peary var:sr_md_type_peary = 3 } value = 1 } }
@@ -7776,6 +7812,7 @@ sr_disp_md_left_peary = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_peary } value = var:sr_md_left_peary }
 }
+sr_disp_md_count_peary = { value = 0 if = { limit = { has_variable = sr_md_type_peary } value = sr_md_count_value_peary } }
 sr_disp_md_a_tranquility = { value = 0 if = { limit = { has_variable = sr_md_type_tranquility var:sr_md_type_tranquility = 1 } value = 1 } }
 sr_disp_md_b_tranquility = { value = 0 if = { limit = { has_variable = sr_md_type_tranquility var:sr_md_type_tranquility = 2 } value = 1 } }
 sr_disp_md_hab_tranquility = { value = 0 if = { limit = { has_variable = sr_md_type_tranquility var:sr_md_type_tranquility = 3 } value = 1 } }
@@ -7795,6 +7832,7 @@ sr_disp_md_left_tranquility = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_tranquility } value = var:sr_md_left_tranquility }
 }
+sr_disp_md_count_tranquility = { value = 0 if = { limit = { has_variable = sr_md_type_tranquility } value = sr_md_count_value_tranquility } }
 sr_disp_md_a_marius_hills = { value = 0 if = { limit = { has_variable = sr_md_type_marius_hills var:sr_md_type_marius_hills = 1 } value = 1 } }
 sr_disp_md_b_marius_hills = { value = 0 if = { limit = { has_variable = sr_md_type_marius_hills var:sr_md_type_marius_hills = 2 } value = 1 } }
 sr_disp_md_hab_marius_hills = { value = 0 if = { limit = { has_variable = sr_md_type_marius_hills var:sr_md_type_marius_hills = 3 } value = 1 } }
@@ -7814,6 +7852,7 @@ sr_disp_md_left_marius_hills = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_marius_hills } value = var:sr_md_left_marius_hills }
 }
+sr_disp_md_count_marius_hills = { value = 0 if = { limit = { has_variable = sr_md_type_marius_hills } value = sr_md_count_value_marius_hills } }
 sr_disp_md_a_daedalus = { value = 0 if = { limit = { has_variable = sr_md_type_daedalus var:sr_md_type_daedalus = 1 } value = 1 } }
 sr_disp_md_b_daedalus = { value = 0 if = { limit = { has_variable = sr_md_type_daedalus var:sr_md_type_daedalus = 2 } value = 1 } }
 sr_disp_md_hab_daedalus = { value = 0 if = { limit = { has_variable = sr_md_type_daedalus var:sr_md_type_daedalus = 3 } value = 1 } }
@@ -7833,6 +7872,7 @@ sr_disp_md_left_daedalus = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_daedalus } value = var:sr_md_left_daedalus }
 }
+sr_disp_md_count_daedalus = { value = 0 if = { limit = { has_variable = sr_md_type_daedalus } value = sr_md_count_value_daedalus } }
 sr_disp_md_a_imbrium = { value = 0 if = { limit = { has_variable = sr_md_type_imbrium var:sr_md_type_imbrium = 1 } value = 1 } }
 sr_disp_md_b_imbrium = { value = 0 if = { limit = { has_variable = sr_md_type_imbrium var:sr_md_type_imbrium = 2 } value = 1 } }
 sr_disp_md_hab_imbrium = { value = 0 if = { limit = { has_variable = sr_md_type_imbrium var:sr_md_type_imbrium = 3 } value = 1 } }
@@ -7852,6 +7892,7 @@ sr_disp_md_left_imbrium = {
 	value = 0
 	if = { limit = { has_variable = sr_md_left_imbrium } value = var:sr_md_left_imbrium }
 }
+sr_disp_md_count_imbrium = { value = 0 if = { limit = { has_variable = sr_md_type_imbrium } value = sr_md_count_value_imbrium } }
 
 # Colony Autonomy (slice 5 design § 9), per world:
 #   sr_disp_site_aut_<key>        its autonomy, whole
@@ -7862,6 +7903,11 @@ sr_disp_md_left_imbrium = {
 #   sr_disp_hold_<fig>_<key>      a hold's figures, ours only: marines, need, loss
 #                                 (the world's) a month, months it holds, and 1 while
 #                                 it loses nothing (steady)
+#   sr_disp_def_need_<key>        the marines it needs, ours only (the owner, 2026-12-04:
+#                                 beside its status): the battalions a hold of it at the
+#                                 break level takes, whole, and at least
+#                                 sr_garrison_marines_needed while a Garrison order waits
+#   sr_disp_def_need_short_<key>  1 while a garrison or a hold waits on more than stand there
 #   sr_disp_free_<key>            1 while it is a free colony
 #   sr_disp_free_ties_<key>       our ties with it, whole
 #   sr_disp_free_supplied_<key>   1 while we supply it
@@ -7884,6 +7930,20 @@ sr_disp_hold_need_valles_marineris = { value = 0 if = { limit = { global_var:sr_
 sr_disp_hold_loss_valles_marineris = { value = 0 if = { limit = { global_var:sr_site_holder_valles_marineris ?= this has_global_variable = sr_site_resisting_valles_marineris } value = sr_site_hold_world_loss_valles_marineris } }
 sr_disp_hold_months_valles_marineris = { value = 0 if = { limit = { global_var:sr_site_holder_valles_marineris ?= this has_global_variable = sr_site_resisting_valles_marineris } value = sr_site_hold_months_valles_marineris } }
 sr_disp_hold_steady_valles_marineris = { value = 0 if = { limit = { global_var:sr_site_holder_valles_marineris ?= this has_global_variable = sr_site_resisting_valles_marineris sr_site_hold_world_loss_valles_marineris <= 0 } value = 1 } }
+sr_disp_def_need_valles_marineris = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_valles_marineris ?= this }
+		value = sr_site_hold_need_valles_marineris
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_valles_marineris } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_valles_marineris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_valles_marineris ?= this has_global_variable = sr_site_garrison_due_valles_marineris sr_site_shared_marines_valles_marineris < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_valles_marineris ?= this has_global_variable = sr_site_resisting_valles_marineris sr_site_hold_marines_valles_marineris < sr_site_hold_need_valles_marineris } value = 1 }
+}
 sr_disp_free_valles_marineris = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_valles_marineris } value = 1 }
@@ -7915,6 +7975,20 @@ sr_disp_hold_need_olympus_mons = { value = 0 if = { limit = { global_var:sr_site
 sr_disp_hold_loss_olympus_mons = { value = 0 if = { limit = { global_var:sr_site_holder_olympus_mons ?= this has_global_variable = sr_site_resisting_olympus_mons } value = sr_site_hold_world_loss_olympus_mons } }
 sr_disp_hold_months_olympus_mons = { value = 0 if = { limit = { global_var:sr_site_holder_olympus_mons ?= this has_global_variable = sr_site_resisting_olympus_mons } value = sr_site_hold_months_olympus_mons } }
 sr_disp_hold_steady_olympus_mons = { value = 0 if = { limit = { global_var:sr_site_holder_olympus_mons ?= this has_global_variable = sr_site_resisting_olympus_mons sr_site_hold_world_loss_olympus_mons <= 0 } value = 1 } }
+sr_disp_def_need_olympus_mons = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_olympus_mons ?= this }
+		value = sr_site_hold_need_olympus_mons
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_olympus_mons } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_olympus_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_olympus_mons ?= this has_global_variable = sr_site_garrison_due_olympus_mons sr_site_shared_marines_olympus_mons < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_olympus_mons ?= this has_global_variable = sr_site_resisting_olympus_mons sr_site_hold_marines_olympus_mons < sr_site_hold_need_olympus_mons } value = 1 }
+}
 sr_disp_free_olympus_mons = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_olympus_mons } value = 1 }
@@ -7946,6 +8020,20 @@ sr_disp_hold_need_hellas_planitia = { value = 0 if = { limit = { global_var:sr_s
 sr_disp_hold_loss_hellas_planitia = { value = 0 if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this has_global_variable = sr_site_resisting_hellas_planitia } value = sr_site_hold_world_loss_hellas_planitia } }
 sr_disp_hold_months_hellas_planitia = { value = 0 if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this has_global_variable = sr_site_resisting_hellas_planitia } value = sr_site_hold_months_hellas_planitia } }
 sr_disp_hold_steady_hellas_planitia = { value = 0 if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this has_global_variable = sr_site_resisting_hellas_planitia sr_site_hold_world_loss_hellas_planitia <= 0 } value = 1 } }
+sr_disp_def_need_hellas_planitia = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_hellas_planitia ?= this }
+		value = sr_site_hold_need_hellas_planitia
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_hellas_planitia } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_hellas_planitia = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this has_global_variable = sr_site_garrison_due_hellas_planitia sr_site_shared_marines_hellas_planitia < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this has_global_variable = sr_site_resisting_hellas_planitia sr_site_hold_marines_hellas_planitia < sr_site_hold_need_hellas_planitia } value = 1 }
+}
 sr_disp_free_hellas_planitia = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_hellas_planitia } value = 1 }
@@ -7977,6 +8065,20 @@ sr_disp_hold_need_utopia_planitia = { value = 0 if = { limit = { global_var:sr_s
 sr_disp_hold_loss_utopia_planitia = { value = 0 if = { limit = { global_var:sr_site_holder_utopia_planitia ?= this has_global_variable = sr_site_resisting_utopia_planitia } value = sr_site_hold_world_loss_utopia_planitia } }
 sr_disp_hold_months_utopia_planitia = { value = 0 if = { limit = { global_var:sr_site_holder_utopia_planitia ?= this has_global_variable = sr_site_resisting_utopia_planitia } value = sr_site_hold_months_utopia_planitia } }
 sr_disp_hold_steady_utopia_planitia = { value = 0 if = { limit = { global_var:sr_site_holder_utopia_planitia ?= this has_global_variable = sr_site_resisting_utopia_planitia sr_site_hold_world_loss_utopia_planitia <= 0 } value = 1 } }
+sr_disp_def_need_utopia_planitia = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_utopia_planitia ?= this }
+		value = sr_site_hold_need_utopia_planitia
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_utopia_planitia } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_utopia_planitia = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_utopia_planitia ?= this has_global_variable = sr_site_garrison_due_utopia_planitia sr_site_shared_marines_utopia_planitia < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_utopia_planitia ?= this has_global_variable = sr_site_resisting_utopia_planitia sr_site_hold_marines_utopia_planitia < sr_site_hold_need_utopia_planitia } value = 1 }
+}
 sr_disp_free_utopia_planitia = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_utopia_planitia } value = 1 }
@@ -8008,6 +8110,20 @@ sr_disp_hold_need_arcadia_planitia = { value = 0 if = { limit = { global_var:sr_
 sr_disp_hold_loss_arcadia_planitia = { value = 0 if = { limit = { global_var:sr_site_holder_arcadia_planitia ?= this has_global_variable = sr_site_resisting_arcadia_planitia } value = sr_site_hold_world_loss_arcadia_planitia } }
 sr_disp_hold_months_arcadia_planitia = { value = 0 if = { limit = { global_var:sr_site_holder_arcadia_planitia ?= this has_global_variable = sr_site_resisting_arcadia_planitia } value = sr_site_hold_months_arcadia_planitia } }
 sr_disp_hold_steady_arcadia_planitia = { value = 0 if = { limit = { global_var:sr_site_holder_arcadia_planitia ?= this has_global_variable = sr_site_resisting_arcadia_planitia sr_site_hold_world_loss_arcadia_planitia <= 0 } value = 1 } }
+sr_disp_def_need_arcadia_planitia = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_arcadia_planitia ?= this }
+		value = sr_site_hold_need_arcadia_planitia
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_arcadia_planitia } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_arcadia_planitia = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_arcadia_planitia ?= this has_global_variable = sr_site_garrison_due_arcadia_planitia sr_site_shared_marines_arcadia_planitia < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_arcadia_planitia ?= this has_global_variable = sr_site_resisting_arcadia_planitia sr_site_hold_marines_arcadia_planitia < sr_site_hold_need_arcadia_planitia } value = 1 }
+}
 sr_disp_free_arcadia_planitia = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_arcadia_planitia } value = 1 }
@@ -8039,6 +8155,20 @@ sr_disp_hold_need_ceres = { value = 0 if = { limit = { global_var:sr_site_holder
 sr_disp_hold_loss_ceres = { value = 0 if = { limit = { global_var:sr_site_holder_ceres ?= this has_global_variable = sr_site_resisting_ceres } value = sr_site_hold_world_loss_ceres } }
 sr_disp_hold_months_ceres = { value = 0 if = { limit = { global_var:sr_site_holder_ceres ?= this has_global_variable = sr_site_resisting_ceres } value = sr_site_hold_months_ceres } }
 sr_disp_hold_steady_ceres = { value = 0 if = { limit = { global_var:sr_site_holder_ceres ?= this has_global_variable = sr_site_resisting_ceres sr_site_hold_world_loss_ceres <= 0 } value = 1 } }
+sr_disp_def_need_ceres = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_ceres ?= this }
+		value = sr_site_hold_need_ceres
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_ceres } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_ceres = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_ceres ?= this has_global_variable = sr_site_garrison_due_ceres sr_site_shared_marines_ceres < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_ceres ?= this has_global_variable = sr_site_resisting_ceres sr_site_hold_marines_ceres < sr_site_hold_need_ceres } value = 1 }
+}
 sr_disp_free_ceres = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_ceres } value = 1 }
@@ -8070,6 +8200,20 @@ sr_disp_hold_need_vesta = { value = 0 if = { limit = { global_var:sr_site_holder
 sr_disp_hold_loss_vesta = { value = 0 if = { limit = { global_var:sr_site_holder_vesta ?= this has_global_variable = sr_site_resisting_vesta } value = sr_site_hold_world_loss_vesta } }
 sr_disp_hold_months_vesta = { value = 0 if = { limit = { global_var:sr_site_holder_vesta ?= this has_global_variable = sr_site_resisting_vesta } value = sr_site_hold_months_vesta } }
 sr_disp_hold_steady_vesta = { value = 0 if = { limit = { global_var:sr_site_holder_vesta ?= this has_global_variable = sr_site_resisting_vesta sr_site_hold_world_loss_vesta <= 0 } value = 1 } }
+sr_disp_def_need_vesta = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_vesta ?= this }
+		value = sr_site_hold_need_vesta
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_vesta } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_vesta = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_vesta ?= this has_global_variable = sr_site_garrison_due_vesta sr_site_shared_marines_vesta < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_vesta ?= this has_global_variable = sr_site_resisting_vesta sr_site_hold_marines_vesta < sr_site_hold_need_vesta } value = 1 }
+}
 sr_disp_free_vesta = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_vesta } value = 1 }
@@ -8101,6 +8245,20 @@ sr_disp_hold_need_psyche = { value = 0 if = { limit = { global_var:sr_site_holde
 sr_disp_hold_loss_psyche = { value = 0 if = { limit = { global_var:sr_site_holder_psyche ?= this has_global_variable = sr_site_resisting_psyche } value = sr_site_hold_world_loss_psyche } }
 sr_disp_hold_months_psyche = { value = 0 if = { limit = { global_var:sr_site_holder_psyche ?= this has_global_variable = sr_site_resisting_psyche } value = sr_site_hold_months_psyche } }
 sr_disp_hold_steady_psyche = { value = 0 if = { limit = { global_var:sr_site_holder_psyche ?= this has_global_variable = sr_site_resisting_psyche sr_site_hold_world_loss_psyche <= 0 } value = 1 } }
+sr_disp_def_need_psyche = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_psyche ?= this }
+		value = sr_site_hold_need_psyche
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_psyche } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_psyche = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_psyche ?= this has_global_variable = sr_site_garrison_due_psyche sr_site_shared_marines_psyche < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_psyche ?= this has_global_variable = sr_site_resisting_psyche sr_site_hold_marines_psyche < sr_site_hold_need_psyche } value = 1 }
+}
 sr_disp_free_psyche = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_psyche } value = 1 }
@@ -8132,6 +8290,20 @@ sr_disp_hold_need_pallas = { value = 0 if = { limit = { global_var:sr_site_holde
 sr_disp_hold_loss_pallas = { value = 0 if = { limit = { global_var:sr_site_holder_pallas ?= this has_global_variable = sr_site_resisting_pallas } value = sr_site_hold_world_loss_pallas } }
 sr_disp_hold_months_pallas = { value = 0 if = { limit = { global_var:sr_site_holder_pallas ?= this has_global_variable = sr_site_resisting_pallas } value = sr_site_hold_months_pallas } }
 sr_disp_hold_steady_pallas = { value = 0 if = { limit = { global_var:sr_site_holder_pallas ?= this has_global_variable = sr_site_resisting_pallas sr_site_hold_world_loss_pallas <= 0 } value = 1 } }
+sr_disp_def_need_pallas = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_pallas ?= this }
+		value = sr_site_hold_need_pallas
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_pallas } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_pallas = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_pallas ?= this has_global_variable = sr_site_garrison_due_pallas sr_site_shared_marines_pallas < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_pallas ?= this has_global_variable = sr_site_resisting_pallas sr_site_hold_marines_pallas < sr_site_hold_need_pallas } value = 1 }
+}
 sr_disp_free_pallas = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_pallas } value = 1 }
@@ -8163,6 +8335,20 @@ sr_disp_hold_need_hygiea = { value = 0 if = { limit = { global_var:sr_site_holde
 sr_disp_hold_loss_hygiea = { value = 0 if = { limit = { global_var:sr_site_holder_hygiea ?= this has_global_variable = sr_site_resisting_hygiea } value = sr_site_hold_world_loss_hygiea } }
 sr_disp_hold_months_hygiea = { value = 0 if = { limit = { global_var:sr_site_holder_hygiea ?= this has_global_variable = sr_site_resisting_hygiea } value = sr_site_hold_months_hygiea } }
 sr_disp_hold_steady_hygiea = { value = 0 if = { limit = { global_var:sr_site_holder_hygiea ?= this has_global_variable = sr_site_resisting_hygiea sr_site_hold_world_loss_hygiea <= 0 } value = 1 } }
+sr_disp_def_need_hygiea = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_hygiea ?= this }
+		value = sr_site_hold_need_hygiea
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_hygiea } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_hygiea = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_hygiea ?= this has_global_variable = sr_site_garrison_due_hygiea sr_site_shared_marines_hygiea < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_hygiea ?= this has_global_variable = sr_site_resisting_hygiea sr_site_hold_marines_hygiea < sr_site_hold_need_hygiea } value = 1 }
+}
 sr_disp_free_hygiea = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_hygiea } value = 1 }
@@ -8194,6 +8380,20 @@ sr_disp_hold_need_io = { value = 0 if = { limit = { global_var:sr_site_holder_io
 sr_disp_hold_loss_io = { value = 0 if = { limit = { global_var:sr_site_holder_io ?= this has_global_variable = sr_site_resisting_io } value = sr_site_hold_world_loss_io } }
 sr_disp_hold_months_io = { value = 0 if = { limit = { global_var:sr_site_holder_io ?= this has_global_variable = sr_site_resisting_io } value = sr_site_hold_months_io } }
 sr_disp_hold_steady_io = { value = 0 if = { limit = { global_var:sr_site_holder_io ?= this has_global_variable = sr_site_resisting_io sr_site_hold_world_loss_io <= 0 } value = 1 } }
+sr_disp_def_need_io = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_io ?= this }
+		value = sr_site_hold_need_io
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_io } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_io = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_io ?= this has_global_variable = sr_site_garrison_due_io sr_site_shared_marines_io < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_io ?= this has_global_variable = sr_site_resisting_io sr_site_hold_marines_io < sr_site_hold_need_io } value = 1 }
+}
 sr_disp_free_io = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_io } value = 1 }
@@ -8225,6 +8425,20 @@ sr_disp_hold_need_europa = { value = 0 if = { limit = { global_var:sr_site_holde
 sr_disp_hold_loss_europa = { value = 0 if = { limit = { global_var:sr_site_holder_europa ?= this has_global_variable = sr_site_resisting_europa } value = sr_site_hold_world_loss_europa } }
 sr_disp_hold_months_europa = { value = 0 if = { limit = { global_var:sr_site_holder_europa ?= this has_global_variable = sr_site_resisting_europa } value = sr_site_hold_months_europa } }
 sr_disp_hold_steady_europa = { value = 0 if = { limit = { global_var:sr_site_holder_europa ?= this has_global_variable = sr_site_resisting_europa sr_site_hold_world_loss_europa <= 0 } value = 1 } }
+sr_disp_def_need_europa = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_europa ?= this }
+		value = sr_site_hold_need_europa
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_europa } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_europa = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_europa ?= this has_global_variable = sr_site_garrison_due_europa sr_site_shared_marines_europa < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_europa ?= this has_global_variable = sr_site_resisting_europa sr_site_hold_marines_europa < sr_site_hold_need_europa } value = 1 }
+}
 sr_disp_free_europa = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_europa } value = 1 }
@@ -8256,6 +8470,20 @@ sr_disp_hold_need_ganymede = { value = 0 if = { limit = { global_var:sr_site_hol
 sr_disp_hold_loss_ganymede = { value = 0 if = { limit = { global_var:sr_site_holder_ganymede ?= this has_global_variable = sr_site_resisting_ganymede } value = sr_site_hold_world_loss_ganymede } }
 sr_disp_hold_months_ganymede = { value = 0 if = { limit = { global_var:sr_site_holder_ganymede ?= this has_global_variable = sr_site_resisting_ganymede } value = sr_site_hold_months_ganymede } }
 sr_disp_hold_steady_ganymede = { value = 0 if = { limit = { global_var:sr_site_holder_ganymede ?= this has_global_variable = sr_site_resisting_ganymede sr_site_hold_world_loss_ganymede <= 0 } value = 1 } }
+sr_disp_def_need_ganymede = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_ganymede ?= this }
+		value = sr_site_hold_need_ganymede
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_ganymede } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_ganymede = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_ganymede ?= this has_global_variable = sr_site_garrison_due_ganymede sr_site_shared_marines_ganymede < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_ganymede ?= this has_global_variable = sr_site_resisting_ganymede sr_site_hold_marines_ganymede < sr_site_hold_need_ganymede } value = 1 }
+}
 sr_disp_free_ganymede = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_ganymede } value = 1 }
@@ -8287,6 +8515,20 @@ sr_disp_hold_need_callisto = { value = 0 if = { limit = { global_var:sr_site_hol
 sr_disp_hold_loss_callisto = { value = 0 if = { limit = { global_var:sr_site_holder_callisto ?= this has_global_variable = sr_site_resisting_callisto } value = sr_site_hold_world_loss_callisto } }
 sr_disp_hold_months_callisto = { value = 0 if = { limit = { global_var:sr_site_holder_callisto ?= this has_global_variable = sr_site_resisting_callisto } value = sr_site_hold_months_callisto } }
 sr_disp_hold_steady_callisto = { value = 0 if = { limit = { global_var:sr_site_holder_callisto ?= this has_global_variable = sr_site_resisting_callisto sr_site_hold_world_loss_callisto <= 0 } value = 1 } }
+sr_disp_def_need_callisto = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_callisto ?= this }
+		value = sr_site_hold_need_callisto
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_callisto } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_callisto = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_callisto ?= this has_global_variable = sr_site_garrison_due_callisto sr_site_shared_marines_callisto < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_callisto ?= this has_global_variable = sr_site_resisting_callisto sr_site_hold_marines_callisto < sr_site_hold_need_callisto } value = 1 }
+}
 sr_disp_free_callisto = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_callisto } value = 1 }
@@ -8318,6 +8560,20 @@ sr_disp_hold_need_himalia = { value = 0 if = { limit = { global_var:sr_site_hold
 sr_disp_hold_loss_himalia = { value = 0 if = { limit = { global_var:sr_site_holder_himalia ?= this has_global_variable = sr_site_resisting_himalia } value = sr_site_hold_world_loss_himalia } }
 sr_disp_hold_months_himalia = { value = 0 if = { limit = { global_var:sr_site_holder_himalia ?= this has_global_variable = sr_site_resisting_himalia } value = sr_site_hold_months_himalia } }
 sr_disp_hold_steady_himalia = { value = 0 if = { limit = { global_var:sr_site_holder_himalia ?= this has_global_variable = sr_site_resisting_himalia sr_site_hold_world_loss_himalia <= 0 } value = 1 } }
+sr_disp_def_need_himalia = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_himalia ?= this }
+		value = sr_site_hold_need_himalia
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_himalia } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_himalia = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_himalia ?= this has_global_variable = sr_site_garrison_due_himalia sr_site_shared_marines_himalia < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_himalia ?= this has_global_variable = sr_site_resisting_himalia sr_site_hold_marines_himalia < sr_site_hold_need_himalia } value = 1 }
+}
 sr_disp_free_himalia = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_himalia } value = 1 }
@@ -8349,6 +8605,20 @@ sr_disp_hold_need_amalthea = { value = 0 if = { limit = { global_var:sr_site_hol
 sr_disp_hold_loss_amalthea = { value = 0 if = { limit = { global_var:sr_site_holder_amalthea ?= this has_global_variable = sr_site_resisting_amalthea } value = sr_site_hold_world_loss_amalthea } }
 sr_disp_hold_months_amalthea = { value = 0 if = { limit = { global_var:sr_site_holder_amalthea ?= this has_global_variable = sr_site_resisting_amalthea } value = sr_site_hold_months_amalthea } }
 sr_disp_hold_steady_amalthea = { value = 0 if = { limit = { global_var:sr_site_holder_amalthea ?= this has_global_variable = sr_site_resisting_amalthea sr_site_hold_world_loss_amalthea <= 0 } value = 1 } }
+sr_disp_def_need_amalthea = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_amalthea ?= this }
+		value = sr_site_hold_need_amalthea
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_amalthea } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_amalthea = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_amalthea ?= this has_global_variable = sr_site_garrison_due_amalthea sr_site_shared_marines_amalthea < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_amalthea ?= this has_global_variable = sr_site_resisting_amalthea sr_site_hold_marines_amalthea < sr_site_hold_need_amalthea } value = 1 }
+}
 sr_disp_free_amalthea = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_amalthea } value = 1 }
@@ -8380,6 +8650,20 @@ sr_disp_hold_need_venus = { value = 0 if = { limit = { global_var:sr_site_holder
 sr_disp_hold_loss_venus = { value = 0 if = { limit = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_resisting_venus } value = sr_site_hold_world_loss_venus } }
 sr_disp_hold_months_venus = { value = 0 if = { limit = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_resisting_venus } value = sr_site_hold_months_venus } }
 sr_disp_hold_steady_venus = { value = 0 if = { limit = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_resisting_venus sr_site_hold_world_loss_venus <= 0 } value = 1 } }
+sr_disp_def_need_venus = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_venus ?= this }
+		value = sr_site_hold_need_venus
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_venus } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_venus = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_garrison_due_venus sr_site_shared_marines_venus < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_resisting_venus sr_site_hold_marines_venus < sr_site_hold_need_venus } value = 1 }
+}
 sr_disp_free_venus = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_venus } value = 1 }
@@ -8411,6 +8695,20 @@ sr_disp_hold_need_mercury = { value = 0 if = { limit = { global_var:sr_site_hold
 sr_disp_hold_loss_mercury = { value = 0 if = { limit = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_resisting_mercury } value = sr_site_hold_world_loss_mercury } }
 sr_disp_hold_months_mercury = { value = 0 if = { limit = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_resisting_mercury } value = sr_site_hold_months_mercury } }
 sr_disp_hold_steady_mercury = { value = 0 if = { limit = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_resisting_mercury sr_site_hold_world_loss_mercury <= 0 } value = 1 } }
+sr_disp_def_need_mercury = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_mercury ?= this }
+		value = sr_site_hold_need_mercury
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_mercury } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_mercury = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_garrison_due_mercury sr_site_shared_marines_mercury < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_resisting_mercury sr_site_hold_marines_mercury < sr_site_hold_need_mercury } value = 1 }
+}
 sr_disp_free_mercury = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_mercury } value = 1 }
@@ -8442,6 +8740,20 @@ sr_disp_hold_need_titan = { value = 0 if = { limit = { global_var:sr_site_holder
 sr_disp_hold_loss_titan = { value = 0 if = { limit = { global_var:sr_site_holder_titan ?= this has_global_variable = sr_site_resisting_titan } value = sr_site_hold_world_loss_titan } }
 sr_disp_hold_months_titan = { value = 0 if = { limit = { global_var:sr_site_holder_titan ?= this has_global_variable = sr_site_resisting_titan } value = sr_site_hold_months_titan } }
 sr_disp_hold_steady_titan = { value = 0 if = { limit = { global_var:sr_site_holder_titan ?= this has_global_variable = sr_site_resisting_titan sr_site_hold_world_loss_titan <= 0 } value = 1 } }
+sr_disp_def_need_titan = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_titan ?= this }
+		value = sr_site_hold_need_titan
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_titan } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_titan = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_titan ?= this has_global_variable = sr_site_garrison_due_titan sr_site_shared_marines_titan < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_titan ?= this has_global_variable = sr_site_resisting_titan sr_site_hold_marines_titan < sr_site_hold_need_titan } value = 1 }
+}
 sr_disp_free_titan = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_titan } value = 1 }
@@ -8473,6 +8785,20 @@ sr_disp_hold_need_enceladus = { value = 0 if = { limit = { global_var:sr_site_ho
 sr_disp_hold_loss_enceladus = { value = 0 if = { limit = { global_var:sr_site_holder_enceladus ?= this has_global_variable = sr_site_resisting_enceladus } value = sr_site_hold_world_loss_enceladus } }
 sr_disp_hold_months_enceladus = { value = 0 if = { limit = { global_var:sr_site_holder_enceladus ?= this has_global_variable = sr_site_resisting_enceladus } value = sr_site_hold_months_enceladus } }
 sr_disp_hold_steady_enceladus = { value = 0 if = { limit = { global_var:sr_site_holder_enceladus ?= this has_global_variable = sr_site_resisting_enceladus sr_site_hold_world_loss_enceladus <= 0 } value = 1 } }
+sr_disp_def_need_enceladus = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_enceladus ?= this }
+		value = sr_site_hold_need_enceladus
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_enceladus } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_enceladus = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_enceladus ?= this has_global_variable = sr_site_garrison_due_enceladus sr_site_shared_marines_enceladus < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_enceladus ?= this has_global_variable = sr_site_resisting_enceladus sr_site_hold_marines_enceladus < sr_site_hold_need_enceladus } value = 1 }
+}
 sr_disp_free_enceladus = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_enceladus } value = 1 }
@@ -8504,6 +8830,20 @@ sr_disp_hold_need_rhea = { value = 0 if = { limit = { global_var:sr_site_holder_
 sr_disp_hold_loss_rhea = { value = 0 if = { limit = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_resisting_rhea } value = sr_site_hold_world_loss_rhea } }
 sr_disp_hold_months_rhea = { value = 0 if = { limit = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_resisting_rhea } value = sr_site_hold_months_rhea } }
 sr_disp_hold_steady_rhea = { value = 0 if = { limit = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_resisting_rhea sr_site_hold_world_loss_rhea <= 0 } value = 1 } }
+sr_disp_def_need_rhea = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_rhea ?= this }
+		value = sr_site_hold_need_rhea
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_rhea } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_rhea = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_garrison_due_rhea sr_site_shared_marines_rhea < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_resisting_rhea sr_site_hold_marines_rhea < sr_site_hold_need_rhea } value = 1 }
+}
 sr_disp_free_rhea = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_rhea } value = 1 }
@@ -8535,6 +8875,20 @@ sr_disp_hold_need_mimas = { value = 0 if = { limit = { global_var:sr_site_holder
 sr_disp_hold_loss_mimas = { value = 0 if = { limit = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_resisting_mimas } value = sr_site_hold_world_loss_mimas } }
 sr_disp_hold_months_mimas = { value = 0 if = { limit = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_resisting_mimas } value = sr_site_hold_months_mimas } }
 sr_disp_hold_steady_mimas = { value = 0 if = { limit = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_resisting_mimas sr_site_hold_world_loss_mimas <= 0 } value = 1 } }
+sr_disp_def_need_mimas = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_mimas ?= this }
+		value = sr_site_hold_need_mimas
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_mimas } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_mimas = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_garrison_due_mimas sr_site_shared_marines_mimas < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_resisting_mimas sr_site_hold_marines_mimas < sr_site_hold_need_mimas } value = 1 }
+}
 sr_disp_free_mimas = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_mimas } value = 1 }
@@ -8566,6 +8920,20 @@ sr_disp_hold_need_iapetus = { value = 0 if = { limit = { global_var:sr_site_hold
 sr_disp_hold_loss_iapetus = { value = 0 if = { limit = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_resisting_iapetus } value = sr_site_hold_world_loss_iapetus } }
 sr_disp_hold_months_iapetus = { value = 0 if = { limit = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_resisting_iapetus } value = sr_site_hold_months_iapetus } }
 sr_disp_hold_steady_iapetus = { value = 0 if = { limit = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_resisting_iapetus sr_site_hold_world_loss_iapetus <= 0 } value = 1 } }
+sr_disp_def_need_iapetus = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_iapetus ?= this }
+		value = sr_site_hold_need_iapetus
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_iapetus } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_iapetus = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_garrison_due_iapetus sr_site_shared_marines_iapetus < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_resisting_iapetus sr_site_hold_marines_iapetus < sr_site_hold_need_iapetus } value = 1 }
+}
 sr_disp_free_iapetus = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_iapetus } value = 1 }
@@ -8597,6 +8965,20 @@ sr_disp_hold_need_titania = { value = 0 if = { limit = { global_var:sr_site_hold
 sr_disp_hold_loss_titania = { value = 0 if = { limit = { global_var:sr_site_holder_titania ?= this has_global_variable = sr_site_resisting_titania } value = sr_site_hold_world_loss_titania } }
 sr_disp_hold_months_titania = { value = 0 if = { limit = { global_var:sr_site_holder_titania ?= this has_global_variable = sr_site_resisting_titania } value = sr_site_hold_months_titania } }
 sr_disp_hold_steady_titania = { value = 0 if = { limit = { global_var:sr_site_holder_titania ?= this has_global_variable = sr_site_resisting_titania sr_site_hold_world_loss_titania <= 0 } value = 1 } }
+sr_disp_def_need_titania = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_titania ?= this }
+		value = sr_site_hold_need_titania
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_titania } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_titania = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_titania ?= this has_global_variable = sr_site_garrison_due_titania sr_site_shared_marines_titania < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_titania ?= this has_global_variable = sr_site_resisting_titania sr_site_hold_marines_titania < sr_site_hold_need_titania } value = 1 }
+}
 sr_disp_free_titania = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_titania } value = 1 }
@@ -8628,6 +9010,20 @@ sr_disp_hold_need_oberon = { value = 0 if = { limit = { global_var:sr_site_holde
 sr_disp_hold_loss_oberon = { value = 0 if = { limit = { global_var:sr_site_holder_oberon ?= this has_global_variable = sr_site_resisting_oberon } value = sr_site_hold_world_loss_oberon } }
 sr_disp_hold_months_oberon = { value = 0 if = { limit = { global_var:sr_site_holder_oberon ?= this has_global_variable = sr_site_resisting_oberon } value = sr_site_hold_months_oberon } }
 sr_disp_hold_steady_oberon = { value = 0 if = { limit = { global_var:sr_site_holder_oberon ?= this has_global_variable = sr_site_resisting_oberon sr_site_hold_world_loss_oberon <= 0 } value = 1 } }
+sr_disp_def_need_oberon = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_oberon ?= this }
+		value = sr_site_hold_need_oberon
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_oberon } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_oberon = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_oberon ?= this has_global_variable = sr_site_garrison_due_oberon sr_site_shared_marines_oberon < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_oberon ?= this has_global_variable = sr_site_resisting_oberon sr_site_hold_marines_oberon < sr_site_hold_need_oberon } value = 1 }
+}
 sr_disp_free_oberon = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_oberon } value = 1 }
@@ -8659,6 +9055,20 @@ sr_disp_hold_need_miranda = { value = 0 if = { limit = { global_var:sr_site_hold
 sr_disp_hold_loss_miranda = { value = 0 if = { limit = { global_var:sr_site_holder_miranda ?= this has_global_variable = sr_site_resisting_miranda } value = sr_site_hold_world_loss_miranda } }
 sr_disp_hold_months_miranda = { value = 0 if = { limit = { global_var:sr_site_holder_miranda ?= this has_global_variable = sr_site_resisting_miranda } value = sr_site_hold_months_miranda } }
 sr_disp_hold_steady_miranda = { value = 0 if = { limit = { global_var:sr_site_holder_miranda ?= this has_global_variable = sr_site_resisting_miranda sr_site_hold_world_loss_miranda <= 0 } value = 1 } }
+sr_disp_def_need_miranda = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_miranda ?= this }
+		value = sr_site_hold_need_miranda
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_miranda } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_miranda = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_miranda ?= this has_global_variable = sr_site_garrison_due_miranda sr_site_shared_marines_miranda < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_miranda ?= this has_global_variable = sr_site_resisting_miranda sr_site_hold_marines_miranda < sr_site_hold_need_miranda } value = 1 }
+}
 sr_disp_free_miranda = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_miranda } value = 1 }
@@ -8690,6 +9100,20 @@ sr_disp_hold_need_ariel = { value = 0 if = { limit = { global_var:sr_site_holder
 sr_disp_hold_loss_ariel = { value = 0 if = { limit = { global_var:sr_site_holder_ariel ?= this has_global_variable = sr_site_resisting_ariel } value = sr_site_hold_world_loss_ariel } }
 sr_disp_hold_months_ariel = { value = 0 if = { limit = { global_var:sr_site_holder_ariel ?= this has_global_variable = sr_site_resisting_ariel } value = sr_site_hold_months_ariel } }
 sr_disp_hold_steady_ariel = { value = 0 if = { limit = { global_var:sr_site_holder_ariel ?= this has_global_variable = sr_site_resisting_ariel sr_site_hold_world_loss_ariel <= 0 } value = 1 } }
+sr_disp_def_need_ariel = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_ariel ?= this }
+		value = sr_site_hold_need_ariel
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_ariel } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_ariel = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_ariel ?= this has_global_variable = sr_site_garrison_due_ariel sr_site_shared_marines_ariel < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_ariel ?= this has_global_variable = sr_site_resisting_ariel sr_site_hold_marines_ariel < sr_site_hold_need_ariel } value = 1 }
+}
 sr_disp_free_ariel = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_ariel } value = 1 }
@@ -8721,6 +9145,20 @@ sr_disp_hold_need_triton = { value = 0 if = { limit = { global_var:sr_site_holde
 sr_disp_hold_loss_triton = { value = 0 if = { limit = { global_var:sr_site_holder_triton ?= this has_global_variable = sr_site_resisting_triton } value = sr_site_hold_world_loss_triton } }
 sr_disp_hold_months_triton = { value = 0 if = { limit = { global_var:sr_site_holder_triton ?= this has_global_variable = sr_site_resisting_triton } value = sr_site_hold_months_triton } }
 sr_disp_hold_steady_triton = { value = 0 if = { limit = { global_var:sr_site_holder_triton ?= this has_global_variable = sr_site_resisting_triton sr_site_hold_world_loss_triton <= 0 } value = 1 } }
+sr_disp_def_need_triton = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_triton ?= this }
+		value = sr_site_hold_need_triton
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_triton } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_triton = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_triton ?= this has_global_variable = sr_site_garrison_due_triton sr_site_shared_marines_triton < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_triton ?= this has_global_variable = sr_site_resisting_triton sr_site_hold_marines_triton < sr_site_hold_need_triton } value = 1 }
+}
 sr_disp_free_triton = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_triton } value = 1 }
@@ -8752,6 +9190,20 @@ sr_disp_hold_need_proteus = { value = 0 if = { limit = { global_var:sr_site_hold
 sr_disp_hold_loss_proteus = { value = 0 if = { limit = { global_var:sr_site_holder_proteus ?= this has_global_variable = sr_site_resisting_proteus } value = sr_site_hold_world_loss_proteus } }
 sr_disp_hold_months_proteus = { value = 0 if = { limit = { global_var:sr_site_holder_proteus ?= this has_global_variable = sr_site_resisting_proteus } value = sr_site_hold_months_proteus } }
 sr_disp_hold_steady_proteus = { value = 0 if = { limit = { global_var:sr_site_holder_proteus ?= this has_global_variable = sr_site_resisting_proteus sr_site_hold_world_loss_proteus <= 0 } value = 1 } }
+sr_disp_def_need_proteus = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_proteus ?= this }
+		value = sr_site_hold_need_proteus
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_proteus } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_proteus = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_proteus ?= this has_global_variable = sr_site_garrison_due_proteus sr_site_shared_marines_proteus < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_proteus ?= this has_global_variable = sr_site_resisting_proteus sr_site_hold_marines_proteus < sr_site_hold_need_proteus } value = 1 }
+}
 sr_disp_free_proteus = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_proteus } value = 1 }
@@ -8783,6 +9235,20 @@ sr_disp_hold_need_pluto = { value = 0 if = { limit = { global_var:sr_site_holder
 sr_disp_hold_loss_pluto = { value = 0 if = { limit = { global_var:sr_site_holder_pluto ?= this has_global_variable = sr_site_resisting_pluto } value = sr_site_hold_world_loss_pluto } }
 sr_disp_hold_months_pluto = { value = 0 if = { limit = { global_var:sr_site_holder_pluto ?= this has_global_variable = sr_site_resisting_pluto } value = sr_site_hold_months_pluto } }
 sr_disp_hold_steady_pluto = { value = 0 if = { limit = { global_var:sr_site_holder_pluto ?= this has_global_variable = sr_site_resisting_pluto sr_site_hold_world_loss_pluto <= 0 } value = 1 } }
+sr_disp_def_need_pluto = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_pluto ?= this }
+		value = sr_site_hold_need_pluto
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_pluto } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_pluto = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_pluto ?= this has_global_variable = sr_site_garrison_due_pluto sr_site_shared_marines_pluto < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_pluto ?= this has_global_variable = sr_site_resisting_pluto sr_site_hold_marines_pluto < sr_site_hold_need_pluto } value = 1 }
+}
 sr_disp_free_pluto = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_pluto } value = 1 }
@@ -8814,6 +9280,20 @@ sr_disp_hold_need_eris = { value = 0 if = { limit = { global_var:sr_site_holder_
 sr_disp_hold_loss_eris = { value = 0 if = { limit = { global_var:sr_site_holder_eris ?= this has_global_variable = sr_site_resisting_eris } value = sr_site_hold_world_loss_eris } }
 sr_disp_hold_months_eris = { value = 0 if = { limit = { global_var:sr_site_holder_eris ?= this has_global_variable = sr_site_resisting_eris } value = sr_site_hold_months_eris } }
 sr_disp_hold_steady_eris = { value = 0 if = { limit = { global_var:sr_site_holder_eris ?= this has_global_variable = sr_site_resisting_eris sr_site_hold_world_loss_eris <= 0 } value = 1 } }
+sr_disp_def_need_eris = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_eris ?= this }
+		value = sr_site_hold_need_eris
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_eris } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_eris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_eris ?= this has_global_variable = sr_site_garrison_due_eris sr_site_shared_marines_eris < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_eris ?= this has_global_variable = sr_site_resisting_eris sr_site_hold_marines_eris < sr_site_hold_need_eris } value = 1 }
+}
 sr_disp_free_eris = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_eris } value = 1 }
@@ -8845,6 +9325,20 @@ sr_disp_hold_need_makemake = { value = 0 if = { limit = { global_var:sr_site_hol
 sr_disp_hold_loss_makemake = { value = 0 if = { limit = { global_var:sr_site_holder_makemake ?= this has_global_variable = sr_site_resisting_makemake } value = sr_site_hold_world_loss_makemake } }
 sr_disp_hold_months_makemake = { value = 0 if = { limit = { global_var:sr_site_holder_makemake ?= this has_global_variable = sr_site_resisting_makemake } value = sr_site_hold_months_makemake } }
 sr_disp_hold_steady_makemake = { value = 0 if = { limit = { global_var:sr_site_holder_makemake ?= this has_global_variable = sr_site_resisting_makemake sr_site_hold_world_loss_makemake <= 0 } value = 1 } }
+sr_disp_def_need_makemake = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_makemake ?= this }
+		value = sr_site_hold_need_makemake
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_makemake } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_makemake = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_makemake ?= this has_global_variable = sr_site_garrison_due_makemake sr_site_shared_marines_makemake < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_makemake ?= this has_global_variable = sr_site_resisting_makemake sr_site_hold_marines_makemake < sr_site_hold_need_makemake } value = 1 }
+}
 sr_disp_free_makemake = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_makemake } value = 1 }
@@ -8876,6 +9370,20 @@ sr_disp_hold_need_haumea = { value = 0 if = { limit = { global_var:sr_site_holde
 sr_disp_hold_loss_haumea = { value = 0 if = { limit = { global_var:sr_site_holder_haumea ?= this has_global_variable = sr_site_resisting_haumea } value = sr_site_hold_world_loss_haumea } }
 sr_disp_hold_months_haumea = { value = 0 if = { limit = { global_var:sr_site_holder_haumea ?= this has_global_variable = sr_site_resisting_haumea } value = sr_site_hold_months_haumea } }
 sr_disp_hold_steady_haumea = { value = 0 if = { limit = { global_var:sr_site_holder_haumea ?= this has_global_variable = sr_site_resisting_haumea sr_site_hold_world_loss_haumea <= 0 } value = 1 } }
+sr_disp_def_need_haumea = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_haumea ?= this }
+		value = sr_site_hold_need_haumea
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_haumea } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_haumea = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_haumea ?= this has_global_variable = sr_site_garrison_due_haumea sr_site_shared_marines_haumea < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_haumea ?= this has_global_variable = sr_site_resisting_haumea sr_site_hold_marines_haumea < sr_site_hold_need_haumea } value = 1 }
+}
 sr_disp_free_haumea = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_haumea } value = 1 }
@@ -8907,6 +9415,20 @@ sr_disp_hold_need_sedna = { value = 0 if = { limit = { global_var:sr_site_holder
 sr_disp_hold_loss_sedna = { value = 0 if = { limit = { global_var:sr_site_holder_sedna ?= this has_global_variable = sr_site_resisting_sedna } value = sr_site_hold_world_loss_sedna } }
 sr_disp_hold_months_sedna = { value = 0 if = { limit = { global_var:sr_site_holder_sedna ?= this has_global_variable = sr_site_resisting_sedna } value = sr_site_hold_months_sedna } }
 sr_disp_hold_steady_sedna = { value = 0 if = { limit = { global_var:sr_site_holder_sedna ?= this has_global_variable = sr_site_resisting_sedna sr_site_hold_world_loss_sedna <= 0 } value = 1 } }
+sr_disp_def_need_sedna = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_sedna ?= this }
+		value = sr_site_hold_need_sedna
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_sedna } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_sedna = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_sedna ?= this has_global_variable = sr_site_garrison_due_sedna sr_site_shared_marines_sedna < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_sedna ?= this has_global_variable = sr_site_resisting_sedna sr_site_hold_marines_sedna < sr_site_hold_need_sedna } value = 1 }
+}
 sr_disp_free_sedna = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_sedna } value = 1 }
@@ -8938,6 +9460,20 @@ sr_disp_hold_need_shackleton = { value = 0 if = { limit = { global_var:sr_site_h
 sr_disp_hold_loss_shackleton = { value = 0 if = { limit = { global_var:sr_site_holder_shackleton ?= this has_global_variable = sr_site_resisting_shackleton } value = sr_site_hold_world_loss_shackleton } }
 sr_disp_hold_months_shackleton = { value = 0 if = { limit = { global_var:sr_site_holder_shackleton ?= this has_global_variable = sr_site_resisting_shackleton } value = sr_site_hold_months_shackleton } }
 sr_disp_hold_steady_shackleton = { value = 0 if = { limit = { global_var:sr_site_holder_shackleton ?= this has_global_variable = sr_site_resisting_shackleton sr_site_hold_world_loss_shackleton <= 0 } value = 1 } }
+sr_disp_def_need_shackleton = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_shackleton ?= this }
+		value = sr_site_hold_need_shackleton
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_shackleton } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_shackleton = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_shackleton ?= this has_global_variable = sr_site_garrison_due_shackleton sr_site_shared_marines_shackleton < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_shackleton ?= this has_global_variable = sr_site_resisting_shackleton sr_site_hold_marines_shackleton < sr_site_hold_need_shackleton } value = 1 }
+}
 sr_disp_free_shackleton = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_shackleton } value = 1 }
@@ -8969,6 +9505,20 @@ sr_disp_hold_need_peary = { value = 0 if = { limit = { global_var:sr_site_holder
 sr_disp_hold_loss_peary = { value = 0 if = { limit = { global_var:sr_site_holder_peary ?= this has_global_variable = sr_site_resisting_peary } value = sr_site_hold_world_loss_peary } }
 sr_disp_hold_months_peary = { value = 0 if = { limit = { global_var:sr_site_holder_peary ?= this has_global_variable = sr_site_resisting_peary } value = sr_site_hold_months_peary } }
 sr_disp_hold_steady_peary = { value = 0 if = { limit = { global_var:sr_site_holder_peary ?= this has_global_variable = sr_site_resisting_peary sr_site_hold_world_loss_peary <= 0 } value = 1 } }
+sr_disp_def_need_peary = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_peary ?= this }
+		value = sr_site_hold_need_peary
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_peary } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_peary = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_peary ?= this has_global_variable = sr_site_garrison_due_peary sr_site_shared_marines_peary < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_peary ?= this has_global_variable = sr_site_resisting_peary sr_site_hold_marines_peary < sr_site_hold_need_peary } value = 1 }
+}
 sr_disp_free_peary = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_peary } value = 1 }
@@ -9000,6 +9550,20 @@ sr_disp_hold_need_tranquility = { value = 0 if = { limit = { global_var:sr_site_
 sr_disp_hold_loss_tranquility = { value = 0 if = { limit = { global_var:sr_site_holder_tranquility ?= this has_global_variable = sr_site_resisting_tranquility } value = sr_site_hold_world_loss_tranquility } }
 sr_disp_hold_months_tranquility = { value = 0 if = { limit = { global_var:sr_site_holder_tranquility ?= this has_global_variable = sr_site_resisting_tranquility } value = sr_site_hold_months_tranquility } }
 sr_disp_hold_steady_tranquility = { value = 0 if = { limit = { global_var:sr_site_holder_tranquility ?= this has_global_variable = sr_site_resisting_tranquility sr_site_hold_world_loss_tranquility <= 0 } value = 1 } }
+sr_disp_def_need_tranquility = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_tranquility ?= this }
+		value = sr_site_hold_need_tranquility
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_tranquility } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_tranquility = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_tranquility ?= this has_global_variable = sr_site_garrison_due_tranquility sr_site_shared_marines_tranquility < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_tranquility ?= this has_global_variable = sr_site_resisting_tranquility sr_site_hold_marines_tranquility < sr_site_hold_need_tranquility } value = 1 }
+}
 sr_disp_free_tranquility = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_tranquility } value = 1 }
@@ -9031,6 +9595,20 @@ sr_disp_hold_need_marius_hills = { value = 0 if = { limit = { global_var:sr_site
 sr_disp_hold_loss_marius_hills = { value = 0 if = { limit = { global_var:sr_site_holder_marius_hills ?= this has_global_variable = sr_site_resisting_marius_hills } value = sr_site_hold_world_loss_marius_hills } }
 sr_disp_hold_months_marius_hills = { value = 0 if = { limit = { global_var:sr_site_holder_marius_hills ?= this has_global_variable = sr_site_resisting_marius_hills } value = sr_site_hold_months_marius_hills } }
 sr_disp_hold_steady_marius_hills = { value = 0 if = { limit = { global_var:sr_site_holder_marius_hills ?= this has_global_variable = sr_site_resisting_marius_hills sr_site_hold_world_loss_marius_hills <= 0 } value = 1 } }
+sr_disp_def_need_marius_hills = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_marius_hills ?= this }
+		value = sr_site_hold_need_marius_hills
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_marius_hills } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_marius_hills = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_marius_hills ?= this has_global_variable = sr_site_garrison_due_marius_hills sr_site_shared_marines_marius_hills < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_marius_hills ?= this has_global_variable = sr_site_resisting_marius_hills sr_site_hold_marines_marius_hills < sr_site_hold_need_marius_hills } value = 1 }
+}
 sr_disp_free_marius_hills = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_marius_hills } value = 1 }
@@ -9062,6 +9640,20 @@ sr_disp_hold_need_daedalus = { value = 0 if = { limit = { global_var:sr_site_hol
 sr_disp_hold_loss_daedalus = { value = 0 if = { limit = { global_var:sr_site_holder_daedalus ?= this has_global_variable = sr_site_resisting_daedalus } value = sr_site_hold_world_loss_daedalus } }
 sr_disp_hold_months_daedalus = { value = 0 if = { limit = { global_var:sr_site_holder_daedalus ?= this has_global_variable = sr_site_resisting_daedalus } value = sr_site_hold_months_daedalus } }
 sr_disp_hold_steady_daedalus = { value = 0 if = { limit = { global_var:sr_site_holder_daedalus ?= this has_global_variable = sr_site_resisting_daedalus sr_site_hold_world_loss_daedalus <= 0 } value = 1 } }
+sr_disp_def_need_daedalus = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_daedalus ?= this }
+		value = sr_site_hold_need_daedalus
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_daedalus } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_daedalus = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_daedalus ?= this has_global_variable = sr_site_garrison_due_daedalus sr_site_shared_marines_daedalus < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_daedalus ?= this has_global_variable = sr_site_resisting_daedalus sr_site_hold_marines_daedalus < sr_site_hold_need_daedalus } value = 1 }
+}
 sr_disp_free_daedalus = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_daedalus } value = 1 }
@@ -9093,6 +9685,20 @@ sr_disp_hold_need_imbrium = { value = 0 if = { limit = { global_var:sr_site_hold
 sr_disp_hold_loss_imbrium = { value = 0 if = { limit = { global_var:sr_site_holder_imbrium ?= this has_global_variable = sr_site_resisting_imbrium } value = sr_site_hold_world_loss_imbrium } }
 sr_disp_hold_months_imbrium = { value = 0 if = { limit = { global_var:sr_site_holder_imbrium ?= this has_global_variable = sr_site_resisting_imbrium } value = sr_site_hold_months_imbrium } }
 sr_disp_hold_steady_imbrium = { value = 0 if = { limit = { global_var:sr_site_holder_imbrium ?= this has_global_variable = sr_site_resisting_imbrium sr_site_hold_world_loss_imbrium <= 0 } value = 1 } }
+sr_disp_def_need_imbrium = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_imbrium ?= this }
+		value = sr_site_hold_need_imbrium
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_imbrium } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_imbrium = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_imbrium ?= this has_global_variable = sr_site_garrison_due_imbrium sr_site_shared_marines_imbrium < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_imbrium ?= this has_global_variable = sr_site_resisting_imbrium sr_site_hold_marines_imbrium < sr_site_hold_need_imbrium } value = 1 }
+}
 sr_disp_free_imbrium = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_free_imbrium } value = 1 }

@@ -1500,7 +1500,7 @@ types space_race_widget_types
 	### window on this colony (colony_focus: sr_colony_focus its key, te_popup
 	### sr_colony). Under Races Only the row is the first line's icon and name,
 	### plain text: there is nothing to manage, so no window. Line 1: 24 + 180 + 24 + the widest
-	### view's part (Autonomy's 80 + 80 + 4) + 3 x 4 + 2 x 4 margin = 412; the
+	### view's part (Defenses' 224) + 3 x 4 + 2 x 4 margin = 472; the
 	### module cells 4 + 5 x 90 + 4 x 4 + 8 = 478, in the 480 column. Instances in te_sr_colony_rows
 	### (sr_sites_generated_rows.gui), one per world.
 	type te_sr_colony_row = flowcontainer {
@@ -1724,11 +1724,61 @@ types space_race_widget_types
 					}
 				}
 				### Defenses (Full Colonies): calm, blockaded, under assault, occupied
-				### (with the occupier's flag) or interdicted.
+				### (with the occupier's flag) or interdicted; beside it, from x 144,
+				### the marines the colony needs (the owner, 2026-12-04: "include the
+				### marines required for garrisons next to the status"): "Needs 2",
+				### red while a garrison or a hold waits on them (sr_disp_def_need_<key>,
+				### sr_disp_def_need_short_<key>). 140 + 4 + 80 = 224; line 1 is then
+				### 24 + 180 + 24 + 224 + 3 x 4 + 2 x 4 margin = 472, in the 480 column.
 				widget = {
 					visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_full'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_colony_view', 'defences') )]"
-					size = { 140 24 }
+					size = { 224 24 }
 					parentanchor = vcenter
+
+					flowcontainer = {
+						position = { 144 0 }
+						parentanchor = vcenter
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
+						tooltip = "je_space_race_widget_def_need_tt"
+						block "def_need_visible" {
+							visible = no
+						}
+
+						textbox = {
+							parentanchor = vcenter
+							autoresize = yes
+							max_width = 52
+							align = left|nobaseline
+							using = te_sr_fontsize_row
+							elide = right
+							default_format = "#grey"
+							text = "je_space_race_widget_def_need_label"
+						}
+						textbox = {
+							parentanchor = vcenter
+							autoresize = yes
+							max_width = 24
+							align = left|nobaseline
+							using = te_sr_fontsize_row
+							elide = right
+							default_format = "#v"
+							block "def_need" {}
+						}
+						textbox = {
+							parentanchor = vcenter
+							autoresize = yes
+							max_width = 24
+							align = left|nobaseline
+							using = te_sr_fontsize_row
+							elide = right
+							default_format = "#R"
+							block "def_need_short" {
+								visible = no
+							}
+						}
+					}
 
 					textbox = {
 						parentanchor = left|vcenter
@@ -2739,6 +2789,33 @@ types space_race_widget_types
 						}
 					}
 				}
+				### On the Moon and Mars, our people on the whole world, in a box
+				### of its own under People (the owner, 2026-12-04: "It should be
+				### under People"): Our Lunar or Martian Population, the caption
+				### linking the planetary population concept, the figure
+				### sr_world_people_<world> (|0 under 1,000, |K from it), the hover
+				### the battalions a hold of them all would take. Hidden elsewhere.
+				te_sr_page_tile_wide = {
+					block "world_people_visible" {
+						visible = no
+					}
+					blockoverride "tile_tooltip" {
+						block "world_people_tt" {}
+					}
+					blockoverride "tile_icon" {
+						texture = "gfx/interface/icons/generic_icons/population.dds"
+					}
+					blockoverride "tile_caption" {
+						block "world_people_caption" {}
+					}
+					blockoverride "tile_value" {
+						te_sr_page_value = {
+							default_format = "#v"
+							max_width = 400
+							block "world_people" {}
+						}
+					}
+				}
 
 				te_sr_page_heading = {
 					blockoverride "heading_text" {
@@ -2942,17 +3019,9 @@ types space_race_widget_types
 							blockoverride "tile_caption" {
 								text = "je_space_race_widget_ch_marines"
 							}
-							### On the Moon and Mars, our people on the world beside
-							### them (sr_world_people_<world>; playtest notes S2).
 							blockoverride "tile_value" {
 								te_sr_page_value = {
 									block "def_marines" {}
-								}
-								te_sr_page_value = {
-									default_format = "#grey"
-									block "def_world_people" {
-										visible = no
-									}
 								}
 							}
 						}
@@ -3007,6 +3076,39 @@ types space_race_widget_types
 												datacontext = "[State.GetCountry]"
 											}
 										}
+									}
+								}
+							}
+						}
+					}
+					### The marines the colony needs, the list's "Needs" cell beside
+					### its status (the owner, 2026-12-04): a Garrison order's
+					### battalions while one waits, else those a hold at the break
+					### level would take (sr_disp_def_need_<key>), red while a garrison
+					### or a hold waits on them.
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_def_need_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/generic_icons/battalions.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_ch_marines_needed"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "def_need" {}
+								}
+								te_sr_page_value = {
+									default_format = "#R"
+									block "def_need_short" {
+										visible = no
 									}
 								}
 							}
@@ -3270,6 +3372,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_a_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_a_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_a_dismantle_button" {}
 					}
@@ -3295,6 +3400,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_b_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_b_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_b_dismantle_button" {}
@@ -3322,6 +3430,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_hab_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_hab_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_hab_dismantle_button" {}
@@ -3355,6 +3466,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_port_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_port_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_port_dismantle_button" {}
 					}
@@ -3382,6 +3496,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_def_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_def_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_def_dismantle_button" {}
 					}
@@ -3408,6 +3525,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_mine_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_mine_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_mine_dismantle_button" {}
@@ -3441,6 +3561,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_yard_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_yard_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_yard_dismantle_button" {}
 					}
@@ -3472,6 +3595,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_lab_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_lab_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_lab_dismantle_button" {}
@@ -3505,6 +3631,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_culture_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_culture_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_culture_dismantle_button" {}
 					}
@@ -3536,6 +3665,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_resort_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_resort_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_resort_dismantle_button" {}
@@ -3569,6 +3701,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_black_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_black_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_black_dismantle_button" {}
 					}
@@ -3600,6 +3735,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_train_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_train_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_train_dismantle_button" {}
@@ -3633,6 +3771,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_bunker_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_bunker_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_bunker_dismantle_button" {}
 					}
@@ -3664,6 +3805,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_foundry_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_foundry_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_foundry_dismantle_button" {}
@@ -3697,6 +3841,9 @@ types space_race_widget_types
 					blockoverride "row_dismantling_months" {
 						block "mod_admin_dismantling_months" {}
 					}
+					blockoverride "row_dismantling_count" {
+						block "mod_admin_dismantling_count" {}
+					}
 					blockoverride "row_dismantle" {
 						block "mod_admin_dismantle_button" {}
 					}
@@ -3726,6 +3873,9 @@ types space_race_widget_types
 					}
 					blockoverride "row_dismantling_months" {
 						block "mod_terra_dismantling_months" {}
+					}
+					blockoverride "row_dismantling_count" {
+						block "mod_terra_dismantling_count" {}
 					}
 					blockoverride "row_dismantle" {
 						block "mod_terra_dismantle_button" {}
@@ -4108,6 +4258,49 @@ types space_race_widget_types
 		}
 	}
 
+	### A reading across the whole column (472): te_sr_page_tile's shape, for a
+	### caption too long for half of it ("Our Martian Population" and its
+	### concept link). The caption's and the figure's column is 472 - 54 - 8 = 410.
+	type te_sr_page_tile_wide = widget {
+		size = { 472 50 }
+		block "tile_tooltip" {}
+
+		background = {
+			using = entry_bg_simple
+		}
+		widget = {
+			size = { 42 42 }
+			position = { 4 0 }
+			parentanchor = left|vcenter
+
+			background = {
+				using = dark_area
+				alpha = 0.3
+			}
+			icon = {
+				size = { 34 34 }
+				parentanchor = center
+				block "tile_icon" {}
+			}
+		}
+		textbox = {
+			position = { 54 3 }
+			autoresize = yes
+			max_width = 410
+			elide = right
+			align = left|nobaseline
+			using = te_sr_fontsize_overview
+			block "tile_caption" {}
+		}
+		flowcontainer = {
+			position = { 54 23 }
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			block "tile_value" {}
+		}
+	}
+
 	### A tile's figure, or a word beside a heading.
 	type te_sr_page_value = textbox {
 		autoresize = yes
@@ -4228,7 +4421,9 @@ types space_race_widget_types
 				}
 			}
 		}
-		### Coming down: under the name (4 + 28 + 4 = 36 in), its months to go.
+		### Coming down: under the name (4 + 28 + 4 = 36 in), the levels the order
+		### takes down (the owner, 2026-12-04: more than one at a time) and its
+		### months to go. 200 + 40 + 120 + 60 + 3 x 4 = 432, in the 436 left.
 		flowcontainer = {
 			direction = horizontal
 			ignoreinvisible = yes
@@ -4240,12 +4435,32 @@ types space_race_widget_types
 			textbox = {
 				parentanchor = vcenter
 				autoresize = yes
-				max_width = 300
+				max_width = 200
 				align = left|nobaseline
 				using = te_sr_fontsize_row
 				elide = right
 				default_format = "#R"
 				text = "je_space_race_widget_mod_coming_down"
+			}
+			textbox = {
+				parentanchor = vcenter
+				autoresize = yes
+				max_width = 40
+				align = left|nobaseline
+				using = te_sr_fontsize_row
+				elide = right
+				default_format = "#v"
+				block "row_dismantling_count" {}
+			}
+			textbox = {
+				parentanchor = vcenter
+				autoresize = yes
+				max_width = 120
+				align = left|nobaseline
+				using = te_sr_fontsize_row
+				elide = right
+				default_format = "#R"
+				text = "je_space_race_widget_mod_months_left"
 			}
 			textbox = {
 				parentanchor = vcenter
@@ -7793,8 +8008,12 @@ types space_race_widget_types
 						block "fl_strength" {}
 					}
 				}
+				### Its hover: the rule, then what this fleet's tenders add (the
+				### owner, 2026-12-04; je_space_race_widget_fl_<n>_dv_tt).
 				te_sr_fl_gauge = {
-					tooltip = "je_space_race_widget_fl_dv_tt"
+					block "fl_dv_tt" {
+						tooltip = "je_space_race_widget_fl_dv_tt"
+					}
 					blockoverride "fg_label" {
 						text = "je_space_race_widget_fl_col_dv"
 					}
@@ -10063,6 +10282,12 @@ types space_race_widget_types
 				direction = horizontal
 				spacing = 4
 
+				### Upkeep (the owner, 2026-12-04): what the fleets' upkeep costs a
+				### week at our market's prices (sr_disp_sc_upkeep_cost), the share
+				### it adds to the line under it, and a go-to arrow at the top right
+				### opening Space Command's building, in the state the month's upkeep
+				### refresh found it in (sr_sc_state). The arrow sits past the
+				### caption: 78 + "Upkeep" < 206.
 				te_banking_ov_cell = {
 					tooltip = "je_space_race_widget_sc_upkeep_tt"
 					blockoverride "caption" {
@@ -10077,6 +10302,27 @@ types space_race_widget_types
 					blockoverride "word" {
 						te_banking_ov_word = {
 							text = "je_space_race_widget_ovc_sc_upkeep_word"
+						}
+					}
+					blockoverride "third_line" {
+						te_banking_ov_word = {
+							position = { 78 46 }
+							text = "je_space_race_widget_ovc_sc_upkeep_fig"
+						}
+					}
+					blockoverride "badge" {
+						widget = {
+							position = { 208 4 }
+							size = { 24 24 }
+							visible = "[JournalEntry.GetCountry.MakeScope.Var('sr_sc_state').IsSet]"
+							datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_sc_state').GetState]"
+
+							button_icon_goto = {
+								size = { 24 24 }
+								datacontext = "[State.GetBuilding('building_space_command')]"
+								tooltip = "je_space_race_widget_sc_open_tt"
+								onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
+							}
 						}
 					}
 				}
@@ -11009,7 +11255,9 @@ types space_race_widget_types
 						}
 					}
 					te_sr_fl_gauge = {
-						tooltip = "je_space_race_widget_fl_dv_tt"
+						block "fl_dv_tt" {
+							tooltip = "je_space_race_widget_fl_dv_tt"
+						}
 						blockoverride "fg_label" {
 							text = "je_space_race_widget_fl_col_dv"
 						}
