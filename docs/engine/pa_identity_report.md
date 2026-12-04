@@ -45,7 +45,7 @@ _None._
 ## Coverage
 
 - roots: 1191
-- definitions read: 2785
+- definitions read: 2786
 - vanilla definitions reached: 4
 - static modifiers read (added by a state action or the organizations' own script): 357
 - entities started (a journal entry, a decree, a trait, ...): 0
@@ -54,7 +54,7 @@ _None._
 
 ## Law groups that act by kind of people
 
-A state action, or the organizations' own script, that changes a law of one of these groups or its enactment chance fails. An organization may still ask for any of them, in either direction (its Demand, its petition, the government's pledge): a law names no people, and the identity rule is that nothing targets a specific ethnic or religious group (the owner, 2026-12-04).
+A state action, or the organizations' own script, that changes a law of one of these groups, or adds a modifier type named for one of these laws (its enactment chance or speed), fails; a general enactment modifier added behind a test of which law is being enacted is not caught. An organization may still ask for any of them, in either direction (its Demand, its petition, the government's pledge): a law names no people, and the identity rule is that nothing targets a specific ethnic or religious group (the owner, 2026-12-04). What limits a Demand is relevance: an organization petitions only for laws that bear on the people it speaks for (`ORG_DEMAND_GROUPS`, each type's groups with a reason).
 
 - `lawgroup_bodily_autonomy`: law_clade_citizenship: country_acceptance_no_shared_heritage_trait_add
 - `lawgroup_caste_hegemony`: law_affirmative_action: country_kshatriyas_education_access_mult

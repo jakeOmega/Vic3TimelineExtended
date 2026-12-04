@@ -327,8 +327,11 @@ AUDITS: tuple[Audit, ...] = (
         "builder never adds an entry. An organization may ask for a law of any group, in either direction: its "
         "Demand, its petition and the government's pledge read a law, store its number and name it, and none of "
         "that is a flag (the owner, 2026-12-04: the rule is that nothing targets a specific ethnic or religious "
-        "group, and a law names no people). Only a change of such a law, or of its enactment chance, by a state "
-        "action or the organizations' own script fails.",
+        "group, and a law names no people). Only a change of such a law by a state action or the organizations' own "
+        "script fails, or a modifier type named for one of these laws (its enactment chance or speed) that they add: "
+        "a general enactment modifier added behind a test of which law is being enacted is not caught. A law named "
+        "from a parameter is read with each call's arguments; one the audit cannot read fails. The government's "
+        "answer to an organization's petition is a state action.",
         note="The owner's bar (2026-12-01): an action may target the organization, even tyrannically, but not the "
              "kind of people. A read of identity in a trigger or a value is allowed outside a state action. "
              "`test_pa_identity_audit.py` holds a fixture of each forbidden and each allowed form, and each evasion "

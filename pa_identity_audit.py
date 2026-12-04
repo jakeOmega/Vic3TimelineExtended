@@ -26,12 +26,14 @@ definition it can name. It fails on:
     called, a call that hands it a culture or religion (a literal, a key, or a value read through a culture or
     religion link);
 (b) in a state action (the `te_pa_osa_*` scripted GUIs and effects, a scripted GUI, button, decision or interaction
-    of any prefix above, `te_pa_org_ai_quarter`, `te_pa_org_ai_posture`, the organizations' events, and what they
-    reach): any culture, religion, homeland or acceptance reading or argument at all (every engine trigger, effect and
+    of any prefix above, `te_pa_org_ai_quarter`, `te_pa_org_ai_posture`, the government's answer to a petition
+    (`te_pa_org_pt_grant`, `_refuse`, `_stand`, `_default`, `_ai_answer`, `_ai_lean`: STATE_NAMES), the
+    organizations' events, and what they reach): any culture, religion, homeland or acceptance reading or argument at all (every engine trigger, effect and
     iterator whose name holds one, and every value read through a culture or religion link: no selecting states by
     their people's share or homeland either); `change_pop_culture`, `change_pop_religion`, `move_pop`,
     `move_partial_pop`, `kill_population*` or `create_mass_migration`; a change of a law of a group that acts by kind
-    of people (`copy_laws` included, and a law the audit cannot read); or a modifier that acts by kind of people,
+    of people (`copy_laws` included; a law named from a parameter is read with each call's arguments, and one the
+    audit cannot read, still built from a parameter or defined by no file, fails); or a modifier that acts by kind of people,
     added, removed or carried by an entity it starts (below). A read of the action's own organization's people
     that decides only its availability or price fails here too: the owner allowed it (below), and the reviewed list
     holds that, not a rule;
@@ -127,12 +129,16 @@ and whitewashing at worst."). A law names no people. So an organization may ask 
 above included, in either direction: its Demand (`most_desired_law`), its petition, the government's pledge and the
 AI's answer read a law (`has_law`, `is_enacting_law`, `law_is_available`, `law_stance`), store its number and name it
 in text, and none of that is a flag (test_pa_identity_audit.py's DemandRuleTest pins the forms both ways). What the
-law groups bind is script that changes a law (`activate_law`, `start_enactment`, `copy_laws`) or its enactment chance
-(a modifier): in a state action (b), which is aimed at one organization, often one people's, so a law it changed would
+law groups bind is script that changes a law (`activate_law`, `start_enactment`, `copy_laws`), or that adds a modifier
+type named for one of these laws (`country_enactment_success_chance_<law>_add` and the like, KIND_ENACTMENT): in a
+state action (b), which is aimed at one organization, often one people's, so a law it changed would
 answer that people with a law on everyone of their standing; and in the organizations' own doing (c), since no
 organization enacts a law (the country does, through its own enactment). Slices B1 and C of the organizations had
 read the law groups as a bar on what an organization may ask for and left those laws out of its Demand; the owner's
-note of 2026-12-04 corrected that over-strict reading.
+note of 2026-12-04 corrected that over-strict reading. What limits a Demand is relevance, not this audit: an
+organization petitions only for laws that bear on the people it speaks for (the owner's ruling of the same day: a law
+"orthogonal to the reason for the organization" is not its Demand), each type's groups listed with a reason in
+`private_actors_config.ORG_DEMAND_GROUPS` and held by test_pa_org_pt.py.
 
 Not caught, and what guards it (#2287's residue too): a walk over the organizations made in a definition of theirs
 that nothing calls is read as a dispatcher's (each walked organization's own doing), as a country's quarter is; the row's
@@ -145,7 +151,9 @@ effect filled it by a people's share (the audit follows calls, not data: review,
 stores countries and states, never a people); a script-only modifier type with a neutral name that the mod's script
 reads elsewhere to act by kind (review of any new type: `acts_by_kind`'s words, and its note in
 `modifier_type_definitions`); an ideology given to a character or a group, a diplomatic action, a building's methods
-changed later by the player.
+changed later by the player. A general enactment modifier (`country_law_enactment_success_add` and the like) added
+behind a test of which law is being enacted (`is_enacting_law`): only a modifier type named for one of the law groups'
+laws is read as a push on that law (DemandRuleTest's DEMAND_GAP pins it; review).
 
 **Availability and price** (decided by the owner, 2026-12-02; held by the reviewed list since the coordinator's
 decision of the same day). The owner, asked "whether a government action may read an organization's own people when
@@ -193,8 +201,12 @@ ROOT_PREFIXES = ("te_pa_org_", "te_pa_osa_", "te_pa_orgv_", "te_pa_ofv_", "te_pa
                  "te_pa_gen_ma_")
 STATE_PREFIXES = ("te_pa_osa_",)
 # The AI government's two state actions outside te_pa_osa_*: its quarter's action and its posture (te_pa_ma_turn's call,
-# the counterpart of the page's posture buttons, te_pa_osa_posture_*_sgui).
-STATE_NAMES = ("te_pa_org_ai_quarter", "te_pa_org_ai_posture")
+# the counterpart of the page's posture buttons, te_pa_osa_posture_*_sgui). And the government's answer to an
+# organization's petition (the review of 2026-12-04): its grant, its refusal, standing aside, the default when the time
+# runs out, the AI's answer and the AI's lean, each the state's act on one organization, held to (b) as a te_pa_osa_*.
+STATE_NAMES = ("te_pa_org_ai_quarter", "te_pa_org_ai_posture",
+               "te_pa_org_pt_grant", "te_pa_org_pt_refuse", "te_pa_org_pt_stand", "te_pa_org_pt_default",
+               "te_pa_org_pt_ai_answer", "te_pa_org_pt_ai_lean")
 VERB_PREFIXES = ("te_pa_orgv_",)
 EVENT_PREFIX = "te_pa_org."
 DEF_DIRS = {
@@ -1621,7 +1633,19 @@ def _law_of(value) -> str | None:
         return value.removeprefix("law_type:")
     if re.fullmatch(r"law_[A-Za-z0-9_]+", value):
         return value
+    if re.fullmatch(r"law_[A-Za-z0-9_$-]+", value) and "$" in value:
+        return value
     return None
+
+
+def _law_readings(law: str, calls) -> list[str]:
+    """The laws a law name written in a definition names: itself, or, built from a parameter (`$LAW$`,
+    `law_minority_rights_$KIND$`), the name with each call's arguments put in (still holding a `$` where none fills it,
+    so the caller fails it closed)."""
+    if "$" not in law:
+        return [law]
+    got = sorted({_subst(law, dict(args)) for args in calls})
+    return got or [law]
 
 
 # --- (c) and (d): "its own movement", checked (#2287) ---------------------------------------------------------------
@@ -2587,14 +2611,23 @@ def check_definition(name: str, kind: str, rel: str, node: Node, keys: set[str],
         # law from an organization's effect; one of a group that acts by kind would be the same act)
         if (state or verb) and n.key in LAW_CHANGES:
             code, by = ("b_law", "a state action") if state else ("c_law", who)
+            written = n.value if isinstance(n.value, str) else "{ ... }"
             law = _law_of(n.value)
             if law is None:
-                flag(n, code, f"`{n.key}` in {by} names a law the audit cannot read "
-                              f"(`{n.value if isinstance(n.value, str) else '{ ... }'}`)")
-            elif law in laws:
-                why = (ctx or {}).get("law_why", {}).get(law)
-                flag(n, code, f"{by} changes `{law}`, a law of a group that acts by kind of people"
-                              + (f" ({why})" if why else ""))
+                flag(n, code, f"`{n.key}` in {by} names a law the audit cannot read (`{written}`)")
+            else:
+                # the review of 2026-12-04: a law built from a parameter is read with each call's arguments, and one
+                # still built from a parameter, or that neither the mod nor vanilla defines, fails closed
+                known = (ctx or {}).get("all_laws")
+                for one in _law_readings(law, (ctx or {}).get("args_of", {}).get(name, ())):
+                    if "$" in one or (known is not None and one not in known):
+                        flag(n, code, f"`{n.key}` in {by} names a law the audit cannot read (`{written}`"
+                                      + (f", read as `{one}`" if one != law else "") + "): built from a parameter "
+                                      "no call fills, or a law neither the mod nor vanilla defines")
+                    elif one in laws:
+                        why = (ctx or {}).get("law_why", {}).get(one)
+                        flag(n, code, f"{by} changes `{one}`, a law of a group that acts by kind of people"
+                                      + (f" (`{written}`)" if one != law else "") + (f" ({why})" if why else ""))
         if (state or verb) and n.key in LAW_COPIES:
             flag(n, "b_law" if state else "c_law", f"`{n.key}` in {'a state action' if state else who}: it copies "
                  "another country's laws, its citizenship and church-and-state laws among them")
@@ -2862,6 +2895,17 @@ def call_index(defs, vanilla: set[str], others) -> list[tuple[str, tuple, str | 
     return out
 
 
+def _args_of(runs) -> dict:
+    """{definition: [the arguments of each call the reaches followed into it]}, a call without arguments (a root's own
+    reading, or a call with none) left out where another fills them: a law named from a parameter is read with these
+    (`_law_readings`), and with none it stays unread and fails closed."""
+    out: dict = {}
+    for run in runs:
+        for name, args, _site in run.contexts:
+            out.setdefault(name, set()).add(tuple(args))
+    return {name: sorted(a for a in calls if a) or [()] for name, calls in out.items()}
+
+
 def outside_calls(index, roots: set[str], names: set[str]) -> set:
     """{(definition, its arguments)} for every call with arguments of one of a reach's `roots` from a mod definition
     outside what it reached (`names`) or from a file outside the definitions: what the reach walks on from, so a name
@@ -2983,6 +3027,10 @@ def audit(mod_state=None, mod_path: str | None = None, vanilla_dir: str | None =
     ctx = {"defs": defs, "triggers": {n for n, (k, _f, _d) in defs.items() if k == "trigger"},
            "values": {n for n, (k, _f, _d) in defs.items() if k == "value"},
            "law_why": {law: f"{group_of[law]}, {law_groups[group_of[law]]}" for law in laws},
+           # every law the mod or vanilla defines, and each definition's calls' arguments (a law built from a
+           # parameter, the review of 2026-12-04)
+           "all_laws": set(group_of) or None,
+           "args_of": _args_of(runs.values()),
            "pop_saved": _pop_saved(defs, runs["all"].names | runs["b"].names | runs["c"].names),
            "callers": call_sites(defs, vanilla, others, runs.values()), "links": scope_links(),
            "onaction_parents": onaction_parents(others)}
@@ -3170,10 +3218,13 @@ def render_report(result: AuditResult, reviewed: tuple[dict, ...] | None = None)
             f"- entities started (a journal entry, a decree, a trait, ...): {result.entities_read}",
             f"- flags: {len(result.unreviewed)}", f"- reviewed: {len(result.exemptions)}", "",
             "## Law groups that act by kind of people", "",
-            "A state action, or the organizations' own script, that changes a law of one of these groups or its "
-            "enactment chance fails. An organization may still ask for any of them, in either direction (its Demand, "
-            "its petition, the government's pledge): a law names no people, and the identity rule is that nothing "
-            "targets a specific ethnic or religious group (the owner, 2026-12-04).", ""]
+            "A state action, or the organizations' own script, that changes a law of one of these groups, or adds a "
+            "modifier type named for one of these laws (its enactment chance or speed), fails; a general enactment "
+            "modifier added behind a test of which law is being enacted is not caught. An organization may still ask "
+            "for any of them, in either direction (its Demand, its petition, the government's pledge): a law names no "
+            "people, and the identity rule is that nothing targets a specific ethnic or religious group (the owner, "
+            "2026-12-04). What limits a Demand is relevance: an organization petitions only for laws that bear on the "
+            "people it speaks for (`ORG_DEMAND_GROUPS`, each type's groups with a reason).", ""]
     for group, why in sorted(result.law_groups.items()):
         out.append(f"- `{group}`: {why}")
     out.append("")
