@@ -248,9 +248,11 @@ of those checks: `.github/workflows/ci.yml` runs `preflight.py --ci --only <grou
 | `--ci` | Stream each check's output under a log group, and run `organize_loc`'s writer as well as its `--check` |
 | `--real-paths` | Use this machine's game paths. By default every check gets CI's dummy `VIC3_*` paths and no `PYTHONPATH`, even on a machine with the game, so the answer is CI's: with a real install some audits read vanilla's files and report differently (#1271, #1349) |
 
-Two checks exist only here, not as scripts of their own: `py311` tokenizes every Python file for f-string syntax
-3.11 rejects and 3.12 accepts (the string's own quote, a backslash, a comment or a line break inside the braces),
-and `line-endings` fails when one of the four CRLF docs has gained LF lines. `effect-count` runs
+Three checks exist only here, not as scripts of their own. `compile311` byte-compiles the tracked Python files with
+`python3.11`, as a pull request's CI runs 3.12 alone: CI's checks job sets 3.11 up beside its own Python, and there a
+missing one fails, while a machine without it skips the check. `py311`, its stand-in there, tokenizes every Python file
+for f-string syntax 3.11 rejects and 3.12 accepts (the string's own quote, a backslash, a comment or a line break
+inside the braces). And `line-endings` fails when one of the four CRLF docs has gained LF lines. `effect-count` runs
 `scripts/analysis/scripted_effect_budget.py --check`: the mod's scripted effects against the largest total measured
 to load (70,000 on vanilla 1.15.3, where nothing hung; 1.15.2 hung at 8,190), a guard against a runaway generator.
 
@@ -336,9 +338,9 @@ day or something"):
 
 | Event | Python | Jobs | Tests |
 |---|---|---|---|
-| A pull request | 3.12 | Checks (python, content, audits, docs) and the unit tests in two parts, side by side | The daily tier only where the pull request's diff (`--base HEAD^1`) reaches it |
+| A pull request | 3.12, and 3.11 to byte-compile (`compile311`) | Checks (python, content, audits, docs) and the unit tests in two parts, side by side | The daily tier only where the pull request's diff (`--base HEAD^1`) reaches it |
 | A push to `main`, a run started by hand | 3.11 and 3.12 | Checks and the unit tests, one job each per version | Everything (`--daily`) |
-| The daily run, 10:23 UTC on `main` | 3.11 and 3.12 | The same, and on failure a job that opens the issue "CI: the daily run failed", or comments on the open one | Everything (`--daily`) |
+| The daily run, 10:23 UTC on `main` | 3.11 and 3.12 | The same, and on a failure or a timeout a job that opens the issue "CI: the daily run failed", or comments on the open one | Everything (`--daily`) |
 
 **The daily tier** is `scripts/preflight.py`'s `DAILY_TESTS`: test files, or single tests (`test_x.py::Class::test_y`),
 that are slow and that ordinary pull requests rarely break. Each entry says why and names the paths it reads (`reads`).
@@ -349,8 +351,8 @@ scope errors) never belongs there: that is the audits' and the pull request's wo
 entry whose file, class or test is gone, since `--deselect` ignores an unknown id.
 
 What a pull request can now break without its CI noticing, until the next push to `main` or the daily run: a daily-tier
-test, through a file its `reads` don't name; and anything only Python 3.11 rejects that the `py311` check doesn't scan
-for (a 3.12-only library call, a float that differs in its last place). A failure there reads as a failure of `main`,
+test, through a file its `reads` don't name; and what Python 3.11 rejects only at run time (a 3.12-only library call,
+a float that differs in its last place). 3.11's syntax errors fail the pull request's `compile311`. A failure there reads as a failure of `main`,
 not of the pull request that caused it: find the cause in the commits since the last green run.
 
 `--shard K/N` splits the test files with `SHARD_WEIGHTS`, each file's seconds, heaviest first, each to the lighter part

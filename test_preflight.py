@@ -228,6 +228,49 @@ class Py311Tests(unittest.TestCase):
         self.assertTrue(result.ok, result.output)
 
 
+@unittest.skipIf(sys.version_info[:2] == (3, 11), "on 3.11 the compile check is the 3.11 one")
+class Compile311Tests(unittest.TestCase):
+    """A pull request's CI runs 3.12 alone, so the checks job byte-compiles with python3.11 too."""
+
+    def run_check(self, files, which, ci=False):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, source in files.items():
+                with open(os.path.join(tmp, name), "w", encoding="utf-8") as fh:
+                    fh.write(source)
+            listed = "".join(f"{name}\n" for name in files) + "left_out_by_the_sparse_checkout.py\n"
+            context = preflight.Ctx(env=dict(os.environ), ci=ci, changed=None)
+            with mock.patch.object(preflight, "REPO_ROOT", tmp), \
+                    mock.patch.object(preflight, "git", return_value=listed), \
+                    mock.patch.object(preflight.shutil, "which", return_value=which):
+                result = preflight.check_compile_311(context)
+            left = sorted(os.listdir(tmp))
+        return result, left
+
+    def test_it_compiles_the_tracked_files_and_names_one_that_fails(self):
+        # This interpreter stands in for python3.11: what is checked is that every file on disk is compiled.
+        good = {"good.py": "x = 1\n"}
+        result, left = self.run_check(good, sys.executable)
+        self.assertTrue(result.ok, result.output)
+        self.assertEqual(left, ["good.py"], "no byte-code beside the files")
+        result, _ = self.run_check({**good, "bad.py": "def f(:\n"}, sys.executable)
+        self.assertFalse(result.ok)
+        self.assertIn("bad.py", result.output)
+
+    def test_no_python3_11_skips_here_and_fails_in_ci(self):
+        result, _ = self.run_check({"good.py": "x = 1\n"}, None)
+        self.assertTrue(result.ok)
+        self.assertIn("py311", result.skipped)
+        result, _ = self.run_check({"good.py": "x = 1\n"}, None, ci=True)
+        self.assertFalse(result.ok)
+
+    def test_the_checks_job_sets_up_3_11_beside_its_python(self):
+        with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as fh:
+            workflow = fh.read()
+        checks = workflow[workflow.index("\n  checks:"):workflow.index("\n  tests:")]
+        self.assertRegex(checks, r"python-version: '3\.11'")
+        self.assertIn("--only python", checks)
+
+
 class LineEndingTests(unittest.TestCase):
     def test_crlf_docs_are_crlf(self):
         result = preflight.check_line_endings(ctx())

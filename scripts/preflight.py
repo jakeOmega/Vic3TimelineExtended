@@ -36,13 +36,16 @@ Exit code: 0 when every check that ran passed, 1 otherwise.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import fnmatch
 import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import tokenize
 from dataclasses import dataclass, field
@@ -170,10 +173,41 @@ def changed_paths(base: str, required: bool = True) -> list | None:
 
 # --------------------------------------------------------------------------- checks
 
+def check_compile_311(ctx: Ctx) -> Result:
+    """A pull request's CI runs Python 3.12 alone, and a push to main and the daily run use 3.11 too: so byte-compile
+    the tracked Python files with python3.11 as well, and 3.12-only syntax fails on the pull request. CI's checks job
+    sets up 3.11 beside its own Python, so there it is required. A machine without python3.11 skips it, and
+    check_py311_fstrings, the commonest case, stands in."""
+    if sys.version_info[:2] == (3, 11):
+        return Result(True, skipped="this Python is 3.11: the compile check already is")
+    py311 = shutil.which("python3.11")
+    if py311 is None:
+        if ctx.ci:
+            return Result(False, "No python3.11 on PATH: the CI job must set up 3.11 beside its own Python.")
+        return Result(True, skipped="no python3.11 here: the py311 f-string scan stands in")
+    # The tracked files that are on disk (CI's sparse checkout leaves gfx/ out), never a local .venv's packages.
+    files = [f for f in git("ls-files", "*.py").split("\n") if f and os.path.isfile(os.path.join(REPO_ROOT, f))]
+    if ctx.changed is not None:
+        files = [f for f in files if f in set(ctx.changed)]
+    if not files:
+        return Result(True, skipped="no Python file changed")
+    # The byte-code goes to a temporary folder (PYTHONPYCACHEPREFIX), not beside the files. Chunked: the list is long.
+    out, ok = [], True
+    with tempfile.TemporaryDirectory(prefix="preflight311-") as cache:
+        ctx311 = dataclasses.replace(ctx, env={**ctx.env, "PYTHONPYCACHEPREFIX": cache})
+        for i in range(0, len(files), 400):
+            res = sh(ctx311, [py311, "-m", "compileall", "-q", *files[i:i + 400]])
+            ok = ok and res.ok
+            out.append(res.output)
+    return Result(ok, "".join(out))
+
+
 def check_py311_fstrings(ctx: Ctx) -> Result:
     """CI also runs Python 3.11, which rejects what 3.12 allows inside an
     f-string's braces (PEP 701): the string's own quote, a backslash, a comment.
-    3.12's compileall can't see it, so scan the tokens."""
+    3.12's compileall can't see it, so scan the tokens. compile311 runs 3.11
+    itself where python3.11 is installed (CI's checks job); this scan is the
+    stand-in on a machine without it."""
     if sys.version_info < (3, 12):
         return Result(True, skipped="this Python is 3.11: compileall already rejects them")
     files = git("ls-files", "*.py").split("\n")
@@ -303,14 +337,18 @@ DAILY_TESTS: tuple[Daily, ...] = (
     # Chosen 2026-12-04 from CI's slowest tests (--durations=25 of runs of 2026-12-03/04) and files timed locally a
     # batch at a time. A range of seconds in CI is over those runs: the runners differ about twofold in speed.
     Daily("test_econ_growth_sim.py",
-          "The growth sim, a balance tool (#1034): toy data and its committed dataset, no rule of the mod's own. "
-          "Over 200 s timed locally beside other runs; TestCli alone 40 to 51 s in CI.",
-          ("scripts/analysis/econ_*",)),
+          "The growth sim, a balance tool (#1034), on toy data, its committed dataset and the mod's own numbers: "
+          "TestScenarios and TestSweep load the mod's buildings, production methods, technologies, goods, script "
+          "values and defines (econ_sim_data.load_mod_data). A content pull request that renames or retunes one of "
+          "those can break the tool, never the game, and the daily run reports it. Over 200 s timed locally beside "
+          "other runs; TestCli alone 40 to 51 s in CI.",
+          ("scripts/analysis/econ_*", "common/defines/extra_defines.txt")),
     Daily("test_pa_org.py::NamesTest::test_no_built_part_lands_on_a_real_organization",
           "No generated organization name is a real one's: every name part under every culture's adjective against "
-          "the denylist. A naming rule, not an engine one, broken by a new part or denylist line. 62 to 111 s in CI.",
+          "the denylist. A naming rule, not an engine one, broken by a new part, culture, religion or denylist "
+          "line. 62 to 111 s in CI.",
           ("scripts/generators/private_actors_config*", "scripts/generators/gen_private_actors.py",
-           "scripts/generators/data/org_name_denylist.txt")),
+           "scripts/generators/data/org_name_denylist.txt", "common/cultures/*.txt", "common/religions/*.txt")),
     Daily("test_script_argument_audit.py::LiveTreeTests",
           "script_argument_audit over the whole mod: the same check the audits run on every pull request "
           "(--strict). 32 to 51 s in CI.",
@@ -325,7 +363,9 @@ DAILY_TESTS: tuple[Daily, ...] = (
           ("common/*/te_culture_merge*", "scripts/generators/gen_culture_merge*", "script_argument_audit.py")),
     Daily("test_loc_root_context_audit.py::RepoTests",
           "loc_root_context_audit over the whole mod (the audits run it on every pull request), and that its walk "
-          "reaches as far as it did. Its setUpClass took 55 to 78 s in CI.",
+          "reaches as far as it did. A one-line status_desc naming a missing key, which only its "
+          "test_every_status_desc_gives_its_keys caught, is script_loc_reference_audit's since 2026-12-04, also on "
+          "every pull request. Its setUpClass took 55 to 78 s in CI.",
           ("national_info_binding.py", "gui_test_helpers.py", "test_te_system_tab_bodies.py",
            "scripts/generators/gen_te_systems_window.py")),
     Daily("test_release_census_inputs.py",
@@ -523,6 +563,9 @@ CHECKS: tuple[Check, ...] = (
     # --- python ---------------------------------------------------------------
     Check("compile", "python", "Byte-compile every Python file",
           command(PY, "-m", "compileall", "-q", "."), PYTHON),
+    Check("compile311", "python", "Byte-compile every Python file with Python 3.11 too",
+          check_compile_311, PYTHON,
+          fix="Rewrite what 3.11 rejects (the error names the file and line), or install python3.11 to see it."),
     Check("py311", "python", "No f-string syntax Python 3.11 rejects",
           check_py311_fstrings, PYTHON,
           fix="Lift the quoted or backslashed part out of the braces into a variable."),

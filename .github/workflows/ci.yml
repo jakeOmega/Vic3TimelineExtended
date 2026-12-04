@@ -13,11 +13,12 @@ name: CI
 # What runs when (2026-12-04, the owner: "Our tests run a long time - we may want to make some run only once a day or
 # something"):
 #
-# - A pull request: Python 3.12 only. The checks and the unit tests are separate jobs that run side by side, and the
+# - A pull request: Python 3.12, and 3.11 only to byte-compile the repo's Python (preflight's compile311 check, in the
+#   checks job). The checks and the unit tests are separate jobs that run side by side, and the
 #   tests are split in two jobs by file (scripts/preflight.py --shard). The daily tier (preflight's DAILY_TESTS: slow
 #   tests ordinary pull requests rarely break) runs only where the pull request's diff touches what a test reads.
 # - A push to main, the daily run (cron) and a run started by hand: Python 3.11 and 3.12, every test, the daily tier
-#   included (--daily). The daily run opens an issue, or comments on the open one, when it fails.
+#   included (--daily). The daily run opens an issue, or comments on the open one, when it fails or times out.
 on:
   # `push` is scoped to main so a PR branch doesn't run the whole matrix twice
   # (once for the branch push, once for the pull_request event). `pull_request`
@@ -74,6 +75,16 @@ jobs:
           sparse-checkout-cone-mode: false
           filter: blob:none
 
+      # 3.11 beside the job's Python, for preflight's compile311 check: a pull
+      # request runs 3.12 alone, and this way 3.12-only syntax fails on the pull
+      # request, not on main. Set up first, so the step below leaves `python3`
+      # the job's version and `python3.11` on the PATH.
+      - name: Set up Python 3.11 (byte-compile only)
+        if: ${{ matrix.python-version != '3.11' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
@@ -102,8 +113,9 @@ jobs:
       # are audit_registry.py's, and scripts/run_audits.py runs them in
       # parallel. test_audit_registry.py fails if a group has no step.
       #
-      # compileall, the 3.11 f-string scan and `ruff check .` (rules in
-      # ruff.toml, `[lint] select = ["F"]`; zero findings since #277).
+      # compileall with the job's Python and with 3.11, the 3.11 f-string scan
+      # (the stand-in on a machine without python3.11) and `ruff check .`
+      # (rules in ruff.toml, `[lint] select = ["F"]`; zero findings since #277).
       - name: Python — compile, lint
         if: ${{ !cancelled() }}
         run: python3 scripts/preflight.py --ci --only python
@@ -203,8 +215,9 @@ jobs:
     name: Report a failed daily run
     needs: [checks, tests]
     # Only the daily run: a pull request's or a push's failure is in front of
-    # whoever is watching it.
-    if: ${{ always() && github.event_name == 'schedule' && (needs.checks.result == 'failure' || needs.tests.result == 'failure') }}
+    # whoever is watching it. A job past its timeout-minutes ends "cancelled",
+    # not "failure", so that counts too.
+    if: ${{ always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
     runs-on: ubuntu-latest
     permissions:
       issues: write
