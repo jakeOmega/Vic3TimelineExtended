@@ -369,11 +369,12 @@ te_pa_rec_do_verdict = {
 #     ceiling) and, harsh, a year nearer turning mild (te_pa_town_grow_welfare). Its harsh town nearest mild first, so
 #     its harsh towns turn mild one by one; else its weakest town with room to buy; else its weakest
 #     (te_pa_rec_load_welfare);
-#   - only when every town it holds is mild and none has room to buy (te_pa_dv_full_h), and it is under its cap by size,
-#     does the year found a further town instead, at its seat or its next state as above. Arbitration never founds a
-#     further town.
+#   - only when every town it holds is mild and its towns are built up (te_pa_rec_built_up: its one full; with several,
+#     fewer than te_pa_rec_build_at_once still below their ceilings, the owner's two at once of 2026-12-04), and it is
+#     under its cap by size, does the year found a further town instead, at its seat or its next state as above.
+#     Arbitration never founds a further town.
 # A firm with one town and a cap of 1, every firm of 1836 but the largest, does as before step 3. So does a diversifying
-# firm (te_pa_dv_can_town), whose towns are all full: its year founds the next.
+# firm (te_pa_dv_can_town), whose towns are built up: its year founds the next.
 te_pa_town_from_welfare = {
 	clear_saved_scope = te_pa_town_pick
 	if = {
@@ -393,7 +394,7 @@ te_pa_town_from_welfare = {
 					NOT = { has_variable = te_pa_rec_town_harsh_n }
 					var:te_pa_rec_town_harsh_n <= 0
 				}
-				te_pa_dv_full_h = { H = town }
+				te_pa_rec_built_up = { H = town }
 			}
 			te_pa_town_welfare_site = yes
 		}

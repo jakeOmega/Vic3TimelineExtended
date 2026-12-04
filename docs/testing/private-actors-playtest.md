@@ -4562,10 +4562,15 @@ best (the owner's 2020 save: SAP may hold 7 laboratories and 19 of each other ki
      stays (the Modifiers tooltip), and at the next quarter it reads the one left; when the last ends, the modifier
      goes.
 734. **How fast Technical Lead and Paternalism firms fill their caps.** In the 2020 save, note SAP's (or the largest
-     firm's) laboratories and foundations at the start and after ten and twenty years. The model (PR #2385's body,
-     D1) has a firm of SAP's size found one every three to four years, each once the last is full: two laboratories in
-     3 to 4 years and seven in 18 to 24, nineteen foundations in 54 to 72 (and fewer while its Standing is over its
-     line). Much faster than that means a gate is not holding.
+     firm's) laboratories and foundations at the start and after ten and twenty years. Since the owner's two at once
+     (2026-12-04, `te_pa_rec_build_at_once` 2), the model (track pa-fillpace, PR #2385's model with the rule in) has a
+     firm of SAP's size found its second once the first is full, then the next while one other is still below its
+     ceiling: two laboratories in 3 to 4 years, seven in 10 to 13 and all seven at their ceiling in 13 to 17;
+     nineteen foundations in 28 to 37, all at their ceiling in 31 to 41 (fewer while its Standing is over its line);
+     nineteen towns by welfare in 27 to 36. A firm should found the next of a kind only while no more than one of
+     that kind is below its ceiling (a raised ceiling may open them all at once, and then it waits), and never two of
+     a kind in one year. Much faster than that means a gate is not holding; about PR #2385's pace (seven laboratories
+     in 18 to 24 years) means the two at once is not.
 735. **A rival's pressure on several towns.** A rival stirs up a firm with several towns: every town's ceiling falls 10
      (the row's ceiling hover names the rival), not only the strongest's; when one of the towns ends, the pressure
      stays on the others.
