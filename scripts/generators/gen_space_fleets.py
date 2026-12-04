@@ -980,8 +980,13 @@ def _cf_reuse_ok(n: int, stage: str, loc: str, code: str) -> str:
     sr_cf_slot_for_<loc>_<stage>). At war, no enemy fleet there or bound there
     is as fast as its own drive (sr_fl_cf_outpaced; Stage 3: the world's war hold,
     sr_cf_war_clear_<loc>, reads our newest drive, and a fleet that never
-    refits may fly an older one)."""
+    refits may fly an older one). One colony ship alone (the review of Stage 3:
+    a reused stack spent every ship on one launch, and its leftovers founded
+    worlds nobody chose); a stack of a player's waits for the player's orders.
+    An AI's stack, inherited from a player, may go, since the AI has no other
+    orders for it (§ 5; its leftovers found there, sr_fl_cf_founds_itself)."""
     return (f"{var(n, 'cf_idle_at_earth')} = yes {var(n, 'colony_stage_value')} >= {stage} "
+            f"OR = {{ {var(n, 'colony_value')} = 1 is_ai = yes }} "
             f"{var(n, f'may_depart_{loc}')} = yes NOT = {{ sr_fl_cf_outpaced = {{ N = {n} CODE = {code} }} }}")
 
 
@@ -2752,9 +2757,9 @@ def render_colony_effects() -> list[str]:
             "# A colony fleet of ours waiting at Earth with no site (§ 5, the owner's C-9:",
             "# reuse at Earth; for a player as for the AI since the review of the colony",
             "# ships PR) that the launch to LOC can send instead of a new ship: of ships of",
-            "# the new world's stage or higher (local_var:sr_cf_new_stage), and its own",
-            "# propellant covering the leg. The lowest such slot in local_var:sr_fl_n, 0",
-            "# none. The same test as sr_cf_slot_for_<loc>_<stage>.",
+            "# the new world's stage or higher (local_var:sr_cf_new_stage), one ship alone",
+            "# (an AI's stack too), and its own propellant covering the leg. The lowest such",
+            "# slot in local_var:sr_fl_n, 0 none. The same test as sr_cf_slot_for_<loc>_<stage>.",
             "sr_fl_cf_find_reuse = {",
             "\tset_local_variable = { name = sr_fl_n value = 0 }"]
     out += _chain([(_cf_reuse_ok(n, "local_var:sr_cf_new_stage", "$LOC$", "$CODE$"),

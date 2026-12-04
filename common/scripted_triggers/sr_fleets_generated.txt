@@ -11077,15 +11077,15 @@ sr_cf_slot_for_inner_2 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 2 sr_fl_1_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 2 } } }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 2 sr_fl_2_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 2 } } }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 2 sr_fl_3_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 2 } } }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 2 sr_fl_4_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 2 } } }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 2 sr_fl_5_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 2 } } }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 2 sr_fl_6_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 2 } } }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 2 sr_fl_7_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 2 } } }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 2 sr_fl_8_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 2 } } }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 2 sr_fl_9_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 2 } } }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 2 OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 2 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 2 OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 2 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 2 OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 2 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 2 OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 2 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 2 OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 2 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 2 OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 2 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 2 OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 2 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 2 OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 2 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 2 OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 2 } } }
 			}
 		}
 	}
@@ -11096,15 +11096,15 @@ sr_cf_slot_for_inner_3 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 3 sr_fl_1_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 2 } } }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 3 sr_fl_2_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 2 } } }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 3 sr_fl_3_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 2 } } }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 3 sr_fl_4_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 2 } } }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 3 sr_fl_5_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 2 } } }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 3 sr_fl_6_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 2 } } }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 3 sr_fl_7_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 2 } } }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 3 sr_fl_8_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 2 } } }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 3 sr_fl_9_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 2 } } }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 3 OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 2 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 3 OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 2 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 3 OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 2 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 3 OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 2 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 3 OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 2 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 3 OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 2 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 3 OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 2 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 3 OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 2 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 3 OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_inner = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 2 } } }
 			}
 		}
 	}
@@ -11115,15 +11115,15 @@ sr_cf_slot_for_mars_1 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 1 sr_fl_1_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 3 } } }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 1 sr_fl_2_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 3 } } }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 1 sr_fl_3_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 3 } } }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 1 sr_fl_4_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 3 } } }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 1 sr_fl_5_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 3 } } }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 1 sr_fl_6_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 3 } } }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 1 sr_fl_7_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 3 } } }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 1 sr_fl_8_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 3 } } }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 1 sr_fl_9_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 3 } } }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 1 OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 3 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 1 OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 3 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 1 OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 3 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 1 OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 3 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 1 OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 3 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 1 OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 3 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 1 OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 3 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 1 OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 3 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 1 OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_mars = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 3 } } }
 			}
 		}
 	}
@@ -11134,15 +11134,15 @@ sr_cf_slot_for_asteroids_1 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 1 sr_fl_1_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 4 } } }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 1 sr_fl_2_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 4 } } }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 1 sr_fl_3_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 4 } } }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 1 sr_fl_4_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 4 } } }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 1 sr_fl_5_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 4 } } }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 1 sr_fl_6_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 4 } } }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 1 sr_fl_7_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 4 } } }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 1 sr_fl_8_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 4 } } }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 1 sr_fl_9_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 4 } } }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 1 OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 4 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 1 OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 4 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 1 OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 4 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 1 OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 4 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 1 OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 4 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 1 OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 4 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 1 OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 4 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 1 OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 4 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 1 OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_asteroids = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 4 } } }
 			}
 		}
 	}
@@ -11153,15 +11153,15 @@ sr_cf_slot_for_jupiter_2 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 2 sr_fl_1_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 5 } } }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 2 sr_fl_2_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 5 } } }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 2 sr_fl_3_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 5 } } }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 2 sr_fl_4_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 5 } } }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 2 sr_fl_5_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 5 } } }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 2 sr_fl_6_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 5 } } }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 2 sr_fl_7_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 5 } } }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 2 sr_fl_8_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 5 } } }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 2 sr_fl_9_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 5 } } }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 2 OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 5 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 2 OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 5 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 2 OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 5 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 2 OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 5 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 2 OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 5 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 2 OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 5 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 2 OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 5 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 2 OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 5 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 2 OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_jupiter = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 5 } } }
 			}
 		}
 	}
@@ -11172,15 +11172,15 @@ sr_cf_slot_for_saturn_3 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 3 sr_fl_1_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 6 } } }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 3 sr_fl_2_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 6 } } }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 3 sr_fl_3_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 6 } } }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 3 sr_fl_4_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 6 } } }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 3 sr_fl_5_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 6 } } }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 3 sr_fl_6_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 6 } } }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 3 sr_fl_7_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 6 } } }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 3 sr_fl_8_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 6 } } }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 3 sr_fl_9_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 6 } } }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 3 OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 6 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 3 OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 6 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 3 OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 6 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 3 OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 6 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 3 OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 6 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 3 OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 6 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 3 OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 6 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 3 OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 6 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 3 OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_saturn = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 6 } } }
 			}
 		}
 	}
@@ -11191,15 +11191,15 @@ sr_cf_slot_for_uranus_4 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 4 sr_fl_1_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 7 } } }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 4 sr_fl_2_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 7 } } }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 4 sr_fl_3_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 7 } } }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 4 sr_fl_4_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 7 } } }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 4 sr_fl_5_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 7 } } }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 4 sr_fl_6_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 7 } } }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 4 sr_fl_7_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 7 } } }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 4 sr_fl_8_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 7 } } }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 4 sr_fl_9_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 7 } } }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 4 OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 7 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 4 OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 7 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 4 OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 7 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 4 OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 7 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 4 OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 7 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 4 OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 7 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 4 OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 7 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 4 OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 7 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 4 OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_uranus = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 7 } } }
 			}
 		}
 	}
@@ -11210,15 +11210,15 @@ sr_cf_slot_for_neptune_4 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 4 sr_fl_1_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 8 } } }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 4 sr_fl_2_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 8 } } }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 4 sr_fl_3_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 8 } } }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 4 sr_fl_4_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 8 } } }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 4 sr_fl_5_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 8 } } }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 4 sr_fl_6_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 8 } } }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 4 sr_fl_7_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 8 } } }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 4 sr_fl_8_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 8 } } }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 4 sr_fl_9_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 8 } } }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 4 OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 8 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 4 OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 8 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 4 OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 8 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 4 OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 8 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 4 OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 8 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 4 OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 8 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 4 OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 8 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 4 OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 8 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 4 OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_neptune = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 8 } } }
 			}
 		}
 	}
@@ -11229,15 +11229,15 @@ sr_cf_slot_for_kuiper_5 = {
 		AND = {
 			sr_colonies_full_enabled = yes
 			OR = {
-				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 5 sr_fl_1_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 9 } } }
-				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 5 sr_fl_2_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 9 } } }
-				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 5 sr_fl_3_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 9 } } }
-				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 5 sr_fl_4_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 9 } } }
-				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 5 sr_fl_5_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 9 } } }
-				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 5 sr_fl_6_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 9 } } }
-				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 5 sr_fl_7_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 9 } } }
-				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 5 sr_fl_8_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 9 } } }
-				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 5 sr_fl_9_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 9 } } }
+				AND = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= 5 OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = 9 } } }
+				AND = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= 5 OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = 9 } } }
+				AND = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= 5 OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = 9 } } }
+				AND = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= 5 OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = 9 } } }
+				AND = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= 5 OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = 9 } } }
+				AND = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= 5 OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = 9 } } }
+				AND = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= 5 OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = 9 } } }
+				AND = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= 5 OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = 9 } } }
+				AND = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= 5 OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_kuiper = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = 9 } } }
 			}
 		}
 	}

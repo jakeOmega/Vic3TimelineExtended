@@ -25,7 +25,8 @@
 # colony fleet would land), _new_stage (its stage) and _new_goal (its goal, the
 # price of a ship) set: the programme's colony ship goes up in a fleet of its
 # own bound for the location LOC (code CODE), in the lowest empty slot. A colony
-# fleet of ours waiting at Earth with no site goes first, when its ships' stage
+# fleet of ours waiting at Earth with no site goes first, when it carries one
+# ship (an AI's any number; Stage 3's review) and its ships' stage
 # and propellant serve (sr_fl_cf_find_reuse; the owner's C-9: reuse at Earth,
 # "good ideas"). That holds for a player as for the AI since the review of the
 # colony ships PR: otherwise a player's waiting fleet held a slot for good. The
@@ -73,14 +74,19 @@ sr_fl_cf_launch = {
 	}
 }
 
-# Our colony fleet at Earth in slot N sent instead (§ 5): the price of a ship,
-# the world's goal, back into the bar, so the trip spends only an off-window
-# launch's premium; no new slot. The ships aboard were paid for by the launch
-# that sent them first, so a player's are not paid for twice. It flies its own
-# leg, at its own drive, so its landing month goes into the inbound record as
-# it is.
+# Our colony fleet at Earth in slot N sent instead (§ 5), one ship alone (an
+# AI's stack too: sr_fl_cf_find_reuse): no new slot. The launch has spent the
+# world's cost (its goal and any off-window premium), and the ship already up
+# was paid for when it was built, at its own stage's goal. That goal comes back
+# into the bar (sr_fl_<n>_cf_ship_goal; the review of Stage 3: the world's goal
+# came back, so a ship built for a later stage lost the difference), and the
+# ship is the world's stage from now on, so the total paid for it is the
+# world's cost, as a new ship's would be, and Found's refund reads what was
+# paid. It flies its own leg, at its own drive, so its landing month goes into
+# the inbound record as it is.
 sr_fl_cf_reuse = {
-	change_variable = { name = sr_progress_solar_colonization add = local_var:sr_cf_new_goal }
+	change_variable = { name = sr_progress_solar_colonization add = sr_fl_$N$_cf_ship_goal }
+	set_variable = { name = sr_fl_$N$_colony_stage value = local_var:sr_cf_new_stage }
 	sr_fl_cf_send = { N = $N$ LOC = $LOC$ CODE = $CODE$ }
 	set_local_variable = {
 		name = sr_cf_new_arrive
@@ -124,13 +130,14 @@ sr_fl_cf_land_all = {
 
 # The arrival rule (Stage 3). A fleet carrying colony ships at a location founds
 # there by itself, with no click, only when the programme sent it or the AI
-# owns it (sr_fl_cf_founds_itself, read once at the start of the pass): a
-# programme fleet (Automatic, with a site of its own) founds its own world if
-# Found is possible there, then the other worlds there within its ships' stage,
-# one a ship, in the same pass (sr_fl_cf_found_here_at); an AI's fleet with no
-# site founds what it may there (the owner's C-9 for the AI: "found if they
-# can"). A player's fleet with no site (By hand, one whose errand ended, or one
-# that took ships in a Transfer) never founds by itself: the player chooses with
+# owns it (sr_fl_cf_founds_itself, read again before each ship): a programme
+# fleet (Automatic, with a site of its own) founds its own world if Found is
+# possible there, else another world there within its ships' stage
+# (sr_fl_cf_found_here_at), and that ends its errand; an AI's fleet founds what
+# it may there, one a ship, in the same pass (the owner's C-9 for the AI: "found
+# if they can"). A player's fleet with no site (By hand, one whose errand ended,
+# one the player sent with Go, or one that took ships in a Transfer) never
+# founds by itself: the player chooses with
 # Found (sr_fleet_found_sgui; the owner's C-9: "it should just be a fleet at that
 # location - you can order it home, use a command like the land marines button
 # to select a new site"). With a fleet of a power at war with us there a fleet
@@ -146,6 +153,11 @@ sr_fl_cf_land_at = {
 			sr_fl_$N$_carries_colony = yes
 			has_variable = sr_fl_$N$_loc
 		}
+		# The loop asks again each ship whether the fleet founds by itself: a
+		# programme fleet's first founding ends its errand, so a player's ships
+		# left aboard wait for Found, and an AI's found on (the review of Stage 3).
+		# Only an AI's fleet can have ships left: a programme fleet of a player's
+		# carries one ship (a launch builds one, and Automatic reuses a lone ship).
 		if = {
 			limit = {
 				sr_fl_$N$_can_found = yes
@@ -157,6 +169,7 @@ sr_fl_cf_land_at = {
 				limit = {
 					sr_fl_$N$_carries_colony = yes
 					sr_fl_$N$_can_found = yes
+					sr_fl_cf_founds_itself = { N = $N$ }
 				}
 				sr_fl_cf_found_here_at = { N = $N$ }
 			}
@@ -187,7 +200,10 @@ sr_fl_cf_land_at = {
 # (sr_site_found_<key>, sr_cf_after_found). A programme fleet that founds
 # another world than its own tells a player once (.92). A fleet left with no
 # colony ships and below the minimum strength is cleared; one with strength
-# keeps going as a warfleet.
+# keeps going as a warfleet. A programme fleet that founds any world, its own
+# or another there, has done its errand: its site goes, so no waiting notice
+# follows the diverted one in the same pass (the review of Stage 3: both .92s
+# then showed the waiting text).
 sr_fl_cf_found_site = {
 	if = {
 		limit = {
@@ -201,14 +217,11 @@ sr_fl_cf_found_site = {
 	sr_site_found_$KEY$ = yes
 	sr_cf_after_found = { INDEX = $INDEX$ }
 	change_variable = { name = sr_fl_$N$_colony subtract = 1 }
-	# A programme fleet that founded its own world has done its errand: any
-	# ships left aboard are a fleet with no site, with no notice. They found
-	# any other world there they may (sr_fl_cf_land_at), else wait.
+	# Any ships left aboard are a fleet with no site, with no notice: an AI's
+	# found any other world there they may (sr_fl_cf_land_at), and a player's
+	# wait for Found.
 	if = {
-		limit = {
-			has_variable = sr_fl_$N$_colony_site
-			var:sr_fl_$N$_colony_site = $INDEX$
-		}
+		limit = { has_variable = sr_fl_$N$_colony_site }
 		remove_variable = sr_fl_$N$_colony_site
 	}
 	if = {
@@ -732,22 +745,22 @@ sr_fl_cf_found_by_hand = {
 }
 
 # The refund at Found (§ 3.4): what one of slot N's colony ships is worth (its
-# stage's goal, sr_fl_<n>_cf_ship_goal, the figure the Found popup shows) past
-# the world KEY's own goal (sr_cf_goal_<key>, which carries the Moon Landing's
-# discount), so a ship spent on a world of a lower goal wastes nothing; never
-# below 0. None at a programme fleet's own world, whose launch paid that
-# world's own cost. Read before the founding takes the ship.
+# stage's goal, sr_fl_<n>_cf_ship_goal) past the world KEY's own goal
+# (sr_cf_goal_<key>, which carries the Moon Landing's discount), so a ship
+# spent on a world of a lower goal wastes nothing; never below 0. The Found
+# popup shows the same figure. A programme fleet's ship is of its own world's
+# stage (a launch builds it so, and a reuse relabels it: sr_fl_cf_reuse), so
+# its own world returns nothing by the same rule (the review of Stage 3: a
+# rule of its own made the popup show a figure the click didn't pay). Read
+# before the founding takes the ship, since the last ship's founding clears
+# the slot.
 sr_fl_cf_found_refund = {
-	set_local_variable = { name = sr_cf_refund value = 0 }
-	if = {
-		limit = { NOT = { var:sr_fl_$N$_colony_site ?= $INDEX$ } }
-		set_local_variable = {
-			name = sr_cf_refund
-			value = {
-				value = sr_fl_$N$_cf_ship_goal
-				subtract = sr_cf_goal_$KEY$
-				min = 0
-			}
+	set_local_variable = {
+		name = sr_cf_refund
+		value = {
+			value = sr_fl_$N$_cf_ship_goal
+			subtract = sr_cf_goal_$KEY$
+			min = 0
 		}
 	}
 }

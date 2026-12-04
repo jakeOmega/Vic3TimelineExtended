@@ -12876,45 +12876,45 @@ sr_fl_cf_launch_by_local = {
 # A colony fleet of ours waiting at Earth with no site (§ 5, the owner's C-9:
 # reuse at Earth; for a player as for the AI since the review of the colony
 # ships PR) that the launch to LOC can send instead of a new ship: of ships of
-# the new world's stage or higher (local_var:sr_cf_new_stage), and its own
-# propellant covering the leg. The lowest such slot in local_var:sr_fl_n, 0
-# none. The same test as sr_cf_slot_for_<loc>_<stage>.
+# the new world's stage or higher (local_var:sr_cf_new_stage), one ship alone
+# (an AI's stack too), and its own propellant covering the leg. The lowest such
+# slot in local_var:sr_fl_n, 0 none. The same test as sr_cf_slot_for_<loc>_<stage>.
 sr_fl_cf_find_reuse = {
 	set_local_variable = { name = sr_fl_n value = 0 }
 	if = {
-		limit = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_1_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = $CODE$ } } }
+		limit = { sr_fl_1_cf_idle_at_earth = yes sr_fl_1_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_1_colony_value = 1 is_ai = yes } sr_fl_1_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 1 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 1 }
 	}
 	else_if = {
-		limit = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_2_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = $CODE$ } } }
+		limit = { sr_fl_2_cf_idle_at_earth = yes sr_fl_2_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_2_colony_value = 1 is_ai = yes } sr_fl_2_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 2 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 2 }
 	}
 	else_if = {
-		limit = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_3_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = $CODE$ } } }
+		limit = { sr_fl_3_cf_idle_at_earth = yes sr_fl_3_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_3_colony_value = 1 is_ai = yes } sr_fl_3_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 3 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 3 }
 	}
 	else_if = {
-		limit = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_4_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = $CODE$ } } }
+		limit = { sr_fl_4_cf_idle_at_earth = yes sr_fl_4_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_4_colony_value = 1 is_ai = yes } sr_fl_4_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 4 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 4 }
 	}
 	else_if = {
-		limit = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_5_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = $CODE$ } } }
+		limit = { sr_fl_5_cf_idle_at_earth = yes sr_fl_5_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_5_colony_value = 1 is_ai = yes } sr_fl_5_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 5 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 5 }
 	}
 	else_if = {
-		limit = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_6_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = $CODE$ } } }
+		limit = { sr_fl_6_cf_idle_at_earth = yes sr_fl_6_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_6_colony_value = 1 is_ai = yes } sr_fl_6_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 6 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 6 }
 	}
 	else_if = {
-		limit = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_7_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = $CODE$ } } }
+		limit = { sr_fl_7_cf_idle_at_earth = yes sr_fl_7_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_7_colony_value = 1 is_ai = yes } sr_fl_7_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 7 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 7 }
 	}
 	else_if = {
-		limit = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_8_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = $CODE$ } } }
+		limit = { sr_fl_8_cf_idle_at_earth = yes sr_fl_8_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_8_colony_value = 1 is_ai = yes } sr_fl_8_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 8 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 8 }
 	}
 	else_if = {
-		limit = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= local_var:sr_cf_new_stage sr_fl_9_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = $CODE$ } } }
+		limit = { sr_fl_9_cf_idle_at_earth = yes sr_fl_9_colony_stage_value >= local_var:sr_cf_new_stage OR = { sr_fl_9_colony_value = 1 is_ai = yes } sr_fl_9_may_depart_$LOC$ = yes NOT = { sr_fl_cf_outpaced = { N = 9 CODE = $CODE$ } } }
 		set_local_variable = { name = sr_fl_n value = 9 }
 	}
 }
