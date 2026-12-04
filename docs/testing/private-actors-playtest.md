@@ -3951,3 +3951,66 @@ Byzantium save shows the figures.
      in a sentence.
 614. **No flip back.** The same firm, a year on, still seeks its other goal while its cartel stands near its ceiling;
      it turns back to Dominance only if the cartel is broken or falls well below its ceiling.
+
+### The play-test notes of 2026-12-04: an organization's Demand may name any law of its cause (items 615 to 625; 2026-12-04)
+
+The owner's rule (private_actors.md § Organizations, "The rule the identity bar serves, and laws"): a Demand may name a
+law of any group, citizenship, church and state, minority rights and language policy included, in either direction.
+`ORG_DEMAND_LAWS` gained those groups' laws; the Demand is still its movement's `most_desired_law`, so which law the
+engine names is what these items read. Since the review of 2026-12-04 a Demand counts (is written, sets the Demand's
+pressure and can be petitioned for) only where its law is open, it bears on the people the organization speaks for
+(the owner's ruling of the same day: each type's law groups in `ORG_DEMAND_GROUPS`), and on citizenship and minority
+rights only where it moves the country the type's way (the breadth gate, `ORG_DEMAND_LADDERS`,
+`te_pa_gen_od_barred`); otherwise the organization has no Demand that turn and pursues another aim. A plain
+build serves: Austria at the start (Czech, Polish and other cultural minorities; Subjecthood and Discrimination), a
+country with a religious minority (the Ottoman Empire, Russia), the United States or Brazil (a slave revolt), and any
+country once a fascist or cultural majority movement passes 3% (set its support from the console if none does).
+
+615. **A cultural minority asks for wider rights.** In Austria at the start, a cultural minority's organization at
+     Moderate, at its yearly turn: its aim reads "Its Demand (Indifference)", or a citizenship law broader than
+     Subjecthood (Racialized, Assimilatory or Universal Citizenship), and its petition offers the pledge. Where its
+     movement's first law is Cultural Citizenship, on Subjecthood's rung, it has no Demand that turn and takes another
+     aim. Protection appears once the country can enact it.
+616. **Never narrower than the law in force (the breadth gate).** A cultural minority whose movement's ideology approves
+     a narrower law than the one in force (Cultural or Racialized Citizenship in a country at Universal Citizenship,
+     or Indifference under Protection): its organization has no Demand that turn. Its aim is another, its page shows
+     no "Its Demand (...)" line and no petition names that law. In a country at Protection it may name Affirmative
+     Action, which the first three pluralist ideologies now approve. The script reads the gate as it reads any trigger;
+     what this checks is that `has_law` on each rung reads the country's law in force (`te_pa_gen_od_barred`'s
+     `owner = { NOT = { OR = { has_law = ... } } }`), and that the engine's `most_desired_law` does not keep naming a
+     barred law year after year while the movement wants something else it could have.
+617. **A supremacist organization asks for narrower rights.** A fascist or cultural majority organization at Moderate
+     or Militant: its Demand names a law on migration, Ancestral Citizenship, Violent Hostility, Ghettoization or
+     another its ideology wants, never a citizenship or minority law broader than the one in force; a Grant pledges it,
+     and an AI government grants it only where a governing group is above neutral on the law and none below.
+618. **A religious minority, and a law its country cannot enact.** A religious minority's organization asks for
+     Devolved Administration, Feudal Contracts, a ministry of religion or Total Separation, never a caste law (the
+     Hindu nationalists' may), Primogeniture or No Women's Rights (outside its cause). Where its movement's first law is
+     one its country cannot enact (a law a technology has not unlocked), it has no Demand that turn: no "Its Demand"
+     line, no Demand pressure (it takes another aim), and no petition. `te_pa_gen_od_open` gates the write at its turn
+     and the pressure.
+619. **A slave revolt and the pro-slavery movement.** A slave revolt's organization asks for Slavery Banned; a
+     pro-slavery organization for a slavery law (Slave Trade, Debt Slavery, Legacy Slavery).
+620. **Its foe.** A National organization with such a Demand that turns to Assassinate (Armed) aims at the leader of
+     the governing group most against its law: for a minority's Universal Citizenship or Protection, a group that
+     disapproves of it. (The paramilitary right aims at the Trade Unions or a left voice instead, whatever its Demand.)
+621. **The words.** Hover Its Demand on the page: the text reads as plain sentences, says a minority's organization asks
+     only for wider citizenship or minority rights and a paramilitary whose program ranks peoples only for narrower
+     ones, and gives the order petition, then Campaign while Moderate, then Rally. The ledger line, the petition's
+     alerts and its event name the law as Laws shows it.
+622. **The Union keeps to work and welfare.** A Union whose movement's first law is Universal Suffrage, a tax or an AI
+     law has no Demand that turn; one whose first law is Workers' Protections, Compulsory Primary Schooling, a welfare
+     law or an automation law names it.
+623. **Terms name the law.** An Underground or Armed organization with a Demand petitions for terms: the event reads
+     "an amnesty for its members, and our pledge to enact <the law>", and Grant's tooltip names the law. One with no
+     Demand it could be pledged keeps the old text, and Grant's tooltip says it has no Demand to pledge.
+624. **A minority's Demand under Official Nationality.** In Russia (Official Nationality, Subjecthood's rung), a cultural
+     minority whose first law is Cultural Citizenship has no Demand; one whose first is Racialized Citizenship or
+     broader names it.
+625. **How often a cause leaves no Demand.** An organization's Demand counts only in its type's law groups
+     (`ORG_DEMAND_GROUPS`), and the engine gives one law, its movement's `most_desired_law`. Over a few decades of an
+     observed game, note how many organizations of each kind show "Its Demand (...)" at some point. Watch for a type
+     whose movement's first law sits outside its cause year after year (a religious minority's Primogeniture, a
+     socialist's state atheism, a fascist's police or army law), which leaves it without a Demand for good. If that is
+     common, the fix is to pick the Demand from the type's own groups by its ideologies' stances instead of
+     `most_desired_law`.

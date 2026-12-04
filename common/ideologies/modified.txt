@@ -17003,7 +17003,7 @@ INJECT:ideology_pluralist_movement_1 = {
 		law_minority_rights_discrimination = disapprove
 		law_minority_rights_indifference = approve
 		law_minority_rights_protection = approve
-		law_minority_rights_affirmative_action = neutral
+		law_minority_rights_affirmative_action = approve
 	}
 }
 
@@ -17015,7 +17015,7 @@ INJECT:ideology_pluralist_movement_2 = {
 		law_minority_rights_discrimination = disapprove
 		law_minority_rights_indifference = approve
 		law_minority_rights_protection = approve
-		law_minority_rights_affirmative_action = neutral
+		law_minority_rights_affirmative_action = approve
 	}
 }
 
@@ -17027,7 +17027,7 @@ INJECT:ideology_pluralist_movement_3 = {
 		law_minority_rights_discrimination = disapprove
 		law_minority_rights_indifference = approve
 		law_minority_rights_protection = approve
-		law_minority_rights_affirmative_action = neutral
+		law_minority_rights_affirmative_action = approve
 	}
 	lawgroup_ministry_of_refugee_affairs = {
 		law_no_ministry_of_refugee_affairs = neutral
