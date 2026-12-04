@@ -56,12 +56,17 @@
 #                         for, so these flags, not `exists`, say whether
 #                         scope:te_hc_host, the hybrids and a local culture are
 #                         this state's
+#   te_hc_into_<group>    per state, under Hybrid Cultures: 1 where the language
+#                         step converted a pop of the group into the local culture,
+#                         2 into the hybrid, else 0 (te_hc_reset_into), for the lift
+#                         of the new-community penalty (te_hc_lift_communities)
 #   te_hc_best, te_hc_cnt, te_hc_here, te_hc_done   working values of the helpers
 # Temporary scopes: te_hc_owner (country), te_hc_state, te_hc_host,
 # te_hc_capital, te_hc_capital_host, te_hc_cand, te_hc_shared_state,
 # te_hc_bridge_from and te_hc_bridge_to (a culture and the primary culture it is
-# tested against), te_hc_l_<group> (a local culture), and te_hc_t_<group> (a
-# hybrid; saved by the generated te_hcg_save_targets).
+# tested against), te_hc_l_<group> (a local culture), te_hc_t_<group> (a
+# hybrid; saved by the generated te_hcg_save_targets), and te_hc_lift (the
+# culture whose community te_hc_lift_community lifts).
 #
 # No culture is named in this file: traits and saved scopes only
 # (test_assimilation_cultures_pass.py).
@@ -208,7 +213,8 @@ te_hc_find_bridged = {
 
 # State scope. One state's pass: the host, then under Hybrid Cultures the
 # hybrids of the host's language and the local cultures, then one walk of the
-# state's pops.
+# state's pops, then under Hybrid Cultures the lift of the new-community
+# penalty on each culture the language step converted pops into.
 te_hc_state_pass = {
 	save_temporary_scope_as = te_hc_state
 	set_local_variable = { name = te_hc_has_host value = 0 }
@@ -220,10 +226,15 @@ te_hc_state_pass = {
 			limit = { local_var:te_hc_mode = 1 }
 			te_hcg_save_targets = yes
 			te_hc_find_locals = yes
+			te_hc_reset_into = yes
 		}
 		every_scope_pop = {
 			limit = { te_hc_pop_taken = yes }
 			te_hc_convert_pop = yes
+		}
+		if = {
+			limit = { local_var:te_hc_mode = 1 }
+			te_hc_lift_communities = yes
 		}
 	}
 }
@@ -499,6 +510,7 @@ te_hc_language_step = {
 			limit = { local_var:te_hc_has_local_$G$ > 0 }
 			change_pop_culture = { target = scope:te_hc_l_$G$ value = te_hc_pop_step }
 			set_local_variable = { name = te_hc_done value = 1 }
+			set_local_variable = { name = te_hc_into_$G$ value = 1 }
 		}
 		else_if = {
 			limit = {
@@ -508,6 +520,97 @@ te_hc_language_step = {
 			}
 			change_pop_culture = { target = scope:te_hc_t_$G$ value = te_hc_pop_step }
 			set_local_variable = { name = te_hc_done value = 1 }
+			set_local_variable = { name = te_hc_into_$G$ value = 2 }
 		}
+	}
+}
+
+# ---- The new-community penalty ----
+#
+# A culture's first people in a state found a cultural community there, which
+# starts below the culture's acceptance in the country and climbs back a point a
+# year: CULTURAL_COMMUNITY_ACCEPTANCE_DELTA_ON_SPAWN -0.4 of the maximum of 100,
+# CULTURAL_COMMUNITY_ACCEPTANCE_DELTA_DECAY_PER_MONTH 0.0833 points (the mod's,
+# extra_defines.txt; docs/vanilla/vanilla_economy_reference.md § 8.3). A hybrid
+# the language step makes is such a newcomer, so for some 30 years it sat below
+# the other cultures of its heritage group in the state: the engine, which keeps
+# a pop inside its group and sends it to the group's most accepted culture
+# there, sent pops away from the hybrid and into an older culture of the group
+# (Maghrebi into Sephardic in French Algeria, Workshop, 2026-12-04), and the
+# pass sent them back the next year. The lift sets the community's delta to 0
+# in the year the pass converts pops into it: these are people of the state who
+# took up the host's language, not newcomers. Lifted only for a culture the
+# language step converted pops into in this state this pass, so a culture that
+# arrives by migration keeps the penalty, as in the base game.
+
+# Any scope. Clears the ten per-state te_hc_into_<group> flags, in every state's
+# pass under Hybrid Cultures before the pop walk: 1 where a pop of the group
+# joined the local culture (scope:te_hc_l_<group>), 2 where one joined the hybrid
+# (scope:te_hc_t_<group>), 0 where none did.
+te_hc_reset_into = {
+	set_local_variable = { name = te_hc_into_african value = 0 }
+	set_local_variable = { name = te_hc_into_central_asian value = 0 }
+	set_local_variable = { name = te_hc_into_east_asian value = 0 }
+	set_local_variable = { name = te_hc_into_european value = 0 }
+	set_local_variable = { name = te_hc_into_indigenous_american value = 0 }
+	set_local_variable = { name = te_hc_into_indigenous_oceanic value = 0 }
+	set_local_variable = { name = te_hc_into_middle_eastern value = 0 }
+	set_local_variable = { name = te_hc_into_north_asian value = 0 }
+	set_local_variable = { name = te_hc_into_south_asian value = 0 }
+	set_local_variable = { name = te_hc_into_southeast_asian value = 0 }
+}
+
+# State scope (te_hc_state_pass, after the pop walk, Hybrid Cultures only).
+te_hc_lift_communities = {
+	te_hc_lift_group = { G = african }
+	te_hc_lift_group = { G = central_asian }
+	te_hc_lift_group = { G = east_asian }
+	te_hc_lift_group = { G = european }
+	te_hc_lift_group = { G = indigenous_american }
+	te_hc_lift_group = { G = indigenous_oceanic }
+	te_hc_lift_group = { G = middle_eastern }
+	te_hc_lift_group = { G = north_asian }
+	te_hc_lift_group = { G = south_asian }
+	te_hc_lift_group = { G = southeast_asian }
+}
+
+# State scope. Saves the culture the language step converted group $G$'s pops
+# into this pass as scope:te_hc_lift and lifts its community here, once a state.
+te_hc_lift_group = {
+	if = {
+		limit = { local_var:te_hc_into_$G$ = 1 }
+		scope:te_hc_l_$G$ = { save_temporary_scope_as = te_hc_lift }
+		te_hc_lift_community = yes
+	}
+	else_if = {
+		limit = { local_var:te_hc_into_$G$ = 2 }
+		scope:te_hc_t_$G$ = { save_temporary_scope_as = te_hc_lift }
+		te_hc_lift_community = yes
+	}
+}
+
+# State scope; reads scope:te_hc_lift. Adds what brings the culture's community
+# delta here (te_hc_lift_delta) back to 0, where it is below 0. Read only where
+# the community exists: whether change_pop_culture founds one at once or at a
+# later tick is unread, and in the second case the lift comes at the next pass
+# that converts pops into it (self-check hc_community_lift). One call per
+# culture per state per pass, so an add that a read in the same effect does not
+# see is never added twice.
+te_hc_lift_community = {
+	if = {
+		limit = {
+			scope:te_hc_lift = { culture_has_community_in_state = scope:te_hc_state }
+			te_hc_lift_delta < 0
+		}
+		# TEMPORARY self-check hc_community_lift (te_assimilation_culture_selfcheck_effects.txt; delete after the play-test).
+		te_hc_chk_lift_before = yes
+		add_acceptance = {
+			target = scope:te_hc_lift
+			value = {
+				value = 0
+				subtract = te_hc_lift_delta
+			}
+		}
+		te_hc_chk_lift_after = yes
 	}
 }

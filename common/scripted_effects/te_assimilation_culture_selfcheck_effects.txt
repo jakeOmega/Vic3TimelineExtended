@@ -2,7 +2,7 @@
 # ASSIMILATION CULTURES: the TEMPORARY self-checks (delete after the play-test)
 # (docs/testing/assimilation-cultures-playtest.md, "Self-checks")
 # ============================================================================
-# Two engine facts the system rests on that nobody has read in a game. Each
+# Three engine facts the system rests on that nobody has read in a game. Each
 # check logs `TE_SELF_CHECK OK|BROKEN <name>` with its numbers, once a game,
 # behind a latch global (te_hc_chk_<name less hc_>_done), and leaves out the
 # inputs that would make OK a false pass. Every figure printed is copied into a
@@ -13,9 +13,14 @@
 #                                              of the load that brought this build
 #   hc_rate_inputs     te_hc_chk_rate_inputs   te_hc_convert_pop, the first taken pop whose
 #                                              country has an assimilation line of its own
+#   hc_community_lift  te_hc_chk_lift          the global monthly pulse, 30 days after the
+#                                              first lift of a new community's penalty
+#                                              (te_hc_chk_lift_before and _after, beside
+#                                              the add in te_hc_lift_community)
 #
-# To delete: this file, the on_action te_hc_chk_define_on_action and its hook in
-# te_assimilation_culture_on_actions.txt, the one call in te_hc_convert_pop
+# To delete: this file, the on_actions te_hc_chk_define_on_action and
+# te_hc_chk_lift_on_action and their hook in te_assimilation_culture_on_actions.txt,
+# the one call in te_hc_convert_pop and the two in te_hc_lift_community
 # (te_assimilation_culture_effects.txt), test_assimilation_cultures_selfchecks.py
 # and the play-test list's Self-checks rows.
 
@@ -212,5 +217,101 @@ te_hc_chk_rate_inputs = {
 		remove_global_variable = te_hc_chk_status_mult
 		remove_global_variable = te_hc_chk_rate
 		remove_global_variable = te_hc_chk_full
+	}
+}
+
+# hc_community_lift: add_acceptance with the negative of the culture's
+# cultural_acceptance_delta lifts its community in a state to 0
+# (te_hc_lift_community, te_assimilation_culture_effects.txt). At the first lift
+# of a game whose delta before is below -20 (a new community's penalty of -40,
+# not the tail of one: a delta near 0 lifted to 0 shows nothing), the two calls
+# beside the add keep the delta before, the delta read again in the same effect,
+# the state and the culture, and wait 30 days. Then, on the global monthly
+# pulse, the delta is read a third time:
+#   OK      -2 or above: the lift held (the engine's decay moves a delta toward
+#           0, so a lifted one stays there)
+#   BROKEN  below -2: add_acceptance left the penalty, wholly or in part
+# The same-effect read is printed, not judged: it says whether a read sees an
+# add made earlier in the same effect, which te_hc_lift_community does not rely
+# on. Where the state or the culture's community there is gone by the third read
+# (its people all assimilated or moved, the state changed hands), nothing is
+# judged: the check disarms and waits for the next lift, five in all, then gives
+# up with a NOT_JUDGED line.
+# Scope: state, for the two calls (te_hc_lift_community; reads scope:te_hc_lift
+# and scope:te_hc_state).
+te_hc_chk_lift_before = {
+	set_local_variable = { name = te_hc_chk_lift_now value = 0 }
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_hc_chk_community_lift_done }
+			NOT = { has_global_variable = te_hc_chk_lift_armed }
+			te_hc_lift_delta < -20
+		}
+		set_local_variable = { name = te_hc_chk_lift_now value = 1 }
+		set_global_variable = { name = te_hc_chk_lift_before value = te_hc_lift_delta }
+		set_global_variable = { name = te_hc_chk_lift_state value = scope:te_hc_state }
+		set_global_variable = { name = te_hc_chk_lift_culture value = scope:te_hc_lift }
+	}
+}
+
+te_hc_chk_lift_after = {
+	if = {
+		limit = { local_var:te_hc_chk_lift_now = 1 }
+		set_global_variable = { name = te_hc_chk_lift_seen value = te_hc_lift_delta }
+		set_global_variable = { name = te_hc_chk_lift_armed value = yes }
+		set_global_variable = { name = te_hc_chk_lift_wait value = yes days = 30 }
+		set_local_variable = { name = te_hc_chk_lift_now value = 0 }
+	}
+}
+
+# Scope: none (the global on_monthly_pulse, te_hc_chk_lift_on_action).
+te_hc_chk_lift = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_hc_chk_community_lift_done }
+			has_global_variable = te_hc_chk_lift_armed
+			NOT = { has_global_variable = te_hc_chk_lift_wait }
+		}
+		if = {
+			limit = {
+				exists = global_var:te_hc_chk_lift_state
+				exists = global_var:te_hc_chk_lift_culture
+				global_var:te_hc_chk_lift_culture = {
+					culture_has_community_in_state = global_var:te_hc_chk_lift_state
+				}
+			}
+			global_var:te_hc_chk_lift_culture = { save_temporary_scope_as = te_hc_lift }
+			global_var:te_hc_chk_lift_state = {
+				set_global_variable = { name = te_hc_chk_lift_later value = te_hc_lift_delta }
+			}
+			if = {
+				limit = { global_var:te_hc_chk_lift_later >= -2 }
+				set_global_variable = { name = te_hc_chk_community_lift_done value = yes }
+				debug_log = "TE_SELF_CHECK OK hc_community_lift delta_before=[GetGlobalVariable('te_hc_chk_lift_before').GetValue|2] same_effect_read=[GetGlobalVariable('te_hc_chk_lift_seen').GetValue|2] after_30_days=[GetGlobalVariable('te_hc_chk_lift_later').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString] (same_effect_read near 0: a read sees an add made earlier in the same effect)"
+			}
+			else = {
+				set_global_variable = { name = te_hc_chk_community_lift_done value = yes }
+				debug_log = "TE_SELF_CHECK BROKEN hc_community_lift delta_before=[GetGlobalVariable('te_hc_chk_lift_before').GetValue|2] same_effect_read=[GetGlobalVariable('te_hc_chk_lift_seen').GetValue|2] after_30_days=[GetGlobalVariable('te_hc_chk_lift_later').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_hc_chk_lift_later
+		}
+		else = {
+			# The community or the state is gone: wait for another lift.
+			if = {
+				limit = { NOT = { has_global_variable = te_hc_chk_lift_tries } }
+				set_global_variable = { name = te_hc_chk_lift_tries value = 0 }
+			}
+			change_global_variable = { name = te_hc_chk_lift_tries add = 1 }
+			if = {
+				limit = { global_var:te_hc_chk_lift_tries >= 5 }
+				set_global_variable = { name = te_hc_chk_community_lift_done value = yes }
+				debug_log = "TE_SELF_CHECK NOT_JUDGED hc_community_lift five lifts, each community gone or its state changed hands before the read 30 days later; last delta_before=[GetGlobalVariable('te_hc_chk_lift_before').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_global_variable = te_hc_chk_lift_armed
+		remove_global_variable = te_hc_chk_lift_before
+		remove_global_variable = te_hc_chk_lift_seen
+		remove_global_variable = te_hc_chk_lift_state
+		remove_global_variable = te_hc_chk_lift_culture
 	}
 }
