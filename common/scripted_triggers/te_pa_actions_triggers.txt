@@ -276,20 +276,32 @@ te_pa_sa_ai_target = {
 # stands for could, through the same tests, so the waits and immunities hold.
 # ---------------------------------------------------------------------------
 
-# Its government keeps Restrained firms and organizations under standing oversight, and it is Restrained. Company or
-# political movement scope: a firm or an organization (owner reaches a movement's country too; the posture is the
-# same field on either record).
+# Its government keeps Restrained firms and organizations under standing oversight, it is Restrained, and its
+# government has not exempted it (te_pa_ord_exempt_now). Company or political movement scope: a firm or an
+# organization (owner reaches a movement's country too; the posture and the exemption are the same fields on either
+# record).
 te_pa_ord_oversees = {
 	owner = { var:te_pa_ord_watch ?= 1 }
 	var:te_pa_posture ?= -1
+	te_pa_ord_exempt_now = no
 }
 
-# The suit order brings a suit against it now: the order stands (a chance line above 0), the firm is not Favored, a
-# suit can be brought (te_pa_sa_suable: a proven cartel that the law forbids, not shielded, no case under
+# Playtest notes P6, the second step (the plan's decision P-f, its recommended form: Follow or Exempt, read by both
+# orders): the government exempted it on its page (te_pa_ord_exempt 1 on the record; unset, it follows the country's
+# orders, the default). Neither order acts on it: Oversight passes over it whatever its posture, and Bring Suits sues
+# it at no line. The posture still picks whom Oversight covers; the exemption only takes an actor out. Company or
+# political movement scope.
+te_pa_ord_exempt_now = {
+	var:te_pa_ord_exempt ?= 1
+}
+
+# The suit order brings a suit against it now: the order stands (a chance line above 0), the firm is not Favored and
+# not exempt, a suit can be brought (te_pa_sa_suable: a proven cartel that the law forbids, not shielded, no case under
 # way, no immunity from one it won), and the state's chance as it can know it, at no pressure, meets the line.
 te_pa_ord_sues = {
 	owner = { has_variable = te_pa_ord_suit }
 	NOT = { var:te_pa_posture ?= 1 }
+	te_pa_ord_exempt_now = no
 	te_pa_sa_suable = yes
 	te_pa_case_chance_shown_value >= te_pa_ord_suit_line
 }
@@ -315,4 +327,34 @@ te_pa_ord_audits = {
 te_pa_ord_org_inquires = {
 	te_pa_ord_oversees = yes
 	te_pa_osa_can_inquiry = yes
+}
+
+# The override's buttons on a firm's page (te_pa_ord_follow_sgui, te_pa_ord_exempt_sgui; country scope, the player,
+# with scope:te_pa_row the firm's row): one of our firms, and the setting is not in force already, so the one in force
+# is grayed. An organization's are te_pa_osa_ord_follow_row and _exempt_row (te_pa_osa_triggers.txt).
+te_pa_ord_follow_row = {
+	te_pa_ord_ours_row = yes
+	custom_tooltip = {
+		text = te_pa_ord_now_exempt_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_ord_exempt_now = yes } }
+	}
+}
+te_pa_ord_exempt_row = {
+	te_pa_ord_ours_row = yes
+	custom_tooltip = {
+		text = te_pa_ord_now_follows_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_ord_exempt_now = no } }
+	}
+}
+te_pa_ord_ours_row = {
+	custom_tooltip = {
+		text = te_pa_posture_ours_tt
+		exists = scope:te_pa_row
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				has_variable = te_pa_init
+				owner = root
+			}
+		}
+	}
 }

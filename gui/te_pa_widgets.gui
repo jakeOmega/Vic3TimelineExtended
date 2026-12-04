@@ -733,6 +733,87 @@ types te_pa_widget_types
 					}
 				}
 			}
+			### Playtest notes P6, the second step: how many firms and
+			### organizations are exempt on their pages, read live
+			### (te_pa_ord_exempt_n), while any is.
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_exempt_n'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_ord_exempt_n_tt"
+				text = "te_pa_ord_exempt_n"
+			}
+		}
+	}
+
+	### Playtest notes P6, the second step (the plan's decision P-f): the
+	### standing orders' override on a firm's or an organization's page, the
+	### exception to the country's rule set on the tab. The setting in force
+	### at the left in the posture's cell (192; "Standing Orders: Follow" is
+	### about 215 at 17, so it shrinks toward 15 before it elides), read live
+	### from the record (te_pa_ord_row_exempt); then its two modes as buttons,
+	### Follow Orders and Exempt, 140 each (140 + 4 + 140 = 284, the
+	### posture's three buttons' width), the setting in force grayed, own
+	### country only and not for an observer. The instance gives the label's
+	### hover and each button's scripted GUI and hover.
+	type te_pa_ord_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 4
+
+		widget = {
+			size = { 192 28 }
+			block "ord_row_label" {}
+
+			textbox = {
+				size = { 192 28 }
+				fontsize_min = 15
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' ), 'te_pa_page_ord_exempt', 'te_pa_page_ord_follow' )]"
+			}
+		}
+		widget = {
+			using = te_own_country_only
+			size = { 284 28 }
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = horizontal
+				spacing = 4
+
+				button = {
+					using = default_button_action
+					size = { 140 28 }
+					block "ord_follow" {}
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 132
+						using = te_pa_fontsize_row
+						text = "te_pa_ord_follow_btn"
+					}
+				}
+				button = {
+					using = default_button_action
+					size = { 140 28 }
+					block "ord_exempt" {}
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 132
+						using = te_pa_fontsize_row
+						text = "te_pa_ord_exempt_btn"
+					}
+				}
+			}
 		}
 	}
 
@@ -2257,6 +2338,7 @@ types te_pa_widget_types
 			minimumsize = { 480 -1 }
 
 			te_pa_page_holdings = {}
+			te_pa_page_ties = {}
 			te_pa_page_property = {}
 			te_pa_page_recent = {}
 		}
@@ -2692,6 +2774,21 @@ types te_pa_widget_types
 						}
 					}
 				}
+			}
+		}
+		### Playtest notes P6, the second step: whether the standing orders
+		### act on this firm (te_pa_ord_row).
+		te_pa_ord_row = {
+			blockoverride "ord_row_label" {
+				tooltip = "te_pa_page_ord_tt"
+			}
+			blockoverride "ord_follow" {
+				datacontext = "[GetScriptedGui('te_pa_ord_follow_sgui')]"
+				tooltip = "te_pa_ord_follow_btn_tt"
+			}
+			blockoverride "ord_exempt" {
+				datacontext = "[GetScriptedGui('te_pa_ord_exempt_sgui')]"
+				tooltip = "te_pa_ord_exempt_btn_tt"
 			}
 		}
 		te_pa_line = {
@@ -6305,6 +6402,73 @@ types te_pa_widget_types
 		}
 	}
 
+	### Playtest notes U1 (2026-12-03, the owner: "a company has no display of
+	### support for IGs"): the interest groups the firm is tied to, open,
+	### from what the politics module keeps (te_pa_ties_row; display only).
+	### Its executive's group (read live through te_pa_r_exec) and its
+	### owners' group; the law it wants while its goal is A Friendly Law
+	### (reasons 41 to 44, as the goal's line names it); then the groups its
+	### open money gives patronage, largest first, up to three, each with
+	### its part of the strength patronage gives the group; and its wager,
+	### only where the spend that placed it was open in part. Each line's
+	### hover gives its figures and why in sentences. Secret money is in no
+	### figure here.
+	type te_pa_page_ties = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				tooltip = "te_pa_ties_tt"
+				text = "te_pa_ties_header"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ties_exec_tt"
+			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_ties_exec', 'te_pa_ties_exec_none' )]"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ties_own_tt"
+			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_own_ig'), 'te_pa_ties_own', 'te_pa_ties_own_none' )]"
+		}
+		te_pa_line = {
+			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)4' ), And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reason'), '(CFixedPoint)40' ), LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reason'), '(CFixedPoint)45' ) ) )]"
+			tooltip = "te_pa_ties_law_tt"
+			text = "te_pa_ties_law"
+		}
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_pa_ties_pat_sub"
+			}
+		}
+		te_pa_note = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ties_pat_none_tt"
+			text = "te_pa_ties_pat_none"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ties_pat_1_tt"
+			text = "te_pa_ties_pat_1"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)1' )]"
+			tooltip = "te_pa_ties_pat_2_tt"
+			text = "te_pa_ties_pat_2"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_tie_n'), '(CFixedPoint)2' )]"
+			tooltip = "te_pa_ties_pat_3_tt"
+			text = "te_pa_ties_pat_3"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_bet_ig')]"
+			tooltip = "te_pa_ties_bet_tt"
+			text = "te_pa_ties_bet"
+		}
+	}
+
 	### What the firm owns (§ 6.4): GUI alone, as vanilla's company panel lists
 	### it (company_hq_assets_item): its headquarters' assets and each regional
 	### headquarters' (the Charter Companies feature), a building a line with
@@ -8109,6 +8273,22 @@ blockoverride "link_own" {
 		te_pa_org_posture_buttons = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
 		}
+		### Playtest notes P6, the second step: whether Oversight acts on
+		### this organization (te_pa_ord_row, with the organization's words).
+		te_pa_ord_row = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+			blockoverride "ord_row_label" {
+				tooltip = "te_pa_org_page_ord_tt"
+			}
+			blockoverride "ord_follow" {
+				datacontext = "[GetScriptedGui('te_pa_osa_ord_follow_sgui')]"
+				tooltip = "te_pa_osa_ord_follow_btn_tt"
+			}
+			blockoverride "ord_exempt" {
+				datacontext = "[GetScriptedGui('te_pa_osa_ord_exempt_sgui')]"
+				tooltip = "te_pa_osa_ord_exempt_btn_tt"
+			}
+		}
 		te_pa_line = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
 			tooltip = "te_pa_org_vanilla_tt"
@@ -8117,6 +8297,14 @@ blockoverride "link_own" {
 		te_pa_line = {
 			tooltip = "te_pa_ma_page_voice_tt"
 			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_ma_page_voice', 'te_pa_ma_page_voice_none' )]"
+		}
+		### Playtest notes U1: the group an organization speaks for, where its
+		### money goes (te_pa_r_ma_ig), as a firm's page gives its Political
+		### Ties.
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+			tooltip = "te_pa_org_page_ig_tt"
+			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_ma_ig'), 'te_pa_org_page_ig', 'te_pa_org_page_ig_none' )]"
 		}
 		flowcontainer = {
 			direction = horizontal

@@ -376,6 +376,9 @@ MA_MIRROR_FIELDS: tuple = (
     *ORG_RECORD_B1,
     # organizations (slice C): the National organization's Disobedience's and Parallel Administration's
     *ORG_RECORD_C,
+    # the standing orders' exemption the government set on its page (playtest notes P6, the second step), so it waits
+    # with a disbanded organization and passes to a revolution's winner
+    "te_pa_ord_exempt",
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a

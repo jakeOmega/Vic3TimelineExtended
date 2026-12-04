@@ -867,3 +867,34 @@ te_pa_ord_watch_now = {
 		value = 1
 	}
 }
+
+# Playtest notes P6, the second step. Script container scope, a row on a firm's or an organization's page: 1 while its
+# government has exempted its actor from the standing orders (te_pa_ord_exempt_now), 0 while it follows them. Read live
+# from the record, not from a copy on the row, so the page shows the setting the moment a button sets it.
+te_pa_ord_row_exempt = {
+	value = 0
+	if = {
+		limit = { var:te_pa_r_firm ?= { te_pa_ord_exempt_now = yes } }
+		value = 1
+	}
+}
+
+# Country scope (the tab's Standing Orders): how many of its firms and organizations it has exempted, read live. A
+# disbanded organization's setting waits in its country's mirror and is not counted until the organization re-forms.
+te_pa_ord_exempt_n = {
+	value = 0
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_ord_exempt_now = yes
+		}
+		add = 1
+	}
+	every_political_movement = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_ord_exempt_now = yes
+		}
+		add = 1
+	}
+}

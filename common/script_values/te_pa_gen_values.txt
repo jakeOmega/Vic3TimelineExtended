@@ -21616,6 +21616,119 @@ te_pa_gen_ig_n = {
 	else_if = { limit = { is_interest_group_type = ig_trade_unions } value = 8 }
 }
 
+# Scope: an interest group, with scope:te_pa_tie_firm a firm: the patronage the firm's open money gave the group
+# (te_pa_pu_<group>, units, fading as the group's total does), 0 with none.
+te_pa_gen_tie_pu = {
+	value = 0
+	if = {
+		limit = { is_interest_group_type = ig_armed_forces scope:te_pa_tie_firm ?= { has_variable = te_pa_pu_ig_armed_forces } }
+		value = scope:te_pa_tie_firm.var:te_pa_pu_ig_armed_forces
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_devout scope:te_pa_tie_firm ?= { has_variable = te_pa_pu_ig_devout } }
+		value = scope:te_pa_tie_firm.var:te_pa_pu_ig_devout
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_industrialists scope:te_pa_tie_firm ?= { has_variable = te_pa_pu_ig_industrialists } }
+		value = scope:te_pa_tie_firm.var:te_pa_pu_ig_industrialists
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_intelligentsia scope:te_pa_tie_firm ?= { has_variable = te_pa_pu_ig_intelligentsia } }
+		value = scope:te_pa_tie_firm.var:te_pa_pu_ig_intelligentsia
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_landowners scope:te_pa_tie_firm ?= { has_variable = te_pa_pu_ig_landowners } }
+		value = scope:te_pa_tie_firm.var:te_pa_pu_ig_landowners
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_petty_bourgeoisie scope:te_pa_tie_firm ?= { has_variable = te_pa_pu_ig_petty_bourgeoisie } }
+		value = scope:te_pa_tie_firm.var:te_pa_pu_ig_petty_bourgeoisie
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_rural_folk scope:te_pa_tie_firm ?= { has_variable = te_pa_pu_ig_rural_folk } }
+		value = scope:te_pa_tie_firm.var:te_pa_pu_ig_rural_folk
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_trade_unions scope:te_pa_tie_firm ?= { has_variable = te_pa_pu_ig_trade_unions } }
+		value = scope:te_pa_tie_firm.var:te_pa_pu_ig_trade_unions
+	}
+}
+
+# Scope: an interest group: its patronage on its country (te_pa_pat_<group>, units, from every firm and
+# organization, open and secret), 0 with none.
+te_pa_gen_tie_pat = {
+	value = 0
+	if = {
+		limit = { is_interest_group_type = ig_armed_forces owner ?= { has_variable = te_pa_pat_ig_armed_forces } }
+		value = owner.var:te_pa_pat_ig_armed_forces
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_devout owner ?= { has_variable = te_pa_pat_ig_devout } }
+		value = owner.var:te_pa_pat_ig_devout
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_industrialists owner ?= { has_variable = te_pa_pat_ig_industrialists } }
+		value = owner.var:te_pa_pat_ig_industrialists
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_intelligentsia owner ?= { has_variable = te_pa_pat_ig_intelligentsia } }
+		value = owner.var:te_pa_pat_ig_intelligentsia
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_landowners owner ?= { has_variable = te_pa_pat_ig_landowners } }
+		value = owner.var:te_pa_pat_ig_landowners
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_petty_bourgeoisie owner ?= { has_variable = te_pa_pat_ig_petty_bourgeoisie } }
+		value = owner.var:te_pa_pat_ig_petty_bourgeoisie
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_rural_folk owner ?= { has_variable = te_pa_pat_ig_rural_folk } }
+		value = owner.var:te_pa_pat_ig_rural_folk
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_trade_unions owner ?= { has_variable = te_pa_pat_ig_trade_unions } }
+		value = owner.var:te_pa_pat_ig_trade_unions
+	}
+}
+
+# Scope: an interest group: its patronage modifier's multiplier (te_pa_pm_<group>, 0 to 1), 0 with none.
+te_pa_gen_tie_pm = {
+	value = 0
+	if = {
+		limit = { is_interest_group_type = ig_armed_forces owner ?= { has_variable = te_pa_pm_ig_armed_forces } }
+		value = owner.var:te_pa_pm_ig_armed_forces
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_devout owner ?= { has_variable = te_pa_pm_ig_devout } }
+		value = owner.var:te_pa_pm_ig_devout
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_industrialists owner ?= { has_variable = te_pa_pm_ig_industrialists } }
+		value = owner.var:te_pa_pm_ig_industrialists
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_intelligentsia owner ?= { has_variable = te_pa_pm_ig_intelligentsia } }
+		value = owner.var:te_pa_pm_ig_intelligentsia
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_landowners owner ?= { has_variable = te_pa_pm_ig_landowners } }
+		value = owner.var:te_pa_pm_ig_landowners
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_petty_bourgeoisie owner ?= { has_variable = te_pa_pm_ig_petty_bourgeoisie } }
+		value = owner.var:te_pa_pm_ig_petty_bourgeoisie
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_rural_folk owner ?= { has_variable = te_pa_pm_ig_rural_folk } }
+		value = owner.var:te_pa_pm_ig_rural_folk
+	}
+	else_if = {
+		limit = { is_interest_group_type = ig_trade_unions owner ?= { has_variable = te_pa_pm_ig_trade_unions } }
+		value = owner.var:te_pa_pm_ig_trade_unions
+	}
+}
+
 # The law tooltip's firms (gui/00_te_law_effects.gui's Private Actors firms block, gen_law_effects_gui.py; its
 # second level, a law other than the one being enacted). The hovered law arrives as scope:te_pa_tip_law, a law of
 # the player's country (the tooltip's AddScope( 'te_pa_tip_law', Law.MakeScope ), unverified in game: play-test
@@ -25094,6 +25207,7 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_disobey_month } add = 1 }
 	if = { limit = { has_variable = te_pa_org_parallel_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_parallel_at } add = 1 }
+	if = { limit = { has_variable = te_pa_ord_exempt } add = 1 }
 }
 
 # Scope: a political movement. Its organization's archetype (the organizations design § 7.2,
