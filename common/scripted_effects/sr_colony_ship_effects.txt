@@ -96,9 +96,14 @@ sr_fl_cf_reuse = {
 # Slot N, at Earth, goes as a programme fleet to the world in
 # local_var:sr_cf_new_site: stance Avoid, the leg's delta-v spent from its
 # propellant (sr_fl_dispatch; the launch's sr_cf_reach_<loc> made sure it fits).
+# A reused fleet's wait marks from its last location go (Stage 2's review): the
+# AI's enemy wait (_cf_held) and the caught self-check's (_cf_prey) start again
+# where it lands.
 sr_fl_cf_send = {
 	set_variable = { name = sr_fl_$N$_colony_site value = local_var:sr_cf_new_site }
 	set_variable = { name = sr_fl_$N$_stance value = 1 }
+	if = { limit = { has_variable = sr_fl_$N$_cf_held } remove_variable = sr_fl_$N$_cf_held }
+	if = { limit = { has_variable = sr_fl_$N$_cf_prey } remove_variable = sr_fl_$N$_cf_prey }
 	sr_fl_dispatch = { N = $N$ LOC = $LOC$ CODE = $CODE$ }
 }
 
@@ -224,6 +229,8 @@ sr_fl_cf_note_waiting = {
 		set_variable = { name = sr_cf_notice_target value = var:sr_fl_$N$_colony_site }
 		set_variable = { name = sr_cf_notice_waiting value = yes }
 		if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
+		if = { limit = { has_variable = sr_cf_notice_caught } remove_variable = sr_cf_notice_caught }
+		if = { limit = { has_variable = sr_cf_notice_caught_fleets } remove_variable = sr_cf_notice_caught_fleets }
 		trigger_event = { id = space_race_events.92 days = 1 }
 	}
 }
@@ -262,6 +269,33 @@ sr_fl_cf_note_at = {
 # or a propellant world's Spaceport, else a quarter of its capacity a month);
 # no refit, repair or supply.
 sr_fl_cf_month_at = {
+	sr_fl_cf_shed_military_at = { N = $N$ }
+	if = {
+		limit = { sr_fl_$N$_docked = yes }
+		if = {
+			limit = { sr_fl_$N$_refills_fully = yes }
+			set_variable = { name = sr_fl_$N$_dv value = sr_fl_$N$_dv_capacity }
+		}
+		else = {
+			set_variable = {
+				name = sr_fl_$N$_dv
+				value = {
+					value = sr_fl_$N$_dv_capacity
+					multiply = sr_fl_port_refill_share
+					add = sr_fl_$N$_dv_value
+					max = sr_fl_$N$_dv_capacity
+				}
+			}
+		}
+	}
+	sr_cf_ship_wait_check = { N = $N$ }
+	sr_cf_caught_check = { N = $N$ }
+}
+
+# Slot N, a fleet of colony ships alone: any military strength or marines left
+# in it go, their crews booked dead as when a slot below the minimum is cleared
+# (sr_fl_cf_month_at; sr_cf_caught_at before it clears the slot).
+sr_fl_cf_shed_military_at = {
 	if = {
 		limit = {
 			OR = {
@@ -283,25 +317,161 @@ sr_fl_cf_month_at = {
 		sr_pers_note_lost = yes
 	}
 	sr_fl_strip_military_at = { N = $N$ }
+}
+
+# Slot N has no colony ships left aboard, and keeps its strength (an escort
+# that lost its last ship in a battle, sr_fl_bt_cf_loss_at): its colony
+# variables and marks go, so it is a warfleet again.
+sr_fl_cf_unload_at = {
+	if = { limit = { has_variable = sr_fl_$N$_colony } remove_variable = sr_fl_$N$_colony }
+	if = { limit = { has_variable = sr_fl_$N$_colony_stage } remove_variable = sr_fl_$N$_colony_stage }
+	if = { limit = { has_variable = sr_fl_$N$_colony_site } remove_variable = sr_fl_$N$_colony_site }
+	if = { limit = { has_variable = sr_fl_$N$_cf_wait } remove_variable = sr_fl_$N$_cf_wait }
+	if = { limit = { has_variable = sr_fl_$N$_cf_held } remove_variable = sr_fl_$N$_cf_held }
+	if = { limit = { has_variable = sr_fl_$N$_cf_prey } remove_variable = sr_fl_$N$_cf_prey }
+}
+
+# ---- Caught (§ 3.5, Stage 2) ------------------------------------------------------------------
+# Country scope, from the battle's caught pass (sr_fl_cf_caught_at,
+# sr_fleet_combat_effects.txt; local_var:sr_cb_code the location, the catching
+# power saved as scope:sr_cf_catcher): slot N, a fleet of colony ships alone,
+# is caught by an enemy fleet and loses every colony ship. The ships are
+# destroyed, not taken: no one gains them, and no people are booked dead, since
+# a colony ship is an automated system that sets up a colony's infrastructure
+# (the owner, C-4: "no booked death makes sense in this case"). Any military
+# strength still left in it goes as at its month, its crews booked dead
+# (sr_fl_cf_shed_military_at). The slot is cleared. A player hears of it
+# (.92's caught text: its site if the programme sent it, the location, the
+# enemy). A second fleet caught while that notice waits to be read adds its
+# ships to it, and the notice gives the totals instead (sr_cf_notice_caught_fleets;
+# Stage 2's review: two notices shared one set of figures).
+sr_cf_caught_at = {
+	set_local_variable = { name = sr_cf_caught_ships value = sr_fl_$N$_colony_value }
+	set_local_variable = { name = sr_cf_had_drive value = 0 }
 	if = {
-		limit = { sr_fl_$N$_docked = yes }
-		if = {
-			limit = { sr_fl_$N$_refills_fully = yes }
-			set_variable = { name = sr_fl_$N$_dv value = sr_fl_$N$_dv_capacity }
+		limit = { has_variable = sr_fl_$N$_drive }
+		set_local_variable = { name = sr_cf_had_drive value = 1 }
+	}
+	if = {
+		limit = {
+			is_player = yes
+			has_variable = sr_cf_notice_caught
+			has_variable = sr_cf_notice_caught_fleets
 		}
-		else = {
-			set_variable = {
-				name = sr_fl_$N$_dv
-				value = {
-					value = sr_fl_$N$_dv_capacity
-					multiply = sr_fl_port_refill_share
-					add = sr_fl_$N$_dv_value
-					max = sr_fl_$N$_dv_capacity
+		change_variable = { name = sr_cf_notice_caught add = local_var:sr_cf_caught_ships }
+		change_variable = { name = sr_cf_notice_caught_fleets add = 1 }
+	}
+	else_if = {
+		limit = { is_player = yes }
+		set_variable = { name = sr_cf_notice_caught value = local_var:sr_cf_caught_ships }
+		set_variable = { name = sr_cf_notice_caught_fleets value = 1 }
+		set_variable = { name = sr_cf_notice_loc value = local_var:sr_cb_code }
+		set_variable = { name = sr_cf_notice_enemy value = scope:sr_cf_catcher }
+		if = {
+			limit = { has_variable = sr_fl_$N$_colony_site }
+			set_variable = { name = sr_cf_notice_target value = var:sr_fl_$N$_colony_site }
+		}
+		else_if = {
+			limit = { has_variable = sr_cf_notice_target }
+			remove_variable = sr_cf_notice_target
+		}
+		if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
+		if = { limit = { has_variable = sr_cf_notice_waiting } remove_variable = sr_cf_notice_waiting }
+		trigger_event = { id = space_race_events.92 days = 1 }
+	}
+	sr_fl_cf_shed_military_at = { N = $N$ }
+	sr_fl_clear_at = { N = $N$ }
+	sr_cf_caught_ok = { N = $N$ }
+}
+
+# ---- Self-check: colony_ship_caught (§ 10) ----------------------------------------------------
+# OK once a game, on the first fleet of colony ships alone caught (from
+# sr_cf_caught_at, after the slot is cleared), logging both paces and whether
+# the fleet was tied there. Degenerate inputs are left out, so OK can't pass on
+# a fleet that wasn't one: it needs at least one ship aboard, a drive on the
+# fleet (its pace read from it), and the slot empty after the clear.
+sr_cf_caught_ok = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = sr_cf_caught_ok_logged }
+			local_var:sr_cf_caught_ships >= 1
+			local_var:sr_cf_had_drive = 1
+			NOT = { has_variable = sr_fl_$N$_colony }
+			NOT = { has_variable = sr_fl_$N$_loc }
+		}
+		set_global_variable = { name = sr_cf_caught_ok_logged value = yes }
+		set_global_variable = { name = sr_cf_log_ship_slot value = $N$ }
+		set_global_variable = { name = sr_cf_log_caught_loc value = local_var:sr_cb_code }
+		set_global_variable = { name = sr_cf_log_caught_ships value = local_var:sr_cf_caught_ships }
+		set_global_variable = { name = sr_cf_log_prey_pace value = local_var:sr_bt_my_pace }
+		set_global_variable = { name = sr_cf_log_catcher_pace value = local_var:sr_cf_catcher_pace }
+		set_global_variable = { name = sr_cf_log_caught_tied value = local_var:sr_cf_tied }
+		debug_log = "TE_SELF_CHECK OK colony_ship_caught slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] location=[GetGlobalVariable('sr_cf_log_caught_loc').GetValue|0] ships=[GetGlobalVariable('sr_cf_log_caught_ships').GetValue|0] pace=[GetGlobalVariable('sr_cf_log_prey_pace').GetValue|0] catcher_pace=[GetGlobalVariable('sr_cf_log_catcher_pace').GetValue|0] tied=[GetGlobalVariable('sr_cf_log_caught_tied').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a fleet of colony ships alone caught after a battle tick by the pair rule and cleared: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# BROKEN once a game: in a slot's month, a fleet of colony ships alone sits at a
+# location where a fleet of a power at war with it would catch it (strength at
+# least the minimum, not on Avoid, at least as fast or the colony fleet tied
+# there: sr_cf_any_catcher, read from the fleets as they stand, not from a
+# battle), and it did a month before: every tick between should have run the
+# caught pass there. The mark is the slot's own (sr_fl_<n>_cf_prey, the month
+# first seen); a fleet no longer exposed, or in flight, loses it. An Orbital
+# Battlestation is left out of this test (it can only make the check miss,
+# never fail). So is a location where its country has an armed fleet of its own
+# (sr_fl_cf_own_armed_here; Stage 2's review): that fleet may break the catcher
+# every tick, and a broken unit catches nothing.
+sr_cf_caught_check = {
+	if = {
+		limit = {
+			has_variable = sr_fl_$N$_loc
+			NOT = { sr_fl_cf_own_armed_here = { N = $N$ } }
+		}
+		set_local_variable = { name = sr_cf_prey_loc value = var:sr_fl_$N$_loc }
+		set_local_variable = { name = sr_cf_prey_pace value = sr_fl_$N$_pace }
+		set_local_variable = { name = sr_cf_prey_tied value = 0 }
+		if = {
+			limit = { sr_fl_cf_tied_here = { N = $N$ } }
+			set_local_variable = { name = sr_cf_prey_tied value = 1 }
+		}
+		if = {
+			limit = {
+				any_in_global_list = {
+					variable = sr_fleet_powers
+					is_country_alive = yes
+					has_war_with = prev
+					sr_cf_any_catcher = yes
 				}
 			}
+			if = {
+				limit = { NOT = { has_variable = sr_fl_$N$_cf_prey } }
+				set_variable = { name = sr_fl_$N$_cf_prey value = te_history_month_index }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_global_variable = sr_cf_caught_broken_logged }
+					te_history_month_index >= {
+						value = var:sr_fl_$N$_cf_prey
+						add = 1
+					}
+				}
+				set_global_variable = { name = sr_cf_caught_broken_logged value = yes }
+				set_global_variable = { name = sr_cf_log_ship_slot value = $N$ }
+				set_global_variable = { name = sr_cf_log_caught_loc value = local_var:sr_cf_prey_loc }
+				set_global_variable = { name = sr_cf_log_prey_pace value = local_var:sr_cf_prey_pace }
+				set_global_variable = { name = sr_cf_log_caught_tied value = local_var:sr_cf_prey_tied }
+				debug_log = "TE_SELF_CHECK BROKEN colony_ship_caught slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] location=[GetGlobalVariable('sr_cf_log_caught_loc').GetValue|0] pace=[GetGlobalVariable('sr_cf_log_prey_pace').GetValue|0] tied=[GetGlobalVariable('sr_cf_log_caught_tied').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a fleet of colony ships alone sat a month where an enemy fleet would catch it: the caught pass after each battle tick, sr_cf_caught_pass, did not reach it; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		else_if = {
+			limit = { has_variable = sr_fl_$N$_cf_prey }
+			remove_variable = sr_fl_$N$_cf_prey
 		}
 	}
-	sr_cf_ship_wait_check = { N = $N$ }
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_cf_prey }
+		remove_variable = sr_fl_$N$_cf_prey
+	}
 }
 
 # ---- The AI's orders for a colony fleet with no site (§ 5) ----------------------------------
@@ -318,7 +488,54 @@ sr_fl_cf_month_at = {
 # sends it on its next launch to a world within its stage (sr_cf_store_fleet),
 # and with no unclaimed world of its stage or lower anywhere it is deleted
 # too. It is never sent on to another world.
+#
+# Waiting under an enemy fleet (Stage 2): a fleet of colony ships alone can't
+# found while a fleet of a power at war with it is there (sr_fl_<n>_can_found),
+# and one faster than the enemy, or under an enemy on Avoid, is not caught. A
+# programme fleet waiting so keeps its site, and with it a slot, only for
+# sr_cf_ai_enemy_wait_months: the month it is first seen so is marked
+# (sr_fl_<n>_cf_held); from then on it gives up its site and takes the orders
+# below. An enemy's presence is temporary, so a world there it may found still
+# counts against the delete (Stage 2's review, the owner's C-9: delete only
+# when neither is ever possible): a fleet that can't go home waits there and
+# founds once the enemy leaves. The mark goes once no enemy fleet is there, and
+# in flight.
+#
+# Going home waits while Earth is hostile to a colony fleet
+# (sr_cf_earth_hostile: an enemy fleet there, or an enemy's Orbital
+# Battlestation, which catches every colony fleet at Earth; Stage 2's review).
 sr_fl_ai_cf_orders_at = {
+	if = {
+		limit = {
+			sr_fl_$N$_colony_alone = yes
+			has_variable = sr_fl_$N$_loc
+		}
+		if = {
+			limit = { sr_fl_$N$_enemy_here = yes }
+			if = {
+				limit = { NOT = { has_variable = sr_fl_$N$_cf_held } }
+				set_variable = { name = sr_fl_$N$_cf_held value = te_history_month_index }
+			}
+			else_if = {
+				limit = {
+					has_variable = sr_fl_$N$_colony_site
+					sr_fl_cf_held_long = { N = $N$ }
+				}
+				remove_variable = sr_fl_$N$_colony_site
+			}
+		}
+		else_if = {
+			limit = { has_variable = sr_fl_$N$_cf_held }
+			remove_variable = sr_fl_$N$_cf_held
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = sr_fl_$N$_loc }
+			has_variable = sr_fl_$N$_cf_held
+		}
+		remove_variable = sr_fl_$N$_cf_held
+	}
 	if = {
 		limit = {
 			sr_fl_$N$_colony_alone = yes
@@ -336,6 +553,7 @@ sr_fl_ai_cf_orders_at = {
 			limit = {
 				NOT = { var:sr_fl_$N$_loc = 1 }
 				sr_fl_$N$_may_depart_earth = yes
+				NOT = { sr_cf_earth_hostile = yes }
 			}
 			sr_fl_dispatch = { N = $N$ LOC = earth CODE = 1 }
 		}

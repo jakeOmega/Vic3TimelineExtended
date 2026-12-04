@@ -17,7 +17,7 @@ import unittest
 from contextlib import contextmanager
 from decimal import Decimal
 
-from test_space_fleets import (COMBAT_EFFECTS, ROOT, _Fx, _FX_SCALE, _fx_top_raw, _fxn, _raw)
+from test_space_fleets import (COLONY_SHIP_EFFECTS, COMBAT_EFFECTS, ROOT, _Fx, _FX_SCALE, _fx_top_raw, _fxn, _raw)
 
 PERS_EFFECTS = ROOT / "common/scripted_effects/sr_space_forces_effects.txt"
 MATH_EFFECTS = ROOT / "common/scripted_effects/te_math_effects.txt"
@@ -37,7 +37,7 @@ class _FxWorld(_Fx):
                               _fx_top_raw(_raw(MATH_EFFECTS)))
         self.values = {**self.values, **_FxWorld._math[0]}
         self.effects = {**self.effects, **_fx_top_raw(_raw(COMBAT_EFFECTS)), **_fx_top_raw(_raw(PERS_EFFECTS)),
-                        **_FxWorld._math[1]}
+                        **_fx_top_raw(_raw(COLONY_SHIP_EFFECTS)), **_FxWorld._math[1]}
         self.tags = list(tags)
         self.world = {t: {} for t in self.tags}
         self.stack = []
@@ -59,6 +59,10 @@ class _FxWorld(_Fx):
         self.events, self.dispatched, self.debris = [], [], []
         self.global_values = {}
         self.saved = {}
+        # random = { chance = X ... }: each chance rolled, in percent, and the
+        # roll's outcome (fn(chance) -> bool; by default it fails).
+        self.rolls = []
+        self.roll = lambda chance: False
 
     # -- fixtures --------------------------------------------------------------
     def fleet(self, tag, n, loc, drive=1, posture=1, avoid=False, stance=None, pursue=False, **roles):
@@ -80,6 +84,22 @@ class _FxWorld(_Fx):
             v[f"sr_fl_{n}_pursue"] = _FX_SCALE   # value = yes
         # What sr_loc_rebuild sets (stubbed): the country's strength there.
         v[f"sr_fl_at_{loc}"] = v.get(f"sr_fl_at_{loc}", 0) + _fxn(total)
+
+    def colony_alone(self, tag, n, loc, ships, drive=1, site=None):
+        """Slot n of tag at loc, a fleet of colony ships alone (no strength): in
+        no location record but its own (sr_fl_cf_at_<loc>, sr_fl_note_at)."""
+        v = self.world[tag]
+        v[f"sr_fl_{n}_loc"] = _fxn(CODE[loc])
+        v[f"sr_fl_{n}_drive"] = _fxn(drive)
+        v[f"sr_fl_{n}_posture"] = _fxn(1)
+        v[f"sr_fl_{n}_colony"] = _fxn(ships)
+        v[f"sr_fl_{n}_colony_stage"] = _fxn(1)
+        if site is not None:
+            v[f"sr_fl_{n}_colony_site"] = _fxn(site)
+        # Its record, as the location rebuild writes it (the generated
+        # sr_fl_note_at, run: Stage 2's review, finding 1).
+        with self._in(tag):
+            self.run([("sr_fl_note_at", "=", [("N", "=", str(n))])])
 
     def strength(self, tag, n):
         with self._in(tag):
@@ -143,6 +163,10 @@ class _FxWorld(_Fx):
             return frozenset((self.stack[-1], other)) in self.wars
         if key == "is_country_alive":
             return v == "yes"
+        if key == "is_at_war":
+            return any(self._here() in w for w in self.wars) == (v == "yes")
+        if key == "has_global_variable_list":
+            return v == "sr_fleet_powers"
         if key == "hidden_trigger":
             return self.test(v)
         if key == "this":
@@ -187,10 +211,18 @@ class _FxWorld(_Fx):
                     self.run(body)
             elif key == "trigger_event":
                 self.events.append((self._here(), dict((k, x) for k, _, x in v)))
+            elif key == "random":
+                chance = Decimal(self.num(next(x for k, _, x in v if k == "chance"))) / _FX_SCALE
+                self.rolls.append(chance)
+                if self.roll(chance):
+                    self.run([e for e in v if e[0] != "chance"])
             elif key == "sr_fl_dispatch":
                 self.dispatched.append((self._here(), dict((k, x) for k, _, x in v)))
             elif key in ("save_temporary_scope_as", "save_scope_as"):
                 self.saved[v] = self._here()
+            elif key == "set_variable" and str(dict((k, x) for k, _, x in v)["value"]).startswith("scope:"):
+                d = {k: x for k, _, x in v}
+                self.vars[d["name"]] = self.saved[d["value"][len("scope:"):]]
             elif key == "te_debris_add":
                 self.debris.append({k: self.num(x) for k, _, x in v})
             elif key == "set_global_variable":
@@ -1146,6 +1178,437 @@ class WiringTest(unittest.TestCase):
         self.assertIn("set_variable = { name = sr_battle_notice_pending value = yes days = 6 }", record)
         self.assertIn("set_variable = { name = sr_battery_notice_pending value = yes days = 25 }", record)
         self.assertIn("trigger_event = { id = space_race_events.101 days = 1 }", record)
+
+
+def _share(w, tag, n, ships, joined=100):
+    """The escort's share of its ships lost: ships x (1 - strength now / joined),
+    its whole ships and the part left over as a whole percent."""
+    share = (1 - w.strength(tag, n) / joined) * ships
+    whole = int(share)
+    return whole, int((share - whole) * 100 + Decimal("0.5"))
+
+
+class ColonyShipsInBattleTest(unittest.TestCase):
+    """Colony ships design § 3.5 (Stage 2): a fleet carrying colony ships loses
+    the same share of them as of the strength it joined the battle with: its
+    whole ships, and one more with a chance of the part left over, so the loss
+    expected is the share (Stage 2's review); every ship when it is destroyed
+    (below sr_fl_minimum_strength). Players both, so each keeps its stance."""
+
+    def _fight(self, ships, stance=None, war_a=100, war_b=100, drive_a=1, roll=False, site=None):
+        w = _two(players=["A", "B"], values={r"sr_fl_\d_leg_quarters_\w+": lambda t, n: 5},
+                 triggers={r"sr_fl_\d_may_depart_earth": lambda t, n: True})
+        w.roll = lambda chance: roll
+        w.fleet("A", 1, "mars", drive=drive_a, stance=stance, war=war_a)
+        w.world["A"]["sr_fl_1_colony"] = _fxn(ships)
+        w.world["A"]["sr_fl_1_colony_stage"] = _fxn(1)
+        if site is not None:
+            w.world["A"]["sr_fl_1_colony_site"] = _fxn(site)
+        w.fleet("B", 1, "mars", posture=2, war=war_b)
+        w.battle("mars")
+        return w
+
+    def test_an_even_fight_costs_the_share_of_strength_lost(self):
+        for ships in (1, 2, 3, 4, 7):
+            for roll in (False, True):
+                w = self._fight(ships, roll=roll)
+                whole, chance = _share(w, "A", 1, ships)
+                lost = whole + (1 if roll and chance > 0 and whole < ships else 0)
+                with self.subTest(ships=ships, roll=roll):
+                    # Broken at about half: about half its colony ships.
+                    self.assertLessEqual(w.strength("A", 1), 50)
+                    self.assertGreater(w.strength("A", 1), 40)
+                    self.assertEqual(w.rolls, [chance] if chance > 0 else [])
+                    self.assertEqual(w.var("A", "sr_battle_cf_aboard"), ships)
+                    self.assertEqual(w.var("A", "sr_battle_cf_lost"), lost)
+                    if lost < ships:
+                        self.assertEqual(w.var("A", "sr_fl_1_colony"), ships - lost)
+                    self.assertIsNone(w.var("B", "sr_battle_cf_aboard"))
+        # One ship, broken between 40 and 50 of 100: whole 0, a chance of about
+        # half to lose it (rounding kept it every time).
+        w = self._fight(1)
+        self.assertEqual(w.var("A", "sr_fl_1_colony"), 1)
+        self.assertGreater(w.rolls[0], 50)
+        self.assertLess(w.rolls[0], 60)
+
+    def test_hit_and_run_costs_a_quarter(self):
+        # Four ships at about a quarter lost: one whole ship, and a small chance
+        # of a second; one ship alone: a chance of about one in four.
+        w = self._fight(4, stance=2)
+        self.assertGreater(w.strength("A", 1), 70)
+        self.assertEqual(w.var("A", "sr_fl_1_colony"), 3)
+        w = self._fight(1, stance=2, roll=True)
+        whole, chance = _share(w, "A", 1, 1)
+        self.assertEqual(whole, 0)
+        self.assertEqual(w.rolls, [chance])
+        self.assertGreater(chance, 20)
+        self.assertLess(chance, 30)
+        self.assertEqual(w.var("A", "sr_battle_cf_lost"), 1)
+
+    def test_destroyed_it_loses_every_ship(self):
+        w = self._fight(3, stance=4, war_a=20)
+        self.assertLess(w.strength("A", 1), Decimal("0.05"))
+        self.assertNotIn("sr_fl_1_colony", w.world["A"])
+        self.assertEqual(w.var("A", "sr_battle_cf_lost"), 3)
+        self.assertEqual(w.rolls, [])
+
+    def test_its_last_ship_lost_it_is_a_warfleet_again(self):
+        w = self._fight(1, war_a=100, roll=True)
+        self.assertGreater(w.strength("A", 1), 40)
+        for k in ("colony", "colony_stage", "colony_site", "cf_wait", "cf_held", "cf_prey"):
+            self.assertNotIn(f"sr_fl_1_{k}", w.world["A"])
+
+    def test_a_broken_escort_gives_up_its_site(self):
+        # Stage 2's review: retreated to Earth, it no longer reports reaching
+        # its world; with ships left it is a fleet with no site.
+        w = self._fight(2, site=12)
+        self.assertIn(("A", "1"), [(t, d["N"]) for t, d in w.dispatched])
+        self.assertIn("sr_fl_1_colony", w.world["A"])
+        self.assertNotIn("sr_fl_1_colony_site", w.world["A"])
+        # The winner, not broken, keeps its site.
+        w = self._fight(2, site=12, war_a=200, war_b=100)
+        self.assertEqual(w.var("A", "sr_fl_1_colony_site"), 12)
+
+    def test_no_fight_no_loss(self):
+        # A faster Avoid gets away: no pair, nothing lost, no report.
+        w = self._fight(2, stance=1, drive_a=2)
+        self.assertEqual(w.strength("A", 1), 100)
+        self.assertEqual(w.var("A", "sr_fl_1_colony"), 2)
+        self.assertIsNone(w.var("A", "sr_battle_cf_aboard"))
+
+    def test_the_figures_are_cleared(self):
+        for roll in (False, True):
+            w = self._fight(2, roll=roll)
+            for tag in "AB":
+                self.assertFalse([k for k in w.world[tag] if k.startswith("sr_bt_") or "_bt_" in k], tag)
+
+
+class LossChanceTest(unittest.TestCase):
+    """Stage 2's review (finding 3): the whole ships of the share and the chance
+    of one more, for worked cases, from sr_fl_bt_cf_loss_at alone."""
+
+    def _loss(self, ships, lost_share, roll=False):
+        w = _FxWorld(("A",))
+        w.roll = lambda chance: roll
+        w.fleet("A", 1, "mars", war=100 - lost_share * 100)
+        a = w.world["A"]
+        a["sr_fl_1_colony"] = _fxn(ships)
+        a["sr_fl_1_colony_stage"] = _fxn(1)
+        a["sr_fl_1_bt_cf"] = _fxn(100)
+        w.locals = {}
+        with w._in("A"):
+            w.run(_parse("sr_fl_bt_cf_loss_at = { N = 1 }"))
+        return w
+
+    def test_worked_cases(self):
+        # (ships, share of strength lost): (whole ships lost, chance of one more, %)
+        cases = {(1, Decimal("0.265")): (0, 27), (2, Decimal("0.265")): (0, 53), (5, Decimal("0.265")): (1, 33),
+                 (1, Decimal("0.512")): (0, 51), (2, Decimal("0.512")): (1, 2), (5, Decimal("0.512")): (2, 56),
+                 (1, Decimal("1")): (1, None), (2, Decimal("1")): (2, None), (5, Decimal("1")): (5, None)}
+        for (ships, share), (whole, chance) in cases.items():
+            for roll in (False, True):
+                with self.subTest(ships=ships, share=share, roll=roll):
+                    w = self._loss(ships, share, roll)
+                    self.assertEqual(w.rolls, [] if chance is None else [chance])
+                    lost = whole + (1 if roll and chance else 0)
+                    self.assertEqual(w.var("A", "sr_bt_cf_lost"), lost)
+                    self.assertEqual(w.var("A", "sr_bt_cf_aboard"), ships)
+                    self.assertNotIn("sr_bt_cf_chance", w.world["A"])
+
+    def test_the_chance_value_reads_the_part_ship(self):
+        w = _FxWorld(("A",))
+        for x, want in ((0, 0), (27, 27), (100, 100), (130, 100)):
+            w.world["A"]["sr_bt_cf_chance"] = _fxn(x)
+            with w._in("A"):
+                self.assertEqual(w.num("sr_cf_battle_loss_chance"), _fxn(want))
+        del w.world["A"]["sr_bt_cf_chance"]
+        with w._in("A"):
+            self.assertEqual(w.num("sr_cf_battle_loss_chance"), 0)
+
+
+class EarthEscortTest(unittest.TestCase):
+    """Stage 2's review (finding 1, M2): at Earth the ground batteries fire
+    before the battle, and an escort's colony ships pay for that fire too: its
+    share is measured against the strength it joined with, before them."""
+
+    def test_the_batteries_fire_counts(self):
+        w = _two(players=["B"], values={r"sr_battery_fire": lambda t, n: 400, r"sr_battery_fire_kinetic": lambda t, n: 0},
+                 triggers={r"sr_has_battery": _always(("A", r"sr_has_battery"))})
+        w.fleet("B", 1, "earth", war=100)
+        w.world["B"]["sr_fl_1_colony"] = _fxn(5)
+        w.world["B"]["sr_fl_1_colony_stage"] = _fxn(1)
+        w.battle("earth")
+        # 400 x 0.1 x 0.25 = 10 lost of 100: 5 x 0.1 = half a ship, a 50% chance.
+        self.assertEqual(w.strength("B", 1), 90)
+        self.assertEqual(w.rolls, [50])
+        self.assertEqual(w.var("B", "sr_battle_cf_aboard"), 5)
+
+
+class ColonyRecordTest(unittest.TestCase):
+    """Stage 2's review (finding 1, M1 and M4): the location rebuild gives a
+    fleet of colony ships alone its own record, sr_fl_cf_at_<loc>, and no
+    other; an escort carrying colony ships is in the armed record instead; the
+    country's clear removes the record."""
+
+    def test_the_record_is_set_and_cleared(self):
+        w = _FxWorld(("A",))
+        w.colony_alone("A", 2, "mars", 1)
+        a = w.world["A"]
+        self.assertIn("sr_fl_cf_at_mars", a)
+        self.assertNotIn("sr_fl_at_mars", a)
+        with w._in("A"):
+            w.run(_parse("sr_loc_clear_country = yes"))
+        self.assertNotIn("sr_fl_cf_at_mars", a)
+
+    def test_an_escort_is_in_the_armed_record(self):
+        w = _FxWorld(("A",))
+        w.fleet("A", 1, "mars", war=10)
+        a = w.world["A"]
+        a["sr_fl_1_colony"] = _fxn(2)
+        a["sr_fl_1_colony_stage"] = _fxn(1)
+        w.STUBS = w.STUBS + ("sr_loc_add_present",)   # the armed records (global figures)
+        w.locals = {}
+        with w._in("A"):
+            w.run(_parse("sr_fl_note_at = { N = 1 }"))
+        self.assertNotIn("sr_fl_cf_at_mars", a)
+        self.assertIn("sr_loc_add_present", w.calls)
+
+
+class CaughtTest(unittest.TestCase):
+    """Colony ships design § 3.5 (Stage 2): a fleet of colony ships alone is
+    caught, after a battle tick at its location, by a unit of a power at war
+    with it still in the battle, not broken, that engages and is at least as
+    fast, or that engages it where it is tied (Earth, or a world of its
+    country's there), whatever the pace: the battle's pair rule for an Avoid
+    unit. Caught, it loses every ship; no one gains them."""
+
+    def _run(self, loc="mars", prey_drive=1, enemy_drive=1, enemy_stance=None, war=True, held=False,
+             players=("A", "B"), site=None, enemy=True, bs=False):
+        triggers = {}
+        if held:
+            triggers[r"sr_loc_held_mars"] = _always(("A", r"sr_loc_held_mars"))
+        values = {}
+        if bs:
+            triggers[r"sr_battlestation_held"] = _always(("B", r"sr_battlestation_held"))
+            values = {r"sr_battlestation_fire": lambda t, n: 50, r"sr_battlestation_full": lambda t, n: 100}
+        w = _FxWorld(("A", "B"), wars=[("A", "B")] if war else [], players=players, values=values, triggers=triggers)
+        w.colony_alone("A", 2, loc, 3, drive=prey_drive, site=site)
+        if enemy:
+            w.fleet("B", 1, loc, drive=enemy_drive, stance=enemy_stance, war=100)
+        if bs:
+            w.world["B"]["sr_battlestation_strength"] = _fxn(100)
+        w.battle(loc)
+        return w
+
+    def caught(self, w):
+        return "sr_fl_2_colony" not in w.world["A"]
+
+    def test_the_rule(self):
+        cases = {
+            "an engaging enemy as fast catches it": (dict(), True),
+            "an engaging enemy faster catches it": (dict(prey_drive=1, enemy_drive=2), True),
+            "a slower enemy doesn't": (dict(prey_drive=2, enemy_drive=1), False),
+            "where it is tied, a slower enemy catches it": (dict(prey_drive=2, enemy_drive=1, held=True), True),
+            "at Earth, a slower enemy catches it": (dict(loc="earth", prey_drive=3, enemy_drive=1), True),
+            "an enemy on Avoid doesn't": (dict(enemy_stance=1), False),
+            "an enemy on Avoid doesn't, even at Earth": (dict(loc="earth", enemy_stance=1), False),
+            # An AI sets its own Engage or Avoid in each battle (§ 2.7): with
+            # nothing there to fight back, it engages.
+            "an AI enemy engages it whatever its stance": (dict(enemy_stance=1, players=("A",)), True),
+            "an enemy on Hit and Run catches it": (dict(enemy_stance=2), True),
+            "with no war, no one catches it": (dict(war=False), False),
+            "the Orbital Battlestation catches it at Earth": (dict(loc="earth", enemy=False, bs=True, prey_drive=3), True),
+        }
+        for name, (kw, want) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self.caught(self._run(**kw)), want)
+
+    def test_an_enemy_of_another_catches_nothing(self):
+        # B fights C at Mars; A, at peace with B, has its colony fleet there.
+        w = _FxWorld(("A", "B", "C"), wars=[("B", "C")], players=["A", "B", "C"])
+        w.colony_alone("A", 2, "mars", 2)
+        w.fleet("B", 1, "mars", war=200)
+        w.fleet("C", 1, "mars", posture=2, war=100)
+        w.battle("mars")
+        # C breaks; B, unbroken and engaging, is no enemy of A's.
+        self.assertLessEqual(w.strength("C", 1), 50)
+        self.assertGreater(w.strength("B", 1), 100)
+        self.assertEqual(w.var("A", "sr_fl_2_colony"), 2)
+
+    def test_a_broken_enemy_catches_nothing(self):
+        # B breaks against A's warfleet; A's colony fleet, as fast, is not caught.
+        w = _two(players=["A", "B"], values={r"sr_fl_\d_leg_quarters_\w+": lambda t, n: 5},
+                 triggers={r"sr_fl_\d_may_depart_earth": lambda t, n: True})
+        w.fleet("A", 1, "mars", war=200)
+        w.colony_alone("A", 2, "mars", 2)
+        w.fleet("B", 1, "mars", posture=2, war=100)
+        w.battle("mars")
+        self.assertLessEqual(w.strength("B", 1), 50)
+        self.assertEqual(w.var("A", "sr_fl_2_colony"), 2)
+
+    def test_caught_the_slot_is_cleared_and_the_player_told(self):
+        w = self._run(site=12)
+        a = w.world["A"]
+        self.assertFalse([k for k in a if k.startswith("sr_fl_2_")])
+        self.assertEqual(w.var("A", "sr_cf_notice_caught"), 3)
+        self.assertEqual(w.var("A", "sr_cf_notice_loc"), 3)
+        self.assertEqual(a["sr_cf_notice_enemy"], "B")
+        self.assertEqual(w.var("A", "sr_cf_notice_target"), 12)
+        self.assertIn(("A", {"id": "space_race_events.92", "days": "1"}), w.events)
+        # No one gains the ships, and no crew is booked dead.
+        self.assertFalse([k for k in w.world["B"] if "colony" in k])
+        self.assertNotIn("sr_pers_lost_month", a)
+        # Without a site, the notice names none.
+        w = self._run()
+        self.assertNotIn("sr_cf_notice_target", w.world["A"])
+        # An AI is told nothing.
+        w = self._run(players=("B",))
+        self.assertTrue(self.caught(w))
+        self.assertNotIn("sr_cf_notice_caught", w.world["A"])
+        self.assertEqual([e for e in w.events if e[1]["id"] == "space_race_events.92"], [])
+
+    def test_the_self_check_logs_ok_once_with_both_paces(self):
+        w = self._run(prey_drive=1, enemy_drive=2)
+        self.assertIn("sr_cf_caught_ok_logged", w.globals)
+        line, figures = next((x for x in w.logs if "TE_SELF_CHECK OK colony_ship_caught" in x[0]))
+        self.assertEqual(figures["sr_cf_log_prey_pace"], _fxn(1))
+        self.assertEqual(figures["sr_cf_log_catcher_pace"], _fxn(2))
+        self.assertEqual(figures["sr_cf_log_caught_ships"], _fxn(3))
+        # Not caught: no line.
+        w = self._run(prey_drive=2, enemy_drive=1)
+        self.assertFalse([x for x in w.logs if "colony_ship_caught" in x[0]])
+
+
+class CaughtNoticeTotalsTest(unittest.TestCase):
+    """Stage 2's review (finding 9): two fleets of colony ships alone caught
+    before the notice is read make one notice, with the totals."""
+
+    def test_two_caught_one_notice(self):
+        w = _FxWorld(("A", "B"), wars=[("A", "B")], players=("A",))
+        w.colony_alone("A", 2, "mars", 3, site=12)
+        w.colony_alone("A", 3, "mars", 2)
+        w.fleet("B", 1, "mars", war=100)
+        w.battle("mars")
+        a = w.world["A"]
+        self.assertNotIn("sr_fl_2_colony", a)
+        self.assertNotIn("sr_fl_3_colony", a)
+        self.assertEqual(w.var("A", "sr_cf_notice_caught"), 5)
+        self.assertEqual(w.var("A", "sr_cf_notice_caught_fleets"), 2)
+        self.assertEqual(len([e for e in w.events if e[1]["id"] == "space_race_events.92"]), 1)
+
+
+class CaughtCheckRunTest(unittest.TestCase):
+    """The self-check colony_ship_caught's BROKEN line, run unstubbed (Stage 2's
+    review, finding 1's M3 and finding 8): only a power at war with the colony
+    fleet's owner counts, and a location where the owner has an armed fleet of
+    its own is skipped."""
+
+    def _world(self, wars=(("A", "B"),), own_fleet=False):
+        month = [10]
+        w = _FxWorld(("A", "B"), wars=wars, values={r"te_history_month_index": lambda t, n: month[0]})
+        w.colony_alone("A", 2, "mars", 1)
+        w.fleet("B", 1, "mars", war=100)
+        if own_fleet:
+            w.fleet("A", 1, "mars", war=10)
+        return w, month
+
+    def _check(self, w):
+        w.locals = {}
+        with w._in("A"):
+            w.run(_parse("sr_cf_caught_check = { N = 2 }"))
+
+    def _broken(self, w):
+        return [x for x in w.logs if "BROKEN colony_ship_caught" in x[0]]
+
+    def test_at_war_a_month_exposed_is_broken(self):
+        w, month = self._world()
+        self._check(w)
+        self.assertEqual(w.var("A", "sr_fl_2_cf_prey"), 10)
+        self.assertFalse(self._broken(w))
+        month[0] = 11
+        self._check(w)
+        self.assertTrue(self._broken(w))
+
+    def test_at_peace_nothing(self):
+        w, month = self._world(wars=())
+        self._check(w)
+        month[0] = 11
+        self._check(w)
+        self.assertNotIn("sr_fl_2_cf_prey", w.world["A"])
+        self.assertFalse(self._broken(w))
+
+    def test_an_armed_fleet_of_its_own_there_skips_it(self):
+        w, month = self._world(own_fleet=True)
+        self._check(w)
+        month[0] = 11
+        self._check(w)
+        self.assertNotIn("sr_fl_2_cf_prey", w.world["A"])
+        self.assertFalse(self._broken(w))
+        # A mark set before the fleet came goes.
+        w, month = self._world()
+        self._check(w)
+        w.fleet("A", 1, "mars", war=10)
+        self._check(w)
+        self.assertNotIn("sr_fl_2_cf_prey", w.world["A"])
+
+    def test_in_flight_the_mark_goes(self):
+        w, month = self._world()
+        self._check(w)
+        a = w.world["A"]
+        del a["sr_fl_2_loc"]
+        a["sr_fl_2_dest"] = _fxn(1)
+        self._check(w)
+        self.assertNotIn("sr_fl_2_cf_prey", a)
+
+
+class FastEnemyTest(unittest.TestCase):
+    """Stage 2's review (finding 4): the programme's war hold reads a fleet of a
+    power at war with us at the location or on its way there that is at least
+    as fast as our drive (sr_cf_fast_enemy_bound): a slower one holds nothing."""
+
+    def _fast(self, drive_level=1, enemy_drive=1, in_flight=False, colony_alone=False, war=True, code=3):
+        w = _FxWorld(("A", "B"), wars=[("A", "B")] if war else [],
+                     values={r"sr_drive_level": lambda t, n: drive_level})
+        if colony_alone:
+            w.colony_alone("B", 1, "mars", 1, drive=enemy_drive)
+        else:
+            w.fleet("B", 1, "mars", drive=enemy_drive, war=10)
+        if in_flight:
+            b = w.world["B"]
+            del b["sr_fl_1_loc"]
+            b["sr_fl_1_dest"] = _fxn(3)
+        with w._in("A"):
+            return w.cond("sr_cf_fast_enemy_bound", "=", [("CODE", "=", str(code))])
+
+    def test_worked_cases(self):
+        self.assertFalse(self._fast(drive_level=2, enemy_drive=1), "a slower enemy holds nothing")
+        self.assertTrue(self._fast(drive_level=1, enemy_drive=1), "an enemy as fast holds")
+        self.assertTrue(self._fast(drive_level=0, enemy_drive=2), "a faster one holds")
+        self.assertTrue(self._fast(drive_level=0, enemy_drive=0), "on chemical rockets, any enemy holds")
+        self.assertTrue(self._fast(drive_level=3, enemy_drive=3), "antimatter against antimatter")
+        self.assertTrue(self._fast(in_flight=True), "one on its way there holds")
+        self.assertFalse(self._fast(code=2), "one elsewhere holds nothing here")
+        self.assertFalse(self._fast(in_flight=True, code=2), "nor one bound elsewhere")
+        self.assertFalse(self._fast(colony_alone=True), "a fleet of colony ships alone catches nothing")
+        self.assertFalse(self._fast(war=False), "a power at peace with us holds nothing")
+
+
+class EarthHostileTest(unittest.TestCase):
+    """Stage 2's review (finding 6): Earth is hostile to a colony fleet where an
+    enemy fleet is there or an enemy holds an Orbital Battlestation."""
+
+    def test_an_enemy_battlestation_counts(self):
+        def hostile(war=True, held=True, enemy_fleets=0):
+            w = _FxWorld(("A", "B"), wars=[("A", "B")] if war else [],
+                         values={r"sr_loc_ai_enemy_fleets_earth": lambda t, n: enemy_fleets},
+                         triggers={r"sr_battlestation_held": _always(("B", r"sr_battlestation_held")) if held
+                                   else (lambda t, n: False)})
+            with w._in("A"):
+                return w.cond("sr_cf_earth_hostile", "=", "yes")
+        self.assertTrue(hostile())
+        self.assertFalse(hostile(war=False))
+        self.assertFalse(hostile(held=False))
+        self.assertTrue(hostile(held=False, enemy_fleets=5))
 
 
 def _parse(text):

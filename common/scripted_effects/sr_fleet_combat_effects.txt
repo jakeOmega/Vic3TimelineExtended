@@ -140,7 +140,11 @@ sr_combat_at = {
 #      of its fire, until it is destroyed (run down), its pursuers break or
 #      leave, or the ceiling;
 #   5. the broken fleets left leave for the nearest dock they may, never the
-#      one they are at (sr_fl_retreat_at, § 5.2);
+#      one they are at (sr_fl_retreat_at, § 5.2); then the colony ships (colony
+#      ships design § 3.5): each fleet that carried them into the battle loses
+#      its share (sr_fl_bt_cf_loss_at), and a fleet of colony ships alone there
+#      that an enemy unit still in the battle would catch loses them all
+#      (sr_cf_caught_pass);
 #   6. the records: war support, the report (.101), the location's battle
 #      stamp, debris at Earth, the self-checks; everything cleared, and the
 #      location records rebuilt.
@@ -174,7 +178,14 @@ sr_battle_at = {
 					variable = sr_fleet_powers
 					is_country_alive = yes
 					has_war_with = prev
-					sr_bt_here = { LOC = $LOC$ }
+					OR = {
+						sr_bt_here = { LOC = $LOC$ }
+						# A fleet of colony ships alone there (colony ships design
+						# § 3.5): no unit of the battle, but the caught pass runs
+						# where it meets an armed enemy (sr_fl_cf_at_<loc>,
+						# sr_fl_note_at).
+						has_variable = sr_fl_cf_at_$LOC$
+					}
 				}
 			}
 			set_local_variable = { name = sr_bt_war value = 1 }
@@ -273,6 +284,14 @@ sr_battle_run = {
 		limit = { has_variable = sr_bt_present }
 		sr_fl_each_slot = { DO = retreat }
 	}
+	# 5b. Colony ships (colony ships design § 3.5): an escort's share lost, then
+	# the fleets of colony ships alone here caught or not.
+	every_in_global_list = {
+		variable = sr_fleet_powers
+		limit = { has_variable = sr_bt_present }
+		sr_fl_each_slot = { DO = bt_cf_loss }
+	}
+	sr_cf_caught_pass = { LOC = $LOC$ }
 	# 6. The records.
 	every_in_global_list = {
 		variable = sr_fleet_powers
@@ -370,6 +389,13 @@ sr_fl_bt_setup_at = {
 		}
 		change_variable = { name = sr_bt_before add = sr_fl_$N$_strength }
 		change_local_variable = { name = sr_bt_units add = 1 }
+		# Carrying colony ships (colony ships design § 3.5): the strength it
+		# joined with, before the batteries fire, the measure of the colony
+		# ships it loses (sr_fl_bt_cf_loss_at).
+		if = {
+			limit = { sr_fl_$N$_carries_colony = yes }
+			set_variable = { name = sr_fl_$N$_bt_cf value = sr_fl_$N$_strength }
+		}
 	}
 }
 
@@ -953,6 +979,17 @@ sr_bt_note_figures = {
 	# Orbital Battlestation's share of the losses (no crew) and the
 	# full-strength floor are left out (review of #2020).
 	set_variable = { name = sr_battle_dead value = var:sr_bt_dead }
+	# Colony ships aboard our fleets in the battle, and lost (colony ships
+	# design § 3.5): .101's colony ships line, only when any were aboard.
+	if = {
+		limit = { has_variable = sr_bt_cf_aboard }
+		set_variable = { name = sr_battle_cf_aboard value = var:sr_bt_cf_aboard }
+		set_variable = { name = sr_battle_cf_lost value = var:sr_bt_cf_lost }
+	}
+	else = {
+		if = { limit = { has_variable = sr_battle_cf_aboard } remove_variable = sr_battle_cf_aboard }
+		if = { limit = { has_variable = sr_battle_cf_lost } remove_variable = sr_battle_cf_lost }
+	}
 }
 
 # Global scope, after the battle (§ 2.10): TE_SELF_CHECK fleet_battle, once a
@@ -1065,6 +1102,8 @@ sr_bt_end_power = {
 	if = { limit = { has_variable = sr_bt_s } remove_variable = sr_bt_s }
 	if = { limit = { has_variable = sr_bt_f } remove_variable = sr_bt_f }
 	if = { limit = { has_variable = sr_bt_qr } remove_variable = sr_bt_qr }
+	if = { limit = { has_variable = sr_bt_cf_aboard } remove_variable = sr_bt_cf_aboard }
+	if = { limit = { has_variable = sr_bt_cf_lost } remove_variable = sr_bt_cf_lost }
 	sr_bt_end_bs = yes
 }
 
@@ -1080,6 +1119,176 @@ sr_bt_end_bs = {
 	if = { limit = { has_variable = sr_fl_bs_bt_r } remove_variable = sr_fl_bs_bt_r }
 	if = { limit = { has_variable = sr_fl_bs_bt_p } remove_variable = sr_fl_bs_bt_p }
 	if = { limit = { has_variable = sr_fl_bs_bt_l } remove_variable = sr_fl_bs_bt_l }
+}
+
+# ---- Colony ships in a battle (colony ships design § 3.5; Stage 2) ------------------------------
+# 5b. Country scope, a power in the battle, slot N: a fleet that carried colony
+# ships into the battle (sr_fl_<n>_bt_cf, the strength it joined with) loses the
+# same share of them as of that strength, damage and destruction alike, since a
+# colony ship has no armor: ships x (1 - its strength now / what it joined
+# with) x sr_cf_battle_loss_mult, held to 0 and the ships aboard. It loses the
+# whole ships of that product, and one more with a chance of the part left over
+# (sr_cf_battle_loss_chance, in percent; Stage 2's review: rounding made the
+# share a threshold, so a fleet with one ship aboard never lost it under half
+# its strength lost), so the loss expected is the share for any number of
+# ships. Destroyed (below sr_fl_minimum_strength), it loses every ship. A
+# colony ship has no strength, so it takes no share of the fire: the fleet's
+# strength alone decides its losses, and its ships follow them. A broken escort
+# has already left with what it has (step 5); its errand is over, so a
+# programme fleet's site goes (Stage 2's review: retreated to Earth, it founded
+# a free Moon site with a notice that it had reached its target). The power's
+# figures for .101 (sr_bt_cf_aboard, sr_bt_cf_lost, cleared by
+# sr_bt_end_power).
+sr_fl_bt_cf_loss_at = {
+	if = {
+		limit = { has_variable = sr_fl_$N$_bt_cf }
+		set_local_variable = { name = sr_cf_aboard value = sr_fl_$N$_colony_value }
+		if = {
+			limit = { sr_fl_$N$_strength < sr_fl_minimum_strength }
+			set_local_variable = { name = sr_cf_lost value = local_var:sr_cf_aboard }
+		}
+		else = {
+			set_local_variable = {
+				name = sr_cf_share
+				value = {
+					value = 1
+					subtract = {
+						value = sr_fl_$N$_strength
+						divide = var:sr_fl_$N$_bt_cf
+					}
+					multiply = local_var:sr_cf_aboard
+					multiply = sr_cf_battle_loss_mult
+					min = 0
+					max = local_var:sr_cf_aboard
+				}
+			}
+			set_local_variable = {
+				name = sr_cf_lost
+				value = {
+					value = local_var:sr_cf_share
+					floor = yes
+				}
+			}
+			# The part ship left over, a whole percent (a named script value is
+			# the proven form for random's chance: sr_cf_battle_loss_chance).
+			set_variable = {
+				name = sr_bt_cf_chance
+				value = {
+					value = local_var:sr_cf_share
+					subtract = local_var:sr_cf_lost
+					multiply = 100
+					round = yes
+				}
+			}
+			if = {
+				limit = {
+					local_var:sr_cf_share > local_var:sr_cf_lost
+					local_var:sr_cf_lost < local_var:sr_cf_aboard
+				}
+				random = {
+					chance = sr_cf_battle_loss_chance
+					change_local_variable = { name = sr_cf_lost add = 1 }
+				}
+			}
+			remove_variable = sr_bt_cf_chance
+		}
+		if = {
+			limit = {
+				has_variable = sr_fl_$N$_bt_broke
+				has_variable = sr_fl_$N$_colony_site
+			}
+			remove_variable = sr_fl_$N$_colony_site
+		}
+		if = {
+			limit = { NOT = { has_variable = sr_bt_cf_aboard } }
+			set_variable = { name = sr_bt_cf_aboard value = 0 }
+			set_variable = { name = sr_bt_cf_lost value = 0 }
+		}
+		change_variable = { name = sr_bt_cf_aboard add = local_var:sr_cf_aboard }
+		change_variable = { name = sr_bt_cf_lost add = local_var:sr_cf_lost }
+		if = {
+			limit = { local_var:sr_cf_lost > 0 }
+			change_variable = { name = sr_fl_$N$_colony subtract = local_var:sr_cf_lost }
+			if = {
+				limit = { sr_fl_$N$_colony_value < 1 }
+				sr_fl_cf_unload_at = { N = $N$ }
+			}
+		}
+	}
+}
+
+# 5b. Global scope, after the escorts' losses: every power with a fleet of
+# colony ships alone at the location (sr_fl_cf_at_<loc>, the location records)
+# has each such fleet tested against the enemy units still in the battle. Its
+# fleets are tied there where it holds a colony, at Earth always
+# (sr_loc_tied_<loc>, the battle's own test).
+sr_cf_caught_pass = {
+	every_in_global_list = {
+		variable = sr_fleet_powers
+		limit = {
+			is_country_alive = yes
+			has_variable = sr_fl_cf_at_$LOC$
+		}
+		set_local_variable = { name = sr_cf_tied value = 0 }
+		if = {
+			limit = { sr_loc_tied_$LOC$ = yes }
+			set_local_variable = { name = sr_cf_tied value = 1 }
+		}
+		sr_fl_each_slot = { DO = cf_caught }
+	}
+}
+
+# Slot N, a fleet of colony ships alone at the location (local_var:sr_cb_code):
+# it never fights (§ 3.5), so it is tested once, after the battle, as an Avoid
+# unit of the battle's pair rule (sr_bt_paired, through sr_bt_me's figures): it
+# never engages or pursues, its pace is its drive's (sr_fl_<n>_pace: never the
+# rapid pace while colony ships are aboard), and it is tied where its country
+# holds a colony (local_var:sr_cf_tied). So it is caught by an enemy unit still
+# in the battle and not broken that engages and is at least as fast, or that
+# engages it where it is tied, whatever the pace. A broken or destroyed enemy
+# catches nothing. Caught, it loses every ship (sr_cf_caught_at).
+sr_fl_cf_caught_at = {
+	if = {
+		limit = {
+			has_variable = sr_fl_$N$_loc
+			var:sr_fl_$N$_loc = local_var:sr_cb_code
+			sr_fl_$N$_colony_alone = yes
+		}
+		set_local_variable = { name = sr_bt_my_eng value = 0 }
+		set_local_variable = { name = sr_bt_my_tied value = local_var:sr_cf_tied }
+		set_local_variable = { name = sr_bt_my_pace value = sr_fl_$N$_pace }
+		set_local_variable = { name = sr_bt_my_pur value = 0 }
+		set_local_variable = { name = sr_bt_my_broke value = 0 }
+		set_local_variable = { name = sr_cf_caught value = 0 }
+		save_temporary_scope_as = sr_cf_prey
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = {
+				has_variable = sr_bt_present
+				has_war_with = scope:sr_cf_prey
+			}
+			sr_bt_each_unit = { DO = cf_catch }
+		}
+		if = {
+			limit = { local_var:sr_cf_caught = 1 }
+			sr_cf_caught_at = { N = $N$ }
+		}
+	}
+}
+
+# Country scope, a power at war with the prey (sr_fl_cf_caught_at): its unit N
+# (a slot, or bs) catches it by the pair rule; the first that does is noted,
+# with its pace, for the notice and the self-check.
+sr_bt_cf_catch = {
+	if = {
+		limit = {
+			local_var:sr_cf_caught = 0
+			sr_bt_paired = { N = $N$ }
+		}
+		set_local_variable = { name = sr_cf_caught value = 1 }
+		set_local_variable = { name = sr_cf_catcher_pace value = var:sr_fl_$N$_bt_pace }
+		save_temporary_scope_as = sr_cf_catcher
+	}
 }
 
 # Slot N's stance (2026-11-25 design § 5.1): sr_fl_<n>_stance 1 Avoid, 2 Hit

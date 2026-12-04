@@ -90,6 +90,10 @@ sr_cf_hold_why = {
 		localization_key = sr_cf_hold_never
 	}
 	text = {
+		trigger = { sr_cf_hold_value = 5 }
+		localization_key = sr_cf_hold_war
+	}
+	text = {
 		localization_key = sr_cf_hold_month
 	}
 }

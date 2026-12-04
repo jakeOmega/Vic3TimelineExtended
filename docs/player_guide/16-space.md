@@ -662,7 +662,8 @@ near their best departure. From Fusion Power every trip is in reach. Vesta,
 Psyche, Pallas and Hygiea have no launch window of their own under Full
 Colonies: a colony fleet goes to them in any month the trip to the asteroid belt
 is in reach. No colony fleet leaves for a site beyond the Moon while an enemy
-fleet is at Earth, but the Moon's sites still launch. Colony Fleets names
+fleet is at Earth, or while an enemy fleet that could catch it is at the site's
+location or on its way there, but the Moon's sites still launch. Colony Fleets names
 whatever holds your next colony fleet, and the bar keeps its progress
 meanwhile.
 
@@ -751,6 +752,20 @@ launch in place of a new colony fleet, so that launch takes no new slot and
 costs only its off-window premium. Colony fleets that left before Full
 Colonies flew them in fleets land as they would have, listed under Launched
 before colony ships.
+
+At war, colony ships can be lost. A fleet that carries colony ships loses, on
+average, the same share of them as of its strength in a battle: the whole ships
+of that share, and one more by chance for the part left over. It loses all of
+them if it is destroyed. If it breaks, it also gives up its site. A fleet of
+colony ships alone is caught by an enemy fleet there that engages it and is at
+least as fast. Where it can't slip away, at Earth or where you hold a colony, it
+is caught at any speed. A caught fleet loses all its ships, and an event tells
+you. The program sends no colony fleet to a location where an enemy fleet that
+could catch it is, or is on its way. A colony fleet can still meet one: a war
+can start while it flies or waits, an enemy fleet can arrive after it, and a
+fleet coming home can find one at Earth. Away from Earth and your colonies, a
+better drive than the enemy's keeps a colony fleet from being caught. A
+warfleet moved into it fights for it instead.
 
 ### Colony settlers
 
@@ -1713,6 +1728,9 @@ breaks off:
   or closing in, interdicting, or standing off where there is a colony it may
   attack. A fleet set to Avoid that lands where you hold no colony takes Station
   rather than Stand off, so it can still slip away; set Stand off to blockade.
+- A fleet of colony ships alone never fights, but an enemy fleet can catch it
+  as it would a fleet that avoids, and destroy its ships (see [Colony fleets in
+  flight](#colony-fleets-in-flight)).
 - A fleet's speed is its drive's, one step more for a fleet of rapid response
   alone. Fleets are matched one by one, so a slow fleet can be caught while a
   faster one of the same country gets away.

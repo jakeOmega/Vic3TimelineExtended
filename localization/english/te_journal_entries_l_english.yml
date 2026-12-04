@@ -1844,7 +1844,7 @@
  je_space_race_widget_fl_col_strength:0 "Strength"
  je_space_race_widget_fl_col_supply:0 "Supply"
  je_space_race_widget_fl_col_where:0 "Where"
- je_space_race_widget_fl_colony_rule:0 "Each colony ship founds one site of its stage or an earlier one. The colony ship founds the site when its fleet is at the site's location and no enemy fleet is there. While the fleet waits at Earth with no site, our next launch sends it in place of a new colony ship. That launch then costs only its off-window premium, if it has one. A colony ship has no strength and needs no supply."
+ je_space_race_widget_fl_colony_rule:0 "Each colony ship founds one site of its stage or an earlier one. The colony ship founds the site when its fleet is at the site's location and no enemy fleet is there. While the fleet waits at Earth with no site, our next launch sends it in place of a new colony ship. That launch then costs only its off-window premium, if it has one. A colony ship has no strength and needs no supply. An enemy fleet can catch a fleet of only colony ships and destroy its colony ships."
  je_space_race_widget_fl_destroy:0 "Destroy"
  je_space_race_widget_fl_drive_tt:0 "#header Drive#!\nThe fleet's [concept_sr_drive]. Docked at Earth or a Spaceport, while we have a $building_space_command$, it refits to our newest in #v 3#! months."
  je_space_race_widget_fl_dv_tt:0 "#header Propellant#!\nThe delta-v left in its tanks, and what they hold, in km/s. Every leg spends some. It refills at Earth and at a Spaceport on a site that makes propellant, and by #v 25%#! of capacity a month at any other Spaceport. [concept_sr_role_tender]s raise the capacity by their share of the fleet's strength. A fleet with a quarter of its strength in tenders carries #v 25%#! more propellant."

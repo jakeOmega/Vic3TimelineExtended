@@ -1092,9 +1092,12 @@ sr_mission_bill_earth_orbit = {
 # Fleets' hold line (colony ships design § 6.1; review of the colony ships PR:
 # a held programme showed no reason): 0 nothing, 1 an enemy fleet at Earth, 2
 # no fleet slot (and no colony fleet waiting at Earth to send instead), 3 our
-# target never in reach on our drive, 4 our target out of reach this month. 1
-# and 2 hold every world beyond the Moon, so not a lunar target; 3 and 4 only
-# a target beyond the Moon. Progress is kept while it waits.
+# target never in reach on our drive, 4 our target out of reach this month, 5
+# a fleet of a power at war with us at our target's location or on its way
+# there (Stage 2, colony ships design § 5: sr_cf_target_war_clear; named before
+# 4, which changes month by month). 1 and 2 hold every world beyond the Moon,
+# so not a lunar target; 3 to 5 only a target beyond the Moon. Progress is kept
+# while it waits.
 sr_cf_hold_value = {
 	value = 0
 	if = {
@@ -1134,6 +1137,13 @@ sr_cf_hold_value = {
 				NOT = { sr_cf_target_reach_ever = yes }
 			}
 			value = 3
+		}
+		else_if = {
+			limit = {
+				sr_cf_target_beyond_moon = yes
+				NOT = { sr_cf_target_war_clear = yes }
+			}
+			value = 5
 		}
 		else_if = {
 			limit = {
