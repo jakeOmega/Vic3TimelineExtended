@@ -5930,6 +5930,15 @@ def lc_keys(plan: Plan) -> list[str]:
             if m in type_keys and m in cfg.ORG_ARCHETYPE and org_kind(m)[0] in cfg.LC_ARCHETYPES]
 
 
+def lc_request_keys(plan: Plan) -> list[str]:
+    """The keys whose organization the government may ask for a local (Open a Local Here): lc_keys whose archetype is
+    in private_actors_config.LC_REQUEST_ARCHETYPES."""
+    for arch in cfg.LC_REQUEST_ARCHETYPES:
+        if arch not in cfg.ORG_ARCHETYPE_N:
+            raise ValueError(f"LC_REQUEST_ARCHETYPES names {arch}, which is no archetype (ORG_ARCHETYPE_N)")
+    return [m for m in lc_keys(plan) if org_kind(m)[0] in cfg.LC_REQUEST_ARCHETYPES]
+
+
 LC_PREAMBLE = """\
 # ---------------------------------------------------------------------------
 # Organizations' local branches (holding requests step 4; private_actors_config.LC_ARCHETYPES, lc_keys): the keys a
@@ -5962,7 +5971,7 @@ def render_lc_effects(plan: Plan) -> str:
     lines.append("te_pa_gen_lc_refresh = {")
     for m in keys:
         lines += [f"\tremove_modifier = {LC_PREFIX}{m}",
-                  f"\tif = {{",
+                  "\tif = {",
                   f"\t\tlimit = {{ te_pa_lc_on = {{ MV = {m} }} }}",
                   f"\t\tadd_modifier = {{ name = {LC_PREFIX}{m} multiplier = var:te_pa_st_lc_{m}_mult }}",
                   "\t}"]
@@ -6023,6 +6032,16 @@ def render_lc_triggers(plan: Plan) -> str:
     lines.append("te_pa_gen_lc_held_by = {")
     if keys:
         lines += ["\tOR = {", *(f"\t\tvar:te_pa_st_lc_{m}_by ?= scope:te_pa_lc_by" for m in keys), "\t}"]
+    else:
+        lines.append("\talways = no")
+    lines.append("}")
+    rq = lc_request_keys(plan)
+    lines += [""] + _comment(
+        "Scope: a political movement. The government may ask its organization for a local (Open a Local Here; "
+        "private_actors_config.LC_REQUEST_ARCHETYPES).")
+    lines.append("te_pa_gen_lc_rq_keyed = {")
+    if rq:
+        lines += ["\tOR = {", *(f"\t\tis_political_movement_type = {m}" for m in rq), "\t}"]
     else:
         lines.append("\talways = no")
     lines.append("}")

@@ -34,11 +34,17 @@ Pinned:
   two on fewer than te_pa_lc_build_at_once may still be building; a local worn to 0 writes its closing line;
 - the self-check org_local_modifier (SelfCheckTest): armed once at the first local to take its modifier, read at that
   state's next pulse: OK where both sums moved by the lines times the multiplier, BROKEN where the engine applied
-  nothing, never armed at a multiplier of 0, and once a game.
+  nothing, never armed at a multiplier of 0, and once a game;
+- Open a Local Here (RequestTest): the spec's two prices (21 in the most populous state, 28 at a twentieth of its
+  people), each term (will, site, past the cap) and the floor; the request pays the price in Favor, spends no Funds,
+  opens the local at once and writes 472; it is refused closed, frozen, abroad, where a local stands, or without the
+  Favor; the request is keyed by archetype (StandInTest: a stand-in Reform league gets its key once its archetype holds
+  locals, with no other change; a Vanguard type never gets the request).
 
 Run: .venv/bin/python -m pytest test_pa_locals.py -q
 """
 
+import math
 import os
 import sys
 import unittest
@@ -88,6 +94,30 @@ class LRun(Run):
             pin = self.pins[raw]
             return float(pin(scope)) if callable(pin) else float(pin)
         return super().value(raw, scope)
+
+    def apply_ops(self, acc, ops, scope):
+        # what the base interpreter lacks in a value: owner = { ... }, every_scope_state = { limit ... }, round = yes
+        out = []
+        for key, op, val in ops:
+            if key == "owner" and isinstance(val, list):
+                if out:
+                    acc, out = super().apply_ops(acc, out, scope), []
+                if isinstance(scope.owner, Obj):
+                    acc = self.apply_ops(acc, val, scope.owner)
+            elif key == "every_scope_state" and isinstance(val, list):
+                if out:
+                    acc, out = super().apply_ops(acc, out, scope), []
+                lim = next((v for k, _o, v in val if k == "limit"), [])
+                for o in self.w.states.values():
+                    if o.owner is scope and self.cond(lim, o):
+                        acc = self.apply_ops(acc, [x for x in val if x[0] != "limit"], o)
+            elif key == "round" and val == "yes":
+                if out:
+                    acc, out = super().apply_ops(acc, out, scope), []
+                acc = float(math.floor(acc + 0.5))
+            else:
+                out.append((key, op, val))
+        return super().apply_ops(acc, out, scope) if out else acc
 
     def one(self, key, op, val, scope):
         if key == "is_political_movement_type":
@@ -642,6 +672,108 @@ class SelfCheckTest(unittest.TestCase):
         a = w.local("A", 40, mult=0.0)
         self.assertEqual(self.months(w, a, 3), [])
         self.assertNotIn("te_pa_sc_lc_st", w.glob.vars)
+
+
+class RequestTest(unittest.TestCase):
+
+    def world(self, mil=20.0, griev=0.0, stage=1.0, harsh=None):
+        w = World()
+        # New York (A) the most populous incorporated state; Vermont (B) a twentieth of it; C between
+        for name, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
+            w.states[name].vars["_pop"] = pop
+        if harsh:
+            w.states[harsh].vars["te_pa_st_town_harsh"] = 1.0
+        w.mv.vars.update({"te_pa_mil": mil, "te_pa_griev": griev, "te_pa_stage": stage, "te_pa_fv": 60.0})
+        return w
+
+    def price(self, w, state, pins=None):
+        run = runner(w, pins)
+        run.saved["te_pa_lc_rq_st"] = w.states[state]
+        return run.value("te_pa_lc_rq_price", w.mv)
+
+    def test_the_specs_two_prices(self):
+        w = self.world()
+        self.assertEqual(self.price(w, "A"), 21.0)        # 15 x (1 + 20/50)
+        self.assertEqual(self.price(w, "B"), 28.0)        # 15 x (1 + 0.4 + 0.5 x (1 - 1/20)) = 28.125
+
+    def test_each_term(self):
+        self.assertEqual(self.price(self.world(harsh="B"), "B"), 21.0)               # a harsh town: no site term
+        self.assertEqual(self.price(self.world(stage=2.0), "A"), 29.0)               # Militant: will 0.5, 15 x 1.9
+        w = self.world()
+        w.mv.vars["te_pa_funds"] = 50.0                                              # could not pay a quarter's dues
+        self.assertEqual(self.price(w, "A"), 29.0)
+        w = self.world()
+        w.mv.vars["te_pa_lc_n"] = 5.0                                                # its cap at 20% support is 5
+        self.assertEqual(self.price(w, "A"), 29.0)                                   # the sixth: + 0.5
+        w.mv.vars["te_pa_lc_n"] = 6.0
+        self.assertEqual(self.price(w, "A"), 36.0)                                   # the seventh: + 1.0
+        w = self.world(mil=0.0, griev=0.0)
+        w.mv.vars["te_pa_griev"] = -20.0                                             # (a floor: never below half)
+        self.assertEqual(self.price(w, "A"), 8.0)                                    # 15 x 0.5 = 7.5, rounded
+
+    def ask(self, w, state):
+        run = runner(w)
+        run.saved["te_pa_lc_rq_st"] = w.states[state]
+        lines = []
+        run.on_opaque = lambda key, val, scope: lines.append(dict(run.fields(val)).get("VERB")) \
+            if key == "te_pa_ledger_add" else None
+        ok = run.cond([("te_pa_lc_rq_can", "=", "yes")], w.mv)
+        if ok:
+            run.run("te_pa_lc_rq = yes", w.mv)
+        return ok, lines
+
+    def test_it_pays_in_favor_and_opens_at_once(self):
+        w = self.world()
+        ok, lines = self.ask(w, "B")
+        self.assertTrue(ok)
+        self.assertEqual(w.mv.vars["te_pa_fv"], 60.0 - 28.0)
+        self.assertEqual(w.mv.vars["te_pa_funds"], 10000.0)                         # no Funds: the government asked
+        b = w.states["B"]
+        self.assertEqual((b.vars[st("str")], b.vars[st("by")]), (10.0, w.home))
+        self.assertEqual(w.home.lists["te_pa_lc_states"], [b])
+        self.assertEqual(w.mv.vars["te_pa_lc_n"], 1.0)
+        self.assertEqual(lines, ["472"])
+
+    def test_the_refusals(self):
+        cases = (("closed", {"te_pa_stage": 3.0}, "A"), ("banned", {"te_pa_org_banned": 1.0}, "A"),
+                 ("short of Favor", {"te_pa_fv": 20.0}, "A"), ("abroad", {}, "D"))
+        for name, mv, state in cases:
+            with self.subTest(name):
+                w = self.world()
+                w.mv.vars.update(mv)
+                ok, lines = self.ask(w, state)
+                self.assertFalse(ok)
+        w = self.world()
+        w.local("A", 40)
+        self.assertFalse(self.ask(w, "A")[0])                                         # one local of its own here
+
+
+class StandInTest(unittest.TestCase):
+    """The request is keyed by archetype: a stand-in Reform league, hosted, gets locals and the request once its archetype
+    holds locals (the one config line), and a Vanguard type never gets the request."""
+
+    def test_a_stand_in_league(self):
+        import test_private_actors_trust as trust      # its plan, built once a process (the mod's state, loaded)
+        gen = trust.gen
+        cfg = gen.cfg
+        plan = trust.plan()
+        league = next(m for m, a in cfg.ORG_ARCHETYPE.items() if a[0] == "reform")
+        vanguard = next(m for m in cfg.MA_HOSTED if m in cfg.ORG_ARCHETYPE and cfg.ORG_ARCHETYPE[m][0] == "vanguard")
+        self.assertNotIn(league, gen.lc_keys(plan))
+        saved = (cfg.MA_HOSTED, cfg.LC_ARCHETYPES)
+        try:
+            cfg.MA_HOSTED = (*cfg.MA_HOSTED, league)
+            self.assertNotIn(league, gen.lc_keys(plan))                               # hosted, not yet holding locals
+            cfg.LC_ARCHETYPES = (*cfg.LC_ARCHETYPES, "reform")                         # the one line
+            self.assertIn(league, gen.lc_keys(plan))
+            self.assertIn(league, gen.lc_request_keys(plan))
+            self.assertIn(f"is_political_movement_type = {league}", gen.render_lc_triggers(plan))
+            self.assertIn(f"te_pa_local_{league} = {{", gen.render_lc_modifiers(plan))
+            cfg.LC_ARCHETYPES = (*cfg.LC_ARCHETYPES, "vanguard")
+            self.assertIn(vanguard, gen.lc_keys(plan))
+            self.assertNotIn(vanguard, gen.lc_request_keys(plan))
+        finally:
+            cfg.MA_HOSTED, cfg.LC_ARCHETYPES = saved
 
 
 if __name__ == "__main__":

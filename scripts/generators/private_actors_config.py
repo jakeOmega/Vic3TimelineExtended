@@ -217,6 +217,12 @@ MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_N
 # request (test_pa_locals.py's StandInTest builds a hosted reform type to show it). The Vanguard, Paramilitary and
 # National organizations' locals by their own verbs are later work, as are secret locals and the identity slots' keys.
 LC_ARCHETYPES: tuple = ("union",)
+# Open a Local Here (§ 4.6, § 9 decision 13): the archetypes whose locals the government may ask for, priced in the
+# organization's Favor (te_pa_lc_rq). The Union and the Reform league; the Vanguard, Paramilitary and National
+# organizations open locals only by their own verb. A type gets the request only once its archetype holds locals at all
+# (LC_ARCHETYPES), so the league, once built and hosted, needs only "reform" added there (test_pa_locals.py's
+# StandInTest builds the keys with a stand-in league).
+LC_REQUEST_ARCHETYPES: tuple = ("union", "reform")
 # The identity slots a country holds (§ 14; the owner, 2026-12-01: "Good, as long as it is the 4 largest, I think this
 # works"): the four largest movements of the slot types (those whose definition picks a culture or a religion for each
 # movement) hold one each. A slot is the country's te_pa_mai<n>_type (the type's te_pa_gen_mv_n), te_pa_mai<n>_who (the

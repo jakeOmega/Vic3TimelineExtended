@@ -170,3 +170,73 @@ te_pa_lc_sc_gap_s = {
 		multiply = global_var:te_pa_sc_lc_mult
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Open a Local Here (§ 4.6, "On request"; te_pa_lc_rq): its price in the organization's Favor
+# ---------------------------------------------------------------------------
+
+# Base 15 x (1 + militancy / 50 + Grievance / 10 + will + site + over), at least half the base, rounded, 1 to 100: the
+# requests' price (A1b's te_pa_ofv_against, te_pa_ofv_mult's floor) with three terms of its own. Political movement
+# scope, scope:te_pa_lc_rq_st the state asked for.
+te_pa_lc_rq_base = 15
+# Will: 0 while it is Moderate and could pay for a local itself (a quarter's dues in Funds), else 0.5.
+te_pa_lc_rq_will_some = 0.5
+te_pa_lc_rq_will = {
+	value = te_pa_lc_rq_will_some
+	if = {
+		limit = {
+			te_pa_v_stage <= 1
+			te_pa_v_funds >= te_pa_orgv_price_value
+		}
+		value = 0
+	}
+}
+# Site (State scope): 0 where a harsh company town stands, else 0.5 x (1 - its population / the most populous
+# incorporated state's of its owner).
+te_pa_lc_rq_site_some = 0.5
+te_pa_lc_rq_most_pop = {
+	value = 1
+	owner = {
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			min = state_population
+		}
+	}
+}
+te_pa_lc_rq_site = {
+	value = 0
+	if = {
+		limit = { NOT = { var:te_pa_st_town_harsh ?= 1 } }
+		value = state_population
+		divide = te_pa_lc_rq_most_pop
+		max = 1
+		multiply = -1
+		add = 1
+		multiply = te_pa_lc_rq_site_some
+	}
+}
+# Over: past its cap (te_pa_lc_cap_value) each local more adds 0.5 (a soft cap: the owner's default, never a ban).
+te_pa_lc_rq_over_step = 0.5
+te_pa_lc_rq_over = {
+	value = te_pa_v_lc_n
+	add = 1
+	subtract = te_pa_lc_cap_value
+	min = 0
+	multiply = te_pa_lc_rq_over_step
+}
+te_pa_lc_rq_mult = {
+	value = te_pa_ofv_against
+	add = 1
+	add = te_pa_lc_rq_will
+	scope:te_pa_lc_rq_st ?= { add = te_pa_lc_rq_site }
+	add = te_pa_lc_rq_over
+	min = te_pa_fv_mult_floor
+}
+te_pa_lc_rq_price = {
+	value = te_pa_lc_rq_mult
+	multiply = te_pa_lc_rq_base
+	round = yes
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_lc_rq = { value = te_pa_lc_rq_price multiply = -1 }

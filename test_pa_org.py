@@ -259,7 +259,9 @@ READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
          "te_pa_org_ceiling_bare", "te_pa_org_price_value", "te_pa_org_upkeep_value", "te_pa_org_unpaid_quarter",
          # and whether the open body is open, for a local's state modifier (te_pa_lc_mult_value), and the open body's
          # reach, against a local's where a verb lands (te_pa_lc_reach_value)
-         "te_pa_org_h_open", "te_pa_org_reach_org"}
+         "te_pa_org_h_open", "te_pa_org_reach_org",
+         # and whether it is frozen in its movement's uprising, for Open a Local Here's test (te_pa_lc_rq_can)
+         "te_pa_org_frozen"}
 
 
 class GateTest(unittest.TestCase):

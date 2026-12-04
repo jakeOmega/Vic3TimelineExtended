@@ -655,3 +655,47 @@ te_pa_lc_sc_clear = {
 		remove_global_variable = te_pa_sc_lc_after_s
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Open a Local Here (§ 4.6, "On request"): the state card's request, paid in the organization's Favor
+# ---------------------------------------------------------------------------
+
+# Political movement scope, the organization asked (scope:te_pa_home its country, scope:te_pa_lc_rq_st the state; the
+# button's is_valid holds te_pa_lc_rq_can): it pays the price in Favor (te_pa_lc_rq_price) and opens a local there at
+# once, as its own verb does (te_pa_lc_open_at), its line 472. It spends no Funds: the government asked. No request
+# names a culture or a religion: the government names a state, and the organization is the one it already is.
+te_pa_lc_rq = {
+	save_scope_value_as = { name = te_pa_lc_rq_paid value = te_pa_lc_rq_price }
+	custom_tooltip = {
+		text = te_pa_lc_rq_pay_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_lc_rq WHY = spent }
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_does_tt
+		te_pa_gen_lc_do = { DO = te_pa_lc_rq_mv }
+	}
+}
+te_pa_lc_rq_mv = {
+	te_pa_lc_count = { MV = $MV$ }
+	scope:te_pa_lc_rq_st = {
+		save_scope_as = te_pa_lc_pick
+		te_pa_lc_open_at = { MV = $MV$ }
+	}
+	save_scope_as = te_pa_l_actor
+	scope:te_pa_lc_pick = { save_scope_as = te_pa_l_target }
+	save_scope_value_as = { name = te_pa_l_size value = scope:te_pa_lc_rq_paid }
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = 472 KNOWN = 1 } }
+}
+# Country scope, the button (te_pa_lc_rq_sgui): its organization of the archetype asked (scope:te_pa_lc_rq_arch), saved as
+# scope:te_pa_lc_rq_mv.
+te_pa_lc_rq_find = {
+	clear_saved_scope = te_pa_lc_rq_mv
+	random_political_movement = {
+		limit = {
+			te_pa_gen_lc_rq_keyed = yes
+			te_pa_gen_org_arch = scope:te_pa_lc_rq_arch
+			has_variable = te_pa_init
+		}
+		save_scope_as = te_pa_lc_rq_mv
+	}
+}

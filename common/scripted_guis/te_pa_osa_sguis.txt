@@ -338,3 +338,25 @@ te_pa_ofv_gov_sgui = {
 		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ofv_gov = yes } }
 	}
 }
+
+# Holding requests step 5 (§ 4.6): Open a Local Here, the state card's Organization button. scope:te_pa_lc_rq_st the
+# state, scope:te_pa_lc_rq_arch the archetype's number (1 the Union, 4 the Reform league); its organization of that
+# archetype is asked (te_pa_lc_rq, te_pa_lc_effects.txt).
+te_pa_lc_rq_sgui = {
+	scope = country
+	saved_scopes = { te_pa_lc_rq_st te_pa_lc_rq_arch }
+	is_shown = {
+		te_pa_on = yes
+		te_pa_lc_rq_has_org = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = {
+		save_temporary_scope_as = te_pa_home
+		te_pa_lc_rq_find_can = yes
+	}
+	effect = {
+		save_scope_as = te_pa_home
+		te_pa_lc_rq_find = yes
+		scope:te_pa_lc_rq_mv ?= { te_pa_lc_rq = yes }
+	}
+}

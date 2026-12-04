@@ -1160,7 +1160,8 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 469 }
 		localization_key = te_pa_ledger_verb_469
 	}
-	# Holding requests step 4 (te_pa_lc_effects.txt): an organization's locals, 470 opened by its own verb, 471 closed.
+	# Holding requests steps 4 and 5 (te_pa_lc_effects.txt): an organization's locals, 470 opened by its own verb, 471
+	# closed, 472 opened at its government's request.
 	text = {
 		trigger = { var:te_pa_l_verb ?= 470 }
 		localization_key = te_pa_ledger_verb_470
@@ -1168,6 +1169,10 @@ te_pa_ledger_line = {
 	text = {
 		trigger = { var:te_pa_l_verb ?= 471 }
 		localization_key = te_pa_ledger_verb_471
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 472 }
+		localization_key = te_pa_ledger_verb_472
 	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown

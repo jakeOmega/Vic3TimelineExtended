@@ -12408,6 +12408,14 @@ te_pa_gen_lc_held_by = {
 	}
 }
 
+# Scope: a political movement. The government may ask its organization for a local (Open a Local Here;
+# private_actors_config.LC_REQUEST_ARCHETYPES).
+te_pa_gen_lc_rq_keyed = {
+	OR = {
+		is_political_movement_type = movement_labor
+	}
+}
+
 # Scope: a state. It holds a local of any key (the state pulse's test before its walk of the keys).
 te_pa_gen_lc_any_here = {
 	OR = {

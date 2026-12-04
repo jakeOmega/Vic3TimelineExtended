@@ -61,3 +61,51 @@ te_pa_lc_built_up = {
 		}
 	}
 }
+
+# Political movement scope (scope:te_pa_home its country, scope:te_pa_lc_rq_st the state): the government may ask it for a
+# local there (Open a Local Here, te_pa_lc_rq): its archetype takes the request, it is open and not frozen, the state is
+# its country's with no local of its own yet, and its Favor covers the price. Each condition says why it fails.
+te_pa_lc_rq_can = {
+	te_pa_gen_lc_rq_keyed = yes
+	custom_tooltip = {
+		text = te_pa_lc_rq_open_tt
+		te_pa_org_h_open = { H = org }
+		te_pa_org_frozen = no
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_ours_tt
+		exists = scope:te_pa_lc_rq_st
+		scope:te_pa_lc_rq_st = { owner ?= scope:te_pa_home }
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_none_tt
+		te_pa_lc_rq_free = yes
+	}
+	custom_tooltip = {
+		text = te_pa_lc_rq_afford_tt
+		te_pa_v_fv >= te_pa_lc_rq_price
+	}
+}
+# No local of its key stands in the state asked for (generated a key: te_pa_gen_lc_do cannot run in a trigger).
+te_pa_lc_rq_free = {
+	scope:te_pa_lc_rq_st = { te_pa_gen_lc_any_here = no }
+}
+# Country scope (the state card's button, te_pa_lc_rq_sgui; scope:te_pa_lc_rq_arch the archetype's number): it has an
+# organization of that archetype the government may ask.
+te_pa_lc_rq_has_org = {
+	any_political_movement = {
+		te_pa_gen_lc_rq_keyed = yes
+		te_pa_gen_org_arch = scope:te_pa_lc_rq_arch
+		has_variable = te_pa_init
+	}
+}
+# Country scope (te_pa_lc_rq_sgui's is_valid, scope:te_pa_home this country): its organization of the archetype asked
+# may be asked for a local in the state (te_pa_lc_rq_can).
+te_pa_lc_rq_find_can = {
+	any_political_movement = {
+		te_pa_gen_lc_rq_keyed = yes
+		te_pa_gen_org_arch = scope:te_pa_lc_rq_arch
+		has_variable = te_pa_init
+		te_pa_lc_rq_can = yes
+	}
+}

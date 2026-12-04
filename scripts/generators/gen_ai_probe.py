@@ -763,6 +763,8 @@ PA_LEDGER = {
     # Holding requests step 4 (te_pa_lc_effects.txt): an organization's locals, its own (routine, as its verbs are)
     470: ("routine", "opens a local in a state"),
     471: ("routine", "closes a local worn down to nothing"),
+    # step 5: Open a Local Here, the state's as the holdings on request (463-466) are
+    472: ("state", "opens a local at its government's request"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
