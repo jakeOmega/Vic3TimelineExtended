@@ -54,6 +54,22 @@ te_pa_rec_pick_ok = {
 	}
 }
 
+# Container scope, a record. It has room to buy: no ceiling yet (one founded since its kind's last quarter: its first
+# quarter writes the ceiling), or a strength below its ceiling less te_pa_dv_full_slack (te_pa_dv_full_h's measure).
+te_pa_rec_open = {
+	OR = {
+		NOT = { has_variable = te_pa_rec_ceil }
+		AND = {
+			has_variable = te_pa_rec_s
+			has_variable = te_pa_rec_ceil
+			var:te_pa_rec_s < {
+				value = var:te_pa_rec_ceil
+				subtract = te_pa_dv_full_slack
+			}
+		}
+	}
+}
+
 # Company scope. None of its records of kind H has room to buy (te_pa_rec_<h>_open, written by the kind's tally with
 # two or more; a record with no ceiling yet, founded since its kind's last quarter, has room): with one, or for a
 # holding that has no records, true, and the loaded one's own figures decide.

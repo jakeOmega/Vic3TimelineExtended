@@ -232,16 +232,16 @@ te_pa_hr_do_hcn = {
 # Invest Here keeps; a request here stamps it too), and only through the buttons' own effect and gates:
 #   1. Endow a Foundation Here in its incorporated state with the lowest literacy and no foundation, where that
 #      literacy is under te_pa_hr_ai_lit_line, from the firm with the most Favor among those at te_pa_fv_ai_inv_favor
-#      or more, under their cap of foundations by size, that can (te_pa_hr_ai_found_firm; why 464);
+#      or more, holding no foundation, that can (te_pa_hr_ai_found_firm; why 464);
 #   2. else Found a Company Town Here in its incorporated state with the most turmoil, where turmoil and radicals
 #      average te_pa_wf_ai_unrest_line or more and no town stands, from the firm with the most of its building levels
-#      there among those under their cap of towns by size and with an executive that would not break strikes, that
-#      can (te_pa_hr_ai_town_firm; why 463).
-# Step 3 of the holding requests: it asks only firms under their cap of the kind (te_pa_rec_under_cap), so it never
-# pays the price past a cap, and every ask founds a holding beside those the firm holds (nothing moves, so nothing
-# goes back and forth). With the year's calm between asks and a firm's wait for the kind, a country asks at most one
-# holding a year. It asks no laboratory and no concession. Nothing here reads is_ai: the quarter that calls it is the
-# AI's.
+#      there among those holding no town and with an executive that would not break strikes, that can
+#      (te_pa_hr_ai_town_firm; why 463).
+# It asks only a firm that holds none of the kind (Stage A's rule, kept by the review of step 3, D3: each ask costs a
+# firm a full founding cost, and "under its cap" would have the same most-Favored firm asked year after year; a firm's
+# further holdings come from its own verbs). Nothing moves, so nothing goes back and forth. With the year's calm
+# between asks and a firm's wait for the kind, a country asks at most one holding a year. It asks no laboratory and no
+# concession. Nothing here reads is_ai: the quarter that calls it is the AI's.
 # ---------------------------------------------------------------------------
 
 te_pa_hr_ai = {

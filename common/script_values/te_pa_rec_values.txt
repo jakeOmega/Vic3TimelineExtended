@@ -17,6 +17,20 @@ te_pa_rec_weak_order = {
 	subtract = te_pa_rec_s_value
 }
 
+# Container scope, a harsh town's record: welfare's order among its firm's harsh towns (te_pa_rec_load_welfare), the
+# most years of welfare toward mild first (te_pa_rec_welfare_n, times a step above any strength), the weakest among
+# equals, so its harsh towns turn mild one by one.
+te_pa_rec_mild_order = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_rec_welfare_n }
+		value = var:te_pa_rec_welfare_n
+		multiply = te_pa_rec_mild_order_step
+	}
+	add = te_pa_rec_weak_order
+}
+te_pa_rec_mild_order_step = 1000
+
 # The most records an ordered walk visits (te_pa_rec_wk_fill_weak; check_range_bounds = no, so a shorter list is
 # walked whole). Above every cap a firm can reach (step 3: 300 times a share of world GDP, so a firm with a third of
 # the world's GDP as profit).

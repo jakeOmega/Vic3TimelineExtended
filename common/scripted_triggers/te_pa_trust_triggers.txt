@@ -227,13 +227,15 @@ te_pa_can_press_cartel = {
 }
 
 # Endow a foundation (§ 5.5; checked each turn after the goal's verb): it has none, or (step 3 of the holding requests)
-# fewer than its cap by size (te_pa_rec_under_cap), its Standing is under the line
+# fewer than its cap by size (te_pa_rec_under_cap) with every foundation it holds full (te_pa_dv_full_h: the review of
+# step 3, D1, so it builds one up before it endows the next), its Standing is under the line
 # its Paternalism sets, it has the founding cost and a year's accrual besides, private ownership stands, and some
 # incorporated home state holds no foundation yet.
 # te_pa_can_endow in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
 # holds and te_pa_can_endow does not).
 te_pa_can_endow_but_money = {
 	te_pa_rec_under_cap = { H = found }
+	te_pa_dv_full_h = { H = found }
 	# Task 8: a retrenching firm founds nothing it would stop paying for (§ 11.1).
 	te_pa_retrenching = no
 	te_pa_v_stand < te_pa_found_stand_line
@@ -465,11 +467,27 @@ te_pa_dv_can_found = {
 	}
 	te_pa_v_funds >= te_pa_found_spare_value
 }
-# A mild town comes with a year's welfare at its seat (te_pa_do_welfare founds it, as for a firm seeking Labor Peace),
-# so a firm whose temperament would break strikes instead does not (te_pa_can_welfare_but_money). Its share of the
-# seat's levels sets the town's ceiling (te_pa_v_town_emp), not whether it may found one.
+# A mild town comes with a year's welfare (te_pa_do_welfare founds it, as for a firm seeking Labor Peace), so a firm
+# whose temperament would break strikes instead does not (te_pa_can_welfare_but_money). Its share of the seat's levels
+# sets the town's ceiling (te_pa_v_town_emp), not whether it may found one. The review of step 3 of the holding
+# requests (O2; the coordinator's decision on the owner's behalf, 2026-12-04, after the owner asked "can the seat
+# move?"): the town goes to the seat while no town stands there, else to its next state by its levels with no town,
+# the pick welfare's own further town takes (te_pa_town_welfare_site). Here, some incorporated home state with no town
+# stands for that pick (which also wants the firm's building types there; where it finds none, the year's welfare
+# grows a town it holds).
 te_pa_dv_can_town = {
-	te_pa_can_found_town = yes
+	te_pa_rec_under_cap = { H = town }
+	has_variable = te_pa_g_type
+	te_pa_seat_kept = yes
+	OR = {
+		var:te_pa_seat ?= { NOT = { has_variable = te_pa_st_town_str } }
+		owner = {
+			any_scope_state = {
+				is_incorporated = yes
+				NOT = { has_variable = te_pa_st_town_str }
+			}
+		}
+	}
 	te_pa_can_welfare_but_money = yes
 	te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }
 }

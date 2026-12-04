@@ -870,14 +870,17 @@ its size allows: one laboratory for each 1% of the world's GDP that its yearly
 profit makes up, and one town and one foundation for each third of a percent,
 rounded up and at least one. Most firms hold one of each; the largest firms of a
 late game hold many. While it holds fewer than its size allows, a firm founds the
-next one by its own rule, in the state that rule would choose, never two of a kind
-in one state. Each one makes all of its kind cost more: a point and the upkeep each
-quarter cost half as much again for each one after the first, so with three, each
-costs twice what one alone would. Its laboratories work together: the strongest
-counts in full and each other adds half its strength to the throughput they give,
-and the strongest alone makes its research count for more. The card for each kind heads its holdings with the strongest, how many
-it holds of how many its size allows, and the worst status among them, and lists
-each one with its own strength, ceiling and costs.
+next one by its own rule once every one of that kind it holds is full, in the state
+that rule would choose, never two of a kind in one state. A year of welfare grows a
+town the firm holds, a harsh one first, and founds a further town only when every
+town it holds is mild and full; arbitration's year never does. Each one makes all
+of its kind cost more: a point and the upkeep each quarter cost half as much again
+for each one after the first, so with three, each costs twice what one alone
+would. Its laboratories work together: the strongest counts in full and each other
+adds half its strength to the throughput they give, and the strongest alone makes
+its research count for more. The card for each kind heads its holdings with the
+strongest, how many it holds of how many its size allows, and the worst status
+among them, and lists each one with its own strength, ceiling and costs.
 
 A captured regulator is secret: it shows on no row or page until it is exposed,
 and its firm pays for it in secret. A cartel always shows.
@@ -1400,7 +1403,8 @@ Bloodshed radicalizes the seat, costs the firm 20 Standing and 20 of its
 foundation's strength, halves a harsh town and exposes a secret strikebreaking.
 You get a notification. If you favor the firm, the Trade Unions blame you too.
 
-A company town sits in the firm's seat, one town to a state. It starts at
+A company town sits in the firm's seat, or in another state where it works when a
+town already stands there; a state holds one town. It starts at
 strength 10, and each welfare or broken strike adds 5. At
 strength 100, in proportion below:
 
@@ -1421,7 +1425,7 @@ company town's card:
 | Action | Needs | Does |
 |---|---|---|
 | Send Troops | Labor Peace at 20 or more, and a law that allows strikebreaking | Breaks the strike at the firm's seat for a year, at no Standing and no risk of bloodshed for the firm. The Trade Unions lose 3 approval and the Industrialists gain 3, for five years, and the seat gains radicals |
-| Arbitrate | Labor Peace at 20 or more | The firm pays a year of welfare at its next quarter, and its Labor Peace scores 0 for two years. It loses 5 Connections, none if Favored |
+| Arbitrate | Labor Peace at 20 or more | The firm pays a year of welfare at its next quarter, and its Labor Peace scores 0 for two years. The year grows one of its towns, or founds its first at its seat where no town stands, never a further one. It loses 5 Connections, none if Favored |
 | Break the Town | A harsh company town | Ends the town; costs as Bring Suit does, by the firm's Standing |
 
 AI governments take one of these where a firm's seat is in turmoil: they send

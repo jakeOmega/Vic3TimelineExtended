@@ -10,7 +10,7 @@
 # _dy and ceiling terms te_pa_ct_<h>_<t>, a town's te_pa_town_harsh, _harsh_q, _welfare_n, _emp, a laboratory's
 # te_pa_lab_mark) are the loaded record: the record te_pa_<h>_rec names, written through to it by te_pa_rec_sync. Every
 # reader and writer of those variables (the verbs, the taint, bloodshed, the robbery, relief's scaling, the roll-over,
-# the rivals, Stage A's requests and moves) is therefore unchanged. Firm-level figures stay on the firm, not the record:
+# the rivals, the requests) is therefore unchanged. Firm-level figures stay on the firm, not the record:
 # the laboratory's te_pa_lab_mult, te_pa_lab_tp and te_pa_lab_again, the labor years, the foundations' index
 # (te_pa_found_states) and every rival's pressure (te_pa_rv_<h>*).
 #
@@ -45,11 +45,11 @@
 # and click that syncs the row). Holding H's record follows the firm's variables:
 #   - a pointer to a record that no longer stands (the engine removed it with its state) is let go, after its dead
 #     entry leaves the firm's list and its country's rows (te_pa_rec_prune);
-#   - while the firm holds H (te_pa_v_<h> above 0 and a state), a record in another state ends (Stage A's move put the
-#     holding there) and a record is made where it has none: the save migration (a save from an earlier build holds
-#     the variables and no record) and a new holding alike (te_pa_rec_make puts it on the global index); the record
-#     then takes the firm's figures, and is on the firm's list and its country's rows (a list a revolution's winner did
-#     not inherit is rebuilt so);
+#   - while the firm holds H (te_pa_v_<h> above 0 and a state), a loaded record in another state is let go, not ended
+#     (a founding that skipped te_pa_rec_detach; one debug_log line), and a record is made where it has none: the save
+#     migration (a save from an earlier build holds the variables and no record) and a new holding alike (te_pa_rec_make
+#     puts it on the global index); the record then takes the firm's figures, and is on the firm's list and its
+#     country's rows (a list a revolution's winner did not inherit is rebuilt so);
 #   - while the firm holds no H, its record ends.
 # Then the count te_pa_<h>_n: the firm's records of kind H.
 te_pa_rec_sync = {
@@ -70,9 +70,14 @@ te_pa_rec_sync = {
 	}
 	if = {
 		limit = { exists = scope:te_pa_rec_st }
+		# The review of step 3 (D4): with Stage A's move retired, only a founding writes a held kind's state, and each
+		# founding sets the loaded record aside first (te_pa_rec_detach). A loaded record in another state is a founding
+		# that did not: it is let go as its last sync saved it, not ended (so a second founding never ends the first),
+		# a new record is made below for the firm's figures, and one line names the kind.
 		if = {
 			limit = { var:te_pa_$H$_rec ?= { NOT = { var:te_pa_rec_state ?= scope:te_pa_rec_st } } }
-			var:te_pa_$H$_rec = { te_pa_rec_kill = yes }
+			debug_log = "TE_PA_REC_UNDETACHED kind=$H$ (a firm's te_pa_$H$_state changed with its record loaded: a founding with no te_pa_rec_detach. The record was kept as last saved and a new one made for the new state) date=[TimeKeeper.GetCurrentDate.GetString]"
+			remove_variable = te_pa_$H$_rec
 		}
 		if = {
 			limit = { NOT = { has_variable = te_pa_$H$_rec } }
@@ -463,24 +468,11 @@ te_pa_rec_tally = {
 					limit = { scope:te_pa_rec_one = { has_variable = te_pa_rec_s } }
 					change_variable = { name = te_pa_rec_$H$_sum add = scope:te_pa_rec_one.var:te_pa_rec_s }
 				}
-				# step 3b: the records with room to buy (te_pa_dv_full_h: a large firm diversifies only when none has;
-				# te_pa_rec_none_open: the firm's own founding verbs found the next only then). A record with no ceiling
-				# yet, one founded since its kind's last quarter, has room: at a count of 1 te_pa_dv_full_h reads it so.
+				# step 3b: the records with room to buy (te_pa_rec_open; te_pa_dv_full_h: a large firm diversifies, and
+				# its own founding verbs found the next of the kind, only when none has). A record with no ceiling yet,
+				# one founded since its kind's last quarter, has room: at a count of 1 te_pa_dv_full_h reads it so.
 				if = {
-					limit = { scope:te_pa_rec_one = { NOT = { has_variable = te_pa_rec_ceil } } }
-					change_variable = { name = te_pa_rec_$H$_open add = 1 }
-				}
-				else_if = {
-					limit = {
-						scope:te_pa_rec_one = {
-							has_variable = te_pa_rec_s
-							has_variable = te_pa_rec_ceil
-							var:te_pa_rec_s < {
-								value = var:te_pa_rec_ceil
-								subtract = te_pa_dv_full_slack
-							}
-						}
-					}
+					limit = { scope:te_pa_rec_one = { te_pa_rec_open = yes } }
 					change_variable = { name = te_pa_rec_$H$_open add = 1 }
 				}
 				# step 3d: the card's head gives the worst status of the kind
@@ -853,6 +845,79 @@ te_pa_rec_load_at = {
 		if = {
 			limit = { exists = scope:te_pa_rec_cur }
 			te_pa_rec_load = { H = $H$ }
+		}
+	}
+}
+
+# Company scope, welfare's year to a town it holds (te_pa_town_from_welfare, which has just synced the loaded town and
+# tallied). With several towns, the one the year goes to is loaded: its harsh town nearest turning mild (the most years
+# of welfare, te_pa_rec_mild_order; the weakest among equals), so its harsh towns turn mild one by one; else its weakest
+# town with room to buy (te_pa_rec_open); else its weakest. With one, the loaded town is the one. The caller settles
+# after, so the strongest is loaded again.
+te_pa_rec_load_welfare = {
+	save_scope_as = te_pa_rec_firm
+	if = {
+		limit = {
+			te_pa_rec_many = { H = town }
+			has_variable_list = te_pa_rec_list
+		}
+		clear_saved_scope = te_pa_rec_cur
+		if = {
+			limit = {
+				any_in_list = {
+					variable = te_pa_rec_list
+					has_tag = te_pa_rec_town
+					var:te_pa_rec_harsh ?= 1
+				}
+			}
+			ordered_in_list = {
+				variable = te_pa_rec_list
+				limit = {
+					has_tag = te_pa_rec_town
+					var:te_pa_rec_harsh ?= 1
+				}
+				order_by = te_pa_rec_mild_order
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_rec_cur
+			}
+		}
+		else_if = {
+			limit = {
+				any_in_list = {
+					variable = te_pa_rec_list
+					has_tag = te_pa_rec_town
+					te_pa_rec_open = yes
+				}
+			}
+			ordered_in_list = {
+				variable = te_pa_rec_list
+				limit = {
+					has_tag = te_pa_rec_town
+					te_pa_rec_open = yes
+				}
+				order_by = te_pa_rec_weak_order
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_rec_cur
+			}
+		}
+		else = {
+			ordered_in_list = {
+				variable = te_pa_rec_list
+				limit = { has_tag = te_pa_rec_town }
+				order_by = te_pa_rec_weak_order
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_rec_cur
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:te_pa_rec_cur
+				NOT = { var:te_pa_town_rec ?= scope:te_pa_rec_cur }
+			}
+			te_pa_rec_load = { H = town }
 		}
 	}
 }

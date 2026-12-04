@@ -490,29 +490,35 @@ class AITest(unittest.TestCase):
         ok = flat(block(HTR, "te_pa_hr_ai_ok"))
         self.assertIn("te_pa_hr_fits = { REQ = $REQ$ } te_pa_hr_can = { REQ = $REQ$ }", ok)
 
-    def test_it_asks_only_firms_under_their_cap(self):
-        """Step 3 of the holding requests: an ask founds a further holding beside those the firm holds (the move it
-        once made, the review of 2026-12-04's finding 2, is retired), and only of a firm under its cap of the kind, so
-        it never pays the price past the cap. Finding 6: a town only of a firm whose executive would not break strikes,
-        as the large firm diversifying reads it, since an open strikebreaking turns its town harsh."""
+    def test_it_asks_only_firms_that_hold_none_of_the_kind(self):
+        """The review of step 3 (D3): an ask founds a holding of a firm that holds none of the kind, Stage A's rule,
+        whatever its cap by size (each ask costs the firm a full founding cost, and "under its cap" would have the
+        same most-Favored firm asked year after year; its further ones come from its own verbs). Finding 6 of the
+        first review: a town only of a firm whose executive would not break strikes, as the large firm diversifying
+        reads it, since an open strikebreaking turns its town harsh."""
         e = GateEngine()
-        for fv, found, n, cap, ok in ((50, 0, None, 1, True), (50, 20, None, 1, False), (50, 20, None, 3, True),
-                                      (50, 20, 3, 3, False), (50, 20, 2, 3, True), (40, 0, None, 1, False),
-                                      (45, 0, None, 1, True)):
+        for fv, found, n, cap, ok in ((50, 0, None, 1, True), (50, 20, None, 1, False), (50, 20, None, 3, False),
+                                      (50, 20, 3, 3, False), (50, 20, 2, 3, False), (50, 0, None, 7, True),
+                                      (40, 0, None, 1, False), (45, 0, None, 1, True)):
             f = firm(country(), fv=fv)
             f.values.update({"te_pa_v_found": found, "te_pa_rec_max_found": cap})
             if n is not None:
                 f.vars["te_pa_found_n"] = n
             with self.subTest(favor=fv, foundation=found, n=n, cap=cap):
                 self.assertEqual(e.trig(e.TRIGGERS["te_pa_hr_ai_found_firm"], f), ok)
-        for town, cap, patern, sb_open, ok in ((0, 1, 0.2, 1, True), (0, 1, -0.3, 0, True), (0, 1, -0.3, 1, False),
-                                                (25, 1, 0.2, 0, False), (25, 4, 0.2, 0, True),
-                                                (10, 4, 0.0, 1, True), (10, 4, -0.1, 1, False)):
+        for town, n, cap, patern, sb_open, ok in ((0, None, 1, 0.2, 1, True), (0, None, 1, -0.3, 0, True),
+                                                   (0, None, 1, -0.3, 1, False), (25, None, 1, 0.2, 0, False),
+                                                   (25, None, 4, 0.2, 0, False), (25, 2, 4, 0.2, 0, False),
+                                                   (10, None, 4, 0.0, 1, False), (0, None, 19, 0.0, 1, True)):
             f = firm(country())
             f.values.update({"te_pa_v_town": town, "te_pa_v_patern": patern, "te_pa_rec_max_town": cap,
                              "te_pa_can_strikebreak_but_money": sb_open})
-            with self.subTest(town=town, cap=cap, paternalism=patern, strikebreaking_open=sb_open):
+            if n is not None:
+                f.vars["te_pa_town_n"] = n
+            with self.subTest(town=town, n=n, cap=cap, paternalism=patern, strikebreaking_open=sb_open):
                 self.assertEqual(e.trig(e.TRIGGERS["te_pa_hr_ai_town_firm"], f), ok)
+        for name in ("te_pa_hr_ai_found_firm", "te_pa_hr_ai_town_firm"):
+            self.assertNotIn("is_ai", flat(block(HTR, name)))
 
 
 class LedgerTest(unittest.TestCase):

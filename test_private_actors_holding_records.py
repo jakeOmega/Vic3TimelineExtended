@@ -8,7 +8,7 @@ its name and of the firm's figures at the time. Two firms start from the same fi
 main did (each kind's quarter called directly: OLD_CALLS, the lines main's te_pa_trust_quarter, te_pa_tech_firm_quarter
 and te_pa_workforce_firm_quarter held), the other through the records' walk the callers hold now. Every figure of the
 firm, its country, its states and the world, and every logged engine call, must match after each quarter, with the
-same outside changes made to both between quarters (an exposure's taint, Stage A's move of the town, the laboratory's
+same outside changes made to both between quarters (an exposure's taint, bloodshed halving the town, the laboratory's
 state lost, the town turned mild). The records' own bookkeeping (BOOKKEEPING) is left out of the comparison and held
 to its rules instead: one live record a kind held, on the firm's list, its country's rows and the global index, its
 fields the firm's, and its card's copy (te_pa_rec_show) what te_pa_row_sync's own lines write on the firm's row. A GUI
@@ -592,12 +592,20 @@ def outside_change(world, quarter):
     f = world.firm.vars
     if quarter == 2 and f.get("te_pa_found", 0) > 0:                      # an exposure's taint halves the foundation
         f["te_pa_found"] = round(f["te_pa_found"] / 2, 6)
-    if quarter == 3 and "te_pa_town_state" in f:                           # Stage A's move: the town to state C
-        f["te_pa_town_state"] = world.states["C"]
+    # Step 3 retired Stage A's move (the town to state C at quarter 3), the one outside change that wrote a held kind's
+    # state; a loaded record in another state is now a founding that skipped its detach, kept rather than ended (the
+    # review of PR #2385, D4; FoundingKeepsTest). Bloodshed's halving of the harsh town stands in its place.
+    if quarter == 3 and f.get("te_pa_town", 0) > 0:                       # bloodshed halves the harsh town
+        f["te_pa_town"] = round(f["te_pa_town"] / 2, 6)
     if quarter == 4:                                                      # the town turned mild
         f.pop("te_pa_town_harsh", None)
     if quarter == 5 and "te_pa_lab_state" in f:                           # the laboratory's state lost abroad
+        # the state the laboratory stands in is now another country's: on the records' side its record stands there
+        # too (a record's parent is its state), so the record's state and the firm's stay one
         f["te_pa_lab_state"] = world.states["D"]
+        rec = f.get("te_pa_lab_rec")
+        if rec is not None:
+            rec.vars["te_pa_rec_state"] = rec.parent = world.states["D"]
 
 
 def quarter(world, run, *, records, after_walk=None):
@@ -686,9 +694,10 @@ class RecordsTest(unittest.TestCase):
                 self.assertEqual(new.snapshot(), old.snapshot())
                 self.assertEqual(run_new.log, run_old.log)
                 self.check_records(new)
-        # the scenario reached what it means to test: the move made a second town record and ended the first, the
-        # laboratory ended abroad, and something stayed held to the end
-        self.assertGreaterEqual(len([c for c in new.containers if "te_pa_rec_town" in c.tags]), 2)
+        # the scenario reached what it means to test: the town, halved and turned mild, stood on its one record to the
+        # end, the laboratory ended abroad, and something stayed held to the end
+        (town,) = [c for c in new.containers if "te_pa_rec_town" in c.tags]
+        self.assertTrue(town.alive and "te_pa_rec_harsh" not in town.vars)
         self.assertEqual(live(new, "lab"), [])
         self.assertTrue(live(new), "no record outlived the quarters: the scenario tests nothing at the end")
 
@@ -1208,6 +1217,11 @@ class SeveralRecordsTest(unittest.TestCase):
             self.assertIn(f"var:te_pa_rec_state ?= {{ te_pa_k_{h}_line = yes }}", lines)
 
 
+def self_strength(world, rec, h):
+    """A record's strength: the firm's own figure while it is loaded, else the record's."""
+    return world.firm.vars[f"te_pa_{h}"] if world.firm.vars.get(f"te_pa_{h}_rec") is rec else rec.vars["te_pa_rec_s"]
+
+
 class CapsAndSpanTest(unittest.TestCase):
     """Step 3b: how many of a kind a firm founds by its own rule (the caps by size), what each costs (the span), and
     where its own verb founds the next one."""
@@ -1328,25 +1342,150 @@ class CapsAndSpanTest(unittest.TestCase):
         self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in labs), ["A", "B"])
         self.assertEqual(world.firm.vars["te_pa_lab_n"], 2.0)
 
-    def test_welfare_founds_the_next_town_away_from_a_seat_that_holds_one(self):
+    # The review of PR #2385, D2 and O2: welfare's year goes to a town the firm holds first, as it did for its one town
+    # before step 3; it founds a further town only when every town it holds is mild and full, at its seat where no
+    # town stands, else in its next state; arbitration's year never founds a further one.
+    def welfare_firm(self, share, mild=True, full=True):
+        """The migrated firm sized to share, its town at its seat B; mild and at its ceiling unless told. Another firm's
+        town stands at A, the first home state the pick would reach (T4: the pick's town clause is what keeps it out),
+        so a further town goes to C."""
+        world, run = self.sized(share)
+        firm = world.firm.vars
+        firm.update({"te_pa_seat": world.states["B"], "te_pa_g_type": 1.0, "te_pa_funds": 1e12})
+        world.states["B"].vars["te_pa_st_town_str"] = 35.0       # its own town, at its seat
+        world.states["A"].vars["te_pa_st_town_str"] = 20.0       # another firm's
+        if mild:
+            for k in ("te_pa_town_harsh", "te_pa_town_harsh_q", "te_pa_town_welfare_n"):
+                firm.pop(k, None)
+        firm["te_pa_town_ceil"] = firm["te_pa_town"] if full else firm["te_pa_town"] + 20.0
+        run.saved["te_pa_home"] = world.home
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        self.pick_first(world, run, [])
+        return world, run
+
+    def test_welfare_founds_a_further_town_only_when_every_town_is_mild_and_full(self):
         for share, founds in ((0.0605, True), (0.0, False)):
             with self.subTest(share=share):
-                world, run = self.sized(share)
+                world, run = self.welfare_firm(share)
                 firm = world.firm.vars
-                firm.update({"te_pa_seat": world.states["B"], "te_pa_g_type": 1.0})
-                world.states["B"].vars["te_pa_st_town_str"] = 35.0       # its own town, at its seat
-                world.states["C"].vars["te_pa_st_town_str"] = 20.0       # another firm's
                 (seat_town,) = live(world, "town")
-                was = firm["te_pa_town"]
-                self.pick_first(world, run, [])
                 run.run("te_pa_town_from_welfare = yes", world.firm)
                 towns = live(world, "town")
                 if founds:
-                    self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in towns), ["A", "B"])
-                    self.assertEqual(seat_town.vars["te_pa_rec_s"], was, "the seat's town grew as well")
+                    self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in towns), ["B", "C"])
+                    new = next(r for r in towns if r is not seat_town)
+                    self.assertNotIn("te_pa_rec_harsh", new.vars)
                 else:
-                    self.assertEqual(towns, [seat_town])
-                    self.assertNotEqual(firm["te_pa_town"], was, "the seat's town did not grow")
+                    self.assertEqual(towns, [seat_town], "a firm at its cap of 1 founded a second town")
+                self.assertEqual(firm["te_pa_town_n"], 2.0 if founds else 1.0)
+
+    def test_welfare_grows_a_town_with_room_before_it_founds_another(self):
+        world, run = self.welfare_firm(0.0605, full=False)
+        firm = world.firm.vars
+        (seat_town,) = live(world, "town")
+        was = firm["te_pa_town"]
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        self.assertEqual(live(world, "town"), [seat_town], "welfare founded a town while its town had room")
+        self.assertEqual(firm["te_pa_town"], was + 5.0)
+
+    def test_welfare_softens_a_harsh_town_before_it_founds_another(self):
+        # the seat's harsh town, full: the old path's year (a year nearer mild, grown to its ceiling), no founding
+        world, run = self.welfare_firm(0.0605, mild=False)
+        firm = world.firm.vars
+        (seat_town,) = live(world, "town")
+        self.assertEqual(firm["te_pa_town_harsh"], 1.0)
+        n = firm["te_pa_town_welfare_n"]
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        self.assertEqual(live(world, "town"), [seat_town], "welfare founded a town while its town was harsh")
+        self.assertEqual(firm["te_pa_town_welfare_n"], n + 1)
+
+    def test_welfare_goes_to_the_harsh_town_nearest_mild_then_the_weakest_with_room(self):
+        # three towns: the loaded one at B (mild, 60, room), C harsh (30, two years toward mild), D's place taken by a
+        # weaker harsh one at A (20, one year). The year goes to C; with no harsh town, to the weakest with room.
+        world, run, own, other = SeveralRecordsTest.two("town", 60.0, 30.0, te_pa_rec_harsh=1.0, te_pa_rec_harsh_q=4.0,
+                                                        te_pa_rec_welfare_n=2.0, te_pa_rec_ceil=30.0)
+        run = self.run_for(world)
+        firm = world.firm.vars
+        for k in ("te_pa_town_harsh", "te_pa_town_harsh_q", "te_pa_town_welfare_n"):
+            firm.pop(k, None)
+        firm.update({"te_pa_town_ceil": 80.0, "te_pa_seat": world.states["B"], "te_pa_size": 0.0})
+        third = hand_record(world, "town", world.states["A"], 20.0)
+        third.vars.update({"te_pa_rec_harsh": 1.0, "te_pa_rec_welfare_n": 1.0, "te_pa_rec_ceil": 40.0})
+        run.saved["te_pa_home"] = world.home
+        run.run("te_pa_rec_settle = { H = town }", world.firm)
+        self.assertEqual(firm["te_pa_town_n"], 3.0)
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        self.assertEqual(other.vars.get("te_pa_rec_welfare_n"), 3.0, "the harsh town nearest mild did not take the year")
+        self.assertEqual(third.vars.get("te_pa_rec_welfare_n"), 1.0)
+        self.assertEqual(self_strength(world, own, "town"), 60.0)
+        # no harsh town: the weakest with room (A's, 20 under 40), not the loaded one with room (60 under 80)
+        for rec in (other, third):
+            for k in ("te_pa_rec_harsh", "te_pa_rec_harsh_q", "te_pa_rec_welfare_n"):
+                rec.vars.pop(k, None)
+        run.run("te_pa_rec_settle = { H = town }", world.firm)
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_rec_sync = { H = town }", world.firm)
+        self.assertEqual(self_strength(world, third, "town"), 25.0)
+        self.assertEqual(self_strength(world, own, "town"), 60.0)
+        self.assertEqual(len(live(world, "town")), 3)
+
+    def test_arbitration_founds_no_further_town(self):
+        world, run = self.welfare_firm(0.0605)
+        (seat_town,) = live(world, "town")
+        world.firm.vars["te_pa_arb_paying"] = 1.0
+        run.run("te_pa_town_from_welfare = yes", world.firm)
+        self.assertEqual(live(world, "town"), [seat_town], "arbitration founded a further town")
+        # a firm with no town: the first at its seat where no town stands, as before step 3; with the seat taken, none
+        for seat_free in (True, False):
+            with self.subTest(seat_free=seat_free):
+                world, run = self.welfare_firm(0.0605)
+                firm = world.firm.vars
+                run.run("te_pa_town_end = yes", world.firm)
+                run.run("te_pa_rec_sync = { H = town }", world.firm)
+                self.assertEqual(live(world, "town"), [])
+                world.states["B"].vars.pop("te_pa_st_town_str", None)
+                if not seat_free:
+                    world.states["B"].vars["te_pa_st_town_str"] = 50.0
+                firm["te_pa_arb_paying"] = 1.0
+                run.run("te_pa_town_from_welfare = yes", world.firm)
+                self.assertEqual([r.vars["te_pa_rec_state"].name for r in live(world, "town")],
+                                 ["B"] if seat_free else [])
+
+    def test_its_own_verb_builds_one_up_before_it_founds_the_next(self):
+        # D1: a firm's own founding verbs (Found a Laboratory, Endow a Foundation) found the next of the kind only
+        # when every one it holds is full, as diversifying does; at a count of 1 and of 2.
+        def gate(run, name):
+            # the lines the interpreter cannot read (the wait, the country's states) held true
+            run.triggers = dict(run.triggers)
+            run.triggers[name] = [("always", "=", "yes") if k in ("owner", "te_pa_wait_over") else (k, o, v)
+                                  for k, o, v in run.triggers[name]]
+            return [(name, "=", "yes")]
+        for h, name in (("lab", "te_pa_can_found_lab_but_money"), ("found", "te_pa_can_endow_but_money")):
+            with self.subTest(kind=h, count=1):
+                world, run = self.sized(0.0605)
+                firm = world.firm.vars
+                firm.update({"te_pa_goal": 7.0, "te_pa_seat": world.states["A"]})
+                run.saved["te_pa_home"] = world.home
+                g = gate(run, name)
+                firm[f"te_pa_{h}_ceil"] = firm[f"te_pa_{h}"] + 10.0
+                self.assertFalse(run.cond(g, world.firm), "its one had room, and it founded the next")
+                firm[f"te_pa_{h}_ceil"] = firm[f"te_pa_{h}"]
+                self.assertTrue(run.cond(g, world.firm), "its one full, it founded none: the scenario tests nothing")
+            with self.subTest(kind=h, count=2):
+                world, run, own, other = SeveralRecordsTest.two(h, 60.0, 20.0, te_pa_rec_ceil=50.0)
+                run = self.run_for(world)
+                firm = world.firm.vars
+                firm.update({"te_pa_goal": 7.0, "te_pa_seat": world.states["A"], "te_pa_size": 0.0605 * self.WORLD_GDP,
+                             f"te_pa_{h}_ceil": 60.0})
+                run.saved["te_pa_home"] = world.home
+                g = gate(run, name)
+                run.run(f"te_pa_rec_settle = {{ H = {h} }}", world.firm)
+                self.assertIs(firm[f"te_pa_{h}_rec"], own)
+                self.assertFalse(run.cond(g, world.firm), "its other had room, and it founded the next")
+                other.vars["te_pa_rec_s"] = 49.5
+                run.run(f"te_pa_rec_tally = {{ H = {h} }}", world.firm)
+                self.assertTrue(run.cond(g, world.firm), "both full, it founded none: the scenario tests nothing")
 
     def test_diversifying_waits_until_every_record_of_a_kind_is_full(self):
         world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
@@ -1404,6 +1543,117 @@ class CapsAndSpanTest(unittest.TestCase):
             self.skipTest("te_pa_spend_funds did not spend in the model firm")
         self.assertEqual(firm["te_pa_lab_n"], 2.0)
         self.assertFalse(run.cond(full, world.firm), "the laboratory founded this turn left the kind full")
+
+
+class FoundingKeepsTest(unittest.TestCase):
+    """The review of PR #2385, D4. With Stage A's move retired, only a founding writes a held kind's state, and each
+    sets the loaded record aside first (te_pa_rec_detach). The sync no longer ends a loaded record whose state the
+    firm's variables left: it lets it go as last saved and logs one line (TE_PA_REC_UNDETACHED), so a founding that
+    skipped its detach costs nothing but that line. Each founding verb is run here on a firm that holds one of the
+    kind: both records stand after, the first as it was, and no line was logged (so each verb does detach)."""
+
+    def firm(self):
+        c = CapsAndSpanTest()
+        world, run = c.sized(0.0605)
+        firm = world.firm.vars
+        firm.update({"te_pa_seat": world.states["A"], "te_pa_funds": 1e12, "te_pa_g_type": 1.0, "te_pa_goal": 7.0})
+        run.saved["te_pa_home"] = world.home
+        run.triggers = dict(run.triggers)
+        return c, world, run
+
+    @staticmethod
+    def hold(run, **truths):
+        """Triggers the interpreter cannot read (laws, dates, the country's states), held to a value."""
+        for name, yes in truths.items():
+            run.triggers[name] = [("always", "=", "yes" if yes else "no")]
+
+    def founds_beside(self, world, run, h, do, where):
+        (first,) = live(world, h)
+        was = (first.vars["te_pa_rec_state"], first.vars["te_pa_rec_s"])
+        run.run(do, world.firm)
+        recs = live(world, h)
+        self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in recs), sorted([was[0].name, where]),
+                         f"{do}: the second founding did not leave both records")
+        self.assertTrue(first.alive)
+        self.assertEqual((first.vars["te_pa_rec_state"], first.vars["te_pa_rec_s"]), was)
+        self.assertEqual(world.firm.vars[f"te_pa_{h}_n"], 2.0)
+        self.assertEqual([e for e in run.log if e[0] == "debug_log"], [], f"{do} founded with its record loaded")
+
+    def test_the_sync_lets_an_undetached_record_go_and_logs_it(self):
+        for h, to in (("found", "C"), ("town", "C"), ("lab", "B")):
+            with self.subTest(kind=h):
+                world, run = RecordsTest.migrated()
+                (first,) = live(world, h)
+                was = dict(first.vars)
+                world.firm.vars[f"te_pa_{h}_state"] = world.states[to]
+                world.firm.vars[f"te_pa_{h}"] = 10.0
+                run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
+                recs = live(world, h)
+                self.assertEqual(len(recs), 2, "the record the firm's state left was ended")
+                self.assertTrue(first.alive)
+                self.assertEqual(first.vars, was, "the record let go was written after it was let go")
+                self.assertIsNot(world.firm.vars[f"te_pa_{h}_rec"], first)
+                (line,) = [e for e in run.log if e[0] == "debug_log"]
+                self.assertIn(f"TE_PA_REC_UNDETACHED kind={h} ", line[1])
+                self.assertIn(first, world.firm.lists["te_pa_rec_list"])
+
+    def test_a_laboratory(self):
+        c, world, run = self.firm()
+        world.firm.vars["te_pa_lab_ceil"] = world.firm.vars["te_pa_lab"]
+        c.pick_first(world, run, [])
+        self.hold(run, te_pa_wait_over=True)
+        run.run("te_pa_do_found_lab = yes", world.firm)
+        self.assertEqual(world.firm.vars.get("te_pa_spent"), 1.0)
+        self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in live(world, "lab")), ["A", "B"])
+        self.assertEqual([e for e in run.log if e[0] == "debug_log"], [])
+
+    def test_an_endowment(self):
+        c, world, run = self.firm()
+        world.states["C"].vars.pop("te_pa_st_found_str", None)
+
+        def hook(key, _val, scope):
+            if key == "te_pa_gen_found_pick":
+                run.saved["te_pa_found_pick"] = world.states["C"]
+        run.on_opaque = hook
+        self.founds_beside(world, run, "found", "te_pa_do_endow = yes", "C")
+        self.assertEqual(world.firm.vars.get("te_pa_spent"), 1.0)
+
+    def test_a_town_founded_at_a_state(self):
+        c, world, run = self.firm()
+        run.saved["te_pa_town_pick"] = world.states["C"]
+        self.founds_beside(world, run, "town", "te_pa_town_found_at = { VERB = 64 } te_pa_rec_settle = { H = town }",
+                           "C")
+
+    def test_welfare(self):
+        c = CapsAndSpanTest()
+        world, run = c.welfare_firm(0.0605)
+        self.founds_beside(world, run, "town", "te_pa_town_from_welfare = yes", "C")
+
+    def test_strikebreaking(self):
+        # its town at B, its seat A free: a harsh town founded at the seat (O2: strikebreaking's town stays there)
+        c, world, run = self.firm()
+        world.states["A"].vars.pop("te_pa_st_town_str", None)
+        self.hold(run, te_pa_fv_peace_free=True, te_pa_no_harsh_town_law=False)
+        self.founds_beside(world, run, "town", "te_pa_town_from_strikebreak = yes", "A")
+        (new,) = [r for r in live(world, "town") if r.vars["te_pa_rec_state"] is world.states["A"]]
+        self.assertEqual(new.vars.get("te_pa_rec_harsh", world.firm.vars.get("te_pa_town_harsh")), 1.0)
+
+    def test_diversifying(self):
+        c, world, run = self.firm()
+        world.firm.vars["te_pa_lab_ceil"] = world.firm.vars["te_pa_lab"]
+        c.pick_first(world, run, [])
+        self.hold(run, te_pa_wait_over=True, te_pa_dv_can_concession=False)
+        self.founds_beside(world, run, "lab", "te_pa_do_diversify = yes", "B")
+
+    def test_the_three_requests(self):
+        for h, do, where in (("town", "te_pa_hr_town_req = yes", "C"), ("found", "te_pa_hr_do_hfound = yes", "C"),
+                             ("lab", "te_pa_hr_do_hlab = yes", "B")):
+            with self.subTest(request=do):
+                c, world, run = self.firm()
+                world.states[where].vars.pop("te_pa_st_found_str", None)
+                run.saved["te_pa_fv_inv_st"] = world.states[where]
+                self.founds_beside(world, run, h, do, where)
+                self.assertEqual(world.firm.vars.get("te_pa_spent"), 1.0)
 
 
 class SeveralShownTest(unittest.TestCase):
