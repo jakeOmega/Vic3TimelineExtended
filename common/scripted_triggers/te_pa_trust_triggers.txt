@@ -227,15 +227,16 @@ te_pa_can_press_cartel = {
 }
 
 # Endow a foundation (§ 5.5; checked each turn after the goal's verb): it has none, or (step 3 of the holding requests)
-# fewer than its cap by size (te_pa_rec_under_cap) with every foundation it holds full (te_pa_dv_full_h: the review of
-# step 3, D1, so it builds one up before it endows the next), its Standing is under the line
+# fewer than its cap by size (te_pa_rec_under_cap) with its foundations built up (te_pa_rec_built_up: its one full, as
+# the review of step 3 had it, D1; with several, fewer than two still building: the owner, 2026-12-04), its Standing
+# is under the line
 # its Paternalism sets, it has the founding cost and a year's accrual besides, private ownership stands, and some
 # incorporated home state holds no foundation yet.
 # te_pa_can_endow in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
 # holds and te_pa_can_endow does not).
 te_pa_can_endow_but_money = {
 	te_pa_rec_under_cap = { H = found }
-	te_pa_dv_full_h = { H = found }
+	te_pa_rec_built_up = { H = found }
 	# Task 8: a retrenching firm founds nothing it would stop paying for (§ 11.1).
 	te_pa_retrenching = no
 	te_pa_v_stand < te_pa_found_stand_line
@@ -440,25 +441,49 @@ te_pa_dv_full = {
 	te_pa_dv_full_h = { H = town }
 }
 
-# Company scope, the turn. It may diversify at all: large, full, not retrenching, private ownership standing at home.
+# Company scope. Every holding at home it pays for in Funds is built up enough for the next (the owner, 2026-12-04:
+# two of a kind building at once): the cartel and the press full; each kind of records built up (te_pa_rec_built_up:
+# full with one, fewer than te_pa_rec_build_at_once still open with several).
+te_pa_dv_built = {
+	te_pa_dv_full_h = { H = cartel }
+	te_pa_dv_full_h = { H = press }
+	te_pa_rec_built_up = { H = found }
+	te_pa_rec_built_up = { H = lab }
+	te_pa_rec_built_up = { H = town }
+}
+
+# Company scope, the turn. It may diversify at all: large, built up, not retrenching, private ownership standing at
+# home. A first of a kind, and a concession, still need every holding full (te_pa_dv_first, te_pa_dv_can_concession).
 te_pa_dv_ready = {
 	te_pa_dv_large = yes
-	te_pa_dv_full = yes
+	te_pa_dv_built = yes
 	te_pa_retrenching = no
 	owner = { te_pa_private_ownership_ended = no }
 }
 
+# Company scope. Diversifying may found one of kind H: a further one of a kind it holds (on te_pa_dv_ready's build-up),
+# or a first of a kind only once every holding at home is full (te_pa_dv_full), as before.
+te_pa_dv_first = {
+	OR = {
+		te_pa_v_$H$ > 0
+		te_pa_dv_full = yes
+	}
+}
+
 # Company scope, the turn. Each kind, its usual gates but the goal's (and the foundation's Standing line), and its usual
 # money in hand. Step 3 of the holding requests: a kind it holds may take another while it is under its cap by size, so
-# a large firm adds the next of a kind once all it holds are full, through the kind's own verb and its pick.
+# a large firm adds the next of a kind once its holdings are built up (te_pa_dv_ready: two of a kind may build at
+# once), through the kind's own verb and its pick.
 te_pa_dv_can_lab = {
 	te_pa_rec_under_cap = { H = lab }
+	te_pa_dv_first = { H = lab }
 	te_pa_seat_kept = yes
 	te_pa_wait_over = { VAR = te_pa_lab_again }
 	te_pa_v_funds >= te_pa_lab_spare_value
 }
 te_pa_dv_can_found = {
 	te_pa_rec_under_cap = { H = found }
+	te_pa_dv_first = { H = found }
 	owner = {
 		any_scope_state = {
 			is_incorporated = yes
@@ -477,6 +502,7 @@ te_pa_dv_can_found = {
 # grows a town it holds).
 te_pa_dv_can_town = {
 	te_pa_rec_under_cap = { H = town }
+	te_pa_dv_first = { H = town }
 	has_variable = te_pa_g_type
 	te_pa_seat_kept = yes
 	OR = {
@@ -492,6 +518,7 @@ te_pa_dv_can_town = {
 	te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }
 }
 te_pa_dv_can_concession = {
+	te_pa_dv_full = yes
 	NOT = { var:te_pa_goal ?= 1 }
 	NOT = { var:te_pa_goal ?= 5 }
 	te_pa_v_cn_based_n < te_pa_cn_max_firm
