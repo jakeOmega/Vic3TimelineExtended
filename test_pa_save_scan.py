@@ -597,7 +597,8 @@ class ReadingsTests(unittest.TestCase):
         """P1 of the 2026-12-03 play-test notes: a firm's Market Power parts and its eight goals' pressure x weight."""
         data = hand_built()
         data["companies"]["0"]["vars"].update({
-            "te_pa_own_levels": 150.0, "te_pa_held_levels": 100.0, "te_pa_mkt_levels": 200.0, "te_pa_hold_capped": 1.0,
+            "te_pa_own_levels": 150.0, "te_pa_in_levels": 120.0, "te_pa_held_levels": 100.0, "te_pa_mkt_levels": 200.0,
+            "te_pa_hold_capped": 1.0,
             "te_pa_hold_shared": 0.0, "te_pa_imp_share": 0.0, "te_pa_reach_world": 0.5, "te_pa_world_share": 0.25,
             "te_pa_p_dominance": 50.0, "te_pa_w_dominance": 1.15, "te_pa_s_dominance": 72.5,
             "te_pa_p_law": 60.0, "te_pa_w_law": 1.2, "te_pa_s_law": 72.0})
@@ -606,15 +607,19 @@ class ReadingsTests(unittest.TestCase):
         self.assertEqual(len(rows[0]), len(pss.POWER_HEADER))
         first = dict(zip(pss.POWER_HEADER, rows[0]))
         self.assertEqual((first["firm"], first["goal"]), ("t0", "Dominance"))
-        self.assertEqual((first["own"], first["held"], first["mkt"], first["capped"]), ("150", "100", "200", "1"))
+        self.assertEqual((first["own"], first["in"], first["held"], first["mkt"], first["capped"]),
+                         ("150", "120", "100", "200", "1"))
+        self.assertEqual(first["cartel/ceil"], "100/60")
         self.assertEqual((first["hold"], first["power"], first["reach"]), ("0.10", "0.10", "1.00"))
         self.assertEqual(first["world (share)"], "0.50 (0.250)")
         self.assertEqual(first["adv (raw)"], "- (-)")
         self.assertEqual(first["dom"], "50x1.15=72")
         self.assertEqual(first["law"], "60x1.20=72")
         self.assertEqual(first["inp"], "-")
-        # a save from before P1 holds no held levels
-        self.assertEqual(dict(zip(pss.POWER_HEADER, rows[1]))["held"], "-")
+        # a save from before P1 holds no held levels, nor a count in the market; t6 holds no cartel
+        second = dict(zip(pss.POWER_HEADER, rows[1]))
+        self.assertEqual((second["held"], second["in"]), ("-", "-"))
+        self.assertEqual(dict(zip(pss.POWER_HEADER, next(r for r in rows if r[0] == "t6")))["cartel/ceil"], "-")
         self.assertEqual(pss.power_rows(data, "CCC"), [])
 
     def test_csv_rows(self):

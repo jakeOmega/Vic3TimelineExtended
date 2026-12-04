@@ -18,9 +18,10 @@ bought). The save's date and the global te_pa_world_factor (the world's wealth a
 which scales the price of strength) head the table. Quartile rows read min / q1 / median / q3 / max over the firms that hold the figure.
 
 --tag TAG adds, under the table, that country's firms, a row each, for every input. --power (P1 of the 2026-12-03
-play-test notes) adds under each a second table of its firms' Market Power: owned, held and market levels, how many
-types the market held and how many were shared, the import share, Hold, Reach's three parts with their raw readings,
-Reach and Power, and each of the eight goals' pressure x weight = score. --csv OUT writes every firm of
+play-test notes) adds under each a second table of its firms' Market Power: owned, in-market (issue #2289), held and
+market levels, how many types the market held and how many were shared, the import share, Hold, Reach's three parts
+with their raw readings, Reach and Power, the cartel's strength over its ceiling, and each of the eight goals'
+pressure x weight = score. --csv OUT writes every firm of
 every input, a row each: the input's label, company id, owner tag, company type, then every te_pa_ variable any of
 them holds (a reference as kind#id, unset empty). --json OUT writes the one input's extract (its companies, the
 script containers whose tag starts te_pa_, and the countries and states that hold a te_pa_ variable), which a later
@@ -872,15 +873,17 @@ def firm_rows(data, tag, goods):
 # it is made of, and its eight goals' pressure x weight = score, so a save shows which goal won and by how much.
 GOAL_KEYS = (("inputs", "inp"), ("market", "prot"), ("abroad", "abr"), ("law", "law"), ("dominance", "dom"),
              ("labor", "lab"), ("tech", "tech"), ("survival", "surv"))
-POWER_HEADER = ["firm", "goal", "own", "held", "mkt", "capped", "shared", "imp", "hold", "tariff", "world (share)",
-                "adv (raw)", "reach", "power"] + [short for _, short in GOAL_KEYS]
+POWER_HEADER = ["firm", "goal", "own", "in", "held", "mkt", "capped", "shared", "imp", "hold", "tariff", "world (share)",
+                "adv (raw)", "reach", "power", "cartel/ceil"] + [short for _, short in GOAL_KEYS]
 
 
 def power_rows(data, tag):
     """The --power table's rows: one a firm of `tag`, by company type. own is its worldwide owned levels of its types,
-    held what Hold counts (each type held to the market's levels and shared out; "-" on a save from before P1), mkt
-    its market's levels; capped and shared count its types held to the market and shared with the country's other
-    firms; world and adv carry their raw reading in brackets; each goal reads pressure x weight = score, "-" unread."""
+    in its count of them in its market (issue #2289: split as its country's investors' levels are), held what Hold
+    counts (each type's count in the market held to the market's levels and shared out; "-" on a save from before
+    P1), mkt its market's levels; capped and shared count its types held to the market and shared with the country's
+    other firms; world and adv carry their raw reading in brackets; cartel/ceil its cartel's strength over its ceiling
+    (Dominance's pressure eases toward it); each goal reads pressure x weight = score, "-" unread."""
     def num(v, k, f="{:.2f}"):
         return f.format(v[k]) if k in v else "-"
 
@@ -894,12 +897,14 @@ def power_rows(data, tag):
                 goals.append("-")
         rows.append([
             (c["type"] or "?").removeprefix("company_"), GOALS.get(int(v.get("te_pa_goal", 0)), "?"),
-            num(v, "te_pa_own_levels", "{:.0f}"), num(v, "te_pa_held_levels", "{:.0f}"),
+            num(v, "te_pa_own_levels", "{:.0f}"), num(v, "te_pa_in_levels", "{:.0f}"), num(v, "te_pa_held_levels", "{:.0f}"),
             num(v, "te_pa_mkt_levels", "{:.0f}"), num(v, "te_pa_hold_capped", "{:.0f}"),
             num(v, "te_pa_hold_shared", "{:.0f}"), num(v, "te_pa_imp_share"), num(v, "te_pa_hold"),
             num(v, "te_pa_reach_tariff"), f"{num(v, 'te_pa_reach_world')} ({num(v, 'te_pa_world_share', '{:.3f}')})",
             f"{num(v, 'te_pa_reach_adv')} ({num(v, 'te_pa_export_adv', '{:+.2f}')})", num(v, "te_pa_reach"),
-            num(v, "te_pa_power"), *goals,
+            num(v, "te_pa_power"),
+            f"{v['te_pa_cartel']:.0f}/{v.get('te_pa_cartel_ceil', 0):.0f}" if v.get("te_pa_cartel", 0) > 0 else "-",
+            *goals,
         ])
     return rows
 
@@ -1121,8 +1126,8 @@ def main(argv=None):
             rows = firm_rows(data, tag, goods)
             print(table(FIRM_HEADER, rows) if rows else "no firms")
             if args.power and rows:
-                print(f"\n{tag}'s Market Power and goals in {label}: levels owned (worldwide), held (by type, held to the "
-                      "market and shared out) and the market's; each goal pressure x weight = score")
+                print(f"\n{tag}'s Market Power and goals in {label}: levels owned (worldwide), in the market, held (by "
+                      "type, held to the market and shared out) and the market's; each goal pressure x weight = score")
                 print(table(POWER_HEADER, power_rows(data, tag)))
     if args.movements:
         print()
