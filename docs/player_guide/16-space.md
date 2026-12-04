@@ -658,7 +658,13 @@ Under Full Colonies a colony fleet also needs the propellant for the trip: it
 leaves for a site only in a month when a colony ship's tanks (13 km/s on
 chemical rockets, 60 with Fusion Power) cover the trip from Earth. On chemical
 rockets the Kuiper Belt is never in reach, and the asteroids only in the months
-near their best departure. From Fusion Power every trip is in reach.
+near their best departure. From Fusion Power every trip is in reach. Vesta,
+Psyche, Pallas and Hygiea have no launch window of their own under Full
+Colonies: a colony fleet goes to them in any month the trip to the asteroid belt
+is in reach. No colony fleet leaves for a site beyond the Moon while an enemy
+fleet is at Earth, but the Moon's sites still launch. Colony Fleets names
+whatever holds your next colony fleet, and the bar keeps its progress
+meanwhile.
 
 ### Choosing a colony's site
 
@@ -712,7 +718,9 @@ its way, yours or another country's, will reach first. So a chemical program
 settles Mars, the asteroids and Jupiter, and waits for better drives before
 Uranus (under Full Colonies, the asteroids only near their best months: see
 [Launch windows](#launch-windows)). AI programs pick the same way. You can still choose a site farther out
-by hand.
+by hand. Under Full Colonies, a site's hover in the Colony Target window says
+when a colony ship on your drive can never reach it. You can still choose it,
+and the bar keeps its progress until a better drive reaches the site.
 
 Each site's row in the Solar System list shows the fleets on their way, as the
 number of fleets and the months until the first lands, in a brighter color when
@@ -725,16 +733,22 @@ progress it cost. Either way an event tells you.
 Under Full Colonies a colony fleet is a real fleet: a fleet of colony ships in
 one of your nine fleet slots, shown under Space Fleets, on the map and in
 Colony Fleets. Colony fleets share the nine slots with your warfleets, so with
-all nine taken the bar waits. A colony ship has no strength, crew, supply or
+all nine taken the bar waits, unless a colony fleet waits at Earth to go in the
+new one's place (below). A colony ship has no strength, crew, supply or
 upkeep. A fleet of colony ships alone needs no Space Command to move, never
 fights, and doesn't count at its location: it neither holds orbit nor breaks a
-blockade. No colony fleet leaves while an enemy fleet is at Earth. A fleet
-leaves on the same terms and lands on the same date as under Simple Colonies,
-and founds its site the week it lands. While a fleet of a country at war with
-you is at that location, it waits, and founds once the location is clear. If
-its site is taken, it founds another unclaimed site at the same location, of
-its ship's stage or an earlier one. If there is none, the fleet stays there as
-an ordinary fleet, and an event tells you. Colony fleets that left before Full
+blockade, and it has no posture or stance. A fleet leaves on the same terms and
+lands on the same date as under Simple Colonies, and founds its site the week it
+lands. While a fleet of a country at war with you is at that location, it waits,
+and founds once the location is clear. If its site is taken, it founds another
+unclaimed site at the same location, of its ship's stage or an earlier one. If
+there is none, the fleet stays there, and an event tells you once. A colony
+fleet with no site of its own founds any unclaimed site of its stage or an
+earlier one where it is, the week it can: one that waits where a site comes
+free, or one you send to another location. At Earth, that includes a free site
+on the Moon. Otherwise, a colony fleet waiting at Earth goes out on your next
+launch in place of a new colony fleet, so that launch takes no new slot and
+costs only its off-window premium. Colony fleets that left before Full
 Colonies flew them in fleets land as they would have, listed under Launched
 before colony ships.
 

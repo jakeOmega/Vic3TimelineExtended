@@ -1938,28 +1938,38 @@ Colony fleets as real fleets under Full Colonies, PR 1: Automatic dispatch
 
 | Line in `debug.log` | When | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
-| `TE_SELF_CHECK OK/BROKEN colony_ship_found slot=… [site=…] country=…` | OK once a game, on the first programme colony fleet that founds on landing; BROKEN once, in a month that finds a programme fleet at a location with a world it may found and no enemy fleet there, two months after one was first seen so with no founding since | the landing pass (`sr_fl_cf_land_all`, each tick after the location records) reaches the fleet on its landing tick | the pass never reached it: the tick's order, or `sr_fl_<n>_can_found` reading something the pass doesn't | found from the slot's month instead (`sr_fl_cf_month_at`) |
+| `TE_SELF_CHECK OK/BROKEN colony_ship_found slot=… [site=…] country=…` | OK once a game, on the first colony fleet that founds on the landing pass; BROKEN once, in a slot's month that finds a fleet carrying colony ships at a location with a world it may found and no enemy fleet there, two months after that slot was first seen so with no founding since (the mark is the slot's own, `sr_fl_<n>_cf_wait`; site 0 is a fleet with no site) | the landing pass (`sr_fl_cf_land_all`, each tick after the location records) reaches the fleet on its landing tick | the pass never reached it: the tick's order, or `sr_fl_<n>_can_found` reading something the pass doesn't | found from the slot's month instead (`sr_fl_cf_month_at`) |
 
 1. **A colony fleet is a fleet.** Full Colonies, Solar System Colonization running, a target at Mars in its
    window. When the bar fills, Space Fleets shows a new card: Colony Ships 1, stage 1, bound for Mars, its
    Propellant gauge only (no roles, Strength, Supply or Marines), and the map shows it on the way. Colony
-   Fleets lists it under "Colony ships in fleets" with the site's name and "lands in N weeks"; Solar System's
+   Fleets lists it under "Colony ships in fleets" with the site's name and "lands in N months (YEAR)", then
+   "lands in N weeks" under 8 weeks and "lands this week"; the card's line reads "Colony Ships: 1 (stage 1)";
+   Solar System's
    inbound cell counts it. It lands on the month the colony fleet would have (compare the target popup's
    transit), and the colony is founded that week; the card goes. Search `debug.log` for
    `colony_ship_found`: OK.
 2. **No Space Command.** A country with no Space Command and colony fleets under Full: its colony fleets still
    leave and land; its warfleets can't move. An AI program without a Space Command keeps colonizing under
    Full: in an observer run, count AI colonies founded per decade against a run from before the change.
-3. **Slots shared.** With nine fleets, the bar waits at its goal (the overview says the program holds), and
-   goes again when a fleet is merged or lost. An AI power with nine fleets merges two idle fleets at Earth.
-4. **Reach on chemical rockets.** Before Fusion Power, target a Kuiper Belt world: no fleet ever leaves for it.
-   Target 4 Vesta: a fleet leaves only in the months near the Belt's best departure.
-5. **Earth held.** At war, with an enemy fleet at Earth: no colony fleet leaves while it stays (the overview's
-   held notice), and the bar keeps its progress.
+3. **Slots shared.** With nine fleets, the bar waits at its goal (the overview says the program holds, and
+   Colony Fleets' "Held:" line says every slot is taken), and goes again when a fleet is merged or lost. An AI
+   power with nine fleets merges two idle fleets at Earth. With nine fleets, one of them a colony fleet waiting
+   at Earth with no site, the bar doesn't wait: the next launch sends that fleet (no new slot), its row read
+   "waits for our next launch" before, and the bar falls by the off-window premium only, if any.
+4. **Reach on chemical rockets.** Before Fusion Power, hover a Kuiper Belt world in the target popup: it says
+   a colony ship on our drive can never reach it; target it anyway: no fleet ever leaves, and the "Held:" line
+   names the drive, the best month's 14.5 km/s and our 13. Target 4 Vesta: a fleet leaves in any month the
+   Belt's trip is in reach (near the Belt's best departure), with no window of Vesta's own and no premium; in
+   other months the "Held:" line gives this month's trip against our 13 km/s.
+5. **Earth held.** At war, with an enemy fleet at Earth: no colony fleet leaves for a world beyond the Moon
+   while it stays (Colony Fleets' "Held:" line names it), and the bar keeps its progress. With a Moon site as
+   the target, the colony is founded anyway.
 6. **Its site taken.** Send a colony fleet to a Jupiter moon and let a rival claim it first (`te_debug` or a
    race): on landing the fleet founds another Jupiter moon of stage 2 or lower and `.92` says so. With every
    Jupiter world claimed, the fleet stays at Jupiter as a fleet of colony ships alone, `.92` reads "No Ground
-   Left to Settle", and Go can send it home.
+   Left to Settle" once, with the reason (claimed, ruined, or the stage not open), and Go can send it home.
+   Release a Jupiter world it may found (`te_debug`): the fleet founds it the next week, with no click.
 7. **An enemy at the site.** At war, an enemy fleet at Mars when our colony fleet lands there: it waits,
    founds nothing, and founds the week the enemy leaves.
 8. **The AI's waiting fleet.** An AI colony fleet left with nothing to found: within a month or two it flies
@@ -1967,3 +1977,16 @@ Colony fleets as real fleets under Full Colonies, PR 1: Automatic dispatch
    deleted. No AI colony fleet ever goes to another world on its own.
 9. **Launched before.** A save from before the change, with colony fleets in flight under Full: they land as
    they would have, listed under "Launched before colony ships", and no new abstract fleet leaves.
+10. **A player's waiting fleet.** The fleet of item 6, sent home: at Earth its row reads "waits for our next
+    launch", and the next Automatic launch sends it, with no new slot. Sent instead to Saturn with a stage-2
+    ship: nothing there it may found, so it waits ("awaiting orders"); sent to Jupiter with a moon free: it
+    founds that moon the week it lands, and no `.92` fires. A colony fleet at Earth with no site founds a free
+    Moon site the week one comes free.
+11. **No posture, no stance.** A fleet of only colony ships shows no posture or stance row. Transfer an escort into it at Mars: the merged fleet's posture button lights
+    (Station where we hold a colony, else Stand off).
+12. **Tick time with colony fleets.** In an observer run to 2100 under Full Colonies, the landing pass
+    (`sr_fl_cf_land_all`, every tick, every fleet power with colony ships aboard) and the monthly slot test in
+    every world's eligibility (`sr_cf_slot_for_<loc>_<stage>`) cost no measurable time: the wall clock of
+    `docs/audits/late_game_performance.md`, "Reading the wall clock", for the 1st of the month and a quarter
+    tick, against the same save on `main`. The AI's Survey Colony Defences now proposes only with a military
+    fleet or a Space Command.
