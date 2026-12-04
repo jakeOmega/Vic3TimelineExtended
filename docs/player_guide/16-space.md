@@ -1761,7 +1761,10 @@ So the colony with the most Defenses stays the hardest to take, and a colony
 with none of its own still holds out longer than it would alone. An occupied
 colony shares nothing: its occupier's garrison defends it alone, and its
 Defenses fire for no one. The Defenses view's Marines and the target's hover
-give the shared figures. The moons of Jupiter, Saturn, Uranus and Neptune share
+give the shared figures. A colony's page there shows beside its Marines
+your people on that world, in colonies of yours not occupied, as the Moon's and
+Mars's hovers on the system map do, and its Marines hover the battalions it
+would take to hold them all by force. The moons of Jupiter, Saturn, Uranus and Neptune share
 none of this: each moon is a world of its own, though an Orbital Yard on one of
 them builds for all of its planet's moons.
 

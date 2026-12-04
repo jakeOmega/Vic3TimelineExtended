@@ -143,3 +143,20 @@ capacity first (the Crewed cell at a green 100%), then build more hulls or bring
 4. **The red marines figure.** A fleet at Earth with room for marines while less than a battalion of personnel is spare:
    its card's marines figure (now/full) is red, in the same place and size as the usual one, and so is the one in the
    Fleets window. Away from Earth, or full, it reads in the usual color.
+
+## The Moon's and Mars's people, and the Marines concept (2026-12-03, play-test notes S2)
+
+Full Colonies, a player with colonies on the Moon or Mars (two or more on one world shows the sum).
+
+### Checklist
+
+1. **The map's hovers.** Hover the Moon's and Mars's columns on the system map: below the name, "Our people on the
+   Moon, at our colonies there not occupied:" and a whole figure with thousands separators, the sum of the colony
+   pages' people there. Other locations show no such line.
+2. **The colony page.** On a Moon or Mars colony's page, the Defenses' Marines tile reads the marines, then in grey the
+   world's people ("412K on the Moon"; under 1,000, the whole number), not elided. Its hover is the usual marines text,
+   then the people line and the battalions a hold of them all would take. A colony on another world shows neither.
+3. **Occupied.** With one of the world's colonies occupied, its people leave the figure.
+4. **The concept.** Hover Marines anywhere it is linked: after the Training Grounds sentence, the garrison (2
+   battalions, 12 months, −25 autonomy written as 25, ten years) and the hold (100 autonomy, a battalion for every
+   100,000) read as figures, no raw brackets.

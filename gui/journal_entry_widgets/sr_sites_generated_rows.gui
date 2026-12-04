@@ -7908,6 +7908,9 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_shackleton')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_shackleton'), '(CFixedPoint)0' )]"
 			}
@@ -8343,6 +8346,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_peary')|0]#!"
+			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
 			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_peary'), '(CFixedPoint)0' )]"
@@ -8780,6 +8786,9 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_tranquility')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_tranquility'), '(CFixedPoint)0' )]"
 			}
@@ -9215,6 +9224,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_marius_hills')|0]#!"
+			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
 			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_marius_hills'), '(CFixedPoint)0' )]"
@@ -9652,6 +9664,9 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_daedalus')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_daedalus'), '(CFixedPoint)0' )]"
 			}
@@ -10087,6 +10102,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_imbrium')|0]#!"
+			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
 			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_imbrium'), '(CFixedPoint)0' )]"
@@ -11405,6 +11423,9 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_valles_marineris')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_mars"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_valles_marineris'), '(CFixedPoint)0' )]"
 			}
@@ -11843,6 +11864,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_olympus_mons')|0]#!"
+			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_mars"
 			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_olympus_mons'), '(CFixedPoint)0' )]"
@@ -12283,6 +12307,9 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_hellas_planitia')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_mars"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_hellas_planitia'), '(CFixedPoint)0' )]"
 			}
@@ -12722,6 +12749,9 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_utopia_planitia')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_mars"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_utopia_planitia'), '(CFixedPoint)0' )]"
 			}
@@ -13160,6 +13190,9 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_arcadia_planitia')|0]#!"
+			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_mars"
 			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_arcadia_planitia'), '(CFixedPoint)0' )]"
@@ -25534,6 +25567,13 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_shackleton')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_moon'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_moon', 'je_space_race_widget_def_world_people_k_moon' )]"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_shackleton'), '(CFixedPoint)0' )]"
 			}
@@ -26159,6 +26199,13 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_peary')|0]#!"
+			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_moon'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_moon', 'je_space_race_widget_def_world_people_k_moon' )]"
 			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_peary'), '(CFixedPoint)0' )]"
@@ -26786,6 +26833,13 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_tranquility')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_moon'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_moon', 'je_space_race_widget_def_world_people_k_moon' )]"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_tranquility'), '(CFixedPoint)0' )]"
 			}
@@ -27411,6 +27465,13 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_marius_hills')|0]#!"
+			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_moon'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_moon', 'je_space_race_widget_def_world_people_k_moon' )]"
 			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_marius_hills'), '(CFixedPoint)0' )]"
@@ -28038,6 +28099,13 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_daedalus')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_moon'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_moon', 'je_space_race_widget_def_world_people_k_moon' )]"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_daedalus'), '(CFixedPoint)0' )]"
 			}
@@ -28663,6 +28731,13 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_imbrium')|0]#!"
+			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_moon"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_moon'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_moon', 'je_space_race_widget_def_world_people_k_moon' )]"
 			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_imbrium'), '(CFixedPoint)0' )]"
@@ -30598,6 +30673,13 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_valles_marineris')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_mars"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_mars'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_mars', 'je_space_race_widget_def_world_people_k_mars' )]"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_valles_marineris'), '(CFixedPoint)0' )]"
 			}
@@ -31247,6 +31329,13 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_olympus_mons')|0]#!"
+			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_mars"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_mars'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_mars', 'je_space_race_widget_def_world_people_k_mars' )]"
 			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_olympus_mons'), '(CFixedPoint)0' )]"
@@ -31898,6 +31987,13 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_hellas_planitia')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_mars"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_mars'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_mars', 'je_space_race_widget_def_world_people_k_mars' )]"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_hellas_planitia'), '(CFixedPoint)0' )]"
 			}
@@ -32548,6 +32644,13 @@ types sr_sites_generated_rows_types
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_utopia_planitia')|0]#!"
 			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_mars"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_mars'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_mars', 'je_space_race_widget_def_world_people_k_mars' )]"
+			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_utopia_planitia'), '(CFixedPoint)0' )]"
 			}
@@ -33197,6 +33300,13 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "def_marines" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_shared_marines_arcadia_planitia')|0]#!"
+			}
+			blockoverride "def_marines_tt" {
+				tooltip = "je_space_race_widget_def_marines_tt_mars"
+			}
+			blockoverride "def_world_people" {
+				visible = yes
+				text = "[SelectLocalization( LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_people_mars'), '(CFixedPoint)1000' ), 'je_space_race_widget_def_world_people_n_mars', 'je_space_race_widget_def_world_people_k_mars' )]"
 			}
 			blockoverride "def_calm_visible" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_def_status_arcadia_planitia'), '(CFixedPoint)0' )]"

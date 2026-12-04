@@ -2481,7 +2481,9 @@ types space_race_widget_types
 			widget = {
 				size = { 76 24 }
 				parentanchor = vcenter
-				tooltip = "je_space_race_widget_def_marines_tt"
+				block "def_marines_tt" {
+					tooltip = "je_space_race_widget_def_marines_tt"
+				}
 
 				textbox = {
 					parentanchor = left|vcenter
@@ -2930,7 +2932,9 @@ types space_race_widget_types
 
 						te_sr_page_tile = {
 							blockoverride "tile_tooltip" {
-								tooltip = "je_space_race_widget_def_marines_tt"
+								block "def_marines_tt" {
+									tooltip = "je_space_race_widget_def_marines_tt"
+								}
 							}
 							blockoverride "tile_icon" {
 								texture = "gfx/interface/icons/generic_icons/battalions.dds"
@@ -2938,9 +2942,17 @@ types space_race_widget_types
 							blockoverride "tile_caption" {
 								text = "je_space_race_widget_ch_marines"
 							}
+							### On the Moon and Mars, our people on the world beside
+							### them (sr_world_people_<world>; playtest notes S2).
 							blockoverride "tile_value" {
 								te_sr_page_value = {
 									block "def_marines" {}
+								}
+								te_sr_page_value = {
+									default_format = "#grey"
+									block "def_world_people" {
+										visible = no
+									}
 								}
 							}
 						}

@@ -290,6 +290,8 @@ def _longest_figure(name):
         return FLEET_STRENGTH
     if re.fullmatch(r"sr_disp_hold_months_\w+", name):  # a hold's months, capped at sr_hold_months_none
         return 999
+    if re.fullmatch(r"sr_world_people_(moon|mars)", name):  # a shared world's people, ours: all of them at most
+        return OFFWORLD_PEOPLE
     if m := re.fullmatch(r"sr_disp_ss_people_room_(\w+)", name):
         return _site_room(m.group(1)) * _room_factor_ceiling()
     fixed = {"sr_current_colonization_stage": STAGE_CEILING, "sr_disp_mq_next_months": 999,
@@ -432,7 +434,10 @@ def _resort_split_bounds():
 BOUNDED_WORDS = {"je_space_race_widget_ovc_ebase_word_split": _ebase_split_bounds,
                  "je_space_race_widget_ovc_ebase_word_split_past": _ebase_split_bounds,
                  "je_space_race_widget_ovc_resort_word_split": _resort_split_bounds,
-                 "je_space_race_widget_ovc_resort_word_split_past": _resort_split_bounds}
+                 "je_space_race_widget_ovc_resort_word_split_past": _resort_split_bounds,
+                 # shown under 1,000 only (the |K key takes the rest)
+                 "je_space_race_widget_def_world_people_n_moon": lambda: {"sr_world_people_moon": 999},
+                 "je_space_race_widget_def_world_people_n_mars": lambda: {"sr_world_people_mars": 999}}
 
 # Every loc key the panel shows, by the cell it shows in. Keys in more than one
 # cell are measured against each.
@@ -590,7 +595,7 @@ CELLS = {
     "a word beside a page heading, or a page tile's word (te_sr_page_value)": (
         ("te_sr_page_value", None),
         r"je_space_race_widget_(page_settlers|autonomy_status_\w+|autonomy_held_months_\w+|def_status_\w+"
-        r"|terra_(?:years_left|finished|idle)|fw_dock_(?:none|earth|port|flight))"),
+        r"|terra_(?:years_left|finished|idle)|fw_dock_(?:none|earth|port|flight)|def_world_people_[nk]_\w+)"),
     "a module's name on a colony's page (te_sr_page_mod_row)": (
         ("te_sr_page_mod_row", 'block "row_name"'),
         r"je_space_race_widget_mod_name_\w+"),
@@ -901,6 +906,8 @@ def _shown_keys(gui):
     keys |= set(re.findall(r"'(je_space_race_widget_funding_\w+)'", gui))
     # and the queue's next-module figure, which one picks among four
     keys |= set(re.findall(r"'(je_space_race_widget_mq_next_\w+)'", gui))
+    # and a shared world's people on a colony's page, which one picks under and at 1,000
+    keys |= set(re.findall(r"'(je_space_race_widget_def_world_people_[nk]_\w+)'", gui))
     return sorted(keys)
 
 
