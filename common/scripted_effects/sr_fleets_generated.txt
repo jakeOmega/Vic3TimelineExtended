@@ -4,7 +4,7 @@
 # common/scripted_effects/sr_fleet_effects.txt; country scope unless said.
 
 # ===== Slot dispatchers =====
-# sr_fl_<DO>_at = { N = <n> }, DO one of clear, month, arrive, note, new_at_earth, take_marines, go, cf_land, cf_note, ai_cf_orders, cf_debug_land, land, fill, debug_strength, debug_land, ai_home, gather, apply_losses, toggle_destroy, ai_recall, debug_drive, ai_assault, debug_icpt, icpt_repoint, reserve_in, set_pick, set_posture, set_target, xfer_open, xfer_step, transfer, land_pick, embark_pick, ld_open_land, ld_open_embark, ld_step, migrate_ticks, bt_setup, bt_target, bt_battery, bt_ready, bt_ai, bt_snap, bt_count, bt_apply, bt_left, bt_end, retreat, set_stance, cycle_stance, toggle_pursue, ai_threat, ai_guard, fc_slot:
+# sr_fl_<DO>_at = { N = <n> }, DO one of clear, month, arrive, note, new_at_earth, take_marines, go, cf_land, cf_note, ai_cf_orders, cf_debug_land, bt_cf_loss, cf_caught, land, fill, debug_strength, debug_land, ai_home, gather, apply_losses, toggle_destroy, ai_recall, debug_drive, ai_assault, debug_icpt, icpt_repoint, reserve_in, set_pick, set_posture, set_target, xfer_open, xfer_step, transfer, land_pick, embark_pick, ld_open_land, ld_open_embark, ld_step, migrate_ticks, bt_setup, bt_target, bt_battery, bt_ready, bt_ai, bt_snap, bt_count, bt_apply, bt_left, bt_end, retreat, set_stance, cycle_stance, toggle_pursue, ai_threat, ai_guard, fc_slot:
 # every slot; the scripted GUIs' slot (scope:op); local_var:sr_fl_n's.
 sr_fl_each_slot = {
 	sr_fl_$DO$_at = { N = 1 }
@@ -118,6 +118,8 @@ sr_fl_clear_at = {
 	if = { limit = { has_variable = sr_fl_$N$_colony_stage } remove_variable = sr_fl_$N$_colony_stage }
 	if = { limit = { has_variable = sr_fl_$N$_colony_site } remove_variable = sr_fl_$N$_colony_site }
 	if = { limit = { has_variable = sr_fl_$N$_cf_wait } remove_variable = sr_fl_$N$_cf_wait }
+	if = { limit = { has_variable = sr_fl_$N$_cf_held } remove_variable = sr_fl_$N$_cf_held }
+	if = { limit = { has_variable = sr_fl_$N$_cf_prey } remove_variable = sr_fl_$N$_cf_prey }
 	if = { limit = { has_variable = sr_fl_$N$_war } remove_variable = sr_fl_$N$_war }
 	if = { limit = { has_variable = sr_fl_$N$_rapid } remove_variable = sr_fl_$N$_rapid }
 	if = { limit = { has_variable = sr_fl_$N$_siege } remove_variable = sr_fl_$N$_siege }
@@ -2116,7 +2118,9 @@ sr_fl_set_pick_at = {
 # The slot into the location records (sr_loc_rebuild): where it is, or where
 # it is bound and when it lands. Never a fleet of colony ships alone (colony
 # ships design § 3.6): it holds no orbit, blockades nothing, takes no part in a
-# battle and raises no hostile-fleet alert.
+# battle and raises no hostile-fleet alert. Such a fleet at a location marks its
+# country there with sr_fl_cf_at_<loc> alone, so the battle's search finds a
+# location where it meets an armed enemy and the caught pass runs (§ 3.5).
 sr_fl_note_at = {
 	if = {
 		limit = { has_variable = sr_fl_$N$_loc NOT = { sr_fl_$N$_colony_alone = yes } }
@@ -2156,6 +2160,45 @@ sr_fl_note_at = {
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 9 }
 			sr_loc_add_present = { LOC = kuiper }
+		}
+	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_loc }
+		if = {
+			limit = { var:sr_fl_$N$_loc = 1 }
+			set_variable = { name = sr_fl_cf_at_earth value = yes }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_loc = 2 }
+			set_variable = { name = sr_fl_cf_at_inner value = yes }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_loc = 3 }
+			set_variable = { name = sr_fl_cf_at_mars value = yes }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_loc = 4 }
+			set_variable = { name = sr_fl_cf_at_asteroids value = yes }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_loc = 5 }
+			set_variable = { name = sr_fl_cf_at_jupiter value = yes }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_loc = 6 }
+			set_variable = { name = sr_fl_cf_at_saturn value = yes }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_loc = 7 }
+			set_variable = { name = sr_fl_cf_at_uranus value = yes }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_loc = 8 }
+			set_variable = { name = sr_fl_cf_at_neptune value = yes }
+		}
+		else_if = {
+			limit = { var:sr_fl_$N$_loc = 9 }
+			set_variable = { name = sr_fl_cf_at_kuiper value = yes }
 		}
 	}
 	else_if = {
@@ -3305,6 +3348,15 @@ sr_loc_clear_country = {
 	if = { limit = { has_variable = sr_fl_at_uranus } remove_variable = sr_fl_at_uranus }
 	if = { limit = { has_variable = sr_fl_at_neptune } remove_variable = sr_fl_at_neptune }
 	if = { limit = { has_variable = sr_fl_at_kuiper } remove_variable = sr_fl_at_kuiper }
+	if = { limit = { has_variable = sr_fl_cf_at_earth } remove_variable = sr_fl_cf_at_earth }
+	if = { limit = { has_variable = sr_fl_cf_at_inner } remove_variable = sr_fl_cf_at_inner }
+	if = { limit = { has_variable = sr_fl_cf_at_mars } remove_variable = sr_fl_cf_at_mars }
+	if = { limit = { has_variable = sr_fl_cf_at_asteroids } remove_variable = sr_fl_cf_at_asteroids }
+	if = { limit = { has_variable = sr_fl_cf_at_jupiter } remove_variable = sr_fl_cf_at_jupiter }
+	if = { limit = { has_variable = sr_fl_cf_at_saturn } remove_variable = sr_fl_cf_at_saturn }
+	if = { limit = { has_variable = sr_fl_cf_at_uranus } remove_variable = sr_fl_cf_at_uranus }
+	if = { limit = { has_variable = sr_fl_cf_at_neptune } remove_variable = sr_fl_cf_at_neptune }
+	if = { limit = { has_variable = sr_fl_cf_at_kuiper } remove_variable = sr_fl_cf_at_kuiper }
 }
 
 # The strongest two powers at each location, after the rebuild. Second place
@@ -7640,6 +7692,7 @@ sr_fl_bt_end_at = {
 	if = { limit = { has_variable = sr_fl_$N$_bt_p } remove_variable = sr_fl_$N$_bt_p }
 	if = { limit = { has_variable = sr_fl_$N$_bt_l } remove_variable = sr_fl_$N$_bt_l }
 	if = { limit = { has_variable = sr_fl_$N$_bt_broke } remove_variable = sr_fl_$N$_bt_broke }
+	if = { limit = { has_variable = sr_fl_$N$_bt_cf } remove_variable = sr_fl_$N$_bt_cf }
 }
 # A broken fleet leaves for the nearest dock it may depart for (§§ 2.4, 5.2):
 # Earth, or a location where we hold a Spaceport, nearest by the leg's quarters,
@@ -12683,15 +12736,18 @@ sr_fl_cf_reuse_by_local = {
 }
 
 # The AI frees a fleet slot for its colony ships (§ 5, C-10: colony fleets share
-# the nine): with none free and the colonization bar past a stage-1 goal, its
-# weakest military fleet idle at Earth (stationed, not refitting) goes into its
-# strongest other one there (Transfer's Merge rules, sr_fl_transfer_into).
+# the nine): with none free, the colonization bar past a stage-1 goal and a
+# world beyond the Moon that the programme would launch for now but for the
+# slot (sr_cf_any_wants_slot, Stage 2: no merge while nothing could launch),
+# its weakest military fleet idle at Earth (stationed, not refitting) goes into
+# its strongest other one there (Transfer's Merge rules, sr_fl_transfer_into).
 sr_fl_ai_free_slot = {
 	if = {
 		limit = {
 			NOT = { sr_fl_has_free_slot = yes }
 			sr_solar_colonization_running = yes
 			sr_progress_solar_colonization_value >= sr_colonization_goal_stage_1
+			sr_cf_any_wants_slot = yes
 		}
 		set_local_variable = { name = sr_fl_n value = 0 }
 		set_local_variable = { name = sr_fl_m value = 0 }

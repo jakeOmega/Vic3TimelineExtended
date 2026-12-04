@@ -279,6 +279,17 @@ sr_bt_break_share_early = { value = 0.25 }
 # than a regular battle, but given the losses are nonlinear, I think we should
 # still give most of the fire to the fleeing fleet").
 sr_bt_pursued_fire = { value = 0.75 }
+# Colony ships in a battle (colony ships design § 3.5, the owner's C-4: "as
+# recommended"): a fleet carrying colony ships loses this times the share of
+# its strength it lost, of its ships, rounded to the nearest ship
+# (sr_fl_bt_cf_loss_at). 1: the same share as of its strength.
+sr_cf_battle_loss_mult = { value = 1 }
+# The AI's colony fleet waiting under an enemy fleet keeps its site, and its
+# fleet slot, this many months; then it comes home, or is deleted if it never
+# can (sr_fl_ai_cf_orders_at, the owner's C-9 rule; colony ships Stage 2).
+# Long enough for a passing enemy fleet to leave or a battle there to settle,
+# short enough not to hold one of the nine slots for years. A first guess.
+sr_cf_ai_enemy_wait_months = { value = 6 }
 # The battle forecast (design § 5.4): a clear win where ours is at least this
 # many times theirs, strength x fire (a 1.75 : 1 force of like ships), a rout
 # where theirs is as many times ours. The winner's share lost while the loser

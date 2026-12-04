@@ -136,7 +136,7 @@ CF_WEEKS_SHOWN = 8
 # with it off, as its stance starts at Engage.
 SLOT_VARS = ("loc", "dest", "depart", "arrive", "leg_quarters", "dv", "supply", "marines", "drive",
              "refit_until", "posture", "target", "destroy", "charged", "icpt", "stance", "pursue",
-             *("colony", "colony_stage", "colony_site", "cf_wait"))
+             *("colony", "colony_stage", "colony_site", "cf_wait", "cf_held", "cf_prey"))
 # Colony ships (the colony ships design, docs/superpowers/specs/2026-12-04-colony-ships-design.md
 # § 2): a counted cargo of a slot, as its marines are. sr_fl_<n>_colony the whole
 # ships aboard, _colony_stage the stage whose goal paid for them (0 to 5; one
@@ -145,7 +145,11 @@ SLOT_VARS = ("loc", "dest", "depart", "arrive", "leg_quarters", "dv", "supply", 
 # clears them, with _cf_wait, the month the self-check colony_ship_found first
 # saw the fleet able to found and not founding (sr_cf_ship_wait_check; one a
 # fleet, review of the colony ships PR). A ship has no strength, fire, crew,
-# supply or upkeep.
+# supply or upkeep. Stage 2 (§ 3.5, § 5) adds two marks: _cf_held, the month an
+# AI's fleet of colony ships alone was first seen waiting under an enemy fleet
+# (sr_fl_ai_cf_orders_at gives up its site after sr_cf_ai_enemy_wait_months),
+# and _cf_prey, the month the self-check colony_ship_caught first saw a fleet of
+# colony ships alone that an enemy fleet there would catch (sr_cf_caught_check).
 COLONY_VARS = ("colony", "colony_stage", "colony_site")
 # What a slot loses when its military strength is gone and its colony ships
 # stay, a fleet of colony ships alone (§ 3.5, § 3.6): the roles (with SLOT_VARS'
@@ -166,7 +170,7 @@ TICK_CEILING = 999999
 # (sr_fl_each_slot, sr_fl_by_op, sr_fl_by_local). Each names $N$, so every one
 # takes the dispatchers' one argument (script_argument_audit).
 SLOT_ACTIONS = ("clear", "month", "arrive", "note", "new_at_earth", "take_marines", "go",
-                "cf_land", "cf_note", "ai_cf_orders", "cf_debug_land",
+                "cf_land", "cf_note", "ai_cf_orders", "cf_debug_land", "bt_cf_loss", "cf_caught",
                 "land", "fill", "debug_strength", "debug_land", "ai_home",
                 "gather", "apply_losses", "toggle_destroy", "ai_recall", "debug_drive",
                 "ai_assault", "debug_icpt", "icpt_repoint", "reserve_in", "set_pick", "set_posture", "set_target",
@@ -178,8 +182,11 @@ SLOT_ACTIONS = ("clear", "month", "arrive", "note", "new_at_earth", "take_marine
 # sr_fleet_combat_effects.txt's sr_battle_at), cleared after each battle: in
 # the battle, pace, engaging, the share it keeps, pursuing (§ 6), tied, the
 # strength it brought, this step's strength, fire, fire per point engaged,
-# paired or not and loss, and broken.
-BT_VARS = ("in", "pace", "eng", "keep", "pur", "tied", "brought", "s", "f", "r", "p", "l", "broke")
+# paired or not and loss, and broken; and, for a fleet carrying colony ships,
+# its strength when it joined (cf: colony ships design § 3.5, the share of its
+# colony ships it loses is the share of that strength it lost, battery fire
+# included).
+BT_VARS = ("in", "pace", "eng", "keep", "pur", "tied", "brought", "s", "f", "r", "p", "l", "broke", "cf")
 # The siege's per-power variables (sr_fleet_combat_effects.txt's sr_combat_at),
 # and per world closing in.
 CB_VARS = ("present", "s1", "s2", "s3", "f1", "f2", "f3", "hs", "lost", "bs")
@@ -1770,12 +1777,19 @@ def render_location_effects() -> list[str]:
             "# The slot into the location records (sr_loc_rebuild): where it is, or where",
             "# it is bound and when it lands. Never a fleet of colony ships alone (colony",
             "# ships design § 3.6): it holds no orbit, blockades nothing, takes no part in a",
-            "# battle and raises no hostile-fleet alert.",
+            "# battle and raises no hostile-fleet alert. Such a fleet at a location marks its",
+            "# country there with sr_fl_cf_at_<loc> alone, so the battle's search finds a",
+            "# location where it meets an armed enemy and the caught pass runs (§ 3.5).",
             "sr_fl_note_at = {",
             "\tif = {",
             "\t\tlimit = { has_variable = sr_fl_$N$_loc NOT = { sr_fl_$N$_colony_alone = yes } }",
             "\t\tset_local_variable = { name = sr_fl_str value = sr_fl_$N$_strength }"]
     out += _chain([(f"var:sr_fl_$N$_loc = {lc.code}", [f"sr_loc_add_present = {{ LOC = {lc.key} }}"]) for lc in LOCATIONS], 2)
+    out += ["\t}",
+            "\telse_if = {",
+            "\t\tlimit = { has_variable = sr_fl_$N$_loc }"]
+    out += _chain([(f"var:sr_fl_$N$_loc = {lc.code}", [f"set_variable = {{ name = sr_fl_cf_at_{lc.key} value = yes }}"])
+                   for lc in LOCATIONS], 2)
     out += ["\t}",
             "\telse_if = {",
             "\t\tlimit = { has_variable = sr_fl_$N$_dest has_variable = sr_fl_$N$_arrive NOT = { sr_fl_$N$_colony_alone = yes } }",
@@ -1879,6 +1893,8 @@ def render_records() -> list[str]:
             out.append(f"\tif = {{ limit = {{ has_global_variable = {g} }} remove_global_variable = {g} }}")
     out += ["}", "sr_loc_clear_country = {"]
     out += [f"\tif = {{ limit = {{ has_variable = sr_fl_at_{lc.key} }} remove_variable = sr_fl_at_{lc.key} }}" for lc in LOCATIONS]
+    out += [f"\tif = {{ limit = {{ has_variable = sr_fl_cf_at_{lc.key} }} remove_variable = sr_fl_cf_at_{lc.key} }}"
+            for lc in LOCATIONS]
     out += ["}", "",
             "# The strongest two powers at each location, after the rebuild. Second place",
             "# only where two powers are there: past the end of the list, position = 1",
@@ -2664,15 +2680,18 @@ def render_colony_effects() -> list[str]:
                    for n in range(1, SLOTS + 1)])
     out += ["}", "",
             "# The AI frees a fleet slot for its colony ships (§ 5, C-10: colony fleets share",
-            "# the nine): with none free and the colonization bar past a stage-1 goal, its",
-            "# weakest military fleet idle at Earth (stationed, not refitting) goes into its",
-            "# strongest other one there (Transfer's Merge rules, sr_fl_transfer_into).",
+            "# the nine): with none free, the colonization bar past a stage-1 goal and a",
+            "# world beyond the Moon that the programme would launch for now but for the",
+            "# slot (sr_cf_any_wants_slot, Stage 2: no merge while nothing could launch),",
+            "# its weakest military fleet idle at Earth (stationed, not refitting) goes into",
+            "# its strongest other one there (Transfer's Merge rules, sr_fl_transfer_into).",
             "sr_fl_ai_free_slot = {",
             "\tif = {",
             "\t\tlimit = {",
             "\t\t\tNOT = { sr_fl_has_free_slot = yes }",
             "\t\t\tsr_solar_colonization_running = yes",
             "\t\t\tsr_progress_solar_colonization_value >= sr_colonization_goal_stage_1",
+            "\t\t\tsr_cf_any_wants_slot = yes",
             "\t\t}",
             "\t\tset_local_variable = { name = sr_fl_n value = 0 }",
             "\t\tset_local_variable = { name = sr_fl_m value = 0 }",
@@ -3179,7 +3198,7 @@ def render_custom_loc() -> str:
            "# variable holding a code); each branch has_variable-guarded.",
            ""]
     for name, variable in (("sr_fl_alert_loc_name", "sr_fl_alert_loc"), ("sr_battle_loc_name", "sr_battle_loc"),
-                           ("sr_icpt_alert_loc_name", "sr_icpt_alert_loc")):
+                           ("sr_icpt_alert_loc_name", "sr_icpt_alert_loc"), ("sr_cf_notice_loc_name", "sr_cf_notice_loc")):
         out += [f"{name} = {{", "\ttype = country", "\trandom_valid = no", ""]
         for lc in LOCATIONS:
             out += ["\ttext = {", f"\t\ttrigger = {{ has_variable = {variable} var:{variable} = {lc.code} }}",

@@ -1164,12 +1164,16 @@ REACH_DRIVES: tuple[str, ...] = ("chemical", "fusion", "torch", "antimatter")
 def full_reach(site: Site) -> str:
     """Under Full Colonies a lone colony ship's propellant covers the leg to the
     world's location this month (sr_cf_reach_<loc>; colony ships design § 3.1),
-    and no fleet of a power at war with us is at Earth (§ 3.1: a colony ship
-    alone there would be caught at once). A lunar world has neither test: it
-    takes no fleet and can't be intercepted (the coordinator's decision for the
-    owner). Under Simple Colonies, today's rule alone."""
+    no fleet of a power at war with us is at Earth (§ 3.1: a colony ship
+    alone there would be caught at once), and none is at the world's location or
+    on its way there (sr_cf_war_clear_<loc>; § 5, Stage 2: a ship alone would be
+    caught where it lands). A lunar world has none of the tests: it takes no
+    fleet and can't be intercepted (the coordinator's decision for the owner).
+    Under Simple Colonies, today's rule alone. The war test is last: it walks
+    every fleet power's slots, and only a country at war reaches it."""
     return (f"OR = {{ NOT = {{ sr_colonies_full_enabled = yes }} "
-            f"AND = {{ sr_cf_reach_{site.location} = yes NOT = {{ sr_earth_hostile_present = yes }} }} }}")
+            f"AND = {{ sr_cf_reach_{site.location} = yes NOT = {{ sr_earth_hostile_present = yes }} "
+            f"sr_cf_war_clear_{site.location} = yes }} }}")
 
 
 def cf_slot_for(site: Site) -> str:
@@ -2389,6 +2393,19 @@ def render_fleet_triggers() -> list[str]:
             test = f"sr_drive_level >= {level}" if level == len(REACH_DRIVES) - 1 else f"sr_drive_level = {level}"
             out.append(f"\t\tAND = {{ {test} sr_leg_dv_best_{drive}_earth_{loc} <= sr_fl_capacity_{drive} }}")
         out += ["\t}", "}"]
+    out += ["",
+            "# Colony ships at war (colony ships design § 5, Stage 2): no fleet of a power at",
+            "# war with THIS is at the location (sr_loc_ai_enemy_fleets_<loc>, the location",
+            "# records) or on its way there (sr_loc_hostile_inbound_strength_<loc>), so a",
+            "# colony ship sent alone would not be caught where it lands (§ 3.5). A country",
+            "# at no war passes at once. Under Full Colonies Automatic skips a world that",
+            "# fails it (full_reach), the bar keeping its progress, and Colony Fleets' hold",
+            "# line names it for our target. Country scope, a fleet location beyond Earth."]
+    for loc in LOCATIONS[1:]:
+        out += [f"sr_cf_war_clear_{loc} = {{", "\tOR = {", "\t\tis_at_war = no",
+                f"\t\tAND = {{ NOT = {{ sr_loc_ai_enemy_fleets_{loc} > 0 }} "
+                f"NOT = {{ sr_loc_hostile_inbound_strength_{loc} > 0 }} }}",
+                "\t}", "}"]
     beyond = [s for s in SITES if s not in LUNAR]
     out += ["",
             "# Our target (var:sr_cf_target) for Colony Fleets' hold line under Full (the review",
@@ -2404,6 +2421,18 @@ def render_fleet_triggers() -> list[str]:
             "\t}", "}",
             "sr_cf_target_has_slot = {", "\tOR = {",
             *[f"\t\tAND = {{ var:sr_cf_target ?= {s.index} {cf_slot_for(s)} }}" for s in beyond],
+            "\t}", "}",
+            "# ... no enemy fleet at its location or on its way there (Stage 2, § 5).",
+            "sr_cf_target_war_clear = {", "\tOR = {",
+            *[f"\t\tAND = {{ var:sr_cf_target ?= {s.index} sr_cf_war_clear_{s.location} = yes }}" for s in beyond],
+            "\t}", "}",
+            "# A world beyond the Moon the programme would launch for now but for a fleet",
+            "# slot: sr_cf_eligible_<key> without its slot term (the AI frees a slot only",
+            "# then: sr_fl_ai_free_slot, colony ships Stage 2). Country scope.",
+            "sr_cf_any_wants_slot = {", "\tOR = {",
+            *[f"\t\tAND = {{ sr_cf_targetable_{s.key} = yes sr_progress_solar_colonization_value >= sr_cf_goal_{s.key} "
+              f"sr_cf_departs_{s.key} = yes {full_reach(s)} sr_progress_solar_colonization_value >= sr_cf_cost_{s.key} "
+              f"sr_transit_months_{transit_body(s)} <= sr_cf_horizon_months }}" for s in beyond],
             "\t}", "}",
             "# The Target button's world (scope:site) is beyond the Moon and never in reach on",
             "# our drive (its hover says so; choosing it stays open: a later drive reaches it).",
@@ -2439,7 +2468,8 @@ def render_fleet_triggers() -> list[str]:
             "#                           or under Full a colony fleet waiting at Earth to send",
             "#                           (sr_cf_slot_for_<loc>_<stage>; not for the Moon, founded at",
             "#                           once), departs, under Full the leg in reach and no enemy",
-            "#                           fleet at Earth (colony ships design § 3.1), its cost",
+            "#                           fleet at Earth (colony ships design § 3.1) or at the",
+            "#                           world's location or bound there (§ 5), its cost",
             f"#                           covered, its transit within {HORIZON_MONTHS} months (design § 7);",
             "#                           the goal alone first, the cheap test before the window's",
             "#   sr_cf_beaten_<key>      a fleet already on its way lands no later than ours would"]
@@ -2491,7 +2521,8 @@ def render_fleet_triggers() -> list[str]:
     out += ["\t}", "}", "",
             "# The target can be launched for now: targetable, a fleet slot free (not for the",
             "# Moon, founded at once; slots never fill under races only), under Full the leg in",
-            "# reach and no enemy fleet at Earth, departs, its cost covered.",
+            "# reach and no enemy fleet at Earth or at the world's location or bound there,",
+            "# departs, its cost covered.",
             "sr_cf_target_ready = {", "\thas_variable = sr_cf_target", "\tOR = {"]
     out += [f"\t\tAND = {{ var:sr_cf_target = {s.index} sr_cf_targetable_{s.key} = yes "
             + ("" if s in LUNAR else f"{cf_slot_for(s)} {full_reach(s)} ")

@@ -687,3 +687,64 @@ sr_pers_can_crew_launch = {
 sr_mod_scope_pers_spare = {
 	sr_pers_room_value >= sr_mod_pers_next_need
 }
+
+# ---- Colony ships at war (colony ships design §§ 3.5, 5; Stage 2) ------------------------------
+# Country scope, the AI's colony fleet in slot N has waited under an enemy fleet
+# for sr_cf_ai_enemy_wait_months since its mark (sr_fl_<n>_cf_held,
+# sr_fl_ai_cf_orders_at).
+sr_fl_cf_held_long = {
+	has_variable = sr_fl_$N$_cf_held
+	te_history_month_index >= {
+		value = var:sr_fl_$N$_cf_held
+		add = sr_cf_ai_enemy_wait_months
+	}
+}
+
+# Country scope: slot N is at a location where its country's fleets are tied
+# (sr_loc_tied_<loc>: a colony of its there, Earth always), the battle's own
+# test for the self-check colony_ship_caught (sr_cf_caught_check).
+sr_fl_cf_tied_here = {
+	has_variable = sr_fl_$N$_loc
+	OR = {
+		var:sr_fl_$N$_loc = 1
+		AND = { var:sr_fl_$N$_loc = 2 sr_loc_tied_inner = yes }
+		AND = { var:sr_fl_$N$_loc = 3 sr_loc_tied_mars = yes }
+		AND = { var:sr_fl_$N$_loc = 4 sr_loc_tied_asteroids = yes }
+		AND = { var:sr_fl_$N$_loc = 5 sr_loc_tied_jupiter = yes }
+		AND = { var:sr_fl_$N$_loc = 6 sr_loc_tied_saturn = yes }
+		AND = { var:sr_fl_$N$_loc = 7 sr_loc_tied_uranus = yes }
+		AND = { var:sr_fl_$N$_loc = 8 sr_loc_tied_neptune = yes }
+		AND = { var:sr_fl_$N$_loc = 9 sr_loc_tied_kuiper = yes }
+	}
+}
+
+# Country scope, a power at war with a fleet of colony ships alone whose
+# location, pace and tie are in local_var:sr_cf_prey_loc, _pace and _tied
+# (sr_cf_caught_check): its fleet in slot N would catch it, read from the fleet
+# as it stands rather than from a battle: there, at least the minimum strength,
+# not on Avoid, and at least as fast or the colony fleet tied there. The
+# self-check's own statement of the battle's pair rule (sr_bt_paired) for an
+# Avoid unit.
+sr_fl_cf_catcher_at = {
+	has_variable = sr_fl_$N$_loc
+	var:sr_fl_$N$_loc = local_var:sr_cf_prey_loc
+	sr_fl_$N$_strength >= sr_fl_minimum_strength
+	NOT = { sr_fl_$N$_stance_value = 1 }
+	OR = {
+		local_var:sr_cf_prey_tied = 1
+		sr_fl_$N$_pace >= local_var:sr_cf_prey_pace
+	}
+}
+sr_cf_any_catcher = {
+	OR = {
+		sr_fl_cf_catcher_at = { N = 1 }
+		sr_fl_cf_catcher_at = { N = 2 }
+		sr_fl_cf_catcher_at = { N = 3 }
+		sr_fl_cf_catcher_at = { N = 4 }
+		sr_fl_cf_catcher_at = { N = 5 }
+		sr_fl_cf_catcher_at = { N = 6 }
+		sr_fl_cf_catcher_at = { N = 7 }
+		sr_fl_cf_catcher_at = { N = 8 }
+		sr_fl_cf_catcher_at = { N = 9 }
+	}
+}

@@ -241,6 +241,10 @@ class World:
             name = key.split(":", 1)[1]
             store = {"var": self.vars, "local_var": self.lvars, "global_var": self.gvars}[key.split(":", 1)[0]]
             return name in store and float(store[name]) == self.num(v)
+        if isinstance(v, list) and op != "=":
+            # A comparison with a value block (x >= { value = y add = 1 }).
+            a, b = self.num(key), self.value(v)
+            return {"<": a < b, "<=": a <= b, ">": a > b, ">=": a >= b, "!=": a != b}[op]
         if isinstance(v, list):
             return self.call_trigger(key, tuple((k, x) for k, _o, x in v))
         if v in ("yes", "no"):
@@ -434,7 +438,7 @@ class ReachTest(Texts):
         for site in gss.SITES:
             eligible = _flat(_block(self.gen_triggers, f"sr_cf_eligible_{site.key}"))
             want = (f"OR = {{ NOT = {{ sr_colonies_full_enabled = yes }} AND = {{ sr_cf_reach_{site.location} = yes "
-                    f"NOT = {{ sr_earth_hostile_present = yes }} }} }}")
+                    f"NOT = {{ sr_earth_hostile_present = yes }} sr_cf_war_clear_{site.location} = yes }} }}")
             with self.subTest(site=site.key):
                 self.assertEqual(want in eligible, site not in gss.LUNAR)
         ready = _flat(_block(self.gen_triggers, "sr_cf_target_ready"))
@@ -442,7 +446,8 @@ class ReachTest(Texts):
             if site not in gss.LUNAR:
                 self.assertIn(f"var:sr_cf_target = {site.index} sr_cf_targetable_{site.key} = yes "
                               f"sr_cf_slot_for_{site.location}_{site.stage} = yes OR = {{ NOT = {{ sr_colonies_full_enabled = yes }} "
-                              f"AND = {{ sr_cf_reach_{site.location} = yes NOT = {{ sr_earth_hostile_present = yes }} }} }}",
+                              f"AND = {{ sr_cf_reach_{site.location} = yes NOT = {{ sr_earth_hostile_present = yes }} "
+                              f"sr_cf_war_clear_{site.location} = yes }} }}",
                               ready)
 
     def test_the_reach_compares_this_month_s_leg_with_the_drive_s_propellant(self):
@@ -673,11 +678,16 @@ class AiFreeSlotRuleTest(unittest.TestCase):
         table = {f"sr_fl_{n}_strength": x for n, x in strength.items()}
         table.update({"sr_fl_has_free_slot": False, "sr_solar_colonization_running": True,
                       "sr_progress_solar_colonization_value": 1000, "sr_colonization_goal_stage_1": 10,
-                      "te_history_month_index": 100})
+                      "te_history_month_index": 100, "sr_cf_any_wants_slot": True})
         w = World(vars, over=_readings(table), stub="sr_fl_ai_merge_all").run("sr_fl_ai_free_slot")
         self.assertEqual(w.called("sr_fl_ai_merge_all"), [{"N": "2", "M": "3"}])
         # a free slot: nothing merges
         table["sr_fl_has_free_slot"] = True
+        w = World(vars, over=_readings(table), stub="sr_fl_ai_merge_all").run("sr_fl_ai_free_slot")
+        self.assertEqual(w.called("sr_fl_ai_merge_all"), [])
+        # Stage 2: no world the programme would launch for but for the slot (Stage
+        # 1's merge ran with nothing able to launch): nothing merges
+        table.update({"sr_fl_has_free_slot": False, "sr_cf_any_wants_slot": False})
         w = World(vars, over=_readings(table), stub="sr_fl_ai_merge_all").run("sr_fl_ai_free_slot")
         self.assertEqual(w.called("sr_fl_ai_merge_all"), [])
 
@@ -716,7 +726,7 @@ class MonthRuleTest(unittest.TestCase):
         table = {"sr_fl_1_strength_full": 0, "sr_fl_1_marines_value": 0, "sr_fl_1_docked": docked,
                  "sr_fl_1_refills_fully": fully, "sr_fl_1_dv_capacity": 10}
         w = World(_fleet(1, "mars", colony=1, stage=1, dv=2), over=_readings(table),
-                  stub="sr_fl_strip_military_at|sr_pers_note_lost|sr_cf_ship_wait_check")
+                  stub="sr_fl_strip_military_at|sr_pers_note_lost|sr_cf_ship_wait_check|sr_cf_caught_check")
         return w.run("sr_fl_cf_month_at", N=1)
 
     def test_it_sheds_any_military_part_and_refuels_at_a_dock(self):
@@ -726,6 +736,7 @@ class MonthRuleTest(unittest.TestCase):
                 self.assertEqual(w.called("sr_fl_strip_military_at"), [{"N": "1"}])
                 self.assertAlmostEqual(w.vars["sr_fl_1_dv"], dv)
                 self.assertEqual(w.called("sr_cf_ship_wait_check"), [{"N": "1"}])
+                self.assertEqual(w.called("sr_cf_caught_check"), [{"N": "1"}])
 
 
 class NeverHomeRuleTest(unittest.TestCase):
@@ -938,7 +949,7 @@ class EligibilityRuleTest(unittest.TestCase):
     def _over(self, full=True, enemy=False, **extra):
         table = {"sr_colonies_full_enabled": full, "sr_earth_hostile_present": enemy,
                  "sr_progress_solar_colonization_value": 1000, "sr_cf_horizon_months": 100,
-                 "sr_cf_has_free_slot": True, **extra}
+                 "sr_cf_has_free_slot": True, "is_at_war": False, **extra}
         return _readings(table, sr_cf_targetable_=True, sr_cf_departs_=True, sr_cf_goal_=1, sr_cf_cost_=1,
                          sr_transit_months_=1, sr_cf_reach_=True)
 
@@ -987,7 +998,7 @@ class HoldRuleTest(unittest.TestCase):
     def _hold(self, target=None, full=True, enemy=False, free=True, idle=False, **extra):
         table = {"sr_colonies_full_enabled": full, "sr_solar_colonization_running": True,
                  "sr_earth_hostile_present": enemy, "sr_cf_has_free_slot": free,
-                 "sr_fl_cf_any_idle_at_earth": idle, "sr_drive_level": 0, **extra}
+                 "sr_fl_cf_any_idle_at_earth": idle, "sr_drive_level": 0, "is_at_war": False, **extra}
         vars = {"sr_cf_target": SITE[target].index} if target else {}
         return World(vars, over=_readings(table)).num("sr_cf_hold_value")
 
@@ -1007,13 +1018,187 @@ class HoldRuleTest(unittest.TestCase):
         self.assertEqual(self._hold("ceres", sr_leg_dv_chemical_earth_asteroids=14), 4)
         self.assertEqual(self._hold("ceres", sr_leg_dv_chemical_earth_asteroids=12), 0)
         self.assertEqual(self._hold("valles_marineris", full=False, enemy=True, free=False), 0)
+        # Stage 2 (§ 5): an enemy fleet at the target's location or bound there (5),
+        # named after never in reach (3) and before out of reach this month (4)
+        war = {"is_at_war": True, "sr_loc_ai_enemy_fleets_mars": 0, "sr_loc_hostile_inbound_strength_mars": 0,
+               "sr_leg_dv_chemical_earth_mars": 12}
+        self.assertEqual(self._hold("valles_marineris", **war), 0)
+        self.assertEqual(self._hold("valles_marineris", **{**war, "sr_loc_ai_enemy_fleets_mars": 3}), 5)
+        self.assertEqual(self._hold("valles_marineris", **{**war, "sr_loc_hostile_inbound_strength_mars": 2}), 5)
+        self.assertEqual(self._hold("valles_marineris", **{**war, "sr_loc_ai_enemy_fleets_mars": 3, "is_at_war": False}), 0)
+        self.assertEqual(self._hold("valles_marineris", **{**war, "sr_leg_dv_chemical_earth_mars": 14}), 4)
+        self.assertEqual(self._hold("valles_marineris", **{**war, "sr_leg_dv_chemical_earth_mars": 14,
+                                                           "sr_loc_ai_enemy_fleets_mars": 3}), 5)
+        kuiper = {"is_at_war": True, "sr_loc_ai_enemy_fleets_kuiper": 3, "sr_loc_hostile_inbound_strength_kuiper": 0}
+        self.assertEqual(self._hold("sedna", **kuiper), 3)
+        # the Moon: no fleet goes, so no hold (decision D2)
+        self.assertEqual(self._hold("shackleton", **{**war, "sr_loc_ai_enemy_fleets_earth": 3}), 0)
 
     def test_the_line_names_each_hold(self):
         custom = _flat(_block(_strip(_raw(ROOT / "common/customizable_localization/sr_site_custom_loc.txt")),
                               "sr_cf_hold_why"))
         self.assertEqual(re.findall(r"sr_cf_hold_value = (\d) \} localization_key = (\w+)", custom),
-                         [("1", "sr_cf_hold_enemy"), ("2", "sr_cf_hold_slots"), ("3", "sr_cf_hold_never")])
+                         [("1", "sr_cf_hold_enemy"), ("2", "sr_cf_hold_slots"), ("3", "sr_cf_hold_never"),
+                          ("5", "sr_cf_hold_war")])
         self.assertTrue(custom.endswith("text = { localization_key = sr_cf_hold_month }"))
+
+
+# ---- Stage 2: battles and being caught (colony ships design §§ 3.5, 5) ------------------
+
+class AiEnemyWaitRuleTest(unittest.TestCase):
+    """The AI's programme fleet of colony ships alone, waiting under an enemy
+    fleet, keeps its site for sr_cf_ai_enemy_wait_months (6) from the month
+    first seen so; then it gives up its site and takes C-9's orders: found if
+    it can, else home, else delete (found there treated as never possible)."""
+
+    def _month(self, w, month, enemy=True, home=True, never_home=True, site_here=True):
+        table = {"sr_fl_1_enemy_here": enemy, "sr_fl_1_can_found": False, "te_history_month_index": month,
+                 "sr_fl_1_may_depart_earth": home, "sr_fl_1_cf_never_home": never_home,
+                 "sr_fl_1_has_site_here": site_here}
+        w.over = _readings(table)
+        w.calls.clear()
+        return w.run("sr_fl_ai_cf_orders_at", N=1)
+
+    def _world(self):
+        return World(_fleet(1, "mars", colony=2, stage=1, site="valles_marineris"),
+                     stub="sr_fl_dispatch|sr_fl_clear_at")
+
+    def test_it_waits_six_months_then_goes_home(self):
+        w = self._world()
+        self._month(w, 100)
+        self.assertEqual(w.vars["sr_fl_1_cf_held"], 100)
+        for month in (101, 105):
+            self._month(w, month)
+            self.assertIn("sr_fl_1_colony_site", w.vars)
+            self.assertEqual(w.called("sr_fl_dispatch"), [])
+        self._month(w, 106)
+        self.assertNotIn("sr_fl_1_colony_site", w.vars)
+        self.assertEqual(w.called("sr_fl_dispatch"), [{"N": "1", "LOC": "earth", "CODE": "1"}])
+        self.assertEqual(w.called("sr_fl_clear_at"), [])
+
+    def test_no_way_home_it_is_deleted_even_with_a_world_here(self):
+        w = self._world()
+        self._month(w, 100, home=False)
+        self._month(w, 106, home=False)
+        self.assertEqual(w.called("sr_fl_clear_at"), [{"N": "1"}])
+
+    def test_the_enemy_gone_the_mark_goes(self):
+        w = self._world()
+        self._month(w, 100)
+        self._month(w, 103, enemy=False)
+        self.assertNotIn("sr_fl_1_cf_held", w.vars)
+        self.assertIn("sr_fl_1_colony_site", w.vars)
+        # Back again: six months from then.
+        self._month(w, 104)
+        self._month(w, 109)
+        self.assertIn("sr_fl_1_colony_site", w.vars)
+        self._month(w, 110)
+        self.assertNotIn("sr_fl_1_colony_site", w.vars)
+
+    def test_the_wait_is_six_months(self):
+        values = _raw(ROOT / "common/script_values/sr_fleet_values.txt")
+        self.assertRegex(values, r"(?m)^sr_cf_ai_enemy_wait_months = \{ value = 6 \}")
+
+
+class WantsSlotRuleTest(unittest.TestCase):
+    """The AI's merge to free a slot (sr_fl_ai_free_slot) waits for a world
+    beyond the Moon its programme would launch for but for the slot: every
+    term of the eligibility but the slot's."""
+
+    def _over(self, **extra):
+        table = {"sr_colonies_full_enabled": True, "sr_earth_hostile_present": False,
+                 "sr_progress_solar_colonization_value": 1000, "sr_cf_horizon_months": 100,
+                 "is_at_war": False, **extra}
+        return _readings(table, sr_cf_targetable_=lambda n: n.endswith("_ceres"), sr_cf_departs_=True,
+                         sr_cf_goal_=1, sr_cf_cost_=1, sr_transit_months_=1, sr_cf_reach_=True)
+
+    def test_worked_cases(self):
+        self.assertTrue(World(over=self._over()).call_trigger("sr_cf_any_wants_slot"))
+        self.assertFalse(World(over=self._over(sr_progress_solar_colonization_value=0)).call_trigger(
+            "sr_cf_any_wants_slot"))
+        self.assertFalse(World(over=self._over(sr_earth_hostile_present=True)).call_trigger("sr_cf_any_wants_slot"))
+        self.assertFalse(World(over=self._over(is_at_war=True, sr_loc_ai_enemy_fleets_asteroids=1,
+                                               sr_loc_hostile_inbound_strength_asteroids=0)).call_trigger(
+            "sr_cf_any_wants_slot"))
+        # The Moon's worlds take no slot: one only there wants none.
+        over = _readings({"sr_colonies_full_enabled": True, "sr_progress_solar_colonization_value": 1000,
+                          "sr_cf_horizon_months": 100},
+                         sr_cf_targetable_=lambda n: SITE[n[len("sr_cf_targetable_"):]] in gss.LUNAR,
+                         sr_cf_departs_=True, sr_cf_goal_=1, sr_cf_cost_=1, sr_transit_months_=1, sr_cf_reach_=True)
+        self.assertFalse(World(over=over).call_trigger("sr_cf_any_wants_slot"))
+
+
+class WarGateRuleTest(unittest.TestCase):
+    """§ 5: the programme sends no colony ship to a location where a fleet of a
+    power at war with us is, or is on its way; at peace nothing is read."""
+
+    def test_worked_cases(self):
+        def clear(**t):
+            return World(over=_readings(t)).call_trigger("sr_cf_war_clear_mars")
+        self.assertTrue(clear(is_at_war=False, sr_loc_ai_enemy_fleets_mars=5))
+        self.assertTrue(clear(is_at_war=True, sr_loc_ai_enemy_fleets_mars=0, sr_loc_hostile_inbound_strength_mars=0))
+        self.assertFalse(clear(is_at_war=True, sr_loc_ai_enemy_fleets_mars=0.5, sr_loc_hostile_inbound_strength_mars=0))
+        self.assertFalse(clear(is_at_war=True, sr_loc_ai_enemy_fleets_mars=0, sr_loc_hostile_inbound_strength_mars=3))
+
+    def test_every_location_beyond_earth_has_one(self):
+        for loc in gss.LOCATIONS[1:]:
+            with self.subTest(loc=loc):
+                self.assertIn(f"sr_cf_war_clear_{loc}", Script.load().raw["trigger"])
+
+
+class CaughtCheckRuleTest(unittest.TestCase):
+    """The self-check colony_ship_caught's BROKEN line: a fleet of colony ships
+    alone that an enemy fleet would catch two months running (the caught pass
+    after each battle tick should have reached it)."""
+
+    def _check(self, w, month, exposed):
+        w.over = _readings({"te_history_month_index": month, "any_in_global_list": exposed,
+                            "sr_loc_held_mars": False})
+        return w.run("sr_cf_caught_check", N=1)
+
+    def test_two_months_exposed_is_broken(self):
+        w = World(_fleet(1, "mars", colony=1, stage=1, drive=1))
+        self._check(w, 10, True)
+        self.assertEqual(w.vars["sr_fl_1_cf_prey"], 10)
+        self._check(w, 10, True)   # the same month, a later tick: not yet
+        self.assertFalse([t for k, t in w.events if k == "log"])
+        self._check(w, 11, True)
+        self.assertTrue(any(k == "log" and "BROKEN colony_ship_caught" in t for k, t in w.events))
+
+    def test_no_longer_exposed_loses_its_mark(self):
+        w = World(_fleet(1, "mars", colony=1, stage=1, drive=1))
+        self._check(w, 10, True)
+        self._check(w, 11, False)
+        self.assertNotIn("sr_fl_1_cf_prey", w.vars)
+        self.assertFalse([t for k, t in w.events if k == "log"])
+
+    def test_the_catcher_test_is_the_pair_rule_for_an_avoid_unit(self):
+        def catcher(strength=1, stance=3, pace=1, prey_pace=1, tied=0, loc=3):
+            w = World({"sr_fl_1_loc": loc}, lvars={"sr_cf_prey_loc": 3, "sr_cf_prey_pace": prey_pace,
+                                                    "sr_cf_prey_tied": tied},
+                      over=_readings({"sr_fl_1_strength": strength, "sr_fl_1_stance_value": stance,
+                                      "sr_fl_1_pace": pace}))
+            return w.call_trigger("sr_fl_cf_catcher_at", (("N", "1"),))
+        self.assertTrue(catcher())
+        self.assertTrue(catcher(pace=2))
+        self.assertFalse(catcher(prey_pace=2))
+        self.assertTrue(catcher(prey_pace=2, tied=1))
+        self.assertFalse(catcher(stance=1))
+        self.assertFalse(catcher(strength=0.01))
+        self.assertFalse(catcher(loc=4))
+
+
+class CaughtTextTest(Texts):
+    def test_the_lines_and_the_notice(self):
+        raw = _raw(SHIP_EFFECTS)
+        self.assertIn("TE_SELF_CHECK OK colony_ship_caught", raw)
+        self.assertIn("TE_SELF_CHECK BROKEN colony_ship_caught", raw)
+        caught = _flat(_block(self.ship, "sr_cf_caught_at"))
+        # No one gains the ships, and the colony ships book no one dead.
+        self.assertNotIn("sr_pers_lost", caught.replace("sr_fl_cf_shed_military_at", ""))
+        self.assertIn("trigger_event = { id = space_race_events.92 days = 1 }", caught)
+        self.assertIn("sr_fl_clear_at = { N = $N$ }", caught)
+        self.assertIn("sr_cf_caught_check = { N = $N$ }", _flat(_block(self.ship, "sr_fl_cf_month_at")))
 
 
 if __name__ == "__main__":

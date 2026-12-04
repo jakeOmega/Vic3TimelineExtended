@@ -365,6 +365,21 @@ sr_disp_battle_dead = {
 	value = 0
 	if = { limit = { has_variable = sr_battle_dead } value = var:sr_battle_dead }
 }
+# The battle report (.101): colony ships aboard our fleets in the battle, and
+# lost (colony ships design § 3.5).
+sr_disp_battle_cf_aboard = {
+	value = 0
+	if = { limit = { has_variable = sr_battle_cf_aboard } value = var:sr_battle_cf_aboard }
+}
+sr_disp_battle_cf_lost = {
+	value = 0
+	if = { limit = { has_variable = sr_battle_cf_lost } value = var:sr_battle_cf_lost }
+}
+# The caught notice (.92): the colony ships lost.
+sr_disp_cf_notice_caught = {
+	value = 0
+	if = { limit = { has_variable = sr_cf_notice_caught } value = var:sr_cf_notice_caught }
+}
 sr_disp_occ_dead = {
 	value = 0
 	if = { limit = { has_variable = sr_occ_dead } value = var:sr_occ_dead }
