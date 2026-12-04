@@ -4091,6 +4091,23 @@ class TransferRunTest(unittest.TestCase):
         for k in ("colony_site", "cf_wait", "cf_held", "cf_prey"):
             self.assertNotIn(k, there)
 
+    def test_the_colony_row_opens_at_none(self):
+        """§ 14, the owner's choice 9: Transfer opens the colony row at 0, not at
+        half as the roles open. Half of one world's goal founds nothing, and at 0
+        a transfer taken as it opens moves only warships, so a programme fleet
+        keeps its strength and its site (its errand goes only when colony ship
+        strength moves). The structural test above follows XF_OPEN_ZERO; this
+        one runs the opening as the click does."""
+        fx = _Fx(op=1)
+        fx.fleet(1, loc=3, war=(8, 8))
+        self._colony(fx, 1, 1350, colony_site=12)
+        fx.effect("sr_fl_by_op", DO="xfer_open")
+        self.assertEqual(fx.vars["sr_det_amt_colony_strength"], 0)
+        self.assertEqual(fx.vars["sr_det_amt_war"], _fxn(4))
+        self.go(fx, 1)
+        self.assertEqual((fx.slot(1)["colony_strength"], fx.slot(1)["colony_site"], fx.slot(1)["war"]), (1350, 12, 4))
+        self.assertNotIn("colony_strength", fx.slot(2))
+
     def test_no_phantom_role_is_left_behind(self):
         """Review I-1: 3 of 7 warships out, then the 4 shown into another fleet.
         Each amount moves exactly, so nothing of 1e-5 stays to cost the fleet its
