@@ -516,7 +516,7 @@ class DockTest(unittest.TestCase):
                 self.assertNotIn("holds while the fleet is in flight", text)
                 self.assertNotIn("uses none, however long", " ".join(text.split()))
         self.assertIn("a month of supply for each month in flight", texts["concept"])
-        self.assertIn("each month the fleet spends in flight or at a location with no dock", texts["supply hover"])
+        self.assertIn("Supply falls by one each month in flight or at a location with no dock", texts["supply hover"])
         self.assertIn("A fleet in flight uses a month of supply each month", " ".join(guide.split()))
         # The figures in the texts are the script's.
         values = _read(os.path.join(REPO, "common", "script_values", "sr_fleet_values.txt"))

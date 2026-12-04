@@ -1902,8 +1902,8 @@ values (`floor = yes` inside an `add = { }` block) is already used in `extra_scr
    longer than the supply, Mars's (35) white. Send it to the Belt: its Supply gauge counts down each month in
    flight, reaches 0 after 12 months, and the fleet then loses 5% of its strength a month until it lands. Add
    tenders to a quarter of its strength: its supply reads 30, the Belt's weeks turn white, and the Supply
-   hover reads "ships with the fewest months of supply carry 12", "tenders make up 25%", "multiply those
-   months by 2.5, to 30". A fleet of tenders alone reads 84. A fleet at a location with no dock with 1 month
+   hover reads "Without tenders, this fleet carries 12 months", "tenders make up 25%", "multiply that by
+   2.5, to 30". A fleet of tenders alone reads 84 (its hover reads 84 months without tenders, a known oddity). A fleet at a location with no dock with 1 month
    left loses nothing that month and 5% the next.
 5. **The AI and supply.** An AI power at war with fleets (`te_debug_space_race.6` option a lists them):
    its new hulls come in the mix 3 warships, 1 siege, 1 carrier, 2 tenders. Over a few years of war, no AI
