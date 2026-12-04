@@ -7915,6 +7915,17 @@ irr_union_forbidden_modifier = {
 	country_authority_mult = 0.05
 }
 
+# A subject's overlord forbade it to cede a state a kindred country demanded
+# (irredentism.14.b). Put on the subject, decaying over five years: the
+# overlord answered for it in its own foreign affairs, and the people who
+# wanted to join their kin resent it. The figure is the colonial empire's
+# mildest pressure (its Strained band, below), since the state stays and only
+# a hope is denied. Scale: see the COLONIAL EMPIRE note below. Owner-tunable.
+irr_cession_forbidden_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_liberty_desire_add = 0.05
+}
+
 # ============================================================================
 # COLONIAL EMPIRE -- subject-side LD pressure modifiers
 # ----------------------------------------------------------------------------
@@ -7944,6 +7955,14 @@ colonial_overlord_crumbling_subject_ld_modifier = {
 colonial_overlord_collapsing_subject_ld_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_liberty_desire_add = 0.30
+}
+
+# A player's AI subject asked its overlord to let a colony go, and the overlord
+# forbade it (decol_overlord_forbid, decolonization_events.405.b, 2026-12-04).
+# Added decaying over normal_modifier_time (five years): +10 at first.
+decol_release_forbidden_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_liberty_desire_add = 0.10
 }
 
 # Failure aftershock: applied on JE-fail (bar hits 0). Non-decaying, very-long

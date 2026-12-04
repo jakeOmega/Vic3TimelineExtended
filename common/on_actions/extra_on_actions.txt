@@ -2445,13 +2445,17 @@ decolonization_events_on_action = {
 				# are severely unaccepted declares (decolonization_events.70); twice
 				# as likely below 20. Two years between declarations
 				# (decol_iw_next_declaration), ten for a territory that declared or
-				# was reconquered (decol_declared).
+				# was reconquered (decol_declared). Not while a player's subject's
+				# request to let a colony go is with its overlord
+				# (decol_overlord_asked, .405): allowed, it could release the
+				# territory the declaration is about.
 				20 = {
 					trigger = {
 						has_journal_entry = je_colonial_empire
 						decol_iw_bar_below_40 = yes
 						NOT = { has_variable = decol_iw_next_declaration }
 						colonial_empire_no_offer_pending = yes
+						NOT = { has_variable = decol_overlord_asked }
 						any_scope_state = { decol_iw_can_declare = yes }
 					}
 					modifier = {
