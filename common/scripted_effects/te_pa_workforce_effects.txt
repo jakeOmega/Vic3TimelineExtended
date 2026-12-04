@@ -797,7 +797,8 @@ te_pa_wf_ai_quarter = {
 # paid, and its company town.
 te_pa_workforce_firm_quarter = {
 	te_pa_arb_pay = yes
-	te_pa_town_quarter = yes
+	# Step 2 of the holding requests: the town's quarter runs once a record (te_pa_rec_effects.txt).
+	te_pa_rec_quarter = { H = town }
 }
 
 # Country scope, te_pa_teardown (the rule switched off). The labor actions' and bloodshed's interest-group modifiers
