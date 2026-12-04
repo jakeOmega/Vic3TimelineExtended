@@ -10,6 +10,7 @@ A machine that has `paths.local.json` (written by `scripts/setup.py`), or has
 the variables set already, is left alone. `python3 -m unittest` does not read
 this file: set the variables yourself there, or use `scripts/preflight.py`.
 """
+import functools
 import os
 
 import pytest
@@ -25,6 +26,195 @@ _DUMMY_ENV = {
 if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paths.local.json")):
     for _key, _value in _DUMMY_ENV.items():
         os.environ.setdefault(_key, _value)
+
+
+# --- a test class's, and a test file's, state goes when its last test is done -----------------------------------------
+#
+# Every worker imports every test module at collection and keeps it in sys.modules to the end, so whatever a
+# `setUpClass` stores on `cls` (a 37 MB `_all_loc()` dict, a GUI file's text, a parse) and whatever a file builds once
+# into a module global (`_DATA = None` filled on first use, an `lru_cache`) lived as long as the worker. A file with
+# eight classes that each load the loc kept 580 MB; on 2026-12-03 workers reached about 4 GB each, so CI's runner
+# (4 CPUs, 16 GB) shut down mid-suite on Python 3.11 and the cloud container's OOM killer took workers. Here, once a
+# class's last test is done (its tearDownClass has run), its attributes go back to what they were before its first
+# test, and once a file's last test is done (its tearDownModule has run), so do its module's globals, and the
+# `lru_cache`s it defines are cleared. What a test file builds at import, every worker keeps.
+
+_BEFORE: dict = {}      # a test class or module -> its __dict__ before its first test
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtest_setup(item):
+    for owner in (getattr(item, "module", None), getattr(item, "cls", None)):
+        if owner is not None and owner not in _BEFORE:
+            _BEFORE[owner] = dict(vars(owner))
+
+
+def _restore(owner):
+    """Undo what was set on `owner` since its first test: an added name is deleted, a rebound one gets its old value
+    back. A value changed in place (a list that setUpClass fills) is left as it is."""
+    before = _BEFORE.pop(owner, None)
+    if before is None:
+        return
+    for name, value in list(vars(owner).items()):
+        if name not in before:
+            delattr(owner, name)
+        elif before[name] is not value:
+            setattr(owner, name, before[name])
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_teardown(item, nextitem):
+    """After the teardown that leaves a class or a module (pytest finalizes that node, and with it tearDownClass or
+    tearDownModule, when the next test is outside it or there is none), put its state back."""
+    try:
+        return (yield)
+    finally:
+        cls = getattr(item, "cls", None)
+        if cls is not None and (nextitem is None or nextitem.parent is not item.parent):
+            _restore(cls)
+        module = getattr(item, "module", None)
+        if module is not None and (nextitem is None or getattr(nextitem, "module", None) is not module):
+            _restore(module)
+            for value in list(vars(module).values()):
+                if isinstance(value, functools._lru_cache_wrapper) and value.__module__ == module.__name__:
+                    value.cache_clear()
+
+
+# --- a passed subtest is counted, not kept ----------------------------------------------------------------------------
+#
+# pytest 9 reports each unittest subTest, and the terminal reporter keeps every report to the end of the run, in each
+# xdist worker and again in the controller: about 3.4 KB a report, and the suite makes about 850,000 (291,000 in
+# test_journal_map_scales.py alone), so the controller reached about 3 GB. The summary only counts a passed subtest,
+# so once every hook has seen one (xdist has sent it on), its entry becomes one shared stand-in.
+
+class _PassedSubtest:
+    """What the terminal reporter keeps of a passed subtest: something to count. With no `count_towards_summary` it
+    counts, and with no `duration` --durations leaves it out (a unittest subtest's is 0)."""
+    __slots__ = ()
+    passed, failed, skipped = True, False, False
+    outcome, when = "passed", "call"
+
+
+_PASSED_SUBTEST = _PassedSubtest()
+_PLUGIN_MANAGERS = []   # the running session's, where the terminal reporter is found
+
+
+def pytest_configure(config):
+    _PLUGIN_MANAGERS.append(config.pluginmanager)
+    if config.getoption("file_durations", 0) and not hasattr(config, "workerinput"):
+        config.pluginmanager.register(_FileDurations(config.getoption("file_durations")), "te_file_durations")
+
+
+def pytest_unconfigure(config):
+    if config.pluginmanager in _PLUGIN_MANAGERS:
+        _PLUGIN_MANAGERS.remove(config.pluginmanager)
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_logreport(report):
+    try:
+        return (yield)
+    finally:
+        if report.passed and report.when == "call" and type(report).__name__ == "SubtestReport":
+            reporter = _PLUGIN_MANAGERS[-1].get_plugin("terminalreporter") if _PLUGIN_MANAGERS else None
+            for kept in getattr(reporter, "stats", {}).values():
+                if kept and kept[-1] is report:
+                    kept[-1] = _PASSED_SUBTEST
+                    break
+
+
+# --- a passed unittest subtest is counted, never reported -------------------------------------------------------------
+#
+# Even kept as a stand-in, each passed subtest's report was made: pytest builds a full TestReport for it, an xdist
+# worker serializes it and sends it to the controller, and the controller runs every reporting hook on it and prints a
+# `u`. On 2026-12-04, test_journal_map_scales.py (291,000 subtests) took 44 s of CPU alone with no report made for a
+# passed subtest and 69 s with them; under xdist (-n 1, worker and controller together) 45 s against 166 s, and 49 s of
+# wall clock against 125 s. The suite makes about 825,000. So a passed unittest subtest makes no report: each process
+# counts them, a worker sends its count when it finishes, and the controller adds that many stand-ins to what the
+# terminal reporter counts, so the summary's "N subtests passed" is what it was. A failed or skipped subtest is
+# reported and shown whole, as before. pytest's own `subtests` fixture is untouched (the suite is unittest classes).
+# This reaches into pytest's unittest support (`TestCaseFunction.addSubTest`); if that goes, every subtest is
+# reported again, and test_conftest.py fails.
+
+_PASSED_UNREPORTED = [0]    # passed unittest subtests in this process, and in the controller its workers' too
+
+try:
+    from _pytest.unittest import TestCaseFunction as _TestCaseFunction
+except ImportError:
+    _TestCaseFunction = None
+
+if getattr(_TestCaseFunction, "addSubTest", None) is not None:
+    _report_subtest = _TestCaseFunction.addSubTest
+
+    def _add_subtest(self, test_case, test, exc_info):
+        if exc_info is None:
+            _PASSED_UNREPORTED[0] += 1
+            return
+        _report_subtest(self, test_case, test, exc_info)
+
+    _TestCaseFunction.addSubTest = _add_subtest
+
+
+def pytest_sessionstart(session):
+    _PASSED_UNREPORTED[0] = 0
+
+
+@pytest.hookimpl(optionalhook=True)
+def pytest_testnodedown(node, error):
+    """xdist, in the controller: a worker's count arrives with its last message."""
+    _PASSED_UNREPORTED[0] += (getattr(node, "workeroutput", None) or {}).get("te_passed_subtests", 0)
+
+
+def pytest_sessionfinish(session):
+    """A worker sends its count; the controller (or a run without xdist) hands the terminal reporter as many stand-ins,
+    in the category pytest would have counted them under (none at subtest verbosity 0: then pytest leaves passed
+    subtests out of the summary). Runs inside the terminal reporter's own sessionfinish, before it prints the summary."""
+    config = session.config
+    if hasattr(config, "workeroutput"):
+        config.workeroutput["te_passed_subtests"] = _PASSED_UNREPORTED[0]
+        return
+    reporter = config.pluginmanager.get_plugin("terminalreporter")
+    level = getattr(pytest.Config, "VERBOSITY_SUBTESTS", None)
+    if reporter is None or not _PASSED_UNREPORTED[0] or (level and config.get_verbosity(level) == 0):
+        return
+    reporter.stats.setdefault("subtests passed", []).extend([_PASSED_SUBTEST] * _PASSED_UNREPORTED[0])
+
+
+# --- the slowest files ------------------------------------------------------------------------------------------------
+#
+# --durations lists tests, but a file is what CI's --dist loadfile hands a worker, and what scripts/preflight.py's
+# daily tier (DAILY_TESTS) moves. --file-durations N lists the N files that took longest: each test's setup, call and
+# teardown summed per file (a subtest's time is inside its test's call). Reports reach the controller from every
+# worker, so the list is the whole run's. Module import, at collection, is not counted.
+
+def pytest_addoption(parser):
+    parser.addoption("--file-durations", type=int, default=0, metavar="N",
+                     help="List the N slowest test files: setup, call and teardown summed per file.")
+
+
+class _FileDurations:
+    def __init__(self, shown):
+        self.shown = shown
+        self.seconds = {}
+        self.tests = {}
+
+    def pytest_runtest_logreport(self, report):
+        if type(report).__name__ == "SubtestReport":
+            return
+        path = report.nodeid.split("::", 1)[0]
+        self.seconds[path] = self.seconds.get(path, 0.0) + getattr(report, "duration", 0.0)
+        if report.when == "call":
+            self.tests[path] = self.tests.get(path, 0) + 1
+
+    def pytest_terminal_summary(self, terminalreporter):
+        if not self.seconds:
+            return
+        ranked = sorted(self.seconds.items(), key=lambda kv: -kv[1])
+        total = sum(self.seconds.values())
+        terminalreporter.write_sep("=", f"slowest {min(self.shown, len(ranked))} files (of {len(ranked)}, "
+                                        f"{total:.0f} s in all)")
+        for path, seconds in ranked[:self.shown]:
+            terminalreporter.write_line(f"{seconds:8.1f}s {seconds / total:5.1%}  {path} ({self.tests.get(path, 0)} tests)")
 
 
 @pytest.fixture(autouse=True)

@@ -103,6 +103,90 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(len([ln for ln in tail[100:] if ln.startswith("FAILED")]), preflight.TEST_FAILURES_SHOWN)
         self.assertIn("and 60 more", tail[-1])
 
+    def pytest_argv(self, run, listed="test_a.py\ntest_b.py\ntest_x.py\n"):
+        """check_tests's pytest argv under `run`, with these test files in the repo."""
+        with mock.patch.object(preflight, "git", side_effect=lambda *a: listed if a[0] == "ls-files" and "--others" not in a else ""), \
+                mock.patch.object(preflight, "sh", side_effect=lambda c, argv: preflight.Result(True, argv)), \
+                mock.patch("builtins.print"):
+            result = preflight.check_tests(run)
+        return result.output if not result.skipped else result.skipped
+
+    def test_the_daily_tier_waits_unless_the_diff_touches_what_it_reads(self):
+        daily = (preflight.Daily("test_a.py", "slow", ("scripts/generators/gen_a*.py",)),
+                 preflight.Daily("test_b.py::T::test_slow", "slow", ("common/b/*",)),
+                 preflight.Daily("test_x.py::Repo", "slow", ("common/x/*",)))
+
+        def run(diff, daily_flag=False):
+            run = preflight.Ctx(env={}, ci=False, changed=None, daily=daily_flag, diff=diff)
+            with mock.patch.object(preflight, "DAILY_TESTS", daily):
+                argv = self.pytest_argv(run)
+            return [a for a in argv if a.startswith(("test_", "--deselect"))]
+
+        left_out = ["--deselect=test_b.py::T::test_slow", "--deselect=test_x.py::Repo::", "test_b.py", "test_x.py"]
+        self.assertEqual(run(["events/x.txt"]), left_out)
+        self.assertEqual(run([]), left_out)
+        everything = ["test_a.py", "test_b.py", "test_x.py"]
+        self.assertEqual(run(["events/x.txt"], daily_flag=True), everything)
+        self.assertEqual(run(None), everything, "no merge base: the daily tier runs too")
+        # what it reads, its own file, and the module it is named for
+        self.assertEqual(run(["scripts/generators/gen_a_tool.py"])[:1], ["--deselect=test_b.py::T::test_slow"])
+        self.assertIn("test_a.py", run(["scripts/generators/gen_a_tool.py"]))
+        self.assertIn("test_a.py", run(["test_a.py"]))
+        self.assertIn("test_a.py", run(["scripts/a.py"]))
+        self.assertNotIn("--deselect=test_b.py::T::test_slow", run(["common/b/x.txt"]))
+
+    def test_the_parts_split_every_file_once_in_about_equal_time(self):
+        files = [f"test_{n:03}.py" for n in range(301)]
+        weights = {"test_007.py": 120.0, "test_100.py": 90.0, "test_200.py": 60.0}
+        with mock.patch.object(preflight, "SHARD_WEIGHTS", weights):
+            parts = preflight.shard_files(files, 2)
+            self.assertEqual(preflight.shard_files(list(reversed(files)), 2), parts, "order does not matter")
+            loads = [sum(weights.get(f, preflight.SHARD_DEFAULT_SECONDS) for f in part) for part in parts]
+        self.assertEqual(sorted(parts[0] + parts[1]), files)
+        self.assertLessEqual(abs(loads[0] - loads[1]), 120.0 + preflight.SHARD_DEFAULT_SECONDS)
+        self.assertEqual(preflight.shard_files(files, 1), [files])
+
+    def test_shard_takes_its_part_after_the_daily_tier(self):
+        run = preflight.Ctx(env={}, ci=False, changed=None, diff=[], shard=(2, 2))
+        daily = (preflight.Daily("test_a.py", "slow"),)
+        with mock.patch.object(preflight, "DAILY_TESTS", daily):
+            argv = self.pytest_argv(run, listed="test_a.py\ntest_b.py\ntest_c.py\n")
+        self.assertEqual([a for a in argv if a.startswith("test_")], preflight.shard_files(["test_b.py", "test_c.py"], 2)[1])
+        self.assertEqual(preflight.parse_shard("2/3"), (2, 3))
+        self.assertIsNone(preflight.parse_shard(""))
+        for bad in ("0/2", "3/2", "two"):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                preflight.parse_shard(bad)
+
+    def test_ci_lists_the_slowest_files(self):
+        run = preflight.Ctx(env={}, ci=True, changed=None, daily=True)
+        argv = self.pytest_argv(run)
+        self.assertIn("--file-durations=40", argv)
+        self.assertIn("--durations=25", argv)
+
+    def test_daily_entries_name_tests_that_exist(self):
+        """A stale entry would leave nothing out (--deselect ignores an unknown id) and read as a moved test."""
+        seen = set()
+        for entry in preflight.DAILY_TESTS:
+            self.assertNotIn(entry.test, seen, "listed twice")
+            seen.add(entry.test)
+            self.assertTrue(entry.why.strip(), entry.test)
+            path = os.path.join(ROOT, entry.file)
+            self.assertTrue(os.path.isfile(path), f"{entry.file}: no such test file")
+            if "::" in entry.test:
+                self.assertNotIn(entry.file, seen, f"{entry.test}: its whole file is listed already")
+                cls, *name = entry.test.split("::")[1:]
+                with open(path, encoding="utf-8") as fh:
+                    source = fh.read()
+                self.assertRegex(source, rf"(?m)^class {cls}\(", entry.test)
+                if name:
+                    self.assertRegex(source, rf"(?m)^    def {name[0]}\(", entry.test)
+                    # --deselect takes a prefix: test_y would take test_y_two too
+                    self.assertNotRegex(source, rf"(?m)^    def {name[0]}\w", f"{entry.test} is the prefix of another")
+            for glob in entry.reads:
+                self.assertTrue(preflight.git("ls-files", glob).strip() or os.path.exists(os.path.join(ROOT, glob)),
+                                f"{entry.test}: {glob} matches no tracked file")
+
     def test_script_change_runs_the_audits(self):
         ids = [c.id for c in preflight.select(args(), ["events/banking_events.txt"])]
         self.assertIn("audits", ids)
@@ -142,6 +226,49 @@ class Py311Tests(unittest.TestCase):
     def test_repo_is_clean(self):
         result = preflight.check_py311_fstrings(ctx())
         self.assertTrue(result.ok, result.output)
+
+
+@unittest.skipIf(sys.version_info[:2] == (3, 11), "on 3.11 the compile check is the 3.11 one")
+class Compile311Tests(unittest.TestCase):
+    """A pull request's CI runs 3.12 alone, so the checks job byte-compiles with python3.11 too."""
+
+    def run_check(self, files, which, ci=False):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, source in files.items():
+                with open(os.path.join(tmp, name), "w", encoding="utf-8") as fh:
+                    fh.write(source)
+            listed = "".join(f"{name}\n" for name in files) + "left_out_by_the_sparse_checkout.py\n"
+            context = preflight.Ctx(env=dict(os.environ), ci=ci, changed=None)
+            with mock.patch.object(preflight, "REPO_ROOT", tmp), \
+                    mock.patch.object(preflight, "git", return_value=listed), \
+                    mock.patch.object(preflight.shutil, "which", return_value=which):
+                result = preflight.check_compile_311(context)
+            left = sorted(os.listdir(tmp))
+        return result, left
+
+    def test_it_compiles_the_tracked_files_and_names_one_that_fails(self):
+        # This interpreter stands in for python3.11: what is checked is that every file on disk is compiled.
+        good = {"good.py": "x = 1\n"}
+        result, left = self.run_check(good, sys.executable)
+        self.assertTrue(result.ok, result.output)
+        self.assertEqual(left, ["good.py"], "no byte-code beside the files")
+        result, _ = self.run_check({**good, "bad.py": "def f(:\n"}, sys.executable)
+        self.assertFalse(result.ok)
+        self.assertIn("bad.py", result.output)
+
+    def test_no_python3_11_skips_here_and_fails_in_ci(self):
+        result, _ = self.run_check({"good.py": "x = 1\n"}, None)
+        self.assertTrue(result.ok)
+        self.assertIn("py311", result.skipped)
+        result, _ = self.run_check({"good.py": "x = 1\n"}, None, ci=True)
+        self.assertFalse(result.ok)
+
+    def test_the_checks_job_sets_up_3_11_beside_its_python(self):
+        with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as fh:
+            workflow = fh.read()
+        checks = workflow[workflow.index("\n  checks:"):workflow.index("\n  tests:")]
+        self.assertRegex(checks, r"python-version: '3\.11'")
+        self.assertIn("--only python", checks)
 
 
 class LineEndingTests(unittest.TestCase):

@@ -36,7 +36,9 @@ JE_FILE = ROOT / "common/journal_entries/te_culture_merges_generated.txt"
 GEN_LOC = ROOT / "localization/english/te_culture_merges_generated_l_english.yml"
 VALUES = ROOT / "common/script_values/te_culture_merge_values.txt"
 
-# The owner's rulings, 2026-11-09 (the schooling gates loosened 2026-11-23): which merge reads which gate, and which optional cultures carry one of their own.
+# The owner's rulings, 2026-11-09 (the schooling gates loosened 2026-11-23; the independence gates dropped 2026-12-04:
+# "I don't think cultural merges should gate on being a subject/independent"): which merge reads which gate, and which
+# optional cultures carry one of their own.
 EXPECTED_MERGE_GATES = {
     "german": "te_cm_gate_formed_germany",
     "italian": "te_cm_gate_formed_italy",
@@ -53,10 +55,8 @@ EXPECTED_MERGE_GATES = {
     "anglophone": "te_cm_gate_slavery_banned",
     "french": "te_cm_gate_schooling",
     "chinese": "te_cm_gate_schooling",
-    "filipino": "te_cm_gate_independent",
-    "hindustani": "te_cm_gate_independent",
-    "arab": "te_cm_gate_independent_schooling",
-    "east_african": "te_cm_gate_independent_schooling",
+    "arab": "te_cm_gate_schooling",
+    "east_african": "te_cm_gate_schooling",
 }
 EXPECTED_PART_GATES = {
     ("american", "afro_american"): "te_cm_gate_slavery_banned",
@@ -205,14 +205,25 @@ class TriggerFileTest(unittest.TestCase):
         self.assertFalse(gate("te_cm_gate_meiji", Country("JAP", entries=["je_meiji_restoration"])))
         self.assertTrue(gate("te_cm_gate_meiji", Country("JAP")))
 
-    def test_formation_and_independence_gates(self):
+    def test_formation_gates(self):
         self.assertTrue(gate("te_cm_gate_formed_germany", Country("GER")))
         self.assertTrue(gate("te_cm_gate_formed_germany", Country("HRE")))
         self.assertFalse(gate("te_cm_gate_formed_germany", Country("PRU")))
         self.assertTrue(gate("te_cm_gate_formed_indonesia", Country("NUS")))
         self.assertTrue(gate("te_cm_gate_formed_andes", Country("FND")))
-        self.assertFalse(gate("te_cm_gate_independent", Country("PHI", subject=True)))
-        self.assertTrue(gate("te_cm_gate_independent", Country("PHI")))
+
+    def test_no_gate_reads_whether_the_country_is_a_subject(self):
+        # Owner, 2026-12-04: "I don't think cultural merges should gate on being a subject/independent". A gate
+        # that holds for an independent country holds for the same country as a subject.
+        text = GATES.read_text(encoding="utf-8-sig")
+        code = "\n".join(line.split("#", 1)[0] for line in text.splitlines())
+        self.assertNotRegex(code, r"\b(is_subject|is_subject_of|is_independent\w*|overlord\w*|top_overlord)\b")
+        for node in gate_definitions():
+            for laws in ([], ["law_public_schools"], ["law_slavery_banned"]):
+                free, subject = Country("PHI", laws=laws), Country("PHI", laws=laws, subject=True)
+                self.assertEqual(gate(node.key, free), gate(node.key, subject), (node.key, laws))
+        for key in ("hindustani", "filipino"):
+            self.assertIsNone(cfg.merge_by_key(key).gate, key)
 
     def test_the_schooling_gate_is_public_schools_or_literacy_under_any_school_law(self):
         # Owner, 2026-11-23: State Religion disallows Public Schools, so a theocracy's Religious Schools must have a
@@ -228,11 +239,9 @@ class TriggerFileTest(unittest.TestCase):
         ]
         for laws, literacy, expect in cases:
             self.assertEqual(gate("te_cm_gate_schooling", Country("CHI", laws=laws, literacy=literacy)), expect, (laws, literacy))
-        for name in ("te_cm_gate_schooling", "te_cm_gate_independent_schooling"):
-            self.assertFalse(gate(name, Country("EGY")), name)
-            self.assertTrue(gate(name, Country("EGY", laws=["law_public_schools"])), name)
-            self.assertTrue(gate(name, Country("EGY", laws=["law_religious_schools"], literacy=bar)), name)
-        self.assertFalse(gate("te_cm_gate_independent_schooling", Country("EGY", laws=["law_public_schools"], subject=True)))
+        self.assertFalse(gate("te_cm_gate_schooling", Country("EGY")))
+        self.assertTrue(gate("te_cm_gate_schooling", Country("EGY", laws=["law_public_schools"])))
+        self.assertTrue(gate("te_cm_gate_schooling", Country("EGY", laws=["law_religious_schools"], literacy=bar)))
         self.assertTrue(gate("te_cm_gate_schooling", Country("EGY", laws=["law_public_schools"], subject=True)))
 
     def test_every_literacy_read_is_at_least_a_script_value(self):

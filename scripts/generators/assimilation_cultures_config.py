@@ -16,10 +16,12 @@ The roster is the single source, a line a language:
 * ``merge_languages``: the five languages the tier-2 culture merges mint (``language_cm_latin`` ...), read
   from the merge plan, never typed in.
 
-Every other field is derived. A hybrid takes its name lists and religion from its language's
+Every other field is derived. A hybrid takes its name lists, religion and graphics from its language's
 ``names_from`` (the language's largest culture by 1836 population, or for a merge language the merge's
-result) and its ethnicities and graphics from its group's ``looks_from`` (the group's largest 1836 culture
-with one plain ethnicity). Its name is spliced from vanilla's names for the language and the group, or the
+result) and its ethnicities from its group's ``looks_from`` (the group's largest 1836 culture with one plain
+ethnicity). Graphics follow the host's language since 2026-12-04 (owner: hybrids should dress like the culture
+they assimilated into); in vanilla 1.15 that key picks the map's unit models and route vehicles, while a
+portrait's clothes follow the culture's heritage group (docs/systems/mod_systems/assimilation_cultures.md). Its name is spliced from vanilla's names for the language and the group, or the
 row's ``word`` where vanilla's is a linguist's ("Oghuz European" reads "Turkic European").
 
 The hybrids' heritage is one diaspora trait for each group, minted in vanilla's group
@@ -41,7 +43,7 @@ import culture_merges_config as cm_cfg
 @dataclass(frozen=True)
 class Language:
     key: str                 # trait key less "language_": "anglophone", "cm_latin"
-    names_from: str          # culture whose name lists and religion the hybrids take
+    names_from: str          # culture whose name lists, religion and graphics the hybrids take
     word: str | None = None  # the hybrids' word for the language where vanilla's sounds bad
 
 
@@ -49,7 +51,7 @@ class Language:
 class Group:
     key: str                 # group key less "heritage_group_": "african"
     heritage: str            # the heritage trait its hybrids carry
-    looks_from: str          # culture whose ethnicities and graphics they take
+    looks_from: str          # culture whose ethnicities they take
     word: str | None = None
 
 

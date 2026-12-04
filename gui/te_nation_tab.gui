@@ -629,7 +629,8 @@ types te_nation_widget_types
 	### ----------------------------------------------------------------------
 	### GDP BY GOOD: the state panel's GDP hover, summed over the country's
 	### states (te_gdpg_effects.txt): what a week's output of each good is
-	### worth, largest first, the first ten open and the rest under Show All
+	### worth, largest first, under the total (gross output) and a week of
+	### GDP, the first ten open and the rest under Show All
 	### (the client-side flag te_nation_gdpg_all_open). Each row's part sits in
 	### a fixedgridbox, so rows out of view cost nothing (gotcha #54). Counted
 	### monthly for players' countries only, so another country's National
@@ -661,6 +662,13 @@ types te_nation_widget_types
 				te_nation_row = {
 					text = "te_nation_gdpg_total_row"
 					tooltip = "te_nation_gdpg_total_row_tt"
+				}
+				### A week of the engine's GDP, read at the same count: the goods'
+				### total is gross output, about three times as large in a
+				### late game (te_gdpg_effects.txt's header says why).
+				te_nation_row = {
+					text = "te_nation_gdpg_gdp_row"
+					tooltip = "te_nation_gdpg_gdp_row_tt"
 				}
 				fixedgridbox = {
 					addcolumn = 480

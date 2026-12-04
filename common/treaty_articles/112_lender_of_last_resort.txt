@@ -368,5 +368,14 @@ lender_of_last_resort = {
 				}
 			}
 		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the guarantor (source) commits to the rescue.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
 	}
 }

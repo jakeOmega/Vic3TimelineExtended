@@ -1,6 +1,6 @@
 """Find named-scope reads in a treaty-article block that does not bind them.
 
-Two checks over `common/treaty_articles/`. Both are engine-silent at load: the
+Three checks over `common/treaty_articles/`. All are engine-silent at load: the
 read fails only when someone drafts the article, and then the trigger is just
 false (`Undefined event target`, `Invalid right side during comparison`).
 
@@ -27,6 +27,14 @@ false (`Undefined event target`, `Invalid right side during comparison`).
    Extensive Modernization Aid read `scope:other_country` in `can_ratify` for
    five months (#1025); the requirement could never be met.
 
+3. `scope:treaty` in the AI's `inherent_accept_score`. Vanilla's
+   treaty_articles.md: "There is no `scope:treaty` here, and there is no way to
+   reach it"; the treaty, its binding period included, is read in
+   `contextual_accept_score`. The mod's money transfer once scaled its
+   inherent score by the binding period, which never applied. Like check 1,
+   this takes no suppression. The AI's `contextual_accept_score` binds
+   `scope:treaty`, `scope:article` and the party scopes, and is not checked.
+
    Vanilla's own articles agree with the table wherever they read a party
    scope, and `test_treaty_evaluation_scope_audit.py` keeps it so. That can
    only disprove an entry (vanilla reads a scope the table calls unbound),
@@ -43,7 +51,8 @@ What check 2 leaves alone, on purpose:
   article reads them there and the docs do not say they are unset.
 * Every other block: `can_withdraw`, the input valid triggers,
   the `on_*` hooks, `non_fulfillment`, `wargoal`, and the `ai` fields other
-  than `evaluation_chance`. The evidence there is thin or contradicts the
+  than `evaluation_chance` (and check 3's one scope in
+  `inherent_accept_score`). The evidence there is thin or contradicts the
   docs: vanilla reads `scope:target_country` bare in two `on_break` hooks, and
   `scope:other_country` in a mutual `inherent_accept_score`.
 * A party scope the block saves itself (`save_scope_as` /
@@ -53,8 +62,8 @@ What check 2 leaves alone, on purpose:
 * An article with no `kind` of its own (an `INJECT:` into a vanilla article):
   only what both kinds leave unbound is flagged.
 
-Both checks cover direct reads, including quoted script-value expressions.
-Neither expands a scripted trigger or value the block calls, so review what
+All three checks cover direct reads, including quoted script-value expressions.
+None expands a scripted trigger or value the block calls, so review what
 those read too. Suppress an intended read of check 2 with a trailing
 `# REVIEWED YYYY-MM-DD (treaty_scope): rationale` on the flagged line.
 """
@@ -79,6 +88,13 @@ _KIND = re.compile(r'"?([^\s{}"]*)')
 CHECK = "treaty_scope"
 
 EVALUATION_CHANCE = "ai.evaluation_chance"
+INHERENT_ACCEPT_SCORE = "ai.inherent_accept_score"
+# The AI fields the scan reads, by their key inside `ai`.
+_AI_BLOCKS = {"evaluation_chance": EVALUATION_CHANCE, "inherent_accept_score": INHERENT_ACCEPT_SCORE}
+# Check 3: the scopes `inherent_accept_score` never binds.
+_INHERENT_UNBOUND = frozenset({"treaty"})
+# The checks that take no suppression.
+_NO_SUPPRESSION = frozenset({EVALUATION_CHANCE, INHERENT_ACCEPT_SCORE})
 
 _PROSPECT_UNBOUND = frozenset({"source_country", "target_country", "first_country", "second_country"})
 _RATIFY_UNBOUND = {
@@ -121,6 +137,9 @@ class Flag:
     def message(self) -> str:
         if self.block == EVALUATION_CHANCE:
             return f"{self.scope} in root-only evaluation_chance"
+        if self.block == INHERENT_ACCEPT_SCORE:
+            return (f"{self.scope} in inherent_accept_score, which has no treaty: "
+                    f"read it in contextual_accept_score")
         if self.block in ("visible", "possible"):
             return f"{self.scope} in {self.block}, which binds only {_BINDS[self.block]}"
         if self.kind in _RATIFY_UNBOUND:
@@ -165,9 +184,10 @@ def scan_text(text: str, rel_path: str) -> list[Flag]:
         for block, line, scope, saved in pending:
             if block != EVALUATION_CHANCE:
                 name = scope.split(":", 1)[1].lower()
-                if name in saved or name not in _unbound(block, kind):
+                unbound = _INHERENT_UNBOUND if block == INHERENT_ACCEPT_SCORE else _unbound(block, kind)
+                if name in saved or name not in unbound:
                     continue
-            exemption = None if block == EVALUATION_CHANCE else parse_reviewed(comments.get(line), (CHECK,))
+            exemption = None if block in _NO_SUPPRESSION else parse_reviewed(comments.get(line), (CHECK,))
             flags.append(Flag(rel_path, line, stack[0] if stack else "?", scope, block,
                               kind if block in _RATIFY_BLOCKS else None,
                               exemption))
@@ -176,8 +196,8 @@ def scan_text(text: str, rel_path: str) -> list[Flag]:
     for token in _TOKEN.finditer(clean):
         if token.group("close"):
             block = None
-            if len(stack) == 3 and stack[1:] == ["ai", "evaluation_chance"]:
-                block = EVALUATION_CHANCE
+            if len(stack) == 3 and stack[1] == "ai" and stack[2] in _AI_BLOCKS:
+                block = _AI_BLOCKS[stack[2]]
             elif len(stack) == 2 and stack[1] in UNBOUND:
                 block = stack[1]
             if block:
@@ -191,7 +211,7 @@ def scan_text(text: str, rel_path: str) -> list[Flag]:
                 stack.pop()
         elif token.group("open"):
             key = token.group("key")
-            if ((len(stack) == 2 and stack[1] == "ai" and key == "evaluation_chance")
+            if ((len(stack) == 2 and stack[1] == "ai" and key in _AI_BLOCKS)
                     or (len(stack) == 1 and key in UNBOUND)):
                 block_start = token.end()
             stack.append(key)

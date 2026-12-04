@@ -152,7 +152,7 @@ journal entry open, except that Afro-American in American joins once the start
 has waited its 20 years. A core culture's wait also
 holds the merge's start, for at most 20 years. The last column also gives each
 merge's own condition: a nation formed counts for good once you have formed it;
-a law or independence must keep holding, or the merge pauses.
+a law or literacy must keep holding, or the merge pauses.
 
 | Merge | Core cultures | Optional cultures | Tier | Waits and requirements |
 |---|---|---|---|---|
@@ -175,19 +175,19 @@ a law or independence must keep holding, or the merge pauses.
 | Gran Colombian | Colombian, Venezuelan, Ecuadorian | none | 1 | Gran Colombia formed |
 | Han (existing) | Han, Yue, Min, Hakka | none | 1 | Public Schools or 60% literacy |
 | Japanese (existing) | Japanese, Ryukyuan | none | 1 | The Honorable Restoration concluded, or the Bakufu law gone |
-| Arab | Maghrebi, Misri, Mashriqi, Bedouin, Yemenite | Sudanese (tier 1b), Haratin (tier 1b), Bidan (tier 1b) | 1 | Not a subject of another country, and Public Schools or 60% literacy |
+| Arab | Maghrebi, Misri, Mashriqi, Bedouin, Yemenite | Sudanese (tier 1b), Haratin (tier 1b), Bidan (tier 1b) | 1 | Public Schools or 60% literacy |
 | Persian (existing) | Persian, Luri | Tajik, Hazara (tier 1b), Mazanderani, Baluchi (tier 2) | 1 | none |
 | Oghuz Turkic | Turkish, Azerbaijani | Turkmen (tier 1b) | 1 | none |
-| Hindustani (existing) | Hindustani, Avadhi, Bundeli, Chhattisgarhi, Bagheli | none | 1 | Not a subject of another country |
+| Hindustani (existing) | Hindustani, Avadhi, Bundeli, Chhattisgarhi, Bagheli | none | 1 | none |
 | Dravidian | Tamil, Kannada, Malayalam | Telugu (tier 2) | 1 | Dravida Nadu formed |
 | Indonesian | Javan, Malay, Sumatran, Bornean | Balinese | 1 | Indonesia formed |
-| Pilipino (existing) | Pilipino, Visayan, Tagalog, Ilocano | none | 1 | Not a subject of another country |
+| Pilipino (existing) | Pilipino, Visayan, Tagalog, Ilocano | none | 1 | none |
 | Greater Nguni | Nguni, Zulu, Xhosa | none | 1 | none |
 | Latin | French, Italian, Spanish, Portuguese | Romanian, Platinean (tier 1b; Platine once that merge is complete), Argentine (tier 1b), Uruguayan (tier 1b), Chilean (tier 1b) | 2 | The French and Italian merges complete |
 | Pan-Slavic | East Slavic, Czechoslovak, Yugoslav | Polish (tier 1), Slovene, Bulgarian | 2 | The East Slavic, Czechoslovak and Yugoslav merges complete |
 | Pan-Turkic | Oghuz Turkic, Uzbek, Kazakh (tier 1), Tatar (tier 1b), Kyrgyz (tier 1) | Bashkir (tier 1), Crimean Tatar (tier 1), Caucasian Turk (tier 1b), Uighur (tier 1b) | 2 | The Oghuz Turkic merge complete |
 | Pan-Malay | Indonesian, Pilipino | none | 2 | The Indonesian and Pilipino merges complete |
-| East African | Swahili, Nyamwezi, Sukuma | Yao, Makua, Lacustrine Bantu, Kikuyu | 2 | Not a subject of another country, and Public Schools or 60% literacy |
+| East African | Swahili, Nyamwezi, Sukuma | Yao, Makua, Lacustrine Bantu, Kikuyu | 2 | Public Schools or 60% literacy |
 
 ## City-state list
 

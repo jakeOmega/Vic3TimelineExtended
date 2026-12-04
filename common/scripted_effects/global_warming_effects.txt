@@ -344,7 +344,8 @@ gw_refresh_global_counts_effect = {
 # table's shape (GW-11, 2026-10-27). The capital is only a GUI bridge; the
 # numbers belong to its country. Appending in ordered_country's order keeps
 # the stored order the rank (scripting_best_practices.md: only a mid-list
-# removal reorders a list).
+# removal reorders a list). The emitters ranked six to gw_te_list_rows go to a
+# second list, gw_te_more, which the section shows under Show More.
 gw_top_emitters_refresh = {
 	hidden_effect = {
 		save_scope_as = gw_te_viewer
@@ -391,6 +392,44 @@ gw_top_emitters_refresh = {
 		else_if = {
 			limit = { has_variable = gw_emitters_fifth_emis }
 			remove_variable = gw_emitters_fifth_emis
+		}
+		# Show More's rows (the owner, 2026-12-04: "Global Warming's Top
+		# Emitters could use a 'Show More' button"): the emitters ranked six to
+		# gw_te_list_rows, largest first, in a second list the section draws
+		# while gw_emitters_more_open is set. The walk starts at the top and
+		# counts the place in its body, since an ordered_ position past the end
+		# clamps instead of skipping; the place cap holds whether max counts
+		# from 0 or from 1. One more walk a month, for players only.
+		if = {
+			limit = { has_variable_list = gw_te_more }
+			clear_variable_list = gw_te_more
+		}
+		if = {
+			limit = { var:gw_emitters_total > 5 }
+			set_variable = { name = gw_te_place value = 0 }
+			ordered_country = {
+				limit = { gw_is_ranked_emitter = yes }
+				order_by = gw_disp_own_emis
+				min = 0
+				max = gw_te_list_rows
+				check_range_bounds = no
+				scope:gw_te_viewer = {
+					change_variable = { name = gw_te_place add = 1 }
+				}
+				if = {
+					limit = {
+						scope:gw_te_viewer.var:gw_te_place > 5
+						scope:gw_te_viewer.var:gw_te_place <= gw_te_list_rows
+					}
+					capital ?= {
+						save_temporary_scope_as = gw_te_capital
+						scope:gw_te_viewer = {
+							add_to_variable_list = { name = gw_te_more target = scope:gw_te_capital }
+						}
+					}
+				}
+			}
+			remove_variable = gw_te_place
 		}
 		# Our country's place: one more than the countries emitting more than it.
 		set_variable = { name = gw_emitters_own_rank value = 0 }

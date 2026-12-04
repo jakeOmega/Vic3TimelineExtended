@@ -3324,7 +3324,7 @@ types te_demographics_widgets
 	}
 
 	### The pips above a year's bar in every History chart (issue #1029), each on a row of its own so two never hide each
-	### other: the war dead the states' counts took (te_dg_h_mk_war), a month of famine (te_dg_h_mk_famine), a demographic
+	### other: the year's war dead past a share of the people (te_dg_h_mk_war), a month of famine (te_dg_h_mk_famine), a demographic
 	### event (te_dg_h_mk_event; te_demog_history_effects.txt). They sit in the 36 px lane each chart keeps over its bars
 	### (its frame is 132 tall, the bars' 96 at its foot), at negative positions from the column's top, so they never
 	### cover the top of a bar (owner, 2026-10-22). Mouse-through: the bar's tooltip names them.
