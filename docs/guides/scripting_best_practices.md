@@ -4112,6 +4112,8 @@ An argument's value is one token: a number, a name, `var:x`, `local_var:x`, `sco
 
 `script_argument_audit` catches both shapes, the missing-argument one and a block-valued argument (`--strict` in CI, for mod callees; a reload on a machine with the game also checks calls to vanilla's), and expands a dispatcher like `te_tax_obl_is_maintenance_$KIND$` against the kinds its callers pass. Before changing a helper's parameters, `GET /script-args/<helper>` lists every call that reaches it and what each passes (#732).
 
+Give a dispatcher's targets a prefix no other helper shares. Where the dispatched part is itself a parameter passed down (`te_pa_ct_$DO$` inside a list called with `DO = write`), the audit cannot know the values and checks the call against every helper whose name starts with the prefix: `te_pa_ct_$DO$` reached `te_pa_ct_row`, `te_pa_ct_terms_<h>` and the concessions' modes, 887 flags. Naming the modes `te_pa_ct_do_<mode>` and `te_pa_ct_cndo_<mode>` left each dispatcher only its own (Private Actors U3, 2026-12-04).
+
 Name a scripted trigger or effect apart from any game rule option. The audit reads `<name> = { … }` anywhere as a call, so a trigger `te_tax_code_light` beside the rule option `te_tax_code_light = { flag = te_tax_code_light }` made the option's block a call with an unknown argument `flag`. The engine keeps the two in separate databases, but a reader can't tell them apart either; the light tax code's trigger is `te_tax_code_light_on`.
 
 ## A `$` in a Scripted Effect's Body Makes It Parameterized, Inside a Quoted String Too, but Not in a Comment
