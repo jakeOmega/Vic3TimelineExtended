@@ -333,10 +333,15 @@ class ShowTest(unittest.TestCase):
         defaults = [o for o in options if dict((k, v) for k, _op, v in items(o)).get("default_option") == "yes"]
         self.assertEqual(len(defaults), 1)
         src = re.sub(r"\s+", " ", block(EVENTS, "te_pa_org.3"))
-        for test in ("te_pa_osa_can_prosecute", "te_pa_osa_can_ban", "te_pa_osa_can_sweep", "te_pa_osa_can_protect"):
+        for test in ("te_pa_osa_can_prosecute", "te_pa_osa_can_ban", "te_pa_osa_can_protect"):
             with self.subTest(test=test):
                 # behind its own test when shown and when taken
                 self.assertEqual(src.count(f"{test} = yes"), 2)
+        # the Sweep (P5 of the play-test notes of 2026-12-03): shown as its technology's line and the rest of its test,
+        # te_pa_osa_sweep_ready, so a greyed option names what is missing; taken behind te_pa_osa_can_sweep, both
+        self.assertEqual(src.count("te_pa_osa_can_sweep = yes"), 1)
+        self.assertEqual(src.count("text = te_pa_osa_sweep_tech_tt te_pa_osa_sweep_tech = yes"), 1)
+        self.assertEqual(src.count("te_pa_osa_sweep_ready = yes"), 1)
         self.assertEqual(src.count("te_pa_org_ev_deed_column = yes"), 4)
         self.assertNotIn("event_image = { video = \"europenorthamerica_political_extremism\" }", src)
         four = events["te_pa_org.4"][1]

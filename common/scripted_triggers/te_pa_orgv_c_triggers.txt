@@ -138,10 +138,12 @@ te_pa_orgv_can_boycott_cn = {
 	te_pa_orgv_affordable = yes
 	te_pa_orgv_c_has_tgt = { V = boycott_cn }
 }
-# Sabotage of a concession: no amnesty's pledge running (§ 21.17: no Armed verb while it runs), a quarter's dues, a
-# concession in one of its states that no Sabotage of the last year holds.
+# Sabotage of a concession: its country holds the explosives technology (P5, te_pa_orgv_explosives), no amnesty's
+# pledge running (§ 21.17: no Armed verb while it runs), a quarter's dues, a concession in one of its states that no
+# Sabotage of the last year holds.
 te_pa_orgv_can_sabotage_cn = {
 	te_pa_orgv_kit_sabotage_cn = yes
+	te_pa_orgv_explosives = yes
 	te_pa_osa_pledge_running = no
 	te_pa_orgv_affordable = yes
 	te_pa_orgv_c_has_tgt = { V = sabotage_cn }

@@ -84,32 +84,33 @@ Colony ships are always in a fleet; there is no ground reserve for them. To esco
 
 - **A programme-dispatched fleet** (Automatic) is one colony ship in a fleet of its own, in flight from the month it is built: `_dest` its site's location, `_depart` the tick, `_arrive` the tick of today's landing month (`sr_cf_arrival_<key>` × 4, the 1st of the month today's fleet would land), `_drive` the nation's drive, stance Avoid, `_colony` 1, `_colony_stage` its site's stage, `_colony_site` its site. It leaves Earth with full propellant, and its leg spends the leg's delta-v as any fleet's does; § 3.1's condition made sure the leg fits. It lands on the date today's colony fleet would. It is a fleet like any other in every other way: it shows on the Fleets tab and the system map, it lands on the fleets' clock, and it can be caught where it lands (§ 3.5).
 - **A fleet the player orders** follows the fleets' rules: Go, the leg in quarters, its delta-v from the fleet's propellant. Colony ships add nothing to a fleet's strength, so they don't change its tenders' share, its propellant or its endurance: an escort carries colony ships at its own range. A fleet of colony ships alone has the propellant of its drive's capacity (`sr_fl_capacity_<drive>`), refilled at Earth like any fleet's.
-- **Supply.** A colony ship draws no supply: its settlers' provisions were part of its price. A fleet of colony ships alone shows no supply figure and takes no attrition. An escort draws its own supply, under whatever rule the space-rules track builds (§ 9).
+- **Supply.** A colony ship draws no supply: its settlers' provisions were part of its price. A fleet of colony ships alone shows no supply figure and takes no attrition. An escort draws its own supply, under the rule the space-rules track built (§ 9): a month of supply for each month in flight, through `sr_fl_supply_month_at`, which a fleet of colony ships alone skips.
 - **Pace.** A fleet carrying colony ships flies at its drive, never one ahead: `sr_fl_<n>_all_rapid` adds "no colony ships aboard".
 - **Space Command.** A fleet of colony ships alone may depart without an operational Space Command: in `may_depart` the term becomes `OR = { sr_sc_operational = yes  sr_fl_<n>_colony_alone = yes }`. The colony ships are the Space Program's, not the military's. A fleet with any warship strength still needs one. A fleet of colony ships alone never refits (its drive is the one it was built with) and has no posture, target, stance or pursuit order.
 - **Launches barred.** `sr_launches_barred` stops a fleet carrying colony ships leaving Earth, as it stops every fleet.
 
-**What the delta-v condition changes (C-7).** The condition binds only on chemical rockets. Every fusion leg from Earth is planned within 30 km/s against a fusion fleet's 60, and the torch's and antimatter's legs are within their capacities, so from Fusion Power on, Automatic launches exactly as today. A chemical fleet carries 12 km/s (`sr_fl_capacity_chemical`). The chemical legs from Earth, by months from the window's optimum (from `gen_launch_windows.plan_legs`, the table behind `docs/engine/launch_windows_report.md`; a window is the optimum and the month on either side):
+**What the delta-v condition changes (C-7).** The condition binds only on chemical rockets. Every fusion leg from Earth is planned within 30 km/s against a fusion fleet's 60, and the torch's and antimatter's legs are within their capacities, so from Fusion Power on, Automatic launches exactly as today. A chemical fleet carries 13 km/s (`sr_fl_capacity_chemical`; 12 until the space-rules track, when the owner raised it: "I think 13 km/s is achievable with chemical rockets IRL without anything too extreme"). The chemical legs from Earth, by months from the window's optimum (from `gen_launch_windows.plan_legs`, the table behind `docs/engine/launch_windows_report.md`; a window is the optimum and the month on either side):
 
-| From Earth to | Delta-v at the optimum, km/s | Months in which 12 km/s covers the leg |
-|---|---|---|
-| Mercury and Venus | 4.7 | Every month |
-| Mars | 4.4 | Every month but 13 and 14 after the optimum |
-| The Asteroid Belt | 12.6 (12.5 the month after) | None |
-| Jupiter | 8.2 | From 2 before to 5 after |
-| Saturn, Uranus, Neptune | 9.0 to 9.6 | From 1 before to 4 after |
-| The Kuiper Belt | 15.0 | None |
+| From Earth to | Delta-v at the optimum, km/s | Months in which 13 km/s covers the leg | At 12 km/s, before |
+|---|---|---|---|
+| Mercury and Venus | 4.7 | Every month | Every month |
+| Mars | 4.4 | Every month but 7 to 11 before the optimum and 14 after | Every month but 7 to 12 before and 13 and 14 after |
+| The Asteroid Belt | 12.6 (12.5 the month after, 13.1 the month before) | The optimum and the month after | None |
+| Jupiter | 8.2 | From 2 before to 5 after | The same |
+| Saturn | 9.0 | From 2 before to 5 after | From 1 before to 4 after |
+| Uranus, Neptune | 9.2, 9.6 | From 2 before to 4 after | From 1 before to 4 after |
+| The Kuiper Belt | 15.0 (14.5 the month after) | None | None |
 
 So, under Full Colonies with Automatic:
 
-- **The Asteroid Belt and the Kuiper Belt wait for Fusion Power.** A chemical programme settles the Moon, Mars, Venus, Mercury, Jupiter and Saturn; Uranus and Neptune lie past the pick's 15-year reach by chemical rocket, as today. Today a chemical programme also settles the asteroids. By hand, a player can reach the Belt sooner with tenders in the escort: a tender share of 5% lifts 12 km/s to 12.6.
+- **The Kuiper Belt waits for Fusion Power.** A chemical programme settles the Moon, Mars, Venus, Mercury, the Asteroid Belt (leaving at the optimum or the month after), Jupiter and Saturn; Uranus and Neptune lie past the pick's 15-year reach by chemical rocket, as today. By hand, a player can reach the Belt a month earlier with tenders in the escort: a tender share of 1.2% lifts 13 km/s to 13.15.
 - **Cislunar Infrastructure** (launches in a window only) works as today everywhere else, since every window month fits.
-- **Asteroid Mining and Shackleton's Propellant Depot** (launches outside a window at a premium) still let a fleet leave outside a window at today's premium. For the outer planets that holds only as far from the window as the leg fits: Jupiter up to 5 months after its optimum and 2 before, Saturn to Neptune up to 4 after and 1 before. For Mars, Venus and Mercury they work as today.
+- **Asteroid Mining and Shackleton's Propellant Depot** (launches outside a window at a premium) still let a fleet leave outside a window at today's premium. For the outer planets that holds only as far from the window as the leg fits: Jupiter and Saturn up to 5 months after the optimum and 2 before, Uranus and Neptune up to 4 after and 2 before, and the Belt only in the optimum's month and the next. For Mars, Venus and Mercury they work as today.
 - **Nuclear Thermal Propulsion** keeps its smaller premium in the same months. It doesn't raise the propellant a fleet carries.
 - **Fusion Power, Compact Fusion Reactors and Antimatter Production** work as today.
 - **The approach** (Safe, Standard, Ambitious) judges an off-window launch as today, among the months the leg fits.
 
-One lever exists if the owner wants the Belt open to chemical programmes as today: `sr_fl_capacity_chemical` from 12 to 13 km/s. It is every fleet's figure, so warfleets would reach the Belt without tenders too. This design leaves it at 12.
+The owner took the one lever this design named: `sr_fl_capacity_chemical` from 12 to 13 km/s (the space-rules track, 2026-12-04), so the Belt stays open to chemical programmes as today. It is every fleet's figure, so warfleets reach the Belt without tenders too.
 
 ### 3.4 Found
 
@@ -175,7 +176,7 @@ Every way a real-fleet colony ship could strand the AI's colonization, and the g
 | Risk | Guard |
 |---|---|
 | No Space Command (most AI powers have none) | A fleet of colony ships alone needs none (§ 3.3) |
-| A site out of a lone colony ship's reach (on chemical rockets, the Asteroid Belt's 12.6 km/s against 12; § 3.3) | The pick passes over it and takes the best site in reach. With none in reach, the bar stays staged, as it does while windows are closed. This can't strand the programme: the Moon needs no leg, Mars, Venus and Mercury are within 12 km/s in nearly every month, and Fusion Power (era 11) brings every leg within reach. Only the Belt's five sites and the Kuiper Belt's five wait for it. Colony ships draw no supply |
+| A site out of a lone colony ship's reach (on chemical rockets, the Kuiper Belt's 15.0 km/s against 13, or the Asteroid Belt's 13.1 a month before its optimum; § 3.3) | The pick passes over it and takes the best site in reach. With none in reach, the bar stays staged, as it does while windows are closed. This can't strand the programme: the Moon needs no leg, Mars, Venus and Mercury are within 13 km/s in nearly every month, and Fusion Power (era 11) brings every leg within reach. Only the Kuiper Belt's five sites wait for it, and the Belt's five for the optimum's month or the next. Colony ships draw no supply |
 | Personnel short | Colony ships need no crews |
 | All nine fleet slots taken | The bar waits, as it does today with six fleets in flight. The AI's review then transfers its smallest idle fleet at Earth into another fleet there (`sr_fl_ai_free_slot`, `sr_fl_transfer_into`), so a slot frees within a month. A lunar site takes no slot |
 | Its own fleet orders pick a colony fleet (defend, attack, garrisons, bring home) | Every AI picker reads `sr_fl_<n>_ai_military` (strength at least the minimum and no colony ships aboard) |
@@ -183,7 +184,7 @@ Every way a real-fleet colony ship could strand the AI's colonization, and the g
 | A war: caught where it lands, or an enemy at Earth | The automatic pick skips a site whose location holds an enemy fleet or has one on its way (`sr_loc_ai_enemy_fleets_<loc>`, `sr_loc_hostile_inbound_strength_<loc>`), and no ship goes up while an enemy fleet is at Earth (§ 3.1). For a player's target the same holds, with a reason line |
 | A colony fleet with no orders (one that found nothing to found, or a player's inherited by an AI) | The owner's rule (C-9): found if it can, return to Earth if not, and delete the fleet if neither is possible. The AI's review, each month (`sr_fl_ai_cf_orders_at`): **found** a site there it may found (at Earth, a lunar site); **else go home** to Earth, the first month the leg home fits its propellant (`sr_fl_<n>_may_depart_earth`; a Spaceport on a propellant world of ours there refuels it first); **else, if it can never do either, delete the fleet** (`sr_fl_clear_at`): no site there it may found, and no month's leg home fits the propellant it has left (the leg's best month, a generated constant a location and drive, `sr_leg_dv_best_<drive>_<loc>_earth`) with no Spaceport there to refuel it. At Earth the programme reuses it: Automatic's next launch to a site within its stage sends that fleet instead of building a new one (in `sr_cf_store_new`), takes no new slot and puts a ship's price, the site's stage goal, back into the bar, so the trip spends only an off-window launch's premium. A fleet at Earth that no site anywhere could take (every site of its stage or below claimed) is deleted too. A waiting fleet holds back its own ships alone, never the programme: the bar goes on building new ones |
 
-What the C-9 rule does in practice, from the leg table (`gen_launch_windows.plan_legs`). A programme fleet lands with its propellant less the outbound leg's delta-v. On chemical rockets (12 km/s), one that reached Mars or the inner planets in a window month keeps about 7.2 to 7.6 km/s, and the leg home needs 1.9 to 6.6 from Mars and 1.8 to 13.5 from the inner planets, by month, so it goes home within one synodic period. One that left far from the window may keep too little and is deleted. One at Jupiter or beyond keeps at most 3.8, and the legs home need at least 5.5, so with no Spaceport of ours there it is deleted the month it finds nothing to found. On fusion (60 km/s) every leg is about 30 out and 30 back, so it nearly always goes home. The case itself is rare: Automatic's landing first tries every free site at the location within its stage (§ 3.4).
+What the C-9 rule does in practice, from the leg table (`gen_launch_windows.plan_legs`). A programme fleet lands with its propellant less the outbound leg's delta-v. On chemical rockets (13 km/s), one that reached Mars or the inner planets in a window month keeps about 8.2 to 8.6 km/s, and the leg home needs 1.9 to 6.6 from Mars and 1.8 to 13.5 from the inner planets, by month, so it goes home within one synodic period. One that left far from the window may keep too little and is deleted. One at Jupiter or beyond keeps at most 4.8, and the legs home need at least 5.5, so with no Spaceport of ours there it is deleted the month it finds nothing to found. On fusion (60 km/s) every leg is about 30 out and 30 back, so it nearly always goes home. The case itself is rare: Automatic's landing first tries every free site at the location within its stage (§ 3.4).
 
 The skip at war is an automatic rule, the same for a player on Automatic; a player who wants to colonize through a contested location switches to By hand and escorts.
 
@@ -213,7 +214,7 @@ Under Full the section lists colony ships in fleets in place of the six slots, a
 - A row a fleet slot carrying colony ships (generated, `te_sr_cf_fleet_rows`): the fleet's number, its site (a programme-dispatched fleet) or its location, the ships and their stage, the weeks to landing or "awaiting orders", the transit track (`sr_disp_fl_<n>_transit_frac`), and the go-to arrow that opens the Fleets window on it (`fl_open`). "With escort" when the fleet has strength.
 - **Dispatch** is two buttons in vanilla's selected-tab look, as Space Command's modes. Each button's hover says what it does, in the owner's plain style of 2026-12-04, for example: "With Automatic dispatch, the Space Program sends each new colony ship to our target or to its own pick. The colony ship founds the colony when it lands." and "With By Hand dispatch, each new colony ship waits at Earth for our orders. We send it, escort it and found the colony ourselves."
 - The legacy rows (today's `sr_disp_cf_slot_<n>_*`) show under "Launched before the update" only while an abstract fleet is in flight (§ 7).
-- The reason line when a ship can't go up names the hold: no fleet slot free, an enemy fleet at Earth, Earth blockaded, or the target out of reach ("The trip to the Asteroid Belt needs 12.6 km/s this month. A colony ship carries 12 km/s."). For a target out of reach, the hover adds that By hand, with tenders in an escort, can make the trip.
+- The reason line when a ship can't go up names the hold: no fleet slot free, an enemy fleet at Earth, Earth blockaded, or the target out of reach ("The trip to the Kuiper Belt needs 15.0 km/s this month. A colony ship carries 13 km/s."). For a target out of reach, the hover adds that By hand, with tenders in an escort, can make the trip.
 
 ### 6.2 The fleet card and the Fleets window's page
 
@@ -279,10 +280,10 @@ A `te_ui_popup`, instanced in `te_popups` after the Fleets window, as the four p
 
 ## 9. Fit with the space-rules track
 
-That track gives rapid response hulls room for marines (1 battalion per 10 strength), raises the tenders' supply and makes supply run down in transit. This design fits it as follows:
+That track gives rapid response hulls room for marines (1 battalion per 10 strength, `sr_fl_rapid_strength_per_marine`), raises the tenders' supply (months × (1 + share × `sr_fl_tender_supply_factor`, 6), tenders alone 84) and makes supply run down in transit (`sr_fl_month_at`'s in-flight branch calls `sr_fl_supply_month_at`), and raises `sr_fl_capacity_chemical` to 13 km/s. This design fits it as follows:
 
 - **Marines and colony ships together.** A fleet of rapid response hulls and colony ships may carry both. Its pace is its drive's while colony ships are aboard (§ 3.3), so the rapid pace stays a warship-only advantage.
-- **Supply in transit.** Colony ships draw none and take no attrition. A fleet of colony ships alone is therefore not limited by supply. An escort is: its own tenders set its range, so before advanced drives a player who escorts colony ships to the outer system needs tenders, as the owner's note intends.
+- **Supply in transit.** Colony ships draw none and take no attrition. A fleet of colony ships alone is therefore not limited by supply: PR 1 skips `sr_fl_supply_month_at` for `sr_fl_<n>_colony_alone`, in flight and away. An escort is: its own tenders set its range, so before advanced drives a player who escorts colony ships to the outer system needs tenders, as the owner's note intends.
 - **Tenders' propellant.** Colony ships add no strength, so they leave the tenders' share, and with it an escort's propellant and supply, as the tenders set them. The text the other track writes on how much tenders add holds for a fleet with colony ships aboard.
 - **Order of building.** This design's PR 1 touches the slot record, `may_depart`, `sr_fl_month_at` and `sr_fl_note_at`, which the space-rules track also touches. Build it after that track merges.
 
@@ -300,7 +301,7 @@ That track gives rapid response hulls room for marines (1 battalion per 10 stren
 `docs/player_guide/16-space.md`:
 
 - **Colonizing the solar system**: the opening paragraph's Full Colonies sentence (colony ships in fleets).
-- **Launch windows**: under Full Colonies, Automatic sends a colony ship only where a lone ship's propellant covers the leg, so on chemical rockets the Asteroid Belt and the Kuiper Belt wait for Fusion Power, and off-window launches to the outer planets stay within a few months of the window (§ 3.3).
+- **Launch windows**: under Full Colonies, Automatic sends a colony ship only where a lone ship's propellant covers the leg, so on chemical rockets the Kuiper Belt waits for Fusion Power and the Asteroid Belt for its optimum's month or the next, and off-window launches to the outer planets stay within a few months of the window (§ 3.3).
 - **Colony fleets in flight**: a Full Colonies part: colony ships as a ship type, Automatic and By hand, Found, a fleet that finds nothing to found waiting for orders, escorts, the battle rule, the slots shared with warfleets. The sentence "So a chemical program settles Mars, the asteroids and Jupiter" gets a Full Colonies exception. The Simple Colonies text stays as it is.
 - **Moving fleets**: Found beside Land, and that a fleet of colony ships alone needs no Space Command.
 - **Battles in space**: a paragraph on colony ships lost and caught.

@@ -1193,7 +1193,8 @@ class OrdersTest(unittest.TestCase):
 
     def test_the_ai_s_mix_and_the_start_mix_are_untouched(self):
         defend = _block(_strip(_raw(COMBAT_EFFECTS)), "sr_fl_ai_defend")
-        for role, weight in (("war", 3), ("siege", 1), ("carrier", 1), ("tender", 1), ("rapid", 0)):
+        # Tenders 2 since 2026-12-04, when a leg began to cost supply (1 until then).
+        for role, weight in (("war", 3), ("siege", 1), ("carrier", 1), ("tender", 2), ("rapid", 0)):
             self.assertIn(f"set_variable = {{ name = sr_sc_mix_{role} value = {weight} }}", defend)
         # The AI neither orders nor picks a mode.
         everything = "\n".join(_strip(_raw(p)) for p in (ROOT / "common").rglob("*.txt"))
@@ -3446,6 +3447,8 @@ class _Fx:
                 acc = (q + (2 * r >= _FX_SCALE)) * _FX_SCALE * (1 if acc >= 0 else -1)
             elif key == "ceiling":
                 acc = -((-acc) // _FX_SCALE) * _FX_SCALE
+            elif key == "floor":
+                acc = (acc // _FX_SCALE) * _FX_SCALE
             else:
                 x = self.num(v)
                 if key == "value":
@@ -4064,6 +4067,36 @@ class TransferRunTest(unittest.TestCase):
         self.assertIn("sr_fl_xf_room_tt", fx.refusals("sr_fleet_transfer_sgui"))
         self.assertEqual(fx.refusals("sr_fleet_xfer_step_sgui"), ["sr_fl_xf_marines_more_tt"])
 
+    def test_rapid_response_hulls_hold_a_battalion_for_every_ten_points(self):
+        """The owner, 2026-12-04: rapid response hulls carry marines, a few: a battalion for every
+        sr_fl_rapid_strength_per_marine (10) points of the strength the panel shows (whole points),
+        rounded down, beside the assault carriers' 2 a point. One figure: the slot's room, its room at
+        full (the month's trim), and Transfer's rooms on each side all follow it."""
+        per = float(re.search(r"(?m)^sr_fl_rapid_strength_per_marine = \{ value = (\d+) \}",
+                              _raw(FLEET_VALUES)).group(1))
+        self.assertEqual(per, 10)
+        # The texts give the script's figure.
+        loc = _loc_english()
+        self.assertIn("#v 1#! battalion of [concept_sr_marines] for every #v 10#! points of strength, rounded down",
+                      loc["concept_sr_role_rapid_desc"])
+        for key in ("concept_sr_marines_desc", "je_space_race_widget_fl_marines_tt"):
+            self.assertIn("rapid response hulls hold #v 1#! for every #v 10#! points", loc[key].replace("Rapid", "rapid"))
+        for carrier, rapid, room in ((0, 0, 0), (0, 9, 0), (0, 9.6, 1), (0, 10, 1), (0, 29.4, 2), (0, 29.6, 3),
+                                     (0, 115, 11), (3, 25, 8), (2.5, 0, 5)):
+            with self.subTest(carrier=carrier, rapid=rapid):
+                fx = _Fx(op=1)
+                fx.fleet(1, loc=2, rapid=(rapid, rapid + 20), carrier=(carrier, carrier), war=(1, 1))
+                self.assertEqual(fx.num("sr_fl_1_marine_capacity"), _fxn(room))
+                self.assertEqual(fx.num("sr_fl_1_marine_capacity_full"),
+                                 _fxn(carrier * 2 + int((rapid + 20 + 0.5) // 10)))
+        # Transfer: 25 rapid response and 1 carrier, 15 of the rapid response chosen into a new fleet. What
+        # goes holds 1 (15 rapid), what stays 2 (carrier) + 1 (10 rapid) = 3: 4 marines all fit.
+        fx = _Fx(op=1)
+        fx.fleet(1, loc=2, marines=4, war=(5, 5), rapid=(25, 25), carrier=(1, 1))
+        fx.choose(0, rapid=15, marines=1)
+        self.assertEqual((fx.num("sr_fl_1_xf_there_room"), fx.num("sr_fl_1_xf_stay_room")), (_fxn(1), _fxn(3)))
+        self.assertEqual(fx.refusals("sr_fleet_transfer_sgui"), [])
+
     def test_the_marines_offered_are_those_the_room_allows(self):
         """The fleet the owner reported (2026-11-24): 199 warships, 99 assault
         carriers (room for 198 marines), 99 tenders and 199 marines, 5 of each
@@ -4601,6 +4634,231 @@ class TenderPropellantDisplayTest(unittest.TestCase):
                     self.assertIn(f"ScriptValue('sr_fl_{n}_{name}')", hover)
         gui = _raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
         self.assertEqual(len(re.findall(r'block "fl_dv_tt" \{\s*tooltip = "je_space_race_widget_fl_dv_tt"\s*\}', gui)), 2)
+
+
+class SupplyInTransitTest(unittest.TestCase):
+    """The owner, 2026-12-04: "maybe increase supply and use supplies in transit".
+    A month in flight costs a month of supply as a month away from a dock does,
+    attrition comes once none is left, and tenders multiply a fleet's months by
+    1 + their share x sr_fl_tender_supply_factor."""
+
+    class _MonthFx(_Fx):
+        STUBS = ("sr_loc_rebuild", "sr_pers_note_lost", "sr_fl_attrition_at")
+
+        def num(self, v):   # the crews a point: the personnel's figure, by technology, not the month's question
+            return _fxn(1) if v == "sr_pers_per_point" else super().num(v)
+
+    def test_the_months_by_the_tenders_share(self):
+        for roles, months in (({"war": (10, 10), "carrier": (10, 10)}, 12),
+                              ({"war": (6, 6), "carrier": (6, 6), "tender": (4, 4)}, 12 * 2.5),
+                              ({"war": (10, 10)}, 18),
+                              ({"war": (5, 5), "tender": (5, 5)}, 18 * 4),
+                              # a sliver of warships: 18 x 6.4 = 115.2, held to the tenders' own
+                              # (review of #2355), so the last warship point costs nothing
+                              ({"war": (1, 1), "tender": (9, 9)}, 84),
+                              ({"tender": (5, 5)}, 84)):
+            with self.subTest(roles=roles):
+                fx = _Fx(op=1)
+                fx.fleet(1, loc=1, **roles)
+                self.assertEqual(fx.num("sr_fl_1_endurance"), _fxn(months))
+                self.assertEqual(fx.num("sr_fl_1_supply_quarters"), _fxn(months * 4 * 0.5))
+
+    def test_a_month_in_flight_spends_supply_then_strength(self):
+        fx = self._MonthFx(op=1)
+        fx.fleet(1, loc=1, war=(10, 10), carrier=(10, 10), supply=0)
+        del fx.vars["sr_fl_1_loc"]
+        fx.vars["sr_fl_1_dest"] = _fxn(4)
+        fx.vars["sr_fl_1_supply"] = _fxn(2)
+        for month, (left, attrition) in enumerate(((1, 0), (0, 0), (0, 1), (0, 2)), start=1):
+            with self.subTest(month=month):
+                fx.effect("sr_fl_month_at", N=1)
+                self.assertEqual(fx.vars["sr_fl_1_supply"], _fxn(left))
+                self.assertEqual(fx.calls.count("sr_fl_attrition_at"), attrition)
+        # A part month left is a month unharmed.
+        fx.vars["sr_fl_1_supply"] = _fxn(0.4)
+        fx.effect("sr_fl_month_at", N=1)
+        self.assertEqual((fx.vars["sr_fl_1_supply"], fx.calls.count("sr_fl_attrition_at")), (0, 2))
+
+    def test_the_ai_checks_its_supply_before_it_leaves(self):
+        triggers = _strip(_raw(gsf.ROOT / gsf.TRIGGERS_OUT))
+        effects = _strip(_raw(gsf.ROOT / gsf.EFFECTS_OUT))
+        for n in range(1, gsf.SLOTS + 1):
+            for lc in gsf.LOCATIONS[1:]:
+                k = lc.key
+                with self.subTest(slot=n, loc=k):
+                    supplied = _block(triggers, f"sr_fl_{n}_ai_supplied_{k}")
+                    self.assertIn(f"sr_fl_{n}_leg_quarters_{k} add = sr_fl_{n}_return_quarters_{k} divide = 4 "
+                                  "add = sr_fl_ai_supply_margin_months", supplied)
+                    self.assertIn(f"sr_loc_port_{k} = yes", supplied)
+                    for reader in ("ai_reaches", "ai_attacks"):
+                        self.assertIn(f"sr_fl_{n}_ai_supplied_{k} = yes", _block(triggers, f"sr_fl_{n}_{reader}_{k}"))
+        senders = _block(effects, "sr_fl_ai_send_garrisons")
+        self.assertEqual(senders.count("_ai_supplied_"), gsf.SLOTS * (len(gsf.LOCATIONS) - 1))
+        recall = _block(_strip(_raw(COMBAT_EFFECTS)), "sr_fl_ai_recall_at")
+        self.assertIn("sr_fl_$N$_supply_value < { value = sr_fl_$N$_leg_quarters_earth divide = 4 "
+                      "add = sr_fl_ai_supply_margin_months }", recall)
+
+    def test_the_supply_hover_and_the_red_weeks(self):
+        rows = _raw(ROOT / "gui/journal_entry_widgets/sr_fleets_generated_rows.gui")
+        loc = _loc_english()
+        for n in range(1, gsf.SLOTS + 1):
+            with self.subTest(slot=n):
+                self.assertEqual(rows.count(f'tooltip = "je_space_race_widget_fl_{n}_supply_tt"'), 2)
+                hover = loc[f"je_space_race_widget_fl_{n}_supply_tt"]
+                self.assertTrue(hover.startswith("$je_space_race_widget_fl_supply_tt$"))
+                for name in ("endurance_base", "dv_tender_pct", "supply_tender_mult", "endurance"):
+                    self.assertIn(f"ScriptValue('sr_fl_{n}_{name}')", hover)
+                self.assertEqual(rows.count(f"ScriptValue('sr_fl_{n}_supply_quarters')"), 2 * (len(gsf.LOCATIONS)))
+        gui = _raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
+        self.assertEqual(len(re.findall(r'block "fl_supply_tt" \{\s*tooltip = "je_space_race_widget_fl_supply_tt"\s*\}', gui)), 2)
+        self.assertIn('tooltip = "je_space_race_widget_dp_supply_short_tt"\n\t\t\t\tblock "dr_weeks_short" {}', gui)
+        self.assertIn("je_space_race_widget_dp_supply_short_tt", loc)
+
+    class _LegFx(_MonthFx):
+        """The month and the AI's checks with the legs and the Spaceports given: `over` the figures
+        read in place of the legs file's, `ports` the locations with a Spaceport of ours, `ai` the
+        country's is_ai."""
+
+        def __init__(self, **scopes):
+            super().__init__(**scopes)
+            self.over, self.ports, self.ai = {}, set(), True
+
+        def num(self, v):
+            if isinstance(v, str) and v in self.over:
+                return _fxn(self.over[v])
+            if v == "is_ai":
+                return _FX_SCALE if self.ai else 0
+            if v == "sr_pers_per_battalion":
+                return _fxn(1)
+            return super().num(v)
+
+        def cond(self, key, op, v):
+            if key.startswith("sr_loc_port_"):
+                return (key[len("sr_loc_port_"):] in self.ports) == (v == "yes")
+            return super().cond(key, op, v)
+
+    def test_the_supply_hover_by_the_fleet(self):
+        """Review of #2355: no hover for an empty slot, the base months and the tenders' multiplier
+        beside other ships, and a fleet of tenders alone its own line."""
+        for roles, hover in (({}, 0), ({"war": (10, 10), "tender": (5, 5)}, 1), ({"war": (10, 10)}, 1),
+                             ({"tender": (5, 5)}, 2)):
+            with self.subTest(roles=roles):
+                fx = _Fx(op=1)
+                if roles:
+                    fx.fleet(1, loc=1, **roles)
+                self.assertEqual(fx.num("sr_fl_1_supply_hover"), _fxn(hover))
+        rows = _raw(ROOT / "gui/journal_entry_widgets/sr_fleets_generated_rows.gui")
+        for n in range(1, gsf.SLOTS + 1):
+            with self.subTest(slot=n):
+                for which, block in ((1, "fl_supply_tt"), (2, "fl_supply_tenders_visible")):
+                    self.assertEqual(len(re.findall(
+                        rf'blockoverride "{block}" \{{\s*visible = "\[EqualTo_CFixedPoint\( JournalEntry\.GetCountry\.MakeScope'
+                        rf"\.ScriptValue\('sr_fl_{n}_supply_hover'\), '\(CFixedPoint\){which}' \)\]\"", rows)), 2)
+        gui = _raw(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
+        self.assertEqual(len(re.findall(r'tooltip = "je_space_race_widget_fl_supply_tenders_tt"\s*block "fl_supply_tenders_visible" '
+                                        r'\{\s*visible = no\s*\}', gui)), 2)
+        loc = _loc_english()
+        tenders = loc["je_space_race_widget_fl_supply_tenders_tt"]
+        self.assertTrue(tenders.startswith("$je_space_race_widget_fl_supply_tt$"))
+        self.assertIn("all tenders", tenders)
+        self.assertIn("ScriptValue('sr_fl_endurance_tender')", tenders)
+        cap = re.search(r"(?m)^sr_fl_endurance_tender = \{ value = (\d+) \}", _raw(FLEET_VALUES)).group(1)
+        self.assertIn("Beside other ships, [concept_sr_role_tender]s multiply", loc["je_space_race_widget_fl_supply_tt"])
+        self.assertIn(f"up to the #v {cap}#! months of tenders alone", loc["je_space_race_widget_fl_supply_tt"])
+
+    def test_the_ai_s_supply_check_runs_with_and_without_a_spaceport(self):
+        """Review of #2355: the check's arithmetic run, not read. To Jupiter, 33 months there and 33
+        home (132 quarters each), with a margin of 3: a Spaceport there needs 36 months, none 69."""
+        for port, supply, ok in ((True, 36, True), (True, 35.9, False), (False, 36, False), (False, 68.9, False),
+                                 (False, 69, True)):
+            with self.subTest(port=port, supply=supply):
+                fx = self._LegFx(op=1)
+                fx.fleet(1, loc=1, war=(10, 10), carrier=(10, 10))
+                fx.over = {"sr_fl_1_leg_quarters_jupiter": 132, "sr_fl_1_return_quarters_jupiter": 132}
+                fx.ports = {"jupiter"} if port else set()
+                fx.vars["sr_fl_1_supply"] = _fxn(supply)
+                self.assertEqual(fx.cond("sr_fl_1_ai_supplied_jupiter", "=", "yes"), ok)
+
+    def test_a_fleet_in_flight_loses_the_marines_past_its_room(self):
+        """Review of #2355: the trim stands outside the location branch, so it reaches a fleet in
+        flight. Carriers at 5 of 10 hold 10 battalions now; the 6 past it leave."""
+        fx = self._LegFx(op=1)
+        fx.fleet(1, loc=1, carrier=(5, 10), marines=16, supply=1)
+        del fx.vars["sr_fl_1_loc"]
+        fx.vars["sr_fl_1_dest"] = _fxn(5)
+        fx.effect("sr_fl_month_at", N=1)
+        self.assertEqual(fx.vars["sr_fl_1_marines"], _fxn(10))
+
+    def test_the_red_weeks_read_the_supply_against_the_leg(self):
+        """Review of #2355: the weeks are plain while the supply covers the leg, red once it doesn't."""
+        rows = _raw(ROOT / "gui/journal_entry_widgets/sr_fleets_generated_rows.gui")
+        sv = "JournalEntry.GetCountry.MakeScope.ScriptValue"
+        for n in range(1, gsf.SLOTS + 1):
+            for lc in gsf.LOCATIONS:
+                covered = (f"GreaterThanOrEqualTo_CFixedPoint( {sv}('sr_fl_{n}_supply_quarters'), "
+                           f"{sv}('sr_fl_{n}_leg_quarters_{lc.key}') )")
+                with self.subTest(slot=n, loc=lc.key):
+                    self.assertEqual(rows.count(f'blockoverride "dr_weeks" {{\n\t\t\t\t\t\tvisible = "[{covered}]"'), 1)
+                    self.assertEqual(rows.count(f'blockoverride "dr_weeks_short" {{\n\t\t\t\t\t\tvisible = "[Not( {covered} )]"'), 1)
+
+    def test_the_drives_concept_reads_the_chemical_capacity(self):
+        cap = re.search(r"(?m)^sr_fl_capacity_chemical = \{ value = (\d+) \}", _raw(FLEET_VALUES)).group(1)
+        self.assertIn(f"#v {cap}#! km/s", _loc_english()["concept_sr_drive_desc"].split("\\n")[1])
+
+    def test_losses_keep_the_supply_s_share_and_never_add_months(self):
+        """Review of #2355. A battle's screens take its losses first, which raises the tenders' share and
+        the months a fleet carries: the supply stays as it was. Were the months to fall (stubbed here:
+        the cut halves them), the supply keeps its share of them."""
+        for roles, loss in (({"war": (10, 10), "tender": (10, 10)}, 5), ({"war": (10, 10), "tender": (10, 10)}, 15),
+                            ({"carrier": (10, 10), "tender": (10, 10)}, 8)):
+            with self.subTest(roles=roles, loss=loss):
+                fx = self._MonthFx(op=1)
+                fx.fleet(1, loc=4, supply=0.5, **roles)
+                before, months = fx.vars["sr_fl_1_supply"], fx.num("sr_fl_1_endurance")
+                fx.locals["sr_fl_loss"] = _fxn(loss)
+                fx.effect("sr_fl_take_losses_at", N=1)
+                self.assertGreaterEqual(fx.num("sr_fl_1_endurance"), months)
+                self.assertEqual(fx.vars["sr_fl_1_supply"], before)
+
+        class Halved(self._MonthFx):
+            STUBS = self._MonthFx.STUBS + ("sr_fl_cut_role",)
+            cut = False
+
+            def stub(self, key):
+                self.cut = self.cut or key == "sr_fl_cut_role"
+
+            def num(self, v):
+                out = super().num(v)
+                return out // 2 if v == "sr_fl_1_endurance" and self.cut else out
+        fx = Halved(op=1)
+        fx.fleet(1, loc=4, war=(10, 10), tender=(10, 10), supply=0.5)   # 72 months, 36 of supply
+        fx.locals["sr_fl_loss"] = _fxn(5)
+        fx.effect("sr_fl_take_losses_at", N=1)
+        self.assertEqual(fx.vars["sr_fl_1_supply"], _fxn(18))
+
+    def test_an_ai_fleet_that_can_never_leave_is_disbanded(self):
+        """Review of #2355, after the owner's ruling for the AI's colony fleets ("If neither is
+        possible, just delete the fleet for AI"): away from a dock, out of supply and short of the
+        cheapest leg out at any phase, an AI fleet is disbanded at once; a player's bleeds on, and one
+        with the propellant for that leg waits for it."""
+        for ai, dv, supply, gone in ((True, 1.0, 0, True), (False, 1.0, 0, False), (True, 3.0, 0, False),
+                                     (True, 1.0, 2, False)):
+            with self.subTest(ai=ai, dv=dv, supply=supply):
+                fx = self._LegFx(op=1)
+                fx.fleet(1, loc=5, war=(10, 10), carrier=(10, 10), marines=4)
+                fx.ai = ai
+                fx.over = {"sr_leg_dv_min_from_chemical_jupiter": 2.5}
+                fx.vars["sr_fl_1_dv"], fx.vars["sr_fl_1_supply"] = _fxn(dv), _fxn(supply)
+                fx.effect("sr_fl_month_at", N=1)
+                self.assertEqual("sr_fl_1_loc" not in fx.vars, gone)
+                self.assertEqual(fx.calls.count("sr_fl_clear_at"), int(gone))
+                self.assertEqual(fx.calls.count("sr_fl_attrition_at"), int(not gone and supply == 0))
+        # The trigger covers every location but Earth (always a dock) at every pace.
+        stranded = _block(_strip(_raw(gsf.ROOT / gsf.TRIGGERS_OUT)), "sr_fl_1_stranded")
+        for lc in gsf.LOCATIONS[1:]:
+            for pace, reader in gsf.PACE_LEGS.items():
+                self.assertIn(f"AND = {{ var:sr_fl_1_loc = {lc.code} sr_fl_1_pace = {pace} "
+                              f"sr_fl_1_dv_value < sr_leg_dv_min_from_{reader}_{lc.key} }}", stranded)
 
 
 class ArrivalNoticeTest(unittest.TestCase):

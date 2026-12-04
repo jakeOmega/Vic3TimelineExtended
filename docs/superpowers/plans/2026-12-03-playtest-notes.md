@@ -482,6 +482,11 @@ Each gate is also read by the AI's choice of verb, so an AI organization without
 **Guide:** `07-social-movements.md` § Organizations and militancy ("What a Union does", "The Vanguard or
 paramilitary", "The National organization") names each gate where it lists the action.
 
+- [x] **Built** (2026-12-04, branch `pn-pa-gates`), as the table: Dynamite for Attack and the three Sabotages, with a
+      fallback to Street Fight and terms for an Armed organization left with no verb; the attack on civilians
+      ungated; Identification Documents for a Sweep; Terrorism and Antiterrorism halving Protect's authority; Mass
+      Surveillance and Automated Surveillance +5 exposure each. `private_actors.md` § Organizations, "Technology gates".
+
 ## P6. Oversight doesn't reach organizations; per-actor toggles
 
 > "I have Oversight on, and have the Socialist movement's organization under Restrained, but I can still run
