@@ -385,6 +385,10 @@ class RowsTest(unittest.TestCase):
         orgv_text = (ROOT / "common/scripted_effects/te_pa_orgv_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + orgv_text + "}"))[0]["te_pa_orgv_row_copy"][1])
+        # P2 of the 2026-12-03 play-test notes: the firm's branch calls te_pa_fw_row_sync, What Our Firms Want's names
+        favor_text = (ROOT / "common/scripted_effects/te_pa_favor_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + favor_text + "}"))[0]["te_pa_fw_row_sync"][1])
         # U3: a holding's ceiling terms, a line a term in its list te_pa_ct_terms_<h>, whose copy and zero modes write
         # te_pa_r_ct_<h>_<t> (te_pa_strength_effects.txt § Ceiling terms); the sync runs them through te_pa_ct_row,
         # an organization's copy and its secret holdings' through te_pa_ct_terms_<h> itself

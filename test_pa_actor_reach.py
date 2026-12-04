@@ -442,10 +442,16 @@ WALKS = {
     "te_pa_fv_ai_peace": {"any_company": ["firm"], "ordered_company": ["firm"]},
     "te_pa_fv_inv_list_open": {"every_company": ["firm"]},
     "te_pa_fv_inv_state_monthly": {"every_company": ["firm"]},
+    # P2 of the play-test notes of 2026-12-03: Favor's three more routes and What Our Firms Want are firms' alone (a
+    # movement actor exports nothing, researches nothing and holds no concession)
+    "te_pa_fv_mk_monthly": {"every_company": ["firm", "firm"]},
     "te_pa_fv_rd_broken": {"every_company": ["firm"]},
     "te_pa_fv_rd_kept": {"every_company": ["firm"]},
     "te_pa_fv_req2_resume": {"every_company": ["firm"]},
     "te_pa_fv_sued": {"every_company": ["firm"], "ordered_in_list:te_pa_fv_buyers": ["firm"]},
+    "te_pa_fv_tech_settle": {"every_company": ["firm"]},
+    "te_pa_fv_wants_law_passed": {"every_company": ["firm"]},
+    "te_pa_fw_firms_n": {"every_company": ["firm"]},
     "te_pa_gen_ver_state": {"random_company": ["firm", "firm", "firm"]},
     "te_pa_holds_cartels": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_k_found_claimed": {"any_company": ["firm"]},

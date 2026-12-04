@@ -945,8 +945,12 @@ class RuleAndClearTest(unittest.TestCase):
         # the scandal's two are the country's, not the firm's: its refresh drops them once its month has passed
         # (MarkAndScandalTest), and a rule-off keeps them for the resume
         transient |= {"te_pa_fv_scandal_until", "te_pa_fv_scandal_kind"}
+        # P2 of the 2026-12-03 play-test notes: a month's count of earners, the country's, gone in the same effect
+        transient |= {"te_pa_fv_mk_n", "te_pa_fv_tw_n"}
         clear = flat(block(FX, "te_pa_favor_clear")) + " " + flat(block(FX, "te_pa_fv_tariff_clear")).replace(
             "$S$", "out") + " " + flat(block(FX, "te_pa_fv_cm_unmark")) + " " + flat(block(FX, "te_pa_fv_back_drop"))
+        self.assertIn("te_pa_fv_p2_clear = yes", flat(block(FX, "te_pa_favor_clear")))
+        clear += " " + flat(block(FX, "te_pa_fv_p2_clear"))
         self.assertIn("te_pa_fv_back_drop = yes", flat(block(FX, "te_pa_favor_clear")))
         for var in sorted(written - transient):
             with self.subTest(var=var):
@@ -1004,7 +1008,7 @@ class SurfacesTest(unittest.TestCase):
 
     def test_every_ledger_code_has_its_words(self):
         custom = read("common/customizable_localization/te_pa_custom_loc.txt")
-        for verb in (200, 201, 202, 203, 204, 205, 210, 211, 212, 213, 214, 215, 216, 217, 218):
+        for verb in (200, 201, 202, 203, 204, 205, 210, 211, 212, 213, 214, 215, 216, 217, 218, 460, 461, 462):
             with self.subTest(verb=verb):
                 self.assertIn(f"var:te_pa_l_verb ?= {verb} }}", custom)
                 self.assertIn(f"te_pa_ledger_verb_{verb}", self.loc)

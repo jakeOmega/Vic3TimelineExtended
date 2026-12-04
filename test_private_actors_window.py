@@ -789,10 +789,12 @@ class PetitionBoxTest(unittest.TestCase):
         self.assertEqual(sections[:2], ["te_pa_overview_panel", "te_pa_petition_panel"])
         wide = _type_body(self.gui, "te_pa_wide_sections")
         column = wide[wide.index('blockoverride "column_1"'):wide.index('blockoverride "column_2"')]
-        # the QoL pass's Standing Orders follow the box, and the chassis S3's movement actors them
+        # the QoL pass's Standing Orders follow the box, What Our Firms Want them (P2 of the 2026-12-03 play-test
+        # notes), and the chassis S3's movement actors that
         self.assertEqual(re.findall(r"(te_pa_\w+_panel) = \{\}", column), ["te_pa_overview_panel",
                                                                            "te_pa_petition_panel",
                                                                            "te_pa_orders_panel",
+                                                                           "te_pa_wants_panel",
                                                                            "te_pa_ma_roster_panel"])
         panel = _type_body(self.gui, "te_pa_petition_panel")
         self.assertIn("te_pa_petition_box = {}", panel)
