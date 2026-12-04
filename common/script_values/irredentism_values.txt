@@ -265,9 +265,14 @@ irr_demander_army_ratio = {
 	}
 }
 
-# irredentism.14: an overlord's answer to a demand for its subject's state.
-# Allowing the cession earns the goodwill a country's own cession earns
-# (irredentism.2.b, +10). Forbidding it costs relations with the demander, which
-# then opens its diplomatic play as it does on any refusal. Owner-tunable.
+# irredentism.14: an overlord's answer to a cession its subject agreed to.
+# Allowing it earns the goodwill a country's own cession earns
+# (irredentism.2.b, +10); so does staying out of a play against the subject
+# (irredentism.15.b). Forbidding it costs relations with the demander, which
+# then opens its diplomatic play as it does on any refusal. Where no play can
+# open (either side is in another), forbidding costs twice as much, so that an
+# overlord can't forbid for free by waiting until the demander is busy.
+# Owner-tunable.
 irr_overlord_allow_relations = 10
 irr_overlord_forbid_relations = -20
+irr_overlord_forbid_unopposed_relations = -40

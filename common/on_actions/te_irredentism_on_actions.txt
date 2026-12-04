@@ -10,7 +10,10 @@
 # can end as a country with no word to its overlord (play-test notes of
 # 2026-12-04: the owner's dominion Oregon, absorbed by the North American
 # Union). This hook asks the overlord, a day after the play opens, whether to
-# stand by its subject (irredentism.15).
+# stand by its subject (irredentism.15). An overlord already in another play
+# can't join, and gets a feed notice instead (irr_play_against_subject_notice).
+# An initiator that is a subject of the same overlord is left out: a quarrel
+# between two of its own subjects is not a third party's claim.
 #
 # Only an irredentist's play: one whose initiator has the decolonization
 # technology (irredentism's own gate) and claims a homeland of its own culture
@@ -39,6 +42,8 @@ irr_play_against_subject_on_started = {
 				has_claim_by = scope:initiator
 			}
 		}
+		# After the target's own test, so that its overlord is set.
+		scope:initiator = { NOT = { is_subject_of = scope:target.overlord } }
 	}
 	effect = {
 		save_scope_as = irr_play
@@ -48,7 +53,13 @@ irr_play_against_subject_on_started = {
 		scope:target = {
 			save_scope_as = target_country
 			overlord = {
-				trigger_event = { id = irredentism.15 days = 1 popup = yes }
+				if = {
+					limit = { is_diplomatic_play_committed_participant = no }
+					trigger_event = { id = irredentism.15 days = 1 popup = yes }
+				}
+				else = {
+					post_notification = irr_play_against_subject_notice
+				}
 			}
 		}
 	}
