@@ -3913,6 +3913,28 @@ def od_best_candidates(plan: Plan, ideology: str, group: str, way=None) -> list:
     return [(level, n, law, rules_out) for _s, _near, n, level, law, rules_out in sorted(out)]
 
 
+# The two passes of te_pa_gen_od_best (the coordinator's ruling of 2026-12-04: the cause's order is its priority).
+# Pass A takes, in the type's group order, the first group with a law the ideology approves or better (level 4) above
+# the law in force, or, on a ladder the type has a way on, any law the ladder lets it ask for (level 3 and up); pass B,
+# only where pass A finds none, a law it rates neutral (level 3) off those ladders, in the same order.
+_OD_PASS_A_LEVEL = 4
+_OD_PASS_B_LEVEL = 3
+
+
+def _od_passes(movement: str, groups, candidates: dict) -> list:
+    """te_pa_gen_od_best's reading order for a type and one of its ideologies: (group, the lowest level its value may
+    return to win there), pass A then pass B; a group with no candidate at that level is left out."""
+    out = []
+    for g in groups:
+        floor = _OD_PASS_B_LEVEL if od_way(movement, g) else _OD_PASS_A_LEVEL
+        if any(level >= floor for level, *_rest in candidates[g]):
+            out.append((g, floor))
+    for g in groups:
+        if not od_way(movement, g) and any(level == _OD_PASS_B_LEVEL for level, *_rest in candidates[g]):
+            out.append((g, _OD_PASS_B_LEVEL))
+    return out
+
+
 def _od_value_name(ideology: str, group: str, way=None) -> str:
     return (f"te_pa_gen_odb_{ideology.removeprefix('ideology_')}_{group.removeprefix('lawgroup_')}"
             + (f"_{way}" if way else ""))
@@ -3921,7 +3943,7 @@ def _od_value_name(ideology: str, group: str, way=None) -> str:
 def render_org_demand_best(plan: Plan) -> tuple[str, str]:
     """The follow-up of 2026-12-04 (the owner: a cause's organization asks "for something for their constituents"):
     where its movement's most desired law does not count (outside its cause, closed, or against its type's way on a
-    ladder), an organization's Demand is the law of its cause that its ideology rates highest above the law in force.
+    ladder), an organization's Demand is a law of its cause, read in its cause's order (_od_passes).
     Returns the values (one per ideology and group that has a candidate, te_pa_gen_odb_*; the choice,
     te_pa_gen_od_best; the governing groups against the Demand, counted) and the triggers (the self-check's reading of
     a movement's ideology; a group against the Demand, for Recognize's and Terms' cost)."""
@@ -3952,12 +3974,14 @@ def render_org_demand_best(plan: Plan) -> tuple[str, str]:
         lines.append("}")
         values.append(_block(lines))
     lines = _comment(
-        "Scope: a political movement, an organization. The law of its cause (ORG_DEMAND_GROUPS) that its ideology rates "
-        "highest above the law in force, by its number in ORG_DEMAND_LAWS; 0 with none, which is an organization "
-        "content with every law that bears on its people. The ideology is the first of its type's (each it may be set "
-        "at creation, then its own) the movement holds, the last where it holds none of the others. Of the type's "
-        "groups, the higher level first, then the group in the table's order (each group's best, te_pa_gen_odb_*). "
-        "te_pa_orgv_turn writes it where the movement's most desired law does not count (the follow-up of 2026-12-04).")
+        "Scope: a political movement, an organization. A law of its cause (ORG_DEMAND_GROUPS), by its number in "
+        "ORG_DEMAND_LAWS; 0 with none, which is an organization content with every law that bears on its people. The "
+        "ideology is the first of its type's (each it may be set at creation, then its own) the movement holds, the "
+        "last where it holds none of the others. The type's group order is its cause's priority: pass A, the first "
+        "group with a law the ideology approves or better above the law in force, or on a ladder the type has a way "
+        "on any law the ladder lets it ask for; pass B, a neutral law off those ladders, in the same order (each "
+        "group's best, te_pa_gen_odb_*; _od_passes). te_pa_orgv_turn writes it where the movement's most desired law "
+        "does not count (the follow-up of 2026-12-04).")
     lines += ["te_pa_gen_od_best = {", "\tvalue = 0"]
     first_type = True
     for movement in cfg.MA_HOSTED:
@@ -3966,14 +3990,11 @@ def render_org_demand_best(plan: Plan) -> tuple[str, str]:
         branches = []
         for ideology in options:
             mine = {g: pairs.get((ideology, g, od_way(movement, g)), ()) for g in groups}
-            levels = sorted({level for g in groups for level, *_rest in mine[g]}, reverse=True)
             cascade = []
-            for level in levels:
-                for g in groups:
-                    if any(c[0] == level for c in mine[g]):
-                        name = _od_value_name(ideology, g, od_way(movement, g))
-                        cascade.append(f"{'if' if not cascade else 'else_if'} = {{ limit = {{ {name} >= "
-                                       f"{level * _OD_LEVEL_STEP} }} value = {name} }}")
+            for g, floor in _od_passes(movement, groups, mine):
+                name = _od_value_name(ideology, g, od_way(movement, g))
+                cascade.append(f"{'if' if not cascade else 'else_if'} = {{ limit = {{ {name} >= "
+                               f"{floor * _OD_LEVEL_STEP} }} value = {name} }}")
             branches.append((ideology, cascade))
         if not any(cascade for _i, cascade in branches):
             continue
@@ -4028,6 +4049,13 @@ def render_org_demand_best(plan: Plan) -> tuple[str, str]:
     hostile += [f"\t\tAND = {{ scope:$MV$ = {{ var:te_pa_org_demand ?= {n} }} law_stance = {{ law = law_type:{key} "
                 f"value < neutral }} }}" for n, key, _law in org_demand_laws(plan)]
     hostile += ["\t}", "}"]
+    labor = [n for n, key, _law in org_demand_laws(plan) if plan.od_groups.get(key) in cfg.LABOR_LAW_GROUPS]
+    hostile += [""] + _comment(
+        "Scope: a political movement, an organization; VAR names a record field holding a Demand's number "
+        "(ORG_DEMAND_LAWS). That law is a labor law, of one of the four groups the firms' labor pick reads "
+        "(LABOR_LAW_GROUPS): Labor's Share pressure reads it (te_pa_p_o_share_value; the follow-up of 2026-12-04, "
+        "where it read the movement's raw most desired law). False with no number.")
+    hostile += ["te_pa_gen_od_labor = {", "\tOR = {", *(f"\t\tvar:$VAR$ ?= {n}" for n in labor), "\t}", "}"]
     return "\n".join(values), "\n".join([_block(trig), _block(trig_several), _block(hostile)])
 
 

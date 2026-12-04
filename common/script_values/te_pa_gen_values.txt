@@ -32928,40 +32928,34 @@ te_pa_gen_odb_tsarist_movement_governance_principles = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_parliamentary_republic } any_law = { type = law_type:law_parliamentary_republic law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy has_law = law_type:law_theocracy } } } } value = 3072 }
 }
 
-# Scope: a political movement, an organization. The law of its cause (ORG_DEMAND_GROUPS) that its ideology
-# rates highest above the law in force, by its number in ORG_DEMAND_LAWS; 0 with none, which is an
-# organization content with every law that bears on its people. The ideology is the first of its type's (each
-# it may be set at creation, then its own) the movement holds, the last where it holds none of the others. Of
-# the type's groups, the higher level first, then the group in the table's order (each group's best,
-# te_pa_gen_odb_*). te_pa_orgv_turn writes it where the movement's most desired law does not count (the
-# follow-up of 2026-12-04).
+# Scope: a political movement, an organization. A law of its cause (ORG_DEMAND_GROUPS), by its number in
+# ORG_DEMAND_LAWS; 0 with none, which is an organization content with every law that bears on its people. The
+# ideology is the first of its type's (each it may be set at creation, then its own) the movement holds, the
+# last where it holds none of the others. The type's group order is its cause's priority: pass A, the first
+# group with a law the ideology approves or better above the law in force, or on a ladder the type has a way
+# on any law the ladder lets it ask for; pass B, a neutral law off those ladders, in the same order (each
+# group's best, te_pa_gen_odb_*; _od_passes). te_pa_orgv_turn writes it where the movement's most desired law
+# does not count (the follow-up of 2026-12-04).
 te_pa_gen_od_best = {
 	value = 0
 	if = {
 		limit = { is_political_movement_type = movement_labor }
-		if = { limit = { te_pa_gen_odb_labor_movement_labour_associations >= 5000 } value = te_pa_gen_odb_labor_movement_labour_associations }
-		else_if = { limit = { te_pa_gen_odb_labor_movement_ministry_of_labor >= 5000 } value = te_pa_gen_odb_labor_movement_ministry_of_labor }
-		else_if = { limit = { te_pa_gen_odb_labor_movement_welfare >= 5000 } value = te_pa_gen_odb_labor_movement_welfare }
-		else_if = { limit = { te_pa_gen_odb_labor_movement_automation_policy >= 5000 } value = te_pa_gen_odb_labor_movement_automation_policy }
+		if = { limit = { te_pa_gen_odb_labor_movement_labour_associations >= 4000 } value = te_pa_gen_odb_labor_movement_labour_associations }
 		else_if = { limit = { te_pa_gen_odb_labor_movement_labor_rights >= 4000 } value = te_pa_gen_odb_labor_movement_labor_rights }
+		else_if = { limit = { te_pa_gen_odb_labor_movement_ministry_of_labor >= 4000 } value = te_pa_gen_odb_labor_movement_ministry_of_labor }
 		else_if = { limit = { te_pa_gen_odb_labor_movement_childrens_rights >= 4000 } value = te_pa_gen_odb_labor_movement_childrens_rights }
-		else_if = { limit = { te_pa_gen_odb_labor_movement_labour_associations >= 4000 } value = te_pa_gen_odb_labor_movement_labour_associations }
 		else_if = { limit = { te_pa_gen_odb_labor_movement_welfare >= 4000 } value = te_pa_gen_odb_labor_movement_welfare }
 		else_if = { limit = { te_pa_gen_odb_labor_movement_automation_policy >= 4000 } value = te_pa_gen_odb_labor_movement_automation_policy }
-		else_if = { limit = { te_pa_gen_odb_labor_movement_labor_rights >= 3000 } value = te_pa_gen_odb_labor_movement_labor_rights }
 		else_if = { limit = { te_pa_gen_odb_labor_movement_labour_associations >= 3000 } value = te_pa_gen_odb_labor_movement_labour_associations }
+		else_if = { limit = { te_pa_gen_odb_labor_movement_labor_rights >= 3000 } value = te_pa_gen_odb_labor_movement_labor_rights }
 		else_if = { limit = { te_pa_gen_odb_labor_movement_welfare >= 3000 } value = te_pa_gen_odb_labor_movement_welfare }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_socialist }
 		if = {
 			limit = { has_ideology = ideology:ideology_state_socialist_movement }
-			if = { limit = { te_pa_gen_odb_state_socialist_movement_labor_rights >= 5000 } value = te_pa_gen_odb_state_socialist_movement_labor_rights }
-			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_welfare >= 5000 } value = te_pa_gen_odb_state_socialist_movement_welfare }
-			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_economic_system >= 5000 } value = te_pa_gen_odb_state_socialist_movement_economic_system }
-			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_taxation >= 5000 } value = te_pa_gen_odb_state_socialist_movement_taxation }
+			if = { limit = { te_pa_gen_odb_state_socialist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_state_socialist_movement_labour_associations }
 			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_labor_rights >= 4000 } value = te_pa_gen_odb_state_socialist_movement_labor_rights }
-			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_state_socialist_movement_labour_associations }
 			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_welfare >= 4000 } value = te_pa_gen_odb_state_socialist_movement_welfare }
 			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_health_system >= 4000 } value = te_pa_gen_odb_state_socialist_movement_health_system }
 			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_economic_system >= 4000 } value = te_pa_gen_odb_state_socialist_movement_economic_system }
@@ -32973,31 +32967,27 @@ te_pa_gen_od_best = {
 		}
 		else_if = {
 			limit = { has_ideology = ideology:ideology_revolutionary_socialist_movement }
-			if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_automation_policy >= 5000 } value = te_pa_gen_odb_revolutionary_socialist_movement_automation_policy }
-			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_revolutionary_socialist_movement_governance_principles }
-			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_revolutionary_socialist_movement_labour_associations }
+			if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_revolutionary_socialist_movement_labour_associations }
 			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_automation_policy >= 4000 } value = te_pa_gen_odb_revolutionary_socialist_movement_automation_policy }
 			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_economic_system >= 4000 } value = te_pa_gen_odb_revolutionary_socialist_movement_economic_system }
 			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_revolutionary_socialist_movement_distribution_of_power }
+			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_revolutionary_socialist_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_labour_associations >= 3000 } value = te_pa_gen_odb_revolutionary_socialist_movement_labour_associations }
 			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_economic_system >= 3000 } value = te_pa_gen_odb_revolutionary_socialist_movement_economic_system }
 			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_revolutionary_socialist_movement_distribution_of_power }
 		}
 		else = {
-			if = { limit = { te_pa_gen_odb_socialist_movement_labour_associations >= 5000 } value = te_pa_gen_odb_socialist_movement_labour_associations }
-			else_if = { limit = { te_pa_gen_odb_socialist_movement_ministry_of_labor >= 5000 } value = te_pa_gen_odb_socialist_movement_ministry_of_labor }
-			else_if = { limit = { te_pa_gen_odb_socialist_movement_automation_policy >= 5000 } value = te_pa_gen_odb_socialist_movement_automation_policy }
-			else_if = { limit = { te_pa_gen_odb_socialist_movement_antitrust >= 5000 } value = te_pa_gen_odb_socialist_movement_antitrust }
+			if = { limit = { te_pa_gen_odb_socialist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_socialist_movement_labour_associations }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_labor_rights >= 4000 } value = te_pa_gen_odb_socialist_movement_labor_rights }
-			else_if = { limit = { te_pa_gen_odb_socialist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_socialist_movement_labour_associations }
+			else_if = { limit = { te_pa_gen_odb_socialist_movement_ministry_of_labor >= 4000 } value = te_pa_gen_odb_socialist_movement_ministry_of_labor }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_automation_policy >= 4000 } value = te_pa_gen_odb_socialist_movement_automation_policy }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_economic_system >= 4000 } value = te_pa_gen_odb_socialist_movement_economic_system }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_antitrust >= 4000 } value = te_pa_gen_odb_socialist_movement_antitrust }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_taxation >= 4000 } value = te_pa_gen_odb_socialist_movement_taxation }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_socialist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_socialist_movement_governance_principles }
-			else_if = { limit = { te_pa_gen_odb_socialist_movement_labor_rights >= 3000 } value = te_pa_gen_odb_socialist_movement_labor_rights }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_labour_associations >= 3000 } value = te_pa_gen_odb_socialist_movement_labour_associations }
+			else_if = { limit = { te_pa_gen_odb_socialist_movement_labor_rights >= 3000 } value = te_pa_gen_odb_socialist_movement_labor_rights }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_economic_system >= 3000 } value = te_pa_gen_odb_socialist_movement_economic_system }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_taxation >= 3000 } value = te_pa_gen_odb_socialist_movement_taxation }
 			else_if = { limit = { te_pa_gen_odb_socialist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_socialist_movement_distribution_of_power }
@@ -33006,41 +32996,35 @@ te_pa_gen_od_best = {
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_communist }
-		if = { limit = { te_pa_gen_odb_communist_movement_ministry_of_labor >= 5000 } value = te_pa_gen_odb_communist_movement_ministry_of_labor }
-		else_if = { limit = { te_pa_gen_odb_communist_movement_automation_policy >= 5000 } value = te_pa_gen_odb_communist_movement_automation_policy }
-		else_if = { limit = { te_pa_gen_odb_communist_movement_antitrust >= 5000 } value = te_pa_gen_odb_communist_movement_antitrust }
-		else_if = { limit = { te_pa_gen_odb_communist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_communist_movement_governance_principles }
+		if = { limit = { te_pa_gen_odb_communist_movement_economic_system >= 4000 } value = te_pa_gen_odb_communist_movement_economic_system }
 		else_if = { limit = { te_pa_gen_odb_communist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_communist_movement_labour_associations }
+		else_if = { limit = { te_pa_gen_odb_communist_movement_ministry_of_labor >= 4000 } value = te_pa_gen_odb_communist_movement_ministry_of_labor }
 		else_if = { limit = { te_pa_gen_odb_communist_movement_automation_policy >= 4000 } value = te_pa_gen_odb_communist_movement_automation_policy }
-		else_if = { limit = { te_pa_gen_odb_communist_movement_economic_system >= 4000 } value = te_pa_gen_odb_communist_movement_economic_system }
 		else_if = { limit = { te_pa_gen_odb_communist_movement_antitrust >= 4000 } value = te_pa_gen_odb_communist_movement_antitrust }
 		else_if = { limit = { te_pa_gen_odb_communist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_communist_movement_distribution_of_power }
-		else_if = { limit = { te_pa_gen_odb_communist_movement_labour_associations >= 3000 } value = te_pa_gen_odb_communist_movement_labour_associations }
+		else_if = { limit = { te_pa_gen_odb_communist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_communist_movement_governance_principles }
 		else_if = { limit = { te_pa_gen_odb_communist_movement_economic_system >= 3000 } value = te_pa_gen_odb_communist_movement_economic_system }
+		else_if = { limit = { te_pa_gen_odb_communist_movement_labour_associations >= 3000 } value = te_pa_gen_odb_communist_movement_labour_associations }
 		else_if = { limit = { te_pa_gen_odb_communist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_communist_movement_distribution_of_power }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_anarchist }
-		if = { limit = { te_pa_gen_odb_anarchist_movement_automation_policy >= 5000 } value = te_pa_gen_odb_anarchist_movement_automation_policy }
-		else_if = { limit = { te_pa_gen_odb_anarchist_movement_economic_system >= 5000 } value = te_pa_gen_odb_anarchist_movement_economic_system }
-		else_if = { limit = { te_pa_gen_odb_anarchist_movement_antitrust >= 5000 } value = te_pa_gen_odb_anarchist_movement_antitrust }
-		else_if = { limit = { te_pa_gen_odb_anarchist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_anarchist_movement_distribution_of_power }
-		else_if = { limit = { te_pa_gen_odb_anarchist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_anarchist_movement_governance_principles }
-		else_if = { limit = { te_pa_gen_odb_anarchist_movement_free_speech >= 5000 } value = te_pa_gen_odb_anarchist_movement_free_speech }
+		if = { limit = { te_pa_gen_odb_anarchist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_anarchist_movement_distribution_of_power }
+		else_if = { limit = { te_pa_gen_odb_anarchist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_anarchist_movement_governance_principles }
+		else_if = { limit = { te_pa_gen_odb_anarchist_movement_economic_system >= 4000 } value = te_pa_gen_odb_anarchist_movement_economic_system }
 		else_if = { limit = { te_pa_gen_odb_anarchist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_anarchist_movement_labour_associations }
 		else_if = { limit = { te_pa_gen_odb_anarchist_movement_automation_policy >= 4000 } value = te_pa_gen_odb_anarchist_movement_automation_policy }
 		else_if = { limit = { te_pa_gen_odb_anarchist_movement_antitrust >= 4000 } value = te_pa_gen_odb_anarchist_movement_antitrust }
-		else_if = { limit = { te_pa_gen_odb_anarchist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_anarchist_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_anarchist_movement_free_speech >= 4000 } value = te_pa_gen_odb_anarchist_movement_free_speech }
 		else_if = { limit = { te_pa_gen_odb_anarchist_movement_policing >= 4000 } value = te_pa_gen_odb_anarchist_movement_policing }
-		else_if = { limit = { te_pa_gen_odb_anarchist_movement_labour_associations >= 3000 } value = te_pa_gen_odb_anarchist_movement_labour_associations }
-		else_if = { limit = { te_pa_gen_odb_anarchist_movement_economic_system >= 3000 } value = te_pa_gen_odb_anarchist_movement_economic_system }
 		else_if = { limit = { te_pa_gen_odb_anarchist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_anarchist_movement_distribution_of_power }
+		else_if = { limit = { te_pa_gen_odb_anarchist_movement_economic_system >= 3000 } value = te_pa_gen_odb_anarchist_movement_economic_system }
+		else_if = { limit = { te_pa_gen_odb_anarchist_movement_labour_associations >= 3000 } value = te_pa_gen_odb_anarchist_movement_labour_associations }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_nihilist }
-		if = { limit = { te_pa_gen_odb_nihilist_movement_church_and_state >= 5000 } value = te_pa_gen_odb_nihilist_movement_church_and_state }
-		else_if = { limit = { te_pa_gen_odb_nihilist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_nihilist_movement_governance_principles }
+		if = { limit = { te_pa_gen_odb_nihilist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_nihilist_movement_governance_principles }
+		else_if = { limit = { te_pa_gen_odb_nihilist_movement_church_and_state >= 4000 } value = te_pa_gen_odb_nihilist_movement_church_and_state }
 		else_if = { limit = { te_pa_gen_odb_nihilist_movement_ministry_of_religion >= 4000 } value = te_pa_gen_odb_nihilist_movement_ministry_of_religion }
 		else_if = { limit = { te_pa_gen_odb_nihilist_movement_governance_principles >= 3000 } value = te_pa_gen_odb_nihilist_movement_governance_principles }
 		else_if = { limit = { te_pa_gen_odb_nihilist_movement_church_and_state >= 3000 } value = te_pa_gen_odb_nihilist_movement_church_and_state }
@@ -33049,41 +33033,30 @@ te_pa_gen_od_best = {
 		limit = { is_political_movement_type = movement_fascist }
 		if = {
 			limit = { has_ideology = ideology:ideology_integralist_movement }
-			if = { limit = { te_pa_gen_odb_integralist_movement_church_and_state >= 5000 } value = te_pa_gen_odb_integralist_movement_church_and_state }
-			else_if = { limit = { te_pa_gen_odb_integralist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_integralist_movement_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_integralist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_integralist_movement_governance_principles }
-			else_if = { limit = { te_pa_gen_odb_integralist_movement_labour_associations >= 5000 } value = te_pa_gen_odb_integralist_movement_labour_associations }
-			else_if = { limit = { te_pa_gen_odb_integralist_movement_citizenship_narrow >= 4000 } value = te_pa_gen_odb_integralist_movement_citizenship_narrow }
+			if = { limit = { te_pa_gen_odb_integralist_movement_citizenship_narrow >= 3000 } value = te_pa_gen_odb_integralist_movement_citizenship_narrow }
+			else_if = { limit = { te_pa_gen_odb_integralist_movement_minority_rights_narrow >= 3000 } value = te_pa_gen_odb_integralist_movement_minority_rights_narrow }
 			else_if = { limit = { te_pa_gen_odb_integralist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_integralist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_integralist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_integralist_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_integralist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_integralist_movement_labour_associations }
-			else_if = { limit = { te_pa_gen_odb_integralist_movement_citizenship_narrow >= 3000 } value = te_pa_gen_odb_integralist_movement_citizenship_narrow }
-			else_if = { limit = { te_pa_gen_odb_integralist_movement_minority_rights_narrow >= 3000 } value = te_pa_gen_odb_integralist_movement_minority_rights_narrow }
+			else_if = { limit = { te_pa_gen_odb_integralist_movement_church_and_state >= 4000 } value = te_pa_gen_odb_integralist_movement_church_and_state }
 			else_if = { limit = { te_pa_gen_odb_integralist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_integralist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_integralist_movement_governance_principles >= 3000 } value = te_pa_gen_odb_integralist_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_integralist_movement_labour_associations >= 3000 } value = te_pa_gen_odb_integralist_movement_labour_associations }
 		}
 		else = {
-			if = { limit = { te_pa_gen_odb_fascist_movement_citizenship_narrow >= 5000 } value = te_pa_gen_odb_fascist_movement_citizenship_narrow }
-			else_if = { limit = { te_pa_gen_odb_fascist_movement_minority_rights_narrow >= 5000 } value = te_pa_gen_odb_fascist_movement_minority_rights_narrow }
-			else_if = { limit = { te_pa_gen_odb_fascist_movement_language_policy >= 5000 } value = te_pa_gen_odb_fascist_movement_language_policy }
-			else_if = { limit = { te_pa_gen_odb_fascist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_fascist_movement_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_fascist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_fascist_movement_governance_principles }
-			else_if = { limit = { te_pa_gen_odb_fascist_movement_state_power >= 5000 } value = te_pa_gen_odb_fascist_movement_state_power }
-			else_if = { limit = { te_pa_gen_odb_fascist_movement_citizenship_narrow >= 4000 } value = te_pa_gen_odb_fascist_movement_citizenship_narrow }
-			else_if = { limit = { te_pa_gen_odb_fascist_movement_minority_rights_narrow >= 4000 } value = te_pa_gen_odb_fascist_movement_minority_rights_narrow }
+			if = { limit = { te_pa_gen_odb_fascist_movement_citizenship_narrow >= 3000 } value = te_pa_gen_odb_fascist_movement_citizenship_narrow }
+			else_if = { limit = { te_pa_gen_odb_fascist_movement_minority_rights_narrow >= 3000 } value = te_pa_gen_odb_fascist_movement_minority_rights_narrow }
 			else_if = { limit = { te_pa_gen_odb_fascist_movement_language_policy >= 4000 } value = te_pa_gen_odb_fascist_movement_language_policy }
 			else_if = { limit = { te_pa_gen_odb_fascist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_fascist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_fascist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_fascist_movement_governance_principles }
-			else_if = { limit = { te_pa_gen_odb_fascist_movement_minority_rights_narrow >= 3000 } value = te_pa_gen_odb_fascist_movement_minority_rights_narrow }
+			else_if = { limit = { te_pa_gen_odb_fascist_movement_state_power >= 4000 } value = te_pa_gen_odb_fascist_movement_state_power }
 			else_if = { limit = { te_pa_gen_odb_fascist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_fascist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_fascist_movement_governance_principles >= 3000 } value = te_pa_gen_odb_fascist_movement_governance_principles }
 		}
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_anti_communist }
-		if = { limit = { te_pa_gen_odb_anti_communist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_anti_communist_movement_distribution_of_power }
-		else_if = { limit = { te_pa_gen_odb_anti_communist_movement_economic_system >= 4000 } value = te_pa_gen_odb_anti_communist_movement_economic_system }
+		if = { limit = { te_pa_gen_odb_anti_communist_movement_economic_system >= 4000 } value = te_pa_gen_odb_anti_communist_movement_economic_system }
 		else_if = { limit = { te_pa_gen_odb_anti_communist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_anti_communist_movement_labour_associations }
 		else_if = { limit = { te_pa_gen_odb_anti_communist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_anti_communist_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_anti_communist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_anti_communist_movement_governance_principles }
@@ -33094,16 +33067,13 @@ te_pa_gen_od_best = {
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_reactionary }
-		if = { limit = { te_pa_gen_odb_reactionary_movement_citizenship >= 5000 } value = te_pa_gen_odb_reactionary_movement_citizenship }
-		else_if = { limit = { te_pa_gen_odb_reactionary_movement_minority_rights >= 5000 } value = te_pa_gen_odb_reactionary_movement_minority_rights }
-		else_if = { limit = { te_pa_gen_odb_reactionary_movement_migration >= 5000 } value = te_pa_gen_odb_reactionary_movement_migration }
-		else_if = { limit = { te_pa_gen_odb_reactionary_movement_governance_principles >= 4000 } value = te_pa_gen_odb_reactionary_movement_governance_principles }
-		else_if = { limit = { te_pa_gen_odb_reactionary_movement_citizenship >= 4000 } value = te_pa_gen_odb_reactionary_movement_citizenship }
+		if = { limit = { te_pa_gen_odb_reactionary_movement_citizenship >= 4000 } value = te_pa_gen_odb_reactionary_movement_citizenship }
 		else_if = { limit = { te_pa_gen_odb_reactionary_movement_minority_rights >= 4000 } value = te_pa_gen_odb_reactionary_movement_minority_rights }
 		else_if = { limit = { te_pa_gen_odb_reactionary_movement_migration >= 4000 } value = te_pa_gen_odb_reactionary_movement_migration }
-		else_if = { limit = { te_pa_gen_odb_reactionary_movement_governance_principles >= 3000 } value = te_pa_gen_odb_reactionary_movement_governance_principles }
+		else_if = { limit = { te_pa_gen_odb_reactionary_movement_governance_principles >= 4000 } value = te_pa_gen_odb_reactionary_movement_governance_principles }
 		else_if = { limit = { te_pa_gen_odb_reactionary_movement_citizenship >= 3000 } value = te_pa_gen_odb_reactionary_movement_citizenship }
 		else_if = { limit = { te_pa_gen_odb_reactionary_movement_minority_rights >= 3000 } value = te_pa_gen_odb_reactionary_movement_minority_rights }
+		else_if = { limit = { te_pa_gen_odb_reactionary_movement_governance_principles >= 3000 } value = te_pa_gen_odb_reactionary_movement_governance_principles }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_pro_slavery }
@@ -33122,73 +33092,63 @@ te_pa_gen_od_best = {
 		limit = { is_political_movement_type = movement_royalist_absolutist }
 		if = {
 			limit = { has_ideology = ideology:ideology_tsarist_movement }
-			if = { limit = { te_pa_gen_odb_tsarist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_tsarist_movement_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_tsarist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_tsarist_movement_governance_principles }
-			else_if = { limit = { te_pa_gen_odb_tsarist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_tsarist_movement_governance_principles }
+			if = { limit = { te_pa_gen_odb_tsarist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_tsarist_movement_governance_principles }
+			else_if = { limit = { te_pa_gen_odb_tsarist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_tsarist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_tsarist_movement_church_and_state >= 4000 } value = te_pa_gen_odb_tsarist_movement_church_and_state }
 			else_if = { limit = { te_pa_gen_odb_tsarist_movement_citizenship >= 4000 } value = te_pa_gen_odb_tsarist_movement_citizenship }
-			else_if = { limit = { te_pa_gen_odb_tsarist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_tsarist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_tsarist_movement_governance_principles >= 3000 } value = te_pa_gen_odb_tsarist_movement_governance_principles }
+			else_if = { limit = { te_pa_gen_odb_tsarist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_tsarist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_tsarist_movement_citizenship >= 3000 } value = te_pa_gen_odb_tsarist_movement_citizenship }
 		}
 		else = {
-			if = { limit = { te_pa_gen_odb_absolutist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_absolutist_movement_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_absolutist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_absolutist_movement_governance_principles }
+			if = { limit = { te_pa_gen_odb_absolutist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_absolutist_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_absolutist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_absolutist_movement_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_absolutist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_absolutist_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_absolutist_movement_bureaucracy >= 4000 } value = te_pa_gen_odb_absolutist_movement_bureaucracy }
 			else_if = { limit = { te_pa_gen_odb_absolutist_movement_citizenship >= 4000 } value = te_pa_gen_odb_absolutist_movement_citizenship }
-			else_if = { limit = { te_pa_gen_odb_absolutist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_absolutist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_absolutist_movement_governance_principles >= 3000 } value = te_pa_gen_odb_absolutist_movement_governance_principles }
+			else_if = { limit = { te_pa_gen_odb_absolutist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_absolutist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_absolutist_movement_citizenship >= 3000 } value = te_pa_gen_odb_absolutist_movement_citizenship }
 		}
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_legitimist }
-		if = { limit = { te_pa_gen_odb_legitimist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_legitimist_movement_distribution_of_power }
-		else_if = { limit = { te_pa_gen_odb_legitimist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_legitimist_movement_governance_principles }
-		else_if = { limit = { te_pa_gen_odb_legitimist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_legitimist_movement_governance_principles }
+		if = { limit = { te_pa_gen_odb_legitimist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_legitimist_movement_governance_principles }
+		else_if = { limit = { te_pa_gen_odb_legitimist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_legitimist_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_legitimist_movement_church_and_state >= 4000 } value = te_pa_gen_odb_legitimist_movement_church_and_state }
-		else_if = { limit = { te_pa_gen_odb_legitimist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_legitimist_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_legitimist_movement_governance_principles >= 3000 } value = te_pa_gen_odb_legitimist_movement_governance_principles }
+		else_if = { limit = { te_pa_gen_odb_legitimist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_legitimist_movement_distribution_of_power }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_orleanist }
-		if = { limit = { te_pa_gen_odb_orleanist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_orleanist_movement_governance_principles }
+		if = { limit = { te_pa_gen_odb_orleanist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_orleanist_movement_governance_principles }
 		else_if = { limit = { te_pa_gen_odb_orleanist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_orleanist_movement_distribution_of_power }
-		else_if = { limit = { te_pa_gen_odb_orleanist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_orleanist_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_orleanist_movement_governance_principles >= 3000 } value = te_pa_gen_odb_orleanist_movement_governance_principles }
+		else_if = { limit = { te_pa_gen_odb_orleanist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_orleanist_movement_distribution_of_power }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_bonapartist }
-		if = { limit = { te_pa_gen_odb_bonapartist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_bonapartist_movement_distribution_of_power }
-		else_if = { limit = { te_pa_gen_odb_bonapartist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_bonapartist_movement_governance_principles }
-		else_if = { limit = { te_pa_gen_odb_bonapartist_movement_army_model >= 5000 } value = te_pa_gen_odb_bonapartist_movement_army_model }
+		if = { limit = { te_pa_gen_odb_bonapartist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_bonapartist_movement_governance_principles }
 		else_if = { limit = { te_pa_gen_odb_bonapartist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_bonapartist_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_bonapartist_movement_army_model >= 4000 } value = te_pa_gen_odb_bonapartist_movement_army_model }
-		else_if = { limit = { te_pa_gen_odb_bonapartist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_bonapartist_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_bonapartist_movement_governance_principles >= 3000 } value = te_pa_gen_odb_bonapartist_movement_governance_principles }
+		else_if = { limit = { te_pa_gen_odb_bonapartist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_bonapartist_movement_distribution_of_power }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_carlist }
 		if = {
 			limit = { has_ideology = ideology:ideology_carlist_movement_2 }
-			if = { limit = { te_pa_gen_odb_carlist_movement_2_distribution_of_power >= 5000 } value = te_pa_gen_odb_carlist_movement_2_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_governance_principles >= 5000 } value = te_pa_gen_odb_carlist_movement_2_governance_principles }
-			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_church_and_state >= 5000 } value = te_pa_gen_odb_carlist_movement_2_church_and_state }
+			if = { limit = { te_pa_gen_odb_carlist_movement_2_governance_principles >= 4000 } value = te_pa_gen_odb_carlist_movement_2_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_distribution_of_power >= 4000 } value = te_pa_gen_odb_carlist_movement_2_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_governance_principles >= 4000 } value = te_pa_gen_odb_carlist_movement_2_governance_principles }
+			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_church_and_state >= 4000 } value = te_pa_gen_odb_carlist_movement_2_church_and_state }
 			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_citizenship >= 4000 } value = te_pa_gen_odb_carlist_movement_2_citizenship }
-			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_distribution_of_power >= 3000 } value = te_pa_gen_odb_carlist_movement_2_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_governance_principles >= 3000 } value = te_pa_gen_odb_carlist_movement_2_governance_principles }
+			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_distribution_of_power >= 3000 } value = te_pa_gen_odb_carlist_movement_2_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_citizenship >= 3000 } value = te_pa_gen_odb_carlist_movement_2_citizenship }
 		}
 		else = {
-			if = { limit = { te_pa_gen_odb_carlist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_carlist_movement_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_carlist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_carlist_movement_governance_principles }
-			else_if = { limit = { te_pa_gen_odb_carlist_movement_church_and_state >= 5000 } value = te_pa_gen_odb_carlist_movement_church_and_state }
+			if = { limit = { te_pa_gen_odb_carlist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_carlist_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_carlist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_carlist_movement_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_carlist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_carlist_movement_governance_principles }
+			else_if = { limit = { te_pa_gen_odb_carlist_movement_church_and_state >= 4000 } value = te_pa_gen_odb_carlist_movement_church_and_state }
 			else_if = { limit = { te_pa_gen_odb_carlist_movement_citizenship >= 4000 } value = te_pa_gen_odb_carlist_movement_citizenship }
 			else_if = { limit = { te_pa_gen_odb_carlist_movement_governance_principles >= 3000 } value = te_pa_gen_odb_carlist_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_carlist_movement_citizenship >= 3000 } value = te_pa_gen_odb_carlist_movement_citizenship }
@@ -33198,22 +33158,18 @@ te_pa_gen_od_best = {
 		limit = { is_political_movement_type = movement_miguelist }
 		if = {
 			limit = { has_ideology = ideology:ideology_miguelist_movement_2 }
-			if = { limit = { te_pa_gen_odb_miguelist_movement_2_distribution_of_power >= 5000 } value = te_pa_gen_odb_miguelist_movement_2_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_governance_principles >= 5000 } value = te_pa_gen_odb_miguelist_movement_2_governance_principles }
-			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_church_and_state >= 5000 } value = te_pa_gen_odb_miguelist_movement_2_church_and_state }
+			if = { limit = { te_pa_gen_odb_miguelist_movement_2_governance_principles >= 4000 } value = te_pa_gen_odb_miguelist_movement_2_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_distribution_of_power >= 4000 } value = te_pa_gen_odb_miguelist_movement_2_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_governance_principles >= 4000 } value = te_pa_gen_odb_miguelist_movement_2_governance_principles }
+			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_church_and_state >= 4000 } value = te_pa_gen_odb_miguelist_movement_2_church_and_state }
 			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_citizenship >= 4000 } value = te_pa_gen_odb_miguelist_movement_2_citizenship }
-			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_distribution_of_power >= 3000 } value = te_pa_gen_odb_miguelist_movement_2_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_governance_principles >= 3000 } value = te_pa_gen_odb_miguelist_movement_2_governance_principles }
+			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_distribution_of_power >= 3000 } value = te_pa_gen_odb_miguelist_movement_2_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_citizenship >= 3000 } value = te_pa_gen_odb_miguelist_movement_2_citizenship }
 		}
 		else = {
-			if = { limit = { te_pa_gen_odb_miguelist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_miguelist_movement_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_miguelist_movement_governance_principles >= 5000 } value = te_pa_gen_odb_miguelist_movement_governance_principles }
-			else_if = { limit = { te_pa_gen_odb_miguelist_movement_church_and_state >= 5000 } value = te_pa_gen_odb_miguelist_movement_church_and_state }
+			if = { limit = { te_pa_gen_odb_miguelist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_miguelist_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_miguelist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_miguelist_movement_distribution_of_power }
-			else_if = { limit = { te_pa_gen_odb_miguelist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_miguelist_movement_governance_principles }
+			else_if = { limit = { te_pa_gen_odb_miguelist_movement_church_and_state >= 4000 } value = te_pa_gen_odb_miguelist_movement_church_and_state }
 			else_if = { limit = { te_pa_gen_odb_miguelist_movement_citizenship >= 4000 } value = te_pa_gen_odb_miguelist_movement_citizenship }
 			else_if = { limit = { te_pa_gen_odb_miguelist_movement_governance_principles >= 3000 } value = te_pa_gen_odb_miguelist_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_miguelist_movement_citizenship >= 3000 } value = te_pa_gen_odb_miguelist_movement_citizenship }
@@ -33221,7 +33177,7 @@ te_pa_gen_od_best = {
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_tokugawa_loyalist }
-		if = { limit = { te_pa_gen_odb_tokugawa_loyalist_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_tokugawa_loyalist_movement_distribution_of_power }
+		if = { limit = { te_pa_gen_odb_tokugawa_loyalist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_tokugawa_loyalist_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_tokugawa_loyalist_movement_edo_social_system >= 4000 } value = te_pa_gen_odb_tokugawa_loyalist_movement_edo_social_system }
 		else_if = { limit = { te_pa_gen_odb_tokugawa_loyalist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_tokugawa_loyalist_movement_distribution_of_power }
 	}
@@ -33233,75 +33189,58 @@ te_pa_gen_od_best = {
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_cultural_majority }
-		if = { limit = { te_pa_gen_odb_ethno_nationalist_movement_citizenship_narrow >= 5000 } value = te_pa_gen_odb_ethno_nationalist_movement_citizenship_narrow }
-		else_if = { limit = { te_pa_gen_odb_ethno_nationalist_movement_minority_rights_narrow >= 5000 } value = te_pa_gen_odb_ethno_nationalist_movement_minority_rights_narrow }
-		else_if = { limit = { te_pa_gen_odb_ethno_nationalist_movement_migration >= 5000 } value = te_pa_gen_odb_ethno_nationalist_movement_migration }
-		else_if = { limit = { te_pa_gen_odb_ethno_nationalist_movement_citizenship_narrow >= 4000 } value = te_pa_gen_odb_ethno_nationalist_movement_citizenship_narrow }
-		else_if = { limit = { te_pa_gen_odb_ethno_nationalist_movement_minority_rights_narrow >= 4000 } value = te_pa_gen_odb_ethno_nationalist_movement_minority_rights_narrow }
-		else_if = { limit = { te_pa_gen_odb_ethno_nationalist_movement_migration >= 4000 } value = te_pa_gen_odb_ethno_nationalist_movement_migration }
+		if = { limit = { te_pa_gen_odb_ethno_nationalist_movement_citizenship_narrow >= 3000 } value = te_pa_gen_odb_ethno_nationalist_movement_citizenship_narrow }
 		else_if = { limit = { te_pa_gen_odb_ethno_nationalist_movement_minority_rights_narrow >= 3000 } value = te_pa_gen_odb_ethno_nationalist_movement_minority_rights_narrow }
+		else_if = { limit = { te_pa_gen_odb_ethno_nationalist_movement_migration >= 4000 } value = te_pa_gen_odb_ethno_nationalist_movement_migration }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_cultural_minority }
 		if = {
 			limit = { has_ideology = ideology:ideology_pluralist_movement_2 }
-			if = { limit = { te_pa_gen_odb_pluralist_movement_2_citizenship_widen >= 4000 } value = te_pa_gen_odb_pluralist_movement_2_citizenship_widen }
-			else_if = { limit = { te_pa_gen_odb_pluralist_movement_2_minority_rights_widen >= 4000 } value = te_pa_gen_odb_pluralist_movement_2_minority_rights_widen }
+			if = { limit = { te_pa_gen_odb_pluralist_movement_2_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_2_minority_rights_widen }
 			else_if = { limit = { te_pa_gen_odb_pluralist_movement_2_citizenship_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_2_citizenship_widen }
-			else_if = { limit = { te_pa_gen_odb_pluralist_movement_2_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_2_minority_rights_widen }
 		}
 		else_if = {
 			limit = { has_ideology = ideology:ideology_pluralist_movement_3 }
-			if = { limit = { te_pa_gen_odb_pluralist_movement_3_citizenship_widen >= 4000 } value = te_pa_gen_odb_pluralist_movement_3_citizenship_widen }
-			else_if = { limit = { te_pa_gen_odb_pluralist_movement_3_minority_rights_widen >= 4000 } value = te_pa_gen_odb_pluralist_movement_3_minority_rights_widen }
+			if = { limit = { te_pa_gen_odb_pluralist_movement_3_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_3_minority_rights_widen }
 			else_if = { limit = { te_pa_gen_odb_pluralist_movement_3_citizenship_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_3_citizenship_widen }
-			else_if = { limit = { te_pa_gen_odb_pluralist_movement_3_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_3_minority_rights_widen }
 		}
 		else_if = {
 			limit = { has_ideology = ideology:ideology_pluralist_movement_4 }
-			if = { limit = { te_pa_gen_odb_pluralist_movement_4_minority_rights_widen >= 5000 } value = te_pa_gen_odb_pluralist_movement_4_minority_rights_widen }
-			else_if = { limit = { te_pa_gen_odb_pluralist_movement_4_citizenship_widen >= 4000 } value = te_pa_gen_odb_pluralist_movement_4_citizenship_widen }
-			else_if = { limit = { te_pa_gen_odb_pluralist_movement_4_minority_rights_widen >= 4000 } value = te_pa_gen_odb_pluralist_movement_4_minority_rights_widen }
+			if = { limit = { te_pa_gen_odb_pluralist_movement_4_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_4_minority_rights_widen }
 			else_if = { limit = { te_pa_gen_odb_pluralist_movement_4_citizenship_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_4_citizenship_widen }
-			else_if = { limit = { te_pa_gen_odb_pluralist_movement_4_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_4_minority_rights_widen }
 		}
 		else = {
-			if = { limit = { te_pa_gen_odb_pluralist_movement_1_citizenship_widen >= 4000 } value = te_pa_gen_odb_pluralist_movement_1_citizenship_widen }
-			else_if = { limit = { te_pa_gen_odb_pluralist_movement_1_minority_rights_widen >= 4000 } value = te_pa_gen_odb_pluralist_movement_1_minority_rights_widen }
+			if = { limit = { te_pa_gen_odb_pluralist_movement_1_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_1_minority_rights_widen }
 			else_if = { limit = { te_pa_gen_odb_pluralist_movement_1_citizenship_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_1_citizenship_widen }
-			else_if = { limit = { te_pa_gen_odb_pluralist_movement_1_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_1_minority_rights_widen }
 		}
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_slave_revolt }
-		if = { limit = { te_pa_gen_odb_slave_revolt_movement_slavery >= 5000 } value = te_pa_gen_odb_slave_revolt_movement_slavery }
+		if = { limit = { te_pa_gen_odb_slave_revolt_movement_slavery >= 4000 } value = te_pa_gen_odb_slave_revolt_movement_slavery }
 		else_if = { limit = { te_pa_gen_odb_slave_revolt_movement_citizenship >= 4000 } value = te_pa_gen_odb_slave_revolt_movement_citizenship }
 		else_if = { limit = { te_pa_gen_odb_slave_revolt_movement_land_reform >= 4000 } value = te_pa_gen_odb_slave_revolt_movement_land_reform }
 		else_if = { limit = { te_pa_gen_odb_slave_revolt_movement_citizenship >= 3000 } value = te_pa_gen_odb_slave_revolt_movement_citizenship }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_religious_minority }
-		if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_state_power >= 5000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_state_power }
-		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state }
+		if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state }
 		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_ministry_of_religion >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_ministry_of_religion }
-		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_state_power >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_state_power }
-		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_citizenship_widen >= 3000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_citizenship_widen }
 		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_minority_rights_widen >= 3000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_minority_rights_widen }
+		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_citizenship_widen >= 3000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_citizenship_widen }
+		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_state_power >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_state_power }
 		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_education_system >= 3000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_education_system }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_muslim_nationalist }
-		if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_state_power >= 5000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_state_power }
-		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state }
+		if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state }
 		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_ministry_of_religion >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_ministry_of_religion }
 		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_state_power >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_state_power }
 		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_education_system >= 3000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_education_system }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_hindu_nationalist }
-		if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_caste_hegemony >= 5000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_caste_hegemony }
-		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_state_power >= 5000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_state_power }
-		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state }
+		if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_church_and_state }
 		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_ministry_of_religion >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_ministry_of_religion }
 		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_caste_hegemony >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_caste_hegemony }
 		else_if = { limit = { te_pa_gen_odb_traditionalist_minoritarian_movement_state_power >= 4000 } value = te_pa_gen_odb_traditionalist_minoritarian_movement_state_power }
@@ -33309,15 +33248,13 @@ te_pa_gen_od_best = {
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_india_pan_national }
-		if = { limit = { te_pa_gen_odb_sovereignist_movement_free_speech >= 5000 } value = te_pa_gen_odb_sovereignist_movement_free_speech }
-		else_if = { limit = { te_pa_gen_odb_sovereignist_movement_citizenship >= 4000 } value = te_pa_gen_odb_sovereignist_movement_citizenship }
+		if = { limit = { te_pa_gen_odb_sovereignist_movement_citizenship >= 4000 } value = te_pa_gen_odb_sovereignist_movement_citizenship }
 		else_if = { limit = { te_pa_gen_odb_sovereignist_movement_free_speech >= 4000 } value = te_pa_gen_odb_sovereignist_movement_free_speech }
 		else_if = { limit = { te_pa_gen_odb_sovereignist_movement_citizenship >= 3000 } value = te_pa_gen_odb_sovereignist_movement_citizenship }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_german_national }
-		if = { limit = { te_pa_gen_odb_national_liberal_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_national_liberal_movement_distribution_of_power }
-		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_citizenship >= 4000 } value = te_pa_gen_odb_national_liberal_movement_citizenship }
+		if = { limit = { te_pa_gen_odb_national_liberal_movement_citizenship >= 4000 } value = te_pa_gen_odb_national_liberal_movement_citizenship }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_education_system >= 4000 } value = te_pa_gen_odb_national_liberal_movement_education_system }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_national_liberal_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_free_speech >= 4000 } value = te_pa_gen_odb_national_liberal_movement_free_speech }
@@ -33327,8 +33264,7 @@ te_pa_gen_od_best = {
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_italian_national }
-		if = { limit = { te_pa_gen_odb_national_liberal_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_national_liberal_movement_distribution_of_power }
-		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_citizenship >= 4000 } value = te_pa_gen_odb_national_liberal_movement_citizenship }
+		if = { limit = { te_pa_gen_odb_national_liberal_movement_citizenship >= 4000 } value = te_pa_gen_odb_national_liberal_movement_citizenship }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_education_system >= 4000 } value = te_pa_gen_odb_national_liberal_movement_education_system }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_national_liberal_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_free_speech >= 4000 } value = te_pa_gen_odb_national_liberal_movement_free_speech }
@@ -33338,8 +33274,7 @@ te_pa_gen_od_best = {
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_yugoslav_national }
-		if = { limit = { te_pa_gen_odb_national_liberal_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_national_liberal_movement_distribution_of_power }
-		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_citizenship >= 4000 } value = te_pa_gen_odb_national_liberal_movement_citizenship }
+		if = { limit = { te_pa_gen_odb_national_liberal_movement_citizenship >= 4000 } value = te_pa_gen_odb_national_liberal_movement_citizenship }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_education_system >= 4000 } value = te_pa_gen_odb_national_liberal_movement_education_system }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_national_liberal_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_free_speech >= 4000 } value = te_pa_gen_odb_national_liberal_movement_free_speech }
@@ -33349,8 +33284,7 @@ te_pa_gen_od_best = {
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_dominican_national }
-		if = { limit = { te_pa_gen_odb_national_liberal_movement_distribution_of_power >= 5000 } value = te_pa_gen_odb_national_liberal_movement_distribution_of_power }
-		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_citizenship >= 4000 } value = te_pa_gen_odb_national_liberal_movement_citizenship }
+		if = { limit = { te_pa_gen_odb_national_liberal_movement_citizenship >= 4000 } value = te_pa_gen_odb_national_liberal_movement_citizenship }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_education_system >= 4000 } value = te_pa_gen_odb_national_liberal_movement_education_system }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_national_liberal_movement_distribution_of_power }
 		else_if = { limit = { te_pa_gen_odb_national_liberal_movement_free_speech >= 4000 } value = te_pa_gen_odb_national_liberal_movement_free_speech }
@@ -33360,8 +33294,8 @@ te_pa_gen_od_best = {
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_cossack }
-		if = { limit = { te_pa_gen_odb_cossack_movement_colonization >= 5000 } value = te_pa_gen_odb_cossack_movement_colonization }
-		else_if = { limit = { te_pa_gen_odb_cossack_movement_church_and_state >= 4000 } value = te_pa_gen_odb_cossack_movement_church_and_state }
+		if = { limit = { te_pa_gen_odb_cossack_movement_church_and_state >= 4000 } value = te_pa_gen_odb_cossack_movement_church_and_state }
+		else_if = { limit = { te_pa_gen_odb_cossack_movement_colonization >= 4000 } value = te_pa_gen_odb_cossack_movement_colonization }
 		else_if = { limit = { te_pa_gen_odb_cossack_movement_land_reform >= 4000 } value = te_pa_gen_odb_cossack_movement_land_reform }
 	}
 	modulo = 1000

@@ -83,14 +83,16 @@ def held_ideology(movement: str, held: set) -> str:
 
 
 def model(movement: str, held: set, in_force: set, available: set) -> int:
-    """The Demand's number (0 none): of the type's groups, the law its ideology rates highest above the law in force in
-    its group, neutral or better and above the group's lowest; one the country could move to (available, not in
-    force); on a ladder, for a widening type any broader law (a narrowing type's, narrower) in place of one rated
-    above; the higher stance first, then the nearer rung, then the law's number within a group; across groups the
-    higher stance, then the group's place in the table."""
+    """The Demand's number (0 none). A candidate is a law of the type's groups the country could move to (available,
+    not in force), neutral or better: on a ladder the type has a way on, any broader law for a widening type (a
+    narrowing type's, narrower); elsewhere one rated above the law in force in its group and above the group's lowest.
+    The type's group order is its cause's priority (the coordinator's ruling of 2026-12-04): pass A takes the first
+    group, in that order, with a ladder candidate or one rated approve or better; pass B, only where pass A finds none,
+    the first with a neutral one. Within the group, the higher stance, then the nearer rung, then the law's number."""
     ideology = held_ideology(movement, held)
-    best = None
-    for place, group in enumerate(cfg.ORG_DEMAND_GROUPS.get(movement, ((), ""))[0]):
+    found: dict = {}
+    groups = cfg.ORG_DEMAND_GROUPS.get(movement, ((), ""))[0]
+    for group in groups:
         laws = group_laws(group)
         if not laws:
             continue
@@ -108,16 +110,23 @@ def model(movement: str, held: set, in_force: set, available: set) -> int:
             r = rung(group, law)
             near = 0
             if direction and r is not None:
-                # a widening (narrowing) type asks for any broader (narrower) law it does not oppose
+                # a widening (narrowing) type asks for any broader (narrower) law it does not oppose: pass A
                 if now_rung is not None and (r <= now_rung if direction == "widen" else r >= now_rung):
                     continue
                 near = r if direction == "widen" else -r
+                pass_ = "A"
             elif s <= floor or (now_stance is not None and s <= now_stance):
                 continue
-            key = (-s, place, near, cfg.ORG_DEMAND_LAWS.index(law))
-            if best is None or key < best:
-                best = key
-    return 0 if best is None else best[3] + 1
+            else:
+                pass_ = "A" if s >= 1 else "B"
+            key = (-s, near, cfg.ORG_DEMAND_LAWS.index(law))
+            if (pass_, group) not in found or key < found[(pass_, group)]:
+                found[(pass_, group)] = key
+    for pass_ in ("A", "B"):
+        for group in groups:
+            if (pass_, group) in found:
+                return found[(pass_, group)][2] + 1
+    return 0
 
 
 # ---------------------------------------------------------------------------
@@ -300,39 +309,55 @@ class ModelTest(unittest.TestCase):
 
 
 class WorkedCaseTest(unittest.TestCase):
-    def test_the_religious_minority_asks_for_its_faith_or_self_rule(self):
-        # its movement most desires Primogeniture (an inheritance law): barred to its type, so the fallback asks
+    def test_the_religious_minority_asks_for_its_faith_then_its_standing(self):
+        # its movement most desires Primogeniture (an inheritance law): barred to its type, so the fallback asks, in
+        # its cause's order: the faith's place, then its people's treatment and acceptance, then schools and self-rule
         movement, ideology = "movement_religious_minority", "ideology_traditionalist_minoritarian_movement"
         country = content(movement, ideology)
         self.assertTrue(barred(movement, "law_primogeniture", country))
         self.assertEqual(best(movement, {ideology}, country), 0)
-        # Devolved Administration (strongly approved) first, where open
+        # a church law first, before Devolved Administration, which its ideology rates higher
         unitary = with_law(with_law(country, "law_unitary_state"), "law_state_religion")
-        self.assertEqual(law_of(best(movement, {ideology}, unitary)), "law_devolution")
-        # without it, the church law its ideology approves, before self-rule it only approves
+        self.assertEqual(stance(ideology, "law_devolution"), 2)
+        self.assertEqual(law_of(best(movement, {ideology}, unitary)), "law_total_separation")
+        self.assertEqual(law_of(best(movement, {ideology}, with_law(country, "law_no_ministry_of_religion"))),
+                         "law_ministry_of_religion")
+        # its faith's place settled: a broader minority-rights law, which its ideology does not rate at all
+        harsh = with_law(with_law(country, "law_minority_rights_discrimination"), "law_unitary_state")
+        law = law_of(best(movement, {ideology}, harsh))
+        self.assertEqual(law_groups()[law], "lawgroup_minority_rights")
+        self.assertGreater(rung("lawgroup_minority_rights", law),
+                           rung("lawgroup_minority_rights", "law_minority_rights_discrimination"))
+        # then self-rule
+        self.assertEqual(law_of(best(movement, {ideology}, with_law(country, "law_unitary_state"))), "law_devolution")
         closed = set(law_groups()) - {"law_devolution"}
-        self.assertEqual(law_of(best(movement, {ideology}, unitary, closed)), "law_total_separation")
-        self.assertEqual(law_of(best(movement, {ideology}, with_law(country, "law_state_atheism"))),
-                         "law_total_separation")
+        self.assertEqual(law_of(best(movement, {ideology}, with_law(country, "law_unitary_state"), closed)),
+                         "law_feudal_contracts")
         # never the other way: the state religion or a law its ideology rates below neutral
         for law in ("law_state_religion", "law_state_atheism", "law_unitary_state", "law_religious_schools"):
-            for start in (country, unitary):
+            for start in (country, unitary, harsh):
                 with self.subTest(law=law):
                     self.assertNotEqual(law_of(best(movement, {ideology}, start)), law)
 
+    def test_a_neutral_law_counts_only_where_no_group_has_a_better_one(self):
+        # pass B: Public Schools (neutral, above Religious Schools) only once every group earlier and later has nothing
+        # it approves; Devolved Administration, later in the cause, comes first
+        movement, ideology = "movement_religious_minority", "ideology_traditionalist_minoritarian_movement"
+        country = with_law(content(movement, ideology), "law_religious_schools")
+        self.assertEqual(law_of(best(movement, {ideology}, country)), "law_public_schools")
+        self.assertEqual(law_of(best(movement, {ideology}, with_law(country, "law_unitary_state"))), "law_devolution")
+
     def test_a_cultural_minority_under_racialized_citizenship_asks_broader(self):
+        # its treatment first: a broader minority-rights law, for each pluralist ideology it may hold
         movement = "movement_cultural_minority"
-        ladders = cfg.ORG_DEMAND_LADDERS
         for ideology in options(movement):
             country = with_law(with_law(content(movement, ideology), "law_racial_segregation"),
                                "law_minority_rights_ghettoization")
             with self.subTest(ideology=ideology):
                 law = law_of(best(movement, {options(movement)[-1], ideology}, country))
-                self.assertIsNotNone(law)
-                group = law_groups()[law]
-                self.assertIn(group, ladders)
-                now = "law_racial_segregation" if group == "lawgroup_citizenship" else "law_minority_rights_ghettoization"
-                self.assertGreater(rung(group, law), rung(group, now))
+                self.assertEqual(law_groups()[law], "lawgroup_minority_rights")
+                self.assertGreater(rung("lawgroup_minority_rights", law),
+                                   rung("lawgroup_minority_rights", "law_minority_rights_ghettoization"))
         # the base ideology under Racialized Citizenship, its minority rights already at Affirmative Action: the next
         # broader citizenship law, Cultural Exclusion, which it rates only neutral, never the narrower National
         # Supremacy it approves
@@ -342,6 +367,12 @@ class WorkedCaseTest(unittest.TestCase):
         self.assertEqual(stance(base, "law_cultural_exclusion"), 0)
         self.assertEqual(stance(base, "law_national_supremacy"), 1)
         self.assertEqual(law_of(best(movement, {base}, country)), "law_cultural_exclusion")
+        # at the top of both ladders it asks nothing: vanilla's pluralist ideologies rate no language, school or
+        # state-power law, and those groups have no breadth ladder, so nothing gives it a direction there
+        for ideology in options(movement):
+            for group in ("lawgroup_language_policy", "lawgroup_education_system", "lawgroup_state_power"):
+                self.assertEqual({stance(ideology, law) for law in group_laws(group)}, {0}, (ideology, group))
+        self.assertEqual(best(movement, {base}, content(movement, base)), 0)
 
     def test_a_fascist_asks_narrower(self):
         movement, ideology = "movement_fascist", "ideology_fascist_movement"
@@ -356,6 +387,9 @@ class WorkedCaseTest(unittest.TestCase):
         law = law_of(best(movement, {ideology}, country))
         self.assertLess(rung("lawgroup_minority_rights", law), rung("lawgroup_minority_rights",
                                                                    "law_minority_rights_protection"))
+        # its ranking of peoples comes before one-party rule, which it rates as highly
+        country = with_law(with_law(content(movement, ideology), "law_multicultural"), "law_universal_suffrage")
+        self.assertEqual(law_of(best(movement, {ideology}, country)), "law_ethnostate")
 
     def test_the_union_asks_for_a_labor_law_when_its_movement_wants_suffrage(self):
         movement, ideology = "movement_labor", "ideology_labor_movement"
@@ -364,6 +398,10 @@ class WorkedCaseTest(unittest.TestCase):
         law = law_of(best(movement, {ideology}, country))
         self.assertEqual(law, "law_factory_councils")
         self.assertIn(law_groups()[law], cfg.LABOR_LAW_GROUPS)
+        # its labor groups before welfare: Workers' Protections (approved) before Post-Scarcity (strongly approved)
+        country = with_law(with_law(content(movement, ideology), "law_regulatory_bodies"), "law_poor_laws")
+        self.assertEqual(stance(ideology, "law_post-scarcity"), 2)
+        self.assertEqual(law_of(best(movement, {ideology}, country)), "law_worker_protections")
 
     def test_a_content_organization_has_none(self):
         # each hosted type with each ideology it may hold, in a country at the laws it rates highest
@@ -411,6 +449,29 @@ class WiringTest(unittest.TestCase):
         self.assertEqual(trig, expected)
         self.assertEqual(value, expected)
 
+    def test_what_it_asks_for_is_its_demand(self):
+        # the follow-up's three readers of "what it asks for": the demand term of militancy and the shut-out test read
+        # te_pa_org_content (no Demand after its turn, or its Demand passed; its movement's most desired law before it
+        # or for a type that takes no turn), Labor's Share whether its Demand is a labor law
+        content = one_line("common/scripted_triggers/te_pa_org_triggers.txt", "te_pa_org_content")
+        self.assertIn("AND = { has_variable = te_pa_goal OR = { NOT = { has_variable = te_pa_org_demand } "
+                      "te_pa_gen_od_in_force = { VAR = te_pa_org_demand } } }", content)
+        self.assertIn("AND = { NOT = { has_variable = te_pa_goal } NOT = { exists = most_desired_law } }", content)
+        self.assertIn("te_pa_org_content = yes", one_line("common/script_values/te_pa_org_values.txt",
+                                                          "te_pa_ml_demand_value"))
+        self.assertIn("te_pa_org_content = yes", one_line("common/scripted_triggers/te_pa_org_triggers.txt",
+                                                          "te_pa_org_not_shut"))
+        share = one_line("common/script_values/te_pa_orgv_values.txt", "te_pa_p_o_share_value")
+        self.assertIn("te_pa_gen_od_labor = { VAR = te_pa_org_demand }", share)
+        self.assertNotIn("most_desired_law", share)
+        labor = [int(n) for n in re.findall(r"var:\$VAR\$ \?= (\d+)", block(GEN_TRIGGERS, "te_pa_gen_od_labor"))]
+        self.assertEqual(labor, [n for n, law in enumerate(cfg.ORG_DEMAND_LAWS, 1)
+                                 if law_groups()[law] in cfg.LABOR_LAW_GROUPS])
+        self.assertGreater(len(labor), 4)
+        # te_pa_goal is written at every turn, so "after its first turn" reads it
+        self.assertIn("set_variable = { name = te_pa_goal value = local_var:te_pa_best_g }",
+                      text(ORGV_EFFECTS))
+
     def test_the_page_says_when_there_is_none(self):
         gui = text("gui/te_pa_widgets.gui")
         m = re.search(r"te_pa_line = \{\s*visible = \"([^\"]*)\"\s*text = \"te_pa_org_page_no_demand\"", gui)
@@ -426,7 +487,7 @@ class WiringTest(unittest.TestCase):
     def test_the_concept_names_the_fallback(self):
         loc = text("localization/english/te_concepts_l_english.yml")
         line = re.search(r'^ concept_te_pa_org_goal_demand_desc:0 "(.*)"$', loc, re.M).group(1)
-        self.assertIn("If not, it is the law of its cause rated highest above the law in force.", line)
+        self.assertIn("If not, it is a law of its cause, chosen by the cause's priorities.", line)
         self.assertIn("When at Moderate or Militant, the organization petitions", line)
 
 

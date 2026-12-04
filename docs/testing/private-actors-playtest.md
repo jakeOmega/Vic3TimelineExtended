@@ -3963,7 +3963,7 @@ engine names is what these items read. Since the review of 2026-12-04 a Demand c
 pressure and can be petitioned for) only where its law is open, it bears on the people the organization speaks for
 (the owner's ruling of the same day: each type's law groups in `ORG_DEMAND_GROUPS`), and on citizenship and minority
 rights only where it moves the country the type's way (the breadth gate, `ORG_DEMAND_LADDERS`,
-`te_pa_gen_od_barred`); otherwise it asks for the law of its cause its ideology rates highest (the follow-up of
+`te_pa_gen_od_barred`); otherwise it asks for a law of its cause in its cause's order (the follow-up of
 2026-12-04, items 626 to 630), and with none it has no Demand that turn and pursues another aim. A plain
 build serves: Austria at the start (Czech, Polish and other cultural minorities; Subjecthood and Discrimination), a
 country with a religious minority (the Ottoman Empire, Russia), the United States or Brazil (a slave revolt), and any
@@ -4024,31 +4024,37 @@ The owner, on the causes: a cause's issues "should be the primary aim of some gr
 minority groups should want better minority rights and/or wider citizenship and/or recognition of their language,
 cultural supremacists should want the opposite)", and of a Demand outside them, "It'd feel odd for them to demand that
 instead of something for their constituents?". Where its movement's most desired law does not count (outside its
-cause, closed, or against its type's way on a ladder), an organization's Demand is now the law of its cause its
-ideology rates highest above the law in force (`te_pa_gen_od_best`). The higher stance wins, then the group's place in
-`ORG_DEMAND_GROUPS`, then the nearer rung on a ladder, where a minority takes any broader law its ideology does not
-oppose and a supremacist any narrower one. Read the self-check `od_movement_ideology` first (§ Self-checks): BROKEN
-means each cultural minority asks by its first pluralist ideology, whatever its core.
+cause, closed, or against its type's way on a ladder), an organization's Demand is now a law of its cause
+(`te_pa_gen_od_best`), read in its cause's order: the type's group order in `ORG_DEMAND_GROUPS` is its priority. The
+first group with a law its ideology approves above the law in force wins, or, on a citizenship or minority-rights
+ladder, any law the type's way allows (a minority any broader law its ideology does not oppose, a supremacist any
+narrower one). Only where no group has one does a law it rates neutral count. Within a group, the higher stance wins,
+then the nearer rung. Read the self-check `od_movement_ideology` first (§ Self-checks): BROKEN means each cultural
+minority asks by its first pluralist ideology, whatever its core.
 
 626. **The Union asks for a labor law (`te_pa_gen_od_best`).** A Union whose movement's first law is Universal Suffrage
-     (the movement's panel lists it), at its yearly turn: its aim reads "Its Demand (...)" with a law of work or
-     welfare, the one the labor ideology rates highest above the law in force. In a country with Right to Associate
-     that is Factory Councils where the country could enact it, or a Pro-Labor Ministry of Labor. Its petition pledges
-     that law, and the turn after the law passes it moves to the next one.
-627. **A religious minority asks for self-rule or its faith's place.** A religious minority's organization whose
-     movement's first law is Primogeniture & Entail asks for Devolved Administration where its country could enact it
-     and does not have it. Otherwise it asks for Total Separation, a Ministry of Religion or Traditional Vassalage, and
-     never for Primogeniture & Entail, a caste law or the state religion.
+     (the movement's panel lists it), at its yearly turn: its aim reads "Its Demand (...)" with a labor law, its right
+     to organize first. In a country with Right to Associate that is Factory Councils where the country could enact
+     it; with those settled, Workers' Protections or a Pro-Labor Ministry of Labor, before any welfare or automation
+     law. Its petition pledges that law, and the turn after the law passes it moves to the next one. Its Labor's Share
+     pressure counts the labor law (20) whatever its movement's first law.
+627. **A religious minority asks for its faith's place, then its standing.** A religious minority's organization
+     whose movement's first law is Primogeniture & Entail asks for Total Separation or a Ministry of Religion first,
+     then for a broader minority-rights or citizenship law, and only then for Devolved Administration or Traditional
+     Vassalage. It never asks for Primogeniture & Entail, a caste law or the state religion.
 628. **A minority asks broader, a supremacist narrower.** A cultural minority's organization in a country at Racialized
-     Citizenship asks for Assimilatory or Universal Citizenship, or a broader minority-rights law, even where its
-     movement's first law is Cultural Citizenship. It never asks for a narrower one. A fascist's organization in a
-     country at Universal Citizenship asks for Ancestral Citizenship or another narrower law, never a broader one.
+     Citizenship and Ghettoization asks for a broader minority-rights law first; with minority rights at Affirmative
+     Action, for Assimilatory or Universal Citizenship, even where its movement's first law is Cultural Citizenship. It
+     never asks for a narrower one. A fascist's organization in a country at Universal Citizenship asks for Ancestral
+     Citizenship or another narrower law, before any law of rule, and never a broader one.
 629. **A content organization says so.** An organization every law of whose cause is where its ideology wants it (a
      Union in a country with Factory Councils, a Pro-Labor Ministry and its welfare and automation laws, or a minority
      at Universal Citizenship and Affirmative Action) has no Demand after its turn. Its page shows the line "The
      organization has no Demand." with its reason, under its aim, and no petition for a Demand comes from it. The
      line appears only after its first turn (with an aim), never before.
-630. **Recognize's cost reads the Demand.** Recognize an organization whose movement's first law lies outside its cause
-     (a Union whose movement wants Universal Suffrage): the governing groups charged are those against its Demand, the
-     labor law on its page, not those against Universal Suffrage. Accepting its terms charges the same groups. An AI
-     government's lean on its recognition petition counts the same groups (`te_pa_gen_od_hostile_n`).
+630. **Recognize's cost and its militancy read the Demand.** Recognize an organization whose movement's first law lies
+     outside its cause (a Union whose movement wants Universal Suffrage): the governing groups charged are those against
+     its Demand, the labor law on its page, not those against Universal Suffrage. Accepting its terms charges the same
+     groups. An AI government's lean on its recognition petition counts the same groups (`te_pa_gen_od_hostile_n`). An
+     organization with no Demand after its turn shows the militancy hover's "Its demands met" line (−15) and stops
+     counting years shut out of power (`te_pa_org_content`), even while its movement still lists a law it wants.

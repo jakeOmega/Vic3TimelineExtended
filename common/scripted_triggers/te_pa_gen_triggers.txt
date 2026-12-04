@@ -12080,3 +12080,23 @@ te_pa_gen_od_ig_hostile = {
 		AND = { scope:$MV$ = { var:te_pa_org_demand ?= 172 } law_stance = { law = law_type:law_official_nationality value < neutral } }
 	}
 }
+
+# Scope: a political movement, an organization; VAR names a record field holding a Demand's number
+# (ORG_DEMAND_LAWS). That law is a labor law, of one of the four groups the firms' labor pick reads
+# (LABOR_LAW_GROUPS): Labor's Share pressure reads it (te_pa_p_o_share_value; the follow-up of 2026-12-04,
+# where it read the movement's raw most desired law). False with no number.
+te_pa_gen_od_labor = {
+	OR = {
+		var:$VAR$ ?= 1
+		var:$VAR$ ?= 2
+		var:$VAR$ ?= 3
+		var:$VAR$ ?= 4
+		var:$VAR$ ?= 5
+		var:$VAR$ ?= 77
+		var:$VAR$ ?= 81
+		var:$VAR$ ?= 97
+		var:$VAR$ ?= 102
+		var:$VAR$ ?= 106
+		var:$VAR$ ?= 168
+	}
+}
