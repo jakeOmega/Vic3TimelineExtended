@@ -49,6 +49,9 @@
 #   366  joins its movement's uprising   367  is defeated in the uprising   368  takes power with the uprising
 #   369  is no longer among the four largest of its kind, its record closed (slice C's identity slots,
 #        te_pa_org_slot_effects.txt)
+#   470  opens a local in <state> (holding requests step 4, te_pa_lc_effects.txt; size: the Funds it paid)
+#   471  closes its local in <state>, worn down to nothing        472  opens a local at its government's request (step 5;
+#        size: the Favor paid); 473 to 499 free
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),

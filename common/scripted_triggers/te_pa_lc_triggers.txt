@@ -86,9 +86,10 @@ te_pa_lc_rq_can = {
 		te_pa_v_fv >= te_pa_lc_rq_price
 	}
 }
-# No local of its key stands in the state asked for (generated a key: te_pa_gen_lc_do cannot run in a trigger).
+# No local of its own type stands in the state asked for (generated a key, te_pa_gen_lc_rq_free: te_pa_gen_lc_do cannot
+# run in a trigger). Another organization's local there does not bar it.
 te_pa_lc_rq_free = {
-	scope:te_pa_lc_rq_st = { te_pa_gen_lc_any_here = no }
+	te_pa_gen_lc_rq_free = yes
 }
 # Country scope (the state card's button, te_pa_lc_rq_sgui; scope:te_pa_lc_rq_arch the archetype's number): it has an
 # organization of that archetype the government may ask.

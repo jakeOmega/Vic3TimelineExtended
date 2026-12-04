@@ -6046,6 +6046,20 @@ def render_lc_triggers(plan: Plan) -> str:
         lines.append("\talways = no")
     lines.append("}")
     lines += [""] + _comment(
+        "Scope: a political movement whose organization the government may ask (te_pa_gen_lc_rq_keyed). No local of its "
+        "own type stands in scope:te_pa_lc_rq_st, the state asked for (one local an organization a state; another "
+        "organization's local there does not bar it).")
+    lines.append("te_pa_gen_lc_rq_free = {")
+    if rq:
+        lines.append("\tOR = {")
+        for m in rq:
+            lines += ["\t\tAND = {", f"\t\t\tis_political_movement_type = {m}",
+                      f"\t\t\tscope:te_pa_lc_rq_st = {{ NOT = {{ has_variable = te_pa_st_lc_{m}_str }} }}", "\t\t}"]
+        lines.append("\t}")
+    else:
+        lines.append("\talways = no")
+    lines.append("}")
+    lines += [""] + _comment(
         "Scope: a state. It holds a local of any key (the state pulse's test before its walk of the keys).")
     lines.append("te_pa_gen_lc_any_here = {")
     if keys:

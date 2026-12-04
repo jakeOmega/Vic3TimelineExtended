@@ -767,7 +767,10 @@ class StandInTest(unittest.TestCase):
             cfg.LC_ARCHETYPES = (*cfg.LC_ARCHETYPES, "reform")                         # the one line
             self.assertIn(league, gen.lc_keys(plan))
             self.assertIn(league, gen.lc_request_keys(plan))
-            self.assertIn(f"is_political_movement_type = {league}", gen.render_lc_triggers(plan))
+            triggers = gen.render_lc_triggers(plan)
+            self.assertIn(f"is_political_movement_type = {league}", triggers)
+            # the request is barred by its own local in the state, not by the Union's
+            self.assertIn(f"scope:te_pa_lc_rq_st = {{ NOT = {{ has_variable = te_pa_st_lc_{league}_str }} }}", triggers)
             self.assertIn(f"te_pa_local_{league} = {{", gen.render_lc_modifiers(plan))
             cfg.LC_ARCHETYPES = (*cfg.LC_ARCHETYPES, "vanguard")
             self.assertIn(vanguard, gen.lc_keys(plan))
