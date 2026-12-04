@@ -251,8 +251,10 @@ sr_fl_arrival_notice = {
 # Docked (at Earth, or where we hold a Spaceport): a refit to the nation's
 # drive starts or ends; propellant refills (fully at Earth or a propellant
 # world's Spaceport, else a quarter); supply refills; repair; marines refill
-# at Earth. Away: a month of supply, and attrition once it runs out. A fleet
-# with nothing left is gone. In transit: nothing (it carries its own).
+# at Earth. Away, and in flight since 2026-12-04: a month of supply, and
+# attrition once it runs out (sr_fl_supply_month_at). A fleet with nothing
+# left at a location is gone, and so is an AI fleet that can never leave.
+# Then marines past the fleet's room are lost.
 sr_fl_month_at = {
 	if = {
 		limit = { has_variable = sr_fl_$N$_loc }
@@ -322,12 +324,14 @@ sr_fl_month_at = {
 					}
 				}
 			}
-			set_variable = { name = sr_fl_$N$_supply value = sr_fl_$N$_endurance }
 			set_local_variable = { name = sr_fl_share value = sr_fl_$N$_repair_share }
 			if = {
 				limit = { local_var:sr_fl_share > 0 sr_sc_operational = yes }
 				sr_fl_repair_roles_at = { N = $N$ }
 			}
+			# Supply fills after the repair: the months are read from strength
+			# now, which repair changes (review of #2355).
+			set_variable = { name = sr_fl_$N$_supply value = sr_fl_$N$_endurance }
 			# Marines come aboard at Earth up to the carriers' room, and only as far
 			# as the personnel allow (space forces personnel design § 4).
 			if = {
@@ -335,54 +339,99 @@ sr_fl_month_at = {
 				sr_fl_marines_refill_at = { N = $N$ }
 			}
 		}
-		else = {
-			set_variable = {
-				name = sr_fl_$N$_supply
-				value = {
-					value = sr_fl_$N$_supply_value
-					subtract = 1
-					min = 0
-				}
-			}
-			if = {
-				limit = { sr_fl_$N$_supply_value <= 0 }
-				set_local_variable = {
-					name = sr_pers_lost
-					value = {
-						value = sr_fl_$N$_strength_full
-						multiply = sr_fl_attrition_share
-						multiply = sr_pers_per_point
-					}
-				}
-				sr_pers_note_lost = yes
-				sr_fl_attrition_at = { N = $N$ }
-			}
-		}
-		# Marines past the carriers' room are lost. Those past the room of the
-		# carriers at full strength went down with destroyed carriers and die;
-		# those a damaged carrier can't hold leave service, as damage kills no
-		# crew (sr_fl_cut_role; space forces personnel design § 5.1, review of
-		# #2020).
-		if = {
+		# The AI disbands a fleet that can never leave (sr_fl_<n>_stranded: away
+		# from a dock, out of supply, and short of the propellant for the cheapest
+		# leg out at any phase) rather than watch it bleed sr_fl_attrition_share a
+		# month to nothing, as the owner ruled for its colony fleets ("If neither
+		# is possible, just delete the fleet for AI"; review of #2355). Its
+		# crews and marines are lost with it, as a fleet worn below the minimum.
+		# A player's fleet is left to the player.
+		else_if = {
 			limit = {
-				sr_fl_$N$_exists = yes
-				sr_fl_$N$_marines_value > sr_fl_$N$_marine_capacity
+				is_ai = yes
+				sr_fl_$N$_stranded = yes
 			}
 			set_local_variable = {
 				name = sr_pers_lost
 				value = {
-					value = sr_fl_$N$_marines_value
-					subtract = {
-						value = sr_fl_$N$_carrier_full_value
-						multiply = sr_fl_marines_per_carrier
+					value = sr_fl_$N$_strength_full
+					multiply = sr_pers_per_point
+					add = {
+						value = sr_fl_$N$_marines_value
+						multiply = sr_pers_per_battalion
 					}
-					min = 0
-					multiply = sr_pers_per_battalion
 				}
 			}
 			sr_pers_note_lost = yes
-			set_variable = { name = sr_fl_$N$_marines value = sr_fl_$N$_marine_capacity }
+			sr_fl_clear_at = { N = $N$ }
 		}
+		else = {
+			sr_fl_supply_month_at = { N = $N$ }
+		}
+	}
+	# In flight (the owner, 2026-12-04: "use supplies in transit"): a leg costs a
+	# month of supply for each month it lasts, as a month away from a dock does,
+	# so a long leg needs tenders (sr_fl_tender_supply_factor). Until then a
+	# fleet in flight spent none however long the leg (#2057). Never a gate on
+	# leaving: a fleet whose supply runs out on the way loses
+	# sr_fl_attrition_share of its strength a month until it docks.
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_dest }
+		sr_fl_supply_month_at = { N = $N$ }
+	}
+	# Marines past the fleet's room (its assault carriers' and rapid response
+	# hulls', sr_fl_<n>_marine_capacity) are lost, at a location or in flight.
+	# Those past the room at full strength went down with destroyed hulls and
+	# die; those a damaged hull can't hold leave service, as damage kills no
+	# crew (sr_fl_cut_role; space forces personnel design § 5.1, review of
+	# #2020).
+	if = {
+		limit = {
+			sr_fl_$N$_exists = yes
+			sr_fl_$N$_marines_value > sr_fl_$N$_marine_capacity
+		}
+		set_local_variable = {
+			name = sr_pers_lost
+			value = {
+				value = sr_fl_$N$_marines_value
+				subtract = sr_fl_$N$_marine_capacity_full
+				min = 0
+				multiply = sr_pers_per_battalion
+			}
+		}
+		sr_pers_note_lost = yes
+		set_variable = { name = sr_fl_$N$_marines value = sr_fl_$N$_marine_capacity }
+	}
+}
+
+# A month of supply, away from a dock or in flight: one month less while any
+# is left, and otherwise sr_fl_attrition_share of the fleet's strength (its
+# crews counted lost, space forces personnel design § 5.1). So a fleet with N
+# months of supply goes N months unharmed, as the panel's figure reads (until
+# 2026-12-04 the month that spent the last also cost its 5%).
+sr_fl_supply_month_at = {
+	if = {
+		limit = { sr_fl_$N$_supply_value > 0 }
+		set_variable = {
+			name = sr_fl_$N$_supply
+			value = {
+				value = sr_fl_$N$_supply_value
+				subtract = 1
+				min = 0
+			}
+		}
+	}
+	else = {
+		set_local_variable = {
+			name = sr_pers_lost
+			value = {
+				value = sr_fl_$N$_strength_full
+				multiply = sr_fl_attrition_share
+				multiply = sr_pers_per_point
+			}
+		}
+		sr_pers_note_lost = yes
+		sr_fl_attrition_at = { N = $N$ }
 	}
 }
 

@@ -181,13 +181,15 @@ underground.
 | Strike | Militant, or in secret when Underground | Six months at the firm's seat: up to 7.5% less throughput in that state, the firm's Labor Peace rises, and your Strike journal entry moves closer to a general strike |
 | Boycott | Militant | The firm loses Standing and Connections |
 | Assassinate | Armed | Tried first at a year's turn, with a 10% chance, at most once in five years, at the firm's head (never a head of state or an heir). It succeeds at 50%, less 5 for each level of Home Affairs and 15 under a secret police law, scaled by the wing's strength (a wing of 50 as given, at most half again); a failure exposes the wing |
-| Sabotage | Armed | The firm's strongest holding loses 15, and the buildings of its seat's state produce 10% less for a year, both for a wing of 50 and up to half again for a stronger one |
+| Sabotage | Armed, with Dynamite | The firm's strongest holding loses 15, and the buildings of its seat's state produce 10% less for a year, both for a wing of 50 and up to half again for a stronger one |
 
 Grievance from bloodshed and Send Troops rises at most 3 points a year. Welfare
 and Keep the Peace ease its hardship; Arbitrate, Break the Town and a labor case
 you win each earn its Favor, at most once a year each.
 
 ### What a Vanguard or paramilitary's acts do
+
+Attack and Sabotage need Dynamite, as the Union's Sabotage does.
 
 | Act | Does |
 |---|---|
@@ -245,7 +247,7 @@ Emergency Measures and an offer of terms do not.
 
 Each act costs it a quarter's dues and scales with the holding that does it: as
 given for a holding of 50, from a quarter as much for a weak one to half again
-for a strong one.
+for a strong one. Attack and Sabotage need Dynamite.
 
 | Act | Does |
 |---|---|
@@ -307,10 +309,10 @@ years, or 10 under Publicly Funded Elections.
 | Recognize | Moderate or Militant, not banned | Militancy −15, 10 Connections and 15 Favor (once in ten years); governing groups against its Demand lose 2 approval for five years. Revoke costs 2 Grievance and 30 Favor |
 | Ban It | | Underground at once, half its Favor gone, its group loses 3 approval for five years, and you lose Legitimacy for two years by your speech law (none under Outlawed Dissent). Lift the Ban earns 10 Favor, once in ten years |
 | Prosecute | Its leaders known: always while open, once a hidden holding is exposed | A twelve-month case. Won, its locals and cells are halved and its militia is broken for five years; lost, it is immune for five years |
-| Sweep | A hidden holding exposed in the last three years, or Emergency Measures | Six months that cut its cells and militia and expose them more easily; holds 100 Authority |
+| Sweep | Identification Documents researched; a hidden holding exposed in the last three years, or Emergency Measures | Six months that cut its cells and militia and expose them more easily; holds 100 Authority |
 | Emergency Measures | An organization Armed | A standing order: exposure +20, Sweeps cut harder, a ban costs no Legitimacy; holds 150 Authority, costs Legitimacy under Right of Assembly or Protected Speech, and liberal and radical-led groups lose approval |
 | Offer Terms | Underground or Armed; once in two years | Opens the talks |
-| Protect the State | An attack on civilians in the last six months, its state still yours and not already protected | Two years with no attack on civilians in that state, holding 50 Authority; counts as acting against the attack |
+| Protect the State | An attack on civilians in the last six months, its state still yours and not already protected | Two years with no attack on civilians in that state, holding 50 Authority (25 with Terrorism and Antiterrorism); counts as acting against the attack |
 
 ### Talks over terms
 

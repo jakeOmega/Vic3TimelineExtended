@@ -24,7 +24,9 @@ or a branch hears of it here. Pinned:
   they had left;
 - te_pa_org_terms_value (§ 15's formula) at readings covering each term, accepted at 50;
 - the AI government's order (§ 15) as a table: its pairing with vanilla's suppression, and for each stage which
-  action it takes in each circumstance, the pledge and the authority gates included;
+  action it takes in each circumstance, the pledge and the authority gates included, and a Sweep's technology (P5 of
+  the play-test notes of 2026-12-03: Identification Documents; without it step 4 falls to Emergency Measures or
+  Prosecute);
 - the AI's posture for an organization (§ 15) by stage and group, with is_in_government tested before
   is_strongest_ig_in_government (which logs a script error on a group outside government), here and in every use in
   common/ and events/.
@@ -674,8 +676,9 @@ def chain(name: str) -> list:
 CONDITIONS = {
     "te_pa_osa_can_terms = yes": lambda c: c["hidden"] and not c["pledge"] and c["terms_waited"],
     "te_pa_org_terms_value >= te_pa_org_terms_line": lambda c: c["terms_value"] >= 50,
+    # P5 of the play-test notes of 2026-12-03: a Sweep needs Identification Documents (te_pa_osa_sweep_tech)
     "te_pa_osa_can_sweep = yes": lambda c: (c["hidden"] and (c["exposed"] or c["em"]) and not c["sweep_running"]
-                                            and c["authority"] >= 100),
+                                            and c["authority"] >= 100 and c["sweep_tech"]),
     "te_pa_osa_pledge_running = no": lambda c: not c["pledge"],
     "scope:te_pa_home = { te_pa_osa_police_can_sweep = yes }": lambda c: c["police"],
     "scope:te_pa_home = { te_pa_osa_can_em_set = yes te_pa_osa_armed_count >= 2 }":
@@ -704,10 +707,13 @@ CONDITIONS = {
 TRIGGER_LINES = {
     "te_pa_osa_can_terms": {"te_pa_osa_live = yes", "te_pa_osa_hidden_stage = yes", "te_pa_osa_pledge_running = no",
                             "te_pa_osa_terms_waited = yes"},
-    "te_pa_osa_can_sweep": {"te_pa_osa_live = yes", "te_pa_osa_hidden_stage = yes",
-                            "OR = { te_pa_osa_exposed_recently = yes owner ?= { te_pa_osa_em_in_force = yes } }",
-                            "te_pa_osa_sweep_running = no",
-                            "owner ?= { te_pa_free_authority >= te_pa_osa_sweep_authority }"},
+    # P5: what the moment asks (te_pa_osa_sweep_ready), and the technology on the organization's country
+    "te_pa_osa_can_sweep": {"te_pa_osa_sweep_ready = yes", "owner ?= { te_pa_osa_sweep_tech = yes }"},
+    "te_pa_osa_sweep_ready": {"te_pa_osa_live = yes", "te_pa_osa_hidden_stage = yes",
+                              "OR = { te_pa_osa_exposed_recently = yes owner ?= { te_pa_osa_em_in_force = yes } }",
+                              "te_pa_osa_sweep_running = no",
+                              "owner ?= { te_pa_free_authority >= te_pa_osa_sweep_authority }"},
+    "te_pa_osa_sweep_tech": {"has_technology_researched = identification_documents"},
     "te_pa_osa_can_em_set": {"te_pa_osa_em_set = no", "te_pa_osa_any_armed = yes",
                              "te_pa_free_authority >= te_pa_osa_em_authority"},
     "te_pa_osa_can_prosecute": {"te_pa_osa_live = yes", "te_pa_osa_leaders_known = yes",
@@ -724,7 +730,7 @@ def model_action(c) -> str | None:
         if can_terms and c["terms_value"] >= 50:
             return "te_pa_osa_terms"
         if ((c["exposed"] or c["em"]) and not c["sweep_running"] and c["authority"] >= 100 and c["police"]
-                and not c["pledge"]):
+                and not c["pledge"] and c["sweep_tech"]):
             return "te_pa_osa_sweep"
         if not c["em_set"] and c["armed_n"] >= 2 and c["authority"] >= 150:
             return "te_pa_osa_em_on"
@@ -756,13 +762,13 @@ CIRCUMSTANCE = {"hidden": False, "pledge": False, "terms_waited": True, "terms_v
                 "em": False, "sweep_running": False, "authority": 200, "police": True, "em_set": False, "armed_n": 1,
                 "case": False, "immune": False, "inquiry": False, "wrongs_most": False, "arch": 1, "banned": False,
                 "recog": False, "ig_gov": False, "marginal": False, "ban_free": False, "stage": 1,
-                "calloff_ok": False, "strike_je": False}
+                "calloff_ok": False, "strike_je": False, "sweep_tech": True}
 
 # Variations, each a key and the values it takes, over which the table is run for each stage.
 VARIED = {
     4: {"terms_value": (40, 60), "exposed": (False, True), "em": (False, True), "pledge": (False, True),
         "authority": (50, 120, 200), "police": (False, True), "armed_n": (1, 2), "em_set": (False, True),
-        "case": (False, True)},
+        "case": (False, True), "sweep_tech": (False, True)},
     3: {"inquiry": (False, True), "exposed": (False, True), "pledge": (False, True), "case": (False, True),
         "wrongs_most": (False, True), "terms_waited": (False, True)},
     2: {"arch": (1, 2, 3, 4), "ig_gov": (False, True), "marginal": (False, True), "ban_free": (False, True),

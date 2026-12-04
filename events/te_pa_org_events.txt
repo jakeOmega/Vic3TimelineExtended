@@ -259,9 +259,14 @@ te_pa_org.2 = {
 	option = { # Sweep
 		name = te_pa_org.2.a
 		trigger = {
+			# P5: the technology on its own line (te_pa_osa_sweep_tech), then the rest of a Sweep's test
+			custom_tooltip = {
+				text = te_pa_osa_sweep_tech_tt
+				te_pa_osa_sweep_tech = yes
+			}
 			custom_tooltip = {
 				text = te_pa_org_ev_sweep_tt
-				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_sweep = yes }
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_sweep_ready = yes }
 			}
 		}
 		show_as_unavailable = { always = yes }
@@ -412,9 +417,14 @@ te_pa_org.3 = {
 	option = { # Sweep
 		name = te_pa_org.3.c
 		trigger = {
+			# P5: the technology on its own line (te_pa_osa_sweep_tech), then the rest of a Sweep's test
+			custom_tooltip = {
+				text = te_pa_osa_sweep_tech_tt
+				te_pa_osa_sweep_tech = yes
+			}
 			custom_tooltip = {
 				text = te_pa_org_ev_sweep_tt
-				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_sweep = yes }
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_sweep_ready = yes }
 			}
 		}
 		show_as_unavailable = { always = yes }
@@ -1156,9 +1166,14 @@ te_pa_org.30 = {
 	option = { # Sweep
 		name = te_pa_org.30.c
 		trigger = {
+			# P5: the technology on its own line (te_pa_osa_sweep_tech), then the rest of a Sweep's test
+			custom_tooltip = {
+				text = te_pa_osa_sweep_tech_tt
+				te_pa_osa_sweep_tech = yes
+			}
 			custom_tooltip = {
 				text = te_pa_org_ev_sweep_tt
-				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_sweep = yes }
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_sweep_ready = yes }
 			}
 		}
 		show_as_unavailable = { always = yes }
@@ -1268,9 +1283,14 @@ te_pa_org.31 = {
 	option = { # Sweep
 		name = te_pa_org.31.c
 		trigger = {
+			# P5: the technology on its own line (te_pa_osa_sweep_tech), then the rest of a Sweep's test
+			custom_tooltip = {
+				text = te_pa_osa_sweep_tech_tt
+				te_pa_osa_sweep_tech = yes
+			}
 			custom_tooltip = {
 				text = te_pa_org_ev_sweep_tt
-				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_sweep = yes }
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_sweep_ready = yes }
 			}
 		}
 		show_as_unavailable = { always = yes }
@@ -1390,9 +1410,14 @@ te_pa_org.32 = {
 	option = { # Sweep
 		name = te_pa_org.32.c
 		trigger = {
+			# P5: the technology on its own line (te_pa_osa_sweep_tech), then the rest of a Sweep's test
+			custom_tooltip = {
+				text = te_pa_osa_sweep_tech_tt
+				te_pa_osa_sweep_tech = yes
+			}
 			custom_tooltip = {
 				text = te_pa_org_ev_sweep_tt
-				scope:te_pa_org_ev_mv ?= { te_pa_osa_can_sweep = yes }
+				scope:te_pa_org_ev_mv ?= { te_pa_osa_sweep_ready = yes }
 			}
 		}
 		show_as_unavailable = { always = yes }

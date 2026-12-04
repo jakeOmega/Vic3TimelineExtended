@@ -1841,6 +1841,17 @@ def render_legs(plans: list[LegPlan]) -> str:
                         "}",
                         f"sr_leg_dv_rapid_{drive.key}_{a}_{b} = {{ value = sr_leg_dv_{drive.key}_{a}_{b} }}"]
         out.append("")
+    # The cheapest leg out of each location but Earth, at any phase, by pace
+    # (review of #2355): a fleet with less propellant, away from a dock, can
+    # never leave (sr_fl_<n>_stranded; the AI disbands such a fleet once its
+    # supply is out). Rapid response's on antimatter is antimatter's.
+    out.append("# ===== The cheapest leg out of each location, at any phase =====")
+    for la in LOCATIONS[1:]:
+        for drive in DRIVES:
+            dvs = [float(_dv_text(drive, v)) for p in plans if p.a == la.key for v in p.dv[drive.key].values()]
+            out.append(f"sr_leg_dv_min_from_{drive.key}_{la.key} = {{ value = {_num(min(dvs))} }}")
+        out.append(f"sr_leg_dv_min_from_rapid_{DRIVES[-1].key}_{la.key} = {{ value = sr_leg_dv_min_from_{DRIVES[-1].key}_{la.key} }}")
+    out.append("")
     return "\n".join(out)
 
 
