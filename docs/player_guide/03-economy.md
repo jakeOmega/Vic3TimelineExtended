@@ -874,9 +874,8 @@ next one by its own rule, in the state that rule would choose, never two of a ki
 in one state. Each one makes all of its kind cost more: a point and the upkeep each
 quarter cost half as much again for each one after the first, so with three, each
 costs twice what one alone would. Its laboratories work together: the strongest
-counts in full and each other adds half its strength, up to one and a half times
-one laboratory at full strength, and the strongest alone makes its research count
-for more. The card for each kind heads its holdings with the strongest, how many
+counts in full and each other adds half its strength to the throughput they give,
+and the strongest alone makes its research count for more. The card for each kind heads its holdings with the strongest, how many
 it holds of how many its size allows, and the worst status among them, and lists
 each one with its own strength, ceiling and costs.
 

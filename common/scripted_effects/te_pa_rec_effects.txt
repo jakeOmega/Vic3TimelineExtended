@@ -405,8 +405,8 @@ te_pa_rec_quarter = {
 # review of step 2: "firm-level effects inside the kinds' quarters would repeat per record"):
 #   - a foundation: nothing beyond its tallies;
 #   - a laboratory: its one country modifier a firm type, at the laboratories' combined multiplier (te_pa_lab_mult_value:
-#     the strongest plus te_pa_rec_lab_more of each other, held to te_pa_rec_lab_max, times the Intellectual Property
-#     factor), applied here only (te_pa_gen_lab_apply, the one refresh site), and its throughput edge for the cards;
+#     the strongest plus te_pa_rec_lab_more of each other, with no ceiling, times the Intellectual Property factor),
+#     applied here only (te_pa_gen_lab_apply, the one refresh site), and its throughput edge for the cards;
 #   - a company town: its quarter's Connection, the strongest town's (te_pa_conn_after_town).
 te_pa_rec_after_found = {
 	te_pa_rec_tally = { H = found }

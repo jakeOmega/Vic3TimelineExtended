@@ -1025,13 +1025,17 @@ class SeveralRecordsTest(unittest.TestCase):
         one = run.value("te_pa_lab_mult_value", firm)
         self.assertGreater(one, 0, "the laboratory's multiplier is 0: the test reads nothing")
         ip = one / 0.6
-        for total, want in ((100.0, (60 + 0.5 * 40) / 100), (60.0, 0.6), (400.0, 1.5)):
+        # The owner, 2026-12-04 (O1): no ceiling on the sum ("maybe we just leave this off"), so seven at 60, a sum of
+        # 420, give 60 + 0.5 × 360 = 240 over 100, past the first build's 1.5
+        for total, want in ((100.0, (60 + 0.5 * 40) / 100), (60.0, 0.6), (400.0, (60 + 0.5 * 340) / 100),
+                            (420.0, 2.4)):
             with self.subTest(sum=total):
                 firm.vars.update({"te_pa_lab_n": 2.0, "te_pa_rec_lab_sum": total})
                 self.assertAlmostEqual(run.value("te_pa_lab_mult_value", firm), round(want * ip, 6), places=5)
         values = defs("common/script_values")
-        self.assertEqual((values["te_pa_rec_lab_more"], values["te_pa_rec_lab_max"]),
-                         ([("value", "=", "0.5")], [("value", "=", "1.5")]))
+        self.assertEqual(values["te_pa_rec_lab_more"], [("value", "=", "0.5")])
+        self.assertNotIn("te_pa_rec_lab_max", values, "the laboratories' ceiling is back")
+        self.assertNotIn("max", [k for k, _o, _v in values["te_pa_lab_mult_value"]])
         # the walk's tally writes the sum of every record's strength
         RecordsTest.quarter_of(world, run, "lab")
         recs = live(world, "lab")
