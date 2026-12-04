@@ -132,6 +132,12 @@ sr_fleet_go_sgui = {
 
 	effect = {
 		custom_tooltip = sr_fl_go_tt
+		# A programme fleet sent by hand drops its errand (sr_fl_cf_drop_errand):
+		# from then on it founds only by Found (colony ships design § 3.4).
+		if = {
+			limit = { sr_fl_op_check = { TEST = cf_programme } }
+			custom_tooltip = sr_fl_go_programme_tt
+		}
 		hidden_effect = {
 			sr_fl_by_op = { DO = go }
 		}

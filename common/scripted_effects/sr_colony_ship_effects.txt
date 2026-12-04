@@ -752,20 +752,29 @@ sr_fl_cf_found_refund = {
 	}
 }
 
-# ---- Transfer's colony row (§ 3.2, Stage 3) ---------------------------------------------------
-# Colony ships moved from N into M (sr_fl_transfer_new, sr_fl_transfer_into): the
-# fleet that takes ships, and the one that gives them, are the player's, so
-# both lose a programme site and the marks of its errand (the self-checks'
-# _cf_wait and _cf_prey, the AI's _cf_held).
-sr_fl_cf_xf_marks = {
+# ---- The player takes a fleet in hand (§§ 3.2, 3.4, Stage 3) -----------------------------------
+# Slot N is the player's from now on: a programme site and the marks of its
+# errand go (the self-checks' _cf_wait and _cf_prey, the AI's _cf_held), so the
+# fleet founds nowhere by itself (sr_fl_cf_founds_itself), counts in no inbound
+# record and waits for Found. From the player's Go (sr_fl_go_at; the review of
+# Stage 3: a programme fleet sent home with Go still founded by itself at Earth)
+# and from a Transfer of colony ships (sr_fl_cf_xf_marks). The other player
+# orders don't move a fleet or found with it: a stance or a posture keeps it
+# where it is, and Land and Embark move marines alone.
+sr_fl_cf_drop_errand = {
 	if = { limit = { has_variable = sr_fl_$N$_colony_site } remove_variable = sr_fl_$N$_colony_site }
 	if = { limit = { has_variable = sr_fl_$N$_cf_wait } remove_variable = sr_fl_$N$_cf_wait }
 	if = { limit = { has_variable = sr_fl_$N$_cf_held } remove_variable = sr_fl_$N$_cf_held }
 	if = { limit = { has_variable = sr_fl_$N$_cf_prey } remove_variable = sr_fl_$N$_cf_prey }
-	if = { limit = { has_variable = sr_fl_$M$_colony_site } remove_variable = sr_fl_$M$_colony_site }
-	if = { limit = { has_variable = sr_fl_$M$_cf_wait } remove_variable = sr_fl_$M$_cf_wait }
-	if = { limit = { has_variable = sr_fl_$M$_cf_held } remove_variable = sr_fl_$M$_cf_held }
-	if = { limit = { has_variable = sr_fl_$M$_cf_prey } remove_variable = sr_fl_$M$_cf_prey }
+}
+
+# ---- Transfer's colony row (§ 3.2, Stage 3) ---------------------------------------------------
+# Colony ships moved from N into M (sr_fl_transfer_new, sr_fl_transfer_into): the
+# fleet that takes ships, and the one that gives them, are the player's, so
+# both drop a programme errand (sr_fl_cf_drop_errand).
+sr_fl_cf_xf_marks = {
+	sr_fl_cf_drop_errand = { N = $N$ }
+	sr_fl_cf_drop_errand = { N = $M$ }
 }
 
 # After any transfer: a fleet left with no colony ships drops their variables

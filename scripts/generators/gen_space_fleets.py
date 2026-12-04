@@ -1832,10 +1832,15 @@ def render_location_effects() -> list[str]:
         cases.append((f"var:sr_fl_$N$_loc = {lc.code}", body))
     out += _chain(cases, 2)
     out += ["\t}", "}", "",
-            "# The panel's Go: the picked destination, flown if it may be.",
+            "# The panel's Go: the picked destination, flown if it may be. A fleet the",
+            "# player sends is the player's from then on: a programme fleet's colony ships",
+            "# leave the programme's errand (sr_fl_cf_drop_errand; colony ships design",
+            "# § 3.4, review of Stage 3), so it founds nowhere by itself and waits for Found.",
+            "# Not in sr_fl_dispatch, which the programme's launch and the AI's orders use.",
             "sr_fl_go_at = {"]
     out += _chain([(f"has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = {b.code} sr_fl_$N$_may_depart_{b.key} = yes",
-                    [f"sr_fl_dispatch = {{ N = $N$ LOC = {b.key} CODE = {b.code} }}"]) for b in LOCATIONS])
+                    ["sr_fl_cf_drop_errand = { N = $N$ }",
+                     f"sr_fl_dispatch = {{ N = $N$ LOC = {b.key} CODE = {b.code} }}"]) for b in LOCATIONS])
     out += ["}", "",
             "# The destination popup's choice (UI pass design § 4): the location whose code",
             "# is scope:pick (sr_fleet_set_dest_sgui).",

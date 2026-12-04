@@ -942,6 +942,55 @@ class LandRuleTest(unittest.TestCase):
                     self.assertEqual(w.vars["sr_cf_notice_target"], SITE["valles_marineris"].index)
 
 
+class GoTakesInHandRuleTest(unittest.TestCase):
+    """Review of Stage 3, finding 1: the player's Go ends a programme fleet's
+    errand (sr_fl_cf_drop_errand), so a fleet sent elsewhere founds nowhere by
+    itself, is in no inbound record and waits for Found. The programme's own
+    launch and the AI's orders dispatch without it."""
+
+    MARKS = ("colony_site", "cf_wait", "cf_held", "cf_prey")
+
+    def test_a_programme_fleet_sent_home_waits_for_found_at_earth(self):
+        vars = {**_fleet(1, "jupiter", colony=1, stage=2, site="ganymede", cf_wait=3, cf_held=3, cf_prey=3),
+                "sr_fl_dest_pick_1": LOC_CODE["earth"]}
+        w = World(vars, over=_readings({"sr_fl_1_may_depart_earth": True}), stub="sr_fl_dispatch")
+        w.run("sr_fl_go_at", N=1)
+        self.assertEqual(w.called("sr_fl_dispatch"), [{"N": "1", "LOC": "earth", "CODE": str(LOC_CODE["earth"])}])
+        for k in self.MARKS:
+            self.assertNotIn(f"sr_fl_1_{k}", w.vars)
+        # it lands at Earth with a Moon world free: no founding by itself, no notice
+        w.vars["sr_fl_1_loc"] = LOC_CODE["earth"]
+        free = {"shackleton"}
+        land = World(w.vars, over=_readings({"is_player": True, "is_ai": False},
+                                            sr_cf_targetable_=lambda name: name[len("sr_cf_targetable_"):] in free),
+                     stub=r"sr_site_found_\w+|sr_cf_after_found|sr_fl_clear_at|sr_cf_note_diverted")
+        land.run("sr_fl_cf_land_at", N=1)
+        self.assertEqual([k for k, _a in land.calls if k.startswith("sr_site_found_")], [])
+        self.assertEqual((land.events, land.vars["sr_fl_1_colony"]), ([], 1))
+        # nor is it in Ganymede's inbound record while it flies
+        flying = World({**_fleet(1, colony=1, stage=2), "sr_fl_1_dest": 1, "sr_fl_1_arrive": 40},
+                       stub="sr_cf_note_inbound_by_index")
+        flying.run("sr_fl_cf_note_at", N=1)
+        self.assertEqual(flying.called("sr_cf_note_inbound_by_index"), [])
+
+    def test_go_refused_or_a_warfleet_changes_nothing_else(self):
+        vars = {**_fleet(1, "jupiter", colony=1, stage=2, site="ganymede"), "sr_fl_dest_pick_1": LOC_CODE["earth"]}
+        w = World(vars, over=_readings({"sr_fl_1_may_depart_earth": False}), stub="sr_fl_dispatch")
+        w.run("sr_fl_go_at", N=1)
+        self.assertEqual((w.called("sr_fl_dispatch"), w.vars["sr_fl_1_colony_site"]), ([], SITE["ganymede"].index))
+
+    def test_only_the_player_s_go_drops_it(self):
+        text = _strip(_raw(ROOT / "common/scripted_effects/sr_fleets_generated.txt"))
+        go = _flat(_block(text, "sr_fl_go_at"))
+        self.assertEqual(go.count("sr_fl_cf_drop_errand = { N = $N$ }"), len(gsf.LOCATIONS))
+        for name in ("sr_fl_dispatch", "sr_fl_cf_send", "sr_fl_ai_cf_orders_at"):
+            effects = _strip(_raw(SHIP_EFFECTS)) + _strip(_raw(ROOT / "common/scripted_effects/sr_fleet_effects.txt"))
+            with self.subTest(effect=name):
+                self.assertNotIn("sr_fl_cf_drop_errand", _flat(_block(effects, name)))
+        sgui = _flat(_block(_strip(_raw(SGUIS)), "sr_fleet_go_sgui"))
+        self.assertIn("if = { limit = { sr_fl_op_check = { TEST = cf_programme } } custom_tooltip = sr_fl_go_programme_tt }", sgui)
+
+
 class WaitCheckRuleTest(unittest.TestCase):
     """Finding G: the self-check's wait mark is each slot's own, so one slot's
     founding doesn't clear another's."""

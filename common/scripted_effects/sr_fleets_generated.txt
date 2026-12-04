@@ -2077,42 +2077,55 @@ sr_fl_arrival_contact_at = {
 	}
 }
 
-# The panel's Go: the picked destination, flown if it may be.
+# The panel's Go: the picked destination, flown if it may be. A fleet the
+# player sends is the player's from then on: a programme fleet's colony ships
+# leave the programme's errand (sr_fl_cf_drop_errand; colony ships design
+# § 3.4, review of Stage 3), so it founds nowhere by itself and waits for Found.
+# Not in sr_fl_dispatch, which the programme's launch and the AI's orders use.
 sr_fl_go_at = {
 	if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 1 sr_fl_$N$_may_depart_earth = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = earth CODE = 1 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 2 sr_fl_$N$_may_depart_inner = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = inner CODE = 2 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 3 sr_fl_$N$_may_depart_mars = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = mars CODE = 3 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 4 sr_fl_$N$_may_depart_asteroids = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = asteroids CODE = 4 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 5 sr_fl_$N$_may_depart_jupiter = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = jupiter CODE = 5 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 6 sr_fl_$N$_may_depart_saturn = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = saturn CODE = 6 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 7 sr_fl_$N$_may_depart_uranus = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = uranus CODE = 7 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 8 sr_fl_$N$_may_depart_neptune = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = neptune CODE = 8 }
 	}
 	else_if = {
 		limit = { has_variable = sr_fl_dest_pick_$N$ var:sr_fl_dest_pick_$N$ = 9 sr_fl_$N$_may_depart_kuiper = yes }
+		sr_fl_cf_drop_errand = { N = $N$ }
 		sr_fl_dispatch = { N = $N$ LOC = kuiper CODE = 9 }
 	}
 }
