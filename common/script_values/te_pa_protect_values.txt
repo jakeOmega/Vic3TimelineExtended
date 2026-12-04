@@ -231,7 +231,8 @@ te_pa_bd_reach_value = {
 
 # Company scope. Boldness for the ladder (§ 7.5), 0-100: the one figure the ladder's rungs, campaign money abroad and
 # the firm's detail read. Task 8's te_pa_boldness_value reads it, so a rescue's terms are turned down by the same
-# Boldness. The weights, secret money and espionage read te_pa_v_bold (temperament with the swing, -1 to 1) instead.
+# Boldness. The weights, secret money and espionage read te_pa_v_bold (temperament with the swing, -1 to 1) instead,
+# except Dominance's weight under a law against cartels, which reads this figure (te_pa_w_dom_timid_value).
 te_pa_ladder_bold_value = {
 	value = te_pa_bd_base_value
 	add = te_pa_bd_temper_value
