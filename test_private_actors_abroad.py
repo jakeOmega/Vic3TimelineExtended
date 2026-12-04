@@ -183,7 +183,9 @@ class OpeningTest(unittest.TestCase):
         act = block(text("common/scripted_effects/te_pa_trust_effects.txt"), "te_pa_act")
         self.assertRegex(act, r"limit = \{ te_pa_can_open_concession = yes \}\s*te_pa_do_open_concession = yes")
         # second pass § 6.3: its conditions but money in its twin (te_pa_note_short), the money in the trigger
-        trigger = block(text(TRIGGERS), "te_pa_can_open_concession_but_money") + block(text(TRIGGERS), "te_pa_can_open_concession")
+        trigger = (block(text(TRIGGERS), "te_pa_can_open_concession_but_money") + block(text(TRIGGERS), "te_pa_can_open_concession")
+                   + block(text(TRIGGERS), "te_pa_cn_may_look"))
+        self.assertIn("te_pa_cn_may_look = yes", block(text(TRIGGERS), "te_pa_can_open_concession_but_money"))
         for needed in ("var:te_pa_goal ?= 1", "var:te_pa_goal ?= 5", "te_pa_v_cn_based_n < te_pa_cn_max_firm",
                        "te_pa_retrenching = no", "te_pa_v_funds >= te_pa_cn_spare_value"):
             self.assertIn(needed, trigger)

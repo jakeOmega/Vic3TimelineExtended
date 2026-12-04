@@ -129,6 +129,13 @@ te_pa_act = {
 		limit = { te_pa_can_open_concession = yes }
 		te_pa_do_open_concession = yes
 	}
+	# P4 of the play-test notes of 2026-12-04: a large firm whose holdings at home are all at their ceilings takes a
+	# new kind of holding, and a concession under its cap by size, whatever its goal (te_pa_do_diversify). No shortage
+	# is noted: it spends money it has no better use for, as the rivals' verbs below do.
+	if = {
+		limit = { te_pa_can_diversify = yes }
+		te_pa_do_diversify = yes
+	}
 	# Issue #2160 (te_pa_rivals_effects.txt): pressure on a rival's holding, after its ordinary moves, once a year
 	# whatever the kind (each trigger waits on te_pa_rv_again, which the first that runs sets): Undercut the Cartel
 	# (Cheaper Inputs, Dominance, A Protected Market), Press War (A Friendly Law, or a stance of weight 2; Dominance or A
@@ -1772,4 +1779,28 @@ te_pa_trust_clear = {
 	te_pa_drop = { VAR = te_pa_ch_until }
 	te_pa_drop = { VAR = te_pa_ch_fv_month }
 	te_pa_actions_clear = yes
+}
+
+# Company scope, the turn (te_pa_act; scope:te_pa_firm, scope:te_pa_home). P4 of the play-test notes of 2026-12-04, a
+# large firm diversifying (te_pa_trust_triggers.txt § Diversifying): one new kind at home, the first it can afford of
+# a laboratory, a foundation and a mild company town, each through its own verb's effect; then a concession abroad
+# while it is under its cap, from what that left. A new holding at home is not full until its quarters have bought it
+# to its ceiling (from a start of 5 or 10 at 3 points a quarter, about three years to 40), so the next kind waits.
+te_pa_do_diversify = {
+	if = {
+		limit = { te_pa_dv_can_lab = yes }
+		te_pa_do_found_lab = yes
+	}
+	else_if = {
+		limit = { te_pa_dv_can_found = yes }
+		te_pa_do_endow = yes
+	}
+	else_if = {
+		limit = { te_pa_dv_can_town = yes }
+		te_pa_do_welfare = yes
+	}
+	if = {
+		limit = { te_pa_dv_can_concession = yes }
+		te_pa_do_open_concession = yes
+	}
 }

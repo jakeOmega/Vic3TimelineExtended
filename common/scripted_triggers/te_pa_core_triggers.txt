@@ -252,3 +252,18 @@ te_pa_watch_cn_slot_asks = {
 		}
 	}
 }
+
+# Any scope, the firm_size self-check's verdict (te_pa_debug_size, te_pa_debug_effects.txt; P4 of the play-test notes
+# of 2026-12-04). In a game read in its first years (te_pa_sc_size_early 1), the top reading's share per mille sits in
+# the East India Company's band; in a later one, some firm read a profit above 0 and none a quarter of the world's GDP.
+te_pa_sc_size_ok = {
+	trigger_if = {
+		limit = { global_var:te_pa_sc_size_early ?= 1 }
+		global_var:te_pa_sc_size_top >= te_pa_sc_size_early_low
+		global_var:te_pa_sc_size_top <= te_pa_sc_size_early_high
+	}
+	trigger_else = {
+		global_var:te_pa_sc_size_pos >= 1
+		global_var:te_pa_sc_size_top < te_pa_sc_size_top_line
+	}
+}
