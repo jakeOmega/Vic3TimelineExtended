@@ -32,6 +32,16 @@ by other code, and the fault is only where it was next touched. The same
 garbage register value in two launches means the save replays the damage
 deterministically; bisect the autosaves (log-triage skill, 2026-10-20).
 
+When the game's crash reporter itself faults (it allocates while writing
+`meta.yml`, so a corrupt heap takes it down too), the crash folder holds only
+an empty `meta.yml` and Windows writes its own dump to
+`%LOCALAPPDATA%\\CrashDumps\\victoria3.exe.<pid>.dmp`. That dump's exception is the
+reporter's. Windows dispatches an exception by saving a CONTEXT and an
+EXCEPTION_RECORD on the faulting thread's stack and calling the handlers below
+them, so the game's own fault is still on the stack above the reporter's
+frames. This prints it as "an earlier fault on this stack", with the byte of
+`--depth` where its frames start (2026-12-04, and the 2026-11-15 dump).
+
 For a stack overflow the counts give the recursion away: the strings of the
 loop's code show up once per round, so the top of the list shares one count
 (198 for both 2026-10-17 crashes) and names the loop, here
@@ -58,7 +68,12 @@ EXCEPTIONS = {
     0xC00000FD: "EXCEPTION_STACK_OVERFLOW",
     0xC0000094: "EXCEPTION_INT_DIVIDE_BY_ZERO",
     0x80000003: "EXCEPTION_BREAKPOINT",
+    0xC0000409: "STATUS_STACK_BUFFER_OVERRUN (a fail-fast)",
+    0xC0000374: "STATUS_HEAP_CORRUPTION",
+    0xC000001D: "EXCEPTION_ILLEGAL_INSTRUCTION",
 }
+CONTEXT_AMD64 = 0x00100000  # CONTEXT.ContextFlags' architecture bits
+CONTEXT_SIZE = 0x4D0
 IDENT = re.compile(rb"[a-z][a-z0-9_.:]{5,}")
 TEXT = re.compile(rb"[\x20-\x7e]{6,}")
 REGISTERS = ("rax", "rcx", "rdx", "rbx", "rsp", "rbp", "rsi", "rdi",
@@ -123,6 +138,22 @@ class Minidump:
         rsp = struct.unpack_from("<Q", self.b, ctx_rva + 0x98)[0]  # AMD64 CONTEXT.Rsp
         return code, addr, rsp
 
+    def module_at(self, addr):
+        """(base, file name) of the module holding `addr`, or None."""
+        for base, size, name in self.modules:
+            if base <= addr < base + size:
+                return base, name.replace("\\", "/").rsplit("/", 1)[-1]
+        return None
+
+    def stack(self):
+        """(rsp, the crashing thread's stack from rsp up to its end), or None when the dump lacks it."""
+        _code, _addr, rsp = self.exception()
+        region = next((m for m in self.memory if m[0] <= rsp < m[0] + m[1]), None)
+        if region is None:
+            return None
+        start, size, offset = region
+        return rsp, self.b[offset + rsp - start:offset + size]
+
     def registers(self):
         """({name: value} of the crashing thread, the address an access violation touched or None)."""
         rva = self.streams[6][0][1]
@@ -144,6 +175,50 @@ def mod_script_names(mod_root):
                 names.update(top.findall(fh.read()))
     names.discard("namespace")
     return names
+
+
+def nested_faults(dump):
+    """The earlier exceptions whose records sit on the crashed thread's stack, the earliest first.
+
+    Windows dispatches an exception by saving a CONTEXT, then an EXCEPTION_RECORD
+    just above it, on the faulting thread's stack, and runs the handlers below
+    them. A fault inside a handler (the crash reporter's) therefore leaves the
+    first fault's pair above its own frames. A record counts only beside a saved
+    CONTEXT whose rip is the record's address, inside a module of the dump.
+    Each: {code, name, module, offset, touched, rsp (the earlier fault's), at}."""
+    got = dump.stack()
+    if got is None:
+        return []
+    rsp, stack = got
+    out = []
+    for o in range(0, len(stack) - 32 - 8 * 15 + 1, 8):
+        code = struct.unpack_from("<I", stack, o)[0]
+        if code not in EXCEPTIONS:
+            continue
+        addr, nparams = struct.unpack_from("<QI", stack, o + 16)
+        where = dump.module_at(addr)
+        if nparams > 15 or where is None:
+            continue
+        ctx = next((c for c in range(o - CONTEXT_SIZE, o - CONTEXT_SIZE - 0x130, -8)
+                    if c >= 0 and struct.unpack_from("<I", stack, c + 0x30)[0] & 0xFFF00000 == CONTEXT_AMD64
+                    and struct.unpack_from("<Q", stack, c + 0xF8)[0] == addr), None)
+        if ctx is None:
+            continue
+        their_rsp = struct.unpack_from("<Q", stack, ctx + 0x98)[0]
+        if their_rsp == rsp:
+            continue  # the dump's own exception
+        params = struct.unpack_from(f"<{nparams}Q", stack, o + 32)
+        out.append({"code": code, "name": EXCEPTIONS[code], "module": where[1], "offset": addr - where[0],
+                    "touched": params[1] if code == 0xC0000005 and nparams >= 2 else None,
+                    "rsp": their_rsp, "at": rsp + o})
+    return sorted(out, key=lambda f: -f["at"])
+
+
+def describe_fault(f) -> str:
+    """One line for a fault from nested_faults: name, where, what it touched."""
+    where = f"rva {f['offset']:#x}" if f["module"].lower() == "victoria3.exe" else f"{f['module']}+{f['offset']:#x}"
+    touched = f", touched {f['touched']:#x}" if f["touched"] is not None else ""
+    return f"{f['name']} at {where}{touched}"
 
 
 def exe_strings_near(exe_path, rva, span=0x3000):
@@ -199,6 +274,10 @@ def main(argv=None):
     if code == 0xC0000005 and touched is not None:
         print(f"touched address {touched:#x}")
     print("  ".join(f"{n} {v:#x}" for n, v in regs.items() if n not in ("rsp", "rip")))
+    for f in nested_faults(dump):
+        print(f"an earlier fault on this stack: {describe_fault(f)}; its frames start at byte "
+              f"{f['rsp'] - rsp:,} of --depth. This crash came while that one was being handled, as when "
+              f"the crash reporter faults writing meta.yml: the earlier one is the game's own")
     if args.exe:
         for at, text in exe_strings_near(args.exe, addr - exe[0]):
             print(f"  code at rva {at:#x} references: {text}")

@@ -23,7 +23,6 @@ ai-phrase	plastic_mass_production_desc
 ai-phrase	sr_colony_callisto_gateway_desc
 ai-phrase	sr_colony_ceres_waystation_desc
 ai-phrase	sr_colony_triton_gateway_desc
-ai-phrase	sr_iss_independence_desc
 ai-phrase	stainless_steel_mass_production_desc
 ai-phrase	te_demog_health_bill_down_desc
 ai-phrase	te_demog_st_wk_need_tt
@@ -220,7 +219,6 @@ vale:AiTells.Cliche	extra_law_events.43.f
 vale:AiTells.Cliche	je_space_race_probe_status_ambitious
 vale:AiTells.Cliche	notification_headlines_tech_compact_fusion_reactors_desc
 vale:AiTells.CopulaInflation	notification_headlines_tech_space_exploration_desc
-vale:AiTells.CopulaInflation	sr_iss_independence_desc
 vale:AiTells.EpigramContrast	augmentation_events.5.f
 vale:AiTells.EpigramContrast	banking_bank_holiday_cooldown_tt
 vale:AiTells.EpigramContrast	banking_mon_mandate_set_dual_tt
