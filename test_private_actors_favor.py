@@ -947,6 +947,9 @@ class RuleAndClearTest(unittest.TestCase):
         transient |= {"te_pa_fv_scandal_until", "te_pa_fv_scandal_kind"}
         # P2 of the 2026-12-03 play-test notes: a month's count of earners, the country's, gone in the same effect
         transient |= {"te_pa_fv_mk_n", "te_pa_fv_tw_n"}
+        # and the month's count of firms paid for investment rights, the country's, dropped by the month's line
+        # (te_pa_fv_rights_line)
+        transient |= {"te_pa_fv_rt_n"}
         clear = flat(block(FX, "te_pa_favor_clear")) + " " + flat(block(FX, "te_pa_fv_tariff_clear")).replace(
             "$S$", "out") + " " + flat(block(FX, "te_pa_fv_cm_unmark")) + " " + flat(block(FX, "te_pa_fv_back_drop"))
         self.assertIn("te_pa_fv_p2_clear = yes", flat(block(FX, "te_pa_favor_clear")))

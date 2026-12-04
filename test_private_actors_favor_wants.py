@@ -290,7 +290,10 @@ class RightsTest(unittest.TestCase):
         # the rest out of the ledger's twenty)
         self.assertNotIn("te_pa_ledger_add", rights)
         self.assertIn("set_variable = { name = te_pa_fv_rt_paid value = scope:te_pa_fv_rt_state }", rights)
-        self.assertIn("scope:te_pa_home = { change_variable = { name = te_pa_fv_rt_n add = 1 } }", rights)
+        # set before it is changed: a change_variable on an unset variable does nothing, and no line would come
+        count = rights[rights.index("scope:te_pa_home = {"):]
+        self.assertLess(count.index("set_variable = { name = te_pa_fv_rt_n value = 0 }"),
+                        count.index("change_variable = { name = te_pa_fv_rt_n add = 1 }"))
         line = flat(block(FX, "te_pa_fv_rights_line"))
         self.assertEqual(line.count("te_pa_ledger_add = { VERB = 462 KNOWN = 1 }"), 1)
         self.assertIn("order_by = te_pa_v_power", line)
