@@ -32,7 +32,8 @@
 # On a state: te_pa_st_protect_until (Protect's two years) and te_pa_st_protect_by (the protecting country, so the mark
 # ends where the state changes hands).
 #
-# Ledger verbs (450 to 469, the deed and its costs, § 21.20), each a predicate after the organization's name:
+# Ledger verbs (450 to 459, the deed and its costs, § 21.20; 460 to 469 are Favor's since the play-test notes of
+# 2026-12-03, P2 and P3), each a predicate after the organization's name:
 #   450 attacks civilians in <state>: <size> killed, <te_pa_l_rv_p> driven abroad
 #   451 the government protects <state> after its attack
 #   452 is let be: six months on, its attack in <state> goes unanswered, and its costs fall on the government

@@ -1131,6 +1131,35 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 462 }
 		localization_key = te_pa_ledger_verb_462
 	}
+	# P3 of the 2026-12-03 play-test notes: holdings on request (te_pa_hreq_effects.txt), 463-466 new, 467-469 moved.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 463 }
+		localization_key = te_pa_ledger_verb_463
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 464 }
+		localization_key = te_pa_ledger_verb_464
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 465 }
+		localization_key = te_pa_ledger_verb_465
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 466 }
+		localization_key = te_pa_ledger_verb_466
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 467 }
+		localization_key = te_pa_ledger_verb_467
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 468 }
+		localization_key = te_pa_ledger_verb_468
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 469 }
+		localization_key = te_pa_ledger_verb_469
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -2423,6 +2452,15 @@ te_pa_ledger_why = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 246 }
 		localization_key = te_pa_why_246
+	}
+	# P3: an AI government's mild company town (463) and foundation (464) on request, te_pa_hreq_effects.txt.
+	text = {
+		trigger = { var:te_pa_l_why ?= 463 }
+		localization_key = te_pa_why_463
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 464 }
+		localization_key = te_pa_why_464
 	}
 	text = {
 		localization_key = te_pa_why_none

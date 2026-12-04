@@ -752,6 +752,14 @@ PA_LEDGER = {
     460: ("outcome", "counts a market opened to its output in its government's favor"),
     461: ("outcome", "counts a technology it wanted, now researched, in its government's favor"),
     462: ("outcome", "counts investment rights for its concession in its government's favor"),
+    # P3 (te_pa_hreq_effects.txt): holdings on request, the state's as Keep the Peace (249) is
+    463: ("state", "founds a company town at its government's request"),
+    464: ("state", "endows a foundation at its government's request"),
+    465: ("state", "founds a laboratory at its government's request"),
+    466: ("state", "agrees to open a concession at its government's request"),
+    467: ("state", "moves its company town at its government's request"),
+    468: ("state", "moves its foundation at its government's request"),
+    469: ("state", "moves its laboratory at its government's request"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -802,7 +810,8 @@ PA_ORG_A2B_COUNTERS = ["petition", "pt_granted", "talks", "calloff", "sabotage",
                        "assn_failed"]
 PA_ORG_B1_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 416 <= code <= 435]
 PA_ORG_C_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 436 <= code <= 449]
-PA_ORG_B2_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 450 <= code <= 469]
+# B2's block is 450 to 459 (454 to 459 free for the deed); 460 to 469 are Favor's (P2's 460-462, P3's 463-469).
+PA_ORG_B2_COUNTERS = [name for name, code in PA_ORG_COUNTERS.items() if 450 <= code <= 459]
 # Z4 prints the stage and uprising lines, Z5 the state's answers and (A2a) the Union's verbs, Z6 (A2b) the petitions,
 # the talks, Call Off the Strike and the armed verbs, Z7 (B1) the Vanguard or paramilitary's verbs and the March, Z8 (C)
 # the National organization's verbs, Z9 (B2) the attack on civilians and its answers (the split above).

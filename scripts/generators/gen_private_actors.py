@@ -1980,6 +1980,8 @@ STANDING_PREAMBLE = """\
 # (te_pa_sn_<term>_value, te_pa_core_values.txt); these are the readings only the data can write.
 #   te_pa_gen_seat_own_levels  company scope: its seat's levels of its type's building types
 #                              (te_pa_gen_seat_levels_<type>), the employment term's share over the seat's levels
+#   te_pa_gen_town_own_levels  company scope: the same in the state of its company town (te_pa_town_state), the
+#                              town's own employment term (te_pa_town_employ_value)
 #   te_pa_gen_out_price_now    company scope: its main output's price over base, less 1, signed (0.4 = 40% above):
 #                              the home market's (te_pa_gen_firm_price_<good>) for a good with a market price, the
 #                              seat's own price (state goods, as the power grid reads Electricity) for a local one;
@@ -2001,6 +2003,26 @@ def render_standing_values(plan: Plan) -> str:
         own.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company} }}"
                    f" var:te_pa_seat ?= {{ add = te_pa_gen_seat_levels_{s.company} }} }}")
     own.append("}")
+    # The holding requests (docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 3.3): the same per-type
+    # sums, read in the state a request names (scope:te_pa_fv_inv_st) in place of the seat.
+    here = ["# Scope: a company, scope:te_pa_fv_inv_st the state a holding request names. Its levels of its type's",
+            "# building types there (te_pa_gen_seat_levels_<type>), for the request's site term (te_pa_hreq_values.txt).",
+            "te_pa_gen_hr_levels_here = {", "\tvalue = 0"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        here.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company} }}"
+                    f" scope:te_pa_fv_inv_st ?= {{ add = te_pa_gen_seat_levels_{s.company} }} }}")
+    here.append("}")
+    # The company town's employment term (te_pa_town_employ_value, te_pa_workforce_values.txt): the same per-type sums,
+    # read in the state its town stands in (the seat's state for a town at its seat, so that town's term is the seat's).
+    town = ["# Scope: a company. Its levels of its type's building types in the state of its company town",
+            "# (te_pa_gen_seat_levels_<type>), for the town's employment term (te_pa_town_employ_value).",
+            "te_pa_gen_town_own_levels = {", "\tvalue = 0"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        town.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company} }}"
+                    f" var:te_pa_town_state ?= {{ add = te_pa_gen_seat_levels_{s.company} }} }}")
+    town.append("}")
     local = {s.output: s.output_local for s in plan.sectors if s.output}
     price = ["te_pa_gen_out_price_now = {", "\tvalue = 0"]
     for position, good in enumerate(sorted(local)):
@@ -2021,7 +2043,7 @@ def render_standing_values(plan: Plan) -> str:
         else:
             price.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {n} }} add = te_pa_gen_firm_price_{good} }}")
     price.append("}")
-    return STANDING_PREAMBLE + "\n".join(_block(part) for part in (own, price))
+    return STANDING_PREAMBLE + "\n".join(_block(part) for part in (own, here, town, price))
 
 
 def render_wage_walk(plan: Plan) -> str:

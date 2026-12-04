@@ -138,18 +138,38 @@ te_pa_town_stale_months = 6
 te_pa_town_full = 100
 
 # The employment term (second pass § 6.3's "+20 where the firm employs most of the seat"; pa4 design § 3): +20 x the
-# firm's share of its seat's building levels over one half, held to 1, so half the seat's levels or more reads the
-# full +20. The share is Standing's reading (te_pa_sn_employ_value's: its building types' levels at its seat over the
-# seat's levels), written by the town's quarter (te_pa_town_emp) while its town stands at its seat.
+# firm's share of the building levels of the state its town stands in, over one half, held to 1, so half that state's
+# levels or more reads the full +20. The share is its building types' levels there (the generated
+# te_pa_gen_town_own_levels) over the state's levels (te_pa_town_st_levels), written by the town's quarter
+# (te_pa_town_emp). For a town at its seat that is Standing's reading of the seat (te_pa_sn_employ_value's), so such a
+# town's term is what it was; a town that stands elsewhere (asked for there, P3 of the play-test notes of 2026-12-03,
+# or left behind by a seat that moved) reads its share where it stands (the holding requests' design § 3.8).
 te_pa_town_employ_max = 20
 te_pa_town_employ_full = 0.5
 te_pa_town_employ_value = {
-	value = te_pa_gen_seat_own_levels
-	divide = { value = te_pa_sn_seat_levels min = 1 }
+	value = te_pa_gen_town_own_levels
+	divide = { value = te_pa_town_st_levels min = 1 }
 	divide = te_pa_town_employ_full
 	min = 0
 	max = 1
 	multiply = te_pa_town_employ_max
+}
+# Company scope. The building levels of the state its town stands in, counted as Standing counts the seat's
+# (te_pa_sn_seat_levels, te_pa_core_values.txt: the same buildings left out), once a quarter.
+te_pa_town_st_levels = {
+	value = 0
+	var:te_pa_town_state ?= {
+		every_scope_building = {
+			limit = {
+				is_subsistence_building = no
+				NOT = { is_building_group = bg_financial_districts }
+				NOT = { is_building_group = bg_manor_houses }
+				NOT = { is_building_group = bg_company_headquarter }
+				NOT = { is_building_group = bg_company_regional_headquarter }
+			}
+			add = level
+		}
+	}
 }
 te_pa_v_town_emp = { value = 0 if = { limit = { has_variable = te_pa_town_emp } value = var:te_pa_town_emp } }
 

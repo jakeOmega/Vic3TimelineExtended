@@ -910,8 +910,10 @@ class ReasonCodeTest(unittest.TestCase):
         # the codes run 0 up, and the next free follows; the third pass's Favor keeps its own block, 200 up
         self.assertEqual([c for c in self.listed if c < 200], list(range(self.next_free)),
                          "the codes run 0 up, and the next free follows")
-        # pa4's two requests (Invest Here, Keep the Peace) take codes from their reserved ledger range, 245 up
-        self.assertEqual([c for c in self.listed if c >= 200], [200, 201, 202, 203, 245, 246], "the Favor's block")
+        # pa4's two requests (Invest Here, Keep the Peace) take codes from their reserved ledger range, 245 up; P3's
+        # holdings on request theirs, 463 up, as their ledger verbs are
+        self.assertEqual([c for c in self.listed if c >= 200], [200, 201, 202, 203, 245, 246, 463, 464],
+                         "the Favor's block")
 
     def test_each_code_has_words_of_its_own(self):
         codes = [c for c, _key in self.branches if c is not None]

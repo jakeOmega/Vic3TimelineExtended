@@ -628,6 +628,9 @@ class VersionTest(unittest.TestCase):
             self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", check)
         for slot in ("out", "in1", "in2"):
             self.assertIn(f"te_pa_fv_tariff_clear = {{ S = {slot} }}", check)
+        # each law group's month it last earned (te_pa_fv_lg_<n>, numbered in the law table's order; P3's lapse): a
+        # renumbering lets a firm earn a group's law again within its ten years, once
+        self.assertIn("te_pa_gen_fv_lg_clear = yes", check)
         self.assertLess(check.index("set_variable = { name = te_pa_side_law value = te_pa_gen_enacting_law_index }"),
                         check.index("te_pa_fv_sides_open = yes"))
         self.assertIn("te_pa_gen_assess = yes", block(CORE, "te_pa_gen_ver_firm"))

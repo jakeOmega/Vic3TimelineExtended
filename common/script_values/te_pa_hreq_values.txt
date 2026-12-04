@@ -1,0 +1,527 @@
+﻿# Private Actors, holdings on request (docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 3;
+# docs/systems/mod_systems/private_actors.md § Favor, "Holdings on request"). The government spends a firm's Favor to
+# have it found a company town, a foundation or a laboratory in one of our states, or open a concession in a foreign
+# state where our home holds a legal basis for it. Each is priced as every request is (te_pa_favor_values.txt):
+#   price = round(base x max(half, 1 + will + site + extra + Grievance / 10) x the laws' factor), held to 1-100
+# where will is 0 while the firm would found that holding now by its own rule and te_pa_hr_will otherwise, site (0 to
+# 1) is how far the state is from the firm's own choice, and extra holds the soft caps that stand in for its own rule's
+# bans (§ 3.5). Read in the firm's scope with the state saved as scope:te_pa_fv_inv_st (the state card's line, or an AI
+# government's ask); a concession's also reads scope:te_pa_home (the firm's country) and scope:te_pa_cn_firm (the firm),
+# which its readers save. First guesses, each a named value. The effects are te_pa_hreq_effects.txt's, the gates
+# te_pa_hreq_triggers.txt's.
+
+# The switch a fallback would use: 0 withdraws the four requests (the state card's kinds and the AI's asks hidden).
+te_pa_hr_on = 1
+
+# ---------------------------------------------------------------------------
+# The bases (the owner, 2026-12-04, § 9 decision 2: "I'd recommend lower for now - the price formula means you'll pay
+# more than base if they didn't want to do it, and if they would consider doing it even if you didn't ask, it doesn't
+# seem like a big favor"). The spec's first guesses were 15, 15, 20 and 25. Against what Favor a decade the routes give
+# one firm (about 24 from export markets, up to 48 from technologies, 12 to 24 a host from a legal basis, 15 to 45 from
+# laws: private_actors.md § Favor, "Every route, sized"), a request the firm would make anyway costs about a market's
+# payment, and one far from its own choice two or three of them. The laboratory's base is a little higher, since its
+# site term is halved (its yield is the country's); the concession's the highest, since the firm puts a year's income
+# into another country.
+# ---------------------------------------------------------------------------
+te_pa_fv_htown_base = 10
+te_pa_fv_hfound_base = 10
+te_pa_fv_hlab_base = 12
+te_pa_fv_hcn_base = 15
+
+# Will: the firm would not found this holding now by its own rule (its goal does not want it, and it is not a large
+# firm diversifying, te_pa_dv_ready): it deviates as much as one asked to found it in the wrong place.
+te_pa_hr_will = 0.5
+# A company town or a foundation in a state not incorporated (the firm's own rule founds them only in incorporated
+# states).
+te_pa_hr_unincorporated = 0.5
+# A foundation's literacy measure: how far this state's literacy is above the lowest of the country's incorporated
+# states with no foundation, over this span (0.5: fifty points of literacy reads the whole measure).
+te_pa_hr_lit_span = 0.5
+# A laboratory's site term is this share of the works measure: its yield is the country's, so the place matters
+# little to the firm.
+te_pa_hr_lab_site_share = 0.5
+# A laboratory asked while the firm's own five years' wait after one ended runs (te_pa_lab_again): a soft cost in
+# place of the wait.
+te_pa_hr_lab_wait = 0.5
+# A concession: the best order a firm that has never searched is weighed against, a tier-2 site with no soft cap
+# (2 x te_pa_cn_tier_step + 100).
+te_pa_hr_cn_ref = 2100
+# A concession where the state holds no building its search would look for (its first input's maker for Cheaper
+# Inputs, else its own main building type: te_pa_gen_cn_site_has).
+te_pa_hr_cn_bare = 0.5
+# A concession for each one on a legal basis it holds at or above its cap by size (te_pa_cn_max_firm; § 9 decision 5:
+# "price").
+te_pa_hr_cn_over = 0.5
+
+# ---------------------------------------------------------------------------
+# A move (§ 3.4: while a firm holds one of each home holding, a request for a kind it holds moves it). The old one ends
+# at once; the new one starts at this share of the old strength, never below the kind's starting strength; the firm
+# pays this share of the founding cost; and the price gains te_pa_hr_move (it gives up what it built), and a harsh
+# town moved te_pa_hr_move_harsh more (requests found mild towns only, § 9 decision 15).
+# ---------------------------------------------------------------------------
+te_pa_hr_move_keep = 0.5
+te_pa_hr_move_cost = 0.5
+te_pa_hr_move = 0.25
+te_pa_hr_move_harsh = 0.5
+
+# ---------------------------------------------------------------------------
+# The wait (the review of 2026-12-04, the coordinator's decision on the owner's behalf): a firm asked for one kind is
+# not asked for that kind again for this many months (te_pa_hr_<req>_until on the firm, te_pa_hr_can's reason; an AI
+# government's ask passes the same gate). With a move's lost strength and no welfare yield on a move, it keeps a
+# holding from being moved back and forth for what each move pays (the owner's default that nothing rewards a toggle).
+# ---------------------------------------------------------------------------
+te_pa_hr_wait_months = 12
+# Country or company scope: the month a request made now lets the firm be asked for that kind again.
+te_pa_hr_wait_until = {
+	value = te_history_month_index
+	add = te_pa_hr_wait_months
+}
+# Country scope (ROOT the player; scope:te_pa_fv_inv_firm, a line's firm, saved by te_pa_hr_line_scopes): the months
+# left of the firm's wait for each kind, 0 with none (the reason's figure, read through SCOPE).
+te_pa_hr_wait_left_htown = {
+	value = 0
+	scope:te_pa_fv_inv_firm ?= {
+		if = {
+			limit = { has_variable = te_pa_hr_htown_until }
+			add = var:te_pa_hr_htown_until
+			subtract = te_history_month_index
+		}
+	}
+	min = 0
+}
+te_pa_hr_wait_left_hfound = {
+	value = 0
+	scope:te_pa_fv_inv_firm ?= {
+		if = {
+			limit = { has_variable = te_pa_hr_hfound_until }
+			add = var:te_pa_hr_hfound_until
+			subtract = te_history_month_index
+		}
+	}
+	min = 0
+}
+te_pa_hr_wait_left_hlab = {
+	value = 0
+	scope:te_pa_fv_inv_firm ?= {
+		if = {
+			limit = { has_variable = te_pa_hr_hlab_until }
+			add = var:te_pa_hr_hlab_until
+			subtract = te_history_month_index
+		}
+	}
+	min = 0
+}
+te_pa_hr_wait_left_hcn = {
+	value = 0
+	scope:te_pa_fv_inv_firm ?= {
+		if = {
+			limit = { has_variable = te_pa_hr_hcn_until }
+			add = var:te_pa_hr_hcn_until
+			subtract = te_history_month_index
+		}
+	}
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The AI government (§ 3.6): a foundation where an incorporated state's literacy is under this, and a mild town where
+# a state's turmoil and radicals average te_pa_wf_ai_unrest_line or more (the labor action's line).
+# ---------------------------------------------------------------------------
+te_pa_hr_ai_lit_line = 0.4
+
+# ---------------------------------------------------------------------------
+# The firm's levels (company scope, scope:te_pa_fv_inv_st the state): L(here), its levels of its own building types in
+# the asked state (the generated te_pa_gen_hr_levels_here), and L(seat), at its works (te_pa_gen_seat_own_levels).
+# The works measure is 1 - min(1, L(here) / L(seat)): 0 at its works, 1 where it has none; a seat with none (one fallen
+# back to the capital) reads 1.
+# ---------------------------------------------------------------------------
+te_pa_hr_works_measure = {
+	value = 1
+	if = {
+		limit = { te_pa_gen_seat_own_levels > 0 }
+		subtract = {
+			value = te_pa_gen_hr_levels_here
+			divide = te_pa_gen_seat_own_levels
+			max = 1
+		}
+	}
+}
+
+# State scope, a candidate for the lowest literacy: order by literacy, the lowest first.
+te_pa_hr_low_lit_order = {
+	value = literacy_rate
+	multiply = -1
+}
+# Company scope. The lowest literacy of its country's incorporated states with no foundation (the state a Favored firm
+# would endow): 0 where none is free.
+te_pa_hr_low_lit = {
+	value = 0
+	owner = {
+		ordered_scope_state = {
+			limit = {
+				is_incorporated = yes
+				NOT = { has_variable = te_pa_st_found_str }
+			}
+			order_by = te_pa_hr_low_lit_order
+			position = 0
+			check_range_bounds = no
+			add = literacy_rate
+		}
+	}
+}
+# Company scope. The literacy of the asked state.
+te_pa_hr_lit_here = {
+	value = 0
+	scope:te_pa_fv_inv_st ?= { add = literacy_rate }
+}
+# Company scope. The foundation's literacy measure, 0 to 1.
+te_pa_hr_lit_measure = {
+	value = te_pa_hr_lit_here
+	subtract = te_pa_hr_low_lit
+	divide = te_pa_hr_lit_span
+	min = 0
+	max = 1
+}
+
+# ---------------------------------------------------------------------------
+# The four prices. Each kind's own terms (te_pa_fv_<req>_against), then the one formula every request shares
+# (te_pa_fv_price_<req>_full, _price_<req>, _by_<req>, as te_pa_favor_values.txt's are: the laws' factor after the
+# floor of half the base, then the round, then the hold to 1-100).
+# ---------------------------------------------------------------------------
+
+# Company town (htown). Its own rule: welfare at its seat while it seeks Labor Peace. Site: the works measure.
+te_pa_fv_htown_against = {
+	value = 0
+	if = {
+		limit = { te_pa_hr_wants_htown = no }
+		add = te_pa_hr_will
+	}
+	add = te_pa_hr_works_measure
+	if = {
+		limit = { scope:te_pa_fv_inv_st ?= { is_incorporated = no } }
+		add = te_pa_hr_unincorporated
+	}
+	if = {
+		limit = { te_pa_v_town > 0 }
+		add = te_pa_hr_move
+		if = {
+			limit = { var:te_pa_town_harsh ?= 1 }
+			add = te_pa_hr_move_harsh
+		}
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_htown_full = {
+	value = te_pa_fv_htown_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_htown_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_htown = {
+	value = te_pa_fv_price_htown_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_htown = { value = te_pa_fv_price_htown multiply = -1 }
+
+# Foundation (hfound). Its own rule depends on the posture, which the buttons change for free, so the site is the
+# smaller of the literacy measure and the works measure whatever the posture (§ 3.3; no term reads the posture).
+te_pa_hr_found_site = {
+	value = te_pa_hr_lit_measure
+	max = te_pa_hr_works_measure
+}
+te_pa_fv_hfound_against = {
+	value = 0
+	if = {
+		limit = { te_pa_hr_wants_hfound = no }
+		add = te_pa_hr_will
+	}
+	add = te_pa_hr_found_site
+	if = {
+		limit = { scope:te_pa_fv_inv_st ?= { is_incorporated = no } }
+		add = te_pa_hr_unincorporated
+	}
+	if = {
+		limit = { te_pa_v_found > 0 }
+		add = te_pa_hr_move
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_hfound_full = {
+	value = te_pa_fv_hfound_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_hfound_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_hfound = {
+	value = te_pa_fv_price_hfound_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_hfound = { value = te_pa_fv_price_hfound multiply = -1 }
+
+# Laboratory (hlab). Its own rule: A Technical Lead, at its seat. Site: half the works measure.
+te_pa_hr_lab_site = {
+	value = te_pa_hr_works_measure
+	multiply = te_pa_hr_lab_site_share
+}
+te_pa_fv_hlab_against = {
+	value = 0
+	if = {
+		limit = { te_pa_hr_wants_hlab = no }
+		add = te_pa_hr_will
+	}
+	add = te_pa_hr_lab_site
+	if = {
+		limit = { NOT = { te_pa_wait_over = { VAR = te_pa_lab_again } } }
+		add = te_pa_hr_lab_wait
+	}
+	if = {
+		limit = { te_pa_v_lab > 0 }
+		add = te_pa_hr_move
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_hlab_full = {
+	value = te_pa_fv_hlab_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_hlab_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_hlab = {
+	value = te_pa_fv_price_hlab_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_hlab = { value = te_pa_fv_price_hlab multiply = -1 }
+
+# Concession (hcn). Its own rule: its search's best site by te_pa_cn_site_order (O): tier x 1000 + 100 / the soft caps'
+# factor. R is the best order its last search found (te_pa_cn_best_ord, written by te_pa_do_open_concession), or
+# te_pa_hr_cn_ref for a firm that has never searched. Site = max(0, (R - O(here)) / R), at most 1.
+# State scope (scope:te_pa_cn_firm, scope:te_pa_home): the tier, as te_pa_cn_site_tier reads it, but for a regional
+# headquarters read from the firm (the search marks those states only during its walk).
+te_pa_hr_cn_tier_here = {
+	value = 1
+	if = {
+		limit = {
+			scope:te_pa_cn_firm ?= {
+				any_scope_regional_hqs = {
+					state ?= { this = scope:te_pa_fv_inv_st }
+				}
+			}
+		}
+		value = 3
+	}
+	else_if = {
+		limit = { te_pa_gen_cn_owned_levels > 0 }
+		value = 2
+	}
+}
+# Company scope. O(here).
+te_pa_hr_cn_order_here = {
+	value = 0
+	scope:te_pa_fv_inv_st ?= {
+		add = te_pa_hr_cn_tier_here
+		multiply = te_pa_cn_tier_step
+		add = { value = 100 divide = te_pa_cn_site_factor }
+	}
+}
+# Company scope. R.
+te_pa_hr_cn_best = {
+	value = te_pa_hr_cn_ref
+	if = {
+		limit = {
+			has_variable = te_pa_cn_best_ord
+			var:te_pa_cn_best_ord > 0
+		}
+		value = var:te_pa_cn_best_ord
+	}
+}
+te_pa_hr_cn_site = {
+	value = te_pa_hr_cn_best
+	subtract = te_pa_hr_cn_order_here
+	divide = te_pa_hr_cn_best
+	min = 0
+	max = 1
+}
+# Company scope. How many concessions on a legal basis it holds at or above its cap by size, each priced
+# te_pa_hr_cn_over: one at the cap, two one over it, and so on.
+te_pa_hr_cn_over_n = {
+	value = te_pa_v_cn_based_n
+	subtract = te_pa_cn_max_firm
+	add = 1
+	min = 0
+}
+te_pa_fv_hcn_against = {
+	value = 0
+	if = {
+		limit = { te_pa_hr_wants_hcn = no }
+		add = te_pa_hr_will
+	}
+	add = te_pa_hr_cn_site
+	if = {
+		limit = { scope:te_pa_fv_inv_st ?= { te_pa_gen_cn_site_has = no } }
+		add = te_pa_hr_cn_bare
+	}
+	add = {
+		value = te_pa_hr_cn_over_n
+		multiply = te_pa_hr_cn_over
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_hcn_full = {
+	value = te_pa_fv_hcn_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_hcn_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_hcn = {
+	value = te_pa_fv_price_hcn_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_hcn = { value = te_pa_fv_price_hcn multiply = -1 }
+
+# ---------------------------------------------------------------------------
+# What the firm pays (company scope; scope:te_pa_fv_inv_st the state): the kind's founding cost from its own Funds
+# (§ 9 decision 3: the firm's Funds, the request grayed without them), half of it for a move. A town's is a year's
+# welfare (te_pa_welfare_cost_value), paid in the asked state; a concession's its opening cost there with the site's
+# soft caps (te_pa_cn_open_base x te_pa_cn_site_factor; scope:te_pa_home saved).
+# ---------------------------------------------------------------------------
+te_pa_hr_cost_htown_value = {
+	value = te_pa_welfare_cost_value
+	if = {
+		limit = { te_pa_v_town > 0 }
+		multiply = te_pa_hr_move_cost
+	}
+}
+te_pa_hr_cost_hfound_value = {
+	value = te_pa_found_cost_value
+	if = {
+		limit = { te_pa_v_found > 0 }
+		multiply = te_pa_hr_move_cost
+	}
+}
+te_pa_hr_cost_hlab_value = {
+	value = te_pa_lab_cost_value
+	if = {
+		limit = { te_pa_v_lab > 0 }
+		multiply = te_pa_hr_move_cost
+	}
+}
+te_pa_hr_cost_hcn_value = {
+	value = te_pa_cn_open_base
+	scope:te_pa_fv_inv_st ?= { multiply = te_pa_cn_site_factor }
+}
+
+# Company scope. The strength a holding it moves starts at: te_pa_hr_move_keep of the old, never below the kind's start.
+te_pa_hr_kept_town = {
+	value = te_pa_v_town
+	multiply = te_pa_hr_move_keep
+	min = te_pa_town_start
+}
+te_pa_hr_kept_found = {
+	value = te_pa_v_found
+	multiply = te_pa_hr_move_keep
+	min = te_pa_found_start
+}
+te_pa_hr_kept_lab = {
+	value = te_pa_v_lab
+	multiply = te_pa_hr_move_keep
+	min = te_pa_lab_start
+}
+
+# ---------------------------------------------------------------------------
+# The hovers' figures: the firm a request acts on (scope:te_pa_act_firm), its price, its cost, the figures its site
+# term reads; and a line's (container scope: te_pa_ih_firm, and what the list stored when it was made). The loc reads
+# each through SCOPE.ScriptValue, which sees the request's saved scopes; GetPlayer.MakeScope carries none, so a read
+# there would fall through to 0 (test_private_actors_holding_requests.py, ScopeReadTest).
+# ---------------------------------------------------------------------------
+te_pa_fv_act_price_htown = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_htown } }
+te_pa_fv_act_price_hfound = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_hfound } }
+te_pa_fv_act_price_hlab = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_hlab } }
+te_pa_fv_act_price_hcn = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_hcn } }
+te_pa_hr_act_cost_htown = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cost_htown_value } }
+te_pa_hr_act_cost_hfound = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cost_hfound_value } }
+te_pa_hr_act_cost_hlab = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cost_hlab_value } }
+te_pa_hr_act_cost_hcn = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cost_hcn_value } }
+te_pa_hr_act_kept_town = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_kept_town } }
+te_pa_hr_act_kept_found = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_kept_found } }
+te_pa_hr_act_kept_lab = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_kept_lab } }
+# The terms, each as the hover's line gives it (a share of the base, signed).
+te_pa_hr_act_works = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_works_measure } }
+te_pa_hr_act_lab_site = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_lab_site } }
+te_pa_hr_act_found_site = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_found_site } }
+te_pa_hr_act_cn_site = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cn_site } }
+te_pa_hr_act_cn_over = {
+	value = 0
+	scope:te_pa_act_firm ?= {
+		add = te_pa_hr_cn_over_n
+		multiply = te_pa_hr_cn_over
+	}
+}
+te_pa_hr_act_here = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_gen_hr_levels_here } }
+te_pa_hr_act_seat = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_gen_seat_own_levels } }
+te_pa_hr_act_lit_here = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_lit_here } }
+te_pa_hr_act_lit_low = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_low_lit } }
+te_pa_hr_act_cn_n = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_v_cn_based_n } }
+te_pa_hr_act_cn_max = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_cn_max_firm } }
+te_pa_hr_act_cn_best = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cn_best } }
+te_pa_hr_act_cn_here = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_hr_cn_order_here } }
+# The firm's own Standing line for a foundation (te_pa_found_stand_line reads its executive's Paternalism, so it is read
+# on the firm: the hover's will line).
+te_pa_hr_act_stand_line = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_found_stand_line } }
+
+# Container scope, a line of the state card's list: 1 where its firm holds the line's kind already, so its request
+# moves it (the button's label reads it live: whether the firm holds one decides what the click does).
+te_pa_hr_line_moves = {
+	value = 0
+	if = {
+		limit = { var:te_pa_ih_kind ?= 2 }
+		var:te_pa_ih_firm ?= {
+			if = {
+				limit = { te_pa_v_town > 0 }
+				add = 1
+			}
+		}
+	}
+	else_if = {
+		limit = { var:te_pa_ih_kind ?= 3 }
+		var:te_pa_ih_firm ?= {
+			if = {
+				limit = { te_pa_v_found > 0 }
+				add = 1
+			}
+		}
+	}
+	else_if = {
+		limit = { var:te_pa_ih_kind ?= 4 }
+		var:te_pa_ih_firm ?= {
+			if = {
+				limit = { te_pa_v_lab > 0 }
+				add = 1
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The AI government (§ 3.6). State scope: the turmoil and radicals averaged, as te_pa_seat_unrest reads a seat.
+# ---------------------------------------------------------------------------
+te_pa_hr_st_unrest = {
+	value = turmoil
+	add = radical_fraction
+	divide = 2
+}
+# Company scope (scope:te_pa_fv_inv_st): the AI's order for a town's firm, the largest employer there.
+te_pa_hr_ai_town_order = {
+	value = te_pa_gen_hr_levels_here
+}
