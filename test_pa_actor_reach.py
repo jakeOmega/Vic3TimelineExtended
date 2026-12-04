@@ -455,6 +455,7 @@ WALKS = {
     "te_pa_fv_rd_kept": {"every_company": ["firm"]},
     "te_pa_fv_req2_resume": {"every_company": ["firm"]},
     "te_pa_fv_sued": {"every_company": ["firm"], "ordered_in_list:te_pa_fv_buyers": ["firm"]},
+    "te_pa_fv_rights_line": {"every_company": ["firm"]},
     "te_pa_fv_tech_settle": {"every_company": ["firm"]},
     "te_pa_fv_wants_law_passed": {"every_company": ["firm"]},
     "te_pa_fw_firms_n": {"every_company": ["firm"]},

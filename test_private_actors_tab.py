@@ -463,8 +463,9 @@ class StructureTest(unittest.TestCase):
                                                                   # Abroad section's two lists' client-side flags
                                                                   "te_pa_ab_here_open", "te_pa_ab_out_open",
                                                                   # P2 of the play-test notes of 2026-12-03: What Our
-                                                                  # Firms Want's client-side flag
-                                                                  "te_pa_fw_open"}
+                                                                  # Firms Want's client-side flag and its stored count
+                                                                  # (a country variable)
+                                                                  "te_pa_fw_open", "te_pa_fw_firms"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}

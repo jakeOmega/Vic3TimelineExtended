@@ -69,7 +69,9 @@ class RouteSizeTest(unittest.TestCase):
                 self.assertEqual(n[name], n["te_pa_favor_basis"])
                 self.assertEqual(n[name], 12)
         self.assertEqual(n["te_pa_fv_market_years"], 5)
-        self.assertEqual(n["te_pa_fv_tech_any_goal"], 0)
+        self.assertEqual(n["te_pa_fv_tech_years"], 3)
+        # the switch that named a technology whatever the firm sought is gone (the review: its hover said otherwise)
+        self.assertNotIn("te_pa_fv_tech_any_goal", n)
         self.assertEqual(n["te_pa_favor_max"], 100)
 
     def test_each_route_pays_its_base_through_the_one_writer_as_earned(self):
@@ -91,6 +93,29 @@ class MarketTest(unittest.TestCase):
         # a promise of no tariffs counts only on the firm's own output
         self.assertIn("AND = { has_type = no_tariffs te_pa_gen_fv_mk_good = yes }", article)
         self.assertNotIn("customs_union", article)
+
+    def test_an_articles_type_is_read_before_its_countries(self):
+        """A mutual article (an alliance, a defensive pact) has no source or target country, so every article walk
+        in Favor reads has_type first, as vanilla's and the rest of the mod's do (the review of P2)."""
+        found = 0
+        for rel in (FX, TR):
+            text = code(read(rel))
+            for m in re.finditer(r"(?:any|every)_scope_article = \{", text):
+                depth, i = 0, m.end() - 1
+                while True:
+                    depth += {"{": 1, "}": -1}.get(text[i], 0)
+                    if depth == 0:
+                        break
+                    i += 1
+                body = text[m.end():i]
+                body = body.replace("te_pa_fv_mk_article = yes", block(TR, "te_pa_fv_mk_article"))
+                found += 1
+                with self.subTest(file=rel, at=m.start()):
+                    first_country = min(body.index(c) for c in ("source_country", "target_country") if c in body)
+                    self.assertLess(body.index("has_type"), first_country)
+        self.assertGreaterEqual(found, 4)
+        article = block(TR, "te_pa_fv_mk_article")
+        self.assertLess(article.index("has_type"), article.index("target_country"))
 
     def test_it_pays_only_what_the_firm_wants_now(self):
         wants = flat(block(TR, "te_pa_fv_mk_wants"))
@@ -147,6 +172,13 @@ class MarketTest(unittest.TestCase):
         self.assertIn("name = te_pa_l_good value = scope:te_pa_fv_mk_top.var:te_pa_g_out_good", monthly)
         self.assertIn("te_pa_fv_mk_monthly = yes", flat(block(FX, "te_pa_fv_monthly")))
 
+    def test_the_market_is_the_granting_countrys(self):
+        walk = flat(block(FX, "te_pa_fv_mk_walk"))
+        self.assertIn("limit = { te_pa_fv_mk_article = yes }", walk)
+        # the partner is the article's source (it grants us), never its target (us)
+        self.assertIn("source_country = { save_scope_as = te_pa_fv_mk_p }", walk)
+        self.assertNotIn("target_country", walk)
+
     def test_the_generated_readers_name_each_good_by_its_number(self):
         goods = custom_index("te_pa_ledger_good")
         buys = block(GEN_TR, "te_pa_gen_fv_mk_buys")
@@ -158,11 +190,21 @@ class MarketTest(unittest.TestCase):
         same = block(GEN_TR, "te_pa_gen_fv_mk_good")
         named = re.findall(r"scope:te_pa_fv_mk_firm = \{ var:te_pa_g_out_good \?= (\d+) \} input_goods = g:(\w+)", same)
         self.assertEqual(named, rows)
-        self.assertGreaterEqual(block(GEN_TR, "te_pa_gen_fv_mk_any_good").count("input_goods = g:"), len(rows))
+        count = block("common/script_values/te_pa_gen_values.txt", "te_pa_gen_fv_mk_goods_n")
+        tried = re.findall(r"if = \{ limit = \{ input_goods = g:(\w+) \} add = 1 \}", count)
+        self.assertGreaterEqual(len(tried), len(rows))
+        self.assertTrue({g for _, g in rows} <= set(tried))
 
     def test_the_self_check_reads_the_goods_of_a_promise(self):
         check = flat(block(FX, "te_pa_fv_mk_selfcheck"))
-        self.assertIn("te_pa_gen_fv_mk_any_good = yes", check)
+        # OK only where each promise reads exactly one good, so an input_goods that read true for every good fails
+        self.assertIn("limit = { te_pa_gen_fv_mk_goods_n = 1 }", check)
+        ok = check[:check.index("TE_SELF_CHECK OK favor_market_goods")]
+        self.assertIn("global_var:te_pa_sc_fvmk_one >= global_var:te_pa_sc_fvmk_n", ok)
+        self.assertIn("global_var:te_pa_sc_fvmk_n > 0", ok)
+        for counted in ("none", "many"):
+            self.assertIn(f"change_global_variable = {{ name = te_pa_sc_fvmk_{counted} add = 1 }}", check)
+            self.assertIn(f"{counted}=[GetGlobalVariable('te_pa_sc_fvmk_{counted}')", check)
         self.assertIn("TE_SELF_CHECK OK favor_market_goods", check)
         self.assertIn("TE_SELF_CHECK BROKEN favor_market_goods", check)
         self.assertIn("set_global_variable = { name = te_pa_sc_fvmk_done value = 1 }", check)
@@ -177,9 +219,14 @@ class TechTest(unittest.TestCase):
     def test_named_only_while_it_seeks_a_technical_lead(self):
         turn = flat(block(FX, "te_pa_fv_wants_turn"))
         tech = turn[turn.index("te_pa_drop = { VAR = te_pa_fv_tw }"):]
-        self.assertIn("OR = { var:te_pa_goal ?= 7 te_pa_fv_tech_any_goal > 0 }", tech)
-        # its home's current research where that is on its list, else the first it can research
-        self.assertLess(tech.index("value = var:te_pa_g_tech_cur"), tech.index("value = var:te_pa_g_tech_c1"))
+        self.assertIn("limit = { var:te_pa_goal ?= 7 te_pa_fv_tw_free = yes te_pa_fv_tw_pick > 0 }", tech)
+        self.assertIn("set_variable = { name = te_pa_fv_tw value = te_pa_fv_tw_pick }", tech)
+        # never what its home is researching now (the review: research done anyway must not pay at every turn)
+        self.assertNotIn("te_pa_g_tech_cur", tech)
+        pick = flat(block(VA, "te_pa_fv_tw_pick"))
+        for c in ("te_pa_v_tech_c1", "te_pa_fv_v_tc2", "te_pa_fv_v_tc3"):
+            self.assertIn(f"limit = {{ {c} > 0 {c} != te_pa_v_tech_cur }} value = {c}", pick)
+        self.assertLess(pick.index("te_pa_v_tech_c1 > 0"), pick.index("te_pa_fv_v_tc2 > 0"))
         self.assertIn("te_pa_fv_wants_turn = yes", flat(block(FX, "te_pa_fv_turn")))
         # a firm's technologies are its building types' production methods' (te_pa_gen_tech_check's candidates)
         self.assertIn("te_pa_gen_tech_check", read("common/scripted_effects/te_pa_gen_effects.txt"))
@@ -190,6 +237,12 @@ class TechTest(unittest.TestCase):
         for test in ("has_variable = te_pa_init", "has_variable = te_pa_fv_tw", "te_pa_gen_fv_tech_held = yes"):
             self.assertIn(test, limit)
         self.assertLess(settle.index("te_pa_favor_set"), settle.index("remove_variable = te_pa_fv_tw"))
+        # each payment starts the span in which it names none
+        for effect in ("te_pa_fv_tech_settle", "te_pa_fv_wants_turn"):
+            self.assertIn("set_variable = { name = te_pa_fv_tw_month value = te_history_month_index }",
+                          flat(block(FX, effect)))
+        self.assertIn("var:te_pa_fv_tw_month <= te_pa_fv_tech_cut", flat(block(TR, "te_pa_fv_tw_free")))
+        self.assertIn("subtract = { value = te_pa_fv_tech_years multiply = 12 }", flat(block(VA, "te_pa_fv_tech_cut")))
         self.assertEqual(settle.count("te_pa_ledger_add = { VERB = 461 KNOWN = 1 }"), 1)
         self.assertIn("order_by = te_pa_v_power", settle)
 
@@ -218,6 +271,8 @@ class RightsTest(unittest.TestCase):
     def test_the_hook_reads_the_basis_before_it_is_saved(self):
         read_ = flat(block(ABROAD_FX, "te_pa_cn_basis_read"))
         self.assertEqual(read_.count("te_pa_fv_rights_read = { N = $N$ }"), 1)
+        # after the new basis is written (te_pa_cn_basis_now), before it replaces the old (te_pa_cn_w_basis)
+        self.assertLess(read_.index("te_pa_cn_basis_write = yes"), read_.index("te_pa_fv_rights_read"))
         self.assertLess(read_.index("te_pa_fv_rights_read"),
                         read_.index("set_variable = { name = te_pa_cn_w_basis value = var:te_pa_cn_basis_now }"))
 
@@ -231,7 +286,20 @@ class RightsTest(unittest.TestCase):
                      "var:te_pa_cn_basis_now >= 1", "var:te_pa_cn_basis_now <= 3"):
             self.assertIn(test, pay)
         self.assertIn("add_to_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_cn_host }", rights)
-        self.assertEqual(rights.count("te_pa_ledger_add = { VERB = 462 KNOWN = 1 }"), 1)
+        # one line a month for all of them, not a line a concession (the review: a host joining our bloc could push
+        # the rest out of the ledger's twenty)
+        self.assertNotIn("te_pa_ledger_add", rights)
+        self.assertIn("set_variable = { name = te_pa_fv_rt_paid value = scope:te_pa_fv_rt_state }", rights)
+        self.assertIn("scope:te_pa_home = { change_variable = { name = te_pa_fv_rt_n add = 1 } }", rights)
+        line = flat(block(FX, "te_pa_fv_rights_line"))
+        self.assertEqual(line.count("te_pa_ledger_add = { VERB = 462 KNOWN = 1 }"), 1)
+        self.assertIn("order_by = te_pa_v_power", line)
+        self.assertIn("save_scope_value_as = { name = te_pa_l_size value = var:te_pa_fv_rt_n }", line)
+        self.assertIn("te_pa_drop = { VAR = te_pa_fv_rt_n }", line)
+        self.assertIn("te_pa_fv_rights_line = yes", flat(block(FX, "te_pa_fv_monthly")))
+        # no line where the earners have gone, so another line's actor is never reused
+        guard = line[line.index("exists = scope:te_pa_fv_rt_top"):line.index("te_pa_ledger_add")]
+        self.assertIn("save_scope_as = te_pa_l_actor", guard)
 
     def test_a_host_once_never_the_ask_never_a_pledge(self):
         open_ = flat(block(TR, "te_pa_fv_rt_open"))
@@ -261,10 +329,12 @@ class SharedMechanicsTest(unittest.TestCase):
     def test_the_records_go_with_the_firm_and_the_span_waits_out_the_rule(self):
         self.assertIn("te_pa_fv_p2_clear = yes", flat(block(FX, "te_pa_favor_clear")))
         clear = flat(block(FX, "te_pa_fv_p2_clear"))
-        for var in ("te_pa_fv_wl_law", "te_pa_fv_wl_pts", "te_pa_fv_tw", "te_pa_fv_mk_seeded", "te_pa_fv_mk_month",
-                    "te_pa_fv_rw_state", "te_pa_fv_rw_host"):
+        for var in ("te_pa_fv_wl_law", "te_pa_fv_wl_pts", "te_pa_fv_wl_g", "te_pa_fv_tw", "te_pa_fv_tw_month",
+                    "te_pa_fv_mk_seeded", "te_pa_fv_mk_month", "te_pa_fv_rw_state", "te_pa_fv_rw_host",
+                    "te_pa_fv_rt_paid", "te_pa_fv_rt_paid_h"):
             self.assertIn(f"VAR = {var} ", clear + " ")
-        self.assertIn("te_pa_month_shift = { VAR = te_pa_fv_mk_month }", flat(block(FX, "te_pa_favor_resume")))
+        for var in ("te_pa_fv_mk_month", "te_pa_fv_tw_month"):
+            self.assertIn(f"te_pa_month_shift = {{ VAR = {var} }}", flat(block(FX, "te_pa_favor_resume")))
 
     def test_each_marker_a_want_reads_is_written(self):
         written = set(re.findall(r"set_variable = \{ name = (te_pa_fv_\w+)", code(read(FX))))
@@ -273,6 +343,15 @@ class SharedMechanicsTest(unittest.TestCase):
                 for var in re.findall(r"has_variable = (te_pa_fv_\w+)", block(TR, name)):
                     self.assertIn(var, written)
 
+    def test_the_wants_read_live_and_cheaply(self):
+        # each want's trigger holds the tests the route pays by, so the line goes when the route would not pay
+        self.assertIn("te_pa_fv_mk_free = yes", flat(block(TR, "te_pa_fw_mk_open")))
+        self.assertIn("te_pa_fv_mk_wants = yes", flat(block(TR, "te_pa_fw_mk_open")))
+        self.assertIn("te_pa_fv_rt_open = { HOST = te_pa_fw_rw_host STATE = te_pa_fw_rw_state }",
+                      flat(block(TR, "te_pa_fw_held_open")))
+        # no read of every technology a frame: research removes the want (te_pa_fv_tech_settle)
+        self.assertEqual(flat(block(TR, "te_pa_fw_tech_open")), "has_variable = te_pa_fv_tw")
+
     def test_a_law_passed_is_no_longer_wanted(self):
         self.assertIn("te_pa_fv_wants_law_passed = yes", flat(block(FX, "te_pa_fv_law_settled")))
         passed = flat(block(FX, "te_pa_fv_wants_law_passed"))
@@ -280,6 +359,12 @@ class SharedMechanicsTest(unittest.TestCase):
         turn = flat(block(FX, "te_pa_fv_wants_turn"))
         self.assertIn("te_pa_gen_fv_lg_recent = no", turn)
         self.assertIn("remove_variable = te_pa_fv_g", turn)
+        self.assertIn("set_variable = { name = te_pa_fv_wl_g value = var:te_pa_fv_g }", turn)
+        # a law of its group paid it (the group's ten years begin), so the law it named would pay nothing: the line goes
+        settled = flat(block(FX, "te_pa_fv_law_settled"))
+        paid = settled[settled.index("te_pa_gen_fv_lg_stamp = yes"):]
+        self.assertIn("var:te_pa_fv_wl_g >= var:te_pa_fv_g var:te_pa_fv_wl_g <= var:te_pa_fv_g", paid)
+        self.assertLess(paid.index("te_pa_drop = { VAR = te_pa_fv_wl_law }"), paid.index("add_to_temporary_list"))
 
 
 class BlockTest(unittest.TestCase):
@@ -298,7 +383,11 @@ class BlockTest(unittest.TestCase):
         self.assertIn("visible = \"[GetVariableSystem.Exists('te_pa_fw_open')]\"", inner[:200])
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", inner)
         self.assertIn("ScriptValue('te_pa_fw_n'), '(CFixedPoint)0'", inner)
-        self.assertIn("ScriptValue('te_pa_fw_firms_n')", self.loc["te_pa_fw_count"])
+        # the header's count describes, so it is stored once a month rather than walked every frame
+        self.assertIn("Country.MakeScope.Var('te_pa_fw_firms').GetValue", self.loc["te_pa_fw_count"])
+        self.assertNotIn("te_pa_fw_firms_n", read(GUI))
+        self.assertIn("set_variable = { name = te_pa_fw_firms value = te_pa_fw_firms_n }",
+                      flat(block(FX, "te_pa_fv_monthly")))
         # the note that says there is none shows only open, as the list
         self.assertIn('text = "te_pa_fw_none"', inner)
 

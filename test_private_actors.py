@@ -621,6 +621,15 @@ class VersionTest(unittest.TestCase):
             self.assertIn(f"te_pa_gen_ver_zero = {{ VAR = {var} }}", check)
         for var in ("te_pa_stall_law", "te_pa_speed_law"):
             self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", check)
+        # Favor's marks by number (P2 of the play-test notes of 2026-12-03, its review): the wants, the requests' marks
+        # on the enactment, the stance stamps (stamped again by the new number) and the tariff slots
+        for var in ("te_pa_fv_tw", "te_pa_fv_wl_law", "te_pa_fv_wl_pts", "te_pa_fv_wl_g", "te_pa_fv_down_law",
+                    "te_pa_fv_back_law", "te_pa_fv_lst", "te_pa_fv_lst_law"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", check)
+        for slot in ("out", "in1", "in2"):
+            self.assertIn(f"te_pa_fv_tariff_clear = {{ S = {slot} }}", check)
+        self.assertLess(check.index("set_variable = { name = te_pa_side_law value = te_pa_gen_enacting_law_index }"),
+                        check.index("te_pa_fv_sides_open = yes"))
         self.assertIn("te_pa_gen_assess = yes", block(CORE, "te_pa_gen_ver_firm"))
 
     def test_the_state_check_runs_first_and_reaches_every_family(self):
