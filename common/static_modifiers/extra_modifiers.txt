@@ -7957,6 +7957,14 @@ colonial_overlord_collapsing_subject_ld_modifier = {
 	country_liberty_desire_add = 0.30
 }
 
+# A player's AI subject asked its overlord to let a colony go, and the overlord
+# forbade it (decol_overlord_forbid, decolonization_events.405.b, 2026-12-04).
+# Added decaying over normal_modifier_time (five years): +10 at first.
+decol_release_forbidden_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_liberty_desire_add = 0.10
+}
+
 # Failure aftershock: applied on JE-fail (bar hits 0). Non-decaying, very-long
 # duration (~20 years). Half the LD bar permanently; the empire has lost grip
 # but subjects are not auto-released -- player must negotiate or weather it.

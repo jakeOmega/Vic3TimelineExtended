@@ -33,8 +33,25 @@ either of these:
 - An overseas colony: a state that is not a homeland of your cultures and has
 at least 100,000 people, which is separated from your capital, has a distinct
 people and is held down. It is separated when it isn't joined to your capital
-over land through your own states; a strait joins two states only when both are
-homelands of your primary cultures. It has a distinct people when a culture
+over land through your own states. The states of your direct subjects count as
+your own here, and so, if you are a subject, do your overlord's and its other
+direct subjects'. A strait joins two states only when both are homelands of
+your primary cultures. Two kinds of state can count as joined, and how far
+they reach depends on how close the state's people are to yours:
+
+| The state's people | An island counts | States of another country in the way |
+|---|---|---|
+| Share no heritage group and no language group with yours | If it lies in your capital's strategic region | None |
+| Share a heritage group or a language group | From any region | One |
+| Share a heritage or a language | From any region, also past another such island | Two |
+
+An island here is a state with no land border that shares a Sea Node with your
+joined land. A state counts as close as the least close people that make up
+more than a tenth of it. So Italy keeps Corsica and the Balearics, and France
+keeps Corsica, whose people speak a Romance language, as the French do. Arabia
+keeps Morocco when one Algerian state is in other hands, since Berbers and
+Arabs share a heritage group, but France's Algeria stays apart. A state has a
+distinct people when a culture
 that shares no heritage trait with any of your primary cultures is more than a
 tenth of it. It is held down when it is unincorporated, when that people's
 average acceptance there is below 60, or when its average standard of living is
@@ -365,7 +382,8 @@ after Planned Full Decolonization). A territory or subject you free while it
 lasts doesn't add a second one. Each new country also shakes every other
 empire: all other countries running the Colonial Empire entry take a year of
 Colonial Crisis, −1 stability a month. An empire carries one such year at a
-time: new countries formed before it runs out add nothing to it.
+time: new countries formed before it runs out add nothing to it. A new country
+formed from one of your own subjects gives you no such year.
 
 ### Freeing colonial subjects
 
@@ -382,6 +400,21 @@ enemy in a diplomatic play.
 A chartered company or a protectorate has no looser kind of subject to become,
 so its way out is independence. Letting go of your last colony or colonial
 subject ends the entry (see [How a colonial empire ends](#how-a-colonial-empire-ends)).
+
+**Your subjects' own colonies.** A subject with colonies of its own runs its
+own Colonial Empire entry. While you are its overlord and the AI plays it, it
+lets no colony go without your word. When it would release a territory, plan
+full decolonization or call a Round Table, you get A Subject Asks Leave. Allow
+it, the default, and the subject goes ahead and chooses for itself. Forbid it,
+and its liberty desire rises by 10, easing over five years, its colonial
+stability falls 1 a month for five months, and it does not ask again for two
+years. A second refusal starts the five years again rather than adding another
+10. It takes no release in its own colonial events either. When one of its
+colonies declares independence, Our Subject's Colony Declares comes to you with
+the three choices of a declaration in your own colonies, made for the subject;
+an unanswered popup lets the colony go. If you choose to fight, the subject
+fights on until the war ends or stalls, and you hear how it ended. A subject
+of an AI overlord, or one a person plays, decides for itself.
 
 Once the UN charter carries Charter Reform II and the Decolonization Resolution
 is in force, the General Assembly can order a referendum in a direct subject
@@ -632,6 +665,9 @@ those reasons. No AI plans full decolonization while two of its colonies are
 well accepted. No AI lets a colony go, by decision or in an event, during a
 civil war of its own while its bar is 40 or more: a civil war is often short,
 and it can cut a state off from the capital long enough to make it look like a
-colony. A colony's own secession doesn't count; it is a war of independence. In events, AI empires lean toward negotiation and release, and an AI
+colony. A colony's own secession doesn't count; it is a war of independence.
+An AI subject of a player lets no colony go on its own: it asks its overlord
+first, and sends its colonies' declarations to the overlord (see [Freeing
+colonial subjects](#freeing-colonial-subjects)). In events, AI empires lean toward negotiation and release, and an AI
 takes the Imperial Federation Act or Civilizing Mission Compact whenever it
 qualifies.
