@@ -8,13 +8,14 @@
 
 # The one refresh site of the support's state, called from
 # decolonization_events_on_action (extra_on_actions.txt) once a month for a
-# country that supports an empire, or did last month:
+# country that supports an empire, did last month, or was just accepted:
 # - each supported subject's ramp (decol_support_months) moves a month, up to
 #   decol_support_ramp_months; a subject whose pact is gone loses it;
 # - the two cost modifiers are removed and added again at the month's figures
 #   (decol_support_upkeep_modifier: the weekly cost summed;
 #   decol_support_reputation_modifier: decol_support_infamy_decay_pct for each
-#   empire), or not at all when none is supported;
+#   empire, at most decol_support_infamy_decay_cap_pct), or not at all when
+#   none is supported;
 # - decol_support_given_count, which the overlord's own bar term reads, is the
 #   month's count.
 # It counts only support that counts (decol_support_received), so a pact the
@@ -57,6 +58,11 @@ decol_support_refresh = {
 		}
 		set_local_variable = { name = decol_support_decay value = local_var:decol_support_n }
 		change_local_variable = { name = decol_support_decay multiply = decol_support_infamy_decay_pct }
+		# At most decol_support_infamy_decay_cap_pct in all.
+		if = {
+			limit = { local_var:decol_support_decay > decol_support_infamy_decay_cap_pct }
+			set_local_variable = { name = decol_support_decay value = decol_support_infamy_decay_cap_pct }
+		}
 		add_modifier = {
 			name = decol_support_reputation_modifier
 			multiplier = local_var:decol_support_decay

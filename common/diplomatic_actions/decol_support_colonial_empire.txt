@@ -16,6 +16,7 @@
 # - the overlord pays decol_support_rate_per_year (10%) a year of the
 #   subject's colonial GDP base (decol_support_upkeep_modifier, a Budget
 #   line), its infamy decays decol_support_infamy_decay_pct (25%) slower
+#   for each empire, at most decol_support_infamy_decay_cap_pct (75%) in all
 #   (decol_support_reputation_modifier), 50 influence (the pact's cost,
 #   vanilla Support Regime's), and, while its own entry runs, its own bar
 #   loses decol_support_given_term (0.2) a month
@@ -29,8 +30,8 @@
 #
 # No reward for breaking and signing again: a new pact's term starts from
 # nothing and ramps, the costs run from the first month, a broken pact bars a
-# new one for a year (decol_support_broken on the subject), and neither side
-# can break it in its first year.
+# new one between the two for a year (decol_support_broken on the subject,
+# naming the overlord), and neither side can break it in its first year.
 #
 # Values: common/script_values/decol_support_values.txt. Doc:
 # docs/systems/mod_systems/decolonization.md § Support Colonial Empire.
@@ -66,10 +67,13 @@ decol_support_colonial_empire = {  # REVIEWED 2026-12-04 (involvement): an overl
 		scope:target_country = {
 			NOT = { is_diplomatic_play_enemy_of = root }
 		}
+		# A break by either side marks the subject with this overlord's name
+		# (manual_break_effect), so the year holds whichever side broke, and a
+		# new overlord is not held to another's break.
 		custom_tooltip = {
 			text = decol_support_cooldown_tt
 			scope:target_country = {
-				NOT = { has_variable = decol_support_broken }
+				NOT = { var:decol_support_broken ?= root }
 			}
 		}
 	}
@@ -105,7 +109,9 @@ decol_support_colonial_empire = {  # REVIEWED 2026-12-04 (involvement): an overl
 	pact = {
 		cost = 50
 		maintenance_paid_by = first_country
-		is_two_sided_pact = no
+		# is_two_sided_pact is left unset, as on vanilla's Support Regime and
+		# every vanilla pact that needs approval: a one-sided pact may hide the
+		# pact from the subject or stop it breaking it.
 		# The engine's floor for a pact that needs approval
 		# (PACT_REQUIRES_APPROVAL_MIN_FORCED_MONTHS), written out.
 		forced_duration = 12
@@ -157,12 +163,22 @@ decol_support_colonial_empire = {  # REVIEWED 2026-12-04 (involvement): an overl
 			}
 		}
 
-		# Either side broke it: no new pact for a year.
+		# Either side broke it: no new pact between the two for a year. The
+		# mark goes on the subject and names the overlord, whichever of root
+		# and scope:target_country the engine makes the breaker, and possible
+		# reads it for the pair.
 		manual_break_effect = {
 			custom_tooltip = decol_support_break_tt
 			hidden_effect = {
-				scope:target_country = {
-					set_variable = { name = decol_support_broken days = decol_support_break_cooldown_days }
+				if = {
+					limit = { scope:target_country = { is_direct_subject_of = root } }
+					scope:target_country = {
+						set_variable = { name = decol_support_broken value = root days = decol_support_break_cooldown_days }
+					}
+				}
+				else_if = {
+					limit = { is_direct_subject_of = scope:target_country }
+					set_variable = { name = decol_support_broken value = scope:target_country days = decol_support_break_cooldown_days }
 				}
 			}
 		}
@@ -300,6 +316,17 @@ decol_support_colonial_empire = {  # REVIEWED 2026-12-04 (involvement): an overl
 					subtract = 25
 					multiply = -2
 				}
+				# A subject that wants out ends the pact whatever its bar: the
+				# engine breaks a pact only at an acceptance of
+				# DIPLO_PROPOSAL_BREAK_THRESHOLD (-100) or less, which the lines
+				# above reach at this liberty desire only for a secure empire.
+				if = {
+					limit = { liberty_desire >= decol_support_ai_subject_break_ld }
+					add = {
+						desc = "DECOL_SUPPORT_ACCEPT_WANTS_OUT"
+						value = -200
+					}
+				}
 				if = {
 					limit = {
 						has_attitude = {
@@ -326,8 +353,9 @@ decol_support_colonial_empire = {  # REVIEWED 2026-12-04 (involvement): an overl
 				}
 			}
 			# The overlord, asked as if offered (the engine asks the breaking
-			# side before a will_break goes through): it keeps the pact until
-			# its own reasons to break it hold.
+			# side before a will_break goes through, and breaks only at -100 or
+			# less): it keeps the pact until its own reasons to break it hold,
+			# then sits well below the line (50 - 300 = -250).
 			else = {
 				add = {
 					desc = "DECOL_SUPPORT_ACCEPT_OVERLORD"
@@ -337,7 +365,7 @@ decol_support_colonial_empire = {  # REVIEWED 2026-12-04 (involvement): an overl
 					limit = { decol_support_ai_overlord_would_break = { SUBJECT = scope:actor } }
 					add = {
 						desc = "DECOL_SUPPORT_ACCEPT_OVERLORD_DONE"
-						value = -150
+						value = -300
 					}
 				}
 			}

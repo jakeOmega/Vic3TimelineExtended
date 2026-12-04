@@ -50,7 +50,10 @@ decol_support_own_empire_holds = {
 }
 
 # The gate of the overlord's monthly pass (decol_support_refresh): the country
-# supports an empire now, or carries last month's costs or count.
+# supports an empire now, or carries last month's costs or count, or a
+# subject accepted its offer in the last 62 days (decol_support_signed, the
+# self-check's mark). The last opens the pass even when the pact read finds
+# nothing, so the self-check can report BROKEN.
 # Scope: country.
 decol_support_refresh_due = {
 	OR = {
@@ -58,6 +61,7 @@ decol_support_refresh_due = {
 		has_modifier = decol_support_upkeep_modifier
 		has_modifier = decol_support_reputation_modifier
 		any_direct_subject = { decol_support_pact_held = yes }
+		any_direct_subject = { var:decol_support_signed ?= prev }
 	}
 }
 

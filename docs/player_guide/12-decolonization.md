@@ -209,7 +209,7 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | Rank | +0.3 as a great power, −0.5 as anything else. |
 | Programs | Whatever your running colonial programs are worth. |
 | War and Turmoil | −0.5 while at war, a further −0.5 for each war of independence (−0.25 once its accords are signed), −1 during a revolution, and a penalty that grows with national turmoil. |
-| Colonial support | Up to +0.5 from your overlord's Support Colonial Empire, and −0.2 for each subject's empire you support (see [Freeing colonial subjects](#freeing-colonial-subjects)). |
+| Overlord support | Up to +0.5 from your overlord's Support Colonial Empire, and −0.2 for each subject's empire you support (see [Freeing colonial subjects](#freeing-colonial-subjects)). |
 | Imperial Overreach | A penalty once your colonial states outnumber your other states by more than 1.5 to 1. |
 | Great Power pressure | Condemnation and support from great powers (see below). |
 | Colonial Acceptance | −0.4 for each colony with a severely unaccepted population, +0.5 for each overseas state where everyone is well accepted. |
@@ -427,17 +427,18 @@ quarters of it and any other overlord half. You pay for it:
 | Cost | For each empire you support |
 |---|---|
 | Money | 10% a year of the GDP of the subject's colonies, on the Colonial Development line of your budget. |
-| Infamy | Your infamy decays 25% more slowly. At 60 infamy, falling below Notorious takes 2.7 years instead of 2. |
+| Infamy | Your infamy decays 25% more slowly, up to 75% more slowly with three or more empires. At 60 infamy, falling below Notorious takes 2.7 years instead of 2. |
 | Your own stability | −0.2 a month, while your own Colonial Empire entry runs. |
 
 Neither side can break the pact in its first year, a broken pact can't be
 signed again for a year, and a new pact starts its six months again. The pact
-gives and costs nothing while the Decolonization rule is off, while you are at
-war with the subject or once its entry ends. A supported AI subject asks to
+gives nothing and costs only its influence while the Decolonization rule is
+off, while you are at war with the subject or once its entry ends. A supported AI subject asks to
 release colonies half as often. An AI overlord offers support when its
 subject's stability is below 50 and it can afford the cost, and ends it once
 that stability is back at 80 or its own falls below 25. An AI subject accepts
-unless its liberty desire is high.
+unless its liberty desire is high, and ends the pact once its liberty desire
+reaches 75.
 
 Once the UN charter carries Charter Reform II and the Decolonization Resolution
 is in force, the General Assembly can order a referendum in a direct subject

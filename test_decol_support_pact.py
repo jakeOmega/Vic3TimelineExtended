@@ -17,7 +17,9 @@ These tests hold:
 5. teardown: everything the support does reads decol_support_received, which needs the rule, the
    entry, the overlord and peace; the refresh runs whatever the rule, so the costs come off;
 6. the AI: every score line has a desc, no is_ai, and the release interplay reads the support;
-7. the self-check for the one engine read nobody has seen work.
+7. the self-check for the one engine read nobody has seen work;
+8. the arithmetic: the weekly cost of a worked subject, the term by rank and ramp, the gate's
+   each condition and both AI scores against the engine's break line, run on the files' own text.
 
 The in-game half is on the play-test list, docs/testing/colonial-holdings-playtest.md.
 """
@@ -90,6 +92,130 @@ EVENTS = _read("events", "decolonization_events.txt")
 ON_ACTIONS = _read("common", "on_actions", "extra_on_actions.txt")
 
 
+# --- A small evaluator for the script values and triggers these tests run ---
+# It reads the files' own text, so a changed operation (a lost divide, a
+# condition dropped from a gate) changes the figure the test computes. Script
+# values: value / add / subtract / multiply / divide / min (a floor) / max (a
+# ceiling), and if / else_if / else on the running value. Triggers: AND, OR,
+# NOT and numeric comparisons; every other clause is looked up, by its text,
+# in the facts a test supplies, and an unknown one fails the test.
+_TOKEN = re.compile(r'"[^"]*"|[<>!?]=|[<>=]|\{|\}|[^\s{}=<>!?"]+')
+_OPS = {"=", "?=", "<", "<=", ">", ">=", "!="}
+
+
+def _parse(text):
+    tokens = _TOKEN.findall(text)
+    pos = 0
+
+    def block():
+        nonlocal pos
+        out = []
+        while pos < len(tokens) and tokens[pos] != "}":
+            key = tokens[pos]
+            pos += 1
+            if pos < len(tokens) and tokens[pos] in _OPS:
+                op = tokens[pos]
+                pos += 1
+                if tokens[pos] == "{":
+                    pos += 1
+                    val = block()
+                    pos += 1
+                else:
+                    val = tokens[pos]
+                    pos += 1
+                out.append((key, op, val))
+            else:
+                out.append((key, None, None))
+        return out
+
+    return block()
+
+
+def _render(statements):
+    parts = []
+    for key, op, val in statements:
+        if op is None:
+            parts.append(key)
+        elif isinstance(val, list):
+            parts.append(f"{key} {op} {{ {_render(val)} }}")
+        else:
+            parts.append(f"{key} {op} {val}")
+    return " ".join(parts)
+
+
+DEFS = {k: v for k, _, v in _parse(VALUES) + _parse(CE_VALUES)}
+DEFS.update({k: v for k, _, v in _parse(TRIGGERS)})
+BREAK_THRESHOLD = float(json.loads(_raw("vanilla_parsed", "defines.json"))["NAI"]["DIPLO_PROPOSAL_BREAK_THRESHOLD"])
+
+
+def _num(token, env, facts):
+    if isinstance(token, list):
+        return _value(token, env, facts)
+    try:
+        return float(token)
+    except ValueError:
+        pass
+    if token in env:
+        return env[token]
+    return _num(DEFS[token], env, facts)
+
+
+def _value(block, env, facts, start=0.0):
+    v = start
+    matched = False
+    for key, _, val in block:
+        if key in ("if", "else_if", "else"):
+            if key == "if":
+                matched = False
+            elif matched:
+                continue
+            body = [st for st in val if st[0] != "limit"]
+            if key != "else":
+                limit = [st[2] for st in val if st[0] == "limit"][0]
+                if not _trigger(limit, env, facts):
+                    continue
+            matched = True
+            v = _value(body, env, facts, v)
+        elif key == "value":
+            v = _num(val, env, facts)
+        elif key == "add":
+            v += _num(val, env, facts)
+        elif key == "subtract":
+            v -= _num(val, env, facts)
+        elif key == "multiply":
+            v *= _num(val, env, facts)
+        elif key == "divide":
+            v /= _num(val, env, facts)
+        elif key == "min":
+            v = max(v, _num(val, env, facts))
+        elif key == "max":
+            v = min(v, _num(val, env, facts))
+        elif key != "desc":
+            raise AssertionError(f"the evaluator does not know {key}")
+    return v
+
+
+def _trigger(block, env, facts):
+    for key, op, val in block:
+        if key == "OR":
+            ok = any(_trigger([st], env, facts) for st in val)
+        elif key == "AND":
+            ok = _trigger(val, env, facts)
+        elif key == "NOT":
+            ok = not _trigger(val, env, facts)
+        elif op in ("<", "<=", ">", ">="):
+            a, b = _num(key, env, facts), _num(val, env, facts)
+            ok = {"<": a < b, "<=": a <= b, ">": a > b, ">=": a >= b}[op]
+        else:
+            text = _render([(key, op, val)])
+            if text not in facts:
+                raise KeyError(f"no fact for: {text}")
+            ok = facts[text]
+        if not ok:
+            return False
+    return True
+
+
 def _script_files():
     for top in ("common", "events"):
         for path in sorted((ROOT / top).rglob("*.txt")):
@@ -120,10 +246,23 @@ class ActionShapeTests(unittest.TestCase):
             with self.subTest(requirement=req[:60]):
                 self.assertIn("custom_tooltip", req, "each requirement names itself to the player")
 
-    def test_a_break_bars_a_new_pact_for_a_while(self):
+    def test_a_break_by_either_side_bars_the_pair_for_a_while(self):
+        # The mark goes on the subject and names the overlord, whichever side
+        # the engine makes root when the pact is broken; possible reads it for
+        # the pair (review of #2371).
         breaking = _norm(_block(PACT, "manual_break_effect"))
-        self.assertIn("name = decol_support_broken days = decol_support_break_cooldown_days", breaking)
-        self.assertIn("NOT = { has_variable = decol_support_broken }", _norm(_block(ACTION, "possible")))
+        self.assertIn("if = { limit = { scope:target_country = { is_direct_subject_of = root } } "
+                      "scope:target_country = { set_variable = { name = decol_support_broken value = root "
+                      "days = decol_support_break_cooldown_days } } }", breaking)
+        self.assertIn("else_if = { limit = { is_direct_subject_of = scope:target_country } "
+                      "set_variable = { name = decol_support_broken value = scope:target_country "
+                      "days = decol_support_break_cooldown_days } }", breaking)
+        self.assertIn("NOT = { var:decol_support_broken ?= root }", _norm(_block(ACTION, "possible")))
+
+    def test_two_sided_like_vanillas_support_regime(self):
+        # Vanilla's approval pacts leave is_two_sided_pact unset; a one-sided
+        # pact may hide it from the subject or stop it breaking it.
+        self.assertNotIn("is_two_sided_pact", ACTION)
 
     def test_signing_starts_the_ramp_from_nothing(self):
         accepted = _norm(_block(ACTION, "accept_effect"))
@@ -249,14 +388,30 @@ class TeardownTests(unittest.TestCase):
             with self.subTest(clause=clause):
                 self.assertIn(clause, body)
 
+    GATE_CLAUSES = ("has_variable = decol_support_given_count",
+                    "has_modifier = decol_support_upkeep_modifier",
+                    "has_modifier = decol_support_reputation_modifier",
+                    "any_direct_subject = { decol_support_pact_held = yes }",
+                    # The self-check's mark: without it a pact the read cannot
+                    # see opens no pass, and BROKEN never prints (review of #2371).
+                    "any_direct_subject = { var:decol_support_signed ?= prev }")
+
+    def test_each_condition_opens_the_monthly_pass(self):
+        gate = DEFS["decol_support_refresh_due"]
+        for clause in self.GATE_CLAUSES:
+            with self.subTest(clause=clause):
+                facts = {c: c == clause for c in self.GATE_CLAUSES}
+                self.assertTrue(_trigger(gate, {}, facts))
+        self.assertFalse(_trigger(gate, {}, {c: False for c in self.GATE_CLAUSES}))
+
+    def test_the_self_check_reads_the_mark_the_gate_admits(self):
+        self.assertIn("var:decol_support_signed ?= prev", _norm(_def(EFFECTS, "decol_support_selfcheck")))
+        self.assertIn("set_variable = { name = decol_support_signed value = root days = 62 }",
+                      _norm(_block(ACTION, "accept_effect")))
+
     def test_the_refresh_runs_whatever_the_rule(self):
         gate = _norm(_def(TRIGGERS, "decol_support_refresh_due"))
         self.assertNotIn("has_game_rule", gate)
-        for clause in ("has_variable = decol_support_given_count",
-                       "has_modifier = decol_support_upkeep_modifier",
-                       "has_modifier = decol_support_reputation_modifier"):
-            with self.subTest(clause=clause):
-                self.assertIn(clause, gate)
         on_action = _def(ON_ACTIONS, "decolonization_events_on_action")
         call = on_action.index("decol_support_refresh = yes")
         self.assertIn("decol_support_refresh_due = yes", on_action[max(0, call - 120):call])
@@ -318,11 +473,111 @@ class AiTests(unittest.TestCase):
                 "modifier = { trigger = { decol_overlord_decides = yes } factor = 0 }")
         self.assertEqual(_norm(EVENTS).count(line), 9)
 
-    def test_a_supporting_overlord_holds_on_harder(self):
-        forbid = _norm(_block(EVENTS, "decolonization_events.405"))
-        self.assertIn("scope:decol_asking_subject = { decol_support_received = yes }", forbid)
-        fight = _norm(_block(EVENTS, "decolonization_events.406"))
-        self.assertIn("scope:decol_iw_subject = { decol_support_received = yes }", fight)
+    def test_no_dormant_weights_in_the_overlords_popups(self):
+        # .405 and .406 reach only a player overlord, who chooses: a weight for
+        # the support there would never apply (review of #2371).
+        for event in ("decolonization_events.405", "decolonization_events.406"):
+            with self.subTest(event=event):
+                self.assertNotIn("decol_support", _def(EVENTS, event))
+
+
+class AiBreakTests(unittest.TestCase):
+    """The engine breaks a pact only when the breaker's acceptance, as if asked,
+    is at or below DIPLO_PROPOSAL_BREAK_THRESHOLD (-100), and only once will_break
+    holds. These run both scores and will_break for the documented cases."""
+
+    ATTITUDES = ("domineering", "protective")
+
+    def _subject(self, liberty_desire, bar, attitude=None):
+        env = {"liberty_desire": liberty_desire, "colonial_empire_live_bar": bar}
+        facts = {"is_direct_subject_of = scope:actor": True,
+                 "is_direct_subject_of = scope:target_country": True,
+                 "scope:target_country = { is_direct_subject_of = root }": False,
+                 "decol_support_ai_overlord_would_break = { SUBJECT = scope:target_country }": False}
+        for kind in self.ATTITUDES:
+            facts[f"has_attitude = {{ who = scope:actor attitude = {kind} }}"] = kind == attitude
+        score = _value(_parse(_block(AI, "accept_score")), env, facts)
+        breaks = _trigger(_parse(_block(AI, "will_break")), env, facts)
+        return score, breaks
+
+    def _overlord(self, would_break):
+        facts = {"is_direct_subject_of = scope:actor": False,
+                 "is_direct_subject_of = scope:target_country": False,
+                 "scope:target_country = { is_direct_subject_of = root }": True,
+                 "decol_support_ai_overlord_would_break = { SUBJECT = scope:actor }": would_break,
+                 "decol_support_ai_overlord_would_break = { SUBJECT = scope:target_country }": would_break}
+        env = {"liberty_desire": 0}
+        score = _value(_parse(_block(AI, "accept_score")), env, facts)
+        breaks = _trigger(_parse(_block(AI, "will_break")), env, facts)
+        return score, breaks
+
+    def test_a_subject_that_wants_out_breaks_even_a_failing_empires_pact(self):
+        ld = _num("decol_support_ai_subject_break_ld", {}, {})
+        for bar in (5, 20, 50, 95):
+            with self.subTest(bar=bar):
+                score, breaks = self._subject(ld, bar)
+                self.assertTrue(breaks)
+                self.assertLessEqual(score, BREAK_THRESHOLD)
+
+    def test_a_content_subject_keeps_it_and_accepts_it(self):
+        for ld, bar, attitude in ((10, 15, None), (40, 20, None), (60, 95, "domineering"), (74, 95, None)):
+            with self.subTest(liberty_desire=ld, bar=bar, attitude=attitude):
+                score, breaks = self._subject(ld, bar, attitude)
+                self.assertFalse(breaks, "will_break holds only from the named liberty desire")
+        score, _ = self._subject(10, 15)
+        self.assertGreater(score, 0, "a failing empire with a loyal subject accepts the offer")
+
+    def test_the_overlord_breaks_only_for_its_reasons(self):
+        score, breaks = self._overlord(True)
+        self.assertTrue(breaks)
+        self.assertLessEqual(score, BREAK_THRESHOLD - 100, "well below the line, not on it")
+        score, breaks = self._overlord(False)
+        self.assertFalse(breaks)
+        self.assertGreater(score, BREAK_THRESHOLD)
+
+
+class ArithmeticTests(unittest.TestCase):
+    def test_the_weekly_cost_of_a_worked_subject(self):
+        # Colonies making 52M a year: 10% a year is 5.2M, 100k a week.
+        env = {"var:colonial_dev_colonial_gdp": 52_000_000, "gdp": 1_000_000_000}
+        cost = _num("decol_support_weekly_cost", env, {"has_variable = colonial_dev_colonial_gdp": True})
+        self.assertAlmostEqual(cost, 100_000, places=2)
+        # No cache yet: the floor, 1% of the subject's GDP.
+        cost = _num("decol_support_weekly_cost", env, {"has_variable = colonial_dev_colonial_gdp": False})
+        self.assertAlmostEqual(cost, 1_000_000_000 * 0.01 * 0.10 / 52, places=2)
+
+    def _term(self, rank, months):
+        facts = {"overlord ?= { country_rank >= rank_value:great_power }": rank == "great",
+                 "overlord ?= { country_rank >= rank_value:major_power }": rank in ("great", "major"),
+                 "has_variable = decol_support_months": months is not None}
+        env = {"var:decol_support_months": months or 0}
+        return _num("decol_support_term_value", env, facts)
+
+    def test_the_subjects_term_by_rank_and_ramp(self):
+        self.assertAlmostEqual(self._term("great", 6), 0.5)
+        self.assertAlmostEqual(self._term("great", 3), 0.25)
+        self.assertAlmostEqual(self._term("major", 6), 0.375)
+        self.assertAlmostEqual(self._term("minor", 6), 0.25)
+        self.assertAlmostEqual(self._term("great", 9), 0.5, msg="the ramp stops at its end")
+        self.assertAlmostEqual(self._term("great", None), 0.0)
+
+    def test_the_overlords_term_per_empire(self):
+        given = _num("colonial_stability_term_support_given",
+                     {"var:decol_support_given_count": 3}, {"has_variable = decol_support_given_count": True})
+        self.assertAlmostEqual(given, -0.6)
+
+    def test_the_infamy_decay_is_capped(self):
+        # 25% an empire, at most 75%: below -100% the engine's behaviour is
+        # unknown, and vanilla's largest single source is -33% (review of #2371).
+        pct = _num("decol_support_infamy_decay_pct", {}, {})
+        cap = _num("decol_support_infamy_decay_cap_pct", {}, {})
+        self.assertEqual((pct, cap), (25, 75))
+        body = _norm(_def(EFFECTS, "decol_support_refresh"))
+        self.assertIn("if = { limit = { local_var:decol_support_decay > decol_support_infamy_decay_cap_pct } "
+                      "set_local_variable = { name = decol_support_decay value = decol_support_infamy_decay_cap_pct } }",
+                      body)
+        self.assertLess(body.index("decol_support_infamy_decay_cap_pct"),
+                        body.index("name = decol_support_reputation_modifier multiplier"))
 
 
 class SelfCheckTests(unittest.TestCase):

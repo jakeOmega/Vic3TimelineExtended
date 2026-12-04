@@ -43,6 +43,10 @@ decol_support_rate_per_year = 0.10
 # Infamy decays this many percent slower for each empire the overlord supports
 # (vanilla's Repudiated Obligation: 25%).
 decol_support_infamy_decay_pct = 25
+# And at most this many percent slower in all: three empires reach it. Below
+# -100% the engine's behaviour is unknown, and vanilla's largest single source
+# is -33%.
+decol_support_infamy_decay_cap_pct = 75
 
 # --- Waits ---
 # After either side breaks the pact, no new one for this long.
@@ -63,14 +67,13 @@ decol_support_ai_own_bar_break = 25
 # No offer once the overlord's infamy decay is already this far down (vanilla
 # Knowledge Sharing's AI keeps the tech spread it gives away to -25%).
 decol_support_ai_infamy_decay_floor = -0.5
-# An AI subject breaks the pact at this liberty desire.
+# An AI subject breaks the pact at this liberty desire (will_break, and a -200
+# line in accept_score, since the engine breaks only at -100 or less).
 decol_support_ai_subject_break_ld = 75
 # A supported AI subject presses its three release buttons at this share of
 # their weight: its overlord pays to hold the empire together. Its release
 # options in the crisis events (.1, .3, .9, .13, .75) take the same 0.5 as a
-# literal factor, and the overlord's AI answers to a supported subject's
-# release request (.405, Forbid x5) and to a declaration in its colony (.406,
-# Fight x3) are literal too: an event's ai_chance modifier takes a number.
+# literal factor: an event's ai_chance modifier takes a number.
 decol_support_ai_release_factor = 0.5
 
 # ============================================================================

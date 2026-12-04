@@ -5321,17 +5321,7 @@ decolonization_events.405 = {
 	# Forbid.
 	option = {
 		name = decolonization_events.405.b
-		ai_chance = {
-			base = 1
-			# An overlord that pays to hold the subject's empire together
-			# (Support Colonial Empire) is less willing to let a colony go: a
-			# weight, not a lock. Only an AI's answer reads it; a player
-			# chooses.
-			modifier = {
-				trigger = { scope:decol_asking_subject = { decol_support_received = yes } }
-				factor = 5
-			}
-		}
+		ai_chance = { base = 1 }
 		scope:decol_asking_subject = { decol_overlord_forbid = yes }
 	}
 }
@@ -5400,15 +5390,7 @@ decolonization_events.406 = {
 			}
 		}
 		show_as_unavailable = { always = yes }
-		ai_chance = {
-			base = 1
-			# An overlord that supports the subject's empire fights for it
-			# more readily (Support Colonial Empire): a weight, not a lock.
-			modifier = {
-				trigger = { scope:decol_iw_subject = { decol_support_received = yes } }
-				factor = 3
-			}
-		}
+		ai_chance = { base = 1 }
 		custom_tooltip = decolonization_events.406.c_tt
 		hidden_effect = {
 			decol_iw_overlord_answer = { CHOICE = decol_iw_choice_fight }
