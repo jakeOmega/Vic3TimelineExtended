@@ -17,14 +17,21 @@ te_hc_yearly_on_action = {
 	}
 }
 
-# TEMPORARY self-check hc_define_blocks (te_assimilation_culture_selfcheck_effects.txt; delete after the
-# play-test): the global monthly pulse, scope none. It walks the world's pops at most three times a game.
+# TEMPORARY self-checks hc_define_blocks and hc_community_lift (te_assimilation_culture_selfcheck_effects.txt;
+# delete after the play-test): the global monthly pulse, scope none. The first walks the world's pops at most three
+# times a game; the second reads one state's figure, and only once a lift has armed it.
 on_monthly_pulse = {
-	on_actions = { te_hc_chk_define_on_action }
+	on_actions = { te_hc_chk_define_on_action te_hc_chk_lift_on_action }
 }
 
 te_hc_chk_define_on_action = {
 	effect = {
 		te_hc_chk_define = yes
+	}
+}
+
+te_hc_chk_lift_on_action = {
+	effect = {
+		te_hc_chk_lift = yes
 	}
 }

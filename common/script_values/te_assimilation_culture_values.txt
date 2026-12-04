@@ -158,3 +158,11 @@ te_hc_pop_cross_step = {
 	}
 	max = 1
 }
+
+# ---- The new-community penalty ----
+# State scope; reads scope:te_hc_lift (a culture with a community in the state).
+# The community's acceptance delta in this state, in acceptance points: below 0
+# while a new community's penalty lasts (te_hc_lift_community).
+te_hc_lift_delta = {
+	value = "cultural_acceptance_delta(scope:te_hc_lift)"
+}
