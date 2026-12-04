@@ -215,52 +215,55 @@ SHIPPING: dict[str, tuple[bool, bool]] = {
 # § 6): each world's own room for Resort Colony levels and its draw, the throughput
 # a level there gets in percent, (room, draw). The room started as the world's room
 # for people in thousands (`room`), a world that houses more people housing more
-# guests, and is twice that since 2026-11-28 (the owner: double the resort room
-# from every source); it is its own figure, to tune on its own. Habitats and
+# guests; it was twice that from 2026-11-28 (the owner: double the resort room
+# from every source), and is four times that since 2026-12-04 (the owner:
+# "Resort room should be comparable to mine slots"): 3,780 levels across the 40
+# worlds, 40 to 200 a world, against 4,325 of Extraplanetary Mine room, 50 to
+# 300. It is its own figure, to tune on its own. Habitats and
 # Terraforming don't raise it, the Off-World Resort module does. The draw is
 # spectacle against the length of the trip, set by hand (§ 6.2's table). A table
 # beside SITES, read through Site.resort_room and Site.resort_draw, as SHIPPING is.
 RESORTS: dict[str, tuple[int, int]] = {
-    "valles_marineris": (100, 25),  # the longest canyon in the solar system
-    "olympus_mons": (80, 25),  # the tallest volcano
-    "hellas_planitia": (100, 5),  # the deepest basin, the thickest air on Mars
-    "utopia_planitia": (100, 0),
-    "arcadia_planitia": (80, 0),
-    "ceres": (80, 5),  # Occator's bright salt spots
-    "vesta": (50, 10),  # Rheasilvia's central peak, more than twice Everest
-    "psyche": (40, 0),  # bare metal
-    "pallas": (40, -5),
-    "hygiea": (30, -10),
-    "io": (30, -5),  # volcanoes inside the radiation belts
-    "europa": (60, 0),  # Jupiter overhead, hard radiation
-    "ganymede": (80, 0),
-    "callisto": (80, 10),  # Jupiter in the sky, outside the radiation belts
-    "himalia": (20, -15),
-    "amalthea": (20, -5),  # Jupiter close up, inside the belts
-    "venus": (60, 15),  # a city floating in the clouds
-    "mercury": (50, -5),  # the Sun up to three times as large
-    "titan": (80, 10),  # flying in thick air over methane lakes
-    "enceladus": (40, 15),  # ice geysers under Saturn
-    "rhea": (40, 5),  # Saturn filling the sky
-    "mimas": (20, 5),  # Herschel crater
-    "iapetus": (30, 15),  # the only large moon that sees the rings at an angle
-    "titania": (40, -15),
-    "oberon": (40, -15),
-    "miranda": (20, 0),  # Verona Rupes, the tallest cliff known, at the edge of the trip
-    "ariel": (30, -15),
-    "triton": (40, -5),  # nitrogen geysers, Neptune overhead, years out
-    "proteus": (20, -25),
-    "pluto": (40, -10),  # the heart's nitrogen plains, Charon overhead
-    "eris": (20, -30),
-    "makemake": (20, -30),
-    "haumea": (20, -25),  # a ring and a four-hour day
-    "sedna": (20, -35),
-    "shackleton": (50, 15),  # near-endless sunlight on the rim, Earth on the horizon
-    "peary": (30, 10),  # the north pole's sunlit rim
-    "tranquility": (40, 30),  # Apollo 11's landing site, three days from home
-    "marius_hills": (80, 15),  # lava tubes to walk through
-    "daedalus": (20, 0),  # the far side: no Earth in the sky
-    "imbrium": (50, 10),  # Earth over the grey plains
+    "valles_marineris": (200, 25),  # the longest canyon in the solar system
+    "olympus_mons": (160, 25),  # the tallest volcano
+    "hellas_planitia": (200, 5),  # the deepest basin, the thickest air on Mars
+    "utopia_planitia": (200, 0),
+    "arcadia_planitia": (160, 0),
+    "ceres": (160, 5),  # Occator's bright salt spots
+    "vesta": (100, 10),  # Rheasilvia's central peak, more than twice Everest
+    "psyche": (80, 0),  # bare metal
+    "pallas": (80, -5),
+    "hygiea": (60, -10),
+    "io": (60, -5),  # volcanoes inside the radiation belts
+    "europa": (120, 0),  # Jupiter overhead, hard radiation
+    "ganymede": (160, 0),
+    "callisto": (160, 10),  # Jupiter in the sky, outside the radiation belts
+    "himalia": (40, -15),
+    "amalthea": (40, -5),  # Jupiter close up, inside the belts
+    "venus": (120, 15),  # a city floating in the clouds
+    "mercury": (100, -5),  # the Sun up to three times as large
+    "titan": (160, 10),  # flying in thick air over methane lakes
+    "enceladus": (80, 15),  # ice geysers under Saturn
+    "rhea": (80, 5),  # Saturn filling the sky
+    "mimas": (40, 5),  # Herschel crater
+    "iapetus": (60, 15),  # the only large moon that sees the rings at an angle
+    "titania": (80, -15),
+    "oberon": (80, -15),
+    "miranda": (40, 0),  # Verona Rupes, the tallest cliff known, at the edge of the trip
+    "ariel": (60, -15),
+    "triton": (80, -5),  # nitrogen geysers, Neptune overhead, years out
+    "proteus": (40, -25),
+    "pluto": (80, -10),  # the heart's nitrogen plains, Charon overhead
+    "eris": (40, -30),
+    "makemake": (40, -30),
+    "haumea": (40, -25),  # a ring and a four-hour day
+    "sedna": (40, -35),
+    "shackleton": (100, 15),  # near-endless sunlight on the rim, Earth on the horizon
+    "peary": (60, 10),  # the north pole's sunlit rim
+    "tranquility": (80, 30),  # Apollo 11's landing site, three days from home
+    "marius_hills": (160, 15),  # lava tubes to walk through
+    "daedalus": (40, 0),  # the far side: no Earth in the sky
+    "imbrium": (100, 10),  # Earth over the grey plains
 }
 
 # Discoveries' site boons (the owner, 2026-11-25: "module-specific modifiers that

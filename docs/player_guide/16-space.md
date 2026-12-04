@@ -783,7 +783,7 @@ colonies:
 | Orbital Yard | +4 module fabrication points a month; under Full Colonies, +0.5 Space Command strength a month while you have a Space Command in a state you control. Modules for your colonies on its world, or on any moon of the same planet, are built at the yard (see below) |
 | Research Station | +25 innovation cap, which pays only while your universities make more innovation than you can invest |
 | Cultural Center | +3% cultural pull, +1% prestige, and +1 to the colony's Resort Draw |
-| Off-World Resort | +20 Resort Colony room at the colony; it needs Space Colonization |
+| Off-World Resort | +50 Resort Colony room at the colony; it needs Space Colonization |
 | Black Site | +1 intelligence capacity, +3% covert operation efficiency; under Full Colonies it takes 1,000 [personnel](#space-forces-personnel) |
 | Training Ground | +4% army experience gain; under Full Colonies, your marines count 5% more, at most +25% (see [Blockade, seizure and destruction](#blockade-seizure-and-destruction)), and it takes 1,000 personnel |
 | Nuclear Command Center | +4 nuclear command reliability, at most +12; +2 Command Redundancy against a salvo on the capital, at most +6; under Full Colonies it takes 1,000 personnel |
@@ -1103,8 +1103,9 @@ electronics and Advanced Materials, and wine, furniture and fruit for the
 guests: about £132,000 a level a week at base prices. Under Simple Colonies and
 Full Colonies its levels need room, as mines do, but room of their own. Earth
 orbit gives every country room for 20 levels, and each colony you hold adds its
-own, from 20 levels on the small moons to 100 on Mars, and 20 more
-for each staffed level of its Off-World Resorts. Each colony's room has a draw
+own, from 40 levels on the small moons to 200 on Mars, and 50 more
+for each staffed level of its Off-World Resorts. That is about as much room as
+colonies give mines: 3,780 levels over all 40 sites against 4,325. Each colony's room has a draw
 (Resort Draw, a term you can hover in game): how many guests it brings in, the
 spectacle against the length of the trip. It raises or lowers the output of the
 levels that work it, as the grade does for mines:
@@ -1446,10 +1447,10 @@ hulls wait on the ground in the reserve until they are launched (see
 | Role | Fire on fleets | Fire on colony defenses | Months of supply | Also |
 |---|---|---|---|---|
 | Warship | 1 | 1 | 18 | Takes losses first |
-| Rapid response | 0.5 | 0.5 | 12 | Takes losses first; a fleet of these alone flies one drive faster |
+| Rapid response | 0.5 | 0.5 | 12 | Takes losses first; a fleet of these alone flies one drive faster; carries 1 marine battalion for every 10 points of strength, rounded down |
 | Siege ship | 0.5 | 2 | 18 | |
 | Assault carrier | 0.25 | 0.25 | 12 | Carries 2 marine battalions a point of strength |
-| Tender | 0.1 | 0.1 | 36 | Raises its fleet's propellant by its share of the fleet's strength (a quarter in tenders carries 25% more) and, beside other ships, its supply by twice that share |
+| Tender | 0.1 | 0.1 | 84 | Raises its fleet's propellant by its share of the fleet's strength (a quarter in tenders carries 25% more) and, beside other ships, multiplies its months of supply by 1 plus 6 times that share (below) |
 
 Every Space Command uses a maintenance line, the same whatever its method and
 however many levels it has: 20 Electronic Components, 20 Wired and 20 Wireless
@@ -1599,10 +1600,10 @@ one brings you back to the fleet.
 |---|---|
 | The destination button | Opens Fleet Destination, a row for each other location: the trip's weeks and propellant (in red when the fleet carries too little), from Earth its launch window (blank for a fleet with torch or antimatter engines, which leaves in any month), your colonies there, the enemy's strength there and on its way, and Battle, a forecast of a fight there (see [Battles in space](#battles-in-space)). Choose picks it; the button's hover then gives that trip |
 | Go | Sends the fleet to the destination chosen. It can't leave while it refits, when it is all but destroyed (below the minimum strength), when its propellant doesn't cover this month's trip (leaving Earth outside a launch window takes more), from Earth while Earth is blockaded or your launch site occupied, or without a Space Command (below). You can choose a destination before it can leave, and Fleet Destination says what holds it back |
-| Transfer | Opens a window to move ships and marines into a new fleet, or into another of your fleets at the same location. Each role and the marines start at half; − and + change an amount by 1, with Shift, Ctrl and Alt by 10, 100 and 1,000, and a right-click sets none or all. The marines stay within what the assault carriers on each side can hold, so moving carriers can change them too. Ships moved into another fleet give it the slower drive and the lower share of propellant and supply; moving all of a fleet merges the two |
+| Transfer | Opens a window to move ships and marines into a new fleet, or into another of your fleets at the same location. Each role and the marines start at half; − and + change an amount by 1, with Shift, Ctrl and Alt by 10, 100 and 1,000, and a right-click sets none or all. The marines stay within what the ships on each side can hold, so moving assault carriers or rapid response can change them too. Ships moved into another fleet give it the slower drive and the lower share of propellant and supply; moving all of a fleet merges the two |
 | Stance | Avoid, Hit and Run, Engage or Fight to the Last: whom the fleet fights and when it breaks off, from the next week (see [Battles in space](#battles-in-space)). On the card one button shows the stance and a click sets the next, while the fleet flies and where its posture buttons show; in the Fleets window a button for each, always. A new fleet engages |
 | Pursue | In the Fleets window only, under the stances: whether the fleet keeps fighting an enemy fleet that breaks off, if it is faster (see [Battles in space](#battles-in-space)). A click turns it on or off, from the next week; a new fleet's is off |
-| Land, Embark | Each opens Marines: your colonies at the fleet's location, with your marines at each and Due where a garrison you ordered waits for them, and an amount, which starts at every marine aboard for Land and at the room aboard for Embark (− and + as in Transfer). Land on a row puts up to that many of the marines aboard at that colony; Embark takes up to that many of yours there back aboard, as many as the carriers hold. The window stays open, so you can split the marines between colonies. At Earth, your colonies on the Moon | <!-- style: allow ai-vocab -->
+| Land, Embark | Each opens Marines: your colonies at the fleet's location, with your marines at each and Due where a garrison you ordered waits for them, and an amount, which starts at every marine aboard for Land and at the room aboard for Embark (− and + as in Transfer). Land on a row puts up to that many of the marines aboard at that colony; Embark takes up to that many of yours there back aboard, as many as the fleet has room for. The window stays open, so you can split the marines between colonies. At Earth, your colonies on the Moon | <!-- style: allow ai-vocab -->
 
 Your fleets take orders only while you have a Space Command level in a state
 you control. Without one, none can leave, change posture, target or stance, start a
@@ -1619,12 +1620,37 @@ the tanks fill up on a site that makes propellant, such as Utopia Planitia,
 Ceres, Europa or Titan, and by a quarter a month anywhere else), damage is
 repaired, and a fleet on an older drive refits to your best
 in three months. At a location with no dock a fleet uses a month of supply each
-month, and one without it loses 5% of its strength a month. A fleet in flight
-uses none, however long the leg. Marines fill up at Earth only, as far as your
+month. A fleet in flight uses a month of supply each month too, so a long trip
+needs tenders. A fleet with no supply left loses 5% of its strength a month
+until it docks. It can still leave on a trip longer than its supply, and Fleet
+Destination shows that trip's weeks in red. Marines fill up at Earth only, as far as your
 Space Forces Personnel allow. A fleet that arrives
 where you hold a colony counts as contact for the colony's autonomy. When an
 enemy fleet sets out for a location where you hold a colony, you are warned
 with the weeks until it arrives and Space Command's forecast of the fight.
+
+A fleet carries the months of supply of its ships with the fewest (see the
+roles above), and tenders multiply them by 1 plus 6 times their share of its
+strength: a quarter in tenders gives 2.5 times the months, half gives 4 times.
+No fleet carries more than the 84 months of a fleet of tenders alone.
+For a fleet with assault carriers or rapid response (12 months before tenders),
+the share of tenders a trip from Earth needs, leaving in its window:
+
+| Trip | Chemical rockets | Fusion |
+|---|---|---|
+| Mercury, Venus, Mars | None (5 to 9 months) | None |
+| The Asteroid Belt | About 5% (16 months) | None (6 months) |
+| Jupiter | About 30% (33 months) | None (8 months) |
+| Saturn | About 85% (6 years) | About 6% (16 months) |
+| Uranus | No fleet carries enough (16 years) | About 35% (3 years) |
+| Neptune | No fleet carries enough (31 years) | About 65% (5 years) |
+| The Kuiper Belt | No fleet carries enough (51 years) | No fleet carries enough (11 years) |
+
+A fleet of warships and siege ships alone (18 months) needs less: none for the
+Belt, about 14% for Jupiter and half for Saturn by chemical rocket. The fusion
+torch and antimatter reach anywhere in about a year or less, so a fleet needs
+no tenders for supply. The trip home costs supply too, so a fleet needs supply
+for both legs unless it can refill at a Spaceport of yours at the destination.
 
 ### Battles in space
 
