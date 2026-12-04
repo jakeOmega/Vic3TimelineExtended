@@ -852,6 +852,10 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Company Town | Up to 20 higher by the firm's share of its seat's building levels, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
 | Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
 
+The tooltip on a card's ceiling adds it up for that holding: the base, your
+posture, each law by name, the holding's own terms and any rivals' pressure, in
+figures.
+
 A captured regulator is secret: it shows on no row or page until it is exposed,
 and its firm pays for it in secret. A cartel always shows.
 
