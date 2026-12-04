@@ -1939,6 +1939,7 @@ Colony fleets as real fleets under Full Colonies, PR 1: Automatic dispatch
 | Line in `debug.log` | When | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
 | `TE_SELF_CHECK OK/BROKEN colony_ship_found slot=… [site=…] country=…` | OK once a game, on the first colony fleet that founds on the landing pass; BROKEN once, in a slot's month that finds a fleet carrying colony ships at a location with a world it may found and no enemy fleet there, two months after that slot was first seen so with no founding since (the mark is the slot's own, `sr_fl_<n>_cf_wait`; site 0 is a fleet with no site) | the landing pass (`sr_fl_cf_land_all`, each tick after the location records) reaches the fleet on its landing tick | the pass never reached it: the tick's order, or `sr_fl_<n>_can_found` reading something the pass doesn't | found from the slot's month instead (`sr_fl_cf_month_at`) |
+| `TE_SELF_CHECK OK/BROKEN colony_ship_caught slot=… location=… [ships=… pace=… catcher_pace=…] tied=… country=…` | OK once a game, on the first fleet of colony ships alone caught after a battle tick, with the ships lost, its pace, the catcher's and whether it was tied there; BROKEN once, in a slot's month that finds a fleet of colony ships alone where a fleet of a power at war with it would catch it (at least the minimum strength, not on Avoid, at least as fast or the colony fleet tied there), a month after that slot was first seen so (the mark is the slot's own, `sr_fl_<n>_cf_prey`; an Orbital Battlestation is left out of this test) | the caught pass (`sr_cf_caught_pass`, after each battle tick at the location) reaches the fleet, and the pair rule reads its pace and tie | the pass never reached it: the battle didn't run there (`sr_fl_cf_at_<loc>` unset, or `sr_battle_at`'s war test), or a player's enemy fleet was on Avoid all month | test from the slot's month instead (`sr_fl_cf_month_at`), with `sr_fl_cf_catcher_at` |
 
 1. **A colony fleet is a fleet.** Full Colonies, Solar System Colonization running, a target at Mars in its
    window. When the bar fills, Space Fleets shows a new card: Colony Ships 1, stage 1, bound for Mars, its
@@ -1990,3 +1991,27 @@ Colony fleets as real fleets under Full Colonies, PR 1: Automatic dispatch
     `docs/audits/late_game_performance.md`, "Reading the wall clock", for the 1st of the month and a quarter
     tick, against the same save on `main`. The AI's Survey Colony Defences now proposes only with a military
     fleet or a Space Command.
+
+Stage 2, battles and being caught (§ 3.5; PR 2):
+
+13. **An escort's share.** At war, a colony fleet of ours with two ships and a warfleet transferred into it
+    (item 11) fights an even enemy fleet at Mars and breaks at about half: it leaves with one colony ship, and the battle report has the line "Our fleets in the battle carried
+    2 colony ships. We lost 1 of them." On Hit and Run with four ships it keeps three. Destroyed outright, it
+    loses them all. With no colony ships aboard, the report has no such line.
+14. **Caught alone.** At war, our fleet of colony ships alone (chemical) at Mars when an enemy warfleet on
+    fusion engages there: the next tick the card goes, `.92` reads "Colony Fleet Intercepted", naming the
+    enemy, the location and, for a programme fleet, its site, with all its ships destroyed; the enemy gains
+    nothing and no crew deaths are booked. Search `debug.log` for `colony_ship_caught`: OK, with both paces.
+15. **Too fast to catch.** Our colony fleet on fusion at Mars with an enemy fleet on chemical rockets there,
+    and no colony of ours at Mars: it is not caught and waits. With a colony of ours at Mars, or at Earth, it
+    is caught whatever the enemy's drive. A player's enemy fleet on Avoid never catches it; an AI's sets its
+    own stance and does.
+16. **Not at war with us.** Two powers fight at Mars while our colony fleet sits there at peace with both: it
+    is never caught.
+17. **The programme at war.** At war, with an enemy fleet at Mars or on its way there: no colony ship leaves
+    for a Mars world, Colony Fleets' "Held:" line says an enemy fleet is at the location or bound there, and
+    the bar keeps its progress; the launch goes the month the fleet leaves. At peace, nothing holds. A target
+    on the Moon is never held so.
+18. **The AI under an enemy fleet.** An AI colony fleet that reached its world with an enemy fleet there: it
+    waits about six months, then flies home (or is deleted if it never can). An AI power with nine fleets and
+    nothing ready to launch merges none of them.
