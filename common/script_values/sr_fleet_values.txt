@@ -37,8 +37,12 @@ sr_fl_tick_floor = { value = 50000 }
 # ---- Drives and propellant (design § 2) -------------------------------------------
 # A fleet's propellant capacity in km/s by the drive it flies on (its own,
 # sr_fl_<n>_drive; one ahead for rapid response hulls alone), before its
-# tenders: chemical, fusion, the torch, antimatter.
-sr_fl_capacity_chemical = { value = 12 }
+# tenders: chemical, fusion, the torch, antimatter. Chemical is 13 since
+# 2026-12-04 (the owner: "I think 13 km/s is achievable with chemical rockets
+# IRL without anything too extreme"; it was 12): a fleet now reaches the
+# Asteroid Belt, a rendezvous with Ceres at 12.6 km/s, in the window's optimum
+# month and the month after, without tenders.
+sr_fl_capacity_chemical = { value = 13 }
 sr_fl_capacity_fusion = { value = 60 }
 sr_fl_capacity_torch = { value = 1000 }
 sr_fl_capacity_antimatter = { value = 5000 }
@@ -69,8 +73,25 @@ sr_fl_endurance_war = { value = 18 }
 sr_fl_endurance_rapid = { value = 12 }
 sr_fl_endurance_siege = { value = 18 }
 sr_fl_endurance_carrier = { value = 12 }
-sr_fl_endurance_tender = { value = 36 }
+sr_fl_endurance_tender = { value = 84 }
+# Supply in transit (the owner, 2026-12-04: "maybe increase supply and use
+# supplies in transit"): a fleet spends a month of supply for each month in
+# flight, so tenders give more of it. Beside other ships, tenders multiply the
+# fleet's months by (1 + their share x this), where the other roles' lowest sets
+# the months (sr_fl_<n>_endurance). At 6, with carriers aboard (12 months), a
+# chemical fleet reaches Mars with none, the Asteroid Belt with about 5%,
+# Jupiter with about 29% and Saturn with about 85%; it was 2 until then, when a
+# leg cost no supply. The tenders' own months, 84 (36 until then), are 12 x
+# (1 + 6), so a fleet's months run on to a fleet of tenders alone.
+sr_fl_tender_supply_factor = { value = 6 }
 sr_fl_marines_per_carrier = { value = 2 }
+# Rapid response hulls carry marines too, a few (the owner, 2026-12-04: "Rapid
+# Response ships should be able to carry Marines, but in small quantities (e.g.
+# 1 battalion per 10 Rapid Response Strength ..."): a battalion for every this
+# many points of a fleet's rapid response strength, rounded down
+# (sr_fl_<n>_marine_capacity). The owner's other form, 1 a point at twice the
+# hulls' cost, is not built.
+sr_fl_rapid_strength_per_marine = { value = 10 }
 
 # ---- Supply, attrition and repair (design § 4) -------------------------------------
 # Out of supply, a fleet loses this share of its strength a month (destroyed).
@@ -378,6 +399,13 @@ sr_fl_ai_reach_quarters = { value = 24 }
 # worlds' Defences and hulls).
 sr_fl_ai_attack_quarters = { value = 48 }
 sr_fl_ai_attack_margin = { value = 1.5 }
+# The AI's supply margin, months (2026-12-04, supply in transit): an AI fleet
+# leaves only with the supply for the leg there and the leg home and this many
+# months more (or the leg there and this, where a Spaceport of ours docks it;
+# sr_fl_<n>_ai_supplied_<loc>), and an AI fleet away from a dock comes home once
+# its supply falls under the leg home and this (sr_fl_ai_recall_at; 3 months
+# flat until then).
+sr_fl_ai_supply_margin_months = { value = 3 }
 
 # ---- War support (design § 10) -------------------------------------------------------------
 # An occupied colony's weight, a beat: 0.1, rising by 0.15 as its people

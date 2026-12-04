@@ -4015,6 +4015,44 @@ country once a fascist or cultural majority movement passes 3% (set its support 
      common, the fix is to pick the Demand from the type's own groups by its ideologies' stances instead of
      `most_desired_law`.
 
+### The play-test notes of 2026-12-03: P5, technology gates for the bombings and their counters (items 631 to 636; 2026-12-04)
+
+The owner: "Need to gate some actions with tech (e.g. Terrorism and Antiterrorism)"; on the plan's table, P-e: "As the
+table" (`private_actors.md` § Organizations, "Technology gates"). Attack and the three Sabotages need Dynamite in the
+organization's own country; a Sweep needs Identification Documents; Terrorism and Antiterrorism halves the authority
+Protect the State holds; Mass Surveillance and Automated Surveillance each add 5 to an organization's chance of
+exposure. Use a game from 1836 with an Armed organization (a Union, a Vanguard or a National organization) before
+Dynamite, then console-research Dynamite and Identification Documents.
+
+631. **No bombing before Dynamite.** Before the country has Dynamite, an Armed organization's ledger shows no Attack,
+     Sabotage, infrastructure sabotage or concession sabotage line (codes 407, 408, 419 to 422, 441, 442), and no state
+     carries Sabotage, Sabotaged Infrastructure or an organization's attack modifier from it. Assassination attempts,
+     street fights, expropriations and parallel administrations still appear. After Dynamite is researched, the next
+     Armed turns may bomb again.
+632. **The fallback.** An Armed Legitimist, paramilitary or National organization before Dynamite whose aim is Power or
+     Autonomy, and an Armed Union whose aim is Labor's Share, fights in the streets where it has a foe, or else
+     petitions for terms (an alert and the "Petitions and Talks" section on its page), instead of doing nothing year
+     after year. Its aim on the page stays as it was.
+633. **The Sweep button and the events.** Before Identification Documents, the Sweep button on an Armed or Underground
+     organization's page is grayed, and its hover's first line reads "We have researched Identification Documents" in
+     red, with the other conditions in their own colors. In the "Under Arms" event and the regicide and attack events,
+     the Sweep option is grayed with the same red line first and the usual sentence below it in green where the rest
+     holds. An AI government in the same position Prosecutes or declares Emergency Measures instead (its ledger shows no
+     Sweep line, 378).
+634. **A Sweep under way.** A Sweep started in a country with Identification Documents runs its six months and its end
+     cut whatever happens. (No in-game way removes a technology; this checks that nothing ends a running Sweep early.)
+635. **Protect the State's authority.** In a country with Terrorism and Antiterrorism, Protect the State's button reads
+     "We have 25 authority free" as its test, the cost line "It holds 25 authority while it lasts", and the line
+     "Because we have researched Terrorism and Antiterrorism, the authority the guard holds is halved." The country's
+     States Under Guard modifier holds 25 a guarded state. Without the technology the figures are 50 and the line reads
+     "Once we have researched ...". A guard standing when the technology is researched holds 25 from the next month's
+     end.
+636. **Exposure and the text.** Mass Surveillance's and Automated Surveillance's tooltips in the technology panel each
+     list +5 Chance of Exposing Organizations' Secrets, and an organization's Chance of Exposure hover gives the laws',
+     institutions' and technologies' sum with them in it. Hover the Power, Resistance, Labor's Share and Autonomy aims
+     and the three kinds: "attack" and "sabotages" are links to the Bombing concept, whose hover says Dynamite is needed
+     and names the fallback; each but the Vanguard kind ends "Bombing needs Dynamite." and no hover runs past its box.
+
 ### The play-test notes of 2026-12-03: U6, the law tooltip's Firms block in vanilla's style and the Enact button's summary (items 669 to 674; 2026-12-04)
 
 The owner's note: "Law enactment tooltips could use formatting to match others, Enact button tooltip and similar could
