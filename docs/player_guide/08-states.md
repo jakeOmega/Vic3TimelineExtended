@@ -302,6 +302,9 @@ Affirmative Action +20 (all Minority Rights laws), and Cultural Plurality tiers
 III to V give +5 to +10. Without either modifier there is no floor.
 
 These matter most where migration keeps bringing new communities into a state.
+Pops that a culture merge or the Hybrid Cultures language step converts where
+they live are not newcomers, so the culture they become carries no penalty in
+their state.
 
 The Violent Hostility law and the Cultural Emigration Initiative decree give a
 state Violence Against Minorities. Each year, every culture there with

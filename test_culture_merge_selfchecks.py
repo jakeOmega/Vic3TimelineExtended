@@ -53,15 +53,17 @@ SELFCHECKS = (
     "cm_untouched_stripped",
     "cm_tradition_carried",
     "cm_definition_inject",
+    "cm_community_lift",
 )
 # The checks that read merge state and so wait for the rule (ruling 4). Russification's reads the INJECTed outcome
 # of a vanilla entry, which has no rule gate (Task 7), and no merge variable; the fervor copy's rides the copy, which
 # has no rule gate either (it serves pops that stay switched with the rule off).
 # The four of 2026-11-09 (a switched part leaving the primary cultures) carry no rule gate of their own: the removal
 # check rides the monthly upkeep, which is itself behind the rule; the strip, the traditions and the definitions work
-# whatever the rule says.
+# whatever the rule says. The lift of the new-community penalty (2026-12-04) rides the global pulse beside the fervor
+# copy, with no rule gate: the pops it serves were converted already.
 UNGATED = ("cm_russification_outcome", "cm_fervor_copy", "cm_dead_primary_removed", "cm_untouched_stripped",
-           "cm_tradition_carried", "cm_definition_inject")
+           "cm_tradition_carried", "cm_definition_inject", "cm_community_lift")
 RULE_GATED = tuple(n for n in SELFCHECKS if n not in UNGATED)
 
 
@@ -270,6 +272,9 @@ class HookTest(unittest.TestCase):
         (MERGE_EFFECTS, "te_cm_monthly_switched_culture", "te_cm_chk_dead_primary_verify = { CULTURE = $CULTURE$ }"),
         (MERGE_ON_ACTIONS, "te_cm_fervor_on_action", "te_cm_chk_fervor_monthly = yes"),
         (MERGE_ON_ACTIONS, "te_cm_fervor_on_action", "te_cm_chk_definition_inject = yes"),
+        (MERGE_ON_ACTIONS, "te_cm_fervor_on_action", "te_cm_chk_lift = yes"),
+        (MERGE_EFFECTS, "te_cm_lift_community", "te_cm_chk_lift_before = yes"),
+        (MERGE_EFFECTS, "te_cm_lift_community", "te_cm_chk_lift_after = yes"),
         (GEN_EFFECTS, "te_cmg_carry_traditions", "te_cm_chk_traditions = yes"),
         (GEN_EFFECTS, "te_cmg_strip_untouched_results", "te_cm_chk_strip_verify = yes"),
         (MERGE_ON_ACTIONS, "te_cm_yearly_on_action", "te_cm_chk_census_year = yes"),
@@ -434,6 +439,79 @@ class LatchTest(unittest.TestCase):
         self.assertIn("te_cm_russification_complete = yes", russia)
         self.assertIn("has_journal_entry = je_russification", russia)
         self.assertIn("var:te_cm_chk_rus_n >= 2", russia)
+
+
+class LiftCheckTest(unittest.TestCase):
+    """cm_community_lift's thresholds and reads, pinned as test_assimilation_cultures_selfchecks.LiftCheckTest pins the
+    hybrids' hc_community_lift. Each assertion stands for a change no other test sees: an OK threshold loose enough to
+    pass a lift that did nothing, an arming that takes a delta near 0, a wait too short for the engine's settled state, a
+    primary read that never says yes, and a pop read that compares two different pops."""
+
+    @classmethod
+    def setUpClass(cls):
+        text = text_of(CHECK_EFFECTS)
+        cls.before = squash(block(text, "te_cm_chk_lift_before"))
+        cls.after = squash(block(text, "te_cm_chk_lift_after"))
+        cls.verdict = squash(block(text, "te_cm_chk_lift"))
+
+    def test_it_arms_only_on_a_new_communitys_penalty(self):
+        # A delta near 0 lifted to 0 shows nothing: only one below -20, a new community's -40 or most of it.
+        self.assertIn("NOT = { has_global_variable = te_cm_chk_community_lift_done } "
+                      "NOT = { has_global_variable = te_cm_chk_lift_armed } te_cm_lift_delta < -20", self.before)
+        for kept in ("te_cm_chk_lift_before value = te_cm_lift_delta", "te_cm_chk_lift_state value = scope:te_cm_lift_state",
+                     "te_cm_chk_lift_culture value = scope:te_cm_lift"):
+            self.assertIn(f"set_global_variable = {{ name = {kept} }}", self.before)
+
+    def test_primary_reads_the_states_owner(self):
+        # 0 unless the state's owner holds the result as a primary culture, then 1: the figure that answers whether the
+        # penalty lowers a primary culture's acceptance.
+        self.assertIn("set_global_variable = { name = te_cm_chk_lift_primary value = 0 } "
+                      "if = { limit = { owner = { country_has_primary_culture = scope:te_cm_lift } } "
+                      "set_global_variable = { name = te_cm_chk_lift_primary value = 1 } }", self.before)
+
+    def test_the_pop_read_before_is_kept_for_the_read_after(self):
+        # -1 where the culture has no pop in the state; else one pop's acceptance, and that pop itself.
+        self.assertIn("set_global_variable = { name = te_cm_chk_lift_pop_before value = -1 } "
+                      "random_scope_pop = { limit = { culture = scope:te_cm_lift } "
+                      "set_global_variable = { name = te_cm_chk_lift_pop_before value = pop_acceptance } "
+                      "set_global_variable = { name = te_cm_chk_lift_pop value = this } }", self.before)
+
+    def test_it_reads_again_in_the_same_effect_and_waits_thirty_days(self):
+        self.assertTrue(self.after.startswith("if = { limit = { local_var:te_cm_chk_lift_now = 1 }"), self.after[:80])
+        self.assertIn("set_global_variable = { name = te_cm_chk_lift_seen value = te_cm_lift_delta }", self.after)
+        self.assertIn("set_global_variable = { name = te_cm_chk_lift_wait value = yes days = 30 }", self.after)
+
+    def test_ok_is_the_lift_holding_a_month_later(self):
+        text = self.verdict
+        ok = text.index('debug_log = "TE_SELF_CHECK OK cm_community_lift')
+        self.assertIn("if = { limit = { global_var:te_cm_chk_lift_later >= -2 }", text[ok - 160:ok])
+        self.assertEqual(text.count("global_var:te_cm_chk_lift_later >= -2"), 1)
+        self.assertIn("has_global_variable = te_cm_chk_lift_armed NOT = { has_global_variable = te_cm_chk_lift_wait }",
+                      text)
+        self.assertIn("global_var:te_cm_chk_lift_tries >= 5", text)
+        self.assertEqual(len(re.findall(r'debug_log = "TE_SELF_CHECK NOT_JUDGED cm_community_lift ', text)), 1)
+
+    def test_the_read_after_is_the_same_pop(self):
+        # A pop's acceptance also depends on its religion, so another pop of the culture is no measure: the pop kept
+        # before the lift is read again, -2 where it is gone, -3 where it has left the culture; no new pick.
+        text = self.verdict
+        self.assertNotIn("random_scope_pop", text)
+        self.assertIn("set_global_variable = { name = te_cm_chk_lift_pop_after value = -1 } "
+                      "if = { limit = { has_global_variable = te_cm_chk_lift_pop } "
+                      "if = { limit = { exists = global_var:te_cm_chk_lift_pop } "
+                      "global_var:te_cm_chk_lift_pop = { if = { limit = { culture = scope:te_cm_lift } "
+                      "set_global_variable = { name = te_cm_chk_lift_pop_after value = pop_acceptance } } "
+                      "else = { set_global_variable = { name = te_cm_chk_lift_pop_after value = -3 } } } } "
+                      "else = { set_global_variable = { name = te_cm_chk_lift_pop_after value = -2 } } }", text)
+        self.assertLess(text.index("name = te_cm_chk_lift_pop_after value = pop_acceptance"),
+                        text.index('debug_log = "TE_SELF_CHECK OK cm_community_lift'))
+        # The kept pop is removed whatever the branch, guarded: it is set only where the culture had a pop.
+        self.assertTrue(text.endswith("te_cm_chk_remove_global = { NAME = te_cm_chk_lift_pop } }"), text[-120:])
+
+    def test_the_two_calls_stand_either_side_of_the_add(self):
+        lift = squash(block(text_of(MERGE_EFFECTS), "te_cm_lift_community"))
+        self.assertRegex(lift, r"te_cm_chk_lift_before = yes add_acceptance = \{ target = scope:te_cm_lift "
+                               r"value = \{ value = 0 subtract = te_cm_lift_delta \} \} te_cm_chk_lift_after = yes")
 
 
 class ConsoleMenuTest(unittest.TestCase):

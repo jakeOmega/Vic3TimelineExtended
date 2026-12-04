@@ -3,7 +3,7 @@
 # (docs/testing/culture-merges-playtest.md, "Self-checks"; the on_actions file of the same name
 # lists the hooks and the rows)
 # ============================================================================
-# Thirteen engine facts the culture merges rest on that nobody has verified. Each check logs
+# Fourteen engine facts the culture merges rest on that nobody has verified. Each check logs
 # `TE_SELF_CHECK OK|BROKEN <name>` with its numbers, once a game, behind a latch global
 # (te_cm_chk_<name without cm_>_done), and leaves out inputs that would make OK a false pass.
 # Every value it prints is copied into a te_cm_chk_* global first and read back with
@@ -12,7 +12,8 @@
 # cm_russification_outcome reads the INJECTed outcome of a vanilla entry, which has no rule gate, and no merge variable;
 # cm_fervor_copy rides the fervor copy, which has no rule gate either, and so do the last two, on the same pulse;
 # cm_dead_primary_removed rides the monthly upkeep, which is itself behind the rule, and cm_untouched_stripped the strip,
-# which has no rule gate.
+# which has no rule gate; cm_community_lift rides the lift on the global pulse, which has none either (it serves pops
+# converted already).
 #
 #   cm_census_sane                te_cm_chk_census           the first candidate's census of a part it holds
 #   cm_acceptance_scale           te_cm_chk_census           the first candidate with a primary core culture
@@ -34,6 +35,9 @@
 #                                 te_cm_chk_strip_verify     read at that country's next strip pass
 #   cm_tradition_carried          te_cm_chk_traditions       the monthly passes of te_cmg_carry_traditions
 #   cm_definition_inject          te_cm_chk_definition_inject   GER's definition, at the first global pulse
+#   cm_community_lift             te_cm_chk_lift_before      the first lift of a new community's penalty, read on the
+#                                 te_cm_chk_lift_after       global pulse 30 days later
+#                                 te_cm_chk_lift
 #
 # No verdict is delayed with a state event (a delayed state event never runs): a check that needs settled state
 # stores what it saw, sets a timed global, and the monthly pulse reads the rest once the global has run out.
@@ -855,5 +859,144 @@ te_cm_chk_definition_inject = {
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN cm_definition_inject merged=no date=[TimeKeeper.GetCurrentDate.GetString] (GER's definition does not list cm_german: the INJECT did not apply)"
 		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# cm_community_lift: the lift of the new-community penalty
+# ----------------------------------------------------------------------------
+
+# add_acceptance with the negative of the culture's cultural_acceptance_delta lifts its community in a state to 0
+# (te_cm_lift_community, te_culture_merge_effects.txt), and whether the penalty lowered a primary culture's acceptance at
+# all (docs/systems/mod_systems/culture_merges.md § The New-Community Penalty). At the first lift of a game whose delta
+# before is below -20 (a new community's penalty of -40, not the tail of one: a delta near 0 lifted to 0 shows nothing),
+# the two calls beside the add keep the delta before, the delta read again in the same effect, whether the culture is a
+# primary culture of the state's owner (`primary`), one of its pops' acceptance in the state (`pop_acceptance`, -1 if it
+# has none there) and that pop itself (te_cm_chk_lift_pop), the state and the culture, and wait 30 days. Then, on the
+# global monthly pulse, the delta and the same pop's acceptance are read again. The same pop, not another of the culture:
+# a pop's acceptance also depends on its religion. Where that pop is gone by then (merged into another, emptied), its
+# acceptance after reads -2; where it has left the culture, -3. The verdict:
+#   OK      the delta is -2 or above: the lift held (the engine's decay moves a delta toward 0, so a lifted one stays)
+#   BROKEN  below -2: add_acceptance left the penalty, wholly or in part
+# Printed, not judged: the same-effect read (whether a read sees an add made earlier in the same effect, which nothing
+# relies on), and with primary=1, the pop's acceptance before and after: one that rose by about the lift says the
+# penalty lowers a primary culture's acceptance, one that stayed put (at 100, say) says it does not, or not past the
+# cap. Where the state or the culture's community there is gone by the third read (its people all moved, the state
+# changed hands), nothing is judged: the check disarms and waits for the next lift, five in all, then gives up with a
+# NOT_JUDGED line.
+# The check can't tell a new community's penalty from the rest of a delta (a law's change of acceptance being phased
+# in, a script's add; culture_merges.md § The New-Community Penalty): only delta_before's figure tells. About -40, or
+# the state's floor (-40 plus its state_min_cultural_acceptance_delta_add), is a new community's penalty; any other
+# figure has something else in it.
+# Scope: state, for the two calls (te_cm_lift_community; reads scope:te_cm_lift and scope:te_cm_lift_state).
+te_cm_chk_lift_before = {
+	set_local_variable = { name = te_cm_chk_lift_now value = 0 }
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_chk_community_lift_done }
+			NOT = { has_global_variable = te_cm_chk_lift_armed }
+			te_cm_lift_delta < -20
+		}
+		set_local_variable = { name = te_cm_chk_lift_now value = 1 }
+		set_global_variable = { name = te_cm_chk_lift_before value = te_cm_lift_delta }
+		set_global_variable = { name = te_cm_chk_lift_state value = scope:te_cm_lift_state }
+		set_global_variable = { name = te_cm_chk_lift_culture value = scope:te_cm_lift }
+		set_global_variable = { name = te_cm_chk_lift_primary value = 0 }
+		if = {
+			limit = { owner = { country_has_primary_culture = scope:te_cm_lift } }
+			set_global_variable = { name = te_cm_chk_lift_primary value = 1 }
+		}
+		set_global_variable = { name = te_cm_chk_lift_pop_before value = -1 }
+		random_scope_pop = {
+			limit = { culture = scope:te_cm_lift }
+			set_global_variable = { name = te_cm_chk_lift_pop_before value = pop_acceptance }
+			set_global_variable = { name = te_cm_chk_lift_pop value = this }
+		}
+	}
+}
+
+te_cm_chk_lift_after = {
+	if = {
+		limit = { local_var:te_cm_chk_lift_now = 1 }
+		set_global_variable = { name = te_cm_chk_lift_seen value = te_cm_lift_delta }
+		set_global_variable = { name = te_cm_chk_lift_armed value = yes }
+		set_global_variable = { name = te_cm_chk_lift_wait value = yes days = 30 }
+		set_local_variable = { name = te_cm_chk_lift_now value = 0 }
+	}
+}
+
+# Scope: none (the global on_monthly_pulse, te_cm_fervor_on_action, before this month's lifts).
+te_cm_chk_lift = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_chk_community_lift_done }
+			has_global_variable = te_cm_chk_lift_armed
+			NOT = { has_global_variable = te_cm_chk_lift_wait }
+		}
+		if = {
+			limit = {
+				exists = global_var:te_cm_chk_lift_state
+				exists = global_var:te_cm_chk_lift_culture
+				global_var:te_cm_chk_lift_culture = {
+					culture_has_community_in_state = global_var:te_cm_chk_lift_state
+				}
+			}
+			global_var:te_cm_chk_lift_culture = { save_temporary_scope_as = te_cm_lift }
+			global_var:te_cm_chk_lift_state = {
+				set_global_variable = { name = te_cm_chk_lift_later value = te_cm_lift_delta }
+			}
+			# The pop read before the lift: -1 none was read, -2 it is gone, -3 it has left the culture.
+			set_global_variable = { name = te_cm_chk_lift_pop_after value = -1 }
+			if = {
+				limit = { has_global_variable = te_cm_chk_lift_pop }
+				if = {
+					limit = { exists = global_var:te_cm_chk_lift_pop }
+					global_var:te_cm_chk_lift_pop = {
+						if = {
+							limit = { culture = scope:te_cm_lift }
+							set_global_variable = { name = te_cm_chk_lift_pop_after value = pop_acceptance }
+						}
+						else = {
+							set_global_variable = { name = te_cm_chk_lift_pop_after value = -3 }
+						}
+					}
+				}
+				else = {
+					set_global_variable = { name = te_cm_chk_lift_pop_after value = -2 }
+				}
+			}
+			if = {
+				limit = { global_var:te_cm_chk_lift_later >= -2 }
+				set_global_variable = { name = te_cm_chk_community_lift_done value = yes }
+				debug_log = "TE_SELF_CHECK OK cm_community_lift delta_before=[GetGlobalVariable('te_cm_chk_lift_before').GetValue|2] same_effect_read=[GetGlobalVariable('te_cm_chk_lift_seen').GetValue|2] after_30_days=[GetGlobalVariable('te_cm_chk_lift_later').GetValue|2] primary=[GetGlobalVariable('te_cm_chk_lift_primary').GetValue|0] pop_acceptance_before=[GetGlobalVariable('te_cm_chk_lift_pop_before').GetValue|1] pop_acceptance_after=[GetGlobalVariable('te_cm_chk_lift_pop_after').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString] (primary=1 and the pop's acceptance up by about the lift: the penalty lowers a primary culture's acceptance; pop_acceptance_after -2: that pop is gone, -3: it left the culture)"
+			}
+			else = {
+				set_global_variable = { name = te_cm_chk_community_lift_done value = yes }
+				debug_log = "TE_SELF_CHECK BROKEN cm_community_lift delta_before=[GetGlobalVariable('te_cm_chk_lift_before').GetValue|2] same_effect_read=[GetGlobalVariable('te_cm_chk_lift_seen').GetValue|2] after_30_days=[GetGlobalVariable('te_cm_chk_lift_later').GetValue|2] primary=[GetGlobalVariable('te_cm_chk_lift_primary').GetValue|0] pop_acceptance_before=[GetGlobalVariable('te_cm_chk_lift_pop_before').GetValue|1] pop_acceptance_after=[GetGlobalVariable('te_cm_chk_lift_pop_after').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_cm_chk_lift_later
+			remove_global_variable = te_cm_chk_lift_pop_after
+		}
+		else = {
+			# The community or the state is gone: wait for another lift.
+			if = {
+				limit = { NOT = { has_global_variable = te_cm_chk_lift_tries } }
+				set_global_variable = { name = te_cm_chk_lift_tries value = 0 }
+			}
+			change_global_variable = { name = te_cm_chk_lift_tries add = 1 }
+			if = {
+				limit = { global_var:te_cm_chk_lift_tries >= 5 }
+				set_global_variable = { name = te_cm_chk_community_lift_done value = yes }
+				debug_log = "TE_SELF_CHECK NOT_JUDGED cm_community_lift five lifts, each community gone or its state changed hands before the read 30 days later; last delta_before=[GetGlobalVariable('te_cm_chk_lift_before').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_global_variable = te_cm_chk_lift_armed
+		remove_global_variable = te_cm_chk_lift_before
+		remove_global_variable = te_cm_chk_lift_seen
+		remove_global_variable = te_cm_chk_lift_state
+		remove_global_variable = te_cm_chk_lift_culture
+		remove_global_variable = te_cm_chk_lift_primary
+		remove_global_variable = te_cm_chk_lift_pop_before
+		te_cm_chk_remove_global = { NAME = te_cm_chk_lift_pop }
 	}
 }
