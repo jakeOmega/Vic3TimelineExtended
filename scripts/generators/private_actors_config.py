@@ -376,6 +376,9 @@ MA_MIRROR_FIELDS: tuple = (
     *ORG_RECORD_B1,
     # organizations (slice C): the National organization's Disobedience's and Parallel Administration's
     *ORG_RECORD_C,
+    # the standing orders' exemption the government set on its page (playtest notes P6, the second step), so it waits
+    # with a disbanded organization and passes to a revolution's winner
+    "te_pa_ord_exempt",
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
@@ -2142,8 +2145,10 @@ NAME_LOCS = (
 # The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at
 # Home, "The law tooltip"): for a law other than the one being enacted, each side names this many of the player's
 # firms, those with the most Market Power, and counts the rest. Three, as the Politics section names a side's three
-# largest for the law being enacted. A literal in the generated ordered_company's max (GW's emitter list is the
-# mod's precedent for max in a tooltip walk).
+# largest for the law being enacted. The generated walk (te_pa_gen_tip_names_<side>) takes its max as $MAX$ (GW's
+# emitter list is the mod's precedent for max in a tooltip walk): te_pa_lawtip_<side>_sgui passes this figure, and
+# the tooltip's "and N more" line (gen_law_effects_gui.py) subtracts it; test_private_actors_politics.py holds both
+# to it. The Enact button's summary passes 1 (te_pa_lawtip_lead_<side>_sgui).
 LAW_TIP_NAMED = 3
 
 # pa5 (the owner, 2026-12-01, on firms campaigning for Combination Acts where no group in government backed it: "I

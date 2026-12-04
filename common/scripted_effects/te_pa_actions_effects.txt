@@ -611,6 +611,16 @@ te_pa_sa_ai_quarter = {
 #   It oversees a Restrained organization too (playtest notes P6, 2026-12-03): each month one with no inquiry open is
 #     placed under its own (te_pa_ord_org_inquires, te_pa_osa_inquiry at its own price, te_pa_ma_sa_cost's half), and
 #     its manual Inquiry is closed while overseen (te_pa_osa_inquiry_row). No audit: an organization has no cartel.
+#   The exemption (playtest notes P6, the second step; the plan's decision P-f, its recommended form): on a firm's or an
+#     organization's page the government sets Follow (the default) or Exempt (te_pa_ord_exempt 1 on the record). Both
+#     orders pass over an exempt actor (te_pa_ord_exempt_now in te_pa_ord_oversees and te_pa_ord_sues), so its manual
+#     Inquiry opens again. The country's order is the rule; the exemption is the exception for one actor. Nothing is
+#     undone or refunded either way: an inquiry, an audit's year or a suit under way runs its course, and back at Follow
+#     the order acts only where its button's own test passes (no inquiry open, no case under way), so switching back
+#     and forth neither pays twice nor loses what was paid for. The setting is a variable on the record: it keeps while
+#     the rule is off, passes to a revolution's winner with the firm, and for an organization rides its country's mirror
+#     (MA_MIRROR_FIELDS), so it waits with a disbanded organization and comes back with it; it ends with a firm that is
+#     wound up and with an organization displaced from its identity slot. The AI sets none.
 # Each action is the button's own effect at the button's own price (te_pa_sa_cost), from ROOT the country, and its
 # ledger line (34, 35, 38; an organization's 370) carries te_pa_l_auto, which the ledger's row prints as "by standing order". A verdict and
 # an exposure come as they do for any suit or inquiry.
@@ -689,6 +699,29 @@ te_pa_ord_set_watch = {
 }
 te_pa_ord_lift_watch = {
 	te_pa_drop = { VAR = te_pa_ord_watch }
+}
+
+# Country scope, the override's buttons (te_pa_ord_<follow|exempt>_sgui and te_pa_osa_ord_<follow|exempt>_sgui), with
+# scope:te_pa_row the row of the firm or organization: Exempt sets te_pa_ord_exempt on its record, Follow removes it.
+# The row is copied again (te_pa_row_sync), which also writes an organization's mirror at once. Nothing is compared
+# across kinds, so one pair serves both.
+te_pa_ord_cmd_exempt = {
+	save_scope_as = te_pa_home
+	scope:te_pa_row ?= {
+		var:te_pa_r_firm ?= {
+			set_variable = { name = te_pa_ord_exempt value = 1 }
+			te_pa_row_sync = yes
+		}
+	}
+}
+te_pa_ord_cmd_follow = {
+	save_scope_as = te_pa_home
+	scope:te_pa_row ?= {
+		var:te_pa_r_firm ?= {
+			te_pa_drop = { VAR = te_pa_ord_exempt }
+			te_pa_row_sync = yes
+		}
+	}
 }
 
 # ---------------------------------------------------------------------------

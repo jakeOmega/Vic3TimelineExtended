@@ -506,7 +506,7 @@ saying "firms".
       with the ledger's "by standing order" mark; the organizations' Inquiry closed on an overseen one with the same
       tooltip. The order's row and hover say "Restrained firms and organizations". Bring Suits stays the firms' (an
       organization has no cartel).
-- [ ] **Per-actor override** (§ Decisions, P-f): on each page, beside the posture, "Standing Orders: Follow / Exempt",
+- [x] **Per-actor override** (§ Decisions, P-f): on each page, beside the posture, "Standing Orders: Follow / Exempt",
       a flag on the record (`te_pa_ord_exempt`) read by `te_pa_ord_sues`, `te_pa_ord_inquires`, `te_pa_ord_audits` and
       the new walk. The posture stays the selector of who is overseen; the flag only takes an actor out. If the owner
       wants the reverse too (oversee a Tolerated actor), the setting becomes three-way: By Posture / Always / Never.
@@ -514,6 +514,9 @@ saying "firms".
 Tests: `test_private_actors_qol.py`'s `OrdersTest` gains the organization walk and the flag.
 *Done (first step):* the walk, the closed Inquiry, the order's words and the guide's Oversight row; the ledger's
 movement rows gain the "by standing order" mark a firm's had. The per-actor override waits for P-f.
+*Done (second step, 2026-12-04):* P-f's recommended form, Follow / Exempt read by both orders, on each firm's and
+organization's page under the posture; the flag rides an organization's mirror; the tab counts the exempt
+(`private_actors.md` § The State's Actions, "The orders' exemption").
 **Guide:** `03-economy.md` § Petitions and the state's actions describes the orders: one sentence each.
 
 ## U1. A firm's page shows no support for interest groups
@@ -528,12 +531,16 @@ owners' group `te_pa_own_ig`, the executive's group), and patronage is kept per 
 
 **Change** (display, with a small rules part):
 
-- [ ] Each spend adds its open parts to the firm's year tallies by role, each with the group it reached:
+- [ ] *Not built* (the brief for U1 was display only: no new record): each spend adds its open parts to the firm's year tallies by role, each with the group it reached:
       `te_pa_cmg_<role>_ig` and `te_pa_cmg_<role>_acc` for the law, owners and executive roles, moved to `_y` at the
       turn as every tally is (`te_pa_tally_year`), copied to the row. Secret money stays out (§ 4.6).
-- [ ] A "Political Ties" block on the firm's page: its executive's group and its owners' group (each with whether it
+- [x] A "Political Ties" block on the firm's page: its executive's group and its owners' group (each with whether it
       governs), then last year's money by group, and the group its wager rides on (`te_pa_bet_ig`). An organization's
       page gets the same block with its one group.
+      *Done (2026-12-04), display only:* in place of last year's money by group (not kept), the groups the firm's open
+      money gives patronage that still counts, with its part of each group's strength; the wager only from a spend
+      open in part; the law it wants under A Friendly Law; an organization's page names its group in one line
+      (`private_actors.md` § The Window, "Political Ties").
 
 Tests: `RowsTest` and a model of the tallies in `test_private_actors_politics.py`.
 **Guide:** below its level of detail (the guide describes the split, not the page).
@@ -636,10 +643,10 @@ style, icons and spacing. The Enact button and the enactment-chance tooltips sho
 
 **Change** (display, M):
 
-- [ ] Restyle the Firms block to match its neighbors: the same header widget and delimiter as vanilla's endorsement
+- [x] Restyle the Firms block to match its neighbors: the same header widget and delimiter as vanilla's endorsement
       block, each firm with its company icon, For and Against in the approve and disapprove colors, and the money put
       in where the sides are open.
-- [ ] Add a compact form (the counts for and against and the largest firm on each side) to the Enact button's tooltip
+- [x] Add a compact form (the counts for and against and the largest firm on each side) to the Enact button's tooltip
       and the other tooltips § Decisions, U-a, names. These are vanilla widgets in the law panel, so the change is an
       override of the panel's file, kept as small as the law tooltip's.
 

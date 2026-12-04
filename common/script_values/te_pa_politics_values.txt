@@ -715,6 +715,32 @@ te_pa_pv_pol_str = {
 	}
 }
 
+# Playtest notes U1 (2026-12-03): a firm page's Political Ties (te_pa_ties_row). Interest group scope, with
+# scope:te_pa_tie_firm the firm. Its share of the group's patronage: what its open money gave the group
+# (te_pa_pu_<group>) over the group's whole total (open and secret, every firm and organization's), 0 to 1. Secret
+# money is in the total and in no firm's part, so the parts named never reveal it (§ 4.6).
+te_pa_tie_share = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_tie_pat > 0 }
+		value = te_pa_gen_tie_pu
+		divide = te_pa_gen_tie_pat
+	}
+	min = 0
+	max = 1
+}
+# Interest group scope: the political strength its patronage gives it now, as the modifier gives it (its multiplier
+# times te_pa_gen_patronage_cap), a fraction.
+te_pa_tie_strength = {
+	value = te_pa_gen_tie_pm
+	multiply = te_pa_gen_patronage_cap
+}
+# Interest group scope, with scope:te_pa_tie_firm the firm: the firm's part of that strength (its share of it).
+te_pa_tie_part = {
+	value = te_pa_tie_share
+	multiply = te_pa_tie_strength
+}
+
 # ---------------------------------------------------------------------------
 # The press (§ 8.5): founded, then kept by upkeep and its points bought with Funds up to its ceiling (second pass
 # § 6.3, te_pa_strength_effects.txt); at 100, in proportion below:
@@ -1005,6 +1031,33 @@ te_pa_tip_sides_shown = {
 # Company scope. Its Market Power in points, 0 to 100, as the firm's page prints it: the figure beside each firm the
 # second level names (te_pa_lawtip_name), which names them by it.
 te_pa_tip_power_points = { value = te_pa_v_power multiply = 100 }
+
+# Country scope. The first level's "and N more" under a side (te_pa_lawtip_enact_more_<side>, play-test notes U6):
+# the firms the side counts less those named above it, which are the spenders by their open money, or, while no
+# firm on the side has put money in, the three the second level names (3 is private_actors_config.LAW_TIP_NAMED;
+# test_law_effects_gui.py holds the two equal). Stored figures only: no pass over the companies.
+te_pa_tip_more_for = {
+	value = te_pa_pol_n_for
+	if = {
+		limit = { te_pa_pol_amt_for_1 > 0 }
+		subtract = 1
+		if = { limit = { te_pa_pol_amt_for_2 > 0 } subtract = 1 }
+		if = { limit = { te_pa_pol_amt_for_3 > 0 } subtract = 1 }
+	}
+	else = { subtract = 3 }
+	min = 0
+}
+te_pa_tip_more_against = {
+	value = te_pa_pol_n_against
+	if = {
+		limit = { te_pa_pol_amt_against_1 > 0 }
+		subtract = 1
+		if = { limit = { te_pa_pol_amt_against_2 > 0 } subtract = 1 }
+		if = { limit = { te_pa_pol_amt_against_3 > 0 } subtract = 1 }
+	}
+	else = { subtract = 3 }
+	min = 0
+}
 
 
 # ---------------------------------------------------------------------------

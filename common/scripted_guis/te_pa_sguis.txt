@@ -458,17 +458,19 @@ te_pa_move_refuse_sgui = {
 # law other than the one being enacted. Read only as
 #   GetScriptedGui('te_pa_lawtip_<for|against>_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).End )
 # so nothing here runs: the tooltip walk of the generated te_pa_gen_tip_names_<side> prints a line for each of the
-# LAW_TIP_NAMED firms with the most Market Power on that side (te_pa_lawtip_name). The hovered law is the one saved
-# scope, te_pa_tip_law (a law; whether Law.MakeScope arrives as one is play-test item 273). Not a control: no
-# button calls them, so they need no is_valid of substance and no observer test (the block they sit in is shown
-# only for the local player's own law).
+# LAW_TIP_NAMED (MAX = 3) firms with the most Market Power on that side (te_pa_lawtip_name). The hovered law is the
+# one saved scope, te_pa_tip_law (a law; whether Law.MakeScope arrives as one is play-test item 273). Not a control:
+# no button calls them, so they need no is_valid of substance and no observer test (the block they sit in is shown
+# only for the local player's own law). te_pa_lawtip_lead_<side>_sgui is the Enact button's summary (play-test
+# notes U6, the `### MOD: Private Actors enact summary` block of the same file): the one firm with the most Market
+# Power on the side, its line te_pa_lawtip_lead.
 # ----------------------------------------------------------------------------
 te_pa_lawtip_for_sgui = {
 	scope = country
 	saved_scopes = { te_pa_tip_law }
 	ai_is_valid = { always = no }
 	is_valid = { always = no }
-	effect = { te_pa_gen_tip_names_for = yes }
+	effect = { te_pa_gen_tip_names_for = { MAX = 3 LINE = te_pa_lawtip_name } }
 }
 
 te_pa_lawtip_against_sgui = {
@@ -476,7 +478,23 @@ te_pa_lawtip_against_sgui = {
 	saved_scopes = { te_pa_tip_law }
 	ai_is_valid = { always = no }
 	is_valid = { always = no }
-	effect = { te_pa_gen_tip_names_against = yes }
+	effect = { te_pa_gen_tip_names_against = { MAX = 3 LINE = te_pa_lawtip_name } }
+}
+
+te_pa_lawtip_lead_for_sgui = {
+	scope = country
+	saved_scopes = { te_pa_tip_law }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { te_pa_gen_tip_names_for = { MAX = 1 LINE = te_pa_lawtip_lead } }
+}
+
+te_pa_lawtip_lead_against_sgui = {
+	scope = country
+	saved_scopes = { te_pa_tip_law }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { te_pa_gen_tip_names_against = { MAX = 1 LINE = te_pa_lawtip_lead } }
 }
 
 # ============================================================================
@@ -575,6 +593,38 @@ te_pa_ord_watch_on_sgui = {
 		custom_tooltip = {
 			text = te_pa_ord_watch_on_does_tt
 			te_pa_ord_set_watch = yes
+		}
+	}
+}
+
+# Playtest notes P6, the second step (the plan's decision P-f): whether the standing orders act on one firm, on its page
+# under its posture. Follow, the default, leaves the firm to the country's orders; Exempt takes it out of both
+# (te_pa_ord_exempt_now). Rooted on the player with the firm's row as scope:te_pa_row, as the posture's buttons are,
+# the setting in force grayed. An organization's pair is te_pa_osa_ord_<follow|exempt>_sgui. None is ever the AI's.
+te_pa_ord_follow_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ord_follow_row = yes }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_follow_does_tt
+			te_pa_ord_cmd_follow = yes
+		}
+	}
+}
+
+te_pa_ord_exempt_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ord_exempt_row = yes }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_exempt_does_tt
+			te_pa_ord_cmd_exempt = yes
 		}
 	}
 }

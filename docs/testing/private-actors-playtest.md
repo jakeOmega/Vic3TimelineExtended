@@ -135,6 +135,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_slots_largest` (C, § 14) | armed by the first challenge that carries with no other unslotted movement past the target too (a queue of challengers would read BROKEN), read after the refill | the largest unslotted movement no longer beats the smallest slotted one by both margins (`smallest`, `largest_unslotted`; a waiting slot reads 0) | it still does: the ranking's `ordered_political_movement` by `te_pa_ma_support_value` did not take the largest | rank by support read afresh at the ranking into a variable, as the check itself reads it |
 | `org_victims_by_standing` (B2, § 21.19 "Pairs") | the first deed in a game whose state holds 1,000 or more people below the victims' line and at least one pop at or above it (`te_pa_orgv_selfcheck_deed`, at the end of `te_pa_orgv_d_strike`), read within the deed's own effect: the victims and the spared before the kills (`v0`, `s0`) and after them (`v1`, `s1`) | the spared kept 99.9% or more of their number and the victims fell to 99.6% or less (`TE_SELF_CHECK OK org_victims_by_standing state=… victims=a->b spared=c->d`): culture and religion passed together to `kill_population_percent_in_state` act as AND, so only the victim pairs died | BROKEN: the spared fell by more than 0.1%, or the victims did not fall | pass the culture alone, and only for a culture with no pop at or above the line in the state (checked by `any_scope_pop` first), so no accepted pop can be hit; a smaller state reads no verdict and the next deed arms it. Read at once, not a week later as the design wrote: a pop's size moves within the effect, and a census a week on has moved for other reasons |
 | `org_flight_abroad` (B2, § 4.3) | the first deed in a game whose victims with a destination number 1,000 or more (`mv`), read within the deed's effect after the moves | the victims fell by 2.5% or more of `mv` after the kills (`TE_SELF_CHECK OK org_flight_abroad … movable= fled= need=`): `move_partial_pop` moves a pop abroad | BROKEN: they fell by less | no flight, and D1 counts the deaths alone (the kin from the victims' cultures, no receiving country) |
+| `pa_ties_ranked` (playtest notes U1, 2026-12-04) | the first row sync of a firm the Politics section names as a group's largest patron (`te_pa_pv_f1`), giving half the group's patronage or more (`te_pa_pv_u1` 0.5) of a group whose multiplier is 0.1 or more, so its record is far above the floor a quarter's fade could take it under | `n` 1 or more: the Political Ties' `ordered_interest_group` reads the firm's records through `te_pa_gen_tie_pu` and `scope:te_pa_tie_firm` | `n` 0: the value reads nothing through the saved scope, and every firm's page says it gives no patronage | a generated `if` chain a group on the firm, writing each group's record onto the row and ranking there |
+
 | `od_movement_ideology` (the follow-up of 2026-12-04, items 626 to 630) | the first turn in a game of an organization whose type may hold more than one ideology (`te_pa_gen_od_ideology_several`: the cultural minority, the socialist, the fascist, the pro-slavery, absolutist, Carlist and Miguelist types) | `has_ideology` on the movement reads true for one of its type's ideologies and false for the labor ideology, which none of those types holds: `te_pa_gen_od_best` picks the Demand by the ideology the movement holds | none of its type's ideologies reads true, or the labor ideology does: `has_ideology` does not read a movement's ideology | built: the choice's last branch, the type's own ideology, so a cultural minority asks by its first pluralist ideology (the National Supremacy one) whatever its core; to drop the read, generate one branch a type |
 
 ## An observer run (Task 11a)
@@ -4096,3 +4098,104 @@ Dynamite, then console-research Dynamite and Identification Documents.
      institutions' and technologies' sum with them in it. Hover the Power, Resistance, Labor's Share and Autonomy aims
      and the three kinds: "attack" and "sabotages" are links to the Bombing concept, whose hover says Dynamite is needed
      and names the fallback; each but the Vanguard kind ends "Bombing needs Dynamite." and no hover runs past its box.
+
+### The play-test notes of 2026-12-03: U6, the law tooltip's Firms block in vanilla's style and the Enact button's summary (items 669 to 674; 2026-12-04)
+
+The owner's note: "Law enactment tooltips could use formatting to match others, Enact button tooltip and similar could
+use it added as well." The law tooltip's Firms block (private_actors.md § Politics at Home, "The law tooltip") now
+reads as vanilla's endorsement blocks beside it, and every Enact button's tooltip ends with a two-lines-a-side summary
+("The Enact button's summary"). The wording these items quote supersedes items 273 to 276's ("Your firms, by what it
+does to them:", "For: N", "Against: N, £X put in openly"); what those items check otherwise still holds. A 1900
+Germany, Britain or the United States with several firms in different sectors, the rule on, serves; the Antitrust,
+Labor Rights and Economic System groups split firms most often.
+
+669. **The Firms block looks like its neighbors.** Open the change-law panel of a covered group and hover a law you are
+     not enacting on which your firms stand on both sides. After "Movements and Agitators:" and its icons, a blank line,
+     then "Firms:" in the same title style as "Movements and Agitators:" (the word underlined as a concept link; its
+     hover is vanilla's Company concept). Under it "Firms in favor: N" behind the green approval tick and "Firms
+     opposed: N" behind the red disapproval mark, at the same indent as the movement icons, each with up to three
+     "Name (Market Power N)" lines indented one step further. **Screenshot**: the title's size and color match
+     vanilla's header, and the icons sit on the text's baseline at the size the "N Interest Groups endorse this law"
+     line uses.
+670. **"and N more", live.** On a law where four or more of your firms stand on one side, the side shows three names
+     and then "and N more", N being the count above less three (5 in favor: "and 2 more"). On a side of three or fewer
+     there is no such line. While a covered law is being enacted and its sides are open: "Firms in favor: N", then
+     "Money given openly: £X" while some money has been given, the spenders with their sums, and "and N more" with N
+     the count less the spenders listed; on a side where no firm has spent yet, the three with the most Market Power
+     and "and N more" with N the count less three. The figure must never read below 0 or show as "and 0 more".
+671. **The Enact button's summary.** Select a covered law you could enact and hover the Enact button. After the
+     tooltip's own content (the chances, the approval changes, the movements), a blank line, then "Firms in favor: N"
+     with "Leading firm: Name (Market Power N)" indented under it, and the same for "Firms opposed: N". A side with no
+     firm is left out; a law no firm of yours cares about shows nothing and no blank line. Check the same on an Enact
+     button in the interest group panel's list of laws (`law_enactment_controls`), which shares the tooltip. **If the
+     leading firm's line prints nothing or a raw key** while the law tooltip's names print, the `$MAX$`/`$LINE$`
+     parameters of `te_pa_gen_tip_names_<side>` are the part that fails: compare `te_pa_lawtip_lead_<side>_sgui` with
+     `te_pa_lawtip_<side>_sgui` in `te_pa_sguis.txt`.
+672. **Counts agree.** On the same law the summary's two counts equal the law tooltip's, and its leading firm is the
+     first name under that side in the law tooltip.
+673. **Hidden otherwise, and gone with the rule.** As item 276 for the summary: a law no firm stands on, a law of a group
+     the firms ignore, another country's law (no Enact button there; the law tooltip as item 276), and, after switching
+     the rule off mid-game, the Enact button of any covered law: its tooltip is vanilla's, ending with the movements,
+     with no blank line after them. Note `debug.log` and `error.log` while hovering: no line naming
+     `00_te_law_effects.gui`, `RegularTooltip_LawEnactment`, `te_pa_tip_law` or `te_pa_lawtip`. At load, gui.log's
+     "already registered" line for `RegularTooltip_LawEnactment` is the expected one (vanilla_known_bugs.md, the
+     `00_te_` prefix entry).
+674. **The cost.** In a large late-game country with many firms, hover a covered law with four or more firms on each
+     side, then its Enact button, and compare the frame rate with a hover over an uncovered law (item 276 read about 80
+     against 100 with the old block). The law tooltip's block now costs up to eleven passes over your firms a frame
+     (seven before), the Enact summary up to seven. If the drop is noticeable, the "and N more" lines are the four new
+     passes: say so, and the fix is to drop the level-2 "and N more" (the count above already gives the total).
+
+
+### The play-test notes of 2026-12-03: P6's second step and U1, the orders' exemption and Political Ties (items 637 to 648; 2026-12-04)
+
+The per-actor override of the standing orders (the plan's decision P-f: Follow / Exempt, read by both orders) and a
+firm's Political Ties (display only). A plain build serves: a country with an Electoral Finance law that allows open
+money, several firms (one with a cartel the law forbids), and an organization; set postures and orders from the tab
+and the pages, and let a few months pass.
+
+637. **The row on a firm's page.** Under the posture: "Standing Orders: Follow" at the left in the posture's cell, then
+     Follow Orders and Exempt, 140 each, under the posture's three buttons; Follow Orders grayed (in force). Nothing
+     elides at 100% UI scale; at a smaller scale "Standing Orders: Exempt" shrinks before it cuts off. Another
+     country's firm, read-only, shows the label and no buttons; an observer sees no buttons.
+638. **Exempt from Oversight.** Oversight On and a Restrained firm with no inquiry: click Exempt. The label reads
+     "Standing Orders: Exempt" at once (read live, not at the next quarter), Exempt grays and Follow Orders lights.
+     At the next month no inquiry opens on it and no audit is made; its Inquiry button is no longer grayed, and opens
+     one by hand at its usual price.
+639. **Exempt from Bring Suits.** Bring Suits At 60% and a firm whose chance in court is above 60%: Exempt it before the
+     month turns. No suit is brought against it; a suit already in court runs on to its verdict.
+640. **Back to Follow.** Click Follow Orders: from the next month each order acts on it again, but only where its
+     button's own test passes. An inquiry opened by hand while it was exempt runs its year and is not opened twice;
+     the audit waits its year. Toggling Exempt and Follow back and forth in one month opens and pays for nothing.
+641. **The label's hover.** Hover "Standing Orders": the rule and the exception in sentences, then one line read live:
+     exempt; Restrained under Oversight, so its Inquiry is closed; Oversight in force but the firm not Restrained;
+     or Oversight off. Set each case and check the line follows at once.
+642. **An organization.** On a Restrained organization's page the same row sits under its posture's buttons, with the
+     organization's own words (no "firm" in its text or its buttons' hovers). Exempt it with Oversight On: no inquiry
+     opens on it at the next month, and its Inquiry opens again. A movement actor with no organization record (no
+     stage) shows no row.
+643. **The exemption keeps.** Exempt an organization, then let it disband (or switch the rule off): when it re-forms
+     (or the rule comes back on) it is still exempt, and the tab's count still holds it. Through a revolution the
+     winner's firms and organizations keep their settings. A firm that is wound up takes its setting with it; an
+     organization displaced from its identity slot comes back as a new one, at Follow.
+644. **The tab's count.** With any exempt, the Standing Orders panel shows "Exempt on Their Pages: N" under the two
+     orders, N the exempt firms and organizations together, changing the moment a page's button is clicked; with
+     none, no line. The AI's countries never show one (the AI sets none).
+645. **Political Ties on a firm's page.** In the right column under Holdings: "Executive's Group" and "Owners' Group",
+     each naming a group (hover: whether the group is in the government now, read live), or "none" where a firm has no
+     executive or no headquarters' owners. A firm whose goal is A Friendly Law shows "Its Law" with the law its goal
+     line names, and the hover gives the goal's reason.
+646. **Its Patronage.** Outside an election, a firm that has paid patronage in the open: up to three lines, the largest
+     first, each "<group>: +x% political strength". Hover one: the firm's share of all the group's patronage, the
+     group's whole figure from patronage and the firm's part, which equals the share times the whole, and why its
+     last spend went there (its law's side, its owners', its executive's, the government's side, or earlier money,
+     fading). The whole figure matches that group's row in the tab's Politics section, and the firm's share there in
+     the row's hover. A firm with none reads "The firm's open money gives no patronage now."
+647. **Secret money stays hidden.** Under Donation Limits, a bold firm that gives in secret: its secret part adds to no
+     line on its page (the group's whole figure rises; the firm's part does not), and a wager placed by a spend made
+     all in secret shows no "Its Wager" line. After an open spend, "Its Wager" names the group, and its hover gives
+     when it is settled and the Connections at stake; it goes when the wager is settled.
+648. **An organization's group.** An organization's page reads "Its Group:" and the group its movement influences most,
+     under its voice; the hover says whether the group is in the government now and that its campaign money goes
+     there unless a request of the government sends it elsewhere. Self-check `pa_ties_ranked` (§ Self-checks): one
+     line in `debug.log` once a firm patronizes a group heavily; BROKEN means every firm's Political Ties read empty.

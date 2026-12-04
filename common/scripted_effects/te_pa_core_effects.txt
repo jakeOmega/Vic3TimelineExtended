@@ -1614,6 +1614,8 @@ te_pa_row_sync = {
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rp_shelter TO = te_pa_r_rp_shelter }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_seat TO = te_pa_r_seat }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_exec TO = te_pa_r_exec }
+			# Playtest notes U1: its Political Ties, for its page (te_pa_politics_effects.txt).
+			te_pa_ties_row = yes
 			# Task 7: the throughput edge its laboratory gives now (its hover; 0 under a law that gives none) and its state.
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_tp TO = te_pa_r_lab_tp }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_lab_state TO = te_pa_r_lab_state }
@@ -1748,6 +1750,8 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_attach TO = te_pa_r_attach }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_seat TO = te_pa_r_seat }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_exec TO = te_pa_r_exec }
+			# Playtest notes U1: the group it speaks for, where its money goes (te_pa_ma_ig), for its page's line.
+			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_ma_ig TO = te_pa_r_ma_ig }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv TO = te_pa_r_fv }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_earned_y TO = te_pa_r_fv_earned }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_petition_y TO = te_pa_r_fv_petition }
