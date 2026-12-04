@@ -336,7 +336,7 @@ class EventsAndPanelTest(unittest.TestCase):
 
     def test_the_concept_gives_the_rule(self):
         concept = _loc("concept_sr_colony_autonomy_desc")
-        for part in ("Under Full Colonies our marines there can hold it", "#v 100,000#!", "#v 0.5#! battalions",
+        for part in ("Under Full Colonies, our marines there can hold it", "#v 100,000#!", "#v 0.5#! battalions",
                      "oppose colonial exploitation"):
             self.assertIn(part, concept)
 
