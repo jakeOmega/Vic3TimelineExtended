@@ -212,8 +212,9 @@ for `TE_SR_SITES <world> is a free colony`.
     against its holder at full priority, or revoke a second charter while one colony stands at 99: the colony reads
     Free the month after it reaches 100, though the month's settling would have taken it back to 99.
 13. **What a covert operation does shows; who runs it doesn't** (owner, 2026-12-04). Have an AI's Incite Colonial
-    Autonomy against us established (`event te_debug_covert.4` plants operations; or a save with one, such as the
-    2029 Logothesion save where Russia incites against BYZ). Hover a colony's drift in the Autonomy view: a line
+    Autonomy against us established: a save with one, such as the 2029 Logothesion save where Russia incites
+    against BYZ, or launch it ourselves against an AI holding a colony of 1,000 people or more, wait until it is
+    Establishing, then `play` the target (no debug event plants either colony operation). Hover a colony's drift in the Autonomy view: a line
     "agitation from abroad: +1.00" (fully operational at priority 1) names no country, the drift and "settles near"
     include it, and a month later the colony's autonomy has moved by the drift the hover showed (Psyche: about
     +0.6, against −0.42 before this change). With Sabotage Colony against us, only our most populous colony shows

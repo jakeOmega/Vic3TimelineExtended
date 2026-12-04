@@ -2927,7 +2927,7 @@ covert_incite_autonomy_action = {
 			}
 		}
 		# A colony needs sr_free_colony_minimum people for autonomy to build
-		# (sr_site_aut_add_at), so outposts alone are nothing to incite.
+		# (sr_site_aut_pressure_<key>), so outposts alone are nothing to incite.
 		custom_tooltip = {
 			text = iw_target_holds_peopled_colony_tt
 			scope:target_country = { sr_life_has_colony = { MIN = sr_free_colony_minimum } }

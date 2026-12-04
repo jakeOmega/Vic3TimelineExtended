@@ -37615,8 +37615,8 @@ sr_site_free_step = {
 }
 # THIS holds the world KEY (index INDEX): its autonomy for the month, then its
 # thresholds (design § 2), each only with sr_free_colony_minimum people or more
-# (sr_site_peopled_<key>). A colony pushed to 100 since the last step (an incitement,
-# a sabotage, a revoked charter's spike) declares itself free though the month's
+# (sr_site_peopled_<key>). A colony pushed to 100 since the last step (a revoked
+# charter's spike, a destroyed colony's resentment) declares itself free though the month's
 # settling takes it back under (design § 2: "at 100 the colony breaks away whatever
 # its status"), so the test reads local_var:sr_aut_peak, the higher of its autonomy
 # before the drift and after; a colony held at 100 by force reads it after alone,

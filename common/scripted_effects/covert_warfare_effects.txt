@@ -386,10 +386,13 @@ covert_op_end = {
 # That record is the ONLY thing a defender's journal entry says about hostile
 # operations, and it is deliberately narrow: this effect runs exactly when the
 # target's counterintelligence exposed this operation, so naming it is not
-# omniscience. The operation-effect modifiers a target carries (covert_*) are
-# NOT aggregated anywhere — those are the effects of operations it has not
-# detected, and surfacing them would hand the defender knowledge the detection
-# system exists to withhold. The one exception is earned, not given: a network
+# omniscience. Nothing lists or counts the operations a target has not caught:
+# that would hand the defender knowledge the detection system exists to
+# withhold. Their effects do show, unattributed (owner, 2026-12-04: "It makes
+# sense that who is causing it is not displayed, but I am not sure it makes
+# sense for the effect not to show up at all"): a covert_* modifier in the
+# target's own breakdowns, and the two colony operations as terms of its
+# colonies' drift (sr_cov_colony_pushes_refresh). The one exception is earned, not given: a network
 # of ours at intelligence tier 2 counts the operations its target runs against
 # us (covert_net_refresh_intel, slice 7) — our agents inside their service,
 # not our counterintelligence at home.
