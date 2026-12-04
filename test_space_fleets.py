@@ -4075,6 +4075,12 @@ class TransferRunTest(unittest.TestCase):
         per = float(re.search(r"(?m)^sr_fl_rapid_strength_per_marine = \{ value = (\d+) \}",
                               _raw(FLEET_VALUES)).group(1))
         self.assertEqual(per, 10)
+        # The texts give the script's figure.
+        loc = _loc_english()
+        self.assertIn("#v 1#! battalion of [concept_sr_marines] for every #v 10#! points of strength, rounded down",
+                      loc["concept_sr_role_rapid_desc"])
+        for key in ("concept_sr_marines_desc", "je_space_race_widget_fl_marines_tt"):
+            self.assertIn("rapid response hulls hold #v 1#! for every #v 10#! points", loc[key].replace("Rapid", "rapid"))
         for carrier, rapid, room in ((0, 0, 0), (0, 9, 0), (0, 9.6, 1), (0, 10, 1), (0, 29.4, 2), (0, 29.6, 3),
                                      (0, 115, 11), (3, 25, 8), (2.5, 0, 5)):
             with self.subTest(carrier=carrier, rapid=rapid):
