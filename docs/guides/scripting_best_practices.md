@@ -947,6 +947,31 @@ Two habits that go with it:
 - **After an annexation merges two parts of a region, a variable naming the absorbed state can still resolve for a couple of game days, while its buildings already stand in the surviving state.** Observed once, not tested (2026-11-06, the 1.15 observer game): the East India Company annexed Dhundhar (JAI), and Dhundhar's part of Rajputana merged into the Company's. A Grand Monuments shadow's `exists = var:gm_tr_origin` still read true on a pass that already found Jantar Mantar's building in the Company's part with none of its records; two seconds later (about two game days) the same test read false. So a merge can't be told from a revolt's copy by whether the old state's link resolves on the day. Ask whether the part the copy would copy still stands with its building (`gm_state_region_original_stands`), and give a building no record describes a grace period before treating it as a copy. Seen again on 2026-11-08 (a new 1836 game, 1875): the monthly pass found a monument's absorbed origin state still resolving with **no owner**, so `owner = { … }` there logged `Event target link 'owner' returned an invalid object` and the writes inside it `Scoped object is not valid. Type: Country (4294967295)`. That gives the window a cheap test: `var:gm_tr_origin ?= { NOT = { exists = owner } }` (`gm_tr_origin_gone`, which `gm_tr_repair_places` and the listing now ask).
 - **A country that loses every state lives on until its war ends, and its country pulses keep firing.** Some effects then refuse it: `add_primary_culture` logs `non existing country <name>` (Baden, which owned no state in the 1 January 1897 autosave and was gone by 1898, logged it once a game month from the culture merges' monthly pass, 2026-11-08). Vanilla's treaty AI reads such a country's `market` unguarded (`vanilla_known_bugs.md`, the stateless-country entry). A per-country pulse that changes the country itself should ask `any_scope_state = { always = yes }` first, as `te_cm_monthly_on_action` does.
 
+## A Variable List Keeps a Destroyed State, and a GUI Row Reads It as NULL_STATE: Draw the List Again From the Live States
+
+Read from the owner's saves (2026-12-04, #2392). Byzantium held its part of Yemen, `state#33554462`, in the 1 October
+2028 and 1 January 2029 autosaves. Between 1 January and 1 April it went to Arabia, which held the rest of
+`STATE_YEMEN`, and the engine merged it into Arabia's `state#222` (40 provinces before, 87 by November). No save from
+April on has a record of `33554462`, yet Byzantium's `te_dg_mt_states` and `te_dg_yb_states` still named it in the
+1 April, 1 May, 28 May and 1 October saves. The engine leaves a destroyed state's entry on every variable list that
+held it.
+
+- **A GUI row over such a list reads `State NULL_STATE (x000000)`.** Each script value the row reads through
+  `State.MakeScope.ScriptValue(...)` logs `has_variable trigger [ Scoped object of type 'state' is not valid (State
+  NULL_STATE (x000000)) ]` every frame: 686 lines in four seconds from the Demographics tab's Youth and Metropolis
+  rows. The row's `State.GetNameNoFormatting` logged nothing.
+- **Clear the list and draw it again from the country's states.** The country census of autumn 2029 did exactly that
+  (`clear_variable_list`, then `ordered_scope_state`), and the 20 November save no longer names the dead state. Don't
+  filter the old entries instead: whether `every_in_list` visits a destroyed scope's entry is unread, as for
+  containers (§ "Script Containers", rule 16). Draw such a list on a pulse more often than it may go stale: the
+  Demographics lists are drawn each month (`te_demog_country_lists_monthly`).
+- **A whole state that changes hands keeps its object** (§ "Script Containers"), so it also stays on its old owner's
+  list, alive and someone else's, until the next draw.
+- **A row can hide a state that is gone.** Put `visible = "[State.IsValid]"` beside `datacontext = "[Scope.GetState]"`,
+  as vanilla's `battle.gui` does for its go-to button. Whether `IsValid` reads false for a destroyed state's list entry
+  is unread (`docs/testing/demographics-playtest.md`, #2392 item 1). A row that must also hide a state that changed
+  hands tests `ObjectsEqual( State.GetOwner, Country.Self )`, as the Power Grids stations do.
+
 ## `interest_group =` Parameter in Effects Requires `ig:` Prefix
 
 - In `add_radicals`, `add_loyalists`, and similar effects, the `interest_group` parameter requires the `ig:` prefix: `interest_group = ig:ig_devout`.
