@@ -142,5 +142,14 @@ nuclear_arms_limitation = {  # REVIEWED 2026-11-03 (involvement): a shared ceili
 				}
 			}
 		}
+
+		# Treaty length, pattern B (te_treaty_length_ai_values.txt): both sides are bound, as in vanilla's alliance.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = te_treaty_binding_period_mutual_acceptance
+			}
+		}
 	}
 }

@@ -318,6 +318,15 @@ debt_receivership = {
 				}
 			}
 		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the conceding source is bound, as in vanilla's law commitment.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
 	}
 
 	# Heavier than the imposed peg: taking a country's treasury is a larger

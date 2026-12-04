@@ -28,7 +28,7 @@ ROOTS = {"widget_je_gw_overview": ("custom_widget_container_1", "te_gw_overview_
          "widget_je_gw_status": ("custom_widget_container_2", "te_gw_status_sections"),
          "widget_je_gw_reference": ("custom_widget_container_3", "te_gw_reference_sections")}
 FLAGS = {"gw_policies_closed", "gw_emitters_closed", "gw_world_closed", "gw_hist_closed",
-         "rt_transition_closed"}
+         "rt_transition_closed", "gw_emitters_more_open"}
 OLD_FLAGS = ["gw_hist_open", "gw_world_open", "gw_emissions_closed"]
 MARKET_WIDE = ["fossil_fuel_tariffs"]
 NATIONAL = ["carbon_tax", "renewable_investment", "emission_standards", "climate_adaptation", "reforestation", "public_transit", "fossil_fuel_divestment",
@@ -681,6 +681,8 @@ class WidthBudgetTest(unittest.TestCase):
             ("gw_how_header", "large", 480),
             ("gw_btn_adopt", "large", 104),               # the buttons' text, taken as large
             ("gw_btn_repeal", "large", 104),
+            ("gw_te_show_more", "large", 148),            # Top Emitters' Show More (2026-12-04)
+            ("gw_te_show_less", "large", 148),
         ]
         for p in MARKET_WIDE + NATIONAL:
             cases.append((f"GW_{p.upper()}_ROW", "row", self.name_cell))     # the policy row name
@@ -766,9 +768,10 @@ class LocTest(unittest.TestCase):
         keys = _loc_keys()
         gui = _read(GUI)
         named = set(re.findall(r'\b(?:text|tooltip) = "([A-Za-z]\w*)"', gui))
-        # a SelectLocalization's keys, not the scripted GUI its condition names
-        named |= set(re.findall(r"(?:Localize|SelectLocalization)\([^\]]*?'(\w+)'",
-                                re.sub(r"GetScriptedGui\('\w+'\)", "GetScriptedGui()", gui)))
+        # a SelectLocalization's keys, not the scripted GUI or the GUI flag its condition names
+        bare = re.sub(r"GetVariableSystem\.\w+\(\s*'\w+'\s*\)", "GetVariableSystem()",
+                      re.sub(r"GetScriptedGui\('\w+'\)", "GetScriptedGui()", gui))
+        named |= set(re.findall(r"(?:Localize|SelectLocalization)\([^\]]*?'(\w+)'", bare))
         missing = sorted(k for k in named if "_" in k and k not in keys)
         self.assertEqual(missing, [])
 

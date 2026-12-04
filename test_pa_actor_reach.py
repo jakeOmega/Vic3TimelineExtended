@@ -558,6 +558,13 @@ def build():
     return m, time.process_time() - started
 
 
+def tearDownModule():
+    # The model is the largest thing any test builds, about 430 MB with the loc, and pa_actor_reach caches it for the
+    # process. Only this file builds it, so it goes when this file is done rather than riding along in its pytest
+    # worker to the end of the suite (conftest.py clears the caches a test file defines, not a tool's, 2026-12-04).
+    reach.model.cache_clear()
+
+
 class ReachTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

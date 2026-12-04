@@ -349,6 +349,36 @@ about 2 MB of script for every `_Engine`, and some tests build one per loop pass
 tests' 900, two fifths of the suite. Its cache keys each file's parse on (path, mtime, size) and hands each caller a new
 dict (2026-10-27).
 
+**What a worker keeps.** Each pytest-xdist worker imports every test module at collection (about 600 MB, the same in
+every worker) and holds it in `sys.modules` until the run ends, so anything stored on a test class or in a module global
+outlives the file that made it. Until 2026-12-04 nothing let go: a `setUpClass`'s `cls.loc = _all_loc()` (37 MB, and
+`test_private_actors_window` has eight such classes), a file's lazily built global (`_DATA = None`, filled on first use)
+and an `lru_cache` stayed to the end. Workers reached about 4 GB each, and pytest's terminal reporter kept a 3.4 KB
+report for each of about 850,000 passed subtests, in each worker and again in the controller (about 3 GB; 291,000 come
+from `test_journal_map_scales`). CI's Python 3.11 job (4 CPUs, 16 GB) was shut down mid-suite in six runs on `main` in a
+row on 2026-12-03 ("The runner has received a shutdown signal"), and the 4-core cloud container's OOM killer took
+workers. `conftest.py` now lets go of it, and `test_conftest.py` holds it to that:
+
+- **A test class's attributes go back to what they were before its first test once its `tearDownClass` has run**, and a
+  test module's globals once its `tearDownModule` has: a name added since is deleted, a rebound one restored. The
+  `lru_cache`s a test file defines are cleared then too. So a test can't read another class's `setUpClass` attributes (a
+  file's own helpers that build lazily simply build again), and a container filled in place (`cls.rows.append(...)`,
+  `_CACHE[key] = ...`) is not undone: assign a new one instead if it is large.
+- **A passed subtest's report becomes one shared stand-in** once every hook has seen it (xdist has sent it on): the
+  summary still counts it, and a failed subtest is kept and shown whole.
+
+What a file builds at import (`LOC = loc()` at module level), every worker pays for, so build it in `setUpClass` or on
+first use instead. A cache in a tool module stays for the whole run, on purpose where many files share it
+(`gui_test_helpers`, `gui_tree`); where one test file builds a large one, its `tearDownModule` clears it
+(`test_pa_actor_reach` frees `pa_actor_reach.model`, about 430 MB). Before, a full `-n 4` run on Python 3.11 had workers
+at 2.8 to 3.7 GB and the controller at 2.2 GB three quarters of the way through, and lost three workers to the OOM
+killer; after (2026-12-04), its workers peaked at 1.3 to 2.4 GB, the controller at 0.2 GB, and the machine never had
+less than 8.8 GB free (13 minutes on four cores). What is left is one heavy file at a time (`test_pa_identity_audit`
+adds 0.8 GB while it runs), not growth. To find what grows a worker, log each worker's `VmRSS` from `/proc/self/status`
+in a `pytest_runtest_logfinish` hook and sum each file's growth; `sys.getallocatedblocks()` tells live objects from
+memory the allocator keeps after freeing. `--max-worker-restart` is no remedy: xdist already replaces a crashed worker
+(four per worker by default), the crashed test still fails, and CI lost the whole runner.
+
 ### Timeouts on long commands
 
 Run a long command under a coreutils `timeout` of about twice its expected time, so that a hang fails with exit code
@@ -366,9 +396,10 @@ finished the suite in 12 minutes, with one worker lost to the memory limit (its 
 `preflight.py --quick` and the suite on its own: together they are the full gate. Never run the audits beside the
 suite: the two together hit the container's memory limit. On 2026-12-03 workers grew to about 4 GB each and three
 were killed in a bare `-n 4` run of 15 minutes, each crashed file passing alone; `--jobs 3` was no cure (cut off at 1,500
-seconds, more workers killed). A crashed worker's test reads as failed (`worker 'gw0' crashed while running ...`), and
-the preflight now repeats those lines at the end of its output: rerun each named file alone before reading it as a
-failure.
+seconds, more workers killed). The cause was tests' state that no worker let go of, fixed in `conftest.py` on
+2026-12-04 (§ "Running the suite", "What a worker keeps"). A crashed worker's test reads as failed (`worker 'gw0'
+crashed while running ...`), and the preflight now repeats those lines at the end of its output: rerun each named file
+alone before reading it as a failure.
 
 A project hook holds agents to this. `.claude/settings.json` registers `.claude/hooks/bash_timeout.py` (standard
 library only, run by the system `python3`) as a `PreToolUse` hook on Bash. It refuses a command that runs one of these

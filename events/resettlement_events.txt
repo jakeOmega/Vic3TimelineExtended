@@ -440,6 +440,10 @@ resettlement.8 = {
 		exists = scope:rs_event_state
 	}
 
+	# The helper walks the state's pops and applies the effect once a culture. Its
+	# tooltip printed the line once a pop (owner, 2026-12-04): the tooltip walk
+	# writes no variable list, so the once-a-culture test passed on every pop. A
+	# custom_tooltip gives one line instead and runs the same effect.
 	option = {
 		name = resettlement.8.a
 		default_option = yes
@@ -450,7 +454,10 @@ resettlement.8 = {
 		add_modifier = { name = resettlement_negotiation_cost days = 730 }
 		scope:rs_event_state = {
 			add_modifier = { name = resettlement_reserves days = 3650 }
-			resettlement_touch_pressed_cultures = { EFFECT = add_loyalists_in_state VALUE = medium_radicals }
+			custom_tooltip = {
+				text = resettlement_8_inhabitants_loyalists_tt
+				resettlement_touch_pressed_cultures = { EFFECT = add_loyalists_in_state VALUE = medium_radicals }
+			}
 		}
 		ai_chance = { base = 50 }
 	}
@@ -458,7 +465,10 @@ resettlement.8 = {
 	option = {
 		name = resettlement.8.b
 		scope:rs_event_state = {
-			resettlement_touch_pressed_cultures = { EFFECT = add_radicals_in_state VALUE = medium_radicals }
+			custom_tooltip = {
+				text = resettlement_8_inhabitants_radicals_tt
+				resettlement_touch_pressed_cultures = { EFFECT = add_radicals_in_state VALUE = medium_radicals }
+			}
 		}
 		ai_chance = { base = 50 }
 	}

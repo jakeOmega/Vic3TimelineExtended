@@ -44,3 +44,25 @@ te_gdpg_sum_disp = {
 		value = var:te_gdpg_sum
 	}
 }
+
+# Country scope: a week of GDP, read at the count (te_gdpg_gdp_w), and gross output over it: how many
+# times the goods' total counts a week of value added (te_gdpg_effects.txt's header says why).
+te_gdpg_gdp_w_disp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_gdpg_gdp_w }
+		value = var:te_gdpg_gdp_w
+	}
+}
+te_gdpg_gross_ratio_disp = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_gdpg_total
+			has_variable = te_gdpg_gdp_w
+			var:te_gdpg_gdp_w > 0
+		}
+		value = var:te_gdpg_total
+		divide = var:te_gdpg_gdp_w
+	}
+}

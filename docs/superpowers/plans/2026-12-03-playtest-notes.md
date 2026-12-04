@@ -281,12 +281,12 @@ articles (a company disbanded or seized, cultural property, a monument, `te_cede
 
 **Steps.**
 
-- [ ] Check `treaty_evaluation_scope_audit.py` (and its test) accepts `scope:treaty`, `scope:is_treaty_active`,
+- [x] Check `treaty_evaluation_scope_audit.py` (and its test) accepts `scope:treaty`, `scope:is_treaty_active`,
       `scope:source_country` and `scope:other_country` in `contextual_accept_score`; extend it if not.
-- [ ] Add the terms, reusing vanilla's script value for A rather than a copy, and vanilla's desc key.
-- [ ] A test (`test_treaty_length_ai.py`) holds each article in the table to its pattern, so a new ongoing article
+- [x] Add the terms, reusing vanilla's script value for A rather than a copy, and vanilla's desc key.
+- [x] A test (`test_treaty_length_ai.py`) holds each article in the table to its pattern, so a new ongoing article
       is a decision rather than an omission.
-- [ ] Extend `scripting_best_practices.md`'s scope list (lines 2429–2435) with `contextual_accept_score`'s scopes.
+- [x] Extend `scripting_best_practices.md`'s scope list (lines 2429–2435) with `contextual_accept_score`'s scopes.
 
 **Guide:** `09-diplomacy.md` already says how the AI weighs several articles (its treaty tables): one sentence
 there that the AI asks more for a longer commitment, and nothing per article.
@@ -383,7 +383,7 @@ pull on its type in that state for ten years (`private_actors.md` § The State C
 home holding is one variable on the firm (`te_pa_press`, `te_pa_found_state`, `te_pa_town_state`,
 `te_pa_lab_state`), and a firm holds at most two concessions (P4).
 
-**Package: a design spec** (`docs/superpowers/specs/<date>-pa-holding-requests-design.md`), for the owner to approve,
+**Package: a design spec** (`docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md`), for the owner to approve,
 covering:
 
 - **The requests**, from the state card's Invest Here section, which becomes "Ask a Firm…": Found a Company Town
@@ -399,6 +399,9 @@ covering:
 - **Other actors:** "a local union branch in New York" needs an organization's holdings to stand in states, which
   they don't (the open body, network and armed wing are national). The spec says whether that is P3's second phase
   or waits for P4's option 3.
+
+*Written:* the spec (2026-12-04) covers the requests (its § 3) and P4's third step with the local branches (its § 4);
+it recommends shipping the requests first on today's storage (its § 5). Its § 9 holds the owner's decisions.
 
 ## P4. Giant firms hold too few holdings
 
@@ -434,6 +437,7 @@ covering:
       one variable on the firm to a record on its state, as concessions are, and count them on the firm. This touches
       the row sync, the cards, the state card, the strength step and its ceilings, the rivals, the teardown and resume
       sweeps, and the secrecy rules, so it gets a spec of its own, and P3's local union branch rides on it.
+      *Spec:* `docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md` § 4 (with P3).
 
 **Movements:** an organization's three holdings are national. "More holdings" for a large movement means branches
 in states, which is the same refactor as the third step; until then, larger movements already read larger reach
