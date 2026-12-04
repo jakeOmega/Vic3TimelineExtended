@@ -470,8 +470,9 @@ class StorageTest(unittest.TestCase):
                          {f"te_pa_ct_do_{m}" for m in ("write", "copy", "zero", "drop", "hh_save", "hh_load", "hh_copy")})
         self.assertEqual({n for n in names if n.startswith("te_pa_ct_cndo_")},
                          {f"te_pa_ct_cndo_{m}" for m in ("write", "copy", "drop")})
+        # holding requests step 4: an organization's local's (te_pa_lc_values.txt; test_pa_locals.py works its terms)
         self.assertEqual({n for n in names if n.startswith("te_pa_ct_terms_")},
-                         {f"te_pa_ct_terms_{h}" for h in FIRM + ORG})
+                         {f"te_pa_ct_terms_{h}" for h in FIRM + ORG + ("lc",)})
 
     def test_the_step_writes_them_beside_the_ceiling(self):
         step = block(self.strength, "te_pa_strength_step")

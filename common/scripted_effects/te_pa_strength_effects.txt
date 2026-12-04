@@ -473,6 +473,13 @@ te_pa_ct_terms_arm = {
 	te_pa_ct_do_$DO$ = { H = arm T = stage }
 	te_pa_ct_do_$DO$ = { H = arm T = held }
 }
+# An organization's local, loaded on its movement (holding requests step 4, te_pa_lc_effects.txt; te_pa_lc_values.txt):
+# the open body's ceiling before pressure, which every local shares, and the pressure on this local alone
+# (private_actors_config.LC_CEILING_TERMS).
+te_pa_ct_terms_lc = {
+	te_pa_ct_do_$DO$ = { H = lc T = body }
+	te_pa_ct_do_$DO$ = { H = lc T = rivals }
+}
 
 # A concession's, on its slot N (te_pa_cn_strength_step: state scope, the slot loaded) and its Abroad row
 # (te_pa_ab_row_fill: the row's scope, scope:te_pa_ab_row_state the state), te_pa_ct_cn_terms = { DO N }:

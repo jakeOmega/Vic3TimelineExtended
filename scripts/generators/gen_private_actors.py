@@ -5555,6 +5555,7 @@ def render_effects(plan: Plan) -> str:
         render_favor(plan)[1],
         render_ma_host_effects(plan),
         render_org_name_effects(plan),
+        render_lc_effects(plan),
     ])
 
 
@@ -5640,6 +5641,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_org_triggers(plan))
     parts.append(render_org_demand(plan)[1])
     parts.append(render_org_demand_best(plan)[1])
+    parts.append(render_lc_triggers(plan))
     return "\n".join(parts)
 
 
@@ -5909,6 +5911,69 @@ def render_draw_groups_custom(plan: Plan) -> str:
                   "\t\t\t}", "\t\t}", f"\t\tlocalization_key = {key}", "\t}"]
     lines += ["\ttext = {", "\t\tlocalization_key = te_pa_cn_draw_groups_none", "\t}", "}"]
     return _block(lines)
+
+
+def lc_keys(plan: Plan) -> list[str]:
+    """Organizations' locals (the holding requests' step 4, te_pa_lc_effects.txt): the hosted types keyed by type
+    whose archetype holds locals (private_actors_config.LC_ARCHETYPES), each a local's key (te_pa_st_lc_<key>_*), in
+    MA_HOSTED's order. The identity slots' keys are later work."""
+    for arch in cfg.LC_ARCHETYPES:
+        if arch not in cfg.ORG_ARCHETYPE_N:
+            raise ValueError(f"LC_ARCHETYPES names {arch}, which is no archetype (ORG_ARCHETYPE_N)")
+    type_keys = set(ma_type_keys(plan))
+    return [m for m in cfg.MA_HOSTED
+            if m in type_keys and m in cfg.ORG_ARCHETYPE and org_kind(m)[0] in cfg.LC_ARCHETYPES]
+
+
+LC_PREAMBLE = """\
+# ---------------------------------------------------------------------------
+# Organizations' local branches (holding requests step 4; private_actors_config.LC_ARCHETYPES, lc_keys): the keys a
+# local is held under, one a hosted type keyed by type whose archetype holds locals. te_pa_lc_effects.txt calls these.
+# ---------------------------------------------------------------------------
+"""
+
+
+def render_lc_effects(plan: Plan) -> str:
+    """te_pa_gen_lc_do (a movement to its local's key) and te_pa_gen_lc_each (every key), for te_pa_lc_effects.txt."""
+    keys = lc_keys(plan)
+    lines = _comment(
+        "Scope: a political movement, an organization (te_pa_lc_effects.txt). DO = { MV = <its key> } where its type "
+        "holds locals; nothing for any other type.")
+    lines.append("te_pa_gen_lc_do = {")
+    for n, m in enumerate(keys):
+        lines.append(f"\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ is_political_movement_type = {m} }} "
+                     f"$DO$ = {{ MV = {m} }} }}")
+    lines.append("}")
+    lines += [""] + _comment(
+        "Any scope (the state pulse, the teardown, a revolution's winner). DO = { MV = <key> } for every key a local is "
+        "held under.")
+    lines.append("te_pa_gen_lc_each = {")
+    lines += [f"\t$DO$ = {{ MV = {m} }}" for m in keys]
+    lines.append("}")
+    return LC_PREAMBLE + _block(lines)
+
+
+def render_lc_triggers(plan: Plan) -> str:
+    """te_pa_gen_lc_keyed: a movement whose type holds locals."""
+    keys = lc_keys(plan)
+    lines = _comment(
+        "Scope: a political movement. Its type holds locals (private_actors_config.LC_ARCHETYPES, keyed by type).")
+    lines.append("te_pa_gen_lc_keyed = {")
+    if keys:
+        lines += ["\tOR = {", *(f"\t\tis_political_movement_type = {m}" for m in keys), "\t}"]
+    else:
+        lines.append("\talways = no")
+    lines.append("}")
+    lines += [""] + _comment(
+        "Scope: a state. A local of any key here is held by scope:te_pa_lc_by's organization (te_pa_lc_end: the state "
+        "leaves that country's index te_pa_lc_states only when none is).")
+    lines.append("te_pa_gen_lc_held_by = {")
+    if keys:
+        lines += ["\tOR = {", *(f"\t\tvar:te_pa_st_lc_{m}_by ?= scope:te_pa_lc_by" for m in keys), "\t}"]
+    else:
+        lines.append("\talways = no")
+    lines.append("}")
+    return LC_PREAMBLE + _block(lines)
 
 
 def plan_outputs(mod_state, root: Path = ROOT) -> dict[Path, str]:

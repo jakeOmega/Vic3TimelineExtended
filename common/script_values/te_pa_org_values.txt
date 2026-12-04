@@ -743,4 +743,6 @@ te_pa_org_upk_sum = {
 	if = { limit = { has_variable = te_pa_org_upk } add = var:te_pa_org_upk }
 	if = { limit = { has_variable = te_pa_cell_upk } add = var:te_pa_cell_upk }
 	if = { limit = { has_variable = te_pa_arm_upk } add = var:te_pa_arm_upk }
+	# Holding requests step 4: its locals' upkeep, summed at its quarter's walk (te_pa_lc_effects.txt).
+	add = te_pa_v_lc_upk_sum
 }

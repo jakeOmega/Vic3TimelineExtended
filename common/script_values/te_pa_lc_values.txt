@@ -1,0 +1,85 @@
+﻿# Private Actors: organizations' local branches, the numbers (holding requests step 4 and 5,
+# docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 4.6; docs/systems/mod_systems/private_actors.md
+# § Organizations, "Locals"). Effects in te_pa_lc_effects.txt, triggers in te_pa_lc_triggers.txt. Political movement
+# scope, an organization, with the local loaded (te_pa_lc and the strength module's te_pa_lc_* figures), unless a line
+# says otherwise.
+
+# ---------------------------------------------------------------------------
+# How many (§ 4.6): 1 + its movement's support / 5%, at most 6
+# ---------------------------------------------------------------------------
+
+te_pa_lc_max = 6
+te_pa_lc_support_step = 0.05
+# The locals it may hold by its own verb: a Union at 20% support up to five. A request past it is priced, not barred
+# (te_pa_lc_rq_over, the owner's default of soft caps).
+te_pa_lc_cap_value = {
+	value = te_pa_ma_support_value
+	divide = te_pa_lc_support_step
+	floor = yes
+	add = 1
+	max = te_pa_lc_max
+	min = 1
+}
+# Its count of locals, as its quarter's walk last counted them (te_pa_lc_count).
+te_pa_v_lc_n = { value = 0 if = { limit = { has_variable = te_pa_lc_n } value = var:te_pa_lc_n } }
+
+# ---------------------------------------------------------------------------
+# The strength module's holding lc (te_pa_strength_step = { H = lc }, run on each local loaded)
+# ---------------------------------------------------------------------------
+
+te_pa_v_lc = { value = 0 if = { limit = { has_variable = te_pa_lc } value = var:te_pa_lc } }
+# A local's figures are half the open body's (te_pa_lc_price_share), with the span of the firms' several holdings
+# (te_pa_rec_span, 0.5: each of n locals costs x (1 + 0.5 (n - 1))), so the sixth makes each of six cost 3.5 times one
+# alone's half.
+te_pa_lc_price_share = 0.5
+te_pa_lc_span_value = {
+	value = te_pa_v_lc_n
+	subtract = 1
+	min = 0
+	multiply = te_pa_rec_span
+	add = 1
+}
+te_pa_lc_price_value = {
+	value = te_pa_org_price_value
+	multiply = te_pa_lc_price_share
+	multiply = te_pa_lc_span_value
+}
+te_pa_lc_upkeep_value = {
+	value = te_pa_org_upkeep_value
+	multiply = te_pa_lc_price_share
+	multiply = te_pa_lc_span_value
+}
+te_pa_lc_unpaid_quarter = { value = te_pa_org_unpaid_quarter }
+te_pa_lc_in_conn = 0
+# Its ceiling: the open body's before pressure (the same laws; 0 at Underground and Armed, and while banned, so a
+# local is closed and worn down there, as the open body is), less the rivals' pressure on this local alone.
+te_pa_lc_ceiling_value = {
+	value = te_pa_org_ceiling_bare
+	subtract = te_pa_lc_rv_cut
+	min = 0
+}
+# U3's terms (te_pa_ct_terms_lc), which add up to the ceiling.
+te_pa_ct_lc_body_value = { value = te_pa_org_ceiling_bare }
+te_pa_ct_lc_rivals_value = {
+	value = te_pa_lc_rv_cut
+	multiply = -1
+}
+# The rivals' pressure on the loaded local (te_pa_lc_rv, loaded from its state; a firm's strikebreaking at its seat),
+# held as the open body's is: never more than its ceiling before pressure less te_pa_rv_floor, at most te_pa_rv_cap.
+te_pa_lc_rv_v = { value = 0 if = { limit = { has_variable = te_pa_lc_rv } value = var:te_pa_lc_rv } }
+te_pa_lc_rv_reach = {
+	value = te_pa_org_ceiling_bare
+	subtract = te_pa_rv_floor
+	min = 0
+	max = te_pa_rv_cap
+}
+te_pa_lc_rv_cut = {
+	value = te_pa_lc_rv_v
+	max = te_pa_lc_rv_reach
+	min = 0
+}
+# The loaded local's upkeep a quarter, for the walk's sum (the reserve reads it: te_pa_org_upk_sum).
+te_pa_lc_v_upk = { value = 0 if = { limit = { has_variable = te_pa_lc_upk } value = var:te_pa_lc_upk } }
+te_pa_v_lc_upk_sum = { value = 0 if = { limit = { has_variable = te_pa_lc_upk_sum } value = var:te_pa_lc_upk_sum } }
+# Buying's N while the walk runs (te_pa_lc_buy stages it on the organization and removes it after).
+te_pa_lc_v_buy_n = { value = 0 if = { limit = { has_variable = te_pa_lc_buy_n } value = var:te_pa_lc_buy_n } }

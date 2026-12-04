@@ -238,6 +238,8 @@ REF_KINDS = {
     # and the Union's authorship as the state knows it, on the firm and on its row; its campaign money's spender
     # (te_pa_campaign_spend saves the actor that spends, a firm or an organization)
     ("scope", "te_pa_orgv_mv"): "movement",
+    # holding requests step 4: the organization whose locals a walk loads and saves (te_pa_lc_effects.txt)
+    ("scope", "te_pa_lc_mv"): "movement",
     ("scope", "te_pa_orgv_foe"): "movement",
     # the follow-up of 2026-12-04: the organization whose Demand Recognize's and Terms' cost reads (te_pa_osa_hostile_govt)
     ("scope", "te_pa_osa_dmv"): "movement",

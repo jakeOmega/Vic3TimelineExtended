@@ -1,0 +1,16 @@
+﻿# Private Actors: organizations' local branches, the triggers (holding requests step 4 and 5,
+# docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 4.6). Values in te_pa_lc_values.txt, effects in
+# te_pa_lc_effects.txt. MV is a local's key (te_pa_gen_lc_do, te_pa_gen_lc_each: its movement type's key).
+
+# The strength module's secrecy for a local: none is secret (§ 4.6: secret locals are later work).
+te_pa_st_hidden_lc = { always = no }
+
+# State scope. The state holds a local of key MV kept by scope:te_pa_home's organization: in that country's hands still
+# (a state taken by another country is the state pulse's to end, te_pa_lc_state_monthly). The walks and the count read
+# only these.
+te_pa_lc_ours = {
+	exists = this
+	has_variable = te_pa_st_lc_$MV$_str
+	var:te_pa_st_lc_$MV$_by ?= scope:te_pa_home
+	owner ?= scope:te_pa_home
+}

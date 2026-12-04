@@ -137,6 +137,8 @@ te_pa_org_quarter = {
 		te_pa_org_h_quarter = { H = org }
 		te_pa_org_h_quarter = { H = cell }
 		te_pa_org_h_quarter = { H = arm }
+		# Holding requests step 4: its locals' steps, each on its state (te_pa_lc_effects.txt).
+		te_pa_lc_quarter = yes
 		# slice B1 (§ 10.1, § 11.2): a Favored organization of the other side costs it Standing, as a Favored rival
 		# costs a firm (te_pa_orgv_b_effects.txt)
 		te_pa_orgv_favored_rival_quarter = yes
@@ -498,6 +500,8 @@ te_pa_org_buy = {
 			te_pa_strength_buy = { H = org N = $N$ }
 			te_pa_strength_buy = { H = cell N = $N$ }
 			te_pa_strength_buy = { H = arm N = $N$ }
+			# Holding requests step 4: its locals after its three, at the open stages (closed, their ceiling is 0)
+			te_pa_lc_buy = { N = $N$ }
 		}
 	}
 }

@@ -131457,3 +131457,19 @@ te_pa_gen_org_wing_draw = {
 		}
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Organizations' local branches (holding requests step 4; private_actors_config.LC_ARCHETYPES, lc_keys): the keys a
+# local is held under, one a hosted type keyed by type whose archetype holds locals. te_pa_lc_effects.txt calls these.
+# ---------------------------------------------------------------------------
+# Scope: a political movement, an organization (te_pa_lc_effects.txt). DO = { MV = <its key> } where its type
+# holds locals; nothing for any other type.
+te_pa_gen_lc_do = {
+	if = { limit = { is_political_movement_type = movement_labor } $DO$ = { MV = movement_labor } }
+}
+
+# Any scope (the state pulse, the teardown, a revolution's winner). DO = { MV = <key> } for every key a local
+# is held under.
+te_pa_gen_lc_each = {
+	$DO$ = { MV = movement_labor }
+}

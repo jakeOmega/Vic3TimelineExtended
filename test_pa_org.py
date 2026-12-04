@@ -253,7 +253,10 @@ ORG_DEFINING = (ORG_EFFECTS, ORG_TRIGGERS, ORG_VALUES, "common/scripted_effects/
                 "common/script_values/te_pa_org_slot_values.txt")
 READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
          # C: whether a movement of a slot type holds a slot (te_pa_ma_attach's founding limit)
-         "te_pa_org_slot_ok"}
+         "te_pa_org_slot_ok",
+         # holding requests step 4: a local's ceiling, price, upkeep and unpaid loss are the open body's, read by
+         # te_pa_lc_values.txt on the organization while a local is loaded (values: they write nothing)
+         "te_pa_org_ceiling_bare", "te_pa_org_price_value", "te_pa_org_upkeep_value", "te_pa_org_unpaid_quarter"}
 
 
 class GateTest(unittest.TestCase):
