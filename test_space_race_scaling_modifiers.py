@@ -369,7 +369,7 @@ class MachineryGoneTest(unittest.TestCase):
                 if not path.endswith((".txt", ".gui")):
                     continue
                 text = _read(path)
-                for name in self.GONE:
+                for name in (n for n in self.GONE if n in text):  # the regex alone took about 20 s in CI
                     with self.subTest(path=os.path.relpath(path, REPO), name=name):
                         self.assertNotRegex(text, r"\b" + name + r"\b")
 

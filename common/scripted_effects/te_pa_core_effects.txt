@@ -1365,7 +1365,6 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found_upk TO = te_pa_r_found_upk }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found_st TO = te_pa_r_found_st }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_ceil TO = te_pa_r_town_ceil }
-			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_emp TO = te_pa_r_town_emp }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_price TO = te_pa_r_town_price }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_upk TO = te_pa_r_town_upk }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_st TO = te_pa_r_town_st }
@@ -1373,6 +1372,14 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_price TO = te_pa_r_lab_price }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_upk TO = te_pa_r_lab_upk }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_st TO = te_pa_r_lab_st }
+			# U3: each ceiling's terms, te_pa_r_ct_<h>_<t>, for the ceiling's hover; the regulator's 0 while it is secret
+			# (te_pa_strength_effects.txt § Ceiling terms).
+			te_pa_ct_row = { H = cartel }
+			te_pa_ct_row = { H = reg }
+			te_pa_ct_row = { H = press }
+			te_pa_ct_row = { H = found }
+			te_pa_ct_row = { H = town }
+			te_pa_ct_row = { H = lab }
 			# The QoL pass's holding deltas: each holding's trend, the change a year at its last quarter's pace
 			# (te_pa_strength_trend); the regulator's as the state knows it.
 			# Unset on the row until a quarter on this build has measured it, so the card can say "not read yet".

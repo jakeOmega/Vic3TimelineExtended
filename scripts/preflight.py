@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Run what CI runs, before you push.
 
-    .venv/bin/python scripts/preflight.py             # every check of CI's main job
+    .venv/bin/python scripts/preflight.py             # every check of a pull request's CI run
     .venv/bin/python scripts/preflight.py --quick     # all of it but the test suite
+    .venv/bin/python scripts/preflight.py --daily     # the daily tier's tests too, as the daily run does
     .venv/bin/python scripts/preflight.py --changed   # only what your diff can affect
     .venv/bin/python scripts/preflight.py --only audits docs
     .venv/bin/python scripts/preflight.py --jobs 8    # 8 pytest workers and 8 audits at a time
@@ -11,8 +12,13 @@
 This file is the one list of CI's game-independent checks: the workflow
 (`.github/workflows/ci.yml`) runs `preflight.py --ci --only <group>` once per
 group, so a check added to `CHECKS` below runs in CI and here alike, and a
-green preflight means a green main job. (The texture-dimension job is separate:
-it needs `gfx/`.)
+green preflight means a green pull request run. (The texture-dimension job is
+separate: it needs `gfx/`.)
+
+The daily tier (`DAILY_TESTS`) is the slow tests that ordinary pull requests
+rarely break. Without `--daily` one runs only when the branch's diff against
+`--base` touches what it reads, as on a pull request; the daily run and every
+push to `main` run them all.
 
 Checks run with CI's dummy game paths even on a machine with the game, so the
 result here is CI's result; `--real-paths` uses the machine's own. Use the
@@ -30,13 +36,16 @@ Exit code: 0 when every check that ran passed, 1 otherwise.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import fnmatch
 import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import tokenize
 from dataclasses import dataclass, field
@@ -81,6 +90,13 @@ class Ctx:
     """Changed paths under --changed, else None (run everything)."""
     jobs: int | None = None
     """--jobs: pytest workers and audits at a time; None, one per CPU."""
+    daily: bool = False
+    """--daily: run the daily tier's tests too (DAILY_TESTS), as the daily run and a push to main do."""
+    diff: list | None = None
+    """The branch's changed paths against --base, which decide which daily-tier tests a pull request still runs.
+    None: unknown (no merge base), so all of them run."""
+    shard: tuple | None = None
+    """--shard K/N as (K, N): run only the K-th of N parts of the test files (CI's pull request jobs)."""
 
 
 @dataclass
@@ -136,16 +152,20 @@ def matches(path: str, globs) -> bool:
     return any(fnmatch.fnmatch(path, g) for g in globs)
 
 
-def changed_paths(base: str) -> list:
+def changed_paths(base: str, required: bool = True) -> list | None:
     """Paths that differ from the merge base with `base`, committed or not, plus
-    untracked files."""
+    untracked files. With no merge base: SystemExit, or None when not `required`."""
     merge_base = git("merge-base", "HEAD", base).strip()
     if not merge_base:
+        if not required:
+            return None
         raise SystemExit(
             f"--changed: no merge base with {base}. Fetch it (`git fetch origin main`) "
             "or pass --base <ref>."
         )
-    paths = set(git("diff", "--name-only", merge_base).split("\n"))
+    # --no-renames: a renamed file counts under both names, and git reads no file's contents to pair them (CI's
+    # checkout fetches contents on demand).
+    paths = set(git("diff", "--name-only", "--no-renames", merge_base).split("\n"))
     paths |= set(git("ls-files", "--others", "--exclude-standard").split("\n"))
     paths.discard("")
     return sorted(paths)
@@ -153,10 +173,41 @@ def changed_paths(base: str) -> list:
 
 # --------------------------------------------------------------------------- checks
 
+def check_compile_311(ctx: Ctx) -> Result:
+    """A pull request's CI runs Python 3.12 alone, and a push to main and the daily run use 3.11 too: so byte-compile
+    the tracked Python files with python3.11 as well, and 3.12-only syntax fails on the pull request. CI's checks job
+    sets up 3.11 beside its own Python, so there it is required. A machine without python3.11 skips it, and
+    check_py311_fstrings, the commonest case, stands in."""
+    if sys.version_info[:2] == (3, 11):
+        return Result(True, skipped="this Python is 3.11: the compile check already is")
+    py311 = shutil.which("python3.11")
+    if py311 is None:
+        if ctx.ci:
+            return Result(False, "No python3.11 on PATH: the CI job must set up 3.11 beside its own Python.")
+        return Result(True, skipped="no python3.11 here: the py311 f-string scan stands in")
+    # The tracked files that are on disk (CI's sparse checkout leaves gfx/ out), never a local .venv's packages.
+    files = [f for f in git("ls-files", "*.py").split("\n") if f and os.path.isfile(os.path.join(REPO_ROOT, f))]
+    if ctx.changed is not None:
+        files = [f for f in files if f in set(ctx.changed)]
+    if not files:
+        return Result(True, skipped="no Python file changed")
+    # The byte-code goes to a temporary folder (PYTHONPYCACHEPREFIX), not beside the files. Chunked: the list is long.
+    out, ok = [], True
+    with tempfile.TemporaryDirectory(prefix="preflight311-") as cache:
+        ctx311 = dataclasses.replace(ctx, env={**ctx.env, "PYTHONPYCACHEPREFIX": cache})
+        for i in range(0, len(files), 400):
+            res = sh(ctx311, [py311, "-m", "compileall", "-q", *files[i:i + 400]])
+            ok = ok and res.ok
+            out.append(res.output)
+    return Result(ok, "".join(out))
+
+
 def check_py311_fstrings(ctx: Ctx) -> Result:
     """CI also runs Python 3.11, which rejects what 3.12 allows inside an
     f-string's braces (PEP 701): the string's own quote, a backslash, a comment.
-    3.12's compileall can't see it, so scan the tokens."""
+    3.12's compileall can't see it, so scan the tokens. compile311 runs 3.11
+    itself where python3.11 is installed (CI's checks job); this scan is the
+    stand-in on a machine without it."""
     if sys.version_info < (3, 12):
         return Result(True, skipped="this Python is 3.11: compileall already rejects them")
     files = git("ls-files", "*.py").split("\n")
@@ -256,6 +307,144 @@ RELATED_TESTS = {
 }
 
 
+# --------------------------------------------------------------------------- the daily tier
+
+@dataclass(frozen=True)
+class Daily:
+    """A test that a pull request runs only when its diff touches what the test reads. The daily run (cron, on
+    `main`) and every push to `main` run it whatever changed (`--daily`)."""
+    test: str
+    """A test file, a class in it (`test_x.py::Class`), or one test (`test_x.py::Class::test_name`)."""
+    why: str
+    """What it guards, and why an ordinary pull request rarely breaks that."""
+    reads: tuple = ()
+    """Path globs besides the test file itself and the module it is named for (`test_x.py`: any `x.py`)."""
+
+    @property
+    def file(self) -> str:
+        return self.test.split("::", 1)[0]
+
+    def touched_by(self, paths) -> bool:
+        module = self.file[len("test_"):]
+        return any(p == self.file or os.path.basename(p) == module or matches(p, self.reads) for p in paths)
+
+
+# A test belongs here only when it is slow AND ordinary content pull requests rarely break it. Never a test that
+# guards what the engine accepts in silence and content commonly gets wrong (duplicate keys, BOMs, missing loc, scope
+# errors): those are the audits' and the PR run's. When unsure, leave it out. Each entry names what it reads, so the
+# pull request that changes that still runs it.
+DAILY_TESTS: tuple[Daily, ...] = (
+    # Chosen 2026-12-04 from CI's slowest tests (--durations=25 of runs of 2026-12-03/04) and files timed locally a
+    # batch at a time. A range of seconds in CI is over those runs: the runners differ about twofold in speed.
+    Daily("test_econ_growth_sim.py",
+          "The growth sim, a balance tool (#1034), on toy data, its committed dataset and the mod's own numbers: "
+          "TestScenarios and TestSweep load the mod's buildings, production methods, technologies, goods, script "
+          "values and defines (econ_sim_data.load_mod_data). A content pull request that renames or retunes one of "
+          "those can break the tool, never the game, and the daily run reports it. Over 200 s timed locally beside "
+          "other runs; TestCli alone 40 to 51 s in CI.",
+          ("scripts/analysis/econ_*", "common/defines/extra_defines.txt")),
+    Daily("test_pa_org.py::NamesTest::test_no_built_part_lands_on_a_real_organization",
+          "No generated organization name is a real one's: every name part under every culture's adjective against "
+          "the denylist. A naming rule, not an engine one, broken by a new part, culture, religion or denylist "
+          "line. 62 to 111 s in CI.",
+          ("scripts/generators/private_actors_config*", "scripts/generators/gen_private_actors.py",
+           "scripts/generators/data/org_name_denylist.txt", "common/cultures/*.txt", "common/religions/*.txt")),
+    Daily("test_script_argument_audit.py::LiveTreeTests",
+          "script_argument_audit over the whole mod: the same check the audits run on every pull request "
+          "(--strict). 32 to 51 s in CI.",
+          ("script_argument_audit.py",)),
+    Daily("test_culture_merge_census.py::CallsMatchTheirHelpersTest",
+          "script_argument_audit over the whole mod again, read for the culture merge files (the audits run it on "
+          "every pull request), and that the census helpers are called. 31 to 50 s in CI.",
+          ("common/*/te_culture_merge*", "scripts/generators/gen_culture_merge*", "script_argument_audit.py")),
+    Daily("test_culture_merge_entries.py::HelpersTest::test_every_call_matches_its_helper",
+          "As the census one: script_argument_audit for the merge entries' files, and that their helpers are "
+          "called. 31 to 48 s in CI.",
+          ("common/*/te_culture_merge*", "scripts/generators/gen_culture_merge*", "script_argument_audit.py")),
+    Daily("test_loc_root_context_audit.py::RepoTests",
+          "loc_root_context_audit over the whole mod (the audits run it on every pull request), and that its walk "
+          "reaches as far as it did. A one-line status_desc naming a missing key, which only its "
+          "test_every_status_desc_gives_its_keys caught, is script_loc_reference_audit's since 2026-12-04, also on "
+          "every pull request. Its setUpClass took 55 to 78 s in CI.",
+          ("national_info_binding.py", "gui_test_helpers.py", "test_te_system_tab_bodies.py",
+           "scripts/generators/gen_te_systems_window.py")),
+    Daily("test_release_census_inputs.py",
+          "scripts/release/comment_out_census_inputs.py, run on a copy of common/ and events/: only for a release "
+          "cut without the census, which releases since 1.2.0 are not. 39 to 59 s in CI.",
+          ("scripts/release/*",)),
+    Daily("test_journal_map_scales.py",
+          "The Map Room's generated color scales against their generator, at 291,000 points. Only the generator "
+          "and its own files change them. About 85 s in CI before passed subtests stopped making reports, about "
+          "45 s timed locally after.",
+          ("scripts/generators/*journal_map*", "common/*/te_journal_map*",
+           "common/journal_entries/je_global_warming.txt", "common/journal_entries/je_nuclear_program.txt",
+           "common/journal_entries/je_covert_warfare.txt", "common/journal_entries/je_united_nations.txt",
+           "common/journal_entries/je_cultural_hegemony.txt", "common/journal_entries/je_grand_monuments.txt",
+           "common/journal_entries/je_colonial_empire.txt")),
+)
+
+
+def daily_left_out(tests, diff):
+    """What a run without --daily leaves out: (test files, test node ids to --deselect). A daily-tier test whose file is
+    not in `tests` is not run anyway; one the diff touches stays in. `diff` None (unknown) keeps every one."""
+    if diff is None:
+        return [], []
+    files, nodes = [], []
+    for entry in DAILY_TESTS:
+        if entry.file not in tests or entry.touched_by(diff):
+            continue
+        if "::" not in entry.test:
+            files.append(entry.test)
+        else:
+            # --deselect takes a prefix of the node id: a class's ends in "::", or it would take ClassTwo too
+            nodes.append(entry.test + "::" if entry.test.count("::") == 1 else entry.test)
+    return files, nodes
+
+
+# --------------------------------------------------------------------------- the pull request's two test jobs
+
+# Seconds a test file took, for splitting the files between CI's parts in about equal time (--shard). Only the balance
+# rests on these figures, never which tests run: a file not listed counts SHARD_DEFAULT_SECONDS, and a stale figure
+# only makes one part a little longer. Refresh them from a CI log's "slowest 40 files" (--file-durations).
+SHARD_WEIGHTS: dict[str, float] = {
+    # 2026-12-04: estimates on CI's faster runners from --durations and a local timing of these files. The suite's
+    # other files averaged about 4 s there.
+    "test_nation_tab.py": 250.0,
+    "test_journal_map_modes.py": 100.0,
+    "test_econ_growth_sim.py": 100.0,
+    "test_journal_map_scales.py": 45.0,
+    "test_te_rebind_country.py": 45.0,
+    "test_pa_identity_audit.py": 40.0,
+    "test_tax_code_generated.py": 40.0,
+    "test_pa_actor_reach.py": 40.0,
+    "test_demographics_harness.py": 40.0,
+    "test_seabed_allocation.py": 35.0,
+}
+SHARD_DEFAULT_SECONDS = 4.0
+
+
+def shard_files(tests, parts):
+    """The test files in `parts` parts of about equal time: the heaviest first, each to the lightest part so far (ties
+    by name, so files of one family alternate). The same list always splits the same way."""
+    split = [[] for _ in range(parts)]
+    load = [0.0] * parts
+    for test in sorted(tests, key=lambda t: (-SHARD_WEIGHTS.get(t, SHARD_DEFAULT_SECONDS), t)):
+        lightest = load.index(min(load))
+        split[lightest].append(test)
+        load[lightest] += SHARD_WEIGHTS.get(test, SHARD_DEFAULT_SECONDS)
+    return [sorted(part) for part in split]
+
+
+def parse_shard(text):
+    """'K/N' as (K, N), 1 <= K <= N; '' or None as None."""
+    if not text:
+        return None
+    match = re.fullmatch(r"(\d+)/(\d+)", text.strip())
+    if not match or not 1 <= int(match.group(1)) <= int(match.group(2)):
+        raise argparse.ArgumentTypeError(f"--shard takes K/N with 1 <= K <= N, not {text!r}")
+    return int(match.group(1)), int(match.group(2))
+
+
 # pytest's lines that name a failure: its short summary (-rfE) and xdist's word on a worker that died. A failing check
 # shows the last 80 lines of its output, and a long traceback can fill them (an xdist INTERNALERROR on 2026-12-03 hid
 # both FAILED lines), so check_tests repeats these at the end, where the tail always shows them.
@@ -296,12 +485,25 @@ def check_tests(ctx: Ctx) -> Result:
         if not wanted:
             return Result(True, skipped="no test is named for a changed file")
         tests = sorted(wanted)
+    left_files, left_nodes = ([], []) if ctx.daily else daily_left_out(tests, ctx.diff)
+    tests = [t for t in tests if t not in left_files]
+    if not tests:
+        return Result(True, skipped="only daily-tier tests are named for a changed file (run them with --daily)")
+    if ctx.shard:
+        part, parts = ctx.shard
+        tests = shard_files(tests, parts)[part - 1]
+        if not tests:
+            return Result(True, skipped=f"part {part} of {parts} has no test file")
     # --dist loadfile runs each file whole on one worker, as unittest does;
     # under loadscope a file's classes are split and tearDownModule runs early.
     workers = str(ctx.jobs) if ctx.jobs else "auto"
     argv = [PY, "-m", "pytest", "-n", workers, "--dist", "loadfile", "-p", "no:cacheprovider", "-q", "-rfE"]
+    argv += [f"--deselect={node}" for node in left_nodes]
     if ctx.ci:
-        argv.append("--durations=25")
+        argv += ["--durations=25", "--file-durations=40"]
+    if left_files or left_nodes:
+        print(f"The daily tier: {len(left_files)} file(s) and {len(left_nodes)} test(s) left out, none touched by "
+              f"this diff (--daily runs them).", flush=True)
     result = sh(ctx, argv + tests)
     if not result.ok and isinstance(result.output, str):
         result.output = failures_last(result.output)
@@ -361,6 +563,9 @@ CHECKS: tuple[Check, ...] = (
     # --- python ---------------------------------------------------------------
     Check("compile", "python", "Byte-compile every Python file",
           command(PY, "-m", "compileall", "-q", "."), PYTHON),
+    Check("compile311", "python", "Byte-compile every Python file with Python 3.11 too",
+          check_compile_311, PYTHON,
+          fix="Rewrite what 3.11 rejects (the error names the file and line), or install python3.11 to see it."),
     Check("py311", "python", "No f-string syntax Python 3.11 rejects",
           check_py311_fstrings, PYTHON,
           fix="Lift the quoted or backslashed part out of the braces into a variable."),
@@ -462,9 +667,17 @@ def main(argv=None) -> int:
     parser.add_argument("--skip", nargs="+", default=[], metavar="NAME",
                         help="Leave out these groups or check ids.")
     parser.add_argument("--quick", action="store_true", help="Leave out the test suite.")
+    parser.add_argument("--daily", action="store_true",
+                        help="Run the daily tier's tests too (DAILY_TESTS), as the daily run and a push to main do. "
+                             "Without it a daily-tier test runs only when the diff against --base touches what it "
+                             "reads, as on a pull request.")
     parser.add_argument("--changed", action="store_true",
                         help="Run only what the diff against --base can affect.")
-    parser.add_argument("--base", default="origin/main", help="Ref --changed compares with.")
+    parser.add_argument("--shard", type=parse_shard, default=None, metavar="K/N",
+                        help="Run only part K of N of the test files, split in about equal time (CI runs a pull "
+                             "request's tests as 1/2 and 2/2).")
+    parser.add_argument("--base", default="origin/main",
+                        help="Ref the branch's diff is taken against, for --changed and the daily tier.")
     parser.add_argument("--ci", action="store_true",
                         help="CI mode: stream each check's output, and run organize_loc's writer.")
     parser.add_argument("--real-paths", action="store_true",
@@ -491,11 +704,17 @@ def main(argv=None) -> int:
     if changed is not None and not changed:
         print(f"Nothing differs from {args.base}; nothing to check.")
         return 0
-    ctx = Ctx(env=run_audits.child_env(args.real_paths), ci=args.ci, changed=changed, jobs=args.jobs)
+    ctx = Ctx(env=run_audits.child_env(args.real_paths), ci=args.ci, changed=changed, jobs=args.jobs,
+              daily=args.daily, shard=args.shard)
     checks = select(args, changed)
     if not checks:
         print("No check applies to this selection.")
         return 0
+    if not args.daily and any(c.id == "tests" for c in checks):
+        ctx.diff = changed if changed is not None else changed_paths(args.base, required=False)
+        if ctx.diff is None:
+            print(f"No merge base with {args.base}, so the daily tier runs too (fetch it, or pass --base <ref>).",
+                  flush=True)
 
     failed = []
     started = time.monotonic()

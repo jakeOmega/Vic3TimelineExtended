@@ -250,6 +250,11 @@ def render_slot_values(n: int) -> list[str]:
             "\tadd = 1",
             f"\tmultiply = {var(n, 'capacity_base')}",
             "}",
+            "# What its tenders add (the owner, 2026-12-04: \"make clear how much tenders",
+            "# increase propellant\"; the hovers of its Propellant gauge): km/s, the pace's",
+            "# x the tenders' share, and the same as a percentage of the pace's.",
+            f"{var(n, 'dv_tender_add')} = {{ value = {var(n, 'tender_share')} multiply = {var(n, 'capacity_base')} }}",
+            f"{var(n, 'dv_tender_pct')} = {{ value = {var(n, 'tender_share')} multiply = 100 }}",
             "# Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'",
             "# share); tenders alone, theirs.",
             f"{var(n, 'endurance')} = {{",
@@ -345,6 +350,7 @@ def render_values() -> str:
            "#   sr_fl_<n>_strength, _strength_full          their sums",
            "#   sr_fl_<n>_pace                              its drive, +1 for rapid response alone",
            "#   sr_fl_<n>_dv_capacity, _endurance           propellant (km/s) and supply (months) full",
+           "#   sr_fl_<n>_dv_tender_add, _dv_tender_pct     the propellant its tenders add: km/s, and %",
            "#   sr_fl_<n>_marine_capacity                   battalions its carriers hold",
            "#   sr_fl_<n>_fire_fleets, _fire_defences       its fire, before quality",
            "#   sr_fl_<n>_leg_quarters_<loc>, _leg_dv_<loc> the leg from where it is, at its pace (quarters: ticks)",
@@ -3008,6 +3014,9 @@ def _fleet_blocks(n: int) -> list[str]:
         else:
             out += _override(f"fl_{name}", figure)
         out += _override(f"fl_{name}_frac", _frac(f"sr_disp_fl_{n}_{name}_frac"))
+    # The Propellant gauge's hover: the rule, then what this fleet's tenders add
+    # (the owner, 2026-12-04).
+    out += _override("fl_dv_tt", f'tooltip = "je_space_race_widget_fl_{n}_dv_tt"')
     out += _override("fl_orders_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}", 1)}]"')
     # The destination button opens the slot's destination popup (UI pass
     # design § 4; te_popup sr_dest_<n>). It greys on sr_fleet_pick_sgui's

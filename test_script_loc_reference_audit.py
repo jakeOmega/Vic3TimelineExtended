@@ -61,6 +61,24 @@ class ReferenceTests(unittest.TestCase):
         # 1.14's header fields are gone from 1.15, and from the catalog.
         self.assertNotIn("custom_completion_header", LOC_REFERENCE_FIELDS)
 
+    def test_a_one_line_status_desc_is_a_reference_and_the_block_form_its_descs(self):
+        text = (
+            "je_x = {\n"
+            "\tstatus_desc = je_x_status_idle\n"
+            "}\n"
+            "je_y = {\n"
+            "\tstatus_desc = {\n"
+            "\t\tfirst_valid = {\n"
+            "\t\t\ttriggered_desc = { trigger = { always = yes } desc = je_y_status_a }\n"
+            "\t\t}\n"
+            "\t}\n"
+            "}\n"
+        )
+        self.assertEqual(_refs(text), [
+            (2, "status_desc", "je_x_status_idle"),
+            (7, "desc", "je_y_status_a"),
+        ])
+
     def test_unquoted_and_dotted_keys(self):
         self.assertEqual(
             _refs("e = { title = te_x.1.t flavor = te_x.1.f }\n"),
@@ -137,6 +155,20 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(by_key["WAIVED_KEY"].exemption, {"date": "2026-09-25", "tag": "", "rationale": "test"})
         self.assertEqual(result.files_audited, 2)
         self.assertEqual(result.references_checked, 4)
+
+    def test_a_one_line_status_desc_naming_no_key_is_flagged(self):
+        """loc_coverage and loc_root_context both pass this form, so this is its only guard."""
+        with tempfile.TemporaryDirectory() as root:
+            _write(root, "common/journal_entries/je.txt", (
+                "je_gone = {\n\tstatus_desc = je_gone_status\n}\n"
+                "je_here = {\n\tstatus_desc = je_here_status\n}\n"
+                "je_block = {\n\tstatus_desc = {\n"
+                "\t\tfirst_valid = { triggered_desc = { desc = je_here_status } }\n\t}\n}\n"
+            ))
+            result = audit({"je_here_status"}.__contains__, mod_path=root)
+        self.assertEqual([(f.line, f.field, f.key) for f in result.flags],
+                         [(2, "status_desc", "je_gone_status")])
+        self.assertEqual(result.references_checked, 3)
 
     def test_render_smoke(self):
         with tempfile.TemporaryDirectory() as root:

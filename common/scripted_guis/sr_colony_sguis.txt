@@ -537,14 +537,16 @@ sr_colony_module_queue_up_sgui = {
 }
 
 # Dismantling (owner, 2026-10-31), on a colony's page: scope:op (a module's
-# code, as sr_colony_module_sgui's) starts one level of that module at the world
-# (scope:site) coming down, over sr_mod_dismantle_months; on the module already
-# coming down there, it stops. One at a time a world. Losing the world or its
+# code, as sr_colony_module_sgui's) starts scope:amt levels of that module at the
+# world (scope:site) coming down, together, over sr_mod_dismantle_months; on the
+# module already coming down there, it stops. One type at a time a world. Losing the world or its
 # occupation ends the order; a blockade holds it. A founding specialization
 # keeps its first level, and a Habitat stays while its people need its room.
 sr_colony_dismantle_sgui = {
 	scope = country
-	saved_scopes = { site op }
+	# scope:amt, the levels a click asks: 1, 10 with Shift, 100 with Ctrl
+	# (gen_solar_sites.MD_STEPS; the owner, 2026-12-04).
+	saved_scopes = { site op amt }
 
 	is_shown = {
 		has_journal_entry = je_space_race_solar_colonization

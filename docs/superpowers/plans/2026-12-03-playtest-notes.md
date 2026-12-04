@@ -563,16 +563,23 @@ Protected Speech…"), not the firm's own terms in figures. The terms are comput
 
 **Change** (display, M), on Standing's pattern (`te_pa_page_term`, its terms `te_pa_r_sn_<term>`):
 
-- [ ] The strength step writes each ceiling term on the firm (`te_pa_ct_<h>_<term>`: base, posture, each law term,
+- [x] The strength step writes each ceiling term on the firm (`te_pa_ct_<h>_<term>`: base, posture, each law term,
       employment, rivals' pressure, the regulated-utilities cap), and `te_pa_row_sync` copies them
       (`te_pa_r_ct_<h>_<term>`); a concession's slot terms reach its Abroad row (`te_pa_ab_ct_<term>`); an
       organization's three holdings likewise.
-- [ ] Each ceiling hover becomes a signed list, "Base 40 / Favored +20 / Protected Speech +20 / Rivals' pressure −12 /
+- [x] Each ceiling hover becomes a signed list, "Base 40 / Favored +20 / Protected Speech +20 / Rivals' pressure −12 /
       Ceiling 68", a line a term that isn't 0, then a one-line rule for the terms in words.
-- [ ] A test holds the terms' sum to the ceiling for each holding (the strength values' arithmetic, in Python).
+- [x] A test holds the terms' sum to the ceiling for each holding (the strength values' arithmetic, in Python).
 
 Secrecy: a secret regulator's terms read 0 on the row, as its ceiling does.
 **Guide:** below its level of detail.
+
+*Done:* every holding's ceiling is now built from its terms (`te_pa_ct_<h>_<t>_value`, summed in `te_pa_ct_<h>_raw`),
+so the hover's figures and the ceiling cannot part; what the 0-100 bounds, an organization's stage and rivals'
+pressure take are terms too (`held`, `stage`, `rivals`). One term a law, so a line names the law in force. All terms
+are stored for every firm, not only the page's: about 35 copies a firm's row, 28 an organization's, 5 an Abroad row.
+The sentence after the list is there only where a term needs one (a cap, a divisor), not a rule for every holding.
+A new term is four lines (§ Strength, "The terms").
 
 ## U4. The country's concessions abroad can't be collapsed
 

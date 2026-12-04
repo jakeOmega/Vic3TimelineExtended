@@ -224,8 +224,9 @@ class HoldingsTest(unittest.TestCase):
         # test_private_actors_basis.py's), and the basis is read before the step.
         abroad = parse("common/script_values/te_pa_abroad_values.txt")
         self.assertNotIn("te_pa_ceiling_cn_legal", abroad)
-        self.assertIn("add = te_pa_cn_legal_value",
-                      block(read("common/script_values/te_pa_abroad_values.txt"), "te_pa_cn_ceiling_value"))
+        # (U3: one of the ceiling's terms, summed in te_pa_ct_cn_raw; test_private_actors_ceiling_terms.py)
+        self.assertIn("add = te_pa_ct_cn_legal_value",
+                      block(read("common/script_values/te_pa_abroad_values.txt"), "te_pa_ct_cn_raw"))
         self.assertLess(slot.index("te_pa_cn_basis_read = { N = $N$ }"), slot.index("te_pa_cn_strength_step = { N = $N$ }"))
 
     def test_the_step_writes_the_four_figures(self):
@@ -438,8 +439,12 @@ class BuyingTest(unittest.TestCase):
         # Issue #2160: the ceiling is the bare one less its rivals' pressure (test_private_actors_rivals.py).
         trust = parse("common/script_values/te_pa_trust_values.txt")
         self.assertEqual(list(items(trust["te_pa_cartel_ceiling_value"][1]))[0], ("value", "te_pa_cartel_ceiling_bare"))
+        # U3: the bare ceiling is its terms' sum (test_private_actors_ceiling_terms.py), the first Market Power × 100.
         ceiling = list(items(trust["te_pa_cartel_ceiling_bare"][1]))
-        self.assertEqual(ceiling[:2], [("value", "te_pa_v_power"), ("multiply", "100")])
+        self.assertEqual(ceiling[0], ("value", "te_pa_ct_cartel_raw"))
+        self.assertEqual(list(items(trust["te_pa_ct_cartel_raw"][1]))[0], ("value", "te_pa_ct_cartel_power_value"))
+        power_term = list(items(trust["te_pa_ct_cartel_power_value"][1]))
+        self.assertEqual(power_term[:2], [("value", "te_pa_v_power"), ("multiply", "100")])
         power = list(items(parse("common/script_values/te_pa_core_values.txt")["te_pa_v_power"][1]))
         self.assertEqual(power[0], ("value", "te_pa_v_share"))
         # A chartered cartel stays permanent: never below its starting strength.
