@@ -107055,6 +107055,7 @@ te_pa_gen_ma_type_do = {
 	else_if = { limit = { is_political_movement_type = movement_transhumanist } $DO$ = { MV = movement_transhumanist } }
 	else_if = { limit = { is_political_movement_type = movement_utilitarian } $DO$ = { MV = movement_utilitarian } }
 	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } $DO$ = { MV = movement_yugoslav_national } }
+	else_if = { limit = { is_political_movement_type = movement_technocratic } $DO$ = { MV = movement_technocratic } }
 	else_if = {
 		limit = { te_pa_gen_ma_slot_type = yes }
 		if = { limit = { var:te_pa_org_slot ?= 1 } $DO$ = { MV = i1 } }
@@ -107106,6 +107107,7 @@ te_pa_gen_ma_each_type = {
 	$DO$ = { MV = movement_transhumanist }
 	$DO$ = { MV = movement_utilitarian }
 	$DO$ = { MV = movement_yugoslav_national }
+	$DO$ = { MV = movement_technocratic }
 	$DO$ = { MV = i1 }
 	$DO$ = { MV = i2 }
 	$DO$ = { MV = i3 }
