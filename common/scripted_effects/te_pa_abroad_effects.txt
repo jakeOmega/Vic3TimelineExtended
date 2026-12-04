@@ -54,7 +54,7 @@
 #   term), te_pa_cn_top (the strongest), te_pa_cn_press (Security of Its Assets Abroad's pressure), te_pa_cn_worst
 #   (the state of the most troubled), te_pa_cn_worst_n (its slot), te_pa_cn_worst_trouble, te_pa_cn_rivals (rivalries)
 #   and the list te_pa_cn_rival_firms (te_pa_rival_firm reads it), te_pa_cn_again (no new look before this month),
-#   te_pa_cn_based_n (those on a legal basis: the cap of two counts these, te_pa_v_cn_based_n).
+#   te_pa_cn_based_n (those on a legal basis: the cap by size counts these, te_pa_v_cn_based_n).
 #   Its ask (second pass § 6.5, the Concessions track's C2; the petition for investment rights reads it): te_pa_cn_ask
 #   the state, te_pa_cn_ask_host its owner then. First the strongest of its own concessions whose basis has ended, in a
 #   host that could grant one, written by its quarter (te_pa_cn_held_ask_write) with te_pa_cn_ask_held 1, which its
@@ -262,7 +262,7 @@ te_pa_cn_open = {
 		set_variable = { name = te_pa_cn_log_size value = scope:te_pa_cn_firm.var:te_pa_cn_open_paid }
 		te_pa_cn_log_both = { N = 2 VERB = 120 KNOWN = 1 }
 	}
-	# It opens on a basis (the search's pick, or a pledge kept): one more toward the cap of two. A firm whose quarter
+	# It opens on a basis (the search's pick, or a pledge kept): one more toward the cap by size. A firm whose quarter
 	# has not tallied them yet starts from every concession it holds (te_pa_v_cn_based_n).
 	if = {
 		limit = { var:te_pa_cn_basis_now > 0 }
@@ -964,16 +964,17 @@ te_pa_cn_basis_read = {
 
 # State scope, the slot loaded (scope:te_pa_cn_firm, scope:te_pa_cn_state). Its firm's tallies for the quarter. A slot
 # kept quietly (te_pa_cn_is_quiet) counts only in the firm's own reckoning: te_pa_cn_n (its quarter's walk, its clear
-# at a disband) and te_pa_cn_based_n (its cap of two, where it stands on a basis), its yield and its upkeep's count; not in what its home sees on the firm's row
-# (te_pa_cn_shown_n, the strongest, the most troubled) nor in what its turn answers (the most troubled, the goal's
-# pressure), so nothing at home names it and the firm takes no routine answer for it.
+# at a disband) and te_pa_cn_based_n (its cap by size, where it stands on a basis), its yield and its upkeep's count;
+# not in what its home sees on the firm's row (te_pa_cn_shown_n, the strongest, the most troubled) nor in what its turn
+# answers (the most troubled, the goal's pressure), so nothing at home names it and the firm takes no routine answer
+# for it.
 te_pa_cn_tally = {
 	save_scope_as = te_pa_cn_tally_state
 	set_variable = { name = te_pa_cn_tally_press value = te_pa_cn_press_value }
 	set_variable = { name = te_pa_cn_tally_yield value = { value = var:te_pa_c$N$_str divide = te_pa_cn_max } }
 	scope:te_pa_cn_firm = {
 		change_variable = { name = te_pa_cn_n add = 1 }
-		# The cap of two counts those on a legal basis this quarter alone (te_pa_v_cn_based_n): one whose basis has ended
+		# The cap by size counts those on a legal basis this quarter alone (te_pa_v_cn_based_n): one whose basis has ended
 		# pays and buys nothing and wears down, so it keeps its firm from no new site and no petition for rights.
 		if = {
 			limit = { scope:te_pa_cn_tally_state = { te_pa_cn_has_basis = { N = $N$ } } }
@@ -1189,10 +1190,10 @@ te_pa_cn_host_add = {
 # none: its home took back what it built when it ordered it out (te_pa_pr_take_back), and an add now would have no
 # source the home could see (§ 12.2 rule 1). Nor one with no legal basis this quarter (te_pa_cn_w_basis, read before
 # it): what the basis licensed goes with it (plan P8), and a concession wearing down builds its home no presence.
-# Issue #2171, the engine's bounds (0 to 10,000; te_pa_abroad_values.txt): each add is held to the room the country's
-# tier in the region leaves below 10,000 (te_pa_cn_inv_hold: none at Hegemonic), and what of it reached its home is
-# kept apart as the take-back's tally, faded at the engine's rate before each add (te_pa_cn_inv_fade). The total added
-# (te_pa_c<N>_inv, the cap's and the Abroad row's figure) counts what was added, to the protector too.
+# Issue #2171, the engine's bounds (0 to 10,000; te_pa_abroad_values.txt): each add is held to its share of the room
+# the country's tier in the region leaves below 10,000 (te_pa_cn_inv_hold: none at Hegemonic), and what of it reached
+# its home is kept apart as the take-back's tally, faded at the engine's rate before each add (te_pa_cn_inv_fade). The
+# total added (te_pa_c<N>_inv, the cap's and the Abroad row's figure) counts what was added, to the protector too.
 te_pa_cn_involve = {
 	set_variable = { name = te_pa_cn_w_add value = te_pa_cn_inv_quarter_value }
 	if = {
@@ -1249,13 +1250,14 @@ te_pa_cn_involve = {
 }
 
 # State scope, the slot loaded (scope:te_pa_cn_region its region, scope:te_pa_inv_to the country the add goes to;
-# issue #2171). The quarter's add (te_pa_cn_w_add) is held to the room that country's tier there leaves below the
-# engine's 10,000 (te_pa_inv_room: 0 at Hegemonic, 1,000 at Pervasive), and fix_inv_add reads the first add made at
-# Pervasive or above.
+# issue #2171). The quarter's add (te_pa_cn_w_add) is held to its share of the room that country's tier there leaves
+# below the engine's 10,000 (te_pa_inv_room: 0 at Hegemonic, 1,000 at Pervasive; te_pa_inv_room_share_at: over the
+# region's concession slots that add to that country, so a home's many concessions in one region pass 10,000 neither
+# in one quarter's walk nor in one week), and fix_inv_add reads the first add made at Pervasive or above.
 te_pa_cn_inv_hold = {
 	scope:te_pa_cn_region = { save_scope_as = te_pa_inv_region }
 	set_variable = { name = te_pa_inv_ask value = var:te_pa_cn_w_add }
-	set_variable = { name = te_pa_cn_w_add value = { value = var:te_pa_cn_w_add max = te_pa_inv_room_at } }
+	set_variable = { name = te_pa_cn_w_add value = { value = var:te_pa_cn_w_add max = te_pa_inv_room_share_at } }
 	te_pa_debug_fix_inv_add = { ADD = te_pa_cn_w_add }
 	remove_variable = te_pa_inv_ask
 }

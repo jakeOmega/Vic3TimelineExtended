@@ -894,3 +894,15 @@ te_pa_page_ma_funds_read = {
 		value = 1
 	}
 }
+
+# Container scope, a firm's row (P4 of the play-test notes of 2026-12-04): its size as a share of the world's GDP, 0 to
+# 1, for the concessions card's limit line (te_pa_det_cn_cap_tt). te_pa_r_size is its te_pa_size, 1836 pounds of
+# profit a year, smoothed, copied at the row's sync with its cap (te_pa_r_cn_cap).
+te_pa_page_cn_size_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_size }
+		value = var:te_pa_r_size
+		divide = gm_world_gdp_1836
+	}
+}

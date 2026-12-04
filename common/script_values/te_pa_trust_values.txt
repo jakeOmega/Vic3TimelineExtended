@@ -1011,3 +1011,10 @@ te_pa_ch_fv_unpaid_value = {
 		add = 1
 	}
 }
+
+# P4 of the play-test notes of 2026-12-04 (te_pa_trust_triggers.txt § Diversifying; first guesses): a firm diversifies
+# when its size allows this many concessions or more (500 times its profit's share of the world's GDP, rounded up:
+# 2 from 0.2% of it).
+te_pa_dv_cap_min = 2
+# A holding within this many points of its ceiling has nothing left to buy (te_pa_dv_full_h).
+te_pa_dv_full_slack = 1

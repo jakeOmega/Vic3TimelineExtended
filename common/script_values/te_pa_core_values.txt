@@ -1196,3 +1196,68 @@ te_pa_row_holdings_count = {
 	if = { limit = { has_variable = te_pa_r_found var:te_pa_r_found > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_cn_n var:te_pa_r_cn_n > 0 } add = 1 }
 }
+
+# ---------------------------------------------------------------------------
+# Size (the play-test notes of 2026-12-04, P4: "Giant firms hold too few holdings"; the owner's rulings on the
+# holding-requests spec, docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md § 9, decisions 8 and 9)
+# ---------------------------------------------------------------------------
+# A firm's size is its profit as a share of the world's GDP. The owner, 2026-12-04: "companies incomes span orders of
+# magnitude over the course of a game. I'd lean towards income normalized by global GDP, as some other systems do
+# (grand monument grandeur, for example)". The profit is the engine's company profit, which the company panel says is
+# "due to company HQs" (vanilla's COMPANY_TREND_PROFIT_TOOLTIP lists each headquarters' balance): its headquarters'
+# weekly_profit and each regional headquarters', times 52. It is read at the firm's turn, where the turn has found its
+# headquarters (scope:te_pa_hq, te_pa_read_power), so it walks nothing new: one building and the company's own few
+# regional headquarters. The world's GDP is the system's yearly cache (te_pa_world_factor over gm_world_gdp_1836, the
+# Grand Monuments constant), so te_pa_size is kept in 1836 pounds: profit a year over the world factor, and its share
+# of the world's GDP is te_pa_size over gm_world_gdp_1836. Read against the owner's saves (2026-12-04): the East India
+# Company's profit in July 1836 is about £1.2 million a year (0.3% of the world's GDP); SAP's in March 2020 is £4.33
+# billion a year at a world factor of 178 (6.0%), the owner's "~4.3 billion".
+#
+# Smoothed: each reading moves te_pa_size a third of the way from where it stood (te_pa_size_weight), so one bad year
+# lowers it by a third of the fall, and a reading of a loss counts as 0. The concession cap reads it
+# (te_pa_cn_max_firm, te_pa_abroad_values.txt); a firm over a cap that fell keeps what it holds and only opens no more.
+# A firm with no headquarters found takes no reading and keeps its size.
+
+# The share of a new reading in the smoothed size.
+te_pa_size_weight = 0.33
+
+# Company scope, the turn (scope:te_pa_hq its headquarters, which te_pa_size_read requires). Its profit a year at this
+# week's rate, in today's pounds: its headquarters' weekly_profit and each regional headquarters' (the headquarters
+# itself left out, in case the engine lists it among them), times 52, at least 0.
+te_pa_profit_year_now = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		scope:te_pa_hq = { add = weekly_profit }
+		every_scope_regional_hqs = {
+			limit = { NOT = { this = scope:te_pa_hq } }
+			add = weekly_profit
+		}
+	}
+	multiply = te_pa_weeks_a_year
+	min = 0
+}
+
+# Company scope, the turn. That profit in 1836 pounds (over the world factor, at least 0.5: te_pa_world_factor_value).
+te_pa_size_now = {
+	value = te_pa_profit_year_now
+	divide = te_pa_world_factor_value
+}
+
+# Company scope, the turn. The smoothed size after this reading: the reading itself the first time.
+te_pa_size_after = {
+	value = te_pa_size_now
+	if = {
+		limit = { has_variable = te_pa_size }
+		multiply = te_pa_size_weight
+		add = {
+			value = 1
+			subtract = te_pa_size_weight
+			multiply = var:te_pa_size
+		}
+	}
+	min = 0
+}
+
+# Company scope. Its size (1836 pounds of profit a year, smoothed), 0 before its first reading.
+te_pa_v_size = { value = 0 if = { limit = { has_variable = te_pa_size } value = var:te_pa_size } }

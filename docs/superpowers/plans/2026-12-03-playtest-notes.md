@@ -400,7 +400,8 @@ hidden: the firm's ask is stored (`te_pa_cn_ask`, `te_pa_cn_ask_host`) but shown
 **What exists.** Invest Here (pa4) is the one request tied to a place: from a state's card, a firm's concession-family
 pull on its type in that state for ten years (`private_actors.md` § The State Card, "Invest Here"; § Favor). Each
 home holding is one variable on the firm (`te_pa_press`, `te_pa_found_state`, `te_pa_town_state`,
-`te_pa_lab_state`), and a firm holds at most two concessions (P4).
+`te_pa_lab_state`), and a firm holds at most two concessions (P4; note of 2026-12-04: since P4's first step the cap
+grows with the firm's profit, `private_actors.md` § Abroad, "Size and the cap").
 
 **Package: a design spec** (`docs/superpowers/specs/2026-12-04-pa-holding-requests-design.md`), for the owner to approve,
 covering:
@@ -444,12 +445,16 @@ it recommends shipping the requests first on today's storage (its § 5). Its § 
 
 **Change, in order of cost; § Decisions, P-d, sets how far to go:**
 
-- [ ] **The concession cap by size**: `te_pa_cn_max_firm` becomes a script value, 2 plus a step for each band of the
+- [x] **The concession cap by size** (built by `pa-giants`, 2026-12-04, to the owner's ruling: ceil(500 × profit ÷ world
+      GDP), at least 1, the wait a year above a cap of 2; `private_actors.md` § Abroad, "Size and the cap"):
+      `te_pa_cn_max_firm` becomes a script value, 2 plus a step for each band of the
       firm's weight in the economy (`te_pa_funds_level_share`, or its owned levels), up to a ceiling (6 as a first
       guess); and the wait shortens for a firm at its Funds cap. Concessions live on the host's states (two slots a
       state), so only the firm's count and the walk's bound change; the card and the Abroad rows already list any
       number. Check the walk's cost on a large country (`te_pa_cn_site_weigh` runs a site a candidate).
-- [ ] **Rich firms diversify**: a firm at its Funds cap whose goal's list found nothing to do takes one opportunistic
+- [x] **Rich firms diversify** (built by `pa-giants`, 2026-12-04: a firm whose size allows two concessions or more and
+      whose holdings paid in Funds are all full, at each verb's own price; no seat-share gate on the town; and a
+      concession under its cap for any goal; `private_actors.md` § Abroad, "Diversifying"): a firm at its Funds cap whose goal's list found nothing to do takes one opportunistic
       holding verb outside its goal (found a laboratory, endow a foundation, found a mild company town where it
       employs a large share of its seat), in that order, at its usual price.
 - [ ] **Several towns, foundations and laboratories a firm** (the owner's choice; L): move each home holding from
@@ -462,7 +467,8 @@ it recommends shipping the requests first on today's storage (its § 5). Its § 
 in states, which is the same refactor as the third step; until then, larger movements already read larger reach
 (strength ÷ 50) on the holdings they have.
 
-**Guide:** `03-economy.md` § Concessions abroad states the cap of two; update it.
+**Guide:** `03-economy.md` § Concessions abroad states the cap of two; update it. (It stated only two a state, not a
+firm's cap; `pa-giants` added the cap by size and diversifying there.)
 
 ## P5. Technology gates for the violent actions and their counters
 
