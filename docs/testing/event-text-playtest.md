@@ -236,3 +236,10 @@ The script bugs the batches reported were fixed after the texts. These rows are 
 | Several colonies at once | Two colonies on different worlds break away in one month | "Our Colonies Declare Themselves Free", the count as a number and the first world's name |
 | The overrun garrison | One colony held by force whose marines run out | `.d_overrun`, and the hover's battalions as a number with one decimal |
 
+
+## A player's subject asks first (`decolonization_events.405`, `.406`, 2026-12-04)
+
+| Check | How | Expected |
+|---|---|---|
+| The several-voices flavor | Let an AI subject's colony declare (`.406`; the console's `event` skips the scopes) | A heading line, then three quoted remarks, each on its own paragraph, naming the subject, the territory and us |
+| The three request descriptions | `.405` from each of the subject's buttons | One territory, all N of them (a number, not `0`), or a Round Table; the document flavor names both governments |

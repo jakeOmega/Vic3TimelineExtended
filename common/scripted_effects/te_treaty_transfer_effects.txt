@@ -28,7 +28,8 @@
 # ============================================================================
 
 # Any scope. $GIVER$ cedes $STATE$ (which it owns) to $TAKER$.
-# Callers: irredentism.2.b, un_court_comply.
+# Callers: irredentism.2.b, irredentism.14.a (an overlord allowing its
+# subject's cession: GIVER is the subject), un_court_comply.
 te_cede_state_by_treaty = {
 	show_as_tooltip = {
 		$STATE$ = { set_state_owner = $TAKER$ }

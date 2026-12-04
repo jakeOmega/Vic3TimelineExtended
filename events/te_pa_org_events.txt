@@ -519,6 +519,11 @@ te_pa_org.5 = {
 				trigger = { scope:te_pa_org_ev_mv ?= { var:te_pa_org_pt_ask ?= 2 } }
 				desc = te_pa_org.5.d_recog
 			}
+			# Terms with a Demand the grant would pledge (te_pa_org_tk_set's reading), its law named as the talks name it
+			triggered_desc = {
+				trigger = { scope:te_pa_org_ev_mv ?= { te_pa_org_talks_ask_demand > 0 } }
+				desc = te_pa_org.5.d_terms_law
+			}
 			triggered_desc = {
 				desc = te_pa_org.5.d_terms
 			}

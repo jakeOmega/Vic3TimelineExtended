@@ -75,6 +75,9 @@ class OrgvEval(Eval):
                 ok = bool(self.env.get(f"{key}." + ".".join(inner), False))
             elif key == "owner" and isinstance(v, (dict, list)):
                 ok = all(bool(self.env[f"owner.{k}" if x == "yes" else f"owner.{k}:{x}"]) for k, _o, x in items(v))
+            elif key.startswith("te_pa_gen_") and isinstance(v, (dict, list)):
+                # a generated trigger called with its arguments (te_pa_gen_od_open = { VAR = te_pa_org_demand })
+                ok = bool(self.env[key])
             else:
                 ok = super().holds({key: (op, v)})
             if not ok:
@@ -221,10 +224,13 @@ def goal_env(**kw) -> dict:
     r = {"desired": True, "activism": 0.4, "recog": False, "banned": False, "gov": False, "floored": "org", "org": 20,
          "org_ceil": 50, "cell": 0, "cell_ceil": 0, "posture": 0, "case": False, "convict": None, "immune": None,
          "sweep": None, "towns": 0, "labor_law": False, "strike_je": False, "foe": None, "bold": 0.0, "force": 0.0,
-         "listed": True, "arch": 1, "hidden": False, "mil": 0.0}
+         "listed": True, "open": True, "arch": 1, "hidden": False, "mil": 0.0}
     r.update(kw)
     env = {"te_history_month_index": 1000, "exists:most_desired_law": r["desired"],
            "te_pa_gen_od_law_n": 1 if r["desired"] and r["listed"] else 0,
+           # the review of 2026-12-04: the pressure reads the Demand te_pa_orgv_turn wrote (a listed law its type may ask
+           # for), and its law still open
+           "te_pa_gen_od_open": r["open"],
            "te_pa_org_activism_value": r["activism"], "te_pa_org_floored_org": r["floored"] == "org",
            "te_pa_org_floored_cell": r["floored"] == "cell", "te_pa_org_ceiling_value": r["org_ceil"],
            "te_pa_cell_ceiling_value": r["cell_ceil"], "te_pa_org_harsh_towns": r["towns"],
@@ -238,6 +244,8 @@ def goal_env(**kw) -> dict:
     if r["foe"] is not None:
         env["in:scope:te_pa_orgv_foe"] = {"var:te_pa_org": r["foe"][0], "var:te_pa_arm": r["foe"][1]}
     env["var:te_pa_ig_gov"] = 1 if r["gov"] else 0
+    if r["desired"] and r["listed"]:
+        env["var:te_pa_org_demand"] = 1
     for flag in ("recog", "banned"):
         if r[flag]:
             env[f"var:te_pa_org_{flag}"] = 990
@@ -253,7 +261,7 @@ def goal_env(**kw) -> dict:
 def goals_model(r: dict) -> dict:
     """§ 10.6's pressures, 0 to 100."""
     # A2b (§ 21.5): the most desired law must be one the organization may petition for (ORG_DEMAND_LAWS)
-    out = {"demand": clamp(40 + 60 * r["activism"], 0, 100) if r["desired"] and r["listed"] else 0.0,
+    out = {"demand": clamp(40 + 60 * r["activism"], 0, 100) if r["desired"] and r["listed"] and r["open"] else 0.0,
            "recog": 50.0 if r["arch"] in (1, 3, 4) and not (r["recog"] or r["banned"] or r["gov"]) else 0.0}
     if r["floored"] == "org" and r["org_ceil"] > 0:
         out["growth"] = 60 * clamp(1 - r["org"] / r["org_ceil"], 0, 1)
@@ -320,6 +328,8 @@ class GoalTest(unittest.TestCase):
         # A2b: a most desired law outside ORG_DEMAND_LAWS gives the Demand no pressure
         self.check(listed=False)
         self.check(listed=False, labor_law=True)
+        # the review of 2026-12-04: a Demand whose law its country could not move to gives it no pressure either
+        self.check(open=False)
 
     def test_the_vanguard_or_paramilitarys_goals(self):
         # B1: no Recognition and no Labor's Share; Power underground or armed, its militancy / 1.5 to 100

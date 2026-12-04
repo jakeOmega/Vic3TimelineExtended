@@ -75,6 +75,20 @@ te_pa_orgv_turn = {
 		else = {
 			te_pa_drop = { VAR = te_pa_org_demand }
 		}
+		# The review of 2026-12-04: it has no Demand this turn where its country could not move to the law
+		# (te_pa_gen_od_open), its type never asks for it, or it would move the country against its type's way on
+		# citizenship or minority rights (te_pa_gen_od_barred: a minority's organization asks only for a broader law, one
+		# whose program ranks peoples only for a narrower one). The Demand's pressure reads what is left.
+		if = {
+			limit = {
+				has_variable = te_pa_org_demand
+				OR = {
+					NOT = { te_pa_gen_od_open = { VAR = te_pa_org_demand } }
+					te_pa_gen_od_barred = { VAR = te_pa_org_demand }
+				}
+			}
+			te_pa_drop = { VAR = te_pa_org_demand }
+		}
 		# Slice C: the National organization's Autonomy reading and its Parallel Administration's income
 		# (te_pa_orgv_c_effects.txt).
 		if = {

@@ -805,6 +805,9 @@ class Plan:
     # religion_selection_trigger selects the state religion (is_state_religion at its top, not under a NOT), by key,
     # which the mapping's rule reads (org_archetype_by_rule)
     movement_rows: dict = None
+    # The review of 2026-12-04: each law of ORG_DEMAND_LAWS and of ORG_DEMAND_LADDERS to its group, by key (the
+    # Demand's bar by type, te_pa_gen_od_barred)
+    od_groups: dict = None
 
     def version(self) -> int:
         """te_pa_gen_version: a stable number for every list this file numbers (the company types, goods, sector and
@@ -1063,7 +1066,9 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                                else "religion")
                            for m in data.political_movements or {}
                            if MA_KEYED_FIELDS & set(_body(data.political_movements, m))},
-                movement_rows={m: movement_row(data.political_movements, m) for m in data.political_movements or {}})
+                movement_rows={m: movement_row(data.political_movements, m) for m in data.political_movements or {}},
+                od_groups={key: _unwrap(_body(data.laws, key).get("group")) for key in _od_law_keys()
+                           if key in data.laws})
 
 
 def movement_row(movements: dict, key: str) -> tuple:
@@ -3630,6 +3635,55 @@ def org_demand_laws(plan: Plan) -> list:
     return [(n, key, table.get(key)) for n, key in enumerate(cfg.ORG_DEMAND_LAWS, 1)]
 
 
+def _od_law_keys() -> list:
+    """The laws whose group the Demand's bar reads: ORG_DEMAND_LAWS' and the breadth ladders' (a ladder's law may be in
+    force without being listed)."""
+    keys = list(cfg.ORG_DEMAND_LAWS)
+    for rungs in cfg.ORG_DEMAND_LADDERS.values():
+        keys += [key for rung in rungs for key in rung if key not in keys]
+    return keys
+
+
+def _od_barred_lines(laws: list, groups: dict) -> list:
+    """te_pa_gen_od_barred's cases (the review of 2026-12-04, the owner's ruling of that day): a type outside the
+    causes table (failing closed), each type's Demand outside its cause's groups (ORG_DEMAND_GROUPS), then each ladder
+    law that would not move the country the type's way (ORG_DEMAND_LADDERS)."""
+    def numbers(keys) -> str:
+        return " ".join(f"var:$VAR$ ?= {n}" for n, key, _law in laws if key in keys)
+
+    def types(movements) -> str:
+        tests = " ".join(f"is_political_movement_type = {m}" for m in movements)
+        return f"OR = {{ {tests} }}" if len(movements) > 1 else tests
+
+    out = [f"\t\tNOT = {{ {types(sorted(cfg.ORG_DEMAND_GROUPS))} }}"]
+    for movement, (allowed, _why) in sorted(cfg.ORG_DEMAND_GROUPS.items()):
+        keys = {key for _n, key, _law in laws if groups.get(key) in allowed}
+        if not keys:
+            # no listed law in its groups: every Demand of the type is barred (never an empty OR)
+            out.append(f"\t\tis_political_movement_type = {movement}")
+            continue
+        out.append(f"\t\tAND = {{ is_political_movement_type = {movement} NOT = {{ OR = {{ {numbers(keys)} }} }} }}")
+    listed = {key: n for n, key, _law in laws}
+    for movements, way in ((cfg.ORG_DEMAND_WIDENS, "below"), (cfg.ORG_DEMAND_NARROWS, "above")):
+        cases = []
+        for rungs in cfg.ORG_DEMAND_LADDERS.values():
+            for r, rung in enumerate(rungs):
+                # the laws in force that leave room the type's way: a narrower rung for a widening type, a broader one
+                # for a narrowing type
+                room = [key for rung2 in (rungs[:r] if way == "below" else rungs[r + 1:]) for key in rung2]
+                for key in rung:
+                    if key not in listed:
+                        continue
+                    if not room:
+                        cases.append(f"\t\t\t\tvar:$VAR$ ?= {listed[key]}")
+                    else:
+                        has = " ".join(f"has_law = law_type:{k}" for k in room)
+                        cases.append(f"\t\t\t\tAND = {{ var:$VAR$ ?= {listed[key]} owner = {{ NOT = {{ OR = {{ {has} }} }} }} }}")
+        if cases:
+            out += ["\t\tAND = {", f"\t\t\t{types(movements)}", "\t\t\tOR = {", *cases, "\t\t\t}", "\t\t}"]
+    return out
+
+
 def _od_open_test(key: str, law) -> str:
     """Country scope: it could move to the law (the firms' te_pa_gen_law_open_<law> where the law is theirs too)."""
     if law is not None:
@@ -3706,6 +3760,17 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
             lines.append(f"\t\tAND = {{ var:$VAR$ ?= {n} owner = {{ {test(key, law)} }} }}")
         lines += ["\t}", "}"]
         triggers.append(_block(lines))
+    lines = _comment(
+        "Scope: a political movement, an organization; VAR names a record field holding a Demand's number "
+        "(ORG_DEMAND_LAWS). True where the law is outside its type's cause (private_actors_config.ORG_DEMAND_GROUPS: "
+        "an organization petitions only for laws that bear on the people it speaks for; a type missing there has no "
+        "Demand at all), or the law is on a breadth ladder (ORG_DEMAND_LADDERS, narrowest first) and would not move its country the "
+        "type's way: a minority's organization (ORG_DEMAND_WIDENS) asks only for a law on a broader rung than the "
+        "law in force, an organization whose program ranks peoples (ORG_DEMAND_NARROWS) only for one on a narrower "
+        "rung (the review of 2026-12-04). False with no number. te_pa_orgv_turn drops a Demand that is barred.")
+    lines += ["te_pa_gen_od_barred = {", "\thas_variable = $VAR$", "\tOR = {",
+              *_od_barred_lines(laws, plan.od_groups or {}), "\t}", "}"]
+    triggers.append(_block(lines))
     # Slice B1 (§ 21.18): an interest group's stance on the acting organization's Demand (scope:te_pa_orgv_mv's
     # te_pa_org_demand) below STANCE (neutral or disapprove), read in the group: an Assassinate's "most hostile
     # governing group", tested in an iterator's limit (#2298: never an if inside a value's every_*).
