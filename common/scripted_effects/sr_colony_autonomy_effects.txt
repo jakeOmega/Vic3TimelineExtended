@@ -386,23 +386,153 @@ sr_site_breach_at = {
 	}
 }
 
-# Country scope, Sabotage Colony's target (sr_cov_sabotage_colony): its most
-# populous world loses local_var:sr_cov_share of its people and gains
-# local_var:sr_aut_delta autonomy.
+# Country scope, the holder, from the world KEY's monthly step while it is the
+# colony Sabotage Colony strikes (var:sr_cov_push_sabotage_site, set by
+# sr_cov_colony_pushes_refresh): it loses var:sr_cov_push_sabotage_share of its
+# people. The operation's autonomy is a term of the world's pressure
+# (sr_site_aut_pressure_<key>), so the colony's drift hover shows it.
 sr_site_sabotage_at = {
 	if = {
-		limit = { has_global_variable = sr_site_pop_$KEY$ }
+		limit = {
+			has_global_variable = sr_site_pop_$KEY$
+			has_variable = sr_cov_push_sabotage_share
+		}
 		set_global_variable = {
 			name = sr_site_pop_$KEY$
 			value = {
 				value = 1
-				subtract = local_var:sr_cov_share
+				subtract = var:sr_cov_push_sabotage_share
 				multiply = sr_site_pop_value_$KEY$
 				min = 0
 			}
 		}
 	}
-	sr_site_aut_add_at = { KEY = $KEY$ }
+}
+
+# ---- Covert operations against our colonies (owner, 2026-12-04) --------------------
+# Incite Colonial Autonomy and Sabotage Colony act through the target's own
+# figures, so the target sees what they do though not who does it (owner,
+# 2026-12-04: "It makes sense that who is causing it is not displayed, but I
+# am not sure it makes sense for the effect not to show up at all"). Once a
+# month, before the worlds' steps (sr_sites_global_monthly), this totals what
+# the established operations against each country push at its colonies:
+#   var:sr_cov_push_agitation       autonomy a month at every colony it holds,
+#                                   sr_cov_incite_autonomy_base x each
+#                                   incitement's multiplier
+#   var:sr_cov_push_sabotage_aut    autonomy a month at its most populous
+#                                   colony, sr_cov_sabotage_autonomy x each
+#                                   sabotage's multiplier
+#   var:sr_cov_push_sabotage_share  the share of that colony's people lost a
+#                                   month, sr_cov_sabotage_share x each
+#                                   multiplier, at most 1
+#   var:sr_cov_push_sabotage_site   that colony's index (sr_cov_sabotage_pick)
+# The world's pressure (sr_site_aut_pressure_<key>) reads the autonomy, so the
+# drift, where it settles, the top-bar alerts and the AI's Administration all
+# count it, and the world's step takes the people (sr_site_sabotage_at). The
+# covert pulse no longer applies either. An operation counts while it is
+# established and its operator funds covert work, as the pulse's phase effects
+# did (covert_ops_apply_all_phase_effects). A stand-down or an exposure
+# destroys its container at once; one whose pact lapsed otherwise is reaped by
+# the operator's next sync (covert_op_sync), so it can count for a month at
+# most. covert_op_effect_mult reads the priority the pulse last applied
+# (iw_priority_applied).
+# Global scope.
+sr_cov_colony_pushes_refresh = {
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = sr_cov_push_agitation
+				has_variable = sr_cov_push_sabotage_aut
+				has_variable = sr_cov_push_sabotage_share
+				has_variable = sr_cov_push_sabotage_site
+			}
+		}
+		if = { limit = { has_variable = sr_cov_push_agitation } remove_variable = sr_cov_push_agitation }
+		if = { limit = { has_variable = sr_cov_push_sabotage_aut } remove_variable = sr_cov_push_sabotage_aut }
+		if = { limit = { has_variable = sr_cov_push_sabotage_share } remove_variable = sr_cov_push_sabotage_share }
+		if = { limit = { has_variable = sr_cov_push_sabotage_site } remove_variable = sr_cov_push_sabotage_site }
+	}
+	if = {
+		limit = {
+			te_covert_warfare_on = yes
+			sr_colonies_contested_enabled = yes
+		}
+		every_country = {
+			limit = {
+				has_variable_list = iw_ops
+				has_variable = iw_funding_level
+				var:iw_funding_level >= 1
+			}
+			every_in_list = {
+				variable = iw_ops
+				limit = {
+					OR = {
+						has_tag = iw_op_incite_autonomy
+						has_tag = iw_op_sabotage_colony
+					}
+					covert_op_is_established = yes
+				}
+				set_local_variable = { name = sr_cov_mult value = covert_op_effect_mult }
+				if = {
+					limit = { has_tag = iw_op_incite_autonomy }
+					var:iw_target ?= {
+						if = {
+							limit = { is_country_alive = yes }
+							sr_cov_push_agitation_add = yes
+						}
+					}
+				}
+				else = {
+					var:iw_target ?= {
+						if = {
+							limit = { is_country_alive = yes }
+							sr_cov_push_sabotage_add = yes
+						}
+					}
+				}
+			}
+		}
+		# Sabotage strikes the target's most populous colony (generated).
+		every_country = {
+			limit = { has_variable = sr_cov_push_sabotage_share }
+			sr_cov_sabotage_pick = yes
+		}
+	}
+}
+
+# Country scope, an incitement's target: local_var:sr_cov_mult (the
+# operation's multiplier) more agitation a month. Several operators' add up.
+sr_cov_push_agitation_add = {
+	set_variable = {
+		name = sr_cov_push_agitation
+		value = {
+			value = sr_cov_incite_autonomy_base
+			multiply = local_var:sr_cov_mult
+			if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
+		}
+	}
+}
+
+# Country scope, a sabotage's target: local_var:sr_cov_mult times the
+# operation's autonomy and people loss more a month, the loss at most all.
+sr_cov_push_sabotage_add = {
+	set_variable = {
+		name = sr_cov_push_sabotage_aut
+		value = {
+			value = sr_cov_sabotage_autonomy
+			multiply = local_var:sr_cov_mult
+			if = { limit = { has_variable = sr_cov_push_sabotage_aut } add = var:sr_cov_push_sabotage_aut }
+		}
+	}
+	set_variable = {
+		name = sr_cov_push_sabotage_share
+		value = {
+			value = sr_cov_sabotage_share
+			multiply = local_var:sr_cov_mult
+			if = { limit = { has_variable = sr_cov_push_sabotage_share } add = var:sr_cov_push_sabotage_share }
+			max = 1
+		}
+	}
 }
 
 # Country scope (sr_free_supply_sgui): THIS starts or stops supplying a free colony.
