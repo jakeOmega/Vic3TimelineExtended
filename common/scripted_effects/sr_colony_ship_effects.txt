@@ -592,6 +592,31 @@ sr_fl_ai_cf_orders_at = {
 			sr_fl_clear_at = { N = $N$ }
 		}
 	}
+	# An escort carrying colony ships, a player's that the AI inherited (the AI
+	# never escorts, § 5). Its warships take no AI orders while colony ships are
+	# aboard (sr_fl_<n>_ai_military), so it founds here if it can. Otherwise its
+	# colony ships go, and it is a warfleet again (the review of Stage 3: it held
+	# a slot of idle warships for good). The owner's rule for the AI is found if
+	# it can, return to Earth if not, and delete when neither is possible; here
+	# only the colony ships are deleted, since the warships are worth keeping.
+	if = {
+		limit = {
+			sr_fl_$N$_carries_colony = yes
+			NOT = { sr_fl_$N$_colony_alone = yes }
+			has_variable = sr_fl_$N$_loc
+		}
+		while = {
+			limit = {
+				sr_fl_$N$_carries_colony = yes
+				sr_fl_$N$_can_found = yes
+			}
+			sr_fl_cf_found_here_at = { N = $N$ }
+		}
+		if = {
+			limit = { sr_fl_$N$_carries_colony = yes }
+			sr_fl_cf_unload_at = { N = $N$ }
+		}
+	}
 }
 
 # ---- Console (te_debug_space_race.3) ------------------------------------------------------

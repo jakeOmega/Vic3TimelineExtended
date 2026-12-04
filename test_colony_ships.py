@@ -1294,6 +1294,52 @@ class AiEnemyWaitRuleTest(unittest.TestCase):
         self.assertRegex(values, r"(?m)^sr_cf_ai_enemy_wait_months = \{ value = 6 \}")
 
 
+class AiEscortRuleTest(unittest.TestCase):
+    """Review of Stage 3, finding 5: an AI that inherits a player's escort
+    carrying colony ships founds here with them if it can; otherwise the colony
+    ships go and the fleet is a warfleet again, so its warships take the AI's
+    orders (sr_fl_<n>_ai_military). Its strength is kept."""
+
+    def _run(self, free, enemy=False, loc="mars", site=None):
+        free = set(free)
+
+        def over(name):
+            if name == "sr_fl_1_can_found":
+                return bool(free) and not enemy
+            if name in ("is_ai", "sr_fl_1_has_site_here"):
+                return True
+            if name == "sr_fl_1_strength":
+                return 3
+            if name == "sr_fl_1_enemy_here":
+                return enemy
+            return None
+
+        def found(world, args):
+            free.pop()
+            world.run("sr_fl_cf_found_site", N=1, KEY="valles_marineris", INDEX=SITE["valles_marineris"].index)
+        vars = _fleet(1, loc, colony=2, stage=1, site=site, cf_held=3)
+        w = World(vars, over=over, on_call={"sr_fl_cf_found_here_at": found},
+                  stub=r"sr_site_found_\w+|sr_cf_after_found|sr_cf_note_diverted|sr_fl_clear_at|sr_fl_dispatch")
+        return w.run("sr_fl_ai_cf_orders_at", N=1)
+
+    def test_nothing_to_found_it_drops_its_colony_ships(self):
+        for why, kw in (("no world here", dict(free=())), ("an enemy here", dict(free=("x",), enemy=True)),
+                        ("a programme site", dict(free=(), site="valles_marineris"))):
+            with self.subTest(why=why):
+                w = self._run(**kw)
+                for gone in ("colony", "colony_stage", "colony_site", "cf_held"):
+                    self.assertNotIn(f"sr_fl_1_{gone}", w.vars)
+                self.assertEqual(w.vars["sr_fl_1_loc"], LOC_CODE["mars"])
+                self.assertEqual((w.called("sr_fl_clear_at"), w.called("sr_fl_dispatch")), ([], []))
+
+    def test_a_world_here_it_founds_then_drops_the_rest(self):
+        w = self._run(free=("x",))
+        self.assertEqual(len(w.called("sr_fl_cf_found_here_at")), 1)
+        self.assertEqual(len(w.called("sr_site_found_valles_marineris")), 1)
+        self.assertNotIn("sr_fl_1_colony", w.vars)
+        self.assertEqual(w.called("sr_fl_clear_at"), [])
+
+
 class SendClearsMarksRuleTest(unittest.TestCase):
     """Stage 2's review (finding 5): a colony fleet sent on (a reused fleet at
     Earth) leaves its last location's wait marks behind, so it meets its next
