@@ -1120,9 +1120,30 @@ def cf_dispatch_call(site: Site) -> str:
     any other's through its window body's gate (sr_cf_dispatch)."""
     if site in LUNAR:
         return _call("sr_cf_dispatch_lunar", KEY=site.key, INDEX=site.index)
+    # Under Full Colonies the colony ship goes up as a fleet bound for the
+    # world's fleet location (colony ships design § 3.1): its key and code, and
+    # the world's stage, the stage of the ship.
+    where = dict(LOC=site.location, CODE=location_code(site.location), STAGE=site.stage)
     if site.body is None:
-        return _call("sr_cf_dispatch_ungated", KEY=site.key, INDEX=site.index)
-    return _call("sr_cf_dispatch", KEY=site.key, INDEX=site.index, BODY=site.body)
+        return _call("sr_cf_dispatch_ungated", KEY=site.key, INDEX=site.index, **where)
+    return _call("sr_cf_dispatch", KEY=site.key, INDEX=site.index, BODY=site.body, **where)
+
+
+def location_code(loc: str) -> int:
+    """A fleet location's code, 1 to 9 (gen_launch_windows.LOCATIONS' order)."""
+    return LOCATIONS.index(loc) + 1
+
+
+# The drives by sr_drive_level (gen_launch_windows.DRIVES' keys, in order): the
+# leg tables and propellant capacities sr_cf_reach_<loc> reads.
+REACH_DRIVES: tuple[str, ...] = ("chemical", "fusion", "torch", "antimatter")
+
+
+def full_reach(site: Site) -> str:
+    """Under Full Colonies a lone colony ship's propellant covers the leg to the
+    world's location this month (sr_cf_reach_<loc>; colony ships design § 3.1).
+    Under Simple Colonies, today's rule alone."""
+    return f"OR = {{ NOT = {{ sr_colonies_full_enabled = yes }} sr_cf_reach_{site.location} = yes }}"
 
 
 def cf_found_now_call(site: Site) -> str:
@@ -1890,17 +1911,21 @@ def _dispatch() -> list[str]:
            f"\tsr_cf_after_found = {{ INDEX = {i} }}",
            "}"]
     for name, gate in (("sr_cf_dispatch_ungated", ""), ("sr_cf_dispatch", "$BODY$")):
-        out += [f"# A fleet leaves for the world KEY (index INDEX{', its launch window BODY' if gate else ', Mercury: no window'}):",
-                "# its cost spent, a slot filled, the world's inbound record.",
+        out += [f"# A fleet leaves for the world KEY (index INDEX{', its launch window BODY' if gate else ', Mercury: no window'},",
+                "# stage STAGE, at the fleet location LOC of code CODE): its cost spent, a slot",
+                "# filled (under Full Colonies a fleet slot: colony ships design § 3.1), the",
+                "# world's inbound record.",
                 f"{name} = {{",
                 f"\tset_local_variable = {{ name = sr_cf_new_site value = {i} }}",
                 f"\tset_local_variable = {{ name = sr_cf_new_arrive value = sr_cf_arrival_{k} }}",
+                "\tset_local_variable = { name = sr_cf_new_stage value = $STAGE$ }",
+                f"\tset_local_variable = {{ name = sr_cf_new_goal value = sr_cf_goal_{k} }}",
                 f"\tset_variable = {{ name = sr_goal_before_colony value = sr_cf_cost_{k} }}",
                 "\tchange_variable = { name = sr_progress_solar_colonization subtract = var:sr_goal_before_colony }"]
         if gate:
             out.append(f"\tsr_launch_window_gate_check = {{ BODY = {gate} }}")
         out += ["\tremove_variable = sr_goal_before_colony",
-                "\tsr_cf_store_new = yes",
+                "\tsr_cf_store_new = { LOC = $LOC$ CODE = $CODE$ }",
                 "}"]
     return out
 
@@ -2301,6 +2326,26 @@ def render_fleet_triggers() -> list[str]:
                 f"\tNOT = {{ has_global_variable = sr_site_ruined_{s_.key} }}",
                 "}"]
     out += ["",
+            "# Colony ships (colony ships design § 3.1, the owner's C-7: \"today's rule, as",
+            "# long as the trip is possible with the fleets' delta-v\"): under Full Colonies",
+            "# Automatic sends a colony ship only where a fleet of that ship alone could",
+            "# make the trip by hand, the leg from Earth this month at THIS's drive",
+            "# (sr_leg_dv_<drive>_earth_<loc>) at most that drive's propellant",
+            "# (sr_fl_capacity_<drive>). Country scope, a fleet location beyond Earth."]
+    for loc in LOCATIONS[1:]:
+        out += [f"sr_cf_reach_{loc} = {{", "\tOR = {"]
+        for level, drive in enumerate(REACH_DRIVES):
+            test = f"sr_drive_level >= {level}" if level == len(REACH_DRIVES) - 1 else f"sr_drive_level = {level}"
+            out.append(f"\t\tAND = {{ {test} sr_leg_dv_{drive}_earth_{loc} <= sr_fl_capacity_{drive} }}")
+        out += ["\t}", "}"]
+    out += ["",
+            "# An unclaimed world of stage STAGE or lower (the AI deletes a colony fleet at",
+            "# Earth with none for its ships: colony ships design § 5). Any scope."]
+    for stage in sorted({w.stage for w in SITES}):
+        out += [f"sr_cf_unclaimed_upto_{stage} = {{", "\tOR = {"]
+        out += [f"\t\tNOT = {{ has_global_variable = sr_colony_{w.key} }}" for w in SITES if w.stage <= stage]
+        out += ["\t}", "}"]
+    out += ["",
             "# THIS holds a world beyond the Moon (stage 1 or later): Deep Space's colony",
             "# arm (sr_cf_targetable_<key>, stages 3 to 5; lunar colonization design § 4). A",
             "# lunar colony alone doesn't open the outer system. Country scope.",
@@ -2353,6 +2398,7 @@ def render_fleet_triggers() -> list[str]:
                 *([] if site in LUNAR else ["\tsr_cf_has_free_slot = yes"]),
                 f"\tsr_progress_solar_colonization_value >= sr_cf_goal_{k}",
                 f"\tsr_cf_departs_{k} = yes",
+                *([] if site in LUNAR else [f"\t{full_reach(site)}"]),
                 f"\tsr_progress_solar_colonization_value >= sr_cf_cost_{k}",
                 f"\tsr_transit_months_{tb} <= sr_cf_horizon_months",
                 "}",
@@ -2368,7 +2414,7 @@ def render_fleet_triggers() -> list[str]:
             "# Moon, founded at once; slots never fill under races only), departs, its cost covered.",
             "sr_cf_target_ready = {", "\thas_variable = sr_cf_target", "\tOR = {"]
     out += [f"\t\tAND = {{ var:sr_cf_target = {s.index} sr_cf_targetable_{s.key} = yes "
-            + ("" if s in LUNAR else "sr_cf_has_free_slot = yes ")
+            + ("" if s in LUNAR else f"sr_cf_has_free_slot = yes {full_reach(s)} ")
             + f"sr_cf_departs_{s.key} = yes sr_progress_solar_colonization_value >= sr_cf_cost_{s.key} }}" for s in SITES]
     out += ["\t}", "}", "",
             "# The scripted GUIs' world (scope:site): targetable, our target, held by THIS.",

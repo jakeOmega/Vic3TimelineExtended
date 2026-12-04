@@ -15027,3 +15027,37 @@ sr_leg_dv_min_from_fusion_kuiper = { value = 29.6 }
 sr_leg_dv_min_from_torch_kuiper = { value = 400 }
 sr_leg_dv_min_from_antimatter_kuiper = { value = 2000 }
 sr_leg_dv_min_from_rapid_antimatter_kuiper = { value = sr_leg_dv_min_from_antimatter_kuiper }
+
+# ===== The leg home to Earth at its best month =====
+sr_leg_dv_best_chemical_inner_earth = { value = 1.8 }
+sr_leg_dv_best_fusion_inner_earth = { value = 30 }
+sr_leg_dv_best_torch_inner_earth = { value = 133 }
+sr_leg_dv_best_antimatter_inner_earth = { value = 236 }
+sr_leg_dv_best_chemical_mars_earth = { value = 1.9 }
+sr_leg_dv_best_fusion_mars_earth = { value = 30 }
+sr_leg_dv_best_torch_mars_earth = { value = 181 }
+sr_leg_dv_best_antimatter_mars_earth = { value = 318 }
+sr_leg_dv_best_chemical_asteroids_earth = { value = 10.4 }
+sr_leg_dv_best_fusion_asteroids_earth = { value = 30 }
+sr_leg_dv_best_torch_asteroids_earth = { value = 326 }
+sr_leg_dv_best_antimatter_asteroids_earth = { value = 563 }
+sr_leg_dv_best_chemical_jupiter_earth = { value = 5.5 }
+sr_leg_dv_best_fusion_jupiter_earth = { value = 30 }
+sr_leg_dv_best_torch_jupiter_earth = { value = 400 }
+sr_leg_dv_best_antimatter_jupiter_earth = { value = 865 }
+sr_leg_dv_best_chemical_saturn_earth = { value = 6.2 }
+sr_leg_dv_best_fusion_saturn_earth = { value = 30 }
+sr_leg_dv_best_torch_saturn_earth = { value = 400 }
+sr_leg_dv_best_antimatter_saturn_earth = { value = 1228 }
+sr_leg_dv_best_chemical_uranus_earth = { value = 6.4 }
+sr_leg_dv_best_fusion_uranus_earth = { value = 29.9 }
+sr_leg_dv_best_torch_uranus_earth = { value = 400 }
+sr_leg_dv_best_antimatter_uranus_earth = { value = 1795 }
+sr_leg_dv_best_chemical_neptune_earth = { value = 6.9 }
+sr_leg_dv_best_fusion_neptune_earth = { value = 29.9 }
+sr_leg_dv_best_torch_neptune_earth = { value = 400 }
+sr_leg_dv_best_antimatter_neptune_earth = { value = 2000 }
+sr_leg_dv_best_chemical_kuiper_earth = { value = 14.8 }
+sr_leg_dv_best_fusion_kuiper_earth = { value = 29.7 }
+sr_leg_dv_best_torch_kuiper_earth = { value = 400 }
+sr_leg_dv_best_antimatter_kuiper_earth = { value = 2000 }

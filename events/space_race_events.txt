@@ -4606,7 +4606,9 @@ space_race_events.91 = {
 
 # A colony fleet landed to find its world taken (simple and full colonies;
 # slices 2-3 design § 5): it founded another world of the same body, or there
-# was none and the fleet is lost (sr_cf_note_diverted, sr_cf_note_lost).
+# was none and the fleet is lost (sr_cf_note_diverted, sr_cf_note_lost). Under
+# Full Colonies a colony fleet with nothing to found at its location stays there
+# and waits for orders (colony ships design § 3.4, sr_fl_cf_note_waiting).
 space_race_events.92 = {
 	type = country_event
 	placement = root
@@ -4617,6 +4619,10 @@ space_race_events.92 = {
 
 	title = {
 		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = sr_cf_notice_waiting }
+				desc = space_race_events.92.t_waiting
+			}
 			triggered_desc = {
 				trigger = { has_variable = sr_cf_notice_founded }
 				desc = space_race_events.92.t_diverted
@@ -4629,6 +4635,10 @@ space_race_events.92 = {
 	}
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = sr_cf_notice_waiting }
+				desc = space_race_events.92.d_waiting
+			}
 			triggered_desc = {
 				trigger = { has_variable = sr_cf_notice_founded }
 				desc = space_race_events.92.d_diverted

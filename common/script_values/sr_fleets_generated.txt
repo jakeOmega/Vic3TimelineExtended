@@ -99,6 +99,18 @@ sr_fl_1_marines_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_1_marines } value = var:sr_fl_1_marines }
 }
+sr_fl_1_colony_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_1_colony } value = var:sr_fl_1_colony }
+}
+sr_fl_1_colony_stage_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_1_colony_stage } value = var:sr_fl_1_colony_stage }
+}
+sr_fl_1_colony_site_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_1_colony_site } value = var:sr_fl_1_colony_site }
+}
 sr_fl_1_loc_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_1_loc } value = var:sr_fl_1_loc }
@@ -1242,6 +1254,18 @@ sr_fl_2_supply_value = {
 sr_fl_2_marines_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_2_marines } value = var:sr_fl_2_marines }
+}
+sr_fl_2_colony_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_2_colony } value = var:sr_fl_2_colony }
+}
+sr_fl_2_colony_stage_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_2_colony_stage } value = var:sr_fl_2_colony_stage }
+}
+sr_fl_2_colony_site_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_2_colony_site } value = var:sr_fl_2_colony_site }
 }
 sr_fl_2_loc_value = {
 	value = 0
@@ -2387,6 +2411,18 @@ sr_fl_3_marines_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_3_marines } value = var:sr_fl_3_marines }
 }
+sr_fl_3_colony_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_3_colony } value = var:sr_fl_3_colony }
+}
+sr_fl_3_colony_stage_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_3_colony_stage } value = var:sr_fl_3_colony_stage }
+}
+sr_fl_3_colony_site_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_3_colony_site } value = var:sr_fl_3_colony_site }
+}
 sr_fl_3_loc_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_3_loc } value = var:sr_fl_3_loc }
@@ -3530,6 +3566,18 @@ sr_fl_4_supply_value = {
 sr_fl_4_marines_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_4_marines } value = var:sr_fl_4_marines }
+}
+sr_fl_4_colony_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_4_colony } value = var:sr_fl_4_colony }
+}
+sr_fl_4_colony_stage_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_4_colony_stage } value = var:sr_fl_4_colony_stage }
+}
+sr_fl_4_colony_site_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_4_colony_site } value = var:sr_fl_4_colony_site }
 }
 sr_fl_4_loc_value = {
 	value = 0
@@ -4675,6 +4723,18 @@ sr_fl_5_marines_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_5_marines } value = var:sr_fl_5_marines }
 }
+sr_fl_5_colony_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_5_colony } value = var:sr_fl_5_colony }
+}
+sr_fl_5_colony_stage_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_5_colony_stage } value = var:sr_fl_5_colony_stage }
+}
+sr_fl_5_colony_site_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_5_colony_site } value = var:sr_fl_5_colony_site }
+}
 sr_fl_5_loc_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_5_loc } value = var:sr_fl_5_loc }
@@ -5818,6 +5878,18 @@ sr_fl_6_supply_value = {
 sr_fl_6_marines_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_6_marines } value = var:sr_fl_6_marines }
+}
+sr_fl_6_colony_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_6_colony } value = var:sr_fl_6_colony }
+}
+sr_fl_6_colony_stage_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_6_colony_stage } value = var:sr_fl_6_colony_stage }
+}
+sr_fl_6_colony_site_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_6_colony_site } value = var:sr_fl_6_colony_site }
 }
 sr_fl_6_loc_value = {
 	value = 0
@@ -6963,6 +7035,18 @@ sr_fl_7_marines_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_7_marines } value = var:sr_fl_7_marines }
 }
+sr_fl_7_colony_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_7_colony } value = var:sr_fl_7_colony }
+}
+sr_fl_7_colony_stage_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_7_colony_stage } value = var:sr_fl_7_colony_stage }
+}
+sr_fl_7_colony_site_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_7_colony_site } value = var:sr_fl_7_colony_site }
+}
 sr_fl_7_loc_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_7_loc } value = var:sr_fl_7_loc }
@@ -8107,6 +8191,18 @@ sr_fl_8_marines_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_8_marines } value = var:sr_fl_8_marines }
 }
+sr_fl_8_colony_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_8_colony } value = var:sr_fl_8_colony }
+}
+sr_fl_8_colony_stage_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_8_colony_stage } value = var:sr_fl_8_colony_stage }
+}
+sr_fl_8_colony_site_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_8_colony_site } value = var:sr_fl_8_colony_site }
+}
 sr_fl_8_loc_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_8_loc } value = var:sr_fl_8_loc }
@@ -9250,6 +9346,18 @@ sr_fl_9_supply_value = {
 sr_fl_9_marines_value = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_9_marines } value = var:sr_fl_9_marines }
+}
+sr_fl_9_colony_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_9_colony } value = var:sr_fl_9_colony }
+}
+sr_fl_9_colony_stage_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_9_colony_stage } value = var:sr_fl_9_colony_stage }
+}
+sr_fl_9_colony_site_value = {
+	value = 0
+	if = { limit = { has_variable = sr_fl_9_colony_site } value = var:sr_fl_9_colony_site }
 }
 sr_fl_9_loc_value = {
 	value = 0
@@ -13816,15 +13924,15 @@ sr_loc_hostile_inbound_count_earth = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } } add = 1 }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = 1 }
 		}
 	}
 }
@@ -13835,15 +13943,15 @@ sr_loc_hostile_inbound_strength_earth = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } } add = sr_fl_1_strength }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } } add = sr_fl_2_strength }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } } add = sr_fl_3_strength }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } } add = sr_fl_4_strength }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } } add = sr_fl_5_strength }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } } add = sr_fl_6_strength }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } } add = sr_fl_7_strength }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } } add = sr_fl_8_strength }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } } add = sr_fl_9_strength }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = sr_fl_1_strength }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = sr_fl_2_strength }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = sr_fl_3_strength }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = sr_fl_4_strength }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = sr_fl_5_strength }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = sr_fl_6_strength }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = sr_fl_7_strength }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = sr_fl_8_strength }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = sr_fl_9_strength }
 		}
 	}
 }
@@ -13855,15 +13963,15 @@ sr_loc_hostile_inbound_first_earth = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } } max = var:sr_fl_1_arrive }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } } max = var:sr_fl_2_arrive }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } } max = var:sr_fl_3_arrive }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } } max = var:sr_fl_4_arrive }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } } max = var:sr_fl_5_arrive }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } } max = var:sr_fl_6_arrive }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } } max = var:sr_fl_7_arrive }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } } max = var:sr_fl_8_arrive }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } } max = var:sr_fl_9_arrive }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } max = var:sr_fl_1_arrive }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } max = var:sr_fl_2_arrive }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } max = var:sr_fl_3_arrive }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } max = var:sr_fl_4_arrive }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } max = var:sr_fl_5_arrive }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } max = var:sr_fl_6_arrive }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } max = var:sr_fl_7_arrive }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } max = var:sr_fl_8_arrive }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } max = var:sr_fl_9_arrive }
 		}
 	}
 }
@@ -13874,15 +13982,15 @@ sr_loc_hostile_inbound_count_inner = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 2 NOT = { has_variable = sr_fl_1_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 2 NOT = { has_variable = sr_fl_2_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 2 NOT = { has_variable = sr_fl_3_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 2 NOT = { has_variable = sr_fl_4_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 2 NOT = { has_variable = sr_fl_5_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 2 NOT = { has_variable = sr_fl_6_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 2 NOT = { has_variable = sr_fl_7_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 2 NOT = { has_variable = sr_fl_8_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 2 NOT = { has_variable = sr_fl_9_loc } } add = 1 }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 2 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 2 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 2 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 2 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 2 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 2 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 2 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 2 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 2 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = 1 }
 		}
 	}
 }
@@ -13893,15 +14001,15 @@ sr_loc_hostile_inbound_strength_inner = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 2 NOT = { has_variable = sr_fl_1_loc } } add = sr_fl_1_strength }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 2 NOT = { has_variable = sr_fl_2_loc } } add = sr_fl_2_strength }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 2 NOT = { has_variable = sr_fl_3_loc } } add = sr_fl_3_strength }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 2 NOT = { has_variable = sr_fl_4_loc } } add = sr_fl_4_strength }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 2 NOT = { has_variable = sr_fl_5_loc } } add = sr_fl_5_strength }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 2 NOT = { has_variable = sr_fl_6_loc } } add = sr_fl_6_strength }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 2 NOT = { has_variable = sr_fl_7_loc } } add = sr_fl_7_strength }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 2 NOT = { has_variable = sr_fl_8_loc } } add = sr_fl_8_strength }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 2 NOT = { has_variable = sr_fl_9_loc } } add = sr_fl_9_strength }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 2 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = sr_fl_1_strength }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 2 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = sr_fl_2_strength }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 2 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = sr_fl_3_strength }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 2 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = sr_fl_4_strength }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 2 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = sr_fl_5_strength }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 2 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = sr_fl_6_strength }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 2 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = sr_fl_7_strength }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 2 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = sr_fl_8_strength }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 2 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = sr_fl_9_strength }
 		}
 	}
 }
@@ -13913,15 +14021,15 @@ sr_loc_hostile_inbound_first_inner = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 2 NOT = { has_variable = sr_fl_1_loc } } max = var:sr_fl_1_arrive }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 2 NOT = { has_variable = sr_fl_2_loc } } max = var:sr_fl_2_arrive }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 2 NOT = { has_variable = sr_fl_3_loc } } max = var:sr_fl_3_arrive }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 2 NOT = { has_variable = sr_fl_4_loc } } max = var:sr_fl_4_arrive }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 2 NOT = { has_variable = sr_fl_5_loc } } max = var:sr_fl_5_arrive }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 2 NOT = { has_variable = sr_fl_6_loc } } max = var:sr_fl_6_arrive }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 2 NOT = { has_variable = sr_fl_7_loc } } max = var:sr_fl_7_arrive }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 2 NOT = { has_variable = sr_fl_8_loc } } max = var:sr_fl_8_arrive }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 2 NOT = { has_variable = sr_fl_9_loc } } max = var:sr_fl_9_arrive }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 2 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } max = var:sr_fl_1_arrive }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 2 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } max = var:sr_fl_2_arrive }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 2 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } max = var:sr_fl_3_arrive }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 2 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } max = var:sr_fl_4_arrive }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 2 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } max = var:sr_fl_5_arrive }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 2 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } max = var:sr_fl_6_arrive }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 2 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } max = var:sr_fl_7_arrive }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 2 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } max = var:sr_fl_8_arrive }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 2 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } max = var:sr_fl_9_arrive }
 		}
 	}
 }
@@ -13932,15 +14040,15 @@ sr_loc_hostile_inbound_count_mars = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 3 NOT = { has_variable = sr_fl_1_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 3 NOT = { has_variable = sr_fl_2_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 3 NOT = { has_variable = sr_fl_3_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 3 NOT = { has_variable = sr_fl_4_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 3 NOT = { has_variable = sr_fl_5_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 3 NOT = { has_variable = sr_fl_6_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 3 NOT = { has_variable = sr_fl_7_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 3 NOT = { has_variable = sr_fl_8_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 3 NOT = { has_variable = sr_fl_9_loc } } add = 1 }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 3 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 3 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 3 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 3 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 3 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 3 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 3 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 3 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 3 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = 1 }
 		}
 	}
 }
@@ -13951,15 +14059,15 @@ sr_loc_hostile_inbound_strength_mars = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 3 NOT = { has_variable = sr_fl_1_loc } } add = sr_fl_1_strength }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 3 NOT = { has_variable = sr_fl_2_loc } } add = sr_fl_2_strength }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 3 NOT = { has_variable = sr_fl_3_loc } } add = sr_fl_3_strength }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 3 NOT = { has_variable = sr_fl_4_loc } } add = sr_fl_4_strength }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 3 NOT = { has_variable = sr_fl_5_loc } } add = sr_fl_5_strength }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 3 NOT = { has_variable = sr_fl_6_loc } } add = sr_fl_6_strength }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 3 NOT = { has_variable = sr_fl_7_loc } } add = sr_fl_7_strength }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 3 NOT = { has_variable = sr_fl_8_loc } } add = sr_fl_8_strength }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 3 NOT = { has_variable = sr_fl_9_loc } } add = sr_fl_9_strength }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 3 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = sr_fl_1_strength }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 3 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = sr_fl_2_strength }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 3 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = sr_fl_3_strength }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 3 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = sr_fl_4_strength }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 3 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = sr_fl_5_strength }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 3 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = sr_fl_6_strength }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 3 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = sr_fl_7_strength }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 3 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = sr_fl_8_strength }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 3 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = sr_fl_9_strength }
 		}
 	}
 }
@@ -13971,15 +14079,15 @@ sr_loc_hostile_inbound_first_mars = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 3 NOT = { has_variable = sr_fl_1_loc } } max = var:sr_fl_1_arrive }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 3 NOT = { has_variable = sr_fl_2_loc } } max = var:sr_fl_2_arrive }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 3 NOT = { has_variable = sr_fl_3_loc } } max = var:sr_fl_3_arrive }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 3 NOT = { has_variable = sr_fl_4_loc } } max = var:sr_fl_4_arrive }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 3 NOT = { has_variable = sr_fl_5_loc } } max = var:sr_fl_5_arrive }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 3 NOT = { has_variable = sr_fl_6_loc } } max = var:sr_fl_6_arrive }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 3 NOT = { has_variable = sr_fl_7_loc } } max = var:sr_fl_7_arrive }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 3 NOT = { has_variable = sr_fl_8_loc } } max = var:sr_fl_8_arrive }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 3 NOT = { has_variable = sr_fl_9_loc } } max = var:sr_fl_9_arrive }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 3 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } max = var:sr_fl_1_arrive }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 3 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } max = var:sr_fl_2_arrive }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 3 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } max = var:sr_fl_3_arrive }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 3 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } max = var:sr_fl_4_arrive }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 3 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } max = var:sr_fl_5_arrive }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 3 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } max = var:sr_fl_6_arrive }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 3 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } max = var:sr_fl_7_arrive }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 3 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } max = var:sr_fl_8_arrive }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 3 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } max = var:sr_fl_9_arrive }
 		}
 	}
 }
@@ -13990,15 +14098,15 @@ sr_loc_hostile_inbound_count_asteroids = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 4 NOT = { has_variable = sr_fl_1_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 4 NOT = { has_variable = sr_fl_2_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 4 NOT = { has_variable = sr_fl_3_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 4 NOT = { has_variable = sr_fl_4_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 4 NOT = { has_variable = sr_fl_5_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 4 NOT = { has_variable = sr_fl_6_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 4 NOT = { has_variable = sr_fl_7_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 4 NOT = { has_variable = sr_fl_8_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 4 NOT = { has_variable = sr_fl_9_loc } } add = 1 }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 4 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 4 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 4 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 4 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 4 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 4 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 4 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 4 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 4 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = 1 }
 		}
 	}
 }
@@ -14009,15 +14117,15 @@ sr_loc_hostile_inbound_strength_asteroids = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 4 NOT = { has_variable = sr_fl_1_loc } } add = sr_fl_1_strength }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 4 NOT = { has_variable = sr_fl_2_loc } } add = sr_fl_2_strength }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 4 NOT = { has_variable = sr_fl_3_loc } } add = sr_fl_3_strength }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 4 NOT = { has_variable = sr_fl_4_loc } } add = sr_fl_4_strength }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 4 NOT = { has_variable = sr_fl_5_loc } } add = sr_fl_5_strength }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 4 NOT = { has_variable = sr_fl_6_loc } } add = sr_fl_6_strength }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 4 NOT = { has_variable = sr_fl_7_loc } } add = sr_fl_7_strength }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 4 NOT = { has_variable = sr_fl_8_loc } } add = sr_fl_8_strength }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 4 NOT = { has_variable = sr_fl_9_loc } } add = sr_fl_9_strength }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 4 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = sr_fl_1_strength }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 4 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = sr_fl_2_strength }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 4 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = sr_fl_3_strength }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 4 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = sr_fl_4_strength }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 4 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = sr_fl_5_strength }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 4 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = sr_fl_6_strength }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 4 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = sr_fl_7_strength }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 4 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = sr_fl_8_strength }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 4 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = sr_fl_9_strength }
 		}
 	}
 }
@@ -14029,15 +14137,15 @@ sr_loc_hostile_inbound_first_asteroids = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 4 NOT = { has_variable = sr_fl_1_loc } } max = var:sr_fl_1_arrive }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 4 NOT = { has_variable = sr_fl_2_loc } } max = var:sr_fl_2_arrive }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 4 NOT = { has_variable = sr_fl_3_loc } } max = var:sr_fl_3_arrive }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 4 NOT = { has_variable = sr_fl_4_loc } } max = var:sr_fl_4_arrive }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 4 NOT = { has_variable = sr_fl_5_loc } } max = var:sr_fl_5_arrive }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 4 NOT = { has_variable = sr_fl_6_loc } } max = var:sr_fl_6_arrive }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 4 NOT = { has_variable = sr_fl_7_loc } } max = var:sr_fl_7_arrive }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 4 NOT = { has_variable = sr_fl_8_loc } } max = var:sr_fl_8_arrive }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 4 NOT = { has_variable = sr_fl_9_loc } } max = var:sr_fl_9_arrive }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 4 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } max = var:sr_fl_1_arrive }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 4 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } max = var:sr_fl_2_arrive }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 4 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } max = var:sr_fl_3_arrive }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 4 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } max = var:sr_fl_4_arrive }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 4 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } max = var:sr_fl_5_arrive }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 4 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } max = var:sr_fl_6_arrive }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 4 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } max = var:sr_fl_7_arrive }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 4 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } max = var:sr_fl_8_arrive }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 4 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } max = var:sr_fl_9_arrive }
 		}
 	}
 }
@@ -14048,15 +14156,15 @@ sr_loc_hostile_inbound_count_jupiter = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 5 NOT = { has_variable = sr_fl_1_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 5 NOT = { has_variable = sr_fl_2_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 5 NOT = { has_variable = sr_fl_3_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 5 NOT = { has_variable = sr_fl_4_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 5 NOT = { has_variable = sr_fl_5_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 5 NOT = { has_variable = sr_fl_6_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 5 NOT = { has_variable = sr_fl_7_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 5 NOT = { has_variable = sr_fl_8_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 5 NOT = { has_variable = sr_fl_9_loc } } add = 1 }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 5 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 5 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 5 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 5 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 5 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 5 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 5 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 5 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 5 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = 1 }
 		}
 	}
 }
@@ -14067,15 +14175,15 @@ sr_loc_hostile_inbound_strength_jupiter = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 5 NOT = { has_variable = sr_fl_1_loc } } add = sr_fl_1_strength }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 5 NOT = { has_variable = sr_fl_2_loc } } add = sr_fl_2_strength }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 5 NOT = { has_variable = sr_fl_3_loc } } add = sr_fl_3_strength }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 5 NOT = { has_variable = sr_fl_4_loc } } add = sr_fl_4_strength }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 5 NOT = { has_variable = sr_fl_5_loc } } add = sr_fl_5_strength }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 5 NOT = { has_variable = sr_fl_6_loc } } add = sr_fl_6_strength }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 5 NOT = { has_variable = sr_fl_7_loc } } add = sr_fl_7_strength }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 5 NOT = { has_variable = sr_fl_8_loc } } add = sr_fl_8_strength }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 5 NOT = { has_variable = sr_fl_9_loc } } add = sr_fl_9_strength }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 5 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = sr_fl_1_strength }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 5 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = sr_fl_2_strength }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 5 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = sr_fl_3_strength }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 5 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = sr_fl_4_strength }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 5 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = sr_fl_5_strength }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 5 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = sr_fl_6_strength }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 5 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = sr_fl_7_strength }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 5 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = sr_fl_8_strength }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 5 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = sr_fl_9_strength }
 		}
 	}
 }
@@ -14087,15 +14195,15 @@ sr_loc_hostile_inbound_first_jupiter = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 5 NOT = { has_variable = sr_fl_1_loc } } max = var:sr_fl_1_arrive }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 5 NOT = { has_variable = sr_fl_2_loc } } max = var:sr_fl_2_arrive }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 5 NOT = { has_variable = sr_fl_3_loc } } max = var:sr_fl_3_arrive }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 5 NOT = { has_variable = sr_fl_4_loc } } max = var:sr_fl_4_arrive }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 5 NOT = { has_variable = sr_fl_5_loc } } max = var:sr_fl_5_arrive }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 5 NOT = { has_variable = sr_fl_6_loc } } max = var:sr_fl_6_arrive }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 5 NOT = { has_variable = sr_fl_7_loc } } max = var:sr_fl_7_arrive }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 5 NOT = { has_variable = sr_fl_8_loc } } max = var:sr_fl_8_arrive }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 5 NOT = { has_variable = sr_fl_9_loc } } max = var:sr_fl_9_arrive }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 5 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } max = var:sr_fl_1_arrive }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 5 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } max = var:sr_fl_2_arrive }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 5 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } max = var:sr_fl_3_arrive }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 5 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } max = var:sr_fl_4_arrive }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 5 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } max = var:sr_fl_5_arrive }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 5 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } max = var:sr_fl_6_arrive }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 5 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } max = var:sr_fl_7_arrive }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 5 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } max = var:sr_fl_8_arrive }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 5 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } max = var:sr_fl_9_arrive }
 		}
 	}
 }
@@ -14106,15 +14214,15 @@ sr_loc_hostile_inbound_count_saturn = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 6 NOT = { has_variable = sr_fl_1_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 6 NOT = { has_variable = sr_fl_2_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 6 NOT = { has_variable = sr_fl_3_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 6 NOT = { has_variable = sr_fl_4_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 6 NOT = { has_variable = sr_fl_5_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 6 NOT = { has_variable = sr_fl_6_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 6 NOT = { has_variable = sr_fl_7_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 6 NOT = { has_variable = sr_fl_8_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 6 NOT = { has_variable = sr_fl_9_loc } } add = 1 }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 6 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 6 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 6 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 6 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 6 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 6 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 6 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 6 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 6 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = 1 }
 		}
 	}
 }
@@ -14125,15 +14233,15 @@ sr_loc_hostile_inbound_strength_saturn = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 6 NOT = { has_variable = sr_fl_1_loc } } add = sr_fl_1_strength }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 6 NOT = { has_variable = sr_fl_2_loc } } add = sr_fl_2_strength }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 6 NOT = { has_variable = sr_fl_3_loc } } add = sr_fl_3_strength }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 6 NOT = { has_variable = sr_fl_4_loc } } add = sr_fl_4_strength }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 6 NOT = { has_variable = sr_fl_5_loc } } add = sr_fl_5_strength }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 6 NOT = { has_variable = sr_fl_6_loc } } add = sr_fl_6_strength }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 6 NOT = { has_variable = sr_fl_7_loc } } add = sr_fl_7_strength }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 6 NOT = { has_variable = sr_fl_8_loc } } add = sr_fl_8_strength }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 6 NOT = { has_variable = sr_fl_9_loc } } add = sr_fl_9_strength }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 6 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = sr_fl_1_strength }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 6 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = sr_fl_2_strength }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 6 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = sr_fl_3_strength }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 6 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = sr_fl_4_strength }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 6 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = sr_fl_5_strength }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 6 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = sr_fl_6_strength }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 6 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = sr_fl_7_strength }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 6 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = sr_fl_8_strength }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 6 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = sr_fl_9_strength }
 		}
 	}
 }
@@ -14145,15 +14253,15 @@ sr_loc_hostile_inbound_first_saturn = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 6 NOT = { has_variable = sr_fl_1_loc } } max = var:sr_fl_1_arrive }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 6 NOT = { has_variable = sr_fl_2_loc } } max = var:sr_fl_2_arrive }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 6 NOT = { has_variable = sr_fl_3_loc } } max = var:sr_fl_3_arrive }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 6 NOT = { has_variable = sr_fl_4_loc } } max = var:sr_fl_4_arrive }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 6 NOT = { has_variable = sr_fl_5_loc } } max = var:sr_fl_5_arrive }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 6 NOT = { has_variable = sr_fl_6_loc } } max = var:sr_fl_6_arrive }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 6 NOT = { has_variable = sr_fl_7_loc } } max = var:sr_fl_7_arrive }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 6 NOT = { has_variable = sr_fl_8_loc } } max = var:sr_fl_8_arrive }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 6 NOT = { has_variable = sr_fl_9_loc } } max = var:sr_fl_9_arrive }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 6 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } max = var:sr_fl_1_arrive }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 6 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } max = var:sr_fl_2_arrive }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 6 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } max = var:sr_fl_3_arrive }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 6 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } max = var:sr_fl_4_arrive }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 6 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } max = var:sr_fl_5_arrive }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 6 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } max = var:sr_fl_6_arrive }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 6 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } max = var:sr_fl_7_arrive }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 6 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } max = var:sr_fl_8_arrive }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 6 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } max = var:sr_fl_9_arrive }
 		}
 	}
 }
@@ -14164,15 +14272,15 @@ sr_loc_hostile_inbound_count_uranus = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 7 NOT = { has_variable = sr_fl_1_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 7 NOT = { has_variable = sr_fl_2_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 7 NOT = { has_variable = sr_fl_3_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 7 NOT = { has_variable = sr_fl_4_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 7 NOT = { has_variable = sr_fl_5_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 7 NOT = { has_variable = sr_fl_6_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 7 NOT = { has_variable = sr_fl_7_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 7 NOT = { has_variable = sr_fl_8_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 7 NOT = { has_variable = sr_fl_9_loc } } add = 1 }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 7 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 7 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 7 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 7 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 7 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 7 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 7 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 7 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 7 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = 1 }
 		}
 	}
 }
@@ -14183,15 +14291,15 @@ sr_loc_hostile_inbound_strength_uranus = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 7 NOT = { has_variable = sr_fl_1_loc } } add = sr_fl_1_strength }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 7 NOT = { has_variable = sr_fl_2_loc } } add = sr_fl_2_strength }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 7 NOT = { has_variable = sr_fl_3_loc } } add = sr_fl_3_strength }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 7 NOT = { has_variable = sr_fl_4_loc } } add = sr_fl_4_strength }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 7 NOT = { has_variable = sr_fl_5_loc } } add = sr_fl_5_strength }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 7 NOT = { has_variable = sr_fl_6_loc } } add = sr_fl_6_strength }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 7 NOT = { has_variable = sr_fl_7_loc } } add = sr_fl_7_strength }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 7 NOT = { has_variable = sr_fl_8_loc } } add = sr_fl_8_strength }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 7 NOT = { has_variable = sr_fl_9_loc } } add = sr_fl_9_strength }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 7 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = sr_fl_1_strength }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 7 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = sr_fl_2_strength }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 7 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = sr_fl_3_strength }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 7 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = sr_fl_4_strength }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 7 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = sr_fl_5_strength }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 7 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = sr_fl_6_strength }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 7 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = sr_fl_7_strength }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 7 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = sr_fl_8_strength }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 7 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = sr_fl_9_strength }
 		}
 	}
 }
@@ -14203,15 +14311,15 @@ sr_loc_hostile_inbound_first_uranus = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 7 NOT = { has_variable = sr_fl_1_loc } } max = var:sr_fl_1_arrive }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 7 NOT = { has_variable = sr_fl_2_loc } } max = var:sr_fl_2_arrive }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 7 NOT = { has_variable = sr_fl_3_loc } } max = var:sr_fl_3_arrive }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 7 NOT = { has_variable = sr_fl_4_loc } } max = var:sr_fl_4_arrive }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 7 NOT = { has_variable = sr_fl_5_loc } } max = var:sr_fl_5_arrive }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 7 NOT = { has_variable = sr_fl_6_loc } } max = var:sr_fl_6_arrive }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 7 NOT = { has_variable = sr_fl_7_loc } } max = var:sr_fl_7_arrive }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 7 NOT = { has_variable = sr_fl_8_loc } } max = var:sr_fl_8_arrive }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 7 NOT = { has_variable = sr_fl_9_loc } } max = var:sr_fl_9_arrive }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 7 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } max = var:sr_fl_1_arrive }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 7 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } max = var:sr_fl_2_arrive }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 7 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } max = var:sr_fl_3_arrive }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 7 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } max = var:sr_fl_4_arrive }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 7 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } max = var:sr_fl_5_arrive }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 7 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } max = var:sr_fl_6_arrive }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 7 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } max = var:sr_fl_7_arrive }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 7 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } max = var:sr_fl_8_arrive }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 7 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } max = var:sr_fl_9_arrive }
 		}
 	}
 }
@@ -14222,15 +14330,15 @@ sr_loc_hostile_inbound_count_neptune = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 8 NOT = { has_variable = sr_fl_1_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 8 NOT = { has_variable = sr_fl_2_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 8 NOT = { has_variable = sr_fl_3_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 8 NOT = { has_variable = sr_fl_4_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 8 NOT = { has_variable = sr_fl_5_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 8 NOT = { has_variable = sr_fl_6_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 8 NOT = { has_variable = sr_fl_7_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 8 NOT = { has_variable = sr_fl_8_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 8 NOT = { has_variable = sr_fl_9_loc } } add = 1 }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 8 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 8 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 8 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 8 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 8 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 8 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 8 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 8 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 8 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = 1 }
 		}
 	}
 }
@@ -14241,15 +14349,15 @@ sr_loc_hostile_inbound_strength_neptune = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 8 NOT = { has_variable = sr_fl_1_loc } } add = sr_fl_1_strength }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 8 NOT = { has_variable = sr_fl_2_loc } } add = sr_fl_2_strength }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 8 NOT = { has_variable = sr_fl_3_loc } } add = sr_fl_3_strength }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 8 NOT = { has_variable = sr_fl_4_loc } } add = sr_fl_4_strength }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 8 NOT = { has_variable = sr_fl_5_loc } } add = sr_fl_5_strength }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 8 NOT = { has_variable = sr_fl_6_loc } } add = sr_fl_6_strength }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 8 NOT = { has_variable = sr_fl_7_loc } } add = sr_fl_7_strength }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 8 NOT = { has_variable = sr_fl_8_loc } } add = sr_fl_8_strength }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 8 NOT = { has_variable = sr_fl_9_loc } } add = sr_fl_9_strength }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 8 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = sr_fl_1_strength }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 8 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = sr_fl_2_strength }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 8 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = sr_fl_3_strength }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 8 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = sr_fl_4_strength }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 8 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = sr_fl_5_strength }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 8 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = sr_fl_6_strength }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 8 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = sr_fl_7_strength }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 8 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = sr_fl_8_strength }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 8 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = sr_fl_9_strength }
 		}
 	}
 }
@@ -14261,15 +14369,15 @@ sr_loc_hostile_inbound_first_neptune = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 8 NOT = { has_variable = sr_fl_1_loc } } max = var:sr_fl_1_arrive }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 8 NOT = { has_variable = sr_fl_2_loc } } max = var:sr_fl_2_arrive }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 8 NOT = { has_variable = sr_fl_3_loc } } max = var:sr_fl_3_arrive }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 8 NOT = { has_variable = sr_fl_4_loc } } max = var:sr_fl_4_arrive }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 8 NOT = { has_variable = sr_fl_5_loc } } max = var:sr_fl_5_arrive }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 8 NOT = { has_variable = sr_fl_6_loc } } max = var:sr_fl_6_arrive }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 8 NOT = { has_variable = sr_fl_7_loc } } max = var:sr_fl_7_arrive }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 8 NOT = { has_variable = sr_fl_8_loc } } max = var:sr_fl_8_arrive }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 8 NOT = { has_variable = sr_fl_9_loc } } max = var:sr_fl_9_arrive }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 8 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } max = var:sr_fl_1_arrive }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 8 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } max = var:sr_fl_2_arrive }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 8 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } max = var:sr_fl_3_arrive }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 8 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } max = var:sr_fl_4_arrive }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 8 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } max = var:sr_fl_5_arrive }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 8 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } max = var:sr_fl_6_arrive }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 8 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } max = var:sr_fl_7_arrive }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 8 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } max = var:sr_fl_8_arrive }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 8 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } max = var:sr_fl_9_arrive }
 		}
 	}
 }
@@ -14280,15 +14388,15 @@ sr_loc_hostile_inbound_count_kuiper = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 9 NOT = { has_variable = sr_fl_1_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 9 NOT = { has_variable = sr_fl_2_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 9 NOT = { has_variable = sr_fl_3_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 9 NOT = { has_variable = sr_fl_4_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 9 NOT = { has_variable = sr_fl_5_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 9 NOT = { has_variable = sr_fl_6_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 9 NOT = { has_variable = sr_fl_7_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 9 NOT = { has_variable = sr_fl_8_loc } } add = 1 }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 9 NOT = { has_variable = sr_fl_9_loc } } add = 1 }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 9 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 9 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 9 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 9 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 9 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 9 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 9 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 9 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = 1 }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 9 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = 1 }
 		}
 	}
 }
@@ -14299,15 +14407,15 @@ sr_loc_hostile_inbound_strength_kuiper = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 9 NOT = { has_variable = sr_fl_1_loc } } add = sr_fl_1_strength }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 9 NOT = { has_variable = sr_fl_2_loc } } add = sr_fl_2_strength }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 9 NOT = { has_variable = sr_fl_3_loc } } add = sr_fl_3_strength }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 9 NOT = { has_variable = sr_fl_4_loc } } add = sr_fl_4_strength }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 9 NOT = { has_variable = sr_fl_5_loc } } add = sr_fl_5_strength }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 9 NOT = { has_variable = sr_fl_6_loc } } add = sr_fl_6_strength }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 9 NOT = { has_variable = sr_fl_7_loc } } add = sr_fl_7_strength }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 9 NOT = { has_variable = sr_fl_8_loc } } add = sr_fl_8_strength }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 9 NOT = { has_variable = sr_fl_9_loc } } add = sr_fl_9_strength }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 9 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = sr_fl_1_strength }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 9 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = sr_fl_2_strength }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 9 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = sr_fl_3_strength }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 9 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = sr_fl_4_strength }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 9 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = sr_fl_5_strength }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 9 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = sr_fl_6_strength }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 9 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = sr_fl_7_strength }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 9 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = sr_fl_8_strength }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 9 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = sr_fl_9_strength }
 		}
 	}
 }
@@ -14319,15 +14427,15 @@ sr_loc_hostile_inbound_first_kuiper = {
 		every_in_global_list = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes has_war_with = prev }
-			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 9 NOT = { has_variable = sr_fl_1_loc } } max = var:sr_fl_1_arrive }
-			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 9 NOT = { has_variable = sr_fl_2_loc } } max = var:sr_fl_2_arrive }
-			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 9 NOT = { has_variable = sr_fl_3_loc } } max = var:sr_fl_3_arrive }
-			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 9 NOT = { has_variable = sr_fl_4_loc } } max = var:sr_fl_4_arrive }
-			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 9 NOT = { has_variable = sr_fl_5_loc } } max = var:sr_fl_5_arrive }
-			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 9 NOT = { has_variable = sr_fl_6_loc } } max = var:sr_fl_6_arrive }
-			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 9 NOT = { has_variable = sr_fl_7_loc } } max = var:sr_fl_7_arrive }
-			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 9 NOT = { has_variable = sr_fl_8_loc } } max = var:sr_fl_8_arrive }
-			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 9 NOT = { has_variable = sr_fl_9_loc } } max = var:sr_fl_9_arrive }
+			if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 9 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } max = var:sr_fl_1_arrive }
+			if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 9 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } max = var:sr_fl_2_arrive }
+			if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 9 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } max = var:sr_fl_3_arrive }
+			if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 9 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } max = var:sr_fl_4_arrive }
+			if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 9 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } max = var:sr_fl_5_arrive }
+			if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 9 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } max = var:sr_fl_6_arrive }
+			if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 9 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } max = var:sr_fl_7_arrive }
+			if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 9 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } max = var:sr_fl_8_arrive }
+			if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 9 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } max = var:sr_fl_9_arrive }
 		}
 	}
 }

@@ -13519,172 +13519,172 @@ sr_cf_debug_dispatch_first = {
 	if = {
 		limit = { sr_cf_targetable_valles_marineris = yes sr_cf_departs_valles_marineris = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_valles_marineris }
-		sr_cf_dispatch = { KEY = valles_marineris INDEX = 1 BODY = mars }
+		sr_cf_dispatch = { KEY = valles_marineris INDEX = 1 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_olympus_mons = yes sr_cf_departs_olympus_mons = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_olympus_mons }
-		sr_cf_dispatch = { KEY = olympus_mons INDEX = 2 BODY = mars }
+		sr_cf_dispatch = { KEY = olympus_mons INDEX = 2 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_hellas_planitia = yes sr_cf_departs_hellas_planitia = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_hellas_planitia }
-		sr_cf_dispatch = { KEY = hellas_planitia INDEX = 3 BODY = mars }
+		sr_cf_dispatch = { KEY = hellas_planitia INDEX = 3 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_utopia_planitia = yes sr_cf_departs_utopia_planitia = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_utopia_planitia }
-		sr_cf_dispatch = { KEY = utopia_planitia INDEX = 4 BODY = mars }
+		sr_cf_dispatch = { KEY = utopia_planitia INDEX = 4 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_arcadia_planitia = yes sr_cf_departs_arcadia_planitia = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_arcadia_planitia }
-		sr_cf_dispatch = { KEY = arcadia_planitia INDEX = 5 BODY = mars }
+		sr_cf_dispatch = { KEY = arcadia_planitia INDEX = 5 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_ceres = yes sr_cf_departs_ceres = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_ceres }
-		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres }
+		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_vesta = yes sr_cf_departs_vesta = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_vesta }
-		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta }
+		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_psyche = yes sr_cf_departs_psyche = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_psyche }
-		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche }
+		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_pallas = yes sr_cf_departs_pallas = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_pallas }
-		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas }
+		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_hygiea = yes sr_cf_departs_hygiea = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_hygiea }
-		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea }
+		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_io = yes sr_cf_departs_io = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_io }
-		sr_cf_dispatch = { KEY = io INDEX = 11 BODY = jupiter }
+		sr_cf_dispatch = { KEY = io INDEX = 11 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_europa = yes sr_cf_departs_europa = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_europa }
-		sr_cf_dispatch = { KEY = europa INDEX = 12 BODY = jupiter }
+		sr_cf_dispatch = { KEY = europa INDEX = 12 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_ganymede = yes sr_cf_departs_ganymede = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_ganymede }
-		sr_cf_dispatch = { KEY = ganymede INDEX = 13 BODY = jupiter }
+		sr_cf_dispatch = { KEY = ganymede INDEX = 13 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_callisto = yes sr_cf_departs_callisto = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_callisto }
-		sr_cf_dispatch = { KEY = callisto INDEX = 14 BODY = jupiter }
+		sr_cf_dispatch = { KEY = callisto INDEX = 14 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_himalia = yes sr_cf_departs_himalia = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_himalia }
-		sr_cf_dispatch = { KEY = himalia INDEX = 15 BODY = jupiter }
+		sr_cf_dispatch = { KEY = himalia INDEX = 15 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_amalthea = yes sr_cf_departs_amalthea = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_amalthea }
-		sr_cf_dispatch = { KEY = amalthea INDEX = 16 BODY = jupiter }
+		sr_cf_dispatch = { KEY = amalthea INDEX = 16 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_venus = yes sr_cf_departs_venus = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_venus }
-		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus }
+		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus LOC = inner CODE = 2 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_mercury = yes sr_cf_departs_mercury = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_mercury }
-		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 }
+		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 LOC = inner CODE = 2 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_titan = yes sr_cf_departs_titan = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_titan }
-		sr_cf_dispatch = { KEY = titan INDEX = 19 BODY = saturn }
+		sr_cf_dispatch = { KEY = titan INDEX = 19 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_enceladus = yes sr_cf_departs_enceladus = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_enceladus }
-		sr_cf_dispatch = { KEY = enceladus INDEX = 20 BODY = saturn }
+		sr_cf_dispatch = { KEY = enceladus INDEX = 20 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_rhea = yes sr_cf_departs_rhea = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_rhea }
-		sr_cf_dispatch = { KEY = rhea INDEX = 21 BODY = saturn }
+		sr_cf_dispatch = { KEY = rhea INDEX = 21 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_mimas = yes sr_cf_departs_mimas = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_mimas }
-		sr_cf_dispatch = { KEY = mimas INDEX = 22 BODY = saturn }
+		sr_cf_dispatch = { KEY = mimas INDEX = 22 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_iapetus = yes sr_cf_departs_iapetus = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_iapetus }
-		sr_cf_dispatch = { KEY = iapetus INDEX = 23 BODY = saturn }
+		sr_cf_dispatch = { KEY = iapetus INDEX = 23 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_titania = yes sr_cf_departs_titania = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_titania }
-		sr_cf_dispatch = { KEY = titania INDEX = 24 BODY = uranus }
+		sr_cf_dispatch = { KEY = titania INDEX = 24 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_oberon = yes sr_cf_departs_oberon = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_oberon }
-		sr_cf_dispatch = { KEY = oberon INDEX = 25 BODY = uranus }
+		sr_cf_dispatch = { KEY = oberon INDEX = 25 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_miranda = yes sr_cf_departs_miranda = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_miranda }
-		sr_cf_dispatch = { KEY = miranda INDEX = 26 BODY = uranus }
+		sr_cf_dispatch = { KEY = miranda INDEX = 26 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_ariel = yes sr_cf_departs_ariel = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_ariel }
-		sr_cf_dispatch = { KEY = ariel INDEX = 27 BODY = uranus }
+		sr_cf_dispatch = { KEY = ariel INDEX = 27 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_triton = yes sr_cf_departs_triton = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_triton }
-		sr_cf_dispatch = { KEY = triton INDEX = 28 BODY = neptune }
+		sr_cf_dispatch = { KEY = triton INDEX = 28 BODY = neptune LOC = neptune CODE = 8 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_proteus = yes sr_cf_departs_proteus = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_proteus }
-		sr_cf_dispatch = { KEY = proteus INDEX = 29 BODY = neptune }
+		sr_cf_dispatch = { KEY = proteus INDEX = 29 BODY = neptune LOC = neptune CODE = 8 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_pluto = yes sr_cf_departs_pluto = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_pluto }
-		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = kuiper }
+		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_eris = yes sr_cf_departs_eris = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_eris }
-		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = kuiper }
+		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_makemake = yes sr_cf_departs_makemake = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_makemake }
-		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = kuiper }
+		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_haumea = yes sr_cf_departs_haumea = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_haumea }
-		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = kuiper }
+		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_sedna = yes sr_cf_departs_sedna = yes }
 		change_variable = { name = sr_progress_solar_colonization add = sr_cf_cost_sedna }
-		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = kuiper }
+		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_targetable_shackleton = yes sr_cf_departs_shackleton = yes }
@@ -14058,26 +14058,34 @@ sr_cf_dispatch_lunar = {
 	sr_cf_found_now_ungated = { KEY = $KEY$ }
 	sr_cf_after_found = { INDEX = $INDEX$ }
 }
-# A fleet leaves for the world KEY (index INDEX, Mercury: no window):
-# its cost spent, a slot filled, the world's inbound record.
+# A fleet leaves for the world KEY (index INDEX, Mercury: no window,
+# stage STAGE, at the fleet location LOC of code CODE): its cost spent, a slot
+# filled (under Full Colonies a fleet slot: colony ships design § 3.1), the
+# world's inbound record.
 sr_cf_dispatch_ungated = {
 	set_local_variable = { name = sr_cf_new_site value = $INDEX$ }
 	set_local_variable = { name = sr_cf_new_arrive value = sr_cf_arrival_$KEY$ }
+	set_local_variable = { name = sr_cf_new_stage value = $STAGE$ }
+	set_local_variable = { name = sr_cf_new_goal value = sr_cf_goal_$KEY$ }
 	set_variable = { name = sr_goal_before_colony value = sr_cf_cost_$KEY$ }
 	change_variable = { name = sr_progress_solar_colonization subtract = var:sr_goal_before_colony }
 	remove_variable = sr_goal_before_colony
-	sr_cf_store_new = yes
+	sr_cf_store_new = { LOC = $LOC$ CODE = $CODE$ }
 }
-# A fleet leaves for the world KEY (index INDEX, its launch window BODY):
-# its cost spent, a slot filled, the world's inbound record.
+# A fleet leaves for the world KEY (index INDEX, its launch window BODY,
+# stage STAGE, at the fleet location LOC of code CODE): its cost spent, a slot
+# filled (under Full Colonies a fleet slot: colony ships design § 3.1), the
+# world's inbound record.
 sr_cf_dispatch = {
 	set_local_variable = { name = sr_cf_new_site value = $INDEX$ }
 	set_local_variable = { name = sr_cf_new_arrive value = sr_cf_arrival_$KEY$ }
+	set_local_variable = { name = sr_cf_new_stage value = $STAGE$ }
+	set_local_variable = { name = sr_cf_new_goal value = sr_cf_goal_$KEY$ }
 	set_variable = { name = sr_goal_before_colony value = sr_cf_cost_$KEY$ }
 	change_variable = { name = sr_progress_solar_colonization subtract = var:sr_goal_before_colony }
 	sr_launch_window_gate_check = { BODY = $BODY$ }
 	remove_variable = sr_goal_before_colony
-	sr_cf_store_new = yes
+	sr_cf_store_new = { LOC = $LOC$ CODE = $CODE$ }
 }
 # The world KEY founded at once (Mercury, the Moon: no window).
 sr_cf_found_now_ungated = {
@@ -16176,139 +16184,139 @@ sr_cf_note_inbound_by_index = {
 sr_cf_dispatch_target = {
 	if = {
 		limit = { var:sr_cf_target = 1 }
-		sr_cf_dispatch = { KEY = valles_marineris INDEX = 1 BODY = mars }
+		sr_cf_dispatch = { KEY = valles_marineris INDEX = 1 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 2 }
-		sr_cf_dispatch = { KEY = olympus_mons INDEX = 2 BODY = mars }
+		sr_cf_dispatch = { KEY = olympus_mons INDEX = 2 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 3 }
-		sr_cf_dispatch = { KEY = hellas_planitia INDEX = 3 BODY = mars }
+		sr_cf_dispatch = { KEY = hellas_planitia INDEX = 3 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 4 }
-		sr_cf_dispatch = { KEY = utopia_planitia INDEX = 4 BODY = mars }
+		sr_cf_dispatch = { KEY = utopia_planitia INDEX = 4 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 5 }
-		sr_cf_dispatch = { KEY = arcadia_planitia INDEX = 5 BODY = mars }
+		sr_cf_dispatch = { KEY = arcadia_planitia INDEX = 5 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 6 }
-		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres }
+		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 7 }
-		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta }
+		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 8 }
-		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche }
+		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 9 }
-		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas }
+		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 10 }
-		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea }
+		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 11 }
-		sr_cf_dispatch = { KEY = io INDEX = 11 BODY = jupiter }
+		sr_cf_dispatch = { KEY = io INDEX = 11 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 12 }
-		sr_cf_dispatch = { KEY = europa INDEX = 12 BODY = jupiter }
+		sr_cf_dispatch = { KEY = europa INDEX = 12 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 13 }
-		sr_cf_dispatch = { KEY = ganymede INDEX = 13 BODY = jupiter }
+		sr_cf_dispatch = { KEY = ganymede INDEX = 13 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 14 }
-		sr_cf_dispatch = { KEY = callisto INDEX = 14 BODY = jupiter }
+		sr_cf_dispatch = { KEY = callisto INDEX = 14 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 15 }
-		sr_cf_dispatch = { KEY = himalia INDEX = 15 BODY = jupiter }
+		sr_cf_dispatch = { KEY = himalia INDEX = 15 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 16 }
-		sr_cf_dispatch = { KEY = amalthea INDEX = 16 BODY = jupiter }
+		sr_cf_dispatch = { KEY = amalthea INDEX = 16 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 17 }
-		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus }
+		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus LOC = inner CODE = 2 STAGE = 2 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 18 }
-		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 }
+		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 LOC = inner CODE = 2 STAGE = 3 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 19 }
-		sr_cf_dispatch = { KEY = titan INDEX = 19 BODY = saturn }
+		sr_cf_dispatch = { KEY = titan INDEX = 19 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 20 }
-		sr_cf_dispatch = { KEY = enceladus INDEX = 20 BODY = saturn }
+		sr_cf_dispatch = { KEY = enceladus INDEX = 20 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 21 }
-		sr_cf_dispatch = { KEY = rhea INDEX = 21 BODY = saturn }
+		sr_cf_dispatch = { KEY = rhea INDEX = 21 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 22 }
-		sr_cf_dispatch = { KEY = mimas INDEX = 22 BODY = saturn }
+		sr_cf_dispatch = { KEY = mimas INDEX = 22 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 23 }
-		sr_cf_dispatch = { KEY = iapetus INDEX = 23 BODY = saturn }
+		sr_cf_dispatch = { KEY = iapetus INDEX = 23 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 24 }
-		sr_cf_dispatch = { KEY = titania INDEX = 24 BODY = uranus }
+		sr_cf_dispatch = { KEY = titania INDEX = 24 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 25 }
-		sr_cf_dispatch = { KEY = oberon INDEX = 25 BODY = uranus }
+		sr_cf_dispatch = { KEY = oberon INDEX = 25 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 26 }
-		sr_cf_dispatch = { KEY = miranda INDEX = 26 BODY = uranus }
+		sr_cf_dispatch = { KEY = miranda INDEX = 26 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 27 }
-		sr_cf_dispatch = { KEY = ariel INDEX = 27 BODY = uranus }
+		sr_cf_dispatch = { KEY = ariel INDEX = 27 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 28 }
-		sr_cf_dispatch = { KEY = triton INDEX = 28 BODY = neptune }
+		sr_cf_dispatch = { KEY = triton INDEX = 28 BODY = neptune LOC = neptune CODE = 8 STAGE = 4 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 29 }
-		sr_cf_dispatch = { KEY = proteus INDEX = 29 BODY = neptune }
+		sr_cf_dispatch = { KEY = proteus INDEX = 29 BODY = neptune LOC = neptune CODE = 8 STAGE = 4 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 30 }
-		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = kuiper }
+		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 31 }
-		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = kuiper }
+		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 32 }
-		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = kuiper }
+		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 33 }
-		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = kuiper }
+		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 34 }
-		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = kuiper }
+		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { var:sr_cf_target = 35 }
@@ -16525,139 +16533,139 @@ sr_cf_found_target_now = {
 sr_cf_pick_auto = {
 	if = {
 		limit = { sr_cf_eligible_valles_marineris = yes sr_cf_score_valles_marineris >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = valles_marineris INDEX = 1 BODY = mars }
+		sr_cf_dispatch = { KEY = valles_marineris INDEX = 1 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_olympus_mons = yes sr_cf_score_olympus_mons >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = olympus_mons INDEX = 2 BODY = mars }
+		sr_cf_dispatch = { KEY = olympus_mons INDEX = 2 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_hellas_planitia = yes sr_cf_score_hellas_planitia >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = hellas_planitia INDEX = 3 BODY = mars }
+		sr_cf_dispatch = { KEY = hellas_planitia INDEX = 3 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_utopia_planitia = yes sr_cf_score_utopia_planitia >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = utopia_planitia INDEX = 4 BODY = mars }
+		sr_cf_dispatch = { KEY = utopia_planitia INDEX = 4 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_arcadia_planitia = yes sr_cf_score_arcadia_planitia >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = arcadia_planitia INDEX = 5 BODY = mars }
+		sr_cf_dispatch = { KEY = arcadia_planitia INDEX = 5 BODY = mars LOC = mars CODE = 3 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_ceres = yes sr_cf_score_ceres >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres }
+		sr_cf_dispatch = { KEY = ceres INDEX = 6 BODY = ceres LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_vesta = yes sr_cf_score_vesta >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta }
+		sr_cf_dispatch = { KEY = vesta INDEX = 7 BODY = vesta LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_psyche = yes sr_cf_score_psyche >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche }
+		sr_cf_dispatch = { KEY = psyche INDEX = 8 BODY = psyche LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_pallas = yes sr_cf_score_pallas >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas }
+		sr_cf_dispatch = { KEY = pallas INDEX = 9 BODY = pallas LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_hygiea = yes sr_cf_score_hygiea >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea }
+		sr_cf_dispatch = { KEY = hygiea INDEX = 10 BODY = hygiea LOC = asteroids CODE = 4 STAGE = 1 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_io = yes sr_cf_score_io >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = io INDEX = 11 BODY = jupiter }
+		sr_cf_dispatch = { KEY = io INDEX = 11 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_europa = yes sr_cf_score_europa >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = europa INDEX = 12 BODY = jupiter }
+		sr_cf_dispatch = { KEY = europa INDEX = 12 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_ganymede = yes sr_cf_score_ganymede >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = ganymede INDEX = 13 BODY = jupiter }
+		sr_cf_dispatch = { KEY = ganymede INDEX = 13 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_callisto = yes sr_cf_score_callisto >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = callisto INDEX = 14 BODY = jupiter }
+		sr_cf_dispatch = { KEY = callisto INDEX = 14 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_himalia = yes sr_cf_score_himalia >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = himalia INDEX = 15 BODY = jupiter }
+		sr_cf_dispatch = { KEY = himalia INDEX = 15 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_amalthea = yes sr_cf_score_amalthea >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = amalthea INDEX = 16 BODY = jupiter }
+		sr_cf_dispatch = { KEY = amalthea INDEX = 16 BODY = jupiter LOC = jupiter CODE = 5 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_venus = yes sr_cf_score_venus >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus }
+		sr_cf_dispatch = { KEY = venus INDEX = 17 BODY = venus LOC = inner CODE = 2 STAGE = 2 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_mercury = yes sr_cf_score_mercury >= local_var:sr_cf_best }
-		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 }
+		sr_cf_dispatch_ungated = { KEY = mercury INDEX = 18 LOC = inner CODE = 2 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_titan = yes sr_cf_score_titan >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = titan INDEX = 19 BODY = saturn }
+		sr_cf_dispatch = { KEY = titan INDEX = 19 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_enceladus = yes sr_cf_score_enceladus >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = enceladus INDEX = 20 BODY = saturn }
+		sr_cf_dispatch = { KEY = enceladus INDEX = 20 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_rhea = yes sr_cf_score_rhea >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = rhea INDEX = 21 BODY = saturn }
+		sr_cf_dispatch = { KEY = rhea INDEX = 21 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_mimas = yes sr_cf_score_mimas >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = mimas INDEX = 22 BODY = saturn }
+		sr_cf_dispatch = { KEY = mimas INDEX = 22 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_iapetus = yes sr_cf_score_iapetus >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = iapetus INDEX = 23 BODY = saturn }
+		sr_cf_dispatch = { KEY = iapetus INDEX = 23 BODY = saturn LOC = saturn CODE = 6 STAGE = 3 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_titania = yes sr_cf_score_titania >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = titania INDEX = 24 BODY = uranus }
+		sr_cf_dispatch = { KEY = titania INDEX = 24 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_oberon = yes sr_cf_score_oberon >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = oberon INDEX = 25 BODY = uranus }
+		sr_cf_dispatch = { KEY = oberon INDEX = 25 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_miranda = yes sr_cf_score_miranda >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = miranda INDEX = 26 BODY = uranus }
+		sr_cf_dispatch = { KEY = miranda INDEX = 26 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_ariel = yes sr_cf_score_ariel >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = ariel INDEX = 27 BODY = uranus }
+		sr_cf_dispatch = { KEY = ariel INDEX = 27 BODY = uranus LOC = uranus CODE = 7 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_triton = yes sr_cf_score_triton >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = triton INDEX = 28 BODY = neptune }
+		sr_cf_dispatch = { KEY = triton INDEX = 28 BODY = neptune LOC = neptune CODE = 8 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_proteus = yes sr_cf_score_proteus >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = proteus INDEX = 29 BODY = neptune }
+		sr_cf_dispatch = { KEY = proteus INDEX = 29 BODY = neptune LOC = neptune CODE = 8 STAGE = 4 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_pluto = yes sr_cf_score_pluto >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = kuiper }
+		sr_cf_dispatch = { KEY = pluto INDEX = 30 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_eris = yes sr_cf_score_eris >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = kuiper }
+		sr_cf_dispatch = { KEY = eris INDEX = 31 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_makemake = yes sr_cf_score_makemake >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = kuiper }
+		sr_cf_dispatch = { KEY = makemake INDEX = 32 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_haumea = yes sr_cf_score_haumea >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = kuiper }
+		sr_cf_dispatch = { KEY = haumea INDEX = 33 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_sedna = yes sr_cf_score_sedna >= local_var:sr_cf_best }
-		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = kuiper }
+		sr_cf_dispatch = { KEY = sedna INDEX = 34 BODY = kuiper LOC = kuiper CODE = 9 STAGE = 5 }
 	}
 	else_if = {
 		limit = { sr_cf_eligible_shackleton = yes sr_cf_score_shackleton >= local_var:sr_cf_best }

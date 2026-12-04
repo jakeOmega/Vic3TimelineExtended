@@ -1,0 +1,407 @@
+﻿# ============================================================================
+# SOLAR SYSTEM COLONIZATION — colony ships: colony fleets as real fleets
+# ============================================================================
+# Design: docs/superpowers/specs/2026-12-04-colony-ships-design.md (the owner's
+# play-test note S3: "make 'colony fleet' built in the solar colonization phase
+# of the space race spawn actual fleets, with a special 'colony' ship type, and
+# have it travel and colonize the same way as fleets travel and land troops").
+# Full Colonies only: Simple Colonies and Races Only keep the abstract colony
+# fleets of sr_colony_fleet_effects.txt (§ 4).
+#
+# A colony ship is a counted cargo of a fleet slot, as marines are:
+# sr_fl_<n>_colony (whole ships), _colony_stage (the stage whose goal paid for
+# them) and, on a fleet the programme dispatched, _colony_site (its world's
+# index). A ship has no strength, fire, crew, supply or upkeep. A fleet of
+# colony ships alone (sr_fl_<n>_colony_alone: ships aboard, strength below
+# sr_fl_minimum_strength) travels without a Space Command, never refits, draws
+# no supply and is in no location record (§ 3.6). The per-slot and per-world
+# blocks are generated (gen_space_fleets.render_colony_effects); this file
+# holds the one-slot logic, called with the slot as $N$.
+# ============================================================================
+
+# ---- Launch (Automatic, § 3.1) ---------------------------------------------------
+# Country scope, from sr_cf_store_new under Full Colonies, with
+# local_var:sr_cf_new_site (the world's index), _new_arrive (the month today's
+# colony fleet would land), _new_stage (its stage) and _new_goal (its goal, the
+# price of a ship) set: the programme's colony ship goes up in a fleet of its
+# own bound for the location LOC (code CODE), in the lowest empty slot. The AI
+# first sends a colony fleet of its own waiting at Earth with no site, when its
+# ships' stage and propellant serve (the owner's C-9 for the AI: "reuse at
+# Earth": sr_fl_cf_find_reuse). The launch checked a slot is free
+# (sr_cf_has_free_slot reads the fleet slots under Full).
+sr_cf_store_fleet = {
+	set_local_variable = { name = sr_fl_n value = 0 }
+	if = {
+		limit = { is_ai = yes }
+		sr_fl_cf_find_reuse = { LOC = $LOC$ }
+	}
+	if = {
+		limit = { local_var:sr_fl_n > 0 }
+		sr_fl_cf_reuse_by_local = { LOC = $LOC$ CODE = $CODE$ }
+	}
+	else = {
+		sr_fl_find_empty = yes
+		if = {
+			limit = { local_var:sr_fl_n > 0 }
+			sr_fl_cf_launch_by_local = { LOC = $LOC$ CODE = $CODE$ }
+		}
+	}
+}
+
+# A new colony ship in the empty slot N: a fleet at Earth on the nation's drive
+# (sr_fl_create), one ship of the world's stage, its propellant full (its
+# drive's capacity: no strength, so no tenders' share), then sent (§ 3.3). It
+# lands on the date today's colony fleet would, the first tick of that month.
+sr_fl_cf_launch = {
+	sr_fl_create = { N = $N$ CODE = 1 }
+	set_variable = { name = sr_fl_$N$_colony value = 1 }
+	set_variable = { name = sr_fl_$N$_colony_stage value = local_var:sr_cf_new_stage }
+	set_variable = { name = sr_fl_$N$_dv value = sr_fl_$N$_dv_capacity }
+	sr_fl_cf_send = { N = $N$ LOC = $LOC$ CODE = $CODE$ }
+	set_variable = {
+		name = sr_fl_$N$_arrive
+		value = {
+			value = local_var:sr_cf_new_arrive
+			multiply = 4
+		}
+	}
+	set_variable = {
+		name = sr_fl_$N$_leg_quarters
+		value = {
+			value = var:sr_fl_$N$_arrive
+			subtract = var:sr_fl_$N$_depart
+			min = 1
+		}
+	}
+}
+
+# The AI's colony fleet at Earth in slot N sent instead (§ 5): the price of a
+# ship, the world's goal, back into the bar, so the trip spends only an
+# off-window launch's premium; no new slot. It flies its own leg, at its own
+# drive, so its landing month goes into the inbound record as it is.
+sr_fl_cf_reuse = {
+	change_variable = { name = sr_progress_solar_colonization add = local_var:sr_cf_new_goal }
+	sr_fl_cf_send = { N = $N$ LOC = $LOC$ CODE = $CODE$ }
+	set_local_variable = {
+		name = sr_cf_new_arrive
+		value = {
+			value = var:sr_fl_$N$_arrive
+			add = 3
+			divide = 4
+			floor = yes
+		}
+	}
+}
+
+# Slot N, at Earth, goes as a programme fleet to the world in
+# local_var:sr_cf_new_site: stance Avoid, the leg's delta-v spent from its
+# propellant (sr_fl_dispatch; the launch's sr_cf_reach_<loc> made sure it fits).
+sr_fl_cf_send = {
+	set_variable = { name = sr_fl_$N$_colony_site value = local_var:sr_cf_new_site }
+	set_variable = { name = sr_fl_$N$_stance value = 1 }
+	sr_fl_dispatch = { N = $N$ LOC = $LOC$ CODE = $CODE$ }
+}
+
+# ---- Landing and Found (§ 3.4) -------------------------------------------------------
+# Global scope, each tick of the fleets' clock after the location records
+# (sr_fl_global_month, sr_fl_tick_step) and from the console: every programme
+# fleet at a location founds there (sr_fl_cf_land_at).
+sr_fl_cf_land_all = {
+	every_in_global_list = {
+		variable = sr_fleet_powers
+		limit = {
+			is_country_alive = yes
+			sr_fl_any_colony = yes
+		}
+		sr_fl_each_slot = { DO = cf_land }
+	}
+}
+
+# A programme fleet at a location founds there by itself, with no click: its
+# own world if Found is possible there, else another world there within its
+# ships' stage, one a ship (sr_fl_cf_found_here_at). With a fleet of a power at
+# war with us there it waits, and founds once the location is clear. With no
+# world there it may found, it stays there as an ordinary fleet (the owner's
+# C-9: "it should just be a fleet at that location"): its site is cleared and
+# a player hears of it (.92). The AI's review gives such a fleet its orders
+# (sr_fl_ai_cf_orders_at).
+sr_fl_cf_land_at = {
+	if = {
+		limit = {
+			sr_fl_$N$_cf_programme = yes
+			has_variable = sr_fl_$N$_loc
+		}
+		if = {
+			limit = { sr_fl_$N$_can_found = yes }
+			set_local_variable = { name = sr_cf_land_slot value = $N$ }
+			sr_cf_ship_found_ok = yes
+			while = {
+				limit = {
+					sr_fl_$N$_cf_programme = yes
+					sr_fl_$N$_can_found = yes
+				}
+				sr_fl_cf_found_here_at = { N = $N$ }
+			}
+		}
+		if = {
+			limit = {
+				sr_fl_$N$_cf_programme = yes
+				NOT = { sr_fl_$N$_enemy_here = yes }
+			}
+			sr_fl_cf_note_waiting = { N = $N$ }
+			remove_variable = sr_fl_$N$_colony_site
+		}
+		# Waiting out an enemy fleet is no fault of this pass: the self-check's
+		# mark, set by a month that read the location's record from before the
+		# enemy came, goes (sr_cf_ship_wait_check).
+		else_if = {
+			limit = {
+				sr_fl_$N$_cf_programme = yes
+				has_global_variable = sr_cf_ship_wait_since
+			}
+			remove_global_variable = sr_cf_ship_wait_since
+		}
+	}
+}
+
+# Slot N founds the world KEY (index INDEX), at its location, with one colony
+# ship: the claim, the founding event, the charter and the stage
+# (sr_site_found_<key>, sr_cf_after_found). A programme fleet that founds
+# another world than its own tells a player once (.92). A fleet left with no
+# colony ships and below the minimum strength is cleared; one with strength
+# keeps going as a warfleet.
+sr_fl_cf_found_site = {
+	if = {
+		limit = {
+			has_variable = sr_fl_$N$_colony_site
+			NOT = { var:sr_fl_$N$_colony_site = $INDEX$ }
+			NOT = { has_local_variable = sr_cf_diverted_noted }
+		}
+		set_local_variable = { name = sr_cf_diverted_noted value = yes }
+		sr_cf_note_diverted = { TARGET = var:sr_fl_$N$_colony_site FOUNDED = $INDEX$ }
+	}
+	sr_site_found_$KEY$ = yes
+	sr_cf_after_found = { INDEX = $INDEX$ }
+	change_variable = { name = sr_fl_$N$_colony subtract = 1 }
+	# A programme fleet that founded its own world has done its errand: any
+	# ships left aboard wait for orders, with no notice.
+	if = {
+		limit = {
+			has_variable = sr_fl_$N$_colony_site
+			var:sr_fl_$N$_colony_site = $INDEX$
+		}
+		remove_variable = sr_fl_$N$_colony_site
+	}
+	if = {
+		limit = { sr_fl_$N$_colony_value < 1 }
+		if = {
+			limit = { sr_fl_$N$_strength < sr_fl_minimum_strength }
+			sr_fl_clear_at = { N = $N$ }
+		}
+		else = {
+			remove_variable = sr_fl_$N$_colony
+			if = { limit = { has_variable = sr_fl_$N$_colony_stage } remove_variable = sr_fl_$N$_colony_stage }
+			if = { limit = { has_variable = sr_fl_$N$_colony_site } remove_variable = sr_fl_$N$_colony_site }
+		}
+	}
+}
+
+# A player's programme fleet found nothing to found at its location (C-9):
+# space_race_events.92's waiting text, naming its world.
+sr_fl_cf_note_waiting = {
+	if = {
+		limit = { is_player = yes }
+		set_variable = { name = sr_cf_notice_target value = var:sr_fl_$N$_colony_site }
+		set_variable = { name = sr_cf_notice_waiting value = yes }
+		if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
+		trigger_event = { id = space_race_events.92 days = 1 }
+	}
+}
+
+# ---- The inbound record (§ 6.4) ---------------------------------------------------------
+# Country scope, from sr_cf_rebuild_inbound under Full: a programme fleet in
+# flight counts in its world's inbound record, its landing month the month of
+# its landing tick, rounded up.
+sr_fl_cf_note_at = {
+	if = {
+		limit = {
+			has_variable = sr_fl_$N$_colony_site
+			has_variable = sr_fl_$N$_dest
+			has_variable = sr_fl_$N$_arrive
+			NOT = { has_variable = sr_fl_$N$_loc }
+		}
+		set_local_variable = { name = sr_cf_new_site value = var:sr_fl_$N$_colony_site }
+		set_local_variable = {
+			name = sr_cf_new_arrive
+			value = {
+				value = var:sr_fl_$N$_arrive
+				add = 3
+				divide = 4
+				floor = yes
+			}
+		}
+		sr_cf_note_inbound_by_index = yes
+	}
+}
+
+# ---- A fleet of colony ships alone: its month (§ 3.6) -------------------------------------
+# From sr_fl_month_at, in place of a warfleet's month. Military strength left
+# below the minimum (an escort beaten: § 3.5) goes, its crews and marines lost
+# as when a slot below the minimum is cleared; the colony ships stay as a fleet
+# of their own. Docked, its propellant refills as any fleet's (fully at Earth
+# or a propellant world's Spaceport, else a quarter of its capacity a month);
+# no refit, repair or supply.
+sr_fl_cf_month_at = {
+	if = {
+		limit = {
+			OR = {
+				sr_fl_$N$_strength_full > 0
+				sr_fl_$N$_marines_value > 0
+			}
+		}
+		set_local_variable = {
+			name = sr_pers_lost
+			value = {
+				value = sr_fl_$N$_strength_full
+				multiply = sr_pers_per_point
+				add = {
+					value = sr_fl_$N$_marines_value
+					multiply = sr_pers_per_battalion
+				}
+			}
+		}
+		sr_pers_note_lost = yes
+	}
+	sr_fl_strip_military_at = { N = $N$ }
+	if = {
+		limit = { sr_fl_$N$_docked = yes }
+		if = {
+			limit = { sr_fl_$N$_refills_fully = yes }
+			set_variable = { name = sr_fl_$N$_dv value = sr_fl_$N$_dv_capacity }
+		}
+		else = {
+			set_variable = {
+				name = sr_fl_$N$_dv
+				value = {
+					value = sr_fl_$N$_dv_capacity
+					multiply = sr_fl_port_refill_share
+					add = sr_fl_$N$_dv_value
+					max = sr_fl_$N$_dv_capacity
+				}
+			}
+		}
+	}
+	sr_cf_ship_wait_check = { N = $N$ }
+}
+
+# ---- The AI's orders for a colony fleet with no site (§ 5) ----------------------------------
+# Country scope, an AI fleet power's review, each slot. The owner's rule (C-9):
+# "I'd recommend they found if they can, return to earth if not. If neither is
+# possible, just delete the fleet for AI", where "'neither is possible' means
+# never possible" (agreed). A fleet of colony ships alone at a location with no
+# programme site (one that found nothing to found, or a player's an AI
+# inherited): it founds a world there it may found (at Earth, a lunar world);
+# else it goes home to Earth the first month the leg home fits its propellant;
+# else, if neither can ever happen, it is deleted: no world there it may found,
+# and no month's leg home fits the propellant it has left with no Spaceport of
+# ours there to refuel it (sr_fl_<n>_cf_never_home). At Earth the programme
+# sends it on its next launch to a world within its stage (sr_cf_store_fleet),
+# and with no unclaimed world of its stage or lower anywhere it is deleted
+# too. It is never sent on to another world.
+sr_fl_ai_cf_orders_at = {
+	if = {
+		limit = {
+			sr_fl_$N$_colony_alone = yes
+			has_variable = sr_fl_$N$_loc
+			NOT = { has_variable = sr_fl_$N$_colony_site }
+		}
+		if = {
+			limit = { sr_fl_$N$_can_found = yes }
+			while = {
+				limit = { sr_fl_$N$_can_found = yes }
+				sr_fl_cf_found_here_at = { N = $N$ }
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { var:sr_fl_$N$_loc = 1 }
+				sr_fl_$N$_may_depart_earth = yes
+			}
+			sr_fl_dispatch = { N = $N$ LOC = earth CODE = 1 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					AND = {
+						NOT = { var:sr_fl_$N$_loc = 1 }
+						NOT = { sr_fl_$N$_has_site_here = yes }
+						sr_fl_$N$_cf_never_home = yes
+					}
+					AND = {
+						var:sr_fl_$N$_loc = 1
+						NOT = { sr_fl_$N$_cf_any_site = yes }
+					}
+				}
+			}
+			sr_fl_clear_at = { N = $N$ }
+		}
+	}
+}
+
+# ---- Console (te_debug_space_race.3) ------------------------------------------------------
+# A programme fleet in flight lands now.
+sr_fl_cf_debug_land_at = {
+	if = {
+		limit = {
+			has_variable = sr_fl_$N$_colony_site
+			has_variable = sr_fl_$N$_arrive
+		}
+		set_variable = { name = sr_fl_$N$_arrive value = sr_fl_tick_now }
+		sr_fl_arrive_at = { N = $N$ }
+	}
+}
+
+# ---- Self-check: colony_ship_found (§ 10) ----------------------------------------------------
+# OK once a game, on the first programme fleet that founds on landing (from
+# sr_fl_cf_land_at, local_var:sr_cf_land_slot the slot). It also clears the
+# wait mark below, since every programme fleet that can found does so on the
+# tick it can.
+sr_cf_ship_found_ok = {
+	if = { limit = { has_global_variable = sr_cf_ship_wait_since } remove_global_variable = sr_cf_ship_wait_since }
+	if = {
+		limit = { NOT = { has_global_variable = sr_cf_ship_found_ok_logged } }
+		set_global_variable = { name = sr_cf_ship_found_ok_logged value = yes }
+		set_global_variable = { name = sr_cf_log_ship_slot value = local_var:sr_cf_land_slot }
+		debug_log = "TE_SELF_CHECK OK colony_ship_found slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a programme colony fleet founded on landing, on the fleets' clock: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# BROKEN once a game: in a slot's month, a programme fleet sits at a location
+# with a world it may found and no enemy fleet there, and one did two months
+# before with no founding since (the landing pass, every tick after the
+# location records, never reached it). The mark is the month first seen.
+sr_cf_ship_wait_check = {
+	if = {
+		limit = {
+			sr_fl_$N$_cf_programme = yes
+			sr_fl_$N$_can_found = yes
+			NOT = { has_global_variable = sr_cf_ship_found_broken_logged }
+		}
+		if = {
+			limit = { NOT = { has_global_variable = sr_cf_ship_wait_since } }
+			set_global_variable = { name = sr_cf_ship_wait_since value = te_history_month_index }
+		}
+		else_if = {
+			limit = {
+				te_history_month_index >= {
+					value = global_var:sr_cf_ship_wait_since
+					add = 2
+				}
+			}
+			set_global_variable = { name = sr_cf_ship_found_broken_logged value = yes }
+			set_global_variable = { name = sr_cf_log_ship_slot value = $N$ }
+			set_global_variable = { name = sr_cf_log_ship_site value = var:sr_fl_$N$_colony_site }
+			debug_log = "TE_SELF_CHECK BROKEN colony_ship_found slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] site=[GetGlobalVariable('sr_cf_log_ship_site').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a programme colony fleet sat two months at a location with a world it may found and no enemy fleet: sr_fl_cf_land_all did not reach it; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}

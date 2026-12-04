@@ -26,6 +26,7 @@ import gen_space_fleets as gsf  # noqa: E402
 
 FLEET_EFFECTS = ROOT / "common/scripted_effects/sr_fleet_effects.txt"
 COMBAT_EFFECTS = ROOT / "common/scripted_effects/sr_fleet_combat_effects.txt"
+COLONY_SHIP_EFFECTS = ROOT / "common/scripted_effects/sr_colony_ship_effects.txt"
 FLEET_VALUES = ROOT / "common/script_values/sr_fleet_values.txt"
 FLEET_TRIGGERS = ROOT / "common/scripted_triggers/sr_fleet_triggers.txt"
 SGUIS = ROOT / "common/scripted_guis/sr_fleet_sguis.txt"
@@ -113,7 +114,7 @@ class DebugLineTest(unittest.TestCase):
     (scripting_best_practices.md, "No $PARAM$ inside the string")."""
 
     def test_no_parameter_inside_a_debug_line(self):
-        for path in (FLEET_EFFECTS, COMBAT_EFFECTS, gsf.ROOT / gsf.EFFECTS_OUT, DEBUG_EVENTS):
+        for path in (FLEET_EFFECTS, COMBAT_EFFECTS, COLONY_SHIP_EFFECTS, gsf.ROOT / gsf.EFFECTS_OUT, DEBUG_EVENTS):
             for line in re.findall(r'debug_log = "([^"]*)"', _raw(path)):
                 with self.subTest(file=path.name, line=line[:60]):
                     self.assertNotIn("$", line)
@@ -123,7 +124,7 @@ class SlotTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.generated = _strip(_raw(gsf.ROOT / gsf.EFFECTS_OUT))
-        cls.hand = _strip(_raw(FLEET_EFFECTS)) + _strip(_raw(COMBAT_EFFECTS))
+        cls.hand = _strip(_raw(FLEET_EFFECTS)) + _strip(_raw(COMBAT_EFFECTS)) + _strip(_raw(COLONY_SHIP_EFFECTS))
 
     def test_every_slot_action_is_defined(self):
         for action in gsf.SLOT_ACTIONS:
@@ -2138,7 +2139,9 @@ class LunarAtEarthTest(unittest.TestCase):
         self.assertLess(lunar.index(gate), lunar.index("limit = { local_var:sr_ai_tgt > 0 }"))
         for n in range(1, gsf.SLOTS + 1):
             with self.subTest(slot=n):
-                self.assertIn(f"limit = {{ sr_fl_{n}_at_earth = yes sr_fl_{n}_marines_eff > local_var:sr_ai_need "
+                # a military fleet: colony fleets have orders of their own (colony ships design § 5)
+                self.assertIn(f"limit = {{ sr_fl_{n}_at_earth = yes sr_fl_{n}_ai_military = yes "
+                              f"sr_fl_{n}_marines_eff > local_var:sr_ai_need "
                               f"sr_fl_{n}_strength > local_var:sr_fl_best }}", pick)
                 self.assertRegex(lunar, rf"limit = \{{ local_var:sr_fl_n = {n} \}}\s*"
                                         rf"set_variable = \{{ name = sr_fl_{n}_posture value = 3 \}}\s*"
@@ -2395,7 +2398,9 @@ class EarthAlertTest(unittest.TestCase):
         cls.step = _block(cls.generated, "sr_earth_alert_step")
 
     def _bound(self, n, code):
-        return f"has_variable = sr_fl_{n}_dest var:sr_fl_{n}_dest = {code} NOT = {{ has_variable = sr_fl_{n}_loc }}"
+        # A fleet of colony ships alone raises no hostile-fleet alert (colony ships design § 3.6).
+        return (f"has_variable = sr_fl_{n}_dest var:sr_fl_{n}_dest = {code} NOT = {{ has_variable = sr_fl_{n}_loc }} "
+                f"NOT = {{ sr_fl_{n}_colony_alone = yes }}")
 
     def test_only_powers_at_war_count(self):
         for lc in gsf.LOCATIONS:
@@ -2747,7 +2752,11 @@ class NoSpaceCommandTest(unittest.TestCase):
                     self.assertIn("sr_sc_operational = yes", _block(self.generated, f"sr_fl_{n}_may_depart_{lc.key}"))
 
     def test_posture_and_target_orders_need_it(self):
-        def reason(key):
+        def reason(key, sgui=""):
+            if sgui == "sr_fleet_go_sgui":
+                # A fleet of colony ships alone goes with no Space Command (colony ships design § 3.3).
+                return (f"custom_tooltip = {{\n\t\t\ttext = {key}\n\t\t\tOR = {{\n\t\t\t\tsr_sc_operational = yes\n"
+                        "\t\t\t\tsr_fl_op_check = { TEST = colony_alone }\n\t\t\t}\n\t\t}")
             return f"custom_tooltip = {{\n\t\t\ttext = {key}\n\t\t\tsr_sc_operational = yes\n\t\t}}"
         # A direct child of is_valid (one tab deeper than is_valid itself), not
         # nested in the line before: last in the target button's gate (which has
@@ -2761,7 +2770,7 @@ class NoSpaceCommandTest(unittest.TestCase):
                                  ("sr_fleet_set_target_sgui", "sr_fl_req_space_command_short_tt", "\n\t}\n\n\teffect = {")):
             with self.subTest(sgui=sgui):
                 body = _block(self.sguis, sgui)
-                self.assertRegex(body, r"\t\t\}\n\s*(#[^\n]*\n\s*)*" + re.escape(reason(key)) + re.escape(after))
+                self.assertRegex(body, r"\t\t\}\n\s*(#[^\n]*\n\s*)*" + re.escape(reason(key, sgui)) + re.escape(after))
         # The destination popup's Choose isn't an order: it only picks.
         self.assertNotIn("sr_sc_operational", _block(self.sguis, "sr_fleet_set_dest_sgui"))
         # Go gives this reason before the generic one can_go would.
@@ -3196,7 +3205,9 @@ class TransferTest(unittest.TestCase):
     def test_all_into_an_existing_fleet_clears_the_source(self):
         """All of N: every role at share 1 (a role damaged to nothing takes its
         full along), every marine, and N cleared after, as Merge did."""
-        self.assertRegex(self.into, r"limit = \{ sr_fl_\$N\$_strength < sr_fl_minimum_strength \}\s*sr_fl_clear_at = \{ N = \$N\$ \}")
+        # A source left with colony ships aboard stays (colony ships design § 3.2).
+        self.assertRegex(self.into, r"limit = \{ sr_fl_\$N\$_strength < sr_fl_minimum_strength "
+                                    r"NOT = \{ sr_fl_\$N\$_carries_colony = yes \} \}\s*sr_fl_clear_at = \{ N = \$N\$ \}")
         self.assertLess(self.into.rindex("sr_fl_add_role_part"), self.into.index("sr_fl_clear_at = { N = $N$ }"))
         for n in range(1, gsf.SLOTS + 1):
             with self.subTest(slot=n):
@@ -4283,7 +4294,9 @@ class DestinationPopupTest(unittest.TestCase):
                 self.assertIn(f"sr_fl_{n}_at_earth = yes", body)
                 # no Space Command first: it pauses a refit, so "leave when the
                 # refit ends" would mislead
-                self.assertRegex(body, r"value = 0\s*if = \{ limit = \{ NOT = \{ sr_sc_operational = yes \} \} value = 4 \}")
+                # (a fleet of colony ships alone needs no Space Command: colony ships design § 3.3)
+                self.assertRegex(body, r"value = 0\s*if = \{ limit = \{ NOT = \{ sr_sc_operational = yes \} "
+                                       rf"NOT = \{{ sr_fl_{n}_colony_alone = yes \}} \}} value = 4 \}}")
                 # ... the same terms may_depart reads
                 self.assertIn(f"NOT = {{ sr_fl_{n}_refitting = yes }}", depart)
                 self.assertIn(f"sr_fl_{n}_strength >= sr_fl_minimum_strength", depart)
@@ -5067,9 +5080,9 @@ class HandWrittenWiringTest(unittest.TestCase):
         is set from that reason."""
         slot = _gui_type(self.gui, "te_sr_dest_slot")
         reasons = {1: ("refit", r"sr_fl_{n}_refitting = yes"),
-                   2: ("weak", r"sr_fl_{n}_strength < sr_fl_minimum_strength"),
+                   2: ("weak", r"sr_fl_{n}_strength < sr_fl_minimum_strength NOT = { sr_fl_{n}_colony_alone = yes }"),
                    3: ("barred", r"sr_fl_{n}_at_earth = yes sr_launches_barred = yes"),
-                   4: ("no_sc", r"NOT = { sr_sc_operational = yes }")}
+                   4: ("no_sc", r"NOT = { sr_sc_operational = yes } NOT = { sr_fl_{n}_colony_alone = yes }")}
         for code, (word, condition) in reasons.items():
             with self.subTest(code=code):
                 opener, note = _enclosing(slot, f'block "dp_why_{code}_visible" {{}}')

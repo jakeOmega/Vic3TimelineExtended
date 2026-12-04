@@ -131,10 +131,23 @@ sr_fl_1_target_known = {
 		AND = { var:sr_fl_1_target = 40 OR = { sr_cov_surveys_imbrium = yes global_var:sr_site_holder_imbrium ?= this } }
 	}
 }
+# Rapid response hulls alone, and no colony ships aboard (colony ships design
+# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.
 sr_fl_1_all_rapid = {
 	sr_fl_1_rapid_value > 0
 	sr_fl_1_rapid_value >= sr_fl_1_strength
+	NOT = { sr_fl_1_carries_colony = yes }
 }
+# Colony ships (colony ships design §§ 2, 3.6): one or more aboard; a fleet of
+# them alone, below the minimum military strength (it travels without
+# becoming a military fleet: no Space Command, crews, supply or upkeep, no
+# place in the location records); a programme fleet, dispatched by Automatic
+# to a world (_colony_site); and a military fleet, the only kind the AI's
+# fleet orders pick (§ 5).
+sr_fl_1_carries_colony = { sr_fl_1_colony_value >= 1 }
+sr_fl_1_colony_alone = { sr_fl_1_carries_colony = yes sr_fl_1_strength < sr_fl_minimum_strength }
+sr_fl_1_cf_programme = { has_variable = sr_fl_1_colony_site sr_fl_1_carries_colony = yes }
+sr_fl_1_ai_military = { sr_fl_1_strength >= sr_fl_minimum_strength NOT = { sr_fl_1_carries_colony = yes } }
 sr_fl_1_refitting = {
 	has_variable = sr_fl_1_refit_until
 	var:sr_fl_1_refit_until > te_history_month_index
@@ -221,80 +234,80 @@ sr_fl_1_may_depart_earth = {
 	has_variable = sr_fl_1_loc
 	NOT = { var:sr_fl_1_loc = 1 }
 	NOT = { sr_fl_1_refitting = yes }
-	sr_fl_1_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_1_strength >= sr_fl_minimum_strength sr_fl_1_colony_alone = yes }
 	sr_fl_1_dv_value >= sr_fl_1_leg_dv_earth
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_1_colony_alone = yes }
 }
 sr_fl_1_may_depart_inner = {
 	has_variable = sr_fl_1_loc
 	NOT = { var:sr_fl_1_loc = 2 }
 	NOT = { sr_fl_1_refitting = yes }
-	sr_fl_1_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_1_strength >= sr_fl_minimum_strength sr_fl_1_colony_alone = yes }
 	sr_fl_1_dv_value >= sr_fl_1_leg_dv_inner
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_1_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_1_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_1_may_depart_mars = {
 	has_variable = sr_fl_1_loc
 	NOT = { var:sr_fl_1_loc = 3 }
 	NOT = { sr_fl_1_refitting = yes }
-	sr_fl_1_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_1_strength >= sr_fl_minimum_strength sr_fl_1_colony_alone = yes }
 	sr_fl_1_dv_value >= sr_fl_1_leg_dv_mars
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_1_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_1_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_1_may_depart_asteroids = {
 	has_variable = sr_fl_1_loc
 	NOT = { var:sr_fl_1_loc = 4 }
 	NOT = { sr_fl_1_refitting = yes }
-	sr_fl_1_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_1_strength >= sr_fl_minimum_strength sr_fl_1_colony_alone = yes }
 	sr_fl_1_dv_value >= sr_fl_1_leg_dv_asteroids
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_1_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_1_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_1_may_depart_jupiter = {
 	has_variable = sr_fl_1_loc
 	NOT = { var:sr_fl_1_loc = 5 }
 	NOT = { sr_fl_1_refitting = yes }
-	sr_fl_1_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_1_strength >= sr_fl_minimum_strength sr_fl_1_colony_alone = yes }
 	sr_fl_1_dv_value >= sr_fl_1_leg_dv_jupiter
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_1_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_1_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_1_may_depart_saturn = {
 	has_variable = sr_fl_1_loc
 	NOT = { var:sr_fl_1_loc = 6 }
 	NOT = { sr_fl_1_refitting = yes }
-	sr_fl_1_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_1_strength >= sr_fl_minimum_strength sr_fl_1_colony_alone = yes }
 	sr_fl_1_dv_value >= sr_fl_1_leg_dv_saturn
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_1_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_1_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_1_may_depart_uranus = {
 	has_variable = sr_fl_1_loc
 	NOT = { var:sr_fl_1_loc = 7 }
 	NOT = { sr_fl_1_refitting = yes }
-	sr_fl_1_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_1_strength >= sr_fl_minimum_strength sr_fl_1_colony_alone = yes }
 	sr_fl_1_dv_value >= sr_fl_1_leg_dv_uranus
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_1_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_1_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_1_may_depart_neptune = {
 	has_variable = sr_fl_1_loc
 	NOT = { var:sr_fl_1_loc = 8 }
 	NOT = { sr_fl_1_refitting = yes }
-	sr_fl_1_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_1_strength >= sr_fl_minimum_strength sr_fl_1_colony_alone = yes }
 	sr_fl_1_dv_value >= sr_fl_1_leg_dv_neptune
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_1_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_1_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_1_may_depart_kuiper = {
 	has_variable = sr_fl_1_loc
 	NOT = { var:sr_fl_1_loc = 9 }
 	NOT = { sr_fl_1_refitting = yes }
-	sr_fl_1_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_1_strength >= sr_fl_minimum_strength sr_fl_1_colony_alone = yes }
 	sr_fl_1_dv_value >= sr_fl_1_leg_dv_kuiper
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_1_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_1_loc = 1 sr_launches_barred = yes } }
 }
 # 6d: it is at Earth, and nothing may leave Earth (sr_launches_barred).
@@ -679,9 +692,11 @@ sr_fl_1_can_target = {
 		AND = { NOT = { sr_fl_1_posture_value = 4 } sr_fl_1_has_hostile_world = yes }
 	}
 }
-# The AI's: at Earth, or where no world of ours is threatened.
+# The AI's: a military fleet (no colony ships aboard: colony ships design § 5),
+# at Earth, or where no world of ours is threatened.
 sr_fl_1_ai_free = {
 	has_variable = sr_fl_1_loc
+	sr_fl_1_ai_military = yes
 	NOT = { OR = { AND = { var:sr_fl_1_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_1_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_1_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_1_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_1_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_1_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_1_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_1_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
 # Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
@@ -988,6 +1003,95 @@ sr_fl_1_ai_attacks_kuiper = {
 	}
 	sr_fl_1_strength >= { value = sr_loc_ai_enemy_force_kuiper multiply = sr_fl_ai_attack_margin }
 }
+# Colony ships (colony ships design § 3.4): a fleet of a power at war with us
+# is at its location; a world there it may found (unclaimed, not ruined,
+# targetable: sr_cf_targetable_<key>; of its ships' stage or lower); and Found
+# is possible (both, no enemy fleet there: a battle settles that first).
+sr_fl_1_enemy_here = {
+	has_variable = sr_fl_1_loc
+	OR = {
+		AND = { var:sr_fl_1_loc = 1 sr_loc_ai_enemy_fleets_earth > 0 }
+		AND = { var:sr_fl_1_loc = 2 sr_loc_ai_enemy_fleets_inner > 0 }
+		AND = { var:sr_fl_1_loc = 3 sr_loc_ai_enemy_fleets_mars > 0 }
+		AND = { var:sr_fl_1_loc = 4 sr_loc_ai_enemy_fleets_asteroids > 0 }
+		AND = { var:sr_fl_1_loc = 5 sr_loc_ai_enemy_fleets_jupiter > 0 }
+		AND = { var:sr_fl_1_loc = 6 sr_loc_ai_enemy_fleets_saturn > 0 }
+		AND = { var:sr_fl_1_loc = 7 sr_loc_ai_enemy_fleets_uranus > 0 }
+		AND = { var:sr_fl_1_loc = 8 sr_loc_ai_enemy_fleets_neptune > 0 }
+		AND = { var:sr_fl_1_loc = 9 sr_loc_ai_enemy_fleets_kuiper > 0 }
+	}
+}
+sr_fl_1_has_site_here = {
+	sr_fl_1_carries_colony = yes
+	has_variable = sr_fl_1_loc
+	OR = {
+		AND = { var:sr_fl_1_loc = 1 OR = { AND = { sr_cf_targetable_shackleton = yes sr_fl_1_colony_stage_value >= 0 } AND = { sr_cf_targetable_peary = yes sr_fl_1_colony_stage_value >= 0 } AND = { sr_cf_targetable_tranquility = yes sr_fl_1_colony_stage_value >= 0 } AND = { sr_cf_targetable_marius_hills = yes sr_fl_1_colony_stage_value >= 0 } AND = { sr_cf_targetable_daedalus = yes sr_fl_1_colony_stage_value >= 0 } AND = { sr_cf_targetable_imbrium = yes sr_fl_1_colony_stage_value >= 0 } } }
+		AND = { var:sr_fl_1_loc = 2 OR = { AND = { sr_cf_targetable_venus = yes sr_fl_1_colony_stage_value >= 2 } AND = { sr_cf_targetable_mercury = yes sr_fl_1_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_1_loc = 3 OR = { AND = { sr_cf_targetable_valles_marineris = yes sr_fl_1_colony_stage_value >= 1 } AND = { sr_cf_targetable_olympus_mons = yes sr_fl_1_colony_stage_value >= 1 } AND = { sr_cf_targetable_hellas_planitia = yes sr_fl_1_colony_stage_value >= 1 } AND = { sr_cf_targetable_utopia_planitia = yes sr_fl_1_colony_stage_value >= 1 } AND = { sr_cf_targetable_arcadia_planitia = yes sr_fl_1_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_1_loc = 4 OR = { AND = { sr_cf_targetable_ceres = yes sr_fl_1_colony_stage_value >= 1 } AND = { sr_cf_targetable_vesta = yes sr_fl_1_colony_stage_value >= 1 } AND = { sr_cf_targetable_psyche = yes sr_fl_1_colony_stage_value >= 1 } AND = { sr_cf_targetable_pallas = yes sr_fl_1_colony_stage_value >= 1 } AND = { sr_cf_targetable_hygiea = yes sr_fl_1_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_1_loc = 5 OR = { AND = { sr_cf_targetable_io = yes sr_fl_1_colony_stage_value >= 2 } AND = { sr_cf_targetable_europa = yes sr_fl_1_colony_stage_value >= 2 } AND = { sr_cf_targetable_ganymede = yes sr_fl_1_colony_stage_value >= 2 } AND = { sr_cf_targetable_callisto = yes sr_fl_1_colony_stage_value >= 2 } AND = { sr_cf_targetable_himalia = yes sr_fl_1_colony_stage_value >= 2 } AND = { sr_cf_targetable_amalthea = yes sr_fl_1_colony_stage_value >= 2 } } }
+		AND = { var:sr_fl_1_loc = 6 OR = { AND = { sr_cf_targetable_titan = yes sr_fl_1_colony_stage_value >= 3 } AND = { sr_cf_targetable_enceladus = yes sr_fl_1_colony_stage_value >= 3 } AND = { sr_cf_targetable_rhea = yes sr_fl_1_colony_stage_value >= 3 } AND = { sr_cf_targetable_mimas = yes sr_fl_1_colony_stage_value >= 3 } AND = { sr_cf_targetable_iapetus = yes sr_fl_1_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_1_loc = 7 OR = { AND = { sr_cf_targetable_titania = yes sr_fl_1_colony_stage_value >= 4 } AND = { sr_cf_targetable_oberon = yes sr_fl_1_colony_stage_value >= 4 } AND = { sr_cf_targetable_miranda = yes sr_fl_1_colony_stage_value >= 4 } AND = { sr_cf_targetable_ariel = yes sr_fl_1_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_1_loc = 8 OR = { AND = { sr_cf_targetable_triton = yes sr_fl_1_colony_stage_value >= 4 } AND = { sr_cf_targetable_proteus = yes sr_fl_1_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_1_loc = 9 OR = { AND = { sr_cf_targetable_pluto = yes sr_fl_1_colony_stage_value >= 5 } AND = { sr_cf_targetable_eris = yes sr_fl_1_colony_stage_value >= 5 } AND = { sr_cf_targetable_makemake = yes sr_fl_1_colony_stage_value >= 5 } AND = { sr_cf_targetable_haumea = yes sr_fl_1_colony_stage_value >= 5 } AND = { sr_cf_targetable_sedna = yes sr_fl_1_colony_stage_value >= 5 } } }
+	}
+}
+sr_fl_1_can_found = { sr_fl_1_has_site_here = yes NOT = { sr_fl_1_enemy_here = yes } }
+# The leg home can never fit its propellant (colony ships design § 5, the
+# owner's rule for the AI: "'neither is possible' means never possible"): away
+# from Earth with no Spaceport of ours there to refuel it, and less propellant
+# than the leg home's best month at its drive (sr_leg_dv_best_<drive>_<loc>_earth).
+sr_fl_1_cf_never_home = {
+	has_variable = sr_fl_1_loc
+	NOT = { var:sr_fl_1_loc = 1 }
+	NOT = { sr_fl_1_docked = yes }
+	OR = {
+		AND = { var:sr_fl_1_loc = 2 sr_fl_1_drive_value = 0 sr_fl_1_dv_value < sr_leg_dv_best_chemical_inner_earth }
+		AND = { var:sr_fl_1_loc = 2 sr_fl_1_drive_value = 1 sr_fl_1_dv_value < sr_leg_dv_best_fusion_inner_earth }
+		AND = { var:sr_fl_1_loc = 2 sr_fl_1_drive_value = 2 sr_fl_1_dv_value < sr_leg_dv_best_torch_inner_earth }
+		AND = { var:sr_fl_1_loc = 2 sr_fl_1_drive_value >= 3 sr_fl_1_dv_value < sr_leg_dv_best_antimatter_inner_earth }
+		AND = { var:sr_fl_1_loc = 3 sr_fl_1_drive_value = 0 sr_fl_1_dv_value < sr_leg_dv_best_chemical_mars_earth }
+		AND = { var:sr_fl_1_loc = 3 sr_fl_1_drive_value = 1 sr_fl_1_dv_value < sr_leg_dv_best_fusion_mars_earth }
+		AND = { var:sr_fl_1_loc = 3 sr_fl_1_drive_value = 2 sr_fl_1_dv_value < sr_leg_dv_best_torch_mars_earth }
+		AND = { var:sr_fl_1_loc = 3 sr_fl_1_drive_value >= 3 sr_fl_1_dv_value < sr_leg_dv_best_antimatter_mars_earth }
+		AND = { var:sr_fl_1_loc = 4 sr_fl_1_drive_value = 0 sr_fl_1_dv_value < sr_leg_dv_best_chemical_asteroids_earth }
+		AND = { var:sr_fl_1_loc = 4 sr_fl_1_drive_value = 1 sr_fl_1_dv_value < sr_leg_dv_best_fusion_asteroids_earth }
+		AND = { var:sr_fl_1_loc = 4 sr_fl_1_drive_value = 2 sr_fl_1_dv_value < sr_leg_dv_best_torch_asteroids_earth }
+		AND = { var:sr_fl_1_loc = 4 sr_fl_1_drive_value >= 3 sr_fl_1_dv_value < sr_leg_dv_best_antimatter_asteroids_earth }
+		AND = { var:sr_fl_1_loc = 5 sr_fl_1_drive_value = 0 sr_fl_1_dv_value < sr_leg_dv_best_chemical_jupiter_earth }
+		AND = { var:sr_fl_1_loc = 5 sr_fl_1_drive_value = 1 sr_fl_1_dv_value < sr_leg_dv_best_fusion_jupiter_earth }
+		AND = { var:sr_fl_1_loc = 5 sr_fl_1_drive_value = 2 sr_fl_1_dv_value < sr_leg_dv_best_torch_jupiter_earth }
+		AND = { var:sr_fl_1_loc = 5 sr_fl_1_drive_value >= 3 sr_fl_1_dv_value < sr_leg_dv_best_antimatter_jupiter_earth }
+		AND = { var:sr_fl_1_loc = 6 sr_fl_1_drive_value = 0 sr_fl_1_dv_value < sr_leg_dv_best_chemical_saturn_earth }
+		AND = { var:sr_fl_1_loc = 6 sr_fl_1_drive_value = 1 sr_fl_1_dv_value < sr_leg_dv_best_fusion_saturn_earth }
+		AND = { var:sr_fl_1_loc = 6 sr_fl_1_drive_value = 2 sr_fl_1_dv_value < sr_leg_dv_best_torch_saturn_earth }
+		AND = { var:sr_fl_1_loc = 6 sr_fl_1_drive_value >= 3 sr_fl_1_dv_value < sr_leg_dv_best_antimatter_saturn_earth }
+		AND = { var:sr_fl_1_loc = 7 sr_fl_1_drive_value = 0 sr_fl_1_dv_value < sr_leg_dv_best_chemical_uranus_earth }
+		AND = { var:sr_fl_1_loc = 7 sr_fl_1_drive_value = 1 sr_fl_1_dv_value < sr_leg_dv_best_fusion_uranus_earth }
+		AND = { var:sr_fl_1_loc = 7 sr_fl_1_drive_value = 2 sr_fl_1_dv_value < sr_leg_dv_best_torch_uranus_earth }
+		AND = { var:sr_fl_1_loc = 7 sr_fl_1_drive_value >= 3 sr_fl_1_dv_value < sr_leg_dv_best_antimatter_uranus_earth }
+		AND = { var:sr_fl_1_loc = 8 sr_fl_1_drive_value = 0 sr_fl_1_dv_value < sr_leg_dv_best_chemical_neptune_earth }
+		AND = { var:sr_fl_1_loc = 8 sr_fl_1_drive_value = 1 sr_fl_1_dv_value < sr_leg_dv_best_fusion_neptune_earth }
+		AND = { var:sr_fl_1_loc = 8 sr_fl_1_drive_value = 2 sr_fl_1_dv_value < sr_leg_dv_best_torch_neptune_earth }
+		AND = { var:sr_fl_1_loc = 8 sr_fl_1_drive_value >= 3 sr_fl_1_dv_value < sr_leg_dv_best_antimatter_neptune_earth }
+		AND = { var:sr_fl_1_loc = 9 sr_fl_1_drive_value = 0 sr_fl_1_dv_value < sr_leg_dv_best_chemical_kuiper_earth }
+		AND = { var:sr_fl_1_loc = 9 sr_fl_1_drive_value = 1 sr_fl_1_dv_value < sr_leg_dv_best_fusion_kuiper_earth }
+		AND = { var:sr_fl_1_loc = 9 sr_fl_1_drive_value = 2 sr_fl_1_dv_value < sr_leg_dv_best_torch_kuiper_earth }
+		AND = { var:sr_fl_1_loc = 9 sr_fl_1_drive_value >= 3 sr_fl_1_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
+	}
+}
+# A world anywhere it could still found: unclaimed, of its ships' stage or lower
+# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
+sr_fl_1_cf_any_site = {
+	OR = {
+		AND = { sr_fl_1_colony_stage_value = 0 sr_cf_unclaimed_upto_0 = yes }
+		AND = { sr_fl_1_colony_stage_value = 1 sr_cf_unclaimed_upto_1 = yes }
+		AND = { sr_fl_1_colony_stage_value = 2 sr_cf_unclaimed_upto_2 = yes }
+		AND = { sr_fl_1_colony_stage_value = 3 sr_cf_unclaimed_upto_3 = yes }
+		AND = { sr_fl_1_colony_stage_value = 4 sr_cf_unclaimed_upto_4 = yes }
+		AND = { sr_fl_1_colony_stage_value = 5 sr_cf_unclaimed_upto_5 = yes }
+	}
+}
 
 # --- Slot 2 ---
 sr_fl_2_exists = { OR = { has_variable = sr_fl_2_loc has_variable = sr_fl_2_dest } }
@@ -1114,10 +1218,23 @@ sr_fl_2_target_known = {
 		AND = { var:sr_fl_2_target = 40 OR = { sr_cov_surveys_imbrium = yes global_var:sr_site_holder_imbrium ?= this } }
 	}
 }
+# Rapid response hulls alone, and no colony ships aboard (colony ships design
+# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.
 sr_fl_2_all_rapid = {
 	sr_fl_2_rapid_value > 0
 	sr_fl_2_rapid_value >= sr_fl_2_strength
+	NOT = { sr_fl_2_carries_colony = yes }
 }
+# Colony ships (colony ships design §§ 2, 3.6): one or more aboard; a fleet of
+# them alone, below the minimum military strength (it travels without
+# becoming a military fleet: no Space Command, crews, supply or upkeep, no
+# place in the location records); a programme fleet, dispatched by Automatic
+# to a world (_colony_site); and a military fleet, the only kind the AI's
+# fleet orders pick (§ 5).
+sr_fl_2_carries_colony = { sr_fl_2_colony_value >= 1 }
+sr_fl_2_colony_alone = { sr_fl_2_carries_colony = yes sr_fl_2_strength < sr_fl_minimum_strength }
+sr_fl_2_cf_programme = { has_variable = sr_fl_2_colony_site sr_fl_2_carries_colony = yes }
+sr_fl_2_ai_military = { sr_fl_2_strength >= sr_fl_minimum_strength NOT = { sr_fl_2_carries_colony = yes } }
 sr_fl_2_refitting = {
 	has_variable = sr_fl_2_refit_until
 	var:sr_fl_2_refit_until > te_history_month_index
@@ -1204,80 +1321,80 @@ sr_fl_2_may_depart_earth = {
 	has_variable = sr_fl_2_loc
 	NOT = { var:sr_fl_2_loc = 1 }
 	NOT = { sr_fl_2_refitting = yes }
-	sr_fl_2_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_2_strength >= sr_fl_minimum_strength sr_fl_2_colony_alone = yes }
 	sr_fl_2_dv_value >= sr_fl_2_leg_dv_earth
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_2_colony_alone = yes }
 }
 sr_fl_2_may_depart_inner = {
 	has_variable = sr_fl_2_loc
 	NOT = { var:sr_fl_2_loc = 2 }
 	NOT = { sr_fl_2_refitting = yes }
-	sr_fl_2_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_2_strength >= sr_fl_minimum_strength sr_fl_2_colony_alone = yes }
 	sr_fl_2_dv_value >= sr_fl_2_leg_dv_inner
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_2_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_2_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_2_may_depart_mars = {
 	has_variable = sr_fl_2_loc
 	NOT = { var:sr_fl_2_loc = 3 }
 	NOT = { sr_fl_2_refitting = yes }
-	sr_fl_2_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_2_strength >= sr_fl_minimum_strength sr_fl_2_colony_alone = yes }
 	sr_fl_2_dv_value >= sr_fl_2_leg_dv_mars
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_2_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_2_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_2_may_depart_asteroids = {
 	has_variable = sr_fl_2_loc
 	NOT = { var:sr_fl_2_loc = 4 }
 	NOT = { sr_fl_2_refitting = yes }
-	sr_fl_2_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_2_strength >= sr_fl_minimum_strength sr_fl_2_colony_alone = yes }
 	sr_fl_2_dv_value >= sr_fl_2_leg_dv_asteroids
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_2_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_2_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_2_may_depart_jupiter = {
 	has_variable = sr_fl_2_loc
 	NOT = { var:sr_fl_2_loc = 5 }
 	NOT = { sr_fl_2_refitting = yes }
-	sr_fl_2_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_2_strength >= sr_fl_minimum_strength sr_fl_2_colony_alone = yes }
 	sr_fl_2_dv_value >= sr_fl_2_leg_dv_jupiter
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_2_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_2_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_2_may_depart_saturn = {
 	has_variable = sr_fl_2_loc
 	NOT = { var:sr_fl_2_loc = 6 }
 	NOT = { sr_fl_2_refitting = yes }
-	sr_fl_2_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_2_strength >= sr_fl_minimum_strength sr_fl_2_colony_alone = yes }
 	sr_fl_2_dv_value >= sr_fl_2_leg_dv_saturn
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_2_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_2_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_2_may_depart_uranus = {
 	has_variable = sr_fl_2_loc
 	NOT = { var:sr_fl_2_loc = 7 }
 	NOT = { sr_fl_2_refitting = yes }
-	sr_fl_2_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_2_strength >= sr_fl_minimum_strength sr_fl_2_colony_alone = yes }
 	sr_fl_2_dv_value >= sr_fl_2_leg_dv_uranus
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_2_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_2_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_2_may_depart_neptune = {
 	has_variable = sr_fl_2_loc
 	NOT = { var:sr_fl_2_loc = 8 }
 	NOT = { sr_fl_2_refitting = yes }
-	sr_fl_2_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_2_strength >= sr_fl_minimum_strength sr_fl_2_colony_alone = yes }
 	sr_fl_2_dv_value >= sr_fl_2_leg_dv_neptune
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_2_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_2_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_2_may_depart_kuiper = {
 	has_variable = sr_fl_2_loc
 	NOT = { var:sr_fl_2_loc = 9 }
 	NOT = { sr_fl_2_refitting = yes }
-	sr_fl_2_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_2_strength >= sr_fl_minimum_strength sr_fl_2_colony_alone = yes }
 	sr_fl_2_dv_value >= sr_fl_2_leg_dv_kuiper
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_2_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_2_loc = 1 sr_launches_barred = yes } }
 }
 # 6d: it is at Earth, and nothing may leave Earth (sr_launches_barred).
@@ -1662,9 +1779,11 @@ sr_fl_2_can_target = {
 		AND = { NOT = { sr_fl_2_posture_value = 4 } sr_fl_2_has_hostile_world = yes }
 	}
 }
-# The AI's: at Earth, or where no world of ours is threatened.
+# The AI's: a military fleet (no colony ships aboard: colony ships design § 5),
+# at Earth, or where no world of ours is threatened.
 sr_fl_2_ai_free = {
 	has_variable = sr_fl_2_loc
+	sr_fl_2_ai_military = yes
 	NOT = { OR = { AND = { var:sr_fl_2_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_2_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_2_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_2_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_2_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_2_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_2_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_2_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
 # Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
@@ -1971,6 +2090,95 @@ sr_fl_2_ai_attacks_kuiper = {
 	}
 	sr_fl_2_strength >= { value = sr_loc_ai_enemy_force_kuiper multiply = sr_fl_ai_attack_margin }
 }
+# Colony ships (colony ships design § 3.4): a fleet of a power at war with us
+# is at its location; a world there it may found (unclaimed, not ruined,
+# targetable: sr_cf_targetable_<key>; of its ships' stage or lower); and Found
+# is possible (both, no enemy fleet there: a battle settles that first).
+sr_fl_2_enemy_here = {
+	has_variable = sr_fl_2_loc
+	OR = {
+		AND = { var:sr_fl_2_loc = 1 sr_loc_ai_enemy_fleets_earth > 0 }
+		AND = { var:sr_fl_2_loc = 2 sr_loc_ai_enemy_fleets_inner > 0 }
+		AND = { var:sr_fl_2_loc = 3 sr_loc_ai_enemy_fleets_mars > 0 }
+		AND = { var:sr_fl_2_loc = 4 sr_loc_ai_enemy_fleets_asteroids > 0 }
+		AND = { var:sr_fl_2_loc = 5 sr_loc_ai_enemy_fleets_jupiter > 0 }
+		AND = { var:sr_fl_2_loc = 6 sr_loc_ai_enemy_fleets_saturn > 0 }
+		AND = { var:sr_fl_2_loc = 7 sr_loc_ai_enemy_fleets_uranus > 0 }
+		AND = { var:sr_fl_2_loc = 8 sr_loc_ai_enemy_fleets_neptune > 0 }
+		AND = { var:sr_fl_2_loc = 9 sr_loc_ai_enemy_fleets_kuiper > 0 }
+	}
+}
+sr_fl_2_has_site_here = {
+	sr_fl_2_carries_colony = yes
+	has_variable = sr_fl_2_loc
+	OR = {
+		AND = { var:sr_fl_2_loc = 1 OR = { AND = { sr_cf_targetable_shackleton = yes sr_fl_2_colony_stage_value >= 0 } AND = { sr_cf_targetable_peary = yes sr_fl_2_colony_stage_value >= 0 } AND = { sr_cf_targetable_tranquility = yes sr_fl_2_colony_stage_value >= 0 } AND = { sr_cf_targetable_marius_hills = yes sr_fl_2_colony_stage_value >= 0 } AND = { sr_cf_targetable_daedalus = yes sr_fl_2_colony_stage_value >= 0 } AND = { sr_cf_targetable_imbrium = yes sr_fl_2_colony_stage_value >= 0 } } }
+		AND = { var:sr_fl_2_loc = 2 OR = { AND = { sr_cf_targetable_venus = yes sr_fl_2_colony_stage_value >= 2 } AND = { sr_cf_targetable_mercury = yes sr_fl_2_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_2_loc = 3 OR = { AND = { sr_cf_targetable_valles_marineris = yes sr_fl_2_colony_stage_value >= 1 } AND = { sr_cf_targetable_olympus_mons = yes sr_fl_2_colony_stage_value >= 1 } AND = { sr_cf_targetable_hellas_planitia = yes sr_fl_2_colony_stage_value >= 1 } AND = { sr_cf_targetable_utopia_planitia = yes sr_fl_2_colony_stage_value >= 1 } AND = { sr_cf_targetable_arcadia_planitia = yes sr_fl_2_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_2_loc = 4 OR = { AND = { sr_cf_targetable_ceres = yes sr_fl_2_colony_stage_value >= 1 } AND = { sr_cf_targetable_vesta = yes sr_fl_2_colony_stage_value >= 1 } AND = { sr_cf_targetable_psyche = yes sr_fl_2_colony_stage_value >= 1 } AND = { sr_cf_targetable_pallas = yes sr_fl_2_colony_stage_value >= 1 } AND = { sr_cf_targetable_hygiea = yes sr_fl_2_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_2_loc = 5 OR = { AND = { sr_cf_targetable_io = yes sr_fl_2_colony_stage_value >= 2 } AND = { sr_cf_targetable_europa = yes sr_fl_2_colony_stage_value >= 2 } AND = { sr_cf_targetable_ganymede = yes sr_fl_2_colony_stage_value >= 2 } AND = { sr_cf_targetable_callisto = yes sr_fl_2_colony_stage_value >= 2 } AND = { sr_cf_targetable_himalia = yes sr_fl_2_colony_stage_value >= 2 } AND = { sr_cf_targetable_amalthea = yes sr_fl_2_colony_stage_value >= 2 } } }
+		AND = { var:sr_fl_2_loc = 6 OR = { AND = { sr_cf_targetable_titan = yes sr_fl_2_colony_stage_value >= 3 } AND = { sr_cf_targetable_enceladus = yes sr_fl_2_colony_stage_value >= 3 } AND = { sr_cf_targetable_rhea = yes sr_fl_2_colony_stage_value >= 3 } AND = { sr_cf_targetable_mimas = yes sr_fl_2_colony_stage_value >= 3 } AND = { sr_cf_targetable_iapetus = yes sr_fl_2_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_2_loc = 7 OR = { AND = { sr_cf_targetable_titania = yes sr_fl_2_colony_stage_value >= 4 } AND = { sr_cf_targetable_oberon = yes sr_fl_2_colony_stage_value >= 4 } AND = { sr_cf_targetable_miranda = yes sr_fl_2_colony_stage_value >= 4 } AND = { sr_cf_targetable_ariel = yes sr_fl_2_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_2_loc = 8 OR = { AND = { sr_cf_targetable_triton = yes sr_fl_2_colony_stage_value >= 4 } AND = { sr_cf_targetable_proteus = yes sr_fl_2_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_2_loc = 9 OR = { AND = { sr_cf_targetable_pluto = yes sr_fl_2_colony_stage_value >= 5 } AND = { sr_cf_targetable_eris = yes sr_fl_2_colony_stage_value >= 5 } AND = { sr_cf_targetable_makemake = yes sr_fl_2_colony_stage_value >= 5 } AND = { sr_cf_targetable_haumea = yes sr_fl_2_colony_stage_value >= 5 } AND = { sr_cf_targetable_sedna = yes sr_fl_2_colony_stage_value >= 5 } } }
+	}
+}
+sr_fl_2_can_found = { sr_fl_2_has_site_here = yes NOT = { sr_fl_2_enemy_here = yes } }
+# The leg home can never fit its propellant (colony ships design § 5, the
+# owner's rule for the AI: "'neither is possible' means never possible"): away
+# from Earth with no Spaceport of ours there to refuel it, and less propellant
+# than the leg home's best month at its drive (sr_leg_dv_best_<drive>_<loc>_earth).
+sr_fl_2_cf_never_home = {
+	has_variable = sr_fl_2_loc
+	NOT = { var:sr_fl_2_loc = 1 }
+	NOT = { sr_fl_2_docked = yes }
+	OR = {
+		AND = { var:sr_fl_2_loc = 2 sr_fl_2_drive_value = 0 sr_fl_2_dv_value < sr_leg_dv_best_chemical_inner_earth }
+		AND = { var:sr_fl_2_loc = 2 sr_fl_2_drive_value = 1 sr_fl_2_dv_value < sr_leg_dv_best_fusion_inner_earth }
+		AND = { var:sr_fl_2_loc = 2 sr_fl_2_drive_value = 2 sr_fl_2_dv_value < sr_leg_dv_best_torch_inner_earth }
+		AND = { var:sr_fl_2_loc = 2 sr_fl_2_drive_value >= 3 sr_fl_2_dv_value < sr_leg_dv_best_antimatter_inner_earth }
+		AND = { var:sr_fl_2_loc = 3 sr_fl_2_drive_value = 0 sr_fl_2_dv_value < sr_leg_dv_best_chemical_mars_earth }
+		AND = { var:sr_fl_2_loc = 3 sr_fl_2_drive_value = 1 sr_fl_2_dv_value < sr_leg_dv_best_fusion_mars_earth }
+		AND = { var:sr_fl_2_loc = 3 sr_fl_2_drive_value = 2 sr_fl_2_dv_value < sr_leg_dv_best_torch_mars_earth }
+		AND = { var:sr_fl_2_loc = 3 sr_fl_2_drive_value >= 3 sr_fl_2_dv_value < sr_leg_dv_best_antimatter_mars_earth }
+		AND = { var:sr_fl_2_loc = 4 sr_fl_2_drive_value = 0 sr_fl_2_dv_value < sr_leg_dv_best_chemical_asteroids_earth }
+		AND = { var:sr_fl_2_loc = 4 sr_fl_2_drive_value = 1 sr_fl_2_dv_value < sr_leg_dv_best_fusion_asteroids_earth }
+		AND = { var:sr_fl_2_loc = 4 sr_fl_2_drive_value = 2 sr_fl_2_dv_value < sr_leg_dv_best_torch_asteroids_earth }
+		AND = { var:sr_fl_2_loc = 4 sr_fl_2_drive_value >= 3 sr_fl_2_dv_value < sr_leg_dv_best_antimatter_asteroids_earth }
+		AND = { var:sr_fl_2_loc = 5 sr_fl_2_drive_value = 0 sr_fl_2_dv_value < sr_leg_dv_best_chemical_jupiter_earth }
+		AND = { var:sr_fl_2_loc = 5 sr_fl_2_drive_value = 1 sr_fl_2_dv_value < sr_leg_dv_best_fusion_jupiter_earth }
+		AND = { var:sr_fl_2_loc = 5 sr_fl_2_drive_value = 2 sr_fl_2_dv_value < sr_leg_dv_best_torch_jupiter_earth }
+		AND = { var:sr_fl_2_loc = 5 sr_fl_2_drive_value >= 3 sr_fl_2_dv_value < sr_leg_dv_best_antimatter_jupiter_earth }
+		AND = { var:sr_fl_2_loc = 6 sr_fl_2_drive_value = 0 sr_fl_2_dv_value < sr_leg_dv_best_chemical_saturn_earth }
+		AND = { var:sr_fl_2_loc = 6 sr_fl_2_drive_value = 1 sr_fl_2_dv_value < sr_leg_dv_best_fusion_saturn_earth }
+		AND = { var:sr_fl_2_loc = 6 sr_fl_2_drive_value = 2 sr_fl_2_dv_value < sr_leg_dv_best_torch_saturn_earth }
+		AND = { var:sr_fl_2_loc = 6 sr_fl_2_drive_value >= 3 sr_fl_2_dv_value < sr_leg_dv_best_antimatter_saturn_earth }
+		AND = { var:sr_fl_2_loc = 7 sr_fl_2_drive_value = 0 sr_fl_2_dv_value < sr_leg_dv_best_chemical_uranus_earth }
+		AND = { var:sr_fl_2_loc = 7 sr_fl_2_drive_value = 1 sr_fl_2_dv_value < sr_leg_dv_best_fusion_uranus_earth }
+		AND = { var:sr_fl_2_loc = 7 sr_fl_2_drive_value = 2 sr_fl_2_dv_value < sr_leg_dv_best_torch_uranus_earth }
+		AND = { var:sr_fl_2_loc = 7 sr_fl_2_drive_value >= 3 sr_fl_2_dv_value < sr_leg_dv_best_antimatter_uranus_earth }
+		AND = { var:sr_fl_2_loc = 8 sr_fl_2_drive_value = 0 sr_fl_2_dv_value < sr_leg_dv_best_chemical_neptune_earth }
+		AND = { var:sr_fl_2_loc = 8 sr_fl_2_drive_value = 1 sr_fl_2_dv_value < sr_leg_dv_best_fusion_neptune_earth }
+		AND = { var:sr_fl_2_loc = 8 sr_fl_2_drive_value = 2 sr_fl_2_dv_value < sr_leg_dv_best_torch_neptune_earth }
+		AND = { var:sr_fl_2_loc = 8 sr_fl_2_drive_value >= 3 sr_fl_2_dv_value < sr_leg_dv_best_antimatter_neptune_earth }
+		AND = { var:sr_fl_2_loc = 9 sr_fl_2_drive_value = 0 sr_fl_2_dv_value < sr_leg_dv_best_chemical_kuiper_earth }
+		AND = { var:sr_fl_2_loc = 9 sr_fl_2_drive_value = 1 sr_fl_2_dv_value < sr_leg_dv_best_fusion_kuiper_earth }
+		AND = { var:sr_fl_2_loc = 9 sr_fl_2_drive_value = 2 sr_fl_2_dv_value < sr_leg_dv_best_torch_kuiper_earth }
+		AND = { var:sr_fl_2_loc = 9 sr_fl_2_drive_value >= 3 sr_fl_2_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
+	}
+}
+# A world anywhere it could still found: unclaimed, of its ships' stage or lower
+# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
+sr_fl_2_cf_any_site = {
+	OR = {
+		AND = { sr_fl_2_colony_stage_value = 0 sr_cf_unclaimed_upto_0 = yes }
+		AND = { sr_fl_2_colony_stage_value = 1 sr_cf_unclaimed_upto_1 = yes }
+		AND = { sr_fl_2_colony_stage_value = 2 sr_cf_unclaimed_upto_2 = yes }
+		AND = { sr_fl_2_colony_stage_value = 3 sr_cf_unclaimed_upto_3 = yes }
+		AND = { sr_fl_2_colony_stage_value = 4 sr_cf_unclaimed_upto_4 = yes }
+		AND = { sr_fl_2_colony_stage_value = 5 sr_cf_unclaimed_upto_5 = yes }
+	}
+}
 
 # --- Slot 3 ---
 sr_fl_3_exists = { OR = { has_variable = sr_fl_3_loc has_variable = sr_fl_3_dest } }
@@ -2097,10 +2305,23 @@ sr_fl_3_target_known = {
 		AND = { var:sr_fl_3_target = 40 OR = { sr_cov_surveys_imbrium = yes global_var:sr_site_holder_imbrium ?= this } }
 	}
 }
+# Rapid response hulls alone, and no colony ships aboard (colony ships design
+# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.
 sr_fl_3_all_rapid = {
 	sr_fl_3_rapid_value > 0
 	sr_fl_3_rapid_value >= sr_fl_3_strength
+	NOT = { sr_fl_3_carries_colony = yes }
 }
+# Colony ships (colony ships design §§ 2, 3.6): one or more aboard; a fleet of
+# them alone, below the minimum military strength (it travels without
+# becoming a military fleet: no Space Command, crews, supply or upkeep, no
+# place in the location records); a programme fleet, dispatched by Automatic
+# to a world (_colony_site); and a military fleet, the only kind the AI's
+# fleet orders pick (§ 5).
+sr_fl_3_carries_colony = { sr_fl_3_colony_value >= 1 }
+sr_fl_3_colony_alone = { sr_fl_3_carries_colony = yes sr_fl_3_strength < sr_fl_minimum_strength }
+sr_fl_3_cf_programme = { has_variable = sr_fl_3_colony_site sr_fl_3_carries_colony = yes }
+sr_fl_3_ai_military = { sr_fl_3_strength >= sr_fl_minimum_strength NOT = { sr_fl_3_carries_colony = yes } }
 sr_fl_3_refitting = {
 	has_variable = sr_fl_3_refit_until
 	var:sr_fl_3_refit_until > te_history_month_index
@@ -2187,80 +2408,80 @@ sr_fl_3_may_depart_earth = {
 	has_variable = sr_fl_3_loc
 	NOT = { var:sr_fl_3_loc = 1 }
 	NOT = { sr_fl_3_refitting = yes }
-	sr_fl_3_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_3_strength >= sr_fl_minimum_strength sr_fl_3_colony_alone = yes }
 	sr_fl_3_dv_value >= sr_fl_3_leg_dv_earth
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_3_colony_alone = yes }
 }
 sr_fl_3_may_depart_inner = {
 	has_variable = sr_fl_3_loc
 	NOT = { var:sr_fl_3_loc = 2 }
 	NOT = { sr_fl_3_refitting = yes }
-	sr_fl_3_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_3_strength >= sr_fl_minimum_strength sr_fl_3_colony_alone = yes }
 	sr_fl_3_dv_value >= sr_fl_3_leg_dv_inner
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_3_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_3_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_3_may_depart_mars = {
 	has_variable = sr_fl_3_loc
 	NOT = { var:sr_fl_3_loc = 3 }
 	NOT = { sr_fl_3_refitting = yes }
-	sr_fl_3_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_3_strength >= sr_fl_minimum_strength sr_fl_3_colony_alone = yes }
 	sr_fl_3_dv_value >= sr_fl_3_leg_dv_mars
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_3_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_3_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_3_may_depart_asteroids = {
 	has_variable = sr_fl_3_loc
 	NOT = { var:sr_fl_3_loc = 4 }
 	NOT = { sr_fl_3_refitting = yes }
-	sr_fl_3_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_3_strength >= sr_fl_minimum_strength sr_fl_3_colony_alone = yes }
 	sr_fl_3_dv_value >= sr_fl_3_leg_dv_asteroids
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_3_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_3_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_3_may_depart_jupiter = {
 	has_variable = sr_fl_3_loc
 	NOT = { var:sr_fl_3_loc = 5 }
 	NOT = { sr_fl_3_refitting = yes }
-	sr_fl_3_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_3_strength >= sr_fl_minimum_strength sr_fl_3_colony_alone = yes }
 	sr_fl_3_dv_value >= sr_fl_3_leg_dv_jupiter
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_3_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_3_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_3_may_depart_saturn = {
 	has_variable = sr_fl_3_loc
 	NOT = { var:sr_fl_3_loc = 6 }
 	NOT = { sr_fl_3_refitting = yes }
-	sr_fl_3_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_3_strength >= sr_fl_minimum_strength sr_fl_3_colony_alone = yes }
 	sr_fl_3_dv_value >= sr_fl_3_leg_dv_saturn
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_3_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_3_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_3_may_depart_uranus = {
 	has_variable = sr_fl_3_loc
 	NOT = { var:sr_fl_3_loc = 7 }
 	NOT = { sr_fl_3_refitting = yes }
-	sr_fl_3_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_3_strength >= sr_fl_minimum_strength sr_fl_3_colony_alone = yes }
 	sr_fl_3_dv_value >= sr_fl_3_leg_dv_uranus
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_3_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_3_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_3_may_depart_neptune = {
 	has_variable = sr_fl_3_loc
 	NOT = { var:sr_fl_3_loc = 8 }
 	NOT = { sr_fl_3_refitting = yes }
-	sr_fl_3_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_3_strength >= sr_fl_minimum_strength sr_fl_3_colony_alone = yes }
 	sr_fl_3_dv_value >= sr_fl_3_leg_dv_neptune
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_3_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_3_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_3_may_depart_kuiper = {
 	has_variable = sr_fl_3_loc
 	NOT = { var:sr_fl_3_loc = 9 }
 	NOT = { sr_fl_3_refitting = yes }
-	sr_fl_3_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_3_strength >= sr_fl_minimum_strength sr_fl_3_colony_alone = yes }
 	sr_fl_3_dv_value >= sr_fl_3_leg_dv_kuiper
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_3_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_3_loc = 1 sr_launches_barred = yes } }
 }
 # 6d: it is at Earth, and nothing may leave Earth (sr_launches_barred).
@@ -2645,9 +2866,11 @@ sr_fl_3_can_target = {
 		AND = { NOT = { sr_fl_3_posture_value = 4 } sr_fl_3_has_hostile_world = yes }
 	}
 }
-# The AI's: at Earth, or where no world of ours is threatened.
+# The AI's: a military fleet (no colony ships aboard: colony ships design § 5),
+# at Earth, or where no world of ours is threatened.
 sr_fl_3_ai_free = {
 	has_variable = sr_fl_3_loc
+	sr_fl_3_ai_military = yes
 	NOT = { OR = { AND = { var:sr_fl_3_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_3_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_3_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_3_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_3_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_3_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_3_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_3_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
 # Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
@@ -2954,6 +3177,95 @@ sr_fl_3_ai_attacks_kuiper = {
 	}
 	sr_fl_3_strength >= { value = sr_loc_ai_enemy_force_kuiper multiply = sr_fl_ai_attack_margin }
 }
+# Colony ships (colony ships design § 3.4): a fleet of a power at war with us
+# is at its location; a world there it may found (unclaimed, not ruined,
+# targetable: sr_cf_targetable_<key>; of its ships' stage or lower); and Found
+# is possible (both, no enemy fleet there: a battle settles that first).
+sr_fl_3_enemy_here = {
+	has_variable = sr_fl_3_loc
+	OR = {
+		AND = { var:sr_fl_3_loc = 1 sr_loc_ai_enemy_fleets_earth > 0 }
+		AND = { var:sr_fl_3_loc = 2 sr_loc_ai_enemy_fleets_inner > 0 }
+		AND = { var:sr_fl_3_loc = 3 sr_loc_ai_enemy_fleets_mars > 0 }
+		AND = { var:sr_fl_3_loc = 4 sr_loc_ai_enemy_fleets_asteroids > 0 }
+		AND = { var:sr_fl_3_loc = 5 sr_loc_ai_enemy_fleets_jupiter > 0 }
+		AND = { var:sr_fl_3_loc = 6 sr_loc_ai_enemy_fleets_saturn > 0 }
+		AND = { var:sr_fl_3_loc = 7 sr_loc_ai_enemy_fleets_uranus > 0 }
+		AND = { var:sr_fl_3_loc = 8 sr_loc_ai_enemy_fleets_neptune > 0 }
+		AND = { var:sr_fl_3_loc = 9 sr_loc_ai_enemy_fleets_kuiper > 0 }
+	}
+}
+sr_fl_3_has_site_here = {
+	sr_fl_3_carries_colony = yes
+	has_variable = sr_fl_3_loc
+	OR = {
+		AND = { var:sr_fl_3_loc = 1 OR = { AND = { sr_cf_targetable_shackleton = yes sr_fl_3_colony_stage_value >= 0 } AND = { sr_cf_targetable_peary = yes sr_fl_3_colony_stage_value >= 0 } AND = { sr_cf_targetable_tranquility = yes sr_fl_3_colony_stage_value >= 0 } AND = { sr_cf_targetable_marius_hills = yes sr_fl_3_colony_stage_value >= 0 } AND = { sr_cf_targetable_daedalus = yes sr_fl_3_colony_stage_value >= 0 } AND = { sr_cf_targetable_imbrium = yes sr_fl_3_colony_stage_value >= 0 } } }
+		AND = { var:sr_fl_3_loc = 2 OR = { AND = { sr_cf_targetable_venus = yes sr_fl_3_colony_stage_value >= 2 } AND = { sr_cf_targetable_mercury = yes sr_fl_3_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_3_loc = 3 OR = { AND = { sr_cf_targetable_valles_marineris = yes sr_fl_3_colony_stage_value >= 1 } AND = { sr_cf_targetable_olympus_mons = yes sr_fl_3_colony_stage_value >= 1 } AND = { sr_cf_targetable_hellas_planitia = yes sr_fl_3_colony_stage_value >= 1 } AND = { sr_cf_targetable_utopia_planitia = yes sr_fl_3_colony_stage_value >= 1 } AND = { sr_cf_targetable_arcadia_planitia = yes sr_fl_3_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_3_loc = 4 OR = { AND = { sr_cf_targetable_ceres = yes sr_fl_3_colony_stage_value >= 1 } AND = { sr_cf_targetable_vesta = yes sr_fl_3_colony_stage_value >= 1 } AND = { sr_cf_targetable_psyche = yes sr_fl_3_colony_stage_value >= 1 } AND = { sr_cf_targetable_pallas = yes sr_fl_3_colony_stage_value >= 1 } AND = { sr_cf_targetable_hygiea = yes sr_fl_3_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_3_loc = 5 OR = { AND = { sr_cf_targetable_io = yes sr_fl_3_colony_stage_value >= 2 } AND = { sr_cf_targetable_europa = yes sr_fl_3_colony_stage_value >= 2 } AND = { sr_cf_targetable_ganymede = yes sr_fl_3_colony_stage_value >= 2 } AND = { sr_cf_targetable_callisto = yes sr_fl_3_colony_stage_value >= 2 } AND = { sr_cf_targetable_himalia = yes sr_fl_3_colony_stage_value >= 2 } AND = { sr_cf_targetable_amalthea = yes sr_fl_3_colony_stage_value >= 2 } } }
+		AND = { var:sr_fl_3_loc = 6 OR = { AND = { sr_cf_targetable_titan = yes sr_fl_3_colony_stage_value >= 3 } AND = { sr_cf_targetable_enceladus = yes sr_fl_3_colony_stage_value >= 3 } AND = { sr_cf_targetable_rhea = yes sr_fl_3_colony_stage_value >= 3 } AND = { sr_cf_targetable_mimas = yes sr_fl_3_colony_stage_value >= 3 } AND = { sr_cf_targetable_iapetus = yes sr_fl_3_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_3_loc = 7 OR = { AND = { sr_cf_targetable_titania = yes sr_fl_3_colony_stage_value >= 4 } AND = { sr_cf_targetable_oberon = yes sr_fl_3_colony_stage_value >= 4 } AND = { sr_cf_targetable_miranda = yes sr_fl_3_colony_stage_value >= 4 } AND = { sr_cf_targetable_ariel = yes sr_fl_3_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_3_loc = 8 OR = { AND = { sr_cf_targetable_triton = yes sr_fl_3_colony_stage_value >= 4 } AND = { sr_cf_targetable_proteus = yes sr_fl_3_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_3_loc = 9 OR = { AND = { sr_cf_targetable_pluto = yes sr_fl_3_colony_stage_value >= 5 } AND = { sr_cf_targetable_eris = yes sr_fl_3_colony_stage_value >= 5 } AND = { sr_cf_targetable_makemake = yes sr_fl_3_colony_stage_value >= 5 } AND = { sr_cf_targetable_haumea = yes sr_fl_3_colony_stage_value >= 5 } AND = { sr_cf_targetable_sedna = yes sr_fl_3_colony_stage_value >= 5 } } }
+	}
+}
+sr_fl_3_can_found = { sr_fl_3_has_site_here = yes NOT = { sr_fl_3_enemy_here = yes } }
+# The leg home can never fit its propellant (colony ships design § 5, the
+# owner's rule for the AI: "'neither is possible' means never possible"): away
+# from Earth with no Spaceport of ours there to refuel it, and less propellant
+# than the leg home's best month at its drive (sr_leg_dv_best_<drive>_<loc>_earth).
+sr_fl_3_cf_never_home = {
+	has_variable = sr_fl_3_loc
+	NOT = { var:sr_fl_3_loc = 1 }
+	NOT = { sr_fl_3_docked = yes }
+	OR = {
+		AND = { var:sr_fl_3_loc = 2 sr_fl_3_drive_value = 0 sr_fl_3_dv_value < sr_leg_dv_best_chemical_inner_earth }
+		AND = { var:sr_fl_3_loc = 2 sr_fl_3_drive_value = 1 sr_fl_3_dv_value < sr_leg_dv_best_fusion_inner_earth }
+		AND = { var:sr_fl_3_loc = 2 sr_fl_3_drive_value = 2 sr_fl_3_dv_value < sr_leg_dv_best_torch_inner_earth }
+		AND = { var:sr_fl_3_loc = 2 sr_fl_3_drive_value >= 3 sr_fl_3_dv_value < sr_leg_dv_best_antimatter_inner_earth }
+		AND = { var:sr_fl_3_loc = 3 sr_fl_3_drive_value = 0 sr_fl_3_dv_value < sr_leg_dv_best_chemical_mars_earth }
+		AND = { var:sr_fl_3_loc = 3 sr_fl_3_drive_value = 1 sr_fl_3_dv_value < sr_leg_dv_best_fusion_mars_earth }
+		AND = { var:sr_fl_3_loc = 3 sr_fl_3_drive_value = 2 sr_fl_3_dv_value < sr_leg_dv_best_torch_mars_earth }
+		AND = { var:sr_fl_3_loc = 3 sr_fl_3_drive_value >= 3 sr_fl_3_dv_value < sr_leg_dv_best_antimatter_mars_earth }
+		AND = { var:sr_fl_3_loc = 4 sr_fl_3_drive_value = 0 sr_fl_3_dv_value < sr_leg_dv_best_chemical_asteroids_earth }
+		AND = { var:sr_fl_3_loc = 4 sr_fl_3_drive_value = 1 sr_fl_3_dv_value < sr_leg_dv_best_fusion_asteroids_earth }
+		AND = { var:sr_fl_3_loc = 4 sr_fl_3_drive_value = 2 sr_fl_3_dv_value < sr_leg_dv_best_torch_asteroids_earth }
+		AND = { var:sr_fl_3_loc = 4 sr_fl_3_drive_value >= 3 sr_fl_3_dv_value < sr_leg_dv_best_antimatter_asteroids_earth }
+		AND = { var:sr_fl_3_loc = 5 sr_fl_3_drive_value = 0 sr_fl_3_dv_value < sr_leg_dv_best_chemical_jupiter_earth }
+		AND = { var:sr_fl_3_loc = 5 sr_fl_3_drive_value = 1 sr_fl_3_dv_value < sr_leg_dv_best_fusion_jupiter_earth }
+		AND = { var:sr_fl_3_loc = 5 sr_fl_3_drive_value = 2 sr_fl_3_dv_value < sr_leg_dv_best_torch_jupiter_earth }
+		AND = { var:sr_fl_3_loc = 5 sr_fl_3_drive_value >= 3 sr_fl_3_dv_value < sr_leg_dv_best_antimatter_jupiter_earth }
+		AND = { var:sr_fl_3_loc = 6 sr_fl_3_drive_value = 0 sr_fl_3_dv_value < sr_leg_dv_best_chemical_saturn_earth }
+		AND = { var:sr_fl_3_loc = 6 sr_fl_3_drive_value = 1 sr_fl_3_dv_value < sr_leg_dv_best_fusion_saturn_earth }
+		AND = { var:sr_fl_3_loc = 6 sr_fl_3_drive_value = 2 sr_fl_3_dv_value < sr_leg_dv_best_torch_saturn_earth }
+		AND = { var:sr_fl_3_loc = 6 sr_fl_3_drive_value >= 3 sr_fl_3_dv_value < sr_leg_dv_best_antimatter_saturn_earth }
+		AND = { var:sr_fl_3_loc = 7 sr_fl_3_drive_value = 0 sr_fl_3_dv_value < sr_leg_dv_best_chemical_uranus_earth }
+		AND = { var:sr_fl_3_loc = 7 sr_fl_3_drive_value = 1 sr_fl_3_dv_value < sr_leg_dv_best_fusion_uranus_earth }
+		AND = { var:sr_fl_3_loc = 7 sr_fl_3_drive_value = 2 sr_fl_3_dv_value < sr_leg_dv_best_torch_uranus_earth }
+		AND = { var:sr_fl_3_loc = 7 sr_fl_3_drive_value >= 3 sr_fl_3_dv_value < sr_leg_dv_best_antimatter_uranus_earth }
+		AND = { var:sr_fl_3_loc = 8 sr_fl_3_drive_value = 0 sr_fl_3_dv_value < sr_leg_dv_best_chemical_neptune_earth }
+		AND = { var:sr_fl_3_loc = 8 sr_fl_3_drive_value = 1 sr_fl_3_dv_value < sr_leg_dv_best_fusion_neptune_earth }
+		AND = { var:sr_fl_3_loc = 8 sr_fl_3_drive_value = 2 sr_fl_3_dv_value < sr_leg_dv_best_torch_neptune_earth }
+		AND = { var:sr_fl_3_loc = 8 sr_fl_3_drive_value >= 3 sr_fl_3_dv_value < sr_leg_dv_best_antimatter_neptune_earth }
+		AND = { var:sr_fl_3_loc = 9 sr_fl_3_drive_value = 0 sr_fl_3_dv_value < sr_leg_dv_best_chemical_kuiper_earth }
+		AND = { var:sr_fl_3_loc = 9 sr_fl_3_drive_value = 1 sr_fl_3_dv_value < sr_leg_dv_best_fusion_kuiper_earth }
+		AND = { var:sr_fl_3_loc = 9 sr_fl_3_drive_value = 2 sr_fl_3_dv_value < sr_leg_dv_best_torch_kuiper_earth }
+		AND = { var:sr_fl_3_loc = 9 sr_fl_3_drive_value >= 3 sr_fl_3_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
+	}
+}
+# A world anywhere it could still found: unclaimed, of its ships' stage or lower
+# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
+sr_fl_3_cf_any_site = {
+	OR = {
+		AND = { sr_fl_3_colony_stage_value = 0 sr_cf_unclaimed_upto_0 = yes }
+		AND = { sr_fl_3_colony_stage_value = 1 sr_cf_unclaimed_upto_1 = yes }
+		AND = { sr_fl_3_colony_stage_value = 2 sr_cf_unclaimed_upto_2 = yes }
+		AND = { sr_fl_3_colony_stage_value = 3 sr_cf_unclaimed_upto_3 = yes }
+		AND = { sr_fl_3_colony_stage_value = 4 sr_cf_unclaimed_upto_4 = yes }
+		AND = { sr_fl_3_colony_stage_value = 5 sr_cf_unclaimed_upto_5 = yes }
+	}
+}
 
 # --- Slot 4 ---
 sr_fl_4_exists = { OR = { has_variable = sr_fl_4_loc has_variable = sr_fl_4_dest } }
@@ -3080,10 +3392,23 @@ sr_fl_4_target_known = {
 		AND = { var:sr_fl_4_target = 40 OR = { sr_cov_surveys_imbrium = yes global_var:sr_site_holder_imbrium ?= this } }
 	}
 }
+# Rapid response hulls alone, and no colony ships aboard (colony ships design
+# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.
 sr_fl_4_all_rapid = {
 	sr_fl_4_rapid_value > 0
 	sr_fl_4_rapid_value >= sr_fl_4_strength
+	NOT = { sr_fl_4_carries_colony = yes }
 }
+# Colony ships (colony ships design §§ 2, 3.6): one or more aboard; a fleet of
+# them alone, below the minimum military strength (it travels without
+# becoming a military fleet: no Space Command, crews, supply or upkeep, no
+# place in the location records); a programme fleet, dispatched by Automatic
+# to a world (_colony_site); and a military fleet, the only kind the AI's
+# fleet orders pick (§ 5).
+sr_fl_4_carries_colony = { sr_fl_4_colony_value >= 1 }
+sr_fl_4_colony_alone = { sr_fl_4_carries_colony = yes sr_fl_4_strength < sr_fl_minimum_strength }
+sr_fl_4_cf_programme = { has_variable = sr_fl_4_colony_site sr_fl_4_carries_colony = yes }
+sr_fl_4_ai_military = { sr_fl_4_strength >= sr_fl_minimum_strength NOT = { sr_fl_4_carries_colony = yes } }
 sr_fl_4_refitting = {
 	has_variable = sr_fl_4_refit_until
 	var:sr_fl_4_refit_until > te_history_month_index
@@ -3170,80 +3495,80 @@ sr_fl_4_may_depart_earth = {
 	has_variable = sr_fl_4_loc
 	NOT = { var:sr_fl_4_loc = 1 }
 	NOT = { sr_fl_4_refitting = yes }
-	sr_fl_4_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_4_strength >= sr_fl_minimum_strength sr_fl_4_colony_alone = yes }
 	sr_fl_4_dv_value >= sr_fl_4_leg_dv_earth
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_4_colony_alone = yes }
 }
 sr_fl_4_may_depart_inner = {
 	has_variable = sr_fl_4_loc
 	NOT = { var:sr_fl_4_loc = 2 }
 	NOT = { sr_fl_4_refitting = yes }
-	sr_fl_4_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_4_strength >= sr_fl_minimum_strength sr_fl_4_colony_alone = yes }
 	sr_fl_4_dv_value >= sr_fl_4_leg_dv_inner
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_4_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_4_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_4_may_depart_mars = {
 	has_variable = sr_fl_4_loc
 	NOT = { var:sr_fl_4_loc = 3 }
 	NOT = { sr_fl_4_refitting = yes }
-	sr_fl_4_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_4_strength >= sr_fl_minimum_strength sr_fl_4_colony_alone = yes }
 	sr_fl_4_dv_value >= sr_fl_4_leg_dv_mars
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_4_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_4_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_4_may_depart_asteroids = {
 	has_variable = sr_fl_4_loc
 	NOT = { var:sr_fl_4_loc = 4 }
 	NOT = { sr_fl_4_refitting = yes }
-	sr_fl_4_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_4_strength >= sr_fl_minimum_strength sr_fl_4_colony_alone = yes }
 	sr_fl_4_dv_value >= sr_fl_4_leg_dv_asteroids
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_4_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_4_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_4_may_depart_jupiter = {
 	has_variable = sr_fl_4_loc
 	NOT = { var:sr_fl_4_loc = 5 }
 	NOT = { sr_fl_4_refitting = yes }
-	sr_fl_4_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_4_strength >= sr_fl_minimum_strength sr_fl_4_colony_alone = yes }
 	sr_fl_4_dv_value >= sr_fl_4_leg_dv_jupiter
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_4_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_4_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_4_may_depart_saturn = {
 	has_variable = sr_fl_4_loc
 	NOT = { var:sr_fl_4_loc = 6 }
 	NOT = { sr_fl_4_refitting = yes }
-	sr_fl_4_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_4_strength >= sr_fl_minimum_strength sr_fl_4_colony_alone = yes }
 	sr_fl_4_dv_value >= sr_fl_4_leg_dv_saturn
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_4_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_4_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_4_may_depart_uranus = {
 	has_variable = sr_fl_4_loc
 	NOT = { var:sr_fl_4_loc = 7 }
 	NOT = { sr_fl_4_refitting = yes }
-	sr_fl_4_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_4_strength >= sr_fl_minimum_strength sr_fl_4_colony_alone = yes }
 	sr_fl_4_dv_value >= sr_fl_4_leg_dv_uranus
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_4_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_4_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_4_may_depart_neptune = {
 	has_variable = sr_fl_4_loc
 	NOT = { var:sr_fl_4_loc = 8 }
 	NOT = { sr_fl_4_refitting = yes }
-	sr_fl_4_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_4_strength >= sr_fl_minimum_strength sr_fl_4_colony_alone = yes }
 	sr_fl_4_dv_value >= sr_fl_4_leg_dv_neptune
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_4_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_4_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_4_may_depart_kuiper = {
 	has_variable = sr_fl_4_loc
 	NOT = { var:sr_fl_4_loc = 9 }
 	NOT = { sr_fl_4_refitting = yes }
-	sr_fl_4_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_4_strength >= sr_fl_minimum_strength sr_fl_4_colony_alone = yes }
 	sr_fl_4_dv_value >= sr_fl_4_leg_dv_kuiper
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_4_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_4_loc = 1 sr_launches_barred = yes } }
 }
 # 6d: it is at Earth, and nothing may leave Earth (sr_launches_barred).
@@ -3628,9 +3953,11 @@ sr_fl_4_can_target = {
 		AND = { NOT = { sr_fl_4_posture_value = 4 } sr_fl_4_has_hostile_world = yes }
 	}
 }
-# The AI's: at Earth, or where no world of ours is threatened.
+# The AI's: a military fleet (no colony ships aboard: colony ships design § 5),
+# at Earth, or where no world of ours is threatened.
 sr_fl_4_ai_free = {
 	has_variable = sr_fl_4_loc
+	sr_fl_4_ai_military = yes
 	NOT = { OR = { AND = { var:sr_fl_4_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_4_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_4_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_4_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_4_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_4_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_4_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_4_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
 # Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
@@ -3937,6 +4264,95 @@ sr_fl_4_ai_attacks_kuiper = {
 	}
 	sr_fl_4_strength >= { value = sr_loc_ai_enemy_force_kuiper multiply = sr_fl_ai_attack_margin }
 }
+# Colony ships (colony ships design § 3.4): a fleet of a power at war with us
+# is at its location; a world there it may found (unclaimed, not ruined,
+# targetable: sr_cf_targetable_<key>; of its ships' stage or lower); and Found
+# is possible (both, no enemy fleet there: a battle settles that first).
+sr_fl_4_enemy_here = {
+	has_variable = sr_fl_4_loc
+	OR = {
+		AND = { var:sr_fl_4_loc = 1 sr_loc_ai_enemy_fleets_earth > 0 }
+		AND = { var:sr_fl_4_loc = 2 sr_loc_ai_enemy_fleets_inner > 0 }
+		AND = { var:sr_fl_4_loc = 3 sr_loc_ai_enemy_fleets_mars > 0 }
+		AND = { var:sr_fl_4_loc = 4 sr_loc_ai_enemy_fleets_asteroids > 0 }
+		AND = { var:sr_fl_4_loc = 5 sr_loc_ai_enemy_fleets_jupiter > 0 }
+		AND = { var:sr_fl_4_loc = 6 sr_loc_ai_enemy_fleets_saturn > 0 }
+		AND = { var:sr_fl_4_loc = 7 sr_loc_ai_enemy_fleets_uranus > 0 }
+		AND = { var:sr_fl_4_loc = 8 sr_loc_ai_enemy_fleets_neptune > 0 }
+		AND = { var:sr_fl_4_loc = 9 sr_loc_ai_enemy_fleets_kuiper > 0 }
+	}
+}
+sr_fl_4_has_site_here = {
+	sr_fl_4_carries_colony = yes
+	has_variable = sr_fl_4_loc
+	OR = {
+		AND = { var:sr_fl_4_loc = 1 OR = { AND = { sr_cf_targetable_shackleton = yes sr_fl_4_colony_stage_value >= 0 } AND = { sr_cf_targetable_peary = yes sr_fl_4_colony_stage_value >= 0 } AND = { sr_cf_targetable_tranquility = yes sr_fl_4_colony_stage_value >= 0 } AND = { sr_cf_targetable_marius_hills = yes sr_fl_4_colony_stage_value >= 0 } AND = { sr_cf_targetable_daedalus = yes sr_fl_4_colony_stage_value >= 0 } AND = { sr_cf_targetable_imbrium = yes sr_fl_4_colony_stage_value >= 0 } } }
+		AND = { var:sr_fl_4_loc = 2 OR = { AND = { sr_cf_targetable_venus = yes sr_fl_4_colony_stage_value >= 2 } AND = { sr_cf_targetable_mercury = yes sr_fl_4_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_4_loc = 3 OR = { AND = { sr_cf_targetable_valles_marineris = yes sr_fl_4_colony_stage_value >= 1 } AND = { sr_cf_targetable_olympus_mons = yes sr_fl_4_colony_stage_value >= 1 } AND = { sr_cf_targetable_hellas_planitia = yes sr_fl_4_colony_stage_value >= 1 } AND = { sr_cf_targetable_utopia_planitia = yes sr_fl_4_colony_stage_value >= 1 } AND = { sr_cf_targetable_arcadia_planitia = yes sr_fl_4_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_4_loc = 4 OR = { AND = { sr_cf_targetable_ceres = yes sr_fl_4_colony_stage_value >= 1 } AND = { sr_cf_targetable_vesta = yes sr_fl_4_colony_stage_value >= 1 } AND = { sr_cf_targetable_psyche = yes sr_fl_4_colony_stage_value >= 1 } AND = { sr_cf_targetable_pallas = yes sr_fl_4_colony_stage_value >= 1 } AND = { sr_cf_targetable_hygiea = yes sr_fl_4_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_4_loc = 5 OR = { AND = { sr_cf_targetable_io = yes sr_fl_4_colony_stage_value >= 2 } AND = { sr_cf_targetable_europa = yes sr_fl_4_colony_stage_value >= 2 } AND = { sr_cf_targetable_ganymede = yes sr_fl_4_colony_stage_value >= 2 } AND = { sr_cf_targetable_callisto = yes sr_fl_4_colony_stage_value >= 2 } AND = { sr_cf_targetable_himalia = yes sr_fl_4_colony_stage_value >= 2 } AND = { sr_cf_targetable_amalthea = yes sr_fl_4_colony_stage_value >= 2 } } }
+		AND = { var:sr_fl_4_loc = 6 OR = { AND = { sr_cf_targetable_titan = yes sr_fl_4_colony_stage_value >= 3 } AND = { sr_cf_targetable_enceladus = yes sr_fl_4_colony_stage_value >= 3 } AND = { sr_cf_targetable_rhea = yes sr_fl_4_colony_stage_value >= 3 } AND = { sr_cf_targetable_mimas = yes sr_fl_4_colony_stage_value >= 3 } AND = { sr_cf_targetable_iapetus = yes sr_fl_4_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_4_loc = 7 OR = { AND = { sr_cf_targetable_titania = yes sr_fl_4_colony_stage_value >= 4 } AND = { sr_cf_targetable_oberon = yes sr_fl_4_colony_stage_value >= 4 } AND = { sr_cf_targetable_miranda = yes sr_fl_4_colony_stage_value >= 4 } AND = { sr_cf_targetable_ariel = yes sr_fl_4_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_4_loc = 8 OR = { AND = { sr_cf_targetable_triton = yes sr_fl_4_colony_stage_value >= 4 } AND = { sr_cf_targetable_proteus = yes sr_fl_4_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_4_loc = 9 OR = { AND = { sr_cf_targetable_pluto = yes sr_fl_4_colony_stage_value >= 5 } AND = { sr_cf_targetable_eris = yes sr_fl_4_colony_stage_value >= 5 } AND = { sr_cf_targetable_makemake = yes sr_fl_4_colony_stage_value >= 5 } AND = { sr_cf_targetable_haumea = yes sr_fl_4_colony_stage_value >= 5 } AND = { sr_cf_targetable_sedna = yes sr_fl_4_colony_stage_value >= 5 } } }
+	}
+}
+sr_fl_4_can_found = { sr_fl_4_has_site_here = yes NOT = { sr_fl_4_enemy_here = yes } }
+# The leg home can never fit its propellant (colony ships design § 5, the
+# owner's rule for the AI: "'neither is possible' means never possible"): away
+# from Earth with no Spaceport of ours there to refuel it, and less propellant
+# than the leg home's best month at its drive (sr_leg_dv_best_<drive>_<loc>_earth).
+sr_fl_4_cf_never_home = {
+	has_variable = sr_fl_4_loc
+	NOT = { var:sr_fl_4_loc = 1 }
+	NOT = { sr_fl_4_docked = yes }
+	OR = {
+		AND = { var:sr_fl_4_loc = 2 sr_fl_4_drive_value = 0 sr_fl_4_dv_value < sr_leg_dv_best_chemical_inner_earth }
+		AND = { var:sr_fl_4_loc = 2 sr_fl_4_drive_value = 1 sr_fl_4_dv_value < sr_leg_dv_best_fusion_inner_earth }
+		AND = { var:sr_fl_4_loc = 2 sr_fl_4_drive_value = 2 sr_fl_4_dv_value < sr_leg_dv_best_torch_inner_earth }
+		AND = { var:sr_fl_4_loc = 2 sr_fl_4_drive_value >= 3 sr_fl_4_dv_value < sr_leg_dv_best_antimatter_inner_earth }
+		AND = { var:sr_fl_4_loc = 3 sr_fl_4_drive_value = 0 sr_fl_4_dv_value < sr_leg_dv_best_chemical_mars_earth }
+		AND = { var:sr_fl_4_loc = 3 sr_fl_4_drive_value = 1 sr_fl_4_dv_value < sr_leg_dv_best_fusion_mars_earth }
+		AND = { var:sr_fl_4_loc = 3 sr_fl_4_drive_value = 2 sr_fl_4_dv_value < sr_leg_dv_best_torch_mars_earth }
+		AND = { var:sr_fl_4_loc = 3 sr_fl_4_drive_value >= 3 sr_fl_4_dv_value < sr_leg_dv_best_antimatter_mars_earth }
+		AND = { var:sr_fl_4_loc = 4 sr_fl_4_drive_value = 0 sr_fl_4_dv_value < sr_leg_dv_best_chemical_asteroids_earth }
+		AND = { var:sr_fl_4_loc = 4 sr_fl_4_drive_value = 1 sr_fl_4_dv_value < sr_leg_dv_best_fusion_asteroids_earth }
+		AND = { var:sr_fl_4_loc = 4 sr_fl_4_drive_value = 2 sr_fl_4_dv_value < sr_leg_dv_best_torch_asteroids_earth }
+		AND = { var:sr_fl_4_loc = 4 sr_fl_4_drive_value >= 3 sr_fl_4_dv_value < sr_leg_dv_best_antimatter_asteroids_earth }
+		AND = { var:sr_fl_4_loc = 5 sr_fl_4_drive_value = 0 sr_fl_4_dv_value < sr_leg_dv_best_chemical_jupiter_earth }
+		AND = { var:sr_fl_4_loc = 5 sr_fl_4_drive_value = 1 sr_fl_4_dv_value < sr_leg_dv_best_fusion_jupiter_earth }
+		AND = { var:sr_fl_4_loc = 5 sr_fl_4_drive_value = 2 sr_fl_4_dv_value < sr_leg_dv_best_torch_jupiter_earth }
+		AND = { var:sr_fl_4_loc = 5 sr_fl_4_drive_value >= 3 sr_fl_4_dv_value < sr_leg_dv_best_antimatter_jupiter_earth }
+		AND = { var:sr_fl_4_loc = 6 sr_fl_4_drive_value = 0 sr_fl_4_dv_value < sr_leg_dv_best_chemical_saturn_earth }
+		AND = { var:sr_fl_4_loc = 6 sr_fl_4_drive_value = 1 sr_fl_4_dv_value < sr_leg_dv_best_fusion_saturn_earth }
+		AND = { var:sr_fl_4_loc = 6 sr_fl_4_drive_value = 2 sr_fl_4_dv_value < sr_leg_dv_best_torch_saturn_earth }
+		AND = { var:sr_fl_4_loc = 6 sr_fl_4_drive_value >= 3 sr_fl_4_dv_value < sr_leg_dv_best_antimatter_saturn_earth }
+		AND = { var:sr_fl_4_loc = 7 sr_fl_4_drive_value = 0 sr_fl_4_dv_value < sr_leg_dv_best_chemical_uranus_earth }
+		AND = { var:sr_fl_4_loc = 7 sr_fl_4_drive_value = 1 sr_fl_4_dv_value < sr_leg_dv_best_fusion_uranus_earth }
+		AND = { var:sr_fl_4_loc = 7 sr_fl_4_drive_value = 2 sr_fl_4_dv_value < sr_leg_dv_best_torch_uranus_earth }
+		AND = { var:sr_fl_4_loc = 7 sr_fl_4_drive_value >= 3 sr_fl_4_dv_value < sr_leg_dv_best_antimatter_uranus_earth }
+		AND = { var:sr_fl_4_loc = 8 sr_fl_4_drive_value = 0 sr_fl_4_dv_value < sr_leg_dv_best_chemical_neptune_earth }
+		AND = { var:sr_fl_4_loc = 8 sr_fl_4_drive_value = 1 sr_fl_4_dv_value < sr_leg_dv_best_fusion_neptune_earth }
+		AND = { var:sr_fl_4_loc = 8 sr_fl_4_drive_value = 2 sr_fl_4_dv_value < sr_leg_dv_best_torch_neptune_earth }
+		AND = { var:sr_fl_4_loc = 8 sr_fl_4_drive_value >= 3 sr_fl_4_dv_value < sr_leg_dv_best_antimatter_neptune_earth }
+		AND = { var:sr_fl_4_loc = 9 sr_fl_4_drive_value = 0 sr_fl_4_dv_value < sr_leg_dv_best_chemical_kuiper_earth }
+		AND = { var:sr_fl_4_loc = 9 sr_fl_4_drive_value = 1 sr_fl_4_dv_value < sr_leg_dv_best_fusion_kuiper_earth }
+		AND = { var:sr_fl_4_loc = 9 sr_fl_4_drive_value = 2 sr_fl_4_dv_value < sr_leg_dv_best_torch_kuiper_earth }
+		AND = { var:sr_fl_4_loc = 9 sr_fl_4_drive_value >= 3 sr_fl_4_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
+	}
+}
+# A world anywhere it could still found: unclaimed, of its ships' stage or lower
+# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
+sr_fl_4_cf_any_site = {
+	OR = {
+		AND = { sr_fl_4_colony_stage_value = 0 sr_cf_unclaimed_upto_0 = yes }
+		AND = { sr_fl_4_colony_stage_value = 1 sr_cf_unclaimed_upto_1 = yes }
+		AND = { sr_fl_4_colony_stage_value = 2 sr_cf_unclaimed_upto_2 = yes }
+		AND = { sr_fl_4_colony_stage_value = 3 sr_cf_unclaimed_upto_3 = yes }
+		AND = { sr_fl_4_colony_stage_value = 4 sr_cf_unclaimed_upto_4 = yes }
+		AND = { sr_fl_4_colony_stage_value = 5 sr_cf_unclaimed_upto_5 = yes }
+	}
+}
 
 # --- Slot 5 ---
 sr_fl_5_exists = { OR = { has_variable = sr_fl_5_loc has_variable = sr_fl_5_dest } }
@@ -4063,10 +4479,23 @@ sr_fl_5_target_known = {
 		AND = { var:sr_fl_5_target = 40 OR = { sr_cov_surveys_imbrium = yes global_var:sr_site_holder_imbrium ?= this } }
 	}
 }
+# Rapid response hulls alone, and no colony ships aboard (colony ships design
+# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.
 sr_fl_5_all_rapid = {
 	sr_fl_5_rapid_value > 0
 	sr_fl_5_rapid_value >= sr_fl_5_strength
+	NOT = { sr_fl_5_carries_colony = yes }
 }
+# Colony ships (colony ships design §§ 2, 3.6): one or more aboard; a fleet of
+# them alone, below the minimum military strength (it travels without
+# becoming a military fleet: no Space Command, crews, supply or upkeep, no
+# place in the location records); a programme fleet, dispatched by Automatic
+# to a world (_colony_site); and a military fleet, the only kind the AI's
+# fleet orders pick (§ 5).
+sr_fl_5_carries_colony = { sr_fl_5_colony_value >= 1 }
+sr_fl_5_colony_alone = { sr_fl_5_carries_colony = yes sr_fl_5_strength < sr_fl_minimum_strength }
+sr_fl_5_cf_programme = { has_variable = sr_fl_5_colony_site sr_fl_5_carries_colony = yes }
+sr_fl_5_ai_military = { sr_fl_5_strength >= sr_fl_minimum_strength NOT = { sr_fl_5_carries_colony = yes } }
 sr_fl_5_refitting = {
 	has_variable = sr_fl_5_refit_until
 	var:sr_fl_5_refit_until > te_history_month_index
@@ -4153,80 +4582,80 @@ sr_fl_5_may_depart_earth = {
 	has_variable = sr_fl_5_loc
 	NOT = { var:sr_fl_5_loc = 1 }
 	NOT = { sr_fl_5_refitting = yes }
-	sr_fl_5_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_5_strength >= sr_fl_minimum_strength sr_fl_5_colony_alone = yes }
 	sr_fl_5_dv_value >= sr_fl_5_leg_dv_earth
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_5_colony_alone = yes }
 }
 sr_fl_5_may_depart_inner = {
 	has_variable = sr_fl_5_loc
 	NOT = { var:sr_fl_5_loc = 2 }
 	NOT = { sr_fl_5_refitting = yes }
-	sr_fl_5_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_5_strength >= sr_fl_minimum_strength sr_fl_5_colony_alone = yes }
 	sr_fl_5_dv_value >= sr_fl_5_leg_dv_inner
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_5_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_5_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_5_may_depart_mars = {
 	has_variable = sr_fl_5_loc
 	NOT = { var:sr_fl_5_loc = 3 }
 	NOT = { sr_fl_5_refitting = yes }
-	sr_fl_5_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_5_strength >= sr_fl_minimum_strength sr_fl_5_colony_alone = yes }
 	sr_fl_5_dv_value >= sr_fl_5_leg_dv_mars
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_5_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_5_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_5_may_depart_asteroids = {
 	has_variable = sr_fl_5_loc
 	NOT = { var:sr_fl_5_loc = 4 }
 	NOT = { sr_fl_5_refitting = yes }
-	sr_fl_5_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_5_strength >= sr_fl_minimum_strength sr_fl_5_colony_alone = yes }
 	sr_fl_5_dv_value >= sr_fl_5_leg_dv_asteroids
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_5_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_5_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_5_may_depart_jupiter = {
 	has_variable = sr_fl_5_loc
 	NOT = { var:sr_fl_5_loc = 5 }
 	NOT = { sr_fl_5_refitting = yes }
-	sr_fl_5_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_5_strength >= sr_fl_minimum_strength sr_fl_5_colony_alone = yes }
 	sr_fl_5_dv_value >= sr_fl_5_leg_dv_jupiter
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_5_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_5_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_5_may_depart_saturn = {
 	has_variable = sr_fl_5_loc
 	NOT = { var:sr_fl_5_loc = 6 }
 	NOT = { sr_fl_5_refitting = yes }
-	sr_fl_5_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_5_strength >= sr_fl_minimum_strength sr_fl_5_colony_alone = yes }
 	sr_fl_5_dv_value >= sr_fl_5_leg_dv_saturn
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_5_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_5_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_5_may_depart_uranus = {
 	has_variable = sr_fl_5_loc
 	NOT = { var:sr_fl_5_loc = 7 }
 	NOT = { sr_fl_5_refitting = yes }
-	sr_fl_5_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_5_strength >= sr_fl_minimum_strength sr_fl_5_colony_alone = yes }
 	sr_fl_5_dv_value >= sr_fl_5_leg_dv_uranus
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_5_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_5_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_5_may_depart_neptune = {
 	has_variable = sr_fl_5_loc
 	NOT = { var:sr_fl_5_loc = 8 }
 	NOT = { sr_fl_5_refitting = yes }
-	sr_fl_5_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_5_strength >= sr_fl_minimum_strength sr_fl_5_colony_alone = yes }
 	sr_fl_5_dv_value >= sr_fl_5_leg_dv_neptune
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_5_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_5_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_5_may_depart_kuiper = {
 	has_variable = sr_fl_5_loc
 	NOT = { var:sr_fl_5_loc = 9 }
 	NOT = { sr_fl_5_refitting = yes }
-	sr_fl_5_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_5_strength >= sr_fl_minimum_strength sr_fl_5_colony_alone = yes }
 	sr_fl_5_dv_value >= sr_fl_5_leg_dv_kuiper
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_5_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_5_loc = 1 sr_launches_barred = yes } }
 }
 # 6d: it is at Earth, and nothing may leave Earth (sr_launches_barred).
@@ -4611,9 +5040,11 @@ sr_fl_5_can_target = {
 		AND = { NOT = { sr_fl_5_posture_value = 4 } sr_fl_5_has_hostile_world = yes }
 	}
 }
-# The AI's: at Earth, or where no world of ours is threatened.
+# The AI's: a military fleet (no colony ships aboard: colony ships design § 5),
+# at Earth, or where no world of ours is threatened.
 sr_fl_5_ai_free = {
 	has_variable = sr_fl_5_loc
+	sr_fl_5_ai_military = yes
 	NOT = { OR = { AND = { var:sr_fl_5_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_5_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_5_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_5_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_5_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_5_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_5_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_5_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
 # Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
@@ -4920,6 +5351,95 @@ sr_fl_5_ai_attacks_kuiper = {
 	}
 	sr_fl_5_strength >= { value = sr_loc_ai_enemy_force_kuiper multiply = sr_fl_ai_attack_margin }
 }
+# Colony ships (colony ships design § 3.4): a fleet of a power at war with us
+# is at its location; a world there it may found (unclaimed, not ruined,
+# targetable: sr_cf_targetable_<key>; of its ships' stage or lower); and Found
+# is possible (both, no enemy fleet there: a battle settles that first).
+sr_fl_5_enemy_here = {
+	has_variable = sr_fl_5_loc
+	OR = {
+		AND = { var:sr_fl_5_loc = 1 sr_loc_ai_enemy_fleets_earth > 0 }
+		AND = { var:sr_fl_5_loc = 2 sr_loc_ai_enemy_fleets_inner > 0 }
+		AND = { var:sr_fl_5_loc = 3 sr_loc_ai_enemy_fleets_mars > 0 }
+		AND = { var:sr_fl_5_loc = 4 sr_loc_ai_enemy_fleets_asteroids > 0 }
+		AND = { var:sr_fl_5_loc = 5 sr_loc_ai_enemy_fleets_jupiter > 0 }
+		AND = { var:sr_fl_5_loc = 6 sr_loc_ai_enemy_fleets_saturn > 0 }
+		AND = { var:sr_fl_5_loc = 7 sr_loc_ai_enemy_fleets_uranus > 0 }
+		AND = { var:sr_fl_5_loc = 8 sr_loc_ai_enemy_fleets_neptune > 0 }
+		AND = { var:sr_fl_5_loc = 9 sr_loc_ai_enemy_fleets_kuiper > 0 }
+	}
+}
+sr_fl_5_has_site_here = {
+	sr_fl_5_carries_colony = yes
+	has_variable = sr_fl_5_loc
+	OR = {
+		AND = { var:sr_fl_5_loc = 1 OR = { AND = { sr_cf_targetable_shackleton = yes sr_fl_5_colony_stage_value >= 0 } AND = { sr_cf_targetable_peary = yes sr_fl_5_colony_stage_value >= 0 } AND = { sr_cf_targetable_tranquility = yes sr_fl_5_colony_stage_value >= 0 } AND = { sr_cf_targetable_marius_hills = yes sr_fl_5_colony_stage_value >= 0 } AND = { sr_cf_targetable_daedalus = yes sr_fl_5_colony_stage_value >= 0 } AND = { sr_cf_targetable_imbrium = yes sr_fl_5_colony_stage_value >= 0 } } }
+		AND = { var:sr_fl_5_loc = 2 OR = { AND = { sr_cf_targetable_venus = yes sr_fl_5_colony_stage_value >= 2 } AND = { sr_cf_targetable_mercury = yes sr_fl_5_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_5_loc = 3 OR = { AND = { sr_cf_targetable_valles_marineris = yes sr_fl_5_colony_stage_value >= 1 } AND = { sr_cf_targetable_olympus_mons = yes sr_fl_5_colony_stage_value >= 1 } AND = { sr_cf_targetable_hellas_planitia = yes sr_fl_5_colony_stage_value >= 1 } AND = { sr_cf_targetable_utopia_planitia = yes sr_fl_5_colony_stage_value >= 1 } AND = { sr_cf_targetable_arcadia_planitia = yes sr_fl_5_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_5_loc = 4 OR = { AND = { sr_cf_targetable_ceres = yes sr_fl_5_colony_stage_value >= 1 } AND = { sr_cf_targetable_vesta = yes sr_fl_5_colony_stage_value >= 1 } AND = { sr_cf_targetable_psyche = yes sr_fl_5_colony_stage_value >= 1 } AND = { sr_cf_targetable_pallas = yes sr_fl_5_colony_stage_value >= 1 } AND = { sr_cf_targetable_hygiea = yes sr_fl_5_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_5_loc = 5 OR = { AND = { sr_cf_targetable_io = yes sr_fl_5_colony_stage_value >= 2 } AND = { sr_cf_targetable_europa = yes sr_fl_5_colony_stage_value >= 2 } AND = { sr_cf_targetable_ganymede = yes sr_fl_5_colony_stage_value >= 2 } AND = { sr_cf_targetable_callisto = yes sr_fl_5_colony_stage_value >= 2 } AND = { sr_cf_targetable_himalia = yes sr_fl_5_colony_stage_value >= 2 } AND = { sr_cf_targetable_amalthea = yes sr_fl_5_colony_stage_value >= 2 } } }
+		AND = { var:sr_fl_5_loc = 6 OR = { AND = { sr_cf_targetable_titan = yes sr_fl_5_colony_stage_value >= 3 } AND = { sr_cf_targetable_enceladus = yes sr_fl_5_colony_stage_value >= 3 } AND = { sr_cf_targetable_rhea = yes sr_fl_5_colony_stage_value >= 3 } AND = { sr_cf_targetable_mimas = yes sr_fl_5_colony_stage_value >= 3 } AND = { sr_cf_targetable_iapetus = yes sr_fl_5_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_5_loc = 7 OR = { AND = { sr_cf_targetable_titania = yes sr_fl_5_colony_stage_value >= 4 } AND = { sr_cf_targetable_oberon = yes sr_fl_5_colony_stage_value >= 4 } AND = { sr_cf_targetable_miranda = yes sr_fl_5_colony_stage_value >= 4 } AND = { sr_cf_targetable_ariel = yes sr_fl_5_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_5_loc = 8 OR = { AND = { sr_cf_targetable_triton = yes sr_fl_5_colony_stage_value >= 4 } AND = { sr_cf_targetable_proteus = yes sr_fl_5_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_5_loc = 9 OR = { AND = { sr_cf_targetable_pluto = yes sr_fl_5_colony_stage_value >= 5 } AND = { sr_cf_targetable_eris = yes sr_fl_5_colony_stage_value >= 5 } AND = { sr_cf_targetable_makemake = yes sr_fl_5_colony_stage_value >= 5 } AND = { sr_cf_targetable_haumea = yes sr_fl_5_colony_stage_value >= 5 } AND = { sr_cf_targetable_sedna = yes sr_fl_5_colony_stage_value >= 5 } } }
+	}
+}
+sr_fl_5_can_found = { sr_fl_5_has_site_here = yes NOT = { sr_fl_5_enemy_here = yes } }
+# The leg home can never fit its propellant (colony ships design § 5, the
+# owner's rule for the AI: "'neither is possible' means never possible"): away
+# from Earth with no Spaceport of ours there to refuel it, and less propellant
+# than the leg home's best month at its drive (sr_leg_dv_best_<drive>_<loc>_earth).
+sr_fl_5_cf_never_home = {
+	has_variable = sr_fl_5_loc
+	NOT = { var:sr_fl_5_loc = 1 }
+	NOT = { sr_fl_5_docked = yes }
+	OR = {
+		AND = { var:sr_fl_5_loc = 2 sr_fl_5_drive_value = 0 sr_fl_5_dv_value < sr_leg_dv_best_chemical_inner_earth }
+		AND = { var:sr_fl_5_loc = 2 sr_fl_5_drive_value = 1 sr_fl_5_dv_value < sr_leg_dv_best_fusion_inner_earth }
+		AND = { var:sr_fl_5_loc = 2 sr_fl_5_drive_value = 2 sr_fl_5_dv_value < sr_leg_dv_best_torch_inner_earth }
+		AND = { var:sr_fl_5_loc = 2 sr_fl_5_drive_value >= 3 sr_fl_5_dv_value < sr_leg_dv_best_antimatter_inner_earth }
+		AND = { var:sr_fl_5_loc = 3 sr_fl_5_drive_value = 0 sr_fl_5_dv_value < sr_leg_dv_best_chemical_mars_earth }
+		AND = { var:sr_fl_5_loc = 3 sr_fl_5_drive_value = 1 sr_fl_5_dv_value < sr_leg_dv_best_fusion_mars_earth }
+		AND = { var:sr_fl_5_loc = 3 sr_fl_5_drive_value = 2 sr_fl_5_dv_value < sr_leg_dv_best_torch_mars_earth }
+		AND = { var:sr_fl_5_loc = 3 sr_fl_5_drive_value >= 3 sr_fl_5_dv_value < sr_leg_dv_best_antimatter_mars_earth }
+		AND = { var:sr_fl_5_loc = 4 sr_fl_5_drive_value = 0 sr_fl_5_dv_value < sr_leg_dv_best_chemical_asteroids_earth }
+		AND = { var:sr_fl_5_loc = 4 sr_fl_5_drive_value = 1 sr_fl_5_dv_value < sr_leg_dv_best_fusion_asteroids_earth }
+		AND = { var:sr_fl_5_loc = 4 sr_fl_5_drive_value = 2 sr_fl_5_dv_value < sr_leg_dv_best_torch_asteroids_earth }
+		AND = { var:sr_fl_5_loc = 4 sr_fl_5_drive_value >= 3 sr_fl_5_dv_value < sr_leg_dv_best_antimatter_asteroids_earth }
+		AND = { var:sr_fl_5_loc = 5 sr_fl_5_drive_value = 0 sr_fl_5_dv_value < sr_leg_dv_best_chemical_jupiter_earth }
+		AND = { var:sr_fl_5_loc = 5 sr_fl_5_drive_value = 1 sr_fl_5_dv_value < sr_leg_dv_best_fusion_jupiter_earth }
+		AND = { var:sr_fl_5_loc = 5 sr_fl_5_drive_value = 2 sr_fl_5_dv_value < sr_leg_dv_best_torch_jupiter_earth }
+		AND = { var:sr_fl_5_loc = 5 sr_fl_5_drive_value >= 3 sr_fl_5_dv_value < sr_leg_dv_best_antimatter_jupiter_earth }
+		AND = { var:sr_fl_5_loc = 6 sr_fl_5_drive_value = 0 sr_fl_5_dv_value < sr_leg_dv_best_chemical_saturn_earth }
+		AND = { var:sr_fl_5_loc = 6 sr_fl_5_drive_value = 1 sr_fl_5_dv_value < sr_leg_dv_best_fusion_saturn_earth }
+		AND = { var:sr_fl_5_loc = 6 sr_fl_5_drive_value = 2 sr_fl_5_dv_value < sr_leg_dv_best_torch_saturn_earth }
+		AND = { var:sr_fl_5_loc = 6 sr_fl_5_drive_value >= 3 sr_fl_5_dv_value < sr_leg_dv_best_antimatter_saturn_earth }
+		AND = { var:sr_fl_5_loc = 7 sr_fl_5_drive_value = 0 sr_fl_5_dv_value < sr_leg_dv_best_chemical_uranus_earth }
+		AND = { var:sr_fl_5_loc = 7 sr_fl_5_drive_value = 1 sr_fl_5_dv_value < sr_leg_dv_best_fusion_uranus_earth }
+		AND = { var:sr_fl_5_loc = 7 sr_fl_5_drive_value = 2 sr_fl_5_dv_value < sr_leg_dv_best_torch_uranus_earth }
+		AND = { var:sr_fl_5_loc = 7 sr_fl_5_drive_value >= 3 sr_fl_5_dv_value < sr_leg_dv_best_antimatter_uranus_earth }
+		AND = { var:sr_fl_5_loc = 8 sr_fl_5_drive_value = 0 sr_fl_5_dv_value < sr_leg_dv_best_chemical_neptune_earth }
+		AND = { var:sr_fl_5_loc = 8 sr_fl_5_drive_value = 1 sr_fl_5_dv_value < sr_leg_dv_best_fusion_neptune_earth }
+		AND = { var:sr_fl_5_loc = 8 sr_fl_5_drive_value = 2 sr_fl_5_dv_value < sr_leg_dv_best_torch_neptune_earth }
+		AND = { var:sr_fl_5_loc = 8 sr_fl_5_drive_value >= 3 sr_fl_5_dv_value < sr_leg_dv_best_antimatter_neptune_earth }
+		AND = { var:sr_fl_5_loc = 9 sr_fl_5_drive_value = 0 sr_fl_5_dv_value < sr_leg_dv_best_chemical_kuiper_earth }
+		AND = { var:sr_fl_5_loc = 9 sr_fl_5_drive_value = 1 sr_fl_5_dv_value < sr_leg_dv_best_fusion_kuiper_earth }
+		AND = { var:sr_fl_5_loc = 9 sr_fl_5_drive_value = 2 sr_fl_5_dv_value < sr_leg_dv_best_torch_kuiper_earth }
+		AND = { var:sr_fl_5_loc = 9 sr_fl_5_drive_value >= 3 sr_fl_5_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
+	}
+}
+# A world anywhere it could still found: unclaimed, of its ships' stage or lower
+# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
+sr_fl_5_cf_any_site = {
+	OR = {
+		AND = { sr_fl_5_colony_stage_value = 0 sr_cf_unclaimed_upto_0 = yes }
+		AND = { sr_fl_5_colony_stage_value = 1 sr_cf_unclaimed_upto_1 = yes }
+		AND = { sr_fl_5_colony_stage_value = 2 sr_cf_unclaimed_upto_2 = yes }
+		AND = { sr_fl_5_colony_stage_value = 3 sr_cf_unclaimed_upto_3 = yes }
+		AND = { sr_fl_5_colony_stage_value = 4 sr_cf_unclaimed_upto_4 = yes }
+		AND = { sr_fl_5_colony_stage_value = 5 sr_cf_unclaimed_upto_5 = yes }
+	}
+}
 
 # --- Slot 6 ---
 sr_fl_6_exists = { OR = { has_variable = sr_fl_6_loc has_variable = sr_fl_6_dest } }
@@ -5046,10 +5566,23 @@ sr_fl_6_target_known = {
 		AND = { var:sr_fl_6_target = 40 OR = { sr_cov_surveys_imbrium = yes global_var:sr_site_holder_imbrium ?= this } }
 	}
 }
+# Rapid response hulls alone, and no colony ships aboard (colony ships design
+# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.
 sr_fl_6_all_rapid = {
 	sr_fl_6_rapid_value > 0
 	sr_fl_6_rapid_value >= sr_fl_6_strength
+	NOT = { sr_fl_6_carries_colony = yes }
 }
+# Colony ships (colony ships design §§ 2, 3.6): one or more aboard; a fleet of
+# them alone, below the minimum military strength (it travels without
+# becoming a military fleet: no Space Command, crews, supply or upkeep, no
+# place in the location records); a programme fleet, dispatched by Automatic
+# to a world (_colony_site); and a military fleet, the only kind the AI's
+# fleet orders pick (§ 5).
+sr_fl_6_carries_colony = { sr_fl_6_colony_value >= 1 }
+sr_fl_6_colony_alone = { sr_fl_6_carries_colony = yes sr_fl_6_strength < sr_fl_minimum_strength }
+sr_fl_6_cf_programme = { has_variable = sr_fl_6_colony_site sr_fl_6_carries_colony = yes }
+sr_fl_6_ai_military = { sr_fl_6_strength >= sr_fl_minimum_strength NOT = { sr_fl_6_carries_colony = yes } }
 sr_fl_6_refitting = {
 	has_variable = sr_fl_6_refit_until
 	var:sr_fl_6_refit_until > te_history_month_index
@@ -5136,80 +5669,80 @@ sr_fl_6_may_depart_earth = {
 	has_variable = sr_fl_6_loc
 	NOT = { var:sr_fl_6_loc = 1 }
 	NOT = { sr_fl_6_refitting = yes }
-	sr_fl_6_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_6_strength >= sr_fl_minimum_strength sr_fl_6_colony_alone = yes }
 	sr_fl_6_dv_value >= sr_fl_6_leg_dv_earth
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_6_colony_alone = yes }
 }
 sr_fl_6_may_depart_inner = {
 	has_variable = sr_fl_6_loc
 	NOT = { var:sr_fl_6_loc = 2 }
 	NOT = { sr_fl_6_refitting = yes }
-	sr_fl_6_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_6_strength >= sr_fl_minimum_strength sr_fl_6_colony_alone = yes }
 	sr_fl_6_dv_value >= sr_fl_6_leg_dv_inner
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_6_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_6_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_6_may_depart_mars = {
 	has_variable = sr_fl_6_loc
 	NOT = { var:sr_fl_6_loc = 3 }
 	NOT = { sr_fl_6_refitting = yes }
-	sr_fl_6_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_6_strength >= sr_fl_minimum_strength sr_fl_6_colony_alone = yes }
 	sr_fl_6_dv_value >= sr_fl_6_leg_dv_mars
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_6_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_6_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_6_may_depart_asteroids = {
 	has_variable = sr_fl_6_loc
 	NOT = { var:sr_fl_6_loc = 4 }
 	NOT = { sr_fl_6_refitting = yes }
-	sr_fl_6_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_6_strength >= sr_fl_minimum_strength sr_fl_6_colony_alone = yes }
 	sr_fl_6_dv_value >= sr_fl_6_leg_dv_asteroids
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_6_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_6_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_6_may_depart_jupiter = {
 	has_variable = sr_fl_6_loc
 	NOT = { var:sr_fl_6_loc = 5 }
 	NOT = { sr_fl_6_refitting = yes }
-	sr_fl_6_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_6_strength >= sr_fl_minimum_strength sr_fl_6_colony_alone = yes }
 	sr_fl_6_dv_value >= sr_fl_6_leg_dv_jupiter
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_6_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_6_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_6_may_depart_saturn = {
 	has_variable = sr_fl_6_loc
 	NOT = { var:sr_fl_6_loc = 6 }
 	NOT = { sr_fl_6_refitting = yes }
-	sr_fl_6_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_6_strength >= sr_fl_minimum_strength sr_fl_6_colony_alone = yes }
 	sr_fl_6_dv_value >= sr_fl_6_leg_dv_saturn
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_6_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_6_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_6_may_depart_uranus = {
 	has_variable = sr_fl_6_loc
 	NOT = { var:sr_fl_6_loc = 7 }
 	NOT = { sr_fl_6_refitting = yes }
-	sr_fl_6_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_6_strength >= sr_fl_minimum_strength sr_fl_6_colony_alone = yes }
 	sr_fl_6_dv_value >= sr_fl_6_leg_dv_uranus
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_6_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_6_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_6_may_depart_neptune = {
 	has_variable = sr_fl_6_loc
 	NOT = { var:sr_fl_6_loc = 8 }
 	NOT = { sr_fl_6_refitting = yes }
-	sr_fl_6_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_6_strength >= sr_fl_minimum_strength sr_fl_6_colony_alone = yes }
 	sr_fl_6_dv_value >= sr_fl_6_leg_dv_neptune
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_6_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_6_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_6_may_depart_kuiper = {
 	has_variable = sr_fl_6_loc
 	NOT = { var:sr_fl_6_loc = 9 }
 	NOT = { sr_fl_6_refitting = yes }
-	sr_fl_6_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_6_strength >= sr_fl_minimum_strength sr_fl_6_colony_alone = yes }
 	sr_fl_6_dv_value >= sr_fl_6_leg_dv_kuiper
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_6_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_6_loc = 1 sr_launches_barred = yes } }
 }
 # 6d: it is at Earth, and nothing may leave Earth (sr_launches_barred).
@@ -5594,9 +6127,11 @@ sr_fl_6_can_target = {
 		AND = { NOT = { sr_fl_6_posture_value = 4 } sr_fl_6_has_hostile_world = yes }
 	}
 }
-# The AI's: at Earth, or where no world of ours is threatened.
+# The AI's: a military fleet (no colony ships aboard: colony ships design § 5),
+# at Earth, or where no world of ours is threatened.
 sr_fl_6_ai_free = {
 	has_variable = sr_fl_6_loc
+	sr_fl_6_ai_military = yes
 	NOT = { OR = { AND = { var:sr_fl_6_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_6_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_6_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_6_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_6_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_6_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_6_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_6_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
 # Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
@@ -5903,6 +6438,95 @@ sr_fl_6_ai_attacks_kuiper = {
 	}
 	sr_fl_6_strength >= { value = sr_loc_ai_enemy_force_kuiper multiply = sr_fl_ai_attack_margin }
 }
+# Colony ships (colony ships design § 3.4): a fleet of a power at war with us
+# is at its location; a world there it may found (unclaimed, not ruined,
+# targetable: sr_cf_targetable_<key>; of its ships' stage or lower); and Found
+# is possible (both, no enemy fleet there: a battle settles that first).
+sr_fl_6_enemy_here = {
+	has_variable = sr_fl_6_loc
+	OR = {
+		AND = { var:sr_fl_6_loc = 1 sr_loc_ai_enemy_fleets_earth > 0 }
+		AND = { var:sr_fl_6_loc = 2 sr_loc_ai_enemy_fleets_inner > 0 }
+		AND = { var:sr_fl_6_loc = 3 sr_loc_ai_enemy_fleets_mars > 0 }
+		AND = { var:sr_fl_6_loc = 4 sr_loc_ai_enemy_fleets_asteroids > 0 }
+		AND = { var:sr_fl_6_loc = 5 sr_loc_ai_enemy_fleets_jupiter > 0 }
+		AND = { var:sr_fl_6_loc = 6 sr_loc_ai_enemy_fleets_saturn > 0 }
+		AND = { var:sr_fl_6_loc = 7 sr_loc_ai_enemy_fleets_uranus > 0 }
+		AND = { var:sr_fl_6_loc = 8 sr_loc_ai_enemy_fleets_neptune > 0 }
+		AND = { var:sr_fl_6_loc = 9 sr_loc_ai_enemy_fleets_kuiper > 0 }
+	}
+}
+sr_fl_6_has_site_here = {
+	sr_fl_6_carries_colony = yes
+	has_variable = sr_fl_6_loc
+	OR = {
+		AND = { var:sr_fl_6_loc = 1 OR = { AND = { sr_cf_targetable_shackleton = yes sr_fl_6_colony_stage_value >= 0 } AND = { sr_cf_targetable_peary = yes sr_fl_6_colony_stage_value >= 0 } AND = { sr_cf_targetable_tranquility = yes sr_fl_6_colony_stage_value >= 0 } AND = { sr_cf_targetable_marius_hills = yes sr_fl_6_colony_stage_value >= 0 } AND = { sr_cf_targetable_daedalus = yes sr_fl_6_colony_stage_value >= 0 } AND = { sr_cf_targetable_imbrium = yes sr_fl_6_colony_stage_value >= 0 } } }
+		AND = { var:sr_fl_6_loc = 2 OR = { AND = { sr_cf_targetable_venus = yes sr_fl_6_colony_stage_value >= 2 } AND = { sr_cf_targetable_mercury = yes sr_fl_6_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_6_loc = 3 OR = { AND = { sr_cf_targetable_valles_marineris = yes sr_fl_6_colony_stage_value >= 1 } AND = { sr_cf_targetable_olympus_mons = yes sr_fl_6_colony_stage_value >= 1 } AND = { sr_cf_targetable_hellas_planitia = yes sr_fl_6_colony_stage_value >= 1 } AND = { sr_cf_targetable_utopia_planitia = yes sr_fl_6_colony_stage_value >= 1 } AND = { sr_cf_targetable_arcadia_planitia = yes sr_fl_6_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_6_loc = 4 OR = { AND = { sr_cf_targetable_ceres = yes sr_fl_6_colony_stage_value >= 1 } AND = { sr_cf_targetable_vesta = yes sr_fl_6_colony_stage_value >= 1 } AND = { sr_cf_targetable_psyche = yes sr_fl_6_colony_stage_value >= 1 } AND = { sr_cf_targetable_pallas = yes sr_fl_6_colony_stage_value >= 1 } AND = { sr_cf_targetable_hygiea = yes sr_fl_6_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_6_loc = 5 OR = { AND = { sr_cf_targetable_io = yes sr_fl_6_colony_stage_value >= 2 } AND = { sr_cf_targetable_europa = yes sr_fl_6_colony_stage_value >= 2 } AND = { sr_cf_targetable_ganymede = yes sr_fl_6_colony_stage_value >= 2 } AND = { sr_cf_targetable_callisto = yes sr_fl_6_colony_stage_value >= 2 } AND = { sr_cf_targetable_himalia = yes sr_fl_6_colony_stage_value >= 2 } AND = { sr_cf_targetable_amalthea = yes sr_fl_6_colony_stage_value >= 2 } } }
+		AND = { var:sr_fl_6_loc = 6 OR = { AND = { sr_cf_targetable_titan = yes sr_fl_6_colony_stage_value >= 3 } AND = { sr_cf_targetable_enceladus = yes sr_fl_6_colony_stage_value >= 3 } AND = { sr_cf_targetable_rhea = yes sr_fl_6_colony_stage_value >= 3 } AND = { sr_cf_targetable_mimas = yes sr_fl_6_colony_stage_value >= 3 } AND = { sr_cf_targetable_iapetus = yes sr_fl_6_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_6_loc = 7 OR = { AND = { sr_cf_targetable_titania = yes sr_fl_6_colony_stage_value >= 4 } AND = { sr_cf_targetable_oberon = yes sr_fl_6_colony_stage_value >= 4 } AND = { sr_cf_targetable_miranda = yes sr_fl_6_colony_stage_value >= 4 } AND = { sr_cf_targetable_ariel = yes sr_fl_6_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_6_loc = 8 OR = { AND = { sr_cf_targetable_triton = yes sr_fl_6_colony_stage_value >= 4 } AND = { sr_cf_targetable_proteus = yes sr_fl_6_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_6_loc = 9 OR = { AND = { sr_cf_targetable_pluto = yes sr_fl_6_colony_stage_value >= 5 } AND = { sr_cf_targetable_eris = yes sr_fl_6_colony_stage_value >= 5 } AND = { sr_cf_targetable_makemake = yes sr_fl_6_colony_stage_value >= 5 } AND = { sr_cf_targetable_haumea = yes sr_fl_6_colony_stage_value >= 5 } AND = { sr_cf_targetable_sedna = yes sr_fl_6_colony_stage_value >= 5 } } }
+	}
+}
+sr_fl_6_can_found = { sr_fl_6_has_site_here = yes NOT = { sr_fl_6_enemy_here = yes } }
+# The leg home can never fit its propellant (colony ships design § 5, the
+# owner's rule for the AI: "'neither is possible' means never possible"): away
+# from Earth with no Spaceport of ours there to refuel it, and less propellant
+# than the leg home's best month at its drive (sr_leg_dv_best_<drive>_<loc>_earth).
+sr_fl_6_cf_never_home = {
+	has_variable = sr_fl_6_loc
+	NOT = { var:sr_fl_6_loc = 1 }
+	NOT = { sr_fl_6_docked = yes }
+	OR = {
+		AND = { var:sr_fl_6_loc = 2 sr_fl_6_drive_value = 0 sr_fl_6_dv_value < sr_leg_dv_best_chemical_inner_earth }
+		AND = { var:sr_fl_6_loc = 2 sr_fl_6_drive_value = 1 sr_fl_6_dv_value < sr_leg_dv_best_fusion_inner_earth }
+		AND = { var:sr_fl_6_loc = 2 sr_fl_6_drive_value = 2 sr_fl_6_dv_value < sr_leg_dv_best_torch_inner_earth }
+		AND = { var:sr_fl_6_loc = 2 sr_fl_6_drive_value >= 3 sr_fl_6_dv_value < sr_leg_dv_best_antimatter_inner_earth }
+		AND = { var:sr_fl_6_loc = 3 sr_fl_6_drive_value = 0 sr_fl_6_dv_value < sr_leg_dv_best_chemical_mars_earth }
+		AND = { var:sr_fl_6_loc = 3 sr_fl_6_drive_value = 1 sr_fl_6_dv_value < sr_leg_dv_best_fusion_mars_earth }
+		AND = { var:sr_fl_6_loc = 3 sr_fl_6_drive_value = 2 sr_fl_6_dv_value < sr_leg_dv_best_torch_mars_earth }
+		AND = { var:sr_fl_6_loc = 3 sr_fl_6_drive_value >= 3 sr_fl_6_dv_value < sr_leg_dv_best_antimatter_mars_earth }
+		AND = { var:sr_fl_6_loc = 4 sr_fl_6_drive_value = 0 sr_fl_6_dv_value < sr_leg_dv_best_chemical_asteroids_earth }
+		AND = { var:sr_fl_6_loc = 4 sr_fl_6_drive_value = 1 sr_fl_6_dv_value < sr_leg_dv_best_fusion_asteroids_earth }
+		AND = { var:sr_fl_6_loc = 4 sr_fl_6_drive_value = 2 sr_fl_6_dv_value < sr_leg_dv_best_torch_asteroids_earth }
+		AND = { var:sr_fl_6_loc = 4 sr_fl_6_drive_value >= 3 sr_fl_6_dv_value < sr_leg_dv_best_antimatter_asteroids_earth }
+		AND = { var:sr_fl_6_loc = 5 sr_fl_6_drive_value = 0 sr_fl_6_dv_value < sr_leg_dv_best_chemical_jupiter_earth }
+		AND = { var:sr_fl_6_loc = 5 sr_fl_6_drive_value = 1 sr_fl_6_dv_value < sr_leg_dv_best_fusion_jupiter_earth }
+		AND = { var:sr_fl_6_loc = 5 sr_fl_6_drive_value = 2 sr_fl_6_dv_value < sr_leg_dv_best_torch_jupiter_earth }
+		AND = { var:sr_fl_6_loc = 5 sr_fl_6_drive_value >= 3 sr_fl_6_dv_value < sr_leg_dv_best_antimatter_jupiter_earth }
+		AND = { var:sr_fl_6_loc = 6 sr_fl_6_drive_value = 0 sr_fl_6_dv_value < sr_leg_dv_best_chemical_saturn_earth }
+		AND = { var:sr_fl_6_loc = 6 sr_fl_6_drive_value = 1 sr_fl_6_dv_value < sr_leg_dv_best_fusion_saturn_earth }
+		AND = { var:sr_fl_6_loc = 6 sr_fl_6_drive_value = 2 sr_fl_6_dv_value < sr_leg_dv_best_torch_saturn_earth }
+		AND = { var:sr_fl_6_loc = 6 sr_fl_6_drive_value >= 3 sr_fl_6_dv_value < sr_leg_dv_best_antimatter_saturn_earth }
+		AND = { var:sr_fl_6_loc = 7 sr_fl_6_drive_value = 0 sr_fl_6_dv_value < sr_leg_dv_best_chemical_uranus_earth }
+		AND = { var:sr_fl_6_loc = 7 sr_fl_6_drive_value = 1 sr_fl_6_dv_value < sr_leg_dv_best_fusion_uranus_earth }
+		AND = { var:sr_fl_6_loc = 7 sr_fl_6_drive_value = 2 sr_fl_6_dv_value < sr_leg_dv_best_torch_uranus_earth }
+		AND = { var:sr_fl_6_loc = 7 sr_fl_6_drive_value >= 3 sr_fl_6_dv_value < sr_leg_dv_best_antimatter_uranus_earth }
+		AND = { var:sr_fl_6_loc = 8 sr_fl_6_drive_value = 0 sr_fl_6_dv_value < sr_leg_dv_best_chemical_neptune_earth }
+		AND = { var:sr_fl_6_loc = 8 sr_fl_6_drive_value = 1 sr_fl_6_dv_value < sr_leg_dv_best_fusion_neptune_earth }
+		AND = { var:sr_fl_6_loc = 8 sr_fl_6_drive_value = 2 sr_fl_6_dv_value < sr_leg_dv_best_torch_neptune_earth }
+		AND = { var:sr_fl_6_loc = 8 sr_fl_6_drive_value >= 3 sr_fl_6_dv_value < sr_leg_dv_best_antimatter_neptune_earth }
+		AND = { var:sr_fl_6_loc = 9 sr_fl_6_drive_value = 0 sr_fl_6_dv_value < sr_leg_dv_best_chemical_kuiper_earth }
+		AND = { var:sr_fl_6_loc = 9 sr_fl_6_drive_value = 1 sr_fl_6_dv_value < sr_leg_dv_best_fusion_kuiper_earth }
+		AND = { var:sr_fl_6_loc = 9 sr_fl_6_drive_value = 2 sr_fl_6_dv_value < sr_leg_dv_best_torch_kuiper_earth }
+		AND = { var:sr_fl_6_loc = 9 sr_fl_6_drive_value >= 3 sr_fl_6_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
+	}
+}
+# A world anywhere it could still found: unclaimed, of its ships' stage or lower
+# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
+sr_fl_6_cf_any_site = {
+	OR = {
+		AND = { sr_fl_6_colony_stage_value = 0 sr_cf_unclaimed_upto_0 = yes }
+		AND = { sr_fl_6_colony_stage_value = 1 sr_cf_unclaimed_upto_1 = yes }
+		AND = { sr_fl_6_colony_stage_value = 2 sr_cf_unclaimed_upto_2 = yes }
+		AND = { sr_fl_6_colony_stage_value = 3 sr_cf_unclaimed_upto_3 = yes }
+		AND = { sr_fl_6_colony_stage_value = 4 sr_cf_unclaimed_upto_4 = yes }
+		AND = { sr_fl_6_colony_stage_value = 5 sr_cf_unclaimed_upto_5 = yes }
+	}
+}
 
 # --- Slot 7 ---
 sr_fl_7_exists = { OR = { has_variable = sr_fl_7_loc has_variable = sr_fl_7_dest } }
@@ -6029,10 +6653,23 @@ sr_fl_7_target_known = {
 		AND = { var:sr_fl_7_target = 40 OR = { sr_cov_surveys_imbrium = yes global_var:sr_site_holder_imbrium ?= this } }
 	}
 }
+# Rapid response hulls alone, and no colony ships aboard (colony ships design
+# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.
 sr_fl_7_all_rapid = {
 	sr_fl_7_rapid_value > 0
 	sr_fl_7_rapid_value >= sr_fl_7_strength
+	NOT = { sr_fl_7_carries_colony = yes }
 }
+# Colony ships (colony ships design §§ 2, 3.6): one or more aboard; a fleet of
+# them alone, below the minimum military strength (it travels without
+# becoming a military fleet: no Space Command, crews, supply or upkeep, no
+# place in the location records); a programme fleet, dispatched by Automatic
+# to a world (_colony_site); and a military fleet, the only kind the AI's
+# fleet orders pick (§ 5).
+sr_fl_7_carries_colony = { sr_fl_7_colony_value >= 1 }
+sr_fl_7_colony_alone = { sr_fl_7_carries_colony = yes sr_fl_7_strength < sr_fl_minimum_strength }
+sr_fl_7_cf_programme = { has_variable = sr_fl_7_colony_site sr_fl_7_carries_colony = yes }
+sr_fl_7_ai_military = { sr_fl_7_strength >= sr_fl_minimum_strength NOT = { sr_fl_7_carries_colony = yes } }
 sr_fl_7_refitting = {
 	has_variable = sr_fl_7_refit_until
 	var:sr_fl_7_refit_until > te_history_month_index
@@ -6119,80 +6756,80 @@ sr_fl_7_may_depart_earth = {
 	has_variable = sr_fl_7_loc
 	NOT = { var:sr_fl_7_loc = 1 }
 	NOT = { sr_fl_7_refitting = yes }
-	sr_fl_7_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_7_strength >= sr_fl_minimum_strength sr_fl_7_colony_alone = yes }
 	sr_fl_7_dv_value >= sr_fl_7_leg_dv_earth
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_7_colony_alone = yes }
 }
 sr_fl_7_may_depart_inner = {
 	has_variable = sr_fl_7_loc
 	NOT = { var:sr_fl_7_loc = 2 }
 	NOT = { sr_fl_7_refitting = yes }
-	sr_fl_7_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_7_strength >= sr_fl_minimum_strength sr_fl_7_colony_alone = yes }
 	sr_fl_7_dv_value >= sr_fl_7_leg_dv_inner
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_7_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_7_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_7_may_depart_mars = {
 	has_variable = sr_fl_7_loc
 	NOT = { var:sr_fl_7_loc = 3 }
 	NOT = { sr_fl_7_refitting = yes }
-	sr_fl_7_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_7_strength >= sr_fl_minimum_strength sr_fl_7_colony_alone = yes }
 	sr_fl_7_dv_value >= sr_fl_7_leg_dv_mars
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_7_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_7_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_7_may_depart_asteroids = {
 	has_variable = sr_fl_7_loc
 	NOT = { var:sr_fl_7_loc = 4 }
 	NOT = { sr_fl_7_refitting = yes }
-	sr_fl_7_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_7_strength >= sr_fl_minimum_strength sr_fl_7_colony_alone = yes }
 	sr_fl_7_dv_value >= sr_fl_7_leg_dv_asteroids
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_7_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_7_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_7_may_depart_jupiter = {
 	has_variable = sr_fl_7_loc
 	NOT = { var:sr_fl_7_loc = 5 }
 	NOT = { sr_fl_7_refitting = yes }
-	sr_fl_7_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_7_strength >= sr_fl_minimum_strength sr_fl_7_colony_alone = yes }
 	sr_fl_7_dv_value >= sr_fl_7_leg_dv_jupiter
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_7_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_7_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_7_may_depart_saturn = {
 	has_variable = sr_fl_7_loc
 	NOT = { var:sr_fl_7_loc = 6 }
 	NOT = { sr_fl_7_refitting = yes }
-	sr_fl_7_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_7_strength >= sr_fl_minimum_strength sr_fl_7_colony_alone = yes }
 	sr_fl_7_dv_value >= sr_fl_7_leg_dv_saturn
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_7_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_7_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_7_may_depart_uranus = {
 	has_variable = sr_fl_7_loc
 	NOT = { var:sr_fl_7_loc = 7 }
 	NOT = { sr_fl_7_refitting = yes }
-	sr_fl_7_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_7_strength >= sr_fl_minimum_strength sr_fl_7_colony_alone = yes }
 	sr_fl_7_dv_value >= sr_fl_7_leg_dv_uranus
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_7_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_7_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_7_may_depart_neptune = {
 	has_variable = sr_fl_7_loc
 	NOT = { var:sr_fl_7_loc = 8 }
 	NOT = { sr_fl_7_refitting = yes }
-	sr_fl_7_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_7_strength >= sr_fl_minimum_strength sr_fl_7_colony_alone = yes }
 	sr_fl_7_dv_value >= sr_fl_7_leg_dv_neptune
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_7_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_7_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_7_may_depart_kuiper = {
 	has_variable = sr_fl_7_loc
 	NOT = { var:sr_fl_7_loc = 9 }
 	NOT = { sr_fl_7_refitting = yes }
-	sr_fl_7_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_7_strength >= sr_fl_minimum_strength sr_fl_7_colony_alone = yes }
 	sr_fl_7_dv_value >= sr_fl_7_leg_dv_kuiper
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_7_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_7_loc = 1 sr_launches_barred = yes } }
 }
 # 6d: it is at Earth, and nothing may leave Earth (sr_launches_barred).
@@ -6577,9 +7214,11 @@ sr_fl_7_can_target = {
 		AND = { NOT = { sr_fl_7_posture_value = 4 } sr_fl_7_has_hostile_world = yes }
 	}
 }
-# The AI's: at Earth, or where no world of ours is threatened.
+# The AI's: a military fleet (no colony ships aboard: colony ships design § 5),
+# at Earth, or where no world of ours is threatened.
 sr_fl_7_ai_free = {
 	has_variable = sr_fl_7_loc
+	sr_fl_7_ai_military = yes
 	NOT = { OR = { AND = { var:sr_fl_7_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_7_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_7_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_7_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_7_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_7_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_7_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_7_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
 # Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
@@ -6886,6 +7525,95 @@ sr_fl_7_ai_attacks_kuiper = {
 	}
 	sr_fl_7_strength >= { value = sr_loc_ai_enemy_force_kuiper multiply = sr_fl_ai_attack_margin }
 }
+# Colony ships (colony ships design § 3.4): a fleet of a power at war with us
+# is at its location; a world there it may found (unclaimed, not ruined,
+# targetable: sr_cf_targetable_<key>; of its ships' stage or lower); and Found
+# is possible (both, no enemy fleet there: a battle settles that first).
+sr_fl_7_enemy_here = {
+	has_variable = sr_fl_7_loc
+	OR = {
+		AND = { var:sr_fl_7_loc = 1 sr_loc_ai_enemy_fleets_earth > 0 }
+		AND = { var:sr_fl_7_loc = 2 sr_loc_ai_enemy_fleets_inner > 0 }
+		AND = { var:sr_fl_7_loc = 3 sr_loc_ai_enemy_fleets_mars > 0 }
+		AND = { var:sr_fl_7_loc = 4 sr_loc_ai_enemy_fleets_asteroids > 0 }
+		AND = { var:sr_fl_7_loc = 5 sr_loc_ai_enemy_fleets_jupiter > 0 }
+		AND = { var:sr_fl_7_loc = 6 sr_loc_ai_enemy_fleets_saturn > 0 }
+		AND = { var:sr_fl_7_loc = 7 sr_loc_ai_enemy_fleets_uranus > 0 }
+		AND = { var:sr_fl_7_loc = 8 sr_loc_ai_enemy_fleets_neptune > 0 }
+		AND = { var:sr_fl_7_loc = 9 sr_loc_ai_enemy_fleets_kuiper > 0 }
+	}
+}
+sr_fl_7_has_site_here = {
+	sr_fl_7_carries_colony = yes
+	has_variable = sr_fl_7_loc
+	OR = {
+		AND = { var:sr_fl_7_loc = 1 OR = { AND = { sr_cf_targetable_shackleton = yes sr_fl_7_colony_stage_value >= 0 } AND = { sr_cf_targetable_peary = yes sr_fl_7_colony_stage_value >= 0 } AND = { sr_cf_targetable_tranquility = yes sr_fl_7_colony_stage_value >= 0 } AND = { sr_cf_targetable_marius_hills = yes sr_fl_7_colony_stage_value >= 0 } AND = { sr_cf_targetable_daedalus = yes sr_fl_7_colony_stage_value >= 0 } AND = { sr_cf_targetable_imbrium = yes sr_fl_7_colony_stage_value >= 0 } } }
+		AND = { var:sr_fl_7_loc = 2 OR = { AND = { sr_cf_targetable_venus = yes sr_fl_7_colony_stage_value >= 2 } AND = { sr_cf_targetable_mercury = yes sr_fl_7_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_7_loc = 3 OR = { AND = { sr_cf_targetable_valles_marineris = yes sr_fl_7_colony_stage_value >= 1 } AND = { sr_cf_targetable_olympus_mons = yes sr_fl_7_colony_stage_value >= 1 } AND = { sr_cf_targetable_hellas_planitia = yes sr_fl_7_colony_stage_value >= 1 } AND = { sr_cf_targetable_utopia_planitia = yes sr_fl_7_colony_stage_value >= 1 } AND = { sr_cf_targetable_arcadia_planitia = yes sr_fl_7_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_7_loc = 4 OR = { AND = { sr_cf_targetable_ceres = yes sr_fl_7_colony_stage_value >= 1 } AND = { sr_cf_targetable_vesta = yes sr_fl_7_colony_stage_value >= 1 } AND = { sr_cf_targetable_psyche = yes sr_fl_7_colony_stage_value >= 1 } AND = { sr_cf_targetable_pallas = yes sr_fl_7_colony_stage_value >= 1 } AND = { sr_cf_targetable_hygiea = yes sr_fl_7_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_7_loc = 5 OR = { AND = { sr_cf_targetable_io = yes sr_fl_7_colony_stage_value >= 2 } AND = { sr_cf_targetable_europa = yes sr_fl_7_colony_stage_value >= 2 } AND = { sr_cf_targetable_ganymede = yes sr_fl_7_colony_stage_value >= 2 } AND = { sr_cf_targetable_callisto = yes sr_fl_7_colony_stage_value >= 2 } AND = { sr_cf_targetable_himalia = yes sr_fl_7_colony_stage_value >= 2 } AND = { sr_cf_targetable_amalthea = yes sr_fl_7_colony_stage_value >= 2 } } }
+		AND = { var:sr_fl_7_loc = 6 OR = { AND = { sr_cf_targetable_titan = yes sr_fl_7_colony_stage_value >= 3 } AND = { sr_cf_targetable_enceladus = yes sr_fl_7_colony_stage_value >= 3 } AND = { sr_cf_targetable_rhea = yes sr_fl_7_colony_stage_value >= 3 } AND = { sr_cf_targetable_mimas = yes sr_fl_7_colony_stage_value >= 3 } AND = { sr_cf_targetable_iapetus = yes sr_fl_7_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_7_loc = 7 OR = { AND = { sr_cf_targetable_titania = yes sr_fl_7_colony_stage_value >= 4 } AND = { sr_cf_targetable_oberon = yes sr_fl_7_colony_stage_value >= 4 } AND = { sr_cf_targetable_miranda = yes sr_fl_7_colony_stage_value >= 4 } AND = { sr_cf_targetable_ariel = yes sr_fl_7_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_7_loc = 8 OR = { AND = { sr_cf_targetable_triton = yes sr_fl_7_colony_stage_value >= 4 } AND = { sr_cf_targetable_proteus = yes sr_fl_7_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_7_loc = 9 OR = { AND = { sr_cf_targetable_pluto = yes sr_fl_7_colony_stage_value >= 5 } AND = { sr_cf_targetable_eris = yes sr_fl_7_colony_stage_value >= 5 } AND = { sr_cf_targetable_makemake = yes sr_fl_7_colony_stage_value >= 5 } AND = { sr_cf_targetable_haumea = yes sr_fl_7_colony_stage_value >= 5 } AND = { sr_cf_targetable_sedna = yes sr_fl_7_colony_stage_value >= 5 } } }
+	}
+}
+sr_fl_7_can_found = { sr_fl_7_has_site_here = yes NOT = { sr_fl_7_enemy_here = yes } }
+# The leg home can never fit its propellant (colony ships design § 5, the
+# owner's rule for the AI: "'neither is possible' means never possible"): away
+# from Earth with no Spaceport of ours there to refuel it, and less propellant
+# than the leg home's best month at its drive (sr_leg_dv_best_<drive>_<loc>_earth).
+sr_fl_7_cf_never_home = {
+	has_variable = sr_fl_7_loc
+	NOT = { var:sr_fl_7_loc = 1 }
+	NOT = { sr_fl_7_docked = yes }
+	OR = {
+		AND = { var:sr_fl_7_loc = 2 sr_fl_7_drive_value = 0 sr_fl_7_dv_value < sr_leg_dv_best_chemical_inner_earth }
+		AND = { var:sr_fl_7_loc = 2 sr_fl_7_drive_value = 1 sr_fl_7_dv_value < sr_leg_dv_best_fusion_inner_earth }
+		AND = { var:sr_fl_7_loc = 2 sr_fl_7_drive_value = 2 sr_fl_7_dv_value < sr_leg_dv_best_torch_inner_earth }
+		AND = { var:sr_fl_7_loc = 2 sr_fl_7_drive_value >= 3 sr_fl_7_dv_value < sr_leg_dv_best_antimatter_inner_earth }
+		AND = { var:sr_fl_7_loc = 3 sr_fl_7_drive_value = 0 sr_fl_7_dv_value < sr_leg_dv_best_chemical_mars_earth }
+		AND = { var:sr_fl_7_loc = 3 sr_fl_7_drive_value = 1 sr_fl_7_dv_value < sr_leg_dv_best_fusion_mars_earth }
+		AND = { var:sr_fl_7_loc = 3 sr_fl_7_drive_value = 2 sr_fl_7_dv_value < sr_leg_dv_best_torch_mars_earth }
+		AND = { var:sr_fl_7_loc = 3 sr_fl_7_drive_value >= 3 sr_fl_7_dv_value < sr_leg_dv_best_antimatter_mars_earth }
+		AND = { var:sr_fl_7_loc = 4 sr_fl_7_drive_value = 0 sr_fl_7_dv_value < sr_leg_dv_best_chemical_asteroids_earth }
+		AND = { var:sr_fl_7_loc = 4 sr_fl_7_drive_value = 1 sr_fl_7_dv_value < sr_leg_dv_best_fusion_asteroids_earth }
+		AND = { var:sr_fl_7_loc = 4 sr_fl_7_drive_value = 2 sr_fl_7_dv_value < sr_leg_dv_best_torch_asteroids_earth }
+		AND = { var:sr_fl_7_loc = 4 sr_fl_7_drive_value >= 3 sr_fl_7_dv_value < sr_leg_dv_best_antimatter_asteroids_earth }
+		AND = { var:sr_fl_7_loc = 5 sr_fl_7_drive_value = 0 sr_fl_7_dv_value < sr_leg_dv_best_chemical_jupiter_earth }
+		AND = { var:sr_fl_7_loc = 5 sr_fl_7_drive_value = 1 sr_fl_7_dv_value < sr_leg_dv_best_fusion_jupiter_earth }
+		AND = { var:sr_fl_7_loc = 5 sr_fl_7_drive_value = 2 sr_fl_7_dv_value < sr_leg_dv_best_torch_jupiter_earth }
+		AND = { var:sr_fl_7_loc = 5 sr_fl_7_drive_value >= 3 sr_fl_7_dv_value < sr_leg_dv_best_antimatter_jupiter_earth }
+		AND = { var:sr_fl_7_loc = 6 sr_fl_7_drive_value = 0 sr_fl_7_dv_value < sr_leg_dv_best_chemical_saturn_earth }
+		AND = { var:sr_fl_7_loc = 6 sr_fl_7_drive_value = 1 sr_fl_7_dv_value < sr_leg_dv_best_fusion_saturn_earth }
+		AND = { var:sr_fl_7_loc = 6 sr_fl_7_drive_value = 2 sr_fl_7_dv_value < sr_leg_dv_best_torch_saturn_earth }
+		AND = { var:sr_fl_7_loc = 6 sr_fl_7_drive_value >= 3 sr_fl_7_dv_value < sr_leg_dv_best_antimatter_saturn_earth }
+		AND = { var:sr_fl_7_loc = 7 sr_fl_7_drive_value = 0 sr_fl_7_dv_value < sr_leg_dv_best_chemical_uranus_earth }
+		AND = { var:sr_fl_7_loc = 7 sr_fl_7_drive_value = 1 sr_fl_7_dv_value < sr_leg_dv_best_fusion_uranus_earth }
+		AND = { var:sr_fl_7_loc = 7 sr_fl_7_drive_value = 2 sr_fl_7_dv_value < sr_leg_dv_best_torch_uranus_earth }
+		AND = { var:sr_fl_7_loc = 7 sr_fl_7_drive_value >= 3 sr_fl_7_dv_value < sr_leg_dv_best_antimatter_uranus_earth }
+		AND = { var:sr_fl_7_loc = 8 sr_fl_7_drive_value = 0 sr_fl_7_dv_value < sr_leg_dv_best_chemical_neptune_earth }
+		AND = { var:sr_fl_7_loc = 8 sr_fl_7_drive_value = 1 sr_fl_7_dv_value < sr_leg_dv_best_fusion_neptune_earth }
+		AND = { var:sr_fl_7_loc = 8 sr_fl_7_drive_value = 2 sr_fl_7_dv_value < sr_leg_dv_best_torch_neptune_earth }
+		AND = { var:sr_fl_7_loc = 8 sr_fl_7_drive_value >= 3 sr_fl_7_dv_value < sr_leg_dv_best_antimatter_neptune_earth }
+		AND = { var:sr_fl_7_loc = 9 sr_fl_7_drive_value = 0 sr_fl_7_dv_value < sr_leg_dv_best_chemical_kuiper_earth }
+		AND = { var:sr_fl_7_loc = 9 sr_fl_7_drive_value = 1 sr_fl_7_dv_value < sr_leg_dv_best_fusion_kuiper_earth }
+		AND = { var:sr_fl_7_loc = 9 sr_fl_7_drive_value = 2 sr_fl_7_dv_value < sr_leg_dv_best_torch_kuiper_earth }
+		AND = { var:sr_fl_7_loc = 9 sr_fl_7_drive_value >= 3 sr_fl_7_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
+	}
+}
+# A world anywhere it could still found: unclaimed, of its ships' stage or lower
+# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
+sr_fl_7_cf_any_site = {
+	OR = {
+		AND = { sr_fl_7_colony_stage_value = 0 sr_cf_unclaimed_upto_0 = yes }
+		AND = { sr_fl_7_colony_stage_value = 1 sr_cf_unclaimed_upto_1 = yes }
+		AND = { sr_fl_7_colony_stage_value = 2 sr_cf_unclaimed_upto_2 = yes }
+		AND = { sr_fl_7_colony_stage_value = 3 sr_cf_unclaimed_upto_3 = yes }
+		AND = { sr_fl_7_colony_stage_value = 4 sr_cf_unclaimed_upto_4 = yes }
+		AND = { sr_fl_7_colony_stage_value = 5 sr_cf_unclaimed_upto_5 = yes }
+	}
+}
 
 # --- Slot 8 ---
 sr_fl_8_exists = { OR = { has_variable = sr_fl_8_loc has_variable = sr_fl_8_dest } }
@@ -7012,10 +7740,23 @@ sr_fl_8_target_known = {
 		AND = { var:sr_fl_8_target = 40 OR = { sr_cov_surveys_imbrium = yes global_var:sr_site_holder_imbrium ?= this } }
 	}
 }
+# Rapid response hulls alone, and no colony ships aboard (colony ships design
+# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.
 sr_fl_8_all_rapid = {
 	sr_fl_8_rapid_value > 0
 	sr_fl_8_rapid_value >= sr_fl_8_strength
+	NOT = { sr_fl_8_carries_colony = yes }
 }
+# Colony ships (colony ships design §§ 2, 3.6): one or more aboard; a fleet of
+# them alone, below the minimum military strength (it travels without
+# becoming a military fleet: no Space Command, crews, supply or upkeep, no
+# place in the location records); a programme fleet, dispatched by Automatic
+# to a world (_colony_site); and a military fleet, the only kind the AI's
+# fleet orders pick (§ 5).
+sr_fl_8_carries_colony = { sr_fl_8_colony_value >= 1 }
+sr_fl_8_colony_alone = { sr_fl_8_carries_colony = yes sr_fl_8_strength < sr_fl_minimum_strength }
+sr_fl_8_cf_programme = { has_variable = sr_fl_8_colony_site sr_fl_8_carries_colony = yes }
+sr_fl_8_ai_military = { sr_fl_8_strength >= sr_fl_minimum_strength NOT = { sr_fl_8_carries_colony = yes } }
 sr_fl_8_refitting = {
 	has_variable = sr_fl_8_refit_until
 	var:sr_fl_8_refit_until > te_history_month_index
@@ -7102,80 +7843,80 @@ sr_fl_8_may_depart_earth = {
 	has_variable = sr_fl_8_loc
 	NOT = { var:sr_fl_8_loc = 1 }
 	NOT = { sr_fl_8_refitting = yes }
-	sr_fl_8_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_8_strength >= sr_fl_minimum_strength sr_fl_8_colony_alone = yes }
 	sr_fl_8_dv_value >= sr_fl_8_leg_dv_earth
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_8_colony_alone = yes }
 }
 sr_fl_8_may_depart_inner = {
 	has_variable = sr_fl_8_loc
 	NOT = { var:sr_fl_8_loc = 2 }
 	NOT = { sr_fl_8_refitting = yes }
-	sr_fl_8_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_8_strength >= sr_fl_minimum_strength sr_fl_8_colony_alone = yes }
 	sr_fl_8_dv_value >= sr_fl_8_leg_dv_inner
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_8_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_8_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_8_may_depart_mars = {
 	has_variable = sr_fl_8_loc
 	NOT = { var:sr_fl_8_loc = 3 }
 	NOT = { sr_fl_8_refitting = yes }
-	sr_fl_8_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_8_strength >= sr_fl_minimum_strength sr_fl_8_colony_alone = yes }
 	sr_fl_8_dv_value >= sr_fl_8_leg_dv_mars
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_8_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_8_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_8_may_depart_asteroids = {
 	has_variable = sr_fl_8_loc
 	NOT = { var:sr_fl_8_loc = 4 }
 	NOT = { sr_fl_8_refitting = yes }
-	sr_fl_8_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_8_strength >= sr_fl_minimum_strength sr_fl_8_colony_alone = yes }
 	sr_fl_8_dv_value >= sr_fl_8_leg_dv_asteroids
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_8_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_8_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_8_may_depart_jupiter = {
 	has_variable = sr_fl_8_loc
 	NOT = { var:sr_fl_8_loc = 5 }
 	NOT = { sr_fl_8_refitting = yes }
-	sr_fl_8_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_8_strength >= sr_fl_minimum_strength sr_fl_8_colony_alone = yes }
 	sr_fl_8_dv_value >= sr_fl_8_leg_dv_jupiter
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_8_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_8_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_8_may_depart_saturn = {
 	has_variable = sr_fl_8_loc
 	NOT = { var:sr_fl_8_loc = 6 }
 	NOT = { sr_fl_8_refitting = yes }
-	sr_fl_8_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_8_strength >= sr_fl_minimum_strength sr_fl_8_colony_alone = yes }
 	sr_fl_8_dv_value >= sr_fl_8_leg_dv_saturn
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_8_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_8_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_8_may_depart_uranus = {
 	has_variable = sr_fl_8_loc
 	NOT = { var:sr_fl_8_loc = 7 }
 	NOT = { sr_fl_8_refitting = yes }
-	sr_fl_8_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_8_strength >= sr_fl_minimum_strength sr_fl_8_colony_alone = yes }
 	sr_fl_8_dv_value >= sr_fl_8_leg_dv_uranus
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_8_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_8_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_8_may_depart_neptune = {
 	has_variable = sr_fl_8_loc
 	NOT = { var:sr_fl_8_loc = 8 }
 	NOT = { sr_fl_8_refitting = yes }
-	sr_fl_8_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_8_strength >= sr_fl_minimum_strength sr_fl_8_colony_alone = yes }
 	sr_fl_8_dv_value >= sr_fl_8_leg_dv_neptune
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_8_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_8_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_8_may_depart_kuiper = {
 	has_variable = sr_fl_8_loc
 	NOT = { var:sr_fl_8_loc = 9 }
 	NOT = { sr_fl_8_refitting = yes }
-	sr_fl_8_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_8_strength >= sr_fl_minimum_strength sr_fl_8_colony_alone = yes }
 	sr_fl_8_dv_value >= sr_fl_8_leg_dv_kuiper
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_8_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_8_loc = 1 sr_launches_barred = yes } }
 }
 # 6d: it is at Earth, and nothing may leave Earth (sr_launches_barred).
@@ -7560,9 +8301,11 @@ sr_fl_8_can_target = {
 		AND = { NOT = { sr_fl_8_posture_value = 4 } sr_fl_8_has_hostile_world = yes }
 	}
 }
-# The AI's: at Earth, or where no world of ours is threatened.
+# The AI's: a military fleet (no colony ships aboard: colony ships design § 5),
+# at Earth, or where no world of ours is threatened.
 sr_fl_8_ai_free = {
 	has_variable = sr_fl_8_loc
+	sr_fl_8_ai_military = yes
 	NOT = { OR = { AND = { var:sr_fl_8_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_8_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_8_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_8_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_8_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_8_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_8_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_8_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
 # Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
@@ -7869,6 +8612,95 @@ sr_fl_8_ai_attacks_kuiper = {
 	}
 	sr_fl_8_strength >= { value = sr_loc_ai_enemy_force_kuiper multiply = sr_fl_ai_attack_margin }
 }
+# Colony ships (colony ships design § 3.4): a fleet of a power at war with us
+# is at its location; a world there it may found (unclaimed, not ruined,
+# targetable: sr_cf_targetable_<key>; of its ships' stage or lower); and Found
+# is possible (both, no enemy fleet there: a battle settles that first).
+sr_fl_8_enemy_here = {
+	has_variable = sr_fl_8_loc
+	OR = {
+		AND = { var:sr_fl_8_loc = 1 sr_loc_ai_enemy_fleets_earth > 0 }
+		AND = { var:sr_fl_8_loc = 2 sr_loc_ai_enemy_fleets_inner > 0 }
+		AND = { var:sr_fl_8_loc = 3 sr_loc_ai_enemy_fleets_mars > 0 }
+		AND = { var:sr_fl_8_loc = 4 sr_loc_ai_enemy_fleets_asteroids > 0 }
+		AND = { var:sr_fl_8_loc = 5 sr_loc_ai_enemy_fleets_jupiter > 0 }
+		AND = { var:sr_fl_8_loc = 6 sr_loc_ai_enemy_fleets_saturn > 0 }
+		AND = { var:sr_fl_8_loc = 7 sr_loc_ai_enemy_fleets_uranus > 0 }
+		AND = { var:sr_fl_8_loc = 8 sr_loc_ai_enemy_fleets_neptune > 0 }
+		AND = { var:sr_fl_8_loc = 9 sr_loc_ai_enemy_fleets_kuiper > 0 }
+	}
+}
+sr_fl_8_has_site_here = {
+	sr_fl_8_carries_colony = yes
+	has_variable = sr_fl_8_loc
+	OR = {
+		AND = { var:sr_fl_8_loc = 1 OR = { AND = { sr_cf_targetable_shackleton = yes sr_fl_8_colony_stage_value >= 0 } AND = { sr_cf_targetable_peary = yes sr_fl_8_colony_stage_value >= 0 } AND = { sr_cf_targetable_tranquility = yes sr_fl_8_colony_stage_value >= 0 } AND = { sr_cf_targetable_marius_hills = yes sr_fl_8_colony_stage_value >= 0 } AND = { sr_cf_targetable_daedalus = yes sr_fl_8_colony_stage_value >= 0 } AND = { sr_cf_targetable_imbrium = yes sr_fl_8_colony_stage_value >= 0 } } }
+		AND = { var:sr_fl_8_loc = 2 OR = { AND = { sr_cf_targetable_venus = yes sr_fl_8_colony_stage_value >= 2 } AND = { sr_cf_targetable_mercury = yes sr_fl_8_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_8_loc = 3 OR = { AND = { sr_cf_targetable_valles_marineris = yes sr_fl_8_colony_stage_value >= 1 } AND = { sr_cf_targetable_olympus_mons = yes sr_fl_8_colony_stage_value >= 1 } AND = { sr_cf_targetable_hellas_planitia = yes sr_fl_8_colony_stage_value >= 1 } AND = { sr_cf_targetable_utopia_planitia = yes sr_fl_8_colony_stage_value >= 1 } AND = { sr_cf_targetable_arcadia_planitia = yes sr_fl_8_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_8_loc = 4 OR = { AND = { sr_cf_targetable_ceres = yes sr_fl_8_colony_stage_value >= 1 } AND = { sr_cf_targetable_vesta = yes sr_fl_8_colony_stage_value >= 1 } AND = { sr_cf_targetable_psyche = yes sr_fl_8_colony_stage_value >= 1 } AND = { sr_cf_targetable_pallas = yes sr_fl_8_colony_stage_value >= 1 } AND = { sr_cf_targetable_hygiea = yes sr_fl_8_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_8_loc = 5 OR = { AND = { sr_cf_targetable_io = yes sr_fl_8_colony_stage_value >= 2 } AND = { sr_cf_targetable_europa = yes sr_fl_8_colony_stage_value >= 2 } AND = { sr_cf_targetable_ganymede = yes sr_fl_8_colony_stage_value >= 2 } AND = { sr_cf_targetable_callisto = yes sr_fl_8_colony_stage_value >= 2 } AND = { sr_cf_targetable_himalia = yes sr_fl_8_colony_stage_value >= 2 } AND = { sr_cf_targetable_amalthea = yes sr_fl_8_colony_stage_value >= 2 } } }
+		AND = { var:sr_fl_8_loc = 6 OR = { AND = { sr_cf_targetable_titan = yes sr_fl_8_colony_stage_value >= 3 } AND = { sr_cf_targetable_enceladus = yes sr_fl_8_colony_stage_value >= 3 } AND = { sr_cf_targetable_rhea = yes sr_fl_8_colony_stage_value >= 3 } AND = { sr_cf_targetable_mimas = yes sr_fl_8_colony_stage_value >= 3 } AND = { sr_cf_targetable_iapetus = yes sr_fl_8_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_8_loc = 7 OR = { AND = { sr_cf_targetable_titania = yes sr_fl_8_colony_stage_value >= 4 } AND = { sr_cf_targetable_oberon = yes sr_fl_8_colony_stage_value >= 4 } AND = { sr_cf_targetable_miranda = yes sr_fl_8_colony_stage_value >= 4 } AND = { sr_cf_targetable_ariel = yes sr_fl_8_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_8_loc = 8 OR = { AND = { sr_cf_targetable_triton = yes sr_fl_8_colony_stage_value >= 4 } AND = { sr_cf_targetable_proteus = yes sr_fl_8_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_8_loc = 9 OR = { AND = { sr_cf_targetable_pluto = yes sr_fl_8_colony_stage_value >= 5 } AND = { sr_cf_targetable_eris = yes sr_fl_8_colony_stage_value >= 5 } AND = { sr_cf_targetable_makemake = yes sr_fl_8_colony_stage_value >= 5 } AND = { sr_cf_targetable_haumea = yes sr_fl_8_colony_stage_value >= 5 } AND = { sr_cf_targetable_sedna = yes sr_fl_8_colony_stage_value >= 5 } } }
+	}
+}
+sr_fl_8_can_found = { sr_fl_8_has_site_here = yes NOT = { sr_fl_8_enemy_here = yes } }
+# The leg home can never fit its propellant (colony ships design § 5, the
+# owner's rule for the AI: "'neither is possible' means never possible"): away
+# from Earth with no Spaceport of ours there to refuel it, and less propellant
+# than the leg home's best month at its drive (sr_leg_dv_best_<drive>_<loc>_earth).
+sr_fl_8_cf_never_home = {
+	has_variable = sr_fl_8_loc
+	NOT = { var:sr_fl_8_loc = 1 }
+	NOT = { sr_fl_8_docked = yes }
+	OR = {
+		AND = { var:sr_fl_8_loc = 2 sr_fl_8_drive_value = 0 sr_fl_8_dv_value < sr_leg_dv_best_chemical_inner_earth }
+		AND = { var:sr_fl_8_loc = 2 sr_fl_8_drive_value = 1 sr_fl_8_dv_value < sr_leg_dv_best_fusion_inner_earth }
+		AND = { var:sr_fl_8_loc = 2 sr_fl_8_drive_value = 2 sr_fl_8_dv_value < sr_leg_dv_best_torch_inner_earth }
+		AND = { var:sr_fl_8_loc = 2 sr_fl_8_drive_value >= 3 sr_fl_8_dv_value < sr_leg_dv_best_antimatter_inner_earth }
+		AND = { var:sr_fl_8_loc = 3 sr_fl_8_drive_value = 0 sr_fl_8_dv_value < sr_leg_dv_best_chemical_mars_earth }
+		AND = { var:sr_fl_8_loc = 3 sr_fl_8_drive_value = 1 sr_fl_8_dv_value < sr_leg_dv_best_fusion_mars_earth }
+		AND = { var:sr_fl_8_loc = 3 sr_fl_8_drive_value = 2 sr_fl_8_dv_value < sr_leg_dv_best_torch_mars_earth }
+		AND = { var:sr_fl_8_loc = 3 sr_fl_8_drive_value >= 3 sr_fl_8_dv_value < sr_leg_dv_best_antimatter_mars_earth }
+		AND = { var:sr_fl_8_loc = 4 sr_fl_8_drive_value = 0 sr_fl_8_dv_value < sr_leg_dv_best_chemical_asteroids_earth }
+		AND = { var:sr_fl_8_loc = 4 sr_fl_8_drive_value = 1 sr_fl_8_dv_value < sr_leg_dv_best_fusion_asteroids_earth }
+		AND = { var:sr_fl_8_loc = 4 sr_fl_8_drive_value = 2 sr_fl_8_dv_value < sr_leg_dv_best_torch_asteroids_earth }
+		AND = { var:sr_fl_8_loc = 4 sr_fl_8_drive_value >= 3 sr_fl_8_dv_value < sr_leg_dv_best_antimatter_asteroids_earth }
+		AND = { var:sr_fl_8_loc = 5 sr_fl_8_drive_value = 0 sr_fl_8_dv_value < sr_leg_dv_best_chemical_jupiter_earth }
+		AND = { var:sr_fl_8_loc = 5 sr_fl_8_drive_value = 1 sr_fl_8_dv_value < sr_leg_dv_best_fusion_jupiter_earth }
+		AND = { var:sr_fl_8_loc = 5 sr_fl_8_drive_value = 2 sr_fl_8_dv_value < sr_leg_dv_best_torch_jupiter_earth }
+		AND = { var:sr_fl_8_loc = 5 sr_fl_8_drive_value >= 3 sr_fl_8_dv_value < sr_leg_dv_best_antimatter_jupiter_earth }
+		AND = { var:sr_fl_8_loc = 6 sr_fl_8_drive_value = 0 sr_fl_8_dv_value < sr_leg_dv_best_chemical_saturn_earth }
+		AND = { var:sr_fl_8_loc = 6 sr_fl_8_drive_value = 1 sr_fl_8_dv_value < sr_leg_dv_best_fusion_saturn_earth }
+		AND = { var:sr_fl_8_loc = 6 sr_fl_8_drive_value = 2 sr_fl_8_dv_value < sr_leg_dv_best_torch_saturn_earth }
+		AND = { var:sr_fl_8_loc = 6 sr_fl_8_drive_value >= 3 sr_fl_8_dv_value < sr_leg_dv_best_antimatter_saturn_earth }
+		AND = { var:sr_fl_8_loc = 7 sr_fl_8_drive_value = 0 sr_fl_8_dv_value < sr_leg_dv_best_chemical_uranus_earth }
+		AND = { var:sr_fl_8_loc = 7 sr_fl_8_drive_value = 1 sr_fl_8_dv_value < sr_leg_dv_best_fusion_uranus_earth }
+		AND = { var:sr_fl_8_loc = 7 sr_fl_8_drive_value = 2 sr_fl_8_dv_value < sr_leg_dv_best_torch_uranus_earth }
+		AND = { var:sr_fl_8_loc = 7 sr_fl_8_drive_value >= 3 sr_fl_8_dv_value < sr_leg_dv_best_antimatter_uranus_earth }
+		AND = { var:sr_fl_8_loc = 8 sr_fl_8_drive_value = 0 sr_fl_8_dv_value < sr_leg_dv_best_chemical_neptune_earth }
+		AND = { var:sr_fl_8_loc = 8 sr_fl_8_drive_value = 1 sr_fl_8_dv_value < sr_leg_dv_best_fusion_neptune_earth }
+		AND = { var:sr_fl_8_loc = 8 sr_fl_8_drive_value = 2 sr_fl_8_dv_value < sr_leg_dv_best_torch_neptune_earth }
+		AND = { var:sr_fl_8_loc = 8 sr_fl_8_drive_value >= 3 sr_fl_8_dv_value < sr_leg_dv_best_antimatter_neptune_earth }
+		AND = { var:sr_fl_8_loc = 9 sr_fl_8_drive_value = 0 sr_fl_8_dv_value < sr_leg_dv_best_chemical_kuiper_earth }
+		AND = { var:sr_fl_8_loc = 9 sr_fl_8_drive_value = 1 sr_fl_8_dv_value < sr_leg_dv_best_fusion_kuiper_earth }
+		AND = { var:sr_fl_8_loc = 9 sr_fl_8_drive_value = 2 sr_fl_8_dv_value < sr_leg_dv_best_torch_kuiper_earth }
+		AND = { var:sr_fl_8_loc = 9 sr_fl_8_drive_value >= 3 sr_fl_8_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
+	}
+}
+# A world anywhere it could still found: unclaimed, of its ships' stage or lower
+# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
+sr_fl_8_cf_any_site = {
+	OR = {
+		AND = { sr_fl_8_colony_stage_value = 0 sr_cf_unclaimed_upto_0 = yes }
+		AND = { sr_fl_8_colony_stage_value = 1 sr_cf_unclaimed_upto_1 = yes }
+		AND = { sr_fl_8_colony_stage_value = 2 sr_cf_unclaimed_upto_2 = yes }
+		AND = { sr_fl_8_colony_stage_value = 3 sr_cf_unclaimed_upto_3 = yes }
+		AND = { sr_fl_8_colony_stage_value = 4 sr_cf_unclaimed_upto_4 = yes }
+		AND = { sr_fl_8_colony_stage_value = 5 sr_cf_unclaimed_upto_5 = yes }
+	}
+}
 
 # --- Slot 9 ---
 sr_fl_9_exists = { OR = { has_variable = sr_fl_9_loc has_variable = sr_fl_9_dest } }
@@ -7995,10 +8827,23 @@ sr_fl_9_target_known = {
 		AND = { var:sr_fl_9_target = 40 OR = { sr_cov_surveys_imbrium = yes global_var:sr_site_holder_imbrium ?= this } }
 	}
 }
+# Rapid response hulls alone, and no colony ships aboard (colony ships design
+# § 3.3): a fleet carrying colony ships flies at its drive, never one ahead.
 sr_fl_9_all_rapid = {
 	sr_fl_9_rapid_value > 0
 	sr_fl_9_rapid_value >= sr_fl_9_strength
+	NOT = { sr_fl_9_carries_colony = yes }
 }
+# Colony ships (colony ships design §§ 2, 3.6): one or more aboard; a fleet of
+# them alone, below the minimum military strength (it travels without
+# becoming a military fleet: no Space Command, crews, supply or upkeep, no
+# place in the location records); a programme fleet, dispatched by Automatic
+# to a world (_colony_site); and a military fleet, the only kind the AI's
+# fleet orders pick (§ 5).
+sr_fl_9_carries_colony = { sr_fl_9_colony_value >= 1 }
+sr_fl_9_colony_alone = { sr_fl_9_carries_colony = yes sr_fl_9_strength < sr_fl_minimum_strength }
+sr_fl_9_cf_programme = { has_variable = sr_fl_9_colony_site sr_fl_9_carries_colony = yes }
+sr_fl_9_ai_military = { sr_fl_9_strength >= sr_fl_minimum_strength NOT = { sr_fl_9_carries_colony = yes } }
 sr_fl_9_refitting = {
 	has_variable = sr_fl_9_refit_until
 	var:sr_fl_9_refit_until > te_history_month_index
@@ -8085,80 +8930,80 @@ sr_fl_9_may_depart_earth = {
 	has_variable = sr_fl_9_loc
 	NOT = { var:sr_fl_9_loc = 1 }
 	NOT = { sr_fl_9_refitting = yes }
-	sr_fl_9_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_9_strength >= sr_fl_minimum_strength sr_fl_9_colony_alone = yes }
 	sr_fl_9_dv_value >= sr_fl_9_leg_dv_earth
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_9_colony_alone = yes }
 }
 sr_fl_9_may_depart_inner = {
 	has_variable = sr_fl_9_loc
 	NOT = { var:sr_fl_9_loc = 2 }
 	NOT = { sr_fl_9_refitting = yes }
-	sr_fl_9_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_9_strength >= sr_fl_minimum_strength sr_fl_9_colony_alone = yes }
 	sr_fl_9_dv_value >= sr_fl_9_leg_dv_inner
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_9_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_9_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_9_may_depart_mars = {
 	has_variable = sr_fl_9_loc
 	NOT = { var:sr_fl_9_loc = 3 }
 	NOT = { sr_fl_9_refitting = yes }
-	sr_fl_9_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_9_strength >= sr_fl_minimum_strength sr_fl_9_colony_alone = yes }
 	sr_fl_9_dv_value >= sr_fl_9_leg_dv_mars
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_9_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_9_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_9_may_depart_asteroids = {
 	has_variable = sr_fl_9_loc
 	NOT = { var:sr_fl_9_loc = 4 }
 	NOT = { sr_fl_9_refitting = yes }
-	sr_fl_9_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_9_strength >= sr_fl_minimum_strength sr_fl_9_colony_alone = yes }
 	sr_fl_9_dv_value >= sr_fl_9_leg_dv_asteroids
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_9_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_9_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_9_may_depart_jupiter = {
 	has_variable = sr_fl_9_loc
 	NOT = { var:sr_fl_9_loc = 5 }
 	NOT = { sr_fl_9_refitting = yes }
-	sr_fl_9_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_9_strength >= sr_fl_minimum_strength sr_fl_9_colony_alone = yes }
 	sr_fl_9_dv_value >= sr_fl_9_leg_dv_jupiter
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_9_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_9_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_9_may_depart_saturn = {
 	has_variable = sr_fl_9_loc
 	NOT = { var:sr_fl_9_loc = 6 }
 	NOT = { sr_fl_9_refitting = yes }
-	sr_fl_9_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_9_strength >= sr_fl_minimum_strength sr_fl_9_colony_alone = yes }
 	sr_fl_9_dv_value >= sr_fl_9_leg_dv_saturn
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_9_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_9_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_9_may_depart_uranus = {
 	has_variable = sr_fl_9_loc
 	NOT = { var:sr_fl_9_loc = 7 }
 	NOT = { sr_fl_9_refitting = yes }
-	sr_fl_9_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_9_strength >= sr_fl_minimum_strength sr_fl_9_colony_alone = yes }
 	sr_fl_9_dv_value >= sr_fl_9_leg_dv_uranus
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_9_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_9_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_9_may_depart_neptune = {
 	has_variable = sr_fl_9_loc
 	NOT = { var:sr_fl_9_loc = 8 }
 	NOT = { sr_fl_9_refitting = yes }
-	sr_fl_9_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_9_strength >= sr_fl_minimum_strength sr_fl_9_colony_alone = yes }
 	sr_fl_9_dv_value >= sr_fl_9_leg_dv_neptune
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_9_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_9_loc = 1 sr_launches_barred = yes } }
 }
 sr_fl_9_may_depart_kuiper = {
 	has_variable = sr_fl_9_loc
 	NOT = { var:sr_fl_9_loc = 9 }
 	NOT = { sr_fl_9_refitting = yes }
-	sr_fl_9_strength >= sr_fl_minimum_strength
+	OR = { sr_fl_9_strength >= sr_fl_minimum_strength sr_fl_9_colony_alone = yes }
 	sr_fl_9_dv_value >= sr_fl_9_leg_dv_kuiper
-	sr_sc_operational = yes
+	OR = { sr_sc_operational = yes sr_fl_9_colony_alone = yes }
 	NOT = { AND = { var:sr_fl_9_loc = 1 sr_launches_barred = yes } }
 }
 # 6d: it is at Earth, and nothing may leave Earth (sr_launches_barred).
@@ -8543,9 +9388,11 @@ sr_fl_9_can_target = {
 		AND = { NOT = { sr_fl_9_posture_value = 4 } sr_fl_9_has_hostile_world = yes }
 	}
 }
-# The AI's: at Earth, or where no world of ours is threatened.
+# The AI's: a military fleet (no colony ships aboard: colony ships design § 5),
+# at Earth, or where no world of ours is threatened.
 sr_fl_9_ai_free = {
 	has_variable = sr_fl_9_loc
+	sr_fl_9_ai_military = yes
 	NOT = { OR = { AND = { var:sr_fl_9_loc = 2 sr_fl_ai_threatened_inner = yes } AND = { var:sr_fl_9_loc = 3 sr_fl_ai_threatened_mars = yes } AND = { var:sr_fl_9_loc = 4 sr_fl_ai_threatened_asteroids = yes } AND = { var:sr_fl_9_loc = 5 sr_fl_ai_threatened_jupiter = yes } AND = { var:sr_fl_9_loc = 6 sr_fl_ai_threatened_saturn = yes } AND = { var:sr_fl_9_loc = 7 sr_fl_ai_threatened_uranus = yes } AND = { var:sr_fl_9_loc = 8 sr_fl_ai_threatened_neptune = yes } AND = { var:sr_fl_9_loc = 9 sr_fl_ai_threatened_kuiper = yes } } }
 }
 # Its supply covers the trip to Mercury and Venus (the owner, 2026-12-04: supply in transit),
@@ -8851,6 +9698,95 @@ sr_fl_9_ai_attacks_kuiper = {
 		sr_fl_9_dv_value >= { value = sr_fl_9_leg_dv_kuiper add = sr_fl_9_return_dv_kuiper }
 	}
 	sr_fl_9_strength >= { value = sr_loc_ai_enemy_force_kuiper multiply = sr_fl_ai_attack_margin }
+}
+# Colony ships (colony ships design § 3.4): a fleet of a power at war with us
+# is at its location; a world there it may found (unclaimed, not ruined,
+# targetable: sr_cf_targetable_<key>; of its ships' stage or lower); and Found
+# is possible (both, no enemy fleet there: a battle settles that first).
+sr_fl_9_enemy_here = {
+	has_variable = sr_fl_9_loc
+	OR = {
+		AND = { var:sr_fl_9_loc = 1 sr_loc_ai_enemy_fleets_earth > 0 }
+		AND = { var:sr_fl_9_loc = 2 sr_loc_ai_enemy_fleets_inner > 0 }
+		AND = { var:sr_fl_9_loc = 3 sr_loc_ai_enemy_fleets_mars > 0 }
+		AND = { var:sr_fl_9_loc = 4 sr_loc_ai_enemy_fleets_asteroids > 0 }
+		AND = { var:sr_fl_9_loc = 5 sr_loc_ai_enemy_fleets_jupiter > 0 }
+		AND = { var:sr_fl_9_loc = 6 sr_loc_ai_enemy_fleets_saturn > 0 }
+		AND = { var:sr_fl_9_loc = 7 sr_loc_ai_enemy_fleets_uranus > 0 }
+		AND = { var:sr_fl_9_loc = 8 sr_loc_ai_enemy_fleets_neptune > 0 }
+		AND = { var:sr_fl_9_loc = 9 sr_loc_ai_enemy_fleets_kuiper > 0 }
+	}
+}
+sr_fl_9_has_site_here = {
+	sr_fl_9_carries_colony = yes
+	has_variable = sr_fl_9_loc
+	OR = {
+		AND = { var:sr_fl_9_loc = 1 OR = { AND = { sr_cf_targetable_shackleton = yes sr_fl_9_colony_stage_value >= 0 } AND = { sr_cf_targetable_peary = yes sr_fl_9_colony_stage_value >= 0 } AND = { sr_cf_targetable_tranquility = yes sr_fl_9_colony_stage_value >= 0 } AND = { sr_cf_targetable_marius_hills = yes sr_fl_9_colony_stage_value >= 0 } AND = { sr_cf_targetable_daedalus = yes sr_fl_9_colony_stage_value >= 0 } AND = { sr_cf_targetable_imbrium = yes sr_fl_9_colony_stage_value >= 0 } } }
+		AND = { var:sr_fl_9_loc = 2 OR = { AND = { sr_cf_targetable_venus = yes sr_fl_9_colony_stage_value >= 2 } AND = { sr_cf_targetable_mercury = yes sr_fl_9_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_9_loc = 3 OR = { AND = { sr_cf_targetable_valles_marineris = yes sr_fl_9_colony_stage_value >= 1 } AND = { sr_cf_targetable_olympus_mons = yes sr_fl_9_colony_stage_value >= 1 } AND = { sr_cf_targetable_hellas_planitia = yes sr_fl_9_colony_stage_value >= 1 } AND = { sr_cf_targetable_utopia_planitia = yes sr_fl_9_colony_stage_value >= 1 } AND = { sr_cf_targetable_arcadia_planitia = yes sr_fl_9_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_9_loc = 4 OR = { AND = { sr_cf_targetable_ceres = yes sr_fl_9_colony_stage_value >= 1 } AND = { sr_cf_targetable_vesta = yes sr_fl_9_colony_stage_value >= 1 } AND = { sr_cf_targetable_psyche = yes sr_fl_9_colony_stage_value >= 1 } AND = { sr_cf_targetable_pallas = yes sr_fl_9_colony_stage_value >= 1 } AND = { sr_cf_targetable_hygiea = yes sr_fl_9_colony_stage_value >= 1 } } }
+		AND = { var:sr_fl_9_loc = 5 OR = { AND = { sr_cf_targetable_io = yes sr_fl_9_colony_stage_value >= 2 } AND = { sr_cf_targetable_europa = yes sr_fl_9_colony_stage_value >= 2 } AND = { sr_cf_targetable_ganymede = yes sr_fl_9_colony_stage_value >= 2 } AND = { sr_cf_targetable_callisto = yes sr_fl_9_colony_stage_value >= 2 } AND = { sr_cf_targetable_himalia = yes sr_fl_9_colony_stage_value >= 2 } AND = { sr_cf_targetable_amalthea = yes sr_fl_9_colony_stage_value >= 2 } } }
+		AND = { var:sr_fl_9_loc = 6 OR = { AND = { sr_cf_targetable_titan = yes sr_fl_9_colony_stage_value >= 3 } AND = { sr_cf_targetable_enceladus = yes sr_fl_9_colony_stage_value >= 3 } AND = { sr_cf_targetable_rhea = yes sr_fl_9_colony_stage_value >= 3 } AND = { sr_cf_targetable_mimas = yes sr_fl_9_colony_stage_value >= 3 } AND = { sr_cf_targetable_iapetus = yes sr_fl_9_colony_stage_value >= 3 } } }
+		AND = { var:sr_fl_9_loc = 7 OR = { AND = { sr_cf_targetable_titania = yes sr_fl_9_colony_stage_value >= 4 } AND = { sr_cf_targetable_oberon = yes sr_fl_9_colony_stage_value >= 4 } AND = { sr_cf_targetable_miranda = yes sr_fl_9_colony_stage_value >= 4 } AND = { sr_cf_targetable_ariel = yes sr_fl_9_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_9_loc = 8 OR = { AND = { sr_cf_targetable_triton = yes sr_fl_9_colony_stage_value >= 4 } AND = { sr_cf_targetable_proteus = yes sr_fl_9_colony_stage_value >= 4 } } }
+		AND = { var:sr_fl_9_loc = 9 OR = { AND = { sr_cf_targetable_pluto = yes sr_fl_9_colony_stage_value >= 5 } AND = { sr_cf_targetable_eris = yes sr_fl_9_colony_stage_value >= 5 } AND = { sr_cf_targetable_makemake = yes sr_fl_9_colony_stage_value >= 5 } AND = { sr_cf_targetable_haumea = yes sr_fl_9_colony_stage_value >= 5 } AND = { sr_cf_targetable_sedna = yes sr_fl_9_colony_stage_value >= 5 } } }
+	}
+}
+sr_fl_9_can_found = { sr_fl_9_has_site_here = yes NOT = { sr_fl_9_enemy_here = yes } }
+# The leg home can never fit its propellant (colony ships design § 5, the
+# owner's rule for the AI: "'neither is possible' means never possible"): away
+# from Earth with no Spaceport of ours there to refuel it, and less propellant
+# than the leg home's best month at its drive (sr_leg_dv_best_<drive>_<loc>_earth).
+sr_fl_9_cf_never_home = {
+	has_variable = sr_fl_9_loc
+	NOT = { var:sr_fl_9_loc = 1 }
+	NOT = { sr_fl_9_docked = yes }
+	OR = {
+		AND = { var:sr_fl_9_loc = 2 sr_fl_9_drive_value = 0 sr_fl_9_dv_value < sr_leg_dv_best_chemical_inner_earth }
+		AND = { var:sr_fl_9_loc = 2 sr_fl_9_drive_value = 1 sr_fl_9_dv_value < sr_leg_dv_best_fusion_inner_earth }
+		AND = { var:sr_fl_9_loc = 2 sr_fl_9_drive_value = 2 sr_fl_9_dv_value < sr_leg_dv_best_torch_inner_earth }
+		AND = { var:sr_fl_9_loc = 2 sr_fl_9_drive_value >= 3 sr_fl_9_dv_value < sr_leg_dv_best_antimatter_inner_earth }
+		AND = { var:sr_fl_9_loc = 3 sr_fl_9_drive_value = 0 sr_fl_9_dv_value < sr_leg_dv_best_chemical_mars_earth }
+		AND = { var:sr_fl_9_loc = 3 sr_fl_9_drive_value = 1 sr_fl_9_dv_value < sr_leg_dv_best_fusion_mars_earth }
+		AND = { var:sr_fl_9_loc = 3 sr_fl_9_drive_value = 2 sr_fl_9_dv_value < sr_leg_dv_best_torch_mars_earth }
+		AND = { var:sr_fl_9_loc = 3 sr_fl_9_drive_value >= 3 sr_fl_9_dv_value < sr_leg_dv_best_antimatter_mars_earth }
+		AND = { var:sr_fl_9_loc = 4 sr_fl_9_drive_value = 0 sr_fl_9_dv_value < sr_leg_dv_best_chemical_asteroids_earth }
+		AND = { var:sr_fl_9_loc = 4 sr_fl_9_drive_value = 1 sr_fl_9_dv_value < sr_leg_dv_best_fusion_asteroids_earth }
+		AND = { var:sr_fl_9_loc = 4 sr_fl_9_drive_value = 2 sr_fl_9_dv_value < sr_leg_dv_best_torch_asteroids_earth }
+		AND = { var:sr_fl_9_loc = 4 sr_fl_9_drive_value >= 3 sr_fl_9_dv_value < sr_leg_dv_best_antimatter_asteroids_earth }
+		AND = { var:sr_fl_9_loc = 5 sr_fl_9_drive_value = 0 sr_fl_9_dv_value < sr_leg_dv_best_chemical_jupiter_earth }
+		AND = { var:sr_fl_9_loc = 5 sr_fl_9_drive_value = 1 sr_fl_9_dv_value < sr_leg_dv_best_fusion_jupiter_earth }
+		AND = { var:sr_fl_9_loc = 5 sr_fl_9_drive_value = 2 sr_fl_9_dv_value < sr_leg_dv_best_torch_jupiter_earth }
+		AND = { var:sr_fl_9_loc = 5 sr_fl_9_drive_value >= 3 sr_fl_9_dv_value < sr_leg_dv_best_antimatter_jupiter_earth }
+		AND = { var:sr_fl_9_loc = 6 sr_fl_9_drive_value = 0 sr_fl_9_dv_value < sr_leg_dv_best_chemical_saturn_earth }
+		AND = { var:sr_fl_9_loc = 6 sr_fl_9_drive_value = 1 sr_fl_9_dv_value < sr_leg_dv_best_fusion_saturn_earth }
+		AND = { var:sr_fl_9_loc = 6 sr_fl_9_drive_value = 2 sr_fl_9_dv_value < sr_leg_dv_best_torch_saturn_earth }
+		AND = { var:sr_fl_9_loc = 6 sr_fl_9_drive_value >= 3 sr_fl_9_dv_value < sr_leg_dv_best_antimatter_saturn_earth }
+		AND = { var:sr_fl_9_loc = 7 sr_fl_9_drive_value = 0 sr_fl_9_dv_value < sr_leg_dv_best_chemical_uranus_earth }
+		AND = { var:sr_fl_9_loc = 7 sr_fl_9_drive_value = 1 sr_fl_9_dv_value < sr_leg_dv_best_fusion_uranus_earth }
+		AND = { var:sr_fl_9_loc = 7 sr_fl_9_drive_value = 2 sr_fl_9_dv_value < sr_leg_dv_best_torch_uranus_earth }
+		AND = { var:sr_fl_9_loc = 7 sr_fl_9_drive_value >= 3 sr_fl_9_dv_value < sr_leg_dv_best_antimatter_uranus_earth }
+		AND = { var:sr_fl_9_loc = 8 sr_fl_9_drive_value = 0 sr_fl_9_dv_value < sr_leg_dv_best_chemical_neptune_earth }
+		AND = { var:sr_fl_9_loc = 8 sr_fl_9_drive_value = 1 sr_fl_9_dv_value < sr_leg_dv_best_fusion_neptune_earth }
+		AND = { var:sr_fl_9_loc = 8 sr_fl_9_drive_value = 2 sr_fl_9_dv_value < sr_leg_dv_best_torch_neptune_earth }
+		AND = { var:sr_fl_9_loc = 8 sr_fl_9_drive_value >= 3 sr_fl_9_dv_value < sr_leg_dv_best_antimatter_neptune_earth }
+		AND = { var:sr_fl_9_loc = 9 sr_fl_9_drive_value = 0 sr_fl_9_dv_value < sr_leg_dv_best_chemical_kuiper_earth }
+		AND = { var:sr_fl_9_loc = 9 sr_fl_9_drive_value = 1 sr_fl_9_dv_value < sr_leg_dv_best_fusion_kuiper_earth }
+		AND = { var:sr_fl_9_loc = 9 sr_fl_9_drive_value = 2 sr_fl_9_dv_value < sr_leg_dv_best_torch_kuiper_earth }
+		AND = { var:sr_fl_9_loc = 9 sr_fl_9_drive_value >= 3 sr_fl_9_dv_value < sr_leg_dv_best_antimatter_kuiper_earth }
+	}
+}
+# A world anywhere it could still found: unclaimed, of its ships' stage or lower
+# (sr_cf_unclaimed_upto_<stage>). The AI deletes one at Earth with none.
+sr_fl_9_cf_any_site = {
+	OR = {
+		AND = { sr_fl_9_colony_stage_value = 0 sr_cf_unclaimed_upto_0 = yes }
+		AND = { sr_fl_9_colony_stage_value = 1 sr_cf_unclaimed_upto_1 = yes }
+		AND = { sr_fl_9_colony_stage_value = 2 sr_cf_unclaimed_upto_2 = yes }
+		AND = { sr_fl_9_colony_stage_value = 3 sr_cf_unclaimed_upto_3 = yes }
+		AND = { sr_fl_9_colony_stage_value = 4 sr_cf_unclaimed_upto_4 = yes }
+		AND = { sr_fl_9_colony_stage_value = 5 sr_cf_unclaimed_upto_5 = yes }
+	}
 }
 
 # Transfer (UI pass design § 6): the popup opens where a fleet could move into another
@@ -9631,6 +10567,20 @@ sr_fl_has_free_slot = {
 		NOT = { sr_fl_9_exists = yes }
 	}
 }
+# A fleet of ours carries colony ships (colony ships design § 2).
+sr_fl_any_colony = {
+	OR = {
+		sr_fl_1_carries_colony = yes
+		sr_fl_2_carries_colony = yes
+		sr_fl_3_carries_colony = yes
+		sr_fl_4_carries_colony = yes
+		sr_fl_5_carries_colony = yes
+		sr_fl_6_carries_colony = yes
+		sr_fl_7_carries_colony = yes
+		sr_fl_8_carries_colony = yes
+		sr_fl_9_carries_colony = yes
+	}
+}
 # A fleet of ours at Earth waits for marines (sr_fl_<n>_marines_waiting).
 sr_fl_any_marines_waiting = {
 	OR = {
@@ -9649,52 +10599,52 @@ sr_fl_any_marines_waiting = {
 # A fleet of ours is at, or bound for, the location CODE.
 sr_fl_any_at_or_bound = {
 	OR = {
-		AND = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = $CODE$ }
-		AND = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = $CODE$ }
-		AND = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = $CODE$ }
-		AND = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = $CODE$ }
-		AND = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = $CODE$ }
-		AND = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = $CODE$ }
-		AND = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = $CODE$ }
-		AND = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = $CODE$ }
-		AND = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = $CODE$ }
-		AND = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = $CODE$ }
-		AND = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = $CODE$ }
-		AND = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = $CODE$ }
-		AND = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = $CODE$ }
-		AND = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = $CODE$ }
-		AND = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = $CODE$ }
-		AND = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = $CODE$ }
-		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = $CODE$ }
-		AND = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = $CODE$ }
+		AND = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = $CODE$ NOT = { sr_fl_1_colony_alone = yes } }
+		AND = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = $CODE$ NOT = { sr_fl_1_colony_alone = yes } }
+		AND = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = $CODE$ NOT = { sr_fl_2_colony_alone = yes } }
+		AND = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = $CODE$ NOT = { sr_fl_2_colony_alone = yes } }
+		AND = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = $CODE$ NOT = { sr_fl_3_colony_alone = yes } }
+		AND = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = $CODE$ NOT = { sr_fl_3_colony_alone = yes } }
+		AND = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = $CODE$ NOT = { sr_fl_4_colony_alone = yes } }
+		AND = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = $CODE$ NOT = { sr_fl_4_colony_alone = yes } }
+		AND = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = $CODE$ NOT = { sr_fl_5_colony_alone = yes } }
+		AND = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = $CODE$ NOT = { sr_fl_5_colony_alone = yes } }
+		AND = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = $CODE$ NOT = { sr_fl_6_colony_alone = yes } }
+		AND = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = $CODE$ NOT = { sr_fl_6_colony_alone = yes } }
+		AND = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = $CODE$ NOT = { sr_fl_7_colony_alone = yes } }
+		AND = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = $CODE$ NOT = { sr_fl_7_colony_alone = yes } }
+		AND = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = $CODE$ NOT = { sr_fl_8_colony_alone = yes } }
+		AND = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = $CODE$ NOT = { sr_fl_8_colony_alone = yes } }
+		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = $CODE$ NOT = { sr_fl_9_colony_alone = yes } }
+		AND = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = $CODE$ NOT = { sr_fl_9_colony_alone = yes } }
 	}
 }
 # ... at it.
 sr_fl_any_at = {
 	OR = {
-		AND = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = $CODE$ }
-		AND = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = $CODE$ }
-		AND = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = $CODE$ }
-		AND = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = $CODE$ }
-		AND = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = $CODE$ }
-		AND = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = $CODE$ }
-		AND = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = $CODE$ }
-		AND = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = $CODE$ }
-		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = $CODE$ }
+		AND = { has_variable = sr_fl_1_loc var:sr_fl_1_loc = $CODE$ NOT = { sr_fl_1_colony_alone = yes } }
+		AND = { has_variable = sr_fl_2_loc var:sr_fl_2_loc = $CODE$ NOT = { sr_fl_2_colony_alone = yes } }
+		AND = { has_variable = sr_fl_3_loc var:sr_fl_3_loc = $CODE$ NOT = { sr_fl_3_colony_alone = yes } }
+		AND = { has_variable = sr_fl_4_loc var:sr_fl_4_loc = $CODE$ NOT = { sr_fl_4_colony_alone = yes } }
+		AND = { has_variable = sr_fl_5_loc var:sr_fl_5_loc = $CODE$ NOT = { sr_fl_5_colony_alone = yes } }
+		AND = { has_variable = sr_fl_6_loc var:sr_fl_6_loc = $CODE$ NOT = { sr_fl_6_colony_alone = yes } }
+		AND = { has_variable = sr_fl_7_loc var:sr_fl_7_loc = $CODE$ NOT = { sr_fl_7_colony_alone = yes } }
+		AND = { has_variable = sr_fl_8_loc var:sr_fl_8_loc = $CODE$ NOT = { sr_fl_8_colony_alone = yes } }
+		AND = { has_variable = sr_fl_9_loc var:sr_fl_9_loc = $CODE$ NOT = { sr_fl_9_colony_alone = yes } }
 	}
 }
 # ... bound for it.
 sr_fl_any_bound = {
 	OR = {
-		AND = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = $CODE$ }
-		AND = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = $CODE$ }
-		AND = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = $CODE$ }
-		AND = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = $CODE$ }
-		AND = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = $CODE$ }
-		AND = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = $CODE$ }
-		AND = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = $CODE$ }
-		AND = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = $CODE$ }
-		AND = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = $CODE$ }
+		AND = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = $CODE$ NOT = { sr_fl_1_colony_alone = yes } }
+		AND = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = $CODE$ NOT = { sr_fl_2_colony_alone = yes } }
+		AND = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = $CODE$ NOT = { sr_fl_3_colony_alone = yes } }
+		AND = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = $CODE$ NOT = { sr_fl_4_colony_alone = yes } }
+		AND = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = $CODE$ NOT = { sr_fl_5_colony_alone = yes } }
+		AND = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = $CODE$ NOT = { sr_fl_6_colony_alone = yes } }
+		AND = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = $CODE$ NOT = { sr_fl_7_colony_alone = yes } }
+		AND = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = $CODE$ NOT = { sr_fl_8_colony_alone = yes } }
+		AND = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = $CODE$ NOT = { sr_fl_9_colony_alone = yes } }
 	}
 }
 

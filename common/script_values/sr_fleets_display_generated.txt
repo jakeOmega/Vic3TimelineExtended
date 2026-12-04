@@ -30,6 +30,9 @@
 #                               of ours, 3 in flight
 #   sr_disp_fl_<n>_repair_pct   the share of its damage a month there repairs, in percent
 #                               (sr_fl_month_at: its dock's share, and only with a Space Command)
+#   sr_disp_fl_<n>_colony       its colony ships: 0 none, 1 a fleet of them alone, 2 escorted
+#   sr_disp_cf_fleet_count, sr_disp_cf_ship_count  our fleets carrying colony ships, and
+#                               the ships (Colony Fleets, colony ships design § 6.1)
 sr_disp_fl_1 = {
 	value = 0
 	if = { limit = { has_variable = sr_fl_1_loc } value = 1 }
@@ -70,10 +73,17 @@ sr_disp_fl_1_leg_dv = {
 }
 sr_disp_fl_1_why = {
 	value = 0
-	if = { limit = { NOT = { sr_sc_operational = yes } } value = 4 }
+	if = { limit = { NOT = { sr_sc_operational = yes } NOT = { sr_fl_1_colony_alone = yes } } value = 4 }
 	else_if = { limit = { sr_fl_1_refitting = yes } value = 1 }
-	else_if = { limit = { sr_fl_1_strength < sr_fl_minimum_strength } value = 2 }
+	else_if = { limit = { sr_fl_1_strength < sr_fl_minimum_strength NOT = { sr_fl_1_colony_alone = yes } } value = 2 }
 	else_if = { limit = { sr_fl_1_at_earth = yes sr_launches_barred = yes } value = 3 }
+}
+# Its colony ships (colony ships design § 6): 0 none, 1 a fleet of colony ships
+# alone, 2 colony ships with an escort. The card and Colony Fleets read it.
+sr_disp_fl_1_colony = {
+	value = 0
+	if = { limit = { sr_fl_1_colony_alone = yes } value = 1 }
+	else_if = { limit = { sr_fl_1_carries_colony = yes } value = 2 }
 }
 sr_disp_fl_1_pick = {
 	value = 0
@@ -129,7 +139,9 @@ sr_disp_fl_1_transit_frac = {
 }
 sr_disp_fl_1_combat = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_1_loc NOT = { var:sr_fl_1_loc = 1 } } value = 1 }
+	# A fleet of colony ships alone has no posture or target (colony ships § 3.3).
+	if = { limit = { sr_fl_1_colony_alone = yes } value = 0 }
+	else_if = { limit = { has_variable = sr_fl_1_loc NOT = { var:sr_fl_1_loc = 1 } } value = 1 }
 	# At Earth only while a lunar world there may be closed in on (lunar
 	# colonization § 8.1).
 	else_if = { limit = { sr_fl_1_at_earth = yes sr_fl_1_has_hostile_world = yes } value = 1 }
@@ -208,10 +220,17 @@ sr_disp_fl_2_leg_dv = {
 }
 sr_disp_fl_2_why = {
 	value = 0
-	if = { limit = { NOT = { sr_sc_operational = yes } } value = 4 }
+	if = { limit = { NOT = { sr_sc_operational = yes } NOT = { sr_fl_2_colony_alone = yes } } value = 4 }
 	else_if = { limit = { sr_fl_2_refitting = yes } value = 1 }
-	else_if = { limit = { sr_fl_2_strength < sr_fl_minimum_strength } value = 2 }
+	else_if = { limit = { sr_fl_2_strength < sr_fl_minimum_strength NOT = { sr_fl_2_colony_alone = yes } } value = 2 }
 	else_if = { limit = { sr_fl_2_at_earth = yes sr_launches_barred = yes } value = 3 }
+}
+# Its colony ships (colony ships design § 6): 0 none, 1 a fleet of colony ships
+# alone, 2 colony ships with an escort. The card and Colony Fleets read it.
+sr_disp_fl_2_colony = {
+	value = 0
+	if = { limit = { sr_fl_2_colony_alone = yes } value = 1 }
+	else_if = { limit = { sr_fl_2_carries_colony = yes } value = 2 }
 }
 sr_disp_fl_2_pick = {
 	value = 0
@@ -267,7 +286,9 @@ sr_disp_fl_2_transit_frac = {
 }
 sr_disp_fl_2_combat = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_2_loc NOT = { var:sr_fl_2_loc = 1 } } value = 1 }
+	# A fleet of colony ships alone has no posture or target (colony ships § 3.3).
+	if = { limit = { sr_fl_2_colony_alone = yes } value = 0 }
+	else_if = { limit = { has_variable = sr_fl_2_loc NOT = { var:sr_fl_2_loc = 1 } } value = 1 }
 	# At Earth only while a lunar world there may be closed in on (lunar
 	# colonization § 8.1).
 	else_if = { limit = { sr_fl_2_at_earth = yes sr_fl_2_has_hostile_world = yes } value = 1 }
@@ -346,10 +367,17 @@ sr_disp_fl_3_leg_dv = {
 }
 sr_disp_fl_3_why = {
 	value = 0
-	if = { limit = { NOT = { sr_sc_operational = yes } } value = 4 }
+	if = { limit = { NOT = { sr_sc_operational = yes } NOT = { sr_fl_3_colony_alone = yes } } value = 4 }
 	else_if = { limit = { sr_fl_3_refitting = yes } value = 1 }
-	else_if = { limit = { sr_fl_3_strength < sr_fl_minimum_strength } value = 2 }
+	else_if = { limit = { sr_fl_3_strength < sr_fl_minimum_strength NOT = { sr_fl_3_colony_alone = yes } } value = 2 }
 	else_if = { limit = { sr_fl_3_at_earth = yes sr_launches_barred = yes } value = 3 }
+}
+# Its colony ships (colony ships design § 6): 0 none, 1 a fleet of colony ships
+# alone, 2 colony ships with an escort. The card and Colony Fleets read it.
+sr_disp_fl_3_colony = {
+	value = 0
+	if = { limit = { sr_fl_3_colony_alone = yes } value = 1 }
+	else_if = { limit = { sr_fl_3_carries_colony = yes } value = 2 }
 }
 sr_disp_fl_3_pick = {
 	value = 0
@@ -405,7 +433,9 @@ sr_disp_fl_3_transit_frac = {
 }
 sr_disp_fl_3_combat = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_3_loc NOT = { var:sr_fl_3_loc = 1 } } value = 1 }
+	# A fleet of colony ships alone has no posture or target (colony ships § 3.3).
+	if = { limit = { sr_fl_3_colony_alone = yes } value = 0 }
+	else_if = { limit = { has_variable = sr_fl_3_loc NOT = { var:sr_fl_3_loc = 1 } } value = 1 }
 	# At Earth only while a lunar world there may be closed in on (lunar
 	# colonization § 8.1).
 	else_if = { limit = { sr_fl_3_at_earth = yes sr_fl_3_has_hostile_world = yes } value = 1 }
@@ -484,10 +514,17 @@ sr_disp_fl_4_leg_dv = {
 }
 sr_disp_fl_4_why = {
 	value = 0
-	if = { limit = { NOT = { sr_sc_operational = yes } } value = 4 }
+	if = { limit = { NOT = { sr_sc_operational = yes } NOT = { sr_fl_4_colony_alone = yes } } value = 4 }
 	else_if = { limit = { sr_fl_4_refitting = yes } value = 1 }
-	else_if = { limit = { sr_fl_4_strength < sr_fl_minimum_strength } value = 2 }
+	else_if = { limit = { sr_fl_4_strength < sr_fl_minimum_strength NOT = { sr_fl_4_colony_alone = yes } } value = 2 }
 	else_if = { limit = { sr_fl_4_at_earth = yes sr_launches_barred = yes } value = 3 }
+}
+# Its colony ships (colony ships design § 6): 0 none, 1 a fleet of colony ships
+# alone, 2 colony ships with an escort. The card and Colony Fleets read it.
+sr_disp_fl_4_colony = {
+	value = 0
+	if = { limit = { sr_fl_4_colony_alone = yes } value = 1 }
+	else_if = { limit = { sr_fl_4_carries_colony = yes } value = 2 }
 }
 sr_disp_fl_4_pick = {
 	value = 0
@@ -543,7 +580,9 @@ sr_disp_fl_4_transit_frac = {
 }
 sr_disp_fl_4_combat = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_4_loc NOT = { var:sr_fl_4_loc = 1 } } value = 1 }
+	# A fleet of colony ships alone has no posture or target (colony ships § 3.3).
+	if = { limit = { sr_fl_4_colony_alone = yes } value = 0 }
+	else_if = { limit = { has_variable = sr_fl_4_loc NOT = { var:sr_fl_4_loc = 1 } } value = 1 }
 	# At Earth only while a lunar world there may be closed in on (lunar
 	# colonization § 8.1).
 	else_if = { limit = { sr_fl_4_at_earth = yes sr_fl_4_has_hostile_world = yes } value = 1 }
@@ -622,10 +661,17 @@ sr_disp_fl_5_leg_dv = {
 }
 sr_disp_fl_5_why = {
 	value = 0
-	if = { limit = { NOT = { sr_sc_operational = yes } } value = 4 }
+	if = { limit = { NOT = { sr_sc_operational = yes } NOT = { sr_fl_5_colony_alone = yes } } value = 4 }
 	else_if = { limit = { sr_fl_5_refitting = yes } value = 1 }
-	else_if = { limit = { sr_fl_5_strength < sr_fl_minimum_strength } value = 2 }
+	else_if = { limit = { sr_fl_5_strength < sr_fl_minimum_strength NOT = { sr_fl_5_colony_alone = yes } } value = 2 }
 	else_if = { limit = { sr_fl_5_at_earth = yes sr_launches_barred = yes } value = 3 }
+}
+# Its colony ships (colony ships design § 6): 0 none, 1 a fleet of colony ships
+# alone, 2 colony ships with an escort. The card and Colony Fleets read it.
+sr_disp_fl_5_colony = {
+	value = 0
+	if = { limit = { sr_fl_5_colony_alone = yes } value = 1 }
+	else_if = { limit = { sr_fl_5_carries_colony = yes } value = 2 }
 }
 sr_disp_fl_5_pick = {
 	value = 0
@@ -681,7 +727,9 @@ sr_disp_fl_5_transit_frac = {
 }
 sr_disp_fl_5_combat = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_5_loc NOT = { var:sr_fl_5_loc = 1 } } value = 1 }
+	# A fleet of colony ships alone has no posture or target (colony ships § 3.3).
+	if = { limit = { sr_fl_5_colony_alone = yes } value = 0 }
+	else_if = { limit = { has_variable = sr_fl_5_loc NOT = { var:sr_fl_5_loc = 1 } } value = 1 }
 	# At Earth only while a lunar world there may be closed in on (lunar
 	# colonization § 8.1).
 	else_if = { limit = { sr_fl_5_at_earth = yes sr_fl_5_has_hostile_world = yes } value = 1 }
@@ -760,10 +808,17 @@ sr_disp_fl_6_leg_dv = {
 }
 sr_disp_fl_6_why = {
 	value = 0
-	if = { limit = { NOT = { sr_sc_operational = yes } } value = 4 }
+	if = { limit = { NOT = { sr_sc_operational = yes } NOT = { sr_fl_6_colony_alone = yes } } value = 4 }
 	else_if = { limit = { sr_fl_6_refitting = yes } value = 1 }
-	else_if = { limit = { sr_fl_6_strength < sr_fl_minimum_strength } value = 2 }
+	else_if = { limit = { sr_fl_6_strength < sr_fl_minimum_strength NOT = { sr_fl_6_colony_alone = yes } } value = 2 }
 	else_if = { limit = { sr_fl_6_at_earth = yes sr_launches_barred = yes } value = 3 }
+}
+# Its colony ships (colony ships design § 6): 0 none, 1 a fleet of colony ships
+# alone, 2 colony ships with an escort. The card and Colony Fleets read it.
+sr_disp_fl_6_colony = {
+	value = 0
+	if = { limit = { sr_fl_6_colony_alone = yes } value = 1 }
+	else_if = { limit = { sr_fl_6_carries_colony = yes } value = 2 }
 }
 sr_disp_fl_6_pick = {
 	value = 0
@@ -819,7 +874,9 @@ sr_disp_fl_6_transit_frac = {
 }
 sr_disp_fl_6_combat = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_6_loc NOT = { var:sr_fl_6_loc = 1 } } value = 1 }
+	# A fleet of colony ships alone has no posture or target (colony ships § 3.3).
+	if = { limit = { sr_fl_6_colony_alone = yes } value = 0 }
+	else_if = { limit = { has_variable = sr_fl_6_loc NOT = { var:sr_fl_6_loc = 1 } } value = 1 }
 	# At Earth only while a lunar world there may be closed in on (lunar
 	# colonization § 8.1).
 	else_if = { limit = { sr_fl_6_at_earth = yes sr_fl_6_has_hostile_world = yes } value = 1 }
@@ -898,10 +955,17 @@ sr_disp_fl_7_leg_dv = {
 }
 sr_disp_fl_7_why = {
 	value = 0
-	if = { limit = { NOT = { sr_sc_operational = yes } } value = 4 }
+	if = { limit = { NOT = { sr_sc_operational = yes } NOT = { sr_fl_7_colony_alone = yes } } value = 4 }
 	else_if = { limit = { sr_fl_7_refitting = yes } value = 1 }
-	else_if = { limit = { sr_fl_7_strength < sr_fl_minimum_strength } value = 2 }
+	else_if = { limit = { sr_fl_7_strength < sr_fl_minimum_strength NOT = { sr_fl_7_colony_alone = yes } } value = 2 }
 	else_if = { limit = { sr_fl_7_at_earth = yes sr_launches_barred = yes } value = 3 }
+}
+# Its colony ships (colony ships design § 6): 0 none, 1 a fleet of colony ships
+# alone, 2 colony ships with an escort. The card and Colony Fleets read it.
+sr_disp_fl_7_colony = {
+	value = 0
+	if = { limit = { sr_fl_7_colony_alone = yes } value = 1 }
+	else_if = { limit = { sr_fl_7_carries_colony = yes } value = 2 }
 }
 sr_disp_fl_7_pick = {
 	value = 0
@@ -957,7 +1021,9 @@ sr_disp_fl_7_transit_frac = {
 }
 sr_disp_fl_7_combat = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_7_loc NOT = { var:sr_fl_7_loc = 1 } } value = 1 }
+	# A fleet of colony ships alone has no posture or target (colony ships § 3.3).
+	if = { limit = { sr_fl_7_colony_alone = yes } value = 0 }
+	else_if = { limit = { has_variable = sr_fl_7_loc NOT = { var:sr_fl_7_loc = 1 } } value = 1 }
 	# At Earth only while a lunar world there may be closed in on (lunar
 	# colonization § 8.1).
 	else_if = { limit = { sr_fl_7_at_earth = yes sr_fl_7_has_hostile_world = yes } value = 1 }
@@ -1036,10 +1102,17 @@ sr_disp_fl_8_leg_dv = {
 }
 sr_disp_fl_8_why = {
 	value = 0
-	if = { limit = { NOT = { sr_sc_operational = yes } } value = 4 }
+	if = { limit = { NOT = { sr_sc_operational = yes } NOT = { sr_fl_8_colony_alone = yes } } value = 4 }
 	else_if = { limit = { sr_fl_8_refitting = yes } value = 1 }
-	else_if = { limit = { sr_fl_8_strength < sr_fl_minimum_strength } value = 2 }
+	else_if = { limit = { sr_fl_8_strength < sr_fl_minimum_strength NOT = { sr_fl_8_colony_alone = yes } } value = 2 }
 	else_if = { limit = { sr_fl_8_at_earth = yes sr_launches_barred = yes } value = 3 }
+}
+# Its colony ships (colony ships design § 6): 0 none, 1 a fleet of colony ships
+# alone, 2 colony ships with an escort. The card and Colony Fleets read it.
+sr_disp_fl_8_colony = {
+	value = 0
+	if = { limit = { sr_fl_8_colony_alone = yes } value = 1 }
+	else_if = { limit = { sr_fl_8_carries_colony = yes } value = 2 }
 }
 sr_disp_fl_8_pick = {
 	value = 0
@@ -1095,7 +1168,9 @@ sr_disp_fl_8_transit_frac = {
 }
 sr_disp_fl_8_combat = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_8_loc NOT = { var:sr_fl_8_loc = 1 } } value = 1 }
+	# A fleet of colony ships alone has no posture or target (colony ships § 3.3).
+	if = { limit = { sr_fl_8_colony_alone = yes } value = 0 }
+	else_if = { limit = { has_variable = sr_fl_8_loc NOT = { var:sr_fl_8_loc = 1 } } value = 1 }
 	# At Earth only while a lunar world there may be closed in on (lunar
 	# colonization § 8.1).
 	else_if = { limit = { sr_fl_8_at_earth = yes sr_fl_8_has_hostile_world = yes } value = 1 }
@@ -1174,10 +1249,17 @@ sr_disp_fl_9_leg_dv = {
 }
 sr_disp_fl_9_why = {
 	value = 0
-	if = { limit = { NOT = { sr_sc_operational = yes } } value = 4 }
+	if = { limit = { NOT = { sr_sc_operational = yes } NOT = { sr_fl_9_colony_alone = yes } } value = 4 }
 	else_if = { limit = { sr_fl_9_refitting = yes } value = 1 }
-	else_if = { limit = { sr_fl_9_strength < sr_fl_minimum_strength } value = 2 }
+	else_if = { limit = { sr_fl_9_strength < sr_fl_minimum_strength NOT = { sr_fl_9_colony_alone = yes } } value = 2 }
 	else_if = { limit = { sr_fl_9_at_earth = yes sr_launches_barred = yes } value = 3 }
+}
+# Its colony ships (colony ships design § 6): 0 none, 1 a fleet of colony ships
+# alone, 2 colony ships with an escort. The card and Colony Fleets read it.
+sr_disp_fl_9_colony = {
+	value = 0
+	if = { limit = { sr_fl_9_colony_alone = yes } value = 1 }
+	else_if = { limit = { sr_fl_9_carries_colony = yes } value = 2 }
 }
 sr_disp_fl_9_pick = {
 	value = 0
@@ -1233,7 +1315,9 @@ sr_disp_fl_9_transit_frac = {
 }
 sr_disp_fl_9_combat = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_9_loc NOT = { var:sr_fl_9_loc = 1 } } value = 1 }
+	# A fleet of colony ships alone has no posture or target (colony ships § 3.3).
+	if = { limit = { sr_fl_9_colony_alone = yes } value = 0 }
+	else_if = { limit = { has_variable = sr_fl_9_loc NOT = { var:sr_fl_9_loc = 1 } } value = 1 }
 	# At Earth only while a lunar world there may be closed in on (lunar
 	# colonization § 8.1).
 	else_if = { limit = { sr_fl_9_at_earth = yes sr_fl_9_has_hostile_world = yes } value = 1 }
@@ -1271,6 +1355,33 @@ sr_disp_fl_9_repair_pct = {
 		value = sr_fl_9_repair_share
 		multiply = 100
 	}
+}
+
+# Colony Fleets (colony ships design § 6.1): our fleets carrying colony ships and
+# the ships aboard them.
+sr_disp_cf_fleet_count = {
+	value = 0
+	if = { limit = { sr_fl_1_carries_colony = yes } add = 1 }
+	if = { limit = { sr_fl_2_carries_colony = yes } add = 1 }
+	if = { limit = { sr_fl_3_carries_colony = yes } add = 1 }
+	if = { limit = { sr_fl_4_carries_colony = yes } add = 1 }
+	if = { limit = { sr_fl_5_carries_colony = yes } add = 1 }
+	if = { limit = { sr_fl_6_carries_colony = yes } add = 1 }
+	if = { limit = { sr_fl_7_carries_colony = yes } add = 1 }
+	if = { limit = { sr_fl_8_carries_colony = yes } add = 1 }
+	if = { limit = { sr_fl_9_carries_colony = yes } add = 1 }
+}
+sr_disp_cf_ship_count = {
+	value = 0
+	add = sr_fl_1_colony_value
+	add = sr_fl_2_colony_value
+	add = sr_fl_3_colony_value
+	add = sr_fl_4_colony_value
+	add = sr_fl_5_colony_value
+	add = sr_fl_6_colony_value
+	add = sr_fl_7_colony_value
+	add = sr_fl_8_colony_value
+	add = sr_fl_9_colony_value
 }
 
 # Per location: our strength there, the strongest other power's, the
@@ -3911,54 +4022,54 @@ sr_disp_reserve_tender = { value = sr_reserve_tender_value }
 # strength, and the weeks (ticks) until the first lands.
 sr_disp_earth_power_count = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } } add = 1 }
-	if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } } add = 1 }
-	if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } } add = 1 }
-	if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } } add = 1 }
-	if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } } add = 1 }
-	if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } } add = 1 }
-	if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } } add = 1 }
-	if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } } add = 1 }
-	if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } } add = 1 }
+	if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = 1 }
+	if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = 1 }
+	if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = 1 }
+	if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = 1 }
+	if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = 1 }
+	if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = 1 }
+	if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = 1 }
+	if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = 1 }
+	if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = 1 }
 }
 sr_disp_earth_power_strength = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } } add = sr_fl_1_strength }
-	if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } } add = sr_fl_2_strength }
-	if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } } add = sr_fl_3_strength }
-	if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } } add = sr_fl_4_strength }
-	if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } } add = sr_fl_5_strength }
-	if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } } add = sr_fl_6_strength }
-	if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } } add = sr_fl_7_strength }
-	if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } } add = sr_fl_8_strength }
-	if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } } add = sr_fl_9_strength }
+	if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } add = sr_fl_1_strength }
+	if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } add = sr_fl_2_strength }
+	if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } add = sr_fl_3_strength }
+	if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } add = sr_fl_4_strength }
+	if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } add = sr_fl_5_strength }
+	if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } add = sr_fl_6_strength }
+	if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } add = sr_fl_7_strength }
+	if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } add = sr_fl_8_strength }
+	if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } add = sr_fl_9_strength }
 }
 sr_disp_earth_power_weeks = {
 	value = 0
 	if = {
 		limit = {
 			OR = {
-				AND = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } }
-				AND = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } }
-				AND = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } }
-				AND = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } }
-				AND = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } }
-				AND = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } }
-				AND = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } }
-				AND = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } }
-				AND = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } }
+				AND = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } }
+				AND = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } }
+				AND = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } }
+				AND = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } }
+				AND = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } }
+				AND = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } }
+				AND = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } }
+				AND = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } }
+				AND = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } }
 			}
 		}
 		value = 999999
-		if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } } max = var:sr_fl_1_arrive }
-		if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } } max = var:sr_fl_2_arrive }
-		if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } } max = var:sr_fl_3_arrive }
-		if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } } max = var:sr_fl_4_arrive }
-		if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } } max = var:sr_fl_5_arrive }
-		if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } } max = var:sr_fl_6_arrive }
-		if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } } max = var:sr_fl_7_arrive }
-		if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } } max = var:sr_fl_8_arrive }
-		if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } } max = var:sr_fl_9_arrive }
+		if = { limit = { has_variable = sr_fl_1_dest var:sr_fl_1_dest = 1 NOT = { has_variable = sr_fl_1_loc } NOT = { sr_fl_1_colony_alone = yes } } max = var:sr_fl_1_arrive }
+		if = { limit = { has_variable = sr_fl_2_dest var:sr_fl_2_dest = 1 NOT = { has_variable = sr_fl_2_loc } NOT = { sr_fl_2_colony_alone = yes } } max = var:sr_fl_2_arrive }
+		if = { limit = { has_variable = sr_fl_3_dest var:sr_fl_3_dest = 1 NOT = { has_variable = sr_fl_3_loc } NOT = { sr_fl_3_colony_alone = yes } } max = var:sr_fl_3_arrive }
+		if = { limit = { has_variable = sr_fl_4_dest var:sr_fl_4_dest = 1 NOT = { has_variable = sr_fl_4_loc } NOT = { sr_fl_4_colony_alone = yes } } max = var:sr_fl_4_arrive }
+		if = { limit = { has_variable = sr_fl_5_dest var:sr_fl_5_dest = 1 NOT = { has_variable = sr_fl_5_loc } NOT = { sr_fl_5_colony_alone = yes } } max = var:sr_fl_5_arrive }
+		if = { limit = { has_variable = sr_fl_6_dest var:sr_fl_6_dest = 1 NOT = { has_variable = sr_fl_6_loc } NOT = { sr_fl_6_colony_alone = yes } } max = var:sr_fl_6_arrive }
+		if = { limit = { has_variable = sr_fl_7_dest var:sr_fl_7_dest = 1 NOT = { has_variable = sr_fl_7_loc } NOT = { sr_fl_7_colony_alone = yes } } max = var:sr_fl_7_arrive }
+		if = { limit = { has_variable = sr_fl_8_dest var:sr_fl_8_dest = 1 NOT = { has_variable = sr_fl_8_loc } NOT = { sr_fl_8_colony_alone = yes } } max = var:sr_fl_8_arrive }
+		if = { limit = { has_variable = sr_fl_9_dest var:sr_fl_9_dest = 1 NOT = { has_variable = sr_fl_9_loc } NOT = { sr_fl_9_colony_alone = yes } } max = var:sr_fl_9_arrive }
 		subtract = sr_fl_tick_now
 		min = 0
 	}

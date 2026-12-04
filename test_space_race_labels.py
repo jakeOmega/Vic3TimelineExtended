@@ -268,6 +268,14 @@ def _longest_figure(name):
         return TRANSIT_CEILING
     if re.fullmatch(r"sr_disp_fl_\d_weeks_left|sr_disp_earth_(?:hostile|alert)_weeks", name):
         return WEEKS_CEILING
+    # Colony ships (colony ships design § 6): a fleet's, up to 99 (By hand stacks
+    # them at Earth); all of ours, up to 999; a stage, 0 to 5.
+    if re.fullmatch(r"sr_fl_\d_colony_value", name):
+        return 99
+    if name == "sr_disp_cf_ship_count":
+        return 999
+    if re.fullmatch(r"sr_fl_\d_colony_stage_value", name):
+        return 5
     if re.fullmatch(r"sr_window_wait_months_\w+", name):
         return WINDOW_WAIT
     if re.fullmatch(r"sr_disp_fl_\d_leg_weeks", name):  # the Fleets window's leg line
@@ -474,14 +482,14 @@ CELLS = {
         r"je_space_race_widget_band_(?!tt$)\w+"),
     "value-row label (te_sr_value_row)": (
         ("te_sr_value_row", 'block "row_label"'),
-        r"je_space_race_widget_(setbacks_label|eta_label|colonies_held_label|cf_in_flight_label"
+        r"je_space_race_widget_(setbacks_label|eta_label|colonies_held_label|cf_in_flight_label|cf_ships_label"
         r"|emig_sent_label|emig_bill_label|offworld_label|orbit_\w+_label|fab_label|shipments_label|mod_upkeep_label"
         r"|ebase_label|ebase_queued_label|eb_unassigned_label|resort_label|resort_queued_label|free_trade_label|sc_rate_label|sc_strength_label|sc_upkeep_label|sc_reserve_label"
         r"|sc_orders_label|sc_order_months_label"
         r"|cf_drive_label|mq_next_label)"),
     "value-row figure (te_sr_value_row)": (
         ("te_sr_value_row", 'block "row_value"'),
-        r"je_space_race_widget_((setbacks|eta)_(?!label)\w+|colonies_held_figure|cf_in_flight_figure"
+        r"je_space_race_widget_((setbacks|eta)_(?!label)\w+|colonies_held_figure|cf_in_flight_figure|cf_ships_figure"
         r"|emig_sent_figure|emig_bill_figure|offworld_figure|fab_figure|shipments_figure|mod_upkeep_figure|ebase_figure|ebase_queued_figure"
         r"|eb_unassigned_figure"
         r"|resort_figure|resort_queued_figure"
@@ -551,7 +559,11 @@ CELLS = {
         r"je_space_race_widget_ss_target_clear"),
     "a fleet's landing (te_sr_cf_slot_row)": (
         ("te_sr_cf_slot_row", 'block "slot_eta"'),
-        r"je_space_race_widget_cf_slot_\d_eta"),
+        # and, under Full, a colony fleet's (te_sr_cf_fleet_rows: colony ships design § 6.1)
+        r"je_space_race_widget_(cf_slot_\d_eta|fl_\d_cf_lands|cf_fleet_waiting)"),
+    "colony fleets launched before colony ships (te_sr_sec_colony_fleets)": (
+        ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_legacy_label"'),
+        r"je_space_race_widget_cf_legacy_label"),
     "a colony's priority (te_sr_colony_row)": (
         ("te_sr_colony_row", 'text = "je_space_race_widget_emig_prio_0"'),
         r"je_space_race_widget_emig_prio_\d"),
@@ -739,6 +751,9 @@ CELLS = {
     "a fleet's landing (te_sr_fleet_row)": (
         ("te_sr_fleet_row", 'block "fl_transit"'),
         r"je_space_race_widget_fl_\d_transit"),
+    "a fleet's colony ships (te_sr_fleet_row, colony ships design § 6.2)": (
+        ("te_sr_fleet_row", 'block "fl_colony"'),
+        r"je_space_race_widget_fl_\d_colony"),
     "a fleet's posture (te_sr_posture_choice, UI pass design § 7)": (
         ("te_sr_posture_choice", 'block "pc_label"'),
         r"je_space_race_widget_fl_posture_\d"),

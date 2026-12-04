@@ -33,10 +33,20 @@
 # automatic pick takes the eligible world with the best score (design § 7).
 # Whatever cannot leave stays staged, as under races only. Under Full Colonies
 # nothing leaves while Earth is blockaded or the launch site is occupied
-# (slice 6 fleets design § 15, sr_launches_barred), for the Moon too.
+# (slice 6 fleets design § 15, sr_launches_barred), for the Moon too, nor
+# while a fleet of a power at war with us is at Earth (colony ships design
+# § 3.1: a colony ship alone there would be caught at once; the reserve's Auto
+# launch waits the same way).
 sr_cf_launch_month = {
 	if = {
 		limit = { sr_launches_barred = yes }
+		sr_launch_note_held = yes
+	}
+	else_if = {
+		limit = {
+			sr_colonies_full_enabled = yes
+			sr_earth_hostile_present = yes
+		}
 		sr_launch_note_held = yes
 	}
 	else_if = {
@@ -103,10 +113,18 @@ sr_launch_note_held = {
 
 # ---- Slots ------------------------------------------------------------------------
 # Country scope, from sr_cf_dispatch with local_var:sr_cf_new_site and
-# local_var:sr_cf_new_arrive set: the fleet takes the first free slot (the
-# launch month checked there is one), and joins its world's inbound record.
+# local_var:sr_cf_new_arrive set, for a world at the fleet location LOC (code
+# CODE): the fleet takes the first free slot (the launch month checked there
+# is one), and joins its world's inbound record. Under Full Colonies the
+# colony ship goes up as a fleet in one of the nine fleet slots
+# (sr_cf_store_fleet, sr_colony_ship_effects.txt; colony ships design § 3.1);
+# under Simple Colonies the six abstract slots, as before (§ 4).
 sr_cf_store_new = {
 	if = {
+		limit = { sr_colonies_full_enabled = yes }
+		sr_cf_store_fleet = { LOC = $LOC$ CODE = $CODE$ }
+	}
+	else_if = {
 		limit = { NOT = { has_variable = sr_cf_1_site } }
 		sr_cf_fill_slot = { N = 1 }
 	}
@@ -254,6 +272,7 @@ sr_cf_note_diverted = {
 		limit = { is_player = yes }
 		set_variable = { name = sr_cf_notice_target value = $TARGET$ }
 		set_variable = { name = sr_cf_notice_founded value = $FOUNDED$ }
+		if = { limit = { has_variable = sr_cf_notice_waiting } remove_variable = sr_cf_notice_waiting }
 		trigger_event = { id = space_race_events.92 days = 1 }
 	}
 }
@@ -263,6 +282,7 @@ sr_cf_note_lost = {
 		limit = { is_player = yes }
 		set_variable = { name = sr_cf_notice_target value = $TARGET$ }
 		if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
+		if = { limit = { has_variable = sr_cf_notice_waiting } remove_variable = sr_cf_notice_waiting }
 		trigger_event = { id = space_race_events.92 days = 1 }
 	}
 }
@@ -270,11 +290,14 @@ sr_cf_note_lost = {
 sr_cf_clear_notice = {
 	if = { limit = { has_variable = sr_cf_notice_target } remove_variable = sr_cf_notice_target }
 	if = { limit = { has_variable = sr_cf_notice_founded } remove_variable = sr_cf_notice_founded }
+	if = { limit = { has_variable = sr_cf_notice_waiting } remove_variable = sr_cf_notice_waiting }
 }
 
 # ---- The inbound record --------------------------------------------------------------
 # Global scope: cleared, then rebuilt from every country's slots, so a fleet
-# that landed or a country that died drops out within a month.
+# that landed or a country that died drops out within a month. Under Full
+# Colonies the programme's colony fleets in flight count too (colony ships
+# design § 6.4, sr_fl_cf_note_at), beside abstract fleets launched before.
 sr_cf_rebuild_inbound = {
 	sr_sites_clear_inbound = yes
 	every_country = {
@@ -285,6 +308,20 @@ sr_cf_rebuild_inbound = {
 		sr_cf_note_slot = { N = 4 }
 		sr_cf_note_slot = { N = 5 }
 		sr_cf_note_slot = { N = 6 }
+	}
+	if = {
+		limit = {
+			sr_colonies_full_enabled = yes
+			has_global_variable_list = sr_fleet_powers
+		}
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = {
+				is_country_alive = yes
+				sr_fl_any_colony = yes
+			}
+			sr_fl_each_slot = { DO = cf_note }
+		}
 	}
 }
 
@@ -357,6 +394,24 @@ sr_cf_debug_land_all_now = {
 		sr_cf_debug_land_slot = { N = 6 }
 	}
 	sr_cf_global_arrivals = yes
+	# Full Colonies: the programme's colony fleets in flight land now and found
+	# (colony ships design § 3.4).
+	if = {
+		limit = {
+			sr_colonies_full_enabled = yes
+			has_global_variable_list = sr_fleet_powers
+		}
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = {
+				is_country_alive = yes
+				sr_fl_any_colony = yes
+			}
+			sr_fl_each_slot = { DO = cf_debug_land }
+		}
+		sr_loc_rebuild = yes
+		sr_fl_cf_land_all = yes
+	}
 	sr_cf_global_after = yes
 }
 
