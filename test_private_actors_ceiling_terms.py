@@ -252,6 +252,8 @@ def sample(rng: random.Random):
         "te_pa_gen_org_arch": rng.choice((1, 2, 3)),
         "te_pa_cn_w_basis": rng.choice((0, 1, 2, 3, 4, 5, 6)),
         "te_pa_found_state": 1,
+        # the weak IP laws' country_cartel_ceiling_add (te_pa_secrets_modifier_types.txt), the cartel's IP term
+        "modifier:country_cartel_ceiling_add": -20 if "te_pa_ip_no_edge" in triggers else 0,
     }
     for h in ("cartel", "press", "town", "lab", "org", "cell"):
         env[f"te_pa_rv_{h}"] = rng.choice((0, 5, 10, 20, 30))
@@ -268,7 +270,8 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
         bare = e["te_pa_v_power"] * 100
         if "te_pa_cartel_ru_capped" in f.triggers:
             bare = min(bare, 40 + 40 * e["te_pa_v_reg"] / 100)
-        bare = clamp(bare, 0, 100)
+        # the weak IP laws' 20 off, after the cap (the owner, 2026-12-04: "Less strict IP laws should weaken cartels")
+        bare = clamp(bare + e["modifier:country_cartel_ceiling_add"], 0, 100)
         return bare - cut(rv, bare)
     if h == "reg":
         return clamp(40 + post + 20 * ("te_pa_reg_fast" in f.triggers) + e["te_pa_v_conn"] / 5, 0, 100)

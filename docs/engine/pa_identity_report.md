@@ -18,17 +18,19 @@ A verb's "own movement" is checked, not assumed (#2287, narrowed by its review t
 - every name the organizations' definitions save at an actor's own scope (a read of an untrusted one's people fails):
   - `te_pa_act_firm` (not trusted): `te_pa_org_ai_armed`
   - `te_pa_firm` (not trusted): `te_pa_ma_turn`
-  - `te_pa_l_actor` (not trusted): `te_pa_org_march_line`, `te_pa_org_stage_set`, `te_pa_orgv_arm_line`, `te_pa_orgv_assn_attempt`, `te_pa_orgv_assn_leader_roll`, `te_pa_orgv_c_line`, `te_pa_orgv_do_expropriate`, `te_pa_orgv_do_street_fight`, `te_pa_orgv_hit_state`, `te_pa_orgv_line`, `te_pa_orgv_regicide_attempt`
+  - `te_pa_l_actor` (not trusted): `te_pa_org_march_line`, `te_pa_org_stage_set`, `te_pa_orgv_arm_line`, `te_pa_orgv_assn_attempt`, `te_pa_orgv_assn_leader_roll`, `te_pa_orgv_c_line`, `te_pa_orgv_d_line`, `te_pa_orgv_do_expropriate`, `te_pa_orgv_do_street_fight`, `te_pa_orgv_hit_state`, `te_pa_orgv_line`, `te_pa_orgv_regicide_attempt`
   - `te_pa_ma_gone` (not trusted): `te_pa_ma_suspend`
   - `te_pa_note_mv` (not trusted): `te_pa_org_pl_month`, `te_pa_org_stage_notice`, `te_pa_org_terms_break`, `te_pa_org_terms_settle`, `te_pa_orgv_arm_notice`, `te_pa_orgv_b_notice`
   - `te_pa_org_cm_mv` (not trusted): `te_pa_org_cm_reveal`
-  - `te_pa_org_ev_mv` (a verb run in it is the organization's; a read of its people fails): `te_pa_org_stage_notice`, `te_pa_org_talks_gov`, `te_pa_orgv_march_turn`, `te_pa_orgv_regicide_attempt`
+  - `te_pa_org_ev_mv` (a verb run in it is the organization's; a read of its people fails): `te_pa_org_stage_notice`, `te_pa_org_talks_gov`, `te_pa_orgv_d_line`, `te_pa_orgv_march_turn`, `te_pa_orgv_regicide_attempt`
   - `te_pa_org_gone_mv` (not trusted): `te_pa_org_pt_suspend`
   - `te_pa_org_ledger_mv` (not trusted): `te_pa_org_stage_set`
   - `te_pa_org_line_mv` (not trusted): `te_pa_org_pl_line`, `te_pa_org_talks_counter`
   - `te_pa_org_mv` (trusted): `te_pa_org_month`
   - `te_pa_org_nom` (not trusted): `te_pa_org_pt_nominate`
   - `te_pa_orgv_mv` (trusted): `te_pa_orgv_reveal_arm`, `te_pa_orgv_reveal_cell`, `te_pa_orgv_suspend`, `te_pa_orgv_turn`
+  - `te_pa_slot_chal` (not trusted): `te_pa_org_slot_challenge`
+  - `te_pa_slot_taker` (not trusted): `te_pa_org_slot_take`
 
 ## Flags
 
@@ -42,15 +44,17 @@ _None._
 
 ## Coverage
 
-- roots: 976
-- definitions read: 2565
-- vanilla definitions reached: 3
-- static modifiers read (added by a state action or the organizations' own script): 353
+- roots: 1191
+- definitions read: 2786
+- vanilla definitions reached: 4
+- static modifiers read (added by a state action or the organizations' own script): 357
 - entities started (a journal entry, a decree, a trait, ...): 0
 - flags: 0
 - reviewed: 0
 
 ## Law groups that act by kind of people
+
+A state action, or the organizations' own script, that changes a law of one of these groups, or adds a modifier type named for one of these laws (its enactment chance or speed), fails; a general enactment modifier added behind a test of which law is being enacted is not caught. An organization may still ask for any of them, in either direction (its Demand, its petition, the government's pledge): a law names no people, and the identity rule is that nothing targets a specific ethnic or religious group (the owner, 2026-12-04). What limits a Demand is relevance: an organization petitions only for laws that bear on the people it speaks for (`ORG_DEMAND_GROUPS`, each type's groups with a reason).
 
 - `lawgroup_bodily_autonomy`: law_clade_citizenship: country_acceptance_no_shared_heritage_trait_add
 - `lawgroup_caste_hegemony`: law_affirmative_action: country_kshatriyas_education_access_mult

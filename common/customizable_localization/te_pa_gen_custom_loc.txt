@@ -5790,6 +5790,10 @@ te_pa_row_camp_mv = {
 		localization_key = movement_yugoslav_national
 	}
 	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 46 }
+		localization_key = movement_technocratic
+	}
+	text = {
 		localization_key = te_pa_mv_unknown
 	}
 }
@@ -5977,6 +5981,10 @@ te_pa_ledger_mv = {
 	text = {
 		trigger = { var:te_pa_l_mv ?= 45 }
 		localization_key = movement_yugoslav_national
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 46 }
+		localization_key = movement_technocratic
 	}
 	text = {
 		localization_key = te_pa_mv_unknown
@@ -6168,6 +6176,10 @@ te_pa_pt_mv_name = {
 		localization_key = movement_yugoslav_national
 	}
 	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 46 }
+		localization_key = movement_technocratic
+	}
+	text = {
 		localization_key = te_pa_mv_unknown
 	}
 }
@@ -6355,6 +6367,10 @@ te_pa_pv_mv_name = {
 	text = {
 		trigger = { var:te_pa_pv_mv ?= 45 }
 		localization_key = movement_yugoslav_national
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 46 }
+		localization_key = movement_technocratic
 	}
 	text = {
 		localization_key = te_pa_mv_unknown
@@ -9062,6 +9078,214 @@ te_pa_od_law_c = {
 		localization_key = law_public_schools
 	}
 	text = {
+		trigger = { var:te_pa_l_olaw ?= 121 }
+		localization_key = law_state_led_language_reform
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 122 }
+		localization_key = law_civic_monolingualism
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 123 }
+		localization_key = law_multilingual_federalism
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 124 }
+		localization_key = law_ubiquitous_translation
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 125 }
+		localization_key = law_minority_rights_affirmative_action
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 126 }
+		localization_key = law_open_source_genetics
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 127 }
+		localization_key = law_state_eugenics_program
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 128 }
+		localization_key = law_minority_rights_protection
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 129 }
+		localization_key = law_state_atheism
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 130 }
+		localization_key = law_morphological_freedom
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 131 }
+		localization_key = law_clade_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 132 }
+		localization_key = law_multicultural
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 133 }
+		localization_key = law_cultural_exclusion
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 134 }
+		localization_key = law_prescribed_form
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 135 }
+		localization_key = law_linguistic_purity
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 136 }
+		localization_key = law_unitary_state
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 137 }
+		localization_key = law_minority_rights_violent_hostility
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 138 }
+		localization_key = law_ethnostate
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 139 }
+		localization_key = law_minority_rights_ghettoization
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 140 }
+		localization_key = law_national_supremacy
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 141 }
+		localization_key = law_racial_segregation
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 142 }
+		localization_key = law_state_religion
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 143 }
+		localization_key = law_subjecthood
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 144 }
+		localization_key = law_minority_rights_discrimination
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 145 }
+		localization_key = law_active_persecution
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 146 }
+		localization_key = law_minority_rights_cultural_assimilation
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 147 }
+		localization_key = law_legal_limbo
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 148 }
+		localization_key = law_slave_trade
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 149 }
+		localization_key = law_debt_slavery
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 150 }
+		localization_key = law_legacy_slavery
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 151 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 152 }
+		localization_key = law_colonial_slavery
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 153 }
+		localization_key = law_strict_edo_system
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 154 }
+		localization_key = law_lax_edo_system
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 155 }
+		localization_key = law_minority_rights_indifference
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 156 }
+		localization_key = law_slavery_banned
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 157 }
+		localization_key = law_devolution
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 158 }
+		localization_key = law_hindu_caste_enforced
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 159 }
+		localization_key = law_feudal_contracts
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 160 }
+		localization_key = law_hindu_caste_codified
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 161 }
+		localization_key = law_total_separation
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 162 }
+		localization_key = law_no_womens_rights
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 163 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 164 }
+		localization_key = law_post-scarcity
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 165 }
+		localization_key = law_old_age_pension
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 166 }
+		localization_key = law_proportional_taxation
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 167 }
+		localization_key = law_public_health_insurance
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 168 }
+		localization_key = law_regulatory_bodies
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 169 }
+		localization_key = law_universal_basic_income
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 170 }
+		localization_key = law_wage_subsidies
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 171 }
+		localization_key = law_ministry_of_refugee_affairs
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 172 }
+		localization_key = law_official_nationality
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -9549,6 +9773,214 @@ te_pa_od_law_rpt = {
 	text = {
 		trigger = { var:te_pa_r_opt_law ?= 120 }
 		localization_key = law_public_schools
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 121 }
+		localization_key = law_state_led_language_reform
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 122 }
+		localization_key = law_civic_monolingualism
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 123 }
+		localization_key = law_multilingual_federalism
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 124 }
+		localization_key = law_ubiquitous_translation
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 125 }
+		localization_key = law_minority_rights_affirmative_action
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 126 }
+		localization_key = law_open_source_genetics
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 127 }
+		localization_key = law_state_eugenics_program
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 128 }
+		localization_key = law_minority_rights_protection
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 129 }
+		localization_key = law_state_atheism
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 130 }
+		localization_key = law_morphological_freedom
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 131 }
+		localization_key = law_clade_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 132 }
+		localization_key = law_multicultural
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 133 }
+		localization_key = law_cultural_exclusion
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 134 }
+		localization_key = law_prescribed_form
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 135 }
+		localization_key = law_linguistic_purity
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 136 }
+		localization_key = law_unitary_state
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 137 }
+		localization_key = law_minority_rights_violent_hostility
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 138 }
+		localization_key = law_ethnostate
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 139 }
+		localization_key = law_minority_rights_ghettoization
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 140 }
+		localization_key = law_national_supremacy
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 141 }
+		localization_key = law_racial_segregation
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 142 }
+		localization_key = law_state_religion
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 143 }
+		localization_key = law_subjecthood
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 144 }
+		localization_key = law_minority_rights_discrimination
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 145 }
+		localization_key = law_active_persecution
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 146 }
+		localization_key = law_minority_rights_cultural_assimilation
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 147 }
+		localization_key = law_legal_limbo
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 148 }
+		localization_key = law_slave_trade
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 149 }
+		localization_key = law_debt_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 150 }
+		localization_key = law_legacy_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 151 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 152 }
+		localization_key = law_colonial_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 153 }
+		localization_key = law_strict_edo_system
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 154 }
+		localization_key = law_lax_edo_system
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 155 }
+		localization_key = law_minority_rights_indifference
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 156 }
+		localization_key = law_slavery_banned
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 157 }
+		localization_key = law_devolution
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 158 }
+		localization_key = law_hindu_caste_enforced
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 159 }
+		localization_key = law_feudal_contracts
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 160 }
+		localization_key = law_hindu_caste_codified
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 161 }
+		localization_key = law_total_separation
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 162 }
+		localization_key = law_no_womens_rights
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 163 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 164 }
+		localization_key = law_post-scarcity
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 165 }
+		localization_key = law_old_age_pension
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 166 }
+		localization_key = law_proportional_taxation
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 167 }
+		localization_key = law_public_health_insurance
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 168 }
+		localization_key = law_regulatory_bodies
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 169 }
+		localization_key = law_universal_basic_income
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 170 }
+		localization_key = law_wage_subsidies
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 171 }
+		localization_key = law_ministry_of_refugee_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 172 }
+		localization_key = law_official_nationality
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -10040,6 +10472,214 @@ te_pa_od_law_rpl = {
 		localization_key = law_public_schools
 	}
 	text = {
+		trigger = { var:te_pa_r_opl_law ?= 121 }
+		localization_key = law_state_led_language_reform
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 122 }
+		localization_key = law_civic_monolingualism
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 123 }
+		localization_key = law_multilingual_federalism
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 124 }
+		localization_key = law_ubiquitous_translation
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 125 }
+		localization_key = law_minority_rights_affirmative_action
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 126 }
+		localization_key = law_open_source_genetics
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 127 }
+		localization_key = law_state_eugenics_program
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 128 }
+		localization_key = law_minority_rights_protection
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 129 }
+		localization_key = law_state_atheism
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 130 }
+		localization_key = law_morphological_freedom
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 131 }
+		localization_key = law_clade_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 132 }
+		localization_key = law_multicultural
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 133 }
+		localization_key = law_cultural_exclusion
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 134 }
+		localization_key = law_prescribed_form
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 135 }
+		localization_key = law_linguistic_purity
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 136 }
+		localization_key = law_unitary_state
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 137 }
+		localization_key = law_minority_rights_violent_hostility
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 138 }
+		localization_key = law_ethnostate
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 139 }
+		localization_key = law_minority_rights_ghettoization
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 140 }
+		localization_key = law_national_supremacy
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 141 }
+		localization_key = law_racial_segregation
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 142 }
+		localization_key = law_state_religion
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 143 }
+		localization_key = law_subjecthood
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 144 }
+		localization_key = law_minority_rights_discrimination
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 145 }
+		localization_key = law_active_persecution
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 146 }
+		localization_key = law_minority_rights_cultural_assimilation
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 147 }
+		localization_key = law_legal_limbo
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 148 }
+		localization_key = law_slave_trade
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 149 }
+		localization_key = law_debt_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 150 }
+		localization_key = law_legacy_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 151 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 152 }
+		localization_key = law_colonial_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 153 }
+		localization_key = law_strict_edo_system
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 154 }
+		localization_key = law_lax_edo_system
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 155 }
+		localization_key = law_minority_rights_indifference
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 156 }
+		localization_key = law_slavery_banned
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 157 }
+		localization_key = law_devolution
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 158 }
+		localization_key = law_hindu_caste_enforced
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 159 }
+		localization_key = law_feudal_contracts
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 160 }
+		localization_key = law_hindu_caste_codified
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 161 }
+		localization_key = law_total_separation
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 162 }
+		localization_key = law_no_womens_rights
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 163 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 164 }
+		localization_key = law_post-scarcity
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 165 }
+		localization_key = law_old_age_pension
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 166 }
+		localization_key = law_proportional_taxation
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 167 }
+		localization_key = law_public_health_insurance
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 168 }
+		localization_key = law_regulatory_bodies
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 169 }
+		localization_key = law_universal_basic_income
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 170 }
+		localization_key = law_wage_subsidies
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 171 }
+		localization_key = law_ministry_of_refugee_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 172 }
+		localization_key = law_official_nationality
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -10529,6 +11169,214 @@ te_pa_od_law_rdm = {
 		localization_key = law_public_schools
 	}
 	text = {
+		trigger = { var:te_pa_r_odemand ?= 121 }
+		localization_key = law_state_led_language_reform
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 122 }
+		localization_key = law_civic_monolingualism
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 123 }
+		localization_key = law_multilingual_federalism
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 124 }
+		localization_key = law_ubiquitous_translation
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 125 }
+		localization_key = law_minority_rights_affirmative_action
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 126 }
+		localization_key = law_open_source_genetics
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 127 }
+		localization_key = law_state_eugenics_program
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 128 }
+		localization_key = law_minority_rights_protection
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 129 }
+		localization_key = law_state_atheism
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 130 }
+		localization_key = law_morphological_freedom
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 131 }
+		localization_key = law_clade_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 132 }
+		localization_key = law_multicultural
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 133 }
+		localization_key = law_cultural_exclusion
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 134 }
+		localization_key = law_prescribed_form
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 135 }
+		localization_key = law_linguistic_purity
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 136 }
+		localization_key = law_unitary_state
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 137 }
+		localization_key = law_minority_rights_violent_hostility
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 138 }
+		localization_key = law_ethnostate
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 139 }
+		localization_key = law_minority_rights_ghettoization
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 140 }
+		localization_key = law_national_supremacy
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 141 }
+		localization_key = law_racial_segregation
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 142 }
+		localization_key = law_state_religion
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 143 }
+		localization_key = law_subjecthood
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 144 }
+		localization_key = law_minority_rights_discrimination
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 145 }
+		localization_key = law_active_persecution
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 146 }
+		localization_key = law_minority_rights_cultural_assimilation
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 147 }
+		localization_key = law_legal_limbo
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 148 }
+		localization_key = law_slave_trade
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 149 }
+		localization_key = law_debt_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 150 }
+		localization_key = law_legacy_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 151 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 152 }
+		localization_key = law_colonial_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 153 }
+		localization_key = law_strict_edo_system
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 154 }
+		localization_key = law_lax_edo_system
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 155 }
+		localization_key = law_minority_rights_indifference
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 156 }
+		localization_key = law_slavery_banned
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 157 }
+		localization_key = law_devolution
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 158 }
+		localization_key = law_hindu_caste_enforced
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 159 }
+		localization_key = law_feudal_contracts
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 160 }
+		localization_key = law_hindu_caste_codified
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 161 }
+		localization_key = law_total_separation
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 162 }
+		localization_key = law_no_womens_rights
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 163 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 164 }
+		localization_key = law_post-scarcity
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 165 }
+		localization_key = law_old_age_pension
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 166 }
+		localization_key = law_proportional_taxation
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 167 }
+		localization_key = law_public_health_insurance
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 168 }
+		localization_key = law_regulatory_bodies
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 169 }
+		localization_key = law_universal_basic_income
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 170 }
+		localization_key = law_wage_subsidies
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 171 }
+		localization_key = law_ministry_of_refugee_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 172 }
+		localization_key = law_official_nationality
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -11016,6 +11864,214 @@ te_pa_od_law_cn = {
 	text = {
 		trigger = { var:te_pa_od_stage ?= 120 }
 		localization_key = law_public_schools
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 121 }
+		localization_key = law_state_led_language_reform
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 122 }
+		localization_key = law_civic_monolingualism
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 123 }
+		localization_key = law_multilingual_federalism
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 124 }
+		localization_key = law_ubiquitous_translation
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 125 }
+		localization_key = law_minority_rights_affirmative_action
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 126 }
+		localization_key = law_open_source_genetics
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 127 }
+		localization_key = law_state_eugenics_program
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 128 }
+		localization_key = law_minority_rights_protection
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 129 }
+		localization_key = law_state_atheism
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 130 }
+		localization_key = law_morphological_freedom
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 131 }
+		localization_key = law_clade_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 132 }
+		localization_key = law_multicultural
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 133 }
+		localization_key = law_cultural_exclusion
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 134 }
+		localization_key = law_prescribed_form
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 135 }
+		localization_key = law_linguistic_purity
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 136 }
+		localization_key = law_unitary_state
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 137 }
+		localization_key = law_minority_rights_violent_hostility
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 138 }
+		localization_key = law_ethnostate
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 139 }
+		localization_key = law_minority_rights_ghettoization
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 140 }
+		localization_key = law_national_supremacy
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 141 }
+		localization_key = law_racial_segregation
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 142 }
+		localization_key = law_state_religion
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 143 }
+		localization_key = law_subjecthood
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 144 }
+		localization_key = law_minority_rights_discrimination
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 145 }
+		localization_key = law_active_persecution
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 146 }
+		localization_key = law_minority_rights_cultural_assimilation
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 147 }
+		localization_key = law_legal_limbo
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 148 }
+		localization_key = law_slave_trade
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 149 }
+		localization_key = law_debt_slavery
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 150 }
+		localization_key = law_legacy_slavery
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 151 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 152 }
+		localization_key = law_colonial_slavery
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 153 }
+		localization_key = law_strict_edo_system
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 154 }
+		localization_key = law_lax_edo_system
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 155 }
+		localization_key = law_minority_rights_indifference
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 156 }
+		localization_key = law_slavery_banned
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 157 }
+		localization_key = law_devolution
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 158 }
+		localization_key = law_hindu_caste_enforced
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 159 }
+		localization_key = law_feudal_contracts
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 160 }
+		localization_key = law_hindu_caste_codified
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 161 }
+		localization_key = law_total_separation
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 162 }
+		localization_key = law_no_womens_rights
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 163 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 164 }
+		localization_key = law_post-scarcity
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 165 }
+		localization_key = law_old_age_pension
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 166 }
+		localization_key = law_proportional_taxation
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 167 }
+		localization_key = law_public_health_insurance
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 168 }
+		localization_key = law_regulatory_bodies
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 169 }
+		localization_key = law_universal_basic_income
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 170 }
+		localization_key = law_wage_subsidies
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 171 }
+		localization_key = law_ministry_of_refugee_affairs
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 172 }
+		localization_key = law_official_nationality
 	}
 	text = {
 		localization_key = te_pa_od_law_none

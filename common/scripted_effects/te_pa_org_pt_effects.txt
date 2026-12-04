@@ -15,7 +15,8 @@
 # the firms' (te_pa_monthly), and one that beats the firms' best drops the firm's candidacy.
 #
 # On the organization (ORG_RECORD_A2B, private_actors_config.py):
-#   te_pa_org_demand      its Demand's number in ORG_DEMAND_LAWS (te_pa_gen_od_law_n), written at each turn
+#   te_pa_org_demand      its Demand's number in ORG_DEMAND_LAWS (te_pa_gen_od_law_n), written at each turn where it
+#                         counts (open, its type not barred: te_pa_gen_od_barred, the review of 2026-12-04)
 #   te_pa_org_pt_ask      its petition's ask while one is under way or awaits its answer (1 the Demand, 2
 #                         recognition, 3 terms); te_pa_org_pt_law the Demand's number it names
 #   te_pa_org_pt_again    the month it may petition again after a refusal or a stand-aside (five years)
@@ -329,9 +330,20 @@ te_pa_org_pt_grant = {
 	}
 	else_if = {
 		limit = { var:te_pa_org_pt_ask ?= 3 }
-		custom_tooltip = {
-			text = te_pa_org_pt_grant_terms_tt
-			te_pa_org_terms_settle = yes
+		# the text names the law the settlement pledges (te_pa_org_tk_set: its Demand, open and not being enacted), as
+		# the talks' event does, or says there is none (the review of 2026-12-04)
+		if = {
+			limit = { te_pa_org_talks_ask_demand > 0 }
+			custom_tooltip = {
+				text = te_pa_org_pt_grant_terms_tt
+				te_pa_org_terms_settle = yes
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = te_pa_org_pt_grant_terms_nolaw_tt
+				te_pa_org_terms_settle = yes
+			}
 		}
 	}
 	hidden_effect = { te_pa_org_pt_answered = { VERB = 397 } }

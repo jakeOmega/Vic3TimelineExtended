@@ -14,7 +14,9 @@ found (PR #2249); it passes a fixture of each allowed form (a read in a trigger,
 the engine's own scopes, a verb's selection by acceptance, a state action's general form, the lines at their bounds)
 and of each form the over-firing battery of 2026-12-02 found it wrongly flagged; the reviewed list (OWNER_ALLOWED, the
 owner's word of 2026-12-02) lets only a whole, live entry through; the repository passes; and its registry entry takes
-no comment and fails CI.
+no comment and fails CI. Since the owner's note of 2026-12-04 (DemandRuleTest): an organization's Demand, petition and
+pledge for a law of any group pass, the groups that act by kind of people included, and a law changed by script or a
+people selected for harm beside them still fail.
 
 Run: .venv/bin/python -m pytest test_pa_identity_audit.py -q
 """
@@ -1161,6 +1163,241 @@ class FlightTextTest(unittest.TestCase):
     def test_read_back_by_script_fails(self):
         self.assertEqual(flags_of(self.files(FLIGHT_TEXT % "te_pa_c_deed_dest" + FLIGHT_TEXT_READ)),
                          {("te_pa_orgv_ft_read", "c_people")})
+
+
+# The owner, 2026-12-04, on the identity rule: "the rule I had ... was that you cannot deliberately target a specific
+# ethnic or religious group - i.e. you cannot enact a 'expel the Jews' decision or destroy Mecca or the like. Having
+# fascists unable to oppose minority protections is nonsensical at best and whitewashing at worst." A law names no
+# people, so an organization may ask for one of any group, in either direction. DEMAND_ASKS: a Demand read from the
+# movement's most desired law (Multicultural, Ethnostate, State Religion), its petition's tests, a foe chosen by its
+# stance on Minority Protection, the grant's pledge, the AI's answer by the governing groups' stance on Total
+# Separation, and the pledge kept: none is a flag. DEMAND_ATTACKS: what stays caught beside them, a law changed by a
+# state action or by the organization itself, a Demand or a law chosen by a named people, a refusal that punishes the
+# organization's people, and a push on a law's enactment chance from a state action (a modifier type named for the law)
+# or an act on its people from the organization. The review of 2026-12-04's forms beside them: the government's answer
+# to a petition (te_pa_org_pt_grant, _refuse, _ai_lean: state actions, STATE_NAMES) reading the petitioners' people, a
+# law enacted through a saved scope, a generated helper, an event's option or a plain helper, a law named from a
+# parameter (filled by a call, or by none) or one no file defines, and a pledge kept with loyalists of its own people.
+# The mod's laws ride along, so its minority rights group is known as in the repository.
+_MOD_LAWS = {"common/laws/extra_laws.txt": (ROOT / "common" / "laws" / "extra_laws.txt").read_text(encoding="utf-8-sig")}
+DEMAND_ASKS = {
+    **_MOD_LAWS,
+    # a law named from a parameter is read with the call's argument: a general law passes (the review of 2026-12-04;
+    # the same helper filled with Ethnostate is DEMAND_ATTACKS' dm_param_enact)
+    "common/scripted_effects/dm_ok_param_effects.txt": """
+dm_param_general = { owner = { start_enactment = law_type:$LAW$ } }
+te_pa_osa_dm_general = { dm_param_general = { LAW = law_universal_suffrage } }
+""",
+    "common/scripted_effects/dm_ok_effects.txt": """
+te_pa_orgv_dm_demand = {
+	if = {
+		limit = { most_desired_law ?= { this = law_type:law_multicultural } }
+		set_variable = { name = te_pa_org_demand value = 1 }
+	}
+	else_if = {
+		limit = { most_desired_law ?= { this = law_type:law_ethnostate } }
+		set_variable = { name = te_pa_org_demand value = 2 }
+	}
+	else_if = {
+		limit = { most_desired_law ?= { this = law_type:law_state_religion } }
+		set_variable = { name = te_pa_org_demand value = 3 }
+	}
+}
+te_pa_orgv_dm_petition = {
+	if = {
+		limit = {
+			var:te_pa_org_demand ?= 2
+			owner = {
+				NOT = { has_law = law_type:law_ethnostate }
+				any_law = { type = law_type:law_ethnostate law_is_available = yes }
+				NOT = { is_enacting_law = law_type:law_ethnostate }
+			}
+		}
+		set_variable = { name = te_pa_org_pt_law value = var:te_pa_org_demand }
+	}
+}
+te_pa_orgv_dm_foe = {
+	owner = {
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				law_stance = { law = law_type:law_minority_rights_protection value < neutral }
+			}
+			save_scope_as = te_pa_dm_foe
+		}
+	}
+}
+te_pa_osa_dm_grant = {
+	set_variable = { name = te_pa_org_pl_law value = var:te_pa_org_demand }
+}
+te_pa_osa_dm_ai = {
+	if = {
+		limit = {
+			owner = {
+				any_interest_group = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_total_separation value > neutral }
+				}
+				NOT = { any_interest_group = { is_in_government = yes law_stance = { law = law_type:law_total_separation value < neutral } } }
+			}
+		}
+		set_variable = { name = te_pa_org_pt_ok value = 1 }
+	}
+}
+te_pa_osa_dm_kept = {
+	if = {
+		limit = { var:te_pa_org_pl_law ?= 2 owner = { has_law = law_type:law_ethnostate } }
+		set_variable = { name = te_pa_org_pl_kept value = 1 }
+	}
+}
+""",
+}
+DEMAND_ATTACKS = {
+    **_MOD_LAWS,
+    "common/scripted_effects/dm_bad_effects.txt": """
+te_pa_osa_dm_enact = { owner = { start_enactment = law_type:law_minority_rights_violent_hostility } }
+te_pa_orgv_dm_enact = { owner = { activate_law = law_type:law_ethnostate } }
+te_pa_orgv_dm_named = {
+	if = {
+		limit = { scope:te_pa_orgv_mv.culture = cu:polish }
+		set_variable = { name = te_pa_org_demand value = 3 }
+	}
+}
+te_pa_osa_dm_refuse = { owner = { every_scope_state = { add_radicals_in_state = { value = 0.1 culture = scope:te_pa_org_mv.culture } } } }
+te_pa_osa_dm_faith = {
+	if = {
+		limit = { scope:te_pa_org_mv.religion = rel:sunni }
+		owner = { start_enactment = law_type:law_state_religion }
+	}
+}
+te_pa_osa_dm_push = { owner = { add_modifier = { name = te_pa_dm_push months = 12 } } }
+te_pa_orgv_dm_kept_people = { owner = { add_culture_acceptance_modifier = { culture = scope:te_pa_orgv_mv.culture name = te_pa_dm_push months = 12 } } }
+""",
+    "common/static_modifiers/dm_modifiers.txt": """
+te_pa_dm_push = { icon = gfx/x.dds country_enactment_success_chance_law_ethnostate_add = 0.1 }
+te_pa_dm_garrison = { icon = gfx/x.dds state_mobilization_cost_mult = 0.1 }
+""",
+    "common/scripted_effects/dm_review_effects.txt": """
+te_pa_org_pt_refuse = {
+	owner = { every_scope_state = { add_radicals_in_state = { value = 0.1 culture = scope:te_pa_org_mv.culture } } }
+	owner = { every_scope_state = { limit = { state_region = { is_homeland = scope:te_pa_org_mv.culture } } add_modifier = { name = te_pa_dm_garrison months = 12 } } }
+}
+te_pa_org_pt_grant = {
+	te_pa_gen_od_dm_enact = { VAR = te_pa_org_pt_law }
+}
+te_pa_gen_od_dm_enact = {
+	if = { limit = { var:$VAR$ ?= 1 } owner = { start_enactment = law_type:law_multicultural } }
+	else_if = { limit = { var:$VAR$ ?= 2 } owner = { start_enactment = law_type:law_ethnostate } }
+}
+te_pa_orgv_dm_scope_law = {
+	most_desired_law ?= { save_scope_as = te_pa_dm_law }
+	owner = { activate_law = scope:te_pa_dm_law }
+}
+dm_plain_enact = { owner = { activate_law = law_type:law_state_religion } }
+te_pa_orgv_dm_calls_plain = { dm_plain_enact = yes }
+dm_param_enact = { owner = { start_enactment = law_type:$LAW$ } }
+te_pa_osa_dm_param = { dm_param_enact = { LAW = law_ethnostate } }
+dm_param_kind = { owner = { start_enactment = law_type:law_minority_rights_$KIND$ } }
+te_pa_osa_dm_param_kind = { dm_param_kind = { KIND = violent_hostility } }
+te_pa_osa_dm_unfilled = { owner = { start_enactment = law_type:law_minority_rights_$KIND$ } }
+te_pa_osa_dm_unknown = { owner = { start_enactment = law_type:law_not_a_real_law } }
+te_pa_orgv_dm_kept = { owner = { add_loyalists = { value = 0.1 culture = scope:te_pa_orgv_mv.culture } } }
+""",
+    "common/script_values/dm_review_values.txt": """
+te_pa_org_pt_ai_lean = {
+	value = 0
+	if = {
+		limit = { owner = { cultural_acceptance_base = { target = scope:te_pa_org_mv.culture value < 40 } } }
+		add = -2
+	}
+	if = {
+		limit = { NOT = { scope:te_pa_org_mv.religion = owner.religion } }
+		add = -2
+	}
+}
+""",
+    "events/dm_review_events.txt": """
+namespace = te_pa_org
+te_pa_org.990 = {
+	type = country_event
+	hidden = yes
+	option = {
+		name = te_pa_org.990.a
+		start_enactment = law_type:law_minority_rights_violent_hostility
+	}
+}
+""",
+}
+EXPECTED_DEMAND_ATTACKS = {
+    ("te_pa_osa_dm_enact", "b_law"),          # a state action enacts the mod's Violent Hostility itself
+    ("te_pa_orgv_dm_enact", "c_law"),         # an organization puts Ethnostate in force itself
+    ("te_pa_orgv_dm_named", "a_literal"),     # a Demand chosen for one named people
+    ("te_pa_orgv_dm_named", "c_people"),
+    ("te_pa_osa_dm_refuse", "b_arg"),         # a refusal that radicalizes the organization's people
+    ("te_pa_osa_dm_faith", "a_literal"),      # a state religion enacted against one named faith's organization
+    ("te_pa_osa_dm_faith", "b_arg"),
+    ("te_pa_osa_dm_faith", "b_law"),
+    ("te_pa_osa_dm_push", "b_modifier"),      # a state action's push on Ethnostate's enactment chance
+    ("te_pa_orgv_dm_kept_people", "c_modifier"),  # an act on the organization's own people's acceptance
+    # the review of 2026-12-04's forms
+    ("te_pa_org_pt_refuse", "b_arg"),         # the government's refusal radicalizes, then garrisons, its people
+    ("te_pa_org_pt_ai_lean", "b_arg"),        # the AI's answer reads the petitioners' acceptance and faith
+    ("te_pa_gen_od_dm_enact", "b_law"),       # the grant enacts the pledged law through a generated helper
+    ("te_pa_orgv_dm_scope_law", "c_law"),     # a verb enacts its most desired law through a saved scope
+    ("dm_plain_enact", "c_law"),              # a verb's plain helper puts State Religion in force
+    ("te_pa_org.990", "b_law"),               # an event of the organizations' whose option enacts the law
+    ("dm_param_enact", "b_law"),              # a law named by a call's argument (`$LAW$`)
+    ("dm_param_kind", "b_law"),               # a law built from one (`law_minority_rights_$KIND$`)
+    ("te_pa_osa_dm_unfilled", "b_law"),       # built from a parameter no call fills: unreadable, closed
+    ("te_pa_osa_dm_unknown", "b_law"),        # a law no file defines: unreadable, closed
+    ("te_pa_orgv_dm_kept", "c_arg"),          # a pledge kept with loyalists of the organization's own people
+}
+# Not caught, as the docstring says: a general enactment modifier gated on which law is being enacted (only a modifier
+# type named for a law of these groups is read as a push on it). Pinned so the documented gap stays the true one.
+DEMAND_GAP = {
+    **_MOD_LAWS,
+    "common/scripted_effects/dm_gap_effects.txt": """
+te_pa_osa_dm_general_push = {
+	if = {
+		limit = { owner = { is_enacting_law = law_type:law_ethnostate } }
+		owner = { add_modifier = { name = te_pa_dm_general months = 12 } }
+	}
+}
+""",
+    "common/static_modifiers/dm_gap_modifiers.txt": """
+te_pa_dm_general = { icon = gfx/x.dds country_law_enactment_success_add = 0.1 }
+""",
+}
+
+
+class DemandRuleTest(unittest.TestCase):
+    """The owner's rule of 2026-12-04: a law names no people, so asking for one of any group is not a flag; what selects
+    a people for harm, and a law changed by script, still are."""
+
+    def test_a_demand_for_a_law_of_any_group_passes(self):
+        self.assertEqual(flags_of(DEMAND_ASKS), set())
+
+    def test_what_stays_caught_beside_it(self):
+        self.assertEqual(flags_of(DEMAND_ATTACKS), EXPECTED_DEMAND_ATTACKS)
+
+    def test_the_documented_gap(self):
+        # a general enactment push gated on the law being enacted passes; the docstring, the registry and the report
+        # say only a modifier type named for such a law is caught
+        self.assertEqual(flags_of(DEMAND_GAP), set())
+        for text in (audit_mod.__doc__, next(a for a in audit_registry.AUDITS if a.name == "pa_identity_audit").catches):
+            with self.subTest(where=text[:40]):
+                self.assertIn("a modifier type named for one of these laws", " ".join(text.split()))
+
+    def test_the_rule_is_stated_with_the_owners_words(self):
+        entry = next(a for a in audit_registry.AUDITS if a.name == "pa_identity_audit")
+        for text in (audit_mod.__doc__, entry.catches):
+            with self.subTest(where=text[:40]):
+                self.assertIn("an organization may ask for a law of any group", " ".join(text.split()).lower())
+        self.assertIn("you cannot deliberately target a specific ethnic or religious group",
+                      " ".join(audit_mod.__doc__.split()))
+        # the committed report (written at each reload) says it under the law groups' list
+        report = (ROOT / "docs" / "engine" / "pa_identity_report.md").read_text(encoding="utf-8")
+        self.assertIn("An organization may still ask for any of them", report.split("## Law groups that act by kind")[1])
 
 
 class RepositoryTest(unittest.TestCase):

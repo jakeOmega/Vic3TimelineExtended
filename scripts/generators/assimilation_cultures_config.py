@@ -20,9 +20,11 @@ Every other field is derived. A hybrid takes its name lists, religion and graphi
 ``names_from`` (the language's largest culture by 1836 population, or for a merge language the merge's
 result) and its ethnicities from its group's ``looks_from`` (the group's largest 1836 culture with one plain
 ethnicity). Graphics follow the host's language since 2026-12-04 (owner: hybrids should dress like the culture
-they assimilated into); in vanilla 1.15 that key picks the map's unit models and route vehicles, while a
-portrait's clothes follow the culture's heritage group (docs/systems/mod_systems/assimilation_cultures.md). Its name is spliced from vanilla's names for the language and the group, or the
-row's ``word`` where vanilla's is a linguist's ("Oghuz European" reads "Turkic European").
+they assimilated into); in vanilla 1.15 that key picks the map's unit models and route vehicles. A portrait's
+clothes follow vanilla's clothes triggers, which ``assimilation_cultures_dress.py`` restates so a hybrid answers
+them as its ``names_from`` (docs/systems/mod_systems/assimilation_cultures.md § Dress). Its name is spliced from
+vanilla's names for the language and the group, or the row's ``word`` where vanilla's is a linguist's ("Oghuz
+European" reads "Turkic European").
 
 The hybrids' heritage is one diaspora trait for each group, minted in vanilla's group
 (``heritage_hc_east_asian`` in ``heritage_group_east_asian``), except that the African hybrids take vanilla's
@@ -191,6 +193,16 @@ def _trait_groups(cultures: dict, plan) -> dict[str, str]:
         for trait in entry.traits:
             groups[trait.key] = trait.group
     return groups
+
+
+def culture_bodies(cultures: dict, plan) -> dict:
+    """Every culture's fields by id, vanilla's and each merge result's (for the dress rewrite)."""
+    return _bodies(cultures, plan)
+
+
+def culture_trait_groups(cultures: dict, plan) -> dict[str, str]:
+    """trait key -> trait group, vanilla's and the merges' (for the dress rewrite)."""
+    return _trait_groups(cultures, plan)
 
 
 def _language_of(body) -> str | None:

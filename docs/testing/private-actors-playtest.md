@@ -69,7 +69,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `firm_share` | after 20 firms' turns whose sector has two levels or more at home | some read a share above 0 and below 1 (`between`): the `company_owned_levels` ladder and the sector's levels both read | `zero` = all: the ladder matched nothing; `full` = all: `te_pa_g_sector_levels` reads too low | zero: a ladder of `company_employed_levels`; full: sum `b:<type>.level` over the owner's states for the sector |
 | `firm_executive` (probe 7) | after the first 20 firms' turns | every firm had an executive (`executive` = `firms`), each held exactly one character ideology, and some held a personality trait | `executive` below `firms`: some company has none; `with_trait` 0: `has_trait` doesn't reach through `company.executive`; `one_ideology` below `executive`: `has_ideology` doesn't | none needed for a missing executive (its temperament is neutral, built); no traits: drop `TRAIT_TEMPERAMENT` and read the ideology alone; no ideology: drop `IDEOLOGY_TEMPERAMENT` |
 | `firm_hq` (second pass § 6.4) | after 20 turns of firms whose type is known and whose sector has levels at home | some firm's own headquarters was found (`found` above 0): `is_building_type = building_<type key>` finds the company's headquarters building in the state the last turn found it in or in its home country (read in game on 1.15.2 for Kouppas), recorded as `te_pa_hq_state`. `hq_is_seat` counts the firms whose headquarters stands in their seat (the home state with most levels of their types, which stays the seat either way), `capital` those seated at the capital for want of one | `found=0`: `te_pa_gen_hq_find` found no headquarters (read `error.log` for "Invalid building type") | what the readings fall back on already: owned levels from the levels ladder, no headquarters' state shown; the seat does not depend on it |
-| `power_parts` (second pass §§ 6.2, 7) | after the turns of 20 firms whose headquarters was found and whose main output is not a local good | some headquarters owns levels of its types (`own_read` above 0, `num_building_assets_of_type`), none owns more than its market holds of them (`over_market=0`, the `every_country` market test), and some relative export advantage read (`adv_read` above 0); the first firm's own and market levels, Reach's three parts and its raw advantage follow, to judge the span −0.3 to 0 by | `own_read=0`: the asset count reads nothing; `over_market` above 0: the market's levels read low; `adv_read=0`: the state goods read nothing | own levels: the levels ladder; market levels: the home country's (`te_pa_g_sector_levels`); the advantage: drop the trade advantage from Reach (spec § 7 fact 1) |
+| `power_parts` (second pass §§ 6.2, 7; re-armed 2026-12-04 for P1 of the 2026-12-03 play-test notes, Hold by type, its counter `te_pa_sc_pw2_n` so a save part-way through the first sample starts afresh) | after the turns of 20 firms whose headquarters was found and whose main output is not a local good | some headquarters owns levels of its types (`own_read` above 0, `num_building_assets_of_type`), no firm's levels that Hold counts pass its market's (`held_over=0`: each type's count in the market held to the market's and shared out), the country's sum of its firms' counts read back from a firm (`sum_low=0`: `owner.var:` reads; the reading starts at −1), every type shared out fell (`share_flat=0`: the share-out's arithmetic), and some relative export advantage read (`adv_read` above 0); `over_market` (the types whose count in the market passed the market's levels of them, held to them) and `shared` (the types shared out with the country's other firms) are for the record; the first firm's own, held and market levels, Reach's three parts and its raw advantage follow, to judge the advantage's span, now −0.10 to +0.30 (`te_pa_reach_adv_lo`, `_hi`), by | `own_read=0`: the asset count reads nothing; `held_over` above 0: a count held to the market came out above it; `sum_low` above 0: a firm did not read its country's sum; `share_flat` above 0: a count shared out did not fall; `adv_read=0`: the state goods read nothing | own levels: the levels ladder; held over or share flat: hold the ratio to 1 (`te_pa_hold_own_ratio`'s max), no share-out; sum low: stage the sum where the firm reads it through `scope:te_pa_home`; the advantage: drop the trade advantage from Reach (spec § 7 fact 1) |
+| `hold_in_market` (issue #2289, 2026-12-04: the count in the market) | after the turns of 20 firms whose headquarters was found, that own levels of their types and whose market holds some | no firm's count in the market passes its worldwide count (`in_over=0`), no type's levels owned by the firm's country's investors (`"levels_owned_by_country"` in each state's building of the type, `b:<type>`) read fewer than its headquarters owns (`inv_short=0`), and some firm's count in the market read above 0 (`in_read` above 0); `outside` (firms whose count in the market fell half a level or more under the worldwide: levels outside the market seen) is for the record, with the first firm's owned, in-market and investors' levels | `in_over` above 0: the split's arithmetic failed; `inv_short` above 0: `levels_owned_by_country` does not count a headquarters' levels as its country's, or `b:` missed the building; `in_read=0`: the investors' read gave nothing | the worldwide count held to the market's levels, the first build of P1 (leave `te_pa_hw` at 0 in `te_pa_gen_hold_read`) |
 | `strength_bought` (second pass § 6.3) | after the first 20 quarters of firms that hold a holding paid in Funds | some firm bought a point or part of one that quarter (`bought` above 0: `while = { count = te_pa_buy_points_quarter }` ran and it held Funds above the reserve; a point dearer than what is left of half the quarter's income is bought in part) and not every one went unpaid; `over` counts the firms with a holding above its ceiling (a save's from the first version), worn down 5 a year; the world factor and the first firm's budget, reserve, Funds and next price follow, to judge the calibration of `te_pa_strength_values.txt`'s header by | `bought=0`: no firm held Funds above its reserve of a year's upkeep, or the count read 0; `unpaid` equal to `quarters`: the upkeep outruns income | lower `te_pa_strength_base_upkeep` (or write the three steps as literals); lower `te_pa_strength_base_upkeep`; rescale both by the run's world factor at 1882 over `te_pa_strength_calib_factor_1882` |
 | `funds_retained` **OK 2026-11-29** (two harness runs on a copy of an 1882 save: a firm kept back £5,742 and the pool fell by £5,742) (second pass § 6.1, spec § 7 fact 6) | at the first quarter in which some firm keeps back £1 or more | the home investment pool, read just before and just after the debit in the same effect, fell by the sum kept back, within £1 (`fell` against `sum`; `before` and `after` follow) | `fell=0`: `add_investment_pool` did not land, or the pool's figure does not move inside the effect that changes it (compare the budget panel's pool a quarter apart before reading it as broken); another `fell`: the hit's cap at the pool or the staged sum is wrong | the debit moves to the firm's turn, once a year, from a yearly tally of what it kept back |
 | `firm_revolution` (probe 8) | armed when revolutionaries win with the rule on and firms on either side (a `START` line); read at the winner's next monthly pulse | the winner holds companies and every one kept its record (`with_record` = `companies`; `kept_turns` counts those that had taken a turn before) | `with_record` below `companies`: records were lost; `companies=0`: the loser's companies did not pass to the winner | lost records: the pulse makes new ones for those companies (built); no companies: nothing to keep, firms start over as the winner founds companies |
@@ -3864,3 +3865,152 @@ body. A save from before this build shows "The ceiling's terms show from the hol
      stage" where its stage shuts the holding, the whole sum taken off. A holding it doesn't hold shows no list.
 598. **Secrets.** A captured regulator the state doesn't know, and an organization's network kept secret, show no
      card and no list. Expose the regulator: its card's hover lists its terms after the next sync.
+
+### The play-test notes of 2026-12-04: laws and institutions on secrets and cartels (items 599 to 607; 2026-12-04)
+
+The owner's note: "Are secrets more likely to come out with good intelligence ministries and/or good freedom of speech
+laws? We should make both yes. Open government or freedom of information should increase it for regulators while
+state secrets should reduce it. Privacy rights should reduce it somewhat. Less strict IP laws should weaken cartels."
+(`private_actors.md` § The Trust, "Laws and institutions on secrets and cartels"). A late-game build serves: a country
+with the Ministry of Intelligence and Security, the Right to Information, Privacy Rights and Intellectual Property laws
+open, and a firm holding a cartel. Every figure is a first guess.
+
+599. **The law tooltips.** Hover Freedom of Information, Open Government and State Secrets in the law panel: each lists
+     "Chance of Exposing a Captured Regulator" at +5, +10 and −10, green for the two rises and red for State Secrets.
+     Moderate Data Privacy and Strong Privacy Rights list "Chance of Exposing Firms’ Secrets" at −2 and −5, red. No IP
+     Protection, Creative Commons and Open Source Innovation list "Cartel Ceiling" at −20, green. Each name's hover gives
+     its description, with no raw key.
+600. **The ministry's panel.** The Ministry of Intelligence and Security's institution panel lists "Chance of Exposing
+     Firms’ Secrets" at +2 a level of investment, and the country's modifier breakdown shows it at 2 times the level
+     (the same engine fact as the self-check `court_cartel_ministry`: an institution's script-only line reaches the
+     country's sum scaled by its level; until that check reads OK, read this one by hand).
+601. **The cartel's ceiling.** Enact No IP Protection with a firm holding a cartel: at the firm's next quarter its
+     cartel card's ceiling is 20 lower than its Market Power. The ceiling's breakdown (item 593) lists "Intellectual
+     Property law: −20" after the Regulated Utilities cap's line, and the lines add up to the ceiling. Under Regulated
+     Utilities the cap's line and this one both show: the law takes its 20 off the capped figure. Under Traditional or
+     Strict IP Protection the line is gone. A cartel above its new ceiling wears down 5 a year toward it.
+602. **The Help page.** The tab's Help, "Holdings", names the Ministry of Intelligence and Security among what finds
+     proof against a cartel, says Moderate Data Privacy and Strong Privacy Rights make a firm's secrets harder to find,
+     and says Freedom of Information and Open Government make a captured regulator likelier to be exposed and State
+     Secrets less likely.
+603. **An organization's chance.** On an organization's page, the Chance of Exposure hover gives "Our laws and
+     institutions give" a figure and names Home Affairs, the Ministry of Intelligence and Security and "Chance of
+     Exposing Organizations’ Secrets"; the figure is the sum of that line in the country's modifier breakdown, and the
+     page's yearly chance moves with it once the organization's next turn reads it.
+
+The owner's second note the same day: the other terms of the two chances "ideally these should be shown (e.g. by new
+script only modifier types)", and of an organization's speech law: "Is a free society, in this sense, harder to
+watch? That seems like a privacy law thing." The figures are the old ladders', moved to the laws and institutions
+(the vanilla ones by INJECT, `te_pa_secrets_law_injections.txt`), but an organization's speech law, which now runs as
+a firm's.
+
+604. **The speech laws.** Hover Outlawed Dissent, Censorship and Protected Speech in the law panel: each lists "Chance
+     of Exposing Firms’ Secrets" and "Chance of Exposing Organizations’ Secrets", both at −6, −3 and +5, beside the
+     laws' vanilla lines and the mod's other ones (the INJECT summed, not replaced: Protected Speech still shows its
+     legislative override and art lines). Right of Assembly lists neither.
+605. **The policing and internal security laws.** No Police, Dedicated Police and Militarized Police list "Chance of
+     Exposing Organizations’ Secrets" at −5, +5 and +10, Local Police none; Secret Police (and Shinsengumi, Third
+     Section, Okhrana, Extraordinary Commission where they show) +15, National Guard +5, Guaranteed Liberties −10, No
+     Home Affairs none. Intrusive Surveillance System lists it at +10 and Strong Privacy Rights at −10.
+606. **The institutions.** The police institution's panel lists "Chance of Exposing Firms’ Secrets" at +1 a level;
+     Home Affairs' lists it at +2 and "Chance of Exposing Organizations’ Secrets" at +3; the Ministry of Intelligence
+     and Security's lists +2 and +3. In the country's modifier breakdown each reads its figure times the level of
+     investment (the engine fact of `court_cartel_ministry`). Under Intrusive Surveillance System, which raises the
+     ministry's impact by 20%, the ministry's two lines may read 20% higher (2.4 and 3.6 a level). The owner, 2026-12-04:
+     "I think it does, but that's fine". Either reading is accepted, so note which one shows; neither is a defect.
+607. **The chance moves with a law.** With a firm holding a secret, enact Protected Speech from Censorship: the
+     breakdown's "Chance of Exposing Firms’ Secrets" rises 8 the day the law passes, and an organization's hover sum
+     rises 8 too (it fell 13 before the owner's note).
+
+### The play-test notes of 2026-12-03: P1, Hold by type, the count in the market and Dominance at the ceiling (items 608 to 614; 2026-12-04)
+
+Hold counts, building type by building type, the levels a firm owns in its market (its owned levels split in and out
+of the market as its country's investors' levels of the type are: issue #2289), held to its market's levels of the
+type, and where the country's firms that run a type own more of it between them than the market holds, each one's
+count is scaled by the market's levels over their sum. While a firm holds a cartel, Dominance's pressure falls as the
+cartel nears its ceiling (`private_actors.md` § Market Power and § Goals). A plain build serves; the owner's 2020
+Byzantium save shows the figures.
+
+608. **The Hold hover and concept.** On a firm's page, the Hold label links the new Hold concept, which gives the
+     rule. Hover Hold: it gives the levels the firm holds of the levels of its types in
+     its market, the imports, and the levels it owns with how many of them stand in its market. Where the firm owns no
+     levels outside its market and shares no type, the held figure and the in-market figure are the same.
+609. **Levels outside the market.** A firm with many levels outside its market (Basic Fabrics' cotton plantations in
+     the 2020 save: 1,844 worldwide, 263 in a market of 765) reads an in-market figure near the true one (about 275
+     there) and a Hold to match (about 0.47 with its imports, 0.84 before).
+610. **Two firms on one type.** Where two of the country's firms run the same building type and own more of it between
+     them than the market has, their held levels of it add up to the market's at most (each firm's turn reads the
+     others' counts as of their last turns, so a count that has grown since, or a market that has grown, can leave a
+     little over until each firm's next turn).
+611. **The first pulse.** The month the build loads, nothing changes on the page; each firm's Hold changes at its own
+     turn. No error line in `error.log` names `te_pa_hold_type`, `te_pa_gen_hold_read`, `te_pa_hs_` or `b:building_`.
+612. **The cost.** Over a year on a late save, the monthly pulse takes no visibly longer than before the build (each
+     firm's yearly turn now walks every state once for each of its building types it owns levels of).
+613. **Dominance at the ceiling.** A firm whose cartel stands at its ceiling reads Dominance's pressure at 0 and seeks
+     another goal; its cartel keeps its strength. Hover Dominance among the goals on the firm's page: it says so
+     in a sentence.
+614. **No flip back.** The same firm, a year on, still seeks its other goal while its cartel stands near its ceiling;
+     it turns back to Dominance only if the cartel is broken or falls well below its ceiling.
+
+### The play-test notes of 2026-12-04: an organization's Demand may name any law of its cause (items 615 to 625; 2026-12-04)
+
+The owner's rule (private_actors.md § Organizations, "The rule the identity bar serves, and laws"): a Demand may name a
+law of any group, citizenship, church and state, minority rights and language policy included, in either direction.
+`ORG_DEMAND_LAWS` gained those groups' laws; the Demand is still its movement's `most_desired_law`, so which law the
+engine names is what these items read. Since the review of 2026-12-04 a Demand counts (is written, sets the Demand's
+pressure and can be petitioned for) only where its law is open, it bears on the people the organization speaks for
+(the owner's ruling of the same day: each type's law groups in `ORG_DEMAND_GROUPS`), and on citizenship and minority
+rights only where it moves the country the type's way (the breadth gate, `ORG_DEMAND_LADDERS`,
+`te_pa_gen_od_barred`); otherwise the organization has no Demand that turn and pursues another aim. A plain
+build serves: Austria at the start (Czech, Polish and other cultural minorities; Subjecthood and Discrimination), a
+country with a religious minority (the Ottoman Empire, Russia), the United States or Brazil (a slave revolt), and any
+country once a fascist or cultural majority movement passes 3% (set its support from the console if none does).
+
+615. **A cultural minority asks for wider rights.** In Austria at the start, a cultural minority's organization at
+     Moderate, at its yearly turn: its aim reads "Its Demand (Indifference)", or a citizenship law broader than
+     Subjecthood (Racialized, Assimilatory or Universal Citizenship), and its petition offers the pledge. Where its
+     movement's first law is Cultural Citizenship, on Subjecthood's rung, it has no Demand that turn and takes another
+     aim. Protection appears once the country can enact it.
+616. **Never narrower than the law in force (the breadth gate).** A cultural minority whose movement's ideology approves
+     a narrower law than the one in force (Cultural or Racialized Citizenship in a country at Universal Citizenship,
+     or Indifference under Protection): its organization has no Demand that turn. Its aim is another, its page shows
+     no "Its Demand (...)" line and no petition names that law. In a country at Protection it may name Affirmative
+     Action, which the first three pluralist ideologies now approve. The script reads the gate as it reads any trigger;
+     what this checks is that `has_law` on each rung reads the country's law in force (`te_pa_gen_od_barred`'s
+     `owner = { NOT = { OR = { has_law = ... } } }`), and that the engine's `most_desired_law` does not keep naming a
+     barred law year after year while the movement wants something else it could have.
+617. **A supremacist organization asks for narrower rights.** A fascist or cultural majority organization at Moderate
+     or Militant: its Demand names a law on migration, Ancestral Citizenship, Violent Hostility, Ghettoization or
+     another its ideology wants, never a citizenship or minority law broader than the one in force; a Grant pledges it,
+     and an AI government grants it only where a governing group is above neutral on the law and none below.
+618. **A religious minority, and a law its country cannot enact.** A religious minority's organization asks for
+     Devolved Administration, Feudal Contracts, a ministry of religion or Total Separation, never a caste law (the
+     Hindu nationalists' may), Primogeniture or No Women's Rights (outside its cause). Where its movement's first law is
+     one its country cannot enact (a law a technology has not unlocked), it has no Demand that turn: no "Its Demand"
+     line, no Demand pressure (it takes another aim), and no petition. `te_pa_gen_od_open` gates the write at its turn
+     and the pressure.
+619. **A slave revolt and the pro-slavery movement.** A slave revolt's organization asks for Slavery Banned; a
+     pro-slavery organization for a slavery law (Slave Trade, Debt Slavery, Legacy Slavery).
+620. **Its foe.** A National organization with such a Demand that turns to Assassinate (Armed) aims at the leader of
+     the governing group most against its law: for a minority's Universal Citizenship or Protection, a group that
+     disapproves of it. (The paramilitary right aims at the Trade Unions or a left voice instead, whatever its Demand.)
+621. **The words.** Hover Its Demand on the page: the text reads as plain sentences, says a minority's organization asks
+     only for wider citizenship or minority rights and a paramilitary whose program ranks peoples only for narrower
+     ones, and gives the order petition, then Campaign while Moderate, then Rally. The ledger line, the petition's
+     alerts and its event name the law as Laws shows it.
+622. **The Union keeps to work and welfare.** A Union whose movement's first law is Universal Suffrage, a tax or an AI
+     law has no Demand that turn; one whose first law is Workers' Protections, Compulsory Primary Schooling, a welfare
+     law or an automation law names it.
+623. **Terms name the law.** An Underground or Armed organization with a Demand petitions for terms: the event reads
+     "an amnesty for its members, and our pledge to enact <the law>", and Grant's tooltip names the law. One with no
+     Demand it could be pledged keeps the old text, and Grant's tooltip says it has no Demand to pledge.
+624. **A minority's Demand under Official Nationality.** In Russia (Official Nationality, Subjecthood's rung), a cultural
+     minority whose first law is Cultural Citizenship has no Demand; one whose first is Racialized Citizenship or
+     broader names it.
+625. **How often a cause leaves no Demand.** An organization's Demand counts only in its type's law groups
+     (`ORG_DEMAND_GROUPS`), and the engine gives one law, its movement's `most_desired_law`. Over a few decades of an
+     observed game, note how many organizations of each kind show "Its Demand (...)" at some point. Watch for a type
+     whose movement's first law sits outside its cause year after year (a religious minority's Primogeniture, a
+     socialist's state atheism, a fascist's police or army law), which leaves it without a Demand for good. If that is
+     common, the fix is to pick the Demand from the type's own groups by its ideologies' stances instead of
+     `most_desired_law`.

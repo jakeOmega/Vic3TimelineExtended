@@ -59,7 +59,7 @@ Reference for the gameplay systems the mod adds, one file per system in [`mod_sy
 | [Local Climate](mod_systems/local_climate.md) | Each region's climate record, the comfort penalty on migration attraction it sets, the technologies that ease it, and the Local Climate tile | The Climate Record<br>Comfort<br>Relief<br>The Modifier and Its Refresh<br>The Local Climate Tile<br>Calibration |
 | [State Pictures](mod_systems/state_pictures.md) | The banner at the top of the state panel: later pictures by the owner's technology, city size and prosperity, the registry and generator behind them, the yearly pass, and the hover that says which picture shows and why | State Pictures |
 | [Standard of Living Expectations](mod_systems/sol_expectations.md) | Adaptive standard-of-living expectations, their loyalist and radical effects, and the Petty Bourgeoisie's and Trade Unions' attraction against them | SoL Expectations System<br>Interest Group Attraction |
-| [Cultural Hegemony](mod_systems/cultural_hegemony.md) | Global cultural influence and the ideology drift it drives abroad | Cultural Hegemony System |
+| [Cultural Hegemony](mod_systems/cultural_hegemony.md) | Global cultural influence and the ideology drift it drives abroad; the Technocratic Movement, which a technocratic cultural power makes likely | Cultural Hegemony System<br>The Technocratic Movement |
 | [Grand Monuments](mod_systems/grand_monuments.md) | Monuments as political instruments: raising them, their legacy, archaeology, trophies | Grand Monuments (Political Instrument) |
 
 ## Diplomacy, war and intelligence
