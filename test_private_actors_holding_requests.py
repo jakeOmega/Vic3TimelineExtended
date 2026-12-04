@@ -44,7 +44,8 @@ STATE_GUI = "gui/te_state_panel_widgets.gui"
 PA_GUI = "gui/te_pa_widgets.gui"
 REQS = ("htown", "hfound", "hlab", "hcn")
 BASES = {"htown": 10, "hfound": 10, "hlab": 12, "hcn": 15}
-VERBS = {"htown": (463, 467), "hfound": (464, 468), "hlab": (465, 469), "hcn": (466, 466)}
+VERBS = {"htown": 463, "hfound": 464, "hlab": 465, "hcn": 466}
+KINDS = {"htown": "town", "hfound": "found", "hlab": "lab"}
 
 
 class Engine(FavorEngine):
@@ -82,7 +83,7 @@ class RunEngine(Engine):
 
     STUBS = {"te_pa_spend_funds", "te_pa_strength_drop", "te_pa_strength_drop_figures", "te_pa_town_write_state",
              "te_pa_found_write_state", "te_pa_org_hit", "te_pa_stand_set", "te_pa_strike_ease",
-             "add_loyalists_in_state", "add_to_global_variable_list"}
+             "add_loyalists_in_state", "add_to_global_variable_list", "te_pa_rec_detach", "te_pa_rec_settle"}
 
     def __init__(self):
         super().__init__()
@@ -124,7 +125,8 @@ class RunEngine(Engine):
 
 def run_request(req, held=0.0, harsh=False):
     """The effect of a request for REQ run on a firm, a new state asked; held, the strength of the holding of that kind
-    it keeps in an old state (0: none). Returns the engine, the firm, the old state and the new."""
+    it keeps in an old state (0: none). Returns the engine, the firm, the old state and the new. (The records' detach
+    and settle are recorded, not run: test_private_actors_holding_records.py runs them.)"""
     e = RunEngine()
     home = Scope("country")
     f = firm(home)
@@ -143,8 +145,9 @@ def run_request(req, held=0.0, harsh=False):
 
 
 def asked(req, *, wants=False, here=0.0, seat=10.0, incorporated=True, held=0.0, harsh=False, griev=0.0, laws=(),
-          lit_here=0.5, lit_low=0.5, wait_over=True, cn_site=0.0, cn_bare=False, cn_n=0, cn_max=1):
-    """A firm asked for REQ in a state, every leaf of its terms given: the engine reads the rest from the script."""
+          lit_here=0.5, lit_low=0.5, wait_over=True, cn_site=0.0, cn_bare=False, cn_n=0, cn_max=1, n=None, cap=1):
+    """A firm asked for REQ in a state, every leaf of its terms given: the engine reads the rest from the script. n, the
+    count of that kind it holds (te_pa_<h>_n, unset: one where held); cap, its cap of each kind by size."""
     e = Engine()
     f = firm(country(laws))
     st = Scope("state")
@@ -157,6 +160,9 @@ def asked(req, *, wants=False, here=0.0, seat=10.0, incorporated=True, held=0.0,
                      "te_pa_v_cn_based_n": cn_n, "te_pa_cn_max_firm": cn_max,
                      "te_pa_v_town": held if req == "htown" else 0, "te_pa_v_found": held if req == "hfound" else 0,
                      "te_pa_v_lab": held if req == "hlab" else 0})
+    f.values.update({"te_pa_rec_max_town": cap, "te_pa_rec_max_found": cap, "te_pa_rec_max_lab": cap})
+    if n is not None and req in KINDS:
+        f.vars[f"te_pa_{KINDS[req]}_n"] = n
     if harsh:
         f.vars["te_pa_town_harsh"] = 1
     return e, f
@@ -186,17 +192,26 @@ class PriceTest(unittest.TestCase):
             ("htown", dict(wants=True, here=10), 10),
             # half its works' levels, a goal elsewhere: will 0.5 and site 0.5
             ("htown", dict(here=5), 20),
-            # its harsh town moved to a state with none of its buildings, not incorporated:
-            # 0.5 + 1 + 0.5 + 0.25 + 0.5 = 2.75, 37.5 rounds up
-            ("htown", dict(here=0, held=30, harsh=True, incorporated=False), 38),
-            # the same under Neocameralism: 19 (18.75 rounded)
-            ("htown", dict(here=0, held=30, harsh=True, incorporated=False, laws=(NEOCAM,)), 19),
+            # step 3: a further town, in a state with none of its buildings, not incorporated, by a firm holding two
+            # towns against a cap of 1 (two at or above it): 0.5 + 1 + 0.5 + 2 x 0.5 = 3; a harsh town it holds
+            # costs nothing more (the move's terms are retired)
+            ("htown", dict(here=0, held=30, harsh=True, incorporated=False, n=2), 40),
+            # the same under Neocameralism
+            ("htown", dict(here=0, held=30, harsh=True, incorporated=False, n=2, laws=(NEOCAM,)), 20),
+            # one town held under a cap of 19: no term past the cap, 0.5 + 1 = 1.5
+            ("htown", dict(here=0, held=30, cap=19), 25),
+            # one held of a save from before the records (no count yet) against a cap of 1: one at the cap, +0.5
+            ("htown", dict(here=0, held=30), 30),
             # a foundation by a firm of good Standing: literacy 0.8 of the span, the works 0.3 from its own; the nearer
             ("hfound", dict(here=7, lit_here=0.6, lit_low=0.2), 18),
             # a foundation where the firm would endow one anyway, in the least literate state: the base
             ("hfound", dict(wants=True, here=0, lit_here=0.2, lit_low=0.2), 10),
             # a laboratory by a firm seeking A Technical Lead, away from its works, within its own five years' wait
             ("hlab", dict(wants=True, here=0, wait_over=False), 24),
+            # its eighth laboratory against a cap of 7, its wait over: 1 + site 0.5 + 2 x 0.5 = 2.5 x 12
+            ("hlab", dict(wants=True, here=0, held=40, n=8, cap=7), 30),
+            # a foundation where it would endow one, its third under a cap of 19: the base
+            ("hfound", dict(wants=True, here=0, lit_here=0.2, lit_low=0.2, held=30, n=2, cap=19), 10),
             # a concession by a firm seeking Cheaper Inputs, a site 0.6 below its best, one over its cap:
             # 1 + 0.6 + 2 x 0.5 = 2.6
             ("hcn", dict(wants=True, cn_site=0.6, cn_n=2, cn_max=1), 39),
@@ -275,8 +290,11 @@ class GateTest(unittest.TestCase):
         sgui = flat(block(SGUIS, "te_pa_hr_sgui"))
         self.assertIn("is_valid = { te_pa_hr_can_line = yes }", sgui)
         self.assertIn("ai_is_valid = { always = no }", sgui)
-        for req, (verb, move) in VERBS.items():
-            self.assertIn(f"te_pa_hr_req = {{ REQ = {req} VERB = {verb} MOVE = {move} }}", sgui)
+        for req, verb in VERBS.items():
+            self.assertIn(f"te_pa_hr_req = {{ REQ = {req} VERB = {verb} }}", sgui)
+        # step 3: a laboratory not where any of its own stands (one a firm a state)
+        self.assertIn("NOT = { te_pa_rec_holds_in = { H = lab ST = te_pa_fv_inv_st } }",
+                      flat(block(HTR, "te_pa_hr_state_ok_hlab")))
 
     def test_every_key_has_its_text(self):
         strings = loc()
@@ -294,48 +312,66 @@ class GateTest(unittest.TestCase):
                 self.assertIn(key, strings)
 
 
-class MoveTest(unittest.TestCase):
+class FurtherRecordTest(unittest.TestCase):
+    """Step 3 of the holding requests: a request founds a further record beside any the firm holds (the move of § 3.4,
+    which ended the one it held, is retired), at the kind's start, for the full founding cost; past the firm's cap by
+    size it is priced, not refused."""
 
-    def test_kept_strength_and_cost(self):
-        values = numbers(HV)
-        self.assertEqual((values["te_pa_hr_move_keep"], values["te_pa_hr_move_cost"]), (0.5, 0.5))
-        for kind, start in (("town", 10), ("found", 5), ("lab", 5)):
-            kept = flat(block(HV, f"te_pa_hr_kept_{kind}"))
-            self.assertEqual(kept, f"value = te_pa_v_{kind} multiply = te_pa_hr_move_keep min = te_pa_{kind}_start")
-        e, f = asked("htown", held=30)
-        self.assertEqual(e.ev("te_pa_hr_kept_town", f), 15)
-        e, f = asked("htown", held=12)
-        self.assertEqual(e.ev("te_pa_hr_kept_town", f), 10)
+    def test_the_move_is_retired(self):
+        for rel in (HV, HFX, HTR, SGUIS, STATE_GUI):
+            with self.subTest(file=rel):
+                self.assertNotRegex(code(read(rel)), r"te_pa_hr_move|te_pa_hr_kept|te_pa_hr_moved|te_pa_hr_from\b|"
+                                                     r"\$MOVE\$|MOVE = |te_pa_hr_line_moves|te_pa_hr_btn_move")
+        strings = loc()
+        for key in ("te_pa_hr_btn_move", "te_pa_hr_does_htown_move_tt", "te_pa_hr_t_move_harsh_tt",
+                    "te_pa_hr_t_move_htown_tt", "te_pa_hr_t_move_hfound_tt", "te_pa_hr_t_move_hlab_tt"):
+            with self.subTest(key=key):
+                self.assertNotIn(key, strings)
 
-    def test_the_firm_pays_first_and_the_old_one_ends_quietly(self):
+    def test_the_firm_pays_first_and_founds_beside_what_it_holds(self):
         for req, use in (("htown", "labor"), ("hfound", "found"), ("hlab", "found"), ("hcn", "abroad")):
-            # a town's body is te_pa_hr_town_req, run under the one hover text that fits the case
             do = flat(block(HFX, "te_pa_hr_town_req" if req == "htown" else f"te_pa_hr_do_{req}"))
             with self.subTest(request=req):
                 self.assertIn(f"te_pa_spend_funds = {{ AMOUNT = te_pa_hr_cost_{req}_value USE = {use} }}", do)
                 self.assertLess(do.index("te_pa_spend_funds"), do.index("limit = { var:te_pa_spent ?= 1 }"))
-                # no ledger line for the old holding's end: the request's own line says "moves"
                 self.assertNotIn("te_pa_ledger_add", do)
                 self.assertNotIn("_end = {", do)
+                if req in KINDS:
+                    kind = KINDS[req]
+                    # the loaded record set aside before the new one's figures are written, and the strongest loaded
+                    # after (te_pa_holding_records' founding path)
+                    self.assertLess(do.index(f"te_pa_rec_detach = {{ H = {kind} }}"),
+                                    do.index(f"set_variable = {{ name = te_pa_{kind} value = te_pa_{kind}_start }}"))
+                    self.assertGreater(do.index(f"te_pa_rec_settle = {{ H = {kind} }}"),
+                                       do.index(f"name = te_pa_{kind}_state value = scope:te_pa_fv_inv_st"))
+                    # the full founding cost, whatever it holds
+                    self.assertNotIn("if", flat(block(HV, f"te_pa_hr_cost_{req}_value")))
         town = flat(block(HFX, "te_pa_hr_town_req"))
-        self.assertLess(town.index("te_pa_hr_kept_town"), town.index("te_pa_town_drop = yes"))
-        self.assertIn("te_pa_strength_drop = { H = town }", town)
         # requests found mild towns only (§ 9 decision 15): nothing here sets the town harsh
         self.assertNotIn("te_pa_town_harsh value", town)
         req = flat(block(HFX, "te_pa_hr_req"))
         self.assertLess(req.index("te_pa_fv_pay = { REQ = $REQ$ }"), req.index("te_pa_hr_do_$REQ$ = yes"))
-        self.assertIn("if = { limit = { var:te_pa_hr_moved ?= 1 } te_pa_fv_req_line = { VERB = $MOVE$ } } "
-                      "else = { te_pa_fv_req_line = { VERB = $VERB$ } }", req)
-        # the hover: one text a case, a move's its own (no welfare)
+        self.assertIn("te_pa_fv_req_line = { VERB = $VERB$ }", req)
         self.assertEqual(flat(block(HFX, "te_pa_hr_do_htown")),
-                         "if = { limit = { te_pa_v_town > 0 } custom_tooltip = { text = te_pa_hr_does_htown_move_tt "
-                         "te_pa_hr_town_req = yes } } else = { custom_tooltip = { text = te_pa_hr_does_htown_tt "
-                         "te_pa_hr_town_req = yes } }")
+                         "custom_tooltip = { text = te_pa_hr_does_htown_tt te_pa_hr_town_req = yes }")
+
+    def test_past_the_cap_each_one_at_or_above_it_costs_half_the_base(self):
+        self.assertEqual(numbers(HV)["te_pa_hr_rec_over"], 0.5)
+        for req, kind in KINDS.items():
+            with self.subTest(request=req):
+                self.assertEqual(flat(block(HV, f"te_pa_hr_over_{req}_n")),
+                                 f"value = te_pa_hr_n_{req} subtract = te_pa_rec_max_{kind} add = 1 min = 0")
+                self.assertIn(f"add = {{ value = te_pa_hr_over_{req}_n multiply = te_pa_hr_rec_over }}",
+                              flat(block(HV, f"te_pa_fv_{req}_against")))
+                self.assertIn(f"te_pa_hr_t_over_{req}_tt", flat(block(HFX, f"te_pa_hr_terms_{req}")))
+        for held, n, cap, over in ((0, None, 1, 0), (30, None, 1, 1), (30, 1, 3, 0), (30, 3, 3, 1), (30, 5, 3, 3)):
+            e, f = asked("hfound", held=held, n=n, cap=cap)
+            with self.subTest(held=held, n=n, cap=cap):
+                self.assertEqual(e.ev("te_pa_hr_over_hfound_n", f), over)
 
 
 class RunTest(unittest.TestCase):
-    """The request's effect run (RunEngine): a new holding, and a move, which ends the old one at once, its state's
-    record set to 0 for the state pulse, and brings no welfare yield."""
+    """The request's effect run (RunEngine): a new holding, and (step 3) a further one beside one the firm holds."""
 
     YIELD = ("add_loyalists_in_state", "te_pa_stand_set", "te_pa_strike_ease", "te_pa_org_hit")
 
@@ -347,31 +383,27 @@ class RunTest(unittest.TestCase):
             self.assertTrue(e.called(name), name)
         self.assertEqual(f.vars["te_pa_town"], 10)
         self.assertIs(f.vars["te_pa_town_state"], new)
-        self.assertNotIn("te_pa_hr_moved", f.vars)
         self.assertNotIn("te_pa_town_harsh", f.vars)
 
-    def test_a_moved_town_pays_no_welfare_and_ends_the_old_one(self):
-        for held, harsh, kept in ((30, True, 15), (12, False, 10)):
-            e, f, old, new = run_request("htown", held=held, harsh=harsh)
-            with self.subTest(held=held, harsh=harsh):
-                self.assertTrue(e.called("te_pa_spend_funds", f))
-                for name in self.YIELD:
-                    self.assertFalse(e.called(name), f"a move pays no {name}")
-                self.assertEqual(old.vars["te_pa_st_town_str"], 0, "the old state's record ends at once")
-                self.assertEqual(f.vars["te_pa_town"], kept)
-                self.assertIs(f.vars["te_pa_town_state"], new)
-                self.assertNotIn("te_pa_town_harsh", f.vars, "a town on request is mild")
-                self.assertEqual(f.vars["te_pa_hr_moved"], 1)
-
-    def test_a_moved_foundation_ends_the_old_one(self):
-        e, f, old, new = run_request("hfound", held=40)
-        self.assertEqual(old.vars["te_pa_st_found_str"], 0, "the old state's record ends at once")
-        self.assertEqual(f.vars["te_pa_found"], 20)
-        self.assertIs(f.vars["te_pa_found_state"], new)
-        self.assertEqual(f.vars["te_pa_hr_moved"], 1)
-        e, f, _old, new = run_request("hfound")
-        self.assertEqual(f.vars["te_pa_found"], 5)
-        self.assertNotIn("te_pa_hr_moved", f.vars)
+    def test_a_further_one_leaves_the_one_it_holds(self):
+        """Step 3: a request beside a town, foundation or laboratory the firm holds founds a further one; the one it
+        holds stands (its state's record untouched), the loaded record is set aside first and the strongest loaded
+        after, and a further town pays the welfare's yield as a first one does."""
+        for req, kind, start in (("htown", "town", 10), ("hfound", "found", 5), ("hlab", "lab", 5)):
+            e, f, old, new = run_request(req, held=30, harsh=req == "htown")
+            with self.subTest(request=req):
+                if kind != "lab":
+                    self.assertEqual(old.vars[f"te_pa_st_{kind}_str"], 30, "the one it holds ended")
+                self.assertEqual(f.vars[f"te_pa_{kind}"], start)
+                self.assertIs(f.vars[f"te_pa_{kind}_state"], new)
+                calls = [k for k, _s in e.calls]
+                self.assertLess(calls.index("te_pa_spend_funds"), calls.index("te_pa_rec_detach"))
+                self.assertLess(calls.index("te_pa_rec_detach"), calls.index("te_pa_rec_settle"))
+                if kind != "lab":
+                    self.assertLess(calls.index("te_pa_rec_detach"), calls.index(f"te_pa_{kind}_write_state"))
+        e, f, _old, _new = run_request("htown", held=30)
+        for name in self.YIELD:
+            self.assertTrue(e.called(name), f"a further town pays {name}")
 
     def test_the_funds_gate_and_the_spend_test_the_same_thing(self):
         """The request charges Favor before the Funds spend (te_pa_hr_req), which is sound only while the gate's
@@ -458,23 +490,28 @@ class AITest(unittest.TestCase):
         ok = flat(block(HTR, "te_pa_hr_ai_ok"))
         self.assertIn("te_pa_hr_fits = { REQ = $REQ$ } te_pa_hr_can = { REQ = $REQ$ }", ok)
 
-    def test_it_asks_only_firms_with_none_of_that_kind(self):
-        """The review of 2026-12-04, finding 2: an ask of a firm that keeps one would move it, so a poor country's one
-        foundation went back and forth between its two least literate states, and a seat's town moved away and back.
-        Finding 6: a town only of a firm whose executive would not break strikes, as the large firm diversifying
-        reads it, since an open strikebreaking turns its town harsh."""
-        e = Engine()
-        for fv, found, ok in ((50, 0, True), (50, 20, False), (40, 0, False), (45, 0, True)):
+    def test_it_asks_only_firms_under_their_cap(self):
+        """Step 3 of the holding requests: an ask founds a further holding beside those the firm holds (the move it
+        once made, the review of 2026-12-04's finding 2, is retired), and only of a firm under its cap of the kind, so
+        it never pays the price past the cap. Finding 6: a town only of a firm whose executive would not break strikes,
+        as the large firm diversifying reads it, since an open strikebreaking turns its town harsh."""
+        e = GateEngine()
+        for fv, found, n, cap, ok in ((50, 0, None, 1, True), (50, 20, None, 1, False), (50, 20, None, 3, True),
+                                      (50, 20, 3, 3, False), (50, 20, 2, 3, True), (40, 0, None, 1, False),
+                                      (45, 0, None, 1, True)):
             f = firm(country(), fv=fv)
-            f.values["te_pa_v_found"] = found
-            with self.subTest(favor=fv, foundation=found):
+            f.values.update({"te_pa_v_found": found, "te_pa_rec_max_found": cap})
+            if n is not None:
+                f.vars["te_pa_found_n"] = n
+            with self.subTest(favor=fv, foundation=found, n=n, cap=cap):
                 self.assertEqual(e.trig(e.TRIGGERS["te_pa_hr_ai_found_firm"], f), ok)
-        for town, patern, sb_open, ok in ((0, 0.2, 1, True), (0, -0.3, 0, True), (0, -0.3, 1, False),
-                                           (25, 0.2, 0, False), (10, 0.0, 1, False)):
+        for town, cap, patern, sb_open, ok in ((0, 1, 0.2, 1, True), (0, 1, -0.3, 0, True), (0, 1, -0.3, 1, False),
+                                                (25, 1, 0.2, 0, False), (25, 4, 0.2, 0, True),
+                                                (10, 4, 0.0, 1, True), (10, 4, -0.1, 1, False)):
             f = firm(country())
-            f.values.update({"te_pa_v_town": town, "te_pa_v_patern": patern,
+            f.values.update({"te_pa_v_town": town, "te_pa_v_patern": patern, "te_pa_rec_max_town": cap,
                              "te_pa_can_strikebreak_but_money": sb_open})
-            with self.subTest(town=town, paternalism=patern, strikebreaking_open=sb_open):
+            with self.subTest(town=town, cap=cap, paternalism=patern, strikebreaking_open=sb_open):
                 self.assertEqual(e.trig(e.TRIGGERS["te_pa_hr_ai_town_firm"], f), ok)
 
 
@@ -532,7 +569,9 @@ class GuiTest(unittest.TestCase):
         self.assertEqual(inv.count("GetPlayer.MakeScope.ScriptValue('te_pa_fv_inv_on')"), 1)
         line = gui[gui.index("type te_state_pa_inv_line = "):]
         self.assertIn("datacontext = \"[GetScriptedGui('te_pa_hr_sgui')]\"", line)
-        self.assertIn("te_pa_hr_line_moves", line)
+        # step 3: one label, the move's "Move It Here" retired
+        self.assertNotIn("te_pa_hr_line_moves", line)
+        self.assertIn('text = "te_pa_hr_btn_new"', line)
 
     def test_ask_in_what_our_firms_want(self):
         gui = read(PA_GUI)
@@ -665,17 +704,17 @@ class ScopeReadTest(unittest.TestCase):
 
     def test_the_rule_finds_what_the_review_found(self):
         planted = {
-            "te_pa_hr_does_htown_tt": "at [GetPlayer.MakeScope.ScriptValue('te_pa_hr_act_kept_town')|0]",
+            "te_pa_hr_does_htown_tt": "at [GetPlayer.MakeScope.ScriptValue('te_pa_hr_act_n_htown')|0]",
             "te_pa_hr_t_will_hfound_tt": "is [GetPlayer.MakeScope.ScriptValue('te_pa_found_stand_line')|0]",
             # a constant under a company comment, a country value, a constant: none is a finding
             "te_pa_how_abroad": "[GetPlayer.MakeScope.ScriptValue('te_pa_cn_cap_step_share')|%1]",
             "te_pa_move_x_tt": "[GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]",
             "te_pa_hr_t_base_htown_tt": "[GetPlayer.MakeScope.ScriptValue('te_pa_fv_htown_base')|0]",
             # not a Private Actors key
-            "te_other_tt": "[GetPlayer.MakeScope.ScriptValue('te_pa_hr_act_kept_town')|0]",
+            "te_other_tt": "[GetPlayer.MakeScope.ScriptValue('te_pa_hr_act_n_htown')|0]",
         }
         self.assertEqual(gp_findings(planted, self.values), [
-            ("te_pa_hr_does_htown_tt", "te_pa_hr_act_kept_town", "a saved scope"),
+            ("te_pa_hr_does_htown_tt", "te_pa_hr_act_n_htown", "a saved scope"),
             ("te_pa_hr_t_will_hfound_tt", "te_pa_found_stand_line", "a company's value (te_pa_found_stand_line)"),
         ])
 

@@ -1463,7 +1463,7 @@ types te_state_panel_widget_types
 				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
 				tooltip = "te_pa_hr_btn_tt"
 				blockoverride "action_text" {
-					text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_hr_line_moves'), '(CFixedPoint)0' ), 'te_pa_hr_btn_move', 'te_pa_hr_btn_new' )]"
+					text = "te_pa_hr_btn_new"
 				}
 			}
 		}

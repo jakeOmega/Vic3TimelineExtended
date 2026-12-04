@@ -246,8 +246,9 @@ te_pa_hr_can = {
 }
 
 # The state's own gates, a reason each. One town and one foundation a state, whoever's (the state pulse applies one
-# record of each; the guard against stacking, § 3.8). A laboratory: not its own there already (laboratories may share a
-# state, their yield being the country's). A concession: a free slot.
+# record of each; the guard against stacking, § 3.8). A laboratory: not its own there already, any of its laboratories
+# (step 3: te_pa_rec_holds_in; laboratories of different firms may share a state, their yield being the country's). A
+# concession: a free slot.
 te_pa_hr_state_ok_htown = {
 	custom_tooltip = {
 		text = te_pa_hr_town_free_tt
@@ -264,12 +265,7 @@ te_pa_hr_state_ok_hlab = {
 	custom_tooltip = {
 		text = te_pa_hr_lab_elsewhere_tt
 		scope:te_pa_fv_inv_firm ?= {
-			NOT = {
-				AND = {
-					te_pa_v_lab > 0
-					var:te_pa_lab_state ?= scope:te_pa_fv_inv_st
-				}
-			}
+			NOT = { te_pa_rec_holds_in = { H = lab ST = te_pa_fv_inv_st } }
 		}
 	}
 }
@@ -305,22 +301,21 @@ te_pa_hr_ai_town_state = {
 	te_pa_hr_st_unrest >= te_pa_wf_ai_unrest_line
 }
 
-# Company scope. A firm a foundation is asked of: Favor at Invest Here's line, and no foundation of its own, so the ask
-# founds one rather than moving the one it keeps (a move would carry a poor country's one foundation back and forth
-# between its least literate states, one ask a year).
+# Company scope. A firm a foundation is asked of: Favor at Invest Here's line, and under its cap of foundations by size
+# (step 3 of the holding requests: te_pa_rec_under_cap), so the ask never pays the price past the cap.
 te_pa_hr_ai_found_firm = {
 	te_pa_v_fv >= te_pa_fv_ai_inv_favor
-	te_pa_v_found <= 0
+	te_pa_rec_under_cap = { H = found }
 }
 
-# Company scope. A firm a town is asked of: no town of its own, so the ask founds one rather than moving it (which would
-# move a seat's town away and back, turning a harsh one mild; and a firm whose harsh town a Trade Unions government
-# means to break holds one, so it is never asked). Its executive would not break strikes, as the large firm diversifying
-# reads it (te_pa_dv_can_town): its Paternalism leans to welfare, or strikebreaking is closed to it by the law, a court
-# or Keep the Peace. The firm's next open strikebreaking would turn the town harsh (te_pa_town_from_strikebreak), which
-# would defeat the ask's reason, a town against turmoil.
+# Company scope. A firm a town is asked of: under its cap of towns by size (step 3 of the holding requests:
+# te_pa_rec_under_cap), so the ask never pays the price past the cap, and a town asked is one more beside its others.
+# Its executive would not break strikes, as the large firm diversifying reads it (te_pa_dv_can_town): its Paternalism
+# leans to welfare, or strikebreaking is closed to it by the law, a court or Keep the Peace. The firm's next open
+# strikebreaking would turn a town harsh (te_pa_town_from_strikebreak), which would defeat the ask's reason, a town
+# against turmoil.
 te_pa_hr_ai_town_firm = {
-	te_pa_v_town <= 0
+	te_pa_rec_under_cap = { H = town }
 	OR = {
 		te_pa_v_patern >= 0
 		te_pa_can_strikebreak_but_money = no
