@@ -522,7 +522,8 @@ one the program picks among those it can reach that month (see [Launch
 windows](#launch-windows)). Under Races Only the program picks a random site of
 the current stage, and the colony is founded the month its fleet leaves. Under
 Simple Colonies and Full Colonies the fleet travels and founds the colony when it
-lands (see [Colony fleets in flight](#colony-fleets-in-flight)). Each site can be
+lands (see [Colony fleets in flight](#colony-fleets-in-flight)); under Full
+Colonies it is a fleet of colony ships among your other fleets. Each site can be
 claimed once, by anyone, so every other country racing for colonies competes for
 the same 40 sites. Under Races Only a stage opens for everyone once every site in
 the one before it has been claimed. Each stage needs more progress per colony.
@@ -653,6 +654,12 @@ Fusion Power doesn't change when a fleet can leave, only how long it takes to
 arrive under Simple Colonies and Full Colonies (see [Colony fleets in
 flight](#colony-fleets-in-flight)).
 
+Under Full Colonies a colony fleet also needs the propellant for the trip: it
+leaves for a site only in a month when a colony ship's tanks (13 km/s on
+chemical rockets, 60 with Fusion Power) cover the trip from Earth. On chemical
+rockets the Kuiper Belt is never in reach, and the asteroids only in the months
+near their best departure. From Fusion Power every trip is in reach.
+
 ### Choosing a colony's site
 
 Colony Fleets, in Solar System Colonization, says where your next colony fleet
@@ -693,7 +700,8 @@ outside one, at the premium, takes longer, much longer to the outer planets.
 Mercury takes 4 months by chemical rocket, and the Moon none (see [The
 Moon](#the-moon)). Colony Fleets names your drive, lists
 each fleet in flight with its site and the month it lands, and holds up to six;
-with six in flight the bar waits.
+with six in flight the bar waits. Under Full Colonies colony fleets take the
+fleet slots instead (below).
 
 The stages are not locks: a fleet can leave for any unclaimed site, and distance
 gates the outer system instead. A site costs its own stage's progress, 300 for
@@ -702,7 +710,8 @@ the program sends each fleet to the best site it can reach within 15 years:
 nearer, cheaper and inner sites first, and away from sites a fleet already on
 its way, yours or another country's, will reach first. So a chemical program
 settles Mars, the asteroids and Jupiter, and waits for better drives before
-Uranus. AI programs pick the same way. You can still choose a site farther out
+Uranus (under Full Colonies, the asteroids only near their best months: see
+[Launch windows](#launch-windows)). AI programs pick the same way. You can still choose a site farther out
 by hand.
 
 Each site's row in the Solar System list shows the fleets on their way, as the
@@ -712,6 +721,22 @@ find its site taken founds another unclaimed site of the same planet or belt
 (Mars, Jupiter, Saturn, Uranus, Neptune or the Kuiper Belt) instead. If none is
 free, or it was bound for an asteroid, Venus or Mercury, it is lost with the
 progress it cost. Either way an event tells you.
+
+Under Full Colonies a colony fleet is a real fleet: a fleet of colony ships in
+one of your nine fleet slots, shown under Space Fleets, on the map and in
+Colony Fleets. Colony fleets share the nine slots with your warfleets, so with
+all nine taken the bar waits. A colony ship has no strength, crew, supply or
+upkeep. A fleet of colony ships alone needs no Space Command to move, never
+fights, and doesn't count at its location: it neither holds orbit nor breaks a
+blockade. No colony fleet leaves while an enemy fleet is at Earth. A fleet
+leaves on the same terms and lands on the same date as under Simple Colonies,
+and founds its site the week it lands. While a fleet of a country at war with
+you is at that location, it waits, and founds once the location is clear. If
+its site is taken, it founds another unclaimed site at the same location, of
+its ship's stage or an earlier one. If there is none, the fleet stays there as
+an ordinary fleet, and an event tells you. Colony fleets that left before Full
+Colonies flew them in fleets land as they would have, listed under Launched
+before colony ships.
 
 ### Colony settlers
 
@@ -1606,7 +1631,8 @@ one brings you back to the fleet.
 | Land, Embark | Each opens Marines: your colonies at the fleet's location, with your marines at each and Due where a garrison you ordered waits for them, and an amount, which starts at every marine aboard for Land and at the room aboard for Embark (− and + as in Transfer). Land on a row puts up to that many of the marines aboard at that colony; Embark takes up to that many of yours there back aboard, as many as the fleet has room for. The window stays open, so you can split the marines between colonies. At Earth, your colonies on the Moon | <!-- style: allow ai-vocab -->
 
 Your fleets take orders only while you have a Space Command level in a state
-you control. Without one, none can leave, change posture, target or stance, start a
+you control; a fleet of colony ships alone needs none (see [Colony fleets in
+flight](#colony-fleets-in-flight)). Without one, no other fleet can leave, change posture, target or stance, start a
 refit or be repaired, and a refit under way pauses; Space Fleets says so above
 its rows. Fleets already on their way land, every fleet fights where it is with the
 posture and the stance it had, at half strength, and a docked fleet still takes on supply,
@@ -2086,7 +2112,9 @@ milestone; AI major powers lean toward Safe. The AI raises funding, never past
 the cap, while it has innovation to spare and cuts it when innovation runs short. Launch windows bind
 the AI as they bind you, and its approach decides its launches outside a window
 the same way. Under Simple Colonies and Full Colonies the AI sends its colony
-fleets where the program picks for you when you choose no site, and sets its
+fleets where the program picks for you when you choose no site, and never
+escorts them; an AI colony fleet that finds nothing to found comes home for its
+next launch, or is scrapped if it never can. It sets its
 emigration and queues its colony modules once a year (see [Colony
 settlers](#colony-settlers) and [Colony modules](#colony-modules)).
 
