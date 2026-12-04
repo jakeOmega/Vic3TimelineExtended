@@ -531,13 +531,22 @@ decol_iw_war_month = {
 	}
 	# An AI opens talks when the war has gone sour for half a year, after four
 	# years, or once the engine counts the war down to a stalemate (1.15
-	# war_is_in_stalemate: both leaders at minimum war support).
+	# war_is_in_stalemate: both leaders at minimum war support). A player's AI
+	# subject (decol_overlord_decides, 2026-12-04) fights on in the war its
+	# overlord chose for it (.406.c) and opens talks only at a stalemate, where
+	# a war cannot run on; its overlord hears how the war ends
+	# (decol_iw_post_end_notices, decol_iw_end_unstarted).
 	else_if = {
 		limit = {
 			is_ai = yes
 			OR = {
-				var:decol_iw_red_$N$ >= 6
-				var:decol_iw_months_$N$ >= decol_iw_crisis_war_months
+				AND = {
+					decol_overlord_decides = no
+					OR = {
+						var:decol_iw_red_$N$ >= 6
+						var:decol_iw_months_$N$ >= decol_iw_crisis_war_months
+					}
+				}
 				any_scope_war = {
 					is_war_participant = scope:decol_iw_month_rebels
 					war_is_in_stalemate = yes
@@ -736,6 +745,10 @@ decol_iw_end_unstarted = {
 		}
 	}
 	post_notification = decol_iw_war_unstarted_notice
+	if = {
+		limit = { decol_overlord_decides = yes }
+		overlord = { post_notification = decol_iw_war_unstarted_notice }
+	}
 	decol_iw_clear_slot = { N = $N$ }
 }
 
@@ -759,7 +772,8 @@ decol_iw_save_end_scopes = {
 }
 
 # The great powers hear how it ended (decol_iw_war_ends_notice names the
-# territory and whether it is ours again).
+# territory and whether it is ours again), and so does a player whose AI
+# subject fought it (decol_overlord_decides), whatever its rank.
 decol_iw_post_end_notices = {
 	every_country = {
 		limit = {
@@ -767,6 +781,13 @@ decol_iw_post_end_notices = {
 			NOT = { this = scope:decol_iw_end_metropole }
 		}
 		post_notification = decol_iw_war_ends_notice
+	}
+	if = {
+		limit = {
+			decol_overlord_decides = yes
+			overlord = { NOT = { country_rank >= rank_value:great_power } }
+		}
+		overlord = { post_notification = decol_iw_war_ends_notice }
 	}
 }
 
@@ -1264,10 +1285,15 @@ decol_wave_start = {
 decol_wave_step = {
 	if = {
 		# Another confirmation is open: wait for it (decol_offer_pending lapses
-		# on its own after a week).
+		# on its own after a week, or after decol_overlord_answer_days for a
+		# declaration a player's subject sent its overlord), or a request to
+		# let a colony go is with our overlord (decol_overlord_asked, .405).
 		limit = {
 			has_variable = decol_wave_left
-			has_variable = decol_offer_pending
+			OR = {
+				has_variable = decol_offer_pending
+				has_variable = decol_overlord_asked
+			}
 		}
 		trigger_event = { id = decolonization_events.77 days = 7 }
 	}
@@ -1406,13 +1432,44 @@ decol_iw_choice_fight = {
 
 # A player's AI subject sends a declaration to its overlord (.70.e,
 # decol_overlord_decides): .406 asks the overlord, whose answer runs one of the
-# three above for the subject. The one-decision lock holds for 30 days rather
-# than .70's 7, so the collapse's wave (decol_wave_step) waits for the answer
-# and no other decision overwrites the preview. Scope: country (the subject).
+# three above for the subject (decol_iw_overlord_answer). The one-decision lock
+# holds for decol_overlord_answer_days (120) rather than .70's 7, longer than
+# the popup waits before it takes its default, so the collapse's wave
+# (decol_wave_step) waits for the answer, the subject's release buttons wait
+# (decol_overlord_holds_releases), and no other decision overwrites the
+# preview. The territory is marked as well (decol_iw_awaiting_overlord), so
+# no wave step can send it to the overlord a second time
+# (decol_wave_candidate). Scope: country (the subject).
 decol_iw_ask_overlord = {
 	save_scope_as = decol_iw_subject
-	set_variable = { name = decol_offer_pending days = 30 }
+	set_variable = { name = decol_offer_pending days = decol_overlord_answer_days }
+	scope:decol_iw_territory = {
+		set_variable = { name = decol_iw_awaiting_overlord days = decol_overlord_answer_days }
+	}
 	overlord = {
 		trigger_event = { id = decolonization_events.406 popup = yes }
 	}
+}
+
+# The overlord's answer (.406), $CHOICE$ one of decol_iw_choice_concede,
+# _negotiate, _fight, run for the subject. It acts only while it still means
+# something: the game rule is on, and the subject is alive and still owns the
+# territory. Otherwise (the rule was switched off, the overlord annexed the
+# subject or took the state, or the territory changed hands while the popup
+# waited) the answer only ends the subject's lock, as every answer does.
+# Scope: country (the overlord).
+decol_iw_overlord_answer = {
+	if = {
+		limit = {
+			has_game_rule = decolonization_enabled
+			scope:decol_iw_subject ?= { is_country_alive = yes }
+			scope:decol_iw_territory ?= { owner ?= scope:decol_iw_subject }
+		}
+		scope:decol_iw_subject = { $CHOICE$ = yes }
+	}
+	else_if = {
+		limit = { scope:decol_iw_subject ?= { is_country_alive = yes } }
+		scope:decol_iw_subject = { decol_iw_after_choice = yes }
+	}
+	scope:decol_iw_territory ?= { remove_variable = decol_iw_awaiting_overlord }
 }

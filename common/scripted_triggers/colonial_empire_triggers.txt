@@ -694,7 +694,11 @@ colonial_in_own_civil_war = {
 # The hold ends the moment its test fails: the overlord stops being a player,
 # is annexed or frees the subject, or the subject is annexed or a person
 # plays it. A request left unanswered takes the event's default (allow,
-# concede), and the request's own mark lapses after 60 days. A subject of an
+# concede) after three months; its marks (decol_overlord_asked, and for a
+# declaration decol_offer_pending) last decol_overlord_answer_days, 120, so
+# the default still finds them, and lapse on their own if the overlord has
+# left the game and never answers. Each answer acts only if the game rule is
+# on and, for a declaration, the subject still owns the territory. A subject of an
 # AI overlord decides as before (its colony test counts the overlord's land
 # whoever plays it: ce_fill_joined). is_ai and is_player decide only who
 # answers.
@@ -705,12 +709,15 @@ decol_overlord_decides = {
 	overlord ?= { is_player = yes }
 }
 
-# The subject's release buttons wait: a request is with its overlord, or the
-# overlord forbade one less than two years ago. Scope: country (the subject).
+# The subject's release buttons wait: a request is with its overlord, a
+# declaration is (decol_offer_pending, .406: a release then could take the
+# territory the overlord is answering for), or the overlord forbade one less
+# than two years ago. Scope: country (the subject).
 decol_overlord_holds_releases = {
 	decol_overlord_decides = yes
 	OR = {
 		has_variable = decol_overlord_asked
+		has_variable = decol_offer_pending
 		has_variable = decol_overlord_forbade
 	}
 }

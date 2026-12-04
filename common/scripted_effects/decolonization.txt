@@ -2147,10 +2147,12 @@ colonial_empire_effect_round_table = {
 # is_decolonization_eligible_state again for the other two). The request
 # names the largest colony the decision would let go and, for Planned Full
 # Decolonization, how many would go. The mark lapses after 60 days if no
-# answer comes. Scope: country (the subject).
+# answer comes. The mark outlasts the popup (decol_overlord_answer_days), so
+# an answer, or the default the popup takes when it times out, still finds it.
+# Scope: country (the subject).
 decol_ask_overlord = {
 	hidden_effect = {
-		set_variable = { name = decol_overlord_asked value = $KIND$ days = 60 }
+		set_variable = { name = decol_overlord_asked value = $KIND$ days = decol_overlord_answer_days }
 		save_scope_as = decol_asking_subject
 		ordered_scope_state = {
 			limit = {
@@ -2178,34 +2180,47 @@ decol_ask_overlord = {
 	}
 }
 
-# The overlord allows it (.405.a): the subject opens the decision it pressed,
-# if it still can, and answers it as before. Scope: country (the subject).
+# The overlord allows it (.405.a, the default): the subject opens the decision
+# it pressed, if it still can, and answers it as before. Nothing opens if the
+# game rule was switched off or the entry ended while the request waited, or
+# while another decision of the subject's is open (a declaration its overlord
+# is answering, .406: colonial_empire_no_offer_pending), which the release
+# would otherwise take the territory from. Scope: country (the subject).
 decol_overlord_allow = {
 	custom_tooltip = decol_overlord_allow_tt
 	hidden_effect = {
 		if = {
 			limit = {
-				var:decol_overlord_asked ?= 2
-				colonial_empire_possible_planned_decolonization = yes
+				has_game_rule = decolonization_enabled
+				has_journal_entry = je_colonial_empire
 			}
-			remove_variable = decol_overlord_asked
-			colonial_empire_effect_planned_decolonization = yes
-		}
-		else_if = {
-			limit = {
-				var:decol_overlord_asked ?= 3
-				colonial_empire_possible_round_table = yes
+			if = {
+				limit = {
+					var:decol_overlord_asked ?= 2
+					colonial_empire_no_offer_pending = yes
+					colonial_empire_possible_planned_decolonization = yes
+				}
+				remove_variable = decol_overlord_asked
+				colonial_empire_effect_planned_decolonization = yes
 			}
-			remove_variable = decol_overlord_asked
-			colonial_empire_effect_round_table = yes
-		}
-		else_if = {
-			limit = {
-				var:decol_overlord_asked ?= 1
-				colonial_empire_possible_release_territory = yes
+			else_if = {
+				limit = {
+					var:decol_overlord_asked ?= 3
+					colonial_empire_no_offer_pending = yes
+					colonial_empire_possible_round_table = yes
+				}
+				remove_variable = decol_overlord_asked
+				colonial_empire_effect_round_table = yes
 			}
-			remove_variable = decol_overlord_asked
-			colonial_empire_effect_release_territory = yes
+			else_if = {
+				limit = {
+					var:decol_overlord_asked ?= 1
+					colonial_empire_no_offer_pending = yes
+					colonial_empire_possible_release_territory = yes
+				}
+				remove_variable = decol_overlord_asked
+				colonial_empire_effect_release_territory = yes
+			}
 		}
 		remove_variable = decol_overlord_asked
 	}
@@ -2214,11 +2229,18 @@ decol_overlord_allow = {
 # The overlord forbids it (.405.b): the subject's liberty desire rises
 # (decol_release_forbidden_modifier, +10, easing over five years), its bar
 # drifts down for five months as a crackdown's does (.13.b), and its release
-# buttons wait two years. Scope: country (the subject).
+# buttons wait two years. A second refusal restarts the five years at +10
+# rather than adding a second copy. Scope: country (the subject).
 decol_overlord_forbid = {
 	remove_variable = decol_overlord_asked
 	set_variable = { name = decol_overlord_forbade days = 730 }
 	custom_tooltip = decol_overlord_forbid_tt
+	hidden_effect = {
+		if = {
+			limit = { has_modifier = decol_release_forbidden_modifier }
+			remove_modifier = decol_release_forbidden_modifier
+		}
+	}
 	add_modifier = {
 		name = decol_release_forbidden_modifier
 		days = normal_modifier_time

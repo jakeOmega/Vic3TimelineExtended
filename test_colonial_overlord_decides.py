@@ -72,6 +72,7 @@ BUTTONS = _read("common", "scripted_buttons", "colonial_empire_buttons.txt")
 EVENTS = _read("events", "decolonization_events.txt")
 EFFECTS = _read("common", "scripted_effects", "decolonization.txt")
 WAR_EFFECTS = _read("common", "scripted_effects", "decolonization_war_effects.txt")
+WAR_TRIGGERS = _read("common", "scripted_triggers", "decolonization_war_triggers.txt")
 DECIDES = "decol_overlord_decides = yes"
 CIVIL_WAR = "colonial_ai_holds_colonies_in_civil_war = yes"
 
@@ -82,9 +83,20 @@ class WhoDecidesTests(unittest.TestCase):
                          "is_ai = yes is_subject = yes overlord ?= { is_player = yes }")
 
     def test_the_buttons_wait_for_an_answer_and_after_a_refusal(self):
+        # A declaration waiting on the overlord holds them too: a release then
+        # could take the territory the overlord is answering for.
         self.assertEqual(_norm(_def(TRIGGERS, "decol_overlord_holds_releases")),
                          "decol_overlord_decides = yes OR = { has_variable = decol_overlord_asked "
-                         "has_variable = decol_overlord_forbade }")
+                         "has_variable = decol_offer_pending has_variable = decol_overlord_forbade }")
+
+    def test_the_marks_outlast_the_popups(self):
+        # An unanswered popup waits about three months, then takes its default:
+        # the marks its answer reads must still be there (the review, 2026-12-04).
+        values = _read("common", "script_values", "colonial_empire_values.txt")
+        days = int(re.search(r"^decol_overlord_answer_days = (\d+)", values, re.M).group(1))
+        self.assertGreaterEqual(days, 120)
+        for event in ("decolonization_events.405", "decolonization_events.406"):
+            self.assertIn("duration = 3", _def(EVENTS, event))
 
 
 class ButtonTests(unittest.TestCase):
@@ -117,7 +129,8 @@ class ButtonTests(unittest.TestCase):
 class RequestTests(unittest.TestCase):
     def test_the_request_goes_to_the_overlord(self):
         ask = _norm(_def(EFFECTS, "decol_ask_overlord"))
-        self.assertIn("set_variable = { name = decol_overlord_asked value = $KIND$ days = 60 }", ask)
+        self.assertIn("set_variable = { name = decol_overlord_asked value = $KIND$ days = decol_overlord_answer_days }",
+                      ask)
         self.assertIn("save_scope_as = decol_asking_subject", ask)
         self.assertIn("ordered_scope_state = { limit = { is_decolonization_eligible_state = yes $READY$ = yes } "
                       "order_by = state_population max = 1 save_scope_as = decol_asked_state }", ask)
@@ -129,6 +142,11 @@ class RequestTests(unittest.TestCase):
 
     def test_allowed_opens_the_decision_it_asked_for(self):
         allow = _norm(_def(EFFECTS, "decol_overlord_allow"))
+        # Nothing opens with the rule off or the entry gone (the rule switched
+        # off while the popup waited), or with a declaration's lock on.
+        self.assertTrue(allow.startswith("custom_tooltip = decol_overlord_allow_tt hidden_effect = { if = { limit = { "
+                                         "has_game_rule = decolonization_enabled has_journal_entry = "
+                                         "je_colonial_empire }"))
         for kind, possible, helper in (("2", "colonial_empire_possible_planned_decolonization",
                                         "colonial_empire_effect_planned_decolonization"),
                                        ("3", "colonial_empire_possible_round_table",
@@ -136,14 +154,17 @@ class RequestTests(unittest.TestCase):
                                        ("1", "colonial_empire_possible_release_territory",
                                         "colonial_empire_effect_release_territory")):
             with self.subTest(kind=kind):
-                self.assertIn("limit = { var:decol_overlord_asked ?= %s %s = yes } remove_variable = "
-                              "decol_overlord_asked %s = yes" % (kind, possible, helper), allow)
+                self.assertIn("limit = { var:decol_overlord_asked ?= %s colonial_empire_no_offer_pending = yes %s = "
+                              "yes } remove_variable = decol_overlord_asked %s = yes" % (kind, possible, helper), allow)
+        self.assertTrue(allow.endswith("remove_variable = decol_overlord_asked }"))
 
     def test_forbidden_costs_the_subject_and_waits_two_years(self):
         forbid = _norm(_def(EFFECTS, "decol_overlord_forbid"))
         self.assertIn("set_variable = { name = decol_overlord_forbade days = 730 }", forbid)
-        self.assertIn("add_modifier = { name = decol_release_forbidden_modifier days = normal_modifier_time "
-                      "is_decaying = yes }", forbid)
+        # The old copy goes first: a second refusal does not stack.
+        self.assertIn("hidden_effect = { if = { limit = { has_modifier = decol_release_forbidden_modifier } "
+                      "remove_modifier = decol_release_forbidden_modifier } } add_modifier = { name = "
+                      "decol_release_forbidden_modifier days = normal_modifier_time is_decaying = yes }", forbid)
         self.assertIn("if = { limit = { has_journal_entry = je_colonial_empire } add_modifier = { name = "
                       "colonial_stability_negative_event days = 150 } }", forbid)
         modifiers = _read("common", "static_modifiers", "extra_modifiers.txt")
@@ -196,8 +217,45 @@ class DeclarationTests(unittest.TestCase):
         self.assertEqual(await_, "name = decolonization_events.70.e trigger = { %s } ai_chance = { base = 100 } "
                                  "decol_iw_ask_overlord = yes" % DECIDES)
         ask = _norm(_def(WAR_EFFECTS, "decol_iw_ask_overlord"))
-        self.assertEqual(ask, "save_scope_as = decol_iw_subject set_variable = { name = decol_offer_pending days = 30 } "
-                              "overlord = { trigger_event = { id = decolonization_events.406 popup = yes } }")
+        self.assertEqual(ask, "save_scope_as = decol_iw_subject set_variable = { name = decol_offer_pending days = "
+                              "decol_overlord_answer_days } scope:decol_iw_territory = { set_variable = { name = "
+                              "decol_iw_awaiting_overlord days = decol_overlord_answer_days } } overlord = { "
+                              "trigger_event = { id = decolonization_events.406 popup = yes } }")
+
+    def test_nothing_sends_the_territory_twice(self):
+        # The wave skips a territory waiting on the overlord, and waits while a
+        # request to let a colony go is out; the pool sends no declaration then.
+        self.assertIn("NOT = { has_variable = decol_iw_awaiting_overlord }",
+                      _norm(_def(WAR_TRIGGERS, "decol_wave_candidate")))
+        step = _norm(_def(WAR_EFFECTS, "decol_wave_step"))
+        self.assertTrue(step.startswith("if = { limit = { has_variable = decol_wave_left OR = { has_variable = "
+                                        "decol_offer_pending has_variable = decol_overlord_asked } }"))
+        pool = _norm(_read("common", "on_actions", "extra_on_actions.txt"))
+        self.assertIn("colonial_empire_no_offer_pending = yes NOT = { has_variable = decol_overlord_asked } "
+                      "any_scope_state = { decol_iw_can_declare = yes } } modifier = { if = { limit = { "
+                      "decol_iw_bar_crumbling = yes } add = 20 } } trigger_event = { id = decolonization_events.70 }",
+                      pool)
+
+    def test_an_answer_acts_only_while_it_means_something(self):
+        answer = _norm(_def(WAR_EFFECTS, "decol_iw_overlord_answer"))
+        self.assertEqual(answer, "if = { limit = { has_game_rule = decolonization_enabled scope:decol_iw_subject ?= { "
+                                 "is_country_alive = yes } scope:decol_iw_territory ?= { owner ?= scope:decol_iw_subject "
+                                 "} } scope:decol_iw_subject = { $CHOICE$ = yes } } else_if = { limit = { "
+                                 "scope:decol_iw_subject ?= { is_country_alive = yes } } scope:decol_iw_subject = { "
+                                 "decol_iw_after_choice = yes } } scope:decol_iw_territory ?= { remove_variable = "
+                                 "decol_iw_awaiting_overlord }")
+
+    def test_the_war_the_overlord_chose(self):
+        # The subject opens talks only at a stalemate, and the overlord hears the end.
+        month = _norm(_def(WAR_EFFECTS, "decol_iw_war_month"))
+        self.assertIn("is_ai = yes OR = { AND = { decol_overlord_decides = no OR = { var:decol_iw_red_$N$ >= 6 "
+                      "var:decol_iw_months_$N$ >= decol_iw_crisis_war_months } } any_scope_war = {", month)
+        notices = _norm(_def(WAR_EFFECTS, "decol_iw_post_end_notices"))
+        self.assertIn("if = { limit = { decol_overlord_decides = yes overlord = { NOT = { country_rank >= "
+                      "rank_value:great_power } } } overlord = { post_notification = decol_iw_war_ends_notice } }",
+                      notices)
+        self.assertIn("if = { limit = { decol_overlord_decides = yes } overlord = { post_notification = "
+                      "decol_iw_war_unstarted_notice } }", _norm(_def(WAR_EFFECTS, "decol_iw_end_unstarted")))
 
     def test_each_answer_ends_the_lock(self):
         for effect in ("decol_iw_choice_concede", "decol_iw_choice_negotiate", "decol_iw_choice_fight"):
@@ -212,7 +270,7 @@ class DeclarationTests(unittest.TestCase):
             with self.subTest(option=letter):
                 option = _norm(options["decolonization_events.406." + letter])
                 self.assertIn("custom_tooltip = decolonization_events.406.%s_tt" % letter, option)
-                self.assertIn("hidden_effect = { scope:decol_iw_subject = { %s = yes } }" % effect, option)
+                self.assertIn("hidden_effect = { decol_iw_overlord_answer = { CHOICE = %s } }" % effect, option)
         self.assertIn("default_option = yes", options["decolonization_events.406.a"])
         self.assertIn("scope:decol_iw_subject = { decol_iw_has_free_slot = yes }",
                       _norm(_block(options["decolonization_events.406.c"], "trigger")))

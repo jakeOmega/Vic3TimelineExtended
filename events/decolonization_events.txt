@@ -5284,8 +5284,10 @@ decolonization_events.405 = {
 # saved the territory (scope:decol_iw_territory), its people
 # (scope:decol_iw_culture) and its preview. Each option gives the subject's
 # answer for it, the same effects as .70's (decol_iw_choice_*), and ends the
-# one-decision lock. The subject's own tooltips say "we", so each option says
-# what happens in its own words and runs the effects hidden.
+# one-decision lock; decol_iw_overlord_answer runs it only while the rule is
+# on and the subject still owns the territory, and otherwise only ends the
+# lock. The subject's own tooltips say "we", so each option says what happens
+# in its own words and runs the effects hidden.
 decolonization_events.406 = {
 	type = country_event
 	placement = scope:decol_iw_territory
@@ -5315,7 +5317,7 @@ decolonization_events.406 = {
 		ai_chance = { base = 4 }
 		custom_tooltip = decolonization_events.406.a_tt
 		hidden_effect = {
-			scope:decol_iw_subject = { decol_iw_choice_concede = yes }
+			decol_iw_overlord_answer = { CHOICE = decol_iw_choice_concede }
 		}
 	}
 
@@ -5325,7 +5327,7 @@ decolonization_events.406 = {
 		ai_chance = { base = 3 }
 		custom_tooltip = decolonization_events.406.b_tt
 		hidden_effect = {
-			scope:decol_iw_subject = { decol_iw_choice_negotiate = yes }
+			decol_iw_overlord_answer = { CHOICE = decol_iw_choice_negotiate }
 		}
 	}
 
@@ -5343,7 +5345,7 @@ decolonization_events.406 = {
 		ai_chance = { base = 1 }
 		custom_tooltip = decolonization_events.406.c_tt
 		hidden_effect = {
-			scope:decol_iw_subject = { decol_iw_choice_fight = yes }
+			decol_iw_overlord_answer = { CHOICE = decol_iw_choice_fight }
 		}
 	}
 }
