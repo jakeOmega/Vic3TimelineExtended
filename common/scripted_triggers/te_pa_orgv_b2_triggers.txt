@@ -107,11 +107,17 @@ te_pa_osa_protect_open = {
 	owner = root
 	te_pa_osa_v_st_protect <= te_history_month_index
 }
-# Open: a window running, its state open to it, the authority free.
+# Open: a window running, its state open to it, the authority free (50, or 25 with Terrorism and Antiterrorism: P5,
+# te_pa_osa_protect_authority_now).
 te_pa_osa_can_protect = {
 	has_variable = te_pa_c_deed_until
 	var:te_pa_c_deed_state ?= { te_pa_osa_protect_open = yes }
-	te_pa_free_authority >= te_pa_osa_protect_authority
+	te_pa_free_authority >= te_pa_osa_protect_authority_now
+}
+# Country scope: the modern doctrine (P5 of the play-test notes of 2026-12-03): Terrorism and Antiterrorism researched
+# halves the authority a state under guard holds (te_pa_osa_protect_tech_mult). Protect itself has no gate.
+te_pa_osa_protect_tech = {
+	has_technology_researched = terrorism_and_anti_terrorism
 }
 # The button (te_pa_osa_protect_sgui; scope:te_pa_row the organization's row whose page carries it, as Emergency
 # Measures'): one custom_tooltip a condition.
@@ -127,6 +133,6 @@ te_pa_osa_protect_row = {
 	}
 	custom_tooltip = {
 		text = te_pa_osa_protect_authority_tt
-		te_pa_free_authority >= te_pa_osa_protect_authority
+		te_pa_free_authority >= te_pa_osa_protect_authority_now
 	}
 }
