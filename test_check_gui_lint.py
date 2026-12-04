@@ -422,10 +422,12 @@ class ConstMovementPromoteTest(unittest.TestCase):
 
 
 class CustomLocContextTest(unittest.TestCase):
-    """Text a custom loc picks sees only the object its GetCustom is called on: #2253's te_pa_org_adj_row
-    ("[Country.GetAdjectiveNoFormatting]", picked through ScriptContainer.GetCustom twice) logged "New data types does
-    not contain a 'Country' data context" and "Data error in loc string 'te_pa_org_adj_row'" 891 times in a few minutes
-    (2026-12-02)."""
+    """Text a custom loc picks reads a data context only when the GetCustom call is made directly on it, and no other
+    of the widget's: #2253's te_pa_org_adj_row ("[Country.GetAdjectiveNoFormatting]", picked through
+    ScriptContainer.GetCustom twice) logged "New data types does not contain a 'Country' data context" and "Data error
+    in loc string 'te_pa_org_adj_row'" 891 times in a few minutes (2026-12-02), and
+    je_space_race_widget_fl_3_cf_lands_months ("[Country.MakeScope.ScriptValue(...)]", picked through
+    JournalEntry.GetCountry.GetCustom('sr_fl_3_cf_when')) 4,256 times in six minutes (2026-12-04, #2393)."""
 
     ENTRIES = ("name_c = {\n\ttype = container\n\ttext = { localization_key = oname_1 }\n}\n"
                "adj_c = {\n\ttype = container\n\ttext = { localization_key = adj_row }\n"
@@ -456,16 +458,61 @@ class CustomLocContextTest(unittest.TestCase):
             ("spliced", "adj_c", "Country"),
         ])
 
-    def test_the_caller_types(self):
+    def test_the_calls(self):
         text = ("[JournalEntry.GetCountry.GetCustom('a')] [SCOPE.sCountry('x').GetCustom('b')] [State.GetCustom('c')]"
-                " [Foo.GetCustom('d')]")
-        self.assertEqual(lint.custom_loc_callers([text]),
-                         {"a": {"Country"}, "b": {"Country"}, "c": {"State"}, "d": {"?Foo"}})
+                " [GetPlayer.GetCustom('d')] [SelectLocalization( Country.IsLocalPlayer, Country.GetCustom('e'), 'k' )]"
+                " [ROOT.GetCountry.GetCustom('f')] [ScriptContainer.MakeScope.Var('c').GetCountry.GetCustom('g')]")
+        calls = lint.custom_loc_callers([text])
+        self.assertEqual(calls, {"a": {"JournalEntry.GetCountry"}, "b": {"SCOPE.sCountry(..)"}, "c": {"State"},
+                                 "d": {"GetPlayer"}, "e": {"Country"}, "f": {"ROOT.GetCountry"},
+                                 "g": {"ScriptContainer.MakeScope.Var(..).GetCountry"}})
+        # a data context only for a call made directly on one: none through a promote, a scope or a global
+        self.assertEqual({e: lint.custom_call_context(c) for e, (c,) in calls.items()},
+                         {"a": None, "b": None, "c": "State", "d": None, "e": "Country", "f": None, "g": None})
+
+    def test_a_call_through_a_promote_gives_no_context(self):
+        # #2393: the colony fleet row called sr_fl_3_cf_when as JournalEntry.GetCountry.GetCustom, and the months key
+        # it picked read Country.; the weeks key and the words-only keys sit beside it. Called on the row's own Country,
+        # nothing is flagged; a key that reads the called-on object as ROOT never is.
+        entries = lint.custom_loc_entries(["when = {\n\ttype = country\n\ttext = { localization_key = waiting }\n"
+                                           "\ttext = { localization_key = weeks }\n"
+                                           "\ttext = { localization_key = months }\n}\n"
+                                           "staged = {\n\ttype = country\n\ttext = { localization_key = root_read }\n}\n"])
+        loc = {"waiting": "awaiting orders",
+               "weeks": "lands in #v [Country.MakeScope.ScriptValue('w')|0]#! weeks",
+               "months": "lands in #v [Country.MakeScope.ScriptValue('m')|0]#! months ([Country.MakeScope.ScriptValue('y')|0])",
+               "root_read": "[ROOT.Var('who').GetCulture.GetNameNoFormatting] National Union"}
+        for call, flagged in (("JournalEntry.GetCountry", ["months", "weeks"]), ("GetPlayer", ["months", "weeks"]),
+                              ("Country", [])):
+            with self.subTest(call=call):
+                text = f"[{call}.GetCustom('when')] [ROOT.GetCountry.GetCustom('staged')] [GetPlayer.GetCustom('staged')]"
+                found = lint.custom_loc_context_findings(entries, lint.custom_loc_callers([text]), loc)
+                self.assertEqual([(k, e, r) for k, e, r, _c in found], [(k, "when", "Country") for k in flagged])
+        # called both ways, an entry's keys may read neither's context
+        found = lint.custom_loc_context_findings(
+            entries, lint.custom_loc_callers(["[Country.GetCustom('when')] [JournalEntry.GetCountry.GetCustom('when')]"]),
+            loc)
+        self.assertEqual([k for k, _e, _r, _c in found], ["months", "weeks"])
+        self.assertIn("never through a promote", lint.custom_loc_context_message(*found[0]))
+
+    def test_the_colony_fleet_rows_call_on_the_rows_country(self):
+        # #2393: each slot's "lands in" line is called on the row's Country, which both mounts supply (te_je_country in
+        # the journal entry, the Timeline Extended window's frame), and so is the Fleets window's target intelligence
+        # (datacontext GetPlayer); the keys they pick read Country.
+        repo = os.path.dirname(os.path.abspath(__file__))
+        rows = lint._read(os.path.join(repo, "gui", "journal_entry_widgets", "sr_fleets_generated_rows.gui"))
+        calls = lint.custom_loc_callers([lint.strip_comments(rows)])
+        for n in range(1, 10):
+            for entry in (f"sr_fl_{n}_cf_when", f"sr_fl_{n}_target_intel"):
+                with self.subTest(entry=entry):
+                    self.assertEqual(calls.get(entry), {"Country"})
 
     def test_none_in_the_repository(self):
-        # CI doesn't run the lint, so this is the gate over every custom loc entry in the mod. The space race fleet
-        # rows' target intel (sr_fl_<n>_target_intel, called on JournalEntry.GetCountry) read JournalEntry in its 18
-        # keys until #2256 rooted them in the Country.
+        # CI doesn't run the lint, so this is the gate over every custom loc entry in the mod. Until #2393 the lint took
+        # a call through a promote for one on the type its chain ends on, and the space race's colony fleet rows
+        # (sr_fl_<n>_cf_when), its target intelligence (sr_fl_<n>_target_intel), its colony ship hold line
+        # (sr_cf_hold_why) and Private Actors' staged names (te_pa_org_name_cn, te_pa_org_pt_name_cn) read Country
+        # through JournalEntry.GetCountry, GetPlayer or ROOT.GetCountry: 50 keys.
         repo = os.path.dirname(os.path.abspath(__file__))
         loc = {}
         for p in sorted(glob.glob(os.path.join(repo, "localization", "english", "**", "*.yml"), recursive=True)):

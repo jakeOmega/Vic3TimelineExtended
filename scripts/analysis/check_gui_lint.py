@@ -32,9 +32,10 @@ ERROR (exit 1):
     promote"); test_check_gui_lint.py checks every .gui and English loc file
   - an added loc value a customizable_localization entry picks (directly, or
     through a $key$ splice or a quoted key) that roots an expression in a data
-    context the entry's GetCustom calls are not made on (Country. in an entry
-    called on ScriptContainer): the game logs "New data types does not contain
-    a 'Country' data context" at every draw (a WARN for one already on --base;
+    context its GetCustom calls are not all made directly on (Country. in an
+    entry called on ScriptContainer, or as JournalEntry.GetCountry.GetCustom
+    or GetPlayer.GetCustom): the game logs "New data types does not contain a
+    'Country' data context" at every draw (a WARN for one already on --base;
     test_check_gui_lint.py checks every English loc value)
 WARN:
   - "unproven": a widget type, property, blockoverride name, data function,
@@ -133,32 +134,45 @@ def const_movement_message(chain, step):
             f"of a Variable Is Const\")")
 
 
-# Text a customizable_localization entry picks is drawn in the entry's own data context, the object its GetCustom was
-# called on, not in the widget's. #2253 made te_pa_org_adj_row "[Country.GetAdjectiveNoFormatting]", picked through
-# ScriptContainer.GetCustom('te_pa_org_name_c') and a generated name key's ScriptContainer.GetCustom('te_pa_org_adj_c'),
-# and the game logged, at every draw of the row (891 times in a few minutes, until the window stopped answering;
-# error.log of run 20261202T123116Z):
-#   [pdx_data_callstack.cpp:325]: New data types does not contain a 'Country' data context
-#   [pdx_data_callstack.cpp:16]: No context supplied (Use SetDataContext), wanted context of type 'Country' for
-#                                'Country.GetAdjectiveNoFormatting'
-#   [pdx_data_localize_helper.cpp:286]: FetchData failed for 'Country.GetAdjectiveNoFormatting'
-#   [pdx_data_localize.cpp:151]: Data error in loc string 'te_pa_org_adj_row'
-# Vanilla reads only the called-on object there: JournalEntry.GetCustom('get_sepoy_mutiny_progress_bengal') picks keys
-# that read JournalEntry.GetCurrentBarValue (00_ip2_custom_loc.txt, ip2_misc_03_l_english.yml), and the Banking
-# dashboard's Country.GetCustom entries pick keys that read Country. So a key an entry picks (directly, through a $key$
-# splice or a quoted key, all the way down) may root an expression only in the type every call of the entry is made on,
-# in a scope (SCOPE, ROOT, THIS) or in a global (GetPlayer, GetGlobalVariable, Concept, TimeKeeper). An entry nothing
-# calls is not judged.
-GET_CUSTOM_CALL = re.compile(r"(\w+)(?:\((?:[^()]|\([^()]*\))*\))?\.GetCustom\(\s*'([\w.\-]+)'")
-CUSTOM_CALLER_TYPE = {
-    "Country": "Country", "GetCountry": "Country", "GetPlayer": "Country", "GetOwner": "Country",
-    "sCountry": "Country", "State": "State", "GetState": "State", "sState": "State",
-    "ScriptContainer": "ScriptContainer", "InterestGroup": "InterestGroup", "GetInterestGroup": "InterestGroup",
-    "JournalEntry": "JournalEntry", "Building": "Building", "Character": "Character", "sCharacter": "Character",
-    "PoliticalMovement": "PoliticalMovement", "Company": "Company", "Culture": "Culture", "sCulture": "Culture",
-}
+# Text a customizable_localization entry picks reads a data context only when the GetCustom call is made directly on
+# that context, as Country.GetCustom('x') on a widget whose data holds a Country. Through anything else (a promote, a
+# scope or a global: JournalEntry.GetCountry.GetCustom, GetPlayer.GetCustom, ROOT.GetCountry.GetCustom) it has none,
+# not even the type the chain ends on; and called directly on one context it has no other of the widget's.
+# - 2026-12-02 (run 20261202T123116Z, error.log, 891 times in a few minutes, until the window stopped answering):
+#   #2253's te_pa_org_adj_row, "[Country.GetAdjectiveNoFormatting]", picked through ScriptContainer.GetCustom on a row
+#   that sat under its Country:
+#     [pdx_data_callstack.cpp:325]: New data types does not contain a 'Country' data context
+#     [pdx_data_callstack.cpp:16]: No context supplied (Use SetDataContext), wanted context of type 'Country' for
+#                                  'Country.GetAdjectiveNoFormatting'
+#     [pdx_data_localize_helper.cpp:286]: FetchData failed for 'Country.GetAdjectiveNoFormatting'
+#     [pdx_data_localize.cpp:151]: Data error in loc string 'te_pa_org_adj_row'
+# - 2026-12-04 (the owner's 2029 session, 15:24:58 to 15:30:49, debug.log and error.log alike, 4,256 draws a log):
+#   JournalEntry.GetCountry.GetCustom('sr_fl_3_cf_when') picked je_space_race_widget_fl_3_cf_lands_months, whose
+#   [Country.MakeScope.ScriptValue('sr_disp_fl_3_months_left')] logged the same four lines (#2393). This lint had
+#   taken the call for one on a Country (the chain's last step), as the GUI guide then did.
+# Seen working: Country.GetCustom entries whose keys read Country. (Banking, Tax Code, Nuclear Deterrence: about 150
+# entries, under te_je_country's datacontext or a panel's own Country, and none in any archived log), and vanilla's
+# JournalEntry.GetCustom('get_sepoy_mutiny_progress_bengal'), whose keys read JournalEntry.GetCurrentBarValue. Vanilla
+# reads the called-on object itself as ROOT, through any call (SINGULAR_DEMONYM_DEFAULT's ROOT.GetCulture by
+# SCOPE.sCulture('x').GetCustom; coup_je_reason_text_1's ROOT.Var by ROOT.GetCountry.GetCustom). So a key an entry
+# picks (directly, through a $key$ splice or a quoted key, all the way down) may root an expression in a data context
+# only when every call of the entry is made directly on that one, and in a scope (SCOPE, ROOT, THIS) or a global
+# (GetPlayer, GetGlobalVariable, Concept, TimeKeeper) always. Vanilla's one key read through a promote,
+# IMPOSE_LAW_NO_OPTIONS_NO_COOLDOWN's Law. by Law.GetCountry.GetCustom('impose_law_error'), has never been seen
+# drawn, so the chain's first context counts as none too. An entry nothing calls is not judged.
+GET_CUSTOM_CALL = re.compile(r"((?:[A-Za-z_]\w*(?:\((?:[^()]|\([^()]*\))*\))?\.)+)GetCustom\(\s*'([\w.\-]+)'")
+DATA_CONTEXT = re.compile(r"[A-Z][a-z]\w*")
 LOC_ROOT = re.compile(r"(?:^|[(,])\s*([A-Z][a-z]\w*)\s*\.")
 GLOBAL_ROOTS = ("TimeKeeper",)
+
+
+def custom_call_context(chain):
+    """The data context a GetCustom call made on `chain` (the text before .GetCustom) gives the text it picks: the
+    context itself for a call made directly on one (Country, ScriptContainer, JournalEntry), None for any other call
+    (through a promote, a scope or a global)."""
+    if DATA_CONTEXT.fullmatch(chain) and not chain.startswith(("Get", "Access")):
+        return chain
+    return None
 
 
 def custom_loc_entries(texts):
@@ -172,11 +186,13 @@ def custom_loc_entries(texts):
 
 
 def custom_loc_callers(texts):
-    """{entry: {the type each GetCustom call is made on, or '?<token>' when unknown}} over .gui and loc text."""
+    """{entry: {what each GetCustom call is made on, its arguments shown as (..)}} over .gui and loc text:
+    "Country" for Country.GetCustom, "JournalEntry.GetCountry" for JournalEntry.GetCountry.GetCustom."""
     out = {}
     for text in texts:
         for m in GET_CUSTOM_CALL.finditer(text):
-            out.setdefault(m.group(2), set()).add(CUSTOM_CALLER_TYPE.get(m.group(1), "?" + m.group(1)))
+            chain = re.sub(r"\((?:[^()]|\([^()]*\))*\)", "(..)", m.group(1)[:-1])
+            out.setdefault(m.group(2), set()).add(chain)
     return out
 
 
@@ -191,13 +207,15 @@ def loc_roots(value):
 
 
 def custom_loc_context_findings(entries, callers, loc):
-    """(key, entry, root, caller types) for each key an entry picks that roots an expression in a data context the
-    entry is not called on."""
+    """(key, entry, root, the calls) for each key an entry picks that roots an expression in a data context not every
+    call of the entry gives it (custom_call_context)."""
     found = []
     for entry, keys in sorted(entries.items()):
-        types = callers.get(entry)
-        if not types or any(t.startswith("?") for t in types):
+        calls = callers.get(entry)
+        if not calls:
             continue
+        given = {custom_call_context(c) for c in calls}
+        allowed = given if len(given) == 1 and None not in given else set()
         seen, stack = set(), list(keys)
         while stack:
             key = stack.pop()
@@ -210,18 +228,29 @@ def custom_loc_context_findings(entries, callers, loc):
                 stack += loc_args(e)
         for key in sorted(seen):
             for root in dict.fromkeys(loc_roots(loc[key])):
-                if types != {root}:
-                    found.append((key, entry, root, tuple(sorted(types))))
+                if root not in allowed:
+                    found.append((key, entry, root, tuple(sorted(calls))))
     return found
 
 
-def custom_loc_context_message(key, entry, root, types):
-    return (f"{key}: reads {root}. as custom loc text ({entry}, called on {'/'.join(types)}): a key a custom loc picks "
-            f"sees only the object its GetCustom is called on, so the game logs \"New data types does not contain a "
-            f"'{root}' data context\" and \"Data error in loc string\" at every draw (te_pa_org_adj_row, 891 times in a "
-            f"few minutes, 2026-12-02). Read it in the widget's own key around the GetCustom call, or root it in "
-            f"{'/'.join(types)}, a scope or a global (GUI guide, \"Text a Custom Localization Picks Sees Only What It "
-            f"Is Called On\")")
+GUIDE_SECTION = "Text a Custom Localization Picks Reads a Data Context Only When Called Directly on It"
+
+
+def custom_loc_context_message(key, entry, root, calls):
+    calls_text = ", ".join(f"{c}.GetCustom" for c in calls)
+    given = {custom_call_context(c) for c in calls}
+    if None in given or len(given) > 1:
+        why = ("text a custom loc picks reads a data context only when every call is made directly on that context, "
+               "never through a promote, a scope or a global (je_space_race_widget_fl_3_cf_lands_months, by "
+               "JournalEntry.GetCountry.GetCustom, 4,256 times in six minutes, 2026-12-04)")
+    else:
+        why = ("text a custom loc picks reads only the data context its GetCustom is called on, no other of the "
+               "widget's (te_pa_org_adj_row, 891 times in a few minutes, 2026-12-02)")
+    return (f"{key}: reads {root}. as custom loc text ({entry}, called as {calls_text}): {why}, so the game logs \"New "
+            f"data types does not contain a '{root}' data context\" and \"Data error in loc string\" at every draw. "
+            f"Call it on the widget's own {root} ({root}.GetCustom) if the widget has one, read the object it is "
+            f"called on as ROOT (ROOT.GetCountry, ROOT.Var('x')) where no widget draws it, or put the read in the "
+            f"widget's own key around the call (GUI guide, \"{GUIDE_SECTION}\")")
 
 
 def promote_as_argument(text):

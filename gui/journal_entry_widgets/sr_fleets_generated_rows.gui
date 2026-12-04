@@ -2755,7 +2755,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_transit_frac') )]"
 			}
 			blockoverride "slot_eta" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_1_cf_when')]"
+				text = "[Country.GetCustom('sr_fl_1_cf_when')]"
 			}
 		}
 
@@ -2771,7 +2771,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_transit_frac') )]"
 			}
 			blockoverride "slot_eta" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_2_cf_when')]"
+				text = "[Country.GetCustom('sr_fl_2_cf_when')]"
 			}
 		}
 
@@ -2787,7 +2787,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_transit_frac') )]"
 			}
 			blockoverride "slot_eta" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_3_cf_when')]"
+				text = "[Country.GetCustom('sr_fl_3_cf_when')]"
 			}
 		}
 
@@ -2803,7 +2803,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_transit_frac') )]"
 			}
 			blockoverride "slot_eta" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_4_cf_when')]"
+				text = "[Country.GetCustom('sr_fl_4_cf_when')]"
 			}
 		}
 
@@ -2819,7 +2819,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_transit_frac') )]"
 			}
 			blockoverride "slot_eta" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_5_cf_when')]"
+				text = "[Country.GetCustom('sr_fl_5_cf_when')]"
 			}
 		}
 
@@ -2835,7 +2835,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_transit_frac') )]"
 			}
 			blockoverride "slot_eta" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_6_cf_when')]"
+				text = "[Country.GetCustom('sr_fl_6_cf_when')]"
 			}
 		}
 
@@ -2851,7 +2851,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_transit_frac') )]"
 			}
 			blockoverride "slot_eta" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_7_cf_when')]"
+				text = "[Country.GetCustom('sr_fl_7_cf_when')]"
 			}
 		}
 
@@ -2867,7 +2867,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_transit_frac') )]"
 			}
 			blockoverride "slot_eta" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_8_cf_when')]"
+				text = "[Country.GetCustom('sr_fl_8_cf_when')]"
 			}
 		}
 
@@ -2883,7 +2883,7 @@ types sr_fleets_generated_rows_types
 				value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_transit_frac') )]"
 			}
 			blockoverride "slot_eta" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_9_cf_when')]"
+				text = "[Country.GetCustom('sr_fl_9_cf_when')]"
 			}
 		}
 	}
@@ -59135,7 +59135,7 @@ types sr_fleets_generated_rows_types
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_repair_pct')|0]%"
 			}
 			blockoverride "fp_intel" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_1_target_intel')]"
+				text = "[Country.GetCustom('sr_fl_1_target_intel')]"
 			}
 		}
 		te_sr_note = {
@@ -59475,7 +59475,7 @@ types sr_fleets_generated_rows_types
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_repair_pct')|0]%"
 			}
 			blockoverride "fp_intel" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_2_target_intel')]"
+				text = "[Country.GetCustom('sr_fl_2_target_intel')]"
 			}
 		}
 		te_sr_note = {
@@ -59815,7 +59815,7 @@ types sr_fleets_generated_rows_types
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_repair_pct')|0]%"
 			}
 			blockoverride "fp_intel" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_3_target_intel')]"
+				text = "[Country.GetCustom('sr_fl_3_target_intel')]"
 			}
 		}
 		te_sr_note = {
@@ -60155,7 +60155,7 @@ types sr_fleets_generated_rows_types
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_repair_pct')|0]%"
 			}
 			blockoverride "fp_intel" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_4_target_intel')]"
+				text = "[Country.GetCustom('sr_fl_4_target_intel')]"
 			}
 		}
 		te_sr_note = {
@@ -60495,7 +60495,7 @@ types sr_fleets_generated_rows_types
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_repair_pct')|0]%"
 			}
 			blockoverride "fp_intel" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_5_target_intel')]"
+				text = "[Country.GetCustom('sr_fl_5_target_intel')]"
 			}
 		}
 		te_sr_note = {
@@ -60835,7 +60835,7 @@ types sr_fleets_generated_rows_types
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_repair_pct')|0]%"
 			}
 			blockoverride "fp_intel" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_6_target_intel')]"
+				text = "[Country.GetCustom('sr_fl_6_target_intel')]"
 			}
 		}
 		te_sr_note = {
@@ -61175,7 +61175,7 @@ types sr_fleets_generated_rows_types
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_repair_pct')|0]%"
 			}
 			blockoverride "fp_intel" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_7_target_intel')]"
+				text = "[Country.GetCustom('sr_fl_7_target_intel')]"
 			}
 		}
 		te_sr_note = {
@@ -61515,7 +61515,7 @@ types sr_fleets_generated_rows_types
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_repair_pct')|0]%"
 			}
 			blockoverride "fp_intel" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_8_target_intel')]"
+				text = "[Country.GetCustom('sr_fl_8_target_intel')]"
 			}
 		}
 		te_sr_note = {
@@ -61855,7 +61855,7 @@ types sr_fleets_generated_rows_types
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_repair_pct')|0]%"
 			}
 			blockoverride "fp_intel" {
-				text = "[JournalEntry.GetCountry.GetCustom('sr_fl_9_target_intel')]"
+				text = "[Country.GetCustom('sr_fl_9_target_intel')]"
 			}
 		}
 		te_sr_note = {

@@ -3291,7 +3291,8 @@ def render_custom_loc() -> str:
                 # then in months and the year, as the abstract rows read (CF_WEEKS_SHOWN).
                 # A store at Earth (§ 14): under Automatic the next launch draws it;
                 # under By Hand the lowest takes the month's loads and the others
-                # await orders.
+                # await orders. The in-flight keys read Country, so the row calls it as
+                # Country.GetCustom (_cf_fleet_row; #2393).
                 f"sr_fl_{n}_cf_when = {{", "\ttype = country", "\trandom_valid = no", "",
                 "\ttext = {", f"\t\ttrigger = {{ sr_fl_cf_founds_itself = {{ N = {n} }} {var(n, 'has_site_here')} = yes "
                 f"{var(n, 'enemy_here')} = yes }}",
@@ -3323,8 +3324,10 @@ def render_custom_loc() -> str:
             out += ["\ttext = {", f"\t\ttrigger = {{ has_variable = {var(n, 'target')} var:{var(n, 'target')} = {w.index} }}",
                     f"\t\tlocalization_key = sr_site_name_{w.key}", "\t}"]
         out += ["\ttext = {", "\t\tlocalization_key = sr_fl_target_none", "\t}", "}", "",
-                # The keys it picks root their reads in Country, the object GetCustom is called on: text a
-                # custom loc picks sees nothing else (JournalEntry failed at every draw, #2256).
+                # The keys it picks read Country, so every call is Country.GetCustom, on the widget's own
+                # Country: text a custom loc picks reads a data context only when the call is made directly on
+                # it, never through JournalEntry.GetCountry (#2393; GUI guide, "Text a Custom Localization Picks
+                # Reads a Data Context Only When Called Directly on It").
                 f"sr_fl_{n}_target_intel = {{", "\ttype = country", "\trandom_valid = no", "",
                 "\ttext = {", f"\t\ttrigger = {{ NOT = {{ has_variable = {var(n, 'target')} }} }}",
                 "\t\tlocalization_key = sr_fl_target_intel_none", "\t}",
@@ -3609,7 +3612,12 @@ def _cf_fleet_row(n: int) -> list[str]:
                      f'tooltip = "je_space_race_widget_fl_{n}_colony_tt"')
     out += _override("slot_name", f"text = \"[JournalEntry.GetCountry.GetCustom('sr_fl_{n}_cf_name')]\"")
     out += _override("slot_frac", _frac(f"sr_disp_fl_{n}_transit_frac"))
-    out += _override("slot_eta", f"text = \"[JournalEntry.GetCountry.GetCustom('sr_fl_{n}_cf_when')]\"")
+    # When it lands: the keys sr_fl_<n>_cf_when picks read Country (the weeks, the
+    # months and the year), so it is called on the row's own Country, which both
+    # mounts supply (te_je_country in the entry, the window's frame). Called as
+    # JournalEntry.GetCountry.GetCustom, the picked text had no Country and drew
+    # blank, 4,256 times in six minutes in debug.log (#2393).
+    out += _override("slot_eta", f"text = \"[Country.GetCustom('sr_fl_{n}_cf_when')]\"")
     return out + ["\t\t}"]
 
 
@@ -3675,7 +3683,9 @@ def _fleet_page(n: int) -> list[str]:
     for code, word in enumerate(("none", "earth", "port", "flight")):
         out += _override(f"fp_dock_{word}", f'visible = "[{_eq(f"sr_disp_fl_{n}_dock", code)}]"')
     out += _override("fp_repair", f'raw_text = "[{_sv(f"sr_disp_fl_{n}_repair_pct")}|0]%"')
-    out += _override("fp_intel", f"text = \"[JournalEntry.GetCountry.GetCustom('sr_fl_{n}_target_intel')]\"")
+    # What we know of its target: the keys it picks read Country, so it is called
+    # on the window's own Country (datacontext GetPlayer, te_sr_fleet_popup; #2393).
+    out += _override("fp_intel", f"text = \"[Country.GetCustom('sr_fl_{n}_target_intel')]\"")
     return out + ["\t\t}"]
 
 

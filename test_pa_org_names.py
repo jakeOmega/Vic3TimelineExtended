@@ -168,7 +168,7 @@ class GeneratedKeysTest(unittest.TestCase):
                 self.assertIn(f"var:te_pa_org_name_stage ?= {n} ", trigger)
                 self.assertEqual(sorted(int(x) for x in re.findall(r"var:te_pa_org_mvn_stage \?= (\d+)", trigger)),
                                  sorted(self.number(m) for m in types))
-                self.assertIn(f"[Country.MakeScope.Var('te_pa_l_who').{link}.GetNameNoFormatting]",
+                self.assertIn(f"[ROOT.Var('te_pa_l_who').{link}.GetNameNoFormatting]",
                               self.loc[f"te_pa_oname_f{letter}_{n}"])
             for m in NAMED:
                 key = gen.org_flat_key(n, plan(), m)
