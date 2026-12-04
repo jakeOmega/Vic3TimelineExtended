@@ -177,11 +177,12 @@ movements abroad, and one at peace without Mass Conscription feeds anti-war
 movements. Movements are covered in [Government, laws and
 characters](06-politics.md).
 
-The Technocratic model has a movement of its own, the Technocratic Movement,
-which seldom forms on its own. It becomes much likelier to form in every
-country with Central Archives as the model's share of world culture grows, and
-likelier still in a country that trails a leading cultural power running
-Technocracy. Pops there also join it more readily.
+The Technocratic model has a movement of its own, the Technocratic Movement.
+It is less likely to form than most movements while the model holds little of
+world culture. Once the model holds more than 5%, the movement becomes likelier
+to form in every country with Central Archives, and pops everywhere join it
+more readily, the more so the larger the share. It is likelier still in a
+country that trails a leading cultural power running Technocracy.
 
 ### Cultural programs
 

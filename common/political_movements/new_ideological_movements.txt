@@ -1367,12 +1367,13 @@ movement_technocratic = {
 			add = 0.10
 		}
 
-		# The example abroad: the Technocratic model's share of world culture
-		# draws more of the same pops (te_tcm_pop_example_mult), so a movement
-		# the creation weight picks also reaches the support it needs to form.
+		# The soft cap and the example abroad (te_tcm_pop_example_mult): x0.6
+		# with no technocratic share of world culture, rising with the share
+		# (x1 at 25%), so the movement seldom reaches the support it needs to
+		# form unless the Technocratic model is strong.
 		if = {
 			limit = {
-				owner ?= { te_tcm_model_counts = yes }
+				exists = owner
 			}
 			multiply = {
 				value = owner.te_tcm_pop_example_mult
@@ -1426,5 +1427,9 @@ movement_technocratic = {
 				}
 			}
 		}
+
+		# Vanilla's post-defeat damping, last as in every vanilla ideological
+		# movement. Movement scope: it reads this.days_since_movement_defeated.
+		add = movement_radicalism_suppressed_after_civil_war
 	}
 }

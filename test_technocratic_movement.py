@@ -8,8 +8,9 @@ Movement has the design.
   Technocracy and Algorithmic Governance;
 - the movement forms with Central Archives and not under either law, disbands under either, and reads its creation
   weight from one script value; nothing in it reads is_ai;
-- the creation weight's figures give the PR's worked cases: about a twentieth of a peer's (100) with no technocratic
-  power, several peers' under a leader running the model;
+- the creation weight's steps, and the PR's worked cases: a twentieth of a peer's (100) with no technocratic power,
+  several peers' under a leader running the model; the pop-support multiplier, below 1 with no technocratic share;
+- vanilla's post-defeat damping, at movement scope;
 - the cultural hegemony's Technocratic model pushes on it first;
 - its localization, the shared icon's allowlist entry, and the docs that describe it.
 """
@@ -82,6 +83,11 @@ def dop_laws():
             if field(block, "group") == GROUP and field(block, "parent") is None:
                 out.add(name)
     return out
+
+
+def shape(node):
+    """A block as nested (key, operator, value) tuples in file order, for checking a script value's steps."""
+    return tuple((k, op, shape(v) if isinstance(v, (dict, list)) else v) for k, op, v in entries(node))
 
 
 def number(name):
@@ -158,12 +164,33 @@ class MovementTests(unittest.TestCase):
             self.assertIn(desc, weight)
         self.assertIn("owner.te_tcm_pop_example_mult", weight)
 
+    def test_post_defeat_damping_at_movement_scope(self):
+        # Vanilla's 19 ideological movements end additional_radicalism_factors with this line. It reads
+        # this.days_since_movement_defeated, so it must sit at movement scope, not inside owner = { }.
+        factors = list(entries(field(self.block, "additional_radicalism_factors")))
+        self.assertEqual(factors[-1], ("add", "=", "movement_radicalism_suppressed_after_civil_war"))
+        for key, _, value in factors:
+            if isinstance(value, (dict, list)):
+                self.assertNotIn("movement_radicalism_suppressed_after_civil_war", flat(value), key)
+
+    def test_the_pop_support_cap_applies_everywhere(self):
+        # The multiplier is read for every pop with an owner, not only where the model counts: with no
+        # technocratic share it is te_tcm_pop_floor, below 1, which is the soft cap on forming.
+        weight = list(entries(field(self.block, "pop_support_weight")))
+        key, _, last = weight[-1]
+        self.assertEqual(key, "if")
+        self.assertEqual(shape(last), (
+            ("limit", "=", (("exists", "=", "owner"),)),
+            ("multiply", "=", (("value", "=", "owner.te_tcm_pop_example_mult"),
+                               ("desc", "=", '"TE_TECHNOCRATIC_MODEL_ABROAD"'))),
+        ))
+
     def test_never_secedes(self):
         self.assertEqual(field(field(field(self.block, "secession"), "possible"), "always"), "no")
 
 
 class CreationWeightTests(unittest.TestCase):
-    """The weight's figures, and the two cases the PR and cultural_hegemony.md give."""
+    """The weight's figures, the steps of the script value, and the cases the PR and cultural_hegemony.md give."""
 
     @classmethod
     def setUpClass(cls):
@@ -173,27 +200,77 @@ class CreationWeightTests(unittest.TestCase):
         cls.per_point = number("te_tcm_weight_per_share_point")
         cls.per_benchmark = number("te_tcm_weight_per_benchmark")
         cls.step = number("te_tcm_tech_step")
+        cls.pop_floor = number("te_tcm_pop_floor")
+        cls.pop_per_point = number("te_tcm_pop_per_share_point")
 
     def weight(self, share, benchmark, techs):
+        # te_tcm_creation_weight's steps, in its order (test_the_script_values_steps holds the order)
         w = self.base
         if share >= self.min_share:
-            w += min(share, self.max_share) * self.per_point
+            w += (min(share, self.max_share) - self.min_share) * self.per_point
         w += benchmark * self.per_benchmark
         return w * (1 + self.step * techs)
+
+    def pop_mult(self, share):
+        m = self.pop_floor
+        if share >= self.min_share:
+            m += (min(share, self.max_share) - self.min_share) * self.pop_per_point
+        return m
 
     def test_no_technocratic_power(self):
         self.assertEqual(self.weight(share=4, benchmark=0, techs=0), 5)
         self.assertAlmostEqual(self.weight(share=4, benchmark=0, techs=3), 8.75)
         self.assertLess(self.weight(share=4, benchmark=0, techs=3), PEER_WEIGHT / 10)
 
+    def test_the_share_ramps_without_a_step(self):
+        self.assertEqual(self.weight(share=5, benchmark=0, techs=0), self.weight(share=4.9, benchmark=0, techs=0))
+        self.assertAlmostEqual(self.weight(share=6, benchmark=0, techs=0), 10)
+        self.assertAlmostEqual(self.pop_mult(5), self.pop_mult(4.9))
+
     def test_one_strong_technocratic_leader(self):
         benchmark = (30 - 1) / 100 * 3
         self.assertAlmostEqual(benchmark, 0.87)
-        self.assertAlmostEqual(self.weight(share=30, benchmark=benchmark, techs=2), 363)
+        self.assertAlmostEqual(self.weight(share=30, benchmark=benchmark, techs=2), 325.5)
         self.assertGreater(self.weight(share=30, benchmark=benchmark, techs=2), 3 * PEER_WEIGHT)
 
     def test_a_technocratic_runner_up(self):
-        self.assertAlmostEqual(self.weight(share=20, benchmark=0, techs=2), 157.5)
+        self.assertAlmostEqual(self.weight(share=20, benchmark=0, techs=2), 120)
+
+    def test_the_pop_support_multiplier(self):
+        self.assertAlmostEqual(self.pop_mult(0), 0.6)
+        self.assertLess(self.pop_mult(0), 1)
+        self.assertAlmostEqual(self.pop_mult(25), 1)
+        self.assertAlmostEqual(self.pop_mult(30), 1.1)
+        self.assertAlmostEqual(self.pop_mult(90), 1.7)
+
+    def test_the_script_values_steps(self):
+        # The Python formula above is only as good as this: the script value's own steps, in order
+        self.assertEqual(shape(top(VALUES, "te_tcm_creation_weight")), (
+            ("value", "=", "te_tcm_base_weight"),
+            ("if", "=", (
+                ("limit", "=", (("te_tcm_model_counts", "=", "yes"),)),
+                ("add", "=", (("value", "=", "global_var:ch_ideology_technocratic_share"),
+                              ("max", "=", "te_tcm_max_share"),
+                              ("subtract", "=", "te_tcm_min_share"),
+                              ("multiply", "=", "te_tcm_weight_per_share_point"))),
+            )),
+            ("if", "=", (
+                ("limit", "=", (("te_tcm_leader_pull_counts", "=", "yes"),)),
+                ("add", "=", (("value", "=", "var:ch_benchmark_applied"),
+                              ("multiply", "=", "te_tcm_weight_per_benchmark"))),
+            )),
+            ("multiply", "=", "te_tcm_tech_mult"),
+        ))
+        self.assertEqual(shape(top(VALUES, "te_tcm_pop_example_mult")), (
+            ("value", "=", "te_tcm_pop_floor"),
+            ("if", "=", (
+                ("limit", "=", (("te_tcm_model_counts", "=", "yes"),)),
+                ("add", "=", (("value", "=", "global_var:ch_ideology_technocratic_share"),
+                              ("max", "=", "te_tcm_max_share"),
+                              ("subtract", "=", "te_tcm_min_share"),
+                              ("multiply", "=", "te_tcm_pop_per_share_point"))),
+            )),
+        ))
 
     def test_the_script_value_has_the_formulas_terms(self):
         text = flat(top(VALUES, "te_tcm_creation_weight"))
@@ -210,10 +287,11 @@ class CreationWeightTests(unittest.TestCase):
         counts = flat(top(TRIGGERS, "te_tcm_model_counts"))
         self.assertIn("je_cultural_hegemony", counts)
         self.assertIn("te_tcm_min_share", counts)
-        leader = flat(top(TRIGGERS, "te_tcm_leader_pull_counts"))
-        self.assertIn("global_var:ch_rank_1_ideology", leader)
-        self.assertIn("13", leader)  # ch_set_political_model's code for the Technocratic model
-        self.assertIn("ch_trails_hegemon", leader)
+        # 13 is ch_set_political_model's code for the Technocratic model
+        self.assertEqual(shape(top(TRIGGERS, "te_tcm_leader_pull_counts")), (
+            ("global_var:ch_rank_1_ideology", "?=", "13"),
+            ("ch_trails_hegemon", "=", "yes"),
+        ))
 
 
 class HegemonyTests(unittest.TestCase):
