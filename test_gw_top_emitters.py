@@ -22,8 +22,10 @@ SV = "JournalEntry.GetCountry.MakeScope.ScriptValue('{}')"
 # leader's scope, the rest in the viewer's.
 DISPLAY_VALUES = ["gw_disp_own_emis", "gw_disp_own_share_pct", "gw_disp_own_cum", "gw_disp_is_treaty_bound",
                   "gw_disp_emitters_state", "gw_disp_emitters_total",
-                  "gw_disp_emitters_more", "gw_disp_emitters_own_rank"]
+                  "gw_disp_emitters_more", "gw_disp_emitters_own_rank", "gw_disp_emitters_past_list"]
 LIST = "JournalEntry.GetCountry.MakeScope.GetList('gw_te_top')"
+MORE_LIST = "JournalEntry.GetCountry.MakeScope.GetList('gw_te_more')"
+MORE_FLAG = "gw_emitters_more_open"
 
 
 def _read(path, comments=False):
@@ -70,8 +72,8 @@ class EmitterTestTest(unittest.TestCase):
     def test_one_test_for_the_count_the_list_the_rank_and_the_full_list(self):
         effects = _read(EFFECTS)
         refresh = _body(effects, "gw_top_emitters_refresh")
-        # count, the list, the fifth, own country, rank
-        self.assertEqual(refresh.count("gw_is_ranked_emitter = yes"), 5)
+        # count, the list, the fifth, Show More's list (2026-12-04), own country, rank
+        self.assertEqual(refresh.count("gw_is_ranked_emitter = yes"), 6)
         full = _body(_read(SGUIS), "gw_top_emitters_sgui")
         self.assertIn("gw_is_ranked_emitter = yes", full)
 
@@ -248,7 +250,8 @@ class RowTest(unittest.TestCase):
         self.assertNotIn('block "', self.row)
         self.assertRegex(self.section, rf'datamodel = "\[{re.escape(LIST)}\]"\s*item = \{{\s*gw_emitter_row = \{{\s*'
                                        r'datacontext = "\[Scope\.GetState\]"\s*\}\s*\}')
-        self.assertEqual(self.section.count("gw_emitter_row = {"), 1)
+        # One row type, drawn by the five's list and by Show More's (2026-12-04).
+        self.assertEqual(self.section.count("gw_emitter_row = {"), 2)
         self.assertNotIn("Var('gw_emitter_", self.gui)
         self.assertIn(f'visible = "[Not( IsDataModelEmpty( {LIST} ) )]"', self.section)   # the headings
         # "Our country" is the local player's own row.
@@ -296,8 +299,10 @@ class RowTest(unittest.TestCase):
                                            rf'text = "{key}"')
         self.assertRegex(self.section, rf"minimumsize = \{{ 480 -1 \}}\s*spacing = 4\s*visible = \"\[EqualTo_CFixedPoint\( "
                                        rf"{re.escape(state)}, '\(CFixedPoint\)2' \)\]\"")
-        self.assertRegex(self.section, rf"GreaterThanOrEqualTo_CFixedPoint\( {re.escape(SV.format('gw_disp_emitters_total'))}, "
-                                       r"'\(CFixedPoint\)6' \)\]\"\s*align = hcenter\|nobaseline\s*text = \"gw_te_more\"")
+        # "+N more" below the five while Show More is closed (2026-12-04).
+        self.assertRegex(self.section, rf"And\( Not\( GetVariableSystem\.Exists\('{MORE_FLAG}'\) \), "
+                                       rf"GreaterThanOrEqualTo_CFixedPoint\( {re.escape(SV.format('gw_disp_emitters_total'))}, "
+                                       r"'\(CFixedPoint\)6' \) \)\]\"\s*align = hcenter\|nobaseline\s*text = \"gw_te_more\"")
         rank = re.escape(SV.format("gw_disp_emitters_own_rank"))
         self.assertRegex(self.section, rf"GreaterThanOrEqualTo_CFixedPoint\( {rank}, '\(CFixedPoint\)6' \)\]\"\s*"
                                        r'align = hcenter\|nobaseline\s*text = "gw_te_own_rank"')
@@ -308,6 +313,57 @@ class RowTest(unittest.TestCase):
         self.assertIn("GetVariableSystem.Toggle('gw_emitters_closed')", self.section)
         self.assertIn("visible = \"[Not(GetVariableSystem.Exists('gw_emitters_closed'))]\"\n\n\t\t\tgw_text",
                       self.section)
+
+
+class ShowMoreTest(unittest.TestCase):
+    """The owner, 2026-12-04: "Global Warming's Top Emitters could use a 'Show More' button." The emitters
+    ranked six to gw_te_list_rows go to a second list each month, drawn as rows under a client-side toggle."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.refresh = _body(_read(EFFECTS), "gw_top_emitters_refresh")
+        cls.section = _body(_read(GUI), "te_gw_sec_emitters", prefix=r"\ttype ")
+
+    def test_the_cap_is_a_named_value(self):
+        self.assertRegex(_read(VALUES), r"(?m)^gw_te_list_rows = 25$")
+        past = _body(_read(VALUES), "gw_disp_emitters_past_list")
+        self.assertRegex(past, r"value = gw_disp_emitters_total\s*subtract = gw_te_list_rows\s*min = 0")
+
+    def test_the_list_is_rebuilt_from_the_top_with_the_place_counted(self):
+        """An ordered_ position past the end clamps, so the walk starts at 0 and the body keeps the place;
+        the place cap holds however max counts. Five or fewer emitters leave the list empty."""
+        more = self.refresh[self.refresh.index("clear_variable_list = gw_te_more"):]
+        self.assertRegex(self.refresh, r"if = \{\s*limit = \{ has_variable_list = gw_te_more \}\s*"
+                                       r"clear_variable_list = gw_te_more\s*\}\s*if = \{\s*"
+                                       r"limit = \{ var:gw_emitters_total > 5 \}")
+        self.assertRegex(more, r"ordered_country = \{\s*limit = \{ gw_is_ranked_emitter = yes \}\s*"
+                               r"order_by = gw_disp_own_emis\s*min = 0\s*max = gw_te_list_rows\s*check_range_bounds = no")
+        self.assertRegex(more, r"scope:gw_te_viewer\.var:gw_te_place > 5\s*"
+                               r"scope:gw_te_viewer\.var:gw_te_place <= gw_te_list_rows")
+        self.assertIn("add_to_variable_list = { name = gw_te_more target = scope:gw_te_capital }", more)
+        self.assertIn("remove_variable = gw_te_place", more)   # scratch, never left behind
+        # Built after the five, so the self-check's list is the five alone.
+        self.assertLess(self.refresh.index("name = gw_te_top target"), self.refresh.index("name = gw_te_more target"))
+
+    def test_the_rows_show_only_while_open(self):
+        self.assertRegex(self.section, rf'visible = "\[GetVariableSystem\.Exists\(\'{MORE_FLAG}\'\)\]"\s*'
+                                       r"direction = vertical\s*ignoreinvisible = yes\s*spacing = 4\s*"
+                                       rf'datamodel = "\[{re.escape(MORE_LIST)}\]"\s*item = \{{\s*gw_emitter_row = \{{\s*'
+                                       r'datacontext = "\[Scope\.GetState\]"')
+
+    def test_the_button_toggles_and_shows_only_with_more_rows(self):
+        button = self.section[self.section.index(f"Not( IsDataModelEmpty( {MORE_LIST} ) )"):]
+        self.assertIn(f"onclick = \"[GetVariableSystem.Toggle('{MORE_FLAG}')]\"", button)
+        self.assertIn(f"SelectLocalization( GetVariableSystem.Exists('{MORE_FLAG}'), 'gw_te_show_less', "
+                      "'gw_te_show_more' )", button)
+        self.assertEqual(_loc("gw_te_show_more"), "Show More")
+        self.assertEqual(_loc("gw_te_show_less"), "Show Less")
+
+    def test_the_count_below_the_open_list(self):
+        self.assertRegex(self.section, rf"And\( GetVariableSystem\.Exists\('{MORE_FLAG}'\), GreaterThan_CFixedPoint\( "
+                                       rf"{re.escape(SV.format('gw_disp_emitters_past_list'))}, '\(CFixedPoint\)0' \) \)\]\"\s*"
+                                       r'align = hcenter\|nobaseline\s*text = "gw_te_more_past"')
+        self.assertIn("gw_disp_emitters_past_list", _loc("gw_te_more_past"))
 
 
 class LocTest(unittest.TestCase):
