@@ -63,6 +63,46 @@
 	}
 
 	pop_support_weight = {
+		# Vanilla's suppression and bolstering, first as in every vanilla
+		# ideological movement, so the multiplies below scale it with the rest
+		# (test_movement_vanilla_parity.py).
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
 		add = {
 			value = 3
 			desc = "POP_BASE_SUPPORT"
@@ -323,6 +363,11 @@
 				add = { value = 0.1 desc = "POLICY_POSSIBLE_FOSSIL_FUEL_DIVESTMENT" }
 			}
 		}
+
+		# Vanilla's post-defeat damping, which every vanilla movement carries. It
+		# reads this.days_since_movement_defeated, so it sits at movement scope,
+		# outside owner = { }, and last, so nothing after it scales it.
+		add = movement_radicalism_suppressed_after_civil_war
 	}
 }
 
@@ -398,6 +443,46 @@ movement_civil_rights = {
 	}
 
 	pop_support_weight = {
+		# Vanilla's suppression and bolstering, first as in every vanilla
+		# ideological movement, so the multiplies below scale it with the rest
+		# (test_movement_vanilla_parity.py).
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
 		if = {
 			limit = {
 				owner = { has_technology_researched = civil_rights_movement }
@@ -609,6 +694,12 @@ movement_civil_rights = {
 			subtract = this.loyalists
 		}
 	}
+
+	additional_radicalism_factors = {
+		# Vanilla's post-defeat damping, which every vanilla movement carries. It
+		# reads this.days_since_movement_defeated, so it sits at movement scope.
+		add = movement_radicalism_suppressed_after_civil_war
+	}
 }
 
 movement_anti_war = {
@@ -675,6 +766,46 @@ movement_anti_war = {
 	}
 
 	pop_support_weight = {
+		# Vanilla's suppression and bolstering, first as in every vanilla
+		# ideological movement, so the multiplies below scale it with the rest
+		# (test_movement_vanilla_parity.py).
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
 		if = {
 			limit = {
 				owner = { has_technology_researched = social_justice_movements }
@@ -914,6 +1045,11 @@ movement_anti_war = {
 				}
 			}
 		}
+
+		# No movement_radicalism_suppressed_after_civil_war (vanilla's post-defeat
+		# damping) here: this movement starts no civil war, since its revolution
+		# and secession are both always = no, so it is never defeated in one.
+		# test_movement_vanilla_parity.py exempts it while that holds.
 	}
 }
 
@@ -968,6 +1104,46 @@ movement_transhumanist = {
 	}
 
 	pop_support_weight = {
+		# Vanilla's suppression and bolstering, first as in every vanilla
+		# ideological movement, so the multiplies below scale it with the rest
+		# (test_movement_vanilla_parity.py).
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
 		add = {
 			value = 3
 			desc = "POP_BASE_SUPPORT"
@@ -1144,6 +1320,11 @@ movement_transhumanist = {
 				}
 			}
 		}
+
+		# Vanilla's post-defeat damping, which every vanilla movement carries. It
+		# reads this.days_since_movement_defeated, so it sits at movement scope,
+		# outside owner = { }, and last, so nothing after it scales it.
+		add = movement_radicalism_suppressed_after_civil_war
 	}
 }
 

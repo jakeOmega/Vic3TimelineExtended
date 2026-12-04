@@ -1,8 +1,9 @@
 """Taking a colony module down (owner, 2026-10-31).
 
 On a colony's page each module has a minus button (sr_colony_dismantle_sgui)
-that takes one level down over sr_mod_dismantle_months, one level at a time a
-world, so a colony can't be stripped bare the moment a rival moves on it: the
+that takes levels down over sr_mod_dismantle_months (a click one, Shift 10, Ctrl
+100, together; the owner, 2026-12-04), one type at a time a world, so a colony
+can't be stripped bare the moment a rival moves on it: the
 world leaving its holder, or its occupation, ends the order, and a blockade
 holds it. These tests pin that wiring in the generator's output and the
 hand-written parts; docs/testing/solar-colonies-playtest.md § Taking a module
@@ -132,7 +133,8 @@ class DismantleRecordTests(unittest.TestCase):
 class DismantleButtonTests(unittest.TestCase):
     def test_the_scripted_gui(self):
         sgui = _squash(_block(SGUIS, "sr_colony_dismantle_sgui"))
-        self.assertIn("saved_scopes = { site op }", sgui)
+        # scope:amt, the levels a click asks (the owner, 2026-12-04: 1, Shift 10, Ctrl 100)
+        self.assertIn("saved_scopes = { site op amt }", sgui)
         self.assertIn("ai_is_valid = { always = no }", sgui)
         for trigger in ("sr_cf_scope_site_held", "sr_md_scope_not_occupied", "sr_md_scope_idle",
                         "sr_md_scope_above_floor", "sr_md_scope_room_kept"):
@@ -156,6 +158,7 @@ class DismantleButtonTests(unittest.TestCase):
         self.assertIn('block "row_dismantling" {}', typ)
         self.assertIn('text = "je_space_race_widget_mod_coming_down"', typ)
         self.assertIn('block "row_dismantling_months" {}', typ)
+        self.assertIn('block "row_dismantling_count" {}', typ)
         for t in gss.MODULE_TYPES:
             with self.subTest(type=t):
                 self.assertIn(f'blockoverride "row_dismantle" {{ block "mod_{t}_dismantle_button" {{}} }}',
@@ -171,8 +174,48 @@ class DismantleButtonTests(unittest.TestCase):
                     self.assertIn(f"sr_disp_md_left_{k}", ROWS)
             if k in gss.NO_SPACEPORT:
                 self.assertIn('blockoverride "mod_port_dismantle_button" {\n\t\t\t\tvisible = no', ROWS)
+        # one Execute a click modifier: a click, Shift, Ctrl (gss.MD_STEPS)
+        self.assertEqual([amt for _, amt in gss.MD_STEPS], [1, 10, 100])
         self.assertEqual(ROWS.count("GetScriptedGui('sr_colony_dismantle_sgui').Execute("),
-                         sum(len(("a", "b", *gss.generic_types(s))) for s in gss.SITES))
+                         len(gss.MD_STEPS) * sum(len(("a", "b", *gss.generic_types(s))) for s in gss.SITES))
+        for handler, amt in gss.MD_STEPS:
+            self.assertEqual(ROWS.count(f"{handler} = \"[GetScriptedGui('sr_colony_dismantle_sgui').Execute("),
+                             sum(len(("a", "b", *gss.generic_types(s))) for s in gss.SITES))
+        self.assertNotIn("onclick = \"[GetScriptedGui('sr_colony_dismantle_sgui')", ROWS)
+
+    def test_an_order_takes_down_the_levels_asked_together(self):
+        """The owner, 2026-12-04: "Would be nice to be able to disband more than one
+        module of a type per colony at a time." The click's levels (scope:amt) are
+        kept on the order, clamped to those above the floor and, for a Habitat, to
+        those its people can spare; they come down together, never below the floor."""
+        hand = _squash(_block(_read("common/scripted_effects/sr_colony_module_effects.txt"), "sr_md_start"))
+        for _, amt in gss.MD_STEPS[1:]:
+            self.assertIn(f"limit = {{ scope:amt = {amt} }} set_variable = {{ name = sr_md_count_$KEY$ value = {amt} }}", hand)
+        self.assertIn("else = { set_variable = { name = sr_md_count_$KEY$ value = 1 } }", hand)
+        start = _squash(_block(EFFECTS, "sr_md_start_from_scope"))
+        for site in gss.SITES:
+            shape = gss.module_shape(site)
+            for t in ("a", "b", *gss.generic_types(site)):
+                with self.subTest(site=site.key, type=t):
+                    self.assertIn(f"sr_md_start = {{ KEY = {site.key} CODE = {gss.MODULE_CODES[t]} }} "
+                                  f"sr_md_clamp{shape} = {{ KEY = {site.key} }}", start)
+        clear = EFFECTS[EFFECTS.index("\nsr_md_clear = {"):]
+        self.assertIn("remove_variable = sr_md_count_$KEY$", _squash(_block(clear, "sr_md_clear")))
+        for shape in sorted(set(gss.module_shape(s) for s in gss.SITES)):
+            with self.subTest(shape=shape):
+                defined = lambda name: _squash(_block(EFFECTS[EFFECTS.index(f"\n{name} = {{"):], name))
+                clamp = defined(f"sr_md_clamp{shape}")
+                self.assertIn("var:sr_md_count_$KEY$ > { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_floor_a_$KEY$ }", clamp)
+                self.assertIn("while = { limit = { var:sr_md_count_$KEY$ > 1 sr_site_pop_value_$KEY$ > sr_md_room_less_hab_$KEY$ }", clamp)
+                finish = defined(f"sr_md_finish{shape}")
+                self.assertIn("value = { value = sr_site_lvl_a_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = sr_md_floor_a_$KEY$ }", finish)
+                self.assertIn("value = { value = sr_site_hab_value_$KEY$ subtract = sr_md_count_value_$KEY$ min = 0 }", finish)
+        for site in gss.SITES:
+            k = site.key
+            with self.subTest(site=k):
+                self.assertIn(f"subtract = sr_md_count_value_{k}", _squash(_block(VALUES, f"sr_md_room_less_hab_{k}")))
+                self.assertIn(f"sr_disp_md_count_{k} = {{", DISPLAY)
+                self.assertIn(f"'sr_disp_md_count_{k}'", ROWS)
 
 
 if __name__ == "__main__":
