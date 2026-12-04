@@ -2618,7 +2618,8 @@ te_pa_gen_ver_firm = {
 #     being enacted (the sides are on it), dropped with the sides otherwise;
 #   - the ledger's names of goods, laws and technologies, which read "a good", "a law", "a technology" after;
 #   - Favor's marks by number: a firm's wants (named again at its turn), Stand Down's and Back This Law's marks, its
-#     stance stamps (stamped again while a law is enacted) and its tariff slots (a pending 5 lost at most).
+#     stance stamps (stamped again while a law is enacted), its tariff slots (a pending 5 lost at most) and each law
+#     group's month it last earned (a group may pay again within its ten years, once).
 # A version the present numbering strictly extends (te_pa_gen_ver_compatible) names the same things by the same
 # numbers, so the country is re-stamped and every firm assessed afresh, its law picks with it (its best law may be one
 # the update added), and nothing lapses: the petition, the pledges, the reasons and the ledger run on.
@@ -2697,6 +2698,10 @@ te_pa_gen_ver_check = {
 			te_pa_fv_tariff_clear = { S = out }
 			te_pa_fv_tariff_clear = { S = in1 }
 			te_pa_fv_tariff_clear = { S = in2 }
+			# Each law group's month it last earned (te_pa_fv_lg_<n>): the groups are numbered in the law table's
+			# order, so a renumbering may make n another group. Dropped, a firm may earn a law of a group again within
+			# ten years of its last payment, once a group a renumbering at most.
+			te_pa_gen_fv_lg_clear = yes
 			te_pa_row_sync = yes
 		}
 		te_pa_drop = { VAR = te_pa_stall_law }

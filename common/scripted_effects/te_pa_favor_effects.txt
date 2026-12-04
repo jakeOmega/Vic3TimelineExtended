@@ -1343,6 +1343,9 @@ te_pa_fv_ai_quarter = {
 		}
 		# pa4: the quarter's request stamped, or with none for a year, Invest Here at its capital (rarely).
 		te_pa_fv_ai_inv = yes
+		# P3 of the 2026-12-03 play-test notes: with none still, a foundation or a mild town on request (rarely,
+		# te_pa_hreq_effects.txt).
+		te_pa_hr_ai = yes
 		scope:te_pa_act_firm ?= { te_pa_drop = { VAR = te_pa_fv_why } }
 		clear_saved_scope = te_pa_act_firm
 		clear_saved_scope = te_pa_fv_ai_firm
@@ -1381,6 +1384,11 @@ te_pa_favor_resume = {
 		# P2 of the 2026-12-03 play-test notes: the export market's span and the technology's.
 		te_pa_month_shift = { VAR = te_pa_fv_mk_month }
 		te_pa_month_shift = { VAR = te_pa_fv_tw_month }
+		# P3: the wait before a firm is asked for a holding of the same kind again (te_pa_hreq_effects.txt).
+		te_pa_month_shift = { VAR = te_pa_hr_htown_until }
+		te_pa_month_shift = { VAR = te_pa_hr_hfound_until }
+		te_pa_month_shift = { VAR = te_pa_hr_hlab_until }
+		te_pa_month_shift = { VAR = te_pa_hr_hcn_until }
 	}
 }
 
@@ -1426,6 +1434,13 @@ te_pa_favor_clear = {
 	te_pa_drop = { VAR = te_pa_fv_leave_until }
 	# P2 of the 2026-12-03 play-test notes: its wants and the three routes' memory.
 	te_pa_fv_p2_clear = yes
+	# P3: the best site order its last concession search found, which a concession's price reads, and the wait before
+	# it is asked for a holding of the same kind again.
+	te_pa_drop = { VAR = te_pa_cn_best_ord }
+	te_pa_drop = { VAR = te_pa_hr_htown_until }
+	te_pa_drop = { VAR = te_pa_hr_hfound_until }
+	te_pa_drop = { VAR = te_pa_hr_hlab_until }
+	te_pa_drop = { VAR = te_pa_hr_hcn_until }
 }
 
 te_pa_fv_tariff_clear = {
@@ -1711,6 +1726,14 @@ te_pa_fv_inv_list_open = {
 		limit = { has_variable = te_pa_ih_click }
 		remove_variable = te_pa_ih_click
 		te_pa_fv_inv_list_clear = yes
+		# P3 (te_pa_hreq_effects.txt): the kind of request the list is for, the button's scope:te_pa_hr_kind (1 Invest
+		# Here, 2 company town, 3 foundation, 4 laboratory, 5 concession), and the scopes its gates and figures read.
+		te_pa_hr_kind_read = yes
+		save_scope_as = te_pa_home
+		scope:te_pa_fv_inv_st ?= {
+			save_scope_as = te_pa_cn_bstate
+			owner ?= { save_scope_as = te_pa_cn_bhost }
+		}
 		# favor_invest_could: the counts start at 0, until the check has read.
 		if = {
 			limit = { NOT = { has_global_variable = te_pa_sc_fv_could_done } }
@@ -1721,9 +1744,11 @@ te_pa_fv_inv_list_open = {
 			limit = { has_variable = te_pa_init }
 			save_scope_as = te_pa_fv_inv_firm
 			# favor_invest_could: a firm holding one of its building types or its resource here, and of those, one
-			# can_construct_building reads true for.
+			# can_construct_building reads true for. Invest Here's list only (P3: a concession's list is a foreign
+			# state's, where the engine's read is another question).
 			if = {
 				limit = {
+					root = { var:te_pa_hr_k ?= 1 }
 					has_global_variable = te_pa_sc_fv_could_h
 					has_variable = te_pa_g_type
 					scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = yes }
@@ -1734,8 +1759,33 @@ te_pa_fv_inv_list_open = {
 					change_global_variable = { name = te_pa_sc_fv_could_c add = 1 }
 				}
 			}
+			save_scope_as = te_pa_cn_firm
+			save_scope_as = te_pa_act_firm
 			if = {
-				limit = { te_pa_fv_inv_could = yes }
+				limit = {
+					OR = {
+						AND = {
+							root = { var:te_pa_hr_k ?= 1 }
+							te_pa_fv_inv_could = yes
+						}
+						AND = {
+							root = { var:te_pa_hr_k ?= 2 }
+							root = { te_pa_hr_fits = { REQ = htown } }
+						}
+						AND = {
+							root = { var:te_pa_hr_k ?= 3 }
+							root = { te_pa_hr_fits = { REQ = hfound } }
+						}
+						AND = {
+							root = { var:te_pa_hr_k ?= 4 }
+							root = { te_pa_hr_fits = { REQ = hlab } }
+						}
+						AND = {
+							root = { var:te_pa_hr_k ?= 5 }
+							root = { te_pa_hr_fits = { REQ = hcn } }
+						}
+					}
+				}
 				clear_saved_scope = te_pa_ih_new
 				create_container = {
 					tags = { te_pa_fv_inv }
@@ -1745,12 +1795,17 @@ te_pa_fv_inv_list_open = {
 				scope:te_pa_ih_new ?= {
 					set_variable = { name = te_pa_ih_firm value = scope:te_pa_fv_inv_firm }
 					set_variable = { name = te_pa_ih_state value = scope:te_pa_fv_inv_st }
+					set_variable = { name = te_pa_ih_kind value = root.var:te_pa_hr_k }
+					te_pa_hr_line_figures = yes
 					scope:te_pa_fv_inv_st = { add_to_variable_list = { name = te_pa_st_ih_rows target = scope:te_pa_ih_new } }
 				}
 			}
 		}
 		set_variable = { name = te_pa_ih_open value = scope:te_pa_fv_inv_st }
-		scope:te_pa_fv_inv_st = { set_variable = { name = te_pa_st_ih_shown value = 1 } }
+		scope:te_pa_fv_inv_st = {
+			set_variable = { name = te_pa_st_ih_shown value = 1 }
+			set_variable = { name = te_pa_st_ih_kind value = root.var:te_pa_hr_k }
+		}
 		# favor_invest_could's verdict, once a game; the counts go either way.
 		if = {
 			limit = { has_global_variable = te_pa_sc_fv_could_h }
@@ -1773,16 +1828,20 @@ te_pa_fv_inv_list_open = {
 		}
 		clear_saved_scope = te_pa_fv_inv_firm
 		clear_saved_scope = te_pa_ih_new
+		clear_saved_scope = te_pa_cn_firm
+		clear_saved_scope = te_pa_act_firm
+		remove_variable = te_pa_hr_k
 	}
 }
 
-# Country scope, the monthly pulse (te_pa_fv_monthly): a list open on a state that has left the country goes (a line
-# whose firm is gone shows nothing: the card tests the firm, gui/te_state_panel_widgets.gui).
+# Country scope, the monthly pulse (te_pa_fv_monthly): a list open on a state that has left the country goes, and a
+# concession's list on a foreign state that has become ours (a line whose firm is gone shows nothing: the card tests
+# the firm, gui/te_state_panel_widgets.gui).
 te_pa_fv_inv_list_monthly = {
 	if = {
 		limit = {
 			has_variable = te_pa_ih_open
-			NOT = { var:te_pa_ih_open ?= { owner ?= root } }
+			NOT = { var:te_pa_ih_open ?= { te_pa_hr_list_holds = yes } }
 		}
 		te_pa_fv_inv_list_clear = yes
 	}
@@ -1813,6 +1872,7 @@ te_pa_fv_inv_list_clear = {
 # State scope. Its lines onto the temporary list te_pa_ih_gone, and its list cleared.
 te_pa_fv_inv_rows_clear = {
 	te_pa_drop = { VAR = te_pa_st_ih_shown }
+	te_pa_drop = { VAR = te_pa_st_ih_kind }
 	if = {
 		limit = { has_variable_list = te_pa_st_ih_rows }
 		every_in_list = {

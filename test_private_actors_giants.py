@@ -313,6 +313,9 @@ class KeepWhatYouHaveTest(unittest.TestCase):
             ("te_pa_debug_effects.txt", "limit = { te_pa_cn_max_firm > global_var:te_pa_sc_size_cap }"),
             ("te_pa_debug_effects.txt", "set_global_variable = { name = te_pa_sc_size_cap value = te_pa_cn_max_firm }"),
             ("te_pa_core_effects.txt", "set_variable = { name = te_pa_cn_cap_shown value = te_pa_cn_max_firm }"),
+            # P3's concession on request: the cap a soft term of its price (§ 9 decision 5), and the hover's figure
+            ("te_pa_hreq_values.txt", "subtract = te_pa_cn_max_firm"),
+            ("te_pa_hreq_values.txt", "te_pa_hr_act_cn_max = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_cn_max_firm } }"),
         }
         self.assertTrue(uses)
         for use in uses:

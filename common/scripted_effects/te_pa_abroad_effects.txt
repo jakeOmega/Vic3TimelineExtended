@@ -120,6 +120,12 @@ te_pa_do_open_concession = {
 		te_pa_drop = { VAR = te_pa_cn_ask }
 		te_pa_drop = { VAR = te_pa_cn_ask_host }
 	}
+	# P3 of the 2026-12-03 play-test notes: the best site order it found, kept for a concession's price on request
+	# (te_pa_hr_cn_best, te_pa_hreq_values.txt); a search that found none leaves the last.
+	if = {
+		limit = { var:te_pa_cn_best > 0 }
+		set_variable = { name = te_pa_cn_best_ord value = var:te_pa_cn_best }
+	}
 	remove_variable = te_pa_cn_best
 	remove_variable = te_pa_cn_ask_best
 	if = {

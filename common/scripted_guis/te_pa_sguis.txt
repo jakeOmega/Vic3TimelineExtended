@@ -722,11 +722,14 @@ te_pa_fv_peace_sgui = {
 	}
 }
 
-# The state card's "List the Firms" (scope:te_pa_fv_inv_st the state): the player's own states, the request on.
+# The state card's "Ask a Firm" kinds (scope:te_pa_fv_inv_st the state, scope:te_pa_hr_kind the kind: 1 Invest Here,
+# 2 company town, 3 foundation, 4 laboratory, 5 concession): each lists the firms for its kind at the click. The
+# player's own states for 1 to 4, a foreign state where our home holds a legal basis for 5 (P3 of the 2026-12-03
+# play-test notes, te_pa_hreq_triggers.txt). No is_valid: which firms are listed is read at the click.
 te_pa_fv_inv_list_sgui = {
 	scope = country
-	saved_scopes = { te_pa_fv_inv_st }
-	is_shown = { te_pa_fv_inv_list_shown = yes }
+	saved_scopes = { te_pa_fv_inv_st te_pa_hr_kind }
+	is_shown = { te_pa_hr_section_shown = yes }
 	ai_is_valid = { always = no }
 	effect = {
 		custom_tooltip = te_pa_fv_inv_list_does_tt
@@ -738,7 +741,7 @@ te_pa_fv_inv_list_sgui = {
 te_pa_fv_inv_unlist_sgui = {
 	scope = country
 	saved_scopes = { te_pa_fv_inv_st }
-	is_shown = { te_pa_fv_inv_list_shown = yes }
+	is_shown = { te_pa_hr_section_shown = yes }
 	ai_is_valid = { always = no }
 	effect = {
 		te_pa_fv_inv_list_close = yes
@@ -758,6 +761,38 @@ te_pa_fv_inv_sgui = {
 			var:te_pa_ih_state ?= { save_scope_as = te_pa_fv_inv_st }
 		}
 		te_pa_fv_req_inv = yes
+	}
+}
+
+# P3 of the 2026-12-03 play-test notes (te_pa_hreq_effects.txt): a line's holding request, its kind the line's
+# te_pa_ih_kind (2 company town, 3 foundation, 4 laboratory, 5 concession), the line its saved scope.
+te_pa_hr_sgui = {
+	scope = country
+	saved_scopes = { te_pa_ih_line }
+	is_shown = { te_pa_on = yes te_pa_hr_on > 0 }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_hr_can_line = yes }
+	effect = {
+		scope:te_pa_ih_line = {
+			var:te_pa_ih_firm ?= { save_scope_as = te_pa_act_firm }
+			var:te_pa_ih_state ?= { save_scope_as = te_pa_fv_inv_st }
+		}
+		if = {
+			limit = { scope:te_pa_ih_line = { var:te_pa_ih_kind ?= 2 } }
+			te_pa_hr_req = { REQ = htown VERB = 463 MOVE = 467 }
+		}
+		else_if = {
+			limit = { scope:te_pa_ih_line = { var:te_pa_ih_kind ?= 3 } }
+			te_pa_hr_req = { REQ = hfound VERB = 464 MOVE = 468 }
+		}
+		else_if = {
+			limit = { scope:te_pa_ih_line = { var:te_pa_ih_kind ?= 4 } }
+			te_pa_hr_req = { REQ = hlab VERB = 465 MOVE = 469 }
+		}
+		else_if = {
+			limit = { scope:te_pa_ih_line = { var:te_pa_ih_kind ?= 5 } }
+			te_pa_hr_req = { REQ = hcn VERB = 466 MOVE = 466 }
+		}
 	}
 }
 

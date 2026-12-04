@@ -448,6 +448,9 @@ WALKS = {
     "te_pa_fv_ai_peace": {"any_company": ["firm"], "ordered_company": ["firm"]},
     "te_pa_fv_inv_list_open": {"every_company": ["firm"]},
     "te_pa_fv_inv_state_monthly": {"every_company": ["firm"]},
+    # P3 of the play-test notes of 2026-12-03: an AI government's holding on request picks the firm (a foundation's,
+    # then a town's): firms' alone, as Invest Here's ask is
+    "te_pa_hr_ai": {"any_company": ["firm", "firm"], "ordered_company": ["firm", "firm"]},
     # P2 of the play-test notes of 2026-12-03: Favor's three more routes and What Our Firms Want are firms' alone (a
     # movement actor exports nothing, researches nothing and holds no concession)
     "te_pa_fv_mk_monthly": {"every_company": ["firm", "firm"]},
