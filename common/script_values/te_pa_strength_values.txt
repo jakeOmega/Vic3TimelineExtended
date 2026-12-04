@@ -263,6 +263,24 @@ te_pa_ceiling_common = {
 }
 
 # ---------------------------------------------------------------------------
+# Ceiling terms (the play-test notes' U3; the owner, 2026-12-03: "Reason for holding ceiling is not shown - should have
+# a breakdown")
+# ---------------------------------------------------------------------------
+#
+# Each holding's ceiling is the sum of named terms, each a value of its own in the holding's values file:
+# te_pa_ct_<h>_<t>_value, summed by te_pa_ct_<h>_raw. Its bare ceiling holds that sum to 0-100 (te_pa_cn_max for a
+# concession), and the held term (te_pa_ct_<h>_held_value) is what those bounds do to the sum: the bare ceiling less
+# it, 0 unless the sum falls outside. An organization's three holdings also take the stage term
+# (te_pa_ct_<h>_stage_value), the whole sum off outside their open stages, where the ceiling is 0. A holding a rival can
+# press ends on its rivals' term (te_pa_ct_<h>_rivals_value: less te_pa_rv_cut_<h>), as its ceiling does. So the terms
+# add up to the ceiling by construction; test_private_actors_ceiling_terms.py works the arithmetic.
+#
+# The terms a holding has are its list, te_pa_ct_terms_<h> (te_pa_strength_effects.txt § Ceiling terms): the strength
+# step writes each on the actor (te_pa_ct_<h>_<t>; a concession's on its slot, te_pa_c<N>_ct_<t>), the row copies it
+# (te_pa_r_ct_<h>_<t>, 0 while the holding is secret; the Abroad row's te_pa_ab_ct_<t>), and the ceiling's hover
+# lists each one that is not 0 (te_pa_ct_<h>_<t>, the loc key of its line).
+
+# ---------------------------------------------------------------------------
 # The row (company scope): a secret holding's figures as the state knows them, 0 while it is secret (§ 4.6)
 # ---------------------------------------------------------------------------
 
