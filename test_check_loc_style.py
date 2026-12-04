@@ -151,6 +151,7 @@ class TooltipRuleTests(unittest.TestCase):
         # An event's narrative, an option and a name are not rules text that explains.
         self.assertEqual(hits("We held; they ran.", key="sample.1.f"), set())
         self.assertEqual(hits("We hold; they run.", key="sample.1.a"), set())
+        self.assertEqual(hits("Fuel; Food", key="x_label"), set())
 
     def test_report_rules_never_fail_and_show_on_changed_keys(self):
         with tempfile.TemporaryDirectory() as tmp:

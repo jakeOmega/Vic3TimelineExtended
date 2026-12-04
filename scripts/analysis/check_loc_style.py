@@ -153,10 +153,11 @@ def _rules_text(key: str, file: str) -> bool:
     return kind_of(key, file) not in _NARRATIVE
 
 
-def _explaining_text(key: str, file: str) -> bool:
+def _explaining_text(key: str, file: str, value: str = "") -> bool:
     """Rules text that explains (a tooltip, a concept, a modifier's or a law's description...): not an event option,
-    which is the ruler speaking ("Free or not, they must return"), a name or a technology's description."""
-    return kind_of(key, file) not in _NARRATIVE + ("event_option", "name", "tech_desc")
+    which is the ruler speaking ("Free or not, they must return"), a name (with `value`, a key of four words or
+    fewer that no suffix claims) or a technology's description."""
+    return kind_of(key, file, value) not in _NARRATIVE + ("event_option", "name", "tech_desc")
 
 
 _TRANSITION_OPENERS = frozenset({
@@ -217,7 +218,7 @@ _SCOPED = {
 
 def report_hits(key: str, value: str, file: str) -> list:
     """[(rule, matched)] of the report-only rules (REPORT_RULES) for one loc value, in text that explains a rule."""
-    if not _explaining_text(key, file):
+    if not _explaining_text(key, file, value):
         return []
     text = prose(value)
     found = []
