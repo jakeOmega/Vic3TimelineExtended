@@ -194,6 +194,58 @@ class SnapshotTests(unittest.TestCase):
             report = fx.report()
             self.assertIn("victoria3_01261009_120700 at 0x00007FF61EDB42A6", section(report, "Crashes"))
 
+    def crash_report(self, tmp, folder_at=None, dump_at=None, folder_files=("meta.yml",)):
+        """A report whose crash folder (if any) holds only `folder_files` and whose
+        Windows dump folder holds one dump of a crash reporter that faulted over the
+        game's own crash (test_crash_stack_strings builds it)."""
+        import test_crash_stack_strings as tcs
+        fx = Fixture(tmp)
+        fx.standard()
+        if folder_at:
+            crash = os.path.join(tmp, "crashes", "victoria3_01261009_120700")
+            os.makedirs(crash)
+            for name in folder_files:
+                open(os.path.join(crash, name), "w").close()
+            os.utime(crash, (at(folder_at), at(folder_at)))
+        dumps = os.path.join(tmp, "CrashDumps")
+        os.makedirs(dumps)
+        if dump_at:
+            path = os.path.join(dumps, "victoria3.exe.49124.dmp")
+            tcs.write_minidump(path, tcs.game_stack())
+            os.utime(path, (at(dump_at), at(dump_at)))
+        log_triage.snapshot(fx.logs, fx.snap, now=dt.datetime.fromtimestamp(at("13:00:00")), dumps_dir=dumps)
+        return section(log_triage.report(fx.snap, docs_root=fx.docs, mod_root=fx.mod, git_ref=None), "Crashes")
+
+    def test_an_empty_crash_folder_is_paired_with_the_windows_dump_and_its_first_fault(self):
+        # 2026-12-04: the crash reporter faulted writing meta.yml, so the folder held
+        # an empty meta.yml, and Windows wrote the dump, whose exception was the
+        # reporter's; the game's own fault sat earlier on the same stack.
+        with tempfile.TemporaryDirectory() as tmp:
+            crashes = self.crash_report(tmp, folder_at="12:07:00", dump_at="12:07:02")
+        self.assertIn("victoria3_01261009_120700: no exception.txt, so the crash reporter faulted too; "
+                      "Windows kept victoria3.exe.49124.dmp", crashes)
+        self.assertIn("its exception: EXCEPTION_ACCESS_VIOLATION at rva 0x440031d, touched 0x3000028", crashes)
+        self.assertIn("the game's own fault, earlier on the same stack: EXCEPTION_ACCESS_VIOLATION at rva "
+                      "0x440031d, touched 0x3000028", crashes)
+        self.assertNotIn("with no crash folder", crashes)
+
+    def test_a_windows_dump_with_no_crash_folder_is_listed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            crashes = self.crash_report(tmp, dump_at="12:07:02")
+        self.assertIn("victoria3.exe.49124.dmp: a Windows dump with no crash folder beside it", crashes)
+        self.assertIn("the game's own fault, earlier on the same stack", crashes)
+
+    def test_an_empty_crash_folder_far_from_any_dump_says_so(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            crashes = self.crash_report(tmp, folder_at="12:07:00", dump_at="12:30:00")
+        self.assertIn("victoria3_01261009_120700: no exception.txt, and no Windows dump of the same minute", crashes)
+        self.assertIn("victoria3.exe.49124.dmp: a Windows dump with no crash folder beside it", crashes)
+
+    def test_windows_dumps_dir_is_under_the_windows_user(self):
+        logs = "/mnt/c/Users/someone/OneDrive/Documents/Paradox Interactive/Victoria 3/logs"
+        self.assertEqual(log_triage.windows_dumps_dir(logs), "/mnt/c/Users/someone/AppData/Local/CrashDumps")
+        self.assertIsNone(log_triage.windows_dumps_dir("/tmp/logs"))
+
 
 class StampTests(unittest.TestCase):
     def test_dates_are_worked_back_from_the_mtime_across_midnight(self):
