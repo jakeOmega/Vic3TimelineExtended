@@ -480,6 +480,9 @@ resettlement_count_one = {
 # it never decides who moves. rs_pressed_culture is re-saved on every pop, as
 # the 2024 migration code did; if a reload ever logs a "scope already saved"
 # error here, switch to save_temporary_scope_as.
+# In a tooltip the walk prints $EFFECT$ once a pop, not once a culture: the
+# tooltip walk writes no variable list, so the list test passes on every pop.
+# A caller in an event option wraps the call in a custom_tooltip (resettlement.8).
 resettlement_touch_pressed_cultures = {
 	save_scope_as = rs_touch_state
 	every_scope_pop = {

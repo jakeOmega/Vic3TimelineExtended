@@ -516,6 +516,20 @@ gw_disp_emitters_more = {
 	min = 0
 }
 
+# Top Emitters' Show More (the owner, 2026-12-04): how many rows the list
+# shows while open, the five included. gw_top_emitters_refresh keeps the rows
+# below the five in the viewer's gw_te_more list, one more ordered_country
+# walk a month for each player; each row drawn reads four values live.
+gw_te_list_rows = 25
+
+# Viewer scope: how many emitters are below the open list ("+N more" while
+# Show More is open).
+gw_disp_emitters_past_list = {
+	value = gw_disp_emitters_total
+	subtract = gw_te_list_rows
+	min = 0
+}
+
 # Viewer scope: our country's place among all emitting markets, 0 when it does
 # not emit on balance.
 gw_disp_emitters_own_rank = {

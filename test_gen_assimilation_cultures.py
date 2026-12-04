@@ -103,7 +103,9 @@ class CulturesTest(unittest.TestCase):
             self.assertEqual(unwrap(body["language"]), "language_" + pair.language.key, pair.culture)
             self.assertEqual(unwrap(body["heritage"]), pair.group.heritage, pair.culture)
 
-    def test_a_culture_takes_its_names_from_its_language_and_its_looks_from_its_group(self):
+    def test_a_culture_takes_its_names_and_dress_from_its_language_and_its_faces_from_its_group(self):
+        # Graphics follow the host's language (owner, 2026-12-04: a hybrid should dress like the culture it
+        # assimilated into, "Greek South Asian dress like Indians"); ethnicities stay the heritage group's.
         merge_fields = {entry.merge.result: entry.fields for entry in plan}
         for pair in PAIRS:
             body = self.cultures[pair.culture]
@@ -113,8 +115,16 @@ class CulturesTest(unittest.TestCase):
             for name in cm_gen.NAME_LISTS:
                 self.assertEqual(cm_gen.name_list(body, name), cm_gen.name_list(names, name), (pair.culture, name))
             self.assertEqual(unwrap(body.get("name_format")), unwrap(names.get("name_format")), pair.culture)
-            self.assertEqual(unwrap(body["graphics"]), cm_gen.single(looks, "graphics", pair.culture))
+            self.assertEqual(unwrap(body["graphics"]), cm_gen.single(names, "graphics", pair.culture))
             self.assertEqual(cm_gen.ethnicities(body), cm_gen.ethnicities(looks), pair.culture)
+
+    def test_greek_south_asian_takes_greek_graphics_and_bengali_faces(self):
+        body = self.cultures["hc_greek_south_asian"]
+        greek = cm_gen.culture_fields(cultures["greek"])
+        bengali = cm_gen.culture_fields(cultures["bengali"])
+        self.assertEqual(unwrap(body["graphics"]), cm_gen.single(greek, "graphics", "greek"))
+        self.assertNotEqual(unwrap(body["graphics"]), cm_gen.single(bengali, "graphics", "bengali"))
+        self.assertEqual(cm_gen.ethnicities(body), cm_gen.ethnicities(bengali))
 
     def test_no_traditions_obsessions_taboos_or_assimilation_rate(self):
         for pair in PAIRS:

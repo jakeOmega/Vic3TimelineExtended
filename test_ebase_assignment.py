@@ -2279,7 +2279,7 @@ class CustomLocTest(unittest.TestCase):
             with self.subTest(key=key):
                 text = re.search(rf'(?m)^ {key}:\d* "(.*)"$', concepts).group(1)
                 self.assertNotIn("richest first", text)
-                self.assertIn("Bases view", text)
+                self.assertIn("Mines view", text)
 
 
 class BasesViewTest(unittest.TestCase):

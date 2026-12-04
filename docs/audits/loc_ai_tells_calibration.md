@@ -48,6 +48,6 @@ what the table decided, with its reason. Design:
 | `signs-of-ai-writing.Signposting` | off | gate | 0.1 | 0.2 | all prose | Aimed at web pages; the mod's tooltips name the panel's page on purpose. |
 | `signs-of-ai-writing.StandInEndings` | gate | gate | 0.0 | 0.9 | all prose | Gate. A sentence ending on a stand-in ('each one.', 'of each.'). Vanilla: none. The mod: seventeen, most from the November rewrite. |
 | `signs-of-ai-writing.Symbolism` | report | off | 5.9 | 0.2 | all prose | A known tell; report-only until the gate PR weighs it against vanilla. |
-| `signs-of-ai-writing.Transitions` | report | gate | 5.0 | 0.3 | all prose | Report. Vanilla opens a sentence on 'However,' in over a hundred texts. |
+| `signs-of-ai-writing.Transitions` | report | off | 5.3 | 0.2 | entity_desc, event_desc, event_flavor, event_option, tech_desc | Report, in narrative and world descriptions only. Rules text (a tooltip, a concept, a journal entry) should carry its transition words: the owner, 2026-12-04, 'include transition words ("therefore" or the like)'; docs/guides/tooltip_style_guide.md. Vanilla opens a sentence on 'However,' in over a hundred texts. |
 | `signs-of-ai-writing.UTMParameters` | off | gate | 0.0 | 0.0 | all prose | Aimed at web links (tracking parameters). |
 | `signs-of-ai-writing.Vocabulary` | gate | gate | 2.3 | 0.5 | all prose | Gate. AI-typical words (tapestry, showcases, intricate, myriad, cornerstone). Vanilla uses a few in narration; a word that is meant takes a REVIEWED comment. |

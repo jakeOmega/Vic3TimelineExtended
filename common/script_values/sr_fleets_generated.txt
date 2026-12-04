@@ -8,6 +8,7 @@
 #   sr_fl_<n>_strength, _strength_full          their sums
 #   sr_fl_<n>_pace                              its drive, +1 for rapid response alone
 #   sr_fl_<n>_dv_capacity, _endurance           propellant (km/s) and supply (months) full
+#   sr_fl_<n>_dv_tender_add, _dv_tender_pct     the propellant its tenders add: km/s, and %
 #   sr_fl_<n>_marine_capacity                   battalions its carriers hold
 #   sr_fl_<n>_fire_fleets, _fire_defences       its fire, before quality
 #   sr_fl_<n>_leg_quarters_<loc>, _leg_dv_<loc> the leg from where it is, at its pace (quarters: ticks)
@@ -127,6 +128,11 @@ sr_fl_1_dv_capacity = {
 	add = 1
 	multiply = sr_fl_1_capacity_base
 }
+# What its tenders add (the owner, 2026-12-04: "make clear how much tenders
+# increase propellant"; the hovers of its Propellant gauge): km/s, the pace's
+# x the tenders' share, and the same as a percentage of the pace's.
+sr_fl_1_dv_tender_add = { value = sr_fl_1_tender_share multiply = sr_fl_1_capacity_base }
+sr_fl_1_dv_tender_pct = { value = sr_fl_1_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
 # share); tenders alone, theirs.
 sr_fl_1_endurance = {
@@ -1179,6 +1185,11 @@ sr_fl_2_dv_capacity = {
 	add = 1
 	multiply = sr_fl_2_capacity_base
 }
+# What its tenders add (the owner, 2026-12-04: "make clear how much tenders
+# increase propellant"; the hovers of its Propellant gauge): km/s, the pace's
+# x the tenders' share, and the same as a percentage of the pace's.
+sr_fl_2_dv_tender_add = { value = sr_fl_2_tender_share multiply = sr_fl_2_capacity_base }
+sr_fl_2_dv_tender_pct = { value = sr_fl_2_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
 # share); tenders alone, theirs.
 sr_fl_2_endurance = {
@@ -2231,6 +2242,11 @@ sr_fl_3_dv_capacity = {
 	add = 1
 	multiply = sr_fl_3_capacity_base
 }
+# What its tenders add (the owner, 2026-12-04: "make clear how much tenders
+# increase propellant"; the hovers of its Propellant gauge): km/s, the pace's
+# x the tenders' share, and the same as a percentage of the pace's.
+sr_fl_3_dv_tender_add = { value = sr_fl_3_tender_share multiply = sr_fl_3_capacity_base }
+sr_fl_3_dv_tender_pct = { value = sr_fl_3_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
 # share); tenders alone, theirs.
 sr_fl_3_endurance = {
@@ -3283,6 +3299,11 @@ sr_fl_4_dv_capacity = {
 	add = 1
 	multiply = sr_fl_4_capacity_base
 }
+# What its tenders add (the owner, 2026-12-04: "make clear how much tenders
+# increase propellant"; the hovers of its Propellant gauge): km/s, the pace's
+# x the tenders' share, and the same as a percentage of the pace's.
+sr_fl_4_dv_tender_add = { value = sr_fl_4_tender_share multiply = sr_fl_4_capacity_base }
+sr_fl_4_dv_tender_pct = { value = sr_fl_4_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
 # share); tenders alone, theirs.
 sr_fl_4_endurance = {
@@ -4335,6 +4356,11 @@ sr_fl_5_dv_capacity = {
 	add = 1
 	multiply = sr_fl_5_capacity_base
 }
+# What its tenders add (the owner, 2026-12-04: "make clear how much tenders
+# increase propellant"; the hovers of its Propellant gauge): km/s, the pace's
+# x the tenders' share, and the same as a percentage of the pace's.
+sr_fl_5_dv_tender_add = { value = sr_fl_5_tender_share multiply = sr_fl_5_capacity_base }
+sr_fl_5_dv_tender_pct = { value = sr_fl_5_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
 # share); tenders alone, theirs.
 sr_fl_5_endurance = {
@@ -5387,6 +5413,11 @@ sr_fl_6_dv_capacity = {
 	add = 1
 	multiply = sr_fl_6_capacity_base
 }
+# What its tenders add (the owner, 2026-12-04: "make clear how much tenders
+# increase propellant"; the hovers of its Propellant gauge): km/s, the pace's
+# x the tenders' share, and the same as a percentage of the pace's.
+sr_fl_6_dv_tender_add = { value = sr_fl_6_tender_share multiply = sr_fl_6_capacity_base }
+sr_fl_6_dv_tender_pct = { value = sr_fl_6_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
 # share); tenders alone, theirs.
 sr_fl_6_endurance = {
@@ -6439,6 +6470,11 @@ sr_fl_7_dv_capacity = {
 	add = 1
 	multiply = sr_fl_7_capacity_base
 }
+# What its tenders add (the owner, 2026-12-04: "make clear how much tenders
+# increase propellant"; the hovers of its Propellant gauge): km/s, the pace's
+# x the tenders' share, and the same as a percentage of the pace's.
+sr_fl_7_dv_tender_add = { value = sr_fl_7_tender_share multiply = sr_fl_7_capacity_base }
+sr_fl_7_dv_tender_pct = { value = sr_fl_7_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
 # share); tenders alone, theirs.
 sr_fl_7_endurance = {
@@ -7491,6 +7527,11 @@ sr_fl_8_dv_capacity = {
 	add = 1
 	multiply = sr_fl_8_capacity_base
 }
+# What its tenders add (the owner, 2026-12-04: "make clear how much tenders
+# increase propellant"; the hovers of its Propellant gauge): km/s, the pace's
+# x the tenders' share, and the same as a percentage of the pace's.
+sr_fl_8_dv_tender_add = { value = sr_fl_8_tender_share multiply = sr_fl_8_capacity_base }
+sr_fl_8_dv_tender_pct = { value = sr_fl_8_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
 # share); tenders alone, theirs.
 sr_fl_8_endurance = {
@@ -8543,6 +8584,11 @@ sr_fl_9_dv_capacity = {
 	add = 1
 	multiply = sr_fl_9_capacity_base
 }
+# What its tenders add (the owner, 2026-12-04: "make clear how much tenders
+# increase propellant"; the hovers of its Propellant gauge): km/s, the pace's
+# x the tenders' share, and the same as a percentage of the pace's.
+sr_fl_9_dv_tender_add = { value = sr_fl_9_tender_share multiply = sr_fl_9_capacity_base }
+sr_fl_9_dv_tender_pct = { value = sr_fl_9_tender_share multiply = 100 }
 # Endurance, months: the lowest of its other roles' x (1 + 2 x the tenders'
 # share); tenders alone, theirs.
 sr_fl_9_endurance = {

@@ -118,6 +118,11 @@ concept_sr_free_colony = {}
 concept_sr_blockade = {}
 concept_sr_integrity = {}
 concept_sr_marines = {}
+# Our people on the Moon or on Mars, at our colonies there that no one occupies
+# (sr_world_people_<moon|mars>): what marines on a shared world hold together. The
+# owner, 2026-12-04: a concept so the label "Our Lunar Population" needs no
+# parenthesis; the colony page's People tile links it.
+concept_sr_planetary_population = {}
 # Space Forces Personnel: who crews the fleets, the marines and the personnel
 # modules (space forces personnel design; the owner, 2026-11-25).
 concept_sr_space_personnel = {}

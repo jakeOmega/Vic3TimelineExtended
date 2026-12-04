@@ -14,6 +14,16 @@
 # and the two views the tab draws, largest first: te_gdpg_top, the first te_gdpg_top_rows, and
 # te_gdpg_rest, the others. te_gdpg_total is the sum of every good's value.
 #
+# te_gdpg_total is gross output, not GDP. The engine's GDP is value added (concept_gdp_desc: the
+# market value of production less the value of the goods used as inputs), stated a year. A good
+# that is another's input is counted here twice, once as itself and again in the price of what is
+# made from it, so the total runs well above a week of GDP: on the owner's Byzantium save of
+# 2027.1.14 it was 4.45B a week against GDP of 78.4B a year (1.51B a week), about three times. Every
+# building's own books in that save agree: sales of 4.38B a week (within 1.5% of the count, two
+# weeks later), and input costs of 3.02B a week for the buildings that sell anything. Their sales
+# less inputs, times 52, came to 90% of GDP. So te_gdpg_gdp_w keeps GDP / 52, read at the same
+# count, for the tab to show beside the total.
+#
 # Players' countries only (te_gdpg_monthly_on_action): a list for every country would keep
 # thousands of containers in the save for a tab mostly read for one's own. A country that is
 # no longer a player's is cleared at its next monthly pulse. Lost to a revolution's winner (a list),
@@ -25,6 +35,14 @@ te_gdpg_refresh = {
 	save_scope_as = te_gdpg_home
 	te_gdpg_clear = yes
 	set_variable = { name = te_gdpg_total value = 0 }
+	# A week of the engine's GDP (a yearly figure), the value-added line beside the gross total.
+	set_variable = {
+		name = te_gdpg_gdp_w
+		value = {
+			value = gdp
+			divide = 52
+		}
+	}
 	te_gdpg_gen_all_goods = yes
 	if = {
 		limit = { has_variable_list = te_gdpg_all }
@@ -166,5 +184,9 @@ te_gdpg_clear = {
 	if = {
 		limit = { has_variable = te_gdpg_top_v }
 		remove_variable = te_gdpg_top_v
+	}
+	if = {
+		limit = { has_variable = te_gdpg_gdp_w }
+		remove_variable = te_gdpg_gdp_w
 	}
 }

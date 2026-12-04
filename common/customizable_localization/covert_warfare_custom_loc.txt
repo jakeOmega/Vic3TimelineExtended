@@ -569,6 +569,13 @@ covert_tradecraft_last_reason = {
 	text = {
 		trigger = {
 			has_variable = iw_tradecraft_last_reason
+			var:iw_tradecraft_last_reason = 2
+		}
+		localization_key = iw_tradecraft_reason_2
+	}
+	text = {
+		trigger = {
+			has_variable = iw_tradecraft_last_reason
 			var:iw_tradecraft_last_reason = 20
 		}
 		localization_key = iw_tradecraft_reason_20
