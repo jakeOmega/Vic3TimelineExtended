@@ -20,6 +20,7 @@ copies (a field not saved back, the migration dropping the harsh flag, the clear
 card's copy not written) and need it to fail.
 """
 
+import collections
 import copy
 import hashlib
 import os
@@ -106,6 +107,7 @@ class Run:
     def __init__(self, world, effects, triggers, values):
         self.w, self.effects, self.triggers, self.values = world, effects, triggers, values
         self.saved, self.temp, self.log, self.depth = {}, {}, [], 0
+        self.calls = collections.Counter()      # each scripted effect run, by name
 
     # -- scopes and values ------------------------------------------------------------------------------------------
     def resolve(self, ref, scope):
@@ -424,6 +426,7 @@ class Run:
             self.log.append((key, repr(val), getattr(scope, "name", None)))
             return
         params = {k: v for k, _o, v in val} if isinstance(val, list) else {}
+        self.calls[key] += 1
         self.depth += 1
         if self.depth > 60:
             raise RecursionError(key)
@@ -694,8 +697,12 @@ class RecordsTest(unittest.TestCase):
         self.check_records(world)
         self.assertEqual(world.snapshot(), before)
         made = list(world.containers)
+        self.assertEqual(run.calls["te_pa_hh_sync"], 3)
+        # the next month's pulse runs no pass again: te_pa_hh_v marks the country
+        world.month += 1
         run.run("te_pa_hh_migrate = yes", world.home)
         self.assertEqual(world.containers, made, "a second pulse made records again")
+        self.assertEqual(run.calls["te_pa_hh_sync"], 3, "a second pulse synced every firm again")
         self.assertIn("te_pa_hh_migrate = yes",
                       block_text("common/scripted_effects/te_pa_core_effects.txt", "te_pa_rows_check"))
 
