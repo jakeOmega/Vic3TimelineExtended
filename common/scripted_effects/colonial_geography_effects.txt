@@ -2,7 +2,8 @@
 # COLONIAL GEOGRAPHY — the monthly separation cache
 #
 # A colony is separated from its ruler: no state of it is joined to our
-# capital over land through states we own (is_separated_from_capital,
+# capital over land through states we own, with two allowances since
+# 2026-12-04, a near island and one state in the way (is_separated_from_capital,
 # colonial_empire_triggers.txt; the strait rule and the fill's tests are in
 # common/scripted_triggers/colonial_geography_triggers.txt). No trigger answers
 # "connected over land through our states", and an effect cannot run inside a
@@ -13,6 +14,9 @@
 #   ce_subject_separated
 #                  on a protectorate of ours none of whose states borders a
 #                  state of ours joined to the capital; value: us
+#   ce_sea_linked  working mark, set and cleared within the pass: a state of
+#                  ours joined only as a near island (ce_fill_near_island),
+#                  which no other island may join through
 #   ce_separation_cached
 #                  on us, once our first pass has run: the entry's voluntary
 #                  end (je_colonial_empire's fail) waits for it, so a save from
@@ -35,7 +39,13 @@
 # state per ring, a few hundred a month for a large empire and under two
 # thousand for Russia at its widest, against the dozens of region comparisons
 # each call of the old macro-region test cost. Every colony test reads one
-# variable instead.
+# variable instead. The near-island and one-state-in-the-way tests (step 2b,
+# 2026-12-04) run once a month for each state the rings left, twice when they
+# join something: one region comparison for the island test (the Sea Node walk,
+# about ten to twenty-five states, only for an island in the capital's region),
+# and for the gap test the state's neighbours and each foreign neighbour's
+# neighbours, about twenty owner tests. A great empire with 150 colonies adds
+# some 3,000 cheap tests a month; a country with none left adds nothing.
 #
 # SCOPE: country.
 # ============================================================================
@@ -58,30 +68,63 @@ ce_refresh_separation = {
 	}
 
 	# 2. The capital, then ring after ring of our states joined to a marked
-	#    one: by land (a crossing only between two of our homelands,
+	#    one (2a): by land (a crossing only between two of our homelands,
 	#    ce_fill_land_link), or by a crossing between two homelands the
 	#    iterator does not return (ce_fill_homeland_strait). A state marked in
 	#    a pass counts for the states after it in the same pass, so a pass may
-	#    take several rings; the loop stops at the first pass that marks none.
+	#    take several rings; the rings stop at the first pass that marks none.
+	#    Then (2b) one pass each of the two tests the rings don't make
+	#    (colonial_geography_triggers.txt, 2026-12-04): a near island joins
+	#    across one Sea Node, and a state joins across one state in the way.
+	#    Either starts the rings again from what it marked; the fill ends when
+	#    2b marks nothing.
 	capital = {
 		set_variable = { name = ce_linked value = scope:ce_fill_country }
+		save_scope_as = ce_fill_capital
 	}
 	set_variable = ce_fill_grew
 	while = {
 		limit = { has_variable = ce_fill_grew }
 		remove_variable = ce_fill_grew
+		# 2a. The land rings.
+		set_variable = ce_fill_ring
+		while = {
+			limit = { has_variable = ce_fill_ring }
+			remove_variable = ce_fill_ring
+			every_scope_state = {
+				limit = {
+					NOT = { var:ce_linked ?= scope:ce_fill_country }
+					save_temporary_scope_as = ce_strait_other
+					OR = {
+						any_neighbouring_state = {
+							owner = scope:ce_fill_country
+							var:ce_linked ?= scope:ce_fill_country
+							ce_fill_land_link = yes
+						}
+						ce_fill_homeland_strait = yes
+					}
+				}
+				set_variable = { name = ce_linked value = scope:ce_fill_country }
+				scope:ce_fill_country = { set_variable = ce_fill_ring }
+			}
+		}
+		# 2b. Near islands, marked so that no island joins another
+		#     (ce_sea_linked, cleared in step 3), then one state in the way.
 		every_scope_state = {
 			limit = {
 				NOT = { var:ce_linked ?= scope:ce_fill_country }
 				save_temporary_scope_as = ce_strait_other
-				OR = {
-					any_neighbouring_state = {
-						owner = scope:ce_fill_country
-						var:ce_linked ?= scope:ce_fill_country
-						ce_fill_land_link = yes
-					}
-					ce_fill_homeland_strait = yes
-				}
+				ce_fill_near_island = yes
+			}
+			set_variable = { name = ce_linked value = scope:ce_fill_country }
+			set_variable = ce_sea_linked
+			scope:ce_fill_country = { set_variable = ce_fill_grew }
+		}
+		every_scope_state = {
+			limit = {
+				NOT = { var:ce_linked ?= scope:ce_fill_country }
+				save_temporary_scope_as = ce_strait_other
+				ce_fill_one_state_between = yes
 			}
 			set_variable = { name = ce_linked value = scope:ce_fill_country }
 			scope:ce_fill_country = { set_variable = ce_fill_grew }
@@ -90,6 +133,7 @@ ce_refresh_separation = {
 
 	# 3. Every state of ours the fill did not reach is separated.
 	every_scope_state = {
+		remove_variable = ce_sea_linked
 		if = {
 			limit = { var:ce_linked ?= scope:ce_fill_country }
 			remove_variable = ce_separated

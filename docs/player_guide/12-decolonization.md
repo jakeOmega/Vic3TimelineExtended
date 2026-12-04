@@ -34,7 +34,12 @@ either of these:
 at least 100,000 people, which is separated from your capital, has a distinct
 people and is held down. It is separated when it isn't joined to your capital
 over land through your own states; a strait joins two states only when both are
-homelands of your primary cultures. It has a distinct people when a culture
+homelands of your primary cultures. Two kinds of state count as joined. An
+island with no land border counts when it lies in your capital's strategic
+region and shares a Sea Node with your joined land, so Italy keeps Corsica and
+the Balearics. A state also counts when a single state of another country lies
+between it and your joined land, so Arabia keeps Morocco when one Algerian
+state is in other hands. It has a distinct people when a culture
 that shares no heritage trait with any of your primary cultures is more than a
 tenth of it. It is held down when it is unincorporated, when that people's
 average acceptance there is below 60, or when its average standard of living is

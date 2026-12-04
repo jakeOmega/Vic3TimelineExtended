@@ -14,16 +14,28 @@ the same answer whether or not the engine's neighbour iterator crosses a
 strait (unverified in game), the cache is refreshed monthly and at game
 start, and only the Continental Union HQ still reads the old macro-region
 test.
+
+Since 2026-12-04 (the owner's play-test note: "Italy loses Corsica, Balearic
+Islands ... Arabia loses Morocco when one state blocks full land
+connection") the fill also joins a near island (no land neighbour, in the
+capital's strategic region, on a Sea Node with our joined land, one hop) and a
+state with one other country's state in the way. The model below makes both,
+from the map's strategic regions and the Sea Nodes the power grids' table
+reads (scripts/generators/grid_sea_borders.json), and the cases include the
+owner's three and the states the owner's 2020 save marked separated.
 """
 
 import json
 import os
 import re
+import sys
 import unittest
 
 from je_test_helpers import entry_text, old_block
 
 REPO = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(REPO, "scripts", "generators"))
+import gen_grid_sea_reach  # noqa: E402
 
 
 def _raw(*parts):
@@ -63,34 +75,97 @@ GEO_ON_ACTIONS = _read("common", "on_actions", "colonial_geography_on_actions.tx
 TRIGGERS = _read("common", "scripted_triggers", "colonial_empire_triggers.txt")
 
 
-def _fill(owned, capital, homelands, iterator_crosses_straits):
-    """The script's fill (ce_refresh_separation), in Python. Returns the separated states."""
+def _strategic_regions():
+    """State region -> strategic region: vanilla's, with the mod's REPLACEs."""
+    with open(os.path.join(REPO, "vanilla_parsed", "common", "strategic_regions.json"), encoding="utf-8") as f:
+        vanilla = json.load(f)
+    region_of = {}
+    for name, value in vanilla.items():
+        if isinstance(value, list) and isinstance(value[1], dict) and "states" in value[1]:
+            for state in value[1]["states"][1]:
+                region_of[state] = name
+    mod = _raw("common", "strategic_regions", "zzz_modified_strategic_regions.txt")
+    for m in re.finditer(r"REPLACE:(region_\w+)\s*=\s*\{.*?states\s*=\s*\{([^}]*)\}", mod, re.S):
+        for state in m.group(2).split():
+            region_of[state] = m.group(1)
+    return region_of
+
+
+def _sea_neighbours():
+    """State region -> the coastal regions sharing a Sea Node with it (every_sea_node_adjacent_state)."""
+    region_seas, _ = gen_grid_sea_reach.sea_map(gen_grid_sea_reach.ROOT)
+    on_sea = {}
+    for region, seas in region_seas.items():
+        for sea in seas:
+            on_sea.setdefault(sea, set()).add(region)
+    return {r: {x for s in seas for x in on_sea[s] if x != r} for r, seas in region_seas.items()}
+
+
+REGION_OF = _strategic_regions()
+SEA = _sea_neighbours()
+
+
+def _fill(owned, capital, homelands, iterator_crosses_straits, near_rules=True, reverse=False):
+    """The script's fill (ce_refresh_separation), in Python. Returns the separated states.
+
+    near_rules=False is the fill before 2026-12-04 (the land rings alone); reverse
+    walks the states in the other order, since the engine's order is unknown."""
     def neighbours(state):
         found = set(LAND.get(state, ()))
         if iterator_crosses_straits:
-            found |= {s for pair in STRAIT_PAIRS if state in pair for s in pair if s != state}
+            found |= strait_partners(state)
         return found
 
     def strait_partners(state):
         return {s for pair in STRAIT_PAIRS if state in pair for s in pair if s != state}
 
+    def crossing(a, b):
+        return frozenset((a, b)) in STRAIT_PAIRS
+
+    def walk():
+        return sorted(owned - linked, reverse=reverse)
+
     linked = {capital}
+    sea_linked = set()  # ce_sea_linked
     grew = True
     while grew:
         grew = False
-        for x in sorted(owned - linked):
-            link = False
-            for n in neighbours(x):
-                if n not in owned or n not in linked:
-                    continue
-                # ce_fill_land_link: a crossing the iterator returns joins only two homelands.
-                if frozenset((n, x)) in STRAIT_PAIRS and not (n in homelands and x in homelands):
-                    continue
-                link = True
-            # ce_fill_homeland_strait: the fill's own crossing between two homelands.
-            if not link and x in homelands:
-                link = any(p in owned and p in linked and p in homelands for p in strait_partners(x))
-            if link:
+        # 2a. The land rings.
+        ring = True
+        while ring:
+            ring = False
+            for x in walk():
+                link = False
+                for n in neighbours(x):
+                    if n not in owned or n not in linked:
+                        continue
+                    # ce_fill_land_link: a crossing the iterator returns joins only two homelands.
+                    if crossing(n, x) and not (n in homelands and x in homelands):
+                        continue
+                    link = True
+                # ce_fill_homeland_strait: the fill's own crossing between two homelands.
+                if not link and x in homelands:
+                    link = any(p in owned and p in linked and p in homelands for p in strait_partners(x))
+                if link:
+                    linked.add(x)
+                    ring = True
+        if not near_rules:
+            break
+        # 2b. ce_fill_near_island: the capital's region, no land neighbour, one Sea Node
+        # from a joined state that is not itself an island this test joined.
+        for x in walk():
+            if (REGION_OF.get(x) == REGION_OF.get(capital)
+                    and all(crossing(n, x) for n in neighbours(x))
+                    and any(s in owned and s in linked and s not in sea_linked for s in SEA.get(x, ()))):
+                linked.add(x)
+                sea_linked.add(x)
+                grew = True
+        # 2b. ce_fill_one_state_between: a land border with a state not ours that
+        # borders a joined state of ours by land.
+        for x in walk():
+            if any(g not in owned and not crossing(g, x)
+                   and any(l in owned and l in linked and not crossing(l, g) for l in neighbours(g))
+                   for g in neighbours(x)):
                 linked.add(x)
                 grew = True
     return owned - linked
@@ -102,8 +177,12 @@ class StraitListTests(unittest.TestCase):
         self.assertEqual(listed, {s for pair in STRAIT_PAIRS for s in pair})
 
     def test_pairs_match_the_map_in_both_directions(self):
-        body = _block(GEO_TRIGGERS, "ce_strait_pair_with_other")
-        found = re.findall(r"AND = \{ state_region = s:(STATE_\w+) scope:ce_strait_other = \{ state_region = s:(STATE_\w+) \} \}",
+        # ce_strait_pair_with_other is the list against scope:ce_strait_other;
+        # the gap test reads it against scope:ce_gap_state.
+        self.assertEqual(" ".join(_block(GEO_TRIGGERS, "ce_strait_pair_with_other").split()),
+                         "ce_strait_pair_with = { OTHER = ce_strait_other }")
+        body = _block(GEO_TRIGGERS, "ce_strait_pair_with", GEO_TRIGGERS.index("\nce_strait_pair_with = {"))
+        found = re.findall(r"AND = \{ state_region = s:(STATE_\w+) scope:\$OTHER\$ = \{ state_region = s:(STATE_\w+) \} \}",
                            body)
         directed = set(found)
         self.assertEqual(len(found), len(directed), "a crossing is listed twice")
@@ -122,59 +201,147 @@ class StraitListTests(unittest.TestCase):
                 self.assertNotIn(a, LAND.get(b, ()))
 
 
+ITALY_HOME = {"STATE_PIEDMONT", "STATE_LOMBARDY", "STATE_VENETIA", "STATE_EMILIA", "STATE_ROMAGNA", "STATE_TUSCANY",
+              "STATE_UMBRIA", "STATE_LAZIO", "STATE_ABRUZZO", "STATE_CAMPANIA", "STATE_APULIA", "STATE_CALABRIA",
+              "STATE_SICILY", "STATE_SARDINIA"}
+ARABIA_HOME = {"STATE_NEJD", "STATE_HAIL", "STATE_HEDJAZ"}
+# Arabia in the owner's 2020 save, before it released Algeria and Morocco
+# (logothesion of the romans_2020_03_16.v3: the five carried ce_separated
+# naming Arabia; Constantine, between Algiers and Tunisia, was another
+# country's).
+ARABIA_2020 = ARABIA_HOME | {"STATE_TRANSJORDAN", "STATE_PALESTINE", "STATE_SINAI", "STATE_LOWER_EGYPT", "STATE_MATRUH",
+                             "STATE_LIBYA", "STATE_TRIPOLI", "STATE_TUNISIA", "STATE_ALGIERS", "STATE_ORAN",
+                             "STATE_INNER_MOROCCO", "STATE_FEZ", "STATE_MARRAKECH"}
+ARABIA_2020_CUT_OFF = {"STATE_ALGIERS", "STATE_ORAN", "STATE_INNER_MOROCCO", "STATE_FEZ", "STATE_MARRAKECH"}
+BRITAIN_HOME = {"STATE_HOME_COUNTIES", "STATE_EAST_ANGLIA", "STATE_MIDLANDS", "STATE_WEST_COUNTRY", "STATE_LANCASHIRE",
+                "STATE_YORKSHIRE", "STATE_LOWLANDS", "STATE_HIGHLANDS", "STATE_WALES"}
+BRITAIN_FAR = {"STATE_MALTA", "STATE_CYPRUS", "STATE_LOWER_EGYPT", "STATE_SINAI", "STATE_CAPE_COLONY", "STATE_CEYLON",
+               "STATE_MADRAS", "STATE_JAMAICA", "STATE_GUAYANA"}
+
+
 class FillModelTests(unittest.TestCase):
     """The rule's verdicts, and that they hold whichever way the iterator works."""
 
+    # name: (owned, capital, homelands, separated now, separated before 2026-12-04)
     CASES = {
-        # Spain with the Rif: Gibraltar does not carry the fill into Morocco.
+        # Spain with the Rif: Gibraltar does not carry the fill into Morocco, by
+        # the strait or as one state in the way, and the Rif is in another region.
         "spain": ({"STATE_NEW_CASTILE", "STATE_UPPER_ANDALUSIA", "STATE_LOWER_ANDALUSIA", "STATE_MURCIA",
                    "STATE_AL_RIF", "STATE_FEZ"},
                   "STATE_NEW_CASTILE",
                   {"STATE_NEW_CASTILE", "STATE_UPPER_ANDALUSIA", "STATE_LOWER_ANDALUSIA", "STATE_MURCIA"},
+                  {"STATE_AL_RIF", "STATE_FEZ"},
                   {"STATE_AL_RIF", "STATE_FEZ"}),
         # Japan with Korea, Ryukyu and Sakhalin: Kyushu, Shikoku and Hokkaido are
-        # reached across their straits; Ryukyu and Sakhalin are not.
+        # reached across their straits. Ryukyu and Sakhalin are near islands of the
+        # capital's region (north-east Asia) since 2026-12-04; Korea has land
+        # neighbours, so it stays apart.
         "japan": ({"STATE_KANTO", "STATE_TOHOKU", "STATE_HOKUSHINETSU", "STATE_TOKAI", "STATE_KANSAI", "STATE_KYOTO",
                    "STATE_CHUGOKU", "STATE_SHIKOKU", "STATE_KYUSHU", "STATE_HOKKAIDO", "STATE_RYUKYU_ISLANDS",
                    "STATE_SAKHALIN", "STATE_SEOUL", "STATE_BUSAN"},
                   "STATE_KANTO",
                   {"STATE_KANTO", "STATE_TOHOKU", "STATE_HOKUSHINETSU", "STATE_TOKAI", "STATE_KANSAI", "STATE_KYOTO",
                    "STATE_CHUGOKU", "STATE_SHIKOKU", "STATE_KYUSHU", "STATE_HOKKAIDO"},
+                  {"STATE_SEOUL", "STATE_BUSAN"},
                   {"STATE_RYUKYU_ISLANDS", "STATE_SAKHALIN", "STATE_SEOUL", "STATE_BUSAN"}),
-        # Denmark from Zealand: Jutland and Scania across their straits; Iceland apart.
+        # Denmark from Zealand: Jutland and Scania across their straits; Iceland
+        # apart (its Sea Nodes touch Greenland and northern Norway only).
         "denmark": ({"STATE_ZEALAND", "STATE_JUTLAND", "STATE_SCHLESWIG_HOLSTEIN", "STATE_ICELAND"},
                     "STATE_ZEALAND",
                     {"STATE_ZEALAND", "STATE_JUTLAND", "STATE_SCHLESWIG_HOLSTEIN"},
+                    {"STATE_ICELAND"},
                     {"STATE_ICELAND"}),
-        # Britain with Ireland: the North Channel joins Ulster only if it were a homeland.
-        "britain": ({"STATE_HOME_COUNTIES", "STATE_EAST_ANGLIA", "STATE_MIDLANDS", "STATE_WEST_COUNTRY",
-                     "STATE_LANCASHIRE", "STATE_YORKSHIRE", "STATE_LOWLANDS", "STATE_HIGHLANDS", "STATE_WALES",
-                     "STATE_ULSTER", "STATE_LEINSTER", "STATE_MUNSTER", "STATE_CONNAUGHT", "STATE_MALTA"},
+        # Britain with Ireland: the North Channel joins Ulster only if it were a
+        # homeland; Ireland's states have land neighbours, so none is a near island.
+        "britain": (BRITAIN_HOME | {"STATE_ULSTER", "STATE_LEINSTER", "STATE_MUNSTER", "STATE_CONNAUGHT", "STATE_MALTA"},
                     "STATE_HOME_COUNTIES",
-                    {"STATE_HOME_COUNTIES", "STATE_EAST_ANGLIA", "STATE_MIDLANDS", "STATE_WEST_COUNTRY",
-                     "STATE_LANCASHIRE", "STATE_YORKSHIRE", "STATE_LOWLANDS", "STATE_HIGHLANDS", "STATE_WALES"},
+                    BRITAIN_HOME,
+                    {"STATE_ULSTER", "STATE_LEINSTER", "STATE_MUNSTER", "STATE_CONNAUGHT", "STATE_MALTA"},
                     {"STATE_ULSTER", "STATE_LEINSTER", "STATE_MUNSTER", "STATE_CONNAUGHT", "STATE_MALTA"}),
-        # The Ottomans across the Bosporus: Anatolia and the Levant stay contiguous.
-        "ottomans": ({"STATE_EASTERN_THRACE", "STATE_HUDAVENDIGAR", "STATE_CRETE"},
+        # Britain's far colonies stay colonies: none is in the capital's region
+        # (western Europe), and none has one state between it and Britain.
+        "britain_far": (BRITAIN_HOME | BRITAIN_FAR, "STATE_HOME_COUNTIES", BRITAIN_HOME, BRITAIN_FAR, BRITAIN_FAR),
+        # The Ottomans across the Bosporus: Anatolia and the Levant stay
+        # contiguous. Crete is a near island of the capital's region (the
+        # Balkans); Cyprus is in the Near East's, so it stays apart.
+        "ottomans": ({"STATE_EASTERN_THRACE", "STATE_HUDAVENDIGAR", "STATE_CRETE", "STATE_CYPRUS"},
                      "STATE_EASTERN_THRACE",
                      {"STATE_EASTERN_THRACE", "STATE_HUDAVENDIGAR"},
-                     {"STATE_CRETE"}),
+                     {"STATE_CYPRUS"},
+                     {"STATE_CRETE", "STATE_CYPRUS"}),
+        # The owner's note: Italy keeps Corsica, the Balearics and Malta, all in
+        # southern Europe with Lazio and each on a Sea Node with the mainland.
+        "italy": (ITALY_HOME | {"STATE_CORSICA", "STATE_BALEARIC_ISLANDS", "STATE_MALTA"},
+                  "STATE_LAZIO",
+                  ITALY_HOME,
+                  set(),
+                  {"STATE_SARDINIA", "STATE_CORSICA", "STATE_BALEARIC_ISLANDS", "STATE_MALTA"}),
+        # The owner's note: Arabia keeps Morocco and Algeria with Constantine in
+        # other hands (one state in the way)...
+        "arabia": (ARABIA_2020, "STATE_NEJD", ARABIA_HOME, set(), ARABIA_2020_CUT_OFF),
+        # ...but not with Tunisia gone too: two states in the way.
+        "arabia_two_in_the_way": (ARABIA_2020 - {"STATE_TUNISIA"}, "STATE_NEJD", ARABIA_HOME,
+                                  ARABIA_2020_CUT_OFF, ARABIA_2020_CUT_OFF),
+        # France's Corsica: in southern Europe, Paris in western Europe, so the
+        # island test does not reach it (the region is the capital's, not the
+        # coast's: decolonization.md, "Near islands and one state in the way").
+        "france_corsica": ({"STATE_ILE_DE_FRANCE", "STATE_ORLEANS", "STATE_BURGUNDY", "STATE_RHONE", "STATE_PROVENCE",
+                            "STATE_CHAMPAGNE", "STATE_AUVERGNE_LIMOUSIN", "STATE_LANGUEDOC", "STATE_CORSICA"},
+                           "STATE_ILE_DE_FRANCE",
+                           {"STATE_ILE_DE_FRANCE"},
+                           {"STATE_CORSICA"},
+                           {"STATE_CORSICA"}),
     }
 
     def test_the_cases(self):
-        for name, (owned, capital, homelands, separated) in self.CASES.items():
+        for name, (owned, capital, homelands, separated, before) in self.CASES.items():
             for crosses in (False, True):
-                with self.subTest(case=name, iterator_crosses_straits=crosses):
-                    self.assertEqual(_fill(owned, capital, homelands, crosses), separated)
+                for reverse in (False, True):
+                    with self.subTest(case=name, iterator_crosses_straits=crosses, reverse=reverse):
+                        self.assertEqual(_fill(owned, capital, homelands, crosses, reverse=reverse), separated)
+                with self.subTest(case=name, iterator_crosses_straits=crosses, rule="before 2026-12-04"):
+                    self.assertEqual(_fill(owned, capital, homelands, crosses, near_rules=False), before)
+
+    def test_the_model_reads_the_map(self):
+        # The facts the owner's cases rest on, so a map change that moves one shows here.
+        for island in ("STATE_CORSICA", "STATE_BALEARIC_ISLANDS", "STATE_MALTA", "STATE_SARDINIA"):
+            self.assertEqual(REGION_OF[island], REGION_OF["STATE_LAZIO"])
+            self.assertFalse(LAND.get(island))
+        self.assertTrue(SEA["STATE_CORSICA"] & {"STATE_LAZIO", "STATE_TUSCANY"})
+        self.assertTrue(SEA["STATE_BALEARIC_ISLANDS"] & {"STATE_TUSCANY", "STATE_PIEDMONT", "STATE_EMILIA"})
+        self.assertNotEqual(REGION_OF["STATE_MALTA"], REGION_OF["STATE_HOME_COUNTIES"])
+        self.assertEqual(set(LAND["STATE_CONSTANTINE"]) & {"STATE_ALGIERS", "STATE_TUNISIA"},
+                         {"STATE_ALGIERS", "STATE_TUNISIA"})
 
     def test_a_non_homeland_strait_never_links(self):
-        # Every crossing with a non-homeland end, under both readings of the iterator.
+        # Every crossing with a non-homeland end, under both readings of the
+        # iterator. The land rings alone: since 2026-12-04 a near island may join
+        # across its Sea Node, which is not the strait.
         for pair in STRAIT_PAIRS:
             a, b = sorted(pair)
             for crosses in (False, True):
                 with self.subTest(pair=(a, b), iterator_crosses_straits=crosses):
-                    self.assertEqual(_fill({a, b}, a, {a}, crosses), {b})
-                    self.assertEqual(_fill({a, b}, a, {a, b}, crosses), set())
+                    self.assertEqual(_fill({a, b}, a, {a}, crosses, near_rules=False), {b})
+                    self.assertEqual(_fill({a, b}, a, {a, b}, crosses, near_rules=False), set())
+
+    def test_no_crossing_is_a_state_in_the_way(self):
+        # A state of ours across a crossing from a foreign state that borders our
+        # land is not joined through it: the gap test refuses a crossing on
+        # either side. For each crossing (a, b), give us b and a land neighbour
+        # of a, and not a.
+        for pair in STRAIT_PAIRS:
+            for a, b in (tuple(pair), tuple(pair)[::-1]):
+                for land in LAND.get(a, ()):
+                    # Skip a b joined to that state by land, directly or past
+                    # another state: that join is the rule working.
+                    if land == b or any(land == g or land in LAND.get(g, ()) for g in LAND.get(b, ())):
+                        continue
+                    for crosses in (False, True):
+                        with self.subTest(gap=a, ours=b, capital=land, iterator_crosses_straits=crosses):
+                            separated = _fill({land, b}, land, set(), crosses)
+                            if REGION_OF.get(b) == REGION_OF.get(land) and not LAND.get(b) and land in SEA.get(b, ()):
+                                continue  # a near island, which joins by its Sea Node
+                            self.assertEqual(separated, {b})
 
 
 class ScriptShapeTests(unittest.TestCase):
@@ -189,6 +356,43 @@ class ScriptShapeTests(unittest.TestCase):
         # A neighbour we have lost keeps last month's mark; the owner test refuses it.
         self.assertRegex(fill, r"any_neighbouring_state = \{\s*owner = scope:ce_fill_country\s*"
                                r"var:ce_linked \?= scope:ce_fill_country")
+
+    def test_the_fill_makes_the_two_near_tests_after_the_rings(self):
+        fill = _block(GEO_EFFECTS, "ce_refresh_separation")
+        norm = " ".join(fill.split())
+        self.assertIn("capital = { set_variable = { name = ce_linked value = scope:ce_fill_country } "
+                      "save_scope_as = ce_fill_capital }", norm)
+        rings = norm.index("ce_fill_homeland_strait = yes")
+        island = norm.index("ce_fill_near_island = yes")
+        gap = norm.index("ce_fill_one_state_between = yes")
+        self.assertLess(rings, island)
+        self.assertLess(island, gap)
+        # The island pass marks what it joins, and step 3 clears the mark.
+        self.assertIn("ce_fill_near_island = yes } set_variable = { name = ce_linked value = scope:ce_fill_country } "
+                      "set_variable = ce_sea_linked", norm)
+        self.assertIn("every_scope_state = { remove_variable = ce_sea_linked", norm)
+        # Each near pass starts the rings again; the rings run to a standstill first.
+        self.assertEqual(norm.count("scope:ce_fill_country = { set_variable = ce_fill_grew }"), 2)
+        self.assertIn("scope:ce_fill_country = { set_variable = ce_fill_ring }", norm)
+
+    def test_the_near_island_test(self):
+        body = " ".join(_block(GEO_TRIGGERS, "ce_fill_near_island").split())
+        # The region comparison first: it is the cheap one.
+        self.assertTrue(body.startswith("region = scope:ce_fill_capital.region "))
+        self.assertIn("NOT = { any_neighbouring_state = { OR = { scope:ce_strait_other = { NOT = { has_variable = "
+                      "ce_strait_end } } NOT = { ce_strait_pair_with_other = yes } } } }", body)
+        sea = _block(GEO_TRIGGERS, "any_sea_node_adjacent_state", GEO_TRIGGERS.index("ce_fill_near_island"))
+        self.assertEqual(" ".join(sea.split()), "owner = scope:ce_fill_country var:ce_linked ?= scope:ce_fill_country "
+                                                "NOT = { has_variable = ce_sea_linked }")
+        # One Sea Node: never nested (scripting_best_practices.md).
+        self.assertEqual(GEO_TRIGGERS.count("any_sea_node_adjacent_state"), 1)
+
+    def test_the_state_in_the_way_test(self):
+        body = " ".join(_block(GEO_TRIGGERS, "ce_fill_one_state_between").split())
+        self.assertTrue(body.startswith("any_neighbouring_state = { NOT = { owner = scope:ce_fill_country } "))
+        self.assertIn("save_temporary_scope_as = ce_gap_state any_neighbouring_state = { owner = scope:ce_fill_country "
+                      "var:ce_linked ?= scope:ce_fill_country OR = { NOT = { has_variable = ce_strait_end } "
+                      "NOT = { ce_strait_pair_with = { OTHER = ce_gap_state } } } }", body)
 
     def test_monthly_and_at_game_start(self):
         self.assertIn("colonial_geography_on_action", _block(GEO_ON_ACTIONS, "on_monthly_pulse_country"))

@@ -317,3 +317,20 @@ and `sr_hold_ig_refresh`; an interest group modifier at a `local_var:` multiplie
 | **The level scales it.** Step Garrison down to level 2, then 1. | -3.3%, then -1.7%, after the next monthly pulse. | `colonial_garrison_modifier_scale` or `local_var:colonial_garrison_ig_scale` read as 1 or 0. |
 | **A leader's change moves it.** Change an objecting group's leader to one that approves of Colonial Exploitation (or the reverse). | The modifier leaves, or arrives, within a month. | The refresh runs only while the entry is active. |
 | **It ends with the entry, and with the programme.** Step Garrison to 0, and separately let the entry end. | No group carries it after the next pulse (level 0), or at once (the entry's end). | `colonial_empire_je_cleanup_effect`'s removal. |
+
+## Near islands and one state in the way (2026-12-04, play-test notes D2)
+
+The separation fill joins two more kinds of state (`decolonization.md` § Near islands and one state in the way): an
+island with no land neighbour, in the capital's strategic region, on a Sea Node with our joined land; and a state with
+one other country's state between it and our joined land. No self-check: each engine fact it reads has a use in the mod
+already (`any_sea_node_adjacent_state`, which the power grids' `grid_sea_table` self-check matched to the map;
+`region = scope:X.region` in state scope, the colonial collapse's notices). The census `event te_debug_colonial_empire.4`
+writes each state's part of the test to `debug.log` (`TE_CE_CENSUS`).
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Italy's islands.** A save where Italy holds Corsica, Sardinia or the Balearics (or the console: `annex` a holder, or `change_state_owner`). A month on, run the census. | Each island reads not separated; none counts as a colony or shows in Italy's Colonial Holdings. | Still separated: `region = scope:ce_fill_capital.region` failed (log the capital's region in the census), or `any_sea_node_adjacent_state` found no joined state of ours (log a count). |
+| **Far islands stay.** Britain's Malta and Cyprus, the USA's Puerto Rico. | Separated, as before. | Joined: the region comparison passed for every state; check the saved scope `ce_fill_capital` is the capital. |
+| **One state in the way.** A country whose land is cut by one foreign state (in the owner's 2020 save Arabia's Algeria and Morocco, cut at Constantine; or give a neighbour one state of a contiguous country with the console). A month on, the census. | The far side reads not separated; the AI releases none of it. Two foreign states in a row still separate it. | Still separated: the inner `any_neighbouring_state` did not see the saved `ce_gap_state` (`ce_strait_pair_with`); remove its strait guard and test again. Joined across two states: the outer test matched one of our own states. |
+| **Gibraltar.** Spain holding the Rif without Fez, Morocco foreign. | The Rif stays separated (the crossing is refused). | Joined: the strait pair test against `ce_gap_state` failed; check `ce_strait_end` on Upper Andalusia. |
+| **No stutter.** Britain or France at their widest, the month's turn. | No visible pause beyond today's. | Move the gap test into a list of the frontier's foreign neighbours (walk from the joined states outward). |

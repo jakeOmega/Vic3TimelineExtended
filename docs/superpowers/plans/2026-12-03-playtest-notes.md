@@ -131,12 +131,12 @@ which of the four changes below each wrongly counted state needs.
 
 **Step 2, change** (rules, M; § Decisions, D-b picks):
 
-- [ ] **Near islands.** In the fill, a state with no land neighbour, in the capital's strategic region and sharing a sea
+- [x] **Near islands.** In the fill, a state with no land neighbour, in the capital's strategic region and sharing a sea
       node with a linked state of ours counts as linked (`any_sea_node_adjacent_state`, one hop only,
       `scripting_best_practices.md:666`). Corsica, the Balearics and Malta are in `region_southern_europe` with Lazio,
       so Italy keeps them; Britain's Malta, Cuba, Puerto Rico and Taiwan stay colonies of anyone whose capital is in
       another region.
-- [ ] **One state in the way.** A state of ours counts as linked when it borders a foreign state that borders one of
+- [x] **One state in the way.** A state of ours counts as linked when it borders a foreign state that borders one of
       our linked states, straits excluded, as `ce_protectorate_state_borders_linked` reads
       (`colonial_geography_triggers.txt:175`). That answers "when one state blocks full land connection". The owner
       may want the gap held to a state of a subject or an ally (D-b).

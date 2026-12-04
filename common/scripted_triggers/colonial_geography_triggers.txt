@@ -81,59 +81,66 @@ ce_is_strait_endpoint = {
 
 # This state and scope:ce_strait_other are the two ends of one crossing.
 ce_strait_pair_with_other = {
+	ce_strait_pair_with = { OTHER = ce_strait_other }
+}
+
+# This state and scope:$OTHER$ are the two ends of one crossing. $OTHER$ names
+# a saved scope: ce_strait_other for the fill's own tests, ce_gap_state for
+# the state in the way (ce_fill_one_state_between).
+ce_strait_pair_with = {
 	OR = {
-		AND = { state_region = s:STATE_ALAND scope:ce_strait_other = { state_region = s:STATE_UUSIMAA } }
-		AND = { state_region = s:STATE_UUSIMAA scope:ce_strait_other = { state_region = s:STATE_ALAND } }
-		AND = { state_region = s:STATE_AL_RIF scope:ce_strait_other = { state_region = s:STATE_UPPER_ANDALUSIA } }
-		AND = { state_region = s:STATE_UPPER_ANDALUSIA scope:ce_strait_other = { state_region = s:STATE_AL_RIF } }
-		AND = { state_region = s:STATE_ATTICA scope:ce_strait_other = { state_region = s:STATE_WEST_AEGEAN_ISLANDS } }
-		AND = { state_region = s:STATE_WEST_AEGEAN_ISLANDS scope:ce_strait_other = { state_region = s:STATE_ATTICA } }
-		AND = { state_region = s:STATE_CALABRIA scope:ce_strait_other = { state_region = s:STATE_SICILY } }
-		AND = { state_region = s:STATE_SICILY scope:ce_strait_other = { state_region = s:STATE_CALABRIA } }
-		AND = { state_region = s:STATE_CELEBES scope:ce_strait_other = { state_region = s:STATE_MOLUCCAS } }
-		AND = { state_region = s:STATE_MOLUCCAS scope:ce_strait_other = { state_region = s:STATE_CELEBES } }
-		AND = { state_region = s:STATE_CEYLON scope:ce_strait_other = { state_region = s:STATE_MADRAS } }
-		AND = { state_region = s:STATE_MADRAS scope:ce_strait_other = { state_region = s:STATE_CEYLON } }
-		AND = { state_region = s:STATE_CHUGOKU scope:ce_strait_other = { state_region = s:STATE_KYUSHU } }
-		AND = { state_region = s:STATE_KYUSHU scope:ce_strait_other = { state_region = s:STATE_CHUGOKU } }
-		AND = { state_region = s:STATE_CHUGOKU scope:ce_strait_other = { state_region = s:STATE_SHIKOKU } }
-		AND = { state_region = s:STATE_SHIKOKU scope:ce_strait_other = { state_region = s:STATE_CHUGOKU } }
-		AND = { state_region = s:STATE_CORSICA scope:ce_strait_other = { state_region = s:STATE_SARDINIA } }
-		AND = { state_region = s:STATE_SARDINIA scope:ce_strait_other = { state_region = s:STATE_CORSICA } }
-		AND = { state_region = s:STATE_CRIMEA scope:ce_strait_other = { state_region = s:STATE_KUBAN } }
-		AND = { state_region = s:STATE_KUBAN scope:ce_strait_other = { state_region = s:STATE_CRIMEA } }
-		AND = { state_region = s:STATE_EASTERN_THRACE scope:ce_strait_other = { state_region = s:STATE_HUDAVENDIGAR } }
-		AND = { state_region = s:STATE_HUDAVENDIGAR scope:ce_strait_other = { state_region = s:STATE_EASTERN_THRACE } }
-		AND = { state_region = s:STATE_EAST_JAVA scope:ce_strait_other = { state_region = s:STATE_SUNDA_ISLANDS } }
-		AND = { state_region = s:STATE_SUNDA_ISLANDS scope:ce_strait_other = { state_region = s:STATE_EAST_JAVA } }
-		AND = { state_region = s:STATE_HOKKAIDO scope:ce_strait_other = { state_region = s:STATE_SAKHALIN } }
-		AND = { state_region = s:STATE_SAKHALIN scope:ce_strait_other = { state_region = s:STATE_HOKKAIDO } }
-		AND = { state_region = s:STATE_HOKKAIDO scope:ce_strait_other = { state_region = s:STATE_TOHOKU } }
-		AND = { state_region = s:STATE_TOHOKU scope:ce_strait_other = { state_region = s:STATE_HOKKAIDO } }
-		AND = { state_region = s:STATE_JUTLAND scope:ce_strait_other = { state_region = s:STATE_ZEALAND } }
-		AND = { state_region = s:STATE_ZEALAND scope:ce_strait_other = { state_region = s:STATE_JUTLAND } }
-		AND = { state_region = s:STATE_KYUSHU scope:ce_strait_other = { state_region = s:STATE_RYUKYU_ISLANDS } }
-		AND = { state_region = s:STATE_RYUKYU_ISLANDS scope:ce_strait_other = { state_region = s:STATE_KYUSHU } }
-		AND = { state_region = s:STATE_LOWLANDS scope:ce_strait_other = { state_region = s:STATE_ULSTER } }
-		AND = { state_region = s:STATE_ULSTER scope:ce_strait_other = { state_region = s:STATE_LOWLANDS } }
-		AND = { state_region = s:STATE_LUZON scope:ce_strait_other = { state_region = s:STATE_NORTH_BORNEO } }
-		AND = { state_region = s:STATE_NORTH_BORNEO scope:ce_strait_other = { state_region = s:STATE_LUZON } }
-		AND = { state_region = s:STATE_LUZON scope:ce_strait_other = { state_region = s:STATE_VISAYAS } }
-		AND = { state_region = s:STATE_VISAYAS scope:ce_strait_other = { state_region = s:STATE_LUZON } }
-		AND = { state_region = s:STATE_MINDANAO scope:ce_strait_other = { state_region = s:STATE_VISAYAS } }
-		AND = { state_region = s:STATE_VISAYAS scope:ce_strait_other = { state_region = s:STATE_MINDANAO } }
-		AND = { state_region = s:STATE_NORTH_ISLAND scope:ce_strait_other = { state_region = s:STATE_SOUTH_ISLAND } }
-		AND = { state_region = s:STATE_SOUTH_ISLAND scope:ce_strait_other = { state_region = s:STATE_NORTH_ISLAND } }
-		AND = { state_region = s:STATE_SCANIA scope:ce_strait_other = { state_region = s:STATE_ZEALAND } }
-		AND = { state_region = s:STATE_ZEALAND scope:ce_strait_other = { state_region = s:STATE_SCANIA } }
-		AND = { state_region = s:STATE_SCHLESWIG_HOLSTEIN scope:ce_strait_other = { state_region = s:STATE_ZEALAND } }
-		AND = { state_region = s:STATE_ZEALAND scope:ce_strait_other = { state_region = s:STATE_SCHLESWIG_HOLSTEIN } }
-		AND = { state_region = s:STATE_SOUTH_SUMATRA scope:ce_strait_other = { state_region = s:STATE_WEST_JAVA } }
-		AND = { state_region = s:STATE_WEST_JAVA scope:ce_strait_other = { state_region = s:STATE_SOUTH_SUMATRA } }
-		AND = { state_region = s:STATE_TASMANIA scope:ce_strait_other = { state_region = s:STATE_VICTORIA } }
-		AND = { state_region = s:STATE_VICTORIA scope:ce_strait_other = { state_region = s:STATE_TASMANIA } }
-		AND = { state_region = s:STATE_WEST_INDIES scope:ce_strait_other = { state_region = s:STATE_ZULIA } }
-		AND = { state_region = s:STATE_ZULIA scope:ce_strait_other = { state_region = s:STATE_WEST_INDIES } }
+		AND = { state_region = s:STATE_ALAND scope:$OTHER$ = { state_region = s:STATE_UUSIMAA } }
+		AND = { state_region = s:STATE_UUSIMAA scope:$OTHER$ = { state_region = s:STATE_ALAND } }
+		AND = { state_region = s:STATE_AL_RIF scope:$OTHER$ = { state_region = s:STATE_UPPER_ANDALUSIA } }
+		AND = { state_region = s:STATE_UPPER_ANDALUSIA scope:$OTHER$ = { state_region = s:STATE_AL_RIF } }
+		AND = { state_region = s:STATE_ATTICA scope:$OTHER$ = { state_region = s:STATE_WEST_AEGEAN_ISLANDS } }
+		AND = { state_region = s:STATE_WEST_AEGEAN_ISLANDS scope:$OTHER$ = { state_region = s:STATE_ATTICA } }
+		AND = { state_region = s:STATE_CALABRIA scope:$OTHER$ = { state_region = s:STATE_SICILY } }
+		AND = { state_region = s:STATE_SICILY scope:$OTHER$ = { state_region = s:STATE_CALABRIA } }
+		AND = { state_region = s:STATE_CELEBES scope:$OTHER$ = { state_region = s:STATE_MOLUCCAS } }
+		AND = { state_region = s:STATE_MOLUCCAS scope:$OTHER$ = { state_region = s:STATE_CELEBES } }
+		AND = { state_region = s:STATE_CEYLON scope:$OTHER$ = { state_region = s:STATE_MADRAS } }
+		AND = { state_region = s:STATE_MADRAS scope:$OTHER$ = { state_region = s:STATE_CEYLON } }
+		AND = { state_region = s:STATE_CHUGOKU scope:$OTHER$ = { state_region = s:STATE_KYUSHU } }
+		AND = { state_region = s:STATE_KYUSHU scope:$OTHER$ = { state_region = s:STATE_CHUGOKU } }
+		AND = { state_region = s:STATE_CHUGOKU scope:$OTHER$ = { state_region = s:STATE_SHIKOKU } }
+		AND = { state_region = s:STATE_SHIKOKU scope:$OTHER$ = { state_region = s:STATE_CHUGOKU } }
+		AND = { state_region = s:STATE_CORSICA scope:$OTHER$ = { state_region = s:STATE_SARDINIA } }
+		AND = { state_region = s:STATE_SARDINIA scope:$OTHER$ = { state_region = s:STATE_CORSICA } }
+		AND = { state_region = s:STATE_CRIMEA scope:$OTHER$ = { state_region = s:STATE_KUBAN } }
+		AND = { state_region = s:STATE_KUBAN scope:$OTHER$ = { state_region = s:STATE_CRIMEA } }
+		AND = { state_region = s:STATE_EASTERN_THRACE scope:$OTHER$ = { state_region = s:STATE_HUDAVENDIGAR } }
+		AND = { state_region = s:STATE_HUDAVENDIGAR scope:$OTHER$ = { state_region = s:STATE_EASTERN_THRACE } }
+		AND = { state_region = s:STATE_EAST_JAVA scope:$OTHER$ = { state_region = s:STATE_SUNDA_ISLANDS } }
+		AND = { state_region = s:STATE_SUNDA_ISLANDS scope:$OTHER$ = { state_region = s:STATE_EAST_JAVA } }
+		AND = { state_region = s:STATE_HOKKAIDO scope:$OTHER$ = { state_region = s:STATE_SAKHALIN } }
+		AND = { state_region = s:STATE_SAKHALIN scope:$OTHER$ = { state_region = s:STATE_HOKKAIDO } }
+		AND = { state_region = s:STATE_HOKKAIDO scope:$OTHER$ = { state_region = s:STATE_TOHOKU } }
+		AND = { state_region = s:STATE_TOHOKU scope:$OTHER$ = { state_region = s:STATE_HOKKAIDO } }
+		AND = { state_region = s:STATE_JUTLAND scope:$OTHER$ = { state_region = s:STATE_ZEALAND } }
+		AND = { state_region = s:STATE_ZEALAND scope:$OTHER$ = { state_region = s:STATE_JUTLAND } }
+		AND = { state_region = s:STATE_KYUSHU scope:$OTHER$ = { state_region = s:STATE_RYUKYU_ISLANDS } }
+		AND = { state_region = s:STATE_RYUKYU_ISLANDS scope:$OTHER$ = { state_region = s:STATE_KYUSHU } }
+		AND = { state_region = s:STATE_LOWLANDS scope:$OTHER$ = { state_region = s:STATE_ULSTER } }
+		AND = { state_region = s:STATE_ULSTER scope:$OTHER$ = { state_region = s:STATE_LOWLANDS } }
+		AND = { state_region = s:STATE_LUZON scope:$OTHER$ = { state_region = s:STATE_NORTH_BORNEO } }
+		AND = { state_region = s:STATE_NORTH_BORNEO scope:$OTHER$ = { state_region = s:STATE_LUZON } }
+		AND = { state_region = s:STATE_LUZON scope:$OTHER$ = { state_region = s:STATE_VISAYAS } }
+		AND = { state_region = s:STATE_VISAYAS scope:$OTHER$ = { state_region = s:STATE_LUZON } }
+		AND = { state_region = s:STATE_MINDANAO scope:$OTHER$ = { state_region = s:STATE_VISAYAS } }
+		AND = { state_region = s:STATE_VISAYAS scope:$OTHER$ = { state_region = s:STATE_MINDANAO } }
+		AND = { state_region = s:STATE_NORTH_ISLAND scope:$OTHER$ = { state_region = s:STATE_SOUTH_ISLAND } }
+		AND = { state_region = s:STATE_SOUTH_ISLAND scope:$OTHER$ = { state_region = s:STATE_NORTH_ISLAND } }
+		AND = { state_region = s:STATE_SCANIA scope:$OTHER$ = { state_region = s:STATE_ZEALAND } }
+		AND = { state_region = s:STATE_ZEALAND scope:$OTHER$ = { state_region = s:STATE_SCANIA } }
+		AND = { state_region = s:STATE_SCHLESWIG_HOLSTEIN scope:$OTHER$ = { state_region = s:STATE_ZEALAND } }
+		AND = { state_region = s:STATE_ZEALAND scope:$OTHER$ = { state_region = s:STATE_SCHLESWIG_HOLSTEIN } }
+		AND = { state_region = s:STATE_SOUTH_SUMATRA scope:$OTHER$ = { state_region = s:STATE_WEST_JAVA } }
+		AND = { state_region = s:STATE_WEST_JAVA scope:$OTHER$ = { state_region = s:STATE_SOUTH_SUMATRA } }
+		AND = { state_region = s:STATE_TASMANIA scope:$OTHER$ = { state_region = s:STATE_VICTORIA } }
+		AND = { state_region = s:STATE_VICTORIA scope:$OTHER$ = { state_region = s:STATE_TASMANIA } }
+		AND = { state_region = s:STATE_WEST_INDIES scope:$OTHER$ = { state_region = s:STATE_ZULIA } }
+		AND = { state_region = s:STATE_ZULIA scope:$OTHER$ = { state_region = s:STATE_WEST_INDIES } }
 	}
 }
 
@@ -164,6 +171,73 @@ ce_fill_homeland_strait = {
 			var:ce_linked ?= scope:ce_fill_country
 			is_homeland_of_country_cultures = scope:ce_fill_country
 			ce_strait_pair_with_other = yes
+		}
+	}
+}
+
+# NEAR ISLANDS AND ONE STATE IN THE WAY (2026-12-04; the owner's play-test
+# note: "Italy loses Corsica, Balearic Islands ... Arabia loses Morocco when
+# one state blocks full land connection"). After the land rings stop, the fill
+# makes one pass with these two tests over what they left
+# (ce_refresh_separation's step 2b); a state either marks starts the rings
+# again from it.
+#
+# A near island (this, a state of ours the fill has not reached; the caller
+# saves it as scope:ce_strait_other): it has no land neighbour (every
+# neighbour the iterator returns is across a strait), it is in the strategic
+# region of our capital (scope:ce_fill_capital), and it shares a Sea Node
+# with a state of ours the fill has joined to the capital. One hop: the
+# neighbour must not be an island this test joined (ce_sea_linked, which the
+# fill sets and clears in the same pass), so the test never walks from
+# island to island. Italy keeps Corsica, the Balearics and Malta (region
+# southern Europe, with Lazio); Britain's Malta and Cyprus, the USA's Cuba and
+# Puerto Rico and Japan's Taiwan stay separated, each in another region than
+# its ruler's capital. The region test is first: it is one comparison.
+ce_fill_near_island = {
+	region = scope:ce_fill_capital.region
+	NOT = {
+		any_neighbouring_state = {
+			OR = {
+				scope:ce_strait_other = { NOT = { has_variable = ce_strait_end } }
+				NOT = { ce_strait_pair_with_other = yes }
+			}
+		}
+	}
+	# One Sea Node, never nested (scripting_best_practices.md, "Script has no
+	# Sea Node scope either").
+	any_sea_node_adjacent_state = {
+		owner = scope:ce_fill_country
+		var:ce_linked ?= scope:ce_fill_country
+		NOT = { has_variable = ce_sea_linked }
+	}
+}
+
+# One state in the way (this, a state of ours the fill has not reached, saved
+# by the caller as scope:ce_strait_other): it borders by land a state that is
+# not ours, which borders by land a state of ours the fill has joined to the
+# capital. Any owner's state counts as the gap. A crossing never counts, on
+# either side (the strait rule is for our homelands, and the fill already
+# applies it): Spain's Rif is not joined through Andalusia's crossing. A state
+# this test joins counts as joined for the ones after it, so two of our
+# blocks each one state apart join; two states in a row still separate.
+# Arabia keeps Morocco and Algeria with Constantine in other hands (the
+# owner's 2020 save). A tagged strait end of ours is the only state that can
+# be across a crossing, so the costly pair test runs only for one.
+ce_fill_one_state_between = {
+	any_neighbouring_state = {
+		NOT = { owner = scope:ce_fill_country }
+		OR = {
+			scope:ce_strait_other = { NOT = { has_variable = ce_strait_end } }
+			NOT = { ce_strait_pair_with_other = yes }
+		}
+		save_temporary_scope_as = ce_gap_state
+		any_neighbouring_state = {
+			owner = scope:ce_fill_country
+			var:ce_linked ?= scope:ce_fill_country
+			OR = {
+				NOT = { has_variable = ce_strait_end }
+				NOT = { ce_strait_pair_with = { OTHER = ce_gap_state } }
+			}
 		}
 	}
 }
