@@ -687,3 +687,160 @@ sr_pers_can_crew_launch = {
 sr_mod_scope_pers_spare = {
 	sr_pers_room_value >= sr_mod_pers_next_need
 }
+
+# ---- Colony ships at war (colony ships design §§ 3.5, 5; Stage 2) ------------------------------
+# Country scope, the AI's colony fleet in slot N has waited under an enemy fleet
+# for sr_cf_ai_enemy_wait_months since its mark (sr_fl_<n>_cf_held,
+# sr_fl_ai_cf_orders_at).
+sr_fl_cf_held_long = {
+	has_variable = sr_fl_$N$_cf_held
+	te_history_month_index >= {
+		value = var:sr_fl_$N$_cf_held
+		add = sr_cf_ai_enemy_wait_months
+	}
+}
+
+# Country scope: slot N is at a location where its country's fleets are tied
+# (sr_loc_tied_<loc>: a colony of its there, Earth always), the battle's own
+# test for the self-check colony_ship_caught (sr_cf_caught_check).
+sr_fl_cf_tied_here = {
+	has_variable = sr_fl_$N$_loc
+	OR = {
+		var:sr_fl_$N$_loc = 1
+		AND = { var:sr_fl_$N$_loc = 2 sr_loc_tied_inner = yes }
+		AND = { var:sr_fl_$N$_loc = 3 sr_loc_tied_mars = yes }
+		AND = { var:sr_fl_$N$_loc = 4 sr_loc_tied_asteroids = yes }
+		AND = { var:sr_fl_$N$_loc = 5 sr_loc_tied_jupiter = yes }
+		AND = { var:sr_fl_$N$_loc = 6 sr_loc_tied_saturn = yes }
+		AND = { var:sr_fl_$N$_loc = 7 sr_loc_tied_uranus = yes }
+		AND = { var:sr_fl_$N$_loc = 8 sr_loc_tied_neptune = yes }
+		AND = { var:sr_fl_$N$_loc = 9 sr_loc_tied_kuiper = yes }
+	}
+}
+
+# Country scope, a power at war with a fleet of colony ships alone whose
+# location, pace and tie are in local_var:sr_cf_prey_loc, _pace and _tied
+# (sr_cf_caught_check): its fleet in slot N would catch it, read from the fleet
+# as it stands rather than from a battle: there, at least the minimum strength,
+# not on Avoid, and at least as fast or the colony fleet tied there. The
+# self-check's own statement of the battle's pair rule (sr_bt_paired) for an
+# Avoid unit.
+sr_fl_cf_catcher_at = {
+	has_variable = sr_fl_$N$_loc
+	var:sr_fl_$N$_loc = local_var:sr_cf_prey_loc
+	sr_fl_$N$_strength >= sr_fl_minimum_strength
+	NOT = { sr_fl_$N$_stance_value = 1 }
+	OR = {
+		local_var:sr_cf_prey_tied = 1
+		sr_fl_$N$_pace >= local_var:sr_cf_prey_pace
+	}
+}
+sr_cf_any_catcher = {
+	OR = {
+		sr_fl_cf_catcher_at = { N = 1 }
+		sr_fl_cf_catcher_at = { N = 2 }
+		sr_fl_cf_catcher_at = { N = 3 }
+		sr_fl_cf_catcher_at = { N = 4 }
+		sr_fl_cf_catcher_at = { N = 5 }
+		sr_fl_cf_catcher_at = { N = 6 }
+		sr_fl_cf_catcher_at = { N = 7 }
+		sr_fl_cf_catcher_at = { N = 8 }
+		sr_fl_cf_catcher_at = { N = 9 }
+	}
+}
+
+# Country scope: slot N is at a location where its country has an armed fleet
+# of its own (sr_fl_at_<loc>, the location records: a fleet with strength, not
+# one of colony ships alone). The self-check colony_ship_caught skips such a
+# location (sr_cf_caught_check): that fleet may break the catcher every tick,
+# and a broken unit catches nothing (Stage 2's review).
+sr_fl_cf_own_armed_here = {
+	has_variable = sr_fl_$N$_loc
+	OR = {
+		AND = { var:sr_fl_$N$_loc = 1 has_variable = sr_fl_at_earth }
+		AND = { var:sr_fl_$N$_loc = 2 has_variable = sr_fl_at_inner }
+		AND = { var:sr_fl_$N$_loc = 3 has_variable = sr_fl_at_mars }
+		AND = { var:sr_fl_$N$_loc = 4 has_variable = sr_fl_at_asteroids }
+		AND = { var:sr_fl_$N$_loc = 5 has_variable = sr_fl_at_jupiter }
+		AND = { var:sr_fl_$N$_loc = 6 has_variable = sr_fl_at_saturn }
+		AND = { var:sr_fl_$N$_loc = 7 has_variable = sr_fl_at_uranus }
+		AND = { var:sr_fl_$N$_loc = 8 has_variable = sr_fl_at_neptune }
+		AND = { var:sr_fl_$N$_loc = 9 has_variable = sr_fl_at_kuiper }
+	}
+}
+
+# Country scope: Earth is hostile to a colony fleet of ours (Stage 2's review):
+# a fleet of a power at war with us is there (sr_earth_hostile_present), or a
+# power at war with us holds an Orbital Battlestation, which catches every
+# colony fleet at Earth (it engages, and at Earth every fleet is tied). The
+# AI's colony fleet waits rather than fly home into it (sr_fl_ai_cf_orders_at).
+# Stage 3's By hand, which stacks colony ships at Earth, needs the same hold.
+sr_cf_earth_hostile = {
+	OR = {
+		sr_earth_hostile_present = yes
+		AND = {
+			is_at_war = yes
+			has_global_variable_list = sr_fleet_powers
+			any_in_global_list = {
+				variable = sr_fleet_powers
+				is_country_alive = yes
+				has_war_with = prev
+				sr_battlestation_held = yes
+			}
+		}
+	}
+}
+
+# The programme at war (colony ships design § 5, Stage 2's review: a soft hold).
+# Country scope, a power at war with us: its fleet in slot N is at the location
+# of code CODE, or on its way there, with military strength (not a fleet of
+# colony ships alone, as gen_space_fleets._bound), at pace PACE or faster. A
+# colony ship of ours alone there could not slip away from it.
+sr_fl_cf_threat_at = {
+	OR = {
+		AND = { has_variable = sr_fl_$N$_loc var:sr_fl_$N$_loc = $CODE$ }
+		AND = {
+			NOT = { has_variable = sr_fl_$N$_loc }
+			has_variable = sr_fl_$N$_dest
+			var:sr_fl_$N$_dest = $CODE$
+		}
+	}
+	NOT = { sr_fl_$N$_colony_alone = yes }
+	sr_fl_$N$_pace >= $PACE$
+}
+# Country scope (ours): some power at war with us has a fleet at the location
+# of code CODE, or on its way there, at pace PACE or faster.
+sr_cf_enemy_pace_bound = {
+	has_global_variable_list = sr_fleet_powers
+	any_in_global_list = {
+		variable = sr_fleet_powers
+		is_country_alive = yes
+		has_war_with = prev
+		OR = {
+			sr_fl_cf_threat_at = { N = 1 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 2 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 3 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 4 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 5 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 6 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 7 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 8 CODE = $CODE$ PACE = $PACE$ }
+			sr_fl_cf_threat_at = { N = 9 CODE = $CODE$ PACE = $PACE$ }
+		}
+	}
+}
+# Country scope (ours): a fleet of a power at war with us at the location of
+# code CODE, or on its way there, is at least as fast as a colony ship we would
+# send now. A new colony ship flies on our newest drive (sr_fl_create sets
+# sr_fl_<n>_drive to sr_drive_level), and never at the rapid pace; the pace
+# levels are the drive levels, 0 chemical to 3 antimatter. A colony fleet
+# reused from Earth may fly an older drive (it never refits): this reads the
+# newest, so it can let such a fleet go where it is slower than the enemy.
+sr_cf_fast_enemy_bound = {
+	OR = {
+		AND = { sr_drive_level <= 0 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 0 } }
+		AND = { sr_drive_level = 1 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 1 } }
+		AND = { sr_drive_level = 2 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 2 } }
+		AND = { sr_drive_level >= 3 sr_cf_enemy_pace_bound = { CODE = $CODE$ PACE = 3 } }
+	}
+}
