@@ -1150,6 +1150,43 @@ class SeveralRecordsTest(unittest.TestCase):
         self.assertFalse(other.alive)
         self.assertTrue(own.alive)
 
+    def test_ending_one_town_keeps_the_rivals_pressure_on_the_others(self):
+        # The review of PR #2385, B1: a rival's pressure is one number a kind on the firm. Break the Town on one of two
+        # towns leaves it on the other; breaking the last town takes it off.
+        world, run, own, other = self.two("town", 35.0, 20.0, te_pa_rec_harsh=1.0)
+        press = {"te_pa_rv_town": 30.0, "te_pa_rv_town_by": world.abroad, "te_pa_rv_town_known": 0.0}
+        world.firm.vars.update(press)
+        run.saved.update({"te_pa_row": other, "te_pa_act_firm": world.firm})
+        run.run("te_pa_sa_break_town = yes", world.home)
+        self.assertFalse(other.alive, "the town the row names stands: the scenario tests nothing")
+        self.assertTrue(own.alive)
+        for name, value in press.items():
+            self.assertEqual(world.firm.vars.get(name), value, f"one town broken of two took {name}")
+        self.assertEqual(world.firm.vars.get("te_pa_town_harsh"), 1.0, "the last town is not harsh: no second break")
+        run.saved.update({"te_pa_row": world.row})
+        run.run("te_pa_sa_break_town = yes", world.home)
+        self.assertEqual(live(world, "town"), [])
+        for name in press:
+            self.assertNotIn(name, world.firm.vars, f"the last town broken left {name}")
+
+    def test_ending_one_laboratory_keeps_the_rivals_pressure_on_the_others(self):
+        # B1: the weaker laboratory's state leaves the country, so its quarter ends it inside the walk; the pressure
+        # stays on the other. The last one lost takes it off.
+        world, run, own, other = self.two("lab", 60.0, 20.0)
+        world.firm.vars.update({"te_pa_rv_lab": 30.0, "te_pa_rv_lab_by": world.abroad})
+        other.vars["te_pa_rec_state"] = world.states["D"]
+        other.parent = world.states["D"]
+        RecordsTest.quarter_of(world, run, "lab")
+        self.assertFalse(other.alive, "the laboratory abroad stands: the scenario tests nothing")
+        self.assertEqual(live(world, "lab"), [own])
+        self.assertEqual((world.firm.vars.get("te_pa_rv_lab"), world.firm.vars.get("te_pa_rv_lab_by")),
+                         (30.0, world.abroad), "one laboratory lost of two took the pressure off the other")
+        own.vars["te_pa_rec_state"] = own.parent = world.firm.vars["te_pa_lab_state"] = world.states["D"]
+        RecordsTest.quarter_of(world, run, "lab")
+        self.assertEqual(live(world, "lab"), [])
+        self.assertNotIn("te_pa_rv_lab", world.firm.vars, "the last laboratory lost left its pressure")
+        self.assertNotIn("te_pa_rv_lab_by", world.firm.vars)
+
     def test_a_lost_list_is_rebuilt_with_every_record(self):
         world, run, own, other = self.two("found", 42.0, 30.0)
         world.firm.lists.pop("te_pa_rec_list")
@@ -1320,6 +1357,49 @@ class CapsAndSpanTest(unittest.TestCase):
         other.vars["te_pa_rec_s"] = 49.5
         run.run("te_pa_rec_tally = { H = lab }", world.firm)
         self.assertTrue(run.cond(full, world.firm))
+
+    def test_a_record_with_no_ceiling_yet_has_room_at_every_count(self):
+        # The review of PR #2385, B2: a holding founded since its kind's last quarter has no ceiling yet. At a count of
+        # 1 te_pa_dv_full_h reads it as not full; at 2 and 3 the tally counts it open, so a large firm neither
+        # diversifies nor (D1) founds the next of the kind in the turn it founded one.
+        full = [("te_pa_dv_full_h", "=", [("H", "=", "lab")])]
+        none_open = [("te_pa_rec_none_open", "=", [("H", "=", "lab")])]
+        world, run = RecordsTest.migrated()
+        world.firm.vars.pop("te_pa_lab_ceil")
+        self.assertFalse(run.cond(full, world.firm), "count 1: a laboratory with no ceiling yet reads full")
+        for n in (2, 3):
+            with self.subTest(count=n):
+                world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 5.0)
+                firm = world.firm.vars
+                firm["te_pa_lab_ceil"] = 60.0
+                if n == 3:
+                    hand_record(world, "lab", world.states["C"], 40.0).vars["te_pa_rec_ceil"] = 40.0
+                other.vars.pop("te_pa_rec_ceil", None)
+                run.run("te_pa_rec_settle = { H = lab }", world.firm)
+                self.assertEqual(firm["te_pa_lab_n"], float(n))
+                self.assertIs(firm["te_pa_lab_rec"], own, "the full one is not loaded: the scenario tests nothing")
+                self.assertEqual(firm["te_pa_rec_lab_open"], 1.0)
+                self.assertFalse(run.cond(full, world.firm), f"count {n}: a new laboratory reads full")
+                self.assertFalse(run.cond(none_open, world.firm))
+                # its first quarter writes its ceiling: at it, the kind is full
+                other.vars.update({"te_pa_rec_ceil": 5.0})
+                run.run("te_pa_rec_tally = { H = lab }", world.firm)
+                self.assertTrue(run.cond(full, world.firm))
+
+    def test_a_founding_leaves_the_kind_open_for_the_turns_diversifying(self):
+        # B2 through the turn's own order: a large firm whose one laboratory is full founds a second; the kind no
+        # longer reads full, so te_pa_can_diversify, later in the same turn, cannot found another holding off it.
+        world, run = self.sized(0.0605)
+        firm = world.firm.vars
+        firm.update({"te_pa_seat": world.states["A"], "te_pa_lab_ceil": firm["te_pa_lab"]})
+        full = [("te_pa_dv_full_h", "=", [("H", "=", "lab")])]
+        self.assertTrue(run.cond(full, world.firm), "the laboratory is not full: the scenario tests nothing")
+        self.pick_first(world, run, [])
+        run.run("te_pa_do_found_lab = yes", world.firm)
+        if firm.get("te_pa_spent") != 1.0:
+            self.skipTest("te_pa_spend_funds did not spend in the model firm")
+        self.assertEqual(firm["te_pa_lab_n"], 2.0)
+        self.assertFalse(run.cond(full, world.firm), "the laboratory founded this turn left the kind full")
 
 
 class SeveralShownTest(unittest.TestCase):

@@ -241,11 +241,17 @@ class HoldingsTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_$H$_st value = 2 }", step)
         # Each holding's end drops its figures, so the reserve and the row read none; the regulator and the foundation,
         # which no rival presses, drop only those (#2299: a pressure drop there reads names nothing sets).
+        # A town and a laboratory, records of which a firm may hold several (step 3 of the holding requests), end through
+        # te_pa_rec_strength_drop: the pressure goes only with the last of the kind (the review of PR #2385, B1).
         for h, (_v, efile, _q) in HOLDINGS.items():
             with self.subTest(holding=h):
-                drop = "te_pa_strength_drop_figures" if h in ("reg", "found") else "te_pa_strength_drop"
+                drop = {"reg": "te_pa_strength_drop_figures", "found": "te_pa_strength_drop_figures",
+                        "town": "te_pa_rec_strength_drop", "lab": "te_pa_rec_strength_drop"}.get(h, "te_pa_strength_drop")
                 self.assertIn(f"{drop} = {{ H = {h} }}", read(f"common/scripted_effects/{efile}"))
         self.assertIn("te_pa_strength_drop_figures = { H = $H$ }", block(read(STRENGTH_EFFECTS), "te_pa_strength_drop"))
+        rec_drop = block(read("common/scripted_effects/te_pa_rec_effects.txt"), "te_pa_rec_strength_drop")
+        self.assertIn("te_pa_strength_drop = { H = $H$ }", rec_drop)
+        self.assertIn("te_pa_strength_drop_figures = { H = $H$ }", rec_drop)
         # The cartel's upkeep is never cut by retrenchment.
         trust = parse("common/script_values/te_pa_trust_values.txt")
         self.assertNotIn("te_pa_retrench_cuts", str(trust["te_pa_cartel_upkeep_value"][1]))

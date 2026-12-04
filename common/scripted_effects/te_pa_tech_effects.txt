@@ -359,7 +359,8 @@ te_pa_lab_end = {
 		te_pa_drop = { VAR = te_pa_lab_tp }
 	}
 	te_pa_drop = { VAR = te_pa_lab }
-	te_pa_strength_drop = { H = lab }
+	# Step 3: a rival's pressure on the firm's laboratories stays while another stands (te_pa_rec_strength_drop).
+	te_pa_rec_strength_drop = { H = lab }
 	te_pa_drop = { VAR = te_pa_lab_state }
 	te_pa_drop = { VAR = te_pa_lab_mark }
 	te_pa_drop = { VAR = te_pa_lab_cut }

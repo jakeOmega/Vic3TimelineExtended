@@ -583,7 +583,8 @@ te_pa_town_end = {
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
 	te_pa_town_drop = yes
-	te_pa_strength_drop = { H = town }
+	# Step 3: a rival's pressure on the firm's towns stays while another town stands (te_pa_rec_strength_drop).
+	te_pa_rec_strength_drop = { H = town }
 }
 
 # Company scope. The town's record goes.

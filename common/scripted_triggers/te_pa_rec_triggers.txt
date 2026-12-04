@@ -55,7 +55,8 @@ te_pa_rec_pick_ok = {
 }
 
 # Company scope. None of its records of kind H has room to buy (te_pa_rec_<h>_open, written by the kind's tally with
-# two or more): with one, or for a holding that has no records, true, and the loaded one's own figures decide.
+# two or more; a record with no ceiling yet, founded since its kind's last quarter, has room): with one, or for a
+# holding that has no records, true, and the loaded one's own figures decide.
 te_pa_rec_none_open = {
 	OR = {
 		NOT = { has_variable = te_pa_rec_$H$_open }

@@ -463,8 +463,14 @@ te_pa_rec_tally = {
 					limit = { scope:te_pa_rec_one = { has_variable = te_pa_rec_s } }
 					change_variable = { name = te_pa_rec_$H$_sum add = scope:te_pa_rec_one.var:te_pa_rec_s }
 				}
-				# step 3b: the records with room to buy (te_pa_dv_full_h: a large firm diversifies only when none has)
+				# step 3b: the records with room to buy (te_pa_dv_full_h: a large firm diversifies only when none has;
+				# te_pa_rec_none_open: the firm's own founding verbs found the next only then). A record with no ceiling
+				# yet, one founded since its kind's last quarter, has room: at a count of 1 te_pa_dv_full_h reads it so.
 				if = {
+					limit = { scope:te_pa_rec_one = { NOT = { has_variable = te_pa_rec_ceil } } }
+					change_variable = { name = te_pa_rec_$H$_open add = 1 }
+				}
+				else_if = {
 					limit = {
 						scope:te_pa_rec_one = {
 							has_variable = te_pa_rec_s
@@ -780,6 +786,20 @@ te_pa_rec_detach = {
 		te_pa_rec_sync = { H = $H$ }
 		remove_variable = te_pa_$H$_rec
 		te_pa_rec_vars_drop_$H$ = yes
+	}
+}
+
+# Company scope, a town's or a laboratory's end (te_pa_town_end, te_pa_lab_end), the ending one loaded. Its figures go.
+# A rival's pressure on the kind (te_pa_rv_<h>, its author and its knownness: one number a kind on the firm, lowering
+# every record's ceiling) goes only with the last record of the kind, so ending one of several (Break the Town, a state
+# lost) leaves the pressure on the rest. The count read is the one before this end: the kill comes at the next sync.
+te_pa_rec_strength_drop = {
+	if = {
+		limit = { te_pa_rec_many = { H = $H$ } }
+		te_pa_strength_drop_figures = { H = $H$ }
+	}
+	else = {
+		te_pa_strength_drop = { H = $H$ }
 	}
 }
 
