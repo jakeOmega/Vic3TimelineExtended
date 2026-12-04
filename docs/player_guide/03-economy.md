@@ -759,15 +759,19 @@ The Private Actors window lists your firms at the left, in a list that scrolls
 apart from the firm's page; click one to show its page. The head of each page
 sums up what matters most at a glance: its Favor, its cartel's strength (with
 "Unproven" while you hold no proof to sue it), its Market Power, its Boldness
-and its Grievance, each with the same hover as its full section below. The page has the firm's posture and the buttons that set it, its
+and its Grievance, each with the same hover as its full section below. The page has the firm's posture and the buttons that set it, whether your
+Standing Orders act on it, its
 executive, its headquarters and its seat, its goal, the petition box while its
 petition runs, its three currencies and its Favor with what moved each over its last year
 (for Funds, its income by source and its spending by use; for Standing, also
 its resting level term by term and the level it drifts to), its Market Power
 with its parts, its Boldness term by term, its eight goals with their pressure,
 weight and score, the law being enacted and its stance on it, its Grievance,
-its holdings, your actions against it, the buildings it owns and its recent
-lines in the ledger. A Watch line under its goal warns of what its next turn
+its holdings, its Political Ties, your actions against it, the buildings it owns and its recent
+lines in the ledger. Political Ties names its executive's and its owners' interest
+groups, the law it wants while its goal is A Friendly Law, and the groups its
+open money gives patronage, each with the political strength that money gives
+the group; money given in secret is not counted there. A Watch line under its goal warns of what its next turn
 may bring: another goal close enough to take its goal's place, its cartel near
 the Market Power it ends below, a petition for relief coming, or a concession
 nearing Trouble 60, where the firm may petition you for protection. It names
@@ -1054,6 +1058,12 @@ also sues the closer ones, and loses more of them. Oversight suits a country
 that restrains many firms or organizations: each stays under inquiry, at an Inquiry's cost once a
 year.
 
+The orders are the rule, and each firm's or organization's page can make an
+exception: under its posture, Follow Orders (the default) leaves it to the
+orders, and Exempt takes it out of both, so neither order acts on it and you can
+open an Inquiry into it by hand. A suit or an inquiry already under way runs its
+course either way. The tab counts how many you have exempted.
+
 While a suit runs, the cartel's card shows your chance in court and three
 buttons: No Pressure, Pressure and Heavy Pressure. Pressure costs 100 authority
 and Heavy Pressure 200 for as long as you keep it up, and what counts at the
@@ -1174,7 +1184,9 @@ law's tooltip counts your firms for and against it and names the three with the
 most Market Power on each side. Once the sides of the law you are enacting
 open, soon after the enactment starts, its tooltip gives what each side has put
 in instead, naming the three that have put in most, or the three with the most
-Market Power on a side where no firm has paid yet. The tooltip of your trade
+Market Power on a side where no firm has paid yet. The tooltip of the Enact
+button gives the same two counts and the firm with the most Market Power on each
+side. The tooltip of your trade
 policy in force names no firms: firms weigh a trade policy as a change from the
 one in force, so a firm it burdens shows on the policies it would rather have. A
 firm whose goal is A Friendly Law puts money behind its side every year, and

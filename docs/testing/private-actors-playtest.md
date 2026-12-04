@@ -136,6 +136,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_victims_by_standing` (B2, § 21.19 "Pairs") | the first deed in a game whose state holds 1,000 or more people below the victims' line and at least one pop at or above it (`te_pa_orgv_selfcheck_deed`, at the end of `te_pa_orgv_d_strike`), read within the deed's own effect: the victims and the spared before the kills (`v0`, `s0`) and after them (`v1`, `s1`) | the spared kept 99.9% or more of their number and the victims fell to 99.6% or less (`TE_SELF_CHECK OK org_victims_by_standing state=… victims=a->b spared=c->d`): culture and religion passed together to `kill_population_percent_in_state` act as AND, so only the victim pairs died | BROKEN: the spared fell by more than 0.1%, or the victims did not fall | pass the culture alone, and only for a culture with no pop at or above the line in the state (checked by `any_scope_pop` first), so no accepted pop can be hit; a smaller state reads no verdict and the next deed arms it. Read at once, not a week later as the design wrote: a pop's size moves within the effect, and a census a week on has moved for other reasons |
 | `org_flight_abroad` (B2, § 4.3) | the first deed in a game whose victims with a destination number 1,000 or more (`mv`), read within the deed's effect after the moves | the victims fell by 2.5% or more of `mv` after the kills (`TE_SELF_CHECK OK org_flight_abroad … movable= fled= need=`): `move_partial_pop` moves a pop abroad | BROKEN: they fell by less | no flight, and D1 counts the deaths alone (the kin from the victims' cultures, no receiving country) |
 | `favor_market_goods` (P2 of the 2026-12-03 play-test notes, Favor's export market) | the first promise of no tariffs (`no_tariffs`) whose beneficiary is a country with firms, at that country's monthly pulse (`te_pa_fv_mk_selfcheck`, once a game) | at least one such article reads as one of the goods (`input_goods = g:<good>`, the generated `te_pa_gen_fv_mk_any_good`; `articles`, `read`), so a promise of no tariffs on a firm's output can pay | none read (`read=0`): `input_goods` names no good from script, and the route never pays for a promise of no tariffs | count a promise of no tariffs as trade privileges are counted, where the granting country's market imports the firm's output (`te_pa_fv_mk_article`'s third term, and `te_pa_fv_mk_meet`'s) |
+| `pa_ties_ranked` (playtest notes U1, 2026-12-04) | the first row sync of a firm the Politics section names as a group's largest patron (`te_pa_pv_f1`), giving half the group's patronage or more (`te_pa_pv_u1` 0.5) of a group whose multiplier is 0.1 or more, so its record is far above the floor a quarter's fade could take it under | `n` 1 or more: the Political Ties' `ordered_interest_group` reads the firm's records through `te_pa_gen_tie_pu` and `scope:te_pa_tie_firm` | `n` 0: the value reads nothing through the saved scope, and every firm's page says it gives no patronage | a generated `if` chain a group on the firm, writing each group's record onto the row and ranking there |
+
+| `od_movement_ideology` (the follow-up of 2026-12-04, items 626 to 630) | the first turn in a game of an organization whose type may hold more than one ideology (`te_pa_gen_od_ideology_several`: the cultural minority, the socialist, the fascist, the pro-slavery, absolutist, Carlist and Miguelist types) | `has_ideology` on the movement reads true for one of its type's ideologies and false for the labor ideology, which none of those types holds: `te_pa_gen_od_best` picks the Demand by the ideology the movement holds | none of its type's ideologies reads true, or the labor ideology does: `has_ideology` does not read a movement's ideology | built: the choice's last branch, the type's own ideology, so a cultural minority asks by its first pluralist ideology (the National Supremacy one) whatever its core; to drop the read, generate one branch a type |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -3962,7 +3965,8 @@ engine names is what these items read. Since the review of 2026-12-04 a Demand c
 pressure and can be petitioned for) only where its law is open, it bears on the people the organization speaks for
 (the owner's ruling of the same day: each type's law groups in `ORG_DEMAND_GROUPS`), and on citizenship and minority
 rights only where it moves the country the type's way (the breadth gate, `ORG_DEMAND_LADDERS`,
-`te_pa_gen_od_barred`); otherwise the organization has no Demand that turn and pursues another aim. A plain
+`te_pa_gen_od_barred`); otherwise it asks for a law of its cause in its cause's order (the follow-up of
+2026-12-04, items 626 to 630), and with none it has no Demand that turn and pursues another aim. A plain
 build serves: Austria at the start (Czech, Polish and other cultural minorities; Subjecthood and Discrimination), a
 country with a religious minority (the Ottoman Empire, Russia), the United States or Brazil (a slave revolt), and any
 country once a fascist or cultural majority movement passes 3% (set its support from the console if none does).
@@ -3970,12 +3974,13 @@ country once a fascist or cultural majority movement passes 3% (set its support 
 615. **A cultural minority asks for wider rights.** In Austria at the start, a cultural minority's organization at
      Moderate, at its yearly turn: its aim reads "Its Demand (Indifference)", or a citizenship law broader than
      Subjecthood (Racialized, Assimilatory or Universal Citizenship), and its petition offers the pledge. Where its
-     movement's first law is Cultural Citizenship, on Subjecthood's rung, it has no Demand that turn and takes another
-     aim. Protection appears once the country can enact it.
+     movement's first law is Cultural Citizenship, on Subjecthood's rung, it asks for a broader law of its cause
+     instead (item 628). Protection appears once the country can enact it.
 616. **Never narrower than the law in force (the breadth gate).** A cultural minority whose movement's ideology approves
      a narrower law than the one in force (Cultural or Racialized Citizenship in a country at Universal Citizenship,
-     or Indifference under Protection): its organization has no Demand that turn. Its aim is another, its page shows
-     no "Its Demand (...)" line and no petition names that law. In a country at Protection it may name Affirmative
+     or Indifference under Protection): its organization never asks for that law. Its Demand is a broader law of its
+     cause instead (item 628), or none at the top of both ladders, and no petition names the narrower law. In a
+     country at Protection it may name Affirmative
      Action, which the first three pluralist ideologies now approve. The script reads the gate as it reads any trigger;
      what this checks is that `has_law` on each rung reads the country's law in force (`te_pa_gen_od_barred`'s
      `owner = { NOT = { OR = { has_law = ... } } }`), and that the engine's `most_desired_law` does not keep naming a
@@ -3987,8 +3992,8 @@ country once a fascist or cultural majority movement passes 3% (set its support 
 618. **A religious minority, and a law its country cannot enact.** A religious minority's organization asks for
      Devolved Administration, Feudal Contracts, a ministry of religion or Total Separation, never a caste law (the
      Hindu nationalists' may), Primogeniture or No Women's Rights (outside its cause). Where its movement's first law is
-     one its country cannot enact (a law a technology has not unlocked), it has no Demand that turn: no "Its Demand"
-     line, no Demand pressure (it takes another aim), and no petition. `te_pa_gen_od_open` gates the write at its turn
+     one its country cannot enact (a law a technology has not unlocked), it asks for a law of its cause it could
+     enact instead (item 627), and no petition names the closed law. `te_pa_gen_od_open` gates the write at its turn
      and the pressure.
 619. **A slave revolt and the pro-slavery movement.** A slave revolt's organization asks for Slavery Banned; a
      pro-slavery organization for a slavery law (Slave Trade, Debt Slavery, Legacy Slavery).
@@ -4000,21 +4005,61 @@ country once a fascist or cultural majority movement passes 3% (set its support 
      ones, and gives the order petition, then Campaign while Moderate, then Rally. The ledger line, the petition's
      alerts and its event name the law as Laws shows it.
 622. **The Union keeps to work and welfare.** A Union whose movement's first law is Universal Suffrage, a tax or an AI
-     law has no Demand that turn; one whose first law is Workers' Protections, Compulsory Primary Schooling, a welfare
-     law or an automation law names it.
+     law asks for a labor law instead (item 626); one whose first law is Workers' Protections, Compulsory Primary
+     Schooling, a welfare law or an automation law names it.
 623. **Terms name the law.** An Underground or Armed organization with a Demand petitions for terms: the event reads
      "an amnesty for its members, and our pledge to enact <the law>", and Grant's tooltip names the law. One with no
      Demand it could be pledged keeps the old text, and Grant's tooltip says it has no Demand to pledge.
 624. **A minority's Demand under Official Nationality.** In Russia (Official Nationality, Subjecthood's rung), a cultural
-     minority whose first law is Cultural Citizenship has no Demand; one whose first is Racialized Citizenship or
-     broader names it.
-625. **How often a cause leaves no Demand.** An organization's Demand counts only in its type's law groups
-     (`ORG_DEMAND_GROUPS`), and the engine gives one law, its movement's `most_desired_law`. Over a few decades of an
-     observed game, note how many organizations of each kind show "Its Demand (...)" at some point. Watch for a type
-     whose movement's first law sits outside its cause year after year (a religious minority's Primogeniture, a
-     socialist's state atheism, a fascist's police or army law), which leaves it without a Demand for good. If that is
-     common, the fix is to pick the Demand from the type's own groups by its ideologies' stances instead of
-     `most_desired_law`.
+     minority whose first law is Cultural Citizenship asks for a broader law instead (item 628); one whose first is
+     Racialized Citizenship or broader names it.
+625. **How often an organization is content.** An organization's Demand counts only in its type's law groups
+     (`ORG_DEMAND_GROUPS`). Where its movement's `most_desired_law` lies outside them, it asks for the law of its cause
+     its ideology rates highest instead (item 626). Over a few decades of an observed game, note for each kind of
+     organization how often its page reads "The organization has no Demand" (every law of its cause already where its
+     ideology wants it, or the laws it wants closed to its country). A type that is content for good in most countries
+     is worth a look: its cause's groups may be too few, or its ideology may rate too few of their laws.
+
+### The follow-up of 2026-12-04: a Demand from the organization's own cause (items 626 to 630; 2026-12-04)
+
+The owner, on the causes: a cause's issues "should be the primary aim of some groups (e.g. low militancy cultural
+minority groups should want better minority rights and/or wider citizenship and/or recognition of their language,
+cultural supremacists should want the opposite)", and of a Demand outside them, "It'd feel odd for them to demand that
+instead of something for their constituents?". Where its movement's most desired law does not count (outside its
+cause, closed, or against its type's way on a ladder), an organization's Demand is now a law of its cause
+(`te_pa_gen_od_best`), read in its cause's order: the type's group order in `ORG_DEMAND_GROUPS` is its priority. The
+first group with a law its ideology approves above the law in force wins, or, on a citizenship or minority-rights
+ladder, any law the type's way allows (a minority any broader law its ideology does not oppose, a supremacist any
+narrower one). Only where no group has one does a law it rates neutral count. Within a group, the higher stance wins,
+then the nearer rung. Read the self-check `od_movement_ideology` first (§ Self-checks): BROKEN means each cultural
+minority asks by its first pluralist ideology, whatever its core.
+
+626. **The Union asks for a labor law (`te_pa_gen_od_best`).** A Union whose movement's first law is Universal Suffrage
+     (the movement's panel lists it), at its yearly turn: its aim reads "Its Demand (...)" with a labor law, its right
+     to organize first. In a country with Right to Associate that is Factory Councils where the country could enact
+     it; with those settled, Workers' Protections or a Pro-Labor Ministry of Labor, before any welfare or automation
+     law. Its petition pledges that law, and the turn after the law passes it moves to the next one. Its Labor's Share
+     pressure counts the labor law (20) whatever its movement's first law.
+627. **A religious minority asks for its faith's place, then its standing.** A religious minority's organization
+     whose movement's first law is Primogeniture & Entail asks for Total Separation or a Ministry of Religion first,
+     then for a broader minority-rights or citizenship law, and only then for Devolved Administration or Traditional
+     Vassalage. It never asks for Primogeniture & Entail, a caste law or the state religion.
+628. **A minority asks broader, a supremacist narrower.** A cultural minority's organization in a country at Racialized
+     Citizenship and Ghettoization asks for a broader minority-rights law first; with minority rights at Affirmative
+     Action, for Assimilatory or Universal Citizenship, even where its movement's first law is Cultural Citizenship. It
+     never asks for a narrower one. A fascist's organization in a country at Universal Citizenship asks for Ancestral
+     Citizenship or another narrower law, before any law of rule, and never a broader one.
+629. **A content organization says so.** An organization every law of whose cause is where its ideology wants it (a
+     Union in a country with Factory Councils, a Pro-Labor Ministry and its welfare and automation laws, or a minority
+     at Universal Citizenship and Affirmative Action) has no Demand after its turn. Its page shows the line "The
+     organization has no Demand." with its reason, under its aim, and no petition for a Demand comes from it. The
+     line appears only after its first turn (with an aim), never before.
+630. **Recognize's cost and its militancy read the Demand.** Recognize an organization whose movement's first law lies
+     outside its cause (a Union whose movement wants Universal Suffrage): the governing groups charged are those against
+     its Demand, the labor law on its page, not those against Universal Suffrage. Accepting its terms charges the same
+     groups. An AI government's lean on its recognition petition counts the same groups (`te_pa_gen_od_hostile_n`). An
+     organization with no Demand after its turn shows the militancy hover's "Its demands met" line (−15) and stops
+     counting years shut out of power (`te_pa_org_content`), even while its movement still lists a law it wants.
 
 ### The play-test notes of 2026-12-03: P5, technology gates for the bombings and their counters (items 631 to 636; 2026-12-04)
 
@@ -4053,6 +4098,107 @@ Dynamite, then console-research Dynamite and Identification Documents.
      institutions' and technologies' sum with them in it. Hover the Power, Resistance, Labor's Share and Autonomy aims
      and the three kinds: "attack" and "sabotages" are links to the Bombing concept, whose hover says Dynamite is needed
      and names the fallback; each but the Vanguard kind ends "Bombing needs Dynamite." and no hover runs past its box.
+
+### The play-test notes of 2026-12-03: U6, the law tooltip's Firms block in vanilla's style and the Enact button's summary (items 669 to 674; 2026-12-04)
+
+The owner's note: "Law enactment tooltips could use formatting to match others, Enact button tooltip and similar could
+use it added as well." The law tooltip's Firms block (private_actors.md § Politics at Home, "The law tooltip") now
+reads as vanilla's endorsement blocks beside it, and every Enact button's tooltip ends with a two-lines-a-side summary
+("The Enact button's summary"). The wording these items quote supersedes items 273 to 276's ("Your firms, by what it
+does to them:", "For: N", "Against: N, £X put in openly"); what those items check otherwise still holds. A 1900
+Germany, Britain or the United States with several firms in different sectors, the rule on, serves; the Antitrust,
+Labor Rights and Economic System groups split firms most often.
+
+669. **The Firms block looks like its neighbors.** Open the change-law panel of a covered group and hover a law you are
+     not enacting on which your firms stand on both sides. After "Movements and Agitators:" and its icons, a blank line,
+     then "Firms:" in the same title style as "Movements and Agitators:" (the word underlined as a concept link; its
+     hover is vanilla's Company concept). Under it "Firms in favor: N" behind the green approval tick and "Firms
+     opposed: N" behind the red disapproval mark, at the same indent as the movement icons, each with up to three
+     "Name (Market Power N)" lines indented one step further. **Screenshot**: the title's size and color match
+     vanilla's header, and the icons sit on the text's baseline at the size the "N Interest Groups endorse this law"
+     line uses.
+670. **"and N more", live.** On a law where four or more of your firms stand on one side, the side shows three names
+     and then "and N more", N being the count above less three (5 in favor: "and 2 more"). On a side of three or fewer
+     there is no such line. While a covered law is being enacted and its sides are open: "Firms in favor: N", then
+     "Money given openly: £X" while some money has been given, the spenders with their sums, and "and N more" with N
+     the count less the spenders listed; on a side where no firm has spent yet, the three with the most Market Power
+     and "and N more" with N the count less three. The figure must never read below 0 or show as "and 0 more".
+671. **The Enact button's summary.** Select a covered law you could enact and hover the Enact button. After the
+     tooltip's own content (the chances, the approval changes, the movements), a blank line, then "Firms in favor: N"
+     with "Leading firm: Name (Market Power N)" indented under it, and the same for "Firms opposed: N". A side with no
+     firm is left out; a law no firm of yours cares about shows nothing and no blank line. Check the same on an Enact
+     button in the interest group panel's list of laws (`law_enactment_controls`), which shares the tooltip. **If the
+     leading firm's line prints nothing or a raw key** while the law tooltip's names print, the `$MAX$`/`$LINE$`
+     parameters of `te_pa_gen_tip_names_<side>` are the part that fails: compare `te_pa_lawtip_lead_<side>_sgui` with
+     `te_pa_lawtip_<side>_sgui` in `te_pa_sguis.txt`.
+672. **Counts agree.** On the same law the summary's two counts equal the law tooltip's, and its leading firm is the
+     first name under that side in the law tooltip.
+673. **Hidden otherwise, and gone with the rule.** As item 276 for the summary: a law no firm stands on, a law of a group
+     the firms ignore, another country's law (no Enact button there; the law tooltip as item 276), and, after switching
+     the rule off mid-game, the Enact button of any covered law: its tooltip is vanilla's, ending with the movements,
+     with no blank line after them. Note `debug.log` and `error.log` while hovering: no line naming
+     `00_te_law_effects.gui`, `RegularTooltip_LawEnactment`, `te_pa_tip_law` or `te_pa_lawtip`. At load, gui.log's
+     "already registered" line for `RegularTooltip_LawEnactment` is the expected one (vanilla_known_bugs.md, the
+     `00_te_` prefix entry).
+674. **The cost.** In a large late-game country with many firms, hover a covered law with four or more firms on each
+     side, then its Enact button, and compare the frame rate with a hover over an uncovered law (item 276 read about 80
+     against 100 with the old block). The law tooltip's block now costs up to eleven passes over your firms a frame
+     (seven before), the Enact summary up to seven. If the drop is noticeable, the "and N more" lines are the four new
+     passes: say so, and the fix is to drop the level-2 "and N more" (the count above already gives the total).
+
+
+### The play-test notes of 2026-12-03: P6's second step and U1, the orders' exemption and Political Ties (items 637 to 648; 2026-12-04)
+
+The per-actor override of the standing orders (the plan's decision P-f: Follow / Exempt, read by both orders) and a
+firm's Political Ties (display only). A plain build serves: a country with an Electoral Finance law that allows open
+money, several firms (one with a cartel the law forbids), and an organization; set postures and orders from the tab
+and the pages, and let a few months pass.
+
+637. **The row on a firm's page.** Under the posture: "Standing Orders: Follow" at the left in the posture's cell, then
+     Follow Orders and Exempt, 140 each, under the posture's three buttons; Follow Orders grayed (in force). Nothing
+     elides at 100% UI scale; at a smaller scale "Standing Orders: Exempt" shrinks before it cuts off. Another
+     country's firm, read-only, shows the label and no buttons; an observer sees no buttons.
+638. **Exempt from Oversight.** Oversight On and a Restrained firm with no inquiry: click Exempt. The label reads
+     "Standing Orders: Exempt" at once (read live, not at the next quarter), Exempt grays and Follow Orders lights.
+     At the next month no inquiry opens on it and no audit is made; its Inquiry button is no longer grayed, and opens
+     one by hand at its usual price.
+639. **Exempt from Bring Suits.** Bring Suits At 60% and a firm whose chance in court is above 60%: Exempt it before the
+     month turns. No suit is brought against it; a suit already in court runs on to its verdict.
+640. **Back to Follow.** Click Follow Orders: from the next month each order acts on it again, but only where its
+     button's own test passes. An inquiry opened by hand while it was exempt runs its year and is not opened twice;
+     the audit waits its year. Toggling Exempt and Follow back and forth in one month opens and pays for nothing.
+641. **The label's hover.** Hover "Standing Orders": the rule and the exception in sentences, then one line read live:
+     exempt; Restrained under Oversight, so its Inquiry is closed; Oversight in force but the firm not Restrained;
+     or Oversight off. Set each case and check the line follows at once.
+642. **An organization.** On a Restrained organization's page the same row sits under its posture's buttons, with the
+     organization's own words (no "firm" in its text or its buttons' hovers). Exempt it with Oversight On: no inquiry
+     opens on it at the next month, and its Inquiry opens again. A movement actor with no organization record (no
+     stage) shows no row.
+643. **The exemption keeps.** Exempt an organization, then let it disband (or switch the rule off): when it re-forms
+     (or the rule comes back on) it is still exempt, and the tab's count still holds it. Through a revolution the
+     winner's firms and organizations keep their settings. A firm that is wound up takes its setting with it; an
+     organization displaced from its identity slot comes back as a new one, at Follow.
+644. **The tab's count.** With any exempt, the Standing Orders panel shows "Exempt on Their Pages: N" under the two
+     orders, N the exempt firms and organizations together, changing the moment a page's button is clicked; with
+     none, no line. The AI's countries never show one (the AI sets none).
+645. **Political Ties on a firm's page.** In the right column under Holdings: "Executive's Group" and "Owners' Group",
+     each naming a group (hover: whether the group is in the government now, read live), or "none" where a firm has no
+     executive or no headquarters' owners. A firm whose goal is A Friendly Law shows "Its Law" with the law its goal
+     line names, and the hover gives the goal's reason.
+646. **Its Patronage.** Outside an election, a firm that has paid patronage in the open: up to three lines, the largest
+     first, each "<group>: +x% political strength". Hover one: the firm's share of all the group's patronage, the
+     group's whole figure from patronage and the firm's part, which equals the share times the whole, and why its
+     last spend went there (its law's side, its owners', its executive's, the government's side, or earlier money,
+     fading). The whole figure matches that group's row in the tab's Politics section, and the firm's share there in
+     the row's hover. A firm with none reads "The firm's open money gives no patronage now."
+647. **Secret money stays hidden.** Under Donation Limits, a bold firm that gives in secret: its secret part adds to no
+     line on its page (the group's whole figure rises; the firm's part does not), and a wager placed by a spend made
+     all in secret shows no "Its Wager" line. After an open spend, "Its Wager" names the group, and its hover gives
+     when it is settled and the Connections at stake; it goes when the wager is settled.
+648. **An organization's group.** An organization's page reads "Its Group:" and the group its movement influences most,
+     under its voice; the hover says whether the group is in the government now and that its campaign money goes
+     there unless a request of the government sends it elsewhere. Self-check `pa_ties_ranked` (§ Self-checks): one
+     line in `debug.log` once a firm patronizes a group heavily; BROKEN means every firm's Political Ties read empty.
 
 ### The play-test notes of 2026-12-03: P2, Favor's three more routes and What Our Firms Want (items 649 to 658; 2026-12-04)
 

@@ -63,8 +63,9 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   being enacted), each reading the hovered law as ``scope:te_pa_tip_law`` through one ladder on its type: the values
   ``te_pa_gen_tip_law_index`` (its number), ``te_pa_gen_tip_shown`` (country scope: one of the firms has a stance on
   it) and ``te_pa_gen_tip_n_for`` / ``_against`` (how many stand for and against it), and the effects
-  ``te_pa_gen_tip_names_for`` / ``_against`` (a ``te_pa_lawtip_name`` line for each of the ``LAW_TIP_NAMED`` with
-  the most Market Power, walked only by ``ExecuteTooltip``).
+  ``te_pa_gen_tip_names_for`` / ``_against`` (a ``$LINE$`` line for each of the ``$MAX$`` with the most Market
+  Power, walked only by ``ExecuteTooltip``: the law tooltip's ``LAW_TIP_NAMED`` names, the Enact button's leading
+  firm).
 * Favor (the third pass, ``render_favor``): ``te_pa_gen_fv_law_group`` (country scope, the law group's number of the
   law its ``te_pa_fv_law`` numbers), and for a firm's once-per-group span the effects ``te_pa_gen_fv_lg_stamp``,
   ``_clear`` and ``_shift`` and the trigger ``te_pa_gen_fv_lg_recent`` (each reading the staged ``te_pa_fv_g``);
@@ -810,6 +811,13 @@ class Plan:
     # The review of 2026-12-04: each law of ORG_DEMAND_LAWS and of ORG_DEMAND_LADDERS to its group, by key (the
     # Demand's bar by type, te_pa_gen_od_barred)
     od_groups: dict = None
+    # The follow-up of 2026-12-04 (te_pa_gen_od_best): each hosted type's ideologies, the one its definition may set at
+    # creation first and its own last (_od_type_ideologies); each of those ideologies' law stances, -2 to 2; every law
+    # of each group a hosted type's cause names (ORG_DEMAND_GROUPS); and a variant law's parent, whose stances it takes
+    od_ideologies: dict = None
+    od_stances: dict = None
+    od_group_laws: dict = None
+    od_parents: dict = None
 
     def version(self) -> int:
         """te_pa_gen_version: a stable number for every list this file numbers (the company types, goods, sector and
@@ -1070,7 +1078,46 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                            if MA_KEYED_FIELDS & set(_body(data.political_movements, m))},
                 movement_rows={m: movement_row(data.political_movements, m) for m in data.political_movements or {}},
                 od_groups={key: _unwrap(_body(data.laws, key).get("group")) for key in _od_law_keys()
-                           if key in data.laws})
+                           if key in data.laws},
+                **_od_best_data(data))
+
+
+def _od_type_ideologies(movements: dict, key: str) -> tuple:
+    """A movement type's ideologies, the order the Demand's choice tests them in: each its definition may set at
+    creation (set_core_ideology in its on_created: the cultural minority's four pluralist ideologies), then its own
+    `ideology` (a movement with a core ideology set may hold its own too; the core one speaks for it)."""
+    body = _body(movements, key)
+    own = _unwrap(body.get("ideology"))
+    cores: list = []
+    for found in _keys_deep(body, "set_core_ideology"):
+        cores += [name for name in _names(found) if name not in cores and name != own]
+    return tuple(cores + ([own] if own else []))
+
+
+def _od_best_data(data) -> dict:
+    """Plan's od_ideologies, od_stances, od_group_laws and od_parents (te_pa_gen_od_best)."""
+    movements = data.political_movements or {}
+    kinds = {m: _od_type_ideologies(movements, m) for m in cfg.MA_HOSTED if m in movements}
+    stances = {}
+    for ideology in sorted({i for options in kinds.values() for i in options}):
+        out = {}
+        for key, body in _body(data.ideologies or {}, ideology).items():
+            if key.startswith("lawgroup_") and isinstance(_unwrap(body), dict):
+                out.update({law: _OD_STANCE[_unwrap(v)] for law, v in _unwrap(body).items()
+                            if _unwrap(v) in _OD_STANCE})
+        stances[ideology] = out
+    wanted = {g for m in kinds for g in cfg.ORG_DEMAND_GROUPS.get(m, ((), ""))[0]}
+    group_laws: dict = {g: [] for g in wanted}
+    parents = {}
+    for law in sorted(data.laws or {}):
+        body = _body(data.laws, law)
+        group = _unwrap(body.get("group"))
+        if group in group_laws:
+            group_laws[group].append(law)
+            if _unwrap(body.get("parent")):
+                parents[law] = _unwrap(body.get("parent"))
+    return {"od_ideologies": kinds, "od_stances": stances,
+            "od_group_laws": {g: tuple(laws) for g, laws in group_laws.items()}, "od_parents": parents}
 
 
 def movement_row(movements: dict, key: str) -> tuple:
@@ -3720,7 +3767,7 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
     values = _comment(
         "Scope: a political movement, an organization. Its Demand's number in ORG_DEMAND_LAWS (the organizations "
         "design § 21.5): its movement's most desired law (vanilla's most_desired_law, a law type) where that law is "
-        "listed; 0 where it has none or the law is not listed (no Demand is declared then).")
+        "listed; 0 where it has none or the law is not listed (te_pa_orgv_turn then reads te_pa_gen_od_best).")
     values += ["te_pa_gen_od_law_n = {", "\tvalue = 0", "\tmost_desired_law ?= {"]
     for i, (n, key, _law) in enumerate(laws):
         values.append(f"\t\t{'if' if i == 0 else 'else_if'} = {{ limit = {{ this = law_type:{key} }} add = {n} }}")
@@ -3808,6 +3855,211 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
         lines += ["\ttext = {", "\t\tlocalization_key = te_pa_od_law_none", "\t}", "}"]
         custom.append(_block(lines))
     return ("\n".join([_block(values), _block(stance)]), "\n".join(triggers), "\n".join(custom))
+
+
+# The follow-up of 2026-12-04: a stance's rank (an ideology's law stance, -2 to 2), and the level a candidate's number
+# carries in te_pa_gen_odb_* (its rank + 3: 3 neutral, 4 approve, 5 strongly approve), a thousand a level, so the
+# number in ORG_DEMAND_LAWS (below 1,000) is the remainder.
+_OD_STANCE = {"strongly_approve": 2, "approve": 1, "neutral": 0, "disapprove": -1, "strongly_disapprove": -2}
+_OD_LEVEL_STEP = 1000
+
+
+def _od_stance(plan: Plan, ideology: str, law: str) -> int:
+    """An ideology's stance on a law, a variant's being its parent's where the variant has none of its own (vanilla:
+    a variant "inherits ideological stances from parent"); an unrated law is neutral (0)."""
+    stances = plan.od_stances.get(ideology, {})
+    if law in stances:
+        return stances[law]
+    return stances.get((plan.od_parents or {}).get(law), 0)
+
+
+def od_way(movement: str, group: str):
+    """'widen', 'narrow' or None: the breadth gate's way for a hosted type on a group (ORG_DEMAND_WIDENS,
+    ORG_DEMAND_NARROWS), None off the ladders (ORG_DEMAND_LADDERS)."""
+    if group not in cfg.ORG_DEMAND_LADDERS:
+        return None
+    return "widen" if movement in cfg.ORG_DEMAND_WIDENS else "narrow" if movement in cfg.ORG_DEMAND_NARROWS else None
+
+
+def od_best_candidates(plan: Plan, ideology: str, group: str, way=None) -> list:
+    """te_pa_gen_odb_<ideology>_<group>[_<way>]'s candidates in the order it tries them: (level, number, law, the laws
+    whose being in force rules it out). A candidate is a law of ORG_DEMAND_LAWS in the group that the ideology rates
+    neutral or better, above the group's lowest. It counts where its country could move to it (te_pa_gen_od_open's
+    test) and no law the ideology rates as high or higher is in force. On a ladder (ORG_DEMAND_LADDERS), for a type
+    with a way, a law of the ladder the ideology rates neutral or better counts instead where it is broader than the law
+    in force for a widening type, narrower for a narrowing one. The order: the higher stance first; then, on a ladder
+    with a way, the rung nearest the law in force (the next broader or narrower rung); then the number."""
+    listed = {key: n for n, key, _law in org_demand_laws(plan)}
+    laws = plan.od_group_laws.get(group, ())
+    if not laws:
+        return []
+    floor = min(_od_stance(plan, ideology, law) for law in laws)
+    rung = {law: r for r, keys in enumerate(cfg.ORG_DEMAND_LADDERS.get(group, ())) for law in keys} if way else {}
+    out = []
+    for law in laws:
+        stance = _od_stance(plan, ideology, law)
+        if law not in listed or stance < 0:
+            continue
+        if law in rung:
+            # on its way up or down a ladder, the type asks for any broader (narrower) law its ideology does not
+            # oppose: vanilla's pluralist ideologies rate every law broader than the one that accepts their culture
+            # only neutral (ORG_DEMAND_WIDENS' note), and the owner's minority "should want ... wider citizenship"
+            rules_out = {other for other in rung if (rung[other] >= rung[law] if way == "widen"
+                                                     else rung[other] <= rung[law])}
+            near = rung[law] if way == "widen" else -rung[law]
+        elif stance > floor:
+            rules_out = {other for other in laws if _od_stance(plan, ideology, other) >= stance}
+            near = 0
+        else:
+            continue
+        out.append((-stance, near, listed[law], stance + 3, law, tuple(sorted(rules_out))))
+    return [(level, n, law, rules_out) for _s, _near, n, level, law, rules_out in sorted(out)]
+
+
+# The two passes of te_pa_gen_od_best (the coordinator's ruling of 2026-12-04: the cause's order is its priority).
+# Pass A takes, in the type's group order, the first group with a law the ideology approves or better (level 4) above
+# the law in force, or, on a ladder the type has a way on, any law the ladder lets it ask for (level 3 and up); pass B,
+# only where pass A finds none, a law it rates neutral (level 3) off those ladders, in the same order.
+_OD_PASS_A_LEVEL = 4
+_OD_PASS_B_LEVEL = 3
+
+
+def _od_passes(movement: str, groups, candidates: dict) -> list:
+    """te_pa_gen_od_best's reading order for a type and one of its ideologies: (group, the lowest level its value may
+    return to win there), pass A then pass B; a group with no candidate at that level is left out."""
+    out = []
+    for g in groups:
+        floor = _OD_PASS_B_LEVEL if od_way(movement, g) else _OD_PASS_A_LEVEL
+        if any(level >= floor for level, *_rest in candidates[g]):
+            out.append((g, floor))
+    for g in groups:
+        if not od_way(movement, g) and any(level == _OD_PASS_B_LEVEL for level, *_rest in candidates[g]):
+            out.append((g, _OD_PASS_B_LEVEL))
+    return out
+
+
+def _od_value_name(ideology: str, group: str, way=None) -> str:
+    return (f"te_pa_gen_odb_{ideology.removeprefix('ideology_')}_{group.removeprefix('lawgroup_')}"
+            + (f"_{way}" if way else ""))
+
+
+def render_org_demand_best(plan: Plan) -> tuple[str, str]:
+    """The follow-up of 2026-12-04 (the owner: a cause's organization asks "for something for their constituents"):
+    where its movement's most desired law does not count (outside its cause, closed, or against its type's way on a
+    ladder), an organization's Demand is a law of its cause, read in its cause's order (_od_passes).
+    Returns the values (one per ideology and group that has a candidate, te_pa_gen_odb_*; the choice,
+    te_pa_gen_od_best; the governing groups against the Demand, counted) and the triggers (the self-check's reading of
+    a movement's ideology; a group against the Demand, for Recognize's and Terms' cost)."""
+    laws = {key: law for _n, key, law in org_demand_laws(plan)}
+    values = []
+    pairs: dict = {}
+    wanted = sorted({(i, g, od_way(m, g)) for m, options in (plan.od_ideologies or {}).items() for i in options
+                     for g in cfg.ORG_DEMAND_GROUPS.get(m, ((), ""))[0]}, key=lambda t: (t[0], t[1], t[2] or ""))
+    for ideology, group, way in wanted:
+        candidates = od_best_candidates(plan, ideology, group, way)
+        if not candidates:
+            continue
+        pairs[(ideology, group, way)] = candidates
+        name = _od_value_name(ideology, group, way)
+        moves = {"widen": " (a widening type's: any broader law it does not oppose)",
+                 "narrow": " (a narrowing type's: any narrower law it does not oppose)"}.get(way, "")
+        lines = _comment(
+            f"Scope: a political movement, an organization. The law of {group} that {ideology} rates highest above "
+            f"the law in force{moves}, one its country could move to, as its level x {_OD_LEVEL_STEP} + its number "
+            f"in ORG_DEMAND_LAWS (level 3 neutral, 4 approve, 5 strongly approve); 0 with none "
+            f"(od_best_candidates).")
+        lines += [f"{name} = {{", "\tvalue = 0"]
+        for i, (level, n, key, rules_out) in enumerate(candidates):
+            has = " ".join(f"has_law = law_type:{k}" for k in rules_out)
+            lines.append(f"\t{'if' if i == 0 else 'else_if'} = {{ limit = {{ owner = {{ "
+                         f"{_od_open_test(key, laws[key])} NOT = {{ OR = {{ {has} }} }} }} }} "
+                         f"value = {level * _OD_LEVEL_STEP + n} }}")
+        lines.append("}")
+        values.append(_block(lines))
+    lines = _comment(
+        "Scope: a political movement, an organization. A law of its cause (ORG_DEMAND_GROUPS), by its number in "
+        "ORG_DEMAND_LAWS; 0 with none, which is an organization content with every law that bears on its people. The "
+        "ideology is the first of its type's (each it may be set at creation, then its own) the movement holds, the "
+        "last where it holds none of the others. The type's group order is its cause's priority: pass A, the first "
+        "group with a law the ideology approves or better above the law in force, or on a ladder the type has a way "
+        "on any law the ladder lets it ask for; pass B, a neutral law off those ladders, in the same order (each "
+        "group's best, te_pa_gen_odb_*; _od_passes). te_pa_orgv_turn writes it where the movement's most desired law "
+        "does not count (the follow-up of 2026-12-04).")
+    lines += ["te_pa_gen_od_best = {", "\tvalue = 0"]
+    first_type = True
+    for movement in cfg.MA_HOSTED:
+        options = (plan.od_ideologies or {}).get(movement, ())
+        groups = cfg.ORG_DEMAND_GROUPS.get(movement, ((), ""))[0]
+        branches = []
+        for ideology in options:
+            mine = {g: pairs.get((ideology, g, od_way(movement, g)), ()) for g in groups}
+            cascade = []
+            for g, floor in _od_passes(movement, groups, mine):
+                name = _od_value_name(ideology, g, od_way(movement, g))
+                cascade.append(f"{'if' if not cascade else 'else_if'} = {{ limit = {{ {name} >= "
+                               f"{floor * _OD_LEVEL_STEP} }} value = {name} }}")
+            branches.append((ideology, cascade))
+        if not any(cascade for _i, cascade in branches):
+            continue
+        lines += ["\t" + ("if" if first_type else "else_if") + " = {",
+                  f"\t\tlimit = {{ is_political_movement_type = {movement} }}"]
+        first_type = False
+        if len(branches) == 1:
+            lines += [f"\t\t{line}" for line in branches[0][1]]
+        else:
+            for i, (ideology, cascade) in enumerate(branches):
+                last = i == len(branches) - 1
+                head = "else" if last else ("if" if i == 0 else "else_if")
+                lines.append(f"\t\t{head} = {{")
+                if not last:
+                    lines.append(f"\t\t\tlimit = {{ has_ideology = ideology:{ideology} }}")
+                lines += [f"\t\t\t{line}" for line in cascade]
+                lines.append("\t\t}")
+        lines.append("\t}")
+    lines += [f"\tmodulo = {_OD_LEVEL_STEP}", "}"]
+    values.append(_block(lines))
+    lines = _comment(
+        "Scope: a political movement, an organization. The governing groups whose stance on its Demand (te_pa_org_demand, "
+        "a number in ORG_DEMAND_LAWS) is below neutral, counted live; 0 with no Demand. te_pa_org_pt_demand_hostile_n "
+        "reads it: the count of the groups te_pa_osa_hostile_govt charges, for Recognition's AI lean.")
+    lines += ["te_pa_gen_od_hostile_n = {", "\tvalue = 0"]
+    for i, (n, key, _law) in enumerate(org_demand_laws(plan)):
+        lines.append(f"\t{'if' if i == 0 else 'else_if'} = {{ limit = {{ var:te_pa_org_demand ?= {n} }} owner = {{ "
+                     f"every_interest_group = {{ limit = {{ is_in_government = yes law_stance = {{ "
+                     f"law = law_type:{key} value < neutral }} }} add = 1 }} }} }}")
+    lines.append("}")
+    values.append(_block(lines))
+    several = [m for m in cfg.MA_HOSTED if len((plan.od_ideologies or {}).get(m, ())) > 1]
+    trig = _comment(
+        "Scope: a political movement, an organization of a hosted type with more than one ideology it may hold. It "
+        "holds one of them (has_ideology on a movement), the od_movement_ideology self-check's reading: where none "
+        "reads true, te_pa_gen_od_best reads the type's own ideology.")
+    trig += ["te_pa_gen_od_ideology_read = {", "\tOR = {"]
+    for movement in several:
+        tests = " ".join(f"has_ideology = ideology:{i}" for i in plan.od_ideologies[movement])
+        trig.append(f"\t\tAND = {{ is_political_movement_type = {movement} OR = {{ {tests} }} }}")
+    trig += ["\t}", "}"]
+    trig_several = _comment(
+        "Scope: a political movement. Its type is a hosted one with more than one ideology it may hold (the "
+        "od_movement_ideology self-check's population).")
+    trig_several += ["te_pa_gen_od_ideology_several = {", "\tOR = {",
+                     *(f"\t\tis_political_movement_type = {m}" for m in several), "\t}", "}"]
+    hostile = _comment(
+        "Scope: an interest group; scope:$MV$ an organization. The group's stance on that organization's Demand "
+        "(te_pa_org_demand, a number in ORG_DEMAND_LAWS) is below neutral; false with no Demand. Recognize's and Terms' "
+        "cost read the Demand this way (te_pa_osa_hostile_govt), the law the organization petitions for.")
+    hostile += ["te_pa_gen_od_ig_hostile = {", "\tOR = {"]
+    hostile += [f"\t\tAND = {{ scope:$MV$ = {{ var:te_pa_org_demand ?= {n} }} law_stance = {{ law = law_type:{key} "
+                f"value < neutral }} }}" for n, key, _law in org_demand_laws(plan)]
+    hostile += ["\t}", "}"]
+    labor = [n for n, key, _law in org_demand_laws(plan) if plan.od_groups.get(key) in cfg.LABOR_LAW_GROUPS]
+    hostile += [""] + _comment(
+        "Scope: a political movement, an organization; VAR names a record field holding a Demand's number "
+        "(ORG_DEMAND_LAWS). That law is a labor law, of one of the four groups the firms' labor pick reads "
+        "(LABOR_LAW_GROUPS): Labor's Share pressure reads it (te_pa_p_o_share_value; the follow-up of 2026-12-04, "
+        "where it read the movement's raw most desired law). False with no number.")
+    hostile += ["te_pa_gen_od_labor = {", "\tOR = {", *(f"\t\tvar:$VAR$ ?= {n}" for n in labor), "\t}", "}"]
+    return "\n".join(values), "\n".join([_block(trig), _block(trig_several), _block(hostile)])
 
 
 def render_campaign_values(plan: Plan) -> str:
@@ -4447,7 +4699,36 @@ def render_politics_values(plan: Plan) -> str:
     for n, ig in enumerate(plan.igs, 1):
         keyword = "if" if n == 1 else "else_if"
         index.append(f"\t{keyword} = {{ limit = {{ is_interest_group_type = {ig} }} value = {n} }}")
-    return _block(stance + ["}"]) + "\n" + _block(index + ["}"])
+    return (_block(stance + ["}"]) + "\n" + _block(index + ["}"]) + "\n"
+            + "\n".join(_tie_value(plan, *spec) for spec in TIE_VALUES))
+
+
+# Playtest notes U1 (2026-12-03): a firm's page's Political Ties (te_pa_ties_row) ranks the groups by what the firm's
+# open money gave each, and reads each group's patronage figures. Each is an interest group's value read from a record
+# kept per group: (its name, the record's holder, the record's name before the group's key, its comment).
+TIE_VALUES = (
+    ("te_pa_gen_tie_pu", "scope:te_pa_tie_firm", "te_pa_pu_",
+     ["# Scope: an interest group, with scope:te_pa_tie_firm a firm: the patronage the firm's open money gave the group",
+      "# (te_pa_pu_<group>, units, fading as the group's total does), 0 with none."]),
+    ("te_pa_gen_tie_pat", "owner", "te_pa_pat_",
+     ["# Scope: an interest group: its patronage on its country (te_pa_pat_<group>, units, from every firm and",
+      "# organization, open and secret), 0 with none."]),
+    ("te_pa_gen_tie_pm", "owner", "te_pa_pm_",
+     ["# Scope: an interest group: its patronage modifier's multiplier (te_pa_pm_<group>, 0 to 1), 0 with none."]),
+)
+
+
+def _tie_value(plan: Plan, name: str, holder: str, prefix: str, comment: list[str]) -> str:
+    lines = comment + [f"{name} = {{", "\tvalue = 0"]
+    for n, ig in enumerate(plan.igs, 1):
+        keyword = "if" if n == 1 else "else_if"
+        lines += [
+            f"\t{keyword} = {{",
+            f"\t\tlimit = {{ is_interest_group_type = {ig} {holder} ?= {{ has_variable = {prefix}{ig} }} }}",
+            f"\t\tvalue = {holder}.var:{prefix}{ig}",
+            "\t}",
+        ]
+    return _block(lines + ["}"])
 
 
 # ---------------------------------------------------------------------------
@@ -4515,17 +4796,18 @@ def render_tip_effects(plan: Plan) -> str:
     signed = [law for law in plan.laws if _signed(law)]
     parts = [TIP_PREAMBLE]
     for side, test in (("for", "> 0"), ("against", "< 0")):
-        lines = [f"# Scope: a country, with scope:te_pa_tip_law a law of it (te_pa_lawtip_{side}_sgui, read only through",
-                 f"# ExecuteTooltip, so it changes nothing): a line (te_pa_lawtip_name) for each of the {cfg.LAW_TIP_NAMED} of",
-                 f"# its firms with the most Market Power that stand {side} it, the most first.",
+        lines = [f"# Scope: a country, with scope:te_pa_tip_law a law of it (te_pa_lawtip_{side}_sgui and",
+                 f"# te_pa_lawtip_lead_{side}_sgui, read only through ExecuteTooltip, so it changes nothing): a $LINE$ line",
+                 f"# for each of the $MAX$ of its firms with the most Market Power that stand {side} it, the most first (the",
+                 f"# law tooltip's {cfg.LAW_TIP_NAMED} te_pa_lawtip_name lines; the Enact button's one te_pa_lawtip_lead).",
                  f"te_pa_gen_tip_names_{side} = {{", "\tif = {", f"\t\t{TIP_GUARD}"]
         lines += _tip_ladder(signed, lambda law, test=test: [
             "ordered_company = {",
             f"\tlimit = {{ has_variable = te_pa_init {_side(law)} {test} }}",
             "\torder_by = te_pa_v_power",
-            f"\tmax = {cfg.LAW_TIP_NAMED}",
+            "\tmax = $MAX$",
             "\tcheck_range_bounds = no",
-            "\tcustom_tooltip_no_bullet = te_pa_lawtip_name",
+            "\tcustom_tooltip_no_bullet = $LINE$",
             "}",
         ])
         lines += ["\t}", "}"]
@@ -5314,6 +5596,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_ma_triggers(plan))
     parts.append(render_org_triggers(plan))
     parts.append(render_org_demand(plan)[1])
+    parts.append(render_org_demand_best(plan)[1])
     return "\n".join(parts)
 
 
@@ -5498,6 +5781,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_ma_host_values(plan))
     parts.append(render_org_values(plan))
     parts.append(render_org_demand(plan)[0])
+    parts.append(render_org_demand_best(plan)[0])
     return "\n".join(parts)
 
 

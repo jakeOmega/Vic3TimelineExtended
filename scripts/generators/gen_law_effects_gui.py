@@ -33,7 +33,15 @@ such that private actor's opinions on passing laws shows there?";
 private_actors.md § Politics at Home, "The law tooltip"): in
 FancyTooltip_Law, after vanilla's movements and agitators, a Firms block that
 says which of the player's firms stand for and against the law, by what it does
-to them (te_pa_gen_stance_<law>). Only for the local player's own law, with the
+to them (te_pa_gen_stance_<law>). Since the play-test notes of 2026-12-03 (U6;
+the owner: "Law enactment tooltips could use formatting to match others") it
+reads as vanilla's endorsement blocks beside it: the header is vanilla's
+(a blank line, then "#title Firms:#!" with the concept link in the loc, as
+DATA_LAW_MOVEMENT_AND_AGITATORS_TITLE), each side a "Label: value" line at
+margin 10 behind vanilla's @approves! / @disapproves! icons (the colors of
+DATA_LAW_TOOLTIP_SUPPORTED and the movement list's overlays), its entries at
+margin 20, and a side longer than its names ends in "and N more", computed
+live. Only for the local player's own law, with the
 Private Actors rule on (the tab's gate, te_window_private_actors_tab_sgui, so it
 goes the day the rule is switched off), and only while some firm has a stance
 on it; hidden whole otherwise, so the tooltip is vanilla's. Two levels, each in
@@ -48,20 +56,21 @@ a container whose cheap `visible` comes first:
   2. Any other law (FIRMS_ANY_LAW), and the law being enacted before its sides
      open: the hovered law handed to script as scope:te_pa_tip_law
      (AddScope( 'te_pa_tip_law', Law.MakeScope ), the market panel's form for a
-     script value; whether Law.MakeScope arrives as a law is unverified in game,
-     play-test item 273), read by gen_private_actors.py's te_pa_gen_tip_*: the
-     gate (te_pa_gen_tip_shown), each side's count, and its names
-     (ExecuteTooltip of te_pa_lawtip_<side>_sgui), the three with the most
-     Market Power. The trade policy in force shows nothing: a firm's stance on a
-     trade policy is on the move to it, 0 for the one in force.
-The cost each frame the tooltip is open. Level 2 on a covered law with firms
-on both sides is seven passes over the player's companies (the gate's
-any_company; for each side two every_company, its container's gate and its
-count line, and one ordered_company for its names), each behind its own ladder
-of one comparison a covered law on the law's type (51 covered laws in November
-2026). An uncovered law, with the rule on,
-still runs the gate's ladder, with no pass. Level 1 reads stored variables, and
-under a side with no spender one ordered pass and its ladder. No gate on the
+     script value; seen to arrive as a law in game, play-test item 273), read
+     by gen_private_actors.py's te_pa_gen_tip_*: the gate (te_pa_gen_tip_shown),
+     each side's count, and its names (ExecuteTooltip of
+     te_pa_lawtip_<side>_sgui), the three with the most Market Power. The trade
+     policy in force shows nothing: a firm's stance on a trade policy is on the
+     move to it, 0 for the one in force.
+The cost each frame the tooltip is open. Level 2 on a covered law with more
+than three firms on each side is eleven passes over the player's companies (the
+gate's any_company; for each side four every_company, its container's gate, its
+count line and its "and N more" line's gate and text, and one ordered_company
+for its names), each behind its own ladder of one comparison a covered law on
+the law's type (51 covered laws in November 2026). An uncovered law, with the
+rule on, still runs the gate's ladder, with no pass. Level 1 reads stored
+variables (its "and N more" too, te_pa_tip_more_<side>), and under a side with
+no spender one ordered pass and its ladder. No pass walks another country. No gate on the
 law's group goes before the ladder: the GUI's `Or` is only ever written with two
 arguments, in vanilla and the mod, so it would be eleven nested `Or`s over
 twelve Law.GetGroup.GetKey comparisons, every frame for every law, to save one
@@ -72,10 +81,31 @@ organize_loc.py, which files the level-2 keys as unused). The change-law
 panel's selected law gets no block: its body is built every frame the panel is
 open, and hovering any law in it opens this tooltip.
 
+The third change is the Enact button's summary (`### MOD: Private Actors enact
+summary`; U6, the owner: "Enact button tooltip and similar could use it added as
+well"): vanilla's RegularTooltip_LawEnactment, the tooltip of every Enact button
+(the change-law panel's, and law_enactment_controls' in politics_panel_types.gui,
+which the interest group panel's list of laws shows; _controls2 too, unused in
+1.15.3), ends
+after its movements with the two side lines of level 2 ("Firms in favor: N",
+"Firms opposed: N") and under each the one firm with the most Market Power
+(te_pa_lawtip_lead_<side>_sgui, the same walk with MAX = 1); the names and the
+money are the law's own tooltip's. The same gates: the local player's own law,
+the rule, some firm with a stance. An Enact button's law is never the one being
+enacted, so the summary always reads the hovered law (level 2's readers), and
+with FIRMS_ANY_LAW off the type is not redefined at all. Seven passes over the
+player's companies each frame the tooltip is open, as level 2 was before the
+"and N more" lines. Why a redefinition: GUI types take no INJECT, and the
+tooltip's only hooks at an Enact button are TooltipWidgetType's
+"tooltip_content_before" (above the tooltip's own header) and "instruction_text"
+(one textbox's properties: no per-line gates, no walk of its own), and the
+button sits in three vanilla types, two of them in politics_panel_types.gui,
+which the mod does not otherwise override.
+
 Run after a vanilla patch, with both fixtures replaced by the new vanilla files
 (test_fixtures/vanilla_gui/custom_tooltip.gui, politics_panel_change_law.gui):
     python3 scripts/generators/gen_law_effects_gui.py
-It writes gui/00_te_law_effects.gui; never hand-edit it. The four types are
+It writes gui/00_te_law_effects.gui; never hand-edit it. The five types are
 redefined from that file, and the mod's definition wins (gui_modding_guide.md
 gotcha #30). Every change is in a `### MOD: ` block (MOD_OPENERS), and the
 vanilla lines between the blocks are vanilla's, re-indented.
@@ -92,12 +122,14 @@ OUT = ROOT / "gui" / "00_te_law_effects.gui"
 
 MOD_OPEN = "### MOD: Tax law effects"
 FIRMS_OPEN = "### MOD: Private Actors firms"
-MOD_OPENERS = (MOD_OPEN, FIRMS_OPEN)
+ENACT_OPEN = "### MOD: Private Actors enact summary"
+MOD_OPENERS = (MOD_OPEN, FIRMS_OPEN, ENACT_OPEN)
 MOD_CLOSE = "### END MOD ###"
 
 # The Private Actors firms block (the docstring's second change). FIRMS_ANY_LAW False drops every read that hands
-# the hovered law to script: level 2, and level 1's names under a side with no spender yet (that side then shows its
-# count alone). Level 1 stays, the law being enacted from the Politics section's stored figures.
+# the hovered law to script: level 2, level 1's names under a side with no spender yet (that side then shows its
+# count alone), and the Enact button's summary (the third change), whose law is never the one being enacted. Level 1
+# stays, the law being enacted from the Politics section's stored figures.
 FIRMS_ANY_LAW = True
 FIRMS_TYPES = ("FancyTooltip_Law",)
 FIRMS_ANCHOR = "agitators_movements_endorsement_list = {"
@@ -107,6 +139,19 @@ FIRMS_LAW = "GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', 
 FIRMS_SIDES_OPEN = ("And( Law.IsBeingEnacted, GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tip_sides_shown'),"
                     " '(CFixedPoint)0' ) )")
 FIRMS_NAMED = 3  # te_pa_pol_<side>_1..3, the Politics section's three largest a side
+# Level 2's names a side: te_pa_lawtip_<side>_sgui's MAX, private_actors_config.LAW_TIP_NAMED (a test holds the
+# three equal). Its "and N more" line subtracts it from the side's count.
+TIP_NAMED = 3
+# The side lines' and the entries' indents, as vanilla's endorsement list (margin_left 10) under its header.
+SIDE_MARGIN = 10
+ENTRY_MARGIN = 20
+
+# The Enact button's summary (the docstring's third change): vanilla's RegularTooltip_LawEnactment, the tooltip of
+# every Enact button (the change-law panel's, and law_enactment_controls' in politics_panel_types.gui, the interest
+# group panel's list of laws), with a block at the end of its content, after the movements.
+ENACT_TYPES = ("RegularTooltip_LawEnactment",)
+ENACT_FIXTURE = "custom_tooltip.gui"
+ENACT_BLOCK = 'blockoverride "tooltip_content_after" {'
 
 
 def _above_zero(value):
@@ -117,12 +162,17 @@ def _country_value(name):
     return f"Country.MakeScope.ScriptValue('{name}')"
 
 
+def _law_value(name):
+    return f"{FIRMS_LAW}.ScriptValue('{name}')"
+
+
 def _firms_heading():
+    """Vanilla's endorsement header: a blank line, then a textbox whose loc carries #title and the concept link
+    (DATA_LAW_MOVEMENT_AND_AGITATORS_TITLE's form)."""
     return [
         "custom_tooltip_newline = {}",
         "",
         "custom_tooltip_textbox = {",
-        '\tdefault_format = "#title"',
         '\ttext = "te_pa_lawtip_header"',
         "}",
     ]
@@ -136,15 +186,18 @@ def _container(visible, body, comment=None):
 
 
 def _textbox(text, margin, visible=None):
-    lines = ["custom_tooltip_textbox = {", f"\tmargin_left = {margin}"]
+    lines = ["custom_tooltip_textbox = {"]
+    if margin:
+        lines.append(f"\tmargin_left = {margin}")
     if visible:
         lines.append(f'\tvisible = "[{visible}]"')
     return lines + [f'\ttext = "{text}"', "}"]
 
 
-def _names(side):
-    """The textbox whose text is level 2's names for a side: te_pa_lawtip_<side>_sgui's effect, printed."""
-    return f"[GetScriptedGui('te_pa_lawtip_{side}_sgui').ExecuteTooltip( {FIRMS_LAW}.End )]"
+def _names(side, sgui="te_pa_lawtip_{side}_sgui"):
+    """The textbox text that prints a scripted GUI's walk for a side, the hovered law handed to script: level 2's
+    names (te_pa_lawtip_<side>_sgui), or the Enact button's leading firm (te_pa_lawtip_lead_<side>_sgui)."""
+    return f"[GetScriptedGui('{sgui.format(side=side)}').ExecuteTooltip( {FIRMS_LAW}.End )]"
 
 
 def firms_block(any_law=None):
@@ -152,19 +205,24 @@ def firms_block(any_law=None):
     any_law = FIRMS_ANY_LAW if any_law is None else any_law
     level1 = _firms_heading()
     for side in ("for", "against"):
-        named = []
+        named = _textbox(f"te_pa_lawtip_given_{side}", ENTRY_MARGIN, _above_zero(_country_value(f"te_pa_pol_{side}")))
         for n in range(1, FIRMS_NAMED + 1):
-            named += _textbox(f"te_pa_pol_{side}_{n}", 20, _above_zero(_country_value(f"te_pa_pol_amt_{side}_{n}")))
+            named += _textbox(f"te_pa_pol_{side}_{n}", ENTRY_MARGIN,
+                              _above_zero(_country_value(f"te_pa_pol_amt_{side}_{n}")))
+        spent = _above_zero(_country_value(f"te_pa_pol_amt_{side}_1"))
         if any_law:
             # no spender on the side yet: level 2's names, the law being enacted handed to script
-            named += _textbox(_names(side), 20, f"And( {_above_zero(_country_value(f'te_pa_pol_n_{side}'))}, "
-                                                f"Not( {_above_zero(_country_value(f'te_pa_pol_amt_{side}_1'))} ) )")
+            named += _textbox(_names(side), ENTRY_MARGIN,
+                              f"And( {_above_zero(_country_value(f'te_pa_pol_n_{side}'))}, Not( {spent} ) )")
+        more = _above_zero(_country_value(f"te_pa_tip_more_{side}"))
+        # with FIRMS_ANY_LAW off, a side with no spender names no one, so its count says it all
+        named += _textbox(f"te_pa_lawtip_enact_more_{side}", ENTRY_MARGIN, more if any_law else f"And( {spent}, {more} )")
         level1 += [""] + _container(
             f"Or( {_above_zero(_country_value(f'te_pa_pol_n_{side}'))}, {_above_zero(_country_value(f'te_pa_pol_{side}'))} )",
-            _textbox(f"te_pa_lawtip_enact_{side}", 10) + named)
+            _textbox(f"te_pa_lawtip_enact_{side}", SIDE_MARGIN) + named)
     level1_note = [
         "Level 1: the law being enacted, its sides open: the Politics section's stored figures (the counts, the",
-        "money put in openly, its three largest by it)."]
+        "money put in openly, its three largest by it, and how many more: te_pa_tip_more_<side>)."]
     level1_note += ([
         "Under a side with no spender yet, level 2's names (one ordered pass over the player's companies and its",
         "ladder)."] if any_law else ["A side with no spender yet shows its count alone; nothing is computed here."])
@@ -172,22 +230,69 @@ def firms_block(any_law=None):
     if any_law:
         level2 = _firms_heading()
         for side in ("for", "against"):
-            level2 += [""] + _container(_above_zero(f"{FIRMS_LAW}.ScriptValue('te_pa_gen_tip_n_{side}')"),
-                                        _textbox(f"te_pa_lawtip_{side}", 10) + _textbox(_names(side), 20))
+            count = _law_value(f"te_pa_gen_tip_n_{side}")
+            level2 += [""] + _container(_above_zero(count), (
+                _textbox(f"te_pa_lawtip_{side}", SIDE_MARGIN) + _textbox(_names(side), ENTRY_MARGIN)
+                + _textbox(f"te_pa_lawtip_more_{side}", ENTRY_MARGIN,
+                           f"GreaterThan_CFixedPoint( {count}, '(CFixedPoint){TIP_NAMED}' )")))
         body += [""] + _container(f"Not( {FIRMS_SIDES_OPEN} )", _container(
-            _above_zero(f"{FIRMS_LAW}.ScriptValue('te_pa_gen_tip_shown')"), level2), [
+            _above_zero(_law_value("te_pa_gen_tip_shown")), level2), [
             "Level 2 (FIRMS_ANY_LAW): any other law, and the law being enacted before its sides open: the hovered",
-            "law handed to script (unverified in game: play-test item 273). Each frame: the gate's one pass over the",
-            "player's companies, then a side's gate and count line one pass each and its names one ordered pass, seven",
-            "at most, each behind a ladder of one comparison a covered law on its type (an uncovered law: one ladder)."])
+            "law handed to script (seen in game: play-test item 273). Each frame: the gate's one pass over the",
+            "player's companies, then for a side its gate, its count line, its names (one ordered pass) and its",
+            "\"and N more\" line's gate and text, eleven at most, each behind a ladder of one comparison a covered law",
+            "on its type (an uncovered law: one ladder)."])
     inner = _container(FIRMS_RULE, ['datacontext = "[GetPlayer]"'] + body, [
         "The Private Actors rule on (the tab's gate), with the player as Country for the Politics section's lines."])
     outer = _container("Law.GetCountry.IsLocalPlayer", inner)
     return [
         f"{FIRMS_OPEN}: which of the player's firms stand for and against the law, by what it does to them",
-        "### (te_pa_gen_stance_<law>); only for the local player's own law, and hidden whole unless some firm has a",
-        "### stance on it. Why and how: scripts/generators/gen_law_effects_gui.py.",
+        "### (te_pa_gen_stance_<law>), in vanilla's endorsement style; only for the local player's own law, and hidden",
+        "### whole unless some firm has a stance on it. Why and how: scripts/generators/gen_law_effects_gui.py.",
     ] + outer + [MOD_CLOSE]
+
+
+def enact_block():
+    """The Enact button's summary (the docstring's third change), indented from 0 (its MOD markers included): for
+    each side its count and the one firm on it with the most Market Power. Empty with FIRMS_ANY_LAW off."""
+    if not FIRMS_ANY_LAW:
+        return []
+    body = ["custom_tooltip_newline = {}"]
+    for side in ("for", "against"):
+        body += [""] + _container(_above_zero(_law_value(f"te_pa_gen_tip_n_{side}")), (
+            _textbox(f"te_pa_lawtip_{side}", None)
+            + _textbox(_names(side, "te_pa_lawtip_lead_{side}_sgui"), SIDE_MARGIN)))
+    gated = _container(_above_zero(_law_value("te_pa_gen_tip_shown")), body, [
+        "Some firm has a stance on the law (the hovered law handed to script, as the law tooltip's level 2). Each",
+        "frame: the gate's one pass over the player's companies, then for a side its gate, its count line and its",
+        "leading firm (one ordered pass), seven at most."])
+    inner = _container(FIRMS_RULE, gated, ["The Private Actors rule on (the tab's gate)."])
+    return [
+        f"{ENACT_OPEN}: how many of the player's firms stand for and against the law, and the one with",
+        "### the most Market Power on each side; the detail is the law's own tooltip (its Private Actors firms block).",
+        "### Only for the local player's own law, and hidden whole unless some firm has a stance on it. Why and how:",
+        "### scripts/generators/gen_law_effects_gui.py.",
+    ] + _container("Law.GetCountry.IsLocalPlayer", inner) + [MOD_CLOSE]
+
+
+def add_enact(body, name):
+    """One vanilla type with the Enact button's summary at the end of its tooltip_content_after, after the
+    movements. Raises, naming what moved, if vanilla's type no longer has that block."""
+    opens = [i for i, line in enumerate(body) if line.strip() == ENACT_BLOCK]
+    if len(opens) != 1:
+        raise ValueError(f"vanilla's {name} no longer has one {ENACT_BLOCK}: update gen_law_effects_gui.py")
+    depth = 0
+    for end in range(opens[0], len(body)):
+        depth += body[end].count("{") - body[end].count("}")
+        if depth == 0:
+            break
+    else:
+        raise ValueError(f"vanilla's {name}: its {ENACT_BLOCK} never closes")
+    if body[end].strip() != "}":
+        raise ValueError(f"vanilla's {name}: its {ENACT_BLOCK} no longer closes on a line of its own")
+    indent = body[opens[0]][:len(body[opens[0]]) - len(body[opens[0]].lstrip())] + "\t"
+    # no blank line of its own before the block, so the vanilla lines around it stay vanilla's
+    return body[:end] + [indent + line if line.strip() else "" for line in enact_block()] + body[end:]
 
 
 def add_firms(body, name):
@@ -238,6 +343,11 @@ def _delta_desc(country):
 
 # A `visible` test that builds a costly text: it becomes the taxation test.
 COSTLY = re.compile(r"Not\(StringIsEmpty\(Law\.GetLawType\.Get(?:Delta)?EffectDesc\([\w.]+\)\)\)")
+
+
+def _through(span):
+    """A (first, last) line span as slice bounds."""
+    return span[0], span[1] + 1
 
 
 def type_span(lines, name):
@@ -383,9 +493,13 @@ def generated_gui(fixture_texts=None):
         lines = text.split("\n")
         constants = {m.group(1): line for line in lines if (m := re.match(r"(@\w+)\s*=", line))}
         out = []
-        for name, country, link, delta_link in types:
-            start, end = type_span(lines, name)
-            body = redefine(lines[start:end + 1], name, country, link, delta_link)
+        redefined = [(name, redefine(lines[slice(*_through(type_span(lines, name)))], name, country, link, delta_link))
+                     for name, country, link, delta_link in types]
+        if fixture == ENACT_FIXTURE and FIRMS_ANY_LAW:
+            # with FIRMS_ANY_LAW off the summary has nothing to show, and vanilla's type is left alone
+            redefined += [(name, add_enact(lines[slice(*_through(type_span(lines, name)))], name))
+                          for name in ENACT_TYPES]
+        for name, body in redefined:
             if name in FIRMS_TYPES:
                 body = add_firms(body, name)
             for used in sorted(set(re.findall(r"@\w+", "\n".join(body)))):
@@ -397,10 +511,11 @@ def generated_gui(fixture_texts=None):
         blocks += [f"types {block}", "{"] + out[:-1] + ["}", ""]
     parts = [
         f"### {HEADER}",
-        "### Vanilla's law tooltips (gui/custom_tooltip.gui) and change-law panel",
+        "### Vanilla's law tooltips and Enact button tooltip (gui/custom_tooltip.gui) and change-law panel",
         "### (gui/politics_panel_change_law.gui), redefined from this file (gui_modding_guide.md",
-        "### gotcha #30). Copied from test_fixtures/vanilla_gui/; only the `### MOD: Tax law effects`",
-        "### and `### MOD: Private Actors firms` blocks differ. Why: scripts/generators/gen_law_effects_gui.py.",
+        "### gotcha #30). Copied from test_fixtures/vanilla_gui/; only the `### MOD: Tax law effects`,",
+        "### `### MOD: Private Actors firms` and `### MOD: Private Actors enact summary` blocks differ.",
+        "### Why: scripts/generators/gen_law_effects_gui.py.",
         "",
     ] + head + [""] + blocks
     return "\n".join(parts)

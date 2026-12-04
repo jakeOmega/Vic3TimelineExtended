@@ -227,6 +227,37 @@ te_pa_osa_posture_restrained_sgui = {
 	}
 }
 
+# Playtest notes P6, the second step: whether Oversight acts on the organization (the firms' te_pa_ord_follow_sgui and
+# _exempt_sgui, with the organization's own words; Bring Suits never reaches an organization). Follow, the default,
+# leaves it to the country's order; Exempt takes it out (te_pa_ord_exempt_now).
+te_pa_osa_ord_follow_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_ord_follow_row = yes }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_osa_ord_follow_does_tt
+			te_pa_ord_cmd_follow = yes
+		}
+	}
+}
+
+te_pa_osa_ord_exempt_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_ord_exempt_row = yes }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_osa_ord_exempt_does_tt
+			te_pa_ord_cmd_exempt = yes
+		}
+	}
+}
+
 # ---------------------------------------------------------------------------
 # Slice A2b: an organization's petition answered early (the petition box, te_pa_org_pt_answer_now), and Call Off the
 # Strike (a request, its row's button)
