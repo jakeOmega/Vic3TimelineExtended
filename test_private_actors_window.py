@@ -1566,6 +1566,37 @@ class WindowWidthTest(unittest.TestCase):
         self.fits("te_pa_row_exec_none", 480)
         self.fits("te_pa_det_seat_none", 480)
 
+    def test_the_standing_orders_row(self):
+        """Playtest notes P6, the second step: the override's row under the posture, its label in the posture's 192
+        cell (shrinking to 15 before it elides) and its two buttons, 140 each, in the posture's buttons' 284."""
+        row = _type_body(self.gui, "te_pa_ord_row")
+        self.assertIn("size = { 192 28 }", row)
+        self.assertIn("fontsize_min = 15", row)
+        self.assertEqual(row.count("size = { 140 28 }"), 2)
+        self.assertEqual(row.count("max_width = 132"), 2)
+        self.assertEqual(2 * 140 + 4, 284)
+        for key in ("te_pa_ord_follow_btn", "te_pa_ord_exempt_btn"):
+            self.fits(key, 132)
+        for key in ("te_pa_page_ord_follow", "te_pa_page_ord_exempt"):
+            with self.subTest(key=key):
+                shown = self.budget.shown(key)
+                # at its smallest, 15 of the row's 17
+                self.assertLessEqual(len(shown) * self.units["row"] * 15 / 17 * 1.1, 192, shown)
+
+    def test_the_political_ties(self):
+        """Playtest notes U1: the section's lines are the column's width; an interest group's name is read live, so
+        each is held at the longest vanilla name, Petty Bourgeoisie."""
+        ties = _type_body(self.gui, "te_pa_page_ties")
+        for k in (1, 2, 3):
+            self.assertIn(f"'(CFixedPoint){k - 1}' )]\"\n\t\t\ttooltip = \"te_pa_ties_pat_{k}_tt\"", ties)
+        for key in ("te_pa_ties_exec", "te_pa_ties_exec_none", "te_pa_ties_own", "te_pa_ties_own_none",
+                    "te_pa_ties_pat_1", "te_pa_ties_pat_2", "te_pa_ties_pat_3", "te_pa_ties_bet", "te_pa_ties_pat_none",
+                    "te_pa_org_page_ig", "te_pa_org_page_ig_none"):
+            with self.subTest(key=key):
+                shown = self.budget.shown(key).replace("99", "Petty Bourgeoisie", 1)
+                self.assertLessEqual(len(shown) * self.units["row"] * 1.1, 480, shown)
+        self.fits("te_pa_ties_header", 300, font="heading")
+
     def test_the_cells(self):
         for name, label, value, width in (("te_pa_page_kv", 136, 100, 236), ("te_pa_card_kv", 136, 92, 228)):
             body = _type_body(self.gui, name)
