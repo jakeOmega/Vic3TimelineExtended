@@ -115,7 +115,9 @@ te_pa_cn_site_ok = {
 
 # The state answers the firm's goal (§ 7.1): for Cheaper Inputs it makes the firm's input (a building of IN, the input's
 # main maker), for Dominance it holds the firm's own main building type (MAIN), where the firm's output is made and
-# bought; a decentralized nation's state is the frontier, a trading foothold whatever is built there.
+# bought; a decentralized nation's state is the frontier, a trading foothold whatever is built there. P4 of the
+# play-test notes of 2026-12-04: a large firm of another goal that diversifies abroad (te_pa_dv_can_concession) looks
+# where Dominance looks, so every goal but Cheaper Inputs reads MAIN.
 te_pa_cn_site_has = {
 	OR = {
 		owner = { is_country_type = decentralized }
@@ -124,7 +126,7 @@ te_pa_cn_site_has = {
 			has_building = $IN$
 		}
 		AND = {
-			scope:te_pa_cn_firm = { var:te_pa_goal ?= 5 }
+			NOT = { scope:te_pa_cn_firm = { var:te_pa_goal ?= 1 } }
 			has_building = $MAIN$
 		}
 	}
@@ -363,7 +365,7 @@ te_pa_cn_expel_on = {
 # ---------------------------------------------------------------------------
 
 # Opening a concession (§ 7.1), opportunistic (te_pa_act, after the goal's verb): a firm seeking Cheaper Inputs or
-# Dominance, with room for another (fewer than two on a legal basis: te_pa_v_cn_based_n), not retrenching, private ownership standing at home, the wait since its last
+# Dominance, with room for another (fewer than its cap by size on a legal basis: te_pa_v_cn_based_n, te_pa_cn_max_firm), not retrenching, private ownership standing at home, the wait since its last
 # look over, and funds to spare for the cheapest site. The search is the effect's (te_pa_do_open_concession).
 # te_pa_can_open_concession in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
 # holds and te_pa_can_open_concession does not).
